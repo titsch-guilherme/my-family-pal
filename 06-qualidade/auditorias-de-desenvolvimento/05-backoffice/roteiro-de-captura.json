@@ -1,0 +1,1866 @@
+{
+  "descricao": "O que capturar do backoffice (web-admin-app). As rotas usam os dados de exemplo do build local (`?state=` escolhe o caso) e só existem nele (ADR-0067). Só `expanded` e `large`: o painel não tem layout próprio para telas estreitas. O módulo ainda não tem código; a rota é conferida na implementação de cada capacidade.",
+  "capturas": [
+    {
+      "id": "bko-busca-resultados",
+      "tela": "Busca",
+      "estado": "resultados",
+      "rfs": [
+        "RF-BKO-VISAO-001"
+      ],
+      "criterios": [
+        "RF-BKO-VISAO-001:C01",
+        "RF-BKO-VISAO-001:C02",
+        "RF-BKO-VISAO-001:C03"
+      ],
+      "descricao": "Resultados (guilherme)",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "families?state=resultados",
+        "tamanhos": [
+          "expanded",
+          "large"
+        ]
+      }
+    },
+    {
+      "id": "bko-busca-vazio",
+      "tela": "Busca",
+      "estado": "vazio",
+      "rfs": [
+        "RF-BKO-VISAO-001"
+      ],
+      "criterios": [],
+      "descricao": "Antes de buscar",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "families?state=vazio",
+        "tamanhos": [
+          "expanded",
+          "large"
+        ]
+      }
+    },
+    {
+      "id": "bko-busca-sem-resultados",
+      "tela": "Busca",
+      "estado": "semResultados",
+      "rfs": [
+        "RF-BKO-VISAO-001"
+      ],
+      "criterios": [
+        "RF-BKO-VISAO-001:C04"
+      ],
+      "descricao": "Sem resultados",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "families?state=semResultados",
+        "tamanhos": [
+          "expanded",
+          "large"
+        ]
+      }
+    },
+    {
+      "id": "bko-busca-leitura",
+      "tela": "Busca",
+      "estado": "leitura",
+      "rfs": [
+        "RF-BKO-ACESSO-007"
+      ],
+      "criterios": [
+        "RF-BKO-ACESSO-007:C01"
+      ],
+      "descricao": "Papel Leitura",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "families?state=leitura",
+        "tamanhos": [
+          "expanded",
+          "large"
+        ]
+      }
+    },
+    {
+      "id": "bko-catalogo-lista",
+      "tela": "Catalogo",
+      "estado": "lista",
+      "rfs": [
+        "RF-BKO-CATBASE-001",
+        "RF-BKO-CATBASE-008"
+      ],
+      "criterios": [
+        "RF-BKO-CATBASE-001:C01",
+        "RF-BKO-CATBASE-001:C02",
+        "RF-BKO-CATBASE-008:C01"
+      ],
+      "descricao": "Itens (busca \"arroz\")",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "catalog?state=lista",
+        "tamanhos": [
+          "expanded",
+          "large"
+        ]
+      }
+    },
+    {
+      "id": "bko-catalogo-editar",
+      "tela": "Catalogo",
+      "estado": "editar",
+      "rfs": [
+        "RF-BKO-CATBASE-005"
+      ],
+      "criterios": [
+        "RF-BKO-CATBASE-005:C01",
+        "RF-BKO-CATBASE-005:C02"
+      ],
+      "descricao": "Corrigir um item",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "catalog?state=editar",
+        "tamanhos": [
+          "expanded",
+          "large"
+        ]
+      }
+    },
+    {
+      "id": "bko-catalogo-salvo",
+      "tela": "Catalogo",
+      "estado": "salvo",
+      "rfs": [
+        "RF-BKO-CATBASE-005"
+      ],
+      "criterios": [],
+      "descricao": "Correção salva (Desfazer)",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "catalog?state=salvo",
+        "tamanhos": [
+          "expanded",
+          "large"
+        ]
+      }
+    },
+    {
+      "id": "bko-catalogo-sugestoes",
+      "tela": "Catalogo",
+      "estado": "sugestoes",
+      "rfs": [
+        "RF-BKO-CATBASE-006"
+      ],
+      "criterios": [
+        "RF-BKO-CATBASE-006:C01",
+        "RF-BKO-CATBASE-006:C02",
+        "RF-BKO-CATBASE-006:C03"
+      ],
+      "descricao": "Sugestões das famílias",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "catalog?state=sugestoes",
+        "tamanhos": [
+          "expanded",
+          "large"
+        ]
+      }
+    },
+    {
+      "id": "bko-catalogo-leitura",
+      "tela": "Catalogo",
+      "estado": "leitura",
+      "rfs": [
+        "RF-BKO-CATBASE-006"
+      ],
+      "criterios": [],
+      "descricao": "Papel Leitura",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "catalog?state=leitura",
+        "tamanhos": [
+          "expanded",
+          "large"
+        ]
+      }
+    },
+    {
+      "id": "bko-entrar-entrar",
+      "tela": "Entrar",
+      "estado": "entrar",
+      "rfs": [
+        "RF-BKO-ACESSO-001"
+      ],
+      "criterios": [
+        "RF-BKO-ACESSO-001:C01",
+        "RF-BKO-ACESSO-001:C03"
+      ],
+      "descricao": "Entrar com passkey",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "sign-in?state=entrar",
+        "tamanhos": [
+          "expanded",
+          "large"
+        ]
+      }
+    },
+    {
+      "id": "bko-entrar-primeiro-acesso",
+      "tela": "Entrar",
+      "estado": "primeiroAcesso",
+      "rfs": [
+        "RF-BKO-ACESSO-002"
+      ],
+      "criterios": [
+        "RF-BKO-ACESSO-002:C01"
+      ],
+      "descricao": "Primeiro acesso: criar passkey",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "sign-in?state=primeiroAcesso",
+        "tamanhos": [
+          "expanded",
+          "large"
+        ]
+      }
+    },
+    {
+      "id": "bko-entrar-codigo-reserva",
+      "tela": "Entrar",
+      "estado": "codigoReserva",
+      "rfs": [
+        "RF-BKO-ACESSO-008"
+      ],
+      "criterios": [
+        "RF-BKO-ACESSO-008:C01"
+      ],
+      "descricao": "Código do autenticador (reserva)",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "sign-in?state=codigoReserva",
+        "tamanhos": [
+          "expanded",
+          "large"
+        ]
+      }
+    },
+    {
+      "id": "bko-entrar-recuperar",
+      "tela": "Entrar",
+      "estado": "recuperar",
+      "rfs": [
+        "RF-BKO-ACESSO-008"
+      ],
+      "criterios": [
+        "RF-BKO-ACESSO-008:C02",
+        "RF-BKO-ACESSO-008:C03"
+      ],
+      "descricao": "Perdi minha passkey",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "sign-in?state=recuperar",
+        "tamanhos": [
+          "expanded",
+          "large"
+        ]
+      }
+    },
+    {
+      "id": "bko-entrar-autorizar-cliente",
+      "tela": "Entrar",
+      "estado": "autorizarCliente",
+      "rfs": [
+        "RF-BKO-ACESSO-003",
+        "RF-BKO-MCP-001"
+      ],
+      "criterios": [
+        "RF-BKO-ACESSO-003:C01",
+        "RF-BKO-MCP-001:C01"
+      ],
+      "descricao": "Conectar cliente MCP (autorização)",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "sign-in?state=autorizarCliente",
+        "tamanhos": [
+          "expanded",
+          "large"
+        ]
+      }
+    },
+    {
+      "id": "bko-entrar-reautenticar",
+      "tela": "Entrar",
+      "estado": "reautenticar",
+      "rfs": [
+        "RF-BKO-ACESSO-004"
+      ],
+      "criterios": [
+        "RF-BKO-ACESSO-004:C01"
+      ],
+      "descricao": "Reautenticar antes de ação irreversível",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "sign-in?state=reautenticar",
+        "tamanhos": [
+          "expanded",
+          "large"
+        ]
+      }
+    },
+    {
+      "id": "bko-entrar-sessao-expirada",
+      "tela": "Entrar",
+      "estado": "sessaoExpirada",
+      "rfs": [
+        "RF-BKO-ACESSO-003",
+        "RF-BKO-ACESSO-005"
+      ],
+      "criterios": [
+        "RF-BKO-ACESSO-005:C01",
+        "RF-BKO-ACESSO-005:C02",
+        "RF-BKO-ACESSO-003:C03"
+      ],
+      "descricao": "Sessão terminou",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "sign-in?state=sessaoExpirada",
+        "tamanhos": [
+          "expanded",
+          "large"
+        ]
+      }
+    },
+    {
+      "id": "bko-entrar-sem-acesso",
+      "tela": "Entrar",
+      "estado": "semAcesso",
+      "rfs": [
+        "RF-BKO-ACESSO-001"
+      ],
+      "criterios": [],
+      "descricao": "Conta sem acesso",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "sign-in?state=semAcesso",
+        "tamanhos": [
+          "expanded",
+          "large"
+        ]
+      }
+    },
+    {
+      "id": "bko-ficha-familia-ficha",
+      "tela": "FichaFamilia",
+      "estado": "ficha",
+      "rfs": [
+        "RF-BKO-USOIA-005",
+        "RF-BKO-VISAO-003"
+      ],
+      "criterios": [
+        "RF-BKO-VISAO-003:C01",
+        "RF-BKO-USOIA-005:C01"
+      ],
+      "descricao": "Ficha (Marina selecionada)",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "families/fam_7Q2K?state=ficha",
+        "tamanhos": [
+          "expanded",
+          "large"
+        ]
+      }
+    },
+    {
+      "id": "bko-ficha-familia-membro",
+      "tela": "FichaFamilia",
+      "estado": "membro",
+      "rfs": [
+        "RF-BKO-VISAO-004"
+      ],
+      "criterios": [
+        "RF-BKO-VISAO-004:C01",
+        "RF-BKO-VISAO-004:C02",
+        "RF-BKO-VISAO-004:C03",
+        "RF-BKO-VISAO-004:C04",
+        "RF-BKO-VISAO-004:C05"
+      ],
+      "descricao": "Perfil de Marina com dados ocultos",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "families/fam_7Q2K?state=membro",
+        "tamanhos": [
+          "expanded",
+          "large"
+        ]
+      }
+    },
+    {
+      "id": "bko-ficha-familia-revelar",
+      "tela": "FichaFamilia",
+      "estado": "revelar",
+      "rfs": [
+        "RF-BKO-VISAO-005"
+      ],
+      "criterios": [
+        "RF-BKO-VISAO-005:C01"
+      ],
+      "descricao": "Revelar dados: motivo",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "families/fam_7Q2K?state=revelar",
+        "tamanhos": [
+          "expanded",
+          "large"
+        ]
+      }
+    },
+    {
+      "id": "bko-ficha-familia-revelado",
+      "tela": "FichaFamilia",
+      "estado": "revelado",
+      "rfs": [
+        "RF-BKO-VISAO-005"
+      ],
+      "criterios": [],
+      "descricao": "Dados revelados por 30 min",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "families/fam_7Q2K?state=revelado",
+        "tamanhos": [
+          "expanded",
+          "large"
+        ]
+      }
+    },
+    {
+      "id": "bko-ficha-familia-dependente",
+      "tela": "FichaFamilia",
+      "estado": "dependente",
+      "rfs": [
+        "RF-BKO-VISAO-003",
+        "RF-BKO-VISAO-005"
+      ],
+      "criterios": [
+        "RF-BKO-VISAO-003:C02",
+        "RF-BKO-VISAO-005:C02"
+      ],
+      "descricao": "Lia (dependente)",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "families/fam_7Q2K?state=dependente",
+        "tamanhos": [
+          "expanded",
+          "large"
+        ]
+      }
+    },
+    {
+      "id": "bko-ficha-familia-bloquear-familia",
+      "tela": "FichaFamilia",
+      "estado": "bloquearFamilia",
+      "rfs": [
+        "RF-BKO-ACAO-002"
+      ],
+      "criterios": [
+        "RF-BKO-ACAO-002:C01"
+      ],
+      "descricao": "Bloquear família: confirmação",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "families/fam_7Q2K?state=bloquearFamilia",
+        "tamanhos": [
+          "expanded",
+          "large"
+        ]
+      }
+    },
+    {
+      "id": "bko-ficha-familia-bloqueada",
+      "tela": "FichaFamilia",
+      "estado": "bloqueada",
+      "rfs": [
+        "RF-BKO-ACAO-002"
+      ],
+      "criterios": [
+        "RF-BKO-ACAO-002:C02"
+      ],
+      "descricao": "Família bloqueada (Desfazer)",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "families/fam_7Q2K?state=bloqueada",
+        "tamanhos": [
+          "expanded",
+          "large"
+        ]
+      }
+    },
+    {
+      "id": "bko-ficha-familia-promover",
+      "tela": "FichaFamilia",
+      "estado": "promover",
+      "rfs": [
+        "RF-BKO-ACAO-005"
+      ],
+      "criterios": [
+        "RF-BKO-ACAO-005:C01"
+      ],
+      "descricao": "Promover a administradora: confirmação",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "families/fam_7Q2K?state=promover",
+        "tamanhos": [
+          "expanded",
+          "large"
+        ]
+      }
+    },
+    {
+      "id": "bko-ficha-familia-promovida",
+      "tela": "FichaFamilia",
+      "estado": "promovida",
+      "rfs": [
+        "RF-BKO-ACAO-005",
+        "RF-BKO-ACAO-009"
+      ],
+      "criterios": [
+        "RF-BKO-ACAO-005:C03",
+        "RF-BKO-ACAO-009:C04"
+      ],
+      "descricao": "Marina administradora (Desfazer)",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "families/fam_7Q2K?state=promovida",
+        "tamanhos": [
+          "expanded",
+          "large"
+        ]
+      }
+    },
+    {
+      "id": "bko-ficha-familia-cancelar-convite",
+      "tela": "FichaFamilia",
+      "estado": "cancelarConvite",
+      "rfs": [
+        "RF-BKO-ACAO-004"
+      ],
+      "criterios": [
+        "RF-BKO-ACAO-004:C01"
+      ],
+      "descricao": "Cancelar convite: confirmação",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "families/fam_7Q2K?state=cancelarConvite",
+        "tamanhos": [
+          "expanded",
+          "large"
+        ]
+      }
+    },
+    {
+      "id": "bko-ficha-familia-remover",
+      "tela": "FichaFamilia",
+      "estado": "remover",
+      "rfs": [
+        "RF-BKO-ACAO-006"
+      ],
+      "criterios": [
+        "RF-BKO-ACAO-006:C01",
+        "RF-BKO-ACAO-006:C02"
+      ],
+      "descricao": "Remover membro: confirmação com passkey",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "families/fam_7Q2K?state=remover",
+        "tamanhos": [
+          "expanded",
+          "large"
+        ]
+      }
+    },
+    {
+      "id": "bko-ficha-familia-excecao-teto",
+      "tela": "FichaFamilia",
+      "estado": "excecaoTeto",
+      "rfs": [
+        "RF-BKO-USOIA-003"
+      ],
+      "criterios": [
+        "RF-BKO-USOIA-003:C01"
+      ],
+      "descricao": "Exceção de teto do assistente",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "families/fam_7Q2K?state=excecaoTeto",
+        "tamanhos": [
+          "expanded",
+          "large"
+        ]
+      }
+    },
+    {
+      "id": "bko-ficha-familia-com-excecao",
+      "tela": "FichaFamilia",
+      "estado": "comExcecao",
+      "rfs": [
+        "RF-BKO-USOIA-003"
+      ],
+      "criterios": [
+        "RF-BKO-USOIA-003:C03"
+      ],
+      "descricao": "Família com exceção de teto",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "families/fam_7Q2K?state=comExcecao",
+        "tamanhos": [
+          "expanded",
+          "large"
+        ]
+      }
+    },
+    {
+      "id": "bko-ficha-familia-leitura",
+      "tela": "FichaFamilia",
+      "estado": "leitura",
+      "rfs": [
+        "RF-BKO-VISAO-005"
+      ],
+      "criterios": [
+        "RF-BKO-VISAO-005:C03"
+      ],
+      "descricao": "Papel Leitura",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "families/fam_7Q2K?state=leitura",
+        "tamanhos": [
+          "expanded",
+          "large"
+        ]
+      }
+    },
+    {
+      "id": "bko-ficha-familia-pausar-assistente",
+      "tela": "FichaFamilia",
+      "estado": "pausarAssistente",
+      "rfs": [
+        "RF-BKO-USOIA-007"
+      ],
+      "criterios": [
+        "RF-BKO-USOIA-007:C01"
+      ],
+      "descricao": "Pausar o assistente: quem, até quando e motivo",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "families/fam_7Q2K?state=pausarAssistente",
+        "tamanhos": [
+          "expanded",
+          "large"
+        ]
+      }
+    },
+    {
+      "id": "bko-ficha-familia-assistente-pausado",
+      "tela": "FichaFamilia",
+      "estado": "assistentePausado",
+      "rfs": [
+        "RF-BKO-USOIA-007"
+      ],
+      "criterios": [],
+      "descricao": "Assistente pausado para a família",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "families/fam_7Q2K?state=assistentePausado",
+        "tamanhos": [
+          "expanded",
+          "large"
+        ]
+      }
+    },
+    {
+      "id": "bko-ficha-familia-pausa-pessoa",
+      "tela": "FichaFamilia",
+      "estado": "pausaPessoa",
+      "rfs": [
+        "RF-BKO-USOIA-007"
+      ],
+      "criterios": [
+        "RF-BKO-USOIA-007:C02"
+      ],
+      "descricao": "Assistente pausado só para Guilherme, sem data",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "families/fam_7Q2K?state=pausaPessoa",
+        "tamanhos": [
+          "expanded",
+          "large"
+        ]
+      }
+    },
+    {
+      "id": "bko-ficha-familia-retomar-assistente",
+      "tela": "FichaFamilia",
+      "estado": "retomarAssistente",
+      "rfs": [
+        "RF-BKO-USOIA-007"
+      ],
+      "criterios": [
+        "RF-BKO-USOIA-007:C03"
+      ],
+      "descricao": "Retomar o assistente",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "families/fam_7Q2K?state=retomarAssistente",
+        "tamanhos": [
+          "expanded",
+          "large"
+        ]
+      }
+    },
+    {
+      "id": "bko-ficha-familia-pausa-suporte",
+      "tela": "FichaFamilia",
+      "estado": "pausaSuporte",
+      "rfs": [
+        "RF-BKO-USOIA-003",
+        "RF-BKO-USOIA-007"
+      ],
+      "criterios": [
+        "RF-BKO-USOIA-007:C06",
+        "RF-BKO-USOIA-003:C04"
+      ],
+      "descricao": "Pausa vista pelo Suporte",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "families/fam_7Q2K?state=pausaSuporte",
+        "tamanhos": [
+          "expanded",
+          "large"
+        ]
+      }
+    },
+    {
+      "id": "bko-ficha-usuario-ficha",
+      "tela": "FichaUsuario",
+      "estado": "ficha",
+      "rfs": [
+        "RF-BKO-ACESSO-004",
+        "RF-BKO-VISAO-002"
+      ],
+      "criterios": [
+        "RF-BKO-VISAO-002:C01"
+      ],
+      "descricao": "Ficha",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "families/users/usr_M4R1?state=ficha",
+        "tamanhos": [
+          "expanded",
+          "large"
+        ]
+      }
+    },
+    {
+      "id": "bko-ficha-usuario-confirmar-bloqueio",
+      "tela": "FichaUsuario",
+      "estado": "confirmarBloqueio",
+      "rfs": [
+        "RF-BKO-ACAO-001",
+        "RF-BKO-ACAO-009"
+      ],
+      "criterios": [
+        "RF-BKO-ACAO-001:C01",
+        "RF-BKO-ACAO-009:C01"
+      ],
+      "descricao": "Bloquear: confirmação com motivo",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "families/users/usr_M4R1?state=confirmarBloqueio",
+        "tamanhos": [
+          "expanded",
+          "large"
+        ]
+      }
+    },
+    {
+      "id": "bko-ficha-usuario-bloqueado",
+      "tela": "FichaUsuario",
+      "estado": "bloqueado",
+      "rfs": [
+        "RF-BKO-ACAO-001",
+        "RF-BKO-ACAO-009"
+      ],
+      "criterios": [
+        "RF-BKO-ACAO-001:C04",
+        "RF-BKO-ACAO-009:C03"
+      ],
+      "descricao": "Bloqueada (Desfazer por 10 s)",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "families/users/usr_M4R1?state=bloqueado",
+        "tamanhos": [
+          "expanded",
+          "large"
+        ]
+      }
+    },
+    {
+      "id": "bko-ficha-usuario-confirmar-desbloqueio",
+      "tela": "FichaUsuario",
+      "estado": "confirmarDesbloqueio",
+      "rfs": [
+        "RF-BKO-ACAO-001"
+      ],
+      "criterios": [
+        "RF-BKO-ACAO-001:C03"
+      ],
+      "descricao": "Desbloquear: confirmação com motivo",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "families/users/usr_M4R1?state=confirmarDesbloqueio",
+        "tamanhos": [
+          "expanded",
+          "large"
+        ]
+      }
+    },
+    {
+      "id": "bko-ficha-usuario-encerrar-sessoes",
+      "tela": "FichaUsuario",
+      "estado": "encerrarSessoes",
+      "rfs": [
+        "RF-BKO-ACAO-003"
+      ],
+      "criterios": [
+        "RF-BKO-ACAO-003:C01"
+      ],
+      "descricao": "Encerrar sessões: confirmação",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "families/users/usr_M4R1?state=encerrarSessoes",
+        "tamanhos": [
+          "expanded",
+          "large"
+        ]
+      }
+    },
+    {
+      "id": "bko-ficha-usuario-sessoes-encerradas",
+      "tela": "FichaUsuario",
+      "estado": "sessoesEncerradas",
+      "rfs": [
+        "RF-BKO-ACAO-003"
+      ],
+      "criterios": [
+        "RF-BKO-ACAO-003:C02"
+      ],
+      "descricao": "Sessões encerradas",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "families/users/usr_M4R1?state=sessoesEncerradas",
+        "tamanhos": [
+          "expanded",
+          "large"
+        ]
+      }
+    },
+    {
+      "id": "bko-ficha-usuario-exportar",
+      "tela": "FichaUsuario",
+      "estado": "exportar",
+      "rfs": [
+        "RF-BKO-ACAO-007"
+      ],
+      "criterios": [
+        "RF-BKO-ACAO-007:C01"
+      ],
+      "descricao": "Exportar dados: confirmação",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "families/users/usr_M4R1?state=exportar",
+        "tamanhos": [
+          "expanded",
+          "large"
+        ]
+      }
+    },
+    {
+      "id": "bko-ficha-usuario-excluir",
+      "tela": "FichaUsuario",
+      "estado": "excluir",
+      "rfs": [
+        "RF-BKO-ACAO-008"
+      ],
+      "criterios": [
+        "RF-BKO-ACAO-008:C01",
+        "RF-BKO-ACAO-008:C03"
+      ],
+      "descricao": "Excluir conta: confirmação com passkey",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "families/users/usr_M4R1?state=excluir",
+        "tamanhos": [
+          "expanded",
+          "large"
+        ]
+      }
+    },
+    {
+      "id": "bko-ficha-usuario-linha-do-tempo",
+      "tela": "FichaUsuario",
+      "estado": "linhaDoTempo",
+      "rfs": [
+        "RF-BKO-VISAO-006"
+      ],
+      "criterios": [
+        "RF-BKO-VISAO-006:C01",
+        "RF-BKO-VISAO-006:C04",
+        "RF-BKO-VISAO-006:C02"
+      ],
+      "descricao": "Linha do tempo",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "families/users/usr_M4R1?state=linhaDoTempo",
+        "tamanhos": [
+          "expanded",
+          "large"
+        ]
+      }
+    },
+    {
+      "id": "bko-ficha-usuario-mcp-nao-liberado",
+      "tela": "FichaUsuario",
+      "estado": "mcpNaoLiberado",
+      "rfs": [
+        "RF-BKO-MCPMEM-002"
+      ],
+      "criterios": [
+        "RF-BKO-MCPMEM-002:C02"
+      ],
+      "descricao": "Guilherme: MCP não liberado",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "families/users/usr_M4R1?state=mcpNaoLiberado",
+        "tamanhos": [
+          "expanded",
+          "large"
+        ]
+      }
+    },
+    {
+      "id": "bko-ficha-usuario-liberar-mcp",
+      "tela": "FichaUsuario",
+      "estado": "liberarMcp",
+      "rfs": [
+        "RF-BKO-MCPMEM-001"
+      ],
+      "criterios": [
+        "RF-BKO-MCPMEM-001:C01",
+        "RF-BKO-MCPMEM-001:C03"
+      ],
+      "descricao": "Liberar MCP: confirmação com passkey",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "families/users/usr_M4R1?state=liberarMcp",
+        "tamanhos": [
+          "expanded",
+          "large"
+        ]
+      }
+    },
+    {
+      "id": "bko-ficha-usuario-mcp-liberado",
+      "tela": "FichaUsuario",
+      "estado": "mcpLiberado",
+      "rfs": [
+        "RF-BKO-MCPMEM-001"
+      ],
+      "criterios": [
+        "RF-BKO-MCPMEM-001:C02"
+      ],
+      "descricao": "MCP liberado",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "families/users/usr_M4R1?state=mcpLiberado",
+        "tamanhos": [
+          "expanded",
+          "large"
+        ]
+      }
+    },
+    {
+      "id": "bko-ficha-usuario-retirar-mcp",
+      "tela": "FichaUsuario",
+      "estado": "retirarMcp",
+      "rfs": [
+        "RF-BKO-MCPMEM-002"
+      ],
+      "criterios": [
+        "RF-BKO-MCPMEM-002:C01"
+      ],
+      "descricao": "Retirar MCP: confirmação com motivo",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "families/users/usr_M4R1?state=retirarMcp",
+        "tamanhos": [
+          "expanded",
+          "large"
+        ]
+      }
+    },
+    {
+      "id": "bko-ficha-usuario-mcp-retirado",
+      "tela": "FichaUsuario",
+      "estado": "mcpRetirado",
+      "rfs": [
+        "RF-BKO-MCPMEM-002"
+      ],
+      "criterios": [],
+      "descricao": "MCP retirado",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "families/users/usr_M4R1?state=mcpRetirado",
+        "tamanhos": [
+          "expanded",
+          "large"
+        ]
+      }
+    },
+    {
+      "id": "bko-ficha-usuario-mcp-dependente",
+      "tela": "FichaUsuario",
+      "estado": "mcpDependente",
+      "rfs": [
+        "RF-BKO-MCPMEM-001"
+      ],
+      "criterios": [
+        "RF-BKO-MCPMEM-001:C04"
+      ],
+      "descricao": "Lia (dependente com conta vinculada): só adultos",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "families/users/usr_M4R1?state=mcpDependente",
+        "tamanhos": [
+          "expanded",
+          "large"
+        ]
+      }
+    },
+    {
+      "id": "bko-ficha-usuario-mcp-suporte",
+      "tela": "FichaUsuario",
+      "estado": "mcpSuporte",
+      "rfs": [
+        "RF-BKO-ACAO-007",
+        "RF-BKO-MCPMEM-001"
+      ],
+      "criterios": [
+        "RF-BKO-MCPMEM-001:C05",
+        "RF-BKO-ACAO-007:C03"
+      ],
+      "descricao": "Suporte: vê o acesso, sem botões",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "families/users/usr_M4R1?state=mcpSuporte",
+        "tamanhos": [
+          "expanded",
+          "large"
+        ]
+      }
+    },
+    {
+      "id": "bko-lotes-lista",
+      "tela": "Lotes",
+      "estado": "lista",
+      "rfs": [
+        "RF-BKO-CATBASE-008"
+      ],
+      "criterios": [
+        "RF-BKO-CATBASE-008:C02"
+      ],
+      "descricao": "Lista de lotes",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "catalog/batches?state=lista",
+        "tamanhos": [
+          "expanded",
+          "large"
+        ]
+      }
+    },
+    {
+      "id": "bko-lotes-enviar",
+      "tela": "Lotes",
+      "estado": "enviar",
+      "rfs": [
+        "RF-BKO-CATBASE-002",
+        "RF-BKO-CATBASE-004"
+      ],
+      "criterios": [
+        "RF-BKO-CATBASE-002:C04",
+        "RF-BKO-CATBASE-002:C05",
+        "RF-BKO-CATBASE-004:C01",
+        "RF-BKO-CATBASE-004:C02"
+      ],
+      "descricao": "Enviar lote",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "catalog/batches?state=enviar",
+        "tamanhos": [
+          "expanded",
+          "large"
+        ]
+      }
+    },
+    {
+      "id": "bko-lotes-validando",
+      "tela": "Lotes",
+      "estado": "validando",
+      "rfs": [
+        "RF-BKO-CATBASE-002",
+        "RF-BKO-CATBASE-004"
+      ],
+      "criterios": [],
+      "descricao": "Validando (prévia em andamento)",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "catalog/batches?state=validando",
+        "tamanhos": [
+          "expanded",
+          "large"
+        ]
+      }
+    },
+    {
+      "id": "bko-lotes-previa",
+      "tela": "Lotes",
+      "estado": "previa",
+      "rfs": [
+        "RF-BKO-CATBASE-002"
+      ],
+      "criterios": [
+        "RF-BKO-CATBASE-002:C01",
+        "RF-BKO-CATBASE-002:C02",
+        "RF-BKO-CATBASE-002:C03"
+      ],
+      "descricao": "Prévia pronta",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "catalog/batches?state=previa",
+        "tamanhos": [
+          "expanded",
+          "large"
+        ]
+      }
+    },
+    {
+      "id": "bko-lotes-vencida",
+      "tela": "Lotes",
+      "estado": "vencida",
+      "rfs": [
+        "RF-BKO-CATBASE-003"
+      ],
+      "criterios": [
+        "RF-BKO-CATBASE-003:C03"
+      ],
+      "descricao": "Prévia vencida",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "catalog/batches?state=vencida",
+        "tamanhos": [
+          "expanded",
+          "large"
+        ]
+      }
+    },
+    {
+      "id": "bko-lotes-aplicando",
+      "tela": "Lotes",
+      "estado": "aplicando",
+      "rfs": [
+        "RF-BKO-CATBASE-003"
+      ],
+      "criterios": [],
+      "descricao": "Aplicando",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "catalog/batches?state=aplicando",
+        "tamanhos": [
+          "expanded",
+          "large"
+        ]
+      }
+    },
+    {
+      "id": "bko-lotes-aplicado",
+      "tela": "Lotes",
+      "estado": "aplicado",
+      "rfs": [
+        "RF-BKO-CATBASE-003"
+      ],
+      "criterios": [
+        "RF-BKO-CATBASE-003:C01",
+        "RF-BKO-CATBASE-003:C02"
+      ],
+      "descricao": "Aplicado",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "catalog/batches?state=aplicado",
+        "tamanhos": [
+          "expanded",
+          "large"
+        ]
+      }
+    },
+    {
+      "id": "bko-lotes-desfazer",
+      "tela": "Lotes",
+      "estado": "desfazer",
+      "rfs": [
+        "RF-BKO-CATBASE-007"
+      ],
+      "criterios": [
+        "RF-BKO-CATBASE-007:C01",
+        "RF-BKO-CATBASE-007:C02"
+      ],
+      "descricao": "Desfazer lote: confirmação",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "catalog/batches?state=desfazer",
+        "tamanhos": [
+          "expanded",
+          "large"
+        ]
+      }
+    },
+    {
+      "id": "bko-operadores-lista",
+      "tela": "Operadores",
+      "estado": "lista",
+      "rfs": [
+        "RF-BKO-ACESSO-006",
+        "RF-BKO-ACESSO-007"
+      ],
+      "criterios": [
+        "RF-BKO-ACESSO-006:C01"
+      ],
+      "descricao": "Operadores",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "operators?state=lista",
+        "tamanhos": [
+          "expanded",
+          "large"
+        ]
+      }
+    },
+    {
+      "id": "bko-operadores-convidar",
+      "tela": "Operadores",
+      "estado": "convidar",
+      "rfs": [
+        "RF-BKO-ACESSO-006",
+        "RF-BKO-ACESSO-007"
+      ],
+      "criterios": [],
+      "descricao": "Convidar operador",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "operators?state=convidar",
+        "tamanhos": [
+          "expanded",
+          "large"
+        ]
+      }
+    },
+    {
+      "id": "bko-operadores-mudar-papel",
+      "tela": "Operadores",
+      "estado": "mudarPapel",
+      "rfs": [
+        "RF-BKO-ACESSO-006"
+      ],
+      "criterios": [
+        "RF-BKO-ACESSO-006:C02"
+      ],
+      "descricao": "Mudar papel: confirmação",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "operators?state=mudarPapel",
+        "tamanhos": [
+          "expanded",
+          "large"
+        ]
+      }
+    },
+    {
+      "id": "bko-operadores-papel-mudado",
+      "tela": "Operadores",
+      "estado": "papelMudado",
+      "rfs": [
+        "RF-BKO-ACESSO-006"
+      ],
+      "criterios": [],
+      "descricao": "Papel mudado",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "operators?state=papelMudado",
+        "tamanhos": [
+          "expanded",
+          "large"
+        ]
+      }
+    },
+    {
+      "id": "bko-operadores-desativar",
+      "tela": "Operadores",
+      "estado": "desativar",
+      "rfs": [
+        "RF-BKO-ACESSO-006"
+      ],
+      "criterios": [
+        "RF-BKO-ACESSO-006:C03"
+      ],
+      "descricao": "Desativar: confirmação",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "operators?state=desativar",
+        "tamanhos": [
+          "expanded",
+          "large"
+        ]
+      }
+    },
+    {
+      "id": "bko-operadores-desativado",
+      "tela": "Operadores",
+      "estado": "desativado",
+      "rfs": [
+        "RF-BKO-ACESSO-006"
+      ],
+      "criterios": [],
+      "descricao": "Operador desativado",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "operators?state=desativado",
+        "tamanhos": [
+          "expanded",
+          "large"
+        ]
+      }
+    },
+    {
+      "id": "bko-operadores-clientes",
+      "tela": "Operadores",
+      "estado": "clientes",
+      "rfs": [
+        "RF-BKO-MCP-007"
+      ],
+      "criterios": [
+        "RF-BKO-MCP-007:C01",
+        "RF-BKO-MCP-007:C02"
+      ],
+      "descricao": "Clientes MCP e API",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "operators?state=clientes",
+        "tamanhos": [
+          "expanded",
+          "large"
+        ]
+      }
+    },
+    {
+      "id": "bko-trilha-lista",
+      "tela": "Trilha",
+      "estado": "lista",
+      "rfs": [
+        "RF-BKO-AUDIT-001",
+        "RF-BKO-AUDIT-002",
+        "RF-BKO-AUDIT-003"
+      ],
+      "criterios": [
+        "RF-BKO-AUDIT-002:C01",
+        "RF-BKO-AUDIT-001:C01"
+      ],
+      "descricao": "Eventos da semana",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "audit?state=lista",
+        "tamanhos": [
+          "expanded",
+          "large"
+        ]
+      }
+    },
+    {
+      "id": "bko-trilha-filtrada",
+      "tela": "Trilha",
+      "estado": "filtrada",
+      "rfs": [
+        "RF-BKO-AUDIT-001",
+        "RF-BKO-AUDIT-002",
+        "RF-BKO-AUDIT-003"
+      ],
+      "criterios": [],
+      "descricao": "Filtrada pela Família de Guilherme",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "audit?state=filtrada",
+        "tamanhos": [
+          "expanded",
+          "large"
+        ]
+      }
+    },
+    {
+      "id": "bko-trilha-exportar",
+      "tela": "Trilha",
+      "estado": "exportar",
+      "rfs": [
+        "RF-BKO-AUDIT-002"
+      ],
+      "criterios": [
+        "RF-BKO-AUDIT-002:C03"
+      ],
+      "descricao": "Exportar com motivo",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "audit?state=exportar",
+        "tamanhos": [
+          "expanded",
+          "large"
+        ]
+      }
+    },
+    {
+      "id": "bko-uso-do-assistente-painel",
+      "tela": "UsoDoAssistente",
+      "estado": "painel",
+      "rfs": [
+        "RF-BKO-USOIA-005"
+      ],
+      "criterios": [
+        "RF-BKO-USOIA-005:C02",
+        "RF-BKO-USOIA-005:C03"
+      ],
+      "descricao": "Visão do mês",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "assistant-monitoring?state=painel",
+        "tamanhos": [
+          "expanded",
+          "large"
+        ]
+      }
+    },
+    {
+      "id": "bko-uso-do-assistente-config",
+      "tela": "UsoDoAssistente",
+      "estado": "config",
+      "rfs": [
+        "RF-BKO-USOIA-001",
+        "RF-BKO-USOIA-002",
+        "RF-BKO-USOIA-004",
+        "RF-BKO-USOIA-006"
+      ],
+      "criterios": [
+        "RF-BKO-USOIA-001:C01",
+        "RF-BKO-USOIA-002:C01",
+        "RF-BKO-USOIA-004:C01",
+        "RF-BKO-USOIA-004:C03",
+        "RF-BKO-USOIA-006:C01",
+        "RF-BKO-USOIA-006:C02"
+      ],
+      "descricao": "Teto e limites",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "assistant-monitoring/limits?state=config",
+        "tamanhos": [
+          "expanded",
+          "large"
+        ]
+      }
+    },
+    {
+      "id": "bko-uso-do-assistente-impacto",
+      "tela": "UsoDoAssistente",
+      "estado": "impacto",
+      "rfs": [
+        "RF-BKO-USOIA-002"
+      ],
+      "criterios": [
+        "RF-BKO-USOIA-002:C02"
+      ],
+      "descricao": "Teto mais baixo: aviso de impacto",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "assistant-monitoring/limits?state=impacto",
+        "tamanhos": [
+          "expanded",
+          "large"
+        ]
+      }
+    },
+    {
+      "id": "bko-uso-do-assistente-familias",
+      "tela": "UsoDoAssistente",
+      "estado": "familias",
+      "rfs": [
+        "RF-BKO-USOIA-002"
+      ],
+      "criterios": [],
+      "descricao": "Exceções por família",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "assistant-monitoring/exceptions?state=familias",
+        "tamanhos": [
+          "expanded",
+          "large"
+        ]
+      }
+    },
+    {
+      "id": "bko-uso-do-assistente-mcp",
+      "tela": "UsoDoAssistente",
+      "estado": "mcp",
+      "rfs": [
+        "RF-BKO-MCPMEM-003"
+      ],
+      "criterios": [
+        "RF-BKO-MCPMEM-003:C01",
+        "RF-BKO-MCPMEM-003:C02"
+      ],
+      "descricao": "Acesso ao MCP: membros liberados",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "assistant-monitoring/mcp?state=mcp",
+        "tamanhos": [
+          "expanded",
+          "large"
+        ]
+      }
+    },
+    {
+      "id": "bko-uso-do-assistente-mcp-historico",
+      "tela": "UsoDoAssistente",
+      "estado": "mcpHistorico",
+      "rfs": [
+        "RF-BKO-MCPMEM-003"
+      ],
+      "criterios": [
+        "RF-BKO-MCPMEM-003:C03"
+      ],
+      "descricao": "Acesso ao MCP: histórico de um membro",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "assistant-monitoring/mcp?state=mcpHistorico",
+        "tamanhos": [
+          "expanded",
+          "large"
+        ]
+      }
+    },
+    {
+      "id": "bko-uso-do-assistente-mcp-vazio",
+      "tela": "UsoDoAssistente",
+      "estado": "mcpVazio",
+      "rfs": [
+        "RF-BKO-MCPMEM-003"
+      ],
+      "criterios": [
+        "RF-BKO-MCPMEM-003:C04"
+      ],
+      "descricao": "Acesso ao MCP: ninguém liberado",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "assistant-monitoring/mcp?state=mcpVazio",
+        "tamanhos": [
+          "expanded",
+          "large"
+        ]
+      }
+    },
+    {
+      "id": "bko-uso-do-assistente-pausas",
+      "tela": "UsoDoAssistente",
+      "estado": "pausas",
+      "rfs": [
+        "RF-BKO-MCPMEM-003"
+      ],
+      "criterios": [],
+      "descricao": "Pausas e alertas",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "assistant-monitoring/pauses?state=pausas",
+        "tamanhos": [
+          "expanded",
+          "large"
+        ]
+      }
+    },
+    {
+      "id": "bko-uso-do-assistente-alerta",
+      "tela": "UsoDoAssistente",
+      "estado": "alerta",
+      "rfs": [
+        "RF-BKO-USOIA-007"
+      ],
+      "criterios": [
+        "RF-BKO-USOIA-007:C05"
+      ],
+      "descricao": "Alerta de uma pessoa: contagens",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "assistant-monitoring/pauses?state=alerta",
+        "tamanhos": [
+          "expanded",
+          "large"
+        ]
+      }
+    },
+    {
+      "id": "bko-uso-do-assistente-confirmacoes",
+      "tela": "UsoDoAssistente",
+      "estado": "confirmacoes",
+      "rfs": [
+        "RF-BKO-USOIA-008"
+      ],
+      "criterios": [
+        "RF-BKO-USOIA-008:C02",
+        "RF-BKO-USOIA-008:C04"
+      ],
+      "descricao": "Confirmações por ferramenta",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "assistant-monitoring/confirmations?state=confirmacoes",
+        "tamanhos": [
+          "expanded",
+          "large"
+        ]
+      }
+    },
+    {
+      "id": "bko-uso-do-assistente-exigir-confirmacao",
+      "tela": "UsoDoAssistente",
+      "estado": "exigirConfirmacao",
+      "rfs": [
+        "RF-BKO-USOIA-008"
+      ],
+      "criterios": [
+        "RF-BKO-USOIA-008:C01"
+      ],
+      "descricao": "Exigir confirmação em log_food",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "assistant-monitoring/confirmations?state=exigirConfirmacao",
+        "tamanhos": [
+          "expanded",
+          "large"
+        ]
+      }
+    },
+    {
+      "id": "bko-uso-do-assistente-confirmacao-exigida",
+      "tela": "UsoDoAssistente",
+      "estado": "confirmacaoExigida",
+      "rfs": [
+        "RF-BKO-USOIA-008"
+      ],
+      "criterios": [],
+      "descricao": "Confirmação exigida pela equipe",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "assistant-monitoring/confirmations?state=confirmacaoExigida",
+        "tamanhos": [
+          "expanded",
+          "large"
+        ]
+      }
+    },
+    {
+      "id": "bko-uso-do-assistente-retirar-exigencia",
+      "tela": "UsoDoAssistente",
+      "estado": "retirarExigencia",
+      "rfs": [
+        "RF-BKO-USOIA-008"
+      ],
+      "criterios": [
+        "RF-BKO-USOIA-008:C03"
+      ],
+      "descricao": "Retirar a exigência",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "assistant-monitoring/confirmations?state=retirarExigencia",
+        "tamanhos": [
+          "expanded",
+          "large"
+        ]
+      }
+    }
+  ]
+}

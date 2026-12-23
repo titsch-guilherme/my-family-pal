@@ -1,45 +1,44 @@
 {
   "modulo": "05-backoffice",
-  "sha": "c6bc0706",
-  "data": "2026-12-23T18:04:40",
+  "sha": "74ec56cd4",
+  "data": "2026-12-23T18:35:59",
   "pronto": false,
-  "bloqueios": 9,
+  "bloqueios": 4,
   "secoes": [
     {
       "chave": "requisitos",
       "titulo": "Requisitos aprovados e sem mudança depois",
       "bloqueios": [
-        "2 RF(s) não prontos: RF-BKO-USOIA-007, RF-BKO-USOIA-008"
+        "17 RF(s) não prontos: RF-BKO-MCPMEM-003, RF-BKO-ACAO-002, RF-BKO-ACAO-004, RF-BKO-ACAO-005, RF-BKO-ACAO-006, RF-BKO-ACAO-009, RF-BKO-USOIA-001, RF-BKO-USOIA-002…",
+        "5 item(ns) aprovados e alterados depois (nova rodada, ou `recarimbar` se a correção foi mecânica): CAP-BKO-USOIA, ART-TEXTOS, ART-DADOS-EXEMPLO, backoffice/FichaFamilia, backoffice/UsoDoAssistente"
       ],
       "avisos": [],
-      "resumo": "60 de 62 RFs prontos"
+      "resumo": "45 de 62 RFs prontos"
     },
     {
       "chave": "prototipo",
       "titulo": "Protótipos: auditoria do gabarito (controles nativos, tamanho zero, vazamento, classes, estados)",
-      "bloqueios": [
-        "auditoria do protótipo não rodada: `node 06-qualidade/auditorias-de-desenvolvimento/_ferramentas/auditar-prototipo.cjs 05-backoffice`"
-      ],
+      "bloqueios": [],
       "avisos": [],
-      "resumo": ""
+      "resumo": "332 renderizações em 9 telas"
     },
     {
       "chave": "consistencia",
       "titulo": "Protótipos: consistência entre tamanhos, estados e telas da capacidade",
       "bloqueios": [],
       "avisos": [
-        "FichaUsuario [parcial] `mfp-inline-confirm`: 3× → 4×, ou com outra forma em FichaUsuario: confirmarBloqueio@compact, confirmarBloqueio@expanded, confirmarBloqueio@large, confirmarBloqueio@medium, encerrarSessoes@compact, encerrarSessoes@expanded (+2); continua como era em FichaUsuario: confirmarDesbloqueio@compact, confirmarDesbloqueio@expanded, confirmarDesbloqueio@large, confirmarDesbloqueio@medium",
-        "FichaUsuario [parcial] `mfp-inline-confirm`: 4× → 5×, ou com outra forma em FichaUsuario: ficha@compact, ficha@expanded, ficha@large, ficha@medium, sessoesEncerradas@compact, sessoesEncerradas@expanded (+2); continua como era em FichaUsuario: bloqueado@compact, bloqueado@expanded, bloqueado@large, bloqueado@medium, liberarMcp@compact, liberarMcp@expanded (+18)",
-        "FichaUsuario [parcial] `mfp-inline-confirm`: 3× → 4×, ou com outra forma em FichaUsuario: excluir@compact, excluir@expanded, excluir@large, excluir@medium; continua como era em FichaFamilia: remover@compact, remover@expanded, remover@large, remover@medium"
+        "FichaUsuario [tamanho] mudou só em compact, medium (7 estado(s): confirmarBloqueio, confirmarDesbloqueio, encerrarSessoes, exportar, excluir, liberarMcp…); expanded, large iguais à base",
+        "Lotes [tamanho] mudou só em compact, medium (1 estado(s): desfazer); expanded, large iguais à base",
+        "Operadores [tamanho] mudou só em compact, medium (2 estado(s): mudarPapel, desativar); expanded, large iguais à base"
       ],
-      "resumo": "288 células em 9 telas"
+      "resumo": "336 células em 9 telas"
     },
     {
       "chave": "textos",
       "titulo": "Catálogo de textos completo",
       "bloqueios": [
-        "35 texto(s) de cenário fora do catálogo, ex.: RF-BKO-ACESSO-005: \"Sair\" não está no catálogo de textos (pt-BR)",
-        "config.json sem `catalogo_destinos` (os módulos de código cujos textos são deste módulo)"
+        "1 texto(s) visíveis nos protótipos fora do catálogo de textos (lista em auditoria-prototipo.json, `textos_fora`)",
+        "5 texto(s) de cenário fora do catálogo, ex.: RF-BKO-ACAO-005: \"Promover\" não está no catálogo de textos (pt-BR)"
       ],
       "avisos": [
         "RF-BKO-ACESSO-001: \"Use uma passkey com biometria ou PIN\" não aparece em nenhum protótipo do módulo (telas do RF: Entrar)",
@@ -54,9 +53,7 @@
     {
       "chave": "matriz",
       "titulo": "Matriz cenário → estado → item do roteiro",
-      "bloqueios": [
-        "72 estado(s) de protótipo sem item no roteiro nem em `estados_sem_captura`, ex.: Busca `resultados`, Busca `vazio`, Busca `semResultados`, Busca `leitura`, Catalogo `lista`, Catalogo `editar`"
-      ],
+      "bloqueios": [],
       "avisos": [
         "RF-BKO-ACAO-004: cita regras ou requisitos de IDF (telas: FichaFamilia); se a tela só fecha com esse módulo, registre um adiamento",
         "RF-BKO-ACAO-005: cita regras ou requisitos de IDF (telas: FichaFamilia); se a tela só fecha com esse módulo, registre um adiamento",
@@ -65,33 +62,26 @@
         "RF-BKO-CATBASE-005: cita regras ou requisitos de ALI (telas: Catalogo); se a tela só fecha com esse módulo, registre um adiamento",
         "RF-BKO-CATBASE-006: cita regras ou requisitos de ALI (telas: Catalogo); se a tela só fecha com esse módulo, registre um adiamento"
       ],
-      "resumo": "0 de 0 cenários ligados a um estado"
+      "resumo": "166 de 166 cenários ligados a um estado"
     },
     {
       "chave": "dados",
       "titulo": "Dados de exemplo do módulo, válidos contra o contrato",
-      "bloqueios": [
-        "não existe 01-requisitos-funcionais/_artefatos/dados-de-exemplo/05-backoffice.json"
-      ],
+      "bloqueios": [],
       "avisos": [],
-      "resumo": "0 de 19 consultas com resposta de exemplo"
+      "resumo": "20 de 20 consultas com resposta de exemplo"
     },
     {
       "chave": "specs",
       "titulo": "Specs geradas e verificadas",
-      "bloqueios": [
-        "specs não geradas: `python3 -I 11-especificacoes/_ferramentas/especificacao.py gerar 05-backoffice`"
-      ],
+      "bloqueios": [],
       "avisos": [],
       "resumo": ""
     },
     {
       "chave": "config",
       "titulo": "Configuração da auditoria fechada (suítes, roteiro, o que é nativo)",
-      "bloqueios": [
-        "não existe 06-qualidade/auditorias-de-desenvolvimento/05-backoffice/config.json",
-        "não existe roteiro de captura em 06-qualidade/auditorias-de-desenvolvimento/05-backoffice"
-      ],
+      "bloqueios": [],
       "avisos": [],
       "resumo": ""
     },
