@@ -24,7 +24,8 @@ describe("operators' pool (ADR-0060)", () => {
       EnabledMfas: ['SOFTWARE_TOKEN_MFA'],
       WebAuthnUserVerification: 'required',
       WebAuthnFactorConfiguration: 'MULTI_FACTOR_WITH_USER_VERIFICATION',
-      WebAuthnRelyingPartyID: 'mfp-dev-backoffice.auth.us-east-1.amazoncognito.com',
+      // A prefix domain here fails the creation of the pool, which comes before its domain; unset, it is the default.
+      WebAuthnRelyingPartyID: Match.absent(),
       Policies: { SignInPolicy: { AllowedFirstAuthFactors: ['PASSWORD', 'WEB_AUTHN'] } },
     });
   });
