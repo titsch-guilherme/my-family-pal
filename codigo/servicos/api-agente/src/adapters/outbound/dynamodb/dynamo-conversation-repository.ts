@@ -162,13 +162,13 @@ export class DynamoConversationRepository implements ConversationRepository {
   }
 
   /**
-   * Messages first: if it stops halfway, the conversation is still listed and a new attempt finishes the job. Then once
-   * more, for an answer that was written in between; without the conversation, none is written anymore.
+   * What it holds first: if it stops halfway, the conversation is still listed and a new attempt finishes the job. Then
+   * once more, for an answer that was written in between; without the conversation, none is written anymore.
    */
   async delete(userId: string, conversationId: string): Promise<void> {
-    await this.#deleteKeys(await this.#keys(messagesKey(userId, conversationId), 'MSG#'));
+    await this.#deleteKeys(await this.#heldKeys(userId, conversationId));
     await this.#deleteKeys([{ PK: userKey(userId), SK: conversationKey(conversationId) }]);
-    await this.#deleteKeys(await this.#keys(messagesKey(userId, conversationId), 'MSG#'));
+    await this.#deleteKeys(await this.#heldKeys(userId, conversationId));
   }
 
   async deleteAll(userId: string): Promise<void> {
@@ -337,6 +337,15 @@ export class DynamoConversationRepository implements ConversationRepository {
 
   async #get<T>(Key: Key): Promise<T | undefined> {
     return ((await this.#client.send(new GetCommand({ TableName: this.#tableName, Key, ConsistentRead: true }))) as { Item?: T }).Item;
+  }
+
+  /** The messages, and the actions proposed in it: they carry names of people. Actions are few, for the `ttl` removes them. */
+  async #heldKeys(userId: string, conversationId: string): Promise<Key[]> {
+    const [messages, actions] = await Promise.all([
+      this.#keys(messagesKey(userId, conversationId), 'MSG#'),
+      this.#queryAll<Key & Pick<PendingAction, 'conversationId'>>(userKey(userId), 'ACTION#', 'PK, SK, conversationId'),
+    ]);
+    return [...messages, ...actions.filter((action) => action.conversationId === conversationId)];
   }
 
   #keys(PK: string, prefix: string): Promise<Key[]> {

@@ -186,7 +186,7 @@ describe('RF-IA-LIMITES-005 Como a confirmação acontece', () => {
     const chat = await setup(new ScriptedModel(cancelInvite));
     const { events } = await chat.send('cancela o convite do pedro');
     await chat.post('DeleteConversation', { conversationId: conversationOf(events) }, 'guilherme');
-    expect(await chat.touch(cardOf(events).pendingActionId)).toBe('cancelled');
+    expect(await chat.touch(cardOf(events).pendingActionId)).toBe('expired');
     expect(chat.commands()).toEqual([]);
   });
 });

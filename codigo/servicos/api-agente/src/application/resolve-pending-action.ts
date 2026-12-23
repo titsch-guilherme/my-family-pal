@@ -84,7 +84,7 @@ export const resolvePendingActionHandler = ({ members, conversations, commands, 
   /** The touch came after another one: the answer is what already happened. */
   const alreadyDecided = async (caller: Caller, action: PendingAction, decision: 'confirm' | 'reject'): Promise<Resolution> => {
     switch (action.state) {
-      // Replaced by another request, or its conversation was deleted.
+      // Replaced by another request.
       case 'pending':
       case 'cancelled':
         return { state: 'cancelled' };
@@ -105,7 +105,7 @@ export const resolvePendingActionHandler = ({ members, conversations, commands, 
   return async (caller: Caller, { pendingActionId, decision }: { readonly pendingActionId: string; readonly decision: 'confirm' | 'reject' }): Promise<Resolution> => {
     const { userId } = caller;
     const action = await conversations.findAction(userId, pendingActionId);
-    // Same answer for one that never existed, is of someone else, or is too old to be stored.
+    // Same answer for one that never existed, is of someone else, had its conversation deleted, or is too old to be stored.
     if (!action) return { state: 'expired' };
     if (action.state !== 'pending') return alreadyDecided(caller, action, decision);
     const now = clock.now();
