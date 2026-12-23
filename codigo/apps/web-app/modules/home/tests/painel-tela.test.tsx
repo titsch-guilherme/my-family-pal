@@ -292,6 +292,14 @@ describe('RF-INI-PAINEL-012 Cardápio da semana', () => {
 });
 
 describe('RF-INI-PASSOS-004 Guia por módulo', () => {
+  it('[RF-INI-RESUMO-002] C06 com o guia pedindo o primeiro cardápio, o aviso "Gerar cardápio" espera; sem o guia, ele aparece', async () => {
+    await renderHome({ state: 'vazio' });
+    const card = await guideCard();
+    await screen.findByText('Registre a primeira refeição');
+    expect(screen.queryByText('Ainda não há cardápio para esta semana')).toBeNull();
+    fireEvent.click(within(card).getByRole('button', { name: 'Dispensar' }));
+    expect(await screen.findByText('Ainda não há cardápio para esta semana')).toBeTruthy();
+  });
   it('[RF-INI-PASSOS-004] C01 Um guia por módulo na família nova: três abas, a primeira aberta', async () => {
     await renderHome({ state: 'vazio' });
     const card = await guideCard();

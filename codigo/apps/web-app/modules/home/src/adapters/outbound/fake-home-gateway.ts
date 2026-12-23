@@ -14,7 +14,6 @@ export const PROTOTYPE_TIME: Readonly<Record<string, readonly [number, number]>>
   vazio: [9, 0],
   guiaAlimentacao: [9, 0],
   guiaSaude: [9, 0],
-  acaoSemConexao: [9, 0],
   sequenciaZerada: [12, 0],
   nadaPendente: [12, 30],
   treinoEmAndamento: [18, 20],
@@ -35,9 +34,9 @@ const INVITE_FAILED = ['andamento', 'semConexao'];
 
 export function createFakeHomeGateway(latency = 150, variant: string | null = null): HomeGateway {
   const state = variant ?? 'andamento';
-  const { isNew } = panelState(state);
-  const alone = state === 'vazio' || state === 'acaoSemConexao';
-  const menu: WeekMenu | null = isNew ? null : { menuId: 'MENU-2026-12-07', weekStart: '2026-12-07', status: DRAFT.includes(state) ? 'draft' : 'approved', meals: FAKE_WEEK_MEALS };
+  const { isNew, noMenu } = panelState(state);
+  const alone = state === 'vazio';
+  const menu: WeekMenu | null = isNew || noMenu ? null : { menuId: 'MENU-2026-12-07', weekStart: '2026-12-07', status: DRAFT.includes(state) ? 'draft' : 'approved', meals: FAKE_WEEK_MEALS };
   return {
     myContext: () =>
       state === 'carregando'

@@ -31,6 +31,8 @@ type Today = MemberHealth['today']['state'];
 interface PanelState {
   /** Family still being set up: no menu; its guide shows. */
   readonly isNew?: boolean;
+  /** The family had menus before, and this week has none: the notice "Gerar cardápio". */
+  readonly noMenu?: boolean;
   readonly kcal: readonly [number, number];
   /** Meals logged today by Guilherme, Marina and Lia. */
   readonly logged: readonly [number, number, number];
@@ -47,7 +49,7 @@ const NEW: PanelState = { isNew: true, kcal: [0, 0], logged: [0, 0, 0], today: [
 
 const STATES: Readonly<Record<string, PanelState>> = {
   vazio: NEW,
-  acaoSemConexao: NEW,
+  acaoSemConexao: { ...ONGOING, noMenu: true, logged: [3, 3, 2] },
   guiaAlimentacao: { ...NEW, kcal: [320, 0], logged: [1, 0, 0] },
   guiaSaude: { ...NEW, today: ['scheduled', 'no_plan', 'no_plan'] },
   acimaDaMeta: { ...ONGOING, kcal: [2250, 1800], logged: [4, 4, 2] },
@@ -66,7 +68,7 @@ const macro = (consumedG: number, targetG: number | null): MacroToday => ({ cons
 
 export function fakeNutritionSummary(period: SummaryPeriod, state: string | null): HomeNutritionSummary {
   const s = panelState(state);
-  const target = [state === 'vazio' || state === 'guiaSaude' || state === 'acaoSemConexao' ? null : 2100, s.isNew ? null : 1800, null] as const;
+  const target = [state === 'vazio' || state === 'guiaSaude' ? null : 2100, s.isNew ? null : 1800, null] as const;
   const dates = datesOf(period);
   const member = (memberId: string, i: number): MemberNutrition => {
     const targetKcal = target[i] ?? null;
@@ -81,13 +83,13 @@ export function fakeNutritionSummary(period: SummaryPeriod, state: string | null
       days: dates.map((date, at) => {
         const ago = dates.length - 1 - at;
         const count = ago === 0 ? s.logged[i]! : past(ago);
-        return { date, plannedMeals: s.isNew ? [] : MEALS, loggedMeals: MEALS.slice(0, count), mealsComplete: count >= (s.isNew ? 3 : 4) };
+        return { date, plannedMeals: s.isNew || s.noMenu ? [] : MEALS, loggedMeals: MEALS.slice(0, count), mealsComplete: count >= (s.isNew || s.noMenu ? 3 : 4) };
       }),
     };
   };
   return {
     ...period,
-    members: IDS.slice(0, state === 'vazio' || state === 'acaoSemConexao' ? 1 : 3).map(member),
+    members: IDS.slice(0, state === 'vazio' ? 1 : 3).map(member),
     setup: s.isNew
       ? { adultsWithTargets: 1, adults: 2, recipesReady: 4, recipesRequired: 7, everHadMenu: false, loggedAnyMeal: s.logged[0] > 0 }
       : { adultsWithTargets: 2, adults: 2, recipesReady: 7, recipesRequired: 7, everHadMenu: true, loggedAnyMeal: true },

@@ -112,12 +112,17 @@ export function useHomeData(now: Date, launched: HomeLaunched) {
 
   const dismissed = useMemo(() => new Set(prefs.preferences.dismissedNotices.map((n) => n.key)), [prefs]);
   const menuOfWeek = menus.data?.find((m) => m?.weekStart === thisWeek) ?? null;
+  // While the guide asks for the family's first menu, the notice would ask for the same thing right under it: it waits for
+  // the first menu or for the guide to be dismissed (approved prototype, DIV-374).
+  const guideMayAskMenu = launched.menu && launched.recipes && launched.diary && !guideDismissed && menus.data !== undefined && !menuOfWeek;
+  const guideAsksMenu = guideMayAskMenu && nutrition.data?.setup.everHadMenu === false;
+  const waiting = (launched.menu && menus.data === undefined) || (isAdmin && invites.data === undefined) || (guideMayAskMenu && nutrition.data === undefined && !nutrition.isLoadingError);
   const notices = useMemo(
     () =>
-      (launched.menu && menus.data === undefined) || (isAdmin && invites.data === undefined)
+      waiting
         ? undefined
-        : noticeStack({ ...(isAdmin && invites.data ? { failedInvites: invites.data } : {}), ...(launched.menu ? { menu: menuOfWeek } : {}), weekStart: thisWeek }, dismissed),
-    [launched.menu, menus.data, invites.data, isAdmin, menuOfWeek, thisWeek, dismissed],
+        : noticeStack({ ...(isAdmin && invites.data ? { failedInvites: invites.data } : {}), ...(launched.menu && !guideAsksMenu ? { menu: menuOfWeek } : {}), weekStart: thisWeek }, dismissed),
+    [waiting, guideAsksMenu, launched.menu, invites.data, isAdmin, menuOfWeek, thisWeek, dismissed],
   );
 
   const shown = useMemo(() => (members.data && memberId ? panelMembers(members.data, memberId) : undefined), [members.data, memberId]);
