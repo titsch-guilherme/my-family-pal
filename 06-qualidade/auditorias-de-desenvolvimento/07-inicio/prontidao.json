@@ -1,9 +1,9 @@
 {
   "modulo": "07-inicio",
-  "sha": "8cc493c62",
-  "data": "2026-12-22T21:34:40",
+  "sha": "8058bc92c",
+  "data": "2026-12-22T21:35:02",
   "pronto": false,
-  "bloqueios": 4,
+  "bloqueios": 3,
   "secoes": [
     {
       "chave": "requisitos",
@@ -18,9 +18,7 @@
     {
       "chave": "prototipo",
       "titulo": "Protótipos: auditoria do gabarito (controles nativos, tamanho zero, vazamento, classes, estados)",
-      "bloqueios": [
-        "a auditoria do protótipo é anterior ao protótipo atual de: InicioPainel (rode de novo)"
-      ],
+      "bloqueios": [],
       "avisos": [],
       "resumo": "88 renderizações em 2 telas"
     },

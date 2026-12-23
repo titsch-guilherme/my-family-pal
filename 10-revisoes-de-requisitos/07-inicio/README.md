@@ -16,11 +16,11 @@ Registro das auditorias de prontidão e das rodadas de revisão holística do m�
 
 <!-- gerado:inicio -->
 
-_Seção gerada por `revisao_requisitos.py` em 2026-12-22T21:32:12. Não edite à mão._
+_Seção gerada por `revisao_requisitos.py` em 2026-12-22T21:34:43. Não edite à mão._
 
 ## Prontidão atual (2026-12-22)
 
-**9 de 27 RFs prontos para desenvolvimento (33.3%)**; 19 artefatos bloqueando.
+**1 de 27 RFs prontos para desenvolvimento (3.7%)**; 20 artefatos bloqueando.
 
 | Tipo | Total | Aprovados | Rejeitados na revisão |
 |---|---|---|---|
@@ -28,11 +28,12 @@ _Seção gerada por `revisao_requisitos.py` em 2026-12-22T21:32:12. Não edite �
 | Pergunta em aberto | 26 | 11 | 0 |
 | ADR | 6 | 6 | 0 |
 | Componente | 16 | 16 | 0 |
-| Tela | 2 | 1 | 0 |
+| Tela | 2 | 0 | 0 |
 
 Principais bloqueios:
 
 - Tela InicioPainel — alterada depois da aprovação (18 RF)
+- Tela Inicio — alterada depois da aprovação (13 RF)
 - INI-P-25 — O que acontece com os requisitos do Início atual que o painel contradiz (`RF-INI-PASSOS-00 — a confirmar (2 RF)
 - INI-P-18 — O plano **por estrutura** (o modelo padrão) tem dias livres. Quando "hoje" é dia de treino — a confirmar (1 RF)
 - INI-P-19 — A sequência olha dias passados. O que vale quando o plano mudou depois, ou quando o regist — a confirmar (1 RF)
@@ -41,7 +42,6 @@ Principais bloqueios:
 - INI-P-23 — Tocar em "Semana de treinos" abriria um histórico de treinos, tela que não existe. Para on — a confirmar (1 RF)
 - INI-P-24 — Dia completo e Sequência dependem de Alimentação e de Saúde. O que mostram quando uma falh — a confirmar (1 RF)
 - INI-P-26 — A tela de exemplo mostrava "4 de 9 receitas", mas o guia do cardápio pede 2 + 3 + 2. Qual  — a confirmar (1 RF)
-- RF-INI-PAINEL-004 — Widget Treino de hoje — alterado depois da aprovação (1 RF)
 
 ## Auditorias
 
@@ -57,6 +57,7 @@ Principais bloqueios:
 
 | Rodada | Gerada | Registrada | Revisor | Aprovados | Rejeitados | Pendentes |
 |---|---|---|---|---|---|---|
+| [2026-12-22-r11](revisoes/2026-12-22-r11/) | 2026-12-22 | — | — | — | — | — |
 | [2026-12-20-r10](revisoes/2026-12-20-r10/) | 2026-12-20 | 2026-12-20 | Guilherme | 38 | 0 | 0 |
 | [2026-12-20-r09](revisoes/2026-12-20-r09/) | 2026-12-20 | — | — | — | — | — |
 | [2026-12-14-r08](revisoes/2026-12-14-r08/) | 2026-12-14 | 2026-12-14 | Guilherme | 2 | 0 | 0 |
