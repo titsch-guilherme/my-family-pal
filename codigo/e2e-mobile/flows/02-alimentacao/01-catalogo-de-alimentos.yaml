@@ -13,7 +13,18 @@ onFlowComplete:
 # de "Iogurte natural integral".
 #
 # Cobre (requisito · caso), como registra a matriz de cobertura do módulo:
-#   (a confirmar quando a jornada rodar inteira)
+#   RF-ALI-ALIMENTO-001 · C01, C02 e C03
+#   RF-ALI-ALIMENTO-003 · C01
+#   RF-ALI-ALIMENTO-005 · C01, C02 e C03
+#   RF-ALI-ALIMENTO-006 · C02
+#   RF-ALI-ALIMENTO-007 · C01
+#   RF-ALI-ALIMENTO-010 · C03
+#   RF-ALI-ALIMENTO-011 · C01
+#   RF-ALI-ALIMENTO-012 · C01 e C02
+#   RF-ALI-ALIMENTO-013 · C02 e C03
+#   RF-ALI-ALIMENTO-014 · C01
+#   RF-ALI-ALIMENTO-015 · C01 e C02
+#   RF-ALI-ALIMENTO-016 · C01
 
 # Pré-voo: conta de teste vazia; entra, aceita os termos e cria a família.
 - runScript:
