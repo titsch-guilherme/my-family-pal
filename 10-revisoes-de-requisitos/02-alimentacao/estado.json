@@ -1,6 +1,6 @@
 {
   "modulo": "02-alimentacao",
-  "atualizado": "2026-12-19T23:27:12",
+  "atualizado": "2026-12-22T21:43:13",
   "itens": {
     "MOD:02-alimentacao": {
       "tipo": "MOD",
@@ -7634,6 +7634,12 @@
         "em": "2026-12-19T14:14:53",
         "confirmado_por": "Guilherme, thread da alimentação, 2026-12-19 19:13 UTC: \"Ok, r19 aprovado\""
       }
+    },
+    {
+      "rodada": "2026-12-22-r20",
+      "gerada_em": "2026-12-22T21:43:13",
+      "itens": 268,
+      "registrada_em": null
     }
   ],
   "auditorias": [
@@ -7715,6 +7721,27 @@
         "ART": 7,
         "CT": 77,
         "TELA": 7,
+        "FLUXO": 3,
+        "COMP": 30,
+        "ADR": 14
+      }
+    },
+    {
+      "data": "2026-12-22",
+      "gerado_em": "2026-12-22T21:39:25",
+      "total_rf": 79,
+      "prontos": 51,
+      "percentual": 64.6,
+      "bloqueios": 17,
+      "arquivo": "2026-12-22-auditoria.html",
+      "aprovados": {
+        "MOD": 0,
+        "PQ": 36,
+        "RF": 77,
+        "CAP": 4,
+        "ART": 7,
+        "CT": 77,
+        "TELA": 5,
         "FLUXO": 3,
         "COMP": 30,
         "ADR": 14
