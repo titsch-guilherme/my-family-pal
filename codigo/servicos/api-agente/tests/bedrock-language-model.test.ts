@@ -90,6 +90,16 @@ describe('BedrockLanguageModel', () => {
     expect((await run([{ messageStop: { stopReason } }, metadata])).received).toMatchObject([{ type: 'end', stop }]);
   });
 
+  it('does not send a blank text back', async () => {
+    const { received } = await run([
+      { contentBlockDelta: { contentBlockIndex: 0, delta: { text: '\n\n' } } },
+      { contentBlockStart: { contentBlockIndex: 1, start: { toolUse: { toolUseId: 'c', name: 'get_family' } } } },
+      { messageStop: { stopReason: 'tool_use' } },
+      metadata,
+    ]);
+    expect(received.at(-1)).toMatchObject({ blocks: [{ type: 'tool_call', id: 'c' }] });
+  });
+
   it('a call whose arguments were cut does not go on', async () => {
     const cut = [
       { contentBlockStart: { contentBlockIndex: 0, start: { toolUse: { toolUseId: 'c', name: 'get_family' } } } },

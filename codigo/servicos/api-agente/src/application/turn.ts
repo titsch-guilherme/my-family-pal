@@ -95,9 +95,9 @@ class ToolGate {
   }
 
   /** Answers to one round of calls, in order, or the limit that ends the request. Queries of a round run together. */
-  async run(calls: readonly ToolCall[]): Promise<{ readonly answers: readonly ToolAnswer[]; readonly unavailable: boolean; readonly drafts: readonly ActionDraft[] } | { readonly cut: TurnLimit }> {
+  async run(calls: readonly ToolCall[]): Promise<{ readonly answers: readonly ToolAnswer[]; readonly unavailable: boolean; readonly drafts: readonly ActionDraft[] } | { readonly cut: TurnLimit; readonly tool: string }> {
     const pending: Array<Promise<ToolOutcome> | string> = [];
-    let invalid = false;
+    let invalid: string | undefined;
     // The whole round is decided before anything goes out: a round that ends the request calls no service.
     const accepted: Array<() => void> = [];
     for (const call of calls) {
@@ -107,12 +107,12 @@ class ToolGate {
       const previous = this.#answered.get(key);
       if (!tool || problems.length > 0) {
         this.#log.record('tool.blocked', { tool: tool?.name ?? 'unknown', reason: tool ? 'invalid_args' : 'not_offered' });
-        invalid = true;
+        invalid = tool?.name ?? 'unknown';
         pending.push(`Not executed. ${problems.join(' ')}`);
       } else if (previous) {
         this.#log.record('tool.blocked', { tool: tool.name, reason: 'repeated' });
         this.#repeats += 1;
-        if (this.#repeats > 1) return { cut: 'repeatedCall' };
+        if (this.#repeats > 1) return { cut: 'repeatedCall', tool: tool.name };
         pending.push(previous);
       } else if (this.#closed.has(tool.name)) {
         this.#log.record('tool.blocked', { tool: tool.name, reason: 'refused_before' });
@@ -124,8 +124,10 @@ class ToolGate {
         pending.push(promise);
       }
     }
-    if (invalid) this.#invalidRounds += 1;
-    if (this.#invalidRounds > 1) return { cut: 'invalidCall' };
+    if (invalid) {
+      this.#invalidRounds += 1;
+      if (this.#invalidRounds > 1) return { cut: 'invalidCall', tool: invalid };
+    }
     for (const go of accepted) go();
 
     const outcomes = await Promise.all(pending);
@@ -164,8 +166,8 @@ export const runTurn = async (deps: TurnDeps, input: TurnInput): Promise<TurnRes
   let modelCalls = 0;
   let toolCalls = 0;
 
-  const cut = (limit: TurnLimit): TurnEnd => {
-    log.record('turn.limited', { limit, model_calls: modelCalls, tool_calls: toolCalls });
+  const cut = (limit: TurnLimit, tool?: string): TurnEnd => {
+    log.record('turn.limited', { limit, ...(tool ? { tool } : {}), model_calls: modelCalls, tool_calls: toolCalls });
     return failed(NOTICES.attempts);
   };
 
@@ -198,11 +200,11 @@ export const runTurn = async (deps: TurnDeps, input: TurnInput): Promise<TurnRes
             checkSignals();
             return event;
           }
-          if (stopped.aborted) break;
+          // Counted below, like any call cut halfway.
+          if (stopped.aborted) throw new ModelError(false);
           received += event.delta.length;
           for (const delta of text.add(event.delta)) emit({ type: 'text.delta', messageId, ...delta });
         }
-        checkSignals();
         throw new ModelError(true);
       } catch (error) {
         if (error instanceof TurnEnd) throw error;
@@ -231,7 +233,7 @@ export const runTurn = async (deps: TurnDeps, input: TurnInput): Promise<TurnRes
     const draft = 'drafts' in round && round.drafts.length === 1 ? round.drafts[0] : undefined;
     const wrong = 'cut' in round || (!draft && round.answers.some((answer) => answer.failed));
     emit({ type: 'tool.finished', messageId, state: wrong ? 'failed' : 'done' });
-    if ('cut' in round) throw cut(round.cut);
+    if ('cut' in round) throw cut(round.cut, round.tool);
     checkSignals();
     if (round.unavailable) {
       log.record('turn.failed', { reason: 'service_unavailable' });

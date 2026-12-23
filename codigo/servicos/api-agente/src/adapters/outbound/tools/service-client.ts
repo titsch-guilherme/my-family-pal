@@ -8,6 +8,8 @@ const TIMEOUT_MS = 5_000;
 /** A command writes and may call others: cutting it early leaves the person without knowing what happened. */
 const COMMAND_TIMEOUT_MS = 15_000;
 const RETRIES = 1;
+/** Short wait before the repetition (ADR-0063 §3). */
+const RETRY_WAIT_MS = 200;
 
 /** Which conversation a call comes from, for the services to record (RNF-AGENTE-SEG-016). */
 const CONVERSATION_HEADER = 'x-conversation-id';
@@ -70,6 +72,7 @@ export class ServiceClient {
   /** Repeats once on a temporary error (RNF-AGENTE-CUSTOS-003). */
   async #call(url: string, init: RequestInit, timeoutMs: number): Promise<ServiceOutcome> {
     for (let attempt = 0; attempt <= RETRIES; attempt += 1) {
+      if (attempt > 0) await new Promise((resolve) => setTimeout(resolve, RETRY_WAIT_MS));
       const response = await this.#fetchOnce(url, init, timeoutMs);
       if (response?.ok) {
         // The timeout also covers the body: a cut or invalid one is a temporary error like any other.

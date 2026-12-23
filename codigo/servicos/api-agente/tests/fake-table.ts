@@ -59,6 +59,8 @@ export class FakeTable {
   items: Item[];
   readonly pageSize: number;
   refuseNext = 0;
+  /** Writes refused because another one of the same item is in progress. */
+  conflicts = 0;
   failMessagesDelete = false;
 
   constructor(items: Item[], pageSize = 100) {
@@ -90,6 +92,11 @@ export class FakeTable {
   #write(writes: Write[], errorName: string): unknown {
     const keyOf = ({ Put, Update }: Write): Item => (Put?.Item ?? Update?.Key) as Item;
     const current = (write: Write) => this.items.find((item) => item.PK === keyOf(write).PK && item.SK === keyOf(write).SK);
+    if (this.conflicts > 0) {
+      this.conflicts -= 1;
+      const name = errorName === 'TransactionCanceledException' ? errorName : 'TransactionConflictException';
+      throw Object.assign(new Error('conflict'), { name, CancellationReasons: writes.map(() => ({ Code: 'TransactionConflict' })) });
+    }
     const reasons = writes.map((write) => {
       const { ConditionExpression, ...names } = (write.Put ?? write.Update) as Update;
       return { Code: !ConditionExpression || holds(ConditionExpression, current(write) ?? {}, names) ? 'None' : 'ConditionalCheckFailed' };
