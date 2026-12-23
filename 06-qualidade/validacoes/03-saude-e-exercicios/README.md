@@ -75,7 +75,7 @@ Registros: 53 de 56 RFs; a revalidar: 44.
 |---|---|---|---|---|---|
 | RF-SAU-TREINO-001 | Listar os treinos do membro | automatizado ⚠ revalidar (7 artefato(s)) | 15/15 | E9 2026-12-17 `b78968c` Local (JVM, Gradle): passou | [RF-SAU-TREINO-001.md](treinos/RF-SAU-TREINO-001.md) |
 | RF-SAU-TREINO-002 | Ver treino | automatizado ⚠ revalidar (7 artefato(s)) | 5/5 | E9 2026-12-17 `b78968c` Local (JVM, Gradle): passou | [RF-SAU-TREINO-002.md](treinos/RF-SAU-TREINO-002.md) |
-| RF-SAU-TREINO-003 | Criar treino | automatizado | 47/47 | E13 2026-12-23 `4a103ff` Local Linux (nuvem): Vitest (serviço: command-side 245, query-side 100; web-app: workouts 301, goals 116, ui-web 92), teclado e capturas no Chromium: passou | [RF-SAU-TREINO-003.md](treinos/RF-SAU-TREINO-003.md) |
+| RF-SAU-TREINO-003 | Criar treino | automatizado | 47/47 | E14 2026-12-23 `463103d` Local Linux (nuvem): Vitest (web-app: workouts 304, goals 116, ui-web 92), teclado 16 e capturas no Chromium: passou | [RF-SAU-TREINO-003.md](treinos/RF-SAU-TREINO-003.md) |
 | RF-SAU-TREINO-004 | Editar treino | automatizado ⚠ revalidar (7 artefato(s)) | 6/6 | E9 2026-12-17 `b78968c` Local (JVM, Gradle): passou | [RF-SAU-TREINO-004.md](treinos/RF-SAU-TREINO-004.md) |
 | RF-SAU-TREINO-005 | Excluir treino | automatizado ⚠ revalidar (6 artefato(s)) | 6/6 | E9 2026-12-17 `b78968c` Local (JVM, Gradle): passou | [RF-SAU-TREINO-005.md](treinos/RF-SAU-TREINO-005.md) |
 | RF-SAU-TREINO-006 | Plano semanal de treinos | automatizado ⚠ revalidar (8 artefato(s)) | 23/23 | E9 2026-12-17 `b78968c` Local (JVM, Gradle): passou | [RF-SAU-TREINO-006.md](treinos/RF-SAU-TREINO-006.md) |
