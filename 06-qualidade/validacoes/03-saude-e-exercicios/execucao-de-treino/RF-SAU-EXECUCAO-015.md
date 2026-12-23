@@ -55,13 +55,32 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Cartão Continuar |  |  |  |  |  |  |
-| C02 Onde não aparece |  |  |  |  |  |  |
-| C03 Descanso correndo |  |  |  |  |  |  |
-| C04 Pausado |  |  |  |  |  |  |
-| C05 Tela larga |  |  |  |  |  |  |
-| C06 Sessão de outro membro |  |  |  |  |  |  |
-| C07 Leitor de tela |  |  |  |  |  |  |
+| C01 Cartão Continuar | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-015.test.tsx` | Local (Vitest) | E1 | passou |
+| C01 Cartão Continuar | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/shell/tests/navegacao-principal.test.tsx` | Local (Vitest) | E1 | passou |
+| C01 Cartão Continuar | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (Chromium) | E1 | passou |
+| C01 Cartão Continuar | and | N/A | N/A — ainda sem código: o teste entra no PR da plataforma que implementar | — | — | — |
+| C01 Cartão Continuar | ios | N/A | N/A — ainda sem código: o teste entra no PR da plataforma que implementar | — | — | — |
+| C02 Onde não aparece | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-015.test.tsx` | Local (Vitest) | E1 | passou |
+| C02 Onde não aparece | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/shell/tests/navegacao-principal.test.tsx` | Local (Vitest) | E1 | passou |
+| C02 Onde não aparece | and | N/A | N/A — ainda sem código: o teste entra no PR da plataforma que implementar | — | — | — |
+| C02 Onde não aparece | ios | N/A | N/A — ainda sem código: o teste entra no PR da plataforma que implementar | — | — | — |
+| C03 Descanso correndo | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-015.test.tsx` | Local (Vitest) | E1 | passou |
+| C03 Descanso correndo | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (Chromium) | E1 | passou |
+| C03 Descanso correndo | and | N/A | N/A — ainda sem código: o teste entra no PR da plataforma que implementar | — | — | — |
+| C03 Descanso correndo | ios | N/A | N/A — ainda sem código: o teste entra no PR da plataforma que implementar | — | — | — |
+| C04 Pausado | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-015.test.tsx` | Local (Vitest) | E1 | passou |
+| C04 Pausado | and | N/A | N/A — ainda sem código: o teste entra no PR da plataforma que implementar | — | — | — |
+| C04 Pausado | ios | N/A | N/A — ainda sem código: o teste entra no PR da plataforma que implementar | — | — | — |
+| C05 Tela larga | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/shell/tests/navegacao-principal.test.tsx` | Local (Vitest) | E1 | passou |
+| C05 Tela larga | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (Chromium) | E1 | passou |
+| C05 Tela larga | and | N/A | N/A — ainda sem código: o teste entra no PR da plataforma que implementar | — | — | — |
+| C05 Tela larga | ios | N/A | N/A — ainda sem código: o teste entra no PR da plataforma que implementar | — | — | — |
+| C06 Sessão de outro membro | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-015.test.tsx` | Local (Vitest) | E1 | passou |
+| C06 Sessão de outro membro | and | N/A | N/A — ainda sem código: o teste entra no PR da plataforma que implementar | — | — | — |
+| C06 Sessão de outro membro | ios | N/A | N/A — ainda sem código: o teste entra no PR da plataforma que implementar | — | — | — |
+| C07 Leitor de tela | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-015.test.tsx` | Local (Vitest) | E1 | passou |
+| C07 Leitor de tela | and | N/A | N/A — ainda sem código: o teste entra no PR da plataforma que implementar | — | — | — |
+| C07 Leitor de tela | ios | N/A | N/A — ainda sem código: o teste entra no PR da plataforma que implementar | — | — | — |
 
 ## 2. Execuções
 
@@ -69,6 +88,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
+| E1 | 2026-12-23 | `da03318d4` | Local Linux (nuvem): Vitest (web-app: workouts 310, shell 138, ui-web 94, web-navigation 56), teclado 16 e capturas no Chromium | passou | branch `claude/cartao-continuar` (TRE-04, cartão Continuar no web); PR a abrir |
 
 ## 3. RNF verificados junto
 

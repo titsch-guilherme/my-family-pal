@@ -10,7 +10,7 @@ atualizado: 2026-12-23
 
 Índice **gerado** por `validacao.py indice` (não edite à mão). Um registro por RF, na pasta da capacidade. Formato e processo: [`06-qualidade/validacoes`](../README.md).
 
-Registros: 53 de 56 RFs; a revalidar: 44.
+Registros: 54 de 56 RFs; a revalidar: 44.
 
 ### `execucao-de-treino`
 
@@ -29,7 +29,7 @@ Registros: 53 de 56 RFs; a revalidar: 44.
 | RF-SAU-EXECUCAO-011 | Pausar e retomar o treino | em andamento | 13/16 | E8 2026-12-17 `b78968c` Local (JVM, Gradle): passou | [RF-SAU-EXECUCAO-011.md](execucao-de-treino/RF-SAU-EXECUCAO-011.md) |
 | RF-SAU-EXECUCAO-012 | Indicação de aumentar, manter ou diminuir a carga | em andamento | 19/24 | E6 2026-12-17 `b78968c` Local (JVM, Gradle): passou | [RF-SAU-EXECUCAO-012.md](execucao-de-treino/RF-SAU-EXECUCAO-012.md) |
 | RF-SAU-EXECUCAO-013 | Carga na unidade do usuário | em andamento | 22/22 | E2 2026-12-19 `39aa33f` Local (Vitest): passou | [RF-SAU-EXECUCAO-013.md](execucao-de-treino/RF-SAU-EXECUCAO-013.md) |
-| RF-SAU-EXECUCAO-015 | Treino em andamento à vista nas telas principais | não iniciado | — | — | — |
+| RF-SAU-EXECUCAO-015 | Treino em andamento à vista nas telas principais | em andamento | 26/26 | E1 2026-12-23 `da03318` Local Linux (nuvem): Vitest (web-app: workouts 310, shell 138, ui-web 94, web-navigation 56), teclado 16 e capturas no Chromium: passou | [RF-SAU-EXECUCAO-015.md](execucao-de-treino/RF-SAU-EXECUCAO-015.md) |
 
 ### `exercicios`
 

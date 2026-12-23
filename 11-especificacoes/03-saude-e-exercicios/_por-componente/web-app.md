@@ -83,7 +83,7 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 | 33 | RF-SAU-EXECUCAO-010 | Sessão guiada de um dependente | [spec](../execucao-de-treino/RF-SAU-EXECUCAO-010/web-app.md) | a atualizar | pronta |  |
 | 34 | RF-SAU-EXECUCAO-011 | Pausar e retomar o treino | [spec](../execucao-de-treino/RF-SAU-EXECUCAO-011/web-app.md) | a fazer | pronta |  |
 | 35 | RF-SAU-EXECUCAO-012 | Indicação de aumentar, manter ou diminuir a carga | [spec](../execucao-de-treino/RF-SAU-EXECUCAO-012/web-app.md) | a fazer | pronta |  |
-| 36 | RF-SAU-EXECUCAO-015 | Treino em andamento à vista nas telas principais | [spec](../execucao-de-treino/RF-SAU-EXECUCAO-015/web-app.md) | a fazer | pronta |  |
+| 36 | RF-SAU-EXECUCAO-015 | Treino em andamento à vista nas telas principais | [spec](../execucao-de-treino/RF-SAU-EXECUCAO-015/web-app.md) | em implementação | pronta |  |
 | 37 | RF-SAU-OBJETIVO-001 | Listar e ver os objetivos do membro | [spec](../objetivos/RF-SAU-OBJETIVO-001/web-app.md) | a atualizar | pronta |  |
 | 38 | RF-SAU-OBJETIVO-002 | Criar objetivo | [spec](../objetivos/RF-SAU-OBJETIVO-002/web-app.md) | a atualizar | pronta |  |
 | 39 | RF-SAU-OBJETIVO-003 | Ver andamento do objetivo | [spec](../objetivos/RF-SAU-OBJETIVO-003/web-app.md) | a atualizar | pronta |  |
