@@ -62,6 +62,9 @@ export function useMenuContext() {
     queryKey: menuKeys.context,
     queryFn: ({ signal }) => untilFamily(() => gateway.getContext({ signal }), signal),
     staleTime: (query) => (query.state.data ? 60_000 : 0),
+    // `meta.household`: the context holds the members, so the family module reads it again after a change in the family
+    // (its `settle`); a dependent created in Família shows here without waiting for the 60 s (review of PR 427).
+    meta: { household: true },
   });
   return !context.data && context.isFetching ? ({ ...context, isPending: true } as typeof context) : context;
 }

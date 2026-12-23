@@ -2,7 +2,7 @@
 // A family created after the menu remote was loaded (E2E against dev, 2026-12-18): "Não foi possível carregar" until a
 // reload. The context now asks again while it has no family, and "Tentar de novo" asks for the context.
 import { cleanup, fireEvent, screen } from '@testing-library/react';
-import { afterEach, describe, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { createFakeMenuGateway, createFakeMenuState } from '../src/adapters/outbound/fake-menu-gateway.ts';
 import { renderMenu } from './harness.tsx';
 
@@ -29,5 +29,13 @@ describe('RF-ALI-CARDAPIO-001 o cardápio abre com a família criada depois de o
     created = true;
     fireEvent.click(screen.getByRole('button', { name: 'Tentar de novo' }));
     await screen.findByText('Esta semana');
+  });
+
+  it('[RF-ALI-CARDAPIO-001] o contexto guarda os membros: Família o lê de novo depois de uma mudança na família (meta.household, revisão do PR 427)', async () => {
+    const h = await renderMenu('/menu');
+    await screen.findByText('Esta semana');
+    const reads = h.calls.getContext.mock.calls.length;
+    await h.client.invalidateQueries({ predicate: (query) => query.meta?.['household'] === true });
+    expect(h.calls.getContext.mock.calls.length).toBeGreaterThan(reads);
   });
 });

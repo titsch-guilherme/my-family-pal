@@ -47,4 +47,12 @@ describe('RF-ALI-ALIMENTO-001 a lista abre com a família criada depois de o mó
     expect(await untilFamily(never, undefined, [0, 0])).toBeNull();
     expect(never).toHaveBeenCalledTimes(3);
   });
+
+  it('[RF-ALI-ALIMENTO-001] o contexto guarda os membros: Família o lê de novo depois de uma mudança na família (meta.household, revisão do PR 427)', async () => {
+    const h = await renderFoods('/foods');
+    await screen.findByText('Da família (3)');
+    const reads = h.calls.getContext.mock.calls.length;
+    await h.client.invalidateQueries({ predicate: (query) => query.meta?.['household'] === true });
+    expect(h.calls.getContext.mock.calls.length).toBeGreaterThan(reads);
+  });
 });
