@@ -24,6 +24,6 @@ it('shows the error with "Tentar de novo", and the list once the read works', as
   await click('Tentar de novo');
   expect((await screen.findByRole('alert')).textContent).toContain('Não foi possível carregar');
   await click('Tentar de novo');
-  expect(await screen.findByRole('list', { name: 'Dias do plano' })).toBeTruthy();
+  expect(await screen.findByRole('list', { name: 'Dias do plano de treino' })).toBeTruthy();
   expect(screen.queryByRole('alert')).toBeNull();
 });
