@@ -580,7 +580,9 @@ private fun DockButtons(content: @Composable () -> Unit, nutri: Boolean = false)
         val min = (if (nutri) 280.dp else 220.dp).roundToPx().coerceAtMost(constraints.maxWidth)
         val placeables = measurables.mapIndexed { i, m ->
             val own = if (nutri && i < measurables.lastIndex) 0 else min
-            m.measure(constraints.copy(minWidth = own, minHeight = 0))
+            // A button that asks for the whole width (fillMaxWidth, for the compact dock) still hugs its label here.
+            val hug = maxOf(own, m.maxIntrinsicWidth(constraints.maxHeight)).coerceAtMost(constraints.maxWidth)
+            m.measure(constraints.copy(minWidth = own, maxWidth = hug, minHeight = 0))
         }
         val width = placeables.sumOf { it.width } + gap * (placeables.size - 1).coerceAtLeast(0)
         val height = placeables.maxOfOrNull { it.height } ?: 0

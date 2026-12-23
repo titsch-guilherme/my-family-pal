@@ -699,9 +699,24 @@ private fun QuickCaloriesScreen(mealName: String, busy: Boolean, error: ActionEr
             error = if (tried && !kcalOk) stringResource(R.string.add_food_quick_limit) else null,
         )
         MfpField(label = stringResource(R.string.add_food_description), value = name, onValueChange = { name = it }, optionalLabel = optional, help = stringResource(R.string.add_food_description_hint), maxLength = 60)
-        MfpField(label = stringResource(R.string.nutrition_carbs), value = carbs, onValueChange = { carbs = it }, optionalLabel = optional, kind = MfpFieldKind.Decimal, unit = "g", error = if (tried && !macroOk(carbs)) macroError else null)
-        MfpField(label = stringResource(R.string.nutrition_protein), value = protein, onValueChange = { protein = it }, optionalLabel = optional, kind = MfpFieldKind.Decimal, unit = "g", error = if (tried && !macroOk(protein)) macroError else null)
-        MfpField(label = stringResource(R.string.nutrition_fat), value = fat, onValueChange = { fat = it }, optionalLabel = optional, kind = MfpFieldKind.Decimal, unit = "g", error = if (tried && !macroOk(fat)) macroError else null)
+        val carbsField = @Composable { m: Modifier -> MfpField(label = stringResource(R.string.nutrition_carbs), value = carbs, onValueChange = { carbs = it }, modifier = m, optionalLabel = optional, kind = MfpFieldKind.Decimal, unit = "g", error = if (tried && !macroOk(carbs)) macroError else null) }
+        val proteinField = @Composable { m: Modifier -> MfpField(label = stringResource(R.string.nutrition_protein), value = protein, onValueChange = { protein = it }, modifier = m, optionalLabel = optional, kind = MfpFieldKind.Decimal, unit = "g", error = if (tried && !macroOk(protein)) macroError else null) }
+        val fatField = @Composable { m: Modifier -> MfpField(label = stringResource(R.string.nutrition_fat), value = fat, onValueChange = { fat = it }, modifier = m, optionalLabel = optional, kind = MfpFieldKind.Decimal, unit = "g", error = if (tried && !macroOk(fat)) macroError else null) }
+        if (mfpCompactWindow()) {
+            carbsField(Modifier)
+            proteinField(Modifier)
+            fatField(Modifier)
+        } else {
+            // Prototype `sx-fields` from 600 px: the macros in two columns, 16 apart.
+            Row(horizontalArrangement = Arrangement.spacedBy(16.dp), verticalAlignment = Alignment.Top) {
+                carbsField(Modifier.weight(1f))
+                proteinField(Modifier.weight(1f))
+            }
+            Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                fatField(Modifier.weight(1f))
+                Spacer(Modifier.weight(1f))
+            }
+        }
         if (error != null) MfpBanner(commandErrorText(error), tone = MfpTone.Danger)
     }
 }
