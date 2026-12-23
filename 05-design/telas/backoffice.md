@@ -82,7 +82,7 @@ Escolhas do desenho de 2026-12-22, aprovadas na rodada r07 do módulo 05 (DEC-94
 
 ### Pausa do assistente e confirmação a mais
 
-Escolhas do desenho de 2026-12-23, a confirmar na rodada r08 do módulo 05.
+Escolhas do desenho de 2026-12-23, aprovadas na rodada r08 do módulo 05.
 
 1. **Pausar e retomar na ficha da família:** no cartão "Assistente neste mês", num diálogo que escolhe a família toda ou um adulto. A lista e os alertas ficam na tela Uso do assistente, na aba "Pausas e alertas", e levam à ficha.
 2. **Confirmação por ferramenta numa aba "Confirmações"** da mesma tela, com o nível em vigor, os cartões de 30 dias e a marca "Para rever".
