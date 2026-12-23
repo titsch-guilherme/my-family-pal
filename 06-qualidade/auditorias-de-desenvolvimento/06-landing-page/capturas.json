@@ -391,8 +391,8 @@
       "descricao": "Endereço inexistente",
       "roteiro": "pagina-nao-encontrada",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3300: servidor desta worktree (pid 19085)",
-      "sha": "44e137e04",
-      "capturado_em": "2026-12-23T18:44:16",
+      "sha": "bc318c0e4",
+      "capturado_em": "2026-12-23T18:49:13",
       "origem": "playwright"
     },
     {
@@ -413,8 +413,8 @@
       "descricao": "Endereço inexistente sem prefixo: 404 em en-US",
       "roteiro": "pagina-nao-encontrada-en-us",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3300: servidor desta worktree (pid 19085)",
-      "sha": "44e137e04",
-      "capturado_em": "2026-12-23T18:44:21",
+      "sha": "bc318c0e4",
+      "capturado_em": "2026-12-23T18:49:18",
       "origem": "playwright"
     },
     {
@@ -435,8 +435,8 @@
       "descricao": "Endereço inexistente sem prefixo: 404 em en-US",
       "roteiro": "pagina-nao-encontrada-en-us",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3300: servidor desta worktree (pid 19085)",
-      "sha": "44e137e04",
-      "capturado_em": "2026-12-23T18:44:23",
+      "sha": "bc318c0e4",
+      "capturado_em": "2026-12-23T18:49:20",
       "origem": "playwright"
     },
     {
@@ -457,8 +457,8 @@
       "descricao": "Endereço inexistente",
       "roteiro": "pagina-nao-encontrada",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3300: servidor desta worktree (pid 19085)",
-      "sha": "44e137e04",
-      "capturado_em": "2026-12-23T18:44:18",
+      "sha": "bc318c0e4",
+      "capturado_em": "2026-12-23T18:49:15",
       "origem": "playwright"
     },
     {
@@ -502,6 +502,52 @@
       "origem": "playwright"
     },
     {
+      "arquivo": "web-inicio-aceito-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "LandingInicio",
+      "estado": "lista-de-espera",
+      "rfs": [
+        "RF-LND-COOKIES-001",
+        "RF-LND-COOKIES-002"
+      ],
+      "criterios": [
+        "RF-LND-COOKIES-001:C03",
+        "RF-LND-COOKIES-002:C03"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Página completa depois de aceitar a medição, aberta de novo: sem aviso",
+      "roteiro": "inicio-aceito",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3300: servidor desta worktree (pid 19085)",
+      "sha": "bc318c0e4",
+      "capturado_em": "2026-12-23T18:48:59",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-inicio-aceito-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "LandingInicio",
+      "estado": "lista-de-espera",
+      "rfs": [
+        "RF-LND-COOKIES-001",
+        "RF-LND-COOKIES-002"
+      ],
+      "criterios": [
+        "RF-LND-COOKIES-001:C03",
+        "RF-LND-COOKIES-002:C03"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Página completa depois de aceitar a medição, aberta de novo: sem aviso",
+      "roteiro": "inicio-aceito",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3300: servidor desta worktree (pid 19085)",
+      "sha": "bc318c0e4",
+      "capturado_em": "2026-12-23T18:49:03",
+      "origem": "playwright"
+    },
+    {
       "arquivo": "web-inicio-consentimento-compact.png",
       "tipo": "imagem",
       "plataforma": "web",
@@ -511,14 +557,18 @@
         "RF-LND-COOKIES-001",
         "RF-LND-COOKIES-002"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-LND-COOKIES-001:C01",
+        "RF-LND-COOKIES-001:C02",
+        "RF-LND-COOKIES-002:C01"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Primeira visita: aviso de cookies aberto",
       "roteiro": "inicio-consentimento",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3300: servidor desta worktree (pid 19085)",
-      "sha": "023c8d5bb",
-      "capturado_em": "2026-12-23T18:47:09",
+      "sha": "bc318c0e4",
+      "capturado_em": "2026-12-23T18:48:37",
       "origem": "playwright"
     },
     {
@@ -531,14 +581,18 @@
         "RF-LND-COOKIES-001",
         "RF-LND-COOKIES-002"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-LND-COOKIES-001:C01",
+        "RF-LND-COOKIES-001:C02",
+        "RF-LND-COOKIES-002:C01"
+      ],
       "tamanho": "large",
       "tema": "claro",
       "descricao": "Primeira visita: aviso de cookies aberto",
       "roteiro": "inicio-consentimento",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3300: servidor desta worktree (pid 19085)",
-      "sha": "023c8d5bb",
-      "capturado_em": "2026-12-23T18:47:12",
+      "sha": "bc318c0e4",
+      "capturado_em": "2026-12-23T18:48:40",
       "origem": "playwright"
     },
     {
@@ -741,8 +795,8 @@
       "descricao": "Painel de preferências aberto pelo rodapé, depois de aceitar a análise",
       "roteiro": "inicio-preferencias",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3300: servidor desta worktree (pid 19085)",
-      "sha": "44e137e04",
-      "capturado_em": "2026-12-23T18:43:33",
+      "sha": "bc318c0e4",
+      "capturado_em": "2026-12-23T18:48:43",
       "origem": "playwright"
     },
     {
@@ -761,8 +815,8 @@
       "descricao": "Painel de preferências aberto pelo rodapé, depois de aceitar a análise",
       "roteiro": "inicio-preferencias",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3300: servidor desta worktree (pid 19085)",
-      "sha": "44e137e04",
-      "capturado_em": "2026-12-23T18:43:37",
+      "sha": "bc318c0e4",
+      "capturado_em": "2026-12-23T18:48:46",
       "origem": "playwright"
     },
     {
@@ -772,17 +826,22 @@
       "tela": "LandingInicio",
       "estado": "recusado",
       "rfs": [
+        "RF-LND-COOKIES-001",
+        "RF-LND-COOKIES-002",
         "RF-LND-COOKIES-003",
         "RF-LND-COOKIES-006"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-LND-COOKIES-001:C03",
+        "RF-LND-COOKIES-002:C02"
+      ],
       "tamanho": "compact",
       "tema": "claro",
-      "descricao": "Página completa depois de recusar a medição",
+      "descricao": "Página completa depois de recusar a medição, aberta de novo: sem aviso",
       "roteiro": "inicio-recusado",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3300: servidor desta worktree (pid 19085)",
-      "sha": "44e137e04",
-      "capturado_em": "2026-12-23T18:43:39",
+      "sha": "bc318c0e4",
+      "capturado_em": "2026-12-23T18:48:51",
       "origem": "playwright"
     },
     {
@@ -792,17 +851,22 @@
       "tela": "LandingInicio",
       "estado": "recusado",
       "rfs": [
+        "RF-LND-COOKIES-001",
+        "RF-LND-COOKIES-002",
         "RF-LND-COOKIES-003",
         "RF-LND-COOKIES-006"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-LND-COOKIES-001:C03",
+        "RF-LND-COOKIES-002:C02"
+      ],
       "tamanho": "large",
       "tema": "claro",
-      "descricao": "Página completa depois de recusar a medição",
+      "descricao": "Página completa depois de recusar a medição, aberta de novo: sem aviso",
       "roteiro": "inicio-recusado",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3300: servidor desta worktree (pid 19085)",
-      "sha": "44e137e04",
-      "capturado_em": "2026-12-23T18:43:42",
+      "sha": "bc318c0e4",
+      "capturado_em": "2026-12-23T18:48:55",
       "origem": "playwright"
     },
     {
@@ -1074,6 +1138,52 @@
       "origem": "playwright"
     },
     {
+      "arquivo": "web-recursos-consentimento-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "LandingRecursos",
+      "estado": "consentimento",
+      "rfs": [
+        "RF-LND-COOKIES-001",
+        "RF-LND-COOKIES-002"
+      ],
+      "criterios": [
+        "RF-LND-COOKIES-001:C02",
+        "RF-LND-COOKIES-002:C04"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Navegou sem responder ao aviso: ele volta na próxima página",
+      "roteiro": "recursos-consentimento",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3300: servidor desta worktree (pid 19085)",
+      "sha": "bc318c0e4",
+      "capturado_em": "2026-12-23T18:49:06",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-recursos-consentimento-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "LandingRecursos",
+      "estado": "consentimento",
+      "rfs": [
+        "RF-LND-COOKIES-001",
+        "RF-LND-COOKIES-002"
+      ],
+      "criterios": [
+        "RF-LND-COOKIES-001:C02",
+        "RF-LND-COOKIES-002:C04"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Navegou sem responder ao aviso: ele volta na próxima página",
+      "roteiro": "recursos-consentimento",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3300: servidor desta worktree (pid 19085)",
+      "sha": "bc318c0e4",
+      "capturado_em": "2026-12-23T18:49:10",
+      "origem": "playwright"
+    },
+    {
       "arquivo": "web-recursos-large.png",
       "tipo": "imagem",
       "plataforma": "web",
@@ -1102,5 +1212,5 @@
       "origem": "playwright"
     }
   ],
-  "atualizado": "2026-12-23T18:47:17"
+  "atualizado": "2026-12-23T18:49:20"
 }

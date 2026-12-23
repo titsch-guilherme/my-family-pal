@@ -25,16 +25,16 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Cenário | `Não indexar` | `4972129057a1e4a9` | E1 |
 | RN | `RN-LND-INEXISTENTE-001` | `5370eed088a468c2` | E1 |
 | RN | `RN-LND-INEXISTENTE-002` | `3ed42a0df0e94e56` | E1 |
-| Tela | `landing-page/Landing404` | `7e46e6416334d513` | E2 |
+| Tela | `landing-page/Landing404` | `83bf7f996de10c48` | E3 |
 | Componente | `ActionDock` | `d67f7589857e9fd0` | E2 |
 | Componente | `Banner` | `ccded58ba9b878c6` | E1 |
 | Componente | `Button` | `14619664fcc3d575` | E1 |
 | Componente | `Checkbox` | `ea5728feccf3b51b` | E1 |
-| Componente | `ConsentBanner` | `96b2177a2d454a24` | E1 |
+| Componente | `ConsentBanner` | `c85a1a1f676141c0` | E3 |
 | Componente | `SiteFooter` | `71263947a27618fc` | E1 |
 | Componente | `SiteHeader` | `562c1669c8022c4b` | E1 |
 | Fluxo | `landing-page/01-visitante-ate-o-app` | `18bd8944295ad770` | E1 |
-| Fluxo | `landing-page/02-cookies-e-idioma` | `297cd5582911f113` | E1 |
+| Fluxo | `landing-page/02-cookies-e-idioma` | `8c37a4cf99e7b123` | E3 |
 
 ## 1. Critérios de aceite → testes
 
@@ -42,9 +42,9 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Endereço inexistente | land | unidade + UI (jsdom) | `codigo/apps/landing-page/tests/rf-lnd-inexistente.test.tsx` | Local (Vitest) | E2 | passou |
-| C02 Idioma do 404 | land | unidade + UI (jsdom) | `codigo/apps/landing-page/tests/rf-lnd-inexistente.test.tsx` | Local (Vitest) | E2 | passou |
-| C03 Não indexar | land | unidade + UI (jsdom) | `codigo/apps/landing-page/tests/rf-lnd-inexistente.test.tsx` | Local (Vitest) | E2 | passou |
+| C01 Endereço inexistente | land | unidade + UI (jsdom) | `codigo/apps/landing-page/tests/rf-lnd-inexistente.test.tsx` | Local (Vitest) | E3 | passou |
+| C02 Idioma do 404 | land | unidade + UI (jsdom) | `codigo/apps/landing-page/tests/rf-lnd-inexistente.test.tsx` | Local (Vitest) | E3 | passou |
+| C03 Não indexar | land | unidade + UI (jsdom) | `codigo/apps/landing-page/tests/rf-lnd-inexistente.test.tsx` | Local (Vitest) | E3 | passou |
 
 ## 2. Execuções
 
@@ -54,6 +54,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|
 | E1 | 2026-12-08 | `e2b9264` | Local macOS, Node 26, `pnpm --filter @mfp/landing-page test` (+ `@mfp/web-consent`) | passou (landing-page) | branch `claude/project-thread-c521po`; ainda sem CI nem PR |
 | E2 | 2026-12-23 | `228b1136b` | Nuvem (Linux), Vitest | passou (landing-page, infra) | branch `claude/project-thread-u1c1oo`; DIV-175: landing-page 177 testes e `codigo/infra/test/web-origins.test.ts` (regra `404-200` do Amplify); a resposta 404 em dev ainda não foi conferida |
+| E3 | 2026-12-23 | `bc318c0e4` | Nuvem (Linux), Vitest e Playwright (Chromium) | passou (landing-page) | branch `claude/project-thread-u1c1oo`; o protótipo só mudou a posição do aviso de cookies (DEC-1040); capturas refeitas, 100% do protótipo |
 
 ## 3. RNF verificados junto
 
@@ -68,6 +69,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 |---|---|---|---|---|---|
 | V1 | 2026-12-08 | validação inicial | C01, C02, C03 | — | E1 |
 | V2 | 2026-12-23 | Tela `landing-page/Landing404` d19552da→7e46e641; Componente `ActionDock` 8b6041c4→d67f7589 | C01, C02, C03 | — | E2 |
+| V3 | 2026-12-23 | Tela `landing-page/Landing404` 7e46e641→83bf7f99; Componente `ConsentBanner` 96b2177a→c85a1a1f; Fluxo `landing-page/02-cookies-e-idioma` 297cd558→8c37a4cf | C01, C02, C03 | — | E3 |
 
 ## 5. Critérios retirados
 
