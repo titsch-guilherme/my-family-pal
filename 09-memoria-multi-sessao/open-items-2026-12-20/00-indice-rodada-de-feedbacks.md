@@ -140,7 +140,7 @@ Registrados para depois, como combinado.
 
 ## Item novo fora da rodada (observabilidade)
 
-Pedido do Guilherme em 2026-12-20 (rodada própria O1 a O16, decisão O13 mudada). Não está no `gerar.py`: ao regerar o índice, inclua esta seção em `SECOES`.
+Pedido do Guilherme em 2026-12-20 (rodada própria O1 a O16, decisão O13 mudada). Não está no `gerar.py`, que só aceita os 69 itens congelados e reescreve este arquivo: ao regerar o índice, copie esta seção de volta à mão.
 
 | Item | Título | Situação | Onde está | Thread dona | Próximo passo | Arquivos de thread |
 |---|---|---|---|---|---|---|
@@ -148,7 +148,7 @@ Pedido do Guilherme em 2026-12-20 (rodada própria O1 a O16, decisão O13 mudada
 
 ## Item novo fora da rodada (alimentação, Módulo 02)
 
-Pedido do Guilherme em 2026-12-22, depois do congelamento; não conta nos 69. Não está no `gerar.py`: ao regerar o índice, inclua esta seção em `SECOES`.
+Pedido do Guilherme em 2026-12-22, depois do congelamento; não conta nos 69. Não está no `gerar.py`, que só aceita os 69 itens congelados e reescreve este arquivo: ao regerar o índice, copie esta seção de volta à mão.
 
 | Item | Título | Situação | Onde está | Thread dona | Próximo passo | Arquivos de thread |
 |---|---|---|---|---|---|---|
