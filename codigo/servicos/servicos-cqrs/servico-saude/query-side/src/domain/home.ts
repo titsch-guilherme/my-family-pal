@@ -58,6 +58,9 @@ const inForce = (t: MemberTraining, date: string): PlanPeriod => {
 const latest = (sessions: ReadonlyArray<Session>): Session | undefined =>
   [...sessions].sort((a, b) => a.performedAt.localeCompare(b.performedAt) || a.createdAt.localeCompare(b.createdAt)).at(-1);
 
+/** The contract takes `performedAt` with any offset, so instants are compared, not their text. */
+const startedBy = (since: string | null, session: Session): boolean => since === null || Date.parse(since) <= Date.parse(session.performedAt);
+
 type PeriodPlan = NonNullable<PlanPeriod['plan']>;
 
 const weekdayPlan = (plan: PeriodPlan, date: string) => plan.days?.find((d) => d.weekday === WEEKDAYS[weekdayOf(date)]);
@@ -66,7 +69,7 @@ const weekdayPlan = (plan: PeriodPlan, date: string) => plan.days?.find((d) => d
 const doneByThePlanOfTheMoment = (t: MemberTraining, date: string): Session | undefined => {
   const periods = t.log?.periods ?? [];
   return latest(completedOn(t, date).filter((s) => {
-    const plan = periods.findLast((p) => p.since === null || p.since <= s.performedAt)?.plan;
+    const plan = periods.findLast((p) => startedBy(p.since, s))?.plan;
     if (!plan) return false;
     return plan.model === 'weekly' ? s.workoutId !== null && weekdayPlan(plan, date)?.workoutId === s.workoutId : s.planId === plan.planId && s.planPosition !== null;
   }));
@@ -105,7 +108,7 @@ const dayByThePlanAtItsEnd = (t: MemberTraining, date: string): TrainingDay | nu
   if (fulfilled) return { required: true, workoutId: fulfilled.workoutId, time: null, done: fulfilled };
 
   const earlier = t.sessions.filter((s) => s.status === 'completed' && ofPlan(s) && dateOf(t, s) < date);
-  const inPeriod = latest(earlier.filter((s) => since === null || s.performedAt >= since));
+  const inPeriod = latest(earlier.filter((s) => startedBy(since, s)));
   const lastPosition = date >= t.today && t.active ? t.active.lastPosition : (inPeriod?.planPosition ?? plan.lastPosition);
   const next = nextInCycle(plan.cycle ?? [], lastPosition);
   if (!next) return { required: false, workoutId: null, time: null, done: undefined };

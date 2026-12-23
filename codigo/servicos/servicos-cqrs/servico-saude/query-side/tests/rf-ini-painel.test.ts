@@ -129,8 +129,12 @@ describe('[RF-INI-PAINEL-008] dias passados pelo plano em vigor em cada um', () 
     expect(marks((await me(h, '2026-12-08', '2026-12-08')).days)).toBe('RC');
     await h.save({ ...changedAt(on('2026-12-08', '11:30'), cycleOfB), version: 2 });
     expect(marks((await me(h, '2026-12-08', '2026-12-08')).days)).toBe('RC');
+    // Logged with the offset of the client, it is the same instant: 09:00 in São Paulo is 12:00Z, after the change.
+    await h.save({ ...changedAt(on('2026-12-08', '11:30'), tuesday('WB')), version: 3 }, { ...doneAt('10:00'), performedAt: '2026-12-08T09:00:00-03:00', version: 2 });
+    expect(marks((await me(h, '2026-12-08', '2026-12-08')).days)).toBe('R-');
+    await h.save({ ...doneAt('10:00'), version: 3 });
     // Done after the change, A was no longer the workout of the day.
-    await h.save({ ...changedAt(on('2026-12-08', '09:00'), tuesday('WB')), version: 3 });
+    await h.save({ ...changedAt(on('2026-12-08', '09:00'), tuesday('WB')), version: 4 });
     expect(marks((await me(h, '2026-12-08', '2026-12-08')).days)).toBe('R-');
   });
 
