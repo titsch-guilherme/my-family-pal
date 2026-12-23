@@ -94,7 +94,11 @@ As ferramentas são geradas dos contratos por `pnpm generate:tools` (`catalog.ge
 
 Modelo, limites e cotas são configuração: [variáveis do serviço](../../../codigo/servicos/api-agente/README.md#configuração).
 
-Nesta versão o assistente só consulta. Ainda não entram: ações, foto, resposta por opções, modo treino, cartões de consulta e o resumo do que passa das 20 últimas mensagens.
+**Registro das ações** (`RN-IA-LIMITES-010`): toda alteração é gravada antes de sair e outra vez com o resultado. Sem a primeira gravação ela não sai. Se a segunda falhar, o registro fica sem resultado: ninguém sabe se foi feita, e a tela não a mostra. Também ficam registrados o cancelamento no cartão, a alteração recusada antes do cartão (sem resumo, e por isso fora da tela) e a leitura de dado que pertence a outro membro, pelo `memberId` do pedido ou do resultado, sem o valor lido. Consultas da família inteira (membros, cardápio da semana) não entram. O resumo é o mesmo texto do cartão ("Cancelar o convite de Pedro"), na língua do pedido.
+
+**Aviso de emergência** (`RN-IA-LIMITES-017`): vem de uma lista de expressões em português e inglês (`domain/emergency.ts`), nunca do modelo, e aparece mesmo quando o pedido é recusado ou falha.
+
+Nesta versão as ações são as da família e excluir alimento, receita ou treino. Ainda não entram: as outras ações, "Desfazer" (nenhum registro simples pode ser feito ainda), foto, resposta por opções, modo treino, cartões de consulta e o resumo do que passa das 20 últimas mensagens.
 
 ## Autenticação e autorização
 
@@ -119,6 +123,9 @@ Sem cache de dados de domínio (sempre consulta os serviços). Estado: históric
 | Conversa | `PK=USER#<userId>`, `SK=CONV#<conversationId>` | Enquanto uma resposta é escrita, guarda também qual é, até quando segura a conversa e o toque em "Parar". Índice **local** `byUpdatedAt` (`PK` + `updatedAt`), com leitura consistente: a conversa apagada some da lista na hora. Índice local só se cria junto com a tabela |
 | Mensagem | `PK=USER#<userId>#CONV#<conversationId>`, `SK=MSG#<messageId>` | O dono faz parte da chave. Apagar remove as mensagens antes da conversa, para uma nova tentativa terminar o que parou no meio |
 | Pedido enviado | `PK=USER#<userId>`, `SK=SENT#<clientMessageId>` | `ttl` de 24 h. O mesmo pedido enviado de novo recebe a resposta que já existe |
+| Ação à espera do toque | `PK=USER#<userId>`, `SK=ACTION#<pendingActionId>` | `ttl` de 24 h depois do prazo do cartão |
+| Registro de ação | `PK=USER#<userId>#ACTIONS`, `SK=<actionId>`; com membro-alvo, também em `PK=FAMILY#<familyId>#MEMBER#<memberId>#ACTIONS` | `ttl` de 365 dias; a tela mostra 90. A segunda chave é a do responsável pelo dependente. Apagar conversas não o alcança |
+| Leitura de dado de outro membro | As mesmas chaves, com `#LOOKUPS` | `ttl` de 365 dias. Nenhuma tela lista. A cópia imutável na conta de segurança (`RNF-OBS-007`) entra com a infraestrutura |
 | Uso por pessoa | `PK=USER#<userId>`, `SK=USAGE#<minuto ou dia em UTC>` | `ttl` de 2 dias. Contador de pedidos |
 | Custo por família | `PK=FAMILY#<familyId>`, `SK=USAGE#<AAAA-MM>` | `ttl` de 400 dias. Em milionésimos de dólar, no mês em UTC |
 
