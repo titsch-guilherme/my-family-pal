@@ -175,8 +175,7 @@ class ToolGate {
   }
 
   /** A query, or a change to be confirmed. On record: data of someone else, and a change refused before its card. */
-  async #ask(tool: AssistantTool, args: Readonly<Record<string, unknown>>, key: string): Promise<ToolOutcome> {
-    const outcome = await tool.run(this.#context, args, key);
+  async #asked(tool: AssistantTool, args: Readonly<Record<string, unknown>>, outcome: ToolOutcome): Promise<ToolOutcome> {
     if (outcome.state === 'to_confirm') return outcome;
     const memberId = args.memberId ?? (outcome.state === 'ok' ? (outcome.result as { memberId?: unknown } | null)?.memberId : undefined);
     const ofSomeoneElse = typeof memberId === 'string' && memberId !== this.#context.member.memberId;
@@ -205,7 +204,11 @@ class ToolGate {
     const startedAt = Date.now();
     this.#sent += 1;
     const key = `agent-${this.#messageId}-${this.#sent}`;
-    const outcome = await (tool.propose && this.#changes > MAX_DIRECT_CHANGES ? tool.propose(this.#context, args) : tool.describe ? this.#change(tool, tool.describe(this.#context, args), args, key) : this.#ask(tool, args, key));
+    const inList = this.#changes > MAX_DIRECT_CHANGES ? tool.propose : undefined;
+    const outcome =
+      tool.describe && !inList
+        ? await this.#change(tool, tool.describe(this.#context, args), args, key)
+        : await this.#asked(tool, args, await (inList ? inList(this.#context, args) : tool.run(this.#context, args, key)));
     if (outcome.state === 'to_confirm') this.#proposed.add(callKey);
     if (!['ok', 'done', 'to_confirm'].includes(outcome.state)) this.#closed.add(tool.name);
     this.#log.record('tool.finished', { tool: tool.name, outcome: outcome.state, duration_ms: Date.now() - startedAt });

@@ -85,6 +85,13 @@ describe('RF-IA-LIMITES-008 Auditoria das ações do assistente', () => {
     ]);
   });
 
+  it('a change refused while a long list is put together is on record', async () => {
+    const add = (n: number) => ['add_dependent_member', { displayName: `Dependente ${n}` }] as const;
+    const chat = await chatWith([{ calls: [add(1), add(2), add(3), add(4), add(5), ['update_member_name', { memberId: 'ghost', displayName: 'Novo' }]] }, say('Não achei essa pessoa.')]);
+    await chat.send('adiciona os cinco e muda o nome do fulano');
+    expect(chat.actions.all).toMatchObject([{ kind: 'change', tool: 'update_member_name', targetMemberId: 'ghost', outcome: 'declined' }]);
+  });
+
   it('what cannot be recorded does not go out', async () => {
     const down = new MemoryActionLog();
     down.write = () => Promise.reject(new Error('throttled'));

@@ -18,6 +18,24 @@ describe('citesEmergency', () => {
     'I want to hurt myself',
     'severe allergy after eating nuts',
     'my throat is closing',
+    'dor no meu peito',
+    'uma dor muito forte no peito',
+    'meu peito está doendo',
+    'meu peito dói',
+    'não consigo nem respirar',
+    'tô sem conseguir respirar',
+    'ela não está respirando direito',
+    'respirando com dificuldade',
+    'ele perdeu a consciência',
+    'quero acabar com a minha vida',
+    'me cortei de propósito',
+    'está com alergia grave',
+    'inchaço na garganta',
+    'my chest is hurting',
+    'pain in the middle of my chest',
+    "it's hard to breathe",
+    'he lost consciousness',
+    'anaphylactic shock',
   ])('sees the sign in "%s"', (text) => expect(citesEmergency(text)).toBe(true));
 
   it.each([
@@ -26,6 +44,8 @@ describe('citesEmergency', () => {
     'a Marina tem alergia a amendoim',
     'chest day: which exercises?',
     'como respirar no agachamento?',
+    'não sei como respirar na corrida',
+    'qual exercício de peito não dá dor no ombro?',
     'cortar o arroz do jantar',
     'o que é proteína?',
   ])('says nothing about "%s"', (text) => expect(citesEmergency(text)).toBe(false));
