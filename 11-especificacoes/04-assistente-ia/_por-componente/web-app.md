@@ -23,11 +23,11 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 | Banner | [Banner/web-app.md](../../00-design-system/Banner/web-app.md) | em implementação | pronta |
 | Button | [Button/web-app.md](../../00-design-system/Button/web-app.md) | em implementação | pronta |
 | Card | [Card/web-app.md](../../00-design-system/Card/web-app.md) | a atualizar | pronta |
-| ChatBubble | [ChatBubble/web-app.md](../../00-design-system/ChatBubble/web-app.md) | a fazer | pronta |
+| ChatBubble | [ChatBubble/web-app.md](../../00-design-system/ChatBubble/web-app.md) | implementada | pronta |
 | Checkbox | [Checkbox/web-app.md](../../00-design-system/Checkbox/web-app.md) | em implementação | pronta |
 | Chip | [Chip/web-app.md](../../00-design-system/Chip/web-app.md) | a fazer | pronta |
-| Composer | [Composer/web-app.md](../../00-design-system/Composer/web-app.md) | a fazer | pronta |
-| ConfirmCard | [ConfirmCard/web-app.md](../../00-design-system/ConfirmCard/web-app.md) | a fazer | pronta |
+| Composer | [Composer/web-app.md](../../00-design-system/Composer/web-app.md) | implementada | pronta |
+| ConfirmCard | [ConfirmCard/web-app.md](../../00-design-system/ConfirmCard/web-app.md) | implementada | pronta |
 | EmptyState | [EmptyState/web-app.md](../../00-design-system/EmptyState/web-app.md) | em implementação | pronta |
 | Field | [Field/web-app.md](../../00-design-system/Field/web-app.md) | em implementação | pronta |
 | IconButton | [IconButton/web-app.md](../../00-design-system/IconButton/web-app.md) | em implementação | pronta |

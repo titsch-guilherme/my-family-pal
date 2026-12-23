@@ -16,6 +16,21 @@ export {
   type EmptyStateTone,
 } from './components.tsx';
 export {
+  Chat,
+  ChatBubble,
+  ChatResult,
+  ChatStatus,
+  ChatText,
+  Composer,
+  ConfirmCard,
+  type ChatBubbleProps,
+  type ChatProps,
+  type ChatResultProps,
+  type ComposerLabels,
+  type ComposerProps,
+  type ConfirmCardProps,
+} from './conversation.tsx';
+export {
   DateField,
   addDays,
   addMonths,

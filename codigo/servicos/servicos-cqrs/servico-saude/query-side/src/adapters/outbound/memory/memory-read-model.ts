@@ -1,4 +1,4 @@
-import type { AnyDoc, DocKind, DocMap, FamilyDirectory } from '../../../domain/model.ts';
+import { SESSION_HEADER, type AnyDoc, type DocKind, type DocMap, type FamilyDirectory, type SessionHeader } from '../../../domain/model.ts';
 import { DirectoryConflictError, type DocProgress, type ReadModelRepository, type StoredDirectory, type WriteModelSource } from '../../../ports/read-model.ts';
 
 const key = (familyId: string, kind: DocKind, id: string) => `${familyId}|${kind}|${id}`;
@@ -23,6 +23,10 @@ export class MemoryReadModel implements ReadModelRepository {
         (d): d is DocMap[K] => !('deleted' in d) && d.familyId === familyId && d.kind === kind && (memberId === undefined || d.memberId === memberId),
       ),
     );
+  }
+
+  async listSessionHeaders(familyId: string): Promise<SessionHeader[]> {
+    return (await this.list(familyId, 'SESSION')).map((s) => Object.fromEntries(SESSION_HEADER.map((name) => [name, s[name]])) as unknown as SessionHeader);
   }
 
   progressOf(familyId: string, kind: DocKind, id: string): Promise<DocProgress> {

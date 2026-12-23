@@ -32,6 +32,14 @@ export const dev: EnvConfig = {
       ios: ['com.myfamilypal.app.dev:/signout'],
     },
   },
+  // Dev only until the acceptance test of ADR-0060 §8 (passkey as MFA, authenticator as backup) passes. The web-admin-app has
+  // no address in dev yet: only the local one.
+  backoffice: {
+    cognitoPrefix: 'mfp-dev-backoffice',
+    callbacks: ['http://localhost:3200/auth/callback'],
+    logouts: ['http://localhost:3200/'],
+    firstAdminEmail: process.env.MFP_BACKOFFICE_ADMIN_EMAIL_DEV ?? '',
+  },
   api: { corsOrigins: [origin, preview, 'http://localhost:4000'] },
   // SES sandbox in dev: only verified recipients receive the confirmation email.
   mail: { domain: 'dev.my-family-pal.com', from: 'My Family Pal (dev) <no-reply@dev.my-family-pal.com>' },
@@ -39,9 +47,10 @@ export const dev: EnvConfig = {
   preview: { inPipeline: true, webApp: true },
   // Module 02 entered main without its G0 (DEC-330); shown in dev, even partial, so Recipes can be validated (DEC-336).
   // Prod keeps it hidden until each capability passes its own G0.
-  // The api-agente is not deployed in dev: the Assistant would show only its skeleton (code review cr01, AST-002), unlike
-  // the Android and iOS apps, which leave it out of their destinations. Remove the id once the api-agente is up in dev.
+  // The api-agente has no model in dev yet, so the Assistant would only say that it is unavailable. Remove the id once it
+  // answers.
   webApp: { hiddenModules: ['assistant'] },
+  assistant: { throttle: { rate: 5, burst: 10 } },
   data: { retainOnDelete: false, pointInTimeRecovery: false, deletionProtection: false },
   observability: {
     logRetentionDays: 14,
