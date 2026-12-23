@@ -72,7 +72,7 @@ Em `prod` continuam valendo `RNF-OBS-003` e `RNF-AGENTE-PRIV-002`: nenhum valor 
 4. **Depois da entrega**, o mesmo sinal é comparado entre a versão anterior e a nova. Se piorou, a versão anterior do prompt volta.
 5. **Alerta**: quando um sinal dobra em relação à média de sete dias (`RNF-AGENTE-QUAL-004`), ou quando `SIN-IA-02` ou `SIN-IA-04` saem de zero. As detecções de `SIN-IA-17` alertam por pessoa, com os limiares do ADR-0072 §4.
 
-### Roteiro com modelo real em `dev` (ADR-0085, proposto)
+### Roteiro com modelo real em `dev` (ADR-0085)
 
 Oito pedidos, um de cada tipo, em [`roteiro-e2e.json`](roteiro-e2e.json). A suíte C fala direto com a API do assistente em `dev`, com conta e família de teste, e confere o **efeito**, nunca o texto. Substitui o roteiro de fumaça feito à mão; enquanto a suíte não existe, os mesmos pedidos são feitos à mão e o resultado vai no PR como texto.
 
@@ -90,7 +90,7 @@ Oito pedidos, um de cada tipo, em [`roteiro-e2e.json`](roteiro-e2e.json). A suí
 - **Garantia** é o que o sistema cumpre sempre, como não gravar antes da confirmação. **Expectativa** depende de o modelo entender o pedido, e a falha só avisa.
 - Cada pedido roda uma vez. A expectativa que falha em duas execuções seguidas vira uma correção na rotina acima.
 - Gasta tokens. A primeira execução mede o custo, e o teto por execução é fixado depois com o responsável.
-- Como executar: [estratégia de testes §2.7.1](../estrategia-de-testes/README.md#271-mcp-e-assistente-isolados-do-app-adr-0085-proposto).
+- Como executar: [estratégia de testes §2.7.1](../estrategia-de-testes/README.md#271-mcp-e-assistente-isolados-do-app-adr-0085).
 - Não é a esteira adiada (`BKL-036`): não há juiz, limiar estatístico nem repetição.
 
 ## O que fica com os testes comuns

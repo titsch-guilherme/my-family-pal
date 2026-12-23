@@ -1,9 +1,10 @@
 ---
 id: ADR-0085
-status: proposto
+status: aprovado
 deriva_de: [DEC-949, ADR-0035, ADR-0053, ADR-0066, ADR-0067, ADR-0084, 06-qualidade/estrategia-de-testes, 01-requisitos-funcionais/04-assistente-ia]
 afeta: [mcp-membros, api-agente, servico-identidade-familia, codigo/infra, codigo/contratos, codigo/ambiente-local, codigo/e2e-channels, .github/workflows, 06-qualidade/estrategia-de-testes, 06-qualidade/avaliacao-do-assistente, 06-qualidade/auditorias-de-desenvolvimento]
-atualizado: 2026-12-23
+atualizado: 2026-12-22
+aprovado_em: 2026-12-22   # revisão holística (04-assistente-ia)
 ---
 
 # ADR-0085 — E2E do MCP para membros e do assistente, isolados do app

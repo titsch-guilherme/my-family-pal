@@ -101,7 +101,7 @@ Coluna **Onde**: `CI` = workflow `ci-app-android`/`ci-app-ios` em runner Linux; 
 
 ### 2.4 `api-agente` e `mcp-membros`
 
-#### `mcp-membros` (ADR-0085, proposto)
+#### `mcp-membros` (ADR-0085)
 
 O servidor não chama modelo de linguagem, então tudo nele passa ou falha. Unidade e servidor simulado seguem o padrão 2.3. O E2E entra por um **cliente MCP de teste** contra `dev` (§2.7.1), e a conexão manual com os clientes Claude continua a cada versão (`RNF-MCPMEM-COMPAT-001`).
 
@@ -176,7 +176,7 @@ Um PR que muda serviço ou infraestrutura só tem o E2E valendo depois que a mud
 
 Jornadas E2E mínimas (todas derivadas dos RF, todas a partir de conta vazia): (1) primeiro login, termos, criação da família, gestão da família, convite criado, corrigido e cancelado, dependente, perfil próprio, sair, entrar de novo e excluir a conta; (2) convidar adulto, aceitar com outra conta, promover, rebaixar e remover; (3) convite indisponível e vínculo de conta de dependente; (4) navegação principal e dados guardados; (5) mesmas ações pelo assistente, incluindo confirmação, quando o módulo 04 estiver em `dev`; (6) backoffice: buscar família e ver ação auditada.
 
-### 2.7.1 MCP e assistente, isolados do app (ADR-0085, proposto)
+### 2.7.1 MCP e assistente, isolados do app (ADR-0085)
 
 O MCP para membros não tem tela, e o assistente mistura sistema e modelo. Os dois têm suítes que falam direto com o servidor, sem app. As regras 1 a 6 do §2.7 valem para as suítes A e C.
 
@@ -192,7 +192,7 @@ Como executar, a partir de `codigo/`. Os comandos nascem com o código de cada c
 |---|---|---|---|---|
 | A | `pnpm --filter @mfp/e2e-channels e2e:mcp` | Depois do deploy em `dev` que muda servidor, identidade, contratos ou login (automático); à mão, no Mac | `MFP_E2E_TEST_KEY`; Chromium do Playwright; login por senha ligado em `dev` | Não promove a `prod` nem fecha a capacidade |
 | B | `pnpm --filter @mfp/api-agente test:conversations` | Todo PR que toca `api-agente`, contratos ou ambiente local; no Mac e na CI | Só Node, sem Docker nem AWS | Não entra na `main` |
-| C | `pnpm --filter @mfp/e2e-channels e2e:assistant` | Mudança de prompt, modelo ou catálogo; disparo manual, nunca agendado | `MFP_E2E_TEST_KEY`; gasta tokens | Expectativa só avisa; garantia segue a `IA-P-35` |
+| C | `pnpm --filter @mfp/e2e-channels e2e:assistant` | Mudança de prompt, modelo ou catálogo; disparo manual, nunca agendado | `MFP_E2E_TEST_KEY`; gasta tokens | Expectativa só avisa; garantia segura a promoção a `prod` até ser explicada (`IA-P-35`) |
 
 Regras próprias:
 

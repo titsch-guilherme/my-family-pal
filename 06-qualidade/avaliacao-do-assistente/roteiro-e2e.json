@@ -1,6 +1,6 @@
 {
   "descricao": "Roteiro com modelo real em dev (suíte C do ADR-0085). `garantias`: o sistema cumpre sempre. `expectativas`: dependem de o modelo entender o pedido. `rf`: casos de teste que o item exercita.",
-  "status": "proposto",
+  "status": "aprovado",
   "itens": [
     {
       "id": "ROT-IA-01",
