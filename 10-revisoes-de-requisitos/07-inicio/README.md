@@ -37,6 +37,7 @@ Principais bloqueios:
 
 | Data | RFs prontos | % | Bloqueios | Relatório |
 |---|---|---|---|---|
+| 2026-12-23 | 27 / 27 | 100.0% | 0 | [2026-12-23-auditoria.html](auditorias/2026-12-23-auditoria.html) |
 | 2026-12-22 | 27 / 27 | 100.0% | 0 | [2026-12-22-auditoria.html](auditorias/2026-12-22-auditoria.html) |
 | 2026-12-20 | 27 / 27 | 100.0% | 0 | [2026-12-20-auditoria.html](auditorias/2026-12-20-auditoria.html) |
 | 2026-12-14 | 14 / 14 | 100.0% | 0 | [2026-12-14-auditoria.html](auditorias/2026-12-14-auditoria.html) |
