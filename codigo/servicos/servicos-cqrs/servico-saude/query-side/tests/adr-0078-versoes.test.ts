@@ -8,8 +8,6 @@ import type { DocKind } from '../src/domain/model.ts';
 import { FAMILY, PEOPLE, assessment, customExercise, entry, goal, healthProfile, makeHarness, plan, session, sessionExercise, sets, workout } from './helpers.ts';
 
 const DONE = '2026-12-07T10:00:00.000Z';
-/** In the read scopes but without a route yet. The query answering anything but `route-not-found` fails the test below: take it out of here then. */
-const WITHOUT_ROUTE: ReadonlySet<string> = new Set(['GetHomeHealthSummary']);
 
 describe('ADR-0078 minVersion e versions nas consultas da saúde (DEC-900)', () => {
   it('[RF-APP-DADOS-006] the summary of a session just finished: 409 until projected, then the summary; 404 still means not found', async () => {
@@ -102,17 +100,15 @@ describe('ADR-0078 minVersion e versions nas consultas da saúde (DEC-900)', () 
       getProgressHistory: { memberId: 'guilherme', measureId: 'body-weight' },
       listBodyAssessments: { memberId: 'guilherme' },
       getHealthProfile: { memberId: 'guilherme' },
+      getHomeHealthSummary: { date: '2026-12-08', from: '2026-12-07' },
     };
     for (const [name, scope] of Object.entries(READ_SCOPES) as Array<[keyof typeof READ_SCOPES, (typeof READ_SCOPES)[keyof typeof READ_SCOPES]]>) {
       read.length = 0;
       const query = name.charAt(0).toUpperCase() + name.slice(1);
       const reply = await h.get(PEOPLE.guilherme, query, params[name]);
-      if (WITHOUT_ROUTE.has(query)) {
-        expect([reply.status, reply.body.code], query).toEqual([404, 'route-not-found']);
-        continue;
-      }
       expect(reply.status, `${query}: ${JSON.stringify(reply.body)}`).toBe(200);
-      expect(scope.kinds, query).toEqual(expect.arrayContaining([...new Set(read)]));
+      // The log of the plans in force is copied before the plan, so waiting for the plan is waiting for it (DEC-318).
+      expect(scope.kinds, query).toEqual(expect.arrayContaining([...new Set(read)].filter((kind) => kind !== 'PLANLOG')));
     }
   });
 });
