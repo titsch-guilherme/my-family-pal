@@ -7,7 +7,7 @@ rf: RF-BKO-VISAO-004
 componente: web-admin-app
 deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/visao-do-usuario-e-da-familia/historias-de-usuario, 10-revisoes-de-requisitos/05-backoffice]
 afeta: [web-admin-app]
-base: 08da81415bf5f3ca
+base: d5c9759dca5bde63
 atualizado: 2026-12-23
 ---
 
@@ -24,8 +24,8 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-13-r01 (2026-12-13) |
-| Auditoria de prontidão do RF | ⛔ | Telas aprovadas: FichaFamilia (alterada depois da aprovação) |
+| RF aprovado na revisão (sem mudança depois) | ⛔ | aprovado e alterado depois |
+| Auditoria de prontidão do RF | ⛔ | Requisito aprovado: aprovado em 2026-12-13-r01 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (doc: `aprovado`).; Telas aprovadas: FichaFamilia (alterada depois da aprovação) |
 | Telas em `3-aprovado` | ✅ | FichaFamilia |
 | Componentes do design system em `3-aprovado` | ✅ | 12 componentes |
 | Fluxos em `3-aprovado` | ✅ | 01-atender-suporte |
@@ -158,8 +158,8 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RF | `RF-BKO-VISAO-004` | `d6363c75ba04990e` |
 | Cenário | `Alimentação da família` | `84aa97d52907e971` |
 | Cenário | `Conteúdo de conversa nunca aparece` | `e6f553d525bbac93` |
-| Cenário | `Dados de saúde escondidos` | `dcc7f10cda38d9b3` |
-| Cenário | `Saúde e exercícios` | `a6f37a2dbcede569` |
+| Cenário | `Dados de saúde escondidos` | `bc5a81b3bab2a137` |
+| Cenário | `Saúde e exercícios` | `1cb2a732b16e1cf0` |
 | Cenário | `Só leitura` | `be9f020027d45229` |
 | RN | `RN-BKO-VISAO-004` | `ee1bd1f09528fc2f` |
 | RN | `RN-BKO-VISAO-005` | `bb194920c6879128` |
@@ -192,3 +192,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-23 | criada | gerada a partir do RF aprovado |
+| 2026-12-23 | base alterada | Cenário `Dados de saúde escondidos` (dcc7f10c→bc5a81b3); Cenário `Saúde e exercícios` (a6f37a2d→1cb2a732) |

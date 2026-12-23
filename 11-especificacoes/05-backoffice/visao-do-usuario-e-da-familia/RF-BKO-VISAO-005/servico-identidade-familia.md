@@ -7,7 +7,7 @@ rf: RF-BKO-VISAO-005
 componente: servico-identidade-familia
 deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/visao-do-usuario-e-da-familia/historias-de-usuario, 10-revisoes-de-requisitos/05-backoffice]
 afeta: [servico-identidade-familia]
-base: 5c7d86bf1c588699
+base: 30d70563b6d4aee4
 atualizado: 2026-12-23
 ---
 
@@ -24,8 +24,8 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-13-r01 (2026-12-13) |
-| Auditoria de prontidão do RF | ⛔ | Telas aprovadas: FichaFamilia (alterada depois da aprovação) |
+| RF aprovado na revisão (sem mudança depois) | ⛔ | aprovado e alterado depois |
+| Auditoria de prontidão do RF | ⛔ | Requisito aprovado: aprovado em 2026-12-13-r01 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (doc: `aprovado`).; Telas aprovadas: FichaFamilia (alterada depois da aprovação) |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 1 publicados |
 
 **Bloqueada:** resolva os itens ⛔ antes de começar.
@@ -81,9 +81,9 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 |---|---|---|
 | RF | `RF-BKO-VISAO-005` | `0337de63d6eb3ecc` |
 | Cenário | `Dependente` | `6253514e207ad7dc` |
-| Cenário | `Papel Leitura` | `e9fd928495220980` |
+| Cenário | `Papel Leitura` | `ccc8f77e5e8e0831` |
 | Cenário | `Prazo vencido` | `64d2742d8029a024` |
-| Cenário | `Revelar` | `3b067c8cfe4f5559` |
+| Cenário | `Revelar` | `18f7c1fd4f7ea166` |
 | RN | `RN-BKO-VISAO-005` | `bb194920c6879128` |
 | Contrato | `codigo/contratos/family/admin/commands/AdminRevealSensitiveData.v1.json` | `33ad5b577361d68c` |
 <!-- gerado:fim -->
@@ -99,3 +99,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-23 | criada | gerada a partir do RF aprovado |
+| 2026-12-23 | base alterada | Cenário `Papel Leitura` (e9fd9284→ccc8f77e); Cenário `Revelar` (3b067c8c→18f7c1fd) |

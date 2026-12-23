@@ -7,7 +7,7 @@ rf: RF-BKO-ACAO-005
 componente: servico-identidade-familia
 deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/acoes-de-familia/historias-de-usuario, 10-revisoes-de-requisitos/05-backoffice]
 afeta: [servico-identidade-familia]
-base: dfc19ae3540d4405
+base: 19e394cede732134
 atualizado: 2026-12-23
 ---
 
@@ -24,8 +24,8 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-13-r01 (2026-12-13) |
-| Auditoria de prontidão do RF | ⛔ | Telas aprovadas: FichaFamilia (alterada depois da aprovação) |
+| RF aprovado na revisão (sem mudança depois) | ⛔ | aprovado e alterado depois |
+| Auditoria de prontidão do RF | ⛔ | Requisito aprovado: aprovado em 2026-12-13-r01 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (doc: `aprovado`).; Telas aprovadas: FichaFamilia (alterada depois da aprovação) |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 2 publicados |
 
 **Bloqueada:** resolva os itens ⛔ antes de começar.
@@ -63,7 +63,7 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 | Critério | Sugestão | Camada (casos de teste do RF) | Teste esperado |
 |---|---|---|---|
 | C01 Promover | cobre | Unitário | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-bko-acao-005.test.ts` |
-| C02 Dependente não pode ser promovido | provável N/A | Unitário | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-bko-acao-005.test.ts` |
+| C02 Dependente não pode ser promovido | cobre | Unitário | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-bko-acao-005.test.ts` |
 | C03 Desfazer | provável N/A | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-bko-acao-005.test.ts` |
 
 "Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-BKO-ACAO-005] <título do cenário>`, para `grep -r RF-BKO-ACAO-005 codigo/` achar todos.
@@ -81,9 +81,9 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Tipo | Artefato | Hash |
 |---|---|---|
 | RF | `RF-BKO-ACAO-005` | `b309e113ee10ecd9` |
-| Cenário | `Dependente não pode ser promovido` | `5bd3ac8f1ebb7208` |
+| Cenário | `Dependente não pode ser promovido` | `92b883c6a6e0e6c1` |
 | Cenário | `Desfazer` | `a981bc528429bbba` |
-| Cenário | `Promover` | `5d211473352381ee` |
+| Cenário | `Promover` | `4c7ffbe102eabdd9` |
 | RN | `RN-BKO-ACAO-002` | `31d12048dd707698` |
 | RN | `RN-BKO-ACAO-004` | `197983932f6f9c80` |
 | Contrato | `codigo/contratos/family/admin/commands/AdminDemoteMember.v1.json` | `325f822fc399eda0` |
@@ -101,3 +101,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-23 | criada | gerada a partir do RF aprovado |
+| 2026-12-23 | base alterada | Cenário `Dependente não pode ser promovido` (5bd3ac8f→92b883c6); Cenário `Promover` (5d211473→4c7ffbe1) |
