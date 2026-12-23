@@ -35,7 +35,11 @@ export class BackofficeIdentityStack extends Stack {
       selfSignUpEnabled: false,
       signInAliases: { email: true },
       autoVerify: { email: true },
-      standardAttributes: { email: { required: true, mutable: true }, fullname: { required: false, mutable: true } },
+      // The schema of a pool cannot change after it is created. Every app client may write a required attribute, so the
+      // e-mail is immutable: an operator cannot leave the team's domain, and another e-mail is another invitation.
+      standardAttributes: { email: { required: true, mutable: false }, fullname: { required: false, mutable: true } },
+      // Identifier kept when a reset of the factors creates the account again with another `sub` (RN-BKO-ACESSO-008).
+      customAttributes: { operator_id: new cognito.StringAttribute({ maxLen: 64, mutable: false }) },
       // Cognito demands the password factor; managed login only takes it together with the authenticator code.
       signInPolicy: { allowedFirstAuthFactors: { password: true, passkey: true } },
       mfa: cognito.Mfa.REQUIRED,

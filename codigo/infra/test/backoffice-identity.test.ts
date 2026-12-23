@@ -37,6 +37,15 @@ describe("operators' pool (ADR-0060)", () => {
     });
   });
 
+  it('keeps the e-mail and the operator id out of reach of the app clients', () => {
+    template.hasResourceProperties('AWS::Cognito::UserPool', {
+      Schema: Match.arrayWith([
+        Match.objectLike({ Name: 'email', Required: true, Mutable: false }),
+        Match.objectLike({ Name: 'operator_id', Mutable: false }),
+      ]),
+    });
+  });
+
   it("is not tagged as the families' pool, so their triggers cannot manage it", () => {
     template.hasResourceProperties('AWS::Cognito::UserPool', { UserPoolTags: { 'mfp:pool': 'operators' } });
   });
