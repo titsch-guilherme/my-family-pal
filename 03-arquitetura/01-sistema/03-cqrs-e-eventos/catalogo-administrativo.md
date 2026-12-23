@@ -149,14 +149,14 @@ Schemas: [`codigo/contratos/nutrition/admin/`](../../../codigo/contratos/nutriti
 | ID | Papéis | Parâmetros | Motivo | Sensível | Ferramenta MCP | Requisitos |
 |---|---|---|---|---|---|---|
 | `QRY-AdminGetMemberData` | Admin da plataforma, Suporte, Leitura | `familyId`, `memberId` | sim | não | `get_member_data (module = nutrition)` | RF-BKO-VISAO-004, RF-BKO-API-002 |
-| `QRY-AdminGetWeeklyMenu` (espelho de `QRY-GetWeeklyMenu`) | Admin da plataforma, Suporte, Leitura | `familyId`, `weekStart`, `date` | sim | não | `admin_get_weekly_menu` | RF-BKO-API-003 |
-| `QRY-AdminSearchRecipes` (espelho de `QRY-SearchRecipes`) | Admin da plataforma, Suporte, Leitura | `familyId`, `text`, `meal`, `cursor` | sim | não | `admin_search_recipes` | RF-BKO-API-004 |
-| `QRY-AdminGetRecipe` (espelho de `QRY-GetRecipe`) | Admin da plataforma, Suporte, Leitura | `familyId`, `recipeId` | sim | não | `admin_get_recipe` | RF-BKO-API-004 |
-| `QRY-AdminSearchFoods` (espelho de `QRY-SearchFoods`) | Admin da plataforma, Suporte, Leitura | `familyId`, `text`, `category`, `cursor` | sim | não | `admin_search_foods` | RF-BKO-API-005 |
-| `QRY-AdminGetFood` (espelho de `QRY-GetFood`) | Admin da plataforma, Suporte, Leitura | `familyId`, `foodId` | sim | não | `admin_get_food` | RF-BKO-API-005 |
-| `QRY-AdminGetMemberMacroTargets` (espelho de `QRY-GetMemberMacroTargets`) | Admin da plataforma, Suporte, Leitura | `familyId`, `memberId`, `includeHistory` | sim | sim | `admin_get_member_macro_targets` | RF-BKO-API-005 |
-| `QRY-AdminGetDietaryRestrictions` (espelho de `QRY-GetDietaryRestrictions`) | Admin da plataforma, Suporte, Leitura | `familyId`, `memberId` | sim | sim | `admin_get_dietary_restrictions` | RF-BKO-API-005 |
-| `QRY-AdminGetFoodDiary` (espelho de `QRY-GetFoodDiary`) | Admin da plataforma, Suporte, Leitura | `familyId`, `memberId`, `date` | sim | sim | `admin_get_food_diary` | RF-BKO-API-005 |
+| `QRY-AdminGetWeeklyMenu` (espelho de `QRY-GetWeeklyMenu`) | Admin da plataforma, Suporte, Leitura | `familyId`, `weekStart`, `date`, `versions` | sim | não | `admin_get_weekly_menu` | RF-BKO-API-003 |
+| `QRY-AdminSearchRecipes` (espelho de `QRY-SearchRecipes`) | Admin da plataforma, Suporte, Leitura | `familyId`, `text`, `meal`, `cursor`, `versions` | sim | não | `admin_search_recipes` | RF-BKO-API-004 |
+| `QRY-AdminGetRecipe` (espelho de `QRY-GetRecipe`) | Admin da plataforma, Suporte, Leitura | `familyId`, `recipeId`, `minVersion`, `versions` | sim | não | `admin_get_recipe` | RF-BKO-API-004 |
+| `QRY-AdminSearchFoods` (espelho de `QRY-SearchFoods`) | Admin da plataforma, Suporte, Leitura | `familyId`, `text`, `category`, `cursor`, `versions` | sim | não | `admin_search_foods` | RF-BKO-API-005 |
+| `QRY-AdminGetFood` (espelho de `QRY-GetFood`) | Admin da plataforma, Suporte, Leitura | `familyId`, `foodId`, `minVersion`, `versions` | sim | não | `admin_get_food` | RF-BKO-API-005 |
+| `QRY-AdminGetMemberMacroTargets` (espelho de `QRY-GetMemberMacroTargets`) | Admin da plataforma, Suporte, Leitura | `familyId`, `memberId`, `includeHistory`, `minVersion`, `versions` | sim | sim | `admin_get_member_macro_targets` | RF-BKO-API-005 |
+| `QRY-AdminGetDietaryRestrictions` (espelho de `QRY-GetDietaryRestrictions`) | Admin da plataforma, Suporte, Leitura | `familyId`, `memberId`, `minVersion`, `versions` | sim | sim | `admin_get_dietary_restrictions` | RF-BKO-API-005 |
+| `QRY-AdminGetFoodDiary` (espelho de `QRY-GetFoodDiary`) | Admin da plataforma, Suporte, Leitura | `familyId`, `memberId`, `date`, `versions` | sim | sim | `admin_get_food_diary` | RF-BKO-API-005 |
 | `QRY-AdminSearchBaseFoods` | Admin da plataforma, Suporte, Curador, Leitura | `term`, `status`, `verified`, `origin`, `category`, `cursor`, `limit` | não | não | `search_base_catalog` | RF-BKO-CATBASE-001 |
 | `QRY-AdminGetBaseFood` | Admin da plataforma, Suporte, Curador, Leitura | `baseFoodId` | não | não | `get_base_food` | RF-BKO-CATBASE-001, RF-BKO-CATBASE-008 |
 | `QRY-AdminListCatalogBatches` | Admin da plataforma, Curador, Leitura | `state`, `cursor` | não | não | `list_catalog_batches` | RF-BKO-CATBASE-003, RF-BKO-CATBASE-008 |

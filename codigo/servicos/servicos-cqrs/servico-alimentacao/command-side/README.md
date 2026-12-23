@@ -1,9 +1,9 @@
 ---
 id: CODIGO-SERVICOS-SERVICOS-CQRS-SERVICO-ALIMENTACAO-COMMAND-SIDE
 status: proposto
-deriva_de: [03-arquitetura/02-por-componente/servicos-cqrs, ADR-0006, ADR-0018, ADR-0019, ADR-0020, ADR-0033]
+deriva_de: [03-arquitetura/02-por-componente/servicos-cqrs, ADR-0006, ADR-0018, ADR-0019, ADR-0020, ADR-0033, ADR-0078]
 afeta: [servicos-cqrs]
-atualizado: 2026-12-07
+atualizado: 2026-12-22
 ---
 
 # command-side (`@mfp/servico-alimentacao-command`)
@@ -31,6 +31,8 @@ src/
 2. `createItemHandler` **autoriza** (pertença à família do corpo; nunca só a borda), aplica a regra de domínio e chama `ItemRepository.create`.
 3. O adaptador DynamoDB grava, numa única `TransactWriteItems`: `FAMILY#<familyId>/ITEM#<id>`, `FAMILY#<familyId>/EVENT#<ulid>` (outbox, CloudEvent com `correlationid`, `causationid`, `traceparent`) e `IDEMP#<userId>#<key>/IDEMP` (TTL 24 h). Chave de idempotência duplicada cancela tudo e o kit reproduz a resposta.
 4. Resposta `200` `CommandAccepted` com `aggregateId` e `{ version, eventIds }`.
+
+`versions` (ADR-0078, DEC-900): `application/run.ts` devolve em cada command aceito os documentos que ele gravou ou excluiu, como `<tipo>/<id>` com a versão (`domain/versions.ts`). Ficam de fora os marcadores que só existem na escrita, o histórico de metas (projetado antes da meta) e as receitas recalculadas depois da transação do command (DEC-317).
 
 ## Validação de entrada: JSON Schema + Ajv nativo do Fastify (não zod)
 
