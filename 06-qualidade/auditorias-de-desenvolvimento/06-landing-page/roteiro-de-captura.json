@@ -348,7 +348,7 @@
         "web"
       ],
       "web": {
-        "rota": "/pt-br/waitlist/leave/#t=token-qualquer",
+        "rota": "/pt-br/waitlist/leave/#t=local-leave-token-00000001",
         "tamanhos": [
           "compact",
           "large"
