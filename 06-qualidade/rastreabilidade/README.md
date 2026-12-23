@@ -219,7 +219,7 @@ Contratos do membro (aceite, clientes conectados) a definir depois da aprovaçã
 | RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
 |---|---|---|---|---|---|---|---|
 | RF-IA-MCP-001 | Só o membro liberado usa o MCP | and, ios, web, mcp-mem, id-fam | QRY-GetMyMcpAccess | RNF-MCPMEM-SEG-001 | ADR-0084 | R1 ConexaoMcp | NI |
-| RF-IA-MCP-002 | Conectar um cliente de IA com a conta do app | and, ios, web, mcp-mem, id-fam | QRY-GetMyMcpAccess | RNF-MCPMEM-SEG-002, RNF-MCPMEM-SEG-003, RNF-MCPMEM-COMPAT-001 | ADR-0084 | R1 ConexaoMcp, HistoricoConversas | NI |
+| RF-IA-MCP-002 | Conectar um cliente de IA com a conta do app | and, ios, web, mcp-mem, id-fam | QRY-GetMyMcpAccess | RNF-MCPMEM-SEG-002, RNF-MCPMEM-SEG-003, RNF-MCPMEM-PRIV-002, RNF-MCPMEM-COMPAT-001 | ADR-0084 | R1 ConexaoMcp, HistoricoConversas | NI |
 | RF-IA-MCP-003 | Aviso e aceite antes de conectar | and, ios, web, mcp-mem, id-fam | QRY-GetMyMcpAccess, CMD-AcceptMcpNotice, CMD-WithdrawMcpNotice | RNF-PRIV-002, RNF-MCPMEM-PRIV-001 | ADR-0084 | R1 ConexaoMcp | NI |
 | RF-IA-MCP-004 | As mesmas ferramentas do assistente, com as permissões da pessoa | mcp-mem, id-fam | — | RNF-MCPMEM-MANUT-001, RNF-MCPMEM-SEG-003 | ADR-0084 | — | NI |
 | RF-IA-MCP-005 | Prévia e confirmação, e ações que ficam só no app | mcp-mem | — | RNF-MCPMEM-SEG-004 | ADR-0084 | — | NI |

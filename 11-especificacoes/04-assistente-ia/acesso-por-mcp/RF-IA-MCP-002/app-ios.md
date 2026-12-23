@@ -7,7 +7,7 @@ rf: RF-IA-MCP-002
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/acesso-por-mcp/historias-de-usuario, 10-revisoes-de-requisitos/04-assistente-ia]
 afeta: [app-ios]
-base: 83732e8f46d1cf83
+base: ba344384452b7780
 atualizado: 2026-12-22
 ---
 
@@ -24,11 +24,12 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-22-r09 (2026-12-22) |
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-22-r11 (2026-12-23) |
 | Auditoria de prontidão do RF | ✅ | sem falhas |
 | Telas em `3-aprovado` | ✅ | ConexaoMcp, HistoricoConversas |
 | Componentes do design system em `3-aprovado` | ✅ | 12 componentes |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 1 publicados |
+| Perguntas em aberto ligadas ao RF | ✅ | todas decididas: IA-P-33 |
 
 **Pronta.**
 
@@ -176,13 +177,13 @@ Variante no código: parâmetro do inicializador (enum `Variant`/`Size` na ficha
 
 | Regra | Texto |
 |---|---|
-| `RN-IA-MCP-003` | **Login:** o cliente se conecta com o login do app, no navegador, e age como a pessoa que entrou. Só clientes de IA da lista aceita se autorizam; no início, os clientes Claude. O token serve só para este servidor: não abre `/api`, `/agent` nem o backoffice, e tokens desses lugares não abrem o servidor. |
+| `RN-IA-MCP-003` | **Login:** o cliente se conecta com o login do app, no navegador, e age como a pessoa que entrou. Só clientes de IA da lista aceita se autorizam; no início, os clientes Claude. O token serve só para este servidor: não abre `/api`, `/agent` nem o backoffice, e tokens desses lugares não abrem o servidor. **Sem dados pessoais:** o token fica com o cliente de IA, então leva só o identificador da pessoa e o acesso a este servidor; não leva e-mail, nome, foto, famílias nem papel, nem depois de renovado. O servidor busca no serviço o que precisar, a cada chamada. **Só com o Google:** na primeira versão, a página de login oferece só o Google. Quem usa e-mail e senha conecta ao entrar com o Google do mesmo e-mail, que fica ligado à conta (`RN-IDF-SENHA-009`) `[sugestão IA-P-33]`. |
 
 Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/04-assistente-ia/capacidades/acesso-por-mcp/regras-de-negocio/README.md).
 
 ## 6. Qualidade exigida
 
-- **RNF:** [RNF-MCPMEM-SEG-002](../../../../02-requisitos-nao-funcionais/02-por-componente/mcp-membros/README.md), [RNF-MCPMEM-SEG-003](../../../../02-requisitos-nao-funcionais/02-por-componente/mcp-membros/README.md), [RNF-MCPMEM-COMPAT-001](../../../../02-requisitos-nao-funcionais/02-por-componente/mcp-membros/README.md) (mais os transversais da matriz: RNF-SEG-008, RNF-OBS-001, RNF-OBS-003, RNF-USAB-001, RNF-USAB-003, RNF-COMPAT-004).
+- **RNF:** [RNF-MCPMEM-SEG-002](../../../../02-requisitos-nao-funcionais/02-por-componente/mcp-membros/README.md), [RNF-MCPMEM-SEG-003](../../../../02-requisitos-nao-funcionais/02-por-componente/mcp-membros/README.md), [RNF-MCPMEM-PRIV-002](../../../../02-requisitos-nao-funcionais/02-por-componente/mcp-membros/README.md), [RNF-MCPMEM-COMPAT-001](../../../../02-requisitos-nao-funcionais/02-por-componente/mcp-membros/README.md) (mais os transversais da matriz: RNF-SEG-008, RNF-OBS-001, RNF-OBS-003, RNF-USAB-001, RNF-USAB-003, RNF-COMPAT-004).
 - **ADRs:** [ADR-0084](../../../../03-arquitetura/01-sistema/02-decisoes-adr/0084-servidor-mcp-para-membros.md) (aprovado).
 
 ## 7. Critérios de aceite → testes
@@ -196,6 +197,8 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 | C05 Cliente fora da lista | cobre | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/apps/app-ios/Packages/Features/Acesso-por-mcp/Tests/MFPFeatureAcesso-por-mcpTests/RfIaMcp002Tests.swift` |
 | C06 Token de outro lugar | provável N/A | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/apps/app-ios/Packages/Features/Acesso-por-mcp/Tests/MFPFeatureAcesso-por-mcpTests/RfIaMcp002Tests.swift` |
 | C07 O token do cliente não abre o resto | cobre | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/apps/app-ios/Packages/Features/Acesso-por-mcp/Tests/MFPFeatureAcesso-por-mcpTests/RfIaMcp002Tests.swift` |
+| C08 O token não leva dados pessoais | provável N/A | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/apps/app-ios/Packages/Features/Acesso-por-mcp/Tests/MFPFeatureAcesso-por-mcpTests/RfIaMcp002Tests.swift` |
+| C09 Conta de e-mail e senha | provável N/A | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/apps/app-ios/Packages/Features/Acesso-por-mcp/Tests/MFPFeatureAcesso-por-mcpTests/RfIaMcp002Tests.swift` |
 
 "Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-IA-MCP-002] <título do cenário>`, para `grep -r RF-IA-MCP-002 codigo/` achar todos.
 
@@ -214,12 +217,14 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RF | `RF-IA-MCP-002` | `b9adf236502930df` |
 | Cenário | `Cliente fora da lista` | `e1e9df0abc52bdf6` |
 | Cenário | `Conectar` | `3357eb2b6673ae14` |
+| Cenário | `Conta de e-mail e senha` | `4e9a31d2719876d5` |
 | Cenário | `Endereço à mão no app` | `78d622f125c71465` |
 | Cenário | `O token do cliente não abre o resto` | `2724e66d5f2276e2` |
+| Cenário | `O token não leva dados pessoais` | `c76dd31cfec9e4cf` |
 | Cenário | `Quem não foi liberado não vê a opção` | `9e1a67778c9a8a8e` |
 | Cenário | `Sem login` | `eb03a4b97eef7bcc` |
 | Cenário | `Token de outro lugar` | `9202bbd39444e290` |
-| RN | `RN-IA-MCP-003` | `8ad844eef419ccec` |
+| RN | `RN-IA-MCP-003` | `3b9589c6cb7864e3` |
 | Contrato | `codigo/contratos/family/queries/GetMyMcpAccess.v1.json` | `77420748965e4257` |
 | Tela | `assistente-ia/ConexaoMcp` | `554e67412b7b64c6` |
 | Tela | `assistente-ia/HistoricoConversas` | `bc492838e9762d33` |
@@ -250,3 +255,6 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-22 | criada | gerada a partir do RF aprovado |
 | 2026-12-22 | base alterada | Componente `ActionDock` (novo); Componente `Banner` (novo); Componente `Button` (novo); Componente `Card` (novo); Componente `EmptyState` (novo); Componente `Field` (novo); Componente `IconButton` (novo); Componente `ListItem` (novo); Componente `NavigationRail` (novo); Componente `Snackbar` (novo); Componente `TabBar` (novo); Componente `TopBar` (novo); RF `RF-IA-MCP-002` (13ed91cd→b9adf236); Tela `assistente-ia/ConexaoMcp` (novo); Tela `assistente-ia/HistoricoConversas` (novo) |
 | 2026-12-22 | base alterada | Contrato `codigo/contratos/family/queries/GetMyMcpAccess.v1.json` (novo); Tela `assistente-ia/ConexaoMcp` (ffefb73b→554e6741) |
+| 2026-12-22 | base alterada | Cenário `Conta de e-mail e senha` (novo); Cenário `O token não leva dados pessoais` (novo); RN `RN-IA-MCP-003` (8ad844ee→3b9589c6) |
+| 2026-12-22 | base alterada | RN `RN-IA-MCP-003` (3b9589c6→2b554bcb) |
+| 2026-12-22 | base alterada | RN `RN-IA-MCP-003` (2b554bcb→3b9589c6) |

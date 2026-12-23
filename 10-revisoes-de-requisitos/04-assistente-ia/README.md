@@ -16,7 +16,7 @@ Registro das auditorias de prontidão e das rodadas de revisão holística do m�
 
 <!-- gerado:inicio -->
 
-_Seção gerada por `revisao_requisitos.py` em 2026-12-22T16:09:24. Não edite à mão._
+_Seção gerada por `revisao_requisitos.py` em 2026-12-22T21:14:45. Não edite à mão._
 
 ## Prontidão atual (2026-12-22)
 
@@ -25,7 +25,7 @@ _Seção gerada por `revisao_requisitos.py` em 2026-12-22T16:09:24. Não edite �
 | Tipo | Total | Aprovados | Rejeitados na revisão |
 |---|---|---|---|
 | Requisito | 59 | 59 | 0 |
-| Pergunta em aberto | 32 | 32 | 0 |
+| Pergunta em aberto | 34 | 34 | 0 |
 | ADR | 25 | 25 | 0 |
 | Componente | 25 | 25 | 0 |
 | Tela | 4 | 4 | 0 |
@@ -37,7 +37,7 @@ Principais bloqueios:
 
 | Data | RFs prontos | % | Bloqueios | Relatório |
 |---|---|---|---|---|
-| 2026-12-22 | 57 / 59 | 96.6% | 2 | [2026-12-22-auditoria.html](auditorias/2026-12-22-auditoria.html) |
+| 2026-12-22 | 59 / 59 | 100.0% | 0 | [2026-12-22-auditoria.html](auditorias/2026-12-22-auditoria.html) |
 | 2026-12-14 | 50 / 50 | 100.0% | 0 | [2026-12-14-auditoria.html](auditorias/2026-12-14-auditoria.html) |
 | 2026-12-12 | 0 / 37 | 0.0% | 28 | [2026-12-12-auditoria.html](auditorias/2026-12-12-auditoria.html) |
 
@@ -45,6 +45,7 @@ Principais bloqueios:
 
 | Rodada | Gerada | Registrada | Revisor | Aprovados | Rejeitados | Pendentes |
 |---|---|---|---|---|---|---|
+| [2026-12-22-r11](revisoes/2026-12-22-r11/) | 2026-12-22 | 2026-12-22 | Guilherme | 6 | 0 | 0 |
 | [2026-12-22-r10](revisoes/2026-12-22-r10/) | 2026-12-22 | 2026-12-22 | Guilherme | 3 | 0 | 0 |
 | [2026-12-22-r09](revisoes/2026-12-22-r09/) | 2026-12-22 | 2026-12-22 | Guilherme | 14 | 0 | 0 |
 | [2026-12-22-r08](revisoes/2026-12-22-r08/) | 2026-12-22 | 2026-12-22 | Guilherme | 24 | 0 | 0 |

@@ -1,7 +1,7 @@
 {
   "modulo": "04-assistente-ia",
-  "sha": "a218f3434",
-  "data": "2026-12-22T18:30:10",
+  "sha": "94a7c7f0f",
+  "data": "2026-12-22T21:14:47",
   "pronto": true,
   "bloqueios": 0,
   "secoes": [
@@ -52,7 +52,7 @@
         "RF-IA-TREINO-006: cita regras ou requisitos de SAU (telas: Assistente); se a tela só fecha com esse módulo, registre um adiamento",
         "RF-IA-TREINO-007: cita regras ou requisitos de SAU (telas: Assistente); se a tela só fecha com esse módulo, registre um adiamento"
       ],
-      "resumo": "237 de 237 cenários ligados a um estado (30 deles são comportamento do modelo, observado em uso por telemetria)"
+      "resumo": "239 de 239 cenários ligados a um estado (30 deles são comportamento do modelo, observado em uso por telemetria)"
     },
     {
       "chave": "dados",

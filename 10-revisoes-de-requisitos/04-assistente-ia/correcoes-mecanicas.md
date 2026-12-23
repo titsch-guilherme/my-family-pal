@@ -24,3 +24,7 @@ Itens aprovados que mudaram só para obedecer a algo já aprovado, sem escolha n
 | 2026-12-22 | Artefato ART-DADOS-EXEMPLO | DIV-362 | DEC-943: vale o RF-IA-MCP-001 aprovado | operador da liberação do MCP nos dados de exemplo, nome já usado no cenário aprovado | `28f70454` → `58e4b226` |
 | 2026-12-22 | Tela assistente-ia/ConexaoMcp | DIV-363 | DEC-944: telas aprovadas na r09, com os mesmos valores | dados do MCP no formato do contrato publicado, sem mudar o desenho | `08c5e4ca` → `554e6741` |
 | 2026-12-22 | Artefato ART-DADOS-EXEMPLO | DIV-363 | DEC-944: telas aprovadas na r09, com os mesmos valores | dados do MCP no formato do contrato publicado, sem mudar o desenho | `3d0ae452` → `94493612` |
+| 2026-12-22 | Pergunta em aberto IA-P-33 | DIV-365 | DEC-054: a linha passou a registrar a decisão já aprovada na rodada | sugestão trocada pela decisão da r11 | `d3bc6671` → `379ad52c` |
+| 2026-12-22 | Pergunta em aberto IA-P-34 | DIV-365 | DEC-054: a linha passou a registrar a decisão já aprovada na rodada | sugestão trocada pela decisão da r11 | `88dd50ce` → `9d1f86f1` |
+| 2026-12-22 | Tela assistente-ia/ConexaoMcp | DIV-366 | DEC-948: os cenários novos não aparecem nessas telas | telas conferidas contra o RF-IA-MCP-002 da r11, sem mudar o desenho | `554e6741` → `554e6741` |
+| 2026-12-22 | Tela assistente-ia/HistoricoConversas | DIV-366 | DEC-948: os cenários novos não aparecem nessas telas | telas conferidas contra o RF-IA-MCP-002 da r11, sem mudar o desenho | `bc492838` → `bc492838` |
