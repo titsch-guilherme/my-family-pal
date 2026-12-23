@@ -232,10 +232,7 @@ public struct SummaryView: View {
         let text = value(r.set.value, e.exercise)
         if model.canCorrect {
             Button { model.editSet(e.id, r.index) } label: {
-                HStack(spacing: 8) {
-                    Text(text).underline(true, color: MfpColor.borderStrong)
-                    recordBadge(r)
-                }
+                withBadge(Text(text).underline(true, color: MfpColor.borderStrong), r)
                 // .rs-sets td a: 44 de altura mínima.
                 .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
                 .contentShape(.rect)
@@ -243,7 +240,19 @@ public struct SummaryView: View {
             .buttonStyle(.plain)
             .accessibilityLabel([T.summaryEditSet(r.index + 1), text, r.set.record ? T.healthRecordBadge : ""].filter { !$0.isEmpty }.joined(separator: ", "))
         } else {
-            HStack(spacing: 8) { Text(text); recordBadge(r) }.frame(maxWidth: .infinity, alignment: .leading)
+            withBadge(Text(text), r).frame(maxWidth: .infinity, alignment: .leading)
+        }
+    }
+
+    /// "Recorde" ao lado dos valores; sem largura para os dois, desce para a linha de baixo em vez de quebrar os valores.
+    @ViewBuilder private func withBadge(_ text: Text, _ r: SessionSummary.Row) -> some View {
+        if r.set.record {
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: 8) { text; recordBadge(r) }.fixedSize(horizontal: true, vertical: false)
+                VStack(alignment: .leading, spacing: 2) { text; recordBadge(r) }
+            }
+        } else {
+            text
         }
     }
 
