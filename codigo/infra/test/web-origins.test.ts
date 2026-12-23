@@ -97,6 +97,14 @@ describe('404 pages (LND-012, LND-013)', () => {
     expect(ptBr).toBeLessThan(general);
   });
 
+  it('answers a missing page in place with a 404 on Amplify, not with a redirect to a 200 page (DIV-175)', () => {
+    for (const name of ['dev', 'prod'] as const) {
+      const app = Object.values(preview(name).findResources('AWS::Amplify::App'))[0] as { Properties: { CustomRules: Array<{ Target: unknown; Status: string }> } };
+      const notFound = app.Properties.CustomRules.filter((r) => String(r.Target).endsWith('404.html'));
+      expect(notFound.map((r) => r.Status)).toEqual(['404-200', '404-200']);
+    }
+  });
+
   it('has no custom error response on the edge, so the API keeps its own 403/404 (LND-013)', () => {
     const distribution = Object.values(edge('prod').findResources('AWS::CloudFront::Distribution'))[0] as { Properties: { DistributionConfig: Record<string, unknown> } };
     expect(distribution.Properties.DistributionConfig).not.toHaveProperty('CustomErrorResponses');

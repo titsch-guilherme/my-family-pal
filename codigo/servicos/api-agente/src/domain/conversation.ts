@@ -1,0 +1,92 @@
+/** Days without new messages after which a conversation leaves the history (RN-IA-CONVERSA-010, RNF-PRIV-007). */
+export const RETENTION_DAYS = 90;
+
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+/** Typed parts of a message (ADR-0056); the fields of each type are in the `GetConversation` contract. */
+export type MessagePartType =
+  | 'text'
+  | 'attachment'
+  | 'tool_status'
+  | 'result_card'
+  | 'confirmation'
+  | 'proposal'
+  | 'choice'
+  | 'device_action'
+  | 'view_card'
+  | 'session_action'
+  | 'notice';
+
+export interface MessagePart {
+  readonly type: MessagePartType;
+  readonly [field: string]: unknown;
+}
+
+export interface Message {
+  readonly messageId: string;
+  readonly role: 'user' | 'assistant';
+  /** UTC, ISO 8601. */
+  readonly createdAt: string;
+  readonly state: 'complete' | 'streaming' | 'interrupted' | 'failed' | 'not_sent';
+  readonly inputMode?: 'text' | 'voice';
+  readonly rating?: 'helped' | 'not_helped';
+  readonly parts: readonly MessagePart[];
+}
+
+export interface ConversationSummary {
+  readonly conversationId: string;
+  readonly title: string;
+  /** Time of the last message (UTC, ISO 8601): orders the list and starts the retention. */
+  readonly updatedAt: string;
+  readonly preview?: string;
+}
+
+export interface Conversation extends ConversationSummary {
+  /** Oldest first. */
+  readonly messages: readonly Message[];
+}
+
+/** Conversations last updated at or before this instant are out of the history, even if still stored. */
+export const retentionCutoff = (now: Date): string => new Date(now.getTime() - RETENTION_DAYS * DAY_MS).toISOString();
+
+export const isRetained = (updatedAt: string, now: Date): boolean => updatedAt > retentionCutoff(now);
+
+const closePart = (part: MessagePart): MessagePart =>
+  (part.type === 'confirmation' || part.type === 'proposal') && part.state === 'pending' ? { ...part, state: 'expired' } : part;
+
+/** A reopened conversation shows its pending confirmations and proposals as closed (RN-IA-CONVERSA-012). */
+export const closePendingCards = (messages: readonly Message[]): Message[] =>
+  messages.map((message) => ({ ...message, parts: message.parts.map(closePart) }));
+
+/** Most messages `QRY-GetConversation` returns: the newest ones. */
+export const MAX_MESSAGES = 200;
+
+const TITLE_LENGTH = 60;
+const PREVIEW_LENGTH = 120;
+
+/** By character, not by UTF-16 unit, so an emoji is never cut in half. */
+const start = (text: string, length: number): string => {
+  const line = [...text.replace(/\s+/g, ' ').trim()];
+  let out = '';
+  for (const character of line) {
+    if (out.length + character.length > length) break;
+    out += character;
+  }
+  return out.trimEnd();
+};
+
+/** Start of the first request (RN-IA-CONVERSA-012). */
+export const titleOf = (firstRequest: string): string => start(firstRequest, TITLE_LENGTH);
+
+export const previewOf = (message: Message): string | undefined => {
+  const text = message.parts.find((part) => part.type === 'text')?.text;
+  return typeof text === 'string' ? start(text, PREVIEW_LENGTH) || undefined : undefined;
+};
+
+/** Longer than any request can take: whoever was answering is gone and nothing else will arrive. */
+const ABANDONED_AFTER_MS = 3 * 60_000;
+
+export const closeAbandoned = (messages: readonly Message[], now: Date): Message[] =>
+  messages.map((message) =>
+    message.state === 'streaming' && now.getTime() - Date.parse(message.createdAt) > ABANDONED_AFTER_MS ? { ...message, state: 'interrupted' } : message,
+  );

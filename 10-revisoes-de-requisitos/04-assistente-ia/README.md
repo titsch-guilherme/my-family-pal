@@ -3,7 +3,7 @@ id: REV-IA
 status: ativo
 deriva_de: [01-requisitos-funcionais/04-assistente-ia, 10-revisoes-de-requisitos/README.md]
 afeta: [01-requisitos-funcionais/04-assistente-ia, 05-design, 03-arquitetura/01-sistema/02-decisoes-adr]
-atualizado: 2026-12-22
+atualizado: 2026-12-23
 ---
 
 # Revisões — 04-assistente-ia (`04-assistente-ia`)
@@ -16,9 +16,9 @@ Registro das auditorias de prontidão e das rodadas de revisão holística do m�
 
 <!-- gerado:inicio -->
 
-_Seção gerada por `revisao_requisitos.py` em 2026-12-22T21:59:17. Não edite à mão._
+_Seção gerada por `revisao_requisitos.py` em 2026-12-23T18:52:17. Não edite à mão._
 
-## Prontidão atual (2026-12-22)
+## Prontidão atual (2026-12-23)
 
 **60 de 60 RFs prontos para desenvolvimento (100.0%)**; 0 artefatos bloqueando.
 

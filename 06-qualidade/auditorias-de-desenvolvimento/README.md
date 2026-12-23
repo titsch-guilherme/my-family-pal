@@ -3,7 +3,7 @@ id: QUAL-AUDITORIAS-DEV
 status: proposto
 deriva_de: [06-qualidade/README.md, 06-qualidade/validacoes/README.md, 03-arquitetura/01-sistema/02-decisoes-adr/0043-auditoria-de-desenvolvimento-por-rf.md, 03-arquitetura/01-sistema/02-decisoes-adr/0044-gate-de-auditoria-e-evidencias-moveis-automatizadas.md, 03-arquitetura/01-sistema/02-decisoes-adr/0036-workflows-github-templates-de-pr-e-testes-locais.md]
 afeta: [06-qualidade/validacoes, 11-especificacoes, .claude/skills/auditar-desenvolvimento, .github/PULL_REQUEST_TEMPLATE, codigo/e2e-mobile]
-atualizado: 2026-12-16
+atualizado: 2026-12-23
 ---
 
 # Auditorias de desenvolvimento
@@ -97,7 +97,7 @@ Na raiz do repositório (Python 3.9+; no macOS, `python3.14 -I ...` também serv
 
    **Bloqueia, nos RFs tocados e nos componentes que o PR muda:** registro com erro ou ⚠ revalidar naquele componente; cenário ou caso sem teste passando na camada declarada; falta de captura do roteiro, captura de antes da última mudança no módulo da tela ou na base comum (shell, núcleo, `@mfp/ui`; mudança só em outro módulo de cliente não conta, e tela sem módulo próprio olha o app inteiro; conta só o que **o próprio PR** mudou depois da captura, e não o que veio ao trazer a `main`, `DEC-731`), ou aderência abaixo do limiar; item do pacote e entrada da `config.json` que citem o RF ou uma tela dele. Caso E2E sem jornada que passou contra dev só avisa, com o nome do caso e o que falta; a thread do PR escreve a jornada depois do merge (`DEC-663`).
 
-   **Bloqueia sempre:** teste falhando num componente que o PR muda, em qualquer módulo; item do pacote ou `config.json` que o próprio PR muda. Suíte sem resultado ou velha: todas as dos componentes mudados nos módulos dos RFs tocados, menos a das jornadas no módulo que ainda não tem nenhuma (`DEC-662`); nos outros módulos, cada arquivo mudado precisa de um resultado atual de uma suíte que rode os testes da área dele, seja de que módulo for. A área vem do comando da suíte: no Android, as tarefas do Gradle (`:feature:foods:testDebugUnitTest`; sem módulo, roda tudo); nas capturas do iOS, `MFP_SNAPSHOT_PACKAGES`. Jornada mudada, do Maestro ou do Playwright, pede a suíte E2E daquele módulo. A do Playwright só é cobrada nesse caso: ela abre o web publicado em dev, que ainda não tem o PR.
+   **Bloqueia sempre:** teste falhando, ou suíte cujo comando terminou com erro (saída diferente de zero, mesmo com todos os testes do resultado passando), num componente que o PR muda, em qualquer módulo; item do pacote ou `config.json` que o próprio PR muda. Suíte sem resultado ou velha: todas as dos componentes mudados nos módulos dos RFs tocados, menos a das jornadas no módulo que ainda não tem nenhuma (`DEC-662`); nos outros módulos, cada arquivo mudado precisa de um resultado atual de uma suíte que rode os testes da área dele, seja de que módulo for. A área vem do comando da suíte: no Android, as tarefas do Gradle (`:feature:foods:testDebugUnitTest`; sem módulo, roda tudo); nas capturas do iOS, `MFP_SNAPSHOT_PACKAGES`. Jornada mudada, do Maestro ou do Playwright, pede a suíte E2E daquele módulo. A do Playwright só é cobrada nesse caso: ela abre o web publicado em dev, que ainda não tem o PR.
 
    **Avisa (`DEC-730`, `DEC-732`):** mais de cerca de 1.500 linhas de código de produto escrito à mão (sem testes nem gerados), a base trazida mais de uma vez e merge de branch que ainda não está na base (PR empilhado).
 
@@ -119,7 +119,7 @@ Captura assistida (`capturar-dispositivo.sh 01 and|ios <id> [--video 12]`) fica 
    ```sh
    python3 -I 06-qualidade/auditorias-de-desenvolvimento/_ferramentas/auditoria_dev.py testes 03 --executar --componentes web-app/e2e
    ```
-   As suítes `e2e` não precisam de entrada na `config.json`: a ferramenta as cria para o módulo que tem jornada em `codigo/e2e-web/journeys/<modulo>` ou `codigo/e2e-mobile/flows/<modulo>` (`app-android/e2e` e `app-ios/e2e`). A do web pede `MFP_E2E_TEST_KEY` no ambiente; sem ela, é pulada. A jornada do web abre o app publicado, e não a worktree: o `testes` grava o SHA do último `deploy-dev` bem-sucedido (`gh` autenticado), e a tela é comparada com ele. Rodada antes de a mudança estar em dev não prova a tela nova. Caso da landing envelhece com `codigo/apps/landing-page`. Os fluxos antigos na variante `mock` não provam caso E2E.
+   As suítes `e2e` não precisam de entrada na `config.json`: a ferramenta as cria para o módulo que tem jornada em `codigo/e2e-web/journeys/<modulo>` ou `codigo/e2e-mobile/flows/<modulo>` (`app-android/e2e` e `app-ios/e2e`). A do web pede `MFP_E2E_TEST_KEY` no ambiente; sem ela, é pulada. A jornada do web abre o app publicado, e não a worktree: o `testes` grava o SHA do último `deploy-dev` bem-sucedido (`gh` autenticado), e a tela é comparada com ele. Rodada antes de a mudança estar em dev não prova a tela nova. Caso da landing envelhece com `codigo/apps/landing-page`, e o do backoffice, com `codigo/apps/web-admin-app` (`DEC-1010`). Os fluxos antigos na variante `mock` não provam caso E2E.
 7. **Fechar a capacidade (portão de qualidade).**
    ```sh
    python3 -I 06-qualidade/auditorias-de-desenvolvimento/_ferramentas/auditoria_dev.py gate 03/execucao-de-treino --fechamento

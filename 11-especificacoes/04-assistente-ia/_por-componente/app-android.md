@@ -2,7 +2,7 @@
 id: ESP-FILA-AND-IA
 status: gerado
 afeta: [app-android]
-atualizado: 2026-12-22
+atualizado: 2026-12-23
 ---
 
 # Fila de `app-android` — 04-assistente-ia

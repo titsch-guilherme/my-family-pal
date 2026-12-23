@@ -2,10 +2,9 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://my-family-pal.com/contracts/health/queries/GetHomeHealthSummary.v1.json",
   "title": "GetHomeHealthSummary",
-  "description": "Saúde do Início: treino de hoje, treinos feitos e dias cumpridos no período, objetivo em destaque de cada membro que o usuário pode ver, e os passos do guia. Proposta da rodada r11 do módulo 07 (INI-P-20); sem implementação até a aprovação.",
+  "description": "Saúde do Início: treino de hoje, treinos feitos e dias cumpridos no período, objetivo em destaque de cada membro que o usuário pode ver, e os passos do guia.",
   "x-contract": {
     "id": "QRY-GetHomeHealthSummary",
-    "status": "proposed",
     "service": "health",
     "route": "GET /api/health/v1/queries/GetHomeHealthSummary",
     "authorization": "adult da família (os membros ativos que ele pode ver, RN-SAU-TREINO-002 e RN-INI-PAINEL-010); dependent recebe 403 (o Início dele é o do módulo 01)",
@@ -23,7 +22,7 @@
     "exposed": false,
     "tool": null,
     "confirmation": "none",
-    "description": "Saúde do Início: treino de hoje, treinos feitos e dias cumpridos no período, objetivo em destaque de cada membro que o usuário pode ver, e os passos do guia. Proposta da rodada r11 do módulo 07 (INI-P-20); sem implementação até a aprovação."
+    "description": "Saúde do Início: treino de hoje, treinos feitos e dias cumpridos no período, objetivo em destaque de cada membro que o usuário pode ver, e os passos do guia."
   },
   "type": "object",
   "properties": {

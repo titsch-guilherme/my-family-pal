@@ -53,12 +53,47 @@
     },
     {
       "componente": "web-app",
+      "nome": "web-networking",
+      "pasta": "codigo/pacotes/web-networking",
+      "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit={saida}"
+    },
+    {
+      "componente": "web-app",
+      "nome": "web-runtime",
+      "pasta": "codigo/pacotes/web-runtime",
+      "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit={saida}"
+    },
+    {
+      "componente": "web-app",
+      "nome": "web-config",
+      "pasta": "codigo/pacotes/web-config",
+      "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit={saida}"
+    },
+    {
+      "componente": "web-app",
+      "nome": "web-telemetry",
+      "pasta": "codigo/pacotes/web-telemetry",
+      "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit={saida}"
+    },
+    {
+      "componente": "web-app",
+      "nome": "web-consent",
+      "pasta": "codigo/pacotes/web-consent",
+      "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit={saida}"
+    },
+    {
+      "componente": "web-app",
       "nome": "teclado",
-      "pasta": "codigo",
+      "pasta": "codigo/apps/web-app",
+      "fontes": [
+        "codigo/apps/web-app",
+        "codigo/pacotes/ui-web",
+        "codigo/pacotes/web-navigation"
+      ],
       "requer": [
         "$MFP_WEB_BASE"
       ],
-      "comando": "node apps/web-app/tooling/check-keyboard.mjs --junit {saida}"
+      "comando": "node tooling/check-keyboard.mjs --junit {saida}"
     },
     {
       "componente": "app-android",

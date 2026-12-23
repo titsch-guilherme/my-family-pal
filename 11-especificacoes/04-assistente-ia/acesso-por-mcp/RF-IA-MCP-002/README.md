@@ -4,7 +4,7 @@ status: gerado
 rf: RF-IA-MCP-002
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/acesso-por-mcp]
 afeta: [servico-identidade-familia, mcp-membros, app-android, app-ios, web-app]
-atualizado: 2026-12-22
+atualizado: 2026-12-23
 ---
 
 # RF-IA-MCP-002 — Conectar um cliente de IA com a conta do app
