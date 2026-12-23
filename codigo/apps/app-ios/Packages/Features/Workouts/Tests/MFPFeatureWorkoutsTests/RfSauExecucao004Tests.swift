@@ -232,6 +232,23 @@ import Testing
         #expect(m.session?.rest?.isPaused == false)
     }
 
+    @Test("[RF-SAU-EXECUCAO-004] C07 Som nos últimos 3 segundos na tela")
+    @MainActor func soundScreen() async throws {
+        let (w, m) = try await screen()
+        #expect(m.logTyped())
+        var played: [Int] = [], vibrated: [Int] = []
+        var last = try #require(m.session?.rest?.remaining(at: m.now))
+        // Segundo a segundo, como o relógio da tela: o som de 4 s começa uma vez só, e a vibração vem no fim.
+        while last > 0 {
+            w.clock.advance(1)
+            let v = m.session?.rest?.remaining(at: m.now) ?? 0
+            if RestCues.plays(remaining: v, soundOn: m.restSound) { played.append(v) }
+            if RestCues.finished(from: last, to: v) { vibrated.append(v) }
+            last = v
+        }
+        #expect(played == [3] && vibrated == [0])
+    }
+
     @Test("[RF-SAU-EXECUCAO-004] C12 Som desligado: o menu desliga, o aparelho guarda e nada toca")
     @MainActor func soundOffScreen() async throws {
         let (_, m) = try await screen()

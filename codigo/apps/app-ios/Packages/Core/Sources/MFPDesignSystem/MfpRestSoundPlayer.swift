@@ -12,16 +12,18 @@ import AVFoundation
     private static var player: AVAudioPlayer?
     #endif
 
-    /// `fileName` is a file of the app bundle (`rest-countdown.wav`, `rest-countdown-grave.wav`).
-    public static func play(fileName: String, bundle: Bundle = .main) {
+    /// `fileName` is a file of the app bundle (`rest-countdown.wav`, `rest-countdown-grave.wav`). Says whether it started.
+    @discardableResult public static func play(fileName: String, bundle: Bundle = .main) -> Bool {
         #if os(iOS)
         let name = (fileName as NSString).deletingPathExtension
-        guard let url = bundle.url(forResource: name, withExtension: "wav") else { return }
+        guard let url = bundle.url(forResource: name, withExtension: "wav") else { return false }
         let session = AVAudioSession.sharedInstance()
         try? session.setCategory(.playback, options: [.mixWithOthers, .duckOthers])
         try? session.setActive(true)
         player = try? AVAudioPlayer(contentsOf: url)
-        player?.play()
+        return player?.play() ?? false
+        #else
+        return false
         #endif
     }
 
