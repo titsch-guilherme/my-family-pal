@@ -2,6 +2,7 @@
 // the member's preferences (ADR-0070) and the device clock (RN-INI-RESUMO-001, -003).
 
 import { getMemberPreferences, subscribeMemberPreferences } from '@mfp/web-navigation';
+import { retryThrottled } from '@mfp/web-networking';
 import { useQuery } from '@tanstack/react-query';
 import { useEffect, useMemo, useState, useSyncExternalStore } from 'react';
 import { addDays, weekStartOf } from '../../../domain/calendar.ts';
@@ -37,10 +38,10 @@ export interface HomeLaunched {
 }
 
 // A card that fails shows its error in its own place at once, with "Tentar de novo" (RF-INI-RESUMO-007 C01): no silent
-// retries that would keep the placeholder for seconds.
+// retries that would keep the placeholder for seconds. Only a throttled read (429) is asked again.
 // Read again every time the person comes back to the Home, with what is known on screen meanwhile: the 30 s the app keeps
 // a read as fresh left a first step already done on the list (RF-INI-PASSOS-002 C01 and C02, DIV-210).
-const ON_OPEN = { retry: false, staleTime: 0, refetchOnMount: 'always' } as const;
+const ON_OPEN = { retry: retryThrottled, staleTime: 0, refetchOnMount: 'always' } as const;
 
 export function useHomeData(now: Date, launched: HomeLaunched) {
   const assistantLaunched = launched.assistant;
