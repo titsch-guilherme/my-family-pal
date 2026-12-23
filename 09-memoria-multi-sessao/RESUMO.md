@@ -64,6 +64,9 @@ Detalhe e próximo passo de cada um no arquivo da thread dona, na branch `claude
 | Som do fim do descanso (PLT-03, RF-SAU-EXECUCAO-014) | `claude/modulo-03-som-descanso`, sem PR | Terminar a execução de treino | Depois do 384: trazer a `main`, portão e PR |
 | Série padrão de 3 × 12 no iPhone (DIV-217) | `claude/modulo-03-div217-serie-padrao`, sem PR | Terminar a execução de treino | Depois do 384 |
 | Telas da r31 (TRE-02, 04 a 14, EXR-01 e 02) | Requisitos na `main` (PR 381), serviço no PR 386 | Ajustar a tela de treinos | Implementar por capacidade no web, Android e iPhone, com E2E |
+| Prova do `RF-SAU-TREINO-007` (DEC-316): registro rápido, C04 a C06 | Não construído nos apps; o serviço ainda não recusa data de mais de 30 dias atrás; textos fora do catálogo | Ajustar a tela de treinos | Construir com as telas da r31 (TRE-02), com teste e E2E nas três plataformas; depois rodar C01 a C03 de novo e `validacao.py revalidar` |
+| Prova do `RF-SAU-EXECUCAO-008` no iPhone (DEC-316) | C06 "Voltar depois de salvar" sem teste; C01 a C05 a rodar de novo | Terminar a execução de treino | Incluir no PR 384; por causa do `Card`, web e Android também rodam as telas de novo |
+| Prova do `RF-SAU-OBJETIVO-003` (DEC-316) | Serviço e web passaram em 2026-12-22, sem registro; Android e iPhone a rodar | Sem thread | Rodar Android e iPhone e registrar com `validacao.py revalidar` |
 | ADR-0078 no iPhone da saúde | `claude/project-thread-iudonp` (commit `9b548288a`) | ADR-0078 na saúde e na alimentação | Suítes do iOS, E2E e PR; depois a alimentação (DEC-901) |
 | Nomes dos alimentos em pt-BR (CAR-02) | PR 315 (rascunho); visual do Android em `claude/visual-02-android-u09xzi` | Atender os feedbacks da alimentação | Terminar o visual do Android, portão e merge |
 | Alimentação nos apps: Trocar, Comi o planejado, unidades e meta sugerida | Web na `main` | Atender os feedbacks da alimentação | Android e iPhone |

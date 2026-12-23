@@ -583,6 +583,7 @@ Módulos que passaram (ou quase) no gate e ficaram com registros "a revalidar" d
 | `servico-lista-de-espera`: o formulário da landing ainda não grava em lugar nenhum | ADR-0037, `RF-LND-ESPERA-*` |
 | Compartilhado (00): 10 registros "a revalidar" na `main` depois do fechamento de 2026-12-12 | `validacao.py verificar` |
 | Identidade e família (01): revalidar o que o PR 62 tocar (correções do teste manual em `dev`) | PR 62 |
+| Saúde (03): provas de `RF-SAU-OBJETIVO-003` (Android e iPhone), `RF-SAU-EXECUCAO-008` (iPhone, com teste novo do C06) e `RF-SAU-TREINO-007` (C04 a C06, com o registro rápido da r31) | DEC-316, PR 409 |
 | Teste de fonte grande no web (`RF-APP-NAV-004` C04) | DEC-035 |
 | **Teclado do simulador iOS some enquanto o Maestro digita** (Xcode 27.3; a troca do 27.2 pelo 27.3 é suspeita, não causa provada). A jornada do iOS `03-convites-com-aceite-pelo-web` voltou à suíte em 2026-12-17, depois de três rodadas seguidas, mas ainda pode falhar no login pelo Safari se a senha não entrar nas duas tentativas. Falta: medir de novo a cada versão do Xcode com `scripts/sonda-teclado.yaml` e, quando o teclado estiver estável, tirar os contornos de `salvar-dialogo.yaml` e `entrar-conta-de-teste-no-safari.yaml` | DEC-618; [relatório do defeito do teclado de 2026-12-16](../atas-e-decisoes/2026-12-16-defeito-teclado-simulador-ios.md) |
 
