@@ -1,10 +1,16 @@
 import { ValidationError } from '@mfp/service-kit/errors';
-import type { Conversation } from '../../../domain/conversation.ts';
-import type { ConversationPage, ConversationRepository } from '../../../ports/conversation-repository.ts';
+import type { Conversation, Message } from '../../../domain/conversation.ts';
+import type { PendingAction } from '../../../domain/pending-action.ts';
+import type { ConversationPage, ConversationRepository, NewTurn, SentRequest, TurnHead, TurnStart } from '../../../ports/conversation-repository.ts';
 
 /** Local runs and tests only (ADR-0067). The cursor is the position in the list. */
 export class MemoryConversationRepository implements ConversationRepository {
   readonly #byUser = new Map<string, Map<string, Conversation>>();
+  readonly #sent = new Map<string, SentRequest>();
+  /** By conversation: the answer being written. */
+  readonly #active = new Map<string, { messageId: string; until: string; stop: boolean }>();
+
+  readonly #actions = new Map<string, PendingAction>();
 
   put(userId: string, conversation: Conversation): void {
     const own = this.#byUser.get(userId) ?? new Map<string, Conversation>();
@@ -20,22 +26,91 @@ export class MemoryConversationRepository implements ConversationRepository {
       .sort((a, b) => (a.updatedAt < b.updatedAt ? 1 : -1));
     const end = start + options.limit;
     return Promise.resolve({
-      items: all.slice(start, end).map(({ messages: _messages, ...summary }) => summary),
+      items: all.slice(start, end).map(({ messages: _messages, pendingActionId: _pendingActionId, ...summary }) => summary),
       ...(end < all.length ? { nextCursor: String(end) } : {}),
     });
   }
 
-  find(userId: string, conversationId: string): Promise<Conversation | undefined> {
-    return Promise.resolve(this.#byUser.get(userId)?.get(conversationId));
+  find(userId: string, conversationId: string, lastMessages = Infinity): Promise<Conversation | undefined> {
+    const found = this.#byUser.get(userId)?.get(conversationId);
+    return Promise.resolve(found && { ...found, messages: found.messages.slice(-lastMessages) });
   }
 
   delete(userId: string, conversationId: string): Promise<void> {
     this.#byUser.get(userId)?.delete(conversationId);
+    for (const [key, action] of this.#actions) if (key.startsWith(`${userId} `) && action.conversationId === conversationId) this.#actions.delete(key);
     return Promise.resolve();
   }
 
-  deleteAll(userId: string): Promise<void> {
-    this.#byUser.delete(userId);
+  async deleteAll(userId: string): Promise<void> {
+    for (const conversationId of [...(this.#byUser.get(userId)?.keys() ?? [])]) await this.delete(userId, conversationId);
+  }
+
+  findSent(userId: string, clientMessageId: string): Promise<SentRequest | undefined> {
+    return Promise.resolve(this.#sent.get(`${userId} ${clientMessageId}`));
+  }
+
+  startTurn(userId: string, turn: NewTurn): Promise<TurnStart> {
+    const { conversationId, title, messages, now } = turn;
+    const sentKey = `${userId} ${turn.clientMessageId}`;
+    const sent = this.#sent.get(sentKey);
+    if (sent) return Promise.resolve({ state: 'duplicate', ...sent });
+    const current = this.#byUser.get(userId)?.get(conversationId);
+    if (title === undefined && (!current || current.updatedAt <= turn.retainedAfter)) return Promise.resolve({ state: 'missing' });
+    const active = this.#active.get(conversationId);
+    if (active && active.until > now) return Promise.resolve({ state: 'busy' });
+    const { messageId } = messages[1];
+    this.#sent.set(sentKey, { conversationId, messageId });
+    this.#active.set(conversationId, { messageId, until: turn.busyUntil, stop: false });
+    const { pendingActionId: _replaced, ...kept } = current ?? {};
+    this.put(userId, { ...kept, conversationId, title: title ?? current?.title ?? '', updatedAt: now, messages: [...(current?.messages ?? []), ...messages] });
+    return Promise.resolve({ state: 'started' });
+  }
+
+  finishTurn(userId: string, conversationId: string, answer: Message, { pendingAction, ...head }: TurnHead): Promise<void> {
+    const current = this.#byUser.get(userId)?.get(conversationId);
+    if (current && this.#active.get(conversationId)?.messageId === answer.messageId) {
+      this.#active.delete(conversationId);
+      if (pendingAction) this.#actions.set(`${userId} ${pendingAction.pendingActionId}`, pendingAction);
+      this.#write(userId, { ...current, ...head, ...(pendingAction ? { pendingActionId: pendingAction.pendingActionId } : {}) }, answer);
+    }
     return Promise.resolve();
+  }
+
+  findAction(userId: string, pendingActionId: string): Promise<PendingAction | undefined> {
+    return Promise.resolve(this.#actions.get(`${userId} ${pendingActionId}`));
+  }
+
+  decideAction(userId: string, action: PendingAction, answer: Message): Promise<boolean> {
+    const current = this.#byUser.get(userId)?.get(action.conversationId);
+    if (current?.pendingActionId !== action.pendingActionId) return Promise.resolve(false);
+    const { pendingActionId: _decided, ...head } = current;
+    this.#actions.set(`${userId} ${action.pendingActionId}`, action);
+    this.#write(userId, head, answer);
+    return Promise.resolve(true);
+  }
+
+  finishAction(userId: string, action: PendingAction, answer: Message): Promise<void> {
+    const key = `${userId} ${action.pendingActionId}`;
+    if (this.#actions.get(key)?.state !== 'confirmed') return Promise.resolve();
+    this.#actions.set(key, action);
+    const current = this.#byUser.get(userId)?.get(action.conversationId);
+    if (current) this.#write(userId, current, answer);
+    return Promise.resolve();
+  }
+
+  #write(userId: string, conversation: Conversation, answer: Message): void {
+    this.put(userId, { ...conversation, messages: conversation.messages.map((each) => (each.messageId === answer.messageId ? answer : each)) });
+  }
+
+  requestStop(userId: string, conversationId: string, messageId: string): Promise<void> {
+    const active = this.#active.get(conversationId);
+    if (this.#byUser.get(userId)?.has(conversationId) && active?.messageId === messageId) active.stop = true;
+    return Promise.resolve();
+  }
+
+  stopRequested(userId: string, conversationId: string, messageId: string): Promise<boolean> {
+    const active = this.#active.get(conversationId);
+    return Promise.resolve(!this.#byUser.get(userId)?.has(conversationId) || (active?.messageId === messageId && active.stop));
   }
 }

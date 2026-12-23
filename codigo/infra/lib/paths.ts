@@ -28,6 +28,13 @@ export const serviceDist = (service: string, side: 'command-side' | 'query-side'
   return withoutMocks(path);
 };
 
+/** Lambda bundle of the assistant (`pnpm --filter @mfp/api-agente build`). */
+export const agentDist = (): string => {
+  const path = join(CODIGO, 'servicos', 'api-agente', 'dist', 'lambda');
+  if (!existsSync(join(path, 'index.mjs'))) throw new Error(`Lambda bundle not found at ${path}: run \`pnpm --filter @mfp/api-agente build\` first.`);
+  return withoutMocks(path);
+};
+
 export const infraFunction = (name: string): string => join(dirname(fileURLToPath(import.meta.url)), 'functions', name);
 
 /** `dist/` of a web app (`landing-page`, `web-app/shell`, `web-app/modules/<id>`), built with `pnpm build`. */

@@ -1,8 +1,40 @@
-import type { Conversation, ConversationSummary } from '../domain/conversation.ts';
+import type { Conversation, ConversationSummary, Message } from '../domain/conversation.ts';
+import type { PendingAction } from '../domain/pending-action.ts';
 
 export interface ConversationPage {
   readonly items: readonly ConversationSummary[];
   readonly nextCursor?: string;
+}
+
+/** One request of the person, and the answer about to be written. */
+export interface NewTurn {
+  readonly conversationId: string;
+  /** Present only when the request starts a conversation. */
+  readonly title?: string;
+  readonly clientMessageId: string;
+  readonly messages: readonly [request: Message, answer: Message];
+  readonly now: string;
+  /** A conversation last updated before this is out of the history and takes no more requests. */
+  readonly retainedAfter: string;
+  /** Until when no other request of the conversation is accepted, in case this one never finishes. */
+  readonly busyUntil: string;
+}
+
+export interface SentRequest {
+  readonly conversationId: string;
+  readonly messageId: string;
+}
+
+export type TurnStart =
+  | { readonly state: 'started' | 'busy' | 'missing' }
+  /** This `clientMessageId` was already received: where its answer is. */
+  | ({ readonly state: 'duplicate' } & SentRequest);
+
+export interface TurnHead {
+  readonly updatedAt: string;
+  readonly preview?: string;
+  /** What the conversation waits for from now on; its card is in the answer. */
+  readonly pendingAction?: PendingAction;
 }
 
 /**
@@ -12,10 +44,29 @@ export interface ConversationPage {
 export interface ConversationRepository {
   /** Newest first; only conversations updated after `updatedAfter`. Throws `ValidationError` on a malformed cursor. */
   list(userId: string, options: { readonly updatedAfter: string; readonly limit: number; readonly cursor?: string }): Promise<ConversationPage>;
-  find(userId: string, conversationId: string): Promise<Conversation | undefined>;
+  /** With the newest `lastMessages` messages. */
+  find(userId: string, conversationId: string, lastMessages?: number): Promise<Conversation | undefined>;
   /** Removes the conversation and its messages; does nothing when it does not exist. */
   delete(userId: string, conversationId: string): Promise<void>;
   deleteAll(userId: string): Promise<void>;
+  /** Where the answer to this `clientMessageId` is, when it was already received. */
+  findSent(userId: string, clientMessageId: string): Promise<SentRequest | undefined>;
+  /** All or nothing: takes the conversation (one request at a time, RN-IA-CONVERSA-013) and writes both messages. */
+  startTurn(userId: string, turn: NewTurn): Promise<TurnStart>;
+  /** Writes the answer and frees the conversation; does nothing when it was deleted meanwhile. */
+  finishTurn(userId: string, conversationId: string, answer: Message, head: TurnHead): Promise<void>;
+  findAction(userId: string, pendingActionId: string): Promise<PendingAction | undefined>;
+  /**
+   * The touch of the person, all or nothing: writes `action` and `answer` as decided and clears the wait. `false` when the
+   * conversation no longer waits for this action: decided before, replaced by another request, or deleted.
+   */
+  decideAction(userId: string, action: PendingAction, answer: Message): Promise<boolean>;
+  /** Outcome of a confirmed action. Does nothing when it already has one. */
+  finishAction(userId: string, action: PendingAction, answer: Message): Promise<void>;
+  /** Does nothing when that answer is not being written. */
+  requestStop(userId: string, conversationId: string, messageId: string): Promise<void>;
+  /** Also `true` when the conversation was deleted. */
+  stopRequested(userId: string, conversationId: string, messageId: string): Promise<boolean>;
 }
 
 export interface Clock {

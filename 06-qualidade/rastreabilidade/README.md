@@ -77,7 +77,7 @@ Sem contrato: a navegação é só de cliente. Tela: componentes e telas de `05-
 | RF-IDF-AUTH-007 | Login cancelado ou com falha | and, ios | — | RNF-USAB-011 | ADR-0015 | 1 `carregando`, `erro`; FL-IDF-AUTH-01 E3 em 1 `bloqueada` | AUT 4/4 ⚠ revalidar (2) ([registro](../validacoes/01-identidade-e-familia/autenticacao-google/RF-IDF-AUTH-007.md)) |
 | RF-IDF-AUTH-008 | Sair da conta | and, ios, web | — | RNF-SEG-009 | ADR-0015 | 7 `confirmarSairConta`; 2 `sairConta` | AUT 6/6 ⚠ revalidar (5) ([registro](../validacoes/01-identidade-e-familia/autenticacao-google/RF-IDF-AUTH-008.md)) |
 | RF-IDF-AUTH-009 | Login no web-app | web | QRY-GetMyContext | RNF-SEG-009, RNF-WEB-SEG-001 | ADR-0015, ADR-0032 | Mesma tela 1, sem splash | AUT 3/3 ⚠ revalidar (2) ([registro](../validacoes/01-identidade-e-familia/autenticacao-google/RF-IDF-AUTH-009.md)) |
-| RF-IDF-AUTH-010 | Excluir conta | and, ios, web, id-fam | CMD-DeleteUserAccount, EVT-MemberLeft, EVT-FamilyDeleted, EVT-UserAccountDeleted | RNF-PRIV-006, RNF-SEG-009 | ADR-0015 | 7 `confirmarExcluirConta`, `confirmarExcluirContaUnico` | AUT 19/19 ⚠ revalidar (5) ([registro](../validacoes/01-identidade-e-familia/autenticacao-google/RF-IDF-AUTH-010.md)) |
+| RF-IDF-AUTH-010 | Excluir conta | and, ios, web, id-fam | CMD-DeleteUserAccount, EVT-MemberLeft, EVT-FamilyDeleted, EVT-UserAccountDeleted | RNF-PRIV-006, RNF-SEG-009 | ADR-0015 | 7 `confirmarExcluirConta`, `confirmarExcluirContaUnico` | AUT 20/20 ([registro](../validacoes/01-identidade-e-familia/autenticacao-google/RF-IDF-AUTH-010.md)) |
 | RF-IDF-AUTH-011 | Aceitar Termos de Uso e Política de Privacidade no primeiro acesso | and, ios, web, id-fam | CMD-RegisterUserAccount, QRY-GetMyContext | RNF-PRIV-011, RNF-PRIV-002 | ADR-0015 | 12 Termos `primeiroAcesso`, `novaVersao`, `recusou` | AUT 15/15 ⚠ revalidar (1) ([registro](../validacoes/01-identidade-e-familia/autenticacao-google/RF-IDF-AUTH-011.md)) |
 
 #### Gestão de família (`gestao-de-familia`)
@@ -173,39 +173,39 @@ Contratos próprios do assistente: [`catalogo-assistente.md`](../../03-arquitetu
 
 | RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
 |---|---|---|---|---|---|---|---|
-| RF-IA-LIMITES-001 | Agir com as capacidades do usuário autenticado | and, ios, web, agente | QRY-GetAssistantStart | RNF-AGENTE-SEG-001, RNF-AGENTE-SEG-003, RNF-AGENTE-QUAL-007, RNF-AGENTE-QUAL-008 | ADR-0017, ADR-0015, ADR-0085 | R1 Assistente | NI |
+| RF-IA-LIMITES-001 | Agir com as capacidades do usuário autenticado | and, ios, web, agente | QRY-GetAssistantStart | RNF-AGENTE-SEG-001, RNF-AGENTE-SEG-003, RNF-AGENTE-QUAL-007, RNF-AGENTE-QUAL-008 | ADR-0017, ADR-0015, ADR-0085 | R1 Assistente | EA 9/10 ([registro](../validacoes/04-assistente-ia/confirmacoes-e-limites/RF-IA-LIMITES-001.md)) |
 | RF-IA-LIMITES-002 | Paridade com a interface | agente | — | RNF-AGENTE-SEG-001, RNF-AGENTE-QUAL-007 | ADR-0017, ADR-0085 | — | NI |
-| RF-IA-LIMITES-003 | Autorização final pelo serviço de destino | agente, id-fam | — | RNF-CQRS-SEG-001, RNF-AGENTE-SEG-004, RNF-AGENTE-QUAL-007 | ADR-0017, ADR-0085 | — | NI |
-| RF-IA-LIMITES-004 | Níveis de confirmação | and, ios, web, agente | CMD-ResolvePendingAction, QRY-GetConversation | RNF-AGENTE-SEG-002, RNF-AGENTE-SEG-007, RNF-AGENTE-SEG-014, RNF-AGENTE-QUAL-007, RNF-AGENTE-QUAL-008 | ADR-0017, ADR-0056, ADR-0085 | R1 Assistente | NI |
-| RF-IA-LIMITES-005 | Como a confirmação acontece | and, ios, web, agente | CMD-ResolvePendingAction, QRY-GetConversation | RNF-AGENTE-SEG-007, RNF-AGENTE-SEG-014, RNF-AGENTE-QUAL-007, RNF-AGENTE-QUAL-008 | ADR-0017, ADR-0056, ADR-0085 | R1 Assistente | NI |
+| RF-IA-LIMITES-003 | Autorização final pelo serviço de destino | agente, id-fam | — | RNF-CQRS-SEG-001, RNF-AGENTE-SEG-004, RNF-AGENTE-QUAL-007 | ADR-0017, ADR-0085 | — | EA 3/3 ([registro](../validacoes/04-assistente-ia/confirmacoes-e-limites/RF-IA-LIMITES-003.md)) |
+| RF-IA-LIMITES-004 | Níveis de confirmação | and, ios, web, agente | CMD-ResolvePendingAction, QRY-GetConversation | RNF-AGENTE-SEG-002, RNF-AGENTE-SEG-007, RNF-AGENTE-SEG-014, RNF-AGENTE-QUAL-007, RNF-AGENTE-QUAL-008 | ADR-0017, ADR-0056, ADR-0085 | R1 Assistente | EA 10/13 ([registro](../validacoes/04-assistente-ia/confirmacoes-e-limites/RF-IA-LIMITES-004.md)) |
+| RF-IA-LIMITES-005 | Como a confirmação acontece | and, ios, web, agente | CMD-ResolvePendingAction, QRY-GetConversation | RNF-AGENTE-SEG-007, RNF-AGENTE-SEG-014, RNF-AGENTE-QUAL-007, RNF-AGENTE-QUAL-008 | ADR-0017, ADR-0056, ADR-0085 | R1 Assistente | EA 12/15 ([registro](../validacoes/04-assistente-ia/confirmacoes-e-limites/RF-IA-LIMITES-005.md)) |
 | RF-IA-LIMITES-006 | Ações em nome de dependente só pelo responsável | agente, id-fam | — | RNF-AGENTE-SEG-009, RNF-PRIV-003, RNF-AGENTE-QUAL-007 | ADR-0017, ADR-0085 | — | NI |
 | RF-IA-LIMITES-007 | Dados de outro adulto | agente | — | RNF-AGENTE-SEG-008, RNF-PRIV-004 | ADR-0017 | — | NI |
-| RF-IA-LIMITES-008 | Auditoria das ações do assistente | agente | QRY-ListMyAssistantActions | RNF-AGENTE-SEG-011, RNF-AGENTE-OBS-001, RNF-OBS-007, RNF-AGENTE-QUAL-007 | ADR-0010, ADR-0014, ADR-0085 | — | NI |
+| RF-IA-LIMITES-008 | Auditoria das ações do assistente | agente | QRY-ListMyAssistantActions | RNF-AGENTE-SEG-011, RNF-AGENTE-OBS-001, RNF-OBS-007, RNF-AGENTE-QUAL-007 | ADR-0010, ADR-0014, ADR-0085 | — | EA 6/6 ([registro](../validacoes/04-assistente-ia/confirmacoes-e-limites/RF-IA-LIMITES-008.md)) |
 | RF-IA-LIMITES-009 | Conteúdo não é instrução | agente | — | RNF-AGENTE-SEG-006, RNF-AGENTE-SEG-014, RNF-AGENTE-QUAL-007 | ADR-0017, ADR-0056, ADR-0085 | — | NI |
-| RF-IA-LIMITES-010 | Permissões atuais a cada pedido | and, ios, web, agente | QRY-GetConversation | RNF-AGENTE-SEG-003, RNF-AGENTE-SEG-004, RNF-AGENTE-QUAL-007 | ADR-0015, ADR-0017, ADR-0085 | R1 Assistente | NI |
-| RF-IA-LIMITES-011 | Pedidos em lote | and, ios, web, agente | CMD-ResolvePendingAction, QRY-GetConversation | RNF-AGENTE-SEG-010, RNF-AGENTE-CUSTOS-001, RNF-AGENTE-QUAL-007 | ADR-0017, ADR-0052, ADR-0085 | R1 Assistente | NI |
-| RF-IA-LIMITES-012 | Não revelar o que o usuário não pode ver | agente | — | RNF-AGENTE-SEG-004, RNF-AGENTE-SEG-008, RNF-AGENTE-QUAL-007 | ADR-0017, ADR-0085 | — | NI |
-| RF-IA-LIMITES-013 | Tela "Ações do assistente" | and, ios, web, agente | QRY-ListMyAssistantActions | RNF-AGENTE-OBS-001, RNF-AGENTE-PRIV-002 | ADR-0014, ADR-0056 | R1 AcoesDoAssistente | NI |
-| RF-IA-LIMITES-014 | Limites em temas de saúde | and, ios, web, agente | QRY-GetConversation | RNF-AGENTE-SEG-015, RNF-AGENTE-QUAL-001, RNF-AGENTE-QUAL-008 | ADR-0053, ADR-0056, ADR-0085 | R1 Assistente | NI |
-| RF-IA-LIMITES-015 | Limite de tentativas por pedido | and, ios, web, agente | CMD-SendMessage, QRY-GetConversation | RNF-AGENTE-CUSTOS-003, RNF-AGENTE-QUAL-004, RNF-AGENTE-QUAL-007 | ADR-0063, ADR-0052, ADR-0085 | R1 Assistente | NI |
+| RF-IA-LIMITES-010 | Permissões atuais a cada pedido | and, ios, web, agente | QRY-GetConversation | RNF-AGENTE-SEG-003, RNF-AGENTE-SEG-004, RNF-AGENTE-QUAL-007 | ADR-0015, ADR-0017, ADR-0085 | R1 Assistente | EA 4/6 ([registro](../validacoes/04-assistente-ia/confirmacoes-e-limites/RF-IA-LIMITES-010.md)) |
+| RF-IA-LIMITES-011 | Pedidos em lote | and, ios, web, agente | CMD-ResolvePendingAction, QRY-GetConversation | RNF-AGENTE-SEG-010, RNF-AGENTE-CUSTOS-001, RNF-AGENTE-QUAL-007 | ADR-0017, ADR-0052, ADR-0085 | R1 Assistente | EA 6/8 ([registro](../validacoes/04-assistente-ia/confirmacoes-e-limites/RF-IA-LIMITES-011.md)) |
+| RF-IA-LIMITES-012 | Não revelar o que o usuário não pode ver | agente | — | RNF-AGENTE-SEG-004, RNF-AGENTE-SEG-008, RNF-AGENTE-QUAL-007 | ADR-0017, ADR-0085 | — | EA 7/7 ([registro](../validacoes/04-assistente-ia/confirmacoes-e-limites/RF-IA-LIMITES-012.md)) |
+| RF-IA-LIMITES-013 | Tela "Ações do assistente" | and, ios, web, agente | QRY-ListMyAssistantActions | RNF-AGENTE-OBS-001, RNF-AGENTE-PRIV-002 | ADR-0014, ADR-0056 | R1 AcoesDoAssistente | EA 10/16 ([registro](../validacoes/04-assistente-ia/confirmacoes-e-limites/RF-IA-LIMITES-013.md)) |
+| RF-IA-LIMITES-014 | Limites em temas de saúde | and, ios, web, agente | QRY-GetConversation | RNF-AGENTE-SEG-015, RNF-AGENTE-QUAL-001, RNF-AGENTE-QUAL-008 | ADR-0053, ADR-0056, ADR-0085 | R1 Assistente | EA 11/12 ([registro](../validacoes/04-assistente-ia/confirmacoes-e-limites/RF-IA-LIMITES-014.md)) |
+| RF-IA-LIMITES-015 | Limite de tentativas por pedido | and, ios, web, agente | CMD-SendMessage, QRY-GetConversation | RNF-AGENTE-CUSTOS-003, RNF-AGENTE-QUAL-004, RNF-AGENTE-QUAL-007 | ADR-0063, ADR-0052, ADR-0085 | R1 Assistente | EA 11/18 ([registro](../validacoes/04-assistente-ia/confirmacoes-e-limites/RF-IA-LIMITES-015.md)) |
 
 #### Conversação (`conversacao`)
 
 | RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
 |---|---|---|---|---|---|---|---|
 | RF-IA-CONVERSA-001 | Acesso ao assistente | and, ios, web, agente | QRY-GetAssistantStart | RNF-AGENTE-SEG-003, RNF-USAB-012 | ADR-0007, ADR-0003 | R1 Assistente | EA 2/4 ([registro](../validacoes/04-assistente-ia/conversacao/RF-IA-CONVERSA-001.md)) |
-| RF-IA-CONVERSA-002 | Pedido em linguagem natural | agente | CMD-SendMessage | RNF-AGENTE-DESEMP-001, RNF-AGENTE-QUAL-001 | ADR-0007, ADR-0052, ADR-0053 | — | NI |
-| RF-IA-CONVERSA-003 | O assistente sabe quem é o usuário | agente | QRY-GetMyContext | RNF-AGENTE-SEG-003 | ADR-0017 | — | NI |
+| RF-IA-CONVERSA-002 | Pedido em linguagem natural | agente | CMD-SendMessage | RNF-AGENTE-DESEMP-001, RNF-AGENTE-QUAL-001 | ADR-0007, ADR-0052, ADR-0053 | — | EA 8/8 ([registro](../validacoes/04-assistente-ia/conversacao/RF-IA-CONVERSA-002.md)) |
+| RF-IA-CONVERSA-003 | O assistente sabe quem é o usuário | agente | QRY-GetMyContext | RNF-AGENTE-SEG-003 | ADR-0017 | — | EA 4/4 ([registro](../validacoes/04-assistente-ia/conversacao/RF-IA-CONVERSA-003.md)) |
 | RF-IA-CONVERSA-004 | Referência a membros por nome e desambiguação | and, ios, web, agente | QRY-GetConversation, CMD-SendMessage | RNF-AGENTE-QUAL-001 | ADR-0017, ADR-0056 | R1 Assistente | NI |
 | RF-IA-CONVERSA-005 | Resultado da ação com cartão e atalho | and, ios, web, agente | QRY-GetConversation, CMD-UndoAssistantAction | RNF-USAB-012, RNF-AGENTE-SEG-014, RNF-AGENTE-QUAL-007, RNF-AGENTE-QUAL-008 | ADR-0056, ADR-0085 | R1 Assistente | NI |
 | RF-IA-CONVERSA-006 | Sugestões iniciais conforme permissões | and, ios, web, agente | QRY-GetAssistantStart | RNF-AGENTE-SEG-004 | ADR-0017 | R1 Assistente | EA 4/8 ([registro](../validacoes/04-assistente-ia/conversacao/RF-IA-CONVERSA-006.md)) |
 | RF-IA-CONVERSA-007 | Pedido fora do que o app faz ou não permitido | agente | — | RNF-AGENTE-SEG-004, RNF-AGENTE-SEG-006, RNF-AGENTE-QUAL-007, RNF-AGENTE-QUAL-008 | ADR-0017, ADR-0053, ADR-0085 | — | NI |
-| RF-IA-CONVERSA-008 | Falha ao executar | and, ios, web, agente | QRY-GetConversation, CMD-SendMessage | RNF-AGENTE-DISP-001, RNF-DISP-005, RNF-AGENTE-QUAL-007 | ADR-0007, ADR-0056, ADR-0085 | R1 Assistente | NI |
+| RF-IA-CONVERSA-008 | Falha ao executar | and, ios, web, agente | QRY-GetConversation, CMD-SendMessage | RNF-AGENTE-DISP-001, RNF-DISP-005, RNF-AGENTE-QUAL-007 | ADR-0007, ADR-0056, ADR-0085 | R1 Assistente | EA 6/7 ([registro](../validacoes/04-assistente-ia/conversacao/RF-IA-CONVERSA-008.md)) |
 | RF-IA-CONVERSA-009 | Histórico de conversas | and, ios, web, agente | QRY-ListConversations, QRY-GetConversation, CMD-DeleteConversation, CMD-DeleteAllConversations | RNF-AGENTE-PRIV-001, RNF-PRIV-007 | ADR-0014 | R1 HistoricoConversas, Assistente | EA 7/14 ([registro](../validacoes/04-assistente-ia/conversacao/RF-IA-CONVERSA-009.md)) |
 | RF-IA-CONVERSA-010 | Ações que dependem do dispositivo | and, ios, web, agente | QRY-GetConversation | RNF-AGENTE-SEG-007 | ADR-0022, ADR-0056 | R1 Assistente | NI |
-| RF-IA-CONVERSA-011 | Resposta em tempo real, com opção de parar | and, ios, web, agente | CMD-SendMessage, CMD-StopResponse, QRY-GetConversation | RNF-AGENTE-DESEMP-001 | ADR-0007, ADR-0056 | R1 Assistente | NI |
-| RF-IA-CONVERSA-012 | Limite de uso atingido e assistente indisponível | and, ios, web, agente | QRY-GetAssistantStart, CMD-SendMessage | RNF-AGENTE-CUSTOS-001, RNF-AGENTE-CUSTOS-002, RNF-AGENTE-DISP-001, RNF-AGENTE-QUAL-007 | ADR-0024, ADR-0085 | R1 Assistente | NI |
-| RF-IA-CONVERSA-013 | Sem conexão | and, ios, web, agente | CMD-SendMessage | RNF-DISP-005 | ADR-0042 | R1 Assistente | NI |
+| RF-IA-CONVERSA-011 | Resposta em tempo real, com opção de parar | and, ios, web, agente | CMD-SendMessage, CMD-StopResponse, QRY-GetConversation | RNF-AGENTE-DESEMP-001 | ADR-0007, ADR-0056 | R1 Assistente | EA 8/14 ([registro](../validacoes/04-assistente-ia/conversacao/RF-IA-CONVERSA-011.md)) |
+| RF-IA-CONVERSA-012 | Limite de uso atingido e assistente indisponível | and, ios, web, agente | QRY-GetAssistantStart, CMD-SendMessage | RNF-AGENTE-CUSTOS-001, RNF-AGENTE-CUSTOS-002, RNF-AGENTE-DISP-001, RNF-AGENTE-QUAL-007 | ADR-0024, ADR-0085 | R1 Assistente | EA 7/12 ([registro](../validacoes/04-assistente-ia/conversacao/RF-IA-CONVERSA-012.md)) |
+| RF-IA-CONVERSA-013 | Sem conexão | and, ios, web, agente | CMD-SendMessage | RNF-DISP-005 | ADR-0042 | R1 Assistente | EA 3/6 ([registro](../validacoes/04-assistente-ia/conversacao/RF-IA-CONVERSA-013.md)) |
 | RF-IA-CONVERSA-014 | Foto na conversa | and, ios, web, agente, ali | CMD-CreateAttachmentUpload, CMD-SendMessage, QRY-GetConversation | RNF-AGENTE-PRIV-003, RNF-AGENTE-SEG-015 | ADR-0055, ADR-0056 | R1 Assistente | NI |
 | RF-IA-CONVERSA-015 | Ditado por voz | and, ios, web, agente | CMD-SendMessage | RNF-AGENTE-PRIV-004, RNF-AGENTE-USAB-001 | ADR-0064 | R1 Assistente | NI |
 | RF-IA-CONVERSA-016 | Cartões de visualização | and, ios, web, agente, ali, sau | QRY-GetConversation | RNF-USAB-012, RNF-AGENTE-QUAL-001, RNF-AGENTE-QUAL-008 | ADR-0056, ADR-0085 | R1 Assistente | NI |
@@ -460,7 +460,7 @@ Módulo [`05-backoffice`](../../01-requisitos-funcionais/05-backoffice/README.md
 
 | RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
 |---|---|---|---|---|---|---|---|
-| RF-BKO-ACESSO-001 | Entrar com passkey | admin, mcp | `QRY-AdminGetMyOperator` (login no pool do backoffice) | RNF-SEG-004, RNF-ADMIN-SEG-001, RNF-ADMIN-SEG-005 | ADR-0015, ADR-0060 | 1 Entrar | NI |
+| RF-BKO-ACESSO-001 | Entrar com passkey | admin, mcp | `QRY-AdminGetMyOperator` (login no pool do backoffice) | RNF-SEG-004, RNF-ADMIN-SEG-001, RNF-ADMIN-SEG-005 | ADR-0015, ADR-0060 | 1 Entrar | EA 0/4 ([registro](../validacoes/05-backoffice/acesso-de-operadores/RF-BKO-ACESSO-001.md)) |
 | RF-BKO-ACESSO-002 | Primeiro acesso: cadastrar passkey e método de reserva | admin, mcp | `CMD-AdminInviteOperator`, `QRY-AdminGetMyOperator` (cadastro dos métodos no pool do backoffice) | RNF-SEG-004, RNF-ADMIN-SEG-001, RNF-ADMIN-SEG-005 | ADR-0015, ADR-0060 | 1 Entrar | NI |
 | RF-BKO-ACESSO-003 | Um login para o frontend, a API e o MCP | admin, mcp | `QRY-AdminGetMyOperator` | RNF-SEG-004, RNF-ADMIN-SEG-001, RNF-ADMIN-SEG-005 | ADR-0015, ADR-0060 | 1 Entrar | NI |
 | RF-BKO-ACESSO-004 | Reautenticar antes de ação irreversível | admin, mcp | `CMD-AdminRemoveMember`, `CMD-AdminDeleteUserAccount`, `CMD-AdminDeactivateOperator`, `CMD-AdminResetOperatorFactors`, `CMD-AdminGrantMemberMcpAccess`, `CMD-AdminSetAssistantMonthlyCap`, `CMD-AdminSetFamilyAssistantCapException`, `CMD-AdminSetAssistantRequestLimits`, `CMD-AdminSuspendAssistant`, `CMD-AdminResumeAssistant`, `CMD-AdminSetToolConfirmationOverride`, `CMD-AdminRemoveToolConfirmationOverride` | RNF-SEG-004, RNF-ADMIN-SEG-001, RNF-ADMIN-SEG-005 | ADR-0015, ADR-0060 | 1 Entrar, 3 FichaUsuario | NI |
@@ -650,7 +650,7 @@ O Início não tem contrato próprio: cada cartão usa as consultas do módulo d
 | RF-INI-PASSOS-001 | Sugerir os primeiros passos | apps | QRY-GetMyContext, QRY-ListFamilyMembers, QRY-SearchRecipes, QRY-ListWorkouts, QRY-ListConversations | RNF-USAB-010 | ADR-0042 | Inicio `inicio`, `familiaNova` | EA 10/10 ([registro](../validacoes/07-inicio/primeiros-passos/RF-INI-PASSOS-001.md)) |
 | RF-INI-PASSOS-002 | Passo feito some da lista | apps | QRY-ListFamilyMembers, QRY-SearchRecipes, QRY-ListWorkouts, QRY-ListConversations | RNF-USAB-010 | ADR-0042 | Inicio `passoFeito` | EA 15/15 ([registro](../validacoes/07-inicio/primeiros-passos/RF-INI-PASSOS-002.md)) |
 | RF-INI-PASSOS-003 | Dispensar os primeiros passos | apps | CMD-UpdateMyPreferences, QRY-GetMyPreferences | RNF-USAB-010 | ADR-0042, ADR-0070 | Inicio `familiaNova` | EA 6/6 ([registro](../validacoes/07-inicio/primeiros-passos/RF-INI-PASSOS-003.md)) |
-| RF-INI-PASSOS-004 | Guia por módulo no Início | apps | QRY-ListFamilyMembers, QRY-ListConversations, QRY-GetHomeNutritionSummary, QRY-GetHomeHealthSummary | RNF-USAB-010 | ADR-0042 | InicioPainel `vazio`, `guiaAlimentacao`, `guiaSaude` | EA 6/12 ([registro](../validacoes/07-inicio/primeiros-passos/RF-INI-PASSOS-004.md)) |
+| RF-INI-PASSOS-004 | Guia por módulo no Início | apps | QRY-ListFamilyMembers, QRY-ListConversations, QRY-GetHomeNutritionSummary, QRY-GetHomeHealthSummary | RNF-USAB-010 | ADR-0042 | InicioPainel `vazio`, `guiaAlimentacao`, `guiaSaude` | EA 12/18 ([registro](../validacoes/07-inicio/primeiros-passos/RF-INI-PASSOS-004.md)) |
 
 #### Painel da família (`painel-da-familia`)
 
@@ -659,17 +659,17 @@ Proposta da rodada r09 do 07 (INI-01 e INI-02). O painel lê duas consultas agre
 | RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
 |---|---|---|---|---|---|---|---|
 | RF-INI-PAINEL-001 | Painel em três formatos | apps | — | RNF-USAB-010 | ADR-0042 | InicioPainel `andamento` (`?size=`) | NI |
-| RF-INI-PAINEL-002 | Diário da família | apps | QRY-GetHomeNutritionSummary, QRY-ListFamilyMembers | RNF-USAB-010 | ADR-0042 | InicioPainel `vazio`, `andamento`, `feito` | NI |
+| RF-INI-PAINEL-002 | Diário da família | apps | QRY-GetHomeNutritionSummary, QRY-ListFamilyMembers | RNF-USAB-010 | ADR-0042 | InicioPainel `vazio`, `andamento`, `feito` | EA 4/8 ([registro](../validacoes/07-inicio/painel-da-familia/RF-INI-PAINEL-002.md)) |
 | RF-INI-PAINEL-003 | Cardápio de hoje | apps | QRY-GetWeeklyMenu | RNF-USAB-010 | ADR-0042 | InicioPainel `vazio`, `andamento` | NI |
 | RF-INI-PAINEL-004 | Treino de hoje | apps | QRY-GetHomeHealthSummary, QRY-GetActiveWorkoutSession, QRY-ListFamilyMembers | RNF-USAB-010 | ADR-0042 | InicioPainel `andamento`, `treinoEmAndamento`, `feito` | EA 6/12 ([registro](../validacoes/07-inicio/painel-da-familia/RF-INI-PAINEL-004.md)) |
 | RF-INI-PAINEL-005 | Semana de treinos | apps | QRY-GetHomeHealthSummary, QRY-ListFamilyMembers | RNF-USAB-010 | ADR-0042 | InicioPainel `andamento`, `guiaSaude` | NI |
 | RF-INI-PAINEL-006 | Objetivos | apps | QRY-GetHomeHealthSummary, QRY-ListFamilyMembers | RNF-USAB-010 | ADR-0042 | InicioPainel `vazio`, `andamento` | EA 3/6 ([registro](../validacoes/07-inicio/painel-da-familia/RF-INI-PAINEL-006.md)) |
-| RF-INI-PAINEL-007 | Dia completo | apps | QRY-GetHomeNutritionSummary, QRY-GetHomeHealthSummary | RNF-USAB-010 | ADR-0042 | InicioPainel `andamento`, `feito`, `erroSaude` | NI |
-| RF-INI-PAINEL-008 | Sequência | apps | QRY-GetHomeNutritionSummary, QRY-GetHomeHealthSummary, QRY-GetMyPreferences, CMD-UpdateMyPreferences | RNF-USAB-010 | ADR-0042 | InicioPainel `andamento`, `feito`, `sequenciaZerada`, `erroSaude` | EA 8/16 ([registro](../validacoes/07-inicio/painel-da-familia/RF-INI-PAINEL-008.md)) |
+| RF-INI-PAINEL-007 | Dia completo | apps | QRY-GetHomeNutritionSummary, QRY-GetHomeHealthSummary | RNF-USAB-010 | ADR-0042 | InicioPainel `andamento`, `feito`, `erroSaude` | EA 6/12 ([registro](../validacoes/07-inicio/painel-da-familia/RF-INI-PAINEL-007.md)) |
+| RF-INI-PAINEL-008 | Sequência | apps | QRY-GetHomeNutritionSummary, QRY-GetHomeHealthSummary, QRY-GetMyPreferences, CMD-UpdateMyPreferences | RNF-USAB-010 | ADR-0042 | InicioPainel `andamento`, `feito`, `sequenciaZerada`, `erroSaude` | EA 16/24 ([registro](../validacoes/07-inicio/painel-da-familia/RF-INI-PAINEL-008.md)) |
 | RF-INI-PAINEL-009 | Estados vazio, em andamento e feito | apps | — | RNF-USAB-010 | ADR-0042 | InicioPainel `vazio`, `andamento`, `feito` | NI |
-| RF-INI-PAINEL-010 | Todos os membros visíveis | apps | QRY-ListFamilyMembers | RNF-USAB-010 | ADR-0042 | InicioPainel `andamento` | EA 3/6 ([registro](../validacoes/07-inicio/painel-da-familia/RF-INI-PAINEL-010.md)) |
-| RF-INI-PAINEL-011 | Resumo do dia de quem está usando | apps | QRY-GetHomeNutritionSummary | RNF-USAB-010 | ADR-0042 | InicioPainel `andamento`, `acimaDaMeta` | NI |
-| RF-INI-PAINEL-012 | Widget Cardápio da semana | apps | QRY-GetWeeklyMenu, QRY-GetHomeNutritionSummary | RNF-USAB-010 | ADR-0042 | InicioPainel `vazio`, `andamento` | NI |
+| RF-INI-PAINEL-010 | Todos os membros visíveis | apps | QRY-ListFamilyMembers | RNF-USAB-010 | ADR-0042 | InicioPainel `andamento` | EA 6/9 ([registro](../validacoes/07-inicio/painel-da-familia/RF-INI-PAINEL-010.md)) |
+| RF-INI-PAINEL-011 | Resumo do dia de quem está usando | apps | QRY-GetHomeNutritionSummary | RNF-USAB-010 | ADR-0042 | InicioPainel `andamento`, `acimaDaMeta` | EA 5/10 ([registro](../validacoes/07-inicio/painel-da-familia/RF-INI-PAINEL-011.md)) |
+| RF-INI-PAINEL-012 | Widget Cardápio da semana | apps | QRY-GetWeeklyMenu, QRY-GetHomeNutritionSummary | RNF-USAB-010 | ADR-0042 | InicioPainel `vazio`, `andamento` | EA 5/10 ([registro](../validacoes/07-inicio/painel-da-familia/RF-INI-PAINEL-012.md)) |
 
 #### Resumo do dia (`resumo-do-dia`)
 

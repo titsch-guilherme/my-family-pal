@@ -1,0 +1,96 @@
+---
+id: VAL-RF-INI-PAINEL-007
+status: rascunho
+deriva_de: [01-requisitos-funcionais/07-inicio/capacidades/painel-da-familia/historias-de-usuario]
+afeta: [app-android, app-ios, web-app, servico-alimentacao]
+rf: RF-INI-PAINEL-007
+status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
+atualizado: 2026-12-23
+---
+
+# Validação — RF-INI-PAINEL-007 Dia completo de cada membro
+
+Requisito: [RF-INI-PAINEL-007](../../../../01-requisitos-funcionais/07-inicio/capacidades/painel-da-familia/historias-de-usuario/README.md#rf-ini-painel-007--dia-completo-de-cada-membro) · capacidade `painel-da-familia` · matriz: [RF-INI-PAINEL-007](../../../rastreabilidade/README.md).
+Formato e regras: [`06-qualidade/validacoes`](../../README.md).
+
+## 0. Base validada
+
+Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que esta validação cobre e a execução que o validou. `—` = ainda não validado. Se um artefato muda, o registro fica **a revalidar** (ver [Revisitar após mudança](../../README.md#revisitar-a-validação-quando-algo-muda)).
+
+| Tipo | Artefato | Hash | Validado por |
+|---|---|---|---|
+| RF | `RF-INI-PAINEL-007` | `493a5d9f8b351407` | — |
+| Cenário | `Dia completo` | `7c011a84c1fafc28` | — |
+| Cenário | `Dia de folga conta` | `b46b6729304187bd` | — |
+| Cenário | `Widget Dia completo mostra o que falta` | `75f6bff8a168019e` | — |
+| Cenário | `Comemoração uma vez por dia` | `a97441c6962e8ebc` | — |
+| Cenário | `Um dos módulos não responde` | `51633cdb8cd1f1a2` | — |
+| Cenário | `Saúde escondida no ambiente` | `4d2cdd17e25f8a4e` | — |
+| RN | `RN-INI-PAINEL-008` | `856fa862a9165c21` | — |
+| Contrato | `codigo/contratos/health/queries/GetHomeHealthSummary.v1.json` | `7f9e5d1e5f68fbc9` | — |
+| Contrato | `codigo/contratos/nutrition/queries/GetHomeNutritionSummary.v1.json` | `3a5de4e8274fc274` | — |
+| Tela | `inicio/InicioPainel` | `8e4e20738f0c5071` | — |
+| Componente | `Avatar` | `6401c9f0d21fa338` | — |
+| Componente | `Badge` | `ee6d5a9ea892e214` | — |
+| Componente | `Banner` | `ccded58ba9b878c6` | — |
+| Componente | `Button` | `14619664fcc3d575` | — |
+| Componente | `Card` | `45548f5420e11dbb` | — |
+| Componente | `Composer` | `87b07821f778a31d` | — |
+| Componente | `EnergySummaryCompact` | `b9fbf30b430c0ebe` | — |
+| Componente | `IconButton` | `9f61e15a74322502` | — |
+| Componente | `NavigationRail` | `6018bfc482d1154d` | — |
+| Componente | `SegmentedControl` | `7abe6fd2d73d2460` | — |
+| Componente | `SetupGuide` | `90d8ae17502a4a3c` | — |
+| Componente | `TabBar` | `09a5d97222cbf08e` | — |
+| Componente | `TopBar` | `b587f4f3dccd38b7` | — |
+| Componente | `Widget` | `322dbe14ab5ce256` | — |
+
+## 1. Critérios de aceite → testes
+
+Um critério por cenário Gherkin da história, com o título exato. `Teste` = caminho em `codigo/` (o teste cita o `RF-INI-PAINEL-007` no nome ou na anotação) ou `N/A — motivo`. `Execução` e `Resultado` = a execução mais recente que cobre o critério.
+
+| Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
+|---|---|---|---|---|---|---|
+| C01 Dia completo | and, ios, web |  |  |  |  |  |
+| C01 Dia completo | ali | unitário (Vitest, HTTP em memória) | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ini-painel.test.ts` | Local (Vitest) | E1 | passou |
+| C02 Dia de folga conta | and, ios, web |  |  |  |  |  |
+| C02 Dia de folga conta | ali | — | N/A — depende da Saúde; o app junta as duas partes | — | — | — |
+| C03 Widget Dia completo mostra o que falta | and, ios, web |  |  |  |  |  |
+| C03 Widget Dia completo mostra o que falta | ali | — | N/A — o serviço devolve as refeições do cardápio e as registradas (provado em C01); o que falta é calculado no app | — | — | — |
+| C04 Comemoração uma vez por dia | and, ios, web |  |  |  |  |  |
+| C04 Comemoração uma vez por dia | ali | — | N/A — acontece no app | — | — | — |
+| C05 Um dos módulos não responde | and, ios, web |  |  |  |  |  |
+| C05 Um dos módulos não responde | ali | — | N/A — acontece no app | — | — | — |
+| C06 Saúde escondida no ambiente | and, ios, web |  |  |  |  |  |
+| C06 Saúde escondida no ambiente | ali | unitário (Vitest, HTTP em memória) | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ini-painel.test.ts` | Local (Vitest) | E1 | passou |
+
+## 2. Execuções
+
+`Onde`: `CI <workflow>`, `Local <dispositivo/perfil>`, `dev` ou `prod`. `Registro e evidência`: link do run da CI ou do PR com os anexos (ADR-0036 §7). Execuções antigas ficam; a nova entra embaixo.
+
+| Execução | Data | SHA | Onde | Resultado | Registro e evidência |
+|---|---|---|---|---|---|
+| E1 | 2026-12-23 | `0fdeec02c` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#442; `servico-alimentacao`: query-side 175 testes |
+
+## 3. RNF verificados junto
+
+| RNF | Como foi verificado | Execução | Resultado |
+|---|---|---|---|
+
+## 4. Revalidações
+
+Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação inicial).
+
+| Rodada | Data | Artefatos alterados | Critérios reexecutados | Sem impacto (motivo) | Execução |
+|---|---|---|---|---|---|
+
+## 5. Critérios retirados
+
+Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a última prova.
+
+| Critério retirado | Retirado em | Rodada | Última execução | Resultado |
+|---|---|---|---|---|
+
+## 6. Desvios e observações
+
+Só a parte do `servico-alimentacao` (consulta `GetHomeNutritionSummary`). O painel no Android, no iPhone e no web ainda não foi construído, e as linhas dele ficam sem prova.

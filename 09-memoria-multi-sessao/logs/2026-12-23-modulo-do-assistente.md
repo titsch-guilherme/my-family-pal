@@ -10,4 +10,8 @@ status: ativo
 - `GetAssistantStart` responde `unavailable` até a conversa existir.
 - Para a infraestrutura: a tabela precisa nascer com o índice local `byUpdatedAt`; o pool ainda não emite o escopo `mfp-agent/chat`; excluir a conta ainda não apaga o histórico (`RN-IDF-AUTH-010`), e isso entra antes de o assistente ser ligado.
 - DIV-500: a regra permite 4 sugestões e o protótipo mostra 5 ao administrador. Decidido 4 (DEC-1000); o protótipo e os dados de exemplo foram corrigidos num PR à parte, como correção mecânica.
+- PR 2: conversa em tempo real (`CMD-SendMessage`, `CMD-StopResponse`), 28 ferramentas de consulta geradas dos contratos, limites do ADR-0063, cota por pessoa, teto por família e adaptador do Bedrock. `GetConversation` passa a respeitar o máximo de 200 mensagens. Sem ações: o assistente diz que ainda não faz.
+- DEC-1001: o modelo roda só dentro dos Estados Unidos (três regiões).
+- Para a infraestrutura, além do que está acima: a SCP `region-allowlist` está na raiz da organização e bloqueia a chamada ao modelo em `us-east-2` e `us-west-2`; mudar a SCP alcança `prod` e pede o ok do responsável. As conversas ainda não têm `ttl` (a leitura esconde o que venceu): o prazo é contado da última mensagem, e as mensagens antigas precisam acompanhar.
+- Ficou para depois: resumo do que passa das 20 últimas mensagens, foto, opções, modo treino e cartões de consulta.
 - Faixas desta thread: DEC-1000 a 1009, DIV-500 a 509, PQ-600 a 604.
