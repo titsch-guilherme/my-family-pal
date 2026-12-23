@@ -348,9 +348,12 @@ import UIKit
 
     // MARK: Restrições
 
-    private func restricoes(_ id: String, member: String? = nil, notice: FoodsNotice? = nil) async throws {
-        let m = await FoodsWorld().restrictions(member: member)
-        try await gravar(id, notice: notice) { RestrictionsView(model: m, snackbar: snackbar, onBack: {}, onNavigate: { _ in }) }
+    private func restricoes(_ id: String, member: String? = nil, notice: FoodsNotice? = nil, world: FoodsWorld = FoodsWorld()) async throws {
+        let m = await world.restrictions(member: member)
+        // Prototype Restricoes: the health notice of the first opening, not after saving.
+        try await gravar(id, notice: notice) {
+            RestrictionsView(model: m, snackbar: snackbar, onBack: {}, onNavigate: { _ in }, healthNotice: notice == nil)
+        }
     }
 
     @Test("[RF-ALI-RESTRICAO-001] restricoes-ver")
@@ -369,7 +372,11 @@ import UIKit
     }
 
     @Test("[RF-ALI-RESTRICAO-002] restricoes-salvo")
-    func restricoesSalvo() async throws { try await restricoes("restricoes-salvo", notice: .restrictionsSaved) }
+    func restricoesSalvo() async throws { try await restricoes("restricoes-salvo", notice: .restrictionsSaved,
+                                                                                   world: FoodsWorld(edit: { s in
+            let r = s.restrictions["guilherme"] ?? .none
+            s.restrictions["guilherme"] = DietaryRestrictions(diet: "vegetarian", restrictions: r.restrictions, excludedAllergens: r.excludedAllergens)
+        })) }
 
     @Test("[RF-ALI-RESTRICAO-003] restricoes-dependente")
     func restricoesDependente() async throws { try await restricoes("restricoes-dependente", member: "lia") }

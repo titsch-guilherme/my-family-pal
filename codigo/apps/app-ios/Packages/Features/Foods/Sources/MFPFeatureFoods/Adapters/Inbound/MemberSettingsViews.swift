@@ -11,11 +11,18 @@ private struct MemberPage<Value: Equatable & Sendable, Content: View, Dock: View
     let model: MemberDataModel<Value>
     let snackbar: MfpSnackbarCenter?
     let onBack: () -> Void
+    /// "Alimentação · Lia" when the page shows another member's data (prototype Restricoes `dependente`).
+    var namedOverline = false
     @ViewBuilder let content: (MemberData<Value>) -> Content
     @ViewBuilder let dock: (MemberData<Value>) -> Dock
 
+    private var overline: String {
+        guard namedOverline, let s = model.current, !s.isSelf else { return T.navNutrition }
+        return "\(T.navNutrition) · \(s.memberName)"
+    }
+
     var body: some View {
-        FoodsPage(title: title, overline: T.navNutrition, large: true, onBack: onBack, maxWidth: 560, snackbar: snackbar) {
+        FoodsPage(title: title, overline: overline, large: true, onBack: onBack, snackbar: snackbar) {
             switch model.state {
             case .loading: FoodsLoading()
             case .failed: FoodsLoadError { Task { await model.retry() } }
@@ -68,7 +75,7 @@ struct TargetsView: View {
         let s = model.current
         // Prototype MetaNutricional `outroAdulto`: another member's target names them in the overline.
         let overline = s.flatMap { $0.isSelf ? nil : "\(T.navNutrition) · \($0.memberName)" } ?? T.navNutrition
-        FoodsPage(title: T.targetsTitle, overline: overline, large: true, onBack: onBack, maxWidth: 560, snackbar: snackbar) {
+        FoodsPage(title: T.targetsTitle, overline: overline, large: true, onBack: onBack, snackbar: snackbar) {
             switch model.state {
             case .loading: FoodsLoading()
             case .failed: FoodsLoadError { Task { await model.retry() } }
@@ -94,6 +101,26 @@ struct TargetsView: View {
         .onAppear { if let n = model.changes.take() { snackbar.show(MfpSnackbarMessage(noticeText(n))) } }
     }
 
+    private func dailyPanel(_ s: MemberData<MemberTargets>, _ targets: Targets) -> some View {
+        Panel {
+            Note(T.targetsDaily)
+            if let k = targets.effectiveKcal {
+                HStack(alignment: .lastTextBaseline, spacing: 4) {
+                    Text(DiaryFmt.kcal(k)).font(MfpFont.serif(34, .largeTitle)).monospacedDigit().foregroundStyle(MfpColor.textPrimary)
+                    Text("kcal").font(MfpFont.sans(14, .subheadline, .medium)).foregroundStyle(MfpColor.textSecondary)
+                }
+            }
+            TargetsSplit(t: targets)
+            let last = s.data.history.first
+            if targets.origin == .suggested, let last, let goalKg = s.data.weightGoalTargetKg {
+                Note(T.targetsDefinedByPercentSuggested(Fmt.shortDate(last.changedAt),
+                                                        T.goalsDefaultNameReach("\(Fmt.num(FoodWeight.shown(goalKg), 1)) \(FoodWeight.unit)")))
+            } else if s.isSelf, let last {
+                Note(T.targetsLastChange(Fmt.shortDate(last.changedAt), s.who(last.changedBy, you: T.diaryYouLower)))
+            }
+        }
+    }
+
     @ViewBuilder private func content(_ s: MemberData<MemberTargets>) -> some View {
         MemberChips(context: s.context, memberId: s.memberId) { m in Task { await model.pick(member: m) } }
         TargetsBanner(isSelf: s.isSelf, dependent: s.dependent, name: s.memberName)
@@ -110,37 +137,29 @@ struct TargetsView: View {
                     MfpButton(T.targetsKeep, variant: .text, fullWidth: false) { model.keep(staleKey) }
                 }
             }
-            Panel {
-                Note(T.targetsDaily)
-                if let k = targets.effectiveKcal {
-                    HStack(alignment: .lastTextBaseline, spacing: 4) {
-                        Text(DiaryFmt.kcal(k)).font(MfpFont.serif(40, .largeTitle)).monospacedDigit().foregroundStyle(MfpColor.textPrimary)
-                        Text("kcal").font(MfpFont.sans(14, .subheadline, .regular)).foregroundStyle(MfpColor.textSecondary)
+            // Prototype MetaNutricional `ver` (`sx-split`): the target on the left, who sees it and the actions on the right.
+            if s.isSelf {
+                DiarySplit {
+                    dailyPanel(s, targets)
+                    VStack(alignment: .leading, spacing: MfpSpace.s3) {
+                        Panel {
+                            PanelHeading(T.targetsWhoSees)
+                            Note(T.targetsWhoSeesBody)
+                        }
+                        VStack(spacing: MfpSpace.s2) {
+                            TapRow(title: T.targetsChange) { onNavigate(.targetsEdit) }
+                            TapRow(title: T.targetsCalculateSuggested) { onNavigate(.targetsCalculate) }
+                            TapRow(title: T.targetsHistory) { onNavigate(.targetsHistory) }
+                            DangerRow(title: T.targetsRemove) { model.clearError(); removeOpen = true }
+                        }
                     }
                 }
-                TargetsSplit(t: targets)
-                let last = s.data.history.first
-                if targets.origin == .suggested, let last, let goalKg = s.data.weightGoalTargetKg {
-                    Note(T.targetsDefinedByPercentSuggested(Fmt.shortDate(last.changedAt),
-                                                            T.goalsDefaultNameReach("\(Fmt.num(FoodWeight.shown(goalKg), 1)) \(FoodWeight.unit)")))
-                } else if s.isSelf, let last {
-                    Note(T.targetsLastChange(Fmt.shortDate(last.changedAt), s.who(last.changedBy, you: T.diaryYouLower)))
-                }
-            }
-            if s.isSelf {
-                Panel {
-                    PanelHeading(T.targetsWhoSees)
-                    Note(T.targetsWhoSeesBody)
-                }
-                VStack(spacing: MfpSpace.s2) {
-                    TapRow(title: T.targetsChange) { onNavigate(.targetsEdit) }
-                    TapRow(title: T.targetsCalculateSuggested) { onNavigate(.targetsCalculate) }
-                    TapRow(title: T.targetsHistory) { onNavigate(.targetsHistory) }
+            } else {
+                dailyPanel(s, targets)
+                if s.dependent {
+                    // RF-ALI-MACRO-005: the responsible adult also removes a dependent's target.
                     DangerRow(title: T.targetsRemove) { model.clearError(); removeOpen = true }
                 }
-            } else if s.dependent {
-                // RF-ALI-MACRO-005: the responsible adult also removes a dependent's target.
-                DangerRow(title: T.targetsRemove) { model.clearError(); removeOpen = true }
             }
             if let e = model.error { MfpBanner(commandErrorText(e), tone: .danger) }
         } else {
@@ -280,10 +299,10 @@ struct RestrictionsView: View {
 
     var body: some View {
         // Prototype Restricoes, `ver` and `dependente`: member chips, one panel per kind with "Alterar" under it.
-        MemberPage(title: T.restrictionsTitle, model: model, snackbar: snackbar, onBack: onBack) { s in
+        MemberPage(title: T.restrictionsTitle, model: model, snackbar: snackbar, onBack: onBack, namedOverline: true) { s in
             MemberChips(context: s.context, memberId: s.memberId) { m in Task { await model.pick(member: m) } }
             RestrictionsBanner(isSelf: s.isSelf, dependent: s.dependent, name: s.memberName)
-            MfpBanner(T.restrictionsHealthNotice, tone: .info)
+            if showHealthNotice { MfpBanner(T.restrictionsHealthNotice, tone: .info) }
             let r = s.data
             VStack(alignment: .leading, spacing: MfpSpace.s3) {
                 Panel {
@@ -301,8 +320,17 @@ struct RestrictionsView: View {
                 if s.isSelf || !s.dependent { Note(T.restrictionsExplain) }
             }
         } dock: { _ in EmptyView() }
-        .onAppear { if let n = model.changes.take() { snackbar.show(MfpSnackbarMessage(noticeText(n))) } }
+        .onAppear {
+            if let n = model.changes.take() { snackbar.show(MfpSnackbarMessage(noticeText(n))) }
+            Self.healthSeen = true
+        }
     }
+
+    /// The health notice shows on the first opening only, as the web (`useFirstOpening`); captures pass it.
+    @MainActor static var healthSeen = false
+    @State private var firstOpening = !RestrictionsView.healthSeen
+    var healthNotice: Bool?
+    private var showHealthNotice: Bool { healthNotice ?? firstOpening }
 
     private func change(_ what: String, _ action: @escaping () -> Void) -> some View {
         MfpButton(T.restrictionsChange, variant: .text, glyph: FoodGlyph.edit, fullWidth: false, action: action)
