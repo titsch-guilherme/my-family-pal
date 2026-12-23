@@ -10,7 +10,7 @@ atualizado: 2026-12-23
 
 Índice **gerado** por `validacao.py indice` (não edite à mão). Um registro por RF, na pasta da capacidade. Formato e processo: [`06-qualidade/validacoes`](../README.md).
 
-Registros: 53 de 56 RFs; a revalidar: 47.
+Registros: 53 de 56 RFs; a revalidar: 45.
 
 ### `execucao-de-treino`
 
@@ -35,9 +35,9 @@ Registros: 53 de 56 RFs; a revalidar: 47.
 
 | RF | Título | Status de teste | Critérios cobertos | Última execução | Registro |
 |---|---|---|---|---|---|
-| RF-SAU-EXERCICIO-001 | Buscar e filtrar exercícios da biblioteca | automatizado ⚠ revalidar (6 artefato(s)) | 45/45 | E16 2026-12-23 `dc235b8` Local Linux (nuvem): Vitest (web-app: workouts 279, goals 115, ui-web 92), teclado e capturas no Chromium: passou | [RF-SAU-EXERCICIO-001.md](exercicios/RF-SAU-EXERCICIO-001.md) |
+| RF-SAU-EXERCICIO-001 | Buscar e filtrar exercícios da biblioteca | automatizado | 45/45 | E16 2026-12-23 `67d4207` Local Linux (nuvem): Vitest (serviço: command-side 241, query-side 100; web-app: workouts 285, goals 115, ui-web 92), teclado e capturas no Chromium: passou | [RF-SAU-EXERCICIO-001.md](exercicios/RF-SAU-EXERCICIO-001.md) |
 | RF-SAU-EXERCICIO-002 | Ver exercício | automatizado ⚠ revalidar (4 artefato(s)) | 12/12 | E12 2026-12-19 `2ef6602` Local macOS: Vitest (serviço, web-app), Gradle JVM e Roborazzi (Android), swift test e snapshots no simulador (iOS), Maestro e E2E contra dev (Android e iOS): passou | [RF-SAU-EXERCICIO-002.md](exercicios/RF-SAU-EXERCICIO-002.md) |
-| RF-SAU-EXERCICIO-003 | Criar exercício personalizado da família | automatizado ⚠ revalidar (10 artefato(s)) | 20/20 | E11 2026-12-23 `dc235b8` Local Linux (nuvem): Vitest (web-app: workouts 279, goals 115, ui-web 92), teclado e capturas no Chromium: passou | [RF-SAU-EXERCICIO-003.md](exercicios/RF-SAU-EXERCICIO-003.md) |
+| RF-SAU-EXERCICIO-003 | Criar exercício personalizado da família | automatizado | 20/20 | E11 2026-12-23 `67d4207` Local Linux (nuvem): Vitest (serviço: command-side 241, query-side 100; web-app: workouts 285, goals 115, ui-web 92), teclado e capturas no Chromium: passou | [RF-SAU-EXERCICIO-003.md](exercicios/RF-SAU-EXERCICIO-003.md) |
 | RF-SAU-EXERCICIO-004 | Editar e excluir exercício personalizado | automatizado ⚠ revalidar (7 artefato(s)) | 15/15 | E10 2026-12-17 `b78968c` Local (JVM, Gradle): passou | [RF-SAU-EXERCICIO-004.md](exercicios/RF-SAU-EXERCICIO-004.md) |
 | RF-SAU-EXERCICIO-005 | Ver o histórico do exercício de um membro (cargas, 1RM estimado, gráfico) | automatizado ⚠ revalidar (12 artefato(s)) | 16/16 | E11 2026-12-17 `b78968c` Local (JVM, Gradle): passou | [RF-SAU-EXERCICIO-005.md](exercicios/RF-SAU-EXERCICIO-005.md) |
 | RF-SAU-EXERCICIO-006 | Recordes pessoais por exercício | automatizado ⚠ revalidar (10 artefato(s)) | 17/17 | E12 2026-12-17 `b78968c` Local (JVM, Gradle): passou | [RF-SAU-EXERCICIO-006.md](exercicios/RF-SAU-EXERCICIO-006.md) |
