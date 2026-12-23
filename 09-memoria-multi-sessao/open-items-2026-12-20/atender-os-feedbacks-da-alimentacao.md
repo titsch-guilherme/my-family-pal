@@ -148,6 +148,11 @@ Falta para 95%: copiar refeição, nutrientes (notas parciais por nutriente), al
 
 Para medir: `xcodebuild test` do esquema `MFPFeatureFoods-Package` com `TEST_RUNNER_MFP_SNAPSHOTS_DIR`, depois `auditoria_dev.py importar-capturas 02-alimentacao --plataforma ios --origem swift-snapshot-testing` e `comparar-design.cjs 02-alimentacao --plataforma ios --so <ids>`. A suíte `web-app/teclado` do 00 é cobrada porque `Nutrition.swift` mudou: servidor com `MFP_WEB_PORT_OFFSET=1600` e `MFP_WEB_BASE=http://localhost:4600/app/`.
 
+**Retomada em 23/12** (mesma branch e worktree, com a main até `c6bc0706f`):
+- Commit `ce6210a66`, enviado: "Comi o planejado" abre "Registrar <refeição>" item a item, com quantidade e "Trocar" (ALI-07/08, RN-ALI-DIARIO-020); deslizar muda o dia no Diário e a semana no Cardápio (ALI-02); plural de porção fracionada (DIV-215); favoritos primeiro na busca (DIV-321); teste da semana seguinte (DIV-206, o iPhone já oferecia). Foods 136 e Menu 34 testes verdes.
+- Escrito, ainda sem compilar (o simulador estava com a thread do PR 384): notas de dado parcial por nutriente e "Saturada" nos Nutrientes, nome do membro no sobretítulo do Diário, "Desfazer" nas capturas de aviso, e a meta sugerida (DEC-748): Meta nutricional refeita como o protótipo (chips de membro, aviso de meta antiga, lista de ações com "Calcular uma meta sugerida" e "Remover a meta" em vermelho) e a tela "Calcular meta" com escrita na área de saúde, como o web. Objetivos e níveis de atividade agora saem do catálogo pelo `generate-nutrition-data.ts`. Testes novos `RfAliMacro010Tests` (C01 a C09) e `RfAliMacro012Tests`.
+- A seguir: compilar, recapturar, portão e texto do PR 402; depois ALI-04/06, composto, CAR-04, DIV-336/CFG-01, DAD-01 e a parte do iPhone do PR 315.
+
 ### 3.3 Depois dos dois PRs visuais
 
 1. Trazer a main para o PR 315 (branch `claude/alimentos-pt-br-54486`) com `/merge-seguro`.
