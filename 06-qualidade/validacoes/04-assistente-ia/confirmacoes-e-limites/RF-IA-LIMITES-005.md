@@ -57,20 +57,20 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Confirmação por botão | agente | unitário | `codigo/servicos/api-agente/tests/agent/rf-ia-confirmacoes.test.ts` | Local (Vitest) |  |  |
-| C01 Confirmação por botão | agente | mockado | `codigo/servicos/api-agente/tests/conversations/confirmations.test.ts` | Local (Vitest) |  |  |
+| C01 Confirmação por botão | agente | unitário | `codigo/servicos/api-agente/tests/agent/rf-ia-confirmacoes.test.ts` | Local (Vitest) | E1 | passou |
+| C01 Confirmação por botão | agente | mockado | `codigo/servicos/api-agente/tests/conversations/confirmations.test.ts` | Local (Vitest) | E1 | passou |
 | C01 Confirmação por botão | and, ios, web |  |  |  |  |  |
-| C02 Resposta em texto não confirma | agente | mockado | `codigo/servicos/api-agente/tests/conversations/confirmations.test.ts` | Local (Vitest) |  |  |
+| C02 Resposta em texto não confirma | agente | mockado | `codigo/servicos/api-agente/tests/conversations/confirmations.test.ts` | Local (Vitest) | E1 | passou |
 | C02 Resposta em texto não confirma | and, ios, web | — | N/A — garantia do serviço, sem tela | — | — | — |
-| C03 Confirmação expira | agente | unitário | `codigo/servicos/api-agente/tests/agent/rf-ia-confirmacoes.test.ts` | Local (Vitest) |  |  |
-| C03 Confirmação expira | agente | mockado | `codigo/servicos/api-agente/tests/conversations/confirmations.test.ts` | Local (Vitest) |  |  |
+| C03 Confirmação expira | agente | unitário | `codigo/servicos/api-agente/tests/agent/rf-ia-confirmacoes.test.ts` | Local (Vitest) | E1 | passou |
+| C03 Confirmação expira | agente | mockado | `codigo/servicos/api-agente/tests/conversations/confirmations.test.ts` | Local (Vitest) | E1 | passou |
 | C03 Confirmação expira | and, ios, web |  |  |  |  |  |
-| C04 Outro pedido cancela a confirmação | agente | mockado | `codigo/servicos/api-agente/tests/conversations/confirmations.test.ts` | Local (Vitest) |  |  |
+| C04 Outro pedido cancela a confirmação | agente | mockado | `codigo/servicos/api-agente/tests/conversations/confirmations.test.ts` | Local (Vitest) | E1 | passou |
 | C04 Outro pedido cancela a confirmação | and, ios, web | — | N/A — garantia do serviço, sem tela | — | — | — |
-| C05 Toque repetido | agente | unitário | `codigo/servicos/api-agente/tests/agent/rf-ia-confirmacoes.test.ts` | Local (Vitest) |  |  |
-| C05 Toque repetido | agente | mockado | `codigo/servicos/api-agente/tests/conversations/confirmations.test.ts` | Local (Vitest) |  |  |
+| C05 Toque repetido | agente | unitário | `codigo/servicos/api-agente/tests/agent/rf-ia-confirmacoes.test.ts` | Local (Vitest) | E1 | passou |
+| C05 Toque repetido | agente | mockado | `codigo/servicos/api-agente/tests/conversations/confirmations.test.ts` | Local (Vitest) | E1 | passou |
 | C05 Toque repetido | and, ios, web |  |  |  |  |  |
-| C06 Cancelar | agente | mockado | `codigo/servicos/api-agente/tests/conversations/confirmations.test.ts` | Local (Vitest) |  |  |
+| C06 Cancelar | agente | mockado | `codigo/servicos/api-agente/tests/conversations/confirmations.test.ts` | Local (Vitest) | E1 | passou |
 | C06 Cancelar | and, ios, web | — | N/A — garantia do serviço, sem tela | — | — | — |
 
 ## 2. Execuções
@@ -79,6 +79,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
+| E1 | 2026-12-23 | `ada72fa8` | Local (Vitest) | passou | branch `claude/assistente-confirmacoes`; anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/` |
 
 ## 3. RNF verificados junto
 

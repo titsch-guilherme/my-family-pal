@@ -54,13 +54,13 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Muitas alterações em um pedido | agente | unitário | `codigo/servicos/api-agente/tests/agent/rf-ia-confirmacoes.test.ts` | Local (Vitest) |  |  |
-| C01 Muitas alterações em um pedido | agente | mockado | `codigo/servicos/api-agente/tests/conversations/confirmations.test.ts` | Local (Vitest) |  |  |
+| C01 Muitas alterações em um pedido | agente | unitário | `codigo/servicos/api-agente/tests/agent/rf-ia-confirmacoes.test.ts` | Local (Vitest) | E1 | passou |
+| C01 Muitas alterações em um pedido | agente | mockado | `codigo/servicos/api-agente/tests/conversations/confirmations.test.ts` | Local (Vitest) | E1 | passou |
 | C01 Muitas alterações em um pedido | and, ios, web |  |  |  |  |  |
 | C02 Lote com ação destrutiva | agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C02 Lote com ação destrutiva | and, ios, web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
-| C03 Falha no meio do lote | agente | unitário | `codigo/servicos/api-agente/tests/agent/rf-ia-confirmacoes.test.ts` | Local (Vitest) |  |  |
-| C03 Falha no meio do lote | agente | mockado | `codigo/servicos/api-agente/tests/conversations/confirmations.test.ts` | Local (Vitest) |  |  |
+| C03 Falha no meio do lote | agente | unitário | `codigo/servicos/api-agente/tests/agent/rf-ia-confirmacoes.test.ts` | Local (Vitest) | E1 | passou |
+| C03 Falha no meio do lote | agente | mockado | `codigo/servicos/api-agente/tests/conversations/confirmations.test.ts` | Local (Vitest) | E1 | passou |
 | C03 Falha no meio do lote | and, ios, web |  |  |  |  |  |
 
 ## 2. Execuções
@@ -69,6 +69,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
+| E1 | 2026-12-23 | `ada72fa8` | Local (Vitest) | passou | branch `claude/assistente-confirmacoes`; anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/` |
 
 ## 3. RNF verificados junto
 

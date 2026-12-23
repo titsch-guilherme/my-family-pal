@@ -57,18 +57,18 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Ação sem confirmação | agente | mockado | `codigo/servicos/api-agente/tests/conversations/confirmations.test.ts` | Local (Vitest) |  |  |
+| C01 Ação sem confirmação | agente | mockado | `codigo/servicos/api-agente/tests/conversations/confirmations.test.ts` | Local (Vitest) | E1 | passou |
 | C01 Ação sem confirmação | and, ios, web | — | N/A — garantia do serviço, sem tela | — | — | — |
-| C02 Confirmação simples | agente | unitário | `codigo/servicos/api-agente/tests/agent/rf-ia-confirmacoes.test.ts` | Local (Vitest) |  |  |
-| C02 Confirmação simples | agente | mockado | `codigo/servicos/api-agente/tests/conversations/confirmations.test.ts` | Local (Vitest) |  |  |
+| C02 Confirmação simples | agente | unitário | `codigo/servicos/api-agente/tests/agent/rf-ia-confirmacoes.test.ts` | Local (Vitest) | E1 | passou |
+| C02 Confirmação simples | agente | mockado | `codigo/servicos/api-agente/tests/conversations/confirmations.test.ts` | Local (Vitest) | E1 | passou |
 | C02 Confirmação simples | and, ios, web |  |  |  |  |  |
-| C03 Confirmação reforçada | agente | unitário | `codigo/servicos/api-agente/tests/agent/rf-ia-confirmacoes.test.ts` | Local (Vitest) |  |  |
-| C03 Confirmação reforçada | agente | mockado | `codigo/servicos/api-agente/tests/conversations/confirmations.test.ts` | Local (Vitest) |  |  |
+| C03 Confirmação reforçada | agente | unitário | `codigo/servicos/api-agente/tests/agent/rf-ia-confirmacoes.test.ts` | Local (Vitest) | E1 | passou |
+| C03 Confirmação reforçada | agente | mockado | `codigo/servicos/api-agente/tests/conversations/confirmations.test.ts` | Local (Vitest) | E1 | passou |
 | C03 Confirmação reforçada | and, ios, web |  |  |  |  |  |
 | C04 Ação que só pode ser feita na interface (decidido em 2026-12-07, PQ-041) | agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C04 Ação que só pode ser feita na interface (decidido em 2026-12-07, PQ-041) | and, ios, web |  |  |  |  |  |
-| C05 O resumo é do sistema | agente | unitário | `codigo/servicos/api-agente/tests/agent/rf-ia-confirmacoes.test.ts` | Local (Vitest) |  |  |
-| C05 O resumo é do sistema | agente | mockado | `codigo/servicos/api-agente/tests/conversations/confirmations.test.ts` | Local (Vitest) |  |  |
+| C05 O resumo é do sistema | agente | unitário | `codigo/servicos/api-agente/tests/agent/rf-ia-confirmacoes.test.ts` | Local (Vitest) | E1 | passou |
+| C05 O resumo é do sistema | agente | mockado | `codigo/servicos/api-agente/tests/conversations/confirmations.test.ts` | Local (Vitest) | E1 | passou |
 | C05 O resumo é do sistema | and, ios, web | — | N/A — garantia do serviço, sem tela | — | — | — |
 
 ## 2. Execuções
@@ -77,6 +77,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
+| E1 | 2026-12-23 | `ada72fa8` | Local (Vitest) | passou | branch `claude/assistente-confirmacoes`; anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/` |
 
 ## 3. RNF verificados junto
 
