@@ -32,6 +32,7 @@ Membro adulto liberado; cliente de IA conectado; operador (só para liberar e re
 | RF-IA-MCP-006 | O que foi feito por MCP aparece em "Ações do assistente" | derivado; RF-IA-LIMITES-013 | aprovado |
 | RF-IA-MCP-007 | Ver e desconectar os clientes conectados | derivado | aprovado |
 | RF-IA-MCP-008 | Erros, limites e conteúdo para o cliente | derivado | aprovado |
+| RF-IA-MCP-009 | Entrada de teste do MCP, só em dev | pedido (2026-12-23); DEC-949 | aprovado |
 
 Documentos: [histórias](historias-de-usuario/README.md) · [regras](regras-de-negocio/README.md) · [fluxos](fluxos/README.md) · [uso via assistente](uso-via-assistente/README.md).
 

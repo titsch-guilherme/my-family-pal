@@ -1,7 +1,7 @@
 {
   "modulo": "04-assistente-ia",
-  "sha": "94a7c7f0f",
-  "data": "2026-12-22T21:14:47",
+  "sha": "7a5408d3d",
+  "data": "2026-12-22T22:00:02",
   "pronto": true,
   "bloqueios": 0,
   "secoes": [
@@ -10,7 +10,7 @@
       "titulo": "Requisitos aprovados e sem mudança depois",
       "bloqueios": [],
       "avisos": [],
-      "resumo": "59 de 59 RFs prontos"
+      "resumo": "60 de 60 RFs prontos"
     },
     {
       "chave": "prototipo",

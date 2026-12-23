@@ -53,7 +53,7 @@ class ComponentesTest(unittest.TestCase):
     def test_the_member_mcp_server_gets_a_spec_for_every_requirement(self):
         ctx = esp.contexto("04-assistente-ia")
         rfs = [r for r in ctx["rfs"] if r["id"].startswith("RF-IA-MCP-")]
-        self.assertEqual(len(rfs), 8)
+        self.assertEqual(len(rfs), 9)
         self.assertNotIn("mcp-mem", esp.siglas_sem_spec(ctx))
         for r in rfs:
             self.assertIn("mcp-membros", r["comps"])

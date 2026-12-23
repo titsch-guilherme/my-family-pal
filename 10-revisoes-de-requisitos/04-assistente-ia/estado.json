@@ -1,6 +1,6 @@
 {
   "modulo": "04-assistente-ia",
-  "atualizado": "2026-12-22T22:05:37",
+  "atualizado": "2026-12-22T21:59:17",
   "itens": {
     "MOD:04-assistente-ia": {
       "tipo": "MOD",
@@ -38,14 +38,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "5bb3143ece594d45"
+        },
+        {
+          "rodada": "2026-12-22-r12",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "9a9ec5bfae9b8325"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-22-r08",
-      "data": "2026-12-22",
+      "rodada": "2026-12-22-r12",
+      "data": "2026-12-23",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "5bb3143ece594d45"
+      "hash": "9a9ec5bfae9b8325"
     },
     "CAP:cardapio-por-pedido": {
       "tipo": "CAP",
@@ -2303,14 +2311,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "3cf581cd5eb3e836"
+        },
+        {
+          "rodada": "2026-12-22-r12",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "ac8a0093829b1262"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r04",
-      "data": "2026-12-14",
+      "rodada": "2026-12-22-r12",
+      "data": "2026-12-23",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "3cf581cd5eb3e836"
+      "hash": "ac8a0093829b1262"
     },
     "CT:RF-IA-TREINO-002": {
       "tipo": "CT",
@@ -2345,14 +2361,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "4984512163dddea7"
+        },
+        {
+          "rodada": "2026-12-22-r12",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "66b1cb0b7aa2e4b2"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r04",
-      "data": "2026-12-14",
+      "rodada": "2026-12-22-r12",
+      "data": "2026-12-23",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "4984512163dddea7"
+      "hash": "66b1cb0b7aa2e4b2"
     },
     "CT:RF-IA-TREINO-004": {
       "tipo": "CT",
@@ -2429,14 +2453,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "c01039648d6b1ef2"
+        },
+        {
+          "rodada": "2026-12-22-r12",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "2737d2cc916ae723"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r04",
-      "data": "2026-12-14",
+      "rodada": "2026-12-22-r12",
+      "data": "2026-12-23",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "c01039648d6b1ef2"
+      "hash": "2737d2cc916ae723"
     },
     "CT:RF-IA-TREINO-008": {
       "tipo": "CT",
@@ -2471,14 +2503,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "d57eae807d392ab7"
+        },
+        {
+          "rodada": "2026-12-22-r12",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "f66213cbbc156939"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r04",
-      "data": "2026-12-14",
+      "rodada": "2026-12-22-r12",
+      "data": "2026-12-23",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "d57eae807d392ab7"
+      "hash": "f66213cbbc156939"
     },
     "CT:RF-IA-FERRAMENTAS-001": {
       "tipo": "CT",
@@ -2555,14 +2595,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "0df11a66bcd8d1a1"
+        },
+        {
+          "rodada": "2026-12-22-r12",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "bdbceac11a4dc2c0"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r04",
-      "data": "2026-12-14",
+      "rodada": "2026-12-22-r12",
+      "data": "2026-12-23",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "0df11a66bcd8d1a1"
+      "hash": "bdbceac11a4dc2c0"
     },
     "CT:RF-IA-FERRAMENTAS-005": {
       "tipo": "CT",
@@ -2576,14 +2624,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "3ca92115f0023e9b"
+        },
+        {
+          "rodada": "2026-12-22-r12",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "41fc3c52d9f79d49"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r04",
-      "data": "2026-12-14",
+      "rodada": "2026-12-22-r12",
+      "data": "2026-12-23",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "3ca92115f0023e9b"
+      "hash": "41fc3c52d9f79d49"
     },
     "CT:RF-IA-FERRAMENTAS-006": {
       "tipo": "CT",
@@ -2618,14 +2674,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "989fbe9fa75c388f"
+        },
+        {
+          "rodada": "2026-12-22-r12",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "b29c9440664f9456"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r04",
-      "data": "2026-12-14",
+      "rodada": "2026-12-22-r12",
+      "data": "2026-12-23",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "989fbe9fa75c388f"
+      "hash": "b29c9440664f9456"
     },
     "CT:RF-IA-LIMITES-002": {
       "tipo": "CT",
@@ -2639,14 +2703,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "e2d2584d880161b9"
+        },
+        {
+          "rodada": "2026-12-22-r12",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "db0c4b60979428c0"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r04",
-      "data": "2026-12-14",
+      "rodada": "2026-12-22-r12",
+      "data": "2026-12-23",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "e2d2584d880161b9"
+      "hash": "db0c4b60979428c0"
     },
     "CT:RF-IA-LIMITES-003": {
       "tipo": "CT",
@@ -2660,14 +2732,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "9cc456d42e1eae1d"
+        },
+        {
+          "rodada": "2026-12-22-r12",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "025d760fac7dcd2c"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r04",
-      "data": "2026-12-14",
+      "rodada": "2026-12-22-r12",
+      "data": "2026-12-23",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "9cc456d42e1eae1d"
+      "hash": "025d760fac7dcd2c"
     },
     "CT:RF-IA-LIMITES-004": {
       "tipo": "CT",
@@ -2681,14 +2761,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "e817f4a87f5d22fa"
+        },
+        {
+          "rodada": "2026-12-22-r12",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "6019a024b082be16"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r04",
-      "data": "2026-12-14",
+      "rodada": "2026-12-22-r12",
+      "data": "2026-12-23",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "e817f4a87f5d22fa"
+      "hash": "6019a024b082be16"
     },
     "CT:RF-IA-LIMITES-005": {
       "tipo": "CT",
@@ -2702,14 +2790,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "c9852376370ee95f"
+        },
+        {
+          "rodada": "2026-12-22-r12",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "bd0e136385da1764"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r04",
-      "data": "2026-12-14",
+      "rodada": "2026-12-22-r12",
+      "data": "2026-12-23",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "c9852376370ee95f"
+      "hash": "bd0e136385da1764"
     },
     "CT:RF-IA-LIMITES-006": {
       "tipo": "CT",
@@ -2723,14 +2819,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "6c6b84a5ab8be350"
+        },
+        {
+          "rodada": "2026-12-22-r12",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "79794e82c189999e"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r04",
-      "data": "2026-12-14",
+      "rodada": "2026-12-22-r12",
+      "data": "2026-12-23",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "6c6b84a5ab8be350"
+      "hash": "79794e82c189999e"
     },
     "CT:RF-IA-LIMITES-007": {
       "tipo": "CT",
@@ -2765,14 +2869,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "623317dedc5e9dc1"
+        },
+        {
+          "rodada": "2026-12-22-r12",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "55914d7d795b8e8c"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r04",
-      "data": "2026-12-14",
+      "rodada": "2026-12-22-r12",
+      "data": "2026-12-23",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "623317dedc5e9dc1"
+      "hash": "55914d7d795b8e8c"
     },
     "CT:RF-IA-LIMITES-009": {
       "tipo": "CT",
@@ -2786,14 +2898,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "b942501f35144853"
+        },
+        {
+          "rodada": "2026-12-22-r12",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "87582c28e119afbf"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r04",
-      "data": "2026-12-14",
+      "rodada": "2026-12-22-r12",
+      "data": "2026-12-23",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "b942501f35144853"
+      "hash": "87582c28e119afbf"
     },
     "CT:RF-IA-LIMITES-010": {
       "tipo": "CT",
@@ -2807,14 +2927,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "7e4a5cdf977daa90"
+        },
+        {
+          "rodada": "2026-12-22-r12",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "5d68f7bdee6bed21"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r04",
-      "data": "2026-12-14",
+      "rodada": "2026-12-22-r12",
+      "data": "2026-12-23",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "7e4a5cdf977daa90"
+      "hash": "5d68f7bdee6bed21"
     },
     "CT:RF-IA-LIMITES-011": {
       "tipo": "CT",
@@ -2828,14 +2956,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "0275a0c1d04f1eb9"
+        },
+        {
+          "rodada": "2026-12-22-r12",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "a41e337f2d598dc8"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r04",
-      "data": "2026-12-14",
+      "rodada": "2026-12-22-r12",
+      "data": "2026-12-23",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "0275a0c1d04f1eb9"
+      "hash": "a41e337f2d598dc8"
     },
     "CT:RF-IA-LIMITES-012": {
       "tipo": "CT",
@@ -2849,14 +2985,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "123bf7a87abbf381"
+        },
+        {
+          "rodada": "2026-12-22-r12",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "0ad82bb8653dcb02"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r04",
-      "data": "2026-12-14",
+      "rodada": "2026-12-22-r12",
+      "data": "2026-12-23",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "123bf7a87abbf381"
+      "hash": "0ad82bb8653dcb02"
     },
     "CT:RF-IA-LIMITES-013": {
       "tipo": "CT",
@@ -2891,14 +3035,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "1b73779e136b7ed8"
+        },
+        {
+          "rodada": "2026-12-22-r12",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "719ed78902bc80b2"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r04",
-      "data": "2026-12-14",
+      "rodada": "2026-12-22-r12",
+      "data": "2026-12-23",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "1b73779e136b7ed8"
+      "hash": "719ed78902bc80b2"
     },
     "CT:RF-IA-LIMITES-015": {
       "tipo": "CT",
@@ -2912,14 +3064,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "771ddd2c70a925a1"
+        },
+        {
+          "rodada": "2026-12-22-r12",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "4bdb2de53a709ad9"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r04",
-      "data": "2026-12-14",
+      "rodada": "2026-12-22-r12",
+      "data": "2026-12-23",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "771ddd2c70a925a1"
+      "hash": "4bdb2de53a709ad9"
     },
     "CT:RF-IA-CONVERSA-001": {
       "tipo": "CT",
@@ -3017,14 +3177,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "d336e25d7784b749"
+        },
+        {
+          "rodada": "2026-12-22-r12",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "a460cb4f22bdbbe5"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r04",
-      "data": "2026-12-14",
+      "rodada": "2026-12-22-r12",
+      "data": "2026-12-23",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "d336e25d7784b749"
+      "hash": "a460cb4f22bdbbe5"
     },
     "CT:RF-IA-CONVERSA-006": {
       "tipo": "CT",
@@ -3059,14 +3227,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "8c30df1c67f8c36f"
+        },
+        {
+          "rodada": "2026-12-22-r12",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "fb918c6e82cd269d"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r04",
-      "data": "2026-12-14",
+      "rodada": "2026-12-22-r12",
+      "data": "2026-12-23",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "8c30df1c67f8c36f"
+      "hash": "fb918c6e82cd269d"
     },
     "CT:RF-IA-CONVERSA-008": {
       "tipo": "CT",
@@ -3080,14 +3256,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "0b962db14ef44906"
+        },
+        {
+          "rodada": "2026-12-22-r12",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "180510b0bf49bdb0"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r04",
-      "data": "2026-12-14",
+      "rodada": "2026-12-22-r12",
+      "data": "2026-12-23",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "0b962db14ef44906"
+      "hash": "180510b0bf49bdb0"
     },
     "CT:RF-IA-CONVERSA-009": {
       "tipo": "CT",
@@ -3164,14 +3348,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "8775acfb6cb48812"
+        },
+        {
+          "rodada": "2026-12-22-r12",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "3ff9da532796450e"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r04",
-      "data": "2026-12-14",
+      "rodada": "2026-12-22-r12",
+      "data": "2026-12-23",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "8775acfb6cb48812"
+      "hash": "3ff9da532796450e"
     },
     "CT:RF-IA-CONVERSA-013": {
       "tipo": "CT",
@@ -3248,14 +3440,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "e95daa907320a7d5"
+        },
+        {
+          "rodada": "2026-12-22-r12",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "620b42192bf4d51f"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r04",
-      "data": "2026-12-14",
+      "rodada": "2026-12-22-r12",
+      "data": "2026-12-23",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "e95daa907320a7d5"
+      "hash": "620b42192bf4d51f"
     },
     "CT:RF-IA-CONVERSA-017": {
       "tipo": "CT",
@@ -3290,14 +3490,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "0c02eb61c4b02392"
+        },
+        {
+          "rodada": "2026-12-22-r12",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "b1be0320735c489b"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r04",
-      "data": "2026-12-14",
+      "rodada": "2026-12-22-r12",
+      "data": "2026-12-23",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "0c02eb61c4b02392"
+      "hash": "b1be0320735c489b"
     },
     "CT:RF-IA-RECEITA-001": {
       "tipo": "CT",
@@ -3332,14 +3540,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "f8e3877b2071e490"
+        },
+        {
+          "rodada": "2026-12-22-r12",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "da9a1220dcbf4298"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r04",
-      "data": "2026-12-14",
+      "rodada": "2026-12-22-r12",
+      "data": "2026-12-23",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "f8e3877b2071e490"
+      "hash": "da9a1220dcbf4298"
     },
     "RF:RF-IA-CONVERSA-018": {
       "tipo": "RF",
@@ -3374,14 +3590,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "deb50eedf0c8906c"
+        },
+        {
+          "rodada": "2026-12-22-r12",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "0e7d9de7bb0fd0e1"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-14-r07",
-      "data": "2026-12-14",
+      "rodada": "2026-12-22-r12",
+      "data": "2026-12-23",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "deb50eedf0c8906c"
+      "hash": "0e7d9de7bb0fd0e1"
     },
     "ADR:ADR-0072": {
       "tipo": "ADR",
@@ -3761,14 +3985,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "e24e5d14c9350431"
+        },
+        {
+          "rodada": "2026-12-22-r12",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "23fa3c4cea720ee6"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-22-r11",
+      "rodada": "2026-12-22-r12",
       "data": "2026-12-23",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "e24e5d14c9350431"
+      "hash": "23fa3c4cea720ee6"
     },
     "CT:RF-IA-MCP-001": {
       "tipo": "CT",
@@ -3790,14 +4022,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "c180243044df67ee"
+        },
+        {
+          "rodada": "2026-12-22-r12",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "905dd2ebd55aead1"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-22-r09",
-      "data": "2026-12-22",
+      "rodada": "2026-12-22-r12",
+      "data": "2026-12-23",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "c180243044df67ee"
+      "hash": "905dd2ebd55aead1"
     },
     "CT:RF-IA-MCP-002": {
       "tipo": "CT",
@@ -3819,14 +4059,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "1bd5e55f480fe53d"
+        },
+        {
+          "rodada": "2026-12-22-r12",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "7a2eda2ab1a381ac"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-22-r11",
+      "rodada": "2026-12-22-r12",
       "data": "2026-12-23",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "1bd5e55f480fe53d"
+      "hash": "7a2eda2ab1a381ac"
     },
     "CT:RF-IA-MCP-003": {
       "tipo": "CT",
@@ -3840,14 +4088,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "e600444aaa9dc825"
+        },
+        {
+          "rodada": "2026-12-22-r12",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "0097440175e2bebf"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-22-r08",
-      "data": "2026-12-22",
+      "rodada": "2026-12-22-r12",
+      "data": "2026-12-23",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "e600444aaa9dc825"
+      "hash": "0097440175e2bebf"
     },
     "CT:RF-IA-MCP-004": {
       "tipo": "CT",
@@ -3861,14 +4117,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "5a9ba5fff9f19785"
+        },
+        {
+          "rodada": "2026-12-22-r12",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "728c8c9ed9eb8408"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-22-r08",
-      "data": "2026-12-22",
+      "rodada": "2026-12-22-r12",
+      "data": "2026-12-23",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "5a9ba5fff9f19785"
+      "hash": "728c8c9ed9eb8408"
     },
     "CT:RF-IA-MCP-005": {
       "tipo": "CT",
@@ -3890,14 +4154,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "90194ded21dbaffb"
+        },
+        {
+          "rodada": "2026-12-22-r12",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "c06552ba088d5680"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-22-r09",
-      "data": "2026-12-22",
+      "rodada": "2026-12-22-r12",
+      "data": "2026-12-23",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "90194ded21dbaffb"
+      "hash": "c06552ba088d5680"
     },
     "CT:RF-IA-MCP-006": {
       "tipo": "CT",
@@ -3911,14 +4183,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "574c54864f5e2918"
+        },
+        {
+          "rodada": "2026-12-22-r12",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "d2c55da8fb70f10e"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-22-r08",
-      "data": "2026-12-22",
+      "rodada": "2026-12-22-r12",
+      "data": "2026-12-23",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "574c54864f5e2918"
+      "hash": "d2c55da8fb70f10e"
     },
     "CT:RF-IA-MCP-007": {
       "tipo": "CT",
@@ -3940,14 +4220,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "bb206db4f3049878"
+        },
+        {
+          "rodada": "2026-12-22-r12",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "b789edaf177d787a"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-22-r11",
+      "rodada": "2026-12-22-r12",
       "data": "2026-12-23",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "bb206db4f3049878"
+      "hash": "b789edaf177d787a"
     },
     "CT:RF-IA-MCP-008": {
       "tipo": "CT",
@@ -3961,14 +4249,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "6e6c8647d65b31b8"
+        },
+        {
+          "rodada": "2026-12-22-r12",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "476dd626b7c2e6f5"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-22-r08",
-      "data": "2026-12-22",
+      "rodada": "2026-12-22-r12",
+      "data": "2026-12-23",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "6e6c8647d65b31b8"
+      "hash": "476dd626b7c2e6f5"
     },
     "ADR:ADR-0084": {
       "tipo": "ADR",
@@ -4143,6 +4439,104 @@
       "revisor": "Guilherme",
       "feedback": "",
       "hash": "9d1f86f17157d77a"
+    },
+    "PQ:IA-P-35": {
+      "tipo": "PQ",
+      "id": "IA-P-35",
+      "titulo": "No roteiro com modelo real (suíte C do ADR-0085), uma **garantia** do sistema que falha, como gravar antes da confirmação, segura a promoção a `prod`?",
+      "historico": [
+        {
+          "rodada": "2026-12-22-r12",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "dad2fb8828ae4dec"
+        },
+        {
+          "rodada": "2026-12-22-r12",
+          "data": "2026-12-22",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: a linha passou a registrar a decisão já aprovada na rodada",
+          "divergencias": [
+            "DIV-367"
+          ],
+          "hash": "cccd70156cbd9e65",
+          "hash_anterior": "dad2fb8828ae4dec",
+          "feedback": "correção mecânica (DEC-054: a linha passou a registrar a decisão já aprovada na rodada); DIV-367"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-22-r12",
+      "data": "2026-12-23",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "cccd70156cbd9e65"
+    },
+    "RF:RF-IA-MCP-009": {
+      "tipo": "RF",
+      "id": "RF-IA-MCP-009",
+      "titulo": "Entrada de teste do MCP, só em dev",
+      "historico": [
+        {
+          "rodada": "2026-12-22-r12",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "1b209ae6f4626aaf"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-22-r12",
+      "data": "2026-12-23",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "1b209ae6f4626aaf"
+    },
+    "CT:RF-IA-MCP-009": {
+      "tipo": "CT",
+      "id": "RF-IA-MCP-009 · casos de teste",
+      "titulo": "Entrada de teste do MCP, só em dev",
+      "historico": [
+        {
+          "rodada": "2026-12-22-r12",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "d49ab900186db4cf"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-22-r12",
+      "data": "2026-12-23",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "d49ab900186db4cf"
+    },
+    "ADR:ADR-0085": {
+      "tipo": "ADR",
+      "id": "ADR-0085",
+      "titulo": "E2E do MCP para membros e do assistente, isolados do app",
+      "historico": [
+        {
+          "rodada": "2026-12-22-r12",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "9f1920df5e595fc7"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-22-r12",
+      "data": "2026-12-23",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "9f1920df5e595fc7"
     }
   },
   "rodadas": [
@@ -4266,6 +4660,20 @@
       "propagado": {
         "em": "2026-12-22T21:12:58",
         "confirmado_por": "Guilherme, thread \"Continuar o MCP para membros no Air\", 2026-12-23 02:12 UTC (aprovado)"
+      }
+    },
+    {
+      "rodada": "2026-12-22-r12",
+      "gerada_em": "2026-12-22T21:51:14",
+      "itens": 224,
+      "registrada_em": "2026-12-22T21:58:47",
+      "revisor": "Guilherme",
+      "aprovados": 41,
+      "rejeitados": 0,
+      "pendentes": 0,
+      "propagado": {
+        "em": "2026-12-22T21:58:47",
+        "confirmado_por": "Guilherme, thread Continuar o MCP para membros no Air, 2026-12-23 02:58 UTC"
       }
     }
   ],

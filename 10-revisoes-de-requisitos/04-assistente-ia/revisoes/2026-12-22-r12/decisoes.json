@@ -1,0 +1,339 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "04-assistente-ia",
+  "rodada": "2026-12-22-r12",
+  "gerado_em": "2026-12-22T21:51:14",
+  "exportado_em": "2026-12-23T02:58:34Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Aprovado na thread \"Continuar o MCP para membros no Air\" em 2026-12-23 02:58 UTC (\"aprovado\"), em resposta à pergunta sobre os 41 itens, o ADR-0085 e a recomendação da IA-P-35.",
+  "itens": {
+    "MOD:04-assistente-ia": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "9a9ec5bfae9b8325",
+      "tipo": "MOD",
+      "id": "MOD-IA",
+      "titulo": "04-assistente-ia"
+    },
+    "PQ:IA-P-35": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "dad2fb8828ae4dec",
+      "tipo": "PQ",
+      "id": "IA-P-35",
+      "titulo": "No roteiro com modelo real (suíte C do ADR-0085), uma **garantia** do sistema que falha, como gravar antes da confirmação, segura a promoção a `prod`?"
+    },
+    "RF:RF-IA-MCP-009": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "1b209ae6f4626aaf",
+      "tipo": "RF",
+      "id": "RF-IA-MCP-009",
+      "titulo": "Entrada de teste do MCP, só em dev"
+    },
+    "CAP:acesso-por-mcp": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "23fa3c4cea720ee6",
+      "tipo": "CAP",
+      "id": "CAP-IA-MCP",
+      "titulo": "acesso-por-mcp"
+    },
+    "CT:RF-IA-MCP-001": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "905dd2ebd55aead1",
+      "tipo": "CT",
+      "id": "RF-IA-MCP-001 · casos de teste",
+      "titulo": "Só o membro liberado usa o MCP"
+    },
+    "CT:RF-IA-MCP-002": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "7a2eda2ab1a381ac",
+      "tipo": "CT",
+      "id": "RF-IA-MCP-002 · casos de teste",
+      "titulo": "Conectar um cliente de IA com a conta do app"
+    },
+    "CT:RF-IA-MCP-003": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "0097440175e2bebf",
+      "tipo": "CT",
+      "id": "RF-IA-MCP-003 · casos de teste",
+      "titulo": "Aviso e aceite antes de conectar"
+    },
+    "CT:RF-IA-MCP-004": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "728c8c9ed9eb8408",
+      "tipo": "CT",
+      "id": "RF-IA-MCP-004 · casos de teste",
+      "titulo": "As mesmas ferramentas do assistente, com as permissões da pessoa"
+    },
+    "CT:RF-IA-MCP-005": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "c06552ba088d5680",
+      "tipo": "CT",
+      "id": "RF-IA-MCP-005 · casos de teste",
+      "titulo": "Prévia e confirmação, e ações que ficam só no app"
+    },
+    "CT:RF-IA-MCP-006": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "d2c55da8fb70f10e",
+      "tipo": "CT",
+      "id": "RF-IA-MCP-006 · casos de teste",
+      "titulo": "O que foi feito por MCP aparece em \"Ações do assistente\""
+    },
+    "CT:RF-IA-MCP-007": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "b789edaf177d787a",
+      "tipo": "CT",
+      "id": "RF-IA-MCP-007 · casos de teste",
+      "titulo": "Ver e desconectar os clientes conectados"
+    },
+    "CT:RF-IA-MCP-008": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "476dd626b7c2e6f5",
+      "tipo": "CT",
+      "id": "RF-IA-MCP-008 · casos de teste",
+      "titulo": "Erros, limites e conteúdo para o cliente"
+    },
+    "CT:RF-IA-MCP-009": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "d49ab900186db4cf",
+      "tipo": "CT",
+      "id": "RF-IA-MCP-009 · casos de teste",
+      "titulo": "Entrada de teste do MCP, só em dev"
+    },
+    "CT:RF-IA-TREINO-001": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "ac8a0093829b1262",
+      "tipo": "CT",
+      "id": "RF-IA-TREINO-001 · casos de teste",
+      "titulo": "Entrar e sair do modo treino"
+    },
+    "CT:RF-IA-TREINO-003": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "66b1cb0b7aa2e4b2",
+      "tipo": "CT",
+      "id": "RF-IA-TREINO-003 · casos de teste",
+      "titulo": "Registrar a série por toque, por fala ou por texto"
+    },
+    "CT:RF-IA-TREINO-007": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "2737d2cc916ae723",
+      "tipo": "CT",
+      "id": "RF-IA-TREINO-007 · casos de teste",
+      "titulo": "Concluir ou descartar o treino"
+    },
+    "CT:RF-IA-CARDAPIO-001": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "f66213cbbc156939",
+      "tipo": "CT",
+      "id": "RF-IA-CARDAPIO-001 · casos de teste",
+      "titulo": "Gerar o cardápio da semana com pedidos"
+    },
+    "CT:RF-IA-FERRAMENTAS-004": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "bdbceac11a4dc2c0",
+      "tipo": "CT",
+      "id": "RF-IA-FERRAMENTAS-004 · casos de teste",
+      "titulo": "Ferramentas visíveis conforme o papel do usuário"
+    },
+    "CT:RF-IA-FERRAMENTAS-005": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "41fc3c52d9f79d49",
+      "tipo": "CT",
+      "id": "RF-IA-FERRAMENTAS-005 · casos de teste",
+      "titulo": "Membro-alvo nas ferramentas"
+    },
+    "CT:RF-IA-LIMITES-001": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "b29c9440664f9456",
+      "tipo": "CT",
+      "id": "RF-IA-LIMITES-001 · casos de teste",
+      "titulo": "Agir com as capacidades do usuário autenticado"
+    },
+    "CT:RF-IA-LIMITES-002": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "db0c4b60979428c0",
+      "tipo": "CT",
+      "id": "RF-IA-LIMITES-002 · casos de teste",
+      "titulo": "Paridade com a interface"
+    },
+    "CT:RF-IA-LIMITES-003": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "025d760fac7dcd2c",
+      "tipo": "CT",
+      "id": "RF-IA-LIMITES-003 · casos de teste",
+      "titulo": "Autorização final pelo serviço de destino"
+    },
+    "CT:RF-IA-LIMITES-004": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "6019a024b082be16",
+      "tipo": "CT",
+      "id": "RF-IA-LIMITES-004 · casos de teste",
+      "titulo": "Níveis de confirmação"
+    },
+    "CT:RF-IA-LIMITES-005": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "bd0e136385da1764",
+      "tipo": "CT",
+      "id": "RF-IA-LIMITES-005 · casos de teste",
+      "titulo": "Como a confirmação acontece"
+    },
+    "CT:RF-IA-LIMITES-006": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "79794e82c189999e",
+      "tipo": "CT",
+      "id": "RF-IA-LIMITES-006 · casos de teste",
+      "titulo": "Ações em nome de dependente só pelo responsável"
+    },
+    "CT:RF-IA-LIMITES-008": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "55914d7d795b8e8c",
+      "tipo": "CT",
+      "id": "RF-IA-LIMITES-008 · casos de teste",
+      "titulo": "Auditoria das ações do assistente"
+    },
+    "CT:RF-IA-LIMITES-009": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "87582c28e119afbf",
+      "tipo": "CT",
+      "id": "RF-IA-LIMITES-009 · casos de teste",
+      "titulo": "Conteúdo não é instrução"
+    },
+    "CT:RF-IA-LIMITES-010": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "5d68f7bdee6bed21",
+      "tipo": "CT",
+      "id": "RF-IA-LIMITES-010 · casos de teste",
+      "titulo": "Permissões atuais a cada pedido"
+    },
+    "CT:RF-IA-LIMITES-011": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "a41e337f2d598dc8",
+      "tipo": "CT",
+      "id": "RF-IA-LIMITES-011 · casos de teste",
+      "titulo": "Pedidos em lote"
+    },
+    "CT:RF-IA-LIMITES-012": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "0ad82bb8653dcb02",
+      "tipo": "CT",
+      "id": "RF-IA-LIMITES-012 · casos de teste",
+      "titulo": "Não revelar o que o usuário não pode ver"
+    },
+    "CT:RF-IA-LIMITES-014": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "719ed78902bc80b2",
+      "tipo": "CT",
+      "id": "RF-IA-LIMITES-014 · casos de teste",
+      "titulo": "Limites em temas de saúde"
+    },
+    "CT:RF-IA-LIMITES-015": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "4bdb2de53a709ad9",
+      "tipo": "CT",
+      "id": "RF-IA-LIMITES-015 · casos de teste",
+      "titulo": "Limite de tentativas por pedido"
+    },
+    "CT:RF-IA-CONVERSA-005": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "a460cb4f22bdbbe5",
+      "tipo": "CT",
+      "id": "RF-IA-CONVERSA-005 · casos de teste",
+      "titulo": "Resultado da ação com cartão e atalho"
+    },
+    "CT:RF-IA-CONVERSA-007": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "fb918c6e82cd269d",
+      "tipo": "CT",
+      "id": "RF-IA-CONVERSA-007 · casos de teste",
+      "titulo": "Pedido fora do que o app faz ou não permitido"
+    },
+    "CT:RF-IA-CONVERSA-008": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "180510b0bf49bdb0",
+      "tipo": "CT",
+      "id": "RF-IA-CONVERSA-008 · casos de teste",
+      "titulo": "Falha ao executar"
+    },
+    "CT:RF-IA-CONVERSA-012": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "3ff9da532796450e",
+      "tipo": "CT",
+      "id": "RF-IA-CONVERSA-012 · casos de teste",
+      "titulo": "Limite de uso atingido e assistente indisponível"
+    },
+    "CT:RF-IA-CONVERSA-016": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "620b42192bf4d51f",
+      "tipo": "CT",
+      "id": "RF-IA-CONVERSA-016 · casos de teste",
+      "titulo": "Cartões de visualização"
+    },
+    "CT:RF-IA-CONVERSA-018": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "0e7d9de7bb0fd0e1",
+      "tipo": "CT",
+      "id": "RF-IA-CONVERSA-018 · casos de teste",
+      "titulo": "Assistente pausado pela equipe"
+    },
+    "CT:RF-IA-PLANOS-001": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "b1be0320735c489b",
+      "tipo": "CT",
+      "id": "RF-IA-PLANOS-001 · casos de teste",
+      "titulo": "Sugerir e montar um plano de treino"
+    },
+    "CT:RF-IA-REGISTRO-001": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "da9a1220dcbf4298",
+      "tipo": "CT",
+      "id": "RF-IA-REGISTRO-001 · casos de teste",
+      "titulo": "Registrar uma refeição a partir de uma descrição livre"
+    },
+    "ADR:ADR-0085": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "9f1920df5e595fc7",
+      "tipo": "ADR",
+      "id": "ADR-0085",
+      "titulo": "E2E do MCP para membros e do assistente, isolados do app"
+    }
+  }
+}

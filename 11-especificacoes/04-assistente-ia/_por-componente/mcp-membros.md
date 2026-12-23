@@ -23,3 +23,4 @@ Tudo o que `mcp-membros` precisa implementar neste módulo, na ordem sugerida. P
 | 6 | RF-IA-MCP-006 | O que foi feito por MCP aparece em "Ações do assistente" | [spec](../acesso-por-mcp/RF-IA-MCP-006/mcp-membros.md) | a fazer | pronta |  |
 | 7 | RF-IA-MCP-007 | Ver e desconectar os clientes conectados | [spec](../acesso-por-mcp/RF-IA-MCP-007/mcp-membros.md) | a fazer | pronta |  |
 | 8 | RF-IA-MCP-008 | Erros, limites e conteúdo para o cliente | [spec](../acesso-por-mcp/RF-IA-MCP-008/mcp-membros.md) | a fazer | pronta |  |
+| 9 | RF-IA-MCP-009 | Entrada de teste do MCP, só em dev | [spec](../acesso-por-mcp/RF-IA-MCP-009/mcp-membros.md) | a fazer | pronta |  |

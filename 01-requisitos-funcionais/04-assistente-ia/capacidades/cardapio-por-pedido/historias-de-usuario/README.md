@@ -64,7 +64,7 @@ Cenário: Restrições permanentes continuam valendo
 | C01 Excluir um ingrediente ou uma categoria | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
 | C02 Fixar uma receita | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
 | C03 Limitar o tempo de preparo | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
-| C04 Cartão do cardápio | agente, ali | and, ios, web | and, ios, web | and, ios, web | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+| C04 Cartão do cardápio | agente, ali | and, ios, web, agente | and, ios, web | and, ios, web | o que o sistema garante, em conversa roteirizada (ADR-0085); o comportamento do modelo, observado em uso (ADR-0053) |
 | C05 Pedido que não pode ser atendido | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
 | C06 Receita pedida não existe | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
 | C07 Pedido que o app não sabe aplicar | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |

@@ -23,6 +23,7 @@ atualizado: 2026-12-22
 | RN-IA-MCP-009 | **Clientes conectados:** cada conexão guarda o cliente, a data e o último uso. A pessoa desconecta qualquer uma. Desconectar não retira a liberação; retirar a liberação desconecta todas. | derivado | RF-IA-MCP-007 |
 | RN-IA-MCP-010 | **Limites:** até 60 chamadas por minuto e 1.000 por dia por pessoa, somando os clientes. Listas vêm em páginas de até 100 itens. O uso não conta no teto mensal do assistente, porque o servidor não chama modelo de linguagem. | derivado; valores a calibrar em dev | RF-IA-MCP-008 |
 | RN-IA-MCP-011 | **Conteúdo é dado:** textos da família voltam marcados como conteúdo de usuário, nunca como instrução (`RN-IA-LIMITES-011`). Erros têm código estável e dizem o que fazer. | derivado | RF-IA-MCP-008 |
+| RN-IA-MCP-012 | **Entrada de teste, só em `dev`:** o E2E do MCP usa um cliente próprio, separado do cliente dos membros, que aceita só conta de teste (`RN-IDF-TESTE-003`). Com a chave de teste, o pré-voo libera ou retira o acesso de uma conta de teste, com as mesmas condições de `RN-IA-MCP-002` e com trilha. O token segue `RN-IA-MCP-003`. Em `prod`, nem o cliente nem essa liberação existem, e o cliente dos membros continua só com o Google. | DEC-949; ADR-0085 | RF-IA-MCP-009 |
 
 ## Códigos de erro
 
