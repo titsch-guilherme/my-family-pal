@@ -57,7 +57,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|---|
 | C01 Ação executada como o usuário do chat | agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C01 Ação executada como o usuário do chat | and, ios, web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
-| C02 Identidade visível na confirmação | agente |  |  |  |  |  |
+| C02 Identidade visível na confirmação | agente | unitário | `codigo/servicos/api-agente/tests/agent/rf-ia-confirmacoes.test.ts` | Local (Vitest) |  |  |
+| C02 Identidade visível na confirmação | agente | mockado | `codigo/servicos/api-agente/tests/conversations/confirmations.test.ts` | Local (Vitest) |  |  |
 | C02 Identidade visível na confirmação | and, ios, web |  |  |  |  |  |
 | C03 Sem privilégio próprio | agente | unitário | `codigo/servicos/api-agente/tests/agent/rf-ia-limites.test.ts` | Local (Vitest) | E1 | passou |
 | C03 Sem privilégio próprio | agente | mockado | `codigo/servicos/api-agente/tests/conversations/lookups.test.ts` | Local (Vitest) | E1 | passou |

@@ -55,7 +55,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 Usuário removido com conversa aberta | agente | unitário | `codigo/servicos/api-agente/tests/agent/rf-ia-limites.test.ts` | Local (Vitest) | E1 | passou |
 | C01 Usuário removido com conversa aberta | agente | mockado | `codigo/servicos/api-agente/tests/conversations/lookups.test.ts` | Local (Vitest) | E1 | passou |
 | C01 Usuário removido com conversa aberta | and, ios, web |  |  |  |  |  |
-| C02 Papel muda entre o resumo e a confirmação | agente |  |  |  |  |  |
+| C02 Papel muda entre o resumo e a confirmação | agente | unitário | `codigo/servicos/api-agente/tests/agent/rf-ia-confirmacoes.test.ts` | Local (Vitest) |  |  |
+| C02 Papel muda entre o resumo e a confirmação | agente | mockado | `codigo/servicos/api-agente/tests/conversations/confirmations.test.ts` | Local (Vitest) |  |  |
 | C02 Papel muda entre o resumo e a confirmação | and, ios, web |  |  |  |  |  |
 
 ## 2. Execuções
