@@ -12,4 +12,4 @@ Itens aprovados que mudaram só para obedecer a algo já aprovado, sem escolha n
 
 | Data | Item | Divergência | Regra que já decidia | O que mudou | Hash |
 |---|---|---|---|---|---|
-| 2026-12-23 | Artefato ART-TEXTOS | DIV-532, DIV-535, DIV-536 | DEC-810: os textos novos da r31 do 03 entram no catálogo nos PRs de código de cada capacidade | Entram 48 chaves de Treinos, só do web (biblioteca, registrar como feito, Novo treino e Criar plano), e 26 chaves ganham ou trocam destino; nenhum texto que já existia mudou | `85ea55f4` → `87efe671` |
+| 2026-12-23 | Artefato ART-TEXTOS | DIV-532, DIV-535, DIV-536 | DEC-810: os textos novos da r31 do 03 entram no catálogo nos PRs de código de cada capacidade | Entram 48 chaves de Treinos, só do web (biblioteca, registrar como feito, Novo treino e Criar plano), 7 delas sem desenho no protótipo (nota, recusas e falhas: DIV-532 e DIV-536). Em 26 chaves só o destino muda: 16 do DatePicker passam a valer também para Treinos no web, e 10 de Treinos deixam o web, que passa a mostrar "plano de treino" por extenso e "By structure" no lugar de "Rotation". Nenhuma chave que já existia mudou de texto | `85ea55f4` → `87efe671` |
