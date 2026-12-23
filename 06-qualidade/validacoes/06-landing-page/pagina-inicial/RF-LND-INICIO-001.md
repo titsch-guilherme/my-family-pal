@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/06-landing-page/capacidades/pagina-inicial/
 afeta: [landing-page, web-app]
 rf: RF-LND-INICIO-001
 status_teste: automatizado   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-09
+atualizado: 2026-12-23
 ---
 
 # Validação — RF-LND-INICIO-001 Cabeçalho: logotipo, navegação, idioma e "Entrar"
@@ -28,24 +28,24 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Cenário | `Tela pequena` | `3e7bbeb676da3859` | E2 |
 | RN | `RN-LND-INICIO-001` | `40f02435a241243b` | E2 |
 | RN | `RN-LND-INICIO-002` | `c4ff6452e4a8a527` | E2 |
-| RN | `RN-LND-INICIO-006` | `cbb96afb712489a0` | E2 |
+| RN | `RN-LND-INICIO-006` | `ffee30a56c1a5e08` | E3 |
 | RN | `RN-LND-INICIO-015` | `d886d7e5b2c58224` | E2 |
-| Tela | `landing-page/LandingInicio` | `31f9e42945d3774f` | E2 |
-| Tela | `landing-page/LandingRecursos` | `41ddf95fb745f0e9` | E2 |
-| Componente | `Accordion` | `630532d0a271b2d3` | E2 |
-| Componente | `ActionDock` | `8b6041c420c15255` | E2 |
+| Tela | `landing-page/LandingInicio` | `cfa6bc12271be298` | E3 |
+| Tela | `landing-page/LandingRecursos` | `086f2f5a3c1f597a` | E3 |
+| Componente | `Accordion` | `ceea928c8d42482f` | E3 |
+| Componente | `ActionDock` | `d67f7589857e9fd0` | E3 |
 | Componente | `Avatar` | `6401c9f0d21fa338` | E2 |
 | Componente | `Badge` | `ee6d5a9ea892e214` | E2 |
 | Componente | `Banner` | `ccded58ba9b878c6` | E2 |
 | Componente | `Button` | `14619664fcc3d575` | E2 |
-| Componente | `Card` | `b02205848c0fef54` | E2 |
+| Componente | `Card` | `45548f5420e11dbb` | E3 |
 | Componente | `ChatBubble` | `67acb76a2d00f116` | E2 |
 | Componente | `Checkbox` | `ea5728feccf3b51b` | E2 |
-| Componente | `Chip` | `e8dd6477845bc4e8` | E2 |
+| Componente | `Chip` | `7b4bc821aeb40fc0` | E3 |
 | Componente | `Composer` | `87b07821f778a31d` | E2 |
 | Componente | `ConfirmCard` | `ea39d622ca63897c` | E2 |
 | Componente | `ConsentBanner` | `96b2177a2d454a24` | E2 |
-| Componente | `Field` | `d0756c9fa4bfc5eb` | E2 |
+| Componente | `Field` | `d52ff7b13a7cc200` | E3 |
 | Componente | `IconButton` | `9f61e15a74322502` | E2 |
 | Componente | `ListItem` | `e28783b7588ad6d2` | E2 |
 | Componente | `MealCard` | `9641d3c1801d0c47` | E2 |
@@ -61,17 +61,17 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Itens do cabeçalho | land | unidade + UI (jsdom) | `codigo/apps/landing-page/tests/rf-lnd-inicio.test.tsx` | Local (Vitest) | E1 | passou |
+| C01 Itens do cabeçalho | land | unidade + UI (jsdom) | `codigo/apps/landing-page/tests/rf-lnd-inicio.test.tsx` | Local (Vitest) | E3 | passou |
 | C01 Itens do cabeçalho | web | — | N/A — cabeçalho da landing | — | E2 | N/A |
-| C02 Logotipo leva à página inicial | land | unidade + UI (jsdom) | `codigo/apps/landing-page/tests/rf-lnd-inicio.test.tsx` | Local (Vitest) | E1 | passou |
+| C02 Logotipo leva à página inicial | land | unidade + UI (jsdom) | `codigo/apps/landing-page/tests/rf-lnd-inicio.test.tsx` | Local (Vitest) | E3 | passou |
 | C02 Logotipo leva à página inicial | web | — | N/A — cabeçalho da landing | — | E2 | N/A |
-| C03 Entrar leva ao web-app | land | unidade + UI (jsdom) | `codigo/apps/landing-page/tests/rf-lnd-inicio.test.tsx` | Local (Vitest) | E1 | passou |
-| C03 Entrar leva ao web-app | web | unidade + UI (jsdom) | `codigo/apps/web-app/shell/tests/rf-lnd-web-app.test.tsx` | Local (Vitest) | E2 | passou |
-| C04 Entrar no ambiente dev | land | unidade + UI (jsdom) | `codigo/apps/landing-page/tests/rf-lnd-inicio.test.tsx` | Local (Vitest) | E1 | passou |
-| C04 Entrar no ambiente dev | web | unidade + UI (jsdom) | `codigo/apps/web-app/shell/tests/rf-lnd-web-app.test.tsx` | Local (Vitest) | E2 | passou |
-| C05 Atalho de seção | land | unidade + UI (jsdom) | `codigo/apps/landing-page/tests/rf-lnd-inicio.test.tsx` | Local (Vitest) | E1 | passou |
+| C03 Entrar leva ao web-app | land | unidade + UI (jsdom) | `codigo/apps/landing-page/tests/rf-lnd-inicio.test.tsx` | Local (Vitest) | E3 | passou |
+| C03 Entrar leva ao web-app | web | unidade + UI (jsdom) | `codigo/apps/web-app/shell/tests/rf-lnd-web-app.test.tsx` | Local (Vitest) | E3 | passou |
+| C04 Entrar no ambiente dev | land | unidade + UI (jsdom) | `codigo/apps/landing-page/tests/rf-lnd-inicio.test.tsx` | Local (Vitest) | E3 | passou |
+| C04 Entrar no ambiente dev | web | unidade + UI (jsdom) | `codigo/apps/web-app/shell/tests/rf-lnd-web-app.test.tsx` | Local (Vitest) | E3 | passou |
+| C05 Atalho de seção | land | unidade + UI (jsdom) | `codigo/apps/landing-page/tests/rf-lnd-inicio.test.tsx` | Local (Vitest) | E3 | passou |
 | C05 Atalho de seção | web | — | N/A — âncoras da landing | — | E2 | N/A |
-| C06 Tela pequena | land | unidade + UI (jsdom) | `codigo/apps/landing-page/tests/rf-lnd-inicio.test.tsx` | Local (Vitest) | E1 | passou |
+| C06 Tela pequena | land | unidade + UI (jsdom) | `codigo/apps/landing-page/tests/rf-lnd-inicio.test.tsx` | Local (Vitest) | E3 | passou |
 | C06 Tela pequena | web | — | N/A — layout da landing | — | E2 | N/A |
 
 ## 2. Execuções
@@ -82,6 +82,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|
 | E1 | 2026-12-08 | `e2b9264` | Local macOS, Node 26, `pnpm --filter @mfp/landing-page test` (+ `@mfp/web-consent`) | passou (landing-page) | branch `claude/project-thread-c521po`; ainda sem CI nem PR |
 | E2 | 2026-12-09 | `8996395` | Local macOS: Vitest (web-app e pacotes), Gradle JVM (Android), swift test (iOS) | passou | branch `claude/project-thread-c521po`; ainda sem CI nem PR |
+| E3 | 2026-12-23 | `fee95945` | Local Linux (nuvem), Vitest | passou | PR titsch-guilherme/my-family-pal#418: landing-page 176 testes e `rf-lnd-web-app.test.tsx` do shell 9 testes; o cabeçalho usa os arquivos de `05-design/marca/logotipo` (DIV-156, ADR-0080) |
 
 ## 3. RNF verificados junto
 
@@ -95,6 +96,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | Rodada | Data | Artefatos alterados | Critérios reexecutados | Sem impacto (motivo) | Execução |
 |---|---|---|---|---|---|
 | V1 | 2026-12-09 | validação inicial | C01, C02, C03, C04, C05, C06 | — | E2 |
+| V2 | 2026-12-23 | RN `RN-LND-INICIO-006` cbb96afb→ffee30a5; Tela `landing-page/LandingInicio` 31f9e429→cfa6bc12; Tela `landing-page/LandingRecursos` 41ddf95f→086f2f5a; Componente `Accordion` 630532d0→ceea928c; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54; Componente `Chip` e8dd6477→7b4bc821; Componente `Field` d0756c9f→d52ff7b1 | C01, C02, C03, C04, C05, C06 | — | E3 |
 
 ## 5. Critérios retirados
 
