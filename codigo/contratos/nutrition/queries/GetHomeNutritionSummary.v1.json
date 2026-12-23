@@ -2,10 +2,9 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://my-family-pal.com/contracts/nutrition/queries/GetHomeNutritionSummary.v1.json",
   "title": "GetHomeNutritionSummary",
-  "description": "Alimentação do Início: consumo de hoje, refeições do cardápio e registradas por dia do período, de cada membro que o usuário pode ver, e os passos do guia. Proposta da rodada r11 do módulo 07 (INI-P-20); sem implementação até a aprovação.",
+  "description": "Alimentação do Início: consumo de hoje, refeições do cardápio e registradas por dia do período, de cada membro que o usuário pode ver, e os passos do guia.",
   "x-contract": {
     "id": "QRY-GetHomeNutritionSummary",
-    "status": "proposed",
     "service": "nutrition",
     "route": "GET /api/nutrition/v1/queries/GetHomeNutritionSummary",
     "authorization": "adult da família (os membros ativos que ele pode ver, RN-INI-PAINEL-010); dependent recebe 403 (o Início dele é o do módulo 01)",
@@ -23,7 +22,7 @@
     "exposed": false,
     "tool": null,
     "confirmation": "none",
-    "description": "Alimentação do Início: consumo de hoje, refeições do cardápio e registradas por dia do período, de cada membro que o usuário pode ver, e os passos do guia. Proposta da rodada r11 do módulo 07 (INI-P-20); sem implementação até a aprovação."
+    "description": "Alimentação do Início: consumo de hoje, refeições do cardápio e registradas por dia do período, de cada membro que o usuário pode ver, e os passos do guia."
   },
   "type": "object",
   "properties": {
@@ -46,6 +45,12 @@
           "type": "string",
           "format": "date",
           "description": "Primeiro dia do período (para a sequência e a semana), até 91 dias antes de `date`. Sequência maior que o período: o app pede o período anterior."
+        },
+        "versions": {
+          "type": "string",
+          "maxLength": 4000,
+          "pattern": "^[a-z]+/[^/:,]+:[1-9][0-9]{0,9}(,[a-z]+/[^/:,]+:[1-9][0-9]{0,9}){0,49}$",
+          "description": "Pares `<tipo>/<id>:<versão>` separados por vírgula, como vieram em `versions` de commands aceitos (ADR-0078, DEC-900). A query espera só os tipos de documento que lê; enquanto algum estiver atrás na projeção, responde 409 `projection-behind` com `Retry-After`. Documento excluído conta como em dia."
         }
       },
       "required": [

@@ -51,6 +51,8 @@ const countText = (n: number, one: (n: number) => string, many: (n: number) => s
 const exercisesText = (n: number) => countText(n, t.workouts.countExercisesOne, t.workouts.countExercises);
 /** The error code of a refused command (`problem.code`). */
 const problemCode = (e: unknown): string | undefined => (e as { problem?: { code?: string } } | null)?.problem?.code;
+/** The place chosen in the plan is no longer there (RN-SAU-TREINO-017). */
+const PLACE_REFUSED: ReadonlySet<string> = new Set(['plan-placement-invalid', 'plan-cycle-full']);
 const timeOf = (iso: string) => new Intl.DateTimeFormat(uiLocale(), { hour: 'numeric', minute: '2-digit' }).format(new Date(iso));
 
 /** "Puxar 1 · 3 de 7 exercícios · começou às 7:42". */
@@ -1188,7 +1190,10 @@ export function WorkoutEditPage() {
   const chosen = useQuery({ queryKey: keys.search({ ids: chosenIds }), queryFn: ({ signal }) => Promise.all(chosenIds.map((id) => uc.getExercise(id, { signal }))), enabled: !workoutId && chosenIds.length > 0 });
   const [name, setName] = useState(params.get('name') ?? '');
   // The place in the plan chosen with the name, before the exercises (RN-SAU-TREINO-017).
-  const place = params.get('place');
+  const askedPlace = params.get('place');
+  // The service refused that place: the plan changed while the workout was being made. The next save keeps it free.
+  const [placeRefused, setPlaceRefused] = useState(false);
+  const place = placeRefused ? '' : askedPlace;
   // The plan being created with this workout as its first one.
   const newPlan = params.get('plan');
   const [exercises, setExercises] = useState<WorkoutExercise[] | null>(null);
@@ -1265,8 +1270,9 @@ export function WorkoutEditPage() {
     setFailed(false);
     try {
       await saveAll();
-    } catch {
+    } catch (e) {
       // What was typed stays on the screen, to save again (FL-SAU-TREINO-02, E2).
+      if (PLACE_REFUSED.has(problemCode(e) ?? '')) setPlaceRefused(true);
       setFailed(true);
     }
   };
@@ -1316,7 +1322,7 @@ export function WorkoutEditPage() {
         ) : null}
         {failed ? (
           <p className="mfp-field__error" role="alert" style={{ display: 'flex', margin: 0 }}>
-            {t.workouts.saveFailed}
+            {placeRefused ? t.workouts.placeRefused : t.workouts.saveFailed}
           </p>
         ) : null}
         <Link to={addHref} className="mfp-button mfp-button--outline">
