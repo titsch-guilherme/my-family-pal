@@ -155,7 +155,8 @@ export function LibraryPage() {
   };
   const dayName = ctx.day ? t.workouts.dayN(Number(ctx.day)) : null;
   const detailHref = (id: string) => withParams(`${LIB}/${id}`, { ...keep, ...contextParams(ctx) });
-  const createHref = withParams(`${LIB}/new`, { ...keep, ...contextParams(ctx), ...(text ? { name: text } : {}) });
+  // `exercise`, not `name`: `name` is the workout being created, which gets it back when the form is saved.
+  const createHref = withParams(`${LIB}/new`, { ...keep, ...contextParams(ctx), ...(text ? { exercise: text } : {}) });
   // The filters chosen, as the chips below the search show them (RF-SAU-EXERCICIO-001 C07).
   const active: ReadonlyArray<{ readonly param: 'muscle' | 'equip'; readonly label: string }> = [
     ...(muscleFilter === 'all' ? [] : [{ param: 'muscle' as const, label: muscleFilterName(muscleFilter) }]),
@@ -320,7 +321,7 @@ export function LibraryPage() {
           </div>
           <div className="bl-panel__actions">
             <button type="button" className="mfp-button mfp-button--primary mfp-button--lg" onClick={() => setFiltersOpen(false)}>
-              {filtered.length === 1 ? t.exercises.showCountOne(1) : t.exercises.showCount(filtered.length)}
+              {listed.length === 1 ? t.exercises.showCountOne(1) : t.exercises.showCount(listed.length)}
             </button>
             <button
               type="button"
@@ -366,7 +367,7 @@ export function ExerciseCreatePage() {
   const baseId = editId ?? fromId;
   const base = useQuery({ queryKey: keys.exercise(baseId ?? ''), queryFn: ({ signal }) => uc.getExercise(baseId!, { signal }), enabled: !!baseId });
   const inUse = useQuery({ queryKey: [...keys.exercise(editId ?? ''), 'uses'], queryFn: ({ signal }) => uc.countWorkoutsUsing(editId!, { signal }), enabled: !!editId });
-  const [name, setName] = useState(params.get('name') ?? (proto === 'criar' ? 'Subida no caixote com mochila' : ''));
+  const [name, setName] = useState(params.get('exercise') ?? (proto === 'criar' ? 'Subida no caixote com mochila' : ''));
   const [primary, setPrimary] = useState<Muscle[]>(proto === 'criar' ? ['glutes', 'quadriceps'] : []);
   const [equip, setEquip] = useState<Equipment>('other');
   const [log, setLog] = useState<LogType | null>(proto === 'criar' ? 'weight_reps' : null);

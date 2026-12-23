@@ -94,7 +94,7 @@ describe('RF-SAU-EXERCICIO-001', () => {
     await renderWorkouts('/workouts/exercises?state=vazio');
     expect(await screen.findByText('Nenhum exercício com esse nome')).toBeTruthy();
     const create = screen.getByRole('link', { name: 'Criar exercício da família' });
-    expect(create.getAttribute('href')).toContain('name=subida+no+caixote+com+mochila');
+    expect(create.getAttribute('href')).toContain('exercise=subida+no+caixote+com+mochila');
   });
 
   it('[RF-SAU-EXERCICIO-001] C05 Escolher vários para o treino', async () => {
@@ -171,5 +171,13 @@ describe('RF-SAU-EXERCICIO-001', () => {
     fireEvent.click(await screen.findByRole('button', { name: 'Tirar o filtro Costas' }));
     await waitFor(() => expect(screen.queryByRole('group', { name: 'Filtros ativos' })).toBeNull());
     expect(screen.queryByRole('link', { name: 'Criar exercício da família' })).toBeNull();
+  });
+
+  it('[RF-SAU-EXERCICIO-001] C07 na troca, "Ver N exercícios" conta as sugestões que a lista mostra', async () => {
+    await renderWorkouts('/workouts/exercises?swap=w-pull-1:1');
+    await screen.findByRole('button', { name: 'Tirar o filtro Costas' });
+    const rows = (await results()).getAllByRole('listitem').length;
+    const panel = await openFilters();
+    expect(panel.getByRole('button', { name: /^Ver \d+ exercícios?$/ }).textContent).toBe(`Ver ${rows} exercícios`);
   });
 });
