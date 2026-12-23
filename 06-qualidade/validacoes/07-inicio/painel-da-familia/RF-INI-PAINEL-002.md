@@ -51,14 +51,17 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
 | C01 Um anel por membro | and, ios, web |  |  |  |  |  |
-| C01 Um anel por membro | web | unitário (Vitest) | `codigo/apps/web-app/modules/home/tests/painel-dominio.test.ts` | Local (Vitest) | E2 | passou |
+| C01 Um anel por membro | web | unitário (Vitest) | `codigo/apps/web-app/modules/home/tests/painel-dominio.test.ts` | Local (Vitest) | E3 | passou |
+| C01 Um anel por membro | web | mockado (Testing Library, gateway simulado) | `codigo/apps/web-app/modules/home/tests/painel-tela.test.tsx` | Local (Vitest) | E3 | passou |
 | C01 Um anel por membro | ali | unitário (Vitest, HTTP em memória) | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ini-painel.test.ts` | Local (Vitest) | E1 | passou |
 | C02 Membro sem meta | and, ios, web |  |  |  |  |  |
-| C02 Membro sem meta | web | unitário (Vitest) | `codigo/apps/web-app/modules/home/tests/painel-dominio.test.ts` | Local (Vitest) | E2 | passou |
+| C02 Membro sem meta | web | unitário (Vitest) | `codigo/apps/web-app/modules/home/tests/painel-dominio.test.ts` | Local (Vitest) | E3 | passou |
 | C02 Membro sem meta | ali | unitário (Vitest, HTTP em memória) | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ini-painel.test.ts` | Local (Vitest) | E1 | passou |
 | C03 Tocar no membro abre o diário dele | and, ios, web |  |  |  |  |  |
+| C03 Tocar no membro abre o diário dele | web | mockado (Testing Library, gateway simulado) | `codigo/apps/web-app/modules/home/tests/painel-tela.test.tsx` | Local (Vitest) | E3 | passou |
 | C03 Tocar no membro abre o diário dele | ali | — | N/A — acontece no app | — | — | — |
 | C04 Leitor de tela lê o estado de cada membro | and, ios, web |  |  |  |  |  |
+| C04 Leitor de tela lê o estado de cada membro | web | mockado (Testing Library, gateway simulado) | `codigo/apps/web-app/modules/home/tests/painel-tela.test.tsx` | Local (Vitest) | E3 | passou |
 | C04 Leitor de tela lê o estado de cada membro | ali | — | N/A — acontece no app | — | — | — |
 
 ## 2. Execuções
@@ -69,6 +72,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|
 | E1 | 2026-12-23 | `0fdeec02c` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#442; `servico-alimentacao`: query-side 175 testes |
 | E2 | 2026-12-23 | `2959747b9` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#PRWEB1; `modules/home`: 109 testes; `web-navigation`: 59 testes |
+| E3 | 2026-12-23 | `c5cd7bde3` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#PRWEB1; anexos em `06-qualidade/auditorias-de-desenvolvimento/07-inicio/_local/` |
 
 ## 3. RNF verificados junto
 

@@ -55,26 +55,31 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
 | C01 Um guia por módulo na família nova | and, ios, web |  |  |  |  |  |
-| C01 Um guia por módulo na família nova | web | unitário (Vitest) | `codigo/apps/web-app/modules/home/tests/guia-por-modulo.test.ts` | Local (Vitest) | E3 | passou |
+| C01 Um guia por módulo na família nova | web | unitário (Vitest) | `codigo/apps/web-app/modules/home/tests/guia-por-modulo.test.ts` | Local (Vitest) | E4 | passou |
+| C01 Um guia por módulo na família nova | web | mockado (Testing Library, gateway simulado) | `codigo/apps/web-app/modules/home/tests/painel-tela.test.tsx` | Local (Vitest) | E4 | passou |
 | C01 Um guia por módulo na família nova | sau | — | N/A — as abas e a contagem são do app | — | — | — |
 | C01 Um guia por módulo na família nova | ali | unitário (Vitest, HTTP em memória) | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ini-painel.test.ts` | Local (Vitest) | E2 | passou |
 | C02 Guia de Alimentação | and, ios, web |  |  |  |  |  |
-| C02 Guia de Alimentação | web | unitário (Vitest) | `codigo/apps/web-app/modules/home/tests/guia-por-modulo.test.ts` | Local (Vitest) | E3 | passou |
+| C02 Guia de Alimentação | web | unitário (Vitest) | `codigo/apps/web-app/modules/home/tests/guia-por-modulo.test.ts` | Local (Vitest) | E4 | passou |
+| C02 Guia de Alimentação | web | mockado (Testing Library, gateway simulado) | `codigo/apps/web-app/modules/home/tests/painel-tela.test.tsx` | Local (Vitest) | E4 | passou |
 | C02 Guia de Alimentação | sau | — | N/A — passos de Alimentação, do `servico-alimentacao` | — | — | — |
 | C02 Guia de Alimentação | ali | unitário (Vitest, HTTP em memória) | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ini-painel.test.ts` | Local (Vitest) | E2 | passou |
 | C03 Guia de Saúde | and, ios, web |  |  |  |  |  |
-| C03 Guia de Saúde | web | unitário (Vitest) | `codigo/apps/web-app/modules/home/tests/guia-por-modulo.test.ts` | Local (Vitest) | E3 | passou |
+| C03 Guia de Saúde | web | unitário (Vitest) | `codigo/apps/web-app/modules/home/tests/guia-por-modulo.test.ts` | Local (Vitest) | E4 | passou |
+| C03 Guia de Saúde | web | mockado (Testing Library, gateway simulado) | `codigo/apps/web-app/modules/home/tests/painel-tela.test.tsx` | Local (Vitest) | E4 | passou |
 | C03 Guia de Saúde | sau | unitário (Vitest, HTTP em memória) | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-ini-painel.test.ts` | Local (Vitest) | E1 | passou |
 | C03 Guia de Saúde | ali | — | N/A — passos de Saúde, do `servico-saude` | — | — | — |
 | C04 Cada passo leva à tela certa | and, ios, web |  |  |  |  |  |
+| C04 Cada passo leva à tela certa | web | mockado (Testing Library, gateway simulado) | `codigo/apps/web-app/modules/home/tests/painel-tela.test.tsx` | Local (Vitest) | E4 | passou |
 | C04 Cada passo leva à tela certa | sau | — | N/A — navegação no app | — | — | — |
 | C04 Cada passo leva à tela certa | ali | — | N/A — acontece no app | — | — | — |
 | C05 Módulo pronto sai do guia | and, ios, web |  |  |  |  |  |
-| C05 Módulo pronto sai do guia | web | unitário (Vitest) | `codigo/apps/web-app/modules/home/tests/guia-por-modulo.test.ts` | Local (Vitest) | E3 | passou |
+| C05 Módulo pronto sai do guia | web | unitário (Vitest) | `codigo/apps/web-app/modules/home/tests/guia-por-modulo.test.ts` | Local (Vitest) | E4 | passou |
+| C05 Módulo pronto sai do guia | web | mockado (Testing Library, gateway simulado) | `codigo/apps/web-app/modules/home/tests/painel-tela.test.tsx` | Local (Vitest) | E4 | passou |
 | C05 Módulo pronto sai do guia | sau | — | N/A — a parte do serviço é a leitura; a regra é calculada no app | — | — | — |
 | C05 Módulo pronto sai do guia | ali | unitário (Vitest, HTTP em memória) | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ini-painel.test.ts` | Local (Vitest) | E2 | passou |
 | C06 Mesmo guia do cardápio | and, ios, web |  |  |  |  |  |
-| C06 Mesmo guia do cardápio | web | unitário (Vitest) | `codigo/apps/web-app/modules/home/tests/guia-por-modulo.test.ts` | Local (Vitest) | E3 | passou |
+| C06 Mesmo guia do cardápio | web | unitário (Vitest) | `codigo/apps/web-app/modules/home/tests/guia-por-modulo.test.ts` | Local (Vitest) | E4 | passou |
 | C06 Mesmo guia do cardápio | sau | — | N/A — passos de Alimentação, do `servico-alimentacao` | — | — | — |
 | C06 Mesmo guia do cardápio | ali | unitário (Vitest, HTTP em memória) | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ini-painel.test.ts` | Local (Vitest) | E2 | passou |
 
@@ -87,6 +92,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E1 | 2026-12-23 | `2048e1d19` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#431; `servico-saude`: command-side 244 e query-side 115 testes |
 | E2 | 2026-12-23 | `0fdeec02c` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#442; `servico-alimentacao`: query-side 175 testes |
 | E3 | 2026-12-23 | `2959747b9` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#PRWEB1; `modules/home`: 109 testes; `web-navigation`: 59 testes |
+| E4 | 2026-12-23 | `c5cd7bde3` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#PRWEB1; anexos em `06-qualidade/auditorias-de-desenvolvimento/07-inicio/_local/` |
 
 ## 3. RNF verificados junto
 

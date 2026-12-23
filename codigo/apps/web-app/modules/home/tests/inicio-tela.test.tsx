@@ -92,6 +92,15 @@ describe('RF-INI-RESUMO-007 Carregamento, erro e sem conexão', () => {
     expect(screen.getByText(/^Sem conexão, mostrando dados de \d{2}:\d{2}$/)).toBeTruthy();
     expect(screen.getByText('Próxima · Jantar · Salada de grão-de-bico')).toBeTruthy();
   });
+  it('[RF-INI-RESUMO-007] C03 Abrir de novo já mostra o que estava guardado, enquanto lê outra vez', async () => {
+    const real = createFakeHomeGateway(0);
+    let slow = false;
+    await renderHome({ gateway: { healthSummary: (f, period) => (slow ? new Promise(() => undefined) : real.healthSummary(f, period)) } });
+    fireEvent.click((await screen.findByText('1 de 2 feitos')).closest('a')!);
+    slow = true;
+    fireEvent.click(screen.getByRole('link', { name: 'voltar ao Início' }));
+    expect(screen.getByText('1 de 2 feitos')).toBeTruthy();
+  });
   it('[RF-INI-RESUMO-007] C05 Carregando pela primeira vez: espaço reservado', async () => {
     const gateway = createFakeHomeGateway(0);
     const config = parseRuntimeConfig({ environment: 'local', auth: { mode: 'dev' }, flags: {} });
