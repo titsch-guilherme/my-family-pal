@@ -4,7 +4,7 @@
 // still picks fake (memory profile) or HTTP (full profile).
 import { useFlag } from '@mfp/web-config/react';
 import { updateMemberPreferences } from '@mfp/web-navigation';
-import { createFakeHomeGateway, PROTOTYPE_SHORTCUTS, PROTOTYPE_TIME } from '../adapters/outbound/fake-home-gateway.ts';
+import { createFakeHomeGateway, PROTOTYPE_BEST_STREAK, PROTOTYPE_SHORTCUTS, PROTOTYPE_TIME } from '../adapters/outbound/fake-home-gateway.ts';
 import type { HomeGateway } from '../domain/home-gateway.ts';
 
 export interface LocalAdapters {
@@ -30,6 +30,8 @@ const adapters: LocalAdapters = {
     const state = askedState();
     const shortcuts = state ? PROTOTYPE_SHORTCUTS[state] : undefined;
     if (shortcuts) updateMemberPreferences({ homeShortcuts: [...shortcuts] });
+    const best = state ? PROTOTYPE_BEST_STREAK[state] : undefined;
+    if (best) updateMemberPreferences({ homeBestStreak: best });
     return (fake = createFakeHomeGateway(120, state));
   },
   clock: () => {

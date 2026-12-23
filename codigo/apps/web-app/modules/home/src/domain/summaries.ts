@@ -69,3 +69,6 @@ export const PERIOD_DAYS = 92;
 
 /** The period of an opening: today and the 91 days before it (the current week and a streak of three months). */
 export const summaryPeriod = (now: Date): { readonly date: string; readonly from: string } => ({ date: localDate(now), from: localDate(addDays(now, 1 - PERIOD_DAYS)) });
+
+/** The period before one: a streak that fills it goes on there. */
+export const periodBefore = (period: { readonly from: string }): { readonly date: string; readonly from: string } => summaryPeriod(addDays(new Date(`${period.from}T12:00:00`), -1));

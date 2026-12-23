@@ -8,7 +8,6 @@ import { nutritionReadScope } from '@mfp/contracts/nutrition/read-scopes.ts';
 import { query, readYourWritesOf, versionsParam, type HttpClient, type QueryParams } from '@mfp/web-networking';
 import type { Call, HomeGateway, MyContext } from '../../domain/home-gateway.ts';
 import type { WeekMenu } from '../../domain/meals.ts';
-import type { WorkoutPlanView } from '../../domain/next-workout.ts';
 import type { PanelMember } from '../../domain/panel.ts';
 import type { HomeHealthSummary, HomeNutritionSummary } from '../../domain/summaries.ts';
 
@@ -52,7 +51,6 @@ export function createHttpHomeGateway(http: HttpClient): HomeGateway {
       return page.items.filter((i) => i.state === 'expired').map(({ inviteId, invitedName, targetMemberId }) => ({ inviteId, invitedName, targetMemberId }));
     },
     weekMenu: async (familyId, weekStart, call) => (await getCaughtUp<{ menu: WeekMenu | null }>('nutrition', 'GetWeeklyMenu', { familyId, weekStart }, call)).menu,
-    workoutPlan: (familyId, memberId, call) => getCaughtUp<WorkoutPlanView>('health', 'GetWorkoutPlan', { familyId, memberId }, call),
     async members(familyId, call) {
       const members: PanelMember[] = [];
       let nextToken: string | null | undefined;
@@ -65,12 +63,6 @@ export function createHttpHomeGateway(http: HttpClient): HomeGateway {
     },
     nutritionSummary: (familyId, { date, from }, call) => getCaughtUp<HomeNutritionSummary>('nutrition', 'GetHomeNutritionSummary', { familyId, date, from }, call),
     healthSummary: (familyId, { date, from }, call) => getCaughtUp<HomeHealthSummary>('health', 'GetHomeHealthSummary', { familyId, date, from }, call),
-    async otherMembers(familyId, memberId, call) {
-      const page = await getFamily<Page<{ memberId: string; status: string }>>(familyId, 'ListFamilyMembers', { familyId, limit: 10 }, call);
-      return page.items.filter((m) => m.memberId !== memberId && m.status !== 'removed').length;
-    },
-    recipes: async (familyId, call) => (await getCaughtUp<Page<unknown>>('nutrition', 'SearchRecipes', { familyId }, call)).items.length,
-    ownWorkouts: async (familyId, memberId, call) => (await getCaughtUp<Page<unknown>>('health', 'ListWorkouts', { familyId, memberId, limit: 1 }, call)).items.length,
     // INI-P-10: api-agente does not serve QRY-ListConversations yet (it has no route in the web API); the step stays not done.
     ownConversations: async () => undefined,
   };

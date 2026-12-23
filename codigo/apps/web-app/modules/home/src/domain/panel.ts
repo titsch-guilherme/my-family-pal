@@ -66,6 +66,8 @@ export interface DiaryRing {
   readonly consumedKcal: number;
   readonly targetKcal: number | null;
   readonly loggedMeals: number;
+  /** Meals the ring counts to without a target: the ones of the day's menu, or 4. */
+  readonly mealsOfDay: number;
   /** 0 to 1: calories over the target or, without a target, meals over the ones of the day. */
   readonly progress: number;
   /** The day is complete: the ring gets the tick (RF-INI-PAINEL-007 C01). */
@@ -82,17 +84,23 @@ export function diaryRings(members: readonly PanelMember[], nutrition: HomeNutri
     const consumedKcal = mine?.today.consumedKcal ?? 0;
     const targetKcal = mine?.today.targetKcal ?? null;
     const loggedMeals = day?.loggedMeals.length ?? 0;
-    const share = targetKcal ? consumedKcal / targetKcal : loggedMeals / (day?.plannedMeals.length || RING_MEALS_WITHOUT_MENU);
+    const mealsOfDay = day?.plannedMeals.length || RING_MEALS_WITHOUT_MENU;
+    const share = targetKcal ? consumedKcal / targetKcal : loggedMeals / mealsOfDay;
     return {
       member,
       consumedKcal,
       targetKcal,
       loggedMeals,
+      mealsOfDay,
       progress: Math.min(1, share),
       dayComplete: health !== null && dayProgress(nutrition.date, mine, training.get(member.memberId)).complete,
     };
   });
 }
+
+/** Nobody logged a meal yet: the diary has nothing to show (RN-INI-PAINEL-011, empty state). */
+export const diaryIsEmpty = (nutrition: HomeNutritionSummary): boolean =>
+  !nutrition.setup.loggedAnyMeal && nutrition.members.every((m) => m.days.every((d) => d.loggedMeals.length === 0));
 
 export interface TodayMenu {
   readonly draft: boolean;
@@ -187,27 +195,38 @@ export function goalWidget(members: readonly PanelMember[], health: HomeHealthSu
   return { member: shown, mine: shown.memberId === me, title: goal.title, percentComplete: goal.percentComplete, others };
 }
 
-export interface Streak {
+export interface CompleteRun {
   readonly days: number;
-  readonly todayComplete: boolean;
-  /** Every day of the period is complete: the streak may be longer than what was read. */
+  /** Every day of the period is complete: the run may start before what was read. */
   readonly openEnded: boolean;
+}
+
+/** Complete days in a row that end on `last`, as far back as the period goes. */
+function completeRun(me: string, nutrition: HomeNutritionSummary, health: HomeHealthSummary | undefined, last: string): CompleteRun {
+  const food = byMember(nutrition.members).get(me);
+  const training = byMember(health?.members ?? []).get(me);
+  const dates = (food?.days ?? []).map((d) => d.date).filter((d) => d <= last).reverse();
+  const lost = dates.findIndex((date) => !dayProgress(date, food, training).complete);
+  return { days: lost === -1 ? dates.length : lost, openEnded: dates.length > 0 && lost === -1 };
+}
+
+/** An earlier period: what it adds to a streak that reached its first day. */
+export const earlierRun = (me: string, nutrition: HomeNutritionSummary, health: HomeHealthSummary | undefined): CompleteRun => completeRun(me, nutrition, health, nutrition.date);
+
+export interface Streak extends CompleteRun {
+  readonly todayComplete: boolean;
 }
 
 /** Streak of whoever is using the app (RN-INI-PAINEL-009): complete days in a row up to yesterday, plus today when complete. */
 export function streakOf(me: string, nutrition: HomeNutritionSummary, health: HomeHealthSummary | undefined): Streak {
-  const food = byMember(nutrition.members).get(me);
-  const training = byMember(health?.members ?? []).get(me);
-  const complete = (date: string) => dayProgress(date, food, training).complete;
-  const past = (food?.days ?? []).map((d) => d.date).filter((d) => d < nutrition.date).reverse();
-  const lost = past.findIndex((date) => !complete(date));
-  const before = lost === -1 ? past.length : lost;
-  const todayComplete = complete(nutrition.date);
-  return { days: before + (todayComplete ? 1 : 0), todayComplete, openEnded: past.length > 0 && lost === -1 };
+  const yesterday = localDate(addDays(new Date(`${nutrition.date}T12:00:00`), -1));
+  const before = completeRun(me, nutrition, health, yesterday);
+  const todayComplete = dayProgress(nutrition.date, byMember(nutrition.members).get(me), byMember(health?.members ?? []).get(me)).complete;
+  return { days: before.days + (todayComplete ? 1 : 0), todayComplete, openEnded: before.openEnded };
 }
 
 /** The largest of the record kept and the streak now (INI-P-21). */
-export const bestStreak = (kept: number | undefined, streak: Streak): number => Math.max(kept ?? 0, streak.days);
+export const bestStreak = (kept: number | undefined, streak: { readonly days: number }): number => Math.max(kept ?? 0, streak.days);
 
 /** Days of the current week every adult completed (RN-INI-PAINEL-009, "Semana da família"). */
 export function familyWeek(members: readonly PanelMember[], nutrition: HomeNutritionSummary, health: HomeHealthSummary | undefined, now: Date): number {

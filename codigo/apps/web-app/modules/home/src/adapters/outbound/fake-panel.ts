@@ -1,13 +1,14 @@
 // Panel data of the local build (ADR-0067: never in a published bundle), as in the approved prototype
-// (05-design/telas/3-aprovado/inicio/InicioPainel): Tuesday, 8 December 2026, 19:30; Guilherme, Marina and the dependent
-// Lia. Guilherme still has dinner and Treino A to do; Marina completed the day; Lia logged nothing and rests today.
-import type { MealSlot } from '../../domain/meals.ts';
+// (05-design/telas/3-aprovado/inicio/InicioPainel): Tuesday, 8 December 2026; Guilherme (admin), Marina and the dependent
+// Lia; Ana was invited and did not come in. Each state of the prototype (`?state=`) is one `PanelState`.
+import type { MealSlot, MenuMeal } from '../../domain/meals.ts';
 import type { PanelMember } from '../../domain/panel.ts';
-import type { HomeHealthSummary, HomeNutritionSummary, MacroToday, MemberHealth } from '../../domain/summaries.ts';
+import type { HomeHealthSummary, HomeNutritionSummary, MacroToday, MemberHealth, MemberNutrition } from '../../domain/summaries.ts';
 import type { SummaryPeriod } from '../../domain/home-gateway.ts';
 import { addDays, localDate } from '../../domain/calendar.ts';
 
 const MEALS: readonly MealSlot[] = ['breakfast', 'lunch', 'afternoon_snack', 'dinner'];
+const IDS = ['M-GUILHERME', 'M-MARINA', 'M-LIA'] as const;
 
 export const FAKE_MEMBERS: readonly PanelMember[] = [
   { memberId: 'M-GUILHERME', displayName: 'Guilherme', kind: 'adult', status: 'active' },
@@ -16,65 +17,110 @@ export const FAKE_MEMBERS: readonly PanelMember[] = [
   { memberId: 'M-ANA', displayName: 'Ana', kind: 'adult', status: 'pending' },
 ];
 
+const DISHES: Readonly<Record<string, readonly string[]>> = {
+  '2026-12-08': ['Iogurte com granola', 'Frango ao curry com arroz', 'Banana com aveia', 'Salada de grão-de-bico'],
+  '2026-12-09': ['Iogurte com granola', 'Escondidinho de abóbora', 'Banana com aveia', 'Sopa de lentilha'],
+};
+
+/** Four meals a day, from Monday to Sunday. */
+export const FAKE_WEEK_MEALS: readonly MenuMeal[] = Array.from({ length: 7 }, (_, i) => `2026-12-${String(7 + i).padStart(2, '0')}`).flatMap((date) =>
+  MEALS.map((meal, i) => ({ date, meal, recipeId: `R-${date}-${meal}`, recipeName: (DISHES[date] ?? DISHES['2026-12-08'])![i]! })),
+);
+
+type Today = MemberHealth['today']['state'];
+interface PanelState {
+  /** Family still being set up: no menu; its guide shows. */
+  readonly isNew?: boolean;
+  readonly kcal: readonly [number, number];
+  /** Meals logged today by Guilherme, Marina and Lia. */
+  readonly logged: readonly [number, number, number];
+  readonly today: readonly [Today, Today, Today];
+  /** Complete days before today, for Guilherme. */
+  readonly run: number;
+  /** Days ago each member trained. */
+  readonly trained: readonly [readonly number[], readonly number[]];
+  readonly goal?: number;
+}
+
+const ONGOING: PanelState = { kcal: [1240, 1800], logged: [3, 4, 2], today: ['scheduled', 'done', 'rest'], run: 6, trained: [[1], [0, 1]], goal: 60 };
+const NEW: PanelState = { isNew: true, kcal: [0, 0], logged: [0, 0, 0], today: ['no_plan', 'no_plan', 'no_plan'], run: 0, trained: [[], []] };
+
+const STATES: Readonly<Record<string, PanelState>> = {
+  vazio: NEW,
+  acaoSemConexao: NEW,
+  guiaAlimentacao: { ...NEW, kcal: [320, 0], logged: [1, 0, 0] },
+  guiaSaude: { ...NEW, today: ['scheduled', 'no_plan', 'no_plan'] },
+  acimaDaMeta: { ...ONGOING, kcal: [2250, 1800], logged: [4, 4, 2] },
+  treinoEmAndamento: { ...ONGOING, kcal: [1240, 1500], today: ['in_progress', 'done', 'rest'] },
+  feito: { ...ONGOING, kcal: [2050, 1790], logged: [4, 4, 4], today: ['done', 'done', 'rest'], trained: [[0, 1], [0, 1]], goal: 62 },
+  sequenciaZerada: { ...ONGOING, kcal: [620, 540], logged: [1, 1, 1], today: ['scheduled', 'scheduled', 'rest'], run: 0, trained: [[1], [1]] },
+};
+export const panelState = (state: string | null): PanelState => STATES[state ?? ''] ?? ONGOING;
+
 const datesOf = ({ date, from }: SummaryPeriod): string[] => {
   const out: string[] = [];
   for (let d = new Date(`${from}T12:00:00`); localDate(d) <= date; d = addDays(d, 1)) out.push(localDate(d));
   return out;
 };
-const macro = (consumedG: number, targetG: number | null): MacroToday => ({ consumedG, targetG });
+const macro = (consumedG: number, targetG: number | null): MacroToday => ({ consumedG: Math.round(consumedG), targetG });
 
-export function fakeNutritionSummary(period: SummaryPeriod, isNew: boolean): HomeNutritionSummary {
-  const { date, from } = period;
-  const loggedToday: Readonly<Record<string, readonly MealSlot[]>> = { 'M-GUILHERME': MEALS.slice(0, 3), 'M-MARINA': MEALS, 'M-LIA': [] };
-  const member = (memberId: string, today: HomeNutritionSummary['members'][number]['today'], streak: number) => ({
-    memberId,
-    today,
-    days: datesOf(period).map((day, i, all) => {
-      const ago = all.length - 1 - i;
-      const loggedMeals = isNew ? [] : ago === 0 ? loggedToday[memberId] ?? [] : ago <= streak ? MEALS : [];
-      const plannedMeals = isNew ? [] : MEALS;
-      return { date: day, plannedMeals, loggedMeals, mealsComplete: !isNew && loggedMeals.length === MEALS.length };
-    }),
-  });
-  const none = { consumedKcal: 0, targetKcal: null, carbs: macro(0, null), protein: macro(0, null), fat: macro(0, null) };
-  const members = isNew
-    ? [member('M-GUILHERME', none, 0)]
-    : [
-        member('M-GUILHERME', { consumedKcal: 1240, targetKcal: 2100, carbs: macro(130, 230), protein: macro(84, 130), fat: macro(42, 70) }, 6),
-        member('M-MARINA', { consumedKcal: 1800, targetKcal: 1800, carbs: macro(200, 200), protein: macro(110, 110), fat: macro(60, 60) }, 2),
-        member('M-LIA', none, 0),
-      ];
+export function fakeNutritionSummary(period: SummaryPeriod, state: string | null): HomeNutritionSummary {
+  const s = panelState(state);
+  const target = [state === 'vazio' || state === 'guiaSaude' || state === 'acaoSemConexao' ? null : 2100, s.isNew ? null : 1800, null] as const;
+  const dates = datesOf(period);
+  const member = (memberId: string, i: number): MemberNutrition => {
+    const targetKcal = target[i] ?? null;
+    const consumedKcal = s.kcal[i] ?? 0;
+    const share = targetKcal ? consumedKcal / targetKcal : 0;
+    const grams = (g: number, tilt: number) => macro(g * share * tilt, targetKcal ? g : null);
+    // Monday Guilherme did not finish the day in "sequenciaZerada": two meals of four.
+    const past = (ago: number) => (s.isNew ? 0 : i === 0 && ago > s.run ? (state === 'sequenciaZerada' && ago === 1 ? 2 : 0) : i === 0 || ago === 1 ? 4 : 0);
+    return {
+      memberId,
+      today: { consumedKcal, targetKcal, carbs: grams(250, 1.04), protein: grams(140, 0.92), fat: grams(70, 1) },
+      days: dates.map((date, at) => {
+        const ago = dates.length - 1 - at;
+        const count = ago === 0 ? s.logged[i]! : past(ago);
+        return { date, plannedMeals: s.isNew ? [] : MEALS, loggedMeals: MEALS.slice(0, count), mealsComplete: count >= (s.isNew ? 3 : 4) };
+      }),
+    };
+  };
   return {
-    date,
-    from,
-    members,
-    setup: isNew
-      ? { adultsWithTargets: 0, adults: 1, recipesReady: 0, recipesRequired: 7, everHadMenu: false, loggedAnyMeal: false }
+    ...period,
+    members: IDS.slice(0, state === 'vazio' || state === 'acaoSemConexao' ? 1 : 3).map(member),
+    setup: s.isNew
+      ? { adultsWithTargets: 1, adults: 2, recipesReady: 4, recipesRequired: 7, everHadMenu: false, loggedAnyMeal: s.logged[0] > 0 }
       : { adultsWithTargets: 2, adults: 2, recipesReady: 7, recipesRequired: 7, everHadMenu: true, loggedAnyMeal: true },
   };
 }
 
-export function fakeHealthSummary(period: SummaryPeriod, isNew: boolean): HomeHealthSummary {
-  const { date, from } = period;
-  const workout = { 'M-GUILHERME': 'Treino A — Peito e tríceps', 'M-MARINA': 'Treino B — Costas' } as const;
-  const member = (memberId: string, today: MemberHealth['today'], goal: MemberHealth['topGoal'], trained: readonly number[]): MemberHealth => ({
-    memberId,
-    today,
-    days: datesOf(period).map((day, i, all) => {
-      const ago = all.length - 1 - i;
-      const workoutRequired = ago === 0 && (today.state === 'scheduled' || today.state === 'done');
-      return { date: day, sessions: trained.includes(ago) ? 1 : 0, workoutRequired, workoutComplete: !workoutRequired || today.state === 'done' };
-    }),
-    topGoal: goal,
-    activeGoals: goal ? 1 : 0,
-  });
-  const idle = (state: 'no_plan' | 'rest'): MemberHealth['today'] => ({ state, workoutId: null, workoutName: null, time: null, sessionId: null });
-  const members = isNew
-    ? [member('M-GUILHERME', idle('no_plan'), null, [])]
-    : [
-        member('M-GUILHERME', { state: 'scheduled', workoutId: 'W-TREINO-A', workoutName: workout['M-GUILHERME'], time: '18:00', sessionId: null }, { goalId: 'G-PESO', title: 'Chegar a 80 kg', percentComplete: 60 }, [1]),
-        member('M-MARINA', { state: 'done', workoutId: 'W-TREINO-B', workoutName: workout['M-MARINA'], time: '07:00', sessionId: 'S-MARINA' }, { goalId: 'G-CORRIDA', title: 'Correr 5 km', percentComplete: 35 }, [0, 1]),
-        member('M-LIA', idle('rest'), null, []),
-      ];
-  return { date, from, members, setup: isNew ? { workouts: 0, hasPlan: false, everHadGoal: false, hasProgress: false } : { workouts: 2, hasPlan: true, everHadGoal: true, hasProgress: true } };
+export function fakeHealthSummary(period: SummaryPeriod, state: string | null): HomeHealthSummary {
+  const s = panelState(state);
+  const plans = [
+    { workoutId: 'W-TREINO-A', workoutName: 'Treino A — Peito e tríceps', time: '18:00' },
+    { workoutId: 'W-TREINO-B', workoutName: 'Treino B — Costas', time: '19:00' },
+  ] as const;
+  const dates = datesOf(period);
+  const member = (memberId: string, i: number): MemberHealth => {
+    const now = s.today[i]!;
+    const plan = now === 'rest' || now === 'no_plan' ? null : plans[i]!;
+    const goal = s.goal === undefined ? null : [{ goalId: 'G-PESO', title: 'Chegar a 80 kg', percentComplete: s.goal }, { goalId: 'G-CORRIDA', title: 'Correr 5 km', percentComplete: 35 }][i] ?? null;
+    return {
+      memberId,
+      today: { state: now, workoutId: plan?.workoutId ?? null, workoutName: plan?.workoutName ?? null, time: plan?.time ?? null, sessionId: now === 'done' || now === 'in_progress' ? `S-${memberId}` : null },
+      days: dates.map((date, at) => {
+        const ago = dates.length - 1 - at;
+        const workoutRequired = ago === 0 && plan !== null;
+        return { date, sessions: s.trained[i]?.includes(ago) ? 1 : 0, workoutRequired, workoutComplete: !workoutRequired || now === 'done' };
+      }),
+      topGoal: goal,
+      activeGoals: goal ? 1 : 0,
+    };
+  };
+  const planned = state === 'guiaSaude';
+  return {
+    ...period,
+    members: IDS.slice(0, s.isNew ? 1 : 3).map(member),
+    setup: s.isNew ? { workouts: planned ? 1 : 0, hasPlan: planned, everHadGoal: false, hasProgress: false } : { workouts: 2, hasPlan: true, everHadGoal: true, hasProgress: true },
+  };
 }
