@@ -7,7 +7,7 @@ rf: RF-SAU-TREINO-004
 componente: web-app
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/treinos/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [web-app]
-base: d90b67cf4c9b65f5
+base: 6f32063c2aab0de7
 atualizado: 2026-12-23
 ---
 
@@ -96,6 +96,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | TreinosPlano | `mfp-button` | `block`, `danger`, `lg`, `outline`, `primary`, `sm`, `text` | `Button` | ✓ |
 | TreinosPlano | `mfp-checkbox` | `card` | `Checkbox` | ✓ |
 | TreinosPlano | `mfp-chip` | — | `Chip` | ✓ |
+| TreinosPlano | `mfp-date-field` | — | `DateField` | ✓ |
 | TreinosPlano | `mfp-dialog` | — | `Dialog` | ✓ |
 | TreinosPlano | `mfp-empty-state` | — | `EmptyState` | ✓ |
 | TreinosPlano | `mfp-field` | `unit` | `Field` | ✓ |
@@ -155,6 +156,7 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 - TreinosPlano: `.tp-block__title`: margin 0 · font 700 13px/1.3 "DM Sans"
 - TreinosPlano: `.tp-block__hint`: margin 0 · font 400 13px/1.4 "DM Sans"
 - TreinosPlano: `.tp-form`: gap 16px · padding-bottom 8px
+- TreinosPlano: `.tp-when` (max-width: 379px): gap 16px
 - TreinosPlano: `.tp-weekdays`: gap 8px
 - TreinosPlano: `.tp-plan-sheet__days`: margin 0 · padding 0 · gap 6px · font 400 14px/1.4 "DM Sans"
 - TreinosPlano: `.tp-sheet-actions`: gap 8px · padding-top 8px
@@ -261,7 +263,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-SAU-TREINO-004` | `3ad99b820b294a25` |
 | Contrato | `codigo/contratos/health/commands/UpdateWorkout.v1.json` | `a7987878361d79fe` |
 | Contrato | `codigo/contratos/health/events/WorkoutUpdated.v1.json` | `9b541b3c6ea7d0a9` |
-| Tela | `saude-e-exercicios/TreinosPlano` | `f4f18a3892779e05` |
+| Tela | `saude-e-exercicios/TreinosPlano` | `caa361d93bcd7176` |
 | Componente | `ActionDock` | `d67f7589857e9fd0` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
@@ -307,3 +309,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-19 | base alterada | Tela `saude-e-exercicios/TreinosPlano` (02fe7525→f06d7c64) |
 | 2026-12-19 | base alterada | Componente `Chip` (e8dd6477→7b4bc821); Tela `saude-e-exercicios/TreinosPlano` (f06d7c64→6f5c63e8) |
 | 2026-12-23 | base alterada | Tela `saude-e-exercicios/TreinosPlano` (6f5c63e8→f4f18a38) |
+| 2026-12-23 | base alterada | Tela `saude-e-exercicios/TreinosPlano` (f4f18a38→caa361d9) |

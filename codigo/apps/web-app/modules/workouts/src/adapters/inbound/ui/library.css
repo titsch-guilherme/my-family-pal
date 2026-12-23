@@ -144,6 +144,9 @@ body:has(.tp-screen .mfp-action-dock) .mfp-snackbar-host { bottom: 164px; }
 .tp-block__hint { margin: 0; font: 400 13px/1.4 var(--mfp-font-sans); color: var(--mfp-text-secondary); }
 .tp-block .mfp-list { list-style: none; margin: 0; padding: 0; }
 .tp-form { display: flex; flex-direction: column; gap: var(--mfp-space-4); padding-bottom: var(--mfp-space-2); }
+/* The date shows "Hoje · 8 dez 2026" on one line beside the time (DatePicker). */
+.tp-when { grid-template-columns: 3fr 2fr; }
+@media (max-width: 379px) { .tp-when { grid-template-columns: 1fr; gap: var(--mfp-space-4); } }
 .tp-plan-sheet__days { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; font: 400 14px/1.4 var(--mfp-font-sans); color: var(--mfp-text-primary); }
 .tp-plan-sheet__days span { color: var(--mfp-text-secondary); }
 .tp-sheet-actions { display: flex; flex-direction: column; gap: var(--mfp-space-2); padding-top: var(--mfp-space-2); }

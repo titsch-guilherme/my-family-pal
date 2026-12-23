@@ -7,7 +7,7 @@ rf: RF-SAU-TREINO-003
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/treinos/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [app-ios]
-base: 3d8ae6af01ff2e78
+base: 282247515f2d0fdc
 atualizado: 2026-12-23
 ---
 
@@ -124,6 +124,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | TreinosPlano | `mfp-button` | `block`, `danger`, `lg`, `outline`, `primary`, `sm`, `text` | `MfpButton` | ✓ |
 | TreinosPlano | `mfp-checkbox` | `card` | `MfpCheckbox` | ✓ |
 | TreinosPlano | `mfp-chip` | — | `MfpChip` | ✓ |
+| TreinosPlano | `mfp-date-field` | — | `MfpDateField` | falta |
 | TreinosPlano | `mfp-dialog` | — | `MfpDialog (fullScreenCover transparente, DEC-001)` | ✓ |
 | TreinosPlano | `mfp-empty-state` | — | `MfpEmptyState` | ✓ |
 | TreinosPlano | `mfp-field` | `unit` | `MfpField` | ✓ |
@@ -209,6 +210,7 @@ Variante no código: parâmetro do inicializador (enum `Variant`/`Size` na ficha
 - TreinosPlano: `.tp-block__title`: margin 0 · font 700 13px/1.3 "DM Sans"
 - TreinosPlano: `.tp-block__hint`: margin 0 · font 400 13px/1.4 "DM Sans"
 - TreinosPlano: `.tp-form`: gap 16px · padding-bottom 8px
+- TreinosPlano: `.tp-when` (max-width: 379px): gap 16px
 - TreinosPlano: `.tp-weekdays`: gap 8px
 - TreinosPlano: `.tp-plan-sheet__days`: margin 0 · padding 0 · gap 6px · font 400 14px/1.4 "DM Sans"
 - TreinosPlano: `.tp-sheet-actions`: gap 8px · padding-top 8px
@@ -312,7 +314,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Contrato | `codigo/contratos/health/commands/CreateWorkout.v1.json` | `041a970cae0c4ee1` |
 | Contrato | `codigo/contratos/health/events/WorkoutCreated.v1.json` | `0bbd9f08658010e3` |
 | Tela | `saude-e-exercicios/BibliotecaExercicios` | `4daa60d8c0a5234d` |
-| Tela | `saude-e-exercicios/TreinosPlano` | `f4f18a3892779e05` |
+| Tela | `saude-e-exercicios/TreinosPlano` | `caa361d93bcd7176` |
 | Componente | `ActionDock` | `d67f7589857e9fd0` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
@@ -361,4 +363,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-19 | base alterada | Tela `saude-e-exercicios/BibliotecaExercicios` (4c52150e→c618764c); Tela `saude-e-exercicios/TreinosPlano` (02fe7525→f06d7c64) |
 | 2026-12-19 | base alterada | Cenário `Dia da semana no plano semanal` (novo); Cenário `Entra no plano por padrão (decidido em 2026-12-15, TRE-06)` (novo); Cenário `Nome antes dos exercícios (pedido de 2026-12-15, TRE-07)` (novo); Cenário `Sem plano de treino ativo` (novo); Cenário `Treino livre` (novo); Componente `Chip` (e8dd6477→7b4bc821); RF `RF-SAU-TREINO-003` (47d618f0→83b870e3); RN `RN-SAU-TREINO-017` (novo); Tela `saude-e-exercicios/BibliotecaExercicios` (c618764c→ce079c51); Tela `saude-e-exercicios/TreinosPlano` (f06d7c64→6f5c63e8) |
 | 2026-12-23 | base alterada | Tela `saude-e-exercicios/TreinosPlano` (6f5c63e8→f4f18a38) |
+| 2026-12-23 | base alterada | Tela `saude-e-exercicios/TreinosPlano` (f4f18a38→caa361d9) |
 | 2026-12-23 | base alterada | Tela `saude-e-exercicios/BibliotecaExercicios` (ce079c51→4daa60d8) |

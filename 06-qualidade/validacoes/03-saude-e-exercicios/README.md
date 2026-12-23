@@ -10,7 +10,7 @@ atualizado: 2026-12-23
 
 Índice **gerado** por `validacao.py indice` (não edite à mão). Um registro por RF, na pasta da capacidade. Formato e processo: [`06-qualidade/validacoes`](../README.md).
 
-Registros: 53 de 56 RFs; a revalidar: 48.
+Registros: 53 de 56 RFs; a revalidar: 47.
 
 ### `execucao-de-treino`
 
@@ -79,7 +79,7 @@ Registros: 53 de 56 RFs; a revalidar: 48.
 | RF-SAU-TREINO-004 | Editar treino | automatizado ⚠ revalidar (7 artefato(s)) | 6/6 | E9 2026-12-17 `b78968c` Local (JVM, Gradle): passou | [RF-SAU-TREINO-004.md](treinos/RF-SAU-TREINO-004.md) |
 | RF-SAU-TREINO-005 | Excluir treino | automatizado ⚠ revalidar (6 artefato(s)) | 6/6 | E9 2026-12-17 `b78968c` Local (JVM, Gradle): passou | [RF-SAU-TREINO-005.md](treinos/RF-SAU-TREINO-005.md) |
 | RF-SAU-TREINO-006 | Plano semanal de treinos | automatizado ⚠ revalidar (8 artefato(s)) | 23/23 | E9 2026-12-17 `b78968c` Local (JVM, Gradle): passou | [RF-SAU-TREINO-006.md](treinos/RF-SAU-TREINO-006.md) |
-| RF-SAU-TREINO-007 | Registrar sessão de treino realizada | automatizado ⚠ revalidar (20 artefato(s)) | 27/27 | E10 2026-12-18 `5b2a4bb` Local macOS: JVM (Gradle), Maestro e jornadas do Android contra dev, Vitest: passou | [RF-SAU-TREINO-007.md](treinos/RF-SAU-TREINO-007.md) |
+| RF-SAU-TREINO-007 | Registrar sessão de treino realizada | automatizado | 28/28 | E12 2026-12-23 `7b18ad1` Local Linux (Vitest; capturas no Chromium): passou | [RF-SAU-TREINO-007.md](treinos/RF-SAU-TREINO-007.md) |
 | RF-SAU-TREINO-008 | Gerenciar os treinos de um dependente | automatizado ⚠ revalidar (9 artefato(s)) | 15/15 | E10 2026-12-17 `b78968c` Local (JVM, Gradle): passou | [RF-SAU-TREINO-008.md](treinos/RF-SAU-TREINO-008.md) |
 | RF-SAU-TREINO-009 | Adulto vê e edita os treinos de outro adulto (sem delegação) | automatizado | 1/1 | E1 2026-12-12 `23ebc0c` Local macOS: Vitest (serviço, web-app), Gradle JVM e Roborazzi (Android): passou | [RF-SAU-TREINO-009.md](treinos/RF-SAU-TREINO-009.md) |
 | RF-SAU-TREINO-010 | Plano de treino por estrutura (ciclo com folgas) | automatizado ⚠ revalidar (10 artefato(s)) | 44/44 | E10 2026-12-17 `b78968c` Local (JVM, Gradle): passou | [RF-SAU-TREINO-010.md](treinos/RF-SAU-TREINO-010.md) |

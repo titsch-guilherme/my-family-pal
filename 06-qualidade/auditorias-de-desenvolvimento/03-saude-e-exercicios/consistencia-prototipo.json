@@ -1,8 +1,8 @@
 {
   "modulo": "03-saude-e-exercicios",
-  "sha": "c6bc0706",
-  "base": "c6bc0706f294aa4eb80c70bacd79ec9527a79bf3",
-  "gerado_em": "2026-12-23T18:30:54",
+  "sha": "7b18ad13",
+  "base": "33db54be085fedfa7aff26b283b410644d6cde66",
+  "gerado_em": "2026-12-23T18:53:07",
   "telas": {
     "AvaliacaoCorporal": {
       "hash": "4d0d00242650475b",
@@ -209,7 +209,7 @@
       "mudou": {}
     },
     "TreinosPlano": {
-      "hash": "9953a841d223dd83",
+      "hash": "914bf6b18051d07a",
       "por_tamanho": {
         "compact": {
           "nav": "barra",
@@ -241,39 +241,15 @@
         }
       },
       "mudou": {
-        "acoesPlano": [
+        "registrarFeito": [
           "compact",
           "medium",
           "expanded",
           "large"
         ],
-        "planos": [
+        "registrado": [
           "compact",
           "medium",
-          "expanded",
-          "large"
-        ],
-        "arquivarPlano": [
-          "compact",
-          "medium",
-          "expanded",
-          "large"
-        ],
-        "escolherPlano": [
-          "compact",
-          "medium",
-          "expanded",
-          "large"
-        ],
-        "escolherPlanoOutro": [
-          "compact",
-          "medium",
-          "expanded",
-          "large"
-        ],
-        "excluirPlano": [
-          "medium",
-          "compact",
           "expanded",
           "large"
         ]

@@ -16995,6 +16995,162 @@
       ],
       "nota": "RF-SAU-TREINO-017 (r31, TreinosPlano `tirarDoPlano`)."
     },
+    "workouts.logDone": {
+      "en-US": "Log as done",
+      "pt-BR": "Registrar como feito",
+      "destinos": [
+        "web:workouts"
+      ],
+      "nota": "RF-SAU-TREINO-007 (r31, TreinosPlano `registrarFeito`)."
+    },
+    "workouts.logDoneMeta": {
+      "en-US": "Without going through the session",
+      "pt-BR": "Sem passar pela execução",
+      "destinos": [
+        "web:workouts"
+      ],
+      "nota": "RF-SAU-TREINO-007 (r31, TreinosPlano `registrarFeito`)."
+    },
+    "workouts.logDoneTitle": {
+      "en-US": "Log a finished workout",
+      "pt-BR": "Registrar treino feito",
+      "destinos": [
+        "web:workouts"
+      ],
+      "nota": "RF-SAU-TREINO-007 (r31, TreinosPlano `registrarFeito`)."
+    },
+    "workouts.logDoneBody": {
+      "en-US": "{name} · without the sets.",
+      "pt-BR": "{name} · sem as séries.",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "web:workouts"
+      ],
+      "nota": "RF-SAU-TREINO-007 (r31, TreinosPlano `registrarFeito`)."
+    },
+    "workouts.logDoneBodyCycle": {
+      "en-US": "{name} · without the sets. {done} counts as done, and {next} becomes the next one.",
+      "pt-BR": "{name} · sem as séries. O {done} conta como feito, e o próximo passa a ser o {next}.",
+      "parametros": [
+        "name",
+        "done",
+        "next"
+      ],
+      "destinos": [
+        "web:workouts"
+      ],
+      "nota": "RF-SAU-TREINO-007 (r31, TreinosPlano `registrarFeito`). done e next: workouts.dayN."
+    },
+    "workouts.logDoneDate": {
+      "en-US": "Date",
+      "pt-BR": "Data",
+      "destinos": [
+        "web:workouts"
+      ],
+      "nota": "RF-SAU-TREINO-007 (r31, TreinosPlano `registrarFeito`)."
+    },
+    "workouts.logDoneTime": {
+      "en-US": "Time",
+      "pt-BR": "Hora",
+      "destinos": [
+        "web:workouts"
+      ],
+      "nota": "RF-SAU-TREINO-007 (r31, TreinosPlano `registrarFeito`)."
+    },
+    "workouts.logDoneDateNote": {
+      "en-US": "Up to today, and 30 days back at most.",
+      "pt-BR": "Até hoje e no máximo 30 dias atrás.",
+      "destinos": [
+        "web:workouts"
+      ],
+      "nota": "RF-SAU-TREINO-007 (r31, TreinosPlano `registrarFeito`). C05: nota do calendário."
+    },
+    "workouts.logDoneDateInvalid": {
+      "en-US": "Enter a date from the last 30 days.",
+      "pt-BR": "Informe uma data dos últimos 30 dias.",
+      "destinos": [
+        "web:workouts"
+      ],
+      "nota": "RF-SAU-TREINO-007 C05: data digitada fora do limite."
+    },
+    "workouts.logDoneTimeInvalid": {
+      "en-US": "Enter a time up to now.",
+      "pt-BR": "Informe uma hora até agora.",
+      "destinos": [
+        "web:workouts"
+      ],
+      "nota": "RF-SAU-TREINO-007 (r31, TreinosPlano `registrarFeito`). C05."
+    },
+    "workouts.logDoneDurationHelp": {
+      "en-US": "The workout's estimate. Change it if it was different.",
+      "pt-BR": "A estimada do treino. Ajuste se foi diferente.",
+      "destinos": [
+        "web:workouts"
+      ],
+      "nota": "RF-SAU-TREINO-007 (r31, TreinosPlano `registrarFeito`)."
+    },
+    "workouts.logDoneDurationInvalid": {
+      "en-US": "Enter 1 to {max} minutes.",
+      "pt-BR": "Informe de 1 a {max} minutos.",
+      "parametros": [
+        "max:number"
+      ],
+      "destinos": [
+        "web:workouts"
+      ],
+      "nota": "RF-SAU-TREINO-007 (r31, TreinosPlano `registrarFeito`)."
+    },
+    "workouts.logDoneAction": {
+      "en-US": "Log",
+      "pt-BR": "Registrar",
+      "destinos": [
+        "web:workouts"
+      ],
+      "nota": "RF-SAU-TREINO-007 (r31, TreinosPlano `registrarFeito`)."
+    },
+    "workouts.logDoneFailed": {
+      "en-US": "Couldn't log the workout. Try again.",
+      "pt-BR": "Não foi possível registrar o treino. Tente de novo.",
+      "destinos": [
+        "web:workouts"
+      ],
+      "nota": "RF-SAU-TREINO-007: o serviço recusou ou não respondeu; a folha continua aberta."
+    },
+    "workouts.logged": {
+      "en-US": "{name} logged {when}.",
+      "pt-BR": "{name} registrado {when}.",
+      "parametros": [
+        "name",
+        "when"
+      ],
+      "destinos": [
+        "web:workouts"
+      ],
+      "nota": "RF-SAU-TREINO-007 (r31, TreinosPlano `registrarFeito`). when: workouts.lastDoneToday, lastDoneYesterday ou lastDoneDaysAgo."
+    },
+    "workouts.loggedNext": {
+      "en-US": "{name} logged {when}. {next} is next.",
+      "pt-BR": "{name} registrado {when}. O próximo é o {next}.",
+      "parametros": [
+        "name",
+        "when",
+        "next"
+      ],
+      "destinos": [
+        "web:workouts"
+      ],
+      "nota": "RF-SAU-TREINO-007 (r31, TreinosPlano `registrarFeito`). next: workouts.dayN."
+    },
+    "workouts.continueWorkout": {
+      "en-US": "Continue workout",
+      "pt-BR": "Continuar treino",
+      "destinos": [
+        "web:workouts"
+      ],
+      "nota": "RF-SAU-TREINO-007 C06: há uma sessão guiada aberta do treino."
+    },
     "workouts.removeFromPlanCycleBody": {
       "en-US": "The cycle goes down to {days} days and the days after it are renumbered. The workout and its sessions stay, in Free workouts.",
       "pt-BR": "O ciclo fica com {days} dias e os dias seguintes mudam de número. O treino e as sessões ficam, em Treinos livres.",
@@ -20502,28 +20658,32 @@
       "en-US": "Choose date",
       "pt-BR": "Escolher data",
       "destinos": [
-        "web:goals"
+        "web:goals",
+        "web:workouts"
       ]
     },
     "datePicker.today": {
       "en-US": "Today",
       "pt-BR": "Hoje",
       "destinos": [
-        "web:goals"
+        "web:goals",
+        "web:workouts"
       ]
     },
     "datePicker.yesterday": {
       "en-US": "Yesterday",
       "pt-BR": "Ontem",
       "destinos": [
-        "web:goals"
+        "web:goals",
+        "web:workouts"
       ]
     },
     "datePicker.inOneMonth": {
       "en-US": "In 1 month",
       "pt-BR": "Em 1 mês",
       "destinos": [
-        "web:goals"
+        "web:goals",
+        "web:workouts"
       ]
     },
     "datePicker.inMonths": {
@@ -20533,7 +20693,8 @@
         "count:number"
       ],
       "destinos": [
-        "web:goals"
+        "web:goals",
+        "web:workouts"
       ]
     },
     "datePicker.use": {
@@ -20543,63 +20704,72 @@
         "date"
       ],
       "destinos": [
-        "web:goals"
+        "web:goals",
+        "web:workouts"
       ]
     },
     "datePicker.previousMonth": {
       "en-US": "Previous month",
       "pt-BR": "Mês anterior",
       "destinos": [
-        "web:goals"
+        "web:goals",
+        "web:workouts"
       ]
     },
     "datePicker.nextMonth": {
       "en-US": "Next month",
       "pt-BR": "Próximo mês",
       "destinos": [
-        "web:goals"
+        "web:goals",
+        "web:workouts"
       ]
     },
     "datePicker.previousYear": {
       "en-US": "Previous year",
       "pt-BR": "Ano anterior",
       "destinos": [
-        "web:goals"
+        "web:goals",
+        "web:workouts"
       ]
     },
     "datePicker.nextYear": {
       "en-US": "Next year",
       "pt-BR": "Próximo ano",
       "destinos": [
-        "web:goals"
+        "web:goals",
+        "web:workouts"
       ]
     },
     "datePicker.chooseMonth": {
       "en-US": "Choose month and year",
       "pt-BR": "Escolher mês e ano",
       "destinos": [
-        "web:goals"
+        "web:goals",
+        "web:workouts"
       ]
     },
     "datePicker.typeDate": {
       "en-US": "Type the date",
       "pt-BR": "Digitar",
       "destinos": [
-        "web:goals"
+        "web:goals",
+        "web:workouts"
       ]
     },
     "datePicker.calendar": {
       "en-US": "Calendar",
       "pt-BR": "Calendário",
       "destinos": [
-        "web:goals"
+        "web:goals",
+        "web:workouts"
       ]
     },
     "datePicker.mask": {
       "en-US": "mm/dd/yyyy",
       "pt-BR": "dd/mm/aaaa",
       "destinos": [
-        "web:goals"
+        "web:goals",
+        "web:workouts"
       ],
       "nota": "Máscara de digitação da data no idioma (DS-COMP-DATEPICKER, Digitar)."
     },
@@ -20607,7 +20777,8 @@
       "en-US": "Enter a valid date.",
       "pt-BR": "Informe uma data válida.",
       "destinos": [
-        "web:goals"
+        "web:goals",
+        "web:workouts"
       ]
     },
     "datePicker.noteNoFuture": {
@@ -20631,7 +20802,8 @@
         "day"
       ],
       "destinos": [
-        "web:goals"
+        "web:goals",
+        "web:workouts"
       ],
       "nota": "Rótulo acessível do dia atual na grade: day é a data por extenso."
     },
