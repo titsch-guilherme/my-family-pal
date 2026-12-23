@@ -208,7 +208,10 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: ".*4 exercícios.*"
     timeout: 30000
-- tapOn: ".*4 exercícios.*"
+# A folha da troca ainda fecha quando o card aparece: o toque antes do fim da animação se perde e a tela fica na visão
+# geral. Espera a animação e toca no nome do treino.
+- waitForAnimationToEnd
+- tapOn: "Novo treino"
 - extendedWaitUntil:
     visible: "Remada unilateral com halter"
     timeout: 20000

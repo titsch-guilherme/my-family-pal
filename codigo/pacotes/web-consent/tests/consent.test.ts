@@ -39,9 +39,15 @@ describe('consent choice', () => {
     expect(isChoiceCurrent(choice, NOW, 2)).toBe(false);
   });
 
-  it('no choice behaves as rejected', () => {
-    expect(analyticsAllowed(null)).toBe(false);
+  it('[RF-LND-COOKIES-002] Recusar: a rejection never allows analytics', () => {
     expect(analyticsAllowed(decide('rejected', NOW))).toBe(false);
+  });
+
+  it('[RF-LND-COOKIES-002] Fechar sem escolher: no choice behaves as rejected', () => {
+    expect(analyticsAllowed(null)).toBe(false);
+  });
+
+  it('[RF-LND-COOKIES-002] Aceitar: only an acceptance allows analytics', () => {
     expect(analyticsAllowed(decide('accepted', NOW))).toBe(true);
   });
 });

@@ -1,0 +1,108 @@
+import { ulid } from '@mfp/service-kit';
+import { createAvailabilityReader } from '../application/availability.ts';
+import { createConversationHandlers } from '../application/conversations.ts';
+import { getAssistantStartHandler } from '../application/get-assistant-start.ts';
+import type { Handlers } from '../application/handlers.ts';
+import { listMyActionsHandler } from '../application/list-my-actions.ts';
+import { resolvePendingActionHandler } from '../application/resolve-pending-action.ts';
+import { sendMessageHandler, type Assistant } from '../application/send-message.ts';
+import { createCommandSender, createToolCatalog } from '../adapters/outbound/tools/contract-tools.ts';
+import { HttpMemberContextReader } from '../adapters/outbound/tools/http-member-context-reader.ts';
+import { ServiceClient } from '../adapters/outbound/tools/service-client.ts';
+import type { ActionLog } from '../ports/action-log.ts';
+import type { Authenticator } from '../ports/authenticator.ts';
+import type { AvailabilityReader } from '../ports/availability-reader.ts';
+import type { Clock, ConversationRepository } from '../ports/conversation-repository.ts';
+import type { DependentsReader, MemberContextReader } from '../ports/member-context.ts';
+import type { UsageRepository } from '../ports/usage-repository.ts';
+import type { Config } from './config.ts';
+
+export interface Container {
+  readonly config: Config;
+  readonly authenticator: Authenticator;
+  readonly handlers: Handlers;
+}
+
+export interface Stores {
+  readonly conversations: ConversationRepository;
+  readonly usage: UsageRepository;
+  readonly actions: ActionLog;
+}
+
+export interface Overrides extends Partial<Stores> {
+  readonly authenticator?: Authenticator;
+  readonly members?: MemberContextReader;
+  readonly dependents?: DependentsReader;
+  readonly availability?: AvailabilityReader;
+  readonly assistant?: Assistant;
+  readonly services?: ServiceClient;
+  readonly clock?: Clock;
+  readonly stopPollMs?: number;
+}
+
+const STOP_POLL_MS = 500;
+
+const systemClock: Clock = { now: () => new Date() };
+
+const cognitoAuthenticator = async (config: Config): Promise<Authenticator> => {
+  if (!config.cognito) throw new Error('Cognito is not configured (the local identity lives in main/local.ts, ADR-0067).');
+  const { CognitoAuthenticator, createCognitoVerifier } = await import('../adapters/outbound/auth/cognito-authenticator.ts');
+  return new CognitoAuthenticator(createCognitoVerifier(config.cognito));
+};
+
+const dynamoStores = async (config: Config): Promise<Stores> => {
+  if (config.store !== 'dynamodb' || !config.tableName) {
+    throw new Error(`STORE=${config.store}: the in-memory adapters live in main/local.ts (ADR-0067).`);
+  }
+  const { createDocumentClient } = await import('../adapters/outbound/dynamodb/document-client.ts');
+  const { DynamoActionLog } = await import('../adapters/outbound/dynamodb/dynamo-action-log.ts');
+  const { DynamoConversationRepository } = await import('../adapters/outbound/dynamodb/dynamo-conversation-repository.ts');
+  const { DynamoUsageRepository } = await import('../adapters/outbound/dynamodb/dynamo-usage-repository.ts');
+  const client = createDocumentClient();
+  return { conversations: new DynamoConversationRepository(client, config.tableName), usage: new DynamoUsageRepository(client, config.tableName), actions: new DynamoActionLog(client, config.tableName) };
+};
+
+const bedrockAssistant = async ({ model }: Config, services: ServiceClient): Promise<Assistant | undefined> => {
+  if (!model) return undefined;
+  const { BedrockLanguageModel, createBedrockClient } = await import('../adapters/outbound/llm/bedrock-language-model.ts');
+  return { model: new BedrockLanguageModel(createBedrockClient(), model), prices: model.prices, tools: createToolCatalog(services) };
+};
+
+/** Composition root of the AWS artifact. `overrides` is for the tests and the local composition (`local.ts`). */
+export const createContainer = async (config: Config, overrides: Overrides = {}): Promise<Container> => {
+  const authenticator = overrides.authenticator ?? (await cognitoAuthenticator(config));
+  const { conversations, usage, actions }: Stores =
+    overrides.conversations && overrides.usage && overrides.actions
+      ? { conversations: overrides.conversations, usage: overrides.usage, actions: overrides.actions }
+      : { ...(await dynamoStores(config)), ...overrides };
+  const services = overrides.services ?? new ServiceClient(config.apiBaseUrl);
+  const assistant = overrides.assistant ?? (await bedrockAssistant(config, services));
+  const clock = overrides.clock ?? systemClock;
+  const family = new HttpMemberContextReader(services);
+  const members = overrides.members ?? family;
+  const availability =
+    overrides.availability ?? createAvailabilityReader({ usage, clock, monthlyFamilyCost: config.monthlyFamilyCost, hasModel: assistant !== undefined });
+  return {
+    config,
+    authenticator,
+    handlers: {
+      getAssistantStart: getAssistantStartHandler({ members, availability }),
+      conversations: createConversationHandlers({ conversations, clock }),
+      listMyActions: listMyActionsHandler({ members, dependents: overrides.dependents ?? family, actions, clock }),
+      resolvePendingAction: resolvePendingActionHandler({ members, conversations, clock, actions, commands: createCommandSender(services) }),
+      sendMessage: sendMessageHandler({
+        members,
+        availability,
+        conversations,
+        usage,
+        actions,
+        clock,
+        newId: ulid,
+        limits: config.limits,
+        quota: config.quota,
+        stopPollMs: overrides.stopPollMs ?? STOP_POLL_MS,
+        assistant,
+      }),
+    },
+  };
+};

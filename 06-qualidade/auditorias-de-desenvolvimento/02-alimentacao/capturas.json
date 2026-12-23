@@ -28486,34 +28486,6 @@
       "origem": "playwright"
     },
     {
-      "arquivo": "web-adicionar-alimento-busca-compact-escuro.png",
-      "tipo": "imagem",
-      "plataforma": "web",
-      "tela": "AdicionarAlimento",
-      "estado": "busca",
-      "rfs": [
-        "RF-ALI-DIARIO-003",
-        "RF-ALI-DIARIO-009",
-        "RF-ALI-DIARIO-005",
-        "RF-ALI-DIARIO-014",
-        "RF-ALI-ALIMENTO-001"
-      ],
-      "criterios": [
-        "RF-ALI-DIARIO-003:C03",
-        "RF-ALI-DIARIO-009:C02",
-        "RF-ALI-DIARIO-005:C02",
-        "RF-ALI-DIARIO-014:C05"
-      ],
-      "tamanho": "compact",
-      "tema": "escuro",
-      "descricao": "Busca com recentes e consumo do dia",
-      "roteiro": "adicionar-alimento-busca",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "80c1758f3",
-      "capturado_em": "2026-12-23T14:57:01",
-      "origem": "playwright"
-    },
-    {
       "arquivo": "web-adicionar-alimento-busca-compact.png",
       "tipo": "imagem",
       "plataforma": "web",
@@ -28539,34 +28511,6 @@
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
       "sha": "80c1758f3",
       "capturado_em": "2026-12-23T14:56:06",
-      "origem": "playwright"
-    },
-    {
-      "arquivo": "web-adicionar-alimento-busca-expanded-escuro.png",
-      "tipo": "imagem",
-      "plataforma": "web",
-      "tela": "AdicionarAlimento",
-      "estado": "busca",
-      "rfs": [
-        "RF-ALI-DIARIO-003",
-        "RF-ALI-DIARIO-009",
-        "RF-ALI-DIARIO-005",
-        "RF-ALI-DIARIO-014",
-        "RF-ALI-ALIMENTO-001"
-      ],
-      "criterios": [
-        "RF-ALI-DIARIO-003:C03",
-        "RF-ALI-DIARIO-009:C02",
-        "RF-ALI-DIARIO-005:C02",
-        "RF-ALI-DIARIO-014:C05"
-      ],
-      "tamanho": "expanded",
-      "tema": "escuro",
-      "descricao": "Busca com recentes e consumo do dia",
-      "roteiro": "adicionar-alimento-busca",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "80c1758f3",
-      "capturado_em": "2026-12-23T14:57:05",
       "origem": "playwright"
     },
     {
@@ -28598,34 +28542,6 @@
       "origem": "playwright"
     },
     {
-      "arquivo": "web-adicionar-alimento-busca-large-escuro.png",
-      "tipo": "imagem",
-      "plataforma": "web",
-      "tela": "AdicionarAlimento",
-      "estado": "busca",
-      "rfs": [
-        "RF-ALI-DIARIO-003",
-        "RF-ALI-DIARIO-009",
-        "RF-ALI-DIARIO-005",
-        "RF-ALI-DIARIO-014",
-        "RF-ALI-ALIMENTO-001"
-      ],
-      "criterios": [
-        "RF-ALI-DIARIO-003:C03",
-        "RF-ALI-DIARIO-009:C02",
-        "RF-ALI-DIARIO-005:C02",
-        "RF-ALI-DIARIO-014:C05"
-      ],
-      "tamanho": "large",
-      "tema": "escuro",
-      "descricao": "Busca com recentes e consumo do dia",
-      "roteiro": "adicionar-alimento-busca",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "80c1758f3",
-      "capturado_em": "2026-12-23T14:57:07",
-      "origem": "playwright"
-    },
-    {
       "arquivo": "web-adicionar-alimento-busca-large.png",
       "tipo": "imagem",
       "plataforma": "web",
@@ -28651,34 +28567,6 @@
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
       "sha": "80c1758f3",
       "capturado_em": "2026-12-23T14:56:12",
-      "origem": "playwright"
-    },
-    {
-      "arquivo": "web-adicionar-alimento-busca-medium-escuro.png",
-      "tipo": "imagem",
-      "plataforma": "web",
-      "tela": "AdicionarAlimento",
-      "estado": "busca",
-      "rfs": [
-        "RF-ALI-DIARIO-003",
-        "RF-ALI-DIARIO-009",
-        "RF-ALI-DIARIO-005",
-        "RF-ALI-DIARIO-014",
-        "RF-ALI-ALIMENTO-001"
-      ],
-      "criterios": [
-        "RF-ALI-DIARIO-003:C03",
-        "RF-ALI-DIARIO-009:C02",
-        "RF-ALI-DIARIO-005:C02",
-        "RF-ALI-DIARIO-014:C05"
-      ],
-      "tamanho": "medium",
-      "tema": "escuro",
-      "descricao": "Busca com recentes e consumo do dia",
-      "roteiro": "adicionar-alimento-busca",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "80c1758f3",
-      "capturado_em": "2026-12-23T14:57:03",
       "origem": "playwright"
     },
     {
@@ -29751,9 +29639,9 @@
       "tema": "claro",
       "descricao": "Itens registrados",
       "roteiro": "adicionar-alimento-registrado",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3800: servidor desta worktree (pid 5117)",
-      "sha": "122f080c4",
-      "capturado_em": "2026-12-20T08:22:33",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 1365)",
+      "sha": "7abbae2e4",
+      "capturado_em": "2026-12-23T23:15:25",
       "origem": "playwright"
     },
     {
@@ -29773,9 +29661,9 @@
       "tema": "claro",
       "descricao": "Itens registrados",
       "roteiro": "adicionar-alimento-registrado",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3800: servidor desta worktree (pid 5117)",
-      "sha": "122f080c4",
-      "capturado_em": "2026-12-20T08:22:42",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 1365)",
+      "sha": "7abbae2e4",
+      "capturado_em": "2026-12-23T23:15:35",
       "origem": "playwright"
     },
     {
@@ -29795,9 +29683,9 @@
       "tema": "claro",
       "descricao": "Itens registrados",
       "roteiro": "adicionar-alimento-registrado",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3800: servidor desta worktree (pid 5117)",
-      "sha": "122f080c4",
-      "capturado_em": "2026-12-20T08:22:48",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 1365)",
+      "sha": "7abbae2e4",
+      "capturado_em": "2026-12-23T23:15:40",
       "origem": "playwright"
     },
     {
@@ -29817,34 +29705,9 @@
       "tema": "claro",
       "descricao": "Itens registrados",
       "roteiro": "adicionar-alimento-registrado",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3800: servidor desta worktree (pid 5117)",
-      "sha": "122f080c4",
-      "capturado_em": "2026-12-20T08:22:38",
-      "origem": "playwright"
-    },
-    {
-      "arquivo": "web-adicionar-alimento-resultados-compact-escuro.png",
-      "tipo": "imagem",
-      "plataforma": "web",
-      "tela": "AdicionarAlimento",
-      "estado": "resultados",
-      "rfs": [
-        "RF-ALI-ALIMENTO-001",
-        "RF-ALI-ALIMENTO-015"
-      ],
-      "criterios": [
-        "RF-ALI-ALIMENTO-001:C01",
-        "RF-ALI-ALIMENTO-001:C04",
-        "RF-ALI-ALIMENTO-015:C01",
-        "RF-ALI-ALIMENTO-015:C02"
-      ],
-      "tamanho": "compact",
-      "tema": "escuro",
-      "descricao": "Resultados: família e catálogo base, com selo verificado",
-      "roteiro": "adicionar-alimento-resultados",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "80c1758f3",
-      "capturado_em": "2026-12-23T14:57:11",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 1365)",
+      "sha": "7abbae2e4",
+      "capturado_em": "2026-12-23T23:15:30",
       "origem": "playwright"
     },
     {
@@ -29873,31 +29736,6 @@
       "origem": "playwright"
     },
     {
-      "arquivo": "web-adicionar-alimento-resultados-expanded-escuro.png",
-      "tipo": "imagem",
-      "plataforma": "web",
-      "tela": "AdicionarAlimento",
-      "estado": "resultados",
-      "rfs": [
-        "RF-ALI-ALIMENTO-001",
-        "RF-ALI-ALIMENTO-015"
-      ],
-      "criterios": [
-        "RF-ALI-ALIMENTO-001:C01",
-        "RF-ALI-ALIMENTO-001:C04",
-        "RF-ALI-ALIMENTO-015:C01",
-        "RF-ALI-ALIMENTO-015:C02"
-      ],
-      "tamanho": "expanded",
-      "tema": "escuro",
-      "descricao": "Resultados: família e catálogo base, com selo verificado",
-      "roteiro": "adicionar-alimento-resultados",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "80c1758f3",
-      "capturado_em": "2026-12-23T14:57:18",
-      "origem": "playwright"
-    },
-    {
       "arquivo": "web-adicionar-alimento-resultados-expanded.png",
       "tipo": "imagem",
       "plataforma": "web",
@@ -29920,31 +29758,6 @@
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
       "sha": "80c1758f3",
       "capturado_em": "2026-12-23T14:56:23",
-      "origem": "playwright"
-    },
-    {
-      "arquivo": "web-adicionar-alimento-resultados-large-escuro.png",
-      "tipo": "imagem",
-      "plataforma": "web",
-      "tela": "AdicionarAlimento",
-      "estado": "resultados",
-      "rfs": [
-        "RF-ALI-ALIMENTO-001",
-        "RF-ALI-ALIMENTO-015"
-      ],
-      "criterios": [
-        "RF-ALI-ALIMENTO-001:C01",
-        "RF-ALI-ALIMENTO-001:C04",
-        "RF-ALI-ALIMENTO-015:C01",
-        "RF-ALI-ALIMENTO-015:C02"
-      ],
-      "tamanho": "large",
-      "tema": "escuro",
-      "descricao": "Resultados: família e catálogo base, com selo verificado",
-      "roteiro": "adicionar-alimento-resultados",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "80c1758f3",
-      "capturado_em": "2026-12-23T14:57:22",
       "origem": "playwright"
     },
     {
@@ -29973,31 +29786,6 @@
       "origem": "playwright"
     },
     {
-      "arquivo": "web-adicionar-alimento-resultados-medium-escuro.png",
-      "tipo": "imagem",
-      "plataforma": "web",
-      "tela": "AdicionarAlimento",
-      "estado": "resultados",
-      "rfs": [
-        "RF-ALI-ALIMENTO-001",
-        "RF-ALI-ALIMENTO-015"
-      ],
-      "criterios": [
-        "RF-ALI-ALIMENTO-001:C01",
-        "RF-ALI-ALIMENTO-001:C04",
-        "RF-ALI-ALIMENTO-015:C01",
-        "RF-ALI-ALIMENTO-015:C02"
-      ],
-      "tamanho": "medium",
-      "tema": "escuro",
-      "descricao": "Resultados: família e catálogo base, com selo verificado",
-      "roteiro": "adicionar-alimento-resultados",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "80c1758f3",
-      "capturado_em": "2026-12-23T14:57:15",
-      "origem": "playwright"
-    },
-    {
       "arquivo": "web-adicionar-alimento-resultados-medium.png",
       "tipo": "imagem",
       "plataforma": "web",
@@ -30023,28 +29811,6 @@
       "origem": "playwright"
     },
     {
-      "arquivo": "web-adicionar-alimento-sem-resultado-compact-escuro.png",
-      "tipo": "imagem",
-      "plataforma": "web",
-      "tela": "AdicionarAlimento",
-      "estado": "semResultado",
-      "rfs": [
-        "RF-ALI-ALIMENTO-001",
-        "RF-ALI-ALIMENTO-005"
-      ],
-      "criterios": [
-        "RF-ALI-ALIMENTO-001:C02"
-      ],
-      "tamanho": "compact",
-      "tema": "escuro",
-      "descricao": "Nada encontrado: cadastrar",
-      "roteiro": "adicionar-alimento-sem-resultado",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "80c1758f3",
-      "capturado_em": "2026-12-23T14:57:26",
-      "origem": "playwright"
-    },
-    {
       "arquivo": "web-adicionar-alimento-sem-resultado-compact.png",
       "tipo": "imagem",
       "plataforma": "web",
@@ -30064,28 +29830,6 @@
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
       "sha": "80c1758f3",
       "capturado_em": "2026-12-23T14:56:30",
-      "origem": "playwright"
-    },
-    {
-      "arquivo": "web-adicionar-alimento-sem-resultado-expanded-escuro.png",
-      "tipo": "imagem",
-      "plataforma": "web",
-      "tela": "AdicionarAlimento",
-      "estado": "semResultado",
-      "rfs": [
-        "RF-ALI-ALIMENTO-001",
-        "RF-ALI-ALIMENTO-005"
-      ],
-      "criterios": [
-        "RF-ALI-ALIMENTO-001:C02"
-      ],
-      "tamanho": "expanded",
-      "tema": "escuro",
-      "descricao": "Nada encontrado: cadastrar",
-      "roteiro": "adicionar-alimento-sem-resultado",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "80c1758f3",
-      "capturado_em": "2026-12-23T14:57:33",
       "origem": "playwright"
     },
     {
@@ -30111,28 +29855,6 @@
       "origem": "playwright"
     },
     {
-      "arquivo": "web-adicionar-alimento-sem-resultado-large-escuro.png",
-      "tipo": "imagem",
-      "plataforma": "web",
-      "tela": "AdicionarAlimento",
-      "estado": "semResultado",
-      "rfs": [
-        "RF-ALI-ALIMENTO-001",
-        "RF-ALI-ALIMENTO-005"
-      ],
-      "criterios": [
-        "RF-ALI-ALIMENTO-001:C02"
-      ],
-      "tamanho": "large",
-      "tema": "escuro",
-      "descricao": "Nada encontrado: cadastrar",
-      "roteiro": "adicionar-alimento-sem-resultado",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "80c1758f3",
-      "capturado_em": "2026-12-23T14:57:37",
-      "origem": "playwright"
-    },
-    {
       "arquivo": "web-adicionar-alimento-sem-resultado-large.png",
       "tipo": "imagem",
       "plataforma": "web",
@@ -30152,28 +29874,6 @@
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
       "sha": "80c1758f3",
       "capturado_em": "2026-12-23T14:56:41",
-      "origem": "playwright"
-    },
-    {
-      "arquivo": "web-adicionar-alimento-sem-resultado-medium-escuro.png",
-      "tipo": "imagem",
-      "plataforma": "web",
-      "tela": "AdicionarAlimento",
-      "estado": "semResultado",
-      "rfs": [
-        "RF-ALI-ALIMENTO-001",
-        "RF-ALI-ALIMENTO-005"
-      ],
-      "criterios": [
-        "RF-ALI-ALIMENTO-001:C02"
-      ],
-      "tamanho": "medium",
-      "tema": "escuro",
-      "descricao": "Nada encontrado: cadastrar",
-      "roteiro": "adicionar-alimento-sem-resultado",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "80c1758f3",
-      "capturado_em": "2026-12-23T14:57:29",
       "origem": "playwright"
     },
     {
@@ -30302,9 +30002,9 @@
       "tema": "claro",
       "descricao": "Adicionado à família",
       "roteiro": "alimentos-adicionado",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3800: servidor desta worktree (pid 5117)",
-      "sha": "122f080c4",
-      "capturado_em": "2026-12-20T08:26:02",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 1365)",
+      "sha": "7abbae2e4",
+      "capturado_em": "2026-12-23T23:15:44",
       "origem": "playwright"
     },
     {
@@ -30323,9 +30023,9 @@
       "tema": "claro",
       "descricao": "Adicionado à família",
       "roteiro": "alimentos-adicionado",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3800: servidor desta worktree (pid 5117)",
-      "sha": "122f080c4",
-      "capturado_em": "2026-12-20T08:26:08",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 1365)",
+      "sha": "7abbae2e4",
+      "capturado_em": "2026-12-23T23:15:50",
       "origem": "playwright"
     },
     {
@@ -30344,9 +30044,9 @@
       "tema": "claro",
       "descricao": "Adicionado à família",
       "roteiro": "alimentos-adicionado",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3800: servidor desta worktree (pid 5117)",
-      "sha": "122f080c4",
-      "capturado_em": "2026-12-20T08:26:11",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 1365)",
+      "sha": "7abbae2e4",
+      "capturado_em": "2026-12-23T23:15:53",
       "origem": "playwright"
     },
     {
@@ -30365,9 +30065,9 @@
       "tema": "claro",
       "descricao": "Adicionado à família",
       "roteiro": "alimentos-adicionado",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3800: servidor desta worktree (pid 5117)",
-      "sha": "122f080c4",
-      "capturado_em": "2026-12-20T08:26:05",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 1365)",
+      "sha": "7abbae2e4",
+      "capturado_em": "2026-12-23T23:15:47",
       "origem": "playwright"
     },
     {
@@ -31135,31 +30835,6 @@
       "origem": "playwright"
     },
     {
-      "arquivo": "web-alimentos-lista-compact-escuro.png",
-      "tipo": "imagem",
-      "plataforma": "web",
-      "tela": "Alimentos",
-      "estado": "lista",
-      "rfs": [
-        "RF-ALI-ALIMENTO-001",
-        "RF-ALI-ALIMENTO-012",
-        "RF-ALI-ALIMENTO-015"
-      ],
-      "criterios": [
-        "RF-ALI-ALIMENTO-001:C01",
-        "RF-ALI-ALIMENTO-012:C02",
-        "RF-ALI-ALIMENTO-015:C01"
-      ],
-      "tamanho": "compact",
-      "tema": "escuro",
-      "descricao": "Catálogo: família e base, por categoria",
-      "roteiro": "alimentos-lista",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "80c1758f3",
-      "capturado_em": "2026-12-23T14:57:39",
-      "origem": "playwright"
-    },
-    {
       "arquivo": "web-alimentos-lista-compact.png",
       "tipo": "imagem",
       "plataforma": "web",
@@ -31182,31 +30857,6 @@
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
       "sha": "80c1758f3",
       "capturado_em": "2026-12-23T14:56:44",
-      "origem": "playwright"
-    },
-    {
-      "arquivo": "web-alimentos-lista-expanded-escuro.png",
-      "tipo": "imagem",
-      "plataforma": "web",
-      "tela": "Alimentos",
-      "estado": "lista",
-      "rfs": [
-        "RF-ALI-ALIMENTO-001",
-        "RF-ALI-ALIMENTO-012",
-        "RF-ALI-ALIMENTO-015"
-      ],
-      "criterios": [
-        "RF-ALI-ALIMENTO-001:C01",
-        "RF-ALI-ALIMENTO-012:C02",
-        "RF-ALI-ALIMENTO-015:C01"
-      ],
-      "tamanho": "expanded",
-      "tema": "escuro",
-      "descricao": "Catálogo: família e base, por categoria",
-      "roteiro": "alimentos-lista",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "80c1758f3",
-      "capturado_em": "2026-12-23T14:57:43",
       "origem": "playwright"
     },
     {
@@ -31235,31 +30885,6 @@
       "origem": "playwright"
     },
     {
-      "arquivo": "web-alimentos-lista-large-escuro.png",
-      "tipo": "imagem",
-      "plataforma": "web",
-      "tela": "Alimentos",
-      "estado": "lista",
-      "rfs": [
-        "RF-ALI-ALIMENTO-001",
-        "RF-ALI-ALIMENTO-012",
-        "RF-ALI-ALIMENTO-015"
-      ],
-      "criterios": [
-        "RF-ALI-ALIMENTO-001:C01",
-        "RF-ALI-ALIMENTO-012:C02",
-        "RF-ALI-ALIMENTO-015:C01"
-      ],
-      "tamanho": "large",
-      "tema": "escuro",
-      "descricao": "Catálogo: família e base, por categoria",
-      "roteiro": "alimentos-lista",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "80c1758f3",
-      "capturado_em": "2026-12-23T14:57:45",
-      "origem": "playwright"
-    },
-    {
       "arquivo": "web-alimentos-lista-large.png",
       "tipo": "imagem",
       "plataforma": "web",
@@ -31282,31 +30907,6 @@
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
       "sha": "80c1758f3",
       "capturado_em": "2026-12-23T14:56:50",
-      "origem": "playwright"
-    },
-    {
-      "arquivo": "web-alimentos-lista-medium-escuro.png",
-      "tipo": "imagem",
-      "plataforma": "web",
-      "tela": "Alimentos",
-      "estado": "lista",
-      "rfs": [
-        "RF-ALI-ALIMENTO-001",
-        "RF-ALI-ALIMENTO-012",
-        "RF-ALI-ALIMENTO-015"
-      ],
-      "criterios": [
-        "RF-ALI-ALIMENTO-001:C01",
-        "RF-ALI-ALIMENTO-012:C02",
-        "RF-ALI-ALIMENTO-015:C01"
-      ],
-      "tamanho": "medium",
-      "tema": "escuro",
-      "descricao": "Catálogo: família e base, por categoria",
-      "roteiro": "alimentos-lista",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "80c1758f3",
-      "capturado_em": "2026-12-23T14:57:41",
       "origem": "playwright"
     },
     {
@@ -31419,25 +31019,6 @@
       "origem": "playwright"
     },
     {
-      "arquivo": "web-alimentos-vazio-familia-compact-escuro.png",
-      "tipo": "imagem",
-      "plataforma": "web",
-      "tela": "Alimentos",
-      "estado": "vazioFamilia",
-      "rfs": [
-        "RF-ALI-ALIMENTO-001"
-      ],
-      "criterios": [],
-      "tamanho": "compact",
-      "tema": "escuro",
-      "descricao": "Sem alimentos da família",
-      "roteiro": "alimentos-vazio-familia",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "80c1758f3",
-      "capturado_em": "2026-12-23T14:57:47",
-      "origem": "playwright"
-    },
-    {
       "arquivo": "web-alimentos-vazio-familia-compact.png",
       "tipo": "imagem",
       "plataforma": "web",
@@ -31454,25 +31035,6 @@
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
       "sha": "80c1758f3",
       "capturado_em": "2026-12-23T14:56:52",
-      "origem": "playwright"
-    },
-    {
-      "arquivo": "web-alimentos-vazio-familia-expanded-escuro.png",
-      "tipo": "imagem",
-      "plataforma": "web",
-      "tela": "Alimentos",
-      "estado": "vazioFamilia",
-      "rfs": [
-        "RF-ALI-ALIMENTO-001"
-      ],
-      "criterios": [],
-      "tamanho": "expanded",
-      "tema": "escuro",
-      "descricao": "Sem alimentos da família",
-      "roteiro": "alimentos-vazio-familia",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "80c1758f3",
-      "capturado_em": "2026-12-23T14:57:52",
       "origem": "playwright"
     },
     {
@@ -31495,25 +31057,6 @@
       "origem": "playwright"
     },
     {
-      "arquivo": "web-alimentos-vazio-familia-large-escuro.png",
-      "tipo": "imagem",
-      "plataforma": "web",
-      "tela": "Alimentos",
-      "estado": "vazioFamilia",
-      "rfs": [
-        "RF-ALI-ALIMENTO-001"
-      ],
-      "criterios": [],
-      "tamanho": "large",
-      "tema": "escuro",
-      "descricao": "Sem alimentos da família",
-      "roteiro": "alimentos-vazio-familia",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "80c1758f3",
-      "capturado_em": "2026-12-23T14:57:54",
-      "origem": "playwright"
-    },
-    {
       "arquivo": "web-alimentos-vazio-familia-large.png",
       "tipo": "imagem",
       "plataforma": "web",
@@ -31530,25 +31073,6 @@
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
       "sha": "80c1758f3",
       "capturado_em": "2026-12-23T14:56:59",
-      "origem": "playwright"
-    },
-    {
-      "arquivo": "web-alimentos-vazio-familia-medium-escuro.png",
-      "tipo": "imagem",
-      "plataforma": "web",
-      "tela": "Alimentos",
-      "estado": "vazioFamilia",
-      "rfs": [
-        "RF-ALI-ALIMENTO-001"
-      ],
-      "criterios": [],
-      "tamanho": "medium",
-      "tema": "escuro",
-      "descricao": "Sem alimentos da família",
-      "roteiro": "alimentos-vazio-familia",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "80c1758f3",
-      "capturado_em": "2026-12-23T14:57:50",
       "origem": "playwright"
     },
     {
@@ -31586,9 +31110,9 @@
       "tema": "claro",
       "descricao": "Cardápio aprovado",
       "roteiro": "cardapio-aprovado",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3800: servidor desta worktree (pid 5117)",
-      "sha": "122f080c4",
-      "capturado_em": "2026-12-20T08:32:38",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 1365)",
+      "sha": "7abbae2e4",
+      "capturado_em": "2026-12-23T23:16:02",
       "origem": "playwright"
     },
     {
@@ -31607,9 +31131,9 @@
       "tema": "claro",
       "descricao": "Cardápio aprovado",
       "roteiro": "cardapio-aprovado",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3800: servidor desta worktree (pid 5117)",
-      "sha": "122f080c4",
-      "capturado_em": "2026-12-20T08:32:53",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 1365)",
+      "sha": "7abbae2e4",
+      "capturado_em": "2026-12-23T23:16:18",
       "origem": "playwright"
     },
     {
@@ -31628,9 +31152,9 @@
       "tema": "claro",
       "descricao": "Cardápio aprovado",
       "roteiro": "cardapio-aprovado",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3800: servidor desta worktree (pid 5117)",
-      "sha": "122f080c4",
-      "capturado_em": "2026-12-20T08:33:01",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 1365)",
+      "sha": "7abbae2e4",
+      "capturado_em": "2026-12-23T23:16:26",
       "origem": "playwright"
     },
     {
@@ -31649,9 +31173,9 @@
       "tema": "claro",
       "descricao": "Cardápio aprovado",
       "roteiro": "cardapio-aprovado",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3800: servidor desta worktree (pid 5117)",
-      "sha": "122f080c4",
-      "capturado_em": "2026-12-20T08:32:45",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 1365)",
+      "sha": "7abbae2e4",
+      "capturado_em": "2026-12-23T23:16:10",
       "origem": "playwright"
     },
     {
@@ -32539,33 +32063,6 @@
       "origem": "playwright"
     },
     {
-      "arquivo": "web-cardapio-semana-compact-escuro.png",
-      "tipo": "imagem",
-      "plataforma": "web",
-      "tela": "Cardapio",
-      "estado": "semana",
-      "rfs": [
-        "RF-ALI-CARDAPIO-001",
-        "RF-ALI-CARDAPIO-003",
-        "RF-ALI-CARDAPIO-008"
-      ],
-      "criterios": [
-        "RF-ALI-CARDAPIO-001:C01",
-        "RF-ALI-CARDAPIO-003:C01",
-        "RF-ALI-CARDAPIO-003:C02",
-        "RF-ALI-CARDAPIO-003:C03",
-        "RF-ALI-CARDAPIO-008:C01"
-      ],
-      "tamanho": "compact",
-      "tema": "escuro",
-      "descricao": "Semana aprovada com a cobertura das metas",
-      "roteiro": "cardapio-semana",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "e558488e9",
-      "capturado_em": "2026-12-23T14:32:29",
-      "origem": "playwright"
-    },
-    {
       "arquivo": "web-cardapio-semana-compact.png",
       "tipo": "imagem",
       "plataforma": "web",
@@ -32590,33 +32087,6 @@
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
       "sha": "e558488e9",
       "capturado_em": "2026-12-23T14:31:07",
-      "origem": "playwright"
-    },
-    {
-      "arquivo": "web-cardapio-semana-expanded-escuro.png",
-      "tipo": "imagem",
-      "plataforma": "web",
-      "tela": "Cardapio",
-      "estado": "semana",
-      "rfs": [
-        "RF-ALI-CARDAPIO-001",
-        "RF-ALI-CARDAPIO-003",
-        "RF-ALI-CARDAPIO-008"
-      ],
-      "criterios": [
-        "RF-ALI-CARDAPIO-001:C01",
-        "RF-ALI-CARDAPIO-003:C01",
-        "RF-ALI-CARDAPIO-003:C02",
-        "RF-ALI-CARDAPIO-003:C03",
-        "RF-ALI-CARDAPIO-008:C01"
-      ],
-      "tamanho": "expanded",
-      "tema": "escuro",
-      "descricao": "Semana aprovada com a cobertura das metas",
-      "roteiro": "cardapio-semana",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "e558488e9",
-      "capturado_em": "2026-12-23T14:32:34",
       "origem": "playwright"
     },
     {
@@ -32647,33 +32117,6 @@
       "origem": "playwright"
     },
     {
-      "arquivo": "web-cardapio-semana-large-escuro.png",
-      "tipo": "imagem",
-      "plataforma": "web",
-      "tela": "Cardapio",
-      "estado": "semana",
-      "rfs": [
-        "RF-ALI-CARDAPIO-001",
-        "RF-ALI-CARDAPIO-003",
-        "RF-ALI-CARDAPIO-008"
-      ],
-      "criterios": [
-        "RF-ALI-CARDAPIO-001:C01",
-        "RF-ALI-CARDAPIO-003:C01",
-        "RF-ALI-CARDAPIO-003:C02",
-        "RF-ALI-CARDAPIO-003:C03",
-        "RF-ALI-CARDAPIO-008:C01"
-      ],
-      "tamanho": "large",
-      "tema": "escuro",
-      "descricao": "Semana aprovada com a cobertura das metas",
-      "roteiro": "cardapio-semana",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "e558488e9",
-      "capturado_em": "2026-12-23T14:32:37",
-      "origem": "playwright"
-    },
-    {
       "arquivo": "web-cardapio-semana-large.png",
       "tipo": "imagem",
       "plataforma": "web",
@@ -32698,33 +32141,6 @@
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
       "sha": "e558488e9",
       "capturado_em": "2026-12-23T14:31:15",
-      "origem": "playwright"
-    },
-    {
-      "arquivo": "web-cardapio-semana-medium-escuro.png",
-      "tipo": "imagem",
-      "plataforma": "web",
-      "tela": "Cardapio",
-      "estado": "semana",
-      "rfs": [
-        "RF-ALI-CARDAPIO-001",
-        "RF-ALI-CARDAPIO-003",
-        "RF-ALI-CARDAPIO-008"
-      ],
-      "criterios": [
-        "RF-ALI-CARDAPIO-001:C01",
-        "RF-ALI-CARDAPIO-003:C01",
-        "RF-ALI-CARDAPIO-003:C02",
-        "RF-ALI-CARDAPIO-003:C03",
-        "RF-ALI-CARDAPIO-008:C01"
-      ],
-      "tamanho": "medium",
-      "tema": "escuro",
-      "descricao": "Semana aprovada com a cobertura das metas",
-      "roteiro": "cardapio-semana",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "e558488e9",
-      "capturado_em": "2026-12-23T14:32:32",
       "origem": "playwright"
     },
     {
@@ -32839,29 +32255,6 @@
       "origem": "playwright"
     },
     {
-      "arquivo": "web-cardapio-vazio-compact-escuro.png",
-      "tipo": "imagem",
-      "plataforma": "web",
-      "tela": "Cardapio",
-      "estado": "vazio",
-      "rfs": [
-        "RF-ALI-CARDAPIO-001",
-        "RF-ALI-CARDAPIO-002",
-        "RF-ALI-CARDAPIO-012"
-      ],
-      "criterios": [
-        "RF-ALI-CARDAPIO-001:C02"
-      ],
-      "tamanho": "compact",
-      "tema": "escuro",
-      "descricao": "Semana sem cardápio",
-      "roteiro": "cardapio-vazio",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "e558488e9",
-      "capturado_em": "2026-12-23T14:32:39",
-      "origem": "playwright"
-    },
-    {
       "arquivo": "web-cardapio-vazio-compact.png",
       "tipo": "imagem",
       "plataforma": "web",
@@ -32882,29 +32275,6 @@
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
       "sha": "e558488e9",
       "capturado_em": "2026-12-23T14:31:18",
-      "origem": "playwright"
-    },
-    {
-      "arquivo": "web-cardapio-vazio-expanded-escuro.png",
-      "tipo": "imagem",
-      "plataforma": "web",
-      "tela": "Cardapio",
-      "estado": "vazio",
-      "rfs": [
-        "RF-ALI-CARDAPIO-001",
-        "RF-ALI-CARDAPIO-002",
-        "RF-ALI-CARDAPIO-012"
-      ],
-      "criterios": [
-        "RF-ALI-CARDAPIO-001:C02"
-      ],
-      "tamanho": "expanded",
-      "tema": "escuro",
-      "descricao": "Semana sem cardápio",
-      "roteiro": "cardapio-vazio",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "e558488e9",
-      "capturado_em": "2026-12-23T14:32:43",
       "origem": "playwright"
     },
     {
@@ -32931,29 +32301,6 @@
       "origem": "playwright"
     },
     {
-      "arquivo": "web-cardapio-vazio-large-escuro.png",
-      "tipo": "imagem",
-      "plataforma": "web",
-      "tela": "Cardapio",
-      "estado": "vazio",
-      "rfs": [
-        "RF-ALI-CARDAPIO-001",
-        "RF-ALI-CARDAPIO-002",
-        "RF-ALI-CARDAPIO-012"
-      ],
-      "criterios": [
-        "RF-ALI-CARDAPIO-001:C02"
-      ],
-      "tamanho": "large",
-      "tema": "escuro",
-      "descricao": "Semana sem cardápio",
-      "roteiro": "cardapio-vazio",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "e558488e9",
-      "capturado_em": "2026-12-23T14:32:46",
-      "origem": "playwright"
-    },
-    {
       "arquivo": "web-cardapio-vazio-large.png",
       "tipo": "imagem",
       "plataforma": "web",
@@ -32974,29 +32321,6 @@
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
       "sha": "e558488e9",
       "capturado_em": "2026-12-23T14:31:25",
-      "origem": "playwright"
-    },
-    {
-      "arquivo": "web-cardapio-vazio-medium-escuro.png",
-      "tipo": "imagem",
-      "plataforma": "web",
-      "tela": "Cardapio",
-      "estado": "vazio",
-      "rfs": [
-        "RF-ALI-CARDAPIO-001",
-        "RF-ALI-CARDAPIO-002",
-        "RF-ALI-CARDAPIO-012"
-      ],
-      "criterios": [
-        "RF-ALI-CARDAPIO-001:C02"
-      ],
-      "tamanho": "medium",
-      "tema": "escuro",
-      "descricao": "Semana sem cardápio",
-      "roteiro": "cardapio-vazio",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "e558488e9",
-      "capturado_em": "2026-12-23T14:32:41",
       "origem": "playwright"
     },
     {
@@ -33023,29 +32347,6 @@
       "origem": "playwright"
     },
     {
-      "arquivo": "web-diario-acima-compact-escuro.png",
-      "tipo": "imagem",
-      "plataforma": "web",
-      "tela": "Diario",
-      "estado": "acima",
-      "rfs": [
-        "RF-ALI-DIARIO-001",
-        "RF-ALI-DIARIO-014"
-      ],
-      "criterios": [
-        "RF-ALI-DIARIO-001:C02",
-        "RF-ALI-DIARIO-014:C03"
-      ],
-      "tamanho": "compact",
-      "tema": "escuro",
-      "descricao": "Acima da meta, sem cor de erro",
-      "roteiro": "diario-acima",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "cfddf77a3",
-      "capturado_em": "2026-12-23T14:50:36",
-      "origem": "playwright"
-    },
-    {
       "arquivo": "web-diario-acima-compact.png",
       "tipo": "imagem",
       "plataforma": "web",
@@ -33066,29 +32367,6 @@
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
       "sha": "cfddf77a3",
       "capturado_em": "2026-12-23T14:46:12",
-      "origem": "playwright"
-    },
-    {
-      "arquivo": "web-diario-acima-expanded-escuro.png",
-      "tipo": "imagem",
-      "plataforma": "web",
-      "tela": "Diario",
-      "estado": "acima",
-      "rfs": [
-        "RF-ALI-DIARIO-001",
-        "RF-ALI-DIARIO-014"
-      ],
-      "criterios": [
-        "RF-ALI-DIARIO-001:C02",
-        "RF-ALI-DIARIO-014:C03"
-      ],
-      "tamanho": "expanded",
-      "tema": "escuro",
-      "descricao": "Acima da meta, sem cor de erro",
-      "roteiro": "diario-acima",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "cfddf77a3",
-      "capturado_em": "2026-12-23T14:50:41",
       "origem": "playwright"
     },
     {
@@ -33115,29 +32393,6 @@
       "origem": "playwright"
     },
     {
-      "arquivo": "web-diario-acima-large-escuro.png",
-      "tipo": "imagem",
-      "plataforma": "web",
-      "tela": "Diario",
-      "estado": "acima",
-      "rfs": [
-        "RF-ALI-DIARIO-001",
-        "RF-ALI-DIARIO-014"
-      ],
-      "criterios": [
-        "RF-ALI-DIARIO-001:C02",
-        "RF-ALI-DIARIO-014:C03"
-      ],
-      "tamanho": "large",
-      "tema": "escuro",
-      "descricao": "Acima da meta, sem cor de erro",
-      "roteiro": "diario-acima",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "cfddf77a3",
-      "capturado_em": "2026-12-23T14:50:43",
-      "origem": "playwright"
-    },
-    {
       "arquivo": "web-diario-acima-large.png",
       "tipo": "imagem",
       "plataforma": "web",
@@ -33158,29 +32413,6 @@
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
       "sha": "cfddf77a3",
       "capturado_em": "2026-12-23T14:46:18",
-      "origem": "playwright"
-    },
-    {
-      "arquivo": "web-diario-acima-medium-escuro.png",
-      "tipo": "imagem",
-      "plataforma": "web",
-      "tela": "Diario",
-      "estado": "acima",
-      "rfs": [
-        "RF-ALI-DIARIO-001",
-        "RF-ALI-DIARIO-014"
-      ],
-      "criterios": [
-        "RF-ALI-DIARIO-001:C02",
-        "RF-ALI-DIARIO-014:C03"
-      ],
-      "tamanho": "medium",
-      "tema": "escuro",
-      "descricao": "Acima da meta, sem cor de erro",
-      "roteiro": "diario-acima",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "cfddf77a3",
-      "capturado_em": "2026-12-23T14:50:38",
       "origem": "playwright"
     },
     {
@@ -33207,27 +32439,6 @@
       "origem": "playwright"
     },
     {
-      "arquivo": "web-diario-comi-planejado-compact-escuro.png",
-      "tipo": "imagem",
-      "plataforma": "web",
-      "tela": "Diario",
-      "estado": "comiPlanejado",
-      "rfs": [
-        "RF-ALI-DIARIO-006"
-      ],
-      "criterios": [
-        "C01"
-      ],
-      "tamanho": "compact",
-      "tema": "escuro",
-      "descricao": "Comi o planejado: jantar do cardápio registrado",
-      "roteiro": "diario-comi-planejado",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "cfddf77a3",
-      "capturado_em": "2026-12-23T14:49:23",
-      "origem": "playwright"
-    },
-    {
       "arquivo": "web-diario-comi-planejado-compact.png",
       "tipo": "imagem",
       "plataforma": "web",
@@ -33246,27 +32457,6 @@
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
       "sha": "cfddf77a3",
       "capturado_em": "2026-12-23T14:44:59",
-      "origem": "playwright"
-    },
-    {
-      "arquivo": "web-diario-comi-planejado-expanded-escuro.png",
-      "tipo": "imagem",
-      "plataforma": "web",
-      "tela": "Diario",
-      "estado": "comiPlanejado",
-      "rfs": [
-        "RF-ALI-DIARIO-006"
-      ],
-      "criterios": [
-        "C01"
-      ],
-      "tamanho": "expanded",
-      "tema": "escuro",
-      "descricao": "Comi o planejado: jantar do cardápio registrado",
-      "roteiro": "diario-comi-planejado",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "cfddf77a3",
-      "capturado_em": "2026-12-23T14:49:33",
       "origem": "playwright"
     },
     {
@@ -33291,27 +32481,6 @@
       "origem": "playwright"
     },
     {
-      "arquivo": "web-diario-comi-planejado-large-escuro.png",
-      "tipo": "imagem",
-      "plataforma": "web",
-      "tela": "Diario",
-      "estado": "comiPlanejado",
-      "rfs": [
-        "RF-ALI-DIARIO-006"
-      ],
-      "criterios": [
-        "C01"
-      ],
-      "tamanho": "large",
-      "tema": "escuro",
-      "descricao": "Comi o planejado: jantar do cardápio registrado",
-      "roteiro": "diario-comi-planejado",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "cfddf77a3",
-      "capturado_em": "2026-12-23T14:49:38",
-      "origem": "playwright"
-    },
-    {
       "arquivo": "web-diario-comi-planejado-large.png",
       "tipo": "imagem",
       "plataforma": "web",
@@ -33330,27 +32499,6 @@
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
       "sha": "cfddf77a3",
       "capturado_em": "2026-12-23T14:45:14",
-      "origem": "playwright"
-    },
-    {
-      "arquivo": "web-diario-comi-planejado-medium-escuro.png",
-      "tipo": "imagem",
-      "plataforma": "web",
-      "tela": "Diario",
-      "estado": "comiPlanejado",
-      "rfs": [
-        "RF-ALI-DIARIO-006"
-      ],
-      "criterios": [
-        "C01"
-      ],
-      "tamanho": "medium",
-      "tema": "escuro",
-      "descricao": "Comi o planejado: jantar do cardápio registrado",
-      "roteiro": "diario-comi-planejado",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "cfddf77a3",
-      "capturado_em": "2026-12-23T14:49:28",
       "origem": "playwright"
     },
     {
@@ -33375,27 +32523,6 @@
       "origem": "playwright"
     },
     {
-      "arquivo": "web-diario-copiado-compact-escuro.png",
-      "tipo": "imagem",
-      "plataforma": "web",
-      "tela": "Diario",
-      "estado": "copiado",
-      "rfs": [
-        "RF-ALI-DIARIO-010"
-      ],
-      "criterios": [
-        "C01"
-      ],
-      "tamanho": "compact",
-      "tema": "escuro",
-      "descricao": "Refeição copiada",
-      "roteiro": "diario-copiado",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "cfddf77a3",
-      "capturado_em": "2026-12-23T14:49:53",
-      "origem": "playwright"
-    },
-    {
       "arquivo": "web-diario-copiado-compact.png",
       "tipo": "imagem",
       "plataforma": "web",
@@ -33414,27 +32541,6 @@
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
       "sha": "cfddf77a3",
       "capturado_em": "2026-12-23T14:45:30",
-      "origem": "playwright"
-    },
-    {
-      "arquivo": "web-diario-copiado-expanded-escuro.png",
-      "tipo": "imagem",
-      "plataforma": "web",
-      "tela": "Diario",
-      "estado": "copiado",
-      "rfs": [
-        "RF-ALI-DIARIO-010"
-      ],
-      "criterios": [
-        "C01"
-      ],
-      "tamanho": "expanded",
-      "tema": "escuro",
-      "descricao": "Refeição copiada",
-      "roteiro": "diario-copiado",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "cfddf77a3",
-      "capturado_em": "2026-12-23T14:50:02",
       "origem": "playwright"
     },
     {
@@ -33459,27 +32565,6 @@
       "origem": "playwright"
     },
     {
-      "arquivo": "web-diario-copiado-large-escuro.png",
-      "tipo": "imagem",
-      "plataforma": "web",
-      "tela": "Diario",
-      "estado": "copiado",
-      "rfs": [
-        "RF-ALI-DIARIO-010"
-      ],
-      "criterios": [
-        "C01"
-      ],
-      "tamanho": "large",
-      "tema": "escuro",
-      "descricao": "Refeição copiada",
-      "roteiro": "diario-copiado",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "cfddf77a3",
-      "capturado_em": "2026-12-23T14:50:06",
-      "origem": "playwright"
-    },
-    {
       "arquivo": "web-diario-copiado-large.png",
       "tipo": "imagem",
       "plataforma": "web",
@@ -33501,27 +32586,6 @@
       "origem": "playwright"
     },
     {
-      "arquivo": "web-diario-copiado-medium-escuro.png",
-      "tipo": "imagem",
-      "plataforma": "web",
-      "tela": "Diario",
-      "estado": "copiado",
-      "rfs": [
-        "RF-ALI-DIARIO-010"
-      ],
-      "criterios": [
-        "C01"
-      ],
-      "tamanho": "medium",
-      "tema": "escuro",
-      "descricao": "Refeição copiada",
-      "roteiro": "diario-copiado",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "cfddf77a3",
-      "capturado_em": "2026-12-23T14:49:58",
-      "origem": "playwright"
-    },
-    {
       "arquivo": "web-diario-copiado-medium.png",
       "tipo": "imagem",
       "plataforma": "web",
@@ -33540,28 +32604,6 @@
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
       "sha": "cfddf77a3",
       "capturado_em": "2026-12-23T14:45:34",
-      "origem": "playwright"
-    },
-    {
-      "arquivo": "web-diario-copiar-refeicao-compact-escuro.png",
-      "tipo": "imagem",
-      "plataforma": "web",
-      "tela": "Diario",
-      "estado": "copiarRefeicao",
-      "rfs": [
-        "RF-ALI-DIARIO-010"
-      ],
-      "criterios": [
-        "C01",
-        "C02"
-      ],
-      "tamanho": "compact",
-      "tema": "escuro",
-      "descricao": "Copiar refeição de outro dia",
-      "roteiro": "diario-copiar-refeicao",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "cfddf77a3",
-      "capturado_em": "2026-12-23T14:49:41",
       "origem": "playwright"
     },
     {
@@ -33587,28 +32629,6 @@
       "origem": "playwright"
     },
     {
-      "arquivo": "web-diario-copiar-refeicao-expanded-escuro.png",
-      "tipo": "imagem",
-      "plataforma": "web",
-      "tela": "Diario",
-      "estado": "copiarRefeicao",
-      "rfs": [
-        "RF-ALI-DIARIO-010"
-      ],
-      "criterios": [
-        "C01",
-        "C02"
-      ],
-      "tamanho": "expanded",
-      "tema": "escuro",
-      "descricao": "Copiar refeição de outro dia",
-      "roteiro": "diario-copiar-refeicao",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "cfddf77a3",
-      "capturado_em": "2026-12-23T14:49:46",
-      "origem": "playwright"
-    },
-    {
       "arquivo": "web-diario-copiar-refeicao-expanded.png",
       "tipo": "imagem",
       "plataforma": "web",
@@ -33628,28 +32648,6 @@
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
       "sha": "cfddf77a3",
       "capturado_em": "2026-12-23T14:45:23",
-      "origem": "playwright"
-    },
-    {
-      "arquivo": "web-diario-copiar-refeicao-large-escuro.png",
-      "tipo": "imagem",
-      "plataforma": "web",
-      "tela": "Diario",
-      "estado": "copiarRefeicao",
-      "rfs": [
-        "RF-ALI-DIARIO-010"
-      ],
-      "criterios": [
-        "C01",
-        "C02"
-      ],
-      "tamanho": "large",
-      "tema": "escuro",
-      "descricao": "Copiar refeição de outro dia",
-      "roteiro": "diario-copiar-refeicao",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "cfddf77a3",
-      "capturado_em": "2026-12-23T14:49:49",
       "origem": "playwright"
     },
     {
@@ -33675,28 +32673,6 @@
       "origem": "playwright"
     },
     {
-      "arquivo": "web-diario-copiar-refeicao-medium-escuro.png",
-      "tipo": "imagem",
-      "plataforma": "web",
-      "tela": "Diario",
-      "estado": "copiarRefeicao",
-      "rfs": [
-        "RF-ALI-DIARIO-010"
-      ],
-      "criterios": [
-        "C01",
-        "C02"
-      ],
-      "tamanho": "medium",
-      "tema": "escuro",
-      "descricao": "Copiar refeição de outro dia",
-      "roteiro": "diario-copiar-refeicao",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "cfddf77a3",
-      "capturado_em": "2026-12-23T14:49:44",
-      "origem": "playwright"
-    },
-    {
       "arquivo": "web-diario-copiar-refeicao-medium.png",
       "tipo": "imagem",
       "plataforma": "web",
@@ -33716,28 +32692,6 @@
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
       "sha": "cfddf77a3",
       "capturado_em": "2026-12-23T14:45:20",
-      "origem": "playwright"
-    },
-    {
-      "arquivo": "web-diario-editar-compact-escuro.png",
-      "tipo": "imagem",
-      "plataforma": "web",
-      "tela": "Diario",
-      "estado": "editar",
-      "rfs": [
-        "RF-ALI-DIARIO-008"
-      ],
-      "criterios": [
-        "C01",
-        "C02"
-      ],
-      "tamanho": "compact",
-      "tema": "escuro",
-      "descricao": "Alterar um registro",
-      "roteiro": "diario-editar",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "cfddf77a3",
-      "capturado_em": "2026-12-23T14:48:06",
       "origem": "playwright"
     },
     {
@@ -33763,28 +32717,6 @@
       "origem": "playwright"
     },
     {
-      "arquivo": "web-diario-editar-expanded-escuro.png",
-      "tipo": "imagem",
-      "plataforma": "web",
-      "tela": "Diario",
-      "estado": "editar",
-      "rfs": [
-        "RF-ALI-DIARIO-008"
-      ],
-      "criterios": [
-        "C01",
-        "C02"
-      ],
-      "tamanho": "expanded",
-      "tema": "escuro",
-      "descricao": "Alterar um registro",
-      "roteiro": "diario-editar",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "cfddf77a3",
-      "capturado_em": "2026-12-23T14:48:14",
-      "origem": "playwright"
-    },
-    {
       "arquivo": "web-diario-editar-expanded.png",
       "tipo": "imagem",
       "plataforma": "web",
@@ -33804,28 +32736,6 @@
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
       "sha": "cfddf77a3",
       "capturado_em": "2026-12-23T14:43:49",
-      "origem": "playwright"
-    },
-    {
-      "arquivo": "web-diario-editar-large-escuro.png",
-      "tipo": "imagem",
-      "plataforma": "web",
-      "tela": "Diario",
-      "estado": "editar",
-      "rfs": [
-        "RF-ALI-DIARIO-008"
-      ],
-      "criterios": [
-        "C01",
-        "C02"
-      ],
-      "tamanho": "large",
-      "tema": "escuro",
-      "descricao": "Alterar um registro",
-      "roteiro": "diario-editar",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "cfddf77a3",
-      "capturado_em": "2026-12-23T14:48:17",
       "origem": "playwright"
     },
     {
@@ -33851,28 +32761,6 @@
       "origem": "playwright"
     },
     {
-      "arquivo": "web-diario-editar-medium-escuro.png",
-      "tipo": "imagem",
-      "plataforma": "web",
-      "tela": "Diario",
-      "estado": "editar",
-      "rfs": [
-        "RF-ALI-DIARIO-008"
-      ],
-      "criterios": [
-        "C01",
-        "C02"
-      ],
-      "tamanho": "medium",
-      "tema": "escuro",
-      "descricao": "Alterar um registro",
-      "roteiro": "diario-editar",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "cfddf77a3",
-      "capturado_em": "2026-12-23T14:48:10",
-      "origem": "playwright"
-    },
-    {
       "arquivo": "web-diario-editar-medium.png",
       "tipo": "imagem",
       "plataforma": "web",
@@ -33892,28 +32780,6 @@
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
       "sha": "cfddf77a3",
       "capturado_em": "2026-12-23T14:43:45",
-      "origem": "playwright"
-    },
-    {
-      "arquivo": "web-diario-futuro-compact-escuro.png",
-      "tipo": "imagem",
-      "plataforma": "web",
-      "tela": "Diario",
-      "estado": "futuro",
-      "rfs": [
-        "RF-ALI-DIARIO-002"
-      ],
-      "criterios": [
-        "C03",
-        "C04"
-      ],
-      "tamanho": "compact",
-      "tema": "escuro",
-      "descricao": "Dia futuro: o planejado e o consumo estimado",
-      "roteiro": "diario-futuro",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "cfddf77a3",
-      "capturado_em": "2026-12-23T14:50:24",
       "origem": "playwright"
     },
     {
@@ -33939,28 +32805,6 @@
       "origem": "playwright"
     },
     {
-      "arquivo": "web-diario-futuro-expanded-escuro.png",
-      "tipo": "imagem",
-      "plataforma": "web",
-      "tela": "Diario",
-      "estado": "futuro",
-      "rfs": [
-        "RF-ALI-DIARIO-002"
-      ],
-      "criterios": [
-        "C03",
-        "C04"
-      ],
-      "tamanho": "expanded",
-      "tema": "escuro",
-      "descricao": "Dia futuro: o planejado e o consumo estimado",
-      "roteiro": "diario-futuro",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "cfddf77a3",
-      "capturado_em": "2026-12-23T14:50:31",
-      "origem": "playwright"
-    },
-    {
       "arquivo": "web-diario-futuro-expanded.png",
       "tipo": "imagem",
       "plataforma": "web",
@@ -33980,28 +32824,6 @@
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
       "sha": "cfddf77a3",
       "capturado_em": "2026-12-23T14:46:06",
-      "origem": "playwright"
-    },
-    {
-      "arquivo": "web-diario-futuro-large-escuro.png",
-      "tipo": "imagem",
-      "plataforma": "web",
-      "tela": "Diario",
-      "estado": "futuro",
-      "rfs": [
-        "RF-ALI-DIARIO-002"
-      ],
-      "criterios": [
-        "C03",
-        "C04"
-      ],
-      "tamanho": "large",
-      "tema": "escuro",
-      "descricao": "Dia futuro: o planejado e o consumo estimado",
-      "roteiro": "diario-futuro",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "cfddf77a3",
-      "capturado_em": "2026-12-23T14:50:34",
       "origem": "playwright"
     },
     {
@@ -34027,28 +32849,6 @@
       "origem": "playwright"
     },
     {
-      "arquivo": "web-diario-futuro-medium-escuro.png",
-      "tipo": "imagem",
-      "plataforma": "web",
-      "tela": "Diario",
-      "estado": "futuro",
-      "rfs": [
-        "RF-ALI-DIARIO-002"
-      ],
-      "criterios": [
-        "C03",
-        "C04"
-      ],
-      "tamanho": "medium",
-      "tema": "escuro",
-      "descricao": "Dia futuro: o planejado e o consumo estimado",
-      "roteiro": "diario-futuro",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "cfddf77a3",
-      "capturado_em": "2026-12-23T14:50:27",
-      "origem": "playwright"
-    },
-    {
       "arquivo": "web-diario-futuro-medium.png",
       "tipo": "imagem",
       "plataforma": "web",
@@ -34068,36 +32868,6 @@
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
       "sha": "cfddf77a3",
       "capturado_em": "2026-12-23T14:46:03",
-      "origem": "playwright"
-    },
-    {
-      "arquivo": "web-diario-hoje-compact-escuro.png",
-      "tipo": "imagem",
-      "plataforma": "web",
-      "tela": "Diario",
-      "estado": "hoje",
-      "rfs": [
-        "RF-ALI-DIARIO-001",
-        "RF-ALI-DIARIO-013",
-        "RF-ALI-DIARIO-014",
-        "RF-ALI-DIARIO-016",
-        "RF-ALI-DIARIO-006"
-      ],
-      "criterios": [
-        "RF-ALI-DIARIO-001:C01",
-        "RF-ALI-DIARIO-013:C01",
-        "RF-ALI-DIARIO-014:C01",
-        "RF-ALI-DIARIO-014:C02",
-        "RF-ALI-DIARIO-016:C01",
-        "RF-ALI-DIARIO-006:C03"
-      ],
-      "tamanho": "compact",
-      "tema": "escuro",
-      "descricao": "Hoje, com meta",
-      "roteiro": "diario-hoje",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "cfddf77a3",
-      "capturado_em": "2026-12-23T14:47:17",
       "origem": "playwright"
     },
     {
@@ -34131,36 +32901,6 @@
       "origem": "playwright"
     },
     {
-      "arquivo": "web-diario-hoje-expanded-escuro.png",
-      "tipo": "imagem",
-      "plataforma": "web",
-      "tela": "Diario",
-      "estado": "hoje",
-      "rfs": [
-        "RF-ALI-DIARIO-001",
-        "RF-ALI-DIARIO-013",
-        "RF-ALI-DIARIO-014",
-        "RF-ALI-DIARIO-016",
-        "RF-ALI-DIARIO-006"
-      ],
-      "criterios": [
-        "RF-ALI-DIARIO-001:C01",
-        "RF-ALI-DIARIO-013:C01",
-        "RF-ALI-DIARIO-014:C01",
-        "RF-ALI-DIARIO-014:C02",
-        "RF-ALI-DIARIO-016:C01",
-        "RF-ALI-DIARIO-006:C03"
-      ],
-      "tamanho": "expanded",
-      "tema": "escuro",
-      "descricao": "Hoje, com meta",
-      "roteiro": "diario-hoje",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "cfddf77a3",
-      "capturado_em": "2026-12-23T14:47:21",
-      "origem": "playwright"
-    },
-    {
       "arquivo": "web-diario-hoje-expanded.png",
       "tipo": "imagem",
       "plataforma": "web",
@@ -34188,36 +32928,6 @@
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
       "sha": "cfddf77a3",
       "capturado_em": "2026-12-23T14:42:52",
-      "origem": "playwright"
-    },
-    {
-      "arquivo": "web-diario-hoje-large-escuro.png",
-      "tipo": "imagem",
-      "plataforma": "web",
-      "tela": "Diario",
-      "estado": "hoje",
-      "rfs": [
-        "RF-ALI-DIARIO-001",
-        "RF-ALI-DIARIO-013",
-        "RF-ALI-DIARIO-014",
-        "RF-ALI-DIARIO-016",
-        "RF-ALI-DIARIO-006"
-      ],
-      "criterios": [
-        "RF-ALI-DIARIO-001:C01",
-        "RF-ALI-DIARIO-013:C01",
-        "RF-ALI-DIARIO-014:C01",
-        "RF-ALI-DIARIO-014:C02",
-        "RF-ALI-DIARIO-016:C01",
-        "RF-ALI-DIARIO-006:C03"
-      ],
-      "tamanho": "large",
-      "tema": "escuro",
-      "descricao": "Hoje, com meta",
-      "roteiro": "diario-hoje",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "cfddf77a3",
-      "capturado_em": "2026-12-23T14:47:23",
       "origem": "playwright"
     },
     {
@@ -34251,36 +32961,6 @@
       "origem": "playwright"
     },
     {
-      "arquivo": "web-diario-hoje-medium-escuro.png",
-      "tipo": "imagem",
-      "plataforma": "web",
-      "tela": "Diario",
-      "estado": "hoje",
-      "rfs": [
-        "RF-ALI-DIARIO-001",
-        "RF-ALI-DIARIO-013",
-        "RF-ALI-DIARIO-014",
-        "RF-ALI-DIARIO-016",
-        "RF-ALI-DIARIO-006"
-      ],
-      "criterios": [
-        "RF-ALI-DIARIO-001:C01",
-        "RF-ALI-DIARIO-013:C01",
-        "RF-ALI-DIARIO-014:C01",
-        "RF-ALI-DIARIO-014:C02",
-        "RF-ALI-DIARIO-016:C01",
-        "RF-ALI-DIARIO-006:C03"
-      ],
-      "tamanho": "medium",
-      "tema": "escuro",
-      "descricao": "Hoje, com meta",
-      "roteiro": "diario-hoje",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "cfddf77a3",
-      "capturado_em": "2026-12-23T14:47:19",
-      "origem": "playwright"
-    },
-    {
       "arquivo": "web-diario-hoje-medium.png",
       "tipo": "imagem",
       "plataforma": "web",
@@ -34311,27 +32991,6 @@
       "origem": "playwright"
     },
     {
-      "arquivo": "web-diario-item-acoes-compact-escuro.png",
-      "tipo": "imagem",
-      "plataforma": "web",
-      "tela": "Diario",
-      "estado": "itemAcoes",
-      "rfs": [
-        "RF-ALI-DIARIO-008"
-      ],
-      "criterios": [
-        "C01"
-      ],
-      "tamanho": "compact",
-      "tema": "escuro",
-      "descricao": "Ações de um registro",
-      "roteiro": "diario-item-acoes",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "cfddf77a3",
-      "capturado_em": "2026-12-23T14:47:54",
-      "origem": "playwright"
-    },
-    {
       "arquivo": "web-diario-item-acoes-compact.png",
       "tipo": "imagem",
       "plataforma": "web",
@@ -34350,27 +33009,6 @@
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
       "sha": "cfddf77a3",
       "capturado_em": "2026-12-23T14:43:28",
-      "origem": "playwright"
-    },
-    {
-      "arquivo": "web-diario-item-acoes-expanded-escuro.png",
-      "tipo": "imagem",
-      "plataforma": "web",
-      "tela": "Diario",
-      "estado": "itemAcoes",
-      "rfs": [
-        "RF-ALI-DIARIO-008"
-      ],
-      "criterios": [
-        "C01"
-      ],
-      "tamanho": "expanded",
-      "tema": "escuro",
-      "descricao": "Ações de um registro",
-      "roteiro": "diario-item-acoes",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "cfddf77a3",
-      "capturado_em": "2026-12-23T14:48:00",
       "origem": "playwright"
     },
     {
@@ -34395,27 +33033,6 @@
       "origem": "playwright"
     },
     {
-      "arquivo": "web-diario-item-acoes-large-escuro.png",
-      "tipo": "imagem",
-      "plataforma": "web",
-      "tela": "Diario",
-      "estado": "itemAcoes",
-      "rfs": [
-        "RF-ALI-DIARIO-008"
-      ],
-      "criterios": [
-        "C01"
-      ],
-      "tamanho": "large",
-      "tema": "escuro",
-      "descricao": "Ações de um registro",
-      "roteiro": "diario-item-acoes",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "cfddf77a3",
-      "capturado_em": "2026-12-23T14:48:02",
-      "origem": "playwright"
-    },
-    {
       "arquivo": "web-diario-item-acoes-large.png",
       "tipo": "imagem",
       "plataforma": "web",
@@ -34437,27 +33054,6 @@
       "origem": "playwright"
     },
     {
-      "arquivo": "web-diario-item-acoes-medium-escuro.png",
-      "tipo": "imagem",
-      "plataforma": "web",
-      "tela": "Diario",
-      "estado": "itemAcoes",
-      "rfs": [
-        "RF-ALI-DIARIO-008"
-      ],
-      "criterios": [
-        "C01"
-      ],
-      "tamanho": "medium",
-      "tema": "escuro",
-      "descricao": "Ações de um registro",
-      "roteiro": "diario-item-acoes",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "cfddf77a3",
-      "capturado_em": "2026-12-23T14:47:57",
-      "origem": "playwright"
-    },
-    {
       "arquivo": "web-diario-item-acoes-medium.png",
       "tipo": "imagem",
       "plataforma": "web",
@@ -34476,36 +33072,6 @@
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
       "sha": "cfddf77a3",
       "capturado_em": "2026-12-23T14:43:31",
-      "origem": "playwright"
-    },
-    {
-      "arquivo": "web-diario-lia-compact-escuro.png",
-      "tipo": "imagem",
-      "plataforma": "web",
-      "tela": "Diario",
-      "estado": "lia",
-      "rfs": [
-        "RF-ALI-DIARIO-011",
-        "RF-ALI-DIARIO-001",
-        "RF-ALI-DIARIO-013",
-        "RF-ALI-DIARIO-014",
-        "RF-ALI-DIARIO-016",
-        "RF-ALI-RESTRICAO-005"
-      ],
-      "criterios": [
-        "RF-ALI-DIARIO-011:C01",
-        "RF-ALI-DIARIO-001:C03",
-        "RF-ALI-DIARIO-013:C03",
-        "RF-ALI-DIARIO-014:C04",
-        "RF-ALI-DIARIO-016:C03"
-      ],
-      "tamanho": "compact",
-      "tema": "escuro",
-      "descricao": "Diário do dependente, sem meta, aviso de alergia",
-      "roteiro": "diario-lia",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "cfddf77a3",
-      "capturado_em": "2026-12-23T14:51:03",
       "origem": "playwright"
     },
     {
@@ -34539,36 +33105,6 @@
       "origem": "playwright"
     },
     {
-      "arquivo": "web-diario-lia-expanded-escuro.png",
-      "tipo": "imagem",
-      "plataforma": "web",
-      "tela": "Diario",
-      "estado": "lia",
-      "rfs": [
-        "RF-ALI-DIARIO-011",
-        "RF-ALI-DIARIO-001",
-        "RF-ALI-DIARIO-013",
-        "RF-ALI-DIARIO-014",
-        "RF-ALI-DIARIO-016",
-        "RF-ALI-RESTRICAO-005"
-      ],
-      "criterios": [
-        "RF-ALI-DIARIO-011:C01",
-        "RF-ALI-DIARIO-001:C03",
-        "RF-ALI-DIARIO-013:C03",
-        "RF-ALI-DIARIO-014:C04",
-        "RF-ALI-DIARIO-016:C03"
-      ],
-      "tamanho": "expanded",
-      "tema": "escuro",
-      "descricao": "Diário do dependente, sem meta, aviso de alergia",
-      "roteiro": "diario-lia",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "cfddf77a3",
-      "capturado_em": "2026-12-23T14:51:07",
-      "origem": "playwright"
-    },
-    {
       "arquivo": "web-diario-lia-expanded.png",
       "tipo": "imagem",
       "plataforma": "web",
@@ -34596,36 +33132,6 @@
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
       "sha": "cfddf77a3",
       "capturado_em": "2026-12-23T14:46:42",
-      "origem": "playwright"
-    },
-    {
-      "arquivo": "web-diario-lia-large-escuro.png",
-      "tipo": "imagem",
-      "plataforma": "web",
-      "tela": "Diario",
-      "estado": "lia",
-      "rfs": [
-        "RF-ALI-DIARIO-011",
-        "RF-ALI-DIARIO-001",
-        "RF-ALI-DIARIO-013",
-        "RF-ALI-DIARIO-014",
-        "RF-ALI-DIARIO-016",
-        "RF-ALI-RESTRICAO-005"
-      ],
-      "criterios": [
-        "RF-ALI-DIARIO-011:C01",
-        "RF-ALI-DIARIO-001:C03",
-        "RF-ALI-DIARIO-013:C03",
-        "RF-ALI-DIARIO-014:C04",
-        "RF-ALI-DIARIO-016:C03"
-      ],
-      "tamanho": "large",
-      "tema": "escuro",
-      "descricao": "Diário do dependente, sem meta, aviso de alergia",
-      "roteiro": "diario-lia",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "cfddf77a3",
-      "capturado_em": "2026-12-23T14:51:10",
       "origem": "playwright"
     },
     {
@@ -34659,36 +33165,6 @@
       "origem": "playwright"
     },
     {
-      "arquivo": "web-diario-lia-medium-escuro.png",
-      "tipo": "imagem",
-      "plataforma": "web",
-      "tela": "Diario",
-      "estado": "lia",
-      "rfs": [
-        "RF-ALI-DIARIO-011",
-        "RF-ALI-DIARIO-001",
-        "RF-ALI-DIARIO-013",
-        "RF-ALI-DIARIO-014",
-        "RF-ALI-DIARIO-016",
-        "RF-ALI-RESTRICAO-005"
-      ],
-      "criterios": [
-        "RF-ALI-DIARIO-011:C01",
-        "RF-ALI-DIARIO-001:C03",
-        "RF-ALI-DIARIO-013:C03",
-        "RF-ALI-DIARIO-014:C04",
-        "RF-ALI-DIARIO-016:C03"
-      ],
-      "tamanho": "medium",
-      "tema": "escuro",
-      "descricao": "Diário do dependente, sem meta, aviso de alergia",
-      "roteiro": "diario-lia",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "cfddf77a3",
-      "capturado_em": "2026-12-23T14:51:05",
-      "origem": "playwright"
-    },
-    {
       "arquivo": "web-diario-lia-medium.png",
       "tipo": "imagem",
       "plataforma": "web",
@@ -34719,27 +33195,6 @@
       "origem": "playwright"
     },
     {
-      "arquivo": "web-diario-lia-propria-compact-escuro.png",
-      "tipo": "imagem",
-      "plataforma": "web",
-      "tela": "Diario",
-      "estado": "liaPropria",
-      "rfs": [
-        "RF-ALI-DIARIO-011"
-      ],
-      "criterios": [
-        "RF-ALI-DIARIO-011:C03"
-      ],
-      "tamanho": "compact",
-      "tema": "escuro",
-      "descricao": "Dependente com conta no próprio diário, sem seletor de membro",
-      "roteiro": "diario-lia-propria",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "cfddf77a3",
-      "capturado_em": "2026-12-23T14:51:12",
-      "origem": "playwright"
-    },
-    {
       "arquivo": "web-diario-lia-propria-compact.png",
       "tipo": "imagem",
       "plataforma": "web",
@@ -34758,27 +33213,6 @@
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
       "sha": "cfddf77a3",
       "capturado_em": "2026-12-23T14:46:47",
-      "origem": "playwright"
-    },
-    {
-      "arquivo": "web-diario-lia-propria-expanded-escuro.png",
-      "tipo": "imagem",
-      "plataforma": "web",
-      "tela": "Diario",
-      "estado": "liaPropria",
-      "rfs": [
-        "RF-ALI-DIARIO-011"
-      ],
-      "criterios": [
-        "RF-ALI-DIARIO-011:C03"
-      ],
-      "tamanho": "expanded",
-      "tema": "escuro",
-      "descricao": "Dependente com conta no próprio diário, sem seletor de membro",
-      "roteiro": "diario-lia-propria",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "cfddf77a3",
-      "capturado_em": "2026-12-23T14:51:17",
       "origem": "playwright"
     },
     {
@@ -34803,27 +33237,6 @@
       "origem": "playwright"
     },
     {
-      "arquivo": "web-diario-lia-propria-large-escuro.png",
-      "tipo": "imagem",
-      "plataforma": "web",
-      "tela": "Diario",
-      "estado": "liaPropria",
-      "rfs": [
-        "RF-ALI-DIARIO-011"
-      ],
-      "criterios": [
-        "RF-ALI-DIARIO-011:C03"
-      ],
-      "tamanho": "large",
-      "tema": "escuro",
-      "descricao": "Dependente com conta no próprio diário, sem seletor de membro",
-      "roteiro": "diario-lia-propria",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "cfddf77a3",
-      "capturado_em": "2026-12-23T14:51:19",
-      "origem": "playwright"
-    },
-    {
       "arquivo": "web-diario-lia-propria-large.png",
       "tipo": "imagem",
       "plataforma": "web",
@@ -34842,27 +33255,6 @@
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
       "sha": "cfddf77a3",
       "capturado_em": "2026-12-23T14:46:53",
-      "origem": "playwright"
-    },
-    {
-      "arquivo": "web-diario-lia-propria-medium-escuro.png",
-      "tipo": "imagem",
-      "plataforma": "web",
-      "tela": "Diario",
-      "estado": "liaPropria",
-      "rfs": [
-        "RF-ALI-DIARIO-011"
-      ],
-      "criterios": [
-        "RF-ALI-DIARIO-011:C03"
-      ],
-      "tamanho": "medium",
-      "tema": "escuro",
-      "descricao": "Dependente com conta no próprio diário, sem seletor de membro",
-      "roteiro": "diario-lia-propria",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "cfddf77a3",
-      "capturado_em": "2026-12-23T14:51:14",
       "origem": "playwright"
     },
     {
@@ -34887,25 +33279,6 @@
       "origem": "playwright"
     },
     {
-      "arquivo": "web-diario-mais-acoes-compact-escuro.png",
-      "tipo": "imagem",
-      "plataforma": "web",
-      "tela": "Diario",
-      "estado": "maisAcoes",
-      "rfs": [
-        "RF-ALI-DIARIO-001"
-      ],
-      "criterios": [],
-      "tamanho": "compact",
-      "tema": "escuro",
-      "descricao": "Mais ações do diário",
-      "roteiro": "diario-mais-acoes",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "cfddf77a3",
-      "capturado_em": "2026-12-23T14:51:33",
-      "origem": "playwright"
-    },
-    {
       "arquivo": "web-diario-mais-acoes-compact.png",
       "tipo": "imagem",
       "plataforma": "web",
@@ -34922,25 +33295,6 @@
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
       "sha": "cfddf77a3",
       "capturado_em": "2026-12-23T14:47:06",
-      "origem": "playwright"
-    },
-    {
-      "arquivo": "web-diario-mais-acoes-expanded-escuro.png",
-      "tipo": "imagem",
-      "plataforma": "web",
-      "tela": "Diario",
-      "estado": "maisAcoes",
-      "rfs": [
-        "RF-ALI-DIARIO-001"
-      ],
-      "criterios": [],
-      "tamanho": "expanded",
-      "tema": "escuro",
-      "descricao": "Mais ações do diário",
-      "roteiro": "diario-mais-acoes",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "cfddf77a3",
-      "capturado_em": "2026-12-23T14:51:39",
       "origem": "playwright"
     },
     {
@@ -34963,25 +33317,6 @@
       "origem": "playwright"
     },
     {
-      "arquivo": "web-diario-mais-acoes-large-escuro.png",
-      "tipo": "imagem",
-      "plataforma": "web",
-      "tela": "Diario",
-      "estado": "maisAcoes",
-      "rfs": [
-        "RF-ALI-DIARIO-001"
-      ],
-      "criterios": [],
-      "tamanho": "large",
-      "tema": "escuro",
-      "descricao": "Mais ações do diário",
-      "roteiro": "diario-mais-acoes",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "cfddf77a3",
-      "capturado_em": "2026-12-23T14:51:42",
-      "origem": "playwright"
-    },
-    {
       "arquivo": "web-diario-mais-acoes-large.png",
       "tipo": "imagem",
       "plataforma": "web",
@@ -35001,25 +33336,6 @@
       "origem": "playwright"
     },
     {
-      "arquivo": "web-diario-mais-acoes-medium-escuro.png",
-      "tipo": "imagem",
-      "plataforma": "web",
-      "tela": "Diario",
-      "estado": "maisAcoes",
-      "rfs": [
-        "RF-ALI-DIARIO-001"
-      ],
-      "criterios": [],
-      "tamanho": "medium",
-      "tema": "escuro",
-      "descricao": "Mais ações do diário",
-      "roteiro": "diario-mais-acoes",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "cfddf77a3",
-      "capturado_em": "2026-12-23T14:51:36",
-      "origem": "playwright"
-    },
-    {
       "arquivo": "web-diario-mais-acoes-medium.png",
       "tipo": "imagem",
       "plataforma": "web",
@@ -35036,28 +33352,6 @@
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
       "sha": "cfddf77a3",
       "capturado_em": "2026-12-23T14:47:09",
-      "origem": "playwright"
-    },
-    {
-      "arquivo": "web-diario-marina-compact-escuro.png",
-      "tipo": "imagem",
-      "plataforma": "web",
-      "tela": "Diario",
-      "estado": "marina",
-      "rfs": [
-        "RF-ALI-DIARIO-011"
-      ],
-      "criterios": [
-        "C02",
-        "C04"
-      ],
-      "tamanho": "compact",
-      "tema": "escuro",
-      "descricao": "Diário de outro adulto",
-      "roteiro": "diario-marina",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "cfddf77a3",
-      "capturado_em": "2026-12-23T14:50:54",
       "origem": "playwright"
     },
     {
@@ -35083,28 +33377,6 @@
       "origem": "playwright"
     },
     {
-      "arquivo": "web-diario-marina-expanded-escuro.png",
-      "tipo": "imagem",
-      "plataforma": "web",
-      "tela": "Diario",
-      "estado": "marina",
-      "rfs": [
-        "RF-ALI-DIARIO-011"
-      ],
-      "criterios": [
-        "C02",
-        "C04"
-      ],
-      "tamanho": "expanded",
-      "tema": "escuro",
-      "descricao": "Diário de outro adulto",
-      "roteiro": "diario-marina",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "cfddf77a3",
-      "capturado_em": "2026-12-23T14:50:58",
-      "origem": "playwright"
-    },
-    {
       "arquivo": "web-diario-marina-expanded.png",
       "tipo": "imagem",
       "plataforma": "web",
@@ -35124,28 +33396,6 @@
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
       "sha": "cfddf77a3",
       "capturado_em": "2026-12-23T14:46:34",
-      "origem": "playwright"
-    },
-    {
-      "arquivo": "web-diario-marina-large-escuro.png",
-      "tipo": "imagem",
-      "plataforma": "web",
-      "tela": "Diario",
-      "estado": "marina",
-      "rfs": [
-        "RF-ALI-DIARIO-011"
-      ],
-      "criterios": [
-        "C02",
-        "C04"
-      ],
-      "tamanho": "large",
-      "tema": "escuro",
-      "descricao": "Diário de outro adulto",
-      "roteiro": "diario-marina",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "cfddf77a3",
-      "capturado_em": "2026-12-23T14:51:01",
       "origem": "playwright"
     },
     {
@@ -35171,28 +33421,6 @@
       "origem": "playwright"
     },
     {
-      "arquivo": "web-diario-marina-medium-escuro.png",
-      "tipo": "imagem",
-      "plataforma": "web",
-      "tela": "Diario",
-      "estado": "marina",
-      "rfs": [
-        "RF-ALI-DIARIO-011"
-      ],
-      "criterios": [
-        "C02",
-        "C04"
-      ],
-      "tamanho": "medium",
-      "tema": "escuro",
-      "descricao": "Diário de outro adulto",
-      "roteiro": "diario-marina",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "cfddf77a3",
-      "capturado_em": "2026-12-23T14:50:56",
-      "origem": "playwright"
-    },
-    {
       "arquivo": "web-diario-marina-medium.png",
       "tipo": "imagem",
       "plataforma": "web",
@@ -35212,28 +33440,6 @@
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
       "sha": "cfddf77a3",
       "capturado_em": "2026-12-23T14:46:31",
-      "origem": "playwright"
-    },
-    {
-      "arquivo": "web-diario-menu-add-compact-escuro.png",
-      "tipo": "imagem",
-      "plataforma": "web",
-      "tela": "Diario",
-      "estado": "menuAdd",
-      "rfs": [
-        "RF-ALI-DIARIO-015"
-      ],
-      "criterios": [
-        "C01",
-        "C03"
-      ],
-      "tamanho": "compact",
-      "tema": "escuro",
-      "descricao": "Botão Adicionar: escolher a refeição ou exercício",
-      "roteiro": "diario-menu-add",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "cfddf77a3",
-      "capturado_em": "2026-12-23T14:47:35",
       "origem": "playwright"
     },
     {
@@ -35259,28 +33465,6 @@
       "origem": "playwright"
     },
     {
-      "arquivo": "web-diario-menu-add-expanded-escuro.png",
-      "tipo": "imagem",
-      "plataforma": "web",
-      "tela": "Diario",
-      "estado": "menuAdd",
-      "rfs": [
-        "RF-ALI-DIARIO-015"
-      ],
-      "criterios": [
-        "C01",
-        "C03"
-      ],
-      "tamanho": "expanded",
-      "tema": "escuro",
-      "descricao": "Botão Adicionar: escolher a refeição ou exercício",
-      "roteiro": "diario-menu-add",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "cfddf77a3",
-      "capturado_em": "2026-12-23T14:47:40",
-      "origem": "playwright"
-    },
-    {
       "arquivo": "web-diario-menu-add-expanded.png",
       "tipo": "imagem",
       "plataforma": "web",
@@ -35300,28 +33484,6 @@
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
       "sha": "cfddf77a3",
       "capturado_em": "2026-12-23T14:43:12",
-      "origem": "playwright"
-    },
-    {
-      "arquivo": "web-diario-menu-add-large-escuro.png",
-      "tipo": "imagem",
-      "plataforma": "web",
-      "tela": "Diario",
-      "estado": "menuAdd",
-      "rfs": [
-        "RF-ALI-DIARIO-015"
-      ],
-      "criterios": [
-        "C01",
-        "C03"
-      ],
-      "tamanho": "large",
-      "tema": "escuro",
-      "descricao": "Botão Adicionar: escolher a refeição ou exercício",
-      "roteiro": "diario-menu-add",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "cfddf77a3",
-      "capturado_em": "2026-12-23T14:47:43",
       "origem": "playwright"
     },
     {
@@ -35347,28 +33509,6 @@
       "origem": "playwright"
     },
     {
-      "arquivo": "web-diario-menu-add-medium-escuro.png",
-      "tipo": "imagem",
-      "plataforma": "web",
-      "tela": "Diario",
-      "estado": "menuAdd",
-      "rfs": [
-        "RF-ALI-DIARIO-015"
-      ],
-      "criterios": [
-        "C01",
-        "C03"
-      ],
-      "tamanho": "medium",
-      "tema": "escuro",
-      "descricao": "Botão Adicionar: escolher a refeição ou exercício",
-      "roteiro": "diario-menu-add",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "cfddf77a3",
-      "capturado_em": "2026-12-23T14:47:37",
-      "origem": "playwright"
-    },
-    {
       "arquivo": "web-diario-menu-add-medium.png",
       "tipo": "imagem",
       "plataforma": "web",
@@ -35388,28 +33528,6 @@
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
       "sha": "cfddf77a3",
       "capturado_em": "2026-12-23T14:43:09",
-      "origem": "playwright"
-    },
-    {
-      "arquivo": "web-diario-nutrientes-compact-escuro.png",
-      "tipo": "imagem",
-      "plataforma": "web",
-      "tela": "Diario",
-      "estado": "nutrientes",
-      "rfs": [
-        "RF-ALI-DIARIO-012"
-      ],
-      "criterios": [
-        "C01",
-        "C02"
-      ],
-      "tamanho": "compact",
-      "tema": "escuro",
-      "descricao": "Nutrientes do dia com parcial",
-      "roteiro": "diario-nutrientes",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "cfddf77a3",
-      "capturado_em": "2026-12-23T14:50:45",
       "origem": "playwright"
     },
     {
@@ -35435,28 +33553,6 @@
       "origem": "playwright"
     },
     {
-      "arquivo": "web-diario-nutrientes-expanded-escuro.png",
-      "tipo": "imagem",
-      "plataforma": "web",
-      "tela": "Diario",
-      "estado": "nutrientes",
-      "rfs": [
-        "RF-ALI-DIARIO-012"
-      ],
-      "criterios": [
-        "C01",
-        "C02"
-      ],
-      "tamanho": "expanded",
-      "tema": "escuro",
-      "descricao": "Nutrientes do dia com parcial",
-      "roteiro": "diario-nutrientes",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "cfddf77a3",
-      "capturado_em": "2026-12-23T14:50:49",
-      "origem": "playwright"
-    },
-    {
       "arquivo": "web-diario-nutrientes-expanded.png",
       "tipo": "imagem",
       "plataforma": "web",
@@ -35476,28 +33572,6 @@
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
       "sha": "cfddf77a3",
       "capturado_em": "2026-12-23T14:46:25",
-      "origem": "playwright"
-    },
-    {
-      "arquivo": "web-diario-nutrientes-large-escuro.png",
-      "tipo": "imagem",
-      "plataforma": "web",
-      "tela": "Diario",
-      "estado": "nutrientes",
-      "rfs": [
-        "RF-ALI-DIARIO-012"
-      ],
-      "criterios": [
-        "C01",
-        "C02"
-      ],
-      "tamanho": "large",
-      "tema": "escuro",
-      "descricao": "Nutrientes do dia com parcial",
-      "roteiro": "diario-nutrientes",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "cfddf77a3",
-      "capturado_em": "2026-12-23T14:50:51",
       "origem": "playwright"
     },
     {
@@ -35523,28 +33597,6 @@
       "origem": "playwright"
     },
     {
-      "arquivo": "web-diario-nutrientes-medium-escuro.png",
-      "tipo": "imagem",
-      "plataforma": "web",
-      "tela": "Diario",
-      "estado": "nutrientes",
-      "rfs": [
-        "RF-ALI-DIARIO-012"
-      ],
-      "criterios": [
-        "C01",
-        "C02"
-      ],
-      "tamanho": "medium",
-      "tema": "escuro",
-      "descricao": "Nutrientes do dia com parcial",
-      "roteiro": "diario-nutrientes",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "cfddf77a3",
-      "capturado_em": "2026-12-23T14:50:47",
-      "origem": "playwright"
-    },
-    {
       "arquivo": "web-diario-nutrientes-medium.png",
       "tipo": "imagem",
       "plataforma": "web",
@@ -35564,27 +33616,6 @@
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
       "sha": "cfddf77a3",
       "capturado_em": "2026-12-23T14:46:23",
-      "origem": "playwright"
-    },
-    {
-      "arquivo": "web-diario-ontem-compact-escuro.png",
-      "tipo": "imagem",
-      "plataforma": "web",
-      "tela": "Diario",
-      "estado": "ontem",
-      "rfs": [
-        "RF-ALI-DIARIO-002"
-      ],
-      "criterios": [
-        "C01"
-      ],
-      "tamanho": "compact",
-      "tema": "escuro",
-      "descricao": "Outro dia: ontem",
-      "roteiro": "diario-ontem",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "cfddf77a3",
-      "capturado_em": "2026-12-23T14:50:10",
       "origem": "playwright"
     },
     {
@@ -35609,27 +33640,6 @@
       "origem": "playwright"
     },
     {
-      "arquivo": "web-diario-ontem-expanded-escuro.png",
-      "tipo": "imagem",
-      "plataforma": "web",
-      "tela": "Diario",
-      "estado": "ontem",
-      "rfs": [
-        "RF-ALI-DIARIO-002"
-      ],
-      "criterios": [
-        "C01"
-      ],
-      "tamanho": "expanded",
-      "tema": "escuro",
-      "descricao": "Outro dia: ontem",
-      "roteiro": "diario-ontem",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "cfddf77a3",
-      "capturado_em": "2026-12-23T14:50:17",
-      "origem": "playwright"
-    },
-    {
       "arquivo": "web-diario-ontem-expanded.png",
       "tipo": "imagem",
       "plataforma": "web",
@@ -35648,27 +33658,6 @@
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
       "sha": "cfddf77a3",
       "capturado_em": "2026-12-23T14:45:53",
-      "origem": "playwright"
-    },
-    {
-      "arquivo": "web-diario-ontem-large-escuro.png",
-      "tipo": "imagem",
-      "plataforma": "web",
-      "tela": "Diario",
-      "estado": "ontem",
-      "rfs": [
-        "RF-ALI-DIARIO-002"
-      ],
-      "criterios": [
-        "C01"
-      ],
-      "tamanho": "large",
-      "tema": "escuro",
-      "descricao": "Outro dia: ontem",
-      "roteiro": "diario-ontem",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "cfddf77a3",
-      "capturado_em": "2026-12-23T14:50:20",
       "origem": "playwright"
     },
     {
@@ -35693,27 +33682,6 @@
       "origem": "playwright"
     },
     {
-      "arquivo": "web-diario-ontem-medium-escuro.png",
-      "tipo": "imagem",
-      "plataforma": "web",
-      "tela": "Diario",
-      "estado": "ontem",
-      "rfs": [
-        "RF-ALI-DIARIO-002"
-      ],
-      "criterios": [
-        "C01"
-      ],
-      "tamanho": "medium",
-      "tema": "escuro",
-      "descricao": "Outro dia: ontem",
-      "roteiro": "diario-ontem",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "cfddf77a3",
-      "capturado_em": "2026-12-23T14:50:13",
-      "origem": "playwright"
-    },
-    {
       "arquivo": "web-diario-ontem-medium.png",
       "tipo": "imagem",
       "plataforma": "web",
@@ -35732,28 +33700,6 @@
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
       "sha": "cfddf77a3",
       "capturado_em": "2026-12-23T14:45:49",
-      "origem": "playwright"
-    },
-    {
-      "arquivo": "web-diario-refeicao-compact-escuro.png",
-      "tipo": "imagem",
-      "plataforma": "web",
-      "tela": "Diario",
-      "estado": "refeicao",
-      "rfs": [
-        "RF-ALI-DIARIO-016"
-      ],
-      "criterios": [
-        "C01",
-        "C02"
-      ],
-      "tamanho": "compact",
-      "tema": "escuro",
-      "descricao": "Detalhe da refeição",
-      "roteiro": "diario-refeicao",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "cfddf77a3",
-      "capturado_em": "2026-12-23T14:47:45",
       "origem": "playwright"
     },
     {
@@ -35779,28 +33725,6 @@
       "origem": "playwright"
     },
     {
-      "arquivo": "web-diario-refeicao-expanded-escuro.png",
-      "tipo": "imagem",
-      "plataforma": "web",
-      "tela": "Diario",
-      "estado": "refeicao",
-      "rfs": [
-        "RF-ALI-DIARIO-016"
-      ],
-      "criterios": [
-        "C01",
-        "C02"
-      ],
-      "tamanho": "expanded",
-      "tema": "escuro",
-      "descricao": "Detalhe da refeição",
-      "roteiro": "diario-refeicao",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "cfddf77a3",
-      "capturado_em": "2026-12-23T14:47:49",
-      "origem": "playwright"
-    },
-    {
       "arquivo": "web-diario-refeicao-expanded.png",
       "tipo": "imagem",
       "plataforma": "web",
@@ -35820,28 +33744,6 @@
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
       "sha": "cfddf77a3",
       "capturado_em": "2026-12-23T14:43:22",
-      "origem": "playwright"
-    },
-    {
-      "arquivo": "web-diario-refeicao-large-escuro.png",
-      "tipo": "imagem",
-      "plataforma": "web",
-      "tela": "Diario",
-      "estado": "refeicao",
-      "rfs": [
-        "RF-ALI-DIARIO-016"
-      ],
-      "criterios": [
-        "C01",
-        "C02"
-      ],
-      "tamanho": "large",
-      "tema": "escuro",
-      "descricao": "Detalhe da refeição",
-      "roteiro": "diario-refeicao",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "cfddf77a3",
-      "capturado_em": "2026-12-23T14:47:51",
       "origem": "playwright"
     },
     {
@@ -35867,28 +33769,6 @@
       "origem": "playwright"
     },
     {
-      "arquivo": "web-diario-refeicao-medium-escuro.png",
-      "tipo": "imagem",
-      "plataforma": "web",
-      "tela": "Diario",
-      "estado": "refeicao",
-      "rfs": [
-        "RF-ALI-DIARIO-016"
-      ],
-      "criterios": [
-        "C01",
-        "C02"
-      ],
-      "tamanho": "medium",
-      "tema": "escuro",
-      "descricao": "Detalhe da refeição",
-      "roteiro": "diario-refeicao",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "cfddf77a3",
-      "capturado_em": "2026-12-23T14:47:47",
-      "origem": "playwright"
-    },
-    {
       "arquivo": "web-diario-refeicao-medium.png",
       "tipo": "imagem",
       "plataforma": "web",
@@ -35908,28 +33788,6 @@
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
       "sha": "cfddf77a3",
       "capturado_em": "2026-12-23T14:43:19",
-      "origem": "playwright"
-    },
-    {
-      "arquivo": "web-diario-registrar-planejado-compact-escuro.png",
-      "tipo": "imagem",
-      "plataforma": "web",
-      "tela": "Diario",
-      "estado": "registrarPlanejado",
-      "rfs": [
-        "RF-ALI-DIARIO-006"
-      ],
-      "criterios": [
-        "C01",
-        "C02"
-      ],
-      "tamanho": "compact",
-      "tema": "escuro",
-      "descricao": "Comi o planejado: folha Registrar jantar com os itens do cardápio",
-      "roteiro": "diario-registrar-planejado",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "cfddf77a3",
-      "capturado_em": "2026-12-23T14:48:35",
       "origem": "playwright"
     },
     {
@@ -35955,28 +33813,6 @@
       "origem": "playwright"
     },
     {
-      "arquivo": "web-diario-registrar-planejado-expanded-escuro.png",
-      "tipo": "imagem",
-      "plataforma": "web",
-      "tela": "Diario",
-      "estado": "registrarPlanejado",
-      "rfs": [
-        "RF-ALI-DIARIO-006"
-      ],
-      "criterios": [
-        "C01",
-        "C02"
-      ],
-      "tamanho": "expanded",
-      "tema": "escuro",
-      "descricao": "Comi o planejado: folha Registrar jantar com os itens do cardápio",
-      "roteiro": "diario-registrar-planejado",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "cfddf77a3",
-      "capturado_em": "2026-12-23T14:48:42",
-      "origem": "playwright"
-    },
-    {
       "arquivo": "web-diario-registrar-planejado-expanded.png",
       "tipo": "imagem",
       "plataforma": "web",
@@ -35996,28 +33832,6 @@
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
       "sha": "cfddf77a3",
       "capturado_em": "2026-12-23T14:44:18",
-      "origem": "playwright"
-    },
-    {
-      "arquivo": "web-diario-registrar-planejado-large-escuro.png",
-      "tipo": "imagem",
-      "plataforma": "web",
-      "tela": "Diario",
-      "estado": "registrarPlanejado",
-      "rfs": [
-        "RF-ALI-DIARIO-006"
-      ],
-      "criterios": [
-        "C01",
-        "C02"
-      ],
-      "tamanho": "large",
-      "tema": "escuro",
-      "descricao": "Comi o planejado: folha Registrar jantar com os itens do cardápio",
-      "roteiro": "diario-registrar-planejado",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "cfddf77a3",
-      "capturado_em": "2026-12-23T14:48:46",
       "origem": "playwright"
     },
     {
@@ -36043,28 +33857,6 @@
       "origem": "playwright"
     },
     {
-      "arquivo": "web-diario-registrar-planejado-medium-escuro.png",
-      "tipo": "imagem",
-      "plataforma": "web",
-      "tela": "Diario",
-      "estado": "registrarPlanejado",
-      "rfs": [
-        "RF-ALI-DIARIO-006"
-      ],
-      "criterios": [
-        "C01",
-        "C02"
-      ],
-      "tamanho": "medium",
-      "tema": "escuro",
-      "descricao": "Comi o planejado: folha Registrar jantar com os itens do cardápio",
-      "roteiro": "diario-registrar-planejado",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "cfddf77a3",
-      "capturado_em": "2026-12-23T14:48:38",
-      "origem": "playwright"
-    },
-    {
       "arquivo": "web-diario-registrar-planejado-medium.png",
       "tipo": "imagem",
       "plataforma": "web",
@@ -36084,27 +33876,6 @@
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
       "sha": "cfddf77a3",
       "capturado_em": "2026-12-23T14:44:14",
-      "origem": "playwright"
-    },
-    {
-      "arquivo": "web-diario-removido-compact-escuro.png",
-      "tipo": "imagem",
-      "plataforma": "web",
-      "tela": "Diario",
-      "estado": "removido",
-      "rfs": [
-        "RF-ALI-DIARIO-008"
-      ],
-      "criterios": [
-        "C03"
-      ],
-      "tamanho": "compact",
-      "tema": "escuro",
-      "descricao": "Registro removido, com Desfazer",
-      "roteiro": "diario-removido",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "cfddf77a3",
-      "capturado_em": "2026-12-23T14:48:21",
       "origem": "playwright"
     },
     {
@@ -36129,27 +33900,6 @@
       "origem": "playwright"
     },
     {
-      "arquivo": "web-diario-removido-expanded-escuro.png",
-      "tipo": "imagem",
-      "plataforma": "web",
-      "tela": "Diario",
-      "estado": "removido",
-      "rfs": [
-        "RF-ALI-DIARIO-008"
-      ],
-      "criterios": [
-        "C03"
-      ],
-      "tamanho": "expanded",
-      "tema": "escuro",
-      "descricao": "Registro removido, com Desfazer",
-      "roteiro": "diario-removido",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "cfddf77a3",
-      "capturado_em": "2026-12-23T14:48:27",
-      "origem": "playwright"
-    },
-    {
       "arquivo": "web-diario-removido-expanded.png",
       "tipo": "imagem",
       "plataforma": "web",
@@ -36168,27 +33918,6 @@
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
       "sha": "cfddf77a3",
       "capturado_em": "2026-12-23T14:44:03",
-      "origem": "playwright"
-    },
-    {
-      "arquivo": "web-diario-removido-large-escuro.png",
-      "tipo": "imagem",
-      "plataforma": "web",
-      "tela": "Diario",
-      "estado": "removido",
-      "rfs": [
-        "RF-ALI-DIARIO-008"
-      ],
-      "criterios": [
-        "C03"
-      ],
-      "tamanho": "large",
-      "tema": "escuro",
-      "descricao": "Registro removido, com Desfazer",
-      "roteiro": "diario-removido",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "cfddf77a3",
-      "capturado_em": "2026-12-23T14:48:31",
       "origem": "playwright"
     },
     {
@@ -36213,27 +33942,6 @@
       "origem": "playwright"
     },
     {
-      "arquivo": "web-diario-removido-medium-escuro.png",
-      "tipo": "imagem",
-      "plataforma": "web",
-      "tela": "Diario",
-      "estado": "removido",
-      "rfs": [
-        "RF-ALI-DIARIO-008"
-      ],
-      "criterios": [
-        "C03"
-      ],
-      "tamanho": "medium",
-      "tema": "escuro",
-      "descricao": "Registro removido, com Desfazer",
-      "roteiro": "diario-removido",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "cfddf77a3",
-      "capturado_em": "2026-12-23T14:48:24",
-      "origem": "playwright"
-    },
-    {
       "arquivo": "web-diario-removido-medium.png",
       "tipo": "imagem",
       "plataforma": "web",
@@ -36252,26 +33960,6 @@
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
       "sha": "cfddf77a3",
       "capturado_em": "2026-12-23T14:43:59",
-      "origem": "playwright"
-    },
-    {
-      "arquivo": "web-diario-sem-conexao-compact-escuro.png",
-      "tipo": "imagem",
-      "plataforma": "web",
-      "tela": "Diario",
-      "estado": "semConexao",
-      "rfs": [
-        "RF-ALI-DIARIO-003",
-        "RF-ALI-DIARIO-008"
-      ],
-      "criterios": [],
-      "tamanho": "compact",
-      "tema": "escuro",
-      "descricao": "Sem conexão: só leitura",
-      "roteiro": "diario-sem-conexao",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "cfddf77a3",
-      "capturado_em": "2026-12-23T14:51:22",
       "origem": "playwright"
     },
     {
@@ -36295,26 +33983,6 @@
       "origem": "playwright"
     },
     {
-      "arquivo": "web-diario-sem-conexao-expanded-escuro.png",
-      "tipo": "imagem",
-      "plataforma": "web",
-      "tela": "Diario",
-      "estado": "semConexao",
-      "rfs": [
-        "RF-ALI-DIARIO-003",
-        "RF-ALI-DIARIO-008"
-      ],
-      "criterios": [],
-      "tamanho": "expanded",
-      "tema": "escuro",
-      "descricao": "Sem conexão: só leitura",
-      "roteiro": "diario-sem-conexao",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "cfddf77a3",
-      "capturado_em": "2026-12-23T14:51:28",
-      "origem": "playwright"
-    },
-    {
       "arquivo": "web-diario-sem-conexao-expanded.png",
       "tipo": "imagem",
       "plataforma": "web",
@@ -36332,26 +34000,6 @@
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
       "sha": "cfddf77a3",
       "capturado_em": "2026-12-23T14:47:01",
-      "origem": "playwright"
-    },
-    {
-      "arquivo": "web-diario-sem-conexao-large-escuro.png",
-      "tipo": "imagem",
-      "plataforma": "web",
-      "tela": "Diario",
-      "estado": "semConexao",
-      "rfs": [
-        "RF-ALI-DIARIO-003",
-        "RF-ALI-DIARIO-008"
-      ],
-      "criterios": [],
-      "tamanho": "large",
-      "tema": "escuro",
-      "descricao": "Sem conexão: só leitura",
-      "roteiro": "diario-sem-conexao",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "cfddf77a3",
-      "capturado_em": "2026-12-23T14:51:31",
       "origem": "playwright"
     },
     {
@@ -36375,26 +34023,6 @@
       "origem": "playwright"
     },
     {
-      "arquivo": "web-diario-sem-conexao-medium-escuro.png",
-      "tipo": "imagem",
-      "plataforma": "web",
-      "tela": "Diario",
-      "estado": "semConexao",
-      "rfs": [
-        "RF-ALI-DIARIO-003",
-        "RF-ALI-DIARIO-008"
-      ],
-      "criterios": [],
-      "tamanho": "medium",
-      "tema": "escuro",
-      "descricao": "Sem conexão: só leitura",
-      "roteiro": "diario-sem-conexao",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "cfddf77a3",
-      "capturado_em": "2026-12-23T14:51:25",
-      "origem": "playwright"
-    },
-    {
       "arquivo": "web-diario-sem-conexao-medium.png",
       "tipo": "imagem",
       "plataforma": "web",
@@ -36412,27 +34040,6 @@
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
       "sha": "cfddf77a3",
       "capturado_em": "2026-12-23T14:46:59",
-      "origem": "playwright"
-    },
-    {
-      "arquivo": "web-diario-trocar-item-compact-escuro.png",
-      "tipo": "imagem",
-      "plataforma": "web",
-      "tela": "Diario",
-      "estado": "trocarItem",
-      "rfs": [
-        "RF-ALI-DIARIO-006"
-      ],
-      "criterios": [
-        "C05"
-      ],
-      "tamanho": "compact",
-      "tema": "escuro",
-      "descricao": "Trocar um item: arroz no lugar da omelete, com a quantidade que mantém as calorias",
-      "roteiro": "diario-trocar-item",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "cfddf77a3",
-      "capturado_em": "2026-12-23T14:48:54",
       "origem": "playwright"
     },
     {
@@ -36457,27 +34064,6 @@
       "origem": "playwright"
     },
     {
-      "arquivo": "web-diario-trocar-item-expanded-escuro.png",
-      "tipo": "imagem",
-      "plataforma": "web",
-      "tela": "Diario",
-      "estado": "trocarItem",
-      "rfs": [
-        "RF-ALI-DIARIO-006"
-      ],
-      "criterios": [
-        "C05"
-      ],
-      "tamanho": "expanded",
-      "tema": "escuro",
-      "descricao": "Trocar um item: arroz no lugar da omelete, com a quantidade que mantém as calorias",
-      "roteiro": "diario-trocar-item",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "cfddf77a3",
-      "capturado_em": "2026-12-23T14:49:10",
-      "origem": "playwright"
-    },
-    {
       "arquivo": "web-diario-trocar-item-expanded.png",
       "tipo": "imagem",
       "plataforma": "web",
@@ -36496,27 +34082,6 @@
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
       "sha": "cfddf77a3",
       "capturado_em": "2026-12-23T14:44:46",
-      "origem": "playwright"
-    },
-    {
-      "arquivo": "web-diario-trocar-item-large-escuro.png",
-      "tipo": "imagem",
-      "plataforma": "web",
-      "tela": "Diario",
-      "estado": "trocarItem",
-      "rfs": [
-        "RF-ALI-DIARIO-006"
-      ],
-      "criterios": [
-        "C05"
-      ],
-      "tamanho": "large",
-      "tema": "escuro",
-      "descricao": "Trocar um item: arroz no lugar da omelete, com a quantidade que mantém as calorias",
-      "roteiro": "diario-trocar-item",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "cfddf77a3",
-      "capturado_em": "2026-12-23T14:49:18",
       "origem": "playwright"
     },
     {
@@ -36541,27 +34106,6 @@
       "origem": "playwright"
     },
     {
-      "arquivo": "web-diario-trocar-item-medium-escuro.png",
-      "tipo": "imagem",
-      "plataforma": "web",
-      "tela": "Diario",
-      "estado": "trocarItem",
-      "rfs": [
-        "RF-ALI-DIARIO-006"
-      ],
-      "criterios": [
-        "C05"
-      ],
-      "tamanho": "medium",
-      "tema": "escuro",
-      "descricao": "Trocar um item: arroz no lugar da omelete, com a quantidade que mantém as calorias",
-      "roteiro": "diario-trocar-item",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "cfddf77a3",
-      "capturado_em": "2026-12-23T14:49:02",
-      "origem": "playwright"
-    },
-    {
       "arquivo": "web-diario-trocar-item-medium.png",
       "tipo": "imagem",
       "plataforma": "web",
@@ -36580,27 +34124,6 @@
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
       "sha": "cfddf77a3",
       "capturado_em": "2026-12-23T14:44:38",
-      "origem": "playwright"
-    },
-    {
-      "arquivo": "web-diario-vazio-compact-escuro.png",
-      "tipo": "imagem",
-      "plataforma": "web",
-      "tela": "Diario",
-      "estado": "vazio",
-      "rfs": [
-        "RF-ALI-DIARIO-001"
-      ],
-      "criterios": [
-        "RF-ALI-DIARIO-001:C04"
-      ],
-      "tamanho": "compact",
-      "tema": "escuro",
-      "descricao": "Dia sem registros",
-      "roteiro": "diario-vazio",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "cfddf77a3",
-      "capturado_em": "2026-12-23T14:47:25",
       "origem": "playwright"
     },
     {
@@ -36625,27 +34148,6 @@
       "origem": "playwright"
     },
     {
-      "arquivo": "web-diario-vazio-expanded-escuro.png",
-      "tipo": "imagem",
-      "plataforma": "web",
-      "tela": "Diario",
-      "estado": "vazio",
-      "rfs": [
-        "RF-ALI-DIARIO-001"
-      ],
-      "criterios": [
-        "RF-ALI-DIARIO-001:C04"
-      ],
-      "tamanho": "expanded",
-      "tema": "escuro",
-      "descricao": "Dia sem registros",
-      "roteiro": "diario-vazio",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "cfddf77a3",
-      "capturado_em": "2026-12-23T14:47:30",
-      "origem": "playwright"
-    },
-    {
       "arquivo": "web-diario-vazio-expanded.png",
       "tipo": "imagem",
       "plataforma": "web",
@@ -36667,27 +34169,6 @@
       "origem": "playwright"
     },
     {
-      "arquivo": "web-diario-vazio-large-escuro.png",
-      "tipo": "imagem",
-      "plataforma": "web",
-      "tela": "Diario",
-      "estado": "vazio",
-      "rfs": [
-        "RF-ALI-DIARIO-001"
-      ],
-      "criterios": [
-        "RF-ALI-DIARIO-001:C04"
-      ],
-      "tamanho": "large",
-      "tema": "escuro",
-      "descricao": "Dia sem registros",
-      "roteiro": "diario-vazio",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "cfddf77a3",
-      "capturado_em": "2026-12-23T14:47:32",
-      "origem": "playwright"
-    },
-    {
       "arquivo": "web-diario-vazio-large.png",
       "tipo": "imagem",
       "plataforma": "web",
@@ -36706,27 +34187,6 @@
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
       "sha": "cfddf77a3",
       "capturado_em": "2026-12-23T14:43:03",
-      "origem": "playwright"
-    },
-    {
-      "arquivo": "web-diario-vazio-medium-escuro.png",
-      "tipo": "imagem",
-      "plataforma": "web",
-      "tela": "Diario",
-      "estado": "vazio",
-      "rfs": [
-        "RF-ALI-DIARIO-001"
-      ],
-      "criterios": [
-        "RF-ALI-DIARIO-001:C04"
-      ],
-      "tamanho": "medium",
-      "tema": "escuro",
-      "descricao": "Dia sem registros",
-      "roteiro": "diario-vazio",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "cfddf77a3",
-      "capturado_em": "2026-12-23T14:47:27",
       "origem": "playwright"
     },
     {
@@ -38969,7 +36429,2547 @@
       "sha": "122f080c4",
       "capturado_em": "2026-12-20T08:41:55",
       "origem": "playwright"
+    },
+    {
+      "arquivo": "web-adicionar-alimento-busca-compact-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "AdicionarAlimento",
+      "estado": "busca",
+      "rfs": [
+        "RF-ALI-DIARIO-003",
+        "RF-ALI-DIARIO-009",
+        "RF-ALI-DIARIO-005",
+        "RF-ALI-DIARIO-014",
+        "RF-ALI-ALIMENTO-001"
+      ],
+      "criterios": [
+        "RF-ALI-DIARIO-003:C03",
+        "RF-ALI-DIARIO-009:C02",
+        "RF-ALI-DIARIO-005:C02",
+        "RF-ALI-DIARIO-014:C05"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Busca com recentes e consumo do dia",
+      "roteiro": "adicionar-alimento-busca",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
+      "sha": "80c1758f3",
+      "capturado_em": "2026-12-23T14:57:01",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-adicionar-alimento-busca-expanded-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "AdicionarAlimento",
+      "estado": "busca",
+      "rfs": [
+        "RF-ALI-DIARIO-003",
+        "RF-ALI-DIARIO-009",
+        "RF-ALI-DIARIO-005",
+        "RF-ALI-DIARIO-014",
+        "RF-ALI-ALIMENTO-001"
+      ],
+      "criterios": [
+        "RF-ALI-DIARIO-003:C03",
+        "RF-ALI-DIARIO-009:C02",
+        "RF-ALI-DIARIO-005:C02",
+        "RF-ALI-DIARIO-014:C05"
+      ],
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "descricao": "Busca com recentes e consumo do dia",
+      "roteiro": "adicionar-alimento-busca",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
+      "sha": "80c1758f3",
+      "capturado_em": "2026-12-23T14:57:05",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-adicionar-alimento-busca-large-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "AdicionarAlimento",
+      "estado": "busca",
+      "rfs": [
+        "RF-ALI-DIARIO-003",
+        "RF-ALI-DIARIO-009",
+        "RF-ALI-DIARIO-005",
+        "RF-ALI-DIARIO-014",
+        "RF-ALI-ALIMENTO-001"
+      ],
+      "criterios": [
+        "RF-ALI-DIARIO-003:C03",
+        "RF-ALI-DIARIO-009:C02",
+        "RF-ALI-DIARIO-005:C02",
+        "RF-ALI-DIARIO-014:C05"
+      ],
+      "tamanho": "large",
+      "tema": "escuro",
+      "descricao": "Busca com recentes e consumo do dia",
+      "roteiro": "adicionar-alimento-busca",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
+      "sha": "80c1758f3",
+      "capturado_em": "2026-12-23T14:57:07",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-adicionar-alimento-busca-medium-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "AdicionarAlimento",
+      "estado": "busca",
+      "rfs": [
+        "RF-ALI-DIARIO-003",
+        "RF-ALI-DIARIO-009",
+        "RF-ALI-DIARIO-005",
+        "RF-ALI-DIARIO-014",
+        "RF-ALI-ALIMENTO-001"
+      ],
+      "criterios": [
+        "RF-ALI-DIARIO-003:C03",
+        "RF-ALI-DIARIO-009:C02",
+        "RF-ALI-DIARIO-005:C02",
+        "RF-ALI-DIARIO-014:C05"
+      ],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "Busca com recentes e consumo do dia",
+      "roteiro": "adicionar-alimento-busca",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
+      "sha": "80c1758f3",
+      "capturado_em": "2026-12-23T14:57:03",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-adicionar-alimento-resultados-compact-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "AdicionarAlimento",
+      "estado": "resultados",
+      "rfs": [
+        "RF-ALI-ALIMENTO-001",
+        "RF-ALI-ALIMENTO-015"
+      ],
+      "criterios": [
+        "RF-ALI-ALIMENTO-001:C01",
+        "RF-ALI-ALIMENTO-001:C04",
+        "RF-ALI-ALIMENTO-015:C01",
+        "RF-ALI-ALIMENTO-015:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Resultados: família e catálogo base, com selo verificado",
+      "roteiro": "adicionar-alimento-resultados",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
+      "sha": "80c1758f3",
+      "capturado_em": "2026-12-23T14:57:11",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-adicionar-alimento-resultados-expanded-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "AdicionarAlimento",
+      "estado": "resultados",
+      "rfs": [
+        "RF-ALI-ALIMENTO-001",
+        "RF-ALI-ALIMENTO-015"
+      ],
+      "criterios": [
+        "RF-ALI-ALIMENTO-001:C01",
+        "RF-ALI-ALIMENTO-001:C04",
+        "RF-ALI-ALIMENTO-015:C01",
+        "RF-ALI-ALIMENTO-015:C02"
+      ],
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "descricao": "Resultados: família e catálogo base, com selo verificado",
+      "roteiro": "adicionar-alimento-resultados",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
+      "sha": "80c1758f3",
+      "capturado_em": "2026-12-23T14:57:18",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-adicionar-alimento-resultados-large-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "AdicionarAlimento",
+      "estado": "resultados",
+      "rfs": [
+        "RF-ALI-ALIMENTO-001",
+        "RF-ALI-ALIMENTO-015"
+      ],
+      "criterios": [
+        "RF-ALI-ALIMENTO-001:C01",
+        "RF-ALI-ALIMENTO-001:C04",
+        "RF-ALI-ALIMENTO-015:C01",
+        "RF-ALI-ALIMENTO-015:C02"
+      ],
+      "tamanho": "large",
+      "tema": "escuro",
+      "descricao": "Resultados: família e catálogo base, com selo verificado",
+      "roteiro": "adicionar-alimento-resultados",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
+      "sha": "80c1758f3",
+      "capturado_em": "2026-12-23T14:57:22",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-adicionar-alimento-resultados-medium-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "AdicionarAlimento",
+      "estado": "resultados",
+      "rfs": [
+        "RF-ALI-ALIMENTO-001",
+        "RF-ALI-ALIMENTO-015"
+      ],
+      "criterios": [
+        "RF-ALI-ALIMENTO-001:C01",
+        "RF-ALI-ALIMENTO-001:C04",
+        "RF-ALI-ALIMENTO-015:C01",
+        "RF-ALI-ALIMENTO-015:C02"
+      ],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "Resultados: família e catálogo base, com selo verificado",
+      "roteiro": "adicionar-alimento-resultados",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
+      "sha": "80c1758f3",
+      "capturado_em": "2026-12-23T14:57:15",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-adicionar-alimento-sem-resultado-compact-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "AdicionarAlimento",
+      "estado": "semResultado",
+      "rfs": [
+        "RF-ALI-ALIMENTO-001",
+        "RF-ALI-ALIMENTO-005"
+      ],
+      "criterios": [
+        "RF-ALI-ALIMENTO-001:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Nada encontrado: cadastrar",
+      "roteiro": "adicionar-alimento-sem-resultado",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
+      "sha": "80c1758f3",
+      "capturado_em": "2026-12-23T14:57:26",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-adicionar-alimento-sem-resultado-expanded-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "AdicionarAlimento",
+      "estado": "semResultado",
+      "rfs": [
+        "RF-ALI-ALIMENTO-001",
+        "RF-ALI-ALIMENTO-005"
+      ],
+      "criterios": [
+        "RF-ALI-ALIMENTO-001:C02"
+      ],
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "descricao": "Nada encontrado: cadastrar",
+      "roteiro": "adicionar-alimento-sem-resultado",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
+      "sha": "80c1758f3",
+      "capturado_em": "2026-12-23T14:57:33",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-adicionar-alimento-sem-resultado-large-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "AdicionarAlimento",
+      "estado": "semResultado",
+      "rfs": [
+        "RF-ALI-ALIMENTO-001",
+        "RF-ALI-ALIMENTO-005"
+      ],
+      "criterios": [
+        "RF-ALI-ALIMENTO-001:C02"
+      ],
+      "tamanho": "large",
+      "tema": "escuro",
+      "descricao": "Nada encontrado: cadastrar",
+      "roteiro": "adicionar-alimento-sem-resultado",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
+      "sha": "80c1758f3",
+      "capturado_em": "2026-12-23T14:57:37",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-adicionar-alimento-sem-resultado-medium-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "AdicionarAlimento",
+      "estado": "semResultado",
+      "rfs": [
+        "RF-ALI-ALIMENTO-001",
+        "RF-ALI-ALIMENTO-005"
+      ],
+      "criterios": [
+        "RF-ALI-ALIMENTO-001:C02"
+      ],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "Nada encontrado: cadastrar",
+      "roteiro": "adicionar-alimento-sem-resultado",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
+      "sha": "80c1758f3",
+      "capturado_em": "2026-12-23T14:57:29",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-alimentos-lista-compact-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Alimentos",
+      "estado": "lista",
+      "rfs": [
+        "RF-ALI-ALIMENTO-001",
+        "RF-ALI-ALIMENTO-012",
+        "RF-ALI-ALIMENTO-015"
+      ],
+      "criterios": [
+        "RF-ALI-ALIMENTO-001:C01",
+        "RF-ALI-ALIMENTO-012:C02",
+        "RF-ALI-ALIMENTO-015:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Catálogo: família e base, por categoria",
+      "roteiro": "alimentos-lista",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
+      "sha": "80c1758f3",
+      "capturado_em": "2026-12-23T14:57:39",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-alimentos-lista-expanded-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Alimentos",
+      "estado": "lista",
+      "rfs": [
+        "RF-ALI-ALIMENTO-001",
+        "RF-ALI-ALIMENTO-012",
+        "RF-ALI-ALIMENTO-015"
+      ],
+      "criterios": [
+        "RF-ALI-ALIMENTO-001:C01",
+        "RF-ALI-ALIMENTO-012:C02",
+        "RF-ALI-ALIMENTO-015:C01"
+      ],
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "descricao": "Catálogo: família e base, por categoria",
+      "roteiro": "alimentos-lista",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
+      "sha": "80c1758f3",
+      "capturado_em": "2026-12-23T14:57:43",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-alimentos-lista-large-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Alimentos",
+      "estado": "lista",
+      "rfs": [
+        "RF-ALI-ALIMENTO-001",
+        "RF-ALI-ALIMENTO-012",
+        "RF-ALI-ALIMENTO-015"
+      ],
+      "criterios": [
+        "RF-ALI-ALIMENTO-001:C01",
+        "RF-ALI-ALIMENTO-012:C02",
+        "RF-ALI-ALIMENTO-015:C01"
+      ],
+      "tamanho": "large",
+      "tema": "escuro",
+      "descricao": "Catálogo: família e base, por categoria",
+      "roteiro": "alimentos-lista",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
+      "sha": "80c1758f3",
+      "capturado_em": "2026-12-23T14:57:45",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-alimentos-lista-medium-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Alimentos",
+      "estado": "lista",
+      "rfs": [
+        "RF-ALI-ALIMENTO-001",
+        "RF-ALI-ALIMENTO-012",
+        "RF-ALI-ALIMENTO-015"
+      ],
+      "criterios": [
+        "RF-ALI-ALIMENTO-001:C01",
+        "RF-ALI-ALIMENTO-012:C02",
+        "RF-ALI-ALIMENTO-015:C01"
+      ],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "Catálogo: família e base, por categoria",
+      "roteiro": "alimentos-lista",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
+      "sha": "80c1758f3",
+      "capturado_em": "2026-12-23T14:57:41",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-alimentos-vazio-familia-compact-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Alimentos",
+      "estado": "vazioFamilia",
+      "rfs": [
+        "RF-ALI-ALIMENTO-001"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Sem alimentos da família",
+      "roteiro": "alimentos-vazio-familia",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
+      "sha": "80c1758f3",
+      "capturado_em": "2026-12-23T14:57:47",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-alimentos-vazio-familia-expanded-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Alimentos",
+      "estado": "vazioFamilia",
+      "rfs": [
+        "RF-ALI-ALIMENTO-001"
+      ],
+      "criterios": [],
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "descricao": "Sem alimentos da família",
+      "roteiro": "alimentos-vazio-familia",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
+      "sha": "80c1758f3",
+      "capturado_em": "2026-12-23T14:57:52",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-alimentos-vazio-familia-large-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Alimentos",
+      "estado": "vazioFamilia",
+      "rfs": [
+        "RF-ALI-ALIMENTO-001"
+      ],
+      "criterios": [],
+      "tamanho": "large",
+      "tema": "escuro",
+      "descricao": "Sem alimentos da família",
+      "roteiro": "alimentos-vazio-familia",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
+      "sha": "80c1758f3",
+      "capturado_em": "2026-12-23T14:57:54",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-alimentos-vazio-familia-medium-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Alimentos",
+      "estado": "vazioFamilia",
+      "rfs": [
+        "RF-ALI-ALIMENTO-001"
+      ],
+      "criterios": [],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "Sem alimentos da família",
+      "roteiro": "alimentos-vazio-familia",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
+      "sha": "80c1758f3",
+      "capturado_em": "2026-12-23T14:57:50",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-cardapio-semana-compact-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Cardapio",
+      "estado": "semana",
+      "rfs": [
+        "RF-ALI-CARDAPIO-001",
+        "RF-ALI-CARDAPIO-003",
+        "RF-ALI-CARDAPIO-008"
+      ],
+      "criterios": [
+        "RF-ALI-CARDAPIO-001:C01",
+        "RF-ALI-CARDAPIO-003:C01",
+        "RF-ALI-CARDAPIO-003:C02",
+        "RF-ALI-CARDAPIO-003:C03",
+        "RF-ALI-CARDAPIO-008:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Semana aprovada com a cobertura das metas",
+      "roteiro": "cardapio-semana",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
+      "sha": "e558488e9",
+      "capturado_em": "2026-12-23T14:32:29",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-cardapio-semana-expanded-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Cardapio",
+      "estado": "semana",
+      "rfs": [
+        "RF-ALI-CARDAPIO-001",
+        "RF-ALI-CARDAPIO-003",
+        "RF-ALI-CARDAPIO-008"
+      ],
+      "criterios": [
+        "RF-ALI-CARDAPIO-001:C01",
+        "RF-ALI-CARDAPIO-003:C01",
+        "RF-ALI-CARDAPIO-003:C02",
+        "RF-ALI-CARDAPIO-003:C03",
+        "RF-ALI-CARDAPIO-008:C01"
+      ],
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "descricao": "Semana aprovada com a cobertura das metas",
+      "roteiro": "cardapio-semana",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
+      "sha": "e558488e9",
+      "capturado_em": "2026-12-23T14:32:34",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-cardapio-semana-large-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Cardapio",
+      "estado": "semana",
+      "rfs": [
+        "RF-ALI-CARDAPIO-001",
+        "RF-ALI-CARDAPIO-003",
+        "RF-ALI-CARDAPIO-008"
+      ],
+      "criterios": [
+        "RF-ALI-CARDAPIO-001:C01",
+        "RF-ALI-CARDAPIO-003:C01",
+        "RF-ALI-CARDAPIO-003:C02",
+        "RF-ALI-CARDAPIO-003:C03",
+        "RF-ALI-CARDAPIO-008:C01"
+      ],
+      "tamanho": "large",
+      "tema": "escuro",
+      "descricao": "Semana aprovada com a cobertura das metas",
+      "roteiro": "cardapio-semana",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
+      "sha": "e558488e9",
+      "capturado_em": "2026-12-23T14:32:37",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-cardapio-semana-medium-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Cardapio",
+      "estado": "semana",
+      "rfs": [
+        "RF-ALI-CARDAPIO-001",
+        "RF-ALI-CARDAPIO-003",
+        "RF-ALI-CARDAPIO-008"
+      ],
+      "criterios": [
+        "RF-ALI-CARDAPIO-001:C01",
+        "RF-ALI-CARDAPIO-003:C01",
+        "RF-ALI-CARDAPIO-003:C02",
+        "RF-ALI-CARDAPIO-003:C03",
+        "RF-ALI-CARDAPIO-008:C01"
+      ],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "Semana aprovada com a cobertura das metas",
+      "roteiro": "cardapio-semana",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
+      "sha": "e558488e9",
+      "capturado_em": "2026-12-23T14:32:32",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-cardapio-vazio-compact-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Cardapio",
+      "estado": "vazio",
+      "rfs": [
+        "RF-ALI-CARDAPIO-001",
+        "RF-ALI-CARDAPIO-002",
+        "RF-ALI-CARDAPIO-012"
+      ],
+      "criterios": [
+        "RF-ALI-CARDAPIO-001:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Semana sem cardápio",
+      "roteiro": "cardapio-vazio",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
+      "sha": "e558488e9",
+      "capturado_em": "2026-12-23T14:32:39",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-cardapio-vazio-expanded-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Cardapio",
+      "estado": "vazio",
+      "rfs": [
+        "RF-ALI-CARDAPIO-001",
+        "RF-ALI-CARDAPIO-002",
+        "RF-ALI-CARDAPIO-012"
+      ],
+      "criterios": [
+        "RF-ALI-CARDAPIO-001:C02"
+      ],
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "descricao": "Semana sem cardápio",
+      "roteiro": "cardapio-vazio",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
+      "sha": "e558488e9",
+      "capturado_em": "2026-12-23T14:32:43",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-cardapio-vazio-large-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Cardapio",
+      "estado": "vazio",
+      "rfs": [
+        "RF-ALI-CARDAPIO-001",
+        "RF-ALI-CARDAPIO-002",
+        "RF-ALI-CARDAPIO-012"
+      ],
+      "criterios": [
+        "RF-ALI-CARDAPIO-001:C02"
+      ],
+      "tamanho": "large",
+      "tema": "escuro",
+      "descricao": "Semana sem cardápio",
+      "roteiro": "cardapio-vazio",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
+      "sha": "e558488e9",
+      "capturado_em": "2026-12-23T14:32:46",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-cardapio-vazio-medium-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Cardapio",
+      "estado": "vazio",
+      "rfs": [
+        "RF-ALI-CARDAPIO-001",
+        "RF-ALI-CARDAPIO-002",
+        "RF-ALI-CARDAPIO-012"
+      ],
+      "criterios": [
+        "RF-ALI-CARDAPIO-001:C02"
+      ],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "Semana sem cardápio",
+      "roteiro": "cardapio-vazio",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
+      "sha": "e558488e9",
+      "capturado_em": "2026-12-23T14:32:41",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-diario-acima-compact-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Diario",
+      "estado": "acima",
+      "rfs": [
+        "RF-ALI-DIARIO-001",
+        "RF-ALI-DIARIO-014"
+      ],
+      "criterios": [
+        "RF-ALI-DIARIO-001:C02",
+        "RF-ALI-DIARIO-014:C03"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Acima da meta, sem cor de erro",
+      "roteiro": "diario-acima",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
+      "sha": "cfddf77a3",
+      "capturado_em": "2026-12-23T14:50:36",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-diario-acima-expanded-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Diario",
+      "estado": "acima",
+      "rfs": [
+        "RF-ALI-DIARIO-001",
+        "RF-ALI-DIARIO-014"
+      ],
+      "criterios": [
+        "RF-ALI-DIARIO-001:C02",
+        "RF-ALI-DIARIO-014:C03"
+      ],
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "descricao": "Acima da meta, sem cor de erro",
+      "roteiro": "diario-acima",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
+      "sha": "cfddf77a3",
+      "capturado_em": "2026-12-23T14:50:41",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-diario-acima-large-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Diario",
+      "estado": "acima",
+      "rfs": [
+        "RF-ALI-DIARIO-001",
+        "RF-ALI-DIARIO-014"
+      ],
+      "criterios": [
+        "RF-ALI-DIARIO-001:C02",
+        "RF-ALI-DIARIO-014:C03"
+      ],
+      "tamanho": "large",
+      "tema": "escuro",
+      "descricao": "Acima da meta, sem cor de erro",
+      "roteiro": "diario-acima",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
+      "sha": "cfddf77a3",
+      "capturado_em": "2026-12-23T14:50:43",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-diario-acima-medium-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Diario",
+      "estado": "acima",
+      "rfs": [
+        "RF-ALI-DIARIO-001",
+        "RF-ALI-DIARIO-014"
+      ],
+      "criterios": [
+        "RF-ALI-DIARIO-001:C02",
+        "RF-ALI-DIARIO-014:C03"
+      ],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "Acima da meta, sem cor de erro",
+      "roteiro": "diario-acima",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
+      "sha": "cfddf77a3",
+      "capturado_em": "2026-12-23T14:50:38",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-diario-comi-planejado-compact-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Diario",
+      "estado": "comiPlanejado",
+      "rfs": [
+        "RF-ALI-DIARIO-006"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Comi o planejado: jantar do cardápio registrado",
+      "roteiro": "diario-comi-planejado",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
+      "sha": "cfddf77a3",
+      "capturado_em": "2026-12-23T14:49:23",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-diario-comi-planejado-expanded-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Diario",
+      "estado": "comiPlanejado",
+      "rfs": [
+        "RF-ALI-DIARIO-006"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "descricao": "Comi o planejado: jantar do cardápio registrado",
+      "roteiro": "diario-comi-planejado",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
+      "sha": "cfddf77a3",
+      "capturado_em": "2026-12-23T14:49:33",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-diario-comi-planejado-large-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Diario",
+      "estado": "comiPlanejado",
+      "rfs": [
+        "RF-ALI-DIARIO-006"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "tamanho": "large",
+      "tema": "escuro",
+      "descricao": "Comi o planejado: jantar do cardápio registrado",
+      "roteiro": "diario-comi-planejado",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
+      "sha": "cfddf77a3",
+      "capturado_em": "2026-12-23T14:49:38",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-diario-comi-planejado-medium-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Diario",
+      "estado": "comiPlanejado",
+      "rfs": [
+        "RF-ALI-DIARIO-006"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "Comi o planejado: jantar do cardápio registrado",
+      "roteiro": "diario-comi-planejado",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
+      "sha": "cfddf77a3",
+      "capturado_em": "2026-12-23T14:49:28",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-diario-copiado-compact-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Diario",
+      "estado": "copiado",
+      "rfs": [
+        "RF-ALI-DIARIO-010"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Refeição copiada",
+      "roteiro": "diario-copiado",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
+      "sha": "cfddf77a3",
+      "capturado_em": "2026-12-23T14:49:53",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-diario-copiado-expanded-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Diario",
+      "estado": "copiado",
+      "rfs": [
+        "RF-ALI-DIARIO-010"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "descricao": "Refeição copiada",
+      "roteiro": "diario-copiado",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
+      "sha": "cfddf77a3",
+      "capturado_em": "2026-12-23T14:50:02",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-diario-copiado-large-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Diario",
+      "estado": "copiado",
+      "rfs": [
+        "RF-ALI-DIARIO-010"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "tamanho": "large",
+      "tema": "escuro",
+      "descricao": "Refeição copiada",
+      "roteiro": "diario-copiado",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
+      "sha": "cfddf77a3",
+      "capturado_em": "2026-12-23T14:50:06",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-diario-copiado-medium-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Diario",
+      "estado": "copiado",
+      "rfs": [
+        "RF-ALI-DIARIO-010"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "Refeição copiada",
+      "roteiro": "diario-copiado",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
+      "sha": "cfddf77a3",
+      "capturado_em": "2026-12-23T14:49:58",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-diario-copiar-refeicao-compact-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Diario",
+      "estado": "copiarRefeicao",
+      "rfs": [
+        "RF-ALI-DIARIO-010"
+      ],
+      "criterios": [
+        "C01",
+        "C02"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Copiar refeição de outro dia",
+      "roteiro": "diario-copiar-refeicao",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
+      "sha": "cfddf77a3",
+      "capturado_em": "2026-12-23T14:49:41",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-diario-copiar-refeicao-expanded-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Diario",
+      "estado": "copiarRefeicao",
+      "rfs": [
+        "RF-ALI-DIARIO-010"
+      ],
+      "criterios": [
+        "C01",
+        "C02"
+      ],
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "descricao": "Copiar refeição de outro dia",
+      "roteiro": "diario-copiar-refeicao",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
+      "sha": "cfddf77a3",
+      "capturado_em": "2026-12-23T14:49:46",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-diario-copiar-refeicao-large-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Diario",
+      "estado": "copiarRefeicao",
+      "rfs": [
+        "RF-ALI-DIARIO-010"
+      ],
+      "criterios": [
+        "C01",
+        "C02"
+      ],
+      "tamanho": "large",
+      "tema": "escuro",
+      "descricao": "Copiar refeição de outro dia",
+      "roteiro": "diario-copiar-refeicao",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
+      "sha": "cfddf77a3",
+      "capturado_em": "2026-12-23T14:49:49",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-diario-copiar-refeicao-medium-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Diario",
+      "estado": "copiarRefeicao",
+      "rfs": [
+        "RF-ALI-DIARIO-010"
+      ],
+      "criterios": [
+        "C01",
+        "C02"
+      ],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "Copiar refeição de outro dia",
+      "roteiro": "diario-copiar-refeicao",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
+      "sha": "cfddf77a3",
+      "capturado_em": "2026-12-23T14:49:44",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-diario-editar-compact-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Diario",
+      "estado": "editar",
+      "rfs": [
+        "RF-ALI-DIARIO-008"
+      ],
+      "criterios": [
+        "C01",
+        "C02"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Alterar um registro",
+      "roteiro": "diario-editar",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
+      "sha": "cfddf77a3",
+      "capturado_em": "2026-12-23T14:48:06",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-diario-editar-expanded-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Diario",
+      "estado": "editar",
+      "rfs": [
+        "RF-ALI-DIARIO-008"
+      ],
+      "criterios": [
+        "C01",
+        "C02"
+      ],
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "descricao": "Alterar um registro",
+      "roteiro": "diario-editar",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
+      "sha": "cfddf77a3",
+      "capturado_em": "2026-12-23T14:48:14",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-diario-editar-large-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Diario",
+      "estado": "editar",
+      "rfs": [
+        "RF-ALI-DIARIO-008"
+      ],
+      "criterios": [
+        "C01",
+        "C02"
+      ],
+      "tamanho": "large",
+      "tema": "escuro",
+      "descricao": "Alterar um registro",
+      "roteiro": "diario-editar",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
+      "sha": "cfddf77a3",
+      "capturado_em": "2026-12-23T14:48:17",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-diario-editar-medium-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Diario",
+      "estado": "editar",
+      "rfs": [
+        "RF-ALI-DIARIO-008"
+      ],
+      "criterios": [
+        "C01",
+        "C02"
+      ],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "Alterar um registro",
+      "roteiro": "diario-editar",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
+      "sha": "cfddf77a3",
+      "capturado_em": "2026-12-23T14:48:10",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-diario-futuro-compact-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Diario",
+      "estado": "futuro",
+      "rfs": [
+        "RF-ALI-DIARIO-002"
+      ],
+      "criterios": [
+        "C03",
+        "C04"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Dia futuro: o planejado e o consumo estimado",
+      "roteiro": "diario-futuro",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
+      "sha": "cfddf77a3",
+      "capturado_em": "2026-12-23T14:50:24",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-diario-futuro-expanded-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Diario",
+      "estado": "futuro",
+      "rfs": [
+        "RF-ALI-DIARIO-002"
+      ],
+      "criterios": [
+        "C03",
+        "C04"
+      ],
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "descricao": "Dia futuro: o planejado e o consumo estimado",
+      "roteiro": "diario-futuro",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
+      "sha": "cfddf77a3",
+      "capturado_em": "2026-12-23T14:50:31",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-diario-futuro-large-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Diario",
+      "estado": "futuro",
+      "rfs": [
+        "RF-ALI-DIARIO-002"
+      ],
+      "criterios": [
+        "C03",
+        "C04"
+      ],
+      "tamanho": "large",
+      "tema": "escuro",
+      "descricao": "Dia futuro: o planejado e o consumo estimado",
+      "roteiro": "diario-futuro",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
+      "sha": "cfddf77a3",
+      "capturado_em": "2026-12-23T14:50:34",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-diario-futuro-medium-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Diario",
+      "estado": "futuro",
+      "rfs": [
+        "RF-ALI-DIARIO-002"
+      ],
+      "criterios": [
+        "C03",
+        "C04"
+      ],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "Dia futuro: o planejado e o consumo estimado",
+      "roteiro": "diario-futuro",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
+      "sha": "cfddf77a3",
+      "capturado_em": "2026-12-23T14:50:27",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-diario-hoje-compact-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Diario",
+      "estado": "hoje",
+      "rfs": [
+        "RF-ALI-DIARIO-001",
+        "RF-ALI-DIARIO-013",
+        "RF-ALI-DIARIO-014",
+        "RF-ALI-DIARIO-016",
+        "RF-ALI-DIARIO-006"
+      ],
+      "criterios": [
+        "RF-ALI-DIARIO-001:C01",
+        "RF-ALI-DIARIO-013:C01",
+        "RF-ALI-DIARIO-014:C01",
+        "RF-ALI-DIARIO-014:C02",
+        "RF-ALI-DIARIO-016:C01",
+        "RF-ALI-DIARIO-006:C03"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Hoje, com meta",
+      "roteiro": "diario-hoje",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
+      "sha": "cfddf77a3",
+      "capturado_em": "2026-12-23T14:47:17",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-diario-hoje-expanded-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Diario",
+      "estado": "hoje",
+      "rfs": [
+        "RF-ALI-DIARIO-001",
+        "RF-ALI-DIARIO-013",
+        "RF-ALI-DIARIO-014",
+        "RF-ALI-DIARIO-016",
+        "RF-ALI-DIARIO-006"
+      ],
+      "criterios": [
+        "RF-ALI-DIARIO-001:C01",
+        "RF-ALI-DIARIO-013:C01",
+        "RF-ALI-DIARIO-014:C01",
+        "RF-ALI-DIARIO-014:C02",
+        "RF-ALI-DIARIO-016:C01",
+        "RF-ALI-DIARIO-006:C03"
+      ],
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "descricao": "Hoje, com meta",
+      "roteiro": "diario-hoje",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
+      "sha": "cfddf77a3",
+      "capturado_em": "2026-12-23T14:47:21",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-diario-hoje-large-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Diario",
+      "estado": "hoje",
+      "rfs": [
+        "RF-ALI-DIARIO-001",
+        "RF-ALI-DIARIO-013",
+        "RF-ALI-DIARIO-014",
+        "RF-ALI-DIARIO-016",
+        "RF-ALI-DIARIO-006"
+      ],
+      "criterios": [
+        "RF-ALI-DIARIO-001:C01",
+        "RF-ALI-DIARIO-013:C01",
+        "RF-ALI-DIARIO-014:C01",
+        "RF-ALI-DIARIO-014:C02",
+        "RF-ALI-DIARIO-016:C01",
+        "RF-ALI-DIARIO-006:C03"
+      ],
+      "tamanho": "large",
+      "tema": "escuro",
+      "descricao": "Hoje, com meta",
+      "roteiro": "diario-hoje",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
+      "sha": "cfddf77a3",
+      "capturado_em": "2026-12-23T14:47:23",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-diario-hoje-medium-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Diario",
+      "estado": "hoje",
+      "rfs": [
+        "RF-ALI-DIARIO-001",
+        "RF-ALI-DIARIO-013",
+        "RF-ALI-DIARIO-014",
+        "RF-ALI-DIARIO-016",
+        "RF-ALI-DIARIO-006"
+      ],
+      "criterios": [
+        "RF-ALI-DIARIO-001:C01",
+        "RF-ALI-DIARIO-013:C01",
+        "RF-ALI-DIARIO-014:C01",
+        "RF-ALI-DIARIO-014:C02",
+        "RF-ALI-DIARIO-016:C01",
+        "RF-ALI-DIARIO-006:C03"
+      ],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "Hoje, com meta",
+      "roteiro": "diario-hoje",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
+      "sha": "cfddf77a3",
+      "capturado_em": "2026-12-23T14:47:19",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-diario-item-acoes-compact-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Diario",
+      "estado": "itemAcoes",
+      "rfs": [
+        "RF-ALI-DIARIO-008"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Ações de um registro",
+      "roteiro": "diario-item-acoes",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
+      "sha": "cfddf77a3",
+      "capturado_em": "2026-12-23T14:47:54",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-diario-item-acoes-expanded-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Diario",
+      "estado": "itemAcoes",
+      "rfs": [
+        "RF-ALI-DIARIO-008"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "descricao": "Ações de um registro",
+      "roteiro": "diario-item-acoes",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
+      "sha": "cfddf77a3",
+      "capturado_em": "2026-12-23T14:48:00",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-diario-item-acoes-large-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Diario",
+      "estado": "itemAcoes",
+      "rfs": [
+        "RF-ALI-DIARIO-008"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "tamanho": "large",
+      "tema": "escuro",
+      "descricao": "Ações de um registro",
+      "roteiro": "diario-item-acoes",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
+      "sha": "cfddf77a3",
+      "capturado_em": "2026-12-23T14:48:02",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-diario-item-acoes-medium-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Diario",
+      "estado": "itemAcoes",
+      "rfs": [
+        "RF-ALI-DIARIO-008"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "Ações de um registro",
+      "roteiro": "diario-item-acoes",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
+      "sha": "cfddf77a3",
+      "capturado_em": "2026-12-23T14:47:57",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-diario-lia-compact-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Diario",
+      "estado": "lia",
+      "rfs": [
+        "RF-ALI-DIARIO-011",
+        "RF-ALI-DIARIO-001",
+        "RF-ALI-DIARIO-013",
+        "RF-ALI-DIARIO-014",
+        "RF-ALI-DIARIO-016",
+        "RF-ALI-RESTRICAO-005"
+      ],
+      "criterios": [
+        "RF-ALI-DIARIO-011:C01",
+        "RF-ALI-DIARIO-001:C03",
+        "RF-ALI-DIARIO-013:C03",
+        "RF-ALI-DIARIO-014:C04",
+        "RF-ALI-DIARIO-016:C03"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Diário do dependente, sem meta, aviso de alergia",
+      "roteiro": "diario-lia",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
+      "sha": "cfddf77a3",
+      "capturado_em": "2026-12-23T14:51:03",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-diario-lia-expanded-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Diario",
+      "estado": "lia",
+      "rfs": [
+        "RF-ALI-DIARIO-011",
+        "RF-ALI-DIARIO-001",
+        "RF-ALI-DIARIO-013",
+        "RF-ALI-DIARIO-014",
+        "RF-ALI-DIARIO-016",
+        "RF-ALI-RESTRICAO-005"
+      ],
+      "criterios": [
+        "RF-ALI-DIARIO-011:C01",
+        "RF-ALI-DIARIO-001:C03",
+        "RF-ALI-DIARIO-013:C03",
+        "RF-ALI-DIARIO-014:C04",
+        "RF-ALI-DIARIO-016:C03"
+      ],
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "descricao": "Diário do dependente, sem meta, aviso de alergia",
+      "roteiro": "diario-lia",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
+      "sha": "cfddf77a3",
+      "capturado_em": "2026-12-23T14:51:07",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-diario-lia-large-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Diario",
+      "estado": "lia",
+      "rfs": [
+        "RF-ALI-DIARIO-011",
+        "RF-ALI-DIARIO-001",
+        "RF-ALI-DIARIO-013",
+        "RF-ALI-DIARIO-014",
+        "RF-ALI-DIARIO-016",
+        "RF-ALI-RESTRICAO-005"
+      ],
+      "criterios": [
+        "RF-ALI-DIARIO-011:C01",
+        "RF-ALI-DIARIO-001:C03",
+        "RF-ALI-DIARIO-013:C03",
+        "RF-ALI-DIARIO-014:C04",
+        "RF-ALI-DIARIO-016:C03"
+      ],
+      "tamanho": "large",
+      "tema": "escuro",
+      "descricao": "Diário do dependente, sem meta, aviso de alergia",
+      "roteiro": "diario-lia",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
+      "sha": "cfddf77a3",
+      "capturado_em": "2026-12-23T14:51:10",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-diario-lia-medium-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Diario",
+      "estado": "lia",
+      "rfs": [
+        "RF-ALI-DIARIO-011",
+        "RF-ALI-DIARIO-001",
+        "RF-ALI-DIARIO-013",
+        "RF-ALI-DIARIO-014",
+        "RF-ALI-DIARIO-016",
+        "RF-ALI-RESTRICAO-005"
+      ],
+      "criterios": [
+        "RF-ALI-DIARIO-011:C01",
+        "RF-ALI-DIARIO-001:C03",
+        "RF-ALI-DIARIO-013:C03",
+        "RF-ALI-DIARIO-014:C04",
+        "RF-ALI-DIARIO-016:C03"
+      ],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "Diário do dependente, sem meta, aviso de alergia",
+      "roteiro": "diario-lia",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
+      "sha": "cfddf77a3",
+      "capturado_em": "2026-12-23T14:51:05",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-diario-lia-propria-compact-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Diario",
+      "estado": "liaPropria",
+      "rfs": [
+        "RF-ALI-DIARIO-011"
+      ],
+      "criterios": [
+        "RF-ALI-DIARIO-011:C03"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Dependente com conta no próprio diário, sem seletor de membro",
+      "roteiro": "diario-lia-propria",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
+      "sha": "cfddf77a3",
+      "capturado_em": "2026-12-23T14:51:12",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-diario-lia-propria-expanded-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Diario",
+      "estado": "liaPropria",
+      "rfs": [
+        "RF-ALI-DIARIO-011"
+      ],
+      "criterios": [
+        "RF-ALI-DIARIO-011:C03"
+      ],
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "descricao": "Dependente com conta no próprio diário, sem seletor de membro",
+      "roteiro": "diario-lia-propria",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
+      "sha": "cfddf77a3",
+      "capturado_em": "2026-12-23T14:51:17",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-diario-lia-propria-large-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Diario",
+      "estado": "liaPropria",
+      "rfs": [
+        "RF-ALI-DIARIO-011"
+      ],
+      "criterios": [
+        "RF-ALI-DIARIO-011:C03"
+      ],
+      "tamanho": "large",
+      "tema": "escuro",
+      "descricao": "Dependente com conta no próprio diário, sem seletor de membro",
+      "roteiro": "diario-lia-propria",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
+      "sha": "cfddf77a3",
+      "capturado_em": "2026-12-23T14:51:19",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-diario-lia-propria-medium-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Diario",
+      "estado": "liaPropria",
+      "rfs": [
+        "RF-ALI-DIARIO-011"
+      ],
+      "criterios": [
+        "RF-ALI-DIARIO-011:C03"
+      ],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "Dependente com conta no próprio diário, sem seletor de membro",
+      "roteiro": "diario-lia-propria",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
+      "sha": "cfddf77a3",
+      "capturado_em": "2026-12-23T14:51:14",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-diario-mais-acoes-compact-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Diario",
+      "estado": "maisAcoes",
+      "rfs": [
+        "RF-ALI-DIARIO-001"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Mais ações do diário",
+      "roteiro": "diario-mais-acoes",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
+      "sha": "cfddf77a3",
+      "capturado_em": "2026-12-23T14:51:33",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-diario-mais-acoes-expanded-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Diario",
+      "estado": "maisAcoes",
+      "rfs": [
+        "RF-ALI-DIARIO-001"
+      ],
+      "criterios": [],
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "descricao": "Mais ações do diário",
+      "roteiro": "diario-mais-acoes",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
+      "sha": "cfddf77a3",
+      "capturado_em": "2026-12-23T14:51:39",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-diario-mais-acoes-large-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Diario",
+      "estado": "maisAcoes",
+      "rfs": [
+        "RF-ALI-DIARIO-001"
+      ],
+      "criterios": [],
+      "tamanho": "large",
+      "tema": "escuro",
+      "descricao": "Mais ações do diário",
+      "roteiro": "diario-mais-acoes",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
+      "sha": "cfddf77a3",
+      "capturado_em": "2026-12-23T14:51:42",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-diario-mais-acoes-medium-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Diario",
+      "estado": "maisAcoes",
+      "rfs": [
+        "RF-ALI-DIARIO-001"
+      ],
+      "criterios": [],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "Mais ações do diário",
+      "roteiro": "diario-mais-acoes",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
+      "sha": "cfddf77a3",
+      "capturado_em": "2026-12-23T14:51:36",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-diario-marina-compact-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Diario",
+      "estado": "marina",
+      "rfs": [
+        "RF-ALI-DIARIO-011"
+      ],
+      "criterios": [
+        "C02",
+        "C04"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Diário de outro adulto",
+      "roteiro": "diario-marina",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
+      "sha": "cfddf77a3",
+      "capturado_em": "2026-12-23T14:50:54",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-diario-marina-expanded-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Diario",
+      "estado": "marina",
+      "rfs": [
+        "RF-ALI-DIARIO-011"
+      ],
+      "criterios": [
+        "C02",
+        "C04"
+      ],
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "descricao": "Diário de outro adulto",
+      "roteiro": "diario-marina",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
+      "sha": "cfddf77a3",
+      "capturado_em": "2026-12-23T14:50:58",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-diario-marina-large-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Diario",
+      "estado": "marina",
+      "rfs": [
+        "RF-ALI-DIARIO-011"
+      ],
+      "criterios": [
+        "C02",
+        "C04"
+      ],
+      "tamanho": "large",
+      "tema": "escuro",
+      "descricao": "Diário de outro adulto",
+      "roteiro": "diario-marina",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
+      "sha": "cfddf77a3",
+      "capturado_em": "2026-12-23T14:51:01",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-diario-marina-medium-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Diario",
+      "estado": "marina",
+      "rfs": [
+        "RF-ALI-DIARIO-011"
+      ],
+      "criterios": [
+        "C02",
+        "C04"
+      ],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "Diário de outro adulto",
+      "roteiro": "diario-marina",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
+      "sha": "cfddf77a3",
+      "capturado_em": "2026-12-23T14:50:56",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-diario-menu-add-compact-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Diario",
+      "estado": "menuAdd",
+      "rfs": [
+        "RF-ALI-DIARIO-015"
+      ],
+      "criterios": [
+        "C01",
+        "C03"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Botão Adicionar: escolher a refeição ou exercício",
+      "roteiro": "diario-menu-add",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
+      "sha": "cfddf77a3",
+      "capturado_em": "2026-12-23T14:47:35",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-diario-menu-add-expanded-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Diario",
+      "estado": "menuAdd",
+      "rfs": [
+        "RF-ALI-DIARIO-015"
+      ],
+      "criterios": [
+        "C01",
+        "C03"
+      ],
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "descricao": "Botão Adicionar: escolher a refeição ou exercício",
+      "roteiro": "diario-menu-add",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
+      "sha": "cfddf77a3",
+      "capturado_em": "2026-12-23T14:47:40",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-diario-menu-add-large-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Diario",
+      "estado": "menuAdd",
+      "rfs": [
+        "RF-ALI-DIARIO-015"
+      ],
+      "criterios": [
+        "C01",
+        "C03"
+      ],
+      "tamanho": "large",
+      "tema": "escuro",
+      "descricao": "Botão Adicionar: escolher a refeição ou exercício",
+      "roteiro": "diario-menu-add",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
+      "sha": "cfddf77a3",
+      "capturado_em": "2026-12-23T14:47:43",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-diario-menu-add-medium-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Diario",
+      "estado": "menuAdd",
+      "rfs": [
+        "RF-ALI-DIARIO-015"
+      ],
+      "criterios": [
+        "C01",
+        "C03"
+      ],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "Botão Adicionar: escolher a refeição ou exercício",
+      "roteiro": "diario-menu-add",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
+      "sha": "cfddf77a3",
+      "capturado_em": "2026-12-23T14:47:37",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-diario-nutrientes-compact-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Diario",
+      "estado": "nutrientes",
+      "rfs": [
+        "RF-ALI-DIARIO-012"
+      ],
+      "criterios": [
+        "C01",
+        "C02"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Nutrientes do dia com parcial",
+      "roteiro": "diario-nutrientes",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
+      "sha": "cfddf77a3",
+      "capturado_em": "2026-12-23T14:50:45",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-diario-nutrientes-expanded-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Diario",
+      "estado": "nutrientes",
+      "rfs": [
+        "RF-ALI-DIARIO-012"
+      ],
+      "criterios": [
+        "C01",
+        "C02"
+      ],
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "descricao": "Nutrientes do dia com parcial",
+      "roteiro": "diario-nutrientes",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
+      "sha": "cfddf77a3",
+      "capturado_em": "2026-12-23T14:50:49",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-diario-nutrientes-large-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Diario",
+      "estado": "nutrientes",
+      "rfs": [
+        "RF-ALI-DIARIO-012"
+      ],
+      "criterios": [
+        "C01",
+        "C02"
+      ],
+      "tamanho": "large",
+      "tema": "escuro",
+      "descricao": "Nutrientes do dia com parcial",
+      "roteiro": "diario-nutrientes",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
+      "sha": "cfddf77a3",
+      "capturado_em": "2026-12-23T14:50:51",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-diario-nutrientes-medium-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Diario",
+      "estado": "nutrientes",
+      "rfs": [
+        "RF-ALI-DIARIO-012"
+      ],
+      "criterios": [
+        "C01",
+        "C02"
+      ],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "Nutrientes do dia com parcial",
+      "roteiro": "diario-nutrientes",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
+      "sha": "cfddf77a3",
+      "capturado_em": "2026-12-23T14:50:47",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-diario-ontem-compact-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Diario",
+      "estado": "ontem",
+      "rfs": [
+        "RF-ALI-DIARIO-002"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Outro dia: ontem",
+      "roteiro": "diario-ontem",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
+      "sha": "cfddf77a3",
+      "capturado_em": "2026-12-23T14:50:10",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-diario-ontem-expanded-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Diario",
+      "estado": "ontem",
+      "rfs": [
+        "RF-ALI-DIARIO-002"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "descricao": "Outro dia: ontem",
+      "roteiro": "diario-ontem",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
+      "sha": "cfddf77a3",
+      "capturado_em": "2026-12-23T14:50:17",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-diario-ontem-large-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Diario",
+      "estado": "ontem",
+      "rfs": [
+        "RF-ALI-DIARIO-002"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "tamanho": "large",
+      "tema": "escuro",
+      "descricao": "Outro dia: ontem",
+      "roteiro": "diario-ontem",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
+      "sha": "cfddf77a3",
+      "capturado_em": "2026-12-23T14:50:20",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-diario-ontem-medium-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Diario",
+      "estado": "ontem",
+      "rfs": [
+        "RF-ALI-DIARIO-002"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "Outro dia: ontem",
+      "roteiro": "diario-ontem",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
+      "sha": "cfddf77a3",
+      "capturado_em": "2026-12-23T14:50:13",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-diario-refeicao-compact-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Diario",
+      "estado": "refeicao",
+      "rfs": [
+        "RF-ALI-DIARIO-016"
+      ],
+      "criterios": [
+        "C01",
+        "C02"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Detalhe da refeição",
+      "roteiro": "diario-refeicao",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
+      "sha": "cfddf77a3",
+      "capturado_em": "2026-12-23T14:47:45",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-diario-refeicao-expanded-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Diario",
+      "estado": "refeicao",
+      "rfs": [
+        "RF-ALI-DIARIO-016"
+      ],
+      "criterios": [
+        "C01",
+        "C02"
+      ],
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "descricao": "Detalhe da refeição",
+      "roteiro": "diario-refeicao",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
+      "sha": "cfddf77a3",
+      "capturado_em": "2026-12-23T14:47:49",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-diario-refeicao-large-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Diario",
+      "estado": "refeicao",
+      "rfs": [
+        "RF-ALI-DIARIO-016"
+      ],
+      "criterios": [
+        "C01",
+        "C02"
+      ],
+      "tamanho": "large",
+      "tema": "escuro",
+      "descricao": "Detalhe da refeição",
+      "roteiro": "diario-refeicao",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
+      "sha": "cfddf77a3",
+      "capturado_em": "2026-12-23T14:47:51",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-diario-refeicao-medium-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Diario",
+      "estado": "refeicao",
+      "rfs": [
+        "RF-ALI-DIARIO-016"
+      ],
+      "criterios": [
+        "C01",
+        "C02"
+      ],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "Detalhe da refeição",
+      "roteiro": "diario-refeicao",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
+      "sha": "cfddf77a3",
+      "capturado_em": "2026-12-23T14:47:47",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-diario-registrar-planejado-compact-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Diario",
+      "estado": "registrarPlanejado",
+      "rfs": [
+        "RF-ALI-DIARIO-006"
+      ],
+      "criterios": [
+        "C01",
+        "C02"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Comi o planejado: folha Registrar jantar com os itens do cardápio",
+      "roteiro": "diario-registrar-planejado",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
+      "sha": "cfddf77a3",
+      "capturado_em": "2026-12-23T14:48:35",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-diario-registrar-planejado-expanded-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Diario",
+      "estado": "registrarPlanejado",
+      "rfs": [
+        "RF-ALI-DIARIO-006"
+      ],
+      "criterios": [
+        "C01",
+        "C02"
+      ],
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "descricao": "Comi o planejado: folha Registrar jantar com os itens do cardápio",
+      "roteiro": "diario-registrar-planejado",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
+      "sha": "cfddf77a3",
+      "capturado_em": "2026-12-23T14:48:42",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-diario-registrar-planejado-large-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Diario",
+      "estado": "registrarPlanejado",
+      "rfs": [
+        "RF-ALI-DIARIO-006"
+      ],
+      "criterios": [
+        "C01",
+        "C02"
+      ],
+      "tamanho": "large",
+      "tema": "escuro",
+      "descricao": "Comi o planejado: folha Registrar jantar com os itens do cardápio",
+      "roteiro": "diario-registrar-planejado",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
+      "sha": "cfddf77a3",
+      "capturado_em": "2026-12-23T14:48:46",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-diario-registrar-planejado-medium-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Diario",
+      "estado": "registrarPlanejado",
+      "rfs": [
+        "RF-ALI-DIARIO-006"
+      ],
+      "criterios": [
+        "C01",
+        "C02"
+      ],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "Comi o planejado: folha Registrar jantar com os itens do cardápio",
+      "roteiro": "diario-registrar-planejado",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
+      "sha": "cfddf77a3",
+      "capturado_em": "2026-12-23T14:48:38",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-diario-removido-compact-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Diario",
+      "estado": "removido",
+      "rfs": [
+        "RF-ALI-DIARIO-008"
+      ],
+      "criterios": [
+        "C03"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Registro removido, com Desfazer",
+      "roteiro": "diario-removido",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
+      "sha": "cfddf77a3",
+      "capturado_em": "2026-12-23T14:48:21",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-diario-removido-expanded-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Diario",
+      "estado": "removido",
+      "rfs": [
+        "RF-ALI-DIARIO-008"
+      ],
+      "criterios": [
+        "C03"
+      ],
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "descricao": "Registro removido, com Desfazer",
+      "roteiro": "diario-removido",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
+      "sha": "cfddf77a3",
+      "capturado_em": "2026-12-23T14:48:27",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-diario-removido-large-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Diario",
+      "estado": "removido",
+      "rfs": [
+        "RF-ALI-DIARIO-008"
+      ],
+      "criterios": [
+        "C03"
+      ],
+      "tamanho": "large",
+      "tema": "escuro",
+      "descricao": "Registro removido, com Desfazer",
+      "roteiro": "diario-removido",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
+      "sha": "cfddf77a3",
+      "capturado_em": "2026-12-23T14:48:31",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-diario-removido-medium-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Diario",
+      "estado": "removido",
+      "rfs": [
+        "RF-ALI-DIARIO-008"
+      ],
+      "criterios": [
+        "C03"
+      ],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "Registro removido, com Desfazer",
+      "roteiro": "diario-removido",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
+      "sha": "cfddf77a3",
+      "capturado_em": "2026-12-23T14:48:24",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-diario-sem-conexao-compact-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Diario",
+      "estado": "semConexao",
+      "rfs": [
+        "RF-ALI-DIARIO-003",
+        "RF-ALI-DIARIO-008"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Sem conexão: só leitura",
+      "roteiro": "diario-sem-conexao",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
+      "sha": "cfddf77a3",
+      "capturado_em": "2026-12-23T14:51:22",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-diario-sem-conexao-expanded-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Diario",
+      "estado": "semConexao",
+      "rfs": [
+        "RF-ALI-DIARIO-003",
+        "RF-ALI-DIARIO-008"
+      ],
+      "criterios": [],
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "descricao": "Sem conexão: só leitura",
+      "roteiro": "diario-sem-conexao",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
+      "sha": "cfddf77a3",
+      "capturado_em": "2026-12-23T14:51:28",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-diario-sem-conexao-large-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Diario",
+      "estado": "semConexao",
+      "rfs": [
+        "RF-ALI-DIARIO-003",
+        "RF-ALI-DIARIO-008"
+      ],
+      "criterios": [],
+      "tamanho": "large",
+      "tema": "escuro",
+      "descricao": "Sem conexão: só leitura",
+      "roteiro": "diario-sem-conexao",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
+      "sha": "cfddf77a3",
+      "capturado_em": "2026-12-23T14:51:31",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-diario-sem-conexao-medium-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Diario",
+      "estado": "semConexao",
+      "rfs": [
+        "RF-ALI-DIARIO-003",
+        "RF-ALI-DIARIO-008"
+      ],
+      "criterios": [],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "Sem conexão: só leitura",
+      "roteiro": "diario-sem-conexao",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
+      "sha": "cfddf77a3",
+      "capturado_em": "2026-12-23T14:51:25",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-diario-trocar-item-compact-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Diario",
+      "estado": "trocarItem",
+      "rfs": [
+        "RF-ALI-DIARIO-006"
+      ],
+      "criterios": [
+        "C05"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Trocar um item: arroz no lugar da omelete, com a quantidade que mantém as calorias",
+      "roteiro": "diario-trocar-item",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
+      "sha": "cfddf77a3",
+      "capturado_em": "2026-12-23T14:48:54",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-diario-trocar-item-expanded-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Diario",
+      "estado": "trocarItem",
+      "rfs": [
+        "RF-ALI-DIARIO-006"
+      ],
+      "criterios": [
+        "C05"
+      ],
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "descricao": "Trocar um item: arroz no lugar da omelete, com a quantidade que mantém as calorias",
+      "roteiro": "diario-trocar-item",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
+      "sha": "cfddf77a3",
+      "capturado_em": "2026-12-23T14:49:10",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-diario-trocar-item-large-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Diario",
+      "estado": "trocarItem",
+      "rfs": [
+        "RF-ALI-DIARIO-006"
+      ],
+      "criterios": [
+        "C05"
+      ],
+      "tamanho": "large",
+      "tema": "escuro",
+      "descricao": "Trocar um item: arroz no lugar da omelete, com a quantidade que mantém as calorias",
+      "roteiro": "diario-trocar-item",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
+      "sha": "cfddf77a3",
+      "capturado_em": "2026-12-23T14:49:18",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-diario-trocar-item-medium-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Diario",
+      "estado": "trocarItem",
+      "rfs": [
+        "RF-ALI-DIARIO-006"
+      ],
+      "criterios": [
+        "C05"
+      ],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "Trocar um item: arroz no lugar da omelete, com a quantidade que mantém as calorias",
+      "roteiro": "diario-trocar-item",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
+      "sha": "cfddf77a3",
+      "capturado_em": "2026-12-23T14:49:02",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-diario-vazio-compact-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Diario",
+      "estado": "vazio",
+      "rfs": [
+        "RF-ALI-DIARIO-001"
+      ],
+      "criterios": [
+        "RF-ALI-DIARIO-001:C04"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Dia sem registros",
+      "roteiro": "diario-vazio",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
+      "sha": "cfddf77a3",
+      "capturado_em": "2026-12-23T14:47:25",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-diario-vazio-expanded-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Diario",
+      "estado": "vazio",
+      "rfs": [
+        "RF-ALI-DIARIO-001"
+      ],
+      "criterios": [
+        "RF-ALI-DIARIO-001:C04"
+      ],
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "descricao": "Dia sem registros",
+      "roteiro": "diario-vazio",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
+      "sha": "cfddf77a3",
+      "capturado_em": "2026-12-23T14:47:30",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-diario-vazio-large-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Diario",
+      "estado": "vazio",
+      "rfs": [
+        "RF-ALI-DIARIO-001"
+      ],
+      "criterios": [
+        "RF-ALI-DIARIO-001:C04"
+      ],
+      "tamanho": "large",
+      "tema": "escuro",
+      "descricao": "Dia sem registros",
+      "roteiro": "diario-vazio",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
+      "sha": "cfddf77a3",
+      "capturado_em": "2026-12-23T14:47:32",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-diario-vazio-medium-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Diario",
+      "estado": "vazio",
+      "rfs": [
+        "RF-ALI-DIARIO-001"
+      ],
+      "criterios": [
+        "RF-ALI-DIARIO-001:C04"
+      ],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "Dia sem registros",
+      "roteiro": "diario-vazio",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
+      "sha": "cfddf77a3",
+      "capturado_em": "2026-12-23T14:47:27",
+      "origem": "playwright"
     }
   ],
-  "atualizado": "2026-12-23T14:57:54"
+  "atualizado": "2026-12-23T23:16:45"
 }

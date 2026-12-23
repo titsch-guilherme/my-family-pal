@@ -1,7 +1,7 @@
 // HTTP adapter of MenuGateway: servico-alimentacao (slug nutrition) over @mfp/web-networking; the user's family,
 // role and the members come from the identity service (QRY-GetMyContext, QRY-ListFamilyMembers).
 
-import { command, isHttpError, query, type HttpClient } from '@mfp/web-networking';
+import { command, isHttpError, query, readYourWritesOf, type HttpClient } from '@mfp/web-networking';
 import { withTimeZone } from './nutrition-http-client.ts';
 import type { Member, MemberRestrictions, MenuContext, MenuGuide, RecipeInfo, RecipeOption, WeeklyMenu } from '../../domain/menu.ts';
 import { MenuError, type Call, type MenuGateway } from '../../domain/menu-gateway.ts';
@@ -32,11 +32,15 @@ interface RecipeDetail {
 
 export function createHttpMenuGateway(client: HttpClient): MenuGateway {
   const http = withTimeZone(client);
+  /** What this session wrote, shared with every module of the same API client: the Home waits for it (ADR-0078, DEC-900). */
+  const versions = readYourWritesOf(client);
   const signal = (call?: Call) => (call?.signal ? { signal: call.signal } : {});
   const get = <T>(service: 'nutrition' | 'family', name: string, params: Record<string, string>, call?: Call) => query<T>(http, { service, name, params, ...signal(call) });
   const send = async <T = Record<string, unknown>>(name: string, body: object): Promise<T> => {
     try {
-      return ((await command<T>(http, { service: 'nutrition', name, body })).result ?? {}) as T;
+      const accepted = await command<T>(http, { service: 'nutrition', name, body });
+      versions.record(accepted.versions);
+      return (accepted.result ?? {}) as T;
     } catch (error) {
       const code = isHttpError(error) ? (error.problem?.code as string | undefined) : undefined;
       throw code ? new MenuError(code) : error;
@@ -50,7 +54,11 @@ export function createHttpMenuGateway(client: HttpClient): MenuGateway {
       const { familyId, memberId, kind, role } = me.family;
       let members: Member[] = [];
       try {
-        const page = await get<{ items: MemberItem[] }>('family', 'ListFamilyMembers', { familyId, limit: '100' }, call);
+        const page = await versions.read(
+          familyId,
+          (minVersion) => get<{ items: MemberItem[] }>('family', 'ListFamilyMembers', { familyId, limit: '100', ...(minVersion === undefined ? {} : { minVersion: String(minVersion) }) }, call),
+          call?.signal,
+        );
         members = page.items.filter((m) => (m.status ?? 'active') === 'active').map((m) => ({ memberId: m.memberId, displayName: m.displayName, kind: m.kind }));
       } catch {
         // Names decorate the servings and the coverage; the menu works without them.

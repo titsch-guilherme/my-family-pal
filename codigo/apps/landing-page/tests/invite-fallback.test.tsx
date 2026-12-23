@@ -12,12 +12,14 @@ import { createFakeInvitePreviewGateway } from '../src/modules/invite-fallback/l
 
 afterEach(cleanup);
 
-const TOKEN = 'abcDEF1234567890_-xyz';
+const TOKEN = 'abcDEF1234567890_-xyz01';
 
 describe('domain: formato do token', () => {
   it('aceita token opaco URL-safe e rejeita o resto', () => {
     expect(parseInviteToken(TOKEN)).toBe(TOKEN);
-    for (const bad of [undefined, null, '', 'curto', 'a'.repeat(129), 'tem espaço 1234567890', '../../etc/passwd/xx', 'abc?x=1234567890123']) {
+    expect(parseInviteToken('a'.repeat(22))).toBe('a'.repeat(22));
+    expect(parseInviteToken('a'.repeat(128))).toBe('a'.repeat(128));
+    for (const bad of [undefined, null, '', 'curto', 'a'.repeat(21), 'a'.repeat(129), 'tem espaço 1234567890', '../../etc/passwd/xx', 'abc?x=1234567890123']) {
       expect(parseInviteToken(bad as string)).toBeNull();
     }
   });
@@ -225,6 +227,14 @@ describe('InvitePage (tela ConviteWeb)', () => {
       cleanup();
     }
     expect(texts[0]).toBe(texts[1]);
+  });
+
+  it('[RF-IDF-CONVITE-011] C01 a token shorter than the contract minimum is an unavailable invite, not a connection error (DIV-183)', async () => {
+    // The service refuses it with 400, which used to reach the page as a technical failure.
+    const gateway = createFakeInvitePreviewGateway({ failWith: new Error('400') });
+    renderInvite(gateway, '/invite/nao-existe-e2e-01', { locale: 'pt-BR' });
+    expect(await screen.findByRole('heading', { name: 'Este convite não está mais disponível' })).toBeTruthy();
+    expect(gateway.calls).toEqual([]);
   });
 
   it('[RF-IDF-CONVITE-011] C02 token inexistente não revela nada', async () => {

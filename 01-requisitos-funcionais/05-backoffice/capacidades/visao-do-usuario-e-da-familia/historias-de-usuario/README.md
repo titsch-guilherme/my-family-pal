@@ -120,11 +120,11 @@ Cenário: Alimentação da família
 
 Cenário: Dados de saúde escondidos
   Quando "Bia" abre "Marina" na aba "Alimentação"
-  Então a meta de macros, as restrições e o diário aparecem como "Dado de saúde escondido" com o botão "Revelar"
+  Então a meta de macros, as restrições e o diário aparecem como "Dado de saúde escondido" com o botão "Revelar dados sensíveis"
 
 Cenário: Saúde e exercícios
   Quando "Bia" abre "Marina" na aba "Saúde"
-  Então o plano de treino, os objetivos e o progresso aparecem escondidos, com o botão "Revelar"
+  Então o plano de treino, os objetivos e o progresso aparecem escondidos, com o botão "Revelar dados sensíveis"
 
 Cenário: Só leitura
   Então a ficha não tem campos editáveis: alterar dados de membros é feito pela API de gestão ou pelo MCP (RF-BKO-API-003 a -005, -009)
@@ -151,7 +151,7 @@ Cenário: Conteúdo de conversa nunca aparece
 
 ```gherkin
 Cenário: Revelar
-  Quando "Bia" clica em "Revelar" na meta de macros de "Marina" e escolhe o motivo "Atendimento: meta errada"
+  Quando "Bia" clica em "Revelar dados sensíveis" na meta de macros de "Marina" e escolhe o motivo "Atendimento: meta errada"
   Então os dados de saúde de "Marina" ficam visíveis para "Bia" por 30 minutos
   E a revelação entra na trilha com o motivo e o que foi revelado
 
@@ -161,7 +161,7 @@ Cenário: Dependente
 
 Cenário: Papel Leitura
   Dado que o operador tem só o papel "Leitura"
-  Então o botão "Revelar" não aparece
+  Então o botão "Revelar dados sensíveis" não aparece
 
 Cenário: Prazo vencido
   Dado que se passaram 30 minutos da revelação

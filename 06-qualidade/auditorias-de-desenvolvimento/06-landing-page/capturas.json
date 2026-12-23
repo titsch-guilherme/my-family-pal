@@ -382,14 +382,61 @@
       "rfs": [
         "RF-LND-INEXISTENTE-001"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-LND-INEXISTENTE-001:C01",
+        "RF-LND-INEXISTENTE-001:C02"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Endereço inexistente",
       "roteiro": "pagina-nao-encontrada",
-      "dados": "landing local com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "53b7072",
-      "capturado_em": "2026-12-11T12:40:41",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3300: servidor desta worktree (pid 19085)",
+      "sha": "bc318c0e4",
+      "capturado_em": "2026-12-23T18:49:13",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-pagina-nao-encontrada-en-us-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Landing404",
+      "estado": "en-US",
+      "rfs": [
+        "RF-LND-INEXISTENTE-001"
+      ],
+      "criterios": [
+        "RF-LND-INEXISTENTE-001:C01",
+        "RF-LND-INEXISTENTE-001:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Endereço inexistente sem prefixo: 404 em en-US",
+      "roteiro": "pagina-nao-encontrada-en-us",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3300: servidor desta worktree (pid 19085)",
+      "sha": "bc318c0e4",
+      "capturado_em": "2026-12-23T18:49:18",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-pagina-nao-encontrada-en-us-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Landing404",
+      "estado": "en-US",
+      "rfs": [
+        "RF-LND-INEXISTENTE-001"
+      ],
+      "criterios": [
+        "RF-LND-INEXISTENTE-001:C01",
+        "RF-LND-INEXISTENTE-001:C02"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Endereço inexistente sem prefixo: 404 em en-US",
+      "roteiro": "pagina-nao-encontrada-en-us",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3300: servidor desta worktree (pid 19085)",
+      "sha": "bc318c0e4",
+      "capturado_em": "2026-12-23T18:49:20",
       "origem": "playwright"
     },
     {
@@ -401,14 +448,17 @@
       "rfs": [
         "RF-LND-INEXISTENTE-001"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-LND-INEXISTENTE-001:C01",
+        "RF-LND-INEXISTENTE-001:C02"
+      ],
       "tamanho": "large",
       "tema": "claro",
       "descricao": "Endereço inexistente",
       "roteiro": "pagina-nao-encontrada",
-      "dados": "landing local com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "53b7072",
-      "capturado_em": "2026-12-11T12:40:43",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3300: servidor desta worktree (pid 19085)",
+      "sha": "bc318c0e4",
+      "capturado_em": "2026-12-23T18:49:15",
       "origem": "playwright"
     },
     {
@@ -426,9 +476,9 @@
       "tema": "claro",
       "descricao": "Como excluir a conta e os dados",
       "roteiro": "excluir-conta",
-      "dados": "landing local com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "53b7072",
-      "capturado_em": "2026-12-11T12:40:37",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3300: servidor desta worktree (pid 19085)",
+      "sha": "44e137e04",
+      "capturado_em": "2026-12-23T18:44:11",
       "origem": "playwright"
     },
     {
@@ -446,9 +496,55 @@
       "tema": "claro",
       "descricao": "Como excluir a conta e os dados",
       "roteiro": "excluir-conta",
-      "dados": "landing local com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "53b7072",
-      "capturado_em": "2026-12-11T12:40:39",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3300: servidor desta worktree (pid 19085)",
+      "sha": "44e137e04",
+      "capturado_em": "2026-12-23T18:44:13",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-inicio-aceito-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "LandingInicio",
+      "estado": "lista-de-espera",
+      "rfs": [
+        "RF-LND-COOKIES-001",
+        "RF-LND-COOKIES-002"
+      ],
+      "criterios": [
+        "RF-LND-COOKIES-001:C03",
+        "RF-LND-COOKIES-002:C03"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Página completa depois de aceitar a medição, aberta de novo: sem aviso",
+      "roteiro": "inicio-aceito",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3300: servidor desta worktree (pid 19085)",
+      "sha": "bc318c0e4",
+      "capturado_em": "2026-12-23T18:48:59",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-inicio-aceito-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "LandingInicio",
+      "estado": "lista-de-espera",
+      "rfs": [
+        "RF-LND-COOKIES-001",
+        "RF-LND-COOKIES-002"
+      ],
+      "criterios": [
+        "RF-LND-COOKIES-001:C03",
+        "RF-LND-COOKIES-002:C03"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Página completa depois de aceitar a medição, aberta de novo: sem aviso",
+      "roteiro": "inicio-aceito",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3300: servidor desta worktree (pid 19085)",
+      "sha": "bc318c0e4",
+      "capturado_em": "2026-12-23T18:49:03",
       "origem": "playwright"
     },
     {
@@ -461,14 +557,18 @@
         "RF-LND-COOKIES-001",
         "RF-LND-COOKIES-002"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-LND-COOKIES-001:C01",
+        "RF-LND-COOKIES-001:C02",
+        "RF-LND-COOKIES-002:C01"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Primeira visita: aviso de cookies aberto",
       "roteiro": "inicio-consentimento",
-      "dados": "landing local com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "53b7072",
-      "capturado_em": "2026-12-11T12:39:55",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3300: servidor desta worktree (pid 19085)",
+      "sha": "bc318c0e4",
+      "capturado_em": "2026-12-23T18:48:37",
       "origem": "playwright"
     },
     {
@@ -481,14 +581,18 @@
         "RF-LND-COOKIES-001",
         "RF-LND-COOKIES-002"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-LND-COOKIES-001:C01",
+        "RF-LND-COOKIES-001:C02",
+        "RF-LND-COOKIES-002:C01"
+      ],
       "tamanho": "large",
       "tema": "claro",
       "descricao": "Primeira visita: aviso de cookies aberto",
       "roteiro": "inicio-consentimento",
-      "dados": "landing local com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "53b7072",
-      "capturado_em": "2026-12-11T12:39:58",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3300: servidor desta worktree (pid 19085)",
+      "sha": "bc318c0e4",
+      "capturado_em": "2026-12-23T18:48:40",
       "origem": "playwright"
     },
     {
@@ -506,9 +610,9 @@
       "tema": "claro",
       "descricao": "Página inicial em en-US (idioma primário)",
       "roteiro": "inicio-en-us",
-      "dados": "landing local com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "53b7072",
-      "capturado_em": "2026-12-11T12:40:16",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3300: servidor desta worktree (pid 19085)",
+      "sha": "44e137e04",
+      "capturado_em": "2026-12-23T18:43:50",
       "origem": "playwright"
     },
     {
@@ -526,9 +630,9 @@
       "tema": "claro",
       "descricao": "Página inicial em en-US (idioma primário)",
       "roteiro": "inicio-en-us",
-      "dados": "landing local com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "53b7072",
-      "capturado_em": "2026-12-11T12:40:18",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3300: servidor desta worktree (pid 19085)",
+      "sha": "44e137e04",
+      "capturado_em": "2026-12-23T18:43:53",
       "origem": "playwright"
     },
     {
@@ -562,9 +666,9 @@
       "tema": "claro",
       "descricao": "Página inicial em pt-BR no modo lista de espera (estado de lançamento)",
       "roteiro": "inicio-lista-de-espera",
-      "dados": "landing local com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "53b7072",
-      "capturado_em": "2026-12-11T12:39:45",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3300: servidor desta worktree (pid 19085)",
+      "sha": "44e137e04",
+      "capturado_em": "2026-12-23T18:43:17",
       "origem": "playwright"
     },
     {
@@ -598,9 +702,9 @@
       "tema": "claro",
       "descricao": "Página inicial em pt-BR no modo lista de espera (estado de lançamento)",
       "roteiro": "inicio-lista-de-espera",
-      "dados": "landing local com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "53b7072",
-      "capturado_em": "2026-12-11T12:39:50",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3300: servidor desta worktree (pid 19085)",
+      "sha": "44e137e04",
+      "capturado_em": "2026-12-23T18:43:22",
       "origem": "playwright"
     },
     {
@@ -634,9 +738,9 @@
       "tema": "claro",
       "descricao": "Página inicial em pt-BR no modo lista de espera (estado de lançamento)",
       "roteiro": "inicio-lista-de-espera",
-      "dados": "landing local com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "53b7072",
-      "capturado_em": "2026-12-11T12:39:52",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3300: servidor desta worktree (pid 19085)",
+      "sha": "44e137e04",
+      "capturado_em": "2026-12-23T18:43:25",
       "origem": "playwright"
     },
     {
@@ -670,9 +774,9 @@
       "tema": "claro",
       "descricao": "Página inicial em pt-BR no modo lista de espera (estado de lançamento)",
       "roteiro": "inicio-lista-de-espera",
-      "dados": "landing local com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "53b7072",
-      "capturado_em": "2026-12-11T12:39:47",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3300: servidor desta worktree (pid 19085)",
+      "sha": "44e137e04",
+      "capturado_em": "2026-12-23T18:43:20",
       "origem": "playwright"
     },
     {
@@ -690,9 +794,9 @@
       "tema": "claro",
       "descricao": "Painel de preferências aberto pelo rodapé, depois de aceitar a análise",
       "roteiro": "inicio-preferencias",
-      "dados": "landing local com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "53b7072",
-      "capturado_em": "2026-12-11T12:40:01",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3300: servidor desta worktree (pid 19085)",
+      "sha": "bc318c0e4",
+      "capturado_em": "2026-12-23T18:48:43",
       "origem": "playwright"
     },
     {
@@ -710,9 +814,9 @@
       "tema": "claro",
       "descricao": "Painel de preferências aberto pelo rodapé, depois de aceitar a análise",
       "roteiro": "inicio-preferencias",
-      "dados": "landing local com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "53b7072",
-      "capturado_em": "2026-12-11T12:40:04",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3300: servidor desta worktree (pid 19085)",
+      "sha": "bc318c0e4",
+      "capturado_em": "2026-12-23T18:48:46",
       "origem": "playwright"
     },
     {
@@ -722,17 +826,22 @@
       "tela": "LandingInicio",
       "estado": "recusado",
       "rfs": [
+        "RF-LND-COOKIES-001",
+        "RF-LND-COOKIES-002",
         "RF-LND-COOKIES-003",
         "RF-LND-COOKIES-006"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-LND-COOKIES-001:C03",
+        "RF-LND-COOKIES-002:C02"
+      ],
       "tamanho": "compact",
       "tema": "claro",
-      "descricao": "Página completa depois de recusar a medição",
+      "descricao": "Página completa depois de recusar a medição, aberta de novo: sem aviso",
       "roteiro": "inicio-recusado",
-      "dados": "landing local com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "53b7072",
-      "capturado_em": "2026-12-11T12:40:06",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3300: servidor desta worktree (pid 19085)",
+      "sha": "bc318c0e4",
+      "capturado_em": "2026-12-23T18:48:51",
       "origem": "playwright"
     },
     {
@@ -742,17 +851,22 @@
       "tela": "LandingInicio",
       "estado": "recusado",
       "rfs": [
+        "RF-LND-COOKIES-001",
+        "RF-LND-COOKIES-002",
         "RF-LND-COOKIES-003",
         "RF-LND-COOKIES-006"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-LND-COOKIES-001:C03",
+        "RF-LND-COOKIES-002:C02"
+      ],
       "tamanho": "large",
       "tema": "claro",
-      "descricao": "Página completa depois de recusar a medição",
+      "descricao": "Página completa depois de recusar a medição, aberta de novo: sem aviso",
       "roteiro": "inicio-recusado",
-      "dados": "landing local com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "53b7072",
-      "capturado_em": "2026-12-11T12:40:09",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3300: servidor desta worktree (pid 19085)",
+      "sha": "bc318c0e4",
+      "capturado_em": "2026-12-23T18:48:55",
       "origem": "playwright"
     },
     {
@@ -769,9 +883,9 @@
       "tema": "claro",
       "descricao": "Navegador em português abrindo a página en-US: faixa \"Ver em português?\"",
       "roteiro": "inicio-sugestao-idioma",
-      "dados": "landing local com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "53b7072",
-      "capturado_em": "2026-12-11T12:40:11",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3300: servidor desta worktree (pid 19085)",
+      "sha": "44e137e04",
+      "capturado_em": "2026-12-23T18:43:45",
       "origem": "playwright"
     },
     {
@@ -788,9 +902,9 @@
       "tema": "claro",
       "descricao": "Navegador em português abrindo a página en-US: faixa \"Ver em português?\"",
       "roteiro": "inicio-sugestao-idioma",
-      "dados": "landing local com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "53b7072",
-      "capturado_em": "2026-12-11T12:40:13",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3300: servidor desta worktree (pid 19085)",
+      "sha": "44e137e04",
+      "capturado_em": "2026-12-23T18:43:47",
       "origem": "playwright"
     },
     {
@@ -807,9 +921,9 @@
       "tema": "claro",
       "descricao": "Link de confirmação aberto no prazo (token simulado válido)",
       "roteiro": "espera-confirmado",
-      "dados": "landing local com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "53b7072",
-      "capturado_em": "2026-12-11T12:40:45",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3300: servidor desta worktree (pid 19085)",
+      "sha": "44e137e04",
+      "capturado_em": "2026-12-23T18:44:26",
       "origem": "playwright"
     },
     {
@@ -826,9 +940,9 @@
       "tema": "claro",
       "descricao": "Link de confirmação aberto no prazo (token simulado válido)",
       "roteiro": "espera-confirmado",
-      "dados": "landing local com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "53b7072",
-      "capturado_em": "2026-12-11T12:40:48",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3300: servidor desta worktree (pid 19085)",
+      "sha": "44e137e04",
+      "capturado_em": "2026-12-23T18:44:28",
       "origem": "playwright"
     },
     {
@@ -847,9 +961,9 @@
       "tema": "claro",
       "descricao": "Link de confirmação vencido: inscrever de novo",
       "roteiro": "espera-link-expirado",
-      "dados": "landing local com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "53b7072",
-      "capturado_em": "2026-12-11T12:40:50",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3300: servidor desta worktree (pid 19085)",
+      "sha": "44e137e04",
+      "capturado_em": "2026-12-23T18:44:31",
       "origem": "playwright"
     },
     {
@@ -868,9 +982,9 @@
       "tema": "claro",
       "descricao": "Link de confirmação vencido: inscrever de novo",
       "roteiro": "espera-link-expirado",
-      "dados": "landing local com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "53b7072",
-      "capturado_em": "2026-12-11T12:40:53",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3300: servidor desta worktree (pid 19085)",
+      "sha": "44e137e04",
+      "capturado_em": "2026-12-23T18:44:33",
       "origem": "playwright"
     },
     {
@@ -887,9 +1001,9 @@
       "tema": "claro",
       "descricao": "Saída da lista pelo link do e-mail",
       "roteiro": "espera-saiu-da-lista",
-      "dados": "landing local com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "53b7072",
-      "capturado_em": "2026-12-11T12:40:55",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3300: servidor desta worktree (pid 19085)",
+      "sha": "023c8d5bb",
+      "capturado_em": "2026-12-23T18:47:14",
       "origem": "playwright"
     },
     {
@@ -906,9 +1020,9 @@
       "tema": "claro",
       "descricao": "Saída da lista pelo link do e-mail",
       "roteiro": "espera-saiu-da-lista",
-      "dados": "landing local com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "53b7072",
-      "capturado_em": "2026-12-11T12:40:58",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3300: servidor desta worktree (pid 19085)",
+      "sha": "023c8d5bb",
+      "capturado_em": "2026-12-23T18:47:17",
       "origem": "playwright"
     },
     {
@@ -927,9 +1041,9 @@
       "tema": "claro",
       "descricao": "Política de privacidade",
       "roteiro": "privacidade",
-      "dados": "landing local com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "53b7072",
-      "capturado_em": "2026-12-11T12:40:25",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3300: servidor desta worktree (pid 19085)",
+      "sha": "44e137e04",
+      "capturado_em": "2026-12-23T18:44:01",
       "origem": "playwright"
     },
     {
@@ -948,9 +1062,9 @@
       "tema": "claro",
       "descricao": "Política de privacidade",
       "roteiro": "privacidade",
-      "dados": "landing local com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "53b7072",
-      "capturado_em": "2026-12-11T12:40:28",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3300: servidor desta worktree (pid 19085)",
+      "sha": "44e137e04",
+      "capturado_em": "2026-12-23T18:44:03",
       "origem": "playwright"
     },
     {
@@ -969,9 +1083,9 @@
       "tema": "claro",
       "descricao": "Termos de uso",
       "roteiro": "termos",
-      "dados": "landing local com adaptadores simulados (dev.fakeAdapters) · localhost:3300: servidor desta worktree (pid 98837)",
-      "sha": "e8cced1a1",
-      "capturado_em": "2026-12-17T00:21:19",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3300: servidor desta worktree (pid 19085)",
+      "sha": "44e137e04",
+      "capturado_em": "2026-12-23T18:44:06",
       "origem": "playwright"
     },
     {
@@ -990,9 +1104,9 @@
       "tema": "claro",
       "descricao": "Termos de uso",
       "roteiro": "termos",
-      "dados": "landing local com adaptadores simulados (dev.fakeAdapters) · localhost:3300: servidor desta worktree (pid 98837)",
-      "sha": "e8cced1a1",
-      "capturado_em": "2026-12-17T00:21:21",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3300: servidor desta worktree (pid 19085)",
+      "sha": "44e137e04",
+      "capturado_em": "2026-12-23T18:44:08",
       "origem": "playwright"
     },
     {
@@ -1018,9 +1132,55 @@
       "tema": "claro",
       "descricao": "Página de recursos no modo lista de espera",
       "roteiro": "recursos",
-      "dados": "landing local com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "53b7072",
-      "capturado_em": "2026-12-11T12:40:20",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3300: servidor desta worktree (pid 19085)",
+      "sha": "44e137e04",
+      "capturado_em": "2026-12-23T18:43:55",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-recursos-consentimento-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "LandingRecursos",
+      "estado": "consentimento",
+      "rfs": [
+        "RF-LND-COOKIES-001",
+        "RF-LND-COOKIES-002"
+      ],
+      "criterios": [
+        "RF-LND-COOKIES-001:C02",
+        "RF-LND-COOKIES-002:C04"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Navegou sem responder ao aviso: ele volta na próxima página",
+      "roteiro": "recursos-consentimento",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3300: servidor desta worktree (pid 19085)",
+      "sha": "bc318c0e4",
+      "capturado_em": "2026-12-23T18:49:06",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-recursos-consentimento-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "LandingRecursos",
+      "estado": "consentimento",
+      "rfs": [
+        "RF-LND-COOKIES-001",
+        "RF-LND-COOKIES-002"
+      ],
+      "criterios": [
+        "RF-LND-COOKIES-001:C02",
+        "RF-LND-COOKIES-002:C04"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Navegou sem responder ao aviso: ele volta na próxima página",
+      "roteiro": "recursos-consentimento",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3300: servidor desta worktree (pid 19085)",
+      "sha": "bc318c0e4",
+      "capturado_em": "2026-12-23T18:49:10",
       "origem": "playwright"
     },
     {
@@ -1046,11 +1206,11 @@
       "tema": "claro",
       "descricao": "Página de recursos no modo lista de espera",
       "roteiro": "recursos",
-      "dados": "landing local com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "53b7072",
-      "capturado_em": "2026-12-11T12:40:23",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3300: servidor desta worktree (pid 19085)",
+      "sha": "44e137e04",
+      "capturado_em": "2026-12-23T18:43:58",
       "origem": "playwright"
     }
   ],
-  "atualizado": "2026-12-17T00:21:21"
+  "atualizado": "2026-12-23T18:49:20"
 }

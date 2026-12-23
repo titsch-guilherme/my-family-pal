@@ -3,7 +3,7 @@ id: CODIGO-SERVICOS-API-AGENTE
 status: proposto
 deriva_de: [04-componentes/api-agente, ADR-0030, ADR-0033, ADR-0007]
 afeta: [api-agente]
-atualizado: 2026-12-07
+atualizado: 2026-12-23
 ---
 
 # api-agente
@@ -15,4 +15,50 @@ Código do assistente. Ficha: [`04-componentes/api-agente`](../../../04-componen
 
 ## Stack
 
-Node 26.14.0, TypeScript 7.0.2 e **Fastify 5.12.8**, arquitetura hexagonal ([ADR-0033](../../../03-arquitetura/01-sistema/02-decisoes-adr/0033-microsservicos-fastify-hexagonal.md), seção "api-agente"). É um **servidor HTTP em container**, com o contrato do AgentCore (`POST /invocations`, `GET /ping`, porta **8080**), executável em Lambda via Lambda Web Adapter no plano B ([ADR-0007](../../../03-arquitetura/01-sistema/02-decisoes-adr/0007-compute-api-agente.md)). Pacote do workspace pnpm (`@mfp/api-agente`, `servicos/api-agente` em `pnpm-workspace.yaml`), ainda por criar. Fica **isolado**: não importa código de nenhum serviço CQRS e não usa o plugin de autenticação por claims do API Gateway do `@mfp/service-kit`; reutiliza só as partes genéricas (logger, correlação, erros RFC 9457) e `@mfp/contracts`.
+Node 26.14.0, TypeScript 7.0.2 e **Fastify 5.12.8**, arquitetura hexagonal ([ADR-0033](../../../03-arquitetura/01-sistema/02-decisoes-adr/0033-microsservicos-fastify-hexagonal.md), seção "api-agente"). É um **servidor HTTP em container**, com o contrato do AgentCore (`POST /invocations`, `GET /ping`, porta **8080**), que também sai como pacote Lambda com resposta em streaming, o plano B que roda hoje ([ADR-0007](../../../03-arquitetura/01-sistema/02-decisoes-adr/0007-compute-api-agente.md)). Pacote do workspace pnpm: `@mfp/api-agente`. Fica **isolado**: não importa código de nenhum serviço CQRS e não usa o plugin de autenticação por claims do API Gateway do `@mfp/service-kit`; reutiliza só as partes genéricas (logger, correlação, erros RFC 9457) e `@mfp/contracts`.
+
+## Situação
+
+| Contrato | Situação |
+|---|---|
+| `QRY-GetAssistantStart` | Pronto. Foto e sessão de treino entram com os RFs delas |
+| `CMD-SendMessage`, `CMD-StopResponse` | Prontos para texto e sugestões, com as consultas e as ações listadas abaixo. Foto, resposta por opções e modo treino entram com os RFs deles |
+| `CMD-ResolvePendingAction` | Pronto para confirmações, de uma ação ou de uma lista. Propostas entram com os RFs delas |
+| `QRY-ListConversations`, `QRY-GetConversation`, `CMD-DeleteConversation`, `CMD-DeleteAllConversations` | Prontos |
+| Demais contratos de `codigo/contratos/agent` | A fazer |
+
+Ações: `COMMANDS`, em `scripts/generate-tools.ts`, diz quais commands o assistente usa. Cada um tem o seu cartão em `adapters/outbound/tools`: `confirmations.ts` (o que muda, antes do toque) ou `results.ts` (o que mudou, quando o contrato não pede confirmação). Um command sem cartão impede o serviço de subir. Hoje há as ações da família e a exclusão de alimento, receita e treino; as outras entram com os RFs dos módulos delas.
+
+Uma lista de alterações conta como uma chamada no limite de 8 do ADR-0063: ela vira um cartão só, e sem isso o lote de até 20 da `RN-IA-LIMITES-013` nunca caberia num pedido.
+
+Em `dev`, as pilhas `mfp-dev-svc-agente-data` e `mfp-dev-svc-agente` têm a tabela, a função e a API. Falta o modelo: até ele entrar, o assistente responde que está indisponível e o web-app não o mostra (`hiddenModules`). Em `prod` não há nada.
+
+## Comandos
+
+```sh
+pnpm --filter @mfp/api-agente run "/^(typecheck|test|build)$/"
+pnpm local:up --only servico-identidade-familia   # serviços e borda local, num terminal
+pnpm --filter @mfp/api-agente generate:tools       # depois de mudar uma query, um command ou o x-assistant deles
+pnpm --filter @mfp/api-agente generate:texts       # depois de mudar no catálogo um texto dos cartões
+pnpm --filter @mfp/api-agente dev                 # http://localhost:4000/agent/v1/..., noutro (a borda já aponta para a 8080)
+```
+
+`main/lambda.ts` é a entrada da Lambda (`dist/lambda`), a que está na AWS, e `main/runtime.ts` a do container do AgentCore (`dist/container`). `main/server.ts` e `main/local.ts` são só da máquina local: o `build` falha se algo deles chegar ao pacote (ADR-0067).
+
+## Configuração
+
+| Variável | Uso |
+|---|---|
+| `SERVICE_ENV`, `SERVICE_VERSION`, `LOG_LEVEL`, `PSEUDONYM_SECRET`, `PORT` (8080) | Como nos serviços |
+| `TABLE_NAME` | Tabela `mfp-<env>-agente` |
+| `API_BASE_URL` | Origem dos serviços: único endereço que recebe o token do usuário |
+| `COGNITO_USER_POOL_ID`, `COGNITO_CLIENT_IDS` (separados por vírgula) | Validação do token de acesso |
+| `REQUIRED_SCOPE` | `mfp-agent/chat` na AWS. Vazia, o escopo não é cobrado |
+| `ALLOWED_ORIGINS` (separadas por vírgula) | Só na Lambda: origens do web-app que podem ler as respostas |
+| `MODEL_ID` | Perfil de inferência `us.…`; outro valor impede o serviço de subir. Vazio: assistente indisponível |
+| `MODEL_PRICES` | US$ por milhão de tokens: entrada, saída, leitura e escrita de cache. Obrigatória com um modelo |
+| `MODEL_FIELDS` | JSON com opções próprias do modelo (quanto ele raciocina, por exemplo) |
+| `GUARDRAIL_ID`, `GUARDRAIL_VERSION` | Filtro de conteúdo. Obrigatório com um modelo fora do ambiente local |
+| `TURN_TOOL_CALLS`, `TURN_MODEL_CALLS`, `TURN_DURATION_MS`, `TURN_INPUT_TOKENS`, `TURN_OUTPUT_TOKENS` | Limites de um pedido (ADR-0063). Padrão: 8, 6, 60000, 40000, 1000 |
+| `REQUESTS_PER_MINUTE`, `REQUESTS_PER_DAY` | Cota por pessoa (`RNF-AGENTE-CUSTOS-002`). Padrão: 10, 200 |
+| `FAMILY_MONTHLY_USD` | Teto mensal da família (`RNF-CUSTOS-006`). Padrão: 3 |

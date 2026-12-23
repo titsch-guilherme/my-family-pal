@@ -4,7 +4,7 @@ status: gerado
 rf: RF-IA-LIMITES-003
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/confirmacoes-e-limites]
 afeta: [servico-identidade-familia, api-agente]
-atualizado: 2026-12-22
+atualizado: 2026-12-23
 ---
 
 # RF-IA-LIMITES-003 — Autorização final pelo serviço de destino
@@ -18,7 +18,7 @@ Requisito: [RF-IA-LIMITES-003](../../../../01-requisitos-funcionais/04-assistent
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
 | `servico-identidade-familia` | [servico-identidade-familia.md](servico-identidade-familia.md) | a fazer | pronta |
-| `api-agente` | [api-agente.md](api-agente.md) | a fazer | pronta |
+| `api-agente` | [api-agente.md](api-agente.md) | em implementação | pronta |
 
 ## Contratos (costura entre componentes)
 

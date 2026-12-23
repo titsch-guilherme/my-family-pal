@@ -117,7 +117,7 @@ function nutrientsFor(per100: Readonly<Record<string, number>> | undefined, amou
 }
 
 /** QRY-GetFood. */
-export function foodDetail(food: FoodValues, source: Source, family?: FamilyFoodView) {
+export function foodDetail(food: FoodValues, source: Source, menuMeals: ReadonlyArray<string>, family?: FamilyFoodView) {
   return {
     foodId: food.foodId,
     source,
@@ -134,6 +134,7 @@ export function foodDetail(food: FoodValues, source: Source, family?: FamilyFood
     notForDiets: [...food.notForDiets],
     verified: food.verified,
     barcode: food.barcode,
+    menuMeals: [...menuMeals],
     ...(family ? { createdBy: family.createdBy, createdAt: family.createdAt } : {}),
   };
 }
