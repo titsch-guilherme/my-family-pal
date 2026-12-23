@@ -3,7 +3,7 @@ id: REV-LND
 status: ativo
 deriva_de: [01-requisitos-funcionais/06-landing-page, 10-revisoes-de-requisitos/README.md]
 afeta: [01-requisitos-funcionais/06-landing-page, 05-design, 03-arquitetura/01-sistema/02-decisoes-adr]
-atualizado: 2026-12-14
+atualizado: 2026-12-23
 ---
 
 # Revisões — 06-landing-page (`06-landing-page`)
@@ -16,9 +16,9 @@ Registro das auditorias de prontidão e das rodadas de revisão holística do m�
 
 <!-- gerado:inicio -->
 
-_Seção gerada por `revisao_requisitos.py` em 2026-12-14T07:18:57. Não edite à mão._
+_Seção gerada por `revisao_requisitos.py` em 2026-12-23T18:43:11. Não edite à mão._
 
-## Prontidão atual (2026-12-14)
+## Prontidão atual (2026-12-23)
 
 **37 de 42 RFs prontos para desenvolvimento (88.1%)**; 1 artefatos bloqueando.
 

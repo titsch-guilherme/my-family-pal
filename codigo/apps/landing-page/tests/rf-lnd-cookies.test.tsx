@@ -25,6 +25,10 @@ describe('RF-LND-COOKIES-001 aviso', () => {
     // Not a modal: the page stays reachable and the notice sits outside <main>.
     expect(document.querySelector('[aria-modal="true"]')).toBeNull();
     expect(document.getElementById('content')!.contains(notice())).toBe(false);
+    // First in the page: below 840 px it opens the flow above the header instead of covering the hero (DEC-1040).
+    const header = screen.getByRole('banner');
+    expect(notice()!.compareDocumentPosition(header) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(notice()!.parentElement!.className).toContain('lp-consent--notice');
     expect(screen.getByRole('heading', { level: 1 })).toBeTruthy();
   });
 
