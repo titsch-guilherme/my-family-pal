@@ -97,15 +97,15 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | Assistente | `mfp-badge` | `module-saude`, `success`, `warning` | `Badge` | ✓ |
 | Assistente | `mfp-banner` | `info`, `warning` | `Banner` | ✓ |
 | Assistente | `mfp-button` | `danger`, `lg`, `outline`, `primary`, `secondary`, `sm`, `text` | `Button` | ✓ |
-| Assistente | `mfp-chat` | — | `Chat` | falta |
-| Assistente | `mfp-chat-bubble` | `assistant`, `error`, `streaming`, `user` | `ChatBubble` | falta |
+| Assistente | `mfp-chat` | — | `Chat` | ✓ |
+| Assistente | `mfp-chat-bubble` | `assistant`, `error`, `streaming`, `user` | `ChatBubble` | ✓ |
 | Assistente | `mfp-chat-feedback` | — | `ChatFeedback` | falta |
-| Assistente | `mfp-chat-result` | — | `ChatResult` | falta |
-| Assistente | `mfp-chat-status` | — | `ChatStatus` | falta |
+| Assistente | `mfp-chat-result` | — | `ChatResult` | ✓ |
+| Assistente | `mfp-chat-status` | — | `ChatStatus` | ✓ |
 | Assistente | `mfp-checkbox` | — | `Checkbox` | ✓ |
 | Assistente | `mfp-chip` | `suggestion` | `Chip` | ✓ |
-| Assistente | `mfp-composer` | — | `Composer` | falta |
-| Assistente | `mfp-confirm-card` | `destructive`, `resolved` | `ConfirmCard` | falta |
+| Assistente | `mfp-composer` | — | `Composer` | ✓ |
+| Assistente | `mfp-confirm-card` | `destructive`, `resolved` | `ConfirmCard` | ✓ |
 | Assistente | `mfp-empty-state` | — | `EmptyState` | ✓ |
 | Assistente | `mfp-icon-button` | `filled`, `outline`, `tonal` | `IconButton` | ✓ |
 | Assistente | `mfp-list-item` | — | `ListItem` | ✓ |
@@ -235,7 +235,7 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 - **Níveis:** unidade e componente (Vitest + Testing Library) em `tests/`. Onde roda: CI ci-web-app ([estratégia de testes](../../../../06-qualidade/estrategia-de-testes/README.md)).
 - **Camadas:** a coluna Camada vem da tabela **Casos de teste** do RF, aprovada na revisão. Cada caso precisa de um teste nessa camada (no registro, a coluna `Nível` começa pelo nome da camada), e a auditoria de desenvolvimento confere.
 - **Verificar antes do PR:** `pnpm --filter "./apps/web-app/**" run "/^(typecheck|test|lint)$/"` (em `codigo/`) ([comandos de verificação](../../../../07-devops/README.md#comandos-de-verificação-o-mesmo-que-o-ci-roda)).
-- **Registro de validação:** `06-qualidade/validacoes/04-assistente-ia/conversacao/RF-IA-CONVERSA-011.md` (ainda não criado). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-IA-CONVERSA-011 --componentes agente,and,ios,web`. Cada componente preenche as próprias linhas (`Componente` = `web`), acrescenta a execução e, no fim, `revalidar` e `indice 04-assistente-ia --matriz` (`/validar-requisito`).
+- **Registro de validação:** [RF-IA-CONVERSA-011.md](../../../../06-qualidade/validacoes/04-assistente-ia/conversacao/RF-IA-CONVERSA-011.md). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-IA-CONVERSA-011 --componentes agente,and,ios,web`. Cada componente preenche as próprias linhas (`Componente` = `web`), acrescenta a execução e, no fim, `revalidar` e `indice 04-assistente-ia --matriz` (`/validar-requisito`).
 - **Definition of Done:** [template de PR do componente](../../../../.github/PULL_REQUEST_TEMPLATE/web-app.md); marque esta spec como `implementada` com `especificacao.py status`.
 
 ## 8. Base desta spec

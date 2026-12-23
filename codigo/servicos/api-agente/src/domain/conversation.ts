@@ -42,6 +42,8 @@ export interface ConversationSummary {
 }
 
 export interface Conversation extends ConversationSummary {
+  /** The action waiting for a touch, when there is one: another request, a touch or a deletion clears it. */
+  readonly pendingActionId?: string;
   /** Oldest first. */
   readonly messages: readonly Message[];
 }
@@ -51,9 +53,35 @@ export const retentionCutoff = (now: Date): string => new Date(now.getTime() - R
 
 export const isRetained = (updatedAt: string, now: Date): boolean => updatedAt > retentionCutoff(now);
 
-const closePart = (part: MessagePart): MessagePart =>
-  (part.type === 'confirmation' || part.type === 'proposal') && part.state === 'pending' ? { ...part, state: 'expired' } : part;
+/** Most messages `QRY-GetConversation` returns: the newest ones. */
+export const MAX_MESSAGES = 200;
 
-/** A reopened conversation shows its pending confirmations and proposals as closed (RN-IA-CONVERSA-012). */
-export const closePendingCards = (messages: readonly Message[]): Message[] =>
-  messages.map((message) => ({ ...message, parts: message.parts.map(closePart) }));
+const TITLE_LENGTH = 60;
+const PREVIEW_LENGTH = 120;
+
+/** By character, not by UTF-16 unit, so an emoji is never cut in half. */
+const start = (text: string, length: number): string => {
+  const line = [...text.replace(/\s+/g, ' ').trim()];
+  let out = '';
+  for (const character of line) {
+    if (out.length + character.length > length) break;
+    out += character;
+  }
+  return out.trimEnd();
+};
+
+/** Start of the first request (RN-IA-CONVERSA-012). */
+export const titleOf = (firstRequest: string): string => start(firstRequest, TITLE_LENGTH);
+
+export const previewOf = (message: Message): string | undefined => {
+  const text = message.parts.find((part) => part.type === 'text')?.text;
+  return typeof text === 'string' ? start(text, PREVIEW_LENGTH) || undefined : undefined;
+};
+
+/** Longer than any request can take: whoever was answering is gone and nothing else will arrive. */
+const ABANDONED_AFTER_MS = 3 * 60_000;
+
+export const closeAbandoned = (messages: readonly Message[], now: Date): Message[] =>
+  messages.map((message) =>
+    message.state === 'streaming' && now.getTime() - Date.parse(message.createdAt) > ABANDONED_AFTER_MS ? { ...message, state: 'interrupted' } : message,
+  );

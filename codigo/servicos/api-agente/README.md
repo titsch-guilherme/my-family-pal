@@ -21,9 +21,15 @@ Node 26.14.0, TypeScript 7.0.2 e **Fastify 5.12.8**, arquitetura hexagonal ([ADR
 
 | Contrato | Situação |
 |---|---|
-| `QRY-GetAssistantStart` | Pronto. Responde `unavailable` até existir a conversa (`CMD-SendMessage`); foto e sessão de treino entram com os RFs delas |
+| `QRY-GetAssistantStart` | Pronto. Foto e sessão de treino entram com os RFs delas |
+| `CMD-SendMessage`, `CMD-StopResponse` | Prontos para texto e sugestões, com as consultas e as ações listadas abaixo. Foto, resposta por opções e modo treino entram com os RFs deles |
+| `CMD-ResolvePendingAction` | Pronto para confirmações, de uma ação ou de uma lista. Propostas entram com os RFs delas |
 | `QRY-ListConversations`, `QRY-GetConversation`, `CMD-DeleteConversation`, `CMD-DeleteAllConversations` | Prontos |
 | Demais contratos de `codigo/contratos/agent` | A fazer |
+
+Ações: `COMMANDS`, em `scripts/generate-tools.ts`, diz quais commands o assistente usa. Cada um tem o seu cartão em `adapters/outbound/tools`: `confirmations.ts` (o que muda, antes do toque) ou `results.ts` (o que mudou, quando o contrato não pede confirmação). Um command sem cartão impede o serviço de subir. Hoje há as ações da família e a exclusão de alimento, receita e treino; as outras entram com os RFs dos módulos delas.
+
+Uma lista de alterações conta como uma chamada no limite de 8 do ADR-0063: ela vira um cartão só, e sem isso o lote de até 20 da `RN-IA-LIMITES-013` nunca caberia num pedido.
 
 Ainda não há infraestrutura (tabela, runtime, rota `/agent`) em nenhuma conta AWS.
 
@@ -32,6 +38,8 @@ Ainda não há infraestrutura (tabela, runtime, rota `/agent`) em nenhuma conta 
 ```sh
 pnpm --filter @mfp/api-agente run "/^(typecheck|test|build)$/"
 pnpm local:up --only servico-identidade-familia   # serviços e borda local, num terminal
+pnpm --filter @mfp/api-agente generate:tools       # depois de mudar uma query, um command ou o x-assistant deles
+pnpm --filter @mfp/api-agente generate:texts       # depois de mudar no catálogo um texto dos cartões
 pnpm --filter @mfp/api-agente dev                 # http://localhost:4000/agent/v1/..., noutro (a borda já aponta para a 8080)
 ```
 
@@ -46,3 +54,10 @@ pnpm --filter @mfp/api-agente dev                 # http://localhost:4000/agent/
 | `API_BASE_URL` | Origem dos serviços: único endereço que recebe o token do usuário |
 | `COGNITO_USER_POOL_ID`, `COGNITO_CLIENT_IDS` (separados por vírgula) | Validação do token de acesso |
 | `REQUIRED_SCOPE` | `mfp-agent/chat`, quando o pool passar a emitir o escopo. Vazia, o escopo não é cobrado |
+| `MODEL_ID` | Perfil de inferência `us.…`; outro valor impede o serviço de subir. Vazio: assistente indisponível |
+| `MODEL_PRICES` | US$ por milhão de tokens: entrada, saída, leitura e escrita de cache. Obrigatória com um modelo |
+| `MODEL_FIELDS` | JSON com opções próprias do modelo (quanto ele raciocina, por exemplo) |
+| `GUARDRAIL_ID`, `GUARDRAIL_VERSION` | Filtro de conteúdo. Obrigatório com um modelo fora do ambiente local |
+| `TURN_TOOL_CALLS`, `TURN_MODEL_CALLS`, `TURN_DURATION_MS`, `TURN_INPUT_TOKENS`, `TURN_OUTPUT_TOKENS` | Limites de um pedido (ADR-0063). Padrão: 8, 6, 60000, 40000, 1000 |
+| `REQUESTS_PER_MINUTE`, `REQUESTS_PER_DAY` | Cota por pessoa (`RNF-AGENTE-CUSTOS-002`). Padrão: 10, 200 |
+| `FAMILY_MONTHLY_USD` | Teto mensal da família (`RNF-CUSTOS-006`). Padrão: 3 |
