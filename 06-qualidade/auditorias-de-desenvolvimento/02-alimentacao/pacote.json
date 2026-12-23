@@ -355,7 +355,7 @@
     "TEXTO:targets.whoSees": "7852dc10e9c31ce3",
     "TEXTO:targets.whoSeesBody": "37e036ccdfcb84ee",
     "DADOS": "c33cbe47f1fcfb11",
-    "ROTEIRO": "1bb71e93b8049e67",
+    "ROTEIRO": "db47752318223e27",
     "TEXTO:common.back": "dd8e123c1abbe8e1",
     "TEXTO:common.cancel": "7caab2e9843c91ec",
     "TEXTO:common.close": "cbaa13b245368cbc",
@@ -3843,6 +3843,33 @@
       "sha": "8442f7ad",
       "de": "195d524c36f3a2f6",
       "para": "41cb05fc534336ca"
+    },
+    {
+      "item": "TELA:Cardapio",
+      "classe": "decisao",
+      "ref": "DEC-950",
+      "em": "2026-12-23T13:27:10",
+      "sha": "76c443bbd",
+      "de": "06842cddaf072527",
+      "para": "8facc8686c78b1fd"
+    },
+    {
+      "item": "TELA:Receitas",
+      "classe": "decisao",
+      "ref": "DEC-950",
+      "em": "2026-12-23T13:27:11",
+      "sha": "76c443bbd",
+      "de": "195d524c36f3a2f6",
+      "para": "41cb05fc534336ca"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "mecanica",
+      "ref": "DIV-384",
+      "em": "2026-12-23T13:41:11",
+      "sha": "76c443bbd",
+      "de": "1bb71e93b8049e67",
+      "para": "db47752318223e27"
     }
   ]
 }
