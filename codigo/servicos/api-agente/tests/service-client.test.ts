@@ -49,6 +49,13 @@ describe('calls to the services (ADR-0017)', () => {
     expect(down.calls).toHaveLength(2);
   });
 
+  it('treats a cut body like any temporary error', async () => {
+    const answers = [new Response('{"userId":'), Response.json(context(family)), new Response('{'), new Response('{')];
+    const members = new HttpMemberContextReader(new ServiceClient('https://api.example.com', () => Promise.resolve(answers.shift() as Response)));
+    expect((await members.read(caller))?.memberId).toBe('lia');
+    await expect(members.read(caller)).rejects.toMatchObject({ status: 503, code: 'service-unavailable' });
+  });
+
   it.each([401, 403])('does not repeat a %i', async (status) => {
     const { calls, members } = services([status]);
     await expect(members.read(caller)).rejects.toMatchObject({ status });

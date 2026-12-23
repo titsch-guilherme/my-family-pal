@@ -1,6 +1,6 @@
 import { CLAIM_UID, DomainError, UnauthorizedError } from '@mfp/service-kit';
 import { CognitoJwtVerifier } from 'aws-jwt-verify';
-import { FetchError, JwtBaseError } from 'aws-jwt-verify/error';
+import { FetchError, JwtBaseError, WaitPeriodNotYetEndedJwkError } from 'aws-jwt-verify/error';
 import type { AuthenticatedUser, Authenticator, RequestHeaders } from '../../../ports/authenticator.ts';
 
 export interface CognitoAuthConfig {
@@ -34,8 +34,9 @@ export class CognitoAuthenticator implements Authenticator {
     try {
       claims = await this.#verifier.verify(accessToken);
     } catch (error) {
-      // The key endpoint is down: not the person's fault, so not a 401 (it would sign them out).
-      if (error instanceof FetchError) throw new DomainError('auth-unavailable', 'Could not validate the session now.', 503);
+      // The keys cannot be read now (endpoint down, or the back-off after a token with an unknown key): not the person's
+      // fault, so not a 401 (it would sign them out).
+      if (error instanceof FetchError || error instanceof WaitPeriodNotYetEndedJwkError) throw new DomainError('auth-unavailable', 'Could not validate the session now.', 503);
       if (error instanceof JwtBaseError) throw new UnauthorizedError();
       throw error;
     }

@@ -28,7 +28,7 @@ interface Page<T> {
 const encodeCursor = (key: Record<string, unknown>): string => Buffer.from(JSON.stringify([key.SK, key.updatedAt])).toString('base64url');
 
 /** The cursor only carries the position; the partition always comes from the token. */
-const decodeCursor = (cursor: string, PK: string): Record<string, unknown> => {
+const decodeCursor = (cursor: string, PK: string): Key & { readonly updatedAt: string } => {
   try {
     const [SK, updatedAt] = JSON.parse(Buffer.from(cursor, 'base64url').toString('utf8')) as unknown[];
     if (typeof SK === 'string' && SK.startsWith('CONV#') && typeof updatedAt === 'string') return { PK, SK, updatedAt };
@@ -71,6 +71,10 @@ export class DynamoConversationRepository implements ConversationRepository {
 
   async list(userId: string, options: { updatedAfter: string; limit: number; cursor?: string }): Promise<ConversationPage> {
     const PK = userKey(userId);
+    const start = options.cursor ? decodeCursor(options.cursor, PK) : undefined;
+    // The window moved past the cursor since the last page: nothing older is left, and DynamoDB refuses a start key
+    // outside the key condition.
+    if (start && start.updatedAt <= options.updatedAfter) return { items: [] };
     const out = (await this.#client.send(
       new QueryCommand({
         TableName: this.#tableName,
@@ -80,7 +84,7 @@ export class DynamoConversationRepository implements ConversationRepository {
         ScanIndexForward: false,
         ConsistentRead: true,
         Limit: options.limit,
-        ...(options.cursor ? { ExclusiveStartKey: decodeCursor(options.cursor, PK) } : {}),
+        ...(start ? { ExclusiveStartKey: start } : {}),
       }),
     )) as Page<ConversationSummary>;
     return {

@@ -1,5 +1,5 @@
 import { generateKeyPairSync, sign } from 'node:crypto';
-import { FetchError } from 'aws-jwt-verify/error';
+import { FetchError, WaitPeriodNotYetEndedJwkError } from 'aws-jwt-verify/error';
 import { describe, expect, it } from 'vitest';
 import { CognitoAuthenticator, createCognitoVerifier } from '../src/adapters/outbound/auth/cognito-authenticator.ts';
 
@@ -57,9 +57,12 @@ describe('Cognito access token (defense in depth, ADR-0007)', () => {
     await expect(authenticator().authenticate({})).rejects.toMatchObject({ status: 401 });
   });
 
-  it('answers 503, not 401, when the keys cannot be fetched', async () => {
+  it.each([
+    ['cannot be fetched', new FetchError('https://keys', 'down')],
+    ['are in the back-off after an unknown key', new WaitPeriodNotYetEndedJwkError('wait')],
+  ])('answers 503, not 401, when the keys %s', async (_name, failure) => {
     const verifier = createCognitoVerifier({ userPoolId: POOL, clientIds: ['web'], requiredScope: undefined });
-    verifier.verify = () => Promise.reject(new FetchError('https://keys', 'down'));
+    verifier.verify = () => Promise.reject(failure);
     await expect(new CognitoAuthenticator(verifier).authenticate(bearer(token()))).rejects.toMatchObject({ status: 503 });
   });
 });

@@ -27,7 +27,13 @@ export class ServiceClient {
     const url = `${this.#baseUrl}${queryRoutePath({ slug, major: 1, name })}`;
     for (let attempt = 0; ; attempt += 1) {
       const response = await this.#get(url, caller);
-      if (response?.ok) return response.json();
+      if (response?.ok) {
+        // The timeout also covers the body: a cut or invalid one is a temporary error like any other.
+        const body = await response.json().then((value: unknown) => ({ value }), () => undefined);
+        if (body) return body.value;
+        if (attempt >= RETRIES) throw unavailable();
+        continue;
+      }
       await response?.body?.cancel();
       if (response?.status === 404) return undefined;
       if (response?.status === 401) throw new UnauthorizedError();

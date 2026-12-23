@@ -38,6 +38,9 @@ class FakeTable {
     expect(input.ConsistentRead).toBe(true);
     const values = input.ExpressionAttributeValues as Record<string, string>;
     const byDate = input.IndexName === 'byUpdatedAt';
+    if (byDate && input.ExclusiveStartKey && String(input.ExclusiveStartKey.updatedAt) <= (values[':after'] as string)) {
+      throw new Error('ValidationException: The provided starting key is outside the range of the key condition');
+    }
     const field = byDate ? 'updatedAt' : 'SK';
     const found = this.items
       .filter((item) => item.PK === values[':pk'])
@@ -97,6 +100,12 @@ describe('DynamoConversationRepository', () => {
     expect((await repository.list('g', { updatedAfter, limit: 1, cursor: nextCursor })).items[0]?.conversationId).toBe('a');
     expect((await repository.list('m', { updatedAfter, limit: 5, cursor: nextCursor })).items.map((c) => c.conversationId)).toEqual(['c']);
     await expect(repository.list('g', { updatedAfter, limit: 1, cursor: 'x' })).rejects.toMatchObject({ status: 400 });
+  });
+
+  it('ends the list when the retention window passed the cursor between two pages', async () => {
+    const { repository } = setup();
+    const { nextCursor = '' } = await repository.list('g', { updatedAfter, limit: 1 });
+    expect(await repository.list('g', { updatedAfter: '2026-12-08T00:00:00.000Z', limit: 1, cursor: nextCursor })).toEqual({ items: [] });
   });
 
   it('reads every page of messages in order, and nothing for someone else', async () => {
