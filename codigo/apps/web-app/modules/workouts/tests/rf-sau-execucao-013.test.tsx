@@ -34,7 +34,32 @@ describe('RF-SAU-EXECUCAO-013 Carga na unidade do usuário', () => {
     await heading('Pullover com halter');
     // 30,9 lb read back would be 14,02 kg.
     await click('Registrar série');
-    await waitFor(() => expect(sessionOf(fake).exercises[3]!.sets[0]).toMatchObject({ loadKg: 14, reps: 12 }));
+    // The set already had 14 kg before it was logged, so only `completedAt` tells that this is the logged one.
+    await waitFor(() => expect(sessionOf(fake).exercises[3]!.sets[0]!.completedAt).toBeTruthy());
+    expect(sessionOf(fake).exercises[3]!.sets[0]).toMatchObject({ loadKg: 14, reps: 12 });
+  });
+
+  it('[RF-SAU-EXECUCAO-013] C01 Corrigir só as repetições em libras não muda a carga', async () => {
+    await useUnits();
+    const fake = await open('/workouts/session?state=descanso');
+    await heading('Pullover com halter');
+    await click('Corrigir série 1');
+    fireEvent.change(screen.getByRole('textbox', { name: 'Repetições da série 1' }), { target: { value: '11' } });
+    await click('Salvar');
+    await waitFor(() => expect(sessionOf(fake).exercises[3]!.sets[0]).toMatchObject({ loadKg: 14, reps: 11 }));
+  });
+
+  it('[RF-SAU-EXECUCAO-013] C01 Corrigir só as repetições no resumo em libras não muda a carga', async () => {
+    await useUnits();
+    const fake = await open('/workouts/session/summary?state=resumo');
+    await heading('Treino concluído');
+    const section = within(screen.getByRole('heading', { name: /Pullover com halter/ }).closest('section')!);
+    fireEvent.click(section.getByRole('button', { name: /^Corrigir a série 1/ }));
+    fireEvent.change(section.getByLabelText(/Repetições/), { target: { value: '201' } });
+    expect((section.getByRole('button', { name: 'Pronto' }) as HTMLButtonElement).disabled).toBe(true);
+    fireEvent.change(section.getByLabelText(/Repetições/), { target: { value: '11' } });
+    fireEvent.click(section.getByRole('button', { name: 'Pronto' }));
+    await waitFor(() => expect(sessionOf(fake).exercises[3]!.sets[0]).toMatchObject({ loadKg: 14, reps: 11 }));
   });
 
   it('[RF-SAU-EXECUCAO-013] C02 Registrar em libras', async () => {
