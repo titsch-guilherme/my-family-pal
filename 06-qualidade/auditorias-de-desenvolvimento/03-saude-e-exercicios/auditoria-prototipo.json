@@ -1,7 +1,7 @@
 {
   "modulo": "03-saude-e-exercicios",
-  "sha": "1742fe70",
-  "gerado_em": "2026-12-23T18:44:17",
+  "sha": "7b18ad13",
+  "gerado_em": "2026-12-23T18:48:46",
   "tamanhos": [
     "compact",
     "medium",
@@ -220,7 +220,7 @@
     "TreinosPlano": {
       "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/TreinosPlano/TreinosPlano.dc.html",
       "etapa": "3-aprovado",
-      "hash": "87ce5857e9018b8f",
+      "hash": "914bf6b18051d07a",
       "estados": [
         "visaoGeral",
         "dia",
