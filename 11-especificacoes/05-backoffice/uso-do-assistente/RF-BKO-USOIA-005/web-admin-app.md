@@ -7,7 +7,7 @@ rf: RF-BKO-USOIA-005
 componente: web-admin-app
 deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/uso-do-assistente/historias-de-usuario, 10-revisoes-de-requisitos/05-backoffice]
 afeta: [web-admin-app]
-base: ad47d1fede66a269
+base: 7eeb2f45df1d0e19
 atualizado: 2026-12-23
 ---
 
@@ -24,8 +24,8 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-13-r01 (2026-12-13) |
-| Auditoria de prontidão do RF | ⛔ | Telas aprovadas: FichaFamilia (alterada depois da aprovação), UsoDoAssistente (alterada depois da aprovação) |
+| RF aprovado na revisão (sem mudança depois) | ⛔ | aprovado e alterado depois |
+| Auditoria de prontidão do RF | ⛔ | Requisito aprovado: aprovado em 2026-12-13-r01 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (doc: `aprovado`). |
 | Telas em `3-aprovado` | ✅ | FichaFamilia, UsoDoAssistente |
 | Componentes do design system em `3-aprovado` | ✅ | 14 componentes |
 | Fluxos em `3-aprovado` | ✅ | 03-calibrar-assistente |
@@ -68,6 +68,8 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | UsoDoAssistente | medium | NavigationRail | 1 | 4 colunas | — | o próprio |
 | UsoDoAssistente | expanded | NavigationRail | 1 | 4 colunas | — | o próprio |
 | UsoDoAssistente | large | rail expandido (gaveta) | 1 | 4 colunas | — | o próprio |
+
+- FichaFamilia: a medição é anterior ao protótipo atual (rode `auditoria_dev.py consistencia <modulo>` e gere a spec de novo).
 
 **Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
 
@@ -180,12 +182,12 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Tipo | Artefato | Hash |
 |---|---|---|
 | RF | `RF-BKO-USOIA-005` | `431cda98011a153b` |
-| Cenário | `Famílias perto do teto` | `bfa1b6b8bb7908cc` |
+| Cenário | `Famílias perto do teto` | `03b0ef806cd44562` |
 | Cenário | `Na ficha da família` | `560b785d67716054` |
 | Cenário | `Sem conteúdo de conversa` | `dfbe489e0c2b15e4` |
 | RN | `RN-BKO-USOIA-008` | `ce5d128e27436698` |
 | Contrato | `codigo/contratos/agent/admin/queries/AdminGetAssistantUsage.v1.json` | `4ab1ee6457951367` |
-| Tela | `backoffice/FichaFamilia` | `ab77f525dabdc9df` |
+| Tela | `backoffice/FichaFamilia` | `734932175d52b998` |
 | Tela | `backoffice/UsoDoAssistente` | `d5494f47e3f7b37d` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
@@ -215,3 +217,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-23 | criada | gerada a partir do RF aprovado |
+| 2026-12-23 | base alterada | Cenário `Famílias perto do teto` (bfa1b6b8→03b0ef80); Tela `backoffice/FichaFamilia` (ab77f525→73493217) |

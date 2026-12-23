@@ -67,10 +67,10 @@
           </table></div>
           <sc-if value="{{canAct}}"><div class="bko-row">
             <div class="mfp-inline-confirm">
-            <button type="button" class="mfp-button mfp-button--outline" aria-expanded="{{open.promover}}" onClick="{{ask.promover}}">Tornar Marina administradora</button>
+            <button type="button" class="mfp-button mfp-button--outline" aria-expanded="{{open.promover}}" onClick="{{ask.promover}}">Tornar Marina administrador</button>
             <sc-if value="{{s.promover}}">
-            <section class="mfp-inline-confirm__panel" role="dialog" aria-label="Tornar Marina administradora?">
-              <p class="mfp-inline-confirm__title">Tornar Marina administradora?</p>
+            <section class="mfp-inline-confirm__panel" role="dialog" aria-label="Tornar Marina administrador?">
+              <p class="mfp-inline-confirm__title">Tornar Marina administrador?</p>
               <p class="mfp-inline-confirm__body">Marina passa a gerenciar a família junto com Guilherme: convidar, remover e mudar papéis. Dá para desfazer.</p>
               <div class="mfp-field"><label class="mfp-field__label">Motivo</label><select class="mfp-field__input"><option>Pedido do administrador da família (caso 4830)</option><option>Abuso</option><option>Outro</option></select></div>
               <div class="mfp-inline-confirm__actions"><button type="button" class="mfp-button mfp-button--text" onClick="{{cancel}}">Cancelar</button><button type="button" class="mfp-button mfp-button--primary" onClick="{{done.promover}}">Confirmar</button></div>
@@ -214,7 +214,7 @@ class Component extends DCLogic {
     const st = this.state || {};
     const B = window.mfpBko;
     const theme = st.theme || q.get('theme') || 'system';
-    const STATES = [["ficha", "Ficha (Marina selecionada)"], ["membro", "Perfil de Marina com dados ocultos"], ["revelar", "Revelar dados: motivo"], ["revelado", "Dados revelados por 30 min"], ["dependente", "Lia (dependente)"], ["bloquearFamilia", "Bloquear família: confirmação"], ["bloqueada", "Família bloqueada (Desfazer)"], ["promover", "Promover a administradora: confirmação"], ["promovida", "Marina administradora (Desfazer)"], ["cancelarConvite", "Cancelar convite: confirmação"], ["remover", "Remover membro: confirmação com passkey"], ["excecaoTeto", "Exceção de teto do assistente"], ["comExcecao", "Família com exceção de teto"], ["leitura", "Papel Leitura"], ["pausarAssistente", "Pausar o assistente: quem, até quando e motivo"], ["assistentePausado", "Assistente pausado para a família"], ["pausaPessoa", "Assistente pausado só para Guilherme, sem data"], ["retomarAssistente", "Retomar o assistente"], ["pausaSuporte", "Pausa vista pelo Suporte"]];
+    const STATES = [["ficha", "Ficha (Marina selecionada)"], ["membro", "Perfil de Marina com dados ocultos"], ["revelar", "Revelar dados: motivo"], ["revelado", "Dados revelados por 30 min"], ["dependente", "Lia (dependente)"], ["bloquearFamilia", "Bloquear família: confirmação"], ["bloqueada", "Família bloqueada (Desfazer)"], ["promover", "Tornar administrador: confirmação"], ["promovida", "Marina administrador (Desfazer)"], ["cancelarConvite", "Cancelar convite: confirmação"], ["remover", "Remover membro: confirmação com passkey"], ["excecaoTeto", "Exceção de teto do assistente"], ["comExcecao", "Família com exceção de teto"], ["leitura", "Papel Leitura"], ["pausarAssistente", "Pausar o assistente: quem, até quando e motivo"], ["assistentePausado", "Assistente pausado para a família"], ["pausaPessoa", "Assistente pausado só para Guilherme, sem data"], ["retomarAssistente", "Retomar o assistente"], ["pausaSuporte", "Pausa vista pelo Suporte"]];
     const state = st.state || q.get('state') || STATES[0][0];
     const s = {}; STATES.forEach(([id]) => { s[id] = id === state; });
     const papel = st.papel || q.get('papel') || 'admin';
@@ -232,9 +232,9 @@ class Component extends DCLogic {
     const blk = s.bloqueada;
     const M = [
       ['guilherme', 'Guilherme', 'guilherme@exemplo.com', 'Administrador', blk ? 'Bloqueado' : 'Ativo', blk ? bad : ok, 'hoje, 08:12'],
-      ['marina', 'Marina', 'marina@exemplo.com', s.promovida ? 'Administradora' : 'Membro', blk ? 'Bloqueada' : 'Ativa', blk ? bad : ok, 'hoje, 09:58'],
+      ['marina', 'Marina', 'marina@exemplo.com', s.promovida ? 'Administrador' : 'Membro', blk ? 'Bloqueado' : 'Ativo', blk ? bad : ok, 'hoje, 09:58'],
       ['pedro', 'Pedro', 'convite enviado em 12/12', 'Convidado', 'Pendente', wait, '—'],
-      ['ana', 'Ana', 'convite de 28/11', 'Convidada', 'Expirado', wait, '—'],
+      ['ana', 'Ana', 'convite de 28/11', 'Convidado', 'Expirado', wait, '—'],
       ['lia', 'Lia', 'sem conta · responsáveis: Guilherme, Marina', 'Dependente', 'Dependente', info, '—']
     ];
     const selId = lia ? 'lia' : 'marina';
@@ -266,7 +266,7 @@ class Component extends DCLogic {
       pausaAte: quemId === 'familia' ? '20 dez 2026' : 'Sem data final',
       askPausa: go('pausarAssistente'), doPausar: go(quemId === 'familia' ? 'assistentePausado' : 'pausaPessoa'), askRetomar: go('retomarAssistente'), toPausado: go('assistentePausado'),
       askExc: go('excecaoTeto'), toComExc: go('comExcecao'),
-      snack: s.bloqueada ? 'A Família de Guilherme foi bloqueada.' : (s.promovida ? 'Marina agora é administradora.' : (s.comExcecao ? 'Exceção salva: USD 6,00 até 31/01/2027.' : '')),
+      snack: s.bloqueada ? 'A Família de Guilherme foi bloqueada.' : (s.promovida ? 'Marina agora administra a família.' : (s.comExcecao ? 'Exceção salva: USD 6,00 até 31/01/2027.' : '')),
       undo: s.bloqueada || s.promovida };
     return Object.assign({
       theme, themes: B.themes(this, theme), sizes: B.sizes(), nav: B.nav('busca', papel), op: B.op(papel),

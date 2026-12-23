@@ -1,7 +1,7 @@
 {
   "modulo": "05-backoffice",
-  "sha": "74ec56cd4",
-  "data": "2026-12-23T18:35:59",
+  "sha": "0457e2e97",
+  "data": "2026-12-23T19:17:23",
   "pronto": false,
   "bloqueios": 4,
   "secoes": [
@@ -9,16 +9,19 @@
       "chave": "requisitos",
       "titulo": "Requisitos aprovados e sem mudança depois",
       "bloqueios": [
-        "17 RF(s) não prontos: RF-BKO-MCPMEM-003, RF-BKO-ACAO-002, RF-BKO-ACAO-004, RF-BKO-ACAO-005, RF-BKO-ACAO-006, RF-BKO-ACAO-009, RF-BKO-USOIA-001, RF-BKO-USOIA-002…",
-        "5 item(ns) aprovados e alterados depois (nova rodada, ou `recarimbar` se a correção foi mecânica): CAP-BKO-USOIA, ART-TEXTOS, ART-DADOS-EXEMPLO, backoffice/FichaFamilia, backoffice/UsoDoAssistente"
+        "5 RF(s) não prontos: RF-BKO-ACAO-005, RF-BKO-USOIA-001, RF-BKO-USOIA-005, RF-BKO-VISAO-004, RF-BKO-VISAO-005",
+        "7 tela(s) ou fluxo(s) aprovados antes de uma mudança do RF (/sincronizar-prototipo), ex.: backoffice/UsoDoAssistente × RF-BKO-USOIA-001; backoffice/UsoDoAssistente × RF-BKO-USOIA-005; backoffice/01-atender-suporte × RF-BKO-ACAO-005",
+        "7 item(ns) aprovados e alterados depois (nova rodada, ou `recarimbar` se a correção foi mecânica): RF-BKO-ACAO-005, RF-BKO-USOIA-001, RF-BKO-USOIA-005, CAP-BKO-USOIA, RF-BKO-VISAO-004, RF-BKO-VISAO-005, CAP-BKO-VISAO"
       ],
       "avisos": [],
-      "resumo": "45 de 62 RFs prontos"
+      "resumo": "57 de 62 RFs prontos"
     },
     {
       "chave": "prototipo",
       "titulo": "Protótipos: auditoria do gabarito (controles nativos, tamanho zero, vazamento, classes, estados)",
-      "bloqueios": [],
+      "bloqueios": [
+        "a auditoria do protótipo é anterior ao protótipo atual de: Operadores (rode de novo)"
+      ],
       "avisos": [],
       "resumo": "332 renderizações em 9 telas"
     },
@@ -27,19 +30,20 @@
       "titulo": "Protótipos: consistência entre tamanhos, estados e telas da capacidade",
       "bloqueios": [],
       "avisos": [
-        "FichaUsuario [tamanho] mudou só em compact, medium (7 estado(s): confirmarBloqueio, confirmarDesbloqueio, encerrarSessoes, exportar, excluir, liberarMcp…); expanded, large iguais à base",
+        "FichaUsuario [parcial] `mfp-badge` \"Ativa\": saiu em FichaUsuario: confirmarBloqueio@compact, confirmarBloqueio@expanded, confirmarBloqueio@large, confirmarBloqueio@medium, encerrarSessoes@compact, encerrarSessoes@expanded (+26); continua como era em FichaFamilia: assistentePausado@compact, assistentePausado@expanded, assistentePausado@large, assistentePausado@medium, pausaPessoa@compact, pausaPessoa@expanded (+14)",
+        "FichaFamilia [parcial] `mfp-badge` \"Ativo\": 1× → 2×, ou com outra forma em FichaFamilia: bloquearFamilia@compact, bloquearFamilia@expanded, bloquearFamilia@large, bloquearFamilia@medium, cancelarConvite@compact, cancelarConvite@expanded (+46); continua como era em Busca: leitura@compact, leitura@expanded, leitura@large, leitura@medium, resultados@compact, resultados@expanded (+2)",
+        "FichaFamilia [parcial] `mfp-badge` \"Bloqueado\": 1× → 2×, ou com outra forma em FichaFamilia: bloqueada@compact, bloqueada@expanded, bloqueada@large, bloqueada@medium; continua como era em Busca: leitura@compact, leitura@expanded, leitura@large, leitura@medium, resultados@compact, resultados@expanded (+2)",
+        "FichaFamilia [parcial] `mfp-field` \"Motivo\": largura/posição/fonte (6, 13, 16) → (6, 12, 16) (vigésimos da tela, px) em FichaFamilia: remover@expanded; continua como era em FichaFamilia: bloquearFamilia@expanded",
+        "FichaUsuario [tamanho] mudou só em compact, medium (2 estado(s): liberarMcp, retirarMcp); expanded, large iguais à base",
         "Lotes [tamanho] mudou só em compact, medium (1 estado(s): desfazer); expanded, large iguais à base",
         "Operadores [tamanho] mudou só em compact, medium (2 estado(s): mudarPapel, desativar); expanded, large iguais à base"
       ],
-      "resumo": "336 células em 9 telas"
+      "resumo": "332 células em 9 telas"
     },
     {
       "chave": "textos",
       "titulo": "Catálogo de textos completo",
-      "bloqueios": [
-        "1 texto(s) visíveis nos protótipos fora do catálogo de textos (lista em auditoria-prototipo.json, `textos_fora`)",
-        "5 texto(s) de cenário fora do catálogo, ex.: RF-BKO-ACAO-005: \"Promover\" não está no catálogo de textos (pt-BR)"
-      ],
+      "bloqueios": [],
       "avisos": [
         "RF-BKO-ACESSO-001: \"Use uma passkey com biometria ou PIN\" não aparece em nenhum protótipo do módulo (telas do RF: Entrar)",
         "RF-BKO-ACESSO-001: \"Usar outro método\" não aparece em nenhum protótipo do módulo (telas do RF: Entrar)",

@@ -7,7 +7,7 @@ rf: RF-BKO-VISAO-005
 componente: web-admin-app
 deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/visao-do-usuario-e-da-familia/historias-de-usuario, 10-revisoes-de-requisitos/05-backoffice]
 afeta: [web-admin-app]
-base: efc4636fbbd678cb
+base: 48fc9d0396bdc086
 atualizado: 2026-12-23
 ---
 
@@ -25,7 +25,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 | Verificação | Situação | Detalhe |
 |---|---|---|
 | RF aprovado na revisão (sem mudança depois) | ⛔ | aprovado e alterado depois |
-| Auditoria de prontidão do RF | ⛔ | Requisito aprovado: aprovado em 2026-12-13-r01 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (doc: `aprovado`).; Telas aprovadas: FichaFamilia (alterada depois da aprovação) |
+| Auditoria de prontidão do RF | ⛔ | Requisito aprovado: aprovado em 2026-12-13-r01 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (doc: `aprovado`). |
 | Telas em `3-aprovado` | ✅ | FichaFamilia |
 | Componentes do design system em `3-aprovado` | ✅ | 12 componentes |
 | Fluxos em `3-aprovado` | ✅ | 01-atender-suporte |
@@ -62,6 +62,8 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | FichaFamilia | medium | NavigationRail | 1 | 2 colunas | — | o próprio |
 | FichaFamilia | expanded | NavigationRail | 1 | 2 colunas | — | o próprio |
 | FichaFamilia | large | rail expandido (gaveta) | 2 (lado a lado) | 2 colunas | — | o próprio |
+
+- FichaFamilia: a medição é anterior ao protótipo atual (rode `auditoria_dev.py consistencia <modulo>` e gere a spec de novo).
 
 **Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
 
@@ -159,7 +161,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Revelar` | `18f7c1fd4f7ea166` |
 | RN | `RN-BKO-VISAO-005` | `bb194920c6879128` |
 | Contrato | `codigo/contratos/family/admin/commands/AdminRevealSensitiveData.v1.json` | `33ad5b577361d68c` |
-| Tela | `backoffice/FichaFamilia` | `ab77f525dabdc9df` |
+| Tela | `backoffice/FichaFamilia` | `734932175d52b998` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
@@ -187,3 +189,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 |---|---|---|
 | 2026-12-23 | criada | gerada a partir do RF aprovado |
 | 2026-12-23 | base alterada | Cenário `Papel Leitura` (e9fd9284→ccc8f77e); Cenário `Revelar` (3b067c8c→18f7c1fd) |
+| 2026-12-23 | base alterada | Tela `backoffice/FichaFamilia` (ab77f525→73493217) |

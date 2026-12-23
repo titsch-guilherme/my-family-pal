@@ -1,7 +1,7 @@
 {
   "modulo": "05-backoffice",
-  "sha": "74ec56cd4",
-  "gerado_em": "2026-12-23T18:34:15",
+  "sha": "0457e2e97",
+  "gerado_em": "2026-12-23T19:04:33",
   "tamanhos": [
     "compact",
     "medium",
@@ -80,7 +80,7 @@
     "FichaFamilia": {
       "prototipo": "05-design/telas/3-aprovado/backoffice/FichaFamilia/FichaFamilia.dc.html",
       "etapa": "3-aprovado",
-      "hash": "d1b67de01e54477e",
+      "hash": "844ffc4df0d57d5f",
       "estados": [
         "ficha",
         "membro",
@@ -105,23 +105,18 @@
       "renderizacoes": 76,
       "achados": [],
       "aceitos": [],
-      "textos_fora": [
-        {
-          "texto": "Convidada",
-          "estado": "ficha"
-        }
-      ],
+      "textos_fora": [],
       "textos": {
         "catalogo": 153,
-        "dado": 11,
-        "fora": 1
+        "dado": 10,
+        "fora": 0
       },
       "bloqueios": 0
     },
     "FichaUsuario": {
       "prototipo": "05-design/telas/3-aprovado/backoffice/FichaUsuario/FichaUsuario.dc.html",
       "etapa": "3-aprovado",
-      "hash": "e4aa364685da501a",
+      "hash": "84bc558a04100204",
       "estados": [
         "ficha",
         "confirmarBloqueio",
@@ -145,7 +140,7 @@
       "aceitos": [],
       "textos_fora": [],
       "textos": {
-        "catalogo": 119,
+        "catalogo": 118,
         "dado": 13,
         "fora": 0
       },
@@ -179,7 +174,7 @@
     "Operadores": {
       "prototipo": "05-design/telas/3-aprovado/backoffice/Operadores/Operadores.dc.html",
       "etapa": "3-aprovado",
-      "hash": "276945d397274b1b",
+      "hash": "fde5e66f47ba6a7c",
       "estados": [
         "lista",
         "convidar",
@@ -265,9 +260,9 @@
       "estado": 0
     },
     "textos": {
-      "catalogo": 831,
-      "dado": 63,
-      "fora": 1
+      "catalogo": 830,
+      "dado": 62,
+      "fora": 0
     }
   }
 }

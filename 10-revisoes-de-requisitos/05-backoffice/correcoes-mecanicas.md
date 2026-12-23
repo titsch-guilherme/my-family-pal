@@ -1,0 +1,19 @@
+---
+id: REV-BKO-CORRECOES-MECANICAS
+status: registro
+deriva_de: [08-governanca/backlog/divergencias.md, 08-governanca/atas-e-decisoes/decisoes-de-implementacao.md]
+afeta: [10-revisoes-de-requisitos/05-backoffice/estado.json]
+atualizado: 2026-12-23
+---
+
+# Correções mecânicas — 05-backoffice
+
+Itens aprovados que mudaram só para obedecer a algo já aprovado, sem escolha nova (`AGENTS.md`, seção 7, regra 21). A aprovação continuou valendo, sem rodada. O responsável lê esta lista depois e pode desfazer qualquer linha: basta dizer qual, e o item volta para uma rodada (`revisao_requisitos.py reabrir`).
+
+| Data | Item | Divergência | Regra que já decidia | O que mudou | Hash |
+|---|---|---|---|---|---|
+| 2026-12-23 | Tela backoffice/FichaFamilia | DIV-514 | DEC-054: correção mecânica; o app não guarda gênero e vale o texto do catálogo (DIV-017) | Textos sem gênero para pessoas em três telas do backoffice | `ab77f525` → `73493217` |
+| 2026-12-23 | Tela backoffice/FichaUsuario | DIV-514 | DEC-054: correção mecânica; o app não guarda gênero e vale o texto do catálogo (DIV-017) | Textos sem gênero para pessoas em três telas do backoffice | `34996b39` → `3391510e` |
+| 2026-12-23 | Tela backoffice/Operadores | DIV-514 | DEC-054: correção mecânica; o app não guarda gênero e vale o texto do catálogo (DIV-017) | Textos sem gênero para pessoas em três telas do backoffice | `a4ef80a1` → `67f51870` |
+| 2026-12-23 | Artefato ART-TEXTOS | DIV-513 | DEC-054: correção mecânica; textos e dados vêm dos protótipos aprovados do 05 | Entraram os textos e os dados de exemplo do backoffice; nada de outro módulo mudou | `85ea55f4` → `55d1ecf8` |
+| 2026-12-23 | Artefato ART-DADOS-EXEMPLO | DIV-513 | DEC-054: correção mecânica; textos e dados vêm dos protótipos aprovados do 05 | Entraram os textos e os dados de exemplo do backoffice; nada de outro módulo mudou | `aa1e453f` → `b56dcd88` |

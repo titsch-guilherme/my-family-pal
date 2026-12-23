@@ -7,7 +7,7 @@ rf: RF-BKO-USOIA-001
 componente: web-admin-app
 deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/uso-do-assistente/historias-de-usuario, 10-revisoes-de-requisitos/05-backoffice]
 afeta: [web-admin-app]
-base: 3929dbbc7c9da852
+base: 0c674d6f5cd96525
 atualizado: 2026-12-23
 ---
 
@@ -24,8 +24,8 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-13-r01 (2026-12-13) |
-| Auditoria de prontidão do RF | ⛔ | Telas aprovadas: UsoDoAssistente (alterada depois da aprovação) |
+| RF aprovado na revisão (sem mudança depois) | ⛔ | aprovado e alterado depois |
+| Auditoria de prontidão do RF | ⛔ | Requisito aprovado: aprovado em 2026-12-13-r01 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (doc: `aprovado`). |
 | Telas em `3-aprovado` | ✅ | UsoDoAssistente |
 | Componentes do design system em `3-aprovado` | ✅ | 11 componentes |
 | Fluxos em `3-aprovado` | ✅ | 03-calibrar-assistente |
@@ -155,7 +155,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 |---|---|---|
 | RF | `RF-BKO-USOIA-001` | `ac56d30fa5101d2b` |
 | Cenário | `Leitura não pode alterar` | `91ee0c224246488b` |
-| Cenário | `Tela de parâmetros` | `0cef09e3d863c881` |
+| Cenário | `Tela de parâmetros` | `93989c26773a5c3c` |
 | RN | `RN-BKO-USOIA-001` | `b36b5a34cf4063fd` |
 | Contrato | `codigo/contratos/agent/admin/queries/AdminGetAssistantUsageSettings.v1.json` | `a8b3f0394e508eaa` |
 | Tela | `backoffice/UsoDoAssistente` | `d5494f47e3f7b37d` |
@@ -184,3 +184,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-23 | criada | gerada a partir do RF aprovado |
+| 2026-12-23 | base alterada | Cenário `Tela de parâmetros` (0cef09e3→93989c26) |

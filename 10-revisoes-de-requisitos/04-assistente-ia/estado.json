@@ -1,6 +1,6 @@
 {
   "modulo": "04-assistente-ia",
-  "atualizado": "2026-12-22T21:59:17",
+  "atualizado": "2026-12-23T19:06:38",
   "itens": {
     "MOD:04-assistente-ia": {
       "tipo": "MOD",
@@ -229,6 +229,20 @@
           "hash": "aa1e453f269bcfda",
           "hash_anterior": "94493612267f8036",
           "feedback": "correção mecânica (DEC-315: painel do Início aprovado na r11 do 07); DIV-370"
+        },
+        {
+          "rodada": "2026-12-22-r10",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: correção mecânica; textos e dados vêm dos protótipos aprovados do 05",
+          "divergencias": [
+            "DIV-513"
+          ],
+          "hash": "b56dcd8821158d9f",
+          "hash_anterior": "aa1e453f269bcfda",
+          "feedback": "correção mecânica (DEC-054: correção mecânica; textos e dados vêm dos protótipos aprovados do 05); DIV-513"
         }
       ],
       "decisao": "aprovado",
@@ -236,7 +250,7 @@
       "data": "2026-12-22",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "aa1e453f269bcfda"
+      "hash": "b56dcd8821158d9f"
     },
     "PQ:IA-P-07": {
       "tipo": "PQ",

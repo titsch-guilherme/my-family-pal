@@ -1,6 +1,6 @@
 {
   "modulo": "05-backoffice",
-  "atualizado": "2026-12-23T18:24:09",
+  "atualizado": "2026-12-23T19:06:59",
   "itens": {
     "MOD:05-backoffice": {
       "tipo": "MOD",
@@ -1516,14 +1516,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "021b3f27c80029f9"
+        },
+        {
+          "rodada": "2026-12-23-r08",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "39875ab8fe65b62a"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-22-r07",
-      "data": "2026-12-22",
+      "rodada": "2026-12-23-r08",
+      "data": "2026-12-23",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "021b3f27c80029f9"
+      "hash": "39875ab8fe65b62a"
     },
     "RF:RF-BKO-VISAO-001": {
       "tipo": "RF",
@@ -1858,25 +1866,48 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "a91b334eaccc8a28"
+        },
+        {
+          "rodada": "2026-12-23-r08",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "ab77f525dabdc9df"
+        },
+        {
+          "rodada": "2026-12-23-r08",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: correção mecânica; o app não guarda gênero e vale o texto do catálogo (DIV-017)",
+          "divergencias": [
+            "DIV-514"
+          ],
+          "hash": "734932175d52b998",
+          "hash_anterior": "ab77f525dabdc9df",
+          "feedback": "correção mecânica (DEC-054: correção mecânica; o app não guarda gênero e vale o texto do catálogo (DIV-017)); DIV-514"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r02",
-      "data": "2026-12-13",
+      "rodada": "2026-12-23-r08",
+      "data": "2026-12-23",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "a91b334eaccc8a28",
+      "hash": "734932175d52b998",
       "rfs_hash": {
         "RF-BKO-ACAO-002": "ba95e40c8354c8fa",
         "RF-BKO-ACAO-004": "63631d166e574876",
-        "RF-BKO-ACAO-005": "067a5bb1b34beb75",
+        "RF-BKO-ACAO-005": "9bed47f7dc9aa7b7",
         "RF-BKO-ACAO-006": "da3346d365d64f66",
         "RF-BKO-ACAO-009": "0c9652a2e5e6226c",
         "RF-BKO-USOIA-003": "a63a0149c49b8d9e",
-        "RF-BKO-USOIA-005": "8db09d86d45a78ad",
+        "RF-BKO-USOIA-005": "d0824715ee675e5c",
+        "RF-BKO-USOIA-007": "a941c3b7ea9d83f1",
         "RF-BKO-VISAO-003": "1c7d9d93696563ab",
-        "RF-BKO-VISAO-004": "7873dfae13d2da2d",
-        "RF-BKO-VISAO-005": "fa802bf4f5f908d8"
+        "RF-BKO-VISAO-004": "f206f471e2e0e2ef",
+        "RF-BKO-VISAO-005": "ca4eb173315697df"
       }
     },
     "TELA:backoffice/FichaUsuario": {
@@ -1899,6 +1930,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "34996b39d27aad57"
+        },
+        {
+          "rodada": "2026-12-22-r07",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: correção mecânica; o app não guarda gênero e vale o texto do catálogo (DIV-017)",
+          "divergencias": [
+            "DIV-514"
+          ],
+          "hash": "3391510ecc24e5e6",
+          "hash_anterior": "34996b39d27aad57",
+          "feedback": "correção mecânica (DEC-054: correção mecânica; o app não guarda gênero e vale o texto do catálogo (DIV-017)); DIV-514"
         }
       ],
       "decisao": "aprovado",
@@ -1906,7 +1951,7 @@
       "data": "2026-12-22",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "34996b39d27aad57",
+      "hash": "3391510ecc24e5e6",
       "rfs_hash": {
         "RF-BKO-ACAO-001": "2a2fb34b3f4f2e78",
         "RF-BKO-ACAO-003": "5eb152c7916f08c4",
@@ -1960,6 +2005,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "a4ef80a1cd5db0e5"
+        },
+        {
+          "rodada": "2026-12-13-r02",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: correção mecânica; o app não guarda gênero e vale o texto do catálogo (DIV-017)",
+          "divergencias": [
+            "DIV-514"
+          ],
+          "hash": "67f51870e9ced59d",
+          "hash_anterior": "a4ef80a1cd5db0e5",
+          "feedback": "correção mecânica (DEC-054: correção mecânica; o app não guarda gênero e vale o texto do catálogo (DIV-017)); DIV-514"
         }
       ],
       "decisao": "aprovado",
@@ -1967,7 +2026,7 @@
       "data": "2026-12-13",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "a4ef80a1cd5db0e5",
+      "hash": "67f51870e9ced59d",
       "rfs_hash": {
         "RF-BKO-ACESSO-006": "2f088e8c49ea49e9",
         "RF-BKO-ACESSO-007": "2057be0c627a7431",
@@ -2020,21 +2079,31 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "5bccb43a54ccebd3"
+        },
+        {
+          "rodada": "2026-12-23-r08",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "d5494f47e3f7b37d"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-22-r07",
-      "data": "2026-12-22",
+      "rodada": "2026-12-23-r08",
+      "data": "2026-12-23",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "5bccb43a54ccebd3",
+      "hash": "d5494f47e3f7b37d",
       "rfs_hash": {
         "RF-BKO-MCPMEM-003": "1753531332810713",
         "RF-BKO-USOIA-001": "366a7586e9c8e71a",
         "RF-BKO-USOIA-002": "5f30f3d1fe68e834",
         "RF-BKO-USOIA-004": "9fa836728d414244",
         "RF-BKO-USOIA-005": "8db09d86d45a78ad",
-        "RF-BKO-USOIA-006": "e8f31d8c358ac128"
+        "RF-BKO-USOIA-006": "e8f31d8c358ac128",
+        "RF-BKO-USOIA-007": "a941c3b7ea9d83f1",
+        "RF-BKO-USOIA-008": "a815c0088699ef3b"
       }
     },
     "FLUXO:backoffice/01-atender-suporte": {
@@ -3830,6 +3899,20 @@
       "rodada": "2026-12-23-r08",
       "gerada_em": "2026-12-23T18:24:07",
       "itens": 190,
+      "registrada_em": "2026-12-23T19:04:04",
+      "revisor": "Guilherme",
+      "aprovados": 3,
+      "rejeitados": 0,
+      "pendentes": 0,
+      "propagado": {
+        "em": "2026-12-23T19:04:04",
+        "confirmado_por": "Guilherme, cartão da thread Implementar o módulo do backoffice, 2026-12-23 19:03 UTC (Aprovar os 3 itens)"
+      }
+    },
+    {
+      "rodada": "2026-12-23-r09",
+      "gerada_em": "2026-12-23T19:06:58",
+      "itens": 190,
       "registrada_em": null
     }
   ],
@@ -3892,6 +3975,27 @@
         "ART": 2,
         "CT": 62,
         "TELA": 9,
+        "FLUXO": 3,
+        "COMP": 16,
+        "ADR": 13
+      }
+    },
+    {
+      "data": "2026-12-23",
+      "gerado_em": "2026-12-23T19:06:20",
+      "total_rf": 62,
+      "prontos": 38,
+      "percentual": 61.3,
+      "bloqueios": 8,
+      "arquivo": "2026-12-23-auditoria.html",
+      "aprovados": {
+        "MOD": 1,
+        "PQ": 13,
+        "RF": 57,
+        "CAP": 7,
+        "ART": 0,
+        "CT": 62,
+        "TELA": 6,
         "FLUXO": 3,
         "COMP": 16,
         "ADR": 13

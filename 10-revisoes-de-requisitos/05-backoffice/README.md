@@ -16,30 +16,34 @@ Registro das auditorias de prontidão e das rodadas de revisão holística do m�
 
 <!-- gerado:inicio -->
 
-_Seção gerada por `revisao_requisitos.py` em 2026-12-23T18:24:09. Não edite à mão._
+_Seção gerada por `revisao_requisitos.py` em 2026-12-23T19:06:59. Não edite à mão._
 
 ## Prontidão atual (2026-12-23)
 
-**45 de 62 RFs prontos para desenvolvimento (72.6%)**; 2 artefatos bloqueando.
+**57 de 62 RFs prontos para desenvolvimento (91.9%)**; 5 artefatos bloqueando.
 
 | Tipo | Total | Aprovados | Rejeitados na revisão |
 |---|---|---|---|
-| Requisito | 62 | 62 | 0 |
+| Requisito | 62 | 57 | 0 |
 | Pergunta em aberto | 13 | 13 | 0 |
 | ADR | 13 | 13 | 0 |
 | Componente | 16 | 16 | 0 |
-| Tela | 9 | 7 | 0 |
+| Tela | 9 | 9 | 0 |
 | Fluxo | 3 | 3 | 0 |
 
 Principais bloqueios:
 
-- Tela FichaFamilia — alterada depois da aprovação (11 RF)
-- Tela UsoDoAssistente — alterada depois da aprovação (8 RF)
+- RF-BKO-ACAO-005 — Promover adulto a administrador da família — alterado depois da aprovação (1 RF)
+- RF-BKO-USOIA-001 — Ver os parâmetros de uso do assistente em vigor — alterado depois da aprovação (1 RF)
+- RF-BKO-USOIA-005 — Ver o consumo do assistente por família — alterado depois da aprovação (1 RF)
+- RF-BKO-VISAO-004 — Dados do membro em cada módulo — alterado depois da aprovação (1 RF)
+- RF-BKO-VISAO-005 — Revelar dado sensível com motivo — alterado depois da aprovação (1 RF)
 
 ## Auditorias
 
 | Data | RFs prontos | % | Bloqueios | Relatório |
 |---|---|---|---|---|
+| 2026-12-23 | 38 / 62 | 61.3% | 8 | [2026-12-23-auditoria.html](auditorias/2026-12-23-auditoria.html) |
 | 2026-12-22 | 60 / 62 | 96.8% | 1 | [2026-12-22-auditoria.html](auditorias/2026-12-22-auditoria.html) |
 | 2026-12-14 | 57 / 57 | 100.0% | 0 | [2026-12-14-auditoria.html](auditorias/2026-12-14-auditoria.html) |
 | 2026-12-13 | 57 / 57 | 100.0% | 0 | [2026-12-13-auditoria.html](auditorias/2026-12-13-auditoria.html) |
@@ -48,7 +52,8 @@ Principais bloqueios:
 
 | Rodada | Gerada | Registrada | Revisor | Aprovados | Rejeitados | Pendentes |
 |---|---|---|---|---|---|---|
-| [2026-12-23-r08](revisoes/2026-12-23-r08/) | 2026-12-23 | — | — | — | — | — |
+| [2026-12-23-r09](revisoes/2026-12-23-r09/) | 2026-12-23 | — | — | — | — | — |
+| [2026-12-23-r08](revisoes/2026-12-23-r08/) | 2026-12-23 | 2026-12-23 | Guilherme | 3 | 0 | 0 |
 | [2026-12-22-r07](revisoes/2026-12-22-r07/) | 2026-12-22 | 2026-12-22 | Guilherme | 8 | 0 | 0 |
 | [2026-12-22-r06](revisoes/2026-12-22-r06/) | 2026-12-22 | 2026-12-22 | Guilherme | 10 | 0 | 0 |
 | [2026-12-14-r05](revisoes/2026-12-14-r05/) | 2026-12-14 | 2026-12-14 | Guilherme | 6 | 0 | 0 |
