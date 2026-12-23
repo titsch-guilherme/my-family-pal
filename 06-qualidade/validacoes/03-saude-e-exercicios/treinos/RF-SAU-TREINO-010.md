@@ -122,7 +122,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E8 | 2026-12-17 | `e92ea47c4` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#287 |
 | E9 | 2026-12-17 | `ece153794` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#282 |
 | E10 | 2026-12-17 | `b78968cee` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#282 |
-| E11 | 2026-12-23 | `caf4fa106` | Local Linux (nuvem): Vitest (serviço: command-side 245, query-side 100; web-app: workouts 294, goals 115, ui-web 91), teclado e capturas no Chromium | passou | branch `claude/treinos-novo-treino` (TRE-06 a TRE-09 e TRE-12 no serviço e no web); PR a abrir |
+| E11 | 2026-12-23 | `4a103ffa3` | Local Linux (nuvem): Vitest (serviço: command-side 245, query-side 100; web-app: workouts 301, goals 115, ui-web 92), teclado e capturas no Chromium | passou | branch `claude/treinos-novo-treino` (TRE-06 a TRE-09 e TRE-12 no serviço e no web); PR a abrir |
 
 ## 3. RNF verificados junto
 
