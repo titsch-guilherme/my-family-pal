@@ -16,39 +16,36 @@ Registro das auditorias de prontidão e das rodadas de revisão holística do m�
 
 <!-- gerado:inicio -->
 
-_Seção gerada por `revisao_requisitos.py` em 2026-12-22T21:43:13. Não edite à mão._
+_Seção gerada por `revisao_requisitos.py` em 2026-12-22T21:50:39. Não edite à mão._
 
 ## Prontidão atual (2026-12-22)
 
-**51 de 79 RFs prontos para desenvolvimento (64.6%)**; 17 artefatos bloqueando.
+**73 de 79 RFs prontos para desenvolvimento (92.4%)**; 7 artefatos bloqueando.
 
 | Tipo | Total | Aprovados | Rejeitados na revisão |
 |---|---|---|---|
-| Requisito | 79 | 77 | 0 |
-| Pergunta em aberto | 41 | 36 | 0 |
+| Requisito | 79 | 79 | 0 |
+| Pergunta em aberto | 41 | 40 | 0 |
 | ADR | 15 | 14 | 0 |
 | Componente | 30 | 30 | 0 |
-| Tela | 7 | 5 | 0 |
+| Tela | 7 | 7 | 0 |
 | Fluxo | 3 | 3 | 0 |
 
 Principais bloqueios:
 
-- Tela Cardapio — alterada depois da aprovação (14 RF)
-- Tela Receitas — alterada depois da aprovação (10 RF)
-- ALI-P-38 — Até quanto o cardápio pode mudar um **ingrediente flexível**? — a confirmar (1 RF)
-- ALI-P-39 — A pessoa pode **mudar à mão** a quantidade de um ingrediente flexível no cardápio? — a confirmar (1 RF)
-- ALI-P-40 — "Ajustar refeição" mostra o **total a preparar** de cada ingrediente flexível? — a confirmar (1 RF)
-- ALI-P-41 — Com ingredientes flexíveis, as **porções inteiras** continuam mudando por membro (0,5 a 3) — a confirmar (1 RF)
-- Aprovação dos RFs da capacidade cardapio-semanal — não aprovados (1 RF)
-- Aprovação dos RFs da capacidade catalogo-de-receitas — não aprovados (1 RF)
-- Aprovação dos casos de teste da capacidade cardapio-semanal — não aprovados (1 RF)
-- Aprovação dos casos de teste da capacidade catalogo-de-receitas — não aprovados (1 RF)
+- RF-ALI-ALIMENTO-018: linha na matriz de rastreabilidade — ausente (1 RF)
+- RF-ALI-ALIMENTO-019: linha na matriz de rastreabilidade — ausente (1 RF)
+- RF-ALI-CARDAPIO-013: linha na matriz de rastreabilidade — ausente (1 RF)
+- RF-ALI-MACRO-013: linha na matriz de rastreabilidade — ausente (1 RF)
+- RF-ALI-RECEITA-010: linha na matriz de rastreabilidade — ausente (1 RF)
+- RF-ALI-RECEITA-011: linha na matriz de rastreabilidade — ausente (1 RF)
+- Telas da capacidade catalogo-de-receitas (não desenhadas) — ausentes (1 RF)
 
 ## Auditorias
 
 | Data | RFs prontos | % | Bloqueios | Relatório |
 |---|---|---|---|---|
-| 2026-12-22 | 51 / 79 | 64.6% | 17 | [2026-12-22-auditoria.html](auditorias/2026-12-22-auditoria.html) |
+| 2026-12-22 | 73 / 79 | 92.4% | 7 | [2026-12-22-auditoria.html](auditorias/2026-12-22-auditoria.html) |
 | 2026-12-19 | 71 / 77 | 92.2% | 7 | [2026-12-19-auditoria.html](auditorias/2026-12-19-auditoria.html) |
 | 2026-12-18 | 71 / 71 | 100.0% | 0 | [2026-12-18-auditoria.html](auditorias/2026-12-18-auditoria.html) |
 | 2026-12-14 | 71 / 71 | 100.0% | 0 | [2026-12-14-auditoria.html](auditorias/2026-12-14-auditoria.html) |
@@ -58,7 +55,7 @@ Principais bloqueios:
 
 | Rodada | Gerada | Registrada | Revisor | Aprovados | Rejeitados | Pendentes |
 |---|---|---|---|---|---|---|
-| [2026-12-22-r20](revisoes/2026-12-22-r20/) | 2026-12-22 | — | — | — | — | — |
+| [2026-12-22-r20](revisoes/2026-12-22-r20/) | 2026-12-22 | 2026-12-22 | Guilherme | 13 | 0 | 0 |
 | [2026-12-19-r19](revisoes/2026-12-19-r19/) | 2026-12-19 | 2026-12-19 | Guilherme | 22 | 0 | 0 |
 | [2026-12-19-r19](revisoes/2026-12-19-r19/) | 2026-12-19 | 2026-12-19 | Guilherme | 22 | 0 | 0 |
 | [2026-12-17-r16](revisoes/2026-12-17-r16/) | 2026-12-17 | 2026-12-17 | Guilherme | 5 | 0 | 0 |

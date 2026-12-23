@@ -32,7 +32,7 @@ Administrador e membro adulto (geram, ajustam, aprovam (decidido em 2026-12-12, 
 | RF-ALI-CARDAPIO-012 | Replicar (duplicar) um cardápio semanal anterior | (decidido em 2026-12-07, PQ-145) | aprovado |
 | RF-ALI-CARDAPIO-011 | Consultar o cardápio de hoje | jornada `VIS-JOR-04` ("O que tem para o jantar hoje?") | aprovado |
 | RF-ALI-CARDAPIO-013 | Guia de primeiro uso do cardápio | feedback ALI-01 (`BL-ALI-GUIA-01`); (decidido em 2026-12-19, ALI-P-37) | aprovado |
-| RF-ALI-CARDAPIO-014 | Ajustar os ingredientes flexíveis à meta de cada membro | feedback ALI-09 (pedido do responsável em 2026-12-22) | proposto |
+| RF-ALI-CARDAPIO-014 | Ajustar os ingredientes flexíveis à meta de cada membro | feedback ALI-09 (pedido do responsável em 2026-12-22) | aprovado |
 
 ## Backlog
 

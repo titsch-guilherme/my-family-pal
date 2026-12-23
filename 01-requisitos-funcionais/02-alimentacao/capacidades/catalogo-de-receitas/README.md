@@ -30,7 +30,7 @@ Administrador e membro adulto (criam, editam, excluem), dependente com conta vin
 | RF-ALI-RECEITA-009 | Valores por ingrediente e nutrientes por porção | referência Lifesum ("Meal content (per serving)", "Nutritional information (per serving)"); (decidido em 2026-12-12, ALI-P-27) | aprovado |
 | RF-ALI-RECEITA-010 | Ver as receitas do app e adicionar à família | feedback CAR-04 (`BL-ALI-CARGA-02`, DEC-521) | aprovado |
 | RF-ALI-RECEITA-011 | Gerar o catálogo base de receitas e aplicá-lo no deploy | feedback CAR-04 (`BL-ALI-CARGA-02`, DEC-521, ADR-0074) | aprovado |
-| RF-ALI-RECEITA-012 | Marcar um ingrediente como flexível | feedback ALI-09 (pedido do responsável em 2026-12-22) | proposto |
+| RF-ALI-RECEITA-012 | Marcar um ingrediente como flexível | feedback ALI-09 (pedido do responsável em 2026-12-22) | aprovado |
 
 ## Backlog
 

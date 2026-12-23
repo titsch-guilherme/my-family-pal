@@ -12,7 +12,7 @@ atualizado: 2026-12-22
 O texto completo de cada DEC está no [registro](atas-e-decisoes/decisoes-de-implementacao.md); as que deixaram de valer, no [arquivo](atas-e-decisoes/arquivo/decisoes-arquivadas.md).
 Decisões adiadas (ainda sem decisão) ficam em [`09-memoria-multi-sessao/decisoes-adiadas.md`](../09-memoria-multi-sessao/decisoes-adiadas.md) e perguntas em [`backlog/perguntas-em-aberto.md`](backlog/perguntas-em-aberto.md).
 
-## Decisões de implementação perenes (255)
+## Decisões de implementação perenes (256)
 
 | ID | Decisão | Onde vale |
 |---|---|---|
@@ -271,6 +271,7 @@ Decisões adiadas (ainda sem decisão) ficam em [`09-memoria-multi-sessao/deciso
 | DEC-945 | Aviso de assistente pausado. | RF-IA-CONVERSA-018; rodada r10 do 04; tela `Assistente` |
 | DEC-947 | Páginas de login gerenciadas no pool das famílias. | ADR-0084 (item 4); `03-arquitetura/02-por-componente/mcp-membros`; PQ-424; `auth.loginPages` em `codigo/infra/envs` |
 | DEC-948 | Lacunas do MCP para membros. | Rodada r11 do 04; IA-P-33, IA-P-34; PQ-425; RF-IA-MCP-002, RF-IA-MCP-007; `RNF-MCPMEM-*` |
+| DEC-950 | Ingrediente flexível no cardápio. O ajuste de cada ingrediente flexível fica entre metade e o dobro da quantidade da receita. Um adulto pode mudar a quantidade à mão em "Ajustar… | Rodada r20 do 02; ALI-P-38 a ALI-P-41; PQ-436 a PQ-439; RF-ALI-RECEITA-012, RF-ALI-CARDAPIO-014 |
 
 ## Decisões de implementação temporárias abertas (62)
 
