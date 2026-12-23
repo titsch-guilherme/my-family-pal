@@ -59,14 +59,14 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Marcar as refeições de um alimento da família | servico-alimentacao | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-019.test.ts` | Local (Vitest) | E1 | passou |
-| C01 Marcar as refeições de um alimento da família | servico-alimentacao | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-alimento-019.test.ts` | Local (Vitest) | E1 | passou |
-| C02 Marcar um alimento do catálogo base | servico-alimentacao | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-019.test.ts` | Local (Vitest) | E1 | passou |
-| C02 Marcar um alimento do catálogo base | servico-alimentacao | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-alimento-019.test.ts` | Local (Vitest) | E1 | passou |
-| C03 O cardápio usa o alimento nas refeições marcadas | servico-alimentacao | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-019.test.ts` | Local (Vitest) | E1 | passou |
-| C03 O cardápio usa o alimento nas refeições marcadas | servico-alimentacao | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-alimento-019.test.ts` | Local (Vitest) | E1 | passou |
-| C04 Alimento sem refeição marcada | servico-alimentacao | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-019.test.ts` | Local (Vitest) | E1 | passou |
-| C05 Alimento com restrição de um membro | servico-alimentacao | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-019.test.ts` | Local (Vitest) | E1 | passou |
+| C01 Marcar as refeições de um alimento da família | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-019.test.ts` | Local (Vitest) | E1 | passou |
+| C01 Marcar as refeições de um alimento da família | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-alimento-019.test.ts` | Local (Vitest) | E1 | passou |
+| C02 Marcar um alimento do catálogo base | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-019.test.ts` | Local (Vitest) | E1 | passou |
+| C02 Marcar um alimento do catálogo base | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-alimento-019.test.ts` | Local (Vitest) | E1 | passou |
+| C03 O cardápio usa o alimento nas refeições marcadas | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-019.test.ts` | Local (Vitest) | E1 | passou |
+| C03 O cardápio usa o alimento nas refeições marcadas | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-alimento-019.test.ts` | Local (Vitest) | E1 | passou |
+| C04 Alimento sem refeição marcada | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-019.test.ts` | Local (Vitest) | E1 | passou |
+| C05 Alimento com restrição de um membro | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-019.test.ts` | Local (Vitest) | E1 | passou |
 
 ## 2. Execuções
 
