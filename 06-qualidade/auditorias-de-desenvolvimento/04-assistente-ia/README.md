@@ -1,0 +1,16 @@
+---
+id: AUD-DEV-04-assistente-ia
+status: gerado
+deriva_de: [06-qualidade/auditorias-de-desenvolvimento/README.md, 06-qualidade/validacoes/04-assistente-ia, 11-especificacoes/04-assistente-ia]
+atualizado: 2026-12-23
+---
+
+# Auditoria de desenvolvimento — 04-assistente-ia
+
+Gerado por `auditoria_dev.py auditar 04-assistente-ia` (não edite à mão). Processo e critérios: [`06-qualidade/auditorias-de-desenvolvimento`](../README.md).
+
+| Data | Commit | RFs completos | Cenários ok | Capturas | Relatório |
+|---|---|---|---|---|---|
+| 2026-12-23 | `699c4a28` | 0/60 | 0/303 | 0 | [2026-12-23-auditoria-dev.html](2026-12-23-auditoria-dev.html) |
+
+Arquivos: `config.json` (suítes de teste), `roteiro-de-captura.json` (o que capturar), `capturas.json` (manifesto do que foi capturado), `historico.json`. As imagens ficam em `my-family-pal-screenshots/` (DEC-602) e o XML de testes em `_local/`, tudo fora do git (ADR-0043).

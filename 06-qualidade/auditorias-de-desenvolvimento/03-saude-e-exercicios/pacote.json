@@ -9,7 +9,7 @@
     "TELA:Objetivos": "de2b06046e7f60ff",
     "TELA:Progresso": "35fa431d143251b0",
     "TELA:ResumoTreino": "5777270d5e74a682",
-    "TELA:TreinosPlano": "9c96232036b594bf",
+    "TELA:TreinosPlano": "9953a841d223dd83",
     "TEXTO:assessment.beforeCalc": "355ea6bb2368b418",
     "TEXTO:assessment.birthDate": "a7f195dd92244e1f",
     "TEXTO:assessment.calcAndSave": "8ccbeb1338ff28ea",
@@ -1367,6 +1367,15 @@
       "sha": "952d5b6f6",
       "de": "0e5e0bf2789faa64",
       "para": "1e0342ffd354f59b"
+    },
+    {
+      "item": "TELA:TreinosPlano",
+      "classe": "mecanica",
+      "ref": "DIV-530",
+      "em": "2026-12-23T18:25:29",
+      "sha": "c6bc0706",
+      "de": "9c96232036b594bf",
+      "para": "9953a841d223dd83"
     }
   ]
 }
