@@ -7,6 +7,7 @@ import { createToolCatalog } from '../../src/adapters/outbound/tools/contract-to
 import { HttpMemberContextReader } from '../../src/adapters/outbound/tools/http-member-context-reader.ts';
 import { ServiceClient } from '../../src/adapters/outbound/tools/service-client.ts';
 import { PRICES, makeChat } from '../chat.ts';
+import { NOW } from '../helpers.ts';
 import type { ScriptedModel } from '../scripted-model.ts';
 
 export { PEOPLE };
@@ -42,7 +43,7 @@ export const makeWorld = async (model: ScriptedModel) => {
 
   /** Every request that reached a service, in order. */
   const reached: Reached[] = [];
-  /** Queries that are out of the air. */
+  /** Queries and commands that are out of the air. */
   const down = new Set<string>();
 
   // What the edge does with the token: says to the service who is asking.
@@ -54,17 +55,22 @@ export const makeWorld = async (model: ScriptedModel) => {
       reached.push({ query, status: 503 });
       return new Response(null, { status: 503 });
     }
-    const { app } = pathname.startsWith('/api/family/') ? identity : nutrition;
+    const isCommand = init.method === 'POST';
+    const { app } = !pathname.startsWith('/api/family/') ? nutrition : isCommand ? identity.commands : identity;
     const response = await app.inject({
       url: `${pathname}${search}`,
+      ...(isCommand ? { method: 'POST' as const, payload: String(init.body) } : {}),
       headers: { ...headers, 'x-dev-actor': JSON.stringify({ userId: authorization.replace('Bearer token-of-', ''), memberships: {} }) },
     });
     reached.push({ query, status: response.statusCode });
+    if (isCommand) await identity.sync();
     return new Response(response.body, { status: response.statusCode });
   });
 
+  let now = NOW.getTime();
   const chat = await makeChat(model, {
     services,
+    clock: { now: () => new Date(now) },
     members: new HttpMemberContextReader(services),
     assistant: { model, prices: PRICES, tools: createToolCatalog(services) },
   });
@@ -77,5 +83,9 @@ export const makeWorld = async (model: ScriptedModel) => {
   /** Queries made for the model: not the one that says who is asking. */
   const lookups = () => reached.filter(({ query }) => query !== 'GetMyContext');
 
-  return { ...chat, identity, family, other, reached, down, lookups, lastAnswers };
+  const wait = (ms: number) => {
+    now += ms;
+  };
+
+  return { ...chat, wait, identity, family, other, reached, down, lookups, lastAnswers };
 };

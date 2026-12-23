@@ -167,6 +167,34 @@ describe('one request of a conversation', () => {
     expect(table.items.filter((item) => item.PK === 'USER#g#CONV#b')).toEqual([]);
   });
 
+  it('waits for one touch: decided once, with one outcome, and cleared by another request', async () => {
+    const { table, repository } = setup();
+    const action = { pendingActionId: 'p1', conversationId: 'b', messageId: 'm1-2', familyId: 'f', steps: [{ tool: 't', command: { service: 's', name: 'C', body: {} }, line: 'l' }], expiresAt: at(5), state: 'pending' } as const;
+    await repository.startTurn('g', turn('b', 1, 0));
+    await repository.finishTurn('g', 'b', answer('m1-2', 'complete'), { updatedAt: at(1), pendingAction: action });
+    expect((await repository.find('g', 'b'))?.pendingActionId).toBe('p1');
+    expect(await repository.findAction('g', 'p1')).toEqual(action);
+    expect(await repository.findAction('m', 'p1')).toBeUndefined();
+
+    const confirmed = { ...action, state: 'confirmed' } as const;
+    expect(await repository.decideAction('g', confirmed, answer('m1-2', 'complete'))).toBe(true);
+    expect(await repository.decideAction('g', { ...action, state: 'cancelled' }, answer('m1-2', 'complete'))).toBe(false);
+    await repository.finishAction('g', { ...action, state: 'done' }, answer('m1-2', 'complete'));
+    await repository.finishAction('g', { ...action, state: 'failed' }, answer('m1-2', 'complete'));
+    expect(await repository.findAction('g', 'p1')).toMatchObject({ state: 'done' });
+
+    await repository.startTurn('g', turn('b', 2, 2));
+    await repository.finishTurn('g', 'b', answer('m2-2', 'complete'), { updatedAt: at(2), pendingAction: { ...action, pendingActionId: 'p2', messageId: 'm2-2' } });
+    await repository.startTurn('g', turn('b', 3, 3));
+    expect((await repository.find('g', 'b'))?.pendingActionId).toBeUndefined();
+    expect(await repository.decideAction('g', { ...confirmed, pendingActionId: 'p2', messageId: 'm2-2' }, answer('m2-2', 'complete'))).toBe(false);
+
+    // Deleted while the command was going out: the message does not come back.
+    await repository.delete('g', 'b');
+    await repository.finishAction('g', { ...confirmed, pendingActionId: 'p2' }, answer('m2-2', 'complete'));
+    expect(table.items.filter((item) => item.PK === 'USER#g#CONV#b')).toEqual([]);
+  });
+
   it('counts requests and cost', async () => {
     const usage = new DynamoUsageRepository(setup().table, 'agente');
     const now = new Date(at(0));

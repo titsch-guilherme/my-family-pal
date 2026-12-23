@@ -1,6 +1,7 @@
 import { setTimeout as sleep } from 'node:timers/promises';
 import { createToolCatalog } from '../src/adapters/outbound/tools/contract-tools.ts';
 import { ServiceClient } from '../src/adapters/outbound/tools/service-client.ts';
+import type { MessagePart } from '../src/domain/conversation.ts';
 import type { StreamEvent } from '../src/domain/stream-event.ts';
 import type { Overrides } from '../src/main/container.ts';
 import { KEY, as, makeApp } from './helpers.ts';
@@ -11,6 +12,8 @@ export const PRICES = { input: 1, output: 5, cacheRead: 0.1, cacheWrite: 1.25 };
 export interface ServiceCall {
   readonly query: string;
   readonly params: Readonly<Record<string, string>>;
+  /** Only a command has it. */
+  readonly body?: unknown;
   readonly headers: Readonly<Record<string, string>>;
 }
 
@@ -26,7 +29,7 @@ export const makeChat = async (model: ScriptedModel, { service = () => Response.
   const calls: ServiceCall[] = [];
   const services = new ServiceClient('https://api.example.com', async (href, init) => {
     const url = new URL(href);
-    const made = { query: url.pathname.split('/').at(-1) ?? '', params: Object.fromEntries(url.searchParams), headers: init.headers as Record<string, string> };
+    const made = { query: url.pathname.split('/').at(-1) ?? '', params: Object.fromEntries(url.searchParams), headers: init.headers as Record<string, string>, ...(init.body ? { body: JSON.parse(String(init.body)) as unknown } : {}) };
     calls.push(made);
     return await service(made);
   });
@@ -47,6 +50,13 @@ export const makeChat = async (model: ScriptedModel, { service = () => Response.
   const read = async (conversationId: string, user = 'guilherme') =>
     (await made.app.inject({ url: `/agent/v1/queries/GetConversation?conversationId=${conversationId}`, headers: as(user) })).json();
 
+  /** A touch on the card. */
+  const touch = async (pendingActionId: string, decision: 'confirm' | 'reject' = 'confirm', user = 'guilherme') => {
+    const response = await post('ResolvePendingAction', { pendingActionId, decision }, user);
+    const body = response.json() as { result?: { state: string }; code?: string };
+    return body.result?.state ?? body.code;
+  };
+
   const list = async (user = 'guilherme') =>
     (await made.app.inject({ url: '/agent/v1/queries/ListConversations', headers: as(user) })).json().items as ReadonlyArray<{ conversationId: string }>;
 
@@ -60,7 +70,13 @@ export const makeChat = async (model: ScriptedModel, { service = () => Response.
     }
   };
 
-  return { ...made, model, calls, post, send, read, list, beingAnswered };
+  return { ...made, model, calls, post, send, touch, read, list, beingAnswered };
+};
+
+export const cardOf = (events: readonly StreamEvent[]): MessagePart & { readonly pendingActionId: string } => {
+  const added = events.find((event) => event.type === 'part.added');
+  if (!added) throw new Error(`No card: ${JSON.stringify(events)}`);
+  return added.part as MessagePart & { readonly pendingActionId: string };
 };
 
 export const conversationOf = (events: readonly StreamEvent[]): string => {
