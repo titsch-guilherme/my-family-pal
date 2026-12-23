@@ -52,8 +52,11 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Usuário removido com conversa aberta | agente, and, ios, web |  |  |  |  |  |
-| C02 Papel muda entre o resumo e a confirmação | agente, and, ios, web |  |  |  |  |  |
+| C01 Usuário removido com conversa aberta | agente | unitário | `codigo/servicos/api-agente/tests/agent/rf-ia-limites.test.ts` | Local (Vitest) | E1 | passou |
+| C01 Usuário removido com conversa aberta | agente | mockado | `codigo/servicos/api-agente/tests/conversations/lookups.test.ts` | Local (Vitest) | E1 | passou |
+| C01 Usuário removido com conversa aberta | and, ios, web |  |  |  |  |  |
+| C02 Papel muda entre o resumo e a confirmação | agente |  |  |  |  |  |
+| C02 Papel muda entre o resumo e a confirmação | and, ios, web |  |  |  |  |  |
 
 ## 2. Execuções
 
@@ -61,6 +64,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
+| E1 | 2026-12-23 | `77b7a0dc` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#428; anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/` |
 
 ## 3. RNF verificados junto
 

@@ -14,7 +14,7 @@ describe('tools (ADR-0052 §3)', () => {
     expect(readFileSync(OUTPUT, 'utf8')).toBe(generate());
   });
 
-  it('only look things up, and the invite link is not one of them (RF-IA-CONVERSA-010)', () => {
+  it('only look things up, and the invite link is not one of them (RN-IA-CONVERSA-011)', () => {
     const { offeredTo } = createToolCatalog(new ServiceClient('https://api.example.com'));
     const names = offeredTo('admin').map(({ name }) => name);
     expect(names.every((name) => /^(get|list|search|lookup|calculate)_/.test(name))).toBe(true);

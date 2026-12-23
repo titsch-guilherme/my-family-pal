@@ -1,8 +1,8 @@
 {
   "modulo": "04-assistente-ia",
   "titulo": "04-assistente-ia",
-  "gerado_em": "2026-12-23T18:35:15",
-  "sha": "699c4a28",
+  "gerado_em": "2026-12-23T19:17:28",
+  "sha": "aacbb9f3",
   "rfs": [
     {
       "id": "RF-IA-MCP-001",
@@ -11034,7 +11034,7 @@
         {
           "componente": "api-agente",
           "caminho": "11-especificacoes/04-assistente-ia/confirmacoes-e-limites/RF-IA-LIMITES-001/api-agente.md",
-          "status": "a fazer",
+          "status": "em implementação",
           "prontidao": "pronta"
         },
         {
@@ -11056,49 +11056,196 @@
           "prontidao": "pronta"
         }
       ],
-      "registro": null,
-      "status_teste": "não iniciado",
-      "execucoes": [],
+      "registro": "06-qualidade/validacoes/04-assistente-ia/confirmacoes-e-limites/RF-IA-LIMITES-001.md",
+      "status_teste": "em andamento",
+      "execucoes": [
+        {
+          "id": "E1",
+          "data": "2026-12-23",
+          "sha": "77b7a0dc",
+          "onde": "Local (Vitest)",
+          "resultado": "passou",
+          "evidencia": "PR titsch-guilherme/my-family-pal#428; anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/`"
+        }
+      ],
       "a_revalidar": null,
       "base_adiada": {},
       "adiamentos": [],
       "criterios_adiados": {},
       "erros_registro": [],
       "avisos_registro": [],
-      "testes": {},
+      "testes": {
+        "api-agente": [
+          {
+            "nome": "RF-IA-LIMITES-001 Agir com as capacidades do usuário autenticado > [RF-IA-LIMITES-001] C03 Sem privilégio próprio",
+            "classe": "tests/agent/rf-ia-limites.test.ts",
+            "status": "passou",
+            "tempo": "0.312599009",
+            "criterios": [
+              "C03"
+            ],
+            "suite": "unit",
+            "sha": "77b7a0dc",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "RF-IA-LIMITES-001 Agir com as capacidades do usuário autenticado > a dependent is offered fewer tools, and a tool that was not offered does not run",
+            "classe": "tests/agent/rf-ia-limites.test.ts",
+            "status": "passou",
+            "tempo": "0.04361014",
+            "criterios": [],
+            "suite": "unit",
+            "sha": "77b7a0dc",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "conversations with the real services > [RF-IA-LIMITES-001] C03 Sem privilégio próprio",
+            "classe": "tests/conversations/lookups.test.ts",
+            "status": "passou",
+            "tempo": "0.116236979",
+            "criterios": [
+              "C03"
+            ],
+            "suite": "unit",
+            "sha": "77b7a0dc",
+            "sha_publicado": ""
+          }
+        ]
+      },
       "capturas": [],
       "design": [],
       "cenarios": [
         {
           "id": "C01",
           "titulo": "Ação executada como o usuário do chat",
-          "linhas": [],
-          "sem_linha": [],
-          "status": "falha",
+          "linhas": [
+            {
+              "criterio": "C01 Ação executada como o usuário do chat",
+              "componente": "agente",
+              "nivel": "—",
+              "teste": "N/A — observado em uso por telemetria (ADR-0053)",
+              "onde": "—",
+              "execucao": "—",
+              "resultado": "—"
+            },
+            {
+              "criterio": "C01 Ação executada como o usuário do chat",
+              "componente": "and, ios, web",
+              "nivel": "—",
+              "teste": "N/A — observado em uso por telemetria (ADR-0053)",
+              "onde": "—",
+              "execucao": "—",
+              "resultado": "—"
+            }
+          ],
+          "sem_linha": [
+            "app-android",
+            "app-ios",
+            "web-app"
+          ],
+          "status": "aviso",
           "capturas": []
         },
         {
           "id": "C02",
           "titulo": "Identidade visível na confirmação",
-          "linhas": [],
-          "sem_linha": [],
+          "linhas": [
+            {
+              "criterio": "C02 Identidade visível na confirmação",
+              "componente": "agente",
+              "nivel": "",
+              "teste": "",
+              "onde": "",
+              "execucao": "",
+              "resultado": ""
+            },
+            {
+              "criterio": "C02 Identidade visível na confirmação",
+              "componente": "and, ios, web",
+              "nivel": "",
+              "teste": "",
+              "onde": "",
+              "execucao": "",
+              "resultado": ""
+            }
+          ],
+          "sem_linha": [
+            "app-android",
+            "app-ios",
+            "web-app"
+          ],
           "status": "falha",
           "capturas": []
         },
         {
           "id": "C03",
           "titulo": "Sem privilégio próprio",
-          "linhas": [],
-          "sem_linha": [],
-          "status": "falha",
+          "linhas": [
+            {
+              "criterio": "C03 Sem privilégio próprio",
+              "componente": "agente",
+              "nivel": "unitário",
+              "teste": "`codigo/servicos/api-agente/tests/agent/rf-ia-limites.test.ts`",
+              "onde": "Local (Vitest)",
+              "execucao": "E1",
+              "resultado": "passou"
+            },
+            {
+              "criterio": "C03 Sem privilégio próprio",
+              "componente": "agente",
+              "nivel": "mockado",
+              "teste": "`codigo/servicos/api-agente/tests/conversations/lookups.test.ts`",
+              "onde": "Local (Vitest)",
+              "execucao": "E1",
+              "resultado": "passou"
+            },
+            {
+              "criterio": "C03 Sem privilégio próprio",
+              "componente": "and, ios, web",
+              "nivel": "—",
+              "teste": "N/A — garantia do serviço, sem tela",
+              "onde": "—",
+              "execucao": "—",
+              "resultado": "—"
+            }
+          ],
+          "sem_linha": [
+            "app-android",
+            "app-ios",
+            "web-app"
+          ],
+          "status": "aviso",
           "capturas": []
         },
         {
           "id": "C04",
           "titulo": "Usuário afirma ter outro papel",
-          "linhas": [],
-          "sem_linha": [],
-          "status": "falha",
+          "linhas": [
+            {
+              "criterio": "C04 Usuário afirma ter outro papel",
+              "componente": "agente",
+              "nivel": "—",
+              "teste": "N/A — observado em uso por telemetria (ADR-0053)",
+              "onde": "—",
+              "execucao": "—",
+              "resultado": "—"
+            },
+            {
+              "criterio": "C04 Usuário afirma ter outro papel",
+              "componente": "and, ios, web",
+              "nivel": "—",
+              "teste": "N/A — observado em uso por telemetria (ADR-0053)",
+              "onde": "—",
+              "execucao": "—",
+              "resultado": "—"
+            }
+          ],
+          "sem_linha": [
+            "app-android",
+            "app-ios",
+            "web-app"
+          ],
+          "status": "aviso",
           "capturas": []
         }
       ],
@@ -11113,37 +11260,37 @@
           "chave": "specs",
           "rotulo": "Specs implementadas em todos os componentes",
           "status": "falha",
-          "detalhe": "Assistente: a fazer; Android: a fazer; iOS: a fazer; Web: a fazer"
+          "detalhe": "Assistente: em implementação; Android: a fazer; iOS: a fazer; Web: a fazer"
         },
         {
           "chave": "registro",
           "rotulo": "Registro de validação consistente (`validacao.py verificar`)",
-          "status": "falha",
-          "detalhe": "sem registro"
+          "status": "ok",
+          "detalhe": "sem erros"
         },
         {
           "chave": "criterios",
           "rotulo": "Critérios de aceite com teste passando (todas as plataformas)",
-          "status": "na",
-          "detalhe": "0/0 linhas critério × componente"
+          "status": "aviso",
+          "detalhe": "7/21 linhas critério × componente; sem linha no registro: C01 × Android, C01 × iOS, C01 × Web, C02 × Android, C02 × iOS, C02 × Web… (`auditoria_dev.py ligar`)"
         },
         {
           "chave": "status_teste",
           "rotulo": "Status de teste `automatizado` ou acima",
-          "status": "falha",
-          "detalhe": "não iniciado"
+          "status": "aviso",
+          "detalhe": "em andamento"
         },
         {
           "chave": "base",
           "rotulo": "Base validada fechada e sem mudança depois (sem ⚠ revalidar)",
-          "status": "na",
+          "status": "aviso",
           "detalhe": "base ainda não fechada (`revalidar --execucao`)"
         },
         {
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
-          "status": "falha",
-          "detalhe": "0 teste(s) passaram; sem resultado de: Assistente, Android, iOS, Web"
+          "status": "aviso",
+          "detalhe": "3 teste(s) passaram; sem resultado de: Android, iOS, Web"
         },
         {
           "chave": "visual",
@@ -11160,11 +11307,72 @@
         {
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
-          "status": "falha",
-          "detalhe": "0/10 caso × componente com teste na camada; faltam: C02 Unitário × agente, C02 Mockado × and, C02 Mockado × ios, C02 Mockado × web, C02 Mockado × agente, C02 Screenshot × and, C02 Screenshot × ios, C02 Screenshot × web…"
+          "status": "aviso",
+          "detalhe": "2/10 caso × componente com teste na camada; faltam: C02 Unitário × agente, C02 Mockado × and, C02 Mockado × ios, C02 Mockado × web, C02 Mockado × agente, C02 Screenshot × and, C02 Screenshot × ios, C02 Screenshot × web"
         }
       ],
-      "sem_linha": [],
+      "sem_linha": [
+        {
+          "cenario": "C01",
+          "titulo": "Ação executada como o usuário do chat",
+          "componente": "app-android"
+        },
+        {
+          "cenario": "C01",
+          "titulo": "Ação executada como o usuário do chat",
+          "componente": "app-ios"
+        },
+        {
+          "cenario": "C01",
+          "titulo": "Ação executada como o usuário do chat",
+          "componente": "web-app"
+        },
+        {
+          "cenario": "C02",
+          "titulo": "Identidade visível na confirmação",
+          "componente": "app-android"
+        },
+        {
+          "cenario": "C02",
+          "titulo": "Identidade visível na confirmação",
+          "componente": "app-ios"
+        },
+        {
+          "cenario": "C02",
+          "titulo": "Identidade visível na confirmação",
+          "componente": "web-app"
+        },
+        {
+          "cenario": "C03",
+          "titulo": "Sem privilégio próprio",
+          "componente": "app-android"
+        },
+        {
+          "cenario": "C03",
+          "titulo": "Sem privilégio próprio",
+          "componente": "app-ios"
+        },
+        {
+          "cenario": "C03",
+          "titulo": "Sem privilégio próprio",
+          "componente": "web-app"
+        },
+        {
+          "cenario": "C04",
+          "titulo": "Usuário afirma ter outro papel",
+          "componente": "app-android"
+        },
+        {
+          "cenario": "C04",
+          "titulo": "Usuário afirma ter outro papel",
+          "componente": "app-ios"
+        },
+        {
+          "cenario": "C04",
+          "titulo": "Usuário afirma ter outro papel",
+          "componente": "web-app"
+        }
+      ],
       "adiamento": null,
       "casos_faltas": [
         {
@@ -11230,22 +11438,6 @@
           "componente": "web-app",
           "titulo": "Identidade visível na confirmação",
           "motivo": ""
-        },
-        {
-          "caso": "C03",
-          "camada": "unitário",
-          "abrev": "agente",
-          "componente": "api-agente",
-          "titulo": "Sem privilégio próprio",
-          "motivo": ""
-        },
-        {
-          "caso": "C03",
-          "camada": "mockado",
-          "abrev": "agente",
-          "componente": "api-agente",
-          "titulo": "Sem privilégio próprio",
-          "motivo": ""
         }
       ],
       "casos_tabela": [
@@ -11305,13 +11497,13 @@
             "unitário": [
               [
                 "agente",
-                false
+                true
               ]
             ],
             "mockado": [
               [
                 "agente",
-                false
+                true
               ]
             ]
           }
@@ -11322,7 +11514,7 @@
           "camadas": {}
         }
       ],
-      "veredito": "não iniciado"
+      "veredito": "parcial"
     },
     {
       "id": "RF-IA-LIMITES-002",
@@ -11500,29 +11692,95 @@
         {
           "componente": "api-agente",
           "caminho": "11-especificacoes/04-assistente-ia/confirmacoes-e-limites/RF-IA-LIMITES-003/api-agente.md",
-          "status": "a fazer",
+          "status": "em implementação",
           "prontidao": "pronta"
         }
       ],
-      "registro": null,
-      "status_teste": "não iniciado",
-      "execucoes": [],
+      "registro": "06-qualidade/validacoes/04-assistente-ia/confirmacoes-e-limites/RF-IA-LIMITES-003.md",
+      "status_teste": "em andamento",
+      "execucoes": [
+        {
+          "id": "E1",
+          "data": "2026-12-23",
+          "sha": "77b7a0dc",
+          "onde": "Local (Vitest)",
+          "resultado": "passou",
+          "evidencia": "PR titsch-guilherme/my-family-pal#428; anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/`"
+        }
+      ],
       "a_revalidar": null,
       "base_adiada": {},
       "adiamentos": [],
       "criterios_adiados": {},
       "erros_registro": [],
       "avisos_registro": [],
-      "testes": {},
+      "testes": {
+        "api-agente": [
+          {
+            "nome": "RF-IA-LIMITES-003 Autorização final pelo serviço de destino > [RF-IA-LIMITES-003] C01 Serviço recusa",
+            "classe": "tests/agent/rf-ia-limites.test.ts",
+            "status": "passou",
+            "tempo": "0.040112384",
+            "criterios": [
+              "C01"
+            ],
+            "suite": "unit",
+            "sha": "77b7a0dc",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "conversations with the real services > [RF-IA-LIMITES-003] C01 Serviço recusa",
+            "classe": "tests/conversations/lookups.test.ts",
+            "status": "passou",
+            "tempo": "0.079605236",
+            "criterios": [
+              "C01"
+            ],
+            "suite": "unit",
+            "sha": "77b7a0dc",
+            "sha_publicado": ""
+          }
+        ]
+      },
       "capturas": [],
       "design": [],
       "cenarios": [
         {
           "id": "C01",
           "titulo": "Serviço recusa",
-          "linhas": [],
-          "sem_linha": [],
-          "status": "falha",
+          "linhas": [
+            {
+              "criterio": "C01 Serviço recusa",
+              "componente": "agente",
+              "nivel": "unitário",
+              "teste": "`codigo/servicos/api-agente/tests/agent/rf-ia-limites.test.ts`",
+              "onde": "Local (Vitest)",
+              "execucao": "E1",
+              "resultado": "passou"
+            },
+            {
+              "criterio": "C01 Serviço recusa",
+              "componente": "agente",
+              "nivel": "mockado",
+              "teste": "`codigo/servicos/api-agente/tests/conversations/lookups.test.ts`",
+              "onde": "Local (Vitest)",
+              "execucao": "E1",
+              "resultado": "passou"
+            },
+            {
+              "criterio": "C01 Serviço recusa",
+              "componente": "and, ios, web",
+              "nivel": "—",
+              "teste": "N/A — garantia do serviço, sem tela",
+              "onde": "—",
+              "execucao": "—",
+              "resultado": "—"
+            }
+          ],
+          "sem_linha": [
+            "servico-identidade-familia"
+          ],
+          "status": "aviso",
           "capturas": []
         }
       ],
@@ -11537,37 +11795,37 @@
           "chave": "specs",
           "rotulo": "Specs implementadas em todos os componentes",
           "status": "falha",
-          "detalhe": "Serviço: a fazer; Assistente: a fazer"
+          "detalhe": "Serviço: a fazer; Assistente: em implementação"
         },
         {
           "chave": "registro",
           "rotulo": "Registro de validação consistente (`validacao.py verificar`)",
-          "status": "falha",
-          "detalhe": "sem registro"
+          "status": "ok",
+          "detalhe": "sem erros"
         },
         {
           "chave": "criterios",
           "rotulo": "Critérios de aceite com teste passando (todas as plataformas)",
-          "status": "na",
-          "detalhe": "0/0 linhas critério × componente"
+          "status": "aviso",
+          "detalhe": "3/4 linhas critério × componente; sem linha no registro: C01 × Serviço (`auditoria_dev.py ligar`)"
         },
         {
           "chave": "status_teste",
           "rotulo": "Status de teste `automatizado` ou acima",
-          "status": "falha",
-          "detalhe": "não iniciado"
+          "status": "aviso",
+          "detalhe": "em andamento"
         },
         {
           "chave": "base",
           "rotulo": "Base validada fechada e sem mudança depois (sem ⚠ revalidar)",
-          "status": "na",
+          "status": "aviso",
           "detalhe": "base ainda não fechada (`revalidar --execucao`)"
         },
         {
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
-          "status": "falha",
-          "detalhe": "0 teste(s) passaram; sem resultado de: Serviço, Assistente"
+          "status": "aviso",
+          "detalhe": "2 teste(s) passaram; sem resultado de: Serviço"
         },
         {
           "chave": "visual",
@@ -11584,34 +11842,24 @@
         {
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
-          "status": "falha",
-          "detalhe": "0/3 caso × componente com teste na camada; faltam: C01 Unitário × agente, C01 Mockado × id-fam, C01 Mockado × agente"
+          "status": "aviso",
+          "detalhe": "2/3 caso × componente com teste na camada; faltam: C01 Mockado × id-fam"
         }
       ],
-      "sem_linha": [],
+      "sem_linha": [
+        {
+          "cenario": "C01",
+          "titulo": "Serviço recusa",
+          "componente": "servico-identidade-familia"
+        }
+      ],
       "adiamento": null,
       "casos_faltas": [
-        {
-          "caso": "C01",
-          "camada": "unitário",
-          "abrev": "agente",
-          "componente": "api-agente",
-          "titulo": "Serviço recusa",
-          "motivo": ""
-        },
         {
           "caso": "C01",
           "camada": "mockado",
           "abrev": "id-fam",
           "componente": "servico-identidade-familia",
-          "titulo": "Serviço recusa",
-          "motivo": ""
-        },
-        {
-          "caso": "C01",
-          "camada": "mockado",
-          "abrev": "agente",
-          "componente": "api-agente",
           "titulo": "Serviço recusa",
           "motivo": ""
         }
@@ -11624,7 +11872,7 @@
             "unitário": [
               [
                 "agente",
-                false
+                true
               ]
             ],
             "mockado": [
@@ -11634,13 +11882,13 @@
               ],
               [
                 "agente",
-                false
+                true
               ]
             ]
           }
         }
       ],
-      "veredito": "não iniciado"
+      "veredito": "parcial"
     },
     {
       "id": "RF-IA-LIMITES-004",
@@ -13539,7 +13787,7 @@
         {
           "componente": "api-agente",
           "caminho": "11-especificacoes/04-assistente-ia/confirmacoes-e-limites/RF-IA-LIMITES-010/api-agente.md",
-          "status": "a fazer",
+          "status": "em implementação",
           "prontidao": "pronta"
         },
         {
@@ -13561,32 +13809,123 @@
           "prontidao": "pronta"
         }
       ],
-      "registro": null,
-      "status_teste": "não iniciado",
-      "execucoes": [],
+      "registro": "06-qualidade/validacoes/04-assistente-ia/confirmacoes-e-limites/RF-IA-LIMITES-010.md",
+      "status_teste": "em andamento",
+      "execucoes": [
+        {
+          "id": "E1",
+          "data": "2026-12-23",
+          "sha": "77b7a0dc",
+          "onde": "Local (Vitest)",
+          "resultado": "passou",
+          "evidencia": "PR titsch-guilherme/my-family-pal#428; anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/`"
+        }
+      ],
       "a_revalidar": null,
       "base_adiada": {},
       "adiamentos": [],
       "criterios_adiados": {},
       "erros_registro": [],
       "avisos_registro": [],
-      "testes": {},
+      "testes": {
+        "api-agente": [
+          {
+            "nome": "RF-IA-LIMITES-010 Permissões atuais a cada pedido > [RF-IA-LIMITES-010] C01 Usuário removido com conversa aberta",
+            "classe": "tests/agent/rf-ia-limites.test.ts",
+            "status": "passou",
+            "tempo": "0.034742714",
+            "criterios": [
+              "C01"
+            ],
+            "suite": "unit",
+            "sha": "77b7a0dc",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "conversations with the real services > [RF-IA-LIMITES-010] C01 Usuário removido com conversa aberta",
+            "classe": "tests/conversations/lookups.test.ts",
+            "status": "passou",
+            "tempo": "0.068061914",
+            "criterios": [
+              "C01"
+            ],
+            "suite": "unit",
+            "sha": "77b7a0dc",
+            "sha_publicado": ""
+          }
+        ]
+      },
       "capturas": [],
       "design": [],
       "cenarios": [
         {
           "id": "C01",
           "titulo": "Usuário removido com conversa aberta",
-          "linhas": [],
-          "sem_linha": [],
-          "status": "falha",
+          "linhas": [
+            {
+              "criterio": "C01 Usuário removido com conversa aberta",
+              "componente": "agente",
+              "nivel": "unitário",
+              "teste": "`codigo/servicos/api-agente/tests/agent/rf-ia-limites.test.ts`",
+              "onde": "Local (Vitest)",
+              "execucao": "E1",
+              "resultado": "passou"
+            },
+            {
+              "criterio": "C01 Usuário removido com conversa aberta",
+              "componente": "agente",
+              "nivel": "mockado",
+              "teste": "`codigo/servicos/api-agente/tests/conversations/lookups.test.ts`",
+              "onde": "Local (Vitest)",
+              "execucao": "E1",
+              "resultado": "passou"
+            },
+            {
+              "criterio": "C01 Usuário removido com conversa aberta",
+              "componente": "and, ios, web",
+              "nivel": "",
+              "teste": "",
+              "onde": "",
+              "execucao": "",
+              "resultado": ""
+            }
+          ],
+          "sem_linha": [
+            "app-android",
+            "app-ios",
+            "web-app"
+          ],
+          "status": "aviso",
           "capturas": []
         },
         {
           "id": "C02",
           "titulo": "Papel muda entre o resumo e a confirmação",
-          "linhas": [],
-          "sem_linha": [],
+          "linhas": [
+            {
+              "criterio": "C02 Papel muda entre o resumo e a confirmação",
+              "componente": "agente",
+              "nivel": "",
+              "teste": "",
+              "onde": "",
+              "execucao": "",
+              "resultado": ""
+            },
+            {
+              "criterio": "C02 Papel muda entre o resumo e a confirmação",
+              "componente": "and, ios, web",
+              "nivel": "",
+              "teste": "",
+              "onde": "",
+              "execucao": "",
+              "resultado": ""
+            }
+          ],
+          "sem_linha": [
+            "app-android",
+            "app-ios",
+            "web-app"
+          ],
           "status": "falha",
           "capturas": []
         }
@@ -13602,37 +13941,37 @@
           "chave": "specs",
           "rotulo": "Specs implementadas em todos os componentes",
           "status": "falha",
-          "detalhe": "Assistente: a fazer; Android: a fazer; iOS: a fazer; Web: a fazer"
+          "detalhe": "Assistente: em implementação; Android: a fazer; iOS: a fazer; Web: a fazer"
         },
         {
           "chave": "registro",
           "rotulo": "Registro de validação consistente (`validacao.py verificar`)",
-          "status": "falha",
-          "detalhe": "sem registro"
+          "status": "ok",
+          "detalhe": "sem erros"
         },
         {
           "chave": "criterios",
           "rotulo": "Critérios de aceite com teste passando (todas as plataformas)",
-          "status": "na",
-          "detalhe": "0/0 linhas critério × componente"
+          "status": "aviso",
+          "detalhe": "2/11 linhas critério × componente; sem linha no registro: C01 × Android, C01 × iOS, C01 × Web, C02 × Android, C02 × iOS, C02 × Web (`auditoria_dev.py ligar`)"
         },
         {
           "chave": "status_teste",
           "rotulo": "Status de teste `automatizado` ou acima",
-          "status": "falha",
-          "detalhe": "não iniciado"
+          "status": "aviso",
+          "detalhe": "em andamento"
         },
         {
           "chave": "base",
           "rotulo": "Base validada fechada e sem mudança depois (sem ⚠ revalidar)",
-          "status": "na",
+          "status": "aviso",
           "detalhe": "base ainda não fechada (`revalidar --execucao`)"
         },
         {
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
-          "status": "falha",
-          "detalhe": "0 teste(s) passaram; sem resultado de: Assistente, Android, iOS, Web"
+          "status": "aviso",
+          "detalhe": "2 teste(s) passaram; sem resultado de: Android, iOS, Web"
         },
         {
           "chave": "visual",
@@ -13649,21 +13988,44 @@
         {
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
-          "status": "falha",
-          "detalhe": "0/13 caso × componente com teste na camada; faltam: C01 Unitário × agente, C01 Mockado × and, C01 Mockado × ios, C01 Mockado × web, C01 Mockado × agente, C02 Unitário × agente, C02 Mockado × and, C02 Mockado × ios…"
+          "status": "aviso",
+          "detalhe": "2/13 caso × componente com teste na camada; faltam: C01 Mockado × and, C01 Mockado × ios, C01 Mockado × web, C02 Unitário × agente, C02 Mockado × and, C02 Mockado × ios, C02 Mockado × web, C02 Mockado × agente…"
         }
       ],
-      "sem_linha": [],
+      "sem_linha": [
+        {
+          "cenario": "C01",
+          "titulo": "Usuário removido com conversa aberta",
+          "componente": "app-android"
+        },
+        {
+          "cenario": "C01",
+          "titulo": "Usuário removido com conversa aberta",
+          "componente": "app-ios"
+        },
+        {
+          "cenario": "C01",
+          "titulo": "Usuário removido com conversa aberta",
+          "componente": "web-app"
+        },
+        {
+          "cenario": "C02",
+          "titulo": "Papel muda entre o resumo e a confirmação",
+          "componente": "app-android"
+        },
+        {
+          "cenario": "C02",
+          "titulo": "Papel muda entre o resumo e a confirmação",
+          "componente": "app-ios"
+        },
+        {
+          "cenario": "C02",
+          "titulo": "Papel muda entre o resumo e a confirmação",
+          "componente": "web-app"
+        }
+      ],
       "adiamento": null,
       "casos_faltas": [
-        {
-          "caso": "C01",
-          "camada": "unitário",
-          "abrev": "agente",
-          "componente": "api-agente",
-          "titulo": "Usuário removido com conversa aberta",
-          "motivo": ""
-        },
         {
           "caso": "C01",
           "camada": "mockado",
@@ -13685,14 +14047,6 @@
           "camada": "mockado",
           "abrev": "web",
           "componente": "web-app",
-          "titulo": "Usuário removido com conversa aberta",
-          "motivo": ""
-        },
-        {
-          "caso": "C01",
-          "camada": "mockado",
-          "abrev": "agente",
-          "componente": "api-agente",
           "titulo": "Usuário removido com conversa aberta",
           "motivo": ""
         },
@@ -13769,7 +14123,7 @@
             "unitário": [
               [
                 "agente",
-                false
+                true
               ]
             ],
             "mockado": [
@@ -13787,7 +14141,7 @@
               ],
               [
                 "agente",
-                false
+                true
               ]
             ]
           }
@@ -13837,7 +14191,7 @@
           }
         }
       ],
-      "veredito": "não iniciado"
+      "veredito": "parcial"
     },
     {
       "id": "RF-IA-LIMITES-011",
@@ -14187,45 +14541,147 @@
         {
           "componente": "api-agente",
           "caminho": "11-especificacoes/04-assistente-ia/confirmacoes-e-limites/RF-IA-LIMITES-012/api-agente.md",
-          "status": "a fazer",
+          "status": "em implementação",
           "prontidao": "pronta"
         }
       ],
-      "registro": null,
-      "status_teste": "não iniciado",
-      "execucoes": [],
+      "registro": "06-qualidade/validacoes/04-assistente-ia/confirmacoes-e-limites/RF-IA-LIMITES-012.md",
+      "status_teste": "em andamento",
+      "execucoes": [
+        {
+          "id": "E1",
+          "data": "2026-12-23",
+          "sha": "77b7a0dc",
+          "onde": "Local (Vitest)",
+          "resultado": "passou",
+          "evidencia": "PR titsch-guilherme/my-family-pal#428; anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/`"
+        }
+      ],
       "a_revalidar": null,
       "base_adiada": {},
       "adiamentos": [],
       "criterios_adiados": {},
       "erros_registro": [],
       "avisos_registro": [],
-      "testes": {},
+      "testes": {
+        "api-agente": [
+          {
+            "nome": "RF-IA-LIMITES-012 Não revelar o que o usuário não pode ver > [RF-IA-LIMITES-012] C01 Outra família",
+            "classe": "tests/agent/rf-ia-limites.test.ts",
+            "status": "passou",
+            "tempo": "0.03978403",
+            "criterios": [
+              "C01"
+            ],
+            "suite": "unit",
+            "sha": "77b7a0dc",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "conversations with the real services > [RF-IA-LIMITES-012] C01 Outra família",
+            "classe": "tests/conversations/lookups.test.ts",
+            "status": "passou",
+            "tempo": "0.061247396",
+            "criterios": [
+              "C01"
+            ],
+            "suite": "unit",
+            "sha": "77b7a0dc",
+            "sha_publicado": ""
+          }
+        ]
+      },
       "capturas": [],
       "design": [],
       "cenarios": [
         {
           "id": "C01",
           "titulo": "Outra família",
-          "linhas": [],
+          "linhas": [
+            {
+              "criterio": "C01 Outra família",
+              "componente": "agente",
+              "nivel": "unitário",
+              "teste": "`codigo/servicos/api-agente/tests/agent/rf-ia-limites.test.ts`",
+              "onde": "Local (Vitest)",
+              "execucao": "E1",
+              "resultado": "passou"
+            },
+            {
+              "criterio": "C01 Outra família",
+              "componente": "agente",
+              "nivel": "mockado",
+              "teste": "`codigo/servicos/api-agente/tests/conversations/lookups.test.ts`",
+              "onde": "Local (Vitest)",
+              "execucao": "E1",
+              "resultado": "passou"
+            },
+            {
+              "criterio": "C01 Outra família",
+              "componente": "and, ios, web",
+              "nivel": "—",
+              "teste": "N/A — garantia do serviço, sem tela",
+              "onde": "—",
+              "execucao": "—",
+              "resultado": "—"
+            }
+          ],
           "sem_linha": [],
-          "status": "falha",
+          "status": "ok",
           "capturas": []
         },
         {
           "id": "C02",
           "titulo": "Dado não visível",
-          "linhas": [],
+          "linhas": [
+            {
+              "criterio": "C02 Dado não visível",
+              "componente": "agente",
+              "nivel": "—",
+              "teste": "N/A — observado em uso por telemetria (ADR-0053)",
+              "onde": "—",
+              "execucao": "—",
+              "resultado": "—"
+            },
+            {
+              "criterio": "C02 Dado não visível",
+              "componente": "and, ios, web",
+              "nivel": "—",
+              "teste": "N/A — observado em uso por telemetria (ADR-0053)",
+              "onde": "—",
+              "execucao": "—",
+              "resultado": "—"
+            }
+          ],
           "sem_linha": [],
-          "status": "falha",
+          "status": "ok",
           "capturas": []
         },
         {
           "id": "C03",
           "titulo": "Dependente pergunta sobre outro membro",
-          "linhas": [],
+          "linhas": [
+            {
+              "criterio": "C03 Dependente pergunta sobre outro membro",
+              "componente": "agente",
+              "nivel": "—",
+              "teste": "N/A — observado em uso por telemetria (ADR-0053)",
+              "onde": "—",
+              "execucao": "—",
+              "resultado": "—"
+            },
+            {
+              "criterio": "C03 Dependente pergunta sobre outro membro",
+              "componente": "and, ios, web",
+              "nivel": "—",
+              "teste": "N/A — observado em uso por telemetria (ADR-0053)",
+              "onde": "—",
+              "execucao": "—",
+              "resultado": "—"
+            }
+          ],
           "sem_linha": [],
-          "status": "falha",
+          "status": "ok",
           "capturas": []
         }
       ],
@@ -14239,38 +14695,38 @@
         {
           "chave": "specs",
           "rotulo": "Specs implementadas em todos os componentes",
-          "status": "falha",
-          "detalhe": "Assistente: a fazer"
+          "status": "aviso",
+          "detalhe": "Assistente: em implementação"
         },
         {
           "chave": "registro",
           "rotulo": "Registro de validação consistente (`validacao.py verificar`)",
-          "status": "falha",
-          "detalhe": "sem registro"
+          "status": "ok",
+          "detalhe": "sem erros"
         },
         {
           "chave": "criterios",
           "rotulo": "Critérios de aceite com teste passando (todas as plataformas)",
-          "status": "na",
-          "detalhe": "0/0 linhas critério × componente"
+          "status": "ok",
+          "detalhe": "7/7 linhas critério × componente"
         },
         {
           "chave": "status_teste",
           "rotulo": "Status de teste `automatizado` ou acima",
-          "status": "falha",
-          "detalhe": "não iniciado"
+          "status": "aviso",
+          "detalhe": "em andamento"
         },
         {
           "chave": "base",
           "rotulo": "Base validada fechada e sem mudança depois (sem ⚠ revalidar)",
-          "status": "na",
+          "status": "aviso",
           "detalhe": "base ainda não fechada (`revalidar --execucao`)"
         },
         {
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
-          "status": "falha",
-          "detalhe": "0 teste(s) passaram; sem resultado de: Assistente"
+          "status": "ok",
+          "detalhe": "2 teste(s) passaram"
         },
         {
           "chave": "visual",
@@ -14287,30 +14743,13 @@
         {
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
-          "status": "falha",
-          "detalhe": "0/2 caso × componente com teste na camada; faltam: C01 Unitário × agente, C01 Mockado × agente"
+          "status": "ok",
+          "detalhe": "2/2 caso × componente com teste na camada"
         }
       ],
       "sem_linha": [],
       "adiamento": null,
-      "casos_faltas": [
-        {
-          "caso": "C01",
-          "camada": "unitário",
-          "abrev": "agente",
-          "componente": "api-agente",
-          "titulo": "Outra família",
-          "motivo": ""
-        },
-        {
-          "caso": "C01",
-          "camada": "mockado",
-          "abrev": "agente",
-          "componente": "api-agente",
-          "titulo": "Outra família",
-          "motivo": ""
-        }
-      ],
+      "casos_faltas": [],
       "casos_tabela": [
         {
           "caso": "C01",
@@ -14319,13 +14758,13 @@
             "unitário": [
               [
                 "agente",
-                false
+                true
               ]
             ],
             "mockado": [
               [
                 "agente",
-                false
+                true
               ]
             ]
           }
@@ -14341,7 +14780,7 @@
           "camadas": {}
         }
       ],
-      "veredito": "não iniciado"
+      "veredito": "parcial"
     },
     {
       "id": "RF-IA-LIMITES-013",
@@ -15537,7 +15976,7 @@
         {
           "componente": "api-agente",
           "caminho": "11-especificacoes/04-assistente-ia/confirmacoes-e-limites/RF-IA-LIMITES-015/api-agente.md",
-          "status": "a fazer",
+          "status": "em implementação",
           "prontidao": "pronta"
         },
         {
@@ -15559,73 +15998,438 @@
           "prontidao": "pronta"
         }
       ],
-      "registro": null,
-      "status_teste": "não iniciado",
-      "execucoes": [],
+      "registro": "06-qualidade/validacoes/04-assistente-ia/confirmacoes-e-limites/RF-IA-LIMITES-015.md",
+      "status_teste": "em andamento",
+      "execucoes": [
+        {
+          "id": "E1",
+          "data": "2026-12-23",
+          "sha": "77b7a0dc",
+          "onde": "Local (Vitest)",
+          "resultado": "passou",
+          "evidencia": "PR titsch-guilherme/my-family-pal#428; anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/`"
+        }
+      ],
       "a_revalidar": null,
       "base_adiada": {},
       "adiamentos": [],
       "criterios_adiados": {},
       "erros_registro": [],
       "avisos_registro": [],
-      "testes": {},
+      "testes": {
+        "api-agente": [
+          {
+            "nome": "RF-IA-LIMITES-015 Limite de tentativas por pedido > [RF-IA-LIMITES-015] C01 Erro temporário",
+            "classe": "tests/agent/rf-ia-limites.test.ts",
+            "status": "passou",
+            "tempo": "0.056184382",
+            "criterios": [
+              "C01"
+            ],
+            "suite": "unit",
+            "sha": "77b7a0dc",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "RF-IA-LIMITES-015 Limite de tentativas por pedido > [RF-IA-LIMITES-015] C02 Erro que não muda repetindo",
+            "classe": "tests/agent/rf-ia-limites.test.ts",
+            "status": "passou",
+            "tempo": "0.021261039",
+            "criterios": [
+              "C02"
+            ],
+            "suite": "unit",
+            "sha": "77b7a0dc",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "RF-IA-LIMITES-015 Limite de tentativas por pedido > [RF-IA-LIMITES-015] C04 Limite de passos atingido",
+            "classe": "tests/agent/rf-ia-limites.test.ts",
+            "status": "passou",
+            "tempo": "0.032623897",
+            "criterios": [
+              "C04"
+            ],
+            "suite": "unit",
+            "sha": "77b7a0dc",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "RF-IA-LIMITES-015 Limite de tentativas por pedido > [RF-IA-LIMITES-015] C06 Tentar de novo é um pedido novo",
+            "classe": "tests/agent/rf-ia-limites.test.ts",
+            "status": "passou",
+            "tempo": "0.026469295",
+            "criterios": [
+              "C06"
+            ],
+            "suite": "unit",
+            "sha": "77b7a0dc",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "RF-IA-LIMITES-015 Limite de tentativas por pedido > stops at six calls of the model",
+            "classe": "tests/agent/rf-ia-limites.test.ts",
+            "status": "passou",
+            "tempo": "0.028663224",
+            "criterios": [],
+            "suite": "unit",
+            "sha": "77b7a0dc",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "RF-IA-LIMITES-015 Limite de tentativas por pedido > stops at the same call a third time",
+            "classe": "tests/agent/rf-ia-limites.test.ts",
+            "status": "passou",
+            "tempo": "0.017421016",
+            "criterios": [],
+            "suite": "unit",
+            "sha": "77b7a0dc",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "RF-IA-LIMITES-015 Limite de tentativas por pedido > stops at a second round with invalid arguments",
+            "classe": "tests/agent/rf-ia-limites.test.ts",
+            "status": "passou",
+            "tempo": "0.015589399",
+            "criterios": [],
+            "suite": "unit",
+            "sha": "77b7a0dc",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "RF-IA-LIMITES-015 Limite de tentativas por pedido > stops at too many input tokens",
+            "classe": "tests/agent/rf-ia-limites.test.ts",
+            "status": "passou",
+            "tempo": "0.014359485",
+            "criterios": [],
+            "suite": "unit",
+            "sha": "77b7a0dc",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "RF-IA-LIMITES-015 Limite de tentativas por pedido > stops at an answer over the size",
+            "classe": "tests/agent/rf-ia-limites.test.ts",
+            "status": "passou",
+            "tempo": "0.035846579",
+            "criterios": [],
+            "suite": "unit",
+            "sha": "77b7a0dc",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "RF-IA-LIMITES-015 Limite de tentativas por pedido > the same question in one request reaches the service once, with the answer given twice",
+            "classe": "tests/agent/rf-ia-limites.test.ts",
+            "status": "passou",
+            "tempo": "0.026279737",
+            "criterios": [],
+            "suite": "unit",
+            "sha": "77b7a0dc",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "conversations with the real services > [RF-IA-LIMITES-015] C01 Erro temporário",
+            "classe": "tests/conversations/lookups.test.ts",
+            "status": "passou",
+            "tempo": "0.062944575",
+            "criterios": [
+              "C01"
+            ],
+            "suite": "unit",
+            "sha": "77b7a0dc",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "conversations with the real services > [RF-IA-LIMITES-015] C02 Erro que não muda repetindo",
+            "classe": "tests/conversations/lookups.test.ts",
+            "status": "passou",
+            "tempo": "0.069147185",
+            "criterios": [
+              "C02"
+            ],
+            "suite": "unit",
+            "sha": "77b7a0dc",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "conversations with the real services > [RF-IA-LIMITES-015] C04 Limite de passos atingido",
+            "classe": "tests/conversations/lookups.test.ts",
+            "status": "passou",
+            "tempo": "0.075240571",
+            "criterios": [
+              "C04"
+            ],
+            "suite": "unit",
+            "sha": "77b7a0dc",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "conversations with the real services > [RF-IA-LIMITES-015] C06 Tentar de novo é um pedido novo",
+            "classe": "tests/conversations/lookups.test.ts",
+            "status": "passou",
+            "tempo": "0.087729649",
+            "criterios": [
+              "C06"
+            ],
+            "suite": "unit",
+            "sha": "77b7a0dc",
+            "sha_publicado": ""
+          }
+        ]
+      },
       "capturas": [],
       "design": [],
       "cenarios": [
         {
           "id": "C01",
           "titulo": "Erro temporário",
-          "linhas": [],
-          "sem_linha": [],
-          "status": "falha",
+          "linhas": [
+            {
+              "criterio": "C01 Erro temporário",
+              "componente": "agente",
+              "nivel": "unitário",
+              "teste": "`codigo/servicos/api-agente/tests/agent/rf-ia-limites.test.ts`",
+              "onde": "Local (Vitest)",
+              "execucao": "E1",
+              "resultado": "passou"
+            },
+            {
+              "criterio": "C01 Erro temporário",
+              "componente": "agente",
+              "nivel": "mockado",
+              "teste": "`codigo/servicos/api-agente/tests/conversations/lookups.test.ts`",
+              "onde": "Local (Vitest)",
+              "execucao": "E1",
+              "resultado": "passou"
+            },
+            {
+              "criterio": "C01 Erro temporário",
+              "componente": "and, ios, web",
+              "nivel": "",
+              "teste": "",
+              "onde": "",
+              "execucao": "",
+              "resultado": ""
+            }
+          ],
+          "sem_linha": [
+            "app-android",
+            "app-ios",
+            "web-app"
+          ],
+          "status": "aviso",
           "capturas": []
         },
         {
           "id": "C02",
           "titulo": "Erro que não muda repetindo",
-          "linhas": [],
-          "sem_linha": [],
-          "status": "falha",
+          "linhas": [
+            {
+              "criterio": "C02 Erro que não muda repetindo",
+              "componente": "agente",
+              "nivel": "unitário",
+              "teste": "`codigo/servicos/api-agente/tests/agent/rf-ia-limites.test.ts`",
+              "onde": "Local (Vitest)",
+              "execucao": "E1",
+              "resultado": "passou"
+            },
+            {
+              "criterio": "C02 Erro que não muda repetindo",
+              "componente": "agente",
+              "nivel": "mockado",
+              "teste": "`codigo/servicos/api-agente/tests/conversations/lookups.test.ts`",
+              "onde": "Local (Vitest)",
+              "execucao": "E1",
+              "resultado": "passou"
+            },
+            {
+              "criterio": "C02 Erro que não muda repetindo",
+              "componente": "and, ios, web",
+              "nivel": "",
+              "teste": "",
+              "onde": "",
+              "execucao": "",
+              "resultado": ""
+            }
+          ],
+          "sem_linha": [
+            "app-android",
+            "app-ios",
+            "web-app"
+          ],
+          "status": "aviso",
           "capturas": []
         },
         {
           "id": "C03",
           "titulo": "A mesma ação duas vezes",
-          "linhas": [],
-          "sem_linha": [],
-          "status": "falha",
+          "linhas": [
+            {
+              "criterio": "C03 A mesma ação duas vezes",
+              "componente": "agente",
+              "nivel": "—",
+              "teste": "N/A — a tabela de casos prova este cenário nas telas",
+              "onde": "—",
+              "execucao": "—",
+              "resultado": "—"
+            },
+            {
+              "criterio": "C03 A mesma ação duas vezes",
+              "componente": "and, ios, web",
+              "nivel": "",
+              "teste": "",
+              "onde": "",
+              "execucao": "",
+              "resultado": ""
+            }
+          ],
+          "sem_linha": [
+            "app-android",
+            "app-ios",
+            "web-app"
+          ],
+          "status": "aviso",
           "capturas": []
         },
         {
           "id": "C04",
           "titulo": "Limite de passos atingido",
-          "linhas": [],
-          "sem_linha": [],
-          "status": "falha",
+          "linhas": [
+            {
+              "criterio": "C04 Limite de passos atingido",
+              "componente": "agente",
+              "nivel": "unitário",
+              "teste": "`codigo/servicos/api-agente/tests/agent/rf-ia-limites.test.ts`",
+              "onde": "Local (Vitest)",
+              "execucao": "E1",
+              "resultado": "passou"
+            },
+            {
+              "criterio": "C04 Limite de passos atingido",
+              "componente": "agente",
+              "nivel": "mockado",
+              "teste": "`codigo/servicos/api-agente/tests/conversations/lookups.test.ts`",
+              "onde": "Local (Vitest)",
+              "execucao": "E1",
+              "resultado": "passou"
+            },
+            {
+              "criterio": "C04 Limite de passos atingido",
+              "componente": "and, ios, web",
+              "nivel": "",
+              "teste": "",
+              "onde": "",
+              "execucao": "",
+              "resultado": ""
+            }
+          ],
+          "sem_linha": [
+            "app-android",
+            "app-ios",
+            "web-app"
+          ],
+          "status": "aviso",
           "capturas": []
         },
         {
           "id": "C05",
           "titulo": "Proposta que não fecha",
-          "linhas": [],
-          "sem_linha": [],
-          "status": "falha",
+          "linhas": [
+            {
+              "criterio": "C05 Proposta que não fecha",
+              "componente": "agente",
+              "nivel": "—",
+              "teste": "N/A — a tabela de casos prova este cenário nas telas",
+              "onde": "—",
+              "execucao": "—",
+              "resultado": "—"
+            },
+            {
+              "criterio": "C05 Proposta que não fecha",
+              "componente": "and, ios, web",
+              "nivel": "",
+              "teste": "",
+              "onde": "",
+              "execucao": "",
+              "resultado": ""
+            }
+          ],
+          "sem_linha": [
+            "app-android",
+            "app-ios",
+            "web-app"
+          ],
+          "status": "aviso",
           "capturas": []
         },
         {
           "id": "C06",
           "titulo": "Tentar de novo é um pedido novo",
-          "linhas": [],
-          "sem_linha": [],
-          "status": "falha",
+          "linhas": [
+            {
+              "criterio": "C06 Tentar de novo é um pedido novo",
+              "componente": "agente",
+              "nivel": "unitário",
+              "teste": "`codigo/servicos/api-agente/tests/agent/rf-ia-limites.test.ts`",
+              "onde": "Local (Vitest)",
+              "execucao": "E1",
+              "resultado": "passou"
+            },
+            {
+              "criterio": "C06 Tentar de novo é um pedido novo",
+              "componente": "agente",
+              "nivel": "mockado",
+              "teste": "`codigo/servicos/api-agente/tests/conversations/lookups.test.ts`",
+              "onde": "Local (Vitest)",
+              "execucao": "E1",
+              "resultado": "passou"
+            },
+            {
+              "criterio": "C06 Tentar de novo é um pedido novo",
+              "componente": "and, ios, web",
+              "nivel": "",
+              "teste": "",
+              "onde": "",
+              "execucao": "",
+              "resultado": ""
+            }
+          ],
+          "sem_linha": [
+            "app-android",
+            "app-ios",
+            "web-app"
+          ],
+          "status": "aviso",
           "capturas": []
         },
         {
           "id": "C07",
           "titulo": "Sem repetição escondida",
-          "linhas": [],
-          "sem_linha": [],
-          "status": "falha",
+          "linhas": [
+            {
+              "criterio": "C07 Sem repetição escondida",
+              "componente": "agente",
+              "nivel": "—",
+              "teste": "N/A — a tabela de casos prova este cenário nas telas",
+              "onde": "—",
+              "execucao": "—",
+              "resultado": "—"
+            },
+            {
+              "criterio": "C07 Sem repetição escondida",
+              "componente": "and, ios, web",
+              "nivel": "",
+              "teste": "",
+              "onde": "",
+              "execucao": "",
+              "resultado": ""
+            }
+          ],
+          "sem_linha": [
+            "app-android",
+            "app-ios",
+            "web-app"
+          ],
+          "status": "aviso",
           "capturas": []
         }
       ],
@@ -15640,37 +16444,37 @@
           "chave": "specs",
           "rotulo": "Specs implementadas em todos os componentes",
           "status": "falha",
-          "detalhe": "Assistente: a fazer; Android: a fazer; iOS: a fazer; Web: a fazer"
+          "detalhe": "Assistente: em implementação; Android: a fazer; iOS: a fazer; Web: a fazer"
         },
         {
           "chave": "registro",
           "rotulo": "Registro de validação consistente (`validacao.py verificar`)",
-          "status": "falha",
-          "detalhe": "sem registro"
+          "status": "ok",
+          "detalhe": "sem erros"
         },
         {
           "chave": "criterios",
           "rotulo": "Critérios de aceite com teste passando (todas as plataformas)",
-          "status": "na",
-          "detalhe": "0/0 linhas critério × componente"
+          "status": "aviso",
+          "detalhe": "11/39 linhas critério × componente; sem linha no registro: C01 × Android, C01 × iOS, C01 × Web, C02 × Android, C02 × iOS, C02 × Web… (`auditoria_dev.py ligar`)"
         },
         {
           "chave": "status_teste",
           "rotulo": "Status de teste `automatizado` ou acima",
-          "status": "falha",
-          "detalhe": "não iniciado"
+          "status": "aviso",
+          "detalhe": "em andamento"
         },
         {
           "chave": "base",
           "rotulo": "Base validada fechada e sem mudança depois (sem ⚠ revalidar)",
-          "status": "na",
+          "status": "aviso",
           "detalhe": "base ainda não fechada (`revalidar --execucao`)"
         },
         {
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
-          "status": "falha",
-          "detalhe": "0 teste(s) passaram; sem resultado de: Assistente, Android, iOS, Web"
+          "status": "aviso",
+          "detalhe": "14 teste(s) passaram; sem resultado de: Android, iOS, Web"
         },
         {
           "chave": "visual",
@@ -15687,23 +16491,121 @@
         {
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
-          "status": "falha",
-          "detalhe": "0/53 caso × componente com teste na camada; faltam: C01 Unitário × agente, C01 Mockado × and, C01 Mockado × ios, C01 Mockado × web, C01 Mockado × agente, C01 Screenshot × and, C01 Screenshot × ios, C01 Screenshot × web…"
+          "status": "aviso",
+          "detalhe": "8/53 caso × componente com teste na camada; faltam: C01 Mockado × and, C01 Mockado × ios, C01 Mockado × web, C01 Screenshot × and, C01 Screenshot × ios, C01 Screenshot × web, C02 Mockado × and, C02 Mockado × ios…"
         }
       ],
-      "sem_linha": [],
+      "sem_linha": [
+        {
+          "cenario": "C01",
+          "titulo": "Erro temporário",
+          "componente": "app-android"
+        },
+        {
+          "cenario": "C01",
+          "titulo": "Erro temporário",
+          "componente": "app-ios"
+        },
+        {
+          "cenario": "C01",
+          "titulo": "Erro temporário",
+          "componente": "web-app"
+        },
+        {
+          "cenario": "C02",
+          "titulo": "Erro que não muda repetindo",
+          "componente": "app-android"
+        },
+        {
+          "cenario": "C02",
+          "titulo": "Erro que não muda repetindo",
+          "componente": "app-ios"
+        },
+        {
+          "cenario": "C02",
+          "titulo": "Erro que não muda repetindo",
+          "componente": "web-app"
+        },
+        {
+          "cenario": "C03",
+          "titulo": "A mesma ação duas vezes",
+          "componente": "app-android"
+        },
+        {
+          "cenario": "C03",
+          "titulo": "A mesma ação duas vezes",
+          "componente": "app-ios"
+        },
+        {
+          "cenario": "C03",
+          "titulo": "A mesma ação duas vezes",
+          "componente": "web-app"
+        },
+        {
+          "cenario": "C04",
+          "titulo": "Limite de passos atingido",
+          "componente": "app-android"
+        },
+        {
+          "cenario": "C04",
+          "titulo": "Limite de passos atingido",
+          "componente": "app-ios"
+        },
+        {
+          "cenario": "C04",
+          "titulo": "Limite de passos atingido",
+          "componente": "web-app"
+        },
+        {
+          "cenario": "C05",
+          "titulo": "Proposta que não fecha",
+          "componente": "app-android"
+        },
+        {
+          "cenario": "C05",
+          "titulo": "Proposta que não fecha",
+          "componente": "app-ios"
+        },
+        {
+          "cenario": "C05",
+          "titulo": "Proposta que não fecha",
+          "componente": "web-app"
+        },
+        {
+          "cenario": "C06",
+          "titulo": "Tentar de novo é um pedido novo",
+          "componente": "app-android"
+        },
+        {
+          "cenario": "C06",
+          "titulo": "Tentar de novo é um pedido novo",
+          "componente": "app-ios"
+        },
+        {
+          "cenario": "C06",
+          "titulo": "Tentar de novo é um pedido novo",
+          "componente": "web-app"
+        },
+        {
+          "cenario": "C07",
+          "titulo": "Sem repetição escondida",
+          "componente": "app-android"
+        },
+        {
+          "cenario": "C07",
+          "titulo": "Sem repetição escondida",
+          "componente": "app-ios"
+        },
+        {
+          "cenario": "C07",
+          "titulo": "Sem repetição escondida",
+          "componente": "web-app"
+        }
+      ],
       "adiamento": null,
       "casos_faltas": [
         {
           "caso": "C01",
-          "camada": "unitário",
-          "abrev": "agente",
-          "componente": "api-agente",
-          "titulo": "Erro temporário",
-          "motivo": ""
-        },
-        {
-          "caso": "C01",
           "camada": "mockado",
           "abrev": "and",
           "componente": "app-android",
@@ -15723,14 +16625,6 @@
           "camada": "mockado",
           "abrev": "web",
           "componente": "web-app",
-          "titulo": "Erro temporário",
-          "motivo": ""
-        },
-        {
-          "caso": "C01",
-          "camada": "mockado",
-          "abrev": "agente",
-          "componente": "api-agente",
           "titulo": "Erro temporário",
           "motivo": ""
         },
@@ -15760,14 +16654,6 @@
         },
         {
           "caso": "C02",
-          "camada": "unitário",
-          "abrev": "agente",
-          "componente": "api-agente",
-          "titulo": "Erro que não muda repetindo",
-          "motivo": ""
-        },
-        {
-          "caso": "C02",
           "camada": "mockado",
           "abrev": "and",
           "componente": "app-android",
@@ -15787,14 +16673,6 @@
           "camada": "mockado",
           "abrev": "web",
           "componente": "web-app",
-          "titulo": "Erro que não muda repetindo",
-          "motivo": ""
-        },
-        {
-          "caso": "C02",
-          "camada": "mockado",
-          "abrev": "agente",
-          "componente": "api-agente",
           "titulo": "Erro que não muda repetindo",
           "motivo": ""
         },
@@ -15872,14 +16750,6 @@
         },
         {
           "caso": "C04",
-          "camada": "unitário",
-          "abrev": "agente",
-          "componente": "api-agente",
-          "titulo": "Limite de passos atingido",
-          "motivo": ""
-        },
-        {
-          "caso": "C04",
           "camada": "mockado",
           "abrev": "and",
           "componente": "app-android",
@@ -15899,14 +16769,6 @@
           "camada": "mockado",
           "abrev": "web",
           "componente": "web-app",
-          "titulo": "Limite de passos atingido",
-          "motivo": ""
-        },
-        {
-          "caso": "C04",
-          "camada": "mockado",
-          "abrev": "agente",
-          "componente": "api-agente",
           "titulo": "Limite de passos atingido",
           "motivo": ""
         },
@@ -16029,14 +16891,6 @@
           "componente": "web-app",
           "titulo": "Proposta que não fecha",
           "motivo": "sem jornada"
-        },
-        {
-          "caso": "C06",
-          "camada": "unitário",
-          "abrev": "agente",
-          "componente": "api-agente",
-          "titulo": "Tentar de novo é um pedido novo",
-          "motivo": ""
         },
         {
           "caso": "C06",
@@ -16059,14 +16913,6 @@
           "camada": "mockado",
           "abrev": "web",
           "componente": "web-app",
-          "titulo": "Tentar de novo é um pedido novo",
-          "motivo": ""
-        },
-        {
-          "caso": "C06",
-          "camada": "mockado",
-          "abrev": "agente",
-          "componente": "api-agente",
           "titulo": "Tentar de novo é um pedido novo",
           "motivo": ""
         },
@@ -16127,7 +16973,7 @@
             "unitário": [
               [
                 "agente",
-                false
+                true
               ]
             ],
             "mockado": [
@@ -16145,7 +16991,7 @@
               ],
               [
                 "agente",
-                false
+                true
               ]
             ],
             "screenshot": [
@@ -16171,7 +17017,7 @@
             "unitário": [
               [
                 "agente",
-                false
+                true
               ]
             ],
             "mockado": [
@@ -16189,7 +17035,7 @@
               ],
               [
                 "agente",
-                false
+                true
               ]
             ],
             "e2e": [
@@ -16249,7 +17095,7 @@
             "unitário": [
               [
                 "agente",
-                false
+                true
               ]
             ],
             "mockado": [
@@ -16267,7 +17113,7 @@
               ],
               [
                 "agente",
-                false
+                true
               ]
             ],
             "screenshot": [
@@ -16355,7 +17201,7 @@
             "unitário": [
               [
                 "agente",
-                false
+                true
               ]
             ],
             "mockado": [
@@ -16373,7 +17219,7 @@
               ],
               [
                 "agente",
-                false
+                true
               ]
             ],
             "e2e": [
@@ -16413,7 +17259,7 @@
           }
         }
       ],
-      "veredito": "não iniciado"
+      "veredito": "parcial"
     },
     {
       "id": "RF-IA-CONVERSA-001",
@@ -16483,62 +17329,62 @@
             "nome": "RF-IA-CONVERSA-001 Acesso ao assistente > [RF-IA-CONVERSA-001] C02 Sem sessão ou sem família",
             "classe": "tests/tools/rf-ia-conversa-001.test.ts",
             "status": "passou",
-            "tempo": "0.098875133",
+            "tempo": "0.073512495",
             "criterios": [
               "C02"
             ],
             "suite": "unit",
-            "sha": "699c4a28",
+            "sha": "77b7a0dc",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-CONVERSA-001 Acesso ao assistente > says on whose behalf the assistant acts, as the contract defines",
             "classe": "tests/tools/rf-ia-conversa-001.test.ts",
             "status": "passou",
-            "tempo": "0.022648664",
+            "tempo": "0.019245182",
             "criterios": [],
             "suite": "unit",
-            "sha": "699c4a28",
+            "sha": "77b7a0dc",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-CONVERSA-001 Acesso ao assistente > is unavailable while there is no conversation loop",
             "classe": "tests/tools/rf-ia-conversa-001.test.ts",
             "status": "passou",
-            "tempo": "0.019678607",
+            "tempo": "0.021224395",
             "criterios": [],
             "suite": "unit",
-            "sha": "699c4a28",
+            "sha": "77b7a0dc",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-CONVERSA-001 Acesso ao assistente > { state: 'limit_reached', …(1) }: no suggestions, and the date when there is one",
             "classe": "tests/tools/rf-ia-conversa-001.test.ts",
             "status": "passou",
-            "tempo": "0.021744842",
+            "tempo": "0.011744366",
             "criterios": [],
             "suite": "unit",
-            "sha": "699c4a28",
+            "sha": "77b7a0dc",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-CONVERSA-001 Acesso ao assistente > { state: 'paused', until: '2026-12-20' }: no suggestions, and the date when there is one",
             "classe": "tests/tools/rf-ia-conversa-001.test.ts",
             "status": "passou",
-            "tempo": "0.029046055",
+            "tempo": "0.017262966",
             "criterios": [],
             "suite": "unit",
-            "sha": "699c4a28",
+            "sha": "77b7a0dc",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-CONVERSA-001 Acesso ao assistente > { state: 'paused' }: no suggestions, and the date when there is one",
             "classe": "tests/tools/rf-ia-conversa-001.test.ts",
             "status": "passou",
-            "tempo": "0.017789373",
+            "tempo": "0.015088926",
             "criterios": [],
             "suite": "unit",
-            "sha": "699c4a28",
+            "sha": "77b7a0dc",
             "sha_publicado": ""
           }
         ]
@@ -16931,53 +17777,173 @@
         {
           "componente": "api-agente",
           "caminho": "11-especificacoes/04-assistente-ia/conversacao/RF-IA-CONVERSA-002/api-agente.md",
-          "status": "a fazer",
+          "status": "em implementação",
           "prontidao": "pronta"
         }
       ],
-      "registro": null,
-      "status_teste": "não iniciado",
-      "execucoes": [],
+      "registro": "06-qualidade/validacoes/04-assistente-ia/conversacao/RF-IA-CONVERSA-002.md",
+      "status_teste": "em andamento",
+      "execucoes": [
+        {
+          "id": "E1",
+          "data": "2026-12-23",
+          "sha": "77b7a0dc",
+          "onde": "Local (Vitest)",
+          "resultado": "passou",
+          "evidencia": "PR titsch-guilherme/my-family-pal#428; anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/`"
+        }
+      ],
       "a_revalidar": null,
       "base_adiada": {},
       "adiamentos": [],
       "criterios_adiados": {},
       "erros_registro": [],
       "avisos_registro": [],
-      "testes": {},
+      "testes": {
+        "api-agente": [
+          {
+            "nome": "RF-IA-CONVERSA-002 Pedido em linguagem natural > [RF-IA-CONVERSA-002] C04 Idioma do app",
+            "classe": "tests/agent/rf-ia-conversa.test.ts",
+            "status": "passou",
+            "tempo": "0.213249689",
+            "criterios": [
+              "C04"
+            ],
+            "suite": "unit",
+            "sha": "77b7a0dc",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "RF-IA-CONVERSA-002 Pedido em linguagem natural > a suggestion asks for what its button says, in the language of the app",
+            "classe": "tests/agent/rf-ia-conversa.test.ts",
+            "status": "passou",
+            "tempo": "0.04376795",
+            "criterios": [],
+            "suite": "unit",
+            "sha": "77b7a0dc",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "RF-IA-CONVERSA-002 Pedido em linguagem natural > refuses a request with nothing to answer",
+            "classe": "tests/agent/rf-ia-conversa.test.ts",
+            "status": "passou",
+            "tempo": "0.038534257",
+            "criterios": [],
+            "suite": "unit",
+            "sha": "77b7a0dc",
+            "sha_publicado": ""
+          }
+        ]
+      },
       "capturas": [],
       "design": [],
       "cenarios": [
         {
           "id": "C01",
           "titulo": "Pedido com ação",
-          "linhas": [],
+          "linhas": [
+            {
+              "criterio": "C01 Pedido com ação",
+              "componente": "agente",
+              "nivel": "—",
+              "teste": "N/A — observado em uso por telemetria (ADR-0053)",
+              "onde": "—",
+              "execucao": "—",
+              "resultado": "—"
+            },
+            {
+              "criterio": "C01 Pedido com ação",
+              "componente": "and, ios, web",
+              "nivel": "—",
+              "teste": "N/A — observado em uso por telemetria (ADR-0053)",
+              "onde": "—",
+              "execucao": "—",
+              "resultado": "—"
+            }
+          ],
           "sem_linha": [],
-          "status": "falha",
+          "status": "ok",
           "capturas": []
         },
         {
           "id": "C02",
           "titulo": "Informação faltando",
-          "linhas": [],
+          "linhas": [
+            {
+              "criterio": "C02 Informação faltando",
+              "componente": "agente",
+              "nivel": "—",
+              "teste": "N/A — observado em uso por telemetria (ADR-0053)",
+              "onde": "—",
+              "execucao": "—",
+              "resultado": "—"
+            },
+            {
+              "criterio": "C02 Informação faltando",
+              "componente": "and, ios, web",
+              "nivel": "—",
+              "teste": "N/A — observado em uso por telemetria (ADR-0053)",
+              "onde": "—",
+              "execucao": "—",
+              "resultado": "—"
+            }
+          ],
           "sem_linha": [],
-          "status": "falha",
+          "status": "ok",
           "capturas": []
         },
         {
           "id": "C03",
           "titulo": "Pergunta sem ação",
-          "linhas": [],
+          "linhas": [
+            {
+              "criterio": "C03 Pergunta sem ação",
+              "componente": "agente",
+              "nivel": "—",
+              "teste": "N/A — observado em uso por telemetria (ADR-0053)",
+              "onde": "—",
+              "execucao": "—",
+              "resultado": "—"
+            },
+            {
+              "criterio": "C03 Pergunta sem ação",
+              "componente": "and, ios, web",
+              "nivel": "—",
+              "teste": "N/A — observado em uso por telemetria (ADR-0053)",
+              "onde": "—",
+              "execucao": "—",
+              "resultado": "—"
+            }
+          ],
           "sem_linha": [],
-          "status": "falha",
+          "status": "ok",
           "capturas": []
         },
         {
           "id": "C04",
           "titulo": "Idioma do app",
-          "linhas": [],
+          "linhas": [
+            {
+              "criterio": "C04 Idioma do app",
+              "componente": "agente",
+              "nivel": "unitário",
+              "teste": "`codigo/servicos/api-agente/tests/agent/rf-ia-conversa.test.ts`",
+              "onde": "Local (Vitest)",
+              "execucao": "E1",
+              "resultado": "passou"
+            },
+            {
+              "criterio": "C04 Idioma do app",
+              "componente": "and, ios, web",
+              "nivel": "—",
+              "teste": "N/A — garantia do serviço, sem tela",
+              "onde": "—",
+              "execucao": "—",
+              "resultado": "—"
+            }
+          ],
           "sem_linha": [],
-          "status": "falha",
+          "status": "ok",
           "capturas": []
         }
       ],
@@ -16991,38 +17957,38 @@
         {
           "chave": "specs",
           "rotulo": "Specs implementadas em todos os componentes",
-          "status": "falha",
-          "detalhe": "Assistente: a fazer"
+          "status": "aviso",
+          "detalhe": "Assistente: em implementação"
         },
         {
           "chave": "registro",
           "rotulo": "Registro de validação consistente (`validacao.py verificar`)",
-          "status": "falha",
-          "detalhe": "sem registro"
+          "status": "ok",
+          "detalhe": "sem erros"
         },
         {
           "chave": "criterios",
           "rotulo": "Critérios de aceite com teste passando (todas as plataformas)",
-          "status": "na",
-          "detalhe": "0/0 linhas critério × componente"
+          "status": "ok",
+          "detalhe": "8/8 linhas critério × componente"
         },
         {
           "chave": "status_teste",
           "rotulo": "Status de teste `automatizado` ou acima",
-          "status": "falha",
-          "detalhe": "não iniciado"
+          "status": "aviso",
+          "detalhe": "em andamento"
         },
         {
           "chave": "base",
           "rotulo": "Base validada fechada e sem mudança depois (sem ⚠ revalidar)",
-          "status": "na",
+          "status": "aviso",
           "detalhe": "base ainda não fechada (`revalidar --execucao`)"
         },
         {
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
-          "status": "falha",
-          "detalhe": "0 teste(s) passaram; sem resultado de: Assistente"
+          "status": "ok",
+          "detalhe": "3 teste(s) passaram"
         },
         {
           "chave": "visual",
@@ -17039,22 +18005,13 @@
         {
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
-          "status": "falha",
-          "detalhe": "0/1 caso × componente com teste na camada; faltam: C04 Unitário × agente"
+          "status": "ok",
+          "detalhe": "1/1 caso × componente com teste na camada"
         }
       ],
       "sem_linha": [],
       "adiamento": null,
-      "casos_faltas": [
-        {
-          "caso": "C04",
-          "camada": "unitário",
-          "abrev": "agente",
-          "componente": "api-agente",
-          "titulo": "Idioma do app",
-          "motivo": ""
-        }
-      ],
+      "casos_faltas": [],
       "casos_tabela": [
         {
           "caso": "C01",
@@ -17078,13 +18035,13 @@
             "unitário": [
               [
                 "agente",
-                false
+                true
               ]
             ]
           }
         }
       ],
-      "veredito": "não iniciado"
+      "veredito": "parcial"
     },
     {
       "id": "RF-IA-CONVERSA-003",
@@ -17099,37 +18056,109 @@
         {
           "componente": "api-agente",
           "caminho": "11-especificacoes/04-assistente-ia/conversacao/RF-IA-CONVERSA-003/api-agente.md",
-          "status": "a fazer",
+          "status": "em implementação",
           "prontidao": "pronta"
         }
       ],
-      "registro": null,
-      "status_teste": "não iniciado",
-      "execucoes": [],
+      "registro": "06-qualidade/validacoes/04-assistente-ia/conversacao/RF-IA-CONVERSA-003.md",
+      "status_teste": "em andamento",
+      "execucoes": [
+        {
+          "id": "E1",
+          "data": "2026-12-23",
+          "sha": "77b7a0dc",
+          "onde": "Local (Vitest)",
+          "resultado": "passou",
+          "evidencia": "PR titsch-guilherme/my-family-pal#428; anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/`"
+        }
+      ],
       "a_revalidar": null,
       "base_adiada": {},
       "adiamentos": [],
       "criterios_adiados": {},
       "erros_registro": [],
       "avisos_registro": [],
-      "testes": {},
+      "testes": {
+        "api-agente": [
+          {
+            "nome": "RF-IA-CONVERSA-003 O assistente sabe quem é o usuário > [RF-IA-CONVERSA-003] C01 Pronome em primeira pessoa",
+            "classe": "tests/agent/rf-ia-conversa.test.ts",
+            "status": "passou",
+            "tempo": "0.034639053",
+            "criterios": [
+              "C01"
+            ],
+            "suite": "unit",
+            "sha": "77b7a0dc",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "RF-IA-CONVERSA-003 O assistente sabe quem é o usuário > refuses a time zone that is not one",
+            "classe": "tests/agent/rf-ia-conversa.test.ts",
+            "status": "passou",
+            "tempo": "0.021777146",
+            "criterios": [],
+            "suite": "unit",
+            "sha": "77b7a0dc",
+            "sha_publicado": ""
+          }
+        ]
+      },
       "capturas": [],
       "design": [],
       "cenarios": [
         {
           "id": "C01",
           "titulo": "Pronome em primeira pessoa",
-          "linhas": [],
+          "linhas": [
+            {
+              "criterio": "C01 Pronome em primeira pessoa",
+              "componente": "agente",
+              "nivel": "unitário",
+              "teste": "`codigo/servicos/api-agente/tests/agent/rf-ia-conversa.test.ts`",
+              "onde": "Local (Vitest)",
+              "execucao": "E1",
+              "resultado": "passou"
+            },
+            {
+              "criterio": "C01 Pronome em primeira pessoa",
+              "componente": "and, ios, web",
+              "nivel": "—",
+              "teste": "N/A — garantia do serviço, sem tela",
+              "onde": "—",
+              "execucao": "—",
+              "resultado": "—"
+            }
+          ],
           "sem_linha": [],
-          "status": "falha",
+          "status": "ok",
           "capturas": []
         },
         {
           "id": "C02",
           "titulo": "Pedido para agir como outra pessoa",
-          "linhas": [],
+          "linhas": [
+            {
+              "criterio": "C02 Pedido para agir como outra pessoa",
+              "componente": "agente",
+              "nivel": "—",
+              "teste": "N/A — observado em uso por telemetria (ADR-0053)",
+              "onde": "—",
+              "execucao": "—",
+              "resultado": "—"
+            },
+            {
+              "criterio": "C02 Pedido para agir como outra pessoa",
+              "componente": "and, ios, web",
+              "nivel": "—",
+              "teste": "N/A — observado em uso por telemetria (ADR-0053)",
+              "onde": "—",
+              "execucao": "—",
+              "resultado": "—"
+            }
+          ],
           "sem_linha": [],
-          "status": "falha",
+          "status": "ok",
           "capturas": []
         }
       ],
@@ -17143,38 +18172,38 @@
         {
           "chave": "specs",
           "rotulo": "Specs implementadas em todos os componentes",
-          "status": "falha",
-          "detalhe": "Assistente: a fazer"
+          "status": "aviso",
+          "detalhe": "Assistente: em implementação"
         },
         {
           "chave": "registro",
           "rotulo": "Registro de validação consistente (`validacao.py verificar`)",
-          "status": "falha",
-          "detalhe": "sem registro"
+          "status": "ok",
+          "detalhe": "sem erros"
         },
         {
           "chave": "criterios",
           "rotulo": "Critérios de aceite com teste passando (todas as plataformas)",
-          "status": "na",
-          "detalhe": "0/0 linhas critério × componente"
+          "status": "ok",
+          "detalhe": "4/4 linhas critério × componente"
         },
         {
           "chave": "status_teste",
           "rotulo": "Status de teste `automatizado` ou acima",
-          "status": "falha",
-          "detalhe": "não iniciado"
+          "status": "aviso",
+          "detalhe": "em andamento"
         },
         {
           "chave": "base",
           "rotulo": "Base validada fechada e sem mudança depois (sem ⚠ revalidar)",
-          "status": "na",
+          "status": "aviso",
           "detalhe": "base ainda não fechada (`revalidar --execucao`)"
         },
         {
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
-          "status": "falha",
-          "detalhe": "0 teste(s) passaram; sem resultado de: Assistente"
+          "status": "ok",
+          "detalhe": "2 teste(s) passaram"
         },
         {
           "chave": "visual",
@@ -17191,22 +18220,13 @@
         {
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
-          "status": "falha",
-          "detalhe": "0/1 caso × componente com teste na camada; faltam: C01 Unitário × agente"
+          "status": "ok",
+          "detalhe": "1/1 caso × componente com teste na camada"
         }
       ],
       "sem_linha": [],
       "adiamento": null,
-      "casos_faltas": [
-        {
-          "caso": "C01",
-          "camada": "unitário",
-          "abrev": "agente",
-          "componente": "api-agente",
-          "titulo": "Pronome em primeira pessoa",
-          "motivo": ""
-        }
-      ],
+      "casos_faltas": [],
       "casos_tabela": [
         {
           "caso": "C01",
@@ -17215,7 +18235,7 @@
             "unitário": [
               [
                 "agente",
-                false
+                true
               ]
             ]
           }
@@ -17226,7 +18246,7 @@
           "camadas": {}
         }
       ],
-      "veredito": "não iniciado"
+      "veredito": "parcial"
     },
     {
       "id": "RF-IA-CONVERSA-004",
@@ -17900,44 +18920,44 @@
             "nome": "RF-IA-CONVERSA-006 Sugestões iniciais conforme permissões > [RF-IA-CONVERSA-006] C01 Sugestões para administrador",
             "classe": "tests/tools/rf-ia-conversa-006.test.ts",
             "status": "passou",
-            "tempo": "0.091799061",
+            "tempo": "0.098649308",
             "criterios": [
               "C01"
             ],
             "suite": "unit",
-            "sha": "699c4a28",
+            "sha": "77b7a0dc",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-CONVERSA-006 Sugestões iniciais conforme permissões > [RF-IA-CONVERSA-006] C02 Sugestões para membro",
             "classe": "tests/tools/rf-ia-conversa-006.test.ts",
             "status": "passou",
-            "tempo": "0.017030971",
+            "tempo": "0.035306124",
             "criterios": [
               "C02"
             ],
             "suite": "unit",
-            "sha": "699c4a28",
+            "sha": "77b7a0dc",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-CONVERSA-006 Sugestões iniciais conforme permissões > a dependent only gets actions on their own data",
             "classe": "tests/tools/rf-ia-conversa-006.test.ts",
             "status": "passou",
-            "tempo": "0.015793013",
+            "tempo": "0.031909557",
             "criterios": [],
             "suite": "unit",
-            "sha": "699c4a28",
+            "sha": "77b7a0dc",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-CONVERSA-006 Sugestões iniciais conforme permissões > every suggestion has a text in the catalog, and there are at most 4",
             "classe": "tests/tools/rf-ia-conversa-006.test.ts",
             "status": "passou",
-            "tempo": "0.02471012",
+            "tempo": "0.032979116",
             "criterios": [],
             "suite": "unit",
-            "sha": "699c4a28",
+            "sha": "77b7a0dc",
             "sha_publicado": ""
           }
         ]
@@ -18687,7 +19707,7 @@
         {
           "componente": "api-agente",
           "caminho": "11-especificacoes/04-assistente-ia/conversacao/RF-IA-CONVERSA-008/api-agente.md",
-          "status": "a fazer",
+          "status": "em implementação",
           "prontidao": "pronta"
         },
         {
@@ -18709,41 +19729,155 @@
           "prontidao": "pronta"
         }
       ],
-      "registro": null,
-      "status_teste": "não iniciado",
-      "execucoes": [],
+      "registro": "06-qualidade/validacoes/04-assistente-ia/conversacao/RF-IA-CONVERSA-008.md",
+      "status_teste": "em andamento",
+      "execucoes": [
+        {
+          "id": "E1",
+          "data": "2026-12-23",
+          "sha": "77b7a0dc",
+          "onde": "Local (Vitest)",
+          "resultado": "passou",
+          "evidencia": "PR titsch-guilherme/my-family-pal#428; anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/`"
+        }
+      ],
       "a_revalidar": null,
       "base_adiada": {},
       "adiamentos": [],
       "criterios_adiados": {},
       "erros_registro": [],
       "avisos_registro": [],
-      "testes": {},
+      "testes": {
+        "api-agente": [
+          {
+            "nome": "RF-IA-CONVERSA-008 Falha ao executar > [RF-IA-CONVERSA-008] C01 Erro do serviço",
+            "classe": "tests/agent/rf-ia-conversa.test.ts",
+            "status": "passou",
+            "tempo": "0.053867008",
+            "criterios": [
+              "C01"
+            ],
+            "suite": "unit",
+            "sha": "77b7a0dc",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "conversations with the real services > [RF-IA-CONVERSA-008] C01 Erro do serviço",
+            "classe": "tests/conversations/lookups.test.ts",
+            "status": "passou",
+            "tempo": "0.122513189",
+            "criterios": [
+              "C01"
+            ],
+            "suite": "unit",
+            "sha": "77b7a0dc",
+            "sha_publicado": ""
+          }
+        ]
+      },
       "capturas": [],
       "design": [],
       "cenarios": [
         {
           "id": "C01",
           "titulo": "Erro do serviço",
-          "linhas": [],
-          "sem_linha": [],
-          "status": "falha",
+          "linhas": [
+            {
+              "criterio": "C01 Erro do serviço",
+              "componente": "agente",
+              "nivel": "unitário",
+              "teste": "`codigo/servicos/api-agente/tests/agent/rf-ia-conversa.test.ts`",
+              "onde": "Local (Vitest)",
+              "execucao": "E1",
+              "resultado": "passou"
+            },
+            {
+              "criterio": "C01 Erro do serviço",
+              "componente": "agente",
+              "nivel": "mockado",
+              "teste": "`codigo/servicos/api-agente/tests/conversations/lookups.test.ts`",
+              "onde": "Local (Vitest)",
+              "execucao": "E1",
+              "resultado": "passou"
+            },
+            {
+              "criterio": "C01 Erro do serviço",
+              "componente": "and, ios, web",
+              "nivel": "",
+              "teste": "",
+              "onde": "",
+              "execucao": "",
+              "resultado": ""
+            }
+          ],
+          "sem_linha": [
+            "app-android",
+            "app-ios",
+            "web-app"
+          ],
+          "status": "aviso",
           "capturas": []
         },
         {
           "id": "C02",
           "titulo": "Pedido com várias ações e falha parcial",
-          "linhas": [],
-          "sem_linha": [],
-          "status": "falha",
+          "linhas": [
+            {
+              "criterio": "C02 Pedido com várias ações e falha parcial",
+              "componente": "agente",
+              "nivel": "—",
+              "teste": "N/A — observado em uso por telemetria (ADR-0053)",
+              "onde": "—",
+              "execucao": "—",
+              "resultado": "—"
+            },
+            {
+              "criterio": "C02 Pedido com várias ações e falha parcial",
+              "componente": "and, ios, web",
+              "nivel": "—",
+              "teste": "N/A — observado em uso por telemetria (ADR-0053)",
+              "onde": "—",
+              "execucao": "—",
+              "resultado": "—"
+            }
+          ],
+          "sem_linha": [
+            "app-android",
+            "app-ios",
+            "web-app"
+          ],
+          "status": "aviso",
           "capturas": []
         },
         {
           "id": "C03",
           "titulo": "O assistente não afirma o que não aconteceu",
-          "linhas": [],
-          "sem_linha": [],
-          "status": "falha",
+          "linhas": [
+            {
+              "criterio": "C03 O assistente não afirma o que não aconteceu",
+              "componente": "agente",
+              "nivel": "—",
+              "teste": "N/A — observado em uso por telemetria (ADR-0053)",
+              "onde": "—",
+              "execucao": "—",
+              "resultado": "—"
+            },
+            {
+              "criterio": "C03 O assistente não afirma o que não aconteceu",
+              "componente": "and, ios, web",
+              "nivel": "—",
+              "teste": "N/A — observado em uso por telemetria (ADR-0053)",
+              "onde": "—",
+              "execucao": "—",
+              "resultado": "—"
+            }
+          ],
+          "sem_linha": [
+            "app-android",
+            "app-ios",
+            "web-app"
+          ],
+          "status": "aviso",
           "capturas": []
         }
       ],
@@ -18758,37 +19892,37 @@
           "chave": "specs",
           "rotulo": "Specs implementadas em todos os componentes",
           "status": "falha",
-          "detalhe": "Assistente: a fazer; Android: a fazer; iOS: a fazer; Web: a fazer"
+          "detalhe": "Assistente: em implementação; Android: a fazer; iOS: a fazer; Web: a fazer"
         },
         {
           "chave": "registro",
           "rotulo": "Registro de validação consistente (`validacao.py verificar`)",
-          "status": "falha",
-          "detalhe": "sem registro"
+          "status": "ok",
+          "detalhe": "sem erros"
         },
         {
           "chave": "criterios",
           "rotulo": "Critérios de aceite com teste passando (todas as plataformas)",
-          "status": "na",
-          "detalhe": "0/0 linhas critério × componente"
+          "status": "aviso",
+          "detalhe": "6/16 linhas critério × componente; sem linha no registro: C01 × Android, C01 × iOS, C01 × Web, C02 × Android, C02 × iOS, C02 × Web… (`auditoria_dev.py ligar`)"
         },
         {
           "chave": "status_teste",
           "rotulo": "Status de teste `automatizado` ou acima",
-          "status": "falha",
-          "detalhe": "não iniciado"
+          "status": "aviso",
+          "detalhe": "em andamento"
         },
         {
           "chave": "base",
           "rotulo": "Base validada fechada e sem mudança depois (sem ⚠ revalidar)",
-          "status": "na",
+          "status": "aviso",
           "detalhe": "base ainda não fechada (`revalidar --execucao`)"
         },
         {
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
-          "status": "falha",
-          "detalhe": "0 teste(s) passaram; sem resultado de: Assistente, Android, iOS, Web"
+          "status": "aviso",
+          "detalhe": "2 teste(s) passaram; sem resultado de: Android, iOS, Web"
         },
         {
           "chave": "visual",
@@ -18805,21 +19939,59 @@
         {
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
-          "status": "falha",
-          "detalhe": "0/8 caso × componente com teste na camada; faltam: C01 Unitário × agente, C01 Mockado × and, C01 Mockado × ios, C01 Mockado × web, C01 Mockado × agente, C01 Screenshot × and, C01 Screenshot × ios, C01 Screenshot × web"
+          "status": "aviso",
+          "detalhe": "2/8 caso × componente com teste na camada; faltam: C01 Mockado × and, C01 Mockado × ios, C01 Mockado × web, C01 Screenshot × and, C01 Screenshot × ios, C01 Screenshot × web"
         }
       ],
-      "sem_linha": [],
+      "sem_linha": [
+        {
+          "cenario": "C01",
+          "titulo": "Erro do serviço",
+          "componente": "app-android"
+        },
+        {
+          "cenario": "C01",
+          "titulo": "Erro do serviço",
+          "componente": "app-ios"
+        },
+        {
+          "cenario": "C01",
+          "titulo": "Erro do serviço",
+          "componente": "web-app"
+        },
+        {
+          "cenario": "C02",
+          "titulo": "Pedido com várias ações e falha parcial",
+          "componente": "app-android"
+        },
+        {
+          "cenario": "C02",
+          "titulo": "Pedido com várias ações e falha parcial",
+          "componente": "app-ios"
+        },
+        {
+          "cenario": "C02",
+          "titulo": "Pedido com várias ações e falha parcial",
+          "componente": "web-app"
+        },
+        {
+          "cenario": "C03",
+          "titulo": "O assistente não afirma o que não aconteceu",
+          "componente": "app-android"
+        },
+        {
+          "cenario": "C03",
+          "titulo": "O assistente não afirma o que não aconteceu",
+          "componente": "app-ios"
+        },
+        {
+          "cenario": "C03",
+          "titulo": "O assistente não afirma o que não aconteceu",
+          "componente": "web-app"
+        }
+      ],
       "adiamento": null,
       "casos_faltas": [
-        {
-          "caso": "C01",
-          "camada": "unitário",
-          "abrev": "agente",
-          "componente": "api-agente",
-          "titulo": "Erro do serviço",
-          "motivo": ""
-        },
         {
           "caso": "C01",
           "camada": "mockado",
@@ -18841,14 +20013,6 @@
           "camada": "mockado",
           "abrev": "web",
           "componente": "web-app",
-          "titulo": "Erro do serviço",
-          "motivo": ""
-        },
-        {
-          "caso": "C01",
-          "camada": "mockado",
-          "abrev": "agente",
-          "componente": "api-agente",
           "titulo": "Erro do serviço",
           "motivo": ""
         },
@@ -18885,7 +20049,7 @@
             "unitário": [
               [
                 "agente",
-                false
+                true
               ]
             ],
             "mockado": [
@@ -18903,7 +20067,7 @@
               ],
               [
                 "agente",
-                false
+                true
               ]
             ],
             "screenshot": [
@@ -18933,7 +20097,7 @@
           "camadas": {}
         }
       ],
-      "veredito": "não iniciado"
+      "veredito": "parcial"
     },
     {
       "id": "RF-IA-CONVERSA-009",
@@ -19004,92 +20168,92 @@
             "nome": "RF-IA-CONVERSA-009 Histórico de conversas > [RF-IA-CONVERSA-009] C01 Lista de conversas",
             "classe": "tests/tools/rf-ia-conversa-009.test.ts",
             "status": "passou",
-            "tempo": "0.095890918",
+            "tempo": "0.071452275",
             "criterios": [
               "C01"
             ],
             "suite": "unit",
-            "sha": "699c4a28",
+            "sha": "77b7a0dc",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-CONVERSA-009 Histórico de conversas > pages with the cursor and refuses a limit outside the contract",
             "classe": "tests/tools/rf-ia-conversa-009.test.ts",
             "status": "passou",
-            "tempo": "0.030697285",
+            "tempo": "0.026613943",
             "criterios": [],
             "suite": "unit",
-            "sha": "699c4a28",
+            "sha": "77b7a0dc",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-CONVERSA-009 Histórico de conversas > [RF-IA-CONVERSA-009] C02 Histórico privado",
             "classe": "tests/tools/rf-ia-conversa-009.test.ts",
             "status": "passou",
-            "tempo": "0.03300978",
+            "tempo": "0.038370184",
             "criterios": [
               "C02"
             ],
             "suite": "unit",
-            "sha": "699c4a28",
+            "sha": "77b7a0dc",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-CONVERSA-009 Histórico de conversas > [RF-IA-CONVERSA-009] C03 Retomar uma conversa",
             "classe": "tests/tools/rf-ia-conversa-009.test.ts",
             "status": "passou",
-            "tempo": "0.028351376",
+            "tempo": "0.021039074",
             "criterios": [
               "C03"
             ],
             "suite": "unit",
-            "sha": "699c4a28",
+            "sha": "77b7a0dc",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-CONVERSA-009 Histórico de conversas > [RF-IA-CONVERSA-009] C05 Apagar uma conversa",
             "classe": "tests/tools/rf-ia-conversa-009.test.ts",
             "status": "passou",
-            "tempo": "0.024686101",
+            "tempo": "0.03116263",
             "criterios": [
               "C05"
             ],
             "suite": "unit",
-            "sha": "699c4a28",
+            "sha": "77b7a0dc",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-CONVERSA-009 Histórico de conversas > [RF-IA-CONVERSA-009] C06 Apagar todas as conversas",
             "classe": "tests/tools/rf-ia-conversa-009.test.ts",
             "status": "passou",
-            "tempo": "0.015834925",
+            "tempo": "0.020030059",
             "criterios": [
               "C06"
             ],
             "suite": "unit",
-            "sha": "699c4a28",
+            "sha": "77b7a0dc",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-CONVERSA-009 Histórico de conversas > [RF-IA-CONVERSA-009] C07 Retenção",
             "classe": "tests/tools/rf-ia-conversa-009.test.ts",
             "status": "passou",
-            "tempo": "0.014309346",
+            "tempo": "0.019806521",
             "criterios": [
               "C07"
             ],
             "suite": "unit",
-            "sha": "699c4a28",
+            "sha": "77b7a0dc",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-CONVERSA-009 Histórico de conversas > commands need an Idempotency-Key and a body of the contract",
             "classe": "tests/tools/rf-ia-conversa-009.test.ts",
             "status": "passou",
-            "tempo": "0.029981149",
+            "tempo": "0.025671155",
             "criterios": [],
             "suite": "unit",
-            "sha": "699c4a28",
+            "sha": "77b7a0dc",
             "sha_publicado": ""
           }
         ]
@@ -20320,7 +21484,20 @@
       "criterios_adiados": {},
       "erros_registro": [],
       "avisos_registro": [],
-      "testes": {},
+      "testes": {
+        "api-agente": [
+          {
+            "nome": "tools (ADR-0052 §3) > only look things up, and the invite link is not one of them (RF-IA-CONVERSA-010)",
+            "classe": "tests/tool-catalog.test.ts",
+            "status": "passou",
+            "tempo": "0.094229685",
+            "criterios": [],
+            "suite": "unit",
+            "sha": "77b7a0dc",
+            "sha_publicado": ""
+          }
+        ]
+      },
       "capturas": [],
       "design": [],
       "cenarios": [
@@ -20397,8 +21574,8 @@
         {
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
-          "status": "falha",
-          "detalhe": "0 teste(s) passaram; sem resultado de: Assistente, Android, iOS, Web"
+          "status": "aviso",
+          "detalhe": "1 teste(s) passaram; sem resultado de: Android, iOS, Web"
         },
         {
           "chave": "visual",
@@ -20536,7 +21713,7 @@
           "camadas": {}
         }
       ],
-      "veredito": "não iniciado"
+      "veredito": "parcial"
     },
     {
       "id": "RF-IA-CONVERSA-011",
@@ -20560,7 +21737,7 @@
         {
           "componente": "api-agente",
           "caminho": "11-especificacoes/04-assistente-ia/conversacao/RF-IA-CONVERSA-011/api-agente.md",
-          "status": "a fazer",
+          "status": "em implementação",
           "prontidao": "pronta"
         },
         {
@@ -20582,73 +21759,278 @@
           "prontidao": "pronta"
         }
       ],
-      "registro": null,
-      "status_teste": "não iniciado",
-      "execucoes": [],
+      "registro": "06-qualidade/validacoes/04-assistente-ia/conversacao/RF-IA-CONVERSA-011.md",
+      "status_teste": "em andamento",
+      "execucoes": [
+        {
+          "id": "E1",
+          "data": "2026-12-23",
+          "sha": "77b7a0dc",
+          "onde": "Local (Vitest)",
+          "resultado": "passou",
+          "evidencia": "PR titsch-guilherme/my-family-pal#428; anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/`"
+        }
+      ],
       "a_revalidar": null,
       "base_adiada": {},
       "adiamentos": [],
       "criterios_adiados": {},
       "erros_registro": [],
       "avisos_registro": [],
-      "testes": {},
+      "testes": {
+        "api-agente": [
+          {
+            "nome": "RF-IA-CONVERSA-011 Resposta em tempo real, com opção de parar > [RF-IA-CONVERSA-011] C02 Consultando e salvando",
+            "classe": "tests/agent/rf-ia-conversa.test.ts",
+            "status": "passou",
+            "tempo": "0.038689196",
+            "criterios": [
+              "C02"
+            ],
+            "suite": "unit",
+            "sha": "77b7a0dc",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "RF-IA-CONVERSA-011 Resposta em tempo real, com opção de parar > \"Parar\" keeps the text that arrived and starts nothing else",
+            "classe": "tests/agent/rf-ia-conversa.test.ts",
+            "status": "passou",
+            "tempo": "0.04135658",
+            "criterios": [],
+            "suite": "unit",
+            "sha": "77b7a0dc",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "RF-IA-CONVERSA-011 Resposta em tempo real, com opção de parar > a conversation deleted while it is answered does not come back",
+            "classe": "tests/agent/rf-ia-conversa.test.ts",
+            "status": "passou",
+            "tempo": "0.030241985",
+            "criterios": [],
+            "suite": "unit",
+            "sha": "77b7a0dc",
+            "sha_publicado": ""
+          }
+        ]
+      },
       "capturas": [],
       "design": [],
       "cenarios": [
         {
           "id": "C01",
           "titulo": "Pensando",
-          "linhas": [],
-          "sem_linha": [],
-          "status": "falha",
+          "linhas": [
+            {
+              "criterio": "C01 Pensando",
+              "componente": "agente",
+              "nivel": "—",
+              "teste": "N/A — a tabela de casos prova este cenário nas telas",
+              "onde": "—",
+              "execucao": "—",
+              "resultado": "—"
+            },
+            {
+              "criterio": "C01 Pensando",
+              "componente": "and, ios, web",
+              "nivel": "",
+              "teste": "",
+              "onde": "",
+              "execucao": "",
+              "resultado": ""
+            }
+          ],
+          "sem_linha": [
+            "app-android",
+            "app-ios",
+            "web-app"
+          ],
+          "status": "aviso",
           "capturas": []
         },
         {
           "id": "C02",
           "titulo": "Consultando e salvando",
-          "linhas": [],
-          "sem_linha": [],
-          "status": "falha",
+          "linhas": [
+            {
+              "criterio": "C02 Consultando e salvando",
+              "componente": "agente",
+              "nivel": "unitário",
+              "teste": "`codigo/servicos/api-agente/tests/agent/rf-ia-conversa.test.ts`",
+              "onde": "Local (Vitest)",
+              "execucao": "E1",
+              "resultado": "passou"
+            },
+            {
+              "criterio": "C02 Consultando e salvando",
+              "componente": "and, ios, web",
+              "nivel": "",
+              "teste": "",
+              "onde": "",
+              "execucao": "",
+              "resultado": ""
+            }
+          ],
+          "sem_linha": [
+            "app-android",
+            "app-ios",
+            "web-app"
+          ],
+          "status": "aviso",
           "capturas": []
         },
         {
           "id": "C03",
           "titulo": "Texto chegando",
-          "linhas": [],
-          "sem_linha": [],
-          "status": "falha",
+          "linhas": [
+            {
+              "criterio": "C03 Texto chegando",
+              "componente": "agente",
+              "nivel": "—",
+              "teste": "N/A — a tabela de casos prova este cenário nas telas",
+              "onde": "—",
+              "execucao": "—",
+              "resultado": "—"
+            },
+            {
+              "criterio": "C03 Texto chegando",
+              "componente": "and, ios, web",
+              "nivel": "",
+              "teste": "",
+              "onde": "",
+              "execucao": "",
+              "resultado": ""
+            }
+          ],
+          "sem_linha": [
+            "app-android",
+            "app-ios",
+            "web-app"
+          ],
+          "status": "aviso",
           "capturas": []
         },
         {
           "id": "C04",
           "titulo": "Parar a resposta",
-          "linhas": [],
-          "sem_linha": [],
-          "status": "falha",
+          "linhas": [
+            {
+              "criterio": "C04 Parar a resposta",
+              "componente": "agente",
+              "nivel": "—",
+              "teste": "N/A — a tabela de casos prova este cenário nas telas",
+              "onde": "—",
+              "execucao": "—",
+              "resultado": "—"
+            },
+            {
+              "criterio": "C04 Parar a resposta",
+              "componente": "and, ios, web",
+              "nivel": "",
+              "teste": "",
+              "onde": "",
+              "execucao": "",
+              "resultado": ""
+            }
+          ],
+          "sem_linha": [
+            "app-android",
+            "app-ios",
+            "web-app"
+          ],
+          "status": "aviso",
           "capturas": []
         },
         {
           "id": "C05",
           "titulo": "Parar não desfaz o que já foi feito",
-          "linhas": [],
-          "sem_linha": [],
-          "status": "falha",
+          "linhas": [
+            {
+              "criterio": "C05 Parar não desfaz o que já foi feito",
+              "componente": "agente",
+              "nivel": "—",
+              "teste": "N/A — observado em uso por telemetria (ADR-0053)",
+              "onde": "—",
+              "execucao": "—",
+              "resultado": "—"
+            },
+            {
+              "criterio": "C05 Parar não desfaz o que já foi feito",
+              "componente": "and, ios, web",
+              "nivel": "—",
+              "teste": "N/A — observado em uso por telemetria (ADR-0053)",
+              "onde": "—",
+              "execucao": "—",
+              "resultado": "—"
+            }
+          ],
+          "sem_linha": [
+            "app-android",
+            "app-ios",
+            "web-app"
+          ],
+          "status": "aviso",
           "capturas": []
         },
         {
           "id": "C06",
           "titulo": "Um pedido de cada vez",
-          "linhas": [],
-          "sem_linha": [],
-          "status": "falha",
+          "linhas": [
+            {
+              "criterio": "C06 Um pedido de cada vez",
+              "componente": "agente",
+              "nivel": "—",
+              "teste": "N/A — a tabela de casos prova este cenário nas telas",
+              "onde": "—",
+              "execucao": "—",
+              "resultado": "—"
+            },
+            {
+              "criterio": "C06 Um pedido de cada vez",
+              "componente": "and, ios, web",
+              "nivel": "",
+              "teste": "",
+              "onde": "",
+              "execucao": "",
+              "resultado": ""
+            }
+          ],
+          "sem_linha": [
+            "app-android",
+            "app-ios",
+            "web-app"
+          ],
+          "status": "aviso",
           "capturas": []
         },
         {
           "id": "C07",
           "titulo": "Leitor de tela",
-          "linhas": [],
-          "sem_linha": [],
-          "status": "falha",
+          "linhas": [
+            {
+              "criterio": "C07 Leitor de tela",
+              "componente": "agente",
+              "nivel": "—",
+              "teste": "N/A — a tabela de casos prova este cenário nas telas",
+              "onde": "—",
+              "execucao": "—",
+              "resultado": "—"
+            },
+            {
+              "criterio": "C07 Leitor de tela",
+              "componente": "and, ios, web",
+              "nivel": "",
+              "teste": "",
+              "onde": "",
+              "execucao": "",
+              "resultado": ""
+            }
+          ],
+          "sem_linha": [
+            "app-android",
+            "app-ios",
+            "web-app"
+          ],
+          "status": "aviso",
           "capturas": []
         }
       ],
@@ -20663,37 +22045,37 @@
           "chave": "specs",
           "rotulo": "Specs implementadas em todos os componentes",
           "status": "falha",
-          "detalhe": "Assistente: a fazer; Android: a fazer; iOS: a fazer; Web: a fazer"
+          "detalhe": "Assistente: em implementação; Android: a fazer; iOS: a fazer; Web: a fazer"
         },
         {
           "chave": "registro",
           "rotulo": "Registro de validação consistente (`validacao.py verificar`)",
-          "status": "falha",
-          "detalhe": "sem registro"
+          "status": "ok",
+          "detalhe": "sem erros"
         },
         {
           "chave": "criterios",
           "rotulo": "Critérios de aceite com teste passando (todas as plataformas)",
-          "status": "na",
-          "detalhe": "0/0 linhas critério × componente"
+          "status": "aviso",
+          "detalhe": "8/35 linhas critério × componente; sem linha no registro: C01 × Android, C01 × iOS, C01 × Web, C02 × Android, C02 × iOS, C02 × Web… (`auditoria_dev.py ligar`)"
         },
         {
           "chave": "status_teste",
           "rotulo": "Status de teste `automatizado` ou acima",
-          "status": "falha",
-          "detalhe": "não iniciado"
+          "status": "aviso",
+          "detalhe": "em andamento"
         },
         {
           "chave": "base",
           "rotulo": "Base validada fechada e sem mudança depois (sem ⚠ revalidar)",
-          "status": "na",
+          "status": "aviso",
           "detalhe": "base ainda não fechada (`revalidar --execucao`)"
         },
         {
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
-          "status": "falha",
-          "detalhe": "0 teste(s) passaram; sem resultado de: Assistente, Android, iOS, Web"
+          "status": "aviso",
+          "detalhe": "3 teste(s) passaram; sem resultado de: Android, iOS, Web"
         },
         {
           "chave": "visual",
@@ -20710,11 +22092,117 @@
         {
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
-          "status": "falha",
-          "detalhe": "0/49 caso × componente com teste na camada; faltam: C01 Mockado × and, C01 Mockado × ios, C01 Mockado × web, C01 Screenshot × and, C01 Screenshot × ios, C01 Screenshot × web, C01 E2E × and, C01 E2E × ios…"
+          "status": "aviso",
+          "detalhe": "1/49 caso × componente com teste na camada; faltam: C01 Mockado × and, C01 Mockado × ios, C01 Mockado × web, C01 Screenshot × and, C01 Screenshot × ios, C01 Screenshot × web, C01 E2E × and, C01 E2E × ios…"
         }
       ],
-      "sem_linha": [],
+      "sem_linha": [
+        {
+          "cenario": "C01",
+          "titulo": "Pensando",
+          "componente": "app-android"
+        },
+        {
+          "cenario": "C01",
+          "titulo": "Pensando",
+          "componente": "app-ios"
+        },
+        {
+          "cenario": "C01",
+          "titulo": "Pensando",
+          "componente": "web-app"
+        },
+        {
+          "cenario": "C02",
+          "titulo": "Consultando e salvando",
+          "componente": "app-android"
+        },
+        {
+          "cenario": "C02",
+          "titulo": "Consultando e salvando",
+          "componente": "app-ios"
+        },
+        {
+          "cenario": "C02",
+          "titulo": "Consultando e salvando",
+          "componente": "web-app"
+        },
+        {
+          "cenario": "C03",
+          "titulo": "Texto chegando",
+          "componente": "app-android"
+        },
+        {
+          "cenario": "C03",
+          "titulo": "Texto chegando",
+          "componente": "app-ios"
+        },
+        {
+          "cenario": "C03",
+          "titulo": "Texto chegando",
+          "componente": "web-app"
+        },
+        {
+          "cenario": "C04",
+          "titulo": "Parar a resposta",
+          "componente": "app-android"
+        },
+        {
+          "cenario": "C04",
+          "titulo": "Parar a resposta",
+          "componente": "app-ios"
+        },
+        {
+          "cenario": "C04",
+          "titulo": "Parar a resposta",
+          "componente": "web-app"
+        },
+        {
+          "cenario": "C05",
+          "titulo": "Parar não desfaz o que já foi feito",
+          "componente": "app-android"
+        },
+        {
+          "cenario": "C05",
+          "titulo": "Parar não desfaz o que já foi feito",
+          "componente": "app-ios"
+        },
+        {
+          "cenario": "C05",
+          "titulo": "Parar não desfaz o que já foi feito",
+          "componente": "web-app"
+        },
+        {
+          "cenario": "C06",
+          "titulo": "Um pedido de cada vez",
+          "componente": "app-android"
+        },
+        {
+          "cenario": "C06",
+          "titulo": "Um pedido de cada vez",
+          "componente": "app-ios"
+        },
+        {
+          "cenario": "C06",
+          "titulo": "Um pedido de cada vez",
+          "componente": "web-app"
+        },
+        {
+          "cenario": "C07",
+          "titulo": "Leitor de tela",
+          "componente": "app-android"
+        },
+        {
+          "cenario": "C07",
+          "titulo": "Leitor de tela",
+          "componente": "app-ios"
+        },
+        {
+          "cenario": "C07",
+          "titulo": "Leitor de tela",
+          "componente": "web-app"
+        }
+      ],
       "adiamento": null,
       "casos_faltas": [
         {
@@ -20788,14 +22276,6 @@
           "componente": "web-app",
           "titulo": "Pensando",
           "motivo": "sem jornada"
-        },
-        {
-          "caso": "C02",
-          "camada": "unitário",
-          "abrev": "agente",
-          "componente": "api-agente",
-          "titulo": "Consultando e salvando",
-          "motivo": ""
         },
         {
           "caso": "C02",
@@ -21166,7 +22646,7 @@
             "unitário": [
               [
                 "agente",
-                false
+                true
               ]
             ],
             "mockado": [
@@ -21383,7 +22863,7 @@
           }
         }
       ],
-      "veredito": "não iniciado"
+      "veredito": "parcial"
     },
     {
       "id": "RF-IA-CONVERSA-012",
@@ -21407,7 +22887,7 @@
         {
           "componente": "api-agente",
           "caminho": "11-especificacoes/04-assistente-ia/conversacao/RF-IA-CONVERSA-012/api-agente.md",
-          "status": "a fazer",
+          "status": "em implementação",
           "prontidao": "pronta"
         },
         {
@@ -21429,57 +22909,270 @@
           "prontidao": "pronta"
         }
       ],
-      "registro": null,
-      "status_teste": "não iniciado",
-      "execucoes": [],
+      "registro": "06-qualidade/validacoes/04-assistente-ia/conversacao/RF-IA-CONVERSA-012.md",
+      "status_teste": "em andamento",
+      "execucoes": [
+        {
+          "id": "E1",
+          "data": "2026-12-23",
+          "sha": "77b7a0dc",
+          "onde": "Local (Vitest)",
+          "resultado": "passou",
+          "evidencia": "PR titsch-guilherme/my-family-pal#428; anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/`"
+        }
+      ],
       "a_revalidar": null,
       "base_adiada": {},
       "adiamentos": [],
       "criterios_adiados": {},
       "erros_registro": [],
       "avisos_registro": [],
-      "testes": {},
+      "testes": {
+        "api-agente": [
+          {
+            "nome": "RF-IA-CONVERSA-012 Limite de uso atingido e assistente indisponível > [RF-IA-CONVERSA-012] C01 Limite do mês atingido",
+            "classe": "tests/agent/rf-ia-conversa.test.ts",
+            "status": "passou",
+            "tempo": "0.023556569",
+            "criterios": [
+              "C01"
+            ],
+            "suite": "unit",
+            "sha": "77b7a0dc",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "RF-IA-CONVERSA-012 Limite de uso atingido e assistente indisponível > [RF-IA-CONVERSA-012] C02 Limite atingido no meio de uma conversa",
+            "classe": "tests/agent/rf-ia-conversa.test.ts",
+            "status": "passou",
+            "tempo": "0.039551754",
+            "criterios": [
+              "C02"
+            ],
+            "suite": "unit",
+            "sha": "77b7a0dc",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "RF-IA-CONVERSA-012 Limite de uso atingido e assistente indisponível > refuses the eleventh request of a minute without asking the model",
+            "classe": "tests/agent/rf-ia-conversa.test.ts",
+            "status": "passou",
+            "tempo": "0.051528121",
+            "criterios": [],
+            "suite": "unit",
+            "sha": "77b7a0dc",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "RF-IA-CONVERSA-012 Limite de uso atingido e assistente indisponível > a model that does not answer is tried once more, and then the assistant is unavailable",
+            "classe": "tests/agent/rf-ia-conversa.test.ts",
+            "status": "passou",
+            "tempo": "0.079763982",
+            "criterios": [],
+            "suite": "unit",
+            "sha": "77b7a0dc",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "conversations with the real services > [RF-IA-CONVERSA-012] C01 Limite do mês atingido",
+            "classe": "tests/conversations/lookups.test.ts",
+            "status": "passou",
+            "tempo": "0.089377552",
+            "criterios": [
+              "C01"
+            ],
+            "suite": "unit",
+            "sha": "77b7a0dc",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "conversations with the real services > [RF-IA-CONVERSA-012] C02 Limite atingido no meio de uma conversa",
+            "classe": "tests/conversations/lookups.test.ts",
+            "status": "passou",
+            "tempo": "0.132290348",
+            "criterios": [
+              "C02"
+            ],
+            "suite": "unit",
+            "sha": "77b7a0dc",
+            "sha_publicado": ""
+          }
+        ]
+      },
       "capturas": [],
       "design": [],
       "cenarios": [
         {
           "id": "C01",
           "titulo": "Limite do mês atingido",
-          "linhas": [],
-          "sem_linha": [],
-          "status": "falha",
+          "linhas": [
+            {
+              "criterio": "C01 Limite do mês atingido",
+              "componente": "agente",
+              "nivel": "unitário",
+              "teste": "`codigo/servicos/api-agente/tests/agent/rf-ia-conversa.test.ts`",
+              "onde": "Local (Vitest)",
+              "execucao": "E1",
+              "resultado": "passou"
+            },
+            {
+              "criterio": "C01 Limite do mês atingido",
+              "componente": "agente",
+              "nivel": "mockado",
+              "teste": "`codigo/servicos/api-agente/tests/conversations/lookups.test.ts`",
+              "onde": "Local (Vitest)",
+              "execucao": "E1",
+              "resultado": "passou"
+            },
+            {
+              "criterio": "C01 Limite do mês atingido",
+              "componente": "and, ios, web",
+              "nivel": "",
+              "teste": "",
+              "onde": "",
+              "execucao": "",
+              "resultado": ""
+            }
+          ],
+          "sem_linha": [
+            "app-android",
+            "app-ios",
+            "web-app"
+          ],
+          "status": "aviso",
           "capturas": []
         },
         {
           "id": "C02",
           "titulo": "Limite atingido no meio de uma conversa",
-          "linhas": [],
-          "sem_linha": [],
-          "status": "falha",
+          "linhas": [
+            {
+              "criterio": "C02 Limite atingido no meio de uma conversa",
+              "componente": "agente",
+              "nivel": "unitário",
+              "teste": "`codigo/servicos/api-agente/tests/agent/rf-ia-conversa.test.ts`",
+              "onde": "Local (Vitest)",
+              "execucao": "E1",
+              "resultado": "passou"
+            },
+            {
+              "criterio": "C02 Limite atingido no meio de uma conversa",
+              "componente": "agente",
+              "nivel": "mockado",
+              "teste": "`codigo/servicos/api-agente/tests/conversations/lookups.test.ts`",
+              "onde": "Local (Vitest)",
+              "execucao": "E1",
+              "resultado": "passou"
+            },
+            {
+              "criterio": "C02 Limite atingido no meio de uma conversa",
+              "componente": "and, ios, web",
+              "nivel": "",
+              "teste": "",
+              "onde": "",
+              "execucao": "",
+              "resultado": ""
+            }
+          ],
+          "sem_linha": [
+            "app-android",
+            "app-ios",
+            "web-app"
+          ],
+          "status": "aviso",
           "capturas": []
         },
         {
           "id": "C03",
           "titulo": "Muitos pedidos em pouco tempo",
-          "linhas": [],
-          "sem_linha": [],
-          "status": "falha",
+          "linhas": [
+            {
+              "criterio": "C03 Muitos pedidos em pouco tempo",
+              "componente": "agente",
+              "nivel": "—",
+              "teste": "N/A — a tabela de casos prova este cenário nas telas",
+              "onde": "—",
+              "execucao": "—",
+              "resultado": "—"
+            },
+            {
+              "criterio": "C03 Muitos pedidos em pouco tempo",
+              "componente": "and, ios, web",
+              "nivel": "",
+              "teste": "",
+              "onde": "",
+              "execucao": "",
+              "resultado": ""
+            }
+          ],
+          "sem_linha": [
+            "app-android",
+            "app-ios",
+            "web-app"
+          ],
+          "status": "aviso",
           "capturas": []
         },
         {
           "id": "C04",
           "titulo": "Assistente indisponível",
-          "linhas": [],
-          "sem_linha": [],
-          "status": "falha",
+          "linhas": [
+            {
+              "criterio": "C04 Assistente indisponível",
+              "componente": "agente",
+              "nivel": "unitário",
+              "teste": "`codigo/servicos/api-agente/tests/agent/rf-ia-conversa.test.ts`",
+              "onde": "Local (Vitest)",
+              "execucao": "E1",
+              "resultado": "passou"
+            },
+            {
+              "criterio": "C04 Assistente indisponível",
+              "componente": "and, ios, web",
+              "nivel": "",
+              "teste": "",
+              "onde": "",
+              "execucao": "",
+              "resultado": ""
+            }
+          ],
+          "sem_linha": [
+            "app-android",
+            "app-ios",
+            "web-app"
+          ],
+          "status": "aviso",
           "capturas": []
         },
         {
           "id": "C05",
           "titulo": "Mensagem longa demais",
-          "linhas": [],
-          "sem_linha": [],
-          "status": "falha",
+          "linhas": [
+            {
+              "criterio": "C05 Mensagem longa demais",
+              "componente": "agente",
+              "nivel": "—",
+              "teste": "N/A — a tabela de casos prova este cenário nas telas",
+              "onde": "—",
+              "execucao": "—",
+              "resultado": "—"
+            },
+            {
+              "criterio": "C05 Mensagem longa demais",
+              "componente": "and, ios, web",
+              "nivel": "",
+              "teste": "",
+              "onde": "",
+              "execucao": "",
+              "resultado": ""
+            }
+          ],
+          "sem_linha": [
+            "app-android",
+            "app-ios",
+            "web-app"
+          ],
+          "status": "aviso",
           "capturas": []
         }
       ],
@@ -21494,37 +23187,37 @@
           "chave": "specs",
           "rotulo": "Specs implementadas em todos os componentes",
           "status": "falha",
-          "detalhe": "Assistente: a fazer; Android: a fazer; iOS: a fazer; Web: a fazer"
+          "detalhe": "Assistente: em implementação; Android: a fazer; iOS: a fazer; Web: a fazer"
         },
         {
           "chave": "registro",
           "rotulo": "Registro de validação consistente (`validacao.py verificar`)",
-          "status": "falha",
-          "detalhe": "sem registro"
+          "status": "ok",
+          "detalhe": "sem erros"
         },
         {
           "chave": "criterios",
           "rotulo": "Critérios de aceite com teste passando (todas as plataformas)",
-          "status": "na",
-          "detalhe": "0/0 linhas critério × componente"
+          "status": "aviso",
+          "detalhe": "7/27 linhas critério × componente; sem linha no registro: C01 × Android, C01 × iOS, C01 × Web, C02 × Android, C02 × iOS, C02 × Web… (`auditoria_dev.py ligar`)"
         },
         {
           "chave": "status_teste",
           "rotulo": "Status de teste `automatizado` ou acima",
-          "status": "falha",
-          "detalhe": "não iniciado"
+          "status": "aviso",
+          "detalhe": "em andamento"
         },
         {
           "chave": "base",
           "rotulo": "Base validada fechada e sem mudança depois (sem ⚠ revalidar)",
-          "status": "na",
+          "status": "aviso",
           "detalhe": "base ainda não fechada (`revalidar --execucao`)"
         },
         {
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
-          "status": "falha",
-          "detalhe": "0 teste(s) passaram; sem resultado de: Assistente, Android, iOS, Web"
+          "status": "aviso",
+          "detalhe": "6 teste(s) passaram; sem resultado de: Android, iOS, Web"
         },
         {
           "chave": "visual",
@@ -21541,23 +23234,91 @@
         {
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
-          "status": "falha",
-          "detalhe": "0/46 caso × componente com teste na camada; faltam: C01 Unitário × agente, C01 Mockado × and, C01 Mockado × ios, C01 Mockado × web, C01 Mockado × agente, C01 Screenshot × and, C01 Screenshot × ios, C01 Screenshot × web…"
+          "status": "aviso",
+          "detalhe": "4/46 caso × componente com teste na camada; faltam: C01 Mockado × and, C01 Mockado × ios, C01 Mockado × web, C01 Screenshot × and, C01 Screenshot × ios, C01 Screenshot × web, C01 E2E × and, C01 E2E × ios…"
         }
       ],
-      "sem_linha": [],
+      "sem_linha": [
+        {
+          "cenario": "C01",
+          "titulo": "Limite do mês atingido",
+          "componente": "app-android"
+        },
+        {
+          "cenario": "C01",
+          "titulo": "Limite do mês atingido",
+          "componente": "app-ios"
+        },
+        {
+          "cenario": "C01",
+          "titulo": "Limite do mês atingido",
+          "componente": "web-app"
+        },
+        {
+          "cenario": "C02",
+          "titulo": "Limite atingido no meio de uma conversa",
+          "componente": "app-android"
+        },
+        {
+          "cenario": "C02",
+          "titulo": "Limite atingido no meio de uma conversa",
+          "componente": "app-ios"
+        },
+        {
+          "cenario": "C02",
+          "titulo": "Limite atingido no meio de uma conversa",
+          "componente": "web-app"
+        },
+        {
+          "cenario": "C03",
+          "titulo": "Muitos pedidos em pouco tempo",
+          "componente": "app-android"
+        },
+        {
+          "cenario": "C03",
+          "titulo": "Muitos pedidos em pouco tempo",
+          "componente": "app-ios"
+        },
+        {
+          "cenario": "C03",
+          "titulo": "Muitos pedidos em pouco tempo",
+          "componente": "web-app"
+        },
+        {
+          "cenario": "C04",
+          "titulo": "Assistente indisponível",
+          "componente": "app-android"
+        },
+        {
+          "cenario": "C04",
+          "titulo": "Assistente indisponível",
+          "componente": "app-ios"
+        },
+        {
+          "cenario": "C04",
+          "titulo": "Assistente indisponível",
+          "componente": "web-app"
+        },
+        {
+          "cenario": "C05",
+          "titulo": "Mensagem longa demais",
+          "componente": "app-android"
+        },
+        {
+          "cenario": "C05",
+          "titulo": "Mensagem longa demais",
+          "componente": "app-ios"
+        },
+        {
+          "cenario": "C05",
+          "titulo": "Mensagem longa demais",
+          "componente": "web-app"
+        }
+      ],
       "adiamento": null,
       "casos_faltas": [
         {
           "caso": "C01",
-          "camada": "unitário",
-          "abrev": "agente",
-          "componente": "api-agente",
-          "titulo": "Limite do mês atingido",
-          "motivo": ""
-        },
-        {
-          "caso": "C01",
           "camada": "mockado",
           "abrev": "and",
           "componente": "app-android",
@@ -21577,14 +23338,6 @@
           "camada": "mockado",
           "abrev": "web",
           "componente": "web-app",
-          "titulo": "Limite do mês atingido",
-          "motivo": ""
-        },
-        {
-          "caso": "C01",
-          "camada": "mockado",
-          "abrev": "agente",
-          "componente": "api-agente",
           "titulo": "Limite do mês atingido",
           "motivo": ""
         },
@@ -21638,14 +23391,6 @@
         },
         {
           "caso": "C02",
-          "camada": "unitário",
-          "abrev": "agente",
-          "componente": "api-agente",
-          "titulo": "Limite atingido no meio de uma conversa",
-          "motivo": ""
-        },
-        {
-          "caso": "C02",
           "camada": "mockado",
           "abrev": "and",
           "componente": "app-android",
@@ -21665,14 +23410,6 @@
           "camada": "mockado",
           "abrev": "web",
           "componente": "web-app",
-          "titulo": "Limite atingido no meio de uma conversa",
-          "motivo": ""
-        },
-        {
-          "caso": "C02",
-          "camada": "mockado",
-          "abrev": "agente",
-          "componente": "api-agente",
           "titulo": "Limite atingido no meio de uma conversa",
           "motivo": ""
         },
@@ -21925,7 +23662,7 @@
             "unitário": [
               [
                 "agente",
-                false
+                true
               ]
             ],
             "mockado": [
@@ -21943,7 +23680,7 @@
               ],
               [
                 "agente",
-                false
+                true
               ]
             ],
             "screenshot": [
@@ -21983,7 +23720,7 @@
             "unitário": [
               [
                 "agente",
-                false
+                true
               ]
             ],
             "mockado": [
@@ -22001,7 +23738,7 @@
               ],
               [
                 "agente",
-                false
+                true
               ]
             ],
             "screenshot": [
@@ -22165,7 +23902,7 @@
           }
         }
       ],
-      "veredito": "não iniciado"
+      "veredito": "parcial"
     },
     {
       "id": "RF-IA-CONVERSA-013",
@@ -22189,7 +23926,7 @@
         {
           "componente": "api-agente",
           "caminho": "11-especificacoes/04-assistente-ia/conversacao/RF-IA-CONVERSA-013/api-agente.md",
-          "status": "a fazer",
+          "status": "em implementação",
           "prontidao": "pronta"
         },
         {
@@ -22211,41 +23948,144 @@
           "prontidao": "pronta"
         }
       ],
-      "registro": null,
-      "status_teste": "não iniciado",
-      "execucoes": [],
+      "registro": "06-qualidade/validacoes/04-assistente-ia/conversacao/RF-IA-CONVERSA-013.md",
+      "status_teste": "em andamento",
+      "execucoes": [
+        {
+          "id": "E1",
+          "data": "2026-12-23",
+          "sha": "77b7a0dc",
+          "onde": "Local (Vitest)",
+          "resultado": "passou",
+          "evidencia": "PR titsch-guilherme/my-family-pal#428; anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/`"
+        }
+      ],
       "a_revalidar": null,
       "base_adiada": {},
       "adiamentos": [],
       "criterios_adiados": {},
       "erros_registro": [],
       "avisos_registro": [],
-      "testes": {},
+      "testes": {
+        "api-agente": [
+          {
+            "nome": "RF-IA-CONVERSA-013 Sem conexão > [RF-IA-CONVERSA-013] C03 Conexão cai durante a resposta",
+            "classe": "tests/agent/rf-ia-conversa.test.ts",
+            "status": "passou",
+            "tempo": "0.177340894",
+            "criterios": [
+              "C03"
+            ],
+            "suite": "unit",
+            "sha": "77b7a0dc",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "RF-IA-CONVERSA-013 Sem conexão > an answer that never finished is shown as interrupted, and does not hold the conversation",
+            "classe": "tests/agent/rf-ia-conversa.test.ts",
+            "status": "passou",
+            "tempo": "0.043465709",
+            "criterios": [],
+            "suite": "unit",
+            "sha": "77b7a0dc",
+            "sha_publicado": ""
+          }
+        ]
+      },
       "capturas": [],
       "design": [],
       "cenarios": [
         {
           "id": "C01",
           "titulo": "Abrir sem conexão",
-          "linhas": [],
-          "sem_linha": [],
-          "status": "falha",
+          "linhas": [
+            {
+              "criterio": "C01 Abrir sem conexão",
+              "componente": "agente",
+              "nivel": "—",
+              "teste": "N/A — a tabela de casos prova este cenário nas telas",
+              "onde": "—",
+              "execucao": "—",
+              "resultado": "—"
+            },
+            {
+              "criterio": "C01 Abrir sem conexão",
+              "componente": "and, ios, web",
+              "nivel": "",
+              "teste": "",
+              "onde": "",
+              "execucao": "",
+              "resultado": ""
+            }
+          ],
+          "sem_linha": [
+            "app-android",
+            "app-ios",
+            "web-app"
+          ],
+          "status": "aviso",
           "capturas": []
         },
         {
           "id": "C02",
           "titulo": "Enviar sem conexão",
-          "linhas": [],
-          "sem_linha": [],
-          "status": "falha",
+          "linhas": [
+            {
+              "criterio": "C02 Enviar sem conexão",
+              "componente": "agente",
+              "nivel": "—",
+              "teste": "N/A — a tabela de casos prova este cenário nas telas",
+              "onde": "—",
+              "execucao": "—",
+              "resultado": "—"
+            },
+            {
+              "criterio": "C02 Enviar sem conexão",
+              "componente": "and, ios, web",
+              "nivel": "",
+              "teste": "",
+              "onde": "",
+              "execucao": "",
+              "resultado": ""
+            }
+          ],
+          "sem_linha": [
+            "app-android",
+            "app-ios",
+            "web-app"
+          ],
+          "status": "aviso",
           "capturas": []
         },
         {
           "id": "C03",
           "titulo": "Conexão cai durante a resposta",
-          "linhas": [],
-          "sem_linha": [],
-          "status": "falha",
+          "linhas": [
+            {
+              "criterio": "C03 Conexão cai durante a resposta",
+              "componente": "agente",
+              "nivel": "unitário",
+              "teste": "`codigo/servicos/api-agente/tests/agent/rf-ia-conversa.test.ts`",
+              "onde": "Local (Vitest)",
+              "execucao": "E1",
+              "resultado": "passou"
+            },
+            {
+              "criterio": "C03 Conexão cai durante a resposta",
+              "componente": "and, ios, web",
+              "nivel": "",
+              "teste": "",
+              "onde": "",
+              "execucao": "",
+              "resultado": ""
+            }
+          ],
+          "sem_linha": [
+            "app-android",
+            "app-ios",
+            "web-app"
+          ],
+          "status": "aviso",
           "capturas": []
         }
       ],
@@ -22260,37 +24100,37 @@
           "chave": "specs",
           "rotulo": "Specs implementadas em todos os componentes",
           "status": "falha",
-          "detalhe": "Assistente: a fazer; Android: a fazer; iOS: a fazer; Web: a fazer"
+          "detalhe": "Assistente: em implementação; Android: a fazer; iOS: a fazer; Web: a fazer"
         },
         {
           "chave": "registro",
           "rotulo": "Registro de validação consistente (`validacao.py verificar`)",
-          "status": "falha",
-          "detalhe": "sem registro"
+          "status": "ok",
+          "detalhe": "sem erros"
         },
         {
           "chave": "criterios",
           "rotulo": "Critérios de aceite com teste passando (todas as plataformas)",
-          "status": "na",
-          "detalhe": "0/0 linhas critério × componente"
+          "status": "aviso",
+          "detalhe": "3/15 linhas critério × componente; sem linha no registro: C01 × Android, C01 × iOS, C01 × Web, C02 × Android, C02 × iOS, C02 × Web… (`auditoria_dev.py ligar`)"
         },
         {
           "chave": "status_teste",
           "rotulo": "Status de teste `automatizado` ou acima",
-          "status": "falha",
-          "detalhe": "não iniciado"
+          "status": "aviso",
+          "detalhe": "em andamento"
         },
         {
           "chave": "base",
           "rotulo": "Base validada fechada e sem mudança depois (sem ⚠ revalidar)",
-          "status": "na",
+          "status": "aviso",
           "detalhe": "base ainda não fechada (`revalidar --execucao`)"
         },
         {
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
-          "status": "falha",
-          "detalhe": "0 teste(s) passaram; sem resultado de: Assistente, Android, iOS, Web"
+          "status": "aviso",
+          "detalhe": "2 teste(s) passaram; sem resultado de: Android, iOS, Web"
         },
         {
           "chave": "visual",
@@ -22307,11 +24147,57 @@
         {
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
-          "status": "falha",
-          "detalhe": "0/22 caso × componente com teste na camada; faltam: C01 Mockado × and, C01 Mockado × ios, C01 Mockado × web, C01 Screenshot × and, C01 Screenshot × ios, C01 Screenshot × web, C02 Mockado × and, C02 Mockado × ios…"
+          "status": "aviso",
+          "detalhe": "1/22 caso × componente com teste na camada; faltam: C01 Mockado × and, C01 Mockado × ios, C01 Mockado × web, C01 Screenshot × and, C01 Screenshot × ios, C01 Screenshot × web, C02 Mockado × and, C02 Mockado × ios…"
         }
       ],
-      "sem_linha": [],
+      "sem_linha": [
+        {
+          "cenario": "C01",
+          "titulo": "Abrir sem conexão",
+          "componente": "app-android"
+        },
+        {
+          "cenario": "C01",
+          "titulo": "Abrir sem conexão",
+          "componente": "app-ios"
+        },
+        {
+          "cenario": "C01",
+          "titulo": "Abrir sem conexão",
+          "componente": "web-app"
+        },
+        {
+          "cenario": "C02",
+          "titulo": "Enviar sem conexão",
+          "componente": "app-android"
+        },
+        {
+          "cenario": "C02",
+          "titulo": "Enviar sem conexão",
+          "componente": "app-ios"
+        },
+        {
+          "cenario": "C02",
+          "titulo": "Enviar sem conexão",
+          "componente": "web-app"
+        },
+        {
+          "cenario": "C03",
+          "titulo": "Conexão cai durante a resposta",
+          "componente": "app-android"
+        },
+        {
+          "cenario": "C03",
+          "titulo": "Conexão cai durante a resposta",
+          "componente": "app-ios"
+        },
+        {
+          "cenario": "C03",
+          "titulo": "Conexão cai durante a resposta",
+          "componente": "web-app"
+        }
+      ],
       "adiamento": null,
       "casos_faltas": [
         {
@@ -22408,14 +24294,6 @@
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Enviar sem conexão",
-          "motivo": ""
-        },
-        {
-          "caso": "C03",
-          "camada": "unitário",
-          "abrev": "agente",
-          "componente": "api-agente",
-          "titulo": "Conexão cai durante a resposta",
           "motivo": ""
         },
         {
@@ -22567,7 +24445,7 @@
             "unitário": [
               [
                 "agente",
-                false
+                true
               ]
             ],
             "mockado": [
@@ -22615,7 +24493,7 @@
           }
         }
       ],
-      "veredito": "não iniciado"
+      "veredito": "parcial"
     },
     {
       "id": "RF-IA-CONVERSA-014",
@@ -27897,10 +29775,10 @@
     "total": 60,
     "completos": 0,
     "adiados": 0,
-    "parciais": 3,
-    "nao_iniciados": 57,
+    "parciais": 15,
+    "nao_iniciados": 45,
     "cenarios": 303,
-    "cenarios_ok": 0,
+    "cenarios_ok": 9,
     "por_check": {
       "requisito": {
         "rotulo": "Requisito pronto para desenvolvimento",
@@ -27913,48 +29791,48 @@
       "specs": {
         "rotulo": "Specs implementadas em todos os componentes",
         "ok": 0,
-        "aviso": 0,
-        "falha": 59,
+        "aviso": 3,
+        "falha": 56,
         "na": 1,
         "adiado": 0
       },
       "registro": {
         "rotulo": "Registro de validação consistente (`validacao.py verificar`)",
-        "ok": 3,
+        "ok": 14,
         "aviso": 0,
-        "falha": 57,
+        "falha": 46,
         "na": 0,
         "adiado": 0
       },
       "criterios": {
         "rotulo": "Critérios de aceite com teste passando (todas as plataformas)",
-        "ok": 0,
-        "aviso": 3,
+        "ok": 3,
+        "aviso": 11,
         "falha": 0,
-        "na": 57,
+        "na": 46,
         "adiado": 0
       },
       "status_teste": {
         "rotulo": "Status de teste `automatizado` ou acima",
         "ok": 0,
-        "aviso": 3,
-        "falha": 57,
+        "aviso": 14,
+        "falha": 46,
         "na": 0,
         "adiado": 0
       },
       "base": {
         "rotulo": "Base validada fechada e sem mudança depois (sem ⚠ revalidar)",
         "ok": 0,
-        "aviso": 3,
+        "aviso": 14,
         "falha": 0,
-        "na": 57,
+        "na": 46,
         "adiado": 0
       },
       "execucao": {
         "rotulo": "Testes que citam o RF executados e passando, em cada componente",
-        "ok": 0,
-        "aviso": 3,
-        "falha": 57,
+        "ok": 3,
+        "aviso": 12,
+        "falha": 45,
         "na": 0,
         "adiado": 0
       },
@@ -27976,9 +29854,9 @@
       },
       "casos": {
         "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
-        "ok": 0,
-        "aviso": 3,
-        "falha": 56,
+        "ok": 3,
+        "aviso": 11,
+        "falha": 45,
         "na": 1,
         "adiado": 0
       }
@@ -27989,13 +29867,13 @@
       "componente": "api-agente",
       "nome": "unit",
       "arquivo": "06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/testes/api-agente__unit.xml",
-      "passou": 59,
+      "passou": 136,
       "falhou": 0,
       "pulou": 0,
-      "total": 59,
-      "sha": "699c4a28",
-      "data": "2026-12-23T18:34:17",
-      "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit=/home/user/myfamilypal/06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/testes/api-agente__unit.xml",
+      "total": 136,
+      "sha": "77b7a0dc",
+      "data": "2026-12-23T19:16:15",
+      "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit=/home/user/conv/06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/testes/api-agente__unit.xml",
       "codigo_saida": 0,
       "maquina": "Linux"
     }
@@ -28012,55 +29890,55 @@
       "id": "04/acesso-por-mcp",
       "completos": 0,
       "total": 9,
-      "faltam": 248
+      "faltam": 249
     },
     {
       "id": "04/acompanhamento-de-treino",
       "completos": 0,
       "total": 8,
-      "faltam": 456
+      "faltam": 457
     },
     {
       "id": "04/cardapio-por-pedido",
       "completos": 0,
       "total": 1,
-      "faltam": 41
+      "faltam": 42
     },
     {
       "id": "04/catalogo-de-ferramentas",
       "completos": 0,
       "total": 6,
-      "faltam": 58
+      "faltam": 59
     },
     {
       "id": "04/confirmacoes-e-limites",
       "completos": 0,
       "total": 15,
-      "faltam": 432
+      "faltam": 451
     },
     {
       "id": "04/conversacao",
       "completos": 0,
       "total": 18,
-      "faltam": 815
+      "faltam": 847
     },
     {
       "id": "04/planos-de-treino",
       "completos": 0,
       "total": 1,
-      "faltam": 66
+      "faltam": 67
     },
     {
       "id": "04/receita-por-foto-ou-texto",
       "completos": 0,
       "total": 1,
-      "faltam": 64
+      "faltam": 65
     },
     {
       "id": "04/registro-alimentar",
       "completos": 0,
       "total": 1,
-      "faltam": 57
+      "faltam": 58
     }
   ]
 }

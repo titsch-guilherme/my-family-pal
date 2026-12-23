@@ -58,13 +58,24 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Erro temporário | agente, and, ios, web |  |  |  |  |  |
-| C02 Erro que não muda repetindo | agente, and, ios, web |  |  |  |  |  |
-| C03 A mesma ação duas vezes | agente, and, ios, web |  |  |  |  |  |
-| C04 Limite de passos atingido | agente, and, ios, web |  |  |  |  |  |
-| C05 Proposta que não fecha | agente, and, ios, web |  |  |  |  |  |
-| C06 Tentar de novo é um pedido novo | agente, and, ios, web |  |  |  |  |  |
-| C07 Sem repetição escondida | agente, and, ios, web |  |  |  |  |  |
+| C01 Erro temporário | agente | unitário | `codigo/servicos/api-agente/tests/agent/rf-ia-limites.test.ts` | Local (Vitest) | E1 | passou |
+| C01 Erro temporário | agente | mockado | `codigo/servicos/api-agente/tests/conversations/lookups.test.ts` | Local (Vitest) | E1 | passou |
+| C01 Erro temporário | and, ios, web |  |  |  |  |  |
+| C02 Erro que não muda repetindo | agente | unitário | `codigo/servicos/api-agente/tests/agent/rf-ia-limites.test.ts` | Local (Vitest) | E1 | passou |
+| C02 Erro que não muda repetindo | agente | mockado | `codigo/servicos/api-agente/tests/conversations/lookups.test.ts` | Local (Vitest) | E1 | passou |
+| C02 Erro que não muda repetindo | and, ios, web |  |  |  |  |  |
+| C03 A mesma ação duas vezes | agente | — | N/A — a tabela de casos prova este cenário nas telas | — | — | — |
+| C03 A mesma ação duas vezes | and, ios, web |  |  |  |  |  |
+| C04 Limite de passos atingido | agente | unitário | `codigo/servicos/api-agente/tests/agent/rf-ia-limites.test.ts` | Local (Vitest) | E1 | passou |
+| C04 Limite de passos atingido | agente | mockado | `codigo/servicos/api-agente/tests/conversations/lookups.test.ts` | Local (Vitest) | E1 | passou |
+| C04 Limite de passos atingido | and, ios, web |  |  |  |  |  |
+| C05 Proposta que não fecha | agente | — | N/A — a tabela de casos prova este cenário nas telas | — | — | — |
+| C05 Proposta que não fecha | and, ios, web |  |  |  |  |  |
+| C06 Tentar de novo é um pedido novo | agente | unitário | `codigo/servicos/api-agente/tests/agent/rf-ia-limites.test.ts` | Local (Vitest) | E1 | passou |
+| C06 Tentar de novo é um pedido novo | agente | mockado | `codigo/servicos/api-agente/tests/conversations/lookups.test.ts` | Local (Vitest) | E1 | passou |
+| C06 Tentar de novo é um pedido novo | and, ios, web |  |  |  |  |  |
+| C07 Sem repetição escondida | agente | — | N/A — a tabela de casos prova este cenário nas telas | — | — | — |
+| C07 Sem repetição escondida | and, ios, web |  |  |  |  |  |
 
 ## 2. Execuções
 
@@ -72,6 +83,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
+| E1 | 2026-12-23 | `77b7a0dc` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#428; anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/` |
 
 ## 3. RNF verificados junto
 

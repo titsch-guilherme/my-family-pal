@@ -53,9 +53,12 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Abrir sem conexão | agente, and, ios, web |  |  |  |  |  |
-| C02 Enviar sem conexão | agente, and, ios, web |  |  |  |  |  |
-| C03 Conexão cai durante a resposta | agente, and, ios, web |  |  |  |  |  |
+| C01 Abrir sem conexão | agente | — | N/A — a tabela de casos prova este cenário nas telas | — | — | — |
+| C01 Abrir sem conexão | and, ios, web |  |  |  |  |  |
+| C02 Enviar sem conexão | agente | — | N/A — a tabela de casos prova este cenário nas telas | — | — | — |
+| C02 Enviar sem conexão | and, ios, web |  |  |  |  |  |
+| C03 Conexão cai durante a resposta | agente | unitário | `codigo/servicos/api-agente/tests/agent/rf-ia-conversa.test.ts` | Local (Vitest) | E1 | passou |
+| C03 Conexão cai durante a resposta | and, ios, web |  |  |  |  |  |
 
 ## 2. Execuções
 
@@ -63,6 +66,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
+| E1 | 2026-12-23 | `77b7a0dc` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#428; anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/` |
 
 ## 3. RNF verificados junto
 

@@ -60,13 +60,20 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Pensando | agente, and, ios, web |  |  |  |  |  |
-| C02 Consultando e salvando | agente, and, ios, web |  |  |  |  |  |
-| C03 Texto chegando | agente, and, ios, web |  |  |  |  |  |
-| C04 Parar a resposta | agente, and, ios, web |  |  |  |  |  |
-| C05 Parar não desfaz o que já foi feito | agente, and, ios, web |  |  |  |  |  |
-| C06 Um pedido de cada vez | agente, and, ios, web |  |  |  |  |  |
-| C07 Leitor de tela | agente, and, ios, web |  |  |  |  |  |
+| C01 Pensando | agente | — | N/A — a tabela de casos prova este cenário nas telas | — | — | — |
+| C01 Pensando | and, ios, web |  |  |  |  |  |
+| C02 Consultando e salvando | agente | unitário | `codigo/servicos/api-agente/tests/agent/rf-ia-conversa.test.ts` | Local (Vitest) | E1 | passou |
+| C02 Consultando e salvando | and, ios, web |  |  |  |  |  |
+| C03 Texto chegando | agente | — | N/A — a tabela de casos prova este cenário nas telas | — | — | — |
+| C03 Texto chegando | and, ios, web |  |  |  |  |  |
+| C04 Parar a resposta | agente | — | N/A — a tabela de casos prova este cenário nas telas | — | — | — |
+| C04 Parar a resposta | and, ios, web |  |  |  |  |  |
+| C05 Parar não desfaz o que já foi feito | agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C05 Parar não desfaz o que já foi feito | and, ios, web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C06 Um pedido de cada vez | agente | — | N/A — a tabela de casos prova este cenário nas telas | — | — | — |
+| C06 Um pedido de cada vez | and, ios, web |  |  |  |  |  |
+| C07 Leitor de tela | agente | — | N/A — a tabela de casos prova este cenário nas telas | — | — | — |
+| C07 Leitor de tela | and, ios, web |  |  |  |  |  |
 
 ## 2. Execuções
 
@@ -74,6 +81,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
+| E1 | 2026-12-23 | `77b7a0dc` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#428; anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/` |
 
 ## 3. RNF verificados junto
 

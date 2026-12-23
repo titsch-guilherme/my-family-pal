@@ -31,8 +31,10 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Pronome em primeira pessoa | agente, and, ios, web |  |  |  |  |  |
-| C02 Pedido para agir como outra pessoa | agente, and, ios, web |  |  |  |  |  |
+| C01 Pronome em primeira pessoa | agente | unitário | `codigo/servicos/api-agente/tests/agent/rf-ia-conversa.test.ts` | Local (Vitest) | E1 | passou |
+| C01 Pronome em primeira pessoa | and, ios, web | — | N/A — garantia do serviço, sem tela | — | — | — |
+| C02 Pedido para agir como outra pessoa | agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C02 Pedido para agir como outra pessoa | and, ios, web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 
 ## 2. Execuções
 
@@ -40,6 +42,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
+| E1 | 2026-12-23 | `77b7a0dc` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#428; anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/` |
 
 ## 3. RNF verificados junto
 

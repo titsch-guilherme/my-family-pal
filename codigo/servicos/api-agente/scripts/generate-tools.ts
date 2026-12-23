@@ -9,7 +9,7 @@ export const OUTPUT = new URL('../src/adapters/outbound/tools/catalog.generated.
 
 const SERVICES = ['family', 'health', 'nutrition'] as const;
 
-/** The result is a link the person shares by a button (RF-IA-CONVERSA-010): it never goes through the model. */
+/** The result is a link the person shares by a button (RN-IA-CONVERSA-011): it never goes through the model. */
 const NOT_FOR_THE_MODEL = new Set(['GetInviteShareLink']);
 
 /** The context comes from the system, never from the model (ADR-0052 §2); `versions` is a detail of the clients. */

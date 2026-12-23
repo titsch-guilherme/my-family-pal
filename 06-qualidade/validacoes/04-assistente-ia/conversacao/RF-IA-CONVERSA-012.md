@@ -57,11 +57,18 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Limite do mês atingido | agente, and, ios, web |  |  |  |  |  |
-| C02 Limite atingido no meio de uma conversa | agente, and, ios, web |  |  |  |  |  |
-| C03 Muitos pedidos em pouco tempo | agente, and, ios, web |  |  |  |  |  |
-| C04 Assistente indisponível | agente, and, ios, web |  |  |  |  |  |
-| C05 Mensagem longa demais | agente, and, ios, web |  |  |  |  |  |
+| C01 Limite do mês atingido | agente | unitário | `codigo/servicos/api-agente/tests/agent/rf-ia-conversa.test.ts` | Local (Vitest) | E1 | passou |
+| C01 Limite do mês atingido | agente | mockado | `codigo/servicos/api-agente/tests/conversations/lookups.test.ts` | Local (Vitest) | E1 | passou |
+| C01 Limite do mês atingido | and, ios, web |  |  |  |  |  |
+| C02 Limite atingido no meio de uma conversa | agente | unitário | `codigo/servicos/api-agente/tests/agent/rf-ia-conversa.test.ts` | Local (Vitest) | E1 | passou |
+| C02 Limite atingido no meio de uma conversa | agente | mockado | `codigo/servicos/api-agente/tests/conversations/lookups.test.ts` | Local (Vitest) | E1 | passou |
+| C02 Limite atingido no meio de uma conversa | and, ios, web |  |  |  |  |  |
+| C03 Muitos pedidos em pouco tempo | agente | — | N/A — a tabela de casos prova este cenário nas telas | — | — | — |
+| C03 Muitos pedidos em pouco tempo | and, ios, web |  |  |  |  |  |
+| C04 Assistente indisponível | agente | unitário | `codigo/servicos/api-agente/tests/agent/rf-ia-conversa.test.ts` | Local (Vitest) | E1 | passou |
+| C04 Assistente indisponível | and, ios, web |  |  |  |  |  |
+| C05 Mensagem longa demais | agente | — | N/A — a tabela de casos prova este cenário nas telas | — | — | — |
+| C05 Mensagem longa demais | and, ios, web |  |  |  |  |  |
 
 ## 2. Execuções
 
@@ -69,6 +76,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
+| E1 | 2026-12-23 | `77b7a0dc` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#428; anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/` |
 
 ## 3. RNF verificados junto
 
