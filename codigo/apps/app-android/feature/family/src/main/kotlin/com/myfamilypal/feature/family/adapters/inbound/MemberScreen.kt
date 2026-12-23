@@ -109,6 +109,8 @@ fun MemberRoute(memberId: String, viewModel: MemberViewModel = hiltViewModel()) 
         large = wide,
         back = !wide,
         side = if (wide) ({ FamilyListPane(content!!.data, selected = memberId) }) else null,
+        // DEC-751: the adult's profile and the family list-detail keep the snackbar 84 up; the dependent's keeps its own.
+        wideBottom = if (content?.member?.kind == MemberKind.Adult) 84.dp else null,
         // The family's rename pencil stays in the TopBar of the list-detail, over any profile (FamiliaAdaptativa).
         actions = if (wide && content!!.data.viewer.isAdmin) ({
             OfflineGuard(online, viewModel::requireOnline) { enabled ->

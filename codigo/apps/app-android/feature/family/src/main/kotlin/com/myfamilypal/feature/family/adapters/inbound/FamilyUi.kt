@@ -131,6 +131,8 @@ internal fun FamilyFrame(
     data: FamilyDataUi? = null,
     /** Space under the snackbar: 24 on the screens without the tab bar (proto-snackbar--no-tabbar). */
     snackbarBottom: Dp = 0.dp,
+    /** In windows from 600 dp, the snackbar at least this far above the bottom edge (DEC-751: 84 in Família and the adult profile). */
+    wideBottom: Dp? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val navigator = LocalMfpNavigator.current
@@ -148,7 +150,7 @@ internal fun FamilyFrame(
             )
         },
         bottomBar = { dock?.invoke() },
-        snackbarHost = { MfpSnackbarHost(snackbar, Modifier.padding(bottom = snackbarBottom)) },
+        snackbarHost = { MfpSnackbarHost(snackbar, Modifier.padding(bottom = snackbarBottom), wideBottom = wideBottom) },
     ) { padding ->
         DataFrame(data, Modifier.fillMaxSize().padding(padding)) {
         BoxWithConstraints(Modifier.fillMaxSize()) {

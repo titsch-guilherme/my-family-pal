@@ -158,6 +158,7 @@ fun FamilyRoute(viewModel: FamilyViewModel = hiltViewModel()) {
         overline = ready?.family?.name,
         large = true,
         back = false,
+        wideBottom = 84.dp,
         snackbar = snackbar,
         actions = if (ready?.viewer?.isAdmin == true) ({
             OfflineGuard(online, viewModel::requireOnline) { enabled ->
