@@ -11,6 +11,8 @@ export interface MemberTraining {
   readonly log: PlanLog | undefined;
   /** Every session of the member, in progress and completed. */
   readonly sessions: ReadonlyArray<Session>;
+  /** Local date of each session by its id (`datesOf`). Every day of the period looks at every session: worked out once. */
+  readonly dates: ReadonlyMap<string, string>;
   readonly timeZone: string;
   /** Today's local date: the only day the plan itself, and not its log, answers for. */
   readonly today: string;
@@ -27,8 +29,13 @@ export interface TrainingDay {
   readonly done: Session | undefined;
 }
 
+export const datesOf = (sessions: ReadonlyArray<Session>, timeZone: string): ReadonlyMap<string, string> =>
+  new Map(sessions.map((s) => [s.id, localDateOf(s.performedAt, timeZone)]));
+
+const dateOf = (t: MemberTraining, session: Session): string => t.dates.get(session.id) as string;
+
 const completedOn = (t: MemberTraining, date: string): Session[] =>
-  t.sessions.filter((s) => s.status === 'completed' && localDateOf(s.performedAt, t.timeZone) === date);
+  t.sessions.filter((s) => s.status === 'completed' && dateOf(t, s) === date);
 
 export const sessionsOn = (t: MemberTraining, date: string): number => completedOn(t, date).length;
 
@@ -72,13 +79,13 @@ export const trainingDay = (t: MemberTraining, date: string): TrainingDay | null
   const fulfilled = latest(done.filter(ofPlan));
   if (fulfilled) return { required: true, workoutId: fulfilled.workoutId, time: null, done: fulfilled };
 
-  const earlier = t.sessions.filter((s) => s.status === 'completed' && ofPlan(s) && localDateOf(s.performedAt, t.timeZone) < date);
+  const earlier = t.sessions.filter((s) => s.status === 'completed' && ofPlan(s) && dateOf(t, s) < date);
   const inPeriod = latest(earlier.filter((s) => since === null || s.performedAt >= since));
   const lastPosition = date >= t.today && t.active ? t.active.lastPosition : (inPeriod?.planPosition ?? plan.lastPosition);
   const next = nextInCycle(plan.cycle ?? [], lastPosition);
   if (!next) return { required: false, workoutId: null, time: null, done: undefined };
   const last = latest(earlier);
-  const due = !last || daysBetween(localDateOf(last.performedAt, t.timeZone), date) > next.restSuggestedBefore;
+  const due = !last || daysBetween(dateOf(t, last), date) > next.restSuggestedBefore;
   return { required: due, workoutId: next.workoutId, time: null, done: undefined };
 };
 

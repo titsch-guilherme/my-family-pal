@@ -1,6 +1,6 @@
 // QRY-GetHomeHealthSummary: the health part of the Home panel (module 07, RN-INI-PAINEL-005 to -011, RN-INI-PASSOS-005).
 // "Today" is Tuesday, 8 December 2026.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import type { Plan, PlanPeriod, Session } from '../src/domain/model.ts';
 import { PEOPLE, assessment, cloudEvent, entry, goal, makeHarness, plan, planLog, session, workout, type Harness } from './helpers.ts';
 
@@ -158,6 +158,19 @@ describe('[RF-INI-PAINEL-010] membros e acesso', () => {
     const params = { date: '2026-12-08', from: '2026-12-08' };
     expect(await h.refused(PEOPLE.lia, 'GetHomeHealthSummary', params)).toBe('adult-required');
     expect(await h.refused(PEOPLE.outsider, 'GetHomeHealthSummary', params)).toBe('not-a-family-member');
+  });
+
+  it('[RF-INI-PAINEL-008] the local date of a session is worked out once, not once per day of the period', async () => {
+    const h = await makeHarness();
+    await h.save(WA, WB, structured(), ...Array.from({ length: 20 }, (_, i) => inCycle(`S${i}`, `2026-11-${10 + i}`, 'WA', 0)));
+    const format = vi.spyOn(Intl.DateTimeFormat.prototype, 'formatToParts');
+    try {
+      await me(h, '2026-09-08');
+      // 20 sessions and a few instants of the request itself; once per day it would be over 1,800.
+      expect(format.mock.calls.length).toBeLessThan(40);
+    } finally {
+      format.mockRestore();
+    }
   });
 
   it('[RF-INI-PAINEL-008] at most 92 days, and never from after the date', async () => {

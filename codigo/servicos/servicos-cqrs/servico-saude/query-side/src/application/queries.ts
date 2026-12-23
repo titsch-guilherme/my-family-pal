@@ -5,7 +5,7 @@ import { HEALTH_READ_SCOPES, type HealthDocKind, type HealthQueryName, type Heal
 import { DomainError, ForbiddenError, NotFoundError, ValidationError } from '@mfp/service-kit/errors';
 import { actingMember, assertAccess } from '../domain/access.ts';
 import type { Equipment, Locale, MuscleGroup } from '../domain/catalogs.ts';
-import { sessionsOn, todayWorkout, trainingDay, type MemberTraining } from '../domain/home.ts';
+import { datesOf, sessionsOn, todayWorkout, trainingDay, type MemberTraining } from '../domain/home.ts';
 import { addDays, daysBetween, localNow } from '../domain/local-date.ts';
 import { statusChangedAtOf, type CustomExercise, type DocKind, type DirectoryMember, type FamilyDirectory, type ProgressEntry, type Session, type SessionExercise, type Workout } from '../domain/model.ts';
 import {
@@ -376,6 +376,7 @@ const handlersOf = (deps: QueryDeps) => {
       const today = localNow(deps.clock.now(), timeZone).date;
       const dates = Array.from({ length: span }, (_, i) => addDays(q.from, i));
       const names = new Map(workouts.map((w) => [w.id, w.name]));
+      const sessionDates = datesOf(sessions, timeZone);
       // Adults see each other and the dependents (RN-INI-PAINEL-010); whoever asks comes first.
       const members = directory.members.filter((m) => m.status === 'active').sort((a, b) => Number(b.memberId === me.memberId) - Number(a.memberId === me.memberId));
 
@@ -384,6 +385,7 @@ const handlersOf = (deps: QueryDeps) => {
           active: plans.find((p) => p.active && p.memberId === memberId),
           log: logs.find((l) => l.memberId === memberId),
           sessions: sessions.filter((s) => s.memberId === memberId),
+          dates: sessionDates,
           timeZone,
           today,
         };
