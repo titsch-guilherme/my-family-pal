@@ -60,17 +60,17 @@ Registros: 20 de 60 RFs; a revalidar: 0.
 
 | RF | Título | Status de teste | Critérios cobertos | Última execução | Registro |
 |---|---|---|---|---|---|
-| RF-IA-LIMITES-001 | Agir com as capacidades do usuário autenticado | em andamento | 9/10 | E2 2026-12-23 `ada72fa` Local (Vitest): passou | [RF-IA-LIMITES-001.md](confirmacoes-e-limites/RF-IA-LIMITES-001.md) |
+| RF-IA-LIMITES-001 | Agir com as capacidades do usuário autenticado | em andamento | 9/10 | E2 2026-12-23 `c75680a` Local (Vitest): passou | [RF-IA-LIMITES-001.md](confirmacoes-e-limites/RF-IA-LIMITES-001.md) |
 | RF-IA-LIMITES-002 | Paridade com a interface | não iniciado | — | — | — |
 | RF-IA-LIMITES-003 | Autorização final pelo serviço de destino | em andamento | 3/3 | E1 2026-12-23 `77b7a0d` Local (Vitest): passou | [RF-IA-LIMITES-003.md](confirmacoes-e-limites/RF-IA-LIMITES-003.md) |
-| RF-IA-LIMITES-004 | Níveis de confirmação | em andamento | 10/13 | E1 2026-12-23 `ada72fa` Local (Vitest): passou | [RF-IA-LIMITES-004.md](confirmacoes-e-limites/RF-IA-LIMITES-004.md) |
-| RF-IA-LIMITES-005 | Como a confirmação acontece | em andamento | 12/15 | E1 2026-12-23 `ada72fa` Local (Vitest): passou | [RF-IA-LIMITES-005.md](confirmacoes-e-limites/RF-IA-LIMITES-005.md) |
+| RF-IA-LIMITES-004 | Níveis de confirmação | em andamento | 10/13 | E1 2026-12-23 `c75680a` Local (Vitest): passou | [RF-IA-LIMITES-004.md](confirmacoes-e-limites/RF-IA-LIMITES-004.md) |
+| RF-IA-LIMITES-005 | Como a confirmação acontece | em andamento | 12/15 | E1 2026-12-23 `c75680a` Local (Vitest): passou | [RF-IA-LIMITES-005.md](confirmacoes-e-limites/RF-IA-LIMITES-005.md) |
 | RF-IA-LIMITES-006 | Ações em nome de dependente só pelo responsável | não iniciado | — | — | — |
 | RF-IA-LIMITES-007 | Dados de outro adulto (sem restrição entre adultos) | não iniciado | — | — | — |
 | RF-IA-LIMITES-008 | Auditoria das ações do assistente | em andamento | 6/6 | E1 2026-12-23 `0834d78` Local (Vitest): passou | [RF-IA-LIMITES-008.md](confirmacoes-e-limites/RF-IA-LIMITES-008.md) |
 | RF-IA-LIMITES-009 | Conteúdo não é instrução | não iniciado | — | — | — |
-| RF-IA-LIMITES-010 | Permissões atuais a cada pedido | em andamento | 4/6 | E2 2026-12-23 `ada72fa` Local (Vitest): passou | [RF-IA-LIMITES-010.md](confirmacoes-e-limites/RF-IA-LIMITES-010.md) |
-| RF-IA-LIMITES-011 | Pedidos em lote | em andamento | 6/8 | E1 2026-12-23 `ada72fa` Local (Vitest): passou | [RF-IA-LIMITES-011.md](confirmacoes-e-limites/RF-IA-LIMITES-011.md) |
+| RF-IA-LIMITES-010 | Permissões atuais a cada pedido | em andamento | 4/6 | E2 2026-12-23 `c75680a` Local (Vitest): passou | [RF-IA-LIMITES-010.md](confirmacoes-e-limites/RF-IA-LIMITES-010.md) |
+| RF-IA-LIMITES-011 | Pedidos em lote | em andamento | 6/8 | E1 2026-12-23 `c75680a` Local (Vitest): passou | [RF-IA-LIMITES-011.md](confirmacoes-e-limites/RF-IA-LIMITES-011.md) |
 | RF-IA-LIMITES-012 | Não revelar o que o usuário não pode ver | em andamento | 7/7 | E1 2026-12-23 `77b7a0d` Local (Vitest): passou | [RF-IA-LIMITES-012.md](confirmacoes-e-limites/RF-IA-LIMITES-012.md) |
 | RF-IA-LIMITES-013 | Tela "Ações do assistente" | em andamento | 10/16 | E1 2026-12-23 `0834d78` Local (Vitest): passou | [RF-IA-LIMITES-013.md](confirmacoes-e-limites/RF-IA-LIMITES-013.md) |
 | RF-IA-LIMITES-014 | Limites em temas de saúde | em andamento | 11/12 | E1 2026-12-23 `0834d78` Local (Vitest): passou | [RF-IA-LIMITES-014.md](confirmacoes-e-limites/RF-IA-LIMITES-014.md) |

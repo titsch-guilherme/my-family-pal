@@ -79,7 +79,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
-| E1 | 2026-12-23 | `ada72fa8` | Local (Vitest) | passou | branch `claude/assistente-confirmacoes`; anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/` |
+| E1 | 2026-12-23 | `c75680a8` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#448; anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/` |
 
 ## 3. RNF verificados junto
 

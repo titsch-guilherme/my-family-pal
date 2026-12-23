@@ -47,7 +47,11 @@ export function createHttpFoodsGateway(client: HttpClient): FoodsGateway {
       let memberNames: Record<string, string> = {};
       let members: FoodsContext['members'] = [];
       try {
-        const page = await get<{ items: MemberItem[] }>('family', 'ListFamilyMembers', { familyId, limit: '100' }, call);
+        const page = await versions.read(
+          familyId,
+          (minVersion) => get<{ items: MemberItem[] }>('family', 'ListFamilyMembers', { familyId, limit: '100', ...(minVersion === undefined ? {} : { minVersion: String(minVersion) }) }, call),
+          call?.signal,
+        );
         memberNames = Object.fromEntries(page.items.flatMap((m) => [[m.memberId, m.displayName], ...(m.userId ? [[m.userId, m.displayName]] : [])]));
         // A dependent opens only their own diary (DEC-101); an adult, every active member.
         members = page.items

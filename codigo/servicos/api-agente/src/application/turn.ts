@@ -95,8 +95,10 @@ class ToolGate {
   readonly #closed = new Set<string>();
   #repeats = 0;
   #invalidRounds = 0;
-  /** Changes that need no confirmation, asked for so far. */
-  #direct = 0;
+  /** Proposed by a tool but not executed: asking for them again is what the model was told to do. */
+  readonly #proposed = new Set<string>();
+  /** Changes asked for so far, with or without confirmation (RN-IA-LIMITES-013). */
+  #changes = 0;
   #sent = 0;
   /** What was changed, in order. */
   readonly cards: MessagePart[] = [];
@@ -127,7 +129,7 @@ class ToolGate {
       } else if (previous) {
         this.#log.record('tool.blocked', { tool: tool.name, reason: 'repeated' });
         // A change proposed again was not executed before: it goes in the card of this round.
-        if (tool.change !== 'confirmed') this.#repeats += 1;
+        if (tool.change !== 'confirmed' && !this.#proposed.has(key)) this.#repeats += 1;
         if (this.#repeats > 1) return { cut: 'repeatedCall', tool: tool.name };
         pending.push(previous);
       } else if (this.#closed.has(tool.name)) {
@@ -136,8 +138,8 @@ class ToolGate {
       } else {
         const { promise, resolve } = Promise.withResolvers<ToolOutcome>();
         this.#answered.set(key, promise);
-        if (tool.change === 'direct') this.#direct += 1;
-        accepted.push(() => resolve(this.#execute(tool, call.input as Record<string, unknown>)));
+        if (tool.change) this.#changes += 1;
+        accepted.push(() => resolve(this.#execute(tool, call.input as Record<string, unknown>, key)));
         pending.push(promise);
       }
     }
@@ -199,11 +201,12 @@ class ToolGate {
     }
   }
 
-  async #execute(tool: AssistantTool, args: Readonly<Record<string, unknown>>): Promise<ToolOutcome> {
+  async #execute(tool: AssistantTool, args: Readonly<Record<string, unknown>>, callKey: string): Promise<ToolOutcome> {
     const startedAt = Date.now();
     this.#sent += 1;
     const key = `agent-${this.#messageId}-${this.#sent}`;
-    const outcome = await (tool.propose && this.#direct > MAX_DIRECT_CHANGES ? tool.propose(this.#context, args) : tool.describe ? this.#change(tool, tool.describe(this.#context, args), args, key) : this.#ask(tool, args, key));
+    const outcome = await (tool.propose && this.#changes > MAX_DIRECT_CHANGES ? tool.propose(this.#context, args) : tool.describe ? this.#change(tool, tool.describe(this.#context, args), args, key) : this.#ask(tool, args, key));
+    if (outcome.state === 'to_confirm') this.#proposed.add(callKey);
     if (!['ok', 'done', 'to_confirm'].includes(outcome.state)) this.#closed.add(tool.name);
     this.#log.record('tool.finished', { tool: tool.name, outcome: outcome.state, duration_ms: Date.now() - startedAt });
     return outcome;

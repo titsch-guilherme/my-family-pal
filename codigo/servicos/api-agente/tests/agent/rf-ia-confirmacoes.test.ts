@@ -150,6 +150,20 @@ describe('RF-IA-LIMITES-005 Como a confirmação acontece', () => {
     expect(chat.commands()).toHaveLength(1);
   });
 
+  it('a touch to cancel never sends out an action whose execution was lost', async () => {
+    let lost = true;
+    const chat = await setup(new ScriptedModel(cancelInvite), (made) => (made.body && lost ? new Promise<Response>(() => undefined) : family(made)));
+    const { pendingActionId } = cardOf((await chat.send('cancela o convite do pedro')).events);
+    void chat.touch(pendingActionId);
+    while (chat.commands().length === 0) await new Promise(setImmediate);
+    lost = false;
+    chat.wait(2 * MINUTE);
+    expect(await chat.touch(pendingActionId, 'reject')).toBe('request-in-progress');
+    expect(chat.commands()).toHaveLength(1);
+    expect(await chat.touch(pendingActionId)).toBe('confirmed');
+    expect(chat.commands()).toHaveLength(2);
+  });
+
   it("nobody else's touch counts, and it says nothing about the action", async () => {
     const chat = await setup(new ScriptedModel(cancelInvite));
     const { pendingActionId } = cardOf((await chat.send('cancela o convite do pedro')).events);
@@ -209,6 +223,14 @@ describe('cards of the other actions', () => {
     expect(JSON.stringify(card?.details)).toContain(impact);
   });
 
+  it("the workout of someone else says whose it is, and one's own does not", async () => {
+    const workoutOf = (memberId: string): Service => (made) => (made.query === 'GetWorkout' ? Response.json({ name: 'Treino A', memberId }) : family(made));
+    const { card } = await proposed('delete_workout', { workoutId: 'w-1' }, workoutOf('marina'));
+    expect(card).toMatchObject({ target: { memberId: 'marina', displayName: 'Marina' }, titleParams: { name: 'Treino A' } });
+    expect(card?.details).toContainEqual({ labelKey: 'assistant.confirm.label.who', value: 'Marina' });
+    expect((await proposed('delete_workout', { workoutId: 'w-1' }, workoutOf('guilherme'))).card).not.toHaveProperty('target');
+  });
+
   it('the role goes with the tool, and the model cannot choose another', async () => {
     const { chat, card } = await proposed('promote_member_to_admin', { memberId: 'marina' });
     expect(await chat.touch(card?.pendingActionId ?? '')).toBe('confirmed');
@@ -265,6 +287,36 @@ describe('RF-IA-LIMITES-011 Pedidos em lote', () => {
     expect(card.details).toContainEqual({ labelKey: 'assistant.confirm.label.change', value: 'Adicionar dependente: Filho 6' });
     expect(await many.touch(card.pendingActionId)).toBe('confirmed');
     expect(many.commands()).toHaveLength(6);
+  });
+
+  it('every change of the request counts for the list, whatever its level alone (RN-IA-LIMITES-013)', async () => {
+    const dependents = [1, 2, 3].map((n) => ['add_dependent_member', { displayName: `Filho ${n}` }] as const);
+    const chat = await setup(new ScriptedModel({ calls: [...dependents, ...recipes(3).calls] }));
+    const card = cardOf((await chat.send('adiciona os três e apaga as receitas')).events);
+    expect(chat.commands()).toEqual([]);
+    expect(card).toMatchObject({ type: 'confirmation', titleParams: { count: '6' } });
+  });
+
+  it('a list that had a problem can be proposed again without it', async () => {
+    const dependents = Array.from({ length: 6 }, (_, index) => ['add_dependent_member', { displayName: `Filho ${index + 1}` }] as const);
+    const chat = await setup(new ScriptedModel({ calls: [...dependents, ['remove_member', { memberId: 'ghost' }]] }, { calls: dependents }));
+    expect(cardOf((await chat.send('adiciona os seis e remove o fulano')).events)).toMatchObject({ titleParams: { count: '6' } });
+  });
+
+  it('the line of a new family name says the name', async () => {
+    const chat = await setup(new ScriptedModel({ calls: [['cancel_invite', { inviteId: 'inv-1' }], ['rename_family', { name: 'Os Silva' }]] }));
+    expect(cardOf((await chat.send('cancela o convite e muda o nome da família')).events).details).toContainEqual({ labelKey: 'assistant.confirm.label.change', value: 'Renomear a família: Família Silva → Os Silva' });
+  });
+
+  it('a long name does not break the contract of what was not made', async () => {
+    const name = 'R'.repeat(120);
+    const chat = await setup(new ScriptedModel(recipes(3)), (made) => {
+      if (made.query === 'GetRecipe') return Response.json({ name });
+      return made.body && (made.body as { recipeId: string }).recipeId === '2' ? Response.json({}, { status: 422 }) : family(made);
+    });
+    const { events } = await chat.send('apaga essas receitas');
+    expect(await chat.touch(cardOf(events).pendingActionId)).toBe('failed');
+    expect(contractErrors('GetConversation', await chat.read(conversationOf(events)))).toEqual([]);
   });
 
   it('a list with one reinforced action is reinforced, and the same change twice is one', async () => {
