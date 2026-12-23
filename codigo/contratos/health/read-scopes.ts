@@ -6,7 +6,7 @@
 import SCOPES from './read-scopes.json' with { type: 'json' };
 
 /** A document kind of servico-saude, as it goes in `versions` (lowercase). */
-export type HealthDocKind = 'exercise' | 'workout' | 'plan' | 'session' | 'goal' | 'entry' | 'assessment' | 'profile' | 'video';
+export type HealthDocKind = 'exercise' | 'workout' | 'plan' | 'session' | 'goal' | 'entry' | 'assessment' | 'profile';
 
 export interface HealthReadScope {
   /** Kinds the query reads from the projection. Empty: it reads the write side and never waits. */

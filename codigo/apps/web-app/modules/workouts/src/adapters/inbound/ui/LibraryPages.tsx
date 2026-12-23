@@ -1,4 +1,4 @@
-// Tela BibliotecaExercicios (RF-SAU-EXERCICIO-001..007; RF-SAU-TREINO-003, -014): search and filters, choosing
+// Tela BibliotecaExercicios (RF-SAU-EXERCICIO-001..006; RF-SAU-TREINO-003, -014): search and filters, choosing
 // exercises for a workout ("Adicionar 2 ao Dia 3"), the swap list (same muscles first), the empty search that creates a
 // family exercise, the exercise form (create, edit, delete, duplicate), the detail and the history with records.
 

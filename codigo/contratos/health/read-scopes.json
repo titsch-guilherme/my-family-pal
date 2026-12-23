@@ -9,8 +9,7 @@
     },
     "GetExercise": {
       "kinds": [
-        "exercise",
-        "video"
+        "exercise"
       ],
       "item": {
         "kind": "exercise",
