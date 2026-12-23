@@ -168,7 +168,8 @@
         "RF-INI-RESUMO-001:C03",
         "RF-INI-RESUMO-001:C07",
         "RF-INI-RESUMO-002:C02",
-        "RF-INI-ATALHO-003:C02"
+        "RF-INI-ATALHO-003:C02",
+        "RF-INI-RESUMO-006:C01"
       ],
       "descricao": "19:30: dia em andamento, convite no topo da pilha",
       "plataformas": [
@@ -391,10 +392,49 @@
         "RF-INI-RESUMO-002"
       ],
       "criterios": [
-        "RF-INI-RESUMO-002:C01",
         "RF-INI-RESUMO-002:C03"
       ],
       "descricao": "Depois de dispensar o convite: o aviso do cardápio sobe (o protótipo do painel não desenha este estado)",
+      "plataformas": [
+        "web"
+      ],
+      "so_evidencia": [
+        "web"
+      ],
+      "web": {
+        "rota": "home?state=andamento",
+        "passos": [
+          {
+            "esperar": "O convite para Ana"
+          },
+          {
+            "clicar": {
+              "papel": "button",
+              "texto": "Dispensar"
+            }
+          },
+          {
+            "pausa": 300
+          }
+        ],
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Início → Dispensar no aviso do convite"
+    },
+    {
+      "id": "painel-convite-resolvido",
+      "tela": "InicioPainel",
+      "estado": "andamento",
+      "rfs": [
+        "RF-INI-RESUMO-002"
+      ],
+      "criterios": [
+        "RF-INI-RESUMO-002:C01",
+        "RF-INI-RESUMO-002:C04"
+      ],
+      "descricao": "O convite foi reenviado: só o rascunho do cardápio pede ação (o protótipo do painel não desenha este estado)",
       "plataformas": [
         "web"
       ],
@@ -407,7 +447,202 @@
           "compact"
         ]
       },
-      "como_chegar": "Início → Dispensar no aviso do convite"
+      "como_chegar": "Família → reenviar o convite → voltar ao Início"
+    },
+    {
+      "id": "painel-aviso-nao-volta",
+      "tela": "InicioPainel",
+      "estado": "andamento",
+      "rfs": [
+        "RF-INI-RESUMO-002"
+      ],
+      "criterios": [
+        "RF-INI-RESUMO-002:C05"
+      ],
+      "descricao": "O aviso do rascunho foi dispensado e não volta na abertura seguinte (o protótipo do painel não desenha este estado)",
+      "plataformas": [
+        "web"
+      ],
+      "so_evidencia": [
+        "web"
+      ],
+      "web": {
+        "rota": "home?state=avisoDispensado",
+        "passos": [
+          {
+            "esperar": "O rascunho do cardápio"
+          },
+          {
+            "clicar": {
+              "papel": "button",
+              "texto": "Dispensar"
+            }
+          },
+          {
+            "clicar": {
+              "papel": "link",
+              "texto": "Família"
+            }
+          },
+          {
+            "pausa": 500
+          },
+          {
+            "clicar": {
+              "papel": "link",
+              "texto": "Início"
+            }
+          },
+          {
+            "esperar": "Diário da família"
+          },
+          {
+            "pausa": 500
+          }
+        ],
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Início → Dispensar → sair e voltar ao Início"
+    },
+    {
+      "id": "painel-guia-dispensado",
+      "tela": "InicioPainel",
+      "estado": "andamento",
+      "rfs": [
+        "RF-INI-PASSOS-003"
+      ],
+      "criterios": [
+        "RF-INI-PASSOS-003:C01"
+      ],
+      "descricao": "O guia foi dispensado e não volta; o aviso do cardápio aparece no lugar (o protótipo do painel não desenha este estado)",
+      "plataformas": [
+        "web"
+      ],
+      "so_evidencia": [
+        "web"
+      ],
+      "web": {
+        "rota": "home?state=vazio",
+        "passos": [
+          {
+            "esperar": "Primeiros passos"
+          },
+          {
+            "clicar": {
+              "papel": "button",
+              "texto": "Dispensar"
+            }
+          },
+          {
+            "clicar": {
+              "papel": "link",
+              "texto": "Família"
+            }
+          },
+          {
+            "pausa": 500
+          },
+          {
+            "clicar": {
+              "papel": "link",
+              "texto": "Início"
+            }
+          },
+          {
+            "esperar": "Diário da família"
+          },
+          {
+            "pausa": 500
+          }
+        ],
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Família nova → Dispensar no guia → sair e voltar ao Início"
+    },
+    {
+      "id": "painel-guia-da-outra-administradora",
+      "tela": "InicioPainel",
+      "estado": "andamento",
+      "rfs": [
+        "RF-INI-PASSOS-003"
+      ],
+      "criterios": [
+        "RF-INI-PASSOS-003:C02"
+      ],
+      "descricao": "Marina, a outra administradora da mesma família, ainda vê o guia que Guilherme dispensou (o protótipo do painel não desenha este estado)",
+      "plataformas": [
+        "web"
+      ],
+      "so_evidencia": [
+        "web"
+      ],
+      "web": {
+        "rota": "home?state=guiaDaMarina",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Entrar como a outra administradora"
+    },
+    {
+      "id": "painel-em-lisboa",
+      "tela": "InicioPainel",
+      "estado": "andamento",
+      "rfs": [
+        "RF-INI-RESUMO-001"
+      ],
+      "criterios": [
+        "RF-INI-RESUMO-001:C05"
+      ],
+      "descricao": "9:00 em Lisboa, 4:00 em Nova York: \"Bom dia\" (o protótipo do painel não desenha este estado)",
+      "plataformas": [
+        "web"
+      ],
+      "so_evidencia": [
+        "web"
+      ],
+      "web": {
+        "rota": "home?state=emLisboa",
+        "fuso": "Europe/Lisbon",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Abrir o Início com o aparelho no fuso de Lisboa"
+    },
+    {
+      "id": "painel-virada-da-saudacao",
+      "tela": "InicioPainel",
+      "estado": "andamento",
+      "rfs": [
+        "RF-INI-RESUMO-001"
+      ],
+      "criterios": [
+        "RF-INI-RESUMO-001:C06"
+      ],
+      "descricao": "Aberto às 11:59, passa das 12:00 e a saudação vira \"Boa tarde\" (o protótipo do painel não desenha este estado)",
+      "plataformas": [
+        "web"
+      ],
+      "so_evidencia": [
+        "web"
+      ],
+      "web": {
+        "rota": "home?state=viradaDaSaudacao",
+        "passos": [
+          {
+            "esperar": "Boa tarde"
+          }
+        ],
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Deixar o Início aberto às 11:59"
     },
     {
       "id": "painel-nada-pendente",

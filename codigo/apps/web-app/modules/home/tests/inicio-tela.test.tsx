@@ -4,10 +4,11 @@ import { parseRuntimeConfig } from '@mfp/web-config';
 import { DESTINATIONS, getMemberPreferences, resolveShortcuts } from '@mfp/web-navigation';
 import { createWebRuntime } from '@mfp/web-runtime';
 import { WebRuntimeProvider } from '@mfp/web-runtime/react';
-import { fireEvent, render, screen, within } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createFakeHomeGateway } from '../src/adapters/outbound/fake-home-gateway.ts';
+import type { HomeGateway } from '../src/domain/home-gateway.ts';
 import { HomePage } from '../src/adapters/inbound/ui/HomePage.tsx';
 import { HomeDependenciesProvider } from '../src/di/home-dependencies.tsx';
 import { at, close, openTuesday, renderHome, setOnline, where } from './home-harness.tsx';
@@ -25,6 +26,36 @@ describe('RF-INI-RESUMO-001 Saudação com o nome e a data', () => {
     at(9);
     await renderHome();
     expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Bom dia, Guilherme');
+  });
+  it.each([
+    ['C02 Boa tarde', 12, 'Boa tarde, Guilherme'],
+    ['C04 Madrugada ainda é noite', 3, 'Boa noite, Guilherme'],
+  ] as const)('[RF-INI-RESUMO-001] %s', async (_case, hour, greeting) => {
+    at(hour);
+    await renderHome();
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe(greeting);
+  });
+  it('[RF-INI-RESUMO-001] C05 Vale o horário de onde o membro está', async () => {
+    try {
+      // The same instant on a device in Lisbon and on one in New York.
+      for (const [tz, greeting] of [['Europe/Lisbon', 'Bom dia, Guilherme'], ['America/New_York', 'Boa noite, Guilherme']] as const) {
+        vi.stubEnv('TZ', tz);
+        vi.setSystemTime(new Date('2026-12-08T09:00:00Z'));
+        await renderHome();
+        expect(screen.getByRole('heading', { level: 1 }).textContent).toBe(greeting);
+        cleanup();
+      }
+    } finally {
+      vi.unstubAllEnvs();
+    }
+  });
+  it('[RF-INI-RESUMO-001] C06 A saudação muda com o Início aberto', async () => {
+    vi.useFakeTimers({ toFake: ['Date', 'setTimeout', 'clearTimeout'], shouldAdvanceTime: true });
+    vi.setSystemTime(new Date(2026, 11, 8, 11, 59, 58));
+    await renderHome();
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Bom dia, Guilherme');
+    await act(async () => void (await vi.advanceTimersByTimeAsync(3_000)));
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Boa tarde, Guilherme');
   });
   it('[RF-INI-RESUMO-001] C08 Avatar leva ao próprio perfil', async () => {
     await renderHome();
@@ -46,6 +77,39 @@ describe('RF-INI-RESUMO-002 Pilha de avisos que pedem ação', () => {
     expect(await screen.findByText('O rascunho do cardápio está pronto para você revisar')).toBeTruthy();
     expect(screen.getByText('Semana de 7 a 13 de dezembro')).toBeTruthy();
     expect(getMemberPreferences().preferences.dismissedNotices.map((n) => n.key)).toEqual(['failed-invite:I-ANA']);
+  });
+  it('[RF-INI-RESUMO-002] C01 Cardápio da semana em rascunho: "Revisar cardápio" abre a semana', async () => {
+    await renderHome({ gateway: { failedInvites: async () => [] } });
+    const card = (await screen.findByText('O rascunho do cardápio está pronto para você revisar')).closest('section')!;
+    fireEvent.click(within(card).getByRole('link', { name: 'Revisar cardápio' }));
+    expect(where()).toBe('/menu?week=2026-12-07');
+  });
+  it('[RF-INI-RESUMO-002] C04 Resolver mostra o próximo: o convite reenviado sai da pilha na volta ao Início', async () => {
+    const real = createFakeHomeGateway(0);
+    let resent = false;
+    await renderHome({ gateway: { failedInvites: async (f) => (resent ? [] : real.failedInvites(f)) } });
+    fireEvent.click(await screen.findByRole('link', { name: 'Ver convite' }));
+    resent = true;
+    fireEvent.click(screen.getByRole('link', { name: 'voltar ao Início' }));
+    expect(await screen.findByText('O rascunho do cardápio está pronto para você revisar')).toBeTruthy();
+    expect(screen.queryByText('1 de 2')).toBeNull();
+  });
+  it('[RF-INI-RESUMO-002] C05 Aviso dispensado não volta com o mesmo rascunho; um rascunho novo volta', async () => {
+    const real = createFakeHomeGateway(0);
+    let menuId = 'MENU-A';
+    const gateway: Partial<HomeGateway> = { failedInvites: async () => [], weekMenu: async (f, w) => { const m = await real.weekMenu(f, w); return m && { ...m, menuId }; } };
+    const draft = 'O rascunho do cardápio está pronto para você revisar';
+    await renderHome({ gateway });
+    fireEvent.click(within((await screen.findByText(draft)).closest('section')!).getByRole('button', { name: 'Dispensar' }));
+    cleanup();
+    vi.setSystemTime(new Date(2026, 11, 9, 9));
+    await renderHome({ gateway });
+    await screen.findByText('Cardápio de hoje');
+    expect(screen.queryByText(draft)).toBeNull();
+    cleanup();
+    menuId = 'MENU-B';
+    await renderHome({ gateway });
+    expect(await screen.findByText(draft)).toBeTruthy();
   });
   it('[RF-INI-RESUMO-002] C06 Nada pendente: sem pilha', async () => {
     await renderHome({ gateway: { failedInvites: async () => [], weekMenu: async (_f, weekStart) => ({ menuId: 'M', weekStart, status: 'approved', meals: [] }) } });

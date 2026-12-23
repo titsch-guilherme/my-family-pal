@@ -191,6 +191,8 @@ async function fecharCookies(page, modo = 'recusar') {
         viewport: { width: w, height: h }, locale: web.idioma || 'pt-BR', colorScheme: o.tema === 'escuro' ? 'dark' : 'light',
         // `movimento_reduzido: true` no item: o sistema pede menos movimento, e o brilho do esqueleto fica parado.
         reducedMotion: web.movimento_reduzido ? 'reduce' : 'no-preference',
+        // `fuso: "Europe/Lisbon"` no item: o aparelho está em outro fuso (RF-INI-RESUMO-001 C05).
+        ...(web.fuso ? { timezoneId: web.fuso } : {}),
         permissions: ['clipboard-read', 'clipboard-write'],
         ...(web.userAgent ? { userAgent: web.userAgent, isMobile: tam === 'compact', hasTouch: tam === 'compact' } : {}),
         ...(c.video ? { recordVideo: { dir: tmpVideo, size: { width: w, height: h } } } : {}),

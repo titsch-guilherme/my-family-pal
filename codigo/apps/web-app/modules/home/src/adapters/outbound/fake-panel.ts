@@ -49,6 +49,7 @@ const NEW: PanelState = { isNew: true, kcal: [0, 0], logged: [0, 0, 0], today: [
 
 const STATES: Readonly<Record<string, PanelState>> = {
   vazio: NEW,
+  guiaDaMarina: NEW,
   acaoSemConexao: { ...ONGOING, noMenu: true, logged: [3, 3, 2] },
   guiaAlimentacao: { ...NEW, kcal: [320, 0], logged: [1, 0, 0] },
   guiaSaude: { ...NEW, today: ['scheduled', 'no_plan', 'no_plan'] },

@@ -42,6 +42,11 @@ describe('RF-INI-PAINEL-001 Painel de widgets', () => {
     const formats = inOrder.slice(2, 10).map((el) => /mfp-widget--(rect|square|circle)/.exec(el.className)?.[1]);
     expect(formats).toEqual(['rect', 'rect', 'rect', 'circle', 'circle', 'rect', 'square', 'circle']);
   });
+  it('[RF-INI-PAINEL-001] C04 Widget leva ao módulo dono: Treino de hoje abre um endereço de Saúde', async () => {
+    await renderHome();
+    fireEvent.click(await link(/^Treino de hoje/));
+    expect(where()).toMatch(/^\/workouts(\/|\?|$)/);
+  });
 });
 
 describe('RF-INI-PAINEL-002 Diário da família', () => {
