@@ -1,8 +1,8 @@
 {
   "modulo": "06-landing-page",
   "titulo": "06-landing-page",
-  "gerado_em": "2026-12-23T18:51:45",
-  "sha": "2b8105b46",
+  "gerado_em": "2026-12-23T19:03:54",
+  "sha": "757b51887",
   "rfs": [
     {
       "id": "RF-LND-COOKIES-001",
@@ -39,7 +39,7 @@
         {
           "id": "E2",
           "data": "2026-12-23",
-          "sha": "bc318c0e4",
+          "sha": "a5688859f",
           "onde": "Nuvem (Linux), Vitest e Playwright (Chromium)",
           "resultado": "passou (landing-page, web-consent, ui-web)",
           "evidencia": "branch `claude/project-thread-u1c1oo`; DIV-176 e DEC-1040: em 10 tamanhos de janela, de 360×640 a 1920×1080, o aviso não cobre o formulário do hero; CLS da primeira visita até 0,09 (meta 0,1) e 0 para quem já escolheu; capturas `inicio-consentimento`, `inicio-recusado`, `inicio-aceito` e `recursos-consentimento`"
@@ -57,40 +57,40 @@
             "nome": "static rendering of the pages > [RF-LND-COOKIES-001] the notice is in the HTML, pending until the browser choice is read, so it does not push the page later",
             "classe": "tests/prerender.test.tsx",
             "status": "passou",
-            "tempo": "0.082022115",
+            "tempo": "0.065222236",
             "criterios": [],
             "suite": "landing",
-            "sha": "bc318c0e4",
+            "sha": "757b51887",
             "sha_publicado": ""
           },
           {
             "nome": "RF-LND-COOKIES-001 aviso > [RF-LND-COOKIES-001] Primeira visita",
             "classe": "tests/rf-lnd-cookies.test.tsx",
             "status": "passou",
-            "tempo": "0.2874256",
+            "tempo": "0.253886456",
             "criterios": [],
             "suite": "landing",
-            "sha": "bc318c0e4",
+            "sha": "757b51887",
             "sha_publicado": ""
           },
           {
             "nome": "RF-LND-COOKIES-001 aviso > [RF-LND-COOKIES-001] Aviso não bloqueia a página",
             "classe": "tests/rf-lnd-cookies.test.tsx",
             "status": "passou",
-            "tempo": "0.123257594",
+            "tempo": "0.114029887",
             "criterios": [],
             "suite": "landing",
-            "sha": "bc318c0e4",
+            "sha": "757b51887",
             "sha_publicado": ""
           },
           {
             "nome": "RF-LND-COOKIES-001 aviso > [RF-LND-COOKIES-001] Visita com escolha já feita",
             "classe": "tests/rf-lnd-cookies.test.tsx",
             "status": "passou",
-            "tempo": "0.054776466",
+            "tempo": "0.055634439",
             "criterios": [],
             "suite": "landing",
-            "sha": "bc318c0e4",
+            "sha": "757b51887",
             "sha_publicado": ""
           }
         ]
@@ -385,7 +385,7 @@
         {
           "id": "E2",
           "data": "2026-12-23",
-          "sha": "bc318c0e4",
+          "sha": "a5688859f",
           "onde": "Nuvem (Linux), Vitest e Playwright (Chromium)",
           "resultado": "passou (landing-page, web-consent, ui-web)",
           "evidencia": "branch `claude/project-thread-u1c1oo`; DIV-541: \"Aceitar\" e \"Recusar\" com o mesmo botão; capturas `inicio-consentimento`, `inicio-recusado`, `inicio-aceito` e `recursos-consentimento`"
@@ -403,70 +403,70 @@
             "nome": "RF-LND-COOKIES-002 escolha > [RF-LND-COOKIES-002] Opções do aviso",
             "classe": "tests/rf-lnd-cookies.test.tsx",
             "status": "passou",
-            "tempo": "0.071529189",
+            "tempo": "0.06120863",
             "criterios": [],
             "suite": "landing",
-            "sha": "bc318c0e4",
+            "sha": "757b51887",
             "sha_publicado": ""
           },
           {
             "nome": "RF-LND-COOKIES-002 escolha > [RF-LND-COOKIES-002] Recusar",
             "classe": "tests/rf-lnd-cookies.test.tsx",
             "status": "passou",
-            "tempo": "0.053264727",
+            "tempo": "0.044439451",
             "criterios": [],
             "suite": "landing",
-            "sha": "bc318c0e4",
+            "sha": "757b51887",
             "sha_publicado": ""
           },
           {
             "nome": "RF-LND-COOKIES-002 escolha > [RF-LND-COOKIES-002] Aceitar",
             "classe": "tests/rf-lnd-cookies.test.tsx",
             "status": "passou",
-            "tempo": "0.081565781",
+            "tempo": "0.068580527",
             "criterios": [],
             "suite": "landing",
-            "sha": "bc318c0e4",
+            "sha": "757b51887",
             "sha_publicado": ""
           },
           {
             "nome": "RF-LND-COOKIES-002 escolha > [RF-LND-COOKIES-002] Fechar sem escolher",
             "classe": "tests/rf-lnd-cookies.test.tsx",
             "status": "passou",
-            "tempo": "0.070108207",
+            "tempo": "0.069260659",
             "criterios": [],
             "suite": "landing",
-            "sha": "bc318c0e4",
+            "sha": "757b51887",
             "sha_publicado": ""
           },
           {
             "nome": "consent choice > [RF-LND-COOKIES-002] Recusar: a rejection never allows analytics",
             "classe": "tests/consent.test.ts",
             "status": "passou",
-            "tempo": "0.001038666",
+            "tempo": "0.00087512",
             "criterios": [],
             "suite": "web-consent",
-            "sha": "bc318c0e4",
+            "sha": "757b51887",
             "sha_publicado": ""
           },
           {
             "nome": "consent choice > [RF-LND-COOKIES-002] Fechar sem escolher: no choice behaves as rejected",
             "classe": "tests/consent.test.ts",
             "status": "passou",
-            "tempo": "0.000926649",
+            "tempo": "0.000956305",
             "criterios": [],
             "suite": "web-consent",
-            "sha": "bc318c0e4",
+            "sha": "757b51887",
             "sha_publicado": ""
           },
           {
             "nome": "consent choice > [RF-LND-COOKIES-002] Aceitar: only an acceptance allows analytics",
             "classe": "tests/consent.test.ts",
             "status": "passou",
-            "tempo": "0.000819366",
+            "tempo": "0.000796804",
             "criterios": [],
             "suite": "web-consent",
-            "sha": "bc318c0e4",
+            "sha": "757b51887",
             "sha_publicado": ""
           }
         ]
@@ -869,60 +869,60 @@
             "nome": "RF-LND-COOKIES-003 measurement > [RF-LND-COOKIES-003] Antes da escolha",
             "classe": "tests/rf-lnd-cookies.test.tsx",
             "status": "passou",
-            "tempo": "0.050236059",
+            "tempo": "0.061179288",
             "criterios": [],
             "suite": "landing",
-            "sha": "bc318c0e4",
+            "sha": "757b51887",
             "sha_publicado": ""
           },
           {
             "nome": "RF-LND-COOKIES-003 measurement > [RF-LND-COOKIES-003] Depois de aceitar",
             "classe": "tests/rf-lnd-cookies.test.tsx",
             "status": "passou",
-            "tempo": "0.04878471",
+            "tempo": "0.050350389",
             "criterios": [],
             "suite": "landing",
-            "sha": "bc318c0e4",
+            "sha": "757b51887",
             "sha_publicado": ""
           },
           {
             "nome": "RF-LND-COOKIES-003 measurement > [RF-LND-COOKIES-003] Página de convite",
             "classe": "tests/rf-lnd-cookies.test.tsx",
             "status": "passou",
-            "tempo": "0.012598897",
+            "tempo": "0.021880144",
             "criterios": [],
             "suite": "landing",
-            "sha": "bc318c0e4",
+            "sha": "757b51887",
             "sha_publicado": ""
           },
           {
             "nome": "GA4 adapter > [RF-LND-COOKIES-003] Antes da escolha: creating the adapter loads nothing",
             "classe": "tests/consent.test.ts",
             "status": "passou",
-            "tempo": "0.009882593",
+            "tempo": "0.00700326",
             "criterios": [],
             "suite": "web-consent",
-            "sha": "bc318c0e4",
+            "sha": "757b51887",
             "sha_publicado": ""
           },
           {
             "nome": "GA4 adapter > [RF-LND-COOKIES-003] Depois de aceitar: loads gtag once and sends route templates only",
             "classe": "tests/consent.test.ts",
             "status": "passou",
-            "tempo": "0.013520739",
+            "tempo": "0.009285281",
             "criterios": [],
             "suite": "web-consent",
-            "sha": "bc318c0e4",
+            "sha": "757b51887",
             "sha_publicado": ""
           },
           {
             "nome": "GA4 adapter > [RF-LND-COOKIES-003] cr01 LND-001: every hit takes the route template, never the real address",
             "classe": "tests/consent.test.ts",
             "status": "passou",
-            "tempo": "0.003339097",
+            "tempo": "0.002474021",
             "criterios": [],
             "suite": "web-consent",
-            "sha": "bc318c0e4",
+            "sha": "757b51887",
             "sha_publicado": ""
           }
         ]
@@ -1230,50 +1230,50 @@
             "nome": "RF-LND-COOKIES-004 preferences > [RF-LND-COOKIES-004] cr01 LND-002: Esc closes the panel and focus returns to the footer link",
             "classe": "tests/rf-lnd-cookies.test.tsx",
             "status": "passou",
-            "tempo": "0.115699932",
+            "tempo": "0.80535519",
             "criterios": [],
             "suite": "landing",
-            "sha": "bc318c0e4",
+            "sha": "757b51887",
             "sha_publicado": ""
           },
           {
             "nome": "RF-LND-COOKIES-004 preferences > [RF-LND-COOKIES-004] Abrir as preferências",
             "classe": "tests/rf-lnd-cookies.test.tsx",
             "status": "passou",
-            "tempo": "0.085606958",
+            "tempo": "0.057043578",
             "criterios": [],
             "suite": "landing",
-            "sha": "bc318c0e4",
+            "sha": "757b51887",
             "sha_publicado": ""
           },
           {
             "nome": "RF-LND-COOKIES-004 preferences > [RF-LND-COOKIES-004] Retirar o consentimento",
             "classe": "tests/rf-lnd-cookies.test.tsx",
             "status": "passou",
-            "tempo": "0.082494678",
+            "tempo": "0.096635678",
             "criterios": [],
             "suite": "landing",
-            "sha": "bc318c0e4",
+            "sha": "757b51887",
             "sha_publicado": ""
           },
           {
             "nome": "RF-LND-COOKIES-004 preferences > [RF-LND-COOKIES-004] Dar o consentimento depois",
             "classe": "tests/rf-lnd-cookies.test.tsx",
             "status": "passou",
-            "tempo": "0.177519999",
+            "tempo": "0.07518942",
             "criterios": [],
             "suite": "landing",
-            "sha": "bc318c0e4",
+            "sha": "757b51887",
             "sha_publicado": ""
           },
           {
             "nome": "GA4 adapter > [RF-LND-COOKIES-004] Retirar o consentimento: stops measuring and deletes the GA cookies",
             "classe": "tests/consent.test.ts",
             "status": "passou",
-            "tempo": "0.00256666",
+            "tempo": "0.001716901",
             "criterios": [],
             "suite": "web-consent",
-            "sha": "bc318c0e4",
+            "sha": "757b51887",
             "sha_publicado": ""
           }
         ]
@@ -1583,40 +1583,40 @@
             "nome": "RF-LND-COOKIES-005/-006 > [RF-LND-COOKIES-005] Escolha lembrada",
             "classe": "tests/rf-lnd-cookies.test.tsx",
             "status": "passou",
-            "tempo": "0.08864716",
+            "tempo": "0.059024386",
             "criterios": [],
             "suite": "landing",
-            "sha": "bc318c0e4",
+            "sha": "757b51887",
             "sha_publicado": ""
           },
           {
             "nome": "RF-LND-COOKIES-005/-006 > [RF-LND-COOKIES-006] Tudo funciona após recusar",
             "classe": "tests/rf-lnd-cookies.test.tsx",
             "status": "passou",
-            "tempo": "0.091227995",
+            "tempo": "0.036488167",
             "criterios": [],
             "suite": "landing",
-            "sha": "bc318c0e4",
+            "sha": "757b51887",
             "sha_publicado": ""
           },
           {
             "nome": "consent choice > [RF-LND-COOKIES-005] Renovação: the choice lasts 12 months or until the purposes change",
             "classe": "tests/consent.test.ts",
             "status": "passou",
-            "tempo": "0.00166348",
+            "tempo": "0.002283643",
             "criterios": [],
             "suite": "web-consent",
-            "sha": "bc318c0e4",
+            "sha": "757b51887",
             "sha_publicado": ""
           },
           {
             "nome": "cookie store > [RF-LND-COOKIES-005] Mesma escolha no web-app: one first-party cookie on Path=/",
             "classe": "tests/consent.test.ts",
             "status": "passou",
-            "tempo": "0.001481785",
+            "tempo": "0.001361913",
             "criterios": [],
             "suite": "web-consent",
-            "sha": "bc318c0e4",
+            "sha": "757b51887",
             "sha_publicado": ""
           }
         ],
@@ -2021,10 +2021,10 @@
             "nome": "RF-LND-COOKIES-005/-006 > [RF-LND-COOKIES-006] Tudo funciona após recusar",
             "classe": "tests/rf-lnd-cookies.test.tsx",
             "status": "passou",
-            "tempo": "0.091227995",
+            "tempo": "0.036488167",
             "criterios": [],
             "suite": "landing",
-            "sha": "bc318c0e4",
+            "sha": "757b51887",
             "sha_publicado": ""
           }
         ]
@@ -2250,50 +2250,50 @@
             "nome": "RF-LND-LEGAL-001 privacy policy > [RF-LND-LEGAL-001] Página pública",
             "classe": "tests/rf-lnd-legal.test.tsx",
             "status": "passou",
-            "tempo": "0.183273643",
+            "tempo": "0.196424765",
             "criterios": [],
             "suite": "landing",
-            "sha": "bc318c0e4",
+            "sha": "757b51887",
             "sha_publicado": ""
           },
           {
             "nome": "RF-LND-LEGAL-001 privacy policy > [RF-LND-LEGAL-001] Seção sobre dependentes",
             "classe": "tests/rf-lnd-legal.test.tsx",
             "status": "passou",
-            "tempo": "0.043091061",
+            "tempo": "0.036507525",
             "criterios": [],
             "suite": "landing",
-            "sha": "bc318c0e4",
+            "sha": "757b51887",
             "sha_publicado": ""
           },
           {
             "nome": "RF-LND-LEGAL-001 privacy policy > [RF-LND-LEGAL-001] Idiomas",
             "classe": "tests/rf-lnd-legal.test.tsx",
             "status": "passou",
-            "tempo": "0.00084791",
+            "tempo": "0.000658666",
             "criterios": [],
             "suite": "landing",
-            "sha": "bc318c0e4",
+            "sha": "757b51887",
             "sha_publicado": ""
           },
           {
             "nome": "RF-LND-LEGAL-001 privacy policy > [RF-LND-LEGAL-001] Mesmo comportamento em todos os ambientes",
             "classe": "tests/rf-lnd-legal.test.tsx",
             "status": "passou",
-            "tempo": "0.000513703",
+            "tempo": "0.000343046",
             "criterios": [],
             "suite": "landing",
-            "sha": "bc318c0e4",
+            "sha": "757b51887",
             "sha_publicado": ""
           },
           {
             "nome": "RF-LND-LEGAL-001 privacy policy > [RF-LND-LEGAL-001] Texto provisório identificado",
             "classe": "tests/rf-lnd-legal.test.tsx",
             "status": "passou",
-            "tempo": "0.038462234",
+            "tempo": "0.046665216",
             "criterios": [],
             "suite": "landing",
-            "sha": "bc318c0e4",
+            "sha": "757b51887",
             "sha_publicado": ""
           }
         ],
@@ -2964,20 +2964,20 @@
             "nome": "RF-LND-LEGAL-002 termos de uso > [RF-LND-LEGAL-002] Página pública",
             "classe": "tests/rf-lnd-legal.test.tsx",
             "status": "passou",
-            "tempo": "0.019232166",
+            "tempo": "0.024601809",
             "criterios": [],
             "suite": "landing",
-            "sha": "bc318c0e4",
+            "sha": "757b51887",
             "sha_publicado": ""
           },
           {
             "nome": "RF-LND-LEGAL-002 termos de uso > [RF-LND-LEGAL-002] Link do aceite no primeiro acesso",
             "classe": "tests/rf-lnd-legal.test.tsx",
             "status": "passou",
-            "tempo": "0.000306851",
+            "tempo": "0.000514022",
             "criterios": [],
             "suite": "landing",
-            "sha": "bc318c0e4",
+            "sha": "757b51887",
             "sha_publicado": ""
           }
         ],
@@ -3383,30 +3383,30 @@
             "nome": "RF-LND-LEGAL-003 document version > [RF-LND-LEGAL-003] Versão visível",
             "classe": "tests/rf-lnd-legal.test.tsx",
             "status": "passou",
-            "tempo": "0.019693814",
+            "tempo": "0.024356133",
             "criterios": [],
             "suite": "landing",
-            "sha": "bc318c0e4",
+            "sha": "757b51887",
             "sha_publicado": ""
           },
           {
             "nome": "RF-LND-LEGAL-003 document version > [RF-LND-LEGAL-003] Mesma versão nos canais",
             "classe": "tests/rf-lnd-legal.test.tsx",
             "status": "passou",
-            "tempo": "0.027779317",
+            "tempo": "0.022804738",
             "criterios": [],
             "suite": "landing",
-            "sha": "bc318c0e4",
+            "sha": "757b51887",
             "sha_publicado": ""
           },
           {
             "nome": "RF-LND-LEGAL-003 document version > [RF-LND-LEGAL-003] Resumo das mudanças",
             "classe": "tests/rf-lnd-legal.test.tsx",
             "status": "passou",
-            "tempo": "0.026134016",
+            "tempo": "0.022109238",
             "criterios": [],
             "suite": "landing",
-            "sha": "bc318c0e4",
+            "sha": "757b51887",
             "sha_publicado": ""
           }
         ]
@@ -3761,40 +3761,40 @@
             "nome": "RF-LND-LEGAL-004 account deletion > [RF-LND-LEGAL-004] Conteúdo da página",
             "classe": "tests/rf-lnd-legal.test.tsx",
             "status": "passou",
-            "tempo": "0.036942488",
+            "tempo": "0.031644787",
             "criterios": [],
             "suite": "landing",
-            "sha": "bc318c0e4",
+            "sha": "757b51887",
             "sha_publicado": ""
           },
           {
             "nome": "RF-LND-LEGAL-004 account deletion > [RF-LND-LEGAL-004] Excluir pelo navegador",
             "classe": "tests/rf-lnd-legal.test.tsx",
             "status": "passou",
-            "tempo": "0.018922125",
+            "tempo": "0.033028465",
             "criterios": [],
             "suite": "landing",
-            "sha": "bc318c0e4",
+            "sha": "757b51887",
             "sha_publicado": ""
           },
           {
             "nome": "RF-LND-LEGAL-004 account deletion > [RF-LND-LEGAL-004] Perfil de dependente",
             "classe": "tests/rf-lnd-legal.test.tsx",
             "status": "passou",
-            "tempo": "0.013098401",
+            "tempo": "0.017443432",
             "criterios": [],
             "suite": "landing",
-            "sha": "bc318c0e4",
+            "sha": "757b51887",
             "sha_publicado": ""
           },
           {
             "nome": "RF-LND-LEGAL-004 account deletion > [RF-LND-LEGAL-004] Sem acesso à conta Google",
             "classe": "tests/rf-lnd-legal.test.tsx",
             "status": "passou",
-            "tempo": "0.012595068",
+            "tempo": "0.014467856",
             "criterios": [],
             "suite": "landing",
-            "sha": "bc318c0e4",
+            "sha": "757b51887",
             "sha_publicado": ""
           }
         ],
@@ -4553,12 +4553,12 @@
             "nome": "site locale > [RF-LND-LEGAL-005] C01 legal pages keep their own address in each language",
             "classe": "tests/site-locale.test.ts",
             "status": "passou",
-            "tempo": "0.000349528",
+            "tempo": "0.000313865",
             "criterios": [
               "C01"
             ],
             "suite": "web-navigation",
-            "sha": "bc318c0e4",
+            "sha": "757b51887",
             "sha_publicado": ""
           }
         ]
@@ -4977,30 +4977,30 @@
             "nome": "RF-LND-IDIOMA-001 páginas nos dois idiomas > [RF-LND-IDIOMA-001] Páginas nos dois idiomas",
             "classe": "tests/rf-lnd-idioma.test.tsx",
             "status": "passou",
-            "tempo": "0.012082734",
+            "tempo": "0.014881894",
             "criterios": [],
             "suite": "landing",
-            "sha": "bc318c0e4",
+            "sha": "757b51887",
             "sha_publicado": ""
           },
           {
             "nome": "RF-LND-IDIOMA-001 páginas nos dois idiomas > [RF-LND-IDIOMA-001] Atributo de idioma",
             "classe": "tests/rf-lnd-idioma.test.tsx",
             "status": "passou",
-            "tempo": "0.186520359",
+            "tempo": "0.210135278",
             "criterios": [],
             "suite": "landing",
-            "sha": "bc318c0e4",
+            "sha": "757b51887",
             "sha_publicado": ""
           },
           {
             "nome": "RF-LND-IDIOMA-001 páginas nos dois idiomas > [RF-LND-IDIOMA-001] Nome e logotipo",
             "classe": "tests/rf-lnd-idioma.test.tsx",
             "status": "passou",
-            "tempo": "0.083367782",
+            "tempo": "0.07671912",
             "criterios": [],
             "suite": "landing",
-            "sha": "bc318c0e4",
+            "sha": "757b51887",
             "sha_publicado": ""
           }
         ]
@@ -5302,50 +5302,50 @@
             "nome": "RF-LND-IDIOMA-002 idioma de entrada > [RF-LND-IDIOMA-002] Endereço sem idioma, navegador em inglês",
             "classe": "tests/rf-lnd-idioma.test.tsx",
             "status": "passou",
-            "tempo": "0.00050899",
+            "tempo": "0.001243519",
             "criterios": [],
             "suite": "landing",
-            "sha": "bc318c0e4",
+            "sha": "757b51887",
             "sha_publicado": ""
           },
           {
             "nome": "RF-LND-IDIOMA-002 idioma de entrada > [RF-LND-IDIOMA-002] Endereço sem idioma, navegador em português",
             "classe": "tests/rf-lnd-idioma.test.tsx",
             "status": "passou",
-            "tempo": "0.151562341",
+            "tempo": "0.174356513",
             "criterios": [],
             "suite": "landing",
-            "sha": "bc318c0e4",
+            "sha": "757b51887",
             "sha_publicado": ""
           },
           {
             "nome": "RF-LND-IDIOMA-002 idioma de entrada > [RF-LND-IDIOMA-002] Escolha anterior",
             "classe": "tests/rf-lnd-idioma.test.tsx",
             "status": "passou",
-            "tempo": "0.000647911",
+            "tempo": "0.00118291",
             "criterios": [],
             "suite": "landing",
-            "sha": "bc318c0e4",
+            "sha": "757b51887",
             "sha_publicado": ""
           },
           {
             "nome": "RF-LND-IDIOMA-002 idioma de entrada > [RF-LND-IDIOMA-002] Endereço com idioma explícito",
             "classe": "tests/rf-lnd-idioma.test.tsx",
             "status": "passou",
-            "tempo": "0.000327929",
+            "tempo": "0.000369519",
             "criterios": [],
             "suite": "landing",
-            "sha": "bc318c0e4",
+            "sha": "757b51887",
             "sha_publicado": ""
           },
           {
             "nome": "RF-LND-IDIOMA-002 idioma de entrada > [RF-LND-IDIOMA-002] Outro idioma no navegador",
             "classe": "tests/rf-lnd-idioma.test.tsx",
             "status": "passou",
-            "tempo": "0.00035196",
+            "tempo": "0.000368858",
             "criterios": [],
             "suite": "landing",
-            "sha": "bc318c0e4",
+            "sha": "757b51887",
             "sha_publicado": ""
           }
         ]
@@ -5713,30 +5713,30 @@
             "nome": "RF-LND-IDIOMA-003 troca de idioma > [RF-LND-IDIOMA-003] Trocar na página de recursos",
             "classe": "tests/rf-lnd-idioma.test.tsx",
             "status": "passou",
-            "tempo": "0.065209045",
+            "tempo": "0.050538275",
             "criterios": [],
             "suite": "landing",
-            "sha": "bc318c0e4",
+            "sha": "757b51887",
             "sha_publicado": ""
           },
           {
             "nome": "RF-LND-IDIOMA-003 troca de idioma > [RF-LND-IDIOMA-003] Nome dos idiomas",
             "classe": "tests/rf-lnd-idioma.test.tsx",
             "status": "passou",
-            "tempo": "0.071115962",
+            "tempo": "0.066002637",
             "criterios": [],
             "suite": "landing",
-            "sha": "bc318c0e4",
+            "sha": "757b51887",
             "sha_publicado": ""
           },
           {
             "nome": "RF-LND-IDIOMA-003 troca de idioma > [RF-LND-IDIOMA-003] Escolha lembrada",
             "classe": "tests/rf-lnd-idioma.test.tsx",
             "status": "passou",
-            "tempo": "0.045617735",
+            "tempo": "0.065796196",
             "criterios": [],
             "suite": "landing",
-            "sha": "bc318c0e4",
+            "sha": "757b51887",
             "sha_publicado": ""
           }
         ]
@@ -6020,40 +6020,40 @@
             "nome": "RF-LND-IDIOMA-004 addresses and indexing > [RF-LND-IDIOMA-004] Um endereço por idioma",
             "classe": "tests/rf-lnd-idioma.test.tsx",
             "status": "passou",
-            "tempo": "0.000355318",
+            "tempo": "0.000392526",
             "criterios": [],
             "suite": "landing",
-            "sha": "bc318c0e4",
+            "sha": "757b51887",
             "sha_publicado": ""
           },
           {
             "nome": "RF-LND-IDIOMA-004 addresses and indexing > [RF-LND-IDIOMA-004] Indicação das versões",
             "classe": "tests/rf-lnd-idioma.test.tsx",
             "status": "passou",
-            "tempo": "0.000402451",
+            "tempo": "0.000435237",
             "criterios": [],
             "suite": "landing",
-            "sha": "bc318c0e4",
+            "sha": "757b51887",
             "sha_publicado": ""
           },
           {
             "nome": "RF-LND-IDIOMA-004 addresses and indexing > [RF-LND-IDIOMA-004] Endereços que não têm idioma",
             "classe": "tests/rf-lnd-idioma.test.tsx",
             "status": "passou",
-            "tempo": "0.000350784",
+            "tempo": "0.000360066",
             "criterios": [],
             "suite": "landing",
-            "sha": "bc318c0e4",
+            "sha": "757b51887",
             "sha_publicado": ""
           },
           {
             "nome": "RF-LND-IDIOMA-004 addresses and indexing > [RF-LND-IDIOMA-004] Sitemap",
             "classe": "tests/rf-lnd-idioma.test.tsx",
             "status": "passou",
-            "tempo": "0.000905343",
+            "tempo": "0.000913506",
             "criterios": [],
             "suite": "landing",
-            "sha": "bc318c0e4",
+            "sha": "757b51887",
             "sha_publicado": ""
           }
         ]
@@ -6407,30 +6407,30 @@
             "nome": "RF-LND-IDIOMA-005/-006 > [RF-LND-IDIOMA-005] Usar no navegador em pt-BR",
             "classe": "tests/rf-lnd-idioma.test.tsx",
             "status": "passou",
-            "tempo": "0.074466043",
+            "tempo": "0.068678761",
             "criterios": [],
             "suite": "landing",
-            "sha": "bc318c0e4",
+            "sha": "757b51887",
             "sha_publicado": ""
           },
           {
             "nome": "RF-LND-IDIOMA-005/-006 > [RF-LND-IDIOMA-006] Selos localizados",
             "classe": "tests/rf-lnd-idioma.test.tsx",
             "status": "passou",
-            "tempo": "0.000289332",
+            "tempo": "0.000461668",
             "criterios": [],
             "suite": "landing",
-            "sha": "bc318c0e4",
+            "sha": "757b51887",
             "sha_publicado": ""
           },
           {
             "nome": "RF-LND-IDIOMA-005/-006 > [RF-LND-IDIOMA-006] Data de vigência",
             "classe": "tests/rf-lnd-idioma.test.tsx",
             "status": "passou",
-            "tempo": "0.015645433",
+            "tempo": "0.024333431",
             "criterios": [],
             "suite": "landing",
-            "sha": "bc318c0e4",
+            "sha": "757b51887",
             "sha_publicado": ""
           }
         ],
@@ -6671,20 +6671,20 @@
             "nome": "RF-LND-IDIOMA-005/-006 > [RF-LND-IDIOMA-006] Selos localizados",
             "classe": "tests/rf-lnd-idioma.test.tsx",
             "status": "passou",
-            "tempo": "0.000289332",
+            "tempo": "0.000461668",
             "criterios": [],
             "suite": "landing",
-            "sha": "bc318c0e4",
+            "sha": "757b51887",
             "sha_publicado": ""
           },
           {
             "nome": "RF-LND-IDIOMA-005/-006 > [RF-LND-IDIOMA-006] Data de vigência",
             "classe": "tests/rf-lnd-idioma.test.tsx",
             "status": "passou",
-            "tempo": "0.015645433",
+            "tempo": "0.024333431",
             "criterios": [],
             "suite": "landing",
-            "sha": "bc318c0e4",
+            "sha": "757b51887",
             "sha_publicado": ""
           }
         ]
@@ -6911,40 +6911,40 @@
             "nome": "build mode and version > [RF-LND-ESPERA-001] the default build stays in waitlist mode",
             "classe": "tests/build-info.test.ts",
             "status": "passou",
-            "tempo": "0.028146343",
+            "tempo": "0.036036987",
             "criterios": [],
             "suite": "landing",
-            "sha": "bc318c0e4",
+            "sha": "757b51887",
             "sha_publicado": ""
           },
           {
             "nome": "RF-LND-ESPERA-001 modo lista de espera > [RF-LND-ESPERA-001] Hero no modo lista de espera",
             "classe": "tests/rf-lnd-espera.test.tsx",
             "status": "passou",
-            "tempo": "0.259878286",
+            "tempo": "0.280699609",
             "criterios": [],
             "suite": "landing",
-            "sha": "bc318c0e4",
+            "sha": "757b51887",
             "sha_publicado": ""
           },
           {
             "nome": "RF-LND-ESPERA-001 modo lista de espera > [RF-LND-ESPERA-001] Entrar continua disponível",
             "classe": "tests/rf-lnd-espera.test.tsx",
             "status": "passou",
-            "tempo": "0.107535696",
+            "tempo": "0.12088334",
             "criterios": [],
             "suite": "landing",
-            "sha": "bc318c0e4",
+            "sha": "757b51887",
             "sha_publicado": ""
           },
           {
             "nome": "RF-LND-ESPERA-001 modo lista de espera > [RF-LND-ESPERA-001] Troca de modo sem mudar o conteúdo",
             "classe": "tests/rf-lnd-espera.test.tsx",
             "status": "passou",
-            "tempo": "0.157692848",
+            "tempo": "0.09788668",
             "criterios": [],
             "suite": "landing",
-            "sha": "bc318c0e4",
+            "sha": "757b51887",
             "sha_publicado": ""
           }
         ]
@@ -7257,60 +7257,60 @@
             "nome": "RF-LND-ESPERA-002 sign-up > [RF-LND-ESPERA-002] Inscrição enviada",
             "classe": "tests/rf-lnd-espera.test.tsx",
             "status": "passou",
-            "tempo": "0.08872707",
+            "tempo": "0.072192707",
             "criterios": [],
             "suite": "landing",
-            "sha": "bc318c0e4",
+            "sha": "757b51887",
             "sha_publicado": ""
           },
           {
             "nome": "RF-LND-ESPERA-002 sign-up > [RF-LND-ESPERA-002] E-mail inválido",
             "classe": "tests/rf-lnd-espera.test.tsx",
             "status": "passou",
-            "tempo": "0.065695236",
+            "tempo": "0.054684229",
             "criterios": [],
             "suite": "landing",
-            "sha": "bc318c0e4",
+            "sha": "757b51887",
             "sha_publicado": ""
           },
           {
             "nome": "RF-LND-ESPERA-002 sign-up > [RF-LND-ESPERA-002] E-mail já inscrito",
             "classe": "tests/rf-lnd-espera.test.tsx",
             "status": "passou",
-            "tempo": "0.000482994",
+            "tempo": "0.000489626",
             "criterios": [],
             "suite": "landing",
-            "sha": "bc318c0e4",
+            "sha": "757b51887",
             "sha_publicado": ""
           },
           {
             "nome": "RF-LND-ESPERA-002 sign-up > [RF-LND-ESPERA-002] Falha ao enviar",
             "classe": "tests/rf-lnd-espera.test.tsx",
             "status": "passou",
-            "tempo": "0.070884761",
+            "tempo": "0.053473153",
             "criterios": [],
             "suite": "landing",
-            "sha": "bc318c0e4",
+            "sha": "757b51887",
             "sha_publicado": ""
           },
           {
             "nome": "RF-LND-ESPERA-002 sign-up > [RF-LND-ESPERA-002] Funciona sem consentimento de cookies",
             "classe": "tests/rf-lnd-espera.test.tsx",
             "status": "passou",
-            "tempo": "0.046199489",
+            "tempo": "0.045360354",
             "criterios": [],
             "suite": "landing",
-            "sha": "bc318c0e4",
+            "sha": "757b51887",
             "sha_publicado": ""
           },
           {
             "nome": "RF-LND-ESPERA-002 sign-up > [RF-LND-ESPERA-002] HTTP: JoinWaitlist sem Authorization e lista encerrada",
             "classe": "tests/rf-lnd-espera.test.tsx",
             "status": "passou",
-            "tempo": "0.021615082",
+            "tempo": "0.019618351",
             "criterios": [],
             "suite": "landing",
-            "sha": "bc318c0e4",
+            "sha": "757b51887",
             "sha_publicado": ""
           }
         ]
@@ -7794,30 +7794,30 @@
             "nome": "RF-LND-ESPERA-003 sign-up consent > [RF-LND-ESPERA-003] Texto junto ao campo",
             "classe": "tests/rf-lnd-espera.test.tsx",
             "status": "passou",
-            "tempo": "0.037473499",
+            "tempo": "0.057861875",
             "criterios": [],
             "suite": "landing",
-            "sha": "bc318c0e4",
+            "sha": "757b51887",
             "sha_publicado": ""
           },
           {
             "nome": "RF-LND-ESPERA-003 sign-up consent > [RF-LND-ESPERA-003] Público adulto",
             "classe": "tests/rf-lnd-espera.test.tsx",
             "status": "passou",
-            "tempo": "0.03979465",
+            "tempo": "0.034341195",
             "criterios": [],
             "suite": "landing",
-            "sha": "bc318c0e4",
+            "sha": "757b51887",
             "sha_publicado": ""
           },
           {
             "nome": "RF-LND-ESPERA-003 sign-up consent > [RF-LND-ESPERA-003] Registro do consentimento",
             "classe": "tests/rf-lnd-espera.test.tsx",
             "status": "passou",
-            "tempo": "0.038147525",
+            "tempo": "0.03544256",
             "criterios": [],
             "suite": "landing",
-            "sha": "bc318c0e4",
+            "sha": "757b51887",
             "sha_publicado": ""
           }
         ]
@@ -8146,70 +8146,70 @@
             "nome": "RF-LND-ESPERA-004 confirmation > [RF-LND-ESPERA-004] Confirmar pelo link",
             "classe": "tests/rf-lnd-espera.test.tsx",
             "status": "passou",
-            "tempo": "0.040092474",
+            "tempo": "0.022828723",
             "criterios": [],
             "suite": "landing",
-            "sha": "bc318c0e4",
+            "sha": "757b51887",
             "sha_publicado": ""
           },
           {
             "nome": "RF-LND-ESPERA-004 confirmation > [RF-LND-ESPERA-004] Link vencido",
             "classe": "tests/rf-lnd-espera.test.tsx",
             "status": "passou",
-            "tempo": "0.017208033",
+            "tempo": "0.013673565",
             "criterios": [],
             "suite": "landing",
-            "sha": "bc318c0e4",
+            "sha": "757b51887",
             "sha_publicado": ""
           },
           {
             "nome": "RF-LND-ESPERA-004 confirmation > [RF-LND-ESPERA-004] Sem confirmação",
             "classe": "tests/rf-lnd-espera.test.tsx",
             "status": "passou",
-            "tempo": "0.040154681",
+            "tempo": "0.016501686",
             "criterios": [],
             "suite": "landing",
-            "sha": "bc318c0e4",
+            "sha": "757b51887",
             "sha_publicado": ""
           },
           {
             "nome": "cr01 LND-004/-005 email links keep their token > [RF-LND-ESPERA-004] a saved pt-BR choice never redirects a personal link",
             "classe": "tests/rf-lnd-espera.test.tsx",
             "status": "passou",
-            "tempo": "0.006722928",
+            "tempo": "0.002577616",
             "criterios": [],
             "suite": "landing",
-            "sha": "bc318c0e4",
+            "sha": "757b51887",
             "sha_publicado": ""
           },
           {
             "nome": "cr01 LND-004/-005 email links keep their token > [RF-LND-ESPERA-004] confirming with the pt-BR cookie sends the token and shows the result",
             "classe": "tests/rf-lnd-espera.test.tsx",
             "status": "passou",
-            "tempo": "0.027277823",
+            "tempo": "0.019634466",
             "criterios": [],
             "suite": "landing",
-            "sha": "bc318c0e4",
+            "sha": "757b51887",
             "sha_publicado": ""
           },
           {
             "nome": "cr01 LND-004/-005 email links keep their token > [RF-LND-ESPERA-004] \"Try again\" repeats the confirmation with the same token",
             "classe": "tests/rf-lnd-espera.test.tsx",
             "status": "passou",
-            "tempo": "0.038358831",
+            "tempo": "0.027762889",
             "criterios": [],
             "suite": "landing",
-            "sha": "bc318c0e4",
+            "sha": "757b51887",
             "sha_publicado": ""
           },
           {
             "nome": "cr01 LND-004/-005 email links keep their token > [RF-LND-ESPERA-004] switching language after confirming shows the result, not an expired link",
             "classe": "tests/rf-lnd-espera.test.tsx",
             "status": "passou",
-            "tempo": "0.033387572",
+            "tempo": "0.018310986",
             "criterios": [],
             "suite": "landing",
-            "sha": "bc318c0e4",
+            "sha": "757b51887",
             "sha_publicado": ""
           }
         ]
@@ -8534,30 +8534,30 @@
             "nome": "RF-LND-ESPERA-005 sair da lista > [RF-LND-ESPERA-005] Sair pelo link",
             "classe": "tests/rf-lnd-espera.test.tsx",
             "status": "passou",
-            "tempo": "0.020708706",
+            "tempo": "0.011441531",
             "criterios": [],
             "suite": "landing",
-            "sha": "bc318c0e4",
+            "sha": "757b51887",
             "sha_publicado": ""
           },
           {
             "nome": "RF-LND-ESPERA-005 sair da lista > [RF-LND-ESPERA-005] Link usado de novo",
             "classe": "tests/rf-lnd-espera.test.tsx",
             "status": "passou",
-            "tempo": "0.055821508",
+            "tempo": "0.024472516",
             "criterios": [],
             "suite": "landing",
-            "sha": "bc318c0e4",
+            "sha": "757b51887",
             "sha_publicado": ""
           },
           {
             "nome": "cr01 LND-004/-005 email links keep their token > [RF-LND-ESPERA-005] a leave link without a token never claims the email was deleted",
             "classe": "tests/rf-lnd-espera.test.tsx",
             "status": "passou",
-            "tempo": "0.01619937",
+            "tempo": "0.012085609",
             "criterios": [],
             "suite": "landing",
-            "sha": "bc318c0e4",
+            "sha": "757b51887",
             "sha_publicado": ""
           }
         ]
@@ -8845,60 +8845,60 @@
             "nome": "build mode and version > [RF-LND-ESPERA-006] a launch build pre-renders the store call, not the waitlist form",
             "classe": "tests/build-info.test.ts",
             "status": "passou",
-            "tempo": "0.185842724",
+            "tempo": "0.169969723",
             "criterios": [],
             "suite": "landing",
-            "sha": "bc318c0e4",
+            "sha": "757b51887",
             "sha_publicado": ""
           },
           {
             "nome": "RF-LND-ESPERA-006 after confirmation > [RF-LND-ESPERA-006] Inscrição confirmada sem data de vencimento",
             "classe": "tests/rf-lnd-espera.test.tsx",
             "status": "passou",
-            "tempo": "0.015373089",
+            "tempo": "0.017758668",
             "criterios": [],
             "suite": "landing",
-            "sha": "bc318c0e4",
+            "sha": "757b51887",
             "sha_publicado": ""
           },
           {
             "nome": "RF-LND-ESPERA-006 after confirmation > [RF-LND-ESPERA-006] Aviso de lançamento fora deste requisito",
             "classe": "tests/rf-lnd-espera.test.tsx",
             "status": "passou",
-            "tempo": "0.000324901",
+            "tempo": "0.000266873",
             "criterios": [],
             "suite": "landing",
-            "sha": "bc318c0e4",
+            "sha": "757b51887",
             "sha_publicado": ""
           },
           {
             "nome": "RF-LND-ESPERA-006 after confirmation > [RF-LND-ESPERA-006] Lista preservada na troca de modo",
             "classe": "tests/rf-lnd-espera.test.tsx",
             "status": "passou",
-            "tempo": "0.027135161",
+            "tempo": "0.012867997",
             "criterios": [],
             "suite": "landing",
-            "sha": "bc318c0e4",
+            "sha": "757b51887",
             "sha_publicado": ""
           },
           {
             "nome": "RF-LND-ESPERA-006 after confirmation > [RF-LND-ESPERA-006] Inscrição depois do lançamento",
             "classe": "tests/rf-lnd-espera.test.tsx",
             "status": "passou",
-            "tempo": "0.061141128",
+            "tempo": "0.038647124",
             "criterios": [],
             "suite": "landing",
-            "sha": "bc318c0e4",
+            "sha": "757b51887",
             "sha_publicado": ""
           },
           {
             "nome": "cr01 LND-004/-005 email links keep their token > [RF-LND-ESPERA-006] the mode arriving after the answer does not run the command again",
             "classe": "tests/rf-lnd-espera.test.tsx",
             "status": "passou",
-            "tempo": "0.036261944",
+            "tempo": "0.019626421",
             "criterios": [],
             "suite": "landing",
-            "sha": "bc318c0e4",
+            "sha": "757b51887",
             "sha_publicado": ""
           }
         ]
@@ -9230,60 +9230,60 @@
             "nome": "RF-LND-INICIO-001 header > [RF-LND-INICIO-001] Itens do cabeçalho",
             "classe": "tests/rf-lnd-inicio.test.tsx",
             "status": "passou",
-            "tempo": "0.279085443",
+            "tempo": "0.239545927",
             "criterios": [],
             "suite": "landing",
-            "sha": "bc318c0e4",
+            "sha": "757b51887",
             "sha_publicado": ""
           },
           {
             "nome": "RF-LND-INICIO-001 header > [RF-LND-INICIO-001] Logotipo leva à página inicial",
             "classe": "tests/rf-lnd-inicio.test.tsx",
             "status": "passou",
-            "tempo": "0.088023211",
+            "tempo": "0.073218923",
             "criterios": [],
             "suite": "landing",
-            "sha": "bc318c0e4",
+            "sha": "757b51887",
             "sha_publicado": ""
           },
           {
             "nome": "RF-LND-INICIO-001 header > [RF-LND-INICIO-001] Entrar leva ao web-app",
             "classe": "tests/rf-lnd-inicio.test.tsx",
             "status": "passou",
-            "tempo": "0.072215143",
+            "tempo": "0.06375282",
             "criterios": [],
             "suite": "landing",
-            "sha": "bc318c0e4",
+            "sha": "757b51887",
             "sha_publicado": ""
           },
           {
             "nome": "RF-LND-INICIO-001 header > [RF-LND-INICIO-001] Entrar no ambiente dev",
             "classe": "tests/rf-lnd-inicio.test.tsx",
             "status": "passou",
-            "tempo": "0.06416694",
+            "tempo": "0.072304054",
             "criterios": [],
             "suite": "landing",
-            "sha": "bc318c0e4",
+            "sha": "757b51887",
             "sha_publicado": ""
           },
           {
             "nome": "RF-LND-INICIO-001 header > [RF-LND-INICIO-001] Atalho de seção",
             "classe": "tests/rf-lnd-inicio.test.tsx",
             "status": "passou",
-            "tempo": "0.039345575",
+            "tempo": "0.03986848",
             "criterios": [],
             "suite": "landing",
-            "sha": "bc318c0e4",
+            "sha": "757b51887",
             "sha_publicado": ""
           },
           {
             "nome": "RF-LND-INICIO-001 header > [RF-LND-INICIO-001] Tela pequena",
             "classe": "tests/rf-lnd-inicio.test.tsx",
             "status": "passou",
-            "tempo": "0.043731499",
+            "tempo": "0.056382863",
             "criterios": [],
             "suite": "landing",
-            "sha": "bc318c0e4",
+            "sha": "757b51887",
             "sha_publicado": ""
           }
         ],
@@ -9966,20 +9966,20 @@
             "nome": "RF-LND-INICIO-002 hero > [RF-LND-INICIO-002] Conteúdo do hero",
             "classe": "tests/rf-lnd-inicio.test.tsx",
             "status": "passou",
-            "tempo": "0.088257341",
+            "tempo": "0.055137456",
             "criterios": [],
             "suite": "landing",
-            "sha": "bc318c0e4",
+            "sha": "757b51887",
             "sha_publicado": ""
           },
           {
             "nome": "RF-LND-INICIO-002 hero > [RF-LND-INICIO-002] Ação primária",
             "classe": "tests/rf-lnd-inicio.test.tsx",
             "status": "passou",
-            "tempo": "0.049640594",
+            "tempo": "0.0379198",
             "criterios": [],
             "suite": "landing",
-            "sha": "bc318c0e4",
+            "sha": "757b51887",
             "sha_publicado": ""
           }
         ]
@@ -10287,70 +10287,70 @@
             "nome": "RF-LND-INICIO-003 baixar o app por dispositivo > [RF-LND-INICIO-003] Celular Android",
             "classe": "tests/rf-lnd-inicio.test.tsx",
             "status": "passou",
-            "tempo": "0.000763896",
+            "tempo": "0.000620104",
             "criterios": [],
             "suite": "landing",
-            "sha": "bc318c0e4",
+            "sha": "757b51887",
             "sha_publicado": ""
           },
           {
             "nome": "RF-LND-INICIO-003 baixar o app por dispositivo > [RF-LND-INICIO-003] iPhone ou iPad",
             "classe": "tests/rf-lnd-inicio.test.tsx",
             "status": "passou",
-            "tempo": "0.000784129",
+            "tempo": "0.000586667",
             "criterios": [],
             "suite": "landing",
-            "sha": "bc318c0e4",
+            "sha": "757b51887",
             "sha_publicado": ""
           },
           {
             "nome": "RF-LND-INICIO-003 baixar o app por dispositivo > [RF-LND-INICIO-003] Computador",
             "classe": "tests/rf-lnd-inicio.test.tsx",
             "status": "passou",
-            "tempo": "0.053186845",
+            "tempo": "0.039775873",
             "criterios": [],
             "suite": "landing",
-            "sha": "bc318c0e4",
+            "sha": "757b51887",
             "sha_publicado": ""
           },
           {
             "nome": "RF-LND-INICIO-003 baixar o app por dispositivo > [RF-LND-INICIO-003] Selo leva à ficha da loja",
             "classe": "tests/rf-lnd-inicio.test.tsx",
             "status": "passou",
-            "tempo": "0.052694117",
+            "tempo": "0.06386866",
             "criterios": [],
             "suite": "landing",
-            "sha": "bc318c0e4",
+            "sha": "757b51887",
             "sha_publicado": ""
           },
           {
             "nome": "RF-LND-INICIO-003 baixar o app por dispositivo > [RF-LND-INICIO-003] Usar no navegador",
             "classe": "tests/rf-lnd-inicio.test.tsx",
             "status": "passou",
-            "tempo": "0.04358229",
+            "tempo": "0.039427216",
             "criterios": [],
             "suite": "landing",
-            "sha": "bc318c0e4",
+            "sha": "757b51887",
             "sha_publicado": ""
           },
           {
             "nome": "RF-LND-INICIO-003 baixar o app por dispositivo > [RF-LND-INICIO-003] Dispositivo não identificado",
             "classe": "tests/rf-lnd-inicio.test.tsx",
             "status": "passou",
-            "tempo": "0.001114241",
+            "tempo": "0.002361396",
             "criterios": [],
             "suite": "landing",
-            "sha": "bc318c0e4",
+            "sha": "757b51887",
             "sha_publicado": ""
           },
           {
             "nome": "RF-LND-INICIO-003 baixar o app por dispositivo > [RF-LND-INICIO-003] Modo lista de espera",
             "classe": "tests/rf-lnd-inicio.test.tsx",
             "status": "passou",
-            "tempo": "0.04713746",
+            "tempo": "0.026987853",
             "criterios": [],
             "suite": "landing",
-            "sha": "bc318c0e4",
+            "sha": "757b51887",
             "sha_publicado": ""
           }
         ],
@@ -11062,100 +11062,100 @@
             "nome": "RF-LND-INICIO-004..009 sections > [RF-LND-INICIO-004] Os três passos",
             "classe": "tests/rf-lnd-inicio.test.tsx",
             "status": "passou",
-            "tempo": "0.046179146",
+            "tempo": "0.027674198",
             "criterios": [],
             "suite": "landing",
-            "sha": "bc318c0e4",
+            "sha": "757b51887",
             "sha_publicado": ""
           },
           {
             "nome": "RF-LND-INICIO-004..009 sections > [RF-LND-INICIO-005] Cartões dos módulos",
             "classe": "tests/rf-lnd-inicio.test.tsx",
             "status": "passou",
-            "tempo": "0.080713748",
+            "tempo": "0.040125222",
             "criterios": [],
             "suite": "landing",
-            "sha": "bc318c0e4",
+            "sha": "757b51887",
             "sha_publicado": ""
           },
           {
             "nome": "RF-LND-INICIO-004..009 sections > [RF-LND-INICIO-005] Saiba mais",
             "classe": "tests/rf-lnd-inicio.test.tsx",
             "status": "passou",
-            "tempo": "0.03722287",
+            "tempo": "0.032838155",
             "criterios": [],
             "suite": "landing",
-            "sha": "bc318c0e4",
+            "sha": "757b51887",
             "sha_publicado": ""
           },
           {
             "nome": "RF-LND-INICIO-004..009 sections > [RF-LND-INICIO-005] Módulo ainda não lançado",
             "classe": "tests/rf-lnd-inicio.test.tsx",
             "status": "passou",
-            "tempo": "0.051294452",
+            "tempo": "0.022294221",
             "criterios": [],
             "suite": "landing",
-            "sha": "bc318c0e4",
+            "sha": "757b51887",
             "sha_publicado": ""
           },
           {
             "nome": "RF-LND-INICIO-004..009 sections > [RF-LND-INICIO-006] Conteúdo da seção",
             "classe": "tests/rf-lnd-inicio.test.tsx",
             "status": "passou",
-            "tempo": "0.042798878",
+            "tempo": "0.036792587",
             "criterios": [],
             "suite": "landing",
-            "sha": "bc318c0e4",
+            "sha": "757b51887",
             "sha_publicado": ""
           },
           {
             "nome": "RF-LND-INICIO-004..009 sections > [RF-LND-INICIO-006] Exemplos fiéis à fase",
             "classe": "tests/rf-lnd-inicio.test.tsx",
             "status": "passou",
-            "tempo": "0.049436906",
+            "tempo": "0.040312905",
             "criterios": [],
             "suite": "landing",
-            "sha": "bc318c0e4",
+            "sha": "757b51887",
             "sha_publicado": ""
           },
           {
             "nome": "RF-LND-INICIO-004..009 sections > [RF-LND-INICIO-007] Conteúdo da seção",
             "classe": "tests/rf-lnd-inicio.test.tsx",
             "status": "passou",
-            "tempo": "0.039381359",
+            "tempo": "0.036707398",
             "criterios": [],
             "suite": "landing",
-            "sha": "bc318c0e4",
+            "sha": "757b51887",
             "sha_publicado": ""
           },
           {
             "nome": "RF-LND-INICIO-004..009 sections > [RF-LND-INICIO-008] Lista de módulos futuros",
             "classe": "tests/rf-lnd-inicio.test.tsx",
             "status": "passou",
-            "tempo": "0.070276703",
+            "tempo": "0.038191665",
             "criterios": [],
             "suite": "landing",
-            "sha": "bc318c0e4",
+            "sha": "757b51887",
             "sha_publicado": ""
           },
           {
             "nome": "RF-LND-INICIO-004..009 sections > [RF-LND-INICIO-008] Sem promessa",
             "classe": "tests/rf-lnd-inicio.test.tsx",
             "status": "passou",
-            "tempo": "0.000746877",
+            "tempo": "0.00069286",
             "criterios": [],
             "suite": "landing",
-            "sha": "bc318c0e4",
+            "sha": "757b51887",
             "sha_publicado": ""
           },
           {
             "nome": "RF-LND-INICIO-004..009 sections > [RF-LND-INICIO-009] Perguntas e respostas",
             "classe": "tests/rf-lnd-inicio.test.tsx",
             "status": "passou",
-            "tempo": "0.027364186",
+            "tempo": "0.05287514",
             "criterios": [],
             "suite": "landing",
-            "sha": "bc318c0e4",
+            "sha": "757b51887",
             "sha_publicado": ""
           }
         ]
@@ -11469,30 +11469,30 @@
             "nome": "RF-LND-INICIO-004..009 sections > [RF-LND-INICIO-005] Cartões dos módulos",
             "classe": "tests/rf-lnd-inicio.test.tsx",
             "status": "passou",
-            "tempo": "0.080713748",
+            "tempo": "0.040125222",
             "criterios": [],
             "suite": "landing",
-            "sha": "bc318c0e4",
+            "sha": "757b51887",
             "sha_publicado": ""
           },
           {
             "nome": "RF-LND-INICIO-004..009 sections > [RF-LND-INICIO-005] Saiba mais",
             "classe": "tests/rf-lnd-inicio.test.tsx",
             "status": "passou",
-            "tempo": "0.03722287",
+            "tempo": "0.032838155",
             "criterios": [],
             "suite": "landing",
-            "sha": "bc318c0e4",
+            "sha": "757b51887",
             "sha_publicado": ""
           },
           {
             "nome": "RF-LND-INICIO-004..009 sections > [RF-LND-INICIO-005] Módulo ainda não lançado",
             "classe": "tests/rf-lnd-inicio.test.tsx",
             "status": "passou",
-            "tempo": "0.051294452",
+            "tempo": "0.022294221",
             "criterios": [],
             "suite": "landing",
-            "sha": "bc318c0e4",
+            "sha": "757b51887",
             "sha_publicado": ""
           }
         ]
@@ -11828,20 +11828,20 @@
             "nome": "RF-LND-INICIO-004..009 sections > [RF-LND-INICIO-006] Conteúdo da seção",
             "classe": "tests/rf-lnd-inicio.test.tsx",
             "status": "passou",
-            "tempo": "0.042798878",
+            "tempo": "0.036792587",
             "criterios": [],
             "suite": "landing",
-            "sha": "bc318c0e4",
+            "sha": "757b51887",
             "sha_publicado": ""
           },
           {
             "nome": "RF-LND-INICIO-004..009 sections > [RF-LND-INICIO-006] Exemplos fiéis à fase",
             "classe": "tests/rf-lnd-inicio.test.tsx",
             "status": "passou",
-            "tempo": "0.049436906",
+            "tempo": "0.040312905",
             "criterios": [],
             "suite": "landing",
-            "sha": "bc318c0e4",
+            "sha": "757b51887",
             "sha_publicado": ""
           }
         ]
@@ -12147,10 +12147,10 @@
             "nome": "RF-LND-INICIO-004..009 sections > [RF-LND-INICIO-007] Conteúdo da seção",
             "classe": "tests/rf-lnd-inicio.test.tsx",
             "status": "passou",
-            "tempo": "0.039381359",
+            "tempo": "0.036707398",
             "criterios": [],
             "suite": "landing",
-            "sha": "bc318c0e4",
+            "sha": "757b51887",
             "sha_publicado": ""
           }
         ]
@@ -12384,20 +12384,20 @@
             "nome": "RF-LND-INICIO-004..009 sections > [RF-LND-INICIO-008] Lista de módulos futuros",
             "classe": "tests/rf-lnd-inicio.test.tsx",
             "status": "passou",
-            "tempo": "0.070276703",
+            "tempo": "0.038191665",
             "criterios": [],
             "suite": "landing",
-            "sha": "bc318c0e4",
+            "sha": "757b51887",
             "sha_publicado": ""
           },
           {
             "nome": "RF-LND-INICIO-004..009 sections > [RF-LND-INICIO-008] Sem promessa",
             "classe": "tests/rf-lnd-inicio.test.tsx",
             "status": "passou",
-            "tempo": "0.000746877",
+            "tempo": "0.00069286",
             "criterios": [],
             "suite": "landing",
-            "sha": "bc318c0e4",
+            "sha": "757b51887",
             "sha_publicado": ""
           }
         ]
@@ -12717,10 +12717,10 @@
             "nome": "RF-LND-INICIO-004..009 sections > [RF-LND-INICIO-009] Perguntas e respostas",
             "classe": "tests/rf-lnd-inicio.test.tsx",
             "status": "passou",
-            "tempo": "0.027364186",
+            "tempo": "0.05287514",
             "criterios": [],
             "suite": "landing",
-            "sha": "bc318c0e4",
+            "sha": "757b51887",
             "sha_publicado": ""
           }
         ]
@@ -13020,20 +13020,20 @@
             "nome": "RF-LND-INICIO-010 chamada final > [RF-LND-INICIO-010] Chamada final no modo lançamento",
             "classe": "tests/rf-lnd-inicio.test.tsx",
             "status": "passou",
-            "tempo": "0.029646608",
+            "tempo": "0.028072874",
             "criterios": [],
             "suite": "landing",
-            "sha": "bc318c0e4",
+            "sha": "757b51887",
             "sha_publicado": ""
           },
           {
             "nome": "RF-LND-INICIO-010 chamada final > [RF-LND-INICIO-010] Chamada final no modo lista de espera",
             "classe": "tests/rf-lnd-inicio.test.tsx",
             "status": "passou",
-            "tempo": "0.073911813",
+            "tempo": "0.032448007",
             "criterios": [],
             "suite": "landing",
-            "sha": "bc318c0e4",
+            "sha": "757b51887",
             "sha_publicado": ""
           }
         ]
@@ -13260,30 +13260,30 @@
             "nome": "RF-LND-INICIO-011 rodapé > [RF-LND-INICIO-011] Itens do rodapé",
             "classe": "tests/rf-lnd-inicio.test.tsx",
             "status": "passou",
-            "tempo": "0.102912409",
+            "tempo": "0.035257023",
             "criterios": [],
             "suite": "landing",
-            "sha": "bc318c0e4",
+            "sha": "757b51887",
             "sha_publicado": ""
           },
           {
             "nome": "RF-LND-INICIO-011 rodapé > [RF-LND-INICIO-011] Contato",
             "classe": "tests/rf-lnd-inicio.test.tsx",
             "status": "passou",
-            "tempo": "0.071158656",
+            "tempo": "0.301750321",
             "criterios": [],
             "suite": "landing",
-            "sha": "bc318c0e4",
+            "sha": "757b51887",
             "sha_publicado": ""
           },
           {
             "nome": "RF-LND-INICIO-011 rodapé > [RF-LND-INICIO-011] Links legais",
             "classe": "tests/rf-lnd-inicio.test.tsx",
             "status": "passou",
-            "tempo": "0.082710916",
+            "tempo": "0.042267777",
             "criterios": [],
             "suite": "landing",
-            "sha": "bc318c0e4",
+            "sha": "757b51887",
             "sha_publicado": ""
           }
         ]
@@ -13607,7 +13607,7 @@
         {
           "id": "E3",
           "data": "2026-12-23",
-          "sha": "bc318c0e4",
+          "sha": "a5688859f",
           "onde": "Nuvem (Linux), Vitest e Playwright (Chromium)",
           "resultado": "passou (landing-page)",
           "evidencia": "branch `claude/project-thread-u1c1oo`; o protótipo só mudou a posição do aviso de cookies (DEC-1040); capturas refeitas, 100% do protótipo"
@@ -13625,30 +13625,30 @@
             "nome": "RF-LND-INEXISTENTE > [RF-LND-INEXISTENTE-001] Endereço inexistente",
             "classe": "tests/rf-lnd-inexistente.test.tsx",
             "status": "passou",
-            "tempo": "0.138396612",
+            "tempo": "0.128547786",
             "criterios": [],
             "suite": "landing",
-            "sha": "bc318c0e4",
+            "sha": "757b51887",
             "sha_publicado": ""
           },
           {
             "nome": "RF-LND-INEXISTENTE > [RF-LND-INEXISTENTE-001] Idioma do 404",
             "classe": "tests/rf-lnd-inexistente.test.tsx",
             "status": "passou",
-            "tempo": "0.019767382",
+            "tempo": "0.028562579",
             "criterios": [],
             "suite": "landing",
-            "sha": "bc318c0e4",
+            "sha": "757b51887",
             "sha_publicado": ""
           },
           {
             "nome": "RF-LND-INEXISTENTE > [RF-LND-INEXISTENTE-001] Não indexar",
             "classe": "tests/rf-lnd-inexistente.test.tsx",
             "status": "passou",
-            "tempo": "0.001717143",
+            "tempo": "0.002366176",
             "criterios": [],
             "suite": "landing",
-            "sha": "bc318c0e4",
+            "sha": "757b51887",
             "sha_publicado": ""
           }
         ]
@@ -13951,20 +13951,20 @@
             "nome": "RF-LND-INEXISTENTE > [RF-LND-INEXISTENTE-002] Link de convite",
             "classe": "tests/rf-lnd-inexistente.test.tsx",
             "status": "passou",
-            "tempo": "0.01673466",
+            "tempo": "0.024109204",
             "criterios": [],
             "suite": "landing",
-            "sha": "bc318c0e4",
+            "sha": "757b51887",
             "sha_publicado": ""
           },
           {
             "nome": "RF-LND-INEXISTENTE > [RF-LND-INEXISTENTE-002] Endereço do app",
             "classe": "tests/rf-lnd-inexistente.test.tsx",
             "status": "passou",
-            "tempo": "0.000414788",
+            "tempo": "0.000701564",
             "criterios": [],
             "suite": "landing",
-            "sha": "bc318c0e4",
+            "sha": "757b51887",
             "sha_publicado": ""
           }
         ],
@@ -14304,20 +14304,20 @@
             "nome": "RF-LND-RECURSOS > [RF-LND-RECURSOS-001] Estrutura da página",
             "classe": "tests/rf-lnd-recursos.test.tsx",
             "status": "passou",
-            "tempo": "0.15605949",
+            "tempo": "0.154623919",
             "criterios": [],
             "suite": "landing",
-            "sha": "bc318c0e4",
+            "sha": "757b51887",
             "sha_publicado": ""
           },
           {
             "nome": "RF-LND-RECURSOS > [RF-LND-RECURSOS-001] Chegada por âncora",
             "classe": "tests/rf-lnd-recursos.test.tsx",
             "status": "passou",
-            "tempo": "0.070839503",
+            "tempo": "0.061951492",
             "criterios": [],
             "suite": "landing",
-            "sha": "bc318c0e4",
+            "sha": "757b51887",
             "sha_publicado": ""
           }
         ]
@@ -14647,10 +14647,10 @@
             "nome": "RF-LND-RECURSOS > [RF-LND-RECURSOS-002] Conteúdo da seção",
             "classe": "tests/rf-lnd-recursos.test.tsx",
             "status": "passou",
-            "tempo": "0.06508161",
+            "tempo": "0.084059531",
             "criterios": [],
             "suite": "landing",
-            "sha": "bc318c0e4",
+            "sha": "757b51887",
             "sha_publicado": ""
           }
         ]
@@ -14842,10 +14842,10 @@
             "nome": "RF-LND-RECURSOS > [RF-LND-RECURSOS-003] Antes da fase 1",
             "classe": "tests/rf-lnd-recursos.test.tsx",
             "status": "passou",
-            "tempo": "0.001673893",
+            "tempo": "0.001368006",
             "criterios": [],
             "suite": "landing",
-            "sha": "bc318c0e4",
+            "sha": "757b51887",
             "sha_publicado": ""
           }
         ]
@@ -15127,10 +15127,10 @@
             "nome": "RF-LND-RECURSOS > [RF-LND-RECURSOS-004] Antes da fase 2",
             "classe": "tests/rf-lnd-recursos.test.tsx",
             "status": "passou",
-            "tempo": "0.000520199",
+            "tempo": "0.000413715",
             "criterios": [],
             "suite": "landing",
-            "sha": "bc318c0e4",
+            "sha": "757b51887",
             "sha_publicado": ""
           }
         ]
@@ -15412,10 +15412,10 @@
             "nome": "RF-LND-RECURSOS > [RF-LND-RECURSOS-005] Conteúdo da seção",
             "classe": "tests/rf-lnd-recursos.test.tsx",
             "status": "passou",
-            "tempo": "0.055000378",
+            "tempo": "0.053164728",
             "criterios": [],
             "suite": "landing",
-            "sha": "bc318c0e4",
+            "sha": "757b51887",
             "sha_publicado": ""
           }
         ]
@@ -15741,20 +15741,20 @@
             "nome": "RF-LND-RECURSOS > [RF-LND-RECURSOS-006] Chamada no modo lançamento",
             "classe": "tests/rf-lnd-recursos.test.tsx",
             "status": "passou",
-            "tempo": "0.112798889",
+            "tempo": "0.094791026",
             "criterios": [],
             "suite": "landing",
-            "sha": "bc318c0e4",
+            "sha": "757b51887",
             "sha_publicado": ""
           },
           {
             "nome": "RF-LND-RECURSOS > [RF-LND-RECURSOS-006] Chamada no modo lista de espera",
             "classe": "tests/rf-lnd-recursos.test.tsx",
             "status": "passou",
-            "tempo": "0.046243104",
+            "tempo": "0.039086891",
             "criterios": [],
             "suite": "landing",
-            "sha": "bc318c0e4",
+            "sha": "757b51887",
             "sha_publicado": ""
           }
         ]
@@ -16103,8 +16103,8 @@
       "falhou": 0,
       "pulou": 0,
       "total": 178,
-      "sha": "bc318c0e4",
-      "data": "2026-12-23T18:48:41",
+      "sha": "757b51887",
+      "data": "2026-12-23T19:03:28",
       "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit=/home/user/my-family-pal/06-qualidade/auditorias-de-desenvolvimento/06-landing-page/_local/testes/landing-page__landing.xml",
       "codigo_saida": 0,
       "maquina": "Linux"
@@ -16117,8 +16117,8 @@
       "falhou": 0,
       "pulou": 0,
       "total": 13,
-      "sha": "bc318c0e4",
-      "data": "2026-12-23T18:48:43",
+      "sha": "757b51887",
+      "data": "2026-12-23T19:03:29",
       "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit=/home/user/my-family-pal/06-qualidade/auditorias-de-desenvolvimento/06-landing-page/_local/testes/landing-page__web-consent.xml",
       "codigo_saida": 0,
       "maquina": "Linux"
@@ -16131,8 +16131,8 @@
       "falhou": 0,
       "pulou": 0,
       "total": 56,
-      "sha": "bc318c0e4",
-      "data": "2026-12-23T18:48:44",
+      "sha": "757b51887",
+      "data": "2026-12-23T19:03:30",
       "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit=/home/user/my-family-pal/06-qualidade/auditorias-de-desenvolvimento/06-landing-page/_local/testes/landing-page__web-navigation.xml",
       "codigo_saida": 0,
       "maquina": "Linux"

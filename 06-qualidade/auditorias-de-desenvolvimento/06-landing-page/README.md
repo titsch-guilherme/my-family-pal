@@ -11,7 +11,7 @@ Gerado por `auditoria_dev.py auditar 06-landing-page` (não edite à mão). Proc
 
 | Data | Commit | RFs completos | Cenários ok | Capturas | Relatório |
 |---|---|---|---|---|---|
-| 2026-12-23 | `2b8105b46` | 0/42 | 131/132 | 54 | [2026-12-23-auditoria-dev.html](2026-12-23-auditoria-dev.html) |
+| 2026-12-23 | `757b51887` | 0/42 | 131/132 | 54 | [2026-12-23-auditoria-dev.html](2026-12-23-auditoria-dev.html) |
 | 2026-12-11 | `53b7072` | 0/42 | 131/132 | 48 | [2026-12-11-auditoria-dev.html](2026-12-11-auditoria-dev.html) |
 
 Arquivos: `config.json` (suítes de teste), `roteiro-de-captura.json` (o que capturar), `capturas.json` (manifesto do que foi capturado), `historico.json`. As imagens ficam em `my-family-pal-screenshots/` (DEC-602) e o XML de testes em `_local/`, tudo fora do git (ADR-0043).

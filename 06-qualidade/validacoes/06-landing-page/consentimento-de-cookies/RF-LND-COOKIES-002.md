@@ -73,7 +73,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
 | E1 | 2026-12-08 | `e2b9264` | Local macOS, Node 26, `pnpm --filter @mfp/landing-page test` (+ `@mfp/web-consent`) | passou (landing-page) | branch `claude/project-thread-c521po`; ainda sem CI nem PR |
-| E2 | 2026-12-23 | `bc318c0e4` | Nuvem (Linux), Vitest e Playwright (Chromium) | passou (landing-page, web-consent, ui-web) | branch `claude/project-thread-u1c1oo`; DIV-541: "Aceitar" e "Recusar" com o mesmo botão; capturas `inicio-consentimento`, `inicio-recusado`, `inicio-aceito` e `recursos-consentimento` |
+| E2 | 2026-12-23 | `a5688859f` | Nuvem (Linux), Vitest e Playwright (Chromium) | passou (landing-page, web-consent, ui-web) | branch `claude/project-thread-u1c1oo`; DIV-541: "Aceitar" e "Recusar" com o mesmo botão; capturas `inicio-consentimento`, `inicio-recusado`, `inicio-aceito` e `recursos-consentimento` |
 
 ## 3. RNF verificados junto
 
