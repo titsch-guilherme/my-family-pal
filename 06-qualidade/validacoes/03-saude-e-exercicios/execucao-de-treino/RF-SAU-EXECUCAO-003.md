@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-
 afeta: [servico-saude, app-android, app-ios, web-app]
 rf: RF-SAU-EXECUCAO-003
 status_teste: automatizado   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-20
+atualizado: 2026-12-23
 ---
 
 # Validação — RF-SAU-EXECUCAO-003 Ajustar séries durante a sessão
@@ -20,13 +20,13 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Tipo | Artefato | Hash | Validado por | Falta revalidar |
 |---|---|---|---|---|
 | RF | `RF-SAU-EXECUCAO-003` | `960315523eac452c` | E2 | — |
-| Cenário | `Acrescentar série` | `c787bc0e168a2897` | E14 | sau |
-| Cenário | `Remover série` | `da8c9b0f2cf1b73b` | E14 | sau |
+| Cenário | `Acrescentar série` | `c787bc0e168a2897` | E18 | — |
+| Cenário | `Remover série` | `da8c9b0f2cf1b73b` | E18 | — |
 | Cenário | `O treino não muda sozinho` | `a79166b7e0b7b350` | E2 | — |
-| RN | `RN-SAU-EXECUCAO-004` | `b89abd24b3b96d2f` | E14 | sau |
-| RN | `RN-SAU-EXECUCAO-006` | `7d9bb3ead426ed4d` | E14 | sau |
-| Contrato | `codigo/contratos/health/commands/LogWorkoutSet.v1.json` | `5de7f3d79a1d6ead` | E14 | sau |
-| Contrato | `codigo/contratos/health/commands/UpdateWorkoutSessionDraft.v1.json` | `fb45a0891d6180ac` | E14 | sau |
+| RN | `RN-SAU-EXECUCAO-004` | `b89abd24b3b96d2f` | E18 | — |
+| RN | `RN-SAU-EXECUCAO-006` | `7d9bb3ead426ed4d` | E18 | — |
+| Contrato | `codigo/contratos/health/commands/LogWorkoutSet.v1.json` | `5de7f3d79a1d6ead` | E18 | — |
+| Contrato | `codigo/contratos/health/commands/UpdateWorkoutSessionDraft.v1.json` | `fb45a0891d6180ac` | E18 | — |
 | Tela | `saude-e-exercicios/ExecucaoTreino` | `287139c174acd9d6` | E17 | and |
 | Componente | `Banner` | `ccded58ba9b878c6` | E2 | — |
 | Componente | `Button` | `14619664fcc3d575` | E2 | — |
@@ -48,13 +48,13 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Acrescentar série | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao.test.ts` | Local (Vitest) | E6 | passou |
+| C01 Acrescentar série | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao.test.ts` | Local (Vitest) | E18 | passou |
 | C01 Acrescentar série | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao003Test.kt` | Local (JVM, Gradle) | E13 | passou |
 | C01 Acrescentar série | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-003.test.tsx` | Local (Vitest) | E17 | passou |
-| C02 Remover série | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao.test.ts` | Local (Vitest) | E6 | passou |
+| C02 Remover série | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao.test.ts` | Local (Vitest) | E18 | passou |
 | C02 Remover série | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao003Test.kt` | Local (JVM, Gradle) | E13 | passou |
 | C02 Remover série | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-003.test.tsx` | Local (Vitest) | E17 | passou |
-| C03 O treino não muda sozinho | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao.test.ts` | Local (Vitest) | E6 | passou |
+| C03 O treino não muda sozinho | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao.test.ts` | Local (Vitest) | E18 | passou |
 | C03 O treino não muda sozinho | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao003Test.kt` | Local (JVM, Gradle) | E13 | passou |
 | C03 O treino não muda sozinho | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-003.test.tsx` | Local (Vitest) | E17 | passou |
 | C01 Acrescentar série | ios | unitário (regras da sessão, sem tela) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao003Tests.swift` | Local (swift test, macOS) | E16 | passou |
@@ -90,6 +90,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E15 | 2026-12-19 | `761be8b3c` | Local (swift test, macOS) | passou | PR titsch-guilherme/my-family-pal#384 |
 | E16 | 2026-12-20 | `4878eda03` | Local (swift test, macOS) | passou | PR titsch-guilherme/my-family-pal#384 |
 | E17 | 2026-12-20 | `553ad3d64` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#384 |
+| E18 | 2026-12-23 | `509c19626` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#384 |
 
 ## 3. RNF verificados junto
 
@@ -111,6 +112,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V7 | 2026-12-19 | só ios: Cenário `Acrescentar série` falta em ios, sau; Cenário `Remover série` falta em ios, sau; RN `RN-SAU-EXECUCAO-004` falta em ios, sau; RN `RN-SAU-EXECUCAO-006` falta em ios, sau; Contrato `codigo/contratos/health/commands/LogWorkoutSet.v1.json` falta em ios, sau; Contrato `codigo/contratos/health/commands/UpdateWorkoutSessionDraft.v1.json` falta em ios, sau; Tela `saude-e-exercicios/ExecucaoTreino` falta em ios; Componente `NavigationRail` falta em ios; Componente `RestTimer` falta em ios; Componente `SetRow` falta em ios; Componente `Sheet` falta em ios; Componente `StepProgress` falta em ios; Fluxo `saude-e-exercicios/02-fazer-treino-guiado` falta em ios | C01, C02, C03 | — | E14 |
 | V8 | 2026-12-20 | só ios: Cenário `Acrescentar série` falta em sau; Cenário `Remover série` falta em sau; RN `RN-SAU-EXECUCAO-004` falta em sau; RN `RN-SAU-EXECUCAO-006` falta em sau; Contrato `codigo/contratos/health/commands/LogWorkoutSet.v1.json` falta em sau; Contrato `codigo/contratos/health/commands/UpdateWorkoutSessionDraft.v1.json` falta em sau; Tela `saude-e-exercicios/ExecucaoTreino` 312d0c84→287139c1; Componente `Chip` e8dd6477→7b4bc821 | C01, C02, C03 | — | E16 |
 | V9 | 2026-12-20 | só web: Cenário `Acrescentar série` falta em sau; Cenário `Remover série` falta em sau; RN `RN-SAU-EXECUCAO-004` falta em sau; RN `RN-SAU-EXECUCAO-006` falta em sau; Contrato `codigo/contratos/health/commands/LogWorkoutSet.v1.json` falta em sau; Contrato `codigo/contratos/health/commands/UpdateWorkoutSessionDraft.v1.json` falta em sau; Tela `saude-e-exercicios/ExecucaoTreino` falta em and, web; Componente `Chip` falta em and, web | C01, C02, C03 | — | E17 |
+| V10 | 2026-12-23 | só sau: Cenário `Acrescentar série` falta em sau; Cenário `Remover série` falta em sau; RN `RN-SAU-EXECUCAO-004` falta em sau; RN `RN-SAU-EXECUCAO-006` falta em sau; Contrato `codigo/contratos/health/commands/LogWorkoutSet.v1.json` falta em sau; Contrato `codigo/contratos/health/commands/UpdateWorkoutSessionDraft.v1.json` falta em sau; Tela `saude-e-exercicios/ExecucaoTreino` falta em and; Componente `Chip` falta em and | C01, C02, C03 | — | E18 |
 
 ## 5. Critérios retirados
 
