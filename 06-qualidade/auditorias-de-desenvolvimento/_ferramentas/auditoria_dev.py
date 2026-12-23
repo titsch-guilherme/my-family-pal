@@ -1674,7 +1674,7 @@ MODULOS_PLAT = {"web": "codigo/apps/web-app/modules/{m}", "and": "codigo/apps/ap
 
 
 def git(*args: str) -> str:
-    return subprocess.run(["git", *args], cwd=R, capture_output=True, text=True).stdout
+    return subprocess.run(["git", *args], cwd=R, capture_output=True, encoding="utf-8", errors="replace").stdout
 
 
 def pastas_comp(cfg: dict) -> dict[str, set[str]]:
