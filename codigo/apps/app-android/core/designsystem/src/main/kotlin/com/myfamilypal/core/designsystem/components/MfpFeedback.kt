@@ -78,9 +78,9 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.mutableFloatStateOf
-import androidx.compose.material3.SheetState
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.material3.SheetState
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.input.pointer.PointerEventPass
@@ -734,15 +734,23 @@ data class MfpSnackbarVisuals(
  */
 @Composable
 fun MfpSnackbarHost(state: SnackbarHostState, modifier: Modifier = Modifier) {
-    // The prototypes (`proto-snackbar`) centre the snackbar on the window, not on the pane beside the rail or the
-    // sidebar (DEC-751): the host shifts by the distance between its centre and the window's.
-    val windowCentre = with(LocalDensity.current) { LocalConfiguration.current.screenWidthDp.dp.toPx() } / 2f
-    var shift by remember { mutableFloatStateOf(0f) }
+    // The prototypes (`proto-snackbar`: left 16, right 16, bottom 84) centre the snackbar on the window, not on the
+    // pane beside the rail or the sidebar, and keep it 84 above the bottom edge also where there is no tab bar
+    // (DEC-751): the host shifts by the distance between its centre and the window's, and up when it is lower.
+    val config = LocalConfiguration.current
+    val density = LocalDensity.current
+    val windowCentre = with(density) { config.screenWidthDp.dp.toPx() } / 2f
+    val lowest = with(density) { (config.screenHeightDp.dp - 84.dp).toPx() }
+    val wide = mfpCompactWindow().not()
+    var shift by remember { mutableStateOf(Offset.Zero) }
     SnackbarHost(
         state,
         modifier
-            .onGloballyPositioned { shift = windowCentre - it.boundsInWindow().center.x }
-            .graphicsLayer { translationX = shift }
+            .onGloballyPositioned {
+                val b = it.boundsInWindow()
+                shift = Offset(windowCentre - b.center.x, if (wide) minOf(0f, lowest - b.bottom) else 0f)
+            }
+            .graphicsLayer { translationX = shift.x; translationY = shift.y }
             .padding(horizontal = 16.dp),
     ) { data -> MfpSnackbar(data) }
 }
