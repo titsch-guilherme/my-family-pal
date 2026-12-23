@@ -20,20 +20,20 @@ class RfAppNav007Test {
         val goals = GoalsViewModel(world.useCases)
         goals.start(null)
         advanceUntilIdle()
-        assertEquals("guilherme", goals.selectedMember(goals.snapshotNow()).id)
+        assertEquals("m-guilherme", goals.selectedMember(goals.snapshotNow()).id)
 
         // Chosen in Objetivos: Medidas opens with the same member.
-        goals.selectMember("theo")
+        goals.selectMember("m-theo")
         val measures = MeasurementsViewModel(world.useCases)
         measures.start(null)
         advanceUntilIdle()
-        assertEquals("theo", measures.member(measures.snapshotNow()).id)
+        assertEquals("m-theo", measures.member(measures.snapshotNow()).id)
 
         // Chosen in Medidas: Objetivos, still open behind, follows.
-        measures.selectMember("marina")
+        measures.selectMember("m-marina1")
         advanceUntilIdle()
-        assertEquals("marina", goals.selectedMember(goals.snapshotNow()).id)
-        assertEquals("marina", MfpDestinationMember.selected.value)
+        assertEquals("m-marina1", goals.selectedMember(goals.snapshotNow()).id)
+        assertEquals("m-marina1", MfpDestinationMember.selected.value)
     }
 
     @Test
@@ -43,7 +43,7 @@ class RfAppNav007Test {
         val measures = MeasurementsViewModel(world.useCases)
         measures.start(null)
         advanceUntilIdle()
-        val leo = world.state.members.first { it.id == "theo" }.copy(id = "leo", name = "Leo")
+        val leo = world.state.members.first { it.id == "m-theo" }.copy(id = "leo", name = "Leo")
         world.state.members += leo
         MfpDestinationMember.select("leo")
         advanceUntilIdle()
@@ -56,11 +56,11 @@ class RfAppNav007Test {
     @Test
     fun `(RF-APP-NAV-007) C02 Um membro pedido pela rota passa a ser o escolhido`() = runTest(main.dispatcher) {
         val world = World()
-        MfpDestinationMember.select("marina")
+        MfpDestinationMember.select("m-marina1")
         val goals = GoalsViewModel(world.useCases)
-        goals.start("theo")
+        goals.start("m-theo")
         advanceUntilIdle()
-        assertEquals("theo", goals.selectedMember(goals.snapshotNow()).id)
-        assertEquals("theo", MfpDestinationMember.selected.value)
+        assertEquals("m-theo", goals.selectedMember(goals.snapshotNow()).id)
+        assertEquals("m-theo", MfpDestinationMember.selected.value)
     }
 }

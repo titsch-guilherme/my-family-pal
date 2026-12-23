@@ -1,4 +1,5 @@
 import MFPConfig
+import MFPNetworking
 import Foundation
 import os
 import MFPTesting
@@ -518,6 +519,21 @@ struct World {
         #expect(await w.gateway.familyId(ofUser: "u-marina") == nil)
     }
 
+    @Test("[RF-IDF-AUTH-010] C02 depois de excluir a conta o app sai sem reler a família (DIV-553)")
+    func deletingTheAccountReadsNothing() async {
+        let w = World("u-marina")
+        let reads = Counter()
+        let model = MemberModel(memberId: "m-marina1", useCases: FamilyUseCases(gateway: LaggingRenameGateway(base: w.gateway, reads: reads)),
+                                flash: w.flash, session: w.session)
+        await model.refresh()
+        let before = await reads.count
+        #expect(before > 0)
+        await model.deleteAccount()
+        #expect(await w.session.signOuts == 1)
+        #expect(await reads.count == before)
+        #expect(model.settling == nil)
+    }
+
     @Test("[RF-IDF-AUTH-010] C04 login antigo pede para entrar de novo")
     func reauth() async {
         let w = World("u-marina")
@@ -630,6 +646,24 @@ struct World {
         await expired.refresh()
         await missing.refresh()
         #expect(expired.state == .unavailable && missing.state == .unavailable)
+    }
+
+    @Test("[RF-IDF-CONVITE-011] C01 um token fora do formato mostra a mesma tela, sem perguntar ao serviço")
+    func malformedToken() async {
+        let w = World("u-pedro")
+        // The service answers 400 to these tokens, which the screen would show as an error.
+        let service = RefusedPreviews()
+        let useCases = FamilyUseCases(gateway: HTTPFamilyGateway(client: APIClient(baseURL: URL(string: "https://api.example.test")!, transport: service)))
+        for token in ["", "curto", String(repeating: "a", count: 21), String(repeating: "a", count: 129), "token com espaco 00000000"] {
+            let model = InviteModel(token: token, useCases: useCases, flash: w.flash, session: w.session)
+            await model.refresh()
+            #expect(model.state == .unavailable, "\(token)")
+        }
+        #expect(await service.asked.isEmpty)
+        // The limits of the contract are asked.
+        let limits = [String(repeating: "a", count: 22), String(repeating: "a", count: 128)]
+        for token in limits { await InviteModel(token: token, useCases: useCases, flash: w.flash, session: w.session).refresh() }
+        #expect(await service.asked == limits)
     }
 
     @Test("[RF-IDF-CONVITE-012] C01 já faz parte desta família")
@@ -803,6 +837,16 @@ private actor Gate {
         isOpen = true
         waiting.forEach { $0.resume() }
         waiting = []
+    }
+}
+
+/// The family service refusing every invite token with 400, as it does with the ones out of the contract's format.
+private actor RefusedPreviews: HTTPTransport {
+    private(set) var asked: [String] = []
+    func send(_ request: URLRequest) async throws -> (Data, HTTPURLResponse) {
+        let token = URLComponents(url: request.url!, resolvingAgainstBaseURL: false)?.queryItems?.first { $0.name == "inviteToken" }?.value
+        asked.append(token ?? "")
+        return (Data("{}".utf8), HTTPURLResponse(url: request.url!, statusCode: 400, httpVersion: nil, headerFields: nil)!)
     }
 }
 

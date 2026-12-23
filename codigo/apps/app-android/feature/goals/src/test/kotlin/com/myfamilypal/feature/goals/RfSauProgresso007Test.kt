@@ -51,7 +51,7 @@ class RfSauProgresso007Test {
         vm.update { it.copy(choice = AssessmentChoice.Skinfold3, sex = Sex.Male) }
         assertEquals(listOf("skinfold-chest", "skinfold-abdominal", "skinfold-thigh"), vm.fieldIds())
         assertTrue(vm.fieldIds().all { MeasureCatalog.measure(it)!!.unit.symbol == "mm" && MeasureCatalog.measure(it)!!.howTo.isNotEmpty() })
-        val id = w.useCases.recordAssessment(RecordAssessmentCommand("guilherme", "jackson-pollock-3-male", w.state.today, male3, Sex.Male, java.time.LocalDate.of(1996, 3, 14))).ok()
+        val id = w.useCases.recordAssessment(RecordAssessmentCommand("m-guilherme", "jackson-pollock-3-male", w.state.today, male3, Sex.Male, java.time.LocalDate.of(1996, 3, 14))).ok()
         val linked = w.state.entries.filter { it.assessmentId == id && it.source == EntrySource.Manual }
         assertEquals(male3.keys, linked.map { (it.metric as CatalogMetric).measureId }.toSet())
         assertTrue(linked.all { it.date == w.state.today })
@@ -78,7 +78,7 @@ class RfSauProgresso007Test {
         listOf("arm-relaxed", "forearm", "thigh", "calf").forEach { part ->
             assertTrue(ids.any { it.contains(part) && it.endsWith("right") } && ids.any { it.contains(part) && it.endsWith("left") }, part)
         }
-        val free = w.useCases.recordAssessment(RecordAssessmentCommand("guilherme", null, w.state.today, mapOf("circumference-waist" to 90.0)))
+        val free = w.useCases.recordAssessment(RecordAssessmentCommand("m-guilherme", null, w.state.today, mapOf("circumference-waist" to 90.0)))
         assertNull(w.state.assessments.single { it.id == free.ok() }.protocolId)
     }
 
@@ -101,13 +101,13 @@ class RfSauProgresso007Test {
         val w = World()
         assertEquals(mapOf("skinfold-chest" to HealthErrors.OUT_OF_RANGE), w.useCases.validateAssessment(null, mapOf("skinfold-chest" to 120.0)))
         assertEquals(2.0..80.0, BodyAssessmentRules.SKINFOLD_RANGE)
-        assertEquals(HealthErrors.OUT_OF_RANGE, w.useCases.recordAssessment(RecordAssessmentCommand("guilherme", null, w.state.today, mapOf("skinfold-chest" to 120.0))).error().code)
+        assertEquals(HealthErrors.OUT_OF_RANGE, w.useCases.recordAssessment(RecordAssessmentCommand("m-guilherme", null, w.state.today, mapOf("skinfold-chest" to 120.0))).error().code)
     }
 
     @Test
     fun `(RF-SAU-PROGRESSO-007) C06 Conta para os objetivos`() = runTest(main.dispatcher) {
         val w = World()
-        w.useCases.recordAssessment(RecordAssessmentCommand("guilherme", null, w.state.today, mapOf("circumference-waist" to 92.0))).ok()
+        w.useCases.recordAssessment(RecordAssessmentCommand("m-guilherme", null, w.state.today, mapOf("circumference-waist" to 92.0))).ok()
         val s = w.snapshot()
         assertEquals(92.0, GoalRules.progress(s.goal("g-waist")!!, s).current)
     }
@@ -116,7 +116,7 @@ class RfSauProgresso007Test {
     fun `(RF-SAU-PROGRESSO-007) C03 Avaliação livre escolhe as medidas`() = runTest(main.dispatcher) {
         val w = World()
         val vm = AssessmentViewModel(w.useCases)
-        vm.start("theo")
+        vm.start("m-theo")
         advanceUntilIdle()
         vm.update { it.copy(choice = AssessmentChoice.Custom) }
         // "Medidas da avaliação": the chips toggle the fields, in the order chosen.
@@ -171,7 +171,7 @@ class RfSauProgresso007Test {
         measures.start(null)
         advanceUntilIdle()
         assertTrue(measures.latest(measures.snapshotNow()).none { (it.metric as CatalogMetric).measureId == "circumference-neck" })
-        w.useCases.recordAssessment(RecordAssessmentCommand("guilherme", null, w.state.today, mapOf("circumference-neck" to 39.0))).ok()
+        w.useCases.recordAssessment(RecordAssessmentCommand("m-guilherme", null, w.state.today, mapOf("circumference-neck" to 39.0))).ok()
         // "Ver medidas" brings the same Medidas back (RN-APP-NAV-008): it reads again.
         measures.start(null)
         advanceUntilIdle()

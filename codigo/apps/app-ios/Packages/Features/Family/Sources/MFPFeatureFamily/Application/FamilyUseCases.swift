@@ -80,6 +80,11 @@ public struct FamilyUseCases: Sendable {
     /// RF-IDF-CONVITE-007
     public func revokeInvite(_ familyId: String, inviteId: String) async throws { try await gateway.revokeInvite(familyId, inviteId: inviteId) }
 
+    /// RF-IDF-CONVITE-009/-011: a token that cannot be of an invite is unavailable, without asking the service (it answers 400).
+    public func invitePreview(_ token: String) async throws -> InvitePreview {
+        FamilyRules.isInviteToken(token) ? try await gateway.getInvitePreview(token) : .unavailable
+    }
+
     /// RF-IDF-CONVITE-010 (and RF-IDF-AUTH-011: a new person accepts the terms first).
     public func acceptInvite(token: String, registerFirst: Bool = false) async throws {
         if registerFirst { try await gateway.registerUserAccount(termsVersion: currentTermsVersion) }

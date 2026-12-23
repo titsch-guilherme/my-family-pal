@@ -45,7 +45,7 @@ class RfSauProgresso002Test {
         val points = vm.chartEntries(s)
         assertTrue(points.size > 1)
         assertEquals(points.sortedBy { it.date }.map { it.id }.toSet(), points.map { it.id }.toSet())
-        assertEquals(s.history("guilherme", FakeState.WEIGHT).first().id, points.maxBy { it.date }.id)
+        assertEquals(s.history("m-guilherme", FakeState.WEIGHT).first().id, points.maxBy { it.date }.id)
         assertEquals(78.0, vm.goal(s)!!.target)
     }
 
@@ -55,7 +55,7 @@ class RfSauProgresso002Test {
         vm.startGoal("g-weight", null)
         advanceUntilIdle()
         val entry = vm.history(vm.snapshotNow()).first { it.id == "e-weight-dec1" }
-        assertEquals("marina", entry.authorId)
+        assertEquals("m-marina1", entry.authorId)
         assertEquals(81.6, entry.value)
         assertEquals(java.time.LocalDate.of(2026, 12, 1), entry.date)
     }

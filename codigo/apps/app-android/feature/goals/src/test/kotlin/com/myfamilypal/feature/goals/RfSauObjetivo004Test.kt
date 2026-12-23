@@ -33,13 +33,13 @@ class RfSauObjetivo004Test {
     @Test
     fun `(RF-SAU-OBJETIVO-004) C01 Alterar alvo`() = runTest(main.dispatcher) {
         val w = World()
-        val history = w.snapshot().history("guilherme", FakeState.WEIGHT)
+        val history = w.snapshot().history("m-guilherme", FakeState.WEIGHT)
         val goal = w.goal("g-weight")
         w.useCases.updateGoal(UpdateGoalCommand("g-weight", target = 80.0), goal.initialValue).ok()
         val s = w.snapshot()
         assertEquals(80.0, s.goal("g-weight")!!.target)
         assertEquals(GoalRules.percent(86.0, 80.0, 81.4), GoalRules.progress(s.goal("g-weight")!!, s).percent)
-        assertEquals(history, s.history("guilherme", FakeState.WEIGHT))
+        assertEquals(history, s.history("m-guilherme", FakeState.WEIGHT))
     }
 
     @Test

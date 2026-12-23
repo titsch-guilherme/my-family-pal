@@ -35,9 +35,12 @@ public actor HTTPFoodsGateway: FoodsGateway {
         }
     }
 
-    private func query<T: Decodable & Sendable>(_ path: String, _ params: [String: String]) async throws -> T {
+    /// A query of `aggregateId`, when it has one, waits for the version this run wrote of it (ADR-0078).
+    private func query<T: Decodable & Sendable>(_ path: String, _ params: [String: String], of aggregateId: String? = nil) async throws -> T {
         try await mapped {
-            try await client.send(.query(path, queryItems: params.sorted { $0.key < $1.key }.map { URLQueryItem(name: $0.key, value: $0.value) }))
+            try await client.written.read(aggregateId) { [client] minVersion in
+                try await client.send(.query(path, queryItems: params.withMinVersion(minVersion).sorted { $0.key < $1.key }.map { URLQueryItem(name: $0.key, value: $0.value) }))
+            }
         }
     }
 
@@ -64,7 +67,8 @@ public actor HTTPFoodsGateway: FoodsGateway {
         guard let family = me.family else { return nil }
         let dependent = family.kind == "dependent"
         // Names only decorate "cadastrado por" and the member chips; the screens work without them.
-        let members = ((try? await query(FamilyContracts.listFamilyMembersPath, ["familyId": family.familyId, "limit": "100"]) as ListFamilyMembersResponse)?.items) ?? []
+        let members = ((try? await query(FamilyContracts.listFamilyMembersPath, ["familyId": family.familyId, "limit": "100"],
+                                          of: family.familyId) as ListFamilyMembersResponse)?.items) ?? []
         let active = members.filter { $0.status == "active" && (!dependent || $0.memberId == family.memberId) }
         return FoodsContext(familyId: family.familyId, memberId: family.memberId, canEdit: !dependent && family.role != nil,
                             memberNames: Dictionary(members.map { ($0.memberId, $0.displayName) }, uniquingKeysWith: { a, _ in a }),

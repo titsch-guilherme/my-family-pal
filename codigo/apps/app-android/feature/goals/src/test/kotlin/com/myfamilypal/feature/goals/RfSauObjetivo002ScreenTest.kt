@@ -29,7 +29,7 @@ class RfSauObjetivo002ScreenTest {
 
     @Test
     fun `(RF-SAU-OBJETIVO-002) C01 Objetivo de peso - created as active, with the start as the first entry of today`() {
-        val app = HealthScreens(compose, World(viewer = "marina"))
+        val app = HealthScreens(compose, World(viewer = "m-marina1"))
         app.goals()
         app.tap("Criar o primeiro objetivo")
         app.tap("Peso corporal")
@@ -39,17 +39,17 @@ class RfSauObjetivo002ScreenTest {
         app.date("Prazo", LocalDate.of(2027, 6, 30))
         app.field("Nome do objetivo").assertTextContains("Chegar a 78 kg")
         app.tap("Criar objetivo")
-        val goal = app.state.goals.single { it.memberId == "marina" }
+        val goal = app.state.goals.single { it.memberId == "m-marina1" }
         assertEquals("Chegar a 78 kg", goal.title)
         assertEquals(GoalStatus.Active, goal.status)
         assertEquals(LocalDate.of(2027, 6, 30), goal.deadline)
-        assertEquals(listOf(86.0 to app.state.today), app.state.entries.filter { it.memberId == "marina" }.map { it.value to it.date })
+        assertEquals(listOf(86.0 to app.state.today), app.state.entries.filter { it.memberId == "m-marina1" }.map { it.value to it.date })
         app.sees("Chegar a 78 kg")
     }
 
     @Test
     fun `(RF-SAU-OBJETIVO-002) C02 Medida corporal - the waist chosen from the list names the goal`() {
-        val app = HealthScreens(compose, World(viewer = "marina"))
+        val app = HealthScreens(compose, World(viewer = "m-marina1"))
         app.goals()
         app.tap("Criar o primeiro objetivo")
         app.tap("Medida corporal")
@@ -60,7 +60,7 @@ class RfSauObjetivo002ScreenTest {
         app.type("Alvo", "86")
         app.field("Nome do objetivo").assertTextContains("Reduzir a cintura para 86 cm")
         app.tap("Criar objetivo")
-        val goal = app.state.goals.single { it.memberId == "marina" }
+        val goal = app.state.goals.single { it.memberId == "m-marina1" }
         assertEquals(CatalogMetric("circumference-waist"), goal.metric)
         assertEquals(86.0, goal.target)
         app.sees("Reduzir a cintura para 86 cm")
@@ -68,7 +68,7 @@ class RfSauObjetivo002ScreenTest {
 
     @Test
     fun `(RF-SAU-OBJETIVO-002) C03 Desempenho - free name and unit`() {
-        val app = HealthScreens(compose, World(viewer = "marina"))
+        val app = HealthScreens(compose, World(viewer = "m-marina1"))
         app.goals()
         app.tap("Criar o primeiro objetivo")
         app.tap("Desempenho")
@@ -79,7 +79,7 @@ class RfSauObjetivo002ScreenTest {
         app.type("Valor de partida", "36")
         app.type("Alvo", "28")
         app.tap("Criar objetivo")
-        val goal = app.state.goals.single { it.memberId == "marina" }
+        val goal = app.state.goals.single { it.memberId == "m-marina1" }
         assertEquals(GoalType.Performance, goal.type)
         assertEquals(PerformanceMetric("Corrida 5 km", "min"), goal.metric)
         assertEquals(28.0, goal.target)
@@ -87,7 +87,7 @@ class RfSauObjetivo002ScreenTest {
 
     @Test
     fun `(RF-SAU-OBJETIVO-002) C04 Alvo igual ao valor atual - refused with the reason`() {
-        val app = HealthScreens(compose, World(viewer = "marina"))
+        val app = HealthScreens(compose, World(viewer = "m-marina1"))
         app.goals()
         app.tap("Criar o primeiro objetivo")
         app.tap("Peso corporal")
@@ -96,12 +96,12 @@ class RfSauObjetivo002ScreenTest {
         app.type("Alvo", "86")
         app.tap("Criar objetivo")
         app.sees("O alvo precisa ser diferente do valor de partida.")
-        assertTrue(app.state.goals.none { it.memberId == "marina" })
+        assertTrue(app.state.goals.none { it.memberId == "m-marina1" })
     }
 
     @Test
     fun `(RF-SAU-OBJETIVO-002) C05 Dependente com conta vinculada - a new goal only for himself`() {
-        val app = HealthScreens(compose, World(viewer = "theo"))
+        val app = HealthScreens(compose, World(viewer = "m-theo"))
         app.goals()
         app.sees("Nadar 50 m contínuos")
         assertFalse(app.hasControl("Guilherme"))

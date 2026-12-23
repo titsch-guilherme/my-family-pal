@@ -848,7 +848,7 @@ class InviteViewModel @Inject constructor(useCases: FamilyUseCases, private val 
     override fun refresh() {
         val t = token ?: return
         viewModelScope.launch {
-            val preview = when (val r = useCases.gateway.getInvitePreview(t)) {
+            val preview = when (val r = useCases.invitePreview(t)) {
                 is MfpResult.Failure -> return@launch run { _state.value = State.NetworkError }
                 is MfpResult.Success -> r.value
             }

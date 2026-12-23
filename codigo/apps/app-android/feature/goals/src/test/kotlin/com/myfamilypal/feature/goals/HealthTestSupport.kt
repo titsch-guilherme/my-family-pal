@@ -19,7 +19,7 @@ import java.util.Locale
 import kotlin.test.assertIs
 
 /** The prototypes' family (Guilherme logged in, Marina, Theo dependent with an account) and "today" = 8 Dec 2026. */
-class World(viewer: String = "guilherme", service: (HealthGateway) -> HealthGateway = { it }, prepare: FakeState.() -> Unit = {}) {
+class World(viewer: String = "m-guilherme", service: (HealthGateway) -> HealthGateway = { it }, prepare: FakeState.() -> Unit = {}) {
     val state: FakeState = FakeState.seed(viewerId = viewer).apply(prepare)
     val gateway = FakeHealthGateway(state)
     val useCases = HealthUseCases(service(gateway)) { state.today }

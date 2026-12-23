@@ -30,7 +30,7 @@ class RfSauObjetivo003ScreenTest {
 
     @Test
     fun `(RF-SAU-OBJETIVO-003) C02 Alvo ultrapassado - 100 percent and the offer to complete`() {
-        val app = HealthScreens(compose, World { entry("guilherme", FakeState.WEIGHT, 77.5, "2026-12-08", time = "20:00") })
+        val app = HealthScreens(compose, World { entry("m-guilherme", FakeState.WEIGHT, 77.5, "2026-12-08", time = "20:00") })
         app.goals()
         app.sees("Chegar a 78 kg", "100% concluído")
         app.tap("Chegar a 78 kg")

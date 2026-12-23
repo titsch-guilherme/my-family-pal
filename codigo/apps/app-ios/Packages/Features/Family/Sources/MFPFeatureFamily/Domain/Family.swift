@@ -105,6 +105,9 @@ public enum FamilyRules {
         isAdmin ? invites.filter { $0.state == .expired }.count : 0
     }
 
+    /// The format of the token of an invite link, the one of the QRY-GetInvitePreview contract (the web's `isInviteToken`).
+    public static func isInviteToken(_ token: String) -> Bool { token.wholeMatch(of: /[A-Za-z0-9_-]{22,128}/) != nil }
+
     public static func normalizeName(_ value: String) -> String {
         value.split(whereSeparator: \.isWhitespace).joined(separator: " ")
     }

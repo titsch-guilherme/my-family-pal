@@ -72,7 +72,8 @@ extension Route {
 }
 
 public enum DeepLinkParser {
-    /// Recognizes `https://<host>/invite/{token}`. `allowedHosts` comes from the environment configuration.
+    /// Recognizes `https://<host>/invite/{token}`. `allowedHosts` comes from the environment configuration. Any token opens
+    /// the invite: the Família module shows the ones without the format of an invite as unavailable (RF-IDF-CONVITE-011).
     public static func route(for url: URL, allowedHosts: Set<String>) -> Route? {
         guard url.scheme == "https", let host = url.host(), allowedHosts.contains(host) else { return nil }
         let parts = url.pathComponents.filter { $0 != "/" }

@@ -49,7 +49,7 @@ class RfSauProgresso003ScreenTest {
 
     @Test
     fun `(RF-SAU-PROGRESSO-003) C02 Dependente com conta vinculada - reads his entries and does not open them`() {
-        val app = HealthScreens(compose, World(viewer = "theo"))
+        val app = HealthScreens(compose, World(viewer = "m-theo"))
         app.goal("g-theo-swim")
         app.sees("Registros", "Você pode registrar o seu progresso. Para corrigir ou excluir um registro, peça ao seu responsável.")
         assertFalse(app.hasControl("35 m"))

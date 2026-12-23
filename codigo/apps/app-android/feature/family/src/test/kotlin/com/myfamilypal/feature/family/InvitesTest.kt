@@ -19,7 +19,11 @@ import com.myfamilypal.feature.family.adapters.inbound.MemberViewModel
 import com.myfamilypal.feature.family.adapters.inbound.Message
 import com.myfamilypal.feature.family.fake.FakeFamilyGateway.FakeState.Companion.ANA_TOKEN
 import com.myfamilypal.feature.family.fake.FakeFamilyGateway.FakeState.Companion.PEDRO_TOKEN
+import com.myfamilypal.core.common.MfpError
+import com.myfamilypal.core.common.MfpResult
+import com.myfamilypal.feature.family.domain.FamilyGateway
 import com.myfamilypal.feature.family.domain.FamilyRules
+import com.myfamilypal.feature.family.domain.InvitePreview
 import com.myfamilypal.feature.family.domain.InviteState
 import com.myfamilypal.feature.family.domain.InviteType
 import com.myfamilypal.feature.family.domain.MemberKind
@@ -240,6 +244,31 @@ class InvitesTest {
         advanceUntilIdle()
         assertEquals(State.Unavailable, expired.state.value)
         assertEquals(State.Unavailable, missing.state.value)
+    }
+
+    @Test
+    fun `(RF-IDF-CONVITE-011) C01 um token fora do formato mostra a mesma tela, sem perguntar ao serviço`() = runTest(main.dispatcher) {
+        val w = World("u-pedro")
+        // The service answers 400 to these tokens, which the screen would show as an error.
+        val asked = mutableListOf<String>()
+        val useCases = FamilyUseCases(object : FamilyGateway by w.gateway {
+            override suspend fun getInvitePreview(token: String): MfpResult<InvitePreview> {
+                asked += token
+                return MfpResult.Failure(MfpError.Validation(code = "invalid-request"))
+            }
+        })
+        fun open(token: String) = InviteViewModel(useCases, w.session, testConfig).apply { load(token) }
+        for (token in listOf("", "curto", "a".repeat(21), "a".repeat(129), "token com espaco 00000000")) {
+            val vm = open(token)
+            advanceUntilIdle()
+            assertEquals(State.Unavailable, vm.state.value, token)
+        }
+        assertEquals(emptyList(), asked)
+        // The limits of the contract are asked.
+        val limits = listOf("a".repeat(22), "a".repeat(128))
+        limits.forEach(::open)
+        advanceUntilIdle()
+        assertEquals(limits, asked)
     }
 
     @Test
