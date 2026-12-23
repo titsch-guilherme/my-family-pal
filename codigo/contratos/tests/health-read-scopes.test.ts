@@ -9,8 +9,8 @@ type Contract = { title: string; 'x-contract'?: { status?: string }; properties:
 const contracts = readdirSync(DIR)
   .filter((file) => file.endsWith('.json'))
   .map((file) => JSON.parse(readFileSync(new URL(file, DIR), 'utf8')) as Contract)
-  // A contract still in review (`x-contract.status: "proposed"`) has no route yet: its scope enters read-scopes.json
-  // together with the route in servico-saude, when the status is removed.
+  // A contract still in review (`x-contract.status: "proposed"`) has no scope: it enters read-scopes.json when the
+  // status is removed. If the route comes later, servico-saude lists the query as without a route (adr-0078-versoes).
   .filter((contract) => contract['x-contract']?.status !== 'proposed');
 
 describe('ADR-0078 escopos de leitura das queries da saúde (DEC-900)', () => {

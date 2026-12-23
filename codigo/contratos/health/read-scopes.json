@@ -110,6 +110,16 @@
         "kind": "profile",
         "param": "memberId"
       }
+    },
+    "GetHomeHealthSummary": {
+      "kinds": [
+        "plan",
+        "workout",
+        "session",
+        "goal",
+        "entry",
+        "assessment"
+      ]
     }
   }
 }
