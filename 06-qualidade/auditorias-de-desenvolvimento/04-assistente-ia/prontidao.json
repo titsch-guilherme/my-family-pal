@@ -1,19 +1,16 @@
 {
   "modulo": "04-assistente-ia",
-  "sha": "a80f0ede4",
-  "data": "2026-12-22T21:51:27",
-  "pronto": false,
-  "bloqueios": 2,
+  "sha": "7a5408d3d",
+  "data": "2026-12-22T22:00:02",
+  "pronto": true,
+  "bloqueios": 0,
   "secoes": [
     {
       "chave": "requisitos",
       "titulo": "Requisitos aprovados e sem mudança depois",
-      "bloqueios": [
-        "36 RF(s) não prontos: RF-IA-MCP-001, RF-IA-MCP-002, RF-IA-MCP-003, RF-IA-MCP-004, RF-IA-MCP-005, RF-IA-MCP-006, RF-IA-MCP-007, RF-IA-MCP-008…",
-        "37 item(ns) aprovados e alterados depois (nova rodada, ou `recarimbar` se a correção foi mecânica): MOD-IA, CAP-IA-MCP, RF-IA-MCP-001 · casos de teste, RF-IA-MCP-002 · casos de teste, RF-IA-MCP-003 · casos de teste, RF-IA-MCP-004 · casos de teste, RF-IA-MCP-005 · casos de teste, RF-IA-MCP-006 · casos de teste…"
-      ],
+      "bloqueios": [],
       "avisos": [],
-      "resumo": "24 de 60 RFs prontos"
+      "resumo": "60 de 60 RFs prontos"
     },
     {
       "chave": "prototipo",
