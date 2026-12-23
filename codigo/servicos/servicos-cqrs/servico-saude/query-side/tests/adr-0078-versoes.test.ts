@@ -49,7 +49,7 @@ describe('ADR-0078 minVersion e versions nas consultas da saúde (DEC-900)', () 
     expect((await h.get(PEOPLE.guilherme, 'GetActiveWorkoutSession', { memberId: 'guilherme', versions: 'session/S9:4' })).status).toBe(200);
   });
 
-  it('[RF-APP-DADOS-006] [RF-SAU-EXERCICIO-007] the exercise waits for the video just added, and for the one just taken out', async () => {
+  it('[RF-SAU-EXERCICIO-007] C01, C05 the exercise waits for the video just added, and for the one just taken out', async () => {
     const h = await makeHarness();
     const link = { url: 'https://youtu.be/abcdefghijk', addedBy: 'guilherme', addedAt: DONE };
     const read = (version: number) => h.get(PEOPLE.guilherme, 'GetExercise', { exerciseId: 'push-up', versions: `video/push-up:${version}` });
