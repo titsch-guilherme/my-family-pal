@@ -12,7 +12,7 @@ atualizado: 2026-12-23
 O texto completo de cada DEC está no [registro](atas-e-decisoes/decisoes-de-implementacao.md); as que deixaram de valer, no [arquivo](atas-e-decisoes/arquivo/decisoes-arquivadas.md).
 Decisões adiadas (ainda sem decisão) ficam em [`09-memoria-multi-sessao/decisoes-adiadas.md`](../09-memoria-multi-sessao/decisoes-adiadas.md) e perguntas em [`backlog/perguntas-em-aberto.md`](backlog/perguntas-em-aberto.md).
 
-## Decisões de implementação perenes (265)
+## Decisões de implementação perenes (267)
 
 | ID | Decisão | Onde vale |
 |---|---|---|
@@ -238,6 +238,7 @@ Decisões adiadas (ainda sem decisão) ficam em [`09-memoria-multi-sessao/deciso
 | DEC-648 | As unidades do 03 entram como dois RFs novos, não como cenários em cada RF. | RF-SAU-EXECUCAO-013; RF-SAU-PROGRESSO-009 |
 | DEC-649 | Sem estados novos nos protótipos para as unidades. | RF-SAU-EXECUCAO-013; RF-SAU-PROGRESSO-009 |
 | DEC-650 | O título padrão de um objetivo novo é gerado na unidade de quem cria e guardado como texto | RN-SAU-OBJETIVO-001; RN-SAU-PROGRESSO-012; RF-SAU-PROGRESSO-009 C05 |
+| DEC-657 | A captura do peso corporal no compact do iPhone entra com 94,9% de aderência. | RF-SAU-EXECUCAO-002 (app-ios), DEC-067, PR 384 |
 | DEC-660 | As validações de código e de qualidade são por capacidade; a auditoria de requisito continua por módulo. Palavras dele: "as threads continuam trabalhando por modulo, mas as… | ADR-0081; `auditoria_dev.py gate`; `AGENTS.md`, regras 18 e 22 |
 | DEC-661 | No portão de código, só os RFs que o PR toca bloqueiam | ADR-0081, itens 3 e 4; `auditoria_dev.py gate` |
 | DEC-662 | A dívida antiga do RF tocado bloqueia o PR nos componentes que ele muda, e a thread do PR resolve; o caso planejado para E2E que ainda não tem jornada só bloqueia o portão de… | ADR-0081, item 4; `auditoria_dev.py gate` |
@@ -279,10 +280,11 @@ Decisões adiadas (ainda sem decisão) ficam em [`09-memoria-multi-sessao/deciso
 | DEC-1000 | O administrador vê no máximo 4 sugestões iniciais no assistente, como os outros papéis. Vale a `RN-IA-CONVERSA-007`. O protótipo, que mostrava 5, perde "Registrar meu peso" para o… | `RN-IA-CONVERSA-007`; tela `Assistente` e dados de exemplo do 04; `api-agente`; DIV-500 |
 | DEC-1001 | O modelo do assistente só roda dentro dos Estados Unidos: Virgínia, Ohio e Oregon. | PQ-053; ADR-0002, ADR-0024; `RNF-PRIV-009`; `api-agente` (`MODEL_ID`) |
 | DEC-1010 | Na auditoria de desenvolvimento, o `web-admin-app` é a plataforma `web`. Os casos `admin` da coluna E2E contam como `web`, como os `land`. RF que só tem interface no backoffice… | `auditoria_dev.py`, `cobertura_e2e.py` |
+| DEC-1011 | Cenário do backoffice cita o rótulo da tela aprovada. | histórias de `acoes-de-familia`, `visao-do-usuario-e-da-familia` e `uso-do-assistente`; DIV-515 |
 | DEC-1040 | O aviso de cookies da landing não cobre a chamada principal. No computador (janela a partir de 840 px), vai para o canto inferior direito, sobre a ilustração. No celular e em… | DIV-176; RF-LND-COOKIES-001 C02; `ConsentBanner`; telas da landing com o estado `consentimento`; fluxo… |
 | DEC-1041 | O aviso de cookies fica no canto direito também nas páginas com a ação principal à direita. | DEC-1040; RF-LND-COOKIES-001; `Landing404`, `LandingExcluirConta`, `LandingListaDeEspera`, `ConviteWeb`;… |
 
-## Decisões de implementação temporárias abertas (61)
+## Decisões de implementação temporárias abertas (65)
 
 Saem para o arquivo quando o gatilho é atingido (`decisoes.py arquivar`).
 
@@ -336,9 +338,12 @@ Saem para o arquivo quando o gatilho é atingido (`decisoes.py arquivar`).
 | DEC-615 | a jornada 03 do iOS religar | No iPhone, 23 casos da jornada 03 desativada ficam provados pelos testes do próprio app enquanto ela não volta. |
 | DEC-617 | `PR 281 mergeado` | O PR 281 entra com o caso RF-IDF-FAMILIA-006 C01 marcado como falho. |
 | DEC-640 | etapa B do módulo 03 fechada | Exceção à DEC-481 para o PR 262 (documentos das rodadas r22 a r25 do módulo 03). O PR entra na `main` com o portão bloqueado nos módulos… |
-| DEC-651 | etapa B da execução no iPhone | O adiamento da DEC-652 vale também para o RF-SAU-EXECUCAO-002 no iPhone. |
-| DEC-652 | etapa B da execução no iPhone | A carga na unidade de quem usa o app (RF-SAU-EXECUCAO-013) chega ao iPhone junto com a etapa B da execução. |
+| DEC-651 | etapa B da execução no iPhone na main | O adiamento da DEC-652 vale também para o RF-SAU-EXECUCAO-002 no iPhone. |
+| DEC-652 | unidades no treino do iPhone na main | A carga na unidade de quem usa o app (RF-SAU-EXECUCAO-013) chega ao iPhone junto com a etapa B da execução. |
+| DEC-653 | PR do som do descanso na main | O som do descanso no iPhone (RF-SAU-EXECUCAO-004 C07, C11 e C12) fica para o PR do som do fim do descanso. |
 | DEC-654 | etapa B da execução e histórico no iPhone na main | As capturas do iPhone do histórico de outro membro na biblioteca e da primeira vez de um exercício na execução ficam para a etapa B da… |
+| DEC-655 | PR do resumo no iPhone na main | O resumo do treino no iPhone que falta (RF-SAU-EXECUCAO-007) fica para um PR próprio, depois do PR 384. |
+| DEC-656 | PR do som do fim do descanso na main | A comparação visual do menu do exercício no iPhone (RF-SAU-EXECUCAO-005) espera o PR do som do fim do descanso. |
 | DEC-743 | meta sugerida no web, Android e iPhone | Meta sugerida agora, num PR próprio (gatilho da DEC-070 cumprido). |
 | DEC-745 | o PR do web da meta sugerida entrar na main | Meta sugerida: o caso "Meta manual" do web fica para o PR do web. |
 | DEC-746 | o PR do Diário primeiro no web entrar na main | Guia do cardápio no web: exceção do portão para o Cardápio vazio no web largo. |
@@ -349,6 +354,7 @@ Saem para o arquivo quando o gatilho é atingido (`decisoes.py arquivar`).
 | DEC-932 | a jornada 12 do 03 passar contra dev depois do deploy do PR 396 | O PR 396 entra com o portão bloqueado só pela jornada 12 do 03 no web. |
 | DEC-946 | o código dos RFs citados entrar com as provas | Exceção do portão de código só para o PR 405 (telas, contratos e specs do MCP para membros). |
 | DEC-1002 | o PR das confirmações do assistente entrar na main | Dois casos de confirmação do assistente ficam para o PR seguinte. |
+| DEC-1019 | o código dos RFs citados entrar com as provas | Exceção do portão de código só para o PR 437 (pacote do módulo 05). |
 
 ## ADRs aprovados e propostos (80)
 

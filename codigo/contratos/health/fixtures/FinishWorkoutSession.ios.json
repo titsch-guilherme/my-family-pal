@@ -13,6 +13,11 @@
             "setIndex" : 0
           },
           {
+            "loadKg" : 60,
+            "reps" : 10,
+            "setIndex" : 1
+          },
+          {
             "completedAt" : "2026-12-08T10:12:00.000Z",
             "loadKg" : 62.5,
             "reps" : 8,

@@ -144,7 +144,7 @@ class Component extends DCLogic {
       papelBia: s.papelMudado ? 'Curador de catálogo' : 'Suporte', selBia: String(s.mudarPapel || s.desativar || s.papelMudado || s.desativado),
       biaBadge: s.desativado ? 'mfp-badge' : 'mfp-badge mfp-badge--success', biaSit: s.desativado ? 'Desativado' : 'Ativo',
       openPapel: String(!!s.mudarPapel), openDes: String(!!s.desativar),
-      snack: s.papelMudado ? 'Bia agora é Curadora de catálogo.' : (s.desativado ? 'Bia foi desativada e as sessões dela terminaram.' : ''),
+      snack: s.papelMudado ? 'Novo papel de Bia: Curador de catálogo.' : (s.desativado ? 'O acesso de Bia foi desativado e as sessões terminaram.' : ''),
       toConvidar: go('convidar'), toLista: go('lista'), toClientes: go('clientes'), toPapel: go('mudarPapel'), toMudou: go('papelMudado'), toDes: go('desativar'), toDesativado: go('desativado') };
     return Object.assign({
       theme, themes: B.themes(this, theme), sizes: B.sizes(), nav: B.nav('operadores', papel), op: B.op(papel),

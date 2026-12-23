@@ -347,13 +347,16 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
     static func finishRequest(_ s: WorkoutSession, familyId: String, options: SaveOptions) -> FinishWorkoutSessionRequest {
         let g = groups(s.exercises.map(\.supersetId))
         let finished = s.endedAt ?? s.lastActivityAt
+        let paused = Int(SessionPause.pausedSeconds(s, at: finished).rounded())
         // Séries registradas antes de o campo existir contam no fim da sessão (cr01 SAU-001).
         let at = { (set: SessionSet) in iso(min(max(set.completedAt ?? finished, s.startedAt), finished)) }
+        // Todas as séries vão, no lugar delas: só as feitas levam `completedAt`; as outras dizem ao treino que não se
+        // perderam com "Atualizar o treino" (DIV-165, como o Android).
         let exercises = s.exercises.enumerated().map { i, ex in
             FinishSessionExerciseDTO(exerciseId: ex.exercise.id, exerciseName: ex.exercise.names.pt,
-                                     sets: ex.sets.enumerated().filter { $0.element.done }.map { k, set in
+                                     sets: ex.sets.enumerated().map { k, set in
                                          HistorySetDTO(setIndex: k, reps: set.value.reps, durationSeconds: set.value.durationSeconds, loadKg: set.value.loadKg,
-                                                       completedAt: at(set))
+                                                       completedAt: set.done ? at(set) : nil)
                                      },
                                      restSeconds: ex.restSeconds, supersetGroup: g[i], note: ex.note.isEmpty ? nil : ex.note,
                                      skipped: ex.skipped ? true : nil)
@@ -363,7 +366,8 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
                                            note: s.note.isEmpty ? nil : s.note,
                                            updateWorkout: options.updateWorkout ? true : nil, useTodayLoadsAsTargets: options.useTodayLoads ? true : nil,
                                            saveAsNewWorkoutName: options.newWorkoutName,
-                                           recordedBy: s.recordedBy == s.memberId ? nil : s.recordedBy)
+                                           recordedBy: s.recordedBy == s.memberId ? nil : s.recordedBy,
+                                           pausedSeconds: paused > 0 ? paused : nil)
     }
 
     public func finishSession(_ s: WorkoutSession, options: SaveOptions) async throws -> SessionFinish {
