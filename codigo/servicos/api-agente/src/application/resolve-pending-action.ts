@@ -1,7 +1,7 @@
 import { ConflictError, ForbiddenError } from '@mfp/service-kit/errors';
 import type { Message, MessagePart } from '../domain/conversation.ts';
 import { NOTICES, notSaved } from '../domain/notices.ts';
-import { isExpired, withCard, type PendingAction } from '../domain/pending-action.ts';
+import { executingUntil, isExpired, withCard, type PendingAction } from '../domain/pending-action.ts';
 import { actionIdOf, entryOf, type ActionEntry } from '../domain/action-record.ts';
 import type { ActionLog } from '../ports/action-log.ts';
 import type { Caller } from '../ports/caller.ts';
@@ -9,9 +9,6 @@ import type { Clock, ConversationRepository } from '../ports/conversation-reposi
 import type { MemberContext, MemberContextReader } from '../ports/member-context.ts';
 import type { CommandSender, ToolOutcome } from '../ports/tools.ts';
 import { recordedOutcome, recorderFor } from './action-recorder.ts';
-
-/** Longer than a command can take: whoever was executing it is gone, and the same key makes it safe to send again. */
-const ABANDONED_AFTER_MS = 60_000;
 
 export interface ResolvePendingActionDeps {
   readonly members: MemberContextReader;
@@ -54,7 +51,7 @@ export const resolvePendingActionHandler = ({ members, conversations, commands, 
   };
 
   /** The service checks again who may do this, with the token of now (RN-IA-LIMITES-007, -012). */
-  const execute = async (caller: Caller, action: PendingAction, message: Message, member: MemberContext): Promise<Resolution> => {
+  const execute = async (caller: Caller, action: PendingAction, { executingUntil: _over, ...message }: Message, member: MemberContext): Promise<Resolution> => {
     const { conversationId, pendingActionId, steps } = action;
     const keyOf = (index: number): string => (steps.length === 1 ? `agent-${pendingActionId}` : `agent-${pendingActionId}-${index + 1}`);
     let made = 0;
@@ -94,7 +91,7 @@ export const resolvePendingActionHandler = ({ members, conversations, commands, 
         return { state: 'failed' };
       case 'confirmed': {
         const message = await cardMessage(caller.userId, action);
-        const abandoned = clock.now().getTime() - Date.parse(action.confirmedAt ?? '') > ABANDONED_AFTER_MS * action.steps.length;
+        const abandoned = isExpired(executingUntil(action), clock.now());
         // Only a touch to confirm sends it out again.
         if (!message || !abandoned || decision === 'reject') throw new ConflictError('This action is being executed.', 'request-in-progress');
         return execute(caller, action, message, await memberOf(caller, action));
@@ -117,7 +114,7 @@ export const resolvePendingActionHandler = ({ members, conversations, commands, 
     if (!before) return { state: 'cancelled' };
     const decided: PendingAction = confirmed ? { ...action, state: 'confirmed', confirmedAt: now.toISOString() } : { ...action, state: 'cancelled' };
     const message = withCard(before, pendingActionId, confirmed ? 'confirmed' : 'cancelled');
-    if (!(await conversations.decideAction(userId, decided, message))) return alreadyDecided(caller, (await conversations.findAction(userId, pendingActionId)) ?? action, decision);
+    if (!(await conversations.decideAction(userId, decided, confirmed ? { ...message, executingUntil: executingUntil(decided) } : message))) return alreadyDecided(caller, (await conversations.findAction(userId, pendingActionId)) ?? action, decision);
     if (member) return execute(caller, decided, message, member);
     const { conversationId, familyId, actor } = action;
     const record = recorder({ caller, member: { familyId, ...actor }, conversationId });

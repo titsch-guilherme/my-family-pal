@@ -169,7 +169,8 @@ describe('RF-IA-LIMITES-013 Ações do assistente', () => {
     await chat.send('vê o peso da marina e muda o nome da lia');
     const page = await chat.actionsOf();
     expect(page.items).toMatchObject([{ tool: 'update_member_name', target: { memberId: 'lia', displayName: 'Lia Maria' } }]);
-    expect(JSON.stringify(page)).not.toMatch(/71|conversationId/);
+    // The ids are random, and may have any digits.
+    expect(JSON.stringify(page.items.map(({ actionId: _id, ...item }) => item))).not.toMatch(/71|conversationId/);
   });
 
   it('the dependents a person is responsible for, whoever asked; and never what another adult did', async () => {

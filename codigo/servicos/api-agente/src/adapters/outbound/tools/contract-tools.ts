@@ -52,10 +52,10 @@ const query = (definition: ToolDefinition, services: ServiceClient): AssistantTo
 };
 
 /** Never sends the command: describes it, for the person to decide with a touch (RN-IA-LIMITES-005). */
-const proposal = (definition: ToolDefinition, services: ServiceClient): AssistantTool['run'] => {
-  const { name, service, operation, confirmation: level } = definition;
+const proposal = (definition: ToolDefinition, services: ServiceClient): NonNullable<AssistantTool['propose']> => {
+  const { name, service, operation, confirmation: level = 'simple' } = definition;
   const describe = CONFIRMATIONS[operation];
-  if (!describe || !level) throw new Error(`${operation} has no confirmation card.`);
+  if (!describe) throw new Error(`${operation} has no confirmation card.`);
   return async (context, args) => {
     const chosen = { ...args, ...definition.fixedParams };
     const described = await describe(services, context, chosen);
@@ -81,7 +81,7 @@ const direct = (definition: ToolDefinition, services: ServiceClient): Pick<Assis
       const outcome = outcomeOf(await services.send(caller, service, operation, { body: { ...args, ...paramsFor(definition, context) }, conversationId, idempotencyKey }));
       return outcome.state === 'ok' ? { state: 'done', card: resultCard(service, describe(args, context).result) } : outcome;
     },
-    propose: (context, args) => {
+    propose: CONFIRMATIONS[operation] ? proposal(definition, services) : (context, args) => {
       const { title, value } = describe(args, context);
       const body = { ...args, ...paramsFor(definition, context) };
       const summary = { level: 'simple', titleKey: title, details: [{ labelKey: 'assistant.confirm.label.change', value }], confirmLabelKey: 'assistant.confirm.confirm' } as const;
