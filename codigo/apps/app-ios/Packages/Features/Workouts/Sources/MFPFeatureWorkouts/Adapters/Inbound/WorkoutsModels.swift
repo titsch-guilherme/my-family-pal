@@ -758,8 +758,9 @@ public final class SessionModel {
     }
 
     /// O que o serviço aceita numa série (FinishWorkoutSession): fora disso, o treino inteiro seria recusado ao salvar.
-    private static let repsAccepted = 1...200
-    private static let loadAccepted = 0.0...999.0
+    static let repsAccepted = 1...200
+    static let durationAccepted = 1...7200
+    static let loadAccepted = 0.0...999.0
 
     /// Os valores dos campos da série atual; nil com um campo vazio, que não é número ou que o serviço não aceita.
     public var typedValue: LoggedSet? {
@@ -1061,19 +1062,22 @@ public final class SummaryModel {
         guard canCorrect, let e = flow.session?.exercises.first(where: { $0.id == exerciseId }), e.sets.indices.contains(set), e.sets[set].done else { return }
         if edit?.exerciseId == exerciseId, edit?.set == set { edit = nil; return }
         let v = e.sets[set].value
-        edit = Edit(exerciseId: exerciseId, set: set, load: v.loadKg.map(Fmt.load) ?? "", reps: (v.durationSeconds ?? v.reps).map(String.init) ?? "")
+        edit = Edit(exerciseId: exerciseId, set: set, load: v.loadKg.map(Fmt.loadField) ?? "", reps: (v.durationSeconds ?? v.reps).map(String.init) ?? "")
     }
 
     /// Os valores digitados; nil com um campo vazio ou que não serve ("Pronto" fica indisponível).
     public var editedValue: LoggedSet? {
         guard let x = edit, let e = flow.session?.exercises.first(where: { $0.id == x.exerciseId }), e.sets.indices.contains(x.set),
-              let count = Int(x.reps.trimmingCharacters(in: .whitespaces)), count > 0 else { return nil }
+              let count = Int(x.reps.trimmingCharacters(in: .whitespaces)),
+              (e.exercise.logType.hasDuration ? SessionModel.durationAccepted : SessionModel.repsAccepted).contains(count) else { return nil }
         var v = e.sets[x.set].value
         if e.exercise.logType.hasDuration { v.durationSeconds = count } else { v.reps = count }
         // Sem mexer no texto, a carga guardada fica como está: a ida e volta por libras não a arredonda de novo.
-        if e.exercise.logType.hasLoad, x.load != v.loadKg.map(Fmt.load) ?? "" {
+        if e.exercise.logType.hasLoad, x.load != v.loadKg.map(Fmt.loadField) ?? "" {
             guard let typed = SessionModel.load(x.load) else { return nil }
-            v.loadKg = Fmt.storedLoad(typed)
+            let kg = Fmt.storedLoad(typed)
+            guard SessionModel.loadAccepted.contains(kg) else { return nil }
+            v.loadKg = kg
         }
         return v
     }
