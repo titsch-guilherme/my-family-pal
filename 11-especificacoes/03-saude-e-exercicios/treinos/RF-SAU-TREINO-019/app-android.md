@@ -112,7 +112,8 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 ## Notas de implementação
 
 <!-- manual:inicio -->
-Escreva aqui decisões locais, desvios, links de PR e o que o próximo implementador precisa saber. Esta seção não é reescrita.
+- **Há telas, e elas são do módulo 01.** A seção 4 diz "nenhuma tela" porque a ferramenta só liga telas do mesmo módulo do RF. Os protótipos aprovados (r32 do 01) são [Preferencias](../../../../05-design/telas/3-aprovado/identidade-e-familia/Preferencias/README.md) (`treinos`, `treinosErro`), [Dependente](../../../../05-design/telas/3-aprovado/identidade-e-familia/Dependente/README.md) (`padroesTreino`) e [FamiliaAdaptativa](../../../../05-design/telas/3-aprovado/identidade-e-familia/FamiliaAdaptativa/README.md) (`lia`). Decisões: DEC-1150 e DEC-1151.
+- **São dois módulos do app.** O item e a folha ficam no módulo da família, onde estão os textos `preferences.training*`; os treinos leem os padrões ao adicionar um exercício. A seção 2 cita só o módulo de treinos.
 <!-- manual:fim -->
 
 ## Histórico
