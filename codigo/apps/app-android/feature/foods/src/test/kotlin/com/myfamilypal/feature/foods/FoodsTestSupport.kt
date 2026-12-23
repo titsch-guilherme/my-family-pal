@@ -185,8 +185,15 @@ class FoodsScreens(
 
     /** Back to the top of the screen's scroll, as the prototype states draw it after a tap further down. */
     fun top() {
-        compose.onAllNodes(androidx.compose.ui.test.hasScrollToIndexAction() or androidx.compose.ui.test.hasScrollAction())[0]
-            .performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.ScrollBy) { it(0f, -100_000f) }
+        // Every scroll on screen: in the wide layouts the day's column is not the first one (the section tabs scroll too).
+        val scrolls = compose.onAllNodes(androidx.compose.ui.test.hasScrollToIndexAction() or androidx.compose.ui.test.hasScrollAction())
+        // Only lists and columns scrolled down: a sheet's drag also answers ScrollBy, and scrolling it would close it.
+        scrolls.fetchSemanticsNodes().forEachIndexed { i, node ->
+            val range = node.config.getOrElseNullable(androidx.compose.ui.semantics.SemanticsProperties.VerticalScrollAxisRange) { null }
+            if (range != null && range.value() > 0f) {
+                scrolls[i].performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.ScrollBy) { it(0f, -100_000f) }
+            }
+        }
         idle()
     }
 
