@@ -1,0 +1,133 @@
+import { ConflictError, NotFoundError } from '@mfp/service-kit/errors';
+import { assertAdminRemains, inviteExpiresAt, type Operator, type OperatorRole } from '../domain/operator.ts';
+import type { AdminLock, OperatorDirectory } from '../ports/backoffice.ts';
+import type { Session } from './session.ts';
+
+export interface CommandDeps {
+  readonly operators: OperatorDirectory;
+  readonly adminLock: AdminLock;
+}
+
+/** What the operator reads before confirming (first step of the two-step commands). */
+export interface Effect {
+  readonly effect: string;
+  readonly target: { readonly type: 'operator'; readonly id: string; readonly label?: string };
+}
+
+/** A command that can say what it would do (`preview`) and do it (`execute`); both check the same rules. */
+export interface TwoStepCommand<TBody> {
+  preview(body: TBody, session: Session): Promise<Effect>;
+  execute(body: TBody, session: Session): Promise<unknown>;
+}
+
+const ROLE_NAMES: Readonly<Record<OperatorRole, string>> = {
+  'platform-admin': 'Administrador da plataforma',
+  support: 'Suporte',
+  'catalog-curator': 'Curador de catálogo',
+  'read-only': 'Leitura',
+};
+const namesOf = (roles: ReadonlyArray<OperatorRole>): string => roles.map((role) => ROLE_NAMES[role]).join(', ');
+const targetOf = (operator: Operator): Effect['target'] => ({ type: 'operator', id: operator.operatorId, label: operator.name });
+
+const existing = async (operators: OperatorDirectory, operatorId: string): Promise<Operator> => {
+  const operator = await operators.find(operatorId);
+  if (!operator) throw new NotFoundError('Operador não encontrado.', 'operator_not_found');
+  return operator;
+};
+
+const notDeactivated = (operator: Operator): Operator => {
+  if (operator.status === 'deactivated') throw new ConflictError('O operador está desativado.', 'operator_deactivated');
+  return operator;
+};
+
+const alreadyOperator = (): ConflictError => new ConflictError('Este e-mail já é de um operador.', 'operator_already_exists');
+
+export interface InviteOperator {
+  readonly email: string;
+  readonly name: string;
+  readonly roles: ReadonlyArray<OperatorRole>;
+}
+
+export const inviteOperator = ({ operators }: CommandDeps): TwoStepCommand<InviteOperator> => ({
+  async preview({ email, name, roles }) {
+    const taken = (await operators.list()).some((o) => o.email.toLowerCase() === email.toLowerCase());
+    if (taken) throw alreadyOperator();
+    return { effect: `${name} recebe por e-mail um convite válido por 72 horas, com o papel ${namesOf(roles)}.`, target: { type: 'operator', id: 'new', label: name } };
+  },
+  async execute({ email, name, roles }) {
+    const operator = await operators.invite({ email: email.toLowerCase(), name, roles });
+    return { operatorId: operator.operatorId, inviteExpiresAt: inviteExpiresAt(operator.invitedAt as Date).toISOString() };
+  },
+});
+
+export interface ChangeOperatorRoles {
+  readonly operatorId: string;
+  readonly roles: ReadonlyArray<OperatorRole>;
+}
+
+export const changeOperatorRoles = ({ operators, adminLock }: CommandDeps): TwoStepCommand<ChangeOperatorRoles> => {
+  const check = async ({ operatorId, roles }: ChangeOperatorRoles): Promise<Operator> => {
+    const operator = notDeactivated(await existing(operators, operatorId));
+    if (operator.roles.includes('platform-admin') && !roles.includes('platform-admin')) assertAdminRemains(await operators.list(), operatorId);
+    return operator;
+  };
+  return {
+    async preview(body) {
+      const operator = await check(body);
+      return { effect: `${operator.name} passa a ter o papel ${namesOf(body.roles)}. Vale na próxima chamada, em todos os canais.`, target: targetOf(operator) };
+    },
+    execute: (body) =>
+      adminLock.run(async () => {
+        const operator = await check(body);
+        await operators.setRoles(operator, body.roles);
+        return { previous: operator.roles, current: body.roles };
+      }),
+  };
+};
+
+export interface OperatorTarget {
+  readonly operatorId: string;
+}
+
+/** An action that leaves the operator without access: refused for the last active administrator. */
+const leaving = async (operators: OperatorDirectory, operatorId: string): Promise<Operator> => {
+  const operator = await existing(operators, operatorId);
+  if (operator.status === 'active' && operator.roles.includes('platform-admin')) assertAdminRemains(await operators.list(), operatorId);
+  return operator;
+};
+
+/** No API nor MCP client can be connected yet, so there is none to revoke. */
+const REVOKED_CLIENTS = { revokedClients: 0 };
+
+export const deactivateOperator = ({ operators, adminLock }: CommandDeps): TwoStepCommand<OperatorTarget> => ({
+  async preview({ operatorId }) {
+    const operator = await leaving(operators, operatorId);
+    return { effect: `As sessões de ${operator.name} no painel, na API e no MCP terminam agora. O histórico na trilha continua.`, target: targetOf(operator) };
+  },
+  execute: ({ operatorId }) =>
+    adminLock.run(async () => {
+      await operators.deactivate(await leaving(operators, operatorId));
+      return REVOKED_CLIENTS;
+    }),
+});
+
+export const resetOperatorFactors = ({ operators, adminLock }: CommandDeps): TwoStepCommand<OperatorTarget> => ({
+  async preview({ operatorId }) {
+    const operator = notDeactivated(await leaving(operators, operatorId));
+    return { effect: `${operator.name} perde a passkey e o autenticador atuais e recebe um convite novo, válido por 72 horas.`, target: targetOf(operator) };
+  },
+  execute: ({ operatorId }) =>
+    adminLock.run(async () => {
+      const operator = await operators.resetFactors(notDeactivated(await leaving(operators, operatorId)));
+      return { inviteExpiresAt: inviteExpiresAt(operator.invitedAt as Date).toISOString() };
+    }),
+});
+
+export const signOutEverywhere = ({ operators }: CommandDeps): TwoStepCommand<unknown> => ({
+  preview: (_body, { operator }) =>
+    Promise.resolve({ effect: 'Você sai de todos os aparelhos e clientes e precisa entrar de novo em cada um.', target: targetOf(operator) }),
+  async execute(_body, { operator }) {
+    await operators.signOutEverywhere(operator);
+    return REVOKED_CLIENTS;
+  },
+});

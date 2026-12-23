@@ -15,4 +15,6 @@ status: ativo
 - PR 437 (pacote) na `main` em 2ade6a272, com exceção do portão só para ele (DEC-1019). Pendência antes do código de `RF-BKO-USOIA-007`: a origem do limiar e da janela do alerta no contrato ([achado 2](../../08-governanca/atas-e-decisoes/revisoes-de-pr/pr-437.md)).
 - Capacidade `acesso-de-operadores`: pilha `mfp-dev-backoffice-identity` (DEC-1012) no PR seguinte. Depois do deploy em dev, o responsável faz a prova do ADR-0060 §8 (`07-devops/operacao`, §3.2); ela depende de `MFP_BACKOFFICE_ADMIN_EMAIL_DEV` no `.env` e no segredo `MFP_DOTENV`.
 - O deploy em dev do PR 445 falhou na criação do pool: o Cognito recusa o domínio de prefixo como `RelyingPartyId`, porque o domínio só nasce depois do pool. Corrigido sem o valor explícito, que por padrão já é o domínio de prefixo. O synth e o `cdk diff` não pegam esse tipo de recusa.
+- Serviço `servico-backoffice` com os operadores, e a API administrativa em dev (DEC-1013, DEC-1014, DIV-516 a DIV-518). Escrever o serviço mostrou dois ajustes no esquema do pool, que foram no PR 445 porque o Cognito não deixa mudá-lo depois.
+- PR 461 (correção) na `main`: pilha dos operadores criada em dev em 2026-12-23 23:39 UTC, com o primeiro administrador convidado. A prova do ADR-0060 §8 está com o responsável.
 - Faixas desta thread: DEC-1010 a 1019, DIV-510 a 519, PQ-605 a 609.
