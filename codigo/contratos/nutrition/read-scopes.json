@@ -84,6 +84,14 @@
         "recipe",
         "targets"
       ]
+    },
+    "GetHomeNutritionSummary": {
+      "kinds": [
+        "entry",
+        "targets",
+        "menu",
+        "recipe"
+      ]
     }
   }
 }
