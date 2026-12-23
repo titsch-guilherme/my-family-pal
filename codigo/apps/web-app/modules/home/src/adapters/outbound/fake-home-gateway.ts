@@ -9,12 +9,13 @@ import type { MenuMeal, WeekMenu } from '../../domain/meals.ts';
 const delay = <T>(value: T, ms: number) => new Promise<T>((resolve) => setTimeout(() => resolve(value), ms));
 const never = <T>() => new Promise<T>(() => undefined);
 
-const NEW_FAMILY = ['familiaNova', 'passoFeito', 'acaoSemConexao'];
+const NEW_FAMILY = ['familiaNova', 'passoFeito', 'treinoFeito', 'acaoSemConexao'];
 
 /** Device time of each prototype state (the clock runs from there). */
 export const PROTOTYPE_TIME: Readonly<Record<string, readonly [number, number]>> = {
   familiaNova: [9, 0],
   passoFeito: [9, 0],
+  treinoFeito: [9, 0],
   acaoSemConexao: [9, 0],
   nadaPendente: [12, 30],
   lancheDaNoite: [23, 0],
@@ -52,7 +53,7 @@ export function createFakeHomeGateway(latency = 150, variant: string | null = nu
         : delay(isNew ? { active: null, next: null } : { active: { model: 'weekly' as const, days }, next: { weekday: 'wed', workoutId: 'W-TREINO-A', workoutName: 'Treino A — Peito e tríceps' } }, latency),
     otherMembers: () => delay(isNew ? 0 : 3, latency),
     recipes: () => delay(isNew && variant !== 'passoFeito' ? 0 : 12, latency),
-    ownWorkouts: () => delay(isNew ? 0 : 2, latency),
+    ownWorkouts: () => delay(isNew ? (variant === 'treinoFeito' ? 1 : 0) : 2, latency),
     ownConversations: () => delay(isNew ? 0 : 1, latency),
   };
 }

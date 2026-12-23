@@ -119,7 +119,7 @@ Captura assistida (`capturar-dispositivo.sh 01 and|ios <id> [--video 12]`) fica 
    ```sh
    python3 -I 06-qualidade/auditorias-de-desenvolvimento/_ferramentas/auditoria_dev.py testes 03 --executar --componentes web-app/e2e
    ```
-   As suítes `e2e` não precisam de entrada na `config.json`: a ferramenta as cria para o módulo que tem jornada em `codigo/e2e-web/journeys/<modulo>` ou `codigo/e2e-mobile/flows/<modulo>` (`app-android/e2e` e `app-ios/e2e`). A do web pede `MFP_E2E_TEST_KEY` no ambiente; sem ela, é pulada. A jornada do web abre o app publicado, e não a worktree: o `testes` grava o SHA do último `deploy-dev` bem-sucedido (`gh` autenticado), e a tela é comparada com ele. Rodada antes de a mudança estar em dev não prova a tela nova. Caso da landing envelhece com `codigo/apps/landing-page`. Os fluxos antigos na variante `mock` não provam caso E2E.
+   As suítes `e2e` não precisam de entrada na `config.json`: a ferramenta as cria para o módulo que tem jornada em `codigo/e2e-web/journeys/<modulo>` ou `codigo/e2e-mobile/flows/<modulo>` (`app-android/e2e` e `app-ios/e2e`). A do web pede `MFP_E2E_TEST_KEY` no ambiente; sem ela, é pulada. A jornada do web abre o app publicado, e não a worktree: o `testes` grava o SHA do último `deploy-dev` bem-sucedido (`gh` autenticado), e a tela é comparada com ele. Rodada antes de a mudança estar em dev não prova a tela nova. Caso da landing envelhece com `codigo/apps/landing-page`, e o do backoffice, com `codigo/apps/web-admin-app` (`DEC-1010`). Os fluxos antigos na variante `mock` não provam caso E2E.
 7. **Fechar a capacidade (portão de qualidade).**
    ```sh
    python3 -I 06-qualidade/auditorias-de-desenvolvimento/_ferramentas/auditoria_dev.py gate 03/execucao-de-treino --fechamento

@@ -3,7 +3,7 @@ id: CODIGO-SERVICOS-API-AGENTE
 status: proposto
 deriva_de: [04-componentes/api-agente, ADR-0030, ADR-0033, ADR-0007]
 afeta: [api-agente]
-atualizado: 2026-12-07
+atualizado: 2026-12-23
 ---
 
 # api-agente
@@ -15,4 +15,34 @@ Código do assistente. Ficha: [`04-componentes/api-agente`](../../../04-componen
 
 ## Stack
 
-Node 26.14.0, TypeScript 7.0.2 e **Fastify 5.12.8**, arquitetura hexagonal ([ADR-0033](../../../03-arquitetura/01-sistema/02-decisoes-adr/0033-microsservicos-fastify-hexagonal.md), seção "api-agente"). É um **servidor HTTP em container**, com o contrato do AgentCore (`POST /invocations`, `GET /ping`, porta **8080**), executável em Lambda via Lambda Web Adapter no plano B ([ADR-0007](../../../03-arquitetura/01-sistema/02-decisoes-adr/0007-compute-api-agente.md)). Pacote do workspace pnpm (`@mfp/api-agente`, `servicos/api-agente` em `pnpm-workspace.yaml`), ainda por criar. Fica **isolado**: não importa código de nenhum serviço CQRS e não usa o plugin de autenticação por claims do API Gateway do `@mfp/service-kit`; reutiliza só as partes genéricas (logger, correlação, erros RFC 9457) e `@mfp/contracts`.
+Node 26.14.0, TypeScript 7.0.2 e **Fastify 5.12.8**, arquitetura hexagonal ([ADR-0033](../../../03-arquitetura/01-sistema/02-decisoes-adr/0033-microsservicos-fastify-hexagonal.md), seção "api-agente"). É um **servidor HTTP em container**, com o contrato do AgentCore (`POST /invocations`, `GET /ping`, porta **8080**), executável em Lambda via Lambda Web Adapter no plano B ([ADR-0007](../../../03-arquitetura/01-sistema/02-decisoes-adr/0007-compute-api-agente.md)). Pacote do workspace pnpm: `@mfp/api-agente`. Fica **isolado**: não importa código de nenhum serviço CQRS e não usa o plugin de autenticação por claims do API Gateway do `@mfp/service-kit`; reutiliza só as partes genéricas (logger, correlação, erros RFC 9457) e `@mfp/contracts`.
+
+## Situação
+
+| Contrato | Situação |
+|---|---|
+| `QRY-GetAssistantStart` | Pronto. Responde `unavailable` até existir a conversa (`CMD-SendMessage`); foto e sessão de treino entram com os RFs delas |
+| `QRY-ListConversations`, `QRY-GetConversation`, `CMD-DeleteConversation`, `CMD-DeleteAllConversations` | Prontos |
+| Demais contratos de `codigo/contratos/agent` | A fazer |
+
+Ainda não há infraestrutura (tabela, runtime, rota `/agent`) em nenhuma conta AWS.
+
+## Comandos
+
+```sh
+pnpm --filter @mfp/api-agente run "/^(typecheck|test|build)$/"
+pnpm local:up --only servico-identidade-familia   # serviços e borda local, num terminal
+pnpm --filter @mfp/api-agente dev                 # http://localhost:4000/agent/v1/..., noutro (a borda já aponta para a 8080)
+```
+
+`main/runtime.ts` é a entrada do container que vai para a AWS. `main/server.ts` e `main/local.ts` são só da máquina local: o `build` falha se algo deles chegar ao pacote (ADR-0067).
+
+## Configuração
+
+| Variável | Uso |
+|---|---|
+| `SERVICE_ENV`, `SERVICE_VERSION`, `LOG_LEVEL`, `PSEUDONYM_SECRET`, `PORT` (8080) | Como nos serviços |
+| `TABLE_NAME` | Tabela `mfp-<env>-agente` |
+| `API_BASE_URL` | Origem dos serviços: único endereço que recebe o token do usuário |
+| `COGNITO_USER_POOL_ID`, `COGNITO_CLIENT_IDS` (separados por vírgula) | Validação do token de acesso |
+| `REQUIRED_SCOPE` | `mfp-agent/chat`, quando o pool passar a emitir o escopo. Vazia, o escopo não é cobrado |

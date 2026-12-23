@@ -4,7 +4,7 @@ status: gerado
 rf: RF-IA-CONVERSA-003
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/conversacao]
 afeta: [api-agente]
-atualizado: 2026-12-22
+atualizado: 2026-12-23
 ---
 
 # RF-IA-CONVERSA-003 — O assistente sabe quem é o usuário
