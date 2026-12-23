@@ -164,6 +164,12 @@ const renameFamily = card(async (read, { name }) => {
   return { title: 'family.rename', details: [['change', change]], note: change };
 });
 
+/** Made right away when it is alone. In a list, the line says whose name changes. */
+const renameMember = memberCard((member, { displayName }) => {
+  const change = `${member.displayName} → ${String(displayName)}`;
+  return { title: 'adult.editName', details: [['change', change]], note: change, target: { memberId: member.memberId, displayName: member.displayName } };
+});
+
 export const leaveFamily = card(async (read, _args, { member }) => {
   const [family, { items }] = await Promise.all([read<{ name: string }>('family', 'GetFamily'), read<{ items: readonly Member[] }>('family', 'ListFamilyMembers')]);
   const others = items.filter((each) => each.kind === 'adult' && each.status === 'active' && each.memberId !== member.memberId);
@@ -196,7 +202,7 @@ const deleteItem = (query: string, id: string, title: TextKey, effect: TextKey):
     return { title, params: { name: name.slice(0, 120) }, details: [['effect', { text: effect }]] };
   });
 
-/** By command. One without its entry cannot be offered: the catalog refuses to load. */
+/** By command. One that needs confirmation cannot be offered without its entry: the catalog refuses to load. */
 export const CONFIRMATIONS: Readonly<Record<string, Describe>> = {
   ChangeMemberRole: changeRole,
   ConvertDependentToAdult: convertToAdult,
@@ -208,4 +214,5 @@ export const CONFIRMATIONS: Readonly<Record<string, Describe>> = {
   RenameFamily: renameFamily,
   RevokeInvite: cancelInvite,
   UnlinkAccountFromMember: unlinkAccount,
+  UpdateMemberProfile: renameMember,
 };

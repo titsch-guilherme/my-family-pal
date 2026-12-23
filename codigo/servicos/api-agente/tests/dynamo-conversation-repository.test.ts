@@ -169,7 +169,7 @@ describe('one request of a conversation', () => {
 
   it('waits for one touch: decided once, with one outcome, and cleared by another request', async () => {
     const { table, repository } = setup();
-    const action = { pendingActionId: 'p1', conversationId: 'b', messageId: 'm1-2', familyId: 'f', steps: [{ tool: 't', command: { service: 's', name: 'C', body: {} }, line: 'l' }], expiresAt: at(5), state: 'pending' } as const;
+    const action = { pendingActionId: 'p1', conversationId: 'b', messageId: 'm1-2', familyId: 'f', actor: { memberId: 'guilherme', displayName: 'Guilherme', role: 'admin' }, steps: [{ tool: 't', command: { service: 's', name: 'C', body: {} }, line: 'l', level: 'simple' }], expiresAt: at(5), state: 'pending' } as const;
     await repository.startTurn('g', turn('b', 1, 0));
     await repository.finishTurn('g', 'b', answer('m1-2', 'complete'), { updatedAt: at(1), pendingAction: action });
     expect((await repository.find('g', 'b'))?.pendingActionId).toBe('p1');
@@ -193,6 +193,16 @@ describe('one request of a conversation', () => {
     await repository.delete('g', 'b');
     await repository.finishAction('g', { ...confirmed, pendingActionId: 'p2' }, answer('m2-2', 'complete'));
     expect(table.items.filter((item) => item.PK === 'USER#g#CONV#b')).toEqual([]);
+    // Nor do the actions of it, which carry names of people. Those of other conversations stay.
+    expect(await repository.findAction('g', 'p2')).toBeUndefined();
+  });
+
+  it('deletes the actions of the conversation and keeps those of the others', async () => {
+    const { table, repository } = setup();
+    const stored = (id: string, conversationId: string, PK = 'USER#g') => ({ PK, SK: `ACTION#${id}`, pendingActionId: id, conversationId });
+    table.items.push(stored('p-b', 'b'), stored('p-a', 'a'), stored('p-m', 'b', 'USER#m'));
+    await repository.delete('g', 'b');
+    expect(table.items.filter((item) => item.SK.startsWith('ACTION#')).map((item) => item.SK)).toEqual(['ACTION#p-a', 'ACTION#p-m']);
   });
 
   it('counts requests and cost', async () => {

@@ -53,7 +53,7 @@ A Snackbar não usa cereja no fundo: a superfície inversa já se destaca; o err
 | Erro com "Tentar de novo" | Não fecha sozinha (tem fechar) |
 | Leitor de tela ou acessibilidade ativa | **Snackbar com ação nunca fecha sozinha**; respeite o tempo recomendado pelo sistema |
 
-O protótipo da tela decide entre 84 e 24 (`proto-snackbar` e `proto-snackbar--no-tabbar`; DEC-751).
+O protótipo da tela decide entre 84 e 24 (`proto-snackbar` e `proto-snackbar--no-tabbar`; DEC-1050).
 
 Uma por vez: a nova substitui a anterior. Não empilhe.
 

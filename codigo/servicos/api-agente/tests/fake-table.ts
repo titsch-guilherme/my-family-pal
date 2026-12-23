@@ -121,7 +121,7 @@ export class FakeTable {
     const field = byDate ? 'updatedAt' : 'SK';
     const found = this.items
       .filter((item) => item.PK === values[':pk'])
-      .filter((item) => (byDate ? item.updatedAt !== undefined && String(item.updatedAt) > (values[':after'] as string) : item.SK.startsWith(values[':prefix'] as string)))
+      .filter((item) => (byDate ? item.updatedAt !== undefined && String(item.updatedAt) > (values[':after'] as string) : item.SK.startsWith(values[':prefix'] ?? '') && (values[':before'] === undefined || item.SK < values[':before'])))
       .sort((a, b) => (String(a[field]) < String(b[field]) ? -1 : 1) * (input.ScanIndexForward === false ? -1 : 1));
     const start = input.ExclusiveStartKey ? found.findIndex((item) => item.SK === input.ExclusiveStartKey?.SK) + 1 : 0;
     const end = start + (input.Limit ?? this.pageSize);

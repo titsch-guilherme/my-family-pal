@@ -52,41 +52,45 @@ const query = (definition: ToolDefinition, services: ServiceClient): AssistantTo
 };
 
 /** Never sends the command: describes it, for the person to decide with a touch (RN-IA-LIMITES-005). */
-const proposal = (definition: ToolDefinition, services: ServiceClient): AssistantTool['run'] => {
-  const { name, service, operation, confirmation: level } = definition;
+const proposal = (definition: ToolDefinition, services: ServiceClient): NonNullable<AssistantTool['propose']> => {
+  const { name, service, operation, confirmation: level = 'simple' } = definition;
   const describe = CONFIRMATIONS[operation];
-  if (!describe || !level) throw new Error(`${operation} has no confirmation card.`);
+  if (!describe) throw new Error(`${operation} has no confirmation card.`);
   return async (context, args) => {
     const chosen = { ...args, ...definition.fixedParams };
     const described = await describe(services, context, chosen);
     if (!('summary' in described)) return outcomeOf(described);
     const body = { ...chosen, ...paramsFor(definition, context) };
-    return { state: 'to_confirm', draft: { step: { tool: name, command: { service, name: operation, body }, line: described.line }, summary: { level, ...described.summary } } };
+    return { state: 'to_confirm', draft: { step: { tool: name, command: { service, name: operation, body }, line: described.line, level, ...(described.summary.target ? { target: described.summary.target } : {}) }, summary: { level, ...described.summary } } };
   };
 };
 
 /** Made right away, with a card of what changed (RN-IA-LIMITES-005, level "none"). */
-const direct = (definition: ToolDefinition, services: ServiceClient): Pick<AssistantTool, 'run' | 'propose'> => {
+const direct = (definition: ToolDefinition, services: ServiceClient): Pick<AssistantTool, 'run' | 'propose' | 'describe'> => {
   const { name, service, operation } = definition;
   const describe = RESULTS[operation];
   if (!describe) throw new Error(`${operation} has no result card.`);
+  const stepOf = (context: ToolContext, args: Readonly<Record<string, unknown>>) => {
+    const { title, value, target } = describe(args, context);
+    return { line: `${textOf(title, context.locale)}: ${value}`, ...(target ? { target } : {}) };
+  };
   return {
+    describe: stepOf,
     run: async (context, args, idempotencyKey) => {
       const { caller, conversationId } = context;
       const outcome = outcomeOf(await services.send(caller, service, operation, { body: { ...args, ...paramsFor(definition, context) }, conversationId, idempotencyKey }));
       return outcome.state === 'ok' ? { state: 'done', card: resultCard(service, describe(args, context).result) } : outcome;
     },
-    propose: (context, args) => {
+    propose: CONFIRMATIONS[operation] ? proposal(definition, services) : (context, args) => {
       const { title, value } = describe(args, context);
-      const line = `${textOf(title, context.locale)}: ${value}`;
       const body = { ...args, ...paramsFor(definition, context) };
       const summary = { level: 'simple', titleKey: title, details: [{ labelKey: 'assistant.confirm.label.change', value }], confirmLabelKey: 'assistant.confirm.confirm' } as const;
-      return Promise.resolve({ state: 'to_confirm', draft: { step: { tool: name, command: { service, name: operation, body }, line }, summary } });
+      return Promise.resolve({ state: 'to_confirm', draft: { step: { tool: name, command: { service, name: operation, body }, level: 'simple', ...stepOf(context, args) }, summary } });
     },
   };
 };
 
-const behaviorOf = (definition: ToolDefinition, services: ServiceClient): Pick<AssistantTool, 'run' | 'propose' | 'change'> => {
+const behaviorOf = (definition: ToolDefinition, services: ServiceClient): Pick<AssistantTool, 'run' | 'propose' | 'describe' | 'change'> => {
   if (definition.kind === 'query') return { run: query(definition, services) };
   return definition.confirmation ? { change: 'confirmed', run: proposal(definition, services) } : { change: 'direct', ...direct(definition, services) };
 };
