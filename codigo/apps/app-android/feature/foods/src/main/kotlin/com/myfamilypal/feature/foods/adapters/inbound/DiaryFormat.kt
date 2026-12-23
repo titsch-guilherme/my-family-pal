@@ -96,7 +96,8 @@ internal object DiaryFormat {
             return when (u.id) {
                 "gram" -> "g"
                 "milliliter" -> "mL"
-                else -> FoodsFormat.lower(u.name(locale()))
+                // "3 colheres de sopa", "2 xícaras": the universal measures take the plural too (DIV-215).
+                else -> FoodsFormat.lower(u.name(locale())).let { if (many) plural(it) else it }
             }
         }
         return measureName
