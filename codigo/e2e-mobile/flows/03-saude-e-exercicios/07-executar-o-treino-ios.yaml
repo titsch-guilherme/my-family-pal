@@ -18,7 +18,8 @@ onFlowComplete:
 #   RF-SAU-EXECUCAO-003 · C02 Remover série
 #   RF-SAU-EXECUCAO-004 · C01 Descanso automático; C02 Ajustar e pular; C09 Pausar o descanso
 #   RF-SAU-EXECUCAO-005 · C01 Ir para outro exercício; C02 Trocar na hora; C04 Pular exercício
-#   RF-SAU-EXECUCAO-007 · C01 Resumo; C03 Séries não feitas; C05 Ir ao resumo e voltar
+#   RF-SAU-EXECUCAO-007 · C01 Resumo; C03 Séries não feitas; C05 Ir ao resumo e voltar;
+#                         C06 Corrigir uma série no resumo
 #   RF-SAU-EXECUCAO-008 · C03 Atualizar as cargas alvo; C06 Voltar depois de salvar
 # Fora desta lista: "Usar 1:45 sempre" vale nas séries seguintes da sessão, mas "Atualizar o treino com essas
 # mudanças" não leva o novo descanso ao treino (DIV-230), então EXECUCAO-004 C10 fica de fora.
@@ -307,19 +308,48 @@ onFlowComplete:
 - assertVisible: "Músculos trabalhados"
 - assertVisible: "Principal"
 - assertVisible: "Auxiliar"
+# No iPhone a série é um botão que abre a correção: o nome dele traz "Corrigir a série N" antes dos valores.
 - scrollUntilVisible:
-    element: "20 kg × 8"
+    element: ".*, 20 kg × 8"
     direction: DOWN
 - assertVisible: "1RM est."
 - assertVisible:
     text: "28 kg"
-    rightOf: "20 kg × 12"
+    rightOf: ".*, 20 kg × 12"
 - assertVisible:
     text: "26,5 kg"
-    rightOf: "20 kg × 10"
+    rightOf: ".*, 20 kg × 10"
 - assertVisible:
     text: "25,5 kg"
-    rightOf: "20 kg × 8"
+    rightOf: ".*, 20 kg × 8"
+
+# Corrigir a carga da série 3 para 22 kg recalcula a série e o volume (20 × 12 + 20 × 10 + 22 × 8 = 616 kg); depois
+# volta a 20 kg, que é a carga conferida no treino salvo (EXECUCAO-007 C06).
+- tapOn: ".*, 20 kg × 8"
+- tapOn: "Série 3 · kg"
+- eraseText: 7
+- inputText: "22"
+- pressKey: Enter
+- extendedWaitUntil:
+    visible: ".*, 22 kg × 8"
+    timeout: 10000
+- scrollUntilVisible:
+    element: "616 kg"
+    direction: UP
+- scrollUntilVisible:
+    element: ".*, 22 kg × 8"
+    direction: DOWN
+- tapOn: ".*, 22 kg × 8"
+- tapOn: "Série 3 · kg"
+- eraseText: 7
+- inputText: "20"
+- pressKey: Enter
+- extendedWaitUntil:
+    visible: ".*, 20 kg × 8"
+    timeout: 10000
+- scrollUntilVisible:
+    element: "600 kg"
+    direction: UP
 
 # Salvar com as cargas de hoje como alvo: o treino passa a ter 20 kg na rosca e a série a mais da Barra fixa
 # (EXECUCAO-008 C03); voltar depois de salvar não reabre a execução nem o resumo (EXECUCAO-008 C06).
