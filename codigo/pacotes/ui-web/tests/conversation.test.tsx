@@ -133,6 +133,7 @@ describe('Composer', () => {
     fireEvent(field(), shift);
     expect(shift.defaultPrevented).toBe(false);
     fireEvent.keyDown(field(), { key: 'Enter', isComposing: true });
+    fireEvent.keyDown(field(), { key: 'Enter', keyCode: 229 }); // Safari
     expect(onSend).not.toHaveBeenCalled();
     fireEvent.keyDown(field(), { key: 'Enter' });
     expect(onSend).toHaveBeenCalledOnce();

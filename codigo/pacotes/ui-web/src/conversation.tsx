@@ -299,8 +299,9 @@ export function Composer({
     if (!blocked && !responding) onSend(value.trim());
   };
   const onKeyDown = (event: KeyboardEvent<HTMLTextAreaElement>) => {
-    // Enter that confirms a word in an input method (accents, Japanese) is not "send".
-    if (event.key !== 'Enter' || event.shiftKey || event.nativeEvent.isComposing) return;
+    // Enter that confirms a word in an input method (accents, Japanese) is not "send". Safari ends the composition
+    // before this event, so there only the key code 229 tells it apart.
+    if (event.key !== 'Enter' || event.shiftKey || event.nativeEvent.isComposing || event.keyCode === 229) return;
     event.preventDefault();
     send();
   };
