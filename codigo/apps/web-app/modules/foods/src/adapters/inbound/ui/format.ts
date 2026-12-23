@@ -3,6 +3,7 @@
 import { uiLocale } from '@mfp/web-navigation';
 import type { FoodDetail, FoodSummary, Measure } from '../../../domain/food.ts';
 import { ALLERGENS, CATEGORIES, DIETS, MEASURE_KINDS, NUTRIENTS, RESTRICTIONS } from '../../../domain/reference-names.generated.ts';
+import { foodSystem, foodUnitLabel, shownAmount } from './food-units.ts';
 
 const lang = () => uiLocale();
 
@@ -36,7 +37,14 @@ export const measureName = (m: Pick<Measure, 'kind' | 'name'>) => m.name ?? meas
 export const unitOf = (food: Pick<FoodDetail, 'state'> | Pick<FoodSummary, 'baseUnit'>) =>
   ('state' in food ? food.state === 'liquid' : food.baseUnit === 'mL') ? 'mL' : 'g';
 
-export const amount = (value: number, unit: string) => `${num(value, 2)} ${unit}`;
+/** A food amount in the unit of the preferences: "250 g", or "8,8 oz" in US (RN-ALI-ALIMENTO-011). */
+export const amount = (value: number, unit: string) =>
+  unit === 'g' || unit === 'mL'
+    ? `${num(shownAmount(value, unit), foodSystem() === 'us' ? 1 : 2)} ${foodUnitLabel(unit)}`
+    : `${num(value, 2)} ${unit}`;
+
+/** The basis of the nutrient values, always 100 g or 100 mL: the nutrients keep the unit of the label. */
+export const basis = (unit: 'g' | 'mL') => `${num(100, 0)} ${unit}`;
 
 /** "3 nov" ("Nov 3") short date of `createdAt`, in the UI language, as the prototypes write it. */
 export const shortDate = (iso: string) =>

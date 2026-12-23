@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/family/commands/AcceptMcpNotice.v1.json",
+  "title": "AcceptMcpNotice",
+  "description": "Registra o aceite do aviso do MCP, com a data e a versão do texto. Só para quem está liberado; versão que não é a vigente é recusada (ADR-0084).",
+  "x-contract": {
+    "id": "CMD-AcceptMcpNotice",
+    "service": "family",
+    "route": "POST /api/family/v1/commands/AcceptMcpNotice",
+    "authorization": "self",
+    "events": [
+      "EVT-McpNoticeAccepted"
+    ],
+    "requirements": [
+      "RF-IA-MCP-003"
+    ]
+  },
+  "x-assistant": {
+    "exposed": false,
+    "confirmation": "none"
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "noticeVersion": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Versão do texto que a pessoa leu e aceitou."
+    }
+  },
+  "required": [
+    "noticeVersion"
+  ]
+}

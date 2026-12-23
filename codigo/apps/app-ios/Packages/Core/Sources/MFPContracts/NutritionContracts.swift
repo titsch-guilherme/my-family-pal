@@ -44,6 +44,8 @@ public enum NutritionContracts {
     public static let approveWeeklyMenu = c("ApproveWeeklyMenu")
     public static let duplicateMeal = c("DuplicateMeal")
     public static let duplicateWeeklyMenu = c("DuplicateWeeklyMenu")
+    public static let getMenuSetupGuide = q("GetMenuSetupGuide")
+    public static let dismissMenuSetupGuide = c("DismissMenuSetupGuide")
 }
 
 // MARK: - Foods
@@ -348,6 +350,20 @@ public struct ApproveWeeklyMenuBody: Codable, Equatable, Sendable {
 public struct DuplicateMealBody: Codable, Equatable, Sendable {
     public let familyId: String, menuId: String, from: MenuSlotDTO, to: [MenuSlotDTO]
     public init(familyId: String, menuId: String, from: MenuSlotDTO, to: [MenuSlotDTO]) { self.familyId = familyId; self.menuId = menuId; self.from = from; self.to = to }
+}
+/// QRY-GetMenuSetupGuide (RF-ALI-CARDAPIO-013, RN-ALI-CARDAPIO-014): `step` is `targets` | `breakfast` | `lunch_dinner` | `snack`.
+public struct MenuGuideStepDTO: Codable, Equatable, Sendable {
+    public let step: String, done: Bool, count: Int, required: Int
+    public let memberId: String?
+}
+public struct MenuSetupGuideDTO: Codable, Equatable, Sendable {
+    public let visible: Bool
+    public let completedSteps: Int?
+    public let steps: [MenuGuideStepDTO]?
+}
+public struct DismissMenuSetupGuideBody: Codable, Equatable, Sendable {
+    public let familyId: String
+    public init(familyId: String) { self.familyId = familyId }
 }
 public struct DuplicateWeeklyMenuBody: Codable, Equatable, Sendable {
     public let familyId: String, sourceWeekStart: String, targetWeekStart: String, replaceExisting: Bool

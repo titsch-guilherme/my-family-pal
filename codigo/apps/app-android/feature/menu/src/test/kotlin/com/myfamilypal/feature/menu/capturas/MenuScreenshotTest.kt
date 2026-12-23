@@ -1,6 +1,8 @@
 package com.myfamilypal.feature.menu.capturas
 
 import androidx.compose.ui.test.junit4.createComposeRule
+import com.myfamilypal.feature.menu.fake.FAKE_FIRST_MENU_RECIPES
+import com.myfamilypal.feature.menu.fake.FAKE_MENU_RECIPES
 import com.myfamilypal.feature.menu.MenuScreens
 import com.myfamilypal.feature.menu.MenuWorld
 import com.myfamilypal.feature.menu.NEXT_WEEK
@@ -57,6 +59,13 @@ class MenuScreenshotTest(private val v: Variante<MenuScreens>) {
         val casos: List<Caso<MenuScreens>> = listOf(
             semana("RF-ALI-CARDAPIO-001", "cardapio-semana") { week() },
             semana("RF-ALI-CARDAPIO-001", "cardapio-vazio") { week(NEXT_WEEK) },
+            // The family that never planned a menu (the fake's FirstMenu persona over the shared world).
+            semana("RF-ALI-CARDAPIO-013", "cardapio-guia") {
+                world.state.menus = emptyMap()
+                world.state.recipes = FAKE_MENU_RECIPES.filter { it.recipeId in FAKE_FIRST_MENU_RECIPES }
+                world.state.withTargets = setOf("guilherme")
+                week()
+            },
             // r11 (DEC-337): `gerar` is generating again over the draft, from "Mais ações".
             semana("RF-ALI-CARDAPIO-006", "cardapio-gerar") {
                 world.withDraft()

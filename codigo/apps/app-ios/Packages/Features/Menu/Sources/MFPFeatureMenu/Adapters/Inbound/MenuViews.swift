@@ -8,6 +8,8 @@ import SwiftUI
 /// Where the menu leads out of Cardápio: the recipes, a new recipe, a member's targets.
 public enum MenuLink: Equatable, Sendable {
     case recipes
+    /// Receitas on a meal group (`breakfast`, `lunchAndDinner`, `snacks`): "Adicionar" of the guide (RF-ALI-CARDAPIO-013 C02).
+    case recipesOfGroup(String)
     case recipeCreate
     case targets(memberId: String)
 }
@@ -33,6 +35,30 @@ func dayLabel(_ s: MenuWeekModel.State) -> String { s.day == s.today ? T.menuDay
 func dayGroupHeading(_ s: MenuWeekModel.State) -> String {
     if let relative = MFmt.relativeDay(s.day, today: s.today), s.day != s.today { return T.menuDayGroup(relative, MFmt.dayLong(s.day)) }
     return dayLabel(s)
+}
+
+/// "1 de 4 passos feitos" (the guide's ProgressBar).
+func guideProgress(_ done: Int, _ total: Int) -> String { T.menuGuideProgress(String(done), String(total)) }
+
+/// The guide's steps with their counts and actions: "Calcular" opens the target of the first adult without one,
+/// "Adicionar" opens Receitas on the step's meal group (RF-ALI-CARDAPIO-013 C02). Without `onLink`, no action.
+func guideSteps(_ s: MenuWeekModel.State, _ guide: MenuGuide, onLink: ((MenuLink) -> Void)?) -> [MfpSetupGuideStep] {
+    let nameOf = { (id: String) in s.context.members.first { $0.memberId == id }?.displayName ?? "" }
+    return guide.steps.map { step in
+        if step.step == .targets {
+            let member = step.memberId ?? s.context.memberId
+            return MfpSetupGuideStep(step.step.rawValue, title: T.menuGuideStepTargets, meta: T.menuGuideAdults(String(step.count), String(step.required)),
+                                     done: step.done, actionTitle: onLink == nil ? nil : T.menuGuideCalculate,
+                                     actionLabel: T.menuGuideCalculateFor(nameOf(member))) { onLink?(.targets(memberId: member)) }
+        }
+        let (title, label, group): (String, String, String) = switch step.step {
+        case .breakfast: (T.menuGuideStepBreakfast, T.menuGuideAddBreakfast, "breakfast")
+        case .lunchDinner: (T.menuGuideStepLunchDinner, T.menuGuideAddLunchDinner, "lunchAndDinner")
+        default: (T.menuGuideStepSnack, T.menuGuideAddSnack, "snacks")
+        }
+        return MfpSetupGuideStep(step.step.rawValue, title: title, meta: T.menuGuideRecipes(String(step.count), String(step.required)),
+                                 done: step.done, actionTitle: onLink == nil ? nil : T.menuGuideAdd, actionLabel: label) { onLink?(.recipesOfGroup(group)) }
+    }
 }
 
 struct MenuWeekView: View {
@@ -103,6 +129,8 @@ struct MenuWeekView: View {
             switch s.menu {
             case .loading: MenuLoading()
             case .failed: MenuLoadError { Task { await model.retryWeek() } }
+            case .ready(nil) where s.canEdit && s.guide?.visible == true:
+                if let guide = s.guide { setupGuide(s, guide) }
             case .ready(nil):
                 MfpEmptyState(s.past ? T.menuEmpty : T.menuEmptyTitle, message: s.past ? nil : T.menuEmptyBody, systemImage: "calendar", module: .alimentacao) {
                     if s.canEdit {
@@ -112,6 +140,16 @@ struct MenuWeekView: View {
                 }
             case .ready(.some(let menu)): body(s, menu)
             }
+        }
+    }
+
+    /// The menu's first-use guide (RF-ALI-CARDAPIO-013, RN-ALI-CARDAPIO-014; prototype Cardapio, `guia`): the steps that
+    /// make the first menu consistent, each with its count; "Gerar cardápio" stays available with steps to do (C04).
+    private func setupGuide(_ s: MenuWeekModel.State, _ guide: MenuGuide) -> some View {
+        MfpSetupGuide(overline: T.menuGuideOverline, title: T.menuGuideTitle, body: T.menuGuideBody, steps: guideSteps(s, guide, onLink: onLink),
+                      progressText: guideProgress, doneText: T.menuGuideDoneStep,
+                      dismissTitle: T.menuGuideDismiss, onDismiss: { if !model.busy { Task { await model.dismissGuide() } } }) {
+            MfpButton(T.menuGenerate) { model.clearError(); model.sheet = .generate }.disabled(model.busy)
         }
     }
 

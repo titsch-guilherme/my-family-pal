@@ -38,6 +38,7 @@ import { MemberChips } from './MemberChips.tsx';
 /** Calendar of the plan notice (prototype Diario `futuro`). */
 const CALENDAR_PATH = 'M5 5h14v15H5zM5 9h14M9 3v4M15 3v4';
 import { useDiaryParams, useFoodDiary, useQuickItems, type DiaryParams } from './use-diary.ts';
+import { useFoodUnits } from '../food-units.ts';
 
 const NextIcon = () => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -134,6 +135,7 @@ export function DiaryPage() {
   const { context, memberId, date, today, contextQuery } = params;
   const navigate = useNavigate();
   const gateway = useFoodsGateway();
+  useFoodUnits();
   const snackbar = useSnackbar();
   const action = useFoodAction();
   const diary = useFoodDiary(context?.familyId, memberId, date);

@@ -24,7 +24,8 @@ import {
   type RecipeIngredient,
 } from '../../../domain/recipe.ts';
 import { commandErrorText } from './error-text.ts';
-import { groupName, ingredientMeasures, ingredientMeta, kcal, measureOption, num, weeksText } from './format.ts';
+import { foodAmount, groupName, ingredientMeasures, ingredientMeta, kcal, measureOption, num, weeksText } from './format.ts';
+import { storedQuantity, typedQuantity, useFoodUnits } from './food-units.ts';
 import { PlusIcon, SearchIcon } from './icons.tsx';
 import { Loading, RecipeBar } from './RecipeBar.tsx';
 import { clearDraft, loadDraft, saveDraft } from './recipe-draft.ts';
@@ -78,6 +79,7 @@ export function RecipeFormPage() {
 }
 
 function RecipeFormScreen(props: { readonly draftId: string; readonly recipeId: string | undefined; readonly initial: RecipeForm; readonly back: string; readonly title: string; readonly menuWeeks: readonly string[] }) {
+  useFoodUnits();
   const { draftId, recipeId, back, title } = props;
   const navigate = useNavigate();
   const gateway = useRecipesGateway();
@@ -269,7 +271,7 @@ function IngredientSearch(props: { readonly onBack: () => void; readonly onChoos
             <FoodItem
               key={f.foodId}
               name={f.name}
-              meta={t.recipes.foodLine(sourceName(f.source), `${num(f.baseAmount ?? 100, 0)} ${f.baseUnit ?? 'g'}`, kcal(f.perDefault.kcal))}
+              meta={t.recipes.foodLine(sourceName(f.source), foodAmount(f.baseAmount ?? 100, f.baseUnit ?? 'g', 0), kcal(f.perDefault.kcal))}
               badges={f.verified ? <FoodBadge kind="verified">{t.foods.verified}</FoodBadge> : null}
               macrosLabel={t.nutrition.macros}
               macros={foodMacros(f.perDefault)}
@@ -314,10 +316,14 @@ function QuantityForm(props: { readonly food: FoodDetail; readonly editing: Reci
   const measures = ingredientMeasures(food);
   const preferred = editing?.measureId ?? food.defaultMeasureId ?? (unit === 'mL' ? 'milliliter' : 'gram');
   const [measureId, setMeasureId] = useState(measures.some((m) => m.measureId === preferred) ? preferred : measures[0]!.measureId);
-  const [quantity, setQuantity] = useState(editing ? String(editing.quantity).replace('.', ',') : '');
+  useFoodUnits();
+  // Grams and millilitres are typed in oz and fl oz in US, and kept in g and mL (RN-ALI-ALIMENTO-011).
+  const initialText = editing ? num(typedQuantity(editing.quantity, editing.measureId), 2) : '';
+  const [quantity, setQuantity] = useState(initialText);
   const [tried, setTried] = useState(false);
   const measure = measures.find((m) => m.measureId === measureId)!;
-  const q = parseQuantity(quantity);
+  const typed = parseQuantity(quantity);
+  const q = typed === null ? null : editing && quantity === initialText && measureId === editing.measureId ? editing.quantity : storedQuantity(typed, measureId);
   const computed = q === null ? null : ingredientValues(food, measure, q);
 
   const done = () => {
@@ -354,7 +360,7 @@ function QuantityForm(props: { readonly food: FoodDetail; readonly editing: Reci
     >
       <FoodItem
         name={food.name}
-        meta={t.recipes.foodLine(sourceName(food.source), `100 ${unit}`, kcal(food.per100.kcal))}
+        meta={t.recipes.foodLine(sourceName(food.source), `${num(100, 0)} ${unit}`, kcal(food.per100.kcal))}
         badges={food.verified ? <FoodBadge kind="verified">{t.foods.verified}</FoodBadge> : null}
         macrosLabel={t.nutrition.macros}
         macros={foodMacros(food.per100)}
@@ -366,7 +372,7 @@ function QuantityForm(props: { readonly food: FoodDetail; readonly editing: Reci
       </div>
       {computed ? (
         <p className="mfp-nutri-note">
-          {t.recipes.ingredientValues(`${num(computed.baseAmount, 1)} ${unit}`, kcal(computed.values.kcal), num(computed.values.carbsG, 0), num(computed.values.proteinG, 0), num(computed.values.fatG, 0))}
+          {t.recipes.ingredientValues(foodAmount(computed.baseAmount, unit), kcal(computed.values.kcal), num(computed.values.carbsG, 0), num(computed.values.proteinG, 0), num(computed.values.fatG, 0))}
         </p>
       ) : null}
     </Screen>

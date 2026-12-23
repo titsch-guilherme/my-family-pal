@@ -60,6 +60,9 @@ Nomes conforme `RN-IDF-MEMBRO-001` e `00-visao/glossario`: o membro tem **tipo**
 | `CMD-ConfirmPasswordReset` | sem login (o código vem por e-mail, pedido com `CMD-RequestPasswordCode`); só com o toggle ligado | `email`, `code` (6 dígitos), `password` | nenhum (troca a senha no pool e encerra as sessões, `RN-IDF-SENHA-013`) | não exposto | `RF-IDF-SENHA-004`, `-005`, `-009` |
 | `CMD-ChangePassword` | qualquer conta logada com senha (o serviço repassa o access token ao Cognito); só com o toggle ligado | `currentPassword`, `newPassword` | nenhum (troca a senha no pool e encerra as sessões; o app entra de novo com a senha nova) | não exposto | `RF-IDF-SENHA-005`, `-007`, `-009` |
 | `CMD-UpdateMyPreferences` | `self` (também pelo assistente, só as próprias; ADR-0082 §4) | Só os campos que mudaram, cada um com `updatedAt` do aparelho: `navigationOrder`, `homeShortcuts` (até 4), `firstStepsDismissed`, `language` (`en-US`, `pt-BR` ou `null`), `units` (um objeto com os quatro grupos, ou `null`; ADR-0082), `notices` (dispensar ou desfazer, por chave) | `EVT-UserPreferencesUpdated` (só se algo mudou; vale a mais recente por campo, ADR-0070) | `update_my_preferences` | RF-INI-PASSOS-003, RF-INI-RESUMO-002, RF-INI-ATALHO-002, RF-INI-ATALHO-003, RF-APP-NAV-010, RF-IDF-MEMBRO-011, RF-IDF-MEMBRO-012 |
+| `CMD-AcceptMcpNotice` | `self`, só membro liberado (ADR-0084) | `noticeVersion` | `EVT-McpNoticeAccepted` | não exposto | RF-IA-MCP-003 |
+| `CMD-WithdrawMcpNotice` | `self` | nenhum | `EVT-McpNoticeWithdrawn`, `EVT-McpClientDisconnected` (um por cliente) | não exposto | RF-IA-MCP-003 |
+| `CMD-DisconnectMcpClient` | `self` | `connectionId` | `EVT-McpClientDisconnected` | não exposto | RF-IA-MCP-007 |
 
 Regras de domínio que o handler garante:
 - Convite: token aleatório de alta entropia (≥ 128 bits), guardado **como hash** para busca; uso único (`RN-IDF-CONVITE-008`); validade de 7 dias (`RN-IDF-CONVITE-007`, (decidido em 2026-12-07, PQ-020)); `invitedName` aparece para o convidado; no máximo um convite válido por pendente ou perfil de dependente (`RN-IDF-CONVITE-009`).
@@ -79,6 +82,7 @@ Regras de domínio que o handler garante:
 | `QRY-GetInviteShareLink` | `admin` (join); `guardian` (link) | O link **vigente** de um convite válido, para compartilhar de novo sem mudar a validade (`RN-IDF-CONVITE-010`) | `share_invite_again` (+ ação "Compartilhar" no dispositivo) | RF-IDF-CONVITE-006 |
 | `QRY-GetInvitePreview` | `anon+token` | Nome da família, primeiro nome de quem convidou, `invitedName`, estado (`valid`/`unavailable`) | não exposto | RF-IDF-CONVITE-009, -011 |
 | `QRY-GetMyPreferences` | `self` | Preferências do próprio usuário com o momento de cada uma e as chaves dos avisos dispensados (ADR-0070), inclusive idioma e unidades (ADR-0082) | `get_my_preferences` | RF-INI-PASSOS-003, RF-INI-RESUMO-002, RF-INI-ATALHO-002, RF-INI-ATALHO-003, RF-APP-NAV-010, RF-IDF-MEMBRO-011, RF-IDF-MEMBRO-012 |
+| `QRY-GetMyMcpAccess` | `self` | `access` e, só para quem foi liberado, `serverUrl`, `notice` e `clients` (ADR-0084) | não exposto | RF-IA-MCP-001, -002, -003, -007 |
 
 - `QRY-GetInvitePreview` é a única query sem login: rota pública com limite de taxa no WAF, resposta mínima e a **mesma** resposta para token expirado, usado, cancelado ou inexistente (`RN-IDF-CONVITE-015`; evita enumeração).
 - `share_invite_again` não altera estado; por isso é uma query, não um command. Para devolver o **mesmo** link, o serviço precisa recuperar o token; hoje ele é guardado só como hash (`03-arquitetura/01-sistema/04-dados`). Decidido ([ADR-0041](../02-decisoes-adr/0041-token-de-convite-cifrado-com-kms.md)): o serviço guarda também o token cifrado com a chave KMS do serviço (nunca em claro, nunca em evento ou log), decifrado só por esta query.
@@ -95,6 +99,9 @@ Regras de domínio que o handler garante:
 | `EVT-UserAccountRegistered` | Primeiro login | `userId` | projeções do próprio serviço |
 | `EVT-UserTermsAccepted` | Conta existente aceita a versão vigente dos termos (nova versão pede novo aceite, RN-IDF-AUTH-011) | `userId`, `termsVersion` | projeções do próprio serviço |
 | `EVT-UserPreferencesUpdated` | Preferências do usuário alteradas (`CMD-UpdateMyPreferences`) | `userId`, `changedFields` (sem os valores) | projeções do próprio serviço |
+| `EVT-McpNoticeAccepted` | Membro aceitou o aviso do MCP | `familyId`, `memberId`, `userId`, `noticeVersion` | projeções do próprio serviço |
+| `EVT-McpNoticeWithdrawn` | Membro retirou o aceite | `familyId`, `memberId`, `userId` | projeções do próprio serviço |
+| `EVT-McpClientDisconnected` | Cliente de IA desconectado pela pessoa, pela retirada do aceite ou pelo fim da liberação | `familyId`, `memberId`, `userId`, `connectionId`, `cause` | projeções do próprio serviço |
 | `EVT-FamilyCreated` | Família criada | `familyId`, `name`, `createdBy` | alimentação, saúde (provisionam espaço da família) |
 | `EVT-FamilyRenamed` | Nome alterado | `familyId`, `name` | projeções |
 | `EVT-FamilyDeleted` | Único adulto ativo saiu (`RN-IDF-FAMILIA-009`) | `familyId` | todos os serviços e `api-agente` (excluem os dados da família conforme `RNF-PRIV-006`) |

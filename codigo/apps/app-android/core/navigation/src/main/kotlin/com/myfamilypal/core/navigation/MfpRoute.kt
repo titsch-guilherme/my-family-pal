@@ -67,7 +67,11 @@ sealed interface MfpRoute : NavKey {
     @Serializable data class Restrictions(val memberId: String) : MfpRoute
     @Serializable data class RestrictionsDiet(val memberId: String) : MfpRoute
     @Serializable data class RestrictionsAllergies(val memberId: String) : MfpRoute
-    @Serializable data object Recipes : MfpRoute
+    /**
+     * Receitas da família; `meal` abre a lista no grupo de refeições (`breakfast`, `lunchAndDinner`, `snacks`), como o
+     * `?meal=` do web (RF-ALI-CARDAPIO-013 C02, o guia do cardápio). Sem `meal` é a seção.
+     */
+    @Serializable data class Recipes(val meal: String? = null) : MfpRoute
 
     /** Receitas da família (módulo 02): detalhe, criação e edição. */
     @Serializable data class RecipeDetail(val recipeId: String) : MfpRoute

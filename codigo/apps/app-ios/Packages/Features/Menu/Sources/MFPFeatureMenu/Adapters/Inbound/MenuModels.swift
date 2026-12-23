@@ -109,6 +109,8 @@ public final class MenuWeekModel: MenuCommandModel {
         public var day: MenuDay
         public var menu: Load<WeeklyMenu?>
         public var generating = false
+        /// The first-use guide, read when the week has no menu and the member can edit (RF-ALI-CARDAPIO-013).
+        public var guide: MenuGuide?
         public var past: Bool { MenuRules.isPastWeek(weekStart, today: today) }
         public var canEdit: Bool { context.canEdit && !past }
         /// "Repetir esta semana" on a past week copies it into the week of today.
@@ -169,8 +171,11 @@ public final class MenuWeekModel: MenuCommandModel {
         guard let s = current else { return }
         let result: Load<WeeklyMenu?>
         do { result = .ready(try await useCases.week(s.context, weekStart)) } catch { result = .failed(asMenuError(error)) }
+        // The guide only shows in place of the empty week; a guide that fails to load leaves the empty state.
+        var guide: MenuGuide?
+        if case .ready(nil) = result, s.context.canEdit { guide = try? await useCases.guide(s.context) }
         guard current?.weekStart == weekStart else { return }
-        update { $0.menu = result }
+        update { $0.menu = result; $0.guide = guide }
     }
 
     func reloadWeek() async {
@@ -226,6 +231,12 @@ public final class MenuWeekModel: MenuCommandModel {
         if ok { await fetch(s.weekStart) }
         update { $0.generating = false }
         return ok ? .generated(s.weekStart) : nil
+    }
+
+    /// "Dispensar" (RF-ALI-CARDAPIO-013 C05): the guide leaves for this member; the empty week stays.
+    public func dismissGuide() async {
+        guard let s = current else { return }
+        if await run({ try await useCases.dismissGuide(s.context) }) { update { $0.guide = nil } }
     }
 
     @discardableResult

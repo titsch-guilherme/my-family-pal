@@ -956,10 +956,12 @@
       "descricao": "Tela de entrada (convite recebido) sem barra, rail nem gaveta",
       "plataformas": [
         "web",
+        "and",
         "ios"
       ],
       "so_evidencia": [
         "web",
+        "and",
         "ios"
       ],
       "web": {

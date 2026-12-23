@@ -3,7 +3,7 @@ id: REV-IA
 status: ativo
 deriva_de: [01-requisitos-funcionais/04-assistente-ia, 10-revisoes-de-requisitos/README.md]
 afeta: [01-requisitos-funcionais/04-assistente-ia, 05-design, 03-arquitetura/01-sistema/02-decisoes-adr]
-atualizado: 2026-12-14
+atualizado: 2026-12-22
 ---
 
 # Revisões — 04-assistente-ia (`04-assistente-ia`)
@@ -16,28 +16,28 @@ Registro das auditorias de prontidão e das rodadas de revisão holística do m�
 
 <!-- gerado:inicio -->
 
-_Seção gerada por `revisao_requisitos.py` em 2026-12-14T15:14:03. Não edite à mão._
+_Seção gerada por `revisao_requisitos.py` em 2026-12-22T21:14:45. Não edite à mão._
 
-## Prontidão atual (2026-12-14)
+## Prontidão atual (2026-12-22)
 
-**50 de 51 RFs prontos para desenvolvimento (98.0%)**; 1 artefatos bloqueando.
+**59 de 59 RFs prontos para desenvolvimento (100.0%)**; 0 artefatos bloqueando.
 
 | Tipo | Total | Aprovados | Rejeitados na revisão |
 |---|---|---|---|
-| Requisito | 51 | 51 | 0 |
-| Pergunta em aberto | 25 | 25 | 0 |
-| ADR | 24 | 24 | 0 |
-| Componente | 22 | 22 | 0 |
-| Tela | 3 | 3 | 0 |
+| Requisito | 59 | 59 | 0 |
+| Pergunta em aberto | 34 | 34 | 0 |
+| ADR | 25 | 25 | 0 |
+| Componente | 25 | 25 | 0 |
+| Tela | 4 | 4 | 0 |
 
 Principais bloqueios:
 
-- Telas da capacidade conversacao (não desenhadas) — ausentes (1 RF)
 
 ## Auditorias
 
 | Data | RFs prontos | % | Bloqueios | Relatório |
 |---|---|---|---|---|
+| 2026-12-22 | 59 / 59 | 100.0% | 0 | [2026-12-22-auditoria.html](auditorias/2026-12-22-auditoria.html) |
 | 2026-12-14 | 50 / 50 | 100.0% | 0 | [2026-12-14-auditoria.html](auditorias/2026-12-14-auditoria.html) |
 | 2026-12-12 | 0 / 37 | 0.0% | 28 | [2026-12-12-auditoria.html](auditorias/2026-12-12-auditoria.html) |
 
@@ -45,6 +45,10 @@ Principais bloqueios:
 
 | Rodada | Gerada | Registrada | Revisor | Aprovados | Rejeitados | Pendentes |
 |---|---|---|---|---|---|---|
+| [2026-12-22-r11](revisoes/2026-12-22-r11/) | 2026-12-22 | 2026-12-22 | Guilherme | 6 | 0 | 0 |
+| [2026-12-22-r10](revisoes/2026-12-22-r10/) | 2026-12-22 | 2026-12-22 | Guilherme | 3 | 0 | 0 |
+| [2026-12-22-r09](revisoes/2026-12-22-r09/) | 2026-12-22 | 2026-12-22 | Guilherme | 14 | 0 | 0 |
+| [2026-12-22-r08](revisoes/2026-12-22-r08/) | 2026-12-22 | 2026-12-22 | Guilherme | 24 | 0 | 0 |
 | [2026-12-14-r07](revisoes/2026-12-14-r07/) | 2026-12-14 | 2026-12-14 | Guilherme | 4 | 0 | 0 |
 | [2026-12-13-r04](revisoes/2026-12-13-r04/) | 2026-12-13 | 2026-12-13 | Guilherme | 50 | 0 | 0 |
 | [2026-12-13-r03](revisoes/2026-12-13-r03/) | 2026-12-13 | 2026-12-13 | Guilherme | 2 | 0 | 0 |

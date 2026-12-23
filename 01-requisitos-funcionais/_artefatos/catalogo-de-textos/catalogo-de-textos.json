@@ -7547,8 +7547,8 @@
       ]
     },
     "targets.estimate": {
-      "en-US": "Estimated energy use {total} kcal a day ({resting} at rest × {factor}, {level}), minus {deficit} kcal for the pace ({pace}% of {weight} kg = {kgPerWeek} kg a week)",
-      "pt-BR": "Gasto estimado {total} kcal por dia ({resting} em repouso × {factor}, {level}), menos {deficit} kcal pelo ritmo ({pace}% de {weight} kg = {kgPerWeek} kg por semana)",
+      "en-US": "Estimated energy use {total} kcal a day ({resting} at rest × {factor}, {level}), minus {deficit} kcal for the pace ({pace}% of {weight} {unit} = {perWeek} {unit} a week)",
+      "pt-BR": "Gasto estimado {total} kcal por dia ({resting} em repouso × {factor}, {level}), menos {deficit} kcal pelo ritmo ({pace}% de {weight} {unit} = {perWeek} {unit} por semana)",
       "parametros": [
         "total",
         "resting",
@@ -7557,7 +7557,8 @@
         "deficit",
         "pace",
         "weight",
-        "kgPerWeek"
+        "perWeek",
+        "unit"
       ],
       "destinos": [
         "android:foods",
@@ -7593,12 +7594,13 @@
       ]
     },
     "targets.staleBanner": {
-      "en-US": "Your suggested target used your weight from {date} ({oldWeight} kg). Today's record is {newWeight} kg. Recalculate?",
-      "pt-BR": "Sua meta sugerida usou o peso de {date} ({oldWeight} kg). Hoje o registro é {newWeight} kg. Quer recalcular?",
+      "en-US": "Your suggested target used your weight from {date} ({oldWeight} {unit}). Today's record is {newWeight} {unit}. Recalculate?",
+      "pt-BR": "Sua meta sugerida usou o peso de {date} ({oldWeight} {unit}). Hoje o registro é {newWeight} {unit}. Quer recalcular?",
       "parametros": [
         "date",
         "oldWeight",
-        "newWeight"
+        "newWeight",
+        "unit"
       ],
       "destinos": [
         "android:foods",
@@ -8591,6 +8593,46 @@
         "ios:menu",
         "web:menu"
       ]
+    },
+    "nutrition.unitOz": {
+      "en-US": "oz",
+      "pt-BR": "oz",
+      "destinos": [
+        "web:foods",
+        "web:recipes",
+        "web:menu"
+      ],
+      "nota": "Onças: quantidade de alimento sólido no sistema dos EUA (RN-ALI-ALIMENTO-011, RN-IDF-MEMBRO-019)."
+    },
+    "nutrition.unitFlOz": {
+      "en-US": "fl oz",
+      "pt-BR": "fl oz",
+      "destinos": [
+        "web:foods",
+        "web:recipes",
+        "web:menu"
+      ],
+      "nota": "Onças fluidas: quantidade de líquido no sistema dos EUA (RN-ALI-ALIMENTO-011, RN-IDF-MEMBRO-019)."
+    },
+    "nutrition.ounces": {
+      "en-US": "ounces",
+      "pt-BR": "onças",
+      "destinos": [
+        "web:foods",
+        "web:recipes",
+        "web:menu"
+      ],
+      "nota": "Nome da medida universal de massa no sistema dos EUA, na lista de medidas (no métrico, gramas)."
+    },
+    "nutrition.fluidOunces": {
+      "en-US": "fluid ounces",
+      "pt-BR": "onças fluidas",
+      "destinos": [
+        "web:foods",
+        "web:recipes",
+        "web:menu"
+      ],
+      "nota": "Nome da medida universal de volume no sistema dos EUA, na lista de medidas (no métrico, mililitros)."
     },
     "nutrition.serving": {
       "en-US": "serving",
@@ -10307,6 +10349,36 @@
         "date"
       ]
     },
+    "assistant.paused.title": {
+      "en-US": "Assistant paused",
+      "pt-BR": "Assistente pausado",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.paused.bodyUntil": {
+      "en-US": "The assistant is back on {date}. The rest of the app keeps working.",
+      "pt-BR": "O assistente volta em {date}. As telas do app continuam funcionando.",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ],
+      "parametros": [
+        "date"
+      ]
+    },
+    "assistant.paused.body": {
+      "en-US": "The rest of the app keeps working. Questions: support@my-family-pal.com",
+      "pt-BR": "As telas do app continuam funcionando. Dúvidas: support@my-family-pal.com",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
     "assistant.unavailable.title": {
       "en-US": "Assistant unavailable right now",
       "pt-BR": "Assistente indisponível no momento",
@@ -10700,6 +10772,340 @@
       ],
       "parametros": [
         "name"
+      ]
+    },
+    "assistant.actions.viaClient": {
+      "en-US": "via {client}",
+      "pt-BR": "pelo {client}",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ],
+      "parametros": [
+        "client"
+      ]
+    },
+    "assistant.mcp.title": {
+      "en-US": "Connect another AI",
+      "pt-BR": "Conectar outra IA",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.mcp.noticeTitle": {
+      "en-US": "Before you connect",
+      "pt-BR": "Antes de conectar",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.mcp.noticeIntro": {
+      "en-US": "You can use My Family Pal from another AI app, such as Claude. Here is what that means:",
+      "pt-BR": "Você pode usar o My Family Pal em outro app de IA, como o Claude. Veja o que isso significa:",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.mcp.noticeData": {
+      "en-US": "The AI app receives the data you look up through it, including health data and data about your dependents.",
+      "pt-BR": "O app de IA recebe os dados que você consultar por ele, inclusive os de saúde e os dos dependentes.",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.mcp.noticeContract": {
+      "en-US": "How it uses that data is covered by your agreement with that app, not by ours.",
+      "pt-BR": "O uso desses dados segue o seu contrato com esse app, e não o nosso.",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.mcp.noticeActions": {
+      "en-US": "It can also change data on your behalf, always with your permissions.",
+      "pt-BR": "Ele também pode alterar dados em seu nome, sempre com as suas permissões.",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.mcp.noticeRevoke": {
+      "en-US": "You can disconnect at any time.",
+      "pt-BR": "Você pode desconectar quando quiser.",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.mcp.accept": {
+      "en-US": "I understand and want to connect",
+      "pt-BR": "Entendi e quero conectar",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.mcp.acceptedOn": {
+      "en-US": "You accepted the notice on {date}",
+      "pt-BR": "Você aceitou o aviso em {date}",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ],
+      "parametros": [
+        "date"
+      ]
+    },
+    "assistant.mcp.updatedTitle": {
+      "en-US": "The notice has changed",
+      "pt-BR": "O aviso mudou",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.mcp.updatedBody": {
+      "en-US": "Read and accept the new text so your AI app can work again.",
+      "pt-BR": "Leia e aceite o texto novo para o seu app de IA voltar a funcionar.",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.mcp.howTitle": {
+      "en-US": "How to connect",
+      "pt-BR": "Como conectar",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.mcp.address": {
+      "en-US": "Server address (MCP)",
+      "pt-BR": "Endereço do servidor (MCP)",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.mcp.copy": {
+      "en-US": "Copy address",
+      "pt-BR": "Copiar endereço",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.mcp.copied": {
+      "en-US": "Address copied",
+      "pt-BR": "Endereço copiado",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.mcp.step1": {
+      "en-US": "In Claude, on a computer, open the connectors page.",
+      "pt-BR": "No Claude, no computador, abra a página de conectores.",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.mcp.step2": {
+      "en-US": "Add a custom connector and paste the address.",
+      "pt-BR": "Adicione um conector personalizado e cole o endereço.",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.mcp.step3": {
+      "en-US": "Sign in with the account you use in My Family Pal.",
+      "pt-BR": "Entre com a conta que você usa no My Family Pal.",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.mcp.clientsTitle": {
+      "en-US": "Connected apps",
+      "pt-BR": "Apps conectados",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.mcp.clientsEmpty": {
+      "en-US": "No connected apps",
+      "pt-BR": "Nenhum app conectado",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.mcp.clientsEmptyBody": {
+      "en-US": "Follow the steps above to connect your first one.",
+      "pt-BR": "Siga os passos acima para conectar o primeiro.",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.mcp.clientMeta": {
+      "en-US": "Connected on {date} · last used {lastUse}",
+      "pt-BR": "Conectado em {date} · último uso: {lastUse}",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ],
+      "parametros": [
+        "date",
+        "lastUse"
+      ]
+    },
+    "assistant.mcp.disconnect": {
+      "en-US": "Disconnect",
+      "pt-BR": "Desconectar",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.mcp.disconnectTitle": {
+      "en-US": "Disconnect {client}?",
+      "pt-BR": "Desconectar {client}?",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ],
+      "parametros": [
+        "client"
+      ]
+    },
+    "assistant.mcp.disconnectBody": {
+      "en-US": "It can no longer see or change your data. You can connect it again at any time.",
+      "pt-BR": "Ele deixa de ver e alterar os seus dados. Você pode conectar de novo quando quiser.",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.mcp.disconnected": {
+      "en-US": "{client} disconnected",
+      "pt-BR": "{client} desconectado",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ],
+      "parametros": [
+        "client"
+      ]
+    },
+    "assistant.mcp.withdraw": {
+      "en-US": "Withdraw acceptance",
+      "pt-BR": "Retirar o aceite",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.mcp.withdrawTitle": {
+      "en-US": "Withdraw your acceptance?",
+      "pt-BR": "Retirar o aceite do aviso?",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.mcp.withdrawBody": {
+      "en-US": "Every connected AI app stops working. To use them again, accept the notice and reconnect.",
+      "pt-BR": "Todos os apps de IA conectados param de funcionar. Para voltar a usar, aceite o aviso e conecte de novo.",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.mcp.withdrawConfirm": {
+      "en-US": "Withdraw and disconnect",
+      "pt-BR": "Retirar e desconectar",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.mcp.withdrawn": {
+      "en-US": "Acceptance withdrawn. Apps disconnected.",
+      "pt-BR": "Aceite retirado. Apps desconectados.",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.mcp.noAccessTitle": {
+      "en-US": "Access not enabled",
+      "pt-BR": "Acesso não liberado",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.mcp.noAccessBody": {
+      "en-US": "Our team enables connections to another AI one person at a time. Questions? Write to {email}.",
+      "pt-BR": "A nossa equipe libera a conexão com outra IA, uma pessoa por vez. Dúvidas? Escreva para {email}.",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ],
+      "parametros": [
+        "email"
+      ]
+    },
+    "assistant.mcp.contact": {
+      "en-US": "Contact support",
+      "pt-BR": "Falar com o suporte",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
       ]
     },
     "assistant.card.draft": {
@@ -12401,41 +12807,51 @@
       "en-US": "First steps",
       "pt-BR": "Primeiros passos",
       "destinos": [
+        "android:menu",
+        "ios:menu",
         "web:menu"
       ],
-      "nota": "Guia de primeiro uso do cardápio (RF-ALI-CARDAPIO-013, RN-ALI-CARDAPIO-014; protótipo Cardapio, estado guia). Android e iPhone entram no PR de cada plataforma."
+      "nota": "Guia de primeiro uso do cardápio (RF-ALI-CARDAPIO-013, RN-ALI-CARDAPIO-014; protótipo Cardapio, estado guia)."
     },
     "menu.guide.title": {
       "en-US": "Set up your first menu",
       "pt-BR": "Prepare o primeiro cardápio",
       "destinos": [
+        "android:menu",
+        "ios:menu",
         "web:menu"
       ],
-      "nota": "Guia de primeiro uso do cardápio (RF-ALI-CARDAPIO-013, RN-ALI-CARDAPIO-014; protótipo Cardapio, estado guia). Android e iPhone entram no PR de cada plataforma."
+      "nota": "Guia de primeiro uso do cardápio (RF-ALI-CARDAPIO-013, RN-ALI-CARDAPIO-014; protótipo Cardapio, estado guia)."
     },
     "menu.guide.body": {
       "en-US": "With each adult's target and a few recipes per meal, the menu comes out with no empty meals.",
       "pt-BR": "Com a meta de cada adulto e algumas receitas por refeição, o cardápio sai sem refeições vazias.",
       "destinos": [
+        "android:menu",
+        "ios:menu",
         "web:menu"
       ],
-      "nota": "Guia de primeiro uso do cardápio (RF-ALI-CARDAPIO-013, RN-ALI-CARDAPIO-014; protótipo Cardapio, estado guia). Android e iPhone entram no PR de cada plataforma."
+      "nota": "Guia de primeiro uso do cardápio (RF-ALI-CARDAPIO-013, RN-ALI-CARDAPIO-014; protótipo Cardapio, estado guia)."
     },
     "menu.guide.dismiss": {
       "en-US": "Dismiss",
       "pt-BR": "Dispensar",
       "destinos": [
+        "android:menu",
+        "ios:menu",
         "web:menu"
       ],
-      "nota": "Guia de primeiro uso do cardápio (RF-ALI-CARDAPIO-013, RN-ALI-CARDAPIO-014; protótipo Cardapio, estado guia). Android e iPhone entram no PR de cada plataforma."
+      "nota": "Guia de primeiro uso do cardápio (RF-ALI-CARDAPIO-013, RN-ALI-CARDAPIO-014; protótipo Cardapio, estado guia)."
     },
     "menu.guide.progressLabel": {
       "en-US": "Guide progress",
       "pt-BR": "Progresso do guia",
       "destinos": [
+        "android:menu",
+        "ios:menu",
         "web:menu"
       ],
-      "nota": "Guia de primeiro uso do cardápio (RF-ALI-CARDAPIO-013, RN-ALI-CARDAPIO-014; protótipo Cardapio, estado guia). Android e iPhone entram no PR de cada plataforma."
+      "nota": "Guia de primeiro uso do cardápio (RF-ALI-CARDAPIO-013, RN-ALI-CARDAPIO-014; protótipo Cardapio, estado guia)."
     },
     "menu.guide.progress": {
       "en-US": "{done} of {total} steps done",
@@ -12445,49 +12861,61 @@
         "total"
       ],
       "destinos": [
+        "android:menu",
+        "ios:menu",
         "web:menu"
       ],
-      "nota": "Guia de primeiro uso do cardápio (RF-ALI-CARDAPIO-013, RN-ALI-CARDAPIO-014; protótipo Cardapio, estado guia). Android e iPhone entram no PR de cada plataforma."
+      "nota": "Guia de primeiro uso do cardápio (RF-ALI-CARDAPIO-013, RN-ALI-CARDAPIO-014; protótipo Cardapio, estado guia)."
     },
     "menu.guide.doneStep": {
       "en-US": "Done. ",
       "pt-BR": "Feito. ",
       "destinos": [
+        "android:menu",
+        "ios:menu",
         "web:menu"
       ],
-      "nota": "Guia de primeiro uso do cardápio (RF-ALI-CARDAPIO-013, RN-ALI-CARDAPIO-014; protótipo Cardapio, estado guia). Android e iPhone entram no PR de cada plataforma."
+      "nota": "Guia de primeiro uso do cardápio (RF-ALI-CARDAPIO-013, RN-ALI-CARDAPIO-014; protótipo Cardapio, estado guia)."
     },
     "menu.guide.stepTargets": {
       "en-US": "Each adult's target",
       "pt-BR": "Meta de cada adulto",
       "destinos": [
+        "android:menu",
+        "ios:menu",
         "web:menu"
       ],
-      "nota": "Guia de primeiro uso do cardápio (RF-ALI-CARDAPIO-013, RN-ALI-CARDAPIO-014; protótipo Cardapio, estado guia). Android e iPhone entram no PR de cada plataforma."
+      "nota": "Guia de primeiro uso do cardápio (RF-ALI-CARDAPIO-013, RN-ALI-CARDAPIO-014; protótipo Cardapio, estado guia)."
     },
     "menu.guide.stepBreakfast": {
       "en-US": "Breakfast recipes",
       "pt-BR": "Receitas de café da manhã",
       "destinos": [
+        "android:menu",
+        "ios:menu",
         "web:menu"
       ],
-      "nota": "Guia de primeiro uso do cardápio (RF-ALI-CARDAPIO-013, RN-ALI-CARDAPIO-014; protótipo Cardapio, estado guia). Android e iPhone entram no PR de cada plataforma."
+      "nota": "Guia de primeiro uso do cardápio (RF-ALI-CARDAPIO-013, RN-ALI-CARDAPIO-014; protótipo Cardapio, estado guia)."
     },
     "menu.guide.stepLunchDinner": {
       "en-US": "Lunch and dinner recipes",
       "pt-BR": "Receitas de almoço e jantar",
       "destinos": [
+        "android:menu",
+        "ios:menu",
         "web:menu"
       ],
-      "nota": "Guia de primeiro uso do cardápio (RF-ALI-CARDAPIO-013, RN-ALI-CARDAPIO-014; protótipo Cardapio, estado guia). Android e iPhone entram no PR de cada plataforma."
+      "nota": "Guia de primeiro uso do cardápio (RF-ALI-CARDAPIO-013, RN-ALI-CARDAPIO-014; protótipo Cardapio, estado guia)."
     },
     "menu.guide.stepSnack": {
       "en-US": "Snack recipes",
       "pt-BR": "Receitas de lanche",
       "destinos": [
+        "android:menu",
+        "ios:menu",
         "web:menu"
       ],
-      "nota": "Guia de primeiro uso do cardápio (RF-ALI-CARDAPIO-013, RN-ALI-CARDAPIO-014; protótipo Cardapio, estado guia). Android e iPhone entram no PR de cada plataforma."
+      "nota": "Guia de primeiro uso do cardápio (RF-ALI-CARDAPIO-013, RN-ALI-CARDAPIO-014; protótipo Cardapio, estado guia)."
     },
     "menu.guide.adults": {
       "en-US": "{count} of {total} adults",
@@ -12497,9 +12925,11 @@
         "total"
       ],
       "destinos": [
+        "android:menu",
+        "ios:menu",
         "web:menu"
       ],
-      "nota": "Guia de primeiro uso do cardápio (RF-ALI-CARDAPIO-013, RN-ALI-CARDAPIO-014; protótipo Cardapio, estado guia). Android e iPhone entram no PR de cada plataforma."
+      "nota": "Guia de primeiro uso do cardápio (RF-ALI-CARDAPIO-013, RN-ALI-CARDAPIO-014; protótipo Cardapio, estado guia)."
     },
     "menu.guide.recipes": {
       "en-US": "{count} of {total} recipes",
@@ -12509,17 +12939,21 @@
         "total"
       ],
       "destinos": [
+        "android:menu",
+        "ios:menu",
         "web:menu"
       ],
-      "nota": "Guia de primeiro uso do cardápio (RF-ALI-CARDAPIO-013, RN-ALI-CARDAPIO-014; protótipo Cardapio, estado guia). Android e iPhone entram no PR de cada plataforma."
+      "nota": "Guia de primeiro uso do cardápio (RF-ALI-CARDAPIO-013, RN-ALI-CARDAPIO-014; protótipo Cardapio, estado guia)."
     },
     "menu.guide.calculate": {
       "en-US": "Calculate",
       "pt-BR": "Calcular",
       "destinos": [
+        "android:menu",
+        "ios:menu",
         "web:menu"
       ],
-      "nota": "Guia de primeiro uso do cardápio (RF-ALI-CARDAPIO-013, RN-ALI-CARDAPIO-014; protótipo Cardapio, estado guia). Android e iPhone entram no PR de cada plataforma."
+      "nota": "Guia de primeiro uso do cardápio (RF-ALI-CARDAPIO-013, RN-ALI-CARDAPIO-014; protótipo Cardapio, estado guia)."
     },
     "menu.guide.calculateFor": {
       "en-US": "Calculate {name}'s target",
@@ -12528,41 +12962,51 @@
         "name"
       ],
       "destinos": [
+        "android:menu",
+        "ios:menu",
         "web:menu"
       ],
-      "nota": "Guia de primeiro uso do cardápio (RF-ALI-CARDAPIO-013, RN-ALI-CARDAPIO-014; protótipo Cardapio, estado guia). Android e iPhone entram no PR de cada plataforma."
+      "nota": "Guia de primeiro uso do cardápio (RF-ALI-CARDAPIO-013, RN-ALI-CARDAPIO-014; protótipo Cardapio, estado guia)."
     },
     "menu.guide.add": {
       "en-US": "Add",
       "pt-BR": "Adicionar",
       "destinos": [
+        "android:menu",
+        "ios:menu",
         "web:menu"
       ],
-      "nota": "Guia de primeiro uso do cardápio (RF-ALI-CARDAPIO-013, RN-ALI-CARDAPIO-014; protótipo Cardapio, estado guia). Android e iPhone entram no PR de cada plataforma."
+      "nota": "Guia de primeiro uso do cardápio (RF-ALI-CARDAPIO-013, RN-ALI-CARDAPIO-014; protótipo Cardapio, estado guia)."
     },
     "menu.guide.addBreakfast": {
       "en-US": "Add breakfast recipes",
       "pt-BR": "Adicionar receitas de café da manhã",
       "destinos": [
+        "android:menu",
+        "ios:menu",
         "web:menu"
       ],
-      "nota": "Guia de primeiro uso do cardápio (RF-ALI-CARDAPIO-013, RN-ALI-CARDAPIO-014; protótipo Cardapio, estado guia). Android e iPhone entram no PR de cada plataforma."
+      "nota": "Guia de primeiro uso do cardápio (RF-ALI-CARDAPIO-013, RN-ALI-CARDAPIO-014; protótipo Cardapio, estado guia)."
     },
     "menu.guide.addLunchDinner": {
       "en-US": "Add lunch and dinner recipes",
       "pt-BR": "Adicionar receitas de almoço e jantar",
       "destinos": [
+        "android:menu",
+        "ios:menu",
         "web:menu"
       ],
-      "nota": "Guia de primeiro uso do cardápio (RF-ALI-CARDAPIO-013, RN-ALI-CARDAPIO-014; protótipo Cardapio, estado guia). Android e iPhone entram no PR de cada plataforma."
+      "nota": "Guia de primeiro uso do cardápio (RF-ALI-CARDAPIO-013, RN-ALI-CARDAPIO-014; protótipo Cardapio, estado guia)."
     },
     "menu.guide.addSnack": {
       "en-US": "Add snack recipes",
       "pt-BR": "Adicionar receitas de lanche",
       "destinos": [
+        "android:menu",
+        "ios:menu",
         "web:menu"
       ],
-      "nota": "Guia de primeiro uso do cardápio (RF-ALI-CARDAPIO-013, RN-ALI-CARDAPIO-014; protótipo Cardapio, estado guia). Android e iPhone entram no PR de cada plataforma."
+      "nota": "Guia de primeiro uso do cardápio (RF-ALI-CARDAPIO-013, RN-ALI-CARDAPIO-014; protótipo Cardapio, estado guia)."
     },
     "menu.chooseRecipe": {
       "en-US": "Choose the recipe",
@@ -13194,7 +13638,8 @@
         "web:workouts",
         "android:goals",
         "ios:goals",
-        "web:goals"
+        "web:goals",
+        "web:foods"
       ],
       "nota": "Unidade de massa no sistema métrico (ART-MEDIDAS)."
     },
@@ -13207,7 +13652,8 @@
         "web:workouts",
         "android:goals",
         "ios:goals",
-        "web:goals"
+        "web:goals",
+        "web:foods"
       ],
       "nota": "Libras: carga e peso corporal em lb (RN-SAU-EXECUCAO-016, RN-SAU-PROGRESSO-012)."
     },
@@ -20401,8 +20847,11 @@
       ]
     },
     "targets.currentWeightField": {
-      "en-US": "Current weight (kg)",
-      "pt-BR": "Peso atual (kg)",
+      "en-US": "Current weight ({unit})",
+      "pt-BR": "Peso atual ({unit})",
+      "parametros": [
+        "unit"
+      ],
       "destinos": [
         "web:foods"
       ]
@@ -20415,8 +20864,11 @@
       ]
     },
     "targets.targetWeightField": {
-      "en-US": "Target weight (kg)",
-      "pt-BR": "Peso alvo (kg)",
+      "en-US": "Target weight ({unit})",
+      "pt-BR": "Peso alvo ({unit})",
+      "parametros": [
+        "unit"
+      ],
       "destinos": [
         "web:foods"
       ]
@@ -20429,11 +20881,12 @@
       ]
     },
     "targets.paceOption": {
-      "en-US": "{percent}% of body weight · {kg} kg",
-      "pt-BR": "{percent}% do peso · {kg} kg",
+      "en-US": "{percent}% of body weight · {amount} {unit}",
+      "pt-BR": "{percent}% do peso · {amount} {unit}",
       "parametros": [
         "percent",
-        "kg"
+        "amount",
+        "unit"
       ],
       "destinos": [
         "web:foods"
@@ -20481,8 +20934,8 @@
       ]
     },
     "targets.estimateGain": {
-      "en-US": "Estimated energy use {total} kcal a day ({resting} at rest × {factor}, {level}), plus {surplus} kcal for the pace ({pace}% of {weight} kg = {kgPerWeek} kg a week)",
-      "pt-BR": "Gasto estimado {total} kcal por dia ({resting} em repouso × {factor}, {level}), mais {surplus} kcal pelo ritmo ({pace}% de {weight} kg = {kgPerWeek} kg por semana)",
+      "en-US": "Estimated energy use {total} kcal a day ({resting} at rest × {factor}, {level}), plus {surplus} kcal for the pace ({pace}% of {weight} {unit} = {perWeek} {unit} a week)",
+      "pt-BR": "Gasto estimado {total} kcal por dia ({resting} em repouso × {factor}, {level}), mais {surplus} kcal pelo ritmo ({pace}% de {weight} {unit} = {perWeek} {unit} por semana)",
       "parametros": [
         "total",
         "resting",
@@ -20491,7 +20944,8 @@
         "surplus",
         "pace",
         "weight",
-        "kgPerWeek"
+        "perWeek",
+        "unit"
       ],
       "destinos": [
         "web:foods"
@@ -20508,20 +20962,22 @@
       ]
     },
     "targets.targetNotBelow": {
-      "en-US": "To lose weight, the target must be below your current weight ({weight} kg).",
-      "pt-BR": "Para perder peso, o alvo precisa ser menor que o peso atual ({weight} kg).",
+      "en-US": "To lose weight, the target must be below your current weight ({weight} {unit}).",
+      "pt-BR": "Para perder peso, o alvo precisa ser menor que o peso atual ({weight} {unit}).",
       "parametros": [
-        "weight"
+        "weight",
+        "unit"
       ],
       "destinos": [
         "web:foods"
       ]
     },
     "targets.targetNotAbove": {
-      "en-US": "To gain weight, the target must be above your current weight ({weight} kg).",
-      "pt-BR": "Para ganhar peso, o alvo precisa ser maior que o peso atual ({weight} kg).",
+      "en-US": "To gain weight, the target must be above your current weight ({weight} {unit}).",
+      "pt-BR": "Para ganhar peso, o alvo precisa ser maior que o peso atual ({weight} {unit}).",
       "parametros": [
-        "weight"
+        "weight",
+        "unit"
       ],
       "destinos": [
         "web:foods"

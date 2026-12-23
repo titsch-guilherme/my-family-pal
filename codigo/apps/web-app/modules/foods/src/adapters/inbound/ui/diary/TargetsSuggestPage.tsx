@@ -17,6 +17,7 @@ import { FoodBar, Loading } from '../FoodBar.tsx';
 import { lower, num, percent } from '../format.ts';
 import { t } from '../texts.ts';
 import { useFoodAction } from '../use-foods.ts';
+import { shownWeight, storedWeight, useFoodUnits, weightUnitLabel } from '../food-units.ts';
 import { kcal } from './diary-format.ts';
 import { useDiaryParams, useRememberSavedTargets } from './use-diary.ts';
 
@@ -28,8 +29,8 @@ const levelOf = (id: string) => id.replace('-', '_') as ActivityLevel;
 const levelName = (level: ActivityLevel) => ACTIVITY_LEVELS.find((a) => levelOf(a.id) === level)?.[uiLocale()] ?? level;
 
 /** A number typed in a field, or undefined when empty or out of `[min, max]` (the contract's limits). */
-const typed = (text: string, min: number, max: number, integer = false): number | undefined => {
-  const n = Number(text.replace(',', '.'));
+const typed = (text: string, min: number, max: number, integer = false, toStored: (n: number) => number = (n) => n): number | undefined => {
+  const n = toStored(Number(text.replace(',', '.')));
   return text.trim() !== '' && Number.isFinite(n) && n >= min && n <= max && (!integer || Number.isInteger(n)) ? n : undefined;
 };
 
@@ -48,6 +49,7 @@ function SuggestionSplit({ targets }: { readonly targets: Targets }) {
 }
 
 export function TargetsSuggestPage() {
+  useFoodUnits();
   const params = useDiaryParams();
   const { context, memberId } = params;
   const gateway = useFoodsGateway();
@@ -87,8 +89,9 @@ export function TargetsSuggestPage() {
   const rest = resting ?? (prefill?.restingKcal ? 'informed' : 'profile');
   const recommended = goalOf(g).recommendedPace ?? 0.5;
   const p = g === 'maintain' ? undefined : (pace ?? recommended);
-  const weightKg = prefill?.currentWeightKg ?? typed(weightText, 20, 500);
-  const targetKg = prefill?.hasWeightGoal ? (prefill.targetWeightKg ?? undefined) : typed(targetText, 20, 500);
+  // Weights are typed in the unit of the preferences and kept in kg; the limits are the contract's, in kg.
+  const weightKg = prefill?.currentWeightKg ?? typed(weightText, 20, 500, false, storedWeight);
+  const targetKg = prefill?.hasWeightGoal ? (prefill.targetWeightKg ?? undefined) : typed(targetText, 20, 500, false, storedWeight);
   const restingKcal = rest === 'informed' ? (typed(restingText, 500, 10000, true) ?? (resting === null ? (prefill?.restingKcal ?? undefined) : undefined)) : undefined;
   const ask: SuggestionParams = {
     goal: g,
@@ -125,7 +128,9 @@ export function TargetsSuggestPage() {
   const askProfile = rest === 'profile' && (missing.some((f) => f !== 'weight') || heightText !== '' || sex !== '' || birthDate !== '');
   const usedWeight = weightKg ?? null;
   const explanation = result?.explanation;
-  const kgPerWeek = (pct: number) => (usedWeight === null ? null : num((pct / 100) * usedWeight, 2));
+  const unit = weightUnitLabel();
+  const weightText1 = (kg: number) => num(shownWeight(kg), 1);
+  const perWeek = (pct: number) => (usedWeight === null ? null : num(shownWeight((pct / 100) * usedWeight), 2));
 
   const useIt = async () => {
     if (!suggested) return;
@@ -139,7 +144,7 @@ export function TargetsSuggestPage() {
     const writes: SuggestionHealthWrites = {
       ...(Object.keys(profile).length > 0 ? { profile } : {}),
       ...(!prefill.hasWeightGoal && g !== 'maintain' && targetKg !== undefined && weightKg !== undefined
-        ? { weightGoal: { initialKg: weightKg, targetKg, title: t.goals.defaultNameReach(`${num(targetKg, 1)} kg`) } }
+        ? { weightGoal: { initialKg: weightKg, targetKg, title: t.goals.defaultNameReach(`${weightText1(targetKg)} ${unit}`) } }
         : prefill.currentWeightKg === null && weightKg !== undefined
           ? { weightKg }
           : {}),
@@ -163,8 +168,8 @@ export function TargetsSuggestPage() {
     if (g === 'maintain' || p === undefined || usedWeight === null) return t.targets.estimateMaintain(...base);
     const adjust = kcal(Math.abs(explanation.adjustmentKcal));
     return g === 'lose'
-      ? t.targets.estimate(...base, adjust, num(p, 2), num(usedWeight, 1), kgPerWeek(p) ?? '')
-      : t.targets.estimateGain(...base, adjust, num(p, 2), num(usedWeight, 1), kgPerWeek(p) ?? '');
+      ? t.targets.estimate(...base, adjust, num(p, 2), weightText1(usedWeight), perWeek(p) ?? '', unit)
+      : t.targets.estimateGain(...base, adjust, num(p, 2), weightText1(usedWeight), perWeek(p) ?? '', unit);
   })();
 
   return (
@@ -202,17 +207,17 @@ export function TargetsSuggestPage() {
         </fieldset>
         {/* RF-ALI-MACRO-010 C03 (DIV-232): with the weight goal of the health area, its target is on the screen. */}
         {g !== 'maintain' && prefill.hasWeightGoal && prefill.targetWeightKg != null ? (
-          <p className="mfp-nutri-note">{t.targets.fromWeightGoal(goalTitleQuery.data ?? t.goals.defaultNameReach(`${num(prefill.targetWeightKg, 1)} kg`))}</p>
+          <p className="mfp-nutri-note">{t.targets.fromWeightGoal(goalTitleQuery.data ?? t.goals.defaultNameReach(`${weightText1(prefill.targetWeightKg)} ${unit}`))}</p>
         ) : null}
         {/* RN-ALI-MACRO-014: the weight and the target come from the health area; asked only when it has none. */}
         {prefill.currentWeightKg === null ? (
-          <Field label={t.targets.currentWeightField} unit="kg" inputMode="decimal" value={weightText} onChange={(e) => setWeightText(e.target.value)} help={t.targets.currentWeightHint} />
+          <Field label={t.targets.currentWeightField(unit)} unit={unit} inputMode="decimal" value={weightText} onChange={(e) => setWeightText(e.target.value)} help={t.targets.currentWeightHint} />
         ) : null}
         {g !== 'maintain' && !prefill.hasWeightGoal ? (
-          <Field label={t.targets.targetWeightField} unit="kg" inputMode="decimal" value={targetText} onChange={(e) => setTargetText(e.target.value)} help={t.targets.targetWeightHint} />
+          <Field label={t.targets.targetWeightField(unit)} unit={unit} inputMode="decimal" value={targetText} onChange={(e) => setTargetText(e.target.value)} help={t.targets.targetWeightHint} />
         ) : null}
         {result?.problem ? (
-          <Banner tone="warning">{result.problem === 'target-not-below-current' ? t.targets.targetNotBelow(num(usedWeight ?? 0, 1)) : t.targets.targetNotAbove(num(usedWeight ?? 0, 1))}</Banner>
+          <Banner tone="warning">{result.problem === 'target-not-below-current' ? t.targets.targetNotBelow(weightText1(usedWeight ?? 0), unit) : t.targets.targetNotAbove(weightText1(usedWeight ?? 0), unit)}</Banner>
         ) : null}
         {g !== 'maintain' ? (
           <>
@@ -220,7 +225,7 @@ export function TargetsSuggestPage() {
               label={t.targets.pacePerWeek}
               value={String(p)}
               onChange={(e) => setPace(Number(e.target.value))}
-              options={goalOf(g).paces.map((v) => ({ value: String(v), label: kgPerWeek(v) === null ? t.targets.paceOfWeight(num(v, 2)) : t.targets.paceOption(num(v, 2), kgPerWeek(v)!) }))}
+              options={goalOf(g).paces.map((v) => ({ value: String(v), label: perWeek(v) === null ? t.targets.paceOfWeight(num(v, 2)) : t.targets.paceOption(num(v, 2), perWeek(v)!, unit) }))}
             />
             <p className="mfp-nutri-note">{t.targets.recommendedPace(num(recommended, 2))}</p>
           </>

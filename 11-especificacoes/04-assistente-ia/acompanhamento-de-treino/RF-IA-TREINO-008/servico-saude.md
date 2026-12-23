@@ -7,8 +7,8 @@ rf: RF-IA-TREINO-008
 componente: servico-saude
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/acompanhamento-de-treino/historias-de-usuario, 10-revisoes-de-requisitos/04-assistente-ia]
 afeta: [servico-saude]
-base: 99ccf11238b6c80f
-atualizado: 2026-12-13
+base: da1462d07adcccb9
+atualizado: 2026-12-22
 ---
 
 # RF-IA-TREINO-008 · servico-saude — Modo treino sem conexão e retomada
@@ -85,7 +85,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Seis horas sem atividade` | `505061e444c2bacf` |
 | Cenário | `Sem conexão` | `88bbdc6a4c5aa03b` |
 | RN | `RN-IA-TREINO-014` | `b7a24c17b8a45844` |
-| Contrato | `codigo/contratos/agent/queries/GetAssistantStart.v1.json` | `8a6e3a5ba69a5683` |
+| Contrato | `codigo/contratos/agent/queries/GetAssistantStart.v1.json` | `70fe5addee5e43aa` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -99,3 +99,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-13 | criada | gerada a partir do RF aprovado |
+| 2026-12-22 | base alterada | Contrato `codigo/contratos/agent/queries/GetAssistantStart.v1.json` (8a6e3a5b→70fe5add) |

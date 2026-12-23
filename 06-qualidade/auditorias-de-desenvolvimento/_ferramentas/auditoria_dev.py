@@ -2290,6 +2290,11 @@ def portao_de_codigo(a) -> None:
     plats = {p for p, raizes in RAIZ_PLAT.items() if any(na_pasta(f, x) for f in alterados for x in raizes)}
     mods_tocados = sorted({c.split("/")[0] for c in caps})
     bloqueios += suites_do_pr(cfgs, afetados, set(mods_tocados), alterados)
+    # DEC-933: o RF que o próprio PR muda (história, regra ou registro) não entra com a validação a revalidar,
+    # mesmo sem código no PR; a dívida dos RFs que o PR não muda segue as regras acima (DEC-662)
+    for rid in sorted(val.rfs_mudados(base)):
+        if (o_que := val.a_revalidar(rid)):
+            bloqueios.append(f"{rid}: o PR muda o RF e a validação ficou a revalidar — {o_que} (`validacao.py revalidar {rid}`, DEC-933)")
 
     resumo_caps = []
     cat_base = None
@@ -2821,7 +2826,8 @@ def _valida_schema(v, sch: dict, onde: str, erros: list[str]) -> None:
 def dados_do_modulo(mod: str, ctx: dict) -> dict:
     """Dados de exemplo do módulo (`dados-de-exemplo/<modulo>.json`), no formato das respostas do contrato:
     `{"data_de_referencia", "respostas": {"<Query>": [{"caso", "params"?, "result"}]}}`. Cada `result` é validado contra
-    `codigo/contratos/<contrato>/queries/<Query>.v1.json`. Toda consulta citada por um RF com tela precisa de exemplo."""
+    `codigo/contratos/<contrato>/queries/<Query>.v1.json`. Consulta de outro serviço usada por uma tela do módulo fica em
+    `respostas_de_outros_servicos` (`{"<contrato>": {"<Query>": […]}}`), com a mesma validação. Toda consulta citada por um RF com tela precisa de exemplo."""
     cfg = config(mod)
     rel = cfg.get("dados_de_exemplo") or f"{DADOS_EXEMPLO_DIR}/{mod}.json"
     dados = ler_json(rel, None)
@@ -2833,8 +2839,11 @@ def dados_do_modulo(mod: str, ctx: dict) -> dict:
     if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(dados.get("data_de_referencia", ""))):
         erros.append(f"{rel}: falta `data_de_referencia` (o \"hoje\" dos protótipos, AAAA-MM-DD)")
     respostas = dados.get("respostas") or {}
-    for nome, casos in respostas.items():
-        arq = f"{CONTRATOS_DIR}/{contrato}/queries/{nome}.v1.json"
+    todas = [(contrato, n, c) for n, c in respostas.items()]
+    todas += [(s, n, c) for s, qs in (dados.get("respostas_de_outros_servicos") or {}).items() for n, c in qs.items()]
+    respostas = {n: c for _, n, c in todas}
+    for servico, nome, casos in todas:
+        arq = f"{CONTRATOS_DIR}/{servico}/queries/{nome}.v1.json"
         sch = ler_json(arq, None)
         if sch is None:
             erros.append(f"{nome}: não existe {arq}")

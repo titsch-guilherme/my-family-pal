@@ -31,6 +31,9 @@ import UIKit
     @Test("[RF-ALI-CARDAPIO-001] cardapio-vazio")
     func cardapioVazio() async throws { try await semana("cardapio-vazio", await MenuWorld().week(nextWeek)) }
 
+    @Test("[RF-ALI-CARDAPIO-013] cardapio-guia")
+    func cardapioGuia() async throws { try await semana("cardapio-guia", await MenuWorld(.firstMenu).week()) }
+
     // r11 (DEC-337): `gerar` is generating again over the draft, from "Mais ações".
     @Test("[RF-ALI-CARDAPIO-006] cardapio-gerar")
     func cardapioGerar() async throws {

@@ -2,6 +2,7 @@
 import { cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 import { createFakeState } from '../src/adapters/outbound/fake-family-gateway.ts';
+import { createFakeFamilyGateway } from '../src/adapters/outbound/fake-family-gateway.ts';
 import { NOW, button, dialog, member, renderFamily } from './harness.tsx';
 
 afterEach(cleanup);
@@ -36,6 +37,45 @@ describe('RF-IDF-CONVITE-009/-010 acceptance screen and accepting', () => {
     fireEvent.click(await button('Aceitar convite'));
     expect(await screen.findByText('Início')).toBeTruthy();
     expect(state.users.get('u-new')?.familyId).toBe('f-1');
+  });
+});
+
+describe('RF-IDF-CONVITE-010 the context after accepting (ADR-0078)', () => {
+  it('[RF-IDF-CONVITE-010] C01 the context with the new family is read before leaving the acceptance screen', async () => {
+    // E2E journey 12 of 03 against dev (2026-12-20): the read that waits for the acceptance's version started as the
+    // screen was left and was cancelled with it; the cache kept "no family" and Família had nothing to read.
+    const state = createFakeState(() => NOW);
+    state.currentUserId = 'u-new';
+    const real = createFakeFamilyGateway(state);
+    let accepted = false;
+    const waiting: Array<() => void> = [];
+    const contexts: Array<string | null> = [];
+    await renderFamily(`/invite/${TOKEN}`, {
+      state,
+      gateway: {
+        acceptInvite: async (...args) => {
+          const result = await real.acceptInvite(...args);
+          accepted = true;
+          return result;
+        },
+        // As the HTTP gateway: the acceptance answered the versions it wrote, so the read below is exact (ADR-0078).
+        versionedCommands: () => (accepted ? 1 : 0),
+        // After the acceptance the read waits for the version the acceptance wrote (ADR-0078) until the test answers.
+        getMyContext: async (call) => {
+          if (accepted) await new Promise<void>((resolve) => waiting.push(resolve));
+          const context = await real.getMyContext(call);
+          if (accepted) contexts.push(context.family?.familyId ?? null);
+          return context;
+        },
+      },
+    });
+    fireEvent.click(await button('Aceitar convite'));
+    // While the context is on its way the screen stays where it is: Início, before it, had no family to read.
+    await waitFor(() => expect(waiting.length).toBeGreaterThan(0));
+    expect(screen.queryByText('Início')).toBeNull();
+    waiting.forEach((answer) => answer());
+    expect(await screen.findByText('Início')).toBeTruthy();
+    expect(contexts[0]).toBe('f-1');
   });
 });
 
