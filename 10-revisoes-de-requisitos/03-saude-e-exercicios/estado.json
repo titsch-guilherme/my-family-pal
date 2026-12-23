@@ -1,6 +1,6 @@
 {
   "modulo": "03-saude-e-exercicios",
-  "atualizado": "2026-12-23T19:32:48",
+  "atualizado": "2026-12-23T19:40:15",
   "itens": {
     "MOD:03-saude-e-exercicios": {
       "tipo": "MOD",
@@ -775,7 +775,7 @@
       "data": "2026-12-19",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "ce079c512e58db4d",
+      "hash": "4daa60d8c0a5234d",
       "rfs_hash": {
         "RF-APP-NAV-007": null,
         "RF-SAU-EXECUCAO-013": "923683aba82a0e10",
@@ -940,6 +940,20 @@
           "hash": "ce079c512e58db4d",
           "hash_anterior": "4c52150e45369014",
           "feedback": "correção mecânica (DEC-054: as duas mudanças já foram aprovadas, na r28 (unidades) e na r31 (Treinos); o merge só as junta); DIV-345"
+        },
+        {
+          "rodada": "2026-12-19-r28",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-003: valem os RFs aprovados (EXERCICIO-001 C07 e EXERCICIO-003 C04)",
+          "divergencias": [
+            "DIV-534"
+          ],
+          "hash": "4daa60d8c0a5234d",
+          "hash_anterior": "ce079c512e58db4d",
+          "feedback": "correção mecânica (DEC-003: valem os RFs aprovados (EXERCICIO-001 C07 e EXERCICIO-003 C04)); DIV-534"
         }
       ]
     },
