@@ -1,7 +1,7 @@
 ---
 id: ESP-RF-IA-LIMITES-011-api-agente
 status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
-prontidao: pronta   # gerado
+prontidao: bloqueada   # gerado
 responsavel: 
 rf: RF-IA-LIMITES-011
 componente: api-agente
@@ -25,11 +25,11 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 | Verificação | Situação | Detalhe |
 |---|---|---|
 | RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-13-r02 (2026-12-13) |
-| Auditoria de prontidão do RF | ✅ | sem falhas |
+| Auditoria de prontidão do RF | ⛔ | Casos de teste com camada: aprovado em 2026-12-13-r04 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (Unitário 2, Mockado 2, Screenshot 1); ADRs aprovados: ADR-0085 (proposto) |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 2 publicados |
 | Perguntas em aberto ligadas ao RF | ✅ | todas decididas: IA-P-04 |
 
-**Pronta.**
+**Bloqueada:** resolva os itens ⛔ antes de começar.
 
 ## 2. Onde implementar
 
@@ -60,16 +60,16 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 
 ## 6. Qualidade exigida
 
-- **RNF:** [RNF-AGENTE-SEG-010](../../../../02-requisitos-nao-funcionais/02-por-componente/api-agente/seguranca-do-agente/README.md), [RNF-AGENTE-CUSTOS-001](../../../../02-requisitos-nao-funcionais/02-por-componente/api-agente/README.md) (mais os transversais da matriz: RNF-SEG-008, RNF-OBS-001, RNF-OBS-003, RNF-USAB-001, RNF-USAB-003, RNF-COMPAT-004).
-- **ADRs:** [ADR-0017](../../../../03-arquitetura/01-sistema/02-decisoes-adr/0017-assistente-com-capacidades-do-usuario.md) (aprovado), [ADR-0052](../../../../03-arquitetura/01-sistema/02-decisoes-adr/0052-laco-proprio-do-agente-sobre-a-api-converse.md) (aprovado).
+- **RNF:** [RNF-AGENTE-SEG-010](../../../../02-requisitos-nao-funcionais/02-por-componente/api-agente/seguranca-do-agente/README.md), [RNF-AGENTE-CUSTOS-001](../../../../02-requisitos-nao-funcionais/02-por-componente/api-agente/README.md), [RNF-AGENTE-QUAL-007](../../../../02-requisitos-nao-funcionais/02-por-componente/api-agente/README.md) (mais os transversais da matriz: RNF-SEG-008, RNF-OBS-001, RNF-OBS-003, RNF-USAB-001, RNF-USAB-003, RNF-COMPAT-004).
+- **ADRs:** [ADR-0017](../../../../03-arquitetura/01-sistema/02-decisoes-adr/0017-assistente-com-capacidades-do-usuario.md) (aprovado), [ADR-0052](../../../../03-arquitetura/01-sistema/02-decisoes-adr/0052-laco-proprio-do-agente-sobre-a-api-converse.md) (aprovado), [ADR-0085](../../../../03-arquitetura/01-sistema/02-decisoes-adr/0085-e2e-do-mcp-e-do-assistente-sem-o-app.md) (proposto).
 
 ## 7. Critérios de aceite → testes
 
 | Critério | Sugestão | Camada (casos de teste do RF) | Teste esperado |
 |---|---|---|---|
-| C01 Muitas alterações em um pedido | cobre se o pedido vier pelo assistente | Unitário | `codigo/servicos/api-agente/tests/tools/rf-ia-limites-011.test.ts` |
+| C01 Muitas alterações em um pedido | cobre se o pedido vier pelo assistente | Unitário, Mockado | `codigo/servicos/api-agente/tests/tools/rf-ia-limites-011.test.ts` |
 | C02 Lote com ação destrutiva | cobre se o pedido vier pelo assistente | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/servicos/api-agente/tests/tools/rf-ia-limites-011.test.ts` |
-| C03 Falha no meio do lote | cobre se o pedido vier pelo assistente | Unitário | `codigo/servicos/api-agente/tests/tools/rf-ia-limites-011.test.ts` |
+| C03 Falha no meio do lote | cobre se o pedido vier pelo assistente | Unitário, Mockado | `codigo/servicos/api-agente/tests/tools/rf-ia-limites-011.test.ts` |
 
 "Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-IA-LIMITES-011] <título do cenário>`, para `grep -r RF-IA-LIMITES-011 codigo/` achar todos.
 

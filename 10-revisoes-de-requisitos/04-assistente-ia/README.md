@@ -16,22 +16,32 @@ Registro das auditorias de prontidão e das rodadas de revisão holística do m�
 
 <!-- gerado:inicio -->
 
-_Seção gerada por `revisao_requisitos.py` em 2026-12-22T21:14:45. Não edite à mão._
+_Seção gerada por `revisao_requisitos.py` em 2026-12-22T21:51:15. Não edite à mão._
 
 ## Prontidão atual (2026-12-22)
 
-**59 de 59 RFs prontos para desenvolvimento (100.0%)**; 0 artefatos bloqueando.
+**24 de 60 RFs prontos para desenvolvimento (40.0%)**; 39 artefatos bloqueando.
 
 | Tipo | Total | Aprovados | Rejeitados na revisão |
 |---|---|---|---|
-| Requisito | 59 | 59 | 0 |
-| Pergunta em aberto | 34 | 34 | 0 |
-| ADR | 25 | 25 | 0 |
+| Requisito | 60 | 59 | 0 |
+| Pergunta em aberto | 35 | 34 | 0 |
+| ADR | 27 | 26 | 0 |
 | Componente | 25 | 25 | 0 |
 | Tela | 4 | 4 | 0 |
 
 Principais bloqueios:
 
+- ADR-0085 — E2E do MCP para membros e do assistente, isolados do app — proposto (36 RF)
+- Aprovação dos RFs da capacidade acesso-por-mcp — não aprovados (1 RF)
+- Aprovação dos casos de teste da capacidade acesso-por-mcp — não aprovados (1 RF)
+- Casos de teste de RF-IA-CARDAPIO-001 — alterados depois da aprovação (1 RF)
+- Casos de teste de RF-IA-CONVERSA-005 — alterados depois da aprovação (1 RF)
+- Casos de teste de RF-IA-CONVERSA-007 — alterados depois da aprovação (1 RF)
+- Casos de teste de RF-IA-CONVERSA-008 — alterados depois da aprovação (1 RF)
+- Casos de teste de RF-IA-CONVERSA-012 — alterados depois da aprovação (1 RF)
+- Casos de teste de RF-IA-CONVERSA-016 — alterados depois da aprovação (1 RF)
+- Casos de teste de RF-IA-CONVERSA-018 — alterados depois da aprovação (1 RF)
 
 ## Auditorias
 
@@ -45,6 +55,7 @@ Principais bloqueios:
 
 | Rodada | Gerada | Registrada | Revisor | Aprovados | Rejeitados | Pendentes |
 |---|---|---|---|---|---|---|
+| [2026-12-22-r12](revisoes/2026-12-22-r12/) | 2026-12-22 | — | — | — | — | — |
 | [2026-12-22-r11](revisoes/2026-12-22-r11/) | 2026-12-22 | 2026-12-22 | Guilherme | 6 | 0 | 0 |
 | [2026-12-22-r10](revisoes/2026-12-22-r10/) | 2026-12-22 | 2026-12-22 | Guilherme | 3 | 0 | 0 |
 | [2026-12-22-r09](revisoes/2026-12-22-r09/) | 2026-12-22 | 2026-12-22 | Guilherme | 14 | 0 | 0 |

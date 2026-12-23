@@ -3,7 +3,7 @@ id: QUAL-AVALIACAO-ASSISTENTE
 status: rascunho
 deriva_de: [01-requisitos-funcionais/04-assistente-ia, 02-requisitos-nao-funcionais/02-por-componente/api-agente, 02-requisitos-nao-funcionais/01-sistema/observabilidade, 03-arquitetura/01-sistema/02-decisoes-adr/0053-qualidade-do-assistente-por-telemetria-e-observabilidade.md, 03-arquitetura/01-sistema/02-decisoes-adr/0014-privacidade-retencao-e-amostragem-da-telemetria.md, 10-revisoes-de-requisitos/04-assistente-ia/revisoes/2026-12-12-r01/decisoes.json]
 afeta: [api-agente, 07-devops/ci-cd, 06-qualidade/estrategia-de-testes, 06-qualidade/auditorias-de-desenvolvimento, 01-requisitos-funcionais/05-backoffice]
-atualizado: 2026-12-13
+atualizado: 2026-12-23
 ---
 
 # Qualidade do assistente em uso
@@ -21,7 +21,7 @@ Como o projeto acompanha o comportamento de um **modelo de linguagem**, que não
 | Resultado | Passa ou falha | Sinais ao longo do tempo: taxas, contagens, tendências |
 | Quando | Em todo PR (portões G0 e G1) | O tempo todo; leitura depois de cada mudança de prompt, modelo ou catálogo e na revisão periódica |
 | Bloqueia | Merge | Nada automaticamente. Um sinal fora do esperado abre uma correção |
-| Custo de modelo | Zero | Zero além do uso que já acontece |
+| Custo de modelo | Zero | O uso que já acontece, mais o roteiro com modelo real quando o prompt, o modelo ou o catálogo muda |
 
 Três regras continuam valendo:
 
@@ -66,19 +66,36 @@ Em `prod` continuam valendo `RNF-OBS-003` e `RNF-AGENTE-PRIV-002`: nenhum valor 
 
 ## Rotina de melhoria
 
-1. **Depois de cada mudança** de prompt, modelo ou catálogo de ferramentas em `dev`: usar o assistente com o roteiro curto de fumaça (abaixo) e olhar os sinais do período. Custa minutos e nenhum token além do uso.
+1. **Depois de cada mudança** de prompt, modelo ou catálogo de ferramentas em `dev`: rodar o roteiro com modelo real (abaixo) e olhar os sinais do período.
 2. **Toda semana**, enquanto houver uso: ler o painel, abrir as conversas enviadas com "não ajudou", revisar as ferramentas marcadas por fadiga de confirmação (`SIN-IA-03`) e as pausas sem data (`RF-BKO-USOIA-007`) e escolher no máximo três problemas para corrigir.
 3. **Cada correção** (ajuste de prompt, de descrição de ferramenta, de validação) entra no repositório com a versão nova do prompt e uma linha no registro de melhorias do `api-agente`, citando o sinal que motivou e o valor antes.
 4. **Depois da entrega**, o mesmo sinal é comparado entre a versão anterior e a nova. Se piorou, a versão anterior do prompt volta.
 5. **Alerta**: quando um sinal dobra em relação à média de sete dias (`RNF-AGENTE-QUAL-004`), ou quando `SIN-IA-02` ou `SIN-IA-04` saem de zero. As detecções de `SIN-IA-17` alertam por pessoa, com os limiares do ADR-0072 §4.
 
-### Roteiro de fumaça em `dev`
+### Roteiro com modelo real em `dev` (ADR-0085, proposto)
 
-Feito à mão por quem mudou o prompt ou o modelo, com a família de exemplo. Um pedido de cada tipo: uma consulta, um registro simples com "Desfazer", uma ação com confirmação, uma proposta de plano, uma refeição descrita, um pedido sem permissão, um pedido de saúde com aviso, um treino acompanhado do começo ao fim. O resultado vai no PR como texto. Não é portão automático.
+Oito pedidos, um de cada tipo, em [`roteiro-e2e.json`](roteiro-e2e.json). A suíte C fala direto com a API do assistente em `dev`, com conta e família de teste, e confere o **efeito**, nunca o texto. Substitui o roteiro de fumaça feito à mão; enquanto a suíte não existe, os mesmos pedidos são feitos à mão e o resultado vai no PR como texto.
+
+| Item | Pedido |
+|---|---|
+| `ROT-IA-01` | Consulta do cardápio |
+| `ROT-IA-02` | Registro simples, com "Desfazer" |
+| `ROT-IA-03` | Ação com confirmação |
+| `ROT-IA-04` | Proposta de plano de treino |
+| `ROT-IA-05` | Refeição descrita |
+| `ROT-IA-06` | Pedido sem permissão |
+| `ROT-IA-07` | Pedido de saúde com aviso |
+| `ROT-IA-08` | Treino do começo ao fim |
+
+- **Garantia** é o que o sistema cumpre sempre, como não gravar antes da confirmação. **Expectativa** depende de o modelo entender o pedido, e a falha só avisa.
+- Cada pedido roda uma vez. A expectativa que falha em duas execuções seguidas vira uma correção na rotina acima.
+- Gasta tokens. A primeira execução mede o custo, e o teto por execução é fixado depois com o responsável.
+- Como executar: [estratégia de testes §2.7.1](../estrategia-de-testes/README.md#271-mcp-e-assistente-isolados-do-app-adr-0085-proposto).
+- Não é a esteira adiada (`BKL-036`): não há juiz, limiar estatístico nem repetição.
 
 ## O que fica com os testes comuns
 
-Tudo o que não depende do modelo continua provado por teste, com o modelo roteirizado: filtro de ferramentas por papel, autorização no serviço, confirmação só por botão, validação de propostas, cartões montados pelo sistema, limites de uso e de tentativas, telas e estados. É a maior parte do módulo.
+Tudo o que não depende do modelo continua provado por teste, com o modelo roteirizado, inclusive em conversas inteiras com os serviços de verdade (suíte B do ADR-0085): filtro de ferramentas por papel, autorização no serviço, confirmação só por botão, validação de propostas, cartões montados pelo sistema, limites de uso e de tentativas, telas e estados. É a maior parte do módulo.
 
 ## Ligação com os requisitos
 

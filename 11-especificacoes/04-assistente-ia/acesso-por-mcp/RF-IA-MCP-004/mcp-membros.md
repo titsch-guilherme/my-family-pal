@@ -1,7 +1,7 @@
 ---
 id: ESP-RF-IA-MCP-004-mcp-membros
 status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
-prontidao: pronta   # gerado
+prontidao: bloqueada   # gerado
 responsavel: 
 rf: RF-IA-MCP-004
 componente: mcp-membros
@@ -25,10 +25,10 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 | Verificação | Situação | Detalhe |
 |---|---|---|
 | RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-22-r08 (2026-12-22) |
-| Auditoria de prontidão do RF | ✅ | sem falhas |
+| Auditoria de prontidão do RF | ⛔ | Casos de teste com camada: aprovado em 2026-12-22-r08 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (Unitário 5, Mockado 6, E2E 7); ADRs aprovados: ADR-0085 (proposto) |
 | Perguntas em aberto ligadas ao RF | ✅ | todas decididas: IA-P-27 |
 
-**Pronta.**
+**Bloqueada:** resolva os itens ⛔ antes de começar.
 
 ## 2. Onde implementar
 
@@ -50,20 +50,20 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 
 ## 5. Qualidade exigida
 
-- **RNF:** [RNF-MCPMEM-MANUT-001](../../../../02-requisitos-nao-funcionais/02-por-componente/mcp-membros/README.md), [RNF-MCPMEM-SEG-003](../../../../02-requisitos-nao-funcionais/02-por-componente/mcp-membros/README.md) (mais os transversais da matriz: RNF-SEG-008, RNF-OBS-001, RNF-OBS-003, RNF-USAB-001, RNF-USAB-003, RNF-COMPAT-004).
-- **ADRs:** [ADR-0084](../../../../03-arquitetura/01-sistema/02-decisoes-adr/0084-servidor-mcp-para-membros.md) (aprovado).
+- **RNF:** [RNF-MCPMEM-MANUT-001](../../../../02-requisitos-nao-funcionais/02-por-componente/mcp-membros/README.md), [RNF-MCPMEM-SEG-003](../../../../02-requisitos-nao-funcionais/02-por-componente/mcp-membros/README.md), [RNF-MCPMEM-QUAL-001](../../../../02-requisitos-nao-funcionais/02-por-componente/mcp-membros/README.md) (mais os transversais da matriz: RNF-SEG-008, RNF-OBS-001, RNF-OBS-003, RNF-USAB-001, RNF-USAB-003, RNF-COMPAT-004).
+- **ADRs:** [ADR-0084](../../../../03-arquitetura/01-sistema/02-decisoes-adr/0084-servidor-mcp-para-membros.md) (aprovado), [ADR-0085](../../../../03-arquitetura/01-sistema/02-decisoes-adr/0085-e2e-do-mcp-e-do-assistente-sem-o-app.md) (proposto).
 
 ## 6. Critérios de aceite → testes
 
 | Critério | Sugestão | Camada (casos de teste do RF) | Teste esperado |
 |---|---|---|---|
-| C01 Consultar | cobre se o pedido vier pelo assistente | Mockado | `codigo/servicos/mcp-membros/tests/rf-ia-mcp-004.test.ts` |
-| C02 Alterar | cobre se o pedido vier pelo assistente | Mockado | `codigo/servicos/mcp-membros/tests/rf-ia-mcp-004.test.ts` |
-| C03 Lista conforme o papel | cobre se o pedido vier pelo assistente | Unitário, Mockado | `codigo/servicos/mcp-membros/tests/rf-ia-mcp-004.test.ts` |
-| C04 O serviço dá a palavra final | cobre se o pedido vier pelo assistente | Mockado | `codigo/servicos/mcp-membros/tests/rf-ia-mcp-004.test.ts` |
-| C05 Outra família | cobre se o pedido vier pelo assistente | Mockado | `codigo/servicos/mcp-membros/tests/rf-ia-mcp-004.test.ts` |
-| C06 Ferramentas de proposta ficam de fora | cobre se o pedido vier pelo assistente | Unitário | `codigo/servicos/mcp-membros/tests/rf-ia-mcp-004.test.ts` |
-| C07 Ação que depende do aparelho | cobre se o pedido vier pelo assistente | Unitário, Mockado | `codigo/servicos/mcp-membros/tests/rf-ia-mcp-004.test.ts` |
+| C01 Consultar | cobre se o pedido vier pelo assistente | Mockado, E2E | `codigo/servicos/mcp-membros/tests/rf-ia-mcp-004.test.ts` |
+| C02 Alterar | cobre se o pedido vier pelo assistente | Mockado, E2E | `codigo/servicos/mcp-membros/tests/rf-ia-mcp-004.test.ts` |
+| C03 Lista conforme o papel | cobre se o pedido vier pelo assistente | Unitário, Mockado, E2E | `codigo/servicos/mcp-membros/tests/rf-ia-mcp-004.test.ts` |
+| C04 O serviço dá a palavra final | cobre se o pedido vier pelo assistente | Mockado, E2E | `codigo/servicos/mcp-membros/tests/rf-ia-mcp-004.test.ts` |
+| C05 Outra família | cobre se o pedido vier pelo assistente | Mockado, E2E | `codigo/servicos/mcp-membros/tests/rf-ia-mcp-004.test.ts` |
+| C06 Ferramentas de proposta ficam de fora | cobre se o pedido vier pelo assistente | Unitário, E2E | `codigo/servicos/mcp-membros/tests/rf-ia-mcp-004.test.ts` |
+| C07 Ação que depende do aparelho | cobre se o pedido vier pelo assistente | Unitário, Mockado, E2E | `codigo/servicos/mcp-membros/tests/rf-ia-mcp-004.test.ts` |
 
 "Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-IA-MCP-004] <título do cenário>`, para `grep -r RF-IA-MCP-004 codigo/` achar todos.
 

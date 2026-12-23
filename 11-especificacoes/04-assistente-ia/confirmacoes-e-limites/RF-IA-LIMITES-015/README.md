@@ -17,10 +17,10 @@ Requisito: [RF-IA-LIMITES-015](../../../../01-requisitos-funcionais/04-assistent
 
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
-| `api-agente` | [api-agente.md](api-agente.md) | a fazer | pronta |
-| `app-android` | [app-android.md](app-android.md) | a fazer | pronta |
-| `app-ios` | [app-ios.md](app-ios.md) | a fazer | pronta |
-| `web-app` | [web-app.md](web-app.md) | a fazer | pronta |
+| `api-agente` | [api-agente.md](api-agente.md) | a fazer | bloqueada |
+| `app-android` | [app-android.md](app-android.md) | a fazer | bloqueada |
+| `app-ios` | [app-ios.md](app-ios.md) | a fazer | bloqueada |
+| `web-app` | [web-app.md](web-app.md) | a fazer | bloqueada |
 
 ## Contratos (costura entre componentes)
 

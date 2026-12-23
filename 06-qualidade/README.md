@@ -19,7 +19,7 @@ Como o projeto **prova** que o que foi especificado foi construído: estratégia
 | [`rastreabilidade/`](rastreabilidade/README.md) | Matriz RF → capacidade → componentes → contratos → RNF → ADR → tela → status de teste (gerado a partir de `validacoes/`); tabela RNF → forma de verificação → pipeline | `01` (RF), `02` (RNF), `03` (ADR, contratos), `05-design` (telas) |
 | [`sem-mock/`](sem-mock/README.md) | Relatórios da garantia de que nenhum código simulado vai para dev e prod: levantamento por artefato publicado e resultado de `verificar-sem-mock` (ADR-0067) | `codigo/infra`, `.github/workflows`, builds dos apps |
 | [`estrategia-de-testes/`](estrategia-de-testes/README.md) | Pirâmide por tipo de componente, **o que roda na CI × localmente** (emulador/simulador, Mac, ambiente local), evidências no PR, Definition of Done pelos templates de PR, portões de qualidade | `04-componentes`, `codigo/`, [`07-devops/ci-cd`](../07-devops/ci-cd/README.md), ADR-0009, ADR-0035, ADR-0036 |
-| [`avaliacao-do-assistente/`](avaliacao-do-assistente/README.md) | **Qualidade do modelo de linguagem em uso** (ADR-0053): sinais de telemetria em `dev` e `prod`, rotina de melhoria; a avaliação automatizada fica guardada no backlog | `01-requisitos-funcionais/04-assistente-ia`, contratos (`x-assistant`), dados de exemplo |
+| [`avaliacao-do-assistente/`](avaliacao-do-assistente/README.md) | **Qualidade do modelo de linguagem em uso** (ADR-0053): sinais de telemetria em `dev` e `prod`, roteiro com modelo real em `dev` (ADR-0085), rotina de melhoria; a avaliação automatizada fica guardada no backlog | `01-requisitos-funcionais/04-assistente-ia`, contratos (`x-assistant`), dados de exemplo |
 
 ## Como se liga ao resto do repositório
 
