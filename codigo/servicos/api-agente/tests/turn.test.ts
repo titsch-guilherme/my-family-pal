@@ -17,7 +17,7 @@ describe('runTurn', () => {
     };
     const caller = { userId: 'guilherme', downstreamToken: () => 'token', timeZone: 'America/Sao_Paulo', correlationId: 'c', traceparent: 't' };
     const result = await runTurn(
-      { model, limits: DEFAULT_TURN_LIMITS, emit: () => undefined, log: { record: () => undefined, error: () => undefined } },
+      { model, limits: DEFAULT_TURN_LIMITS, emit: () => undefined, log: { record: () => undefined, error: () => undefined }, records: { newId: () => 'a', write: () => Promise.resolve() } },
       {
         messageId: 'm',
         instructions: 'rules',

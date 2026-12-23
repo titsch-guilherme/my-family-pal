@@ -22683,6 +22683,14 @@
       ],
       "nota": "Editor do treino, quando o serviço não responde (RF-SAU-TREINO-003 e -010)."
     },
+    "workouts.placeRefused": {
+      "en-US": "The plan changed and the place you chose is gone. Save again to keep this as a free workout.",
+      "pt-BR": "O plano de treino mudou e o lugar escolhido não existe mais. Salve de novo para guardar como treino livre.",
+      "destinos": [
+        "web:workouts"
+      ],
+      "nota": "Editor do treino novo, quando o serviço recusa o lugar no plano (RF-SAU-TREINO-003 C06 e C07)."
+    },
     "ops.brand": {
       "en-US": "Backoffice",
       "pt-BR": "Backoffice",

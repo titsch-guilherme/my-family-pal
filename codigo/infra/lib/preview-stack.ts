@@ -22,6 +22,8 @@ import { amplifyCustomHeaders, NO_INDEX_ROBOTS, noIndex } from './web-headers.ts
 export interface PreviewStackProps extends StackProps {
   /** Built in this stack's scope: its values come from SSM parameters, not from cross-stack exports. */
   readonly runtimeConfig: (scope: Construct) => { readonly landing: object; readonly webApp: object };
+  /** Origin of the assistant's API, in the environments that have it. */
+  readonly agentOrigin?: (scope: Construct) => string;
   /** Serves the web-app shell and remotes at `/app/` (dev); without it, only the landing (prod, waitlist mode). */
   readonly webApp: boolean;
   readonly remotes: readonly string[];
@@ -52,7 +54,7 @@ export class PreviewStack extends Stack {
       description: `My Family Pal ${config.name}: stopgap web origin until CloudFront is available`,
       platform: 'WEB',
       // Same headers as the edge, CSP included (TRV-015); outside prod, X-Robots-Tag noindex (LND-014).
-      customHeaders: amplifyCustomHeaders(config),
+      customHeaders: amplifyCustomHeaders(config, props.agentOrigin?.(this)),
       // First match wins: API proxy, invite fallback, web-app SPA routes (when served), then the landing 404 page.
       customRules: [
         { source: '/api/<*>', target: `https://${apiDomain}/api/<*>`, status: '200' },
