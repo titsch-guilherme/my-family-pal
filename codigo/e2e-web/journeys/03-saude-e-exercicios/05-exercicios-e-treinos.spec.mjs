@@ -291,17 +291,17 @@ test('[RF-SAU-EXERCICIO-001][RF-SAU-EXERCICIO-002][RF-SAU-EXERCICIO-003][RF-SAU-
   });
 
   await test.step('plano por estrutura com o treino e uma folga: o treino é o próximo', async () => {
-    await page.getByRole('button', { name: 'Criar plano' }).click();
+    await page.getByRole('button', { name: 'Criar plano de treino' }).click();
     await expect(dialog(page).getByRole('radio', { name: /Por estrutura/ })).toBeChecked();
     await dialog(page).getByRole('textbox', { name: 'Nome' }).fill('Plano de teste');
     await dialog(page).getByRole('button', { name: 'Salvar' }).click();
-    const plan = page.getByRole('region', { name: 'Plano ativo' });
+    const plan = page.getByRole('region', { name: 'Plano de treino ativo' });
     await expect(plan.getByText('Plano de teste')).toBeVisible();
     await expect(plan.getByText(/Por estrutura · .* · próximo: Dia 1, Treino A/)).toBeVisible();
-    await expect(page.getByRole('list', { name: 'Dias do plano' }).getByRole('link', { name: /Treino A/ })).toContainText('Próximo');
+    await expect(page.getByRole('list', { name: 'Dias do plano de treino' }).getByRole('link', { name: /Treino A/ })).toContainText('Próximo');
     await page.getByRole('button', { name: 'Adicionar folga' }).click();
     await expect(plan.getByText(/1 treino, 1 folga/)).toBeVisible();
-    await expect(page.getByRole('list', { name: 'Dias do plano' }).getByRole('listitem')).toHaveCount(2);
+    await expect(page.getByRole('list', { name: 'Dias do plano de treino' }).getByRole('listitem')).toHaveCount(2);
   });
 
   await test.step('o responsável vê os treinos do dependente, vazios, e copia o treino para ele', async () => {
@@ -309,7 +309,7 @@ test('[RF-SAU-EXERCICIO-001][RF-SAU-EXERCICIO-002][RF-SAU-EXERCICIO-003][RF-SAU-
     await expect(page.getByText(/^Treinos do Leo\. Você é responsável por ele/)).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Nenhum treino ainda' })).toBeVisible();
     await whose(page).getByRole('link', { name: 'Você' }).click();
-    await page.getByRole('list', { name: 'Dias do plano' }).getByRole('link', { name: /Treino A/ }).click();
+    await page.getByRole('list', { name: 'Dias do plano de treino' }).getByRole('link', { name: /Treino A/ }).click();
     await page.getByRole('button', { name: 'Ações do treino' }).click();
     await dialog(page).getByRole('button', { name: 'Copiar para…' }).click();
     await tick(dialog(page).getByRole('radio', { name: /Leo/ }));
@@ -320,7 +320,7 @@ test('[RF-SAU-EXERCICIO-001][RF-SAU-EXERCICIO-002][RF-SAU-EXERCICIO-003][RF-SAU-
 
   await test.step('excluir o treino: ele sai da lista e do plano', async () => {
     await whose(page).getByRole('link', { name: 'Você' }).click();
-    await page.getByRole('list', { name: 'Dias do plano' }).getByRole('link', { name: /Treino A/ }).click();
+    await page.getByRole('list', { name: 'Dias do plano de treino' }).getByRole('link', { name: /Treino A/ }).click();
     await page.getByRole('button', { name: 'Ações do treino' }).click();
     await dialog(page).getByRole('button', { name: 'Excluir treino' }).click();
     await expect(page.getByRole('alertdialog', { name: 'Excluir “Treino A”?' })).toContainText('Ele sai do plano. As sessões já registradas ficam.');

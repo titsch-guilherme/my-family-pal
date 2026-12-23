@@ -10,7 +10,7 @@ afterEach(cleanup);
 describe('RF-SAU-TREINO-001', () => {
   it('[RF-SAU-TREINO-001] C01 Lista', async () => {
     await renderWorkouts('/workouts');
-    const days = within(await screen.findByRole('list', { name: 'Dias do plano' }));
+    const days = within(await screen.findByRole('list', { name: 'Dias do plano de treino' }));
     const push = days.getByText('Empurrar 1').closest('a')!;
     expect(push.textContent).toContain('cerca de 1 h 05');
     expect(push.textContent).toContain('8 exercícios');
@@ -28,7 +28,7 @@ describe('RF-SAU-TREINO-001', () => {
     await renderWorkouts(`/workouts?member=${MARINA}`);
     const chips = within(await screen.findByRole('group', { name: 'De quem são os treinos' }));
     expect(chips.getByRole('link', { name: /Marina/ }).getAttribute('aria-pressed')).toBe('true');
-    const days = within(await screen.findByRole('list', { name: 'Dias do plano' }));
+    const days = within(await screen.findByRole('list', { name: 'Dias do plano de treino' }));
     expect(days.getByText('A — Peito e tríceps')).toBeTruthy();
   });
 });

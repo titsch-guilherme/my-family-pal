@@ -27,7 +27,7 @@ describe('RF-SAU-TREINO-017', () => {
     expect(fake.state.library.workouts.has('w-legs-1')).toBe(true);
     expect(await screen.findByText('Pernas 1 saiu do plano e está em Treinos livres.')).toBeTruthy();
     // The days after it are renumbered: Folga is now Dia 3.
-    const days = within(screen.getByRole('list', { name: 'Dias do plano' }));
+    const days = within(screen.getByRole('list', { name: 'Dias do plano de treino' }));
     expect(days.getAllByRole('listitem')).toHaveLength(7);
     // The overview has no "Outros treinos" any more: the free workout is in Planos de treino (RN-SAU-TREINO-010).
     expect(screen.queryByText('Outros treinos')).toBeNull();
@@ -72,7 +72,7 @@ describe('RF-SAU-TREINO-017', () => {
     fireEvent.click(d.getByRole('button', { name: 'Tirar do plano' }));
     await waitFor(() => expect(fake.state.library.plans.find((p) => p.planId === 'p-ppl')!.cycle).toHaveLength(7));
     // Puxar 1 is now Dia 1 and the last done; the next is still Pernas 1, the one after it.
-    const days = within(await screen.findByRole('list', { name: 'Dias do plano' }));
+    const days = within(await screen.findByRole('list', { name: 'Dias do plano de treino' }));
     await waitFor(() => expect(within(days.getByRole('link', { name: /Pernas 1/ })).getByText('Próximo')).toBeTruthy());
   });
 });

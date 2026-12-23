@@ -18,8 +18,8 @@ const main = (page) => page.getByRole('main');
 const dialog = (page) => page.locator('[role="dialog"]');
 const search = (page) => page.getByRole('searchbox', { name: 'Buscar exercício' });
 const workouts = (page) => page.getByRole('list', { name: 'Treinos' }).getByRole('link');
-const days = (page) => page.getByRole('list', { name: 'Dias do plano' }).getByRole('listitem');
-const plan = (page) => page.getByRole('region', { name: 'Plano ativo' });
+const days = (page) => page.getByRole('list', { name: 'Dias do plano de treino' }).getByRole('listitem');
+const plan = (page) => page.getByRole('region', { name: 'Plano de treino ativo' });
 const start = (page) => page.getByRole('group', { name: 'Ação principal' }).getByRole('button');
 const title = (page, name) => page.getByRole('heading', { name, level: 1 });
 const SETTLED = { timeout: 20_000 };
@@ -52,7 +52,7 @@ const runOneSet = async (page, load, note) => {
 
 /** Switches the plan to the weekdays, answering the workout of each day. */
 const toWeekdays = async (page, week) => {
-  await page.getByRole('button', { name: 'Ações do plano' }).click();
+  await page.getByRole('button', { name: 'Ações do plano de treino' }).click();
   await dialog(page).getByRole('button', { name: 'Por dia da semana' }).click();
   const ask = page.getByRole('dialog', { name: 'Por dia da semana' });
   for (const [day, workout] of Object.entries(week)) await ask.getByRole('combobox', { name: day }).selectOption({ label: workout.name });
@@ -78,7 +78,7 @@ test('[RF-SAU-TREINO-006][RF-SAU-TREINO-010][RF-SAU-EXERCICIO-002] 10 planos e o
     await dialog(page).getByRole('button', { name: 'Escolher exercícios' }).click();
     await buildWorkout(page, 'Treino A', 'Agachamento livre');
     await expect(workouts(page).filter({ hasText: 'Treino A' })).toBeVisible(SETTLED);
-    await page.getByRole('button', { name: 'Criar plano' }).click();
+    await page.getByRole('button', { name: 'Criar plano de treino' }).click();
     await expect(dialog(page).getByRole('radio', { name: 'Por estrutura' })).toBeChecked();
     await dialog(page).getByRole('textbox', { name: 'Nome' }).fill('ABC com folga');
     await dialog(page).getByRole('button', { name: 'Salvar' }).click();
@@ -150,7 +150,7 @@ test('[RF-SAU-TREINO-006][RF-SAU-TREINO-010][RF-SAU-EXERCICIO-002] 10 planos e o
   });
 
   await test.step('trocar para o modelo semanal pede um treino por dia, já com os treinos do ciclo, e os mantém (TREINO-010 C08)', async () => {
-    await page.getByRole('button', { name: 'Ações do plano' }).click();
+    await page.getByRole('button', { name: 'Ações do plano de treino' }).click();
     await dialog(page).getByRole('button', { name: 'Por dia da semana' }).click();
     const ask = page.getByRole('dialog', { name: 'Por dia da semana' });
     for (const day of WEEKDAYS) {
@@ -176,7 +176,7 @@ test('[RF-SAU-TREINO-006][RF-SAU-TREINO-010][RF-SAU-EXERCICIO-002] 10 planos e o
   });
 
   await test.step('de volta à estrutura e de novo à semana, só com o Treino B amanhã às 18:00: "Próximo treino · amanhã 18:00" (TREINO-006 C02)', async () => {
-    await page.getByRole('button', { name: 'Ações do plano' }).click();
+    await page.getByRole('button', { name: 'Ações do plano de treino' }).click();
     await dialog(page).getByRole('button', { name: 'Por estrutura' }).click();
     await expect(plan(page)).toContainText('Por estrutura', SETTLED);
     const tomorrow = await page.evaluate((names) => names[(new Date().getDay() + 1) % 7], WEEKDAYS);

@@ -138,7 +138,7 @@ test('[RF-SAU-TREINO-001][RF-SAU-OBJETIVO-001][RF-SAU-TREINO-008][RF-SAU-TREINO-
     await sections(bruno).getByRole('link', { name: 'Treinos' }).click();
     await whoseWorkouts(bruno).getByRole('link', { name: 'Theo' }).click();
     await expect(workouts(bruno).filter({ hasText: 'Treino que o Theo montou' })).toBeVisible(SETTLED);
-    await bruno.getByRole('button', { name: 'Criar plano' }).click();
+    await bruno.getByRole('button', { name: 'Criar plano de treino' }).click();
     await dialog(bruno).getByRole('textbox', { name: 'Nome' }).fill('Plano do Theo');
     await dialog(bruno).getByRole('button', { name: 'Salvar' }).click();
     await bruno.getByRole('button', { name: 'Adicionar treino' }).click();

@@ -7,7 +7,7 @@ import { recordFakeSession } from '../src/adapters/outbound/fake-library-gateway
 import { cycleCount, nextInCycle } from '../src/domain/plan.ts';
 import { button, renderWorkouts } from './harness.tsx';
 
-const days = async () => within(await screen.findByRole('list', { name: 'Dias do plano' }));
+const days = async () => within(await screen.findByRole('list', { name: 'Dias do plano de treino' }));
 
 afterEach(cleanup);
 
@@ -107,7 +107,7 @@ describe('RF-SAU-TREINO-010', () => {
 
   it('[RF-SAU-TREINO-010] C08 Trocar o modelo do plano', async () => {
     const fake = await renderWorkouts('/workouts');
-    fireEvent.click(await button('Ações do plano'));
+    fireEvent.click(await button('Ações do plano de treino'));
     fireEvent.click(await button('Por dia da semana'));
     const sheet = await screen.findByRole('dialog', { name: 'Por dia da semana' });
     expect(within(sheet).getByLabelText('Segunda-feira')).toBeTruthy();
@@ -115,5 +115,83 @@ describe('RF-SAU-TREINO-010', () => {
     await waitFor(() => expect(fake.state.library.plans.find((p) => p.active && p.memberId === 'm-guilherme')!.model).toBe('weekly'));
     expect([...fake.state.library.workouts.values()].filter((w) => w.memberId === 'm-guilherme')).toHaveLength(6);
     void THEO;
+  });
+
+  const openCreate = async () => {
+    fireEvent.click(await button('Criar plano de treino'));
+    return within(await screen.findByRole('dialog', { name: 'Criar plano de treino' }));
+  };
+  const active = (fake: Awaited<ReturnType<typeof renderWorkouts>>) => fake.state.library.plans.find((p) => p.active && p.memberId === 'm-guilherme');
+  /** The first workout of a new plan: the sheet, one exercise and "Salvar". */
+  const makeFirst = async () => {
+    fireEvent.click(within(await screen.findByRole('dialog', { name: 'Novo treino' })).getByRole('button', { name: 'Escolher exercícios' }));
+    fireEvent.change(await screen.findByRole('searchbox', { name: 'Buscar exercício' }), { target: { value: 'prancha' } });
+    fireEvent.click(await screen.findByRole('checkbox', { name: 'Escolher Prancha' }));
+    fireEvent.click(await button(/^Adicionar 1/));
+    fireEvent.click(await button('Salvar'));
+  };
+
+  it('[RF-SAU-TREINO-010] C09 Criar plano de treino (pedido de 2026-12-15, TRE-08 e TRE-09)', async () => {
+    const fake = await renderWorkouts('/workouts', { variant: 'semPlano', protoStates: false });
+    const d = await openCreate();
+    expect((d.getByRole('radio', { name: 'Por estrutura' })).getAttribute('aria-checked')).toBe('true');
+    expect(d.getByText('Treinos e folgas numa sequência que você segue no seu ritmo, sem dia fixo.')).toBeTruthy();
+    fireEvent.click(d.getByRole('radio', { name: 'Por dia da semana' }));
+    expect(d.getByText('Cada treino num dia fixo da semana, com horário se quiser.')).toBeTruthy();
+    expect(d.queryByText(/sem dia fixo/)).toBeNull();
+    fireEvent.change(d.getByRole('textbox', { name: 'Nome' }), { target: { value: 'Minha semana' } });
+    fireEvent.click(d.getByRole('button', { name: 'Salvar' }));
+    // The weekly plan is only saved with a workout on some day, under the name just typed.
+    const week = within(await screen.findByRole('dialog', { name: 'Por dia da semana' }));
+    fireEvent.click(week.getByRole('button', { name: 'Salvar' }));
+    expect(week.getByRole('alert').textContent).toBe('O plano precisa de ao menos um treino');
+    expect(active(fake)).toBeUndefined();
+    fireEvent.change(week.getByRole('combobox', { name: 'Segunda-feira' }), { target: { value: 'w-bracos' } });
+    fireEvent.click(week.getByRole('button', { name: 'Salvar' }));
+    await waitFor(() => expect(active(fake)).toMatchObject({ name: 'Minha semana', model: 'weekly' }));
+  });
+
+  it('[RF-SAU-TREINO-010] C09 por estrutura, o ciclo começa com os treinos que já existem', async () => {
+    const fake = await renderWorkouts('/workouts', { variant: 'semPlano', protoStates: false });
+    const d = await openCreate();
+    fireEvent.change(d.getByRole('textbox', { name: 'Nome' }), { target: { value: 'Tudo' } });
+    fireEvent.click(d.getByRole('button', { name: 'Salvar' }));
+    await waitFor(() => expect(active(fake)).toMatchObject({ name: 'Tudo', model: 'cycle' }));
+    expect(active(fake)!.cycle!.length).toBe([...fake.state.library.workouts.values()].filter((w) => w.memberId === 'm-guilherme').length);
+  });
+
+  it('[RF-SAU-TREINO-010] C09 sem nenhum treino, o plano é criado com o primeiro', async () => {
+    const fake = await renderWorkouts('/workouts', { variant: 'vazio', protoStates: false });
+    const d = await openCreate();
+    fireEvent.change(d.getByRole('textbox', { name: 'Nome' }), { target: { value: 'ABC' } });
+    fireEvent.click(d.getByRole('button', { name: 'Salvar' }));
+    expect(await screen.findByText('Entra no fim do plano de treino, como Dia 1.')).toBeTruthy();
+    expect(screen.queryByRole('checkbox')).toBeNull();
+    expect(active(fake)).toBeUndefined();
+    // The plan fails once after the workout was saved: saving again does not make a second workout.
+    const setPlan = fake.library.setWorkoutPlan.bind(fake.library);
+    let fails = 1;
+    fake.library.setWorkoutPlan = async (...a) => {
+      if (fails-- > 0) throw Object.assign(new Error('unavailable'), { status: 503 });
+      return setPlan(...a);
+    };
+    await makeFirst();
+    expect(await screen.findByText('Não foi possível salvar. Tente de novo.')).toBeTruthy();
+    fireEvent.click(await button('Salvar'));
+    await waitFor(() => expect(active(fake)).toMatchObject({ name: 'ABC', model: 'cycle' }));
+    const mine = [...fake.state.library.workouts.values()].filter((w) => w.memberId === 'm-guilherme');
+    expect(mine).toHaveLength(1);
+    expect(active(fake)!.cycle).toEqual([{ workoutId: mine[0]!.workoutId }]);
+  });
+
+  it('[RF-SAU-TREINO-010] C09 sem nenhum treino, o plano semanal começa no dia escolhido', async () => {
+    const fake = await renderWorkouts('/workouts', { variant: 'vazio', protoStates: false });
+    const d = await openCreate();
+    fireEvent.click(d.getByRole('radio', { name: 'Por dia da semana' }));
+    fireEvent.change(d.getByRole('textbox', { name: 'Nome' }), { target: { value: 'Semana' } });
+    fireEvent.click(d.getByRole('button', { name: 'Salvar' }));
+    await makeFirst();
+    await waitFor(() => expect(active(fake)).toMatchObject({ name: 'Semana', model: 'weekly' }));
+    expect(active(fake)!.days!.filter((x) => x.workoutId)).toHaveLength(1);
   });
 });

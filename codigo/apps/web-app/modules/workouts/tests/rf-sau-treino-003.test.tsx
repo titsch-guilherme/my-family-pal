@@ -163,7 +163,7 @@ describe('RF-SAU-TREINO-003', () => {
     await waitFor(() => expect(newWorkouts(fake, 'Braços')).toHaveLength(1));
     expect(plan(fake, 'p-ppl').cycle).toHaveLength(9);
     expect(plan(fake, 'p-ppl').cycle![8]!.workoutId).toBe(newWorkouts(fake, 'Braços')[0]!.workoutId);
-    const days = within(await screen.findByRole('list', { name: 'Dias do plano', hidden: true }));
+    const days = within(await screen.findByRole('list', { name: 'Dias do plano de treino', hidden: true }));
     await waitFor(() => expect(days.getAllByRole('listitem', { hidden: true })).toHaveLength(9));
   });
 

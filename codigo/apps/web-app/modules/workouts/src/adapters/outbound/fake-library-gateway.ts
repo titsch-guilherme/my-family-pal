@@ -600,6 +600,9 @@ export function createFakeLibraryGateway(state: FakeLibraryState, latencyMs = 0)
     async setWorkoutPlan(memberId, input: PlanInput, planId) {
       await wait();
       fail();
+      // As the service: a plan has at least one workout, and the weekly one has the seven days.
+      if (![...(input.cycle ?? []), ...(input.days ?? [])].some((x) => x.workoutId)) throw Object.assign(new Error('plan-without-workouts'), { status: 422 });
+      if (input.model === 'weekly' && input.days?.length !== 7) throw Object.assign(new Error('plan-days-invalid'), { status: 422 });
       const existing = planId ? state.plans.find((p) => p.planId === planId) : undefined;
       if (existing) {
         state.plans = state.plans.map((p) => (p.planId === planId ? { ...input, planId: p.planId, memberId, active: true, createdBy: p.createdBy ?? null } : p.memberId === memberId ? { ...p, active: false } : p));

@@ -15,7 +15,7 @@ describe('RF-SAU-TREINO-007', () => {
     const fake = await renderWorkouts('/workouts', {
       edit: (f) => recordFakeSession(f.state.library, { sessionId: 's-today', memberId: 'm-guilherme', workoutId: 'w-legs-1', workoutName: 'Pernas 1', performedAt: TODAY_7AM, exercises: [] }),
     });
-    const days = within(await screen.findByRole('list', { name: 'Dias do plano' }));
+    const days = within(await screen.findByRole('list', { name: 'Dias do plano de treino' }));
     await waitFor(() => expect(days.getByText('Pernas 1').closest('a')!.textContent).toContain('hoje'));
     expect(fake.state.library.sessions.at(-1)).toMatchObject({ workoutId: 'w-legs-1', performedAt: TODAY_7AM, planPosition: 2 });
   });

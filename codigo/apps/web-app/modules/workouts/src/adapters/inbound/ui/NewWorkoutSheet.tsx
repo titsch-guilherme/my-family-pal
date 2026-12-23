@@ -13,6 +13,8 @@ const MAX_NAME = 60;
 /** Mount it when the sheet opens: the suggested name and day are the ones of that moment. */
 export function NewWorkoutSheet(props: {
   readonly plan: Plan | null;
+  /** The plan is being created and this is its first workout: it cannot stay out of it. */
+  readonly firstOfPlan?: boolean;
   /** Names of the member's workouts, for the next free letter and the weekday chips. */
   readonly workouts: ReadonlyArray<{ readonly workoutId: string; readonly name: string }>;
   readonly today: string;
@@ -75,7 +77,7 @@ export function NewWorkoutSheet(props: {
         ) : null}
         {plan?.model === 'cycle' && !free ? help(full ? t.workouts.newWorkoutPlanFull(MAX_CYCLE_DAYS) : t.workouts.newWorkoutAtEnd(t.workouts.dayN(cycleDays + 1))) : null}
         {plan ? null : help(t.workouts.newWorkoutNoPlan)}
-        {plan && !full ? <Checkbox card label={t.workouts.freeWorkoutChoice} description={t.workouts.freeWorkoutChoiceHint} checked={free} onChange={(e) => setFree(e.target.checked)} /> : null}
+        {plan && !full && !props.firstOfPlan ? <Checkbox card label={t.workouts.freeWorkoutChoice} description={t.workouts.freeWorkoutChoiceHint} checked={free} onChange={(e) => setFree(e.target.checked)} /> : null}
         <button type="submit" className="mfp-button mfp-button--primary mfp-button--lg">
           {t.workouts.chooseExercises}
         </button>

@@ -14,7 +14,7 @@ import { Link, Navigate, useNavigate, useParams, useSearchParams } from 'react-r
 import type { PlanOverview } from '../../../application/library-use-cases.ts';
 import { useLibraryUseCases, useProtoState, useProtoTyped, useSessionUseCases } from '../../../di/workouts-dependencies.tsx';
 import { blocksOf, cycleCount, editedMinutes, estimateMinutes, makeSuperset, moveCyclePosition, moveExercise, moveExerciseBeside, newWorkoutExercise, nextInWeek, removeExercise, supersetRestSeconds, swapExercise, undoSuperset, weekOf, WEEKDAYS, workoutMuscles } from '../../../domain/plan.ts';
-import { placementOf, placementParam } from '../../../domain/new-workout.ts';
+import { MAX_CYCLE_DAYS, firstPlan, placementOf, placementParam } from '../../../domain/new-workout.ts';
 import { doneExerciseCount, type ActiveSession } from '../../../domain/session.ts';
 import type { ExerciseSummary, Household, Member, Plan, PlanDay, Weekday, Workout, WorkoutExercise } from '../../../domain/workouts.ts';
 import { BodyMapIcon, ClockIcon, ExerciseArt, HandleIcon, LinkIcon, LoadState, MembersHeader, MoreIcon, PlanIcon, PlusIcon, SearchIcon, TrashIcon, EditIcon, CopyIcon, ArchiveIcon, keys, memberParam, nameOf, toneOf, useCommand, useHousehold, useMember, withParams, WorkoutsTopBar } from './library-common.tsx';
@@ -34,8 +34,11 @@ const PROTO_DRAG: Drag = { from: 3, beside: 1, side: 'before' };
 
 type Overlay =
   | { readonly kind: 'actions' | 'sets' | 'swap' | 'superset'; readonly index: number }
+  /** `newPlan`: name of a plan being created, saved only with its first workout (RN-SAU-TREINO-010 and -017). */
+  | { readonly kind: 'weekly'; readonly newPlan?: string }
+  | { readonly kind: 'newWorkout'; readonly newPlan?: { readonly name: string; readonly model: 'cycle' | 'weekly' } }
   | { readonly kind: 'copy'; readonly scope: 'plan' | 'workout'; readonly id: string; readonly name: string }
-  | { readonly kind: 'planActions' | 'workoutActions' | 'conflict' | 'muscles' | 'createPlan' | 'weekly' | 'addToPlan' | 'newWorkout' | 'deleteWorkout' | 'copyFrom' | 'removeFromPlan' | 'needsWorkout' | 'archive' }
+  | { readonly kind: 'planActions' | 'workoutActions' | 'conflict' | 'muscles' | 'createPlan' | 'addToPlan' | 'deleteWorkout' | 'copyFrom' | 'removeFromPlan' | 'needsWorkout' | 'archive' }
   | null;
 
 const countText = (n: number, one: (n: number) => string, many: (n: number) => string) => (n === 1 ? one(n) : many(n));
@@ -200,7 +203,7 @@ export function PlanPage() {
     if (proto === 'copiar' && plan) setOverlay({ kind: 'copy', scope: 'plan', id: plan.planId, name: plan.name });
     if (proto === 'copiado') {
       const marina = hh?.members.find((m) => m.kind === 'adult' && m.memberId !== hh.viewerMemberId);
-      if (marina) snackbar({ text: t.workouts.copied(marina.displayName), duration: 0 });
+      if (marina) snackbar({ text: t.workouts.workoutPlanCopied(marina.displayName), duration: 0 });
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [proto, data, member]);
@@ -328,14 +331,14 @@ export function PlanPage() {
           tone="saude"
           illustration={<DumbbellArt />}
           title={t.workouts.emptyTitle}
-          body={t.workouts.emptyBody}
+          body={t.workouts.emptyBodyPlan}
           actions={
             <>
               <button type="button" className="mfp-button mfp-button--primary" onClick={() => setOverlay({ kind: 'newWorkout' })}>
                 {t.workouts.newWorkout}
               </button>
               <button type="button" className="mfp-button mfp-button--outline" onClick={() => setOverlay({ kind: 'createPlan' })}>
-                {t.workouts.createPlan}
+                {t.workouts.createWorkoutPlan}
               </button>
               {copySources(hh, member).length ? (
                 <button type="button" className="mfp-button mfp-button--text" onClick={() => setOverlay({ kind: 'copyFrom' })}>
@@ -352,7 +355,7 @@ export function PlanPage() {
       {data && !empty ? (
         <>
           {plan ? (
-            <section className="tp-plan" aria-label={t.workouts.activePlan}>
+            <section className="tp-plan" aria-label={t.workouts.activeWorkoutPlan}>
               <span className="tp-plan__icon">
                 <PlanIcon />
               </span>
@@ -360,7 +363,7 @@ export function PlanPage() {
                 <p className="tp-plan__name">{plan.name}</p>
                 <p className="tp-plan__meta">{planMeta(plan, data, hh, member, weeklyNext)}</p>
               </div>
-              <button type="button" className={iconButtonClass('outline')} aria-label={t.workouts.planActions} onClick={() => setOverlay({ kind: 'planActions' })}>
+              <button type="button" className={iconButtonClass('outline')} aria-label={t.workouts.workoutPlanActions} onClick={() => setOverlay({ kind: 'planActions' })}>
                 <MoreIcon />
               </button>
             </section>
@@ -368,7 +371,7 @@ export function PlanPage() {
           {workout ? (
             <SegmentedControl
               className="tp-tabs tp-only-compact"
-              label={t.workouts.planView}
+              label={t.workouts.workoutPlanView}
               value={compactDay ? 'day' : 'overview'}
               items={[
                 { id: 'overview', label: t.workouts.tabOverview },
@@ -378,13 +381,13 @@ export function PlanPage() {
             />
           ) : null}
           <div className="tp-split">
-            <section className="tp-pane" hidden={compactDay && !!workout} aria-label={t.workouts.planDays}>
+            <section className="tp-pane" hidden={compactDay && !!workout} aria-label={t.workouts.workoutPlanDays}>
               {plan?.model === 'cycle' ? (
                 <>
                   <p className="mfp-text-body-sm mfp-text-secondary" style={{ margin: 0 }}>
                     {t.workouts.planHint}
                   </p>
-                  <ol className="tp-days" aria-label={t.workouts.planDays}>
+                  <ol className="tp-days" aria-label={t.workouts.workoutPlanDays}>
                     {days.map((d, i) => {
                       const drop = { draggable: true, onDragStart: () => setDrag(i), onDragOver: (e: DragEvent) => e.preventDefault(), onDrop: dropOn(i) };
                       if (!d.workoutId) {
@@ -702,7 +705,7 @@ export function PlanPage() {
           if (overlay?.kind !== 'copy') return;
           close();
           await copy.mutateAsync([overlay.scope, overlay.id, to.memberId]);
-          snackbar({ text: t.workouts.copied(nameOf(hh, to)) });
+          snackbar({ text: t.workouts.workoutPlanCopied(nameOf(hh, to)) });
         }}
       />
       <Dialog
@@ -734,15 +737,16 @@ export function PlanPage() {
         <>
           {overlay?.kind === 'newWorkout' ? (
             <NewWorkoutSheet
-              plan={plan}
+              plan={overlay.newPlan ? { planId: '', name: overlay.newPlan.name, model: overlay.newPlan.model } : plan}
+              firstOfPlan={!!overlay.newPlan}
               workouts={data.summaries}
               today={today}
               onChoose={(name, placement) => {
                 // A new one starts clean, whatever was left from another (RF-SAU-TREINO-003 C05).
                 newWorkoutDraft = null;
-                navigate(libraryHref({ add: 'new', name, place: placementParam(placement) ?? '' }));
+                navigate(libraryHref({ add: 'new', name, place: placementParam(placement) ?? '', plan: overlay.newPlan?.name ?? '' }));
               }}
-              onExisting={plan && data.summaries.length ? () => setOverlay({ kind: plan.model === 'weekly' ? 'weekly' : 'addToPlan' }) : undefined}
+              onExisting={!overlay.newPlan && plan && data.summaries.length ? () => setOverlay({ kind: plan.model === 'weekly' ? 'weekly' : 'addToPlan' }) : undefined}
               onClose={close}
             />
           ) : null}
@@ -750,8 +754,11 @@ export function PlanPage() {
             open={overlay?.kind === 'createPlan'}
             onClose={close}
             onCreate={async (name, model) => {
-              await savePlan(model === 'cycle' ? { name, model, cycle: data.summaries.map((s) => ({ workoutId: s.workoutId })) } : { name, model, days: [] });
-              setOverlay(model === 'weekly' ? { kind: 'weekly' } : null);
+              // A plan needs a workout: without any, the first one is made now and the plan is saved with it.
+              if (data.summaries.length === 0) return setOverlay({ kind: 'newWorkout', newPlan: { name, model } });
+              if (model === 'weekly') return setOverlay({ kind: 'weekly', newPlan: name });
+              close();
+              await savePlan({ name, model, cycle: data.summaries.slice(0, MAX_CYCLE_DAYS).map((s) => ({ workoutId: s.workoutId })) });
             }}
           />
           <CopyFromFamilySheet open={overlay?.kind === 'copyFrom'} household={hh} member={member} onClose={close} />
@@ -762,7 +769,7 @@ export function PlanPage() {
             onClose={close}
             onSave={async (days) => {
               close();
-              await savePlan({ name: plan?.name ?? t.workouts.activePlan, model: 'weekly', days });
+              await savePlan({ name: (overlay?.kind === 'weekly' ? overlay.newPlan : undefined) ?? plan?.name ?? t.workouts.activeWorkoutPlan, model: 'weekly', days });
             }}
           />
           <Sheet open={overlay?.kind === 'addToPlan'} title={t.workouts.addWorkout} onClose={close} closeLabel={t.common.close}>
@@ -941,7 +948,7 @@ function WeekView(props: { readonly plan: Plan; readonly data: PlanOverview; rea
           {dot(t.workouts.nextWorkout(when), name(n.day.workoutId))}
         </p>
       ) : null}
-      <ol className="tp-days" aria-label={t.workouts.planDays}>
+      <ol className="tp-days" aria-label={t.workouts.workoutPlanDays}>
         {week.map((d) => (
           <li key={d.weekday}>
             {d.workoutId ? (
@@ -989,13 +996,16 @@ function WeeklySheet(props: { readonly open: boolean; readonly plan: Plan | null
     return WEEKDAYS.map((weekday, i) => ({ weekday, workoutId: ids[i] ?? null }));
   };
   const [days, setDays] = useState<PlanDay[]>(initial);
+  const [noWorkout, setNoWorkout] = useState(false);
   useEffect(() => {
-    if (props.open) setDays(initial());
+    if (!props.open) return;
+    setDays(initial());
+    setNoWorkout(false);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [props.open]);
   const set = (weekday: Weekday, patch: Partial<PlanDay>) => setDays((all) => all.map((d) => (d.weekday === weekday ? { ...d, ...patch } : d)));
   return (
-    <Sheet open={props.open} title={t.workouts.planByWeekday} onClose={props.onClose} closeLabel={t.common.close} actions={<button type="button" className="mfp-button mfp-button--primary mfp-button--block" onClick={() => props.onSave(days.map((d) => ({ weekday: d.weekday, workoutId: d.workoutId, ...(d.time ? { time: d.time } : {}) })))}>{t.common.save}</button>}>
+    <Sheet open={props.open} title={t.workouts.planByWeekday} onClose={props.onClose} closeLabel={t.common.close} actions={<button type="button" className="mfp-button mfp-button--primary mfp-button--block" onClick={() => (days.some((d) => d.workoutId) ? props.onSave(days.map((d) => ({ weekday: d.weekday, workoutId: d.workoutId, ...(d.time ? { time: d.time } : {}) }))) : setNoWorkout(true))}>{t.common.save}</button>}>
       <div className="tp-sets-sheet">
         {days.map((d) => (
           <div key={d.weekday} className="tp-week-row" style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 2fr) minmax(0, 1fr)', gap: 8 }}>
@@ -1015,6 +1025,11 @@ function WeeklySheet(props: { readonly open: boolean; readonly plan: Plan | null
             <Field label={t.workouts.timeOf(weekdayName(d.weekday))} type="time" value={d.time ?? ''} onChange={(e) => set(d.weekday, { time: e.target.value || null })} />
           </div>
         ))}
+        {noWorkout && days.every((d) => !d.workoutId) ? (
+          <p className="mfp-field__error" role="alert" style={{ display: 'flex', margin: 0 }}>
+            {t.workouts.planNeedsWorkoutTitle}
+          </p>
+        ) : null}
       </div>
     </Sheet>
   );
@@ -1030,7 +1045,7 @@ function CreatePlanDialog(props: { readonly open: boolean; readonly onClose: () 
     <Dialog
       open={props.open}
       alert={false}
-      title={t.workouts.createPlan}
+      title={t.workouts.createWorkoutPlan}
       onClose={props.onClose}
       actions={
         <>
@@ -1046,9 +1061,12 @@ function CreatePlanDialog(props: { readonly open: boolean; readonly onClose: () 
       <Field label={t.common.name} value={name} onChange={(e) => setName(e.target.value)} {...(error && !ok ? { error: t.common.nameInvalid } : {})} />
       <div>
         <p className="mfp-field__label" aria-hidden="true" style={{ margin: '0 0 8px' }}>
-          {t.workouts.planModel}
+          {t.workouts.workoutPlanModel}
         </p>
-        <SegmentedControl mode="radio" label={t.workouts.planModel} value={model} onChange={setModel} items={[{ id: 'cycle', label: t.workouts.planByStructure }, { id: 'weekly', label: t.workouts.planByWeekday }]} />
+        <SegmentedControl mode="radio" label={t.workouts.workoutPlanModel} value={model} onChange={setModel} items={[{ id: 'cycle', label: t.workouts.planByStructure }, { id: 'weekly', label: t.workouts.planByWeekday }]} />
+        <p className="mfp-field__help" aria-live="polite" style={{ margin: '8px 0 0' }}>
+          {model === 'cycle' ? t.workouts.modelCycleHelp : t.workouts.modelWeeklyHelp}
+        </p>
       </div>
     </Dialog>
   );
@@ -1079,7 +1097,7 @@ function CopyFromFamilySheet(props: { readonly open: boolean; readonly household
               onClick={async () => {
                 props.onClose();
                 await copy.mutateAsync(['plan', p.view.view.active!.planId, props.member.memberId]);
-                snackbar({ text: t.workouts.copied(nameOf(props.household, props.member)) });
+                snackbar({ text: t.workouts.workoutPlanCopied(nameOf(props.household, props.member)) });
               }}
             >
               <ListItemContent leading={<Avatar name={p.member.displayName} tone={toneOf(props.household, p.member)} />} title={p.view.view.active!.name} meta={nameOf(props.household, p.member)} />
@@ -1118,10 +1136,15 @@ export function WorkoutEditPage() {
   const [name, setName] = useState(params.get('name') ?? '');
   // The place in the plan chosen with the name, before the exercises (RN-SAU-TREINO-017).
   const place = params.get('place');
+  // The plan being created with this workout as its first one.
+  const newPlan = params.get('plan');
+  const createdId = useRef<string | null>(null);
   const [exercises, setExercises] = useState<WorkoutExercise[] | null>(null);
   const [overlay, setOverlay] = useState<Overlay>(null);
   const [errors, setErrors] = useState<{ name?: boolean; exercises?: boolean }>({});
   const create = useCommand(uc.createWorkout);
+  const createPlan = useCommand(uc.setPlan);
+  const [failed, setFailed] = useState(false);
   const save = useCommand(uc.saveExercises);
   const remove = useCommand(uc.deleteWorkout);
   const proto = useProtoState();
@@ -1161,19 +1184,33 @@ export function WorkoutEditPage() {
   const keep = memberParam(hh, member);
   const list_ = exercises;
   const base: Workout = editing.data ?? { workoutId: '', memberId: member.memberId, name, estimatedMinutes: 0, estimatedMinutesSource: 'calculated', exercises: list_, updatedAt: '' };
-  const submit = async () => {
+  const saving = save.isPending || create.isPending || createPlan.isPending;
+  const saveAll = async () => {
     const bad = { name: name.trim().length < 1 || name.trim().length > 60, exercises: list_.length === 0 };
     setErrors(bad);
-    if (bad.name || bad.exercises) return;
+    if (bad.name || bad.exercises || saving) return;
     if (editing.data) {
       await save.mutateAsync([{ ...editing.data, name: name.trim() }, list_]);
       navigate(withParams(ROOT, { ...keep, workout: editing.data.workoutId }));
     } else {
-      const r = await create.mutateAsync([member.memberId, { name: name.trim(), exercises: list_.map((e) => ({ exerciseId: e.exerciseId, sets: e.sets, restSeconds: e.restSeconds, ...(e.supersetGroup != null ? { supersetGroup: e.supersetGroup } : {}) })) }, placementOf(place)]);
-      navigate(withParams(ROOT, { ...keep, workout: r.workoutId }));
+      const placement = placementOf(place);
+      // Saving again after the plan failed does not create the workout twice.
+      createdId.current ??= (await create.mutateAsync([member.memberId, { name: name.trim(), exercises: list_.map((e) => ({ exerciseId: e.exerciseId, sets: e.sets, restSeconds: e.restSeconds, ...(e.supersetGroup != null ? { supersetGroup: e.supersetGroup } : {}) })) }, newPlan ? null : placementOf(place)])).workoutId;
+      const id = createdId.current;
+      if (newPlan && placement) await createPlan.mutateAsync([member.memberId, firstPlan(newPlan, placement, id)]);
+      navigate(withParams(ROOT, { ...keep, workout: id }));
     }
   };
-  const addHref = withParams(`${ROOT}/exercises`, { ...keep, add: workoutId ?? 'new', ...(workoutId ? {} : { ex: list_.map((e) => e.exerciseId).join(','), name, place }) });
+  const submit = async () => {
+    setFailed(false);
+    try {
+      await saveAll();
+    } catch {
+      // What was typed stays on the screen, to save again (FL-SAU-TREINO-02, E2).
+      setFailed(true);
+    }
+  };
+  const addHref = withParams(`${ROOT}/exercises`, { ...keep, add: workoutId ?? 'new', ...(workoutId ? {} : { ex: list_.map((e) => e.exerciseId).join(','), name, place, plan: newPlan }) });
   const close = () => setOverlay(null);
   return (
     <Screen className="tp-screen"
@@ -1195,7 +1232,7 @@ export function WorkoutEditPage() {
       dock={
         <ActionDock aria-label={t.common.mainAction} role="group">
           <div className="tp-dock">
-            <button type="button" className="mfp-button mfp-button--primary mfp-button--lg" onClick={() => void submit()}>
+            <button type="button" className="mfp-button mfp-button--primary mfp-button--lg" aria-busy={saving || undefined} onClick={() => void submit()}>
               {t.common.save}
             </button>
           </div>
@@ -1215,6 +1252,11 @@ export function WorkoutEditPage() {
         {errors.exercises && list_.length === 0 ? (
           <p className="mfp-field__error" role="alert" style={{ display: 'flex', margin: 0 }}>
             {t.workouts.needOneExercise}
+          </p>
+        ) : null}
+        {failed ? (
+          <p className="mfp-field__error" role="alert" style={{ display: 'flex', margin: 0 }}>
+            {t.workouts.saveFailed}
           </p>
         ) : null}
         <Link to={addHref} className="mfp-button mfp-button--outline">

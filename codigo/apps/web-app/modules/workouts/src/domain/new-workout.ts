@@ -39,3 +39,9 @@ export function placementOf(param: string | null): PlanPlacement | null {
   const weekday = WEEKDAYS.find((w) => w === param);
   return weekday ? { weekday } : null;
 }
+
+/** A plan created with its first workout: a cycle of one day, or the week with that day. */
+export const firstPlan = (name: string, placement: PlanPlacement, workoutId: string): Omit<Plan, 'planId'> =>
+  'cycle' in placement
+    ? { name, model: 'cycle', cycle: [{ workoutId }] }
+    : { name, model: 'weekly', days: WEEKDAYS.map((weekday) => ({ weekday, workoutId: weekday === placement.weekday ? workoutId : null })) };
