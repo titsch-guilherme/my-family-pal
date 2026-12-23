@@ -63,7 +63,7 @@ test('[RF-SAU-EXERCICIO-001][RF-SAU-EXERCICIO-002][RF-SAU-EXERCICIO-003][RF-SAU-
   await test.step('Treinos sem nenhum treino', async () => {
     await nav(page).getByRole('link', { name: 'Saúde', exact: true }).click();
     await expect(page.getByRole('heading', { name: 'Nenhum treino ainda' })).toBeVisible();
-    await expect(page.getByRole('link', { name: 'Novo treino' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Novo treino' })).toBeVisible();
   });
 
   await test.step('biblioteca: buscar por nome, filtrar por grupo e equipamento', async () => {
@@ -143,7 +143,8 @@ test('[RF-SAU-EXERCICIO-001][RF-SAU-EXERCICIO-002][RF-SAU-EXERCICIO-003][RF-SAU-
 
   await test.step('treino sem exercícios não salva, mesmo com nome', async () => {
     await nav(page).getByRole('link', { name: 'Saúde', exact: true }).click();
-    await page.getByRole('link', { name: 'Novo treino' }).click();
+    await page.getByRole('button', { name: 'Novo treino' }).click();
+    await dialog(page).getByRole('button', { name: 'Escolher exercícios' }).click();
     await search(page).fill('supino reto');
     await tick(page.getByRole('checkbox', { name: 'Escolher Supino reto com barra', exact: true }));
     await page.getByRole('button', { name: /^Adicionar 1/ }).click();
@@ -157,8 +158,12 @@ test('[RF-SAU-EXERCICIO-001][RF-SAU-EXERCICIO-002][RF-SAU-EXERCICIO-003][RF-SAU-
     await expect(page.getByRole('heading', { name: 'Nenhum treino ainda' })).toBeVisible();
   });
 
-  await test.step('novo treino: escolher vários na biblioteca, com a busca mudando no meio', async () => {
-    await page.getByRole('link', { name: 'Novo treino' }).click();
+  await test.step('novo treino: o nome antes dos exercícios, com "Treino A" pronto, e livre sem plano de treino (TREINO-003 C05); escolher vários na biblioteca, com a busca mudando no meio', async () => {
+    await page.getByRole('button', { name: 'Novo treino' }).click();
+    await expect(dialog(page).getByRole('textbox', { name: 'Nome do treino' })).toHaveValue('Treino A');
+    await expect(dialog(page).getByText('Você ainda não tem um plano de treino. Ele fica em Treinos livres.')).toBeVisible();
+    await dialog(page).getByRole('button', { name: 'Escolher exercícios' }).click();
+    await expect(page.getByText('Treino A', { exact: true }).first()).toBeVisible();
     await search(page).fill('supino reto');
     await tick(page.getByRole('checkbox', { name: 'Escolher Supino reto com barra', exact: true }));
     await search(page).fill('prancha');
@@ -196,6 +201,7 @@ test('[RF-SAU-EXERCICIO-001][RF-SAU-EXERCICIO-002][RF-SAU-EXERCICIO-003][RF-SAU-
   });
 
   await test.step('treino sem nome não salva; com nome, aparece na lista com o detalhe', async () => {
+    await page.getByRole('textbox', { name: 'Nome do treino' }).fill('');
     await page.getByRole('button', { name: 'Salvar' }).click();
     await expect(page.getByText('Digite um nome de 1 a 60 caracteres.')).toBeVisible();
     await page.getByRole('textbox', { name: 'Nome do treino' }).fill('Treino A');

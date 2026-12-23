@@ -234,7 +234,7 @@ export function createFakeLibraryState(variant: string | null = null, locale: Lo
   seedWorkouts(state);
   seedSessions(state);
   // TreinosPlano vazio, criarPlano and copiarDe: the viewer has no workouts nor plan yet.
-  if (!['vazio', 'criarPlano', 'copiarDe'].includes(variant ?? '')) {
+  if (!['vazio', 'criarPlano', 'copiarDe', 'novoTreinoSemPlano'].includes(variant ?? '')) {
     state.plans.push({
       planId: 'p-ppl',
       memberId: GUILHERME,
@@ -263,7 +263,17 @@ export function createFakeLibraryState(variant: string | null = null, locale: Lo
   });
   state.plans.push({ planId: 'p-theo', memberId: THEO, name: 'Corpo todo', model: 'cycle', cycle: [{ workoutId: 'w-theo-a' }, { workoutId: 'w-theo-b' }, { workoutId: null }], createdBy: GUILHERME, active: true });
   if (PLANS_STATES.includes(variant ?? '')) seedSavedPlans(state);
+  if (variant === 'novoTreino') seedLetteredWorkouts(state);
   return state;
+}
+
+/** TreinosPlano `novoTreino`: three free workouts named by letter, so the next free one is "Treino D". */
+function seedLetteredWorkouts(state: FakeLibraryState): void {
+  for (const letter of ['A', 'B', 'C']) {
+    const workoutId = `w-free-${letter.toLowerCase()}`;
+    const exercises = [line(state, 'barbell-bench-press', sets([10, 10, 10]), 90, null)];
+    state.workouts.set(workoutId, { workoutId, memberId: GUILHERME, name: `Treino ${letter}`, estimatedMinutes: 10, estimatedMinutesSource: 'calculated', exercises, copiedFrom: null, updatedAt: nov(2) });
+  }
 }
 
 /** The plans screen of the prototype (TreinosPlano `planos`, r31): Guilherme's "Força em 5 dias" and Marina's "Corpo todo 3 vezes", saved, and two free workouts. */
@@ -489,13 +499,23 @@ export function createFakeLibraryGateway(state: FakeLibraryState, latencyMs = 0)
       if (!w) throw Object.assign(new Error('not_found'), { status: 404 });
       return w;
     },
-    async createWorkout(memberId, input) {
+    async createWorkout(memberId, input, placement) {
       await wait();
       fail();
       validate(input);
       const w = toWorkout(memberId, input);
       state.workouts.set(w.workoutId, w);
-      return { workoutId: w.workoutId };
+      // RN-SAU-TREINO-017: the end of the cycle or the weekday of the active plan; without a plan it is free.
+      const { workoutId } = w;
+      if (placement) {
+        state.plans = state.plans.map((p) => {
+          if (p.memberId !== memberId || !p.active) return p;
+          if ('cycle' in placement) return { ...p, cycle: [...(p.cycle ?? []), { workoutId }] };
+          const day = p.days?.find((d) => d.weekday === placement.weekday) ?? { weekday: placement.weekday };
+          return { ...p, days: [...(p.days ?? []).filter((d) => d !== day), { ...day, workoutId }] };
+        });
+      }
+      return { workoutId };
     },
     async updateWorkout(workoutId, input) {
       await wait();

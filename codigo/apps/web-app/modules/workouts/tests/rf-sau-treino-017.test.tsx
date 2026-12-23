@@ -26,11 +26,14 @@ describe('RF-SAU-TREINO-017', () => {
     expect(plan.cycle!.map((c) => c.workoutId)).toEqual(['w-push-1', 'w-pull-1', null, 'w-push-2', 'w-pull-2', 'w-legs-2', null]);
     expect(fake.state.library.workouts.has('w-legs-1')).toBe(true);
     expect(await screen.findByText('Pernas 1 saiu do plano e está em Treinos livres.')).toBeTruthy();
-    const others = within(await screen.findByRole('list', { name: 'Outros treinos' }));
-    expect(others.getByText('Pernas 1')).toBeTruthy();
     // The days after it are renumbered: Folga is now Dia 3.
     const days = within(screen.getByRole('list', { name: 'Dias do plano' }));
     expect(days.getAllByRole('listitem')).toHaveLength(7);
+    // The overview has no "Outros treinos" any more: the free workout is in Planos de treino (RN-SAU-TREINO-010).
+    expect(screen.queryByText('Outros treinos')).toBeNull();
+    cleanup();
+    await renderWorkouts('/workouts/plans', { protoStates: false, fake });
+    expect(within(await screen.findByRole('list', { name: 'Treinos livres' })).getByText('Pernas 1')).toBeTruthy();
   });
 
   it('[RF-SAU-TREINO-017] C02 Tirar do plano semanal', async () => {

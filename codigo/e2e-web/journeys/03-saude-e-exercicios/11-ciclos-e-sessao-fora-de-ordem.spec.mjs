@@ -8,7 +8,6 @@
 //                         8 days of "A B C folga A B C folga" are in journey 10)
 //   RF-SAU-EXECUCAO-001 · C02 Iniciar outro treino
 //   RF-SAU-TREINO-007   · C02 Sessão com ajustes
-// The workouts that "Adicionar treino" creates only enter the cycle when chosen again (DIV-223); each is chosen here.
 import { expect, openSignIn, signInWithPassword, test, tick } from '../../support/journey.mjs';
 
 const nav = (page) => page.getByRole('navigation', { name: 'Navegação principal' });
@@ -16,7 +15,6 @@ const main = (page) => page.getByRole('main');
 const dialog = (page) => page.locator('[role="dialog"], [role="alertdialog"]');
 const search = (page) => page.getByRole('searchbox', { name: 'Buscar exercício' });
 const workouts = (page) => page.getByRole('list', { name: 'Treinos' }).getByRole('link');
-const others = (page) => page.getByRole('list', { name: 'Outros treinos' }).getByRole('link');
 const days = (page) => page.getByRole('list', { name: 'Dias do plano' }).getByRole('listitem');
 const dayExercises = (page) => page.getByRole('list', { name: 'Exercícios do dia' }).getByRole('listitem');
 const plan = (page) => page.getByRole('region', { name: 'Plano ativo' });
@@ -43,6 +41,7 @@ const append = async (page, positions) => {
     if (position === 'Folga') await page.getByRole('button', { name: 'Adicionar folga' }).click();
     else {
       await page.getByRole('button', { name: 'Adicionar treino' }).click();
+      await dialog(page).getByRole('button', { name: 'Usar um treino que já existe' }).click();
       await dialog(page).getByRole('button', { name: new RegExp(`^${position} `) }).click();
     }
     await expect(days(page)).toHaveCount(count + 1, SETTLED);
@@ -62,7 +61,8 @@ test('[RF-SAU-TREINO-010][RF-SAU-EXECUCAO-001][RF-SAU-TREINO-007] 11 ciclos e se
     await expect(page).toHaveURL(/\/home$/);
     await page.getByRole('region', { name: 'Consentimento de cookies' }).getByRole('button', { name: 'Recusar' }).click();
     await nav(page).getByRole('link', { name: 'Saúde', exact: true }).click();
-    await page.getByRole('link', { name: 'Novo treino' }).click();
+    await page.getByRole('button', { name: 'Novo treino' }).click();
+    await dialog(page).getByRole('button', { name: 'Escolher exercícios' }).click();
     await buildWorkout(page, ...WORKOUTS[0]);
     await expect(workouts(page).filter({ hasText: 'Treino A' })).toBeVisible(SETTLED);
     await page.getByRole('button', { name: 'Criar plano' }).click();
@@ -72,14 +72,17 @@ test('[RF-SAU-TREINO-010][RF-SAU-EXECUCAO-001][RF-SAU-TREINO-007] 11 ciclos e se
     await expect(plan(page)).toContainText('próximo: Dia 1, Treino A', SETTLED);
     for (const [name, exercise] of WORKOUTS.slice(1)) {
       await page.getByRole('button', { name: 'Adicionar treino' }).click();
-      await dialog(page).getByRole('link', { name: 'Novo treino' }).click();
+      // It enters the end of the cycle by itself (TREINO-003 C06).
+      const count = await days(page).count();
+      await expect(dialog(page).getByText(`Entra no fim do plano de treino, como Dia ${count + 1}.`)).toBeVisible();
+      await dialog(page).getByRole('button', { name: 'Escolher exercícios' }).click();
       await buildWorkout(page, name, exercise);
-      await expect(others(page).filter({ hasText: name })).toBeVisible(SETTLED);
+      await nav(page).getByRole('link', { name: 'Treinos', exact: true }).click();
+      await expect(days(page)).toHaveCount(count + 1, SETTLED);
     }
   });
 
   await test.step('o ciclo "A B C D E": cinco posições, cinco treinos e nenhuma folga (TREINO-010 C02 e C03)', async () => {
-    await append(page, ['Treino B', 'Treino C', 'Treino D', 'Treino E']);
     await expect(plan(page)).toContainText('Por estrutura · Ciclo de 5 dias · 5 treinos, 0 folgas · próximo: Dia 1, Treino A');
     expect(await cycle(page)).toEqual(['Treino A', 'Treino B', 'Treino C', 'Treino D', 'Treino E']);
   });

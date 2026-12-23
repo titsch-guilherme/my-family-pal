@@ -15792,6 +15792,92 @@
         "web:workouts"
       ]
     },
+    "workouts.workoutWord": {
+      "en-US": "Workout",
+      "pt-BR": "Treino",
+      "destinos": [
+        "web:workouts"
+      ],
+      "nota": "RF-SAU-TREINO-003 (r31, TreinosPlano `novoTreino`)."
+    },
+    "workouts.newWorkoutDay": {
+      "en-US": "Day in the workout plan",
+      "pt-BR": "Dia no plano de treino",
+      "destinos": [
+        "web:workouts"
+      ],
+      "nota": "RF-SAU-TREINO-003 (r31, TreinosPlano `novoTreino`)."
+    },
+    "workouts.newWorkoutDayHelp": {
+      "en-US": "On a day that already has a workout, the new one takes its place, and the old one goes to Free workouts.",
+      "pt-BR": "Num dia que já tem treino, o novo toma o lugar dele, e o antigo vai para Treinos livres.",
+      "destinos": [
+        "web:workouts"
+      ],
+      "nota": "RF-SAU-TREINO-003 (r31, TreinosPlano `novoTreino`)."
+    },
+    "workouts.newWorkoutAtEnd": {
+      "en-US": "It goes to the end of the workout plan, as {day}.",
+      "pt-BR": "Entra no fim do plano de treino, como {day}.",
+      "parametros": [
+        "day"
+      ],
+      "destinos": [
+        "web:workouts"
+      ],
+      "nota": "RF-SAU-TREINO-003 (r31, TreinosPlano `novoTreino`)."
+    },
+    "workouts.newWorkoutPlanFull": {
+      "en-US": "The workout plan already has {max} days. This one goes to Free workouts.",
+      "pt-BR": "O plano de treino já tem {max} dias. Este fica em Treinos livres.",
+      "parametros": [
+        "max:number"
+      ],
+      "destinos": [
+        "web:workouts"
+      ],
+      "nota": "RF-SAU-TREINO-003 (r31, TreinosPlano `novoTreino`)."
+    },
+    "workouts.newWorkoutNoPlan": {
+      "en-US": "You don't have a workout plan yet. It goes to Free workouts.",
+      "pt-BR": "Você ainda não tem um plano de treino. Ele fica em Treinos livres.",
+      "destinos": [
+        "web:workouts"
+      ],
+      "nota": "RF-SAU-TREINO-003 (r31, TreinosPlano `novoTreino`)."
+    },
+    "workouts.freeWorkoutChoice": {
+      "en-US": "Free workout",
+      "pt-BR": "Treino livre",
+      "destinos": [
+        "web:workouts"
+      ],
+      "nota": "RF-SAU-TREINO-003 (r31, TreinosPlano `novoTreino`)."
+    },
+    "workouts.freeWorkoutChoiceHint": {
+      "en-US": "Stays out of the workout plan, in Free workouts",
+      "pt-BR": "Fica fora do plano de treino, em Treinos livres",
+      "destinos": [
+        "web:workouts"
+      ],
+      "nota": "RF-SAU-TREINO-003 (r31, TreinosPlano `novoTreino`)."
+    },
+    "workouts.chooseExercises": {
+      "en-US": "Choose exercises",
+      "pt-BR": "Escolher exercícios",
+      "destinos": [
+        "web:workouts"
+      ],
+      "nota": "RF-SAU-TREINO-003 (r31, TreinosPlano `novoTreino`)."
+    },
+    "workouts.useExistingWorkout": {
+      "en-US": "Use a workout I already have",
+      "pt-BR": "Usar um treino que já existe",
+      "destinos": [
+        "web:workouts"
+      ],
+      "nota": "RF-SAU-TREINO-003 (r31, TreinosPlano `novoTreino`)."
+    },
     "workouts.createPlan": {
       "en-US": "Create plan",
       "pt-BR": "Criar plano",
@@ -16233,8 +16319,7 @@
       "pt-BR": "Outros treinos",
       "destinos": [
         "android:workouts",
-        "ios:workouts",
-        "web:workouts"
+        "ios:workouts"
       ]
     },
     "workouts.nextWorkout": {

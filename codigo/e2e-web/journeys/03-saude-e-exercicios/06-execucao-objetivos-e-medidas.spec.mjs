@@ -48,7 +48,8 @@ test('[RF-SAU-EXECUCAO-001][RF-SAU-EXECUCAO-002][RF-SAU-EXECUCAO-003][RF-SAU-EXE
     await page.getByRole('button', { name: 'Adicionar à família' }).click();
     await expect(page).toHaveURL(/\/family\/members\//);
     await nav(page).getByRole('link', { name: 'Saúde', exact: true }).click();
-    await page.getByRole('link', { name: 'Novo treino' }).click();
+    await page.getByRole('button', { name: 'Novo treino' }).click();
+    await dialog(page).getByRole('button', { name: 'Escolher exercícios' }).click();
     await search(page).fill('supino reto');
     await tick(page.getByRole('checkbox', { name: 'Escolher Supino reto com barra' }));
     await search(page).fill('remada curvada');

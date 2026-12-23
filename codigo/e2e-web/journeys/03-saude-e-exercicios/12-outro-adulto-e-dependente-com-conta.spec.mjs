@@ -91,7 +91,8 @@ test('[RF-SAU-TREINO-001][RF-SAU-OBJETIVO-001][RF-SAU-TREINO-008][RF-SAU-TREINO-
 
   await test.step('Bruno, adulto sem papel de administrador, monta o próprio treino e o objetivo de peso', async () => {
     await nav(bruno).getByRole('link', { name: 'Saúde', exact: true }).click();
-    await bruno.getByRole('link', { name: 'Novo treino' }).click();
+    await bruno.getByRole('button', { name: 'Novo treino' }).click();
+    await dialog(bruno).getByRole('button', { name: 'Escolher exercícios' }).click();
     await buildWorkout(bruno, 'Treino do Bruno', 'Supino reto com barra');
     await expect(workouts(bruno).filter({ hasText: 'Treino do Bruno' })).toBeVisible(SETTLED);
     await sections(bruno).getByRole('link', { name: 'Medidas' }).click();
@@ -116,7 +117,8 @@ test('[RF-SAU-TREINO-001][RF-SAU-OBJETIVO-001][RF-SAU-TREINO-008][RF-SAU-TREINO-
     await nav(own).getByRole('link', { name: 'Saúde', exact: true }).click();
     await expect(title(own, 'Treinos')).toBeVisible();
     await expect(whoseWorkouts(own)).toHaveCount(0);
-    await own.getByRole('link', { name: 'Novo treino' }).click();
+    await own.getByRole('button', { name: 'Novo treino' }).click();
+    await dialog(own).getByRole('button', { name: 'Escolher exercícios' }).click();
     await buildWorkout(own, 'Treino que o Theo montou', 'Flexão de braços');
     await expect(workouts(own).filter({ hasText: 'Treino que o Theo montou' })).toBeVisible(SETTLED);
   });
@@ -136,12 +138,11 @@ test('[RF-SAU-TREINO-001][RF-SAU-OBJETIVO-001][RF-SAU-TREINO-008][RF-SAU-TREINO-
     await sections(bruno).getByRole('link', { name: 'Treinos' }).click();
     await whoseWorkouts(bruno).getByRole('link', { name: 'Theo' }).click();
     await expect(workouts(bruno).filter({ hasText: 'Treino que o Theo montou' })).toBeVisible(SETTLED);
-    // With a workout saved, "Novo treino" is only reached from the plan (DIV-222).
     await bruno.getByRole('button', { name: 'Criar plano' }).click();
     await dialog(bruno).getByRole('textbox', { name: 'Nome' }).fill('Plano do Theo');
     await dialog(bruno).getByRole('button', { name: 'Salvar' }).click();
     await bruno.getByRole('button', { name: 'Adicionar treino' }).click();
-    await dialog(bruno).getByRole('link', { name: 'Novo treino' }).click();
+    await dialog(bruno).getByRole('button', { name: 'Escolher exercícios' }).click();
     await buildWorkout(bruno, 'Treino do Theo', 'Agachamento livre');
     await expect(bruno.getByRole('link', { name: /^Treino do Theo/ }).first()).toBeVisible(SETTLED);
     await whoseWorkouts(bruno).getByRole('link', { name: 'Você' }).click();

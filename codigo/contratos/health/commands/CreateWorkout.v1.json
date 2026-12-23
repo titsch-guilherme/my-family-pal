@@ -2,14 +2,15 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://my-family-pal.com/contracts/health/commands/CreateWorkout.v1.json",
   "title": "CreateWorkout",
-  "description": "Cria um treino do membro (ao menos um exercício da biblioteca).",
+  "description": "Cria um treino do membro (ao menos um exercício da biblioteca). Com placement, o treino entra também no plano de treino ativo; sem ele, é um treino livre (RN-SAU-TREINO-017).",
   "x-contract": {
     "id": "CMD-CreateWorkout",
     "service": "health",
     "route": "POST /api/health/v1/commands/CreateWorkout",
     "authorization": "self; outro adulto da família (RN-SAU-TREINO-002, sem delegação); guardian (dependente); dependent com conta (o próprio)",
     "events": [
-      "EVT-WorkoutCreated"
+      "EVT-WorkoutCreated",
+      "EVT-WorkoutPlanSet"
     ],
     "aggregateId": "workoutId",
     "requirements": [
@@ -24,7 +25,7 @@
     "exposed": true,
     "tool": "create_workout",
     "confirmation": "none",
-    "description": "Cria um treino do membro (ao menos um exercício da biblioteca)."
+    "description": "Cria um treino do membro (ao menos um exercício da biblioteca). Com placement, o treino entra também no plano de treino ativo; sem ele, é um treino livre (RN-SAU-TREINO-017)."
   },
   "type": "object",
   "additionalProperties": false,
@@ -124,6 +125,46 @@
       },
       "minItems": 1,
       "maxItems": 50
+    },
+    "placement": {
+      "description": "Lugar do treino novo no plano de treino ativo (RN-SAU-TREINO-017). Ausente, o treino é livre; sem plano ativo, também.",
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "cycle": {
+              "const": "end",
+              "description": "Fim do ciclo, no plano por estrutura."
+            }
+          },
+          "required": [
+            "cycle"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "weekday": {
+              "type": "string",
+              "enum": [
+                "mon",
+                "tue",
+                "wed",
+                "thu",
+                "fri",
+                "sat",
+                "sun"
+              ],
+              "description": "Dia do plano semanal; o treino que estava nele vira livre."
+            }
+          },
+          "required": [
+            "weekday"
+          ]
+        }
+      ]
     }
   },
   "required": [

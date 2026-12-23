@@ -889,6 +889,72 @@
       "como_chegar": "Saúde → TreinosPlano, estado \"excluirPlano\" do protótipo: Excluir um plano guardado"
     },
     {
+      "id": "treinos-plano-novo-treino",
+      "tela": "TreinosPlano",
+      "estado": "novoTreino",
+      "rfs": [
+        "RF-SAU-TREINO-003"
+      ],
+      "criterios": [
+        "RF-SAU-TREINO-003:C05"
+      ],
+      "descricao": "Novo treino: nome antes dos exercícios, entra no fim do ciclo",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "workouts?state=novoTreino",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Saúde → TreinosPlano, estado \"novoTreino\" do protótipo: Novo treino: nome antes dos exercícios, entra no fim do ciclo"
+    },
+    {
+      "id": "treinos-plano-novo-treino-semanal",
+      "tela": "TreinosPlano",
+      "estado": "novoTreinoSemanal",
+      "rfs": [
+        "RF-SAU-TREINO-003"
+      ],
+      "criterios": [
+        "RF-SAU-TREINO-003:C07"
+      ],
+      "descricao": "Novo treino no plano semanal: escolher o dia",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "workouts?state=novoTreinoSemanal&member=m-marina",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Saúde → TreinosPlano, estado \"novoTreinoSemanal\" do protótipo: Novo treino no plano semanal: escolher o dia"
+    },
+    {
+      "id": "treinos-plano-novo-treino-sem-plano",
+      "tela": "TreinosPlano",
+      "estado": "novoTreinoSemPlano",
+      "rfs": [
+        "RF-SAU-TREINO-003"
+      ],
+      "criterios": [
+        "RF-SAU-TREINO-003:C09"
+      ],
+      "descricao": "Novo treino sem plano de treino ativo: fica livre",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "workouts?state=novoTreinoSemPlano",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Saúde → TreinosPlano, estado \"novoTreinoSemPlano\" do protótipo: Novo treino sem plano de treino ativo: fica livre"
+    },
+    {
       "id": "execucao-treino-serie",
       "tela": "ExecucaoTreino",
       "estado": "serie",

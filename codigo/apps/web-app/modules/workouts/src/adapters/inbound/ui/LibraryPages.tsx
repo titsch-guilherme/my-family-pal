@@ -29,6 +29,8 @@ interface Context {
   readonly swap: { readonly workoutId: string; readonly index: number } | null;
   readonly ex: ReadonlyArray<string>;
   readonly name: string | null;
+  /** Place in the plan of the workout being created (RN-SAU-TREINO-017), kept for its form. */
+  readonly place: string | null;
 }
 
 /** The context of a prototype state: the library opened from Pernas 1 (Dia 3), or swapping Remada curvada in Puxar 1. */
@@ -43,6 +45,7 @@ function useContext_(): Context {
     swap: swap ? { workoutId: swap.split(':')[0]!, index: Number(swap.split(':')[1] ?? 0) } : null,
     ex: (params.get('ex') ?? '').split(',').filter(Boolean),
     name: params.get('name'),
+    place: params.get('place'),
   };
 }
 
@@ -52,11 +55,13 @@ const contextParams = (c: Context): Record<string, string> => ({
   ...(c.swap ? { swap: `${c.swap.workoutId}:${c.swap.index}` } : {}),
   ...(c.ex.length ? { ex: c.ex.join(',') } : {}),
   ...(c.name ? { name: c.name } : {}),
+  ...(c.place ? { place: c.place } : {}),
 });
 
 /** Back to where the library was opened: the plan's day, the new workout form, or the plan. */
 function backHref(c: Context, keep: Record<string, string>): string {
-  if (c.add === 'new') return withParams(`${ROOT}/new`, { ...keep, ...(c.ex.length ? { ex: c.ex.join(',') } : {}), ...(c.name ? { name: c.name } : {}) });
+  // Nothing chosen yet: there is no workout to go back to, only the plan (the name was asked in a sheet over it).
+  if (c.add === 'new') return c.ex.length ? withParams(`${ROOT}/new`, { ...keep, ex: c.ex.join(','), name: c.name, place: c.place }) : withParams(ROOT, keep);
   const workoutId = c.add ?? c.swap?.workoutId;
   if (!workoutId) return withParams(ROOT, keep);
   return withParams(ROOT, { ...keep, ...(c.day ? { day: c.day } : { workout: workoutId }) });
@@ -134,7 +139,7 @@ export function LibraryPage() {
   const confirmAdd = async () => {
     if (!ctx.add || chosen.length === 0) return;
     if (ctx.add === 'new') {
-      navigate(withParams(`${ROOT}/new`, { ...keep, ex: [...ctx.ex, ...chosen.map((e) => e.exerciseId)].join(','), ...(ctx.name ? { name: ctx.name } : {}) }));
+      navigate(withParams(`${ROOT}/new`, { ...keep, ex: [...ctx.ex, ...chosen.map((e) => e.exerciseId)].join(','), name: ctx.name, place: ctx.place }));
       return;
     }
     await add.mutateAsync([ctx.add, chosen]);
@@ -158,7 +163,7 @@ export function LibraryPage() {
       centered
       gap={4}
       aria-labelledby="bl-title"
-      topBar={<WorkoutsTopBar overline={swapping && workout.data ? dot(swapping.exerciseName, workout.data.name) : t.health.overlineWorkouts} title={<span id="bl-title">{ctx.swap ? t.exercises.swapTitle : t.exercises.title}</span>} back={backHref(ctx, keep)} />}
+      topBar={<WorkoutsTopBar overline={swapping && workout.data ? dot(swapping.exerciseName, workout.data.name) : ctx.add === 'new' && ctx.name ? ctx.name : t.health.overlineWorkouts} title={<span id="bl-title">{ctx.swap ? t.exercises.swapTitle : t.exercises.title}</span>} back={backHref(ctx, keep)} />}
       dock={
         ctx.add ? (
           <ActionDock aria-label={t.common.mainAction} role="group">
@@ -323,7 +328,7 @@ export function ExerciseCreatePage() {
     }
     const { exerciseId } = await create.mutateAsync([input]);
     const summary: ExerciseSummary = { exerciseId, origin: 'family', name: input.name, primaryMuscles: primary, equipment: equip, logType: log };
-    if (ctx.add === 'new') navigate(withParams(`${ROOT}/new`, { ...keep, ex: [...ctx.ex, exerciseId].join(','), ...(ctx.name ? { name: ctx.name } : {}) }));
+    if (ctx.add === 'new') navigate(withParams(`${ROOT}/new`, { ...keep, ex: [...ctx.ex, exerciseId].join(','), name: ctx.name, place: ctx.place }));
     else if (ctx.add) {
       await add.mutateAsync([ctx.add, [summary]]);
       navigate(backHref(ctx, keep));
@@ -482,7 +487,7 @@ export function ExerciseDetailPage() {
   const addToWorkout = async () => {
     if (!ctx.add) return;
     if (ctx.add === 'new') {
-      navigate(withParams(`${ROOT}/new`, { ...keep, ex: [...ctx.ex, x.exerciseId].join(','), ...(ctx.name ? { name: ctx.name } : {}) }));
+      navigate(withParams(`${ROOT}/new`, { ...keep, ex: [...ctx.ex, x.exerciseId].join(','), name: ctx.name, place: ctx.place }));
       return;
     }
     await add.mutateAsync([ctx.add, [x]]);

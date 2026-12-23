@@ -10,16 +10,18 @@ import { routes, uiLocale } from '@mfp/web-navigation';
 import { retryLateMember } from '@mfp/web-networking';
 import { useQuery } from '@tanstack/react-query';
 import { useEffect, useMemo, useRef, useState, type DragEvent, type ReactNode } from 'react';
-import { Link, useNavigate, useParams, useSearchParams } from 'react-router';
+import { Link, Navigate, useNavigate, useParams, useSearchParams } from 'react-router';
 import type { PlanOverview } from '../../../application/library-use-cases.ts';
 import { useLibraryUseCases, useProtoState, useProtoTyped, useSessionUseCases } from '../../../di/workouts-dependencies.tsx';
 import { blocksOf, cycleCount, editedMinutes, estimateMinutes, makeSuperset, moveCyclePosition, moveExercise, moveExerciseBeside, newWorkoutExercise, nextInWeek, removeExercise, supersetRestSeconds, swapExercise, undoSuperset, weekOf, WEEKDAYS, workoutMuscles } from '../../../domain/plan.ts';
+import { placementOf, placementParam } from '../../../domain/new-workout.ts';
 import { doneExerciseCount, type ActiveSession } from '../../../domain/session.ts';
 import type { ExerciseSummary, Household, Member, Plan, PlanDay, Weekday, Workout, WorkoutExercise } from '../../../domain/workouts.ts';
 import { BodyMapIcon, ClockIcon, ExerciseArt, HandleIcon, LinkIcon, LoadState, MembersHeader, MoreIcon, PlanIcon, PlusIcon, SearchIcon, TrashIcon, EditIcon, CopyIcon, ArchiveIcon, keys, memberParam, nameOf, toneOf, useCommand, useHousehold, useMember, withParams, WorkoutsTopBar } from './library-common.tsx';
 import { clock, dot, duration, lastDone, list, target, weekdayName, workoutGroups } from './library-format.ts';
 import { CopyDialog, ExerciseActionsSheet, MusclesSheet, SetsSheet, SupersetSheet, SwapSheet } from './plan-sheets.tsx';
 import { useLoadUnit } from './load-unit.ts';
+import { NewWorkoutSheet } from './NewWorkoutSheet.tsx';
 import { FreeWorkouts } from './PlansPage.tsx';
 import { t } from './texts.ts';
 
@@ -33,7 +35,7 @@ const PROTO_DRAG: Drag = { from: 3, beside: 1, side: 'before' };
 type Overlay =
   | { readonly kind: 'actions' | 'sets' | 'swap' | 'superset'; readonly index: number }
   | { readonly kind: 'copy'; readonly scope: 'plan' | 'workout'; readonly id: string; readonly name: string }
-  | { readonly kind: 'planActions' | 'workoutActions' | 'conflict' | 'muscles' | 'createPlan' | 'weekly' | 'addToPlan' | 'deleteWorkout' | 'copyFrom' | 'removeFromPlan' | 'needsWorkout' | 'archive' }
+  | { readonly kind: 'planActions' | 'workoutActions' | 'conflict' | 'muscles' | 'createPlan' | 'weekly' | 'addToPlan' | 'newWorkout' | 'deleteWorkout' | 'copyFrom' | 'removeFromPlan' | 'needsWorkout' | 'archive' }
   | null;
 
 const countText = (n: number, one: (n: number) => string, many: (n: number) => string) => (n === 1 ? one(n) : many(n));
@@ -189,6 +191,7 @@ export function PlanPage() {
     // TreinosPlano `semPlano`: the plan was just archived (fake adapters only).
     if (proto === 'semPlano') snackbar({ text: t.workouts.archived('Empurrar, puxar e pernas'), duration: 0 });
     if (proto === 'criarPlano') setOverlay({ kind: 'createPlan' });
+    if (proto && ['novoTreino', 'novoTreinoSemanal', 'novoTreinoSemPlano'].includes(proto)) setOverlay({ kind: 'newWorkout' });
     if (proto === 'copiarDe') setOverlay({ kind: 'copyFrom' });
     if (proto === 'series') setOverlay({ kind: 'sets', index: 1 });
     if (proto === 'trocar') setOverlay({ kind: 'swap', index: 1 });
@@ -204,6 +207,21 @@ export function PlanPage() {
   useEffect(() => {
     if (proto === 'sessaoAberta' && ongoing.data) setOverlay({ kind: 'conflict' });
   }, [proto, ongoing.data]);
+
+  // `/workouts/new` without a name (the first steps of the Home) opens the sheet that asks for it.
+  const askNew = params.has('new');
+  useEffect(() => {
+    if (!askNew || !data) return;
+    setOverlay({ kind: 'newWorkout' });
+    setParams(
+      (p) => {
+        const next = new URLSearchParams(p);
+        next.delete('new');
+        return next;
+      },
+      { replace: true },
+    );
+  }, [askNew, data, setParams]);
 
   if (!hh || !member) return <LoadState of={[household]} />;
   const keep = memberParam(hh, member);
@@ -313,9 +331,9 @@ export function PlanPage() {
           body={t.workouts.emptyBody}
           actions={
             <>
-              <Link to={libraryHref({ add: 'new' })} className="mfp-button mfp-button--primary">
+              <button type="button" className="mfp-button mfp-button--primary" onClick={() => setOverlay({ kind: 'newWorkout' })}>
                 {t.workouts.newWorkout}
-              </Link>
+              </button>
               <button type="button" className="mfp-button mfp-button--outline" onClick={() => setOverlay({ kind: 'createPlan' })}>
                 {t.workouts.createPlan}
               </button>
@@ -404,7 +422,7 @@ export function PlanPage() {
                     })}
                   </ol>
                   <div className="tp-add">
-                    <button type="button" className="mfp-button mfp-button--outline" onClick={() => setOverlay({ kind: 'addToPlan' })}>
+                    <button type="button" className="mfp-button mfp-button--outline" onClick={() => setOverlay({ kind: 'newWorkout' })}>
                       <PlusIcon />
                       {t.workouts.addWorkout}
                     </button>
@@ -418,7 +436,7 @@ export function PlanPage() {
                 <>
                   <WeekView plan={plan} data={data} today={today} next={weeklyNext} here={here} workoutMeta={workoutMeta} />
                   <div className="tp-add">
-                    <button type="button" className="mfp-button mfp-button--outline" onClick={() => setOverlay({ kind: 'weekly' })}>
+                    <button type="button" className="mfp-button mfp-button--outline" onClick={() => setOverlay({ kind: 'newWorkout' })}>
                       <PlusIcon />
                       {t.workouts.addWorkout}
                     </button>
@@ -453,36 +471,12 @@ export function PlanPage() {
                     })}
                   >
                     <div className="tp-add">
-                      <Link to={libraryHref({ add: 'new' })} className="mfp-button mfp-button--outline">
+                      <button type="button" className="mfp-button mfp-button--outline" onClick={() => setOverlay({ kind: 'newWorkout' })}>
                         <PlusIcon />
                         {t.workouts.newWorkout}
-                      </Link>
+                      </button>
                     </div>
                   </FreeWorkouts>
-                </>
-              ) : null}
-              {plan && others.length ? (
-                <>
-                  <h2 className="mfp-text-title" style={{ margin: 0 }}>
-                    {t.workouts.otherWorkouts}
-                  </h2>
-                  <ul className="tp-days" aria-label={t.workouts.otherWorkouts}>
-                    {others.map((s) => (
-                      <li key={s.workoutId}>
-                        <Link className="tp-day" to={here({ workout: s.workoutId })}>
-                          <HandleIcon />
-                          <span className="tp-num" aria-hidden="true">
-                            <strong>{s.name.charAt(0)}</strong>
-                          </span>
-                          <span>
-                            <p className="tp-day__name">{s.name}</p>
-                            <p className="tp-day__meta">{workoutMeta(s.workoutId)}</p>
-                          </span>
-                          <span className="tp-day__right">{lastDone(s.lastSessionAt, today) ? <span>{lastDone(s.lastSessionAt, today)}</span> : null}</span>
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
                 </>
               ) : null}
             </section>
@@ -738,6 +732,20 @@ export function PlanPage() {
       />
       {data ? (
         <>
+          {overlay?.kind === 'newWorkout' ? (
+            <NewWorkoutSheet
+              plan={plan}
+              workouts={data.summaries}
+              today={today}
+              onChoose={(name, placement) => {
+                // A new one starts clean, whatever was left from another (RF-SAU-TREINO-003 C05).
+                newWorkoutDraft = null;
+                navigate(libraryHref({ add: 'new', name, place: placementParam(placement) ?? '' }));
+              }}
+              onExisting={plan && data.summaries.length ? () => setOverlay({ kind: plan.model === 'weekly' ? 'weekly' : 'addToPlan' }) : undefined}
+              onClose={close}
+            />
+          ) : null}
           <CreatePlanDialog
             open={overlay?.kind === 'createPlan'}
             onClose={close}
@@ -773,11 +781,6 @@ export function PlanPage() {
                   </button>
                 </li>
               ))}
-              <li>
-                <Link to={libraryHref({ add: 'new' })} className={listItemClass(false, 'mfp-list-item--interactive')}>
-                  <ListItemContent leading={<ListItemIcon><PlusIcon /></ListItemIcon>} title={t.workouts.newWorkout} />
-                </Link>
-              </li>
             </ul>
           </Sheet>
         </>
@@ -1113,6 +1116,8 @@ export function WorkoutEditPage() {
   const chosenIds = useMemo(() => (params.get('ex') ?? '').split(',').filter(Boolean), [params]);
   const chosen = useQuery({ queryKey: keys.search({ ids: chosenIds }), queryFn: ({ signal }) => Promise.all(chosenIds.map((id) => uc.getExercise(id, { signal }))), enabled: !workoutId && chosenIds.length > 0 });
   const [name, setName] = useState(params.get('name') ?? '');
+  // The place in the plan chosen with the name, before the exercises (RN-SAU-TREINO-017).
+  const place = params.get('place');
   const [exercises, setExercises] = useState<WorkoutExercise[] | null>(null);
   const [overlay, setOverlay] = useState<Overlay>(null);
   const [errors, setErrors] = useState<{ name?: boolean; exercises?: boolean }>({});
@@ -1151,6 +1156,7 @@ export function WorkoutEditPage() {
     if (member) draftOf.current = member.memberId;
   }, [member, workoutId]);
 
+  if (hh && member && !workoutId && !params.has('name') && chosenIds.length === 0) return <Navigate replace to={withParams(ROOT, { ...memberParam(hh, member), new: '1' })} />;
   if (!hh || !member || exercises === null) return <LoadState of={[household, editing, chosen]} />;
   const keep = memberParam(hh, member);
   const list_ = exercises;
@@ -1163,11 +1169,11 @@ export function WorkoutEditPage() {
       await save.mutateAsync([{ ...editing.data, name: name.trim() }, list_]);
       navigate(withParams(ROOT, { ...keep, workout: editing.data.workoutId }));
     } else {
-      const r = await create.mutateAsync([member.memberId, { name: name.trim(), exercises: list_.map((e) => ({ exerciseId: e.exerciseId, sets: e.sets, restSeconds: e.restSeconds, ...(e.supersetGroup != null ? { supersetGroup: e.supersetGroup } : {}) })) }]);
+      const r = await create.mutateAsync([member.memberId, { name: name.trim(), exercises: list_.map((e) => ({ exerciseId: e.exerciseId, sets: e.sets, restSeconds: e.restSeconds, ...(e.supersetGroup != null ? { supersetGroup: e.supersetGroup } : {}) })) }, placementOf(place)]);
       navigate(withParams(ROOT, { ...keep, workout: r.workoutId }));
     }
   };
-  const addHref = withParams(`${ROOT}/exercises`, { ...keep, add: workoutId ?? 'new', ...(workoutId ? {} : { ex: list_.map((e) => e.exerciseId).join(','), name }) });
+  const addHref = withParams(`${ROOT}/exercises`, { ...keep, add: workoutId ?? 'new', ...(workoutId ? {} : { ex: list_.map((e) => e.exerciseId).join(','), name, place }) });
   const close = () => setOverlay(null);
   return (
     <Screen className="tp-screen"

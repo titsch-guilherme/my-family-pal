@@ -5,6 +5,7 @@
 
 import type { Call, HouseholdGateway } from '../domain/household-gateway.ts';
 import type { LibraryGateway, PlanInput, WorkoutInput } from '../domain/library-gateway.ts';
+import type { PlanPlacement } from '../domain/new-workout.ts';
 import { lastSession, personalRecords } from '../domain/exercises.ts';
 import { newWorkoutExercise, workoutInput } from '../domain/plan.ts';
 import type { ExerciseSearch, ExerciseSummary, NewCustomExercise, PlanView, Weekday, Workout, WorkoutExercise, WorkoutSummary } from '../domain/workouts.ts';
@@ -44,7 +45,8 @@ export function createLibraryUseCases(library: LibraryGateway, household: Househ
     /* workouts (RF-SAU-TREINO-001..005) */
     listWorkouts: (memberId: string, call?: Call) => library.listWorkouts(memberId, call),
     getWorkout: (workoutId: string, call?: Call) => library.getWorkout(workoutId, call),
-    createWorkout: (memberId: string, workout: WorkoutInput) => library.createWorkout(memberId, workout),
+    /** RN-SAU-TREINO-017: `placement` puts the workout in the active plan; null leaves it free. */
+    createWorkout: (memberId: string, workout: WorkoutInput, placement: PlanPlacement | null = null) => library.createWorkout(memberId, workout, placement ?? undefined),
     deleteWorkout: (workoutId: string) => library.deleteWorkout(workoutId),
     /** Saves the exercises of a workout as shown (order, sets, rest, supersets, swaps); the manual duration stays. */
     saveExercises: (workout: Workout, exercises: ReadonlyArray<WorkoutExercise>) => library.updateWorkout(workout.workoutId, workoutInput(workout, exercises)),

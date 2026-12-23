@@ -25072,6 +25072,69 @@
       "origem": "playwright"
     },
     {
+      "arquivo": "web-treinos-plano-novo-treino-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "TreinosPlano",
+      "estado": "novoTreino",
+      "rfs": [
+        "RF-SAU-TREINO-003"
+      ],
+      "criterios": [
+        "RF-SAU-TREINO-003:C05"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Novo treino: nome antes dos exercícios, entra no fim do ciclo",
+      "roteiro": "treinos-plano-novo-treino",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:6200: servidor desta worktree (pid 8016)",
+      "sha": "33db54be",
+      "capturado_em": "2026-12-23T18:55:54",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-treinos-plano-novo-treino-sem-plano-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "TreinosPlano",
+      "estado": "novoTreinoSemPlano",
+      "rfs": [
+        "RF-SAU-TREINO-003"
+      ],
+      "criterios": [
+        "RF-SAU-TREINO-003:C09"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Novo treino sem plano de treino ativo: fica livre",
+      "roteiro": "treinos-plano-novo-treino-sem-plano",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:6200: servidor desta worktree (pid 8016)",
+      "sha": "33db54be",
+      "capturado_em": "2026-12-23T18:56:00",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-treinos-plano-novo-treino-semanal-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "TreinosPlano",
+      "estado": "novoTreinoSemanal",
+      "rfs": [
+        "RF-SAU-TREINO-003"
+      ],
+      "criterios": [
+        "RF-SAU-TREINO-003:C07"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Novo treino no plano semanal: escolher o dia",
+      "roteiro": "treinos-plano-novo-treino-semanal",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:6200: servidor desta worktree (pid 8016)",
+      "sha": "33db54be",
+      "capturado_em": "2026-12-23T19:01:26",
+      "origem": "playwright"
+    },
+    {
       "arquivo": "web-treinos-plano-plano-semanal-compact-escuro.png",
       "tipo": "imagem",
       "plataforma": "web",
@@ -25414,9 +25477,9 @@
       "tema": "claro",
       "descricao": "Sem treinos ainda: Novo treino, plano ou treino livre",
       "roteiro": "treinos-plano-vazio",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 2149)",
-      "sha": "c6bc0706",
-      "capturado_em": "2026-12-23T18:20:06",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:6200: servidor desta worktree (pid 8016)",
+      "sha": "33db54be",
+      "capturado_em": "2026-12-23T18:55:51",
       "origem": "playwright"
     },
     {
@@ -25668,5 +25731,5 @@
       "origem": "playwright"
     }
   ],
-  "atualizado": "2026-12-23T18:20:54"
+  "atualizado": "2026-12-23T19:01:26"
 }

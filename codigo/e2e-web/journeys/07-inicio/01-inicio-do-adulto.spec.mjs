@@ -89,8 +89,9 @@ test('[RF-INI-RESUMO-001][RF-INI-PASSOS-001][RF-INI-PASSOS-003][RF-INI-RESUMO-00
     await openHome(page);
     // Back on the Home right away, the steps still offer the recipe (DIV-210): PASSOS-002 C01 and C02 stay out.
     await steps(page).getByRole('link', { name: 'Cadastrar o primeiro treino' }).click();
-    await expect(page.getByRole('heading', { level: 1, name: 'Novo treino' })).toBeVisible();
-    await page.getByRole('link', { name: 'Adicionar exercício' }).click();
+    const newWorkout = page.getByRole('dialog', { name: 'Novo treino' });
+    await expect(newWorkout.getByRole('textbox', { name: 'Nome do treino' })).toHaveValue('Treino A');
+    await newWorkout.getByRole('button', { name: 'Escolher exercícios' }).click();
     await page.getByRole('searchbox', { name: 'Buscar exercício' }).fill('supino reto');
     await tick(page.getByRole('checkbox', { name: 'Escolher Supino reto com barra' }));
     await page.getByRole('button', { name: /^Adicionar 1/ }).click();
