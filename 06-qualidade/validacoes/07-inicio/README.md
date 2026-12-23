@@ -31,7 +31,7 @@ Registros: 23 de 27 RFs; a revalidar: 0.
 | RF-INI-PAINEL-005 | Widget Semana de treinos | não iniciado | — | — | — |
 | RF-INI-PAINEL-006 | Widget Objetivos | em andamento | 3/6 | E1 2026-12-23 `2048e1d` Local (Vitest): passou | [RF-INI-PAINEL-006.md](painel-da-familia/RF-INI-PAINEL-006.md) |
 | RF-INI-PAINEL-007 | Dia completo de cada membro | em andamento | 6/12 | E1 2026-12-23 `0fdeec0` Local (Vitest): passou | [RF-INI-PAINEL-007.md](painel-da-familia/RF-INI-PAINEL-007.md) |
-| RF-INI-PAINEL-008 | Sequência de dias completos | em andamento | 16/24 | E2 2026-12-23 `0fdeec0` Local (Vitest): passou | [RF-INI-PAINEL-008.md](painel-da-familia/RF-INI-PAINEL-008.md) |
+| RF-INI-PAINEL-008 | Sequência de dias completos | em andamento | 17/25 | E3 2026-12-23 `ad0e90b` Local (Vitest): passou | [RF-INI-PAINEL-008.md](painel-da-familia/RF-INI-PAINEL-008.md) |
 | RF-INI-PAINEL-009 | Estados vazio, em andamento e feito | não iniciado | — | — | — |
 | RF-INI-PAINEL-010 | Dados de todos os membros que o usuário pode ver | em andamento | 6/9 | E2 2026-12-23 `0fdeec0` Local (Vitest): passou | [RF-INI-PAINEL-010.md](painel-da-familia/RF-INI-PAINEL-010.md) |
 | RF-INI-PAINEL-011 | Resumo do dia de quem está usando | em andamento | 5/10 | E1 2026-12-23 `0fdeec0` Local (Vitest): passou | [RF-INI-PAINEL-011.md](painel-da-familia/RF-INI-PAINEL-011.md) |
