@@ -1,6 +1,6 @@
 {
   "modulo": "06-landing-page",
-  "atualizado": "2026-12-23T18:17:30",
+  "atualizado": "2026-12-23T18:24:04",
   "itens": {
     "MOD:06-landing-page": {
       "tipo": "MOD",
@@ -30,14 +30,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "ae2b2d7ba7f93a99"
+        },
+        {
+          "rodada": "2026-12-23-r05",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "0e530455d0ebab3c"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-08-r02",
-      "data": "2026-12-09",
-      "revisor": "Guilherme Titschkoski",
+      "rodada": "2026-12-23-r05",
+      "data": "2026-12-23",
+      "revisor": "Guilherme",
       "feedback": "",
-      "hash": "ae2b2d7ba7f93a99"
+      "hash": "0e530455d0ebab3c"
     },
     "CAP:consentimento-de-cookies": {
       "tipo": "CAP",
@@ -978,14 +986,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "26e1517dc0ea2f58"
+        },
+        {
+          "rodada": "2026-12-23-r05",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "d26b5f5fbe330f7b"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-08-r02",
-      "data": "2026-12-09",
-      "revisor": "Guilherme Titschkoski",
+      "rodada": "2026-12-23-r05",
+      "data": "2026-12-23",
+      "revisor": "Guilherme",
       "feedback": "",
-      "hash": "26e1517dc0ea2f58"
+      "hash": "d26b5f5fbe330f7b"
     },
     "RF:RF-LND-INICIO-001": {
       "tipo": "RF",
@@ -2467,14 +2483,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "6976f144790a762e"
+        },
+        {
+          "rodada": "2026-12-23-r05",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "e8eacbdeb448f6ba"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-08-r02",
-      "data": "2026-12-09",
-      "revisor": "Guilherme Titschkoski",
+      "rodada": "2026-12-23-r05",
+      "data": "2026-12-23",
+      "revisor": "Guilherme",
       "feedback": "",
-      "hash": "6976f144790a762e"
+      "hash": "e8eacbdeb448f6ba"
     },
     "COMP:Accordion": {
       "tipo": "COMP",
@@ -4672,7 +4696,15 @@
       "rodada": "2026-12-23-r05",
       "gerada_em": "2026-12-23T18:17:30",
       "itens": 151,
-      "registrada_em": null
+      "registrada_em": "2026-12-23T18:24:02",
+      "revisor": "Guilherme",
+      "aprovados": 3,
+      "rejeitados": 0,
+      "pendentes": 0,
+      "propagado": {
+        "em": "2026-12-23T18:24:02",
+        "confirmado_por": "Guilherme, cartão \"Aprovar a r18 do 00 e a r05 do 06, com todos os itens?\" na thread \"Fechar as sobras da base e do design system\", 2026-12-23 18:23 UTC"
+      }
     }
   ],
   "auditorias": [
@@ -4753,6 +4785,27 @@
         "FLUXO": 3,
         "COMP": 21,
         "ADR": 12
+      }
+    },
+    {
+      "data": "2026-12-23",
+      "gerado_em": "2026-12-23T18:24:04",
+      "total_rf": 42,
+      "prontos": 42,
+      "percentual": 100.0,
+      "bloqueios": 0,
+      "arquivo": "2026-12-23-auditoria.html",
+      "aprovados": {
+        "MOD": 1,
+        "PQ": 13,
+        "RF": 42,
+        "CAP": 7,
+        "ART": 1,
+        "CT": 42,
+        "TELA": 7,
+        "FLUXO": 3,
+        "COMP": 21,
+        "ADR": 14
       }
     }
   ]
