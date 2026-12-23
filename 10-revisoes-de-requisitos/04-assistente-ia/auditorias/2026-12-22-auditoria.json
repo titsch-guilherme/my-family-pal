@@ -3,10 +3,10 @@
   "titulo": "04-assistente-ia",
   "sigla": "IA",
   "data": "2026-12-22",
-  "gerado_em": "2026-12-22T15:58:35",
+  "gerado_em": "2026-12-22T21:03:07",
   "total_rf": 59,
-  "prontos": 57,
-  "percentual": 96.6,
+  "prontos": 59,
+  "percentual": 100.0,
   "rfs": [
     {
       "id": "RF-IA-MCP-001",
@@ -80,14 +80,14 @@
           "grupo": "Arquitetura",
           "chave": "contratos",
           "rotulo": "Contratos no catálogo",
-          "status": "na",
-          "detalhe": "Sem contrato (fluxo só de cliente)."
+          "status": "ok",
+          "detalhe": "QRY-GetMyMcpAccess"
         },
         {
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -101,28 +101,28 @@
           "grupo": "Design",
           "chave": "tela",
           "rotulo": "Tela desenhada",
-          "status": "falha",
-          "detalhe": "Nenhuma tela em 05-design/telas/<etapa>/assistente-ia/ cita o RF. Matriz: —"
+          "status": "ok",
+          "detalhe": "ConexaoMcp"
         },
         {
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
           "grupo": "Design",
           "chave": "tamanhos",
           "rotulo": "Layouts por tamanho de tela",
-          "status": "na",
-          "detalhe": ""
+          "status": "ok",
+          "detalhe": "celular, foldable, tablet e web declarados em todas as telas"
         },
         {
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -133,9 +133,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-IA-MCP-002",
@@ -209,14 +209,14 @@
           "grupo": "Arquitetura",
           "chave": "contratos",
           "rotulo": "Contratos no catálogo",
-          "status": "na",
-          "detalhe": "Sem contrato (fluxo só de cliente)."
+          "status": "ok",
+          "detalhe": "QRY-GetMyMcpAccess"
         },
         {
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -338,14 +338,14 @@
           "grupo": "Arquitetura",
           "chave": "contratos",
           "rotulo": "Contratos no catálogo",
-          "status": "na",
-          "detalhe": "Sem contrato (fluxo só de cliente)."
+          "status": "ok",
+          "detalhe": "CMD-AcceptMcpNotice, CMD-WithdrawMcpNotice, QRY-GetMyMcpAccess"
         },
         {
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -819,8 +819,8 @@
           "grupo": "Requisito",
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
-          "status": "ok",
-          "detalhe": "aprovados na rodada 2026-12-22-r08; cenários por camada: Unitário 1, Mockado 4, Screenshot 4, E2E 1"
+          "status": "aviso",
+          "detalhe": "aprovados na rodada 2026-12-22-r08; cenários por camada: Unitário 1, Mockado 4, Screenshot 4, E2E 1; componente(s) do RF sem nenhum caso: id-fam"
         },
         {
           "grupo": "Requisito",
@@ -854,14 +854,14 @@
           "grupo": "Arquitetura",
           "chave": "contratos",
           "rotulo": "Contratos no catálogo",
-          "status": "na",
-          "detalhe": "Sem contrato (fluxo só de cliente)."
+          "status": "ok",
+          "detalhe": "CMD-DisconnectMcpClient, QRY-GetMyMcpAccess"
         },
         {
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -908,7 +908,7 @@
         }
       ],
       "falhas": 0,
-      "avisos": 1,
+      "avisos": 2,
       "pronto": true
     },
     {
@@ -7196,28 +7196,28 @@
           "grupo": "Design",
           "chave": "tela",
           "rotulo": "Tela desenhada",
-          "status": "falha",
-          "detalhe": "Nenhuma tela em 05-design/telas/<etapa>/assistente-ia/ cita o RF. Matriz: R1 Assistente (estado novo)"
+          "status": "ok",
+          "detalhe": "Assistente"
         },
         {
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
           "grupo": "Design",
           "chave": "tamanhos",
           "rotulo": "Layouts por tamanho de tela",
-          "status": "na",
-          "detalhe": ""
+          "status": "ok",
+          "detalhe": "celular, foldable, tablet e web declarados em todas as telas"
         },
         {
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -7228,9 +7228,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 2,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-IA-PLANOS-001",
@@ -7620,34 +7620,7 @@
       "pronto": true
     }
   ],
-  "bloqueios": [
-    {
-      "chave": "TELA-AUSENTE:acesso-por-mcp",
-      "tipo": "TELA",
-      "rotulo": "Telas da capacidade acesso-por-mcp (não desenhadas)",
-      "situacao": "ausentes",
-      "rfs": [
-        "RF-IA-MCP-001"
-      ],
-      "ausente": true,
-      "detalhes": [
-        "MCP-001 Só o membro liberado usa o MCP"
-      ]
-    },
-    {
-      "chave": "TELA-AUSENTE:conversacao",
-      "tipo": "TELA",
-      "rotulo": "Telas da capacidade conversacao (não desenhadas)",
-      "situacao": "ausentes",
-      "rfs": [
-        "RF-IA-CONVERSA-018"
-      ],
-      "ausente": true,
-      "detalhes": [
-        "CONVERSA-018 Assistente pausado pela equipe"
-      ]
-    }
-  ],
+  "bloqueios": [],
   "por_tipo": {
     "MOD": {
       "total": 1,
@@ -7722,9 +7695,7 @@
       "rev_aprovado": 22
     }
   },
-  "falhas_por_check": {
-    "Tela desenhada": 2
-  },
+  "falhas_por_check": {},
   "pqs_abertas": [],
   "adiadas": [
     {
@@ -7887,8 +7858,8 @@
     "RF:RF-IA-REGISTRO-001": "aprovado na rodada 2026-12-13-r02",
     "CAP:registro-alimentar": "aprovado na rodada 2026-12-13-r02",
     "ART:catalogo-de-exercicios": "aprovado na rodada 2026-12-18-r27 de 03-saude-e-exercicios",
-    "ART:catalogo-de-textos": "aprovado na rodada 2026-12-22-r09",
-    "ART:dados-de-exemplo": "aprovado na rodada 2026-12-22-r09",
+    "ART:catalogo-de-textos": "aprovado na rodada 2026-12-22-r10",
+    "ART:dados-de-exemplo": "aprovado na rodada 2026-12-22-r10",
     "CT:RF-IA-MCP-001": "aprovado na rodada 2026-12-22-r09",
     "CT:RF-IA-MCP-002": "aprovado na rodada 2026-12-22-r08",
     "CT:RF-IA-MCP-003": "aprovado na rodada 2026-12-22-r08",
@@ -7949,7 +7920,7 @@
     "CT:RF-IA-RECEITA-001": "aprovado na rodada 2026-12-13-r04",
     "CT:RF-IA-REGISTRO-001": "aprovado na rodada 2026-12-13-r04",
     "TELA:assistente-ia/AcoesDoAssistente": "aprovado na rodada 2026-12-22-r09",
-    "TELA:assistente-ia/Assistente": "aprovado na rodada 2026-12-13-r03",
+    "TELA:assistente-ia/Assistente": "aprovado na rodada 2026-12-22-r10",
     "TELA:assistente-ia/ConexaoMcp": "aprovado na rodada 2026-12-22-r09",
     "TELA:assistente-ia/HistoricoConversas": "aprovado na rodada 2026-12-22-r09",
     "COMP:ActionDock": "aprovado na rodada 2026-12-16-r13 de 00-compartilhado",
