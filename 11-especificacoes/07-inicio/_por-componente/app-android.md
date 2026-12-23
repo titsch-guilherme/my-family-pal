@@ -2,7 +2,7 @@
 id: ESP-FILA-AND-INI
 status: gerado
 afeta: [app-android]
-atualizado: 2026-12-22
+atualizado: 2026-12-23
 ---
 
 # Fila de `app-android` — 07-inicio
@@ -17,18 +17,23 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
+| ActionDock | [ActionDock/app-android.md](../../00-design-system/ActionDock/app-android.md) | a atualizar | pronta |
 | Avatar | [Avatar/app-android.md](../../00-design-system/Avatar/app-android.md) | em implementação | pronta |
 | Badge | [Badge/app-android.md](../../00-design-system/Badge/app-android.md) | em implementação | pronta |
 | Banner | [Banner/app-android.md](../../00-design-system/Banner/app-android.md) | em implementação | pronta |
 | Button | [Button/app-android.md](../../00-design-system/Button/app-android.md) | em implementação | pronta |
 | Card | [Card/app-android.md](../../00-design-system/Card/app-android.md) | a atualizar | pronta |
+| Checkbox | [Checkbox/app-android.md](../../00-design-system/Checkbox/app-android.md) | em implementação | pronta |
+| Chip | [Chip/app-android.md](../../00-design-system/Chip/app-android.md) | a fazer | pronta |
 | Composer | [Composer/app-android.md](../../00-design-system/Composer/app-android.md) | a fazer | pronta |
 | EnergySummaryCompact | [EnergySummaryCompact/app-android.md](../../00-design-system/EnergySummaryCompact/app-android.md) | a fazer | pronta |
 | IconButton | [IconButton/app-android.md](../../00-design-system/IconButton/app-android.md) | em implementação | pronta |
 | ListItem | [ListItem/app-android.md](../../00-design-system/ListItem/app-android.md) | em implementação | pronta |
 | NavigationRail | [NavigationRail/app-android.md](../../00-design-system/NavigationRail/app-android.md) | a atualizar | pronta |
+| ProgressBar | [ProgressBar/app-android.md](../../00-design-system/ProgressBar/app-android.md) | em implementação | pronta |
 | SegmentedControl | [SegmentedControl/app-android.md](../../00-design-system/SegmentedControl/app-android.md) | a fazer | pronta |
 | SetupGuide | [SetupGuide/app-android.md](../../00-design-system/SetupGuide/app-android.md) | a fazer | pronta |
+| Sheet | [Sheet/app-android.md](../../00-design-system/Sheet/app-android.md) | a atualizar | pronta |
 | Snackbar | [Snackbar/app-android.md](../../00-design-system/Snackbar/app-android.md) | em implementação | pronta |
 | TabBar | [TabBar/app-android.md](../../00-design-system/TabBar/app-android.md) | em implementação | pronta |
 | TopBar | [TopBar/app-android.md](../../00-design-system/TopBar/app-android.md) | em implementação | pronta |

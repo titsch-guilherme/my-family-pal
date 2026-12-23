@@ -2,7 +2,7 @@
 id: ESP-FILA-WEB-INI
 status: gerado
 afeta: [web-app]
-atualizado: 2026-12-22
+atualizado: 2026-12-23
 ---
 
 # Fila de `web-app` — 07-inicio
@@ -17,18 +17,23 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
+| ActionDock | [ActionDock/web-app.md](../../00-design-system/ActionDock/web-app.md) | implementada | pronta |
 | Avatar | [Avatar/web-app.md](../../00-design-system/Avatar/web-app.md) | em implementação | pronta |
 | Badge | [Badge/web-app.md](../../00-design-system/Badge/web-app.md) | em implementação | pronta |
 | Banner | [Banner/web-app.md](../../00-design-system/Banner/web-app.md) | em implementação | pronta |
 | Button | [Button/web-app.md](../../00-design-system/Button/web-app.md) | em implementação | pronta |
 | Card | [Card/web-app.md](../../00-design-system/Card/web-app.md) | a atualizar | pronta |
+| Checkbox | [Checkbox/web-app.md](../../00-design-system/Checkbox/web-app.md) | em implementação | pronta |
+| Chip | [Chip/web-app.md](../../00-design-system/Chip/web-app.md) | a fazer | pronta |
 | Composer | [Composer/web-app.md](../../00-design-system/Composer/web-app.md) | a fazer | pronta |
 | EnergySummaryCompact | [EnergySummaryCompact/web-app.md](../../00-design-system/EnergySummaryCompact/web-app.md) | a fazer | pronta |
 | IconButton | [IconButton/web-app.md](../../00-design-system/IconButton/web-app.md) | em implementação | pronta |
 | ListItem | [ListItem/web-app.md](../../00-design-system/ListItem/web-app.md) | em implementação | pronta |
 | NavigationRail | [NavigationRail/web-app.md](../../00-design-system/NavigationRail/web-app.md) | a atualizar | pronta |
+| ProgressBar | [ProgressBar/web-app.md](../../00-design-system/ProgressBar/web-app.md) | em implementação | pronta |
 | SegmentedControl | [SegmentedControl/web-app.md](../../00-design-system/SegmentedControl/web-app.md) | a fazer | pronta |
 | SetupGuide | [SetupGuide/web-app.md](../../00-design-system/SetupGuide/web-app.md) | a fazer | pronta |
+| Sheet | [Sheet/web-app.md](../../00-design-system/Sheet/web-app.md) | a atualizar | pronta |
 | Snackbar | [Snackbar/web-app.md](../../00-design-system/Snackbar/web-app.md) | em implementação | pronta |
 | TabBar | [TabBar/web-app.md](../../00-design-system/TabBar/web-app.md) | em implementação | pronta |
 | TopBar | [TopBar/web-app.md](../../00-design-system/TopBar/web-app.md) | em implementação | pronta |

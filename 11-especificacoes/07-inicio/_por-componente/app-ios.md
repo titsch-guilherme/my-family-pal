@@ -2,7 +2,7 @@
 id: ESP-FILA-IOS-INI
 status: gerado
 afeta: [app-ios]
-atualizado: 2026-12-22
+atualizado: 2026-12-23
 ---
 
 # Fila de `app-ios` — 07-inicio
@@ -17,18 +17,23 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
+| ActionDock | [ActionDock/app-ios.md](../../00-design-system/ActionDock/app-ios.md) | a atualizar | pronta |
 | Avatar | [Avatar/app-ios.md](../../00-design-system/Avatar/app-ios.md) | em implementação | pronta |
 | Badge | [Badge/app-ios.md](../../00-design-system/Badge/app-ios.md) | em implementação | pronta |
 | Banner | [Banner/app-ios.md](../../00-design-system/Banner/app-ios.md) | em implementação | pronta |
 | Button | [Button/app-ios.md](../../00-design-system/Button/app-ios.md) | em implementação | pronta |
 | Card | [Card/app-ios.md](../../00-design-system/Card/app-ios.md) | a atualizar | pronta |
+| Checkbox | [Checkbox/app-ios.md](../../00-design-system/Checkbox/app-ios.md) | em implementação | pronta |
+| Chip | [Chip/app-ios.md](../../00-design-system/Chip/app-ios.md) | a fazer | pronta |
 | Composer | [Composer/app-ios.md](../../00-design-system/Composer/app-ios.md) | a fazer | pronta |
 | EnergySummaryCompact | [EnergySummaryCompact/app-ios.md](../../00-design-system/EnergySummaryCompact/app-ios.md) | a fazer | pronta |
 | IconButton | [IconButton/app-ios.md](../../00-design-system/IconButton/app-ios.md) | em implementação | pronta |
 | ListItem | [ListItem/app-ios.md](../../00-design-system/ListItem/app-ios.md) | em implementação | pronta |
 | NavigationRail | [NavigationRail/app-ios.md](../../00-design-system/NavigationRail/app-ios.md) | a atualizar | pronta |
+| ProgressBar | [ProgressBar/app-ios.md](../../00-design-system/ProgressBar/app-ios.md) | em implementação | pronta |
 | SegmentedControl | [SegmentedControl/app-ios.md](../../00-design-system/SegmentedControl/app-ios.md) | a fazer | pronta |
 | SetupGuide | [SetupGuide/app-ios.md](../../00-design-system/SetupGuide/app-ios.md) | a fazer | pronta |
+| Sheet | [Sheet/app-ios.md](../../00-design-system/Sheet/app-ios.md) | a atualizar | pronta |
 | Snackbar | [Snackbar/app-ios.md](../../00-design-system/Snackbar/app-ios.md) | em implementação | pronta |
 | TabBar | [TabBar/app-ios.md](../../00-design-system/TabBar/app-ios.md) | em implementação | pronta |
 | TopBar | [TopBar/app-ios.md](../../00-design-system/TopBar/app-ios.md) | em implementação | pronta |

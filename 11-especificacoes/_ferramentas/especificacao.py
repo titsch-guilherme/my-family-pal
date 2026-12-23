@@ -354,6 +354,26 @@ def base_da_spec(rid: str, comp: str, base_rf: dict, tools: list[dict]) -> dict:
     return base
 
 
+def base_das_telas(telas: list[dict]) -> dict:
+    """Base das telas de outro módulo, que `validacao.base_atual` não cobre: se o protótipo delas mudar, a spec envelhece."""
+    base = {}
+    for t in telas:
+        if t.get("modulo"):
+            base[("Tela", t["id"])] = t["hash"]
+            dono = val.inventario(t["modulo"])["itens"]
+            base.update({("Componente", c): dono[f"COMP:{c}"]["hash"] for c in t.get("componentes", []) if f"COMP:{c}" in dono})
+    return base
+
+
+def telas_de_outros_modulos(inv: dict, rid: str) -> list[dict]:
+    """Telas aprovadas de outro módulo que citam o RF (DEC-314), completas como no inventário do dono, com `modulo` = pasta dele."""
+    out = []
+    for e in inv.get("telas_externas", {}).get(rid, []):
+        dono = rr.resolver_modulo(e["modulo"])
+        out.append({**val.inventario(dono)["itens"][f"TELA:{e['id']}"], "modulo": dono})
+    return out
+
+
 def contexto(mod: str) -> dict:
     inv = val.inventario(mod)
     est = rr.carregar_estado_global(mod)   # ADRs, componentes e artefatos aprovados na revisão de outro módulo também valem
@@ -371,6 +391,11 @@ def contexto(mod: str) -> dict:
         linha = (inv.get("matriz") or {}).get(rid) or {}
         tools = [f for f in tools_cap[cap] if rid in f["rfs"]]
         telas = [it for it in itens.values() if it.get("tipo") == "TELA" and rid in it.get("rfs", [])]
+        # RF desenhado só em telas de outro módulo: elas são as telas da spec. Se o módulo já tem tela para o RF, as de
+        # fora entram só como referência.
+        externas = telas_de_outros_modulos(inv, rid)
+        outras_telas = externas if telas else []
+        telas = telas or externas
         fluxos = [it for it in itens.values() if it.get("tipo") == "FLUXO" and rid in it.get("rfs", [])]
         ds = sorted({c for t in telas for c in t.get("componentes", [])})
         for c in ds:
@@ -380,11 +405,11 @@ def contexto(mod: str) -> dict:
         pqs = [it for it in itens.values() if it.get("tipo") == "PQ" and rid in it.get("rfs", [])]
         sit = rr.situacao_revisao(rf, est, f"RF:{rid}")
         ctx["rfs"].append({
-            "id": rid, "rf": rf, "cap": cap, "linha": linha, "tools": tools, "telas": telas, "fluxos": fluxos,
+            "id": rid, "rf": rf, "cap": cap, "linha": linha, "tools": tools, "telas": telas, "outras_telas": outras_telas, "fluxos": fluxos,
             "ds": ds, "pqs": pqs, "sit": sit, "aud": pronto.get(rid, {}),
             "comps": componentes_do_rf(linha, mod), "contratos": contratos_do_rf(linha),
             "rnfs": rnfs_do_rf(linha), "adrs": adrs_do_rf(linha, telas),
-            "base_rf": val.base_atual(rid), "modulo_cliente": modulo_cliente(cfg, rid, cap),
+            "base_rf": {**val.base_atual(rid), **base_das_telas(telas)}, "modulo_cliente": modulo_cliente(cfg, rid, cap),
         })
     return ctx
 
@@ -689,11 +714,18 @@ def secao_ui(comp: str, r: dict, saida: str, ctx: dict) -> str:
         for t in r["telas"]:
             proto = link(t["prototipo"], saida, os.path.basename(t["prototipo"])) if t.get("prototipo") else "—"
             out.append(f"| {link(t['fontes'][0], saida, t['nome'])} | {', '.join(f'`{e}`' for e in t['estados']) or '—'} | {', '.join(t['tamanhos']) or '—'} | {proto} | {t['etapa']} |")
+        donos = sorted({t["modulo"] for t in r["telas"] if t.get("modulo")})
+        if donos:
+            out.append(f"\nTela de outro módulo ({', '.join(f'`{d}`' for d in donos)}), onde ela é revisada e aprovada: o que este RF desenha entra "
+                       "no código da tela que já existe lá, e não numa tela nova.")
         pt = secao_por_tamanho(r)
         if pt:
             out.append(pt)
     else:
         out.append("Nenhuma tela desenhada liga este RF (interface do sistema ou comportamento sem tela).")
+    if r["outras_telas"]:
+        out.append("\n**Telas de outros módulos que citam este RF** (aprovadas no módulo dono): "
+                   + ", ".join(f"{link(t['fontes'][0], saida, t['nome'])} (`{t['modulo']}`)" for t in r["outras_telas"]) + ".")
     if r["ds"]:
         plat = comp if comp in PLATAFORMAS_DS_ALVO else ("web-app" if comp in USAM_UI_DO_WEB else comp)
         out.append("\n**Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):\n")
@@ -782,10 +814,11 @@ def secao_mapa_da_tela(comp: str, r: dict, saida: str, ctx: dict) -> str:
     if locais:
         out.append("\n**Medidas próprias das telas** (o `<style>` do protótipo, além do design system):\n")
         out += locais
-    caps = mapa.capturas(ctx["mod"], r["id"], comp)
+    donos = sorted({t["modulo"] for t in r["telas"] if t.get("modulo")})   # a captura da tela fica no roteiro do dono
+    caps = [c for m in [ctx["mod"], *donos] for c in mapa.capturas(m, r["id"], comp)]
     if caps:
         cp = st["capturas"]
-        out.append(f"\n**Capturas esperadas** ({cp['ferramentas']}; arquivo `{cp['arquivo']}`; roteiro em `06-qualidade/auditorias-de-desenvolvimento/{ctx['mod']}/roteiro-de-captura.json`):\n")
+        out.append(f"\n**Capturas esperadas** ({cp['ferramentas']}; arquivo `{cp['arquivo']}`; roteiro em {', '.join(f'`06-qualidade/auditorias-de-desenvolvimento/{m}/roteiro-de-captura.json`' for m in [ctx['mod'], *donos])}):\n")
         out.append("| Captura | Tela e estado | Tamanhos | Observação |\n|---|---|---|---|")
         for c in caps:
             obs = []

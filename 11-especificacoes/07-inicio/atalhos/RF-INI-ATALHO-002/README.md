@@ -4,7 +4,7 @@ status: gerado
 rf: RF-INI-ATALHO-002
 deriva_de: [01-requisitos-funcionais/07-inicio/capacidades/atalhos]
 afeta: [app-android, app-ios, web-app]
-atualizado: 2026-12-22
+atualizado: 2026-12-23
 ---
 
 # RF-INI-ATALHO-002 — Escolher os atalhos junto com a navegação
@@ -32,4 +32,4 @@ Requisito: [RF-INI-ATALHO-002](../../../../01-requisitos-funcionais/07-inicio/ca
 
 ## Design
 
-Sem tela.
+[NavegacaoPrincipal](../../../../05-design/telas/3-aprovado/compartilhado/NavegacaoPrincipal/README.md) · componentes do design system: ActionDock, Avatar, Badge, Button, Checkbox, Chip, IconButton, ListItem, NavigationRail, ProgressBar, SegmentedControl, Sheet, Snackbar, TabBar, TopBar
