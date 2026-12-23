@@ -3,7 +3,7 @@ id: COMP-api-agente
 status: rascunho
 deriva_de: [03-arquitetura/02-por-componente/api-agente, 02-requisitos-nao-funcionais/02-por-componente/api-agente, ADR-0007, ADR-0017, ADR-0033]
 afeta: [servicos-cqrs, app-android, app-ios, web-app]
-atualizado: 2026-12-07
+atualizado: 2026-12-23
 ---
 
 # api-agente
@@ -18,7 +18,7 @@ Orquestra o assistente de IA: recebe o chat do usuário, usa apenas as ferrament
 | Stack | TypeScript 7 em Node 26.14.0 com **Fastify 5**, hexagonal, servidor HTTP em container (`/invocations`, `/ping`, porta 8080) ([ADR-0033](../../03-arquitetura/01-sistema/02-decisoes-adr/0033-microsservicos-fastify-hexagonal.md), ADR-0016); compute: Bedrock AgentCore Runtime condicionado a PoC, plano B Lambda com response streaming atrás de API Gateway REST API (ADR-0007, proposto); LLM: Amazon Bedrock (ADR-0024, proposto). Versões exatas: [`09-modulos-e-camadas` §7](../../03-arquitetura/01-sistema/09-modulos-e-camadas/README.md#7-versões-de-toolchain-por-plataforma) |
 | Módulos | Camadas `domain` / `application` / `ports` / `adapters` / `main` (mesmo modelo dos serviços, [`09-modulos-e-camadas` §3.2](../../03-arquitetura/01-sistema/09-modulos-e-camadas/README.md#32-serviços-command-side-e-query-side-e-api-agente)); reutiliza só as partes genéricas do `@mfp/service-kit` e `@mfp/contracts` |
 | Dono | A definir |
-| Status | rascunho — **sem código** (a fundação da iteração 06 não incluiu o `api-agente`) |
+| Status | rascunho — código iniciado em 2026-12-23 (início e histórico de conversas); sem infraestrutura e sem deploy |
 
 ## Requisitos de origem
 
@@ -33,7 +33,7 @@ Orquestra o assistente de IA: recebe o chat do usuário, usa apenas as ferrament
 
 ## Como rodar
 
-Ainda não há código. Quando houver, segue o modelo dos serviços (pacote `@mfp/api-agente` do workspace pnpm, já listado em `codigo/pnpm-workspace.yaml`): `pnpm --filter @mfp/api-agente typecheck | test | dev`, servidor local na porta 8080. Avaliação do assistente: [`06-qualidade/avaliacao-do-assistente`](../../06-qualidade/avaliacao-do-assistente/README.md).
+Pacote `@mfp/api-agente` do workspace pnpm: `pnpm --filter @mfp/api-agente typecheck | test | dev`, servidor local na porta 8080. Avaliação do assistente: [`06-qualidade/avaliacao-do-assistente`](../../06-qualidade/avaliacao-do-assistente/README.md).
 
 ## Qualidade, CI e ambiente local
 

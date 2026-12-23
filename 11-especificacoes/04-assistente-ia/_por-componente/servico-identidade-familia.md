@@ -2,7 +2,7 @@
 id: ESP-FILA-ID-FAM-IA
 status: gerado
 afeta: [servico-identidade-familia]
-atualizado: 2026-12-22
+atualizado: 2026-12-23
 ---
 
 # Fila de `servico-identidade-familia` — 04-assistente-ia

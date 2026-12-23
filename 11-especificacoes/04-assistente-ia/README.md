@@ -3,14 +3,14 @@ id: ESP-IA
 status: gerado
 deriva_de: [01-requisitos-funcionais/04-assistente-ia, 10-revisoes-de-requisitos/04-assistente-ia]
 afeta: [servico-identidade-familia, servico-alimentacao, servico-saude, api-agente, mcp-membros, app-android, app-ios, web-app]
-atualizado: 2026-12-22
+atualizado: 2026-12-23
 ---
 
 # Specs de implementação — 04-assistente-ia
 
 _Gerado por `11-especificacoes/_ferramentas/especificacao.py gerar 04-assistente-ia`; não edite à mão. Ajustes de mapeamento em [`config.json`](config.json)._
 
-**204 specs** em 60 RFs, **204 prontas** para implementar (204 a fazer).
+**204 specs** em 60 RFs, **204 prontas** para implementar (201 a fazer, 3 em implementação).
 
 **Filas por componente:** [`servico-identidade-familia`](_por-componente/servico-identidade-familia.md) · [`servico-alimentacao`](_por-componente/servico-alimentacao.md) · [`servico-saude`](_por-componente/servico-saude.md) · [`api-agente`](_por-componente/api-agente.md) · [`mcp-membros`](_por-componente/mcp-membros.md) · [`app-android`](_por-componente/app-android.md) · [`app-ios`](_por-componente/app-ios.md) · [`web-app`](_por-componente/web-app.md) · design system: [`00-design-system`](../00-design-system/README.md)
 
@@ -57,15 +57,15 @@ Legenda: `AF` a fazer, `EI` em implementação, `OK` implementada, `AT` a atuali
 | [RF-IA-LIMITES-013](confirmacoes-e-limites/RF-IA-LIMITES-013/README.md) | Tela "Ações do assistente" |  |  |  | [AF](confirmacoes-e-limites/RF-IA-LIMITES-013/api-agente.md) |  | [AF](confirmacoes-e-limites/RF-IA-LIMITES-013/app-android.md) | [AF](confirmacoes-e-limites/RF-IA-LIMITES-013/app-ios.md) | [AF](confirmacoes-e-limites/RF-IA-LIMITES-013/web-app.md) |
 | [RF-IA-LIMITES-014](confirmacoes-e-limites/RF-IA-LIMITES-014/README.md) | Limites em temas de saúde |  |  |  | [AF](confirmacoes-e-limites/RF-IA-LIMITES-014/api-agente.md) |  | [AF](confirmacoes-e-limites/RF-IA-LIMITES-014/app-android.md) | [AF](confirmacoes-e-limites/RF-IA-LIMITES-014/app-ios.md) | [AF](confirmacoes-e-limites/RF-IA-LIMITES-014/web-app.md) |
 | [RF-IA-LIMITES-015](confirmacoes-e-limites/RF-IA-LIMITES-015/README.md) | Limite de tentativas por pedido |  |  |  | [AF](confirmacoes-e-limites/RF-IA-LIMITES-015/api-agente.md) |  | [AF](confirmacoes-e-limites/RF-IA-LIMITES-015/app-android.md) | [AF](confirmacoes-e-limites/RF-IA-LIMITES-015/app-ios.md) | [AF](confirmacoes-e-limites/RF-IA-LIMITES-015/web-app.md) |
-| [RF-IA-CONVERSA-001](conversacao/RF-IA-CONVERSA-001/README.md) | Acesso ao assistente |  |  |  | [AF](conversacao/RF-IA-CONVERSA-001/api-agente.md) |  | [AF](conversacao/RF-IA-CONVERSA-001/app-android.md) | [AF](conversacao/RF-IA-CONVERSA-001/app-ios.md) | [AF](conversacao/RF-IA-CONVERSA-001/web-app.md) |
+| [RF-IA-CONVERSA-001](conversacao/RF-IA-CONVERSA-001/README.md) | Acesso ao assistente |  |  |  | [EI](conversacao/RF-IA-CONVERSA-001/api-agente.md) |  | [AF](conversacao/RF-IA-CONVERSA-001/app-android.md) | [AF](conversacao/RF-IA-CONVERSA-001/app-ios.md) | [AF](conversacao/RF-IA-CONVERSA-001/web-app.md) |
 | [RF-IA-CONVERSA-002](conversacao/RF-IA-CONVERSA-002/README.md) | Pedido em linguagem natural |  |  |  | [AF](conversacao/RF-IA-CONVERSA-002/api-agente.md) |  |  |  |  |
 | [RF-IA-CONVERSA-003](conversacao/RF-IA-CONVERSA-003/README.md) | O assistente sabe quem é o usuário |  |  |  | [AF](conversacao/RF-IA-CONVERSA-003/api-agente.md) |  |  |  |  |
 | [RF-IA-CONVERSA-004](conversacao/RF-IA-CONVERSA-004/README.md) | Referência a membros por nome e desambiguação |  |  |  | [AF](conversacao/RF-IA-CONVERSA-004/api-agente.md) |  | [AF](conversacao/RF-IA-CONVERSA-004/app-android.md) | [AF](conversacao/RF-IA-CONVERSA-004/app-ios.md) | [AF](conversacao/RF-IA-CONVERSA-004/web-app.md) |
 | [RF-IA-CONVERSA-005](conversacao/RF-IA-CONVERSA-005/README.md) | Resultado da ação com cartão e atalho |  |  |  | [AF](conversacao/RF-IA-CONVERSA-005/api-agente.md) |  | [AF](conversacao/RF-IA-CONVERSA-005/app-android.md) | [AF](conversacao/RF-IA-CONVERSA-005/app-ios.md) | [AF](conversacao/RF-IA-CONVERSA-005/web-app.md) |
-| [RF-IA-CONVERSA-006](conversacao/RF-IA-CONVERSA-006/README.md) | Sugestões iniciais conforme permissões |  |  |  | [AF](conversacao/RF-IA-CONVERSA-006/api-agente.md) |  | [AF](conversacao/RF-IA-CONVERSA-006/app-android.md) | [AF](conversacao/RF-IA-CONVERSA-006/app-ios.md) | [AF](conversacao/RF-IA-CONVERSA-006/web-app.md) |
+| [RF-IA-CONVERSA-006](conversacao/RF-IA-CONVERSA-006/README.md) | Sugestões iniciais conforme permissões |  |  |  | [EI](conversacao/RF-IA-CONVERSA-006/api-agente.md) |  | [AF](conversacao/RF-IA-CONVERSA-006/app-android.md) | [AF](conversacao/RF-IA-CONVERSA-006/app-ios.md) | [AF](conversacao/RF-IA-CONVERSA-006/web-app.md) |
 | [RF-IA-CONVERSA-007](conversacao/RF-IA-CONVERSA-007/README.md) | Pedido fora do que o app faz ou não permitido |  |  |  | [AF](conversacao/RF-IA-CONVERSA-007/api-agente.md) |  |  |  |  |
 | [RF-IA-CONVERSA-008](conversacao/RF-IA-CONVERSA-008/README.md) | Falha ao executar |  |  |  | [AF](conversacao/RF-IA-CONVERSA-008/api-agente.md) |  | [AF](conversacao/RF-IA-CONVERSA-008/app-android.md) | [AF](conversacao/RF-IA-CONVERSA-008/app-ios.md) | [AF](conversacao/RF-IA-CONVERSA-008/web-app.md) |
-| [RF-IA-CONVERSA-009](conversacao/RF-IA-CONVERSA-009/README.md) | Histórico de conversas |  |  |  | [AF](conversacao/RF-IA-CONVERSA-009/api-agente.md) |  | [AF](conversacao/RF-IA-CONVERSA-009/app-android.md) | [AF](conversacao/RF-IA-CONVERSA-009/app-ios.md) | [AF](conversacao/RF-IA-CONVERSA-009/web-app.md) |
+| [RF-IA-CONVERSA-009](conversacao/RF-IA-CONVERSA-009/README.md) | Histórico de conversas |  |  |  | [EI](conversacao/RF-IA-CONVERSA-009/api-agente.md) |  | [AF](conversacao/RF-IA-CONVERSA-009/app-android.md) | [AF](conversacao/RF-IA-CONVERSA-009/app-ios.md) | [AF](conversacao/RF-IA-CONVERSA-009/web-app.md) |
 | [RF-IA-CONVERSA-010](conversacao/RF-IA-CONVERSA-010/README.md) | Ações que dependem do dispositivo |  |  |  | [AF](conversacao/RF-IA-CONVERSA-010/api-agente.md) |  | [AF](conversacao/RF-IA-CONVERSA-010/app-android.md) | [AF](conversacao/RF-IA-CONVERSA-010/app-ios.md) | [AF](conversacao/RF-IA-CONVERSA-010/web-app.md) |
 | [RF-IA-CONVERSA-011](conversacao/RF-IA-CONVERSA-011/README.md) | Resposta em tempo real, com opção de parar |  |  |  | [AF](conversacao/RF-IA-CONVERSA-011/api-agente.md) |  | [AF](conversacao/RF-IA-CONVERSA-011/app-android.md) | [AF](conversacao/RF-IA-CONVERSA-011/app-ios.md) | [AF](conversacao/RF-IA-CONVERSA-011/web-app.md) |
 | [RF-IA-CONVERSA-012](conversacao/RF-IA-CONVERSA-012/README.md) | Limite de uso atingido e assistente indisponível |  |  |  | [AF](conversacao/RF-IA-CONVERSA-012/api-agente.md) |  | [AF](conversacao/RF-IA-CONVERSA-012/app-android.md) | [AF](conversacao/RF-IA-CONVERSA-012/app-ios.md) | [AF](conversacao/RF-IA-CONVERSA-012/web-app.md) |

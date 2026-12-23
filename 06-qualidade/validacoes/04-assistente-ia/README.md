@@ -3,14 +3,14 @@ id: VAL-MOD-IA
 status: rascunho
 deriva_de: [01-requisitos-funcionais/04-assistente-ia, 06-qualidade/validacoes/README.md]
 afeta: [06-qualidade/rastreabilidade/README.md]
-atualizado: 2026-12-22
+atualizado: 2026-12-23
 ---
 
 # Validações — 04-assistente-ia
 
 Índice **gerado** por `validacao.py indice` (não edite à mão). Um registro por RF, na pasta da capacidade. Formato e processo: [`06-qualidade/validacoes`](../README.md).
 
-Registros: 0 de 60 RFs; a revalidar: 0.
+Registros: 3 de 60 RFs; a revalidar: 0.
 
 ### `acesso-por-mcp`
 
@@ -80,15 +80,15 @@ Registros: 0 de 60 RFs; a revalidar: 0.
 
 | RF | Título | Status de teste | Critérios cobertos | Última execução | Registro |
 |---|---|---|---|---|---|
-| RF-IA-CONVERSA-001 | Acesso ao assistente | não iniciado | — | — | — |
+| RF-IA-CONVERSA-001 | Acesso ao assistente | em andamento | 2/4 | E1 2026-12-23 `7a37778` Local (Vitest): passou | [RF-IA-CONVERSA-001.md](conversacao/RF-IA-CONVERSA-001.md) |
 | RF-IA-CONVERSA-002 | Pedido em linguagem natural | não iniciado | — | — | — |
 | RF-IA-CONVERSA-003 | O assistente sabe quem é o usuário | não iniciado | — | — | — |
 | RF-IA-CONVERSA-004 | Referência a membros por nome e desambiguação | não iniciado | — | — | — |
 | RF-IA-CONVERSA-005 | Resultado da ação com cartão e atalho | não iniciado | — | — | — |
-| RF-IA-CONVERSA-006 | Sugestões iniciais conforme permissões | não iniciado | — | — | — |
+| RF-IA-CONVERSA-006 | Sugestões iniciais conforme permissões | em andamento | 4/8 | E1 2026-12-23 `7a37778` Local (Vitest): passou | [RF-IA-CONVERSA-006.md](conversacao/RF-IA-CONVERSA-006.md) |
 | RF-IA-CONVERSA-007 | Pedido fora do que o app faz ou não permitido | não iniciado | — | — | — |
 | RF-IA-CONVERSA-008 | Falha ao executar | não iniciado | — | — | — |
-| RF-IA-CONVERSA-009 | Histórico de conversas | não iniciado | — | — | — |
+| RF-IA-CONVERSA-009 | Histórico de conversas | em andamento | 7/14 | E1 2026-12-23 `7a37778` Local (Vitest): passou | [RF-IA-CONVERSA-009.md](conversacao/RF-IA-CONVERSA-009.md) |
 | RF-IA-CONVERSA-010 | Ações que dependem do dispositivo | não iniciado | — | — | — |
 | RF-IA-CONVERSA-011 | Resposta em tempo real, com opção de parar | não iniciado | — | — | — |
 | RF-IA-CONVERSA-012 | Limite de uso atingido e assistente indisponível | não iniciado | — | — | — |
