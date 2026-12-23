@@ -5,7 +5,7 @@
 import { useFlag } from '@mfp/web-config/react';
 import { createFakeHouseholdGateway, createFakeHouseholdState, type FakeHouseholdState } from '../adapters/outbound/fake-household.ts';
 import { PROTO_TYPED, createFakeLibraryGateway, createFakeLibraryState, type FakeLibraryState } from '../adapters/outbound/fake-library-gateway.ts';
-import { createFakeSessionGateway, createFakeSessionState, type FakeSessionState } from '../adapters/outbound/fake-session-gateway.ts';
+import { SESSION_BAR_STATES, createFakeSessionGateway, createFakeSessionState, type FakeSessionState } from '../adapters/outbound/fake-session-gateway.ts';
 import { createFakeSessionDevice, type FakeSessionDevice } from '../adapters/outbound/fake-session-device.ts';
 import type { WorkoutsGateways } from './workouts-dependencies.tsx';
 
@@ -30,7 +30,10 @@ export interface LocalAdapters {
 
 const askedState = (): string | null => {
   try {
-    return new URLSearchParams(globalThis.location?.search ?? '').get('state');
+    const { pathname, search } = globalThis.location;
+    const state = new URLSearchParams(search).get('state');
+    // On the other modules' screens `?state=` is theirs: only the states of the workout in progress count here.
+    return pathname.includes('/workouts') || SESSION_BAR_STATES.includes(state ?? '') ? state : null;
   } catch {
     return null;
   }

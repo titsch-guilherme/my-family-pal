@@ -22572,6 +22572,70 @@
         "web:workouts"
       ],
       "nota": "Editor do treino, quando o serviço não responde (RF-SAU-TREINO-003 e -010)."
+    },
+    "workouts.sessionBarLabel": {
+      "en-US": "Workout in progress: {workout}, {time}, {step}. Continue",
+      "pt-BR": "Treino em andamento: {workout}, {time}, {step}. Continuar",
+      "parametros": [
+        "workout",
+        "time",
+        "step"
+      ],
+      "destinos": [
+        "web:workouts"
+      ],
+      "nota": "Rótulo acessível do cartão do treino em andamento (SessionBar, RF-SAU-EXECUCAO-015 C07); {time} em minutos ou o descanso."
+    },
+    "workouts.sessionBarPausedLabel": {
+      "en-US": "Workout paused: {workout}, {time}, {step}. Continue",
+      "pt-BR": "Treino pausado: {workout}, {time}, {step}. Continuar",
+      "parametros": [
+        "workout",
+        "time",
+        "step"
+      ],
+      "destinos": [
+        "web:workouts"
+      ],
+      "nota": "Rótulo acessível do cartão com o treino pausado (RF-SAU-EXECUCAO-015 C04 e C07)."
+    },
+    "workouts.sessionBarPaused": {
+      "en-US": "Paused",
+      "pt-BR": "Pausado",
+      "destinos": [
+        "web:workouts"
+      ],
+      "nota": "No lugar do tempo, no cartão do treino em andamento (RF-SAU-EXECUCAO-015 C04)."
+    },
+    "workouts.sessionBarRestSpoken": {
+      "en-US": "{seconds} seconds of rest",
+      "pt-BR": "descanso de {seconds} segundos",
+      "parametros": [
+        "seconds:number"
+      ],
+      "destinos": [
+        "web:workouts"
+      ],
+      "nota": "Dentro do rótulo acessível do cartão (RF-SAU-EXECUCAO-015 C03)."
+    },
+    "workouts.sessionBarMinute": {
+      "en-US": "1 minute",
+      "pt-BR": "1 minuto",
+      "destinos": [
+        "web:workouts"
+      ],
+      "nota": "Dentro do rótulo acessível do cartão (RF-SAU-EXECUCAO-015 C07)."
+    },
+    "workouts.sessionBarMinutes": {
+      "en-US": "{minutes} minutes",
+      "pt-BR": "{minutes} minutos",
+      "parametros": [
+        "minutes:number"
+      ],
+      "destinos": [
+        "web:workouts"
+      ],
+      "nota": "Dentro do rótulo acessível do cartão (RF-SAU-EXECUCAO-015 C07)."
     }
   }
 }

@@ -92,10 +92,12 @@ export {
   type SetupGuideStep,
 } from './display.tsx';
 export {
+  AboveNavigationProvider,
   ActionDock,
   NavigationRail,
   Screen,
   SectionNav,
+  SessionBar,
   TabBar,
   TopBar,
   type ActionDockProps,
@@ -103,6 +105,7 @@ export {
   type NavBadge,
   type NavSection,
   type SectionNavProps,
+  type SessionBarProps,
   type NavDestination,
   type NavLinkRenderProps,
   type NavigationRailProps,

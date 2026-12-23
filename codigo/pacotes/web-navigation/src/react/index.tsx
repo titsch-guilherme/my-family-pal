@@ -28,6 +28,12 @@ export interface FeatureModule<TId extends string = ModuleId> {
    * RN-APP-NAV-007; CMP-007 of cr01). It brings its own providers.
    */
   readonly sessionEffects?: ReactNode;
+  /**
+   * Optional: drawn by the host right above the main navigation, in the root screens of the destinations, while there
+   * is a session (RF-SAU-EXECUCAO-015: the workout in progress). It draws nothing when there is nothing to show, and
+   * brings its own providers.
+   */
+  readonly aboveNavigation?: ReactNode;
 }
 
 export class FeatureModuleContractError extends Error {

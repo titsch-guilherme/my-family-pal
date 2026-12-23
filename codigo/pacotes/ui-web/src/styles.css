@@ -24,6 +24,10 @@ body,
 @media (min-width: 600px) {
   .mfp-shell:has(> .mfp-nav-rail--expanded) { grid-template-columns: var(--mfp-size-nav-drawer) minmax(0, 1fr); }
 }
+/* SessionBar: the reference sheet widens it by the prototype container; in the app the window is the frame. Without an
+   ActionDock it closes the content area, below the screen. */
+.mfp-shell > .mfp-screen > .mfp-pane { flex: 1; }
+@media (min-width: 600px) { .mfp-session-bar { width: min(100% - 2 * var(--mfp-space-4), 640px); margin-inline: auto; } }
 .mfp-pane { display: flex; flex-direction: column; height: 100%; min-height: 0; min-width: 0; }
 .mfp-pane > .mfp-top-bar, .mfp-pane > .mfp-action-dock { flex: none; }
 /* Tabs scroll sideways (overflow-x), so in the scrolling column of the body they would shrink to the border line: keep

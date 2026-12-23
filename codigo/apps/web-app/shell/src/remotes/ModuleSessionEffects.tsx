@@ -27,9 +27,29 @@ export function ModuleSessionEffects() {
   );
 }
 
-function SilentBoundary(props: { readonly moduleId: ModuleId; readonly children: ReactNode }) {
+/** What the loaded modules keep above the main navigation (`aboveNavigation`), guarded like the effects. */
+export function ModulesAboveNavigation() {
+  const { status } = useOptionalSession();
+  const states = useRemoteStates();
+  if (status !== 'authenticated') return null;
+  return (
+    <>
+      {MODULE_IDS.map((id) => {
+        const state = states[id];
+        const content = state.status === 'ready' ? state.module.aboveNavigation : undefined;
+        return content ? (
+          <SilentBoundary key={id} moduleId={id} reason="above-navigation">
+            {content}
+          </SilentBoundary>
+        ) : null;
+      })}
+    </>
+  );
+}
+
+function SilentBoundary(props: { readonly moduleId: ModuleId; readonly reason?: string; readonly children: ReactNode }) {
   const telemetry = useTelemetry();
-  return <SilentBoundaryImpl onError={(error) => telemetry.error(error, { moduleId: props.moduleId, reason: 'session-effects' })}>{props.children}</SilentBoundaryImpl>;
+  return <SilentBoundaryImpl onError={(error) => telemetry.error(error, { moduleId: props.moduleId, reason: props.reason ?? 'session-effects' })}>{props.children}</SilentBoundaryImpl>;
 }
 
 class SilentBoundaryImpl extends Component<{ readonly onError: (error: unknown) => void; readonly children: ReactNode }, { failed: boolean }> {
