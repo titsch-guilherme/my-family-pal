@@ -870,7 +870,8 @@
       "cenario": "C01",
       "titulo": "Busca encontra itens do catálogo base e da família",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "01-catalogo-de-alimentos"
     },
     {
       "rf": "RF-ALI-ALIMENTO-001",
@@ -892,7 +893,8 @@
       "cenario": "C02",
       "titulo": "Busca sem resultado",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "01-catalogo-de-alimentos"
     },
     {
       "rf": "RF-ALI-ALIMENTO-001",
@@ -914,7 +916,8 @@
       "cenario": "C03",
       "titulo": "Busca curta demais",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "01-catalogo-de-alimentos"
     },
     {
       "rf": "RF-ALI-ALIMENTO-001",
@@ -1013,7 +1016,8 @@
       "cenario": "C01",
       "titulo": "Detalhes",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "01-catalogo-de-alimentos"
     },
     {
       "rf": "RF-ALI-ALIMENTO-003",
@@ -1119,7 +1123,8 @@
       "cenario": "C01",
       "titulo": "Cadastro válido",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "01-catalogo-de-alimentos"
     },
     {
       "rf": "RF-ALI-ALIMENTO-005",
@@ -1141,7 +1146,8 @@
       "cenario": "C02",
       "titulo": "Dados obrigatórios ausentes",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "01-catalogo-de-alimentos"
     },
     {
       "rf": "RF-ALI-ALIMENTO-005",
@@ -1163,7 +1169,8 @@
       "cenario": "C03",
       "titulo": "Valores impossíveis",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "01-catalogo-de-alimentos"
     },
     {
       "rf": "RF-ALI-ALIMENTO-005",
@@ -1206,7 +1213,8 @@
       "cenario": "C02",
       "titulo": "Item do catálogo base",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "01-catalogo-de-alimentos"
     },
     {
       "rf": "RF-ALI-ALIMENTO-006",
@@ -1228,7 +1236,8 @@
       "cenario": "C01",
       "titulo": "Exclusão de alimento sem uso",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "01-catalogo-de-alimentos"
     },
     {
       "rf": "RF-ALI-ALIMENTO-007",
@@ -1334,7 +1343,8 @@
       "cenario": "C03",
       "titulo": "Adicionar uma medida a um alimento da família",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "01-catalogo-de-alimentos"
     },
     {
       "rf": "RF-ALI-ALIMENTO-010",
@@ -1356,7 +1366,8 @@
       "cenario": "C01",
       "titulo": "Cadastrar em mL",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "01-catalogo-de-alimentos"
     },
     {
       "rf": "RF-ALI-ALIMENTO-011",
@@ -1399,7 +1410,8 @@
       "cenario": "C01",
       "titulo": "Escolher a categoria",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "01-catalogo-de-alimentos"
     },
     {
       "rf": "RF-ALI-ALIMENTO-012",
@@ -1421,7 +1433,8 @@
       "cenario": "C02",
       "titulo": "Filtrar a busca",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "01-catalogo-de-alimentos"
     },
     {
       "rf": "RF-ALI-ALIMENTO-012",
@@ -1464,7 +1477,8 @@
       "cenario": "C02",
       "titulo": "Nutriente não informado",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "01-catalogo-de-alimentos"
     },
     {
       "rf": "RF-ALI-ALIMENTO-013",
@@ -1486,7 +1500,8 @@
       "cenario": "C03",
       "titulo": "Cadastrar nutrientes opcionais",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "01-catalogo-de-alimentos"
     },
     {
       "rf": "RF-ALI-ALIMENTO-013",
@@ -1508,7 +1523,8 @@
       "cenario": "C01",
       "titulo": "Distribuição no detalhe",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "01-catalogo-de-alimentos"
     },
     {
       "rf": "RF-ALI-ALIMENTO-014",
@@ -1551,7 +1567,8 @@
       "cenario": "C01",
       "titulo": "Item curado do catálogo base",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "01-catalogo-de-alimentos"
     },
     {
       "rf": "RF-ALI-ALIMENTO-015",
@@ -1573,7 +1590,8 @@
       "cenario": "C02",
       "titulo": "Alimento da família",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "01-catalogo-de-alimentos"
     },
     {
       "rf": "RF-ALI-ALIMENTO-015",
@@ -1595,7 +1613,8 @@
       "cenario": "C01",
       "titulo": "Valores por porção",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "01-catalogo-de-alimentos"
     },
     {
       "rf": "RF-ALI-ALIMENTO-016",

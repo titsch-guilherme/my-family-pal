@@ -5,6 +5,7 @@ import androidx.lifecycle.viewModelScope
 import com.myfamilypal.core.common.MfpError
 import com.myfamilypal.core.common.MfpResult
 import com.myfamilypal.core.common.code
+import com.myfamilypal.core.navigation.CreatedFood
 import com.myfamilypal.core.navigation.MfpRoute
 import com.myfamilypal.core.common.nutrition.NutritionNames
 import com.myfamilypal.feature.foods.application.DiaryUseCases
@@ -334,7 +335,7 @@ class FoodDetailViewModel @Inject constructor(private val diary: DiaryUseCases, 
 
 /** RF-ALI-ALIMENTO-005, -006, -011, -016: one form for create (per 100 or per label serving) and edit (per 100). */
 @HiltViewModel
-class FoodFormViewModel @Inject constructor(useCases: FoodsUseCases, changes: FoodsChanges) : FoodsBaseViewModel(useCases, changes) {
+class FoodFormViewModel @Inject constructor(useCases: FoodsUseCases, changes: FoodsChanges, private val createdFood: CreatedFood) : FoodsBaseViewModel(useCases, changes) {
     data class Content(val context: FoodsContext, val foodId: String?, val initial: FoodForm, val form: FoodForm, val submitted: Boolean = false) {
         val editing get() = foodId != null
         val validation get() = form.validate()
@@ -345,11 +346,16 @@ class FoodFormViewModel @Inject constructor(useCases: FoodsUseCases, changes: Fo
     val state: StateFlow<Load<Content>> = _state.asStateFlow()
     private var loaded = false
     private var barcode: String? = null
+    private var forRecipe = false
 
-    /** [barcode]: "Cadastrar com este código" fills the code in (RF-ALI-ALIMENTO-008 C01). */
-    fun load(foodId: String?, barcode: String? = null) {
+    /**
+     * [barcode]: "Cadastrar com este código" fills the code in (RF-ALI-ALIMENTO-008 C01). [forRecipe]: opened by a
+     * recipe that misses this food, which gets it back when saved (RF-ALI-RECEITA-003 C05).
+     */
+    fun load(foodId: String?, barcode: String? = null, forRecipe: Boolean = false) {
         if (loaded) return
         loaded = true
+        this.forRecipe = forRecipe
         this.barcode = barcode
         viewModelScope.launch {
             val context = when (val r = useCases.context()) {
@@ -384,8 +390,9 @@ class FoodFormViewModel @Inject constructor(useCases: FoodsUseCases, changes: Fo
         _state.value = Load.Ready(c.copy(submitted = true))
         val validation = c.form.validate()
         if (validation.input == null) return validation.errors.keys.firstOrNull()
-        run({ useCases.save(c.context, c.form, c.foodId) }) {
+        run({ useCases.save(c.context, c.form, c.foodId) }) { id ->
             val code = barcode
+            if (forRecipe) createdFood.give(id)
             changes.changed(if (code != null && c.foodId == null && c.form.barcode.trim() == code) FoodsNotice.CreatedWithCode(code) else FoodsNotice.Saved)
             emit(FoodsEffect.Back)
         }

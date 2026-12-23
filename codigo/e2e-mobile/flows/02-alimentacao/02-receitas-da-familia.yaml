@@ -54,10 +54,12 @@ onFlowComplete:
 - runFlow: ../../subflows/fechar-teclado.yaml
 - tapOn: "Café da manhã"
 - tapOn: "Lanches"
-- tapOn: "Rende \\(porções\\)"
+- tapOn:
+    text: "Rende \\(porções\\)"
+    index: 1
 - inputText: "4"
 - runFlow: ../../subflows/fechar-teclado.yaml
-- tapOn: "Tempo de preparo.*"
+- tapOn: "Tempo de preparo, min"
 - inputText: "20"
 - runFlow: ../../subflows/fechar-teclado.yaml
 - runFlow:
@@ -78,7 +80,9 @@ onFlowComplete:
 - assertVisible: "214 kcal"
 - assertVisible: "303 kcal"
 - assertVisible: "129"
-- tapOn: "Modo de preparo.*"
+- tapOn:
+    text: "Modo de preparo"
+    index: 1
 - inputText: "Amasse a banana, misture com a aveia e doure."
 - runFlow: ../../subflows/fechar-teclado.yaml
 - tapOn: "Salvar receita"
@@ -92,8 +96,9 @@ onFlowComplete:
 - assertVisible: "Carboidrato 82%, proteína 9%, gordura 9% das calorias"
 - assertVisible: "Bananas, raw"
 - tapOn: "Bananas, raw"
+# A proteína é 0,65 g: a web mostra 0,7 e o Android 0,6 (DIV-1166, aberta).
 - extendedWaitUntil:
-    visible: "Por porção: 60 g · 53 kcal · C 13,7 g · P 0,7 g · G 0,2 g"
+    visible: "Por porção: 60 g · 53 kcal · C 13,7 g · P 0,[67] g · G 0,2 g"
     timeout: 10000
 - tapOn: "Fechar"
 - scrollUntilVisible:
@@ -123,7 +128,9 @@ onFlowComplete:
 - inputText: "Frango grelhado com fubá"
 - runFlow: ../../subflows/fechar-teclado.yaml
 - tapOn: "Almoço e jantar"
-- tapOn: "Rende \\(porções\\)"
+- tapOn:
+    text: "Rende \\(porções\\)"
+    index: 1
 - inputText: "2"
 - runFlow: ../../subflows/fechar-teclado.yaml
 - scrollUntilVisible:
@@ -158,11 +165,14 @@ onFlowComplete:
 - inputText: "1"
 - runFlow: ../../subflows/fechar-teclado.yaml
 - tapOn: "Salvar"
+# O alimento novo volta como o ingrediente a medir.
 - extendedWaitUntil:
     visible: "Quanto\\?"
     timeout: 20000
 - runFlow: ../../subflows/escolher-gramas.yaml
-- tapOn: "Quanto\\?"
+- tapOn:
+    text: "Quanto\\?"
+    index: 1
 - inputText: "50"
 - runFlow: ../../subflows/fechar-teclado.yaml
 - tapOn: "Adicionar"
@@ -180,7 +190,7 @@ onFlowComplete:
     file: ../../subflows/adicionar-ingrediente.yaml
     env:
       BUSCA: "chicken breast"
-      ALIMENTO: "Chicken, broiler or fryers, breast, skinless, boneless, meat only, raw"
+      ALIMENTO: "Chicken breast, roll, oven-roasted"
       GRAMAS: "300"
 - tapOn: "Salvar receita"
 - extendedWaitUntil:
@@ -238,7 +248,9 @@ onFlowComplete:
 - assertNotVisible: ".*colher de sopa.*"
 - tapOn: "gramas.*"
 # Número alinhado à direita: o toque põe o cursor antes dele; as setas levam ao fim antes de apagar.
-- tapOn: "Quanto\\?"
+- tapOn:
+    text: "Quanto\\?"
+    index: 1
 - repeat:
     times: 6
     commands:

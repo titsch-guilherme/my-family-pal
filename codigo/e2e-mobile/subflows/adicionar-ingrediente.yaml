@@ -25,7 +25,9 @@ name: "adicionar um ingrediente à receita em edição"
     timeout: 15000
 - runFlow:
     file: escolher-gramas.yaml
-- tapOn: "Quanto\\?"
+- tapOn:
+    text: "Quanto\\?"
+    index: 1
 - inputText: ${GRAMAS}
 - runFlow: fechar-teclado.yaml
 - tapOn: "Adicionar"
