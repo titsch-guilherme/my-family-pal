@@ -51,23 +51,23 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
 | C01 Semana do cardápio | and, ios, web |  |  |  |  |  |
-| C01 Semana do cardápio | web | unitário (Vitest) | `codigo/apps/web-app/modules/home/tests/painel-dominio.test.ts` | Local (Vitest) | E3 | passou |
-| C01 Semana do cardápio | web | unitário (Vitest) | `codigo/apps/web-app/modules/home/tests/textos-do-painel.test.ts` | Local (Vitest) | E3 | passou |
-| C01 Semana do cardápio | web | mockado (Testing Library, gateway simulado) | `codigo/apps/web-app/modules/home/tests/painel-tela.test.tsx` | Local (Vitest) | E3 | passou |
+| C01 Semana do cardápio | web | unitário (Vitest) | `codigo/apps/web-app/modules/home/tests/painel-dominio.test.ts` | Local (Vitest) | E2 | passou |
+| C01 Semana do cardápio | web | unitário (Vitest) | `codigo/apps/web-app/modules/home/tests/textos-do-painel.test.ts` | Local (Vitest) | E2 | passou |
+| C01 Semana do cardápio | web | mockado (Testing Library, gateway simulado) | `codigo/apps/web-app/modules/home/tests/painel-tela.test.tsx` | Local (Vitest) | E2 | passou |
 | C01 Semana do cardápio | ali | unitário (Vitest, HTTP em memória) | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ini-painel.test.ts` | Local (Vitest) | E1 | passou |
 | C02 Próximo dia | and, ios, web |  |  |  |  |  |
-| C02 Próximo dia | web | unitário (Vitest) | `codigo/apps/web-app/modules/home/tests/painel-dominio.test.ts` | Local (Vitest) | E3 | passou |
-| C02 Próximo dia | web | mockado (Testing Library, gateway simulado) | `codigo/apps/web-app/modules/home/tests/painel-tela.test.tsx` | Local (Vitest) | E3 | passou |
+| C02 Próximo dia | web | unitário (Vitest) | `codigo/apps/web-app/modules/home/tests/painel-dominio.test.ts` | Local (Vitest) | E2 | passou |
+| C02 Próximo dia | web | mockado (Testing Library, gateway simulado) | `codigo/apps/web-app/modules/home/tests/painel-tela.test.tsx` | Local (Vitest) | E2 | passou |
 | C02 Próximo dia | ali | — | N/A — vem de `GetWeeklyMenu` | — | — | — |
 | C03 Cardápio em rascunho | and, ios, web |  |  |  |  |  |
-| C03 Cardápio em rascunho | web | mockado (Testing Library, gateway simulado) | `codigo/apps/web-app/modules/home/tests/painel-tela.test.tsx` | Local (Vitest) | E3 | passou |
+| C03 Cardápio em rascunho | web | mockado (Testing Library, gateway simulado) | `codigo/apps/web-app/modules/home/tests/painel-tela.test.tsx` | Local (Vitest) | E2 | passou |
 | C03 Cardápio em rascunho | ali | — | N/A — vem de `GetWeeklyMenu` | — | — | — |
 | C04 Semana sem cardápio | and, ios, web |  |  |  |  |  |
-| C04 Semana sem cardápio | web | unitário (Vitest) | `codigo/apps/web-app/modules/home/tests/painel-dominio.test.ts` | Local (Vitest) | E3 | passou |
-| C04 Semana sem cardápio | web | mockado (Testing Library, gateway simulado) | `codigo/apps/web-app/modules/home/tests/painel-tela.test.tsx` | Local (Vitest) | E3 | passou |
+| C04 Semana sem cardápio | web | unitário (Vitest) | `codigo/apps/web-app/modules/home/tests/painel-dominio.test.ts` | Local (Vitest) | E2 | passou |
+| C04 Semana sem cardápio | web | mockado (Testing Library, gateway simulado) | `codigo/apps/web-app/modules/home/tests/painel-tela.test.tsx` | Local (Vitest) | E2 | passou |
 | C04 Semana sem cardápio | ali | — | N/A — vem de `GetWeeklyMenu` | — | — | — |
 | C05 Tocar abre o cardápio da semana | and, ios, web |  |  |  |  |  |
-| C05 Tocar abre o cardápio da semana | web | mockado (Testing Library, gateway simulado) | `codigo/apps/web-app/modules/home/tests/painel-tela.test.tsx` | Local (Vitest) | E3 | passou |
+| C05 Tocar abre o cardápio da semana | web | mockado (Testing Library, gateway simulado) | `codigo/apps/web-app/modules/home/tests/painel-tela.test.tsx` | Local (Vitest) | E2 | passou |
 | C05 Tocar abre o cardápio da semana | ali | — | N/A — acontece no app | — | — | — |
 
 ## 2. Execuções
@@ -77,8 +77,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
 | E1 | 2026-12-23 | `0fdeec02c` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#442; `servico-alimentacao`: query-side 175 testes |
-| E2 | 2026-12-23 | `2959747b9` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#PRWEB1; `modules/home`: 109 testes; `web-navigation`: 59 testes |
-| E3 | 2026-12-23 | `c5cd7bde3` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#PRWEB1; anexos em `06-qualidade/auditorias-de-desenvolvimento/07-inicio/_local/` |
+| E2 | 2026-12-23 | `14578863a` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#PRWEB1; anexos em `06-qualidade/auditorias-de-desenvolvimento/07-inicio/_local/` |
 
 ## 3. RNF verificados junto
 

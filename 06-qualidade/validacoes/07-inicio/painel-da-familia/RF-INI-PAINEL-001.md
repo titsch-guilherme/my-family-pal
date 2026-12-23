@@ -57,6 +57,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C03 Mais colunas em telas maiores | and, ios |  |  |  |  |  |
 | C03 Mais colunas em telas maiores | web | mockado (Testing Library, gateway simulado) | `codigo/apps/web-app/modules/home/tests/painel-tela.test.tsx` | Local (Vitest) | E1 | passou |
 | C04 Widget leva ao módulo dono | and, ios |  |  |  |  |  |
+| C04 Widget leva ao módulo dono | web | mockado (Testing Library, gateway simulado) | `codigo/apps/web-app/modules/home/tests/painel-tela.test.tsx` | Local (Vitest) | E1 | passou |
 
 ## 2. Execuções
 
@@ -64,7 +65,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
-| E1 | 2026-12-23 | `c5cd7bde3` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#PRWEB1; anexos em `06-qualidade/auditorias-de-desenvolvimento/07-inicio/_local/` |
+| E1 | 2026-12-23 | `14578863a` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#PRWEB1; anexos em `06-qualidade/auditorias-de-desenvolvimento/07-inicio/_local/` |
 
 ## 3. RNF verificados junto
 
