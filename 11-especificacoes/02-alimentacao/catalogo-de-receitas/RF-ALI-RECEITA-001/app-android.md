@@ -7,8 +7,8 @@ rf: RF-ALI-RECEITA-001
 componente: app-android
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-receitas/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [app-android]
-base: a804bf4b687bf96a
-atualizado: 2026-12-18
+base: 3d6b7c85cc60a19c
+atualizado: 2026-12-23
 ---
 
 # RF-ALI-RECEITA-001 · app-android — Listar e buscar receitas da família
@@ -52,16 +52,16 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 
 | Tela | Estados (`?state=`) | Tamanhos (`?size=`) | Protótipo | Etapa |
 |---|---|---|---|---|
-| [Receitas](../../../../05-design/telas/3-aprovado/alimentacao/Receitas/README.md) | `lista`, `vazio`, `detalhe`, `acoes`, `criar`, `ingrediente`, `editar`, `excluir`, `excluida` | compact, medium, expanded, large | [Receitas.dc.html](../../../../05-design/telas/3-aprovado/alimentacao/Receitas/Receitas.dc.html) | 3-aprovado |
+| [Receitas](../../../../05-design/telas/3-aprovado/alimentacao/Receitas/README.md) | `lista`, `vazio`, `catalogoBase`, `detalheBase`, `detalhe`, `detalheFlexivel`, `acoes`, `criar`, `ingrediente`, `ingredienteFlexivel`, `editar`, `excluir`, `excluida` | compact, medium, expanded, large | [Receitas.dc.html](../../../../05-design/telas/3-aprovado/alimentacao/Receitas/Receitas.dc.html) | 3-aprovado |
 
 **Estrutura por tamanho** (medida no protótipo aprovado, no estado mais comum de cada tamanho; "Protótipo que vale" vem do `design_por_tamanho` do roteiro de captura. Abra o protótipo com `?size=` para ver o desenho):
 
 | Tela | Tamanho | Navegação | Painéis | Grade de cartões | ActionDock | Protótipo que vale |
 |---|---|---|---|---|---|---|
-| Receitas | compact | sem navegação (3 estado(s) diferem) | 1 | 2 colunas | botão de largura total | o próprio |
+| Receitas | compact | sem navegação (4 estado(s) diferem) | 1 | 2 colunas | botão de largura total | o próprio |
 | Receitas | medium | NavigationRail | 1 | 2 colunas | botão alinhado ao fim | o próprio |
-| Receitas | expanded | NavigationRail (3 estado(s) diferem) | 1 | 2 colunas | botão alinhado ao fim | o próprio |
-| Receitas | large | rail expandido (gaveta) (3 estado(s) diferem) | 1 | 3 colunas | botão alinhado ao fim | o próprio |
+| Receitas | expanded | NavigationRail (5 estado(s) diferem) | 1 | 2 colunas | botão alinhado ao fim | o próprio |
+| Receitas | large | rail expandido (gaveta) (4 estado(s) diferem) | 1 | 3 colunas | botão alinhado ao fim | o próprio |
 
 **Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
 
@@ -94,7 +94,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 |---|---|---|---|---|
 | Receitas | `mfp-action-dock` | — | `MfpActionDock` | ✓ |
 | Receitas | `mfp-avatar` | `sm` | `MfpAvatar` | ✓ |
-| Receitas | `mfp-badge` | `warning` | `MfpBadge` | ✓ |
+| Receitas | `mfp-badge` | `info`, `success`, `warning` | `MfpBadge` | ✓ |
 | Receitas | `mfp-banner` | `info`, `warning` | `MfpBanner` | ✓ |
 | Receitas | `mfp-button` | `danger`, `lg`, `outline`, `primary`, `secondary`, `text` | `MfpButton` | ✓ |
 | Receitas | `mfp-card` | — | `MfpCard` | ✓ |
@@ -174,6 +174,7 @@ Variante no código: parâmetro `variant`/`size` do composable (enum na ficha do
 - **DEC-619** (2026-12-17): **O serviço diz ao app de qual família a pessoa foi removida.** `GetMyContext` ganha o campo opcional `removedFromFamilyName`, com o nome que a família tinha na hora. Ele só vem para quem foi removido por outra pessoa e está sem família, e some quando ela cria ou entra em outra. Quem sai por conta própria não o rece…
 - **DEC-720** (2026-12-18): (Faixa DEC-720 a DEC-729 da thread do aviso a quem é removido.) **A recusa do serviço por falta de permissão continua com o erro genérico nos três apps.** Quando uma ação volta com 403 (por exemplo, a pessoa deixou de ser administradora com a tela aberta), o app mostra o mesmo texto de erro de hoje; não há texto pró…
 - **DEC-721** (2026-12-18): **A mensagem do convite traz o nome da família.** O texto `share.message` do catálogo passa a ser "{inviter} convidou você para a família {family} no My Family Pal. Toque para entrar: {link}" (en-US: "{inviter} invited you to join {family} on My Family Pal. Tap to join: {link}"), como pede o RF-IDF-CONVITE-002 C01.…
+- **DEC-743** (2026-12-18): **Meta sugerida agora, num PR próprio (gatilho da DEC-070 cumprido).** O `servico-saude` já publica peso, objetivo e perfil de saúde, então o adiamento do item 2 da DEC-070 acaba: `RF-ALI-MACRO-010` e `-012` entram em PRs próprios, lendo peso e objetivo da Saúde, e a tela de ver a meta no web chega a 95% com a linha…
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
 
@@ -219,15 +220,15 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Lista com filtro` | `c1999485dc7c8e6e` |
 | RN | `RN-ALI-RECEITA-001` | `8cb1187259ac99f1` |
 | RN | `RN-ALI-RECEITA-008` | `b1d633e6e50f8b91` |
-| Contrato | `codigo/contratos/nutrition/queries/SearchRecipes.v1.json` | `c9e454dd76189e61` |
-| Tela | `alimentacao/Receitas` | `4d0241429c31f748` |
+| Contrato | `codigo/contratos/nutrition/queries/SearchRecipes.v1.json` | `10119ae166d48edc` |
+| Tela | `alimentacao/Receitas` | `8a15d005f4e57c3e` |
 | Componente | `ActionDock` | `d67f7589857e9fd0` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
 | Componente | `Button` | `14619664fcc3d575` |
 | Componente | `Card` | `45548f5420e11dbb` |
 | Componente | `Checkbox` | `ea5728feccf3b51b` |
-| Componente | `Chip` | `e8dd6477845bc4e8` |
+| Componente | `Chip` | `7b4bc821aeb40fc0` |
 | Componente | `EmptyState` | `e81b481a75b072a7` |
 | Componente | `Fab` | `721c3d9673ee8979` |
 | Componente | `Field` | `d52ff7b13a7cc200` |
@@ -264,3 +265,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-16 | base alterada | Componente `ActionDock` (8b6041c4→d67f7589); Componente `Sheet` (d93df143→3bc0c698) |
 | 2026-12-17 | base alterada | Componente `NavigationRail` (4feab192→6018bfc4) |
 | 2026-12-18 | base alterada | Componente `Card` (b0220584→45548f54) |
+| 2026-12-22 | base alterada | Componente `Chip` (e8dd6477→7b4bc821); Tela `alimentacao/Receitas` (4d024142→8a15d005) |
+| 2026-12-23 | base alterada | Contrato `codigo/contratos/nutrition/queries/SearchRecipes.v1.json` (c9e454dd→10119ae1) |

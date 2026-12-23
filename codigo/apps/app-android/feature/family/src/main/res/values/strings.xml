@@ -90,7 +90,7 @@
     <string name="add_privacy_policy">Privacy Policy</string>
 
     <string name="share_chooser">Share invite</string>
-    <string name="share_message">%1$s invited you to their family on My Family Pal. Tap to join: %2$s</string>
+    <string name="share_message">%1$s invited you to join %2$s on My Family Pal. Tap to join: %3$s</string>
     <string name="share_unknown_link">Couldn\'t get this invite\'s link. Try again, or cancel the invite and create another.</string>
 
     <string name="pending_expired_title">Invite expired</string>

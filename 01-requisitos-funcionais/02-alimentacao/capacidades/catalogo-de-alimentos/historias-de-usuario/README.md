@@ -14,7 +14,7 @@ atualizado: 2026-12-12
 
 **Como** membro adulto, **quero** buscar um alimento digitando o nome, **para** usá-lo em uma receita ou conferir seus valores.
 
-- Origem: pedido (iteração 1), protótipo `Alimento.dc.html` ("Buscar pelo nome"). Regras: `RN-ALI-ALIMENTO-007`. Fluxo: `FL-ALI-ALIMENTO-03`.
+- Origem: pedido (iteração 1), protótipo `Alimento.dc.html` ("Buscar pelo nome"); favoritos primeiro no Adicionar alimento (decidido em 2026-12-18, DEC-742, `DIV-321`). Regras: `RN-ALI-ALIMENTO-007`. Fluxo: `FL-ALI-ALIMENTO-03`.
 
 ```gherkin
 Cenário: Busca encontra itens do catálogo base e da família
@@ -31,6 +31,11 @@ Cenário: Busca sem resultado
 Cenário: Busca curta demais
   Quando o usuário digita só 1 caractere
   Então a busca não é executada
+
+Cenário: Favoritos primeiro no Adicionar alimento (decidido em 2026-12-18, DEC-742)
+  Dado que "Iogurte natural integral" é favorito de "Marina"
+  Quando ela busca por "iogurte" no Adicionar alimento do diário
+  Então, em cada grupo da lista, os favoritos dela aparecem antes dos outros itens
 ```
 
 **Casos de teste**
@@ -40,6 +45,7 @@ Cenário: Busca curta demais
 | C01 Busca encontra itens do catálogo base e da família | ali | — | and, ios, web | and, ios, web |
 | C02 Busca sem resultado | — | — | and, ios, web | and, ios, web |
 | C03 Busca curta demais | ali | — | — | and, ios, web |
+| C04 Favoritos primeiro no Adicionar alimento (decidido em 2026-12-18, DEC-742) | ali | — | and, ios, web | and, ios, web |
 
 ### RF-ALI-ALIMENTO-002 — Buscar alimento por código de barras
 
@@ -500,3 +506,100 @@ Cenário: Item corrigido no backoffice
 | C05 Versão nova do artefato | ali | — | — | — |
 | C06 Item corrigido no backoffice | ali | — | — | — |
 
+### RF-ALI-ALIMENTO-018 — Cadastrar alimento composto
+
+**Como** membro adulto, **quero** montar um alimento a partir de outros alimentos, **para** registrar de uma vez o que preparo sempre igual (o café com leite, a vitamina) sem fazer a conta dos valores.
+
+- Origem: feedback ALI-06 (alimentos fora das refeições); macros pelos ingredientes, na busca do diário e no cardápio pela mesma regra do alimento avulso do dia a dia (decidido em 2026-12-19, resposta 3A da rodada r18). Regras: `RN-ALI-ALIMENTO-020`, `RN-ALI-ALIMENTO-021`, `RN-ALI-ALIMENTO-018`, `RN-ALI-MACRO-017`. Tela: `Alimentos` (estado `criarComposto`, com as refeições do cardápio). Na rodada r19 o Guilherme pediu que o café com leite sirva para o café da manhã e os lanches na geração do cardápio.
+
+```gherkin
+Cenário: Valores pelos ingredientes
+  Quando "Marina" cadastra o alimento composto "Café com leite" com 150 mL de "Café coado", 50 mL de "Leite integral" e 10 g de "Açúcar"
+  E dá à porção o nome "1 xícara"
+  Então a porção "1 xícara (210 g)" tem 73 kcal, a soma dos ingredientes
+  E "1 xícara" vira a medida padrão do alimento
+
+Cenário: Aparece na busca do diário
+  Dado o alimento composto "Café com leite" da família
+  Quando "Guilherme" busca "café" para registrar no diário
+  Então "Café com leite" aparece entre os alimentos da família, com a medida "1 xícara"
+
+Cenário: Entra no cardápio no café da manhã e nos lanches
+  Dado o alimento composto "Café com leite", marcado para "Café da manhã" e "Lanches"
+  Quando a família gera o cardápio da semana
+  Então "Café com leite" pode aparecer no café da manhã, no lanche da tarde e no lanche da noite
+  E nunca no almoço nem no jantar (RN-ALI-ALIMENTO-021)
+
+Cenário: Entra no cardápio como alimento do dia a dia
+  Dado o alimento composto "Café com leite"
+  Quando "Guilherme" o marca nos alimentos do dia a dia
+  Então o cardápio desconta as calorias dele da meta de "Guilherme" (RN-ALI-CARDAPIO-016)
+
+Cenário: Ingrediente editado
+  Dado "Café com leite" com "Leite integral"
+  Quando "Marina" corrige os valores de "Leite integral"
+  Então os valores de "Café com leite" são recalculados
+  E os registros do diário já feitos ficam como estavam
+
+Cenário: Sem ingredientes
+  Dado que "Marina" está cadastrando um alimento composto
+  Quando ela ainda não adicionou ingredientes
+  Então "Salvar" fica desativado
+```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Valores pelos ingredientes | ali | — | and, ios, web | and, ios, web |
+| C02 Aparece na busca do diário | ali | — | — | and, ios, web |
+| C03 Entra no cardápio no café da manhã e nos lanches | ali | — | and, ios, web | and, ios, web |
+| C04 Entra no cardápio como alimento do dia a dia | ali | — | — | and, ios, web |
+| C05 Ingrediente editado | ali | — | — | and, ios, web |
+| C06 Sem ingredientes | — | — | — | and, ios, web |
+
+### RF-ALI-ALIMENTO-019 — Refeições em que o alimento entra no cardápio
+
+**Como** membro adulto, **quero** dizer em quais refeições um alimento pode entrar quando o cardápio é gerado, **para** o cardápio sugerir o café com leite no café da manhã e nos lanches, e não só receitas.
+
+- Origem: rodada r19 do módulo 02 (2026-12-19), feedback do Guilherme: "falta adicionar em quais refeições um alimento pode ser adicionado no cardápio, tanto para alimentos pre cadastrados quanto alimentos da família, e alimentos compostos". Regras: `RN-ALI-ALIMENTO-021`, `RN-ALI-CARDAPIO-006`, `RN-ALI-CARDAPIO-003`. Tela: `Alimentos` (estados `detalheBase`, `detalheFamilia`, `refeicoes` e `criarComposto`).
+
+```gherkin
+Cenário: Marcar as refeições de um alimento da família
+  Dado o alimento da família "Pão de queijo da vó"
+  Quando "Marina" marca "Café da manhã" e "Lanches" em "Usar ao gerar o cardápio"
+  Então o alimento mostra "Café da manhã · Lanches" em "No cardápio"
+
+Cenário: Marcar um alimento do catálogo base
+  Dado o alimento do catálogo base "Banana prata"
+  Quando "Guilherme" marca "Lanches" em "Usar ao gerar o cardápio"
+  Então o cardápio da família pode usar "Banana prata" nos lanches
+  E o alimento continua no catálogo base, sem cópia na família
+
+Cenário: O cardápio usa o alimento nas refeições marcadas
+  Dado "Café com leite" marcado para "Café da manhã" e "Lanches"
+  Quando a família gera o cardápio da semana
+  Então "Café com leite" pode aparecer no café da manhã e nos lanches, em "1 xícara" por porção
+  E as porções de cada membro com meta são calculadas como as de uma receita
+
+Cenário: Alimento sem refeição marcada
+  Dado que "Arroz branco cozido" não tem refeição marcada
+  Quando a família gera o cardápio
+  Então "Arroz branco cozido" não aparece sozinho em nenhuma refeição
+
+Cenário: Alimento com restrição de um membro
+  Dado "Pão de queijo da vó", que contém leite, marcado para "Café da manhã"
+  E "Guilherme" com intolerância à lactose
+  Quando a família gera o cardápio
+  Então o cardápio trata "Pão de queijo da vó" como trata uma receita com leite (RN-ALI-RESTRICAO-003)
+```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Marcar as refeições de um alimento da família | ali | — | and, ios, web | and, ios, web |
+| C02 Marcar um alimento do catálogo base | ali | — | and, ios, web | and, ios, web |
+| C03 O cardápio usa o alimento nas refeições marcadas | ali | — | — | and, ios, web |
+| C04 Alimento sem refeição marcada | ali | — | — | — |
+| C05 Alimento com restrição de um membro | ali | — | — | — |

@@ -7,8 +7,8 @@ rf: RF-IA-TREINO-002
 componente: servico-saude
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/acompanhamento-de-treino/historias-de-usuario, 10-revisoes-de-requisitos/04-assistente-ia]
 afeta: [servico-saude]
-base: 36bb775c89379c8d
-atualizado: 2026-12-13
+base: 20a10fa505262a21
+atualizado: 2026-12-22
 ---
 
 # RF-IA-TREINO-002 · servico-saude — Painel do treino em andamento
@@ -93,7 +93,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Treino de dependente` | `614c94c2f4835f17` |
 | RN | `RN-IA-TREINO-003` | `4b1338cb2e81436d` |
 | RN | `RN-IA-TREINO-004` | `56b5ddfaddd8c08e` |
-| Contrato | `codigo/contratos/agent/queries/GetAssistantStart.v1.json` | `8a6e3a5ba69a5683` |
+| Contrato | `codigo/contratos/agent/queries/GetAssistantStart.v1.json` | `70fe5addee5e43aa` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -107,3 +107,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-13 | criada | gerada a partir do RF aprovado |
+| 2026-12-22 | base alterada | Contrato `codigo/contratos/agent/queries/GetAssistantStart.v1.json` (8a6e3a5b→70fe5add) |

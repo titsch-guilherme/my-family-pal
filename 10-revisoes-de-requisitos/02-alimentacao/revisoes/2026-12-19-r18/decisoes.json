@@ -1,0 +1,203 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "02-alimentacao",
+  "rodada": "2026-12-19-r18",
+  "gerado_em": "2026-12-19T07:38:42",
+  "exportado_em": "2026-12-19T12:48:09Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Aprovado no chat do projeto em 2026-12-19 12:48 UTC (\"R18 e r16 aprovados\"), mensagem do Guilherme na thread da alimentação. Arquivo montado pela thread a partir dessa aprovação, com todos os itens para decidir da rodada.",
+  "itens": {
+    "PQ:ALI-P-37": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "c860f92c186525c4",
+      "tipo": "PQ",
+      "id": "ALI-P-37",
+      "titulo": "Quantas **receitas por refeição** o guia de primeiro uso pede antes de gerar o primeiro cardápio (`BL-ALI-GUIA-01`, \"pelo menos 2 ou 3\")?"
+    },
+    "RF:RF-ALI-CARDAPIO-001": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "71cb1c0d8f6a01b3",
+      "tipo": "RF",
+      "id": "RF-ALI-CARDAPIO-001",
+      "titulo": "Ver o cardápio da semana"
+    },
+    "RF:RF-ALI-CARDAPIO-004": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "17ebd93d3e31866d",
+      "tipo": "RF",
+      "id": "RF-ALI-CARDAPIO-004",
+      "titulo": "Ajustar uma refeição"
+    },
+    "RF:RF-ALI-CARDAPIO-008": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "6ce543b584665817",
+      "tipo": "RF",
+      "id": "RF-ALI-CARDAPIO-008",
+      "titulo": "Navegar entre semanas e consultar semanas passadas"
+    },
+    "RF:RF-ALI-CARDAPIO-013": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "d1aa42202b19f782",
+      "tipo": "RF",
+      "id": "RF-ALI-CARDAPIO-013",
+      "titulo": "Guia de primeiro uso do cardápio"
+    },
+    "CAP:cardapio-semanal": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "744e02d18d0b7fde",
+      "tipo": "CAP",
+      "id": "CAP-ALI-CARDAPIO",
+      "titulo": "cardapio-semanal"
+    },
+    "RF:RF-ALI-ALIMENTO-001": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "be8fcdba8fcaab2c",
+      "tipo": "RF",
+      "id": "RF-ALI-ALIMENTO-001",
+      "titulo": "Buscar alimento por nome"
+    },
+    "RF:RF-ALI-DIARIO-002": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "7a9c0055559205b7",
+      "tipo": "RF",
+      "id": "RF-ALI-DIARIO-002",
+      "titulo": "Navegar entre dias (passado e planejado no futuro)"
+    },
+    "RF:RF-ALI-DIARIO-006": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "e3ae7ec3bd569234",
+      "tipo": "RF",
+      "id": "RF-ALI-DIARIO-006",
+      "titulo": "Registrar a refeição planejada no cardápio (\"Comi o planejado\")"
+    },
+    "CAP:diario-alimentar": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "b6ec16a3ebbeb6e6",
+      "tipo": "CAP",
+      "id": "CAP-ALI-DIARIO",
+      "titulo": "diario-alimentar"
+    },
+    "ART:catalogo-de-textos": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "7c97848b50e92549",
+      "tipo": "ART",
+      "id": "ART-TEXTOS",
+      "titulo": "Catálogo de textos dos apps"
+    },
+    "CT:RF-ALI-CARDAPIO-008": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "a222d7a7c1963ad2",
+      "tipo": "CT",
+      "id": "RF-ALI-CARDAPIO-008 · casos de teste",
+      "titulo": "Navegar entre semanas e consultar semanas passadas"
+    },
+    "CT:RF-ALI-CARDAPIO-013": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "f60d52c5fd1a5baa",
+      "tipo": "CT",
+      "id": "RF-ALI-CARDAPIO-013 · casos de teste",
+      "titulo": "Guia de primeiro uso do cardápio"
+    },
+    "CT:RF-ALI-ALIMENTO-001": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "2078732e6ca143f2",
+      "tipo": "CT",
+      "id": "RF-ALI-ALIMENTO-001 · casos de teste",
+      "titulo": "Buscar alimento por nome"
+    },
+    "CT:RF-ALI-DIARIO-002": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "1afccd8f1815f5fa",
+      "tipo": "CT",
+      "id": "RF-ALI-DIARIO-002 · casos de teste",
+      "titulo": "Navegar entre dias (passado e planejado no futuro)"
+    },
+    "CT:RF-ALI-DIARIO-006": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "17e19854699b85f4",
+      "tipo": "CT",
+      "id": "RF-ALI-DIARIO-006 · casos de teste",
+      "titulo": "Registrar a refeição planejada no cardápio (\"Comi o planejado\")"
+    },
+    "TELA:alimentacao/AdicionarAlimento": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "e9bbd91c51d50c47",
+      "tipo": "TELA",
+      "id": "alimentacao/AdicionarAlimento",
+      "titulo": "Adicionar alimento"
+    },
+    "TELA:alimentacao/Alimentos": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "8dedb424cf026127",
+      "tipo": "TELA",
+      "id": "alimentacao/Alimentos",
+      "titulo": "Alimentos"
+    },
+    "TELA:alimentacao/Cardapio": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "f3920b3980f2a1ac",
+      "tipo": "TELA",
+      "id": "alimentacao/Cardapio",
+      "titulo": "Cardápio"
+    },
+    "TELA:alimentacao/Diario": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "430e9b6386d6096d",
+      "tipo": "TELA",
+      "id": "alimentacao/Diario",
+      "titulo": "Diário"
+    },
+    "TELA:alimentacao/MetaNutricional": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "91d94e9f151590a1",
+      "tipo": "TELA",
+      "id": "alimentacao/MetaNutricional",
+      "titulo": "Meta nutricional"
+    },
+    "TELA:alimentacao/Receitas": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "0e356ec0c1f08e9e",
+      "tipo": "TELA",
+      "id": "alimentacao/Receitas",
+      "titulo": "Receitas"
+    },
+    "TELA:alimentacao/Restricoes": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "ec23f138c9d931dd",
+      "tipo": "TELA",
+      "id": "alimentacao/Restricoes",
+      "titulo": "Dieta e alergias"
+    },
+    "COMP:SetupGuide": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "90d8ae17502a4a3c",
+      "tipo": "COMP",
+      "id": "SetupGuide",
+      "titulo": "SetupGuide"
+    }
+  }
+}

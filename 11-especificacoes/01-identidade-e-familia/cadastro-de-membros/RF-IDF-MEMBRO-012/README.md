@@ -4,23 +4,23 @@ status: gerado
 rf: RF-IDF-MEMBRO-012
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/cadastro-de-membros]
 afeta: [servico-identidade-familia, app-android, app-ios, web-app]
-atualizado: 2026-12-17
+atualizado: 2026-12-20
 ---
 
 # RF-IDF-MEMBRO-012 — Unidades de medida do usuário (modos simples e granular)
 
 _Gerado por `11-especificacoes/_ferramentas/especificacao.py`; não edite à mão._
 
-Requisito: [RF-IDF-MEMBRO-012](../../../../01-requisitos-funcionais/01-identidade-e-familia/capacidades/cadastro-de-membros/historias-de-usuario/README.md#rf-idf-membro-012--unidades-de-medida-do-usuário) · capacidade `cadastro-de-membros` · revisão: aprovado em 2026-12-17-r28 · registro de validação: `06-qualidade/validacoes/01-identidade-e-familia/cadastro-de-membros/RF-IDF-MEMBRO-012.md`
+Requisito: [RF-IDF-MEMBRO-012](../../../../01-requisitos-funcionais/01-identidade-e-familia/capacidades/cadastro-de-membros/historias-de-usuario/README.md#rf-idf-membro-012--unidades-de-medida-do-usuário) · capacidade `cadastro-de-membros` · revisão: aprovado em 2026-12-19-r30 · registro de validação: `06-qualidade/validacoes/01-identidade-e-familia/cadastro-de-membros/RF-IDF-MEMBRO-012.md`
 
 ## Specs por componente
 
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
-| `servico-identidade-familia` | [servico-identidade-familia.md](servico-identidade-familia.md) | a fazer | pronta |
+| `servico-identidade-familia` | [servico-identidade-familia.md](servico-identidade-familia.md) | a atualizar | pronta |
 | `app-android` | [app-android.md](app-android.md) | a fazer | pronta |
 | `app-ios` | [app-ios.md](app-ios.md) | a fazer | pronta |
-| `web-app` | [web-app.md](web-app.md) | a fazer | pronta |
+| `web-app` | [web-app.md](web-app.md) | a atualizar | pronta |
 
 ## Contratos (costura entre componentes)
 

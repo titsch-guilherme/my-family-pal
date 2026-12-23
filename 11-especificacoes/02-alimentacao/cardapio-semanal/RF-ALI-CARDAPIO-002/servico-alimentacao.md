@@ -7,8 +7,8 @@ rf: RF-ALI-CARDAPIO-002
 componente: servico-alimentacao
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/cardapio-semanal/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [servico-alimentacao]
-base: b0ecd886feb2dd7c
-atualizado: 2026-12-14
+base: ab1d98cd09e12bb3
+atualizado: 2026-12-22
 ---
 
 # RF-ALI-CARDAPIO-002 · servico-alimentacao — Gerar o cardápio da semana
@@ -53,7 +53,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 | `RN-ALI-CARDAPIO-001` | Existe **no máximo um cardápio por família e por semana**, único para toda a família (não há cardápio por pessoa). A semana vai de segunda a domingo. |
 | `RN-ALI-CARDAPIO-002` | Estados: **Rascunho** e **Aprovado** (diagrama abaixo). Gerar cria Rascunho. Aprovar muda para Aprovado. Gerar de novo substitui o cardápio e volta a Rascunho. Editar um aprovado o mantém aprovado, com registro da alteração. |
 | `RN-ALI-CARDAPIO-003` | O cardápio tem, por dia, as refeições **café da manhã, almoço, lanche da tarde e jantar** (nomes de `RN-INI-RESUMO-003`; corrigido em 2026-12-12, `DIV-011`) e, opcional, o **lanche da noite** (en-US "Late-night snack"); uma refeição tem uma ou mais receitas. As refeições em que a receita se aplica (uma ou mais, `RN-ALI-RECEITA-002`) definem onde ela entra: Café da manhã → café da manhã; Almoço e jantar → almoço e jantar; Lanches → lanche da tarde e lanche da noite. Ao gerar, o usuário pode escolher quais refeições planejar (padrão: as quatro primeiras; o lanche da noite só quando escolhido). |
-| `RN-ALI-CARDAPIO-006` | O cardápio usa **apenas receitas elegíveis do catálogo da família** (`RN-ALI-RECEITA-007`). Uma receita aparece no máximo 2 vezes por semana, salvo falta de receitas. |
+| `RN-ALI-CARDAPIO-006` | O cardápio usa **apenas receitas elegíveis do catálogo da família** (`RN-ALI-RECEITA-007`) e os **alimentos com refeições marcadas pela família** (`RN-ALI-ALIMENTO-021`), cada um só nas refeições marcadas. Uma receita ou um alimento aparece no máximo 2 vezes por semana, salvo falta de opções. |
 
 Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/02-alimentacao/capacidades/cardapio-semanal/regras-de-negocio/README.md).
 
@@ -91,7 +91,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-ALI-CARDAPIO-001` | `bf09c5d544d2c0e2` |
 | RN | `RN-ALI-CARDAPIO-002` | `03d18dc88488356a` |
 | RN | `RN-ALI-CARDAPIO-003` | `5c931e970310a599` |
-| RN | `RN-ALI-CARDAPIO-006` | `d6389a6006fc0a1b` |
+| RN | `RN-ALI-CARDAPIO-006` | `fc5c4e68ab7c5f37` |
 | Contrato | `codigo/contratos/nutrition/commands/GenerateWeeklyMenu.v1.json` | `3b1200bd9756da4f` |
 | Contrato | `codigo/contratos/nutrition/events/WeeklyMenuGenerated.v1.json` | `069109e50815d003` |
 <!-- gerado:fim -->
@@ -109,3 +109,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-12 | criada | gerada a partir do RF aprovado |
 | 2026-12-13 | status a fazer → em implementação | Thread Implementar módulo de alimentação |
 | 2026-12-14 | base alterada; status em implementação → a atualizar | Contrato `codigo/contratos/nutrition/commands/GenerateWeeklyMenu.v1.json` (ba89d172→3b1200bd) |
+| 2026-12-22 | base alterada | RN `RN-ALI-CARDAPIO-006` (d6389a60→fc5c4e68) |

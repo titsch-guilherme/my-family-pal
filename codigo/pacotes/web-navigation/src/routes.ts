@@ -24,6 +24,8 @@ export const routes = {
     member: (memberId: string) => `/family/members/${seg(memberId)}`,
     create: () => '/family/create',
     add: () => '/family/add',
+    /** Preferências of the own account (TELA-IDF-PREFERENCIAS): language, units and navigation. */
+    preferences: () => '/family/preferences',
     /** About the app (RF-IDF-SOBRE-002): FAQ, terms, licenses; opens in the detail pane from `expanded`. */
     about: () => '/family/about',
     aboutFaq: () => '/family/about/faq',
@@ -48,7 +50,8 @@ export const routes = {
     food: (foodId: string) => `/foods/${seg(foodId)}`,
   },
   recipes: {
-    root: () => '/recipes',
+    /** `?meal=` opens the list on a meal group (`breakfast`, `lunchAndDinner`, `snacks`): the menu guide's steps (RF-ALI-CARDAPIO-013 C02). */
+    root: (mealGroup?: 'breakfast' | 'lunchAndDinner' | 'snacks') => (mealGroup ? `/recipes?meal=${mealGroup}` : '/recipes'),
     recipe: (recipeId: string) => `/recipes/${seg(recipeId)}`,
     /** New recipe form (RF-ALI-RECEITA-003); the Home's first step opens it (RN-INI-PASSOS-001). */
     create: () => '/recipes/new',

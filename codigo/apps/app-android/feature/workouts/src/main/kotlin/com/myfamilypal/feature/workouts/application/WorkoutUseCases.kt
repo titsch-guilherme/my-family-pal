@@ -177,6 +177,12 @@ class WorkoutUseCases(
         return MfpResult.Success(ExerciseSearch.swapSuggestions(catalog.exercises, source, exclude).take(limit))
     }
 
+    /** A swap or an addition made from the library, for the plan that opens again right after (see [ChangedFromLibrary]). */
+    fun changedFromLibrary(workout: Workout) = ChangedFromLibrary.record(workouts, workout)
+
+    /** The workout last changed from the library for [memberId], once. */
+    fun takeChangedFromLibrary(memberId: String): Workout? = ChangedFromLibrary.take(workouts, memberId)
+
     suspend fun swap(workoutId: String, exerciseId: String, replacementId: String): MfpResult<Workout> {
         val replacement = exercises.get(replacementId).orFail { return it }
         return edit(workoutId) { list -> list.map { if (it.id == exerciseId) Workouts.swap(it, replacement) else it } }

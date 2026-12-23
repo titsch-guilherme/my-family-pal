@@ -7,8 +7,8 @@ rf: RF-ALI-MACRO-012
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/macros-por-membro/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [app-ios]
-base: 8ef420a780ca6d30
-atualizado: 2026-12-18
+base: 4b7bbecdc12be60c
+atualizado: 2026-12-23
 ---
 
 # RF-ALI-MACRO-012 · app-ios — Avisar quando a meta sugerida ficou antiga
@@ -53,7 +53,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 
 | Tela | Estados (`?state=`) | Tamanhos (`?size=`) | Protótipo | Etapa |
 |---|---|---|---|---|
-| [MetaNutricional](../../../../05-design/telas/3-aprovado/alimentacao/MetaNutricional/README.md) | `ver`, `sem`, `gramas`, `percentual`, `sugerida`, `antiga`, `dependente`, `outroAdulto`, `historico`, `remover` | compact, medium, expanded, large | [MetaNutricional.dc.html](../../../../05-design/telas/3-aprovado/alimentacao/MetaNutricional/MetaNutricional.dc.html) | 3-aprovado |
+| [MetaNutricional](../../../../05-design/telas/3-aprovado/alimentacao/MetaNutricional/README.md) | `ver`, `sem`, `gramas`, `percentual`, `sugerida`, `antiga`, `dependente`, `outroAdulto`, `historico`, `diaADia`, `remover` | compact, medium, expanded, large | [MetaNutricional.dc.html](../../../../05-design/telas/3-aprovado/alimentacao/MetaNutricional/MetaNutricional.dc.html) | 3-aprovado |
 
 **Estrutura por tamanho** (medida no protótipo aprovado, no estado mais comum de cada tamanho; "Protótipo que vale" vem do `design_por_tamanho` do roteiro de captura. Abra o protótipo com `?size=` para ver o desenho):
 
@@ -61,7 +61,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 |---|---|---|---|---|---|---|
 | MetaNutricional | compact | sem navegação (1 estado(s) diferem) | 1 | — | botão de largura total | o próprio |
 | MetaNutricional | medium | NavigationRail | 1 | 2 colunas | botão alinhado ao fim | o próprio |
-| MetaNutricional | expanded | NavigationRail | 1 | 2 colunas | botão alinhado ao fim | o próprio |
+| MetaNutricional | expanded | NavigationRail (2 estado(s) diferem) | 1 | 2 colunas | botão alinhado ao fim | o próprio |
 | MetaNutricional | large | rail expandido (gaveta) | 1 | 2 colunas | botão alinhado ao fim | o próprio |
 
 **Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
@@ -91,7 +91,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | MetaNutricional | `mfp-action-dock` | — | `MfpActionDock` | ✓ |
 | MetaNutricional | `mfp-avatar` | `sm` | `MfpAvatar` | ✓ |
 | MetaNutricional | `mfp-banner` | `info`, `warning` | `MfpBanner` | ✓ |
-| MetaNutricional | `mfp-button` | `danger`, `lg`, `outline`, `primary`, `text` | `MfpButton` | ✓ |
+| MetaNutricional | `mfp-button` | `danger`, `lg`, `outline`, `primary`, `secondary`, `text` | `MfpButton` | ✓ |
 | MetaNutricional | `mfp-checkbox` | `card` | `MfpCheckbox` | ✓ |
 | MetaNutricional | `mfp-chip` | — | `MfpChip` | ✓ |
 | MetaNutricional | `mfp-dialog` | — | `MfpDialog (fullScreenCover transparente, DEC-001)` | ✓ |
@@ -142,6 +142,7 @@ Variante no código: parâmetro do inicializador (enum `Variant`/`Size` na ficha
 | Captura | Tela e estado | Tamanhos | Observação |
 |---|---|---|---|
 | `meta-nutricional-antiga` | MetaNutricional `antiga` | compact | — |
+| `meta-nutricional-outro-adulto` | MetaNutricional `outroAdulto` | compact | — |
 
 **Fluxos:** [03-meta-restricoes-e-catalogo](../../../../05-design/fluxos/3-aprovado/alimentacao/03-meta-restricoes-e-catalogo/README.md).
 
@@ -185,7 +186,7 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 - **Níveis:** unidade (Swift Testing) em `Tests/`; UI no simulador (local, MCP do Xcode, evidência no PR). Onde roda: Local simulador iOS ([estratégia de testes](../../../../06-qualidade/estrategia-de-testes/README.md)).
 - **Camadas:** a coluna Camada vem da tabela **Casos de teste** do RF, aprovada na revisão. Cada caso precisa de um teste nessa camada (no registro, a coluna `Nível` começa pelo nome da camada), e a auditoria de desenvolvimento confere.
 - **Verificar antes do PR:** `scripts/verify.sh` e testes no simulador (em `codigo/apps/app-ios`, Mac) ([comandos de verificação](../../../../07-devops/README.md#comandos-de-verificação-o-mesmo-que-o-ci-roda)).
-- **Registro de validação:** `06-qualidade/validacoes/02-alimentacao/macros-por-membro/RF-ALI-MACRO-012.md` (ainda não criado). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-ALI-MACRO-012 --componentes ali,and,ios,web`. Cada componente preenche as próprias linhas (`Componente` = `ios`), acrescenta a execução e, no fim, `revalidar` e `indice 02-alimentacao --matriz` (`/validar-requisito`).
+- **Registro de validação:** [RF-ALI-MACRO-012.md](../../../../06-qualidade/validacoes/02-alimentacao/macros-por-membro/RF-ALI-MACRO-012.md). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-ALI-MACRO-012 --componentes ali,and,ios,web`. Cada componente preenche as próprias linhas (`Componente` = `ios`), acrescenta a execução e, no fim, `revalidar` e `indice 02-alimentacao --matriz` (`/validar-requisito`).
 - **Definition of Done:** [template de PR do componente](../../../../.github/PULL_REQUEST_TEMPLATE/app-ios.md); marque esta spec como `implementada` com `especificacao.py status`.
 
 ## 8. Base desta spec
@@ -198,15 +199,15 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Meta manual` | `3f5943efddb1c520` |
 | Cenário | `Peso mudou` | `07babf2e82366254` |
 | RN | `RN-ALI-MACRO-016` | `c5b2b1ccdf221676` |
-| Contrato | `codigo/contratos/nutrition/queries/CalculateSuggestedMacroTargets.v1.json` | `13d445b342c18ae4` |
-| Contrato | `codigo/contratos/nutrition/queries/GetMemberMacroTargets.v1.json` | `b3159f1a81386462` |
-| Tela | `alimentacao/MetaNutricional` | `709ba3232cf01bcd` |
+| Contrato | `codigo/contratos/nutrition/queries/CalculateSuggestedMacroTargets.v1.json` | `53bd35bccae831fd` |
+| Contrato | `codigo/contratos/nutrition/queries/GetMemberMacroTargets.v1.json` | `886bd57087536f40` |
+| Tela | `alimentacao/MetaNutricional` | `f803fac3208f455d` |
 | Componente | `ActionDock` | `d67f7589857e9fd0` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
 | Componente | `Button` | `14619664fcc3d575` |
 | Componente | `Checkbox` | `ea5728feccf3b51b` |
-| Componente | `Chip` | `e8dd6477845bc4e8` |
+| Componente | `Chip` | `7b4bc821aeb40fc0` |
 | Componente | `EmptyState` | `e81b481a75b072a7` |
 | Componente | `Field` | `d52ff7b13a7cc200` |
 | Componente | `IconButton` | `9f61e15a74322502` |
@@ -236,3 +237,8 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-16 | base alterada | Componente `ActionDock` (8b6041c4→d67f7589) |
 | 2026-12-17 | base alterada | Componente `NavigationRail` (4feab192→6018bfc4) |
 | 2026-12-18 | base alterada | Tela `alimentacao/MetaNutricional` (1ff9a105→709ba323) |
+| 2026-12-18 | base alterada | Tela `alimentacao/MetaNutricional` (709ba323→1011dd1d) |
+| 2026-12-18 | base alterada | Tela `alimentacao/MetaNutricional` (1011dd1d→38dbbf3a) |
+| 2026-12-18 | base alterada | Contrato `codigo/contratos/nutrition/queries/CalculateSuggestedMacroTargets.v1.json` (13d445b3→12501878); Contrato `codigo/contratos/nutrition/queries/GetMemberMacroTargets.v1.json` (b3159f1a→784dd1e8) |
+| 2026-12-22 | base alterada | Componente `Chip` (e8dd6477→7b4bc821); Tela `alimentacao/MetaNutricional` (38dbbf3a→f803fac3) |
+| 2026-12-23 | base alterada | Contrato `codigo/contratos/nutrition/queries/CalculateSuggestedMacroTargets.v1.json` (12501878→53bd35bc); Contrato `codigo/contratos/nutrition/queries/GetMemberMacroTargets.v1.json` (784dd1e8→886bd570) |

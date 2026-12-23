@@ -1,19 +1,21 @@
 // "Alterar registro" (RF-ALI-DIARIO-008 C01, C02): quantity, measure and meal of an entry, with the calories
-// recomputed while typing. A food entry lists the food's measures; other entries scale their frozen values.
-// A screen of its own, as the approved prototype Diario (state `editar`) draws it: back, the entry, Salvar in the dock.
+// recomputed while typing. A food entry lists the food's measures; other entries scale their frozen values. A page of
+// its own, as in the prototype Diario `editar`.
 
 import { ActionDock, Banner, Button, EmptyState, Field, Screen, SelectField, useOnlineStatus, useSnackbar } from '@mfp/ui';
-import { routes, uiLocale } from '@mfp/web-navigation';
-import { useState, type ReactNode } from 'react';
+import { routes } from '@mfp/web-navigation';
+import { uiLocale } from '@mfp/web-navigation';
+import { useState } from 'react';
 import { useNavigate, useParams } from 'react-router';
 import { useFoodsGateway } from '../../../../di/foods-dependencies.tsx';
 import { MEALS, type DiaryEntry, type Meal } from '../../../../domain/diary.ts';
 import type { FoodDetail, Macros, Measure } from '../../../../domain/food.ts';
 import { UNIVERSAL_MEASURES } from '../../../../domain/reference-names.generated.ts';
 import { commandErrorText } from '../error-text.ts';
-import { grams, num } from '../format.ts';
-import { t } from '../texts.ts';
 import { FoodBar, Loading } from '../FoodBar.tsx';
+import { amount, grams, num } from '../format.ts';
+import { plainMeasureBase, plainMeasureName, storedQuantity, typedQuantity, useFoodUnits } from '../food-units.ts';
+import { t } from '../texts.ts';
 import { useFood, useFoodAction, useFoodsContext } from '../use-foods.ts';
 import { kcal, mealName, measureLabel, timeOf } from './diary-format.ts';
 import { useDiaryParams, useFoodDiary } from './use-diary.ts';
@@ -25,11 +27,12 @@ export function recordableMeasures(food: Pick<FoodDetail, 'measures' | 'state'>)
   return [...food.measures, ...universal];
 }
 
-/** "pote (170 g)", "gramas". */
+/** "pote (170 g)", "gramas"; "pote (6 oz)", "onças" in US (RN-ALI-ALIMENTO-011). */
 export function measureOption(m: Measure, unit: 'g' | 'mL'): string {
-  if (m.measureId === 'gram' || m.measureId === 'milliliter') return UNIVERSAL_MEASURES.find((u) => u.id === m.measureId)![uiLocale()].toLocaleLowerCase(uiLocale());
+  const plain = plainMeasureBase(m.measureId);
+  if (plain) return plainMeasureName(plain, UNIVERSAL_MEASURES.find((u) => u.id === m.measureId)![uiLocale()].toLocaleLowerCase(uiLocale()));
   const name = measureLabel(m.name ?? m.kind, 1);
-  return `${name} (${num(m.baseAmount, 2)} ${unit})`;
+  return `${name} (${amount(m.baseAmount, unit)})`;
 }
 
 export const parseQuantity = (text: string): number | null => {
@@ -39,16 +42,13 @@ export const parseQuantity = (text: string): number | null => {
 
 const scale = (m: Macros, k: number): Macros => ({ kcal: m.kcal * k, proteinG: m.proteinG * k, carbsG: m.carbsG * k, fatG: m.fatG * k });
 
-/** Address of the "Alterar registro" screen of an entry, keeping the member and the day of the diary. */
-export const editEntryPath = (entryId: string, query: string) => `${routes.diary.root()}/entry/${encodeURIComponent(entryId)}${query}`;
-
 export function EditEntryPage() {
   const { entryId = '' } = useParams();
   const params = useDiaryParams();
   const { context, memberId, date } = params;
   const diary = useFoodDiary(context?.familyId, memberId, date);
-  const back = `${routes.diary.root()}${params.query()}`;
-  const topBar = <FoodBar title={t.diary.editEntry} back={back} />;
+  const diaryLink = `${routes.diary.root()}${params.query()}`;
+  const topBar = <FoodBar title={t.diary.editEntry} back={diaryLink} />;
   const entry = diary.data?.entries.find((e) => e.entryId === entryId);
   if (diary.isError || (diary.data && !entry)) {
     return (
@@ -65,22 +65,28 @@ export function EditEntryPage() {
     );
   }
   const nameOf = (id: string) => (id === context.memberId ? t.diary.youLower : (context.memberNames[id] ?? id));
-  return <EditEntryForm key={entry.entryId} entry={entry} familyId={context.familyId} topBar={topBar} back={back} loggedBy={t.diary.entryLoggedBy(mealName(entry.meal), nameOf(entry.recordedBy), timeOf(entry.recordedAt))} />;
+  return <EditEntryForm key={entry.entryId} entry={entry} familyId={context.familyId} topBar={topBar} meta={t.diary.entryLoggedBy(mealName(entry.meal), nameOf(entry.recordedBy), timeOf(entry.recordedAt))} back={diaryLink} />;
 }
 
-function EditEntryForm({ entry, familyId, topBar, back, loggedBy }: { readonly entry: DiaryEntry; readonly familyId: string; readonly topBar: ReactNode; readonly back: string; readonly loggedBy: string }) {
+function EditEntryForm({ entry, familyId, topBar, meta, back }: { readonly entry: DiaryEntry; readonly familyId: string; readonly topBar: React.ReactNode; readonly meta: string; readonly back: string }) {
   const gateway = useFoodsGateway();
-  const context = useFoodsContext();
   const navigate = useNavigate();
+  const context = useFoodsContext();
   const snackbar = useSnackbar();
   const online = useOnlineStatus();
   const isFood = entry.kind === 'food' && !!entry.sourceId;
   const food = useFood(isFood ? context.data : null, entry.sourceId ?? '');
   const action = useFoodAction();
-  const [quantity, setQuantity] = useState(num(entry.quantity ?? 1, 2));
+  useFoodUnits();
+  // Grams and millilitres are typed in oz and fl oz in US, and kept in g and mL (RN-ALI-ALIMENTO-011).
+  const initialText = num(typedQuantity(entry.quantity ?? 1, entry.measureId), 2);
+  const [quantity, setQuantity] = useState(initialText);
   const [measureId, setMeasureId] = useState(entry.measureId ?? '');
   const [meal, setMeal] = useState<Meal>(entry.meal);
-  const q = parseQuantity(quantity);
+  const typed = parseQuantity(quantity);
+  // Untouched, the kept quantity stays exact: 80 g shown as 2,8 oz does not come back as 79,38 g.
+  const untouched = quantity === initialText && (measureId || entry.measureId) === entry.measureId;
+  const q = typed === null ? null : untouched ? (entry.quantity ?? 1) : storedQuantity(typed, measureId || entry.measureId);
   const hasQuantity = entry.kind !== 'quick';
   const measures = food.data ? recordableMeasures(food.data) : [];
   const unit = food.data?.state === 'liquid' ? 'mL' : 'g';
@@ -114,15 +120,20 @@ function EditEntryForm({ entry, familyId, topBar, back, loggedBy }: { readonly e
       topBar={topBar}
       dock={
         <ActionDock className="mfp-nutri-action-dock">
-          <Button busy={action.busy} disabled={hasQuantity && q === null} onClick={() => void save()}>
+          <Button size="lg" busy={action.busy} disabled={hasQuantity && q === null} onClick={() => void save()}>
             {t.common.save}
           </Button>
         </ActionDock>
       }
     >
-      <section className="mfp-nutri-panel" aria-labelledby="edit-entry-name">
-        <h2 id="edit-entry-name">{entry.name}</h2>
-        <p className="mfp-nutri-note">{loggedBy}</p>
+      {action.error ? (
+        <Banner tone="danger" role="alert">
+          {commandErrorText(action.error)}
+        </Banner>
+      ) : null}
+      <section className="mfp-nutri-panel" aria-labelledby="entry-name">
+        <h2 id="entry-name">{entry.name}</h2>
+        <p className="mfp-nutri-note">{meta}</p>
         {hasQuantity ? (
           <div className="mfp-nutri-qty">
             <Field label={t.diary.quantity} inputMode="decimal" value={quantity} onChange={(e) => setQuantity(e.target.value)} error={q === null ? t.addFood.quantityInvalid : undefined} />
@@ -139,11 +150,6 @@ function EditEntryForm({ entry, familyId, topBar, back, loggedBy }: { readonly e
         <p className="mfp-nutri-note">
           {t.foods.carbsShort(grams(values.carbsG))} · {t.foods.proteinShort(grams(values.proteinG))} · {t.foods.fatShort(grams(values.fatG))}
         </p>
-        {action.error ? (
-          <Banner tone="danger" role="alert">
-            {commandErrorText(action.error)}
-          </Banner>
-        ) : null}
       </section>
     </Screen>
   );

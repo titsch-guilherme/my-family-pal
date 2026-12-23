@@ -24,12 +24,91 @@ data class Timed<T>(val value: T, val updatedAt: String)
 
 data class DismissedNotice(val key: String, val dismissedAt: String)
 
+/** App language of the account (RF-IDF-MEMBRO-011, ADR-0082): `en-US` or `pt-BR`; `null` follows the system. */
+@Serializable
+enum class AppLanguage(val tag: String) {
+    @kotlinx.serialization.SerialName("en-US") English("en-US"),
+    @kotlinx.serialization.SerialName("pt-BR") Portuguese("pt-BR");
+
+    companion object {
+        fun of(tag: String?): AppLanguage? = entries.firstOrNull { it.tag == tag }
+
+        /** The language the system gives the app: pt* is pt-BR, anything else en-US (RN-IDF-MEMBRO-015, RNF-I18N-001). */
+        fun ofSystem(languageTag: String): AppLanguage = if (languageTag.startsWith("pt")) Portuguese else English
+    }
+}
+
+/**
+ * Units of the account (RF-IDF-MEMBRO-012, RN-IDF-MEMBRO-017 and -018, ADR-0082): one unit per group; `null` follows the
+ * language. Values stay in SI everywhere; the choice only changes how they are shown and typed (RN-IDF-MEMBRO-019).
+ */
+@Serializable
+data class UnitChoice(val bodyWeight: Mass, val bodyMeasures: Length, val trainingLoad: Mass, val food: Food) {
+    @Serializable enum class Mass { @kotlinx.serialization.SerialName("kg") Kg, @kotlinx.serialization.SerialName("lb") Lb }
+    @Serializable enum class Length { @kotlinx.serialization.SerialName("cm") Cm, @kotlinx.serialization.SerialName("in") In }
+    @Serializable enum class Food { @kotlinx.serialization.SerialName("metric") Metric, @kotlinx.serialization.SerialName("us") Us }
+    enum class System { International, Imperial }
+
+    /** The simple mode these units match, or `null` when the groups mix systems (granular mode, C03). */
+    val system: System? get() = when (this) { International -> System.International; Imperial -> System.Imperial; else -> null }
+
+    companion object {
+        val International = UnitChoice(Mass.Kg, Length.Cm, Mass.Kg, Food.Metric)
+        val Imperial = UnitChoice(Mass.Lb, Length.In, Mass.Lb, Food.Us)
+
+        /** The units in use: the account's choice, else the default of the language (RF-IDF-MEMBRO-012 C01). */
+        fun effective(choice: UnitChoice?, language: AppLanguage): UnitChoice =
+            choice ?: if (language == AppLanguage.English) Imperial else International
+    }
+}
+
+/** Conversion of RN-IDF-MEMBRO-019: values are stored in SI with two decimals and shown with up to two. */
+object UnitConversion {
+    enum class Shown(val factor: Double) { Kg(1.0), Lb(0.45359237), Cm(1.0), In(2.54), G(1.0), Oz(28.349523125), Ml(1.0), FlOz(29.5735295625) }
+
+    private fun round2(v: Double) = Math.round(v * 100) / 100.0
+
+    /** A value stored in SI, as shown in `unit`. The stored value never changes (C04). */
+    fun fromSi(value: Double, unit: Shown): Double = round2(value / unit.factor)
+
+    /** A value typed in `unit`, as stored in SI (C05: it shows again as typed). */
+    fun toSi(value: Double, unit: Shown): Double = round2(value * unit.factor)
+
+    /**
+     * A value stored in SI, as a screen of the app shows it (DEC-647): up to two decimals in kg, cm, g and ml, up to one in
+     * lb, in, oz and fl oz, so a value typed in them comes back the same (135 lb is stored as 61,23 kg and shows as 135).
+     */
+    fun shown(value: Double, unit: Shown): Double =
+        if (unit in ONE_DECIMAL) Math.round(value / unit.factor * 10) / 10.0 else round2(value / unit.factor)
+
+    private val ONE_DECIMAL = setOf(Shown.Lb, Shown.In, Shown.Oz, Shown.FlOz)
+}
+
+/**
+ * The units in use now (the account's choice, else the default of the app language), for the screens of every feature
+ * (RN-SAU-EXECUCAO-016, RN-SAU-PROGRESSO-012). The app keeps it current; tests set it. International until then.
+ */
+object UnitsInUse {
+    private val _state = kotlinx.coroutines.flow.MutableStateFlow(UnitChoice.International)
+    val state: kotlinx.coroutines.flow.StateFlow<UnitChoice> = _state
+
+    val current: UnitChoice get() = _state.value
+
+    fun set(units: UnitChoice) {
+        _state.value = units
+    }
+}
+
 data class MemberPreferences(
     /** Destination ids (`nutrition`), Home left out; `null` value = default order. */
     val navigationOrder: Timed<List<String>?>? = null,
     /** Shortcut ids (`assistant`, `health/measurements`); `null` value = never chosen. */
     val homeShortcuts: Timed<List<String>?>? = null,
     val firstStepsDismissed: Timed<Boolean>? = null,
+    /** App language of the account (RF-IDF-MEMBRO-011); `null` value = the system's. */
+    val language: Timed<AppLanguage?>? = null,
+    /** Units of the account (RF-IDF-MEMBRO-012); `null` value = the default of the language. */
+    val units: Timed<UnitChoice?>? = null,
     /** Dismissed notice keys (`failed-invite:<id>`, `draft-menu:<menuId>`, `no-menu:<weekStart>`). */
     val dismissedNotices: List<DismissedNotice> = emptyList(),
 ) {
@@ -44,6 +123,8 @@ data class PreferencesUpdate(
     val navigationOrder: Timed<List<String>?>? = null,
     val homeShortcuts: Timed<List<String>?>? = null,
     val firstStepsDismissed: Timed<Boolean>? = null,
+    val language: Timed<AppLanguage?>? = null,
+    val units: Timed<UnitChoice?>? = null,
     val notices: List<NoticeChange> = emptyList(),
 ) {
     /** The later update wins per field and per notice key. */
@@ -51,11 +132,39 @@ data class PreferencesUpdate(
         navigationOrder = later.navigationOrder ?: navigationOrder,
         homeShortcuts = later.homeShortcuts ?: homeShortcuts,
         firstStepsDismissed = later.firstStepsDismissed ?: firstStepsDismissed,
+        language = later.language ?: language,
+        units = later.units ?: units,
         notices = (notices.associateBy { it.key } + later.notices.associateBy { it.key }).values.toList(),
     )
 }
 
-/** Where a member's unsent changes wait on the device (one entry per member; `null` clears it). */
+/**
+ * What of [this] the service's read does not show yet: each field (and notice) newer than in [remote]; `null` when the
+ * read shows all of it.
+ */
+internal fun PreferencesUpdate.notYetRead(remote: MemberPreferences): PreferencesUpdate? {
+    fun <T> ahead(mine: Timed<T>?, theirs: Timed<T>?): Timed<T>? =
+        mine?.takeIf { theirs == null || millis(theirs.updatedAt) < millis(it.updatedAt) }
+    val left = notices.filter { n ->
+        val there = remote.dismissedNotices.firstOrNull { it.key == n.key }
+        if (n.dismissed) there == null || millis(there.dismissedAt) < millis(n.updatedAt)
+        else there != null && millis(there.dismissedAt) < millis(n.updatedAt)
+    }
+    val rest = PreferencesUpdate(
+        navigationOrder = ahead(navigationOrder, remote.navigationOrder),
+        homeShortcuts = ahead(homeShortcuts, remote.homeShortcuts),
+        firstStepsDismissed = ahead(firstStepsDismissed, remote.firstStepsDismissed),
+        language = ahead(language, remote.language),
+        units = ahead(units, remote.units),
+        notices = left,
+    )
+    return rest.takeIf { it != PreferencesUpdate() }
+}
+
+/**
+ * Where a member's unsent changes wait on the device (one entry per member; `null` clears it). The changes the service
+ * accepted and its read does not show yet use the entry [MemberPreferencesStore.sentEntry].
+ */
 interface PendingPreferencesStorage {
     fun read(member: String): String?
     fun write(member: String, value: String?)
@@ -97,6 +206,8 @@ fun MemberPreferences.apply(update: PreferencesUpdate): MemberPreferences {
         navigationOrder = newer(navigationOrder, update.navigationOrder),
         homeShortcuts = newer(homeShortcuts, update.homeShortcuts),
         firstStepsDismissed = newer(firstStepsDismissed, update.firstStepsDismissed),
+        language = newer(language, update.language),
+        units = newer(units, update.units),
         dismissedNotices = dismissed,
     )
 }
@@ -106,6 +217,8 @@ private fun MemberPreferences.asUpdate() = PreferencesUpdate(
     navigationOrder = navigationOrder,
     homeShortcuts = homeShortcuts,
     firstStepsDismissed = firstStepsDismissed,
+    language = language,
+    units = units,
     notices = dismissedNotices.map { NoticeChange(it.key, true, it.dismissedAt) },
 )
 
@@ -123,6 +236,11 @@ class MemberPreferencesStore(
     private val mutex = Mutex()
     private var backend: PreferencesBackend? = null
     private var queued: PreferencesUpdate? = null
+    /**
+     * Changes the service accepted and its read has not shown yet: the read model follows the command a moment later
+     * (CQRS), so opening the app right after would show the old order (RF-APP-NAV-010 C01). Kept on the device.
+     */
+    private var sent: PreferencesUpdate? = null
     /** One per session: the backend instance can be the same for every account, so a read compares this instead. */
     private var generation = 0L
     /** The signed-in member: their unsent changes wait on the device under this id. */
@@ -134,19 +252,26 @@ class MemberPreferencesStore(
      */
     suspend fun configure(backend: PreferencesBackend?, member: String? = null) {
         mutex.withLock {
-            if (backend == null) this.member?.let { storage?.write(it, null) }
+            if (backend == null) this.member?.let { storage?.write(it, null); storage?.write(sentEntry(it), null) }
             this.backend = backend
             this.member = member.takeIf { backend != null }
             generation++
-            queued = readPending()
-            _state.value = PreferencesState(preferences = queued?.let { MemberPreferences().apply(it) } ?: MemberPreferences(), pending = queued != null)
+            queued = read(this.member)
+            sent = read(this.member?.let(::sentEntry))
+            val accepted = sent?.let { MemberPreferences().apply(it) } ?: MemberPreferences()
+            _state.value = PreferencesState(preferences = queued?.let { accepted.apply(it) } ?: accepted, pending = queued != null)
         }
         refresh()
     }
 
-    private fun readPending(): PreferencesUpdate? {
-        val id = member ?: return null
+    private fun read(entry: String?): PreferencesUpdate? {
+        val id = entry ?: return null
         return storage?.read(id)?.let { runCatching { json.decodeFromString(PreferencesUpdate.serializer(), it) }.getOrNull() }
+    }
+
+    private fun persistSent() {
+        val id = member ?: return
+        runCatching { storage?.write(sentEntry(id), sent?.let { json.encodeToString(PreferencesUpdate.serializer(), it) }) }
     }
 
     /** Writes what this member still has to send (the update on its way and the queued one), or clears it. */
@@ -160,6 +285,8 @@ class MemberPreferencesStore(
         navigationOrder: Change<List<String>?> = Change.Keep,
         homeShortcuts: Change<List<String>?> = Change.Keep,
         firstStepsDismissed: Boolean? = null,
+        language: Change<AppLanguage?> = Change.Keep,
+        units: Change<UnitChoice?> = Change.Keep,
         dismissNotice: String? = null,
         restoreNotice: String? = null,
     ) {
@@ -168,6 +295,8 @@ class MemberPreferencesStore(
             navigationOrder = (navigationOrder as? Change.Set)?.let { Timed(it.value, at) },
             homeShortcuts = (homeShortcuts as? Change.Set)?.let { Timed(it.value, at) },
             firstStepsDismissed = firstStepsDismissed?.let { Timed(it, at) },
+            language = (language as? Change.Set)?.let { Timed(it.value, at) },
+            units = (units as? Change.Set)?.let { Timed(it.value, at) },
             notices = listOfNotNull(
                 dismissNotice?.let { NoticeChange(it, true, at) },
                 restoreNotice?.let { NoticeChange(it, false, at) },
@@ -189,8 +318,11 @@ class MemberPreferencesStore(
         mutex.withLock {
             // Another session started while reading (A signs out and B signs in): A's preferences never reach B.
             if (generation != session) return
+            // What the service accepted stays until its read shows it.
+            sent?.let { sent = it.notYetRead(remote); persistSent() }
+            val accepted = sent
             _state.update { s ->
-                val merged = remote.apply(s.preferences.asUpdate())
+                val merged = remote.apply(s.preferences.asUpdate()).let { m -> accepted?.let { m.apply(it) } ?: m }
                 s.copy(preferences = queued?.let { merged.apply(it) } ?: merged, loaded = true)
             }
         }
@@ -206,21 +338,26 @@ class MemberPreferencesStore(
             while (true) {
                 val sending = queued ?: break
                 queued = null
-                val sent = runCatching { source.save(sending) }.isSuccess
-                if (!sent) {
+                val accepted = runCatching { source.save(sending) }.isSuccess
+                if (!accepted) {
                     queued = queued?.let { sending + it } ?: sending
                     persist(queued)
                     _state.update { it.copy(pending = true) }
                     return
                 }
+                sent = sent?.plus(sending) ?: sending
+                persistSent()
                 persist(queued)
             }
             _state.update { it.copy(pending = false) }
         }
     }
 
-    private companion object {
-        val json = Json { ignoreUnknownKeys = true }
+    companion object {
+        private val json = Json { ignoreUnknownKeys = true }
+
+        /** The storage entry of the accepted changes the service's read has not shown yet. */
+        fun sentEntry(member: String) = "sent.$member"
     }
 
     sealed interface Change<out T> {

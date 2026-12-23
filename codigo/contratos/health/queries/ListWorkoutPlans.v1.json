@@ -1,0 +1,336 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/health/queries/ListWorkoutPlans.v1.json",
+  "title": "ListWorkoutPlans",
+  "description": "Tela de planos de treino: o plano ativo do membro, os planos guardados da família que quem pergunta pode ver (RN-SAU-TREINO-002) e os treinos livres do membro (fora do plano ativo).",
+  "x-contract": {
+    "id": "QRY-ListWorkoutPlans",
+    "service": "health",
+    "route": "GET /api/health/v1/queries/ListWorkoutPlans",
+    "authorization": "self; outro adulto da família (RN-SAU-TREINO-002, sem delegação); guardian (dependente); dependent com conta (o próprio)",
+    "requirements": [
+      "RF-SAU-TREINO-018"
+    ]
+  },
+  "x-assistant": {
+    "exposed": true,
+    "tool": "list_workout_plans",
+    "confirmation": "none",
+    "description": "Plano ativo, planos guardados da família e treinos livres do membro-alvo."
+  },
+  "type": "object",
+  "properties": {
+    "params": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "familyId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Identificador opaco (ULID)."
+        },
+        "memberId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Membro-alvo (ULID)."
+        },
+        "versions": {
+          "type": "string",
+          "maxLength": 2000,
+          "pattern": "^[a-z]+/[^/:,]+:[1-9][0-9]{0,9}(,[a-z]+/[^/:,]+:[1-9][0-9]{0,9}){0,49}$",
+          "description": "Pares `<tipo>/<id>:<versão>` separados por vírgula, como vieram em `versions` de commands aceitos (ADR-0078, DEC-900). A query espera só os tipos de documento que lê; enquanto algum estiver atrás na projeção, responde 409 `projection-behind` com `Retry-After`. Documento excluído conta como em dia."
+        }
+      },
+      "required": [
+        "familyId",
+        "memberId"
+      ],
+      "description": "Parâmetros da query string."
+    },
+    "result": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "active": {
+          "oneOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "planId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64,
+                  "description": "Identificador opaco (ULID)."
+                },
+                "memberId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64,
+                  "description": "Dono do plano (ULID)."
+                },
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 60
+                },
+                "model": {
+                  "type": "string",
+                  "enum": [
+                    "weekly",
+                    "cycle"
+                  ]
+                },
+                "days": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 28,
+                  "description": "Dias do ciclo (7 no semanal)."
+                },
+                "workouts": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 28,
+                  "description": "Posições ou dias com treino."
+                },
+                "rests": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 28,
+                  "description": "Folgas."
+                },
+                "updatedAt": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "positions": {
+                  "type": "array",
+                  "maxItems": 28,
+                  "description": "Posições do ciclo, em ordem, ou os 7 dias do plano semanal. `workoutId` nulo = folga.",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "weekday": {
+                        "type": "string",
+                        "enum": [
+                          "mon",
+                          "tue",
+                          "wed",
+                          "thu",
+                          "fri",
+                          "sat",
+                          "sun"
+                        ],
+                        "description": "Só no plano semanal."
+                      },
+                      "workoutId": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "maxLength": 64
+                      },
+                      "workoutName": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 60
+                      },
+                      "exerciseCount": {
+                        "type": "integer",
+                        "minimum": 0
+                      }
+                    },
+                    "required": [
+                      "workoutId"
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "planId",
+                "memberId",
+                "name",
+                "model",
+                "days",
+                "workouts",
+                "rests",
+                "updatedAt",
+                "positions"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Plano ativo do membro, ou `null`."
+        },
+        "saved": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "planId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64,
+                "description": "Identificador opaco (ULID)."
+              },
+              "memberId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64,
+                "description": "Dono do plano (ULID)."
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 60
+              },
+              "model": {
+                "type": "string",
+                "enum": [
+                  "weekly",
+                  "cycle"
+                ]
+              },
+              "days": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 28,
+                "description": "Dias do ciclo (7 no semanal)."
+              },
+              "workouts": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 28,
+                "description": "Posições ou dias com treino."
+              },
+              "rests": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 28,
+                "description": "Folgas."
+              },
+              "updatedAt": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "positions": {
+                "type": "array",
+                "maxItems": 28,
+                "description": "Posições do ciclo, em ordem, ou os 7 dias do plano semanal. `workoutId` nulo = folga.",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "weekday": {
+                      "type": "string",
+                      "enum": [
+                        "mon",
+                        "tue",
+                        "wed",
+                        "thu",
+                        "fri",
+                        "sat",
+                        "sun"
+                      ],
+                      "description": "Só no plano semanal."
+                    },
+                    "workoutId": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "maxLength": 64
+                    },
+                    "workoutName": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 60
+                    },
+                    "exerciseCount": {
+                      "type": "integer",
+                      "minimum": 0
+                    }
+                  },
+                  "required": [
+                    "workoutId"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "planId",
+              "memberId",
+              "name",
+              "model",
+              "days",
+              "workouts",
+              "rests",
+              "updatedAt",
+              "positions"
+            ]
+          },
+          "description": "Planos guardados da família, do mais recente ao mais antigo."
+        },
+        "freeWorkouts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "workoutId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64,
+                "description": "Identificador opaco (ULID)."
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 60
+              },
+              "exerciseCount": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "estimatedMinutes": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "lastSessionAt": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date-time"
+              }
+            },
+            "required": [
+              "workoutId",
+              "name",
+              "exerciseCount",
+              "estimatedMinutes",
+              "lastSessionAt"
+            ]
+          },
+          "description": "Treinos do membro fora do plano ativo, na ordem de criação."
+        }
+      },
+      "required": [
+        "active",
+        "saved",
+        "freeWorkouts"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ],
+  "additionalProperties": false
+}

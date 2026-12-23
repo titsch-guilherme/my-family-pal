@@ -183,7 +183,7 @@ private fun LibraryBody(s: LibraryUi, vm: ExerciseLibraryViewModel) {
         {
             MfpListItem(
                 title = e.name,
-                meta = exerciseMeta(e, vocabulary),
+                meta = exerciseMeta(e, vocabulary, perSide = true),
                 divided = true,
                 leading = { ExerciseArt(exerciseGlyph(e.equipment)) },
                 onClick = { vm.open(e) },
@@ -401,7 +401,7 @@ internal fun setsLine(session: ExerciseSession, perDumbbell: Boolean): String {
         stringResource(R.string.health_set_weight_reps, kg(loads[0]!!), joinedList(session.sets.map { (it.reps ?: 0).toString() }))
     } else {
         val locale = appLocale()
-        session.sets.joinToString(DOT) { s -> s.loadKg?.let { "${number(it, locale)} × ${s.reps ?: 0}" } ?: "${s.reps ?: 0}" }
+        session.sets.joinToString(DOT) { s -> s.loadKg?.let { "${number(shownLoad(it), locale)} × ${s.reps ?: 0}" } ?: "${s.reps ?: 0}" }
     }
     return if (perDumbbell) "$text ${stringResource(R.string.health_per_dumbbell)}" else text
 }
@@ -517,12 +517,12 @@ private fun HistoryBody(p: ExerciseProgress, metric: HistoryMetric, onMetric: (H
     }
     if (p.sessions.isNotEmpty()) {
         SectionTitle(stringResource(R.string.exercises_sessions), Modifier.semantics { heading() })
-        val unit = if (e.perDumbbell) " " + stringResource(R.string.exercises_unit_per_dumbbell, KG) else ""
+        val unit = if (e.perDumbbell) " " + stringResource(R.string.exercises_unit_per_dumbbell, loadLabel()) else ""
         // The unit ("(kg por halter)") is said once, on the first session of the list.
         MfpDividedList(items = p.sessions.mapIndexed { i, s ->
             {
                 val locale = appLocale()
-                val sets = s.sets.joinToString(DOT) { set -> set.loadKg?.let { "${number(it, locale)} × ${set.reps ?: 0}" } ?: "${set.reps ?: 0}" } + if (i == 0) unit else ""
+                val sets = s.sets.joinToString(DOT) { set -> set.loadKg?.let { "${number(shownLoad(it), locale)} × ${set.reps ?: 0}" } ?: "${set.reps ?: 0}" } + if (i == 0) unit else ""
                 val note = s.note?.let { stringResource(R.string.health_note_ref, it) }
                 MfpListItem(
                     title = stringResource(R.string.health_join_dot, longDate(s.date), s.workoutName),

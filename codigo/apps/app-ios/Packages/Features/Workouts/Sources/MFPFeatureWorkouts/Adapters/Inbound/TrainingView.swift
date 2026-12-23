@@ -15,6 +15,8 @@ public struct TrainingView: View {
     @State private var editName: String
     @State private var planName: String
     @State private var planWeekly = false
+    /// Arrastar os exercícios do dia (RF-SAU-TREINO-012 C01).
+    @State private var order = DragOrder()
     @Environment(\.horizontalSizeClass) private var sizeClass
 
     public init(model: TrainingModel, sectionNav: AnyView, editing: String? = nil, draftPlanName: String = "", onBack: @escaping () -> Void = {},
@@ -28,6 +30,12 @@ public struct TrainingView: View {
         let center = MfpSnackbarCenter()
         _snackbar = State(initialValue: center)
         if let flash = model.flow.flash { Self.present(flash, on: center, model: model) }
+    }
+
+    /// Com um arrasto já em andamento (capturas do estado `arrastar`).
+    init(model: TrainingModel, sectionNav: AnyView, dragOrder: DragOrder) {
+        self.init(model: model, sectionNav: sectionNav)
+        _order = State(initialValue: dragOrder)
     }
 
     private var data: TrainingOverview? { model.data }
@@ -71,7 +79,7 @@ public struct TrainingView: View {
             }
             .background(MfpColor.bgApp)
             // A folha cobre a tela inteira, TabBar e rail incluídos, como no protótipo.
-            .mfpDialog(isPresented: Binding(get: { isSheet }, set: { if !$0 { model.sheet = nil } })) { LiveLayer { sheets } }
+            .mfpSheet(item: openSheet) { sheet($0) }
             // `.proto-snackbar`: 84 pt acima da borda de baixo da tela; no compact a TabBar (fora desta view) já ocupa
             // a maior parte disso, no medium/expanded o respiro fica aqui (acima da barra de ação).
             // `.tp-snack--dock`: acima da barra de ação (164 pt da borda no celular, contando a TabBar; 104 pt nos demais).
@@ -131,7 +139,7 @@ public struct TrainingView: View {
             }
         }
         .background(MfpColor.bgApp)
-        .mfpDialog(isPresented: Binding(get: { isSheet }, set: { if !$0 { model.sheet = nil } })) { LiveLayer { sheets } }
+        .mfpSheet(item: openSheet) { sheet($0) }
     }
 
     private var deleteBinding: Binding<Bool> {
@@ -512,14 +520,7 @@ public struct TrainingView: View {
                         .buttonStyle(.mfpIcon(.outline))
                         .accessibilityLabel(T.workoutsWorkoutActions)
                 }
-                VStack(spacing: 0) {
-                    ForEach(Array(WorkoutRules.blocks(w.items).enumerated()), id: \.offset) { _, block in
-                        switch block {
-                        case .single(let item): exerciseRow(item, handle: true)
-                        case .superset(let id, let group): superset(id, group)
-                        }
-                    }
-                }
+                dayExercises(w)
                 .accessibilityElement(children: .contain)
                 .accessibilityLabel(T.workoutsDayExercises)
                 Button { onOpenLibrary(.addToDay(position: day.position)) } label: {
@@ -530,11 +531,53 @@ public struct TrainingView: View {
         }
     }
 
+    /// Os exercícios do dia. Durante o arrasto, a lista já mostra a ordem nova (TreinosPlano · arrastar, DEC-642); o
+    /// superset inteiro se move por qualquer uma das alças (RF-SAU-TREINO-012 C01, C03).
+    private func dayExercises(_ w: Workout) -> some View {
+        let blocks = WorkoutRules.blocks(w.items)
+        let count = blocks.count
+        let move: (Int, Int) -> Void = { from, to in Task { await model.moveBlock(from: from, to: to) } }
+        return VStack(spacing: 0) {
+            ForEach(order.preview(count), id: \.self) { i in
+                let lifted = order.isDragging(i)
+                Group {
+                    switch blocks[i] {
+                    case .single(let item):
+                        if lifted {
+                            // tp-drop: o tracejado do lugar novo, com a linha solta por cima.
+                            Color.clear.frame(height: 73).dropSlot()
+                                .overlay(alignment: .topLeading) { exerciseRow(item, handle: true, lifted: true).liftedRow() }
+                                .zIndex(1)
+                        } else {
+                            exerciseRow(item, handle: true, drag: count > 1 ? (i, count, move) : nil)
+                        }
+                    case .superset(let id, let group):
+                        // O superset não tem alça no protótipo (`.tp-ss .tp-ex__item`): move-se depois de tocar e segurar.
+                        superset(id, group)
+                    }
+                }
+                .modifier(DragItemModifier(order: order, index: i, count: count, enabled: count > 1, onMove: move))
+            }
+        }
+        .coordinateSpace(.named(DragOrder.space))
+        .animation(.easeOut(duration: 0.15), value: order.preview(count))
+    }
+
     private func art(_ e: Exercise) -> some View { LibraryView.art(e, size: 52, icon: 28) }
 
-    private func exerciseRow(_ item: WorkoutItem, handle: Bool) -> some View {
+    private func exerciseRow(_ item: WorkoutItem, handle: Bool, lifted: Bool = false, drag: (Int, Int, (Int, Int) -> Void)? = nil) -> some View {
         HStack(spacing: 10) {
-            if handle { MfpStrokeIcon(HealthGlyph.handle, size: 20).foregroundStyle(MfpColor.textDisabled) }
+            if handle || drag != nil {
+                let icon = MfpStrokeIcon(HealthGlyph.handle, size: 20)
+                    .foregroundStyle(lifted ? MfpColor.actionPrimaryBg : MfpColor.textDisabled)
+                    .frame(width: 28, height: 44).contentShape(Rectangle())
+                if let drag {
+                    icon.dragHandle(order, index: drag.0, count: drag.1, onMove: drag.2)
+                        .accessibilityHidden(true)
+                } else {
+                    icon.accessibilityHidden(true)
+                }
+            }
             art(item.exercise)
             VStack(alignment: .leading, spacing: 2) {
                 Text(item.exercise.name(Fmt.language)).font(MfpFont.sans(15, .subheadline, .bold)).foregroundStyle(MfpColor.textPrimary)
@@ -591,20 +634,20 @@ public struct TrainingView: View {
     // MARK: Folhas, diálogos e avisos
 
     /// Só as folhas (ações, séries, trocar); conflito e cópia são diálogos próprios.
-    private var isSheet: Bool {
+    private var openSheet: TrainingModel.Sheet? {
         switch model.sheet {
-        case .actions?, .sets?, .swap?, .workoutActions?, .copyFrom?: true
-        default: false
+        case .actions?, .sets?, .swap?, .workoutActions?, .copyFrom?: model.sheet
+        default: nil
         }
     }
 
-    @ViewBuilder private var sheets: some View {
-        switch model.sheet {
-        case .actions(let id)?: if let item = model.item(id) { actionsSheet(item) }
-        case .sets(let id)?: if let item = model.item(id) { SetsSheet(item: item, model: model) }
-        case .swap(let id, let list)?: if let item = model.item(id) { swapSheet(item, list) }
-        case .workoutActions?: if let w = model.selectedDay?.workout { workoutActionsSheet(w) }
-        case .copyFrom(let sources)?: copyFromSheet(sources)
+    @ViewBuilder private func sheet(_ kind: TrainingModel.Sheet) -> some View {
+        switch kind {
+        case .actions(let id): if let item = model.item(id) { actionsSheet(item) }
+        case .sets(let id): if let item = model.item(id) { SetsSheet(item: item, model: model) }
+        case .swap(let id, let list): if let item = model.item(id) { swapSheet(item, list) }
+        case .workoutActions: if let w = model.selectedDay?.workout { workoutActionsSheet(w) }
+        case .copyFrom(let sources): copyFromSheet(sources)
         default: EmptyView()
         }
     }
@@ -782,15 +825,26 @@ struct SetsSheet: View {
     @State private var reps: [String]
     @State private var rest: String
     @State private var applyForward = false
+    @FocusState private var restFocused: Bool
 
     init(item: WorkoutItem, model: TrainingModel) {
         self.item = item; self.model = model
-        _loads = State(initialValue: item.sets.map { $0.loadKg.map(Fmt.number) ?? "" })
-        _reps = State(initialValue: item.sets.map { s in s.durationSeconds.map { Fmt.clock($0) } ?? s.reps.map(String.init) ?? "" })
+        _loads = State(initialValue: Self.loads(of: item))
+        _reps = State(initialValue: Self.reps(of: item))
         _rest = State(initialValue: Fmt.clock(item.restSeconds))
     }
 
     private var hasLoad: Bool { item.exercise.logType.hasLoad }
+
+    /// What was typed or chosen and not saved yet (the cells of the table are not `MfpField`).
+    private var changed: Bool {
+        loads != Self.loads(of: item) || reps != Self.reps(of: item) || rest != Fmt.clock(item.restSeconds) || applyForward
+    }
+
+    private static func loads(of item: WorkoutItem) -> [String] { item.sets.map { $0.loadKg.map(Fmt.number) ?? "" } }
+    private static func reps(of item: WorkoutItem) -> [String] {
+        item.sets.map { s in s.durationSeconds.map { Fmt.clock($0) } ?? s.reps.map(String.init) ?? "" }
+    }
 
     private var sets: [SetTarget] {
         loads.indices.map { i in
@@ -811,7 +865,8 @@ struct SetsSheet: View {
     }
 
     var body: some View {
-        MfpContainedSheet(T.workoutsSetsTitle(item.exercise.name(Fmt.language)), closeLabel: T.commonClose, onDismiss: { model.sheet = nil }) {
+        MfpContainedSheet(T.workoutsSetsTitle(item.exercise.name(Fmt.language)), closeLabel: T.commonClose, unsaved: changed,
+                          onDismiss: { model.sheet = nil }) {
             VStack(alignment: .leading, spacing: 0) {
                 HStack(spacing: MfpSpace.s3) {
                     Text(T.healthColSet).frame(width: 40, alignment: .leading)
@@ -825,8 +880,8 @@ struct SetsSheet: View {
                 ForEach(loads.indices, id: \.self) { i in
                     HStack(spacing: MfpSpace.s3) {
                         Text("\(i + 1)").font(MfpFont.sans(15, .subheadline, .bold)).foregroundStyle(MfpColor.textPrimary).frame(width: 40, alignment: .leading)
-                        if hasLoad { field($loads[i], label: T.healthWeightOfSet(i + 1)) }
-                        field($reps[i], label: T.healthRepsOfSet(i + 1))
+                        if hasLoad { SetTargetField(text: $loads[i], label: T.healthWeightOfSet(i + 1)) }
+                        SetTargetField(text: $reps[i], label: T.healthRepsOfSet(i + 1))
                         Button { loads.remove(at: i); reps.remove(at: i) } label: { MfpStrokeIcon(HealthGlyph.close, size: 20) }
                             .buttonStyle(.mfpIcon())
                             .frame(width: 44)
@@ -856,6 +911,7 @@ struct SetsSheet: View {
                         Text(T.workoutsRestBetweenSets).font(MfpFont.sans(13, .footnote, .bold)).foregroundStyle(MfpColor.textPrimary)
                         HStack(spacing: MfpSpace.s2) {
                             TextField("", text: $rest).multilineTextAlignment(.trailing).monospacedDigit()
+                                .focused($restFocused)
                                 .accessibilityLabel(T.workoutsRestBetweenSets)
                             Text(T.healthUnitMinutes).foregroundStyle(MfpColor.textSecondary)
                         }
@@ -863,27 +919,52 @@ struct SetsSheet: View {
                         .padding(.horizontal, 14).frame(minHeight: 48)
                         .background(MfpColor.bgSurface, in: .rect(cornerRadius: MfpRadius.md))
                         .overlay(RoundedRectangle(cornerRadius: MfpRadius.md).strokeBorder(MfpColor.borderControl, lineWidth: 1))
+                        .mfpAdvances($restFocused, numeric: false)
                         if let estimate { Text(estimate).font(MfpFont.sans(12, .caption)).foregroundStyle(MfpColor.textSecondary) }
-                    }
-                    MfpButton(T.commonDone) {
-                        let out = applyForward ? WorkoutRules.applyLoadForward(sets, from: 0) : sets
-                        Task { await model.saveSets(itemId: item.id, sets: out, rest: Fmt.seconds(rest) ?? item.restSeconds) }
                     }
                 }
                 // Coluna de 12 de vão com 20 nas laterais, 16 abaixo da tabela (o gap da .mfp-sheet).
                 .padding(.horizontal, MfpSpace.s5).padding(.top, MfpSpace.s4)
             }
+        } actions: {
+            MfpButton(T.commonDone) {
+                let out = applyForward ? WorkoutRules.applyLoadForward(sets, from: 0) : sets
+                Task { await model.saveSets(itemId: item.id, sets: out, rest: Fmt.seconds(rest) ?? item.restSeconds) }
+            }
+            .padding(.horizontal, MfpSpace.s5).padding(.top, MfpSpace.s3)
         }
     }
+}
 
-    private func field(_ text: Binding<String>, label: String) -> some View {
-        // `mfp-set-row__input`, como a célula editável do MfpSetRow: 20 semibold, até 96 pt.
-        TextField("", text: text).decimalKeyboard()
+/// Load or repetitions of a set, as the editable cell of MfpSetRow (`mfp-set-row__input`): 20 semibold, up to 96 pt.
+private struct SetTargetField: View {
+    @Binding var text: String
+    let label: String
+    @FocusState private var focused: Bool
+
+    var body: some View {
+        TextField("", text: $text).decimalKeyboard()
+            .focused($focused)
             .font(MfpFont.sans(20, .title3, .semibold)).monospacedDigit().foregroundStyle(MfpColor.textPrimary)
             .padding(.horizontal, 8).frame(maxWidth: 96, minHeight: 40, alignment: .leading)
             .background(MfpColor.bgSurface, in: .rect(cornerRadius: MfpRadius.sm))
             .overlay(RoundedRectangle(cornerRadius: MfpRadius.sm).strokeBorder(MfpColor.borderControl, lineWidth: 1.5))
             .frame(maxWidth: .infinity, alignment: .leading)
             .accessibilityLabel(label)
+            .mfpKeptInView(focused)
+            .mfpAdvances($focused, numeric: true)
+    }
+}
+
+/// A linha (ou o superset) que segue a posição e começa o arrasto depois de tocar e segurar; sem efeito com um bloco só.
+private struct DragItemModifier: ViewModifier {
+    let order: DragOrder
+    let index: Int
+    let count: Int
+    let enabled: Bool
+    let onMove: (Int, Int) -> Void
+
+    func body(content: Content) -> some View {
+        if enabled { content.dragItem(order, index: index, count: count, onMove: onMove) } else { content }
     }
 }

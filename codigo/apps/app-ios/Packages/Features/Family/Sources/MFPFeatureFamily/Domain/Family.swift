@@ -184,8 +184,14 @@ public protocol FamilyGateway: Sendable {
     func acceptInvite(token: String, leaveCurrentFamily: Bool) async throws
     func registerUserAccount(termsVersion: String) async throws
     func deleteUserAccount() async throws
+    /// Commands of this run that answered with versions (ADR-0078); the default is 0.
+    func versionedCommands() async -> Int
 }
 
 public extension FamilyGateway {
     func acceptInvite(token: String) async throws { try await acceptInvite(token: token, leaveCurrentFamily: false) }
+
+    /// How many commands of this run answered with the versions they wrote (ADR-0078). While it grows, the reads that
+    /// follow already wait for the projection, and the screens stop guessing by time. A gateway without versions: never.
+    func versionedCommands() async -> Int { 0 }
 }

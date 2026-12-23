@@ -3,7 +3,7 @@
 
 import { command, isHttpError, query, type HttpClient } from '@mfp/web-networking';
 import { withTimeZone } from './nutrition-http-client.ts';
-import type { Member, MemberRestrictions, MenuContext, RecipeInfo, RecipeOption, WeeklyMenu } from '../../domain/menu.ts';
+import type { Member, MemberRestrictions, MenuContext, MenuGuide, RecipeInfo, RecipeOption, WeeklyMenu } from '../../domain/menu.ts';
 import { MenuError, type Call, type MenuGateway } from '../../domain/menu-gateway.ts';
 
 interface MyContext {
@@ -63,6 +63,8 @@ export function createHttpMenuGateway(client: HttpClient): MenuGateway {
       send<{ menuId: string; warnings: string[] }>('GenerateWeeklyMenu', { familyId, weekStart, replaceExisting: options.replaceExisting, options: { includeLateSnack: options.includeLateSnack } }),
     updateMeal: async (familyId, menuId, input) => void (await send('UpdateMenuMeal', { familyId, menuId, ...input })),
     approveMenu: async (familyId, menuId) => void (await send('ApproveWeeklyMenu', { familyId, menuId })),
+    getSetupGuide: (familyId, call) => get<MenuGuide>('nutrition', 'GetMenuSetupGuide', { familyId }, call),
+    dismissSetupGuide: async (familyId) => void (await send('DismissMenuSetupGuide', { familyId })),
     duplicateMeal: async (familyId, menuId, from, to) => void (await send('DuplicateMeal', { familyId, menuId, from, to })),
     duplicateWeek: async (familyId, sourceWeekStart, targetWeekStart, replaceExisting) =>
       void (await send('DuplicateWeeklyMenu', { familyId, sourceWeekStart, targetWeekStart, replaceExisting })),

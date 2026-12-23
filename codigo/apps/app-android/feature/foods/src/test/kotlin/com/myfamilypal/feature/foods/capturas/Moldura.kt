@@ -81,7 +81,7 @@ object Moldura {
     private val secoes = listOf<Pair<String, MfpRoute>>(
         "Cardápio" to MfpRoute.Menu,
         "Diário" to MfpRoute.Diary(),
-        "Receitas" to MfpRoute.Recipes,
+        "Receitas" to MfpRoute.Recipes(),
         "Alimentos" to MfpRoute.Foods,
     )
 

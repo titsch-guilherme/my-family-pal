@@ -3,13 +3,10 @@
 // and copying a meal from another day. Prototype 05-design/telas/3-aprovado/alimentacao/Diario.
 
 import {
-  Avatar,
-  type AvatarTone,
   Badge,
   Banner,
+  BannerIcon,
   Button,
-  Chip,
-  ChipGroup,
   EmptyState,
   EnergySummary,
   Fab,
@@ -34,9 +31,14 @@ import { BackIcon, EditIcon, HeartIcon, InfoIcon, MoreIcon, TrashIcon } from '..
 import { t } from '../texts.ts';
 import { useFoodAction } from '../use-foods.ts';
 import { CopyMealSheet } from './CopyMealSheet.tsx';
-import { dayTitle, entryMeta, kcal, macroLines, macroPercent, mealName, plannedMeta, plannedPortion, summaryNumbers, timeOf, warningNote } from './diary-format.ts';
-import { editEntryPath } from './EditEntryPage.tsx';
+import { PlannedMealSheet } from './PlannedMealSheet.tsx';
+import { dayTitle, entryMeta, kcal, macroLines, macroPercent, mealName, plannedPortion, summaryNumbers, timeOf, warningNote } from './diary-format.ts';
+import { MemberChips } from './MemberChips.tsx';
+
+/** Calendar of the plan notice (prototype Diario `futuro`). */
+const CALENDAR_PATH = 'M5 5h14v15H5zM5 9h14M9 3v4M15 3v4';
 import { useDiaryParams, useFoodDiary, useQuickItems, type DiaryParams } from './use-diary.ts';
+import { useFoodUnits } from '../food-units.ts';
 
 const NextIcon = () => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -76,6 +78,7 @@ export function DaySummary({ diary, params }: { readonly diary: FoodDiary; reado
         macros={macros}
         action={
           <Link to={targetsLink} className={energySummaryActionClass('text')}>
+            <ButtonIcon d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4" />
             {t.diary.adjustTarget}
           </Link>
         }
@@ -112,6 +115,7 @@ export function DaySummary({ diary, params }: { readonly diary: FoodDiary; reado
       macros={macros}
       action={
         <Link to={targetsLink} className={energySummaryActionClass('text')}>
+          <ButtonIcon d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4" />
           {t.diary.adjustTarget}
         </Link>
       }
@@ -131,6 +135,7 @@ export function DiaryPage() {
   const { context, memberId, date, today, contextQuery } = params;
   const navigate = useNavigate();
   const gateway = useFoodsGateway();
+  useFoodUnits();
   const snackbar = useSnackbar();
   const action = useFoodAction();
   const diary = useFoodDiary(context?.familyId, memberId, date);
@@ -139,6 +144,7 @@ export function DiaryPage() {
   const [moreOpen, setMoreOpen] = useState(false);
   const [itemOpen, setItemOpen] = useState<DiaryEntry | null>(null);
   const [copyTo, setCopyTo] = useState<Meal | null>(null);
+  const [plannedOpen, setPlannedOpen] = useState<Meal | null>(null);
   const dateInput = useRef<HTMLInputElement>(null);
   // RN-ALI-DIARIO-019: offline the diary is read only, with the days already on this device; changing it says so and
   // nothing is queued.
@@ -191,9 +197,7 @@ export function DiaryPage() {
   }
 
   const d = diary.data;
-  const members = context.members ?? [];
   const memberName = params.self ? t.nutrition.you : (params.member?.displayName ?? '');
-  const nameOf = (id: string) => (id === context.memberId ? t.diary.youLower : (context.memberNames[id] ?? id));
   const future = date > today;
   const canLog = !future && date <= addDays(today, 1);
   const day = dayTitle(date, today);
@@ -201,15 +205,6 @@ export function DiaryPage() {
   const favorites = new Set((quick.data?.favorites ?? []).map((f) => `${f.itemKind}#${f.itemId}`));
   const memberLabel = params.member?.displayName ?? context.memberNames[memberId] ?? '';
 
-  const atePlanned = async (plan: PlannedMeal) => {
-    const done = await action.run(() => gateway.logPlannedMeal(context.familyId, { memberId, date, meal: plan.meal }));
-    if (!done) return;
-    const entryId = done.entryIds[0];
-    snackbar({
-      text: t.diary.plannedLogged(mealName(plan.meal), plan.recipeName, plannedPortion(plan.portion)),
-      ...(entryId ? { action: { label: t.nutrition.undo, onAction: () => void action.run(() => gateway.deleteDiaryEntry(context.familyId, entryId).then(() => true)) } } : {}),
-    });
-  };
   const remove = async (entry: DiaryEntry) => {
     setItemOpen(null);
     const done = await action.run(async () => {
@@ -248,10 +243,20 @@ export function DiaryPage() {
     // The situation shows once the meal has records (prototype Diario: the dinner still ahead has the range only).
     const status = summary?.status && entries.length > 0 ? { text: summary.status === 'within' ? t.diary.withinRange : summary.status === 'below' ? t.diary.belowRange : t.diary.aboveRange, within: summary.status === 'within' } : undefined;
     const items = future
-      ? planned.map((p) => ({ id: p.recipeId, name: p.recipeName, meta: plannedMeta(p.portion), kcal: `${kcal(p.kcal)} kcal` }))
+      ? planned.map((p) => ({
+          id: p.recipeId,
+          name: p.recipeName,
+          // MealLog's planned item (3-aprovado): the portion, then "Planejado" in semibold.
+          meta: (
+            <>
+              {plannedPortion(p.portion)} · <span className="mfp-nutri-planned">{t.diary.planned}</span>
+            </>
+          ),
+          kcal: `${kcal(p.kcal)} kcal`,
+        }))
       : entries.map((e) => ({ id: e.entryId, name: e.name, meta: [entryMeta(e), loggedBy(e)].filter(Boolean).join(' · ') || undefined, kcal: `${kcal(e.values.kcal)} kcal`, onOpen: () => setItemOpen(e), label: [e.name, entryMeta(e), `${kcal(e.values.kcal)} kcal`].filter(Boolean).join(', ') }));
     // RF-ALI-DIARIO-006: a meal of the menu not logged from it yet offers "Comi o planejado" (prototype Diario, `hoje`).
-    const plan = !future && canLog && !entries.some((e) => e.kind === 'planned') ? planned[0] : undefined;
+    const plan = !future && canLog && !entries.some((e) => e.kind === 'planned' || e.fromMenu) ? planned[0] : undefined;
     return (
       <MealLog
         key={meal}
@@ -267,7 +272,7 @@ export function DiaryPage() {
                   </>
                 ),
                 action: (
-                  <button type="button" className="mfp-button mfp-button--secondary mfp-button--sm" disabled={action.busy} onClick={whenOnline(() => void atePlanned(plan))}>
+                  <button type="button" className="mfp-button mfp-button--secondary mfp-button--sm" disabled={action.busy} onClick={whenOnline(() => setPlannedOpen(meal))}>
                     {t.diary.atePlanned}
                   </button>
                 ),
@@ -322,7 +327,7 @@ export function DiaryPage() {
             as="button"
             leading={<EditIcon />}
             title={itemOpen.kind === 'quick' || !itemOpen.sourceId ? t.diary.editEntry : t.diary.editEntryHint}
-            onClick={whenOnline(() => void navigate(editEntryPath(itemOpen.entryId, params.query())))}
+            onClick={whenOnline(() => void navigate(`${routes.diary.root()}/entry/${encodeURIComponent(itemOpen.entryId)}${params.query()}`))}
           />
         </li>
         {itemOpen.kind === 'food' && itemOpen.sourceId ? (
@@ -411,23 +416,14 @@ export function DiaryPage() {
           {moreSheet}
           {itemSheet}
           {copyTo ? <CopyMealSheet familyId={context.familyId} memberId={memberId} toDate={date} toMeal={copyTo} today={today} onClose={() => setCopyTo(null)} /> : null}
+          {plannedOpen ? <PlannedMealSheet context={context} memberId={memberId} date={date} meal={plannedOpen} planned={(d.plannedMeals ?? []).filter((p) => p.meal === plannedOpen)} onClose={() => setPlannedOpen(null)} /> : null}
         </>
       }
     >
       <DestinationSectionNav className="mfp-nutri-sections" />
-      {members.length > 1 ? (
-        <ChipGroup label={t.nutrition.whoseData} single className="mfp-nutri-members">
-          {members.map((m, i) => (
-            <Chip key={m.memberId} mode="radio" selected={m.memberId === memberId} onClick={() => go({ member: m.memberId })}>
-              {/* Avatar tone by the member's place in the list, as in the health sections (prototype Diario). */}
-              <Avatar name={m.displayName} size="sm" tone={((i % 4) + 1) as AvatarTone} />
-              {m.memberId === context.memberId ? t.nutrition.you : m.displayName}
-            </Chip>
-          ))}
-        </ChipGroup>
-      ) : null}
+      <MemberChips context={context} memberId={memberId} onPick={(m) => go({ member: m })} />
       {!params.self && params.member ? <Banner tone="info">{params.member.kind === 'dependent' ? t.diary.dependentBanner(params.member.displayName) : t.diary.otherAdultBanner(params.member.displayName)}</Banner> : null}
-      {!online ? <Banner tone="warning">{t.diary.offlineBanner}</Banner> : null}
+      {online ? null : <Banner tone="warning">{t.diary.offlineBanner}</Banner>}
       <div className="mfp-nutri-day">
         <IconButton label={t.diary.previousDay} onClick={() => go({ date: addDays(date, -1) })}>
           <BackIcon />
@@ -453,7 +449,6 @@ export function DiaryPage() {
           {t.nutrition.today}
         </Button>
       ) : null}
-      {future && (d.plannedMeals ?? []).length > 0 ? <Banner tone="info">{t.diary.plannedBanner}</Banner> : null}
       {future && (d.plannedMeals ?? []).length === 0 ? (
         <Banner tone="info" actions={<Link to={routes.menu.root()} className="mfp-button mfp-button--text mfp-button--sm">{t.diary.viewMenu}</Link>}>
           {t.diary.noMenuForDay}
@@ -469,6 +464,12 @@ export function DiaryPage() {
           <DaySummary diary={d} params={params} />
         </div>
         <div className="mfp-nutri-stack" aria-label={memberName}>
+          {/* Prototype Diario `futuro`: the plan notice heads the meals, with the way to the menu. */}
+          {future && (d.plannedMeals ?? []).length > 0 ? (
+            <Banner tone="info" icon={<BannerIcon path={CALENDAR_PATH} circle={false} />} actions={<Link to={routes.menu.root()} className="mfp-button mfp-button--secondary">{t.diary.viewMenu}</Link>}>
+              {t.diary.plannedBanner}
+            </Banner>
+          ) : null}
           {meals}
           {/* Restriction notes of the day's items come after the meals (prototype Diario). */}
           {warnings.map((w) => (

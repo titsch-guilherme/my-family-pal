@@ -37,6 +37,20 @@ public struct TrainingOverview: Sendable, Equatable {
     }
     /// O dia do plano ou o treino solto na posição.
     public func day(at position: Int) -> PlanDay? { days.first { $0.position == position } ?? looseDays.first { $0.position == position } }
+
+    /// A mesma visão com o treino trocado onde ele aparece (lista, dias do plano, soltos e próximo). Serve para mostrar o
+    /// que a pessoa acabou de salvar enquanto o lado de leitura do serviço ainda devolve a versão anterior (DIV-219).
+    public func replacing(_ w: Workout) -> TrainingOverview {
+        func swap(_ x: Workout) -> Workout { x.id == w.id ? w : x }
+        func swapDay(_ d: PlanDay) -> PlanDay {
+            guard d.workout?.id == w.id else { return d }
+            var out = PlanDay(position: d.position, workout: w, isNext: d.isNext, isSuggestedRest: d.isSuggestedRest, isLast: d.isLast)
+            out.weekday = d.weekday; out.time = d.time; out.inDays = d.inDays; out.loose = d.loose
+            return out
+        }
+        return TrainingOverview(member: member, members: members, viewer: viewer, plan: plan, days: days.map(swapDay),
+                                workouts: workouts.map(swap), others: others.map(swap), next: next.map(swapDay), ongoing: ongoing)
+    }
 }
 
 /// Sessões salvas ou descartadas neste aparelho: uma gravação atrasada não as reabre.

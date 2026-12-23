@@ -161,3 +161,23 @@ object MenuRules {
         }
     }
 }
+
+/** A step of the menu's first-use guide (QRY-GetMenuSetupGuide, RN-ALI-CARDAPIO-014), in the guide's order. */
+data class MenuGuideStep(
+    val step: Kind,
+    val done: Boolean,
+    /** Adults with a target (targets) or eligible recipes of the meal. */
+    val count: Int,
+    val required: Int,
+    /** targets: the first adult without a target, which the action opens. */
+    val memberId: String? = null,
+) {
+    enum class Kind(val wire: String) {
+        Targets("targets"), Breakfast("breakfast"), LunchDinner("lunch_dinner"), Snack("snack");
+
+        companion object { fun of(wire: String) = entries.firstOrNull { it.wire == wire } }
+    }
+}
+
+/** Shown to an adult while the family never generated nor duplicated a menu and the member did not dismiss it. */
+data class MenuGuide(val visible: Boolean, val steps: List<MenuGuideStep>)

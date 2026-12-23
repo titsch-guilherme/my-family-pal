@@ -67,7 +67,7 @@ test('[RF-APP-NAV-001][RF-APP-NAV-003][RF-APP-NAV-004][RF-APP-NAV-005][RF-APP-NA
     // sections: the person answers it first.
     await page.getByRole('region', { name: 'Consentimento de cookies' }).getByRole('button', { name: 'Recusar' }).click();
     await expect(page.getByRole('region', { name: 'Consentimento de cookies' })).toHaveCount(0);
-    for (const [name, url] of [['Alimentação', 'menu'], ['Saúde', 'workouts'], ['Família', 'family'], ['Início', 'home']]) {
+    for (const [name, url] of [['Alimentação', 'diary'], ['Saúde', 'workouts'], ['Família', 'family'], ['Início', 'home']]) {
       await dest(page, name).click();
       await expect(page).toHaveURL(new RegExp(`${app}${url}$`));
       await expect(nav(page)).toBeVisible();
@@ -163,7 +163,7 @@ test('[RF-APP-NAV-001][RF-APP-NAV-003][RF-APP-NAV-004][RF-APP-NAV-005][RF-APP-NA
     await lucide.scrollIntoViewIfNeeded();
     await expect(lucide).toBeInViewport();
     await dest(page, 'Alimentação').click();
-    await expect(page).toHaveURL(new RegExp(`${app}menu`));
+    await expect(page).toHaveURL(new RegExp(`${app}diary`));
     await dest(page, 'Família').click();
     await expect(page).toHaveURL(/\/family\/about\/licenses$/);
     await expect(lucide).toBeInViewport();
@@ -177,7 +177,7 @@ test('[RF-APP-NAV-001][RF-APP-NAV-003][RF-APP-NAV-004][RF-APP-NAV-005][RF-APP-NA
 
   await test.step('só com o teclado: cada destino recebe foco visível e abre com Enter', async () => {
     await dest(page, 'Início').focus();
-    for (const [name, url] of [['Alimentação', 'menu'], ['Saúde', 'measurements'], ['Família', 'family']]) {
+    for (const [name, url] of [['Alimentação', 'diary'], ['Saúde', 'measurements'], ['Família', 'family']]) {
       // Tab goes to the next destination (the sections of the open destination come in between).
       await expect(async () => {
         await page.keyboard.press('Tab');
@@ -249,7 +249,9 @@ test('[RF-APP-NAV-001][RF-APP-NAV-003][RF-APP-NAV-004][RF-APP-NAV-005][RF-APP-NA
 
   await test.step('personalizar a navegação: Saúde em segundo, salvar; a ordem fica ao recarregar e vale no outro aparelho da pessoa', async () => {
     await members(page).filter({ hasText: `${ADMIN} (você)` }).click();
-    await page.getByRole('link', { name: 'Personalizar navegação' }).click();
+    // The order of the navigation is one of the Preferences of the profile (RF-IDF-MEMBRO-011).
+    await page.getByRole('link', { name: /^Preferências/ }).click();
+    await page.getByRole('link', { name: /^Personalizar navegação/ }).click();
     await expect(page).toHaveURL(`${env.appUrl}settings/navigation`);
     await expect(page.getByText('Arraste para mudar a ordem. O Início fica sempre em primeiro.')).toBeVisible();
     await expect(page.getByRole('button', { name: 'Restaurar padrão' })).toBeDisabled();

@@ -208,10 +208,219 @@
       "aderencia": 0.9498,
       "regioes": [],
       "regra": "métrica da fonte DM Sans no iOS (texto 1 a 1,5 pt mais baixo ou mais alto que no protótipo), sem correção local"
+    },
+    {
+      "arquivo": "web-treinos-plano-acoes-plano-compact.png",
+      "tela": "TreinosPlano",
+      "estado": "acoesPlano",
+      "tamanho": "compact",
+      "tema": "claro",
+      "decisao": "DEC-811",
+      "prototipo_hash": "9c96232036b594bf",
+      "aderencia": 0.8132,
+      "regioes": []
+    },
+    {
+      "arquivo": "web-treinos-plano-planos-compact.png",
+      "tela": "TreinosPlano",
+      "estado": "planos",
+      "tamanho": "compact",
+      "tema": "claro",
+      "decisao": "DEC-811",
+      "prototipo_hash": "9c96232036b594bf",
+      "aderencia": 0.9195,
+      "regioes": [
+        {
+          "tipo": "a mais",
+          "area": 0.1103,
+          "x": 0.062,
+          "y": 0.863,
+          "w": 0.923,
+          "h": 0.133
+        }
+      ]
+    },
+    {
+      "arquivo": "web-treinos-plano-planos-expanded.png",
+      "tela": "TreinosPlano",
+      "estado": "planos",
+      "tamanho": "expanded",
+      "tema": "claro",
+      "decisao": "DEC-811",
+      "prototipo_hash": "9c96232036b594bf",
+      "aderencia": 0.9095,
+      "regioes": [
+        {
+          "tipo": "a mais",
+          "area": 0.062,
+          "x": 0.18,
+          "y": 0.865,
+          "w": 0.719,
+          "h": 0.104
+        },
+        {
+          "tipo": "a mais",
+          "area": 0.0503,
+          "x": 0.18,
+          "y": 0.781,
+          "w": 0.719,
+          "h": 0.083
+        }
+      ]
+    },
+    {
+      "arquivo": "web-treinos-plano-arquivar-plano-compact.png",
+      "tela": "TreinosPlano",
+      "estado": "arquivarPlano",
+      "tamanho": "compact",
+      "tema": "claro",
+      "decisao": "DEC-811",
+      "prototipo_hash": "9c96232036b594bf",
+      "aderencia": 0.9511,
+      "regioes": [
+        {
+          "tipo": "a mais",
+          "area": 0.0434,
+          "x": 0.082,
+          "y": 0.853,
+          "w": 0.8,
+          "h": 0.095
+        }
+      ]
+    },
+    {
+      "arquivo": "web-treinos-plano-excluir-plano-compact.png",
+      "tela": "TreinosPlano",
+      "estado": "excluirPlano",
+      "tamanho": "compact",
+      "tema": "claro",
+      "decisao": "DEC-811",
+      "prototipo_hash": "9c96232036b594bf",
+      "aderencia": 0.9505,
+      "regioes": [
+        {
+          "tipo": "a mais",
+          "area": 0.0434,
+          "x": 0.082,
+          "y": 0.853,
+          "w": 0.8,
+          "h": 0.095
+        }
+      ]
+    },
+    {
+      "arquivo": "web-treinos-plano-sem-plano-compact.png",
+      "tela": "TreinosPlano",
+      "estado": "semPlano",
+      "tamanho": "compact",
+      "tema": "claro",
+      "decisao": "DEC-811",
+      "prototipo_hash": "9c96232036b594bf",
+      "aderencia": 0.8273,
+      "regioes": []
     }
   ],
   "telas_por_plataforma": [],
-  "adiamentos": [],
+  "adiamentos": [
+    {
+      "rf": "RF-SAU-EXECUCAO-013",
+      "componentes": [
+        "app-ios"
+      ],
+      "verificacoes": [
+        "casos",
+        "criterios",
+        "design",
+        "visual"
+      ],
+      "decisao": "DEC-652",
+      "gatilho": "etapa B da execução no iPhone",
+      "motivo": "A sessão do iPhone ainda não tem a carga digitada nem a sugerida; a conversão para lb entra com a etapa B (branch claude/modulo-03-unidades-ios-treino). Escolha do Guilherme em 2026-12-19."
+    },
+    {
+      "rf": "RF-SAU-EXECUCAO-002",
+      "componentes": [
+        "app-ios"
+      ],
+      "verificacoes": [
+        "casos",
+        "criterios",
+        "design",
+        "visual",
+        "base"
+      ],
+      "decisao": "DEC-651",
+      "gatilho": "etapa B da execução no iPhone",
+      "motivo": "A série atual do iPhone ainda não tem os campos digitados (carga e repetições), o envio pela barra do teclado nem o registro ao fechar o teclado; entram com a etapa B da execução no iPhone (aprovado pelo Guilherme em 2026-12-19 21:36 UTC, \"Pode seguir com A\")."
+    },
+    {
+      "rf": "RF-SAU-EXERCICIO-005",
+      "componentes": [
+        "app-ios"
+      ],
+      "telas": [
+        "BibliotecaExercicios"
+      ],
+      "verificacoes": [
+        "visual",
+        "design"
+      ],
+      "decisao": "DEC-654",
+      "gatilho": "etapa B da execução e histórico no iPhone",
+      "motivo": "O iPhone ainda não mostra o histórico de outro membro na biblioteca (captura biblioteca-exercicios-historico-membro, RF-SAU-EXERCICIO-005:C03); entra com a etapa B da execução e o histórico no iPhone (aprovado pelo Guilherme em 2026-12-20 01:56 UTC, \"A\")."
+    },
+    {
+      "rf": "RF-SAU-EXERCICIO-006",
+      "componentes": [
+        "app-ios"
+      ],
+      "telas": [
+        "ExecucaoTreino"
+      ],
+      "verificacoes": [
+        "visual",
+        "design"
+      ],
+      "decisao": "DEC-654",
+      "gatilho": "etapa B da execução e histórico no iPhone",
+      "motivo": "O iPhone ainda não mostra a primeira vez de um exercício sem \"Recorde\" na execução (captura execucao-treino-primeira-vez, RF-SAU-EXERCICIO-006:C03); entra com a etapa B da execução e o histórico no iPhone (aprovado pelo Guilherme em 2026-12-20 01:56 UTC, \"A\")."
+    },
+    {
+      "rf": "RF-SAU-EXERCICIO-001",
+      "telas": [
+        "BibliotecaExercicios"
+      ],
+      "verificacoes": [
+        "casos",
+        "criterios"
+      ],
+      "casos": [
+        "C07"
+      ],
+      "componentes": [
+        "app-ios",
+        "web-app"
+      ],
+      "decisao": "DEC-812",
+      "gatilho": "PR da biblioteca da r31",
+      "motivo": "C07 (filtros recolhidos) entrou com a r31 depois que o PR 383 (tela de treinos do iPhone) já estava pronto; a biblioteca da r31 é o PR seguinte da thread da tela de treinos. Aprovado pelo Guilherme em 2026-12-20."
+    },
+    {
+      "rf": "RF-SAU-EXERCICIO-001",
+      "telas": [
+        "BibliotecaExercicios"
+      ],
+      "verificacoes": [
+        "design"
+      ],
+      "componentes": [
+        "app-ios"
+      ],
+      "decisao": "DEC-812",
+      "gatilho": "PR da biblioteca da r31",
+      "motivo": "A r31 redesenhou a BibliotecaExercicios (filtros recolhidos); o iPhone ainda mostra a versão anterior até o PR da biblioteca da r31, e as capturas ficam entre 62% e 76% de aderência. As capturas continuam sendo feitas. Extensão aprovada pelo Guilherme em 2026-12-20."
+    }
+  ],
   "contrato": "health",
   "catalogo_destinos": [
     "workouts",
@@ -677,6 +886,41 @@
         "C06"
       ],
       "motivo": "Regra de cálculo, de dados ou de ordenação sem desenho próprio: a tela é a mesma dos outros cenários do RF. Provada em teste unitário ou mockado."
+    },
+    {
+      "rf": "RF-SAU-EXECUCAO-013",
+      "criterios": [
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C05",
+        "C06"
+      ],
+      "motivo": "Só a unidade do texto muda (kg por lb, cm por in), sem estado próprio no protótipo (DEC-649). Provado em teste de unidade e mockado, e na jornada E2E que troca a unidade em Preferências."
+    },
+    {
+      "rf": "RF-SAU-PROGRESSO-009",
+      "criterios": [
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C05"
+      ],
+      "motivo": "Só a unidade do texto muda (kg por lb, cm por in), sem estado próprio no protótipo (DEC-649). Provado em teste de unidade e mockado, e na jornada E2E que troca a unidade em Preferências."
+    }
+  ],
+  "sem_estado_visual": [
+    {
+      "rf": "RF-SAU-EXECUCAO-013",
+      "decisao": "DEC-649",
+      "motivo": "Só a unidade do texto muda (kg por lb, cm por in); o protótipo aprovado não tem estado próprio para isso (r28). Provado em testes de unidade e mockados nas 3 plataformas e na jornada E2E que troca a unidade em Preferências."
+    },
+    {
+      "rf": "RF-SAU-PROGRESSO-009",
+      "decisao": "DEC-649",
+      "motivo": "Só a unidade do texto muda (kg por lb, cm por in); o protótipo aprovado não tem estado próprio para isso (r28). Provado em testes de unidade e mockados nas 3 plataformas e na jornada E2E que troca a unidade em Preferências."
     }
   ]
 }

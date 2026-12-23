@@ -8,6 +8,8 @@ import SwiftUI
 /// Where the menu leads out of Cardápio: the recipes, a new recipe, a member's targets.
 public enum MenuLink: Equatable, Sendable {
     case recipes
+    /// Receitas on a meal group (`breakfast`, `lunchAndDinner`, `snacks`): "Adicionar" of the guide (RF-ALI-CARDAPIO-013 C02).
+    case recipesOfGroup(String)
     case recipeCreate
     case targets(memberId: String)
 }
@@ -35,6 +37,30 @@ func dayGroupHeading(_ s: MenuWeekModel.State) -> String {
     return dayLabel(s)
 }
 
+/// "1 de 4 passos feitos" (the guide's ProgressBar).
+func guideProgress(_ done: Int, _ total: Int) -> String { T.menuGuideProgress(String(done), String(total)) }
+
+/// The guide's steps with their counts and actions: "Calcular" opens the target of the first adult without one,
+/// "Adicionar" opens Receitas on the step's meal group (RF-ALI-CARDAPIO-013 C02). Without `onLink`, no action.
+func guideSteps(_ s: MenuWeekModel.State, _ guide: MenuGuide, onLink: ((MenuLink) -> Void)?) -> [MfpSetupGuideStep] {
+    let nameOf = { (id: String) in s.context.members.first { $0.memberId == id }?.displayName ?? "" }
+    return guide.steps.map { step in
+        if step.step == .targets {
+            let member = step.memberId ?? s.context.memberId
+            return MfpSetupGuideStep(step.step.rawValue, title: T.menuGuideStepTargets, meta: T.menuGuideAdults(String(step.count), String(step.required)),
+                                     done: step.done, actionTitle: onLink == nil ? nil : T.menuGuideCalculate,
+                                     actionLabel: T.menuGuideCalculateFor(nameOf(member))) { onLink?(.targets(memberId: member)) }
+        }
+        let (title, label, group): (String, String, String) = switch step.step {
+        case .breakfast: (T.menuGuideStepBreakfast, T.menuGuideAddBreakfast, "breakfast")
+        case .lunchDinner: (T.menuGuideStepLunchDinner, T.menuGuideAddLunchDinner, "lunchAndDinner")
+        default: (T.menuGuideStepSnack, T.menuGuideAddSnack, "snacks")
+        }
+        return MfpSetupGuideStep(step.step.rawValue, title: title, meta: T.menuGuideRecipes(String(step.count), String(step.required)),
+                                 done: step.done, actionTitle: onLink == nil ? nil : T.menuGuideAdd, actionLabel: label) { onLink?(.recipesOfGroup(group)) }
+    }
+}
+
 struct MenuWeekView: View {
     @Bindable var model: MenuWeekModel
     let sectionNav: AnyView?
@@ -54,9 +80,7 @@ struct MenuWeekView: View {
             }
         }
         // The sheets go over the whole window, tab bar and rail included, like the dialogs (Sheet README, item 1).
-        .mfpDialog(isPresented: Binding(get: { model.sheet != nil }, set: { if !$0 { model.sheet = nil } })) {
-            LiveSheet { if let s = model.state.value { sheets(s, model.menu) } }
-        }
+        .mfpSheet(item: model.sheet) { kind in if let s = model.state.value { sheet(kind, s, model.menu) } }
         .mfpDialog(isPresented: $model.approveOpen) { approveDialog }
         .mfpDialog(isPresented: Binding(get: { model.replace != nil }, set: { if !$0 { model.cancelReplace() } })) { replaceDialog }
         .task { await model.load() }
@@ -105,6 +129,8 @@ struct MenuWeekView: View {
             switch s.menu {
             case .loading: MenuLoading()
             case .failed: MenuLoadError { Task { await model.retryWeek() } }
+            case .ready(nil) where s.canEdit && s.guide?.visible == true:
+                if let guide = s.guide { setupGuide(s, guide) }
             case .ready(nil):
                 MfpEmptyState(s.past ? T.menuEmpty : T.menuEmptyTitle, message: s.past ? nil : T.menuEmptyBody, systemImage: "calendar", module: .alimentacao) {
                     if s.canEdit {
@@ -114,6 +140,16 @@ struct MenuWeekView: View {
                 }
             case .ready(.some(let menu)): body(s, menu)
             }
+        }
+    }
+
+    /// The menu's first-use guide (RF-ALI-CARDAPIO-013, RN-ALI-CARDAPIO-014; prototype Cardapio, `guia`): the steps that
+    /// make the first menu consistent, each with its count; "Gerar cardápio" stays available with steps to do (C04).
+    private func setupGuide(_ s: MenuWeekModel.State, _ guide: MenuGuide) -> some View {
+        MfpSetupGuide(overline: T.menuGuideOverline, title: T.menuGuideTitle, body: T.menuGuideBody, steps: guideSteps(s, guide, onLink: onLink),
+                      progressText: guideProgress, doneText: T.menuGuideDoneStep,
+                      dismissTitle: T.menuGuideDismiss, onDismiss: { if !model.busy { Task { await model.dismissGuide() } } }) {
+            MfpButton(T.menuGenerate) { model.clearError(); model.sheet = .generate }.disabled(model.busy)
         }
     }
 
@@ -186,8 +222,8 @@ struct MenuWeekView: View {
 
     // MARK: Sheets and dialogs
 
-    @ViewBuilder private func sheets(_ s: MenuWeekModel.State, _ menu: WeeklyMenu?) -> some View {
-        switch model.sheet {
+    @ViewBuilder private func sheet(_ kind: MenuWeekModel.Sheet, _ s: MenuWeekModel.State, _ menu: WeeklyMenu?) -> some View {
+        switch kind {
         case .generate: GenerateSheet(model: model, state: s, menu: menu, snackbar: snackbar)
         case .repeatWeek:
             MfpContainedSheet(T.menuRepeatWhichWeek, closeLabel: T.commonClose, onDismiss: { model.sheet = nil }) {
@@ -218,7 +254,6 @@ struct MenuWeekView: View {
                 }
                 .padding(.bottom, MfpSpace.s4)
             }
-        case nil: EmptyView()
         }
     }
 
@@ -262,7 +297,7 @@ struct GenerateSheet: View {
     }
 
     var body: some View {
-        MfpContainedSheet("\(T.menuGenerate) · \(MFmt.weekRangeShort(state.weekStart))", closeLabel: T.commonClose, onDismiss: { model.sheet = nil }) {
+        MfpContainedSheet("\(T.menuGenerate) · \(MFmt.weekRangeShort(state.weekStart))", closeLabel: T.commonClose, busy: model.busy, onDismiss: { model.sheet = nil }) {
             // mfp-sheet: 20 at the sides; the options block adds its own 16 (prototype Cardapio, `gerar`).
             // mfp-sheet: 16 between header, note and options (the header keeps 8 of them).
             Note(generateNote(state, model.extras)).padding(.horizontal, MfpSpace.s5).padding(.top, MfpSpace.s2).padding(.bottom, MfpSpace.s4)
@@ -284,6 +319,8 @@ struct GenerateSheet: View {
             .padding(.horizontal, MfpSpace.s5 + MfpSpace.s4)
             .padding(.bottom, MfpSpace.s4)
         }
+        .mfpSheetChoice("lateSnack", lateSnack)
+        .mfpSheetChoice("replace", replaceIt)
         .task { await model.loadExtras() }
     }
 }
@@ -324,11 +361,4 @@ struct MenuTodayView: View {
         }
         .task { await model.load() }
     }
-}
-
-/// Reads the model in its own body, so a sheet shown on the window follows the model (one sheet after another, a note
-/// that loaded) instead of the content it had when it opened.
-struct LiveSheet<Content: View>: View {
-    @ViewBuilder let content: () -> Content
-    var body: some View { content() }
 }

@@ -273,8 +273,9 @@ def expandir_ids(texto: str) -> set[str]:
 
 CAMADAS = ["unitário", "mockado", "screenshot", "e2e"]
 ROTULO_CAMADA = {"unitário": "Unitário", "mockado": "Mockado", "screenshot": "Screenshot", "e2e": "E2E"}
-COMPONENTES_ABREV = {"and", "ios", "web", "admin", "land", "agente", "mcp", "id-fam", "ali", "sau", "espera", "infra"}
+COMPONENTES_ABREV = {"and", "ios", "web", "admin", "land", "agente", "mcp", "mcp-mem", "id-fam", "ali", "sau", "espera", "infra"}
 UI_ABREV = {"and", "ios", "web", "admin", "land"}
+E2E_SEM_TELA = {"mcp-mem"}   # E2E por um cliente do protocolo, sem app (ADR-0085)
 MARCA_CASOS = re.compile(r"^\*\*Casos de teste\*\*.*$", re.M)
 CENARIO_RE = re.compile(r"^\s*(?:Cen[áa]rio|Esquema do [Cc]en[áa]rio|Scenario(?: Outline)?):\s*(.+?)\s*$", re.M)
 
@@ -390,7 +391,8 @@ def checar_casos(rid: str, historia: str, bloco: str, comps_rf: set[str], sem_te
                     out["erros"].append(f"{cid} ({ROTULO_CAMADA[camada]}): componente desconhecido `{ab}`")
                 elif comps_rf and ab not in comps_rf:
                     out["erros"].append(f"{cid} ({ROTULO_CAMADA[camada]}): `{ab}` não é componente do RF na matriz")
-                if camada in ("screenshot", "e2e") and ab in COMPONENTES_ABREV and ab not in UI_ABREV:
+                if camada in ("screenshot", "e2e") and ab in COMPONENTES_ABREV and ab not in UI_ABREV \
+                        and not (camada == "e2e" and ab in E2E_SEM_TELA):
                     out["erros"].append(f"{cid} ({ROTULO_CAMADA[camada]}): `{ab}` não tem interface; "
                                         + ("captura é de tela" if camada == "screenshot" else "E2E entra por um cliente (Maestro ou Playwright)"))
             if comps and cid.startswith("C"):
@@ -1849,6 +1851,15 @@ document.getElementById('bimp').addEventListener('change', async e => {
   Object.entries(j.itens || {}).forEach(([k, v]) => st.itens[k] = {decisao: v.decisao, feedback: v.feedback}); itens.forEach(aplicar); salvar();
   rev.value = st.revisor; cg.value = st.comentario_geral;
 });
+// Aprovar pendentes: aprova só o que ainda não tem decisão salva; aprovado e rejeitado ficam como estão, o feedback é mantido.
+const bap = document.getElementById('baprovar');
+if (bap) bap.addEventListener('click', () => {
+  const pend = itens.filter(s => { const d = (st.itens[s.dataset.key] || {}).decisao; return !d || d === 'pendente'; });
+  if (!pend.length) { alert('Não há itens pendentes.'); return; }
+  if (!confirm(`Aprovar os ${pend.length} item(ns) pendentes? Os que já têm decisão não mudam.`)) return;
+  pend.forEach(s => { const k = s.dataset.key; st.itens[k] = st.itens[k] || {}; st.itens[k].decisao = 'aprovado'; aplicar(s); });
+  salvar(); filtrar();
+});
 document.getElementById('blimpar').addEventListener('click', () => { if (confirm('Apagar todas as decisões desta rodada salvas no navegador?')) { st = {revisor: st.revisor, comentario_geral: '', itens: {}}; itens.forEach(aplicar); salvar(); cg.value=''; }});
 """
 
@@ -2262,6 +2273,7 @@ def html_revisao(inv: dict, aud: dict, est: dict, rodada: str, saida_dir: str, r
               f'Para cada item, escolha <strong>Aprovar</strong>, <strong>Rejeitar (retrabalho)</strong> ou deixe <strong>Pendente</strong> e escreva o feedback. '
               f'{n_res} item(ns) já aprovados ou decididos (numa rodada anterior, deste ou de outro módulo, ou no próprio documento) aparecem em listas recolhidas '
               f'"Já aprovados ou decididos", com o status, e não pedem decisão: só voltam se o conteúdo mudar. '
+              f'<strong>Aprovar pendentes</strong> aprova de uma vez todo item ainda sem decisão e não mexe nos que já foram aprovados ou rejeitados. '
               f'As decisões ficam salvas neste navegador; ao terminar, clique em <strong>Exportar decisões</strong> e salve o arquivo como '
               f'<code>{esc(PASTA_REV)}/{esc(inv["modulo"])}/revisoes/{esc(rodada)}/decisoes.json</code> (ou peça ao Claude para registrar o arquivo baixado).</p>'
               f'<p class="small muted">Prontidão no momento da geração: {aud["prontos"]} de {aud["total_rf"]} RFs prontos para desenvolvimento ({aud["percentual"]}%). '
@@ -2273,6 +2285,7 @@ def html_revisao(inv: dict, aud: dict, est: dict, rodada: str, saida_dir: str, r
                '<option value="rejeitado">Rejeitados</option><option value="alterado">Alterados desde a última decisão</option></select>'
                '<input type="text" id="fq" placeholder="Buscar…" style="width:150px">'
                '<div class="prog"><div class="small" id="progtxt"></div><div class="bar"><span id="pa" style="background:var(--ok)"></span><span id="pr" style="background:var(--fail)"></span></div><div class="small muted" id="salvo"></div></div>'
+               '<button id="baprovar" title="Aprova todo item sem decisão registrada; não mexe nos que já têm decisão">Aprovar pendentes</button>'
                '<button class="primary" id="bexp">Exportar decisões</button><button id="bcopy">Copiar JSON</button>'
                '<label class="small"><input type="file" id="bimp" accept="application/json" class="hide"><span class="pill na" style="cursor:pointer" onclick="this.previousElementSibling.click()">Importar</span></label>'
                '<button id="blimpar">Limpar</button></div>')

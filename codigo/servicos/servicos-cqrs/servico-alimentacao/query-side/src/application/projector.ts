@@ -1,12 +1,14 @@
 import type { CloudEvent } from '@mfp/contracts';
-import { DirectoryConflictError, type MirroredKind, type ReadModel, type WriteModelSource } from '../ports/read-model.ts';
+import { DirectoryConflictError, REMOVED_FOR_GOOD, type MirroredKind, type ReadModel, type WriteModelSource } from '../ports/read-model.ts';
 import { SERVICE_SLUG } from '../service-info.ts';
 import { applyFamilyEvent } from './directory-projection.ts';
+import { applyHealthEvent, emptyHealth } from '../domain/member-health.ts';
 
 export type ProjectionOutcome = 'applied' | 'skipped' | 'ignored';
 
 const NUTRITION = `mfp.${SERVICE_SLUG}.`;
 const FAMILY = 'mfp.family.';
+const HEALTH = 'mfp.health.';
 const FOOD_EVENTS = new Set(['FoodCreated', 'FoodUpdated', 'FoodDeleted']);
 const MAX_ATTEMPTS = 3;
 
@@ -27,11 +29,14 @@ const touched = (name: string, data: Data): Array<readonly [MirroredKind, string
     }
     case 'MacroTargetsSet':
     case 'MacroTargetsDeleted':
-      return memberId ? [['targets', memberId], ['targetsversion', `${memberId}#`]] : [];
+      // The history first: `versions` answers only the target, so once it is here its history is too (DEC-317).
+      return memberId ? [['targetsversion', `${memberId}#`], ['targets', memberId]] : [];
     case 'DietaryRestrictionsSet':
       return memberId ? [['restrictions', memberId]] : [];
     case 'FavoriteItemSet':
       return memberId ? [['favorite', `${memberId}#`]] : [];
+    case 'MenuSetupGuideDismissed':
+      return memberId ? [['guide', `${memberId}#`]] : [];
     case 'RecipeCreated':
     case 'RecipeUpdated':
     case 'RecipeDeleted': {
@@ -50,13 +55,29 @@ const touched = (name: string, data: Data): Array<readonly [MirroredKind, string
   }
 };
 
+/** The document a removal event names. Its id is never reused, so the tombstone can be left even with no copy to remove. */
+const removed = (name: string, data: Data): readonly [MirroredKind, string] | undefined => {
+  if (name === 'RecipeDeleted') {
+    const recipeId = str(data, 'recipeId');
+    return recipeId ? ['recipe', recipeId] : undefined;
+  }
+  if (name === 'DiaryEntryDeleted') {
+    const [memberId, date, entryId] = [str(data, 'memberId'), str(data, 'date'), str(data, 'entryId')];
+    return memberId && date && entryId ? ['entry', `${memberId}#${date}#${entryId}`] : undefined;
+  }
+  return undefined;
+};
+
 /**
  * Projector (SQS -> `-read`). The events are thin (ids only, RNF-PRIV-004), so it mirrors the CURRENT state of what
  * the event points to, which makes redelivery and out-of-order delivery safe:
- * - foods: present in the write table -> upsert if newer; absent -> delete;
+ * - foods: present in the write table -> upsert if newer; absent -> tombstone;
  * - a member's data (diary day, targets, restrictions, favorites), the recipes and the weekly menus: the whole group is re-read; each record is copied
- *   if newer and a record gone from the write table leaves a tombstone with its last version;
- * - identity events (`mfp.family.*`): the family directory used to authorize (DEC-070 item 5).
+ *   if newer and a record gone from the write table leaves a tombstone with its last version. The one a removal event
+ *   names leaves it even when no copy ever got here, or who waits for the removal would wait in vain (ADR-0078);
+ * - identity events (`mfp.family.*`): the family directory used to authorize (DEC-070 item 5);
+ * - health events (`mfp.health.*`): the minimal copy of a member's profile, body weights and weight goals that the
+ *   suggested target reads (DEC-744). A member who leaves takes their copy along.
  * Unknown types are acknowledged without error (no DLQ for irrelevant events).
  */
 export const createProjector = (source: WriteModelSource, views: ReadModel) => {
@@ -83,12 +104,36 @@ export const createProjector = (source: WriteModelSource, views: ReadModel) => {
     return changed;
   };
 
+  const projectHealth = async (event: CloudEvent): Promise<ProjectionOutcome> => {
+    const data = (event.data ?? {}) as Data;
+    const memberId = str(data, 'memberId');
+    if (!memberId) return 'ignored';
+    // A member who left takes their copy along: a late health event does not bring it back.
+    const directory = await views.getDirectory(event.familyid);
+    if (directory?.directory.members.some((m) => m.memberId === memberId && m.status === 'removed')) return 'ignored';
+    for (let attempt = 1; ; attempt += 1) {
+      const stored = await views.getHealth(event.familyid, memberId);
+      const next = applyHealthEvent(stored?.health ?? emptyHealth(event.familyid, memberId), nameOf(event.type), data, event.time ?? new Date(0).toISOString());
+      if (next === 'unchanged') return 'ignored';
+      try {
+        await views.putHealth(next, stored?.version);
+        return 'applied';
+      } catch (error) {
+        if (!(error instanceof DirectoryConflictError) || attempt >= MAX_ATTEMPTS) throw error;
+      }
+    }
+  };
+
   const projectFamily = async (event: CloudEvent): Promise<ProjectionOutcome> => {
     const name = nameOf(event.type);
     if (name === 'FamilyDeleted') {
+      const stored = await views.getDirectory(event.familyid);
+      for (const m of stored?.directory.members ?? []) await views.deleteHealth(event.familyid, m.memberId);
       await views.deleteDirectory(event.familyid);
       return 'applied';
     }
+    const leaving = str((event.data ?? {}) as Data, 'memberId');
+    if ((name === 'MemberRemoved' || name === 'MemberLeft') && leaving) await views.deleteHealth(event.familyid, leaving);
     for (let attempt = 1; ; attempt += 1) {
       const stored = await views.getDirectory(event.familyid);
       const next = applyFamilyEvent(stored?.directory ?? { familyId: event.familyid, members: [] }, name, (event.data ?? {}) as Data, event.time ?? new Date(0).toISOString());
@@ -104,6 +149,7 @@ export const createProjector = (source: WriteModelSource, views: ReadModel) => {
 
   return async (event: CloudEvent): Promise<ProjectionOutcome> => {
     if (event.type.startsWith(FAMILY)) return projectFamily(event);
+    if (event.type.startsWith(HEALTH)) return projectHealth(event);
     if (!event.type.startsWith(NUTRITION)) return 'ignored';
     const name = nameOf(event.type);
     if (FOOD_EVENTS.has(name)) return projectFood(event);
@@ -111,6 +157,13 @@ export const createProjector = (source: WriteModelSource, views: ReadModel) => {
     if (groups.length === 0) return 'ignored';
     let changed = false;
     for (const [kind, prefix] of groups) changed = (await resync(event.familyid, kind, prefix)) || changed;
+    const gone = removed(name, (event.data ?? {}) as Data);
+    if (gone) {
+      const stored = await views.progressOf(event.familyid, ...gone);
+      // Always above any version: a copy read before the removal and written after it must not bring the document back.
+      await views.removeRecord(event.familyid, ...gone, REMOVED_FOR_GOOD);
+      changed = changed || stored === undefined;
+    }
     return changed ? 'applied' : 'skipped';
   };
 };

@@ -22,7 +22,7 @@ Schemas executáveis (JSON Schema 2020-12): [`codigo/contratos/nutrition/`](../.
 - **Catálogo base (ADR-0046):** somente leitura para a família (`RF-ALI-ALIMENTO-009`): os commands de alimento só aceitam `foodId` da família; o base é atualizado pelo backoffice.
 - **Dia do diário:** data local do membro; `CMD-LogFood` e afins recusam data futura (`RN-ALI-DIARIO-005`); para um dia futuro, `QRY-GetFoodDiary` devolve as refeições planejadas do cardápio com a porção do membro e o consumo estimado, sem gravar nada (ALI-P-31). O registro é online first, sem fila offline (ADR-0042; ADR-0049 rejeitado, ALI-P-36).
 - **Privacidade:** eventos não levam valores nutricionais, nomes de alimentos, metas, dietas nem alergias, só referências (`RNF-PRIV-004`, `RNF-PRIV-008`). Dados do serviço são excluídos ao consumir `EVT-MemberRemoved`, `EVT-MemberLeft`, `EVT-FamilyDeleted` e `EVT-UserAccountDeleted`; `EVT-MemberJoined` alimenta a projeção de membros usada nas porções.
-- **Peso, altura, sexo e nascimento:** `QRY-CalculateSuggestedMacroTargets` lê a projeção do perfil de saúde do `servico-saude` (ALI-P-25 / DIV-012); sem esses dados, devolve `missingProfile` e não calcula.
+- **Peso, altura, sexo e nascimento:** `QRY-CalculateSuggestedMacroTargets` lê a cópia mínima que o projetor guarda dos eventos do `servico-saude` (DEC-744); sem esses dados, devolve `missingProfile` e não calcula.
 - **Confirmação condicional:** `CMD-GenerateWeeklyMenu` e `CMD-DuplicateWeeklyMenu` (simples só quando substituem um cardápio), `CMD-UpdateMenuMeal` e `CMD-DuplicateMeal` (simples só em cardápio aprovado).
 
 ## Commands
@@ -34,6 +34,7 @@ Schemas executáveis (JSON Schema 2020-12): [`codigo/contratos/nutrition/`](../.
 | `CMD-DuplicateMeal` | adulto da família | `menuId`, `from`, `to` | `EVT-WeeklyMenuUpdated` | `duplicate_meal` | condicional | RF-ALI-CARDAPIO-010 |
 | `CMD-DuplicateWeeklyMenu` | adulto da família | `sourceWeekStart`, `targetWeekStart`, `replaceExisting` | `EVT-WeeklyMenuGenerated` | `duplicate_weekly_menu` | condicional | RF-ALI-CARDAPIO-012 |
 | `CMD-ApproveWeeklyMenu` | adulto da família | `menuId` | `EVT-WeeklyMenuApproved` | `approve_weekly_menu` | simples | RF-ALI-CARDAPIO-005 |
+| `CMD-DismissMenuSetupGuide` | adulto da família (o próprio guia) | — | `EVT-MenuSetupGuideDismissed` | não exposto | nenhuma | RF-ALI-CARDAPIO-013 |
 | `CMD-CreateRecipe` | adulto da família | `name`, `servings`, `meals`, `ingredients`, `instructions`, `prepMinutes` (opcional), `locale` (opcional; o nome do item do catálogo base fica no idioma do app, DEC-347) | `EVT-RecipeCreated` | `create_recipe` | nenhuma | RF-ALI-RECEITA-003, RF-ALI-RECEITA-008 |
 | `CMD-UpdateRecipe` | adulto da família | `recipeId`, `name`, `servings`, `meals`, `ingredients`, `instructions`, `prepMinutes` (opcional), `locale` (opcional; o nome do item do catálogo base fica no idioma do app, DEC-347) | `EVT-RecipeUpdated` | `update_recipe` | nenhuma | RF-ALI-RECEITA-004, RF-ALI-RECEITA-008 |
 | `CMD-DeleteRecipe` | adulto da família | `recipeId` | `EVT-RecipeDeleted` | `delete_recipe` | simples | RF-ALI-RECEITA-005 |
@@ -58,6 +59,8 @@ Schemas executáveis (JSON Schema 2020-12): [`codigo/contratos/nutrition/`](../.
 | ID | Quem pode | Retorna | Ferramenta do assistente | Requisitos |
 |---|---|---|---|---|
 | `QRY-GetWeeklyMenu` | qualquer membro da família (metas de outros adultos visíveis a adultos; dependente com conta vê a própria cobertura) | Cardápio da semana (ou de um dia) com estado, refeições, porções por membro e cobertura das metas. | `get_weekly_menu` | RF-ALI-CARDAPIO-001, RF-ALI-CARDAPIO-003, RF-ALI-CARDAPIO-008, RF-ALI-CARDAPIO-011, RF-ALI-MACRO-007 |
+| `QRY-GetMenuSetupGuide` | adulto da família (o próprio guia; dependente recebe `visible: false`) | Guia de primeiro uso do cardápio: se aparece e o progresso de cada passo (RN-ALI-CARDAPIO-014), lido dos dados da família. | não exposto | RF-ALI-CARDAPIO-013 |
+| `QRY-GetHomeNutritionSummary` | adulto da família (os membros ativos que ele pode ver) | **Aprovada na r11 do 07 (INI-P-20), ainda sem implementação.** Alimentação do Início: consumo de hoje contra a meta, refeições do cardápio e registradas por dia do período (até 92 dias) e os passos do guia, numa chamada só. | não exposto | RF-INI-PAINEL-002, RF-INI-PAINEL-007, RF-INI-PAINEL-008, RF-INI-PAINEL-010, RF-INI-PAINEL-011, RF-INI-PAINEL-012, RF-INI-PASSOS-004 |
 | `QRY-SearchRecipes` | qualquer membro da família | Receitas da família por nome e refeição. | `search_recipes` | RF-ALI-RECEITA-001 |
 | `QRY-GetRecipe` | qualquer membro da família | Receita com ingredientes nas medidas do alimento, valores por ingrediente e por porção, nutrientes por porção. | `get_recipe` | RF-ALI-RECEITA-002, RF-ALI-RECEITA-006, RF-ALI-RECEITA-009 |
 | `QRY-SearchFoods` | qualquer membro da família | Busca nos catálogos base e da família por nome ou marca, com filtro de categoria; mostra o selo de verificado. | `search_foods` | RF-ALI-ALIMENTO-001, RF-ALI-ALIMENTO-012, RF-ALI-ALIMENTO-015 |
@@ -76,6 +79,7 @@ Schemas executáveis (JSON Schema 2020-12): [`codigo/contratos/nutrition/`](../.
 | `EVT-WeeklyMenuGenerated` | Cardápio gerado ou replicado (Rascunho). | `menuId`, `weekStart`, `replaced`, `mealCount` | projeções, Início (07) |
 | `EVT-WeeklyMenuUpdated` | Refeição do cardápio trocada, ajustada ou replicada. | `menuId`, `weekStart`, `changed` | projeções, Início (07) |
 | `EVT-WeeklyMenuApproved` | Cardápio aprovado. | `menuId`, `weekStart` | projeções, Início (07) |
+| `EVT-MenuSetupGuideDismissed` | Guia de primeiro uso do cardápio dispensado por um membro. | `memberId` | projeções |
 | `EVT-RecipeCreated` | Receita criada. | `recipeId` | projeções |
 | `EVT-RecipeUpdated` | Receita alterada. | `recipeId` | projeções |
 | `EVT-RecipeDeleted` | Receita excluída. | `recipeId` | projeções |
@@ -97,7 +101,7 @@ Schemas executáveis (JSON Schema 2020-12): [`codigo/contratos/nutrition/`](../.
 | `EVT-MemberJoined`, `EVT-MemberRemoved`, `EVT-MemberLeft` | `servico-identidade-familia` | Projeção de membros (porções do cardápio, seletor do diário); saída apaga diário, metas, favoritos e restrições do membro |
 | `EVT-FamilyDeleted`, `EVT-UserAccountDeleted` | `servico-identidade-familia` | Exclusão dos dados da família ou do membro |
 | `EVT-DependentConvertedToAdult` | `servico-identidade-familia` | O responsável perde o acesso ao diário, metas e restrições do membro |
-| `EVT-HealthProfileUpdated` (a definir no `servico-saude`) | `servico-saude` | Projeção mínima de peso, altura, sexo e nascimento para a meta sugerida e o aviso de meta antiga (`RN-ALI-MACRO-016`); depende de ALI-P-25 |
+| `EVT-HealthProfileUpdated`, `EVT-ProgressRecorded`, `EVT-ProgressEntryUpdated`, `EVT-ProgressEntryDeleted`, `EVT-GoalCreated`, `EVT-GoalUpdated`, `EVT-GoalDeleted` | `servico-saude` | Cópia mínima por membro adulto (perfil, últimos pesos e objetivo de peso ativo) para a meta sugerida e o aviso de meta antiga (`RN-ALI-MACRO-014` a `-016`, DEC-744); apagada quando o membro sai ou a família é excluída |
 
 ## Requisitos sem contrato próprio
 
@@ -108,5 +112,5 @@ Schemas executáveis (JSON Schema 2020-12): [`codigo/contratos/nutrition/`](../.
 
 ## Perguntas em aberto
 
-1. `EVT-HealthProfileUpdated` ainda não existe no catálogo do `servico-saude`: depende de onde ficam altura, sexo e nascimento (ALI-P-25, DIV-012).
+1. ~~`EVT-HealthProfileUpdated` ainda não existe no catálogo do `servico-saude`~~: resolvido pela DEC-744 (os eventos da Saúde levam os valores; a alimentação guarda uma cópia mínima).
 2. Upload da foto da receita: saiu da primeira implementação (`BL-ALI-RECEITA-01`, revisão r02 do módulo 02).

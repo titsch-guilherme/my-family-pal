@@ -7,8 +7,8 @@ rf: RF-SAU-TREINO-007
 componente: web-app
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/treinos/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [web-app]
-base: b25b3335321c8c9f
-atualizado: 2026-12-17
+base: 7cfac5fe4fedf724
+atualizado: 2026-12-19
 ---
 
 # RF-SAU-TREINO-007 · web-app — Registrar sessão de treino realizada
@@ -24,10 +24,10 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-09-r02 (2026-12-10) |
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-19-r31 (2026-12-19) |
 | Auditoria de prontidão do RF | ✅ | sem falhas |
-| Telas em `3-aprovado` | ✅ | ResumoTreino |
-| Componentes do design system em `3-aprovado` | ✅ | 14 componentes |
+| Telas em `3-aprovado` | ✅ | ResumoTreino, TreinosPlano |
+| Componentes do design system em `3-aprovado` | ✅ | 22 componentes |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 3 publicados |
 | Perguntas em aberto ligadas ao RF | ✅ | todas decididas: SAU-P-04 |
 
@@ -55,6 +55,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | Tela | Estados (`?state=`) | Tamanhos (`?size=`) | Protótipo | Etapa |
 |---|---|---|---|---|
 | [ResumoTreino](../../../../05-design/telas/3-aprovado/saude-e-exercicios/ResumoTreino/README.md) | `resumo`, `incompleto`, `descartar`, `salvo`, `semRede`, `semRecorde`, `livre`, `porFazer`, `corrigir` | compact, medium, expanded, large | [ResumoTreino.dc.html](../../../../05-design/telas/3-aprovado/saude-e-exercicios/ResumoTreino/ResumoTreino.dc.html) | 3-aprovado |
+| [TreinosPlano](../../../../05-design/telas/3-aprovado/saude-e-exercicios/TreinosPlano/README.md) | `visaoGeral`, `dia`, `arrastar`, `acoes`, `series`, `trocar`, `removido`, `copiar`, `copiado`, `emAndamento`, `sessaoAberta`, `dependente`, `vazio`, `acoesTreino`, `editarTreino`, `excluirTreino`, `planoSemanal`, `criarPlano`, `copiarDe`, `novoTreino`, `novoTreinoSemanal`, `registrarFeito`, `registrado`, `tirarDoPlano`, `acoesPlano`, `planos`, `arquivarPlano`, `semPlano`, `escolherPlano`, `escolherPlanoOutro`, `excluirPlano` | compact, medium, expanded, large | [TreinosPlano.dc.html](../../../../05-design/telas/3-aprovado/saude-e-exercicios/TreinosPlano/TreinosPlano.dc.html) | 3-aprovado |
 
 **Estrutura por tamanho** (medida no protótipo aprovado, no estado mais comum de cada tamanho; "Protótipo que vale" vem do `design_por_tamanho` do roteiro de captura. Abra o protótipo com `?size=` para ver o desenho):
 
@@ -64,24 +65,36 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | ResumoTreino | medium | NavigationRail | 1 | 4 colunas | botão alinhado ao fim | o próprio |
 | ResumoTreino | expanded | NavigationRail (1 estado(s) diferem) | 2 (lado a lado) | 4 colunas | botão alinhado ao fim | o próprio |
 | ResumoTreino | large | rail expandido (gaveta) (1 estado(s) diferem) | 2 (lado a lado) | 4 colunas | botão alinhado ao fim | o próprio |
+| TreinosPlano | compact | TabBar (inferior) (7 estado(s) diferem) | 1 | — | botão de largura total | o próprio |
+| TreinosPlano | medium | NavigationRail | 1 | — | botão alinhado ao fim | o próprio |
+| TreinosPlano | expanded | NavigationRail (11 estado(s) diferem) | 2 (lado a lado) | — | botão alinhado ao fim | o próprio |
+| TreinosPlano | large | rail expandido (gaveta) (11 estado(s) diferem) | 2 (lado a lado) | — | botão alinhado ao fim | o próprio |
 
 **Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
 
 | Componente | Spec na plataforma | Etapa do design |
 |---|---|---|
 | ActionDock | [ActionDock/web-app.md](../../../00-design-system/ActionDock/web-app.md) | 3-aprovado |
+| Avatar | [Avatar/web-app.md](../../../00-design-system/Avatar/web-app.md) | 3-aprovado |
+| Badge | [Badge/web-app.md](../../../00-design-system/Badge/web-app.md) | 3-aprovado |
 | Banner | [Banner/web-app.md](../../../00-design-system/Banner/web-app.md) | 3-aprovado |
 | Button | [Button/web-app.md](../../../00-design-system/Button/web-app.md) | 3-aprovado |
 | Card | [Card/web-app.md](../../../00-design-system/Card/web-app.md) | 3-aprovado |
 | Checkbox | [Checkbox/web-app.md](../../../00-design-system/Checkbox/web-app.md) | 3-aprovado |
+| Chip | [Chip/web-app.md](../../../00-design-system/Chip/web-app.md) | 3-aprovado |
+| EmptyState | [EmptyState/web-app.md](../../../00-design-system/EmptyState/web-app.md) | 3-aprovado |
 | Field | [Field/web-app.md](../../../00-design-system/Field/web-app.md) | 3-aprovado |
 | IconButton | [IconButton/web-app.md](../../../00-design-system/IconButton/web-app.md) | 3-aprovado |
+| ListItem | [ListItem/web-app.md](../../../00-design-system/ListItem/web-app.md) | 3-aprovado |
 | MuscleMap | [MuscleMap/web-app.md](../../../00-design-system/MuscleMap/web-app.md) | 3-aprovado |
 | NavigationRail | [NavigationRail/web-app.md](../../../00-design-system/NavigationRail/web-app.md) | 3-aprovado |
+| SegmentedControl | [SegmentedControl/web-app.md](../../../00-design-system/SegmentedControl/web-app.md) | 3-aprovado |
+| SetRow | [SetRow/web-app.md](../../../00-design-system/SetRow/web-app.md) | 3-aprovado |
 | Sheet | [Sheet/web-app.md](../../../00-design-system/Sheet/web-app.md) | 3-aprovado |
 | Snackbar | [Snackbar/web-app.md](../../../00-design-system/Snackbar/web-app.md) | 3-aprovado |
 | StatGroup | [StatGroup/web-app.md](../../../00-design-system/StatGroup/web-app.md) | 3-aprovado |
 | StepProgress | [StepProgress/web-app.md](../../../00-design-system/StepProgress/web-app.md) | 3-aprovado |
+| TabBar | [TabBar/web-app.md](../../../00-design-system/TabBar/web-app.md) | 3-aprovado |
 | TopBar | [TopBar/web-app.md](../../../00-design-system/TopBar/web-app.md) | 3-aprovado |
 
 **Mapa da tela para React (@mfp/ui)** (gerado do protótipo aprovado; medidas dos componentes na spec de cada um em `00-design-system`; px; as classes mfp-* de @mfp/ui já trazem as medidas):
@@ -105,6 +118,26 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | ResumoTreino | `mfp-stat-group` | — | `StatGroup` | ✓ |
 | ResumoTreino | `mfp-step-progress` | — | `StepProgress` | ✓ |
 | ResumoTreino | `mfp-top-bar` | — | `TopBar` | ✓ |
+| TreinosPlano | `mfp-action-dock` | — | `ActionDock` | ✓ |
+| TreinosPlano | `mfp-avatar` | `sm`, `tone-1`, `tone-2`, `tone-3` | `Avatar` | ✓ |
+| TreinosPlano | `mfp-badge` | `success` | `Badge` | ✓ |
+| TreinosPlano | `mfp-banner` | `info`, `success` | `Banner` | ✓ |
+| TreinosPlano | `mfp-button` | `block`, `danger`, `lg`, `outline`, `primary`, `sm`, `text` | `Button` | ✓ |
+| TreinosPlano | `mfp-checkbox` | `card` | `Checkbox` | ✓ |
+| TreinosPlano | `mfp-chip` | — | `Chip` | ✓ |
+| TreinosPlano | `mfp-dialog` | — | `Dialog` | ✓ |
+| TreinosPlano | `mfp-empty-state` | — | `EmptyState` | ✓ |
+| TreinosPlano | `mfp-field` | `unit` | `Field` | ✓ |
+| TreinosPlano | `mfp-icon-button` | `outline` | `IconButton` | ✓ |
+| TreinosPlano | `mfp-list-item` | — | `ListItem` | ✓ |
+| TreinosPlano | `mfp-nav-rail` | `expanded` | `NavigationRail` | ✓ |
+| TreinosPlano | `mfp-segmented` | — | `Segmented` | falta |
+| TreinosPlano | `mfp-set-row` | — | `SetRow` | ✓ |
+| TreinosPlano | `mfp-set-table` | — | `SetTable` | ✓ |
+| TreinosPlano | `mfp-sheet` | `contained` | `Sheet` | ✓ |
+| TreinosPlano | `mfp-snackbar` | — | `Snackbar` | ✓ |
+| TreinosPlano | `mfp-tab-bar` | — | `TabBar` | ✓ |
+| TreinosPlano | `mfp-top-bar` | `large` | `TopBar` | ✓ |
 
 Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco>--<variante>`). Bloco que "falta" é implementado (ou estendido) no design system da plataforma antes da tela.
 
@@ -130,6 +163,54 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 - ResumoTreino: `.rs-swapped`: font 500 12px/1.3 "DM Sans"
 - ResumoTreino: `.rs-dock`: gap 10px
 - ResumoTreino: `.rs-dock .mfp-button--primary` (min-width: 600px): min-width 280px
+- TreinosPlano: `.tp-section`: width 100%
+- TreinosPlano: `.tp-members`: gap 8px · padding 2px 0 4px
+- TreinosPlano: `.tp-plan`: gap 12px · padding 16px · border-radius 20px
+- TreinosPlano: `.tp-plan__icon`: width 48px · height 48px · border-radius 16px
+- TreinosPlano: `.tp-plan__icon svg`: width 26px · height 26px
+- TreinosPlano: `.tp-plan__text`: min-width 0
+- TreinosPlano: `.tp-plan__name`: margin 0 · font 600 20px/1.2 "Fraunces", Georgia, "Times New Roman", serif
+- TreinosPlano: `.tp-plan__meta`: margin 2px 0 0 · font 400 13px/1.35 "DM Sans"
+- TreinosPlano: `.tp-split`: gap 24px
+- TreinosPlano: `.tp-pane`: gap 12px · min-width 0
+- TreinosPlano: `.tp-days`: gap 10px · margin 0 · padding 0
+- TreinosPlano: `.tp-day`: gap 10px · padding 12px 12px 12px 6px · border 1.5px solid var(--mfp-border-default) · border-radius 16px
+- TreinosPlano: `.tp-handle`: width 20px · height 20px
+- TreinosPlano: `.tp-num`: width 56px · height 56px · border-radius 12px
+- TreinosPlano: `.tp-num small`: font 600 10px/1 "DM Sans"
+- TreinosPlano: `.tp-num strong`: font 600 24px/1 "Fraunces", Georgia, "Times New Roman", serif
+- TreinosPlano: `.tp-day__name`: margin 0 · font 700 16px/1.25 "DM Sans"
+- TreinosPlano: `.tp-day__meta`: margin 2px 0 0 · font 400 13px/1.35 "DM Sans"
+- TreinosPlano: `.tp-day__right`: gap 6px · font 400 12px/1.2 "DM Sans"
+- TreinosPlano: `.tp-dayhead`: gap 12px
+- TreinosPlano: `.tp-dayhead__text`: min-width 0
+- TreinosPlano: `.tp-dayhead h2`: margin 0 · font 600 22px/1.2 "Fraunces", Georgia, "Times New Roman", serif
+- TreinosPlano: `.tp-ex`: margin 0 · padding 0
+- TreinosPlano: `.tp-ex__item`: gap 10px · padding 10px 0
+- TreinosPlano: `.tp-ex__art`: width 52px · height 52px · border-radius 12px
+- TreinosPlano: `.tp-ex__art svg`: width 28px · height 28px
+- TreinosPlano: `.tp-ex__name`: margin 0 · font 700 15px/1.3 "DM Sans"
+- TreinosPlano: `.tp-ex__target`: margin 2px 0 0 · font 400 14px/1.35 "DM Sans"
+- TreinosPlano: `.tp-drop`: height 73px · border 1.5px dashed var(--mfp-action-primary-bg) · border-radius 12px
+- TreinosPlano: `.tp-ex__item--lifted`: padding 10px 8px 10px 4px · border 1.5px solid var(--mfp-action-primary-bg) · border-radius 12px
+- TreinosPlano: `.tp-ss`: margin 6px 0 · padding-left 12px
+- TreinosPlano: `.tp-ss__label`: gap 6px · margin 4px 0 0 · font 700 12px/1.3 "DM Sans"
+- TreinosPlano: `.tp-ss__label svg`: width 14px · height 14px
+- TreinosPlano: `.tp-sheet-list`: margin 0 · padding 0
+- TreinosPlano: `.tp-copy-dest`: gap 8px
+- TreinosPlano: `.tp-ongoing`: gap 12px
+- TreinosPlano: `.tp-add`: gap 8px
+- TreinosPlano: `.tp-block`: gap 8px
+- TreinosPlano: `.tp-block__title`: margin 0 · font 700 13px/1.3 "DM Sans"
+- TreinosPlano: `.tp-block__hint`: margin 0 · font 400 13px/1.4 "DM Sans"
+- TreinosPlano: `.tp-form`: gap 16px · padding-bottom 8px
+- TreinosPlano: `.tp-weekdays`: gap 8px
+- TreinosPlano: `.tp-plan-sheet__days`: margin 0 · padding 0 · gap 6px · font 400 14px/1.4 "DM Sans"
+- TreinosPlano: `.tp-sheet-actions`: gap 8px · padding-top 8px
+- TreinosPlano: `.tp-week`: gap 6px · margin 0 · padding 0
+- TreinosPlano: `.tp-week li`: gap 2px · padding 8px 0 · border-radius 12px · border 1px dashed var(--mfp-border-default) · font 400 12px/1.2 "DM Sans"
+- TreinosPlano: `.tp-week li strong`: font 600 18px/1.1 "Fraunces", Georgia, "Times New Roman", serif
+- TreinosPlano: `.tp-week li[data-workout="true"]`: border 0
 
 **Capturas esperadas** (capturar-web.cjs (quatro tamanhos); arquivo `web-<id>-<tamanho>[-escuro].png`; roteiro em `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json`):
 
@@ -140,7 +221,10 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 
 **Decisões do responsável que valem aqui** ([registro de decisões](../../../../08-governanca/atas-e-decisoes/decisoes-de-implementacao.md); leia a linha inteira antes de implementar):
 
+- **DEC-025** (2026-12-12): Módulo 03, textos e estados: (a) o termo é "exercício da família": RF-SAU-EXERCICIO-001 e -004 trocam "personalizado" e a BibliotecaExercicios ganha "Duplicar como exercício da família" no menu do exercício do catálogo (muda RF, com reaprovação e `validacao.py impacto` se houver registro); (b) TreinosPlano ganha o e…
 - **DEC-036** (2026-12-12): Selo e capturas do `00-compartilhado`. (1) O selo de Família (RF-APP-NAV-006) conta os convites expirados, que o administrador precisa gerar de novo; a tela Família publica o selo quando os dados chegam (guardados ou atualizados), então ele aparece depois da primeira abertura de Família na sessão. (2) Personas dos a…
+- **DEC-043** (2026-12-12): Resumo de músculos de um treino: primário vale 2, secundário 1; quadríceps, posteriores e panturrilhas contam como "Pernas"; nomeia quem soma 4 ou mais, até 3 nomes; se menos de dois grupos chegam a 4, nomeia os primários na ordem dos exercícios, até 3
+- **DEC-044** (2026-12-12): Sugestões de troca seguem a RN-SAU-TREINO-014 literalmente: mais músculos primários em comum, depois mesmo equipamento, depois nome; excluem o próprio exercício e os que já estão no treino
 - **DEC-045** (2026-12-12): O cabeçalho do resumo do treino usa a data longa da plataforma ("terça-feira, 8 de dezembro"), sem texto do catálogo
 - **DEC-046** (2026-12-12): Salvar treino livre como novo pede o nome, preenchido com "Treino livre"; o checkbox começa desmarcado
 - **DEC-120** (2026-12-13): (DEC-096 a DEC-119 são de outras threads.) Fuso horário no `servico-saude` (B3 e B4 do code review do PR 68): toda chamada a `/api/health` leva o cabeçalho `X-Time-Zone` com o fuso IANA do aparelho; sem ele vale `America/Sao_Paulo`, fuso inválido dá 400 `invalid-time-zone`. O serviço calcula hoje, o dia da semana e…
@@ -176,6 +260,16 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 - **DEC-560** (2026-12-16): (Faixa DEC-560 a DEC-569 do módulo 03 na primeira rodada de feedbacks.) **O resumo do treino passa a ser a última página da execução**, depois do último exercício, para que salvar não dependa de achar "Concluir treino" e de mais um botão noutra tela. Motivo: o treino que ficou aberto em 2026-12-15 sem nenhum pedido…
 - **DEC-565** (2026-12-17): **Escolhas da etapa B no web que o protótipo não mostra.** (a) Fechar o teclado registra a série só quando algo foi digitado nela: abrir e fechar o teclado sem mexer não registra. (b) A linha do superset some quando todas as séries do grupo estão feitas, e no segundo exercício ela continua dizendo "primeiro → segund…
 - **DEC-569** (2026-12-17): **Três respostas do responsável sobre testes e divergências da execução de treino.** (1) Três casos deixam de pedir captura e seguem com o teste mockado, porque não têm desenho próprio: registrar pela tecla de envio (RF-SAU-EXECUCAO-002 C04), fim do descanso em segundo plano (RF-SAU-EXECUCAO-004 C03) e movimento red…
+- **DEC-619** (2026-12-17): **O serviço diz ao app de qual família a pessoa foi removida.** `GetMyContext` ganha o campo opcional `removedFromFamilyName`, com o nome que a família tinha na hora. Ele só vem para quem foi removido por outra pessoa e está sem família, e some quando ela cria ou entra em outra. Quem sai por conta própria não o rece…
+- **DEC-642** (2026-12-17): **Três desenhos de treino aprovados.** `TreinosPlano` ganha o estado `arrastar`: o exercício solto da lista, com borda verde e sombra, sobre o tracejado do lugar onde vai ficar. `BibliotecaExercicios` ganha `historicoMembro`: o histórico de outro membro, com o nome dele na linha de cima. `ExecucaoTreino` ganha `prim…
+- **DEC-644** (2026-12-17): **Aviso ao sair do treino no web com algo ainda sendo salvo.** Cada mudança da sessão aparece na tela na hora e vai ao serviço depois, em fila, e nada da sessão fica no navegador (cr01 SAU-007). Fechar ou recarregar a aba nesse intervalo perdia o que ainda estava na fila. Enquanto houver mudança a caminho, o navegad…
+- **DEC-720** (2026-12-18): (Faixa DEC-720 a DEC-729 da thread do aviso a quem é removido.) **A recusa do serviço por falta de permissão continua com o erro genérico nos três apps.** Quando uma ação volta com 403 (por exemplo, a pessoa deixou de ser administradora com a tela aberta), o app mostra o mesmo texto de erro de hoje; não há texto pró…
+- **DEC-721** (2026-12-18): **A mensagem do convite traz o nome da família.** O texto `share.message` do catálogo passa a ser "{inviter} convidou você para a família {family} no My Family Pal. Toque para entrar: {link}" (en-US: "{inviter} invited you to join {family} on My Family Pal. Tap to join: {link}"), como pede o RF-IDF-CONVITE-002 C01.…
+- **DEC-743** (2026-12-18): **Meta sugerida agora, num PR próprio (gatilho da DEC-070 cumprido).** O `servico-saude` já publica peso, objetivo e perfil de saúde, então o adiamento do item 2 da DEC-070 acaba: `RF-ALI-MACRO-010` e `-012` entram em PRs próprios, lendo peso e objetivo da Saúde, e a tela de ver a meta no web chega a 95% com a linha…
+- **DEC-745** (2026-12-18): **Meta sugerida: o caso "Meta manual" do web fica para o PR do web.** Estende a DEC-070 só ao caso `RF-ALI-MACRO-012` C02 no `web-app`: o PR do serviço muda os contratos da meta sugerida, o portão conta o web como afetado e cobraria a captura do caso, que chega no PR do web (branch `claude/meta-sugerida-web-u09xzi`,…
+- **DEC-810** (2026-12-19): **Tela de treinos: a rodada r31 do 03 vale para o pacote de implementação.** Os protótipos `TreinosPlano`, `BibliotecaExercicios` e `Objetivos` mudaram depois do carimbo do pacote do 03 para os itens da tela de treinos (novo treino, registrar treino feito, tirar do plano, ações e lista de planos, sem plano, filtros…
+- **DEC-811** (2026-12-20): **Três diferenças do protótipo r31 aceitas na tela de planos do web (PR 386).** (1) O menu do plano mantém a troca de modelo ("Por dia da semana" / "Por estrutura"), que o RF-SAU-TREINO-010 C08 aprovado pede e o protótipo `acoesPlano` tirou; o item volta ao protótipo `TreinosPlano` na próxima rodada do 03. (2) A lis…
+- **DEC-901** (2026-12-20): **ADR-0078 nos apps: a saúde começa pelo fim do treino, a alimentação pelo diário.** Na saúde, web, Android e iPhone trocam primeiro a janela de 30 s do fim do treino (sessão salva ou descartada, treino em andamento, treino e plano atualizados) pela leitura até a versão; as outras telas da saúde passam depois, uma d…
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
 
@@ -183,7 +277,7 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 
 | Regra | Texto |
 |---|---|
-| `RN-SAU-TREINO-006` | Uma **sessão** registra: treino, data e hora, duração em minutos (opcional) e, por exercício, as **séries realizadas** (carga e repetições ou duração; opcional no registro rápido, obrigatória por série na execução guiada, `RN-SAU-EXECUCAO-003`). A sessão guarda o nome do treino e dos exercícios de quando foi feita; editar ou excluir o treino depois não altera as sessões. "Feito há N dias" vem da sessão mais recente. |
+| `RN-SAU-TREINO-006` | Uma **sessão** registra: treino, data e hora, duração em minutos (opcional) e, por exercício, as **séries realizadas** (carga e repetições ou duração; opcional no registro rápido, obrigatória por série na execução guiada, `RN-SAU-EXECUCAO-003`). A sessão guarda o nome do treino e dos exercícios de quando foi feita; editar ou excluir o treino depois não altera as sessões. "Feito há N dias" vem da sessão mais recente. **Registro rápido** (pedido de 2026-12-15, TRE-02): no detalhe do treino, "Registrar como feito" grava uma sessão sem séries, com data e hora (padrão: agora; nem no futuro, nem mais de 30 dias atrás) e duração (padrão: a estimada, `RN-SAU-TREINO-015`); conta para "feito há" e avança o plano de treino como a sessão guiada (`RN-SAU-TREINO-010`). Com uma sessão guiada aberta do mesmo treino, o registro rápido não é oferecido. |
 
 Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/03-saude-e-exercicios/capacidades/treinos/regras-de-negocio/README.md).
 
@@ -200,6 +294,9 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 | C01 Registrar sessão | cobre | Mockado, Screenshot, E2E | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-007.test.tsx` |
 | C02 Sessão com ajustes | provável N/A | Mockado, E2E | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-007.test.tsx` |
 | C03 Dependente com conta vinculada | provável N/A | Mockado, E2E | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-007.test.tsx` |
+| C04 Registro rápido sem a execução (pedido de 2026-12-15, TRE-02) | cobre | Mockado, Screenshot, E2E | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-007.test.tsx` |
+| C05 Registro rápido de um dia anterior | cobre | Mockado, E2E | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-007.test.tsx` |
+| C06 Treino em andamento | provável N/A | Mockado | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-007.test.tsx` |
 
 "Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-SAU-TREINO-007] <título do cenário>`, para `grep -r RF-SAU-TREINO-007 codigo/` achar todos.
 
@@ -215,31 +312,43 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 
 | Tipo | Artefato | Hash |
 |---|---|---|
-| RF | `RF-SAU-TREINO-007` | `72bc46379e04772b` |
+| RF | `RF-SAU-TREINO-007` | `e07939191d83b36b` |
 | Cenário | `Dependente com conta vinculada` | `84641f626d453c8d` |
 | Cenário | `Registrar sessão` | `801775200c7e9e38` |
+| Cenário | `Registro rápido de um dia anterior` | `8cf67d1be75dc5ae` |
+| Cenário | `Registro rápido sem a execução (pedido de 2026-12-15, TRE-02)` | `e082f8218f2f2e1a` |
 | Cenário | `Sessão com ajustes` | `071259ad5b9ca3c4` |
-| RN | `RN-SAU-TREINO-006` | `057fb60592f31d1b` |
+| Cenário | `Treino em andamento` | `46962bf8e984f59d` |
+| RN | `RN-SAU-TREINO-006` | `5361cd5673bacc10` |
 | Contrato | `codigo/contratos/health/commands/DeleteWorkoutSession.v1.json` | `fb318efc16e94d88` |
 | Contrato | `codigo/contratos/health/commands/LogWorkoutSession.v1.json` | `bbbe8c0f90365315` |
 | Contrato | `codigo/contratos/health/commands/UpdateWorkoutSession.v1.json` | `c45b44340c17990e` |
 | Contrato | `codigo/contratos/health/events/WorkoutSessionCompleted.v1.json` | `c84a0edbc907edb6` |
 | Contrato | `codigo/contratos/health/events/WorkoutSessionDeleted.v1.json` | `37fb3402e792b0b3` |
 | Contrato | `codigo/contratos/health/events/WorkoutSessionUpdated.v1.json` | `c4d23a7fcf1f6865` |
-| Tela | `saude-e-exercicios/ResumoTreino` | `2da0fd57333fdc76` |
+| Tela | `saude-e-exercicios/ResumoTreino` | `caf2074fbc05d718` |
+| Tela | `saude-e-exercicios/TreinosPlano` | `6f5c63e830a0f215` |
 | Componente | `ActionDock` | `d67f7589857e9fd0` |
+| Componente | `Avatar` | `6401c9f0d21fa338` |
+| Componente | `Badge` | `ee6d5a9ea892e214` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
 | Componente | `Button` | `14619664fcc3d575` |
-| Componente | `Card` | `b02205848c0fef54` |
+| Componente | `Card` | `45548f5420e11dbb` |
 | Componente | `Checkbox` | `ea5728feccf3b51b` |
+| Componente | `Chip` | `7b4bc821aeb40fc0` |
+| Componente | `EmptyState` | `e81b481a75b072a7` |
 | Componente | `Field` | `d52ff7b13a7cc200` |
 | Componente | `IconButton` | `9f61e15a74322502` |
+| Componente | `ListItem` | `e28783b7588ad6d2` |
 | Componente | `MuscleMap` | `e811b723aa42df93` |
 | Componente | `NavigationRail` | `6018bfc482d1154d` |
+| Componente | `SegmentedControl` | `7abe6fd2d73d2460` |
+| Componente | `SetRow` | `7ca14cadeb36cf5c` |
 | Componente | `Sheet` | `3bc0c698c67722db` |
 | Componente | `Snackbar` | `40edabe787a2d1cc` |
 | Componente | `StatGroup` | `cc5cce7564c42049` |
 | Componente | `StepProgress` | `31f512198ce7e7a4` |
+| Componente | `TabBar` | `09a5d97222cbf08e` |
 | Componente | `TopBar` | `b587f4f3dccd38b7` |
 <!-- gerado:fim -->
 
@@ -261,3 +370,6 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-17 | base alterada; status implementada → a atualizar | Componente `StepProgress` (novo); Tela `saude-e-exercicios/ResumoTreino` (2d363f83→2da0fd57) |
 | 2026-12-17 | base alterada | Contrato `codigo/contratos/health/commands/LogWorkoutSession.v1.json` (b2ab416b→bbbe8c0f); Contrato `codigo/contratos/health/commands/UpdateWorkoutSession.v1.json` (5e8f9786→c45b4434) |
 | 2026-12-17 | base alterada | Componente `ActionDock` (8b6041c4→d67f7589); Componente `NavigationRail` (4feab192→6018bfc4); Componente `Sheet` (d93df143→3bc0c698) |
+| 2026-12-18 | base alterada | Componente `Card` (b0220584→45548f54) |
+| 2026-12-19 | base alterada | Tela `saude-e-exercicios/ResumoTreino` (2da0fd57→caf2074f) |
+| 2026-12-19 | base alterada | Cenário `Registro rápido de um dia anterior` (novo); Cenário `Registro rápido sem a execução (pedido de 2026-12-15, TRE-02)` (novo); Cenário `Treino em andamento` (novo); Componente `Avatar` (novo); Componente `Badge` (novo); Componente `Chip` (novo); Componente `EmptyState` (novo); Componente `ListItem` (novo); Componente `SegmentedControl` (novo); Componente `SetRow` (novo); Componente `TabBar` (novo); RF `RF-SAU-TREINO-007` (72bc4637→e0793919); RN `RN-SAU-TREINO-006` (057fb605→5361cd56); Tela `saude-e-exercicios/TreinosPlano` (novo) |

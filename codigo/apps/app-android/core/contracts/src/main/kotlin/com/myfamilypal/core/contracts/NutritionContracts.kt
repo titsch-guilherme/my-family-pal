@@ -267,6 +267,11 @@ data class WeeklyMenuDto(
 /** QRY-LookupFoodByBarcode (RF-ALI-ALIMENTO-002, -008; RF-ALI-DIARIO-004). */
 @Serializable data class BarcodeLookupDto(val foodId: String? = null, val canCreate: Boolean)
 
+/** QRY-GetMenuSetupGuide (RF-ALI-CARDAPIO-013, RN-ALI-CARDAPIO-014): `step` is `targets` | `breakfast` | `lunch_dinner` | `snack`. */
+@Serializable data class MenuGuideStepDto(val step: String, val done: Boolean, val count: Int, val required: Int, val memberId: String? = null)
+@Serializable data class MenuSetupGuideDto(val visible: Boolean, val completedSteps: Int = 0, val steps: List<MenuGuideStepDto> = emptyList())
+@Serializable data class DismissMenuSetupGuideBody(val familyId: String)
+
 object NutritionContracts {
     private fun q(name: String) = ApiPaths.query(ServiceSlug.Nutrition, 1, name)
     private fun c(name: String) = ApiPaths.command(ServiceSlug.Nutrition, 1, name)
@@ -307,4 +312,6 @@ object NutritionContracts {
     val approveWeeklyMenu = c("ApproveWeeklyMenu")
     val duplicateMeal = c("DuplicateMeal")
     val duplicateWeeklyMenu = c("DuplicateWeeklyMenu")
+    val getMenuSetupGuide = q("GetMenuSetupGuide")
+    val dismissMenuSetupGuide = c("DismissMenuSetupGuide")
 }

@@ -7,7 +7,7 @@ import Testing
     @Test("[RF-INI-ATALHO-002] C01 as opções são as seções de cada destino e os destinos sem seções, na ordem do membro")
     func options() {
         let ids = HomeShortcuts.options([.home, .assistant, .nutrition, .health, .family]).map(\.id)
-        #expect(ids == ["assistant", "nutrition/menu", "nutrition/diary", "nutrition/recipes", "nutrition/foods",
+        #expect(ids == ["assistant", "nutrition/diary", "nutrition/menu", "nutrition/recipes", "nutrition/foods",
                         "health/workouts", "health/goals", "health/measurements", "family"])
     }
 

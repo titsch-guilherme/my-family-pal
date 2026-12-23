@@ -58,7 +58,15 @@ class GoalsViewModel @Inject constructor(useCases: HealthUseCases) : HealthViewM
     }
 
     /** "Criar objetivo de <medida>" on a measure: the creation opens on the values, from the latest entry (RF-SAU-PROGRESSO-005 C02). */
+    override fun onReactivated(goalId: String) {
+        _tab.value = GoalStatus.Active
+    }
+
     override fun onRefreshed() {
+        // Without closed goals the status control is gone: a closed tab left selected would show an empty list with no
+        // way back (DIV-226).
+        val s = ready()
+        if (s != null && _tab.value != GoalStatus.Active && s.goalsOf(selectedMember(s).id).none { it.status != GoalStatus.Active }) _tab.value = GoalStatus.Active
         val measureId = GoalFromMeasure.take() ?: return
         val form = if (measureId == WEIGHT) GoalForm(type = GoalType.BodyWeight) else GoalForm(type = GoalType.BodyMeasure, measureId = measureId)
         toValues(form)
@@ -169,8 +177,9 @@ class GoalsViewModel @Inject constructor(useCases: HealthUseCases) : HealthViewM
         val s = ready() ?: return
         val form = _create.value ?: return
         val metric = metricOf(form) ?: return
-        val initial = parseDecimal(form.initial, locale)
-        val target = parseDecimal(form.target, locale)
+        // Typed in the unit of whoever uses the app, kept in kg or cm (RN-SAU-PROGRESSO-012).
+        val initial = parseDecimal(form.initial, locale)?.let { metric.toStored(it) }
+        val target = parseDecimal(form.target, locale)?.let { metric.toStored(it) }
         val errors = buildMap {
             if (!GoalRules.isValidValue(initial)) put("initial", HealthErrors.VALUE_NOT_POSITIVE)
             if (!GoalRules.isValidValue(target)) put("target", HealthErrors.VALUE_NOT_POSITIVE)

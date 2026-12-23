@@ -4,7 +4,7 @@ status: gerado
 rf: RF-IA-TREINO-003
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/acompanhamento-de-treino]
 afeta: [servico-saude, api-agente, app-android, app-ios, web-app]
-atualizado: 2026-12-17
+atualizado: 2026-12-22
 ---
 
 # RF-IA-TREINO-003 — Registrar a série por toque, por fala ou por texto

@@ -25,7 +25,7 @@ body { margin: 0; background: var(--mfp-color-neutro-300); font-family: var(--mf
 <body>
 <header class="pv-head">
   <h1>Chip</h1>
-  <p>Filtros, escolhas rápidas e sugestões do assistente. Selecionado = abeto claro com marca de seleção.</p>
+  <p>Filtros, escolhas rápidas, filtros removíveis e sugestões do assistente. Selecionado = abeto claro com marca de seleção.</p>
 </header>
 <main class="pv">
   <section class="pv-theme mfp-app" data-theme="light" aria-label="Tema claro">
@@ -65,6 +65,15 @@ body { margin: 0; background: var(--mfp-color-neutro-300); font-family: var(--mf
           <button class="mfp-chip" type="button" role="radio" aria-checked="true"><svg class="mfp-chip__check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Peso</button>
           <button class="mfp-chip" type="button" role="radio" aria-checked="false"><svg class="mfp-chip__check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Cintura</button>
           <button class="mfp-chip" type="button" role="radio" aria-checked="false"><svg class="mfp-chip__check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Percentual de gordura</button>
+        </div>
+      </div>
+      <div class="pv-group">
+        <h3>Removível (mfp-chip--removable): filtros escolhidos abaixo da busca</h3>
+        <div class="pv-row" role="group" aria-label="Filtros ativos">
+          <button class="mfp-chip mfp-chip--removable" type="button" aria-label="Tirar o filtro Costas">Costas<span class="mfp-chip__remove" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7l10 10M17 7 7 17"/></svg></span></button>
+          <button class="mfp-chip mfp-chip--removable" type="button" aria-label="Tirar o filtro Halteres">Halteres<span class="mfp-chip__remove" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7l10 10M17 7 7 17"/></svg></span></button>
+          <button class="mfp-chip mfp-chip--removable is-hover" type="button" aria-label="Tirar o filtro Barra">Barra<span class="mfp-chip__remove" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7l10 10M17 7 7 17"/></svg></span></button>
+          <button class="mfp-chip mfp-chip--removable is-focus" type="button" aria-label="Tirar o filtro Peito">Peito<span class="mfp-chip__remove" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7l10 10M17 7 7 17"/></svg></span></button>
         </div>
       </div>
     </div>

@@ -14,6 +14,7 @@ import { EQUIPMENT, MUSCLES, type DoneSet, type Equipment, type Exercise, type E
 import { CREATED_RETRIES, CREATED_RETRY_MS, DumbbellIcon, ExerciseArt, LoadState, SearchIcon, TrashIcon, EditIcon, keys, memberParam, useCommand, useHousehold, useMember, withParams, WorkoutsTopBar } from './library-common.tsx';
 import { doneSets, dot, equipment, exerciseMeta, kg, list, logType, longDate, lowerFirst, muscle, num, setsLine, shortDate } from './library-format.ts';
 import { muscleMapLabels } from './plan-sheets.tsx';
+import { loadUnitLabel, useLoadUnit } from './load-unit.ts';
 import { t } from './texts.ts';
 
 const ROOT = routes.workouts.root();
@@ -239,12 +240,12 @@ export function LibraryPage() {
                 {ctx.swap ? (
                   <label className="mfp-list-item__content bl-pick" htmlFor={`bl-swap-${e.exerciseId}`} style={{ cursor: 'pointer' }}>
                     <span className="mfp-list-item__title">{e.name}</span>
-                    <span className="mfp-list-item__meta">{exerciseMeta(e)}</span>
+                    <span className="mfp-list-item__meta">{exerciseMeta(e, { perSide: true })}</span>
                   </label>
                 ) : (
                   <Link className="mfp-list-item__content" to={detailHref(e.exerciseId)} style={{ textDecoration: 'none', color: 'inherit' }}>
                     <span className="mfp-list-item__title">{e.name}</span>
-                    <span className="mfp-list-item__meta">{exerciseMeta(e)}</span>
+                    <span className="mfp-list-item__meta">{exerciseMeta(e, { perSide: true })}</span>
                   </Link>
                 )}
                 <span className="mfp-list-item__trailing" style={{ display: 'flex', gap: 10, alignItems: 'center' }}>
@@ -453,6 +454,8 @@ const heroLabel = () => t.exercises.illustrationLabel;
 
 /** Detalhe do exercício (RF-SAU-EXERCICIO-002): illustration, facts, muscles, steps, the disclaimer and the last time. */
 export function ExerciseDetailPage() {
+  // Loads in the unit of whoever uses the app; re-renders when it changes (RN-SAU-EXECUCAO-016).
+  useLoadUnit();
   const uc = useLibraryUseCases();
   const { exerciseId = '' } = useParams();
   const household = useHousehold();
@@ -594,6 +597,8 @@ const metricValue = (h: ExerciseHistoryItem, m: Metric): number | null =>
 
 /** Histórico do exercício (RF-SAU-EXERCICIO-005) e recordes (-006), of any member the viewer may see. */
 export function ExerciseHistoryPage() {
+  // Loads in the unit of whoever uses the app; re-renders when it changes (RN-SAU-EXECUCAO-016).
+  useLoadUnit();
   const toSession = useSessionBack();
   const uc = useLibraryUseCases();
   const { exerciseId = '' } = useParams();
@@ -647,7 +652,7 @@ export function ExerciseHistoryPage() {
                   <span className="mfp-list-item__content">
                     <span className="mfp-list-item__title">{dot(longDate(h.performedAt), h.workoutName ?? t.workouts.freeWorkout)}</span>
                     {/* The unit is said once, on the most recent session (prototype). */}
-                    <span className="mfp-list-item__meta">{dot(pair && i === 0 ? `${doneSets(h.sets)} ${t.exercises.unitPerDumbbell(t.health.unitKg)}` : doneSets(h.sets), h.note ? t.health.noteRef(h.note) : null)}</span>
+                    <span className="mfp-list-item__meta">{dot(pair && i === 0 ? `${doneSets(h.sets)} ${t.exercises.unitPerDumbbell(loadUnitLabel())}` : doneSets(h.sets), h.note ? t.health.noteRef(h.note) : null)}</span>
                   </span>
                 </div>
               </li>

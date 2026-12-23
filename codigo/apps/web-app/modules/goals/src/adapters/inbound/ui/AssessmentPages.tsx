@@ -8,9 +8,9 @@ import { useEffect, useState, type FormEvent } from 'react';
 import { useNavigate, useParams } from 'react-router';
 import { useGoalsUseCases, useProtoState } from '../../../di/goals-dependencies.tsx';
 import { ADULT_AGE, ageOn, entryKey, latestAdultBirthDate, parseDecimal, type AssessmentProtocolId, type HealthProfileChanges, type Household, type Sex } from '../../../domain/health.ts';
-import { BODY_FAT, CATALOG, activeMeasures, isSkinfoldProtocol, measureById, protocolById, rangeOf, unitSymbol } from '../../../domain/measures.ts';
+import { BODY_FAT, CATALOG, activeMeasures, isSkinfoldProtocol, measureById, protocolById, rangeOf } from '../../../domain/measures.ts';
 import { GoalsDateField, HealthTopBar, LoadState, TrashIcon, memberQuery, useMemberParam } from './common.tsx';
-import { formatDate, formatValue, howToOf, inputNumber, lowerFirst, measureName, skinfoldTitle } from './format.ts';
+import { formatDate, formatValue, howToOf, inputNumber, lowerFirst, measureName, shownSymbol, skinfoldTitle, toStored, useUnitsChoice } from './format.ts';
 import { useCommand, useGoals, useHealthProfile, useHistory, useHousehold } from './state.ts';
 import { t } from './texts.ts';
 
@@ -76,6 +76,7 @@ function protoSetup(proto: string | null) {
 
 /** /measurements/assessment — a new body assessment. */
 export function AssessmentPage() {
+  useUnitsChoice();
   const household = useHousehold();
   const [paramMember] = useMemberParam(household.data);
   const proto = useProtoState();
@@ -119,9 +120,14 @@ export function AssessmentPage() {
   const protocol = protocolId ? protocolById(protocolId) : undefined;
   const measureIds = protocol ? protocol.measures : Object.keys(values);
   const estimates = !!protocolId && isSkinfoldProtocol(protocolId) && !dependent;
-  const parsed = measureIds.map((id) => ({ id, value: parseDecimal(values[id] ?? '') }));
-  const errorOf = (id: string) => {
+  // Typed in the unit of whoever uses the app, kept in cm (RN-SAU-PROGRESSO-012); skinfolds stay in mm.
+  const storedOf = (id: string): number | null => {
     const v = parseDecimal(values[id] ?? '');
+    return v === null ? null : toStored(v, measureById(id)?.unit ?? '');
+  };
+  const parsed = measureIds.map((id) => ({ id, value: storedOf(id) }));
+  const errorOf = (id: string) => {
+    const v = storedOf(id);
     const range = rangeOf(id);
     if (v === null) return null;
     if (v <= 0) return t.progress.errorPositive;
@@ -186,7 +192,7 @@ export function AssessmentPage() {
         id={`f-${id}`}
         label={measureName(id)}
         inputMode="decimal"
-        unit={unitSymbol(m?.unit ?? '')}
+        unit={shownSymbol(m?.unit ?? '')}
         value={values[id] ?? ''}
         onChange={(e) => setValues({ ...values, [id]: e.target.value })}
         help={howToOf(m)}
@@ -355,6 +361,7 @@ export function AssessmentPage() {
 
 /** /measurements/assessment/:assessmentId — what an assessment recorded, with the estimated body fat. */
 export function AssessmentResultPage() {
+  useUnitsChoice();
   const { assessmentId } = useParams();
   const household = useHousehold();
   const [member] = useMemberParam(household.data);

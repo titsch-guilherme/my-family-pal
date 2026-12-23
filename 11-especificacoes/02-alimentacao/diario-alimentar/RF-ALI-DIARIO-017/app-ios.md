@@ -7,8 +7,8 @@ rf: RF-ALI-DIARIO-017
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/diario-alimentar/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [app-ios]
-base: c534b696b1152d0a
-atualizado: 2026-12-18
+base: a0d0a01d9d1aafae
+atualizado: 2026-12-23
 ---
 
 # RF-ALI-DIARIO-017 · app-ios — Adicionar vários alimentos de uma vez
@@ -207,12 +207,12 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Juntar e registrar` | `0bade830d828132b` |
 | RN | `RN-ALI-DIARIO-018` | `b4aecc38e989944d` |
 | Contrato | `codigo/contratos/nutrition/commands/LogFood.v1.json` | `3cbc3a0d4493ae13` |
-| Contrato | `codigo/contratos/nutrition/queries/ListRecentAndFavoriteItems.v1.json` | `d3b8888e6294401e` |
-| Tela | `alimentacao/AdicionarAlimento` | `20a8dae28b756153` |
+| Contrato | `codigo/contratos/nutrition/queries/ListRecentAndFavoriteItems.v1.json` | `57197c7635f8cfa3` |
+| Tela | `alimentacao/AdicionarAlimento` | `e9bbd91c51d50c47` |
 | Componente | `ActionDock` | `d67f7589857e9fd0` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
 | Componente | `Button` | `14619664fcc3d575` |
-| Componente | `Chip` | `e8dd6477845bc4e8` |
+| Componente | `Chip` | `7b4bc821aeb40fc0` |
 | Componente | `EmptyState` | `e81b481a75b072a7` |
 | Componente | `EnergySummaryCompact` | `b9fbf30b430c0ebe` |
 | Componente | `Field` | `d52ff7b13a7cc200` |
@@ -226,7 +226,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Componente | `Sheet` | `3bc0c698c67722db` |
 | Componente | `Snackbar` | `40edabe787a2d1cc` |
 | Componente | `TopBar` | `b587f4f3dccd38b7` |
-| Fluxo | `alimentacao/01-registrar-no-diario` | `13ded2057ccde397` |
+| Fluxo | `alimentacao/01-registrar-no-diario` | `c4a3e8c30653c7fc` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -247,4 +247,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-16 | base alterada | Componente `ActionDock` (8b6041c4→d67f7589); Componente `Sheet` (d93df143→3bc0c698) |
 | 2026-12-17 | base alterada | Componente `NavigationRail` (4feab192→6018bfc4) |
 | 2026-12-18 | base alterada | Tela `alimentacao/AdicionarAlimento` (b75fabfb→20a8dae2) |
-| 2026-12-18 | base alterada | Contrato `codigo/contratos/nutrition/commands/LogFood.v1.json` (f8bab0cf→3cbc3a0d) |
+| 2026-12-22 | base alterada | Componente `Chip` (e8dd6477→7b4bc821); Fluxo `alimentacao/01-registrar-no-diario` (13ded205→c4a3e8c3); Tela `alimentacao/AdicionarAlimento` (20a8dae2→e9bbd91c) |
+| 2026-12-23 | base alterada | Contrato `codigo/contratos/nutrition/commands/LogFood.v1.json` (f8bab0cf→3cbc3a0d); Contrato `codigo/contratos/nutrition/queries/ListRecentAndFavoriteItems.v1.json` (d3b8888e→57197c76) |

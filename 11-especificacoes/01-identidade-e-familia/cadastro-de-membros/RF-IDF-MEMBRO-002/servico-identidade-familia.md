@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-IDF-MEMBRO-002-servico-identidade-familia
-status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-IDF-MEMBRO-002
 componente: servico-identidade-familia
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/cadastro-de-membros/historias-de-usuario, 10-revisoes-de-requisitos/01-identidade-e-familia]
 afeta: [servico-identidade-familia]
-base: c9c0ffe63de904a4
-atualizado: 2026-12-09
+base: 2bb9047db5279291
+atualizado: 2026-12-19
 ---
 
 # RF-IDF-MEMBRO-002 · servico-identidade-familia — Perfil do dependente
@@ -80,7 +80,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RF | `RF-IDF-MEMBRO-002` | `8214285795f8c44c` |
 | Cenário | `Conteúdo do perfil` | `54c88ad8b048b840` |
 | RN | `RN-IDF-MEMBRO-005` | `5d7b906bb180b129` |
-| Contrato | `codigo/contratos/family/queries/GetMemberProfile.v1.json` | `4c12e8e393560f1b` |
+| Contrato | `codigo/contratos/family/queries/GetMemberProfile.v1.json` | `9803632076c0fa6e` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -96,3 +96,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-08 | criada | gerada a partir do RF aprovado |
 | 2026-12-09 | status a fazer → implementada |  |
 | 2026-12-09 | status implementada → implementada |  |
+| 2026-12-19 | base alterada; status implementada → a atualizar | Contrato `codigo/contratos/family/queries/GetMemberProfile.v1.json` (4c12e8e3→98036320) |

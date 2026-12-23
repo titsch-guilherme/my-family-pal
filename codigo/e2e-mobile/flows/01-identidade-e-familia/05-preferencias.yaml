@@ -1,0 +1,144 @@
+appId: ${APP_ID}
+name: "[RF-IDF-MEMBRO-008][RF-IDF-MEMBRO-011][RF-IDF-MEMBRO-012] 05 preferências"
+tags:
+  - 01-identidade-e-familia
+  - and
+onFlowComplete:
+  - runScript: ../../scripts/limpeza.js
+---
+# Jornada 05 — Preferências e zona de perigo (módulo 01, r27 e r28). Caixa preta contra dev (ADR-0066): uma conta de
+# teste vazia cria a família, abre Preferências pelo próprio perfil, troca as unidades e o idioma e volta ao padrão.
+# App `dev`, API e Cognito de dev; nada simulado. Só no Android por enquanto: no iPhone o idioma é trocado nos Ajustes
+# do sistema (RN-IDF-MEMBRO-016), e a tela chega com o PR do iPhone.
+#
+# Cobre (requisito · caso), como registra a matriz de cobertura do módulo:
+#   RF-IDF-MEMBRO-008 · C03 Zona de perigo separa as ações que apagam ou tiram o acesso
+#   RF-IDF-MEMBRO-011 · C02 Escolher o idioma no Android e no web; C05 Voltar ao idioma do sistema
+#   RF-IDF-MEMBRO-012 · C02 Modo simples; C03 Modo granular
+# E abre Personalizar navegação de dentro de Preferências (IDF-P-25, r27).
+
+# Pré-voo: conta de teste vazia; entra, aceita os termos e cria a família.
+- runScript:
+    file: ../../scripts/pre-voo.js
+    env:
+      NOME: "Rui Teste"
+- runFlow: ../../subflows/abrir-app.yaml
+- runFlow:
+    file: ../../subflows/entrar-conta-de-teste.yaml
+    env:
+      EMAIL: ${output.conta.email}
+      SENHA: ${output.conta.senha}
+- extendedWaitUntil:
+    visible: "Aceitar e criar conta"
+    timeout: 30000
+- tapOn: "Aceitar e criar conta"
+- extendedWaitUntil:
+    visible: "Criar família"
+    timeout: 30000
+- tapOn: "Criar família"
+
+# Seu perfil: Preferências depois das ações da conta e, por último, a zona de perigo com o que cada ação apaga.
+- runFlow:
+    file: ../../subflows/abrir-proprio-perfil.yaml
+    env:
+      NOME: "Rui Teste"
+- scrollUntilVisible:
+    element: "Excluir conta"
+    direction: DOWN
+- assertVisible: "ZONA DE PERIGO|Zona de perigo"
+- assertVisible: "Você é o único adulto: sair exclui a família e todos os dados dela."
+- assertVisible:
+    text: "Excluir conta"
+    below: "Preferências"
+- takeScreenshot: ${PLAT}-e2e-05-zona-de-perigo
+
+# Preferências: Idioma, Unidades e Personalizar navegação, sem botão de salvar.
+- tapOn: "Preferências"
+- extendedWaitUntil:
+    visible: "Valem para você, em todos os seus aparelhos."
+    timeout: 15000
+- assertVisible: "Idioma do sistema · Português \\(Brasil\\)"
+- assertVisible: "Internacional \\(kg, cm, g\\)"
+- assertVisible:
+    text: "Personalizar navegação"
+    below: "Unidades"
+- takeScreenshot: ${PLAT}-e2e-05-preferencias
+
+# Unidades: Imperial muda os quatro grupos; depois, uma unidade por tipo de medida; por fim, de volta ao Internacional.
+- tapOn: "Unidades"
+- extendedWaitUntil:
+    visible: "Imperial \\(EUA\\)"
+    timeout: 10000
+- tapOn: "Imperial \\(EUA\\)"
+- runFlow: ../../subflows/voltar.yaml
+- extendedWaitUntil:
+    visible: "Imperial \\(EUA\\) \\(lb, in, oz\\)"
+    timeout: 10000
+- tapOn: "Unidades"
+- waitForAnimationToEnd
+- tapOn: "Personalizar por tipo de medida"
+- extendedWaitUntil:
+    visible: "Carga dos treinos"
+    timeout: 10000
+- takeScreenshot: ${PLAT}-e2e-05-unidades-granular
+- tapOn: "Internacional"
+- runFlow: ../../subflows/voltar.yaml
+- extendedWaitUntil:
+    visible: "Internacional \\(kg, cm, g\\)"
+    timeout: 10000
+
+# A escolha é da conta: fechar e abrir o app de novo mantém o que a conta guardou.
+- tapOn: "Unidades"
+- waitForAnimationToEnd
+- tapOn: "Imperial \\(EUA\\)"
+- runFlow: ../../subflows/voltar.yaml
+- stopApp
+- launchApp
+- runFlow:
+    file: ../../subflows/abrir-proprio-perfil.yaml
+    env:
+      NOME: "Rui Teste"
+- scrollUntilVisible:
+    element: "Preferências"
+    direction: DOWN
+- tapOn: "Preferências"
+- extendedWaitUntil:
+    visible: "Imperial \\(EUA\\) \\(lb, in, oz\\)"
+    timeout: 20000
+
+# Idioma: English (US) vale na hora, com o idioma por app do sistema; "Idioma do sistema" volta ao português.
+- tapOn: "Idioma"
+# A folha sobe animada: o toque no meio da subida cai fora da opção.
+- waitForAnimationToEnd
+- tapOn: "English \\(US\\)"
+# A tela volta já em inglês, com a folha aberta (agora "Language"); fechar a folha mostra a tela por trás.
+- extendedWaitUntil:
+    visible: "System language"
+    timeout: 20000
+- runFlow: ../../subflows/voltar.yaml
+- extendedWaitUntil:
+    visible: "Preferences"
+    timeout: 10000
+- assertVisible: "Imperial \\(US\\) \\(lb, in, oz\\)"
+- takeScreenshot: ${PLAT}-e2e-05-ingles
+- tapOn: "Language"
+- waitForAnimationToEnd
+- tapOn: "System language"
+- extendedWaitUntil:
+    visible: "Idioma do sistema"
+    timeout: 20000
+- runFlow: ../../subflows/voltar.yaml
+- extendedWaitUntil:
+    visible: "Preferências"
+    timeout: 10000
+- assertVisible: "Idioma do sistema · Português \\(Brasil\\)"
+
+# Personalizar navegação abre de dentro de Preferências.
+- tapOn: "Personalizar navegação"
+- extendedWaitUntil:
+    visible: "Arraste para mudar a ordem. O Início fica sempre em primeiro."
+    timeout: 15000
+- runFlow: ../../subflows/voltar.yaml
+- extendedWaitUntil:
+    visible: "Valem para você, em todos os seus aparelhos."
+    timeout: 15000

@@ -1,3 +1,4 @@
+import type { AggregateVersion } from '@mfp/contracts';
 import type { Actor, CommandOutput, IdempotencyContext } from '@mfp/service-kit';
 import { ConflictError, DomainError, ForbiddenError } from '@mfp/service-kit/errors';
 import { Draft, type Change } from '../domain/draft.ts';
@@ -70,7 +71,7 @@ const run = async <R>(deps: CommandDeps, envelope: CommandEnvelope, plan: Plan<R
     const draft = new Draft({ now: deps.clock.now(), newId: () => deps.ids.next() }, before.leaving ?? before.family, before.users);
     const result = plan.apply(draft, before);
     const change = draft.change();
-    const output = plan.output(result, change);
+    const output = withVersions(plan.output(result, change), change);
     try {
       await deps.repo.commit({
         before,
@@ -91,6 +92,21 @@ const run = async <R>(deps: CommandDeps, envelope: CommandEnvelope, plan: Plan<R
       }
     }
   }
+};
+
+/**
+ * The aggregates the command changed, with the version each one reached (ADR-0078): the family, the family it left in
+ * the same transaction and the accounts. The client sends the version back as `minVersion` on the next read.
+ */
+export const versionsOf = (change: Change): AggregateVersion[] => [
+  ...(change.family ? [{ aggregateId: change.family.familyId, version: change.family.version }] : []),
+  ...(change.otherFamilies ?? []).flatMap(({ after }) => (after ? [{ aggregateId: after.familyId, version: after.version }] : [])),
+  ...change.users.map((user) => ({ aggregateId: user.userId, version: user.version })),
+];
+
+const withVersions = (output: CommandOutput, change: Change): CommandOutput => {
+  const versions = versionsOf(change);
+  return versions.length > 0 ? { ...output, versions } : output;
 };
 
 const load = async (repo: IdentityRepository, userId: string, familyId: string | undefined, leaving = false): Promise<Snapshot> => {
@@ -179,9 +195,12 @@ export const createCommandHandlers = (deps: CommandDeps) => {
         output: (result) => ({ aggregateId: result.userId, result }),
       }),
 
-    /** CMD-UpdateMyPreferences (ADR-0070): the account owner only, never the assistant (`x-assistant.exposed: false`). */
+    /**
+     * CMD-UpdateMyPreferences (ADR-0070): the account owner only, by themself or through the assistant
+     * (`update_my_preferences`, ADR-0082 §4); always their own account, never another member's.
+     */
     updateMyPreferences: (envelope: CommandEnvelope, body: PreferencesUpdate) => {
-      if (envelope.actor.type !== 'user') {
+      if (envelope.actor.type !== 'user' && envelope.actor.type !== 'assistant') {
         throw new ForbiddenError('Preferences are changed by the user themself.', 'user-required');
       }
       return run(deps, envelope, {

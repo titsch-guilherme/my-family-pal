@@ -1,0 +1,23 @@
+appId: ${APP_ID}
+name: abrir a nova avaliação corporal a partir de Medidas
+---
+# No Android "Registrar medida" abre a Nova avaliação; no iPhone ela abre o peso, e a avaliação tem o botão
+# "Nova avaliação" no cartão "Avaliação corporal".
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - tapOn: "Registrar medida"
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      # Com várias medidas, o cartão fica embaixo, atrás da barra de abas: rola até ele aparecer inteiro.
+      - scrollUntilVisible:
+          element: "Nova avaliação"
+          direction: DOWN
+          centerElement: true
+      - tapOn: "Nova avaliação"
+- extendedWaitUntil:
+    visible: "PASSO 1 DE 2.*"
+    timeout: 15000

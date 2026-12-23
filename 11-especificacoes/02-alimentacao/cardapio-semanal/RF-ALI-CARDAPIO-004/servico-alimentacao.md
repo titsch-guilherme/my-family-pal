@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-ALI-CARDAPIO-004-servico-alimentacao
-status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: Thread Implementar módulo de alimentação
 rf: RF-ALI-CARDAPIO-004
 componente: servico-alimentacao
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/cardapio-semanal/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [servico-alimentacao]
-base: 95810be3c74accd5
-atualizado: 2026-12-13
+base: 4d07e832cf525e33
+atualizado: 2026-12-22
 ---
 
 # RF-ALI-CARDAPIO-004 · servico-alimentacao — Ajustar uma refeição
@@ -24,7 +24,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-12-r07 (2026-12-13) |
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-19-r18 (2026-12-19) |
 | Auditoria de prontidão do RF | ✅ | sem falhas |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 2 publicados |
 | Pré-requisito do componente | ⚠️ | Gerar o serviço com `node scripts/new-service.ts servico-alimentacao nutrition` em `codigo/servicos/servicos-cqrs` (ADR-0033); hoje só existe o README. |
@@ -52,7 +52,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 |---|---|
 | `RN-ALI-CARDAPIO-003` | O cardápio tem, por dia, as refeições **café da manhã, almoço, lanche da tarde e jantar** (nomes de `RN-INI-RESUMO-003`; corrigido em 2026-12-12, `DIV-011`) e, opcional, o **lanche da noite** (en-US "Late-night snack"); uma refeição tem uma ou mais receitas. As refeições em que a receita se aplica (uma ou mais, `RN-ALI-RECEITA-002`) definem onde ela entra: Café da manhã → café da manhã; Almoço e jantar → almoço e jantar; Lanches → lanche da tarde e lanche da noite. Ao gerar, o usuário pode escolher quais refeições planejar (padrão: as quatro primeiras; o lanche da noite só quando escolhido). |
 | `RN-ALI-CARDAPIO-004` | **Porções por membro:** cada membro **com meta** recebe uma fração de porção por refeição, calculada pelo app em passos de 0,25 entre 0,5 e 3. Membro sem meta come 1 porção e não entra no cálculo. O usuário pode alterar a porção manualmente; gerar de novo descarta as porções manuais (`RN-ALI-CARDAPIO-002`). |
-| `RN-ALI-CARDAPIO-009` | Ajustar uma refeição (trocar receita, adicionar, remover, mudar porções) recalcula as porções automáticas e a cobertura do dia. Receita de categoria incompatível com a refeição é permitida com aviso. |
+| `RN-ALI-CARDAPIO-009` | Ajustar uma refeição (trocar receita, adicionar, remover, mudar porções) recalcula a cobertura do dia. **Trocar uma receita** sugere, para cada membro, a porção da nova receita que **mantém as calorias** da porção que ele tinha da receita trocada, arredondada aos passos de `RN-ALI-CARDAPIO-004`; a porção sugerida pode ser mudada e conta como automática até o membro mudá-la. Adicionar uma receita usa as porções automáticas. Receita de categoria incompatível com a refeição é permitida com aviso. (troca que mantém as calorias decidida em 2026-12-16, DEC-526) |
 
 Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/02-alimentacao/capacidades/cardapio-semanal/regras-de-negocio/README.md).
 
@@ -83,13 +83,13 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 
 | Tipo | Artefato | Hash |
 |---|---|---|
-| RF | `RF-ALI-CARDAPIO-004` | `f03d36fc7967b561` |
+| RF | `RF-ALI-CARDAPIO-004` | `a3aa467054ee6680` |
 | Cenário | `Ajustar porção manualmente` | `93411381724af695` |
 | Cenário | `Receita de categoria incompatível` | `4aacca37539b30e9` |
-| Cenário | `Trocar a receita` | `e04cb96c00feefe2` |
+| Cenário | `Trocar a receita` | `e214f69df7efead6` |
 | RN | `RN-ALI-CARDAPIO-003` | `5c931e970310a599` |
 | RN | `RN-ALI-CARDAPIO-004` | `620dd7cd6ce6f044` |
-| RN | `RN-ALI-CARDAPIO-009` | `be72b1021ef6c93d` |
+| RN | `RN-ALI-CARDAPIO-009` | `518088d7764cb1c5` |
 | Contrato | `codigo/contratos/nutrition/commands/UpdateMenuMeal.v1.json` | `2f932aa7056e35ef` |
 | Contrato | `codigo/contratos/nutrition/events/WeeklyMenuUpdated.v1.json` | `f5bce5987cfa1fcc` |
 <!-- gerado:fim -->
@@ -107,3 +107,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-12 | criada | gerada a partir do RF aprovado |
 | 2026-12-12 | base alterada | Cenário `Receita de categoria incompatível` (2d9cbe8c→4aacca37) |
 | 2026-12-13 | status a fazer → em implementação | Thread Implementar módulo de alimentação |
+| 2026-12-22 | base alterada; status em implementação → a atualizar | Cenário `Trocar a receita` (e04cb96c→e214f69d); RF `RF-ALI-CARDAPIO-004` (f03d36fc→a3aa4670); RN `RN-ALI-CARDAPIO-009` (be72b102→518088d7) |

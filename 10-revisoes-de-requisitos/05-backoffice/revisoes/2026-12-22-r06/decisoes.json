@@ -1,0 +1,91 @@
+{
+ "formato": "mfp-revisao/1",
+ "modulo": "05-backoffice",
+ "rodada": "2026-12-22-r06",
+ "gerado_em": "2026-12-22T09:07:24",
+ "exportado_em": "2026-12-22T18:50:24Z",
+ "revisor": "Guilherme",
+ "comentario_geral": "Aprovado na thread \"Liberar MCP do assistente para membros\" em 2026-12-22 18:50 UTC (\"ambos aprovados\", em resposta às rodadas 04 r08 e 05 r06 do ADR-0084, com as três perguntas da r08 pela recomendação).",
+ "itens": {
+  "MOD:05-backoffice": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "28abe7d4fd3d1c4c",
+   "tipo": "MOD",
+   "id": "MOD-BKO",
+   "titulo": "05-backoffice"
+  },
+  "RF:RF-BKO-MCPMEM-001": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "c9972a0e35c54828",
+   "tipo": "RF",
+   "id": "RF-BKO-MCPMEM-001",
+   "titulo": "Liberar o MCP para um membro"
+  },
+  "RF:RF-BKO-MCPMEM-002": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "f6cfc2eb4e04e741",
+   "tipo": "RF",
+   "id": "RF-BKO-MCPMEM-002",
+   "titulo": "Retirar o MCP de um membro"
+  },
+  "RF:RF-BKO-MCPMEM-003": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "a5f7c1cdcb8220e2",
+   "tipo": "RF",
+   "id": "RF-BKO-MCPMEM-003",
+   "titulo": "Ver quem tem acesso ao MCP"
+  },
+  "CAP:acesso-mcp-de-membros": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "3667711587752a14",
+   "tipo": "CAP",
+   "id": "CAP-BKO-MCPMEM",
+   "titulo": "acesso-mcp-de-membros"
+  },
+  "ART:catalogo-de-textos": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "7781df9e974da883",
+   "tipo": "ART",
+   "id": "ART-TEXTOS",
+   "titulo": "Catálogo de textos dos apps"
+  },
+  "CT:RF-BKO-MCPMEM-001": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "b46c4ef99d16afd3",
+   "tipo": "CT",
+   "id": "RF-BKO-MCPMEM-001 · casos de teste",
+   "titulo": "Liberar o MCP para um membro"
+  },
+  "CT:RF-BKO-MCPMEM-002": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "cf64024244337089",
+   "tipo": "CT",
+   "id": "RF-BKO-MCPMEM-002 · casos de teste",
+   "titulo": "Retirar o MCP de um membro"
+  },
+  "CT:RF-BKO-MCPMEM-003": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "be68063af6df729b",
+   "tipo": "CT",
+   "id": "RF-BKO-MCPMEM-003 · casos de teste",
+   "titulo": "Ver quem tem acesso ao MCP"
+  },
+  "ADR:ADR-0084": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "75f9c0d329af1deb",
+   "tipo": "ADR",
+   "id": "ADR-0084",
+   "titulo": "Servidor MCP para membros: componente próprio, acesso liberado membro a membro e token derivado"
+  }
+ }
+}

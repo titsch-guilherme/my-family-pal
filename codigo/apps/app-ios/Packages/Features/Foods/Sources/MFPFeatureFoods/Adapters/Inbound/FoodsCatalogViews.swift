@@ -134,7 +134,7 @@ struct FoodDetailView: View {
                 FoodsDock(title: T.foodsAddToFamily, busy: model.busy) { Task { if await model.addToFamily() { onBack() } } }
             }
         }
-        .overlay { if model.sheet, let c { actions(c) } }
+        .mfpSheet(isPresented: model.sheet) { if let c { actions(c) } }
         .mfpDialog(isPresented: $model.confirmDelete) { deleteDialog }
         .task { await model.load() }
     }
@@ -316,8 +316,8 @@ struct FoodFormView: View {
         } dock: {
             if model.content != nil { FoodsDock(title: T.commonSave, busy: model.busy) { save() } }
         }
-        .overlay {
-            if picking, let c = model.content {
+        .mfpSheet(isPresented: picking) {
+            if let c = model.content {
                 PickerSheet(label: T.foodsCategory, value: c.form.category, options: categoryOptions, pick: { v in model.edit { $0.category = v } }, close: { picking = false })
             }
         }
@@ -456,10 +456,8 @@ struct FoodMeasuresView: View {
                 }
             }
         }
-        .overlay {
-            if picking {
-                PickerSheet(label: T.nutritionMeasure, value: model.kind, options: kindOptions, pick: { model.kind = $0 }, close: { picking = false })
-            }
+        .mfpSheet(isPresented: picking) {
+            PickerSheet(label: T.nutritionMeasure, value: model.kind, options: kindOptions, pick: { model.kind = $0 }, close: { picking = false })
         }
         .task { await model.load() }
     }

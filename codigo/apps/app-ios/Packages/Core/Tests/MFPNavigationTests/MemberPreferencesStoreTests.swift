@@ -24,6 +24,7 @@ import Testing
             saved.append(update)
         }
         func setFailures(_ n: Int) { failures = n }
+        func setRemote(_ r: MemberPreferences) { remote = r }
     }
 
     private func store(_ storage: MemoryStorage? = nil, retry: Duration = .seconds(60)) -> MemberPreferencesStore {
@@ -69,6 +70,46 @@ import Testing
         #expect(!after.pending)
     }
 
+    @Test("[RF-APP-NAV-010] C01 abrir o app logo depois de o serviço aceitar mantém a nova ordem até a leitura do serviço mostrá-la")
+    func acceptedSurvivesALaggingRead() async {
+        let storage = MemoryStorage()
+        // The service accepts the change, but its read model has not caught up yet.
+        let backend = Backend()
+        let before = store(storage)
+        await before.configure(backend, member: "u-1").value
+        await before.update(navigationOrder: .set(["assistant", "nutrition"])).value
+        #expect(!before.pending)
+        #expect(storage.data["u-1"] == nil)
+        #expect(storage.data[MemberPreferencesStore.sentEntry("u-1")] != nil)
+        // The app opens again and reads the service before its read model has the change.
+        let after = store(storage)
+        let reading = after.configure(backend, member: "u-1")
+        #expect(after.preferences.navigationOrder?.value == ["assistant", "nutrition"])
+        await reading.value
+        #expect(after.preferences.navigationOrder?.value == ["assistant", "nutrition"])
+        // Once the read shows it, the device forgets it.
+        await backend.setRemote(MemberPreferences(navigationOrder: Timed(["assistant", "nutrition"], at: "2026-12-08T12:00:00.000Z")))
+        await after.refresh()
+        #expect(after.preferences.navigationOrder?.value == ["assistant", "nutrition"])
+        #expect(storage.data[MemberPreferencesStore.sentEntry("u-1")] == nil)
+    }
+
+    @Test("[RF-APP-NAV-010] C01 a ordem aceita guardada no aparelho perde para uma mudança mais nova de outro aparelho")
+    func acceptedLosesToANewerRead() async {
+        let storage = MemoryStorage()
+        let backend = Backend()
+        let s = store(storage)
+        await s.configure(backend, member: "u-1").value
+        await s.update(navigationOrder: .set(["health"])).value
+        await backend.setRemote(MemberPreferences(navigationOrder: Timed(["family"], at: "2026-12-08T13:00:00Z")))
+        let after = store(storage)
+        await after.configure(backend, member: "u-1").value
+        #expect(after.preferences.navigationOrder?.value == ["family"])
+        #expect(storage.data[MemberPreferencesStore.sentEntry("u-1")] == nil)
+        after.configure(nil, member: nil)
+        #expect(storage.data.values.isEmpty)
+    }
+
     @Test("[RF-APP-NAV-010] C08 outro membro não herda, e sair da conta apaga o que não foi enviado")
     func perMember() async {
         let storage = MemoryStorage()
@@ -104,5 +145,67 @@ import Testing
         let body = try #require(await backend.saved.last)
         let json = try #require(String(data: try JSONEncoder().encode(body), encoding: .utf8))
         #expect(json.contains("\"value\":null"))
+    }
+
+    @Test("[RF-APP-DADOS-005] C01 Preferência sem conexão: a ordem e o aviso dispensado valem na hora e vão ao serviço quando a conexão volta")
+    func offlineChangeAppliesAndGoesLater() async {
+        let backend = Backend(failures: 100)
+        let s = store()
+        await s.configure(backend, member: "u-1").value
+        await s.update(navigationOrder: .set(["assistant", "health"])).value
+        await s.update(dismissNotice: "first-steps").value
+        #expect(s.preferences.navigationOrder?.value == ["assistant", "health"])
+        #expect(s.preferences.isDismissed("first-steps"))
+        #expect(s.pending)
+        #expect(await backend.saved.isEmpty)
+        await backend.setFailures(0)
+        await s.retry()
+        let sent = await backend.saved
+        #expect(sent.count == 1)
+        #expect(sent.first?.navigationOrder?.value == ["assistant", "health"])
+        #expect(sent.first?.notices.map(\.key) == ["first-steps"])
+        #expect(!s.pending)
+    }
+
+    /// The service as two devices see it: it keeps the latest change of each field (ADR-0070).
+    private actor SharedService: PreferencesBackend {
+        var kept: MemberPreferences
+        var online: Bool
+        init(kept: MemberPreferences = MemberPreferences(), online: Bool = true) { self.kept = kept; self.online = online }
+        func set(online: Bool) { self.online = online }
+        func set(kept: MemberPreferences) { self.kept = kept }
+        func load() async throws -> MemberPreferences { try check(); return kept }
+        func save(_ update: PreferencesUpdate) async throws { try check(); kept = kept.applying(update) }
+        private func check() throws { if !online { throw URLError(.notConnectedToInternet) } }
+    }
+
+    @Test("[RF-APP-DADOS-005] C02 Conflito de preferência entre aparelhos: vale a mudança mais recente, não a que chegou por último")
+    func latestChangeWins() async {
+        let service = SharedService(online: false)
+        let phone = store()
+        await phone.configure(service, member: "u-1").value
+        await phone.update(navigationOrder: .set(["family"])).value
+        // Ten minutes later, on the computer, which has a connection.
+        await service.set(kept: MemberPreferences(navigationOrder: Timed(["health"], at: "2026-12-08T12:10:00Z")))
+        await service.set(online: true)
+        await phone.retry()
+        await phone.refresh()
+        #expect(await service.kept.navigationOrder?.value == ["health"])
+        #expect(phone.preferences.navigationOrder?.value == ["health"])
+        #expect(!phone.pending)
+    }
+
+    @Test("[RF-APP-DADOS-005] C02 Conflito de preferência entre aparelhos: a mudança feita sem conexão vale quando é a mais recente")
+    func offlineChangeWinsWhenLatest() async {
+        let service = SharedService(kept: MemberPreferences(navigationOrder: Timed(["health"], at: "2026-12-08T11:50:00Z")))
+        let phone = store()
+        await phone.configure(service, member: "u-1").value
+        await service.set(online: false)
+        await phone.update(navigationOrder: .set(["family"])).value
+        await service.set(online: true)
+        await phone.retry()
+        await phone.refresh()
+        #expect(await service.kept.navigationOrder?.value == ["family"])
+        #expect(phone.preferences.navigationOrder?.value == ["family"])
     }
 }

@@ -7,8 +7,8 @@ rf: RF-ALI-ALIMENTO-001
 componente: servico-alimentacao
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-alimentos/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [servico-alimentacao]
-base: a7bea15b78ca12a4
-atualizado: 2026-12-18
+base: 930b640f4497f976
+atualizado: 2026-12-23
 ---
 
 # RF-ALI-ALIMENTO-001 · servico-alimentacao — Buscar alimento por nome
@@ -24,7 +24,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-12-r07 (2026-12-13) |
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-19-r18 (2026-12-19) |
 | Auditoria de prontidão do RF | ✅ | sem falhas |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 1 publicados |
 | Pré-requisito do componente | ⚠️ | Gerar o serviço com `node scripts/new-service.ts servico-alimentacao nutrition` em `codigo/servicos/servicos-cqrs` (ADR-0033); hoje só existe o README. |
@@ -67,6 +67,7 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 | C01 Busca encontra itens do catálogo base e da família | provável N/A | Unitário | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-alimento-001.test.ts` |
 | C02 Busca sem resultado | cobre | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-alimento-001.test.ts` |
 | C03 Busca curta demais | provável N/A | Unitário | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-alimento-001.test.ts` |
+| C04 Favoritos primeiro no Adicionar alimento (decidido em 2026-12-18, DEC-742) | provável N/A | Unitário | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-alimento-001.test.ts` |
 
 "Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-ALI-ALIMENTO-001] <título do cenário>`, para `grep -r RF-ALI-ALIMENTO-001 codigo/` achar todos.
 
@@ -82,14 +83,15 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 
 | Tipo | Artefato | Hash |
 |---|---|---|
-| RF | `RF-ALI-ALIMENTO-001` | `9922dc281abb55a1` |
+| RF | `RF-ALI-ALIMENTO-001` | `a3b393f6f190d25c` |
 | Cenário | `Busca curta demais` | `651d5ab7c64f10f7` |
 | Cenário | `Busca encontra itens do catálogo base e da família` | `e5df137646406fdc` |
 | Cenário | `Busca sem resultado` | `60afebe51f0e1275` |
+| Cenário | `Favoritos primeiro no Adicionar alimento (decidido em 2026-12-18, DEC-742)` | `b903ba2a7ec2a1f2` |
 | RN | `RN-ALI-ALIMENTO-001` | `7eb8e5bff4fed9cd` |
 | RN | `RN-ALI-ALIMENTO-007` | `c708f7431c9453f6` |
 | RN | `RN-ALI-ALIMENTO-012` | `e28eee5fdee080a2` |
-| Contrato | `codigo/contratos/nutrition/queries/SearchFoods.v1.json` | `0dafa5bd3c8fb968` |
+| Contrato | `codigo/contratos/nutrition/queries/SearchFoods.v1.json` | `a656e74fefed95c9` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -107,4 +109,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-13 | status a fazer → em implementação | thread Implementar módulo de alimentação |
 | 2026-12-13 | base alterada; status em implementação → a atualizar | Contrato `codigo/contratos/nutrition/queries/SearchFoods.v1.json` (b917e689→4e589120) |
 | 2026-12-13 | status a atualizar → em implementação | thread Implementar módulo de alimentação |
-| 2026-12-18 | base alterada; status em implementação → a atualizar | Contrato `codigo/contratos/nutrition/queries/SearchFoods.v1.json` (4e589120→0dafa5bd); RN `RN-ALI-ALIMENTO-007` (98c21af4→c708f743) |
+| 2026-12-22 | base alterada; status em implementação → a atualizar | Cenário `Favoritos primeiro no Adicionar alimento (decidido em 2026-12-18, DEC-742)` (novo); RF `RF-ALI-ALIMENTO-001` (9922dc28→a3b393f6) |
+| 2026-12-23 | base alterada | Contrato `codigo/contratos/nutrition/queries/SearchFoods.v1.json` (4e589120→a656e74f); RN `RN-ALI-ALIMENTO-007` (98c21af4→c708f743) |

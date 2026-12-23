@@ -1,0 +1,18 @@
+appId: ${APP_ID}
+name: levar o foco ao nome do objetivo pelo "Próximo" do teclado (iPhone)
+---
+# With the number pad open, "Criar objetivo" floats above the keyboard, over the name field, and the form cannot be
+# scrolled to clear it (2026-12-18: a touch on the field landed on the action, or on nothing). The number pad has a
+# "Próximo" bar now: it takes the focus from the target to the next field, the name, the way a person moves on.
+- tapOn: "Próximo"
+- waitForAnimationToEnd
+# If "Próximo" stopped at the deadline first, one more takes it to the name.
+- runFlow:
+    when:
+      notVisible: "space|espaço|Espaço"
+    commands:
+      - tapOn: "Próximo"
+      - waitForAnimationToEnd
+- extendedWaitUntil:
+    visible: "space|espaço|Espaço"
+    timeout: 5000

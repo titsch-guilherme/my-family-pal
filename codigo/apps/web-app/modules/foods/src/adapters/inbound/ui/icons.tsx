@@ -21,6 +21,8 @@ export const HeartIcon = icon('M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 1
 export const TrashIcon = icon('M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3');
 export const BoltIcon = icon('M13 3L5 14h6l-1 7 8-11h-6z');
 export const PlusIcon = icon('M12 5v14M5 12h14');
+export const CopyIcon = icon('M8 8h11v12H8zM5 16V4h11');
+export const RestoreIcon = icon('M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7');
 
 /** Triangle of the restriction warnings (Banner `warning` with the allergen), as in Alimentos, AdicionarAlimento and Receitas. */
 export const WARNING_PATH = 'M12 9v4M12 16.5v.5M10.3 4.2 2.6 18a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 4.2a2 2 0 0 0-3.4 0z';

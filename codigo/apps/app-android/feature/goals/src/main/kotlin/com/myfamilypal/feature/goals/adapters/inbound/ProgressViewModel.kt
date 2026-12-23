@@ -182,7 +182,7 @@ class ProgressViewModel @Inject constructor(useCases: HealthUseCases) : HealthVi
     fun saveRecord() {
         val s = ready() ?: return
         val sheet = _sheet.value as? ProgressSheet.Record ?: return
-        val value = parseDecimal(sheet.form.value, locale)
+        val value = parseDecimal(sheet.form.value, locale)?.let { metric(s).toStored(it) }
         if (!canSave(sheet.form)) {
             _sheet.value = sheet.copy(form = sheet.form.copy(submitted = true))
             return
@@ -222,9 +222,11 @@ class ProgressViewModel @Inject constructor(useCases: HealthUseCases) : HealthVi
             _sheet.value = sheet.copy(form = sheet.form.copy(submitted = true))
             return
         }
-        val value = parseDecimal(sheet.form.value, locale)
+        val value = parseDecimal(sheet.form.value, locale)?.let { v -> ready()?.entry(sheet.entryId)?.metric?.toStored(v) ?: v }
         act(
             block = { useCases.updateEntry(sheet.entryId, value, sheet.form.date, sheet.form.note) },
+            // Read again until the entry shows the correction (DIV-225).
+            settled = { after, _ -> after.entry(sheet.entryId)?.let { it.value == value && it.date == sheet.form.date } ?: true },
             onSuccess = { _sheet.value = null },
         )
     }
@@ -246,7 +248,7 @@ class ProgressViewModel @Inject constructor(useCases: HealthUseCases) : HealthVi
     fun confirmDeleteEntry() {
         val id = _deleteEntry.value ?: return
         _deleteEntry.value = null
-        act({ useCases.deleteEntry(id) }, onFailure = { e -> e.code == HealthErrors.INITIAL_ENTRY })
+        act({ useCases.deleteEntry(id) }, onFailure = { e -> e.code == HealthErrors.INITIAL_ENTRY }, settled = { after, _ -> after.entry(id) == null })
     }
 
     override fun onGoalDeleted(goal: Goal) = emit(HealthEffect.Back)

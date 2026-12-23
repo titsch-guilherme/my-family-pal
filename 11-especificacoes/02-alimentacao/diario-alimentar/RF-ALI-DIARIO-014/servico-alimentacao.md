@@ -7,8 +7,8 @@ rf: RF-ALI-DIARIO-014
 componente: servico-alimentacao
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/diario-alimentar/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [servico-alimentacao]
-base: dedd1c79392a3cc5
-atualizado: 2026-12-13
+base: 3495faeaac28c973
+atualizado: 2026-12-23
 ---
 
 # RF-ALI-DIARIO-014 · servico-alimentacao — Resumo do dia: consumido, restante e por macro
@@ -89,7 +89,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Resumo compacto ao adicionar` | `bcc5b7961d7bc1da` |
 | Cenário | `Sem meta` | `b520b8dd9feed070` |
 | RN | `RN-ALI-DIARIO-015` | `b8319e449e1ccee2` |
-| Contrato | `codigo/contratos/nutrition/queries/GetFoodDiary.v1.json` | `e06243270f6424b9` |
+| Contrato | `codigo/contratos/nutrition/queries/GetFoodDiary.v1.json` | `dc98131e57674bd6` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -108,3 +108,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-13 | base alterada; status em implementação → a atualizar | Contrato `codigo/contratos/nutrition/queries/GetFoodDiary.v1.json` (22bc1211→422c24fb) |
 | 2026-12-13 | base alterada | Contrato `codigo/contratos/nutrition/queries/GetFoodDiary.v1.json` (422c24fb→bc16b9b0) |
 | 2026-12-13 | base alterada | Contrato `codigo/contratos/nutrition/queries/GetFoodDiary.v1.json` (bc16b9b0→e0624327) |
+| 2026-12-22 | base alterada | Contrato `codigo/contratos/nutrition/queries/GetFoodDiary.v1.json` (e0624327→29cc985d) |
+| 2026-12-23 | base alterada | Contrato `codigo/contratos/nutrition/queries/GetFoodDiary.v1.json` (29cc985d→dc98131e) |

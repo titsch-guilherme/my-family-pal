@@ -23,9 +23,9 @@ import {
   type Member,
   type ProgressEntry,
 } from '../../../domain/health.ts';
-import { BODY_FAT, BODY_WEIGHT, activeMeasures, groupName, measureById, skinfoldSites, unitSymbol } from '../../../domain/measures.ts';
+import { BODY_FAT, BODY_WEIGHT, activeMeasures, groupName, measureById, skinfoldSites } from '../../../domain/measures.ts';
 import { ChartIcon, ChevronIcon, GoalProgress, GoalsDateField, HealthHeader, HealthTopBar, LoadState, SeriesChart, TrashIcon, goalValue, memberQuery, overlineFor, useMemberParam } from './common.tsx';
-import { formatDate, formatDelta, formatTimeOf, localDateOf, formatValue, howToOf, inputNumber, lowerFirst, measureName, subjectName } from './format.ts';
+import { formatDate, formatDelta, formatTimeOf, localDateOf, formatValue, howToOf, inputNumber, lowerFirst, measureName, shownSymbol, subjectName, toStored, useUnitsChoice } from './format.ts';
 import { DeleteGoalDialog, GoalActionsSheet } from './GoalsPage.tsx';
 import { useAssessments, useCommand, useGoal, useHistory, useHousehold, useMeasuresOverview } from './state.ts';
 import { t } from './texts.ts';
@@ -207,7 +207,9 @@ function RecordSheet(props: {
   const [note, setNote] = useState('');
   const [busy, setBusy] = useState(false);
   const [touched, setTouched] = useState(!!props.initial);
-  const parsed = parseDecimal(value);
+  const typed = parseDecimal(value);
+  // Typed in the unit of whoever uses the app, kept in kg or cm (RN-SAU-PROGRESSO-012).
+  const parsed = typed === null ? null : toStored(typed, props.unit);
   const errors = validateEntry({ value: parsed, date, measureId: props.measureId }, props.today);
   const range = props.measureId && measureById(props.measureId)?.group === 'skinfold';
   const valueError = touched && errors.value ? (errors.value === 'range' && range ? t.assessment.rangeError(2, 80) : t.progress.errorPositive) : undefined;
@@ -243,7 +245,7 @@ function RecordSheet(props: {
             </select>
           </div>
         ) : null}
-        <Field label={props.label} inputMode="decimal" unit={unitSymbol(props.unit)} value={value} onChange={(e) => { setValue(e.target.value); setTouched(true); }} help={props.help} error={valueError} />
+        <Field label={props.label} inputMode="decimal" unit={shownSymbol(props.unit)} value={value} onChange={(e) => { setValue(e.target.value); setTouched(true); }} help={props.help} error={valueError} />
         <div className="mfp-field-row">
           <GoalsDateField label={t.progress.date} value={date} today={props.today} max={props.today} shortcuts="record" onChange={(next) => { setDate(next); setTouched(true); }} error={errors.date ? t.progress.errorFutureDate : undefined} />
         </div>
@@ -266,7 +268,8 @@ function EntrySheet(props: { readonly entry: ProgressEntry; readonly series: Ser
   const [note, setNote] = useState(entry.note ?? '');
   const [busy, setBusy] = useState(false);
   const start = !!entry.isGoalInitial && !!series.goal;
-  const parsed = parseDecimal(value);
+  const typed = parseDecimal(value);
+  const parsed = typed === null ? null : toStored(typed, entry.unit);
   const errors = validateEntry({ value: parsed, date, measureId: series.measureId }, props.today);
   const author = memberOf(series.household, entry.createdBy);
   const time = entry.createdAt ? formatTimeOf(entry.createdAt) : null;
@@ -295,7 +298,7 @@ function EntrySheet(props: { readonly entry: ProgressEntry; readonly series: Ser
             {t.progress.entryMeta(author.memberId === series.household.viewerMemberId ? t.health.memberYou : author.displayName, formatDate(entry.createdAt ? localDateOf(entry.createdAt) : entry.date), time)}
           </p>
         ) : null}
-        <Field label={series.title} inputMode="decimal" unit={unitSymbol(entry.unit)} value={value} onChange={(e) => setValue(e.target.value)} error={errors.value ? t.progress.errorPositive : undefined} />
+        <Field label={series.title} inputMode="decimal" unit={shownSymbol(entry.unit)} value={value} onChange={(e) => setValue(e.target.value)} error={errors.value ? t.progress.errorPositive : undefined} />
         <GoalsDateField label={t.progress.date} value={date} today={props.today} max={props.today} shortcuts="record" onChange={setDate} error={errors.date ? t.progress.errorFutureDate : undefined} />
         {start ? null : <Field label={t.health.note} optionalLabel={t.common.optional} value={note} onChange={(e) => setNote(e.target.value)} maxLength={200} />}
         <div className="mfp-goals-sheet-dock" data-sheet-actions>
@@ -457,7 +460,7 @@ function SeriesScreen(props: { readonly series: Series; readonly overline: strin
       <Dialog
         open={overlay?.kind === 'reached'}
         alert={false}
-        title={overlay?.kind === 'reached' ? t.goals.reachedTitle(goalValue(overlay.goal, overlay.value, true)) : ''}
+        title={overlay?.kind === 'reached' ? t.goals.reachedTitle(goalValue(overlay.goal, overlay.goal.targetValue, true)) : ''}
         body={overlay?.kind === 'reached' ? t.goals.reachedBody(overlay.goal.title) : ''}
         onClose={() => setOverlay(null)}
         actions={
@@ -490,6 +493,7 @@ function SeriesScreen(props: { readonly series: Series; readonly overline: strin
 
 /** /goals/:goalId — the goal's progress (Progresso, estado objetivo and the states over it). */
 export function GoalProgressPage() {
+  useUnitsChoice();
   const { goalId } = useParams();
   const household = useHousehold();
   const goal = useGoal(goalId);
@@ -506,6 +510,7 @@ export function GoalProgressPage() {
 
 /** /measurements/:measureId — the history of a measure; without an active goal it suggests one (RF-SAU-PROGRESSO-005). */
 export function MeasurePage() {
+  useUnitsChoice();
   const { measureId } = useParams();
   const household = useHousehold();
   const [member] = useMemberParam(household.data);
@@ -542,6 +547,7 @@ export function MeasurePage() {
 
 /** /measurements — Medidas: latest value of each measure, grouped, and the body assessment card. */
 export function MeasurementsPage() {
+  useUnitsChoice();
   const household = useHousehold();
   const [member] = useMemberParam(household.data);
   const overview = useMeasuresOverview(member?.memberId);

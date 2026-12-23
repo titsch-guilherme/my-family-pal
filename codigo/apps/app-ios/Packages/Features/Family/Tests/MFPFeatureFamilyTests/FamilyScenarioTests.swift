@@ -383,7 +383,7 @@ private func code(_ block: () async throws -> Void) async -> String? {
         model.name = "Rafa"
         guard case let .shared(share)? = await model.submit() else { Issue.record("esperava compartilhar"); return }
         let url = try #require(share.url)
-        #expect(share.message == "Guilherme convidou você para a família no My Family Pal. Toque para entrar: \(url.absoluteString)")
+        #expect(share.message == "Guilherme convidou você para a família Família de Guilherme no My Family Pal. Toque para entrar: \(url.absoluteString)")
         // Só existe o convite pendente; a pessoa ainda não recebeu nada (o envio é pelo app que ela escolher na folha).
         let rafa = try #require(try await list(w).members.first { $0.displayName == "Rafa" })
         #expect(rafa.status == .pending)

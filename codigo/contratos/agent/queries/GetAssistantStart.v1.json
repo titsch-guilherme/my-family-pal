@@ -13,6 +13,7 @@
       "RF-IA-CONVERSA-006",
       "RF-IA-CONVERSA-012",
       "RF-IA-CONVERSA-014",
+      "RF-IA-CONVERSA-018",
       "RF-IA-TREINO-001"
     ]
   },
@@ -37,14 +38,20 @@
           "enum": [
             "available",
             "limit_reached",
+            "paused",
             "unavailable"
           ],
-          "description": "Disponibilidade do assistente para este usuário."
+          "description": "Disponibilidade do assistente para este usuário. `paused`: pausado pela equipe, e vem antes dos outros avisos (RN-IA-CONVERSA-023)."
         },
         "limitResetsOn": {
           "type": "string",
           "format": "date",
           "description": "Dia em que o limite mensal volta (só com `limit_reached`)."
+        },
+        "pausedUntil": {
+          "type": "string",
+          "format": "date",
+          "description": "Dia em que o assistente volta (só com `paused` e pausa com prazo)."
         },
         "actingAs": {
           "type": "object",

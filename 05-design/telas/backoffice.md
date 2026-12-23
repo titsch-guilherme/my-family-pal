@@ -3,7 +3,7 @@ id: TELAS-BKO
 status: aprovado
 deriva_de: [01-requisitos-funcionais/05-backoffice, 05-design/design-system, 05-design/design-system/componentes, 03-arquitetura/01-sistema/02-decisoes-adr/0060-identidade-dos-operadores-sso-passkey-e-mfa, 03-arquitetura/01-sistema/02-decisoes-adr/0061-api-de-gestao-contrato-unico-espelho-administrativo-e-lotes]
 afeta: [web-admin-app]
-atualizado: 2026-12-13
+atualizado: 2026-12-22
 ---
 
 # Telas do backoffice v1
@@ -37,11 +37,11 @@ Abra `http://localhost:8000/telas/3-aprovado/backoffice/Busca/Busca.dc.html`. Pa
 |---|---|---|---|---|
 | 1 | [Entrar](3-aprovado/backoffice/Entrar/README.md) | Login com passkey, primeiro acesso, código do autenticador, recuperação, autorização do cliente MCP, reautenticação, sessão encerrada | 8 | RF-BKO-ACESSO-001 a -005, -008; RF-BKO-MCP-001 |
 | 2 | [Busca](3-aprovado/backoffice/Busca/README.md) | Busca de usuários e famílias com filtros | 4 | RF-BKO-VISAO-001; RF-BKO-ACESSO-007 |
-| 3 | [FichaUsuario](3-aprovado/backoffice/FichaUsuario/README.md) | Conta, família, linha do tempo e as ações sobre a conta (bloquear, encerrar sessões, exportar, excluir) | 9 | RF-BKO-VISAO-002, -006; RF-BKO-ACAO-001, -003, -007, -008, -009 |
+| 3 | [FichaUsuario](3-aprovado/backoffice/FichaUsuario/README.md) | Conta, família, linha do tempo e as ações sobre a conta (bloquear, encerrar sessões, exportar, excluir, liberar e retirar o MCP) | 16 | RF-BKO-VISAO-002, -006; RF-BKO-ACAO-001, -003, -007, -008, -009; RF-BKO-MCPMEM-001, -002 |
 | 4 | [FichaFamilia](3-aprovado/backoffice/FichaFamilia/README.md) | Membros, dados por módulo com revelação, uso do assistente e exceção de teto, ações sobre a família e os membros | 14 | RF-BKO-VISAO-003 a -005; RF-BKO-ACAO-002, -004 a -006, -009; RF-BKO-USOIA-003, -005 |
 | 5 | [Catalogo](3-aprovado/backoffice/Catalogo/README.md) | Catálogo base, ficha do item com versões, correção pela tela, sugestões das famílias | 5 | RF-BKO-CATBASE-001, -005, -006, -008 |
 | 6 | [Lotes](3-aprovado/backoffice/Lotes/README.md) | Envio de arquivo, prévia com erros, aplicação, acompanhamento e desfazer | 8 | RF-BKO-CATBASE-002 a -004, -007, -008 |
-| 7 | [UsoDoAssistente](3-aprovado/backoffice/UsoDoAssistente/README.md) | Custo do mês, teto padrão, limites por pedido, exceções por família, histórico | 4 | RF-BKO-USOIA-001, -002, -004 a -006 |
+| 7 | [UsoDoAssistente](3-aprovado/backoffice/UsoDoAssistente/README.md) | Custo do mês, teto padrão, limites por pedido, exceções por família, histórico e membros com acesso ao MCP | 7 | RF-BKO-USOIA-001, -002, -004 a -006; RF-BKO-MCPMEM-003 |
 | 8 | [Trilha](3-aprovado/backoffice/Trilha/README.md) | Trilha de auditoria com filtros, detalhe e exportação | 3 | RF-BKO-AUDIT-001 a -003 |
 | 9 | [Operadores](3-aprovado/backoffice/Operadores/README.md) | Equipe, papéis, convite, desativação e clientes MCP e API | 7 | RF-BKO-ACESSO-006, -007; RF-BKO-MCP-007 |
 
@@ -71,3 +71,11 @@ Escolhas do desenho que os requisitos não fixam. Aceitas como propostas na apro
 4. **Exceção de teto em diálogo:** é a única ação de família que pede valores (teto, data, motivo), por isso usa diálogo e não InlineConfirm.
 5. **Trilha com detalhe ao lado:** em `large`, o detalhe do evento fica à direita da tabela; em `expanded`, abaixo.
 6. **Sem layout de celular:** em `compact` e `medium` o painel só mostra o aviso "Tela estreita" e uma coluna com rolagem horizontal nas tabelas. Ações irreversíveis continuam funcionando, mas o desenho não foi otimizado para toque (responde à pergunta 5 de `adaptatividade.md` junto com o DataTable compacto).
+
+### Acesso ao MCP para membros
+
+Escolhas do desenho de 2026-12-22, aprovadas na rodada r07 do módulo 05 (DEC-944).
+
+1. **Liberar e retirar na ficha do usuário:** um cartão "Acesso ao MCP", com a confirmação curta das outras ações. A ficha da família não ganha botão nenhum.
+2. **Lista na tela Uso do assistente:** uma aba "Acesso ao MCP", em vez de um destino novo na navegação. Suporte e Leitura abrem a tela para consultar essa aba.
+3. **Dependente:** o estado `mcpDependente` mostra Lia com conta vinculada. Sem conta, ela não tem ficha de usuário, e a ação não aparece.

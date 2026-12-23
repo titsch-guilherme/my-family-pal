@@ -74,8 +74,11 @@ Na `config.json` do módulo, além de `suites`, `aderencia_minima` e `excecoes_a
   existe nessas plataformas; a auditoria não cobra captura nas outras (ex.: página da landing aberta no celular).
 - `adiamentos`: `[{"rf", "telas": [...], "verificacoes": ["visual", "design", ...], "decisao": "DEC-NNN", "gatilho",
   "motivo"}]`: essas verificações do RF ficam `adiadas` até o gatilho; o RF aparece como "adiado (DEC-NNN)", que não
-  conta como completo nem como parcial e não bloqueia o gate. Na verificação `casos`, `"casos": ["C05"]` e
-  `"componentes": ["web-app"]` (opcionais) limitam o adiamento ao que a decisão cobre; o resto continua cobrado.
+  conta como completo nem como parcial. Em `casos`, `criterios`, `base`, `design` e `visual`, `"componentes":
+  ["app-ios"]` (opcional) limita o adiamento a esses componentes (em `design` e `visual`, às plataformas deles e às
+  `telas`), e em `casos` e `criterios` `"casos": ["C05"]` o limita a esses casos; o resto continua cobrado. Só o
+  adiamento limitado deixa de bloquear o `gate` naquilo que cobre (vira aviso); `componentes` numa verificação do RF
+  inteiro (`requisito`, `specs`, `registro`, `status_teste`, `execucao`) é erro de config.
 - `sem_estado_visual`: `[{"rf", "decisao": "DEC-NNN", "motivo"}]`: o protótipo aprovado diz que o RF não tem estado
   visual próprio (só comportamento, provado nos testes); a auditoria não cobra captura nem aderência dele.
 As duas só valem com a `DEC-NNN` no registro de decisões de implementação; sem ela, a entrada é ignorada e o gate bloqueia.
@@ -125,7 +128,8 @@ TELAS_DIR = "05-design/telas"
 RF_ID = re.compile(r"RF-[A-Z]+-[A-Z]+-\d{3}")
 
 JORNADAS_MOBILE, JORNADAS_WEB = "codigo/e2e-mobile", "codigo/e2e-web"
-JORNADAS = (f"{JORNADAS_MOBILE}/", f"{JORNADAS_WEB}/")
+JORNADAS_CANAIS = "codigo/e2e-channels"   # MCP e assistente, sem app (ADR-0085)
+JORNADAS = (f"{JORNADAS_MOBILE}/", f"{JORNADAS_WEB}/", f"{JORNADAS_CANAIS}/")
 COBERTURA_E2E_PY = f"{PASTA}/_ferramentas/cobertura_e2e.py"
 
 R = ""
@@ -217,6 +221,11 @@ def suites_de_jornada(mod: str, declaradas: list[dict]) -> list[dict]:
                     "fontes": [f"{JORNADAS_WEB}/{x}" for x in (f"journeys/{mod}", "support", "playwright.config.mjs")],
                     "comando": 'MFP_E2E_OUTPUT_DIR="{saida_dir}" MFP_E2E_JUNIT="{saida}" node_modules/.bin/playwright test --trace off '
                                f"journeys/{mod}/"})
+    if glob.glob(os.path.join(R, JORNADAS_CANAIS, "journeys", mod, "*.spec.mjs")):
+        out.append({"componente": "mcp-membros", "nome": "e2e", "pasta": JORNADAS_CANAIS, "requer": ["$MFP_E2E_TEST_KEY"],
+                    "fontes": [f"{JORNADAS_CANAIS}/{x}" for x in (f"journeys/{mod}", "support", "playwright.config.mjs")],
+                    "comando": 'MFP_E2E_OUTPUT_DIR="{saida_dir}" MFP_E2E_JUNIT="{saida}" node_modules/.bin/playwright test --trace off '
+                               f"journeys/{mod}/"})
     fluxos = [rr.ler(os.path.relpath(p, R)).split("\n---", 1)[0] for p in glob.glob(os.path.join(R, JORNADAS_MOBILE, "flows", mod, "*.yaml"))]
     for comp, ab in (("app-android", "and"), ("app-ios", "ios")):
         if any(f"rodar.sh {ab} {mod}" in s["comando"] for s in declaradas) or not any(re.search(rf"^\s*-\s*{ab}\s*$", f, re.M) for f in fluxos):
@@ -255,7 +264,7 @@ def cmd_testes(a) -> None:
                 shutil.rmtree(pasta_saida)
             os.makedirs(pasta_saida, exist_ok=True)
             cmd = s["comando"].replace("{saida_dir}", pasta_saida).replace("{saida}", arq)
-            publicado = sha_em_dev() if na_pasta(s["pasta"], JORNADAS_WEB) else None   # antes da rodada: o que ela abre
+            publicado = sha_em_dev() if na_pasta(s["pasta"], JORNADAS_WEB) or na_pasta(s["pasta"], JORNADAS_CANAIS) else None   # antes da rodada: o que ela abre
             print(f"▶ {s['componente']}/{s['nome']}: {cmd}")
             r = subprocess.run(cmd, shell=True, cwd=os.path.join(R, s["pasta"]), capture_output=True, text=True)
             if s.get("resultados"):   # Gradle: vários XML; junta num só
@@ -658,9 +667,21 @@ def regras_de_cobranca(mod: str) -> dict:
             erros.append(f"config.json `telas_por_plataforma` ({t['tela']}): plataforma desconhecida: {', '.join(fora)}")
             continue
         telas[t["tela"]] = t
+    conhecidos = set(val.COMPONENTES.values())
     for a in cfg.get("adiamentos", []):
-        if valida(a, "adiamentos", ("rf", "verificacoes", "decisao", "gatilho")):
-            adiamentos.setdefault(a["rf"], []).append(a)
+        if not valida(a, "adiamentos", ("rf", "verificacoes", "decisao", "gatilho")):
+            continue
+        if a.get("componentes"):
+            # `componentes` limita o adiamento só onde a verificação é por componente; numa verificação do
+            # RF inteiro, ele seria ignorado em silêncio e a decisão valeria para todas as plataformas.
+            fora = [v for v in a["verificacoes"] if v in DO_RF_INTEIRO]
+            nomes = sorted(set(a["componentes"]) - conhecidos)
+            if fora or nomes:
+                erros.append(f"config.json `adiamentos` ({a['rf']}, {a['decisao']}): "
+                             + (f"`componentes` só limita {', '.join(POR_COMPONENTE)}; {', '.join(fora)} é do RF inteiro" if fora
+                                else f"componente desconhecido: {', '.join(nomes)}"))
+                continue
+        adiamentos.setdefault(a["rf"], []).append(a)
     sem_visual = {e["rf"]: e for e in cfg.get("sem_estado_visual", []) if valida(e, "sem_estado_visual", ("rf", "decisao", "motivo"))}
     return {"telas": telas, "adiamentos": adiamentos, "sem_visual": sem_visual, "erros": erros}
 
@@ -669,7 +690,8 @@ COBERTURA_E2E = "cobertura-e2e.json"
 PLAT_DE_ABREV = {"and": "and", "ios": "ios", "web": "web", "land": "web", "admin": "admin"}
 
 
-COMP_DA_JORNADA = {"and": ("app-android",), "ios": ("app-ios",), "web": ("web-app", "landing-page")}
+COMP_DA_JORNADA = {"and": ("app-android",), "ios": ("app-ios",), "web": ("web-app", "landing-page"), "mcp-mem": ("mcp-membros",)}
+NO_PUBLICADO = ("web", "mcp-mem")   # a jornada abre o que está em dev, e não a worktree
 SEM_JORNADA = "sem jornada"
 
 
@@ -714,10 +736,10 @@ def falta_da_jornada(rid: str, plat: str, arquivo: str, testes: dict, codigo: tu
         return f"jornada `{nome}` não passou"
     if any(mudou_desde(c["sha"], [arquivo]) for c in casos):
         return f"jornada `{nome}` rodou antes da última mudança nela"
-    if plat == "web" and not all(c.get("sha_publicado") for c in casos):
+    if plat in NO_PUBLICADO and not all(c.get("sha_publicado") for c in casos):
         return f"jornada `{nome}` sem o SHA publicado em dev na rodada (rode pelo `testes`, com o `gh` autenticado)"
-    if any(mudou_desde(c["sha_publicado"] if plat == "web" else c["sha"], *codigo) for c in casos):
-        return f"jornada `{nome}` rodou contra uma versão da tela anterior à atual" + (" (publique em dev e rode de novo)" if plat == "web" else "")
+    if any(mudou_desde(c["sha_publicado"] if plat in NO_PUBLICADO else c["sha"], *codigo) for c in casos):
+        return f"jornada `{nome}` rodou contra uma versão da tela anterior à atual" + (" (publique em dev e rode de novo)" if plat in NO_PUBLICADO else "")
     return ""
 
 
@@ -726,6 +748,8 @@ def pastas_do_rf(mod: str, rid: str, cap: str, plat: str, comps: list[str] = ())
     (ex.: a navegação), o app sem os módulos de cliente. RF da landing, no web, mora na landing."""
     if plat == "web" and "landing-page" in comps and "web-app" not in comps:
         return [RAIZ_COMP["landing-page"], "codigo/pacotes/ui-web"], []
+    if plat == "mcp-mem":
+        return [RAIZ_COMP["mcp-membros"]], []
     modelo = MODULOS_PLAT.get(plat)
     if not modelo:
         return [], []
@@ -807,9 +831,83 @@ def evidencia_casos(rf: dict, crit: list[dict], caps: list[dict], e2e: dict, com
     return {"status": st, "detalhe": det, "faltas": faltas, "aprovados": aprovados, "tabela": tabela}
 
 
-def adiamento_limitado(a: dict) -> bool:
-    """O adiamento de `casos` diz quais casos ou componentes cobre, em vez do RF inteiro?"""
-    return "casos" in a["verificacoes"] and bool(a.get("casos") or a.get("componentes"))
+POR_COMPONENTE = ("casos", "criterios", "base", "design", "visual")   # onde `componentes` limita o adiamento
+DO_RF_INTEIRO = ("requisito", "specs", "registro", "status_teste", "execucao")   # onde não limita
+
+
+def adiamento_limitado(a: dict, chave: str = "casos") -> bool:
+    """O adiamento da verificação diz quais componentes (ou, em `casos` e `criterios`, quais casos) cobre, em vez do
+    RF inteiro?"""
+    if chave not in a["verificacoes"]:
+        return False
+    return bool(a.get("componentes") or (chave in ("casos", "criterios") and a.get("casos")))
+
+
+def criterio_adiado(adiamentos: list[dict], componente: str, cenario: str) -> dict | None:
+    """O adiamento limitado de `criterios` que cobre esta linha (componente e cenário `C01`), se houver."""
+    return next((a for a in adiamentos if adiamento_limitado(a, "criterios") and adiamento_cobre(a, "criterios", componente=componente)
+                 and cenario in (a.get("casos") or [cenario])), None)
+
+
+def adiamento_cobre(a: dict, chave: str, componente: str | None = None, plataforma: str | None = None,
+                    tela: str | None = None) -> bool:
+    """O adiamento cobre esta verificação neste componente (ou plataforma de interface) e nesta tela?
+
+    Sem `componentes`, cobre todos (revisão do PR 266: um adiamento só do iPhone não dispensa o Android nem o web)."""
+    if chave not in a["verificacoes"]:
+        return False
+    comps = a.get("componentes") or []
+    if componente and comps and componente not in comps:
+        return False
+    if plataforma and comps and plataforma not in {PLATAFORMAS_UI.get(c) for c in comps}:
+        return False
+    return not (tela and a.get("telas") and tela not in a["telas"])
+
+
+def onde_retoma(a: dict) -> str:
+    return f"{a['decisao']}, retoma em: {a['gatilho']}"
+
+
+def agrupar_por_decisao(arquivos: list[str], de: dict) -> dict[str, list[str]]:
+    out: dict[str, list[str]] = {}
+    for f in arquivos:
+        out.setdefault(onde_retoma(de[f]), []).append(f)
+    return out
+
+
+def adiar_base(check: dict, reval: list[dict], adiamentos: list[dict]) -> list[dict]:
+    """Tira da base a revalidar só os componentes que um adiamento limitado de `base` cobre e devolve o que continua
+    cobrado. Mudança que não diz os componentes continua cobrada; a verificação só vira `adiada` sem sobra."""
+    lim = [a for a in adiamentos if adiamento_limitado(a, "base")]
+    if not lim or not reval:
+        return reval
+    resto, cobertos = [], {}
+    for d in reval:
+        falta = []
+        for c in d.get("componentes", []):
+            a = next((a for a in lim if adiamento_cobre(a, "base", componente=val.COMPONENTES.get(c, c))), None)
+            if a:
+                cobertos.setdefault(onde_retoma(a), set()).add(c)
+            else:
+                falta.append(c)
+        if falta or not d.get("componentes"):
+            resto.append({**d, "componentes": falta})
+    if cobertos:
+        check["detalhe"] += "; adiado " + "; ".join(f"({k}) em {', '.join(sorted(v))}" for k, v in cobertos.items())
+        if not resto:
+            check["status"] = ADIADO
+    return resto
+
+
+def base_adiada(reval: list[dict], adiamentos: list[dict]) -> dict[str, str]:
+    """Componente (nome completo) → decisão, para os componentes cuja base a revalidar um adiamento limitado cobre."""
+    out = {}
+    for c in sorted({c for d in reval for c in d.get("componentes", [])}):
+        comp = val.COMPONENTES.get(c, c)
+        a = next((a for a in adiamentos if adiamento_limitado(a, "base") and adiamento_cobre(a, "base", componente=comp)), None)
+        if a:
+            out[comp] = onde_retoma(a)
+    return out
 
 
 def adiar_casos(check: dict, faltas: list[dict], adiamentos: list[dict]) -> list[dict]:
@@ -905,20 +1003,51 @@ def coletar(mod: str) -> dict:
                     ab = abrev_comp.get(c)
                     if ab and ab not in tem and not ("apps" in tem and ab in ("and", "ios", "web")):
                         sem_linha.append({"cenario": f"C{i:02d}", "titulo": titulo, "componente": c})
+        # Adiamento de `criterios` com `componentes` ou `casos` tira só essas linhas.
+        adi_rf = regras["adiamentos"].get(rid, [])
+        cid_de = {val.normalizar_titulo(t): f"C{i:02d}" for i, (t, _) in enumerate(val.cenarios_texto(rf.get("historia", "")), 1)}
+        crit_adiados: dict[tuple[str, str], dict] = {}
+        linhas_adiadas = 0
+        for l in crit:
+            passou = l["teste"].strip("` ") and (l["resultado"].lower().startswith("passou") or l["teste"].upper().startswith("N/A"))
+            chave_l = (val.COMPONENTES.get(l["componente"], l["componente"]), cid_de.get(val.normalizar_titulo(l["criterio"]), ""))
+            x = None if passou else criterio_adiado(adi_rf, *chave_l)
+            if x:
+                crit_adiados[chave_l] = x
+                linhas_adiadas += 1
+        for x_l in sem_linha:
+            x = criterio_adiado(adi_rf, x_l["componente"], x_l["cenario"])
+            if x:
+                crit_adiados[(x_l["componente"], x_l["cenario"])] = x
+        sem_linha_c = [x for x in sem_linha if (x["componente"], x["cenario"]) not in crit_adiados]
+        pendentes = len(crit) - cobertos - linhas_adiadas
+        st_crit = NA if not reg else (OK if crit and not pendentes and not sem_linha_c else (AVISO if cobertos else FALHA))
+        if st_crit == OK and crit_adiados:
+            st_crit = ADIADO
         checks.append({"chave": "criterios", "rotulo": "Critérios de aceite com teste passando (todas as plataformas)",
-                       "status": NA if not reg else (OK if crit and cobertos == len(crit) and not sem_linha else (AVISO if cobertos else FALHA)),
+                       "status": st_crit,
                        "detalhe": f"{cobertos}/{len(crit) + len(sem_linha)} linhas critério × componente"
-                       + ("; sem linha no registro: " + ", ".join(f"{x['cenario']} × {ROTULO_COMP.get(x['componente'], x['componente'])}" for x in sem_linha[:6])
-                          + ("…" if len(sem_linha) > 6 else "") + " (`auditoria_dev.py ligar`)" if sem_linha else "")})
+                       + ("; sem linha no registro: " + ", ".join(f"{x['cenario']} × {ROTULO_COMP.get(x['componente'], x['componente'])}" for x in sem_linha_c[:6])
+                          + ("…" if len(sem_linha_c) > 6 else "") + " (`auditoria_dev.py ligar`)" if sem_linha_c else "")
+                       + ("; adiado " + "; ".join(f"({k}): {', '.join(v)}" for k, v in agrupar_por_decisao(
+                           [f"{c} × {ROTULO_COMP.get(comp, comp)}" for comp, c in crit_adiados],
+                           {f"{c} × {ROTULO_COMP.get(comp, comp)}": x for (comp, c), x in crit_adiados.items()}).items())
+                          if crit_adiados else "")})
         st_teste = (reg or {}).get("fm", {}).get("status_teste", "não iniciado").split("#")[0].strip() if reg else "não iniciado"
         checks.append({"chave": "status_teste", "rotulo": "Status de teste `automatizado` ou acima",
                        "status": OK if st_teste in val.STATUS_PROVADOS else (FALHA if st_teste in ("não iniciado", "regrediu") else AVISO),
                        "detalhe": st_teste})
-        reval = resumo.get("revalidar") or []
-        checks.append({"chave": "base", "rotulo": "Base validada fechada e sem mudança depois (sem ⚠ revalidar)",
-                       "status": NA if not reg else (FALHA if reval else (OK if val.base_fechada(reg) else AVISO)),
-                       "detalhe": ("a revalidar: " + "; ".join(val.descrever_dif(d) for d in reval[:3])) if reval
-                       else ("fechada" if reg and val.base_fechada(reg) else "base ainda não fechada (`revalidar --execucao`)")})
+        reval_todo = resumo.get("revalidar") or []
+        check_base = {"chave": "base", "rotulo": "Base validada fechada e sem mudança depois (sem ⚠ revalidar)", "status": OK, "detalhe": ""}
+        reval = adiar_base(check_base, reval_todo, adi_rf)
+        if check_base["status"] != ADIADO:
+            check_base["status"] = NA if not reg else (FALHA if reval else (OK if val.base_fechada(reg) else AVISO))
+            check_base["detalhe"] = (("a revalidar: " + "; ".join(val.descrever_dif(d) for d in reval[:3])) if reval
+                                     else ("fechada" if reg and val.base_fechada(reg) else "base ainda não fechada (`revalidar --execucao`)")) \
+                + check_base["detalhe"]
+        else:
+            check_base["detalhe"] = "a revalidar só onde a decisão adiou" + check_base["detalhe"]
+        checks.append(check_base)
 
         # 7. Testes executados nesta auditoria
         exec_rf = testes["por_rf"].get(rid, {})
@@ -933,9 +1062,10 @@ def coletar(mod: str) -> dict:
         # 8. Evidência visual
         caps = [c for c in man["capturas"] if rid in c.get("rfs", [])]
         telas = [t["nome"] for t in r["telas"]]
-        adi_rf = regras["adiamentos"].get(rid, [])
         adi_vis = [x for x in adi_rf if "visual" in x["verificacoes"]]
-        telas_adiadas = {t for x in adi_vis for t in (x.get("telas") or telas)}
+
+        def tela_adiada(t: str, plat: str) -> bool:
+            return any(t in (x.get("telas") or telas) and adiamento_cobre(x, "visual", plataforma=plat) for x in adi_vis)
         faltando, dispensadas = [], []
         for plat in plats_ui:
             if telas:
@@ -944,23 +1074,25 @@ def coletar(mod: str) -> dict:
                     if regra and plat not in regra["plataformas"]:
                         dispensadas.append(f"{t} ({ROTULO_PLAT[plat]}, {regra['decisao']})")
                         continue
-                    if t in telas_adiadas:
+                    if tela_adiada(t, plat):
                         continue
                     # A captura vale para a tela com que foi comparada (`design_por_tamanho`, ex.: Família em
                     # expanded/large é o FamiliaAdaptativa, DEC-002).
                     if not any(c["plataforma"] == plat and t in (c["tela"], comp_por_arq.get(c["arquivo"], {}).get("tela")) for c in caps):
                         faltando.append(f"{t} ({ROTULO_PLAT[plat]})")
-            elif not adi_vis and not any(c["plataforma"] == plat for c in caps):
+            elif not any(adiamento_cobre(x, "visual", plataforma=plat) for x in adi_vis) and not any(c["plataforma"] == plat for c in caps):
                 faltando.append(f"qualquer tela ({ROTULO_PLAT[plat]})")
         sem_vis = regras["sem_visual"].get(rid) if not caps else None
         st_vis = NA if not plats_ui or sem_vis else (OK if not faltando else (AVISO if caps else FALHA))
-        if adi_vis and plats_ui and not faltando:
+        if any(adiamento_cobre(x, "visual", plataforma=p) for x in adi_vis for p in plats_ui) and not faltando:
             st_vis = ADIADO
         checks.append({"chave": "visual", "rotulo": "Capturas de cada tela do RF em cada plataforma",
                        "status": st_vis,
                        "detalhe": f"sem estado visual próprio ({sem_vis['decisao']}: {sem_vis['motivo']})" if sem_vis else (f"{len(caps)} captura(s)" + (f"; faltam: {', '.join(faltando[:6])}" + ("…" if len(faltando) > 6 else "") if faltando else "")
                                    + (f"; não se cobra: {', '.join(dispensadas)}" if dispensadas else "")
-                                   + ("; adiado: " + "; ".join(f"{', '.join(x.get('telas') or telas)} ({x['decisao']}, retoma em: {x['gatilho']})" for x in adi_vis) if adi_vis else ""))})
+                                   + ("; adiado: " + "; ".join(f"{', '.join(x.get('telas') or telas)}"
+                                                               + (f" em {', '.join(ROTULO_COMP.get(c, c) for c in x['componentes'])}" if x.get("componentes") else "")
+                                                               + f" ({onde_retoma(x)})" for x in adi_vis) if adi_vis else ""))})
 
         # 9. Aderência ao design (protótipo aprovado × captura da implementação)
         # `so_evidencia` no item do roteiro: nessas plataformas a captura prova o fluxo, sem nota de aderência (ex.: a
@@ -973,22 +1105,34 @@ def coletar(mod: str) -> dict:
         for c in imgs:
             por_item.setdefault((c["roteiro"], c["plataforma"]), []).append(c)
         imgs = [c for cs_item in por_item.values() for c in capturas_de_estado(cs_item)]
-        comps_d = [comp_por_arq[c["arquivo"]] for c in imgs if c["arquivo"] in comp_por_arq]
-        abaixo = [x for x in comps_d if x["status"] == "abaixo"]
-        sem_cmp = [c["arquivo"] for c in imgs if c["arquivo"] not in comp_por_arq]
-        media = sum(x["aderencia"] for x in comps_d) / len(comps_d) if comps_d else 0
         adi_des = [x for x in adi_rf if "design" in x["verificacoes"]]
-        st_des = NA if not plats_ui or sem_vis else (FALHA if abaixo or not comps_d else (AVISO if sem_cmp else OK))
-        if adi_des and plats_ui and not abaixo:
+        # Adiamento com `componentes` tira só as capturas dessas plataformas e telas; o resto continua cobrado.
+        des_lim = [x for x in adi_des if adiamento_limitado(x, "design")]
+        des_de = {c["arquivo"]: next((x for x in des_lim if adiamento_cobre(
+            x, "design", plataforma=c["plataforma"], tela=comp_por_arq.get(c["arquivo"], {}).get("tela") or c.get("tela"))), None) for c in imgs}
+        des_adiadas = [c["arquivo"] for c in imgs if des_de[c["arquivo"]]]
+        imgs_cob = [c for c in imgs if not des_de[c["arquivo"]]]
+        comps_d = [comp_por_arq[c["arquivo"]] for c in imgs if c["arquivo"] in comp_por_arq]
+        comps_cob = [comp_por_arq[c["arquivo"]] for c in imgs_cob if c["arquivo"] in comp_por_arq]
+        abaixo = [x for x in comps_cob if x["status"] == "abaixo"]
+        sem_cmp = [c["arquivo"] for c in imgs_cob if c["arquivo"] not in comp_por_arq]
+        media = sum(x["aderencia"] for x in comps_d) / len(comps_d) if comps_d else 0
+        st_des = NA if not plats_ui or sem_vis else (FALHA if abaixo or not (comps_cob or des_adiadas) else (AVISO if sem_cmp else OK))
+        if st_des == OK and des_adiadas:
+            st_des = ADIADO
+        if any(not adiamento_limitado(x, "design") for x in adi_des) and plats_ui and not abaixo:
             st_des = ADIADO
         checks.append({"chave": "design", "rotulo": f"Aderência ao protótipo ≥ {ader['limiar']:.0%} e sem divergência localizada, em cada captura",
                        "status": st_des,
-                       "detalhe": ("; ".join(f"adiado ({x['decisao']}, retoma em: {x['gatilho']})" for x in adi_des) + "; " if adi_des else "")
+                       "detalhe": ("; ".join(f"adiado ({onde_retoma(x)})" for x in adi_des if not adiamento_limitado(x, "design")) + "; "
+                                   if any(not adiamento_limitado(x, "design") for x in adi_des) else "")
                                   + ("sem comparação (`comparar-design.cjs`)" if not comps_d else
                                    f"média {media:.0%} em {len(comps_d)} comparação(ões)"
                                    + (f"; reprovadas: " + ", ".join(f"{x['arquivo']} {x['aderencia']:.0%}" + (f" ({len(x['regioes'])} divergência(s) localizada(s))" if x["regioes"] else "") for x in sorted(abaixo, key=lambda x: x["aderencia"])[:4])
                                       + ("…" if len(abaixo) > 4 else "") if abaixo else "")
-                                   + (f"; {len(sem_cmp)} captura(s) sem comparação" if sem_cmp else ""))})
+                                   + (f"; {len(sem_cmp)} captura(s) sem comparação" if sem_cmp else "")
+                                   + ("; adiado " + "; ".join(f"({k}): {', '.join(v)}" for k, v in agrupar_por_decisao(des_adiadas, des_de).items())
+                                      if des_adiadas else ""))})
 
         # 10. Casos de teste do RF na camada declarada (estratégia de testes §2.9, DEC-260 a DEC-264)
         ct = evidencia_casos(rf, crit, caps, e2e, comps, (reg or {}).get("execucoes"))
@@ -1011,8 +1155,8 @@ def coletar(mod: str) -> dict:
         # Outras verificações adiadas por decisão (as de captura e design já foram tratadas acima).
         for x in adi_rf:
             for c in checks:
-                if c["chave"] == "casos" and adiamento_limitado(x):
-                    continue   # já aplicado por `adiar_casos`
+                if c["chave"] in ("casos", "criterios", "base") and adiamento_limitado(x, c["chave"]):
+                    continue   # já aplicado acima, só no que o adiamento cobre
                 if c["chave"] in x["verificacoes"] and c["chave"] not in ("visual", "design") and c["status"] in (AVISO, FALHA):
                     c["status"] = ADIADO
                     c["detalhe"] += f"; adiado ({x['decisao']}, retoma em: {x['gatilho']})"
@@ -1023,7 +1167,8 @@ def coletar(mod: str) -> dict:
             "id": rid, "titulo": rf["titulo"], "capacidade": r["cap"], "historia": rf.get("historia", ""),
             "componentes": comps, "plataformas_ui": plats_ui, "telas": telas, "specs": specs,
             "registro": reg_p, "status_teste": st_teste, "execucoes": list((reg or {}).get("execucoes", {}).values()),
-            "a_revalidar": componentes_a_revalidar(reval), "erros_registro": erros, "avisos_registro": avisos, "testes": exec_rf, "capturas": [c["arquivo"] for c in caps],
+            "a_revalidar": componentes_a_revalidar(reval), "base_adiada": base_adiada(reval_todo, adi_rf), "adiamentos": adi_rf,
+            "criterios_adiados": {f"{comp}|{c}": onde_retoma(x) for (comp, c), x in crit_adiados.items()}, "erros_registro": erros, "avisos_registro": avisos, "testes": exec_rf, "capturas": [c["arquivo"] for c in caps],
             "design": [x["arquivo"] for x in sorted(comps_d, key=lambda x: x["aderencia"])],
             "cenarios": cens, "checks": checks, "sem_linha": sem_linha, "adiamento": adiamento, "casos_faltas": casos_faltas, "casos_tabela": ct.get("tabela", []),
             "veredito": ("adiado" if adiamento else "completo") if veredito == OK
@@ -1512,7 +1657,7 @@ def cmd_auditar(a) -> None:
 
 RAIZ_COMP = {"app-android": "codigo/apps/app-android", "app-ios": "codigo/apps/app-ios", "web-app": "codigo/apps/web-app",
              "landing-page": "codigo/apps/landing-page", "web-admin-app": "codigo/apps/web-admin-app",
-             "api-agente": "codigo/servicos/api-agente"}
+             "api-agente": "codigo/servicos/api-agente", "mcp-membros": "codigo/servicos/mcp-membros"}
 RAIZ_PLAT = {"web": ["codigo/apps/web-app", "codigo/pacotes/ui-web"], "and": ["codigo/apps/app-android"],
              "ios": ["codigo/apps/app-ios"]}
 # Onde ficam os módulos de cliente de cada plataforma. Um módulo não importa outro (03-arquitetura/01-sistema/09-modulos-e-camadas, R1 a R7).
@@ -1851,7 +1996,8 @@ def suites_do_pr(cfgs: dict[str, dict], afetados: list[str], modulos_tocados: se
             if (s["componente"] not in afetados and not muda) or (jornada and not com_jornada(mod)):
                 continue
             probs, falhou = estado(mod, s)
-            cobrada = mod in modulos_tocados and s["componente"] in afetados and not na_pasta(s["pasta"], JORNADAS_WEB)
+            cobrada = mod in modulos_tocados and s["componente"] in afetados and not na_pasta(s["pasta"], JORNADAS_WEB) \
+                and not na_pasta(s["pasta"], JORNADAS_CANAIS)
             if jornada and not cobrada:
                 nomes = {mod, re.sub(r"^\d+-", "", mod)}
                 cobrada = any(na_pasta(f, s["pasta"]) and nomes & set(f.split("/")) for f in alterados)
@@ -1900,6 +2046,9 @@ def cobrar_rf(r: dict, d: dict, afetados, plats_afetadas, com_e2e: bool) -> tupl
     ck = {c["chave"]: c for c in r["checks"]}
     if ck["registro"]["status"] == FALHA:
         bloqueios.append(f"{rid}: registro de validação — {ck['registro']['detalhe']}")
+    for comp, dec in (r.get("base_adiada") or {}).items():
+        if comp in afetados:
+            avisos.append(f"{rid}: base a revalidar em {ROTULO_COMP.get(comp, comp)} adiada ({dec})")
     if r.get("a_revalidar") is not None:
         comps = set(r["a_revalidar"])
         if not comps or comps & set(afetados):
@@ -1910,8 +2059,8 @@ def cobrar_rf(r: dict, d: dict, afetados, plats_afetadas, com_e2e: bool) -> tupl
             avisos.append(f"{rid}: ainda a revalidar em {', '.join(ROTULO_COMP.get(c, c) for c in sorted(comps))}, que este PR não muda")
     for c, ts in r["testes"].items():
         for t in (t for t in ts if t["status"] == "falhou"):
-            if not com_e2e and (c, t.get("suite")) == ("web-app", "e2e"):   # abriu o app publicado, sem o PR; quem muda a jornada responde em `suites_do_pr`
-                avisos.append(f"{rid}: jornada do web falhou contra dev, que ainda não tem o PR — {t['nome'][:80]}")
+            if not com_e2e and (c, t.get("suite")) in (("web-app", "e2e"), ("mcp-membros", "e2e")):   # abriu o app publicado, sem o PR; quem muda a jornada responde em `suites_do_pr`
+                avisos.append(f"{rid}: jornada do {'web' if c == 'web-app' else 'MCP'} falhou contra dev, que ainda não tem o PR — {t['nome'][:80]}")
             else:
                 bloqueios.append(f"{rid}: teste falhando em {ROTULO_COMP.get(c, c)} — {t['nome'][:80]}")
     # Verificação adiada com decisão (`adiamentos` da config.json) não bloqueia: o adiamento fica nos avisos.
@@ -1922,7 +2071,14 @@ def cobrar_rf(r: dict, d: dict, afetados, plats_afetadas, com_e2e: bool) -> tupl
             bloqueios.append(f"{rid}: nenhum teste executado em {ROTULO_COMP.get(c, c)} cita o RF")
     # Cobertura por cenário: cada cenário do RF precisa, em cada componente afetado, de uma linha no registro com
     # teste passando (ou `N/A — motivo`). Um teste qualquer que cite o RF não basta.
+    crit_adi = r.get("criterios_adiados") or {}
+    for chave_l, dec in crit_adi.items():
+        comp, cid = chave_l.split("|")
+        if comp in afetados:
+            avisos.append(f"{rid}: cenário {cid} em {ROTULO_COMP.get(comp, comp)} adiado ({dec})")
     for x in r["sem_linha"]:
+        if f"{x['componente']}|{x['cenario']}" in crit_adi:
+            continue
         if x["componente"] in afetados and not crit_adiado:
             bloqueios.append(f"{rid}: cenário {x['cenario']} ({x['titulo'][:60]}) sem teste ligado em "
                              f"{ROTULO_COMP.get(x['componente'], x['componente'])} (`auditoria_dev.py ligar {d['modulo']}`)")
@@ -1930,6 +2086,8 @@ def cobrar_rf(r: dict, d: dict, afetados, plats_afetadas, com_e2e: bool) -> tupl
         for l in cen["linhas"]:
             comp_l = val.COMPONENTES.get(l["componente"], l["componente"])
             t = l["teste"].strip("` ")
+            if f"{comp_l}|{cen['id']}" in crit_adi:
+                continue
             if comp_l in afetados and not crit_adiado and not t.upper().startswith("N/A") and not (t and l["resultado"].lower().startswith("passou")):
                 if not com_e2e and val.camada_do_nivel(l["nivel"]) == "e2e":
                     continue   # contado abaixo, com os casos da tabela
@@ -1958,6 +2116,14 @@ def cobrar_rf(r: dict, d: dict, afetados, plats_afetadas, com_e2e: bool) -> tupl
             if plat not in plats_afetadas or plat not in r["plataformas_ui"]:
                 continue
             cs = [c for c in d["capturas"] if c.get("roteiro") == item["id"] and c["plataforma"] == plat]
+            # Adiamento com `componentes`: nessa plataforma e tela, o que ele adia vira aviso.
+            adi_v = next((x for x in r.get("adiamentos", []) if adiamento_limitado(x, "visual")
+                          and adiamento_cobre(x, "visual", plataforma=plat, tela=item.get("tela"))), None)
+            adi_d = next((x for x in r.get("adiamentos", []) if adiamento_limitado(x, "design")
+                          and adiamento_cobre(x, "design", plataforma=plat, tela=item.get("tela"))), None)
+            if adi_v and (not cs or all(captura_velha(c.get("sha", ""), RAIZ_PLAT[plat], modulos_de_outras_telas(item, plat, d)) for c in cs)):
+                avisos.append(f"{rid}: captura `{item['id']}` ({ROTULO_PLAT[plat]}) adiada ({onde_retoma(adi_v)})")
+                continue
             if not cs:
                 A_REFAZER.setdefault((d["modulo"], plat), set()).add(item["id"])
                 bloqueios.append(f"{rid}: falta captura `{item['id']}` ({ROTULO_PLAT[plat]})")
@@ -1970,6 +2136,13 @@ def cobrar_rf(r: dict, d: dict, afetados, plats_afetadas, com_e2e: bool) -> tupl
                     avisos.append(f"{rid}: captura `{item['id']}` ({ROTULO_PLAT[plat]}) só existe por fluxo de ponta a ponta; "
                                   "falta a captura de estado (Roborazzi, swift-snapshot-testing) para comparar com o protótipo")
                 cmp = [cmp_g[c["arquivo"]] for c in imgs if c["arquivo"] in cmp_g]
+                if adi_d:
+                    ruins = [x["arquivo"] for x in cmp if x.get("status") != "excecao"
+                             and (x["aderencia"] < d["aderencia"]["limiar"] or x.get("regioes") or x.get("excecao_invalida"))]
+                    if ruins or (imgs and not cmp):
+                        avisos.append(f"{rid}: aderência de `{item['id']}` ({ROTULO_PLAT[plat]}) adiada ({onde_retoma(adi_d)})"
+                                      + (f": {', '.join(f'`{a}`' for a in ruins)}" if ruins else ": sem comparação"))
+                    cmp, imgs = [x for x in cmp if x.get("status") == "excecao"], []
                 if imgs and not cmp:
                     bloqueios.append(f"{rid}: captura `{item['id']}` ({ROTULO_PLAT[plat]}) sem comparação com o protótipo (`comparar-design.cjs`)")
                 for x in cmp:
@@ -2127,6 +2300,11 @@ def portao_de_codigo(a) -> None:
     plats = {p for p, raizes in RAIZ_PLAT.items() if any(na_pasta(f, x) for f in alterados for x in raizes)}
     mods_tocados = sorted({c.split("/")[0] for c in caps})
     bloqueios += suites_do_pr(cfgs, afetados, set(mods_tocados), alterados)
+    # DEC-933: o RF que o próprio PR muda (história, regra ou registro) não entra com a validação a revalidar,
+    # mesmo sem código no PR; a dívida dos RFs que o PR não muda segue as regras acima (DEC-662)
+    for rid in sorted(val.rfs_mudados(base)):
+        if (o_que := val.a_revalidar(rid)):
+            bloqueios.append(f"{rid}: o PR muda o RF e a validação ficou a revalidar — {o_que} (`validacao.py revalidar {rid}`, DEC-933)")
 
     resumo_caps = []
     cat_base = None
@@ -2658,7 +2836,8 @@ def _valida_schema(v, sch: dict, onde: str, erros: list[str]) -> None:
 def dados_do_modulo(mod: str, ctx: dict) -> dict:
     """Dados de exemplo do módulo (`dados-de-exemplo/<modulo>.json`), no formato das respostas do contrato:
     `{"data_de_referencia", "respostas": {"<Query>": [{"caso", "params"?, "result"}]}}`. Cada `result` é validado contra
-    `codigo/contratos/<contrato>/queries/<Query>.v1.json`. Toda consulta citada por um RF com tela precisa de exemplo."""
+    `codigo/contratos/<contrato>/queries/<Query>.v1.json`. Consulta de outro serviço usada por uma tela do módulo fica em
+    `respostas_de_outros_servicos` (`{"<contrato>": {"<Query>": […]}}`), com a mesma validação. Toda consulta citada por um RF com tela precisa de exemplo."""
     cfg = config(mod)
     rel = cfg.get("dados_de_exemplo") or f"{DADOS_EXEMPLO_DIR}/{mod}.json"
     dados = ler_json(rel, None)
@@ -2670,8 +2849,11 @@ def dados_do_modulo(mod: str, ctx: dict) -> dict:
     if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(dados.get("data_de_referencia", ""))):
         erros.append(f"{rel}: falta `data_de_referencia` (o \"hoje\" dos protótipos, AAAA-MM-DD)")
     respostas = dados.get("respostas") or {}
-    for nome, casos in respostas.items():
-        arq = f"{CONTRATOS_DIR}/{contrato}/queries/{nome}.v1.json"
+    todas = [(contrato, n, c) for n, c in respostas.items()]
+    todas += [(s, n, c) for s, qs in (dados.get("respostas_de_outros_servicos") or {}).items() for n, c in qs.items()]
+    respostas = {n: c for _, n, c in todas}
+    for servico, nome, casos in todas:
+        arq = f"{CONTRATOS_DIR}/{servico}/queries/{nome}.v1.json"
         sch = ler_json(arq, None)
         if sch is None:
             erros.append(f"{nome}: não existe {arq}")

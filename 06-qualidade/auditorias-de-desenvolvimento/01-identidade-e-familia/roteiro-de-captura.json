@@ -60,10 +60,46 @@
       ],
       "descricao": "Família atualizando a lista: indicador de carregamento e o item \"Sobre o app\" visível no fim",
       "plataformas": [
+        "web",
         "and",
         "ios"
       ],
-      "como_chegar": "Aba Família, logado como administrador, durante a atualização da lista (puxar para atualizar); no web fica pendente (DEC-294)"
+      "como_chegar": "Aba Família, logado como administrador, durante a atualização da lista (puxar para atualizar); no web, voltar à aba Família com a lista atrasada (passo `sessao`, como o dados-atualizando do 00; DEC-294)",
+      "web": {
+        "rota": "family",
+        "tamanhos": [
+          "compact",
+          "medium"
+        ],
+        "passos": [
+          {
+            "esperar": "Marina"
+          },
+          {
+            "clicar": "Saúde"
+          },
+          {
+            "sessao": {
+              "mfp.dev-fake.members-delay": 20000
+            }
+          },
+          {
+            "pausa": 800
+          },
+          {
+            "clicar": {
+              "texto": "Família",
+              "exato": false
+            }
+          },
+          {
+            "esperar": "Sobre o app"
+          },
+          {
+            "pausa": 400
+          }
+        ]
+      }
     },
     {
       "id": "familia-renomear",
@@ -512,7 +548,8 @@
       },
       "criterios": [
         "RF-IDF-FAMILIA-002:C03",
-        "RF-IDF-MEMBRO-008:C01"
+        "RF-IDF-MEMBRO-008:C01",
+        "RF-IDF-MEMBRO-008:C03"
       ]
     },
     {
@@ -919,7 +956,8 @@
       "como_chegar": "Avatar/Seu perfil",
       "criterios": [
         "RF-IDF-AUTH-010:C01",
-        "RF-IDF-MEMBRO-008:C02"
+        "RF-IDF-MEMBRO-008:C02",
+        "RF-IDF-MEMBRO-008:C03"
       ]
     },
     {
@@ -1247,6 +1285,199 @@
         }
       },
       "como_chegar": "Abrir o link do convite no navegador, sem o app instalado"
+    },
+    {
+      "id": "preferencias",
+      "tela": "Preferencias",
+      "estado": "adulto",
+      "rfs": [
+        "RF-IDF-MEMBRO-011",
+        "RF-IDF-MEMBRO-012",
+        "RF-APP-NAV-010"
+      ],
+      "descricao": "Preferências do adulto: idioma, unidades e personalizar navegação",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "family/preferences",
+        "tamanhos": [
+          "compact",
+          "large"
+        ]
+      },
+      "como_chegar": "Seu perfil → Preferências",
+      "criterios": [
+        "RF-IDF-MEMBRO-011:C02",
+        "RF-IDF-MEMBRO-012:C02",
+        "RF-IDF-MEMBRO-011:C03"
+      ],
+      "design_por_plataforma": {
+        "ios": {
+          "estado": "iphone"
+        }
+      }
+    },
+    {
+      "id": "preferencias-idioma",
+      "tela": "Preferencias",
+      "estado": "idioma",
+      "rfs": [
+        "RF-IDF-MEMBRO-011"
+      ],
+      "descricao": "Folha de idioma: do sistema, English (US) ou Português (Brasil)",
+      "plataformas": [
+        "web",
+        "and"
+      ],
+      "web": {
+        "rota": "family/preferences",
+        "tamanhos": [
+          "compact"
+        ],
+        "passos": [
+          {
+            "clicar": "Idioma"
+          },
+          {
+            "pausa": 400
+          }
+        ]
+      },
+      "como_chegar": "Seu perfil → Preferências",
+      "criterios": [
+        "RF-IDF-MEMBRO-011:C02"
+      ]
+    },
+    {
+      "id": "preferencias-unidades",
+      "tela": "Preferencias",
+      "estado": "unidades",
+      "rfs": [
+        "RF-IDF-MEMBRO-012"
+      ],
+      "descricao": "Folha de unidades no modo simples",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "family/preferences",
+        "tamanhos": [
+          "compact"
+        ],
+        "passos": [
+          {
+            "clicar": "Unidades"
+          },
+          {
+            "pausa": 400
+          }
+        ]
+      },
+      "como_chegar": "Seu perfil → Preferências",
+      "criterios": [
+        "RF-IDF-MEMBRO-012:C02"
+      ]
+    },
+    {
+      "id": "preferencias-unidades-granular",
+      "tela": "Preferencias",
+      "estado": "unidadesGranular",
+      "rfs": [
+        "RF-IDF-MEMBRO-012"
+      ],
+      "descricao": "Folha de unidades no modo granular, com a carga dos treinos em lb",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "family/preferences",
+        "tamanhos": [
+          "compact"
+        ],
+        "passos": [
+          {
+            "clicar": "Unidades"
+          },
+          {
+            "pausa": 400
+          },
+          {
+            "clicar": "Personalizar por tipo de medida"
+          },
+          {
+            "pausa": 200
+          },
+          {
+            "clicar": {
+              "texto": "lb",
+              "ultimo": true
+            }
+          },
+          {
+            "pausa": 300
+          }
+        ]
+      },
+      "como_chegar": "Seu perfil → Preferências",
+      "criterios": [
+        "RF-IDF-MEMBRO-012:C03"
+      ]
+    },
+    {
+      "id": "preferencias-dependente",
+      "tela": "Preferencias",
+      "estado": "dependente",
+      "rfs": [
+        "RF-IDF-MEMBRO-011",
+        "RF-IDF-MEMBRO-012"
+      ],
+      "descricao": "Preferências da dependente com conta vinculada: sem personalizar navegação de família, com o aviso de que mudam só o que ela vê",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "family/preferences?persona=dependente",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Família → Preferências (dependente)",
+      "criterios": [
+        "RF-IDF-MEMBRO-011:C07"
+      ]
+    },
+    {
+      "id": "membro-ve-outro",
+      "tela": "PerfilAdulto",
+      "estado": "membroVeOutro",
+      "rfs": [
+        "RF-IDF-MEMBRO-008"
+      ],
+      "descricao": "Quem não é administrador abre o perfil de outro adulto: sem ações e sem zona de perigo (no web, a Marina abre o perfil do Guilherme)",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "family/members/m-guilherme?persona=membro",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Família → Guilherme",
+      "criterios": [
+        "RF-IDF-MEMBRO-008:C04"
+      ]
     }
   ]
 }

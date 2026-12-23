@@ -51,6 +51,13 @@ object AppModule {
 
     @Provides
     @Singleton
+    fun provideAppLanguageSync(
+        @dagger.hilt.android.qualifiers.ApplicationContext context: android.content.Context,
+        store: com.myfamilypal.core.navigation.MemberPreferencesStore,
+    ): com.myfamilypal.app.preferences.AppLanguageSync = com.myfamilypal.app.preferences.AppLanguageSync(context, store, appScope)
+
+    @Provides
+    @Singleton
     fun provideNavigationOrderStore(store: com.myfamilypal.core.navigation.MemberPreferencesStore): com.myfamilypal.core.navigation.NavigationOrderStore =
         com.myfamilypal.app.preferences.MemberPreferencesNavigationOrderStore(store, appScope)
 

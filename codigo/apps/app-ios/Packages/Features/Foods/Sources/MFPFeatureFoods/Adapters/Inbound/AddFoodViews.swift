@@ -82,7 +82,7 @@ struct AddFoodView: View {
                 FoodsDock(title: T.addFoodLogCount(String(chosenCount)), busy: model.busy) { Task { await model.log(s.chosen) } }
             }
         }
-        .overlay { if let s { sheets(s) } }
+        .mfpSheet(item: s == nil ? nil : createOpen ? Sheet.create : quickOpen ? Sheet.quick : nil) { sheet($0) }
     }
 
     private func title(_ scan: Scan?) -> String {
@@ -109,8 +109,8 @@ struct AddFoodView: View {
         Task { await model.openDetail(c) }
     }
 
-    @ViewBuilder private func sheets(_ s: AddFoodModel.State) -> some View {
-        if createOpen {
+    @ViewBuilder private func sheet(_ kind: Sheet) -> some View {
+        if case .create = kind {
             MfpContainedSheet(T.addFoodCreateWhat, closeLabel: T.commonClose, onDismiss: { createOpen = false }) {
                 VStack(spacing: 4) {
                     TapRow(title: T.addFoodNewFood, meta: T.addFoodNewFoodHint) { createOpen = false; onNavigate(.create(barcode: nil)) }
@@ -120,7 +120,7 @@ struct AddFoodView: View {
                 }
                 .padding(.horizontal, MfpSpace.s4)
             }
-        } else if quickOpen {
+        } else if case .quick = kind {
             QuickCaloriesSheet(model: model, close: { quickOpen = false; model.clearError() })
         }
     }
@@ -156,11 +156,9 @@ private struct AddFoodContent: View {
             if let tab = AddFoodModel.Tab(rawValue: i) { model.setTab(tab) }
         }
         list
-            .overlay {
-                if pickingMeal {
-                    PickerSheet(label: T.nutritionMeal, value: s.meal.rawValue, options: Meal.allCases.map { (id: $0.rawValue, name: DiaryFmt.mealName($0)) },
+            .mfpSheet(isPresented: pickingMeal) {
+                PickerSheet(label: T.nutritionMeal, value: s.meal.rawValue, options: Meal.allCases.map { (id: $0.rawValue, name: DiaryFmt.mealName($0)) },
                                 pick: { if let m = Meal(rawValue: $0) { model.setMeal(m) } }, close: { pickingMeal = false })
-                }
             }
     }
 
@@ -354,10 +352,8 @@ private struct HowMuchPage: View {
                 }
             }
         }
-        .overlay {
-            if picking {
-                PickerSheet(label: T.nutritionMeasure, value: chosenMeasureId, options: options, pick: { measureId = $0 }, close: { picking = false })
-            }
+        .mfpSheet(isPresented: picking) {
+            PickerSheet(label: T.nutritionMeasure, value: chosenMeasureId, options: options, pick: { measureId = $0 }, close: { picking = false })
         }
         .mfpDialog(isPresented: $confirm) {
             MfpDialog(T.addFoodRestrictionConfirm(item.name, conflictNames), actions: [
@@ -405,25 +401,24 @@ private struct QuickCaloriesSheet: View {
 
     var body: some View {
         let kcalOk = form.kcalOk
-        MfpContainedSheet(T.addFoodQuickCalories, closeLabel: T.commonClose, onDismiss: close) {
-            ScrollView {
-                VStack(alignment: .leading, spacing: MfpSpace.s4) {
-                    Note(T.addFoodQuickHint)
-                    MfpField(T.addFoodDescription, text: $form.name, help: T.addFoodDescriptionHint, optionalLabel: T.nutritionOptional, maxLength: 60)
-                    MfpField(T.nutritionCalories, text: $form.kcal, error: tried && !kcalOk ? T.addFoodQuickLimit : nil, kind: .integer, unit: "kcal")
-                    macro(T.nutritionCarbs, $form.carbs)
-                    macro(T.nutritionProtein, $form.protein)
-                    macro(T.nutritionFat, $form.fat)
-                    if let e = model.error { MfpBanner(commandErrorText(e), tone: .danger) }
-                    MfpButton(T.nutritionLog, busy: model.busy) {
-                        tried = true
-                        guard let q = form.input() else { return }
-                        Task { await model.logQuick(q.values, name: q.name, defaultName: T.addFoodQuickCalories) }
-                    }
-                }
-                .padding(.horizontal, MfpSpace.s4)
+        MfpContainedSheet(T.addFoodQuickCalories, closeLabel: T.commonClose, busy: model.busy, onDismiss: close) {
+            VStack(alignment: .leading, spacing: MfpSpace.s4) {
+                Note(T.addFoodQuickHint)
+                MfpField(T.addFoodDescription, text: $form.name, help: T.addFoodDescriptionHint, optionalLabel: T.nutritionOptional, maxLength: 60)
+                MfpField(T.nutritionCalories, text: $form.kcal, error: tried && !kcalOk ? T.addFoodQuickLimit : nil, kind: .integer, unit: "kcal")
+                macro(T.nutritionCarbs, $form.carbs)
+                macro(T.nutritionProtein, $form.protein)
+                macro(T.nutritionFat, $form.fat)
+                if let e = model.error { MfpBanner(commandErrorText(e), tone: .danger) }
             }
-            .frame(maxHeight: 560)
+            .padding(.horizontal, MfpSpace.s4)
+        } actions: {
+            MfpButton(T.nutritionLog, busy: model.busy) {
+                tried = true
+                guard let q = form.input() else { return }
+                Task { await model.logQuick(q.values, name: q.name, defaultName: T.addFoodQuickCalories) }
+            }
+            .padding(.horizontal, MfpSpace.s4).padding(.top, MfpSpace.s4)
         }
     }
 

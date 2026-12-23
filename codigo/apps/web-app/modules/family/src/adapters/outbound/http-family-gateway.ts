@@ -1,37 +1,66 @@
 // HTTP adapter of FamilyGateway: servico-identidade-familia over @mfp/web-networking (contracts in
 // codigo/contratos/family). "Compartilhar de novo" asks the service for the same link (QRY-GetInviteShareLink,
-// RF-IDF-CONVITE-006, ADR-0041).
+// RF-IDF-CONVITE-006, ADR-0041). Reads after a command wait for the version it wrote (ADR-0078): the family's in the
+// family queries, the account's in GetMyContext.
 
-import { command, query, readUntilProjected, type HttpClient } from '@mfp/web-networking';
+import { command, query, readUntilProjected, readYourWritesOf, type AggregateVersion, type HttpClient } from '@mfp/web-networking';
 import type { Call, FamilyGateway } from '../../domain/family-gateway.ts';
 import type { FamilySummary, InviteLink, InvitePreview, InviteShareLink, MemberItem, MemberProfile, MyContext, PendingInvite } from '../../domain/family.ts';
 
 export function createHttpFamilyGateway(http: HttpClient): FamilyGateway {
-  const get = <T>(name: string, params: Record<string, string> = {}, call?: Call) =>
-    query<T>(http, { service: 'family', name, params, ...(call?.signal ? { signal: call.signal } : {}) });
-  const send = async <T = Record<string, unknown>>(name: string, body: object): Promise<T> =>
-    ((await command<T>(http, { service: 'family', name, body })).result ?? {}) as T;
+  const versions = readYourWritesOf(http);
+  /** The signed-in account (its aggregate id): from the context and from the registration. */
+  let me: string | undefined;
+  let versioned = 0;
+  const get = <T>(name: string, params: Record<string, string> = {}, call?: Call, aggregateId?: string) =>
+    versions.read(
+      aggregateId,
+      (minVersion) =>
+        query<T>(http, {
+          service: 'family',
+          name,
+          params: minVersion === undefined ? params : { ...params, minVersion: String(minVersion) },
+          ...(call?.signal ? { signal: call.signal } : {}),
+        }),
+      call?.signal,
+    );
+  const accept = async <T>(name: string, body: object) => {
+    const accepted = await command<T>(http, { service: 'family', name, body });
+    if (versions.record((accepted as { readonly versions?: ReadonlyArray<AggregateVersion> }).versions)) versioned += 1;
+    return accepted;
+  };
+  const send = async <T = Record<string, unknown>>(name: string, body: object): Promise<T> => ((await accept<T>(name, body)).result ?? {}) as T;
   const invite = (name: string, body: object) => send<InviteLink>(name, body);
 
   return {
-    getMyContext: (call) => get<MyContext>('GetMyContext', {}, call),
-    getFamily: (familyId, call) => get<FamilySummary>('GetFamily', { familyId }, call),
+    versionedCommands: () => versioned,
+    async getMyContext(call) {
+      const context = await get<MyContext>('GetMyContext', {}, call, me);
+      me = context.userId;
+      return context;
+    },
+    getFamily: (familyId, call) => get<FamilySummary>('GetFamily', { familyId }, call, familyId),
     async listMembers(familyId, call) {
       const items: MemberItem[] = [];
       let nextToken: string | null = null;
       do {
-        const page: { items: MemberItem[]; nextToken: string | null } = await get('ListFamilyMembers', { familyId, limit: '100', ...(nextToken ? { nextToken } : {}) }, call);
+        const page: { items: MemberItem[]; nextToken: string | null } = await get(
+          'ListFamilyMembers',
+          { familyId, limit: '100', ...(nextToken ? { nextToken } : {}) },
+          call,
+          familyId,
+        );
         items.push(...page.items);
         nextToken = page.nextToken;
       } while (nextToken);
       return items;
     },
-    getMemberProfile: (familyId, memberId, call) => get<MemberProfile>('GetMemberProfile', { familyId, memberId }, call),
-    listPendingInvites: async (familyId, call) => (await get<{ items: PendingInvite[] }>('ListPendingInvites', { familyId }, call)).items,
+    getMemberProfile: (familyId, memberId, call) => get<MemberProfile>('GetMemberProfile', { familyId, memberId }, call, familyId),
+    listPendingInvites: async (familyId, call) => (await get<{ items: PendingInvite[] }>('ListPendingInvites', { familyId }, call, familyId)).items,
     // The link can be opened before the invite is projected, and the service answers "unavailable" for both.
     getInvitePreview: (inviteToken, call) =>
       readUntilProjected(() => get<InvitePreview>('GetInvitePreview', { inviteToken }, call), (preview) => preview.state === 'valid', call?.signal),
-    getInviteShareLink: (familyId, inviteId, call) => get<InviteShareLink>('GetInviteShareLink', { familyId, inviteId }, call),
+    getInviteShareLink: (familyId, inviteId, call) => get<InviteShareLink>('GetInviteShareLink', { familyId, inviteId }, call, familyId),
 
     createFamily: (name) => send<{ familyId: string; memberId: string }>('CreateFamily', { name }),
     renameFamily: async (familyId, name) => void (await send('RenameFamily', { familyId, name })),
@@ -46,9 +75,18 @@ export function createHttpFamilyGateway(http: HttpClient): FamilyGateway {
     renewInvite: (familyId, memberId) => invite('RenewInvite', { familyId, memberId }),
     createAccountLinkInvite: (familyId, memberId) => invite('CreateAccountLinkInvite', { familyId, memberId }),
     revokeInvite: async (familyId, inviteId) => void (await send('RevokeInvite', { familyId, inviteId })),
-    acceptInvite: (inviteToken, options) =>
-      send<{ familyId: string; memberId: string }>('AcceptInvite', options?.leaveCurrentFamily ? { inviteToken, leaveCurrentFamily: true } : { inviteToken }),
-    registerUserAccount: async (termsVersion) => void (await send('RegisterUserAccount', { termsVersion })),
+    async acceptInvite(inviteToken, options) {
+      const accepted = await accept<{ familyId: string; memberId: string }>('AcceptInvite', options?.leaveCurrentFamily ? { inviteToken, leaveCurrentFamily: true } : { inviteToken });
+      // A new account registers through the account module, so this gateway may not know it yet. Its context must still
+      // wait for the version the acceptance wrote, or the first read answers 404 ("no family") while the projection is
+      // behind. The account is the aggregate of the answer that is not a family (the service lists the accounts last).
+      const families = new Set([accepted.result?.familyId]);
+      me ??= [...(accepted.versions ?? [])].reverse().find((v) => !families.has(v.aggregateId))?.aggregateId;
+      return (accepted.result ?? {}) as { familyId: string; memberId: string };
+    },
+    async registerUserAccount(termsVersion) {
+      me = (await accept('RegisterUserAccount', { termsVersion })).aggregateId ?? me;
+    },
     deleteUserAccount: async () => void (await send('DeleteUserAccount', {})),
   };
 }

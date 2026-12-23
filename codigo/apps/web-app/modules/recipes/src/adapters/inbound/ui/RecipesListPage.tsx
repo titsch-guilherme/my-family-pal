@@ -6,7 +6,7 @@ import { Button, Chip, ChipGroup, EmptyState, Fab, Field, Screen } from '@mfp/ui
 import { routes } from '@mfp/web-navigation';
 import { DestinationSectionNav } from '@mfp/web-navigation/react';
 import { useState } from 'react';
-import { Link, useNavigate } from 'react-router';
+import { Link, useNavigate, useSearchParams } from 'react-router';
 import { groupsOfMeals, type MealGroup, type RecipeSummary } from '../../../domain/recipe.ts';
 import { Loading, RecipeBar } from './RecipeBar.tsx';
 import { groupName, mealsText, prepText } from './format.ts';
@@ -39,7 +39,9 @@ export function RecipesListPage() {
   const navigate = useNavigate();
   const context = useRecipesContext();
   const [text, setText] = useState('');
-  const [filter, setFilter] = useState<Filter>('');
+  // RF-ALI-CARDAPIO-013 C02: the menu guide opens the list on the meal group of its step (`?meal=`).
+  const [params] = useSearchParams();
+  const [filter, setFilter] = useState<Filter>(() => (CHIPS as readonly string[]).includes(params.get('meal') ?? '') ? (params.get('meal') as MealGroup) : '');
   // A meal group covers two meals (lunch and dinner, the two snacks, RN-ALI-RECEITA-002) and the search filters by one
   // meal: the screen asks for all of them and keeps the group's.
   const search = useRecipeSearch(context.data, text, '');
@@ -47,17 +49,20 @@ export function RecipesListPage() {
   const restrictions = useMyRestrictions(context.data);
   const topBar = <RecipeBar title={t.nav.recipes} />;
 
-  if (context.isPending || (search.isPending && !!context.data)) {
+  // The first load fills the screen; later, a search in progress or failed shows in place of the list and keeps the
+  // search at hand (DIV-326).
+  const firstLoad = search.isPending && searchText(text) === '' && filter === '';
+  if (context.isPending || (firstLoad && !!context.data)) {
     return (
       <Screen centered gap={4} topBar={topBar}>
         <Loading />
       </Screen>
     );
   }
-  if (context.isError || search.isError || !context.data) {
+  if (context.isError || !context.data) {
     return (
       <Screen centered gap={4} topBar={topBar}>
-        <EmptyState role="alert" tone="danger" title={t.common.loadError} actions={<Button variant="outline" onClick={() => void (context.isError ? context.refetch() : search.refetch())}>{t.common.retry}</Button>} />
+        <EmptyState role="alert" tone="danger" title={t.common.loadError} actions={<Button variant="outline" onClick={() => void context.refetch()}>{t.common.retry}</Button>} />
       </Screen>
     );
   }
@@ -68,11 +73,18 @@ export function RecipesListPage() {
   const favoriteIds = new Set(favorites.data ?? []);
   const items = all.filter(inGroup).filter((r) => filter !== 'favorites' || favoriteIds.has(r.recipeId));
   const searching = searchText(text) !== '';
-  const emptyFamily = !searching && filter === '' && all.length === 0;
+  const emptyFamily = search.isSuccess && !searching && filter === '' && all.length === 0;
   const create = () => void navigate(`${routes.recipes.root()}/new`);
   const excluded = restrictions.data?.excludedAllergens ?? [];
 
-  const body = emptyFamily ? (
+  const searchFailed = (
+    <EmptyState role="alert" tone="danger" title={t.common.loadError} actions={<Button variant="outline" onClick={() => void search.refetch()}>{t.common.retry}</Button>} />
+  );
+  const body = search.isError ? (
+    searchFailed
+  ) : search.isPending ? (
+    <Loading />
+  ) : emptyFamily ? (
     <EmptyState
       tone="alimentacao"
       illustration={<LeafIcon />}

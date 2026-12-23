@@ -68,11 +68,13 @@ Três capacidades do assistente produzem uma **proposta** que a pessoa revisa an
 |---|---|---|---|---|---|---|---|---|
 | `get_current_user_context` | Q | autenticacao-google | self | — | nenhuma | — | RF-IDF-AUTH-003, RF-IDF-AUTH-005, RF-IDF-AUTH-009, RF-IDF-FAMILIA-006, RF-IA-CONVERSA-003 | `QRY-GetMyContext` |
 | `get_member_profile` | Q | cadastro-de-membros | membro da família, conforme RN-IDF-MEMBRO-012 | sim | nenhuma | — | RF-IDF-MEMBRO-002, RF-IDF-MEMBRO-008 | `QRY-GetMemberProfile` |
+| `get_my_preferences` | Q | cadastro-de-membros | self | — | nenhuma | — | RF-INI-PASSOS-003, RF-INI-RESUMO-002, RF-INI-ATALHO-002, RF-INI-ATALHO-003, RF-APP-NAV-010, RF-IDF-MEMBRO-011, RF-IDF-MEMBRO-012 | `QRY-GetMyPreferences` |
 | `add_dependent_member` | C | cadastro-de-membros | adulto ativo (todo adulto ativo é guardian dos dependentes, RN-IDF-MEMBRO-004, DIV-015) | — | nenhuma | — | RF-IDF-MEMBRO-001 | `CMD-AddDependent` |
 | `convert_dependent_to_adult` | C | cadastro-de-membros | guardian do dependente; só com conta vinculada | sim | reforçada | — | RF-IDF-MEMBRO-007 | `CMD-ConvertDependentToAdult` |
 | `create_dependent_link_invite` | C | cadastro-de-membros | guardian do dependente | sim | nenhuma | compartilhar | RF-IDF-MEMBRO-004, RF-IDF-CONVITE-014 | `CMD-CreateAccountLinkInvite` |
 | `unlink_dependent_account` | C | cadastro-de-membros | guardian do dependente | sim | simples | — | RF-IDF-MEMBRO-006 | `CMD-UnlinkAccountFromMember` |
 | `update_member_name` | C | cadastro-de-membros | self; guardian (dependente); admin (pendente) | sim | nenhuma | — | RF-IDF-MEMBRO-003, RF-IDF-MEMBRO-009 | `CMD-UpdateMemberProfile` |
+| `update_my_preferences` | C | cadastro-de-membros | self | — | nenhuma | — | RF-INI-PASSOS-003, RF-INI-RESUMO-002, RF-INI-ATALHO-002, RF-INI-ATALHO-003, RF-APP-NAV-010, RF-IDF-MEMBRO-011, RF-IDF-MEMBRO-012 | `CMD-UpdateMyPreferences` |
 | `list_pending_invites` | Q | convites | adulto ativo; o admin vê todos, o membro só os convites de vínculo dos dependentes (DIV-015) | — | nenhuma | — | RF-IDF-CONVITE-003 | `QRY-ListPendingInvites` |
 | `share_invite_again` | Q | convites | admin (join); guardian (link) | — | nenhuma | compartilhar | RF-IDF-CONVITE-006 | `QRY-GetInviteShareLink` |
 | `cancel_invite` | C | convites | admin (join); guardian (link) | — | simples | — | RF-IDF-CONVITE-007 | `CMD-RevokeInvite` |
@@ -168,11 +170,16 @@ Toda ferramenta com alvo usa, por padrão, o próprio usuário; adultos leem e a
 | `update_progress_entry` | C | progresso | self; outro adulto da família; guardian (dependente). Dependente com conta não edita | — | nenhuma | — | RF-SAU-PROGRESSO-003 | `CMD-UpdateProgressEntry` |
 | `get_workout` | Q | treinos | self; outro adulto da família (RN-SAU-TREINO-002, sem delegação); guardian (dependente); dependent com conta (o próprio) | — | nenhuma | — | RF-SAU-TREINO-002, RF-SAU-TREINO-011, RF-SAU-TREINO-015 | `QRY-GetWorkout` |
 | `get_workout_plan` | Q | treinos | self; outro adulto da família (RN-SAU-TREINO-002, sem delegação); guardian (dependente); dependent com conta (o próprio) | sim | nenhuma | — | RF-SAU-TREINO-006, RF-SAU-TREINO-010 | `QRY-GetWorkoutPlan` |
+| `list_workout_plans` | Q | treinos | self; outro adulto da família (RN-SAU-TREINO-002, sem delegação); guardian (dependente); dependent com conta (o próprio) | sim | nenhuma | — | RF-SAU-TREINO-018 | `QRY-ListWorkoutPlans` |
 | `list_workouts` | Q | treinos | self; outro adulto da família (RN-SAU-TREINO-002, sem delegação); guardian (dependente); dependent com conta (o próprio) | sim | nenhuma | — | RF-SAU-TREINO-001, RF-SAU-TREINO-008 | `QRY-ListWorkouts` |
+| `archive_workout_plan` | C | treinos | self; outro adulto da família (RN-SAU-TREINO-002, sem delegação); guardian (dependente); dependent com conta (o próprio) | — | simples | — | RF-SAU-TREINO-018 | `CMD-ArchiveWorkoutPlan` |
+| `choose_workout_plan` | C | treinos | self; outro adulto da família (RN-SAU-TREINO-002, sem delegação); guardian (dependente); dependent com conta (o próprio) | sim | simples | — | RF-SAU-TREINO-018 | `CMD-ChooseWorkoutPlan` |
 | `copy_workout` | C | treinos | quem pode alterar o membro de origem e o de destino (RN-SAU-TREINO-016) | — | simples | — | RF-SAU-TREINO-016 | `CMD-CopyWorkout` |
 | `create_workout` | C | treinos | self; outro adulto da família (RN-SAU-TREINO-002, sem delegação); guardian (dependente); dependent com conta (o próprio) | sim | nenhuma | — | RF-SAU-TREINO-003, RF-SAU-TREINO-008, RF-SAU-TREINO-011, RF-SAU-TREINO-013, RF-SAU-TREINO-015 | `CMD-CreateWorkout` |
 | `delete_workout` | C | treinos | self; outro adulto da família (RN-SAU-TREINO-002, sem delegação); guardian (dependente); dependent com conta (o próprio) | — | simples | — | RF-SAU-TREINO-005 | `CMD-DeleteWorkout` |
+| `delete_workout_plan` | C | treinos | self; outro adulto da família (RN-SAU-TREINO-002, sem delegação); guardian (dependente); dependent com conta (o próprio) | — | simples | — | RF-SAU-TREINO-018 | `CMD-DeleteWorkoutPlan` |
 | `log_workout_session` | C | treinos | self; outro adulto da família (RN-SAU-TREINO-002, sem delegação); guardian (dependente); dependent com conta (o próprio) | sim | nenhuma | — | RF-SAU-TREINO-007 | `CMD-LogWorkoutSession` |
+| `remove_workout_from_plan` | C | treinos | self; outro adulto da família (RN-SAU-TREINO-002, sem delegação); guardian (dependente); dependent com conta (o próprio) | — | simples | — | RF-SAU-TREINO-017 | `CMD-RemoveWorkoutFromPlan` |
 | `set_workout_plan` | C | treinos | self; outro adulto da família (RN-SAU-TREINO-002, sem delegação); guardian (dependente); dependent com conta (o próprio) | sim | nenhuma | — | RF-SAU-TREINO-006, RF-SAU-TREINO-010 | `CMD-SetWorkoutPlan` |
 | `update_workout` | C | treinos | self; outro adulto da família (RN-SAU-TREINO-002, sem delegação); guardian (dependente); dependent com conta (o próprio) | — | nenhuma | — | RF-SAU-TREINO-004, RF-SAU-TREINO-008, RF-SAU-TREINO-011, RF-SAU-TREINO-012, RF-SAU-TREINO-013, RF-SAU-TREINO-014, RF-SAU-TREINO-015, RF-SAU-EXECUCAO-008 | `CMD-UpdateWorkout` |
 <!-- /gerado:ferramentas:health -->

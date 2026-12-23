@@ -48,6 +48,17 @@
             "en-US"
           ],
           "description": "Idioma do nome dos itens do catálogo base (ADR-0075, opção D): pt-BR traz o nome traduzido e, na busca, procura nele primeiro, com o nome em inglês como sinônimo; en-US ou ausente, o nome do USDA. Os alimentos da família têm um nome só."
+        },
+        "minVersion": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Versão do alimento devolvida em `versions` por um command aceito (ADR-0078, DEC-900). Enquanto a projeção estiver atrás dela, a query responde 409 `projection-behind` com `Retry-After`, também quando o item ainda não existe."
+        },
+        "versions": {
+          "type": "string",
+          "maxLength": 4000,
+          "pattern": "^[a-z]+/[^/:,]+:[1-9][0-9]{0,9}(,[a-z]+/[^/:,]+:[1-9][0-9]{0,9}){0,49}$",
+          "description": "Pares `<tipo>/<id>:<versão>` separados por vírgula, como vieram em `versions` de commands aceitos (ADR-0078, DEC-900). A query espera só os tipos de documento que lê; enquanto algum estiver atrás na projeção, responde 409 `projection-behind` com `Retry-After`. Documento excluído conta como em dia."
         }
       },
       "required": [

@@ -425,6 +425,49 @@
    "como_chegar": "AdicionarAlimento, estado `liquido` do protótipo: Alimento líquido em mL"
   },
   {
+   "id": "adicionar-alimento-liquido-imperial",
+   "tela": "AdicionarAlimento",
+   "estado": "liquido",
+   "rfs": [
+    "RF-ALI-ALIMENTO-011"
+   ],
+   "criterios": [
+    "RF-ALI-ALIMENTO-011:C02"
+   ],
+   "descricao": "Alimento líquido em fl oz, com o app em inglês sem escolha de unidades (sistema dos EUA, RN-IDF-MEMBRO-018)",
+   "plataformas": [
+    "web"
+   ],
+   "so_evidencia": [
+    "web"
+   ],
+   "web": {
+    "rota": "diary/add?meal=afternoon_snack",
+    "idioma": "en-US",
+    "passos": [
+     {
+      "preencher": {
+       "campo": "Search food or recipe",
+       "valor": "suco"
+      }
+     },
+     {
+      "pausa": 600
+     },
+     {
+      "clicar": {
+       "texto": "Suco de laranja",
+       "exato": true
+      }
+     }
+    ],
+    "tamanhos": [
+     "compact"
+    ]
+   },
+   "como_chegar": "Aparelho em inglês, AdicionarAlimento com o suco: a medida e a quantidade em fl oz. O protótipo só desenha g e mL, então a captura é evidência, sem nota de aderência"
+  },
+  {
    "id": "adicionar-alimento-receita",
    "tela": "AdicionarAlimento",
    "estado": "receita",
@@ -1471,6 +1514,33 @@
    "como_chegar": "Cardapio, estado `vazio` do protótipo: Semana sem cardápio"
   },
   {
+   "id": "cardapio-guia",
+   "tela": "Cardapio",
+   "estado": "guia",
+   "rfs": [
+    "RF-ALI-CARDAPIO-013"
+   ],
+   "criterios": [
+    "RF-ALI-CARDAPIO-013:C01"
+   ],
+   "descricao": "Guia de primeiro uso do cardápio",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "menu?persona=guia",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Cardapio, estado `guia` do protótipo: família que nunca teve cardápio (`?persona=guia` no web)"
+  },
+  {
    "id": "cardapio-gerar",
    "tela": "Cardapio",
    "estado": "gerar",
@@ -2016,6 +2086,9 @@
        "texto": "Adicionar",
        "exato": true
       }
+     },
+     {
+      "topo": true
      }
     ],
     "tamanhos": [
@@ -2076,6 +2149,9 @@
     "passos": [
      {
       "clicar": "Requeijão, 1 colher de sopa"
+     },
+     {
+      "topo": true
      }
     ],
     "tamanhos": [
@@ -2112,6 +2188,18 @@
      },
      {
       "clicar": "Alterar quantidade, medida ou refeição"
+     },
+     {
+      "preencher": {
+       "campo": "Quantidade",
+       "valor": "2"
+      }
+     },
+     {
+      "desfocar": true
+     },
+     {
+      "topo": true
      }
     ],
     "tamanhos": [
@@ -2153,6 +2241,9 @@
      },
      {
       "esperar": "Desfazer"
+     },
+     {
+      "topo": true
      }
     ],
     "tamanhos": [
@@ -2163,6 +2254,106 @@
     ]
    },
    "como_chegar": "Diario, estado `removido` do protótipo: Registro removido, com Desfazer"
+  },
+  {
+   "id": "diario-registrar-planejado",
+   "tela": "Diario",
+   "estado": "registrarPlanejado",
+   "rfs": [
+    "RF-ALI-DIARIO-006"
+   ],
+   "criterios": [
+    "C01",
+    "C02"
+   ],
+   "descricao": "Comi o planejado: folha Registrar jantar com os itens do cardápio",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "diary",
+    "passos": [
+     {
+      "clicar": "Comi o planejado"
+     },
+     {
+      "pausa": 800
+     },
+     {
+      "topo": true
+     }
+    ],
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Diario, estado `registrarPlanejado` do protótipo: folha Registrar jantar com os itens do cardápio"
+  },
+  {
+   "id": "diario-trocar-item",
+   "tela": "Diario",
+   "estado": "trocarItem",
+   "rfs": [
+    "RF-ALI-DIARIO-006"
+   ],
+   "criterios": [
+    "C05"
+   ],
+   "descricao": "Trocar um item: arroz no lugar da omelete, com a quantidade que mantém as calorias",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "diary",
+    "passos": [
+     {
+      "clicar": "Comi o planejado"
+     },
+     {
+      "pausa": 500
+     },
+     {
+      "clicar": "Trocar Omelete de legumes"
+     },
+     {
+      "pausa": 300
+     },
+     {
+      "preencher": {
+       "campo": "Buscar alimento ou receita",
+       "valor": "arroz"
+      }
+     },
+     {
+      "pausa": 1200
+     },
+     {
+      "clicar": {
+       "texto": "Arroz branco cozido"
+      }
+     },
+     {
+      "pausa": 1000
+     },
+     {
+      "topo": true
+     }
+    ],
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Diario, estado `trocarItem` do protótipo: troca de um item com a quantidade que mantém as calorias"
   },
   {
    "id": "diario-comi-planejado",
@@ -2187,7 +2378,16 @@
       "clicar": "Comi o planejado"
      },
      {
+      "pausa": 500
+     },
+     {
+      "clicar": "Registrar tudo"
+     },
+     {
       "pausa": 800
+     },
+     {
+      "topo": true
      }
     ],
     "tamanhos": [
@@ -2220,7 +2420,13 @@
     "rota": "diary",
     "passos": [
      {
-      "clicar": "Copiar de outro dia"
+      "clicar": {
+       "texto": "Copiar de outro dia",
+       "indice": 2
+      }
+     },
+     {
+      "topo": true
      }
     ],
     "tamanhos": [
@@ -2252,13 +2458,19 @@
     "rota": "diary",
     "passos": [
      {
-      "clicar": "Copiar de outro dia"
+      "clicar": {
+       "texto": "Copiar de outro dia",
+       "indice": 2
+      }
      },
      {
-      "clicar": "Ontem · Café da manhã"
+      "clicar": "Ontem · Lanche da tarde"
      },
      {
       "pausa": 800
+     },
+     {
+      "topo": true
      }
     ],
     "tamanhos": [
@@ -2696,7 +2908,7 @@
     "ios"
    ],
    "web": {
-    "rota": "diary/targets",
+    "rota": "diary/targets/suggest",
     "tamanhos": [
      "compact",
      "medium",
@@ -2723,7 +2935,7 @@
     "ios"
    ],
    "web": {
-    "rota": "diary/targets",
+    "rota": "diary/targets?persona=meta-antiga",
     "tamanhos": [
      "compact",
      "medium",
@@ -2833,9 +3045,12 @@
    "tela": "MetaNutricional",
    "estado": "outroAdulto",
    "rfs": [
-    "RF-ALI-MACRO-003"
+    "RF-ALI-MACRO-003",
+    "RF-ALI-MACRO-012"
    ],
-   "criterios": [],
+   "criterios": [
+    "RF-ALI-MACRO-012:C02"
+   ],
    "descricao": "Meta de outro adulto",
    "plataformas": [
     "web",

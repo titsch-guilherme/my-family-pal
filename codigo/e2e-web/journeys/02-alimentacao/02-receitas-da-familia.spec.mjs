@@ -1,18 +1,19 @@
 // Journey 02 — The family recipes (module 02, nutrition). Black box against the real dev environment (ADR-0066): an
 // empty test account creates its family, sees the empty recipe catalog, creates recipes with ingredients from the base
-// catalog (USDA, in English), registers a missing ingredient without losing the recipe, reads the detail and the values
-// per serving, filters and searches the list, changes an ingredient and deletes a recipe. Nothing is mocked.
+// catalog (USDA, in English), registers a missing ingredient without losing the recipe and uses it there, reads the
+// detail and the values per serving, filters and searches the list, changes an ingredient and deletes a recipe. Nothing is mocked.
 //
 // Covers (requirement · case), as the coverage matrix of the module records:
 //   RF-ALI-RECEITA-001 · C01 Lista com filtro; C02 Busca por nome
 //   RF-ALI-RECEITA-002 · C01 Detalhe
+//   RF-ALI-RECEITA-003 · C01 Receita válida; C05 Ingrediente inexistente
 //   RF-ALI-RECEITA-004 · C01 Alterar ingrediente
 //   RF-ALI-RECEITA-005 · C01 Exclusão confirmada
 //   RF-ALI-RECEITA-008 · C02 Medida que o alimento não tem
 //   RF-ALI-RECEITA-009 · C02 Nutrientes por porção
-// What the published app does not do as the scenario says stays out of this list (the recipe shown after saving, the
-// empty catalog button, the messages when saving without ingredients or meals, the tablespoon in mL, the fibers per
-// ingredient, the food registered from the recipe usable in it; DIV-192 to DIV-198).
+// What the published app does not do as the scenario says stays out of this list (the empty catalog button, the
+// messages when saving without ingredients or meals, the tablespoon in mL, the fibers per ingredient; DIV-193 to
+// DIV-196 and DIV-198).
 import { expect, openSignIn, signInWithPassword, test } from '../../support/journey.mjs';
 
 const nav = (page) => page.getByRole('navigation', { name: 'Navegação principal' });
@@ -37,13 +38,11 @@ const fillRecipe = async (page, { name, servings, minutes, meals }) => {
   if (minutes) await page.getByLabel('Tempo de preparo (opcional)').fill(String(minutes));
 };
 
-// Right after saving, the detail says the recipe is no longer in the family (DIV-192, RECEITA-003 C01 stays out):
-// the journey opens it from the list instead, the way a person comes back to it.
-const openFromList = async (page, name) => {
+// Saving opens the detail of the recipe just created (RECEITA-003 C01).
+const savedDetail = async (page, name) => {
   await expect(page.getByRole('status').filter({ hasText: 'Receita salva.' })).toBeVisible();
-  await nav(page).getByRole('link', { name: 'Receitas' }).click();
-  await card(page, name).click();
   await expect(page.getByRole('heading', { level: 1, name })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 2, name: 'Nutrientes por porção' })).toBeVisible();
 };
 
 const newRecipe = async (page) => {
@@ -52,7 +51,7 @@ const newRecipe = async (page) => {
   await expect(page.getByRole('heading', { level: 1, name: 'Nova receita' })).toBeVisible();
 };
 
-test('[RF-ALI-RECEITA-001][RF-ALI-RECEITA-002][RF-ALI-RECEITA-004][RF-ALI-RECEITA-005][RF-ALI-RECEITA-008][RF-ALI-RECEITA-009] 02 receitas da família', async ({ page, env, accounts }) => {
+test('[RF-ALI-RECEITA-001][RF-ALI-RECEITA-002][RF-ALI-RECEITA-003][RF-ALI-RECEITA-004][RF-ALI-RECEITA-005][RF-ALI-RECEITA-008][RF-ALI-RECEITA-009] 02 receitas da família', async ({ page, env, accounts }) => {
   await test.step('pré-voo: conta de teste vazia; entra, aceita os termos, cria a família e abre Receitas vazia', async () => {
     const account = await accounts.create('Marina Teste');
     await openSignIn(page, env);
@@ -68,7 +67,7 @@ test('[RF-ALI-RECEITA-001][RF-ALI-RECEITA-002][RF-ALI-RECEITA-004][RF-ALI-RECEIT
     await expect(page.getByRole('heading', { name: 'Nenhuma receita ainda' })).toBeVisible();
   });
 
-  await test.step('receita com ingredientes do catálogo base: calorias por porção calculadas enquanto edita', async () => {
+  await test.step('receita com ingredientes do catálogo base: calorias por porção calculadas enquanto edita; salvar abre a receita criada (RECEITA-003 C01)', async () => {
     await newRecipe(page);
     await fillRecipe(page, { name: 'Panqueca de banana e aveia', servings: 4, minutes: 20, meals: ['Café da manhã', 'Lanches'] });
     await addIngredient(page, 'banana', 'Bananas, raw', 240);
@@ -79,7 +78,7 @@ test('[RF-ALI-RECEITA-001][RF-ALI-RECEITA-002][RF-ALI-RECEITA-004][RF-ALI-RECEIT
     await expect(page.getByRole('region', { name: 'Calorias' })).toContainText('129kcal por porção');
     await page.getByLabel('Modo de preparo (opcional)').fill('Amasse a banana, misture com a aveia e doure.');
     await page.getByRole('button', { name: 'Salvar receita' }).click();
-    await openFromList(page, 'Panqueca de banana e aveia');
+    await savedDetail(page, 'Panqueca de banana e aveia');
   });
 
   await test.step('detalhe: refeições, tempo, porções, ingredientes, preparo e nutrientes por porção, parciais marcados (RECEITA-002 C01, RECEITA-009 C02)', async () => {
@@ -101,7 +100,7 @@ test('[RF-ALI-RECEITA-001][RF-ALI-RECEITA-002][RF-ALI-RECEITA-004][RF-ALI-RECEIT
     await page.getByRole('dialog').getByRole('button', { name: 'Fechar' }).click();
   });
 
-  await test.step('ingrediente que não existe: oferece cadastrar o alimento e a receita em edição continua lá', async () => {
+  await test.step('ingrediente que não existe: oferece cadastrar o alimento, a receita em edição continua lá e o alimento novo entra nela (RECEITA-003 C05)', async () => {
     const flour = 'Fubá da vó'; // the account is new: nothing of the family has this name yet
     await newRecipe(page);
     await fillRecipe(page, { name: 'Frango grelhado com fubá', servings: 2, minutes: 30, meals: ['Almoço e jantar'] });
@@ -114,16 +113,18 @@ test('[RF-ALI-RECEITA-001][RF-ALI-RECEITA-002][RF-ALI-RECEITA-004][RF-ALI-RECEIT
     for (const [label, amount] of [['Calorias', 360], ['Carboidrato', 75], ['Proteína', 10], ['Gordura', 1]]) await page.getByLabel(label, { exact: true }).fill(String(amount));
     await page.getByRole('button', { name: 'Salvar' }).click();
     await expect(page.getByRole('status').filter({ hasText: 'Alimento salvo.' })).toBeVisible();
-    await page.goBack();
-    await page.goBack();
+    // Saving brings the person back to the recipe with the new food as the ingredient to measure.
+    await page.getByLabel('Quanto?').fill('50');
+    await page.getByRole('combobox', { name: 'Medida' }).selectOption({ label: 'gramas' });
+    await page.getByRole('button', { name: 'Adicionar', exact: true }).click();
     await expect(page.getByRole('heading', { level: 1, name: 'Nova receita' })).toBeVisible();
     await expect(page.getByLabel('Nome', { exact: true })).toHaveValue('Frango grelhado com fubá');
     await expect(page.getByLabel('Rende (porções)')).toHaveValue('2');
     await expect(page.getByRole('checkbox', { name: 'Almoço e jantar' })).toBeChecked();
-    // The food just registered does not show in this ingredient search until the page reloads (DIV-197).
+    await expect(list(page).getByRole('listitem').filter({ hasText: flour })).toHaveText(new RegExp(`${flour}\\s*50 g\\s*180 kcal`));
     await addIngredient(page, 'chicken breast', 'Chicken, broiler or fryers, breast, skinless, boneless, meat only, raw', 300);
     await page.getByRole('button', { name: 'Salvar receita' }).click();
-    await openFromList(page, 'Frango grelhado com fubá');
+    await savedDetail(page, 'Frango grelhado com fubá');
   });
 
   await test.step('lista: filtro por refeição mostra refeições, tempo, porções e macros por porção; busca sem acento e maiúsculas (RECEITA-001 C01 e C02)', async () => {

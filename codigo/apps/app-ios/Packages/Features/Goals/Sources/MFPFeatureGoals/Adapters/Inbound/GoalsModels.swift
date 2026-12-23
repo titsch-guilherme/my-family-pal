@@ -48,6 +48,9 @@ public final class GoalsSession {
     /// `by` = the member signed in who created it: another account on the same device never sees it (review of PR 230).
     @ObservationIgnored private(set) var savedGoals: [String: (goal: Goal, by: String, at: Date)] = [:]
 
+    /// Objetivos cujo aviso de alvo atingido já foi oferecido (RN-SAU-OBJETIVO-005: uma vez), na lista ou no detalhe.
+    @ObservationIgnored var promptedGoals: Set<String> = []
+
     func rememberCreated(_ goal: Goal, by viewer: String) { savedGoals[goal.goalId] = (goal, viewer, now()) }
 
     func forget(goalId: String) { savedGoals[goalId] = nil }
@@ -109,7 +112,11 @@ public class GoalsActionModel {
     }
 
     /// Roda o command; sucesso → recarrega e devolve o valor; falha → `actionError`.
-    func act<V>(_ block: (MemberHealth) async throws -> V) async -> V? {
+    /// Esperas da releitura depois de um comando: o lado de leitura do serviço atrasa (DIV-213, E2E do iPhone contra dev).
+    static let settleWaits: [Int] = [300, 700, 1_000, 2_000, 3_000, 3_000]
+
+    /// Roda o comando e relê; com `settled`, relê de novo por alguns segundos até a leitura mostrar o efeito.
+    func act<V>(_ block: (MemberHealth) async throws -> V, settled: ((MemberHealth, V) -> Bool)? = nil) async -> V? {
         guard !busy, let d = data else { return nil }
         busy = true
         actionError = nil
@@ -117,6 +124,13 @@ public class GoalsActionModel {
         do {
             let value = try await block(d)
             await refresh()
+            if let settled {
+                for wait in Self.settleWaits {
+                    if let now = data, settled(now, value) { break }
+                    try? await Task.sleep(for: .milliseconds(wait))
+                    await refresh()
+                }
+            }
             return value
         } catch {
             actionError = asGoalsError(error)
@@ -133,7 +147,6 @@ public final class GoalsListModel: GoalsActionModel {
     public var status: GoalStatus = .active
     /// Objetivo que atingiu o alvo e ainda não foi concluído: o app oferece concluir uma vez (RN-SAU-OBJETIVO-005).
     public var reachedPrompt: Goal?
-    private var promptedGoals: Set<String> = []
     /// Folha de ações do objetivo, exclusão em confirmação (e a caixa "Entendo...") e o aviso de saúde do dependente.
     public var actionsFor: Goal?
     public var deleting: Goal?
@@ -145,33 +158,33 @@ public final class GoalsListModel: GoalsActionModel {
     public var goals: [Goal] { data?.goals(status) ?? [] }
 
     override func didLoad(_ data: MemberHealth) {
-        if reachedPrompt == nil, let g = data.goals(.active).first(where: { $0.targetReached && !promptedGoals.contains($0.goalId) }) {
-            promptedGoals.insert(g.goalId)
+        if reachedPrompt == nil, let g = data.goals(.active).first(where: { $0.targetReached && !session.promptedGoals.contains($0.goalId) }) {
+            session.promptedGoals.insert(g.goalId)
             reachedPrompt = g
         }
     }
 
     /// Marca como oferecido sem abrir (as capturas e a lista que já mostrou o aviso).
     public func skipReachedPrompt() {
-        if let g = reachedPrompt { promptedGoals.insert(g.goalId) }
+        if let g = reachedPrompt { session.promptedGoals.insert(g.goalId) }
         reachedPrompt = nil
     }
 
     public func complete(_ goal: Goal) async -> Bool {
         reachedPrompt = nil
-        let ok = await act { try await useCases.setStatus($0, goal, .completed) } != nil
+        let ok = await act({ try await useCases.setStatus($0, goal, .completed) }, settled: { d, _ in d.goal(goal.goalId)?.status == .completed }) != nil
         if ok { session.flash = .goalCompleted(goal.title) }
         return ok
     }
 
     public func archive(_ goal: Goal) async -> Bool {
-        let ok = await act { try await useCases.setStatus($0, goal, .archived) } != nil
+        let ok = await act({ try await useCases.setStatus($0, goal, .archived) }, settled: { d, _ in d.goal(goal.goalId)?.status == .archived }) != nil
         if ok { session.flash = .goalArchived(goal.title) }
         return ok
     }
 
     public func reactivate(_ goal: Goal) async -> Bool {
-        let ok = await act { try await useCases.setStatus($0, goal, .active) } != nil
+        let ok = await act({ try await useCases.setStatus($0, goal, .active) }, settled: { d, _ in d.goal(goal.goalId)?.status == .active }) != nil
         if ok { session.flash = .goalReactivated(goal.title); status = .active }
         return ok
     }
@@ -215,8 +228,8 @@ public final class GoalFormModel: GoalsActionModel {
             measureId = g.measure.measureId
             performanceName = g.measure.performanceName ?? ""
             performanceUnit = g.unit
-            initialText = GoalsFormat.number(g.initialValue, minDecimals: g.measure.measureId == nil ? 0 : 1)
-            targetText = GoalsFormat.number(g.targetValue)
+            initialText = GoalsFormat.number(GoalsFormat.shown(g.initialValue, g.unit, g.measure), minDecimals: g.measure.measureId == nil ? 0 : 1)
+            targetText = GoalsFormat.number(GoalsFormat.shown(g.targetValue, g.unit, g.measure))
             deadline = g.deadline
             title = g.title
             titleEdited = true
@@ -258,8 +271,9 @@ public final class GoalFormModel: GoalsActionModel {
             .filter { q.isEmpty || $0.namePt.folding(options: [.diacriticInsensitive, .caseInsensitive], locale: nil).contains(q) }
     }
 
-    public var initialValue: Double? { GoalsFormat.parse(initialText) }
-    public var targetValue: Double? { GoalsFormat.parse(targetText) }
+    /// Typed in the unit of whoever uses the app, kept in kg or cm (RN-SAU-PROGRESSO-012).
+    public var initialValue: Double? { GoalsFormat.parse(initialText).map { GoalsFormat.stored($0, unit, measure) } }
+    public var targetValue: Double? { GoalsFormat.parse(targetText).map { GoalsFormat.stored($0, unit, measure) } }
 
     public var canContinue: Bool {
         switch step {
@@ -279,7 +293,7 @@ public final class GoalFormModel: GoalsActionModel {
 
     public func next() {
         guard canContinue, let s = Step(rawValue: step.rawValue + 1) else { return }
-        if s == .values, editing == nil, initialText.isEmpty, let m = measure, let l = latest(m) { initialText = GoalsFormat.number(l.value, minDecimals: m.measureId == nil ? 0 : 1) }
+        if s == .values, editing == nil, initialText.isEmpty, let m = measure, let l = latest(m) { initialText = GoalsFormat.number(GoalsFormat.shown(l.value, l.unit, m), minDecimals: m.measureId == nil ? 0 : 1) }
         step = s
     }
 
@@ -349,6 +363,8 @@ public final class ProgressModel: GoalsActionModel {
     public var focus: Int?
     /// Folha de ações do objetivo de um dependente, aberta sobre o progresso.
     public var actionsFor: Goal?
+    /// O valor registrado aqui atingiu o alvo do objetivo: o detalhe oferece concluir, uma vez (RF-SAU-OBJETIVO-005 C01, DIV-212).
+    public var reachedPrompt: Goal?
     public var deleting: ProgressEntry?
     public var showAllEntries = false
 
@@ -386,10 +402,13 @@ public final class ProgressModel: GoalsActionModel {
 
     public func openEdit(_ e: ProgressEntry) {
         guard data?.canEditEntries == true else { return }
-        form = EntryForm(entry: e, valueText: GoalsFormat.number(e.value, minDecimals: e.measure.measureId == nil ? 0 : 1), date: e.date, note: e.note ?? "")
+        form = EntryForm(entry: e, valueText: GoalsFormat.number(GoalsFormat.shown(e.value, e.unit, e.measure), minDecimals: e.measure.measureId == nil ? 0 : 1), date: e.date, note: e.note ?? "")
     }
 
-    public var formValue: Double? { form.flatMap { GoalsFormat.parse($0.valueText) } }
+    /// Typed in the unit of whoever uses the app, kept in kg or cm (RN-SAU-PROGRESSO-012).
+    public var formValue: Double? {
+        form.flatMap { f in GoalsFormat.parse(f.valueText).map { GoalsFormat.stored($0, f.entry?.unit ?? unit, f.entry?.measure ?? measure) } }
+    }
     /// Valor escrito e inválido (vazio não é erro ainda).
     public var valueInvalid: Bool { guard let f = form, !f.valueText.isEmpty else { return false }; return !GoalRules.isValidValue(formValue) }
     public var dateInFuture: Bool { guard let f = form, let d = data else { return false }; return f.date > d.today }
@@ -403,15 +422,22 @@ public final class ProgressModel: GoalsActionModel {
             return ok
         }
         let unit = self.unit
-        let result = await act { d in
+        let result = await act({ d in
             try await useCases.record(d, EntryDraft(memberId: d.member.memberId, measure: measure, unit: unit, value: formValue, date: f.date, note: f.note))
-        }
+        }, settled: { d, r in d.entries.contains { $0.entryId == r.entryId } })
         guard let result else { return false }
         form = nil
+        if let g = goal, g.status == .active, result.reachedGoalIds.contains(g.goalId) || g.targetReached,
+           !session.promptedGoals.contains(g.goalId) {
+            session.promptedGoals.insert(g.goalId)
+            reachedPrompt = g
+        }
         let remaining = result.goalIds.first.flatMap { id in data?.goal(id)?.remaining }
         session.flash = .entryRecorded(measure, unit: unit, remaining: remaining)
         return true
     }
+
+    public func skipReachedPrompt() { reachedPrompt = nil }
 
     public func delete(_ e: ProgressEntry) async -> Bool {
         let ok = await act { try await useCases.deleteEntry($0, e) } != nil
@@ -471,7 +497,7 @@ public final class AssessmentModel: GoalsActionModel {
 
     public var values: [String: Double] {
         var out: [String: Double] = [:]
-        for id in measureIds { if let t = texts[id], let v = GoalsFormat.parse(t) { out[id] = v } }
+        for id in measureIds { if let t = texts[id], let v = GoalsFormat.parse(t) { out[id] = GoalsFormat.stored(v, catalog.measure(id)?.unit ?? "", .catalog(id)) } }
         return out
     }
 
@@ -484,7 +510,8 @@ public final class AssessmentModel: GoalsActionModel {
     /// Problema de cada medida com texto (vazias não são erro até salvar).
     public func issue(_ id: String) -> AssessmentIssue? {
         guard let t = texts[id], !t.isEmpty else { return nil }
-        guard let v = GoalsFormat.parse(t), GoalRules.isValidValue(v) else { return .invalid(id) }
+        guard let typed = GoalsFormat.parse(t), GoalRules.isValidValue(typed) else { return .invalid(id) }
+        let v = GoalsFormat.stored(typed, catalog.measure(id)?.unit ?? "", .catalog(id))
         if let r = catalog.measure(id)?.range, !r.contains(v) { return .outOfRange(id, r) }
         return nil
     }
@@ -573,6 +600,31 @@ public enum GoalsFormat {
         f.minimumFractionDigits = minDecimals
         f.maximumFractionDigits = 2
         return f.string(from: NSNumber(value: v)) ?? "\(v)"
+    }
+
+    // Units of whoever uses the app (RF-SAU-PROGRESSO-009, RN-SAU-PROGRESSO-012): body weight in kg or lb, body
+    // measures in cm or in. The service keeps kg and cm with two decimals; %, mm (skinfolds) and performance units never
+    // change, even a performance goal in kg.
+
+    /// The unit a catalog value in kg or cm is shown in, or nil when it shows as kept.
+    public static func shownUnit(_ unit: String, _ measure: MeasureKey?) -> UnitConversion.Shown? {
+        guard measure?.measureId != nil else { return nil }
+        let units = UnitsInUse.shared.units
+        switch unit {
+        case "kg": return units.bodyWeight == .lb ? .lb : nil
+        case "cm": return units.bodyMeasures == .in ? .in : nil
+        default: return nil
+        }
+    }
+
+    /// A value kept in kg or cm, as the screen shows it: 82,4 kg → 181,7 (lb).
+    public static func shown(_ v: Double, _ unit: String, _ measure: MeasureKey?) -> Double {
+        shownUnit(unit, measure).map { UnitConversion.shown(v, $0) } ?? v
+    }
+
+    /// A value typed on the screen, as kept in kg or cm with two decimals: 180 (lb) → 81,65.
+    public static func stored(_ v: Double, _ unit: String, _ measure: MeasureKey?) -> Double {
+        shownUnit(unit, measure).map { UnitConversion.toSi(v, $0) } ?? v
     }
 
     /// Aceita vírgula ou ponto decimal; ponto seguido de 3 dígitos é milhar ("2.000").

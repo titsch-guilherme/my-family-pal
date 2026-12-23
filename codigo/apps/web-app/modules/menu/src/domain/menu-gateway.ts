@@ -1,7 +1,7 @@
 // Port of the menu screens: the family context, the weekly menu and its commands, the recipes to swap with and the
 // restrictions for the warnings. Adapters: HTTP (servico-alimentacao and identity) and fake (dev and tests).
 
-import type { Meal, MemberRestrictions, MenuContext, RecipeInfo, RecipeOption, WeeklyMenu } from './menu.ts';
+import type { Meal, MemberRestrictions, MenuContext, MenuGuide, RecipeInfo, RecipeOption, WeeklyMenu } from './menu.ts';
 
 export interface Call {
   readonly signal?: AbortSignal;
@@ -23,6 +23,10 @@ export interface MenuGateway {
   listRecipes(familyId: string, call?: Call): Promise<ReadonlyArray<RecipeOption>>;
   getRecipe(familyId: string, recipeId: string, call?: Call): Promise<RecipeInfo>;
   getRestrictions(familyId: string, memberId: string, call?: Call): Promise<MemberRestrictions | null>;
+  /** QRY-GetMenuSetupGuide (RF-ALI-CARDAPIO-013). */
+  getSetupGuide(familyId: string, call?: Call): Promise<MenuGuide>;
+  /** CMD-DismissMenuSetupGuide (RF-ALI-CARDAPIO-013 C06): only for the member who dismisses it. */
+  dismissSetupGuide(familyId: string): Promise<void>;
 }
 
 /** A command refused by the service: `code` of its problem+json (`menu-exists`, `past-week`, `no-recipes`…) or `network`. */

@@ -14,6 +14,7 @@ import { LeafIcon, SearchIcon } from './icons.tsx';
 import { t } from './texts.ts';
 import { useQuickItems } from './diary/use-diary.ts';
 import { searchText, useFoodSearch, useFoodsContext } from './use-foods.ts';
+import { useFoodUnits } from './food-units.ts';
 
 /** Category chips of the list, as in the approved prototype (DEC-071). */
 export const CATEGORY_CHIPS = ['bread-and-bakery', 'fruits', 'dairy', 'poultry', 'beverages'] as const;
@@ -68,6 +69,7 @@ function FoodRow({ item, favorite = false }: { readonly item: FoodSummary; reado
 }
 
 export function FoodsListPage() {
+  useFoodUnits();
   const navigate = useNavigate();
   const context = useFoodsContext();
   const [text, setText] = useState('');
@@ -79,17 +81,20 @@ export function FoodsListPage() {
   const canEdit = context.data?.canEdit ?? false;
   const topBar = <FoodBar title={t.nav.foods} />;
 
-  if (context.isPending || (search.isPending && !!context.data)) {
+  // The first load fills the screen; later, a search in progress or failed shows in place of the list and keeps the
+  // search at hand (DIV-326).
+  const firstLoad = search.isPending && searchText(text) === '' && category === '';
+  if (context.isPending || (firstLoad && !!context.data)) {
     return (
       <Screen centered gap={4} topBar={topBar}>
         <Loading />
       </Screen>
     );
   }
-  if (context.isError || search.isError || !context.data) {
+  if (context.isError || !context.data) {
     return (
       <Screen centered gap={4} topBar={topBar}>
-        <EmptyState role="alert" tone="danger" title={t.common.loadError} actions={<Button variant="outline" onClick={() => void (context.isError ? context.refetch() : search.refetch())}>{t.common.retry}</Button>} />
+        <EmptyState role="alert" tone="danger" title={t.common.loadError} actions={<Button variant="outline" onClick={() => void context.refetch()}>{t.common.retry}</Button>} />
       </Screen>
     );
   }
@@ -100,7 +105,7 @@ export function FoodsListPage() {
   const family = items.filter((i) => i.source === 'family');
   if (!searching) family.sort((a, b) => a.name.localeCompare(b.name, document.documentElement.lang || undefined));
   const base = items.filter((i) => i.source === 'base');
-  const emptyFamily = !searching && !category && family.length === 0;
+  const emptyFamily = search.isSuccess && !searching && !category && family.length === 0;
   const create = () => void navigate(`${routes.foods.root()}/new`);
 
   const searchField = (
@@ -115,8 +120,15 @@ export function FoodsListPage() {
     />
   );
 
+  const searchFailed = (
+    <EmptyState role="alert" tone="danger" title={t.common.loadError} actions={<Button variant="outline" onClick={() => void search.refetch()}>{t.common.retry}</Button>} />
+  );
   let body;
-  if (emptyFamily) {
+  if (search.isError) {
+    body = searchFailed;
+  } else if (search.isPending) {
+    body = <Loading />;
+  } else if (emptyFamily) {
     body = (
       <EmptyState
         tone="alimentacao"

@@ -8,8 +8,7 @@ import { Link, useNavigate, useSearchParams } from 'react-router';
 import { useGoalsUseCases, useProtoState } from '../../../di/goals-dependencies.tsx';
 import type { Goal, GoalStatus, Household, Member } from '../../../domain/health.ts';
 import { ArchiveIcon, ChartIcon, CheckIcon, EditIcon, GoalProgress, HealthHeader, HealthTopBar, LoadState, ReactivateIcon, TrashIcon, goalMeta, goalValue, memberQuery, overlineFor, useMemberParam } from './common.tsx';
-import { unitSymbol } from '../../../domain/measures.ts';
-import { formatNumber, lowerFirst, subjectName } from './format.ts';
+import { formatNumber, lowerFirst, shownSymbol, subjectName, useUnitsChoice } from './format.ts';
 import { useCommand, useGoals, useHousehold } from './state.ts';
 import { t } from './texts.ts';
 
@@ -49,7 +48,7 @@ export function GoalCard(props: { readonly goal: Goal; readonly to?: string; rea
       </div>
       <span className="mfp-goals-card__now">
         {formatNumber(goal.currentValue, goal.unit, goal.type === 'performance')}
-        <small>{unitSymbol(goal.unit)}</small>
+        <small>{shownSymbol(goal.unit)}</small>
       </span>
       <GoalProgress goal={goal} end={end} />
     </>
@@ -66,6 +65,7 @@ export function GoalCard(props: { readonly goal: Goal; readonly to?: string; rea
 }
 
 export function GoalsPage() {
+  useUnitsChoice();
   const household = useHousehold();
   const proto = useProtoState();
   const [params] = useSearchParams();
@@ -182,7 +182,7 @@ export function GoalsPage() {
       <Dialog
         open={overlay?.kind === 'reached'}
         alert={false}
-        title={overlay?.kind === 'reached' ? t.goals.reachedTitle(goalValue(overlay.goal, overlay.goal.currentValue, true)) : ''}
+        title={overlay?.kind === 'reached' ? t.goals.reachedTitle(goalValue(overlay.goal, overlay.goal.targetValue, true)) : ''}
         body={overlay?.kind === 'reached' ? t.goals.reachedBody(overlay.goal.title) : ''}
         onClose={close}
         actions={

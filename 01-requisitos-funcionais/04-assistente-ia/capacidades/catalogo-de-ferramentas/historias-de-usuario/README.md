@@ -104,9 +104,9 @@ Cenário: Mudança de papel durante a conversa
 
 | Caso de teste | Unitário | Mockado | Screenshot | E2E | Observação |
 |---|---|---|---|---|---|
-| C01 Membro não vê ferramentas de administrador | agente | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
-| C02 Dependente com conta | agente | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
-| C03 Mudança de papel durante a conversa | agente | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+| C01 Membro não vê ferramentas de administrador | agente | agente | — | — | o que o sistema garante, em conversa roteirizada (ADR-0085); o comportamento do modelo, observado em uso (ADR-0053) |
+| C02 Dependente com conta | agente | agente | — | — | o que o sistema garante, em conversa roteirizada (ADR-0085); o comportamento do modelo, observado em uso (ADR-0053) |
+| C03 Mudança de papel durante a conversa | agente | agente | — | — | o que o sistema garante, em conversa roteirizada (ADR-0085); o comportamento do modelo, observado em uso (ADR-0053) |
 
 ### RF-IA-FERRAMENTAS-005 — Membro-alvo nas ferramentas
 
@@ -134,8 +134,8 @@ Cenário: Alvo padrão
 
 | Caso de teste | Unitário | Mockado | Screenshot | E2E | Observação |
 |---|---|---|---|---|---|
-| C01 Membro-alvo permitido | agente | id-fam | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
-| C02 Membro-alvo não permitido | agente | id-fam | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+| C01 Membro-alvo permitido | agente | id-fam, agente | — | — | o que o sistema garante, em conversa roteirizada (ADR-0085); o comportamento do modelo, observado em uso (ADR-0053) |
+| C02 Membro-alvo não permitido | agente | id-fam, agente | — | — | o que o sistema garante, em conversa roteirizada (ADR-0085); o comportamento do modelo, observado em uso (ADR-0053) |
 | C03 Alvo padrão | agente | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
 
 ### RF-IA-FERRAMENTAS-006 — Catálogo atualizado junto com a capacidade

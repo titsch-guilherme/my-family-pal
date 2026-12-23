@@ -3,14 +3,14 @@ id: VAL-MOD-BKO
 status: rascunho
 deriva_de: [01-requisitos-funcionais/05-backoffice, 06-qualidade/validacoes/README.md]
 afeta: [06-qualidade/rastreabilidade/README.md]
-atualizado: 2026-12-17
+atualizado: 2026-12-22
 ---
 
 # Validações — 05-backoffice
 
 Índice **gerado** por `validacao.py indice` (não edite à mão). Um registro por RF, na pasta da capacidade. Formato e processo: [`06-qualidade/validacoes`](../README.md).
 
-Registros: 0 de 59 RFs; a revalidar: 0.
+Registros: 0 de 62 RFs; a revalidar: 0.
 
 ### `acesso-de-operadores`
 
@@ -24,6 +24,14 @@ Registros: 0 de 59 RFs; a revalidar: 0.
 | RF-BKO-ACESSO-006 | Gerir operadores | não iniciado | — | — | — |
 | RF-BKO-ACESSO-007 | Papel limita o que aparece e o que executa | não iniciado | — | — | — |
 | RF-BKO-ACESSO-008 | Recuperar o acesso quando perde a passkey | não iniciado | — | — | — |
+
+### `acesso-mcp-de-membros`
+
+| RF | Título | Status de teste | Critérios cobertos | Última execução | Registro |
+|---|---|---|---|---|---|
+| RF-BKO-MCPMEM-001 | Liberar o MCP para um membro | não iniciado | — | — | — |
+| RF-BKO-MCPMEM-002 | Retirar o MCP de um membro | não iniciado | — | — | — |
+| RF-BKO-MCPMEM-003 | Ver quem tem acesso ao MCP | não iniciado | — | — | — |
 
 ### `acoes-de-familia`
 

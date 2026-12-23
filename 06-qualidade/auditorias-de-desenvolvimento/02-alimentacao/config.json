@@ -215,13 +215,6 @@
       "motivo": "Variação visível que o protótipo aprovado não desenha como estado próprio; reaproveita os componentes do estado capturado e fica provada por teste de componente. Se a implementação web mostrar diferença relevante, vira divergência e estado novo (regra 21)."
     },
     {
-      "rf": "RF-ALI-ALIMENTO-011",
-      "criterios": [
-        "C02"
-      ],
-      "motivo": "Configuração fora deste módulo (unidade de medida, lanche da noite do cardápio); provado por teste de unidade."
-    },
-    {
       "rf": "RF-ALI-ALIMENTO-014",
       "criterios": [
         "C02"
@@ -347,7 +340,6 @@
     {
       "rf": "RF-ALI-DIARIO-006",
       "criterios": [
-        "C02",
         "C04"
       ],
       "motivo": "Regra de dados sem efeito visual próprio (cópia de valores, cálculo, propriedade por membro); provado por teste do serviço."
@@ -440,6 +432,17 @@
   ],
   "estados_sem_captura": [],
   "excecoes_aderencia": [
+    {
+      "arquivo": "web-cardapio-vazio-large.png",
+      "decisao": "DEC-746",
+      "tela": "Cardapio",
+      "estado": "vazio",
+      "tamanho": "large",
+      "tema": "claro",
+      "prototipo_hash": "06842cddaf072527",
+      "aderencia": 0.9386,
+      "regioes": []
+    },
     {
       "arquivo": "web-alimentos-acoes-compact.png",
       "decisao": "DEC-071",
@@ -662,23 +665,14 @@
     },
     {
       "arquivo": "web-alimentos-detalhe-base-large.png",
-      "decisao": "DEC-071",
+      "decisao": "DEC-747",
       "tela": "Alimentos",
       "estado": "detalheBase",
       "tamanho": "large",
       "tema": "claro",
-      "prototipo_hash": "e7588481b01d2184",
-      "aderencia": 0.9101,
-      "regioes": [
-        {
-          "tipo": "a mais",
-          "area": 0.0263,
-          "x": 0.472,
-          "y": 0.453,
-          "w": 0.372,
-          "h": 0.116
-        }
-      ]
+      "prototipo_hash": "e036798145932847",
+      "aderencia": 0.9494,
+      "regioes": []
     },
     {
       "arquivo": "web-alimentos-detalhe-base-medium.png",
@@ -848,15 +842,27 @@
       "verificacoes": [
         "visual",
         "design",
-        "criterios",
-        "registro",
-        "execucao",
-        "status_teste",
-        "specs"
+        "criterios"
       ],
-      "decisao": "DEC-070",
-      "gatilho": "servico-saude publica peso e objetivo de peso na main",
-      "motivo": "A meta sugerida lê o último peso e o objetivo do módulo Saúde (RN-ALI-MACRO-014), que ainda não tem serviço."
+      "decisao": "DEC-748",
+      "gatilho": "meta sugerida no Android e no iPhone",
+      "motivo": "O web já tem a meta sugerida (DEC-743); no Android e no iPhone ela vem num PR próprio.",
+      "componentes": [
+        "app-android",
+        "app-ios"
+      ]
+    },
+    {
+      "rf": "RF-ALI-MACRO-010",
+      "telas": [
+        "MetaNutricional"
+      ],
+      "verificacoes": [
+        "execucao"
+      ],
+      "decisao": "DEC-748",
+      "gatilho": "meta sugerida no Android e no iPhone",
+      "motivo": "A execução é verificada por RF, sem limite por componente: no Android e no iPhone ainda não há teste da meta sugerida (DEC-743). Os testes do web que citam o RF continuam rodando nas suítes do 02."
     },
     {
       "rf": "RF-ALI-MACRO-012",
@@ -866,15 +872,27 @@
       "verificacoes": [
         "visual",
         "design",
-        "criterios",
-        "registro",
-        "execucao",
-        "status_teste",
-        "specs"
+        "criterios"
       ],
-      "decisao": "DEC-070",
-      "gatilho": "servico-saude publica peso e objetivo de peso na main",
-      "motivo": "O aviso de meta sugerida antiga só existe com a meta sugerida (RF-ALI-MACRO-010)."
+      "decisao": "DEC-748",
+      "gatilho": "meta sugerida no Android e no iPhone",
+      "motivo": "O aviso de meta sugerida antiga só existe com a meta sugerida, que no Android e no iPhone vem num PR próprio (DEC-743).",
+      "componentes": [
+        "app-android",
+        "app-ios"
+      ]
+    },
+    {
+      "rf": "RF-ALI-MACRO-012",
+      "telas": [
+        "MetaNutricional"
+      ],
+      "verificacoes": [
+        "execucao"
+      ],
+      "decisao": "DEC-748",
+      "gatilho": "meta sugerida no Android e no iPhone",
+      "motivo": "A execução é verificada por RF, sem limite por componente: no Android e no iPhone ainda não há teste da meta sugerida (DEC-743). Os testes do web que citam o RF continuam rodando nas suítes do 02."
     }
   ]
 }

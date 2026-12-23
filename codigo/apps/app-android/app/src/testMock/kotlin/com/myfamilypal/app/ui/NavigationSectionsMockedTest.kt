@@ -1,0 +1,197 @@
+package com.myfamilypal.app.ui
+
+import android.content.Context
+import android.net.ConnectivityManager
+import android.net.NetworkCapabilities
+import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.hasAnyAncestor
+import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isOn
+import androidx.compose.ui.test.isSelected
+import androidx.compose.ui.test.junit4.AndroidComposeTestRule
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performTextInput
+import androidx.test.core.app.ApplicationProvider
+import androidx.test.ext.junit.rules.ActivityScenarioRule
+import com.myfamilypal.app.MainActivity
+import com.myfamilypal.app.di.MockLaunch
+import com.myfamilypal.core.designsystem.components.MfpNavTags
+import com.myfamilypal.core.testing.SimulatedKeyboard
+import org.junit.Assert.assertEquals
+import org.junit.Rule
+import org.junit.Test
+import org.junit.rules.ExternalResource
+import org.junit.rules.RuleChain
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.Shadows.shadowOf
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+import org.robolectric.shadows.ShadowNetworkCapabilities
+
+private typealias SectionsApp = AndroidComposeTestRule<ActivityScenarioRule<MainActivity>, MainActivity>
+
+/**
+ * Mocked tests of the sections of a destination and of inner screens on Android (RF-APP-NAV-007 and RF-APP-NAV-005),
+ * the layer the case table asks for: the whole app of the mock variant (in-memory adapters, the seed family of
+ * Guilherme) opened on the JVM and used as a person uses it. The rules alone are in `core:navigation` (unit tests);
+ * these go through the real screens, the section selector, the drawer and the system back.
+ */
+@OptIn(ExperimentalTestApi::class)
+@RunWith(RobolectricTestRunner::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(sdk = [36], qualifiers = "pt-rBR-w390dp-h844dp-port-notnight-xhdpi")
+class NavigationSectionsMockedTest {
+    private val app: SectionsApp = createAndroidComposeRule<MainActivity>()
+
+    /** Persona and a validated network, before the Compose rule opens the Activity: the app starts online. */
+    private val launch = object : ExternalResource() {
+        override fun before() {
+            MockLaunch.persona = "admin"
+            val manager = ApplicationProvider.getApplicationContext<Context>().getSystemService(ConnectivityManager::class.java)
+            val caps = ShadowNetworkCapabilities.newInstance()
+            shadowOf(caps).addCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
+            shadowOf(caps).addCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED)
+            shadowOf(manager).setNetworkCapabilities(manager.activeNetwork, caps)
+        }
+    }
+
+    @get:Rule
+    val rules: RuleChain = RuleChain.outerRule(launch).around(app)
+
+    private fun see(matcher: SemanticsMatcher) = app.waitUntilAtLeastOneExists(matcher, WAIT)
+
+    private fun see(text: String) = see(hasText(text))
+
+    private fun tap(text: String) {
+        see(text)
+        app.onAllNodesWithText(text).onFirst().performClick()
+    }
+
+    private fun signIn() {
+        tap("Continuar com Google")
+        app.waitUntilDoesNotExist(hasText("Continuar com Google"), WAIT)
+    }
+
+    /** The section selector of the destination: its options are tabs, the current one selected. */
+    private fun section(name: String) = hasText(name) and isSelected() and !hasAnyAncestor(hasTestTag(MfpNavTags.DRAWER))
+
+    /** The section on screen, waiting for the screen to follow the tap or the back. */
+    private fun onSection(name: String) = see(section(name))
+
+    private fun inBar(name: String) = hasText(name) and hasAnyAncestor(hasTestTag(MfpNavTags.TAB_BAR))
+
+    private fun back() {
+        app.runOnUiThread { app.activity.onBackPressedDispatcher.onBackPressed() }
+        app.waitForIdle()
+    }
+
+    private fun health() {
+        signIn()
+        tap("Saúde")
+        onSection("Treinos")
+    }
+
+    @Test
+    fun `(RF-APP-NAV-007) C02 O membro escolhido acompanha a troca de secao`() {
+        // Objetivos and Medidas: in the mock variant Treinos has its own seed family, with other member ids, so the
+        // choice made there has nobody to match in the other sections (in dev all of them read the same family).
+        health()
+        tap("Objetivos")
+        onSection("Objetivos")
+        tap("Marina")
+        see(hasText("Marina") and isOn())
+        tap("Medidas")
+        onSection("Medidas")
+        see(hasText("Marina") and (isSelected() or isOn()))
+    }
+
+    @Test
+    fun `(RF-APP-NAV-007) C03 Secao lembrada ao voltar ao destino`() {
+        health()
+        tap("Medidas")
+        onSection("Medidas")
+        tap("Família")
+        see("Adicionar membro")
+        app.onAllNodes(inBar("Saúde")).onFirst().performClick()
+        onSection("Medidas")
+    }
+
+    @Test
+    fun `(RF-APP-NAV-007) C06 Voltar do Android leva a secao anterior`() {
+        health()
+        tap("Objetivos")
+        onSection("Objetivos")
+        tap("Medidas")
+        onSection("Medidas")
+        back()
+        onSection("Objetivos")
+        back()
+        onSection("Treinos")
+    }
+
+    @Test
+    fun `(RF-APP-NAV-007) C08 Na primeira secao aberta, vale o voltar da navegacao principal`() {
+        health()
+        back()
+        // The main navigation back of a root destination goes to Início.
+        see(inBar("Início") and isSelected())
+        assertEquals("Saúde is no longer the current destination", 0, app.onAllNodes(inBar("Saúde") and isSelected()).fetchSemanticsNodes().size)
+    }
+
+    @Test
+    fun `(RF-APP-NAV-007) C09 Trocar de secao pelo seletor tambem empilha`() {
+        health()
+        tap("Objetivos")
+        onSection("Objetivos")
+        tap("Treinos")
+        onSection("Treinos")
+        back()
+        onSection("Objetivos")
+    }
+
+    @Test
+    @Config(qualifiers = "pt-rBR-w1440dp-h900dp-land-notnight-xhdpi")
+    fun `(RF-APP-NAV-007) C04 Secoes na gaveta`() {
+        signIn()
+        val drawer = hasAnyAncestor(hasTestTag(MfpNavTags.DRAWER))
+        app.onAllNodes(hasText("Saúde") and drawer).onFirst().performClick()
+        // The sections of the current destination are rows of the drawer, the current one selected.
+        see(hasText("Treinos") and drawer and isSelected())
+        see(hasText("Objetivos") and drawer)
+        app.onAllNodes(hasText("Medidas") and drawer).onFirst().performClick()
+        see(hasText("Medidas") and drawer and isSelected())
+        onSection("Medidas")
+    }
+
+    @Test
+    fun `(RF-APP-NAV-005) C05 Teclado aberto`() {
+        signIn()
+        // A root screen with a field: the search of Alimentos, with the bar under it.
+        tap("Alimentação")
+        tap("Alimentos")
+        onSection("Alimentos")
+        app.waitUntil(WAIT) { app.onAllNodes(hasSetTextAction()).fetchSemanticsNodes().isNotEmpty() }
+        app.waitUntil(WAIT) { app.onAllNodes(hasTestTag(MfpNavTags.TAB_BAR)).fetchSemanticsNodes().isNotEmpty() }
+        app.onAllNodes(hasSetTextAction()).onFirst().performClick()
+        app.onAllNodes(hasSetTextAction()).onFirst().performTextInput("arroz")
+        app.waitForIdle()
+        app.runOnUiThread { SimulatedKeyboard.show() }
+        // The bar steps aside while the keyboard is open, and comes back when it closes, with what was typed kept.
+        app.waitUntil(WAIT) { app.onAllNodes(hasTestTag(MfpNavTags.TAB_BAR)).fetchSemanticsNodes().isEmpty() }
+        see("arroz")
+        app.runOnUiThread { SimulatedKeyboard.hide() }
+        app.waitUntil(WAIT) { app.onAllNodes(hasTestTag(MfpNavTags.TAB_BAR)).fetchSemanticsNodes().isNotEmpty() }
+        see("arroz")
+    }
+
+    private companion object {
+        const val WAIT = 10_000L
+    }
+}

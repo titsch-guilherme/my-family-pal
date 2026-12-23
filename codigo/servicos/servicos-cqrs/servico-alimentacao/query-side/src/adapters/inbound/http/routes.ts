@@ -5,12 +5,15 @@ import listRecentAndFavoriteItems from '@mfp/contracts/nutrition/queries/ListRec
 import getFood from '@mfp/contracts/nutrition/queries/GetFood.v1.json' with { type: 'json' };
 import lookupFoodByBarcode from '@mfp/contracts/nutrition/queries/LookupFoodByBarcode.v1.json' with { type: 'json' };
 import getWeeklyMenu from '@mfp/contracts/nutrition/queries/GetWeeklyMenu.v1.json' with { type: 'json' };
+import getMenuSetupGuide from '@mfp/contracts/nutrition/queries/GetMenuSetupGuide.v1.json' with { type: 'json' };
 import getRecipe from '@mfp/contracts/nutrition/queries/GetRecipe.v1.json' with { type: 'json' };
 import searchRecipes from '@mfp/contracts/nutrition/queries/SearchRecipes.v1.json' with { type: 'json' };
+import calculateSuggestedMacroTargets from '@mfp/contracts/nutrition/queries/CalculateSuggestedMacroTargets.v1.json' with { type: 'json' };
 import searchFoods from '@mfp/contracts/nutrition/queries/SearchFoods.v1.json' with { type: 'json' };
 import { timeZoneOf } from '../../../domain/local-date.ts';
 import { registerQuery, type JsonSchema, type ServiceApp } from '@mfp/service-kit';
 import type { Meal } from '../../../domain/recipe-view.ts';
+import type { SuggestionQuery } from '../../../application/suggested-queries.ts';
 import type { QueryHandlers } from '../../../main/container.ts';
 import { API_MAJOR, SERVICE_SLUG } from '../../../service-info.ts';
 
@@ -64,6 +67,12 @@ export const registerQueryRoutes = (app: ServiceApp, handlers: QueryHandlers): v
     querySchema: params(getMemberMacroTargets),
     handler: ({ actor, query }) => handlers.getMemberMacroTargets({ actor, ...query }),
   });
+  registerQuery<Omit<SuggestionQuery, 'actor' | 'timeZone'>, unknown>(app, {
+    ...base,
+    name: 'CalculateSuggestedMacroTargets',
+    querySchema: params(calculateSuggestedMacroTargets),
+    handler: ({ actor, query, request }) => handlers.calculateSuggestedMacroTargets({ actor, timeZone: timeZoneOf(request.headers['x-time-zone']), ...query }),
+  });
   registerQuery<{ familyId: string; memberId: string }, unknown>(app, {
     ...base,
     name: 'GetDietaryRestrictions',
@@ -87,5 +96,11 @@ export const registerQueryRoutes = (app: ServiceApp, handlers: QueryHandlers): v
     name: 'GetWeeklyMenu',
     querySchema: params(getWeeklyMenu),
     handler: ({ actor, query }) => handlers.getWeeklyMenu({ actor, ...query }),
+  });
+  registerQuery<{ familyId: string }, unknown>(app, {
+    ...base,
+    name: 'GetMenuSetupGuide',
+    querySchema: params(getMenuSetupGuide),
+    handler: ({ actor, query }) => handlers.getMenuSetupGuide({ actor, ...query }),
   });
 };

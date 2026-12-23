@@ -64,17 +64,19 @@ test('[RF-ALI-MACRO-001][RF-ALI-MACRO-003][RF-ALI-MACRO-008][RF-ALI-MACRO-009][R
   await test.step('em branco ou negativo não salva e diz o erro (MACRO-001 C03)', async () => {
     await page.getByRole('button', { name: 'Salvar' }).click();
     await expect(main(page).getByRole('alert')).toHaveText('Preencha pelo menos um macro.');
-    await page.getByLabel('Proteína').fill('-5');
+    await page.getByRole('textbox', { name: 'Proteína', exact: true }).fill('-5');
     await page.getByRole('button', { name: 'Salvar' }).click();
     await expect(main(page).getByRole('alert')).toContainText('Use gramas inteiros');
     await expect(page.getByRole('heading', { level: 1, name: 'Alterar meta' })).toBeVisible();
   });
 
   await test.step('meta completa em gramas: calorias derivadas, data, quem alterou e o aviso de saúde (MACRO-001 C01, MACRO-003 C01)', async () => {
-    await page.getByLabel('Carboidrato').fill('300');
-    await page.getByLabel('Proteína').fill('160');
-    await page.getByLabel('Gordura').fill('70');
+    await page.getByRole('textbox', { name: 'Carboidrato', exact: true }).fill('300');
+    await page.getByRole('textbox', { name: 'Proteína', exact: true }).fill('160');
+    await page.getByRole('textbox', { name: 'Gordura', exact: true }).fill('70');
     await expect(page.getByText(/^Total: 2\.470 kcal/)).toBeVisible();
+    // The notice shows on the form, on the first definition and on every edit (RN-ALI-MACRO-004, DIV-327).
+    await expect(main(page)).toContainText('A meta é um ponto de partida e não substitui a orientação de um profissional de saúde.');
     await page.getByRole('button', { name: 'Salvar' }).click();
     await expect(page.getByRole('status').filter({ hasText: 'Meta salva.' })).toBeVisible();
     await expect(target(page)).toContainText('2.470kcal');
@@ -82,20 +84,19 @@ test('[RF-ALI-MACRO-001][RF-ALI-MACRO-003][RF-ALI-MACRO-008][RF-ALI-MACRO-009][R
     await expect(macro(target(page), 'Proteína')).toHaveText('160 g');
     await expect(macro(target(page), 'Gordura')).toHaveText('70 g');
     await expect(target(page)).toContainText(/Última alteração: .+ · você/);
-    await expect(target(page)).toContainText('não substitui a orientação de um profissional de saúde');
   });
 
   await test.step('calorias e %: soma diferente de 100% trava o Salvar; 2.000 kcal em 50/20/30 vira 250/100/67 g', async () => {
     await main(page).getByRole('link', { name: 'Alterar a meta' }).click();
     await page.getByRole('radio', { name: 'Calorias e %' }).check();
     await page.getByLabel('Calorias por dia').fill('2000');
-    await page.getByLabel('Carboidrato').fill('50');
-    await page.getByLabel('Proteína').fill('25');
-    await page.getByLabel('Gordura').fill('30');
+    await page.getByRole('textbox', { name: 'Carboidrato', exact: true }).fill('50');
+    await page.getByRole('textbox', { name: 'Proteína', exact: true }).fill('25');
+    await page.getByRole('textbox', { name: 'Gordura', exact: true }).fill('30');
     // No ring or total shows the 105% (DIV-200): MACRO-009 C02 stays out.
     await expect(main(page)).toContainText('Ajuste para somar 100%');
     await expect(page.getByRole('button', { name: 'Salvar' })).toBeDisabled();
-    await page.getByLabel('Proteína').fill('20');
+    await page.getByRole('textbox', { name: 'Proteína', exact: true }).fill('20');
     await expect(main(page)).toContainText('Em gramas: 250 g · 100 g · 67 g.');
     await page.getByRole('button', { name: 'Salvar' }).click();
     await expect(target(page)).toContainText('2.000kcal');
@@ -110,25 +111,25 @@ test('[RF-ALI-MACRO-001][RF-ALI-MACRO-003][RF-ALI-MACRO-008][RF-ALI-MACRO-009][R
     await main(page).getByRole('link', { name: 'Alterar a meta' }).click();
     await expect(page.getByRole('radio', { name: 'Calorias e %' })).toBeChecked();
     await page.getByLabel('Calorias por dia').fill('1800');
-    await expect(page.getByLabel('Carboidrato')).toHaveValue('50');
-    await expect(page.getByLabel('Proteína')).toHaveValue('20');
-    await expect(page.getByLabel('Gordura')).toHaveValue('30');
+    await expect(page.getByRole('textbox', { name: 'Carboidrato', exact: true })).toHaveValue('50');
+    await expect(page.getByRole('textbox', { name: 'Proteína', exact: true })).toHaveValue('20');
+    await expect(page.getByRole('textbox', { name: 'Gordura', exact: true })).toHaveValue('30');
     await expect(main(page)).toContainText('Em gramas: 225 g · 90 g · 60 g.');
     await page.getByRole('radio', { name: 'Gramas' }).check();
-    await expect(page.getByLabel('Carboidrato')).toHaveValue('225');
-    await expect(page.getByLabel('Proteína')).toHaveValue('90');
-    await expect(page.getByLabel('Gordura')).toHaveValue('60');
+    await expect(page.getByRole('textbox', { name: 'Carboidrato', exact: true })).toHaveValue('225');
+    await expect(page.getByRole('textbox', { name: 'Proteína', exact: true })).toHaveValue('90');
+    await expect(page.getByRole('textbox', { name: 'Gordura', exact: true })).toHaveValue('60');
   });
 
   await test.step('restaurar a distribuição padrão mantém as calorias (MACRO-011 C01)', async () => {
     await page.getByRole('radio', { name: 'Calorias e %' }).check();
-    await page.getByLabel('Carboidrato').fill('40');
-    await page.getByLabel('Proteína').fill('30');
-    await page.getByLabel('Gordura').fill('30');
+    await page.getByRole('textbox', { name: 'Carboidrato', exact: true }).fill('40');
+    await page.getByRole('textbox', { name: 'Proteína', exact: true }).fill('30');
+    await page.getByRole('textbox', { name: 'Gordura', exact: true }).fill('30');
     await page.getByRole('button', { name: /^Restaurar a distribuição do objetivo/ }).click();
-    await expect(page.getByLabel('Carboidrato')).toHaveValue('50');
-    await expect(page.getByLabel('Proteína')).toHaveValue('20');
-    await expect(page.getByLabel('Gordura')).toHaveValue('30');
+    await expect(page.getByRole('textbox', { name: 'Carboidrato', exact: true })).toHaveValue('50');
+    await expect(page.getByRole('textbox', { name: 'Proteína', exact: true })).toHaveValue('20');
+    await expect(page.getByRole('textbox', { name: 'Gordura', exact: true })).toHaveValue('30');
     await expect(page.getByLabel('Calorias por dia')).toHaveValue('1800');
     await page.getByRole('button', { name: 'Salvar' }).click();
     await expect(target(page)).toContainText('1.800kcal');
@@ -185,9 +186,9 @@ test('[RF-ALI-MACRO-001][RF-ALI-MACRO-003][RF-ALI-MACRO-008][RF-ALI-MACRO-009][R
     await expect(page.getByRole('heading', { level: 1, name: 'Meta nutricional' })).toBeVisible();
     await main(page).getByRole('link', { name: 'Alterar a meta' }).click();
     await page.getByRole('radio', { name: 'Gramas' }).check();
-    await page.getByLabel('Carboidrato').fill('');
-    await page.getByLabel('Gordura').fill('');
-    await page.getByLabel('Proteína').fill('160');
+    await page.getByRole('textbox', { name: 'Carboidrato', exact: true }).fill('');
+    await page.getByRole('textbox', { name: 'Gordura', exact: true }).fill('');
+    await page.getByRole('textbox', { name: 'Proteína', exact: true }).fill('160');
     await page.getByRole('button', { name: 'Salvar' }).click();
     await expect(macro(target(page), 'Proteína')).toHaveText(/160 g/);
     await expect(target(page)).not.toContainText('kcal');

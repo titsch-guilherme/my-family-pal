@@ -21,12 +21,13 @@ struct DiaryDayView: View {
     @State private var pickDate = false
 
     /// A sheet of the day, open from the start (the capture tests of the roteiro show each one).
-    enum Sheet { case add, more, item(DiaryEntry), edit(DiaryEntry), copy(Meal) }
+    enum Sheet { case date, add, more, item(DiaryEntry), edit(DiaryEntry), copy(Meal) }
 
     init(model: DiaryModel, sectionNav: AnyView?, snackbar: MfpSnackbarCenter, navigator: (any Navigator)?,
          onNavigate: @escaping (FoodsScreen) -> Void, sheet: Sheet? = nil) {
         self.model = model; self.sectionNav = sectionNav; self.snackbar = snackbar; self.navigator = navigator; self.onNavigate = onNavigate
         switch sheet {
+        case .date: _pickDate = State(initialValue: true)
         case .add: _addOpen = State(initialValue: true)
         case .more: _moreOpen = State(initialValue: true)
         case .item(let e): _itemOpen = State(initialValue: e)
@@ -47,7 +48,7 @@ struct DiaryDayView: View {
                                                 onOpen: { itemOpen = $0 }, onCopy: { copy($0) }, onPickDate: { pickDate = true })
             }
         }
-        .overlay { if let day { sheets(day) } }
+        .mfpSheet(item: openSheet) { kind in if let day { sheet(kind, day) } }
         .task { await model.load() }
     }
 
@@ -57,10 +58,22 @@ struct DiaryDayView: View {
         Task { await model.loadCopySources(meal) }
     }
 
-    @ViewBuilder private func sheets(_ day: DiaryModel.Day) -> some View {
-        if pickDate {
+    private var openSheet: Sheet? {
+        guard let day = model.day else { return nil }
+        if pickDate { return .date }
+        if addOpen { return .add }
+        if moreOpen { return .more }
+        if let itemOpen { return .item(itemOpen) }
+        if let editing { return .edit(editing) }
+        if let copyTo, day.diary.value != nil { return .copy(copyTo) }
+        return nil
+    }
+
+    @ViewBuilder private func sheet(_ kind: Sheet, _ day: DiaryModel.Day) -> some View {
+        switch kind {
+        case .date:
             DiaryDatePicker(date: day.date, max: nil, onPick: { d in Task { await model.go(date: d) } }, close: { pickDate = false })
-        } else if addOpen {
+        case .add:
             MfpContainedSheet(T.diaryAddTo, closeLabel: T.commonClose, onDismiss: { addOpen = false }) {
                 VStack(spacing: 4) {
                     ForEach(Meal.allCases, id: \.self) { meal in
@@ -77,7 +90,7 @@ struct DiaryDayView: View {
                 }
                 .padding(.horizontal, MfpSpace.s4)
             }
-        } else if moreOpen {
+        case .more:
             MfpContainedSheet(T.navDiary, closeLabel: T.commonClose, onDismiss: { moreOpen = false }) {
                 VStack(spacing: 0) {
                     MfpSheetRow(glyph: FoodGlyph.target, title: T.targetsTitle) { moreOpen = false; onNavigate(.targets) }
@@ -88,11 +101,11 @@ struct DiaryDayView: View {
                     }
                 }
             }
-        } else if let entry = itemOpen {
+        case .item(let entry):
             itemSheet(day, entry)
-        } else if let entry = editing {
+        case .edit(let entry):
             EditEntrySheet(model: model, entry: entry, close: { editing = nil })
-        } else if let meal = copyTo, day.diary.value != nil {
+        case .copy(let meal):
             CopyMealSheet(model: model, day: day, toMeal: meal, close: { copyTo = nil; model.clearError() })
         }
     }
@@ -345,11 +358,11 @@ struct EditEntrySheet: View {
         Group {
             switch picking {
             case .measure:
-                PickerSheet(label: T.nutritionMeasure, value: measureId, options: measureOptions, pick: { measureId = $0 }, close: { picking = nil })
+                PickerSheet(label: T.nutritionMeasure, value: measureId, options: measureOptions, pick: { measureId = $0 }, nested: true, close: { picking = nil })
             case .meal:
-                PickerSheet(label: T.nutritionMeal, value: meal.rawValue, options: mealOptions, pick: { if let m = Meal(rawValue: $0) { meal = m } }, close: { picking = nil })
+                PickerSheet(label: T.nutritionMeal, value: meal.rawValue, options: mealOptions, pick: { if let m = Meal(rawValue: $0) { meal = m } }, nested: true, close: { picking = nil })
             case nil:
-                MfpContainedSheet(entry.name, closeLabel: T.commonClose, onDismiss: close) {
+                MfpContainedSheet(entry.name, closeLabel: T.commonClose, busy: model.busy, onDismiss: close) {
                     VStack(alignment: .leading, spacing: MfpSpace.s4) {
                         if hasQuantity {
                             MfpField(T.diaryQuantity, text: $quantity, error: q == nil ? T.addFoodQuantityInvalid : nil, kind: .decimal)
@@ -368,17 +381,21 @@ struct EditEntrySheet: View {
                         }
                         .accessibilityElement(children: .combine)
                         if let e = model.error { MfpBanner(commandErrorText(e), tone: .danger) }
-                        MfpButton(T.commonSave, busy: model.busy) {
-                            Task {
-                                if await model.saveEdit(entry, meal: meal, measureId: measureId.isEmpty ? nil : measureId, quantity: hasQuantity ? q : nil) { close() }
-                            }
-                        }
-                        .disabled(hasQuantity && q == nil)
                     }
                     .padding(.horizontal, MfpSpace.s4)
+                } actions: {
+                    MfpButton(T.commonSave, busy: model.busy) {
+                        Task {
+                            if await model.saveEdit(entry, meal: meal, measureId: measureId.isEmpty ? nil : measureId, quantity: hasQuantity ? q : nil) { close() }
+                        }
+                    }
+                    .disabled(hasQuantity && q == nil)
+                    .padding(.horizontal, MfpSpace.s4).padding(.top, MfpSpace.s4)
                 }
             }
         }
+        .mfpSheetChoice("measure", measureId)
+        .mfpSheetChoice("meal", meal)
     }
 }
 
@@ -402,17 +419,22 @@ struct CopyMealSheet: View {
     }
 
     var body: some View {
+        // Outside the steps, so the choice counts when the sheet comes back from the list or the calendar.
+        steps.mfpSheetChoice("date", otherDate).mfpSheetChoice("meal", otherMeal)
+    }
+
+    @ViewBuilder private var steps: some View {
         let mealOptions = Meal.allCases.map { (id: $0.rawValue, name: DiaryFmt.mealName($0)) }
         switch picking {
         case .date:
-            DiaryDatePicker(date: otherDate, max: day.today, onPick: { otherDate = $0 }, close: { picking = nil })
+            DiaryDatePicker(date: otherDate, max: day.today, nested: true, onPick: { otherDate = $0 }, close: { picking = nil })
         case .meal:
-            PickerSheet(label: T.nutritionMeal, value: otherMeal.rawValue, options: mealOptions, pick: { if let m = Meal(rawValue: $0) { otherMeal = m } },
+            PickerSheet(label: T.nutritionMeal, value: otherMeal.rawValue, options: mealOptions, pick: { if let m = Meal(rawValue: $0) { otherMeal = m } }, nested: true,
                         close: { picking = nil })
         case nil:
             let title = day.date == day.today ? T.diaryCopyToTitle(Fmt.lower(DiaryFmt.mealName(toMeal)))
                 : "\(T.diaryCopyMealFromOtherDay) · \(DiaryFmt.mealName(toMeal))"
-            MfpContainedSheet(title, closeLabel: T.commonClose, onDismiss: { if !model.busy { close() } }) {
+            MfpContainedSheet(title, closeLabel: T.commonClose, busy: model.busy, onDismiss: close) {
                 VStack(alignment: .leading, spacing: MfpSpace.s3) {
                     Note(T.diaryCopyHint)
                     if let e = model.error { MfpBanner(commandErrorText(e), tone: .danger) }
@@ -452,18 +474,21 @@ struct CopyMealSheet: View {
 struct DiaryDatePicker: View {
     let date: DiaryDay
     let max: DiaryDay?
+    /// Opened from a field of another sheet: closing it goes back there.
+    let nested: Bool
     let onPick: (DiaryDay) -> Void
     let close: () -> Void
     @State private var selected: Date
     private static let utc = TimeZone(identifier: "UTC")!
 
-    init(date: DiaryDay, max: DiaryDay?, onPick: @escaping (DiaryDay) -> Void, close: @escaping () -> Void) {
+    init(date: DiaryDay, max: DiaryDay?, nested: Bool = false, onPick: @escaping (DiaryDay) -> Void, close: @escaping () -> Void) {
+        self.nested = nested
         self.date = date; self.max = max; self.onPick = onPick; self.close = close
         _selected = State(initialValue: date.date)
     }
 
     var body: some View {
-        MfpContainedSheet(T.diaryPickAnotherDate, closeLabel: T.commonClose, onDismiss: close) {
+        MfpContainedSheet(T.diaryPickAnotherDate, closeLabel: T.commonClose, nested: nested, onDismiss: close) {
             VStack(spacing: MfpSpace.s3) {
                 Group {
                     if let max {

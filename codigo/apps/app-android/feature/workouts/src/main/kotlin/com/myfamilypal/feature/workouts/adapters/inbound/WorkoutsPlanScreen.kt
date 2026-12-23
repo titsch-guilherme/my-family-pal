@@ -799,7 +799,7 @@ private fun SetsSheet(e: WorkoutExercise, o: PlanOverlay.Sets, ui: PlanUi, vm: W
         actions = { MfpButton(stringResource(R.string.common_done), vm::saveSets, modifier = Modifier.fillMaxWidth(), busy = o.saving) },
     ) {
         Column {
-            MfpSetTableHead(listOf(stringResource(R.string.health_col_set), stringResource(R.string.health_col_weight_unit, KG), stringResource(R.string.health_col_reps), ""))
+            MfpSetTableHead(listOf(stringResource(R.string.health_col_set), stringResource(R.string.health_col_weight_unit, loadLabel()), stringResource(R.string.health_col_reps), ""))
             o.reps.indices.forEach { i ->
                 // mfp-set-row--current: the set being edited (once a field of it takes focus), with the 4 dp bar on the start edge.
                 val current = o.focused && i == o.current

@@ -164,8 +164,15 @@ class NavigationScreenshotTest(private val case: Case) {
         private fun App.ownProfile() {
             family()
             tap("Guilherme (você)")
-            see("Personalizar navegação")
-            onAllNodesWithText("Personalizar navegação").onLast().performScrollTo()
+            see("Preferências")
+            onAllNodesWithText("Preferências").onLast().performScrollTo()
+        }
+
+        /** Seu perfil → Preferências: language, units and "Personalizar navegação" (r27, IDF-P-25). */
+        private fun App.preferences() {
+            ownProfile()
+            onAllNodesWithText("Preferências").onLast().performClick()
+            see("Idioma")
         }
 
         private fun wide(id: String, size: Size) = Case(listOf("RF-APP-NAV-001", "RF-APP-NAV-002", "RF-APP-NAV-004"), id, size) { family() }
@@ -183,19 +190,22 @@ class NavigationScreenshotTest(private val case: Case) {
                 tap("Marina")
             },
             Case(listOf("RF-APP-NAV-010"), "nav-personalizar") {
-                ownProfile()
-                onAllNodesWithText("Personalizar navegação").onLast().performClick()
+                preferences()
+                tap("Personalizar navegação")
             },
-            Case(listOf("RF-APP-NAV-010"), "nav-mais-personalizar") { ownProfile() },
+            Case(listOf("RF-APP-NAV-010"), "nav-mais-personalizar") { preferences() },
             Case(listOf("RF-APP-NAV-010", "RF-APP-DADOS-005"), "nav-ordem-salva") {
-                ownProfile()
-                onAllNodesWithText("Personalizar navegação").onLast().performClick()
+                preferences()
+                tap("Personalizar navegação")
                 onNodeWithContentDescription("Mover Assistente para cima").performClick()
                 tap("Salvar")
-                see("Ordem da navegação salva")
-                // The prototype shows the notice over Família, above its button.
+                // The prototype shows the notice over Família, above its button. Saving goes back to Preferências; two
+                // backs reach Família (Preferências → Seu perfil → Família) while the notice still shows.
+                runOnUiThread { activity.onBackPressedDispatcher.onBackPressed() }
+                waitForIdle()
                 runOnUiThread { activity.onBackPressedDispatcher.onBackPressed() }
                 see("Adicionar membro")
+                see("Ordem da navegação salva")
             },
             Case(listOf("RF-APP-DADOS-001"), "dados-guardado") {
                 family()
@@ -218,6 +228,26 @@ class NavigationScreenshotTest(private val case: Case) {
             Case(listOf("RF-APP-NAV-007"), "nav-secoes") {
                 tap("Saúde")
                 see("Objetivos")
+            },
+            Case(listOf("RF-APP-NAV-007"), "nav-secoes-alimentacao") {
+                tap("Alimentação")
+                see("Receitas")
+                see("Alimentos")
+                // Diário opens first (DEC-526); the prototype's state shows the Cardápio section.
+                tap("Cardápio")
+                see("Esta semana")
+            },
+            // Wide windows: the sections of Saúde in the drawer (C04) and an inner screen with the rail kept (NAV-005 C04).
+            Case(listOf("RF-APP-NAV-007"), "nav-secoes-gaveta", Size.large) {
+                tap("Saúde")
+                see("Objetivos")
+                // The prototype shows the third day open in the detail pane.
+                tap("Pernas 1")
+                see("Agachamento livre")
+            },
+            Case(listOf("RF-APP-NAV-005"), "nav-tela-interna-larga", Size.medium) {
+                family()
+                tap("Marina")
             },
             Case(listOf("RF-APP-NAV-008"), "nav-dependente", persona = "dependente") {
                 tap("Família")

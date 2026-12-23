@@ -3,7 +3,7 @@ id: MOD-ALI
 status: aprovado   # aprovado na r03 (2026-12-13)
 deriva_de: [98-prompt/2026-12-12-001-alimentacao-lifesum.md, 00-visao/proposta-de-valor, 00-visao/roadmap, 98-prompt/2026-12-07-001-initial-review.md, 05-design/_arquivo/0-prototipo-inicial]
 afeta: [app-android, app-ios, web-app, api-agente, servico-alimentacao, web-admin-app]
-atualizado: 2026-12-13
+atualizado: 2026-12-22
 ---
 
 # 02-alimentacao
@@ -93,9 +93,9 @@ Decidido em 2026-12-07 (PQ-147, PQ-001): o app é multi-idioma desde o início (
 | Capacidade | Resumo | Requisitos |
 |---|---|---|
 | [catalogo-de-alimentos](capacidades/catalogo-de-alimentos/README.md) | Catálogo base, busca por nome e código de barras, alimentos próprios, medidas, nutrientes, categoria, verificado | `RF-ALI-ALIMENTO-001` a `-016` |
-| [catalogo-de-receitas](capacidades/catalogo-de-receitas/README.md) | Receitas da família, refeições em que se aplicam, ingredientes, macros calculados, valores por ingrediente | `RF-ALI-RECEITA-001` a `-009` |
+| [catalogo-de-receitas](capacidades/catalogo-de-receitas/README.md) | Receitas da família, refeições em que se aplicam, ingredientes, macros calculados, valores por ingrediente | `RF-ALI-RECEITA-001` a `-012` |
 | [macros-por-membro](capacidades/macros-por-membro/README.md) | Meta diária de macros por membro (gramas, ou calorias e %); meta sugerida para adultos; dependente pelo responsável | `RF-ALI-MACRO-001` a `-012` |
-| [cardapio-semanal](capacidades/cardapio-semanal/README.md) | Cardápio único semanal gerado pelo app, ajustes, cobertura das metas, aprovação | `RF-ALI-CARDAPIO-001` a `-012` (010 e 012 propostos) |
+| [cardapio-semanal](capacidades/cardapio-semanal/README.md) | Cardápio único semanal gerado pelo app, ajustes, cobertura das metas, aprovação | `RF-ALI-CARDAPIO-001` a `-014` |
 | [diario-alimentar](capacidades/diario-alimentar/README.md) | O que cada membro comeu, por dia e refeição, contra a meta; "Comi o planejado"; favoritos; faixa por refeição | `RF-ALI-DIARIO-001` a `-017` (novo, 2026-12-12) |
 | [preferencias-e-restricoes](capacidades/preferencias-e-restricoes/README.md) | Dieta e alergias por membro; cardápio e avisos as respeitam | `RF-ALI-RESTRICAO-001` a `-006` (novo, 2026-12-12) |
 
@@ -112,6 +112,7 @@ Decidido em 2026-12-07 (PQ-147, PQ-001): o app é multi-idioma desde o início (
 | Cardápio semanal | Um por família e semana (segunda a domingo); estados **Rascunho** e **Aprovado** | `RN-ALI-CARDAPIO-001`, `-002` |
 | Refeição do cardápio | Café da manhã, almoço, lanche da tarde, jantar e, opcional, lanche da noite (nomes de `RN-INI-RESUMO-003`) (INI-P-08; sem tipo "sobra"; replicar é feature de backlog, PQ-145) | `RN-ALI-CARDAPIO-003` |
 | Porção por membro | Fração de porção que cada membro com meta come em cada refeição | `RN-ALI-CARDAPIO-004` |
+| Ingrediente flexível | Ingrediente que o cardápio pode aumentar ou diminuir para chegar à meta de cada membro | `RN-ALI-RECEITA-014`, `RN-ALI-CARDAPIO-017` |
 
 | Diário alimentar | O que um membro comeu num dia, por refeição | `RN-ALI-DIARIO-001` |
 | Registro | Um item do diário (alimento, receita, refeição do cardápio ou calorias rápidas), com valores copiados no momento | `RN-ALI-DIARIO-001` |
@@ -180,3 +181,8 @@ As linhas marcadas "Decidido em 2026-12-07" têm a resposta do responsável (rev
 | ALI-P-34 | O diário mostra **calorias gastas em exercício** e as soma ao restante, como o Lifesum ("Burned")? | **Decidido em 2026-12-12 (revisão r01 do módulo 02): aceita a sugestão.** Não nesta fase: o app não estima gasto calórico (precisaria de peso, intensidade e dado de saúde a mais); o restante é meta − consumido; o botão "Adicionar" leva ao registro rápido de treino do módulo 03 (PQ-283) | `RF-ALI-DIARIO-014`, `RN-ALI-DIARIO-015` |
 | ALI-P-35 | Onde fica o **Diário** na navegação? `RN-APP-NAV-008` (aprovada) dá a Alimentação as seções Cardápio · Receitas · Alimentos (`DIV-014`) | **Decidido em 2026-12-12 (revisão r01 do módulo 02): aceita a sugestão.** Quarta seção, "Cardápio · Diário · Receitas · Alimentos", abrindo em Cardápio como hoje; metas e restrições abrem a partir do Diário, do Cardápio e do perfil do membro (PQ-284) | `RN-APP-NAV-008`, `RF-ALI-DIARIO-001` |
 | ALI-P-36 | O diário aceita **registro sem conexão** (exceção ao ADR-0042)? | **Decidido em 2026-12-12 (revisão r01 do módulo 02):** Não: ações são online first; sem conexão o diário é só leitura (ADR-0049 rejeitado). _Sugestão anterior:_ Sim, só nos apps mobile e só no próprio diário ou no do dependente, com itens já guardados no aparelho (ADR-0049) (PQ-285) | `RN-ALI-DIARIO-019` |
+| ALI-P-37 | Quantas **receitas por refeição** o guia de primeiro uso pede antes de gerar o primeiro cardápio (`BL-ALI-GUIA-01`, "pelo menos 2 ou 3")? | **Decidido em 2026-12-19 (revisão r18 do módulo 02): aceita a sugestão.** Café da manhã 2, almoço e jantar 3, lanche 2: com no máximo 2 usos por semana (`RN-ALI-CARDAPIO-006`), 3 receitas cobrem 6 dos 14 almoços e jantares sem repetir mais que o permitido, e 2 cobrem 4 dos 7 cafés e lanches; o melhor esforço completa o resto (PQ-377) | `RN-ALI-CARDAPIO-014`, `RF-ALI-CARDAPIO-013` |
+| ALI-P-38 | Até quanto o cardápio pode mudar um **ingrediente flexível**? | **Decidido em 2026-12-22 (revisão r20 do módulo 02): aceita a sugestão.** Entre **metade e o dobro** da quantidade da receita para a porção do membro (parâmetro do produto). Dá folga para a meta sem virar outro prato; acima disso, fica o aviso de meta não atendida (PQ-436) | `RN-ALI-CARDAPIO-017`, `RF-ALI-CARDAPIO-014` |
+| ALI-P-39 | A pessoa pode **mudar à mão** a quantidade de um ingrediente flexível no cardápio? | **Decidido em 2026-12-22 (revisão r20 do módulo 02): aceita a sugestão.** Sim, em "Ajustar refeição", qualquer adulto e para qualquer membro. A mudança fica como manual e é descartada ao gerar de novo, como já acontece com a porção (PQ-437) | `RN-ALI-CARDAPIO-018`, `RF-ALI-CARDAPIO-014` |
+| ALI-P-40 | "Ajustar refeição" mostra o **total a preparar** de cada ingrediente flexível? | **Decidido em 2026-12-22 (revisão r20 do módulo 02): aceita a sugestão.** Sim, a soma do que cada membro come. Com quantidades diferentes por pessoa, quem cozinha precisa do total (PQ-438) | `RN-ALI-CARDAPIO-018`, `RF-ALI-CARDAPIO-014` |
+| ALI-P-41 | Com ingredientes flexíveis, as **porções inteiras** continuam mudando por membro (0,5 a 3)? | **Decidido em 2026-12-22 (revisão r20 do módulo 02): aceita a sugestão.** Sim: primeiro as porções, como hoje, que acertam as calorias; depois os ingredientes flexíveis, que acertam os macros que faltam. Sem as porções, uma pessoa com meta de calorias muito maior esbarraria no limite dos ingredientes (PQ-439) | `RN-ALI-CARDAPIO-017`, `RN-ALI-CARDAPIO-004`, `RF-ALI-CARDAPIO-014` |

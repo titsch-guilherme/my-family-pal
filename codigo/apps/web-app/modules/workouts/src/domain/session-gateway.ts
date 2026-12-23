@@ -13,6 +13,8 @@ export interface ExerciseChoice {
 }
 
 export interface SessionGateway {
+  /** Commands whose answer carried `versions` (ADR-0078): the reads after them wait for the projection by version. */
+  versionedCommands?(): number;
   /** The member's session in progress, or null (RF-SAU-EXECUCAO-001, -009). */
   getActiveSession(memberId: string, call?: Call): Promise<ActiveSession | null>;
   /** The workout as a session not started (RF-SAU-EXECUCAO-001 C05): nothing is saved. */

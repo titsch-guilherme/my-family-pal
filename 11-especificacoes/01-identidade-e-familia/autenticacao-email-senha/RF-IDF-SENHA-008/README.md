@@ -4,7 +4,7 @@ status: gerado
 rf: RF-IDF-SENHA-008
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/autenticacao-email-senha]
 afeta: [servico-identidade-familia]
-atualizado: 2026-12-17
+atualizado: 2026-12-20
 ---
 
 # RF-IDF-SENHA-008 — Mesmo e-mail com Google e com senha

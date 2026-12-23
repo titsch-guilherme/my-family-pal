@@ -30,6 +30,7 @@ Cada módulo com serviço tem um arquivo `<modulo>.json` (o primeiro é [`02-ali
 
 - `contrato`: a pasta em `codigo/contratos` (`nutrition`); `data_de_referencia`: o "hoje" das telas do módulo.
 - `respostas.<Query>[]`: `caso` (nome curto), `telas` (tela e estado que o caso alimenta), `params` e `result`. O `result` é validado contra `properties.result` do schema da consulta pelo `auditoria_dev.py pronto`.
+- `respostas_de_outros_servicos.<contrato>.<Query>[]`: o mesmo formato, para uma consulta de outro serviço que uma tela do módulo usa.
 - `nomes_dos_cenarios`: nomes citados nos cenários dos RFs que não aparecem nas respostas; são dados, não textos de interface.
 
 O rótulo de quantidade de um registro é montado pelo app com o texto do catálogo: `{quantity} {measureName} · {baseAmount} {baseUnit}`. Os fakes dos apps, o seed local e os testes leem este arquivo; nenhum deles inventa valor.

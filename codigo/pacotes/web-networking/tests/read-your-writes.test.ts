@@ -1,0 +1,108 @@
+// ADR-0078 (DEC-801): the next read of an aggregate a command wrote waits for its version.
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { HttpError, MAX_VERSIONS_PER_READ, createReadYourWrites, versionsParam, type AggregateVersion } from '../src/index.ts';
+
+const behind = () =>
+  new HttpError({ kind: 'http', correlationId: 'c-1', status: 409, problem: { type: 'https://my-family-pal.com/errors/projection-behind', title: 'Conflict', status: 409, code: 'projection-behind' } });
+
+describe('readYourWrites (ADR-0078)', () => {
+  beforeEach(() => void vi.useFakeTimers());
+  afterEach(() => void vi.useRealTimers());
+
+  it('[RF-APP-DADOS-006] without a version written by this session the read goes as before, without minVersion', async () => {
+    const tracker = createReadYourWrites();
+    expect(tracker.record(undefined)).toBe(false);
+    const read = vi.fn(async (minVersion: number | undefined) => ({ minVersion }));
+    expect(await tracker.read('F1', read)).toEqual({ minVersion: undefined });
+  });
+
+  it('[RF-APP-DADOS-006] reads again after 1 and 2 s while behind, and the version is forgotten once read', async () => {
+    const tracker = createReadYourWrites();
+    expect(tracker.record([{ aggregateId: 'F1', version: 4 }, { aggregateId: 'U1', version: 2 }])).toBe(true);
+    const read = vi.fn<(v: number | undefined) => Promise<string>>().mockRejectedValueOnce(behind()).mockRejectedValueOnce(behind()).mockResolvedValue('new');
+    const answer = tracker.read('F1', read);
+    await vi.advanceTimersByTimeAsync(1000);
+    expect(read).toHaveBeenCalledTimes(2);
+    await vi.advanceTimersByTimeAsync(2000);
+    expect(await answer).toBe('new');
+    expect(read.mock.calls.map(([v]) => v)).toEqual([4, 4, 4]);
+    expect(tracker.minVersion('F1')).toBeUndefined();
+    expect(tracker.minVersion('U1')).toBe(2);
+  });
+
+  it('[RF-APP-DADOS-006] keeps the highest version of each aggregate', () => {
+    const tracker = createReadYourWrites();
+    tracker.record([{ aggregateId: 'F1', version: 5 }]);
+    tracker.record([{ aggregateId: 'F1', version: 3 }]);
+    expect(tracker.minVersion('F1')).toBe(5);
+  });
+
+  it('[RF-APP-DADOS-006] never holds the screen: after 1, 2, 4 and 8 s it reads without minVersion and shows what comes', async () => {
+    const tracker = createReadYourWrites();
+    tracker.record([{ aggregateId: 'F1', version: 9 }]);
+    const read = vi.fn(async (minVersion: number | undefined) => {
+      if (minVersion !== undefined) throw behind();
+      return 'what the projection has';
+    });
+    const answer = tracker.read('F1', read);
+    await vi.advanceTimersByTimeAsync(15_000);
+    expect(await answer).toBe('what the projection has');
+    expect(read.mock.calls.map(([v]) => v)).toEqual([9, 9, 9, 9, 9, undefined]);
+    expect(tracker.minVersion('F1')).toBeUndefined();
+  });
+
+  it('[RF-APP-DADOS-006] any other error is not waited on', async () => {
+    const tracker = createReadYourWrites();
+    tracker.record([{ aggregateId: 'F1', version: 2 }]);
+    const refused = new HttpError({ kind: 'http', correlationId: 'c-2', status: 403, problem: { type: 'x', title: 'Forbidden', status: 403, code: 'not-a-family-member' } });
+    await expect(tracker.read('F1', async () => Promise.reject(refused))).rejects.toBe(refused);
+    expect(tracker.minVersion('F1')).toBe(2);
+  });
+
+  describe('readMany: a read of many documents (health, DEC-900)', () => {
+    it('[RF-APP-DADOS-006] sends only the versions of the kinds the read takes, waits while behind and forgets just those', async () => {
+      const tracker = createReadYourWrites();
+      tracker.record([{ aggregateId: 'session/S1', version: 3 }, { aggregateId: 'workout/W1', version: 2 }, { aggregateId: 'goal/G1', version: 1 }]);
+      const read = vi.fn<(v: ReadonlyArray<AggregateVersion>) => Promise<string>>().mockRejectedValueOnce(behind()).mockResolvedValue('list');
+      const answer = tracker.readMany((id) => id.startsWith('session/') || id.startsWith('workout/'), read);
+      await vi.advanceTimersByTimeAsync(1000);
+      expect(await answer).toBe('list');
+      expect(read.mock.calls.map(([v]) => versionsParam(v))).toEqual(['session/S1:3,workout/W1:2', 'session/S1:3,workout/W1:2']);
+      expect(tracker.minVersion('session/S1')).toBeUndefined();
+      expect(tracker.minVersion('goal/G1')).toBe(1);
+    });
+
+    it('[RF-APP-DADOS-006] with nothing written of those kinds, one plain read', async () => {
+      const tracker = createReadYourWrites();
+      tracker.record([{ aggregateId: 'goal/G1', version: 1 }]);
+      const read = vi.fn(async (v: ReadonlyArray<AggregateVersion>) => v.length);
+      expect(await tracker.readMany((id) => id.startsWith('workout/'), read)).toBe(0);
+      expect(read).toHaveBeenCalledTimes(1);
+    });
+
+    it('[RF-APP-DADOS-006] never holds the screen: after the waits, a plain read', async () => {
+      const tracker = createReadYourWrites();
+      tracker.record([{ aggregateId: 'workout/W1', version: 2 }]);
+      const read = vi.fn(async (v: ReadonlyArray<AggregateVersion>) => {
+        if (v.length > 0) throw behind();
+        return 'whatever';
+      });
+      const answer = tracker.readMany(() => true, read);
+      await vi.advanceTimersByTimeAsync(15_000);
+      expect(await answer).toBe('whatever');
+      expect(read).toHaveBeenCalledTimes(6);
+      expect(tracker.minVersion('workout/W1')).toBeUndefined();
+    });
+
+    it('[RF-APP-DADOS-006] carries at most 50 pairs, the newest writes', async () => {
+      const tracker = createReadYourWrites();
+      tracker.record(Array.from({ length: 60 }, (_, i) => ({ aggregateId: `workout/W${i}`, version: 1 })));
+      tracker.record([{ aggregateId: 'workout/W0', version: 2 }]);
+      const read = vi.fn(async (v: ReadonlyArray<AggregateVersion>) => v);
+      const sent = await tracker.readMany(() => true, read);
+      expect(sent).toHaveLength(MAX_VERSIONS_PER_READ);
+      expect(sent.at(-1)).toEqual({ aggregateId: 'workout/W0', version: 2 });
+      expect(sent[0]!.aggregateId).toBe('workout/W11');
+    });
+  });
+});

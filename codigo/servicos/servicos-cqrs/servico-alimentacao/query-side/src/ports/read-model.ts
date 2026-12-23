@@ -1,4 +1,5 @@
 import type { BaseFoodView, FamilyFoodView } from '../domain/food-view.ts';
+import type { MemberHealth } from '../domain/member-health.ts';
 import type { FamilyDirectory } from '../domain/members.ts';
 
 /**
@@ -9,6 +10,7 @@ export interface FoodReadModel {
   getFamilyFood(familyId: string, foodId: string): Promise<FamilyFoodView | undefined>;
   listFamilyFoods(familyId: string): Promise<FamilyFoodView[]>;
   putFamilyFoodIfNewer(view: FamilyFoodView): Promise<'applied' | 'skipped'>;
+  /** Removes the food and leaves a tombstone: a late copy never comes back, and who waits for the removal knows it (ADR-0078). */
   deleteFamilyFood(familyId: string, foodId: string): Promise<void>;
 }
 
@@ -37,7 +39,21 @@ export interface BaseCatalogSource {
 }
 
 /** Kinds of the command side's records mirrored as they are (a member's data). */
-export type MirroredKind = 'entry' | 'targets' | 'targetsversion' | 'restrictions' | 'favorite' | 'recipe' | 'menu';
+export type MirroredKind = 'entry' | 'targets' | 'targetsversion' | 'restrictions' | 'favorite' | 'recipe' | 'menu' | 'guide';
+
+/**
+ * Version of the tombstone of an id that never comes back (a food, a recipe or a diary entry removed): above any
+ * version, so no late copy passes it.
+ */
+export const REMOVED_FOR_GOOD = Number.MAX_SAFE_INTEGER;
+
+/** How far the projection got with one document: its version, `removed` when it left a tombstone, `undefined` when not seen yet. */
+export type DocProgress = { readonly version: number } | 'removed' | undefined;
+
+/** The progress of the projection by document (ADR-0078). */
+export interface ProgressSource {
+  progressOf(familyId: string, kind: 'food' | MirroredKind, id: string): Promise<DocProgress>;
+}
 
 /** A record of the write table: what the command side stores, with its optimistic version. */
 export interface MirroredRecord<T = unknown> {
@@ -77,6 +93,14 @@ export interface DirectoryStore {
   deleteDirectory(familyId: string): Promise<void>;
 }
 
+/** The minimal copy of each member's health data (DEC-744), with an optimistic version like the directory. */
+export interface HealthStore {
+  getHealth(familyId: string, memberId: string): Promise<{ health: MemberHealth; version: number } | undefined>;
+  /** Throws DirectoryConflictError when the stored version is not `expectedVersion` (undefined: must not exist). */
+  putHealth(health: MemberHealth, expectedVersion: number | undefined): Promise<void>;
+  deleteHealth(familyId: string, memberId: string): Promise<void>;
+}
+
 /** Current state an event points to, read from the service's own write table (the events stay thin, RNF-PRIV-004). */
 export interface WriteModelSource {
   getFamilyFood(familyId: string, foodId: string): Promise<FamilyFoodView | undefined>;
@@ -85,4 +109,4 @@ export interface WriteModelSource {
 }
 
 /** Everything the query side keeps in its `-read` table. */
-export type ReadModel = FoodReadModel & RecordMirror & DirectoryStore;
+export type ReadModel = FoodReadModel & RecordMirror & ProgressSource & DirectoryStore & HealthStore;

@@ -2,7 +2,7 @@
 import { cleanup, screen, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 import { extraFood, groupItems, renderFoods, type } from './harness.tsx';
-import { createFakeFoodsState } from '../src/adapters/outbound/fake-foods-gateway.ts';
+import { createFakeFoodsGateway, createFakeFoodsState } from '../src/adapters/outbound/fake-foods-gateway.ts';
 
 afterEach(cleanup);
 
@@ -72,5 +72,21 @@ describe('RF-ALI-ALIMENTO-001 paginação da lista (QRY-SearchFoods, 25 por pág
     (await screen.findByRole('button', { name: 'Carregar mais' })).click();
     expect(await screen.findByText('Alimento 26')).toBeTruthy();
     await screen.findByText('Da família (30)');
+  });
+});
+
+describe('RF-ALI-ALIMENTO-001 erro da busca (DIV-326)', () => {
+  it('[RF-ALI-ALIMENTO-001] um erro da busca aparece no lugar da lista e a busca fica à mão', async () => {
+    const failed = { current: true };
+    const state = createFakeFoodsState();
+    const fake = createFakeFoodsGateway(state);
+    await renderFoods('/foods', { state, gateway: { searchFoods: (familyId, params, call) => (failed.current ? Promise.reject(new Error('offline')) : fake.searchFoods(familyId, params, call)) } });
+    expect(await screen.findByRole('alert')).toBeTruthy();
+    expect(screen.getByText('Não foi possível carregar')).toBeTruthy();
+    expect(screen.getByRole('searchbox', { name: 'Buscar alimento' })).toBeTruthy();
+    failed.current = false;
+    type('Buscar alimento', 'pão');
+    expect(await screen.findByText('Pão de queijo da vó')).toBeTruthy();
+    expect(screen.queryByRole('alert')).toBeNull();
   });
 });

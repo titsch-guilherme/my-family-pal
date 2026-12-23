@@ -12,9 +12,16 @@ import ViewInspector
     init() { T.portuguese = true }
 
     /// Opens the library, types `text` in the search field and returns the exercise names on the screen, in order.
-    private func search(_ text: String) async throws -> [String] {
+    private func search(_ text: String, language: AppLanguage = .ptBR) async throws -> [String] {
+        try await searchScreen(text, language: language).names
+    }
+
+    /// The same search, with every text of the screen (names and the metadata lines).
+    private func searchScreen(_ text: String, language: AppLanguage = .ptBR) async throws -> (names: [String], texts: [String]) {
         let w = await World()
-        let model = LibraryModel(purpose: .browse, useCases: w.uc, flow: WorkoutsFlow(memberId: World.g))
+        let flow = WorkoutsFlow(memberId: World.g)
+        flow.language = language
+        let model = LibraryModel(purpose: .browse, useCases: w.uc, flow: flow)
         await model.refresh()
         let before = model.results.map(\.id)
         let view = LibraryView(model: model, training: nil, onBack: {}, onOpen: { _ in }, onDone: {})
@@ -24,8 +31,14 @@ import ViewInspector
         // ViewInspector does not observe the change: runs the closure that the screen gives to `onChange`.
         try field.callOnChange(oldValue: "", newValue: text)
         for _ in 0..<400 where model.results.map(\.id) == before { try? await Task.sleep(for: .milliseconds(5)) }
-        let names = Set(model.results.map { $0.name(.ptBR) })
-        return try view.inspect().findAll(ViewType.Text.self).compactMap { try? $0.string() }.filter(names.contains)
+        let names = Set(model.results.map { $0.name(language) })
+        // The texts follow `T.portuguese`, shared by the suites that run at the same time: it changes only here, where
+        // nothing awaits, so no other test reads the screen in the wrong language.
+        let english = language != .ptBR
+        if english { T.portuguese = false }
+        defer { if english { T.portuguese = true } }
+        let texts = try view.inspect().findAll(ViewType.Text.self).compactMap { try? $0.string() }
+        return (texts.filter(names.contains), texts)
     }
 
     @Test("[RF-SAU-EXERCICIO-001] C01 Buscar por nome na tela")
@@ -36,6 +49,22 @@ import ViewInspector
         #expect(shown.prefix(5).allSatisfy { $0.hasPrefix("Remada") }, "\(shown.prefix(5))")
         #expect(shown.contains("Remada curvada com barra"))
         #expect(!shown.contains("Agachamento livre"))
+    }
+
+    @Test("[RF-SAU-EXERCICIO-001] C01 O exercício unilateral termina a linha com \"por lado\" (RN-SAU-EXERCICIO-002)")
+    func perSideOnTheRow() async throws {
+        let shown = try await searchScreen("remada")
+        #expect(shown.texts.contains("Costas · bíceps · halter único · por lado"))
+        #expect(shown.texts.contains("Costas · bíceps, lombar · barra"))
+    }
+
+    @Test("[RF-SAU-EXERCICIO-001] C03 Busca no idioma do app na tela")
+    func searchInAppLanguageOnScreen() async throws {
+        let shown = try await searchScreen("row", language: .enUS)
+        #expect(shown.names.contains("Barbell bent-over row"), "\(shown.names.prefix(5))")
+        #expect(shown.names.contains("One-arm dumbbell row"))
+        #expect(!shown.texts.contains("Remada curvada com barra"))
+        #expect(shown.texts.contains("Back · biceps · single dumbbell · per side"))
     }
 
     @Test("[RF-SAU-EXERCICIO-001] C06 Buscar com erro de digitação na tela")

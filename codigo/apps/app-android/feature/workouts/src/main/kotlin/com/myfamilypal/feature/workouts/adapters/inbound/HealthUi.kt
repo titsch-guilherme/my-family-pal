@@ -6,6 +6,7 @@ import android.icu.text.NumberFormat
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -48,6 +49,7 @@ import com.myfamilypal.core.navigation.rememberDestinationScrollState
 import com.myfamilypal.feature.workouts.R
 import com.myfamilypal.feature.workouts.domain.Equipment
 import com.myfamilypal.feature.workouts.domain.Exercise
+import com.myfamilypal.feature.workouts.domain.ExerciseOrigin
 import com.myfamilypal.feature.workouts.domain.ExerciseVocabulary
 import com.myfamilypal.feature.workouts.domain.LogType
 import com.myfamilypal.feature.workouts.domain.Muscles
@@ -59,15 +61,40 @@ import java.time.LocalDate
 import java.time.ZoneId
 import java.util.Date
 import java.util.Locale
+import androidx.compose.runtime.collectAsState
+import com.myfamilypal.core.navigation.UnitChoice
+import com.myfamilypal.core.navigation.UnitConversion
+import com.myfamilypal.core.navigation.UnitsInUse
 
 // Shared pieces of the workouts screens: formatting in the app language and small UI parts of the prototypes.
 
 @Composable
 internal fun appLocale(): Locale = LocalConfiguration.current.locales[0] ?: Locale.getDefault()
 
-/** "14 kg", "19,5 kg", "1.288 kg": the load in kg, the unit symbol after the number (PQ-147: kg is the default unit). */
+/**
+ * "14 kg", "19,5 kg", "1.288 kg", or "30,9 lb" for whoever uses lb: a load kept in kg, in the unit of whoever uses the app
+ * (RN-SAU-EXECUCAO-016), also on another member's workout.
+ */
 @Composable
-internal fun kg(value: Double): String = "${number(value)} $KG"
+internal fun kg(value: Double): String = "${number(shownLoad(value, loadUnit()))} ${loadLabel()}"
+
+/** The load unit in use; the screen recomposes when it changes. */
+@Composable
+internal fun loadUnit(): UnitChoice.Mass = UnitsInUse.state.collectAsState().value.trainingLoad
+
+/** "kg" or "lb". */
+@Composable
+internal fun loadLabel(): String = if (loadUnit() == UnitChoice.Mass.Lb) LB else KG
+
+/** A load kept in kg, as the screen shows it: 61,23 kg → 135 (lb), DEC-647. */
+internal fun shownLoad(kg: Double, unit: UnitChoice.Mass = UnitsInUse.current.trainingLoad): Double =
+    if (unit == UnitChoice.Mass.Lb) UnitConversion.shown(kg, UnitConversion.Shown.Lb) else Math.round(kg * 100) / 100.0
+
+/** A load typed on the screen, as kept in kg with two decimals: 135 (lb) → 61,23. */
+internal fun storedLoad(typed: Double, unit: UnitChoice.Mass = UnitsInUse.current.trainingLoad): Double =
+    if (unit == UnitChoice.Mass.Lb) UnitConversion.toSi(typed, UnitConversion.Shown.Lb) else Math.round(typed * 100) / 100.0
+
+internal const val LB = "lb"
 
 @Composable
 internal fun number(value: Double): String = number(value, appLocale())
@@ -132,12 +159,16 @@ internal fun daysAgo(date: LocalDate, today: LocalDate): String {
     }
 }
 
-/** "Costas · bíceps, lombar · barra": the primary groups, the secondary ones and the equipment (r11 library rows). */
+/**
+ * "Costas · bíceps, lombar · barra": the primary groups, the secondary ones and the equipment (r11 library rows). In the
+ * library (`perSide`), a unilateral base exercise ends with "por lado" (RN-SAU-EXERCICIO-002, BibliotecaExercicios).
+ */
 @Composable
-internal fun exerciseMeta(exercise: Exercise, vocabulary: ExerciseVocabulary): String {
+internal fun exerciseMeta(exercise: Exercise, vocabulary: ExerciseVocabulary, perSide: Boolean = false): String {
     val primary = exercise.primaryMuscles.mapIndexed { i, m -> if (i == 0) vocabulary.muscle(m) else lower(vocabulary.muscle(m)) }.joinToString(", ")
     val secondary = (exercise.secondaryMuscles - exercise.primaryMuscles.toSet()).map { lower(vocabulary.muscle(it)) }.joinToString(", ")
-    return listOfNotNull(primary.ifEmpty { null }, secondary.ifEmpty { null }, lower(vocabulary.equipment(exercise.equipment))).joinToString(DOT)
+    val side = if (perSide && exercise.perSide && exercise.origin == ExerciseOrigin.Base) stringResource(R.string.health_per_side) else null
+    return listOfNotNull(primary.ifEmpty { null }, secondary.ifEmpty { null }, lower(vocabulary.equipment(exercise.equipment)), side).joinToString(DOT)
 }
 
 /** "Quadríceps, glúteos · posteriores de coxa · halteres em par" (swap suggestions, r11): primaries, secondaries, equipment. */
@@ -170,7 +201,7 @@ internal fun targetText(exercise: WorkoutExercise): String {
     return when {
         min == null || max == null -> stringResource(R.string.workouts_target_short, s.sets, reps)
         min == max -> stringResource(R.string.workouts_target_short_weight, s.sets, reps, kg(min))
-        else -> stringResource(R.string.workouts_target_short_weight, s.sets, reps, stringResource(R.string.workouts_weight_range, number(min), number(max), KG))
+        else -> stringResource(R.string.workouts_target_short_weight, s.sets, reps, stringResource(R.string.workouts_weight_range, number(shownLoad(min, loadUnit())), number(shownLoad(max, loadUnit())), loadLabel()))
     }
 }
 
@@ -264,7 +295,8 @@ internal fun MemberChip(name: String, initial: String, tone: Int, selected: Bool
             .heightIn(min = 40.dp)
             .background(if (selected) c.actionSecondaryBg else c.bgSurface, shape)
             .border(1.5.dp, if (selected) c.actionPrimaryBg else c.borderStrong, shape)
-            .clickable(role = Role.Tab, onClick = onClick)
+            // Selected for a screen reader too: whose data the screen shows (RN-APP-NAV-008).
+            .selectable(selected = selected, role = Role.Tab, onClick = onClick)
             .padding(horizontal = 16.dp),
         horizontalArrangement = Arrangement.spacedBy(6.dp),
         verticalAlignment = Alignment.CenterVertically,

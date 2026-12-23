@@ -555,3 +555,100 @@ Cenário: A sugestão não muda a carga
 | C03 Manter | and, ios, web | — | — | — | depende de sessões anteriores, fora do E2E |
 | C04 Histórico insuficiente | and, ios, web | and, ios, web | — | and, ios, web | — |
 | C05 A sugestão não muda a carga | — | and, ios, web | — | — | depende de 3 sessões anteriores, fora do E2E |
+
+### RF-SAU-EXECUCAO-013 — Carga na unidade do usuário
+
+**Como** membro que usa libras, **quero** ver e registrar as cargas em lb no treino, na execução e no histórico, **para** não converter de cabeça.
+
+- Origem: 1ª rodada de feedbacks (CFG-02, unidades no treino), ADR-0082 §3. Telas: protótipos `ExecucaoTreino`, `TreinosPlano`, `ResumoTreino` e `BibliotecaExercicios` (só a unidade do texto muda, DEC-649). Regras: `RN-SAU-EXECUCAO-016`; `RN-SAU-EXECUCAO-004`; `RN-IDF-MEMBRO-018`, `-019`.
+
+```gherkin
+Cenário: Carga sugerida em libras
+  Dado que a carga na preferência do usuário é lb
+  E que a última sessão do "Pullover com halter" usou 14 kg por halter
+  Então a série 1 aparece com 30,9 lb por halter
+
+Cenário: Registrar em libras
+  Dado que a carga na preferência do usuário é lb
+  Quando o usuário registra 135 lb na série do "Supino reto com barra"
+  Então a série, o resumo e o histórico mostram 135 lb
+  E o serviço guarda 61,23 kg
+
+Cenário: Botões de passo em libras
+  Dado que a carga na preferência do usuário é lb
+  Então o passo da carga é 5 lb na barra e na máquina e 2 lb nos halteres
+
+Cenário: Alvo do treino em libras
+  Dado que a carga na preferência do usuário é lb
+  E que o alvo do "Leg press 45°" é 3 × 12 com 100 kg
+  Então o treino mostra "3 × 12 · 220,5 lb"
+  E editar o alvo para 225 lb guarda 102,06 kg
+
+Cenário: Volume e recordes em libras
+  Dado que a carga na preferência do usuário é lb
+  Então o volume do resumo, o histórico e os recordes do exercício aparecem em lb
+
+Cenário: Treino de outro membro na unidade de quem vê
+  Dado que o usuário usa lb e Marina usa kg
+  Quando o usuário abre um treino de Marina
+  Então as cargas aparecem em lb
+```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E | Observação |
+|---|---|---|---|---|---|
+| C01 Carga sugerida em libras | and, ios, web | and, ios, web | — | — | — |
+| C02 Registrar em libras | and, ios, web | and, ios, web | — | and, ios, web | a jornada troca a unidade em Preferências e registra uma série |
+| C03 Botões de passo em libras | and, ios, web | and, ios, web | — | — | — |
+| C04 Alvo do treino em libras | and, ios, web | and, ios, web | — | — | — |
+| C05 Volume e recordes em libras | and, ios, web | and, ios, web | — | — | — |
+| C06 Treino de outro membro na unidade de quem vê | — | and, ios, web | — | — | — |
+
+### RF-SAU-EXECUCAO-015 — Treino em andamento à vista nas telas principais
+
+**Como** membro, **quero** ver o treino em andamento em qualquer tela principal do app, **para** voltar a ele com um toque depois de olhar outra coisa.
+
+- Origem: pedido de 2026-12-15 (primeira rodada de feedbacks, TRE-04: "cartão com o botão continuar flutuando acima do menu de navegação, em todas as telas principais"). Regras: `RN-SAU-EXECUCAO-001`, `-010`, `-014`; `RN-APP-NAV-005`. Componente: `SessionBar` (novo).
+
+```gherkin
+Cenário: Cartão Continuar
+  Dado que "Guilherme" tem o treino "Puxar 1" em andamento há 12 minutos, no exercício 3 de 7
+  Quando ele vai para Início, Alimentação, Família ou outra seção de Saúde
+  Então vê, logo acima da barra de navegação, o cartão "Puxar 1 · 12:04 · Exercício 3 de 7" com o botão "Continuar"
+  E tocar no cartão ou em "Continuar" abre a execução na série em que ele parou
+
+Cenário: Onde não aparece
+  Então o cartão não aparece na própria execução, no resumo do treino, em folhas e diálogos, nem nas telas internas sem a barra de navegação
+
+Cenário: Descanso correndo
+  Dado que o descanso está correndo
+  Então o cartão mostra "Descanso 0:45" no lugar do tempo do treino, e o tempo segue sem abrir a execução
+
+Cenário: Pausado
+  Dado que o treino está pausado (RF-SAU-EXECUCAO-011)
+  Então o cartão mostra "Pausado" e o tempo parado
+
+Cenário: Tela larga
+  Dado o app no tablet ou no web, com a barra lateral
+  Então o cartão fica no rodapé da área de conteúdo, alinhado à coluna, sem cobrir a barra lateral
+
+Cenário: Sessão de outro membro
+  Dado que o Guilherme conduz o treino do Theo
+  Então o cartão diz "Theo · Corpo todo A" e "Continuar" abre a sessão do Theo
+
+Cenário: Leitor de tela
+  Então o cartão é um botão só, lido como "Treino em andamento: Puxar 1, 12 minutos, exercício 3 de 7. Continuar"
+```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Cartão Continuar | — | and, ios, web | and, ios, web | and, ios, web |
+| C02 Onde não aparece | — | and, ios, web | — | — |
+| C03 Descanso correndo | — | and, ios, web | and, ios, web | — |
+| C04 Pausado | — | and, ios, web | — | — |
+| C05 Tela larga | — | and, ios, web | and, ios, web | — |
+| C06 Sessão de outro membro | — | and, ios, web | — | — |
+| C07 Leitor de tela | — | and, ios, web | — | — |

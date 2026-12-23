@@ -340,18 +340,21 @@ test('[RF-IDF-AUTH-005][RF-IDF-AUTH-010][RF-IDF-MEMBRO-001][RF-IDF-MEMBRO-006][R
     await expect(member(thirdPage, 'Eva')).toContainText('Eva (você)');
   });
 
-  await test.step('remover adulto ativo: a pessoa perde o acesso e volta a "Criar sua família"', async () => {
+  await test.step('remover adulto ativo: a pessoa perde o acesso, volta a "Criar sua família" e vê de qual família saiu', async () => {
     await seen(page, async (timeout) => expect(member(page, 'Eva')).toContainText('Ativo', { timeout }));
     await member(page, 'Eva').click();
     await page.getByRole('button', { name: 'Remover da família' }).click();
     await expect(dialog(page).getByRole('heading', { name: 'Remover Eva da família?' })).toBeVisible();
     await expect(dialog(page).getByText('Eva perde o acesso agora, em todos os dispositivos e no assistente.')).toBeVisible();
+    await expect(dialog(page).getByText('Os dados pessoais de Eva (metas, objetivos, progresso, treinos) deixam a família.')).toBeVisible();
+    await expect(dialog(page).getByText('As receitas que Eva criou continuam na família.')).toBeVisible();
     await confirm(page, 'Remover da família');
     await expect(members(page)).toHaveCount(3);
     await expect(async () => {
       await thirdPage.goto(env.appUrl);
       await expect(thirdPage.getByRole('heading', { name: 'Criar sua família' })).toBeVisible({ timeout: 5_000 });
     }).toPass({ timeout: 60_000 });
+    await expect(thirdPage.getByText(`Você não faz mais parte da família ${FAMILY}.`)).toBeVisible();
   });
 
   await test.step('desistir de criar a família e usar um convite: aceite com a sessão aberta, sem família', async () => {

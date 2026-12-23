@@ -21,7 +21,7 @@ import org.junit.Test
  */
 class HealthAdaptersVariantTest {
     private val api = ApiClient(MfpHttpClient.create(AppConfig(Environment.Dev, "https://dev.my-family-pal.com", "test", debug = true), FakeSessionProvider()))
-    private val store = HttpHealthStore(api)
+    private val store = HttpHealthStore(api, com.myfamilypal.core.networking.ReadYourWrites())
     private val cache = object : LocalCache {
         override suspend fun get(key: String): String? = null
         override suspend fun put(key: String, json: String) = Unit

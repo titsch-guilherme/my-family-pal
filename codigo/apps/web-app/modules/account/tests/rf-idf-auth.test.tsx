@@ -97,6 +97,14 @@ describe('RF-IDF-AUTH-008 Sair da conta', () => {
 });
 
 describe('RF-IDF-AUTH-010 Excluir conta', () => {
+  it('[RF-IDF-MEMBRO-008] C03 sem família, Excluir conta fica na zona de perigo, com o que apaga', async () => {
+    await renderAccount('/account/profile');
+    const zone = await screen.findByRole('region', { name: 'Zona de perigo' });
+    expect(within(zone).getByRole('button', { name: 'Excluir conta' })).toBeTruthy();
+    expect(within(zone).getByText('Apaga a sua conta e os seus dados. Não dá para desfazer.')).toBeTruthy();
+    expect(within(zone).queryByRole('button', { name: 'Sair da conta' })).toBeNull();
+  });
+
   it('[RF-IDF-AUTH-010] C01 exclui após confirmação reforçada e sai', async () => {
     const { state, session } = await renderAccount('/account/profile');
     fireEvent.click(await screen.findByRole('button', { name: 'Excluir conta' }));

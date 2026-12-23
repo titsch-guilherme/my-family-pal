@@ -3,6 +3,7 @@
 // "today" = 2026-12-12 as in the data. Synthetic: no real data. Warnings are recomputed from the restrictions.
 
 import type {
+  ActivityLevel,
   DiaryEntry,
   DietaryRestrictions,
   PlannedMeal,
@@ -659,6 +660,9 @@ export const PLANNED_TODAY_LIA: PlannedMeal[] = [
 ];
 
 /** Approved menu of tomorrow for Guilherme (state `futuro`). */
+/** Estimated totals of following the menu tomorrow (GetFoodDiary `futuro`, RN-ALI-DIARIO-005). */
+export const PLANNED_TOMORROW_TOTALS = { kcal: 2165, proteinG: 136, carbsG: 244, fatG: 68 };
+
 export const PLANNED_TOMORROW: PlannedMeal[] = [
   {
     meal: "breakfast",
@@ -859,3 +863,35 @@ export const RESTRICTIONS: Record<string, DietaryRestrictions> = {
     excludedAllergens: ["peanut"],
   },
 };
+
+/**
+ * What the health area keeps of each adult for the suggested target (DEC-744): profile, weight records and the active
+ * weight goal. Guilherme as in MetaNutricional `ver` and `sugerida` (80 kg, goal "Chegar a 78 kg", 178 cm, 43 years:
+ * 1.703 kcal at rest × 1,55 = 2.640, minus 440 = 2.200); Marina without height nor birth date (`perfilIncompleto`).
+ */
+export interface FakeHealth {
+  profile: { sex: 'male' | 'female' | null; birthDate: string | null; heightCm: number | null; activityLevel: ActivityLevel | null; restingKcal: number | null };
+  weights: Array<{ date: string; createdAt: string; kg: number }>;
+  goalTargetKg: number | null;
+  /** The name the member gave the active weight goal; absent or null for the default name (the goal query returns it). */
+  goalTitle?: string | null;
+}
+
+export const HEALTH: Record<string, FakeHealth> = {
+  guilherme: {
+    profile: { sex: "male", birthDate: "1983-05-10", heightCm: 178, activityLevel: "moderate", restingKcal: null },
+    weights: [{ date: "2026-11-20", createdAt: "2026-11-20T08:00:00-03:00", kg: 80 }],
+    goalTargetKg: 78,
+  },
+  marina: {
+    profile: { sex: "female", birthDate: null, heightCm: null, activityLevel: "light", restingKcal: null },
+    weights: [{ date: "2026-12-05", createdAt: "2026-12-05T08:00:00-03:00", kg: 72 }],
+    goalTargetKg: null,
+  },
+};
+
+/** MetaNutricional `antiga`: the suggestion used 84 kg on 20 Nov; today's record is 81,4 kg (RF-ALI-MACRO-012). */
+export const STALE_WEIGHTS: FakeHealth["weights"] = [
+  { date: "2026-11-20", createdAt: "2026-11-20T08:00:00-03:00", kg: 84 },
+  { date: "2026-12-12", createdAt: "2026-12-12T07:30:00-03:00", kg: 81.4 },
+];

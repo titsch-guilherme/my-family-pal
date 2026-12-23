@@ -7,8 +7,8 @@ rf: RF-ALI-DIARIO-002
 componente: servico-alimentacao
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/diario-alimentar/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [servico-alimentacao]
-base: 2677343fba82d7b5
-atualizado: 2026-12-13
+base: 0fef47e6b3c1115b
+atualizado: 2026-12-23
 ---
 
 # RF-ALI-DIARIO-002 · servico-alimentacao — Navegar entre dias (passado e planejado no futuro)
@@ -24,7 +24,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-12-r07 (2026-12-13) |
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-19-r18 (2026-12-19) |
 | Auditoria de prontidão do RF | ✅ | sem falhas |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 1 publicados |
 | Pré-requisito do componente | ⚠️ | Gerar o serviço com `node scripts/new-service.ts servico-alimentacao nutrition` em `codigo/servicos/servicos-cqrs` (ADR-0033); hoje só existe o README. |
@@ -67,6 +67,7 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 | C03 Dia futuro mostra o planejado | provável N/A | Unitário | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-diario-002.test.ts` |
 | C04 Planejado não conta como consumido | cobre | Unitário | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-diario-002.test.ts` |
 | C05 Dia futuro sem cardápio | provável N/A | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-diario-002.test.ts` |
+| C06 Deslizar para mudar o dia (decidido em 2026-12-16, DEC-526) | provável N/A | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-diario-002.test.ts` |
 
 "Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-ALI-DIARIO-002] <título do cenário>`, para `grep -r RF-ALI-DIARIO-002 codigo/` achar todos.
 
@@ -82,14 +83,15 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 
 | Tipo | Artefato | Hash |
 |---|---|---|
-| RF | `RF-ALI-DIARIO-002` | `e89cdd1cad1f0a8f` |
+| RF | `RF-ALI-DIARIO-002` | `b2a248f8e240b0a0` |
+| Cenário | `Deslizar para mudar o dia (decidido em 2026-12-16, DEC-526)` | `9551bca3b2ad54e0` |
 | Cenário | `Dia anterior pelas setas` | `b533693a430aeb43` |
 | Cenário | `Dia futuro mostra o planejado` | `4eeba58468a9e017` |
 | Cenário | `Dia futuro sem cardápio` | `57d45a074726bd23` |
 | Cenário | `Escolher a data no calendário` | `d9f07c5c649c6622` |
 | Cenário | `Planejado não conta como consumido` | `ed47ef33242abfd0` |
 | RN | `RN-ALI-DIARIO-005` | `0cba670afed05480` |
-| Contrato | `codigo/contratos/nutrition/queries/GetFoodDiary.v1.json` | `e06243270f6424b9` |
+| Contrato | `codigo/contratos/nutrition/queries/GetFoodDiary.v1.json` | `dc98131e57674bd6` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -108,3 +110,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-13 | base alterada; status em implementação → a atualizar | Contrato `codigo/contratos/nutrition/queries/GetFoodDiary.v1.json` (22bc1211→422c24fb) |
 | 2026-12-13 | base alterada | Contrato `codigo/contratos/nutrition/queries/GetFoodDiary.v1.json` (422c24fb→bc16b9b0) |
 | 2026-12-13 | base alterada | Contrato `codigo/contratos/nutrition/queries/GetFoodDiary.v1.json` (bc16b9b0→e0624327) |
+| 2026-12-22 | base alterada | Cenário `Deslizar para mudar o dia (decidido em 2026-12-16, DEC-526)` (novo); Contrato `codigo/contratos/nutrition/queries/GetFoodDiary.v1.json` (e0624327→29cc985d); RF `RF-ALI-DIARIO-002` (e89cdd1c→b2a248f8) |
+| 2026-12-23 | base alterada | Contrato `codigo/contratos/nutrition/queries/GetFoodDiary.v1.json` (29cc985d→dc98131e) |

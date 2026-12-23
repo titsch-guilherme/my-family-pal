@@ -1,5 +1,7 @@
 package com.myfamilypal.feature.account.adapters.inbound
 
+import com.myfamilypal.core.designsystem.components.MfpDangerZone
+import com.myfamilypal.core.designsystem.components.MfpDangerAction
 import com.myfamilypal.core.designsystem.theme.cssLineBox
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -295,11 +297,11 @@ fun ProfileRoute(viewModel: ProfileViewModel = hiltViewModel()) {
                                 )
                             }
                             if (error) MfpBanner(stringResource(R.string.profile_error), tone = MfpTone.Danger)
-                            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                                val full = Modifier.fillMaxWidth()
-                                MfpButton(stringResource(R.string.profile_sign_out), { dialog = "signOut" }, full, MfpButtonStyle.Outline)
-                                MfpButton(stringResource(R.string.profile_delete), { dialog = "delete" }, full, MfpButtonStyle.Danger, busy = busy)
-                            }
+                            MfpButton(stringResource(R.string.profile_sign_out), { dialog = "signOut" }, Modifier.fillMaxWidth(), MfpButtonStyle.Outline)
+                            // Preferências without a family: only Idioma and Unidades (Preferencias, IDF-P-25).
+                            MfpListItem(stringResource(R.string.preferences_title), meta = stringResource(R.string.preferences_entry_meta_no_family), chevron = true, onClick = { navigator.navigate(MfpRoute.FamilyPreferences) })
+                            // Zona de perigo (RN-IDF-MEMBRO-014): the last section, with what the deletion takes.
+                            MfpDangerZone(stringResource(R.string.adult_danger_zone), listOf(MfpDangerAction("delete", stringResource(R.string.profile_delete), stringResource(R.string.adult_delete_note), busy = busy) { dialog = "delete" }))
                         }
                     }
                 }

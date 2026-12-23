@@ -1,6 +1,345 @@
 {
-  "descricao": "Capturas do módulo 07 (Início): um item por estado da tela aprovada inicio/Inicio e os estados de atalhos da NavegacaoPrincipal. Na web, o build local (`dev.fakeAdapters`) reproduz cada estado por `?state=` com o relógio do protótipo (8 de dezembro, hora do estado).",
+  "descricao": "Capturas do módulo 07 (Início): um item por estado do painel (inicio/InicioPainel), um por estado da tela atual inicio/Inicio (sai de cada plataforma quando o painel entrar nela, INI-P-25) e os estados de atalhos da NavegacaoPrincipal. Na web, o build local (`dev.fakeAdapters`) reproduz cada estado por `?state=` com o relógio do protótipo (8 de dezembro, hora do estado).",
   "capturas": [
+    {
+      "id": "painel-vazio",
+      "tela": "InicioPainel",
+      "estado": "vazio",
+      "rfs": [
+        "RF-INI-PAINEL-003",
+        "RF-INI-PAINEL-004",
+        "RF-INI-PAINEL-005",
+        "RF-INI-PAINEL-006",
+        "RF-INI-PAINEL-009",
+        "RF-INI-PAINEL-011",
+        "RF-INI-PAINEL-012",
+        "RF-INI-PASSOS-004"
+      ],
+      "criterios": [
+        "RF-INI-PAINEL-003:C03",
+        "RF-INI-PAINEL-004:C03",
+        "RF-INI-PAINEL-005:C03",
+        "RF-INI-PAINEL-006:C03",
+        "RF-INI-PAINEL-009:C01",
+        "RF-INI-PAINEL-011:C04",
+        "RF-INI-PAINEL-012:C04",
+        "RF-INI-PASSOS-004:C01"
+      ],
+      "descricao": "9:00: família nova, guia na aba Família, widgets vazios e sem o resumo do dia",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "home?state=vazio",
+        "tamanhos": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ]
+      },
+      "como_chegar": "Entrar numa família recém-criada"
+    },
+    {
+      "id": "painel-guia-alimentacao",
+      "tela": "InicioPainel",
+      "estado": "guiaAlimentacao",
+      "rfs": [
+        "RF-INI-PASSOS-004"
+      ],
+      "criterios": [
+        "RF-INI-PASSOS-004:C02",
+        "RF-INI-PASSOS-004:C06"
+      ],
+      "descricao": "Guia na aba Alimentação: \"1 de 4 passos feitos\", \"4 de 7 receitas\"",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "home?state=guiaAlimentacao",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Início → aba Alimentação do guia"
+    },
+    {
+      "id": "painel-guia-saude",
+      "tela": "InicioPainel",
+      "estado": "guiaSaude",
+      "rfs": [
+        "RF-INI-PASSOS-004"
+      ],
+      "criterios": [
+        "RF-INI-PASSOS-004:C03"
+      ],
+      "descricao": "Guia na aba Saúde: treino e plano feitos",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "home?state=guiaSaude",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Início → aba Saúde do guia"
+    },
+    {
+      "id": "painel-andamento",
+      "tela": "InicioPainel",
+      "estado": "andamento",
+      "rfs": [
+        "RF-INI-PAINEL-001",
+        "RF-INI-PAINEL-002",
+        "RF-INI-PAINEL-003",
+        "RF-INI-PAINEL-004",
+        "RF-INI-PAINEL-005",
+        "RF-INI-PAINEL-006",
+        "RF-INI-PAINEL-007",
+        "RF-INI-PAINEL-008",
+        "RF-INI-PAINEL-009",
+        "RF-INI-PAINEL-010",
+        "RF-INI-PAINEL-011",
+        "RF-INI-PAINEL-012",
+        "RF-INI-RESUMO-001",
+        "RF-INI-RESUMO-002",
+        "RF-INI-RESUMO-005",
+        "RF-INI-RESUMO-006"
+      ],
+      "criterios": [
+        "RF-INI-PAINEL-001:C01",
+        "RF-INI-PAINEL-001:C02",
+        "RF-INI-PAINEL-001:C03",
+        "RF-INI-PAINEL-002:C01",
+        "RF-INI-PAINEL-002:C02",
+        "RF-INI-PAINEL-003:C01",
+        "RF-INI-PAINEL-003:C02",
+        "RF-INI-PAINEL-004:C01",
+        "RF-INI-PAINEL-005:C01",
+        "RF-INI-PAINEL-006:C01",
+        "RF-INI-PAINEL-006:C02",
+        "RF-INI-PAINEL-007:C03",
+        "RF-INI-PAINEL-008:C01",
+        "RF-INI-PAINEL-008:C04",
+        "RF-INI-PAINEL-009:C02",
+        "RF-INI-PAINEL-010:C01",
+        "RF-INI-PAINEL-011:C01",
+        "RF-INI-PAINEL-012:C01",
+        "RF-INI-PAINEL-012:C02",
+        "RF-INI-PAINEL-012:C03"
+      ],
+      "descricao": "19:30: dia em andamento, convite no topo da pilha",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "home?state=andamento",
+        "tamanhos": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ]
+      },
+      "como_chegar": "Abrir o Início às 19:30 de terça, 8 de dezembro"
+    },
+    {
+      "id": "painel-acima-da-meta",
+      "tela": "InicioPainel",
+      "estado": "acimaDaMeta",
+      "rfs": [
+        "RF-INI-PAINEL-011"
+      ],
+      "criterios": [
+        "RF-INI-PAINEL-011:C02"
+      ],
+      "descricao": "21:30: \"Acima +150 kcal\", sem vermelho",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "home?state=acimaDaMeta",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Registrar 2.250 kcal com meta de 2.100"
+    },
+    {
+      "id": "painel-treino-em-andamento",
+      "tela": "InicioPainel",
+      "estado": "treinoEmAndamento",
+      "rfs": [
+        "RF-INI-PAINEL-004"
+      ],
+      "criterios": [
+        "RF-INI-PAINEL-004:C02"
+      ],
+      "descricao": "18:20: \"Em andamento\" e \"Voltar ao treino\"",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "home?state=treinoEmAndamento",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Iniciar o treino do dia e voltar ao Início"
+    },
+    {
+      "id": "painel-feito",
+      "tela": "InicioPainel",
+      "estado": "feito",
+      "rfs": [
+        "RF-INI-PAINEL-007",
+        "RF-INI-PAINEL-008",
+        "RF-INI-PAINEL-009"
+      ],
+      "criterios": [
+        "RF-INI-PAINEL-007:C01",
+        "RF-INI-PAINEL-007:C04",
+        "RF-INI-PAINEL-008:C02",
+        "RF-INI-PAINEL-009:C03"
+      ],
+      "descricao": "21:30: dia completo de todos, com a comemoração",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "home?state=feito",
+        "tamanhos": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ]
+      },
+      "como_chegar": "Completar o dia e voltar ao Início"
+    },
+    {
+      "id": "painel-sequencia-zerada",
+      "tela": "InicioPainel",
+      "estado": "sequenciaZerada",
+      "rfs": [
+        "RF-INI-PAINEL-008"
+      ],
+      "criterios": [
+        "RF-INI-PAINEL-008:C03"
+      ],
+      "descricao": "\"0 dias\" e \"Recorde: 12 dias\"",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "home?state=sequenciaZerada",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Abrir o Início sem ter completado ontem"
+    },
+    {
+      "id": "painel-erro-saude",
+      "tela": "InicioPainel",
+      "estado": "erroSaude",
+      "rfs": [
+        "RF-INI-RESUMO-007",
+        "RF-INI-PAINEL-007",
+        "RF-INI-PAINEL-008"
+      ],
+      "criterios": [
+        "RF-INI-PAINEL-007:C05",
+        "RF-INI-PAINEL-008:C08"
+      ],
+      "descricao": "Saúde fora do ar: erro nos widgets de saúde, no Dia completo e na Sequência",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "home?state=erroSaude",
+        "tamanhos": [
+          "compact",
+          "expanded"
+        ]
+      },
+      "como_chegar": "Abrir o Início com a Saúde fora do ar"
+    },
+    {
+      "id": "painel-sem-conexao",
+      "tela": "InicioPainel",
+      "estado": "semConexao",
+      "rfs": [
+        "RF-INI-RESUMO-007"
+      ],
+      "criterios": [],
+      "descricao": "\"Sem conexão, mostrando dados de 18:42\"",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "home?state=semConexao",
+        "tamanhos": [
+          "compact"
+        ],
+        "passos": [
+          {
+            "esperar": "Diário da família"
+          },
+          {
+            "offline": true
+          },
+          {
+            "pausa": 300
+          }
+        ]
+      },
+      "como_chegar": "Abrir o Início e ficar sem conexão"
+    },
+    {
+      "id": "painel-carregando",
+      "tela": "InicioPainel",
+      "estado": "carregando",
+      "rfs": [
+        "RF-INI-RESUMO-007"
+      ],
+      "criterios": [],
+      "descricao": "Primeira abertura: espaços reservados",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "home?state=carregando",
+        "tamanhos": [
+          "compact",
+          "expanded"
+        ]
+      },
+      "como_chegar": "Primeira abertura neste aparelho"
+    },
     {
       "id": "inicio",
       "tela": "Inicio",
@@ -329,7 +668,7 @@
     },
     {
       "id": "personalizar-atalhos",
-      "tela": "NavegacaoPrincipal",
+      "tela": "compartilhado/NavegacaoPrincipal",
       "estado": "personalizarAtalhos",
       "rfs": [
         "RF-INI-ATALHO-002"
@@ -356,6 +695,9 @@
             "clicar": "Medidas"
           },
           {
+            "topo": true
+          },
+          {
             "pausa": 200
           }
         ],
@@ -367,7 +709,7 @@
     },
     {
       "id": "personalizar-atalhos-limite",
-      "tela": "NavegacaoPrincipal",
+      "tela": "compartilhado/NavegacaoPrincipal",
       "estado": "atalhosLimite",
       "rfs": [
         "RF-INI-ATALHO-002"
@@ -398,6 +740,9 @@
           },
           {
             "clicar": "Diário"
+          },
+          {
+            "topo": true
           },
           {
             "pausa": 200

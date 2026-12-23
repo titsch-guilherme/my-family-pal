@@ -13,14 +13,17 @@ import {
   type Meal,
   type MealSummary,
   type PlannedMeal,
+  type ProfileField,
   type QuickItem,
+  type Suggestion,
+  type SuggestionParams,
   type Targets,
   type TargetsHistoryItem,
 } from '../../domain/diary.ts';
 import type { Macros, Measure } from '../../domain/food.ts';
 import { FoodsError, type FoodsGateway } from '../../domain/foods-gateway.ts';
-import { RESTRICTIONS as RESTRICTION_NAMES, UNIVERSAL_MEASURES } from '../../domain/reference-names.generated.ts';
-import { DIARY_ENTRIES, DIARY_TODAY, FAVORITES, PLANNED_TODAY, PLANNED_TODAY_LIA, PLANNED_TOMORROW, RESTRICTIONS, TARGETS, type StoredEntry } from './fake-diary-data.ts';
+import { ACTIVITY_LEVELS, NUTRITION_GOALS, RESTRICTIONS as RESTRICTION_NAMES, UNIVERSAL_MEASURES } from '../../domain/reference-names.generated.ts';
+import { DIARY_ENTRIES, DIARY_TODAY, FAVORITES, HEALTH, PLANNED_TODAY, PLANNED_TODAY_LIA, PLANNED_TOMORROW, PLANNED_TOMORROW_TOTALS, RESTRICTIONS, TARGETS, type FakeHealth, type StoredEntry } from './fake-diary-data.ts';
 import type { FakeFood } from './fake-foods-gateway.ts';
 
 export interface FakeRecipe {
@@ -49,6 +52,8 @@ export interface FakeDiaryState {
   planned: Record<string, Record<string, PlannedMeal[]>>;
   /** The family uses the late-night snack in the menu (RN-ALI-CARDAPIO-003). */
   lateSnack: boolean;
+  /** The health area's data the suggested target reads (DEC-744). */
+  health: Record<string, FakeHealth>;
   nextId: number;
 }
 
@@ -64,7 +69,44 @@ export function createFakeDiaryState(): FakeDiaryState {
       lia: { [DIARY_TODAY]: structuredClone(PLANNED_TODAY_LIA) },
     },
     lateSnack: false,
+    health: structuredClone(HEALTH),
     nextId: 1,
+  };
+}
+
+/** The latest weight record: latest date, then latest recorded (RN-ALI-MACRO-014). */
+const latestWeight = (h: FakeHealth | undefined) => [...(h?.weights ?? [])].sort((a, b) => (a.date + a.createdAt).localeCompare(b.date + b.createdAt)).at(-1);
+
+/** The account of RN-ALI-MACRO-013, as the service does it, over the catalog's factors, splits and floors. */
+function fakeSuggestion(params: SuggestionParams, h: FakeHealth | undefined, today: string): Suggestion {
+  const goalId = { lose: 'lose-weight', maintain: 'maintain-weight', gain: 'gain-weight' }[params.goal!];
+  const goal = NUTRITION_GOALS.find((g) => g.id === goalId)!;
+  const factor = ACTIVITY_LEVELS.find((a) => a.id === params.activityLevel!.replace('_', '-'))!.factor;
+  const weight = params.weightKg ?? latestWeight(h)?.kg ?? null;
+  const sex = params.sex ?? h?.profile.sex ?? null;
+  const birth = params.birthDate ?? h?.profile.birthDate ?? null;
+  const height = params.heightCm ?? h?.profile.heightCm ?? null;
+  const missing: ProfileField[] = [];
+  if (weight === null && (params.restingKcal === undefined || params.goal !== 'maintain')) missing.push('weight');
+  if (params.restingKcal === undefined) {
+    if (height === null) missing.push('height');
+    if (sex === null) missing.push('sex');
+    if (birth === null) missing.push('birthDate');
+  }
+  if (missing.length > 0) return { missingProfile: missing };
+  const age = birth ? Number(today.slice(0, 4)) - Number(birth.slice(0, 4)) - (today.slice(5) < birth.slice(5) ? 1 : 0) : 0;
+  const bmr = params.restingKcal ?? 10 * weight! + 6.25 * height! - 5 * age + (sex === 'male' ? 5 : -161);
+  const maintenance = round10(bmr * factor);
+  const direction = params.goal === 'lose' ? -1 : params.goal === 'gain' ? 1 : 0;
+  const adjustment = direction === 0 ? 0 : Math.round((direction * ((params.pacePercentPerWeek ?? 0) / 100) * weight! * 7700) / 7);
+  const floor = sex === 'female' ? 1200 : 1500;
+  const raw = round10(bmr * factor + adjustment);
+  const kcal = Math.max(raw, floor);
+  const split = goal.macroSplit;
+  return {
+    suggested: { kcal, carbsG: Math.round((kcal * split.carbs) / 400), proteinG: Math.round((kcal * split.protein) / 400), fatG: Math.round((kcal * split.fat) / 900), mode: 'percent', percent: { ...split }, origin: 'suggested' },
+    explanation: { bmrKcal: Math.round(bmr), factor, adjustmentKcal: adjustment, floorApplied: raw < floor, maintenanceKcal: maintenance },
+    missingProfile: [],
   };
 }
 
@@ -121,6 +163,9 @@ export function fakeDiaryMethods(
   | 'getMemberMacroTargets'
   | 'setMemberMacroTargets'
   | 'deleteMemberMacroTargets'
+  | 'calculateSuggestedMacroTargets'
+  | 'writeSuggestionHealth'
+  | 'getActiveWeightGoalTitle'
   | 'getDietaryRestrictions'
   | 'setDietaryRestrictions'
 > {
@@ -209,10 +254,14 @@ export function fakeDiaryMethods(
         const planned = state.planned[memberId]?.[date] ?? [];
         const totals = Object.fromEntries(MEALS.map((m) => [m, planned.filter((p) => p.meal === m).reduce((a, p) => a + p.kcal, 0)])) as Record<Meal, number>;
         const kcal = planned.reduce((a, p) => a + p.kcal, 0);
+        // The estimate counts the macros too (RN-ALI-DIARIO-005); the fake keeps the example data's totals for its one
+        // planned day and scales them for others.
+        const k = PLANNED_TOMORROW_TOTALS.kcal > 0 ? kcal / PLANNED_TOMORROW_TOTALS.kcal : 0;
+        const estimate = { kcal, proteinG: round1(PLANNED_TOMORROW_TOTALS.proteinG * k), carbsG: round1(PLANNED_TOMORROW_TOTALS.carbsG * k), fatG: round1(PLANNED_TOMORROW_TOTALS.fatG * k) };
         return {
           date,
           entries: [],
-          totals: { ...ZERO, kcal },
+          totals: kcal > 0 ? estimate : { ...ZERO, kcal },
           targets,
           remainingKcal: target === null ? null : Math.round(target - kcal),
           meals: mealSummaries(totals, target, state.lateSnack, true),
@@ -286,6 +335,14 @@ export function fakeDiaryMethods(
       assertNotFuture(input.date);
       const plan = state.planned[input.memberId]?.[input.date]?.find((p) => p.meal === input.meal);
       if (!plan) throw new FoodsError('planned-meal-not-found');
+      // "Trocar" (RN-ALI-DIARIO-020): the food or recipe eaten in its place, still from the menu.
+      if (input.replacement) {
+        const swapped = foodEntry(input.replacement, { memberId: input.memberId, date: input.date, meal: input.meal, recordedBy: me.memberId });
+        const entry: StoredEntry = { ...swapped, kind: swapped.kind === 'recipe' ? 'planned' : swapped.kind, fromMenu: true };
+        state.entries = [...state.entries, entry];
+        return { entryIds: [entry.entryId] };
+      }
+      const quantity = input.servings ?? plan.portion;
       const recipe = FAKE_DIARY_RECIPES.find((r) => r.recipeId === plan.recipeId);
       const per = recipe?.perServing ?? { kcal: plan.kcal / plan.portion, proteinG: 0, carbsG: 0, fatG: 0 };
       const entry: StoredEntry = {
@@ -297,11 +354,12 @@ export function fakeDiaryMethods(
         kind: 'planned',
         name: plan.recipeName,
         sourceId: plan.recipeId,
-        quantity: plan.portion,
+        quantity,
         measureName: 'serving',
-        values: scale(per, plan.portion),
+        values: scale(per, quantity),
         nutrients: {},
         recordedAt: recordedAt(),
+        fromMenu: true,
       };
       state.entries = [...state.entries, entry];
       return { entryIds: [entry.entryId] };
@@ -367,7 +425,21 @@ export function fakeDiaryMethods(
       await wait();
       access(memberId);
       const t = state.targets[memberId] ?? { targets: null, history: [] };
-      return { targets: t.targets, staleSuggestion: false, ...(includeHistory ? { history: t.history } : {}) };
+      // RN-ALI-MACRO-016: the weight in force when the suggested target was saved against the latest record.
+      const h = state.health[memberId];
+      const savedAt = t.history[0]?.changedAt;
+      const suggested = t.targets?.origin === 'suggested' && savedAt !== undefined;
+      const used = suggested ? (latestWeight(h && { ...h, weights: h.weights.filter((w) => w.createdAt <= savedAt) })?.kg ?? null) : null;
+      const now = suggested ? (latestWeight(h)?.kg ?? null) : null;
+      const stale = used !== null && now !== null && Math.abs(now - used) >= 2;
+      return {
+        targets: t.targets,
+        staleSuggestion: stale,
+        suggestionWeightKg: used,
+        currentWeightKg: now,
+        weightGoalTargetKg: suggested ? (h?.goalTargetKg ?? null) : null,
+        ...(includeHistory ? { history: t.history } : {}),
+      };
     },
     async setMemberMacroTargets(_familyId, memberId, input) {
       await wait();
@@ -377,6 +449,46 @@ export function fakeDiaryMethods(
       const targets: Targets = { kcal: input.kcal, proteinG: input.proteinG, carbsG: input.carbsG, fatG: input.fatG, mode: input.mode, percent: input.mode === 'percent' ? (input.percent ?? null) : null, origin: input.origin ?? 'manual' };
       const current = state.targets[memberId] ?? { targets: null, history: [] };
       state.targets[memberId] = { targets, history: [{ targets, changedBy: me.memberId, changedAt: `${state.today}T16:10:00-03:00` }, ...current.history] };
+    },
+    async calculateSuggestedMacroTargets(_familyId, memberId, params) {
+      await wait();
+      const me = access(memberId, true);
+      if (me.dependent || memberId === 'lia') throw new FoodsError('no-suggestion-for-dependents');
+      const h = state.health[memberId];
+      const current = latestWeight(h)?.kg ?? null;
+      const weight = params.weightKg ?? current;
+      const target = h?.goalTargetKg ?? params.targetWeightKg ?? null;
+      const prefill = {
+        goal: h?.goalTargetKg != null && weight !== null ? (h.goalTargetKg < weight ? 'lose' : h.goalTargetKg > weight ? 'gain' : 'maintain') : null,
+        currentWeightKg: current,
+        targetWeightKg: h?.goalTargetKg ?? null,
+        hasWeightGoal: h?.goalTargetKg != null,
+        activityLevel: h?.profile.activityLevel ?? null,
+        restingKcal: h?.profile.restingKcal ?? null,
+      } as const;
+      if (!params.goal || !params.activityLevel) return { missingProfile: [], prefill, problem: null };
+      if (weight !== null && target !== null && params.goal === 'lose' && !(target < weight)) return { missingProfile: [], prefill, problem: 'target-not-below-current' };
+      if (weight !== null && target !== null && params.goal === 'gain' && !(target > weight)) return { missingProfile: [], prefill, problem: 'target-not-above-current' };
+      return { ...fakeSuggestion(params, h, state.today), prefill, problem: null };
+    },
+    async getActiveWeightGoalTitle(_familyId, memberId) {
+      await wait();
+      access(memberId, true);
+      const h = state.health[memberId];
+      return h?.goalTargetKg != null ? (h.goalTitle ?? null) : null;
+    },
+    async writeSuggestionHealth(_familyId, memberId, writes, today) {
+      await wait();
+      access(memberId, true);
+      const h = (state.health[memberId] ??= { profile: { sex: null, birthDate: null, heightCm: null, activityLevel: null, restingKcal: null }, weights: [], goalTargetKg: null });
+      const p = writes.profile ?? {};
+      h.profile = { ...h.profile, ...(p.sex ? { sex: p.sex } : {}), ...(p.birthDate ? { birthDate: p.birthDate } : {}), ...(p.heightCm ? { heightCm: p.heightCm } : {}), ...(p.activityLevel ? { activityLevel: p.activityLevel } : {}), ...(p.restingEnergyKcal ? { restingKcal: p.restingEnergyKcal } : {}) };
+      const weight = writes.weightGoal?.initialKg ?? writes.weightKg;
+      if (weight !== undefined) h.weights.push({ date: today, createdAt: `${today}T16:09:00-03:00`, kg: weight });
+      if (writes.weightGoal) {
+        h.goalTargetKg = writes.weightGoal.targetKg;
+        h.goalTitle = writes.weightGoal.title;
+      }
     },
     async deleteMemberMacroTargets(_familyId, memberId) {
       await wait();

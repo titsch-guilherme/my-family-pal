@@ -20,13 +20,28 @@ enum GFmt {
         v.formatted(.number.precision(.fractionLength(digits)).locale(locale))
     }
 
-    /// Valor de um registro: medidas do catálogo com uma casa ("38,0"), desempenho como veio ("2.000", "33,5").
+    /// Valor de um registro já na unidade mostrada: medidas do catálogo com uma casa ("38,0"), desempenho como veio.
     static func entryNumber(_ v: Double, _ m: MeasureKey) -> String { number(v, min: m.measureId == nil ? 0 : 1) }
+
+    /// The symbol a value kept in `unit` is shown with: "kg", "lb", "cm", "in", "%", "mm" (RN-SAU-PROGRESSO-012).
+    static func unit(_ unit: String, _ m: MeasureKey?) -> String {
+        switch GoalsFormat.shownUnit(unit, m) {
+        case .lb: T.healthUnitLb
+        case .in: T.healthUnitIn
+        default: unit
+        }
+    }
 
     /// "81,4 kg", "14,9%".
     static func withUnit(_ n: String, _ unit: String) -> String { unit == "%" ? n + unit : "\(n) \(unit)" }
-    static func entry(_ v: Double, _ m: MeasureKey, _ unit: String) -> String { withUnit(entryNumber(v, m), unit) }
-    static func plain(_ v: Double, _ unit: String) -> String { withUnit(number(v), unit) }
+    /// A value kept in `unit`, in the unit of whoever uses the app: "81,4 kg", "179,5 lb".
+    static func entry(_ v: Double, _ m: MeasureKey, _ unit: String) -> String {
+        withUnit(entryNumber(GoalsFormat.shown(v, unit, m), m), Self.unit(unit, m))
+    }
+    /// The shortest form ("78 kg", "172 lb"); `m` nil keeps the value as it is (a performance goal, or a typed value).
+    static func plain(_ v: Double, _ unit: String, _ m: MeasureKey? = nil) -> String {
+        withUnit(number(GoalsFormat.shown(v, unit, m)), Self.unit(unit, m))
+    }
 
     /// "31 mar", "10 dez" (en: "Mar 31").
     static func day(_ d: Day) -> String {
@@ -189,7 +204,7 @@ struct HealthPage<Content: View, Dock: View>: View {
                 .padding(.bottom, MfpSpace.s6)
                 .frame(maxWidth: .infinity)
             }
-            .scrollDismissesKeyboard(.immediately)
+            .mfpScrollsWithKeyboard()
             .mfpScrollsToTopOnReselect()
             .safeAreaInset(edge: .bottom, spacing: 0) {
                 dock()
@@ -307,7 +322,7 @@ struct GoalCard: View {
         switch goal.status {
         case .completed: T.goalsCompletedLower
         case .archived: T.goalsArchivedLower
-        case .active: goal.targetReached ? T.goalsTargetReachedLower : T.goalsRemaining(GFmt.plain(goal.remaining, goal.unit))
+        case .active: goal.targetReached ? T.goalsTargetReachedLower : T.goalsRemaining(GFmt.plain(goal.remaining, goal.unit, goal.measure))
         }
     }
 
@@ -336,9 +351,9 @@ struct GoalCard: View {
                     .fixedSize()
                 }
                 HStack(alignment: .firstTextBaseline, spacing: 4) {
-                    Text(GFmt.entryNumber(goal.currentValue, goal.measure)).font(MfpFont.serif(22, .title2)).monospacedDigit()
+                    Text(GFmt.entryNumber(GoalsFormat.shown(goal.currentValue, goal.unit, goal.measure), goal.measure)).font(MfpFont.serif(22, .title2)).monospacedDigit()
                         .foregroundStyle(MfpColor.textPrimary)
-                    Text(goal.unit).font(MfpFont.sans(13, .footnote, .medium)).foregroundStyle(MfpColor.textSecondary)
+                    Text(GFmt.unit(goal.unit, goal.measure)).font(MfpFont.sans(13, .footnote, .medium)).foregroundStyle(MfpColor.textSecondary)
                 }
                 GoalProgress(label: T.goalsProgressLabel(goal.title, "\(percent)%"), percent: percent,
                              left: T.goalsPercentDone("\(percent)%"), right: right)
@@ -558,7 +573,7 @@ struct GoalActionsSheet: View {
                     item(T.goalsComplete, icon: Self.completeIcon) { onAction(.complete) }
                     item(T.goalsArchive, meta: T.goalsArchiveHelp, icon: Self.archiveIcon) { onAction(.archive) }
                 } else {
-                    item(T.goalsTabActive, icon: Self.reactivateIcon) { onAction(.reactivate) }
+                    item(T.goalsReactivate, icon: Self.reactivateIcon) { onAction(.reactivate) }
                 }
                 item(T.commonDelete, icon: Self.deleteIcon, danger: true) { onAction(.delete) }
             }

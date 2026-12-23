@@ -3,7 +3,9 @@ import { createProjector, type Projector } from '../application/projector.ts';
 import { createMemberQueries, type Clock } from '../application/member-queries.ts';
 import { createQueryHandlers } from '../application/queries.ts';
 import { createRecipeQueries } from '../application/recipe-queries.ts';
+import { createSuggestionQueries } from '../application/suggested-queries.ts';
 import { createMenuQueries } from '../application/menu-queries.ts';
+import { waitingForVersions } from '../application/read-your-writes.ts';
 import type { BaseCatalogSource, ReadModel, WriteModelSource } from '../ports/read-model.ts';
 import type { Config } from './config.ts';
 
@@ -24,7 +26,7 @@ export interface Overrides {
   readonly clock?: Clock;
 }
 
-export type QueryHandlers = ReturnType<typeof createQueryHandlers> & ReturnType<typeof createMemberQueries> & ReturnType<typeof createRecipeQueries> & ReturnType<typeof createMenuQueries>;
+export type QueryHandlers = ReturnType<typeof createQueryHandlers> & ReturnType<typeof createMemberQueries> & ReturnType<typeof createRecipeQueries> & ReturnType<typeof createMenuQueries> & ReturnType<typeof createSuggestionQueries>;
 
 const AWS = 'the AWS composition only builds DynamoDB adapters; the in-memory ones live in main/local.ts (ADR-0067)';
 
@@ -53,7 +55,14 @@ export const createContainer = async (config: Config, overrides: Overrides = {})
     config,
     ...(overrides.localIdentity ? { localIdentity: overrides.localIdentity } : {}),
     views,
-    handlers: { ...createQueryHandlers(views, baseCatalog), ...createMemberQueries(views, baseCatalog, clock), ...createRecipeQueries(views, clock), ...createMenuQueries(views) },
+    // Every query waits first for the versions the client sent (ADR-0078, DEC-900).
+    handlers: waitingForVersions<QueryHandlers>(views, {
+      ...createQueryHandlers(views, baseCatalog),
+      ...createMemberQueries(views, baseCatalog, clock),
+      ...createRecipeQueries(views, clock),
+      ...createMenuQueries(views),
+      ...createSuggestionQueries(views, clock),
+    }),
     project: createProjector(source, views),
   };
 };

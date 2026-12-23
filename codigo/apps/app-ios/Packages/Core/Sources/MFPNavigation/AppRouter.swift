@@ -134,11 +134,11 @@ public final class AppRouter: Navigator {
             sections[.nutrition] = route
             // A seção pedida de novo, com uma tela de entrada aberta, volta à raiz dela.
             if nutritionEntry != nil { nutritionEntry = nil; nutritionEntries += 1 }
-        case .diaryLogRecipe, .foodCreate, .recipeCreate, .memberTargets:
+        case .diaryLogRecipe, .foodCreate, .recipeCreate, .recipesOfGroup, .memberTargets:
             selectedTab = .nutrition
             sections[.nutrition] = switch route {
             case .foodCreate: .foods
-            case .recipeCreate: .recipes
+            case .recipeCreate, .recipesOfGroup: .recipes
             default: .diary
             }
             nutritionEntry = route
@@ -153,6 +153,11 @@ public final class AppRouter: Navigator {
         case .familyMember, .familyAdd, .familyAbout, .familyAboutFaq, .familyAboutLicenses, .familyAboutLicense:
             selectedTab = .family
             familyPath = route.familyStack
+        case .familyPreferences:
+            // Over the own profile when it is open (back returns to it); else on its own, over the Family list.
+            let onTop = selectedTab == .family && familyPath.last.map { if case .familyMember = $0 { true } else { false } } == true
+            selectedTab = .family
+            familyPath = onTop ? familyPath + [route] : [route]
         default: break
         }
     }

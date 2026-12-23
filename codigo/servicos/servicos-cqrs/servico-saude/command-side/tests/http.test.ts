@@ -86,6 +86,7 @@ describe('commands de saúde (HTTP)', () => {
       .map((c) => c.title)
       .sort();
     expect(declared).toEqual([
+      'ChooseWorkoutPlan',
       'CopyWorkout',
       'CreateCustomExercise',
       'CreateGoal',
@@ -121,13 +122,16 @@ describe('commands de saúde (HTTP)', () => {
     expect(h.doc('EXERCISE', exercise.body.aggregateId as string)).toBeDefined();
   });
 
-  it('eventos não levam valores de medidas, cargas nem notas (RNF-PRIV-004)', async () => {
+  it('eventos não levam valores de medidas, cargas nem notas, salvo o peso corporal da meta sugerida (RNF-PRIV-004, DEC-744)', async () => {
     const h = await makeHarness();
-    await h.ok(PEOPLE.guilherme, 'RecordProgress', { memberId: 'guilherme', measureId: 'body-weight', value: 82.4, note: 'depois do treino' });
+    await h.ok(PEOPLE.guilherme, 'RecordProgress', { memberId: 'guilherme', measureId: 'circumference-waist', value: 91.3, note: 'depois do treino' });
+    await h.ok(PEOPLE.guilherme, 'RecordProgress', { memberId: 'guilherme', measureId: 'body-weight', value: 82.4 });
     await h.workoutA('guilherme');
     const text = JSON.stringify(h.repo.outbox.map((e) => e.data));
-    expect(text).not.toContain('82.4');
+    expect(text).not.toContain('91.3');
     expect(text).not.toContain('depois do treino');
     expect(text).not.toContain('loadKg');
+    // The one value with a documented purpose: the body weight the nutrition service's suggested target reads.
+    expect(h.repo.outbox.filter((e) => JSON.stringify(e.data).includes('82.4')).map((e) => (e.data as { bodyWeightKg?: number }).bodyWeightKg)).toEqual([82.4]);
   });
 });

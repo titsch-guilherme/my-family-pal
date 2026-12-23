@@ -22,3 +22,21 @@ describe('X-Time-Zone nas chamadas ao serviço de alimentação (DEC-333)', () =
     expect(sent[0]?.headers?.[TIME_ZONE_HEADER]).toBeUndefined();
   });
 });
+
+// RF-ALI-MACRO-010 C03 (review of PR 352, option B): the goal's saved name comes from the health area's goal query.
+describe('[RF-ALI-MACRO-010] C03 nome do objetivo de peso pela consulta de objetivos da saúde', () => {
+  it('lê o título do objetivo de peso ativo em ListGoals', async () => {
+    const { createHttpFoodsGateway } = await import('../src/adapters/outbound/http-foods-gateway.ts');
+    const sent: HttpRequest[] = [];
+    const http: HttpClient = {
+      request: async <T>(r: HttpRequest) => {
+        sent.push(r);
+        return { data: { items: [{ type: 'performance', title: 'Correr 5 km' }, { type: 'body_weight', title: 'Voltar aos 78 kg' }] } } as T;
+      },
+    };
+    const title = await createHttpFoodsGateway(http).getActiveWeightGoalTitle('fam', 'guilherme');
+    expect(title).toBe('Voltar aos 78 kg');
+    expect(sent[0]?.path).toContain('/api/health/');
+    expect(sent[0]?.path).toContain('ListGoals');
+  });
+});

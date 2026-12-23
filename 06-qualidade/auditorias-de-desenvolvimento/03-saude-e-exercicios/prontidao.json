@@ -1,56 +1,72 @@
 {
   "modulo": "03-saude-e-exercicios",
-  "sha": "12a89522c",
-  "data": "2026-12-17T17:03:34",
-  "pronto": true,
-  "bloqueios": 0,
+  "sha": "77dd8fdb1",
+  "data": "2026-12-19T23:40:09",
+  "pronto": false,
+  "bloqueios": 13,
   "secoes": [
     {
       "chave": "requisitos",
       "titulo": "Requisitos aprovados e sem mudança depois",
-      "bloqueios": [],
+      "bloqueios": [
+        "45 RF(s) não prontos: RF-SAU-EXERCICIO-001, RF-SAU-EXERCICIO-002, RF-SAU-EXERCICIO-003, RF-SAU-EXERCICIO-004, RF-SAU-EXERCICIO-005, RF-SAU-EXERCICIO-006, RF-SAU-EXERCICIO-007, RF-SAU-TREINO-001…",
+        "5 tela(s) ou fluxo(s) aprovados antes de uma mudança do RF (/sincronizar-prototipo), ex.: saude-e-exercicios/ResumoTreino × RF-SAU-TREINO-007; saude-e-exercicios/01-montar-plano × RF-SAU-EXERCICIO-001; saude-e-exercicios/01-montar-plano × RF-SAU-EXERCICIO-003",
+        "5 item(ns) aprovados e alterados depois (nova rodada, ou `recarimbar` se a correção foi mecânica): ART-TEXTOS, saude-e-exercicios/BibliotecaExercicios, saude-e-exercicios/ExecucaoTreino, saude-e-exercicios/Objetivos, saude-e-exercicios/TreinosPlano"
+      ],
       "avisos": [],
-      "resumo": "49 de 49 RFs prontos"
+      "resumo": "11 de 56 RFs prontos"
     },
     {
       "chave": "prototipo",
       "titulo": "Protótipos: auditoria do gabarito (controles nativos, tamanho zero, vazamento, classes, estados)",
       "bloqueios": [],
       "avisos": [],
-      "resumo": "392 renderizações em 7 telas"
+      "resumo": "480 renderizações em 7 telas"
     },
     {
       "chave": "consistencia",
       "titulo": "Protótipos: consistência entre tamanhos, estados e telas da capacidade",
-      "bloqueios": [],
+      "bloqueios": [
+        "TreinosPlano [entrou] `mfp-segmented` \"Visão do plano de treino\" entrou em TreinosPlano: acoes@compact, acoes@medium, acoesTreino@compact, acoesTreino@medium, arrastar@compact, arrastar@medium (+22) e não em TreinosPlano: acoes@expanded, acoes@large, acoesTreino@expanded, acoesTreino@large, arrastar@expanded, arrastar@large (+22)"
+      ],
       "avisos": [],
-      "resumo": "392 células em 7 telas"
+      "resumo": "480 células em 7 telas"
     },
     {
       "chave": "textos",
       "titulo": "Catálogo de textos completo",
-      "bloqueios": [],
+      "bloqueios": [
+        "6 texto(s) visíveis nos protótipos fora do catálogo de textos (lista em auditoria-prototipo.json, `textos_fora`)",
+        "3 texto(s) de cenário fora do catálogo, ex.: RF-SAU-EXERCICIO-001: \"Filtros\" não está no catálogo de textos (pt-BR)"
+      ],
       "avisos": [
         "RF-SAU-EXERCICIO-001: \"Adicionar 3\" não aparece em nenhum protótipo do módulo (telas do RF: BibliotecaExercicios)",
+        "RF-SAU-EXERCICIO-001: \"Filtros, 2 ativos\" não aparece em nenhum protótipo do módulo (telas do RF: BibliotecaExercicios)",
         "RF-SAU-EXERCICIO-004: \"Ele sai de 2 treinos. As sessões já registradas ficam.\" não aparece em nenhum protótipo do módulo (telas do RF: BibliotecaExercicios)",
-        "RF-SAU-TREINO-012: \"Abdominal tesoura\" não aparece em nenhum protótipo do módulo (telas do RF: TreinosPlano)",
-        "RF-SAU-EXECUCAO-012: \"Sugestão: diminuir para 13 kg\" não aparece em nenhum protótipo do módulo (telas do RF: ExecucaoTreino)",
-        "RF-SAU-EXECUCAO-012: \"Sugestão: manter 14 kg\" não aparece em nenhum protótipo do módulo (telas do RF: ExecucaoTreino)",
-        "RF-SAU-OBJETIVO-003: \"45% concluído\" não aparece em nenhum protótipo do módulo (telas do RF: Progresso)"
+        "RF-SAU-TREINO-003: \"Você ainda não tem um plano de treino. Ele fica em Treinos livres.\" não aparece em nenhum protótipo do módulo (telas do RF: BibliotecaExercicios, TreinosPlano)",
+        "RF-SAU-TREINO-007: \"Dia 2 · Puxar 1\" não aparece em nenhum protótipo do módulo (telas do RF: ResumoTreino, TreinosPlano)",
+        "RF-SAU-TREINO-007: \"Continuar treino\" não aparece em nenhum protótipo do módulo (telas do RF: ResumoTreino, TreinosPlano)"
       ],
       "resumo": ""
     },
     {
       "chave": "matriz",
       "titulo": "Matriz cenário → estado → item do roteiro",
-      "bloqueios": [],
+      "bloqueios": [
+        "11 de 195 cenários sem estado declarado no roteiro (`criterios`) nem em `cenarios_sem_estado`, ex.: RF-SAU-EXERCICIO-001 C07 \"Filtros recolhidos (pedido de 2026-12-15, EXR-01)\"; RF-SAU-EXERCICIO-003 C04 \"Atalho na busca (pedido de 2026-12-15, EXR-02)\"; RF-SAU-TREINO-003 C05 \"Nome antes dos exercícios (pedido de 2026-12-15, TRE-07)\"",
+        "20 estado(s) de protótipo sem item no roteiro nem em `estados_sem_captura`, ex.: BibliotecaExercicios `filtros`, BibliotecaExercicios `detalheVideo`, BibliotecaExercicios `adicionarVideo`, BibliotecaExercicios `videoInvalido`, Objetivos `treinoEmAndamento`, Objetivos `treinoDescanso`",
+        "RF-SAU-TREINO-007: sem item no roteiro para a tela TreinosPlano em Android (acrescente o item, ou decida `telas_por_plataforma` / `adiamentos`)",
+        "RF-SAU-TREINO-007: sem item no roteiro para a tela TreinosPlano em iOS (acrescente o item, ou decida `telas_por_plataforma` / `adiamentos`)",
+        "RF-SAU-TREINO-007: sem item no roteiro para a tela TreinosPlano em Web (acrescente o item, ou decida `telas_por_plataforma` / `adiamentos`)"
+      ],
       "avisos": [
         "RF-SAU-TREINO-008: cita regras ou requisitos de IDF (telas: TreinosPlano); se a tela só fecha com esse módulo, registre um adiamento",
         "RF-SAU-EXECUCAO-010: cita regras ou requisitos de IDF (telas: ExecucaoTreino); se a tela só fecha com esse módulo, registre um adiamento",
         "RF-SAU-OBJETIVO-007: cita regras ou requisitos de IDF (telas: Objetivos, Progresso); se a tela só fecha com esse módulo, registre um adiamento",
-        "RF-SAU-PROGRESSO-006: cita regras ou requisitos de IDF (telas: Progresso); se a tela só fecha com esse módulo, registre um adiamento"
+        "RF-SAU-PROGRESSO-006: cita regras ou requisitos de IDF (telas: Progresso); se a tela só fecha com esse módulo, registre um adiamento",
+        "RF-SAU-PROGRESSO-009: cita regras ou requisitos de IDF (telas: AvaliacaoCorporal, Objetivos, Progresso); se a tela só fecha com esse módulo, registre um adiamento"
       ],
-      "resumo": "184 de 184 cenários ligados a um estado"
+      "resumo": "184 de 195 cenários ligados a um estado"
     },
     {
       "chave": "dados",
@@ -62,7 +78,9 @@
     {
       "chave": "specs",
       "titulo": "Specs geradas e verificadas",
-      "bloqueios": [],
+      "bloqueios": [
+        "`especificacao.py verificar` acusa erro: saude-e-exercicios/objetivos/RF-SAU-OBJETIVO-006/servico-saude.md: `implementada` mas o RF não está pronto para implementar ERRO: 11-especificacoes/03-saude-e-exercicios/objetivos/RF-SAU-OBJETIVO-007/servico-saude.md: `implementada` mas o RF não está pronto para implementar 10 erro(s), 172 aviso(s)."
+      ],
       "avisos": [],
       "resumo": ""
     },
@@ -76,7 +94,9 @@
     {
       "chave": "divergencias",
       "titulo": "Nenhuma divergência aberta",
-      "bloqueios": [],
+      "bloqueios": [
+        "divergência DIV-211 (aberta): `RF-SAU-TREINO-003` C01 e `RF-SAU-EXERCICIO-001` C05: em \"Novo treino\" a pessoa marca os e"
+      ],
       "avisos": [],
       "resumo": ""
     }

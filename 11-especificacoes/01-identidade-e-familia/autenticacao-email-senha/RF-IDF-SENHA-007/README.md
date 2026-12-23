@@ -4,7 +4,7 @@ status: gerado
 rf: RF-IDF-SENHA-007
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/autenticacao-email-senha]
 afeta: [servico-identidade-familia, app-android, app-ios, web-app]
-atualizado: 2026-12-17
+atualizado: 2026-12-20
 ---
 
 # RF-IDF-SENHA-007 — Trocar a senha no perfil

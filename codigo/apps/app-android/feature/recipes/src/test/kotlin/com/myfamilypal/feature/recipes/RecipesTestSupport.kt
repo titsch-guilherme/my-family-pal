@@ -94,7 +94,7 @@ class RecipesScreens(
         idle()
     }
 
-    fun list() = RecipesListViewModel(world.useCases, world.changes).also { vm -> show { RecipesRoute(vm) } }
+    fun list(meal: String? = null) = RecipesListViewModel(world.useCases, world.changes).also { vm -> show { RecipesRoute(vm, meal) } }
     fun detail(id: String = CURRY) = RecipeDetailViewModel(world.useCases, world.changes).also { vm -> show { RecipeDetailRoute(id, vm) } }
     fun form(id: String? = null) = RecipeFormViewModel(world.useCases, world.changes).also { vm -> show { RecipeFormRoute(id, vm) } }
 

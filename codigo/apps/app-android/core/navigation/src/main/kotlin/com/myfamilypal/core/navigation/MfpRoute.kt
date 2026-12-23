@@ -29,6 +29,9 @@ sealed interface MfpRoute : NavKey {
 
     /** Sobre o app (RF-IDF-SOBRE-*): telas internas de Família, sem a barra no celular (RF-APP-NAV-005). */
     @Serializable data object FamilyAbout : MfpRoute
+
+    /** Preferências da conta (RF-IDF-MEMBRO-011, -012; Personalizar navegação dentro dela, RF-APP-NAV-010). */
+    @Serializable data object FamilyPreferences : MfpRoute
     @Serializable data object FamilyAboutFaq : MfpRoute
     @Serializable data object FamilyAboutLicenses : MfpRoute
     @Serializable data class FamilyAboutLicense(val licenseId: String) : MfpRoute
@@ -64,7 +67,11 @@ sealed interface MfpRoute : NavKey {
     @Serializable data class Restrictions(val memberId: String) : MfpRoute
     @Serializable data class RestrictionsDiet(val memberId: String) : MfpRoute
     @Serializable data class RestrictionsAllergies(val memberId: String) : MfpRoute
-    @Serializable data object Recipes : MfpRoute
+    /**
+     * Receitas da família; `meal` abre a lista no grupo de refeições (`breakfast`, `lunchAndDinner`, `snacks`), como o
+     * `?meal=` do web (RF-ALI-CARDAPIO-013 C02, o guia do cardápio). Sem `meal` é a seção.
+     */
+    @Serializable data class Recipes(val meal: String? = null) : MfpRoute
 
     /** Receitas da família (módulo 02): detalhe, criação e edição. */
     @Serializable data class RecipeDetail(val recipeId: String) : MfpRoute
