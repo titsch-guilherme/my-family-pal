@@ -1,7 +1,7 @@
 {
   "modulo": "03-saude-e-exercicios",
-  "sha": "2124ba3ed",
-  "gerado_em": "2026-12-20T06:40:37",
+  "sha": "1742fe70",
+  "gerado_em": "2026-12-23T18:44:17",
   "tamanhos": [
     "compact",
     "medium",
@@ -59,32 +59,12 @@
       "aceitos": [],
       "textos_fora": [
         {
-          "texto": "Início",
-          "estado": "ingles"
-        },
-        {
-          "texto": "Alimentação",
-          "estado": "ingles"
-        },
-        {
-          "texto": "Saúde",
-          "estado": "ingles"
-        },
-        {
-          "texto": "Assistente",
-          "estado": "ingles"
-        },
-        {
-          "texto": "Família",
-          "estado": "ingles"
+          "texto": "Filtros",
+          "estado": "lista"
         },
         {
           "texto": "Filters",
           "estado": "ingles"
-        },
-        {
-          "texto": "Filtros",
-          "estado": "lista"
         },
         {
           "texto": "Limpar",
@@ -96,9 +76,9 @@
         }
       ],
       "textos": {
-        "catalogo": 267,
+        "catalogo": 272,
         "dado": 10,
-        "fora": 9
+        "fora": 4
       },
       "bloqueios": 0
     },
@@ -171,16 +151,11 @@
       "renderizacoes": 84,
       "achados": [],
       "aceitos": [],
-      "textos_fora": [
-        {
-          "texto": "Pausado",
-          "estado": "treinoPausado"
-        }
-      ],
+      "textos_fora": [],
       "textos": {
         "catalogo": 132,
-        "dado": 6,
-        "fora": 1
+        "dado": 7,
+        "fora": 0
       },
       "bloqueios": 0
     },
@@ -245,7 +220,7 @@
     "TreinosPlano": {
       "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/TreinosPlano/TreinosPlano.dc.html",
       "etapa": "3-aprovado",
-      "hash": "9c96232036b594bf",
+      "hash": "87ce5857e9018b8f",
       "estados": [
         "visaoGeral",
         "dia",
@@ -284,14 +259,18 @@
       "aceitos": [],
       "textos_fora": [
         {
-          "texto": "Hora",
-          "estado": "registrarFeito"
+          "texto": "Agachamento",
+          "estado": "planos"
+        },
+        {
+          "texto": "Desenvolvimento",
+          "estado": "planos"
         }
       ],
       "textos": {
-        "catalogo": 278,
+        "catalogo": 287,
         "dado": 14,
-        "fora": 1
+        "fora": 2
       },
       "bloqueios": 0
     }
@@ -310,9 +289,9 @@
       "estado": 0
     },
     "textos": {
-      "catalogo": 1279,
-      "dado": 49,
-      "fora": 11
+      "catalogo": 1293,
+      "dado": 50,
+      "fora": 6
     }
   }
 }

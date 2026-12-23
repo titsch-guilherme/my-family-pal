@@ -4,7 +4,7 @@ status: gerado
 rf: RF-SAU-OBJETIVO-004
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/objetivos]
 afeta: [servico-saude, app-android, app-ios, web-app]
-atualizado: 2026-12-20
+atualizado: 2026-12-23
 ---
 
 # RF-SAU-OBJETIVO-004 — Editar objetivo

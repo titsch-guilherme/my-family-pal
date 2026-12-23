@@ -6,8 +6,8 @@ import { MainNavigationProvider, type MainNavigationValue } from '@mfp/web-navig
 import { SnackbarProvider } from '@mfp/ui';
 import { createWebRuntime } from '@mfp/web-runtime';
 import { WebRuntimeProvider } from '@mfp/web-runtime/react';
-import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
-import { MemoryRouter, Route, Routes, useLocation } from 'react-router';
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { Link, MemoryRouter, Route, Routes, useLocation } from 'react-router';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createFakeHomeGateway } from '../src/adapters/outbound/fake-home-gateway.ts';
 import { HomePage } from '../src/adapters/inbound/ui/HomePage.tsx';
@@ -27,7 +27,9 @@ async function renderHome(options: { readonly gateway?: Partial<HomeGateway>; re
   const gateway = { ...createFakeHomeGateway(0), ...options.gateway };
   const config = parseRuntimeConfig({ environment: 'local', auth: { mode: 'dev' }, flags: {} });
   const runtime = createWebRuntime(config, { app: 'web-app', origin: 'http://localhost', fetch: async () => Response.json({}) });
-  runtime.queryClient.setDefaultOptions({ queries: { retry: false } });
+  // The defaults of the app stay (a read is fresh for 30 s, DIV-210); only the retries go.
+  const defaults = runtime.queryClient.getDefaultOptions();
+  runtime.queryClient.setDefaultOptions({ ...defaults, queries: { ...defaults.queries, retry: false } });
   const navigation: MainNavigationValue = { launched: DESTINATIONS.map((d) => d.id), shortcuts: [], ...options.navigation };
   render(
     <WebRuntimeProvider runtime={runtime}>
@@ -37,7 +39,7 @@ async function renderHome(options: { readonly gateway?: Partial<HomeGateway>; re
             <SnackbarProvider>
             <Routes>
               <Route path="/home" element={<HomePage />} />
-              <Route path="*" element={<p>outra tela</p>} />
+              <Route path="*" element={<p>outra tela <Link to="/home">voltar ao Início</Link></p>} />
             </Routes>
             </SnackbarProvider>
             <Where />
@@ -244,6 +246,24 @@ describe('RF-INI-PASSOS Primeiros passos', () => {
     await renderHome({ gateway: { ...freshFamily, recipes: async () => 1 } });
     const card = (await screen.findByRole('heading', { name: 'Primeiros passos' })).closest('section')!;
     expect(within(card).queryByText('Cadastrar a primeira receita')).toBeNull();
+  });
+  it.each([
+    ['C01 Passo concluído', 'Cadastrar a primeira receita', 'recipes'],
+    ['C02 Treino cadastrado', 'Cadastrar o primeiro treino', 'ownWorkouts'],
+  ] as const)('[RF-INI-PASSOS-002] %s: ao voltar ao Início na mesma visita o passo sai da lista (DIV-210)', async (_case, label, read) => {
+    let created = 0;
+    await renderHome({ gateway: { ...freshFamily, [read]: async () => created } });
+    const card = (await screen.findByRole('heading', { name: 'Primeiros passos' })).closest('section')!;
+    fireEvent.click(within(card).getByText(label));
+    created = 1;
+    fireEvent.click(screen.getByRole('link', { name: 'voltar ao Início' }));
+    await screen.findByRole('heading', { name: 'Primeiros passos' });
+    await waitFor(() => expect(screen.queryByText(label)).toBeNull());
+  });
+  it('[RF-INI-PASSOS-002] C03 Todos os passos concluídos: a área não aparece', async () => {
+    await renderHome({ gateway: { otherMembers: async () => 1, recipes: async () => 1, ownWorkouts: async () => 1, ownConversations: async () => 1 } });
+    await screen.findByText(/Próximo treino/);
+    expect(screen.queryByRole('heading', { name: 'Primeiros passos' })).toBeNull();
   });
   it('[RF-INI-PASSOS-003] C01 Dispensar esconde a área e vale para o membro (preferência enviada)', async () => {
     await renderHome({ gateway: freshFamily });
