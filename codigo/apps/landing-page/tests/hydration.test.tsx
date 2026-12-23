@@ -27,7 +27,7 @@ describe('hydration of the prerendered HTML', () => {
   it.each(PAGES.filter((p) => p.prerender !== null).map((p) => [p.prerender!]))('%s hidrata sem divergência', async (route) => {
     const page = PAGES.find((p) => p.prerender === route)!;
     // The invite shell is served at /invite/<token>; the other pages, at their own path.
-    window.history.pushState({}, '', route === '/invite/' ? '/invite/abcDEF1234567890_-xyz' : route);
+    window.history.pushState({}, '', route === '/invite/' ? '/invite/abcDEF1234567890_-xyz01' : route);
     document.body.innerHTML = `<div id="root">${renderPage(page)}</div>`;
     const errors = vi.spyOn(console, 'error').mockImplementation(() => undefined);
     await act(async () => {

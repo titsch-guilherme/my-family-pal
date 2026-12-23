@@ -256,6 +256,32 @@ describe('RF-SAU-TREINO-007 Registrar sessão rápida', () => {
     expect(await h.refused(PEOPLE.lia, 'LogWorkoutSession', { memberId: 'marina', sessionId: 'S-X', workoutId: marinaWorkout, performedAt: '2026-12-08T10:00:00.000Z' }, 403)).toBe('dependent-own-data-only');
   });
 
+  it('[RF-SAU-TREINO-007] C04 Registro rápido sem a execução (pedido de 2026-12-15, TRE-02)', async () => {
+    const h = await makeHarness();
+    const { a, b, c } = await abc(h);
+    const planId = await cyclePlan(h, [a, b, c, null]);
+    await quickLog(h, a, '2026-12-07T10:00:00.000Z');
+    const { sessionId, planPosition } = await quickLog(h, b, '2026-12-08T11:14:00.000Z');
+    expect(planPosition).toBe(1);
+    expect(h.doc<Session>('SESSION', sessionId)).toMatchObject({ mode: 'quick', durationMinutes: 50, exercises: [] });
+    expect(h.doc<Plan>('PLAN', planId)?.lastPosition).toBe(1);
+  });
+
+  it('[RF-SAU-TREINO-007] C05 Registro rápido de um dia anterior', async () => {
+    const h = await makeHarness();
+    const { a, b } = await abc(h);
+    await cyclePlan(h, [a, b]);
+    const yesterday = '2026-12-07T21:00:00.000Z';
+    const { sessionId, planPosition } = await quickLog(h, a, yesterday);
+    expect(planPosition).toBe(0);
+    expect(h.doc<Session>('SESSION', sessionId)?.performedAt).toBe(yesterday);
+    const log = (performedAt: string) => ({ memberId: 'guilherme', sessionId: 'S-OLD', workoutId: b, performedAt });
+    expect(await h.refused(PEOPLE.guilherme, 'LogWorkoutSession', log('2026-12-09T12:00:00.000Z'))).toBe('future-date');
+    // São Paulo (UTC-3): 8 November starts at 03:00Z. The whole day 30 days ago is accepted; the minute before is not.
+    expect(await h.refused(PEOPLE.guilherme, 'LogWorkoutSession', log('2026-11-08T02:59:00.000Z'))).toBe('date-too-old');
+    await h.ok(PEOPLE.guilherme, 'LogWorkoutSession', log('2026-11-08T03:00:00.000Z'));
+  });
+
   it('data futura é recusada', async () => {
     const h = await makeHarness();
     expect(await h.refused(PEOPLE.guilherme, 'LogWorkoutSession', { memberId: 'guilherme', sessionId: 'S-F', workoutId: null, performedAt: '2026-12-09T12:00:00.000Z' })).toBe('future-date');

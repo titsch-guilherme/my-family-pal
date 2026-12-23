@@ -69,6 +69,9 @@
 .tp-block__title { margin: 0; font: 700 13px/1.3 var(--mfp-font-sans); letter-spacing: .04em; text-transform: uppercase; color: var(--mfp-text-secondary); }
 .tp-block__hint { margin: 0; font: 400 13px/1.4 var(--mfp-font-sans); color: var(--mfp-text-secondary); }
 .tp-form { display: flex; flex-direction: column; gap: var(--mfp-space-4); padding-bottom: var(--mfp-space-2); }
+/* The date shows "Hoje · 8 dez 2026" on one line beside the time (DatePicker). */
+.tp-when { grid-template-columns: 3fr 2fr; }
+@media (max-width: 379px) { .tp-when { grid-template-columns: 1fr; gap: var(--mfp-space-4); } }
 .tp-weekdays { display: flex; flex-wrap: wrap; gap: 8px; }
 .tp-plan-sheet__days { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; font: 400 14px/1.4 var(--mfp-font-sans); color: var(--mfp-text-primary); }
 .tp-plan-sheet__days span { color: var(--mfp-text-secondary); }
@@ -730,12 +733,12 @@
         <span class="mfp-sheet__handle" aria-hidden="true"></span>
         <div class="mfp-sheet__header"><h2 class="mfp-sheet__title" id="ld-t">Registrar treino feito</h2><a class="mfp-icon-button" href="{{dayHref}}" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></a></div>
         <div class="tp-form">
-          <p class="mfp-text-body-sm mfp-text-secondary" style="margin:0">Pernas 1 · sem as séries. O Dia 3 conta como feito, e o próximo passa a ser o Dia 4.</p>
-          <div class="mfp-field__pair">
-            <div class="mfp-field"><label class="mfp-field__label" for="ld-date">Data</label><input class="mfp-field__input" id="ld-date" type="text" value="Hoje, 8 de dez."></div>
+          <p class="mfp-text-body-sm mfp-text-secondary" style="margin:0">Pernas 1 · sem as séries. O Dia 3 conta como feito, e o próximo passa a ser o Dia 5.</p>
+          <div class="mfp-field__pair tp-when">
+            <div class="mfp-field"><span class="mfp-field__label" id="ld-date-l">Data</span><button class="mfp-date-field__button" id="ld-date" type="button" aria-haspopup="dialog" aria-expanded="false" aria-labelledby="ld-date-l ld-date"><span class="mfp-date-field__value"><span class="mfp-date-field__relative">Hoje</span> · 8 dez 2026</span><svg class="mfp-date-field__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M16 3v4M8 3v4M3 10h18"></path></svg></button></div>
             <div class="mfp-field"><label class="mfp-field__label" for="ld-time">Hora</label><input class="mfp-field__input" id="ld-time" type="text" value="08:14" inputmode="numeric"></div>
           </div>
-          <div class="mfp-field"><label class="mfp-field__label" for="ld-min">Duração</label><div class="mfp-field__control"><input class="mfp-field__input" id="ld-min" type="text" value="58" inputmode="numeric"><span class="mfp-field__unit">min</span></div><p class="mfp-field__help">A estimada do treino. Ajuste se foi diferente.</p></div>
+          <div class="mfp-field"><label class="mfp-field__label" for="ld-min">Duração</label><div class="mfp-field__control"><input class="mfp-field__input" id="ld-min" type="text" value="62" inputmode="numeric"><span class="mfp-field__unit">min</span></div><p class="mfp-field__help">A estimada do treino. Ajuste se foi diferente.</p></div>
           <a class="mfp-button mfp-button--primary mfp-button--lg" href="{{loggedHref}}">Registrar</a>
         </div>
       </section>
@@ -936,7 +939,7 @@ class Component extends DCLogic {
     const sections = [['Treinos', self(guardian ? 'dependente' : 'visaoGeral'), true], ['Objetivos', go(goalsF, guardian ? 'dependente' : 'lista'), false], ['Medidas', go(progF, guardian ? 'dependente' : 'medidas'), false]]
       .map(([label, href, on]) => ({ label, href, pressed: String(on) }));
     const snacks = { removido: 'Mesa flexora saiu do Dia 3.', copiado: 'Plano de treino copiado para Marina. As mudanças daqui em diante não se propagam.',
-      registrado: 'Pernas 1 registrado hoje. O próximo é o Dia 4.', semPlano: 'Empurrar, puxar e pernas foi guardado. Os treinos dele estão em Treinos livres.' };
+      registrado: 'Pernas 1 registrado hoje. O próximo é o Dia 5.', semPlano: 'Empurrar, puxar e pernas foi guardado. Os treinos dele estão em Treinos livres.' };
     // Gaveta (large): seções de Saúde abaixo do destino atual (RF-APP-NAV-007, RN-APP-NAV-008).
     const railSecs = sections.map((s) => ({ label: s.label, href: s.href, current: s.pressed === 'true' ? 'page' : 'false' }));
     const railTabs = tabs.map((t) => ({ ...t, hasSections: t.id === 'health', sections: t.id === 'health' ? railSecs : [] }));

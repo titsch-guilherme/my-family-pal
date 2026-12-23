@@ -113,6 +113,10 @@ export function createHttpLibraryGateway(client: HttpClient, household: HttpHous
       const result = (r.result ?? {}) as { workoutIds?: string[]; planId?: string | null };
       return { workoutIds: result.workoutIds ?? [], planId: result.planId ?? null };
     },
+    logWorkoutSession: async (log) => {
+      await send('LogWorkoutSession', { ...log });
+      // The exercises of the workout do not get a new "last used" (no sets), so the library stays.
+    },
     getWorkoutPlan: (memberId, call) => get<PlanView>('GetWorkoutPlan', { memberId }, call),
     setWorkoutPlan: async (memberId, plan, planId) => {
       // Only what the contract of the command has: the screen builds the change from the plan it read, which carries

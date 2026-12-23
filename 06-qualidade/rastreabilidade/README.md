@@ -193,15 +193,15 @@ Contratos próprios do assistente: [`catalogo-assistente.md`](../../03-arquitetu
 
 | RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
 |---|---|---|---|---|---|---|---|
-| RF-IA-CONVERSA-001 | Acesso ao assistente | and, ios, web, agente | QRY-GetAssistantStart | RNF-AGENTE-SEG-003, RNF-USAB-012 | ADR-0007, ADR-0003 | R1 Assistente | NI |
+| RF-IA-CONVERSA-001 | Acesso ao assistente | and, ios, web, agente | QRY-GetAssistantStart | RNF-AGENTE-SEG-003, RNF-USAB-012 | ADR-0007, ADR-0003 | R1 Assistente | EA 2/4 ([registro](../validacoes/04-assistente-ia/conversacao/RF-IA-CONVERSA-001.md)) |
 | RF-IA-CONVERSA-002 | Pedido em linguagem natural | agente | CMD-SendMessage | RNF-AGENTE-DESEMP-001, RNF-AGENTE-QUAL-001 | ADR-0007, ADR-0052, ADR-0053 | — | NI |
 | RF-IA-CONVERSA-003 | O assistente sabe quem é o usuário | agente | QRY-GetMyContext | RNF-AGENTE-SEG-003 | ADR-0017 | — | NI |
 | RF-IA-CONVERSA-004 | Referência a membros por nome e desambiguação | and, ios, web, agente | QRY-GetConversation, CMD-SendMessage | RNF-AGENTE-QUAL-001 | ADR-0017, ADR-0056 | R1 Assistente | NI |
 | RF-IA-CONVERSA-005 | Resultado da ação com cartão e atalho | and, ios, web, agente | QRY-GetConversation, CMD-UndoAssistantAction | RNF-USAB-012, RNF-AGENTE-SEG-014, RNF-AGENTE-QUAL-007, RNF-AGENTE-QUAL-008 | ADR-0056, ADR-0085 | R1 Assistente | NI |
-| RF-IA-CONVERSA-006 | Sugestões iniciais conforme permissões | and, ios, web, agente | QRY-GetAssistantStart | RNF-AGENTE-SEG-004 | ADR-0017 | R1 Assistente | NI |
+| RF-IA-CONVERSA-006 | Sugestões iniciais conforme permissões | and, ios, web, agente | QRY-GetAssistantStart | RNF-AGENTE-SEG-004 | ADR-0017 | R1 Assistente | EA 4/8 ([registro](../validacoes/04-assistente-ia/conversacao/RF-IA-CONVERSA-006.md)) |
 | RF-IA-CONVERSA-007 | Pedido fora do que o app faz ou não permitido | agente | — | RNF-AGENTE-SEG-004, RNF-AGENTE-SEG-006, RNF-AGENTE-QUAL-007, RNF-AGENTE-QUAL-008 | ADR-0017, ADR-0053, ADR-0085 | — | NI |
 | RF-IA-CONVERSA-008 | Falha ao executar | and, ios, web, agente | QRY-GetConversation, CMD-SendMessage | RNF-AGENTE-DISP-001, RNF-DISP-005, RNF-AGENTE-QUAL-007 | ADR-0007, ADR-0056, ADR-0085 | R1 Assistente | NI |
-| RF-IA-CONVERSA-009 | Histórico de conversas | and, ios, web, agente | QRY-ListConversations, QRY-GetConversation, CMD-DeleteConversation, CMD-DeleteAllConversations | RNF-AGENTE-PRIV-001, RNF-PRIV-007 | ADR-0014 | R1 HistoricoConversas, Assistente | NI |
+| RF-IA-CONVERSA-009 | Histórico de conversas | and, ios, web, agente | QRY-ListConversations, QRY-GetConversation, CMD-DeleteConversation, CMD-DeleteAllConversations | RNF-AGENTE-PRIV-001, RNF-PRIV-007 | ADR-0014 | R1 HistoricoConversas, Assistente | EA 7/14 ([registro](../validacoes/04-assistente-ia/conversacao/RF-IA-CONVERSA-009.md)) |
 | RF-IA-CONVERSA-010 | Ações que dependem do dispositivo | and, ios, web, agente | QRY-GetConversation | RNF-AGENTE-SEG-007 | ADR-0022, ADR-0056 | R1 Assistente | NI |
 | RF-IA-CONVERSA-011 | Resposta em tempo real, com opção de parar | and, ios, web, agente | CMD-SendMessage, CMD-StopResponse, QRY-GetConversation | RNF-AGENTE-DESEMP-001 | ADR-0007, ADR-0056 | R1 Assistente | NI |
 | RF-IA-CONVERSA-012 | Limite de uso atingido e assistente indisponível | and, ios, web, agente | QRY-GetAssistantStart, CMD-SendMessage | RNF-AGENTE-CUSTOS-001, RNF-AGENTE-CUSTOS-002, RNF-AGENTE-DISP-001, RNF-AGENTE-QUAL-007 | ADR-0024, ADR-0085 | R1 Assistente | NI |
@@ -398,7 +398,7 @@ Contratos: `servico-saude` ainda **não tem catálogo** (candidatos no `README.m
 | RF-SAU-TREINO-004 | Editar treino | and, ios, web, sau, agente | CMD-UpdateWorkout, EVT-WorkoutUpdated | RNF-CQRS-SEG-001 | ADR-0018 | R1 TreinosPlano | AUT 6/6 ⚠ revalidar (7) ([registro](../validacoes/03-saude-e-exercicios/treinos/RF-SAU-TREINO-004.md)) |
 | RF-SAU-TREINO-005 | Excluir treino | and, ios, web, sau, agente | CMD-DeleteWorkout, EVT-WorkoutDeleted | RNF-AGENTE-SEG-007 | ADR-0017 | n/p | AUT 6/6 ⚠ revalidar (6) ([registro](../validacoes/03-saude-e-exercicios/treinos/RF-SAU-TREINO-005.md)) |
 | RF-SAU-TREINO-006 | Plano semanal de treinos | and, ios, web, sau, agente | CMD-SetWorkoutPlan, QRY-GetWorkoutPlan, EVT-WorkoutPlanSet | RNF-CQRS-SEG-001 | ADR-0018 | P0 Saude | AUT 23/23 ⚠ revalidar (8) ([registro](../validacoes/03-saude-e-exercicios/treinos/RF-SAU-TREINO-006.md)) |
-| RF-SAU-TREINO-007 | Registrar sessão de treino realizada | and, ios, web, sau, agente | CMD-DeleteWorkoutSession, CMD-LogWorkoutSession, CMD-UpdateWorkoutSession, EVT-WorkoutSessionCompleted, EVT-WorkoutSessionDeleted, EVT-WorkoutSessionUpdated | RNF-USAB-010, RNF-CQRS-DISP-001 | ADR-0018 | P0 Saude, R1 ExecucaoTreino, R1 ResumoTreino | AUT 27/27 ⚠ revalidar (20) ([registro](../validacoes/03-saude-e-exercicios/treinos/RF-SAU-TREINO-007.md)) |
+| RF-SAU-TREINO-007 | Registrar sessão de treino realizada | and, ios, web, sau, agente | CMD-DeleteWorkoutSession, CMD-LogWorkoutSession, CMD-UpdateWorkoutSession, EVT-WorkoutSessionCompleted, EVT-WorkoutSessionDeleted, EVT-WorkoutSessionUpdated | RNF-USAB-010, RNF-CQRS-DISP-001 | ADR-0018 | P0 Saude, R1 ExecucaoTreino, R1 ResumoTreino | AUT 28/28 ([registro](../validacoes/03-saude-e-exercicios/treinos/RF-SAU-TREINO-007.md)) |
 | RF-SAU-TREINO-008 | Gerenciar os treinos de um dependente | and, ios, web, sau, agente | CMD-CreateWorkout, CMD-UpdateWorkout, QRY-ListWorkouts | RNF-PRIV-003, RNF-AGENTE-SEG-009 | ADR-0015, ADR-0017 | n/p | AUT 15/15 ⚠ revalidar (9) ([registro](../validacoes/03-saude-e-exercicios/treinos/RF-SAU-TREINO-008.md)) |
 | RF-SAU-TREINO-009 | Gerenciar treinos de outro adulto por delegação | sau, agente | sem contrato próprio (sem delegação, SAU-P-02): contratos de treino com o autor registrado | RNF-AGENTE-SEG-008, RNF-PRIV-004 | ADR-0017 | n/p | AUT 1/1 ([registro](../validacoes/03-saude-e-exercicios/treinos/RF-SAU-TREINO-009.md)) |
 | RF-SAU-TREINO-010 | Plano de treino por estrutura (ciclo com folgas) | and, ios, web, sau, agente | CMD-SetWorkoutPlan, QRY-GetWorkoutPlan, EVT-WorkoutPlanSet | RNF-CQRS-SEG-001 | ADR-0018 | R1 TreinosPlano | AUT 44/44 ⚠ revalidar (10) ([registro](../validacoes/03-saude-e-exercicios/treinos/RF-SAU-TREINO-010.md)) |
@@ -636,7 +636,7 @@ Módulo [`06-landing-page`](../../01-requisitos-funcionais/06-landing-page/READM
 
 | RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
 |---|---|---|---|---|---|---|---|
-| RF-LND-INEXISTENTE-001 | Página 404 própria com caminhos de volta | land | — | RNF-LANDING-COMPAT-001, RNF-LANDING-SEO-001 | ADR-0003 | Landing404 | EA 3/3 ⚠ revalidar (2) ([registro](../validacoes/06-landing-page/pagina-nao-encontrada/RF-LND-INEXISTENTE-001.md)) |
+| RF-LND-INEXISTENTE-001 | Página 404 própria com caminhos de volta | land | — | RNF-LANDING-COMPAT-001, RNF-LANDING-SEO-001 | ADR-0003 | Landing404 | EA 3/3 ([registro](../validacoes/06-landing-page/pagina-nao-encontrada/RF-LND-INEXISTENTE-001.md)) |
 | RF-LND-INEXISTENTE-002 | Endereços reservados não usam o 404 da landing | land, web | QRY-GetInvitePreview (na página de convite, RF-IDF-CONVITE-004) | RNF-LANDING-COMPAT-001 | ADR-0003, ADR-0023 | Landing404 | EA 3/4 ([registro](../validacoes/06-landing-page/pagina-nao-encontrada/RF-LND-INEXISTENTE-002.md)) |
 
 ### 1.7 Início (`RF-INI-*`)
@@ -648,7 +648,7 @@ O Início não tem contrato próprio: cada cartão usa as consultas do módulo d
 | RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
 |---|---|---|---|---|---|---|---|
 | RF-INI-PASSOS-001 | Sugerir os primeiros passos | apps | QRY-GetMyContext, QRY-ListFamilyMembers, QRY-SearchRecipes, QRY-ListWorkouts, QRY-ListConversations | RNF-USAB-010 | ADR-0042 | Inicio `inicio`, `familiaNova` | EA 10/10 ([registro](../validacoes/07-inicio/primeiros-passos/RF-INI-PASSOS-001.md)) |
-| RF-INI-PASSOS-002 | Passo feito some da lista | apps | QRY-ListFamilyMembers, QRY-SearchRecipes, QRY-ListWorkouts, QRY-ListConversations | RNF-USAB-010 | ADR-0042 | Inicio `passoFeito` | EA 13/13 ([registro](../validacoes/07-inicio/primeiros-passos/RF-INI-PASSOS-002.md)) |
+| RF-INI-PASSOS-002 | Passo feito some da lista | apps | QRY-ListFamilyMembers, QRY-SearchRecipes, QRY-ListWorkouts, QRY-ListConversations | RNF-USAB-010 | ADR-0042 | Inicio `passoFeito` | EA 15/15 ([registro](../validacoes/07-inicio/primeiros-passos/RF-INI-PASSOS-002.md)) |
 | RF-INI-PASSOS-003 | Dispensar os primeiros passos | apps | CMD-UpdateMyPreferences, QRY-GetMyPreferences | RNF-USAB-010 | ADR-0042, ADR-0070 | Inicio `familiaNova` | EA 6/6 ([registro](../validacoes/07-inicio/primeiros-passos/RF-INI-PASSOS-003.md)) |
 | RF-INI-PASSOS-004 | Guia por módulo no Início | apps | QRY-ListFamilyMembers, QRY-ListConversations, QRY-GetHomeNutritionSummary, QRY-GetHomeHealthSummary | RNF-USAB-010 | ADR-0042 | InicioPainel `vazio`, `guiaAlimentacao`, `guiaSaude` | NI |
 

@@ -18,6 +18,7 @@ export interface DoneSession {
   readonly workoutId: string | null;
   readonly workoutName: string | null;
   readonly performedAt: string;
+  readonly durationMinutes?: number;
   /** Position of the active plan the session advanced (RN-SAU-TREINO-010). */
   readonly planPosition?: number | null;
   readonly exercises: ReadonlyArray<{ readonly exerciseId: string; readonly exerciseName: string; readonly sets: ReadonlyArray<DoneSet>; readonly note?: string }>;
@@ -577,6 +578,12 @@ export function createFakeLibraryGateway(state: FakeLibraryState, latencyMs = 0)
       return { workoutIds: [...ids.values()], planId };
     },
 
+    async logWorkoutSession(log) {
+      await wait();
+      fail();
+      if (state.sessions.some((s) => s.sessionId === log.sessionId)) return;
+      recordFakeSession(state, { sessionId: log.sessionId, memberId: log.memberId, workoutId: log.workoutId, workoutName: state.workouts.get(log.workoutId)?.name ?? null, performedAt: log.performedAt, ...(log.durationMinutes === undefined ? {} : { durationMinutes: log.durationMinutes }), exercises: [] });
+    },
     async getWorkoutPlan(memberId): Promise<PlanView> {
       await wait();
       const p = activePlan(memberId);

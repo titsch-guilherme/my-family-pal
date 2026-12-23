@@ -48,8 +48,7 @@ test('[RF-SAU-EXECUCAO-001][RF-SAU-EXECUCAO-002][RF-SAU-EXECUCAO-003][RF-SAU-EXE
     await page.getByRole('button', { name: 'Adicionar à família' }).click();
     await expect(page).toHaveURL(/\/family\/members\//);
     await nav(page).getByRole('link', { name: 'Saúde', exact: true }).click();
-    await page.getByRole('button', { name: 'Novo treino' }).click();
-    await dialog(page).getByRole('button', { name: 'Escolher exercícios' }).click();
+    await page.getByRole('link', { name: 'Novo treino' }).click();
     await search(page).fill('supino reto');
     await tick(page.getByRole('checkbox', { name: 'Escolher Supino reto com barra' }));
     await search(page).fill('remada curvada');
@@ -59,10 +58,10 @@ test('[RF-SAU-EXECUCAO-001][RF-SAU-EXECUCAO-002][RF-SAU-EXECUCAO-003][RF-SAU-EXE
     await page.getByRole('textbox', { name: 'Nome do treino' }).fill('Treino A');
     await page.getByRole('button', { name: 'Salvar' }).click();
     await expect(workouts(page).filter({ hasText: 'Treino A' })).toBeVisible();
-    await page.getByRole('button', { name: 'Criar plano de treino' }).click();
+    await page.getByRole('button', { name: 'Criar plano' }).click();
     await dialog(page).getByRole('textbox', { name: 'Nome' }).fill('Plano de teste');
     await dialog(page).getByRole('button', { name: 'Salvar' }).click();
-    await expect(page.getByRole('region', { name: 'Plano de treino ativo' }).getByText(/próximo: Dia 1, Treino A/)).toBeVisible();
+    await expect(page.getByRole('region', { name: 'Plano ativo' }).getByText(/próximo: Dia 1, Treino A/)).toBeVisible();
   });
 
   await test.step('iniciar o próximo dia do plano: primeiro exercício, séries com o alvo do treino e nenhuma feita', async () => {
@@ -214,7 +213,7 @@ test('[RF-SAU-EXECUCAO-001][RF-SAU-EXECUCAO-002][RF-SAU-EXECUCAO-003][RF-SAU-EXE
     await expect(page).toHaveURL(/\/workouts(\?|$)/);
     await expect(page.getByText(/^Treino salvo\. Próximo: /)).toBeVisible();
     await expect(page.getByText('Treino em andamento')).toHaveCount(0);
-    await expect(page.getByRole('list', { name: 'Dias do plano de treino' }).getByRole('link', { name: /Treino A/ })).toContainText('2 exercícios');
+    await expect(page.getByRole('list', { name: 'Dias do plano' }).getByRole('link', { name: /Treino A/ })).toContainText('2 exercícios');
     await expect(dayExercises(page).nth(1)).toContainText('Remada curvada com barra');
     // The loads of the session stay in the session.
     await expect(dayExercises(page).nth(0)).not.toContainText('65');

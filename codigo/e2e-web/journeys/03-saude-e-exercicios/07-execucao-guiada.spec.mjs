@@ -66,8 +66,7 @@ test('[RF-SAU-EXECUCAO-001][RF-SAU-EXECUCAO-002][RF-SAU-EXECUCAO-004][RF-SAU-EXE
   });
 
   await test.step('um treino de três exercícios, sem carga alvo', async () => {
-    await page.getByRole('button', { name: 'Novo treino' }).click();
-    await dialog(page).getByRole('button', { name: 'Escolher exercícios' }).click();
+    await page.getByRole('link', { name: 'Novo treino' }).click();
     const search = page.getByRole('searchbox', { name: 'Buscar exercício' });
     for (const name of ['Pullover com halter', 'Supino reto com barra', 'Remada curvada com barra']) {
       await search.fill(name);

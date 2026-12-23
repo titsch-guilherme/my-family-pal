@@ -41,6 +41,7 @@ export const TrashIcon = icon('M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v
 export const PlanIcon = icon('M5 7v10M8 8v8M16 8v8M19 7v10M2.5 12h19');
 export const BodyMapIcon = icon('M12 3a2.2 2.2 0 1 1 0 4.4A2.2 2.2 0 0 1 12 3M8 9h8l-1 6h-6zM9 15l-1 6M15 15l1 6M8 9l-3 5M16 9l3 5');
 export const ClockIcon = icon('M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0');
+export const DoneIcon = icon('M8 12.5l3 3 5-6M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0');
 export const CopyIcon = icon('M8 8h11v11H8zM5 16V5h11');
 export const ArchiveIcon = icon('M4 5h16v4H4zM6 9v10h12V9M10 13h4');
 

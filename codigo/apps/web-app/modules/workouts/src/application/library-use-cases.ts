@@ -4,6 +4,7 @@
 // The family's plans: take out of the plan, archive, choose and delete (RF-SAU-TREINO-017, -018).
 
 import type { Call, HouseholdGateway } from '../domain/household-gateway.ts';
+import type { QuickLog } from '../domain/quick-log.ts';
 import type { LibraryGateway, PlanInput, WorkoutInput } from '../domain/library-gateway.ts';
 import type { PlanPlacement } from '../domain/new-workout.ts';
 import { lastSession, personalRecords } from '../domain/exercises.ts';
@@ -56,6 +57,9 @@ export function createLibraryUseCases(library: LibraryGateway, household: Househ
       const workout = await library.getWorkout(workoutId);
       await library.updateWorkout(workoutId, workoutInput(workout, [...workout.exercises, ...chosen.map(newWorkoutExercise)]));
     },
+    /** RF-SAU-TREINO-007 C04, C05: the workout done without the guided session. */
+    logDone: (log: QuickLog) => library.logWorkoutSession(log),
+    newSessionId: (): string => globalThis.crypto.randomUUID(),
     copy: (scope: 'workout' | 'plan', sourceId: string, targetMemberId: string) => library.copyWorkout(scope, sourceId, targetMemberId),
 
     /* plan (RF-SAU-TREINO-006, -010) */
