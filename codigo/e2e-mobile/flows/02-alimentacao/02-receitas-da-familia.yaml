@@ -12,7 +12,13 @@ onFlowComplete:
 # busca, troca a quantidade de um ingrediente e exclui uma receita. Nada é simulado. Porte da jornada web 02/02.
 #
 # Cobre (requisito · caso), como registra a matriz de cobertura do módulo:
-#   (a confirmar quando a jornada rodar inteira)
+#   RF-ALI-RECEITA-001 · C01 e C02
+#   RF-ALI-RECEITA-002 · C01
+#   RF-ALI-RECEITA-003 · C01 e C05
+#   RF-ALI-RECEITA-004 · C01
+#   RF-ALI-RECEITA-005 · C01
+#   RF-ALI-RECEITA-008 · C02
+#   RF-ALI-RECEITA-009 · C02
 
 # Pré-voo: conta de teste vazia; entra, aceita os termos, cria a família e abre Receitas vazia.
 - runScript:
@@ -96,9 +102,8 @@ onFlowComplete:
 - assertVisible: "Carboidrato 82%, proteína 9%, gordura 9% das calorias"
 - assertVisible: "Bananas, raw"
 - tapOn: "Bananas, raw"
-# A proteína é 0,65 g: a web mostra 0,7 e o Android 0,6 (DIV-1166, aberta).
 - extendedWaitUntil:
-    visible: "Por porção: 60 g · 53 kcal · C 13,7 g · P 0,[67] g · G 0,2 g"
+    visible: "Por porção: 60 g · 53 kcal · C 13,7 g · P 0,7 g · G 0,2 g"
     timeout: 10000
 - tapOn: "Fechar"
 - scrollUntilVisible:
@@ -243,10 +248,14 @@ onFlowComplete:
     timeout: 15000
 - tapOn: "Medida: gramas.*"
 - extendedWaitUntil:
-    visible: "onça.*"
+    visible: "NLEA serving.*"
     timeout: 10000
 - assertNotVisible: ".*colher de sopa.*"
-- tapOn: "gramas.*"
+- scrollUntilVisible:
+    element: "onça.*"
+    direction: DOWN
+- assertNotVisible: ".*colher de sopa.*"
+- tapOn: "Fechar"
 # Número alinhado à direita: o toque põe o cursor antes dele; as setas levam ao fim antes de apagar.
 - tapOn:
     text: "Quanto\\?"

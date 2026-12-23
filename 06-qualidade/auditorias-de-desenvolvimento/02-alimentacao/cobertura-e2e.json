@@ -1867,7 +1867,8 @@
       "cenario": "C01",
       "titulo": "Lista com filtro",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "02-receitas-da-familia"
     },
     {
       "rf": "RF-ALI-RECEITA-001",
@@ -1889,7 +1890,8 @@
       "cenario": "C02",
       "titulo": "Busca por nome",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "02-receitas-da-familia"
     },
     {
       "rf": "RF-ALI-RECEITA-001",
@@ -1932,7 +1934,8 @@
       "cenario": "C01",
       "titulo": "Detalhe",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "02-receitas-da-familia"
     },
     {
       "rf": "RF-ALI-RECEITA-002",
@@ -1975,7 +1978,8 @@
       "cenario": "C01",
       "titulo": "Receita válida",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "02-receitas-da-familia"
     },
     {
       "rf": "RF-ALI-RECEITA-003",
@@ -2060,7 +2064,8 @@
       "cenario": "C05",
       "titulo": "Ingrediente inexistente",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "02-receitas-da-familia"
     },
     {
       "rf": "RF-ALI-RECEITA-003",
@@ -2104,7 +2109,8 @@
       "cenario": "C01",
       "titulo": "Alterar ingrediente",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "02-receitas-da-familia"
     },
     {
       "rf": "RF-ALI-RECEITA-004",
@@ -2147,7 +2153,8 @@
       "cenario": "C01",
       "titulo": "Exclusão confirmada",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "02-receitas-da-familia"
     },
     {
       "rf": "RF-ALI-RECEITA-005",
@@ -2211,7 +2218,8 @@
       "cenario": "C02",
       "titulo": "Medida que o alimento não tem",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "02-receitas-da-familia"
     },
     {
       "rf": "RF-ALI-RECEITA-008",
@@ -2254,7 +2262,8 @@
       "cenario": "C02",
       "titulo": "Nutrientes por porção",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "02-receitas-da-familia"
     },
     {
       "rf": "RF-ALI-RECEITA-009",
