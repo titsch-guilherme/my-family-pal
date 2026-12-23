@@ -3138,9 +3138,9 @@
       "tema": "claro",
       "descricao": "Ordem salva: a confirmação é a mesma com e sem conexão",
       "roteiro": "nav-ordem-salva",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 1365)",
-      "sha": "62b80d1c6",
-      "capturado_em": "2026-12-23T23:19:09",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 2179)",
+      "sha": "1f055eabc",
+      "capturado_em": "2026-12-23T23:32:57",
       "origem": "playwright"
     },
     {
@@ -3612,5 +3612,5 @@
       "origem": "playwright"
     }
   ],
-  "atualizado": "2026-12-23T23:19:09"
+  "atualizado": "2026-12-23T23:32:57"
 }

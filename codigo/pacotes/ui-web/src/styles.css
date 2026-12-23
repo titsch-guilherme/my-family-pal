@@ -288,3 +288,6 @@ body,
 .mfp-confirm-card__consequence { margin: 0; font: 500 14px/1.45 var(--mfp-font-sans); color: var(--mfp-danger-fg); }
 .mfp-composer__limit { margin: 0; padding-inline: var(--mfp-space-2); font: 500 12px/1.3 var(--mfp-font-sans); color: var(--mfp-danger-fg); font-variant-numeric: tabular-nums; }
 .mfp-composer__input:placeholder-shown { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* "Ordem da navegação salva" keeps the height of NavegacaoPrincipal (`nav-snack`) on whatever screen the person goes back to, so it wins over the screen's own height. */
+.mfp-snackbar-host[data-message='navigation-order'] { bottom: 156px !important; }
+@media (min-width: 600px) { .mfp-snackbar-host[data-message='navigation-order'] { bottom: 92px !important; } }
