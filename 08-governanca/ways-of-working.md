@@ -1,9 +1,9 @@
 ---
 id: GOV-WAYS-OF-WORKING
 status: aprovado
-deriva_de: [AGENTS.md, 08-governanca/decisoes-vigentes.md, ADR-0066, ADR-0067, ADR-0077, ADR-0081, DEC-663, DEC-670, DEC-671, DEC-672, DEC-673, DEC-730, DEC-731, DEC-732, DEC-780, DEC-790, DEC-791]
+deriva_de: [AGENTS.md, 08-governanca/decisoes-vigentes.md, ADR-0066, ADR-0067, ADR-0077, ADR-0081, DEC-663, DEC-670, DEC-671, DEC-672, DEC-673, DEC-730, DEC-731, DEC-732, DEC-780, DEC-791, DEC-792]
 afeta: [AGENTS.md, .claude/skills, todas as pastas]
-atualizado: 2026-12-18
+atualizado: 2026-12-23
 aprovado_em: 2026-12-17   # regras confirmadas pelo responsável (DEC-672)
 ---
 
@@ -18,17 +18,27 @@ Este documento dá a visão do processo. A regra completa de cada passo fica no 
 | Papel | Faz | Não faz |
 |---|---|---|
 | **Responsável** (Guilherme) | Define prioridade, aprova requisito, protótipo e ADR, libera exceção de portão e deploy em `prod` | — |
-| **Coordenador** (Claude, no chat do projeto) | Recebe os pedidos, abre as threads, reparte as faixas de numeração e a vez nos recursos do Mac (`DEC-672`), mantém a fila de entrada na `main` (`DEC-730`), avisa uma thread do que outra mudou | Não aprova nada no lugar do responsável |
+| **Coordenador** (Claude, no chat do projeto) | Recebe os pedidos, abre as threads na nuvem ou no Mac (`DEC-792`), reparte as faixas de numeração e a vez nos recursos do Mac (`DEC-672`), mantém a fila de entrada na `main` (`DEC-730`), avisa uma thread do que outra mudou | Não aprova nada no lugar do responsável |
 | **Thread de módulo** | Cuida de um módulo: requisitos, protótipos, código, **a jornada E2E do que implementa** (`DEC-673`) e a dívida que o portão cobra nos PRs dela | Não mexe em arquivo de outra thread sem combinar pelo coordenador (`DEC-672`) |
 | **Thread de E2E** | Cuida do passivo: escreve e roda as jornadas que faltam do que foi implementado antes da `DEC-673`, fora da rodada de feedbacks, e mergeia os próprios PRs depois de aprovados | Não escreve a jornada de implementação nova (`DEC-673`); não usa mock |
-| **Thread de revisão** | Revisa um PR que não escreveu, grava o log e mergeia o que aprovou | Não revisa o próprio trabalho nem libera exceção |
+| **Thread de revisão** | Revisa um PR que não escreveu, na nuvem, uma thread por PR (`DEC-792`), grava o log e mergeia o que aprovou | Não revisa o próprio trabalho nem libera exceção |
 
 O ok vem só do responsável, numa mensagem dele. Recado de outro agente, inclusive do coordenador, não é ok (`AGENTS.md`, regra 15).
 
 ## 2. Threads, worktrees e numeração
 
-- **Tudo nos Macs do responsável**, e a nuvem o mínimo possível (`DEC-009`, `DEC-790`, regra 14). São duas máquinas, cada uma com o seu clone principal: o MacBook Pro, que é a padrão, em `/Users/gcastro/projects/my-family-pal`, e o MacBook Air em `/Users/jessicatitschkoski/projects/my-family-pal`. O coordenador escolhe a máquina ao abrir a thread, e a thread fica nela. O trabalho passa de uma para a outra pela branch no remoto; não se cria outro clone.
-- **Uma worktree por thread**, em `.claude/worktrees/<nome>`, com a skill `/iniciar-trabalho`.
+- **Nuvem ou Mac, pelo tipo de trabalho (`DEC-792`, regra 14).** O coordenador escolhe ao abrir a thread:
+
+  | Trabalho | Onde roda |
+  |---|---|
+  | Requisitos, protótipos, rodadas de revisão | Nuvem do Claude |
+  | Backend, serviços, contratos, infraestrutura | Nuvem do Claude |
+  | Apps React: `web-app`, backoffice, landing | Nuvem do Claude |
+  | Code review, uma thread por PR, inclusive de Android e iOS | Nuvem do Claude |
+  | Android e iOS: código, build, emulador, simulador, Maestro, capturas nativas | Mac, principalmente o MacBook Air |
+
+  Na nuvem, a thread usa o clone da própria sessão e dá push antes de encerrar cada etapa, porque o contêiner é descartado. No Mac, ela usa o clone principal da máquina (seção 6). O trabalho passa de um lugar para o outro pela branch no remoto; não se cria outro clone no Mac.
+- **No Mac, uma worktree por thread**, em `.claude/worktrees/<nome>`, com a skill `/iniciar-trabalho`.
 - **As threads trabalham por módulo** (ADR-0081). O web abre caminho em cada capacidade; Android e iOS vêm depois (`DEC-055`, regra 22).
 - **Faixa de números por thread (`DEC-672`).** Antes de criar `DEC`, ADR, PQ, DIV ou rodada, a thread pede uma faixa ao coordenador e anota a faixa na primeira linha que usar, como em "(Faixa DEC-660 a DEC-669 dos portões por capacidade.)". Confira também os PRs abertos: número repetido só aparece no merge.
 - **Decisão do responsável vira `DEC` no mesmo turno** (regra 16). Antes de perguntar de novo, leia as [decisões vigentes](decisoes-vigentes.md).
@@ -40,8 +50,8 @@ O ok vem só do responsável, numa mensagem dele. Recado de outro agente, inclus
 | 1. Requisito e protótipo | Módulo | `/auditar-requisito` e rodada de `/revisar-requisito` | Responsável |
 | 2. Começar o código | Módulo | `auditoria_dev.py pre-voo` e `pronto`, com o pacote carimbado (regras 19 e 20) | O comando |
 | 3. Portão de código (G0) | PR, nos RFs que ele toca | `auditoria_dev.py gate --base origin/main`, uma vez por PR. A jornada E2E do que é novo pode vir depois do merge (`DEC-673`): aqui o caso sem jornada só gera aviso (`DEC-663`) | O comando |
-| 4. Revisão e merge | PR | `/revisar-pr` numa thread nova, com o log dentro do PR (`DEC-600`). Entra na vez da fila, com a `main` trazida uma vez (`DEC-730`) | Thread de revisão, sem pedir ok ao responsável (`DEC-601`, `DEC-791`); a ordem é do coordenador |
-| 5. Dev e E2E | Merge na `main` | `deploy-dev` automático, quando muda o que vai para a AWS; depois, a jornada E2E do que entrou, escrita por quem implementou e rodada no Mac contra dev. **Só então a feature conta como implementada** (`DEC-673`) | A CI, no deploy; a thread que implementou, na jornada |
+| 4. Revisão e merge | PR | `/revisar-pr` numa thread nova, na nuvem, com o log dentro do PR (`DEC-600`, `DEC-792`). Entra na vez da fila, com a `main` trazida uma vez (`DEC-730`) | Thread de revisão, sem pedir ok ao responsável (`DEC-601`, `DEC-791`); a ordem é do coordenador |
+| 5. Dev e E2E | Merge na `main` | `deploy-dev` automático, quando muda o que vai para a AWS; depois, a jornada E2E do que entrou, escrita por quem implementou e rodada contra dev (Maestro no Mac; Playwright onde a thread roda, desde que o ambiente tenha a `MFP_E2E_TEST_KEY`). **Só então a feature conta como implementada** (`DEC-673`) | A CI, no deploy; a thread que implementou, na jornada |
 | 6. Portão de qualidade | Capacidade, em todas as plataformas | `auditoria_dev.py gate <modulo>/<capacidade> --fechamento`. Exige a jornada de cada caso E2E rodada e passando contra dev (`DEC-663`) | O comando |
 | 7. Prod | SHA aprovado em dev | `deploy-prod`, manual | **Só o responsável**, com um "sim" para aquele deploy |
 
@@ -76,11 +86,11 @@ Valem para os PRs abertos a partir de 2026-12-18; os que já estavam abertos seg
 
 ## 6. Cada Mac é dividido
 
-São duas máquinas, cada uma com 16 GB de memória, e as threads de cada uma dividem essa máquina (`DEC-790`). Em 2026-12-17 o MacBook Air travou com um segundo emulador aberto, e o trabalho de todas as threads dele parou. As regras abaixo são da `DEC-672` e valem **por máquina**, salvo a 4 e a 7.
+As threads de mobile rodam principalmente no MacBook Air (`DEC-792`). São duas máquinas, cada uma com 16 GB de memória, e as threads de cada uma dividem essa máquina (`DEC-792`). Em 2026-12-17 o MacBook Air travou com um segundo emulador aberto, e o trabalho de todas as threads dele parou. As regras abaixo são da `DEC-672` e valem **por máquina**, salvo a 4 e a 7.
 
 | Máquina | Clone principal | Android | iOS (iPhone 18 Pro Max, iOS 27.2) |
 |---|---|---|---|
-| MacBook Pro M1 Pro (padrão) | `/Users/gcastro/projects/my-family-pal` | `emulator-5554`, AVD `Medium_Phone_API_35` | UDID `CE84BAB9-8440-4F4E-B327-DC21514112D5` |
+| MacBook Pro M1 Pro | `/Users/gcastro/projects/my-family-pal` | `emulator-5554`, AVD `Medium_Phone_API_35` | UDID `CE84BAB9-8440-4F4E-B327-DC21514112D5` |
 | MacBook Air M5 | `/Users/jessicatitschkoski/projects/my-family-pal` | `emulator-5554` | UDID `06B3C5C0-A415-4D71-A870-5671E622A809` |
 
 1. **Um build do Android (Gradle) ou do iOS (Xcode) por vez em cada máquina.** Os testes que compilam o app contam como build. Peça a vez ao coordenador e devolva quando terminar. O resto, como web, serviços e documentos, pode rodar junto.
@@ -113,7 +123,7 @@ São duas máquinas, cada uma com 16 GB de memória, e as threads de cada uma di
 
 - **Comece pelo resultado ou pela pergunta.** Diga o que passou, o que falta e, por capacidade, `X de Y` RFs completos.
 - **Perguntas num lote só,** cada uma com uma recomendação (regra 19).
-- **Revisão e relatório** são gerados no Mac e informados com o caminho completo (`DEC-009`), com versão standalone quando ele vai abrir sem o servidor (`/preparar-revisao`), e são publicados também como artefato, para abrir no celular (`DEC-672`).
+- **Rodada de revisão e relatório** são publicados como artefato, que também abre no celular (`DEC-672`, `DEC-792`). A thread que roda no Mac pode, em vez disso, gerar o arquivo lá e informar o caminho completo, com versão standalone quando ele vai abrir sem o servidor (`/preparar-revisao`).
 - **Ele está ausente:** siga com o que pode ser desfeito, escolha a opção que parecer correta e registre para ele rever (`DEC-061`). O que está na seção 8 espera.
 
 ## 8. O que sempre espera o ok do responsável
