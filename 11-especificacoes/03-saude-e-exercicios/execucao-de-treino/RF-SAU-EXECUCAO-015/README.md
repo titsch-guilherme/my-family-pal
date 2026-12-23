@@ -4,7 +4,7 @@ status: gerado
 rf: RF-SAU-EXECUCAO-015
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino]
 afeta: []
-atualizado: 2026-12-20
+atualizado: 2026-12-23
 ---
 
 # RF-SAU-EXECUCAO-015 — Treino em andamento à vista nas telas principais

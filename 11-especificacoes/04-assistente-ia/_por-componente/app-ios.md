@@ -2,7 +2,7 @@
 id: ESP-FILA-IOS-IA
 status: gerado
 afeta: [app-ios]
-atualizado: 2026-12-22
+atualizado: 2026-12-23
 ---
 
 # Fila de `app-ios` — 04-assistente-ia

@@ -82,7 +82,7 @@ describe('RF-LND-COOKIES-003 measurement', () => {
   });
 
   it('[RF-LND-COOKIES-003] Página de convite', async () => {
-    const { analytics } = await renderSite('/invite/abcDEF1234567890_-xyz', { consent: ACCEPTED });
+    const { analytics } = await renderSite('/invite/abcDEF1234567890_-xyz01', { consent: ACCEPTED });
     expect(analytics.calls).toContain('page_view /invite/:token');
     expect(analytics.calls.join(' ')).not.toContain('abcDEF');
   });

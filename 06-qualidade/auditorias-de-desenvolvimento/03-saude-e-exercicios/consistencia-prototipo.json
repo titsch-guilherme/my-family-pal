@@ -1,8 +1,8 @@
 {
   "modulo": "03-saude-e-exercicios",
-  "sha": "2124ba3ed",
-  "base": "f307cd6b1c5782b4c2d90cf930f932a90a77faaa",
-  "gerado_em": "2026-12-20T01:42:32",
+  "sha": "c6bc0706",
+  "base": "c6bc0706f294aa4eb80c70bacd79ec9527a79bf3",
+  "gerado_em": "2026-12-23T18:30:54",
   "telas": {
     "AvaliacaoCorporal": {
       "hash": "4d0d00242650475b",
@@ -209,7 +209,7 @@
       "mudou": {}
     },
     "TreinosPlano": {
-      "hash": "9c96232036b594bf",
+      "hash": "9953a841d223dd83",
       "por_tamanho": {
         "compact": {
           "nav": "barra",
@@ -240,16 +240,87 @@
           "estados_diferentes": 11
         }
       },
-      "mudou": {}
+      "mudou": {
+        "acoesPlano": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "planos": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "arquivarPlano": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "escolherPlano": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "escolherPlanoOutro": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "excluirPlano": [
+          "medium",
+          "compact",
+          "expanded",
+          "large"
+        ]
+      }
     }
   },
-  "escopo": {},
+  "escopo": {
+    "TreinosPlano": {
+      "rfs": [
+        "RF-SAU-TREINO-001",
+        "RF-SAU-TREINO-002",
+        "RF-SAU-TREINO-003",
+        "RF-SAU-TREINO-004",
+        "RF-SAU-TREINO-005",
+        "RF-SAU-TREINO-006",
+        "RF-SAU-TREINO-007",
+        "RF-SAU-TREINO-008",
+        "RF-SAU-TREINO-010",
+        "RF-SAU-TREINO-011",
+        "RF-SAU-TREINO-012",
+        "RF-SAU-TREINO-013",
+        "RF-SAU-TREINO-014",
+        "RF-SAU-TREINO-015",
+        "RF-SAU-TREINO-016",
+        "RF-SAU-TREINO-017",
+        "RF-SAU-TREINO-018",
+        "RF-SAU-EXECUCAO-001",
+        "RF-SAU-EXECUCAO-013"
+      ],
+      "capacidades": [
+        "treinos",
+        "execucao-de-treino"
+      ],
+      "telas_sem_mudanca": [
+        "BibliotecaExercicios",
+        "ExecucaoTreino",
+        "Objetivos",
+        "ResumoTreino"
+      ]
+    }
+  },
   "achados": [],
   "aceitos": [],
   "resumo": {
     "telas": 7,
     "celulas": 480,
-    "telas_mudadas": 0,
+    "telas_mudadas": 1,
     "bloqueios": 0,
     "conferir": 0,
     "aceitos": 0
