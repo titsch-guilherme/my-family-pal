@@ -18,6 +18,7 @@ public struct DiaryRootView: View {
     @State private var add: AddFoodModel?
     @State private var targets: TargetsModel?
     @State private var targetsEdit: TargetsModel?
+    @State private var targetsSuggest: TargetsSuggestModel?
     @State private var restrictions: RestrictionsModel?
     @State private var restrictionsEdit: RestrictionsModel?
     @State private var snackbar = MfpSnackbarCenter()
@@ -57,6 +58,7 @@ public struct DiaryRootView: View {
         let stack = flow.stack
         if stack.contains(.targets) || stack.contains(.targetsHistory) { if targets == nil { targets = TargetsModel(useCases: useCases, changes: changes) } } else { targets = nil }
         if flow.screen == .targetsEdit { if targetsEdit == nil { targetsEdit = TargetsModel(useCases: useCases, changes: changes) } } else { targetsEdit = nil }
+        if stack.contains(.targetsCalculate) { if targetsSuggest == nil { targetsSuggest = TargetsSuggestModel(useCases: useCases, changes: changes) } } else { targetsSuggest = nil }
         if stack.contains(.restrictions) { if restrictions == nil { restrictions = RestrictionsModel(useCases: useCases, changes: changes) } } else { restrictions = nil }
         if flow.screen == .restrictionsDiet || flow.screen == .restrictionsAllergies {
             if restrictionsEdit == nil { restrictionsEdit = RestrictionsModel(useCases: useCases, changes: changes) }
@@ -80,6 +82,8 @@ public struct DiaryRootView: View {
             if let targets { TargetsView(model: targets, snackbar: snackbar, onBack: { flow.pop() }, onNavigate: { flow.push($0) }) }
         case .targetsEdit:
             if let targetsEdit { TargetsEditView(model: targetsEdit, onBack: { flow.pop() }) }
+        case .targetsCalculate:
+            if let targetsSuggest { TargetsSuggestView(model: targetsSuggest, onBack: { flow.pop() }, onNavigate: { flow.push($0) }) }
         case .targetsHistory:
             if let targets { TargetsHistoryView(model: targets, onBack: { flow.pop() }) }
         case .restrictions:

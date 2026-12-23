@@ -1,4 +1,5 @@
 import Foundation
+import MFPNavigation
 import MFPCommon
 
 // Numbers, units and reference names of the food screens in the app language (RNF-I18N-001), as the web-app's
@@ -64,4 +65,13 @@ enum Fmt {
         default: return names.dropLast().joined(separator: ", ") + and + names.last!
         }
     }
+}
+
+/// Body weights of the suggested target, in the unit of the preferences (kg or lb) and kept in kg (DEC-647), as the web's
+/// `food-units.ts`: one decimal in lb.
+enum FoodWeight {
+    static var lb: Bool { UnitsInUse.shared.units.bodyWeight == .lb }
+    static var unit: String { lb ? T.healthUnitLb : T.healthUnitKg }
+    static func stored(_ typed: Double) -> Double { lb ? UnitConversion.toSi(typed, .lb) : typed }
+    static func shown(_ kg: Double) -> Double { lb ? UnitConversion.shown(kg, .lb) : kg }
 }

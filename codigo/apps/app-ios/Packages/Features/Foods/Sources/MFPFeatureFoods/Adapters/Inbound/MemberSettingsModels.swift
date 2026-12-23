@@ -1,4 +1,5 @@
 import Foundation
+import MFPCommon
 import Observation
 
 // Screen state of the member's nutrition settings: the macro target (prototype MetaNutricional) and the diet and
@@ -59,6 +60,13 @@ public class MemberDataModel<Value: Equatable & Sendable>: FoodsCommandModel {
         }
     }
 
+    /// The member chips: another member's data (RF-ALI-MACRO-002, -006; RF-ALI-RESTRICAO-003).
+    public func pick(member: String) async {
+        guard member != current?.memberId else { return }
+        changes.memberId = member
+        await retry()
+    }
+
     func markSaved(_ notice: FoodsNotice?) {
         changes.changed(notice)
         seenVersion = changes.version
@@ -85,6 +93,14 @@ public final class TargetsModel: MemberDataModel<MemberTargets> {
         if await run({ try await useCases.setTargets(s.context, member: s.memberId, input) }) { markSaved(.targetsSaved) }
     }
 
+    /// "Manter" of the stale notice (RF-ALI-MACRO-012): hidden until the weight changes again, for this app session.
+    public private(set) var kept: Set<String> = TargetsModel.keptStale
+    private static var keptStale: Set<String> = []
+    public func keep(_ key: String) { Self.keptStale.insert(key); kept = Self.keptStale }
+
+    /// The draft of "Alterar meta": the suggestion "Ajustar" opened it with, once, else the target in force.
+    public func takeDraft() -> Targets? { defer { changes.draftTargets = nil }; return changes.draftTargets }
+
     /// CMD-DeleteMemberMacroTargets (RF-ALI-MACRO-005). Returns whether it was removed (the view shows the Snackbar).
     public func remove() async -> Bool {
         guard let s = current else { return false }
@@ -92,6 +108,133 @@ public final class TargetsModel: MemberDataModel<MemberTargets> {
         await changedHere()
         return true
     }
+}
+
+/// Calcular meta (RF-ALI-MACRO-010, DEC-744): an adult's suggested target from the weight goal, the pace and the activity
+/// level, over what the health area knows of the member. The account is the service's; "Usar esta meta" writes in the
+/// health area only what it lacked (RN-ALI-MACRO-014, -015) and then the target with origin `suggested`.
+@Observable @MainActor
+public final class TargetsSuggestModel: FoodsCommandModel {
+    public struct Ready: Equatable, Sendable {
+        public let context: FoodsContext, memberId: String, prefill: SuggestionPrefill, goalTitle: String?
+        public var dependent: Bool { context.members.first { $0.memberId == memberId }?.dependent == true }
+    }
+    public private(set) var state: Load<Ready> = .loading
+    public private(set) var result: Suggestion?
+    public private(set) var saved = false
+
+    // The choices; nil = what the health area knows (prefill).
+    public var goal: WeightGoal?
+    public var pace: Double?
+    public var level: ActivityLevel?
+    public var resting: Bool?  // true = informed
+    public var restingText = ""
+    public var weightText = ""
+    public var targetText = ""
+    public var heightText = ""
+    public var sex = ""
+    public var birthDate = ""
+    private var asked: SuggestionParams?
+    private var pending: Task<Void, Never>?
+
+    public func load() async {
+        do {
+            let context = try await useCases.context()
+            let member = useCases.member(context, asked: changes.memberId)
+            if context.members.first(where: { $0.memberId == member })?.dependent == true {
+                state = .ready(Ready(context: context, memberId: member, prefill: SuggestionPrefill(goal: nil, currentWeightKg: nil, targetWeightKg: nil,
+                    hasWeightGoal: false, activityLevel: nil, restingKcal: nil), goalTitle: nil))
+                return
+            }
+            guard let prefill = try await useCases.suggest(context, member: member, SuggestionParams()).prefill else { throw FoodsError(.network, "invalid-response") }
+            let title = prefill.hasWeightGoal ? (try? await useCases.activeWeightGoalTitle(context, member: member)) ?? nil : nil
+            state = .ready(Ready(context: context, memberId: member, prefill: prefill, goalTitle: title))
+            await calculate()
+        } catch {
+            state = .failed(asFoodsError(error))
+        }
+    }
+
+    public var g: WeightGoal { goal ?? state.value?.prefill.goal ?? .lose }
+    public var lv: ActivityLevel { level ?? state.value?.prefill.activityLevel ?? .moderate }
+    public var informed: Bool { resting ?? (state.value?.prefill.restingKcal != nil) }
+    public var recommended: Double { NutritionNames.goals.first { $0.id == g.catalogId }?.recommendedPace ?? 0.5 }
+    public var paceInUse: Double? { g == .maintain ? nil : (pace ?? recommended) }
+
+    /// A number typed in a field, or nil when empty or out of `[min, max]` (the contract's limits).
+    static func typed(_ text: String, _ min: Double, _ max: Double, integer: Bool = false, toStored: (Double) -> Double = { $0 }) -> Double? {
+        let t = text.trimmingCharacters(in: .whitespaces)
+        guard !t.isEmpty, let raw = Double(t.replacingOccurrences(of: ",", with: ".")) else { return nil }
+        let n = toStored(raw)
+        return n >= min && n <= max && (!integer || n == n.rounded()) ? n : nil
+    }
+
+    /// Weights are typed in the unit of the preferences and kept in kg; the limits are the contract's, in kg.
+    public var weightKg: Double? { state.value?.prefill.currentWeightKg ?? Self.typed(weightText, 20, 500, toStored: FoodWeight.stored) }
+    public var targetKg: Double? {
+        guard let p = state.value?.prefill else { return nil }
+        return p.hasWeightGoal ? p.targetWeightKg : Self.typed(targetText, 20, 500, toStored: FoodWeight.stored)
+    }
+    public var restingKcal: Double? {
+        guard informed else { return nil }
+        return Self.typed(restingText, 500, 10000, integer: true) ?? (resting == nil ? state.value?.prefill.restingKcal : nil)
+    }
+
+    public var params: SuggestionParams {
+        let p = state.value?.prefill
+        var a = SuggestionParams(goal: g, activityLevel: lv, pacePercentPerWeek: paceInUse, restingKcal: restingKcal)
+        if p?.currentWeightKg == nil { a.weightKg = weightKg }
+        if p?.hasWeightGoal != true && g != .maintain { a.targetWeightKg = targetKg }
+        a.heightCm = Self.typed(heightText, 50, 272)
+        a.sex = sex.isEmpty ? nil : sex
+        a.birthDate = birthDate.isEmpty ? nil : birthDate
+        return a
+    }
+
+    /// The view calls it when `params` changes: the account again, 250 ms after the last change.
+    public func paramsChanged() {
+        guard state.value != nil, params != asked else { return }
+        pending?.cancel()
+        pending = Task { [weak self] in
+            try? await Task.sleep(for: .milliseconds(250))
+            guard !Task.isCancelled else { return }
+            await self?.calculate()
+        }
+    }
+
+    public func calculate() async {
+        guard let s = state.value, !s.dependent else { return }
+        let a = params
+        asked = a
+        if let r = try? await useCases.suggest(s.context, member: s.memberId, a), asked == a { result = r }
+    }
+
+    public var suggested: Targets? { result?.problem == nil ? result?.suggested : nil }
+
+    /// "Usar esta meta": what the health area lacked, then the target; back to "Meta nutricional", which says so.
+    public func use(defaultTitle: (Double) -> String) async {
+        guard let s = state.value, let suggested else { return }
+        let p = s.prefill
+        var profile = SuggestionHealthWrites.Profile()
+        let a = params
+        profile.heightCm = a.heightCm; profile.sex = a.sex; profile.birthDate = a.birthDate
+        if lv != p.activityLevel { profile.activityLevel = lv }
+        if let r = restingKcal, r != p.restingKcal { profile.restingEnergyKcal = r }
+        var writes = SuggestionHealthWrites()
+        if !profile.isEmpty { writes.profile = profile }
+        if !p.hasWeightGoal, g != .maintain, let t = targetKg, let w = weightKg {
+            writes.weightGoal = (w, t, defaultTitle(t))
+        } else if p.currentWeightKg == nil, let w = weightKg {
+            writes.weightKg = w
+        }
+        if await run({ try await useCases.useSuggestion(s.context, member: s.memberId, writes: writes, targets: suggested, today: useCases.today().iso) }) {
+            changes.changed(.targetsSaved)
+            saved = true
+        }
+    }
+
+    /// "Ajustar": "Alterar meta" with the suggestion in place of the target in force.
+    public func adjust() { changes.draftTargets = suggested }
 }
 
 /// RF-ALI-RESTRICAO-001, -002, -003.

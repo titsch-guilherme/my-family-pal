@@ -190,8 +190,10 @@ public struct MfpNutritionRow: Hashable, Sendable, Identifiable {
 /// Nutrient table: calories and macros in bold, children indented with a dotted rule, optional note below.
 public struct MfpNutritionFacts: View {
     let rows: [MfpNutritionRow]
-    let note: String?
-    public init(_ rows: [MfpNutritionRow], note: String? = nil) { self.rows = rows; self.note = note }
+    let notes: [String]
+    public init(_ rows: [MfpNutritionRow], note: String? = nil) { self.rows = rows; self.notes = note.map { [$0] } ?? [] }
+    /// Several notes under the rows, one paragraph each (the diary's partial notes per count of items, DIV-199).
+    public init(_ rows: [MfpNutritionRow], notes: [String]) { self.rows = rows; self.notes = notes }
 
     public var body: some View {
         VStack(alignment: .leading, spacing: 0) {
@@ -213,7 +215,7 @@ public struct MfpNutritionFacts: View {
                 }
                 .accessibilityElement(children: .combine)
             }
-            if let note {
+            ForEach(notes, id: \.self) { note in
                 Text(note).font(sans(12)).foregroundStyle(MfpColor.textSecondary).padding(.top, MfpSpace.s2)
             }
         }

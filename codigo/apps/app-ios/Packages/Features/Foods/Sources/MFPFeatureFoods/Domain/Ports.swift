@@ -51,6 +51,12 @@ public protocol FoodsGateway: Sendable {
     func targets(familyId: String, memberId: String, includeHistory: Bool) async throws -> MemberTargets
     func setTargets(familyId: String, memberId: String, targets: TargetsInput) async throws
     func deleteTargets(familyId: String, memberId: String) async throws
+    /// QRY-CalculateSuggestedMacroTargets (RF-ALI-MACRO-010): an adult's suggestion; never a dependent's.
+    func suggestTargets(familyId: String, memberId: String, params: SuggestionParams) async throws -> Suggestion
+    /// The saved name of the active weight goal, from the health area's goal query (nil without one).
+    func activeWeightGoalTitle(familyId: String, memberId: String) async throws -> String?
+    /// Writes in the health area what "Usar esta meta" needs and it lacked (RN-ALI-MACRO-014, -015).
+    func writeSuggestionHealth(familyId: String, memberId: String, writes: SuggestionHealthWrites, today: String) async throws
     func restrictions(familyId: String, memberId: String) async throws -> DietaryRestrictions
     func setRestrictions(familyId: String, memberId: String, diet: String?, restrictions: [String]) async throws
 }

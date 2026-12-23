@@ -39,7 +39,9 @@ struct DiaryDayView: View {
 
     var body: some View {
         let day = model.day
-        FoodsPage(title: T.navDiary, large: true, onMore: day == nil ? nil : { moreOpen = true }, sectionNav: sectionNav,
+        // Prototype Diario `marina` and `lia`: another member's diary names them in the overline, as the web.
+        let other = model.day.flatMap { d in d.isSelf ? nil : d.member?.displayName }
+        FoodsPage(title: T.navDiary, overline: other.map { "\(T.navNutrition) · \($0)" }, large: true, onMore: day == nil ? nil : { moreOpen = true }, sectionNav: sectionNav,
                   fab: day?.canLog == true && day?.diary.value != nil ? (T.nutritionAdd, { addOpen = true }) : nil, snackbar: snackbar) {
             switch model.state {
             case .loading: FoodsLoading()
@@ -183,6 +185,33 @@ struct DiarySplit: Layout {
     }
 }
 
+/// Whose data: one chip per member, "Você" first (prototypes Diario and MetaNutricional); none in a family of one.
+struct MemberChips: View {
+    let context: FoodsContext
+    let memberId: String
+    let onPick: (String) -> Void
+    var body: some View {
+        let members = context.members
+        if members.count > 1 {
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: MfpSpace.s2) {
+                    // Avatar tone by the member's place in the list, as in the health sections (prototype Diario).
+                    ForEach(Array(members.enumerated()), id: \.element.memberId) { i, m in
+                        MfpChip(m.memberId == context.memberId ? T.nutritionYou : m.displayName, selected: m.memberId == memberId) {
+                            onPick(m.memberId)
+                        } leading: {
+                            MfpMiniAvatar(m.displayName, tone: i % 4 + 1)
+                        }
+                        .accessibilityAddTraits(m.memberId == memberId ? .isSelected : [])
+                    }
+                }
+            }
+            .accessibilityElement(children: .contain)
+            .accessibilityLabel(T.nutritionWhoseData)
+        }
+    }
+}
+
 private struct DiaryDayContent: View {
     let model: DiaryModel
     let day: DiaryModel.Day
@@ -194,24 +223,7 @@ private struct DiaryDayContent: View {
     let onPlanned: (Meal) -> Void
 
     var body: some View {
-        let members = day.context.members
-        if members.count > 1 {
-            ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: MfpSpace.s2) {
-                    // Avatar tone by the member's place in the list, as in the health sections (prototype Diario).
-                    ForEach(Array(members.enumerated()), id: \.element.memberId) { i, m in
-                        MfpChip(m.memberId == day.context.memberId ? T.nutritionYou : m.displayName, selected: m.memberId == day.memberId) {
-                            Task { await model.go(memberId: m.memberId) }
-                        } leading: {
-                            MfpMiniAvatar(m.displayName, tone: i % 4 + 1)
-                        }
-                        .accessibilityAddTraits(m.memberId == day.memberId ? .isSelected : [])
-                    }
-                }
-            }
-            .accessibilityElement(children: .contain)
-            .accessibilityLabel(T.nutritionWhoseData)
-        }
+        MemberChips(context: day.context, memberId: day.memberId) { m in Task { await model.go(memberId: m) } }
         if !day.isSelf, let member = day.member {
             MfpBanner(member.dependent ? T.diaryDependentBanner(member.displayName) : T.diaryOtherAdultBanner(member.displayName))
         }
@@ -582,7 +594,7 @@ struct DiaryDatePicker: View {
 
 private func nutrientRows(_ sums: [NutrientSum], _ totals: Macros) -> [MfpNutritionRow] {
     func row(_ s: NutrientSum, _ level: MfpNutritionLevel) -> MfpNutritionRow {
-        MfpNutritionRow(id: s.id, label: Fmt.nutrientName(s.id), value: "\(Fmt.num(s.value)) \(Fmt.nutrientUnit(s.id))", level: level, partial: s.missing > 0)
+        MfpNutritionRow(id: s.id, label: level == .child ? childName(s.id) : Fmt.nutrientName(s.id), value: "\(Fmt.num(s.value)) \(Fmt.nutrientUnit(s.id))", level: level, partial: s.missing > 0)
     }
     func children(_ parent: String) -> [MfpNutritionRow] { sums.filter { Fmt.nutrientParent($0.id) == parent }.map { row($0, .child) } }
     var rows = [
@@ -598,9 +610,25 @@ private func nutrientRows(_ sums: [NutrientSum], _ totals: Macros) -> [MfpNutrit
     return rows
 }
 
-private func partialNote(_ sums: [NutrientSum]) -> String? {
-    let missing = sums.map(\.missing).max() ?? 0
-    return missing > 0 ? T.diaryPartialItems(String(missing)) : nil
+/// The notes under the starred values: how many items lack the data, per nutrient (RN-ALI-DIARIO-013, DIV-199). When all
+/// starred nutrients lack it in the same number of items, one note ("1 item", "2 itens"); otherwise one line per count,
+/// naming its nutrients ("1 item sem fibras, gordura saturada e sódio", "2 itens sem açúcares"), as the web.
+func partialNotes(_ sums: [NutrientSum]) -> [String] {
+    let counts = Set(sums.map(\.missing).filter { $0 > 0 }).sorted()
+    if counts.count == 1 { return [counts[0] == 1 ? T.diaryPartialItems("1") : T.diaryPartialItemsMany(String(counts[0]))] }
+    return counts.map { n in
+        let names = Fmt.joinNames(sums.filter { $0.missing == n }.map { Fmt.lower(Fmt.nutrientName($0.id)) })
+        return n == 1 ? T.diaryPartialItemOf(names) : T.diaryPartialItemsOf(String(n), names)
+    }
+}
+
+/// A child row's name under its parent ("Saturada" under "Gordura"), as the prototype and the web.
+private func childName(_ id: String) -> String {
+    switch id {
+    case "saturated-fat": T.nutritionSaturated
+    case "unsaturated-fat": T.nutritionUnsaturated
+    default: Fmt.nutrientName(id)
+    }
 }
 
 /// A detail page over the day of the diary: shows `content` once the day is there.
@@ -698,7 +726,7 @@ struct MealDetailView: View {
                     }
                     Panel {
                         PanelHeading(T.diaryMealNutrients)
-                        MfpNutritionFacts(nutrientRows(sums, sum), note: partialNote(sums))
+                        MfpNutritionFacts(nutrientRows(sums, sum), notes: partialNotes(sums))
                     }
                     if day.canLog {
                         MfpButton(T.diaryAddToMeal, variant: .secondary) { onNavigate(.add(meal: meal)) }
@@ -719,7 +747,7 @@ struct NutrientsView: View {
             let sums = sumNutrients(diary.entries)
             Panel {
                 PanelHeading(T.diaryNutrientsToday)
-                MfpNutritionFacts(nutrientRows(sums, diary.totals), note: partialNote(sums))
+                MfpNutritionFacts(nutrientRows(sums, diary.totals), notes: partialNotes(sums))
             }
             // Under the panel (prototype Diario `nutrientes`).
             Note(T.diaryValuesFrozen)

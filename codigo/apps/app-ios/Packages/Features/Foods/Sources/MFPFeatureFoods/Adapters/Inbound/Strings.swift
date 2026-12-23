@@ -192,6 +192,9 @@ enum T {
     static var diaryItems: String { pick("Itens", "Items") }
     static var diaryMealNutrients: String { pick("Nutrientes da refeição", "Meal nutrients") }
     static func diaryPartialItems(_ count: String) -> String { pick("* Parcial: \(count) item sem este dado", "* Partial: \(count) item without this data") }
+    static func diaryPartialItemsMany(_ count: String) -> String { pick("* Parcial: \(count) itens sem este dado", "* Partial: \(count) items without this data") }
+    static func diaryPartialItemOf(_ nutrients: String) -> String { pick("* Parcial: 1 item sem \(nutrients)", "* Partial: 1 item without \(nutrients)") }
+    static func diaryPartialItemsOf(_ count: String, _ nutrients: String) -> String { pick("* Parcial: \(count) itens sem \(nutrients)", "* Partial: \(count) items without \(nutrients)") }
     static func diaryPartialItemsFamilyFood(_ count: String, _ name: String) -> String { pick("* Parcial: \(count) item sem este dado (\(name), cadastrada pela família só com calorias e macros).", "* Partial: \(count) item without this data (\(name), created by the family with calories and macros only).") }
     static var diaryAddToMeal: String { pick("Adicionar à refeição", "Add to meal") }
     static var diaryCopyToOtherDay: String { pick("Copiar para outro dia", "Copy to another day") }
@@ -227,6 +230,7 @@ enum T {
     static var targetsTitle: String { pick("Meta nutricional", "Nutrition target") }
     static var restrictionsTitle: String { pick("Dieta e alergias", "Diet and allergies") }
     static var targetsDaily: String { pick("Meta diária", "Daily target") }
+    static func targetsFromWeightGoal(_ goal: String) -> String { pick("Seu objetivo de peso: “\(goal)”.", "Your weight goal: “\(goal)”.") }
     static func targetsDefinedByPercentSuggested(_ date: String, _ goal: String) -> String { pick("Definida por calorias e %. Sugerida em \(date) a partir do objetivo “\(goal)”.", "Set by calories and %. Suggested on \(date) from the goal “\(goal)”.") }
     static var targetsWhoSees: String { pick("Quem vê", "Who can see") }
     static var targetsWhoSeesBody: String { pick("Os adultos da família veem e alteram as metas uns dos outros. Os dependentes veem só a própria.", "Adults in the family see and change each other's targets. Dependents only see their own.") }
@@ -352,4 +356,25 @@ enum T {
     static func targetsLastChange(_ date: String, _ member: String) -> String { pick("Última alteração: \(date) · \(member)", "Last change: \(date) · \(member)") }
     static var restrictionsHealthNotice: String { pick("Os avisos dependem dos dados informados em cada alimento e não substituem orientação médica.", "Warnings depend on the data entered for each food and do not replace medical guidance.") }
     static func foodsErrorInRecipes(_ names: String) -> String { pick("Este alimento está nas receitas \(names). Tire-o delas antes de excluir.", "This food is in the recipes \(names). Take it out of them before deleting.") }
+    static var healthUnitKg: String { pick("kg", "kg") }
+    static var healthUnitLb: String { pick("lb", "lb") }
+    static func goalsDefaultNameReach(_ value: String) -> String { pick("Chegar a \(value)", "Reach \(value)") }
+    static var assessmentSex: String { pick("Sexo para a equação", "Sex for the formula") }
+    static var assessmentMale: String { pick("Masculino", "Male") }
+    static var assessmentFemale: String { pick("Feminino", "Female") }
+    static var assessmentBirthDate: String { pick("Data de nascimento", "Date of birth") }
+    static func targetsCurrentWeightField(_ unit: String) -> String { pick("Peso atual (\(unit))", "Current weight (\(unit))") }
+    static var targetsCurrentWeightHint: String { pick("Vira um registro de peso na área de saúde.", "Becomes a weight record in the health area.") }
+    static func targetsTargetWeightField(_ unit: String) -> String { pick("Peso alvo (\(unit))", "Target weight (\(unit))") }
+    static var targetsTargetWeightHint: String { pick("Cria o objetivo de peso na área de saúde.", "Creates the weight goal in the health area.") }
+    static func targetsPaceOption(_ percent: String, _ amount: String, _ unit: String) -> String { pick("\(percent)% do peso · \(amount) \(unit)", "\(percent)% of body weight · \(amount) \(unit)") }
+    static var targetsRestingKcalField: String { pick("Gasto em repouso (kcal por dia)", "Resting energy (kcal a day)") }
+    static var targetsProfileForCalculation: String { pick("Para a conta pelo perfil, o app precisa de altura, sexo e data de nascimento. O que você informar aqui fica no seu perfil de saúde.", "To calculate from the profile, the app needs height, sex and date of birth. What you enter here is kept in your health profile.") }
+    static var targetsHeightField: String { pick("Altura (cm)", "Height (cm)") }
+    static var targetsMissingProfile: String { pick("Sem esses dados, o cálculo não é feito. A meta manual continua disponível.", "Without this information, the calculation isn't done. You can still set the target by hand.") }
+    static func targetsEstimateMaintain(_ total: String, _ resting: String, _ factor: String, _ level: String) -> String { pick("Gasto estimado \(total) kcal por dia (\(resting) em repouso × \(factor), \(level))", "Estimated energy use \(total) kcal a day (\(resting) at rest × \(factor), \(level))") }
+    static func targetsEstimateGain(_ total: String, _ resting: String, _ factor: String, _ level: String, _ surplus: String, _ pace: String, _ weight: String, _ perWeek: String, _ unit: String) -> String { pick("Gasto estimado \(total) kcal por dia (\(resting) em repouso × \(factor), \(level)), mais \(surplus) kcal pelo ritmo (\(pace)% de \(weight) \(unit) = \(perWeek) \(unit) por semana)", "Estimated energy use \(total) kcal a day (\(resting) at rest × \(factor), \(level)), plus \(surplus) kcal for the pace (\(pace)% of \(weight) \(unit) = \(perWeek) \(unit) a week)") }
+    static func targetsFloorApplied(_ floor: String) -> String { pick("O app não sugere menos que \(floor) kcal por dia. Com um ritmo menor, a conta fica acima desse piso.", "The app doesn't suggest less than \(floor) kcal a day. A slower pace keeps the calculation above this floor.") }
+    static func targetsTargetNotBelow(_ weight: String, _ unit: String) -> String { pick("Para perder peso, o alvo precisa ser menor que o peso atual (\(weight) \(unit)).", "To lose weight, the target must be below your current weight (\(weight) \(unit)).") }
+    static func targetsTargetNotAbove(_ weight: String, _ unit: String) -> String { pick("Para ganhar peso, o alvo precisa ser maior que o peso atual (\(weight) \(unit)).", "To gain weight, the target must be above your current weight (\(weight) \(unit)).") }
 }

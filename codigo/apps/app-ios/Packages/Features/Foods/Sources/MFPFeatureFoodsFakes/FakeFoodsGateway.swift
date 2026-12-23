@@ -27,6 +27,8 @@ public struct FakeFoodsState: Sendable {
     public var entries: [FakeEntry] = FakeFoodsData.entries
     public var targets: [String: FakeTargets] = FakeFoodsData.targets
     public var restrictions: [String: DietaryRestrictions] = FakeFoodsData.restrictions
+    /// What the health area knows of each member (weights, weight goal, profile), for the suggested target.
+    public var health: [String: FakeHealth] = FakeFoodsData.health
     public var favorites: [String: [QuickItem]] = FakeFoodsData.favorites
     /// Approved menu per member and date (future days show it as planned).
     public var planned: [String: [DiaryDay: [PlannedMeal]]] = [
@@ -457,7 +459,87 @@ public actor FakeFoodsGateway: FoodsGateway {
     public func targets(familyId: String, memberId: String, includeHistory: Bool) async throws -> MemberTargets {
         try access(memberId)
         let t = state.targets[memberId] ?? FakeTargets(targets: nil, history: [])
-        return MemberTargets(targets: t.targets, staleSuggestion: false, history: includeHistory ? t.history : [])
+        // RN-ALI-MACRO-016: the weight in force when the suggested target was saved against the latest record.
+        let h = state.health[memberId]
+        let savedAt = t.history.first?.changedAt
+        let suggested = t.targets?.origin == .suggested && savedAt != nil
+        var before = h; before?.weights = h?.weights.filter { $0.createdAt <= savedAt ?? "" } ?? []
+        let used = suggested ? before?.latest?.kg : nil
+        let now = suggested ? h?.latest?.kg : nil
+        let stale = used.flatMap { u in now.map { abs($0 - u) >= 2 } } ?? false
+        return MemberTargets(targets: t.targets, staleSuggestion: stale, history: includeHistory ? t.history : [], suggestionWeightKg: used,
+                             currentWeightKg: now, weightGoalTargetKg: suggested ? h?.goalTargetKg : nil)
+    }
+
+    public func suggestTargets(familyId: String, memberId: String, params: SuggestionParams) async throws -> Suggestion {
+        let me = try access(memberId, adultOnly: true)
+        if me.members.first(where: { $0.memberId == memberId })?.dependent == true { throw refused("no-suggestion-for-dependents") }
+        let h = state.health[memberId]
+        let current = h?.latest?.kg
+        let weight = params.weightKg ?? current
+        let target = h?.goalTargetKg ?? params.targetWeightKg
+        let prefill = SuggestionPrefill(
+            goal: h?.goalTargetKg.flatMap { g in weight.map { g < $0 ? .lose : g > $0 ? .gain : .maintain } },
+            currentWeightKg: current, targetWeightKg: h?.goalTargetKg, hasWeightGoal: h?.goalTargetKg != nil,
+            activityLevel: h?.profile.activityLevel.flatMap { ActivityLevel(rawValue: $0.replacingOccurrences(of: "-", with: "_")) },
+            restingKcal: h?.profile.restingKcal)
+        func only(_ problem: Suggestion.Problem?) -> Suggestion { Suggestion(suggested: nil, explanation: nil, missingProfile: [], prefill: prefill, problem: problem) }
+        guard let goal = params.goal, let level = params.activityLevel else { return only(nil) }
+        if let weight, let target, goal == .lose, !(target < weight) { return only(.targetNotBelow) }
+        if let weight, let target, goal == .gain, !(target > weight) { return only(.targetNotAbove) }
+        return Self.suggestion(params, goal: goal, level: level, weight: weight, health: h, today: state.today.iso, prefill: prefill)
+    }
+
+    /// The account of RN-ALI-MACRO-013, as the service and the web fake do it, over the catalog's factors and splits.
+    private static func suggestion(_ p: SuggestionParams, goal: WeightGoal, level: ActivityLevel, weight: Double?, health h: FakeHealth?,
+                                   today: String, prefill: SuggestionPrefill) -> Suggestion {
+        let factor = NutritionNames.activityLevels.first { $0.id == level.catalogId }?.factor ?? 1
+        let sex = p.sex ?? h?.profile.sex, birth = p.birthDate ?? h?.profile.birthDate, height = p.heightCm ?? h?.profile.heightCm
+        var missing: [ProfileField] = []
+        if weight == nil && (p.restingKcal == nil || goal != .maintain) { missing.append(.weight) }
+        if p.restingKcal == nil {
+            if height == nil { missing.append(.height) }
+            if sex == nil { missing.append(.sex) }
+            if birth == nil { missing.append(.birthDate) }
+        }
+        if !missing.isEmpty { return Suggestion(suggested: nil, explanation: nil, missingProfile: missing, prefill: prefill, problem: nil) }
+        var age = 0
+        if let birth, let y = Int(today.prefix(4)), let by = Int(birth.prefix(4)) { age = y - by - (today.dropFirst(5) < birth.dropFirst(5) ? 1 : 0) }
+        let bmr = p.restingKcal ?? (10 * (weight ?? 0) + 6.25 * (height ?? 0) - 5 * Double(age) + (sex == "male" ? 5 : -161))
+        func round10(_ n: Double) -> Double { (n / 10).rounded() * 10 }
+        let direction: Double = goal == .lose ? -1 : goal == .gain ? 1 : 0
+        let adjustment = direction == 0 ? 0 : (direction * ((p.pacePercentPerWeek ?? 0) / 100) * (weight ?? 0) * 7700 / 7).rounded()
+        let floor: Double = sex == "female" ? 1200 : 1500
+        let raw = round10(bmr * factor + adjustment)
+        let kcal = max(raw, floor)
+        let s = NutritionNames.goals.first { $0.id == goal.catalogId }?.split ?? [50, 20, 30]
+        let split = PercentSplit(carbs: s[0], protein: s[1], fat: s[2])
+        let targets = Targets(kcal: kcal, proteinG: (kcal * Double(split.protein) / 400).rounded(), carbsG: (kcal * Double(split.carbs) / 400).rounded(),
+                              fatG: (kcal * Double(split.fat) / 900).rounded(), percentMode: true, percent: split, origin: .suggested)
+        return Suggestion(suggested: targets, explanation: SuggestionExplanation(bmrKcal: bmr.rounded(), factor: factor, adjustmentKcal: adjustment,
+                                                                                 floorApplied: raw < floor, maintenanceKcal: round10(bmr * factor)),
+                          missingProfile: [], prefill: prefill, problem: nil)
+    }
+
+    public func activeWeightGoalTitle(familyId: String, memberId: String) async throws -> String? {
+        try access(memberId, adultOnly: true)
+        let h = state.health[memberId]
+        return h?.goalTargetKg != nil ? h?.goalTitle : nil
+    }
+
+    public func writeSuggestionHealth(familyId: String, memberId: String, writes w: SuggestionHealthWrites, today: String) async throws {
+        try access(memberId, adultOnly: true)
+        var h = state.health[memberId] ?? FakeHealth(profile: .init(), weights: [], goalTargetKg: nil, goalTitle: nil)
+        if let p = w.profile {
+            if let v = p.sex { h.profile.sex = v }
+            if let v = p.birthDate { h.profile.birthDate = v }
+            if let v = p.heightCm { h.profile.heightCm = v }
+            if let v = p.activityLevel { h.profile.activityLevel = v.catalogId }
+            if let v = p.restingEnergyKcal { h.profile.restingKcal = v }
+        }
+        if let kg = w.weightGoal?.initialKg ?? w.weightKg { h.weights.append(.init(date: today, createdAt: "\(today)T16:09:00-03:00", kg: kg)) }
+        if let g = w.weightGoal { h.goalTargetKg = g.targetKg; h.goalTitle = g.title }
+        state.health[memberId] = h
     }
 
     public func setTargets(familyId: String, memberId: String, targets t: TargetsInput) async throws {

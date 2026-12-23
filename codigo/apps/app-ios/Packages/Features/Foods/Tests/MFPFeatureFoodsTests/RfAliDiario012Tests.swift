@@ -17,4 +17,16 @@ import Testing
         #expect(missing > 0)
         #expect(T.diaryPartialItems(String(missing)).hasPrefix("* Parcial:"))
     }
+
+    @Test("[RF-ALI-DIARIO-012] C02 Nutriente com dado parcial, uma nota por contagem") func rfAliDiario012C02Notes() {
+        let same = [NutrientSum(id: "fiber", value: 10, missing: 2), NutrientSum(id: "sugars", value: 4, missing: 2)]
+        #expect(partialNotes(same) == ["* Parcial: 2 itens sem este dado"])
+        let mixed = [NutrientSum(id: "fiber", value: 10, missing: 1), NutrientSum(id: "sodium", value: 900, missing: 1),
+                     NutrientSum(id: "sugars", value: 4, missing: 2)]
+        let notes = partialNotes(mixed)
+        #expect(notes.count == 2)
+        #expect(notes[0].hasPrefix("* Parcial: 1 item sem fibras e sódio"))
+        #expect(notes[1].hasPrefix("* Parcial: 2 itens sem açúcares"))
+        #expect(partialNotes([NutrientSum(id: "fiber", value: 1, missing: 0)]).isEmpty)
+    }
 }

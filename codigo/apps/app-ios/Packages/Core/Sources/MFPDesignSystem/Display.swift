@@ -203,15 +203,16 @@ public struct MfpListItem<Leading: View, Trailing: View>: View {
     let selected: Bool
     let chevron: Bool
     let showsTrailing: Bool
+    let danger: Bool
     let leading: Leading
     let trailing: Trailing
 
     /// `showsTrailing: false`: linha sem nada à direita, sem o vão de 12 pt (no CSS o elemento não existe).
     public init(_ title: String, meta: String? = nil, overline: String? = nil, compact: Bool = false, divided: Bool = false,
-                selected: Bool = false, chevron: Bool = false, showsTrailing: Bool = true,
+                selected: Bool = false, chevron: Bool = false, showsTrailing: Bool = true, danger: Bool = false,
                 @ViewBuilder leading: () -> Leading = { EmptyView() }, @ViewBuilder trailing: () -> Trailing = { EmptyView() }) {
         self.title = title; self.meta = meta; self.overline = overline; self.compact = compact; self.divided = divided
-        self.selected = selected; self.chevron = chevron; self.showsTrailing = showsTrailing
+        self.selected = selected; self.chevron = chevron; self.showsTrailing = showsTrailing; self.danger = danger
         self.leading = leading(); self.trailing = trailing()
     }
 
@@ -220,7 +221,8 @@ public struct MfpListItem<Leading: View, Trailing: View>: View {
             leading
             VStack(alignment: .leading, spacing: 2) {
                 if let overline { Text(overline).font(MfpFont.badge).foregroundStyle(MfpColor.textSecondary) }
-                Text(title).font(MfpFont.sans(16, .body, .bold)).foregroundStyle(MfpColor.textPrimary).lineLimit(1)
+                // `danger`: a destructive action in the list ("Remover a meta"), its title in `danger-fg`.
+                Text(title).font(MfpFont.sans(16, .body, .bold)).foregroundStyle(danger ? MfpColor.dangerFg : MfpColor.textPrimary).lineLimit(1)
                 // mfp-list-item__meta 13/1.4; o separador " · " quebra depois do ponto, como no navegador.
                 if let meta {
                     Text(meta.replacingOccurrences(of: " · ", with: "\u{00A0}· ")).font(MfpFont.meta)

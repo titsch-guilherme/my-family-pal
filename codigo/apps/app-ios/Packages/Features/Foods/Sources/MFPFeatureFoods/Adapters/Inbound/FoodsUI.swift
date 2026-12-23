@@ -88,10 +88,10 @@ struct FoodsPage<Content: View, Dock: View>: View {
 }
 
 extension FoodsPage where Dock == EmptyView {
-    init(title: String, large: Bool = false, onBack: (() -> Void)? = nil, onMore: (() -> Void)? = nil, sectionNav: AnyView? = nil,
+    init(title: String, overline: String? = nil, large: Bool = false, onBack: (() -> Void)? = nil, onMore: (() -> Void)? = nil, sectionNav: AnyView? = nil,
          maxWidth: CGFloat = 720, spacing: CGFloat = MfpSpace.s4, fab: (label: String, action: () -> Void)? = nil,
          snackbar: MfpSnackbarCenter? = nil, @ViewBuilder content: @escaping () -> Content) {
-        self.init(title: title, large: large, onBack: onBack, onMore: onMore, sectionNav: sectionNav, maxWidth: maxWidth, spacing: spacing,
+        self.init(title: title, overline: overline, large: large, onBack: onBack, onMore: onMore, sectionNav: sectionNav, maxWidth: maxWidth, spacing: spacing,
                   fab: fab, snackbar: snackbar, content: content, dock: { EmptyView() })
     }
 }

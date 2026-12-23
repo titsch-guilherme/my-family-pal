@@ -131,6 +131,22 @@ public final class FoodsUseCases: Sendable {
         try await gateway.setTargets(familyId: c.familyId, memberId: member, targets: t)
     }
     public func deleteTargets(_ c: FoodsContext, member: String) async throws { try await gateway.deleteTargets(familyId: c.familyId, memberId: member) }
+
+    /// RF-ALI-MACRO-010: the suggested target for `params`; without goal and level, only what the health area knows.
+    public func suggest(_ c: FoodsContext, member: String, _ params: SuggestionParams) async throws -> Suggestion {
+        try await gateway.suggestTargets(familyId: c.familyId, memberId: member, params: params)
+    }
+
+    public func activeWeightGoalTitle(_ c: FoodsContext, member: String) async throws -> String? {
+        try await gateway.activeWeightGoalTitle(familyId: c.familyId, memberId: member)
+    }
+
+    /// "Usar esta meta" (RN-ALI-MACRO-014, -015): what the health area lacked, then the target with origin `suggested`.
+    public func useSuggestion(_ c: FoodsContext, member: String, writes: SuggestionHealthWrites, targets: Targets, today: String) async throws {
+        try await gateway.writeSuggestionHealth(familyId: c.familyId, memberId: member, writes: writes, today: today)
+        try await gateway.setTargets(familyId: c.familyId, memberId: member, targets: TargetsInput(
+            percentMode: true, kcal: targets.kcal, proteinG: targets.proteinG, carbsG: targets.carbsG, fatG: targets.fatG, percent: targets.percent, origin: .suggested))
+    }
     public func restrictions(_ c: FoodsContext, member: String) async throws -> DietaryRestrictions {
         try await gateway.restrictions(familyId: c.familyId, memberId: member)
     }

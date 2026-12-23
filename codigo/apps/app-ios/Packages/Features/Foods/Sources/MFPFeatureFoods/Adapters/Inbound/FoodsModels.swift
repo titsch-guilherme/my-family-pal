@@ -83,6 +83,8 @@ public final class FoodsChanges {
     /// Whose diary and which day (RF-ALI-DIARIO-001, -002).
     public var memberId: String?
     public var date: DiaryDay?
+    /// "Ajustar" of a suggested target: "Alterar meta" opens with it instead of the target in force (RF-ALI-MACRO-010).
+    public var draftTargets: Targets?
     nonisolated public init() {}
 
     public func changed(_ notice: FoodsNotice? = nil) {

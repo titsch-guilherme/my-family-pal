@@ -163,7 +163,8 @@ struct PlannedMealSheet: View {
                     MfpButton(T.diaryLogAll, busy: log.diary.busy) { Task { if await log.logAll() { close() } } }
                         .disabled(log.chosen.isEmpty)
                 }
-                .padding(.horizontal, MfpSpace.s4).padding(.bottom, MfpSpace.s4)
+                // The prototype's 36 pt from the edge for the items and the button (sheet body plus the list's inset).
+                .padding(.horizontal, MfpSpace.s4 + MfpSpace.s5).padding(.bottom, MfpSpace.s4)
             }
         }
     }
@@ -187,7 +188,6 @@ struct PlannedMealSheet: View {
                         .accessibilityLabel(T.diarySwapFor(l.name))
                         .frame(maxWidth: .infinity)
                 }
-                .padding(.leading, MfpSpace.s4)
             }
         }
     }

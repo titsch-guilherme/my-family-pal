@@ -189,7 +189,48 @@ public actor HTTPFoodsGateway: FoodsGateway {
         if includeHistory { p["includeHistory"] = "true" }
         let r: MemberTargetsDTO = try await query(NutritionContracts.getMemberMacroTargets, p)
         return MemberTargets(targets: r.targets.map(Self.targets), staleSuggestion: r.staleSuggestion == true,
-                             history: (r.history ?? []).map { TargetsHistoryItem(targets: Self.targets($0.targets), changedBy: $0.changedBy ?? "", changedAt: $0.changedAt ?? "") })
+                             history: (r.history ?? []).map { TargetsHistoryItem(targets: Self.targets($0.targets), changedBy: $0.changedBy ?? "", changedAt: $0.changedAt ?? "") },
+                             suggestionWeightKg: r.suggestionWeightKg, currentWeightKg: r.currentWeightKg, weightGoalTargetKg: r.weightGoalTargetKg)
+    }
+
+    public func suggestTargets(familyId: String, memberId: String, params a: SuggestionParams) async throws -> Suggestion {
+        var p = ["familyId": familyId, "memberId": memberId]
+        func put(_ key: String, _ v: Double?) { if let v { p[key] = v == v.rounded() ? String(Int(v)) : String(v) } }
+        p["goal"] = a.goal?.rawValue; p["activityLevel"] = a.activityLevel?.rawValue
+        put("pacePercentPerWeek", a.pacePercentPerWeek); put("restingKcal", a.restingKcal); put("weightKg", a.weightKg)
+        put("targetWeightKg", a.targetWeightKg); put("heightCm", a.heightCm)
+        p["sex"] = a.sex; p["birthDate"] = a.birthDate
+        let r: SuggestionDTO = try await query(NutritionContracts.calculateSuggestedMacroTargets, p)
+        return Suggestion(
+            suggested: r.suggested.map(Self.targets),
+            explanation: r.explanation.map { SuggestionExplanation(bmrKcal: $0.bmrKcal, factor: $0.factor, adjustmentKcal: $0.adjustmentKcal,
+                                                                    floorApplied: $0.floorApplied == true, maintenanceKcal: $0.maintenanceKcal) },
+            missingProfile: (r.missingProfile ?? []).compactMap(ProfileField.init(rawValue:)),
+            prefill: r.prefill.map { SuggestionPrefill(goal: $0.goal.flatMap(WeightGoal.init(rawValue:)), currentWeightKg: $0.currentWeightKg,
+                                                        targetWeightKg: $0.targetWeightKg, hasWeightGoal: $0.hasWeightGoal == true,
+                                                        activityLevel: $0.activityLevel.flatMap(ActivityLevel.init(rawValue:)), restingKcal: $0.restingKcal) },
+            problem: r.problem.flatMap(Suggestion.Problem.init(rawValue:)))
+    }
+
+    // The goal's saved name is read where the health area keeps it, its goal query (review of PR 352, option B).
+    public func activeWeightGoalTitle(familyId: String, memberId: String) async throws -> String? {
+        let r: HealthGoalsDTO = try await query(NutritionContracts.healthListGoals, ["familyId": familyId, "memberId": memberId, "status": "active"])
+        return r.items.first { $0.type == "body_weight" }?.title
+    }
+
+    // The health area keeps the weight, the weight goal and the profile (RN-ALI-MACRO-014, -015): "Usar esta meta" writes
+    // there only what was missing, before the target, so the target's weight is the one in force (DEC-744).
+    public func writeSuggestionHealth(familyId: String, memberId: String, writes w: SuggestionHealthWrites, today: String) async throws {
+        if let pr = w.profile, !pr.isEmpty {
+            try await command(NutritionContracts.healthUpdateHealthProfile, HealthProfileBody(
+                familyId: familyId, memberId: memberId, heightCm: pr.heightCm, sex: pr.sex, birthDate: pr.birthDate,
+                activityLevel: pr.activityLevel?.catalogId, restingEnergyKcal: pr.restingEnergyKcal))
+        }
+        if let g = w.weightGoal {
+            try await command(NutritionContracts.healthCreateGoal, HealthWeightGoalBody(familyId: familyId, memberId: memberId, title: g.title, initialKg: g.initialKg, targetKg: g.targetKg))
+        } else if let kg = w.weightKg {
+            try await command(NutritionContracts.healthRecordProgress, HealthWeightRecordBody(familyId: familyId, memberId: memberId, kg: kg, date: today))
+        }
     }
 
     public func setTargets(familyId: String, memberId: String, targets t: TargetsInput) async throws {

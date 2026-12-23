@@ -16,14 +16,15 @@ import UIKit
 @MainActor @Suite(.serialized) struct FoodsSnapshotTests {
     private let snackbar = MfpSnackbarCenter()
 
-    private func aviso(_ notice: FoodsNotice?) -> () -> Void {
-        { if let notice { snackbar.show(MfpSnackbarMessage(noticeText(notice))) } }
+    /// The notice as the app shows it: with "Desfazer" when the change can be undone (DiaryRootView).
+    private func aviso(_ notice: FoodsNotice?, undo: Bool = false) -> () -> Void {
+        { if let notice { snackbar.show(MfpSnackbarMessage(noticeText(notice), actionLabel: undo ? T.nutritionUndo : nil)) {} } }
     }
 
     // MARK: Montagem
 
-    private func dia(_ id: String, _ m: DiaryModel, sheet: DiaryDayView.Sheet? = nil, notice: FoodsNotice? = nil) async throws {
-        let mostrar = aviso(notice)
+    private func dia(_ id: String, _ m: DiaryModel, sheet: DiaryDayView.Sheet? = nil, notice: FoodsNotice? = nil, undo: Bool = false) async throws {
+        let mostrar = aviso(notice, undo: undo)
         try await Captura.gravar(id, moldura: .destino, secao: 0) {
             let _ = mostrar()
             DiaryDayView(model: m, sectionNav: Captura.abas(0), snackbar: snackbar, navigator: nil, onNavigate: { _ in }, sheet: sheet)
@@ -88,7 +89,7 @@ import UIKit
     func diarioRemovido() async throws {
         let m = await FoodsWorld().diary()
         await m.remove(try requeijao(m))
-        try await dia("diario-removido", m, notice: .itemRemoved)
+        try await dia("diario-removido", m, notice: .itemRemoved, undo: true)
     }
 
     @Test("[RF-ALI-DIARIO-006] diario-comi-planejado")
@@ -96,7 +97,7 @@ import UIKit
         let m = await FoodsWorld().diary()
         let plan = try #require(m.d.plannedMeals.first)
         await m.atePlanned(plan)
-        try await dia("diario-comi-planejado", m, notice: .plannedLogged(meal: plan.meal, recipe: plan.recipeName, amount: DiaryFmt.plannedPortion(plan.portion)))
+        try await dia("diario-comi-planejado", m, notice: .plannedLogged(meal: plan.meal, recipe: plan.recipeName, amount: DiaryFmt.plannedPortion(plan.portion)), undo: true)
     }
 
     @Test("[RF-ALI-DIARIO-006] diario-registrar-planejado")
@@ -130,7 +131,7 @@ import UIKit
         let m = await FoodsWorld().diary()
         _ = await m.copy(from: today.adding(days: -1), fromMeal: .breakfast, toMeal: .breakfast)
         let count = m.d.entries(of: .breakfast).count
-        try await dia("diario-copiado", m, notice: .copied(count: count, meal: .breakfast))
+        try await dia("diario-copiado", m, notice: .copied(count: count, meal: .breakfast), undo: true)
     }
 
     @Test("[RF-ALI-DIARIO-002] diario-ontem")
@@ -301,7 +302,10 @@ import UIKit
     @Test("[RF-ALI-MACRO-004] meta-nutricional-gramas")
     func metaGramas() async throws {
         let m = await FoodsWorld().targets()
-        try await gravar("meta-nutricional-gramas") { TargetsEditView(model: m, onBack: {}) }
+        // Prototype MetaNutricional `gramas`: 250, 140 and 70 g typed by grams.
+        var f = TargetsForm(nil)
+        f.carbs = "250"; f.protein = "140"; f.fat = "70"
+        try await gravar("meta-nutricional-gramas") { TargetsEditView(model: m, onBack: {}, form: f) }
     }
 
     @Test("[RF-ALI-MACRO-009] meta-nutricional-percentual")
@@ -310,15 +314,25 @@ import UIKit
         try await gravar("meta-nutricional-percentual") { TargetsEditView(model: m, onBack: {}, percent: true) }
     }
 
-    /// RF-ALI-MACRO-010 e -012 adiados (DEC-070): a tela da meta, como no web.
-    @Test("[RF-ALI-MACRO-003] meta-nutricional-sugerida")
-    func metaSugerida() async throws { try await metas("meta-nutricional-sugerida", FoodsWorld()) }
+    /// Calcular meta (DEC-748): o objetivo de peso da área de saúde, o ritmo recomendado e o perfil.
+    @Test("[RF-ALI-MACRO-010] meta-nutricional-sugerida")
+    func metaSugerida() async throws {
+        let m = await FoodsWorld().suggest()
+        try await gravar("meta-nutricional-sugerida") { TargetsSuggestView(model: m, onBack: {}, onNavigate: { _ in }) }
+    }
 
-    @Test("[RF-ALI-MACRO-003] meta-nutricional-antiga")
-    func metaAntiga() async throws { try await metas("meta-nutricional-antiga", FoodsWorld()) }
+    /// O peso mudou 2,6 kg desde a sugestão (RF-ALI-MACRO-012 C01).
+    @Test("[RF-ALI-MACRO-012] meta-nutricional-antiga")
+    func metaAntiga() async throws {
+        try await metas("meta-nutricional-antiga", FoodsWorld(edit: { $0.health["guilherme"]?.weights = FakeFoodsData.staleWeights }))
+    }
 
     @Test("[RF-ALI-MACRO-002] meta-nutricional-dependente")
-    func metaDependente() async throws { try await metas("meta-nutricional-dependente", FoodsWorld(), member: "lia") }
+    func metaDependente() async throws {
+        // Prototype MetaNutricional `dependente`: "Alterar a meta da Lia", without a suggestion (RN-ALI-MACRO-004).
+        let m = await FoodsWorld().targets(member: "lia")
+        try await gravar("meta-nutricional-dependente") { TargetsEditView(model: m, onBack: {}) }
+    }
 
     @Test("[RF-ALI-MACRO-003] meta-nutricional-outro-adulto")
     func metaOutroAdulto() async throws { try await metas("meta-nutricional-outro-adulto", FoodsWorld(), member: "marina") }
