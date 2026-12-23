@@ -173,39 +173,39 @@ Contratos próprios do assistente: [`catalogo-assistente.md`](../../03-arquitetu
 
 | RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
 |---|---|---|---|---|---|---|---|
-| RF-IA-LIMITES-001 | Agir com as capacidades do usuário autenticado | and, ios, web, agente | QRY-GetAssistantStart | RNF-AGENTE-SEG-001, RNF-AGENTE-SEG-003, RNF-AGENTE-QUAL-007, RNF-AGENTE-QUAL-008 | ADR-0017, ADR-0015, ADR-0085 | R1 Assistente | NI |
+| RF-IA-LIMITES-001 | Agir com as capacidades do usuário autenticado | and, ios, web, agente | QRY-GetAssistantStart | RNF-AGENTE-SEG-001, RNF-AGENTE-SEG-003, RNF-AGENTE-QUAL-007, RNF-AGENTE-QUAL-008 | ADR-0017, ADR-0015, ADR-0085 | R1 Assistente | EA 7/9 ([registro](../validacoes/04-assistente-ia/confirmacoes-e-limites/RF-IA-LIMITES-001.md)) |
 | RF-IA-LIMITES-002 | Paridade com a interface | agente | — | RNF-AGENTE-SEG-001, RNF-AGENTE-QUAL-007 | ADR-0017, ADR-0085 | — | NI |
-| RF-IA-LIMITES-003 | Autorização final pelo serviço de destino | agente, id-fam | — | RNF-CQRS-SEG-001, RNF-AGENTE-SEG-004, RNF-AGENTE-QUAL-007 | ADR-0017, ADR-0085 | — | NI |
+| RF-IA-LIMITES-003 | Autorização final pelo serviço de destino | agente, id-fam | — | RNF-CQRS-SEG-001, RNF-AGENTE-SEG-004, RNF-AGENTE-QUAL-007 | ADR-0017, ADR-0085 | — | EA 3/3 ([registro](../validacoes/04-assistente-ia/confirmacoes-e-limites/RF-IA-LIMITES-003.md)) |
 | RF-IA-LIMITES-004 | Níveis de confirmação | and, ios, web, agente | CMD-ResolvePendingAction, QRY-GetConversation | RNF-AGENTE-SEG-002, RNF-AGENTE-SEG-007, RNF-AGENTE-SEG-014, RNF-AGENTE-QUAL-007, RNF-AGENTE-QUAL-008 | ADR-0017, ADR-0056, ADR-0085 | R1 Assistente | NI |
 | RF-IA-LIMITES-005 | Como a confirmação acontece | and, ios, web, agente | CMD-ResolvePendingAction, QRY-GetConversation | RNF-AGENTE-SEG-007, RNF-AGENTE-SEG-014, RNF-AGENTE-QUAL-007, RNF-AGENTE-QUAL-008 | ADR-0017, ADR-0056, ADR-0085 | R1 Assistente | NI |
 | RF-IA-LIMITES-006 | Ações em nome de dependente só pelo responsável | agente, id-fam | — | RNF-AGENTE-SEG-009, RNF-PRIV-003, RNF-AGENTE-QUAL-007 | ADR-0017, ADR-0085 | — | NI |
 | RF-IA-LIMITES-007 | Dados de outro adulto | agente | — | RNF-AGENTE-SEG-008, RNF-PRIV-004 | ADR-0017 | — | NI |
 | RF-IA-LIMITES-008 | Auditoria das ações do assistente | agente | QRY-ListMyAssistantActions | RNF-AGENTE-SEG-011, RNF-AGENTE-OBS-001, RNF-OBS-007, RNF-AGENTE-QUAL-007 | ADR-0010, ADR-0014, ADR-0085 | — | NI |
 | RF-IA-LIMITES-009 | Conteúdo não é instrução | agente | — | RNF-AGENTE-SEG-006, RNF-AGENTE-SEG-014, RNF-AGENTE-QUAL-007 | ADR-0017, ADR-0056, ADR-0085 | — | NI |
-| RF-IA-LIMITES-010 | Permissões atuais a cada pedido | and, ios, web, agente | QRY-GetConversation | RNF-AGENTE-SEG-003, RNF-AGENTE-SEG-004, RNF-AGENTE-QUAL-007 | ADR-0015, ADR-0017, ADR-0085 | R1 Assistente | NI |
+| RF-IA-LIMITES-010 | Permissões atuais a cada pedido | and, ios, web, agente | QRY-GetConversation | RNF-AGENTE-SEG-003, RNF-AGENTE-SEG-004, RNF-AGENTE-QUAL-007 | ADR-0015, ADR-0017, ADR-0085 | R1 Assistente | EA 2/5 ([registro](../validacoes/04-assistente-ia/confirmacoes-e-limites/RF-IA-LIMITES-010.md)) |
 | RF-IA-LIMITES-011 | Pedidos em lote | and, ios, web, agente | CMD-ResolvePendingAction, QRY-GetConversation | RNF-AGENTE-SEG-010, RNF-AGENTE-CUSTOS-001, RNF-AGENTE-QUAL-007 | ADR-0017, ADR-0052, ADR-0085 | R1 Assistente | NI |
-| RF-IA-LIMITES-012 | Não revelar o que o usuário não pode ver | agente | — | RNF-AGENTE-SEG-004, RNF-AGENTE-SEG-008, RNF-AGENTE-QUAL-007 | ADR-0017, ADR-0085 | — | NI |
+| RF-IA-LIMITES-012 | Não revelar o que o usuário não pode ver | agente | — | RNF-AGENTE-SEG-004, RNF-AGENTE-SEG-008, RNF-AGENTE-QUAL-007 | ADR-0017, ADR-0085 | — | EA 7/7 ([registro](../validacoes/04-assistente-ia/confirmacoes-e-limites/RF-IA-LIMITES-012.md)) |
 | RF-IA-LIMITES-013 | Tela "Ações do assistente" | and, ios, web, agente | QRY-ListMyAssistantActions | RNF-AGENTE-OBS-001, RNF-AGENTE-PRIV-002 | ADR-0014, ADR-0056 | R1 AcoesDoAssistente | NI |
 | RF-IA-LIMITES-014 | Limites em temas de saúde | and, ios, web, agente | QRY-GetConversation | RNF-AGENTE-SEG-015, RNF-AGENTE-QUAL-001, RNF-AGENTE-QUAL-008 | ADR-0053, ADR-0056, ADR-0085 | R1 Assistente | NI |
-| RF-IA-LIMITES-015 | Limite de tentativas por pedido | and, ios, web, agente | CMD-SendMessage, QRY-GetConversation | RNF-AGENTE-CUSTOS-003, RNF-AGENTE-QUAL-004, RNF-AGENTE-QUAL-007 | ADR-0063, ADR-0052, ADR-0085 | R1 Assistente | NI |
+| RF-IA-LIMITES-015 | Limite de tentativas por pedido | and, ios, web, agente | CMD-SendMessage, QRY-GetConversation | RNF-AGENTE-CUSTOS-003, RNF-AGENTE-QUAL-004, RNF-AGENTE-QUAL-007 | ADR-0063, ADR-0052, ADR-0085 | R1 Assistente | EA 11/18 ([registro](../validacoes/04-assistente-ia/confirmacoes-e-limites/RF-IA-LIMITES-015.md)) |
 
 #### Conversação (`conversacao`)
 
 | RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
 |---|---|---|---|---|---|---|---|
 | RF-IA-CONVERSA-001 | Acesso ao assistente | and, ios, web, agente | QRY-GetAssistantStart | RNF-AGENTE-SEG-003, RNF-USAB-012 | ADR-0007, ADR-0003 | R1 Assistente | EA 2/4 ([registro](../validacoes/04-assistente-ia/conversacao/RF-IA-CONVERSA-001.md)) |
-| RF-IA-CONVERSA-002 | Pedido em linguagem natural | agente | CMD-SendMessage | RNF-AGENTE-DESEMP-001, RNF-AGENTE-QUAL-001 | ADR-0007, ADR-0052, ADR-0053 | — | NI |
-| RF-IA-CONVERSA-003 | O assistente sabe quem é o usuário | agente | QRY-GetMyContext | RNF-AGENTE-SEG-003 | ADR-0017 | — | NI |
+| RF-IA-CONVERSA-002 | Pedido em linguagem natural | agente | CMD-SendMessage | RNF-AGENTE-DESEMP-001, RNF-AGENTE-QUAL-001 | ADR-0007, ADR-0052, ADR-0053 | — | EA 8/8 ([registro](../validacoes/04-assistente-ia/conversacao/RF-IA-CONVERSA-002.md)) |
+| RF-IA-CONVERSA-003 | O assistente sabe quem é o usuário | agente | QRY-GetMyContext | RNF-AGENTE-SEG-003 | ADR-0017 | — | EA 4/4 ([registro](../validacoes/04-assistente-ia/conversacao/RF-IA-CONVERSA-003.md)) |
 | RF-IA-CONVERSA-004 | Referência a membros por nome e desambiguação | and, ios, web, agente | QRY-GetConversation, CMD-SendMessage | RNF-AGENTE-QUAL-001 | ADR-0017, ADR-0056 | R1 Assistente | NI |
 | RF-IA-CONVERSA-005 | Resultado da ação com cartão e atalho | and, ios, web, agente | QRY-GetConversation, CMD-UndoAssistantAction | RNF-USAB-012, RNF-AGENTE-SEG-014, RNF-AGENTE-QUAL-007, RNF-AGENTE-QUAL-008 | ADR-0056, ADR-0085 | R1 Assistente | NI |
 | RF-IA-CONVERSA-006 | Sugestões iniciais conforme permissões | and, ios, web, agente | QRY-GetAssistantStart | RNF-AGENTE-SEG-004 | ADR-0017 | R1 Assistente | EA 4/8 ([registro](../validacoes/04-assistente-ia/conversacao/RF-IA-CONVERSA-006.md)) |
 | RF-IA-CONVERSA-007 | Pedido fora do que o app faz ou não permitido | agente | — | RNF-AGENTE-SEG-004, RNF-AGENTE-SEG-006, RNF-AGENTE-QUAL-007, RNF-AGENTE-QUAL-008 | ADR-0017, ADR-0053, ADR-0085 | — | NI |
-| RF-IA-CONVERSA-008 | Falha ao executar | and, ios, web, agente | QRY-GetConversation, CMD-SendMessage | RNF-AGENTE-DISP-001, RNF-DISP-005, RNF-AGENTE-QUAL-007 | ADR-0007, ADR-0056, ADR-0085 | R1 Assistente | NI |
+| RF-IA-CONVERSA-008 | Falha ao executar | and, ios, web, agente | QRY-GetConversation, CMD-SendMessage | RNF-AGENTE-DISP-001, RNF-DISP-005, RNF-AGENTE-QUAL-007 | ADR-0007, ADR-0056, ADR-0085 | R1 Assistente | EA 6/7 ([registro](../validacoes/04-assistente-ia/conversacao/RF-IA-CONVERSA-008.md)) |
 | RF-IA-CONVERSA-009 | Histórico de conversas | and, ios, web, agente | QRY-ListConversations, QRY-GetConversation, CMD-DeleteConversation, CMD-DeleteAllConversations | RNF-AGENTE-PRIV-001, RNF-PRIV-007 | ADR-0014 | R1 HistoricoConversas, Assistente | EA 7/14 ([registro](../validacoes/04-assistente-ia/conversacao/RF-IA-CONVERSA-009.md)) |
 | RF-IA-CONVERSA-010 | Ações que dependem do dispositivo | and, ios, web, agente | QRY-GetConversation | RNF-AGENTE-SEG-007 | ADR-0022, ADR-0056 | R1 Assistente | NI |
-| RF-IA-CONVERSA-011 | Resposta em tempo real, com opção de parar | and, ios, web, agente | CMD-SendMessage, CMD-StopResponse, QRY-GetConversation | RNF-AGENTE-DESEMP-001 | ADR-0007, ADR-0056 | R1 Assistente | NI |
-| RF-IA-CONVERSA-012 | Limite de uso atingido e assistente indisponível | and, ios, web, agente | QRY-GetAssistantStart, CMD-SendMessage | RNF-AGENTE-CUSTOS-001, RNF-AGENTE-CUSTOS-002, RNF-AGENTE-DISP-001, RNF-AGENTE-QUAL-007 | ADR-0024, ADR-0085 | R1 Assistente | NI |
-| RF-IA-CONVERSA-013 | Sem conexão | and, ios, web, agente | CMD-SendMessage | RNF-DISP-005 | ADR-0042 | R1 Assistente | NI |
+| RF-IA-CONVERSA-011 | Resposta em tempo real, com opção de parar | and, ios, web, agente | CMD-SendMessage, CMD-StopResponse, QRY-GetConversation | RNF-AGENTE-DESEMP-001 | ADR-0007, ADR-0056 | R1 Assistente | EA 8/14 ([registro](../validacoes/04-assistente-ia/conversacao/RF-IA-CONVERSA-011.md)) |
+| RF-IA-CONVERSA-012 | Limite de uso atingido e assistente indisponível | and, ios, web, agente | QRY-GetAssistantStart, CMD-SendMessage | RNF-AGENTE-CUSTOS-001, RNF-AGENTE-CUSTOS-002, RNF-AGENTE-DISP-001, RNF-AGENTE-QUAL-007 | ADR-0024, ADR-0085 | R1 Assistente | EA 7/12 ([registro](../validacoes/04-assistente-ia/conversacao/RF-IA-CONVERSA-012.md)) |
+| RF-IA-CONVERSA-013 | Sem conexão | and, ios, web, agente | CMD-SendMessage | RNF-DISP-005 | ADR-0042 | R1 Assistente | EA 3/6 ([registro](../validacoes/04-assistente-ia/conversacao/RF-IA-CONVERSA-013.md)) |
 | RF-IA-CONVERSA-014 | Foto na conversa | and, ios, web, agente, ali | CMD-CreateAttachmentUpload, CMD-SendMessage, QRY-GetConversation | RNF-AGENTE-PRIV-003, RNF-AGENTE-SEG-015 | ADR-0055, ADR-0056 | R1 Assistente | NI |
 | RF-IA-CONVERSA-015 | Ditado por voz | and, ios, web, agente | CMD-SendMessage | RNF-AGENTE-PRIV-004, RNF-AGENTE-USAB-001 | ADR-0064 | R1 Assistente | NI |
 | RF-IA-CONVERSA-016 | Cartões de visualização | and, ios, web, agente, ali, sau | QRY-GetConversation | RNF-USAB-012, RNF-AGENTE-QUAL-001, RNF-AGENTE-QUAL-008 | ADR-0056, ADR-0085 | R1 Assistente | NI |

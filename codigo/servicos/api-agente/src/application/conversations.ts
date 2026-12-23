@@ -1,5 +1,5 @@
 import { NotFoundError } from '@mfp/service-kit/errors';
-import { closePendingCards, isRetained, retentionCutoff, type Message } from '../domain/conversation.ts';
+import { closeAbandoned, closePendingCards, isRetained, MAX_MESSAGES, retentionCutoff, type Message } from '../domain/conversation.ts';
 import type { Caller } from '../ports/caller.ts';
 import type { Clock, ConversationPage, ConversationRepository } from '../ports/conversation-repository.ts';
 
@@ -31,9 +31,16 @@ export const createConversationHandlers = ({ conversations, clock }: Conversatio
 
   /** QRY-GetConversation: same answer for a missing, expired or someone else's conversation. */
   get: async (caller: Caller, params: { readonly conversationId: string }): Promise<ConversationView> => {
-    const found = await conversations.find(caller.userId, params.conversationId);
-    if (!found || !isRetained(found.updatedAt, clock.now())) throw new NotFoundError('Conversation not found.', 'conversation-not-found');
-    return { conversationId: found.conversationId, title: found.title, messages: closePendingCards(found.messages) };
+    const found = await conversations.find(caller.userId, params.conversationId, MAX_MESSAGES);
+    const now = clock.now();
+    if (!found || !isRetained(found.updatedAt, now)) throw new NotFoundError('Conversation not found.', 'conversation-not-found');
+    return { conversationId: found.conversationId, title: found.title, messages: closePendingCards(closeAbandoned(found.messages, now)) };
+  },
+
+  /** CMD-StopResponse (RN-IA-CONVERSA-014): stopping an answer that already ended is fine. */
+  stop: async (caller: Caller, params: { readonly conversationId: string; readonly messageId: string }): Promise<{ readonly ok: true }> => {
+    await conversations.requestStop(caller.userId, params.conversationId, params.messageId);
+    return { ok: true };
   },
 
   /** CMD-DeleteConversation: idempotent by nature. The record of actions is separate and stays (RN-IA-LIMITES-010). */
