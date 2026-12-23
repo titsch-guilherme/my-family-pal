@@ -3,7 +3,7 @@
   "titulo": "03-saude-e-exercicios",
   "sigla": "SAU",
   "data": "2026-12-23",
-  "gerado_em": "2026-12-23T20:57:01",
+  "gerado_em": "2026-12-23T21:04:06",
   "total_rf": 56,
   "prontos": 52,
   "percentual": 92.9,
@@ -7290,12 +7290,12 @@
     },
     "PQ": {
       "total": 31,
-      "aprovado": 6,
-      "em_revisao": 25,
+      "aprovado": 8,
+      "em_revisao": 23,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 3,
-      "invalidado": 25
+      "rev_aprovado": 5,
+      "invalidado": 23
     },
     "RF": {
       "total": 56,
@@ -7315,11 +7315,12 @@
     },
     "ART": {
       "total": 4,
-      "aprovado": 4,
-      "em_revisao": 0,
+      "aprovado": 3,
+      "em_revisao": 1,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 4
+      "rev_aprovado": 3,
+      "invalidado": 1
     },
     "CT": {
       "total": 56,
@@ -7420,19 +7421,10 @@
       "invalida_aprovacao": false
     },
     {
-      "chave": "PQ:SAU-P-30",
-      "tipo": "PQ",
-      "id": "SAU-P-30",
-      "titulo": "Onde ficam os padrões de série do membro? O texto aprovado na r31 dizia \"nas preferências (ADR-0070)\", mas elas são só da própria conta: ninguém lê as de outra pessoa, e o dependente sem conta não tem nenhuma (PQ-1150)",
-      "decisao": "aprovado",
-      "rodada": "2026-12-23-r34",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "PQ:SAU-P-31",
-      "tipo": "PQ",
-      "id": "SAU-P-31",
-      "titulo": "Onde o responsável muda os padrões do dependente? O texto aprovado dizia \"nas Preferências do Theo\", que não existem para quem não tem conta (PQ-1151)",
+      "chave": "ART:catalogo-de-textos",
+      "tipo": "ART",
+      "id": "ART-TEXTOS",
+      "titulo": "Catálogo de textos dos apps",
       "decisao": "aprovado",
       "rodada": "2026-12-23-r34",
       "invalida_aprovacao": true
@@ -7572,7 +7564,6 @@
     "ART:catalogo-de-exercicios": "aprovado na rodada 2026-12-18-r27",
     "ART:catalogo-de-medidas": "aprovado na rodada 2026-12-10-r03",
     "ART:catalogo-de-objetivos-nutricionais": "aprovado na rodada 2026-12-12-r02 de 02-alimentacao",
-    "ART:catalogo-de-textos": "aprovado na rodada 2026-12-23-r34",
     "CT:RF-SAU-EXECUCAO-001": "aprovado na rodada 2026-12-16-r23",
     "CT:RF-SAU-EXECUCAO-002": "aprovado na rodada 2026-12-17-r26",
     "CT:RF-SAU-EXECUCAO-003": "aprovado na rodada 2026-12-13-r16",

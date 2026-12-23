@@ -18192,6 +18192,7 @@
       ],
       "destinos": [
         "android:workouts",
+        "ios:workouts",
         "web:workouts"
       ],
       "nota": "Snackbar com \"Desfazer\" ao remover uma série ainda não feita (RF-SAU-EXECUCAO-003)."
@@ -22365,6 +22366,7 @@
       "pt-BR": "Suba depois de 3 treinos com todas as séries nesta carga. Não substitui um profissional de educação física.",
       "destinos": [
         "android:workouts",
+        "ios:workouts",
         "web:workouts"
       ]
     },
