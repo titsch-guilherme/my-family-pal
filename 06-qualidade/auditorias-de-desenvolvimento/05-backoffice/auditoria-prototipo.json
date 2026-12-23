@@ -1,7 +1,7 @@
 {
   "modulo": "05-backoffice",
-  "sha": "0457e2e97",
-  "gerado_em": "2026-12-23T19:04:33",
+  "sha": "d18e648b7",
+  "gerado_em": "2026-12-23T19:17:34",
   "tamanhos": [
     "compact",
     "medium",
@@ -174,7 +174,7 @@
     "Operadores": {
       "prototipo": "05-design/telas/3-aprovado/backoffice/Operadores/Operadores.dc.html",
       "etapa": "3-aprovado",
-      "hash": "fde5e66f47ba6a7c",
+      "hash": "0ea98ccaf1460b4c",
       "estados": [
         "lista",
         "convidar",
