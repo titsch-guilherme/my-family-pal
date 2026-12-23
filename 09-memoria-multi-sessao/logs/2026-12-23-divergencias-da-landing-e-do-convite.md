@@ -34,7 +34,7 @@ Fechar as divergências da landing e do convite que o responsável pôs antes da
 
 ## Conferência em dev
 
-Em 2026-12-23, com os PRs 419 e 425 publicados (`2ade6a272`), as jornadas `06-landing-page` 01 e 02 passaram contra dev. A 01 ganhou o código 404, os endereços sem barra final, o convite curto, a posição do aviso no hero (RF-LND-COOKIES-001 C02) e a saída sem resposta (RF-LND-COOKIES-002 C04). A jornada 03 não rodou aqui: ela pede a `MFP_E2E_TEST_KEY`, e nada dela mudou. DIV-175, DIV-176, DIV-183 e DIV-541 fechadas.
+Em 2026-12-23, com os PRs 419 e 425 publicados (`2ade6a272`), as jornadas `06-landing-page` 01 e 02 passaram contra dev. A 01 ganhou o código 404, os endereços sem barra final, o convite curto, a posição do aviso no hero (RF-LND-COOKIES-001 C02) e a saída sem resposta (RF-LND-COOKIES-002 C04). A 03 também passou, com a chave de teste guardada no ambiente da nuvem. O passo do menu na tela pequena, que já existia, falhou uma vez: a tecla chegava antes de o script da página rodar; a jornada agora espera a página carregar. DIV-175, DIV-176, DIV-183 e DIV-541 fechadas.
 
 ## Perguntas em aberto
 

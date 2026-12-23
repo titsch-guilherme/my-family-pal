@@ -293,6 +293,8 @@ test('[RF-LND-COOKIES-001][RF-LND-COOKIES-002][RF-LND-COOKIES-003][RF-LND-COOKIE
   });
 
   await test.step('tela pequena: os atalhos vão para um menu que abre e fecha pelo teclado, com Entrar e o idioma ao alcance (INICIO-001 C06)', async () => {
+    // The header is pre-rendered: the menu button is visible before the page script that opens it has run.
+    await page.waitForLoadState('load');
     await page.setViewportSize({ width: 375, height: 800 });
     const menu = header(page).getByRole('button', { name: 'Abrir menu' });
     await expect(menu).toBeVisible();
