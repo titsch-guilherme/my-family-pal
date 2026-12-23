@@ -15158,6 +15158,101 @@
       ],
       "nota": "Filtro que junta dumbbell_pair e dumbbell_single do catálogo de exercícios. Os demais chips usam os nomes de equipment do ART-EXERCICIOS."
     },
+    "exercises.filters": {
+      "en-US": "Filters",
+      "pt-BR": "Filtros",
+      "destinos": [
+        "web:workouts"
+      ],
+      "nota": "Botão que abre os filtros da biblioteca e título do painel (RF-SAU-EXERCICIO-001 C07)."
+    },
+    "exercises.filtersActiveOne": {
+      "en-US": "Filters, {count} active",
+      "pt-BR": "Filtros, {count} ativo",
+      "parametros": [
+        "count:number"
+      ],
+      "destinos": [
+        "web:workouts"
+      ],
+      "nota": "Rótulo acessível do botão Filtros com um filtro escolhido."
+    },
+    "exercises.filtersActive": {
+      "en-US": "Filters, {count} active",
+      "pt-BR": "Filtros, {count} ativos",
+      "parametros": [
+        "count:number"
+      ],
+      "destinos": [
+        "web:workouts"
+      ],
+      "nota": "Rótulo acessível do botão Filtros com dois filtros ou mais."
+    },
+    "exercises.activeFilters": {
+      "en-US": "Active filters",
+      "pt-BR": "Filtros ativos",
+      "destinos": [
+        "web:workouts"
+      ],
+      "nota": "Rótulo acessível do grupo de filtros escolhidos, abaixo da busca."
+    },
+    "exercises.removeFilter": {
+      "en-US": "Remove the filter {filter}",
+      "pt-BR": "Tirar o filtro {filter}",
+      "parametros": [
+        "filter"
+      ],
+      "destinos": [
+        "web:workouts"
+      ],
+      "nota": "Rótulo acessível do chip removível."
+    },
+    "exercises.filterMuscle": {
+      "en-US": "Muscle group",
+      "pt-BR": "Grupo muscular",
+      "destinos": [
+        "web:workouts"
+      ],
+      "nota": "Título do grupo no painel de filtros."
+    },
+    "exercises.showCountOne": {
+      "en-US": "See {count} exercise",
+      "pt-BR": "Ver {count} exercício",
+      "parametros": [
+        "count:number"
+      ],
+      "destinos": [
+        "web:workouts"
+      ],
+      "nota": "Botão que fecha o painel de filtros, com um resultado."
+    },
+    "exercises.showCount": {
+      "en-US": "See {count} exercises",
+      "pt-BR": "Ver {count} exercícios",
+      "parametros": [
+        "count:number"
+      ],
+      "destinos": [
+        "web:workouts"
+      ],
+      "nota": "Botão que fecha o painel de filtros (zero, dois ou mais)."
+    },
+    "exercises.clearFilters": {
+      "en-US": "Clear",
+      "pt-BR": "Limpar",
+      "destinos": [
+        "web:workouts"
+      ],
+      "nota": "Tira todos os filtros."
+    },
+    "exercises.createHint": {
+      "en-US": "Can't find it? Create a family exercise.",
+      "pt-BR": "Não achou? Crie um exercício da família.",
+      "destinos": [
+        "web:workouts"
+      ],
+      "nota": "Dica do atalho de criação na busca (RF-SAU-EXERCICIO-003 C04)."
+    },
     "exercises.sameMuscles": {
       "en-US": "Same muscles · {muscles}",
       "pt-BR": "Mesmos músculos · {muscles}",
