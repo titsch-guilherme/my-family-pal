@@ -3,20 +3,20 @@ id: VAL-MOD-BKO
 status: rascunho
 deriva_de: [01-requisitos-funcionais/05-backoffice, 06-qualidade/validacoes/README.md]
 afeta: [06-qualidade/rastreabilidade/README.md]
-atualizado: 2026-12-22
+atualizado: 2026-12-23
 ---
 
 # Validações — 05-backoffice
 
 Índice **gerado** por `validacao.py indice` (não edite à mão). Um registro por RF, na pasta da capacidade. Formato e processo: [`06-qualidade/validacoes`](../README.md).
 
-Registros: 0 de 62 RFs; a revalidar: 0.
+Registros: 1 de 62 RFs; a revalidar: 0.
 
 ### `acesso-de-operadores`
 
 | RF | Título | Status de teste | Critérios cobertos | Última execução | Registro |
 |---|---|---|---|---|---|
-| RF-BKO-ACESSO-001 | Entrar com passkey | não iniciado | — | — | — |
+| RF-BKO-ACESSO-001 | Entrar com passkey | em andamento | 0/4 | — | [RF-BKO-ACESSO-001.md](acesso-de-operadores/RF-BKO-ACESSO-001.md) |
 | RF-BKO-ACESSO-002 | Primeiro acesso: cadastrar passkey e método de reserva | não iniciado | — | — | — |
 | RF-BKO-ACESSO-003 | Um login para o frontend, a API e o MCP | não iniciado | — | — | — |
 | RF-BKO-ACESSO-004 | Reautenticar antes de ação irreversível | não iniciado | — | — | — |

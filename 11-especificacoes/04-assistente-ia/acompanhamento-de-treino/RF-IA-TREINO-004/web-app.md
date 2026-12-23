@@ -90,15 +90,15 @@ Sem contrato próprio. Matriz: —.
 | Assistente | `mfp-badge` | `module-saude`, `success`, `warning` | `Badge` | ✓ |
 | Assistente | `mfp-banner` | `info`, `warning` | `Banner` | ✓ |
 | Assistente | `mfp-button` | `danger`, `lg`, `outline`, `primary`, `secondary`, `sm`, `text` | `Button` | ✓ |
-| Assistente | `mfp-chat` | — | `Chat` | falta |
-| Assistente | `mfp-chat-bubble` | `assistant`, `error`, `streaming`, `user` | `ChatBubble` | falta |
+| Assistente | `mfp-chat` | — | `Chat` | ✓ |
+| Assistente | `mfp-chat-bubble` | `assistant`, `error`, `streaming`, `user` | `ChatBubble` | ✓ |
 | Assistente | `mfp-chat-feedback` | — | `ChatFeedback` | falta |
-| Assistente | `mfp-chat-result` | — | `ChatResult` | falta |
-| Assistente | `mfp-chat-status` | — | `ChatStatus` | falta |
+| Assistente | `mfp-chat-result` | — | `ChatResult` | ✓ |
+| Assistente | `mfp-chat-status` | — | `ChatStatus` | ✓ |
 | Assistente | `mfp-checkbox` | — | `Checkbox` | ✓ |
 | Assistente | `mfp-chip` | `suggestion` | `Chip` | ✓ |
-| Assistente | `mfp-composer` | — | `Composer` | falta |
-| Assistente | `mfp-confirm-card` | `destructive`, `resolved` | `ConfirmCard` | falta |
+| Assistente | `mfp-composer` | — | `Composer` | ✓ |
+| Assistente | `mfp-confirm-card` | `destructive`, `resolved` | `ConfirmCard` | ✓ |
 | Assistente | `mfp-empty-state` | — | `EmptyState` | ✓ |
 | Assistente | `mfp-icon-button` | `filled`, `outline`, `tonal` | `IconButton` | ✓ |
 | Assistente | `mfp-list-item` | — | `ListItem` | ✓ |

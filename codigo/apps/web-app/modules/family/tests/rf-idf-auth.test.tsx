@@ -2,7 +2,7 @@
 // Account actions on the own profile of the family module (PerfilAdulto): sign out and delete the account.
 import { cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
-import { createFakeState } from '../src/adapters/outbound/fake-family-gateway.ts';
+import { createFakeFamilyGateway, createFakeState } from '../src/adapters/outbound/fake-family-gateway.ts';
 import { NOW, button, dialog, member, renderFamily } from './harness.tsx';
 
 afterEach(cleanup);
@@ -62,5 +62,32 @@ describe('RF-IDF-AUTH-010 Excluir conta', () => {
     expect(items[2]).toBe('São excluídos: Lia, os convites e todos os dados da família.');
     fireEvent.click(within(box).getByRole('button', { name: 'Excluir conta e família' }));
     await waitFor(() => expect(state.families.has('f-1')).toBe(false));
+  });
+
+  it('[RF-IDF-AUTH-010] C02 depois de excluir, sai do app na hora: não espera leituras de uma conta que não existe mais (DIV-553)', async () => {
+    const state = createFakeState(() => NOW);
+    const fake = createFakeFamilyGateway(state);
+    let readsAfterDeletion = 0;
+    // Once the account is gone, a read of it never answers.
+    const until = <A extends unknown[], R>(read: (...args: A) => Promise<R>) => (...args: A): Promise<R> => {
+      if (state.users.has('u-guilherme')) return read(...args);
+      readsAfterDeletion += 1;
+      return new Promise<R>(() => undefined);
+    };
+    const { session } = await renderFamily('/family/members/m-guilherme', {
+      state,
+      gateway: {
+        getMyContext: until(fake.getMyContext),
+        getFamily: until(fake.getFamily),
+        listMembers: until(fake.listMembers),
+        getMemberProfile: until(fake.getMemberProfile),
+        listPendingInvites: until(fake.listPendingInvites),
+      },
+    });
+    fireEvent.click(await button('Excluir conta'));
+    fireEvent.click(within(await dialog()).getByRole('button', { name: 'Excluir conta e família' }));
+    await waitFor(() => expect(session.getSnapshot().status).toBe('anonymous'));
+    expect(state.users.has('u-guilherme')).toBe(false);
+    expect(readsAfterDeletion).toBe(0);
   });
 });
