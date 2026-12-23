@@ -1,8 +1,8 @@
 {
   "modulo": "04-assistente-ia",
-  "sha": "c811985e6",
-  "base": "21bb0fee1564b542440178cf211da673d8359009",
-  "gerado_em": "2026-12-22T16:05:28",
+  "sha": "958e0627",
+  "base": "958e0627a0f79ad95a1bcd08d4f6f69024db095c",
+  "gerado_em": "2026-12-23T19:04:20",
   "telas": {
     "AcoesDoAssistente": {
       "hash": "7a5e94a36e5bbb96",
@@ -39,7 +39,7 @@
       "mudou": {}
     },
     "Assistente": {
-      "hash": "a97dea23450c8b55",
+      "hash": "76b3f56292c1f1cf",
       "por_tamanho": {
         "compact": {
           "nav": "barra",
@@ -70,7 +70,20 @@
           "estados_diferentes": 0
         }
       },
-      "mudou": {}
+      "mudou": {
+        "inicio": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "treino-em-andamento": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ]
+      }
     },
     "ConexaoMcp": {
       "hash": "671895500404b013",
@@ -141,15 +154,86 @@
       "mudou": {}
     }
   },
-  "escopo": {},
-  "achados": [],
+  "escopo": {
+    "Assistente": {
+      "rfs": [
+        "RF-IA-TREINO-001",
+        "RF-IA-TREINO-002",
+        "RF-IA-TREINO-003",
+        "RF-IA-TREINO-004",
+        "RF-IA-TREINO-005",
+        "RF-IA-TREINO-006",
+        "RF-IA-TREINO-007",
+        "RF-IA-TREINO-008",
+        "RF-IA-CARDAPIO-001",
+        "RF-IA-LIMITES-001",
+        "RF-IA-LIMITES-004",
+        "RF-IA-LIMITES-005",
+        "RF-IA-LIMITES-010",
+        "RF-IA-LIMITES-011",
+        "RF-IA-LIMITES-013",
+        "RF-IA-LIMITES-014",
+        "RF-IA-LIMITES-015",
+        "RF-IA-CONVERSA-001",
+        "RF-IA-CONVERSA-004",
+        "RF-IA-CONVERSA-005",
+        "RF-IA-CONVERSA-006",
+        "RF-IA-CONVERSA-008",
+        "RF-IA-CONVERSA-009",
+        "RF-IA-CONVERSA-010",
+        "RF-IA-CONVERSA-011",
+        "RF-IA-CONVERSA-012",
+        "RF-IA-CONVERSA-013",
+        "RF-IA-CONVERSA-014",
+        "RF-IA-CONVERSA-015",
+        "RF-IA-CONVERSA-016",
+        "RF-IA-CONVERSA-017",
+        "RF-IA-CONVERSA-018",
+        "RF-IA-PLANOS-001",
+        "RF-IA-RECEITA-001",
+        "RF-IA-REGISTRO-001"
+      ],
+      "capacidades": [
+        "acompanhamento-de-treino",
+        "cardapio-por-pedido",
+        "confirmacoes-e-limites",
+        "conversacao",
+        "planos-de-treino",
+        "receita-por-foto-ou-texto",
+        "registro-alimentar"
+      ],
+      "telas_sem_mudanca": [
+        "AcoesDoAssistente",
+        "HistoricoConversas"
+      ]
+    }
+  },
+  "achados": [
+    {
+      "checagem": "parcial",
+      "tela": "Assistente",
+      "detalhe": "`mfp-chip` \"Registrar meu peso\": saiu em Assistente: inicio@compact, inicio@expanded, inicio@large, inicio@medium, treino-em-andamento@compact, treino-em-andamento@expanded (+2); continua como era em Assistente: inicio-dependente@compact, inicio-dependente@expanded, inicio-dependente@large, inicio-dependente@medium, inicio-membro@compact, inicio-membro@expanded (+2)",
+      "onde": [
+        "Assistente:inicio-dependente@compact",
+        "Assistente:inicio-dependente@expanded",
+        "Assistente:inicio-dependente@large",
+        "Assistente:inicio-dependente@medium",
+        "Assistente:inicio-membro@compact",
+        "Assistente:inicio-membro@expanded",
+        "Assistente:inicio-membro@large",
+        "Assistente:inicio-membro@medium"
+      ],
+      "ocorrencias": 8,
+      "bloqueia": false
+    }
+  ],
   "aceitos": [],
   "resumo": {
     "telas": 4,
     "celulas": 468,
-    "telas_mudadas": 0,
+    "telas_mudadas": 1,
     "bloqueios": 0,
-    "conferir": 0,
+    "conferir": 1,
     "aceitos": 0
   }
 }
