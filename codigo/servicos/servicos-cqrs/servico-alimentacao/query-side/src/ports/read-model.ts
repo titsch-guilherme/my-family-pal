@@ -37,7 +37,7 @@ export interface BaseCatalogSource {
 }
 
 /** Kinds of the command side's records mirrored as they are (a member's data). */
-export type MirroredKind = 'entry' | 'targets' | 'targetsversion' | 'restrictions' | 'favorite' | 'recipe' | 'menu' | 'guide';
+export type MirroredKind = 'entry' | 'targets' | 'targetsversion' | 'restrictions' | 'favorite' | 'recipe' | 'menu' | 'guide' | 'foodmeals';
 
 /**
  * Version of the tombstone of an id that never comes back (a food, a recipe or a diary entry removed): above any

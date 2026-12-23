@@ -3827,92 +3827,11 @@
       "para": "d99411d451a2de5b"
     },
     {
-      "item": "TEXTO:diary.consumedOf",
-      "classe": "mecanica",
-      "ref": "DIV-375",
-      "em": "2026-12-23T18:23:01",
-      "sha": "14578863a",
-      "de": "7ceb551fa76cfe20",
-      "para": "0450ad0150ad6134"
-    },
-    {
-      "item": "TEXTO:diary.daySummary",
-      "classe": "mecanica",
-      "ref": "DIV-375",
-      "em": "2026-12-23T18:23:02",
-      "sha": "14578863a",
-      "de": "c17e84b8548b8448",
-      "para": "12d466ca1d841b33"
-    },
-    {
-      "item": "TEXTO:diary.macroOf",
-      "classe": "mecanica",
-      "ref": "DIV-375",
-      "em": "2026-12-23T18:23:03",
-      "sha": "14578863a",
-      "de": "87bc1b41dd50fb7e",
-      "para": "dfa16c8d76220390"
-    },
-    {
-      "item": "TEXTO:menu.guide.doneStep",
-      "classe": "mecanica",
-      "ref": "DIV-375",
-      "em": "2026-12-23T18:23:05",
-      "sha": "14578863a",
-      "de": "bfdcb9066caacebd",
-      "para": "d2590ff7d874bfae"
-    },
-    {
-      "item": "TEXTO:menu.rangeSameMonth",
-      "classe": "mecanica",
-      "ref": "DIV-375",
-      "em": "2026-12-23T18:23:06",
-      "sha": "14578863a",
-      "de": "86188e8bba8e62c0",
-      "para": "ec2d1630fa7ed1fb"
-    },
-    {
-      "item": "TEXTO:menu.rangeTwoMonths",
-      "classe": "mecanica",
-      "ref": "DIV-375",
-      "em": "2026-12-23T18:23:07",
-      "sha": "14578863a",
-      "de": "355bf7fb995e9d0a",
-      "para": "421658d376705def"
-    },
-    {
-      "item": "TEXTO:nutrition.carbs",
-      "classe": "mecanica",
-      "ref": "DIV-375",
-      "em": "2026-12-23T18:23:08",
-      "sha": "14578863a",
-      "de": "d3cef04a44018fb7",
-      "para": "79a32a4bbc06017c"
-    },
-    {
-      "item": "TEXTO:nutrition.fat",
-      "classe": "mecanica",
-      "ref": "DIV-375",
-      "em": "2026-12-23T18:23:09",
-      "sha": "14578863a",
-      "de": "1deaf23fdbd3b03f",
-      "para": "3018ff07469907de"
-    },
-    {
-      "item": "TEXTO:nutrition.protein",
-      "classe": "mecanica",
-      "ref": "DIV-375",
-      "em": "2026-12-23T18:23:10",
-      "sha": "14578863a",
-      "de": "acd0387d0f23e909",
-      "para": "7fc2e4926ec23384"
-    },
-    {
       "item": "TELA:Cardapio",
       "classe": "decisao",
       "ref": "DEC-950",
-      "em": "2026-12-23T18:25:16",
-      "sha": "c8edb28b7",
+      "em": "2026-12-23T22:25:56",
+      "sha": "8442f7ad",
       "de": "06842cddaf072527",
       "para": "8facc8686c78b1fd"
     },
@@ -3920,10 +3839,91 @@
       "item": "TELA:Receitas",
       "classe": "decisao",
       "ref": "DEC-950",
-      "em": "2026-12-23T18:25:18",
-      "sha": "c8edb28b7",
+      "em": "2026-12-23T22:25:58",
+      "sha": "8442f7ad",
       "de": "195d524c36f3a2f6",
       "para": "41cb05fc534336ca"
+    },
+    {
+      "item": "TEXTO:diary.consumedOf",
+      "classe": "mecanica",
+      "ref": "DIV-375",
+      "em": "2026-12-23T18:32:38",
+      "sha": "d1d9022c4",
+      "de": "7ceb551fa76cfe20",
+      "para": "0450ad0150ad6134"
+    },
+    {
+      "item": "TEXTO:diary.daySummary",
+      "classe": "mecanica",
+      "ref": "DIV-375",
+      "em": "2026-12-23T18:32:39",
+      "sha": "d1d9022c4",
+      "de": "c17e84b8548b8448",
+      "para": "12d466ca1d841b33"
+    },
+    {
+      "item": "TEXTO:diary.macroOf",
+      "classe": "mecanica",
+      "ref": "DIV-375",
+      "em": "2026-12-23T18:32:41",
+      "sha": "d1d9022c4",
+      "de": "87bc1b41dd50fb7e",
+      "para": "dfa16c8d76220390"
+    },
+    {
+      "item": "TEXTO:menu.guide.doneStep",
+      "classe": "mecanica",
+      "ref": "DIV-375",
+      "em": "2026-12-23T18:32:42",
+      "sha": "d1d9022c4",
+      "de": "bfdcb9066caacebd",
+      "para": "d2590ff7d874bfae"
+    },
+    {
+      "item": "TEXTO:menu.rangeSameMonth",
+      "classe": "mecanica",
+      "ref": "DIV-375",
+      "em": "2026-12-23T18:32:43",
+      "sha": "d1d9022c4",
+      "de": "86188e8bba8e62c0",
+      "para": "ec2d1630fa7ed1fb"
+    },
+    {
+      "item": "TEXTO:menu.rangeTwoMonths",
+      "classe": "mecanica",
+      "ref": "DIV-375",
+      "em": "2026-12-23T18:32:45",
+      "sha": "d1d9022c4",
+      "de": "355bf7fb995e9d0a",
+      "para": "421658d376705def"
+    },
+    {
+      "item": "TEXTO:nutrition.carbs",
+      "classe": "mecanica",
+      "ref": "DIV-375",
+      "em": "2026-12-23T18:32:46",
+      "sha": "d1d9022c4",
+      "de": "d3cef04a44018fb7",
+      "para": "79a32a4bbc06017c"
+    },
+    {
+      "item": "TEXTO:nutrition.fat",
+      "classe": "mecanica",
+      "ref": "DIV-375",
+      "em": "2026-12-23T18:32:47",
+      "sha": "d1d9022c4",
+      "de": "1deaf23fdbd3b03f",
+      "para": "3018ff07469907de"
+    },
+    {
+      "item": "TEXTO:nutrition.protein",
+      "classe": "mecanica",
+      "ref": "DIV-375",
+      "em": "2026-12-23T18:32:49",
+      "sha": "d1d9022c4",
+      "de": "acd0387d0f23e909",
+      "para": "7fc2e4926ec23384"
     }
   ]
 }
