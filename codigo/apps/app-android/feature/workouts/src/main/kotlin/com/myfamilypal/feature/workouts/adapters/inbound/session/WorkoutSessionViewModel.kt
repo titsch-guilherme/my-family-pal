@@ -14,6 +14,7 @@ import com.myfamilypal.feature.workouts.domain.ExerciseCatalog
 import com.myfamilypal.feature.workouts.domain.ExerciseSession
 import com.myfamilypal.feature.workouts.domain.LogType
 import com.myfamilypal.feature.workouts.domain.session.LoadSuggestion
+import com.myfamilypal.feature.workouts.domain.session.SessionExercise
 import com.myfamilypal.feature.workouts.domain.session.SessionSet
 import com.myfamilypal.feature.workouts.domain.session.WorkoutSession
 import dagger.hilt.android.lifecycle.HiltViewModel
