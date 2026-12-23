@@ -7,8 +7,8 @@ rf: RF-INI-RESUMO-005
 componente: web-app
 deriva_de: [01-requisitos-funcionais/07-inicio/capacidades/resumo-do-dia/historias-de-usuario, 10-revisoes-de-requisitos/07-inicio]
 afeta: [web-app]
-base: 1d92d0b9de0d229c
-atualizado: 2026-12-17
+base: 9f7cff74f13a9099
+atualizado: 2026-12-22
 ---
 
 # RF-INI-RESUMO-005 · web-app — Atalho para o assistente
@@ -26,8 +26,8 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 |---|---|---|
 | RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-10-r01 (2026-12-10) |
 | Auditoria de prontidão do RF | ✅ | sem falhas |
-| Telas em `3-aprovado` | ✅ | Inicio |
-| Componentes do design system em `3-aprovado` | ✅ | 12 componentes |
+| Telas em `3-aprovado` | ✅ | Inicio, InicioPainel |
+| Componentes do design system em `3-aprovado` | ✅ | 16 componentes |
 
 **Pronta.**
 
@@ -47,6 +47,7 @@ Sem contrato próprio. Matriz: —.
 | Tela | Estados (`?state=`) | Tamanhos (`?size=`) | Protótipo | Etapa |
 |---|---|---|---|---|
 | [Inicio](../../../../05-design/telas/3-aprovado/inicio/Inicio/README.md) | `inicio`, `avisoDispensado`, `nadaPendente`, `familiaNova`, `passoFeito`, `lancheDaNoite`, `comAtalhos`, `erroTreino`, `semConexao`, `acaoSemConexao`, `carregando` | compact, medium, expanded, large | [Inicio.dc.html](../../../../05-design/telas/3-aprovado/inicio/Inicio/Inicio.dc.html) | 3-aprovado |
+| [InicioPainel](../../../../05-design/telas/3-aprovado/inicio/InicioPainel/README.md) | `vazio`, `guiaAlimentacao`, `guiaSaude`, `andamento`, `acimaDaMeta`, `treinoEmAndamento`, `feito`, `sequenciaZerada`, `erroSaude`, `semConexao`, `carregando` | compact, medium, expanded, large | [InicioPainel.dc.html](../../../../05-design/telas/3-aprovado/inicio/InicioPainel/InicioPainel.dc.html) | 3-aprovado |
 
 **Estrutura por tamanho** (medida no protótipo aprovado, no estado mais comum de cada tamanho; "Protótipo que vale" vem do `design_por_tamanho` do roteiro de captura. Abra o protótipo com `?size=` para ver o desenho):
 
@@ -56,6 +57,10 @@ Sem contrato próprio. Matriz: —.
 | Inicio | medium | NavigationRail | 1 | 2 colunas | — | o próprio |
 | Inicio | expanded | NavigationRail | 1 | 2 colunas | — | o próprio |
 | Inicio | large | rail expandido (gaveta) | 1 | 2 colunas | — | o próprio |
+| InicioPainel | compact | TabBar (inferior) | 1 | 2 colunas | — | o próprio |
+| InicioPainel | medium | NavigationRail (2 estado(s) diferem) | 1 | 4 colunas | — | o próprio |
+| InicioPainel | expanded | NavigationRail (2 estado(s) diferem) | 1 | 3 colunas | — | o próprio |
+| InicioPainel | large | rail expandido (gaveta) | 1 | 3 colunas | — | o próprio |
 
 **Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
 
@@ -67,12 +72,16 @@ Sem contrato próprio. Matriz: —.
 | Button | [Button/web-app.md](../../../00-design-system/Button/web-app.md) | 3-aprovado |
 | Card | [Card/web-app.md](../../../00-design-system/Card/web-app.md) | 3-aprovado |
 | Composer | [Composer/web-app.md](../../../00-design-system/Composer/web-app.md) | 3-aprovado |
+| EnergySummaryCompact | [EnergySummaryCompact/web-app.md](../../../00-design-system/EnergySummaryCompact/web-app.md) | 3-aprovado |
 | IconButton | [IconButton/web-app.md](../../../00-design-system/IconButton/web-app.md) | 3-aprovado |
 | ListItem | [ListItem/web-app.md](../../../00-design-system/ListItem/web-app.md) | 3-aprovado |
 | NavigationRail | [NavigationRail/web-app.md](../../../00-design-system/NavigationRail/web-app.md) | 3-aprovado |
+| SegmentedControl | [SegmentedControl/web-app.md](../../../00-design-system/SegmentedControl/web-app.md) | 3-aprovado |
+| SetupGuide | [SetupGuide/web-app.md](../../../00-design-system/SetupGuide/web-app.md) | 3-aprovado |
 | Snackbar | [Snackbar/web-app.md](../../../00-design-system/Snackbar/web-app.md) | 3-aprovado |
 | TabBar | [TabBar/web-app.md](../../../00-design-system/TabBar/web-app.md) | 3-aprovado |
 | TopBar | [TopBar/web-app.md](../../../00-design-system/TopBar/web-app.md) | 3-aprovado |
+| Widget | [Widget/web-app.md](../../../00-design-system/Widget/web-app.md) | 3-aprovado |
 
 **Mapa da tela para React (@mfp/ui)** (gerado do protótipo aprovado; medidas dos componentes na spec de cada um em `00-design-system`; px; as classes mfp-* de @mfp/ui já trazem as medidas):
 
@@ -90,6 +99,33 @@ Sem contrato próprio. Matriz: —.
 | Inicio | `mfp-snackbar` | — | `Snackbar` | ✓ |
 | Inicio | `mfp-tab-bar` | — | `TabBar` | ✓ |
 | Inicio | `mfp-top-bar` | `large` | `TopBar` | ✓ |
+| InicioPainel | `mfp-avatar` | `sm`, `tone-1`, `tone-2`, `tone-3` | `Avatar` | ✓ |
+| InicioPainel | `mfp-badge` | `warning` | `Badge` | ✓ |
+| InicioPainel | `mfp-banner` | `warning` | `Banner` | ✓ |
+| InicioPainel | `mfp-button` | `primary`, `secondary`, `sm`, `text` | `Button` | ✓ |
+| InicioPainel | `mfp-card` | `brand` | `Card` | ✓ |
+| InicioPainel | `mfp-composer` | `entry` | `Composer` | falta |
+| InicioPainel | `mfp-energy-summary-compact` | — | `EnergySummaryCompact` | ✓ |
+| InicioPainel | `mfp-icon-button` | `filled` | `IconButton` | ✓ |
+| InicioPainel | `mfp-nav-rail` | `expanded` | `NavigationRail` | ✓ |
+| InicioPainel | `mfp-progress` | — | `ProgressBar` | ✓ |
+| InicioPainel | `mfp-progress-label` | — | `ProgressLabel` | falta |
+| InicioPainel | `mfp-segmented` | — | `Segmented` | falta |
+| InicioPainel | `mfp-setup-guide` | — | `SetupGuide` | ✓ |
+| InicioPainel | `mfp-snackbar` | — | `Snackbar` | ✓ |
+| InicioPainel | `mfp-tab-bar` | — | `TabBar` | ✓ |
+| InicioPainel | `mfp-top-bar` | `large` | `TopBar` | ✓ |
+| InicioPainel | `mfp-widget` | `alimentacao`, `circle`, `done`, `empty`, `off`, `rect`, `saude`, `square`, `streak` | `Widget` | falta |
+| InicioPainel | `mfp-widget-area` | — | `WidgetArea` | falta |
+| InicioPainel | `mfp-widget-celebrate` | — | `WidgetCelebrate` | falta |
+| InicioPainel | `mfp-widget-grid` | — | `WidgetGrid` | falta |
+| InicioPainel | `mfp-widget-list` | — | `WidgetList` | falta |
+| InicioPainel | `mfp-widget-meal` | `next`, `past` | `WidgetMeal` | falta |
+| InicioPainel | `mfp-widget-meals` | — | `WidgetMeals` | falta |
+| InicioPainel | `mfp-widget-member` | — | `WidgetMember` | falta |
+| InicioPainel | `mfp-widget-members` | — | `WidgetMembers` | falta |
+| InicioPainel | `mfp-widget-plan` | — | `WidgetPlan` | falta |
+| InicioPainel | `mfp-widget-week` | — | `WidgetWeek` | falta |
 
 Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco>--<variante>`). Bloco que "falta" é implementado (ou estendido) no design system da plataforma antes da tela.
 
@@ -104,11 +140,17 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 - Inicio: `.ini-skeleton--stack`: height 168px
 - Inicio: `.ini-skeleton--row`: height 76px
 - Inicio: `.ini-skeleton--entry`: height 52px
+- InicioPainel: `.pnl-composer`: padding-inline 0
+- InicioPainel: `.pnl-skel`: border-radius 28px
+- InicioPainel: `.pnl-skel--rect`: height 168px
+- InicioPainel: `.pnl-skel--energy`: height 72px
+- InicioPainel: `.pnl-energy`: border-radius 28px
 
 **Capturas esperadas** (capturar-web.cjs (quatro tamanhos); arquivo `web-<id>-<tamanho>[-escuro].png`; roteiro em `06-qualidade/auditorias-de-desenvolvimento/07-inicio/roteiro-de-captura.json`):
 
 | Captura | Tela e estado | Tamanhos | Observação |
 |---|---|---|---|
+| `painel-andamento` | InicioPainel `andamento` | compact, medium, expanded, large | — |
 | `inicio` | Inicio `inicio` | compact, medium, expanded, large | — |
 
 **Decisões do responsável que valem aqui** ([registro de decisões](../../../../08-governanca/atas-e-decisoes/decisoes-de-implementacao.md); leia a linha inteira antes de implementar):
@@ -146,6 +188,15 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 - **DEC-466** (2026-12-14): **Web: o perfil do membro segue a regra do app para leitura que falha.** A leitura do perfil (`QRY-GetMemberProfile`) era a única do app com `retry: false`, sem motivo registrado, desde a primeira versão do módulo. Em dev com a cota de Lambda em 5, uma resposta 5xx do serviço ocupado deixava "Não foi possível carreg…
 - **DEC-467** (2026-12-14): **Web, tela do treino: a leitura que confirma uma alteração tem de ser mais nova que a do começo.** Achado da jornada 05 contra dev depois do PR 173 (1 falha em 3 execuções): superset feito e desfeito em seguida, e a troca de exercício seguinte foi salva com o superset de volta. A tela guarda o que salvou até a leit…
 - **DEC-569** (2026-12-17): **Três respostas do responsável sobre testes e divergências da execução de treino.** (1) Três casos deixam de pedir captura e seguem com o teste mockado, porque não têm desenho próprio: registrar pela tecla de envio (RF-SAU-EXECUCAO-002 C04), fim do descanso em segundo plano (RF-SAU-EXECUCAO-004 C03) e movimento red…
+- **DEC-619** (2026-12-17): **O serviço diz ao app de qual família a pessoa foi removida.** `GetMyContext` ganha o campo opcional `removedFromFamilyName`, com o nome que a família tinha na hora. Ele só vem para quem foi removido por outra pessoa e está sem família, e some quando ela cria ou entra em outra. Quem sai por conta própria não o rece…
+- **DEC-644** (2026-12-17): **Aviso ao sair do treino no web com algo ainda sendo salvo.** Cada mudança da sessão aparece na tela na hora e vai ao serviço depois, em fila, e nada da sessão fica no navegador (cr01 SAU-007). Fechar ou recarregar a aba nesse intervalo perdia o que ainda estava na fila. Enquanto houver mudança a caminho, o navegad…
+- **DEC-720** (2026-12-18): (Faixa DEC-720 a DEC-729 da thread do aviso a quem é removido.) **A recusa do serviço por falta de permissão continua com o erro genérico nos três apps.** Quando uma ação volta com 403 (por exemplo, a pessoa deixou de ser administradora com a tela aberta), o app mostra o mesmo texto de erro de hoje; não há texto pró…
+- **DEC-721** (2026-12-18): **A mensagem do convite traz o nome da família.** O texto `share.message` do catálogo passa a ser "{inviter} convidou você para a família {family} no My Family Pal. Toque para entrar: {link}" (en-US: "{inviter} invited you to join {family} on My Family Pal. Tap to join: {link}"), como pede o RF-IDF-CONVITE-002 C01.…
+- **DEC-743** (2026-12-18): **Meta sugerida agora, num PR próprio (gatilho da DEC-070 cumprido).** O `servico-saude` já publica peso, objetivo e perfil de saúde, então o adiamento do item 2 da DEC-070 acaba: `RF-ALI-MACRO-010` e `-012` entram em PRs próprios, lendo peso e objetivo da Saúde, e a tela de ver a meta no web chega a 95% com a linha…
+- **DEC-745** (2026-12-18): **Meta sugerida: o caso "Meta manual" do web fica para o PR do web.** Estende a DEC-070 só ao caso `RF-ALI-MACRO-012` C02 no `web-app`: o PR do serviço muda os contratos da meta sugerida, o portão conta o web como afetado e cobraria a captura do caso, que chega no PR do web (branch `claude/meta-sugerida-web-u09xzi`,…
+- **DEC-901** (2026-12-20): **ADR-0078 nos apps: a saúde começa pelo fim do treino, a alimentação pelo diário.** Na saúde, web, Android e iPhone trocam primeiro a janela de 30 s do fim do treino (sessão salva ou descartada, treino em andamento, treino e plano atualizados) pela leitura até a versão; as outras telas da saúde passam depois, uma d…
+- **DEC-931** (2026-12-20): **O PR 392 entra com o portão bloqueado só pela suíte E2E do 03 no web.** A jornada 12 do 03, e também a 01 do 00, falham contra dev com "Não foi possível carregar os membros" logo depois de aceitar um convite. A correção desse defeito está no próprio PR, no gateway da família, e o E2E roda contra o que está publica…
+- **DEC-932** (2026-12-20): **O PR 396 entra com o portão bloqueado só pela jornada 12 do 03 no web.** O PR corrige o que a jornada acusa depois do aceite do convite (a tela relê o contexto da conta antes de ir ao Início), e o E2E roda contra o que está publicado, então a jornada só passa depois do merge e do deploy-dev. A exceção vale só para…
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
 
@@ -187,19 +238,24 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Abrir o assistente pelo Início` | `5a0e2e51a4832b42` |
 | RN | `RN-INI-RESUMO-005` | `53039e1eb104a50c` |
 | RN | `RN-INI-RESUMO-009` | `6473a19073948800` |
-| Tela | `inicio/Inicio` | `86b205edbcf5097f` |
+| Tela | `inicio/Inicio` | `73ea735fbe5dbe7b` |
+| Tela | `inicio/InicioPainel` | `8e4e20738f0c5071` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
 | Componente | `Button` | `14619664fcc3d575` |
-| Componente | `Card` | `b02205848c0fef54` |
+| Componente | `Card` | `45548f5420e11dbb` |
 | Componente | `Composer` | `87b07821f778a31d` |
+| Componente | `EnergySummaryCompact` | `b9fbf30b430c0ebe` |
 | Componente | `IconButton` | `9f61e15a74322502` |
 | Componente | `ListItem` | `e28783b7588ad6d2` |
 | Componente | `NavigationRail` | `6018bfc482d1154d` |
+| Componente | `SegmentedControl` | `7abe6fd2d73d2460` |
+| Componente | `SetupGuide` | `90d8ae17502a4a3c` |
 | Componente | `Snackbar` | `40edabe787a2d1cc` |
 | Componente | `TabBar` | `09a5d97222cbf08e` |
 | Componente | `TopBar` | `b587f4f3dccd38b7` |
+| Componente | `Widget` | `322dbe14ab5ce256` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -216,3 +272,6 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-13 | base alterada | Componente `Avatar` (novo); Componente `Badge` (novo); Componente `Banner` (novo); Componente `Button` (novo); Componente `Card` (novo); Componente `Composer` (novo); Componente `IconButton` (novo); Componente `ListItem` (novo); Componente `NavigationRail` (novo); Componente `Snackbar` (novo); Componente `TabBar` (novo); Componente `TopBar` (novo); Tela `inicio/Inicio` (novo) |
 | 2026-12-13 | status a fazer → em implementação | Claude, thread Implementar os reqs de início |
 | 2026-12-17 | base alterada; status em implementação → a atualizar | Componente `NavigationRail` (4feab192→6018bfc4) |
+| 2026-12-22 | base alterada | Componente `Card` (b0220584→45548f54); Componente `EnergySummaryCompact` (novo); Componente `SegmentedControl` (novo); Componente `SetupGuide` (novo); Componente `Widget` (novo); Tela `inicio/InicioPainel` (novo) |
+| 2026-12-22 | base alterada | Tela `inicio/Inicio` (86b205ed→73ea735f) |
+| 2026-12-22 | base alterada | Tela `inicio/InicioPainel` (90dcdd98→8e4e2073) |

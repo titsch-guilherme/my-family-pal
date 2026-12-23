@@ -4,7 +4,7 @@ status: gerado
 rf: RF-ALI-MACRO-007
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/macros-por-membro]
 afeta: [servico-alimentacao]
-atualizado: 2026-12-18
+atualizado: 2026-12-22
 ---
 
 # RF-ALI-MACRO-007 — Visibilidade da meta entre membros
@@ -30,4 +30,4 @@ Requisito: [RF-ALI-MACRO-007](../../../../01-requisitos-funcionais/02-alimentaca
 
 ## Design
 
-[Cardapio](../../../../05-design/telas/3-aprovado/alimentacao/Cardapio/README.md), [MetaNutricional](../../../../05-design/telas/3-aprovado/alimentacao/MetaNutricional/README.md) · fluxos: [02-planejar-a-semana](../../../../05-design/fluxos/3-aprovado/alimentacao/02-planejar-a-semana/README.md), [03-meta-restricoes-e-catalogo](../../../../05-design/fluxos/3-aprovado/alimentacao/03-meta-restricoes-e-catalogo/README.md) · componentes do design system: ActionDock, Avatar, Badge, Banner, Button, Card, Checkbox, Chip, EmptyState, Field, IconButton, ListItem, MacroSplit, MealCard, NavigationRail, ProgressBar, SegmentedControl, Sheet, Snackbar, TabBar, TopBar
+[Cardapio](../../../../05-design/telas/3-aprovado/alimentacao/Cardapio/README.md), [MetaNutricional](../../../../05-design/telas/3-aprovado/alimentacao/MetaNutricional/README.md) · fluxos: [02-planejar-a-semana](../../../../05-design/fluxos/3-aprovado/alimentacao/02-planejar-a-semana/README.md), [03-meta-restricoes-e-catalogo](../../../../05-design/fluxos/3-aprovado/alimentacao/03-meta-restricoes-e-catalogo/README.md) · componentes do design system: ActionDock, Avatar, Badge, Banner, BannerStack, Button, Card, Checkbox, Chip, EmptyState, Field, IconButton, ListItem, MacroSplit, MealCard, NavigationRail, ProgressBar, SegmentedControl, SetupGuide, Sheet, Snackbar, TabBar, TopBar

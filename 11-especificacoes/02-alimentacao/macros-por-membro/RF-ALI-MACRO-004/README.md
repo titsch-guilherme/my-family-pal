@@ -4,7 +4,7 @@ status: gerado
 rf: RF-ALI-MACRO-004
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/macros-por-membro]
 afeta: [servico-alimentacao, app-android, app-ios, web-app]
-atualizado: 2026-12-18
+atualizado: 2026-12-22
 ---
 
 # RF-ALI-MACRO-004 — Alterar meta de macros

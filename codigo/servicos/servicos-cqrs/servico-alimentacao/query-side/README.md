@@ -1,9 +1,9 @@
 ---
 id: CODIGO-SERVICOS-SERVICOS-CQRS-SERVICO-ALIMENTACAO-QUERY-SIDE
 status: proposto
-deriva_de: [03-arquitetura/02-por-componente/servicos-cqrs, ADR-0006, ADR-0018, ADR-0019, ADR-0020, ADR-0033]
+deriva_de: [03-arquitetura/02-por-componente/servicos-cqrs, ADR-0006, ADR-0018, ADR-0019, ADR-0020, ADR-0033, ADR-0078]
 afeta: [servicos-cqrs]
-atualizado: 2026-12-07
+atualizado: 2026-12-22
 ---
 
 # query-side (`@mfp/servico-alimentacao-query`)
@@ -29,7 +29,7 @@ src/
 ## Regras
 
 - Lê **só** a tabela de leitura do próprio serviço; toda consulta exige o `familyId` e confere a pertença do chamador (`GetItem`, `ListItems`). O cursor `nextToken` é validado contra a família da consulta.
-- Consistência eventual: `GetItem` aceita `minVersion` (versão devolvida pelo command); se a projeção ainda estiver atrás, `409 projection-behind` e o cliente repete. A resposta traz `asOfVersion`.
+- **Ler a própria escrita** (ADR-0078, DEC-900): antes de cada query, `application/read-your-writes.ts` confere `minVersion` (consultas de um item: alimento, receita, meta, dieta e alergias) e os pares de `versions` dos tipos que a query lê (`NUTRITION_READ_SCOPES`, de `contratos/nutrition/read-scopes.ts`), e responde `409 projection-behind` com `Retry-After` enquanto a `-read` estiver atrás, também sem o documento. Quem não é da família recebe o `403` antes da espera. A marca de exclusão conta como em dia, e a exclusão de alimento, receita ou registro do diário a deixa mesmo quando a cópia nunca chegou. `versions` aceita 4.000 caracteres, porque o id de um registro do diário leva o membro e o dia. O teste `adr-0078-versoes` falha se a tabela não disser um tipo que a query lê.
 - **Projetor idempotente:** `upsertIfNewer` grava só se a versão do evento for maior (`ConditionExpression`); reentrega e eventos fora de ordem viram `skipped`; tipo desconhecido é ignorado; dado inválido falha a mensagem (retentativa e DLQ). O handler SQS responde com falhas parciais (`batchItemFailures`).
 - O corpo da mensagem SQS vem do EventBridge: o CloudEvent do projeto está em `detail`.
 

@@ -169,9 +169,10 @@ export class IdentityStack extends Stack {
       },
     });
 
+    const managedPages = config.auth.loginPages === 'managed';
     const domain = this.userPool.addDomain('Domain', {
       cognitoDomain: { domainPrefix: config.domain.cognitoPrefix },
-      managedLoginVersion: cognito.ManagedLoginVersion.CLASSIC_HOSTED_UI,
+      managedLoginVersion: managedPages ? cognito.ManagedLoginVersion.NEWER_MANAGED_LOGIN : cognito.ManagedLoginVersion.CLASSIC_HOSTED_UI,
     });
     this.domainUrl = domain.baseUrl();
 
@@ -196,6 +197,14 @@ export class IdentityStack extends Stack {
         preventUserExistenceErrors: true,
       });
       appClient.node.addDependency(google);
+      if (managedPages) {
+        // Managed login answers with an error page for an app client that has no style.
+        new cognito.CfnManagedLoginBranding(this, `${name}LoginStyle`, {
+          userPoolId: this.userPool.userPoolId,
+          clientId: appClient.userPoolClientId,
+          useCognitoProvidedValues: true,
+        });
+      }
       new CfnOutput(this, `${name}ClientId`, { value: appClient.userPoolClientId });
       return appClient;
     };

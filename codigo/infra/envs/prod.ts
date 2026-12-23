@@ -21,6 +21,8 @@ export const prod: EnvConfig = {
     // Codes of e-mail and password sign-in from no-reply@my-family-pal.com (ADR-0071); the flag stays off until SES
     // production access (RN-IDF-SENHA-015).
     codeEmail: 'ses',
+    // Moves to `managed` only after the logins are checked in dev and the owner approves it (DEC-947).
+    loginPages: 'classic',
     // Never in prod: `validate` fails the synth if this is turned on (ADR-0066).
     testAccounts: false,
     callbacks: {

@@ -1,5 +1,5 @@
 import { type BaseFoodView, type FamilyFoodView, matches, normalize } from '../../../domain/food-view.ts';
-import type { BaseCatalogSource, BaseSearch, FoodReadModel, MirroredKind, MirroredRecord, ReadModel, WriteModelSource } from '../../../ports/read-model.ts';
+import type { BaseCatalogSource, BaseSearch, DocProgress, FoodReadModel, MirroredKind, MirroredRecord, ReadModel, WriteModelSource } from '../../../ports/read-model.ts';
 import { MemoryMirror } from './memory-mirror.ts';
 
 const key = (familyId: string, foodId: string) => `${familyId}#${foodId}`;
@@ -7,6 +7,7 @@ const key = (familyId: string, foodId: string) => `${familyId}#${foodId}`;
 /** In-memory read model (local and tests): family foods, the mirrored records and the family directory. */
 export class MemoryReadModel extends MemoryMirror implements FoodReadModel, ReadModel {
   readonly foods = new Map<string, FamilyFoodView>();
+  readonly removedFoods = new Set<string>();
 
   async getFamilyFood(familyId: string, foodId: string) {
     const found = this.foods.get(key(familyId, foodId));
@@ -18,6 +19,7 @@ export class MemoryReadModel extends MemoryMirror implements FoodReadModel, Read
   }
 
   async putFamilyFoodIfNewer(view: FamilyFoodView): Promise<'applied' | 'skipped'> {
+    if (this.removedFoods.has(key(view.familyId, view.foodId))) return 'skipped';
     const current = this.foods.get(key(view.familyId, view.foodId));
     if (current && current.version >= view.version) return 'skipped';
     this.foods.set(key(view.familyId, view.foodId), structuredClone(view));
@@ -26,6 +28,17 @@ export class MemoryReadModel extends MemoryMirror implements FoodReadModel, Read
 
   async deleteFamilyFood(familyId: string, foodId: string) {
     this.foods.delete(key(familyId, foodId));
+    this.removedFoods.add(key(familyId, foodId));
+  }
+
+  async progressOf(familyId: string, kind: 'food' | MirroredKind, id: string): Promise<DocProgress> {
+    if (kind === 'food') {
+      if (this.removedFoods.has(key(familyId, id))) return 'removed';
+      const food = this.foods.get(key(familyId, id));
+      return food && { version: food.version };
+    }
+    const found = this.records.get(`${familyId}#${kind}#${id}`);
+    return found && (found.deleted ? 'removed' : { version: found.version });
   }
 }
 

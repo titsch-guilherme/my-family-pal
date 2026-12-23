@@ -3,14 +3,14 @@ id: VAL-MOD-INI
 status: rascunho
 deriva_de: [01-requisitos-funcionais/07-inicio, 06-qualidade/validacoes/README.md]
 afeta: [06-qualidade/rastreabilidade/README.md]
-atualizado: 2026-12-17
+atualizado: 2026-12-22
 ---
 
 # Validações — 07-inicio
 
 Índice **gerado** por `validacao.py indice` (não edite à mão). Um registro por RF, na pasta da capacidade. Formato e processo: [`06-qualidade/validacoes`](../README.md).
 
-Registros: 14 de 14 RFs; a revalidar: 0.
+Registros: 14 de 27 RFs; a revalidar: 0.
 
 ### `atalhos`
 
@@ -20,6 +20,23 @@ Registros: 14 de 14 RFs; a revalidar: 0.
 | RF-INI-ATALHO-002 | Escolher os atalhos junto com a navegação | em andamento | 8/8 | E4 2026-12-14 `ea9dab6` Local (xcodebuild test, simulador): passou | [RF-INI-ATALHO-002.md](atalhos/RF-INI-ATALHO-002.md) |
 | RF-INI-ATALHO-003 | Atalhos padrão | em andamento | 8/8 | E3 2026-12-14 `448c6ca` Local (Vitest): passou | [RF-INI-ATALHO-003.md](atalhos/RF-INI-ATALHO-003.md) |
 
+### `painel-da-familia`
+
+| RF | Título | Status de teste | Critérios cobertos | Última execução | Registro |
+|---|---|---|---|---|---|
+| RF-INI-PAINEL-001 | Painel de widgets em três formatos | não iniciado | — | — | — |
+| RF-INI-PAINEL-002 | Widget Diário da família | não iniciado | — | — | — |
+| RF-INI-PAINEL-003 | Widget Cardápio de hoje | não iniciado | — | — | — |
+| RF-INI-PAINEL-004 | Widget Treino de hoje | não iniciado | — | — | — |
+| RF-INI-PAINEL-005 | Widget Semana de treinos | não iniciado | — | — | — |
+| RF-INI-PAINEL-006 | Widget Objetivos | não iniciado | — | — | — |
+| RF-INI-PAINEL-007 | Dia completo de cada membro | não iniciado | — | — | — |
+| RF-INI-PAINEL-008 | Sequência de dias completos | não iniciado | — | — | — |
+| RF-INI-PAINEL-009 | Estados vazio, em andamento e feito | não iniciado | — | — | — |
+| RF-INI-PAINEL-010 | Dados de todos os membros que o usuário pode ver | não iniciado | — | — | — |
+| RF-INI-PAINEL-011 | Resumo do dia de quem está usando | não iniciado | — | — | — |
+| RF-INI-PAINEL-012 | Widget Cardápio da semana | não iniciado | — | — | — |
+
 ### `primeiros-passos`
 
 | RF | Título | Status de teste | Critérios cobertos | Última execução | Registro |
@@ -27,6 +44,7 @@ Registros: 14 de 14 RFs; a revalidar: 0.
 | RF-INI-PASSOS-001 | Sugerir os primeiros passos | em andamento | 10/10 | E5 2026-12-14 `5eb217e` Local (JVM, Gradle; swift test, macOS): passou | [RF-INI-PASSOS-001.md](primeiros-passos/RF-INI-PASSOS-001.md) |
 | RF-INI-PASSOS-002 | Passo feito some da lista | em andamento | 10/10 | E3 2026-12-14 `5eb217e` Local (JVM, Gradle; swift test, macOS): passou | [RF-INI-PASSOS-002.md](primeiros-passos/RF-INI-PASSOS-002.md) |
 | RF-INI-PASSOS-003 | Dispensar os primeiros passos | em andamento | 6/6 | E3 2026-12-14 `5eb217e` Local (JVM, Gradle; swift test, macOS): passou | [RF-INI-PASSOS-003.md](primeiros-passos/RF-INI-PASSOS-003.md) |
+| RF-INI-PASSOS-004 | Guia por módulo no Início | não iniciado | — | — | — |
 
 ### `resumo-do-dia`
 

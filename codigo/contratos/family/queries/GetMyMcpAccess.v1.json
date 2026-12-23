@@ -1,0 +1,142 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/family/queries/GetMyMcpAccess.v1.json",
+  "title": "GetMyMcpAccess",
+  "description": "Situação do MCP para a própria pessoa: se está liberada, o endereço do servidor, o aviso e os clientes conectados. Quem não foi liberado recebe só `access: not_granted`, e o app não mostra a entrada (ADR-0084).",
+  "x-contract": {
+    "id": "QRY-GetMyMcpAccess",
+    "service": "family",
+    "route": "GET /api/family/v1/queries/GetMyMcpAccess",
+    "authorization": "self",
+    "requirements": [
+      "RF-IA-MCP-001",
+      "RF-IA-MCP-002",
+      "RF-IA-MCP-003",
+      "RF-IA-MCP-007"
+    ]
+  },
+  "x-assistant": {
+    "exposed": false,
+    "confirmation": "none"
+  },
+  "type": "object",
+  "properties": {
+    "params": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "minVersion": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Versão da conta devolvida em `versions` por um command aceito (ADR-0078). Enquanto a projeção estiver atrás dela, a query responde 409 `projection-behind` com `Retry-After`, também quando o item ainda não existe."
+        }
+      },
+      "required": [],
+      "description": "Parâmetros da query string."
+    },
+    "result": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "access": {
+          "type": "string",
+          "enum": [
+            "granted",
+            "not_granted"
+          ],
+          "description": "`not_granted` também depois de retirado. Não diz o motivo nem quem mudou."
+        },
+        "serverUrl": {
+          "type": "string",
+          "format": "uri",
+          "description": "Endereço para adicionar no cliente de IA. Só com `granted`."
+        },
+        "notice": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Aviso dos dados que saem do app. Só com `granted`. Aceite necessário quando `acceptedVersion` falta ou é menor que `currentVersion`.",
+          "properties": {
+            "currentVersion": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "Versão vigente do texto."
+            },
+            "acceptedVersion": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "Última versão aceita."
+            },
+            "acceptedAt": {
+              "type": "string",
+              "format": "date-time",
+              "description": "Quando foi aceita."
+            }
+          },
+          "required": [
+            "currentVersion"
+          ]
+        },
+        "clients": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "connectionId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64,
+                "description": "Identificador opaco (ULID)."
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80,
+                "description": "Nome do cliente na lista aceita (ex.: `Claude`)."
+              },
+              "connectedAt": {
+                "type": "string",
+                "format": "date-time",
+                "description": "Quando o cliente se conectou."
+              },
+              "lastUsedAt": {
+                "type": "string",
+                "format": "date-time",
+                "description": "Última chamada. Ausente: ainda não usou."
+              }
+            },
+            "required": [
+              "connectionId",
+              "name",
+              "connectedAt"
+            ]
+          },
+          "maxItems": 20,
+          "description": "Clientes conectados, do mais recente. Só com `granted`."
+        }
+      },
+      "required": [
+        "access"
+      ],
+      "if": {
+        "properties": {
+          "access": {
+            "const": "granted"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "access",
+          "serverUrl",
+          "notice",
+          "clients"
+        ]
+      }
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

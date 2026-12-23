@@ -95,6 +95,8 @@ Também considerados:
 2. o produto exigir que o serviço restrinja o agente **abaixo** das capacidades do usuário de forma verificável (ex.: "exclusão de conta nunca via assistente");
 3. auditoria ou conformidade exigirem prova criptográfica de que a ação veio do agente.
 
+**Primeiro uso da opção B (aprovado em 2026-12-22, [ADR-0084](../02-decisoes-adr/0084-servidor-mcp-para-membros.md)):** o `mcp-membros`, em que o cliente é de terceiros e o canal fica abaixo das capacidades da pessoa (gatilho 2). O `api-agente` continua na opção A.
+
 Para não travar essa evolução, desde já: serviços validam escopo por rota (não só "token válido"), registram `actor.via`, e o agente centraliza a obtenção do token de saída em uma única função (`getDownstreamToken(context)`) que hoje devolve o token recebido.
 
 ## 5. Regras para quem implementa

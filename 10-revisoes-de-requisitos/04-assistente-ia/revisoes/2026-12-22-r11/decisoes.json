@@ -1,0 +1,59 @@
+{
+ "formato": "mfp-revisao/1",
+ "modulo": "04-assistente-ia",
+ "rodada": "2026-12-22-r11",
+ "gerado_em": "2026-12-22T21:06:31",
+ "exportado_em": "2026-12-23T02:12:39Z",
+ "revisor": "Guilherme",
+ "comentario_geral": "Aprovado na thread \"Continuar o MCP para membros no Air\" em 2026-12-23 02:12 UTC (\"aprovado\").",
+ "itens": {
+  "PQ:IA-P-33": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "d3bc6671253b946e",
+   "tipo": "PQ",
+   "id": "IA-P-33",
+   "titulo": "Quem usa só e-mail e senha pode conectar um cliente ao MCP? A página de login das famílias mostra só o Google (PQ-425)"
+  },
+  "PQ:IA-P-34": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "88dd50ce350141ef",
+   "tipo": "PQ",
+   "id": "IA-P-34",
+   "titulo": "As 12 metas de segurança, privacidade, desempenho e custo do servidor MCP (`RNF-MCPMEM-*`) valem para o código?"
+  },
+  "RF:RF-IA-MCP-002": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "cc61b881c8181d60",
+   "tipo": "RF",
+   "id": "RF-IA-MCP-002",
+   "titulo": "Conectar um cliente de IA com a conta do app"
+  },
+  "CAP:acesso-por-mcp": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "e24e5d14c9350431",
+   "tipo": "CAP",
+   "id": "CAP-IA-MCP",
+   "titulo": "acesso-por-mcp"
+  },
+  "CT:RF-IA-MCP-002": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "1bd5e55f480fe53d",
+   "tipo": "CT",
+   "id": "RF-IA-MCP-002 · casos de teste",
+   "titulo": "Conectar um cliente de IA com a conta do app"
+  },
+  "CT:RF-IA-MCP-007": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "bb206db4f3049878",
+   "tipo": "CT",
+   "id": "RF-IA-MCP-007 · casos de teste",
+   "titulo": "Ver e desconectar os clientes conectados"
+  }
+ }
+}

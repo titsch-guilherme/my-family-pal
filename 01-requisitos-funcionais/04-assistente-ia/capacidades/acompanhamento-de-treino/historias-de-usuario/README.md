@@ -56,7 +56,7 @@ Cenário: Só a pedido
 
 | Caso de teste | Unitário | Mockado | Screenshot | E2E | Observação |
 |---|---|---|---|---|---|
-| C01 Começar por pedido | agente, sau | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+| C01 Começar por pedido | agente, sau | — | — | — | observado em uso por telemetria (ADR-0053); roteiro com modelo real em dev: ROT-IA-08 |
 | C02 Treino de hoje com botão | — | and, ios, web | and, ios, web | and, ios, web | — |
 | C03 Sessão já em andamento | — | and, ios, web | and, ios, web | and, ios, web | — |
 | C04 Sem plano ativo | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
@@ -180,7 +180,7 @@ Cenário: O treino mudou enquanto o assistente respondia
 |---|---|---|---|---|---|
 | C01 Um toque | agente, sau | and, ios, web | — | and, ios, web | — |
 | C02 Ajustar antes de registrar | agente, sau | and, ios, web | and, ios, web | and, ios, web | — |
-| C03 Por fala ou texto | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+| C03 Por fala ou texto | — | — | — | — | observado em uso por telemetria (ADR-0053); roteiro com modelo real em dev: ROT-IA-08 |
 | C04 Valor que falta | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
 | C05 Sem sessão em andamento | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
 | C06 Fora dos limites | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
@@ -353,7 +353,7 @@ Cenário: Opções de atualizar o treino
 |---|---|---|---|---|---|
 | C01 Todas as séries feitas | agente, sau | and, ios, web | and, ios, web | and, ios, web | — |
 | C02 Concluir pelo painel | agente, sau | and, ios, web | and, ios, web | and, ios, web | — |
-| C03 Concluir com séries por fazer | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+| C03 Concluir com séries por fazer | — | — | — | — | observado em uso por telemetria (ADR-0053); roteiro com modelo real em dev: ROT-IA-08 |
 | C04 Descartar | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
 | C05 Sem conexão ao concluir | — | and, ios, web | and, ios, web | — | — |
 | C06 Opções de atualizar o treino | — | and, ios, web | and, ios, web | and, ios, web | — |
