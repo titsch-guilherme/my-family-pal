@@ -54,6 +54,7 @@ import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.myfamilypal.core.designsystem.theme.MfpTheme
@@ -342,7 +343,7 @@ fun MfpEnergySummary(
                         Column(
                             Modifier.weight(1f).fillMaxHeight().background(c.bgSurface, RoundedCornerShape(12.dp)).padding(if (narrow) 8.dp else 10.dp),
                         ) {
-                            Text(m.label, style = sans(13f, 1.3f, FontWeight.Medium), color = c.textSecondary)
+                            Text(m.label, style = sans(13f, 1.3f, FontWeight.Medium), color = c.textSecondary, softWrap = false, overflow = TextOverflow.Visible)
                             Text(m.text, style = sans(if (narrow) 13f else 14f, 1.25f, FontWeight.SemiBold, tabular = true), color = c.textPrimary, modifier = Modifier.padding(top = 2.dp, bottom = 8.dp))
                             Spacer(Modifier.weight(1f))
                             MacroBarTrack(m.percent, macroColor(m.kind), 6.dp, m.description)
@@ -361,8 +362,9 @@ private fun Side(side: Pair<String, String>?, narrow: Boolean, modifier: Modifie
     val c = MfpTheme.colors
     Column(modifier.semantics(mergeDescendants = true) {}, horizontalAlignment = Alignment.CenterHorizontally) {
         if (side != null) {
-            Text(side.first, style = sans(13f, 1.3f, FontWeight.Medium), color = c.moduleAlimentacaoFg, textAlign = TextAlign.Center)
-            Text(side.second, style = display(if (narrow) 18f else 22f, 1.2f), color = c.textPrimary)
+            // As the web, the side words do not wrap: in a 300 dp column "Consumido" passes its share and stays whole.
+            Text(side.first, style = sans(13f, 1.3f, FontWeight.Medium), color = c.moduleAlimentacaoFg, textAlign = TextAlign.Center, softWrap = false, overflow = TextOverflow.Visible)
+            Text(side.second, style = display(if (narrow) 18f else 22f, 1.2f), color = c.textPrimary, softWrap = false, overflow = TextOverflow.Visible)
         }
     }
 }
@@ -466,7 +468,9 @@ fun MfpMealLog(
         }
         if (items.isNotEmpty()) {
             Rule(c.borderDefault)
-            MfpMealLogItems(items)
+            // As the prototypes draw it: each item is the first child of its own list entry, so `:first-child` drops
+            // every rule between items (.mfp-meal-log__item).
+            MfpMealLogItems(items, divided = false)
         }
         if (planned != null) {
             Canvas(Modifier.fillMaxWidth().height(1.dp)) {

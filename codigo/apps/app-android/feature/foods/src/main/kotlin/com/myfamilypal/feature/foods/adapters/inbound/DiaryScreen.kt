@@ -42,6 +42,7 @@ import com.myfamilypal.core.designsystem.components.MfpBadge
 import com.myfamilypal.core.designsystem.components.MfpBanner
 import com.myfamilypal.core.designsystem.components.MfpMiniAvatar
 import com.myfamilypal.core.designsystem.components.MfpButton
+import com.myfamilypal.core.designsystem.components.MfpGlyphs
 import com.myfamilypal.core.designsystem.components.MfpButtonSize
 import com.myfamilypal.core.designsystem.components.MfpButtonStyle
 import com.myfamilypal.core.designsystem.components.MfpFilterChip
@@ -458,8 +459,9 @@ private fun MealBlock(
         plannedAction = plan?.let { p -> { MfpButton(stringResource(R.string.diary_ate_planned), { actions.atePlanned(p) }, style = MfpButtonStyle.Secondary, size = MfpButtonSize.Small, enabled = !busy) } },
         actions = if (day.canLog) ({
             Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                MfpButton(stringResource(R.string.nutrition_add), { navigator.navigate(MfpRoute.DiaryAdd(day.memberId, day.date.toString(), meal.wire)) }, style = MfpButtonStyle.Text, size = MfpButtonSize.Small)
-                MfpButton(stringResource(R.string.diary_copy_from_other_day), { onCopy(meal) }, style = MfpButtonStyle.Text, size = MfpButtonSize.Small)
+                // Prototype Diario: the meal's text buttons carry the add and copy icons.
+                MfpButton(stringResource(R.string.nutrition_add), { navigator.navigate(MfpRoute.DiaryAdd(day.memberId, day.date.toString(), meal.wire)) }, style = MfpButtonStyle.Text, size = MfpButtonSize.Small, icon = MfpGlyphs.Add)
+                MfpButton(stringResource(R.string.diary_copy_from_other_day), { onCopy(meal) }, style = MfpButtonStyle.Text, size = MfpButtonSize.Small, icon = FoodIcons.CopyDay)
             }
         }) else null,
     )
