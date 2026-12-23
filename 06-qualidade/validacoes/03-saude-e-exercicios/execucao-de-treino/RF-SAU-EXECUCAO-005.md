@@ -63,29 +63,29 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C04 Pular exercício | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao.test.ts` | Local (Vitest) | E18 | passou |
 | C04 Pular exercício | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao005Test.kt` | Local (JVM, Gradle) | E21 | passou |
 | C04 Pular exercício | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-005.test.tsx` | Local (Vitest) | E20 | passou |
-| C01 Ir para outro exercício | ios | unitário (regras da sessão, sem tela) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao005Tests.swift` | Local (swift test, macOS) | E19 | passou |
-| C01 Ir para outro exercício | ios | mockado (SessionModel + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao005Tests.swift` | Local (swift test, macOS) | E19 | passou |
-| C02 Trocar na hora | ios | unitário (regras da sessão, sem tela) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao005Tests.swift` | Local (swift test, macOS) | E19 | passou |
-| C02 Trocar na hora | ios | mockado (SessionModel + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao005Tests.swift` | Local (swift test, macOS) | E19 | passou |
-| C03 Adicionar exercício na hora | ios | unitário (regras da sessão, sem tela) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao005Tests.swift` | Local (swift test, macOS) | E19 | passou |
-| C03 Adicionar exercício na hora | ios | mockado (SessionModel + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao005Tests.swift` | Local (swift test, macOS) | E19 | passou |
-| C04 Pular exercício | ios | unitário (regras da sessão, sem tela) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao005Tests.swift` | Local (swift test, macOS) | E19 | passou |
-| C04 Pular exercício | ios | mockado (SessionModel + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao005Tests.swift` | Local (swift test, macOS) | E19 | passou |
-| C02 Trocar na hora | ios | unitário (modelo + serviço em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/SessionWithoutNetworkTests.swift` | Local (swift test, macOS) | E19 | passou |
+| C01 Ir para outro exercício | ios | unitário (regras da sessão, sem tela) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao005Tests.swift` | Local (swift test, macOS) | E22 | passou |
+| C01 Ir para outro exercício | ios | mockado (SessionModel + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao005Tests.swift` | Local (swift test, macOS) | E22 | passou |
+| C02 Trocar na hora | ios | unitário (regras da sessão, sem tela) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao005Tests.swift` | Local (swift test, macOS) | E22 | passou |
+| C02 Trocar na hora | ios | mockado (SessionModel + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao005Tests.swift` | Local (swift test, macOS) | E22 | passou |
+| C03 Adicionar exercício na hora | ios | unitário (regras da sessão, sem tela) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao005Tests.swift` | Local (swift test, macOS) | E22 | passou |
+| C03 Adicionar exercício na hora | ios | mockado (SessionModel + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao005Tests.swift` | Local (swift test, macOS) | E22 | passou |
+| C04 Pular exercício | ios | unitário (regras da sessão, sem tela) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao005Tests.swift` | Local (swift test, macOS) | E22 | passou |
+| C04 Pular exercício | ios | mockado (SessionModel + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao005Tests.swift` | Local (swift test, macOS) | E22 | passou |
+| C02 Trocar na hora | ios | unitário (modelo + serviço em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/SessionWithoutNetworkTests.swift` | Local (swift test, macOS) | E22 | passou |
 | C05 Deslizar entre exercícios | sau | — | N/A — acontece no aparelho; a tabela de casos de teste não pede o serviço | — | — | — |
 | C05 Deslizar entre exercícios | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-005.test.tsx` | Local (Vitest) | E20 | passou |
-| C05 Deslizar entre exercícios | ios | mockado (SessionModel + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao005Tests.swift` | Local (swift test, macOS) | E19 | passou |
+| C05 Deslizar entre exercícios | ios | mockado (SessionModel + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao005Tests.swift` | Local (swift test, macOS) | E22 | passou |
 | C06 Exercício com registro e não concluído | sau | — | N/A — acontece no aparelho; a tabela de casos de teste não pede o serviço | — | — | — |
 | C06 Exercício com registro e não concluído | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-005.test.tsx` | Local (Vitest) | E20 | passou |
-| C06 Exercício com registro e não concluído | ios | unitário (regras da sessão, sem tela) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao005Tests.swift` | Local (swift test, macOS) | E19 | passou |
-| C06 Exercício com registro e não concluído | ios | mockado (SessionModel + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao005Tests.swift` | Local (swift test, macOS) | E19 | passou |
+| C06 Exercício com registro e não concluído | ios | unitário (regras da sessão, sem tela) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao005Tests.swift` | Local (swift test, macOS) | E22 | passou |
+| C06 Exercício com registro e não concluído | ios | mockado (SessionModel + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao005Tests.swift` | Local (swift test, macOS) | E22 | passou |
 | C07 Mudar o superset na sessão | sau | — | N/A — acontece no aparelho; a tabela de casos de teste não pede o serviço | — | — | — |
 | C07 Mudar o superset na sessão | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-005.test.tsx` | Local (Vitest) | E20 | passou |
-| C07 Mudar o superset na sessão | ios | unitário (regras da sessão, sem tela) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao005Tests.swift` | Local (swift test, macOS) | E19 | passou |
-| C07 Mudar o superset na sessão | ios | mockado (SessionModel + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao005Tests.swift` | Local (swift test, macOS) | E19 | passou |
+| C07 Mudar o superset na sessão | ios | unitário (regras da sessão, sem tela) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao005Tests.swift` | Local (swift test, macOS) | E22 | passou |
+| C07 Mudar o superset na sessão | ios | mockado (SessionModel + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao005Tests.swift` | Local (swift test, macOS) | E22 | passou |
 | C08 Ver o detalhe do exercício | sau | — | N/A — acontece no aparelho; a tabela de casos de teste não pede o serviço | — | — | — |
 | C08 Ver o detalhe do exercício | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-005.test.tsx` | Local (Vitest) | E20 | passou |
-| C08 Ver o detalhe do exercício | ios | mockado (SessionModel + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao005Tests.swift` | Local (swift test, macOS) | E19 | passou |
+| C08 Ver o detalhe do exercício | ios | mockado (SessionModel + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao005Tests.swift` | Local (swift test, macOS) | E22 | passou |
 | C06 Exercício com registro e não concluído | web | unitário (domínio, sem tela) | `codigo/apps/web-app/modules/workouts/tests/session-rules.test.ts` | Local (Vitest) | E20 | passou |
 | C07 Mudar o superset na sessão | web | unitário (domínio, sem tela) | `codigo/apps/web-app/modules/workouts/tests/session-rules.test.ts` | Local (Vitest) | E20 | passou |
 | C01 Ir para outro exercício | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionScreenTest.kt` | Local (JVM, Gradle) | E21 | passou |
@@ -126,6 +126,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E19 | 2026-12-20 | `4878eda03` | Local (swift test, macOS) | passou | PR titsch-guilherme/my-family-pal#384 |
 | E20 | 2026-12-20 | `553ad3d64` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#384 |
 | E21 | 2026-12-23 | `8e6e2b2d5` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#384 |
+| E22 | 2026-12-23 | `51b781613` | Local (swift test, macOS) | passou | PR titsch-guilherme/my-family-pal#384 |
 
 ## 3. RNF verificados junto
 

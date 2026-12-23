@@ -9,8 +9,8 @@ type Contract = { title: string; 'x-contract'?: { status?: string }; properties:
 const contracts = readdirSync(DIR)
   .filter((file) => file.endsWith('.json'))
   .map((file) => JSON.parse(readFileSync(new URL(file, DIR), 'utf8')) as Contract)
-  // A contract still in review (`x-contract.status: "proposed"`) has no scope: it enters read-scopes.json when the
-  // status is removed. If the route comes later, servico-saude lists the query as without a route (adr-0078-versoes).
+  // A contract still in review (`x-contract.status: "proposed"`) has no route yet: its scope enters read-scopes.json
+  // together with the route in servico-saude, when the status is removed.
   .filter((contract) => contract['x-contract']?.status !== 'proposed');
 
 describe('ADR-0078 escopos de leitura das queries da saúde (DEC-900)', () => {
@@ -31,7 +31,7 @@ describe('ADR-0078 escopos de leitura das queries da saúde (DEC-900)', () => {
   });
 
   it('[ADR-0078] só tipos de documento da saúde, sem repetir', () => {
-    const KINDS = ['exercise', 'workout', 'plan', 'session', 'goal', 'entry', 'assessment', 'profile'];
+    const KINDS = ['exercise', 'workout', 'plan', 'session', 'goal', 'entry', 'assessment', 'profile', 'video'];
     for (const scope of Object.values(HEALTH_READ_SCOPES)) {
       for (const kind of scope.kinds) expect(KINDS).toContain(kind);
       expect(new Set(scope.kinds).size).toBe(scope.kinds.length);

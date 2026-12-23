@@ -2,8 +2,9 @@
 // RF-SAU-TREINO-003 — Criar treino.
 import { cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
-import { THEO } from '../src/adapters/outbound/fake-household.ts';
+import { MARINA, THEO } from '../src/adapters/outbound/fake-household.ts';
 import { copyTargets } from '../src/domain/members.ts';
+import { firstRestDay, nextLetter } from '../src/domain/new-workout.ts';
 import { button, renderWorkouts } from './harness.tsx';
 
 afterEach(cleanup);
@@ -103,5 +104,133 @@ describe('RF-SAU-TREINO-003', () => {
     expect(screen.queryByRole('link', { name: /Marina/ })).toBeNull();
     const household = await fake.household.getHousehold();
     expect(copyTargets(household, THEO).map((m) => m.memberId)).toEqual([THEO]);
+  });
+
+  const plan = (fake: Awaited<ReturnType<typeof renderWorkouts>>, planId: string) => fake.state.library.plans.find((p) => p.planId === planId)!;
+  const newSheet = async () => within(await screen.findByRole('dialog', { name: 'Novo treino' }));
+  const nameField = (sheet: Awaited<ReturnType<typeof newSheet>>) => sheet.getByRole('textbox', { name: 'Nome do treino' }) as HTMLInputElement;
+  /** From the sheet to the saved workout, with one exercise. */
+  const makeIt = async (sheet: Awaited<ReturnType<typeof newSheet>>, name: string) => {
+    fireEvent.change(nameField(sheet), { target: { value: name } });
+    fireEvent.click(sheet.getByRole('button', { name: 'Escolher exercícios' }));
+    fireEvent.change(await screen.findByRole('searchbox', { name: 'Buscar exercício' }), { target: { value: 'prancha' } });
+    fireEvent.click(await screen.findByRole('checkbox', { name: 'Escolher Prancha' }));
+    fireEvent.click(await button(/^Adicionar 1/));
+    fireEvent.click(await button('Salvar'));
+  };
+
+  it('[RF-SAU-TREINO-003] C05 Nome antes dos exercícios (pedido de 2026-12-15, TRE-07)', async () => {
+    const fake = await renderWorkouts('/workouts', { variant: 'novoTreino', protoStates: false });
+    fireEvent.click(await button('Adicionar treino'));
+    const sheet = await newSheet();
+    const name = nameField(sheet);
+    expect(name.value).toBe('Treino D');
+    await waitFor(() => expect(document.activeElement).toBe(name));
+    expect([name.selectionStart, name.selectionEnd]).toEqual([0, 'Treino D'.length]);
+    fireEvent.change(name, { target: { value: ' ' } });
+    fireEvent.click(sheet.getByRole('button', { name: 'Escolher exercícios' }));
+    expect(sheet.getByText('Digite um nome de 1 a 60 caracteres.')).toBeTruthy();
+    fireEvent.change(name, { target: { value: 'Treino D' } });
+    fireEvent.click(sheet.getByRole('button', { name: 'Escolher exercícios' }));
+    // The library opens with the name on top, and nothing is saved until there is an exercise.
+    expect(await screen.findByRole('searchbox', { name: 'Buscar exercício' })).toBeTruthy();
+    expect(screen.getByText('Treino D')).toBeTruthy();
+    expect(newWorkouts(fake, 'Treino D')).toHaveLength(0);
+    expect((await button(/^Adicionar 0/) as HTMLButtonElement).disabled).toBe(true);
+  });
+
+  it('[RF-SAU-TREINO-003] C05 a próxima letra livre e o primeiro dia de folga', () => {
+    expect(nextLetter(['Treino A', 'B — Pernas', 'c'], 'Treino')).toBe('D');
+    expect(nextLetter(['Treino A', 'Treino C'], 'Treino')).toBe('B');
+    expect(nextLetter(['Abdômen', 'Braços', 'A pé'], 'Treino')).toBe('A');
+    expect(nextLetter([...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'], 'Treino')).toBeNull();
+    const all = { planId: 'p', name: 'Semana', model: 'weekly' as const };
+    expect(firstRestDay({ ...all, days: [{ weekday: 'tue', workoutId: 'w' }] }, '2026-12-01')).toBe('wed');
+    expect(firstRestDay({ ...all, days: (['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'] as const).map((weekday) => ({ weekday, workoutId: 'w' })) }, '2026-12-01')).toBe('tue');
+  });
+
+  it('[RF-SAU-TREINO-003] C05 o endereço do treino novo sem nome abre a folha', async () => {
+    await renderWorkouts('/workouts/new', { protoStates: false });
+    expect(nameField(await newSheet()).value).toBe('Treino A');
+  });
+
+  it('[RF-SAU-TREINO-003] C06 Entra no plano por padrão (decidido em 2026-12-15, TRE-06)', async () => {
+    const fake = await renderWorkouts('/workouts', { protoStates: false });
+    fireEvent.click(await button('Adicionar treino'));
+    const sheet = await newSheet();
+    expect(sheet.getByText('Entra no fim do plano de treino, como Dia 9.')).toBeTruthy();
+    await makeIt(sheet, 'Braços');
+    await waitFor(() => expect(newWorkouts(fake, 'Braços')).toHaveLength(1));
+    expect(plan(fake, 'p-ppl').cycle).toHaveLength(9);
+    expect(plan(fake, 'p-ppl').cycle![8]!.workoutId).toBe(newWorkouts(fake, 'Braços')[0]!.workoutId);
+    const days = within(await screen.findByRole('list', { name: 'Dias do plano de treino', hidden: true }));
+    await waitFor(() => expect(days.getAllByRole('listitem', { hidden: true })).toHaveLength(9));
+  });
+
+  it('[RF-SAU-TREINO-003] C06 com 28 dias no ciclo, o treino novo fica livre', async () => {
+    const fake = await renderWorkouts('/workouts', {
+      protoStates: false,
+      edit: (f) => {
+        f.state.library.plans = f.state.library.plans.map((p) => (p.planId === 'p-ppl' ? { ...p, cycle: Array.from({ length: 28 }, () => ({ workoutId: 'w-push-1' })) } : p));
+      },
+    });
+    fireEvent.click(await button('Adicionar treino'));
+    const sheet = await newSheet();
+    expect(sheet.getByText('O plano de treino já tem 28 dias. Este fica em Treinos livres.')).toBeTruthy();
+    expect(sheet.queryByRole('checkbox', { name: /Treino livre/ })).toBeNull();
+    await makeIt(sheet, 'Braços');
+    await waitFor(() => expect(newWorkouts(fake, 'Braços')).toHaveLength(1));
+    expect(plan(fake, 'p-ppl').cycle).toHaveLength(28);
+  });
+
+  it('[RF-SAU-TREINO-003] C07 Dia da semana no plano semanal', async () => {
+    const fake = await renderWorkouts(`/workouts?member=${MARINA}`, { protoStates: false });
+    fireEvent.click(await button('Adicionar treino'));
+    const sheet = await newSheet();
+    const days = within(sheet.getByRole('radiogroup', { name: 'Dia no plano de treino' }));
+    expect(days.getAllByRole('radio').map((x) => x.textContent)).toEqual(['Seg · A', 'Ter', 'Qua · B', 'Qui', 'Sex · C', 'Sáb', 'Dom']);
+    expect(days.getByRole('radio', { checked: true }).textContent).toBe('Ter');
+    expect(nameField(sheet).value).toBe('Treino D');
+    await makeIt(sheet, 'Treino D');
+    await waitFor(() => expect(newWorkouts(fake, 'Treino D')).toHaveLength(1));
+    const { workoutId, memberId } = newWorkouts(fake, 'Treino D')[0]!;
+    expect(memberId).toBe(MARINA);
+    expect(plan(fake, 'p-marina').days!.find((d) => d.weekday === 'tue')!.workoutId).toBe(workoutId);
+  });
+
+  it('[RF-SAU-TREINO-003] C07 num dia que já tem treino, o novo toma o lugar e o antigo fica livre', async () => {
+    const fake = await renderWorkouts(`/workouts?member=${MARINA}`, { protoStates: false });
+    fireEvent.click(await button('Adicionar treino'));
+    const sheet = await newSheet();
+    fireEvent.click(sheet.getByRole('radio', { name: /^Quarta/i }));
+    await makeIt(sheet, 'Treino D');
+    await waitFor(() => expect(newWorkouts(fake, 'Treino D')).toHaveLength(1));
+    expect(plan(fake, 'p-marina').days!.find((d) => d.weekday === 'wed')).toMatchObject({ workoutId: newWorkouts(fake, 'Treino D')[0]!.workoutId, time: '18:00' });
+    expect(fake.state.library.workouts.has('w-marina-b')).toBe(true);
+  });
+
+  it('[RF-SAU-TREINO-003] C08 Treino livre', async () => {
+    const fake = await renderWorkouts('/workouts', { protoStates: false });
+    fireEvent.click(await button('Adicionar treino'));
+    const sheet = await newSheet();
+    fireEvent.click(sheet.getByRole('checkbox', { name: /Treino livre/ }));
+    expect(sheet.queryByText(/Entra no fim do plano de treino/)).toBeNull();
+    await makeIt(sheet, 'Braços');
+    await waitFor(() => expect(newWorkouts(fake, 'Braços')).toHaveLength(1));
+    expect(plan(fake, 'p-ppl').cycle).toHaveLength(8);
+    cleanup();
+    await renderWorkouts('/workouts/plans', { protoStates: false, fake });
+    expect(within(await screen.findByRole('list', { name: 'Treinos livres' })).getByText('Braços')).toBeTruthy();
+  });
+
+  it('[RF-SAU-TREINO-003] C09 Sem plano de treino ativo', async () => {
+    const fake = await renderWorkouts('/workouts', { variant: 'vazio', protoStates: false });
+    fireEvent.click(await button('Novo treino'));
+    const sheet = await newSheet();
+    expect(sheet.getByText('Você ainda não tem um plano de treino. Ele fica em Treinos livres.')).toBeTruthy();
+    expect(sheet.queryByRole('checkbox')).toBeNull();
+    await makeIt(sheet, 'Treino A');
+    await waitFor(() => expect(newWorkouts(fake, 'Treino A')).toHaveLength(1));
+    expect(fake.state.library.plans.some((p) => p.memberId === 'm-guilherme' && p.active)).toBe(false);
   });
 });

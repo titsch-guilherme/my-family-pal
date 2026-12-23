@@ -22,7 +22,7 @@ export interface FamilyDirectory {
   readonly members: ReadonlyArray<DirectoryMember>;
 }
 
-export type DocKind = 'EXERCISE' | 'WORKOUT' | 'PLAN' | 'SESSION' | 'GOAL' | 'ENTRY' | 'ASSESSMENT' | 'PROFILE';
+export type DocKind = 'EXERCISE' | 'WORKOUT' | 'PLAN' | 'SESSION' | 'GOAL' | 'ENTRY' | 'ASSESSMENT' | 'PROFILE' | 'PLANLOG';
 
 interface DocBase<K extends DocKind> {
   readonly kind: K;
@@ -107,6 +107,31 @@ export interface Plan extends DocBase<'PLAN'> {
   readonly createdAt: string;
   readonly updatedAt: string;
   readonly copiedFrom: string | null;
+}
+
+/** The plan a member followed from `since` on, until the next period (RN-INI-PAINEL-009). */
+export interface PlanPeriod {
+  /** `null`: since the beginning (the plan in force when the log started). */
+  readonly since: string | null;
+  /** `null`: no active plan. */
+  readonly plan: {
+    readonly planId: string;
+    readonly model: Plan['model'];
+    readonly days: Plan['days'];
+    readonly cycle: Plan['cycle'];
+    /** Last cycle position done when the period started; `null` in the first period (unknown or none). */
+    readonly lastPosition: number | null;
+  } | null;
+}
+
+/**
+ * Plans in force over time (id = memberId): the Home counts each past day by the plan in force on it, also after the
+ * plan was changed, archived or deleted (RN-INI-PAINEL-009, DEC-318). Oldest period first. Absent until the first
+ * change after the log exists: until then the active plan is the one of every past day.
+ */
+export interface PlanLog extends DocBase<'PLANLOG'> {
+  readonly memberId: string;
+  readonly periods: ReadonlyArray<PlanPeriod>;
 }
 
 export interface SessionSet {
@@ -244,7 +269,7 @@ export interface HealthProfile extends DocBase<'PROFILE'> {
   readonly updatedAt: string;
 }
 
-export type AnyDoc = CustomExercise | Workout | Plan | Session | Goal | ProgressEntry | BodyAssessment | HealthProfile;
+export type AnyDoc = CustomExercise | Workout | Plan | Session | Goal | ProgressEntry | BodyAssessment | HealthProfile | PlanLog;
 export interface DocMap {
   readonly EXERCISE: CustomExercise;
   readonly WORKOUT: Workout;
@@ -254,6 +279,7 @@ export interface DocMap {
   readonly ENTRY: ProgressEntry;
   readonly ASSESSMENT: BodyAssessment;
   readonly PROFILE: HealthProfile;
+  readonly PLANLOG: PlanLog;
 }
 
 export interface DocKey {

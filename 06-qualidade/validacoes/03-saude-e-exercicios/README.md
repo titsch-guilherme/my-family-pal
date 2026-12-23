@@ -10,25 +10,25 @@ atualizado: 2026-12-23
 
 Índice **gerado** por `validacao.py indice` (não edite à mão). Um registro por RF, na pasta da capacidade. Formato e processo: [`06-qualidade/validacoes`](../README.md).
 
-Registros: 53 de 56 RFs; a revalidar: 40.
+Registros: 53 de 56 RFs; a revalidar: 39.
 
 ### `execucao-de-treino`
 
 | RF | Título | Status de teste | Critérios cobertos | Última execução | Registro |
 |---|---|---|---|---|---|
 | RF-SAU-EXECUCAO-001 | Iniciar sessão guiada | em andamento ⚠ revalidar (16 artefato(s)) | 29/31 | E16 2026-12-17 `b78968c` Local (JVM, Gradle): passou | [RF-SAU-EXECUCAO-001.md](execucao-de-treino/RF-SAU-EXECUCAO-001.md) |
-| RF-SAU-EXECUCAO-002 | Registrar série | em andamento | 64/64 | E23 2026-12-20 `4878eda` Local (swift test, macOS): passou | [RF-SAU-EXECUCAO-002.md](execucao-de-treino/RF-SAU-EXECUCAO-002.md) |
-| RF-SAU-EXECUCAO-003 | Ajustar séries durante a sessão | automatizado | 18/18 | E19 2026-12-23 `8e6e2b2` Local (JVM, Gradle): passou | [RF-SAU-EXECUCAO-003.md](execucao-de-treino/RF-SAU-EXECUCAO-003.md) |
-| RF-SAU-EXECUCAO-004 | Timer de descanso | em andamento | 74/76 | E21 2026-12-23 `a6141a2` Local (swift test, macOS): passou | [RF-SAU-EXECUCAO-004.md](execucao-de-treino/RF-SAU-EXECUCAO-004.md) |
-| RF-SAU-EXECUCAO-005 | Navegar, trocar, adicionar e pular exercícios durante a sessão | em andamento | 47/47 | E21 2026-12-23 `8e6e2b2` Local (JVM, Gradle): passou | [RF-SAU-EXECUCAO-005.md](execucao-de-treino/RF-SAU-EXECUCAO-005.md) |
+| RF-SAU-EXECUCAO-002 | Registrar série | em andamento | 64/64 | E24 2026-12-23 `51b7816` Local (swift test, macOS): passou | [RF-SAU-EXECUCAO-002.md](execucao-de-treino/RF-SAU-EXECUCAO-002.md) |
+| RF-SAU-EXECUCAO-003 | Ajustar séries durante a sessão | automatizado | 18/18 | E20 2026-12-23 `51b7816` Local (swift test, macOS): passou | [RF-SAU-EXECUCAO-003.md](execucao-de-treino/RF-SAU-EXECUCAO-003.md) |
+| RF-SAU-EXECUCAO-004 | Timer de descanso | em andamento | 74/76 | E22 2026-12-23 `51b7816` Local (swift test, macOS): passou | [RF-SAU-EXECUCAO-004.md](execucao-de-treino/RF-SAU-EXECUCAO-004.md) |
+| RF-SAU-EXECUCAO-005 | Navegar, trocar, adicionar e pular exercícios durante a sessão | em andamento | 47/47 | E22 2026-12-23 `51b7816` Local (swift test, macOS): passou | [RF-SAU-EXECUCAO-005.md](execucao-de-treino/RF-SAU-EXECUCAO-005.md) |
 | RF-SAU-EXECUCAO-006 | Anotações da sessão | automatizado ⚠ revalidar (10 artefato(s)) | 10/10 | E10 2026-12-17 `b78968c` Local (JVM, Gradle): passou | [RF-SAU-EXECUCAO-006.md](execucao-de-treino/RF-SAU-EXECUCAO-006.md) |
-| RF-SAU-EXECUCAO-007 | Resumo do treino concluído | em andamento | 35/36 | E18 2026-12-23 `8e6e2b2` Local (JVM, Gradle): passou | [RF-SAU-EXECUCAO-007.md](execucao-de-treino/RF-SAU-EXECUCAO-007.md) |
+| RF-SAU-EXECUCAO-007 | Resumo do treino concluído | em andamento | 35/36 | E19 2026-12-23 `51b7816` Local (swift test, macOS): passou | [RF-SAU-EXECUCAO-007.md](execucao-de-treino/RF-SAU-EXECUCAO-007.md) |
 | RF-SAU-EXECUCAO-008 | Salvar ou descartar a sessão e atualizar o treino | em andamento ⚠ revalidar (13 artefato(s)) | 32/33 | E15 2026-12-17 `b78968c` Local (JVM, Gradle): passou | [RF-SAU-EXECUCAO-008.md](execucao-de-treino/RF-SAU-EXECUCAO-008.md) |
 | RF-SAU-EXECUCAO-009 | Retomar sessão interrompida | automatizado ⚠ revalidar (16 artefato(s)) | 24/24 | E17 2026-12-18 `cab09b0` Local (Vitest): passou | [RF-SAU-EXECUCAO-009.md](execucao-de-treino/RF-SAU-EXECUCAO-009.md) |
 | RF-SAU-EXECUCAO-010 | Sessão guiada de um dependente | automatizado ⚠ revalidar (10 artefato(s)) | 15/15 | E10 2026-12-17 `b78968c` Local (JVM, Gradle): passou | [RF-SAU-EXECUCAO-010.md](execucao-de-treino/RF-SAU-EXECUCAO-010.md) |
-| RF-SAU-EXECUCAO-011 | Pausar e retomar o treino | em andamento | 18/18 | E9 2026-12-19 `f1997be` Local (swift test, macOS): passou | [RF-SAU-EXECUCAO-011.md](execucao-de-treino/RF-SAU-EXECUCAO-011.md) |
-| RF-SAU-EXECUCAO-012 | Indicação de aumentar, manter ou diminuir a carga | em andamento | 26/26 | E7 2026-12-19 `f1997be` Local (swift test, macOS): passou | [RF-SAU-EXECUCAO-012.md](execucao-de-treino/RF-SAU-EXECUCAO-012.md) |
-| RF-SAU-EXECUCAO-013 | Carga na unidade do usuário | em andamento | 33/33 | E3 2026-12-20 `4878eda` Local (swift test, macOS): passou | [RF-SAU-EXECUCAO-013.md](execucao-de-treino/RF-SAU-EXECUCAO-013.md) |
+| RF-SAU-EXECUCAO-011 | Pausar e retomar o treino | em andamento | 18/18 | E10 2026-12-23 `51b7816` Local (swift test, macOS): passou | [RF-SAU-EXECUCAO-011.md](execucao-de-treino/RF-SAU-EXECUCAO-011.md) |
+| RF-SAU-EXECUCAO-012 | Indicação de aumentar, manter ou diminuir a carga | em andamento | 26/26 | E8 2026-12-23 `51b7816` Local (swift test, macOS): passou | [RF-SAU-EXECUCAO-012.md](execucao-de-treino/RF-SAU-EXECUCAO-012.md) |
+| RF-SAU-EXECUCAO-013 | Carga na unidade do usuário | em andamento | 33/33 | E4 2026-12-23 `51b7816` Local (swift test, macOS): passou | [RF-SAU-EXECUCAO-013.md](execucao-de-treino/RF-SAU-EXECUCAO-013.md) |
 | RF-SAU-EXECUCAO-015 | Treino em andamento à vista nas telas principais | não iniciado | — | — | — |
 
 ### `exercicios`
@@ -75,19 +75,19 @@ Registros: 53 de 56 RFs; a revalidar: 40.
 |---|---|---|---|---|---|
 | RF-SAU-TREINO-001 | Listar os treinos do membro | automatizado ⚠ revalidar (7 artefato(s)) | 15/15 | E9 2026-12-17 `b78968c` Local (JVM, Gradle): passou | [RF-SAU-TREINO-001.md](treinos/RF-SAU-TREINO-001.md) |
 | RF-SAU-TREINO-002 | Ver treino | automatizado ⚠ revalidar (7 artefato(s)) | 5/5 | E9 2026-12-17 `b78968c` Local (JVM, Gradle): passou | [RF-SAU-TREINO-002.md](treinos/RF-SAU-TREINO-002.md) |
-| RF-SAU-TREINO-003 | Criar treino | automatizado ⚠ revalidar (10 artefato(s)) | 44/44 | E12 2026-12-18 `0f3a8b3` Local macOS: Vitest (serviço, web-app), JVM (Gradle) e xcodebuild (simulador): passou | [RF-SAU-TREINO-003.md](treinos/RF-SAU-TREINO-003.md) |
+| RF-SAU-TREINO-003 | Criar treino | automatizado | 47/47 | E13 2026-12-23 `4a103ff` Local Linux (nuvem): Vitest (serviço: command-side 245, query-side 100; web-app: workouts 301, goals 116, ui-web 92), teclado e capturas no Chromium: passou | [RF-SAU-TREINO-003.md](treinos/RF-SAU-TREINO-003.md) |
 | RF-SAU-TREINO-004 | Editar treino | automatizado ⚠ revalidar (7 artefato(s)) | 6/6 | E9 2026-12-17 `b78968c` Local (JVM, Gradle): passou | [RF-SAU-TREINO-004.md](treinos/RF-SAU-TREINO-004.md) |
 | RF-SAU-TREINO-005 | Excluir treino | automatizado ⚠ revalidar (6 artefato(s)) | 6/6 | E9 2026-12-17 `b78968c` Local (JVM, Gradle): passou | [RF-SAU-TREINO-005.md](treinos/RF-SAU-TREINO-005.md) |
 | RF-SAU-TREINO-006 | Plano semanal de treinos | automatizado ⚠ revalidar (8 artefato(s)) | 23/23 | E9 2026-12-17 `b78968c` Local (JVM, Gradle): passou | [RF-SAU-TREINO-006.md](treinos/RF-SAU-TREINO-006.md) |
-| RF-SAU-TREINO-007 | Registrar sessão de treino realizada | automatizado | 28/28 | E12 2026-12-23 `7b18ad1` Local Linux (Vitest; capturas no Chromium): passou | [RF-SAU-TREINO-007.md](treinos/RF-SAU-TREINO-007.md) |
+| RF-SAU-TREINO-007 | Registrar sessão de treino realizada | automatizado ⚠ revalidar (1 artefato(s)) | 28/28 | E12 2026-12-23 `7b18ad1` Local Linux (Vitest; capturas no Chromium): passou | [RF-SAU-TREINO-007.md](treinos/RF-SAU-TREINO-007.md) |
 | RF-SAU-TREINO-008 | Gerenciar os treinos de um dependente | automatizado ⚠ revalidar (9 artefato(s)) | 15/15 | E10 2026-12-17 `b78968c` Local (JVM, Gradle): passou | [RF-SAU-TREINO-008.md](treinos/RF-SAU-TREINO-008.md) |
 | RF-SAU-TREINO-009 | Adulto vê e edita os treinos de outro adulto (sem delegação) | automatizado | 1/1 | E1 2026-12-12 `23ebc0c` Local macOS: Vitest (serviço, web-app), Gradle JVM e Roborazzi (Android): passou | [RF-SAU-TREINO-009.md](treinos/RF-SAU-TREINO-009.md) |
-| RF-SAU-TREINO-010 | Plano de treino por estrutura (ciclo com folgas) | automatizado ⚠ revalidar (10 artefato(s)) | 44/44 | E10 2026-12-17 `b78968c` Local (JVM, Gradle): passou | [RF-SAU-TREINO-010.md](treinos/RF-SAU-TREINO-010.md) |
+| RF-SAU-TREINO-010 | Plano de treino por estrutura (ciclo com folgas) | automatizado | 45/45 | E11 2026-12-23 `4a103ff` Local Linux (nuvem): Vitest (serviço: command-side 245, query-side 100; web-app: workouts 301, goals 116, ui-web 92), teclado e capturas no Chromium: passou | [RF-SAU-TREINO-010.md](treinos/RF-SAU-TREINO-010.md) |
 | RF-SAU-TREINO-011 | Alvo por série (repetições e carga diferentes em cada série) | automatizado ⚠ revalidar (9 artefato(s)) | 15/15 | E10 2026-12-17 `b78968c` Local (JVM, Gradle): passou | [RF-SAU-TREINO-011.md](treinos/RF-SAU-TREINO-011.md) |
 | RF-SAU-TREINO-012 | Reordenar exercícios do treino | automatizado ⚠ revalidar (3 artefato(s)) | 20/20 | E13 2026-12-20 `a2956f5` Local macOS: swift test (iOS: core 114, workouts 182, goals 104) e snapshots no simulador (88); Vitest (web-app: workouts 275, goals 115) e teclado (16): passou | [RF-SAU-TREINO-012.md](treinos/RF-SAU-TREINO-012.md) |
 | RF-SAU-TREINO-013 | Agrupar exercícios em superset | automatizado ⚠ revalidar (8 artefato(s)) | 15/15 | E9 2026-12-17 `b78968c` Local (JVM, Gradle): passou | [RF-SAU-TREINO-013.md](treinos/RF-SAU-TREINO-013.md) |
 | RF-SAU-TREINO-014 | Trocar um exercício do treino por outro equivalente | automatizado ⚠ revalidar (10 artefato(s)) | 13/13 | E13 2026-12-19 `9af3705` Local macOS: Gradle JVM (Android, 753 testes) e Vitest (web-app: treinos 248, objetivos 105, ui-web 90): passou | [RF-SAU-TREINO-014.md](treinos/RF-SAU-TREINO-014.md) |
-| RF-SAU-TREINO-015 | Descanso por exercício e duração estimada do treino | automatizado ⚠ revalidar (3 artefato(s)) | 12/12 | E13 2026-12-20 `a2956f5` Local macOS: swift test (iOS: core 114, workouts 182, goals 104) e snapshots no simulador (88); Vitest (web-app: workouts 275, goals 115) e teclado (16): passou | [RF-SAU-TREINO-015.md](treinos/RF-SAU-TREINO-015.md) |
+| RF-SAU-TREINO-015 | Descanso por exercício e duração estimada do treino | automatizado ⚠ revalidar (4 artefato(s)) | 12/12 | E13 2026-12-20 `a2956f5` Local macOS: swift test (iOS: core 114, workouts 182, goals 104) e snapshots no simulador (88); Vitest (web-app: workouts 275, goals 115) e teclado (16): passou | [RF-SAU-TREINO-015.md](treinos/RF-SAU-TREINO-015.md) |
 | RF-SAU-TREINO-016 | Copiar treino ou plano para outro membro da família | automatizado ⚠ revalidar (6 artefato(s)) | 21/21 | E10 2026-12-17 `b78968c` Local (JVM, Gradle): passou | [RF-SAU-TREINO-016.md](treinos/RF-SAU-TREINO-016.md) |
 | RF-SAU-TREINO-017 | Tirar um treino do plano de treino | em andamento ⚠ revalidar (1 artefato(s)) | 9/9 | E2 2026-12-20 `5fea750` Local (Vitest; capturas no Chromium): passou | [RF-SAU-TREINO-017.md](treinos/RF-SAU-TREINO-017.md) |
 | RF-SAU-TREINO-018 | Planos de treino da família: arquivar, escolher e excluir | em andamento ⚠ revalidar (2 artefato(s)) | 19/19 | E3 2026-12-19 `4c6e14b` Local (Vitest): passou | [RF-SAU-TREINO-018.md](treinos/RF-SAU-TREINO-018.md) |

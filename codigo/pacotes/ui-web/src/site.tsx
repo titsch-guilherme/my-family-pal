@@ -17,6 +17,7 @@ const GLOBE = 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm-9 9h18M12 3c2.5 2.6 3.8 5.6
 const MENU = 'M4 7h16M4 12h16M4 17h16';
 const CLOSE = 'M6 6l12 12M18 6 6 18';
 const CHEVRON = 'm6 9 6 6 6-6';
+const COOKIE = 'M12 3a9 9 0 1 0 9 9 4 4 0 0 1-4-4 4 4 0 0 1-5-5zM8.5 13.5h.01M12 16.5h.01M15.5 14h.01M9 9h.01';
 
 export interface BrandLogoSources {
   /** Official horizontal logo for the light theme (`marca/logotipo/logotipo-horizontal.svg`). */
@@ -330,17 +331,20 @@ export interface ConsentBannerProps {
 export function ConsentBanner(props: ConsentBannerProps) {
   return (
     <section className="mfp-banner mfp-banner--info mfp-consent-banner" role="region" aria-label={props.regionLabel}>
+      <svg className="mfp-banner__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d={COOKIE} />
+      </svg>
       <div className="mfp-banner__content">
         <p className="mfp-banner__title">{props.title}</p>
         <div className="mfp-banner__body">{props.body}</div>
         <div className="mfp-banner__actions">
-          <button type="button" className="mfp-button mfp-button--outline mfp-button--sm" onClick={props.onReject}>
+          <button type="button" className="mfp-button mfp-button--secondary mfp-button--sm" onClick={props.onReject}>
             {props.rejectLabel}
           </button>
           <button type="button" className="mfp-button mfp-button--text mfp-button--sm" onClick={props.onPreferences}>
             {props.preferencesLabel}
           </button>
-          <button type="button" className="mfp-button mfp-button--primary mfp-button--sm" onClick={props.onAccept}>
+          <button type="button" className="mfp-button mfp-button--secondary mfp-button--sm" onClick={props.onAccept}>
             {props.acceptLabel}
           </button>
         </div>
