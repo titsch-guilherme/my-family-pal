@@ -8329,6 +8329,174 @@
       "origem": "swift-snapshot-testing"
     },
     {
+      "arquivo": "ios-execucao-treino-descanso-ajustado-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ExecucaoTreino",
+      "estado": "descansoAjustado",
+      "rfs": [
+        "RF-SAU-EXECUCAO-004"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-004:C10"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Guardar o novo descanso",
+      "roteiro": "execucao-treino-descanso-ajustado",
+      "dados": "app com adaptadores simulados",
+      "sha": "51b781613",
+      "capturado_em": "2026-12-23T15:06:56",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-execucao-treino-descanso-ajustado-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ExecucaoTreino",
+      "estado": "descansoAjustado",
+      "rfs": [
+        "RF-SAU-EXECUCAO-004"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-004:C10"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Guardar o novo descanso",
+      "roteiro": "execucao-treino-descanso-ajustado",
+      "dados": "app com adaptadores simulados",
+      "sha": "51b781613",
+      "capturado_em": "2026-12-23T15:06:56",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-execucao-treino-descanso-ajustado-expanded-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ExecucaoTreino",
+      "estado": "descansoAjustado",
+      "rfs": [
+        "RF-SAU-EXECUCAO-004"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-004:C10"
+      ],
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "descricao": "Guardar o novo descanso",
+      "roteiro": "execucao-treino-descanso-ajustado",
+      "dados": "app com adaptadores simulados",
+      "sha": "51b781613",
+      "capturado_em": "2026-12-23T15:06:56",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-execucao-treino-descanso-ajustado-expanded-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ExecucaoTreino",
+      "estado": "descansoAjustado",
+      "rfs": [
+        "RF-SAU-EXECUCAO-004"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-004:C10"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Guardar o novo descanso",
+      "roteiro": "execucao-treino-descanso-ajustado",
+      "dados": "app com adaptadores simulados",
+      "sha": "51b781613",
+      "capturado_em": "2026-12-23T15:06:56",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-execucao-treino-descanso-ajustado-large-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ExecucaoTreino",
+      "estado": "descansoAjustado",
+      "rfs": [
+        "RF-SAU-EXECUCAO-004"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-004:C10"
+      ],
+      "tamanho": "large",
+      "tema": "escuro",
+      "descricao": "Guardar o novo descanso",
+      "roteiro": "execucao-treino-descanso-ajustado",
+      "dados": "app com adaptadores simulados",
+      "sha": "51b781613",
+      "capturado_em": "2026-12-23T15:06:56",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-execucao-treino-descanso-ajustado-large-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ExecucaoTreino",
+      "estado": "descansoAjustado",
+      "rfs": [
+        "RF-SAU-EXECUCAO-004"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-004:C10"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Guardar o novo descanso",
+      "roteiro": "execucao-treino-descanso-ajustado",
+      "dados": "app com adaptadores simulados",
+      "sha": "51b781613",
+      "capturado_em": "2026-12-23T15:06:56",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-execucao-treino-descanso-ajustado-medium-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ExecucaoTreino",
+      "estado": "descansoAjustado",
+      "rfs": [
+        "RF-SAU-EXECUCAO-004"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-004:C10"
+      ],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "Guardar o novo descanso",
+      "roteiro": "execucao-treino-descanso-ajustado",
+      "dados": "app com adaptadores simulados",
+      "sha": "51b781613",
+      "capturado_em": "2026-12-23T15:06:56",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-execucao-treino-descanso-ajustado-medium-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ExecucaoTreino",
+      "estado": "descansoAjustado",
+      "rfs": [
+        "RF-SAU-EXECUCAO-004"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-004:C10"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Guardar o novo descanso",
+      "roteiro": "execucao-treino-descanso-ajustado",
+      "dados": "app com adaptadores simulados",
+      "sha": "51b781613",
+      "capturado_em": "2026-12-23T15:06:56",
+      "origem": "swift-snapshot-testing"
+    },
+    {
       "arquivo": "ios-execucao-treino-descanso-compact-escuro-nativo.png",
       "tipo": "imagem",
       "plataforma": "ios",
@@ -8702,6 +8870,174 @@
       "dados": "app com adaptadores simulados",
       "sha": "51b781613",
       "capturado_em": "2026-12-23T15:06:56",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-execucao-treino-descanso-pausado-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ExecucaoTreino",
+      "estado": "descansoPausado",
+      "rfs": [
+        "RF-SAU-EXECUCAO-004"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-004:C09"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Só o descanso em pausa",
+      "roteiro": "execucao-treino-descanso-pausado",
+      "dados": "app com adaptadores simulados",
+      "sha": "51b781613",
+      "capturado_em": "2026-12-23T15:06:56",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-execucao-treino-descanso-pausado-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ExecucaoTreino",
+      "estado": "descansoPausado",
+      "rfs": [
+        "RF-SAU-EXECUCAO-004"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-004:C09"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Só o descanso em pausa",
+      "roteiro": "execucao-treino-descanso-pausado",
+      "dados": "app com adaptadores simulados",
+      "sha": "51b781613",
+      "capturado_em": "2026-12-23T15:06:56",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-execucao-treino-descanso-pausado-expanded-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ExecucaoTreino",
+      "estado": "descansoPausado",
+      "rfs": [
+        "RF-SAU-EXECUCAO-004"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-004:C09"
+      ],
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "descricao": "Só o descanso em pausa",
+      "roteiro": "execucao-treino-descanso-pausado",
+      "dados": "app com adaptadores simulados",
+      "sha": "51b781613",
+      "capturado_em": "2026-12-23T15:06:56",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-execucao-treino-descanso-pausado-expanded-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ExecucaoTreino",
+      "estado": "descansoPausado",
+      "rfs": [
+        "RF-SAU-EXECUCAO-004"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-004:C09"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Só o descanso em pausa",
+      "roteiro": "execucao-treino-descanso-pausado",
+      "dados": "app com adaptadores simulados",
+      "sha": "51b781613",
+      "capturado_em": "2026-12-23T15:06:56",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-execucao-treino-descanso-pausado-large-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ExecucaoTreino",
+      "estado": "descansoPausado",
+      "rfs": [
+        "RF-SAU-EXECUCAO-004"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-004:C09"
+      ],
+      "tamanho": "large",
+      "tema": "escuro",
+      "descricao": "Só o descanso em pausa",
+      "roteiro": "execucao-treino-descanso-pausado",
+      "dados": "app com adaptadores simulados",
+      "sha": "51b781613",
+      "capturado_em": "2026-12-23T15:06:57",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-execucao-treino-descanso-pausado-large-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ExecucaoTreino",
+      "estado": "descansoPausado",
+      "rfs": [
+        "RF-SAU-EXECUCAO-004"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-004:C09"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Só o descanso em pausa",
+      "roteiro": "execucao-treino-descanso-pausado",
+      "dados": "app com adaptadores simulados",
+      "sha": "51b781613",
+      "capturado_em": "2026-12-23T15:06:57",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-execucao-treino-descanso-pausado-medium-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ExecucaoTreino",
+      "estado": "descansoPausado",
+      "rfs": [
+        "RF-SAU-EXECUCAO-004"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-004:C09"
+      ],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "Só o descanso em pausa",
+      "roteiro": "execucao-treino-descanso-pausado",
+      "dados": "app com adaptadores simulados",
+      "sha": "51b781613",
+      "capturado_em": "2026-12-23T15:06:57",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-execucao-treino-descanso-pausado-medium-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ExecucaoTreino",
+      "estado": "descansoPausado",
+      "rfs": [
+        "RF-SAU-EXECUCAO-004"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-004:C09"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Só o descanso em pausa",
+      "roteiro": "execucao-treino-descanso-pausado",
+      "dados": "app com adaptadores simulados",
+      "sha": "51b781613",
+      "capturado_em": "2026-12-23T15:06:57",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -9203,6 +9539,174 @@
       "tema": "claro",
       "descricao": "Ações na hora: trocar, adicionar, pular",
       "roteiro": "execucao-treino-menu",
+      "dados": "app com adaptadores simulados",
+      "sha": "51b781613",
+      "capturado_em": "2026-12-23T15:06:57",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-execucao-treino-pausado-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ExecucaoTreino",
+      "estado": "pausado",
+      "rfs": [
+        "RF-SAU-EXECUCAO-011"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-011:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Treino em pausa",
+      "roteiro": "execucao-treino-pausado",
+      "dados": "app com adaptadores simulados",
+      "sha": "51b781613",
+      "capturado_em": "2026-12-23T15:06:57",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-execucao-treino-pausado-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ExecucaoTreino",
+      "estado": "pausado",
+      "rfs": [
+        "RF-SAU-EXECUCAO-011"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-011:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Treino em pausa",
+      "roteiro": "execucao-treino-pausado",
+      "dados": "app com adaptadores simulados",
+      "sha": "51b781613",
+      "capturado_em": "2026-12-23T15:06:57",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-execucao-treino-pausado-expanded-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ExecucaoTreino",
+      "estado": "pausado",
+      "rfs": [
+        "RF-SAU-EXECUCAO-011"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-011:C01"
+      ],
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "descricao": "Treino em pausa",
+      "roteiro": "execucao-treino-pausado",
+      "dados": "app com adaptadores simulados",
+      "sha": "51b781613",
+      "capturado_em": "2026-12-23T15:06:57",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-execucao-treino-pausado-expanded-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ExecucaoTreino",
+      "estado": "pausado",
+      "rfs": [
+        "RF-SAU-EXECUCAO-011"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-011:C01"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Treino em pausa",
+      "roteiro": "execucao-treino-pausado",
+      "dados": "app com adaptadores simulados",
+      "sha": "51b781613",
+      "capturado_em": "2026-12-23T15:06:57",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-execucao-treino-pausado-large-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ExecucaoTreino",
+      "estado": "pausado",
+      "rfs": [
+        "RF-SAU-EXECUCAO-011"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-011:C01"
+      ],
+      "tamanho": "large",
+      "tema": "escuro",
+      "descricao": "Treino em pausa",
+      "roteiro": "execucao-treino-pausado",
+      "dados": "app com adaptadores simulados",
+      "sha": "51b781613",
+      "capturado_em": "2026-12-23T15:06:57",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-execucao-treino-pausado-large-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ExecucaoTreino",
+      "estado": "pausado",
+      "rfs": [
+        "RF-SAU-EXECUCAO-011"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-011:C01"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Treino em pausa",
+      "roteiro": "execucao-treino-pausado",
+      "dados": "app com adaptadores simulados",
+      "sha": "51b781613",
+      "capturado_em": "2026-12-23T15:06:57",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-execucao-treino-pausado-medium-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ExecucaoTreino",
+      "estado": "pausado",
+      "rfs": [
+        "RF-SAU-EXECUCAO-011"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-011:C01"
+      ],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "Treino em pausa",
+      "roteiro": "execucao-treino-pausado",
+      "dados": "app com adaptadores simulados",
+      "sha": "51b781613",
+      "capturado_em": "2026-12-23T15:06:57",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-execucao-treino-pausado-medium-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ExecucaoTreino",
+      "estado": "pausado",
+      "rfs": [
+        "RF-SAU-EXECUCAO-011"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-011:C01"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Treino em pausa",
+      "roteiro": "execucao-treino-pausado",
       "dados": "app com adaptadores simulados",
       "sha": "51b781613",
       "capturado_em": "2026-12-23T15:06:57",
@@ -9986,6 +10490,174 @@
       "tema": "claro",
       "descricao": "Registrar série: valores sugeridos",
       "roteiro": "execucao-treino-serie",
+      "dados": "app com adaptadores simulados",
+      "sha": "51b781613",
+      "capturado_em": "2026-12-23T15:06:58",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-execucao-treino-sugestao-carga-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ExecucaoTreino",
+      "estado": "sugestaoCarga",
+      "rfs": [
+        "RF-SAU-EXECUCAO-012"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-012:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Sugestão de aumentar a carga",
+      "roteiro": "execucao-treino-sugestao-carga",
+      "dados": "app com adaptadores simulados",
+      "sha": "51b781613",
+      "capturado_em": "2026-12-23T15:06:58",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-execucao-treino-sugestao-carga-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ExecucaoTreino",
+      "estado": "sugestaoCarga",
+      "rfs": [
+        "RF-SAU-EXECUCAO-012"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-012:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Sugestão de aumentar a carga",
+      "roteiro": "execucao-treino-sugestao-carga",
+      "dados": "app com adaptadores simulados",
+      "sha": "51b781613",
+      "capturado_em": "2026-12-23T15:06:58",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-execucao-treino-sugestao-carga-expanded-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ExecucaoTreino",
+      "estado": "sugestaoCarga",
+      "rfs": [
+        "RF-SAU-EXECUCAO-012"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-012:C01"
+      ],
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "descricao": "Sugestão de aumentar a carga",
+      "roteiro": "execucao-treino-sugestao-carga",
+      "dados": "app com adaptadores simulados",
+      "sha": "51b781613",
+      "capturado_em": "2026-12-23T15:06:58",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-execucao-treino-sugestao-carga-expanded-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ExecucaoTreino",
+      "estado": "sugestaoCarga",
+      "rfs": [
+        "RF-SAU-EXECUCAO-012"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-012:C01"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Sugestão de aumentar a carga",
+      "roteiro": "execucao-treino-sugestao-carga",
+      "dados": "app com adaptadores simulados",
+      "sha": "51b781613",
+      "capturado_em": "2026-12-23T15:06:58",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-execucao-treino-sugestao-carga-large-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ExecucaoTreino",
+      "estado": "sugestaoCarga",
+      "rfs": [
+        "RF-SAU-EXECUCAO-012"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-012:C01"
+      ],
+      "tamanho": "large",
+      "tema": "escuro",
+      "descricao": "Sugestão de aumentar a carga",
+      "roteiro": "execucao-treino-sugestao-carga",
+      "dados": "app com adaptadores simulados",
+      "sha": "51b781613",
+      "capturado_em": "2026-12-23T15:06:58",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-execucao-treino-sugestao-carga-large-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ExecucaoTreino",
+      "estado": "sugestaoCarga",
+      "rfs": [
+        "RF-SAU-EXECUCAO-012"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-012:C01"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Sugestão de aumentar a carga",
+      "roteiro": "execucao-treino-sugestao-carga",
+      "dados": "app com adaptadores simulados",
+      "sha": "51b781613",
+      "capturado_em": "2026-12-23T15:06:58",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-execucao-treino-sugestao-carga-medium-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ExecucaoTreino",
+      "estado": "sugestaoCarga",
+      "rfs": [
+        "RF-SAU-EXECUCAO-012"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-012:C01"
+      ],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "Sugestão de aumentar a carga",
+      "roteiro": "execucao-treino-sugestao-carga",
+      "dados": "app com adaptadores simulados",
+      "sha": "51b781613",
+      "capturado_em": "2026-12-23T15:06:58",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-execucao-treino-sugestao-carga-medium-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ExecucaoTreino",
+      "estado": "sugestaoCarga",
+      "rfs": [
+        "RF-SAU-EXECUCAO-012"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-012:C01"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Sugestão de aumentar a carga",
+      "roteiro": "execucao-treino-sugestao-carga",
       "dados": "app com adaptadores simulados",
       "sha": "51b781613",
       "capturado_em": "2026-12-23T15:06:58",
@@ -20684,6 +21356,27 @@
       "origem": "playwright"
     },
     {
+      "arquivo": "web-biblioteca-exercicios-adicionar-video-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "BibliotecaExercicios",
+      "estado": "adicionarVideo",
+      "rfs": [
+        "RF-SAU-EXERCICIO-007"
+      ],
+      "criterios": [
+        "RF-SAU-EXERCICIO-007:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Adicionar o vídeo de execução",
+      "roteiro": "biblioteca-exercicios-adicionar-video",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:7800: servidor desta worktree (pid 31364)",
+      "sha": "520c9ca01",
+      "capturado_em": "2026-12-23T21:56:33",
+      "origem": "playwright"
+    },
+    {
       "arquivo": "web-biblioteca-exercicios-criar-compact-escuro.png",
       "tipo": "imagem",
       "plataforma": "web",
@@ -20722,9 +21415,9 @@
       "tema": "claro",
       "descricao": "Criar exercício da família",
       "roteiro": "biblioteca-exercicios-criar",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:7800: servidor desta worktree (pid 19041)",
-      "sha": "833c73562",
-      "capturado_em": "2026-12-23T20:15:13",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:7800: servidor desta worktree (pid 31364)",
+      "sha": "520c9ca01",
+      "capturado_em": "2026-12-23T21:56:22",
       "origem": "playwright"
     },
     {
@@ -20770,9 +21463,32 @@
       "tema": "claro",
       "descricao": "Detalhe do exercício; base pode ser duplicado como exercício da família",
       "roteiro": "biblioteca-exercicios-detalhe",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:7800: servidor desta worktree (pid 19041)",
-      "sha": "833c73562",
-      "capturado_em": "2026-12-23T20:15:17",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:7800: servidor desta worktree (pid 31364)",
+      "sha": "520c9ca01",
+      "capturado_em": "2026-12-23T21:56:26",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-biblioteca-exercicios-detalhe-video-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "BibliotecaExercicios",
+      "estado": "detalheVideo",
+      "rfs": [
+        "RF-SAU-EXERCICIO-007"
+      ],
+      "criterios": [
+        "RF-SAU-EXERCICIO-007:C01",
+        "RF-SAU-EXERCICIO-007:C04",
+        "RF-SAU-EXERCICIO-007:C05"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Detalhe do exercício com o vídeo da família",
+      "roteiro": "biblioteca-exercicios-detalhe-video",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:7800: servidor desta worktree (pid 31364)",
+      "sha": "520c9ca01",
+      "capturado_em": "2026-12-23T21:56:29",
       "origem": "playwright"
     },
     {
@@ -20813,9 +21529,9 @@
       "tema": "claro",
       "descricao": "Filtros: costas + halteres",
       "roteiro": "biblioteca-exercicios-filtro",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:7800: servidor desta worktree (pid 19041)",
-      "sha": "833c73562",
-      "capturado_em": "2026-12-23T20:15:01",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:7800: servidor desta worktree (pid 31364)",
+      "sha": "520c9ca01",
+      "capturado_em": "2026-12-23T21:56:11",
       "origem": "playwright"
     },
     {
@@ -20834,9 +21550,9 @@
       "tema": "claro",
       "descricao": "Filtros abertos: grupos musculares e equipamentos",
       "roteiro": "biblioteca-exercicios-filtros",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:7800: servidor desta worktree (pid 19041)",
-      "sha": "833c73562",
-      "capturado_em": "2026-12-23T20:15:05",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:7800: servidor desta worktree (pid 31364)",
+      "sha": "520c9ca01",
+      "capturado_em": "2026-12-23T21:56:14",
       "origem": "playwright"
     },
     {
@@ -20880,9 +21596,9 @@
       "tema": "claro",
       "descricao": "Histórico, 1RM estimado e recordes",
       "roteiro": "biblioteca-exercicios-historico",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:7800: servidor desta worktree (pid 19041)",
-      "sha": "833c73562",
-      "capturado_em": "2026-12-23T20:15:34",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:7800: servidor desta worktree (pid 31364)",
+      "sha": "520c9ca01",
+      "capturado_em": "2026-12-23T21:56:40",
       "origem": "playwright"
     },
     {
@@ -20922,9 +21638,9 @@
       "tema": "claro",
       "descricao": "Histórico de outro membro",
       "roteiro": "biblioteca-exercicios-historico-membro",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:7800: servidor desta worktree (pid 19041)",
-      "sha": "833c73562",
-      "capturado_em": "2026-12-23T20:15:38",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:7800: servidor desta worktree (pid 31364)",
+      "sha": "520c9ca01",
+      "capturado_em": "2026-12-23T21:56:44",
       "origem": "playwright"
     },
     {
@@ -20964,9 +21680,9 @@
       "tema": "claro",
       "descricao": "Busca com o aparelho em inglês",
       "roteiro": "biblioteca-exercicios-ingles",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:7800: servidor desta worktree (pid 19041)",
-      "sha": "833c73562",
-      "capturado_em": "2026-12-23T20:14:57",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:7800: servidor desta worktree (pid 31364)",
+      "sha": "520c9ca01",
+      "capturado_em": "2026-12-23T21:56:07",
       "origem": "playwright"
     },
     {
@@ -21014,9 +21730,9 @@
       "tema": "claro",
       "descricao": "Escolher exercícios para o treino",
       "roteiro": "biblioteca-exercicios-lista",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:7800: servidor desta worktree (pid 17301)",
-      "sha": "463103d43",
-      "capturado_em": "2026-12-23T20:21:26",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:7800: servidor desta worktree (pid 31364)",
+      "sha": "520c9ca01",
+      "capturado_em": "2026-12-23T21:55:52",
       "origem": "playwright"
     },
     {
@@ -21064,9 +21780,9 @@
       "tema": "claro",
       "descricao": "Escolher exercícios para o treino",
       "roteiro": "biblioteca-exercicios-lista",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:7800: servidor desta worktree (pid 17301)",
-      "sha": "463103d43",
-      "capturado_em": "2026-12-23T20:21:33",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:7800: servidor desta worktree (pid 31364)",
+      "sha": "520c9ca01",
+      "capturado_em": "2026-12-23T21:55:59",
       "origem": "playwright"
     },
     {
@@ -21114,9 +21830,9 @@
       "tema": "claro",
       "descricao": "Escolher exercícios para o treino",
       "roteiro": "biblioteca-exercicios-lista",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:7800: servidor desta worktree (pid 17301)",
-      "sha": "463103d43",
-      "capturado_em": "2026-12-23T20:21:37",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:7800: servidor desta worktree (pid 31364)",
+      "sha": "520c9ca01",
+      "capturado_em": "2026-12-23T21:56:03",
       "origem": "playwright"
     },
     {
@@ -21164,9 +21880,9 @@
       "tema": "claro",
       "descricao": "Escolher exercícios para o treino",
       "roteiro": "biblioteca-exercicios-lista",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:7800: servidor desta worktree (pid 17301)",
-      "sha": "463103d43",
-      "capturado_em": "2026-12-23T20:21:29",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:7800: servidor desta worktree (pid 31364)",
+      "sha": "520c9ca01",
+      "capturado_em": "2026-12-23T21:55:55",
       "origem": "playwright"
     },
     {
@@ -21250,9 +21966,30 @@
       "tema": "claro",
       "descricao": "Busca sem resultado",
       "roteiro": "biblioteca-exercicios-vazio",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:7800: servidor desta worktree (pid 19041)",
-      "sha": "833c73562",
-      "capturado_em": "2026-12-23T20:15:09",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:7800: servidor desta worktree (pid 31364)",
+      "sha": "520c9ca01",
+      "capturado_em": "2026-12-23T21:56:18",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-biblioteca-exercicios-video-invalido-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "BibliotecaExercicios",
+      "estado": "videoInvalido",
+      "rfs": [
+        "RF-SAU-EXERCICIO-007"
+      ],
+      "criterios": [
+        "RF-SAU-EXERCICIO-007:C03"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Link que não é do YouTube",
+      "roteiro": "biblioteca-exercicios-video-invalido",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:7800: servidor desta worktree (pid 31364)",
+      "sha": "520c9ca01",
+      "capturado_em": "2026-12-23T21:56:37",
       "origem": "playwright"
     },
     {
@@ -21428,9 +22165,9 @@
       "tema": "claro",
       "descricao": "Descanso automático com ±15 s e recorde",
       "roteiro": "execucao-treino-descanso",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:7800: servidor desta worktree (pid 19041)",
-      "sha": "833c73562",
-      "capturado_em": "2026-12-23T20:15:43",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:7800: servidor desta worktree (pid 31364)",
+      "sha": "520c9ca01",
+      "capturado_em": "2026-12-23T21:56:47",
       "origem": "playwright"
     },
     {
@@ -21554,9 +22291,9 @@
       "tema": "claro",
       "descricao": "Histórico do exercício sem sair",
       "roteiro": "execucao-treino-historico",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:7800: servidor desta worktree (pid 19041)",
-      "sha": "833c73562",
-      "capturado_em": "2026-12-23T20:15:51",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:7800: servidor desta worktree (pid 31364)",
+      "sha": "520c9ca01",
+      "capturado_em": "2026-12-23T21:56:54",
       "origem": "playwright"
     },
     {
@@ -21844,9 +22581,9 @@
       "tema": "claro",
       "descricao": "Primeira vez do exercício: nenhuma série recebe \"Recorde\"",
       "roteiro": "execucao-treino-primeira-vez",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:7800: servidor desta worktree (pid 19041)",
-      "sha": "833c73562",
-      "capturado_em": "2026-12-23T20:15:47",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:7800: servidor desta worktree (pid 31364)",
+      "sha": "520c9ca01",
+      "capturado_em": "2026-12-23T21:56:51",
       "origem": "playwright"
     },
     {
@@ -24154,9 +24891,9 @@
       "tema": "claro",
       "descricao": "Resumo com recordes e mapa muscular",
       "roteiro": "resumo-treino-resumo",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:7800: servidor desta worktree (pid 17301)",
-      "sha": "463103d43",
-      "capturado_em": "2026-12-23T20:23:55",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:7800: servidor desta worktree (pid 31364)",
+      "sha": "520c9ca01",
+      "capturado_em": "2026-12-23T21:56:58",
       "origem": "playwright"
     },
     {
@@ -24212,9 +24949,9 @@
       "tema": "claro",
       "descricao": "Resumo com recordes e mapa muscular",
       "roteiro": "resumo-treino-resumo",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:7800: servidor desta worktree (pid 17301)",
-      "sha": "463103d43",
-      "capturado_em": "2026-12-23T20:24:02",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:7800: servidor desta worktree (pid 31364)",
+      "sha": "520c9ca01",
+      "capturado_em": "2026-12-23T21:57:05",
       "origem": "playwright"
     },
     {
@@ -24270,9 +25007,9 @@
       "tema": "claro",
       "descricao": "Resumo com recordes e mapa muscular",
       "roteiro": "resumo-treino-resumo",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:7800: servidor desta worktree (pid 17301)",
-      "sha": "463103d43",
-      "capturado_em": "2026-12-23T20:24:05",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:7800: servidor desta worktree (pid 31364)",
+      "sha": "520c9ca01",
+      "capturado_em": "2026-12-23T21:57:09",
       "origem": "playwright"
     },
     {
@@ -24328,9 +25065,9 @@
       "tema": "claro",
       "descricao": "Resumo com recordes e mapa muscular",
       "roteiro": "resumo-treino-resumo",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:7800: servidor desta worktree (pid 17301)",
-      "sha": "463103d43",
-      "capturado_em": "2026-12-23T20:23:58",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:7800: servidor desta worktree (pid 31364)",
+      "sha": "520c9ca01",
+      "capturado_em": "2026-12-23T21:57:02",
       "origem": "playwright"
     },
     {
@@ -25827,744 +26564,7 @@
       "sha": "463103d43",
       "capturado_em": "2026-12-23T20:21:49",
       "origem": "playwright"
-    },
-    {
-      "arquivo": "ios-execucao-treino-descanso-ajustado-compact-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "ios",
-      "tela": "ExecucaoTreino",
-      "estado": "descansoAjustado",
-      "rfs": [
-        "RF-SAU-EXECUCAO-004"
-      ],
-      "criterios": [
-        "RF-SAU-EXECUCAO-004:C10"
-      ],
-      "tamanho": "compact",
-      "tema": "escuro",
-      "descricao": "Guardar o novo descanso",
-      "roteiro": "execucao-treino-descanso-ajustado",
-      "dados": "app com adaptadores simulados",
-      "sha": "51b781613",
-      "capturado_em": "2026-12-23T15:06:56",
-      "origem": "swift-snapshot-testing"
-    },
-    {
-      "arquivo": "ios-execucao-treino-descanso-ajustado-compact-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "ios",
-      "tela": "ExecucaoTreino",
-      "estado": "descansoAjustado",
-      "rfs": [
-        "RF-SAU-EXECUCAO-004"
-      ],
-      "criterios": [
-        "RF-SAU-EXECUCAO-004:C10"
-      ],
-      "tamanho": "compact",
-      "tema": "claro",
-      "descricao": "Guardar o novo descanso",
-      "roteiro": "execucao-treino-descanso-ajustado",
-      "dados": "app com adaptadores simulados",
-      "sha": "51b781613",
-      "capturado_em": "2026-12-23T15:06:56",
-      "origem": "swift-snapshot-testing"
-    },
-    {
-      "arquivo": "ios-execucao-treino-descanso-ajustado-expanded-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "ios",
-      "tela": "ExecucaoTreino",
-      "estado": "descansoAjustado",
-      "rfs": [
-        "RF-SAU-EXECUCAO-004"
-      ],
-      "criterios": [
-        "RF-SAU-EXECUCAO-004:C10"
-      ],
-      "tamanho": "expanded",
-      "tema": "escuro",
-      "descricao": "Guardar o novo descanso",
-      "roteiro": "execucao-treino-descanso-ajustado",
-      "dados": "app com adaptadores simulados",
-      "sha": "51b781613",
-      "capturado_em": "2026-12-23T15:06:56",
-      "origem": "swift-snapshot-testing"
-    },
-    {
-      "arquivo": "ios-execucao-treino-descanso-ajustado-expanded-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "ios",
-      "tela": "ExecucaoTreino",
-      "estado": "descansoAjustado",
-      "rfs": [
-        "RF-SAU-EXECUCAO-004"
-      ],
-      "criterios": [
-        "RF-SAU-EXECUCAO-004:C10"
-      ],
-      "tamanho": "expanded",
-      "tema": "claro",
-      "descricao": "Guardar o novo descanso",
-      "roteiro": "execucao-treino-descanso-ajustado",
-      "dados": "app com adaptadores simulados",
-      "sha": "51b781613",
-      "capturado_em": "2026-12-23T15:06:56",
-      "origem": "swift-snapshot-testing"
-    },
-    {
-      "arquivo": "ios-execucao-treino-descanso-ajustado-large-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "ios",
-      "tela": "ExecucaoTreino",
-      "estado": "descansoAjustado",
-      "rfs": [
-        "RF-SAU-EXECUCAO-004"
-      ],
-      "criterios": [
-        "RF-SAU-EXECUCAO-004:C10"
-      ],
-      "tamanho": "large",
-      "tema": "escuro",
-      "descricao": "Guardar o novo descanso",
-      "roteiro": "execucao-treino-descanso-ajustado",
-      "dados": "app com adaptadores simulados",
-      "sha": "51b781613",
-      "capturado_em": "2026-12-23T15:06:56",
-      "origem": "swift-snapshot-testing"
-    },
-    {
-      "arquivo": "ios-execucao-treino-descanso-ajustado-large-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "ios",
-      "tela": "ExecucaoTreino",
-      "estado": "descansoAjustado",
-      "rfs": [
-        "RF-SAU-EXECUCAO-004"
-      ],
-      "criterios": [
-        "RF-SAU-EXECUCAO-004:C10"
-      ],
-      "tamanho": "large",
-      "tema": "claro",
-      "descricao": "Guardar o novo descanso",
-      "roteiro": "execucao-treino-descanso-ajustado",
-      "dados": "app com adaptadores simulados",
-      "sha": "51b781613",
-      "capturado_em": "2026-12-23T15:06:56",
-      "origem": "swift-snapshot-testing"
-    },
-    {
-      "arquivo": "ios-execucao-treino-descanso-ajustado-medium-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "ios",
-      "tela": "ExecucaoTreino",
-      "estado": "descansoAjustado",
-      "rfs": [
-        "RF-SAU-EXECUCAO-004"
-      ],
-      "criterios": [
-        "RF-SAU-EXECUCAO-004:C10"
-      ],
-      "tamanho": "medium",
-      "tema": "escuro",
-      "descricao": "Guardar o novo descanso",
-      "roteiro": "execucao-treino-descanso-ajustado",
-      "dados": "app com adaptadores simulados",
-      "sha": "51b781613",
-      "capturado_em": "2026-12-23T15:06:56",
-      "origem": "swift-snapshot-testing"
-    },
-    {
-      "arquivo": "ios-execucao-treino-descanso-ajustado-medium-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "ios",
-      "tela": "ExecucaoTreino",
-      "estado": "descansoAjustado",
-      "rfs": [
-        "RF-SAU-EXECUCAO-004"
-      ],
-      "criterios": [
-        "RF-SAU-EXECUCAO-004:C10"
-      ],
-      "tamanho": "medium",
-      "tema": "claro",
-      "descricao": "Guardar o novo descanso",
-      "roteiro": "execucao-treino-descanso-ajustado",
-      "dados": "app com adaptadores simulados",
-      "sha": "51b781613",
-      "capturado_em": "2026-12-23T15:06:56",
-      "origem": "swift-snapshot-testing"
-    },
-    {
-      "arquivo": "ios-execucao-treino-descanso-pausado-compact-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "ios",
-      "tela": "ExecucaoTreino",
-      "estado": "descansoPausado",
-      "rfs": [
-        "RF-SAU-EXECUCAO-004"
-      ],
-      "criterios": [
-        "RF-SAU-EXECUCAO-004:C09"
-      ],
-      "tamanho": "compact",
-      "tema": "escuro",
-      "descricao": "Só o descanso em pausa",
-      "roteiro": "execucao-treino-descanso-pausado",
-      "dados": "app com adaptadores simulados",
-      "sha": "51b781613",
-      "capturado_em": "2026-12-23T15:06:56",
-      "origem": "swift-snapshot-testing"
-    },
-    {
-      "arquivo": "ios-execucao-treino-descanso-pausado-compact-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "ios",
-      "tela": "ExecucaoTreino",
-      "estado": "descansoPausado",
-      "rfs": [
-        "RF-SAU-EXECUCAO-004"
-      ],
-      "criterios": [
-        "RF-SAU-EXECUCAO-004:C09"
-      ],
-      "tamanho": "compact",
-      "tema": "claro",
-      "descricao": "Só o descanso em pausa",
-      "roteiro": "execucao-treino-descanso-pausado",
-      "dados": "app com adaptadores simulados",
-      "sha": "51b781613",
-      "capturado_em": "2026-12-23T15:06:56",
-      "origem": "swift-snapshot-testing"
-    },
-    {
-      "arquivo": "ios-execucao-treino-descanso-pausado-expanded-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "ios",
-      "tela": "ExecucaoTreino",
-      "estado": "descansoPausado",
-      "rfs": [
-        "RF-SAU-EXECUCAO-004"
-      ],
-      "criterios": [
-        "RF-SAU-EXECUCAO-004:C09"
-      ],
-      "tamanho": "expanded",
-      "tema": "escuro",
-      "descricao": "Só o descanso em pausa",
-      "roteiro": "execucao-treino-descanso-pausado",
-      "dados": "app com adaptadores simulados",
-      "sha": "51b781613",
-      "capturado_em": "2026-12-23T15:06:56",
-      "origem": "swift-snapshot-testing"
-    },
-    {
-      "arquivo": "ios-execucao-treino-descanso-pausado-expanded-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "ios",
-      "tela": "ExecucaoTreino",
-      "estado": "descansoPausado",
-      "rfs": [
-        "RF-SAU-EXECUCAO-004"
-      ],
-      "criterios": [
-        "RF-SAU-EXECUCAO-004:C09"
-      ],
-      "tamanho": "expanded",
-      "tema": "claro",
-      "descricao": "Só o descanso em pausa",
-      "roteiro": "execucao-treino-descanso-pausado",
-      "dados": "app com adaptadores simulados",
-      "sha": "51b781613",
-      "capturado_em": "2026-12-23T15:06:56",
-      "origem": "swift-snapshot-testing"
-    },
-    {
-      "arquivo": "ios-execucao-treino-descanso-pausado-large-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "ios",
-      "tela": "ExecucaoTreino",
-      "estado": "descansoPausado",
-      "rfs": [
-        "RF-SAU-EXECUCAO-004"
-      ],
-      "criterios": [
-        "RF-SAU-EXECUCAO-004:C09"
-      ],
-      "tamanho": "large",
-      "tema": "escuro",
-      "descricao": "Só o descanso em pausa",
-      "roteiro": "execucao-treino-descanso-pausado",
-      "dados": "app com adaptadores simulados",
-      "sha": "51b781613",
-      "capturado_em": "2026-12-23T15:06:57",
-      "origem": "swift-snapshot-testing"
-    },
-    {
-      "arquivo": "ios-execucao-treino-descanso-pausado-large-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "ios",
-      "tela": "ExecucaoTreino",
-      "estado": "descansoPausado",
-      "rfs": [
-        "RF-SAU-EXECUCAO-004"
-      ],
-      "criterios": [
-        "RF-SAU-EXECUCAO-004:C09"
-      ],
-      "tamanho": "large",
-      "tema": "claro",
-      "descricao": "Só o descanso em pausa",
-      "roteiro": "execucao-treino-descanso-pausado",
-      "dados": "app com adaptadores simulados",
-      "sha": "51b781613",
-      "capturado_em": "2026-12-23T15:06:57",
-      "origem": "swift-snapshot-testing"
-    },
-    {
-      "arquivo": "ios-execucao-treino-descanso-pausado-medium-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "ios",
-      "tela": "ExecucaoTreino",
-      "estado": "descansoPausado",
-      "rfs": [
-        "RF-SAU-EXECUCAO-004"
-      ],
-      "criterios": [
-        "RF-SAU-EXECUCAO-004:C09"
-      ],
-      "tamanho": "medium",
-      "tema": "escuro",
-      "descricao": "Só o descanso em pausa",
-      "roteiro": "execucao-treino-descanso-pausado",
-      "dados": "app com adaptadores simulados",
-      "sha": "51b781613",
-      "capturado_em": "2026-12-23T15:06:57",
-      "origem": "swift-snapshot-testing"
-    },
-    {
-      "arquivo": "ios-execucao-treino-descanso-pausado-medium-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "ios",
-      "tela": "ExecucaoTreino",
-      "estado": "descansoPausado",
-      "rfs": [
-        "RF-SAU-EXECUCAO-004"
-      ],
-      "criterios": [
-        "RF-SAU-EXECUCAO-004:C09"
-      ],
-      "tamanho": "medium",
-      "tema": "claro",
-      "descricao": "Só o descanso em pausa",
-      "roteiro": "execucao-treino-descanso-pausado",
-      "dados": "app com adaptadores simulados",
-      "sha": "51b781613",
-      "capturado_em": "2026-12-23T15:06:57",
-      "origem": "swift-snapshot-testing"
-    },
-    {
-      "arquivo": "ios-execucao-treino-pausado-compact-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "ios",
-      "tela": "ExecucaoTreino",
-      "estado": "pausado",
-      "rfs": [
-        "RF-SAU-EXECUCAO-011"
-      ],
-      "criterios": [
-        "RF-SAU-EXECUCAO-011:C01"
-      ],
-      "tamanho": "compact",
-      "tema": "escuro",
-      "descricao": "Treino em pausa",
-      "roteiro": "execucao-treino-pausado",
-      "dados": "app com adaptadores simulados",
-      "sha": "51b781613",
-      "capturado_em": "2026-12-23T15:06:57",
-      "origem": "swift-snapshot-testing"
-    },
-    {
-      "arquivo": "ios-execucao-treino-pausado-compact-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "ios",
-      "tela": "ExecucaoTreino",
-      "estado": "pausado",
-      "rfs": [
-        "RF-SAU-EXECUCAO-011"
-      ],
-      "criterios": [
-        "RF-SAU-EXECUCAO-011:C01"
-      ],
-      "tamanho": "compact",
-      "tema": "claro",
-      "descricao": "Treino em pausa",
-      "roteiro": "execucao-treino-pausado",
-      "dados": "app com adaptadores simulados",
-      "sha": "51b781613",
-      "capturado_em": "2026-12-23T15:06:57",
-      "origem": "swift-snapshot-testing"
-    },
-    {
-      "arquivo": "ios-execucao-treino-pausado-expanded-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "ios",
-      "tela": "ExecucaoTreino",
-      "estado": "pausado",
-      "rfs": [
-        "RF-SAU-EXECUCAO-011"
-      ],
-      "criterios": [
-        "RF-SAU-EXECUCAO-011:C01"
-      ],
-      "tamanho": "expanded",
-      "tema": "escuro",
-      "descricao": "Treino em pausa",
-      "roteiro": "execucao-treino-pausado",
-      "dados": "app com adaptadores simulados",
-      "sha": "51b781613",
-      "capturado_em": "2026-12-23T15:06:57",
-      "origem": "swift-snapshot-testing"
-    },
-    {
-      "arquivo": "ios-execucao-treino-pausado-expanded-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "ios",
-      "tela": "ExecucaoTreino",
-      "estado": "pausado",
-      "rfs": [
-        "RF-SAU-EXECUCAO-011"
-      ],
-      "criterios": [
-        "RF-SAU-EXECUCAO-011:C01"
-      ],
-      "tamanho": "expanded",
-      "tema": "claro",
-      "descricao": "Treino em pausa",
-      "roteiro": "execucao-treino-pausado",
-      "dados": "app com adaptadores simulados",
-      "sha": "51b781613",
-      "capturado_em": "2026-12-23T15:06:57",
-      "origem": "swift-snapshot-testing"
-    },
-    {
-      "arquivo": "ios-execucao-treino-pausado-large-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "ios",
-      "tela": "ExecucaoTreino",
-      "estado": "pausado",
-      "rfs": [
-        "RF-SAU-EXECUCAO-011"
-      ],
-      "criterios": [
-        "RF-SAU-EXECUCAO-011:C01"
-      ],
-      "tamanho": "large",
-      "tema": "escuro",
-      "descricao": "Treino em pausa",
-      "roteiro": "execucao-treino-pausado",
-      "dados": "app com adaptadores simulados",
-      "sha": "51b781613",
-      "capturado_em": "2026-12-23T15:06:57",
-      "origem": "swift-snapshot-testing"
-    },
-    {
-      "arquivo": "ios-execucao-treino-pausado-large-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "ios",
-      "tela": "ExecucaoTreino",
-      "estado": "pausado",
-      "rfs": [
-        "RF-SAU-EXECUCAO-011"
-      ],
-      "criterios": [
-        "RF-SAU-EXECUCAO-011:C01"
-      ],
-      "tamanho": "large",
-      "tema": "claro",
-      "descricao": "Treino em pausa",
-      "roteiro": "execucao-treino-pausado",
-      "dados": "app com adaptadores simulados",
-      "sha": "51b781613",
-      "capturado_em": "2026-12-23T15:06:57",
-      "origem": "swift-snapshot-testing"
-    },
-    {
-      "arquivo": "ios-execucao-treino-pausado-medium-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "ios",
-      "tela": "ExecucaoTreino",
-      "estado": "pausado",
-      "rfs": [
-        "RF-SAU-EXECUCAO-011"
-      ],
-      "criterios": [
-        "RF-SAU-EXECUCAO-011:C01"
-      ],
-      "tamanho": "medium",
-      "tema": "escuro",
-      "descricao": "Treino em pausa",
-      "roteiro": "execucao-treino-pausado",
-      "dados": "app com adaptadores simulados",
-      "sha": "51b781613",
-      "capturado_em": "2026-12-23T15:06:57",
-      "origem": "swift-snapshot-testing"
-    },
-    {
-      "arquivo": "ios-execucao-treino-pausado-medium-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "ios",
-      "tela": "ExecucaoTreino",
-      "estado": "pausado",
-      "rfs": [
-        "RF-SAU-EXECUCAO-011"
-      ],
-      "criterios": [
-        "RF-SAU-EXECUCAO-011:C01"
-      ],
-      "tamanho": "medium",
-      "tema": "claro",
-      "descricao": "Treino em pausa",
-      "roteiro": "execucao-treino-pausado",
-      "dados": "app com adaptadores simulados",
-      "sha": "51b781613",
-      "capturado_em": "2026-12-23T15:06:57",
-      "origem": "swift-snapshot-testing"
-    },
-    {
-      "arquivo": "ios-execucao-treino-sugestao-carga-compact-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "ios",
-      "tela": "ExecucaoTreino",
-      "estado": "sugestaoCarga",
-      "rfs": [
-        "RF-SAU-EXECUCAO-012"
-      ],
-      "criterios": [
-        "RF-SAU-EXECUCAO-012:C01"
-      ],
-      "tamanho": "compact",
-      "tema": "escuro",
-      "descricao": "Sugestão de aumentar a carga",
-      "roteiro": "execucao-treino-sugestao-carga",
-      "dados": "app com adaptadores simulados",
-      "sha": "51b781613",
-      "capturado_em": "2026-12-23T15:06:58",
-      "origem": "swift-snapshot-testing"
-    },
-    {
-      "arquivo": "ios-execucao-treino-sugestao-carga-compact-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "ios",
-      "tela": "ExecucaoTreino",
-      "estado": "sugestaoCarga",
-      "rfs": [
-        "RF-SAU-EXECUCAO-012"
-      ],
-      "criterios": [
-        "RF-SAU-EXECUCAO-012:C01"
-      ],
-      "tamanho": "compact",
-      "tema": "claro",
-      "descricao": "Sugestão de aumentar a carga",
-      "roteiro": "execucao-treino-sugestao-carga",
-      "dados": "app com adaptadores simulados",
-      "sha": "51b781613",
-      "capturado_em": "2026-12-23T15:06:58",
-      "origem": "swift-snapshot-testing"
-    },
-    {
-      "arquivo": "ios-execucao-treino-sugestao-carga-expanded-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "ios",
-      "tela": "ExecucaoTreino",
-      "estado": "sugestaoCarga",
-      "rfs": [
-        "RF-SAU-EXECUCAO-012"
-      ],
-      "criterios": [
-        "RF-SAU-EXECUCAO-012:C01"
-      ],
-      "tamanho": "expanded",
-      "tema": "escuro",
-      "descricao": "Sugestão de aumentar a carga",
-      "roteiro": "execucao-treino-sugestao-carga",
-      "dados": "app com adaptadores simulados",
-      "sha": "51b781613",
-      "capturado_em": "2026-12-23T15:06:58",
-      "origem": "swift-snapshot-testing"
-    },
-    {
-      "arquivo": "ios-execucao-treino-sugestao-carga-expanded-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "ios",
-      "tela": "ExecucaoTreino",
-      "estado": "sugestaoCarga",
-      "rfs": [
-        "RF-SAU-EXECUCAO-012"
-      ],
-      "criterios": [
-        "RF-SAU-EXECUCAO-012:C01"
-      ],
-      "tamanho": "expanded",
-      "tema": "claro",
-      "descricao": "Sugestão de aumentar a carga",
-      "roteiro": "execucao-treino-sugestao-carga",
-      "dados": "app com adaptadores simulados",
-      "sha": "51b781613",
-      "capturado_em": "2026-12-23T15:06:58",
-      "origem": "swift-snapshot-testing"
-    },
-    {
-      "arquivo": "ios-execucao-treino-sugestao-carga-large-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "ios",
-      "tela": "ExecucaoTreino",
-      "estado": "sugestaoCarga",
-      "rfs": [
-        "RF-SAU-EXECUCAO-012"
-      ],
-      "criterios": [
-        "RF-SAU-EXECUCAO-012:C01"
-      ],
-      "tamanho": "large",
-      "tema": "escuro",
-      "descricao": "Sugestão de aumentar a carga",
-      "roteiro": "execucao-treino-sugestao-carga",
-      "dados": "app com adaptadores simulados",
-      "sha": "51b781613",
-      "capturado_em": "2026-12-23T15:06:58",
-      "origem": "swift-snapshot-testing"
-    },
-    {
-      "arquivo": "ios-execucao-treino-sugestao-carga-large-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "ios",
-      "tela": "ExecucaoTreino",
-      "estado": "sugestaoCarga",
-      "rfs": [
-        "RF-SAU-EXECUCAO-012"
-      ],
-      "criterios": [
-        "RF-SAU-EXECUCAO-012:C01"
-      ],
-      "tamanho": "large",
-      "tema": "claro",
-      "descricao": "Sugestão de aumentar a carga",
-      "roteiro": "execucao-treino-sugestao-carga",
-      "dados": "app com adaptadores simulados",
-      "sha": "51b781613",
-      "capturado_em": "2026-12-23T15:06:58",
-      "origem": "swift-snapshot-testing"
-    },
-    {
-      "arquivo": "ios-execucao-treino-sugestao-carga-medium-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "ios",
-      "tela": "ExecucaoTreino",
-      "estado": "sugestaoCarga",
-      "rfs": [
-        "RF-SAU-EXECUCAO-012"
-      ],
-      "criterios": [
-        "RF-SAU-EXECUCAO-012:C01"
-      ],
-      "tamanho": "medium",
-      "tema": "escuro",
-      "descricao": "Sugestão de aumentar a carga",
-      "roteiro": "execucao-treino-sugestao-carga",
-      "dados": "app com adaptadores simulados",
-      "sha": "51b781613",
-      "capturado_em": "2026-12-23T15:06:58",
-      "origem": "swift-snapshot-testing"
-    },
-    {
-      "arquivo": "ios-execucao-treino-sugestao-carga-medium-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "ios",
-      "tela": "ExecucaoTreino",
-      "estado": "sugestaoCarga",
-      "rfs": [
-        "RF-SAU-EXECUCAO-012"
-      ],
-      "criterios": [
-        "RF-SAU-EXECUCAO-012:C01"
-      ],
-      "tamanho": "medium",
-      "tema": "claro",
-      "descricao": "Sugestão de aumentar a carga",
-      "roteiro": "execucao-treino-sugestao-carga",
-      "dados": "app com adaptadores simulados",
-      "sha": "51b781613",
-      "capturado_em": "2026-12-23T15:06:58",
-      "origem": "swift-snapshot-testing"
-    },
-    {
-      "arquivo": "web-biblioteca-exercicios-adicionar-video-compact.png",
-      "tipo": "imagem",
-      "plataforma": "web",
-      "tela": "BibliotecaExercicios",
-      "estado": "adicionarVideo",
-      "rfs": [
-        "RF-SAU-EXERCICIO-007"
-      ],
-      "criterios": [
-        "RF-SAU-EXERCICIO-007:C01"
-      ],
-      "tamanho": "compact",
-      "tema": "claro",
-      "descricao": "Adicionar o vídeo de execução",
-      "roteiro": "biblioteca-exercicios-adicionar-video",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:7800: servidor desta worktree (pid 19041)",
-      "sha": "833c73562",
-      "capturado_em": "2026-12-23T20:15:26",
-      "origem": "playwright"
-    },
-    {
-      "arquivo": "web-biblioteca-exercicios-detalhe-video-compact.png",
-      "tipo": "imagem",
-      "plataforma": "web",
-      "tela": "BibliotecaExercicios",
-      "estado": "detalheVideo",
-      "rfs": [
-        "RF-SAU-EXERCICIO-007"
-      ],
-      "criterios": [
-        "RF-SAU-EXERCICIO-007:C01",
-        "RF-SAU-EXERCICIO-007:C04",
-        "RF-SAU-EXERCICIO-007:C05"
-      ],
-      "tamanho": "compact",
-      "tema": "claro",
-      "descricao": "Detalhe do exercício com o vídeo da família",
-      "roteiro": "biblioteca-exercicios-detalhe-video",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:7800: servidor desta worktree (pid 19041)",
-      "sha": "833c73562",
-      "capturado_em": "2026-12-23T20:15:22",
-      "origem": "playwright"
-    },
-    {
-      "arquivo": "web-biblioteca-exercicios-video-invalido-compact.png",
-      "tipo": "imagem",
-      "plataforma": "web",
-      "tela": "BibliotecaExercicios",
-      "estado": "videoInvalido",
-      "rfs": [
-        "RF-SAU-EXERCICIO-007"
-      ],
-      "criterios": [
-        "RF-SAU-EXERCICIO-007:C03"
-      ],
-      "tamanho": "compact",
-      "tema": "claro",
-      "descricao": "Link que não é do YouTube",
-      "roteiro": "biblioteca-exercicios-video-invalido",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:7800: servidor desta worktree (pid 19041)",
-      "sha": "833c73562",
-      "capturado_em": "2026-12-23T20:15:30",
-      "origem": "playwright"
     }
   ],
-  "atualizado": "2026-12-23T20:24:09"
+  "atualizado": "2026-12-23T21:57:09"
 }
