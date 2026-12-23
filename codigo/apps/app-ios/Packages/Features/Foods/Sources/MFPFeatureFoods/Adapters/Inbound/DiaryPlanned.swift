@@ -51,10 +51,12 @@ public final class PlannedLog {
         if let s = l.swap { return s.kcalPer[l.measureId] ?? 0 }
         return l.plan.portion > 0 ? l.plan.kcal / l.plan.portion : 0
     }
-    func lineKcal(_ l: Line) -> Double { kcalPerUnit(l) * (DiaryFmt.parseQuantity(l.quantity) ?? 0) }
+    /// The quantity of a line as kept: a swapped food typed in oz or fl oz goes back to g or mL (RN-ALI-ALIMENTO-011).
+    func qty(_ l: Line) -> Double? { DiaryFmt.parseQuantity(l.quantity).map { l.swap != nil ? FoodUnits.storedQuantity($0, l.measureId) : $0 } }
+    func lineKcal(_ l: Line) -> Double { kcalPerUnit(l) * (qty(l) ?? 0) }
     /// RN-ALI-DIARIO-020: the planned recipe takes 0.25 to 3 servings in steps of 0.25; a swapped item any valid quantity.
     func invalid(_ l: Line) -> Bool {
-        let q = DiaryFmt.parseQuantity(l.quantity)
+        let q = qty(l)
         return l.swap == nil ? !PlannedSwap.validServings(q) : q == nil
     }
     func error(_ l: Line) -> String? {
@@ -68,7 +70,7 @@ public final class PlannedLog {
         let previous = lineKcal(lines[i])
         let fallback: Double = measureId == "gram" || measureId == "milliliter" ? 100 : 1
         let q = PlannedSwap.quantity(previousKcal: previous, kcalPerUnit: swap.kcalPer[measureId] ?? 0, step: PlannedSwap.step(measureId), fallback: fallback)
-        lines[i].swap = swap; lines[i].measureId = measureId; lines[i].quantity = Fmt.num(q, 2); lines[i].checked = true
+        lines[i].swap = swap; lines[i].measureId = measureId; lines[i].quantity = Fmt.num(FoodUnits.typedQuantity(q, measureId), 2); lines[i].checked = true
         swapping = nil
     }
 
@@ -114,7 +116,7 @@ public final class PlannedLog {
         submitted = true
         guard !chosen.isEmpty, !chosen.contains(where: invalid) else { return false }
         let picks = chosen.map { l -> DiaryModel.PlannedPick in
-            let q = DiaryFmt.parseQuantity(l.quantity) ?? l.plan.portion
+            let q = qty(l) ?? l.plan.portion
             let replacement: PlannedReplacement? = l.swap.map { s in
                 s.kind == .food ? .food(foodId: s.id, measureId: l.measureId, quantity: q) : .recipe(recipeId: s.id, servings: q)
             }
@@ -126,7 +128,7 @@ public final class PlannedLog {
 
     private func amount(_ l: Line, _ q: Double) -> String {
         guard let s = l.swap, s.kind == .food else { return DiaryFmt.plannedPortion(q) }
-        if l.measureId == "gram" || l.measureId == "milliliter" { return Fmt.amount(q, l.measureId == "gram" ? "g" : "mL") }
+        if let plain = FoodUnits.plainBase(l.measureId) { return Fmt.amount(q, plain) }
         let m = s.measures.first { $0.measureId == l.measureId }
         return "\(Fmt.num(q, 2)) \(m.map { DiaryFmt.measureLabel($0.name ?? $0.kind, q) } ?? "")".trimmingCharacters(in: .whitespaces)
     }

@@ -201,14 +201,14 @@ struct FoodDetailView: View {
                         TapRow(title: T.foodsMeasureLine("1", Fmt.measureName(m)), meta: Fmt.amount(m.baseAmount, unit),
                                selected: c.canEdit && c.selectedId == m.measureId, action: c.canEdit ? { model.choose(m.measureId) } : nil)
                     }
-                    TapRow(title: Fmt.amount(100, unit), meta: "\(Fmt.num(f.per100.kcal, 0)) kcal",
+                    TapRow(title: Fmt.basis(unit), meta: "\(Fmt.num(f.per100.kcal, 0)) kcal",
                            selected: c.canEdit && c.chosen == grams100, action: c.canEdit ? { model.choose(grams100) } : nil)
                 }
             }
         }
         let note: String? = c.family ? (f.nutrientsPer100.isEmpty ? T.foodsOtherNutrientsMissing : nil) : (f.verified ? T.foodsSourceBaseVerified : T.foodsSourceBase)
         Panel {
-            PanelHeading(T.nutritionFactsPer(Fmt.amount(100, Fmt.unit(f.liquid))))
+            PanelHeading(T.nutritionFactsPer(Fmt.basis(Fmt.unit(f.liquid))))
             MfpNutritionFacts(factsRows(f), note: note)
         }
     }
@@ -222,7 +222,7 @@ struct CaloriePanel: View {
         let unit = Fmt.unit(food.liquid)
         let base = measure?.baseAmount ?? 100
         let values = FoodRules.scale(food.per100, base)
-        let line = measure.map { T.foodsMeasureWithAmount(T.foodsMeasureLine("1", Fmt.measureName($0)), Fmt.amount(base, unit)) } ?? Fmt.amount(100, unit)
+        let line = measure.map { T.foodsMeasureWithAmount(T.foodsMeasureLine("1", Fmt.measureName($0)), Fmt.amount(base, unit)) } ?? Fmt.basis(unit)
         let s = food.split
         Panel {
             HStack(alignment: .lastTextBaseline) {
@@ -370,7 +370,7 @@ struct FoodFormView: View {
             barcodeField(c, taken: barcodeTaken, errors: errors)
             basis(c)
             pair {
-                macro(T.foodsLabelServing, unit, \.servingAmount, .servingAmount, errors)
+                macro(T.foodsLabelServing, FoodUnits.label(unit), \.servingAmount, .servingAmount, errors)
             } second: {
                 MfpField(T.foodsServingName, text: binding(\.servingName), optionalLabel: T.nutritionOptional, maxLength: 40)
             }
@@ -439,7 +439,7 @@ struct FoodFormView: View {
     /// "O app guarda por 100 g (217 kcal) e cria a medida “fatia = 30 g”." while the serving values are valid.
     private func storedPreview(_ f: FoodForm, _ unit: String) -> String? {
         func ok(_ t: String) -> Double? { FoodRules.parseDecimal(t).flatMap { $0.isNaN ? nil : $0 } }
-        guard let serving = ok(f.servingAmount), serving > 0, let carbs = ok(f.carbsG), let protein = ok(f.proteinG), let fat = ok(f.fatG) else { return nil }
+        guard let typed = ok(f.servingAmount), typed > 0, case let serving = FoodUnits.stored(typed, unit), let carbs = ok(f.carbsG), let protein = ok(f.proteinG), let fat = ok(f.fatG) else { return nil }
         let kcal = ok(f.kcal) ?? FoodRules.kcalFromMacros(protein: protein, carbs: carbs, fat: fat)
         let per100 = FoodRules.servingToPer100(Macros(kcal, protein, carbs, fat), serving: serving)
         let name = f.servingName.trimmingCharacters(in: .whitespaces)
@@ -500,7 +500,7 @@ struct FoodMeasuresView: View {
             HStack(alignment: .top, spacing: MfpSpace.s3) {
                 // 120 pt and the amount beside it (prototype `.sx-qty`).
                 PickerField(label: T.nutritionMeasure, value: model.kind, options: kindOptions, chevron: false) { picking = true }.frame(width: 120)
-                MfpField(T.foodsEqualsTo, text: $model.equals, error: model.submitted && model.amountInvalid ? T.foodsErrorPositive : nil, kind: .decimal, unit: unit)
+                MfpField(T.foodsEqualsTo, text: $model.equals, error: model.submitted && model.amountInvalid ? T.foodsErrorPositive : nil, kind: .decimal, unit: FoodUnits.label(unit))
                     .focused($focus, equals: .amount).frame(maxWidth: .infinity)
             }
             MfpField(T.nutritionName, text: $model.name, error: model.submitted && model.nameMissing ? T.foodsErrorMeasureName : nil,

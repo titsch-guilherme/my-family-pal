@@ -286,7 +286,7 @@ public final class FoodDetailModel: FoodsCommandModel {
         }
         public var selectedId: String? { chosen ?? food.defaultMeasure?.measureId }
         public func choiceMeasure(_ id: String) -> Measure? {
-            id == grams100 ? Measure("", kind: "serving", name: Fmt.amount(100, Fmt.unit(food.liquid)), baseAmount: 100) : food.measures.first { $0.measureId == id }
+            id == grams100 ? Measure("", kind: "serving", name: Fmt.basis(Fmt.unit(food.liquid)), baseAmount: 100) : food.measures.first { $0.measureId == id }
         }
     }
 
@@ -415,12 +415,15 @@ public final class FoodFormModel: FoodsCommandModel {
         guard var c = content else { return nil }
         c.submitted = true
         state = .ready(c)
-        let validation = c.form.validate()
+        // The serving is typed in oz or fl oz in US and kept in g or mL (RN-ALI-ALIMENTO-011).
+        let unit = Fmt.unit(c.form.liquid)
+        let stored: @Sendable (Double) -> Double = { FoodUnits.stored($0, unit) }
+        let validation = c.form.validate(stored: stored)
         guard validation.input != nil else {
             let order: [FormField] = [.name, .servingAmount, .kcal, .carbsG, .proteinG, .fatG, .barcode]
             return order.first { validation.errors[$0] != nil }
         }
-        if await run({ _ = try await useCases.save(c.context, form: c.form, foodId: c.foodId) }) {
+        if await run({ _ = try await useCases.save(c.context, form: c.form, foodId: c.foodId, stored: stored) }) {
             let code = barcode
             changes.changed(code != nil && c.foodId == nil && c.form.barcode.trimmingCharacters(in: .whitespaces) == code ? .createdWithCode(code!) : .saved)
             saved = true
@@ -481,7 +484,8 @@ public final class FamilyFoodModel: FoodsCommandModel {
         submitted = true
         if amountInvalid { return .amount }
         if nameMissing { return .name }
-        guard let c = content, let value = FoodRules.parseDecimal(equals) else { return nil }
+        guard let c = content, let typed = FoodRules.parseDecimal(equals) else { return nil }
+        let value = FoodUnits.stored(typed, Fmt.unit(c.food.liquid))
         if await run({ try await useCases.addMeasure(c.context, foodId: c.food.foodId, kind: kind, amount: value, name: name) }) {
             equals = ""; name = ""; submitted = false
             changes.changed()

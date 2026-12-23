@@ -21,7 +21,14 @@ enum Fmt {
 
     static func unit(_ liquid: Bool) -> String { liquid ? "mL" : "g" }
 
-    static func amount(_ value: Double, _ unit: String) -> String { "\(num(value, 2)) \(unit)" }
+    /// A food amount in the unit of the preferences: "250 g", or "8,8 oz" in US (RN-ALI-ALIMENTO-011, DIV-336).
+    static func amount(_ value: Double, _ unit: String) -> String {
+        guard unit == "g" || unit == "mL" else { return "\(num(value, 2)) \(unit)" }
+        return "\(num(FoodUnits.shown(value, unit), FoodUnits.us ? 1 : 2)) \(FoodUnits.label(unit))"
+    }
+
+    /// The basis of the nutrient values, always 100 g or 100 mL: the nutrients keep the unit of the label.
+    static func basis(_ unit: String) -> String { "\(num(100, 0)) \(unit)" }
 
     static func categoryName(_ id: String?) -> String { NutritionNames.categories.nameOf(id, pt) }
     static func allergenName(_ id: String) -> String { NutritionNames.allergens.nameOf(id, pt) }
@@ -74,4 +81,37 @@ enum FoodWeight {
     static var unit: String { lb ? T.healthUnitLb : T.healthUnitKg }
     static func stored(_ typed: Double) -> Double { lb ? UnitConversion.toSi(typed, .lb) : typed }
     static func shown(_ kg: Double) -> Double { lb ? UnitConversion.shown(kg, .lb) : kg }
+}
+
+/// Unit of the food amounts on the food screens (RN-ALI-ALIMENTO-011, DIV-336), as the web's `food-units.ts`: the
+/// preference of whoever uses the app, else the default of the app language (RN-IDF-MEMBRO-018). The service keeps grams
+/// and millilitres; the screen converts on the way out and on the way in. Nutrients (g, mg, kcal) keep their units.
+enum FoodUnits {
+    static var us: Bool { UnitsInUse.shared.units.food == .us }
+
+    /// "g", "mL", "oz" or "fl oz".
+    static func label(_ base: String) -> String { us ? (base == "mL" ? T.nutritionUnitFlOz : T.nutritionUnitOz) : base }
+
+    /// A food amount kept in g or mL, as the screen shows it (one decimal in oz and fl oz, DEC-647).
+    static func shown(_ value: Double, _ base: String) -> Double { us ? UnitConversion.shown(value, base == "mL" ? .floz : .oz) : value }
+
+    /// A food amount typed on the screen, as kept in g or mL.
+    static func stored(_ typed: Double, _ base: String) -> Double { us ? UnitConversion.toSi(typed, base == "mL" ? .floz : .oz) : typed }
+
+    /// The base of the measures that are a plain amount: "gram" → g, "milliliter" → mL.
+    static func plainBase(_ measureId: String?) -> String? { measureId == "gram" ? "g" : measureId == "milliliter" ? "mL" : nil }
+
+    /// Name of the plain measure in a list of measures, in the unit of the preferences: "gramas" or "onças".
+    static func plainMeasureName(_ base: String, metricName: String) -> String {
+        us ? Fmt.lower(base == "mL" ? T.nutritionFluidOunces : T.nutritionOunces) : metricName
+    }
+
+    /// The quantity of a measure as typed on the screen: in oz or fl oz for the plain measures in US, else as kept.
+    static func typedQuantity(_ stored: Double, _ measureId: String?) -> Double { plainBase(measureId).map { shown(stored, $0) } ?? stored }
+
+    /// The quantity typed for a measure, as kept: back to g or mL for the plain measures.
+    static func storedQuantity(_ typed: Double, _ measureId: String?) -> Double { plainBase(measureId).map { stored(typed, $0) } ?? typed }
+
+    /// The weight of a measure in a line, whole in g or mL, one decimal in oz or fl oz ("100 g", "3,5 oz").
+    static func baseAmountText(_ value: Double, _ base: String) -> String { "\(Fmt.num(shown(value, base), us ? 1 : 0)) \(label(base))" }
 }

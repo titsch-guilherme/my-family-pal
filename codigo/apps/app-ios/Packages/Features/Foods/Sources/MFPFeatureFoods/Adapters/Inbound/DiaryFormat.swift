@@ -94,11 +94,8 @@ enum DiaryFmt {
             return many ? plural(name) : name
         }
         if let u = NutritionNames.universalMeasures.first(where: { $0.id == measureName }) {
-            switch u.id {
-            case "gram": return "g"
-            case "milliliter": return "mL"
-            default: return Fmt.lower(u.name(Fmt.pt))
-            }
+            if let plain = FoodUnits.plainBase(u.id) { return FoodUnits.label(plain) }
+            return Fmt.lower(u.name(Fmt.pt))
         }
         return measureName
     }
@@ -107,14 +104,21 @@ enum DiaryFmt {
     static func entryMeta(_ e: DiaryEntry) -> String {
         if e.kind == .quick { return "" }
         let q = e.quantity ?? 1
-        let unit = measureLabel(e.measureName, q)
-        var parts = ["\(Fmt.num(q, 2)) \(unit)".trimmingCharacters(in: .whitespaces)]
+        // An amount in grams or millilitres shows in the unit of the preferences ("80 g", "2,8 oz"; RN-ALI-ALIMENTO-011).
+        let plain = FoodUnits.plainBase(e.measureName)
+        var parts = [quantityText(q, e.measureName)]
         if e.fromMenu {
             parts.append(T.diaryFromMenu)
-        } else if let base = e.baseAmount, unit != "g", unit != "mL" {
-            parts.append("\(Fmt.num(base, 0)) \(Fmt.unit(e.liquid))")
+        } else if let base = e.baseAmount, plain == nil {
+            parts.append(FoodUnits.baseAmountText(base, Fmt.unit(e.liquid)))
         }
         return parts.joined(separator: " · ")
+    }
+
+    /// "2 fatias", "80 g" or "2,8 oz": a quantity in its measure, grams and millilitres in the unit of the preferences.
+    static func quantityText(_ q: Double, _ measureName: String?) -> String {
+        if let plain = FoodUnits.plainBase(measureName) { return Fmt.amount(q, plain) }
+        return "\(Fmt.num(q, 2)) \(measureLabel(measureName, q))".trimmingCharacters(in: .whitespaces)
     }
 
     /// Restriction warning of an entry, in words (codes `allergen:<id>` and `diet:<id>` from the service).
@@ -173,10 +177,10 @@ enum DiaryFmt {
 
     /// "pote (170 g)", "gramas".
     static func measureOption(_ m: Measure, liquid: Bool) -> String {
-        if m.measureId == "gram" || m.measureId == "milliliter" {
-            return Fmt.lower(NutritionNames.universalMeasures.first { $0.id == m.measureId }?.name(Fmt.pt) ?? m.measureId)
+        if let plain = FoodUnits.plainBase(m.measureId) {
+            return FoodUnits.plainMeasureName(plain, metricName: Fmt.lower(NutritionNames.universalMeasures.first { $0.id == m.measureId }?.name(Fmt.pt) ?? m.measureId))
         }
-        return "\(measureLabel(m.name ?? m.kind, 1)) (\(Fmt.num(m.baseAmount, 2)) \(Fmt.unit(liquid)))"
+        return "\(measureLabel(m.name ?? m.kind, 1)) (\(Fmt.amount(m.baseAmount, Fmt.unit(liquid))))"
     }
 
     /// A quantity typed with comma or point, above 0 and up to 9999, with two decimals at most; else nil.

@@ -45,8 +45,8 @@ public final class FoodsUseCases: Sendable {
     }
 
     /// RF-ALI-ALIMENTO-005, -006: creates (returns the new id) or updates (returns `foodId`) from a valid form.
-    public func save(_ c: FoodsContext, form: FoodForm, foodId: String?) async throws -> String {
-        guard let input = form.validate().input else { throw FoodsError(.validation, "invalid-form") }
+    public func save(_ c: FoodsContext, form: FoodForm, foodId: String?, stored: @Sendable (Double) -> Double = { $0 }) async throws -> String {
+        guard let input = form.validate(stored: stored).input else { throw FoodsError(.validation, "invalid-form") }
         guard let foodId else { return try await gateway.createFood(familyId: c.familyId, input: input) }
         try await gateway.updateFood(familyId: c.familyId, foodId: foodId,
                                      changes: FoodChanges(name: input.name, category: input.category, values: input.values, nutrients: input.nutrients))

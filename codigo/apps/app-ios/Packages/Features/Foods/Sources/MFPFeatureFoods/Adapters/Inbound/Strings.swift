@@ -291,6 +291,10 @@ enum T {
     static var restrictionsIntolerances: String { pick("Intolerâncias", "Intolerances") }
     static var restrictionsSaved: String { pick("Restrições salvas. O próximo cardápio já considera.", "Restrictions saved. The next menu already takes them into account.") }
     static func restrictionsDependentBanner(_ name: String) -> String { pick("Restrições da \(name). Todo adulto da família é responsável por ela e pode alterar.", "\(name)'s restrictions. Every adult in the family is responsible for them and can change them.") }
+    static var nutritionUnitOz: String { pick("oz", "oz") }
+    static var nutritionUnitFlOz: String { pick("fl oz", "fl oz") }
+    static var nutritionOunces: String { pick("onças", "ounces") }
+    static var nutritionFluidOunces: String { pick("onças fluidas", "fluid ounces") }
     static var nutritionServing: String { pick("porção", "serving") }
     static var nutritionServings: String { pick("porções", "servings") }
     static var diaryPlanned: String { pick("Planejado", "Planned") }

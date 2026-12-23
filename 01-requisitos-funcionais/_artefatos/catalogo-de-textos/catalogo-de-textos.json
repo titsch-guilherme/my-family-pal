@@ -8623,7 +8623,8 @@
       "destinos": [
         "web:foods",
         "web:recipes",
-        "web:menu"
+        "web:menu",
+        "ios:foods"
       ],
       "nota": "Onças: quantidade de alimento sólido no sistema dos EUA (RN-ALI-ALIMENTO-011, RN-IDF-MEMBRO-019)."
     },
@@ -8633,7 +8634,8 @@
       "destinos": [
         "web:foods",
         "web:recipes",
-        "web:menu"
+        "web:menu",
+        "ios:foods"
       ],
       "nota": "Onças fluidas: quantidade de líquido no sistema dos EUA (RN-ALI-ALIMENTO-011, RN-IDF-MEMBRO-019)."
     },
@@ -8643,7 +8645,8 @@
       "destinos": [
         "web:foods",
         "web:recipes",
-        "web:menu"
+        "web:menu",
+        "ios:foods"
       ],
       "nota": "Nome da medida universal de massa no sistema dos EUA, na lista de medidas (no métrico, gramas)."
     },
@@ -8653,7 +8656,8 @@
       "destinos": [
         "web:foods",
         "web:recipes",
-        "web:menu"
+        "web:menu",
+        "ios:foods"
       ],
       "nota": "Nome da medida universal de volume no sistema dos EUA, na lista de medidas (no métrico, mililitros)."
     },

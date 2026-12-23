@@ -234,7 +234,7 @@ private struct AddFoodContent: View {
                 }
             } else if s.tab == .chosen {
                 ForEach(s.chosen) { c in
-                    MfpFoodItem(c.name, meta: "\(Fmt.num(c.quantity, 2)) \(DiaryFmt.measureLabel(c.measureName, c.quantity)) · \(DiaryFmt.kcal(c.values.kcal)) kcal",
+                    MfpFoodItem(c.name, meta: "\(DiaryFmt.quantityText(c.quantity, c.measureName)) · \(DiaryFmt.kcal(c.values.kcal)) kcal",
                                 macros: macrosOf(c.values), badges: s.isFavorite(c.id) ? [(.favorite, T.nutritionFavorite)] : [], selected: true,
                                 action: { onDetail(c) }) { ChooseButton(model: model, s: s, c: c) }
                 }
@@ -330,7 +330,7 @@ private struct HowMuchPage: View {
 
     init(model: AddFoodModel, s: AddFoodModel.State, item: Chosen, confirm: Bool = false, snackbar: MfpSnackbarCenter, close: @escaping () -> Void) {
         self.model = model; self.s = s; self.item = item; self.snackbar = snackbar; self.close = close
-        _quantity = State(initialValue: Fmt.num(item.quantity, 2))
+        _quantity = State(initialValue: HowMuch.typedText(item))
         _confirm = State(initialValue: confirm)
     }
 
@@ -397,10 +397,10 @@ private struct HowMuchPage: View {
             HowMuchCalories(values: values, split: food.map(\.split).flatMap { $0.any ? $0 : nil } ?? FoodRules.calorieSplit(values),
                             line: measures.first { $0.measureId == chosenMeasureId }.map { m in
                                 T.foodsMeasureWithAmount(T.foodsMeasureLine(Fmt.num(q ?? 0, 2), Fmt.measureName(m)), Fmt.amount(m.baseAmount * (q ?? 0), Fmt.unit(liquid)))
-                            } ?? T.foodsMeasureLine(Fmt.num(q ?? item.quantity, 2), DiaryFmt.measureLabel(item.measureName, q ?? item.quantity)))
+                            } ?? T.foodsMeasureLine(Fmt.num(FoodUnits.typedQuantity(q ?? item.quantity, item.measureName), 2), DiaryFmt.measureLabel(item.measureName, q ?? item.quantity)))
             if let f = food {
                 Panel {
-                    PanelHeading(T.nutritionFactsPer(Fmt.amount(100, Fmt.unit(f.liquid))))
+                    PanelHeading(T.nutritionFactsPer(Fmt.basis(Fmt.unit(f.liquid))))
                     MfpNutritionFacts(factsRows(f), note: f.source == .base ? (f.verified ? T.foodsSourceBaseVerified : T.foodsSourceBase) : nil)
                 }
             }
