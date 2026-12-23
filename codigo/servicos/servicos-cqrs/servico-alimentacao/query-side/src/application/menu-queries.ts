@@ -51,6 +51,16 @@ export const GUIDE_RECIPE_STEPS = [
 /** RN-ALI-RECEITA-007: at least one ingredient and one serving. */
 const eligible = (r: RecipeRecord) => r.ingredients.length > 0 && r.servings >= 1;
 
+/** The recipe steps of the guide: how many eligible recipes each one has. The Home sums them (RN-INI-PASSOS-005). */
+export const guideRecipeCounts = (recipes: ReadonlyArray<RecipeRecord>) => {
+  const ready = recipes.filter(eligible);
+  return GUIDE_RECIPE_STEPS.map((s) => ({
+    step: s.step,
+    required: s.required,
+    count: ready.filter((r) => r.meals.some((m) => (s.meals as readonly string[]).includes(m))).length,
+  }));
+};
+
 /** Monday of the week of a date (AAAA-MM-DD). */
 export const mondayOf = (date: string): string => addDays(date, -((new Date(`${date}T00:00:00.000Z`).getUTCDay() + 6) % 7));
 
@@ -108,13 +118,9 @@ export function createMenuQueries(views: ReadModel) {
       ]);
       const withTargets = targets.filter((t) => t?.targets).length;
       const firstWithout = adults.find((_, i) => !targets[i]?.targets)?.memberId ?? null;
-      const ready = recipes.filter(eligible);
       const steps = [
         { step: 'targets', done: withTargets === adults.length, count: withTargets, required: Math.max(adults.length, 1), memberId: firstWithout },
-        ...GUIDE_RECIPE_STEPS.map((s) => {
-          const count = ready.filter((r) => r.meals.some((m) => (s.meals as readonly string[]).includes(m))).length;
-          return { step: s.step, done: count >= s.required, count, required: s.required, memberId: null };
-        }),
+        ...guideRecipeCounts(recipes).map(({ step, count, required }) => ({ step, done: count >= required, count, required, memberId: null })),
       ];
       return {
         visible: me.kind === 'adult' && menus.length === 0 && !dismissed,
