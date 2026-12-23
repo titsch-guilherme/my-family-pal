@@ -7,8 +7,8 @@ rf: RF-INI-RESUMO-008
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/07-inicio/capacidades/resumo-do-dia/historias-de-usuario, 10-revisoes-de-requisitos/07-inicio]
 afeta: [app-ios]
-base: b63043408e9cb2bd
-atualizado: 2026-12-17
+base: 57be1e0f6b4e81de
+atualizado: 2026-12-22
 ---
 
 # RF-INI-RESUMO-008 · app-ios — Layout por tamanho de tela
@@ -164,12 +164,12 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Celular` | `864587fa48762c9a` |
 | Cenário | `Tablet e computador` | `b97411b13424ff5d` |
 | RN | `RN-INI-RESUMO-008` | `f9c350e3f1753da0` |
-| Tela | `inicio/Inicio` | `86b205edbcf5097f` |
+| Tela | `inicio/Inicio` | `73ea735fbe5dbe7b` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
 | Componente | `Button` | `14619664fcc3d575` |
-| Componente | `Card` | `b02205848c0fef54` |
+| Componente | `Card` | `45548f5420e11dbb` |
 | Componente | `Composer` | `87b07821f778a31d` |
 | Componente | `IconButton` | `9f61e15a74322502` |
 | Componente | `ListItem` | `e28783b7588ad6d2` |
@@ -192,3 +192,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-13 | criada | gerada a partir do RF aprovado |
 | 2026-12-13 | base alterada | Componente `Avatar` (novo); Componente `Badge` (novo); Componente `Banner` (novo); Componente `Button` (novo); Componente `Card` (novo); Componente `Composer` (novo); Componente `IconButton` (novo); Componente `ListItem` (novo); Componente `NavigationRail` (novo); Componente `Snackbar` (novo); Componente `TabBar` (novo); Componente `TopBar` (novo); Tela `inicio/Inicio` (novo) |
 | 2026-12-17 | base alterada | Componente `NavigationRail` (4feab192→6018bfc4) |
+| 2026-12-22 | base alterada | Componente `Card` (b0220584→45548f54) |
+| 2026-12-22 | base alterada | Tela `inicio/Inicio` (86b205ed→73ea735f) |

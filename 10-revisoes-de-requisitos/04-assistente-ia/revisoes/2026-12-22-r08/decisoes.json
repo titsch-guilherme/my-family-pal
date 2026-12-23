@@ -1,0 +1,203 @@
+{
+ "formato": "mfp-revisao/1",
+ "modulo": "04-assistente-ia",
+ "rodada": "2026-12-22-r08",
+ "gerado_em": "2026-12-22T09:07:24",
+ "exportado_em": "2026-12-22T18:50:24Z",
+ "revisor": "Guilherme",
+ "comentario_geral": "Aprovado na thread \"Liberar MCP do assistente para membros\" em 2026-12-22 18:50 UTC (\"ambos aprovados\", em resposta às rodadas 04 r08 e 05 r06 do ADR-0084, com as três perguntas da r08 pela recomendação).",
+ "itens": {
+  "MOD:04-assistente-ia": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "5bb3143ece594d45",
+   "tipo": "MOD",
+   "id": "MOD-IA",
+   "titulo": "04-assistente-ia"
+  },
+  "PQ:IA-P-30": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "e0d386bd0aa2e42c",
+   "tipo": "PQ",
+   "id": "IA-P-30",
+   "titulo": "O envio de dados de saúde e de dependentes a um cliente de terceiros precisa de validação jurídica antes de liberar alguém? (PQ-421)"
+  },
+  "PQ:IA-P-31": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "9af204cd7dad045a",
+   "tipo": "PQ",
+   "id": "IA-P-31",
+   "titulo": "Pausar o assistente de uma pessoa ou família também para o MCP dela? (PQ-422)"
+  },
+  "PQ:IA-P-32": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "0d78b741dd9bc538",
+   "tipo": "PQ",
+   "id": "IA-P-32",
+   "titulo": "Muitas alterações seguidas sem confirmação pedem prévia, como o lote do assistente (`RF-IA-LIMITES-011`)? (PQ-423)"
+  },
+  "RF:RF-IA-MCP-001": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "20591b3ab2da3704",
+   "tipo": "RF",
+   "id": "RF-IA-MCP-001",
+   "titulo": "Só o membro liberado usa o MCP"
+  },
+  "RF:RF-IA-MCP-002": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "9c8fde7ce9a6fb20",
+   "tipo": "RF",
+   "id": "RF-IA-MCP-002",
+   "titulo": "Conectar um cliente de IA com a conta do app"
+  },
+  "RF:RF-IA-MCP-003": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "a1da537a0482700c",
+   "tipo": "RF",
+   "id": "RF-IA-MCP-003",
+   "titulo": "Aviso e aceite antes de conectar"
+  },
+  "RF:RF-IA-MCP-004": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "a978e2008e5a939a",
+   "tipo": "RF",
+   "id": "RF-IA-MCP-004",
+   "titulo": "As mesmas ferramentas do assistente, com as permissões da pessoa"
+  },
+  "RF:RF-IA-MCP-005": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "5b18b54677561b4d",
+   "tipo": "RF",
+   "id": "RF-IA-MCP-005",
+   "titulo": "Prévia e confirmação, e ações que ficam só no app"
+  },
+  "RF:RF-IA-MCP-006": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "a31b23ba34c84c71",
+   "tipo": "RF",
+   "id": "RF-IA-MCP-006",
+   "titulo": "O que foi feito por MCP aparece em \"Ações do assistente\""
+  },
+  "RF:RF-IA-MCP-007": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "ffd3613fc2a4c09a",
+   "tipo": "RF",
+   "id": "RF-IA-MCP-007",
+   "titulo": "Ver e desconectar os clientes conectados"
+  },
+  "RF:RF-IA-MCP-008": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "070676e3ca75c758",
+   "tipo": "RF",
+   "id": "RF-IA-MCP-008",
+   "titulo": "Erros, limites e conteúdo para o cliente"
+  },
+  "CAP:acesso-por-mcp": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "0859f18df1a2b30e",
+   "tipo": "CAP",
+   "id": "CAP-IA-MCP",
+   "titulo": "acesso-por-mcp"
+  },
+  "CAP:catalogo-de-ferramentas": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "a6ad6db6a0e18212",
+   "tipo": "CAP",
+   "id": "CAP-IA-FERRAMENTAS",
+   "titulo": "catalogo-de-ferramentas"
+  },
+  "ART:catalogo-de-textos": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "7781df9e974da883",
+   "tipo": "ART",
+   "id": "ART-TEXTOS",
+   "titulo": "Catálogo de textos dos apps"
+  },
+  "CT:RF-IA-MCP-001": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "471e92eb279dcbf7",
+   "tipo": "CT",
+   "id": "RF-IA-MCP-001 · casos de teste",
+   "titulo": "Só o membro liberado usa o MCP"
+  },
+  "CT:RF-IA-MCP-002": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "89a734393fdecff0",
+   "tipo": "CT",
+   "id": "RF-IA-MCP-002 · casos de teste",
+   "titulo": "Conectar um cliente de IA com a conta do app"
+  },
+  "CT:RF-IA-MCP-003": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "e600444aaa9dc825",
+   "tipo": "CT",
+   "id": "RF-IA-MCP-003 · casos de teste",
+   "titulo": "Aviso e aceite antes de conectar"
+  },
+  "CT:RF-IA-MCP-004": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "5a9ba5fff9f19785",
+   "tipo": "CT",
+   "id": "RF-IA-MCP-004 · casos de teste",
+   "titulo": "As mesmas ferramentas do assistente, com as permissões da pessoa"
+  },
+  "CT:RF-IA-MCP-005": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "990d5af45c55b983",
+   "tipo": "CT",
+   "id": "RF-IA-MCP-005 · casos de teste",
+   "titulo": "Prévia e confirmação, e ações que ficam só no app"
+  },
+  "CT:RF-IA-MCP-006": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "574c54864f5e2918",
+   "tipo": "CT",
+   "id": "RF-IA-MCP-006 · casos de teste",
+   "titulo": "O que foi feito por MCP aparece em \"Ações do assistente\""
+  },
+  "CT:RF-IA-MCP-007": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "62e6c25b1e96de26",
+   "tipo": "CT",
+   "id": "RF-IA-MCP-007 · casos de teste",
+   "titulo": "Ver e desconectar os clientes conectados"
+  },
+  "CT:RF-IA-MCP-008": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "6e6c8647d65b31b8",
+   "tipo": "CT",
+   "id": "RF-IA-MCP-008 · casos de teste",
+   "titulo": "Erros, limites e conteúdo para o cliente"
+  },
+  "ADR:ADR-0084": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "75f9c0d329af1deb",
+   "tipo": "ADR",
+   "id": "ADR-0084",
+   "titulo": "Servidor MCP para membros: componente próprio, acesso liberado membro a membro e token derivado"
+  }
+ }
+}

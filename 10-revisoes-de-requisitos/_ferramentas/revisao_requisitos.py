@@ -273,8 +273,9 @@ def expandir_ids(texto: str) -> set[str]:
 
 CAMADAS = ["unitário", "mockado", "screenshot", "e2e"]
 ROTULO_CAMADA = {"unitário": "Unitário", "mockado": "Mockado", "screenshot": "Screenshot", "e2e": "E2E"}
-COMPONENTES_ABREV = {"and", "ios", "web", "admin", "land", "agente", "mcp", "id-fam", "ali", "sau", "espera", "infra"}
+COMPONENTES_ABREV = {"and", "ios", "web", "admin", "land", "agente", "mcp", "mcp-mem", "id-fam", "ali", "sau", "espera", "infra"}
 UI_ABREV = {"and", "ios", "web", "admin", "land"}
+E2E_SEM_TELA = {"mcp-mem"}   # E2E por um cliente do protocolo, sem app (ADR-0085)
 MARCA_CASOS = re.compile(r"^\*\*Casos de teste\*\*.*$", re.M)
 CENARIO_RE = re.compile(r"^\s*(?:Cen[áa]rio|Esquema do [Cc]en[áa]rio|Scenario(?: Outline)?):\s*(.+?)\s*$", re.M)
 
@@ -390,7 +391,8 @@ def checar_casos(rid: str, historia: str, bloco: str, comps_rf: set[str], sem_te
                     out["erros"].append(f"{cid} ({ROTULO_CAMADA[camada]}): componente desconhecido `{ab}`")
                 elif comps_rf and ab not in comps_rf:
                     out["erros"].append(f"{cid} ({ROTULO_CAMADA[camada]}): `{ab}` não é componente do RF na matriz")
-                if camada in ("screenshot", "e2e") and ab in COMPONENTES_ABREV and ab not in UI_ABREV:
+                if camada in ("screenshot", "e2e") and ab in COMPONENTES_ABREV and ab not in UI_ABREV \
+                        and not (camada == "e2e" and ab in E2E_SEM_TELA):
                     out["erros"].append(f"{cid} ({ROTULO_CAMADA[camada]}): `{ab}` não tem interface; "
                                         + ("captura é de tela" if camada == "screenshot" else "E2E entra por um cliente (Maestro ou Playwright)"))
             if comps and cid.startswith("C"):

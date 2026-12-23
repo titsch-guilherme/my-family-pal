@@ -3,12 +3,17 @@ id: ARQ-COMP-SERVICOS-CQRS
 status: proposto
 deriva_de: [AGENTS.md, 03-arquitetura/01-sistema/03-cqrs-e-eventos, 03-arquitetura/01-sistema/04-dados, 03-arquitetura/01-sistema/09-modulos-e-camadas, ADR-0006, ADR-0010, ADR-0016, ADR-0018, ADR-0019, ADR-0020, ADR-0033]
 afeta: [servico-identidade-familia, servico-alimentacao, servico-saude]
-atualizado: 2026-12-07
+atualizado: 2026-12-21
 ---
 
 # Arquitetura — `servicos-cqrs`
 
 Microsserviços de domínio com separação de commands e queries. Ficha operacional: `04-componentes/servicos-cqrs/README.md`.
+
+| Para ver | Documento |
+|---|---|
+| A cadeia inteira, elo por elo, como está no código | [`narrativa-cqrs.md`](narrativa-cqrs.md) |
+| O desenho dessa cadeia (draw.io, 4 páginas) | [`diagramas/`](diagramas/README.md) |
 
 | Serviço | Módulo de origem | Slug no path | Dados principais |
 |---|---|---|---|

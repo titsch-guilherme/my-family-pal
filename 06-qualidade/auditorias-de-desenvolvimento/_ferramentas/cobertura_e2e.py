@@ -38,7 +38,7 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parents[3]
 PASTA_RF = RAIZ / "01-requisitos-funcionais"
 PASTA_AUD = RAIZ / "06-qualidade" / "auditorias-de-desenvolvimento"
-PLATAFORMAS = ("and", "ios", "web")
+PLATAFORMAS = ("and", "ios", "web", "mcp-mem")   # `mcp-mem`: cliente MCP de teste, sem app (ADR-0085)
 MOTIVOS = (
     "login-google",
     "tempo",
@@ -75,7 +75,7 @@ def celulas(linha: str) -> list[str]:
 def cenarios(modulo: str) -> list[tuple[str, str, str, tuple[str, ...]]]:
     """(RF, caso, título, plataformas) de cada caso com camada E2E na tabela **Casos de teste** do RF (DEC-263).
 
-    Só entram as plataformas escritas na coluna E2E (`and`, `ios`, `web`; `land` conta como `web`); caso sem E2E não tem linha na matriz.
+    Só entram as plataformas escritas na coluna E2E (`and`, `ios`, `web`, `mcp-mem`; `land` conta como `web`); caso sem E2E não tem linha na matriz.
     """
     saida: list[tuple[str, str, str, tuple[str, ...]]] = []
     for historia in sorted((PASTA_RF / modulo / "capacidades").glob("*/historias-de-usuario/README.md")):
@@ -109,12 +109,14 @@ def ler(modulo: str) -> dict | None:
 def arquivo_da_jornada(modulo: str, plataforma: str, jornada: str) -> Path:
     if plataforma == "web":
         return RAIZ / "codigo" / "e2e-web" / "journeys" / modulo / f"{jornada}.spec.mjs"
+    if plataforma == "mcp-mem":
+        return RAIZ / "codigo" / "e2e-channels" / "journeys" / modulo / f"{jornada}.spec.mjs"
     return RAIZ / "codigo" / "e2e-mobile" / "flows" / modulo / f"{jornada}.yaml"
 
 
 def plataformas_da_jornada(arquivo: Path, plataforma: str) -> bool:
-    """No mobile a jornada diz nas tags em que plataforma roda; no web, o arquivo basta."""
-    if plataforma == "web":
+    """No mobile a jornada diz nas tags em que plataforma roda; no web e no MCP, o arquivo basta."""
+    if plataforma in ("web", "mcp-mem"):
         return True
     return bool(re.search(rf"^\s*-\s*{plataforma}\s*$", arquivo.read_text(encoding="utf-8").split("\n---", 1)[0], re.M))
 

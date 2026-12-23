@@ -10,7 +10,8 @@
     "authorization": "self",
     "requirements": [
       "RF-IA-LIMITES-008",
-      "RF-IA-LIMITES-013"
+      "RF-IA-LIMITES-013",
+      "RF-IA-MCP-006"
     ]
   },
   "x-assistant": {
@@ -143,6 +144,22 @@
                   "destination"
                 ],
                 "description": "Atalho \"Abrir\" para a tela correspondente."
+              },
+              "client": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 60,
+                    "description": "Nome do cliente de IA."
+                  }
+                },
+                "required": [
+                  "name"
+                ],
+                "description": "Cliente de IA que pediu a ação por MCP (RF-IA-MCP-006). Ausente quando o pedido veio do assistente do app."
               }
             },
             "required": [

@@ -3,7 +3,7 @@ id: HU-ALI-RECEITA
 status: rascunho
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-receitas]
 afeta: [app-android, app-ios, web-app, servico-alimentacao]
-atualizado: 2026-12-12
+atualizado: 2026-12-22
 ---
 
 # historias-de-usuario — catalogo-de-receitas
@@ -321,3 +321,49 @@ Cenário: Versão nova sem uma receita
 | C04 Carga aplicada no deploy | ali | — | — | — |
 | C05 Versão nova sem uma receita | ali | — | — | — |
 
+### RF-ALI-RECEITA-012 — Marcar um ingrediente como flexível
+
+**Como** membro adulto, **quero** dizer quais ingredientes de uma receita podem mudar de quantidade, **para** que o cardápio ajuste o prato à meta de cada pessoa sem descaracterizar a receita.
+
+- Origem: feedback ALI-09 (pedido do responsável em 2026-12-22): "eu possa dizer que o arroz e a carne moída daquela receita podem ser ajustados de acordo com os macros da meta". Regras: `RN-ALI-RECEITA-014`, `RN-ALI-RECEITA-006`. Tela: `Receitas` (estados `ingrediente`, `ingredienteFlexivel` e `detalheFlexivel`). O ajuste no cardápio é o `RF-ALI-CARDAPIO-014`.
+
+```gherkin
+Cenário: Marcar como flexível
+  Dado que "Marina" edita "Frango ao curry com arroz"
+  Quando abre o ingrediente "Arroz branco cru", marca "Quantidade flexível" e salva a receita
+  Então o arroz aparece com o selo "Flexível" na receita
+  E as calorias e os macros por porção da receita continuam os mesmos
+
+Cenário: Ingrediente novo vem fixo
+  Quando "Marina" adiciona "Leite de coco" à receita
+  Então "Quantidade flexível" vem desmarcada
+
+Cenário: Desmarcar
+  Dado que "Arroz branco cru" é flexível na receita
+  Quando "Marina" desmarca "Quantidade flexível" e salva a receita
+  Então o selo some e os próximos cardápios usam a quantidade da receita
+
+Cenário: Ingrediente sem calorias
+  Quando "Marina" abre o ingrediente "Sal"
+  Então "Quantidade flexível" não aparece
+
+Cenário: Cardápio que já existe
+  Dado que a receita está no cardápio desta semana
+  Quando "Marina" marca o arroz como flexível e salva a receita
+  Então o cardápio desta semana não muda até ser gerado de novo (RN-ALI-RECEITA-006)
+
+Cenário: Receita trazida do app
+  Quando "Guilherme" adiciona à família a receita do app "Feijão caseiro"
+  Então nenhum ingrediente da cópia vem marcado como flexível
+```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Marcar como flexível | ali | — | and, ios, web | and, ios, web |
+| C02 Ingrediente novo vem fixo | ali | — | and, ios, web | and, ios, web |
+| C03 Desmarcar | ali | — | — | and, ios, web |
+| C04 Ingrediente sem calorias | ali | — | — | and, ios, web |
+| C05 Cardápio que já existe | ali | — | — | and, ios, web |
+| C06 Receita trazida do app | ali | — | — | — |
