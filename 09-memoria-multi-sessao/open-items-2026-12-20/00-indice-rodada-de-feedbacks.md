@@ -5,6 +5,8 @@ atualizado: 2026-12-20
 
 # Rodada de feedbacks: índice dos 69 itens (congelado em 2026-12-20)
 
+> **Retomado em 2026-12-23:** a situação nova, as branches e a distribuição das threads estão em [`retomada-2026-12-23.md`](retomada-2026-12-23.md). O `gerar.py` reescreve este arquivo: ao regerar, copie esta linha de volta.
+
 Um item por linha, com a situação, onde está, a thread dona e o próximo passo para fechar a rodada. Gerado por `08-governanca/backlog/revisoes/2026-12-20-progresso-da-primeira-rodada/gerar.py`, que também gera o relatório `index.html` da mesma pasta. Para atualizar, edite `SECOES` no `gerar.py` e rode `python3 -I gerar.py`.
 
 Fonte dos itens: `08-governanca/backlog/revisoes/2026-12-16-primeira-rodada-de-feedbacks/`. Regra: um item só conta como implementado quando a própria thread entrega a jornada E2E (DEC-673).
@@ -152,7 +154,7 @@ Pedido do Guilherme em 2026-12-22, depois do congelamento; não conta nos 69. N�
 
 | Item | Título | Situação | Onde está | Thread dona | Próximo passo | Arquivos de thread |
 |---|---|---|---|---|---|---|
-| ALI-09 | Ingrediente flexível na receita, ajustado pela meta de cada membro | `nao` | Só registrado. Sem requisito, protótipo ou código. | Atender os feedbacks da alimentação | Levar a uma rodada de requisitos do 02 (receitas e cardápio), quando o Guilherme pedir. | `atender-os-feedbacks-da-alimentacao.md` |
+| ALI-09 | Ingrediente flexível na receita, ajustado pela meta de cada membro | `doc` | Requisitos e protótipos aprovados na r20 (DEC-950), na main (PR 410). Código não começou. | Retomar os feedbacks da alimentação | Implementar RF-ALI-RECEITA-012 e RF-ALI-CARDAPIO-014: serviço e web, depois Android e iPhone. | `atender-os-feedbacks-da-alimentacao.md` |
 
 Texto do Guilherme (ALI-09):
 
@@ -170,7 +172,7 @@ Regra vigente que o item toca: hoje o gerador só muda a porção inteira da rec
 
 ## Cobertura
 
-Arquivos de thread nesta pasta: `adr-0078-saude-e-alimentacao.md`, `ajustar-a-tela-de-treinos.md`, `atender-os-feedbacks-da-alimentacao.md`, `configurar-o-crashlytics-nos-apps.md`, `melhorar-base-e-design-system.md`, `redesenhar-inicio-widgets.md`, `relatar-as-correcoes-da-rodada-de-feedbacks.md`, `terminar-a-execucao-de-treino.md`.
+Arquivos de thread nesta pasta: `adr-0078-saude-e-alimentacao.md`, `ajustar-a-tela-de-treinos.md`, `atender-os-feedbacks-da-alimentacao.md`, `configurar-o-crashlytics-nos-apps.md`, `melhorar-base-e-design-system.md`, `redesenhar-inicio-widgets.md`, `retomada-2026-12-23.md`, `relatar-as-correcoes-da-rodada-de-feedbacks.md`, `terminar-a-execucao-de-treino.md`.
 
 Todos os 69 itens são citados por pelo menos um arquivo de thread.
 
