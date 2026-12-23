@@ -49,7 +49,7 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Componente | `NutritionFacts` | `6f65d6a0fe9b0872` | E1 |
 | Componente | `SegmentedControl` | `7abe6fd2d73d2460` | E1 |
 | Componente | `Sheet` | `3bc0c698c67722db` | E1 |
-| Componente | `Snackbar` | `40edabe787a2d1cc` | E1 |
+| Componente | `Snackbar` | `4043294fb5739ed8` | E3 |
 | Componente | `TabBar` | `09a5d97222cbf08e` | E1 |
 | Componente | `TopBar` | `b587f4f3dccd38b7` | E1 |
 
@@ -61,18 +61,18 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|---|
 | C01 Marcar as refeições de um alimento da família | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-019.test.ts` | Local (Vitest) | E1 | passou |
 | C01 Marcar as refeições de um alimento da família | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-alimento-019.test.ts` | Local (Vitest) | E1 | passou |
-| C01 Marcar as refeições de um alimento da família | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-019.test.tsx` | Local (Vitest) | E2 | passou |
+| C01 Marcar as refeições de um alimento da família | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-019.test.tsx` | Local (Vitest) | E3 | passou |
 | C02 Marcar um alimento do catálogo base | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-019.test.ts` | Local (Vitest) | E1 | passou |
 | C02 Marcar um alimento do catálogo base | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-alimento-019.test.ts` | Local (Vitest) | E1 | passou |
-| C02 Marcar um alimento do catálogo base | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-019.test.tsx` | Local (Vitest) | E2 | passou |
+| C02 Marcar um alimento do catálogo base | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-019.test.tsx` | Local (Vitest) | E3 | passou |
 | C03 O cardápio usa o alimento nas refeições marcadas | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-019.test.ts` | Local (Vitest) | E1 | passou |
 | C03 O cardápio usa o alimento nas refeições marcadas | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-alimento-019.test.ts` | Local (Vitest) | E1 | passou |
-| C03 O cardápio usa o alimento nas refeições marcadas | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-alimento-019.test.tsx` | Local (Vitest) | E2 | passou |
-| C03 O cardápio usa o alimento nas refeições marcadas | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-019.test.tsx` | Local (Vitest) | E2 | passou |
+| C03 O cardápio usa o alimento nas refeições marcadas | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-alimento-019.test.tsx` | Local (Vitest) | E3 | passou |
+| C03 O cardápio usa o alimento nas refeições marcadas | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-019.test.tsx` | Local (Vitest) | E3 | passou |
 | C04 Alimento sem refeição marcada | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-019.test.ts` | Local (Vitest) | E1 | passou |
 | C04 Alimento sem refeição marcada | web | N/A | N/A — quem decide o que entra no cardápio é o gerador do serviço; o web só mostra o cardápio pronto | — | — | — |
 | C05 Alimento com restrição de um membro | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-019.test.ts` | Local (Vitest) | E1 | passou |
-| C05 Alimento com restrição de um membro | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-alimento-019.test.tsx` | Local (Vitest) | E2 | passou |
+| C05 Alimento com restrição de um membro | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-alimento-019.test.tsx` | Local (Vitest) | E3 | passou |
 
 ## 2. Execuções
 
@@ -82,6 +82,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|
 | E1 | 2026-12-23 | `833e08b9` | Local (Vitest) | passou | branch `claude/project-thread-l8lig3` (PR do serviço e do contrato); command-side e query-side do `servico-alimentacao` |
 | E2 | 2026-12-23 | `7fdb5751` | Local (Vitest) | passou | branch `claude/project-thread-l8lig3` (PR do web); módulos `foods` e `menu` do web-app |
+| E3 | 2026-12-23 | `d7f3a107` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#465, depois de trazer a main; módulos `foods` e `menu` do web-app e capturas do web refeitas |
 
 ## 3. RNF verificados junto
 
@@ -96,6 +97,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 |---|---|---|---|---|---|
 | V1 | 2026-12-23 | validação inicial | C01, C02, C03, C04, C05 | — | E1 |
 | V2 | 2026-12-23 | só web: Tela `alimentacao/Alimentos` 10d63832→41d26bc3 | C01, C02, C03, C04, C05 | — | E2 |
+| V3 | 2026-12-23 | só web: Componente `Snackbar` 40edabe7→4043294f | C01, C02, C03, C04, C05 | — | E3 |
 
 ## 5. Critérios retirados
 
