@@ -3,7 +3,7 @@ id: VAL-MOD-APP
 status: rascunho
 deriva_de: [01-requisitos-funcionais/00-compartilhado, 06-qualidade/validacoes/README.md]
 afeta: [06-qualidade/rastreabilidade/README.md]
-atualizado: 2026-12-22
+atualizado: 2026-12-20
 ---
 
 # Validações — 00-compartilhado

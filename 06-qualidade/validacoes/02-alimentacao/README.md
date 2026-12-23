@@ -3,14 +3,14 @@ id: VAL-MOD-ALI
 status: rascunho
 deriva_de: [01-requisitos-funcionais/02-alimentacao, 06-qualidade/validacoes/README.md]
 afeta: [06-qualidade/rastreabilidade/README.md]
-atualizado: 2026-12-22
+atualizado: 2026-12-20
 ---
 
 # Validações — 02-alimentacao
 
 Índice **gerado** por `validacao.py indice` (não edite à mão). Um registro por RF, na pasta da capacidade. Formato e processo: [`06-qualidade/validacoes`](../README.md).
 
-Registros: 72 de 79 RFs; a revalidar: 0.
+Registros: 72 de 77 RFs; a revalidar: 0.
 
 ### `cardapio-semanal`
 
@@ -28,7 +28,6 @@ Registros: 72 de 79 RFs; a revalidar: 0.
 | RF-ALI-CARDAPIO-012 | Replicar (duplicar) um cardápio semanal anterior | em andamento | 4/4 | E2 2026-12-13 `f9f47d5` Local (JVM, Gradle): passou | [RF-ALI-CARDAPIO-012.md](cardapio-semanal/RF-ALI-CARDAPIO-012.md) |
 | RF-ALI-CARDAPIO-011 | Consultar o cardápio de hoje | em andamento | 8/8 | E2 2026-12-13 `f9f47d5` Local (JVM, Gradle): passou | [RF-ALI-CARDAPIO-011.md](cardapio-semanal/RF-ALI-CARDAPIO-011.md) |
 | RF-ALI-CARDAPIO-013 | Guia de primeiro uso do cardápio | em andamento | 21/21 | E2 2026-12-19 `9ca7b94` Local (Chromium): passou | [RF-ALI-CARDAPIO-013.md](cardapio-semanal/RF-ALI-CARDAPIO-013.md) |
-| RF-ALI-CARDAPIO-014 | Ajustar os ingredientes flexíveis à meta de cada membro | não iniciado | — | — | — |
 
 ### `catalogo-de-alimentos`
 
@@ -68,7 +67,6 @@ Registros: 72 de 79 RFs; a revalidar: 0.
 | RF-ALI-RECEITA-009 | Valores por ingrediente e nutrientes por porção | em andamento | 8/8 | E2 2026-12-13 `f9f47d5` Local (JVM, Gradle): passou | [RF-ALI-RECEITA-009.md](catalogo-de-receitas/RF-ALI-RECEITA-009.md) |
 | RF-ALI-RECEITA-010 | Ver as receitas do app e adicionar à família | não iniciado | — | — | — |
 | RF-ALI-RECEITA-011 | Gerar o catálogo base de receitas e aplicá-lo no deploy | não iniciado | — | — | — |
-| RF-ALI-RECEITA-012 | Marcar um ingrediente como flexível | não iniciado | — | — | — |
 
 ### `diario-alimentar`
 
