@@ -50,10 +50,14 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Um anel por membro | and, ios, web, ali |  |  |  |  |  |
-| C02 Membro sem meta | and, ios, web, ali |  |  |  |  |  |
-| C03 Tocar no membro abre o diário dele | and, ios, web, ali |  |  |  |  |  |
-| C04 Leitor de tela lê o estado de cada membro | and, ios, web, ali |  |  |  |  |  |
+| C01 Um anel por membro | and, ios, web |  |  |  |  |  |
+| C01 Um anel por membro | ali | unitário (Vitest, HTTP em memória) | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ini-painel.test.ts` | Local (Vitest) | E1 | passou |
+| C02 Membro sem meta | and, ios, web |  |  |  |  |  |
+| C02 Membro sem meta | ali | unitário (Vitest, HTTP em memória) | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ini-painel.test.ts` | Local (Vitest) | E1 | passou |
+| C03 Tocar no membro abre o diário dele | and, ios, web |  |  |  |  |  |
+| C03 Tocar no membro abre o diário dele | ali | — | N/A — acontece no app | — | — | — |
+| C04 Leitor de tela lê o estado de cada membro | and, ios, web |  |  |  |  |  |
+| C04 Leitor de tela lê o estado de cada membro | ali | — | N/A — acontece no app | — | — | — |
 
 ## 2. Execuções
 
@@ -61,6 +65,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
+| E1 | 2026-12-23 | `0fdeec02c` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#PRALI; `servico-alimentacao`: query-side 175 testes |
 
 ## 3. RNF verificados junto
 
@@ -83,4 +88,4 @@ Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a últ
 
 ## 6. Desvios e observações
 
-Nenhum.
+Só a parte do `servico-alimentacao` (consulta `GetHomeNutritionSummary`). O painel no Android, no iPhone e no web ainda não foi construído, e as linhas dele ficam sem prova.
