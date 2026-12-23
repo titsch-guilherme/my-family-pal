@@ -54,16 +54,22 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
 | C01 Treino do dia por membro | and, ios, web |  |  |  |  |  |
+| C01 Treino do dia por membro | web | unitário (Vitest) | `codigo/apps/web-app/modules/home/tests/painel-dominio.test.ts` | Local (Vitest) | E2 | passou |
 | C01 Treino do dia por membro | sau | unitário (Vitest, HTTP em memória) | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-ini-painel.test.ts` | Local (Vitest) | E1 | passou |
 | C02 Treino em andamento | and, ios, web |  |  |  |  |  |
+| C02 Treino em andamento | web | unitário (Vitest) | `codigo/apps/web-app/modules/home/tests/painel-dominio.test.ts` | Local (Vitest) | E2 | passou |
 | C02 Treino em andamento | sau | unitário (Vitest, HTTP em memória) | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-ini-painel.test.ts` | Local (Vitest) | E1 | passou |
 | C03 Ninguém tem plano | and, ios, web |  |  |  |  |  |
+| C03 Ninguém tem plano | web | unitário (Vitest) | `codigo/apps/web-app/modules/home/tests/painel-dominio.test.ts` | Local (Vitest) | E2 | passou |
 | C03 Ninguém tem plano | sau | — | N/A — o serviço devolve `no_plan` por membro (provado em C01); o estado vazio é do app | — | — | — |
 | C04 Plano por estrutura no dia do treino | and, ios, web |  |  |  |  |  |
+| C04 Plano por estrutura no dia do treino | web | unitário (Vitest) | `codigo/apps/web-app/modules/home/tests/painel-dominio.test.ts` | Local (Vitest) | E2 | passou |
 | C04 Plano por estrutura no dia do treino | sau | unitário (Vitest, HTTP em memória) | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-ini-painel.test.ts` | Local (Vitest) | E1 | passou |
 | C05 Plano por estrutura no dia de folga | and, ios, web |  |  |  |  |  |
+| C05 Plano por estrutura no dia de folga | web | unitário (Vitest) | `codigo/apps/web-app/modules/home/tests/painel-dominio.test.ts` | Local (Vitest) | E2 | passou |
 | C05 Plano por estrutura no dia de folga | sau | unitário (Vitest, HTTP em memória) | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-ini-painel.test.ts` | Local (Vitest) | E1 | passou |
 | C06 Treino de outro membro em andamento no celular dele | and, ios, web |  |  |  |  |  |
+| C06 Treino de outro membro em andamento no celular dele | web | unitário (Vitest) | `codigo/apps/web-app/modules/home/tests/painel-dominio.test.ts` | Local (Vitest) | E2 | passou |
 | C06 Treino de outro membro em andamento no celular dele | sau | — | N/A — a sessão do celular vive no aparelho (ADR-0038, INI-P-22) e só chega ao serviço quando é salva | — | — | — |
 
 ## 2. Execuções
@@ -73,6 +79,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
 | E1 | 2026-12-23 | `2048e1d19` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#431; `servico-saude`: command-side 244 e query-side 115 testes |
+| E2 | 2026-12-23 | `2959747b9` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#PRWEB1; `modules/home`: 109 testes; `web-navigation`: 59 testes |
 
 ## 3. RNF verificados junto
 
@@ -96,3 +103,5 @@ Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a últ
 ## 6. Desvios e observações
 
 Só a parte do `servico-saude` (consulta `GetHomeHealthSummary`). O painel no Android, no iPhone e no web ainda não foi construído, e as linhas dele ficam sem prova.
+
+No web, só as regras têm teste unitário, com a leitura das consultas; a tela do painel vem no PR seguinte, e as linhas dela (mockado, captura e E2E) ficam sem prova.

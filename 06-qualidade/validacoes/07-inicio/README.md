@@ -10,7 +10,7 @@ atualizado: 2026-12-23
 
 Índice **gerado** por `validacao.py indice` (não edite à mão). Um registro por RF, na pasta da capacidade. Formato e processo: [`06-qualidade/validacoes`](../README.md).
 
-Registros: 23 de 27 RFs; a revalidar: 0.
+Registros: 25 de 27 RFs; a revalidar: 0.
 
 ### `atalhos`
 
@@ -25,17 +25,17 @@ Registros: 23 de 27 RFs; a revalidar: 0.
 | RF | Título | Status de teste | Critérios cobertos | Última execução | Registro |
 |---|---|---|---|---|---|
 | RF-INI-PAINEL-001 | Painel de widgets em três formatos | não iniciado | — | — | — |
-| RF-INI-PAINEL-002 | Widget Diário da família | em andamento | 4/8 | E1 2026-12-23 `0fdeec0` Local (Vitest): passou | [RF-INI-PAINEL-002.md](painel-da-familia/RF-INI-PAINEL-002.md) |
-| RF-INI-PAINEL-003 | Widget Cardápio de hoje | não iniciado | — | — | — |
-| RF-INI-PAINEL-004 | Widget Treino de hoje | em andamento | 6/12 | E1 2026-12-23 `2048e1d` Local (Vitest): passou | [RF-INI-PAINEL-004.md](painel-da-familia/RF-INI-PAINEL-004.md) |
-| RF-INI-PAINEL-005 | Widget Semana de treinos | não iniciado | — | — | — |
-| RF-INI-PAINEL-006 | Widget Objetivos | em andamento | 3/6 | E1 2026-12-23 `2048e1d` Local (Vitest): passou | [RF-INI-PAINEL-006.md](painel-da-familia/RF-INI-PAINEL-006.md) |
-| RF-INI-PAINEL-007 | Dia completo de cada membro | em andamento | 6/12 | E1 2026-12-23 `0fdeec0` Local (Vitest): passou | [RF-INI-PAINEL-007.md](painel-da-familia/RF-INI-PAINEL-007.md) |
-| RF-INI-PAINEL-008 | Sequência de dias completos | em andamento | 17/25 | E3 2026-12-23 `ad0e90b` Local (Vitest): passou | [RF-INI-PAINEL-008.md](painel-da-familia/RF-INI-PAINEL-008.md) |
+| RF-INI-PAINEL-002 | Widget Diário da família | em andamento | 6/10 | E2 2026-12-23 `2959747` Local (Vitest): passou | [RF-INI-PAINEL-002.md](painel-da-familia/RF-INI-PAINEL-002.md) |
+| RF-INI-PAINEL-003 | Widget Cardápio de hoje | em andamento | 3/6 | E1 2026-12-23 `2959747` Local (Vitest): passou | [RF-INI-PAINEL-003.md](painel-da-familia/RF-INI-PAINEL-003.md) |
+| RF-INI-PAINEL-004 | Widget Treino de hoje | em andamento | 12/18 | E2 2026-12-23 `2959747` Local (Vitest): passou | [RF-INI-PAINEL-004.md](painel-da-familia/RF-INI-PAINEL-004.md) |
+| RF-INI-PAINEL-005 | Widget Semana de treinos | em andamento | 2/5 | E1 2026-12-23 `2959747` Local (Vitest): passou | [RF-INI-PAINEL-005.md](painel-da-familia/RF-INI-PAINEL-005.md) |
+| RF-INI-PAINEL-006 | Widget Objetivos | em andamento | 6/9 | E2 2026-12-23 `2959747` Local (Vitest): passou | [RF-INI-PAINEL-006.md](painel-da-familia/RF-INI-PAINEL-006.md) |
+| RF-INI-PAINEL-007 | Dia completo de cada membro | em andamento | 10/16 | E2 2026-12-23 `2959747` Local (Vitest): passou | [RF-INI-PAINEL-007.md](painel-da-familia/RF-INI-PAINEL-007.md) |
+| RF-INI-PAINEL-008 | Sequência de dias completos | em andamento | 24/32 | E4 2026-12-23 `2959747` Local (Vitest): passou | [RF-INI-PAINEL-008.md](painel-da-familia/RF-INI-PAINEL-008.md) |
 | RF-INI-PAINEL-009 | Estados vazio, em andamento e feito | não iniciado | — | — | — |
-| RF-INI-PAINEL-010 | Dados de todos os membros que o usuário pode ver | em andamento | 6/9 | E2 2026-12-23 `0fdeec0` Local (Vitest): passou | [RF-INI-PAINEL-010.md](painel-da-familia/RF-INI-PAINEL-010.md) |
+| RF-INI-PAINEL-010 | Dados de todos os membros que o usuário pode ver | em andamento | 9/12 | E3 2026-12-23 `2959747` Local (Vitest): passou | [RF-INI-PAINEL-010.md](painel-da-familia/RF-INI-PAINEL-010.md) |
 | RF-INI-PAINEL-011 | Resumo do dia de quem está usando | em andamento | 5/10 | E1 2026-12-23 `0fdeec0` Local (Vitest): passou | [RF-INI-PAINEL-011.md](painel-da-familia/RF-INI-PAINEL-011.md) |
-| RF-INI-PAINEL-012 | Widget Cardápio da semana | em andamento | 5/10 | E1 2026-12-23 `0fdeec0` Local (Vitest): passou | [RF-INI-PAINEL-012.md](painel-da-familia/RF-INI-PAINEL-012.md) |
+| RF-INI-PAINEL-012 | Widget Cardápio da semana | em andamento | 8/13 | E2 2026-12-23 `2959747` Local (Vitest): passou | [RF-INI-PAINEL-012.md](painel-da-familia/RF-INI-PAINEL-012.md) |
 
 ### `primeiros-passos`
 
@@ -44,7 +44,7 @@ Registros: 23 de 27 RFs; a revalidar: 0.
 | RF-INI-PASSOS-001 | Sugerir os primeiros passos | em andamento | 10/10 | E5 2026-12-14 `5eb217e` Local (JVM, Gradle; swift test, macOS): passou | [RF-INI-PASSOS-001.md](primeiros-passos/RF-INI-PASSOS-001.md) |
 | RF-INI-PASSOS-002 | Passo feito some da lista | em andamento | 15/15 | E5 2026-12-23 `f2a9cf4` dev: passou | [RF-INI-PASSOS-002.md](primeiros-passos/RF-INI-PASSOS-002.md) |
 | RF-INI-PASSOS-003 | Dispensar os primeiros passos | em andamento | 6/6 | E3 2026-12-14 `5eb217e` Local (JVM, Gradle; swift test, macOS): passou | [RF-INI-PASSOS-003.md](primeiros-passos/RF-INI-PASSOS-003.md) |
-| RF-INI-PASSOS-004 | Guia por módulo no Início | em andamento | 12/18 | E2 2026-12-23 `0fdeec0` Local (Vitest): passou | [RF-INI-PASSOS-004.md](primeiros-passos/RF-INI-PASSOS-004.md) |
+| RF-INI-PASSOS-004 | Guia por módulo no Início | em andamento | 17/23 | E3 2026-12-23 `2959747` Local (Vitest): passou | [RF-INI-PASSOS-004.md](primeiros-passos/RF-INI-PASSOS-004.md) |
 
 ### `resumo-do-dia`
 
