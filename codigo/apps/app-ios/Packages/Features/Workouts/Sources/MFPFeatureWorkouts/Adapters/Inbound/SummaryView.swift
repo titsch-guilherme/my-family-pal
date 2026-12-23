@@ -296,7 +296,7 @@ public struct SummaryView: View {
                     .frame(minWidth: regular ? 280 : nil, maxWidth: regular ? 280 : .infinity)
             } else {
                 Button { model.dialog = .discard } label: { MfpStrokeIcon(HealthGlyph.trash) }
-                    .buttonStyle(.mfpIcon(.outline))
+                    .buttonStyle(.mfpIcon(.outline, large: true))
                     .frame(width: 56, height: 56)
                     .accessibilityLabel(T.summaryDiscardWorkout)
                 MfpButton(T.summarySave, busy: model.busy, large: true) {
