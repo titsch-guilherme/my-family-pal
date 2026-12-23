@@ -58,7 +58,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 <!-- manual:inicio -->
 `MfpSnackbarHost` em `MfpFeedback.kt`: superfície inversa, 12 dp, até 560 dp, ação em `action-inverse`; `MfpSnackbarVisuals(error = true)` mostra ícone de alerta e fechar, e a duração segue o README (curta sem ação, longa com ação, indefinida no erro com ação).
-Posição (DEC-751): centro da janela, como o `proto-snackbar` dos protótipos; a altura vem da tela por `wideBottom`: 84 dp acima da borda de baixo, a partir de 600 dp, na alimentação, no Início, na Família e no perfil do adulto, nos Objetivos e no Progresso; as outras telas ficam com a própria distância. Teste de posição na JVM: `MfpSnackbarHostTest`. Falta: teste de UI instrumentado.
+Posição (DEC-751): centro da janela, como o `proto-snackbar` dos protótipos; a altura vem da tela por `wideBottom`: a partir de 600 dp, 84 dp acima da borda de baixo na alimentação, no Início, nos Objetivos, no Progresso e, por analogia, no perfil do adulto, e 156 dp na Família (`Familia.dc.html`); o perfil do dependente fica a 24 dp (`snackbarBottom`); as outras telas ficam com a própria distância. Teste de posição na JVM: `MfpSnackbarHostTest`. Falta: teste de UI instrumentado.
 <!-- manual:fim -->
 
 ## Histórico

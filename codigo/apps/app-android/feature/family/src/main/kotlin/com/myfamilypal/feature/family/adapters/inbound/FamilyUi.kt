@@ -131,7 +131,7 @@ internal fun FamilyFrame(
     data: FamilyDataUi? = null,
     /** Space under the snackbar: 24 on the screens without the tab bar (proto-snackbar--no-tabbar). */
     snackbarBottom: Dp = 0.dp,
-    /** In windows from 600 dp, the snackbar at least this far above the bottom edge (DEC-751: 84 in Família and the adult profile). */
+    /** In windows from 600 dp, the snackbar at least this far above the bottom edge (DEC-751: 156 in Família, 84 in the adult profile). */
     wideBottom: Dp? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
