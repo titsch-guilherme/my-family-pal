@@ -57,20 +57,28 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|---|
 | C01 Sequência em andamento | and, ios, web |  |  |  |  |  |
 | C01 Sequência em andamento | sau | unitário (Vitest, HTTP em memória) | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-ini-painel.test.ts` | Local (Vitest) | E1 | passou |
+| C01 Sequência em andamento | ali | unitário (Vitest, HTTP em memória) | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ini-painel.test.ts` | Local (Vitest) | E2 | passou |
 | C02 Sequência cresce no dia feito | and, ios, web |  |  |  |  |  |
 | C02 Sequência cresce no dia feito | sau | — | N/A — a parte do serviço é a leitura; a regra é calculada no app | — | — | — |
+| C02 Sequência cresce no dia feito | ali | — | N/A — acontece no app | — | — | — |
 | C03 Dia perdido zera a sequência | and, ios, web |  |  |  |  |  |
 | C03 Dia perdido zera a sequência | sau | — | N/A — a parte do serviço é a leitura; a regra é calculada no app | — | — | — |
+| C03 Dia perdido zera a sequência | ali | — | N/A — acontece no app | — | — | — |
 | C04 A semana da família | and, ios, web |  |  |  |  |  |
 | C04 A semana da família | sau | — | N/A — a parte do serviço é a leitura; a regra é calculada no app | — | — | — |
+| C04 A semana da família | ali | — | N/A — acontece no app | — | — | — |
 | C05 Registro atrasado refaz a sequência | and, ios, web |  |  |  |  |  |
 | C05 Registro atrasado refaz a sequência | sau | unitário (Vitest, HTTP em memória) | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-ini-painel.test.ts` | Local (Vitest) | E1 | passou |
+| C05 Registro atrasado refaz a sequência | ali | unitário (Vitest, HTTP em memória) | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ini-painel.test.ts` | Local (Vitest) | E2 | passou |
 | C06 Mudar o plano não muda os dias passados | and, ios, web |  |  |  |  |  |
 | C06 Mudar o plano não muda os dias passados | sau | unitário (Vitest, HTTP em memória) | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/plan-log.test.ts` | Local (Vitest) | E1 | passou |
+| C06 Mudar o plano não muda os dias passados | ali | unitário (Vitest, HTTP em memória) | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ini-painel.test.ts` | Local (Vitest) | E2 | passou |
 | C07 O recorde é o maior entre os aparelhos | and, ios, web |  |  |  |  |  |
 | C07 O recorde é o maior entre os aparelhos | sau | — | N/A — o recorde fica nas preferências da conta, no `servico-identidade-familia` | — | — | — |
+| C07 O recorde é o maior entre os aparelhos | ali | — | N/A — o recorde fica no `servico-identidade-familia` | — | — | — |
 | C08 Falha não quebra a sequência | and, ios, web |  |  |  |  |  |
 | C08 Falha não quebra a sequência | sau | — | N/A — falha de leitura; o estado é do app | — | — | — |
+| C08 Falha não quebra a sequência | ali | — | N/A — acontece no app | — | — | — |
 
 ## 2. Execuções
 
@@ -79,6 +87,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
 | E1 | 2026-12-23 | `2048e1d19` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#431; `servico-saude`: command-side 244 e query-side 115 testes |
+| E2 | 2026-12-23 | `0fdeec02c` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#PRALI; `servico-alimentacao`: query-side 175 testes |
 
 ## 3. RNF verificados junto
 
@@ -101,4 +110,4 @@ Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a últ
 
 ## 6. Desvios e observações
 
-Só a parte do `servico-saude` (consulta `GetHomeHealthSummary`). O painel no Android, no iPhone e no web ainda não foi construído, e as linhas dele ficam sem prova.
+Só as partes do `servico-saude` (`GetHomeHealthSummary`) e do `servico-alimentacao` (`GetHomeNutritionSummary`). O painel no Android, no iPhone e no web ainda não foi construído, e as linhas dele ficam sem prova.
