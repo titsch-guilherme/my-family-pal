@@ -1,0 +1,203 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "07-inicio",
+  "rodada": "2026-12-22-r11",
+  "gerado_em": "2026-12-22T21:34:41",
+  "exportado_em": "2026-12-23T02:41:53Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Aprovado na thread do projeto em 2026-12-23 02:41 UTC (\"aprovado\"), resposta à mensagem que pedia a aprovação da r11 inteira, com as perguntas INI-P-18 a INI-P-26 pelas sugestões, e a exceção da DIV-210 (corrigir no primeiro PR de código do painel).",
+  "itens": {
+    "MOD:07-inicio": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "863b56e1a8277ba5",
+      "tipo": "MOD",
+      "id": "MOD-INI",
+      "titulo": "07-inicio"
+    },
+    "PQ:INI-P-18": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "4346aec37ef25610",
+      "tipo": "PQ",
+      "id": "INI-P-18",
+      "titulo": "O plano **por estrutura** (o modelo padrão) tem dias livres. Quando \"hoje\" é dia de treino nele? (PQ-426)"
+    },
+    "PQ:INI-P-19": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "faff6f07e8d9045e",
+      "tipo": "PQ",
+      "id": "INI-P-19",
+      "titulo": "A sequência olha dias passados. O que vale quando o plano mudou depois, ou quando o registro é feito com atraso? (PQ-427)"
+    },
+    "PQ:INI-P-20": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "69ffa1a0acc0eb90",
+      "tipo": "PQ",
+      "id": "INI-P-20",
+      "titulo": "Com as consultas de hoje, abrir o Início faria dezenas de chamadas (por membro e por dia). Criamos consultas próprias? (PQ-428)"
+    },
+    "PQ:INI-P-21": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "8516d96ad0adc3d2",
+      "tipo": "PQ",
+      "id": "INI-P-21",
+      "titulo": "Onde fica guardado o **recorde** da sequência? (PQ-429)"
+    },
+    "PQ:INI-P-22": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "80697bd57bcb265e",
+      "tipo": "PQ",
+      "id": "INI-P-22",
+      "titulo": "O treino que outro membro está fazendo agora aparece como \"Em andamento\"? (PQ-430)"
+    },
+    "PQ:INI-P-23": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "0f3e6c13d1b05a38",
+      "tipo": "PQ",
+      "id": "INI-P-23",
+      "titulo": "Tocar em \"Semana de treinos\" abriria um histórico de treinos, tela que não existe. Para onde leva? (PQ-431)"
+    },
+    "PQ:INI-P-24": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "8c1f1ae33ba205d3",
+      "tipo": "PQ",
+      "id": "INI-P-24",
+      "titulo": "Dia completo e Sequência dependem de Alimentação e de Saúde. O que mostram quando uma falha ou está escondida? (PQ-432)"
+    },
+    "PQ:INI-P-25": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "32b747f4d20294de",
+      "tipo": "PQ",
+      "id": "INI-P-25",
+      "titulo": "O que acontece com os requisitos do Início atual que o painel contradiz (`RF-INI-PASSOS-001` e `-002`, `RF-INI-RESUMO-003`, `-004` e `-008`)? (PQ-433)"
+    },
+    "PQ:INI-P-26": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "c6d5a767c5b7d715",
+      "tipo": "PQ",
+      "id": "INI-P-26",
+      "titulo": "A tela de exemplo mostrava \"4 de 9 receitas\", mas o guia do cardápio pede 2 + 3 + 2. Qual é o total? (PQ-434)"
+    },
+    "RF:RF-INI-PAINEL-004": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "19eafee82008072d",
+      "tipo": "RF",
+      "id": "RF-INI-PAINEL-004",
+      "titulo": "Widget Treino de hoje"
+    },
+    "RF:RF-INI-PAINEL-005": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "0cef6230fe12ce57",
+      "tipo": "RF",
+      "id": "RF-INI-PAINEL-005",
+      "titulo": "Widget Semana de treinos"
+    },
+    "RF:RF-INI-PAINEL-007": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "f8ccd9c8a82e324a",
+      "tipo": "RF",
+      "id": "RF-INI-PAINEL-007",
+      "titulo": "Dia completo de cada membro"
+    },
+    "RF:RF-INI-PAINEL-008": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "301c039019b39843",
+      "tipo": "RF",
+      "id": "RF-INI-PAINEL-008",
+      "titulo": "Sequência de dias completos"
+    },
+    "CAP:painel-da-familia": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "214e809a6271d267",
+      "tipo": "CAP",
+      "id": "CAP-INI-PAINEL",
+      "titulo": "painel-da-familia"
+    },
+    "RF:RF-INI-PASSOS-004": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "0d3a584174c015df",
+      "tipo": "RF",
+      "id": "RF-INI-PASSOS-004",
+      "titulo": "Guia por módulo no Início"
+    },
+    "CAP:primeiros-passos": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "9000a51ccce64e39",
+      "tipo": "CAP",
+      "id": "CAP-INI-PASSOS",
+      "titulo": "primeiros-passos"
+    },
+    "ART:catalogo-de-textos": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "85ea55f4f8533f07",
+      "tipo": "ART",
+      "id": "ART-TEXTOS",
+      "titulo": "Catálogo de textos dos apps"
+    },
+    "CT:RF-INI-PAINEL-004": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "ff9bfb1c68e5b923",
+      "tipo": "CT",
+      "id": "RF-INI-PAINEL-004 · casos de teste",
+      "titulo": "Widget Treino de hoje"
+    },
+    "CT:RF-INI-PAINEL-005": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "7a9d9c7591b7d198",
+      "tipo": "CT",
+      "id": "RF-INI-PAINEL-005 · casos de teste",
+      "titulo": "Widget Semana de treinos"
+    },
+    "CT:RF-INI-PAINEL-007": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "4d1a355d6df4a09d",
+      "tipo": "CT",
+      "id": "RF-INI-PAINEL-007 · casos de teste",
+      "titulo": "Dia completo de cada membro"
+    },
+    "CT:RF-INI-PAINEL-008": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "4bba53fa5d173d94",
+      "tipo": "CT",
+      "id": "RF-INI-PAINEL-008 · casos de teste",
+      "titulo": "Sequência de dias completos"
+    },
+    "TELA:inicio/Inicio": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "73ea735fbe5dbe7b",
+      "tipo": "TELA",
+      "id": "inicio/Inicio",
+      "titulo": "Início (adulto)"
+    },
+    "TELA:inicio/InicioPainel": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "8e4e20738f0c5071",
+      "tipo": "TELA",
+      "id": "inicio/InicioPainel",
+      "titulo": "Início (painel da família)"
+    }
+  }
+}

@@ -5,13 +5,15 @@ modulo: inicio
 componentes: [Button, Badge, Avatar, ListItem, Card, Banner, Snackbar, Composer, TopBar, IconButton, TabBar, NavigationRail]
 deriva_de: [01-requisitos-funcionais/07-inicio, 05-design/_arquivo/0-prototipo-inicial/Main.dc.html, 05-design/telas/3-aprovado/identidade-e-familia/InicioDependente]
 afeta: [app-android, app-ios, web-app]
-atualizado: 2026-12-13
+atualizado: 2026-12-22
 aprovado_em: 2026-12-13
 ---
 
 # Início (adulto)
 
 Protótipo: [`Inicio.dc.html`](Inicio.dc.html) (abrir por um servidor local, ver [como abrir](../../../README.md#como-abrir)).
+
+**Vale até o [painel](../InicioPainel/README.md) entrar em cada plataforma** (r11, INI-P-25); os desenhos não mudaram.
 
 Primeira tela do app depois do login e tela raiz do destino Início (`RN-APP-NAV-001`). Desenhada com o design system a partir do protótipo inicial arquivado ([`Main.dc.html`](../../../../_arquivo/0-prototipo-inicial/Main.dc.html)) e do padrão de cartões da [InicioDependente](../../identidade-e-familia/InicioDependente/README.md), por decisão do responsável (`DEC-310`). Os dados seguem os [dados de exemplo canônicos](../../../../../01-requisitos-funcionais/_artefatos/dados-de-exemplo/README.md): hoje é terça-feira, 8 de dezembro; Guilherme é administrador; o convite da Ana expirou (o mesmo item do selo de Família); o cardápio de terça tem "Frango ao curry com arroz" no almoço e "Salada de grão-de-bico" no jantar.
 

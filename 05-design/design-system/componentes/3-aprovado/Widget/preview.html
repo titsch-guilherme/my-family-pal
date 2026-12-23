@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Widget — My Family Pal</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:wght@600&display=swap">
+<link rel="stylesheet" href="../../../tokens/tokens.css">
+<link rel="stylesheet" href="../../mfp-components.css">
+<style>
+/* Moldura da prévia (não faz parte do componente) */
+body { margin: 0; background: var(--mfp-color-neutro-300); font-family: var(--mfp-font-sans); }
+.pv-head { padding: 16px 24px; background: var(--mfp-color-neutro-900); color: var(--mfp-color-neutro-50); }
+.pv-head h1 { margin: 0; font: 600 22px/1.2 var(--mfp-font-display); }
+.pv-head p { margin: 4px 0 0; font: 400 14px/1.4 var(--mfp-font-sans); color: var(--mfp-color-neutro-300); }
+.pv { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); }
+.pv-theme { padding: 24px; }
+.pv-theme > h2 { margin: 0 0 16px; font: 700 12px/1.3 var(--mfp-font-sans); letter-spacing: .06em; text-transform: uppercase; color: var(--mfp-text-secondary); }
+.pv-group { margin: 0 0 24px; max-width: 380px; }
+.pv-group > h3 { margin: 0 0 10px; font: 500 13px/1.3 var(--mfp-font-sans); color: var(--mfp-text-secondary); }
+</style>
+</head>
+<body>
+<header class="pv-head">
+  <h1>Widget</h1>
+  <p>Retangular, quadrado e circular, nos estados vazio, em andamento e feito (painel do Início, INI-02).</p>
+</header>
+<main class="pv">
+  <section class="pv-theme mfp-app" data-theme="light" aria-label="Tema claro">
+    <h2>Tema claro</h2>
+    <div data-demo>
+      <div class="pv-group"><h3>Circular: em andamento e feito</h3>
+        <div class="mfp-widget-area"><div class="mfp-widget-grid">
+          <a class="mfp-widget mfp-widget--circle mfp-widget--streak mfp-widget--off" href="#" style="--mfp-widget-value: 86%" aria-label="Sequência, 6 dias"><div class="mfp-widget__head"><span class="mfp-widget__icon" aria-hidden="true"><svg class="mfp-widget__flame" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c2 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-3-1-5 1-8z"></path></svg></span><p class="mfp-widget__title">Sequência</p></div><p class="mfp-widget__value">6 dias</p><p class="mfp-widget__meta">Complete hoje para chegar a 7</p></a>
+          <a class="mfp-widget mfp-widget--circle mfp-widget--streak mfp-widget--done" href="#" style="--mfp-widget-value: 100%" aria-label="Sequência, 7 dias, hoje completo"><span class="mfp-widget__check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg></span><div class="mfp-widget__head"><span class="mfp-widget__icon" aria-hidden="true"><svg class="mfp-widget__flame" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c2 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-3-1-5 1-8z"></path></svg></span><p class="mfp-widget__title">Sequência</p></div><p class="mfp-widget__value">7 dias</p><p class="mfp-widget__meta">Hoje completo</p></a>
+        </div></div>
+      </div>
+      <div class="pv-group"><h3>Circular e quadrado: vazio</h3>
+        <div class="mfp-widget-area"><div class="mfp-widget-grid">
+          <a class="mfp-widget mfp-widget--circle mfp-widget--saude mfp-widget--empty" href="#" style="--mfp-widget-value: 0%"><div class="mfp-widget__head"><span class="mfp-widget__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"></circle><circle cx="12" cy="12" r="4"></circle></svg></span><p class="mfp-widget__title">Objetivos</p></div><p class="mfp-widget__meta">Nenhum objetivo</p><span class="mfp-button mfp-button--secondary mfp-button--sm">Criar objetivo</span></a>
+          <a class="mfp-widget mfp-widget--square mfp-widget--saude mfp-widget--empty" href="#"><svg class="mfp-widget__art" viewBox="0 0 48 48" aria-hidden="true"><rect class="a" x="6" y="6" width="17" height="21" rx="4.5"></rect><circle class="b" cx="33.5" cy="14.5" r="8.5"></circle><rect class="c" x="25" y="25" width="17" height="17" rx="4.5"></rect><rect class="n" x="6" y="29" width="17" height="13" rx="4.5"></rect></svg><div class="mfp-widget__head"><span class="mfp-widget__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2-6 4 12 2-6h6"></path></svg></span><p class="mfp-widget__title">Treino de hoje</p></div><p class="mfp-widget__label">Nenhum plano de treino</p><div class="mfp-widget__foot"><span class="mfp-button mfp-button--secondary mfp-button--sm">Criar plano</span></div></a>
+        </div></div>
+      </div>
+      <div class="pv-group"><h3>Quadrado: em andamento e feito</h3>
+        <div class="mfp-widget-area"><div class="mfp-widget-grid">
+          <a class="mfp-widget mfp-widget--square mfp-widget--saude" href="#" aria-label="Treino de hoje, 1 de 2 feitos"><div class="mfp-widget__head"><span class="mfp-widget__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2-6 4 12 2-6h6"></path></svg></span><p class="mfp-widget__title">Treino de hoje</p></div><p class="mfp-widget__label">1 de 2 feitos</p><ul class="mfp-widget-list"><li><span class="mfp-avatar mfp-avatar--sm mfp-avatar--tone-1" aria-hidden="true">G</span><span class="mfp-widget-list__name">Guilherme</span><span class="mfp-widget-list__state">18:00</span></li><li><span class="mfp-avatar mfp-avatar--sm mfp-avatar--tone-2" aria-hidden="true">M</span><span class="mfp-widget-list__name">Marina</span><span class="mfp-widget-list__state mfp-widget-list__state--done">feito</span></li></ul></a>
+          <a class="mfp-widget mfp-widget--square mfp-widget--saude mfp-widget--done" href="#" aria-label="Treino de hoje, 2 de 2 feitos"><span class="mfp-widget__check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg></span><div class="mfp-widget__head"><span class="mfp-widget__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2-6 4 12 2-6h6"></path></svg></span><p class="mfp-widget__title">Treino de hoje</p></div><p class="mfp-widget__label">2 de 2 feitos</p><ul class="mfp-widget-list"><li><span class="mfp-avatar mfp-avatar--sm mfp-avatar--tone-1" aria-hidden="true">G</span><span class="mfp-widget-list__name">Guilherme</span><span class="mfp-widget-list__state mfp-widget-list__state--done">feito</span></li><li><span class="mfp-avatar mfp-avatar--sm mfp-avatar--tone-2" aria-hidden="true">M</span><span class="mfp-widget-list__name">Marina</span><span class="mfp-widget-list__state mfp-widget-list__state--done">feito</span></li></ul></a>
+        </div></div>
+      </div>
+      <div class="pv-group"><h3>Retangular: em andamento (um anel por membro)</h3>
+        <div class="mfp-widget-area"><div class="mfp-widget-grid">
+          <section class="mfp-widget mfp-widget--rect mfp-widget--alimentacao" aria-labelledby="wd-1"><div class="mfp-widget__head"><span class="mfp-widget__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 3v8M4 3v5a3 3 0 0 0 3 3 3 3 0 0 0 3-3V3M7 11v10"></path></svg></span><h3 class="mfp-widget__title" id="wd-1">Diário da família</h3></div><div class="mfp-widget-members"><a class="mfp-widget-member" href="#" aria-label="Guilherme, 1.240 de 2.100 calorias"><span class="mfp-widget__ring" style="--mfp-widget-value: 59%; --_ring-color: var(--mfp-color-salvia-500)"><span class="mfp-avatar mfp-avatar--sm mfp-avatar--tone-1" aria-hidden="true">G</span></span><span class="mfp-widget-member__name">Guilherme</span><span class="mfp-widget-member__meta">59%</span></a><a class="mfp-widget-member" href="#" aria-label="Marina, 1.800 de 1.800 calorias, dia completo"><span class="mfp-widget__ring" style="--mfp-widget-value: 100%; --_ring-color: var(--mfp-color-rose-400)"><span class="mfp-avatar mfp-avatar--sm mfp-avatar--tone-2" aria-hidden="true">M</span><span class="mfp-widget-member__done" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5 9-10"></path></svg></span></span><span class="mfp-widget-member__name">Marina</span><span class="mfp-widget-member__meta">meta atingida</span></a></div></section>
+        </div></div>
+      </div>
+      <div class="pv-group"><h3>Retangular: vazio</h3>
+        <div class="mfp-widget-area"><div class="mfp-widget-grid">
+          <a class="mfp-widget mfp-widget--rect mfp-widget--alimentacao mfp-widget--empty" href="#"><svg class="mfp-widget__art" viewBox="0 0 48 48" aria-hidden="true"><rect class="a" x="6" y="6" width="17" height="21" rx="4.5"></rect><circle class="b" cx="33.5" cy="14.5" r="8.5"></circle><rect class="c" x="25" y="25" width="17" height="17" rx="4.5"></rect><rect class="n" x="6" y="29" width="17" height="13" rx="4.5"></rect></svg><div class="mfp-widget__head"><span class="mfp-widget__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="17" rx="2"></rect></svg></span><p class="mfp-widget__title">Cardápio de hoje</p></div><p class="mfp-widget__label">Sem cardápio esta semana</p><div class="mfp-widget__foot"><span class="mfp-button mfp-button--secondary mfp-button--sm">Gerar cardápio</span></div></a>
+        </div></div>
+      </div>
+    </div>
+  </section>
+  <section class="pv-theme mfp-app" data-theme="dark" aria-label="Tema escuro">
+    <h2>Tema escuro</h2>
+  </section>
+</main>
+<script>
+/* Copia a demonstração do tema claro para o escuro: a marcação tem uma única fonte. */
+(function () {
+  var src = document.querySelector('[data-theme="light"] [data-demo]');
+  var dst = document.querySelector('[data-theme="dark"]');
+  if (!src || !dst) return;
+  var c = src.cloneNode(true);
+  c.querySelectorAll('[id]').forEach(function (e) { e.id += '-d'; });
+  ['aria-labelledby'].forEach(function (a) { c.querySelectorAll('[' + a + ']').forEach(function (e) { e.setAttribute(a, e.getAttribute(a) + '-d'); }); });
+  dst.appendChild(c);
+})();
+</script>
+</body>
+</html>
