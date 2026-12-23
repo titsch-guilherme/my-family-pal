@@ -153,6 +153,15 @@ Para medir: `xcodebuild test` do esquema `MFPFeatureFoods-Package` com `TEST_RUN
 - Escrito, ainda sem compilar (o simulador estava com a thread do PR 384): notas de dado parcial por nutriente e "Saturada" nos Nutrientes, nome do membro no sobretítulo do Diário, "Desfazer" nas capturas de aviso, e a meta sugerida (DEC-748): Meta nutricional refeita como o protótipo (chips de membro, aviso de meta antiga, lista de ações com "Calcular uma meta sugerida" e "Remover a meta" em vermelho) e a tela "Calcular meta" com escrita na área de saúde, como o web. Objetivos e níveis de atividade agora saem do catálogo pelo `generate-nutrition-data.ts`. Testes novos `RfAliMacro010Tests` (C01 a C09) e `RfAliMacro012Tests`.
 - A seguir: compilar, recapturar, portão e texto do PR 402; depois ALI-04/06, composto, CAR-04, DIV-336/CFG-01, DAD-01 e a parte do iPhone do PR 315.
 
+**Situação no fim de 23/12** (último commit `7f6faec80`, main trazida com 242 commits):
+- Compilado e testado: meta sugerida (DEC-748), notas por nutriente e o resto do que estava escrito. Testes verdes: core 114, foods 155, receitas 22, cardápio 35, capturas 91 (720 imagens).
+- Feito também: DIV-336/CFG-01 (oz e fl oz com unidades dos EUA, `RfAliAlimento011UnidadesTests`); DAD-01 (esqueleto do Diário, da lista e do detalhe); aviso "Sem conexão" no Diário (o `FoodsModule` recebe o `ConnectivityMonitor`); "Repetir qual semana?" inclui a semana atual (DIV-206 no iPhone); testes de deslizar ligados a RF-ALI-DIARIO-002 C06 e RF-ALI-CARDAPIO-008 C03.
+- Defeito corrigido: os dois avisos do Diário recebiam o botão como `onDismiss` (closure final) e mostravam um X no lugar de "Ver o cardápio".
+- Aderência média do iPhone: Adicionar 95,3% (89/136 ≥ 95%), Receitas 96,7%, Diário 92,8%, Alimentos 91,8%, Cardápio 91,2%, Meta 92,0%, Dieta e alergias 87,7%; total 295/688.
+- Portão: **BLOQUEADO (195)**, só aderência. Corpo do PR 402 atualizado.
+- Pedido ao Guilherme: DEC de adiamento para as capturas que desenham ALI-06 (Meta) e o composto (cadastro e detalhe de Alimentos).
+- A seguir: acertar as telas abaixo de 95% (comi o planejado, removido, editar, Dieta e alergias, telas da Meta); depois ALI-04/06, composto e CAR-04 (depois do serviço da outra thread) e a parte do iPhone do PR 315.
+
 ### 3.3 Depois dos dois PRs visuais
 
 1. Trazer a main para o PR 315 (branch `claude/alimentos-pt-br-54486`) com `/merge-seguro`.
