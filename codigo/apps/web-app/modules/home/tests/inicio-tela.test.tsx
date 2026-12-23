@@ -260,6 +260,11 @@ describe('RF-INI-PASSOS Primeiros passos', () => {
     await screen.findByRole('heading', { name: 'Primeiros passos' });
     await waitFor(() => expect(screen.queryByText(label)).toBeNull());
   });
+  it('[RF-INI-PASSOS-002] C03 Todos os passos concluídos: a área não aparece', async () => {
+    await renderHome({ gateway: { otherMembers: async () => 1, recipes: async () => 1, ownWorkouts: async () => 1, ownConversations: async () => 1 } });
+    await screen.findByText(/Próximo treino/);
+    expect(screen.queryByRole('heading', { name: 'Primeiros passos' })).toBeNull();
+  });
   it('[RF-INI-PASSOS-003] C01 Dispensar esconde a área e vale para o membro (preferência enviada)', async () => {
     await renderHome({ gateway: freshFamily });
     const card = (await screen.findByRole('heading', { name: 'Primeiros passos' })).closest('section')!;

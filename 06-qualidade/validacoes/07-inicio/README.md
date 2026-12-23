@@ -3,7 +3,7 @@ id: VAL-MOD-INI
 status: rascunho
 deriva_de: [01-requisitos-funcionais/07-inicio, 06-qualidade/validacoes/README.md]
 afeta: [06-qualidade/rastreabilidade/README.md]
-atualizado: 2026-12-22
+atualizado: 2026-12-23
 ---
 
 # Validações — 07-inicio
@@ -42,7 +42,7 @@ Registros: 14 de 27 RFs; a revalidar: 0.
 | RF | Título | Status de teste | Critérios cobertos | Última execução | Registro |
 |---|---|---|---|---|---|
 | RF-INI-PASSOS-001 | Sugerir os primeiros passos | em andamento | 10/10 | E5 2026-12-14 `5eb217e` Local (JVM, Gradle; swift test, macOS): passou | [RF-INI-PASSOS-001.md](primeiros-passos/RF-INI-PASSOS-001.md) |
-| RF-INI-PASSOS-002 | Passo feito some da lista | em andamento | 10/10 | E3 2026-12-14 `5eb217e` Local (JVM, Gradle; swift test, macOS): passou | [RF-INI-PASSOS-002.md](primeiros-passos/RF-INI-PASSOS-002.md) |
+| RF-INI-PASSOS-002 | Passo feito some da lista | em andamento | 12/12 | E4 2026-12-23 `0ba6f3f` Local (Vitest): passou | [RF-INI-PASSOS-002.md](primeiros-passos/RF-INI-PASSOS-002.md) |
 | RF-INI-PASSOS-003 | Dispensar os primeiros passos | em andamento | 6/6 | E3 2026-12-14 `5eb217e` Local (JVM, Gradle; swift test, macOS): passou | [RF-INI-PASSOS-003.md](primeiros-passos/RF-INI-PASSOS-003.md) |
 | RF-INI-PASSOS-004 | Guia por módulo no Início | não iniciado | — | — | — |
 
