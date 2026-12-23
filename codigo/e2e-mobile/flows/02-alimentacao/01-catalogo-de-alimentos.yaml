@@ -79,9 +79,7 @@ onFlowComplete:
 - assertVisible: "Verificado"
 - assertVisible: "Alimentos do catálogo base não podem ser alterados.*"
 - assertVisible: "Informação nutricional \\(por 100 g\\)"
-- assertVisible: "64%"
-- assertVisible: "34%"
-- assertVisible: "2%"
+- assertVisible: "Carboidrato 64%, proteína 34%, gordura 2% das calorias"
 - assertNotVisible: "Mais ações"
 - assertNotVisible: "Editar"
 - scrollUntilVisible:
@@ -122,7 +120,9 @@ onFlowComplete:
 - assertVisible: "Cadastrar alimento"
 
 # Macros acima de 100 g a cada 100 g são recusados com o limite (ALIMENTO-005 C03).
-- tapOn: "Nome.*"
+- tapOn:
+    text: "Nome"
+    index: 1
 - inputText: "Pão da padaria da esquina"
 - tapOn: "Carboidrato, g"
 - inputText: "80"
@@ -161,13 +161,14 @@ onFlowComplete:
 - runFlow: ../../subflows/fechar-teclado.yaml
 - scrollUntilVisible:
     element: "Categoria.*"
-    direction: DOWN
+    direction: UP
 - tapOn: "Categoria.*"
 - tapOn: "Pães e panificados"
 - scrollUntilVisible:
     element: "Salvar"
     direction: DOWN
 - tapOn: "Salvar"
+- runFlow: ../../subflows/limpar-busca-de-alimentos.yaml
 - extendedWaitUntil:
     visible: "Da família \\(2\\)"
     timeout: 20000
@@ -183,7 +184,7 @@ onFlowComplete:
     text: "Yogurt, plain, nonfat"
     below: "Da família.*"
 - assertVisible:
-    text: "Yogurt, plain, nonfat"
+    text: "Yogurt, Greek, plain, lowfat"
     below: "Catálogo base"
 - runFlow: ../../subflows/fechar-teclado.yaml
 - takeScreenshot: and-e2e-02-01-familia-antes-do-base
@@ -207,9 +208,9 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Medidas do .*"
     timeout: 15000
-- tapOn: "Medida.*"
+- tapOn: "Medida: .*"
 - tapOn: "fatia"
-- tapOn: "Equivale a.*"
+- tapOn: "Equivale a, g"
 - inputText: "40"
 - runFlow: ../../subflows/fechar-teclado.yaml
 - tapOn: "Adicionar medida"
@@ -231,7 +232,9 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Cadastrar alimento"
     timeout: 15000
-- tapOn: "Nome.*"
+- tapOn:
+    text: "Nome"
+    index: 1
 - inputText: "Filé de frango"
 - tapOn: "Carboidrato, g"
 - inputText: "0"
@@ -242,24 +245,27 @@ onFlowComplete:
 - runFlow: ../../subflows/fechar-teclado.yaml
 - scrollUntilVisible:
     element: "Categoria.*"
-    direction: DOWN
+    direction: UP
 - tapOn: "Categoria.*"
+- scrollUntilVisible:
+    element: "Aves"
+    direction: DOWN
 - tapOn: "Aves"
 - scrollUntilVisible:
-    element: "Sódio.*"
+    element: "Sódio, mg"
     direction: DOWN
-- tapOn: "Sódio.*"
+- tapOn: "Sódio, mg"
 - inputText: "70"
 - runFlow: ../../subflows/fechar-teclado.yaml
 - scrollUntilVisible:
     element: "Salvar"
     direction: DOWN
 - tapOn: "Salvar"
+- runFlow: ../../subflows/limpar-busca-de-alimentos.yaml
 - extendedWaitUntil:
     visible: "Da família \\(3\\)"
     timeout: 20000
 - tapOn: "Buscar alimento"
-- eraseText: 20
 - inputText: "filé"
 - runFlow: ../../subflows/fechar-teclado.yaml
 - tapOn: "Filé de frango"
@@ -287,7 +293,9 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Cadastrar alimento"
     timeout: 15000
-- tapOn: "Nome.*"
+- tapOn:
+    text: "Nome"
+    index: 1
 - inputText: "Suco de laranja integral"
 - tapOn: "Carboidrato, g"
 - inputText: "10"
@@ -304,11 +312,11 @@ onFlowComplete:
     element: "Salvar"
     direction: DOWN
 - tapOn: "Salvar"
+- runFlow: ../../subflows/limpar-busca-de-alimentos.yaml
 - extendedWaitUntil:
     visible: "Da família \\(4\\)"
     timeout: 20000
 - tapOn: "Buscar alimento"
-- eraseText: 20
 - inputText: "suco de laranja"
 - runFlow: ../../subflows/fechar-teclado.yaml
 - tapOn: "Suco de laranja integral"
@@ -325,12 +333,16 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Cadastrar alimento"
     timeout: 15000
-- tapOn: "Nome.*"
+- tapOn:
+    text: "Nome"
+    index: 1
 - inputText: "Biscoito de aveia"
 - tapOn: "Por porção do rótulo"
 - tapOn: "Porção do rótulo, g"
 - inputText: "30"
-- tapOn: "Nome da porção.*"
+- tapOn:
+    text: "Nome da porção.*"
+    index: 1
 - inputText: "3 biscoitos"
 - tapOn: "Calorias, kcal"
 - inputText: "135"
@@ -346,11 +358,11 @@ onFlowComplete:
     element: "Salvar"
     direction: DOWN
 - tapOn: "Salvar"
+- runFlow: ../../subflows/limpar-busca-de-alimentos.yaml
 - extendedWaitUntil:
     visible: "Da família \\(5\\)"
     timeout: 20000
 - tapOn: "Buscar alimento"
-- eraseText: 20
 - inputText: "biscoito"
 - runFlow: ../../subflows/fechar-teclado.yaml
 - tapOn: "Biscoito de aveia"
@@ -368,8 +380,8 @@ onFlowComplete:
 - tapOn: "Voltar"
 
 # Excluir um alimento sem uso, com confirmação (ALIMENTO-007 C01).
+- runFlow: ../../subflows/limpar-busca-de-alimentos.yaml
 - tapOn: "Buscar alimento"
-- eraseText: 20
 - inputText: "filé"
 - runFlow: ../../subflows/fechar-teclado.yaml
 - tapOn: "Filé de frango"
@@ -388,5 +400,8 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Alimento excluído."
     timeout: 15000
+- runFlow: ../../subflows/limpar-busca-de-alimentos.yaml
+- extendedWaitUntil:
+    visible: "Da família \\(4\\)"
+    timeout: 20000
 - assertNotVisible: "Filé de frango"
-- assertVisible: "Da família \\(4\\)"

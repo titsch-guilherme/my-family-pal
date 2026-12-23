@@ -1,0 +1,281 @@
+appId: ${APP_ID}
+name: "[RF-ALI-RECEITA-001][RF-ALI-RECEITA-002][RF-ALI-RECEITA-003][RF-ALI-RECEITA-004][RF-ALI-RECEITA-005][RF-ALI-RECEITA-008][RF-ALI-RECEITA-009] 02 receitas da família"
+tags:
+  - 02-alimentacao
+  - and
+onFlowComplete:
+  - runScript: ../../scripts/limpeza.js
+---
+# Jornada 02 — As receitas da família (módulo 02, Android). Caixa preta contra dev (ADR-0066): uma conta de teste vazia
+# cria a família, vê o catálogo de receitas vazio, cria uma receita com ingredientes do catálogo base (USDA, em inglês),
+# lê o detalhe e os valores por porção, cadastra um ingrediente que faltava sem perder a receita em edição, filtra e
+# busca, troca a quantidade de um ingrediente e exclui uma receita. Nada é simulado. Porte da jornada web 02/02.
+#
+# Cobre (requisito · caso), como registra a matriz de cobertura do módulo:
+#   (a confirmar quando a jornada rodar inteira)
+
+# Pré-voo: conta de teste vazia; entra, aceita os termos, cria a família e abre Receitas vazia.
+- runScript:
+    file: ../../scripts/pre-voo.js
+    env:
+      NOME: "Marina Teste"
+- runFlow: ../../subflows/abrir-app.yaml
+- runFlow:
+    file: ../../subflows/entrar-conta-de-teste.yaml
+    env:
+      EMAIL: ${output.conta.email}
+      SENHA: ${output.conta.senha}
+- extendedWaitUntil:
+    visible: "Aceitar e criar conta"
+    timeout: 30000
+- tapOn: "Aceitar e criar conta"
+- extendedWaitUntil:
+    visible: "Criar família"
+    timeout: 30000
+- tapOn: "Criar família"
+- extendedWaitUntil:
+    visible: "Alimentação"
+    timeout: 30000
+- tapOn: "Alimentação"
+- tapOn: "Receitas"
+- extendedWaitUntil:
+    visible: "Nenhuma receita ainda"
+    timeout: 30000
+
+# Receita com ingredientes do catálogo base: as calorias por porção aparecem enquanto edita (RECEITA-003 C01).
+- tapOn: "Criar receita"
+- extendedWaitUntil:
+    visible: "Nova receita"
+    timeout: 15000
+- tapOn:
+    text: "Nome"
+    index: 1
+- inputText: "Panqueca de banana e aveia"
+- runFlow: ../../subflows/fechar-teclado.yaml
+- tapOn: "Café da manhã"
+- tapOn: "Lanches"
+- tapOn: "Rende \\(porções\\)"
+- inputText: "4"
+- runFlow: ../../subflows/fechar-teclado.yaml
+- tapOn: "Tempo de preparo.*"
+- inputText: "20"
+- runFlow: ../../subflows/fechar-teclado.yaml
+- runFlow:
+    file: ../../subflows/adicionar-ingrediente.yaml
+    env:
+      BUSCA: "banana"
+      ALIMENTO: "Bananas, raw"
+      GRAMAS: "240"
+- runFlow:
+    file: ../../subflows/adicionar-ingrediente.yaml
+    env:
+      BUSCA: "oats"
+      ALIMENTO: "Oats, whole grain, steel cut"
+      GRAMAS: "80"
+- scrollUntilVisible:
+    element: "Modo de preparo.*"
+    direction: DOWN
+- assertVisible: "214 kcal"
+- assertVisible: "303 kcal"
+- assertVisible: "129"
+- tapOn: "Modo de preparo.*"
+- inputText: "Amasse a banana, misture com a aveia e doure."
+- runFlow: ../../subflows/fechar-teclado.yaml
+- tapOn: "Salvar receita"
+
+# Salvar abre o detalhe: porções, tempo, refeições, distribuição, ingredientes, preparo e nutrientes por porção, com os
+# parciais marcados (RECEITA-002 C01, RECEITA-009 C02).
+- extendedWaitUntil:
+    visible: "4 porções · 20 min · Para Café da manhã e Lanches"
+    timeout: 20000
+- assertVisible: "Panqueca de banana e aveia"
+- assertVisible: "Carboidrato 82%, proteína 9%, gordura 9% das calorias"
+- assertVisible: "Bananas, raw"
+- tapOn: "Bananas, raw"
+- extendedWaitUntil:
+    visible: "Por porção: 60 g · 53 kcal · C 13,7 g · P 0,7 g · G 0,2 g"
+    timeout: 10000
+- tapOn: "Fechar"
+- scrollUntilVisible:
+    element: "Amasse a banana, misture com a aveia e doure."
+    direction: DOWN
+- scrollUntilVisible:
+    element: ".*Parcial: algum ingrediente não informa este dado."
+    direction: DOWN
+- assertVisible: "27,6 g"
+- assertVisible: "3,2 g"
+- assertVisible: "1,3 g"
+- takeScreenshot: and-e2e-02-02-detalhe
+- tapOn: "Voltar"
+- extendedWaitUntil:
+    visible: "Buscar receita"
+    timeout: 15000
+
+# Ingrediente que não existe: oferece cadastrar, a receita em edição continua lá e o alimento novo entra nela
+# (RECEITA-003 C05).
+- tapOn: "Adicionar"
+- extendedWaitUntil:
+    visible: "Nova receita"
+    timeout: 15000
+- tapOn:
+    text: "Nome"
+    index: 1
+- inputText: "Frango grelhado com fubá"
+- runFlow: ../../subflows/fechar-teclado.yaml
+- tapOn: "Almoço e jantar"
+- tapOn: "Rende \\(porções\\)"
+- inputText: "2"
+- runFlow: ../../subflows/fechar-teclado.yaml
+- scrollUntilVisible:
+    element: "Adicionar ingrediente"
+    direction: DOWN
+- tapOn: "Adicionar ingrediente"
+- extendedWaitUntil:
+    visible: "Escolha o ingrediente"
+    timeout: 15000
+- tapOn: "Buscar alimento"
+- inputText: "Fubá da vó"
+- extendedWaitUntil:
+    visible: "Nada encontrado para “Fubá da vó”"
+    timeout: 20000
+- runFlow: ../../subflows/fechar-teclado.yaml
+- tapOn: "Cadastrar alimento"
+- extendedWaitUntil:
+    visible: "Categoria.*"
+    timeout: 15000
+- tapOn:
+    text: "Nome"
+    index: 1
+- eraseText: 20
+- inputText: "Fubá da vó"
+- tapOn: "Calorias, kcal"
+- inputText: "360"
+- tapOn: "Carboidrato, g"
+- inputText: "75"
+- tapOn: "Proteína, g"
+- inputText: "10"
+- tapOn: "Gordura, g"
+- inputText: "1"
+- runFlow: ../../subflows/fechar-teclado.yaml
+- tapOn: "Salvar"
+- extendedWaitUntil:
+    visible: "Quanto\\?"
+    timeout: 20000
+- runFlow: ../../subflows/escolher-gramas.yaml
+- tapOn: "Quanto\\?"
+- inputText: "50"
+- runFlow: ../../subflows/fechar-teclado.yaml
+- tapOn: "Adicionar"
+- extendedWaitUntil:
+    visible: "Nova receita"
+    timeout: 15000
+- scrollUntilVisible:
+    element: "180 kcal"
+    direction: DOWN
+- assertVisible: "Fubá da vó"
+- scrollUntilVisible:
+    element: "Frango grelhado com fubá"
+    direction: UP
+- runFlow:
+    file: ../../subflows/adicionar-ingrediente.yaml
+    env:
+      BUSCA: "chicken breast"
+      ALIMENTO: "Chicken, broiler or fryers, breast, skinless, boneless, meat only, raw"
+      GRAMAS: "300"
+- tapOn: "Salvar receita"
+- extendedWaitUntil:
+    visible: "2 porções · Para Almoço e jantar"
+    timeout: 20000
+- tapOn: "Voltar"
+
+# Lista: o filtro por refeição, a linha com porções, tempo, calorias e macros, e a busca sem acento nem maiúsculas
+# (RECEITA-001 C01 e C02).
+- extendedWaitUntil:
+    visible: "Frango grelhado com fubá"
+    timeout: 15000
+- assertVisible: "Panqueca de banana e aveia"
+- tapOn: "Café da manhã"
+- extendedWaitUntil:
+    notVisible: "Frango grelhado com fubá"
+    timeout: 10000
+- assertVisible: "4 porções · 20 min · 129 kcal por porção"
+- assertVisible: "Para Café da manhã e Lanches · P 3 g · C 28 g · G 1 g"
+- tapOn: "Todas"
+- tapOn: "Buscar receita"
+- inputText: "FUBA"
+- extendedWaitUntil:
+    notVisible: "Panqueca de banana e aveia"
+    timeout: 10000
+- assertVisible: "Frango grelhado com fubá"
+- eraseText: 10
+- runFlow: ../../subflows/fechar-teclado.yaml
+- extendedWaitUntil:
+    visible: "Panqueca de banana e aveia"
+    timeout: 10000
+
+# Um alimento sólido sem densidade não oferece colher de sopa (RECEITA-008 C02); mudar a quantidade recalcula a porção
+# (RECEITA-004 C01).
+- tapOn: "Panqueca de banana e aveia"
+- extendedWaitUntil:
+    visible: "Mais ações"
+    timeout: 15000
+- tapOn: "Mais ações"
+- tapOn: "Editar"
+- extendedWaitUntil:
+    visible: "Editar receita"
+    timeout: 15000
+- scrollUntilVisible:
+    element: "Bananas, raw"
+    direction: DOWN
+- tapOn: "Bananas, raw"
+- extendedWaitUntil:
+    visible: "Medida: gramas.*"
+    timeout: 15000
+- tapOn: "Medida: gramas.*"
+- extendedWaitUntil:
+    visible: "onça.*"
+    timeout: 10000
+- assertNotVisible: ".*colher de sopa.*"
+- tapOn: "gramas.*"
+# Número alinhado à direita: o toque põe o cursor antes dele; as setas levam ao fim antes de apagar.
+- tapOn: "Quanto\\?"
+- repeat:
+    times: 6
+    commands:
+      - pressKey: Remote Dpad Right
+- eraseText: 6
+- inputText: "120"
+- runFlow: ../../subflows/fechar-teclado.yaml
+- assertVisible: "120 g = 107 kcal.*"
+- tapOn: "Salvar"
+- extendedWaitUntil:
+    visible: "Editar receita"
+    timeout: 15000
+- scrollUntilVisible:
+    element: "103"
+    direction: DOWN
+- assertVisible: "107 kcal"
+- tapOn: "Salvar"
+- extendedWaitUntil:
+    visible: "Mais ações"
+    timeout: 20000
+- extendedWaitUntil:
+    visible: "103"
+    timeout: 20000
+
+# Excluir com confirmação tira a receita do catálogo (RECEITA-005 C01).
+- tapOn: "Mais ações"
+- tapOn: "Excluir"
+- extendedWaitUntil:
+    visible: "Excluir “Panqueca de banana e aveia”\\?"
+    timeout: 10000
+- tapOn:
+    text: "Excluir"
+    below: "Os cardápios já planejados.*"
+- extendedWaitUntil:
+    visible: "Receita excluída."
+    timeout: 15000
+- extendedWaitUntil:
+    visible: "Frango grelhado com fubá"
+    timeout: 15000
+- assertNotVisible: "Panqueca de banana e aveia"
