@@ -4,7 +4,7 @@ status: gerado
 rf: RF-INI-RESUMO-005
 deriva_de: [01-requisitos-funcionais/07-inicio/capacidades/resumo-do-dia]
 afeta: [app-android, app-ios, web-app]
-atualizado: 2026-12-17
+atualizado: 2026-12-22
 ---
 
 # RF-INI-RESUMO-005 — Atalho para o assistente
@@ -17,9 +17,9 @@ Requisito: [RF-INI-RESUMO-005](../../../../01-requisitos-funcionais/07-inicio/ca
 
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
-| `app-android` | [app-android.md](app-android.md) | a fazer | pronta |
-| `app-ios` | [app-ios.md](app-ios.md) | a fazer | pronta |
-| `web-app` | [web-app.md](web-app.md) | a atualizar | pronta |
+| `app-android` | [app-android.md](app-android.md) | a fazer | bloqueada |
+| `app-ios` | [app-ios.md](app-ios.md) | a fazer | bloqueada |
+| `web-app` | [web-app.md](web-app.md) | a atualizar | bloqueada |
 
 ## Contratos (costura entre componentes)
 
@@ -31,4 +31,4 @@ Sem contrato: os componentes (`app-android`, `app-ios`, `web-app`) são independ
 
 ## Design
 
-[Inicio](../../../../05-design/telas/3-aprovado/inicio/Inicio/README.md) · componentes do design system: Avatar, Badge, Banner, Button, Card, Composer, IconButton, ListItem, NavigationRail, Snackbar, TabBar, TopBar
+[Inicio](../../../../05-design/telas/3-aprovado/inicio/Inicio/README.md), [InicioPainel](../../../../05-design/telas/3-aprovado/inicio/InicioPainel/README.md) · componentes do design system: Avatar, Badge, Banner, Button, Card, Composer, EnergySummaryCompact, IconButton, ListItem, NavigationRail, SegmentedControl, SetupGuide, Snackbar, TabBar, TopBar, Widget

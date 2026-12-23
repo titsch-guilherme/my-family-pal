@@ -3,7 +3,7 @@ id: HU-INI-PASSOS
 status: proposto
 deriva_de: [01-requisitos-funcionais/07-inicio/capacidades/primeiros-passos]
 afeta: [app-android, app-ios, web-app]
-atualizado: 2026-12-10
+atualizado: 2026-12-22
 ---
 
 # historias-de-usuario
@@ -147,8 +147,8 @@ Cenário: Módulo pronto sai do guia
   E com todas as abas feitas, o guia some
 
 Cenário: Mesmo guia do cardápio
-  Dado que o guia do cardápio (RF-ALI-CARDAPIO-013) mostra "Receitas de lanche" em 1 de 2
-  Então o passo "Receitas por refeição" do Início mostra a mesma contagem
+  Dado que o guia do cardápio (RF-ALI-CARDAPIO-013) mostra café da manhã em 1 de 2, almoço e jantar em 2 de 3 e lanche em 1 de 2
+  Então o passo "Receitas por refeição" do Início mostra "4 de 7 receitas"
 ```
 
 **Casos de teste**

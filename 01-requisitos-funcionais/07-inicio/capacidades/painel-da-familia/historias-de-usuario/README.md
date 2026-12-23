@@ -3,7 +3,7 @@ id: HU-INI-PAINEL
 status: proposto
 deriva_de: [01-requisitos-funcionais/07-inicio/capacidades/painel-da-familia]
 afeta: [app-android, app-ios, web-app]
-atualizado: 2026-12-20
+atualizado: 2026-12-22
 ---
 
 # historias-de-usuario
@@ -154,6 +154,23 @@ Cenário: Treino em andamento
 Cenário: Ninguém tem plano
   Dado que nenhum membro tem plano de treino
   Então o widget fica no estado vazio "Nenhum plano de treino" com a ação "Criar plano"
+
+Cenário: Plano por estrutura no dia do treino
+  Dado que o plano de "Guilherme" é por estrutura, com o ciclo "Treino A, Treino B, folga"
+  E ele fez o "Treino A" ontem
+  Então hoje o treino dele é o "Treino B", sem horário, e a lista mostra "Guilherme · hoje"
+
+Cenário: Plano por estrutura no dia de folga
+  Dado o mesmo ciclo "Treino A, Treino B, folga"
+  E "Guilherme" fez o "Treino B" ontem
+  Então hoje a lista mostra "Guilherme · folga"
+  E amanhã o treino dele é o "Treino A", que continua sendo o do dia até ele treinar
+
+Cenário: Treino de outro membro em andamento no celular dele
+  Dado que "Marina" começou o "Treino B" das 18h no celular dela e ainda não concluiu
+  Quando "Guilherme" abre o Início
+  Então a lista mostra "Marina · 18:00"
+  E passa a mostrar "Marina · feito" depois que ela salva o treino
 ```
 
 **Casos de teste**
@@ -163,6 +180,9 @@ Cenário: Ninguém tem plano
 | C01 Treino do dia por membro | and, ios, web | and, ios, web | and, ios, web | and, ios, web |
 | C02 Treino em andamento | and, ios, web | — | and, ios, web | — |
 | C03 Ninguém tem plano | and, ios, web | — | and, ios, web | and, ios, web |
+| C04 Plano por estrutura no dia do treino | and, ios, web | — | — | — |
+| C05 Plano por estrutura no dia de folga | and, ios, web | — | — | — |
+| C06 Treino de outro membro em andamento no celular dele | and, ios, web | — | — | — |
 
 ### RF-INI-PAINEL-005 — Widget Semana de treinos
 
@@ -182,9 +202,9 @@ Cenário: Pontos da semana
   Então o widget Semana de treinos mostra "3 treinos" e uma fileira de 7 dias
   E segunda e terça aparecem preenchidas, com a cor de cada membro que treinou
 
-Cenário: Tocar abre o histórico
+Cenário: Tocar abre os treinos
   Quando "Guilherme" toca no widget Semana de treinos
-  Então o app abre o histórico de treinos em Saúde
+  Então o app abre Treinos em Saúde e a navegação marca Saúde
 
 Cenário: Semana sem treinos
   Dado que ninguém treinou nesta semana
@@ -196,7 +216,7 @@ Cenário: Semana sem treinos
 | Caso de teste | Unitário | Mockado | Screenshot | E2E |
 |---|---|---|---|---|
 | C01 Pontos da semana | and, ios, web | and, ios, web | and, ios, web | and, ios, web |
-| C02 Tocar abre o histórico | — | — | — | and, ios, web |
+| C02 Tocar abre os treinos | — | — | — | and, ios, web |
 | C03 Semana sem treinos | and, ios, web | — | and, ios, web | — |
 
 ### RF-INI-PAINEL-006 — Widget Objetivos
@@ -268,6 +288,16 @@ Cenário: Comemoração uma vez por dia
   Quando "Guilherme" volta ao Início
   Então ele vê a comemoração "Dia completo!" uma única vez nesse dia
   E com o sistema em "reduzir movimento" a comemoração aparece sem animação
+
+Cenário: Um dos módulos não responde
+  Dado que os dados de Saúde não carregaram
+  Então o widget Dia completo mostra "Não foi possível carregar o dia completo" com "Tentar de novo"
+  E a comemoração não aparece
+
+Cenário: Saúde escondida no ambiente
+  Dado que o destino Saúde não está disponível no ambiente
+  E "Guilherme" registrou as 4 refeições do cardápio de hoje
+  Então o dia de "Guilherme" fica completo, contando só o diário
 ```
 
 **Casos de teste**
@@ -278,6 +308,8 @@ Cenário: Comemoração uma vez por dia
 | C02 Dia de folga conta | and, ios, web | — | — | — |
 | C03 Widget Dia completo mostra o que falta | and, ios, web | and, ios, web | and, ios, web | — |
 | C04 Comemoração uma vez por dia | and, ios, web | and, ios, web | and, ios, web | — |
+| C05 Um dos módulos não responde | and, ios, web | and, ios, web | and, ios, web | — |
+| C06 Saúde escondida no ambiente | and, ios, web | — | — | — |
 
 ### RF-INI-PAINEL-008 — Sequência de dias completos
 
@@ -305,6 +337,25 @@ Cenário: Dia perdido zera a sequência
 
 Cenário: A semana da família
   Então o widget mostra também quantos dias da semana todos os adultos completaram, "Família: 2 de 7 dias"
+
+Cenário: Registro atrasado refaz a sequência
+  Dado que "Guilherme" completou os 5 dias anteriores a ontem e esqueceu de registrar o jantar de ontem
+  Quando ele registra o jantar no dia de ontem do diário
+  Então ontem fica completo e o widget mostra "6 dias"
+
+Cenário: Mudar o plano não muda os dias passados
+  Dado que quarta-feira era folga no plano de "Guilherme" e o dia ficou completo
+  Quando ele muda o plano e passa a treinar às quartas
+  Então a quarta-feira passada continua completa
+
+Cenário: O recorde é o maior entre os aparelhos
+  Dado que o recorde de "Guilherme" é de 12 dias no celular
+  E o web guardou depois um recorde de 9 dias
+  Então os dois mostram "Recorde: 12 dias"
+
+Cenário: Falha não quebra a sequência
+  Dado que os dados de Saúde não carregaram
+  Então o widget mostra "Não foi possível carregar a sequência" com "Tentar de novo", e não "0 dias"
 ```
 
 **Casos de teste**
@@ -315,6 +366,10 @@ Cenário: A semana da família
 | C02 Sequência cresce no dia feito | and, ios, web | — | and, ios, web | and, ios, web |
 | C03 Dia perdido zera a sequência | and, ios, web | — | and, ios, web | — |
 | C04 A semana da família | and, ios, web | — | and, ios, web | — |
+| C05 Registro atrasado refaz a sequência | and, ios, web | — | — | — |
+| C06 Mudar o plano não muda os dias passados | and, ios, web | — | — | — |
+| C07 O recorde é o maior entre os aparelhos | and, ios, web | — | — | — |
+| C08 Falha não quebra a sequência | and, ios, web | and, ios, web | and, ios, web | — |
 
 ### RF-INI-PAINEL-009 — Estados vazio, em andamento e feito
 

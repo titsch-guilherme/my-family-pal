@@ -1,0 +1,88 @@
+{
+  "modulo": "07-inicio",
+  "sha": "8cc493c62",
+  "gerado_em": "2026-12-23T02:29:51",
+  "tamanhos": [
+    "compact",
+    "medium",
+    "expanded",
+    "large"
+  ],
+  "telas": {
+    "Inicio": {
+      "prototipo": "05-design/telas/3-aprovado/inicio/Inicio/Inicio.dc.html",
+      "etapa": "3-aprovado",
+      "hash": "430bafc8f286538f",
+      "estados": [
+        "inicio",
+        "avisoDispensado",
+        "nadaPendente",
+        "familiaNova",
+        "passoFeito",
+        "lancheDaNoite",
+        "comAtalhos",
+        "erroTreino",
+        "semConexao",
+        "acaoSemConexao",
+        "carregando"
+      ],
+      "renderizacoes": 44,
+      "achados": [],
+      "aceitos": [],
+      "textos_fora": [],
+      "textos": {
+        "catalogo": 46,
+        "dado": 0,
+        "fora": 0
+      },
+      "bloqueios": 0
+    },
+    "InicioPainel": {
+      "prototipo": "05-design/telas/3-aprovado/inicio/InicioPainel/InicioPainel.dc.html",
+      "etapa": "3-aprovado",
+      "hash": "69377afc43b68421",
+      "estados": [
+        "vazio",
+        "guiaAlimentacao",
+        "guiaSaude",
+        "andamento",
+        "acimaDaMeta",
+        "treinoEmAndamento",
+        "feito",
+        "sequenciaZerada",
+        "erroSaude",
+        "semConexao",
+        "carregando"
+      ],
+      "renderizacoes": 44,
+      "achados": [],
+      "aceitos": [],
+      "textos_fora": [],
+      "textos": {
+        "catalogo": 220,
+        "dado": 4,
+        "fora": 0
+      },
+      "bloqueios": 0
+    }
+  },
+  "resumo": {
+    "telas": 2,
+    "estados": 22,
+    "renderizacoes": 88,
+    "bloqueios": 0,
+    "aceitos": 0,
+    "por_checagem": {
+      "nativo": 0,
+      "tamanho": 0,
+      "vazamento": 0,
+      "classe": 0,
+      "estado": 0
+    },
+    "textos": {
+      "catalogo": 266,
+      "dado": 4,
+      "fora": 0
+    }
+  }
+}

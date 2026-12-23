@@ -1,6 +1,6 @@
 {
   "modulo": "07-inicio",
-  "atualizado": "2026-12-20T08:11:35",
+  "atualizado": "2026-12-22T21:32:12",
   "itens": {
     "MOD:07-inicio": {
       "tipo": "MOD",
@@ -2210,6 +2210,26 @@
         "TELA": 2,
         "COMP": 16,
         "ADR": 5
+      }
+    },
+    {
+      "data": "2026-12-22",
+      "gerado_em": "2026-12-22T21:32:12",
+      "total_rf": 27,
+      "prontos": 9,
+      "percentual": 33.3,
+      "bloqueios": 19,
+      "arquivo": "2026-12-22-auditoria.html",
+      "aprovados": {
+        "MOD": 0,
+        "PQ": 11,
+        "RF": 22,
+        "CAP": 2,
+        "ART": 0,
+        "CT": 23,
+        "TELA": 1,
+        "COMP": 16,
+        "ADR": 6
       }
     }
   ]

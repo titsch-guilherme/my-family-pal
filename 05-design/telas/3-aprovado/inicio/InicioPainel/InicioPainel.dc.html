@@ -192,6 +192,7 @@
               </section>
             </sc-if>
 
+            <sc-if value="{{healthOk}}">
             <!-- RF-INI-PAINEL-007: Dia completo (circular), o que falta para completar o dia de quem está usando -->
             <a class="{{full.cls}}" href="{{myDiaryHref}}" aria-label="{{full.aria}}" style="--mfp-widget-value: {{full.pct}}">
               <sc-if value="{{full.done}}"><span class="mfp-widget__check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg></span></sc-if>
@@ -205,8 +206,14 @@
               <div class="mfp-widget__head"><span class="mfp-widget__icon" aria-hidden="true"><svg class="mfp-widget__flame" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c2 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-3-1-5 1-8z"></path></svg></span><p class="mfp-widget__title">Sequência</p></div>
               <p class="mfp-widget__value">{{streak.value}}</p>
               <p class="mfp-widget__meta">{{streak.meta}}</p>
-              <sc-if value="{{streak.foot}}"><p class="mfp-widget__meta"><b>{{streak.foot}}</b></p></sc-if>
+              <sc-if value="{{streak.foot}}"><p class="mfp-widget__meta" style="text-wrap: balance"><b>{{streak.foot}}</b></p></sc-if>
             </a>
+            </sc-if>
+            <!-- RN-INI-PAINEL-011: os dois dependem de Alimentação e de Saúde; se uma falha, erro, nunca zero -->
+            <sc-if value="{{healthError}}">
+              <section class="mfp-widget mfp-widget--circle" role="alert" style="--mfp-widget-value: 0%"><p class="mfp-widget__meta">Não foi possível carregar o dia completo</p><button type="button" class="mfp-button mfp-button--text mfp-button--sm">Tentar de novo</button></section>
+              <section class="mfp-widget mfp-widget--circle" role="alert" style="--mfp-widget-value: 0%"><p class="mfp-widget__meta">Não foi possível carregar a sequência</p><button type="button" class="mfp-button mfp-button--text mfp-button--sm">Tentar de novo</button></section>
+            </sc-if>
 
             <!-- RF-INI-PAINEL-012: Cardápio da semana (retangular), um ponto por refeição: cheio registrado, vazado planejado -->
             <a class="{{plan.cls}}" href="{{menuHref}}" aria-label="{{plan.aria}}">
@@ -219,7 +226,7 @@
               <sc-if value="{{plan.has}}">
                 <p class="mfp-widget__label">{{plan.range}} · <b>{{plan.count}}</b></p>
                 <div class="mfp-widget-plan" aria-hidden="true">
-                  <sc-for list="{{plan.days}}" as="d"><span class="{{d.cls}}"><span class="mfp-widget-plan__label">{{d.label}}</span><span class="mfp-widget-plan__meals"><sc-for list="{{d.meals}}" as="c"><span class="{{c}}"></span></sc-for></span></span></sc-for>
+                  <sc-for list="{{plan.days}}" as="d"><span class="{{d.cls}}"><span>{{d.label}}</span><span class="mfp-widget-plan__meals"><sc-for list="{{d.meals}}" as="c"><span class="{{c}}"></span></sc-for></span></span></sc-for>
                 </div>
                 <p class="mfp-widget__meta">{{plan.next}}</p>
               </sc-if>
@@ -326,10 +333,11 @@ class Component extends DCLogic {
       ['guiaAlimentacao', 'Guia na aba Alimentação: 1 de 4 passos, mesmas contagens do guia do cardápio'],
       ['guiaSaude', 'Guia na aba Saúde: treino e plano feitos, 2 de 4'],
       ['andamento', '19:30 · dia em andamento: anéis parciais, 1 de 2 treinos, convite no topo da pilha'],
+      ['acimaDaMeta', '21:30 · Guilherme passou da meta: "Acima +150 kcal", sem vermelho'],
       ['treinoEmAndamento', '18:20 · Guilherme no meio do treino: "Voltar ao treino"'],
       ['feito', '21:30 · dia completo de todos: comemoração, vistos e sequência de 7 dias'],
       ['sequenciaZerada', 'Ontem não completou: sequência 0 e o recorde'],
-      ['erroSaude', 'O serviço de saúde não responde: só os widgets de saúde falham'],
+      ['erroSaude', 'O serviço de saúde não responde: falham os widgets de saúde, Dia completo e Sequência'],
       ['semConexao', 'Sem conexão: dados guardados com a hora'],
       ['carregando', 'Primeira abertura neste aparelho: espaços reservados']
     ];
@@ -361,7 +369,7 @@ class Component extends DCLogic {
       badge: !isNew && t.id === 'family' && state === 'andamento' ? '1' : '', badgeText: !isNew && t.id === 'family' && state === 'andamento' ? '1 convite falhou' : ''
     }));
 
-    const hour = { vazio: 9, guiaAlimentacao: 9, guiaSaude: 9, treinoEmAndamento: 18, feito: 21, sequenciaZerada: 12 }[state] || 19;
+    const hour = { vazio: 9, guiaAlimentacao: 9, guiaSaude: 9, treinoEmAndamento: 18, acimaDaMeta: 21, feito: 21, sequenciaZerada: 12 }[state] || 19;
     const greeting = (hour >= 5 && hour < 12 ? 'Bom dia' : (hour >= 12 && hour < 18 ? 'Boa tarde' : 'Boa noite')) + ', Guilherme';
 
     // RN-INI-PASSOS-004/005: guia por módulo com o SetupGuide; abre na primeira aba com passos por fazer
@@ -372,7 +380,7 @@ class Component extends DCLogic {
         check('Falar com o assistente', 'Nenhuma conversa ainda', 'Conversar', base + 'assistente-ia/Assistente/Assistente.dc.html', false)] },
       alimentacao: { label: 'Alimentação', title: 'Prepare a alimentação', steps: [
         check('Meta de cada adulto', '1 de 2 adultos', 'Calcular', food + 'MetaNutricional/MetaNutricional.dc.html', false),
-        check('Receitas por refeição', '4 de 9 receitas', 'Adicionar', food + 'Receitas/Receitas.dc.html', false),
+        check('Receitas por refeição', '4 de 7 receitas', 'Adicionar', food + 'Receitas/Receitas.dc.html', false),
         check('Gerar o primeiro cardápio', 'Nenhum cardápio ainda', 'Gerar', food + 'Cardapio/Cardapio.dc.html', false),
         check('Registrar a primeira refeição no diário', '1 refeição registrada', 'Registrar', food + 'Diario/Diario.dc.html', true)] },
       saude: { label: 'Saúde', title: 'Prepare os treinos e objetivos', steps: [
@@ -403,6 +411,8 @@ class Component extends DCLogic {
 
     // RN-INI-PAINEL-003: anel = consumido / meta; sem meta, refeições registradas
     const diaryBy = {
+      guiaAlimentacao: [[320, 2100], [null, 0]],
+      acimaDaMeta: [[2250, 2100], [1800, 1800], [null, 2]],
       andamento: [[1240, 2100], [1800, 1800], [null, 2]],
       treinoEmAndamento: [[1240, 2100], [1500, 1800], [null, 2]],
       feito: [[2050, 2100], [1790, 1800], [null, 4]],
@@ -415,12 +425,13 @@ class Component extends DCLogic {
     const members = diaryRows.map(([v, t], i) => {
       const p = people[i];
       const pct = v === null ? Math.round(t * 100 / 4) : Math.min(100, Math.round(v * 100 / t));
-      const meta = v === null ? t + ' refeições' : (pct >= 100 ? 'meta atingida' : pct + '%');
-      const complete = done || (state !== 'sequenciaZerada' && i === 1);
+      const meta = v === null ? t + (t === 1 ? ' refeição' : ' refeições') : (pct >= 100 ? 'meta atingida' : pct + '%');
+      const complete = done || (state !== 'sequenciaZerada' && state !== 'guiaAlimentacao' && i === 1);
       return { ...p, pct: pct + '%', meta, complete: complete ? 'true' : '', aria: p.name + ', ' + (v === null ? t + ' de 4 refeições' : fmt(v) + ' de ' + fmt(t) + ' calorias') + (complete ? ', dia completo' : '') };
     });
-    const diary = { has: !isNew && members.length ? 'true' : '', empty: isNew ? 'true' : '', done: done ? 'true' : '', members,
-      cls: 'mfp-widget mfp-widget--rect mfp-widget--alimentacao' + (isNew ? ' mfp-widget--empty' : '') + (done ? ' mfp-widget--done' : '') };
+    const diaryNew = !members.length;
+    const diary = { has: diaryNew ? '' : 'true', empty: diaryNew ? 'true' : '', done: done ? 'true' : '', members,
+      cls: 'mfp-widget mfp-widget--rect mfp-widget--alimentacao' + (diaryNew ? ' mfp-widget--empty' : '') + (done ? ' mfp-widget--done' : '') };
 
     // RN-INI-PAINEL-004 / RN-INI-RESUMO-003: cardápio de hoje, a próxima refeição em destaque
     const mealsAll = [['Café', 'Iogurte com granola'], ['Almoço', 'Frango ao curry com arroz'], ['Lanche', 'Banana com aveia'], ['Jantar', 'Salada de grão-de-bico']];
@@ -437,6 +448,7 @@ class Component extends DCLogic {
     const saudeNew = state === 'vazio' || state === 'guiaAlimentacao';
     const rowsBy = {
       andamento: [['18:00', ''], ['feito', 'done'], ['folga', '']],
+      acimaDaMeta: [['18:00', ''], ['feito', 'done'], ['folga', '']],
       treinoEmAndamento: [['em andamento', ''], ['feito', 'done'], ['folga', '']],
       feito: [['feito', 'done'], ['feito', 'done'], ['folga', '']],
       sequenciaZerada: [['18:00', ''], ['19:00', ''], ['folga', '']],
@@ -454,7 +466,7 @@ class Component extends DCLogic {
     // RN-INI-PAINEL-006: semana de segunda a domingo; um ponto por membro que treinou
     const g = people[0].color, m = people[1].color, l = people[2].color;
     const dotsBy = {
-      andamento: [[g, m], [m]], treinoEmAndamento: [[g, m], [m]], semConexao: [[g, m], [m]],
+      andamento: [[g, m], [m]], acimaDaMeta: [[g, m], [m]], treinoEmAndamento: [[g, m], [m]], semConexao: [[g, m], [m]],
       feito: [[g, m], [g, m]], sequenciaZerada: [[g, m], []], guiaSaude: [[], []]
     };
     const wd = dotsBy[state] || [[], []];
@@ -481,24 +493,25 @@ class Component extends DCLogic {
     const streak = {
       value: sn + (sn === 1 ? ' dia' : ' dias'),
       meta: son ? 'Hoje completo' : (state === 'sequenciaZerada' ? 'Recorde: 12 dias' : (isNew ? 'Complete o primeiro dia' : 'Complete hoje para chegar a ' + (sn + 1))),
-      foot: isNew ? '' : 'Família: ' + fam + ' de 7',
+      foot: isNew ? '' : 'Família: ' + fam + ' de 7 dias',
       pct: Math.min(100, Math.round(sn * 100 / 7)) + '%',
       aria: 'Sequência, ' + sn + ' dias' + (son ? ', hoje completo' : ''),
       cls: 'mfp-widget mfp-widget--circle mfp-widget--streak' + (son ? ' mfp-widget--done' : ' mfp-widget--off')
     };
 
     // RN-INI-PAINEL-013: resumo do dia de quem está usando (EnergySummaryCompact), primeiro item
-    const kcalBy = { andamento: 1240, treinoEmAndamento: 1240, erroSaude: 1240, semConexao: 1240, feito: 2050, sequenciaZerada: 620 };
+    const kcalBy = { guiaAlimentacao: 320, acimaDaMeta: 2250, andamento: 1240, treinoEmAndamento: 1240, erroSaude: 1240, semConexao: 1240, feito: 2050, sequenciaZerada: 620 };
     const meta = 2100, kcal = kcalBy[state] || 0;
     const macroDefs = [['carboidrato', 'C', 'Carboidrato', 250], ['proteina', 'P', 'Proteína', 140], ['gordura', 'G', 'Gordura', 70]];
     const macroUse = kcal / meta;
     const energy = {
-      has: 'true', value: Math.min(1, kcal / meta).toFixed(2),
+      // Sem meta de calorias o resumo não aparece (C04): família recém-criada
+      has: state === 'vazio' || state === 'guiaSaude' ? '' : 'true', value: Math.min(1, kcal / meta).toFixed(2),
       cls: 'mfp-energy-summary-compact',
       mainA: kcal > meta ? 'Acima' : 'Restam', mainN: kcal > meta ? '+' + fmt(kcal - meta) : fmt(meta - kcal),
       sub: fmt(kcal) + ' de ' + fmt(meta) + ' kcal',
       ringLabel: 'Consumido ' + fmt(kcal) + ' de ' + fmt(meta) + ' kcal',
-      aria: 'Seu resumo do dia: restam ' + fmt(Math.max(0, meta - kcal)) + ' kcal. Abrir o diário',
+      aria: 'Seu resumo do dia: ' + (kcal > meta ? fmt(kcal - meta) + ' kcal acima da meta' : 'restam ' + fmt(meta - kcal) + ' kcal') + '. Abrir o diário',
       macros: macroDefs.map(([k, short, name, g], i) => {
         const f = [1.04, 0.92, 1.0][i];
         const v = Math.round(g * macroUse * f);
@@ -509,7 +522,7 @@ class Component extends DCLogic {
     // RN-INI-PAINEL-008: widget Dia completo de quem está usando (refeições do cardápio + treino)
     const fullBy = {
       vazio: [0, 3, 'Registre 3 refeições'], guiaAlimentacao: [1, 3, 'Faltam 2 refeições'], guiaSaude: [0, 4, 'Faltam 3 refeições e o treino'],
-      andamento: [3, 5, 'Falta o jantar e o treino'], treinoEmAndamento: [3, 5, 'Falta o jantar e terminar o treino'],
+      acimaDaMeta: [4, 5, 'Falta o treino'], andamento: [3, 5, 'Falta o jantar e o treino'], treinoEmAndamento: [3, 5, 'Falta o jantar e terminar o treino'],
       erroSaude: [3, 5, 'Falta o jantar e o treino'], semConexao: [3, 5, 'Falta o jantar e o treino'],
       feito: [5, 5, 'Completo'], sequenciaZerada: [1, 5, 'Faltam 3 refeições e o treino']
     };
@@ -519,7 +532,7 @@ class Component extends DCLogic {
       cls: 'mfp-widget mfp-widget--circle' + (fd === ft ? ' mfp-widget--done' : '') };
 
     // RN-INI-PAINEL-014: cardápio da semana; ponto cheio = registrado por quem está usando, vazado = planejado
-    const loggedBy = { andamento: [4, 3], treinoEmAndamento: [4, 3], erroSaude: [4, 3], semConexao: [4, 3], feito: [4, 4], sequenciaZerada: [2, 1] };
+    const loggedBy = { acimaDaMeta: [4, 4], andamento: [4, 3], treinoEmAndamento: [4, 3], erroSaude: [4, 3], semConexao: [4, 3], feito: [4, 4], sequenciaZerada: [2, 1] };
     const lg = loggedBy[state];
     const planDays = ['S', 'T', 'Q', 'Q', 'S', 'S', 'D'].map((label, i) => {
       const n = lg ? (lg[i] || 0) : 0;
