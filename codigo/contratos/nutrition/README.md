@@ -1,9 +1,9 @@
 ---
 id: CODIGO-CONTRATOS-NUTRITION
 status: proposto
-deriva_de: [03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-alimentacao.md, ADR-0018, ADR-0046, ADR-0047]
+deriva_de: [03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-alimentacao.md, ADR-0018, ADR-0046, ADR-0047, ADR-0078]
 afeta: [servico-alimentacao, api-agente, app-android, app-ios, web-app]
-atualizado: 2026-12-12
+atualizado: 2026-12-22
 ---
 
 # contratos/nutrition
@@ -12,6 +12,7 @@ JSON Schema (draft 2020-12) dos commands, queries e eventos do `servico-alimenta
 
 - **Commands** (`commands/<Nome>.v1.json`): corpo do `POST`, `additionalProperties: false`; `x-contract` (rota, autorização, eventos, requisitos), `x-assistant` (`exposed`, `tool`, `confirmation`, `description`) e, quando o command devolve dados, `x-result`.
 - **Queries** (`queries/<Nome>.v1.json`): `params` (query string) e `result`.
+- **Ler a própria escrita** (ADR-0078, DEC-900): `read-scopes.json` diz os tipos de documento que cada query lê; toda query aceita `versions` e a de um item aceita `minVersion`.
 - **Eventos** (`events/<Nome>.v1.json`): campo `data` do envelope CloudEvents 1.0 (`type` = `mfp.nutrition.<Nome>.v1`), **sem** valores nutricionais, nomes de alimentos, metas nem restrições (dado de saúde, `RNF-PRIV-004`).
 - Unidades: valores por 100 g (sólido) ou 100 mL (líquido); quantidades na medida escolhida, convertidas pelo serviço (ADR-0047).
 - Validação: os 50 schemas passam no `check_schema` do draft 2020-12 (jsonschema, Python); compilar no Ajv 2020 do `@mfp/service-kit` quando o serviço for criado.

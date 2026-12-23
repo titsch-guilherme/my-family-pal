@@ -3,8 +3,10 @@ import type { BaseFoodView, FamilyFoodView } from '../../../domain/food-view.ts'
 import type { FamilyDirectory } from '../../../domain/members.ts';
 import {
   DirectoryConflictError,
+  REMOVED_FOR_GOOD,
   type BaseCatalogSource,
   type BaseSearch,
+  type DocProgress,
   type MirroredKind,
   type MirroredRecord,
   type ReadModel,
@@ -15,10 +17,11 @@ import type { DocumentClientLike } from './document-client.ts';
 
 const familyPk = (familyId: string) => `FAMILY#${familyId}`;
 const foodSk = (foodId: string) => `FOOD#${foodId}`;
-const recordSk = (kind: MirroredKind, id: string) => `${kind.toUpperCase()}#${id}`;
+const recordSk = (kind: 'food' | MirroredKind, id: string) => `${kind.toUpperCase()}#${id}`;
 const conditionFailed = (error: unknown) => (error as { name?: string }).name === 'ConditionalCheckFailedException';
 /** Tombstones of removed records leave the table on their own after a week (DynamoDB TTL on `expiresAt`). */
 const TOMBSTONE_TTL_S = 7 * 24 * 3600;
+const tombstoneExpiry = () => Math.floor(Date.now() / 1000) + TOMBSTONE_TTL_S;
 /** Partition of the base catalog in the write table (kept by operators / the load of RF-ALI-ALIMENTO-017). */
 export const BASE_PK = 'CATALOG#base';
 
@@ -42,7 +45,8 @@ const queryAll = async <T>(client: DocumentClientLike, table: string, pk: string
 };
 
 /**
- * Table `mfp-<env>-alimentacao-read`: PK `FAMILY#<id>`; SK `FOOD#<id>` (the view under `view`), `<KIND>#<id>` (copy
+ * Table `mfp-<env>-alimentacao-read`: PK `FAMILY#<id>`; SK `FOOD#<id>` (the view under `view`, or
+ * `deleted=true` once removed), `<KIND>#<id>` (copy
  * of a write record under `data`, written only if newer; a removal leaves `deleted=true`) and `DIRECTORY` (the
  * family directory under `directory`, optimistic `directoryVersion`; the command side reads it with ConsistentRead).
  */
@@ -57,13 +61,14 @@ export class DynamoReadModel implements ReadModel {
 
   async getFamilyFood(familyId: string, foodId: string) {
     const out = (await this.#client.send(new GetCommand({ TableName: this.#table, Key: { PK: familyPk(familyId), SK: foodSk(foodId) } }))) as
-      | { Item?: { view: FamilyFoodView } }
+      | { Item?: { view?: FamilyFoodView } }
       | undefined;
     return out?.Item?.view;
   }
 
   async listFamilyFoods(familyId: string) {
-    return (await queryAll<{ view: FamilyFoodView }>(this.#client, this.#table, familyPk(familyId), 'FOOD#', false)).map((i) => i.view);
+    const items = await queryAll<{ view?: FamilyFoodView; deleted?: boolean }>(this.#client, this.#table, familyPk(familyId), 'FOOD#', false);
+    return items.flatMap((i) => (i.view && !i.deleted ? [i.view] : []));
   }
 
   async putFamilyFoodIfNewer(view: FamilyFoodView): Promise<'applied' | 'skipped'> {
@@ -84,7 +89,22 @@ export class DynamoReadModel implements ReadModel {
   }
 
   async deleteFamilyFood(familyId: string, foodId: string) {
-    await this.#client.send(new DeleteCommand({ TableName: this.#table, Key: { PK: familyPk(familyId), SK: foodSk(foodId) } }));
+    await this.#client.send(
+      new PutCommand({ TableName: this.#table, Item: { PK: familyPk(familyId), SK: foodSk(foodId), version: REMOVED_FOR_GOOD, deleted: true, expiresAt: tombstoneExpiry() } }),
+    );
+  }
+
+  async progressOf(familyId: string, kind: 'food' | MirroredKind, id: string): Promise<DocProgress> {
+    const out = (await this.#client.send(
+      new GetCommand({
+        TableName: this.#table,
+        Key: { PK: familyPk(familyId), SK: recordSk(kind, id) },
+        ProjectionExpression: '#v, #d',
+        ExpressionAttributeNames: { '#v': 'version', '#d': 'deleted' },
+      }),
+    )) as { Item?: { version?: number; deleted?: boolean } } | undefined;
+    if (!out?.Item) return undefined;
+    return out.Item.deleted ? 'removed' : { version: Number(out.Item.version ?? 0) };
   }
 
   async getRecord<T>(familyId: string, kind: MirroredKind, id: string): Promise<T | undefined> {
@@ -128,7 +148,7 @@ export class DynamoReadModel implements ReadModel {
       await this.#client.send(
         new PutCommand({
           TableName: this.#table,
-          Item: { PK: familyPk(familyId), SK: recordSk(kind, id), entity: kind, id, version, deleted: true, expiresAt: Math.floor(Date.now() / 1000) + TOMBSTONE_TTL_S },
+          Item: { PK: familyPk(familyId), SK: recordSk(kind, id), entity: kind, id, version, deleted: true, expiresAt: tombstoneExpiry() },
           ConditionExpression: 'attribute_not_exists(PK) OR version <= :v',
           ExpressionAttributeValues: { ':v': version },
         }),
