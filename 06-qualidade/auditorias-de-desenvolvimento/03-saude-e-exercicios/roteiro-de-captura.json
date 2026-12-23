@@ -675,7 +675,9 @@
         "RF-SAU-TREINO-006",
         "RF-SAU-TREINO-010"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-TREINO-010:C09"
+      ],
       "descricao": "Criar plano: nome e modelo",
       "plataformas": [
         "web",
