@@ -19,35 +19,35 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 
 | Tipo | Artefato | Hash | Validado por |
 |---|---|---|---|
-| RF | `RF-SAU-EXECUCAO-015` | `01168bdd51de4939` | — |
-| Cenário | `Cartão Continuar` | `bb6a609675da4665` | — |
-| Cenário | `Onde não aparece` | `6af304f292a48be9` | — |
-| Cenário | `Descanso correndo` | `b3a67878a18ddaf3` | — |
-| Cenário | `Pausado` | `7ab237cb96bef09c` | — |
-| Cenário | `Tela larga` | `ad0485f10249bb2e` | — |
-| Cenário | `Sessão de outro membro` | `46eb3984ba3436d1` | — |
-| Cenário | `Leitor de tela` | `e1afa37463292873` | — |
-| Contrato | `codigo/contratos/health/queries/GetActiveWorkoutSession.v1.json` | `6f96ab9e4556e274` | — |
-| Tela | `saude-e-exercicios/Objetivos` | `d41b5bf0cb2d1786` | — |
-| Componente | `ActionDock` | `d67f7589857e9fd0` | — |
-| Componente | `Avatar` | `6401c9f0d21fa338` | — |
-| Componente | `Badge` | `ee6d5a9ea892e214` | — |
-| Componente | `Banner` | `ccded58ba9b878c6` | — |
-| Componente | `Button` | `14619664fcc3d575` | — |
-| Componente | `Checkbox` | `ea5728feccf3b51b` | — |
-| Componente | `Chip` | `7b4bc821aeb40fc0` | — |
-| Componente | `EmptyState` | `e81b481a75b072a7` | — |
-| Componente | `Field` | `d52ff7b13a7cc200` | — |
-| Componente | `IconButton` | `9f61e15a74322502` | — |
-| Componente | `ListItem` | `e28783b7588ad6d2` | — |
-| Componente | `NavigationRail` | `6018bfc482d1154d` | — |
-| Componente | `ProgressBar` | `0eee6fe36a1ffd6d` | — |
-| Componente | `SegmentedControl` | `7abe6fd2d73d2460` | — |
-| Componente | `SessionBar` | `ec1771b240ca363b` | — |
-| Componente | `Sheet` | `3bc0c698c67722db` | — |
-| Componente | `Snackbar` | `40edabe787a2d1cc` | — |
-| Componente | `TabBar` | `09a5d97222cbf08e` | — |
-| Componente | `TopBar` | `b587f4f3dccd38b7` | — |
+| RF | `RF-SAU-EXECUCAO-015` | `01168bdd51de4939` | E1 |
+| Cenário | `Cartão Continuar` | `bb6a609675da4665` | E1 |
+| Cenário | `Onde não aparece` | `6af304f292a48be9` | E1 |
+| Cenário | `Descanso correndo` | `b3a67878a18ddaf3` | E1 |
+| Cenário | `Pausado` | `7ab237cb96bef09c` | E1 |
+| Cenário | `Tela larga` | `ad0485f10249bb2e` | E1 |
+| Cenário | `Sessão de outro membro` | `46eb3984ba3436d1` | E1 |
+| Cenário | `Leitor de tela` | `e1afa37463292873` | E1 |
+| Contrato | `codigo/contratos/health/queries/GetActiveWorkoutSession.v1.json` | `6f96ab9e4556e274` | E1 |
+| Tela | `saude-e-exercicios/Objetivos` | `d41b5bf0cb2d1786` | E1 |
+| Componente | `ActionDock` | `d67f7589857e9fd0` | E1 |
+| Componente | `Avatar` | `6401c9f0d21fa338` | E1 |
+| Componente | `Badge` | `ee6d5a9ea892e214` | E1 |
+| Componente | `Banner` | `ccded58ba9b878c6` | E1 |
+| Componente | `Button` | `14619664fcc3d575` | E1 |
+| Componente | `Checkbox` | `ea5728feccf3b51b` | E1 |
+| Componente | `Chip` | `7b4bc821aeb40fc0` | E1 |
+| Componente | `EmptyState` | `e81b481a75b072a7` | E1 |
+| Componente | `Field` | `d52ff7b13a7cc200` | E1 |
+| Componente | `IconButton` | `9f61e15a74322502` | E1 |
+| Componente | `ListItem` | `e28783b7588ad6d2` | E1 |
+| Componente | `NavigationRail` | `6018bfc482d1154d` | E1 |
+| Componente | `ProgressBar` | `0eee6fe36a1ffd6d` | E1 |
+| Componente | `SegmentedControl` | `7abe6fd2d73d2460` | E1 |
+| Componente | `SessionBar` | `ec1771b240ca363b` | E1 |
+| Componente | `Sheet` | `3bc0c698c67722db` | E1 |
+| Componente | `Snackbar` | `40edabe787a2d1cc` | E1 |
+| Componente | `TabBar` | `09a5d97222cbf08e` | E1 |
+| Componente | `TopBar` | `b587f4f3dccd38b7` | E1 |
 
 ## 1. Critérios de aceite → testes
 
@@ -101,6 +101,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 
 | Rodada | Data | Artefatos alterados | Critérios reexecutados | Sem impacto (motivo) | Execução |
 |---|---|---|---|---|---|
+| V1 | 2026-12-23 | validação inicial | C01, C02, C03, C04, C05, C06, C07 | — | E1 |
 
 ## 5. Critérios retirados
 

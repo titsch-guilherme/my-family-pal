@@ -35,7 +35,7 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 | ProgressChart | [ProgressChart/web-app.md](../../00-design-system/ProgressChart/web-app.md) | a fazer | pronta |
 | RestTimer | [RestTimer/web-app.md](../../00-design-system/RestTimer/web-app.md) | a fazer | pronta |
 | SegmentedControl | [SegmentedControl/web-app.md](../../00-design-system/SegmentedControl/web-app.md) | a fazer | pronta |
-| SessionBar | [SessionBar/web-app.md](../../00-design-system/SessionBar/web-app.md) | a fazer | pronta |
+| SessionBar | [SessionBar/web-app.md](../../00-design-system/SessionBar/web-app.md) | implementada | pronta |
 | SetRow | [SetRow/web-app.md](../../00-design-system/SetRow/web-app.md) | a fazer | pronta |
 | Sheet | [Sheet/web-app.md](../../00-design-system/Sheet/web-app.md) | a atualizar | pronta |
 | Snackbar | [Snackbar/web-app.md](../../00-design-system/Snackbar/web-app.md) | em implementação | pronta |
