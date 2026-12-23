@@ -104,6 +104,10 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.myfamilypal.core.designsystem.theme.MfpTheme
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.layout.boundsInWindow
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.platform.LocalDensity
 
 // Banner, Checkbox, EmptyState, Field, Dialog, Sheet e Snackbar (05-design/design-system/componentes/3-aprovado).
 
@@ -730,7 +734,17 @@ data class MfpSnackbarVisuals(
  */
 @Composable
 fun MfpSnackbarHost(state: SnackbarHostState, modifier: Modifier = Modifier) {
-    SnackbarHost(state, modifier.padding(horizontal = 16.dp)) { data -> MfpSnackbar(data) }
+    // The prototypes (`proto-snackbar`) centre the snackbar on the window, not on the pane beside the rail or the
+    // sidebar (DEC-751): the host shifts by the distance between its centre and the window's.
+    val windowCentre = with(LocalDensity.current) { LocalConfiguration.current.screenWidthDp.dp.toPx() } / 2f
+    var shift by remember { mutableFloatStateOf(0f) }
+    SnackbarHost(
+        state,
+        modifier
+            .onGloballyPositioned { shift = windowCentre - it.boundsInWindow().center.x }
+            .graphicsLayer { translationX = shift }
+            .padding(horizontal = 16.dp),
+    ) { data -> MfpSnackbar(data) }
 }
 
 @Composable
