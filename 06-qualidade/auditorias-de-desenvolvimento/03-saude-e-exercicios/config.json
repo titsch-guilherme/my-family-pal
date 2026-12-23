@@ -210,116 +210,6 @@
       "regra": "métrica da fonte DM Sans no iOS (texto 1 a 1,5 pt mais baixo ou mais alto que no protótipo), sem correção local"
     },
     {
-      "arquivo": "web-treinos-plano-acoes-plano-compact.png",
-      "tela": "TreinosPlano",
-      "estado": "acoesPlano",
-      "tamanho": "compact",
-      "tema": "claro",
-      "decisao": "DEC-811",
-      "prototipo_hash": "9c96232036b594bf",
-      "aderencia": 0.8132,
-      "regioes": []
-    },
-    {
-      "arquivo": "web-treinos-plano-planos-compact.png",
-      "tela": "TreinosPlano",
-      "estado": "planos",
-      "tamanho": "compact",
-      "tema": "claro",
-      "decisao": "DEC-811",
-      "prototipo_hash": "9c96232036b594bf",
-      "aderencia": 0.9195,
-      "regioes": [
-        {
-          "tipo": "a mais",
-          "area": 0.1103,
-          "x": 0.062,
-          "y": 0.863,
-          "w": 0.923,
-          "h": 0.133
-        }
-      ]
-    },
-    {
-      "arquivo": "web-treinos-plano-planos-expanded.png",
-      "tela": "TreinosPlano",
-      "estado": "planos",
-      "tamanho": "expanded",
-      "tema": "claro",
-      "decisao": "DEC-811",
-      "prototipo_hash": "9c96232036b594bf",
-      "aderencia": 0.9095,
-      "regioes": [
-        {
-          "tipo": "a mais",
-          "area": 0.062,
-          "x": 0.18,
-          "y": 0.865,
-          "w": 0.719,
-          "h": 0.104
-        },
-        {
-          "tipo": "a mais",
-          "area": 0.0503,
-          "x": 0.18,
-          "y": 0.781,
-          "w": 0.719,
-          "h": 0.083
-        }
-      ]
-    },
-    {
-      "arquivo": "web-treinos-plano-arquivar-plano-compact.png",
-      "tela": "TreinosPlano",
-      "estado": "arquivarPlano",
-      "tamanho": "compact",
-      "tema": "claro",
-      "decisao": "DEC-811",
-      "prototipo_hash": "9c96232036b594bf",
-      "aderencia": 0.9511,
-      "regioes": [
-        {
-          "tipo": "a mais",
-          "area": 0.0434,
-          "x": 0.082,
-          "y": 0.853,
-          "w": 0.8,
-          "h": 0.095
-        }
-      ]
-    },
-    {
-      "arquivo": "web-treinos-plano-excluir-plano-compact.png",
-      "tela": "TreinosPlano",
-      "estado": "excluirPlano",
-      "tamanho": "compact",
-      "tema": "claro",
-      "decisao": "DEC-811",
-      "prototipo_hash": "9c96232036b594bf",
-      "aderencia": 0.9505,
-      "regioes": [
-        {
-          "tipo": "a mais",
-          "area": 0.0434,
-          "x": 0.082,
-          "y": 0.853,
-          "w": 0.8,
-          "h": 0.095
-        }
-      ]
-    },
-    {
-      "arquivo": "web-treinos-plano-sem-plano-compact.png",
-      "tela": "TreinosPlano",
-      "estado": "semPlano",
-      "tamanho": "compact",
-      "tema": "claro",
-      "decisao": "DEC-811",
-      "prototipo_hash": "9c96232036b594bf",
-      "aderencia": 0.8273,
-      "regioes": []
-    },
-    {
       "arquivo": "ios-execucao-treino-peso-corporal-compact-nativo.png",
       "tela": "ExecucaoTreino",
       "estado": "pesoCorporal",
@@ -587,6 +477,14 @@
         "C03"
       ],
       "motivo": "Muda quem vê ou pode fazer a ação, não o desenho: a tela é a mesma dos outros cenários do RF, sem estado próprio no protótipo. Provada em teste unitário ou mockado."
+    },
+    {
+      "rf": "RF-SAU-TREINO-007",
+      "criterios": [
+        "C05",
+        "C06"
+      ],
+      "motivo": "Regra de data e de sessão aberta sem desenho próprio: a folha é a do C04 e a tela é a mesma dos outros cenários do RF. Provada em teste unitário ou mockado."
     },
     {
       "rf": "RF-SAU-TREINO-008",

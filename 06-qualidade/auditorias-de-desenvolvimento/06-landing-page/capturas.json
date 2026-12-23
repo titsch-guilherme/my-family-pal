@@ -382,14 +382,61 @@
       "rfs": [
         "RF-LND-INEXISTENTE-001"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-LND-INEXISTENTE-001:C01",
+        "RF-LND-INEXISTENTE-001:C02"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Endereço inexistente",
       "roteiro": "pagina-nao-encontrada",
-      "dados": "landing local com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "53b7072",
-      "capturado_em": "2026-12-11T12:40:41",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3300: servidor desta worktree (pid 828)",
+      "sha": "470c76ed2",
+      "capturado_em": "2026-12-23T18:38:42",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-pagina-nao-encontrada-en-us-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Landing404",
+      "estado": "en-US",
+      "rfs": [
+        "RF-LND-INEXISTENTE-001"
+      ],
+      "criterios": [
+        "RF-LND-INEXISTENTE-001:C01",
+        "RF-LND-INEXISTENTE-001:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Endereço inexistente sem prefixo: 404 em en-US",
+      "roteiro": "pagina-nao-encontrada-en-us",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3300: servidor desta worktree (pid 828)",
+      "sha": "470c76ed2",
+      "capturado_em": "2026-12-23T18:38:47",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-pagina-nao-encontrada-en-us-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Landing404",
+      "estado": "en-US",
+      "rfs": [
+        "RF-LND-INEXISTENTE-001"
+      ],
+      "criterios": [
+        "RF-LND-INEXISTENTE-001:C01",
+        "RF-LND-INEXISTENTE-001:C02"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Endereço inexistente sem prefixo: 404 em en-US",
+      "roteiro": "pagina-nao-encontrada-en-us",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3300: servidor desta worktree (pid 828)",
+      "sha": "470c76ed2",
+      "capturado_em": "2026-12-23T18:38:50",
       "origem": "playwright"
     },
     {
@@ -401,14 +448,17 @@
       "rfs": [
         "RF-LND-INEXISTENTE-001"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-LND-INEXISTENTE-001:C01",
+        "RF-LND-INEXISTENTE-001:C02"
+      ],
       "tamanho": "large",
       "tema": "claro",
       "descricao": "Endereço inexistente",
       "roteiro": "pagina-nao-encontrada",
-      "dados": "landing local com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "53b7072",
-      "capturado_em": "2026-12-11T12:40:43",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3300: servidor desta worktree (pid 828)",
+      "sha": "470c76ed2",
+      "capturado_em": "2026-12-23T18:38:45",
       "origem": "playwright"
     },
     {
@@ -1052,5 +1102,5 @@
       "origem": "playwright"
     }
   ],
-  "atualizado": "2026-12-17T00:21:21"
+  "atualizado": "2026-12-23T18:38:50"
 }

@@ -7,8 +7,8 @@ rf: RF-SAU-TREINO-015
 componente: servico-saude
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/treinos/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [servico-saude]
-base: 7886db1ba8b4f90c
-atualizado: 2026-12-20
+base: da3de80ffb61a9eb
+atualizado: 2026-12-23
 ---
 
 # RF-SAU-TREINO-015 · servico-saude — Descanso por exercício e duração estimada do treino
@@ -50,7 +50,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Regra | Texto |
 |---|---|
-| `RN-SAU-TREINO-015` | **Descanso e duração estimada:** cada exercício do treino tem descanso entre séries (0 a 600 s; padrão 90 s). Duração estimada = soma, em cada série, de 3 s por repetição (ou a duração da série) + o descanso, + 60 s de troca por exercício, arredondada para minutos; num superset, o descanso somado entra uma vez por rodada (`RN-SAU-TREINO-013`). Duração informada à mão (`RN-SAU-TREINO-001`) prevalece sobre a calculada. |
+| `RN-SAU-TREINO-015` | **Descanso e duração estimada:** cada exercício do treino tem descanso entre séries (0 a 600 s; padrão 90 s). Um exercício novo no treino entra com 3 séries de 12 repetições, ou de 60 s quando o registro é por tempo, nas três plataformas (DEC-645). Duração estimada = soma, em cada série, de 3 s por repetição (ou a duração da série) + o descanso, + 60 s de troca por exercício, arredondada para minutos; num superset, o descanso somado entra uma vez por rodada (`RN-SAU-TREINO-013`). Duração informada à mão (`RN-SAU-TREINO-001`) prevalece sobre a calculada. |
 
 Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/03-saude-e-exercicios/capacidades/treinos/regras-de-negocio/README.md).
 
@@ -84,7 +84,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RF | `RF-SAU-TREINO-015` | `7ac068380920b409` |
 | Cenário | `Descanso padrão` | `74e86adca72f51e0` |
 | Cenário | `Duração estimada` | `c85d5ad333fd3c12` |
-| RN | `RN-SAU-TREINO-015` | `215bea775e6448ce` |
+| RN | `RN-SAU-TREINO-015` | `cedce0ae4d1c05d0` |
 | Contrato | `codigo/contratos/health/commands/CreateWorkout.v1.json` | `041a970cae0c4ee1` |
 | Contrato | `codigo/contratos/health/commands/UpdateWorkout.v1.json` | `a7987878361d79fe` |
 | Contrato | `codigo/contratos/health/queries/GetWorkout.v1.json` | `4f55a7eacd4faec3` |
@@ -105,3 +105,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-12 | status a fazer → implementada |  |
 | 2026-12-16 | base alterada; status implementada → a atualizar | Contrato `codigo/contratos/health/commands/CreateWorkout.v1.json` (defd01bc→041a970c); Contrato `codigo/contratos/health/commands/UpdateWorkout.v1.json` (c4869c53→a7987878); Contrato `codigo/contratos/health/queries/GetWorkout.v1.json` (fa09d1d5→c92f9293) |
 | 2026-12-20 | base alterada | Contrato `codigo/contratos/health/queries/GetWorkout.v1.json` (c92f9293→4f55a7ea) |
+| 2026-12-23 | base alterada | RN `RN-SAU-TREINO-015` (215bea77→cedce0ae) |
