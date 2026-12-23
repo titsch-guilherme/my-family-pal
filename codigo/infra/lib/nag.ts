@@ -80,6 +80,9 @@ const byStack: Record<string, Ack[]> = {
     { id: 'AwsSolutions-COG2', reason: 'No MFA in the sign-in of ADR-0015 and ADR-0071 (Google federated, or e-mail and password).' },
     { id: 'AwsSolutions-COG8', reason: 'Essentials feature plan (PQ-061): Plus threat protection is a product and cost decision, not made yet.' },
   ],
+  'backoffice-identity': [
+    { id: 'AwsSolutions-COG8', reason: 'Essentials feature plan: Plus threat protection is open question 2 of ADR-0060, a cost decision not made yet.' },
+  ],
   preview: [
     ...CDK_CUSTOM_RESOURCES,
     {
