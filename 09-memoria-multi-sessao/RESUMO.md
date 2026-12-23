@@ -71,7 +71,7 @@ Detalhe e próximo passo de cada um no arquivo da thread dona, na branch `claude
 | Nomes dos alimentos em pt-BR (CAR-02) | PR 315 (rascunho); visual do Android em `claude/visual-02-android-u09xzi` | Atender os feedbacks da alimentação | Terminar o visual do Android, portão e merge |
 | Alimentação nos apps: Trocar, Comi o planejado, unidades e meta sugerida | Web na `main` | Atender os feedbacks da alimentação | Android e iPhone |
 | ALI-02, ALI-04 e ALI-06, e receitas do app (CAR-04) | Requisitos r18 e r19 na `main` | Atender os feedbacks da alimentação | Código. A planilha do CAR-04 não está no repositório e vai ser pedida de novo |
-| Início em widgets e guia por módulo (INI-01, INI-02) | r11 aprovada (DEC-315) e serviço da alimentação com versões (PR 412) na `main`; correção da DIV-210 no web em `claude/project-thread-nsuuc3` | Redesenhar o Início em widgets | Jornada web 07/01 no app publicado; depois as consultas de Saúde e de Alimentação do Início e o painel no web |
+| Início em widgets e guia por módulo (INI-01, INI-02) | r11 aprovada (DEC-315) e serviço da alimentação com versões (PR 412) na `main`; DIV-210 corrigida e provada no app publicado (PRs 413 e 422) | Redesenhar o Início em widgets | "De quem são" sem o dependente recém-criado, achado na jornada web 00/01; depois as consultas de Saúde e de Alimentação do Início e o painel no web |
 | Esqueleto nas telas que faltam (DAD-01) | Base na `main` (PR 256) | Cada módulo | Aplicar ao mexer em cada tela |
 
 **Números livres no congelamento:** ADR-0085 (o 0083 foi recusado e o 0084 está em uso). A DEC mais alta na `main` é a DEC-932, mas as faixas são por thread; peça a sua ao coordenador (DEC-672). PQ até PQ-414 na `main` (a r10 do 07 usa PQ-415 a PQ-420 na branch dela).
