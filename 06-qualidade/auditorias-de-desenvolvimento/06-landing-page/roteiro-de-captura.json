@@ -253,7 +253,10 @@
       "rfs": [
         "RF-LND-INEXISTENTE-001"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-LND-INEXISTENTE-001:C01",
+        "RF-LND-INEXISTENTE-001:C02"
+      ],
       "descricao": "Endereço inexistente",
       "plataformas": [
         "web"
@@ -264,6 +267,30 @@
           "compact",
           "large"
         ]
+      }
+    },
+    {
+      "id": "pagina-nao-encontrada-en-us",
+      "tela": "Landing404",
+      "estado": "en-US",
+      "rfs": [
+        "RF-LND-INEXISTENTE-001"
+      ],
+      "criterios": [
+        "RF-LND-INEXISTENTE-001:C01",
+        "RF-LND-INEXISTENTE-001:C02"
+      ],
+      "descricao": "Endereço inexistente sem prefixo: 404 em en-US",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "/page-that-does-not-exist",
+        "tamanhos": [
+          "compact",
+          "large"
+        ],
+        "idioma": "en-US"
       }
     },
     {

@@ -1,8 +1,8 @@
 // One use case per user intention (01-identidade-e-familia). They normalize input, keep the client-side
 // rules the screens need (names, switching family) and delegate to the gateway; the service decides.
 
-import type { FamilyGateway } from '../domain/family-gateway.ts';
-import { CURRENT_TERMS_VERSION, isValidName, normalizeName, type MemberRole } from '../domain/family.ts';
+import type { Call, FamilyGateway } from '../domain/family-gateway.ts';
+import { CURRENT_TERMS_VERSION, isInviteToken, isValidName, normalizeName, type InvitePreview, type MemberRole } from '../domain/family.ts';
 
 export class InvalidNameError extends Error {
   constructor() {
@@ -24,7 +24,8 @@ export function createFamilyUseCases(gateway: FamilyGateway) {
       members: gateway.listMembers,
       memberProfile: gateway.getMemberProfile,
       pendingInvites: gateway.listPendingInvites,
-      invitePreview: gateway.getInvitePreview,
+      /** RF-IDF-CONVITE-011: a token outside the contract format would be a 400; for the person it is an unavailable invite. */
+      invitePreview: async (token: string, call?: Call): Promise<InvitePreview> => (isInviteToken(token) ? gateway.getInvitePreview(token, call) : { state: 'unavailable' }),
       inviteShareLink: gateway.getInviteShareLink,
     },
     /** RF-IDF-FAMILIA-001 */

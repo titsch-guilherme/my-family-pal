@@ -1529,6 +1529,46 @@ importers:
         specifier: 5.1.2
         version: 5.1.2(@types/node@26.6.11)(jsdom@31.0.1(@noble/hashes@1.8.0))(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.4.2)(terser@5.51.4))
 
+  servicos/api-agente:
+    dependencies:
+      '@aws-sdk/client-dynamodb':
+        specifier: 3.1185.0
+        version: 3.1185.0
+      '@aws-sdk/lib-dynamodb':
+        specifier: 3.1185.0
+        version: 3.1185.0(@aws-sdk/client-dynamodb@3.1185.0)
+      '@mfp/contracts':
+        specifier: workspace:*
+        version: link:../../contratos
+      '@mfp/service-kit':
+        specifier: workspace:*
+        version: link:../../pacotes/service-kit
+      aws-jwt-verify:
+        specifier: 5.2.1
+        version: 5.2.1
+      fastify:
+        specifier: 5.12.8
+        version: 5.12.8
+    devDependencies:
+      '@types/node':
+        specifier: 26.6.11
+        version: 26.6.11
+      ajv:
+        specifier: 8.20.0
+        version: 8.20.0
+      ajv-formats:
+        specifier: 3.0.1
+        version: 3.0.1(ajv@8.20.0)
+      esbuild:
+        specifier: 0.28.2
+        version: 0.28.2
+      typescript:
+        specifier: 7.0.2
+        version: 7.0.2
+      vitest:
+        specifier: 5.1.2
+        version: 5.1.2(@types/node@26.6.11)(jsdom@31.0.1(@noble/hashes@1.8.0))(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.4.2)(terser@5.51.4))
+
   servicos/servicos-cqrs/_template-servico/command-side:
     dependencies:
       '@aws-sdk/client-dynamodb':
@@ -3300,6 +3340,10 @@ packages:
     resolution: {integrity: sha512-Cj6iGj/lVCf8iSFNZeSjpTbh42yO1uINg9pSYcBJ3wfTwWRk0xQGu2YAi/iON+RWEWGJlJNT+TNewBx05Wd9Sw==}
     engines: {node: '>= 18.0.0'}
     hasBin: true
+
+  aws-jwt-verify@5.2.1:
+    resolution: {integrity: sha512-J+buA4M+qvQDk58WXFBLkDodkEX3DDL1ac5XFQPW3opxAsaLXYu5hYnlSHsaBRDBUXBAn695kE/cw/mdyJKwJg==}
+    engines: {node: '>=18.0.0'}
 
   aws-rum-web@3.2.1:
     resolution: {integrity: sha512-DBMYmZPBfCtK1ikXjGP5OE9yqiOymtHibn6BO3IFzK91td2tflYaq3ecjv+FDmai6uPXjjF7xjmdhK7gvVoa9A==}
@@ -6306,6 +6350,8 @@ snapshots:
       constructs: 10.8.1
 
   aws-cdk@2.1149.0: {}
+
+  aws-jwt-verify@5.2.1: {}
 
   aws-rum-web@3.2.1:
     dependencies:
