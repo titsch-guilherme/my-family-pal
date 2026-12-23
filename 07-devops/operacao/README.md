@@ -75,6 +75,8 @@ Prova que a passkey sozinha satisfaz o MFA obrigatório, com o autenticador de r
 4. Numa janela anônima, repetir o endereço do passo 1 e entrar só com a passkey. **Passa** se voltar com `?code=` sem pedir o código do autenticador.
 5. Noutra janela anônima, entrar com a senha. **Passa** se pedir o código do autenticador e só então voltar.
 
+A senha provisória vale 72 horas. Vencida, reenviar com `aws cognito-idp admin-create-user --user-pool-id <UserPoolId> --username <e-mail> --message-action RESEND --profile mfp-dev`; um deploy novo não a renova.
+
 O resultado, com data, vai para o ADR-0060. Se o passo 4 falhar, vale o plano B do §8, que é decisão do responsável.
 
 ## 4. Backups e recuperação
