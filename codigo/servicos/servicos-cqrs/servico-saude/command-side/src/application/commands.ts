@@ -11,6 +11,7 @@ import * as sessions from '../domain/sessions.ts';
 import { finishSummary } from '../domain/summary.ts';
 import { versionsOf } from '../domain/versions.ts';
 import { Work, type Change } from '../domain/work.ts';
+import { logPlansInForce } from '../domain/plan-log.ts';
 import * as workouts from '../domain/workouts.ts';
 import {
   ConcurrentUpdateError,
@@ -137,6 +138,7 @@ const run = async <R>(deps: CommandDeps, envelope: CommandEnvelope, plan: Plan<R
     const docs = (await plan.load(deps.repo)).filter((d): d is AnyDoc => d !== undefined);
     const work = new Work({ now: deps.clock.now(), timeZone: envelope.timeZone, newId: () => deps.ids.next() }, plan.familyId, docs);
     const result = plan.apply(work, directory as FamilyDirectory, member);
+    logPlansInForce(work);
     const change = work.change();
     const answer = plan.result(result);
     const versions = versionsOf(change);
@@ -170,16 +172,22 @@ type Fam = { readonly familyId: string };
 /** Custom exercises of the family (looked up by the rules as part of the library). */
 const customs = (repo: HealthRepository, familyId: string) => repo.list(familyId, 'EXERCISE', null);
 
+/** The plans of a member and the log of which one was in force (`logPlansInForce`). */
+const plansOf = async (repo: HealthRepository, familyId: string, memberId: string) => [
+  ...(await repo.list(familyId, 'PLAN', memberId)),
+  await repo.get(familyId, 'PLANLOG', memberId),
+];
+
 /** Documents of a member a session or a plan change may touch. */
 const memberWorkoutState = async (repo: HealthRepository, familyId: string, memberId: string) => [
   ...(await repo.list(familyId, 'WORKOUT', memberId)),
-  ...(await repo.list(familyId, 'PLAN', memberId)),
+  ...(await plansOf(repo, familyId, memberId)),
 ];
 
 /** The plan and the other plans of its member (the plan rules look at the active one). */
 const planState = async (repo: HealthRepository, familyId: string, planId: string) => {
   const plan = await repo.get(familyId, 'PLAN', planId);
-  return plan ? [plan, ...(await repo.list(familyId, 'PLAN', plan.memberId as string))] : [plan];
+  return plan ? [plan, ...(await plansOf(repo, familyId, plan.memberId))] : [plan];
 };
 
 const memberProgress = async (repo: HealthRepository, familyId: string, memberId: string) => [
@@ -286,7 +294,7 @@ export const createCommandHandlers = (deps: CommandDeps) => {
         familyId: body.familyId,
         load: async (r) => {
           const workout = await r.get(body.familyId, 'WORKOUT', body.workoutId);
-          return workout ? [workout, ...(await r.list(body.familyId, 'PLAN', workout.memberId))] : [];
+          return workout ? [workout, ...(await plansOf(r, body.familyId, workout.memberId))] : [];
         },
         apply: (work, dir, actor) => workouts.deleteWorkout(work, dir, actor, body.workoutId),
         aggregateId: (r) => r.workoutId,
@@ -311,7 +319,7 @@ export const createCommandHandlers = (deps: CommandDeps) => {
         load: async (r) => {
           const source = body.scope === 'workout' ? await r.get(body.familyId, 'WORKOUT', body.sourceId) : await r.get(body.familyId, 'PLAN', body.sourceId);
           const sourceState = source ? await memberWorkoutState(r, body.familyId, source.memberId as string) : [];
-          return [source, ...sourceState, ...(await r.list(body.familyId, 'PLAN', body.targetMemberId))];
+          return [source, ...sourceState, ...(await plansOf(r, body.familyId, body.targetMemberId))];
         },
         apply: (work, dir, actor) => workouts.copyWorkout(work, dir, actor, body.scope, body.sourceId, body.targetMemberId),
         // The copy is the new aggregate: the plan (scope plan) or the workout (scope workout).

@@ -10,6 +10,8 @@ import type {
   Goal,
   HealthProfile,
   Plan,
+  PlanLog,
+  PlanPeriod,
   ProgressEntry,
   Session,
   SessionExercise,
@@ -114,6 +116,9 @@ export const plan = (id: string, memberId: string, extra: Partial<Plan>): Plan =
   copiedFrom: null,
   ...extra,
 });
+
+/** Plans in force over time of a member, as the command side logs them. */
+export const planLog = (memberId: string, periods: PlanPeriod[]): PlanLog => ({ ...base('PLANLOG', memberId, memberId), memberId, periods });
 
 /** Sets done: `[load, reps]` pairs (load `null` for bodyweight). */
 export const sets = (performedAt: string, ...values: Array<[number | null, number]>): SessionSet[] =>
@@ -251,6 +256,7 @@ const eventFor = (doc: AnyDoc): [string, Record<string, unknown>] => {
     case 'GOAL': return ['GoalCreated', { goalId: doc.id, memberId: doc.memberId }];
     case 'ENTRY': return ['ProgressRecorded', { entryId: doc.id, memberId: doc.memberId }];
     case 'ASSESSMENT': return ['BodyAssessmentRecorded', { assessmentId: doc.id, memberId: doc.memberId, entryIds: doc.entryIds }];
+    case 'PLANLOG': return ['WorkoutPlanSet', { planId: 'none', memberId: doc.memberId, deactivatedPlanId: null }];
     case 'VIDEO': return ['ExerciseVideoSet', { exerciseId: doc.id }];
     case 'PROFILE': return ['HealthProfileUpdated', { memberId: doc.memberId, updatedBy: doc.updatedBy, updatedAt: doc.updatedAt }];
   }

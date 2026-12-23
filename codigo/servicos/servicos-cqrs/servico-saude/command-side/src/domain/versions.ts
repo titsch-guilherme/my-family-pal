@@ -15,16 +15,19 @@ export interface DocVersion {
  */
 export const versionedId = (kind: DocKind, id: string): string => `${kind.toLowerCase()}/${id}`;
 
-/** Write-side only documents the projection never copies (the marker of the session in progress). */
-const NOT_PROJECTED: ReadonlySet<DocKind> = new Set<DocKind>(['ACTIVE']);
+/**
+ * Not answered: the marker of the session in progress, which the projection never copies, and the log of the plans in
+ * force, which the projector copies before the plan it follows (who waits for the plan has the log too, DEC-318).
+ */
+const NOT_ANSWERED: ReadonlySet<DocKind> = new Set<DocKind>(['ACTIVE', 'PLANLOG']);
 
 /**
  * Each document the change wrote with the version it reached, and each one it removed with the version after the last
  * one read (the projection keeps a removal as a tombstone, which satisfies any version: ids are never reused).
  */
 export const versionsOf = (change: Change): DocVersion[] => [
-  ...change.puts.filter((doc) => !NOT_PROJECTED.has(doc.kind)).map((doc) => ({ aggregateId: versionedId(doc.kind, doc.id), version: doc.version })),
+  ...change.puts.filter((doc) => !NOT_ANSWERED.has(doc.kind)).map((doc) => ({ aggregateId: versionedId(doc.kind, doc.id), version: doc.version })),
   ...change.deletes
-    .filter((ref) => !NOT_PROJECTED.has(ref.kind))
+    .filter((ref) => !NOT_ANSWERED.has(ref.kind))
     .map((ref) => ({ aggregateId: versionedId(ref.kind, ref.id), version: (change.expected.find((e) => e.kind === ref.kind && e.id === ref.id)?.version ?? 0) + 1 })),
 ];
