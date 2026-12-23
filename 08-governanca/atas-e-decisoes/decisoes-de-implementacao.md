@@ -3,7 +3,7 @@ id: GOV-DECISOES-DE-IMPLEMENTACAO
 status: proposto
 deriva_de: [AGENTS.md, 08-governanca/atas-e-decisoes/2026-12-11-analise-vai-e-volta-modulos-01-e-06.md]
 afeta: [.claude/skills, 05-design, 06-qualidade/auditorias-de-desenvolvimento, 11-especificacoes, codigo/apps]
-atualizado: 2026-12-18
+atualizado: 2026-12-23
 ---
 
 # Decisões de implementação
@@ -345,6 +345,7 @@ Registro único das decisões que o responsável toma **durante a implementaçã
 | DEC-949 | 2026-12-23 | **MCP para membros só com o Google, e E2E próprio para o MCP e para o assistente.** (1) O login por e-mail e senha fica fora do MCP: vale o que a DEC-948 já dizia. (2) As definições de qualidade passam a cobrir o MCP e o assistente testados de ponta a ponta sem o app, com a forma de executar registrada num ADR e ligada aos requisitos do módulo 04. O conteúdo do ADR e das tabelas de casos é aprovado na rodada r12 | ADR-0085 (proposto); `06-qualidade`; módulo 04 | Guilherme, thread "Continuar o MCP para membros no Air", 2026-12-23 02:45 UTC ("pode desconsiderar o email e senha, mas vamos ajustar as definicoes na pasta de qualidade e tambem definir como executar os E2E e fazer uma ADR sobre isso e rastrear nos reqs do assistente") | vigente | perene |
 | DEC-950 | 2026-12-22 | (Faixa DEC-950 a DEC-953 do ingrediente flexível.) **Ingrediente flexível no cardápio.** O ajuste de cada ingrediente flexível fica entre metade e o dobro da quantidade da receita. Um adulto pode mudar a quantidade à mão em "Ajustar refeição", e a mudança é descartada ao gerar de novo. A tela mostra o total a preparar de cada ingrediente. As porções por membro continuam sendo calculadas primeiro; os ingredientes flexíveis ajustam depois os macros que faltam | Rodada r20 do 02; ALI-P-38 a ALI-P-41; PQ-436 a PQ-439; RF-ALI-RECEITA-012, RF-ALI-CARDAPIO-014 | Guilherme, thread "Criar ingrediente flexível nas receitas", 2026-12-23 02:49 UTC ("aprovado") | vigente | perene |
 | DEC-960 | 2026-12-23 | **E2E do MCP e do assistente sem o app: como executar.** Três suítes: E2E do MCP em `dev` depois do deploy, conversas roteirizadas em todo PR do assistente, e roteiro com modelo real em `dev` quando muda prompt, modelo ou catálogo. O teste do MCP entra por um cliente separado, só em `dev` e só para conta de teste. No roteiro com modelo real, garantia do sistema que falha segura a promoção a `prod` até ser explicada; expectativa que falha só avisa | Rodada r12 do 04; ADR-0085; IA-P-35; RF-IA-MCP-009; `RNF-MCPMEM-QUAL-001`, `RNF-AGENTE-QUAL-007`, `RNF-AGENTE-QUAL-008` | Guilherme, thread "Continuar o MCP para membros no Air", 2026-12-23 02:58 UTC ("aprovado") | vigente | perene |
+| DEC-1000 | 2026-12-23 | (Faixa DEC-1000 a DEC-1009 da implementação do assistente.) **O administrador vê no máximo 4 sugestões iniciais no assistente, como os outros papéis.** Vale a `RN-IA-CONVERSA-007`. O protótipo, que mostra 5, perde "Registrar meu peso" para o administrador e volta para reaprovação (`DEC-003`) | `RN-IA-CONVERSA-007`; tela `Assistente` e dados de exemplo do 04; `api-agente`; DIV-500 | Guilherme, thread "Implementar o módulo do assistente", 2026-12-23 18:22 UTC (cartão: "4, como na regra") | vigente | perene |
 
 ## Sem decisão (não implementar até decidir)
 

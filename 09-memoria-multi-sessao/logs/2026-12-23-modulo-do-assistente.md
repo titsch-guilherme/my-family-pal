@@ -9,5 +9,5 @@ status: ativo
 - PR 1: pacote `@mfp/api-agente` com `RF-IA-CONVERSA-001`, `-006` e `-009` no componente `api-agente` e workflow `ci-api-agente`. O processo no `pnpm local:up` entra com as telas do web; até lá, o serviço roda à parte. Nada vai para a AWS neste PR.
 - `GetAssistantStart` responde `unavailable` até a conversa existir.
 - Para a infraestrutura: a tabela precisa nascer com o índice local `byUpdatedAt`; o pool ainda não emite o escopo `mfp-agent/chat`; excluir a conta ainda não apaga o histórico (`RN-IDF-AUTH-010`), e isso entra antes de o assistente ser ligado.
-- DIV-500, aberta: a regra permite 4 sugestões e o protótipo mostra 5 ao administrador.
+- DIV-500: a regra permite 4 sugestões e o protótipo mostra 5 ao administrador. Decidido 4 (DEC-1000); falta corrigir e reaprovar o protótipo.
 - Faixas desta thread: DEC-1000 a 1009, DIV-500 a 509, PQ-600 a 604.
