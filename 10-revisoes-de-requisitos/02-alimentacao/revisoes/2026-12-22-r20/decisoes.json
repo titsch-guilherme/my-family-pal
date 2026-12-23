@@ -1,0 +1,115 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "02-alimentacao",
+  "rodada": "2026-12-22-r20",
+  "gerado_em": "2026-12-22T21:43:13",
+  "exportado_em": "2026-12-23T02:49:04Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Aprovado na thread \"Criar ingrediente flexível nas receitas\" em 2026-12-23 02:49 UTC (\"aprovado\"), em resposta à mensagem com a rodada e as quatro perguntas com sugestão. Arquivo montado pela thread a partir dessa aprovação, com todos os itens para decidir da rodada.",
+  "itens": {
+    "MOD:02-alimentacao": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "ff9ee05f37aece64",
+      "tipo": "MOD",
+      "id": "MOD-ALI",
+      "titulo": "02-alimentacao"
+    },
+    "PQ:ALI-P-38": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "90dd02748f1c621f",
+      "tipo": "PQ",
+      "id": "ALI-P-38",
+      "titulo": "Até quanto o cardápio pode mudar um **ingrediente flexível**?"
+    },
+    "PQ:ALI-P-39": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "696256109fb2f296",
+      "tipo": "PQ",
+      "id": "ALI-P-39",
+      "titulo": "A pessoa pode **mudar à mão** a quantidade de um ingrediente flexível no cardápio?"
+    },
+    "PQ:ALI-P-40": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "b5d007c54086308f",
+      "tipo": "PQ",
+      "id": "ALI-P-40",
+      "titulo": "\"Ajustar refeição\" mostra o **total a preparar** de cada ingrediente flexível?"
+    },
+    "PQ:ALI-P-41": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "ac945eca0695db05",
+      "tipo": "PQ",
+      "id": "ALI-P-41",
+      "titulo": "Com ingredientes flexíveis, as **porções inteiras** continuam mudando por membro (0,5 a 3)?"
+    },
+    "RF:RF-ALI-CARDAPIO-014": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "926fde5df210686e",
+      "tipo": "RF",
+      "id": "RF-ALI-CARDAPIO-014",
+      "titulo": "Ajustar os ingredientes flexíveis à meta de cada membro"
+    },
+    "CAP:cardapio-semanal": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "1370bc3105f9eaf1",
+      "tipo": "CAP",
+      "id": "CAP-ALI-CARDAPIO",
+      "titulo": "cardapio-semanal"
+    },
+    "RF:RF-ALI-RECEITA-012": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "8d8e03a0a47e5a1a",
+      "tipo": "RF",
+      "id": "RF-ALI-RECEITA-012",
+      "titulo": "Marcar um ingrediente como flexível"
+    },
+    "CAP:catalogo-de-receitas": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "0e5f5d5bbb4f27cd",
+      "tipo": "CAP",
+      "id": "CAP-ALI-RECEITA",
+      "titulo": "catalogo-de-receitas"
+    },
+    "CT:RF-ALI-CARDAPIO-014": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "a46334bc1a87e471",
+      "tipo": "CT",
+      "id": "RF-ALI-CARDAPIO-014 · casos de teste",
+      "titulo": "Ajustar os ingredientes flexíveis à meta de cada membro"
+    },
+    "CT:RF-ALI-RECEITA-012": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "2089082ca692e1e0",
+      "tipo": "CT",
+      "id": "RF-ALI-RECEITA-012 · casos de teste",
+      "titulo": "Marcar um ingrediente como flexível"
+    },
+    "TELA:alimentacao/Cardapio": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "0fe378b85601443f",
+      "tipo": "TELA",
+      "id": "alimentacao/Cardapio",
+      "titulo": "Cardápio"
+    },
+    "TELA:alimentacao/Receitas": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "8a15d005f4e57c3e",
+      "tipo": "TELA",
+      "id": "alimentacao/Receitas",
+      "titulo": "Receitas"
+    }
+  }
+}

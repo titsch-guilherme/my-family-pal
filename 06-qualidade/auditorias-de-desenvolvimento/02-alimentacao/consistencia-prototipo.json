@@ -1,8 +1,8 @@
 {
   "modulo": "02-alimentacao",
-  "sha": "95be456dc",
-  "base": "f691de85e4112a8cb1f63b8d543303ddd9391ebe",
-  "gerado_em": "2026-12-19T14:02:30",
+  "sha": "a80f0ede4",
+  "base": "a80f0ede45e44ccab27fe53a7be7d1c14ba27a65",
+  "gerado_em": "2026-12-22T21:43:12",
   "telas": {
     "AdicionarAlimento": {
       "hash": "4ce5f7249a118321",
@@ -70,115 +70,41 @@
           "estados_diferentes": 0
         }
       },
-      "mudou": {
-        "detalheBase": [
-          "compact",
-          "medium",
-          "expanded",
-          "large"
-        ],
-        "detalheFamilia": [
-          "medium",
-          "compact",
-          "large",
-          "expanded"
-        ],
-        "acoes": [
-          "compact",
-          "expanded",
-          "medium",
-          "large"
-        ],
-        "criar": [
-          "compact",
-          "medium",
-          "expanded",
-          "large"
-        ],
-        "criarErro": [
-          "compact",
-          "medium",
-          "large",
-          "expanded"
-        ],
-        "criarPorcao": [
-          "compact",
-          "medium",
-          "large",
-          "expanded"
-        ],
-        "excluir": [
-          "compact",
-          "expanded",
-          "medium",
-          "large"
-        ]
-      }
+      "mudou": {}
     },
     "Cardapio": {
-      "hash": "06842cddaf072527",
+      "hash": "8facc8686c78b1fd",
       "por_tamanho": {
         "compact": {
           "nav": "barra",
           "paineis": 1,
           "grade": 1,
           "dock": "total",
-          "estados_diferentes": 4
+          "estados_diferentes": 6
         },
         "medium": {
           "nav": "rail",
           "paineis": 1,
-          "grade": 2,
+          "grade": 3,
           "dock": "fim",
           "estados_diferentes": 0
         },
         "expanded": {
           "nav": "rail",
           "paineis": 1,
-          "grade": 2,
+          "grade": 3,
           "dock": "fim",
-          "estados_diferentes": 6
+          "estados_diferentes": 7
         },
         "large": {
           "nav": "gaveta",
           "paineis": 1,
-          "grade": 2,
+          "grade": 3,
           "dock": "fim",
-          "estados_diferentes": 6
+          "estados_diferentes": 7
         }
       },
-      "mudou": {
-        "gerar": [
-          "medium",
-          "compact",
-          "large",
-          "expanded"
-        ],
-        "rascunho": [
-          "medium",
-          "compact",
-          "expanded",
-          "large"
-        ],
-        "avisos": [
-          "compact",
-          "expanded",
-          "large",
-          "medium"
-        ],
-        "aprovar": [
-          "compact",
-          "medium",
-          "large",
-          "expanded"
-        ],
-        "aprovado": [
-          "compact",
-          "medium",
-          "expanded",
-          "large"
-        ]
-      }
+      "mudou": {}
     },
     "Diario": {
       "hash": "04b9e991ec94c159",
@@ -246,23 +172,10 @@
           "estados_diferentes": 0
         }
       },
-      "mudou": {
-        "ver": [
-          "compact",
-          "expanded",
-          "medium",
-          "large"
-        ],
-        "remover": [
-          "compact",
-          "medium",
-          "expanded",
-          "large"
-        ]
-      }
+      "mudou": {}
     },
     "Receitas": {
-      "hash": "195d524c36f3a2f6",
+      "hash": "41cb05fc534336ca",
       "por_tamanho": {
         "compact": {
           "nav": "sem",
@@ -283,22 +196,22 @@
           "paineis": 1,
           "grade": 2,
           "dock": "fim",
-          "estados_diferentes": 4
+          "estados_diferentes": 5
         },
         "large": {
           "nav": "gaveta",
           "paineis": 1,
           "grade": 3,
           "dock": "fim",
-          "estados_diferentes": 3
+          "estados_diferentes": 4
         }
       },
       "mudou": {
-        "lista": [
+        "ingrediente": [
           "compact",
           "medium",
-          "large",
-          "expanded"
+          "expanded",
+          "large"
         ]
       }
     },
@@ -338,85 +251,6 @@
     }
   },
   "escopo": {
-    "Alimentos": {
-      "rfs": [
-        "RF-ALI-ALIMENTO-001",
-        "RF-ALI-ALIMENTO-003",
-        "RF-ALI-ALIMENTO-004",
-        "RF-ALI-ALIMENTO-005",
-        "RF-ALI-ALIMENTO-006",
-        "RF-ALI-ALIMENTO-007",
-        "RF-ALI-ALIMENTO-009",
-        "RF-ALI-ALIMENTO-010",
-        "RF-ALI-ALIMENTO-011",
-        "RF-ALI-ALIMENTO-012",
-        "RF-ALI-ALIMENTO-013",
-        "RF-ALI-ALIMENTO-014",
-        "RF-ALI-ALIMENTO-015",
-        "RF-ALI-ALIMENTO-016",
-        "RF-ALI-ALIMENTO-018",
-        "RF-ALI-ALIMENTO-019",
-        "RF-ALI-RESTRICAO-006"
-      ],
-      "capacidades": [
-        "catalogo-de-alimentos",
-        "preferencias-e-restricoes"
-      ],
-      "telas_sem_mudanca": [
-        "AdicionarAlimento",
-        "Diario",
-        "Restricoes"
-      ]
-    },
-    "Cardapio": {
-      "rfs": [
-        "RF-ALI-MACRO-007",
-        "RF-ALI-RESTRICAO-004",
-        "RF-ALI-CARDAPIO-001",
-        "RF-ALI-CARDAPIO-002",
-        "RF-ALI-CARDAPIO-003",
-        "RF-ALI-CARDAPIO-004",
-        "RF-ALI-CARDAPIO-005",
-        "RF-ALI-CARDAPIO-006",
-        "RF-ALI-CARDAPIO-008",
-        "RF-ALI-CARDAPIO-009",
-        "RF-ALI-CARDAPIO-010",
-        "RF-ALI-CARDAPIO-012",
-        "RF-ALI-CARDAPIO-011",
-        "RF-ALI-CARDAPIO-013"
-      ],
-      "capacidades": [
-        "macros-por-membro",
-        "preferencias-e-restricoes",
-        "cardapio-semanal"
-      ],
-      "telas_sem_mudanca": [
-        "AdicionarAlimento",
-        "Diario",
-        "Restricoes"
-      ]
-    },
-    "MetaNutricional": {
-      "rfs": [
-        "RF-ALI-MACRO-001",
-        "RF-ALI-MACRO-002",
-        "RF-ALI-MACRO-003",
-        "RF-ALI-MACRO-004",
-        "RF-ALI-MACRO-005",
-        "RF-ALI-MACRO-006",
-        "RF-ALI-MACRO-007",
-        "RF-ALI-MACRO-008",
-        "RF-ALI-MACRO-009",
-        "RF-ALI-MACRO-010",
-        "RF-ALI-MACRO-011",
-        "RF-ALI-MACRO-012",
-        "RF-ALI-MACRO-013"
-      ],
-      "capacidades": [
-        "macros-por-membro"
-      ],
-      "telas_sem_mudanca": []
-    },
     "Receitas": {
       "rfs": [
         "RF-ALI-RECEITA-001",
@@ -427,6 +261,7 @@
         "RF-ALI-RECEITA-008",
         "RF-ALI-RECEITA-009",
         "RF-ALI-RECEITA-010",
+        "RF-ALI-RECEITA-012",
         "RF-ALI-RESTRICAO-005"
       ],
       "capacidades": [
@@ -435,6 +270,8 @@
       ],
       "telas_sem_mudanca": [
         "AdicionarAlimento",
+        "Alimentos",
+        "Cardapio",
         "Diario",
         "Restricoes"
       ]
@@ -444,8 +281,8 @@
   "aceitos": [],
   "resumo": {
     "telas": 7,
-    "celulas": 380,
-    "telas_mudadas": 4,
+    "celulas": 400,
+    "telas_mudadas": 1,
     "bloqueios": 0,
     "conferir": 0,
     "aceitos": 0

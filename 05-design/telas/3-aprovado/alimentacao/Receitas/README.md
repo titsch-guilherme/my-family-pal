@@ -5,7 +5,7 @@ modulo: alimentacao
 componentes: [Button, IconButton, Banner, Badge, Card, Chip, Field, Checkbox, ListItem, EmptyState, TopBar, TabBar, NavigationRail, ActionDock, Fab, Sheet, Snackbar, FoodItem, NutritionFacts, MacroSplit]
 deriva_de: [01-requisitos-funcionais/02-alimentacao, 05-design/telas/alimentacao.md]
 afeta: [app-android, app-ios, web-app]
-atualizado: 2026-12-19
+atualizado: 2026-12-22
 aprovado_em: 2026-12-19
 ---
 
@@ -15,9 +15,9 @@ Protótipo: [`Receitas.dc.html`](Receitas.dc.html) (abrir por um servidor local,
 
 | | |
 |---|---|
-| Estados (`?state=`) | `lista`, `vazio`, `catalogoBase`, `detalheBase`, `detalhe`, `acoes`, `criar`, `ingrediente`, `editar`, `excluir`, `excluida` |
+| Estados (`?state=`) | `lista`, `vazio`, `catalogoBase`, `detalheBase`, `detalhe`, `detalheFlexivel`, `acoes`, `criar`, `ingrediente`, `ingredienteFlexivel`, `editar`, `excluir`, `excluida` |
 | Tamanhos de tela | `compact`, `medium`, `expanded`, `large` no próprio protótipo (`?size=`): cartões em uma coluna no celular, duas a partir do foldable e três no web; no detalhe, a partir de `expanded`, foto e valores ficam à esquerda e ingredientes à direita |
-| Requisitos | RF-ALI-RECEITA-001, -002, -003, -004, -005, -007, -008, -009, -010; RF-ALI-RESTRICAO-005; decisões ALI-P-10, ALI-P-26, ALI-P-28 |
+| Requisitos | RF-ALI-RECEITA-001, -002, -003, -004, -005, -007, -008, -009, -010, RF-ALI-RECEITA-012; RF-ALI-RESTRICAO-005; decisões ALI-P-10, ALI-P-26, ALI-P-28 |
 | Componentes do design system | [Button](../../../../design-system/componentes/3-aprovado/Button/README.md), [IconButton](../../../../design-system/componentes/3-aprovado/IconButton/README.md), [Banner](../../../../design-system/componentes/3-aprovado/Banner/README.md), [Badge](../../../../design-system/componentes/3-aprovado/Badge/README.md), [Card](../../../../design-system/componentes/3-aprovado/Card/README.md), [Chip](../../../../design-system/componentes/3-aprovado/Chip/README.md), [Field](../../../../design-system/componentes/3-aprovado/Field/README.md), [Checkbox](../../../../design-system/componentes/3-aprovado/Checkbox/README.md), [ListItem](../../../../design-system/componentes/3-aprovado/ListItem/README.md), [EmptyState](../../../../design-system/componentes/3-aprovado/EmptyState/README.md), [TopBar](../../../../design-system/componentes/3-aprovado/TopBar/README.md), [TabBar](../../../../design-system/componentes/3-aprovado/TabBar/README.md), [NavigationRail](../../../../design-system/componentes/3-aprovado/NavigationRail/README.md), [ActionDock](../../../../design-system/componentes/3-aprovado/ActionDock/README.md), [Fab](../../../../design-system/componentes/3-aprovado/Fab/README.md), [Sheet](../../../../design-system/componentes/3-aprovado/Sheet/README.md), [Snackbar](../../../../design-system/componentes/3-aprovado/Snackbar/README.md), [FoodItem](../../../../design-system/componentes/3-aprovado/FoodItem/README.md) (rascunho), [NutritionFacts](../../../../design-system/componentes/3-aprovado/NutritionFacts/README.md) (rascunho), [MacroSplit](../../../../design-system/componentes/3-aprovado/MacroSplit/README.md) (rascunho) |
 
 Seção "Receitas": cartões sem foto (a foto da receita ficou no backlog, `BL-ALI-RECEITA-01`), porções, tempo e kcal por porção, com o aviso de restrição de quem come. O detalhe mostra os ingredientes com o valor de cada um, o modo de preparo, a distribuição dos macros e os nutrientes por porção (parcial quando algum ingrediente não informa). Criar pede as refeições em que a receita entra (Café da manhã, Almoço e jantar, Lanches; revisão r02). Os valores são calculados dos ingredientes (`RF-ALI-RECEITA-006`).
@@ -30,6 +30,8 @@ Visão do módulo, rastreabilidade e decisões aplicadas: [`alimentacao.md`](../
 
 
 Receitas do app (feedback CAR-04, `BL-ALI-CARGA-02`, rodada r19, `RF-ALI-RECEITA-010`): a lista ganha o filtro "Do app". `catalogoBase` mostra as receitas do catálogo base, com o selo "Na família" na que a família já adicionou; `detalheBase` mostra os ingredientes e os valores por porção, só leitura, com "Adicionar à família". Só nome, rendimento, refeições e ingredientes, sem modo de preparo nem tempo (DEC-521).
+
+Ingrediente flexível (feedback ALI-09, `RF-ALI-RECEITA-012`): todo ingrediente com calorias ganha a caixa "Quantidade flexível", desmarcada em `ingrediente` e marcada em `ingredienteFlexivel`. `detalheFlexivel` mostra a receita com o selo "Flexível" no arroz e no frango; as quantidades e os valores por porção são os da receita. Sem ingrediente flexível, o detalhe continua como em `detalhe`.
 
 ## Critério para aprovar
 
