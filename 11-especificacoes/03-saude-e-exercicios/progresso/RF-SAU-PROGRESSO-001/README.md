@@ -4,7 +4,7 @@ status: gerado
 rf: RF-SAU-PROGRESSO-001
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/progresso]
 afeta: [servico-saude, app-android, app-ios, web-app]
-atualizado: 2026-12-20
+atualizado: 2026-12-23
 ---
 
 # RF-SAU-PROGRESSO-001 — Registrar progresso em um objetivo
