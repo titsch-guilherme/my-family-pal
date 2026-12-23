@@ -1,6 +1,6 @@
 {
   "modulo": "04-assistente-ia",
-  "atualizado": "2026-12-23T20:29:49",
+  "atualizado": "2026-12-23T23:02:26",
   "itens": {
     "MOD:04-assistente-ia": {
       "tipo": "MOD",
@@ -4717,6 +4717,12 @@
         "em": "2026-12-22T21:58:47",
         "confirmado_por": "Guilherme, thread Continuar o MCP para membros no Air, 2026-12-23 02:58 UTC"
       }
+    },
+    {
+      "rodada": "2026-12-23-r13",
+      "gerada_em": "2026-12-23T23:02:24",
+      "itens": 224,
+      "registrada_em": null
     }
   ],
   "auditorias": [
