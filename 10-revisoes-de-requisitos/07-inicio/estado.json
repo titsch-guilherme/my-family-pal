@@ -1,6 +1,6 @@
 {
   "modulo": "07-inicio",
-  "atualizado": "2026-12-22T21:43:36",
+  "atualizado": "2026-12-23T13:23:32",
   "itens": {
     "MOD:07-inicio": {
       "tipo": "MOD",
@@ -874,6 +874,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "85ea55f4f8533f07"
+        },
+        {
+          "rodada": "2026-12-22-r11",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: correção mecânica; a regra aprovada RN-ALI-DIARIO-019 já pede o aviso sem conexão no diário",
+          "divergencias": [
+            "DIV-337"
+          ],
+          "hash": "0316a485bd5a1d39",
+          "hash_anterior": "85ea55f4f8533f07",
+          "feedback": "correção mecânica (DEC-054: correção mecânica; a regra aprovada RN-ALI-DIARIO-019 já pede o aviso sem conexão no diário); DIV-337"
         }
       ],
       "decisao": "aprovado",
@@ -881,7 +895,7 @@
       "data": "2026-12-23",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "85ea55f4f8533f07"
+      "hash": "0316a485bd5a1d39"
     },
     "CT:RF-INI-ATALHO-001": {
       "tipo": "CT",

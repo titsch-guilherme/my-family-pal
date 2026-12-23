@@ -3,7 +3,7 @@ id: REV-ALI-CORRECOES-MECANICAS
 status: registro
 deriva_de: [08-governanca/backlog/divergencias.md, 08-governanca/atas-e-decisoes/decisoes-de-implementacao.md]
 afeta: [10-revisoes-de-requisitos/02-alimentacao/estado.json]
-atualizado: 2026-12-22
+atualizado: 2026-12-23
 ---
 
 # Correções mecânicas — 02-alimentacao
@@ -72,3 +72,4 @@ Itens aprovados que mudaram só para obedecer a algo já aprovado, sem escolha n
 | 2026-12-22 | Pergunta em aberto ALI-P-39 | DIV-380 | DEC-950: aceitas as sugestões na r20 | Linhas das perguntas ALI-P-38 a ALI-P-41 com a decisão da r20 | `69625610` → `323f9b22` |
 | 2026-12-22 | Pergunta em aberto ALI-P-40 | DIV-380 | DEC-950: aceitas as sugestões na r20 | Linhas das perguntas ALI-P-38 a ALI-P-41 com a decisão da r20 | `b5d007c5` → `9db5e8c8` |
 | 2026-12-22 | Pergunta em aberto ALI-P-41 | DIV-380 | DEC-950: aceitas as sugestões na r20 | Linhas das perguntas ALI-P-38 a ALI-P-41 com a decisão da r20 | `ac945eca` → `ce2aa90e` |
+| 2026-12-23 | Artefato ART-TEXTOS | DIV-337 | DEC-054: correção mecânica; a regra aprovada RN-ALI-DIARIO-019 já pede o aviso sem conexão no diário | data.offlineAction ganhou os destinos android/ios/web:foods e a nota do diário | `85ea55f4` → `0316a485` |
