@@ -58,13 +58,38 @@ const inForce = (t: MemberTraining, date: string): PlanPeriod => {
 const latest = (sessions: ReadonlyArray<Session>): Session | undefined =>
   [...sessions].sort((a, b) => a.performedAt.localeCompare(b.performedAt) || a.createdAt.localeCompare(b.createdAt)).at(-1);
 
+type PeriodPlan = NonNullable<PlanPeriod['plan']>;
+
+const weekdayPlan = (plan: PeriodPlan, date: string) => plan.days?.find((d) => d.weekday === WEEKDAYS[weekdayOf(date)]);
+
+/** The completed session of the day that did what the plan in force when it was performed asked for (DEC-318, item 2). */
+const doneByThePlanOfTheMoment = (t: MemberTraining, date: string): Session | undefined => {
+  const periods = t.log?.periods ?? [];
+  return latest(completedOn(t, date).filter((s) => {
+    const plan = periods.findLast((p) => p.since === null || p.since <= s.performedAt)?.plan;
+    if (!plan) return false;
+    return plan.model === 'weekly' ? s.workoutId !== null && weekdayPlan(plan, date)?.workoutId === s.workoutId : s.planId === plan.planId && s.planPosition !== null;
+  }));
+};
+
+/**
+ * What the plan at the end of the day asked for. A plan changed during the day does not undo the workout already done:
+ * it still counts when it was the one of the plan in force at that moment.
+ */
 export const trainingDay = (t: MemberTraining, date: string): TrainingDay | null => {
+  const day = dayByThePlanAtItsEnd(t, date);
+  if (!day || day.done) return day;
+  const done = doneByThePlanOfTheMoment(t, date);
+  return done ? { required: true, workoutId: done.workoutId, time: null, done } : day;
+};
+
+const dayByThePlanAtItsEnd = (t: MemberTraining, date: string): TrainingDay | null => {
   const { since, plan } = inForce(t, date);
   if (!plan) return null;
   const done = completedOn(t, date);
 
   if (plan.model === 'weekly') {
-    const day = plan.days?.find((d) => d.weekday === WEEKDAYS[weekdayOf(date)]);
+    const day = weekdayPlan(plan, date);
     const workoutId = day?.workoutId ?? null;
     return {
       required: workoutId !== null,
