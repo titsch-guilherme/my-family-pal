@@ -21,13 +21,16 @@ export interface Resolution {
   readonly state: 'confirmed' | 'cancelled' | 'expired' | 'failed';
 }
 
+/** Limit of the contract for a title and for the values of a notice: a long name does not fit in the line of its change. */
+const MAX_ITEM = 120;
+
 /** What was made and what was not, one by one. */
 const unfinished = ({ pendingActionId, steps }: PendingAction, made: number, failure: ToolOutcome['state']): MessagePart[] => {
   const reason = failure === 'denied' ? [NOTICES.permission] : [];
   if (made === 0) return failure === 'denied' ? reason : [NOTICES.failed];
   return [
-    ...steps.slice(0, made).map(({ command, line }, index) => ({ type: 'result_card' as const, actionId: `${pendingActionId}-${index + 1}`, domain: command.service, title: line })),
-    ...steps.slice(made).map(({ line }) => notSaved(line)),
+    ...steps.slice(0, made).map(({ command, line }, index) => ({ type: 'result_card' as const, actionId: `${pendingActionId}-${index + 1}`, domain: command.service, title: line.slice(0, MAX_ITEM) })),
+    ...steps.slice(made).map(({ line }) => notSaved(line.slice(0, MAX_ITEM))),
     ...reason,
   ];
 };
@@ -65,7 +68,7 @@ export const resolvePendingActionHandler = ({ members, conversations, commands, 
   };
 
   /** The touch came after another one: the answer is what already happened. */
-  const alreadyDecided = async (caller: Caller, action: PendingAction): Promise<Resolution> => {
+  const alreadyDecided = async (caller: Caller, action: PendingAction, decision: 'confirm' | 'reject'): Promise<Resolution> => {
     switch (action.state) {
       // Replaced by another request, or its conversation was deleted.
       case 'pending':
@@ -78,7 +81,8 @@ export const resolvePendingActionHandler = ({ members, conversations, commands, 
       case 'confirmed': {
         const message = await cardMessage(caller.userId, action);
         const abandoned = clock.now().getTime() - Date.parse(action.confirmedAt ?? '') > ABANDONED_AFTER_MS * action.steps.length;
-        if (!message || !abandoned) throw new ConflictError('This action is being executed.', 'request-in-progress');
+        // Only a touch to confirm sends it out again.
+        if (!message || !abandoned || decision === 'reject') throw new ConflictError('This action is being executed.', 'request-in-progress');
         return execute(caller, action, message, await memberOf(caller, action));
       }
     }
@@ -89,7 +93,7 @@ export const resolvePendingActionHandler = ({ members, conversations, commands, 
     const action = await conversations.findAction(userId, pendingActionId);
     // Same answer for one that never existed, is of someone else, or is too old to be stored.
     if (!action) return { state: 'expired' };
-    if (action.state !== 'pending') return alreadyDecided(caller, action);
+    if (action.state !== 'pending') return alreadyDecided(caller, action, decision);
     const now = clock.now();
     if (isExpired(action.expiresAt, now)) return { state: 'expired' };
 
@@ -99,7 +103,7 @@ export const resolvePendingActionHandler = ({ members, conversations, commands, 
     if (!before) return { state: 'cancelled' };
     const decided: PendingAction = confirmed ? { ...action, state: 'confirmed', confirmedAt: now.toISOString() } : { ...action, state: 'cancelled' };
     const message = withCard(before, pendingActionId, confirmed ? 'confirmed' : 'cancelled');
-    if (!(await conversations.decideAction(userId, decided, message))) return alreadyDecided(caller, (await conversations.findAction(userId, pendingActionId)) ?? action);
+    if (!(await conversations.decideAction(userId, decided, message))) return alreadyDecided(caller, (await conversations.findAction(userId, pendingActionId)) ?? action, decision);
     return member ? execute(caller, decided, message, member) : { state: 'cancelled' };
   };
 };

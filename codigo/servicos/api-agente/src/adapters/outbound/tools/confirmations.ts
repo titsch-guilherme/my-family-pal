@@ -18,6 +18,8 @@ interface Card {
   readonly confirm?: string;
   readonly irreversible?: boolean;
   readonly target?: ConfirmationSummary['target'];
+  /** What the title alone does not say, for the line of a list. */
+  readonly note?: string;
 }
 
 export type Refusal = Exclude<ServiceOutcome, { state: 'ok' }> & { readonly reason?: string };
@@ -42,7 +44,7 @@ export const textOf = (key: TextKey, locale: Locale, params: Params = {}, item =
   return (lines[item] ?? '').replace(/\{(\w+)\}/g, (whole, name: string) => params[name] ?? whole).slice(0, MAX_VALUE);
 };
 
-const cardOf = ({ title, params, details, confirm, irreversible, target }: Card, locale: Locale): Described => ({
+const cardOf = ({ title, params, details, confirm, irreversible, target, note }: Card, locale: Locale): Described => ({
   summary: {
     titleKey: title,
     ...(params ? { titleParams: params } : {}),
@@ -55,7 +57,7 @@ const cardOf = ({ title, params, details, confirm, irreversible, target }: Card,
     ...(target ? { target } : {}),
   },
   // The titles are questions in the dialogs of the screens.
-  line: textOf(title, locale, params).replace(/\?$/, ''),
+  line: [textOf(title, locale, params).replace(/\?$/, ''), ...(note ? [note] : [])].join(': ').slice(0, MAX_VALUE),
 });
 
 const card =
@@ -158,7 +160,8 @@ const convertToAdult = memberCard((member) =>
 
 const renameFamily = card(async (read, { name }) => {
   const family = await read<{ name: string }>('family', 'GetFamily');
-  return { title: 'family.rename', details: [['change', `${family.name} → ${String(name)}`]] };
+  const change = `${family.name} → ${String(name)}`;
+  return { title: 'family.rename', details: [['change', change]], note: change };
 });
 
 export const leaveFamily = card(async (read, _args, { member }) => {
@@ -175,9 +178,21 @@ export const leaveFamily = card(async (read, _args, { member }) => {
   };
 });
 
-const deleteItem = (slug: 'health' | 'nutrition', query: string, id: string, title: TextKey, effect: TextKey): Describe =>
+/** A workout belongs to a member: the card says whose it is when it is not of the person of the chat. */
+const deleteWorkout = card(async (read, { workoutId }, context) => {
+  const { name, memberId } = await read<{ name: string; memberId: string }>('health', 'GetWorkout', { workoutId: String(workoutId) });
+  const effect = ['effect', { text: 'workouts.deleteWorkoutBody' }] as const;
+  if (memberId === context.member.memberId) return { title: 'workouts.deleteTitle', params: { name }, details: [effect] };
+  const { items } = await read<{ items: readonly Member[] }>('family', 'ListFamilyMembers');
+  const owner = items.find((each) => each.memberId === memberId && each.status !== 'removed');
+  if (!owner) return NOT_FOUND;
+  const { displayName } = owner;
+  return { title: 'workouts.deleteTitle', params: { name }, details: [['who', displayName], effect], target: { memberId, displayName }, note: displayName };
+});
+
+const deleteItem = (query: string, id: string, title: TextKey, effect: TextKey): Describe =>
   card(async (read, args) => {
-    const { name } = await read<{ name: string }>(slug, query, { [id]: String(args[id]) });
+    const { name } = await read<{ name: string }>('nutrition', query, { [id]: String(args[id]) });
     return { title, params: { name: name.slice(0, 120) }, details: [['effect', { text: effect }]] };
   });
 
@@ -185,9 +200,9 @@ const deleteItem = (slug: 'health' | 'nutrition', query: string, id: string, tit
 export const CONFIRMATIONS: Readonly<Record<string, Describe>> = {
   ChangeMemberRole: changeRole,
   ConvertDependentToAdult: convertToAdult,
-  DeleteFood: deleteItem('nutrition', 'GetFood', 'foodId', 'nutrition.deleteNamed', 'foods.deleteBody'),
-  DeleteRecipe: deleteItem('nutrition', 'GetRecipe', 'recipeId', 'nutrition.deleteNamed', 'recipes.deleteBodyPlain'),
-  DeleteWorkout: deleteItem('health', 'GetWorkout', 'workoutId', 'workouts.deleteTitle', 'workouts.deleteWorkoutBody'),
+  DeleteFood: deleteItem('GetFood', 'foodId', 'nutrition.deleteNamed', 'foods.deleteBody'),
+  DeleteRecipe: deleteItem('GetRecipe', 'recipeId', 'nutrition.deleteNamed', 'recipes.deleteBodyPlain'),
+  DeleteWorkout: deleteWorkout,
   LeaveFamily: leaveFamily,
   RemoveMember: removeMember,
   RenameFamily: renameFamily,

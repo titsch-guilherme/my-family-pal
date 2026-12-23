@@ -159,7 +159,7 @@ describe('actions confirmed by touch, with the real services', () => {
       { state: 'confirmed' },
       { type: 'result_card', title: 'Cancelar o convite de Pedro' },
       { type: 'notice', params: { item: 'Tornar Marina administrador' } },
-      { type: 'notice', params: { item: 'Renomear a família' } },
+      { type: 'notice', params: { item: expect.stringMatching(/^Renomear a família: .+ → Os Silva$/) } },
     ]);
   });
 
