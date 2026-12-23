@@ -6,6 +6,7 @@ import getFood from '@mfp/contracts/nutrition/queries/GetFood.v1.json' with { ty
 import lookupFoodByBarcode from '@mfp/contracts/nutrition/queries/LookupFoodByBarcode.v1.json' with { type: 'json' };
 import getWeeklyMenu from '@mfp/contracts/nutrition/queries/GetWeeklyMenu.v1.json' with { type: 'json' };
 import getMenuSetupGuide from '@mfp/contracts/nutrition/queries/GetMenuSetupGuide.v1.json' with { type: 'json' };
+import getHomeNutritionSummary from '@mfp/contracts/nutrition/queries/GetHomeNutritionSummary.v1.json' with { type: 'json' };
 import getRecipe from '@mfp/contracts/nutrition/queries/GetRecipe.v1.json' with { type: 'json' };
 import searchRecipes from '@mfp/contracts/nutrition/queries/SearchRecipes.v1.json' with { type: 'json' };
 import calculateSuggestedMacroTargets from '@mfp/contracts/nutrition/queries/CalculateSuggestedMacroTargets.v1.json' with { type: 'json' };
@@ -101,5 +102,11 @@ export const registerQueryRoutes = (app: ServiceApp, handlers: QueryHandlers): v
     name: 'GetMenuSetupGuide',
     querySchema: params(getMenuSetupGuide),
     handler: ({ actor, query }) => handlers.getMenuSetupGuide({ actor, ...query }),
+  });
+  registerQuery<{ familyId: string; date: string; from: string }, unknown>(app, {
+    ...base,
+    name: 'GetHomeNutritionSummary',
+    querySchema: params(getHomeNutritionSummary),
+    handler: ({ actor, query }) => handlers.getHomeNutritionSummary({ actor, ...query }),
   });
 };

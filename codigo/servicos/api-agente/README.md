@@ -22,9 +22,14 @@ Node 26.14.0, TypeScript 7.0.2 e **Fastify 5.12.8**, arquitetura hexagonal ([ADR
 | Contrato | Situação |
 |---|---|
 | `QRY-GetAssistantStart` | Pronto. Foto e sessão de treino entram com os RFs delas |
-| `CMD-SendMessage`, `CMD-StopResponse` | Prontos para texto e sugestões, só com consultas. Ações, foto, resposta por opções e modo treino entram com os RFs deles |
+| `CMD-SendMessage`, `CMD-StopResponse` | Prontos para texto e sugestões, com as consultas e as ações listadas abaixo. Foto, resposta por opções e modo treino entram com os RFs deles |
+| `CMD-ResolvePendingAction` | Pronto para confirmações, de uma ação ou de uma lista. Propostas entram com os RFs delas |
 | `QRY-ListConversations`, `QRY-GetConversation`, `CMD-DeleteConversation`, `CMD-DeleteAllConversations` | Prontos |
 | Demais contratos de `codigo/contratos/agent` | A fazer |
+
+Ações: `COMMANDS`, em `scripts/generate-tools.ts`, diz quais commands o assistente usa. Cada um tem o seu cartão em `adapters/outbound/tools`: `confirmations.ts` (o que muda, antes do toque) ou `results.ts` (o que mudou, quando o contrato não pede confirmação). Um command sem cartão impede o serviço de subir. Hoje há as ações da família e a exclusão de alimento, receita e treino; as outras entram com os RFs dos módulos delas.
+
+Uma lista de alterações conta como uma chamada no limite de 8 do ADR-0063: ela vira um cartão só, e sem isso o lote de até 20 da `RN-IA-LIMITES-013` nunca caberia num pedido.
 
 Ainda não há infraestrutura (tabela, runtime, rota `/agent`) em nenhuma conta AWS.
 
@@ -33,7 +38,8 @@ Ainda não há infraestrutura (tabela, runtime, rota `/agent`) em nenhuma conta 
 ```sh
 pnpm --filter @mfp/api-agente run "/^(typecheck|test|build)$/"
 pnpm local:up --only servico-identidade-familia   # serviços e borda local, num terminal
-pnpm --filter @mfp/api-agente generate:tools       # depois de mudar uma query ou o x-assistant dela
+pnpm --filter @mfp/api-agente generate:tools       # depois de mudar uma query, um command ou o x-assistant deles
+pnpm --filter @mfp/api-agente generate:texts       # depois de mudar no catálogo um texto dos cartões
 pnpm --filter @mfp/api-agente dev                 # http://localhost:4000/agent/v1/..., noutro (a borda já aponta para a 8080)
 ```
 
