@@ -15,7 +15,7 @@ struct TargetsSuggestView: View {
     enum Picking: Identifiable { case pace, level, sex, birth; var id: Self { self } }
 
     var body: some View {
-        FoodsPage(title: T.targetsCalculateTitle, overline: T.navNutrition, large: true, onBack: onBack, maxWidth: 560) {
+        FoodsPage(title: T.targetsCalculateTitle, overline: T.navNutrition, large: true, onBack: onBack, spacing: MfpSpace.s3) {
             switch model.state {
             case .loading: FoodsLoading()
             case .failed: FoodsLoadError { Task { await model.load() } }
@@ -113,8 +113,8 @@ struct TargetsSuggestView: View {
                 if let e = estimate(result?.explanation, suggested) { Note(e) }
                 Note(T.targetsSuggested)
                 HStack(alignment: .lastTextBaseline, spacing: 4) {
-                    Text(DiaryFmt.kcal(suggested.kcal ?? 0)).font(MfpFont.serif(40, .largeTitle)).monospacedDigit().foregroundStyle(MfpColor.textPrimary)
-                    Text(T.targetsKcalPerDay).font(MfpFont.sans(14, .subheadline, .regular)).foregroundStyle(MfpColor.textSecondary)
+                    Text(DiaryFmt.kcal(suggested.kcal ?? 0)).font(MfpFont.serif(34, .largeTitle)).monospacedDigit().foregroundStyle(MfpColor.textPrimary)
+                    Text(T.targetsKcalPerDay).font(MfpFont.sans(14, .subheadline, .medium)).foregroundStyle(MfpColor.textSecondary)
                 }
                 TargetsSplit(t: suggested)
                 if result?.explanation?.floorApplied == true { Note(T.targetsFloorApplied(DiaryFmt.kcal(suggested.kcal ?? 0))) }

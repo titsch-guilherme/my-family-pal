@@ -2,7 +2,7 @@
   "modulo": "02-alimentacao",
   "limiar": 0.95,
   "metodo": "imagens com desfoque leve; só regiões com conteúdo (fundo liso igual nas duas é ignorado); nota = 0,5 × estrutura (SSIM da luminância, alinhamento vertical) + 0,3 × layout (cobertura das áreas com conteúdo) + 0,2 × cor (histogramas RGB); divergência localizada = bloco ≥ 2% da tela com componente a mais, faltando ou fundo de outro tom",
-  "atualizado": "2026-12-23T21:11:23",
+  "atualizado": "2026-12-23T21:14:34",
   "comparacoes": [
     {
       "arquivo": "and-adicionar-alimento-aviso-compact-escuro-nativo.png",
@@ -33538,17 +33538,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/MetaNutricional/MetaNutricional.dc.html",
       "prototipo_img": "proto-MetaNutricional-sugerida-compact-dark-ios.png",
       "diff_img": "diff-ios-meta-nutricional-sugerida-compact-escuro-nativo.png",
-      "ssim": 0.697,
-      "layout": 0.9973,
-      "cor": 0.9875,
-      "conteudo": 0.8126,
-      "aderencia": 0.8452,
-      "deslocamento": 4,
+      "ssim": 0.7522,
+      "layout": 0.9951,
+      "cor": 0.9852,
+      "conteudo": 0.8168,
+      "aderencia": 0.8717,
+      "deslocamento": -8,
       "regioes": [],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "ec2095f2a",
-      "comparado_em": "2026-12-23T21:10:17"
+      "sha": "e68371cac",
+      "comparado_em": "2026-12-23T21:13:37"
     },
     {
       "arquivo": "ios-meta-nutricional-sugerida-compact-nativo.png",
@@ -33561,17 +33561,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/MetaNutricional/MetaNutricional.dc.html",
       "prototipo_img": "proto-MetaNutricional-sugerida-compact-light-ios.png",
       "diff_img": "diff-ios-meta-nutricional-sugerida-compact-nativo.png",
-      "ssim": 0.6756,
+      "ssim": 0.7333,
       "layout": 0.9984,
-      "cor": 0.9978,
-      "conteudo": 0.8476,
-      "aderencia": 0.8369,
-      "deslocamento": 4,
+      "cor": 0.9961,
+      "conteudo": 0.8449,
+      "aderencia": 0.8654,
+      "deslocamento": -8,
       "regioes": [],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "ec2095f2a",
-      "comparado_em": "2026-12-23T21:10:18"
+      "sha": "e68371cac",
+      "comparado_em": "2026-12-23T21:13:38"
     },
     {
       "arquivo": "ios-meta-nutricional-sugerida-expanded-escuro-nativo.png",
@@ -33584,34 +33584,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/MetaNutricional/MetaNutricional.dc.html",
       "prototipo_img": "proto-MetaNutricional-sugerida-expanded-dark-ios.png",
       "diff_img": "diff-ios-meta-nutricional-sugerida-expanded-escuro-nativo.png",
-      "ssim": 0.5956,
-      "layout": 0.9026,
-      "cor": 0.9965,
-      "conteudo": 0.5868,
-      "aderencia": 0.7679,
-      "deslocamento": 0,
-      "regioes": [
-        {
-          "tipo": "faltando",
-          "area": 0.0505,
-          "x": 0.172,
-          "y": 0.094,
-          "w": 0.086,
-          "h": 0.823
-        },
-        {
-          "tipo": "tom diferente",
-          "area": 0.0264,
-          "x": 0.797,
-          "y": 0.177,
-          "w": 0.109,
-          "h": 0.323
-        }
-      ],
+      "ssim": 0.7321,
+      "layout": 0.9834,
+      "cor": 0.9937,
+      "conteudo": 0.5313,
+      "aderencia": 0.8598,
+      "deslocamento": -4,
+      "regioes": [],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "ec2095f2a",
-      "comparado_em": "2026-12-23T21:10:19"
+      "sha": "e68371cac",
+      "comparado_em": "2026-12-23T21:13:40"
     },
     {
       "arquivo": "ios-meta-nutricional-sugerida-expanded-nativo.png",
@@ -33624,34 +33607,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/MetaNutricional/MetaNutricional.dc.html",
       "prototipo_img": "proto-MetaNutricional-sugerida-expanded-light-ios.png",
       "diff_img": "diff-ios-meta-nutricional-sugerida-expanded-nativo.png",
-      "ssim": 0.5488,
-      "layout": 0.9119,
-      "cor": 0.9994,
-      "conteudo": 0.5688,
-      "aderencia": 0.7478,
-      "deslocamento": 4,
-      "regioes": [
-        {
-          "tipo": "faltando",
-          "area": 0.0473,
-          "x": 0.172,
-          "y": 0.073,
-          "w": 0.078,
-          "h": 0.833
-        },
-        {
-          "tipo": "faltando",
-          "area": 0.0209,
-          "x": 0.797,
-          "y": 0.177,
-          "w": 0.109,
-          "h": 0.323
-        }
-      ],
+      "ssim": 0.6944,
+      "layout": 0.9838,
+      "cor": 0.9993,
+      "conteudo": 0.5428,
+      "aderencia": 0.8422,
+      "deslocamento": -8,
+      "regioes": [],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "ec2095f2a",
-      "comparado_em": "2026-12-23T21:10:20"
+      "sha": "e68371cac",
+      "comparado_em": "2026-12-23T21:13:41"
     },
     {
       "arquivo": "ios-meta-nutricional-sugerida-large-escuro-nativo.png",
@@ -33664,26 +33630,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/MetaNutricional/MetaNutricional.dc.html",
       "prototipo_img": "proto-MetaNutricional-sugerida-large-dark-ios.png",
       "diff_img": "diff-ios-meta-nutricional-sugerida-large-escuro-nativo.png",
-      "ssim": 0.5865,
-      "layout": 0.9093,
-      "cor": 0.9874,
-      "conteudo": 0.476,
-      "aderencia": 0.7635,
-      "deslocamento": 0,
-      "regioes": [
-        {
-          "tipo": "faltando",
-          "area": 0.0376,
-          "x": 0.35,
-          "y": 0.08,
-          "w": 0.061,
-          "h": 0.853
-        }
-      ],
+      "ssim": 0.6873,
+      "layout": 0.9847,
+      "cor": 0.9716,
+      "conteudo": 0.4526,
+      "aderencia": 0.8334,
+      "deslocamento": -4,
+      "regioes": [],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "ec2095f2a",
-      "comparado_em": "2026-12-23T21:10:22"
+      "sha": "e68371cac",
+      "comparado_em": "2026-12-23T21:13:42"
     },
     {
       "arquivo": "ios-meta-nutricional-sugerida-large-nativo.png",
@@ -33696,26 +33653,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/MetaNutricional/MetaNutricional.dc.html",
       "prototipo_img": "proto-MetaNutricional-sugerida-large-light-ios.png",
       "diff_img": "diff-ios-meta-nutricional-sugerida-large-nativo.png",
-      "ssim": 0.5187,
-      "layout": 0.9082,
-      "cor": 0.9992,
-      "conteudo": 0.4651,
-      "aderencia": 0.7317,
-      "deslocamento": 4,
-      "regioes": [
-        {
-          "tipo": "faltando",
-          "area": 0.0348,
-          "x": 0.35,
-          "y": 0.062,
-          "w": 0.061,
-          "h": 0.871
-        }
-      ],
+      "ssim": 0.6443,
+      "layout": 0.9885,
+      "cor": 0.9984,
+      "conteudo": 0.4487,
+      "aderencia": 0.8184,
+      "deslocamento": -8,
+      "regioes": [],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "ec2095f2a",
-      "comparado_em": "2026-12-23T21:10:23"
+      "sha": "e68371cac",
+      "comparado_em": "2026-12-23T21:13:43"
     },
     {
       "arquivo": "ios-meta-nutricional-sugerida-medium-escuro-nativo.png",
@@ -33728,17 +33676,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/MetaNutricional/MetaNutricional.dc.html",
       "prototipo_img": "proto-MetaNutricional-sugerida-medium-dark-ios.png",
       "diff_img": "diff-ios-meta-nutricional-sugerida-medium-escuro-nativo.png",
-      "ssim": 0.7047,
-      "layout": 0.9953,
-      "cor": 0.9912,
-      "conteudo": 0.7126,
-      "aderencia": 0.8492,
-      "deslocamento": 4,
+      "ssim": 0.7032,
+      "layout": 0.9882,
+      "cor": 0.9961,
+      "conteudo": 0.7167,
+      "aderencia": 0.8473,
+      "deslocamento": -4,
       "regioes": [],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "ec2095f2a",
-      "comparado_em": "2026-12-23T21:10:24"
+      "sha": "e68371cac",
+      "comparado_em": "2026-12-23T21:13:44"
     },
     {
       "arquivo": "ios-meta-nutricional-sugerida-medium-nativo.png",
@@ -33751,17 +33699,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/MetaNutricional/MetaNutricional.dc.html",
       "prototipo_img": "proto-MetaNutricional-sugerida-medium-light-ios.png",
       "diff_img": "diff-ios-meta-nutricional-sugerida-medium-nativo.png",
-      "ssim": 0.6574,
-      "layout": 0.9966,
-      "cor": 0.9975,
-      "conteudo": 0.7018,
-      "aderencia": 0.8272,
-      "deslocamento": 4,
+      "ssim": 0.6307,
+      "layout": 0.9967,
+      "cor": 0.9972,
+      "conteudo": 0.7027,
+      "aderencia": 0.8138,
+      "deslocamento": -8,
       "regioes": [],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "ec2095f2a",
-      "comparado_em": "2026-12-23T21:10:25"
+      "sha": "e68371cac",
+      "comparado_em": "2026-12-23T21:13:46"
     },
     {
       "arquivo": "ios-meta-nutricional-ver-compact-escuro-nativo.png",
@@ -35677,26 +35625,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Restricoes/Restricoes.dc.html",
       "prototipo_img": "proto-Restricoes-alergias-compact-dark-ios.png",
       "diff_img": "diff-ios-restricoes-alergias-compact-escuro-nativo.png",
-      "ssim": 0.6988,
-      "layout": 0.9069,
-      "cor": 0.9921,
-      "conteudo": 0.9092,
-      "aderencia": 0.8199,
-      "deslocamento": 0,
-      "regioes": [
-        {
-          "tipo": "tom diferente",
-          "area": 0.4738,
-          "x": 0.103,
-          "y": 0.152,
-          "w": 0.862,
-          "h": 0.739
-        }
-      ],
+      "ssim": 0.751,
+      "layout": 1,
+      "cor": 0.9756,
+      "conteudo": 0.4249,
+      "aderencia": 0.8706,
+      "deslocamento": 4,
+      "regioes": [],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "ec2095f2a",
-      "comparado_em": "2026-12-23T21:10:36"
+      "sha": "e68371cac",
+      "comparado_em": "2026-12-23T21:13:47"
     },
     {
       "arquivo": "ios-restricoes-alergias-compact-nativo.png",
@@ -35709,26 +35648,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Restricoes/Restricoes.dc.html",
       "prototipo_img": "proto-Restricoes-alergias-compact-light-ios.png",
       "diff_img": "diff-ios-restricoes-alergias-compact-nativo.png",
-      "ssim": 0.5424,
-      "layout": 0.8143,
-      "cor": 0.9963,
-      "conteudo": 0.8703,
-      "aderencia": 0.7148,
-      "deslocamento": 0,
-      "regioes": [
-        {
-          "tipo": "a mais",
-          "area": 0.4218,
-          "x": 0.267,
-          "y": 0.161,
-          "w": 0.718,
-          "h": 0.692
-        }
-      ],
+      "ssim": 0.7587,
+      "layout": 0.9945,
+      "cor": 0.9966,
+      "conteudo": 0.3873,
+      "aderencia": 0.877,
+      "deslocamento": 4,
+      "regioes": [],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "ec2095f2a",
-      "comparado_em": "2026-12-23T21:10:37"
+      "sha": "e68371cac",
+      "comparado_em": "2026-12-23T21:13:48"
     },
     {
       "arquivo": "ios-restricoes-alergias-expanded-escuro-nativo.png",
@@ -35741,26 +35671,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Restricoes/Restricoes.dc.html",
       "prototipo_img": "proto-Restricoes-alergias-expanded-dark-ios.png",
       "diff_img": "diff-ios-restricoes-alergias-expanded-escuro-nativo.png",
-      "ssim": 0.8179,
-      "layout": 0.877,
-      "cor": 0.9932,
-      "conteudo": 0.7308,
-      "aderencia": 0.8707,
+      "ssim": 0.8497,
+      "layout": 1,
+      "cor": 0.9904,
+      "conteudo": 0.2449,
+      "aderencia": 0.9229,
       "deslocamento": 0,
-      "regioes": [
-        {
-          "tipo": "tom diferente",
-          "area": 0.4823,
-          "x": 0.211,
-          "y": 0.125,
-          "w": 0.695,
-          "h": 0.802
-        }
-      ],
+      "regioes": [],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "ec2095f2a",
-      "comparado_em": "2026-12-23T21:10:38"
+      "sha": "e68371cac",
+      "comparado_em": "2026-12-23T21:13:49"
     },
     {
       "arquivo": "ios-restricoes-alergias-expanded-nativo.png",
@@ -35773,26 +35694,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Restricoes/Restricoes.dc.html",
       "prototipo_img": "proto-Restricoes-alergias-expanded-light-ios.png",
       "diff_img": "diff-ios-restricoes-alergias-expanded-nativo.png",
-      "ssim": 0.6717,
-      "layout": 0.7365,
-      "cor": 0.9981,
-      "conteudo": 0.6615,
-      "aderencia": 0.7564,
-      "deslocamento": 0,
-      "regioes": [
-        {
-          "tipo": "tom diferente",
-          "area": 0.4404,
-          "x": 0.273,
-          "y": 0.135,
-          "w": 0.641,
-          "h": 0.76
-        }
-      ],
+      "ssim": 0.8724,
+      "layout": 0.9863,
+      "cor": 0.9976,
+      "conteudo": 0.1962,
+      "aderencia": 0.9316,
+      "deslocamento": 4,
+      "regioes": [],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "ec2095f2a",
-      "comparado_em": "2026-12-23T21:10:40"
+      "sha": "e68371cac",
+      "comparado_em": "2026-12-23T21:13:50"
     },
     {
       "arquivo": "ios-restricoes-alergias-large-escuro-nativo.png",
@@ -35805,34 +35717,26 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Restricoes/Restricoes.dc.html",
       "prototipo_img": "proto-Restricoes-alergias-large-dark-ios.png",
       "diff_img": "diff-ios-restricoes-alergias-large-escuro-nativo.png",
-      "ssim": 0.7936,
-      "layout": 0.8336,
-      "cor": 0.9841,
-      "conteudo": 0.5623,
-      "aderencia": 0.8437,
+      "ssim": 0.7486,
+      "layout": 0.9383,
+      "cor": 0.9723,
+      "conteudo": 0.2394,
+      "aderencia": 0.8502,
       "deslocamento": 0,
       "regioes": [
         {
-          "tipo": "tom diferente",
-          "area": 0.3189,
-          "x": 0.378,
-          "y": 0.107,
-          "w": 0.494,
-          "h": 0.747
-        },
-        {
           "tipo": "a mais",
-          "area": 0.0321,
+          "area": 0.0253,
           "x": 0.35,
           "y": 0.844,
           "w": 0.517,
-          "h": 0.107
+          "h": 0.071
         }
       ],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "ec2095f2a",
-      "comparado_em": "2026-12-23T21:10:41"
+      "sha": "e68371cac",
+      "comparado_em": "2026-12-23T21:13:52"
     },
     {
       "arquivo": "ios-restricoes-alergias-large-nativo.png",
@@ -35845,34 +35749,26 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Restricoes/Restricoes.dc.html",
       "prototipo_img": "proto-Restricoes-alergias-large-light-ios.png",
       "diff_img": "diff-ios-restricoes-alergias-large-nativo.png",
-      "ssim": 0.6626,
-      "layout": 0.742,
-      "cor": 0.9989,
-      "conteudo": 0.5175,
-      "aderencia": 0.7537,
-      "deslocamento": 0,
+      "ssim": 0.7407,
+      "layout": 0.9102,
+      "cor": 0.9988,
+      "conteudo": 0.217,
+      "aderencia": 0.8432,
+      "deslocamento": 4,
       "regioes": [
         {
-          "tipo": "tom diferente",
-          "area": 0.2904,
-          "x": 0.422,
-          "y": 0.116,
-          "w": 0.456,
-          "h": 0.729
-        },
-        {
           "tipo": "a mais",
-          "area": 0.027,
+          "area": 0.0223,
           "x": 0.35,
-          "y": 0.844,
+          "y": 0.836,
           "w": 0.517,
-          "h": 0.107
+          "h": 0.08
         }
       ],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "ec2095f2a",
-      "comparado_em": "2026-12-23T21:10:42"
+      "sha": "e68371cac",
+      "comparado_em": "2026-12-23T21:13:53"
     },
     {
       "arquivo": "ios-restricoes-alergias-medium-escuro-nativo.png",
@@ -35885,26 +35781,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Restricoes/Restricoes.dc.html",
       "prototipo_img": "proto-Restricoes-alergias-medium-dark-ios.png",
       "diff_img": "diff-ios-restricoes-alergias-medium-escuro-nativo.png",
-      "ssim": 0.7647,
-      "layout": 0.8947,
-      "cor": 0.9945,
-      "conteudo": 0.8683,
-      "aderencia": 0.8497,
-      "deslocamento": 0,
-      "regioes": [
-        {
-          "tipo": "tom diferente",
-          "area": 0.4946,
-          "x": 0.19,
-          "y": 0.114,
-          "w": 0.772,
-          "h": 0.779
-        }
-      ],
+      "ssim": 0.8001,
+      "layout": 1,
+      "cor": 0.9831,
+      "conteudo": 0.3579,
+      "aderencia": 0.8966,
+      "deslocamento": 4,
+      "regioes": [],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "ec2095f2a",
-      "comparado_em": "2026-12-23T21:10:43"
+      "sha": "e68371cac",
+      "comparado_em": "2026-12-23T21:13:54"
     },
     {
       "arquivo": "ios-restricoes-alergias-medium-nativo.png",
@@ -35917,26 +35804,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Restricoes/Restricoes.dc.html",
       "prototipo_img": "proto-Restricoes-alergias-medium-light-ios.png",
       "diff_img": "diff-ios-restricoes-alergias-medium-nativo.png",
-      "ssim": 0.6185,
-      "layout": 0.769,
-      "cor": 0.9977,
-      "conteudo": 0.794,
-      "aderencia": 0.7395,
-      "deslocamento": 0,
-      "regioes": [
-        {
-          "tipo": "a mais",
-          "area": 0.4614,
-          "x": 0.285,
-          "y": 0.124,
-          "w": 0.712,
-          "h": 0.77
-        }
-      ],
+      "ssim": 0.8044,
+      "layout": 0.9956,
+      "cor": 0.9976,
+      "conteudo": 0.3038,
+      "aderencia": 0.9004,
+      "deslocamento": 4,
+      "regioes": [],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "ec2095f2a",
-      "comparado_em": "2026-12-23T21:10:45"
+      "sha": "e68371cac",
+      "comparado_em": "2026-12-23T21:13:55"
     },
     {
       "arquivo": "ios-restricoes-dependente-compact-escuro-nativo.png",
@@ -35958,8 +35836,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "ec2095f2a",
-      "comparado_em": "2026-12-23T21:10:46"
+      "sha": "e68371cac",
+      "comparado_em": "2026-12-23T21:13:57"
     },
     {
       "arquivo": "ios-restricoes-dependente-compact-nativo.png",
@@ -35981,8 +35859,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "ec2095f2a",
-      "comparado_em": "2026-12-23T21:10:47"
+      "sha": "e68371cac",
+      "comparado_em": "2026-12-23T21:13:58"
     },
     {
       "arquivo": "ios-restricoes-dependente-expanded-escuro-nativo.png",
@@ -36004,8 +35882,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "ec2095f2a",
-      "comparado_em": "2026-12-23T21:10:48"
+      "sha": "e68371cac",
+      "comparado_em": "2026-12-23T21:13:59"
     },
     {
       "arquivo": "ios-restricoes-dependente-expanded-nativo.png",
@@ -36027,8 +35905,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "ec2095f2a",
-      "comparado_em": "2026-12-23T21:10:49"
+      "sha": "e68371cac",
+      "comparado_em": "2026-12-23T21:14:00"
     },
     {
       "arquivo": "ios-restricoes-dependente-large-escuro-nativo.png",
@@ -36050,8 +35928,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "ec2095f2a",
-      "comparado_em": "2026-12-23T21:10:51"
+      "sha": "e68371cac",
+      "comparado_em": "2026-12-23T21:14:01"
     },
     {
       "arquivo": "ios-restricoes-dependente-large-nativo.png",
@@ -36073,8 +35951,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "ec2095f2a",
-      "comparado_em": "2026-12-23T21:10:52"
+      "sha": "e68371cac",
+      "comparado_em": "2026-12-23T21:14:03"
     },
     {
       "arquivo": "ios-restricoes-dependente-medium-escuro-nativo.png",
@@ -36096,8 +35974,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "ec2095f2a",
-      "comparado_em": "2026-12-23T21:10:53"
+      "sha": "e68371cac",
+      "comparado_em": "2026-12-23T21:14:04"
     },
     {
       "arquivo": "ios-restricoes-dependente-medium-nativo.png",
@@ -36119,8 +35997,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "ec2095f2a",
-      "comparado_em": "2026-12-23T21:10:54"
+      "sha": "e68371cac",
+      "comparado_em": "2026-12-23T21:14:05"
     },
     {
       "arquivo": "ios-restricoes-dieta-compact-escuro-nativo.png",
@@ -36133,17 +36011,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Restricoes/Restricoes.dc.html",
       "prototipo_img": "proto-Restricoes-dieta-compact-dark-ios.png",
       "diff_img": "diff-ios-restricoes-dieta-compact-escuro-nativo.png",
-      "ssim": 0.5774,
-      "layout": 0.9844,
-      "cor": 0.8576,
-      "conteudo": 0.4421,
-      "aderencia": 0.7556,
-      "deslocamento": -4,
+      "ssim": 0.832,
+      "layout": 0.9997,
+      "cor": 0.9922,
+      "conteudo": 0.4472,
+      "aderencia": 0.9144,
+      "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "ec2095f2a",
-      "comparado_em": "2026-12-23T21:10:55"
+      "sha": "e68371cac",
+      "comparado_em": "2026-12-23T21:14:06"
     },
     {
       "arquivo": "ios-restricoes-dieta-compact-nativo.png",
@@ -36156,17 +36034,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Restricoes/Restricoes.dc.html",
       "prototipo_img": "proto-Restricoes-dieta-compact-light-ios.png",
       "diff_img": "diff-ios-restricoes-dieta-compact-nativo.png",
-      "ssim": 0.4803,
-      "layout": 0.9906,
-      "cor": 0.8668,
-      "conteudo": 0.4558,
-      "aderencia": 0.7107,
+      "ssim": 0.7878,
+      "layout": 0.9933,
+      "cor": 0.9984,
+      "conteudo": 0.4356,
+      "aderencia": 0.8916,
       "deslocamento": -4,
       "regioes": [],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "ec2095f2a",
-      "comparado_em": "2026-12-23T21:10:57"
+      "sha": "e68371cac",
+      "comparado_em": "2026-12-23T21:14:07"
     },
     {
       "arquivo": "ios-restricoes-dieta-expanded-escuro-nativo.png",
@@ -36179,17 +36057,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Restricoes/Restricoes.dc.html",
       "prototipo_img": "proto-Restricoes-dieta-expanded-dark-ios.png",
       "diff_img": "diff-ios-restricoes-dieta-expanded-escuro-nativo.png",
-      "ssim": 0.6731,
-      "layout": 0.9618,
-      "cor": 0.9395,
-      "conteudo": 0.3193,
-      "aderencia": 0.813,
+      "ssim": 0.8594,
+      "layout": 0.986,
+      "cor": 0.996,
+      "conteudo": 0.3102,
+      "aderencia": 0.9247,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "ec2095f2a",
-      "comparado_em": "2026-12-23T21:10:58"
+      "sha": "e68371cac",
+      "comparado_em": "2026-12-23T21:14:08"
     },
     {
       "arquivo": "ios-restricoes-dieta-expanded-nativo.png",
@@ -36202,17 +36080,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Restricoes/Restricoes.dc.html",
       "prototipo_img": "proto-Restricoes-dieta-expanded-light-ios.png",
       "diff_img": "diff-ios-restricoes-dieta-expanded-nativo.png",
-      "ssim": 0.6068,
-      "layout": 0.9782,
-      "cor": 0.9422,
-      "conteudo": 0.3245,
-      "aderencia": 0.7853,
+      "ssim": 0.8183,
+      "layout": 0.9861,
+      "cor": 0.9991,
+      "conteudo": 0.3066,
+      "aderencia": 0.9048,
       "deslocamento": -4,
       "regioes": [],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "ec2095f2a",
-      "comparado_em": "2026-12-23T21:10:59"
+      "sha": "e68371cac",
+      "comparado_em": "2026-12-23T21:14:10"
     },
     {
       "arquivo": "ios-restricoes-dieta-large-escuro-nativo.png",
@@ -36225,17 +36103,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Restricoes/Restricoes.dc.html",
       "prototipo_img": "proto-Restricoes-dieta-large-dark-ios.png",
       "diff_img": "diff-ios-restricoes-dieta-large-escuro-nativo.png",
-      "ssim": 0.7141,
-      "layout": 0.9639,
-      "cor": 0.9565,
-      "conteudo": 0.2433,
-      "aderencia": 0.8375,
+      "ssim": 0.8651,
+      "layout": 0.9834,
+      "cor": 0.9735,
+      "conteudo": 0.2377,
+      "aderencia": 0.9223,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "ec2095f2a",
-      "comparado_em": "2026-12-23T21:11:00"
+      "sha": "e68371cac",
+      "comparado_em": "2026-12-23T21:14:11"
     },
     {
       "arquivo": "ios-restricoes-dieta-large-nativo.png",
@@ -36248,17 +36126,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Restricoes/Restricoes.dc.html",
       "prototipo_img": "proto-Restricoes-dieta-large-light-ios.png",
       "diff_img": "diff-ios-restricoes-dieta-large-nativo.png",
-      "ssim": 0.657,
-      "layout": 0.9624,
-      "cor": 0.9564,
-      "conteudo": 0.2541,
-      "aderencia": 0.8085,
+      "ssim": 0.8226,
+      "layout": 0.965,
+      "cor": 0.9985,
+      "conteudo": 0.2424,
+      "aderencia": 0.9005,
       "deslocamento": -4,
       "regioes": [],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "ec2095f2a",
-      "comparado_em": "2026-12-23T21:11:01"
+      "sha": "e68371cac",
+      "comparado_em": "2026-12-23T21:14:12"
     },
     {
       "arquivo": "ios-restricoes-dieta-medium-escuro-nativo.png",
@@ -36271,26 +36149,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Restricoes/Restricoes.dc.html",
       "prototipo_img": "proto-Restricoes-dieta-medium-dark-ios.png",
       "diff_img": "diff-ios-restricoes-dieta-medium-escuro-nativo.png",
-      "ssim": 0.6516,
-      "layout": 0.9342,
-      "cor": 0.9323,
-      "conteudo": 0.4049,
-      "aderencia": 0.7925,
+      "ssim": 0.8348,
+      "layout": 0.9672,
+      "cor": 0.9942,
+      "conteudo": 0.3928,
+      "aderencia": 0.9064,
       "deslocamento": 0,
-      "regioes": [
-        {
-          "tipo": "a mais",
-          "area": 0.0202,
-          "x": 0.415,
-          "y": 0.133,
-          "w": 0.499,
-          "h": 0.057
-        }
-      ],
+      "regioes": [],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "ec2095f2a",
-      "comparado_em": "2026-12-23T21:11:03"
+      "sha": "e68371cac",
+      "comparado_em": "2026-12-23T21:14:13"
     },
     {
       "arquivo": "ios-restricoes-dieta-medium-nativo.png",
@@ -36303,17 +36172,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Restricoes/Restricoes.dc.html",
       "prototipo_img": "proto-Restricoes-dieta-medium-light-ios.png",
       "diff_img": "diff-ios-restricoes-dieta-medium-nativo.png",
-      "ssim": 0.5654,
-      "layout": 0.9812,
-      "cor": 0.927,
-      "conteudo": 0.3637,
-      "aderencia": 0.7625,
+      "ssim": 0.7979,
+      "layout": 0.991,
+      "cor": 0.9979,
+      "conteudo": 0.3554,
+      "aderencia": 0.8958,
       "deslocamento": -4,
       "regioes": [],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "ec2095f2a",
-      "comparado_em": "2026-12-23T21:11:04"
+      "sha": "e68371cac",
+      "comparado_em": "2026-12-23T21:14:15"
     },
     {
       "arquivo": "ios-restricoes-salvo-compact-escuro-nativo.png",
@@ -36344,8 +36213,8 @@
       ],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "ec2095f2a",
-      "comparado_em": "2026-12-23T21:11:05"
+      "sha": "e68371cac",
+      "comparado_em": "2026-12-23T21:14:16"
     },
     {
       "arquivo": "ios-restricoes-salvo-compact-nativo.png",
@@ -36384,8 +36253,8 @@
       ],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "ec2095f2a",
-      "comparado_em": "2026-12-23T21:11:06"
+      "sha": "e68371cac",
+      "comparado_em": "2026-12-23T21:14:17"
     },
     {
       "arquivo": "ios-restricoes-salvo-expanded-escuro-nativo.png",
@@ -36416,8 +36285,8 @@
       ],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "ec2095f2a",
-      "comparado_em": "2026-12-23T21:11:07"
+      "sha": "e68371cac",
+      "comparado_em": "2026-12-23T21:14:18"
     },
     {
       "arquivo": "ios-restricoes-salvo-expanded-nativo.png",
@@ -36448,8 +36317,8 @@
       ],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "ec2095f2a",
-      "comparado_em": "2026-12-23T21:11:09"
+      "sha": "e68371cac",
+      "comparado_em": "2026-12-23T21:14:19"
     },
     {
       "arquivo": "ios-restricoes-salvo-large-escuro-nativo.png",
@@ -36471,8 +36340,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "ec2095f2a",
-      "comparado_em": "2026-12-23T21:11:10"
+      "sha": "e68371cac",
+      "comparado_em": "2026-12-23T21:14:21"
     },
     {
       "arquivo": "ios-restricoes-salvo-large-nativo.png",
@@ -36503,8 +36372,8 @@
       ],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "ec2095f2a",
-      "comparado_em": "2026-12-23T21:11:11"
+      "sha": "e68371cac",
+      "comparado_em": "2026-12-23T21:14:22"
     },
     {
       "arquivo": "ios-restricoes-salvo-medium-escuro-nativo.png",
@@ -36535,8 +36404,8 @@
       ],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "ec2095f2a",
-      "comparado_em": "2026-12-23T21:11:12"
+      "sha": "e68371cac",
+      "comparado_em": "2026-12-23T21:14:23"
     },
     {
       "arquivo": "ios-restricoes-salvo-medium-nativo.png",
@@ -36575,8 +36444,8 @@
       ],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "ec2095f2a",
-      "comparado_em": "2026-12-23T21:11:13"
+      "sha": "e68371cac",
+      "comparado_em": "2026-12-23T21:14:24"
     },
     {
       "arquivo": "ios-restricoes-ver-compact-escuro-nativo.png",
@@ -36598,8 +36467,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "ec2095f2a",
-      "comparado_em": "2026-12-23T21:11:15"
+      "sha": "e68371cac",
+      "comparado_em": "2026-12-23T21:14:25"
     },
     {
       "arquivo": "ios-restricoes-ver-compact-nativo.png",
@@ -36621,8 +36490,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "ec2095f2a",
-      "comparado_em": "2026-12-23T21:11:16"
+      "sha": "e68371cac",
+      "comparado_em": "2026-12-23T21:14:27"
     },
     {
       "arquivo": "ios-restricoes-ver-expanded-escuro-nativo.png",
@@ -36644,8 +36513,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "ec2095f2a",
-      "comparado_em": "2026-12-23T21:11:17"
+      "sha": "e68371cac",
+      "comparado_em": "2026-12-23T21:14:28"
     },
     {
       "arquivo": "ios-restricoes-ver-expanded-nativo.png",
@@ -36667,8 +36536,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "ec2095f2a",
-      "comparado_em": "2026-12-23T21:11:18"
+      "sha": "e68371cac",
+      "comparado_em": "2026-12-23T21:14:29"
     },
     {
       "arquivo": "ios-restricoes-ver-large-escuro-nativo.png",
@@ -36690,8 +36559,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "ec2095f2a",
-      "comparado_em": "2026-12-23T21:11:19"
+      "sha": "e68371cac",
+      "comparado_em": "2026-12-23T21:14:30"
     },
     {
       "arquivo": "ios-restricoes-ver-large-nativo.png",
@@ -36713,8 +36582,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "ec2095f2a",
-      "comparado_em": "2026-12-23T21:11:21"
+      "sha": "e68371cac",
+      "comparado_em": "2026-12-23T21:14:32"
     },
     {
       "arquivo": "ios-restricoes-ver-medium-escuro-nativo.png",
@@ -36736,8 +36605,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "ec2095f2a",
-      "comparado_em": "2026-12-23T21:11:22"
+      "sha": "e68371cac",
+      "comparado_em": "2026-12-23T21:14:33"
     },
     {
       "arquivo": "ios-restricoes-ver-medium-nativo.png",
@@ -36759,8 +36628,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "ec2095f2a",
-      "comparado_em": "2026-12-23T21:11:23"
+      "sha": "e68371cac",
+      "comparado_em": "2026-12-23T21:14:34"
     },
     {
       "arquivo": "web-adicionar-alimento-aviso-compact.png",

@@ -362,7 +362,7 @@ import UIKit
     @Test("[RF-ALI-RESTRICAO-001] restricoes-dieta")
     func restricoesDieta() async throws {
         let m = await FoodsWorld().restrictions()
-        try await gravar("restricoes-dieta") { DietView(model: m, onBack: {}) }
+        try await gravar("restricoes-dieta") { DietView(model: m, onBack: {}, choice: .some("vegetarian")) }
     }
 
     @Test("[RF-ALI-RESTRICAO-002] restricoes-alergias")

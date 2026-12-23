@@ -345,6 +345,11 @@ struct DietView: View {
     let onBack: () -> Void
     @State private var choice: String??
 
+    /// `choice`: the diet as picked (capture test of the roteiro, prototype Restricoes `dieta`).
+    init(model: RestrictionsModel, onBack: @escaping () -> Void, choice: String?? = nil) {
+        self.model = model; self.onBack = onBack; _choice = State(initialValue: choice)
+    }
+
     private func value(_ r: DietaryRestrictions) -> String? { choice ?? r.diet }
 
     var body: some View {
@@ -354,7 +359,8 @@ struct DietView: View {
             let options: [(id: String?, name: String)] = [(nil, T.restrictionsNoDiet)] + NutritionNames.diets.map { (Optional($0.id), Fmt.dietName($0.id)) }
             VStack(spacing: MfpSpace.s2) {
                 ForEach(options, id: \.name) { o in
-                    TapRow(title: o.name, meta: o.id.flatMap { hints[$0] }, selected: value(s.data) == o.id) { choice = .some(o.id) }
+                    MfpCheckbox(o.name, isOn: Binding(get: { value(s.data) == o.id }, set: { if $0 { choice = .some(o.id) } }),
+                                description: o.id.flatMap { hints[$0] }, radio: true)
                 }
             }
             .accessibilityElement(children: .contain)
@@ -382,13 +388,11 @@ struct AllergiesView: View {
             let v = value(s.data)
             ForEach([("allergy", T.restrictionsAllergies), ("intolerance", T.restrictionsIntolerances)], id: \.0) { kind, legend in
                 GroupHeading(legend)
-                VStack(spacing: MfpSpace.s2) {
+                // Prototype Restricoes `alergias`: plain checkboxes, one per line.
+                VStack(alignment: .leading, spacing: MfpSpace.s3) {
                     ForEach(NutritionNames.restrictions.filter { $0.kind == kind }, id: \.id) { r in
                         let label = kind == "allergy" ? Fmt.allergenName(r.allergens.first ?? "") : Fmt.restrictionName(r.id)
-                        Toggle(isOn: Binding(get: { v.contains(r.id) }, set: { on in picked = on ? v + [r.id] : v.filter { $0 != r.id } })) {
-                            Text(label).font(MfpFont.body).foregroundStyle(MfpColor.textPrimary)
-                        }
-                        .toggleStyle(MfpCheckboxCardStyle())
+                        MfpCheckbox(label, isOn: Binding(get: { v.contains(r.id) }, set: { on in picked = on ? v + [r.id] : v.filter { $0 != r.id } }))
                     }
                 }
             }
