@@ -30,6 +30,7 @@ export const BarbellIcon = icon('M5 7v10M8 8v8M16 8v8M19 7v10M2.5 12h19');
 export const MachineIcon = icon('M5 21V4M19 21V4M5 8h14M9 8v7h6V8M9 15v6');
 export const DumbbellIcon = icon('M6.5 8v8M17.5 8v8M3.5 10v4M20.5 10v4M6.5 12h11');
 export const BodyIcon = icon('M12 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4M12 8.5v6.5M7.5 11h9M9 21l3-6 3 6');
+export const FiltersIcon = icon('M4 6h16M7 12h10M10 18h4');
 export const PlusIcon = icon('M12 5v14M5 12h14');
 export const LinkIcon = icon('M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1');
 export const EditIcon = icon('M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4');

@@ -57,4 +57,15 @@ describe('RF-SAU-EXERCICIO-003', () => {
     await waitFor(() => expect(fake.state.library.family.find((e) => e.name === 'Prancha com toque no ombro')?.primaryMuscles).toEqual([]));
     void within;
   });
+
+  it('[RF-SAU-EXERCICIO-003] C04 Atalho na busca (pedido de 2026-12-15, EXR-02)', async () => {
+    await renderWorkouts('/workouts/exercises?add=w-legs-1&day=3');
+    fireEvent.change(await screen.findByRole('searchbox', { name: 'Buscar exercício' }), { target: { value: 'agachamento' } });
+    // Next to "Filtros", with the hint, while the search still has results.
+    expect(await screen.findByText('Agachamento livre')).toBeTruthy();
+    expect(screen.getByText('Não achou? Crie um exercício da família.')).toBeTruthy();
+    fireEvent.click(screen.getByRole('link', { name: 'Criar exercício da família' }));
+    expect(((await name()) as HTMLInputElement).value).toBe('agachamento');
+    expect(await button('Salvar e adicionar')).toBeTruthy();
+  });
 });

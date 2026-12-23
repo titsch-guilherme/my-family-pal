@@ -4,7 +4,7 @@
   "sha": "6eb8e8ead",
   "itens": {
     "TELA:AvaliacaoCorporal": "4d0d00242650475b",
-    "TELA:BibliotecaExercicios": "d45cbf7affcd186f",
+    "TELA:BibliotecaExercicios": "d4cddfd9d8214427",
     "TELA:ExecucaoTreino": "1f3f9a955f99efe2",
     "TELA:Objetivos": "de2b06046e7f60ff",
     "TELA:Progresso": "35fa431d143251b0",
@@ -613,7 +613,7 @@
     "TEXTO:workouts.workoutName": "ae1685ae452b973d",
     "TEXTO:workouts.workoutsAndRests": "d2c34271dfaa4062",
     "DADOS": "21671eafd0ce329e",
-    "ROTEIRO": "c63fb9588a03a116",
+    "ROTEIRO": "8852bfacb4c09371",
     "TEXTO:session.skipRestShort": "c0bb4174c3c72202",
     "TEXTO:session.suggestKeepNewLoadWhy": "022e3cd40c86d443",
     "TEXTO:common.network": "9e078fad64284c9e",
@@ -654,7 +654,17 @@
     "TEXTO:workouts.useThisPlan": "5c922a2d0a21eed2",
     "TEXTO:health.unitCm": "e10482d1e48fa973",
     "TEXTO:health.unitIn": "09abe2902a8c329c",
-    "TEXTO:health.unitLb": "1e0342ffd354f59b"
+    "TEXTO:health.unitLb": "1e0342ffd354f59b",
+    "TEXTO:exercises.activeFilters": "0945af24a890aa5c",
+    "TEXTO:exercises.clearFilters": "c1842e09ae183039",
+    "TEXTO:exercises.createHint": "1fbcd8d741540593",
+    "TEXTO:exercises.filterMuscle": "5cb3ccb71a7e86a2",
+    "TEXTO:exercises.filters": "aa3803bf412a857f",
+    "TEXTO:exercises.filtersActive": "988d1d0f52d033b5",
+    "TEXTO:exercises.filtersActiveOne": "2dfc116024ffa4f4",
+    "TEXTO:exercises.removeFilter": "9fb0dd21ea7970fd",
+    "TEXTO:exercises.showCount": "77d90ca95416ba22",
+    "TEXTO:exercises.showCountOne": "0f0798f40a9006d9"
   },
   "mudancas": [
     {
@@ -1376,6 +1386,114 @@
       "sha": "c6bc0706",
       "de": "9c96232036b594bf",
       "para": "9953a841d223dd83"
+    },
+    {
+      "item": "TELA:BibliotecaExercicios",
+      "classe": "mecanica",
+      "ref": "DIV-534",
+      "em": "2026-12-23T19:15:11",
+      "sha": "764d68506",
+      "de": "d45cbf7affcd186f",
+      "para": "d4cddfd9d8214427"
+    },
+    {
+      "item": "TEXTO:exercises.activeFilters",
+      "classe": "mecanica",
+      "ref": "DIV-535",
+      "em": "2026-12-23T19:15:12",
+      "sha": "764d68506",
+      "de": "",
+      "para": "0945af24a890aa5c"
+    },
+    {
+      "item": "TEXTO:exercises.clearFilters",
+      "classe": "mecanica",
+      "ref": "DIV-535",
+      "em": "2026-12-23T19:15:12",
+      "sha": "764d68506",
+      "de": "",
+      "para": "c1842e09ae183039"
+    },
+    {
+      "item": "TEXTO:exercises.createHint",
+      "classe": "mecanica",
+      "ref": "DIV-535",
+      "em": "2026-12-23T19:15:12",
+      "sha": "764d68506",
+      "de": "",
+      "para": "1fbcd8d741540593"
+    },
+    {
+      "item": "TEXTO:exercises.filterMuscle",
+      "classe": "mecanica",
+      "ref": "DIV-535",
+      "em": "2026-12-23T19:15:12",
+      "sha": "764d68506",
+      "de": "",
+      "para": "5cb3ccb71a7e86a2"
+    },
+    {
+      "item": "TEXTO:exercises.filters",
+      "classe": "mecanica",
+      "ref": "DIV-535",
+      "em": "2026-12-23T19:15:12",
+      "sha": "764d68506",
+      "de": "",
+      "para": "aa3803bf412a857f"
+    },
+    {
+      "item": "TEXTO:exercises.filtersActive",
+      "classe": "mecanica",
+      "ref": "DIV-535",
+      "em": "2026-12-23T19:15:12",
+      "sha": "764d68506",
+      "de": "",
+      "para": "988d1d0f52d033b5"
+    },
+    {
+      "item": "TEXTO:exercises.filtersActiveOne",
+      "classe": "mecanica",
+      "ref": "DIV-535",
+      "em": "2026-12-23T19:15:12",
+      "sha": "764d68506",
+      "de": "",
+      "para": "2dfc116024ffa4f4"
+    },
+    {
+      "item": "TEXTO:exercises.removeFilter",
+      "classe": "mecanica",
+      "ref": "DIV-535",
+      "em": "2026-12-23T19:15:12",
+      "sha": "764d68506",
+      "de": "",
+      "para": "9fb0dd21ea7970fd"
+    },
+    {
+      "item": "TEXTO:exercises.showCount",
+      "classe": "mecanica",
+      "ref": "DIV-535",
+      "em": "2026-12-23T19:15:12",
+      "sha": "764d68506",
+      "de": "",
+      "para": "77d90ca95416ba22"
+    },
+    {
+      "item": "TEXTO:exercises.showCountOne",
+      "classe": "mecanica",
+      "ref": "DIV-535",
+      "em": "2026-12-23T19:15:12",
+      "sha": "764d68506",
+      "de": "",
+      "para": "0f0798f40a9006d9"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "mecanica",
+      "ref": "DIV-534",
+      "em": "2026-12-23T19:15:14",
+      "sha": "764d68506",
+      "de": "c63fb9588a03a116",
+      "para": "8852bfacb4c09371"
     }
   ]
 }

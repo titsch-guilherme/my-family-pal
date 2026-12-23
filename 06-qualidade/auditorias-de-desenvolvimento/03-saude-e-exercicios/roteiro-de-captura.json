@@ -7,11 +7,13 @@
       "estado": "lista",
       "rfs": [
         "RF-SAU-EXERCICIO-001",
+        "RF-SAU-EXERCICIO-003",
         "RF-SAU-TREINO-003"
       ],
       "criterios": [
         "RF-SAU-EXERCICIO-001:C01",
         "RF-SAU-EXERCICIO-001:C05",
+        "RF-SAU-EXERCICIO-003:C04",
         "RF-SAU-TREINO-003:C01"
       ],
       "descricao": "Escolher exercícios para o treino",
@@ -64,7 +66,8 @@
         "RF-SAU-EXERCICIO-001"
       ],
       "criterios": [
-        "RF-SAU-EXERCICIO-001:C02"
+        "RF-SAU-EXERCICIO-001:C02",
+        "RF-SAU-EXERCICIO-001:C07"
       ],
       "descricao": "Filtros: costas + halteres",
       "plataformas": [
@@ -79,6 +82,30 @@
         ]
       },
       "como_chegar": "Saúde → BibliotecaExercicios, estado \"filtro\" do protótipo: Filtros: costas + halteres"
+    },
+    {
+      "id": "biblioteca-exercicios-filtros",
+      "tela": "BibliotecaExercicios",
+      "estado": "filtros",
+      "rfs": [
+        "RF-SAU-EXERCICIO-001"
+      ],
+      "criterios": [
+        "RF-SAU-EXERCICIO-001:C07"
+      ],
+      "descricao": "Filtros abertos: grupos musculares e equipamentos",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "workouts/exercises?state=filtros",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Saúde → BibliotecaExercicios, estado \"filtros\" do protótipo: tocar em \"Filtros\" com costas + halteres escolhidos"
     },
     {
       "id": "biblioteca-exercicios-trocar",
