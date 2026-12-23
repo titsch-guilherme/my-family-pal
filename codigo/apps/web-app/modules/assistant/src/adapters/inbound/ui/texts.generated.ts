@@ -9,25 +9,6 @@ export const PT_BR = {
   nav: {
     assistant: 'Assistente',
   },
-  family: {
-    rename: 'Renomear a família',
-    addDependent: 'Adicionar dependente',
-  },
-  adult: {
-    editName: 'Editar nome',
-    leave: 'Sair da família',
-    promoteTitle: (name: string) => `Tornar ${name} administrador?`,
-    demoteTitle: (name: string) => `Remover o papel de administrador de ${name}?`,
-    demoteSelfTitle: 'Deixar de ser administrador?',
-    leaveTitle: (family: string) => `Sair da ${family}?`,
-  },
-  dependent: {
-    unlinkTitle: (name: string) => `Desvincular a conta de ${name}?`,
-    convertTitle: (name: string) => `Converter ${name} em perfil adulto?`,
-    convertConfirm: 'Converter em adulto',
-    removeTitle: (name: string) => `Remover ${name} e excluir o perfil?`,
-    removeConfirm: 'Remover e excluir',
-  },
   assistant: {
     skeletonBody: 'Assistente da família (chat e confirmações). (esqueleto)',
     empty: 'Sem sugestões agora',
@@ -347,12 +328,6 @@ export const PT_BR = {
     },
     inputShort: 'Mensagem',
   },
-  nutrition: {
-    deleteNamed: (name: string) => `Excluir “${name}”?`,
-  },
-  workouts: {
-    deleteTitle: (name: string) => `Excluir “${name}”?`,
-  },
 };
 
 export type Texts = typeof PT_BR;
@@ -364,25 +339,6 @@ export const EN_US: Texts = {
   },
   nav: {
     assistant: 'Assistant',
-  },
-  family: {
-    rename: 'Rename the family',
-    addDependent: 'Add dependent',
-  },
-  adult: {
-    editName: 'Edit name',
-    leave: 'Leave family',
-    promoteTitle: (name: string) => `Make ${name} an admin?`,
-    demoteTitle: (name: string) => `Remove ${name}'s admin role?`,
-    demoteSelfTitle: 'Stop being an admin?',
-    leaveTitle: (family: string) => `Leave ${family}?`,
-  },
-  dependent: {
-    unlinkTitle: (name: string) => `Unlink ${name}'s account?`,
-    convertTitle: (name: string) => `Convert ${name} to an adult profile?`,
-    convertConfirm: 'Convert to adult',
-    removeTitle: (name: string) => `Remove ${name} and delete the profile?`,
-    removeConfirm: 'Remove and delete',
   },
   assistant: {
     skeletonBody: "The family's assistant (chat and confirmations). (skeleton)",
@@ -702,11 +658,5 @@ export const EN_US: Texts = {
       undone: 'Undone',
     },
     inputShort: 'Message',
-  },
-  nutrition: {
-    deleteNamed: (name: string) => `Delete “${name}”?`,
-  },
-  workouts: {
-    deleteTitle: (name: string) => `Delete “${name}”?`,
   },
 };

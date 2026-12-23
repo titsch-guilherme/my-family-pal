@@ -9,20 +9,7 @@ enum T {
     private static func pick(_ pt: String, _ en: String) -> String { portuguese ? pt : en }
 
     static var assistantTitle: String { pick("Assistente", "Assistant") }
-    static var familyRename: String { pick("Renomear a família", "Rename the family") }
-    static var adultEditName: String { pick("Editar nome", "Edit name") }
-    static var adultLeave: String { pick("Sair da família", "Leave family") }
-    static func adultPromoteTitle(_ name: String) -> String { pick("Tornar \(name) administrador?", "Make \(name) an admin?") }
-    static func adultDemoteTitle(_ name: String) -> String { pick("Remover o papel de administrador de \(name)?", "Remove \(name)'s admin role?") }
-    static var adultDemoteSelfTitle: String { pick("Deixar de ser administrador?", "Stop being an admin?") }
-    static func adultLeaveTitle(_ family: String) -> String { pick("Sair da \(family)?", "Leave \(family)?") }
-    static func dependentUnlinkTitle(_ name: String) -> String { pick("Desvincular a conta de \(name)?", "Unlink \(name)'s account?") }
-    static func dependentConvertTitle(_ name: String) -> String { pick("Converter \(name) em perfil adulto?", "Convert \(name) to an adult profile?") }
-    static var dependentConvertConfirm: String { pick("Converter em adulto", "Convert to adult") }
-    static func dependentRemoveTitle(_ name: String) -> String { pick("Remover \(name) e excluir o perfil?", "Remove \(name) and delete the profile?") }
-    static var dependentRemoveConfirm: String { pick("Remover e excluir", "Remove and delete") }
     static var assistantPlaceholderBody: String { pick("Chat com o assistente e confirmações.", "Chat with the assistant and confirmations.") }
-    static func nutritionDeleteNamed(_ name: String) -> String { pick("Excluir “\(name)”?", "Delete “\(name)”?") }
     static var assistantGreeting: String { pick("Como posso ajudar hoje?", "How can I help today?") }
     static var assistantInputLabel: String { pick("Mensagem para o assistente", "Message to the assistant") }
     static func assistantActingAs(_ name: String) -> String { pick("Em nome de \(name)", "On behalf of \(name)") }
@@ -276,6 +263,4 @@ enum T {
     static var assistantVoiceDictated: String { pick("Ditado", "Dictated") }
     static var assistantViewPending: String { pick("Não registrado", "Not logged") }
     static var assistantInputShort: String { pick("Mensagem", "Message") }
-    static var familyAddDependent: String { pick("Adicionar dependente", "Add dependent") }
-    static func workoutsDeleteTitle(_ name: String) -> String { pick("Excluir “\(name)”?", "Delete “\(name)”?") }
 }

@@ -2,7 +2,7 @@ import type { ConfirmationSummary } from '../../../domain/pending-action.ts';
 import type { Locale } from '../../../domain/message-request.ts';
 import type { ToolContext } from '../../../ports/tools.ts';
 import type { ServiceOutcome, ServiceClient } from './service-client.ts';
-import { TEXTS } from './texts.generated.ts';
+import { TEXTS } from './card-lines.generated.ts';
 
 type Args = Readonly<Record<string, unknown>>;
 type Params = Readonly<Record<string, string>>;

@@ -1658,10 +1658,7 @@
       "destinos": [
         "android:family",
         "ios:family",
-        "web:family",
-        "android:assistant",
-        "ios:assistant",
-        "web:assistant"
+        "web:family"
       ]
     },
     "family.renameTitle": {
@@ -2685,10 +2682,7 @@
       "destinos": [
         "android:family",
         "ios:family",
-        "web:family",
-        "android:assistant",
-        "ios:assistant",
-        "web:assistant"
+        "web:family"
       ]
     },
     "adult.editNameHelp": {
@@ -2742,10 +2736,7 @@
       "destinos": [
         "android:family",
         "ios:family",
-        "web:family",
-        "android:assistant",
-        "ios:assistant",
-        "web:assistant"
+        "web:family"
       ]
     },
     "adult.deleteAccount": {
@@ -2766,10 +2757,7 @@
       "destinos": [
         "android:family",
         "ios:family",
-        "web:family",
-        "android:assistant",
-        "ios:assistant",
-        "web:assistant"
+        "web:family"
       ]
     },
     "adult.promoteBody": {
@@ -2793,10 +2781,7 @@
       "destinos": [
         "android:family",
         "ios:family",
-        "web:family",
-        "android:assistant",
-        "ios:assistant",
-        "web:assistant"
+        "web:family"
       ]
     },
     "adult.demoteBody": {
@@ -2826,10 +2811,7 @@
       "destinos": [
         "android:family",
         "ios:family",
-        "web:family",
-        "android:assistant",
-        "ios:assistant",
-        "web:assistant"
+        "web:family"
       ]
     },
     "adult.demoteSelfBody": {
@@ -2891,10 +2873,7 @@
       "destinos": [
         "android:family",
         "ios:family",
-        "web:family",
-        "android:assistant",
-        "ios:assistant",
-        "web:assistant"
+        "web:family"
       ]
     },
     "adult.leaveItems": {
@@ -3744,10 +3723,7 @@
       "destinos": [
         "android:family",
         "ios:family",
-        "web:family",
-        "android:assistant",
-        "ios:assistant",
-        "web:assistant"
+        "web:family"
       ]
     },
     "dependent.unlinkBody": {
@@ -3771,10 +3747,7 @@
       "destinos": [
         "android:family",
         "ios:family",
-        "web:family",
-        "android:assistant",
-        "ios:assistant",
-        "web:assistant"
+        "web:family"
       ]
     },
     "dependent.convertItems": {
@@ -3803,10 +3776,7 @@
       "destinos": [
         "android:family",
         "ios:family",
-        "web:family",
-        "android:assistant",
-        "ios:assistant",
-        "web:assistant"
+        "web:family"
       ]
     },
     "dependent.removeTitle": {
@@ -3818,10 +3788,7 @@
       "destinos": [
         "android:family",
         "ios:family",
-        "web:family",
-        "android:assistant",
-        "ios:assistant",
-        "web:assistant"
+        "web:family"
       ]
     },
     "dependent.removeItems": {
@@ -3850,10 +3817,7 @@
       "destinos": [
         "android:family",
         "ios:family",
-        "web:family",
-        "android:assistant",
-        "ios:assistant",
-        "web:assistant"
+        "web:family"
       ]
     },
     "dependent.removed": {
@@ -5432,10 +5396,7 @@
         "web:recipes",
         "android:menu",
         "ios:menu",
-        "web:menu",
-        "android:assistant",
-        "ios:assistant",
-        "web:assistant"
+        "web:menu"
       ]
     },
     "nutrition.undo": {
@@ -14565,10 +14526,7 @@
       "destinos": [
         "android:family",
         "ios:family",
-        "web:family",
-        "android:assistant",
-        "ios:assistant",
-        "web:assistant"
+        "web:family"
       ]
     },
     "family.metaMemberGuardian": {
@@ -16874,10 +16832,7 @@
       "destinos": [
         "android:workouts",
         "ios:workouts",
-        "web:workouts",
-        "android:assistant",
-        "ios:assistant",
-        "web:assistant"
+        "web:workouts"
       ],
       "nota": "Título da confirmação simples de excluir treino (RF-SAU-TREINO-005); o corpo é workouts.deleteWorkoutBody."
     },

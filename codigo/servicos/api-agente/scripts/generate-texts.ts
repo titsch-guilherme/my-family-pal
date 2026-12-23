@@ -5,7 +5,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 const CATALOG = new URL('../../../../01-requisitos-funcionais/_artefatos/catalogo-de-textos/catalogo-de-textos.json', import.meta.url);
-export const OUTPUT = new URL('../src/adapters/outbound/tools/texts.generated.ts', import.meta.url);
+export const OUTPUT = new URL('../src/adapters/outbound/tools/card-lines.generated.ts', import.meta.url);
 
 const KEYS = [
   'adult.editName',
