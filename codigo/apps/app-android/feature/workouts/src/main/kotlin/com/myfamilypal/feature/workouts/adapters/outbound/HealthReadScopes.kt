@@ -8,7 +8,7 @@ package com.myfamilypal.feature.workouts.adapters.outbound
 internal object HealthReadScopes {
     val kinds: Map<String, List<String>> = mapOf(
         "SearchExercises" to listOf("exercise", "session"),
-        "GetExercise" to listOf("exercise"),
+        "GetExercise" to listOf("exercise", "video"),
         "GetExerciseHistory" to listOf("session"),
         "ListPersonalRecords" to listOf("session", "exercise"),
         "ListWorkouts" to listOf("workout", "session", "plan"),
@@ -22,6 +22,7 @@ internal object HealthReadScopes {
         "GetProgressHistory" to listOf("goal", "entry", "assessment"),
         "ListBodyAssessments" to listOf("assessment", "entry"),
         "GetHealthProfile" to listOf("profile"),
+        "GetHomeHealthSummary" to listOf("plan", "workout", "session", "goal", "entry", "assessment"),
     )
 
     fun kindsOf(query: String): List<String> = kinds[query].orEmpty()

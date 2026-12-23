@@ -7,8 +7,8 @@ rf: RF-SAU-TREINO-013
 componente: servico-saude
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/treinos/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [servico-saude]
-base: 1649474eef59e6af
-atualizado: 2026-12-16
+base: e9595b8b4db5d2bf
+atualizado: 2026-12-23
 ---
 
 # RF-SAU-TREINO-013 · servico-saude — Agrupar exercícios em superset
@@ -86,7 +86,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Descanso do superset` | `b43c4829afe83422` |
 | Cenário | `Desfazer superset` | `ba5a16130b393282` |
 | RN | `RN-SAU-TREINO-013` | `ba043842cff6ea22` |
-| Contrato | `codigo/contratos/health/commands/CreateWorkout.v1.json` | `041a970cae0c4ee1` |
+| Contrato | `codigo/contratos/health/commands/CreateWorkout.v1.json` | `9394534f59a8ff8b` |
 | Contrato | `codigo/contratos/health/commands/UpdateWorkout.v1.json` | `a7987878361d79fe` |
 <!-- gerado:fim -->
 
@@ -104,3 +104,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-12 | base alterada | Contrato `codigo/contratos/health/commands/CreateWorkout.v1.json` (a3a2fd22→defd01bc) |
 | 2026-12-12 | status a fazer → implementada |  |
 | 2026-12-16 | base alterada; status implementada → a atualizar | Contrato `codigo/contratos/health/commands/CreateWorkout.v1.json` (defd01bc→041a970c); Contrato `codigo/contratos/health/commands/UpdateWorkout.v1.json` (c4869c53→a7987878) |
+| 2026-12-23 | base alterada | Contrato `codigo/contratos/health/commands/CreateWorkout.v1.json` (041a970c→9394534f) |

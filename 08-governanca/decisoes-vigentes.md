@@ -12,7 +12,7 @@ atualizado: 2026-12-23
 O texto completo de cada DEC está no [registro](atas-e-decisoes/decisoes-de-implementacao.md); as que deixaram de valer, no [arquivo](atas-e-decisoes/arquivo/decisoes-arquivadas.md).
 Decisões adiadas (ainda sem decisão) ficam em [`09-memoria-multi-sessao/decisoes-adiadas.md`](../09-memoria-multi-sessao/decisoes-adiadas.md) e perguntas em [`backlog/perguntas-em-aberto.md`](backlog/perguntas-em-aberto.md).
 
-## Decisões de implementação perenes (262)
+## Decisões de implementação perenes (265)
 
 | ID | Decisão | Onde vale |
 |---|---|---|
@@ -138,6 +138,7 @@ Decisões adiadas (ainda sem decisão) ficam em [`09-memoria-multi-sessao/deciso
 | DEC-311 | Preferências do próprio membro que valem em todos os aparelhos (dispensa de aviso, dispensa dos primeiros passos, atalhos do Início e ordem da navegação) ficam no servidor, num… | ADR-0070; `03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-identidade-familia.md`;… |
 | DEC-314 | A auditoria de prontidão (`revisao_requisitos.py auditar`) aceita como "Tela desenhada" uma tela aprovada de outro módulo (`05-design/telas/3-aprovado/<outro>/`) cuja linha… | `10-revisoes-de-requisitos/_ferramentas/revisao_requisitos.py` |
 | DEC-317 | ADR-0078 na alimentação: o que fica fora de `versions` e como a exclusão conta (detalhe da DEC-900). | ADR-0078; DEC-900, DEC-338; `servico-alimentacao`; `codigo/contratos/nutrition/read-scopes.json` |
+| DEC-318 | Como o serviço guarda e usa o plano em vigor em cada dia (detalhe da INI-P-19). | Rodada r11 do 07 (INI-P-19, INI-P-20); RN-INI-PAINEL-005, -007 e -009; RN-INI-PASSOS-005; ADR-0078; `servico-saude` |
 | DEC-332 | Receitas no Android sem a captura `large`. | `codigo/apps/app-android/feature/recipes/src/test/.../capturas/Moldura.kt`,… |
 | DEC-333 | "Hoje" do diário e do cardápio é o dia do aparelho de quem chama (módulo 02, cardápio semanal). | `codigo/servicos/servicos-cqrs/servico-alimentacao/*/src/domain/local-date.ts`, clientes HTTP de alimentação do web,… |
 | DEC-335 | `TransactionConflict` do DynamoDB é alteração concorrente nos outros serviços | `codigo/servicos/servicos-cqrs/{servico-alimentacao,servico-lista-de-espera,_template-servico}/command-side` |
@@ -278,8 +279,10 @@ Decisões adiadas (ainda sem decisão) ficam em [`09-memoria-multi-sessao/deciso
 | DEC-1000 | O administrador vê no máximo 4 sugestões iniciais no assistente, como os outros papéis. Vale a `RN-IA-CONVERSA-007`. O protótipo, que mostrava 5, perde "Registrar meu peso" para o… | `RN-IA-CONVERSA-007`; tela `Assistente` e dados de exemplo do 04; `api-agente`; DIV-500 |
 | DEC-1001 | O modelo do assistente só roda dentro dos Estados Unidos: Virgínia, Ohio e Oregon. | PQ-053; ADR-0002, ADR-0024; `RNF-PRIV-009`; `api-agente` (`MODEL_ID`) |
 | DEC-1010 | Na auditoria de desenvolvimento, o `web-admin-app` é a plataforma `web`. Os casos `admin` da coluna E2E contam como `web`, como os `land`. RF que só tem interface no backoffice… | `auditoria_dev.py`, `cobertura_e2e.py` |
+| DEC-1040 | O aviso de cookies da landing não cobre a chamada principal. No computador (janela a partir de 840 px), vai para o canto inferior direito, sobre a ilustração. No celular e em… | DIV-176; RF-LND-COOKIES-001 C02; `ConsentBanner`; telas da landing com o estado `consentimento`; fluxo… |
+| DEC-1041 | O aviso de cookies fica no canto direito também nas páginas com a ação principal à direita. | DEC-1040; RF-LND-COOKIES-001; `Landing404`, `LandingExcluirConta`, `LandingListaDeEspera`, `ConviteWeb`;… |
 
-## Decisões de implementação temporárias abertas (60)
+## Decisões de implementação temporárias abertas (61)
 
 Saem para o arquivo quando o gatilho é atingido (`decisoes.py arquivar`).
 
@@ -345,6 +348,7 @@ Saem para o arquivo quando o gatilho é atingido (`decisoes.py arquivar`).
 | DEC-931 | as jornadas 12 do 03 e 01 do 00 passarem contra dev depois do deploy do PR 392 | O PR 392 entra com o portão bloqueado só pela suíte E2E do 03 no web. |
 | DEC-932 | a jornada 12 do 03 passar contra dev depois do deploy do PR 396 | O PR 396 entra com o portão bloqueado só pela jornada 12 do 03 no web. |
 | DEC-946 | o código dos RFs citados entrar com as provas | Exceção do portão de código só para o PR 405 (telas, contratos e specs do MCP para membros). |
+| DEC-1002 | o PR das confirmações do assistente entrar na main | Dois casos de confirmação do assistente ficam para o PR seguinte. |
 
 ## ADRs aprovados e propostos (80)
 

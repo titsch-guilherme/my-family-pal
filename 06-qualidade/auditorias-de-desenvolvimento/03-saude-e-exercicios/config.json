@@ -288,8 +288,7 @@
         "C07"
       ],
       "componentes": [
-        "app-ios",
-        "web-app"
+        "app-ios"
       ],
       "decisao": "DEC-812",
       "gatilho": "PR da biblioteca da r31",
@@ -428,6 +427,14 @@
         "C03"
       ],
       "motivo": "Muda quem vê ou pode fazer a ação, não o desenho: a tela é a mesma dos outros cenários do RF, sem estado próprio no protótipo. Provada em teste unitário ou mockado."
+    },
+    {
+      "rf": "RF-SAU-TREINO-007",
+      "criterios": [
+        "C05",
+        "C06"
+      ],
+      "motivo": "Regra de data e de sessão aberta sem desenho próprio: a folha é a do C04 e a tela é a mesma dos outros cenários do RF. Provada em teste unitário ou mockado."
     },
     {
       "rf": "RF-SAU-TREINO-008",

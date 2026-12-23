@@ -54,7 +54,7 @@ Rota reservada ──▶ destino próprio, nunca o 404 da landing   ([Landing404
 
 | # | Passo | Tela e estado | Componentes | Requisito |
 |---|---|---|---|---|
-| 1 | Primeira visita: aviso de cookies na base, sem bloquear a leitura; nenhum script, cookie ou requisição do GA4 antes da resposta | LandingInicio `consentimento` (igual em todas as telas) | ConsentBanner (Banner + Button `--secondary`), Checkbox | RF-LND-COOKIES-001, -002, -003 |
+| 1 | Primeira visita: aviso de cookies no topo da página (celular) ou no canto direito (telas a partir de 840 px), sem bloquear a leitura nem cobrir a chamada principal (`DEC-1040`); nenhum script, cookie ou requisição do GA4 antes da resposta | LandingInicio `consentimento` (igual em todas as telas) | ConsentBanner (Banner + Button `--secondary`), Checkbox | RF-LND-COOKIES-001, -002, -003 |
 | 2a | Aceitar: o aviso fecha e a medição começa nesta página; eventos sem nome, e-mail, token ou dado de saúde; `/invite/:token` normalizado | LandingInicio (nota "Medição" da barra do protótipo) | — | RF-LND-COOKIES-003 |
 | 2b | Recusar: o aviso fecha e a landing inteira funciona sem medição (ler, trocar o idioma, perguntas, lojas, web-app, convite, lista de espera) | LandingInicio `recusado` | Todos os da página, sem mudança | RF-LND-COOKIES-003, -006 |
 | 3 | Rever a escolha pelo rodapé: painel com a escolha atual e a data, Análise conforme a escolha, validade de 12 meses e escolha comum com `/app`; salvar ou cancelar | LandingInicio `preferencias` | SiteFooter, ConsentBanner (Banner), Checkbox, IconButton, Button `--primary`/`--text` | RF-LND-COOKIES-004, -005 |
@@ -80,7 +80,8 @@ Rota reservada ──▶ destino próprio, nunca o 404 da landing   ([Landing404
 
 | Tela | `compact` (< 600) | `medium` (600–839) | `expanded`+ (≥ 840) |
 |---|---|---|---|
-| Aviso e painel de cookies | Largura total na base, com rolagem interna se passar da altura | Cartão de até 560 à esquerda, na base | Igual |
+| Aviso de cookies | No topo da página, acima do cabeçalho | Igual ao compact até 839 px | Cartão no canto inferior direito, até 560 e 38% da janela |
+| Painel de preferências | Largura total na base, com rolagem interna se passar da altura | Cartão de até 560 à esquerda, na base | Igual |
 | Faixa de sugestão de idioma | Texto em cima, os dois botões abaixo | Texto e botões numa linha | Igual, alinhada à coluna de conteúdo |
 | Anotação de rotas reservadas (404) | Endereço em cima do destino | Igual | Endereço e destino em duas colunas |
 

@@ -1,8 +1,8 @@
 {
   "modulo": "01-identidade-e-familia",
   "titulo": "01-identidade-e-familia",
-  "gerado_em": "2026-12-23T18:41:05",
-  "sha": "137019ebd",
+  "gerado_em": "2026-12-23T18:47:52",
+  "sha": "023c8d5bb",
   "rfs": [
     {
       "id": "RF-IDF-AUTH-001",
@@ -59471,43 +59471,43 @@
       "id": "01/autenticacao-google",
       "completos": 0,
       "total": 11,
-      "faltam": 132
+      "faltam": 137
     },
     {
       "id": "01/gestao-de-familia",
       "completos": 0,
       "total": 8,
-      "faltam": 147
+      "faltam": 149
     },
     {
       "id": "01/cadastro-de-membros",
       "completos": 0,
       "total": 12,
-      "faltam": 205
+      "faltam": 207
     },
     {
       "id": "01/convites",
       "completos": 0,
       "total": 15,
-      "faltam": 188
+      "faltam": 213
     },
     {
       "id": "01/sobre-o-app",
       "completos": 0,
       "total": 6,
-      "faltam": 124
+      "faltam": 126
     },
     {
       "id": "01/autenticacao-email-senha",
       "completos": 0,
       "total": 9,
-      "faltam": 341
+      "faltam": 342
     },
     {
       "id": "01/login-de-teste",
       "completos": 0,
       "total": 4,
-      "faltam": 75
+      "faltam": 76
     }
   ]
 }

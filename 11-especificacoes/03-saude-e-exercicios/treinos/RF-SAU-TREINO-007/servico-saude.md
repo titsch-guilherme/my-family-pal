@@ -7,8 +7,8 @@ rf: RF-SAU-TREINO-007
 componente: servico-saude
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/treinos/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [servico-saude]
-base: bcb182f93dce8cb3
-atualizado: 2026-12-19
+base: f3fe5cfe06585168
+atualizado: 2026-12-23
 ---
 
 # RF-SAU-TREINO-007 · servico-saude — Registrar sessão de treino realizada
@@ -98,7 +98,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Treino em andamento` | `46962bf8e984f59d` |
 | RN | `RN-SAU-TREINO-006` | `5361cd5673bacc10` |
 | Contrato | `codigo/contratos/health/commands/DeleteWorkoutSession.v1.json` | `fb318efc16e94d88` |
-| Contrato | `codigo/contratos/health/commands/LogWorkoutSession.v1.json` | `bbbe8c0f90365315` |
+| Contrato | `codigo/contratos/health/commands/LogWorkoutSession.v1.json` | `66a3096b949adb03` |
 | Contrato | `codigo/contratos/health/commands/UpdateWorkoutSession.v1.json` | `c45b44340c17990e` |
 | Contrato | `codigo/contratos/health/events/WorkoutSessionCompleted.v1.json` | `c84a0edbc907edb6` |
 | Contrato | `codigo/contratos/health/events/WorkoutSessionDeleted.v1.json` | `37fb3402e792b0b3` |
@@ -120,3 +120,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-12 | status a fazer → implementada |  |
 | 2026-12-16 | base alterada; status implementada → a atualizar | Contrato `codigo/contratos/health/commands/LogWorkoutSession.v1.json` (b2ab416b→bbbe8c0f); Contrato `codigo/contratos/health/commands/UpdateWorkoutSession.v1.json` (5e8f9786→c45b4434) |
 | 2026-12-19 | base alterada | Cenário `Registro rápido de um dia anterior` (novo); Cenário `Registro rápido sem a execução (pedido de 2026-12-15, TRE-02)` (novo); Cenário `Treino em andamento` (novo); RF `RF-SAU-TREINO-007` (72bc4637→e0793919); RN `RN-SAU-TREINO-006` (057fb605→5361cd56) |
+| 2026-12-23 | status a atualizar → implementada |  |
+| 2026-12-23 | base alterada; status implementada → a atualizar | Contrato `codigo/contratos/health/commands/LogWorkoutSession.v1.json` (bbbe8c0f→66a3096b) |

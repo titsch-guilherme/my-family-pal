@@ -1,7 +1,7 @@
 {
   "modulo": "03-saude-e-exercicios",
-  "sha": "c6bc0706",
-  "gerado_em": "2026-12-23T18:26:24",
+  "sha": "7b18ad13",
+  "gerado_em": "2026-12-23T18:48:46",
   "tamanhos": [
     "compact",
     "medium",
@@ -220,7 +220,7 @@
     "TreinosPlano": {
       "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/TreinosPlano/TreinosPlano.dc.html",
       "etapa": "3-aprovado",
-      "hash": "9953a841d223dd83",
+      "hash": "914bf6b18051d07a",
       "estados": [
         "visaoGeral",
         "dia",
@@ -259,10 +259,6 @@
       "aceitos": [],
       "textos_fora": [
         {
-          "texto": "Hora",
-          "estado": "registrarFeito"
-        },
-        {
           "texto": "Agachamento",
           "estado": "planos"
         },
@@ -272,9 +268,9 @@
         }
       ],
       "textos": {
-        "catalogo": 284,
+        "catalogo": 287,
         "dado": 14,
-        "fora": 3
+        "fora": 2
       },
       "bloqueios": 0
     }
@@ -293,9 +289,9 @@
       "estado": 0
     },
     "textos": {
-      "catalogo": 1290,
+      "catalogo": 1293,
       "dado": 50,
-      "fora": 7
+      "fora": 6
     }
   }
 }
