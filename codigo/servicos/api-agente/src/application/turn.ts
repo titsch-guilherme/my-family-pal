@@ -1,12 +1,14 @@
 import { AnswerText } from '../domain/answer-text.ts';
 import type { MessagePart } from '../domain/conversation.ts';
-import { MAX_CHANGES, MAX_DIRECT_CHANGES, type ActionDraft } from '../domain/pending-action.ts';
+import { entryOf, type ActionEntry } from '../domain/action-record.ts';
+import { MAX_CHANGES, MAX_DIRECT_CHANGES, type ActionDraft, type ActionStep } from '../domain/pending-action.ts';
 import type { TurnLimit, TurnLimits } from '../domain/limits.ts';
 import { NOTICES, type NoticePart } from '../domain/notices.ts';
 import type { Emit } from '../domain/stream-event.ts';
 import { ModelError, type LanguageModel, type ModelEvent, type ModelMessage, type ModelRequest, type TokenUsage, type ToolAnswer, type ToolCall } from '../ports/language-model.ts';
 import type { AssistantTool, ToolContext, ToolOutcome } from '../ports/tools.ts';
 import type { TurnLog } from '../ports/turn-log.ts';
+import { recordedOutcome, type ActionRecorder } from './action-recorder.ts';
 
 const MODEL_ATTEMPTS = 2;
 
@@ -32,12 +34,13 @@ export interface TurnDeps {
   readonly limits: TurnLimits;
   readonly emit: Emit;
   readonly log: TurnLog;
+  readonly records: ActionRecorder;
 }
 
 export interface TurnResult {
   readonly outcome: { readonly state: 'complete'; readonly drafts?: readonly ActionDraft[] } | { readonly state: 'interrupted' } | { readonly state: 'failed'; readonly notice: NoticePart };
   readonly parts: readonly MessagePart[];
-  /** What was changed without confirmation; still without `actionId`. */
+  /** What was changed without confirmation. */
   readonly cards: readonly MessagePart[];
   readonly usage: TokenUsage;
   readonly modelCalls: number;
@@ -87,6 +90,7 @@ class ToolGate {
   readonly #context: ToolContext;
   readonly #messageId: string;
   readonly #log: TurnLog;
+  readonly #records: ActionRecorder;
   readonly #answered = new Map<string, Promise<ToolOutcome>>();
   readonly #closed = new Set<string>();
   #repeats = 0;
@@ -99,11 +103,12 @@ class ToolGate {
   /** What was changed, in order. */
   readonly cards: MessagePart[] = [];
 
-  constructor(tools: readonly AssistantTool[], context: ToolContext, messageId: string, log: TurnLog) {
+  constructor(tools: readonly AssistantTool[], context: ToolContext, messageId: string, log: TurnLog, records: ActionRecorder) {
     this.#messageId = messageId;
     this.#tools = new Map(tools.map((tool) => [tool.name, tool]));
     this.#context = context;
     this.#log = log;
+    this.#records = records;
   }
 
   /** Answers to one round of calls, in order, or the limit that ends the request. Queries of a round run together. */
@@ -157,14 +162,55 @@ class ToolGate {
     };
   }
 
+  /** A change made right away. On record before it goes out: one that cannot be recorded is not made (RN-IA-LIMITES-010). */
+  async #change(tool: AssistantTool, { line, target }: Pick<ActionStep, 'line' | 'target'>, args: Readonly<Record<string, unknown>>, key: string): Promise<ToolOutcome> {
+    const actionId = this.#records.newId();
+    const entry = entryOf({ tool: tool.name, line, ...(target ? { target } : {}) });
+    if (!(await this.#record(actionId, entry))) return { state: 'failed' };
+    const outcome = await tool.run(this.#context, args, key);
+    // Already made, or refused: without the outcome on record, it stays there as one that went out.
+    await this.#record(actionId, { ...entry, outcome: recordedOutcome(outcome.state) });
+    if (outcome.state === 'done') this.cards.push({ ...outcome.card, actionId });
+    return outcome;
+  }
+
+  /** A query, or a change to be confirmed. On record: data of someone else, and a change refused before its card. */
+  async #asked(tool: AssistantTool, args: Readonly<Record<string, unknown>>, outcome: ToolOutcome): Promise<ToolOutcome> {
+    if (outcome.state === 'to_confirm') return outcome;
+    const memberId = args.memberId ?? (outcome.state === 'ok' ? (outcome.result as { memberId?: unknown } | null)?.memberId : undefined);
+    const ofSomeoneElse = typeof memberId === 'string' && memberId !== this.#context.member.memberId;
+    if (!tool.change && !ofSomeoneElse) return outcome;
+    const recorded = await this.#record(this.#records.newId(), {
+      kind: tool.change ? 'change' : 'lookup',
+      tool: tool.name,
+      confirmation: 'none',
+      ...(ofSomeoneElse ? { targetMemberId: memberId } : {}),
+      outcome: recordedOutcome(outcome.state),
+    });
+    return recorded || outcome.state !== 'ok' ? outcome : { state: 'failed' };
+  }
+
+  async #record(actionId: string, entry: ActionEntry): Promise<boolean> {
+    try {
+      await this.#records.write(actionId, entry);
+      return true;
+    } catch (error) {
+      this.#log.error(error);
+      return false;
+    }
+  }
+
   async #execute(tool: AssistantTool, args: Readonly<Record<string, unknown>>, callKey: string): Promise<ToolOutcome> {
     const startedAt = Date.now();
     this.#sent += 1;
-    const idempotencyKey = `agent-${this.#messageId}-${this.#sent}`;
-    const outcome = await (tool.propose && this.#changes > MAX_DIRECT_CHANGES ? tool.propose(this.#context, args) : tool.run(this.#context, args, idempotencyKey));
+    const key = `agent-${this.#messageId}-${this.#sent}`;
+    const inList = this.#changes > MAX_DIRECT_CHANGES ? tool.propose : undefined;
+    const outcome =
+      tool.describe && !inList
+        ? await this.#change(tool, tool.describe(this.#context, args), args, key)
+        : await this.#asked(tool, args, await (inList ? inList(this.#context, args) : tool.run(this.#context, args, key)));
     if (outcome.state === 'to_confirm') this.#proposed.add(callKey);
-    if (outcome.state === 'done') this.cards.push(outcome.card);
-    else if (outcome.state !== 'ok' && outcome.state !== 'to_confirm') this.#closed.add(tool.name);
+    if (!['ok', 'done', 'to_confirm'].includes(outcome.state)) this.#closed.add(tool.name);
     this.#log.record('tool.finished', { tool: tool.name, outcome: outcome.state, duration_ms: Date.now() - startedAt });
     return outcome;
   }
@@ -179,7 +225,7 @@ export const runTurn = async (deps: TurnDeps, input: TurnInput): Promise<TurnRes
   const { messageId, stopped } = input;
   const deadline = AbortSignal.timeout(limits.durationMs);
   const signal = AbortSignal.any([stopped, deadline]);
-  const gate = new ToolGate(input.tools, input.toolContext, messageId, log);
+  const gate = new ToolGate(input.tools, input.toolContext, messageId, log, deps.records);
   const changing = new Set(input.tools.filter(({ change }) => change).map(({ name }) => name));
   const text = new AnswerText();
   const messages: ModelMessage[] = [...input.history];

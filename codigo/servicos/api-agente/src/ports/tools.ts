@@ -1,5 +1,5 @@
 import type { MessagePart } from '../domain/conversation.ts';
-import type { ActionDraft, PendingCommand } from '../domain/pending-action.ts';
+import type { ActionDraft, ActionStep, PendingCommand } from '../domain/pending-action.ts';
 import type { Locale } from '../domain/message-request.ts';
 import type { ChatRole } from '../domain/suggestions.ts';
 import type { Caller } from './caller.ts';
@@ -9,7 +9,7 @@ import type { MemberContext } from './member-context.ts';
 /** `denied` and `rejected` do not change by repeating; `failed` already includes the automatic repetition. */
 export type ToolOutcome =
   | { readonly state: 'ok'; readonly result: unknown }
-  /** Changed without confirmation. `card` still has no `actionId`. */
+  /** Changed without confirmation. Whoever records the action gives the card its `actionId`. */
   | { readonly state: 'done'; readonly card: MessagePart }
   /** Nothing was changed: the action waits for the touch of the person. */
   | { readonly state: 'to_confirm'; readonly draft: ActionDraft }
@@ -27,6 +27,8 @@ export interface ToolContext {
 export interface AssistantTool extends ToolSpec {
   /** `confirmed`: `run` only proposes the change. `direct`: `run` makes it, and `propose` is for when it is part of a long list. */
   readonly change?: 'confirmed' | 'direct';
+  /** What a `direct` change is, before it is made: goes to the record of actions. */
+  describe?(context: ToolContext, args: Readonly<Record<string, unknown>>): Pick<ActionStep, 'line' | 'target'>;
   /** Problems of the arguments against the contract; empty when they conform. */
   validate(args: unknown): readonly string[];
   /** `idempotencyKey`: of this call, for one that changes something. */

@@ -15,7 +15,7 @@ Código do assistente. Ficha: [`04-componentes/api-agente`](../../../04-componen
 
 ## Stack
 
-Node 26.14.0, TypeScript 7.0.2 e **Fastify 5.12.8**, arquitetura hexagonal ([ADR-0033](../../../03-arquitetura/01-sistema/02-decisoes-adr/0033-microsservicos-fastify-hexagonal.md), seção "api-agente"). É um **servidor HTTP em container**, com o contrato do AgentCore (`POST /invocations`, `GET /ping`, porta **8080**), executável em Lambda via Lambda Web Adapter no plano B ([ADR-0007](../../../03-arquitetura/01-sistema/02-decisoes-adr/0007-compute-api-agente.md)). Pacote do workspace pnpm: `@mfp/api-agente`. Fica **isolado**: não importa código de nenhum serviço CQRS e não usa o plugin de autenticação por claims do API Gateway do `@mfp/service-kit`; reutiliza só as partes genéricas (logger, correlação, erros RFC 9457) e `@mfp/contracts`.
+Node 26.14.0, TypeScript 7.0.2 e **Fastify 5.12.8**, arquitetura hexagonal ([ADR-0033](../../../03-arquitetura/01-sistema/02-decisoes-adr/0033-microsservicos-fastify-hexagonal.md), seção "api-agente"). É um **servidor HTTP em container**, com o contrato do AgentCore (`POST /invocations`, `GET /ping`, porta **8080**), que também sai como pacote Lambda com resposta em streaming, o plano B que roda hoje ([ADR-0007](../../../03-arquitetura/01-sistema/02-decisoes-adr/0007-compute-api-agente.md)). Pacote do workspace pnpm: `@mfp/api-agente`. Fica **isolado**: não importa código de nenhum serviço CQRS e não usa o plugin de autenticação por claims do API Gateway do `@mfp/service-kit`; reutiliza só as partes genéricas (logger, correlação, erros RFC 9457) e `@mfp/contracts`.
 
 ## Situação
 
@@ -31,7 +31,7 @@ Ações: `COMMANDS`, em `scripts/generate-tools.ts`, diz quais commands o assist
 
 Uma lista de alterações conta como uma chamada no limite de 8 do ADR-0063: ela vira um cartão só, e sem isso o lote de até 20 da `RN-IA-LIMITES-013` nunca caberia num pedido.
 
-Ainda não há infraestrutura (tabela, runtime, rota `/agent`) em nenhuma conta AWS.
+Em `dev`, as pilhas `mfp-dev-svc-agente-data` e `mfp-dev-svc-agente` têm a tabela, a função e a API. Falta o modelo: até ele entrar, o assistente responde que está indisponível e o web-app não o mostra (`hiddenModules`). Em `prod` não há nada.
 
 ## Comandos
 
@@ -43,7 +43,7 @@ pnpm --filter @mfp/api-agente generate:texts       # depois de mudar no catálog
 pnpm --filter @mfp/api-agente dev                 # http://localhost:4000/agent/v1/..., noutro (a borda já aponta para a 8080)
 ```
 
-`main/runtime.ts` é a entrada do container que vai para a AWS. `main/server.ts` e `main/local.ts` são só da máquina local: o `build` falha se algo deles chegar ao pacote (ADR-0067).
+`main/lambda.ts` é a entrada da Lambda (`dist/lambda`), a que está na AWS, e `main/runtime.ts` a do container do AgentCore (`dist/container`). `main/server.ts` e `main/local.ts` são só da máquina local: o `build` falha se algo deles chegar ao pacote (ADR-0067).
 
 ## Configuração
 
@@ -53,7 +53,8 @@ pnpm --filter @mfp/api-agente dev                 # http://localhost:4000/agent/
 | `TABLE_NAME` | Tabela `mfp-<env>-agente` |
 | `API_BASE_URL` | Origem dos serviços: único endereço que recebe o token do usuário |
 | `COGNITO_USER_POOL_ID`, `COGNITO_CLIENT_IDS` (separados por vírgula) | Validação do token de acesso |
-| `REQUIRED_SCOPE` | `mfp-agent/chat`, quando o pool passar a emitir o escopo. Vazia, o escopo não é cobrado |
+| `REQUIRED_SCOPE` | `mfp-agent/chat` na AWS. Vazia, o escopo não é cobrado |
+| `ALLOWED_ORIGINS` (separadas por vírgula) | Só na Lambda: origens do web-app que podem ler as respostas |
 | `MODEL_ID` | Perfil de inferência `us.…`; outro valor impede o serviço de subir. Vazio: assistente indisponível |
 | `MODEL_PRICES` | US$ por milhão de tokens: entrada, saída, leitura e escrita de cache. Obrigatória com um modelo |
 | `MODEL_FIELDS` | JSON com opções próprias do modelo (quanto ele raciocina, por exemplo) |
