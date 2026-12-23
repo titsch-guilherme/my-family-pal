@@ -7,8 +7,8 @@ rf: RF-SAU-EXERCICIO-006
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/exercicios/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [app-ios]
-base: cd213db8b7e32ac2
-atualizado: 2026-12-20
+base: 273706192e14566e
+atualizado: 2026-12-23
 ---
 
 # RF-SAU-EXERCICIO-006 · app-ios — Recordes pessoais por exercício
@@ -69,6 +69,8 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | ResumoTreino | medium | NavigationRail | 1 | 4 colunas | botão alinhado ao fim | o próprio |
 | ResumoTreino | expanded | NavigationRail (1 estado(s) diferem) | 2 (lado a lado) | 4 colunas | botão alinhado ao fim | o próprio |
 | ResumoTreino | large | rail expandido (gaveta) (1 estado(s) diferem) | 2 (lado a lado) | 4 colunas | botão alinhado ao fim | o próprio |
+
+- BibliotecaExercicios: a medição é anterior ao protótipo atual (rode `auditoria_dev.py consistencia <modulo>` e gere a spec de novo).
 
 **Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
 
@@ -266,7 +268,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Contrato | `codigo/contratos/health/commands/DeleteWorkoutSession.v1.json` | `fb318efc16e94d88` |
 | Contrato | `codigo/contratos/health/commands/UpdateWorkoutSession.v1.json` | `c45b44340c17990e` |
 | Contrato | `codigo/contratos/health/queries/ListPersonalRecords.v1.json` | `d93e8e249e338abd` |
-| Tela | `saude-e-exercicios/BibliotecaExercicios` | `ce079c512e58db4d` |
+| Tela | `saude-e-exercicios/BibliotecaExercicios` | `4daa60d8c0a5234d` |
 | Tela | `saude-e-exercicios/ResumoTreino` | `caf2074fbc05d718` |
 | Componente | `ActionDock` | `d67f7589857e9fd0` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
@@ -314,3 +316,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-19 | base alterada | Tela `saude-e-exercicios/BibliotecaExercicios` (4c52150e→c618764c) |
 | 2026-12-19 | base alterada | Componente `Chip` (e8dd6477→7b4bc821); Tela `saude-e-exercicios/BibliotecaExercicios` (c618764c→ce079c51) |
 | 2026-12-20 | base alterada | Contrato `codigo/contratos/health/queries/ListPersonalRecords.v1.json` (8e39c5b8→d93e8e24) |
+| 2026-12-23 | base alterada | Tela `saude-e-exercicios/BibliotecaExercicios` (ce079c51→4daa60d8) |

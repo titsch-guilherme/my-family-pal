@@ -288,8 +288,7 @@
         "C07"
       ],
       "componentes": [
-        "app-ios",
-        "web-app"
+        "app-ios"
       ],
       "decisao": "DEC-812",
       "gatilho": "PR da biblioteca da r31",
