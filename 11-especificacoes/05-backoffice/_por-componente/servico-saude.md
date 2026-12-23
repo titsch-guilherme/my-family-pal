@@ -30,6 +30,6 @@ Tudo o que `servico-saude` precisa implementar neste módulo, na ordem sugerida.
 | 13 | RF-BKO-VISAO-001 | Buscar usuário ou família | [spec](../visao-do-usuario-e-da-familia/RF-BKO-VISAO-001/servico-saude.md) | a fazer | pronta |  |
 | 14 | RF-BKO-VISAO-002 | Ficha do usuário | [spec](../visao-do-usuario-e-da-familia/RF-BKO-VISAO-002/servico-saude.md) | a fazer | pronta |  |
 | 15 | RF-BKO-VISAO-003 | Ficha da família | [spec](../visao-do-usuario-e-da-familia/RF-BKO-VISAO-003/servico-saude.md) | a fazer | pronta |  |
-| 16 | RF-BKO-VISAO-004 | Dados do membro em cada módulo | [spec](../visao-do-usuario-e-da-familia/RF-BKO-VISAO-004/servico-saude.md) | a fazer | bloqueada |  |
-| 17 | RF-BKO-VISAO-005 | Revelar dado sensível com motivo | [spec](../visao-do-usuario-e-da-familia/RF-BKO-VISAO-005/servico-saude.md) | a fazer | bloqueada |  |
+| 16 | RF-BKO-VISAO-004 | Dados do membro em cada módulo | [spec](../visao-do-usuario-e-da-familia/RF-BKO-VISAO-004/servico-saude.md) | a fazer | pronta |  |
+| 17 | RF-BKO-VISAO-005 | Revelar dado sensível com motivo | [spec](../visao-do-usuario-e-da-familia/RF-BKO-VISAO-005/servico-saude.md) | a fazer | pronta |  |
 | 18 | RF-BKO-VISAO-006 | Linha do tempo da conta e da família | [spec](../visao-do-usuario-e-da-familia/RF-BKO-VISAO-006/servico-saude.md) | a fazer | pronta |  |

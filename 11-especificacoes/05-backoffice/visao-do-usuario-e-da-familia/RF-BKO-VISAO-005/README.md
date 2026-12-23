@@ -11,16 +11,16 @@ atualizado: 2026-12-23
 
 _Gerado por `11-especificacoes/_ferramentas/especificacao.py`; não edite à mão._
 
-Requisito: [RF-BKO-VISAO-005](../../../../01-requisitos-funcionais/05-backoffice/capacidades/visao-do-usuario-e-da-familia/historias-de-usuario/README.md#rf-bko-visao-005--revelar-dado-sensível-com-motivo) · capacidade `visao-do-usuario-e-da-familia` · revisão: aprovado em 2026-12-13-r01 · registro de validação: `06-qualidade/validacoes/05-backoffice/visao-do-usuario-e-da-familia/RF-BKO-VISAO-005.md`
+Requisito: [RF-BKO-VISAO-005](../../../../01-requisitos-funcionais/05-backoffice/capacidades/visao-do-usuario-e-da-familia/historias-de-usuario/README.md#rf-bko-visao-005--revelar-dado-sensível-com-motivo) · capacidade `visao-do-usuario-e-da-familia` · revisão: aprovado em 2026-12-23-r09 · registro de validação: `06-qualidade/validacoes/05-backoffice/visao-do-usuario-e-da-familia/RF-BKO-VISAO-005.md`
 
 ## Specs por componente
 
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
-| `servico-identidade-familia` | [servico-identidade-familia.md](servico-identidade-familia.md) | a fazer | bloqueada |
-| `servico-alimentacao` | [servico-alimentacao.md](servico-alimentacao.md) | a fazer | bloqueada |
-| `servico-saude` | [servico-saude.md](servico-saude.md) | a fazer | bloqueada |
-| `web-admin-app` | [web-admin-app.md](web-admin-app.md) | a fazer | bloqueada |
+| `servico-identidade-familia` | [servico-identidade-familia.md](servico-identidade-familia.md) | a fazer | pronta |
+| `servico-alimentacao` | [servico-alimentacao.md](servico-alimentacao.md) | a fazer | pronta |
+| `servico-saude` | [servico-saude.md](servico-saude.md) | a fazer | pronta |
+| `web-admin-app` | [web-admin-app.md](web-admin-app.md) | a fazer | pronta |
 
 ## Contratos (costura entre componentes)
 

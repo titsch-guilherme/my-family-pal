@@ -38,6 +38,6 @@ Tudo o que `servico-alimentacao` precisa implementar neste módulo, na ordem sug
 | 21 | RF-BKO-VISAO-001 | Buscar usuário ou família | [spec](../visao-do-usuario-e-da-familia/RF-BKO-VISAO-001/servico-alimentacao.md) | a fazer | pronta |  |
 | 22 | RF-BKO-VISAO-002 | Ficha do usuário | [spec](../visao-do-usuario-e-da-familia/RF-BKO-VISAO-002/servico-alimentacao.md) | a fazer | pronta |  |
 | 23 | RF-BKO-VISAO-003 | Ficha da família | [spec](../visao-do-usuario-e-da-familia/RF-BKO-VISAO-003/servico-alimentacao.md) | a fazer | pronta |  |
-| 24 | RF-BKO-VISAO-004 | Dados do membro em cada módulo | [spec](../visao-do-usuario-e-da-familia/RF-BKO-VISAO-004/servico-alimentacao.md) | a fazer | bloqueada |  |
-| 25 | RF-BKO-VISAO-005 | Revelar dado sensível com motivo | [spec](../visao-do-usuario-e-da-familia/RF-BKO-VISAO-005/servico-alimentacao.md) | a fazer | bloqueada |  |
+| 24 | RF-BKO-VISAO-004 | Dados do membro em cada módulo | [spec](../visao-do-usuario-e-da-familia/RF-BKO-VISAO-004/servico-alimentacao.md) | a fazer | pronta |  |
+| 25 | RF-BKO-VISAO-005 | Revelar dado sensível com motivo | [spec](../visao-do-usuario-e-da-familia/RF-BKO-VISAO-005/servico-alimentacao.md) | a fazer | pronta |  |
 | 26 | RF-BKO-VISAO-006 | Linha do tempo da conta e da família | [spec](../visao-do-usuario-e-da-familia/RF-BKO-VISAO-006/servico-alimentacao.md) | a fazer | pronta |  |

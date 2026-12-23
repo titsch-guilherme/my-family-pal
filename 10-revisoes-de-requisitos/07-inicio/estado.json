@@ -1,6 +1,6 @@
 {
   "modulo": "07-inicio",
-  "atualizado": "2026-12-23T19:06:38",
+  "atualizado": "2026-12-23T20:29:49",
   "itens": {
     "MOD:07-inicio": {
       "tipo": "MOD",
@@ -888,6 +888,20 @@
           "hash": "55d1ecf8f852a452",
           "hash_anterior": "85ea55f4f8533f07",
           "feedback": "correção mecânica (DEC-054: correção mecânica; textos e dados vêm dos protótipos aprovados do 05); DIV-513"
+        },
+        {
+          "rodada": "2026-12-22-r11",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: correção mecânica; textos e dados vêm dos protótipos aprovados do 05",
+          "divergencias": [
+            "DIV-513"
+          ],
+          "hash": "ba41e217484b7d29",
+          "hash_anterior": "55d1ecf8f852a452",
+          "feedback": "correção mecânica (DEC-054: correção mecânica; textos e dados vêm dos protótipos aprovados do 05); DIV-513"
         }
       ],
       "decisao": "aprovado",
@@ -895,7 +909,7 @@
       "data": "2026-12-23",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "55d1ecf8f852a452"
+      "hash": "ba41e217484b7d29"
     },
     "CT:RF-INI-ATALHO-001": {
       "tipo": "CT",

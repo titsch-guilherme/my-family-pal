@@ -11,14 +11,14 @@ atualizado: 2026-12-23
 
 _Gerado por `11-especificacoes/_ferramentas/especificacao.py`; não edite à mão._
 
-Requisito: [RF-BKO-ACAO-005](../../../../01-requisitos-funcionais/05-backoffice/capacidades/acoes-de-familia/historias-de-usuario/README.md#rf-bko-acao-005--promover-adulto-a-administrador-da-família) · capacidade `acoes-de-familia` · revisão: aprovado em 2026-12-13-r01 · registro de validação: `06-qualidade/validacoes/05-backoffice/acoes-de-familia/RF-BKO-ACAO-005.md`
+Requisito: [RF-BKO-ACAO-005](../../../../01-requisitos-funcionais/05-backoffice/capacidades/acoes-de-familia/historias-de-usuario/README.md#rf-bko-acao-005--promover-adulto-a-administrador-da-família) · capacidade `acoes-de-familia` · revisão: aprovado em 2026-12-23-r09 · registro de validação: `06-qualidade/validacoes/05-backoffice/acoes-de-familia/RF-BKO-ACAO-005.md`
 
 ## Specs por componente
 
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
-| `servico-identidade-familia` | [servico-identidade-familia.md](servico-identidade-familia.md) | a fazer | bloqueada |
-| `web-admin-app` | [web-admin-app.md](web-admin-app.md) | a fazer | bloqueada |
+| `servico-identidade-familia` | [servico-identidade-familia.md](servico-identidade-familia.md) | a fazer | pronta |
+| `web-admin-app` | [web-admin-app.md](web-admin-app.md) | a fazer | pronta |
 
 ## Contratos (costura entre componentes)
 

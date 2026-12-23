@@ -1,7 +1,7 @@
 ---
 id: ESP-RF-BKO-USOIA-005-web-admin-app
 status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
-prontidao: bloqueada   # gerado
+prontidao: pronta   # gerado
 responsavel: 
 rf: RF-BKO-USOIA-005
 componente: web-admin-app
@@ -24,15 +24,15 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ⛔ | aprovado e alterado depois |
-| Auditoria de prontidão do RF | ⛔ | Requisito aprovado: aprovado em 2026-12-13-r01 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (doc: `aprovado`). |
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-23-r09 (2026-12-23) |
+| Auditoria de prontidão do RF | ✅ | sem falhas |
 | Telas em `3-aprovado` | ✅ | FichaFamilia, UsoDoAssistente |
 | Componentes do design system em `3-aprovado` | ✅ | 14 componentes |
 | Fluxos em `3-aprovado` | ✅ | 03-calibrar-assistente |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 1 publicados |
 | Perguntas em aberto ligadas ao RF | ✅ | todas decididas: BKO-P-24 |
 
-**Bloqueada:** resolva os itens ⛔ antes de começar.
+**Pronta.**
 
 ## 2. Onde implementar
 
@@ -68,8 +68,6 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | UsoDoAssistente | medium | NavigationRail | 1 | 4 colunas | — | o próprio |
 | UsoDoAssistente | expanded | NavigationRail | 1 | 4 colunas | — | o próprio |
 | UsoDoAssistente | large | rail expandido (gaveta) | 1 | 4 colunas | — | o próprio |
-
-- FichaFamilia: a medição é anterior ao protótipo atual (rode `auditoria_dev.py consistencia <modulo>` e gere a spec de novo).
 
 **Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
 

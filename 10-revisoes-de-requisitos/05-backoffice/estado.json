@@ -1,6 +1,6 @@
 {
   "modulo": "05-backoffice",
-  "atualizado": "2026-12-23T20:29:11",
+  "atualizado": "2026-12-23T20:29:52",
   "itens": {
     "MOD:05-backoffice": {
       "tipo": "MOD",
@@ -4088,7 +4088,7 @@
     },
     {
       "data": "2026-12-23",
-      "gerado_em": "2026-12-23T20:29:11",
+      "gerado_em": "2026-12-23T20:29:52",
       "total_rf": 62,
       "prontos": 62,
       "percentual": 100.0,

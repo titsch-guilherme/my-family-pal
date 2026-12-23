@@ -7,7 +7,7 @@ rf: RF-BKO-API-009
 componente: servico-alimentacao
 deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/api-de-gestao/historias-de-usuario, 10-revisoes-de-requisitos/05-backoffice]
 afeta: [servico-alimentacao]
-base: 6c8c816d6f477b63
+base: 1cf7eb61f7dd33f6
 atualizado: 2026-12-23
 ---
 
@@ -101,7 +101,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-BKO-API-003` | `190af76fb9438660` |
 | RN | `RN-BKO-API-004` | `5ac71c2723639dca` |
 | Contrato | `codigo/contratos/health/admin/commands/AdminCreateGoal.v1.json` | `8c258a9e52d82645` |
-| Contrato | `codigo/contratos/health/admin/commands/AdminCreateWorkout.v1.json` | `b8f3cfd239ee13b1` |
+| Contrato | `codigo/contratos/health/admin/commands/AdminCreateWorkout.v1.json` | `7bc8d92b1677ce84` |
 | Contrato | `codigo/contratos/health/admin/commands/AdminDeleteGoal.v1.json` | `19ebb0033b3908b4` |
 | Contrato | `codigo/contratos/health/admin/commands/AdminDeleteWorkout.v1.json` | `2f0ab8135ebd40ff` |
 | Contrato | `codigo/contratos/health/admin/commands/AdminSetWorkoutPlan.v1.json` | `67e67377888a6ee4` |
@@ -127,3 +127,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-23 | criada | gerada a partir do RF aprovado |
+| 2026-12-23 | base alterada | Contrato `codigo/contratos/health/admin/commands/AdminCreateWorkout.v1.json` (b8f3cfd2→7bc8d92b) |

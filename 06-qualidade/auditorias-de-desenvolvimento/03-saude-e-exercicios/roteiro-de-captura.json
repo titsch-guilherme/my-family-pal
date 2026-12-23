@@ -7,11 +7,13 @@
       "estado": "lista",
       "rfs": [
         "RF-SAU-EXERCICIO-001",
+        "RF-SAU-EXERCICIO-003",
         "RF-SAU-TREINO-003"
       ],
       "criterios": [
         "RF-SAU-EXERCICIO-001:C01",
         "RF-SAU-EXERCICIO-001:C05",
+        "RF-SAU-EXERCICIO-003:C04",
         "RF-SAU-TREINO-003:C01"
       ],
       "descricao": "Escolher exercícios para o treino",
@@ -64,7 +66,8 @@
         "RF-SAU-EXERCICIO-001"
       ],
       "criterios": [
-        "RF-SAU-EXERCICIO-001:C02"
+        "RF-SAU-EXERCICIO-001:C02",
+        "RF-SAU-EXERCICIO-001:C07"
       ],
       "descricao": "Filtros: costas + halteres",
       "plataformas": [
@@ -79,6 +82,28 @@
         ]
       },
       "como_chegar": "Saúde → BibliotecaExercicios, estado \"filtro\" do protótipo: Filtros: costas + halteres"
+    },
+    {
+      "id": "biblioteca-exercicios-filtros",
+      "tela": "BibliotecaExercicios",
+      "estado": "filtros",
+      "rfs": [
+        "RF-SAU-EXERCICIO-001"
+      ],
+      "criterios": [
+        "RF-SAU-EXERCICIO-001:C07"
+      ],
+      "descricao": "Filtros abertos: grupos musculares e equipamentos",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "workouts/exercises?state=filtros",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Saúde → BibliotecaExercicios, estado \"filtros\" do protótipo: tocar em \"Filtros\" com costas + halteres escolhidos"
     },
     {
       "id": "biblioteca-exercicios-trocar",
@@ -675,7 +700,9 @@
         "RF-SAU-TREINO-006",
         "RF-SAU-TREINO-010"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-TREINO-010:C09"
+      ],
       "descricao": "Criar plano: nome e modelo",
       "plataformas": [
         "web",
@@ -711,6 +738,50 @@
         ]
       },
       "como_chegar": "Saúde → TreinosPlano, estado \"copiarDe\" do protótipo: Copiar o plano de alguém da família"
+    },
+    {
+      "id": "treinos-plano-registrar-feito",
+      "tela": "TreinosPlano",
+      "estado": "registrarFeito",
+      "rfs": [
+        "RF-SAU-TREINO-007"
+      ],
+      "criterios": [
+        "RF-SAU-TREINO-007:C04"
+      ],
+      "descricao": "Registrar como feito, sem a execução",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "workouts?state=registrarFeito",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Saúde → TreinosPlano, estado \"registrarFeito\" do protótipo: Registrar como feito, sem a execução"
+    },
+    {
+      "id": "treinos-plano-registrado",
+      "tela": "TreinosPlano",
+      "estado": "registrado",
+      "rfs": [
+        "RF-SAU-TREINO-007"
+      ],
+      "criterios": [
+        "RF-SAU-TREINO-007:C04"
+      ],
+      "descricao": "Treino registrado, com o próximo dia no aviso",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "workouts?state=registrado",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Saúde → TreinosPlano, estado \"registrado\" do protótipo: Treino registrado, com o próximo dia no aviso"
     },
     {
       "id": "treinos-plano-tirar-do-plano",
@@ -887,6 +958,72 @@
         ]
       },
       "como_chegar": "Saúde → TreinosPlano, estado \"excluirPlano\" do protótipo: Excluir um plano guardado"
+    },
+    {
+      "id": "treinos-plano-novo-treino",
+      "tela": "TreinosPlano",
+      "estado": "novoTreino",
+      "rfs": [
+        "RF-SAU-TREINO-003"
+      ],
+      "criterios": [
+        "RF-SAU-TREINO-003:C05"
+      ],
+      "descricao": "Novo treino: nome antes dos exercícios, entra no fim do ciclo",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "workouts?state=novoTreino",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Saúde → TreinosPlano, estado \"novoTreino\" do protótipo: Novo treino: nome antes dos exercícios, entra no fim do ciclo"
+    },
+    {
+      "id": "treinos-plano-novo-treino-semanal",
+      "tela": "TreinosPlano",
+      "estado": "novoTreinoSemanal",
+      "rfs": [
+        "RF-SAU-TREINO-003"
+      ],
+      "criterios": [
+        "RF-SAU-TREINO-003:C07"
+      ],
+      "descricao": "Novo treino no plano semanal: escolher o dia",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "workouts?state=novoTreinoSemanal&member=m-marina",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Saúde → TreinosPlano, estado \"novoTreinoSemanal\" do protótipo: Novo treino no plano semanal: escolher o dia"
+    },
+    {
+      "id": "treinos-plano-novo-treino-sem-plano",
+      "tela": "TreinosPlano",
+      "estado": "novoTreinoSemPlano",
+      "rfs": [
+        "RF-SAU-TREINO-003"
+      ],
+      "criterios": [
+        "RF-SAU-TREINO-003:C09"
+      ],
+      "descricao": "Novo treino sem plano de treino ativo: fica livre",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "workouts?state=novoTreinoSemPlano",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Saúde → TreinosPlano, estado \"novoTreinoSemPlano\" do protótipo: Novo treino sem plano de treino ativo: fica livre"
     },
     {
       "id": "execucao-treino-serie",

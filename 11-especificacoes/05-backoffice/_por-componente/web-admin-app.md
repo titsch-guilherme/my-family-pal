@@ -53,7 +53,7 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 | 13 | RF-BKO-ACAO-002 | Bloquear e desbloquear família | [spec](../acoes-de-familia/RF-BKO-ACAO-002/web-admin-app.md) | a fazer | pronta |  |
 | 14 | RF-BKO-ACAO-003 | Encerrar as sessões do usuário | [spec](../acoes-de-familia/RF-BKO-ACAO-003/web-admin-app.md) | a fazer | pronta |  |
 | 15 | RF-BKO-ACAO-004 | Cancelar convite pendente | [spec](../acoes-de-familia/RF-BKO-ACAO-004/web-admin-app.md) | a fazer | pronta |  |
-| 16 | RF-BKO-ACAO-005 | Promover adulto a administrador da família | [spec](../acoes-de-familia/RF-BKO-ACAO-005/web-admin-app.md) | a fazer | bloqueada |  |
+| 16 | RF-BKO-ACAO-005 | Promover adulto a administrador da família | [spec](../acoes-de-familia/RF-BKO-ACAO-005/web-admin-app.md) | a fazer | pronta |  |
 | 17 | RF-BKO-ACAO-006 | Remover membro da família | [spec](../acoes-de-familia/RF-BKO-ACAO-006/web-admin-app.md) | a fazer | pronta |  |
 | 18 | RF-BKO-ACAO-007 | Exportar os dados de um usuário a pedido do titular | [spec](../acoes-de-familia/RF-BKO-ACAO-007/web-admin-app.md) | a fazer | pronta |  |
 | 19 | RF-BKO-ACAO-008 | Excluir a conta a pedido do titular | [spec](../acoes-de-familia/RF-BKO-ACAO-008/web-admin-app.md) | a fazer | pronta |  |
@@ -86,17 +86,17 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 | 46 | RF-BKO-AUDIT-001 | Registrar leituras e ações de todos os canais | [spec](../trilha-de-auditoria/RF-BKO-AUDIT-001/web-admin-app.md) | a fazer | pronta |  |
 | 47 | RF-BKO-AUDIT-002 | Consultar a trilha | [spec](../trilha-de-auditoria/RF-BKO-AUDIT-002/web-admin-app.md) | a fazer | pronta |  |
 | 48 | RF-BKO-AUDIT-003 | Trilha imutável e com retenção definida | [spec](../trilha-de-auditoria/RF-BKO-AUDIT-003/web-admin-app.md) | a fazer | pronta |  |
-| 49 | RF-BKO-USOIA-001 | Ver os parâmetros de uso do assistente em vigor | [spec](../uso-do-assistente/RF-BKO-USOIA-001/web-admin-app.md) | a fazer | bloqueada |  |
+| 49 | RF-BKO-USOIA-001 | Ver os parâmetros de uso do assistente em vigor | [spec](../uso-do-assistente/RF-BKO-USOIA-001/web-admin-app.md) | a fazer | pronta |  |
 | 50 | RF-BKO-USOIA-002 | Alterar o teto mensal padrão por família | [spec](../uso-do-assistente/RF-BKO-USOIA-002/web-admin-app.md) | a fazer | pronta |  |
 | 51 | RF-BKO-USOIA-003 | Definir uma exceção de teto para uma família | [spec](../uso-do-assistente/RF-BKO-USOIA-003/web-admin-app.md) | a fazer | pronta |  |
 | 52 | RF-BKO-USOIA-004 | Alterar os limites por pedido do agente | [spec](../uso-do-assistente/RF-BKO-USOIA-004/web-admin-app.md) | a fazer | pronta |  |
-| 53 | RF-BKO-USOIA-005 | Ver o consumo do assistente por família | [spec](../uso-do-assistente/RF-BKO-USOIA-005/web-admin-app.md) | a fazer | bloqueada |  |
+| 53 | RF-BKO-USOIA-005 | Ver o consumo do assistente por família | [spec](../uso-do-assistente/RF-BKO-USOIA-005/web-admin-app.md) | a fazer | pronta |  |
 | 54 | RF-BKO-USOIA-006 | Histórico das mudanças de parâmetro e volta ao valor anterior | [spec](../uso-do-assistente/RF-BKO-USOIA-006/web-admin-app.md) | a fazer | pronta |  |
 | 55 | RF-BKO-USOIA-007 | Pausar e retomar o assistente de uma pessoa ou de uma família | [spec](../uso-do-assistente/RF-BKO-USOIA-007/web-admin-app.md) | a fazer | pronta |  |
 | 56 | RF-BKO-USOIA-008 | Exigir confirmação a mais numa ferramenta do assistente | [spec](../uso-do-assistente/RF-BKO-USOIA-008/web-admin-app.md) | a fazer | pronta |  |
 | 57 | RF-BKO-VISAO-001 | Buscar usuário ou família | [spec](../visao-do-usuario-e-da-familia/RF-BKO-VISAO-001/web-admin-app.md) | a fazer | pronta |  |
 | 58 | RF-BKO-VISAO-002 | Ficha do usuário | [spec](../visao-do-usuario-e-da-familia/RF-BKO-VISAO-002/web-admin-app.md) | a fazer | pronta |  |
 | 59 | RF-BKO-VISAO-003 | Ficha da família | [spec](../visao-do-usuario-e-da-familia/RF-BKO-VISAO-003/web-admin-app.md) | a fazer | pronta |  |
-| 60 | RF-BKO-VISAO-004 | Dados do membro em cada módulo | [spec](../visao-do-usuario-e-da-familia/RF-BKO-VISAO-004/web-admin-app.md) | a fazer | bloqueada |  |
-| 61 | RF-BKO-VISAO-005 | Revelar dado sensível com motivo | [spec](../visao-do-usuario-e-da-familia/RF-BKO-VISAO-005/web-admin-app.md) | a fazer | bloqueada |  |
+| 60 | RF-BKO-VISAO-004 | Dados do membro em cada módulo | [spec](../visao-do-usuario-e-da-familia/RF-BKO-VISAO-004/web-admin-app.md) | a fazer | pronta |  |
+| 61 | RF-BKO-VISAO-005 | Revelar dado sensível com motivo | [spec](../visao-do-usuario-e-da-familia/RF-BKO-VISAO-005/web-admin-app.md) | a fazer | pronta |  |
 | 62 | RF-BKO-VISAO-006 | Linha do tempo da conta e da família | [spec](../visao-do-usuario-e-da-familia/RF-BKO-VISAO-006/web-admin-app.md) | a fazer | pronta |  |

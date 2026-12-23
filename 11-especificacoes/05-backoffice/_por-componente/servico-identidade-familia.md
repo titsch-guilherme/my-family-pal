@@ -22,7 +22,7 @@ Tudo o que `servico-identidade-familia` precisa implementar neste módulo, na or
 | 5 | RF-BKO-ACAO-002 | Bloquear e desbloquear família | [spec](../acoes-de-familia/RF-BKO-ACAO-002/servico-identidade-familia.md) | a fazer | pronta |  |
 | 6 | RF-BKO-ACAO-003 | Encerrar as sessões do usuário | [spec](../acoes-de-familia/RF-BKO-ACAO-003/servico-identidade-familia.md) | a fazer | pronta |  |
 | 7 | RF-BKO-ACAO-004 | Cancelar convite pendente | [spec](../acoes-de-familia/RF-BKO-ACAO-004/servico-identidade-familia.md) | a fazer | pronta |  |
-| 8 | RF-BKO-ACAO-005 | Promover adulto a administrador da família | [spec](../acoes-de-familia/RF-BKO-ACAO-005/servico-identidade-familia.md) | a fazer | bloqueada |  |
+| 8 | RF-BKO-ACAO-005 | Promover adulto a administrador da família | [spec](../acoes-de-familia/RF-BKO-ACAO-005/servico-identidade-familia.md) | a fazer | pronta |  |
 | 9 | RF-BKO-ACAO-006 | Remover membro da família | [spec](../acoes-de-familia/RF-BKO-ACAO-006/servico-identidade-familia.md) | a fazer | pronta |  |
 | 10 | RF-BKO-ACAO-007 | Exportar os dados de um usuário a pedido do titular | [spec](../acoes-de-familia/RF-BKO-ACAO-007/servico-identidade-familia.md) | a fazer | pronta |  |
 | 11 | RF-BKO-ACAO-008 | Excluir a conta a pedido do titular | [spec](../acoes-de-familia/RF-BKO-ACAO-008/servico-identidade-familia.md) | a fazer | pronta |  |
@@ -42,6 +42,6 @@ Tudo o que `servico-identidade-familia` precisa implementar neste módulo, na or
 | 25 | RF-BKO-VISAO-001 | Buscar usuário ou família | [spec](../visao-do-usuario-e-da-familia/RF-BKO-VISAO-001/servico-identidade-familia.md) | a fazer | pronta |  |
 | 26 | RF-BKO-VISAO-002 | Ficha do usuário | [spec](../visao-do-usuario-e-da-familia/RF-BKO-VISAO-002/servico-identidade-familia.md) | a fazer | pronta |  |
 | 27 | RF-BKO-VISAO-003 | Ficha da família | [spec](../visao-do-usuario-e-da-familia/RF-BKO-VISAO-003/servico-identidade-familia.md) | a fazer | pronta |  |
-| 28 | RF-BKO-VISAO-004 | Dados do membro em cada módulo | [spec](../visao-do-usuario-e-da-familia/RF-BKO-VISAO-004/servico-identidade-familia.md) | a fazer | bloqueada |  |
-| 29 | RF-BKO-VISAO-005 | Revelar dado sensível com motivo | [spec](../visao-do-usuario-e-da-familia/RF-BKO-VISAO-005/servico-identidade-familia.md) | a fazer | bloqueada |  |
+| 28 | RF-BKO-VISAO-004 | Dados do membro em cada módulo | [spec](../visao-do-usuario-e-da-familia/RF-BKO-VISAO-004/servico-identidade-familia.md) | a fazer | pronta |  |
+| 29 | RF-BKO-VISAO-005 | Revelar dado sensível com motivo | [spec](../visao-do-usuario-e-da-familia/RF-BKO-VISAO-005/servico-identidade-familia.md) | a fazer | pronta |  |
 | 30 | RF-BKO-VISAO-006 | Linha do tempo da conta e da família | [spec](../visao-do-usuario-e-da-familia/RF-BKO-VISAO-006/servico-identidade-familia.md) | a fazer | pronta |  |
