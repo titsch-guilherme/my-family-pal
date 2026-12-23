@@ -1,6 +1,6 @@
 {
   "modulo": "06-landing-page",
-  "atualizado": "2026-12-14T07:18:57",
+  "atualizado": "2026-12-23T18:17:30",
   "itens": {
     "MOD:06-landing-page": {
       "tipo": "MOD",
@@ -3244,6 +3244,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "ccf01a8228cd67b2"
+        },
+        {
+          "rodada": "2026-12-08-r02",
+          "data": "2026-12-23",
+          "revisor": "Guilherme Titschkoski",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: a ADR-0080, aprovada, já decide que o logotipo oficial é o de quatro blocos",
+          "divergencias": [
+            "DIV-550"
+          ],
+          "hash": "d11136a3baf23c21",
+          "hash_anterior": "ccf01a8228cd67b2",
+          "feedback": "correção mecânica (DEC-054: a ADR-0080, aprovada, já decide que o logotipo oficial é o de quatro blocos); DIV-550"
         }
       ],
       "decisao": "aprovado",
@@ -3251,7 +3265,13 @@
       "data": "2026-12-09",
       "revisor": "Guilherme Titschkoski",
       "feedback": "",
-      "hash": "ccf01a8228cd67b2"
+      "hash": "d11136a3baf23c21",
+      "rfs_hash": {
+        "RF-LND-ESPERA-003": "b207008c9ad2cac9",
+        "RF-LND-ESPERA-004": "efeb3c328863c10c",
+        "RF-LND-ESPERA-005": "5efc91a4f929625a",
+        "RF-LND-ESPERA-006": "40d9c96b597ee753"
+      }
     },
     "TELA:landing-page/Landing404": {
       "tipo": "TELA",
@@ -4647,6 +4667,12 @@
       "aprovados": 42,
       "rejeitados": 0,
       "pendentes": 1
+    },
+    {
+      "rodada": "2026-12-23-r05",
+      "gerada_em": "2026-12-23T18:17:30",
+      "itens": 151,
+      "registrada_em": null
     }
   ],
   "auditorias": [
