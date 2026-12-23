@@ -26,13 +26,15 @@ export interface ReadYourWrites {
   minVersion(aggregateId: string | undefined): number | undefined;
   /**
    * Reads the aggregate with its `minVersion` until the projection has it. The version is forgotten on the first read
-   * that answers (the read model only moves forward) and when the waits run out.
+   * that answers (the read model only moves forward) and when the waits run out. Each new read asks for the newest
+   * version: a command sent while this read waits or travels makes its answer old, so it is asked again.
    */
   read<T>(aggregateId: string | undefined, read: (minVersion: number | undefined) => Promise<T>, signal?: AbortSignal): Promise<T>;
   /**
    * The same for a read of many aggregates (a list), for services whose aggregate is the document (health, DEC-900): the
    * versions this session wrote of the aggregates `select` takes (at most 50, the newest writes) go in the read, and are
-   * forgotten on the first read that answers or when the waits run out. With none, one plain read.
+   * forgotten on the first read that answers or when the waits run out. With none, one plain read. A write that lands
+   * meanwhile is asked for too, as in `read`.
    */
   readMany<T>(select: (aggregateId: string) => boolean, read: (versions: ReadonlyArray<AggregateVersion>) => Promise<T>, signal?: AbortSignal): Promise<T>;
 }
@@ -95,22 +97,37 @@ export function createReadYourWrites(delays: readonly number[] = PROJECTION_BEHI
     },
     minVersion: (aggregateId) => (aggregateId ? written.get(aggregateId) : undefined),
     async read(aggregateId, read, signal) {
-      const version = aggregateId ? written.get(aggregateId) : undefined;
-      if (!aggregateId || version === undefined) return read(undefined);
+      if (!aggregateId) return read(undefined);
+      let asked: number | undefined;
+      const attempt = async () => {
+        for (;;) {
+          asked = written.get(aggregateId);
+          const answer = await read(asked);
+          if ((written.get(aggregateId) ?? 0) <= (asked ?? 0)) return answer;
+        }
+      };
       return waiting(
-        () => read(version),
-        () => forget(aggregateId, version),
+        attempt,
+        () => asked !== undefined && forget(aggregateId, asked),
         () => read(undefined),
         signal,
       );
     },
     async readMany(select, read, signal) {
       // Map order is insertion order and `record` re-inserts a newer version, so the newest writes are the last ones.
-      const pending = [...written].filter(([aggregateId]) => select(aggregateId)).slice(-MAX_VERSIONS_PER_READ).map(([aggregateId, version]) => ({ aggregateId, version }));
-      if (pending.length === 0) return read([]);
+      const newest = () => [...written].filter(([aggregateId]) => select(aggregateId)).slice(-MAX_VERSIONS_PER_READ).map(([aggregateId, version]) => ({ aggregateId, version }));
+      let asked: AggregateVersion[] = [];
+      const attempt = async () => {
+        for (;;) {
+          asked = newest();
+          const known = new Map(asked.map((v) => [v.aggregateId, v.version]));
+          const answer = await read(asked);
+          if (newest().every((v) => v.version <= (known.get(v.aggregateId) ?? 0))) return answer;
+        }
+      };
       return waiting(
-        () => read(pending),
-        () => pending.forEach((v) => forget(v.aggregateId, v.version)),
+        attempt,
+        () => asked.forEach((v) => forget(v.aggregateId, v.version)),
         () => read([]),
         signal,
       );

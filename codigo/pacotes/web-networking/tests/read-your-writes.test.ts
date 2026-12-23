@@ -51,6 +51,43 @@ describe('readYourWrites (ADR-0078)', () => {
     expect(tracker.minVersion('F1')).toBeUndefined();
   });
 
+  it('[RF-APP-DADOS-006] a command sent while the read waits: the next read asks for the newest version (DIV-551)', async () => {
+    const tracker = createReadYourWrites();
+    tracker.record([{ aggregateId: 'F1', version: 1 }]);
+    let projected = 0;
+    const read = vi.fn(async (minVersion: number | undefined) => {
+      if (projected < (minVersion ?? 0)) throw behind();
+      return `v${projected}`;
+    });
+    const answer = tracker.read('F1', read);
+    await vi.advanceTimersByTimeAsync(500);
+    // The rename lands between the two reads: the projection has the creation, not the rename.
+    tracker.record([{ aggregateId: 'F1', version: 2 }]);
+    projected = 1;
+    await vi.advanceTimersByTimeAsync(500);
+    projected = 2;
+    await vi.advanceTimersByTimeAsync(2000);
+    expect(await answer).toBe('v2');
+    expect(read.mock.calls.map(([v]) => v)).toEqual([1, 2, 2]);
+    expect(tracker.minVersion('F1')).toBeUndefined();
+  });
+
+  it.each([
+    ['with a version', 1, [1, 2]],
+    ['without a version', undefined, [undefined, 2]],
+  ])('[RF-APP-DADOS-006] a command that lands while a read %s travels makes its answer old: it is read again (DIV-551)', async (_, first, asked) => {
+    const tracker = createReadYourWrites();
+    if (first !== undefined) tracker.record([{ aggregateId: 'F1', version: first }]);
+    const read = vi.fn(async (minVersion: number | undefined) => {
+      if (minVersion === 2) return 'new';
+      tracker.record([{ aggregateId: 'F1', version: 2 }]);
+      return 'old';
+    });
+    expect(await tracker.read('F1', read)).toBe('new');
+    expect(read.mock.calls.map(([v]) => v)).toEqual(asked);
+    expect(tracker.minVersion('F1')).toBeUndefined();
+  });
+
   it('[RF-APP-DADOS-006] any other error is not waited on', async () => {
     const tracker = createReadYourWrites();
     tracker.record([{ aggregateId: 'F1', version: 2 }]);
@@ -70,6 +107,23 @@ describe('readYourWrites (ADR-0078)', () => {
       expect(read.mock.calls.map(([v]) => versionsParam(v))).toEqual(['session/S1:3,workout/W1:2', 'session/S1:3,workout/W1:2']);
       expect(tracker.minVersion('session/S1')).toBeUndefined();
       expect(tracker.minVersion('goal/G1')).toBe(1);
+    });
+
+    it('[RF-APP-DADOS-006] a write that lands while the list waits or travels is asked for too (DIV-551)', async () => {
+      const tracker = createReadYourWrites();
+      tracker.record([{ aggregateId: 'wo-1', version: 1 }]);
+      const asked: string[] = [];
+      const answer = tracker.readMany(() => true, async (versions) => {
+        asked.push(versionsParam(versions));
+        if (asked.length === 1) throw behind();
+        if (asked.length === 2) tracker.record([{ aggregateId: 'wo-1', version: 3 }]);
+        return asked.length;
+      });
+      tracker.record([{ aggregateId: 'wo-2', version: 1 }]);
+      await vi.advanceTimersByTimeAsync(1000);
+      expect(await answer).toBe(3);
+      expect(asked).toEqual(['wo-1:1', 'wo-1:1,wo-2:1', 'wo-2:1,wo-1:3']);
+      expect([tracker.minVersion('wo-1'), tracker.minVersion('wo-2')]).toEqual([undefined, undefined]);
     });
 
     it('[RF-APP-DADOS-006] with nothing written of those kinds, one plain read', async () => {
