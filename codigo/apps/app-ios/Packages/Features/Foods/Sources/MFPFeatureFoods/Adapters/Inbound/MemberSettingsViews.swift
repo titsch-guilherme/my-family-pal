@@ -13,6 +13,8 @@ private struct MemberPage<Value: Equatable & Sendable, Content: View, Dock: View
     let onBack: () -> Void
     /// "Alimentação · Lia" when the page shows another member's data (prototype Restricoes `dependente`).
     var namedOverline = false
+    /// `sx-stack` (12 pt) on the forms, the screen gap (16 pt) elsewhere.
+    var spacing: CGFloat = MfpSpace.s4
     @ViewBuilder let content: (MemberData<Value>) -> Content
     @ViewBuilder let dock: (MemberData<Value>) -> Dock
 
@@ -22,7 +24,7 @@ private struct MemberPage<Value: Equatable & Sendable, Content: View, Dock: View
     }
 
     var body: some View {
-        FoodsPage(title: title, overline: overline, large: true, onBack: onBack, snackbar: snackbar) {
+        FoodsPage(title: title, overline: overline, large: true, onBack: onBack, spacing: spacing, snackbar: snackbar) {
             switch model.state {
             case .loading: FoodsLoading()
             case .failed: FoodsLoadError { Task { await model.retry() } }
@@ -88,7 +90,7 @@ struct TargetsView: View {
         }
         .task { await model.load() }
         .mfpDialog(isPresented: $removeOpen) {
-            MfpDialog(T.targetsRemoveTitle, danger: true, actions: [
+            MfpDialog(T.targetsRemoveTitle, actions: [  // prototype MetaNutricional `remover`: no icon
                 MfpDialogAction(T.commonCancel) { removeOpen = false },
                 MfpDialogAction(T.diaryRemove, variant: .danger, busy: model.busy) {
                     Task {
@@ -187,6 +189,7 @@ struct TargetsEditView: View {
     let model: TargetsModel
     let onBack: () -> Void
     @State private var form: TargetsForm?
+    @Environment(\.horizontalSizeClass) private var sizeClass
     private let percentFirst: Bool
 
     /// `percent`: the form starts in "Por percentual"; `form`: the form as typed (capture tests of the roteiro).
@@ -198,7 +201,7 @@ struct TargetsEditView: View {
     var body: some View {
         let s = model.current
         let title = s.map { $0.isSelf ? T.targetsEditTitle : T.targetsChangeOf($0.memberName) } ?? T.targetsEditTitle
-        MemberPage(title: title, model: model, snackbar: nil, onBack: onBack) { s in
+        MemberPage(title: title, model: model, snackbar: nil, onBack: onBack, spacing: MfpSpace.s3) { s in
             TargetsBanner(isSelf: s.isSelf, dependent: s.dependent, name: s.memberName)
             if let form { fields(form) }
             // RN-ALI-MACRO-004: the app never suggests a dependent's target (prototype MetaNutricional `dependente`).
@@ -228,30 +231,53 @@ struct TargetsEditView: View {
         Binding(get: { form?[keyPath: key] ?? "" }, set: { v in form?[keyPath: key] = v })
     }
 
+    /// The three macros two by two on regular widths (`mfp-nutri-fields`, 16 apart), one under the other on the phone.
+    @ViewBuilder private func macros(_ a: some View, _ b: some View, _ c: some View) -> some View {
+        if sizeClass == .regular {
+            VStack(spacing: MfpSpace.s4) {
+                HStack(alignment: .top, spacing: MfpSpace.s4) {
+                    a.frame(maxWidth: .infinity)
+                    b.frame(maxWidth: .infinity)
+                }
+                HStack(alignment: .top, spacing: MfpSpace.s4) {
+                    c.frame(maxWidth: .infinity)
+                    Color.clear.frame(maxWidth: .infinity, maxHeight: 0)
+                }
+            }
+        } else {
+            a; b; c
+        }
+    }
+
     @ViewBuilder private func fields(_ f: TargetsForm) -> some View {
         MfpSegmentedControl(T.targetsHowToSet, options: [T.targetsModeGrams, T.targetsModePercent], selected: f.percentMode ? 1 : 0) { i in
             form?.switchMode(toPercent: i == 1)
         }
         if !f.percentMode {
-            MfpField(T.nutritionCarbs, text: bind(\.carbs), kind: .integer, unit: "g")
-            MfpField(T.nutritionProtein, text: bind(\.protein), kind: .integer, unit: "g")
-            MfpField(T.nutritionFat, text: bind(\.fat), kind: .integer, unit: "g")
+            macros(MfpField(T.nutritionCarbs, text: bind(\.carbs), kind: .integer, unit: "g"),
+                   MfpField(T.nutritionProtein, text: bind(\.protein), kind: .integer, unit: "g"),
+                   MfpField(T.nutritionFat, text: bind(\.fat), kind: .integer, unit: "g"))
             Note(T.targetsTotalKcal(DiaryFmt.kcal(f.gramsKcal)))
             if f.tried && !f.gramsOk { MfpBanner(T.targetsGramsInvalid, tone: .danger) }
             if f.tried && f.gramsOk && !f.anyMacro { MfpBanner(T.targetsMacroRequired, tone: .danger) }
         } else {
             MfpField(T.targetsKcalPerDayField, text: bind(\.kcal), error: f.tried && !f.kcalOk ? T.targetsKcalInvalid : nil, kind: .integer, unit: "kcal")
-            MfpField(T.nutritionCarbs, text: bind(\.pctCarbs), kind: .integer, unit: "%")
-            MfpField(T.nutritionProtein, text: bind(\.pctProtein), kind: .integer, unit: "%")
-            MfpField(T.nutritionFat, text: bind(\.pctFat), kind: .integer, unit: "%")
+            macros(MfpField(T.nutritionCarbs, text: bind(\.pctCarbs), kind: .integer, unit: "%"),
+                   MfpField(T.nutritionProtein, text: bind(\.pctProtein), kind: .integer, unit: "%"),
+                   MfpField(T.nutritionFat, text: bind(\.pctFat), kind: .integer, unit: "%"))
             if f.sum == 100 {
                 let g = f.fromPercent
                 Note(T.targetsSum100(String(g?.carbs ?? 0), String(g?.protein ?? 0), String(g?.fat ?? 0)))
+                // Prototype MetaNutricional `percentual`: the split as a donut under the fields.
+                if let g {
+                    TargetsSplit(t: Targets(kcal: f.k, proteinG: Double(g.protein), carbsG: Double(g.carbs), fatG: Double(g.fat),
+                                            percentMode: true, percent: f.split))
+                }
             } else {
                 Text(T.targetsSumNot100).font(MfpFont.sans(13, .footnote)).foregroundStyle(MfpColor.dangerFg)
             }
             if f.split != DiaryRules.defaultSplit {
-                MfpButton(T.targetsRestoreSplit(splitText(DiaryRules.defaultSplit)), variant: .text) { form?.restoreSplit() }
+                MfpButton(T.targetsRestoreSplit(splitText(DiaryRules.defaultSplit)), variant: .text, glyph: MfpGlyph.refresh) { form?.restoreSplit() }
             }
         }
     }

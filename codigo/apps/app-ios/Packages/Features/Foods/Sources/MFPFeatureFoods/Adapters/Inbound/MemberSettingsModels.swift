@@ -280,13 +280,15 @@ public struct TargetsForm: Equatable, Sendable {
         let split = current.map(splitOf) ?? DiaryRules.defaultSplit
         percentMode = current?.percentMode == true
         carbs = wholeText(current?.carbsG); protein = wholeText(current?.proteinG); fat = wholeText(current?.fatG)
-        kcal = wholeText(current?.effectiveKcal ?? 2000)
+        kcal = DiaryFmt.kcal(current?.effectiveKcal ?? 2000)
         pctCarbs = String(split.carbs); pctProtein = String(split.protein); pctFat = String(split.fat)
     }
 
     /// nil when empty, NaN when not a whole number ≥ 0.
     static func whole(_ s: String) -> Double? {
-        let t = s.trimmingCharacters(in: .whitespaces)
+        // "2.200": the thousands point of pt-BR, as the field shows the calories (prototype MetaNutricional `percentual`).
+        var t = s.trimmingCharacters(in: .whitespaces)
+        if t.range(of: #"^\d{1,3}(\.\d{3})+$"#, options: .regularExpression) != nil { t = t.replacingOccurrences(of: ".", with: "") }
         if t.isEmpty { return nil }
         guard let v = Double(t.replacingOccurrences(of: ",", with: ".")), v >= 0, v == v.rounded(.down) else { return .nan }
         return v
@@ -313,7 +315,7 @@ public struct TargetsForm: Equatable, Sendable {
         guard toPercent != percentMode else { return }
         if toPercent, anyMacro, gramsOk, gramsKcal > 0 {
             let sp = FoodRules.calorieSplit(Macros(0, Self.z(p), Self.z(c), Self.z(f)))
-            kcal = wholeText(gramsKcal); pctCarbs = String(sp.carbs); pctProtein = String(sp.protein); pctFat = String(sp.fat)
+            kcal = DiaryFmt.kcal(gramsKcal); pctCarbs = String(sp.carbs); pctProtein = String(sp.protein); pctFat = String(sp.fat)
         }
         if !toPercent, let g = fromPercent, sum == 100 {
             carbs = String(g.carbs); protein = String(g.protein); fat = String(g.fat)
