@@ -57,6 +57,14 @@ gh pr checks <N>
 | Catálogo de textos | `catalogo_de_textos.py verificar` |
 | Arquivo gerado | rode o gerador e confirme que não sobra diferença |
 
+**`gh` na nuvem:** só `gh api` (REST) funciona; `gh pr` responde 403 porque usa GraphQL. Troque assim:
+
+| No Mac | Na nuvem |
+|---|---|
+| `gh pr view <N>`, `gh pr list` | `gh api repos/titsch-guilherme/my-family-pal/pulls/<N>`, `.../pulls?state=open` |
+| `gh pr checks <N>` | `gh api ".../commits/<sha>/check-runs?per_page=100"` |
+| `gh pr merge <N> --merge --match-head-commit <sha>` | `gh api -X PUT .../pulls/<N>/merge -f merge_method=merge -f sha=<sha>` |
+
 **O que a nuvem não roda:** iOS (`swift test` com frameworks da Apple, `xcodebuild`), emulador, simulador e Maestro; o Android na JVM roda se o SDK estiver presente. Para essas linhas, confira a evidência que o autor pôs no PR (comando, resultado e SHA, o mesmo do `gate.json`) e leia o código com mais cuidado. Sem a evidência, ou se a sua correção ou a `main` trazida mudou código nativo, peça ao coordenador que a thread autora rode as suítes no Mac e ponha o resultado no PR; até lá, o veredito é `bloqueado`. Escreva no log o que foi rodado por você e o que veio do autor.
 
 Quando algo rodar no Mac, ele é dividido (`AGENTS.md`, regra 27; `DEC-672`): um build do Android ou do iOS por vez, com a vez pedida ao coordenador; os demais podem rodar junto. O `emulator-5554` e o simulador iOS são por revezamento, com prioridade do E2E, e não se abre emulador extra. Depois do Gradle, `./gradlew --status` e, sem daemon `BUSY`, `./gradlew --stop`. Teste que falha: rode também na `main` pura antes de culpar o PR.

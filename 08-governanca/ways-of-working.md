@@ -1,7 +1,7 @@
 ---
 id: GOV-WAYS-OF-WORKING
 status: aprovado
-deriva_de: [AGENTS.md, 08-governanca/decisoes-vigentes.md, ADR-0066, ADR-0067, ADR-0077, ADR-0081, DEC-663, DEC-670, DEC-671, DEC-672, DEC-673, DEC-730, DEC-731, DEC-732, DEC-780, DEC-790, DEC-791, DEC-792]
+deriva_de: [AGENTS.md, 08-governanca/decisoes-vigentes.md, ADR-0066, ADR-0067, ADR-0077, ADR-0081, DEC-663, DEC-670, DEC-671, DEC-672, DEC-673, DEC-730, DEC-731, DEC-732, DEC-780, DEC-791, DEC-792]
 afeta: [AGENTS.md, .claude/skills, todas as pastas]
 atualizado: 2026-12-23
 aprovado_em: 2026-12-17   # regras confirmadas pelo responsável (DEC-672)
@@ -86,7 +86,7 @@ Valem para os PRs abertos a partir de 2026-12-18; os que já estavam abertos seg
 
 ## 6. Cada Mac é dividido
 
-As threads de mobile rodam principalmente no MacBook Air (`DEC-792`). São duas máquinas, cada uma com 16 GB de memória, e as threads de cada uma dividem essa máquina (`DEC-790`). Em 2026-12-17 o MacBook Air travou com um segundo emulador aberto, e o trabalho de todas as threads dele parou. As regras abaixo são da `DEC-672` e valem **por máquina**, salvo a 4 e a 7.
+As threads de mobile rodam principalmente no MacBook Air (`DEC-792`). São duas máquinas, cada uma com 16 GB de memória, e as threads de cada uma dividem essa máquina (`DEC-792`). Em 2026-12-17 o MacBook Air travou com um segundo emulador aberto, e o trabalho de todas as threads dele parou. As regras abaixo são da `DEC-672` e valem **por máquina**, salvo a 4 e a 7.
 
 | Máquina | Clone principal | Android | iOS (iPhone 18 Pro Max, iOS 27.2) |
 |---|---|---|---|

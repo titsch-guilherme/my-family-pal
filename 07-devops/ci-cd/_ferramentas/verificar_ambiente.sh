@@ -3,7 +3,7 @@
 # (skill /iniciar-trabalho, AGENTS.md section 7, rule 14). Read-only.
 # Usage: sh 07-devops/ci-cd/_ferramentas/verificar_ambiente.sh [android|ios|web|servicos|docs]...
 #        sh 07-devops/ci-cd/_ferramentas/verificar_ambiente.sh --sessao   (SessionStart hook in .claude/settings.json)
-# One main clone per Mac (DEC-790): the MacBook Pro (default) and the MacBook Air. The first one present here wins.
+# One main clone per Mac (DEC-792): the MacBook Pro and the MacBook Air. The first one present here wins.
 MAIN_CLONE=""
 for c in /Users/gcastro/projects/my-family-pal /Users/jessicatitschkoski/projects/my-family-pal; do
   [ -d "$c/.git" ] && { MAIN_CLONE="$c"; break; }
@@ -63,7 +63,11 @@ hooks=$(git config core.hooksPath)
 has() { command -v "$1" >/dev/null 2>&1; }
 need() { if has "$1"; then ok "$1: $($1 $2 2>&1 | grep -v WARNING | head -1)"; else err "$1 missing ($3)"; fi; }
 
-need python3.14 --version "tools use python3.14; the system python3 (3.9) fails"
+if [ "$CLOUD" = 1 ] && ! has python3.14 && python3 -c 'import sys; sys.exit(sys.version_info < (3, 13))' 2>/dev/null; then
+  warn "python3.14 missing: run the tools with python3 ($(python3 --version 2>&1))"
+else
+  need python3.14 --version "tools use python3.14; the system python3 (3.9) fails"
+fi
 for area in "$@"; do
   case "$area" in
     web|servicos)

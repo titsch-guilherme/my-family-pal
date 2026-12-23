@@ -9,7 +9,7 @@ Origem: atritos A7, A8, A9 e A11 da [análise de 2026-12-11](../../../08-governa
 
 ## Gerar
 
-1. **Lugar:** `/iniciar-trabalho` (worktree no clone principal, branch que tem o que vai ser revisado). Rodada e relatório de requisitos, serviços e web saem da nuvem, como artefato; caminho de arquivo da nuvem não serve para ele abrir (`DEC-792`).
+1. **Lugar:** `/iniciar-trabalho` (na nuvem, o clone da sessão; no Mac, worktree no clone principal), na branch que tem o que vai ser revisado. Rodada e relatório de requisitos, serviços e web saem da nuvem, como artefato; caminho de arquivo da nuvem não serve para ele abrir (`DEC-792`).
 2. **Gerar** com a skill dona:
    - rodada de revisão → `/revisar-requisito <modulo>` (fase A);
    - prontidão → `/auditar-requisito <modulo>`;
