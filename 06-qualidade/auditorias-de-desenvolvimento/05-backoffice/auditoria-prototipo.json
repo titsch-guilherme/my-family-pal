@@ -1,0 +1,268 @@
+{
+  "modulo": "05-backoffice",
+  "sha": "d18e648b7",
+  "gerado_em": "2026-12-23T19:17:34",
+  "tamanhos": [
+    "compact",
+    "medium",
+    "expanded",
+    "large"
+  ],
+  "telas": {
+    "Busca": {
+      "prototipo": "05-design/telas/3-aprovado/backoffice/Busca/Busca.dc.html",
+      "etapa": "3-aprovado",
+      "hash": "9b8e191e457bf4fb",
+      "estados": [
+        "resultados",
+        "vazio",
+        "semResultados",
+        "leitura"
+      ],
+      "renderizacoes": 16,
+      "achados": [],
+      "aceitos": [],
+      "textos_fora": [],
+      "textos": {
+        "catalogo": 46,
+        "dado": 5,
+        "fora": 0
+      },
+      "bloqueios": 0
+    },
+    "Catalogo": {
+      "prototipo": "05-design/telas/3-aprovado/backoffice/Catalogo/Catalogo.dc.html",
+      "etapa": "3-aprovado",
+      "hash": "c155eff5900eaf29",
+      "estados": [
+        "lista",
+        "editar",
+        "salvo",
+        "sugestoes",
+        "leitura"
+      ],
+      "renderizacoes": 20,
+      "achados": [],
+      "aceitos": [],
+      "textos_fora": [],
+      "textos": {
+        "catalogo": 87,
+        "dado": 7,
+        "fora": 0
+      },
+      "bloqueios": 0
+    },
+    "Entrar": {
+      "prototipo": "05-design/telas/3-aprovado/backoffice/Entrar/Entrar.dc.html",
+      "etapa": "3-aprovado",
+      "hash": "51e61a8e578f94c6",
+      "estados": [
+        "entrar",
+        "primeiroAcesso",
+        "codigoReserva",
+        "recuperar",
+        "autorizarCliente",
+        "reautenticar",
+        "sessaoExpirada",
+        "semAcesso"
+      ],
+      "renderizacoes": 32,
+      "achados": [],
+      "aceitos": [],
+      "textos_fora": [],
+      "textos": {
+        "catalogo": 47,
+        "dado": 0,
+        "fora": 0
+      },
+      "bloqueios": 0
+    },
+    "FichaFamilia": {
+      "prototipo": "05-design/telas/3-aprovado/backoffice/FichaFamilia/FichaFamilia.dc.html",
+      "etapa": "3-aprovado",
+      "hash": "844ffc4df0d57d5f",
+      "estados": [
+        "ficha",
+        "membro",
+        "revelar",
+        "revelado",
+        "dependente",
+        "bloquearFamilia",
+        "bloqueada",
+        "promover",
+        "promovida",
+        "cancelarConvite",
+        "remover",
+        "excecaoTeto",
+        "comExcecao",
+        "leitura",
+        "pausarAssistente",
+        "assistentePausado",
+        "pausaPessoa",
+        "retomarAssistente",
+        "pausaSuporte"
+      ],
+      "renderizacoes": 76,
+      "achados": [],
+      "aceitos": [],
+      "textos_fora": [],
+      "textos": {
+        "catalogo": 153,
+        "dado": 10,
+        "fora": 0
+      },
+      "bloqueios": 0
+    },
+    "FichaUsuario": {
+      "prototipo": "05-design/telas/3-aprovado/backoffice/FichaUsuario/FichaUsuario.dc.html",
+      "etapa": "3-aprovado",
+      "hash": "84bc558a04100204",
+      "estados": [
+        "ficha",
+        "confirmarBloqueio",
+        "bloqueado",
+        "confirmarDesbloqueio",
+        "encerrarSessoes",
+        "sessoesEncerradas",
+        "exportar",
+        "excluir",
+        "linhaDoTempo",
+        "mcpNaoLiberado",
+        "liberarMcp",
+        "mcpLiberado",
+        "retirarMcp",
+        "mcpRetirado",
+        "mcpDependente",
+        "mcpSuporte"
+      ],
+      "renderizacoes": 64,
+      "achados": [],
+      "aceitos": [],
+      "textos_fora": [],
+      "textos": {
+        "catalogo": 118,
+        "dado": 13,
+        "fora": 0
+      },
+      "bloqueios": 0
+    },
+    "Lotes": {
+      "prototipo": "05-design/telas/3-aprovado/backoffice/Lotes/Lotes.dc.html",
+      "etapa": "3-aprovado",
+      "hash": "e4fb2642f5c04c0f",
+      "estados": [
+        "lista",
+        "enviar",
+        "validando",
+        "previa",
+        "vencida",
+        "aplicando",
+        "aplicado",
+        "desfazer"
+      ],
+      "renderizacoes": 32,
+      "achados": [],
+      "aceitos": [],
+      "textos_fora": [],
+      "textos": {
+        "catalogo": 78,
+        "dado": 4,
+        "fora": 0
+      },
+      "bloqueios": 0
+    },
+    "Operadores": {
+      "prototipo": "05-design/telas/3-aprovado/backoffice/Operadores/Operadores.dc.html",
+      "etapa": "3-aprovado",
+      "hash": "0ea98ccaf1460b4c",
+      "estados": [
+        "lista",
+        "convidar",
+        "mudarPapel",
+        "papelMudado",
+        "desativar",
+        "desativado",
+        "clientes"
+      ],
+      "renderizacoes": 28,
+      "achados": [],
+      "aceitos": [],
+      "textos_fora": [],
+      "textos": {
+        "catalogo": 70,
+        "dado": 8,
+        "fora": 0
+      },
+      "bloqueios": 0
+    },
+    "Trilha": {
+      "prototipo": "05-design/telas/3-aprovado/backoffice/Trilha/Trilha.dc.html",
+      "etapa": "3-aprovado",
+      "hash": "0e004162b2b8a7f1",
+      "estados": [
+        "lista",
+        "filtrada",
+        "exportar"
+      ],
+      "renderizacoes": 12,
+      "achados": [],
+      "aceitos": [],
+      "textos_fora": [],
+      "textos": {
+        "catalogo": 65,
+        "dado": 6,
+        "fora": 0
+      },
+      "bloqueios": 0
+    },
+    "UsoDoAssistente": {
+      "prototipo": "05-design/telas/3-aprovado/backoffice/UsoDoAssistente/UsoDoAssistente.dc.html",
+      "etapa": "3-aprovado",
+      "hash": "6cc450ff4631238c",
+      "estados": [
+        "painel",
+        "config",
+        "impacto",
+        "familias",
+        "mcp",
+        "mcpHistorico",
+        "mcpVazio",
+        "pausas",
+        "alerta",
+        "confirmacoes",
+        "exigirConfirmacao",
+        "confirmacaoExigida",
+        "retirarExigencia"
+      ],
+      "renderizacoes": 52,
+      "achados": [],
+      "aceitos": [],
+      "textos_fora": [],
+      "textos": {
+        "catalogo": 166,
+        "dado": 9,
+        "fora": 0
+      },
+      "bloqueios": 0
+    }
+  },
+  "resumo": {
+    "telas": 9,
+    "estados": 83,
+    "renderizacoes": 332,
+    "bloqueios": 0,
+    "aceitos": 0,
+    "por_checagem": {
+      "nativo": 0,
+      "tamanho": 0,
+      "vazamento": 0,
+      "classe": 0,
+      "estado": 0
+    },
+    "textos": {
+      "catalogo": 830,
+      "dado": 62,
+      "fora": 0
+    }
+  }
+}

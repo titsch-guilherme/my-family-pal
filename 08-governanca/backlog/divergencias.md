@@ -260,6 +260,19 @@ Achadas em 2026-12-18 pelas jornadas E2E do catálogo de alimentos (DIV-186 a 19
 |---|---|---|---|---|---|---|---|
 | DIV-088 | tela desatualizada | `RF-IA-LIMITES-013`: a linha escrita pela ferramenta mudou de "Avaliação do assistente: C04, C08" para "Comportamento do modelo, observado em uso: C04, C08" (ADR-0053 reescrito a pedido do responsável na r01); história e cenários iguais | Tela AcoesDoAssistente, aprovada na r01 com a versão anterior do RF | 2026-12-13, `pronto` | corrigida | sem decisão (mecânico: DEC-003, vale o RF aprovado; o RF foi aprovado na r02 já com a linha nova) | Nada muda na tela; `recarimbar` da tela para a versão aprovada do RF |
 
+## Módulo 05 — backoffice
+
+(Faixa DIV-510 a DIV-519 da implementação do backoffice.)
+
+| ID | Tipo | Ponta A | Ponta B | Achada em | Estado | Decisão | Correção |
+|---|---|---|---|---|---|---|---|
+| DIV-510 | requisito x contrato | `RN-BKO-USOIA-009`: só o Administrador pausa e retoma, com passkey; `RN-BKO-USOIA-002`: alterar pede passkey e motivo | `CMD-AdminResumeAssistant` e `CMD-AdminRemoveToolConfirmationOverride` não pediam passkey recente, e a tabela de uso via assistente também não | 2026-12-23, desenho das telas de `RF-BKO-USOIA-007` e `-008` | corrigida | sem decisão nova (o requisito aprovado manda); a tabela de uso via assistente volta na r08 | `admin_contracts.py`, contratos e catálogo regerados |
+| DIV-511 | requisito x contrato | `RN-BKO-USOIA-009`: Suporte e Leitura veem a pausa e o motivo | `QRY-AdminListAssistantControls` devolvia só a categoria do motivo e os ids, sem o texto nem os nomes que a tela mostra | 2026-12-23, idem | corrigida | sem decisão nova (o requisito aprovado manda) | `reasonText`, `userName` e `familyName` nas pausas |
+| DIV-512 | requisito x contrato | `RF-BKO-USOIA-007`, cenário "Vindo de um alerta": o operador vê as contagens que dispararam o alerta | Nenhum contrato devolvia alertas do `SIN-IA-17` | 2026-12-23, idem | corrigida | sem decisão nova; vieram as detecções do ADR-0072 §4, só com contagens | lista `alerts` em `QRY-AdminListAssistantControls` |
+| DIV-513 | artefato alterado depois de aprovado | `ART-TEXTOS` e `ART-DADOS-EXEMPLO`, aprovados no 00 | Os dois são de todos os módulos. Entraram os textos do backoffice (grupos `ops*`, destinos `web:admin-*`) e `05-backoffice.json`, com os estados dos protótipos do 05; nenhum texto ou dado de outro módulo mudou | 2026-12-23, `pronto 05-backoffice` | corrigida | sem decisão (mecânico: DEC-054; precedente DIV-370) | `recarimbar` dos dois artefatos depois da r08 aprovada (2026-12-23 19:03 UTC) |
+| DIV-514 | tela x regra de texto | Textos sem gênero para pessoas (precedente DIV-017) | Protótipos do 05 com "Administradora", "Convidada", "Curadora", "Bloqueada" e "Ativa" para pessoas; o catálogo já traz a forma neutra | 2026-12-23, auditoria do protótipo | corrigida | sem decisão nova (mecânico: DEC-054) | `FichaFamilia`, `FichaUsuario` e `Operadores` com o texto do catálogo; `recarimbar` das três telas |
+| DIV-515 | requisito x tela | `RF-BKO-ACAO-005` cita "Promover"; `RF-BKO-VISAO-004` e `-005` citam "Revelar"; `RF-BKO-USOIA-001` cita "Parâmetros" e `-005` cita "Consumo" | As telas dizem "Tornar {nome} administrador", "Revelar dados sensíveis", "Teto e limites" e "Visão do mês" | 2026-12-23, `pre-voo 05-backoffice` | corrigida | DEC-1011 (r09 aprovada) | Os cinco cenários usam o nome da tela; os cinco RFs vão à rodada r09 |
+
 ## Módulos 01 e 03 — regras decididas na revisão do 02
 
 Achadas e decididas na revisão do módulo 02, que já as aplica. O que falta é o texto das regras nos módulos 01 e 03, com reaprovação e revalidação do código entregue (`DEC-059`); por isso não seguram o código do 02 (`DEC-061`) e ficam aqui até a thread própria.
