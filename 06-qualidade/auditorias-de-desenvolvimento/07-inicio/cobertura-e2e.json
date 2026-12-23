@@ -3,7 +3,8 @@
   "plataformas": [
     "and",
     "ios",
-    "web"
+    "web",
+    "mcp-mem"
   ],
   "motivos": [
     "login-google",
@@ -187,6 +188,384 @@
       "situacao": "a-cobrir"
     },
     {
+      "rf": "RF-INI-PAINEL-001",
+      "cenario": "C04",
+      "titulo": "Widget leva ao módulo dono",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-PAINEL-001",
+      "cenario": "C04",
+      "titulo": "Widget leva ao módulo dono",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-PAINEL-001",
+      "cenario": "C04",
+      "titulo": "Widget leva ao módulo dono",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-PAINEL-002",
+      "cenario": "C01",
+      "titulo": "Um anel por membro",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-PAINEL-002",
+      "cenario": "C01",
+      "titulo": "Um anel por membro",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-PAINEL-002",
+      "cenario": "C01",
+      "titulo": "Um anel por membro",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-PAINEL-002",
+      "cenario": "C03",
+      "titulo": "Tocar no membro abre o diário dele",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-PAINEL-002",
+      "cenario": "C03",
+      "titulo": "Tocar no membro abre o diário dele",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-PAINEL-002",
+      "cenario": "C03",
+      "titulo": "Tocar no membro abre o diário dele",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-PAINEL-003",
+      "cenario": "C01",
+      "titulo": "Próxima refeição em destaque",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-PAINEL-003",
+      "cenario": "C01",
+      "titulo": "Próxima refeição em destaque",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-PAINEL-003",
+      "cenario": "C01",
+      "titulo": "Próxima refeição em destaque",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-PAINEL-003",
+      "cenario": "C03",
+      "titulo": "Semana sem cardápio",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-PAINEL-003",
+      "cenario": "C03",
+      "titulo": "Semana sem cardápio",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-PAINEL-003",
+      "cenario": "C03",
+      "titulo": "Semana sem cardápio",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-PAINEL-004",
+      "cenario": "C01",
+      "titulo": "Treino do dia por membro",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-PAINEL-004",
+      "cenario": "C01",
+      "titulo": "Treino do dia por membro",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-PAINEL-004",
+      "cenario": "C01",
+      "titulo": "Treino do dia por membro",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-PAINEL-004",
+      "cenario": "C03",
+      "titulo": "Ninguém tem plano",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-PAINEL-004",
+      "cenario": "C03",
+      "titulo": "Ninguém tem plano",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-PAINEL-004",
+      "cenario": "C03",
+      "titulo": "Ninguém tem plano",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-PAINEL-005",
+      "cenario": "C01",
+      "titulo": "Pontos da semana",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-PAINEL-005",
+      "cenario": "C01",
+      "titulo": "Pontos da semana",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-PAINEL-005",
+      "cenario": "C01",
+      "titulo": "Pontos da semana",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-PAINEL-005",
+      "cenario": "C02",
+      "titulo": "Tocar abre os treinos",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-PAINEL-005",
+      "cenario": "C02",
+      "titulo": "Tocar abre os treinos",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-PAINEL-005",
+      "cenario": "C02",
+      "titulo": "Tocar abre os treinos",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-PAINEL-006",
+      "cenario": "C01",
+      "titulo": "Andamento do objetivo em anel",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-PAINEL-006",
+      "cenario": "C01",
+      "titulo": "Andamento do objetivo em anel",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-PAINEL-006",
+      "cenario": "C01",
+      "titulo": "Andamento do objetivo em anel",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-PAINEL-007",
+      "cenario": "C01",
+      "titulo": "Dia completo",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-PAINEL-007",
+      "cenario": "C01",
+      "titulo": "Dia completo",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-PAINEL-007",
+      "cenario": "C01",
+      "titulo": "Dia completo",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-PAINEL-008",
+      "cenario": "C02",
+      "titulo": "Sequência cresce no dia feito",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-PAINEL-008",
+      "cenario": "C02",
+      "titulo": "Sequência cresce no dia feito",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-PAINEL-008",
+      "cenario": "C02",
+      "titulo": "Sequência cresce no dia feito",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-PAINEL-009",
+      "cenario": "C01",
+      "titulo": "Tudo vazio na família nova",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-PAINEL-009",
+      "cenario": "C01",
+      "titulo": "Tudo vazio na família nova",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-PAINEL-009",
+      "cenario": "C01",
+      "titulo": "Tudo vazio na família nova",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-PAINEL-010",
+      "cenario": "C01",
+      "titulo": "Adultos e dependentes",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-PAINEL-010",
+      "cenario": "C01",
+      "titulo": "Adultos e dependentes",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-PAINEL-010",
+      "cenario": "C01",
+      "titulo": "Adultos e dependentes",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-PAINEL-011",
+      "cenario": "C01",
+      "titulo": "Resumo do dia no topo",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-PAINEL-011",
+      "cenario": "C01",
+      "titulo": "Resumo do dia no topo",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-PAINEL-011",
+      "cenario": "C01",
+      "titulo": "Resumo do dia no topo",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-PAINEL-011",
+      "cenario": "C05",
+      "titulo": "Tocar abre o diário",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-PAINEL-011",
+      "cenario": "C05",
+      "titulo": "Tocar abre o diário",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-PAINEL-011",
+      "cenario": "C05",
+      "titulo": "Tocar abre o diário",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-PAINEL-012",
+      "cenario": "C01",
+      "titulo": "Semana do cardápio",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-PAINEL-012",
+      "cenario": "C01",
+      "titulo": "Semana do cardápio",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-PAINEL-012",
+      "cenario": "C01",
+      "titulo": "Semana do cardápio",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-PAINEL-012",
+      "cenario": "C05",
+      "titulo": "Tocar abre o cardápio da semana",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-PAINEL-012",
+      "cenario": "C05",
+      "titulo": "Tocar abre o cardápio da semana",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-PAINEL-012",
+      "cenario": "C05",
+      "titulo": "Tocar abre o cardápio da semana",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
       "rf": "RF-INI-PASSOS-001",
       "cenario": "C01",
       "titulo": "Família recém-criada",
@@ -269,7 +648,8 @@
       "cenario": "C01",
       "titulo": "Passo concluído",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "01-inicio-do-adulto"
     },
     {
       "rf": "RF-INI-PASSOS-002",
@@ -290,7 +670,8 @@
       "cenario": "C02",
       "titulo": "Treino cadastrado",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "01-inicio-do-adulto"
     },
     {
       "rf": "RF-INI-PASSOS-002",
@@ -353,6 +734,48 @@
       "rf": "RF-INI-PASSOS-003",
       "cenario": "C02",
       "titulo": "Dispensar vale só para quem dispensou",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-PASSOS-004",
+      "cenario": "C01",
+      "titulo": "Um guia por módulo na família nova",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-PASSOS-004",
+      "cenario": "C01",
+      "titulo": "Um guia por módulo na família nova",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-PASSOS-004",
+      "cenario": "C01",
+      "titulo": "Um guia por módulo na família nova",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-PASSOS-004",
+      "cenario": "C04",
+      "titulo": "Cada passo leva à tela certa",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-PASSOS-004",
+      "cenario": "C04",
+      "titulo": "Cada passo leva à tela certa",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-PASSOS-004",
+      "cenario": "C04",
+      "titulo": "Cada passo leva à tela certa",
       "plataforma": "web",
       "situacao": "a-cobrir"
     },
@@ -679,5 +1102,5 @@
       "situacao": "a-cobrir"
     }
   ],
-  "atualizado": "2026-12-17"
+  "atualizado": "2026-12-23"
 }

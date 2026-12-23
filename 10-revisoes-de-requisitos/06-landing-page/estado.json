@@ -1,6 +1,6 @@
 {
   "modulo": "06-landing-page",
-  "atualizado": "2026-12-23T18:24:04",
+  "atualizado": "2026-12-23T21:09:18",
   "itens": {
     "MOD:06-landing-page": {
       "tipo": "MOD",
@@ -2935,6 +2935,34 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "96b2177a2d454a24"
+        },
+        {
+          "rodada": "2026-12-08-r02",
+          "data": "2026-12-23",
+          "revisor": "Guilherme Titschkoski",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-1040: o aviso de cookies fica no canto direito a partir de 840 px e no topo da página abaixo disso",
+          "divergencias": [
+            "DIV-176"
+          ],
+          "hash": "3afcb785e35d5ba2",
+          "hash_anterior": "96b2177a2d454a24",
+          "feedback": "correção mecânica (DEC-1040: o aviso de cookies fica no canto direito a partir de 840 px e no topo da página abaixo disso); DIV-176"
+        },
+        {
+          "rodada": "2026-12-08-r02",
+          "data": "2026-12-23",
+          "revisor": "Guilherme Titschkoski",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: vale o RF aprovado (RF-LND-COOKIES-002)",
+          "divergencias": [
+            "DIV-541"
+          ],
+          "hash": "c85a1a1f676141c0",
+          "hash_anterior": "3afcb785e35d5ba2",
+          "feedback": "correção mecânica (DEC-054: vale o RF aprovado (RF-LND-COOKIES-002)); DIV-541"
         }
       ],
       "decisao": "aprovado",
@@ -2942,7 +2970,7 @@
       "data": "2026-12-09",
       "revisor": "Guilherme Titschkoski",
       "feedback": "",
-      "hash": "96b2177a2d454a24"
+      "hash": "c85a1a1f676141c0"
     },
     "COMP:Field": {
       "tipo": "COMP",
@@ -3341,6 +3369,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "7e46e6416334d513"
+        },
+        {
+          "rodada": "2026-12-11-r03",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-1040: o aviso de cookies fica no canto direito a partir de 840 px e no topo da página abaixo disso",
+          "divergencias": [
+            "DIV-176"
+          ],
+          "hash": "83bf7f996de10c48",
+          "hash_anterior": "7e46e6416334d513",
+          "feedback": "correção mecânica (DEC-1040: o aviso de cookies fica no canto direito a partir de 840 px e no topo da página abaixo disso); DIV-176"
         }
       ],
       "decisao": "aprovado",
@@ -3348,7 +3390,11 @@
       "data": "2026-12-11",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "7e46e6416334d513"
+      "hash": "83bf7f996de10c48",
+      "rfs_hash": {
+        "RF-LND-INEXISTENTE-001": "a6ec862eb01aa643",
+        "RF-LND-INEXISTENTE-002": "e69d17bfa0eaea7d"
+      }
     },
     "TELA:landing-page/LandingExcluirConta": {
       "tipo": "TELA",
@@ -3394,6 +3440,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "cae3d5e20c8bc6d8"
+        },
+        {
+          "rodada": "2026-12-11-r03",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-1040: o aviso de cookies fica no canto direito a partir de 840 px e no topo da página abaixo disso",
+          "divergencias": [
+            "DIV-176"
+          ],
+          "hash": "18f90f7af74fa7f0",
+          "hash_anterior": "cae3d5e20c8bc6d8",
+          "feedback": "correção mecânica (DEC-1040: o aviso de cookies fica no canto direito a partir de 840 px e no topo da página abaixo disso); DIV-176"
         }
       ],
       "decisao": "aprovado",
@@ -3401,7 +3461,12 @@
       "data": "2026-12-11",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "cae3d5e20c8bc6d8"
+      "hash": "18f90f7af74fa7f0",
+      "rfs_hash": {
+        "RF-IDF-AUTH-010": null,
+        "RF-LND-LEGAL-004": "469eb24c12618ba2",
+        "RF-LND-LEGAL-005": "65d78f13e5cb9ece"
+      }
     },
     "TELA:landing-page/LandingInicio": {
       "tipo": "TELA",
@@ -3447,6 +3512,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "cfa6bc12271be298"
+        },
+        {
+          "rodada": "2026-12-11-r03",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-1040: o aviso de cookies fica no canto direito a partir de 840 px e no topo da página abaixo disso",
+          "divergencias": [
+            "DIV-176"
+          ],
+          "hash": "2ac458f5ac019a5d",
+          "hash_anterior": "cfa6bc12271be298",
+          "feedback": "correção mecânica (DEC-1040: o aviso de cookies fica no canto direito a partir de 840 px e no topo da página abaixo disso); DIV-176"
         }
       ],
       "decisao": "aprovado",
@@ -3454,7 +3533,35 @@
       "data": "2026-12-11",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "cfa6bc12271be298"
+      "hash": "2ac458f5ac019a5d",
+      "rfs_hash": {
+        "RF-LND-COOKIES-001": "b5730ff6d704a8a0",
+        "RF-LND-COOKIES-002": "0a81308d4d7d8b46",
+        "RF-LND-COOKIES-003": "385d5400014ef690",
+        "RF-LND-COOKIES-004": "aa724f430e049775",
+        "RF-LND-COOKIES-005": "577166866519a62a",
+        "RF-LND-COOKIES-006": "188958008fc17047",
+        "RF-LND-ESPERA-001": "61a0eb8743bc7f98",
+        "RF-LND-ESPERA-002": "38438c3966872045",
+        "RF-LND-ESPERA-003": "b207008c9ad2cac9",
+        "RF-LND-IDIOMA-001": "1c358a1bba644fa6",
+        "RF-LND-IDIOMA-002": "c4e7f64e3bf9ccc5",
+        "RF-LND-IDIOMA-003": "5c47a529f0930373",
+        "RF-LND-IDIOMA-004": "93d2d0332a14ef19",
+        "RF-LND-IDIOMA-005": "d52e277c26eb1441",
+        "RF-LND-IDIOMA-006": "f998c7f9acaf6d8d",
+        "RF-LND-INICIO-001": "bb7dd30388c27d1c",
+        "RF-LND-INICIO-002": "ac613592a2c687d2",
+        "RF-LND-INICIO-003": "06eb994db2b3b93c",
+        "RF-LND-INICIO-004": "b93cc21a5471e03b",
+        "RF-LND-INICIO-005": "261a336133f83cfb",
+        "RF-LND-INICIO-006": "e366de8390bd1afd",
+        "RF-LND-INICIO-007": "460d5e62ccd8634d",
+        "RF-LND-INICIO-008": "fe2dce4bf21795de",
+        "RF-LND-INICIO-009": "e9b9847c19839e75",
+        "RF-LND-INICIO-010": "b29b966fd853169c",
+        "RF-LND-INICIO-011": "fc366fa06bd75f81"
+      }
     },
     "TELA:landing-page/LandingListaDeEspera": {
       "tipo": "TELA",
@@ -3500,6 +3607,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "8ed6df55f2c4014b"
+        },
+        {
+          "rodada": "2026-12-11-r03",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-1040: o aviso de cookies fica no canto direito a partir de 840 px e no topo da página abaixo disso",
+          "divergencias": [
+            "DIV-176"
+          ],
+          "hash": "4776991af12b2f61",
+          "hash_anterior": "8ed6df55f2c4014b",
+          "feedback": "correção mecânica (DEC-1040: o aviso de cookies fica no canto direito a partir de 840 px e no topo da página abaixo disso); DIV-176"
         }
       ],
       "decisao": "aprovado",
@@ -3507,7 +3628,14 @@
       "data": "2026-12-11",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "8ed6df55f2c4014b"
+      "hash": "4776991af12b2f61",
+      "rfs_hash": {
+        "RF-LND-ESPERA-002": "38438c3966872045",
+        "RF-LND-ESPERA-003": "b207008c9ad2cac9",
+        "RF-LND-ESPERA-004": "efeb3c328863c10c",
+        "RF-LND-ESPERA-005": "5efc91a4f929625a",
+        "RF-LND-ESPERA-006": "40d9c96b597ee753"
+      }
     },
     "TELA:landing-page/LandingPrivacidade": {
       "tipo": "TELA",
@@ -3553,6 +3681,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "ed69b8c32fcab4e1"
+        },
+        {
+          "rodada": "2026-12-11-r03",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-1040: o aviso de cookies fica no canto direito a partir de 840 px e no topo da página abaixo disso",
+          "divergencias": [
+            "DIV-176"
+          ],
+          "hash": "95a53e17fb58bd9e",
+          "hash_anterior": "ed69b8c32fcab4e1",
+          "feedback": "correção mecânica (DEC-1040: o aviso de cookies fica no canto direito a partir de 840 px e no topo da página abaixo disso); DIV-176"
         }
       ],
       "decisao": "aprovado",
@@ -3560,7 +3702,13 @@
       "data": "2026-12-11",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "ed69b8c32fcab4e1"
+      "hash": "95a53e17fb58bd9e",
+      "rfs_hash": {
+        "RF-LND-LEGAL-001": "37a3d390830dec7b",
+        "RF-LND-LEGAL-002": "e0359a4983b1b001",
+        "RF-LND-LEGAL-003": "439bed4a31bd3067",
+        "RF-LND-LEGAL-005": "65d78f13e5cb9ece"
+      }
     },
     "TELA:landing-page/LandingRecursos": {
       "tipo": "TELA",
@@ -3606,6 +3754,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "086f2f5a3c1f597a"
+        },
+        {
+          "rodada": "2026-12-11-r03",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-1040: o aviso de cookies fica no canto direito a partir de 840 px e no topo da página abaixo disso",
+          "divergencias": [
+            "DIV-176"
+          ],
+          "hash": "f5b1f47f9be63521",
+          "hash_anterior": "086f2f5a3c1f597a",
+          "feedback": "correção mecânica (DEC-1040: o aviso de cookies fica no canto direito a partir de 840 px e no topo da página abaixo disso); DIV-176"
         }
       ],
       "decisao": "aprovado",
@@ -3613,7 +3775,19 @@
       "data": "2026-12-11",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "086f2f5a3c1f597a"
+      "hash": "f5b1f47f9be63521",
+      "rfs_hash": {
+        "RF-LND-ESPERA-001": "61a0eb8743bc7f98",
+        "RF-LND-ESPERA-002": "38438c3966872045",
+        "RF-LND-INICIO-001": "bb7dd30388c27d1c",
+        "RF-LND-INICIO-011": "fc366fa06bd75f81",
+        "RF-LND-RECURSOS-001": "f103bc0e067dbb43",
+        "RF-LND-RECURSOS-002": "8b9110cab4c0fe88",
+        "RF-LND-RECURSOS-003": "5f067e5c3a1d939a",
+        "RF-LND-RECURSOS-004": "a2802bfc07d0edc3",
+        "RF-LND-RECURSOS-005": "7c4c991d8c196eab",
+        "RF-LND-RECURSOS-006": "631bab9dec5721e6"
+      }
     },
     "FLUXO:landing-page/01-visitante-ate-o-app": {
       "tipo": "FLUXO",
@@ -3680,6 +3854,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "297cd5582911f113"
+        },
+        {
+          "rodada": "2026-12-08-r02",
+          "data": "2026-12-23",
+          "revisor": "Guilherme Titschkoski",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-1040: o aviso de cookies fica no canto direito a partir de 840 px e no topo da página abaixo disso",
+          "divergencias": [
+            "DIV-176"
+          ],
+          "hash": "8c37a4cf99e7b123",
+          "hash_anterior": "297cd5582911f113",
+          "feedback": "correção mecânica (DEC-1040: o aviso de cookies fica no canto direito a partir de 840 px e no topo da página abaixo disso); DIV-176"
         }
       ],
       "decisao": "aprovado",
@@ -3687,7 +3875,24 @@
       "data": "2026-12-09",
       "revisor": "Guilherme Titschkoski",
       "feedback": "",
-      "hash": "297cd5582911f113"
+      "hash": "8c37a4cf99e7b123",
+      "rfs_hash": {
+        "RF-LND-COOKIES-001": "b5730ff6d704a8a0",
+        "RF-LND-COOKIES-002": "0a81308d4d7d8b46",
+        "RF-LND-COOKIES-003": "385d5400014ef690",
+        "RF-LND-COOKIES-004": "aa724f430e049775",
+        "RF-LND-COOKIES-005": "577166866519a62a",
+        "RF-LND-COOKIES-006": "188958008fc17047",
+        "RF-LND-IDIOMA-001": "1c358a1bba644fa6",
+        "RF-LND-IDIOMA-002": "c4e7f64e3bf9ccc5",
+        "RF-LND-IDIOMA-003": "5c47a529f0930373",
+        "RF-LND-IDIOMA-004": "93d2d0332a14ef19",
+        "RF-LND-IDIOMA-005": "d52e277c26eb1441",
+        "RF-LND-IDIOMA-006": "f998c7f9acaf6d8d",
+        "RF-LND-INEXISTENTE-001": "a6ec862eb01aa643",
+        "RF-LND-INEXISTENTE-002": "e69d17bfa0eaea7d",
+        "RF-LND-LEGAL-005": "65d78f13e5cb9ece"
+      }
     },
     "FLUXO:landing-page/03-lista-de-espera": {
       "tipo": "FLUXO",
@@ -4691,20 +4896,6 @@
       "aprovados": 42,
       "rejeitados": 0,
       "pendentes": 1
-    },
-    {
-      "rodada": "2026-12-23-r05",
-      "gerada_em": "2026-12-23T18:17:30",
-      "itens": 151,
-      "registrada_em": "2026-12-23T18:24:02",
-      "revisor": "Guilherme",
-      "aprovados": 3,
-      "rejeitados": 0,
-      "pendentes": 0,
-      "propagado": {
-        "em": "2026-12-23T18:24:02",
-        "confirmado_por": "Guilherme, cartão \"Aprovar a r18 do 00 e a r05 do 06, com todos os itens?\" na thread \"Fechar as sobras da base e do design system\", 2026-12-23 18:23 UTC"
-      }
     }
   ],
   "auditorias": [
@@ -4789,7 +4980,7 @@
     },
     {
       "data": "2026-12-23",
-      "gerado_em": "2026-12-23T18:24:04",
+      "gerado_em": "2026-12-23T21:09:18",
       "total_rf": 42,
       "prontos": 42,
       "percentual": 100.0,

@@ -8,7 +8,7 @@ atualizado: 2026-12-23
 
 # Rodada 2026-12-23-r05 — 06-landing-page
 
-Revisor: **Guilherme** · exportado em 2026-12-23T18:23:26Z · registrado em 2026-12-23T18:24:02
+Revisor: **Guilherme** · exportado em 2026-12-23T18:23:26Z · registrado em 2026-12-23T21:09:17
 
 Resultado: **3 aprovados**, **0 rejeitados (retrabalho)**, 0 sem decisão, de 3 itens.
 

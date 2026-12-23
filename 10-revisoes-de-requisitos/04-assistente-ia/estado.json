@@ -1,6 +1,6 @@
 {
   "modulo": "04-assistente-ia",
-  "atualizado": "2026-12-22T21:59:17",
+  "atualizado": "2026-12-23T20:29:49",
   "itens": {
     "MOD:04-assistente-ia": {
       "tipo": "MOD",
@@ -229,6 +229,34 @@
           "hash": "aa1e453f269bcfda",
           "hash_anterior": "94493612267f8036",
           "feedback": "correção mecânica (DEC-315: painel do Início aprovado na r11 do 07); DIV-370"
+        },
+        {
+          "rodada": "2026-12-22-r10",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-1000: o administrador vê 4 sugestões (RN-IA-CONVERSA-007)",
+          "divergencias": [
+            "DIV-500"
+          ],
+          "hash": "0e5f6a9e177ffde9",
+          "hash_anterior": "aa1e453f269bcfda",
+          "feedback": "correção mecânica (DEC-1000: o administrador vê 4 sugestões (RN-IA-CONVERSA-007)); DIV-500"
+        },
+        {
+          "rodada": "2026-12-22-r10",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: correção mecânica; textos e dados vêm dos protótipos aprovados do 05",
+          "divergencias": [
+            "DIV-513"
+          ],
+          "hash": "8dea3f23590ad900",
+          "hash_anterior": "0e5f6a9e177ffde9",
+          "feedback": "correção mecânica (DEC-054: correção mecânica; textos e dados vêm dos protótipos aprovados do 05); DIV-513"
         }
       ],
       "decisao": "aprovado",
@@ -236,7 +264,7 @@
       "data": "2026-12-22",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "aa1e453f269bcfda"
+      "hash": "8dea3f23590ad900"
     },
     "PQ:IA-P-07": {
       "tipo": "PQ",
@@ -716,6 +744,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "4eeb0ef75f061d51"
+        },
+        {
+          "rodada": "2026-12-22-r10",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-1000: o administrador vê 4 sugestões (RN-IA-CONVERSA-007)",
+          "divergencias": [
+            "DIV-500"
+          ],
+          "hash": "4291e92cf7b9ed79",
+          "hash_anterior": "4eeb0ef75f061d51",
+          "feedback": "correção mecânica (DEC-1000: o administrador vê 4 sugestões (RN-IA-CONVERSA-007)); DIV-500"
         }
       ],
       "decisao": "aprovado",
@@ -723,7 +765,7 @@
       "data": "2026-12-22",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "4eeb0ef75f061d51",
+      "hash": "4291e92cf7b9ed79",
       "rfs_hash": {
         "RF-IA-CARDAPIO-001": "dc8096d789c74493",
         "RF-IA-CONVERSA-001": "6f2c6c0816c55935",

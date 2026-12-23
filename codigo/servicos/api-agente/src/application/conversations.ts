@@ -1,0 +1,52 @@
+import { NotFoundError } from '@mfp/service-kit/errors';
+import { closePendingCards, isRetained, retentionCutoff, type Message } from '../domain/conversation.ts';
+import type { Caller } from '../ports/caller.ts';
+import type { Clock, ConversationPage, ConversationRepository } from '../ports/conversation-repository.ts';
+
+const DEFAULT_PAGE_SIZE = 20;
+
+export interface ConversationDeps {
+  readonly conversations: ConversationRepository;
+  readonly clock: Clock;
+}
+
+export interface ConversationView {
+  readonly conversationId: string;
+  readonly title: string;
+  readonly messages: readonly Message[];
+}
+
+/**
+ * History of the person of the chat (RF-IA-CONVERSA-009). It needs a session but not a family: who left the family, or
+ * has the assistant paused, still sees and deletes their own conversations.
+ */
+export const createConversationHandlers = ({ conversations, clock }: ConversationDeps) => ({
+  /** QRY-ListConversations. */
+  list: (caller: Caller, params: { readonly cursor?: string; readonly limit?: number }): Promise<ConversationPage> =>
+    conversations.list(caller.userId, {
+      updatedAfter: retentionCutoff(clock.now()),
+      limit: params.limit ?? DEFAULT_PAGE_SIZE,
+      ...(params.cursor ? { cursor: params.cursor } : {}),
+    }),
+
+  /** QRY-GetConversation: same answer for a missing, expired or someone else's conversation. */
+  get: async (caller: Caller, params: { readonly conversationId: string }): Promise<ConversationView> => {
+    const found = await conversations.find(caller.userId, params.conversationId);
+    if (!found || !isRetained(found.updatedAt, clock.now())) throw new NotFoundError('Conversation not found.', 'conversation-not-found');
+    return { conversationId: found.conversationId, title: found.title, messages: closePendingCards(found.messages) };
+  },
+
+  /** CMD-DeleteConversation: idempotent by nature. The record of actions is separate and stays (RN-IA-LIMITES-010). */
+  delete: async (caller: Caller, params: { readonly conversationId: string }): Promise<{ readonly ok: true }> => {
+    await conversations.delete(caller.userId, params.conversationId);
+    return { ok: true };
+  },
+
+  /** CMD-DeleteAllConversations. */
+  deleteAll: async (caller: Caller): Promise<{ readonly ok: true }> => {
+    await conversations.deleteAll(caller.userId);
+    return { ok: true };
+  },
+});
+
+export type ConversationHandlers = ReturnType<typeof createConversationHandlers>;

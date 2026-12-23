@@ -40,7 +40,7 @@ describe('RF-SAU-TREINO-015', () => {
     const legs = fake.state.library.workouts.get('w-legs-1')!;
     expect(legs.exercises).toHaveLength(7);
     expect(estimateMinutes(legs.exercises)).toBeGreaterThan(0);
-    const days = within(await screen.findByRole('list', { name: 'Dias do plano' }));
+    const days = within(await screen.findByRole('list', { name: 'Dias do plano de treino' }));
     expect(days.getByText('Pernas 1').closest('a')!.textContent).toContain('cerca de 1 h 02');
   });
 });

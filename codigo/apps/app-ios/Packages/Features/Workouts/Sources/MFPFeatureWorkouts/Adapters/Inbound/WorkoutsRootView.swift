@@ -71,7 +71,8 @@ public struct WorkoutsRootView: View {
             if let exercise { ExerciseView(model: exercise, history: true, onBack: { flow.pop() }) }
         case .session:
             SessionView(model: session, onExit: { flow.reset() }, onLibrary: { flow.push(.library($0)) },
-                        onHistory: { flow.push(.history($0)) }, onDiscarded: { flow.reset() })
+                        onHistory: { flow.push(.history($0)) }, onDiscarded: { flow.reset() },
+                        onDetail: { flow.push(.exercise($0)) })
         case .summary:
             if let summary { SummaryView(model: summary, onSaved: {}, onDiscarded: {}) }
         case .editWorkout(let id):

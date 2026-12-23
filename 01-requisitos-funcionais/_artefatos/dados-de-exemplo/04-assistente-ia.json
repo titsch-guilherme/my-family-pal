@@ -17,8 +17,7 @@
       "weeklyMenu",
       "logMeal",
       "createWorkout",
-      "invite",
-      "logWeight"
+      "invite"
      ],
      "photoInput": true
     }
@@ -106,8 +105,7 @@
       "weeklyMenu",
       "logMeal",
       "createWorkout",
-      "invite",
-      "logWeight"
+      "invite"
      ],
      "photoInput": true
     }
@@ -124,8 +122,7 @@
       "weeklyMenu",
       "logMeal",
       "createWorkout",
-      "invite",
-      "logWeight"
+      "invite"
      ],
      "photoInput": true,
      "activeWorkoutSession": {

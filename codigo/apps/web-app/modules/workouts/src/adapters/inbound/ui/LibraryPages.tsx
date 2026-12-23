@@ -2,7 +2,7 @@
 // exercises for a workout ("Adicionar 2 ao Dia 3"), the swap list (same muscles first), the empty search that creates a
 // family exercise, the exercise form (create, edit, delete, duplicate), the detail and the history with records.
 
-import { ActionDock, Badge, Banner, Checkbox, Chip, Dialog, EmptyState, Field, MuscleMap, Screen, SegmentedControl, iconButtonClass, useSnackbar } from '@mfp/ui';
+import { ActionDock, Badge, Banner, Checkbox, Chip, Dialog, EmptyState, Field, MuscleMap, Screen, SegmentedControl, Sheet, iconButtonClass, useSnackbar } from '@mfp/ui';
 import { routes, uiLocale } from '@mfp/web-navigation';
 import { useQuery } from '@tanstack/react-query';
 import { useEffect, useMemo, useRef, useState } from 'react';
@@ -11,7 +11,7 @@ import { useLibraryUseCases, useProtoState, useProtoTyped } from '../../../di/wo
 import { EQUIPMENT_FILTERS, MUSCLE_FILTERS, equipmentOfFilter, matchesFilters, musclesOfFilter, sharedPrimaryMuscles, type EquipmentFilterId, type MuscleFilterId } from '../../../domain/exercises.ts';
 import { swapExercise, workoutInput } from '../../../domain/plan.ts';
 import { EQUIPMENT, MUSCLES, type DoneSet, type Equipment, type Exercise, type ExerciseHistoryItem, type ExerciseSummary, type LogType, type Muscle, type PersonalRecord, type RecordKind } from '../../../domain/workouts.ts';
-import { CREATED_RETRIES, CREATED_RETRY_MS, DumbbellIcon, ExerciseArt, LoadState, SearchIcon, TrashIcon, EditIcon, keys, memberParam, useCommand, useHousehold, useMember, withParams, WorkoutsTopBar } from './library-common.tsx';
+import { CREATED_RETRIES, CREATED_RETRY_MS, DumbbellIcon, ExerciseArt, FiltersIcon, LoadState, PlusIcon, SearchIcon, TrashIcon, EditIcon, keys, memberParam, useCommand, useHousehold, useMember, withParams, WorkoutsTopBar } from './library-common.tsx';
 import { doneSets, dot, equipment, exerciseMeta, kg, list, logType, longDate, lowerFirst, muscle, num, setsLine, shortDate } from './library-format.ts';
 import { muscleMapLabels } from './plan-sheets.tsx';
 import { loadUnitLabel, useLoadUnit } from './load-unit.ts';
@@ -29,6 +29,10 @@ interface Context {
   readonly swap: { readonly workoutId: string; readonly index: number } | null;
   readonly ex: ReadonlyArray<string>;
   readonly name: string | null;
+  /** Place in the plan of the workout being created (RN-SAU-TREINO-017), kept for its form. */
+  readonly place: string | null;
+  /** Name of the plan being created with it. */
+  readonly plan: string | null;
 }
 
 /** The context of a prototype state: the library opened from Pernas 1 (Dia 3), or swapping Remada curvada in Puxar 1. */
@@ -36,13 +40,15 @@ function useContext_(): Context {
   const [params] = useSearchParams();
   const proto = useProtoState();
   const swap = params.get('swap') ?? (proto === 'trocar' ? 'w-pull-1:1' : null);
-  const add = params.get('add') ?? (proto && ['lista', 'ingles', 'filtro', 'detalhe', 'criar'].includes(proto) ? 'w-legs-1' : null);
+  const add = params.get('add') ?? (proto && ['lista', 'ingles', 'filtro', 'filtros', 'detalhe', 'criar'].includes(proto) ? 'w-legs-1' : null);
   return {
     add: swap ? null : add,
     day: params.get('day') ?? (proto && !params.get('add') && add ? '3' : null),
     swap: swap ? { workoutId: swap.split(':')[0]!, index: Number(swap.split(':')[1] ?? 0) } : null,
     ex: (params.get('ex') ?? '').split(',').filter(Boolean),
     name: params.get('name'),
+    place: params.get('place'),
+    plan: params.get('plan'),
   };
 }
 
@@ -52,11 +58,14 @@ const contextParams = (c: Context): Record<string, string> => ({
   ...(c.swap ? { swap: `${c.swap.workoutId}:${c.swap.index}` } : {}),
   ...(c.ex.length ? { ex: c.ex.join(',') } : {}),
   ...(c.name ? { name: c.name } : {}),
+  ...(c.place ? { place: c.place } : {}),
+  ...(c.plan ? { plan: c.plan } : {}),
 });
 
 /** Back to where the library was opened: the plan's day, the new workout form, or the plan. */
 function backHref(c: Context, keep: Record<string, string>): string {
-  if (c.add === 'new') return withParams(`${ROOT}/new`, { ...keep, ...(c.ex.length ? { ex: c.ex.join(',') } : {}), ...(c.name ? { name: c.name } : {}) });
+  // Nothing chosen yet: there is no workout to go back to, only the plan (the name was asked in a sheet over it).
+  if (c.add === 'new') return c.ex.length ? withParams(`${ROOT}/new`, { ...keep, ex: c.ex.join(','), name: c.name, place: c.place, plan: c.plan }) : withParams(ROOT, keep);
   const workoutId = c.add ?? c.swap?.workoutId;
   if (!workoutId) return withParams(ROOT, keep);
   return withParams(ROOT, { ...keep, ...(c.day ? { day: c.day } : { workout: workoutId }) });
@@ -77,8 +86,13 @@ export function LibraryPage() {
   const memberId = member?.memberId ?? '';
   const typed = useProtoTyped();
   const text = params.get('q') ?? typed;
-  const equipFilter = (params.get('equip') ?? (proto === 'filtro' ? 'dumbbells' : null)) as EquipmentFilterId | null;
-  const [picked, setPicked] = useState<string[]>(() => (proto === 'lista' || proto === 'ingles' ? ['one-arm-dumbbell-row', 'barbell-bent-over-row'] : proto === 'filtro' ? ['one-arm-dumbbell-row', 'dumbbell-pullover'] : []));
+  // The prototype states with "Costas" and "Halteres" chosen: the panel closed and open.
+  const filterState = proto === 'filtro' || proto === 'filtros';
+  const [filtersOpen, setFiltersOpen] = useState(proto === 'filtros');
+  const filtersButton = useRef<HTMLButtonElement>(null);
+  const activeChips = useRef<HTMLDivElement>(null);
+  const equipFilter = ((params.get('equip') ?? (filterState ? 'dumbbells' : '')) || null) as EquipmentFilterId | null;
+  const [picked, setPicked] = useState<string[]>(() => (proto === 'lista' || proto === 'ingles' ? ['one-arm-dumbbell-row', 'barbell-bent-over-row'] : filterState ? ['one-arm-dumbbell-row', 'dumbbell-pullover'] : []));
   // The exercises chosen so far, kept while the search changes: a choice does not depend on what the list shows now.
   const [pickedOnes, setPickedOnes] = useState<ReadonlyArray<ExerciseSummary>>([]);
   const [swapPick, setSwapPick] = useState<string | null>(null);
@@ -92,7 +106,7 @@ export function LibraryPage() {
   const source = useQuery({ queryKey: keys.exercise(swapping?.exerciseId ?? ''), queryFn: ({ signal }) => uc.getExercise(swapping!.exerciseId, { signal }), enabled: !!swapping });
   // Swapping starts on the group of the exercise being swapped ("Costas" for Remada curvada).
   const sourceGroup = source.data ? MUSCLE_FILTERS.find((f) => f.id !== 'all' && f.muscles.includes(source.data.primaryMuscles[0]!))?.id : undefined;
-  const muscleFilter = (params.get('muscle') ?? (proto === 'filtro' ? 'back' : (sourceGroup ?? 'all'))) as MuscleFilterId;
+  const muscleFilter = (params.get('muscle') ?? (filterState ? 'back' : (sourceGroup ?? 'all'))) as MuscleFilterId;
   const save = useCommand(uc.saveExercises);
   const add = useCommand(uc.addExercises);
   const snackbar = useSnackbar();
@@ -134,7 +148,7 @@ export function LibraryPage() {
   const confirmAdd = async () => {
     if (!ctx.add || chosen.length === 0) return;
     if (ctx.add === 'new') {
-      navigate(withParams(`${ROOT}/new`, { ...keep, ex: [...ctx.ex, ...chosen.map((e) => e.exerciseId)].join(','), ...(ctx.name ? { name: ctx.name } : {}) }));
+      navigate(withParams(`${ROOT}/new`, { ...keep, ex: [...ctx.ex, ...chosen.map((e) => e.exerciseId)].join(','), name: ctx.name, place: ctx.place, plan: ctx.plan }));
       return;
     }
     await add.mutateAsync([ctx.add, chosen]);
@@ -150,7 +164,23 @@ export function LibraryPage() {
   };
   const dayName = ctx.day ? t.workouts.dayN(Number(ctx.day)) : null;
   const detailHref = (id: string) => withParams(`${LIB}/${id}`, { ...keep, ...contextParams(ctx) });
-  const createHref = withParams(`${LIB}/new`, { ...keep, ...contextParams(ctx), ...(text ? { name: text } : {}) });
+  // `exercise`, not `name`: `name` is the workout being created, which gets it back when the form is saved.
+  const createHref = withParams(`${LIB}/new`, { ...keep, ...contextParams(ctx), ...(text ? { exercise: text } : {}) });
+  // The filters chosen, as the chips below the search show them (RF-SAU-EXERCICIO-001 C07).
+  const active: ReadonlyArray<{ readonly param: 'muscle' | 'equip'; readonly label: string }> = [
+    ...(muscleFilter === 'all' ? [] : [{ param: 'muscle' as const, label: muscleFilterName(muscleFilter) }]),
+    ...(equipFilter ? [{ param: 'equip' as const, label: equipmentFilterName(equipFilter) }] : []),
+  ];
+  // 'all' and '' are written, not left out: without the parameter a swap goes back to the group of its exercise.
+  const clearFilter = (param: 'muscle' | 'equip') => setParam(param, param === 'muscle' ? 'all' : '');
+  /** The focus goes to the filter that took its place or, without any left, to "Filtros" (Chip, removable). */
+  const removeFilter = (filter: { readonly param: 'muscle' | 'equip' }, index: number) => {
+    const others = [...(activeChips.current?.querySelectorAll('button') ?? [])].filter((_, i) => i !== index);
+    (others[index] ?? others[index - 1] ?? filtersButton.current)?.focus();
+    clearFilter(filter.param);
+  };
+  // The empty search has its own "Criar exercício da família"; a swap only chooses among what exists.
+  const showCreate = !ctx.swap && !(search.data && shown.length === 0);
   void snackbar;
 
   return (
@@ -158,7 +188,7 @@ export function LibraryPage() {
       centered
       gap={4}
       aria-labelledby="bl-title"
-      topBar={<WorkoutsTopBar overline={swapping && workout.data ? dot(swapping.exerciseName, workout.data.name) : t.health.overlineWorkouts} title={<span id="bl-title">{ctx.swap ? t.exercises.swapTitle : t.exercises.title}</span>} back={backHref(ctx, keep)} />}
+      topBar={<WorkoutsTopBar overline={swapping && workout.data ? dot(swapping.exerciseName, workout.data.name) : ctx.add === 'new' && ctx.name ? ctx.name : t.health.overlineWorkouts} title={<span id="bl-title">{ctx.swap ? t.exercises.swapTitle : t.exercises.title}</span>} back={backHref(ctx, keep)} />}
       dock={
         ctx.add ? (
           <ActionDock aria-label={t.common.mainAction} role="group">
@@ -190,20 +220,37 @@ export function LibraryPage() {
           <input className="mfp-field__input" id="bl-q" type="search" value={text} placeholder={t.exercises.searchPlaceholder} onChange={(e) => setParam('q', e.target.value || null)} />
         </div>
       </div>
-      <div className="bl-chips" role="group" aria-label={t.exercises.filterMuscleLabel}>
-        {MUSCLE_FILTERS.map((f) => (
-          <Chip key={f.id} selected={muscleFilter === f.id} onClick={() => setParam('muscle', muscleFilter === f.id && f.id !== 'all' ? 'all' : f.id)}>
-            {muscleFilterName(f.id)}
-          </Chip>
-        ))}
+      <div className="bl-tools">
+        <button ref={filtersButton} type="button" className="mfp-button mfp-button--outline mfp-button--sm" aria-haspopup="dialog" aria-label={filtersLabel(active.length)} onClick={() => setFiltersOpen(true)}>
+          <FiltersIcon className="mfp-button__icon" />
+          {t.exercises.filters}
+          {active.length ? (
+            <Badge tone="module-saude" className="bl-count" aria-hidden="true">
+              {active.length}
+            </Badge>
+          ) : null}
+        </button>
+        {showCreate ? (
+          <Link to={createHref} className="mfp-button mfp-button--text mfp-button--sm" aria-describedby="bl-create-hint">
+            <PlusIcon className="mfp-button__icon" />
+            {t.exercises.createFamily}
+          </Link>
+        ) : null}
       </div>
-      <div className="bl-chips" role="group" aria-label={t.exercises.filterEquipmentLabel}>
-        {EQUIPMENT_FILTERS.map((f) => (
-          <Chip key={f.id} selected={equipFilter === f.id} onClick={() => setParam('equip', equipFilter === f.id ? null : f.id)}>
-            {f.id === 'dumbbells' ? t.exercises.filterDumbbells : equipment(f.equipment[0]!)}
-          </Chip>
-        ))}
-      </div>
+      {showCreate ? (
+        <p className="bl-tools__hint" id="bl-create-hint">
+          {t.exercises.createHint}
+        </p>
+      ) : null}
+      {active.length ? (
+        <div className="bl-chips" role="group" aria-label={t.exercises.activeFilters} ref={activeChips}>
+          {active.map((f, i) => (
+            <Chip key={f.param} removable aria-label={t.exercises.removeFilter(f.label)} onRemove={() => removeFilter(f, i)}>
+              {f.label}
+            </Chip>
+          ))}
+        </div>
+      ) : null}
       {ctx.swap && source.data ? (
         <p className="mfp-text-overline mfp-text-secondary" style={{ margin: 0 }}>
           {t.exercises.sameMuscles(list(source.data.primaryMuscles.map((m) => lowerFirst(muscle(m)))))}
@@ -258,9 +305,53 @@ export function LibraryPage() {
           ))}
         </ul>
       ) : null}
+      {/* Each choice applies at once, so closing has nothing to discard. */}
+      <Sheet open={filtersOpen} title={t.exercises.filters} onClose={() => setFiltersOpen(false)} closeLabel={t.common.close} unsaved={false}>
+        <div className="bl-panel">
+          <div>
+            <p className="mfp-field__label bl-panel__label">{t.exercises.filterMuscle}</p>
+            <div className="bl-chips" role="group" aria-label={t.exercises.filterMuscleLabel}>
+              {MUSCLE_FILTERS.map((f) => (
+                <Chip key={f.id} selected={muscleFilter === f.id} onClick={() => setParam('muscle', muscleFilter === f.id ? 'all' : f.id)}>
+                  {muscleFilterName(f.id)}
+                </Chip>
+              ))}
+            </div>
+          </div>
+          <div>
+            <p className="mfp-field__label bl-panel__label">{t.exercises.equipment}</p>
+            <div className="bl-chips" role="group" aria-label={t.exercises.filterEquipmentLabel}>
+              {EQUIPMENT_FILTERS.map((f) => (
+                <Chip key={f.id} selected={equipFilter === f.id} onClick={() => (equipFilter === f.id ? clearFilter('equip') : setParam('equip', f.id))}>
+                  {equipmentFilterName(f.id)}
+                </Chip>
+              ))}
+            </div>
+          </div>
+          <div className="bl-panel__actions">
+            <button type="button" className="mfp-button mfp-button--primary mfp-button--lg" onClick={() => setFiltersOpen(false)}>
+              {listed.length === 1 ? t.exercises.showCountOne(1) : t.exercises.showCount(listed.length)}
+            </button>
+            <button
+              type="button"
+              className="mfp-button mfp-button--text"
+              onClick={() => {
+                clearFilter('muscle');
+                clearFilter('equip');
+              }}
+            >
+              {t.exercises.clearFilters}
+            </button>
+          </div>
+        </div>
+      </Sheet>
     </Screen>
   );
 }
+
+const filtersLabel = (count: number): string => (count === 0 ? t.exercises.filters : count === 1 ? t.exercises.filtersActiveOne(count) : t.exercises.filtersActive(count));
+
+const equipmentFilterName = (id: EquipmentFilterId): string => (id === 'dumbbells' ? t.exercises.filterDumbbells : equipment(equipmentOfFilter(id)[0]!));
 
 const muscleFilterName = (id: MuscleFilterId): string =>
   id === 'all' ? t.exercises.filterAll : id === 'legs' ? t.exercises.filterLegs : id === 'arms' ? t.exercises.filterArms : muscle(id as Muscle);
@@ -285,7 +376,7 @@ export function ExerciseCreatePage() {
   const baseId = editId ?? fromId;
   const base = useQuery({ queryKey: keys.exercise(baseId ?? ''), queryFn: ({ signal }) => uc.getExercise(baseId!, { signal }), enabled: !!baseId });
   const inUse = useQuery({ queryKey: [...keys.exercise(editId ?? ''), 'uses'], queryFn: ({ signal }) => uc.countWorkoutsUsing(editId!, { signal }), enabled: !!editId });
-  const [name, setName] = useState(params.get('name') ?? (proto === 'criar' ? 'Subida no caixote com mochila' : ''));
+  const [name, setName] = useState(params.get('exercise') ?? (proto === 'criar' ? 'Subida no caixote com mochila' : ''));
   const [primary, setPrimary] = useState<Muscle[]>(proto === 'criar' ? ['glutes', 'quadriceps'] : []);
   const [equip, setEquip] = useState<Equipment>('other');
   const [log, setLog] = useState<LogType | null>(proto === 'criar' ? 'weight_reps' : null);
@@ -323,7 +414,7 @@ export function ExerciseCreatePage() {
     }
     const { exerciseId } = await create.mutateAsync([input]);
     const summary: ExerciseSummary = { exerciseId, origin: 'family', name: input.name, primaryMuscles: primary, equipment: equip, logType: log };
-    if (ctx.add === 'new') navigate(withParams(`${ROOT}/new`, { ...keep, ex: [...ctx.ex, exerciseId].join(','), ...(ctx.name ? { name: ctx.name } : {}) }));
+    if (ctx.add === 'new') navigate(withParams(`${ROOT}/new`, { ...keep, ex: [...ctx.ex, exerciseId].join(','), name: ctx.name, place: ctx.place, plan: ctx.plan }));
     else if (ctx.add) {
       await add.mutateAsync([ctx.add, [summary]]);
       navigate(backHref(ctx, keep));
@@ -482,7 +573,7 @@ export function ExerciseDetailPage() {
   const addToWorkout = async () => {
     if (!ctx.add) return;
     if (ctx.add === 'new') {
-      navigate(withParams(`${ROOT}/new`, { ...keep, ex: [...ctx.ex, x.exerciseId].join(','), ...(ctx.name ? { name: ctx.name } : {}) }));
+      navigate(withParams(`${ROOT}/new`, { ...keep, ex: [...ctx.ex, x.exerciseId].join(','), name: ctx.name, place: ctx.place, plan: ctx.plan }));
       return;
     }
     await add.mutateAsync([ctx.add, [x]]);
