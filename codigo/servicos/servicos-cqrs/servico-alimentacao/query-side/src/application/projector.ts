@@ -160,10 +160,9 @@ export const createProjector = (source: WriteModelSource, views: ReadModel) => {
     const gone = removed(name, (event.data ?? {}) as Data);
     if (gone) {
       const stored = await views.progressOf(event.familyid, ...gone);
-      if (stored === undefined) {
-        await views.removeRecord(event.familyid, ...gone, REMOVED_FOR_GOOD);
-        changed = true;
-      }
+      // Always above any version: a copy read before the removal and written after it must not bring the document back.
+      await views.removeRecord(event.familyid, ...gone, REMOVED_FOR_GOOD);
+      changed = changed || stored === undefined;
     }
     return changed ? 'applied' : 'skipped';
   };

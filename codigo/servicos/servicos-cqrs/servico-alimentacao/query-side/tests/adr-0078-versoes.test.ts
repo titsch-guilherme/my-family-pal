@@ -67,6 +67,20 @@ describe('ADR-0078 minVersion e versions nas consultas da alimentação (DEC-900
     expect((await h.get(PEOPLE.guilherme, 'SearchRecipes', { versions: 'recipe/R1:2' })).status).toBe(200);
   });
 
+  it('[RF-APP-DADOS-006] a late copy never brings a removed recipe or diary entry back', async () => {
+    const h = await makeHarness();
+    const entryId = `${MEMBERS.guilherme}#${TODAY}#E1`;
+    const copy = (kind: MirroredKind, id: string, version: number, data: object) => ({ familyId: FAMILY, kind, id, version, data });
+    await h.views.putRecordIfNewer(copy('recipe', 'R1', 1, recipe({ recipeId: 'R1' })));
+    await h.views.putRecordIfNewer(copy('entry', entryId, 1, entry({ entryId: 'E1', ...me })));
+    await h.container.project(nutritionEvent('RecipeDeleted', { recipeId: 'R1' }));
+    await h.container.project(nutritionEvent('DiaryEntryDeleted', { ...me, date: TODAY, entryId: 'E1' }));
+    // Another delivery had read version 2 before the removal, and writes it only now.
+    expect(await h.views.putRecordIfNewer(copy('recipe', 'R1', 2, recipe({ recipeId: 'R1' })))).toBe('skipped');
+    expect(await h.views.putRecordIfNewer(copy('entry', entryId, 2, entry({ entryId: 'E1', ...me })))).toBe('skipped');
+    expect((await h.get(PEOPLE.guilherme, 'GetRecipe', { recipeId: 'R1' })).status).toBe(404);
+  });
+
   it('[RF-APP-DADOS-006] the target history is projected before the target, the only one of the two in versions (DEC-317)', async () => {
     const h = await makeHarness();
     const put = (kind: MirroredKind, id: string) => h.source.putRecord({ familyId: FAMILY, kind, id, version: 1, data: { ...me, targets: null, changedAt: '2026-12-08T12:00:00.000Z' } });
