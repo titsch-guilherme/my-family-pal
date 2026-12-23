@@ -275,7 +275,7 @@ def cmd_testes(a) -> None:
                 json.dump(meta, f, ensure_ascii=False, indent=2)
             tot = resumo_junit([arq])
             print(f"  {tot['passou']} passou / {tot['falhou']} falhou / {tot['pulou']} pulou (saída {r.returncode})")
-            if r.returncode and not tot["total"]:
+            if r.returncode and not tot["falhou"]:   # o motivo está na saída do comando, não nos testes
                 print("  " + (r.stderr or r.stdout)[-800:].replace("\n", "\n  "))
             if s.get("capturas"):   # testes de captura nativos e Maestro (ADR-0044)
                 cap = s["capturas"]
@@ -1918,18 +1918,25 @@ def arquivo_da_suite(mod: str, s: dict) -> str:
 
 
 def estado_da_suite(mod: str, s: dict) -> tuple[list[str], bool]:
-    """(o que impede a suíte de valer como prova, se algum teste dela falhou)."""
+    """(o que impede a suíte de valer como prova, se ela falhou).
+
+    Falhou: algum teste falhou, ou o comando terminou com saída diferente de zero. O build que quebra no meio deixa só os
+    testes que chegaram a rodar, todos verdes: o XML sozinho não prova a suíte.
+    """
     rot, arq = f"{s['componente']}/{s['nome']}", arquivo_da_suite(mod, s)
     if not os.path.exists(arq):
         return [f"suíte {rot}: sem resultado (rode `testes {mod} --executar --componentes {s['componente']}`)"], False
     meta, tot, out = ler_json(os.path.relpath(arq + ".meta.json", R), {}), resumo_junit([arq]), []
+    saida = meta.get("codigo_saida")
     if tot["falhou"]:
         out.append(f"suíte {rot} ({mod[:2]}): {tot['falhou']} teste(s) falhando")
     if not tot["total"]:
-        out.append(f"suíte {rot} ({mod[:2]}): resultado vazio (saída {meta.get('codigo_saida')})")
+        out.append(f"suíte {rot} ({mod[:2]}): resultado vazio (saída {saida})")
+    elif saida and not tot["falhou"]:
+        out.append(f"suíte {rot} ({mod[:2]}): o comando falhou (saída {saida}), embora nenhum dos {tot['total']} teste(s) do resultado tenha falhado")
     if mudou_desde(meta.get("sha", ""), s.get("fontes") or [s["pasta"]]):
         out.append(f"suíte {rot} ({mod[:2]}): resultado velho (gerado em {meta.get('sha', '?')}; a pasta mudou depois)")
-    return out, bool(tot["falhou"])
+    return out, bool(tot["falhou"] or saida)
 
 
 def sha_em_dev() -> str:

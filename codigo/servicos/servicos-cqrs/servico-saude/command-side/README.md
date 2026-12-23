@@ -23,7 +23,8 @@ src/
 └── main/          config.ts, container.ts, sample-family.ts (perfil memory), app.ts, lambda.ts, server.ts
 ```
 
-- **Tabela `-write`**: `PK=FAMILY#<familyId>`, `SK=<KIND>#<id>` (`EXERCISE`, `WORKOUT`, `PLAN`, `SESSION`, `GOAL`, `ENTRY`, `ASSESSMENT`) com `version` otimista; outbox `EVENT#<ulid>` (TTL 90 d); idempotência `IDEMP#<userId>#<key>`. Um command = uma transação (documentos + outbox + idempotência); conflito de versão refaz o command sobre o estado novo (3 tentativas).
+- **Tabela `-write`**: `PK=FAMILY#<familyId>`, `SK=<KIND>#<id>` (`EXERCISE`, `WORKOUT`, `PLAN`, `SESSION`, `GOAL`, `ENTRY`, `ASSESSMENT`, `PLANLOG`) com `version` otimista; outbox `EVENT#<ulid>` (TTL 90 d); idempotência `IDEMP#<userId>#<key>`. Um command = uma transação (documentos + outbox + idempotência); conflito de versão refaz o command sobre o estado novo (3 tentativas).
+- **Plano em vigor em cada dia** (`plan-log.ts`, `RN-INI-PAINEL-009`, DEC-318): todo command que muda o plano que um membro segue acrescenta um período ao documento `PLANLOG#<memberId>`, na mesma transação. Fica fora de `versions`.
 - **Autorização**: pela projeção da família mantida pelo projetor do query-side a partir de `mfp.family.*` (`FAMILY#<id>/DIRECTORY` na `-read`), nunca só pelas claims. Dados em unidades SI (kg, cm, mm, s, m).
 - **Eventos**: `mfp.health.<Evento>.v1` sem valores de medidas, cargas ou notas (só ids, tipos e contagens).
 - **`multipleOf`**: o Ajv do kit compara divisões em ponto flutuante (78,1 ÷ 0,01 ≠ inteiro); a rota retira `multipleOf` do schema do Fastify e confere com tolerância em `contract-schema.ts` (mesmo `400`).

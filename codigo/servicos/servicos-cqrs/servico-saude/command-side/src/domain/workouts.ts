@@ -96,13 +96,48 @@ export interface WorkoutInput {
   readonly exercises: ReadonlyArray<WorkoutExerciseInput>;
 }
 
-/** CMD-CreateWorkout (RF-SAU-TREINO-003, -008, -009): for a member the actor may manage; author recorded. */
+/** Where a new workout goes in the active plan (RN-SAU-TREINO-017): the end of the cycle or a day of the week. */
+export type PlanPlacement = { readonly cycle: 'end' } | { readonly weekday: PlanDay['weekday'] };
+
+/** The longest cycle a plan may have (RN-SAU-TREINO-010). */
+const MAX_CYCLE = 28;
+
+/**
+ * The new workout takes its place in the member's active plan (RN-SAU-TREINO-017). A weekday that already has a workout
+ * changes to the new one, keeping its time, and the previous workout becomes free. Without an active plan (it may have
+ * been archived meanwhile) the workout is free.
+ */
+const placeInPlan = (work: Work, workout: Workout, placement: PlanPlacement): void => {
+  const plan = work.all('PLAN', workout.memberId).find((p) => p.active);
+  if (!plan) return;
+  let next: Plan;
+  if ('cycle' in placement) {
+    if (plan.model !== 'cycle') throw invalid('plan-placement-invalid', 'O plano semanal pede o dia da semana do treino.', '/placement');
+    const cycle = plan.cycle ?? [];
+    if (cycle.length >= MAX_CYCLE) throw invalid('plan-cycle-full', `O plano de treino vai até ${MAX_CYCLE} dias.`, '/placement');
+    next = { ...plan, cycle: [...cycle, { workoutId: workout.id }], updatedAt: work.now };
+  } else {
+    if (plan.model !== 'weekly') throw invalid('plan-placement-invalid', 'No plano por estrutura o treino entra no fim do ciclo.', '/placement');
+    next = {
+      ...plan,
+      days: (plan.days ?? []).map((d) => (d.weekday === placement.weekday ? { ...d, workoutId: workout.id } : d)),
+      updatedAt: work.now,
+    };
+  }
+  work.put(next);
+  work.emit('WorkoutPlanSet', { planId: plan.id, memberId: plan.memberId, model: plan.model, deactivatedPlanId: null }, plan.memberId, plan.id);
+};
+
+/**
+ * CMD-CreateWorkout (RF-SAU-TREINO-003, -008, -009): for a member the actor may manage; author recorded. With a
+ * `placement` it also enters the active plan, in the same transaction (RN-SAU-TREINO-017); without one it is free.
+ */
 export const createWorkout = (
   work: Work,
   directory: FamilyDirectory,
   actor: DirectoryMember,
   memberId: string,
-  input: WorkoutInput,
+  input: WorkoutInput & { readonly placement?: PlanPlacement },
 ): Workout => {
   assertAccess(directory, actor, memberId);
   const workout: Workout = {
@@ -128,6 +163,7 @@ export const createWorkout = (
     memberId,
     workout.id,
   );
+  if (input.placement) placeInPlan(work, workout, input.placement);
   return workout;
 };
 
