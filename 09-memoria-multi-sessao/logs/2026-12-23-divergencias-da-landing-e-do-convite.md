@@ -20,21 +20,25 @@ Fechar as divergências da landing e do convite que o responsável pôs antes da
 |---|---|
 | `codigo/infra` | O endereço inexistente responde 404 no próprio endereço: regra `404-200` do Amplify no lugar da `404`, que redireciona (DIV-175) |
 | `codigo/apps/landing-page`, `codigo/apps/web-app/modules/family` | Token de convite de 22 a 128 caracteres (PQ-191); fora disso, convite indisponível sem chamar a API (DIV-183) |
-| `08-governanca/backlog/divergencias.md` | DIV-175 e DIV-183 corrigidas no código; DIV-540 aberta para Android e iOS |
+| `codigo/apps/landing-page`, `05-design` | Aviso de cookies no canto direito a partir de 840 px e no topo da página abaixo disso, já no HTML pré-renderizado (DIV-176, DEC-1040) |
+| `codigo/pacotes/ui-web` | "Aceitar" e "Recusar" com o mesmo peso no `ConsentBanner`, também no web-app (DIV-541) |
+| `08-governanca/backlog/divergencias.md` | DIV-175, DIV-176, DIV-183 e DIV-541 corrigidas no código; DIV-540 aberta para Android e iOS |
 
 ## Decisões
 
 | Decisão | Quem decidiu | Onde está registrada |
 |---|---|---|
 | Mínimo de 22 caracteres no token (128 bits) | Responsável, 2026-12-20 | PQ-191 |
+| Aviso de cookies à direita no computador e no topo no celular | Responsável, 2026-12-23 | DEC-1040 |
 
 ## Perguntas em aberto
 
-- DIV-176: a posição do aviso de cookies muda o protótipo aprovado; aguarda o responsável.
+Nenhuma.
 
 ## Próximos passos sugeridos
 
 - Depois do deploy em dev: conferir o código 404 e se `/features`, `/terms`, `/privacy`, `/delete-account` e `/pt-br` sem a barra final continuam abrindo a página (a entrada do web-app liga para `/terms` e `/privacy` sem a barra; relato na issue `aws-amplify/amplify-hosting#725`). Se algum responder 404, corrigir ou reverter a regra antes de qualquer deploy em prod; e escrever os casos nas jornadas E2E 01 da landing e 03 do módulo 01 (DEC-673).
+- Aviso de cookies em dev: provar na jornada 01 da landing que ele não cobre o formulário do hero em 1280×720 e em 390×664.
 - DIV-540 numa thread que compile os apps no Mac.
 
 ## Observações para a próxima sessão
