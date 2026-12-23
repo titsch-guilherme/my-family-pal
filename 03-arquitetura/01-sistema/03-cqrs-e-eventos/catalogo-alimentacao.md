@@ -45,8 +45,7 @@ Schemas executáveis (JSON Schema 2020-12): [`codigo/contratos/nutrition/`](../.
 | `CMD-AddFoodMeasure` | adulto da família | `foodId`, `measure` | `EVT-FoodUpdated` | `add_food_measure` | nenhuma | RF-ALI-ALIMENTO-010 |
 | `CMD-SetFoodAllergens` | adulto da família | `foodId`, `allergens`, `notForDiets` | `EVT-FoodUpdated` | `set_food_allergens` | nenhuma | RF-ALI-RESTRICAO-006 |
 | `CMD-SetFoodMenuMeals` | adulto da família | `foodId`, `meals` | `EVT-FoodMenuMealsSet` | não exposto | nenhuma | RF-ALI-ALIMENTO-019 |
-| `CMD-SetMemberMacroTargets` | self; outro adulto da família (sem delegação); guardian (dependente) | `memberId`, `targets` | `EVT-FoodMenuMealsSet` | Refeições em que o cardápio pode usar um alimento marcadas ou desmarcadas pela família. | `foodId` | projeções |
-| `EVT-MacroTargetsSet` | `set_member_macro_targets` | nenhuma | RF-ALI-MACRO-001, RF-ALI-MACRO-002, RF-ALI-MACRO-004, RF-ALI-MACRO-006, RF-ALI-MACRO-009, RF-ALI-MACRO-011 |
+| `CMD-SetMemberMacroTargets` | self; outro adulto da família (sem delegação); guardian (dependente) | `memberId`, `targets` | `EVT-MacroTargetsSet` | `set_member_macro_targets` | nenhuma | RF-ALI-MACRO-001, RF-ALI-MACRO-002, RF-ALI-MACRO-004, RF-ALI-MACRO-006, RF-ALI-MACRO-009, RF-ALI-MACRO-011 |
 | `CMD-DeleteMemberMacroTargets` | self; outro adulto da família (sem delegação); guardian (dependente) | `memberId` | `EVT-MacroTargetsDeleted` | `delete_member_macro_targets` | simples | RF-ALI-MACRO-005 |
 | `CMD-LogFood` | self; outro adulto da família (sem delegação); guardian (dependente); dependent com conta (o próprio) | `memberId`, `date`, `meal`, `items` | `EVT-DiaryEntriesLogged` | `log_food` | nenhuma | RF-ALI-DIARIO-003, RF-ALI-DIARIO-004, RF-ALI-DIARIO-005, RF-ALI-DIARIO-007, RF-ALI-DIARIO-015, RF-ALI-DIARIO-017 |
 | `CMD-LogPlannedMeal` | self; outro adulto da família (sem delegação); guardian (dependente); dependent com conta (o próprio) | `memberId`, `date`, `meal`, `servings` | `EVT-DiaryEntriesLogged` | `log_planned_meal` | nenhuma | RF-ALI-DIARIO-006 |
@@ -88,6 +87,7 @@ Schemas executáveis (JSON Schema 2020-12): [`codigo/contratos/nutrition/`](../.
 | `EVT-FoodCreated` | Alimento da família criado (cadastro ou vínculo com o base). | `foodId`, `fromBaseFoodId` | projeções (busca) |
 | `EVT-FoodUpdated` | Alimento da família alterado (valores, medidas ou alérgenos). | `foodId` | projeções (busca) |
 | `EVT-FoodDeleted` | Alimento da família excluído. | `foodId` | projeções (busca) |
+| `EVT-FoodMenuMealsSet` | Refeições em que o cardápio pode usar um alimento marcadas ou desmarcadas pela família. | `foodId` | projeções |
 | `EVT-MacroTargetsSet` | Meta do membro definida ou alterada (sem os valores: só a referência e a origem). | `memberId`, `origin` | projeções, Início (07) |
 | `EVT-MacroTargetsDeleted` | Meta do membro removida. | `memberId` | projeções, Início (07) |
 | `EVT-DiaryEntriesLogged` | Registros entraram no diário (sem valores nem nomes de alimentos). | `memberId`, `date`, `meal`, `entryIds` | projeções, Início (07) |
