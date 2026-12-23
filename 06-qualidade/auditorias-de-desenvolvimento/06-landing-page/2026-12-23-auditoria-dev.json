@@ -1,8 +1,8 @@
 {
   "modulo": "06-landing-page",
   "titulo": "06-landing-page",
-  "gerado_em": "2026-12-23T18:41:10",
-  "sha": "137019ebd",
+  "gerado_em": "2026-12-23T18:47:57",
+  "sha": "023c8d5bb",
   "rfs": [
     {
       "id": "RF-LND-COOKIES-001",
@@ -45,7 +45,7 @@
       "criterios_adiados": {},
       "erros_registro": [],
       "avisos_registro": [
-        "a revalidar: Tela `landing-page/LandingInicio` 31f9e429→cfa6bc12; Componente `Accordion` 630532d0→ceea928c; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54; Componente `Chip` e8dd6477→7b4bc821; Componente `Field` d0756c9f→d52ff7b1 → critérios C01, C02, C03"
+        "a revalidar: Tela `landing-page/LandingInicio` 31f9e429→2ac458f5; Componente `Accordion` 630532d0→ceea928c; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54; Componente `Chip` e8dd6477→7b4bc821; Componente `ConsentBanner` 96b2177a→c85a1a1f; Componente `Field` d0756c9f→d52ff7b1; Fluxo `landing-page/02-cookies-e-idioma` 297cd558→8c37a4cf → critérios C01, C02, C03"
       ],
       "testes": {
         "landing-page": [
@@ -162,7 +162,7 @@
           "chave": "registro",
           "rotulo": "Registro de validação consistente (`validacao.py verificar`)",
           "status": "aviso",
-          "detalhe": "a revalidar: Tela `landing-page/LandingInicio` 31f9e429→cfa6bc12; Componente `Accordion` 630532d0→ceea928c; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54; Componente `Chip` e8dd6477→7b4bc821; Componente `Field` d0756c9f→d52ff7b1 → critérios C01, C02, C03"
+          "detalhe": "a revalidar: Tela `landing-page/LandingInicio` 31f9e429→2ac458f5; Componente `Accordion` 630532d0→ceea928c; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54; Componente `Chip` e8dd6477→7b4bc821; Componente `ConsentBanner` 96b2177a→c85a1a1f; Componente `Field` d0756c9f→d52ff7b1; Fluxo `landing-page/02-cookies-e-idioma` 297cd558→8c37a4cf → critérios C01, C02, C03"
         },
         {
           "chave": "criterios",
@@ -180,7 +180,7 @@
           "chave": "base",
           "rotulo": "Base validada fechada e sem mudança depois (sem ⚠ revalidar)",
           "status": "falha",
-          "detalhe": "a revalidar: Tela `landing-page/LandingInicio` 31f9e429→cfa6bc12; Componente `Accordion` 630532d0→ceea928c; Componente `ActionDock` 8b6041c4→d67f7589"
+          "detalhe": "a revalidar: Tela `landing-page/LandingInicio` 31f9e429→2ac458f5; Componente `Accordion` 630532d0→ceea928c; Componente `ActionDock` 8b6041c4→d67f7589"
         },
         {
           "chave": "execucao",
@@ -198,7 +198,7 @@
           "chave": "design",
           "rotulo": "Aderência ao protótipo ≥ 95% e sem divergência localizada, em cada captura",
           "status": "ok",
-          "detalhe": "média 99% em 2 comparação(ões)"
+          "detalhe": "média 100% em 2 comparação(ões)"
         },
         {
           "chave": "casos",
@@ -376,7 +376,7 @@
       "criterios_adiados": {},
       "erros_registro": [],
       "avisos_registro": [
-        "a revalidar: Tela `landing-page/LandingInicio` 31f9e429→cfa6bc12; Componente `Accordion` 630532d0→ceea928c; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54; Componente `Chip` e8dd6477→7b4bc821; Componente `Field` d0756c9f→d52ff7b1 → critérios C01, C02, C03, C04"
+        "a revalidar: Tela `landing-page/LandingInicio` 31f9e429→2ac458f5; Componente `Accordion` 630532d0→ceea928c; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54; Componente `Chip` e8dd6477→7b4bc821; Componente `ConsentBanner` 96b2177a→c85a1a1f; Componente `Field` d0756c9f→d52ff7b1; Fluxo `landing-page/02-cookies-e-idioma` 297cd558→8c37a4cf → critérios C01, C02, C03, C04"
       ],
       "testes": {
         "landing-page": [
@@ -521,7 +521,7 @@
           "chave": "registro",
           "rotulo": "Registro de validação consistente (`validacao.py verificar`)",
           "status": "aviso",
-          "detalhe": "a revalidar: Tela `landing-page/LandingInicio` 31f9e429→cfa6bc12; Componente `Accordion` 630532d0→ceea928c; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54; Componente `Chip` e8dd6477→7b4bc821; Componente `Field` d0756c9f→d52ff7b1 → critérios C01, C02, C03, C04"
+          "detalhe": "a revalidar: Tela `landing-page/LandingInicio` 31f9e429→2ac458f5; Componente `Accordion` 630532d0→ceea928c; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54; Componente `Chip` e8dd6477→7b4bc821; Componente `ConsentBanner` 96b2177a→c85a1a1f; Componente `Field` d0756c9f→d52ff7b1; Fluxo `landing-page/02-cookies-e-idioma` 297cd558→8c37a4cf → critérios C01, C02, C03, C04"
         },
         {
           "chave": "criterios",
@@ -539,7 +539,7 @@
           "chave": "base",
           "rotulo": "Base validada fechada e sem mudança depois (sem ⚠ revalidar)",
           "status": "falha",
-          "detalhe": "a revalidar: Tela `landing-page/LandingInicio` 31f9e429→cfa6bc12; Componente `Accordion` 630532d0→ceea928c; Componente `ActionDock` 8b6041c4→d67f7589"
+          "detalhe": "a revalidar: Tela `landing-page/LandingInicio` 31f9e429→2ac458f5; Componente `Accordion` 630532d0→ceea928c; Componente `ActionDock` 8b6041c4→d67f7589"
         },
         {
           "chave": "execucao",
@@ -557,7 +557,7 @@
           "chave": "design",
           "rotulo": "Aderência ao protótipo ≥ 95% e sem divergência localizada, em cada captura",
           "status": "ok",
-          "detalhe": "média 99% em 2 comparação(ões)"
+          "detalhe": "média 100% em 2 comparação(ões)"
         },
         {
           "chave": "casos",
@@ -817,7 +817,7 @@
       "criterios_adiados": {},
       "erros_registro": [],
       "avisos_registro": [
-        "a revalidar: Tela `landing-page/LandingInicio` 31f9e429→cfa6bc12; Componente `Accordion` 630532d0→ceea928c; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54; Componente `Chip` e8dd6477→7b4bc821; Componente `Field` d0756c9f→d52ff7b1 → critérios C01, C02, C03"
+        "a revalidar: Tela `landing-page/LandingInicio` 31f9e429→2ac458f5; Componente `Accordion` 630532d0→ceea928c; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54; Componente `Chip` e8dd6477→7b4bc821; Componente `ConsentBanner` 96b2177a→c85a1a1f; Componente `Field` d0756c9f→d52ff7b1; Fluxo `landing-page/02-cookies-e-idioma` 297cd558→8c37a4cf → critérios C01, C02, C03"
       ],
       "testes": {
         "landing-page": [
@@ -964,7 +964,7 @@
           "chave": "registro",
           "rotulo": "Registro de validação consistente (`validacao.py verificar`)",
           "status": "aviso",
-          "detalhe": "a revalidar: Tela `landing-page/LandingInicio` 31f9e429→cfa6bc12; Componente `Accordion` 630532d0→ceea928c; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54; Componente `Chip` e8dd6477→7b4bc821; Componente `Field` d0756c9f→d52ff7b1 → critérios C01, C02, C03"
+          "detalhe": "a revalidar: Tela `landing-page/LandingInicio` 31f9e429→2ac458f5; Componente `Accordion` 630532d0→ceea928c; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54; Componente `Chip` e8dd6477→7b4bc821; Componente `ConsentBanner` 96b2177a→c85a1a1f; Componente `Field` d0756c9f→d52ff7b1; Fluxo `landing-page/02-cookies-e-idioma` 297cd558→8c37a4cf → critérios C01, C02, C03"
         },
         {
           "chave": "criterios",
@@ -982,7 +982,7 @@
           "chave": "base",
           "rotulo": "Base validada fechada e sem mudança depois (sem ⚠ revalidar)",
           "status": "falha",
-          "detalhe": "a revalidar: Tela `landing-page/LandingInicio` 31f9e429→cfa6bc12; Componente `Accordion` 630532d0→ceea928c; Componente `ActionDock` 8b6041c4→d67f7589"
+          "detalhe": "a revalidar: Tela `landing-page/LandingInicio` 31f9e429→2ac458f5; Componente `Accordion` 630532d0→ceea928c; Componente `ActionDock` 8b6041c4→d67f7589"
         },
         {
           "chave": "execucao",
@@ -1178,7 +1178,7 @@
       "criterios_adiados": {},
       "erros_registro": [],
       "avisos_registro": [
-        "a revalidar: Tela `landing-page/LandingInicio` 31f9e429→cfa6bc12; Componente `Accordion` 630532d0→ceea928c; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54; Componente `Chip` e8dd6477→7b4bc821; Componente `Field` d0756c9f→d52ff7b1 → critérios C01, C02, C03"
+        "a revalidar: Tela `landing-page/LandingInicio` 31f9e429→2ac458f5; Componente `Accordion` 630532d0→ceea928c; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54; Componente `Chip` e8dd6477→7b4bc821; Componente `ConsentBanner` 96b2177a→c85a1a1f; Componente `Field` d0756c9f→d52ff7b1; Fluxo `landing-page/02-cookies-e-idioma` 297cd558→8c37a4cf → critérios C01, C02, C03"
       ],
       "testes": {
         "landing-page": [
@@ -1315,7 +1315,7 @@
           "chave": "registro",
           "rotulo": "Registro de validação consistente (`validacao.py verificar`)",
           "status": "aviso",
-          "detalhe": "a revalidar: Tela `landing-page/LandingInicio` 31f9e429→cfa6bc12; Componente `Accordion` 630532d0→ceea928c; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54; Componente `Chip` e8dd6477→7b4bc821; Componente `Field` d0756c9f→d52ff7b1 → critérios C01, C02, C03"
+          "detalhe": "a revalidar: Tela `landing-page/LandingInicio` 31f9e429→2ac458f5; Componente `Accordion` 630532d0→ceea928c; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54; Componente `Chip` e8dd6477→7b4bc821; Componente `ConsentBanner` 96b2177a→c85a1a1f; Componente `Field` d0756c9f→d52ff7b1; Fluxo `landing-page/02-cookies-e-idioma` 297cd558→8c37a4cf → critérios C01, C02, C03"
         },
         {
           "chave": "criterios",
@@ -1333,7 +1333,7 @@
           "chave": "base",
           "rotulo": "Base validada fechada e sem mudança depois (sem ⚠ revalidar)",
           "status": "falha",
-          "detalhe": "a revalidar: Tela `landing-page/LandingInicio` 31f9e429→cfa6bc12; Componente `Accordion` 630532d0→ceea928c; Componente `ActionDock` 8b6041c4→d67f7589"
+          "detalhe": "a revalidar: Tela `landing-page/LandingInicio` 31f9e429→2ac458f5; Componente `Accordion` 630532d0→ceea928c; Componente `ActionDock` 8b6041c4→d67f7589"
         },
         {
           "chave": "execucao",
@@ -1531,7 +1531,7 @@
       "criterios_adiados": {},
       "erros_registro": [],
       "avisos_registro": [
-        "a revalidar: RF `RF-LND-COOKIES-005` 5219409e→c7c37343; Tela `landing-page/LandingInicio` 31f9e429→cfa6bc12; Componente `Accordion` 630532d0→ceea928c; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54; Componente `Chip` e8dd6477→7b4bc821; Componente `Field` d0756c9f→d52ff7b1 → critérios C01, C02, C03"
+        "a revalidar: RF `RF-LND-COOKIES-005` 5219409e→c7c37343; Tela `landing-page/LandingInicio` 31f9e429→2ac458f5; Componente `Accordion` 630532d0→ceea928c; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54; Componente `Chip` e8dd6477→7b4bc821; Componente `ConsentBanner` 96b2177a→c85a1a1f; Componente `Field` d0756c9f→d52ff7b1; Fluxo `landing-page/02-cookies-e-idioma` 297cd558→8c37a4cf → critérios C01, C02, C03"
       ],
       "testes": {
         "landing-page": [
@@ -1733,7 +1733,7 @@
           "chave": "registro",
           "rotulo": "Registro de validação consistente (`validacao.py verificar`)",
           "status": "aviso",
-          "detalhe": "a revalidar: RF `RF-LND-COOKIES-005` 5219409e→c7c37343; Tela `landing-page/LandingInicio` 31f9e429→cfa6bc12; Componente `Accordion` 630532d0→ceea928c; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54; Componente `Chip` e8dd6477→7b4bc821; Componente `Field` d0756c9f→d52ff7b1 → critérios C01, C02, C03"
+          "detalhe": "a revalidar: RF `RF-LND-COOKIES-005` 5219409e→c7c37343; Tela `landing-page/LandingInicio` 31f9e429→2ac458f5; Componente `Accordion` 630532d0→ceea928c; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54; Componente `Chip` e8dd6477→7b4bc821; Componente `ConsentBanner` 96b2177a→c85a1a1f; Componente `Field` d0756c9f→d52ff7b1; Fluxo `landing-page/02-cookies-e-idioma` 297cd558→8c37a4cf → critérios C01, C02, C03"
         },
         {
           "chave": "criterios",
@@ -1751,7 +1751,7 @@
           "chave": "base",
           "rotulo": "Base validada fechada e sem mudança depois (sem ⚠ revalidar)",
           "status": "falha",
-          "detalhe": "a revalidar: RF `RF-LND-COOKIES-005` 5219409e→c7c37343; Tela `landing-page/LandingInicio` 31f9e429→cfa6bc12; Componente `Accordion` 630532d0→ceea928c"
+          "detalhe": "a revalidar: RF `RF-LND-COOKIES-005` 5219409e→c7c37343; Tela `landing-page/LandingInicio` 31f9e429→2ac458f5; Componente `Accordion` 630532d0→ceea928c"
         },
         {
           "chave": "execucao",
@@ -1969,7 +1969,7 @@
       "criterios_adiados": {},
       "erros_registro": [],
       "avisos_registro": [
-        "a revalidar: Tela `landing-page/LandingInicio` 31f9e429→cfa6bc12; Componente `Accordion` 630532d0→ceea928c; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54; Componente `Chip` e8dd6477→7b4bc821; Componente `Field` d0756c9f→d52ff7b1 → critérios C01"
+        "a revalidar: Tela `landing-page/LandingInicio` 31f9e429→2ac458f5; Componente `Accordion` 630532d0→ceea928c; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54; Componente `Chip` e8dd6477→7b4bc821; Componente `ConsentBanner` 96b2177a→c85a1a1f; Componente `Field` d0756c9f→d52ff7b1; Fluxo `landing-page/02-cookies-e-idioma` 297cd558→8c37a4cf → critérios C01"
       ],
       "testes": {
         "landing-page": [
@@ -2030,7 +2030,7 @@
           "chave": "registro",
           "rotulo": "Registro de validação consistente (`validacao.py verificar`)",
           "status": "aviso",
-          "detalhe": "a revalidar: Tela `landing-page/LandingInicio` 31f9e429→cfa6bc12; Componente `Accordion` 630532d0→ceea928c; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54; Componente `Chip` e8dd6477→7b4bc821; Componente `Field` d0756c9f→d52ff7b1 → critérios C01"
+          "detalhe": "a revalidar: Tela `landing-page/LandingInicio` 31f9e429→2ac458f5; Componente `Accordion` 630532d0→ceea928c; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54; Componente `Chip` e8dd6477→7b4bc821; Componente `ConsentBanner` 96b2177a→c85a1a1f; Componente `Field` d0756c9f→d52ff7b1; Fluxo `landing-page/02-cookies-e-idioma` 297cd558→8c37a4cf → critérios C01"
         },
         {
           "chave": "criterios",
@@ -2048,7 +2048,7 @@
           "chave": "base",
           "rotulo": "Base validada fechada e sem mudança depois (sem ⚠ revalidar)",
           "status": "falha",
-          "detalhe": "a revalidar: Tela `landing-page/LandingInicio` 31f9e429→cfa6bc12; Componente `Accordion` 630532d0→ceea928c; Componente `ActionDock` 8b6041c4→d67f7589"
+          "detalhe": "a revalidar: Tela `landing-page/LandingInicio` 31f9e429→2ac458f5; Componente `Accordion` 630532d0→ceea928c; Componente `ActionDock` 8b6041c4→d67f7589"
         },
         {
           "chave": "execucao",
@@ -2198,7 +2198,7 @@
       "criterios_adiados": {},
       "erros_registro": [],
       "avisos_registro": [
-        "a revalidar: RF `RF-LND-LEGAL-001` 8c732723→515c0feb; Tela `landing-page/LandingPrivacidade` 4b8f05e9→ed69b8c3; Componente `Accordion` 630532d0→ceea928c → critérios C01, C02, C03, C04, C05"
+        "a revalidar: RF `RF-LND-LEGAL-001` 8c732723→515c0feb; Tela `landing-page/LandingPrivacidade` 4b8f05e9→95a53e17; Componente `Accordion` 630532d0→ceea928c; Componente `ConsentBanner` 96b2177a→c85a1a1f → critérios C01, C02, C03, C04, C05"
       ],
       "testes": {
         "landing-page": [
@@ -2546,7 +2546,7 @@
           "chave": "registro",
           "rotulo": "Registro de validação consistente (`validacao.py verificar`)",
           "status": "aviso",
-          "detalhe": "a revalidar: RF `RF-LND-LEGAL-001` 8c732723→515c0feb; Tela `landing-page/LandingPrivacidade` 4b8f05e9→ed69b8c3; Componente `Accordion` 630532d0→ceea928c → critérios C01, C02, C03, C04, C05"
+          "detalhe": "a revalidar: RF `RF-LND-LEGAL-001` 8c732723→515c0feb; Tela `landing-page/LandingPrivacidade` 4b8f05e9→95a53e17; Componente `Accordion` 630532d0→ceea928c; Componente `ConsentBanner` 96b2177a→c85a1a1f → critérios C01, C02, C03, C04, C05"
         },
         {
           "chave": "criterios",
@@ -2564,7 +2564,7 @@
           "chave": "base",
           "rotulo": "Base validada fechada e sem mudança depois (sem ⚠ revalidar)",
           "status": "falha",
-          "detalhe": "a revalidar: RF `RF-LND-LEGAL-001` 8c732723→515c0feb; Tela `landing-page/LandingPrivacidade` 4b8f05e9→ed69b8c3; Componente `Accordion` 630532d0→ceea928c"
+          "detalhe": "a revalidar: RF `RF-LND-LEGAL-001` 8c732723→515c0feb; Tela `landing-page/LandingPrivacidade` 4b8f05e9→95a53e17; Componente `Accordion` 630532d0→ceea928c"
         },
         {
           "chave": "execucao",
@@ -2912,7 +2912,7 @@
       "criterios_adiados": {},
       "erros_registro": [],
       "avisos_registro": [
-        "a revalidar: RF `RF-LND-LEGAL-002` 7a0b25a0→9bb65b15; Tela `landing-page/LandingPrivacidade` 4b8f05e9→ed69b8c3; Componente `Accordion` 630532d0→ceea928c → critérios C01, C02"
+        "a revalidar: RF `RF-LND-LEGAL-002` 7a0b25a0→9bb65b15; Tela `landing-page/LandingPrivacidade` 4b8f05e9→95a53e17; Componente `Accordion` 630532d0→ceea928c; Componente `ConsentBanner` 96b2177a→c85a1a1f → critérios C01, C02"
       ],
       "testes": {
         "landing-page": [
@@ -3098,7 +3098,7 @@
           "chave": "registro",
           "rotulo": "Registro de validação consistente (`validacao.py verificar`)",
           "status": "aviso",
-          "detalhe": "a revalidar: RF `RF-LND-LEGAL-002` 7a0b25a0→9bb65b15; Tela `landing-page/LandingPrivacidade` 4b8f05e9→ed69b8c3; Componente `Accordion` 630532d0→ceea928c → critérios C01, C02"
+          "detalhe": "a revalidar: RF `RF-LND-LEGAL-002` 7a0b25a0→9bb65b15; Tela `landing-page/LandingPrivacidade` 4b8f05e9→95a53e17; Componente `Accordion` 630532d0→ceea928c; Componente `ConsentBanner` 96b2177a→c85a1a1f → critérios C01, C02"
         },
         {
           "chave": "criterios",
@@ -3116,7 +3116,7 @@
           "chave": "base",
           "rotulo": "Base validada fechada e sem mudança depois (sem ⚠ revalidar)",
           "status": "falha",
-          "detalhe": "a revalidar: RF `RF-LND-LEGAL-002` 7a0b25a0→9bb65b15; Tela `landing-page/LandingPrivacidade` 4b8f05e9→ed69b8c3; Componente `Accordion` 630532d0→ceea928c"
+          "detalhe": "a revalidar: RF `RF-LND-LEGAL-002` 7a0b25a0→9bb65b15; Tela `landing-page/LandingPrivacidade` 4b8f05e9→95a53e17; Componente `Accordion` 630532d0→ceea928c"
         },
         {
           "chave": "execucao",
@@ -3709,7 +3709,7 @@
       "criterios_adiados": {},
       "erros_registro": [],
       "avisos_registro": [
-        "a revalidar: RF `RF-LND-LEGAL-004` 4bfe1616→559264a0; Tela `landing-page/LandingExcluirConta` df3d19e2→cae3d5e2; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54 → critérios C01, C02, C03, C04, C05"
+        "a revalidar: RF `RF-LND-LEGAL-004` 4bfe1616→559264a0; Tela `landing-page/LandingExcluirConta` df3d19e2→18f90f7a; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54; Componente `ConsentBanner` 96b2177a→c85a1a1f → critérios C01, C02, C03, C04, C05"
       ],
       "testes": {
         "landing-page": [
@@ -3940,7 +3940,7 @@
           "chave": "registro",
           "rotulo": "Registro de validação consistente (`validacao.py verificar`)",
           "status": "aviso",
-          "detalhe": "a revalidar: RF `RF-LND-LEGAL-004` 4bfe1616→559264a0; Tela `landing-page/LandingExcluirConta` df3d19e2→cae3d5e2; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54 → critérios C01, C02, C03, C04, C05"
+          "detalhe": "a revalidar: RF `RF-LND-LEGAL-004` 4bfe1616→559264a0; Tela `landing-page/LandingExcluirConta` df3d19e2→18f90f7a; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54; Componente `ConsentBanner` 96b2177a→c85a1a1f → critérios C01, C02, C03, C04, C05"
         },
         {
           "chave": "criterios",
@@ -3958,7 +3958,7 @@
           "chave": "base",
           "rotulo": "Base validada fechada e sem mudança depois (sem ⚠ revalidar)",
           "status": "falha",
-          "detalhe": "a revalidar: RF `RF-LND-LEGAL-004` 4bfe1616→559264a0; Tela `landing-page/LandingExcluirConta` df3d19e2→cae3d5e2; Componente `ActionDock` 8b6041c4→d67f7589"
+          "detalhe": "a revalidar: RF `RF-LND-LEGAL-004` 4bfe1616→559264a0; Tela `landing-page/LandingExcluirConta` df3d19e2→18f90f7a; Componente `ActionDock` 8b6041c4→d67f7589"
         },
         {
           "chave": "execucao",
@@ -4501,7 +4501,7 @@
       "criterios_adiados": {},
       "erros_registro": [],
       "avisos_registro": [
-        "a revalidar: Tela `landing-page/LandingExcluirConta` df3d19e2→cae3d5e2; Tela `landing-page/LandingPrivacidade` 4b8f05e9→ed69b8c3; Componente `Accordion` 630532d0→ceea928c; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54 → critérios C01, C02, C03"
+        "a revalidar: Tela `landing-page/LandingExcluirConta` df3d19e2→18f90f7a; Tela `landing-page/LandingPrivacidade` 4b8f05e9→95a53e17; Componente `Accordion` 630532d0→ceea928c; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54; Componente `ConsentBanner` 96b2177a→c85a1a1f; Fluxo `landing-page/02-cookies-e-idioma` 297cd558→8c37a4cf → critérios C01, C02, C03"
       ],
       "testes": {
         "landing-page": [
@@ -4707,7 +4707,7 @@
           "chave": "registro",
           "rotulo": "Registro de validação consistente (`validacao.py verificar`)",
           "status": "aviso",
-          "detalhe": "a revalidar: Tela `landing-page/LandingExcluirConta` df3d19e2→cae3d5e2; Tela `landing-page/LandingPrivacidade` 4b8f05e9→ed69b8c3; Componente `Accordion` 630532d0→ceea928c; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54 → critérios C01, C02, C03"
+          "detalhe": "a revalidar: Tela `landing-page/LandingExcluirConta` df3d19e2→18f90f7a; Tela `landing-page/LandingPrivacidade` 4b8f05e9→95a53e17; Componente `Accordion` 630532d0→ceea928c; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54; Componente `ConsentBanner` 96b2177a→c85a1a1f; Fluxo `landing-page/02-cookies-e-idioma` 297cd558→8c37a4cf → critérios C01, C02, C03"
         },
         {
           "chave": "criterios",
@@ -4725,7 +4725,7 @@
           "chave": "base",
           "rotulo": "Base validada fechada e sem mudança depois (sem ⚠ revalidar)",
           "status": "falha",
-          "detalhe": "a revalidar: Tela `landing-page/LandingExcluirConta` df3d19e2→cae3d5e2; Tela `landing-page/LandingPrivacidade` 4b8f05e9→ed69b8c3; Componente `Accordion` 630532d0→ceea928c"
+          "detalhe": "a revalidar: Tela `landing-page/LandingExcluirConta` df3d19e2→18f90f7a; Tela `landing-page/LandingPrivacidade` 4b8f05e9→95a53e17; Componente `Accordion` 630532d0→ceea928c"
         },
         {
           "chave": "execucao",
@@ -4925,7 +4925,7 @@
       "criterios_adiados": {},
       "erros_registro": [],
       "avisos_registro": [
-        "a revalidar: Tela `landing-page/LandingInicio` 31f9e429→cfa6bc12; Componente `Accordion` 630532d0→ceea928c; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54; Componente `Chip` e8dd6477→7b4bc821; Componente `Field` d0756c9f→d52ff7b1 → critérios C01, C02, C03"
+        "a revalidar: Tela `landing-page/LandingInicio` 31f9e429→2ac458f5; Componente `Accordion` 630532d0→ceea928c; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54; Componente `Chip` e8dd6477→7b4bc821; Componente `ConsentBanner` 96b2177a→c85a1a1f; Componente `Field` d0756c9f→d52ff7b1; Fluxo `landing-page/02-cookies-e-idioma` 297cd558→8c37a4cf → critérios C01, C02, C03"
       ],
       "testes": {
         "landing-page": [
@@ -5050,7 +5050,7 @@
           "chave": "registro",
           "rotulo": "Registro de validação consistente (`validacao.py verificar`)",
           "status": "aviso",
-          "detalhe": "a revalidar: Tela `landing-page/LandingInicio` 31f9e429→cfa6bc12; Componente `Accordion` 630532d0→ceea928c; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54; Componente `Chip` e8dd6477→7b4bc821; Componente `Field` d0756c9f→d52ff7b1 → critérios C01, C02, C03"
+          "detalhe": "a revalidar: Tela `landing-page/LandingInicio` 31f9e429→2ac458f5; Componente `Accordion` 630532d0→ceea928c; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54; Componente `Chip` e8dd6477→7b4bc821; Componente `ConsentBanner` 96b2177a→c85a1a1f; Componente `Field` d0756c9f→d52ff7b1; Fluxo `landing-page/02-cookies-e-idioma` 297cd558→8c37a4cf → critérios C01, C02, C03"
         },
         {
           "chave": "criterios",
@@ -5068,7 +5068,7 @@
           "chave": "base",
           "rotulo": "Base validada fechada e sem mudança depois (sem ⚠ revalidar)",
           "status": "falha",
-          "detalhe": "a revalidar: Tela `landing-page/LandingInicio` 31f9e429→cfa6bc12; Componente `Accordion` 630532d0→ceea928c; Componente `ActionDock` 8b6041c4→d67f7589"
+          "detalhe": "a revalidar: Tela `landing-page/LandingInicio` 31f9e429→2ac458f5; Componente `Accordion` 630532d0→ceea928c; Componente `ActionDock` 8b6041c4→d67f7589"
         },
         {
           "chave": "execucao",
@@ -5250,7 +5250,7 @@
       "criterios_adiados": {},
       "erros_registro": [],
       "avisos_registro": [
-        "a revalidar: RF `RF-LND-IDIOMA-002` a22ff1be→5a1af0ea; Tela `landing-page/LandingInicio` 31f9e429→cfa6bc12; Componente `Accordion` 630532d0→ceea928c; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54; Componente `Chip` e8dd6477→7b4bc821; Componente `Field` d0756c9f→d52ff7b1 → critérios C01, C02, C03, C04, C05"
+        "a revalidar: RF `RF-LND-IDIOMA-002` a22ff1be→5a1af0ea; Tela `landing-page/LandingInicio` 31f9e429→2ac458f5; Componente `Accordion` 630532d0→ceea928c; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54; Componente `Chip` e8dd6477→7b4bc821; Componente `ConsentBanner` 96b2177a→c85a1a1f; Componente `Field` d0756c9f→d52ff7b1; Fluxo `landing-page/02-cookies-e-idioma` 297cd558→8c37a4cf → critérios C01, C02, C03, C04, C05"
       ],
       "testes": {
         "landing-page": [
@@ -5423,7 +5423,7 @@
           "chave": "registro",
           "rotulo": "Registro de validação consistente (`validacao.py verificar`)",
           "status": "aviso",
-          "detalhe": "a revalidar: RF `RF-LND-IDIOMA-002` a22ff1be→5a1af0ea; Tela `landing-page/LandingInicio` 31f9e429→cfa6bc12; Componente `Accordion` 630532d0→ceea928c; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54; Componente `Chip` e8dd6477→7b4bc821; Componente `Field` d0756c9f→d52ff7b1 → critérios C01, C02, C03, C04, C05"
+          "detalhe": "a revalidar: RF `RF-LND-IDIOMA-002` a22ff1be→5a1af0ea; Tela `landing-page/LandingInicio` 31f9e429→2ac458f5; Componente `Accordion` 630532d0→ceea928c; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54; Componente `Chip` e8dd6477→7b4bc821; Componente `ConsentBanner` 96b2177a→c85a1a1f; Componente `Field` d0756c9f→d52ff7b1; Fluxo `landing-page/02-cookies-e-idioma` 297cd558→8c37a4cf → critérios C01, C02, C03, C04, C05"
         },
         {
           "chave": "criterios",
@@ -5441,7 +5441,7 @@
           "chave": "base",
           "rotulo": "Base validada fechada e sem mudança depois (sem ⚠ revalidar)",
           "status": "falha",
-          "detalhe": "a revalidar: RF `RF-LND-IDIOMA-002` a22ff1be→5a1af0ea; Tela `landing-page/LandingInicio` 31f9e429→cfa6bc12; Componente `Accordion` 630532d0→ceea928c"
+          "detalhe": "a revalidar: RF `RF-LND-IDIOMA-002` a22ff1be→5a1af0ea; Tela `landing-page/LandingInicio` 31f9e429→2ac458f5; Componente `Accordion` 630532d0→ceea928c"
         },
         {
           "chave": "execucao",
@@ -5661,7 +5661,7 @@
       "criterios_adiados": {},
       "erros_registro": [],
       "avisos_registro": [
-        "a revalidar: Tela `landing-page/LandingInicio` 31f9e429→cfa6bc12; Componente `Accordion` 630532d0→ceea928c; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54; Componente `Chip` e8dd6477→7b4bc821; Componente `Field` d0756c9f→d52ff7b1 → critérios C01, C02, C03"
+        "a revalidar: Tela `landing-page/LandingInicio` 31f9e429→2ac458f5; Componente `Accordion` 630532d0→ceea928c; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54; Componente `Chip` e8dd6477→7b4bc821; Componente `ConsentBanner` 96b2177a→c85a1a1f; Componente `Field` d0756c9f→d52ff7b1; Fluxo `landing-page/02-cookies-e-idioma` 297cd558→8c37a4cf → critérios C01, C02, C03"
       ],
       "testes": {
         "landing-page": [
@@ -5782,7 +5782,7 @@
           "chave": "registro",
           "rotulo": "Registro de validação consistente (`validacao.py verificar`)",
           "status": "aviso",
-          "detalhe": "a revalidar: Tela `landing-page/LandingInicio` 31f9e429→cfa6bc12; Componente `Accordion` 630532d0→ceea928c; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54; Componente `Chip` e8dd6477→7b4bc821; Componente `Field` d0756c9f→d52ff7b1 → critérios C01, C02, C03"
+          "detalhe": "a revalidar: Tela `landing-page/LandingInicio` 31f9e429→2ac458f5; Componente `Accordion` 630532d0→ceea928c; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54; Componente `Chip` e8dd6477→7b4bc821; Componente `ConsentBanner` 96b2177a→c85a1a1f; Componente `Field` d0756c9f→d52ff7b1; Fluxo `landing-page/02-cookies-e-idioma` 297cd558→8c37a4cf → critérios C01, C02, C03"
         },
         {
           "chave": "criterios",
@@ -5800,7 +5800,7 @@
           "chave": "base",
           "rotulo": "Base validada fechada e sem mudança depois (sem ⚠ revalidar)",
           "status": "falha",
-          "detalhe": "a revalidar: Tela `landing-page/LandingInicio` 31f9e429→cfa6bc12; Componente `Accordion` 630532d0→ceea928c; Componente `ActionDock` 8b6041c4→d67f7589"
+          "detalhe": "a revalidar: Tela `landing-page/LandingInicio` 31f9e429→2ac458f5; Componente `Accordion` 630532d0→ceea928c; Componente `ActionDock` 8b6041c4→d67f7589"
         },
         {
           "chave": "execucao",
@@ -5968,7 +5968,7 @@
       "criterios_adiados": {},
       "erros_registro": [],
       "avisos_registro": [
-        "a revalidar: RF `RF-LND-IDIOMA-004` a4083e2d→b0c921e9; Tela `landing-page/LandingInicio` 31f9e429→cfa6bc12; Componente `Accordion` 630532d0→ceea928c; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54; Componente `Chip` e8dd6477→7b4bc821; Componente `Field` d0756c9f→d52ff7b1 → critérios C01, C02, C03, C04"
+        "a revalidar: RF `RF-LND-IDIOMA-004` a4083e2d→b0c921e9; Tela `landing-page/LandingInicio` 31f9e429→2ac458f5; Componente `Accordion` 630532d0→ceea928c; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54; Componente `Chip` e8dd6477→7b4bc821; Componente `ConsentBanner` 96b2177a→c85a1a1f; Componente `Field` d0756c9f→d52ff7b1; Fluxo `landing-page/02-cookies-e-idioma` 297cd558→8c37a4cf → critérios C01, C02, C03, C04"
       ],
       "testes": {
         "landing-page": [
@@ -6113,7 +6113,7 @@
           "chave": "registro",
           "rotulo": "Registro de validação consistente (`validacao.py verificar`)",
           "status": "aviso",
-          "detalhe": "a revalidar: RF `RF-LND-IDIOMA-004` a4083e2d→b0c921e9; Tela `landing-page/LandingInicio` 31f9e429→cfa6bc12; Componente `Accordion` 630532d0→ceea928c; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54; Componente `Chip` e8dd6477→7b4bc821; Componente `Field` d0756c9f→d52ff7b1 → critérios C01, C02, C03, C04"
+          "detalhe": "a revalidar: RF `RF-LND-IDIOMA-004` a4083e2d→b0c921e9; Tela `landing-page/LandingInicio` 31f9e429→2ac458f5; Componente `Accordion` 630532d0→ceea928c; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54; Componente `Chip` e8dd6477→7b4bc821; Componente `ConsentBanner` 96b2177a→c85a1a1f; Componente `Field` d0756c9f→d52ff7b1; Fluxo `landing-page/02-cookies-e-idioma` 297cd558→8c37a4cf → critérios C01, C02, C03, C04"
         },
         {
           "chave": "criterios",
@@ -6131,7 +6131,7 @@
           "chave": "base",
           "rotulo": "Base validada fechada e sem mudança depois (sem ⚠ revalidar)",
           "status": "falha",
-          "detalhe": "a revalidar: RF `RF-LND-IDIOMA-004` a4083e2d→b0c921e9; Tela `landing-page/LandingInicio` 31f9e429→cfa6bc12; Componente `Accordion` 630532d0→ceea928c"
+          "detalhe": "a revalidar: RF `RF-LND-IDIOMA-004` a4083e2d→b0c921e9; Tela `landing-page/LandingInicio` 31f9e429→2ac458f5; Componente `Accordion` 630532d0→ceea928c"
         },
         {
           "chave": "execucao",
@@ -6355,7 +6355,7 @@
       "criterios_adiados": {},
       "erros_registro": [],
       "avisos_registro": [
-        "a revalidar: RF `RF-LND-IDIOMA-005` 9d55fd2d→b698e64b; Tela `landing-page/LandingInicio` 31f9e429→cfa6bc12; Componente `Accordion` 630532d0→ceea928c; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54; Componente `Chip` e8dd6477→7b4bc821; Componente `Field` d0756c9f→d52ff7b1 → critérios C01"
+        "a revalidar: RF `RF-LND-IDIOMA-005` 9d55fd2d→b698e64b; Tela `landing-page/LandingInicio` 31f9e429→2ac458f5; Componente `Accordion` 630532d0→ceea928c; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54; Componente `Chip` e8dd6477→7b4bc821; Componente `ConsentBanner` 96b2177a→c85a1a1f; Componente `Field` d0756c9f→d52ff7b1; Fluxo `landing-page/02-cookies-e-idioma` 297cd558→8c37a4cf → critérios C01"
       ],
       "testes": {
         "landing-page": [
@@ -6483,7 +6483,7 @@
           "chave": "registro",
           "rotulo": "Registro de validação consistente (`validacao.py verificar`)",
           "status": "aviso",
-          "detalhe": "a revalidar: RF `RF-LND-IDIOMA-005` 9d55fd2d→b698e64b; Tela `landing-page/LandingInicio` 31f9e429→cfa6bc12; Componente `Accordion` 630532d0→ceea928c; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54; Componente `Chip` e8dd6477→7b4bc821; Componente `Field` d0756c9f→d52ff7b1 → critérios C01"
+          "detalhe": "a revalidar: RF `RF-LND-IDIOMA-005` 9d55fd2d→b698e64b; Tela `landing-page/LandingInicio` 31f9e429→2ac458f5; Componente `Accordion` 630532d0→ceea928c; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54; Componente `Chip` e8dd6477→7b4bc821; Componente `ConsentBanner` 96b2177a→c85a1a1f; Componente `Field` d0756c9f→d52ff7b1; Fluxo `landing-page/02-cookies-e-idioma` 297cd558→8c37a4cf → critérios C01"
         },
         {
           "chave": "criterios",
@@ -6501,7 +6501,7 @@
           "chave": "base",
           "rotulo": "Base validada fechada e sem mudança depois (sem ⚠ revalidar)",
           "status": "falha",
-          "detalhe": "a revalidar: RF `RF-LND-IDIOMA-005` 9d55fd2d→b698e64b; Tela `landing-page/LandingInicio` 31f9e429→cfa6bc12; Componente `Accordion` 630532d0→ceea928c"
+          "detalhe": "a revalidar: RF `RF-LND-IDIOMA-005` 9d55fd2d→b698e64b; Tela `landing-page/LandingInicio` 31f9e429→2ac458f5; Componente `Accordion` 630532d0→ceea928c"
         },
         {
           "chave": "execucao",
@@ -6619,7 +6619,7 @@
       "criterios_adiados": {},
       "erros_registro": [],
       "avisos_registro": [
-        "a revalidar: Tela `landing-page/LandingInicio` 31f9e429→cfa6bc12; Componente `Accordion` 630532d0→ceea928c; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54; Componente `Chip` e8dd6477→7b4bc821; Componente `Field` d0756c9f→d52ff7b1 → critérios C01, C02"
+        "a revalidar: Tela `landing-page/LandingInicio` 31f9e429→2ac458f5; Componente `Accordion` 630532d0→ceea928c; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54; Componente `Chip` e8dd6477→7b4bc821; Componente `ConsentBanner` 96b2177a→c85a1a1f; Componente `Field` d0756c9f→d52ff7b1; Fluxo `landing-page/02-cookies-e-idioma` 297cd558→8c37a4cf → critérios C01, C02"
       ],
       "testes": {
         "landing-page": [
@@ -6712,7 +6712,7 @@
           "chave": "registro",
           "rotulo": "Registro de validação consistente (`validacao.py verificar`)",
           "status": "aviso",
-          "detalhe": "a revalidar: Tela `landing-page/LandingInicio` 31f9e429→cfa6bc12; Componente `Accordion` 630532d0→ceea928c; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54; Componente `Chip` e8dd6477→7b4bc821; Componente `Field` d0756c9f→d52ff7b1 → critérios C01, C02"
+          "detalhe": "a revalidar: Tela `landing-page/LandingInicio` 31f9e429→2ac458f5; Componente `Accordion` 630532d0→ceea928c; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54; Componente `Chip` e8dd6477→7b4bc821; Componente `ConsentBanner` 96b2177a→c85a1a1f; Componente `Field` d0756c9f→d52ff7b1; Fluxo `landing-page/02-cookies-e-idioma` 297cd558→8c37a4cf → critérios C01, C02"
         },
         {
           "chave": "criterios",
@@ -6730,7 +6730,7 @@
           "chave": "base",
           "rotulo": "Base validada fechada e sem mudança depois (sem ⚠ revalidar)",
           "status": "falha",
-          "detalhe": "a revalidar: Tela `landing-page/LandingInicio` 31f9e429→cfa6bc12; Componente `Accordion` 630532d0→ceea928c; Componente `ActionDock` 8b6041c4→d67f7589"
+          "detalhe": "a revalidar: Tela `landing-page/LandingInicio` 31f9e429→2ac458f5; Componente `Accordion` 630532d0→ceea928c; Componente `ActionDock` 8b6041c4→d67f7589"
         },
         {
           "chave": "execucao",
@@ -6859,7 +6859,7 @@
       "criterios_adiados": {},
       "erros_registro": [],
       "avisos_registro": [
-        "a revalidar: RF `RF-LND-ESPERA-001` 975d8e4c→71ce8152; Tela `landing-page/LandingInicio` 31f9e429→cfa6bc12; Tela `landing-page/LandingRecursos` 41ddf95f→086f2f5a; Componente `Accordion` 630532d0→ceea928c; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54; Componente `Chip` e8dd6477→7b4bc821; Componente `Field` d0756c9f→d52ff7b1 → critérios C01, C02, C03"
+        "a revalidar: RF `RF-LND-ESPERA-001` 975d8e4c→71ce8152; Tela `landing-page/LandingInicio` 31f9e429→2ac458f5; Tela `landing-page/LandingRecursos` 41ddf95f→f5b1f47f; Componente `Accordion` 630532d0→ceea928c; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54; Componente `Chip` e8dd6477→7b4bc821; Componente `ConsentBanner` 96b2177a→c85a1a1f; Componente `Field` d0756c9f→d52ff7b1 → critérios C01, C02, C03"
       ],
       "testes": {
         "landing-page": [
@@ -6994,7 +6994,7 @@
           "chave": "registro",
           "rotulo": "Registro de validação consistente (`validacao.py verificar`)",
           "status": "aviso",
-          "detalhe": "a revalidar: RF `RF-LND-ESPERA-001` 975d8e4c→71ce8152; Tela `landing-page/LandingInicio` 31f9e429→cfa6bc12; Tela `landing-page/LandingRecursos` 41ddf95f→086f2f5a; Componente `Accordion` 630532d0→ceea928c; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54; Componente `Chip` e8dd6477→7b4bc821; Componente `Field` d0756c9f→d52ff7b1 → critérios C01, C02, C03"
+          "detalhe": "a revalidar: RF `RF-LND-ESPERA-001` 975d8e4c→71ce8152; Tela `landing-page/LandingInicio` 31f9e429→2ac458f5; Tela `landing-page/LandingRecursos` 41ddf95f→f5b1f47f; Componente `Accordion` 630532d0→ceea928c; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54; Componente `Chip` e8dd6477→7b4bc821; Componente `ConsentBanner` 96b2177a→c85a1a1f; Componente `Field` d0756c9f→d52ff7b1 → critérios C01, C02, C03"
         },
         {
           "chave": "criterios",
@@ -7012,7 +7012,7 @@
           "chave": "base",
           "rotulo": "Base validada fechada e sem mudança depois (sem ⚠ revalidar)",
           "status": "falha",
-          "detalhe": "a revalidar: RF `RF-LND-ESPERA-001` 975d8e4c→71ce8152; Tela `landing-page/LandingInicio` 31f9e429→cfa6bc12; Tela `landing-page/LandingRecursos` 41ddf95f→086f2f5a"
+          "detalhe": "a revalidar: RF `RF-LND-ESPERA-001` 975d8e4c→71ce8152; Tela `landing-page/LandingInicio` 31f9e429→2ac458f5; Tela `landing-page/LandingRecursos` 41ddf95f→f5b1f47f"
         },
         {
           "chave": "execucao",
@@ -7205,7 +7205,7 @@
       "criterios_adiados": {},
       "erros_registro": [],
       "avisos_registro": [
-        "a revalidar: RF `RF-LND-ESPERA-002` 2cee9a18→af3fef52; Tela `landing-page/LandingInicio` 31f9e429→cfa6bc12; Tela `landing-page/LandingListaDeEspera` 64871ea4→8ed6df55; Tela `landing-page/LandingRecursos` 41ddf95f→086f2f5a; Componente `Accordion` 630532d0→ceea928c; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54; Componente `Chip` e8dd6477→7b4bc821; Componente `Field` d0756c9f→d52ff7b1 → critérios C01, C02, C03, C04, C05"
+        "a revalidar: RF `RF-LND-ESPERA-002` 2cee9a18→af3fef52; Tela `landing-page/LandingInicio` 31f9e429→2ac458f5; Tela `landing-page/LandingListaDeEspera` 64871ea4→4776991a; Tela `landing-page/LandingRecursos` 41ddf95f→f5b1f47f; Componente `Accordion` 630532d0→ceea928c; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54; Componente `Chip` e8dd6477→7b4bc821; Componente `ConsentBanner` 96b2177a→c85a1a1f; Componente `Field` d0756c9f→d52ff7b1 → critérios C01, C02, C03, C04, C05"
       ],
       "testes": {
         "landing-page": [
@@ -7427,7 +7427,7 @@
           "chave": "registro",
           "rotulo": "Registro de validação consistente (`validacao.py verificar`)",
           "status": "aviso",
-          "detalhe": "a revalidar: RF `RF-LND-ESPERA-002` 2cee9a18→af3fef52; Tela `landing-page/LandingInicio` 31f9e429→cfa6bc12; Tela `landing-page/LandingListaDeEspera` 64871ea4→8ed6df55; Tela `landing-page/LandingRecursos` 41ddf95f→086f2f5a; Componente `Accordion` 630532d0→ceea928c; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54; Componente `Chip` e8dd6477→7b4bc821; Componente `Field` d0756c9f→d52ff7b1 → critérios C01, C02, C03, C04, C05"
+          "detalhe": "a revalidar: RF `RF-LND-ESPERA-002` 2cee9a18→af3fef52; Tela `landing-page/LandingInicio` 31f9e429→2ac458f5; Tela `landing-page/LandingListaDeEspera` 64871ea4→4776991a; Tela `landing-page/LandingRecursos` 41ddf95f→f5b1f47f; Componente `Accordion` 630532d0→ceea928c; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54; Componente `Chip` e8dd6477→7b4bc821; Componente `ConsentBanner` 96b2177a→c85a1a1f; Componente `Field` d0756c9f→d52ff7b1 → critérios C01, C02, C03, C04, C05"
         },
         {
           "chave": "criterios",
@@ -7445,7 +7445,7 @@
           "chave": "base",
           "rotulo": "Base validada fechada e sem mudança depois (sem ⚠ revalidar)",
           "status": "falha",
-          "detalhe": "a revalidar: RF `RF-LND-ESPERA-002` 2cee9a18→af3fef52; Tela `landing-page/LandingInicio` 31f9e429→cfa6bc12; Tela `landing-page/LandingListaDeEspera` 64871ea4→8ed6df55"
+          "detalhe": "a revalidar: RF `RF-LND-ESPERA-002` 2cee9a18→af3fef52; Tela `landing-page/LandingInicio` 31f9e429→2ac458f5; Tela `landing-page/LandingListaDeEspera` 64871ea4→4776991a"
         },
         {
           "chave": "execucao",
@@ -7742,7 +7742,7 @@
       "criterios_adiados": {},
       "erros_registro": [],
       "avisos_registro": [
-        "a revalidar: RF `RF-LND-ESPERA-003` 4d0ab38e→86385bbc; Tela `landing-page/EmailListaDeEspera` 0f671f11→ccf01a82; Tela `landing-page/LandingInicio` 31f9e429→cfa6bc12; Tela `landing-page/LandingListaDeEspera` 64871ea4→8ed6df55; Componente `Accordion` 630532d0→ceea928c; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54; Componente `Chip` e8dd6477→7b4bc821; Componente `Field` d0756c9f→d52ff7b1 → critérios C01, C02, C03"
+        "a revalidar: RF `RF-LND-ESPERA-003` 4d0ab38e→86385bbc; Tela `landing-page/EmailListaDeEspera` 0f671f11→ccf01a82; Tela `landing-page/LandingInicio` 31f9e429→2ac458f5; Tela `landing-page/LandingListaDeEspera` 64871ea4→4776991a; Componente `Accordion` 630532d0→ceea928c; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54; Componente `Chip` e8dd6477→7b4bc821; Componente `ConsentBanner` 96b2177a→c85a1a1f; Componente `Field` d0756c9f→d52ff7b1 → critérios C01, C02, C03"
       ],
       "testes": {
         "landing-page": [
@@ -7876,7 +7876,7 @@
           "chave": "registro",
           "rotulo": "Registro de validação consistente (`validacao.py verificar`)",
           "status": "aviso",
-          "detalhe": "a revalidar: RF `RF-LND-ESPERA-003` 4d0ab38e→86385bbc; Tela `landing-page/EmailListaDeEspera` 0f671f11→ccf01a82; Tela `landing-page/LandingInicio` 31f9e429→cfa6bc12; Tela `landing-page/LandingListaDeEspera` 64871ea4→8ed6df55; Componente `Accordion` 630532d0→ceea928c; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54; Componente `Chip` e8dd6477→7b4bc821; Componente `Field` d0756c9f→d52ff7b1 → critérios C01, C02, C03"
+          "detalhe": "a revalidar: RF `RF-LND-ESPERA-003` 4d0ab38e→86385bbc; Tela `landing-page/EmailListaDeEspera` 0f671f11→ccf01a82; Tela `landing-page/LandingInicio` 31f9e429→2ac458f5; Tela `landing-page/LandingListaDeEspera` 64871ea4→4776991a; Componente `Accordion` 630532d0→ceea928c; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54; Componente `Chip` e8dd6477→7b4bc821; Componente `ConsentBanner` 96b2177a→c85a1a1f; Componente `Field` d0756c9f→d52ff7b1 → critérios C01, C02, C03"
         },
         {
           "chave": "criterios",
@@ -7894,7 +7894,7 @@
           "chave": "base",
           "rotulo": "Base validada fechada e sem mudança depois (sem ⚠ revalidar)",
           "status": "falha",
-          "detalhe": "a revalidar: RF `RF-LND-ESPERA-003` 4d0ab38e→86385bbc; Tela `landing-page/EmailListaDeEspera` 0f671f11→ccf01a82; Tela `landing-page/LandingInicio` 31f9e429→cfa6bc12"
+          "detalhe": "a revalidar: RF `RF-LND-ESPERA-003` 4d0ab38e→86385bbc; Tela `landing-page/EmailListaDeEspera` 0f671f11→ccf01a82; Tela `landing-page/LandingInicio` 31f9e429→2ac458f5"
         },
         {
           "chave": "execucao",
@@ -8094,7 +8094,7 @@
       "criterios_adiados": {},
       "erros_registro": [],
       "avisos_registro": [
-        "a revalidar: RF `RF-LND-ESPERA-004` 408c1945→12e40da3; Tela `landing-page/EmailListaDeEspera` 0f671f11→ccf01a82; Tela `landing-page/LandingListaDeEspera` 64871ea4→8ed6df55; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Field` d0756c9f→d52ff7b1 → critérios C01, C02, C03"
+        "a revalidar: RF `RF-LND-ESPERA-004` 408c1945→12e40da3; Tela `landing-page/EmailListaDeEspera` 0f671f11→ccf01a82; Tela `landing-page/LandingListaDeEspera` 64871ea4→4776991a; Componente `ActionDock` 8b6041c4→d67f7589; Componente `ConsentBanner` 96b2177a→c85a1a1f; Componente `Field` d0756c9f→d52ff7b1 → critérios C01, C02, C03"
       ],
       "testes": {
         "landing-page": [
@@ -8282,7 +8282,7 @@
           "chave": "registro",
           "rotulo": "Registro de validação consistente (`validacao.py verificar`)",
           "status": "aviso",
-          "detalhe": "a revalidar: RF `RF-LND-ESPERA-004` 408c1945→12e40da3; Tela `landing-page/EmailListaDeEspera` 0f671f11→ccf01a82; Tela `landing-page/LandingListaDeEspera` 64871ea4→8ed6df55; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Field` d0756c9f→d52ff7b1 → critérios C01, C02, C03"
+          "detalhe": "a revalidar: RF `RF-LND-ESPERA-004` 408c1945→12e40da3; Tela `landing-page/EmailListaDeEspera` 0f671f11→ccf01a82; Tela `landing-page/LandingListaDeEspera` 64871ea4→4776991a; Componente `ActionDock` 8b6041c4→d67f7589; Componente `ConsentBanner` 96b2177a→c85a1a1f; Componente `Field` d0756c9f→d52ff7b1 → critérios C01, C02, C03"
         },
         {
           "chave": "criterios",
@@ -8300,7 +8300,7 @@
           "chave": "base",
           "rotulo": "Base validada fechada e sem mudança depois (sem ⚠ revalidar)",
           "status": "falha",
-          "detalhe": "a revalidar: RF `RF-LND-ESPERA-004` 408c1945→12e40da3; Tela `landing-page/EmailListaDeEspera` 0f671f11→ccf01a82; Tela `landing-page/LandingListaDeEspera` 64871ea4→8ed6df55"
+          "detalhe": "a revalidar: RF `RF-LND-ESPERA-004` 408c1945→12e40da3; Tela `landing-page/EmailListaDeEspera` 0f671f11→ccf01a82; Tela `landing-page/LandingListaDeEspera` 64871ea4→4776991a"
         },
         {
           "chave": "execucao",
@@ -8482,7 +8482,7 @@
       "criterios_adiados": {},
       "erros_registro": [],
       "avisos_registro": [
-        "a revalidar: RF `RF-LND-ESPERA-005` a64ce5c1→b083ab1f; Tela `landing-page/EmailListaDeEspera` 0f671f11→ccf01a82; Tela `landing-page/LandingListaDeEspera` 64871ea4→8ed6df55; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Field` d0756c9f→d52ff7b1 → critérios C01, C02"
+        "a revalidar: RF `RF-LND-ESPERA-005` a64ce5c1→b083ab1f; Tela `landing-page/EmailListaDeEspera` 0f671f11→ccf01a82; Tela `landing-page/LandingListaDeEspera` 64871ea4→4776991a; Componente `ActionDock` 8b6041c4→d67f7589; Componente `ConsentBanner` 96b2177a→c85a1a1f; Componente `Field` d0756c9f→d52ff7b1 → critérios C01, C02"
       ],
       "testes": {
         "landing-page": [
@@ -8599,7 +8599,7 @@
           "chave": "registro",
           "rotulo": "Registro de validação consistente (`validacao.py verificar`)",
           "status": "aviso",
-          "detalhe": "a revalidar: RF `RF-LND-ESPERA-005` a64ce5c1→b083ab1f; Tela `landing-page/EmailListaDeEspera` 0f671f11→ccf01a82; Tela `landing-page/LandingListaDeEspera` 64871ea4→8ed6df55; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Field` d0756c9f→d52ff7b1 → critérios C01, C02"
+          "detalhe": "a revalidar: RF `RF-LND-ESPERA-005` a64ce5c1→b083ab1f; Tela `landing-page/EmailListaDeEspera` 0f671f11→ccf01a82; Tela `landing-page/LandingListaDeEspera` 64871ea4→4776991a; Componente `ActionDock` 8b6041c4→d67f7589; Componente `ConsentBanner` 96b2177a→c85a1a1f; Componente `Field` d0756c9f→d52ff7b1 → critérios C01, C02"
         },
         {
           "chave": "criterios",
@@ -8617,7 +8617,7 @@
           "chave": "base",
           "rotulo": "Base validada fechada e sem mudança depois (sem ⚠ revalidar)",
           "status": "falha",
-          "detalhe": "a revalidar: RF `RF-LND-ESPERA-005` a64ce5c1→b083ab1f; Tela `landing-page/EmailListaDeEspera` 0f671f11→ccf01a82; Tela `landing-page/LandingListaDeEspera` 64871ea4→8ed6df55"
+          "detalhe": "a revalidar: RF `RF-LND-ESPERA-005` a64ce5c1→b083ab1f; Tela `landing-page/EmailListaDeEspera` 0f671f11→ccf01a82; Tela `landing-page/LandingListaDeEspera` 64871ea4→4776991a"
         },
         {
           "chave": "execucao",
@@ -8793,7 +8793,7 @@
       "criterios_adiados": {},
       "erros_registro": [],
       "avisos_registro": [
-        "a revalidar: RF `RF-LND-ESPERA-006` 465b55aa→73aa71d0; Tela `landing-page/EmailListaDeEspera` 0f671f11→ccf01a82; Tela `landing-page/LandingListaDeEspera` 64871ea4→8ed6df55; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Field` d0756c9f→d52ff7b1 → critérios C01, C02, C03, C04"
+        "a revalidar: RF `RF-LND-ESPERA-006` 465b55aa→73aa71d0; Tela `landing-page/EmailListaDeEspera` 0f671f11→ccf01a82; Tela `landing-page/LandingListaDeEspera` 64871ea4→4776991a; Componente `ActionDock` 8b6041c4→d67f7589; Componente `ConsentBanner` 96b2177a→c85a1a1f; Componente `Field` d0756c9f→d52ff7b1 → critérios C01, C02, C03, C04"
       ],
       "testes": {
         "landing-page": [
@@ -8961,7 +8961,7 @@
           "chave": "registro",
           "rotulo": "Registro de validação consistente (`validacao.py verificar`)",
           "status": "aviso",
-          "detalhe": "a revalidar: RF `RF-LND-ESPERA-006` 465b55aa→73aa71d0; Tela `landing-page/EmailListaDeEspera` 0f671f11→ccf01a82; Tela `landing-page/LandingListaDeEspera` 64871ea4→8ed6df55; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Field` d0756c9f→d52ff7b1 → critérios C01, C02, C03, C04"
+          "detalhe": "a revalidar: RF `RF-LND-ESPERA-006` 465b55aa→73aa71d0; Tela `landing-page/EmailListaDeEspera` 0f671f11→ccf01a82; Tela `landing-page/LandingListaDeEspera` 64871ea4→4776991a; Componente `ActionDock` 8b6041c4→d67f7589; Componente `ConsentBanner` 96b2177a→c85a1a1f; Componente `Field` d0756c9f→d52ff7b1 → critérios C01, C02, C03, C04"
         },
         {
           "chave": "criterios",
@@ -8979,7 +8979,7 @@
           "chave": "base",
           "rotulo": "Base validada fechada e sem mudança depois (sem ⚠ revalidar)",
           "status": "falha",
-          "detalhe": "a revalidar: RF `RF-LND-ESPERA-006` 465b55aa→73aa71d0; Tela `landing-page/EmailListaDeEspera` 0f671f11→ccf01a82; Tela `landing-page/LandingListaDeEspera` 64871ea4→8ed6df55"
+          "detalhe": "a revalidar: RF `RF-LND-ESPERA-006` 465b55aa→73aa71d0; Tela `landing-page/EmailListaDeEspera` 0f671f11→ccf01a82; Tela `landing-page/LandingListaDeEspera` 64871ea4→4776991a"
         },
         {
           "chave": "execucao",
@@ -9178,7 +9178,7 @@
       "criterios_adiados": {},
       "erros_registro": [],
       "avisos_registro": [
-        "a revalidar: Tela `landing-page/LandingInicio` 31f9e429→cfa6bc12; Tela `landing-page/LandingRecursos` 41ddf95f→086f2f5a; Componente `Accordion` 630532d0→ceea928c; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54; Componente `Chip` e8dd6477→7b4bc821; Componente `Field` d0756c9f→d52ff7b1 → critérios C01, C02, C03, C04, C05, C06"
+        "a revalidar: Tela `landing-page/LandingInicio` 31f9e429→2ac458f5; Tela `landing-page/LandingRecursos` 41ddf95f→f5b1f47f; Componente `Accordion` 630532d0→ceea928c; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54; Componente `Chip` e8dd6477→7b4bc821; Componente `ConsentBanner` 96b2177a→c85a1a1f; Componente `Field` d0756c9f→d52ff7b1 → critérios C01, C02, C03, C04, C05, C06"
       ],
       "testes": {
         "landing-page": [
@@ -9458,7 +9458,7 @@
           "chave": "registro",
           "rotulo": "Registro de validação consistente (`validacao.py verificar`)",
           "status": "aviso",
-          "detalhe": "a revalidar: Tela `landing-page/LandingInicio` 31f9e429→cfa6bc12; Tela `landing-page/LandingRecursos` 41ddf95f→086f2f5a; Componente `Accordion` 630532d0→ceea928c; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54; Componente `Chip` e8dd6477→7b4bc821; Componente `Field` d0756c9f→d52ff7b1 → critérios C01, C02, C03, C04, C05, C06"
+          "detalhe": "a revalidar: Tela `landing-page/LandingInicio` 31f9e429→2ac458f5; Tela `landing-page/LandingRecursos` 41ddf95f→f5b1f47f; Componente `Accordion` 630532d0→ceea928c; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54; Componente `Chip` e8dd6477→7b4bc821; Componente `ConsentBanner` 96b2177a→c85a1a1f; Componente `Field` d0756c9f→d52ff7b1 → critérios C01, C02, C03, C04, C05, C06"
         },
         {
           "chave": "criterios",
@@ -9476,7 +9476,7 @@
           "chave": "base",
           "rotulo": "Base validada fechada e sem mudança depois (sem ⚠ revalidar)",
           "status": "falha",
-          "detalhe": "a revalidar: Tela `landing-page/LandingInicio` 31f9e429→cfa6bc12; Tela `landing-page/LandingRecursos` 41ddf95f→086f2f5a; Componente `Accordion` 630532d0→ceea928c"
+          "detalhe": "a revalidar: Tela `landing-page/LandingInicio` 31f9e429→2ac458f5; Tela `landing-page/LandingRecursos` 41ddf95f→f5b1f47f; Componente `Accordion` 630532d0→ceea928c"
         },
         {
           "chave": "execucao",
@@ -9914,7 +9914,7 @@
       "criterios_adiados": {},
       "erros_registro": [],
       "avisos_registro": [
-        "a revalidar: Tela `landing-page/LandingInicio` 31f9e429→cfa6bc12; Componente `Accordion` 630532d0→ceea928c; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54; Componente `Chip` e8dd6477→7b4bc821; Componente `Field` d0756c9f→d52ff7b1 → critérios C01, C02, C03"
+        "a revalidar: Tela `landing-page/LandingInicio` 31f9e429→2ac458f5; Componente `Accordion` 630532d0→ceea928c; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54; Componente `Chip` e8dd6477→7b4bc821; Componente `ConsentBanner` 96b2177a→c85a1a1f; Componente `Field` d0756c9f→d52ff7b1 → critérios C01, C02, C03"
       ],
       "testes": {
         "landing-page": [
@@ -10025,7 +10025,7 @@
           "chave": "registro",
           "rotulo": "Registro de validação consistente (`validacao.py verificar`)",
           "status": "aviso",
-          "detalhe": "a revalidar: Tela `landing-page/LandingInicio` 31f9e429→cfa6bc12; Componente `Accordion` 630532d0→ceea928c; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54; Componente `Chip` e8dd6477→7b4bc821; Componente `Field` d0756c9f→d52ff7b1 → critérios C01, C02, C03"
+          "detalhe": "a revalidar: Tela `landing-page/LandingInicio` 31f9e429→2ac458f5; Componente `Accordion` 630532d0→ceea928c; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54; Componente `Chip` e8dd6477→7b4bc821; Componente `ConsentBanner` 96b2177a→c85a1a1f; Componente `Field` d0756c9f→d52ff7b1 → critérios C01, C02, C03"
         },
         {
           "chave": "criterios",
@@ -10043,7 +10043,7 @@
           "chave": "base",
           "rotulo": "Base validada fechada e sem mudança depois (sem ⚠ revalidar)",
           "status": "falha",
-          "detalhe": "a revalidar: Tela `landing-page/LandingInicio` 31f9e429→cfa6bc12; Componente `Accordion` 630532d0→ceea928c; Componente `ActionDock` 8b6041c4→d67f7589"
+          "detalhe": "a revalidar: Tela `landing-page/LandingInicio` 31f9e429→2ac458f5; Componente `Accordion` 630532d0→ceea928c; Componente `ActionDock` 8b6041c4→d67f7589"
         },
         {
           "chave": "execucao",
@@ -10235,7 +10235,7 @@
       "criterios_adiados": {},
       "erros_registro": [],
       "avisos_registro": [
-        "a revalidar: RF `RF-LND-INICIO-003` 8d14d056→3d8a3be2; Tela `landing-page/LandingInicio` 31f9e429→cfa6bc12; Componente `Accordion` 630532d0→ceea928c; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54; Componente `Chip` e8dd6477→7b4bc821; Componente `Field` d0756c9f→d52ff7b1 → critérios C01, C02, C03, C04, C05, C06, C07"
+        "a revalidar: RF `RF-LND-INICIO-003` 8d14d056→3d8a3be2; Tela `landing-page/LandingInicio` 31f9e429→2ac458f5; Componente `Accordion` 630532d0→ceea928c; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54; Componente `Chip` e8dd6477→7b4bc821; Componente `ConsentBanner` 96b2177a→c85a1a1f; Componente `Field` d0756c9f→d52ff7b1 → critérios C01, C02, C03, C04, C05, C06, C07"
       ],
       "testes": {
         "landing-page": [
@@ -10548,7 +10548,7 @@
           "chave": "registro",
           "rotulo": "Registro de validação consistente (`validacao.py verificar`)",
           "status": "aviso",
-          "detalhe": "a revalidar: RF `RF-LND-INICIO-003` 8d14d056→3d8a3be2; Tela `landing-page/LandingInicio` 31f9e429→cfa6bc12; Componente `Accordion` 630532d0→ceea928c; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54; Componente `Chip` e8dd6477→7b4bc821; Componente `Field` d0756c9f→d52ff7b1 → critérios C01, C02, C03, C04, C05, C06, C07"
+          "detalhe": "a revalidar: RF `RF-LND-INICIO-003` 8d14d056→3d8a3be2; Tela `landing-page/LandingInicio` 31f9e429→2ac458f5; Componente `Accordion` 630532d0→ceea928c; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54; Componente `Chip` e8dd6477→7b4bc821; Componente `ConsentBanner` 96b2177a→c85a1a1f; Componente `Field` d0756c9f→d52ff7b1 → critérios C01, C02, C03, C04, C05, C06, C07"
         },
         {
           "chave": "criterios",
@@ -10566,7 +10566,7 @@
           "chave": "base",
           "rotulo": "Base validada fechada e sem mudança depois (sem ⚠ revalidar)",
           "status": "falha",
-          "detalhe": "a revalidar: RF `RF-LND-INICIO-003` 8d14d056→3d8a3be2; Tela `landing-page/LandingInicio` 31f9e429→cfa6bc12; Componente `Accordion` 630532d0→ceea928c"
+          "detalhe": "a revalidar: RF `RF-LND-INICIO-003` 8d14d056→3d8a3be2; Tela `landing-page/LandingInicio` 31f9e429→2ac458f5; Componente `Accordion` 630532d0→ceea928c"
         },
         {
           "chave": "execucao",
@@ -11010,7 +11010,7 @@
       "criterios_adiados": {},
       "erros_registro": [],
       "avisos_registro": [
-        "a revalidar: Tela `landing-page/LandingInicio` 31f9e429→cfa6bc12; Componente `Accordion` 630532d0→ceea928c; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54; Componente `Chip` e8dd6477→7b4bc821; Componente `Field` d0756c9f→d52ff7b1 → critérios C01, C02, C03"
+        "a revalidar: Tela `landing-page/LandingInicio` 31f9e429→2ac458f5; Componente `Accordion` 630532d0→ceea928c; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54; Componente `Chip` e8dd6477→7b4bc821; Componente `ConsentBanner` 96b2177a→c85a1a1f; Componente `Field` d0756c9f→d52ff7b1 → critérios C01, C02, C03"
       ],
       "testes": {
         "landing-page": [
@@ -11201,7 +11201,7 @@
           "chave": "registro",
           "rotulo": "Registro de validação consistente (`validacao.py verificar`)",
           "status": "aviso",
-          "detalhe": "a revalidar: Tela `landing-page/LandingInicio` 31f9e429→cfa6bc12; Componente `Accordion` 630532d0→ceea928c; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54; Componente `Chip` e8dd6477→7b4bc821; Componente `Field` d0756c9f→d52ff7b1 → critérios C01, C02, C03"
+          "detalhe": "a revalidar: Tela `landing-page/LandingInicio` 31f9e429→2ac458f5; Componente `Accordion` 630532d0→ceea928c; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54; Componente `Chip` e8dd6477→7b4bc821; Componente `ConsentBanner` 96b2177a→c85a1a1f; Componente `Field` d0756c9f→d52ff7b1 → critérios C01, C02, C03"
         },
         {
           "chave": "criterios",
@@ -11219,7 +11219,7 @@
           "chave": "base",
           "rotulo": "Base validada fechada e sem mudança depois (sem ⚠ revalidar)",
           "status": "falha",
-          "detalhe": "a revalidar: Tela `landing-page/LandingInicio` 31f9e429→cfa6bc12; Componente `Accordion` 630532d0→ceea928c; Componente `ActionDock` 8b6041c4→d67f7589"
+          "detalhe": "a revalidar: Tela `landing-page/LandingInicio` 31f9e429→2ac458f5; Componente `Accordion` 630532d0→ceea928c; Componente `ActionDock` 8b6041c4→d67f7589"
         },
         {
           "chave": "execucao",
@@ -11417,7 +11417,7 @@
       "criterios_adiados": {},
       "erros_registro": [],
       "avisos_registro": [
-        "a revalidar: Tela `landing-page/LandingInicio` 31f9e429→cfa6bc12; Componente `Accordion` 630532d0→ceea928c; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54; Componente `Chip` e8dd6477→7b4bc821; Componente `Field` d0756c9f→d52ff7b1 → critérios C01, C02, C03, C04"
+        "a revalidar: Tela `landing-page/LandingInicio` 31f9e429→2ac458f5; Componente `Accordion` 630532d0→ceea928c; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54; Componente `Chip` e8dd6477→7b4bc821; Componente `ConsentBanner` 96b2177a→c85a1a1f; Componente `Field` d0756c9f→d52ff7b1 → critérios C01, C02, C03, C04"
       ],
       "testes": {
         "landing-page": [
@@ -11556,7 +11556,7 @@
           "chave": "registro",
           "rotulo": "Registro de validação consistente (`validacao.py verificar`)",
           "status": "aviso",
-          "detalhe": "a revalidar: Tela `landing-page/LandingInicio` 31f9e429→cfa6bc12; Componente `Accordion` 630532d0→ceea928c; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54; Componente `Chip` e8dd6477→7b4bc821; Componente `Field` d0756c9f→d52ff7b1 → critérios C01, C02, C03, C04"
+          "detalhe": "a revalidar: Tela `landing-page/LandingInicio` 31f9e429→2ac458f5; Componente `Accordion` 630532d0→ceea928c; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54; Componente `Chip` e8dd6477→7b4bc821; Componente `ConsentBanner` 96b2177a→c85a1a1f; Componente `Field` d0756c9f→d52ff7b1 → critérios C01, C02, C03, C04"
         },
         {
           "chave": "criterios",
@@ -11574,7 +11574,7 @@
           "chave": "base",
           "rotulo": "Base validada fechada e sem mudança depois (sem ⚠ revalidar)",
           "status": "falha",
-          "detalhe": "a revalidar: Tela `landing-page/LandingInicio` 31f9e429→cfa6bc12; Componente `Accordion` 630532d0→ceea928c; Componente `ActionDock` 8b6041c4→d67f7589"
+          "detalhe": "a revalidar: Tela `landing-page/LandingInicio` 31f9e429→2ac458f5; Componente `Accordion` 630532d0→ceea928c; Componente `ActionDock` 8b6041c4→d67f7589"
         },
         {
           "chave": "execucao",
@@ -11776,7 +11776,7 @@
       "criterios_adiados": {},
       "erros_registro": [],
       "avisos_registro": [
-        "a revalidar: Tela `landing-page/LandingInicio` 31f9e429→cfa6bc12; Componente `Accordion` 630532d0→ceea928c; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54; Componente `Chip` e8dd6477→7b4bc821; Componente `Field` d0756c9f→d52ff7b1 → critérios C01, C02, C03"
+        "a revalidar: Tela `landing-page/LandingInicio` 31f9e429→2ac458f5; Componente `Accordion` 630532d0→ceea928c; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54; Componente `Chip` e8dd6477→7b4bc821; Componente `ConsentBanner` 96b2177a→c85a1a1f; Componente `Field` d0756c9f→d52ff7b1 → critérios C01, C02, C03"
       ],
       "testes": {
         "landing-page": [
@@ -11887,7 +11887,7 @@
           "chave": "registro",
           "rotulo": "Registro de validação consistente (`validacao.py verificar`)",
           "status": "aviso",
-          "detalhe": "a revalidar: Tela `landing-page/LandingInicio` 31f9e429→cfa6bc12; Componente `Accordion` 630532d0→ceea928c; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54; Componente `Chip` e8dd6477→7b4bc821; Componente `Field` d0756c9f→d52ff7b1 → critérios C01, C02, C03"
+          "detalhe": "a revalidar: Tela `landing-page/LandingInicio` 31f9e429→2ac458f5; Componente `Accordion` 630532d0→ceea928c; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54; Componente `Chip` e8dd6477→7b4bc821; Componente `ConsentBanner` 96b2177a→c85a1a1f; Componente `Field` d0756c9f→d52ff7b1 → critérios C01, C02, C03"
         },
         {
           "chave": "criterios",
@@ -11905,7 +11905,7 @@
           "chave": "base",
           "rotulo": "Base validada fechada e sem mudança depois (sem ⚠ revalidar)",
           "status": "falha",
-          "detalhe": "a revalidar: Tela `landing-page/LandingInicio` 31f9e429→cfa6bc12; Componente `Accordion` 630532d0→ceea928c; Componente `ActionDock` 8b6041c4→d67f7589"
+          "detalhe": "a revalidar: Tela `landing-page/LandingInicio` 31f9e429→2ac458f5; Componente `Accordion` 630532d0→ceea928c; Componente `ActionDock` 8b6041c4→d67f7589"
         },
         {
           "chave": "execucao",
@@ -12095,7 +12095,7 @@
       "criterios_adiados": {},
       "erros_registro": [],
       "avisos_registro": [
-        "a revalidar: Tela `landing-page/LandingInicio` 31f9e429→cfa6bc12; Componente `Accordion` 630532d0→ceea928c; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54; Componente `Chip` e8dd6477→7b4bc821; Componente `Field` d0756c9f→d52ff7b1 → critérios C01, C02"
+        "a revalidar: Tela `landing-page/LandingInicio` 31f9e429→2ac458f5; Componente `Accordion` 630532d0→ceea928c; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54; Componente `Chip` e8dd6477→7b4bc821; Componente `ConsentBanner` 96b2177a→c85a1a1f; Componente `Field` d0756c9f→d52ff7b1 → critérios C01, C02"
       ],
       "testes": {
         "landing-page": [
@@ -12178,7 +12178,7 @@
           "chave": "registro",
           "rotulo": "Registro de validação consistente (`validacao.py verificar`)",
           "status": "aviso",
-          "detalhe": "a revalidar: Tela `landing-page/LandingInicio` 31f9e429→cfa6bc12; Componente `Accordion` 630532d0→ceea928c; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54; Componente `Chip` e8dd6477→7b4bc821; Componente `Field` d0756c9f→d52ff7b1 → critérios C01, C02"
+          "detalhe": "a revalidar: Tela `landing-page/LandingInicio` 31f9e429→2ac458f5; Componente `Accordion` 630532d0→ceea928c; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54; Componente `Chip` e8dd6477→7b4bc821; Componente `ConsentBanner` 96b2177a→c85a1a1f; Componente `Field` d0756c9f→d52ff7b1 → critérios C01, C02"
         },
         {
           "chave": "criterios",
@@ -12196,7 +12196,7 @@
           "chave": "base",
           "rotulo": "Base validada fechada e sem mudança depois (sem ⚠ revalidar)",
           "status": "falha",
-          "detalhe": "a revalidar: Tela `landing-page/LandingInicio` 31f9e429→cfa6bc12; Componente `Accordion` 630532d0→ceea928c; Componente `ActionDock` 8b6041c4→d67f7589"
+          "detalhe": "a revalidar: Tela `landing-page/LandingInicio` 31f9e429→2ac458f5; Componente `Accordion` 630532d0→ceea928c; Componente `ActionDock` 8b6041c4→d67f7589"
         },
         {
           "chave": "execucao",
@@ -12332,7 +12332,7 @@
       "criterios_adiados": {},
       "erros_registro": [],
       "avisos_registro": [
-        "a revalidar: RF `RF-LND-INICIO-008` 1179debe→12225434; Tela `landing-page/LandingInicio` 31f9e429→cfa6bc12; Componente `Accordion` 630532d0→ceea928c; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54; Componente `Chip` e8dd6477→7b4bc821; Componente `Field` d0756c9f→d52ff7b1 → critérios C01, C02, C03"
+        "a revalidar: RF `RF-LND-INICIO-008` 1179debe→12225434; Tela `landing-page/LandingInicio` 31f9e429→2ac458f5; Componente `Accordion` 630532d0→ceea928c; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54; Componente `Chip` e8dd6477→7b4bc821; Componente `ConsentBanner` 96b2177a→c85a1a1f; Componente `Field` d0756c9f→d52ff7b1 → critérios C01, C02, C03"
       ],
       "testes": {
         "landing-page": [
@@ -12443,7 +12443,7 @@
           "chave": "registro",
           "rotulo": "Registro de validação consistente (`validacao.py verificar`)",
           "status": "aviso",
-          "detalhe": "a revalidar: RF `RF-LND-INICIO-008` 1179debe→12225434; Tela `landing-page/LandingInicio` 31f9e429→cfa6bc12; Componente `Accordion` 630532d0→ceea928c; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54; Componente `Chip` e8dd6477→7b4bc821; Componente `Field` d0756c9f→d52ff7b1 → critérios C01, C02, C03"
+          "detalhe": "a revalidar: RF `RF-LND-INICIO-008` 1179debe→12225434; Tela `landing-page/LandingInicio` 31f9e429→2ac458f5; Componente `Accordion` 630532d0→ceea928c; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54; Componente `Chip` e8dd6477→7b4bc821; Componente `ConsentBanner` 96b2177a→c85a1a1f; Componente `Field` d0756c9f→d52ff7b1 → critérios C01, C02, C03"
         },
         {
           "chave": "criterios",
@@ -12461,7 +12461,7 @@
           "chave": "base",
           "rotulo": "Base validada fechada e sem mudança depois (sem ⚠ revalidar)",
           "status": "falha",
-          "detalhe": "a revalidar: RF `RF-LND-INICIO-008` 1179debe→12225434; Tela `landing-page/LandingInicio` 31f9e429→cfa6bc12; Componente `Accordion` 630532d0→ceea928c"
+          "detalhe": "a revalidar: RF `RF-LND-INICIO-008` 1179debe→12225434; Tela `landing-page/LandingInicio` 31f9e429→2ac458f5; Componente `Accordion` 630532d0→ceea928c"
         },
         {
           "chave": "execucao",
@@ -12665,7 +12665,7 @@
       "criterios_adiados": {},
       "erros_registro": [],
       "avisos_registro": [
-        "a revalidar: RF `RF-LND-INICIO-009` d0562b6f→e7859d88; Tela `landing-page/LandingInicio` 31f9e429→cfa6bc12; Componente `Accordion` 630532d0→ceea928c; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54; Componente `Chip` e8dd6477→7b4bc821; Componente `Field` d0756c9f→d52ff7b1 → critérios C01, C02, C03"
+        "a revalidar: RF `RF-LND-INICIO-009` d0562b6f→e7859d88; Tela `landing-page/LandingInicio` 31f9e429→2ac458f5; Componente `Accordion` 630532d0→ceea928c; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54; Componente `Chip` e8dd6477→7b4bc821; Componente `ConsentBanner` 96b2177a→c85a1a1f; Componente `Field` d0756c9f→d52ff7b1 → critérios C01, C02, C03"
       ],
       "testes": {
         "landing-page": [
@@ -12766,7 +12766,7 @@
           "chave": "registro",
           "rotulo": "Registro de validação consistente (`validacao.py verificar`)",
           "status": "aviso",
-          "detalhe": "a revalidar: RF `RF-LND-INICIO-009` d0562b6f→e7859d88; Tela `landing-page/LandingInicio` 31f9e429→cfa6bc12; Componente `Accordion` 630532d0→ceea928c; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54; Componente `Chip` e8dd6477→7b4bc821; Componente `Field` d0756c9f→d52ff7b1 → critérios C01, C02, C03"
+          "detalhe": "a revalidar: RF `RF-LND-INICIO-009` d0562b6f→e7859d88; Tela `landing-page/LandingInicio` 31f9e429→2ac458f5; Componente `Accordion` 630532d0→ceea928c; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54; Componente `Chip` e8dd6477→7b4bc821; Componente `ConsentBanner` 96b2177a→c85a1a1f; Componente `Field` d0756c9f→d52ff7b1 → critérios C01, C02, C03"
         },
         {
           "chave": "criterios",
@@ -12784,7 +12784,7 @@
           "chave": "base",
           "rotulo": "Base validada fechada e sem mudança depois (sem ⚠ revalidar)",
           "status": "falha",
-          "detalhe": "a revalidar: RF `RF-LND-INICIO-009` d0562b6f→e7859d88; Tela `landing-page/LandingInicio` 31f9e429→cfa6bc12; Componente `Accordion` 630532d0→ceea928c"
+          "detalhe": "a revalidar: RF `RF-LND-INICIO-009` d0562b6f→e7859d88; Tela `landing-page/LandingInicio` 31f9e429→2ac458f5; Componente `Accordion` 630532d0→ceea928c"
         },
         {
           "chave": "execucao",
@@ -12968,7 +12968,7 @@
       "criterios_adiados": {},
       "erros_registro": [],
       "avisos_registro": [
-        "a revalidar: Tela `landing-page/LandingInicio` 31f9e429→cfa6bc12; Componente `Accordion` 630532d0→ceea928c; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54; Componente `Chip` e8dd6477→7b4bc821; Componente `Field` d0756c9f→d52ff7b1 → critérios C01, C02"
+        "a revalidar: Tela `landing-page/LandingInicio` 31f9e429→2ac458f5; Componente `Accordion` 630532d0→ceea928c; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54; Componente `Chip` e8dd6477→7b4bc821; Componente `ConsentBanner` 96b2177a→c85a1a1f; Componente `Field` d0756c9f→d52ff7b1 → critérios C01, C02"
       ],
       "testes": {
         "landing-page": [
@@ -13061,7 +13061,7 @@
           "chave": "registro",
           "rotulo": "Registro de validação consistente (`validacao.py verificar`)",
           "status": "aviso",
-          "detalhe": "a revalidar: Tela `landing-page/LandingInicio` 31f9e429→cfa6bc12; Componente `Accordion` 630532d0→ceea928c; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54; Componente `Chip` e8dd6477→7b4bc821; Componente `Field` d0756c9f→d52ff7b1 → critérios C01, C02"
+          "detalhe": "a revalidar: Tela `landing-page/LandingInicio` 31f9e429→2ac458f5; Componente `Accordion` 630532d0→ceea928c; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54; Componente `Chip` e8dd6477→7b4bc821; Componente `ConsentBanner` 96b2177a→c85a1a1f; Componente `Field` d0756c9f→d52ff7b1 → critérios C01, C02"
         },
         {
           "chave": "criterios",
@@ -13079,7 +13079,7 @@
           "chave": "base",
           "rotulo": "Base validada fechada e sem mudança depois (sem ⚠ revalidar)",
           "status": "falha",
-          "detalhe": "a revalidar: Tela `landing-page/LandingInicio` 31f9e429→cfa6bc12; Componente `Accordion` 630532d0→ceea928c; Componente `ActionDock` 8b6041c4→d67f7589"
+          "detalhe": "a revalidar: Tela `landing-page/LandingInicio` 31f9e429→2ac458f5; Componente `Accordion` 630532d0→ceea928c; Componente `ActionDock` 8b6041c4→d67f7589"
         },
         {
           "chave": "execucao",
@@ -13208,7 +13208,7 @@
       "criterios_adiados": {},
       "erros_registro": [],
       "avisos_registro": [
-        "a revalidar: RF `RF-LND-INICIO-011` 2ff0b66b→f084c93b; Tela `landing-page/LandingInicio` 31f9e429→cfa6bc12; Tela `landing-page/LandingRecursos` 41ddf95f→086f2f5a; Componente `Accordion` 630532d0→ceea928c; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54; Componente `Chip` e8dd6477→7b4bc821; Componente `Field` d0756c9f→d52ff7b1 → critérios C01, C02, C03"
+        "a revalidar: RF `RF-LND-INICIO-011` 2ff0b66b→f084c93b; Tela `landing-page/LandingInicio` 31f9e429→2ac458f5; Tela `landing-page/LandingRecursos` 41ddf95f→f5b1f47f; Componente `Accordion` 630532d0→ceea928c; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54; Componente `Chip` e8dd6477→7b4bc821; Componente `ConsentBanner` 96b2177a→c85a1a1f; Componente `Field` d0756c9f→d52ff7b1 → critérios C01, C02, C03"
       ],
       "testes": {
         "landing-page": [
@@ -13333,7 +13333,7 @@
           "chave": "registro",
           "rotulo": "Registro de validação consistente (`validacao.py verificar`)",
           "status": "aviso",
-          "detalhe": "a revalidar: RF `RF-LND-INICIO-011` 2ff0b66b→f084c93b; Tela `landing-page/LandingInicio` 31f9e429→cfa6bc12; Tela `landing-page/LandingRecursos` 41ddf95f→086f2f5a; Componente `Accordion` 630532d0→ceea928c; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54; Componente `Chip` e8dd6477→7b4bc821; Componente `Field` d0756c9f→d52ff7b1 → critérios C01, C02, C03"
+          "detalhe": "a revalidar: RF `RF-LND-INICIO-011` 2ff0b66b→f084c93b; Tela `landing-page/LandingInicio` 31f9e429→2ac458f5; Tela `landing-page/LandingRecursos` 41ddf95f→f5b1f47f; Componente `Accordion` 630532d0→ceea928c; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54; Componente `Chip` e8dd6477→7b4bc821; Componente `ConsentBanner` 96b2177a→c85a1a1f; Componente `Field` d0756c9f→d52ff7b1 → critérios C01, C02, C03"
         },
         {
           "chave": "criterios",
@@ -13351,7 +13351,7 @@
           "chave": "base",
           "rotulo": "Base validada fechada e sem mudança depois (sem ⚠ revalidar)",
           "status": "falha",
-          "detalhe": "a revalidar: RF `RF-LND-INICIO-011` 2ff0b66b→f084c93b; Tela `landing-page/LandingInicio` 31f9e429→cfa6bc12; Tela `landing-page/LandingRecursos` 41ddf95f→086f2f5a"
+          "detalhe": "a revalidar: RF `RF-LND-INICIO-011` 2ff0b66b→f084c93b; Tela `landing-page/LandingInicio` 31f9e429→2ac458f5; Tela `landing-page/LandingRecursos` 41ddf95f→f5b1f47f"
         },
         {
           "chave": "execucao",
@@ -13561,12 +13561,16 @@
           "evidencia": "branch `claude/project-thread-u1c1oo`; DIV-175: landing-page 177 testes e `codigo/infra/test/web-origins.test.ts` (regra `404-200` do Amplify); a resposta 404 em dev ainda não foi conferida"
         }
       ],
-      "a_revalidar": null,
+      "a_revalidar": [
+        "landing-page"
+      ],
       "base_adiada": {},
       "adiamentos": [],
       "criterios_adiados": {},
       "erros_registro": [],
-      "avisos_registro": [],
+      "avisos_registro": [
+        "a revalidar: Tela `landing-page/Landing404` 7e46e641→83bf7f99; Componente `ConsentBanner` 96b2177a→c85a1a1f; Fluxo `landing-page/02-cookies-e-idioma` 297cd558→8c37a4cf → critérios C01, C02, C03"
+      ],
       "testes": {
         "landing-page": [
           {
@@ -13695,8 +13699,8 @@
         {
           "chave": "registro",
           "rotulo": "Registro de validação consistente (`validacao.py verificar`)",
-          "status": "ok",
-          "detalhe": "sem erros"
+          "status": "aviso",
+          "detalhe": "a revalidar: Tela `landing-page/Landing404` 7e46e641→83bf7f99; Componente `ConsentBanner` 96b2177a→c85a1a1f; Fluxo `landing-page/02-cookies-e-idioma` 297cd558→8c37a4cf → critérios C01, C02, C03"
         },
         {
           "chave": "criterios",
@@ -13713,8 +13717,8 @@
         {
           "chave": "base",
           "rotulo": "Base validada fechada e sem mudança depois (sem ⚠ revalidar)",
-          "status": "ok",
-          "detalhe": "fechada"
+          "status": "falha",
+          "detalhe": "a revalidar: Tela `landing-page/Landing404` 7e46e641→83bf7f99; Componente `ConsentBanner` 96b2177a→c85a1a1f; Fluxo `landing-page/02-cookies-e-idioma` 297cd558→8c37a4cf"
         },
         {
           "chave": "execucao",
@@ -14244,7 +14248,7 @@
       "criterios_adiados": {},
       "erros_registro": [],
       "avisos_registro": [
-        "a revalidar: Tela `landing-page/LandingRecursos` 41ddf95f→086f2f5a; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54; Componente `Chip` e8dd6477→7b4bc821; Componente `Field` d0756c9f→d52ff7b1 → critérios C01, C02, C03"
+        "a revalidar: Tela `landing-page/LandingRecursos` 41ddf95f→f5b1f47f; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54; Componente `Chip` e8dd6477→7b4bc821; Componente `ConsentBanner` 96b2177a→c85a1a1f; Componente `Field` d0756c9f→d52ff7b1 → critérios C01, C02, C03"
       ],
       "testes": {
         "landing-page": [
@@ -14351,7 +14355,7 @@
           "chave": "registro",
           "rotulo": "Registro de validação consistente (`validacao.py verificar`)",
           "status": "aviso",
-          "detalhe": "a revalidar: Tela `landing-page/LandingRecursos` 41ddf95f→086f2f5a; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54; Componente `Chip` e8dd6477→7b4bc821; Componente `Field` d0756c9f→d52ff7b1 → critérios C01, C02, C03"
+          "detalhe": "a revalidar: Tela `landing-page/LandingRecursos` 41ddf95f→f5b1f47f; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54; Componente `Chip` e8dd6477→7b4bc821; Componente `ConsentBanner` 96b2177a→c85a1a1f; Componente `Field` d0756c9f→d52ff7b1 → critérios C01, C02, C03"
         },
         {
           "chave": "criterios",
@@ -14369,7 +14373,7 @@
           "chave": "base",
           "rotulo": "Base validada fechada e sem mudança depois (sem ⚠ revalidar)",
           "status": "falha",
-          "detalhe": "a revalidar: Tela `landing-page/LandingRecursos` 41ddf95f→086f2f5a; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54"
+          "detalhe": "a revalidar: Tela `landing-page/LandingRecursos` 41ddf95f→f5b1f47f; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54"
         },
         {
           "chave": "execucao",
@@ -14587,7 +14591,7 @@
       "criterios_adiados": {},
       "erros_registro": [],
       "avisos_registro": [
-        "a revalidar: Tela `landing-page/LandingRecursos` 41ddf95f→086f2f5a; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54; Componente `Chip` e8dd6477→7b4bc821; Componente `Field` d0756c9f→d52ff7b1 → critérios C01"
+        "a revalidar: Tela `landing-page/LandingRecursos` 41ddf95f→f5b1f47f; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54; Componente `Chip` e8dd6477→7b4bc821; Componente `ConsentBanner` 96b2177a→c85a1a1f; Componente `Field` d0756c9f→d52ff7b1 → critérios C01"
       ],
       "testes": {
         "landing-page": [
@@ -14648,7 +14652,7 @@
           "chave": "registro",
           "rotulo": "Registro de validação consistente (`validacao.py verificar`)",
           "status": "aviso",
-          "detalhe": "a revalidar: Tela `landing-page/LandingRecursos` 41ddf95f→086f2f5a; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54; Componente `Chip` e8dd6477→7b4bc821; Componente `Field` d0756c9f→d52ff7b1 → critérios C01"
+          "detalhe": "a revalidar: Tela `landing-page/LandingRecursos` 41ddf95f→f5b1f47f; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54; Componente `Chip` e8dd6477→7b4bc821; Componente `ConsentBanner` 96b2177a→c85a1a1f; Componente `Field` d0756c9f→d52ff7b1 → critérios C01"
         },
         {
           "chave": "criterios",
@@ -14666,7 +14670,7 @@
           "chave": "base",
           "rotulo": "Base validada fechada e sem mudança depois (sem ⚠ revalidar)",
           "status": "falha",
-          "detalhe": "a revalidar: Tela `landing-page/LandingRecursos` 41ddf95f→086f2f5a; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54"
+          "detalhe": "a revalidar: Tela `landing-page/LandingRecursos` 41ddf95f→f5b1f47f; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54"
         },
         {
           "chave": "execucao",
@@ -14782,7 +14786,7 @@
       "criterios_adiados": {},
       "erros_registro": [],
       "avisos_registro": [
-        "a revalidar: Tela `landing-page/LandingRecursos` 41ddf95f→086f2f5a; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54; Componente `Chip` e8dd6477→7b4bc821; Componente `Field` d0756c9f→d52ff7b1 → critérios C01, C02, C03"
+        "a revalidar: Tela `landing-page/LandingRecursos` 41ddf95f→f5b1f47f; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54; Componente `Chip` e8dd6477→7b4bc821; Componente `ConsentBanner` 96b2177a→c85a1a1f; Componente `Field` d0756c9f→d52ff7b1 → critérios C01, C02, C03"
       ],
       "testes": {
         "landing-page": [
@@ -14879,7 +14883,7 @@
           "chave": "registro",
           "rotulo": "Registro de validação consistente (`validacao.py verificar`)",
           "status": "aviso",
-          "detalhe": "a revalidar: Tela `landing-page/LandingRecursos` 41ddf95f→086f2f5a; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54; Componente `Chip` e8dd6477→7b4bc821; Componente `Field` d0756c9f→d52ff7b1 → critérios C01, C02, C03"
+          "detalhe": "a revalidar: Tela `landing-page/LandingRecursos` 41ddf95f→f5b1f47f; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54; Componente `Chip` e8dd6477→7b4bc821; Componente `ConsentBanner` 96b2177a→c85a1a1f; Componente `Field` d0756c9f→d52ff7b1 → critérios C01, C02, C03"
         },
         {
           "chave": "criterios",
@@ -14897,7 +14901,7 @@
           "chave": "base",
           "rotulo": "Base validada fechada e sem mudança depois (sem ⚠ revalidar)",
           "status": "falha",
-          "detalhe": "a revalidar: Tela `landing-page/LandingRecursos` 41ddf95f→086f2f5a; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54"
+          "detalhe": "a revalidar: Tela `landing-page/LandingRecursos` 41ddf95f→f5b1f47f; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54"
         },
         {
           "chave": "execucao",
@@ -15067,7 +15071,7 @@
       "criterios_adiados": {},
       "erros_registro": [],
       "avisos_registro": [
-        "a revalidar: Tela `landing-page/LandingRecursos` 41ddf95f→086f2f5a; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54; Componente `Chip` e8dd6477→7b4bc821; Componente `Field` d0756c9f→d52ff7b1 → critérios C01, C02, C03"
+        "a revalidar: Tela `landing-page/LandingRecursos` 41ddf95f→f5b1f47f; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54; Componente `Chip` e8dd6477→7b4bc821; Componente `ConsentBanner` 96b2177a→c85a1a1f; Componente `Field` d0756c9f→d52ff7b1 → critérios C01, C02, C03"
       ],
       "testes": {
         "landing-page": [
@@ -15164,7 +15168,7 @@
           "chave": "registro",
           "rotulo": "Registro de validação consistente (`validacao.py verificar`)",
           "status": "aviso",
-          "detalhe": "a revalidar: Tela `landing-page/LandingRecursos` 41ddf95f→086f2f5a; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54; Componente `Chip` e8dd6477→7b4bc821; Componente `Field` d0756c9f→d52ff7b1 → critérios C01, C02, C03"
+          "detalhe": "a revalidar: Tela `landing-page/LandingRecursos` 41ddf95f→f5b1f47f; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54; Componente `Chip` e8dd6477→7b4bc821; Componente `ConsentBanner` 96b2177a→c85a1a1f; Componente `Field` d0756c9f→d52ff7b1 → critérios C01, C02, C03"
         },
         {
           "chave": "criterios",
@@ -15182,7 +15186,7 @@
           "chave": "base",
           "rotulo": "Base validada fechada e sem mudança depois (sem ⚠ revalidar)",
           "status": "falha",
-          "detalhe": "a revalidar: Tela `landing-page/LandingRecursos` 41ddf95f→086f2f5a; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54"
+          "detalhe": "a revalidar: Tela `landing-page/LandingRecursos` 41ddf95f→f5b1f47f; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54"
         },
         {
           "chave": "execucao",
@@ -15352,7 +15356,7 @@
       "criterios_adiados": {},
       "erros_registro": [],
       "avisos_registro": [
-        "a revalidar: Tela `landing-page/LandingRecursos` 41ddf95f→086f2f5a; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54; Componente `Chip` e8dd6477→7b4bc821; Componente `Field` d0756c9f→d52ff7b1 → critérios C01, C02, C03"
+        "a revalidar: Tela `landing-page/LandingRecursos` 41ddf95f→f5b1f47f; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54; Componente `Chip` e8dd6477→7b4bc821; Componente `ConsentBanner` 96b2177a→c85a1a1f; Componente `Field` d0756c9f→d52ff7b1 → critérios C01, C02, C03"
       ],
       "testes": {
         "landing-page": [
@@ -15449,7 +15453,7 @@
           "chave": "registro",
           "rotulo": "Registro de validação consistente (`validacao.py verificar`)",
           "status": "aviso",
-          "detalhe": "a revalidar: Tela `landing-page/LandingRecursos` 41ddf95f→086f2f5a; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54; Componente `Chip` e8dd6477→7b4bc821; Componente `Field` d0756c9f→d52ff7b1 → critérios C01, C02, C03"
+          "detalhe": "a revalidar: Tela `landing-page/LandingRecursos` 41ddf95f→f5b1f47f; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54; Componente `Chip` e8dd6477→7b4bc821; Componente `ConsentBanner` 96b2177a→c85a1a1f; Componente `Field` d0756c9f→d52ff7b1 → critérios C01, C02, C03"
         },
         {
           "chave": "criterios",
@@ -15467,7 +15471,7 @@
           "chave": "base",
           "rotulo": "Base validada fechada e sem mudança depois (sem ⚠ revalidar)",
           "status": "falha",
-          "detalhe": "a revalidar: Tela `landing-page/LandingRecursos` 41ddf95f→086f2f5a; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54"
+          "detalhe": "a revalidar: Tela `landing-page/LandingRecursos` 41ddf95f→f5b1f47f; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54"
         },
         {
           "chave": "execucao",
@@ -15681,7 +15685,7 @@
       "criterios_adiados": {},
       "erros_registro": [],
       "avisos_registro": [
-        "a revalidar: Tela `landing-page/LandingRecursos` 41ddf95f→086f2f5a; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54; Componente `Chip` e8dd6477→7b4bc821; Componente `Field` d0756c9f→d52ff7b1 → critérios C01, C02"
+        "a revalidar: Tela `landing-page/LandingRecursos` 41ddf95f→f5b1f47f; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54; Componente `Chip` e8dd6477→7b4bc821; Componente `ConsentBanner` 96b2177a→c85a1a1f; Componente `Field` d0756c9f→d52ff7b1 → critérios C01, C02"
       ],
       "testes": {
         "landing-page": [
@@ -15788,7 +15792,7 @@
           "chave": "registro",
           "rotulo": "Registro de validação consistente (`validacao.py verificar`)",
           "status": "aviso",
-          "detalhe": "a revalidar: Tela `landing-page/LandingRecursos` 41ddf95f→086f2f5a; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54; Componente `Chip` e8dd6477→7b4bc821; Componente `Field` d0756c9f→d52ff7b1 → critérios C01, C02"
+          "detalhe": "a revalidar: Tela `landing-page/LandingRecursos` 41ddf95f→f5b1f47f; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54; Componente `Chip` e8dd6477→7b4bc821; Componente `ConsentBanner` 96b2177a→c85a1a1f; Componente `Field` d0756c9f→d52ff7b1 → critérios C01, C02"
         },
         {
           "chave": "criterios",
@@ -15806,7 +15810,7 @@
           "chave": "base",
           "rotulo": "Base validada fechada e sem mudança depois (sem ⚠ revalidar)",
           "status": "falha",
-          "detalhe": "a revalidar: Tela `landing-page/LandingRecursos` 41ddf95f→086f2f5a; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54"
+          "detalhe": "a revalidar: Tela `landing-page/LandingRecursos` 41ddf95f→f5b1f47f; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Card` b0220584→45548f54"
         },
         {
           "chave": "execucao",
@@ -15978,8 +15982,8 @@
       },
       "registro": {
         "rotulo": "Registro de validação consistente (`validacao.py verificar`)",
-        "ok": 3,
-        "aviso": 39,
+        "ok": 2,
+        "aviso": 40,
         "falha": 0,
         "na": 0,
         "adiado": 0
@@ -16002,9 +16006,9 @@
       },
       "base": {
         "rotulo": "Base validada fechada e sem mudança depois (sem ⚠ revalidar)",
-        "ok": 1,
+        "ok": 0,
         "aviso": 2,
-        "falha": 39,
+        "falha": 40,
         "na": 0,
         "adiado": 0
       },
@@ -16518,9 +16522,9 @@
       "tema": "claro",
       "descricao": "Endereço inexistente",
       "roteiro": "pagina-nao-encontrada",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3300: servidor desta worktree (pid 828)",
-      "sha": "470c76ed2",
-      "capturado_em": "2026-12-23T18:38:42",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3300: servidor desta worktree (pid 19085)",
+      "sha": "44e137e04",
+      "capturado_em": "2026-12-23T18:44:16",
       "origem": "playwright"
     },
     {
@@ -16540,9 +16544,9 @@
       "tema": "claro",
       "descricao": "Endereço inexistente sem prefixo: 404 em en-US",
       "roteiro": "pagina-nao-encontrada-en-us",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3300: servidor desta worktree (pid 828)",
-      "sha": "470c76ed2",
-      "capturado_em": "2026-12-23T18:38:47",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3300: servidor desta worktree (pid 19085)",
+      "sha": "44e137e04",
+      "capturado_em": "2026-12-23T18:44:21",
       "origem": "playwright"
     },
     {
@@ -16562,9 +16566,9 @@
       "tema": "claro",
       "descricao": "Endereço inexistente sem prefixo: 404 em en-US",
       "roteiro": "pagina-nao-encontrada-en-us",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3300: servidor desta worktree (pid 828)",
-      "sha": "470c76ed2",
-      "capturado_em": "2026-12-23T18:38:50",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3300: servidor desta worktree (pid 19085)",
+      "sha": "44e137e04",
+      "capturado_em": "2026-12-23T18:44:23",
       "origem": "playwright"
     },
     {
@@ -16584,9 +16588,9 @@
       "tema": "claro",
       "descricao": "Endereço inexistente",
       "roteiro": "pagina-nao-encontrada",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3300: servidor desta worktree (pid 828)",
-      "sha": "470c76ed2",
-      "capturado_em": "2026-12-23T18:38:45",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3300: servidor desta worktree (pid 19085)",
+      "sha": "44e137e04",
+      "capturado_em": "2026-12-23T18:44:18",
       "origem": "playwright"
     },
     {
@@ -16604,9 +16608,9 @@
       "tema": "claro",
       "descricao": "Como excluir a conta e os dados",
       "roteiro": "excluir-conta",
-      "dados": "landing local com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "53b7072",
-      "capturado_em": "2026-12-11T12:40:37",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3300: servidor desta worktree (pid 19085)",
+      "sha": "44e137e04",
+      "capturado_em": "2026-12-23T18:44:11",
       "origem": "playwright"
     },
     {
@@ -16624,9 +16628,9 @@
       "tema": "claro",
       "descricao": "Como excluir a conta e os dados",
       "roteiro": "excluir-conta",
-      "dados": "landing local com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "53b7072",
-      "capturado_em": "2026-12-11T12:40:39",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3300: servidor desta worktree (pid 19085)",
+      "sha": "44e137e04",
+      "capturado_em": "2026-12-23T18:44:13",
       "origem": "playwright"
     },
     {
@@ -16644,9 +16648,9 @@
       "tema": "claro",
       "descricao": "Primeira visita: aviso de cookies aberto",
       "roteiro": "inicio-consentimento",
-      "dados": "landing local com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "53b7072",
-      "capturado_em": "2026-12-11T12:39:55",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3300: servidor desta worktree (pid 19085)",
+      "sha": "023c8d5bb",
+      "capturado_em": "2026-12-23T18:47:09",
       "origem": "playwright"
     },
     {
@@ -16664,9 +16668,9 @@
       "tema": "claro",
       "descricao": "Primeira visita: aviso de cookies aberto",
       "roteiro": "inicio-consentimento",
-      "dados": "landing local com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "53b7072",
-      "capturado_em": "2026-12-11T12:39:58",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3300: servidor desta worktree (pid 19085)",
+      "sha": "023c8d5bb",
+      "capturado_em": "2026-12-23T18:47:12",
       "origem": "playwright"
     },
     {
@@ -16684,9 +16688,9 @@
       "tema": "claro",
       "descricao": "Página inicial em en-US (idioma primário)",
       "roteiro": "inicio-en-us",
-      "dados": "landing local com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "53b7072",
-      "capturado_em": "2026-12-11T12:40:16",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3300: servidor desta worktree (pid 19085)",
+      "sha": "44e137e04",
+      "capturado_em": "2026-12-23T18:43:50",
       "origem": "playwright"
     },
     {
@@ -16704,9 +16708,9 @@
       "tema": "claro",
       "descricao": "Página inicial em en-US (idioma primário)",
       "roteiro": "inicio-en-us",
-      "dados": "landing local com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "53b7072",
-      "capturado_em": "2026-12-11T12:40:18",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3300: servidor desta worktree (pid 19085)",
+      "sha": "44e137e04",
+      "capturado_em": "2026-12-23T18:43:53",
       "origem": "playwright"
     },
     {
@@ -16740,9 +16744,9 @@
       "tema": "claro",
       "descricao": "Página inicial em pt-BR no modo lista de espera (estado de lançamento)",
       "roteiro": "inicio-lista-de-espera",
-      "dados": "landing local com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "53b7072",
-      "capturado_em": "2026-12-11T12:39:45",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3300: servidor desta worktree (pid 19085)",
+      "sha": "44e137e04",
+      "capturado_em": "2026-12-23T18:43:17",
       "origem": "playwright"
     },
     {
@@ -16776,9 +16780,9 @@
       "tema": "claro",
       "descricao": "Página inicial em pt-BR no modo lista de espera (estado de lançamento)",
       "roteiro": "inicio-lista-de-espera",
-      "dados": "landing local com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "53b7072",
-      "capturado_em": "2026-12-11T12:39:50",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3300: servidor desta worktree (pid 19085)",
+      "sha": "44e137e04",
+      "capturado_em": "2026-12-23T18:43:22",
       "origem": "playwright"
     },
     {
@@ -16812,9 +16816,9 @@
       "tema": "claro",
       "descricao": "Página inicial em pt-BR no modo lista de espera (estado de lançamento)",
       "roteiro": "inicio-lista-de-espera",
-      "dados": "landing local com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "53b7072",
-      "capturado_em": "2026-12-11T12:39:52",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3300: servidor desta worktree (pid 19085)",
+      "sha": "44e137e04",
+      "capturado_em": "2026-12-23T18:43:25",
       "origem": "playwright"
     },
     {
@@ -16848,9 +16852,9 @@
       "tema": "claro",
       "descricao": "Página inicial em pt-BR no modo lista de espera (estado de lançamento)",
       "roteiro": "inicio-lista-de-espera",
-      "dados": "landing local com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "53b7072",
-      "capturado_em": "2026-12-11T12:39:47",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3300: servidor desta worktree (pid 19085)",
+      "sha": "44e137e04",
+      "capturado_em": "2026-12-23T18:43:20",
       "origem": "playwright"
     },
     {
@@ -16868,9 +16872,9 @@
       "tema": "claro",
       "descricao": "Painel de preferências aberto pelo rodapé, depois de aceitar a análise",
       "roteiro": "inicio-preferencias",
-      "dados": "landing local com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "53b7072",
-      "capturado_em": "2026-12-11T12:40:01",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3300: servidor desta worktree (pid 19085)",
+      "sha": "44e137e04",
+      "capturado_em": "2026-12-23T18:43:33",
       "origem": "playwright"
     },
     {
@@ -16888,9 +16892,9 @@
       "tema": "claro",
       "descricao": "Painel de preferências aberto pelo rodapé, depois de aceitar a análise",
       "roteiro": "inicio-preferencias",
-      "dados": "landing local com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "53b7072",
-      "capturado_em": "2026-12-11T12:40:04",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3300: servidor desta worktree (pid 19085)",
+      "sha": "44e137e04",
+      "capturado_em": "2026-12-23T18:43:37",
       "origem": "playwright"
     },
     {
@@ -16908,9 +16912,9 @@
       "tema": "claro",
       "descricao": "Página completa depois de recusar a medição",
       "roteiro": "inicio-recusado",
-      "dados": "landing local com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "53b7072",
-      "capturado_em": "2026-12-11T12:40:06",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3300: servidor desta worktree (pid 19085)",
+      "sha": "44e137e04",
+      "capturado_em": "2026-12-23T18:43:39",
       "origem": "playwright"
     },
     {
@@ -16928,9 +16932,9 @@
       "tema": "claro",
       "descricao": "Página completa depois de recusar a medição",
       "roteiro": "inicio-recusado",
-      "dados": "landing local com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "53b7072",
-      "capturado_em": "2026-12-11T12:40:09",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3300: servidor desta worktree (pid 19085)",
+      "sha": "44e137e04",
+      "capturado_em": "2026-12-23T18:43:42",
       "origem": "playwright"
     },
     {
@@ -16947,9 +16951,9 @@
       "tema": "claro",
       "descricao": "Navegador em português abrindo a página en-US: faixa \"Ver em português?\"",
       "roteiro": "inicio-sugestao-idioma",
-      "dados": "landing local com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "53b7072",
-      "capturado_em": "2026-12-11T12:40:11",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3300: servidor desta worktree (pid 19085)",
+      "sha": "44e137e04",
+      "capturado_em": "2026-12-23T18:43:45",
       "origem": "playwright"
     },
     {
@@ -16966,9 +16970,9 @@
       "tema": "claro",
       "descricao": "Navegador em português abrindo a página en-US: faixa \"Ver em português?\"",
       "roteiro": "inicio-sugestao-idioma",
-      "dados": "landing local com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "53b7072",
-      "capturado_em": "2026-12-11T12:40:13",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3300: servidor desta worktree (pid 19085)",
+      "sha": "44e137e04",
+      "capturado_em": "2026-12-23T18:43:47",
       "origem": "playwright"
     },
     {
@@ -16985,9 +16989,9 @@
       "tema": "claro",
       "descricao": "Link de confirmação aberto no prazo (token simulado válido)",
       "roteiro": "espera-confirmado",
-      "dados": "landing local com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "53b7072",
-      "capturado_em": "2026-12-11T12:40:45",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3300: servidor desta worktree (pid 19085)",
+      "sha": "44e137e04",
+      "capturado_em": "2026-12-23T18:44:26",
       "origem": "playwright"
     },
     {
@@ -17004,9 +17008,9 @@
       "tema": "claro",
       "descricao": "Link de confirmação aberto no prazo (token simulado válido)",
       "roteiro": "espera-confirmado",
-      "dados": "landing local com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "53b7072",
-      "capturado_em": "2026-12-11T12:40:48",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3300: servidor desta worktree (pid 19085)",
+      "sha": "44e137e04",
+      "capturado_em": "2026-12-23T18:44:28",
       "origem": "playwright"
     },
     {
@@ -17025,9 +17029,9 @@
       "tema": "claro",
       "descricao": "Link de confirmação vencido: inscrever de novo",
       "roteiro": "espera-link-expirado",
-      "dados": "landing local com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "53b7072",
-      "capturado_em": "2026-12-11T12:40:50",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3300: servidor desta worktree (pid 19085)",
+      "sha": "44e137e04",
+      "capturado_em": "2026-12-23T18:44:31",
       "origem": "playwright"
     },
     {
@@ -17046,9 +17050,9 @@
       "tema": "claro",
       "descricao": "Link de confirmação vencido: inscrever de novo",
       "roteiro": "espera-link-expirado",
-      "dados": "landing local com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "53b7072",
-      "capturado_em": "2026-12-11T12:40:53",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3300: servidor desta worktree (pid 19085)",
+      "sha": "44e137e04",
+      "capturado_em": "2026-12-23T18:44:33",
       "origem": "playwright"
     },
     {
@@ -17065,9 +17069,9 @@
       "tema": "claro",
       "descricao": "Saída da lista pelo link do e-mail",
       "roteiro": "espera-saiu-da-lista",
-      "dados": "landing local com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "53b7072",
-      "capturado_em": "2026-12-11T12:40:55",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3300: servidor desta worktree (pid 19085)",
+      "sha": "023c8d5bb",
+      "capturado_em": "2026-12-23T18:47:14",
       "origem": "playwright"
     },
     {
@@ -17084,9 +17088,9 @@
       "tema": "claro",
       "descricao": "Saída da lista pelo link do e-mail",
       "roteiro": "espera-saiu-da-lista",
-      "dados": "landing local com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "53b7072",
-      "capturado_em": "2026-12-11T12:40:58",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3300: servidor desta worktree (pid 19085)",
+      "sha": "023c8d5bb",
+      "capturado_em": "2026-12-23T18:47:17",
       "origem": "playwright"
     },
     {
@@ -17105,9 +17109,9 @@
       "tema": "claro",
       "descricao": "Política de privacidade",
       "roteiro": "privacidade",
-      "dados": "landing local com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "53b7072",
-      "capturado_em": "2026-12-11T12:40:25",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3300: servidor desta worktree (pid 19085)",
+      "sha": "44e137e04",
+      "capturado_em": "2026-12-23T18:44:01",
       "origem": "playwright"
     },
     {
@@ -17126,9 +17130,9 @@
       "tema": "claro",
       "descricao": "Política de privacidade",
       "roteiro": "privacidade",
-      "dados": "landing local com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "53b7072",
-      "capturado_em": "2026-12-11T12:40:28",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3300: servidor desta worktree (pid 19085)",
+      "sha": "44e137e04",
+      "capturado_em": "2026-12-23T18:44:03",
       "origem": "playwright"
     },
     {
@@ -17147,9 +17151,9 @@
       "tema": "claro",
       "descricao": "Termos de uso",
       "roteiro": "termos",
-      "dados": "landing local com adaptadores simulados (dev.fakeAdapters) · localhost:3300: servidor desta worktree (pid 98837)",
-      "sha": "e8cced1a1",
-      "capturado_em": "2026-12-17T00:21:19",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3300: servidor desta worktree (pid 19085)",
+      "sha": "44e137e04",
+      "capturado_em": "2026-12-23T18:44:06",
       "origem": "playwright"
     },
     {
@@ -17168,9 +17172,9 @@
       "tema": "claro",
       "descricao": "Termos de uso",
       "roteiro": "termos",
-      "dados": "landing local com adaptadores simulados (dev.fakeAdapters) · localhost:3300: servidor desta worktree (pid 98837)",
-      "sha": "e8cced1a1",
-      "capturado_em": "2026-12-17T00:21:21",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3300: servidor desta worktree (pid 19085)",
+      "sha": "44e137e04",
+      "capturado_em": "2026-12-23T18:44:08",
       "origem": "playwright"
     },
     {
@@ -17196,9 +17200,9 @@
       "tema": "claro",
       "descricao": "Página de recursos no modo lista de espera",
       "roteiro": "recursos",
-      "dados": "landing local com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "53b7072",
-      "capturado_em": "2026-12-11T12:40:20",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3300: servidor desta worktree (pid 19085)",
+      "sha": "44e137e04",
+      "capturado_em": "2026-12-23T18:43:55",
       "origem": "playwright"
     },
     {
@@ -17224,9 +17228,9 @@
       "tema": "claro",
       "descricao": "Página de recursos no modo lista de espera",
       "roteiro": "recursos",
-      "dados": "landing local com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "53b7072",
-      "capturado_em": "2026-12-11T12:40:23",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3300: servidor desta worktree (pid 19085)",
+      "sha": "44e137e04",
+      "capturado_em": "2026-12-23T18:43:58",
       "origem": "playwright"
     }
   ],
@@ -17235,7 +17239,7 @@
     "modulo": "06-landing-page",
     "limiar": 0.95,
     "metodo": "imagens com desfoque leve; só regiões com conteúdo (fundo liso igual nas duas é ignorado); nota = 0,5 × estrutura (SSIM da luminância, alinhamento vertical) + 0,3 × layout (cobertura das áreas com conteúdo) + 0,2 × cor (histogramas RGB); divergência localizada = bloco ≥ 2% da tela com componente a mais, faltando ou fundo de outro tom",
-    "atualizado": "2026-12-23T18:39:00",
+    "atualizado": "2026-12-23T18:47:28",
     "comparacoes": [
       {
         "arquivo": "web-espera-confirmado-compact.png",
@@ -17246,19 +17250,19 @@
         "tamanho": "compact",
         "tema": "claro",
         "prototipo": "05-design/telas/3-aprovado/landing-page/LandingListaDeEspera/LandingListaDeEspera.dc.html",
-        "prototipo_img": "proto-LandingListaDeEspera-confirmado-compact-light.png",
+        "prototipo_img": "proto-LandingListaDeEspera-confirmado-compact-light-web.png",
         "diff_img": "diff-web-espera-confirmado-compact.png",
         "ssim": 1,
         "layout": 1,
         "cor": 1,
-        "conteudo": 0.5798,
+        "conteudo": 0.5831,
         "aderencia": 1,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "53b7072",
-        "comparado_em": "2026-12-11T17:41:44"
+        "sha": "44e137e04",
+        "comparado_em": "2026-12-23T18:45:36"
       },
       {
         "arquivo": "web-espera-confirmado-large.png",
@@ -17269,19 +17273,19 @@
         "tamanho": "large",
         "tema": "claro",
         "prototipo": "05-design/telas/3-aprovado/landing-page/LandingListaDeEspera/LandingListaDeEspera.dc.html",
-        "prototipo_img": "proto-LandingListaDeEspera-confirmado-large-light.png",
+        "prototipo_img": "proto-LandingListaDeEspera-confirmado-large-light-web.png",
         "diff_img": "diff-web-espera-confirmado-large.png",
         "ssim": 1,
         "layout": 1,
         "cor": 1,
-        "conteudo": 0.3339,
+        "conteudo": 0.3341,
         "aderencia": 1,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "53b7072",
-        "comparado_em": "2026-12-11T17:41:46"
+        "sha": "44e137e04",
+        "comparado_em": "2026-12-23T18:45:39"
       },
       {
         "arquivo": "web-espera-link-expirado-compact.png",
@@ -17292,19 +17296,19 @@
         "tamanho": "compact",
         "tema": "claro",
         "prototipo": "05-design/telas/3-aprovado/landing-page/LandingListaDeEspera/LandingListaDeEspera.dc.html",
-        "prototipo_img": "proto-LandingListaDeEspera-link-expirado-compact-light.png",
+        "prototipo_img": "proto-LandingListaDeEspera-link-expirado-compact-light-web.png",
         "diff_img": "diff-web-espera-link-expirado-compact.png",
         "ssim": 1,
         "layout": 1,
         "cor": 1,
-        "conteudo": 0.5691,
+        "conteudo": 0.5713,
         "aderencia": 1,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "53b7072",
-        "comparado_em": "2026-12-11T17:41:48"
+        "sha": "44e137e04",
+        "comparado_em": "2026-12-23T18:45:41"
       },
       {
         "arquivo": "web-espera-link-expirado-large.png",
@@ -17315,19 +17319,19 @@
         "tamanho": "large",
         "tema": "claro",
         "prototipo": "05-design/telas/3-aprovado/landing-page/LandingListaDeEspera/LandingListaDeEspera.dc.html",
-        "prototipo_img": "proto-LandingListaDeEspera-link-expirado-large-light.png",
+        "prototipo_img": "proto-LandingListaDeEspera-link-expirado-large-light-web.png",
         "diff_img": "diff-web-espera-link-expirado-large.png",
         "ssim": 1,
         "layout": 1,
         "cor": 1,
-        "conteudo": 0.3071,
+        "conteudo": 0.3072,
         "aderencia": 1,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "53b7072",
-        "comparado_em": "2026-12-11T17:41:50"
+        "sha": "44e137e04",
+        "comparado_em": "2026-12-23T18:45:43"
       },
       {
         "arquivo": "web-espera-saiu-da-lista-compact.png",
@@ -17338,19 +17342,19 @@
         "tamanho": "compact",
         "tema": "claro",
         "prototipo": "05-design/telas/3-aprovado/landing-page/LandingListaDeEspera/LandingListaDeEspera.dc.html",
-        "prototipo_img": "proto-LandingListaDeEspera-saiu-da-lista-compact-light.png",
+        "prototipo_img": "proto-LandingListaDeEspera-saiu-da-lista-compact-light-web.png",
         "diff_img": "diff-web-espera-saiu-da-lista-compact.png",
         "ssim": 1,
         "layout": 1,
         "cor": 1,
-        "conteudo": 0.5636,
+        "conteudo": 0.5634,
         "aderencia": 1,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "53b7072",
-        "comparado_em": "2026-12-11T17:41:52"
+        "sha": "023c8d5bb",
+        "comparado_em": "2026-12-23T18:47:26"
       },
       {
         "arquivo": "web-espera-saiu-da-lista-large.png",
@@ -17361,19 +17365,19 @@
         "tamanho": "large",
         "tema": "claro",
         "prototipo": "05-design/telas/3-aprovado/landing-page/LandingListaDeEspera/LandingListaDeEspera.dc.html",
-        "prototipo_img": "proto-LandingListaDeEspera-saiu-da-lista-large-light.png",
+        "prototipo_img": "proto-LandingListaDeEspera-saiu-da-lista-large-light-web.png",
         "diff_img": "diff-web-espera-saiu-da-lista-large.png",
         "ssim": 1,
         "layout": 1,
         "cor": 1,
-        "conteudo": 0.34,
+        "conteudo": 0.3408,
         "aderencia": 1,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "53b7072",
-        "comparado_em": "2026-12-11T17:41:54"
+        "sha": "023c8d5bb",
+        "comparado_em": "2026-12-23T18:47:28"
       },
       {
         "arquivo": "web-excluir-conta-compact.png",
@@ -17384,19 +17388,19 @@
         "tamanho": "compact",
         "tema": "claro",
         "prototipo": "05-design/telas/3-aprovado/landing-page/LandingExcluirConta/LandingExcluirConta.dc.html",
-        "prototipo_img": "proto-LandingExcluirConta-padrao-compact-light.png",
+        "prototipo_img": "proto-LandingExcluirConta-padrao-compact-light-web.png",
         "diff_img": "diff-web-excluir-conta-compact.png",
         "ssim": 1,
         "layout": 1,
         "cor": 1,
-        "conteudo": 0.6476,
+        "conteudo": 0.6483,
         "aderencia": 1,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "53b7072",
-        "comparado_em": "2026-12-11T17:41:07"
+        "sha": "44e137e04",
+        "comparado_em": "2026-12-23T18:44:51"
       },
       {
         "arquivo": "web-excluir-conta-large.png",
@@ -17407,19 +17411,19 @@
         "tamanho": "large",
         "tema": "claro",
         "prototipo": "05-design/telas/3-aprovado/landing-page/LandingExcluirConta/LandingExcluirConta.dc.html",
-        "prototipo_img": "proto-LandingExcluirConta-padrao-large-light.png",
+        "prototipo_img": "proto-LandingExcluirConta-padrao-large-light-web.png",
         "diff_img": "diff-web-excluir-conta-large.png",
         "ssim": 1,
         "layout": 1,
         "cor": 1,
-        "conteudo": 0.3548,
+        "conteudo": 0.3552,
         "aderencia": 1,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "53b7072",
-        "comparado_em": "2026-12-11T17:41:09"
+        "sha": "44e137e04",
+        "comparado_em": "2026-12-23T18:44:53"
       },
       {
         "arquivo": "web-inicio-consentimento-compact.png",
@@ -17430,19 +17434,19 @@
         "tamanho": "compact",
         "tema": "claro",
         "prototipo": "05-design/telas/3-aprovado/landing-page/LandingInicio/LandingInicio.dc.html",
-        "prototipo_img": "proto-LandingInicio-consentimento-compact-light.png",
+        "prototipo_img": "proto-LandingInicio-consentimento-compact-light-web.png",
         "diff_img": "diff-web-inicio-consentimento-compact.png",
-        "ssim": 0.9708,
-        "layout": 0.9988,
-        "cor": 0.9962,
-        "conteudo": 0.7026,
-        "aderencia": 0.9843,
+        "ssim": 0.9988,
+        "layout": 1,
+        "cor": 0.9998,
+        "conteudo": 0.6915,
+        "aderencia": 0.9994,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "53b7072",
-        "comparado_em": "2026-12-11T17:41:11"
+        "sha": "023c8d5bb",
+        "comparado_em": "2026-12-23T18:47:20"
       },
       {
         "arquivo": "web-inicio-consentimento-large.png",
@@ -17453,19 +17457,19 @@
         "tamanho": "large",
         "tema": "claro",
         "prototipo": "05-design/telas/3-aprovado/landing-page/LandingInicio/LandingInicio.dc.html",
-        "prototipo_img": "proto-LandingInicio-consentimento-large-light.png",
+        "prototipo_img": "proto-LandingInicio-consentimento-large-light-web.png",
         "diff_img": "diff-web-inicio-consentimento-large.png",
-        "ssim": 0.9912,
-        "layout": 0.9999,
-        "cor": 0.999,
-        "conteudo": 0.3802,
-        "aderencia": 0.9954,
+        "ssim": 0.9991,
+        "layout": 1,
+        "cor": 0.9999,
+        "conteudo": 0.3836,
+        "aderencia": 0.9995,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "53b7072",
-        "comparado_em": "2026-12-11T17:41:13"
+        "sha": "023c8d5bb",
+        "comparado_em": "2026-12-23T18:47:24"
       },
       {
         "arquivo": "web-inicio-en-us-compact.png",
@@ -17476,19 +17480,19 @@
         "tamanho": "compact",
         "tema": "claro",
         "prototipo": "05-design/telas/3-aprovado/landing-page/LandingInicio/LandingInicio.dc.html",
-        "prototipo_img": "proto-LandingInicio-en-US-compact-light.png",
+        "prototipo_img": "proto-LandingInicio-en-US-compact-light-web.png",
         "diff_img": "diff-web-inicio-en-us-compact.png",
         "ssim": 0.9987,
         "layout": 1,
-        "cor": 0.9998,
-        "conteudo": 0.6824,
+        "cor": 0.9997,
+        "conteudo": 0.683,
         "aderencia": 0.9993,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "53b7072",
-        "comparado_em": "2026-12-11T17:41:16"
+        "sha": "44e137e04",
+        "comparado_em": "2026-12-23T18:45:02"
       },
       {
         "arquivo": "web-inicio-en-us-large.png",
@@ -17499,19 +17503,19 @@
         "tamanho": "large",
         "tema": "claro",
         "prototipo": "05-design/telas/3-aprovado/landing-page/LandingInicio/LandingInicio.dc.html",
-        "prototipo_img": "proto-LandingInicio-en-US-large-light.png",
+        "prototipo_img": "proto-LandingInicio-en-US-large-light-web.png",
         "diff_img": "diff-web-inicio-en-us-large.png",
         "ssim": 0.9989,
         "layout": 1,
         "cor": 0.9998,
-        "conteudo": 0.3707,
+        "conteudo": 0.3711,
         "aderencia": 0.9994,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "53b7072",
-        "comparado_em": "2026-12-11T17:41:18"
+        "sha": "44e137e04",
+        "comparado_em": "2026-12-23T18:45:05"
       },
       {
         "arquivo": "web-inicio-lista-de-espera-compact.png",
@@ -17522,19 +17526,19 @@
         "tamanho": "compact",
         "tema": "claro",
         "prototipo": "05-design/telas/3-aprovado/landing-page/LandingInicio/LandingInicio.dc.html",
-        "prototipo_img": "proto-LandingInicio-lista-de-espera-compact-light.png",
+        "prototipo_img": "proto-LandingInicio-lista-de-espera-compact-light-web.png",
         "diff_img": "diff-web-inicio-lista-de-espera-compact.png",
         "ssim": 0.9988,
         "layout": 1,
         "cor": 0.9998,
-        "conteudo": 0.6953,
+        "conteudo": 0.6962,
         "aderencia": 0.9994,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "53b7072",
-        "comparado_em": "2026-12-11T17:41:20"
+        "sha": "44e137e04",
+        "comparado_em": "2026-12-23T18:45:08"
       },
       {
         "arquivo": "web-inicio-lista-de-espera-expanded.png",
@@ -17545,19 +17549,19 @@
         "tamanho": "expanded",
         "tema": "claro",
         "prototipo": "05-design/telas/3-aprovado/landing-page/LandingInicio/LandingInicio.dc.html",
-        "prototipo_img": "proto-LandingInicio-lista-de-espera-expanded-light.png",
+        "prototipo_img": "proto-LandingInicio-lista-de-espera-expanded-light-web.png",
         "diff_img": "diff-web-inicio-lista-de-espera-expanded.png",
         "ssim": 0.9989,
         "layout": 1,
         "cor": 0.9998,
-        "conteudo": 0.4956,
+        "conteudo": 0.4961,
         "aderencia": 0.9994,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "53b7072",
-        "comparado_em": "2026-12-11T17:41:22"
+        "sha": "44e137e04",
+        "comparado_em": "2026-12-23T18:45:11"
       },
       {
         "arquivo": "web-inicio-lista-de-espera-large.png",
@@ -17568,19 +17572,19 @@
         "tamanho": "large",
         "tema": "claro",
         "prototipo": "05-design/telas/3-aprovado/landing-page/LandingInicio/LandingInicio.dc.html",
-        "prototipo_img": "proto-LandingInicio-lista-de-espera-large-light.png",
+        "prototipo_img": "proto-LandingInicio-lista-de-espera-large-light-web.png",
         "diff_img": "diff-web-inicio-lista-de-espera-large.png",
-        "ssim": 0.999,
+        "ssim": 0.9991,
         "layout": 1,
         "cor": 0.9999,
-        "conteudo": 0.376,
+        "conteudo": 0.3765,
         "aderencia": 0.9995,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "53b7072",
-        "comparado_em": "2026-12-11T17:41:25"
+        "sha": "44e137e04",
+        "comparado_em": "2026-12-23T18:45:14"
       },
       {
         "arquivo": "web-inicio-lista-de-espera-medium.png",
@@ -17591,19 +17595,19 @@
         "tamanho": "medium",
         "tema": "claro",
         "prototipo": "05-design/telas/3-aprovado/landing-page/LandingInicio/LandingInicio.dc.html",
-        "prototipo_img": "proto-LandingInicio-lista-de-espera-medium-light.png",
+        "prototipo_img": "proto-LandingInicio-lista-de-espera-medium-light-web.png",
         "diff_img": "diff-web-inicio-lista-de-espera-medium.png",
         "ssim": 0.9989,
         "layout": 1,
         "cor": 0.9998,
-        "conteudo": 0.5789,
+        "conteudo": 0.5799,
         "aderencia": 0.9994,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "53b7072",
-        "comparado_em": "2026-12-11T17:41:28"
+        "sha": "44e137e04",
+        "comparado_em": "2026-12-23T18:45:17"
       },
       {
         "arquivo": "web-inicio-preferencias-compact.png",
@@ -17614,19 +17618,19 @@
         "tamanho": "compact",
         "tema": "claro",
         "prototipo": "05-design/telas/3-aprovado/landing-page/LandingInicio/LandingInicio.dc.html",
-        "prototipo_img": "proto-LandingInicio-preferencias-compact-light.png",
+        "prototipo_img": "proto-LandingInicio-preferencias-compact-light-web.png",
         "diff_img": "diff-web-inicio-preferencias-compact.png",
-        "ssim": 0.9574,
+        "ssim": 0.9572,
         "layout": 0.9996,
         "cor": 0.9998,
-        "conteudo": 0.7036,
-        "aderencia": 0.9785,
+        "conteudo": 0.7043,
+        "aderencia": 0.9784,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "53b7072",
-        "comparado_em": "2026-12-11T17:41:30"
+        "sha": "44e137e04",
+        "comparado_em": "2026-12-23T18:45:19"
       },
       {
         "arquivo": "web-inicio-preferencias-large.png",
@@ -17637,19 +17641,19 @@
         "tamanho": "large",
         "tema": "claro",
         "prototipo": "05-design/telas/3-aprovado/landing-page/LandingInicio/LandingInicio.dc.html",
-        "prototipo_img": "proto-LandingInicio-preferencias-large-light.png",
+        "prototipo_img": "proto-LandingInicio-preferencias-large-light-web.png",
         "diff_img": "diff-web-inicio-preferencias-large.png",
-        "ssim": 0.961,
+        "ssim": 0.9609,
         "layout": 0.9991,
         "cor": 0.9999,
-        "conteudo": 0.3879,
+        "conteudo": 0.3884,
         "aderencia": 0.9802,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "53b7072",
-        "comparado_em": "2026-12-11T17:41:33"
+        "sha": "44e137e04",
+        "comparado_em": "2026-12-23T18:45:23"
       },
       {
         "arquivo": "web-inicio-recusado-compact.png",
@@ -17660,19 +17664,19 @@
         "tamanho": "compact",
         "tema": "claro",
         "prototipo": "05-design/telas/3-aprovado/landing-page/LandingInicio/LandingInicio.dc.html",
-        "prototipo_img": "proto-LandingInicio-recusado-compact-light.png",
+        "prototipo_img": "proto-LandingInicio-recusado-compact-light-web.png",
         "diff_img": "diff-web-inicio-recusado-compact.png",
         "ssim": 0.9988,
         "layout": 1,
         "cor": 0.9998,
-        "conteudo": 0.6953,
+        "conteudo": 0.6962,
         "aderencia": 0.9994,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "53b7072",
-        "comparado_em": "2026-12-11T17:41:35"
+        "sha": "44e137e04",
+        "comparado_em": "2026-12-23T18:45:25"
       },
       {
         "arquivo": "web-inicio-recusado-large.png",
@@ -17683,19 +17687,19 @@
         "tamanho": "large",
         "tema": "claro",
         "prototipo": "05-design/telas/3-aprovado/landing-page/LandingInicio/LandingInicio.dc.html",
-        "prototipo_img": "proto-LandingInicio-recusado-large-light.png",
+        "prototipo_img": "proto-LandingInicio-recusado-large-light-web.png",
         "diff_img": "diff-web-inicio-recusado-large.png",
-        "ssim": 0.999,
+        "ssim": 0.9991,
         "layout": 1,
         "cor": 0.9999,
-        "conteudo": 0.376,
+        "conteudo": 0.3765,
         "aderencia": 0.9995,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "53b7072",
-        "comparado_em": "2026-12-11T17:41:38"
+        "sha": "44e137e04",
+        "comparado_em": "2026-12-23T18:45:28"
       },
       {
         "arquivo": "web-inicio-sugestao-idioma-compact.png",
@@ -17706,19 +17710,19 @@
         "tamanho": "compact",
         "tema": "claro",
         "prototipo": "05-design/telas/3-aprovado/landing-page/LandingInicio/LandingInicio.dc.html",
-        "prototipo_img": "proto-LandingInicio-sugestao-idioma-compact-light.png",
+        "prototipo_img": "proto-LandingInicio-sugestao-idioma-compact-light-web.png",
         "diff_img": "diff-web-inicio-sugestao-idioma-compact.png",
         "ssim": 0.9941,
         "layout": 1,
         "cor": 0.9969,
-        "conteudo": 0.6854,
-        "aderencia": 0.9965,
+        "conteudo": 0.6863,
+        "aderencia": 0.9964,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "53b7072",
-        "comparado_em": "2026-12-11T17:41:40"
+        "sha": "44e137e04",
+        "comparado_em": "2026-12-23T18:45:31"
       },
       {
         "arquivo": "web-inicio-sugestao-idioma-large.png",
@@ -17729,19 +17733,19 @@
         "tamanho": "large",
         "tema": "claro",
         "prototipo": "05-design/telas/3-aprovado/landing-page/LandingInicio/LandingInicio.dc.html",
-        "prototipo_img": "proto-LandingInicio-sugestao-idioma-large-light.png",
+        "prototipo_img": "proto-LandingInicio-sugestao-idioma-large-light-web.png",
         "diff_img": "diff-web-inicio-sugestao-idioma-large.png",
         "ssim": 0.9954,
         "layout": 1,
         "cor": 0.9978,
-        "conteudo": 0.3729,
-        "aderencia": 0.9973,
+        "conteudo": 0.3734,
+        "aderencia": 0.9972,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "53b7072",
-        "comparado_em": "2026-12-11T17:41:42"
+        "sha": "44e137e04",
+        "comparado_em": "2026-12-23T18:45:34"
       },
       {
         "arquivo": "web-pagina-nao-encontrada-compact.png",
@@ -17763,8 +17767,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "470c76ed2",
-        "comparado_em": "2026-12-23T18:38:53"
+        "sha": "44e137e04",
+        "comparado_em": "2026-12-23T18:44:42"
       },
       {
         "arquivo": "web-pagina-nao-encontrada-en-us-compact.png",
@@ -17786,8 +17790,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "470c76ed2",
-        "comparado_em": "2026-12-23T18:38:55"
+        "sha": "44e137e04",
+        "comparado_em": "2026-12-23T18:44:44"
       },
       {
         "arquivo": "web-pagina-nao-encontrada-en-us-large.png",
@@ -17809,8 +17813,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "470c76ed2",
-        "comparado_em": "2026-12-23T18:38:57"
+        "sha": "44e137e04",
+        "comparado_em": "2026-12-23T18:44:47"
       },
       {
         "arquivo": "web-pagina-nao-encontrada-large.png",
@@ -17832,8 +17836,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "470c76ed2",
-        "comparado_em": "2026-12-23T18:39:00"
+        "sha": "44e137e04",
+        "comparado_em": "2026-12-23T18:44:49"
       },
       {
         "arquivo": "web-privacidade-compact.png",
@@ -17844,19 +17848,19 @@
         "tamanho": "compact",
         "tema": "claro",
         "prototipo": "05-design/telas/3-aprovado/landing-page/LandingPrivacidade/LandingPrivacidade.dc.html",
-        "prototipo_img": "proto-LandingPrivacidade-privacidade-compact-light.png",
+        "prototipo_img": "proto-LandingPrivacidade-privacidade-compact-light-web.png",
         "diff_img": "diff-web-privacidade-compact.png",
         "ssim": 1,
         "layout": 1,
         "cor": 1,
-        "conteudo": 0.7128,
+        "conteudo": 0.7133,
         "aderencia": 1,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "53b7072",
-        "comparado_em": "2026-12-11T17:41:56"
+        "sha": "44e137e04",
+        "comparado_em": "2026-12-23T18:45:50"
       },
       {
         "arquivo": "web-privacidade-large.png",
@@ -17867,19 +17871,19 @@
         "tamanho": "large",
         "tema": "claro",
         "prototipo": "05-design/telas/3-aprovado/landing-page/LandingPrivacidade/LandingPrivacidade.dc.html",
-        "prototipo_img": "proto-LandingPrivacidade-privacidade-large-light.png",
+        "prototipo_img": "proto-LandingPrivacidade-privacidade-large-light-web.png",
         "diff_img": "diff-web-privacidade-large.png",
         "ssim": 0.9969,
         "layout": 0.9993,
         "cor": 1,
-        "conteudo": 0.3551,
+        "conteudo": 0.3557,
         "aderencia": 0.9982,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "53b7072",
-        "comparado_em": "2026-12-11T17:41:58"
+        "sha": "44e137e04",
+        "comparado_em": "2026-12-23T18:45:53"
       },
       {
         "arquivo": "web-recursos-compact.png",
@@ -17890,19 +17894,19 @@
         "tamanho": "compact",
         "tema": "claro",
         "prototipo": "05-design/telas/3-aprovado/landing-page/LandingRecursos/LandingRecursos.dc.html",
-        "prototipo_img": "proto-LandingRecursos-lista-de-espera-compact-light.png",
+        "prototipo_img": "proto-LandingRecursos-lista-de-espera-compact-light-web.png",
         "diff_img": "diff-web-recursos-compact.png",
         "ssim": 0.999,
         "layout": 1,
         "cor": 0.9999,
-        "conteudo": 0.6697,
+        "conteudo": 0.6708,
         "aderencia": 0.9995,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "53b7072",
-        "comparado_em": "2026-12-11T17:42:05"
+        "sha": "44e137e04",
+        "comparado_em": "2026-12-23T18:46:00"
       },
       {
         "arquivo": "web-recursos-large.png",
@@ -17913,19 +17917,19 @@
         "tamanho": "large",
         "tema": "claro",
         "prototipo": "05-design/telas/3-aprovado/landing-page/LandingRecursos/LandingRecursos.dc.html",
-        "prototipo_img": "proto-LandingRecursos-lista-de-espera-large-light.png",
+        "prototipo_img": "proto-LandingRecursos-lista-de-espera-large-light-web.png",
         "diff_img": "diff-web-recursos-large.png",
         "ssim": 0.9992,
         "layout": 1,
         "cor": 0.9999,
-        "conteudo": 0.3436,
+        "conteudo": 0.3449,
         "aderencia": 0.9996,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "53b7072",
-        "comparado_em": "2026-12-11T17:42:07"
+        "sha": "44e137e04",
+        "comparado_em": "2026-12-23T18:46:03"
       },
       {
         "arquivo": "web-termos-compact.png",
@@ -17938,17 +17942,17 @@
         "prototipo": "05-design/telas/3-aprovado/landing-page/LandingPrivacidade/LandingPrivacidade.dc.html",
         "prototipo_img": "proto-LandingPrivacidade-termos-compact-light-web.png",
         "diff_img": "diff-web-termos-compact.png",
-        "ssim": 0.9968,
+        "ssim": 0.997,
         "layout": 1,
-        "cor": 0.999,
-        "conteudo": 0.5945,
-        "aderencia": 0.9982,
+        "cor": 0.9989,
+        "conteudo": 0.595,
+        "aderencia": 0.9983,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "e8cced1a1",
-        "comparado_em": "2026-12-17T05:21:24"
+        "sha": "44e137e04",
+        "comparado_em": "2026-12-23T18:45:55"
       },
       {
         "arquivo": "web-termos-large.png",
@@ -17961,17 +17965,17 @@
         "prototipo": "05-design/telas/3-aprovado/landing-page/LandingPrivacidade/LandingPrivacidade.dc.html",
         "prototipo_img": "proto-LandingPrivacidade-termos-large-light-web.png",
         "diff_img": "diff-web-termos-large.png",
-        "ssim": 0.9897,
-        "layout": 0.9987,
-        "cor": 0.9988,
-        "conteudo": 0.2925,
+        "ssim": 0.9898,
+        "layout": 0.9986,
+        "cor": 0.9987,
+        "conteudo": 0.2924,
         "aderencia": 0.9942,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "e8cced1a1",
-        "comparado_em": "2026-12-17T05:21:26"
+        "sha": "44e137e04",
+        "comparado_em": "2026-12-23T18:45:58"
       }
     ]
   },
@@ -17981,19 +17985,19 @@
       "id": "06/consentimento-de-cookies",
       "completos": 0,
       "total": 6,
-      "faltam": 80
+      "faltam": 79
     },
     {
       "id": "06/conteudo-legal",
       "completos": 0,
       "total": 5,
-      "faltam": 120
+      "faltam": 121
     },
     {
       "id": "06/idioma-e-regiao",
       "completos": 0,
       "total": 6,
-      "faltam": 68
+      "faltam": 69
     },
     {
       "id": "06/lista-de-espera",
@@ -18005,19 +18009,19 @@
       "id": "06/pagina-inicial",
       "completos": 0,
       "total": 11,
-      "faltam": 171
+      "faltam": 172
     },
     {
       "id": "06/pagina-nao-encontrada",
       "completos": 0,
       "total": 2,
-      "faltam": 24
+      "faltam": 30
     },
     {
       "id": "06/recursos",
       "completos": 0,
       "total": 6,
-      "faltam": 77
+      "faltam": 78
     }
   ]
 }

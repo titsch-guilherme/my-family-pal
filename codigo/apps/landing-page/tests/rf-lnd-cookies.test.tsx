@@ -43,6 +43,8 @@ describe('RF-LND-COOKIES-002 escolha', () => {
     await renderSite('/pt-br/');
     const region = notice() ?? screen.getByRole('region', { name: 'Consentimento de cookies' });
     expect(within(region).getAllByRole('button').map((b) => b.textContent)).toEqual(['Recusar', 'Personalizar', 'Aceitar']);
+    const [reject, , accept] = within(region).getAllByRole('button');
+    expect(reject!.className).toBe(accept!.className);
     expect(within(region).getByRole('link', { name: 'Política de privacidade' }).getAttribute('href')).toBe('/pt-br/privacy/#cookies');
   });
 
