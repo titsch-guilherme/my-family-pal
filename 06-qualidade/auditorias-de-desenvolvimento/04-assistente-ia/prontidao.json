@@ -1,9 +1,9 @@
 {
   "modulo": "04-assistente-ia",
-  "sha": "c6bc0706",
-  "data": "2026-12-23T18:12:14",
-  "pronto": true,
-  "bloqueios": 0,
+  "sha": "d72f6fade",
+  "data": "2026-12-23T20:37:34",
+  "pronto": false,
+  "bloqueios": 1,
   "secoes": [
     {
       "chave": "requisitos",
@@ -15,7 +15,9 @@
     {
       "chave": "prototipo",
       "titulo": "Protótipos: auditoria do gabarito (controles nativos, tamanho zero, vazamento, classes, estados)",
-      "bloqueios": [],
+      "bloqueios": [
+        "a auditoria do protótipo é anterior ao protótipo atual de: Assistente (rode de novo)"
+      ],
       "avisos": [],
       "resumo": "468 renderizações em 4 telas"
     },
@@ -23,7 +25,9 @@
       "chave": "consistencia",
       "titulo": "Protótipos: consistência entre tamanhos, estados e telas da capacidade",
       "bloqueios": [],
-      "avisos": [],
+      "avisos": [
+        "Assistente [parcial] `mfp-chip` \"Registrar meu peso\": saiu em Assistente: inicio@compact, inicio@expanded, inicio@large, inicio@medium, treino-em-andamento@compact, treino-em-andamento@expanded (+2); continua como era em Assistente: inicio-dependente@compact, inicio-dependente@expanded, inicio-dependente@large, inicio-dependente@medium, inicio-membro@compact, inicio-membro@expanded (+2)"
+      ],
       "resumo": "468 células em 4 telas"
     },
     {

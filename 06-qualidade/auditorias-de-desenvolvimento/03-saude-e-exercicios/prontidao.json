@@ -1,25 +1,27 @@
 {
   "modulo": "03-saude-e-exercicios",
-  "sha": "77dd8fdb1",
-  "data": "2026-12-19T23:40:09",
+  "sha": "d72f6fade",
+  "data": "2026-12-23T20:37:42",
   "pronto": false,
-  "bloqueios": 13,
+  "bloqueios": 16,
   "secoes": [
     {
       "chave": "requisitos",
       "titulo": "Requisitos aprovados e sem mudança depois",
       "bloqueios": [
-        "45 RF(s) não prontos: RF-SAU-EXERCICIO-001, RF-SAU-EXERCICIO-002, RF-SAU-EXERCICIO-003, RF-SAU-EXERCICIO-004, RF-SAU-EXERCICIO-005, RF-SAU-EXERCICIO-006, RF-SAU-EXERCICIO-007, RF-SAU-TREINO-001…",
+        "5 RF(s) não prontos: RF-SAU-EXERCICIO-007, RF-SAU-TREINO-019, RF-SAU-EXECUCAO-013, RF-SAU-EXECUCAO-015, RF-SAU-PROGRESSO-009",
         "5 tela(s) ou fluxo(s) aprovados antes de uma mudança do RF (/sincronizar-prototipo), ex.: saude-e-exercicios/ResumoTreino × RF-SAU-TREINO-007; saude-e-exercicios/01-montar-plano × RF-SAU-EXERCICIO-001; saude-e-exercicios/01-montar-plano × RF-SAU-EXERCICIO-003",
-        "5 item(ns) aprovados e alterados depois (nova rodada, ou `recarimbar` se a correção foi mecânica): ART-TEXTOS, saude-e-exercicios/BibliotecaExercicios, saude-e-exercicios/ExecucaoTreino, saude-e-exercicios/Objetivos, saude-e-exercicios/TreinosPlano"
+        "1 item(ns) aprovados e alterados depois (nova rodada, ou `recarimbar` se a correção foi mecânica): CAP-SAU-TREINO"
       ],
       "avisos": [],
-      "resumo": "11 de 56 RFs prontos"
+      "resumo": "51 de 56 RFs prontos"
     },
     {
       "chave": "prototipo",
       "titulo": "Protótipos: auditoria do gabarito (controles nativos, tamanho zero, vazamento, classes, estados)",
-      "bloqueios": [],
+      "bloqueios": [
+        "a auditoria do protótipo é anterior ao protótipo atual de: BibliotecaExercicios, TreinosPlano (rode de novo)"
+      ],
       "avisos": [],
       "resumo": "480 renderizações em 7 telas"
     },
@@ -27,7 +29,7 @@
       "chave": "consistencia",
       "titulo": "Protótipos: consistência entre tamanhos, estados e telas da capacidade",
       "bloqueios": [
-        "TreinosPlano [entrou] `mfp-segmented` \"Visão do plano de treino\" entrou em TreinosPlano: acoes@compact, acoes@medium, acoesTreino@compact, acoesTreino@medium, arrastar@compact, arrastar@medium (+22) e não em TreinosPlano: acoes@expanded, acoes@large, acoesTreino@expanded, acoesTreino@large, arrastar@expanded, arrastar@large (+22)"
+        "a consistência dos protótipos é anterior ao protótipo atual de: BibliotecaExercicios, TreinosPlano (rode de novo)"
       ],
       "avisos": [],
       "resumo": "480 células em 7 telas"
@@ -36,16 +38,15 @@
       "chave": "textos",
       "titulo": "Catálogo de textos completo",
       "bloqueios": [
-        "6 texto(s) visíveis nos protótipos fora do catálogo de textos (lista em auditoria-prototipo.json, `textos_fora`)",
-        "3 texto(s) de cenário fora do catálogo, ex.: RF-SAU-EXERCICIO-001: \"Filtros\" não está no catálogo de textos (pt-BR)"
+        "6 texto(s) visíveis nos protótipos fora do catálogo de textos (lista em auditoria-prototipo.json, `textos_fora`)"
       ],
       "avisos": [
         "RF-SAU-EXERCICIO-001: \"Adicionar 3\" não aparece em nenhum protótipo do módulo (telas do RF: BibliotecaExercicios)",
         "RF-SAU-EXERCICIO-001: \"Filtros, 2 ativos\" não aparece em nenhum protótipo do módulo (telas do RF: BibliotecaExercicios)",
         "RF-SAU-EXERCICIO-004: \"Ele sai de 2 treinos. As sessões já registradas ficam.\" não aparece em nenhum protótipo do módulo (telas do RF: BibliotecaExercicios)",
-        "RF-SAU-TREINO-003: \"Você ainda não tem um plano de treino. Ele fica em Treinos livres.\" não aparece em nenhum protótipo do módulo (telas do RF: BibliotecaExercicios, TreinosPlano)",
         "RF-SAU-TREINO-007: \"Dia 2 · Puxar 1\" não aparece em nenhum protótipo do módulo (telas do RF: ResumoTreino, TreinosPlano)",
-        "RF-SAU-TREINO-007: \"Continuar treino\" não aparece em nenhum protótipo do módulo (telas do RF: ResumoTreino, TreinosPlano)"
+        "RF-SAU-TREINO-007: \"Continuar treino\" não aparece em nenhum protótipo do módulo (telas do RF: ResumoTreino, TreinosPlano)",
+        "RF-SAU-TREINO-010: \"Cada treino num dia fixo da semana, com horário se quiser.\" não aparece em nenhum protótipo do módulo (telas do RF: TreinosPlano)"
       ],
       "resumo": ""
     },
@@ -53,11 +54,14 @@
       "chave": "matriz",
       "titulo": "Matriz cenário → estado → item do roteiro",
       "bloqueios": [
-        "11 de 195 cenários sem estado declarado no roteiro (`criterios`) nem em `cenarios_sem_estado`, ex.: RF-SAU-EXERCICIO-001 C07 \"Filtros recolhidos (pedido de 2026-12-15, EXR-01)\"; RF-SAU-EXERCICIO-003 C04 \"Atalho na busca (pedido de 2026-12-15, EXR-02)\"; RF-SAU-TREINO-003 C05 \"Nome antes dos exercícios (pedido de 2026-12-15, TRE-07)\"",
-        "20 estado(s) de protótipo sem item no roteiro nem em `estados_sem_captura`, ex.: BibliotecaExercicios `filtros`, BibliotecaExercicios `detalheVideo`, BibliotecaExercicios `adicionarVideo`, BibliotecaExercicios `videoInvalido`, Objetivos `treinoEmAndamento`, Objetivos `treinoDescanso`",
+        "6 de 205 cenários sem estado declarado no roteiro (`criterios`) nem em `cenarios_sem_estado`, ex.: RF-SAU-TREINO-003 C06 \"Entra no plano por padrão (decidido em 2026-12-15, TRE-06)\"; RF-SAU-TREINO-003 C08 \"Treino livre\"; RF-SAU-TREINO-017 C02 \"Tirar do plano semanal\"",
+        "7 estado(s) de protótipo sem item no roteiro nem em `estados_sem_captura`, ex.: BibliotecaExercicios `detalheVideo`, BibliotecaExercicios `adicionarVideo`, BibliotecaExercicios `videoInvalido`, Objetivos `treinoEmAndamento`, Objetivos `treinoDescanso`, Objetivos `treinoPausado`",
         "RF-SAU-TREINO-007: sem item no roteiro para a tela TreinosPlano em Android (acrescente o item, ou decida `telas_por_plataforma` / `adiamentos`)",
         "RF-SAU-TREINO-007: sem item no roteiro para a tela TreinosPlano em iOS (acrescente o item, ou decida `telas_por_plataforma` / `adiamentos`)",
-        "RF-SAU-TREINO-007: sem item no roteiro para a tela TreinosPlano em Web (acrescente o item, ou decida `telas_por_plataforma` / `adiamentos`)"
+        "RF-SAU-TREINO-017: sem item no roteiro para a tela TreinosPlano em Android (acrescente o item, ou decida `telas_por_plataforma` / `adiamentos`)",
+        "RF-SAU-TREINO-017: sem item no roteiro para a tela TreinosPlano em iOS (acrescente o item, ou decida `telas_por_plataforma` / `adiamentos`)",
+        "RF-SAU-TREINO-018: sem item no roteiro para a tela TreinosPlano em Android (acrescente o item, ou decida `telas_por_plataforma` / `adiamentos`)",
+        "RF-SAU-TREINO-018: sem item no roteiro para a tela TreinosPlano em iOS (acrescente o item, ou decida `telas_por_plataforma` / `adiamentos`)"
       ],
       "avisos": [
         "RF-SAU-TREINO-008: cita regras ou requisitos de IDF (telas: TreinosPlano); se a tela só fecha com esse módulo, registre um adiamento",
@@ -66,21 +70,21 @@
         "RF-SAU-PROGRESSO-006: cita regras ou requisitos de IDF (telas: Progresso); se a tela só fecha com esse módulo, registre um adiamento",
         "RF-SAU-PROGRESSO-009: cita regras ou requisitos de IDF (telas: AvaliacaoCorporal, Objetivos, Progresso); se a tela só fecha com esse módulo, registre um adiamento"
       ],
-      "resumo": "184 de 195 cenários ligados a um estado"
+      "resumo": "199 de 205 cenários ligados a um estado"
     },
     {
       "chave": "dados",
       "titulo": "Dados de exemplo do módulo, válidos contra o contrato",
-      "bloqueios": [],
+      "bloqueios": [
+        "consulta ListWorkoutPlans (citada por RF com tela) sem resposta de exemplo"
+      ],
       "avisos": [],
-      "resumo": "14 de 13 consultas com resposta de exemplo"
+      "resumo": "14 de 14 consultas com resposta de exemplo"
     },
     {
       "chave": "specs",
       "titulo": "Specs geradas e verificadas",
-      "bloqueios": [
-        "`especificacao.py verificar` acusa erro: saude-e-exercicios/objetivos/RF-SAU-OBJETIVO-006/servico-saude.md: `implementada` mas o RF não está pronto para implementar ERRO: 11-especificacoes/03-saude-e-exercicios/objetivos/RF-SAU-OBJETIVO-007/servico-saude.md: `implementada` mas o RF não está pronto para implementar 10 erro(s), 172 aviso(s)."
-      ],
+      "bloqueios": [],
       "avisos": [],
       "resumo": ""
     },

@@ -3,7 +3,7 @@ id: REV-INI
 status: ativo
 deriva_de: [01-requisitos-funcionais/07-inicio, 10-revisoes-de-requisitos/README.md]
 afeta: [01-requisitos-funcionais/07-inicio, 05-design, 03-arquitetura/01-sistema/02-decisoes-adr]
-atualizado: 2026-12-22
+atualizado: 2026-12-23
 ---
 
 # Revisões — 07-inicio (`07-inicio`)
@@ -16,9 +16,9 @@ Registro das auditorias de prontidão e das rodadas de revisão holística do m�
 
 <!-- gerado:inicio -->
 
-_Seção gerada por `revisao_requisitos.py` em 2026-12-22T21:43:36. Não edite à mão._
+_Seção gerada por `revisao_requisitos.py` em 2026-12-23T20:37:08. Não edite à mão._
 
-## Prontidão atual (2026-12-22)
+## Prontidão atual (2026-12-23)
 
 **27 de 27 RFs prontos para desenvolvimento (100.0%)**; 0 artefatos bloqueando.
 
