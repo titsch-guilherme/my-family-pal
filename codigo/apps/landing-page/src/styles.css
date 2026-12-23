@@ -21,12 +21,22 @@ body { background: var(--mfp-bg-app); }
   .lp-section { padding-block: calc(var(--mfp-space-16) + var(--mfp-space-8)); }
   .lp-lead { font-size: 20px; }
 }
-/* ConsentBanner (Banner + Button), fixed at the bottom: compact = full width; medium+ = card up to form-max */
+/* ConsentBanner (Banner + Button) and preferences panel. The panel is fixed at the bottom: compact = full width;
+   medium+ = card up to form-max. The notice never covers the main call of the hero (RF-LND-COOKIES-001 C02, DEC-1040):
+   below 840 px it opens the page flow, above the header; from 840 px on it is a card in the right corner, over the
+   illustration, narrower than that column. */
 .lp-consent { position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 45; max-height: calc(100vh - 24px); overflow-y: auto; border-radius: var(--mfp-radius-lg); }
 .lp-consent .mfp-banner { box-shadow: var(--mfp-shadow-overlay); background-color: var(--mfp-bg-surface-raised); background-image: linear-gradient(var(--_bg), var(--_bg)); }
 .lp-consent__prefs { display: flex; flex-direction: column; gap: var(--mfp-space-2); margin-top: var(--mfp-space-3); }
 .lp-consent__prefs .mfp-checkbox { align-items: flex-start; }
 @media (min-width: 600px) { .lp-consent { right: auto; left: 24px; bottom: 24px; width: min(var(--mfp-size-form-max), calc(100% - 48px)); } }
+@media (min-width: 840px) { .lp-consent--notice { left: auto; right: 24px; width: min(var(--mfp-size-form-max), 38vw); } }
+@media (max-width: 839px) {
+  .lp-consent--notice { position: static; width: auto; max-height: none; margin: 12px 12px 0; }
+  .lp-consent--notice .mfp-banner { box-shadow: none; }
+}
+/* Notice of the pre-rendered HTML, until the choice is read: shown only when consent-early.js finds no choice */
+html:not([data-consent="none"]) .lp-consent--pending { display: none; }
 /* Preferences panel (reviewing the choice from the footer): same place and same Banner as the notice */
 .lp-consent__current { margin: var(--mfp-space-2) 0 0; padding: 8px 10px; border-radius: var(--mfp-radius-md); background: var(--mfp-bg-surface-raised); font: 400 13px/1.45 var(--mfp-font-sans); color: var(--mfp-text-primary); }
 .lp-consent__current strong { font-weight: 700; }

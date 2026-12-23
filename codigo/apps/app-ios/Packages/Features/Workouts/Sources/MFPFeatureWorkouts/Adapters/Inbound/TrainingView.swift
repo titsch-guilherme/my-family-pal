@@ -841,7 +841,7 @@ struct SetsSheet: View {
         loads != Self.loads(of: item) || reps != Self.reps(of: item) || rest != Fmt.clock(item.restSeconds) || applyForward
     }
 
-    private static func loads(of item: WorkoutItem) -> [String] { item.sets.map { $0.loadKg.map(Fmt.number) ?? "" } }
+    private static func loads(of item: WorkoutItem) -> [String] { item.sets.map { $0.loadKg.map(Fmt.loadField) ?? "" } }
     private static func reps(of item: WorkoutItem) -> [String] {
         item.sets.map { s in s.durationSeconds.map { Fmt.clock($0) } ?? s.reps.map(String.init) ?? "" }
     }
@@ -849,7 +849,7 @@ struct SetsSheet: View {
     private var sets: [SetTarget] {
         loads.indices.map { i in
             let r = reps[i]
-            let load = Double(loads[i].replacingOccurrences(of: ",", with: "."))
+            let load = Double(loads[i].replacingOccurrences(of: ",", with: ".")).map(Fmt.storedLoad)
             if item.exercise.logType.hasDuration { return SetTarget(durationSeconds: Fmt.seconds(r), loadKg: hasLoad ? load : nil) }
             return SetTarget(reps: Int(r), loadKg: hasLoad ? load : nil)
         }
@@ -870,7 +870,7 @@ struct SetsSheet: View {
             VStack(alignment: .leading, spacing: 0) {
                 HStack(spacing: MfpSpace.s3) {
                     Text(T.healthColSet).frame(width: 40, alignment: .leading)
-                    if hasLoad { Text(T.healthColWeightUnit(T.healthUnitKg)).frame(maxWidth: .infinity, alignment: .leading) }
+                    if hasLoad { Text(T.healthColWeightUnit(Fmt.loadUnit)).frame(maxWidth: .infinity, alignment: .leading) }
                     Text(item.exercise.logType.hasDuration ? T.summaryDuration : T.healthColReps).frame(maxWidth: .infinity, alignment: .leading)
                     Color.clear.frame(width: 44, height: 1)
                 }

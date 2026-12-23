@@ -372,7 +372,46 @@
  "estados_sem_captura": [],
  "excecoes_aderencia": [],
  "telas_por_plataforma": [],
- "adiamentos": [],
+ "adiamentos": [
+  {
+   "rf": "RF-IA-LIMITES-001",
+   "telas": [
+    "Assistente"
+   ],
+   "verificacoes": [
+    "casos",
+    "criterios"
+   ],
+   "casos": [
+    "C02"
+   ],
+   "componentes": [
+    "api-agente"
+   ],
+   "decisao": "DEC-1002",
+   "gatilho": "PR das confirmações do assistente",
+   "motivo": "C02 depende do cartão de confirmação, que entra no PR seguinte (branch claude/assistente-confirmacoes). O PR 428 só tem consultas. Aceito pelo Guilherme em 2026-12-23."
+  },
+  {
+   "rf": "RF-IA-LIMITES-010",
+   "telas": [
+    "Assistente"
+   ],
+   "verificacoes": [
+    "casos",
+    "criterios"
+   ],
+   "casos": [
+    "C02"
+   ],
+   "componentes": [
+    "api-agente"
+   ],
+   "decisao": "DEC-1002",
+   "gatilho": "PR das confirmações do assistente",
+   "motivo": "C02 depende do cartão de confirmação, que entra no PR seguinte (branch claude/assistente-confirmacoes). O PR 428 só tem consultas. Aceito pelo Guilherme em 2026-12-23."
+  }
+ ],
  "rfs_sem_observacao": [
   {
    "rf": "RF-IA-LIMITES-008",

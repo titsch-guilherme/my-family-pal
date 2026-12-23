@@ -8,6 +8,7 @@ import { searchExercises } from '@mfp/contracts/health/exercise-search.ts';
 import { rankSwaps } from '@mfp/contracts/health/exercise-swap.ts';
 import { normalizeVideoLink } from '@mfp/contracts/health/video-link.ts';
 import { catalogExercises, personalRecords, searchLibrary, sessionOneRepMax, sessionVolume, type Locale } from '../../domain/exercises.ts';
+import { MAX_CYCLE_DAYS } from '../../domain/new-workout.ts';
 import { blankLoads, estimateMinutes, nextInCycle, nextInWeek, weekdayOf } from '../../domain/plan.ts';
 import type { DoneSet, Exercise, ExerciseHistoryItem, ExerciseSummary, ExerciseVideo, Plan, PlanSummary, PlansView, PlanView, Workout, WorkoutExercise, WorkoutSummary } from '../../domain/workouts.ts';
 import { GUILHERME, MARINA, NOW, THEO } from './fake-household.ts';
@@ -517,6 +518,13 @@ export function createFakeLibraryGateway(state: FakeLibraryState, latencyMs = 0)
       await wait();
       fail();
       validate(input);
+      // Like the service: a place that the active plan does not have refuses the whole command (RN-SAU-TREINO-017).
+      const target = placement ? activePlan(memberId) : undefined;
+      if (placement && target) {
+        const refuse = (code: string) => Object.assign(new Error(code), { status: 422, problem: { code } });
+        if (target.model !== ('cycle' in placement ? 'cycle' : 'weekly')) throw refuse('plan-placement-invalid');
+        if ('cycle' in placement && (target.cycle ?? []).length >= MAX_CYCLE_DAYS) throw refuse('plan-cycle-full');
+      }
       const w = toWorkout(memberId, input);
       state.workouts.set(w.workoutId, w);
       // RN-SAU-TREINO-017: the end of the cycle or the weekday of the active plan; without a plan it is free.
