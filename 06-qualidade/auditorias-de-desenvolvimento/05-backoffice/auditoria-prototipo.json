@@ -1,0 +1,999 @@
+{
+  "modulo": "05-backoffice",
+  "sha": "b56c76b9e",
+  "gerado_em": "2026-12-23T18:15:26",
+  "tamanhos": [
+    "compact",
+    "medium",
+    "expanded",
+    "large"
+  ],
+  "telas": {
+    "Busca": {
+      "prototipo": "05-design/telas/3-aprovado/backoffice/Busca/Busca.dc.html",
+      "etapa": "3-aprovado",
+      "hash": "9b8e191e457bf4fb",
+      "estados": [
+        "resultados",
+        "vazio",
+        "semResultados",
+        "leitura"
+      ],
+      "renderizacoes": 16,
+      "achados": [],
+      "aceitos": [],
+      "textos_fora": [
+        {
+          "texto": "Busca",
+          "estado": "resultados"
+        },
+        {
+          "texto": "Catálogo",
+          "estado": "resultados"
+        },
+        {
+          "texto": "Operadores",
+          "estado": "resultados"
+        },
+        {
+          "texto": "Usuários",
+          "estado": "resultados"
+        },
+        {
+          "texto": "Famílias",
+          "estado": "resultados"
+        },
+        {
+          "texto": "Bloqueados",
+          "estado": "resultados"
+        },
+        {
+          "texto": "Usuário",
+          "estado": "resultados"
+        },
+        {
+          "texto": "Ativa",
+          "estado": "resultados"
+        },
+        {
+          "texto": "g.souza@exemplo.com",
+          "estado": "resultados"
+        },
+        {
+          "texto": "Bloqueado",
+          "estado": "resultados"
+        },
+        {
+          "texto": "Filtros",
+          "estado": "resultados"
+        },
+        {
+          "texto": "Dani",
+          "estado": "leitura"
+        },
+        {
+          "texto": "Leitura",
+          "estado": "leitura"
+        }
+      ],
+      "textos": {
+        "catalogo": 33,
+        "dado": 5,
+        "fora": 13
+      },
+      "bloqueios": 0
+    },
+    "Catalogo": {
+      "prototipo": "05-design/telas/3-aprovado/backoffice/Catalogo/Catalogo.dc.html",
+      "etapa": "3-aprovado",
+      "hash": "c155eff5900eaf29",
+      "estados": [
+        "lista",
+        "editar",
+        "salvo",
+        "sugestoes",
+        "leitura"
+      ],
+      "renderizacoes": 20,
+      "achados": [],
+      "aceitos": [],
+      "textos_fora": [
+        {
+          "texto": "Catálogo",
+          "estado": "lista"
+        },
+        {
+          "texto": "Desativados",
+          "estado": "lista"
+        },
+        {
+          "texto": "Verificados",
+          "estado": "lista"
+        },
+        {
+          "texto": "Item",
+          "estado": "lista"
+        },
+        {
+          "texto": "Cereais",
+          "estado": "lista"
+        },
+        {
+          "texto": "USDA",
+          "estado": "lista"
+        },
+        {
+          "texto": "ali_00232",
+          "estado": "lista"
+        },
+        {
+          "texto": "ali_05510",
+          "estado": "lista"
+        },
+        {
+          "texto": "Sobremesas",
+          "estado": "lista"
+        },
+        {
+          "texto": "Equipe",
+          "estado": "lista"
+        },
+        {
+          "texto": "Desativado",
+          "estado": "lista"
+        },
+        {
+          "texto": "Energia",
+          "estado": "lista"
+        },
+        {
+          "texto": "Corrigir",
+          "estado": "lista"
+        },
+        {
+          "texto": "Desativar",
+          "estado": "lista"
+        },
+        {
+          "texto": "Versão",
+          "estado": "lista"
+        },
+        {
+          "texto": "Mudança",
+          "estado": "lista"
+        },
+        {
+          "texto": "Filtros",
+          "estado": "lista"
+        },
+        {
+          "texto": "Caio",
+          "estado": "lista"
+        },
+        {
+          "texto": "Motivo",
+          "estado": "editar"
+        },
+        {
+          "texto": "Sugestão",
+          "estado": "sugestoes"
+        },
+        {
+          "texto": "Famílias",
+          "estado": "sugestoes"
+        },
+        {
+          "texto": "Decisão",
+          "estado": "sugestoes"
+        },
+        {
+          "texto": "Recusar",
+          "estado": "sugestoes"
+        },
+        {
+          "texto": "Busca",
+          "estado": "leitura"
+        },
+        {
+          "texto": "Dani",
+          "estado": "leitura"
+        },
+        {
+          "texto": "Leitura",
+          "estado": "leitura"
+        }
+      ],
+      "textos": {
+        "catalogo": 65,
+        "dado": 3,
+        "fora": 26
+      },
+      "bloqueios": 0
+    },
+    "Entrar": {
+      "prototipo": "05-design/telas/3-aprovado/backoffice/Entrar/Entrar.dc.html",
+      "etapa": "3-aprovado",
+      "hash": "51e61a8e578f94c6",
+      "estados": [
+        "entrar",
+        "primeiroAcesso",
+        "codigoReserva",
+        "recuperar",
+        "autorizarCliente",
+        "reautenticar",
+        "sessaoExpirada",
+        "semAcesso"
+      ],
+      "renderizacoes": 32,
+      "achados": [],
+      "aceitos": [],
+      "textos_fora": [
+        {
+          "texto": "Backoffice",
+          "estado": "entrar"
+        },
+        {
+          "texto": "dev",
+          "estado": "entrar"
+        },
+        {
+          "texto": "Passkey",
+          "estado": "primeiroAcesso"
+        },
+        {
+          "texto": "Reserva",
+          "estado": "primeiroAcesso"
+        },
+        {
+          "texto": "Cliente",
+          "estado": "autorizarCliente"
+        },
+        {
+          "texto": "Acesso",
+          "estado": "autorizarCliente"
+        },
+        {
+          "texto": "Validade",
+          "estado": "autorizarCliente"
+        },
+        {
+          "texto": "Recusar",
+          "estado": "autorizarCliente"
+        },
+        {
+          "texto": "Permitir",
+          "estado": "autorizarCliente"
+        }
+      ],
+      "textos": {
+        "catalogo": 38,
+        "dado": 0,
+        "fora": 9
+      },
+      "bloqueios": 0
+    },
+    "FichaFamilia": {
+      "prototipo": "05-design/telas/3-aprovado/backoffice/FichaFamilia/FichaFamilia.dc.html",
+      "etapa": "3-aprovado",
+      "hash": "d1b67de01e54477e",
+      "estados": [
+        "ficha",
+        "membro",
+        "revelar",
+        "revelado",
+        "dependente",
+        "bloquearFamilia",
+        "bloqueada",
+        "promover",
+        "promovida",
+        "cancelarConvite",
+        "remover",
+        "excecaoTeto",
+        "comExcecao",
+        "leitura",
+        "pausarAssistente",
+        "&quem=guilherme",
+        "assistentePausado",
+        "pausaPessoa",
+        "retomarAssistente",
+        "pausaSuporte"
+      ],
+      "renderizacoes": 80,
+      "achados": [
+        {
+          "checagem": "estado",
+          "detalhe": "desenha o mesmo que `ficha`: o protótipo não trata esse estado?",
+          "ocorrencias": 1,
+          "onde": [
+            "&quem=guilherme@compact"
+          ]
+        }
+      ],
+      "aceitos": [],
+      "textos_fora": [
+        {
+          "texto": "Busca",
+          "estado": "ficha"
+        },
+        {
+          "texto": "Catálogo",
+          "estado": "ficha"
+        },
+        {
+          "texto": "Operadores",
+          "estado": "ficha"
+        },
+        {
+          "texto": "Ativa",
+          "estado": "ficha"
+        },
+        {
+          "texto": "Convidado",
+          "estado": "ficha"
+        },
+        {
+          "texto": "Convidada",
+          "estado": "ficha"
+        },
+        {
+          "texto": "Expirado",
+          "estado": "ficha"
+        },
+        {
+          "texto": "Módulo",
+          "estado": "ficha"
+        },
+        {
+          "texto": "Dado",
+          "estado": "ficha"
+        },
+        {
+          "texto": "Oculto",
+          "estado": "ficha"
+        },
+        {
+          "texto": "Restrições",
+          "estado": "ficha"
+        },
+        {
+          "texto": "Administradores",
+          "estado": "ficha"
+        },
+        {
+          "texto": "Disponível",
+          "estado": "ficha"
+        },
+        {
+          "texto": "Caminho",
+          "estado": "ficha"
+        },
+        {
+          "texto": "Motivo",
+          "estado": "revelar"
+        },
+        {
+          "texto": "Bloqueada",
+          "estado": "bloqueada"
+        },
+        {
+          "texto": "Bloqueado",
+          "estado": "bloqueada"
+        },
+        {
+          "texto": "Administradora",
+          "estado": "promovida"
+        },
+        {
+          "texto": "USD",
+          "estado": "excecaoTeto"
+        },
+        {
+          "texto": "Dani",
+          "estado": "leitura"
+        },
+        {
+          "texto": "Leitura",
+          "estado": "leitura"
+        },
+        {
+          "texto": "Motivo:",
+          "estado": "assistentePausado"
+        },
+        {
+          "texto": "Suporte",
+          "estado": "pausaSuporte"
+        }
+      ],
+      "textos": {
+        "catalogo": 127,
+        "dado": 15,
+        "fora": 23
+      },
+      "bloqueios": 1
+    },
+    "FichaUsuario": {
+      "prototipo": "05-design/telas/3-aprovado/backoffice/FichaUsuario/FichaUsuario.dc.html",
+      "etapa": "3-aprovado",
+      "hash": "e4aa364685da501a",
+      "estados": [
+        "ficha",
+        "confirmarBloqueio",
+        "bloqueado",
+        "confirmarDesbloqueio",
+        "encerrarSessoes",
+        "sessoesEncerradas",
+        "exportar",
+        "excluir",
+        "linhaDoTempo",
+        "mcpNaoLiberado",
+        "liberarMcp",
+        "mcpLiberado",
+        "retirarMcp",
+        "mcpRetirado",
+        "mcpDependente",
+        "mcpSuporte"
+      ],
+      "renderizacoes": 64,
+      "achados": [],
+      "aceitos": [],
+      "textos_fora": [
+        {
+          "texto": "Busca",
+          "estado": "ficha"
+        },
+        {
+          "texto": "Catálogo",
+          "estado": "ficha"
+        },
+        {
+          "texto": "Operadores",
+          "estado": "ficha"
+        },
+        {
+          "texto": "Usuário",
+          "estado": "ficha"
+        },
+        {
+          "texto": "usr_M4R1",
+          "estado": "ficha"
+        },
+        {
+          "texto": "Ativa",
+          "estado": "ficha"
+        },
+        {
+          "texto": "Bloquear",
+          "estado": "ficha"
+        },
+        {
+          "texto": "Ficha",
+          "estado": "ficha"
+        },
+        {
+          "texto": "Login",
+          "estado": "ficha"
+        },
+        {
+          "texto": "Caminho",
+          "estado": "ficha"
+        },
+        {
+          "texto": "Motivo",
+          "estado": "confirmarBloqueio"
+        },
+        {
+          "texto": "Bloqueada",
+          "estado": "bloqueado"
+        },
+        {
+          "texto": "Desbloquear",
+          "estado": "bloqueado"
+        },
+        {
+          "texto": "Quando",
+          "estado": "linhaDoTempo"
+        },
+        {
+          "texto": "Evento",
+          "estado": "linhaDoTempo"
+        },
+        {
+          "texto": "Android",
+          "estado": "linhaDoTempo"
+        },
+        {
+          "texto": "web",
+          "estado": "linhaDoTempo"
+        },
+        {
+          "texto": "app",
+          "estado": "linhaDoTempo"
+        },
+        {
+          "texto": "usr_GU1L",
+          "estado": "mcpNaoLiberado"
+        },
+        {
+          "texto": "nenhum",
+          "estado": "mcpLiberado"
+        },
+        {
+          "texto": "lia@exemplo.com",
+          "estado": "mcpDependente"
+        },
+        {
+          "texto": "usr_L1A0",
+          "estado": "mcpDependente"
+        },
+        {
+          "texto": "Suporte",
+          "estado": "mcpSuporte"
+        }
+      ],
+      "textos": {
+        "catalogo": 96,
+        "dado": 13,
+        "fora": 23
+      },
+      "bloqueios": 0
+    },
+    "Lotes": {
+      "prototipo": "05-design/telas/3-aprovado/backoffice/Lotes/Lotes.dc.html",
+      "etapa": "3-aprovado",
+      "hash": "e4fb2642f5c04c0f",
+      "estados": [
+        "lista",
+        "enviar",
+        "validando",
+        "previa",
+        "vencida",
+        "aplicando",
+        "aplicado",
+        "desfazer"
+      ],
+      "renderizacoes": 32,
+      "achados": [],
+      "aceitos": [],
+      "textos_fora": [
+        {
+          "texto": "Catálogo",
+          "estado": "lista"
+        },
+        {
+          "texto": "Operação",
+          "estado": "lista"
+        },
+        {
+          "texto": "Linhas",
+          "estado": "lista"
+        },
+        {
+          "texto": "nutrientes-taco-dez.csv",
+          "estado": "lista"
+        },
+        {
+          "texto": "verificar-cereais.jsonl",
+          "estado": "lista"
+        },
+        {
+          "texto": "Caio",
+          "estado": "lista"
+        },
+        {
+          "texto": "Motivo",
+          "estado": "enviar"
+        },
+        {
+          "texto": "Válidas",
+          "estado": "previa"
+        },
+        {
+          "texto": "Alteradas",
+          "estado": "previa"
+        },
+        {
+          "texto": "Linha",
+          "estado": "previa"
+        },
+        {
+          "texto": "Item",
+          "estado": "previa"
+        },
+        {
+          "texto": "Campo",
+          "estado": "previa"
+        },
+        {
+          "texto": "Antes",
+          "estado": "previa"
+        },
+        {
+          "texto": "Depois",
+          "estado": "previa"
+        },
+        {
+          "texto": "ali_99999",
+          "estado": "previa"
+        },
+        {
+          "texto": "Válida",
+          "estado": "previa"
+        },
+        {
+          "texto": "Aplicadas",
+          "estado": "aplicado"
+        },
+        {
+          "texto": "Aplicada",
+          "estado": "aplicado"
+        }
+      ],
+      "textos": {
+        "catalogo": 60,
+        "dado": 4,
+        "fora": 18
+      },
+      "bloqueios": 0
+    },
+    "Operadores": {
+      "prototipo": "05-design/telas/3-aprovado/backoffice/Operadores/Operadores.dc.html",
+      "etapa": "3-aprovado",
+      "hash": "276945d397274b1b",
+      "estados": [
+        "lista",
+        "convidar",
+        "mudarPapel",
+        "papelMudado",
+        "desativar",
+        "desativado",
+        "clientes"
+      ],
+      "renderizacoes": 28,
+      "achados": [],
+      "aceitos": [],
+      "textos_fora": [
+        {
+          "texto": "Busca",
+          "estado": "lista"
+        },
+        {
+          "texto": "Catálogo",
+          "estado": "lista"
+        },
+        {
+          "texto": "Operadores",
+          "estado": "lista"
+        },
+        {
+          "texto": "Pessoas",
+          "estado": "lista"
+        },
+        {
+          "texto": "Operador",
+          "estado": "lista"
+        },
+        {
+          "texto": "Ações",
+          "estado": "lista"
+        },
+        {
+          "texto": "rafa@my-family-pal.com",
+          "estado": "lista"
+        },
+        {
+          "texto": "bia@my-family-pal.com",
+          "estado": "lista"
+        },
+        {
+          "texto": "Suporte",
+          "estado": "lista"
+        },
+        {
+          "texto": "Desativar",
+          "estado": "lista"
+        },
+        {
+          "texto": "Caio",
+          "estado": "lista"
+        },
+        {
+          "texto": "caio@my-family-pal.com",
+          "estado": "lista"
+        },
+        {
+          "texto": "Dani",
+          "estado": "lista"
+        },
+        {
+          "texto": "dani@my-family-pal.com",
+          "estado": "lista"
+        },
+        {
+          "texto": "Leitura",
+          "estado": "lista"
+        },
+        {
+          "texto": "Pode",
+          "estado": "lista"
+        },
+        {
+          "texto": "Motivo",
+          "estado": "mudarPapel"
+        },
+        {
+          "texto": "Desativado",
+          "estado": "desativado"
+        },
+        {
+          "texto": "Cliente",
+          "estado": "clientes"
+        },
+        {
+          "texto": "Redirecionamento",
+          "estado": "clientes"
+        },
+        {
+          "texto": "Revogar",
+          "estado": "clientes"
+        },
+        {
+          "texto": "API",
+          "estado": "clientes"
+        }
+      ],
+      "textos": {
+        "catalogo": 51,
+        "dado": 5,
+        "fora": 22
+      },
+      "bloqueios": 0
+    },
+    "Trilha": {
+      "prototipo": "05-design/telas/3-aprovado/backoffice/Trilha/Trilha.dc.html",
+      "etapa": "3-aprovado",
+      "hash": "0e004162b2b8a7f1",
+      "estados": [
+        "lista",
+        "filtrada",
+        "exportar"
+      ],
+      "renderizacoes": 12,
+      "achados": [],
+      "aceitos": [],
+      "textos_fora": [
+        {
+          "texto": "Busca",
+          "estado": "lista"
+        },
+        {
+          "texto": "Catálogo",
+          "estado": "lista"
+        },
+        {
+          "texto": "Operadores",
+          "estado": "lista"
+        },
+        {
+          "texto": "Exportar",
+          "estado": "lista"
+        },
+        {
+          "texto": "Operador",
+          "estado": "lista"
+        },
+        {
+          "texto": "Período",
+          "estado": "lista"
+        },
+        {
+          "texto": "web",
+          "estado": "lista"
+        },
+        {
+          "texto": "api",
+          "estado": "lista"
+        },
+        {
+          "texto": "Quando",
+          "estado": "lista"
+        },
+        {
+          "texto": "Motivo",
+          "estado": "lista"
+        },
+        {
+          "texto": "abuso",
+          "estado": "lista"
+        },
+        {
+          "texto": "Caio",
+          "estado": "lista"
+        },
+        {
+          "texto": "Antes",
+          "estado": "lista"
+        },
+        {
+          "texto": "Depois",
+          "estado": "lista"
+        },
+        {
+          "texto": "aud_01JF…9QX",
+          "estado": "lista"
+        }
+      ],
+      "textos": {
+        "catalogo": 46,
+        "dado": 10,
+        "fora": 15
+      },
+      "bloqueios": 0
+    },
+    "UsoDoAssistente": {
+      "prototipo": "05-design/telas/3-aprovado/backoffice/UsoDoAssistente/UsoDoAssistente.dc.html",
+      "etapa": "3-aprovado",
+      "hash": "6cc450ff4631238c",
+      "estados": [
+        "painel",
+        "config",
+        "impacto",
+        "familias",
+        "mcp",
+        "mcpHistorico",
+        "mcpVazio",
+        "pausas",
+        "alerta",
+        "confirmacoes",
+        "exigirConfirmacao",
+        "confirmacaoExigida",
+        "retirarExigencia"
+      ],
+      "renderizacoes": 52,
+      "achados": [],
+      "aceitos": [],
+      "textos_fora": [
+        {
+          "texto": "Busca",
+          "estado": "painel"
+        },
+        {
+          "texto": "Catálogo",
+          "estado": "painel"
+        },
+        {
+          "texto": "Operadores",
+          "estado": "painel"
+        },
+        {
+          "texto": "Confirmações",
+          "estado": "painel"
+        },
+        {
+          "texto": "famílias",
+          "estado": "painel"
+        },
+        {
+          "texto": "Teto",
+          "estado": "painel"
+        },
+        {
+          "texto": "padrão",
+          "estado": "painel"
+        },
+        {
+          "texto": "Disponível",
+          "estado": "painel"
+        },
+        {
+          "texto": "USD",
+          "estado": "config"
+        },
+        {
+          "texto": "Correções",
+          "estado": "config"
+        },
+        {
+          "texto": "Motivo",
+          "estado": "config"
+        },
+        {
+          "texto": "Quando",
+          "estado": "config"
+        },
+        {
+          "texto": "Mudança",
+          "estado": "config"
+        },
+        {
+          "texto": "Paula",
+          "estado": "mcp"
+        },
+        {
+          "texto": "Liberado",
+          "estado": "mcpHistorico"
+        },
+        {
+          "texto": "web",
+          "estado": "mcpHistorico"
+        },
+        {
+          "texto": "Retirado",
+          "estado": "mcpHistorico"
+        },
+        {
+          "texto": "sistema",
+          "estado": "mcpHistorico"
+        },
+        {
+          "texto": "Desde",
+          "estado": "pausas"
+        },
+        {
+          "texto": "Ferramenta",
+          "estado": "confirmacoes"
+        },
+        {
+          "texto": "Cartões",
+          "estado": "confirmacoes"
+        },
+        {
+          "texto": "Confirmados",
+          "estado": "confirmacoes"
+        },
+        {
+          "texto": "Revisão",
+          "estado": "confirmacoes"
+        },
+        {
+          "texto": "Ação",
+          "estado": "confirmacoes"
+        },
+        {
+          "texto": "delete_diary_entry",
+          "estado": "confirmacoes"
+        },
+        {
+          "texto": "approve_weekly_menu",
+          "estado": "confirmacoes"
+        },
+        {
+          "texto": "duplicate_meal",
+          "estado": "confirmacoes"
+        },
+        {
+          "texto": "reforçada",
+          "estado": "confirmacoes"
+        },
+        {
+          "texto": "Reforçada",
+          "estado": "exigirConfirmacao"
+        }
+      ],
+      "textos": {
+        "catalogo": 132,
+        "dado": 14,
+        "fora": 29
+      },
+      "bloqueios": 0
+    }
+  },
+  "resumo": {
+    "telas": 9,
+    "estados": 84,
+    "renderizacoes": 336,
+    "bloqueios": 1,
+    "aceitos": 0,
+    "por_checagem": {
+      "nativo": 0,
+      "tamanho": 0,
+      "vazamento": 0,
+      "classe": 0,
+      "estado": 1
+    },
+    "textos": {
+      "catalogo": 648,
+      "dado": 69,
+      "fora": 178
+    }
+  }
+}

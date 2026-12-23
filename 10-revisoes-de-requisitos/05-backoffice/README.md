@@ -3,7 +3,7 @@ id: REV-BKO
 status: ativo
 deriva_de: [01-requisitos-funcionais/05-backoffice, 10-revisoes-de-requisitos/README.md]
 afeta: [01-requisitos-funcionais/05-backoffice, 05-design, 03-arquitetura/01-sistema/02-decisoes-adr]
-atualizado: 2026-12-22
+atualizado: 2026-12-23
 ---
 
 # Revisões — 05-backoffice (`05-backoffice`)
@@ -16,11 +16,11 @@ Registro das auditorias de prontidão e das rodadas de revisão holística do m�
 
 <!-- gerado:inicio -->
 
-_Seção gerada por `revisao_requisitos.py` em 2026-12-22T21:03:07. Não edite à mão._
+_Seção gerada por `revisao_requisitos.py` em 2026-12-23T18:24:09. Não edite à mão._
 
-## Prontidão atual (2026-12-22)
+## Prontidão atual (2026-12-23)
 
-**60 de 62 RFs prontos para desenvolvimento (96.8%)**; 1 artefatos bloqueando.
+**45 de 62 RFs prontos para desenvolvimento (72.6%)**; 2 artefatos bloqueando.
 
 | Tipo | Total | Aprovados | Rejeitados na revisão |
 |---|---|---|---|
@@ -28,12 +28,13 @@ _Seção gerada por `revisao_requisitos.py` em 2026-12-22T21:03:07. Não edite �
 | Pergunta em aberto | 13 | 13 | 0 |
 | ADR | 13 | 13 | 0 |
 | Componente | 16 | 16 | 0 |
-| Tela | 9 | 9 | 0 |
+| Tela | 9 | 7 | 0 |
 | Fluxo | 3 | 3 | 0 |
 
 Principais bloqueios:
 
-- Telas da capacidade uso-do-assistente (não desenhadas) — ausentes (2 RF)
+- Tela FichaFamilia — alterada depois da aprovação (11 RF)
+- Tela UsoDoAssistente — alterada depois da aprovação (8 RF)
 
 ## Auditorias
 
@@ -47,6 +48,7 @@ Principais bloqueios:
 
 | Rodada | Gerada | Registrada | Revisor | Aprovados | Rejeitados | Pendentes |
 |---|---|---|---|---|---|---|
+| [2026-12-23-r08](revisoes/2026-12-23-r08/) | 2026-12-23 | — | — | — | — | — |
 | [2026-12-22-r07](revisoes/2026-12-22-r07/) | 2026-12-22 | 2026-12-22 | Guilherme | 8 | 0 | 0 |
 | [2026-12-22-r06](revisoes/2026-12-22-r06/) | 2026-12-22 | 2026-12-22 | Guilherme | 10 | 0 | 0 |
 | [2026-12-14-r05](revisoes/2026-12-14-r05/) | 2026-12-14 | 2026-12-14 | Guilherme | 6 | 0 | 0 |

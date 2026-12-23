@@ -34,7 +34,7 @@
     </nav>
     <main class="bko-main">
       <sc-if value="{{narrow}}"><div class="mfp-banner mfp-banner--warning bko-narrow"><svg class="mfp-banner__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3 2 21h20zM12 10v4M12 17h.01"></path></svg><div class="mfp-banner__content"><p class="mfp-banner__title">Tela estreita</p><p class="mfp-banner__body">O backoffice foi feito para telas a partir de 1024 px. Abaixo disso as tabelas rolam na horizontal.</p></div></div></sc-if>
-      <nav class="bko-row mfp-text-body-sm mfp-text-secondary" aria-label="Caminho"><a href="../Busca/Busca.dc.html">Busca</a><span aria-hidden="true">/</span><span>Família de Guilherme</span></nav>
+      <nav class="bko-row mfp-text-body-sm mfp-text-secondary" aria-label="Caminho"><a href="../Busca/Busca.dc.html">Busca</a><span aria-hidden="true">/</span><span>Família de Guilherme</span><sc-if value="{{noMembro}}"><span aria-hidden="true">/</span><span>{{sel.nome}}</span></sc-if></nav>
       <header class="bko-head">
         <div><p class="mfp-top-bar__overline">Família · fam_7Q2K · criada em 02/12/2026</p><div class="bko-row"><h1 class="mfp-text-h1">Família de Guilherme</h1><span class="{{famBadge}}">{{famSit}}</span></div></div>
         <sc-if value="{{canAct}}"><div class="bko-row">
@@ -125,7 +125,8 @@
             <div class="mfp-progress mfp-progress--assistente" style="--mfp-progress-value:{{uso.pct}};margin-top:12px" role="progressbar" aria-valuenow="{{uso.n}}" aria-valuemin="0" aria-valuemax="100" aria-label="Uso do teto do mês"><div class="mfp-progress__fill"></div></div>
             <p class="mfp-progress-label"><span>{{uso.n}}% do teto</span><span>{{uso.teto}}</span></p>
             <dl class="bko-facts"><dt>Volta a zerar</dt><dd>01/01/2027</dd><dt>Pedidos cortados por limite</dt><dd>3 (ferramentas: 2, tempo: 1)</dd></dl>
-            <sc-if value="{{isAdmin}}"><div class="mfp-card__actions"><button type="button" class="mfp-button mfp-button--outline" onClick="{{askExc}}">{{uso.acao}}</button></div></sc-if>
+            <sc-if value="{{pausa.ativa}}"><div class="mfp-banner mfp-banner--warning" style="margin-top:12px"><svg class="mfp-banner__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3 2 21h20zM12 10v4M12 17h.01"></path></svg><div class="mfp-banner__content"><p class="mfp-banner__title">{{pausa.titulo}}</p><p class="mfp-banner__body">Motivo: {{pausa.motivo}}. Por Rafa, hoje, 11:20.</p></div></div></sc-if>
+            <sc-if value="{{isAdmin}}"><div class="mfp-card__actions"><button type="button" class="mfp-button mfp-button--outline" onClick="{{askExc}}">{{uso.acao}}</button><sc-if value="{{semPausa}}"><button type="button" class="mfp-button mfp-button--outline" onClick="{{askPausa}}">Pausar</button></sc-if><sc-if value="{{pausa.ativa}}"><button type="button" class="mfp-button mfp-button--outline" onClick="{{askRetomar}}">Retomar</button></sc-if></div></sc-if>
           </section>
           <section class="mfp-card"><h2 class="mfp-card__title">Linha do tempo</h2>
             <ul class="mfp-text-body-sm" style="margin:8px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:6px"><li>hoje, 10:42 · Bia abriu a ficha (caso 4821)</li><li>12/12 · Guilherme convidou Pedro</li><li>05/12 · Convite de Ana expirou</li><li>03/12 · Marina entrou por convite</li><li>02/12 · Guilherme criou a família</li></ul>
@@ -149,10 +150,34 @@
         <h2 class="mfp-dialog__title" id="ex-t">Exceção de teto do assistente</h2>
         <p class="mfp-dialog__body">Vale só para a Família de Guilherme. O teto padrão hoje é USD 3,00 por mês. A família não vê valores, só se o assistente está disponível.</p>
         <div class="mfp-field mfp-field--unit"><label class="mfp-field__label" for="ex-v">Teto mensal</label><div class="mfp-field__control"><input class="mfp-field__input" id="ex-v" inputmode="decimal" value="6,00"><span class="mfp-field__unit">USD</span></div><p class="mfp-field__help">Entre 0,50 e 20,00</p></div>
-        <div class="mfp-field"><label class="mfp-field__label" for="ex-d">Até <span class="mfp-field__optional">(opcional)</span></label><input class="mfp-field__input" id="ex-d" type="date" value="2027-01-31"></div>
+        <div class="mfp-field"><span class="mfp-field__label" id="ex-d-l">Até <span class="mfp-field__optional">(opcional)</span></span><button type="button" class="mfp-date-field__button" aria-haspopup="dialog" aria-labelledby="ex-d-l ex-d" id="ex-d" aria-expanded="false"><span class="mfp-date-field__value">31 jan 2027</span><svg class="mfp-date-field__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M16 3v4M8 3v4M3 10h18"></path></svg></button></div>
         <div class="mfp-field"><label class="mfp-field__label" for="ex-m">Motivo</label><input class="mfp-field__input" id="ex-m" value="Caso 4821: família em teste do modo treino"></div>
         <p class="mfp-inline-confirm__passkey"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="15" r="4"></circle><path d="M10.8 12.2 20 3M17 6l3 3"></path></svg>Será pedida a sua passkey</p>
         <div class="mfp-dialog__actions"><button type="button" class="mfp-button mfp-button--text" onClick="{{toFicha}}">Cancelar</button><button type="button" class="mfp-button mfp-button--primary" onClick="{{toComExc}}">Salvar exceção</button></div>
+      </section></div>
+  </sc-if>
+  <sc-if value="{{s.pausarAssistente}}">
+    <div class="bko-overlay"><div class="mfp-scrim"></div>
+      <section class="mfp-dialog" role="dialog" aria-modal="true" aria-labelledby="pa-t">
+        <h2 class="mfp-dialog__title" id="pa-t">Pausar o assistente?</h2>
+        <p class="mfp-dialog__body">Quem for pausado vê um aviso no app em até 1 minuto, sem o motivo. O acesso ao MCP também para. O resto do app continua funcionando.</p>
+        <div role="radiogroup" aria-label="Quem fica sem o assistente" style="display:flex;flex-direction:column;gap:8px"><sc-for list="{{quem}}" as="o"><label class="mfp-checkbox mfp-checkbox--card"><input class="mfp-checkbox__input" type="radio" name="quem" checked="{{o.on}}" onChange="{{o.pick}}"><span class="mfp-checkbox__box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span class="mfp-checkbox__text"><span class="mfp-checkbox__label">{{o.label}}</span><span class="mfp-checkbox__description">{{o.sub}}</span></span></label></sc-for></div>
+        <div class="mfp-field"><span class="mfp-field__label" id="pa-d-l">Até <span class="mfp-field__optional">(opcional)</span></span><button type="button" class="mfp-date-field__button" aria-haspopup="dialog" aria-labelledby="pa-d-l pa-d" id="pa-d" aria-expanded="false"><span class="mfp-date-field__value">{{pausaAte}}</span><svg class="mfp-date-field__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M16 3v4M8 3v4M3 10h18"></path></svg></button></div>
+        <div class="mfp-field"><label class="mfp-field__label" for="pa-c">Tipo de motivo</label><select class="mfp-field__input" id="pa-c"><option>Abuso</option><option>Atendimento</option><option>Privacidade</option><option>Correção de dados</option><option>Outro</option></select></div>
+        <div class="mfp-field"><label class="mfp-field__label" for="pa-m">Motivo</label><input class="mfp-field__input" id="pa-m" value="caso 4907: pedidos em série recusados pelo serviço"></div>
+        <p class="mfp-inline-confirm__passkey"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="15" r="4"></circle><path d="M10.8 12.2 20 3M17 6l3 3"></path></svg>Será pedida a sua passkey</p>
+        <div class="mfp-dialog__actions"><button type="button" class="mfp-button mfp-button--text" onClick="{{toFicha}}">Cancelar</button><button type="button" class="mfp-button mfp-button--primary" onClick="{{doPausar}}">Pausar</button></div>
+      </section></div>
+  </sc-if>
+  <sc-if value="{{s.retomarAssistente}}">
+    <div class="bko-overlay"><div class="mfp-scrim"></div>
+      <section class="mfp-dialog" role="dialog" aria-modal="true" aria-labelledby="re-t">
+        <h2 class="mfp-dialog__title" id="re-t">Retomar o assistente?</h2>
+        <p class="mfp-dialog__body">O assistente volta na hora para toda a família. A pausa iria até 20/12.</p>
+        <div class="mfp-field"><label class="mfp-field__label" for="re-c">Tipo de motivo</label><select class="mfp-field__input" id="re-c"><option>Atendimento</option><option>Privacidade</option><option>Abuso</option><option>Correção de dados</option><option>Outro</option></select></div>
+        <div class="mfp-field"><label class="mfp-field__label" for="re-m">Motivo</label><input class="mfp-field__input" id="re-m" value="caso 4907: resolvido com a família"></div>
+        <p class="mfp-inline-confirm__passkey"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="15" r="4"></circle><path d="M10.8 12.2 20 3M17 6l3 3"></path></svg>Será pedida a sua passkey</p>
+        <div class="mfp-dialog__actions"><button type="button" class="mfp-button mfp-button--text" onClick="{{toPausado}}">Cancelar</button><button type="button" class="mfp-button mfp-button--primary" onClick="{{toFicha}}">Retomar</button></div>
       </section></div>
   </sc-if>
   <sc-if value="{{snack}}"><div class="bko-snack"><div class="mfp-snackbar" role="status"><svg class="mfp-snackbar__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg><span class="mfp-snackbar__text">{{snack}}</span><sc-if value="{{undo}}"><button type="button" class="mfp-snackbar__action" onClick="{{toFicha}}">Desfazer</button></sc-if></div></div></sc-if>
@@ -189,7 +214,7 @@ class Component extends DCLogic {
     const st = this.state || {};
     const B = window.mfpBko;
     const theme = st.theme || q.get('theme') || 'system';
-    const STATES = [["ficha", "Ficha (Marina selecionada)"], ["membro", "Perfil de Marina com dados ocultos"], ["revelar", "Revelar dados: motivo"], ["revelado", "Dados revelados por 30 min"], ["dependente", "Lia (dependente)"], ["bloquearFamilia", "Bloquear família: confirmação"], ["bloqueada", "Família bloqueada (Desfazer)"], ["promover", "Promover a administradora: confirmação"], ["promovida", "Marina administradora (Desfazer)"], ["cancelarConvite", "Cancelar convite: confirmação"], ["remover", "Remover membro: confirmação com passkey"], ["excecaoTeto", "Exceção de teto do assistente"], ["comExcecao", "Família com exceção de teto"], ["leitura", "Papel Leitura"]];
+    const STATES = [["ficha", "Ficha (Marina selecionada)"], ["membro", "Perfil de Marina com dados ocultos"], ["revelar", "Revelar dados: motivo"], ["revelado", "Dados revelados por 30 min"], ["dependente", "Lia (dependente)"], ["bloquearFamilia", "Bloquear família: confirmação"], ["bloqueada", "Família bloqueada (Desfazer)"], ["promover", "Promover a administradora: confirmação"], ["promovida", "Marina administradora (Desfazer)"], ["cancelarConvite", "Cancelar convite: confirmação"], ["remover", "Remover membro: confirmação com passkey"], ["excecaoTeto", "Exceção de teto do assistente"], ["comExcecao", "Família com exceção de teto"], ["leitura", "Papel Leitura"], ["pausarAssistente", "Pausar o assistente: quem, até quando e motivo"], ["assistentePausado", "Assistente pausado para a família"], ["pausaPessoa", "Assistente pausado só para Guilherme, sem data"], ["retomarAssistente", "Retomar o assistente"], ["pausaSuporte", "Pausa vista pelo Suporte"]];
     const state = st.state || q.get('state') || STATES[0][0];
     const s = {}; STATES.forEach(([id]) => { s[id] = id === state; });
     const papel = st.papel || q.get('papel') || 'admin';
@@ -200,7 +225,9 @@ class Component extends DCLogic {
     keys.forEach((k) => { open[k] = String(!!s[k]); ask[k] = go(k); });
     done.bloquearFamilia = go('bloqueada'); done.promover = go('promovida'); done.cancelarConvite = go('ficha'); done.remover = go('ficha');
     const lia = s.dependente;
-    const papelEf = s.leitura ? 'leitura' : papel;
+    const papelEf = s.leitura ? 'leitura' : (s.pausaSuporte ? 'suporte' : papel);
+    const quemId = st.quem || q.get('quem') || 'familia';
+    const pausado = s.assistentePausado || s.pausaPessoa || s.retomarAssistente || s.pausaSuporte;
     const ok = 'mfp-badge mfp-badge--success', wait = 'mfp-badge mfp-badge--warning', info = 'mfp-badge mfp-badge--info', bad = 'mfp-badge mfp-badge--danger';
     const blk = s.bloqueada;
     const M = [
@@ -231,8 +258,13 @@ class Component extends DCLogic {
       admins: s.promovida ? 'Guilherme, Marina' : 'Guilherme', convites: s.cancelarConvite ? '2 (Pedro, Ana expirado)' : '2 (Pedro; Ana expirado)',
       sel: lia ? { nome: 'Lia', dep: true, depTxt: ' e a marca "dado de dependente"', nota: 'Dependente sem conta. Os dados são cuidados pelos responsáveis.' } : { nome: 'Marina', dep: false, depTxt: '', nota: 'Cardápio e receitas aparecem direto. Dados de saúde ficam ocultos até você revelar com motivo.' },
       uso: comExc ? { pct: '41%', n: 41, teto: 'teto USD 6,00 (exceção até 31/01/2027)', sit: 'Com exceção', badge: info, acao: 'Alterar exceção' }
-                  : { pct: '82%', n: 82, teto: 'teto padrão USD 3,00', sit: 'Disponível', badge: ok, acao: 'Definir exceção de teto' },
+                  : { pct: '82%', n: 82, teto: 'teto padrão USD 3,00', sit: pausado ? 'Pausado' : 'Disponível', badge: pausado ? wait : ok, acao: 'Definir exceção de teto' },
       askReveal: go('revelar'), doReveal: go('revelado'), toMembro: go(lia ? 'dependente' : 'membro'), toFicha: go('ficha'),
+      noMembro: s.membro || s.revelar || s.revelado || lia,
+      semPausa: !pausado, pausa: { ativa: pausado, titulo: s.pausaPessoa ? 'Assistente de Guilherme pausado, sem data final' : 'Assistente pausado até 20/12', motivo: s.pausaPessoa ? 'conta em análise (caso 4911)' : 'caso 4907: pedidos em série recusados pelo serviço' },
+      quem: [['familia', 'Toda a família', 'Guilherme e Marina'], ['guilherme', 'Só Guilherme', 'guilherme@exemplo.com'], ['marina', 'Só Marina', 'marina@exemplo.com']].map(([id, label, sub]) => ({ label, sub, on: id === quemId, pick: () => set({ quem: id }) })),
+      pausaAte: quemId === 'familia' ? '20 dez 2026' : 'Sem data final',
+      askPausa: go('pausarAssistente'), doPausar: go(quemId === 'familia' ? 'assistentePausado' : 'pausaPessoa'), askRetomar: go('retomarAssistente'), toPausado: go('assistentePausado'),
       askExc: go('excecaoTeto'), toComExc: go('comExcecao'),
       snack: s.bloqueada ? 'A Família de Guilherme foi bloqueada.' : (s.promovida ? 'Marina agora é administradora.' : (s.comExcecao ? 'Exceção salva: USD 6,00 até 31/01/2027.' : '')),
       undo: s.bloqueada || s.promovida };

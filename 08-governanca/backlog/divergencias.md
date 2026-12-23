@@ -260,6 +260,16 @@ Achadas em 2026-12-18 pelas jornadas E2E do catálogo de alimentos (DIV-186 a 19
 |---|---|---|---|---|---|---|---|
 | DIV-088 | tela desatualizada | `RF-IA-LIMITES-013`: a linha escrita pela ferramenta mudou de "Avaliação do assistente: C04, C08" para "Comportamento do modelo, observado em uso: C04, C08" (ADR-0053 reescrito a pedido do responsável na r01); história e cenários iguais | Tela AcoesDoAssistente, aprovada na r01 com a versão anterior do RF | 2026-12-13, `pronto` | corrigida | sem decisão (mecânico: DEC-003, vale o RF aprovado; o RF foi aprovado na r02 já com a linha nova) | Nada muda na tela; `recarimbar` da tela para a versão aprovada do RF |
 
+## Módulo 05 — backoffice
+
+(Faixa DIV-510 a DIV-519 da implementação do backoffice.)
+
+| ID | Tipo | Ponta A | Ponta B | Achada em | Estado | Decisão | Correção |
+|---|---|---|---|---|---|---|---|
+| DIV-510 | requisito x contrato | `RN-BKO-USOIA-009`: só o Administrador pausa e retoma, com passkey; `RN-BKO-USOIA-002`: alterar pede passkey e motivo | `CMD-AdminResumeAssistant` e `CMD-AdminRemoveToolConfirmationOverride` não pediam passkey recente, e a tabela de uso via assistente também não | 2026-12-23, desenho das telas de `RF-BKO-USOIA-007` e `-008` | corrigida | sem decisão nova (o requisito aprovado manda); a tabela de uso via assistente volta na r08 | `admin_contracts.py`, contratos e catálogo regerados |
+| DIV-511 | requisito x contrato | `RN-BKO-USOIA-009`: Suporte e Leitura veem a pausa e o motivo | `QRY-AdminListAssistantControls` devolvia só a categoria do motivo e os ids, sem o texto nem os nomes que a tela mostra | 2026-12-23, idem | corrigida | sem decisão nova (o requisito aprovado manda) | `reasonText`, `userName` e `familyName` nas pausas |
+| DIV-512 | requisito x contrato | `RF-BKO-USOIA-007`, cenário "Vindo de um alerta": o operador vê as contagens que dispararam o alerta | Nenhum contrato devolvia alertas do `SIN-IA-17` | 2026-12-23, idem | corrigida | sem decisão nova; vieram as detecções do ADR-0072 §4, só com contagens | lista `alerts` em `QRY-AdminListAssistantControls` |
+
 ## Módulos 01 e 03 — regras decididas na revisão do 02
 
 Achadas e decididas na revisão do módulo 02, que já as aplica. O que falta é o texto das regras nos módulos 01 e 03, com reaprovação e revalidação do código entregue (`DEC-059`); por isso não seguram o código do 02 (`DEC-061`) e ficam aqui até a thread própria.
