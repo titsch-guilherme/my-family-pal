@@ -10,6 +10,7 @@ export interface FoodReadModel {
   getFamilyFood(familyId: string, foodId: string): Promise<FamilyFoodView | undefined>;
   listFamilyFoods(familyId: string): Promise<FamilyFoodView[]>;
   putFamilyFoodIfNewer(view: FamilyFoodView): Promise<'applied' | 'skipped'>;
+  /** Removes the food and leaves a tombstone: a late copy never comes back, and who waits for the removal knows it (ADR-0078). */
   deleteFamilyFood(familyId: string, foodId: string): Promise<void>;
 }
 
@@ -37,6 +38,20 @@ export interface BaseCatalogSource {
 
 /** Kinds of the command side's records mirrored as they are (a member's data). */
 export type MirroredKind = 'entry' | 'targets' | 'targetsversion' | 'restrictions' | 'favorite' | 'recipe' | 'menu' | 'guide';
+
+/**
+ * Version of the tombstone of an id that never comes back (a food, a recipe or a diary entry removed): above any
+ * version, so no late copy passes it.
+ */
+export const REMOVED_FOR_GOOD = Number.MAX_SAFE_INTEGER;
+
+/** How far the projection got with one document: its version, `removed` when it left a tombstone, `undefined` when not seen yet. */
+export type DocProgress = { readonly version: number } | 'removed' | undefined;
+
+/** The progress of the projection by document (ADR-0078). */
+export interface ProgressSource {
+  progressOf(familyId: string, kind: 'food' | MirroredKind, id: string): Promise<DocProgress>;
+}
 
 /** A record of the write table: what the command side stores, with its optimistic version. */
 export interface MirroredRecord<T = unknown> {
@@ -92,4 +107,4 @@ export interface WriteModelSource {
 }
 
 /** Everything the query side keeps in its `-read` table. */
-export type ReadModel = FoodReadModel & RecordMirror & DirectoryStore & HealthStore;
+export type ReadModel = FoodReadModel & RecordMirror & ProgressSource & DirectoryStore & HealthStore;

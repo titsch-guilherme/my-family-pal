@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-IA-CONVERSA-018-app-ios
 status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
-prontidao: bloqueada   # gerado
+prontidao: pronta   # gerado
 responsavel: 
 rf: RF-IA-CONVERSA-018
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/conversacao/historias-de-usuario, 10-revisoes-de-requisitos/04-assistente-ia]
 afeta: [app-ios]
-base: 0ff43eee3b072746
-atualizado: 2026-12-14
+base: 23c7c8907b2f42a0
+atualizado: 2026-12-22
 ---
 
 # RF-IA-CONVERSA-018 · app-ios — Assistente pausado pela equipe
@@ -25,12 +25,12 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 | Verificação | Situação | Detalhe |
 |---|---|---|
 | RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-14-r07 (2026-12-14) |
-| Auditoria de prontidão do RF | ⛔ | Tela desenhada: Nenhuma tela em 05-design/telas/<etapa>/assistente-ia/ cita o RF. Matriz: R1 Assistente (estado novo) |
-| Telas em `3-aprovado` | ⚠️ | RF sem tela desenhada (confirme se a interface é do sistema) |
-| Componentes do design system em `3-aprovado` | ✅ | 0 componentes |
+| Auditoria de prontidão do RF | ✅ | sem falhas |
+| Telas em `3-aprovado` | ✅ | Assistente |
+| Componentes do design system em `3-aprovado` | ✅ | 20 componentes |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 2 publicados |
 
-**Bloqueada:** resolva os itens ⛔ antes de começar.
+**Pronta.**
 
 ## 2. Onde implementar
 
@@ -50,7 +50,120 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 
 ## 4. Interface: telas, design system e fluxos
 
-Nenhuma tela desenhada liga este RF (interface do sistema ou comportamento sem tela).
+| Tela | Estados (`?state=`) | Tamanhos (`?size=`) | Protótipo | Etapa |
+|---|---|---|---|---|
+| [Assistente](../../../../05-design/telas/3-aprovado/assistente-ia/Assistente/README.md) | `inicio`, `inicio-membro`, `inicio-dependente`, `pensando`, `respondendo`, `interrompida`, `resultado`, `desfeito`, `escolha`, `confirmacao`, `reforcada`, `confirmada`, `cancelada`, `expirada`, `lote`, `so-na-tela`, `sem-permissao`, `convite`, `leitor`, `erro`, `falha-parcial`, `nao-enviada`, `sem-conexao`, `limite`, `pausado`, `pausado-sem-data`, `muitos-pedidos`, `indisponivel`, `longa`, `saude`, `acoes-do-dia`, `plano`, `ajustar`, `plano-ajustado`, `plano-salvo`, `plano-dependente`, `plano-expirado`, `plano-descartado`, `plano-falha`, `plano-recusado`, `refeicao`, `refeicao-marcas`, `refeicao-dependente`, `refeicao-registrada`, `refeicao-falha`, `planejado`, `receita-foto`, `receita`, `receita-pronta`, `receita-salva`, `foto-ilegivel`, `foto-recusada`, `cardapio`, `cardapio-avisos`, `cardapio-recusado`, `retomada`, `cartao-dia`, `cartao-dia-vazio`, `cartao-dia-dependente`, `cartao-cardapio`, `cartao-medida`, `treino-hoje`, `foto-anexada`, `foto-prato`, `foto-embalagem`, `foto-equipamento`, `foto-saude`, `ditando`, `microfone-negado`, `avaliada`, `nao-ajudou`, `limite-tentativas`, `proposta-nao-fechou`, `treino-em-andamento`, `treino-sem-plano`, `treino-inicio`, `treino-serie`, `treino-descanso`, `treino-serie-voz`, `treino-serie-desfeita`, `treino-desatualizado`, `treino-fora-do-limite`, `treino-duvida`, `treino-dor`, `treino-quanto-falta`, `treino-troca`, `treino-recolhido`, `treino-ultima`, `treino-confirmar-fim`, `treino-descartar`, `treino-concluido`, `treino-nao-sincronizado`, `treino-sem-conexao`, `treino-parado`, `treino-recolhido-saida`, `treino-dependente` | compact, medium, expanded, large | [Assistente.dc.html](../../../../05-design/telas/3-aprovado/assistente-ia/Assistente/Assistente.dc.html) | 3-aprovado |
+
+**Estrutura por tamanho** (medida no protótipo aprovado, no estado mais comum de cada tamanho; "Protótipo que vale" vem do `design_por_tamanho` do roteiro de captura. Abra o protótipo com `?size=` para ver o desenho):
+
+| Tela | Tamanho | Navegação | Painéis | Grade de cartões | ActionDock | Protótipo que vale |
+|---|---|---|---|---|---|---|
+| Assistente | compact | TabBar (inferior) (18 estado(s) diferem) | 1 | 2 colunas | — | o próprio |
+| Assistente | medium | NavigationRail | 1 | 3 colunas | — | o próprio |
+| Assistente | expanded | NavigationRail | 1 | 3 colunas | — | o próprio |
+| Assistente | large | rail expandido (gaveta) | 1 | 3 colunas | — | o próprio |
+
+**Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
+
+| Componente | Spec na plataforma | Etapa do design |
+|---|---|---|
+| Avatar | [Avatar/app-ios.md](../../../00-design-system/Avatar/app-ios.md) | 3-aprovado |
+| Badge | [Badge/app-ios.md](../../../00-design-system/Badge/app-ios.md) | 3-aprovado |
+| Banner | [Banner/app-ios.md](../../../00-design-system/Banner/app-ios.md) | 3-aprovado |
+| Button | [Button/app-ios.md](../../../00-design-system/Button/app-ios.md) | 3-aprovado |
+| ChatBubble | [ChatBubble/app-ios.md](../../../00-design-system/ChatBubble/app-ios.md) | 3-aprovado |
+| Checkbox | [Checkbox/app-ios.md](../../../00-design-system/Checkbox/app-ios.md) | 3-aprovado |
+| Chip | [Chip/app-ios.md](../../../00-design-system/Chip/app-ios.md) | 3-aprovado |
+| Composer | [Composer/app-ios.md](../../../00-design-system/Composer/app-ios.md) | 3-aprovado |
+| ConfirmCard | [ConfirmCard/app-ios.md](../../../00-design-system/ConfirmCard/app-ios.md) | 3-aprovado |
+| EmptyState | [EmptyState/app-ios.md](../../../00-design-system/EmptyState/app-ios.md) | 3-aprovado |
+| IconButton | [IconButton/app-ios.md](../../../00-design-system/IconButton/app-ios.md) | 3-aprovado |
+| NavigationRail | [NavigationRail/app-ios.md](../../../00-design-system/NavigationRail/app-ios.md) | 3-aprovado |
+| ProposalCard | [ProposalCard/app-ios.md](../../../00-design-system/ProposalCard/app-ios.md) | 3-aprovado |
+| RestTimer | [RestTimer/app-ios.md](../../../00-design-system/RestTimer/app-ios.md) | 3-aprovado |
+| StatGroup | [StatGroup/app-ios.md](../../../00-design-system/StatGroup/app-ios.md) | 3-aprovado |
+| StepProgress | [StepProgress/app-ios.md](../../../00-design-system/StepProgress/app-ios.md) | 3-aprovado |
+| TabBar | [TabBar/app-ios.md](../../../00-design-system/TabBar/app-ios.md) | 3-aprovado |
+| TopBar | [TopBar/app-ios.md](../../../00-design-system/TopBar/app-ios.md) | 3-aprovado |
+| ViewCard | [ViewCard/app-ios.md](../../../00-design-system/ViewCard/app-ios.md) | 3-aprovado |
+| WorkoutCoach | [WorkoutCoach/app-ios.md](../../../00-design-system/WorkoutCoach/app-ios.md) | 3-aprovado |
+
+**Mapa da tela para SwiftUI** (gerado do protótipo aprovado; medidas dos componentes na spec de cada um em `00-design-system`; pt = px do protótipo):
+
+| Tela | Bloco do protótipo | Variantes usadas | No código | Existe |
+|---|---|---|---|---|
+| Assistente | `mfp-avatar` | `tone-1`, `tone-2`, `tone-4` | `MfpAvatar` | ✓ |
+| Assistente | `mfp-badge` | `module-saude`, `success`, `warning` | `MfpBadge` | ✓ |
+| Assistente | `mfp-banner` | `info`, `warning` | `MfpBanner` | ✓ |
+| Assistente | `mfp-button` | `danger`, `lg`, `outline`, `primary`, `secondary`, `sm`, `text` | `MfpButton` | ✓ |
+| Assistente | `mfp-chat` | — | `MfpChat` | falta |
+| Assistente | `mfp-chat-bubble` | `assistant`, `error`, `streaming`, `user` | `MfpChatBubble` | falta |
+| Assistente | `mfp-chat-feedback` | — | `MfpChatFeedback` | falta |
+| Assistente | `mfp-chat-result` | — | `MfpChatResult` | falta |
+| Assistente | `mfp-chat-status` | — | `MfpChatStatus` | falta |
+| Assistente | `mfp-checkbox` | — | `MfpCheckbox` | ✓ |
+| Assistente | `mfp-chip` | `suggestion` | `MfpChip` | ✓ |
+| Assistente | `mfp-composer` | — | `MfpComposer` | falta |
+| Assistente | `mfp-confirm-card` | `destructive`, `resolved` | `MfpConfirmCard` | falta |
+| Assistente | `mfp-empty-state` | — | `MfpEmptyState` | ✓ |
+| Assistente | `mfp-icon-button` | `filled`, `outline`, `tonal` | `MfpIconButton` | ✓ |
+| Assistente | `mfp-list-item` | — | `MfpListItem` | ✓ |
+| Assistente | `mfp-nav-rail` | `expanded` | `MfpNavRail` | ✓ |
+| Assistente | `mfp-proposal-card` | `resolved` | `MfpProposalCard` | falta |
+| Assistente | `mfp-rest-timer` | — | `MfpRestTimer` | ✓ |
+| Assistente | `mfp-snackbar` | — | `MfpSnackbar` | falta |
+| Assistente | `mfp-stat` | `accent` | `MfpStat` | falta |
+| Assistente | `mfp-stat-group` | — | `MfpStatGroup` | ✓ |
+| Assistente | `mfp-step-progress` | — | `MfpStepProgress` | ✓ |
+| Assistente | `mfp-tab-bar` | — | `MfpTabBar (DEC-001)` | ✓ |
+| Assistente | `mfp-top-bar` | `large` | `MfpTopBar (DEC-001: do design system, não a barra do sistema)` | ✓ |
+| Assistente | `mfp-typing` | — | `MfpTyping` | falta |
+| Assistente | `mfp-view-card` | `day-summary`, `exercise-guide`, `measure-trend`, `todays-workout`, `week-menu`, `workout-summary` | `MfpViewCard` | falta |
+| Assistente | `mfp-workout-coach` | `collapsed`, `finish`, `idle`, `rest`, `set`, `strip` | `MfpWorkoutCoach` | falta |
+
+Variante no código: parâmetro do inicializador (enum `Variant`/`Size` na ficha do componente). Bloco que "falta" é implementado (ou estendido) no design system da plataforma antes da tela.
+
+**Medidas próprias das telas** (o `<style>` do protótipo, além do design system):
+
+- Assistente: `.sx-card-actions`: gap 8px · margin-top 8px
+- Assistente: `.sx-card-actions--end`: margin-top 0
+- Assistente: `.sx-choices`: gap 8px · max-width 88%
+- Assistente: `.sx-changes`: margin 0 · padding-left 20px · gap 4px · font 400 14px/1.45 "DM Sans"
+- Assistente: `.sx-consequence`: margin 0 · font 500 14px/1.45 "DM Sans"
+- Assistente: `.sx-resolved`: font 500 13px/1.4 "DM Sans"
+- Assistente: `.sx-thumb`: width 112px · height 84px · margin-bottom 8px · border-radius 12px
+- Assistente: `.sx-thumb svg`: width 28px · height 28px
+- Assistente: `.sx-counter`: margin 0 · padding-inline 8px · font 500 12px/1.3 "DM Sans"
+- Assistente: `.sx-note`: margin 0 · font 400 13px/1.45 "DM Sans"
+- Assistente: `.sx-stack`: gap 12px · min-width 0
+- Assistente: `.sx-list`: margin 0 · padding 0 · border 1px solid var(--mfp-border-default) · border-radius 16px
+- Assistente: `.sx-row > .mfp-list-item`: min-width 0
+- Assistente: `.mfp-empty-state`: margin-block auto
+- Assistente: `.sx-thumb--sm`: width 56px · height 44px · margin 0
+- Assistente: `.sx-attach`: gap 8px · padding-inline 8px
+- Assistente: `.sx-mic`: width 14px · height 14px
+
+**Capturas esperadas** (swift-snapshot-testing (scripts/snapshots.sh) e Maestro (simulador de referência); arquivo `ios-<id>-<tamanho>[-escuro].png`; roteiro em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json`):
+
+| Captura | Tela e estado | Tamanhos | Observação |
+|---|---|---|---|
+| `assistente-pausado` | Assistente `pausado` | compact | — |
+| `assistente-pausado-sem-data` | Assistente `pausado-sem-data` | compact | — |
+
+**Decisões do responsável que valem aqui** ([registro de decisões](../../../../08-governanca/atas-e-decisoes/decisoes-de-implementacao.md); leia a linha inteira antes de implementar):
+
+- **DEC-001** (2026-12-11): No iOS, o app segue o protótipo e não os componentes do sistema: TopBar, TabBar e Dialog são do design system (o Dialog é apresentado como `fullScreenCover` com fundo transparente, não como `alert`)
+- **DEC-014** (2026-12-11): As margens de 36/32 pt das telas de entrada contam a partir da área segura (abaixo da barra de status); no Maestro, compara-se só a área do app, sem as barras
+- **DEC-120** (2026-12-13): (DEC-096 a DEC-119 são de outras threads.) Fuso horário no `servico-saude` (B3 e B4 do code review do PR 68): toda chamada a `/api/health` leva o cabeçalho `X-Time-Zone` com o fuso IANA do aparelho; sem ele vale `America/Sao_Paulo`, fuso inválido dá 400 `invalid-time-zone`. O serviço calcula hoje, o dia da semana e…
+- **DEC-121** (2026-12-13): Demais pontos do code review do PR 68 e perfil de saúde da r13: (1) o perfil de saúde (`RN-SAU-PROGRESSO-011`) mora no `servico-saude`, com a query `GetHealthProfile` e o command `UpdateHealthProfile`; `RecordBodyAssessment` troca `ageYears` por `birthDate` em `estimateInputs` e grava sexo e data no perfil (contrato…
+- **DEC-236** (2026-12-13): A sessão que nasce do login por senha é renovada pela API do Cognito (`REFRESH_TOKEN_AUTH`), não por `/oauth2/token`, nos três clientes. O cliente guarda de onde veio a sessão junto dos tokens _(vigente até a revisão do ADR-0066 (escolha delegada; o responsável pode desfazer))_
+- **DEC-333** (2026-12-14): **"Hoje" do diário e do cardápio é o dia do aparelho de quem chama (módulo 02, cardápio semanal).** Pedido do Guilherme na correção por capacidade: o `servico-alimentacao` deixa de decidir "data futura" (RN-ALI-DIARIO-005) e "semana passada" (RN-ALI-CARDAPIO-011) em UTC com um dia de folga. Como no `servico-saude` (…
+- **DEC-415** (2026-12-14): **Texto do aviso quando a atualização falha com dados na tela.** O APP-P-10 decidiu que o aviso aparece quando "a última atualização falhou ou está sem conexão", sem texto para a falha. Com conexão, uma atualização que falha (servidor fora, 5xx, rede sem internet) mantém os dados e mostra "Não foi possível atualizar…
+- **DEC-471** (2026-12-14): **iOS: família recém-criada que a leitura ainda não tem não devolve a "Criar sua família"; e a marca da conta nova é da sessão que aceitou os termos.** (1) Jornada 01 no iOS contra dev: `CreateFamily` aceito às 18:24:04,383 UTC e projetado às 18:24:05,58 a 05,61 (1,25 s); a aba Família, aberta nesse intervalo, leu o…
+- **DEC-569** (2026-12-17): **Três respostas do responsável sobre testes e divergências da execução de treino.** (1) Três casos deixam de pedir captura e seguem com o teste mockado, porque não têm desenho próprio: registrar pela tecla de envio (RF-SAU-EXECUCAO-002 C04), fim do descanso em segundo plano (RF-SAU-EXECUCAO-004 C03) e movimento red…
+- **DEC-578** (2026-12-17): **Dois casos do web ficam adiados até a tela existir:** rascunho do Assistente ao trocar de destino (RF-APP-NAV-003 C02), até a conversa existir no web; destino atual dentro de "Mais" (RF-APP-NAV-010 C05), até o sexto destino
+- **DEC-610** (2026-12-17): (Faixa DEC-610 a DEC-629 para a thread do E2E.) **"Pergunte ao assistente" no web sai do E2E até o Assistente existir em dev.** O caso C05 do RF-IDF-SOBRE-006 passa a ser provado no web pelo teste mockado, que toca no botão e confere que o Assistente abre, e pelo screenshot. O web-app de dev esconde o Assistente, en…
+- **DEC-945** (2026-12-22): **Aviso de assistente pausado.** A tela mostra a faixa "Assistente pausado" no topo, com a data da volta ou, sem data, o contato do suporte; o campo de mensagem fica desativado e o histórico continua aberto. O app lê `paused` e `pausedUntil` em `QRY-GetAssistantStart`
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
 
@@ -64,8 +177,8 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 
 ## 6. Qualidade exigida
 
-- **RNF:** [RNF-AGENTE-SEG-017](../../../../02-requisitos-nao-funcionais/02-por-componente/api-agente/README.md) (mais os transversais da matriz: RNF-SEG-008, RNF-OBS-001, RNF-OBS-003, RNF-USAB-001, RNF-USAB-003, RNF-COMPAT-004).
-- **ADRs:** [ADR-0072](../../../../03-arquitetura/01-sistema/02-decisoes-adr/0072-controles-de-plataforma-do-assistente.md) (aprovado).
+- **RNF:** [RNF-AGENTE-SEG-017](../../../../02-requisitos-nao-funcionais/02-por-componente/api-agente/README.md), [RNF-AGENTE-QUAL-007](../../../../02-requisitos-nao-funcionais/02-por-componente/api-agente/README.md) (mais os transversais da matriz: RNF-SEG-008, RNF-OBS-001, RNF-OBS-003, RNF-USAB-001, RNF-USAB-003, RNF-COMPAT-004).
+- **ADRs:** [ADR-0072](../../../../03-arquitetura/01-sistema/02-decisoes-adr/0072-controles-de-plataforma-do-assistente.md) (aprovado), [ADR-0085](../../../../03-arquitetura/01-sistema/02-decisoes-adr/0085-e2e-do-mcp-e-do-assistente-sem-o-app.md) (aprovado).
 - **Decisões adiadas a conferir antes de começar** (AGENTS.md §7.2): `REV-010` ADR-0072 (controles de plataforma do assistente), `RNF-AGENTE-SEG-016` a `-019`, `RNF-AGEN.
 
 ## 7. Critérios de aceite → testes
@@ -100,7 +213,28 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Pausado sem data` | `54ffb23142db39d0` |
 | RN | `RN-IA-CONVERSA-023` | `ebb1feb9e046940e` |
 | Contrato | `codigo/contratos/agent/commands/SendMessage.v1.json` | `e8af92d60ec628d3` |
-| Contrato | `codigo/contratos/agent/queries/GetAssistantStart.v1.json` | `8a6e3a5ba69a5683` |
+| Contrato | `codigo/contratos/agent/queries/GetAssistantStart.v1.json` | `70fe5addee5e43aa` |
+| Tela | `assistente-ia/Assistente` | `4eeb0ef75f061d51` |
+| Componente | `Avatar` | `6401c9f0d21fa338` |
+| Componente | `Badge` | `ee6d5a9ea892e214` |
+| Componente | `Banner` | `ccded58ba9b878c6` |
+| Componente | `Button` | `14619664fcc3d575` |
+| Componente | `ChatBubble` | `67acb76a2d00f116` |
+| Componente | `Checkbox` | `ea5728feccf3b51b` |
+| Componente | `Chip` | `7b4bc821aeb40fc0` |
+| Componente | `Composer` | `87b07821f778a31d` |
+| Componente | `ConfirmCard` | `ea39d622ca63897c` |
+| Componente | `EmptyState` | `e81b481a75b072a7` |
+| Componente | `IconButton` | `9f61e15a74322502` |
+| Componente | `NavigationRail` | `6018bfc482d1154d` |
+| Componente | `ProposalCard` | `13e998fd1685dcf7` |
+| Componente | `RestTimer` | `863e1849bde4e57a` |
+| Componente | `StatGroup` | `cc5cce7564c42049` |
+| Componente | `StepProgress` | `31f512198ce7e7a4` |
+| Componente | `TabBar` | `09a5d97222cbf08e` |
+| Componente | `TopBar` | `b587f4f3dccd38b7` |
+| Componente | `ViewCard` | `afaced133da0ed21` |
+| Componente | `WorkoutCoach` | `9185ee181e1e1f1e` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -114,3 +248,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-14 | criada | gerada a partir do RF aprovado |
+| 2026-12-22 | base alterada | Componente `Avatar` (novo); Componente `Badge` (novo); Componente `Banner` (novo); Componente `Button` (novo); Componente `ChatBubble` (novo); Componente `Checkbox` (novo); Componente `Chip` (novo); Componente `Composer` (novo); Componente `ConfirmCard` (novo); Componente `EmptyState` (novo); Componente `IconButton` (novo); Componente `NavigationRail` (novo); Componente `ProposalCard` (novo); Componente `RestTimer` (novo); Componente `StatGroup` (novo); Componente `StepProgress` (novo); Componente `TabBar` (novo); Componente `TopBar` (novo); Componente `ViewCard` (novo); Componente `WorkoutCoach` (novo); Contrato `codigo/contratos/agent/queries/GetAssistantStart.v1.json` (8a6e3a5b→70fe5add); Tela `assistente-ia/Assistente` (novo) |

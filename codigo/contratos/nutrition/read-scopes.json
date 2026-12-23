@@ -1,0 +1,89 @@
+{
+  "$comment": "Tipos de documento que cada query da alimentação lê da projeção (ADR-0078, emenda de 2026-12-20, DEC-900). Fonte única: servico-alimentacao espera por ela e os apps mandam por ela (read-scopes.ts), como em health/read-scopes.json.",
+  "queries": {
+    "SearchFoods": {
+      "kinds": [
+        "food"
+      ]
+    },
+    "GetFood": {
+      "kinds": [
+        "food"
+      ],
+      "item": {
+        "kind": "food",
+        "param": "foodId"
+      }
+    },
+    "LookupFoodByBarcode": {
+      "kinds": [
+        "food"
+      ]
+    },
+    "GetFoodDiary": {
+      "kinds": [
+        "entry",
+        "targets",
+        "restrictions",
+        "menu"
+      ]
+    },
+    "ListRecentAndFavoriteItems": {
+      "kinds": [
+        "entry",
+        "favorite",
+        "food",
+        "recipe"
+      ]
+    },
+    "GetMemberMacroTargets": {
+      "kinds": [
+        "targets"
+      ],
+      "item": {
+        "kind": "targets",
+        "param": "memberId"
+      }
+    },
+    "CalculateSuggestedMacroTargets": {
+      "kinds": []
+    },
+    "GetDietaryRestrictions": {
+      "kinds": [
+        "restrictions"
+      ],
+      "item": {
+        "kind": "restrictions",
+        "param": "memberId"
+      }
+    },
+    "SearchRecipes": {
+      "kinds": [
+        "recipe"
+      ]
+    },
+    "GetRecipe": {
+      "kinds": [
+        "recipe",
+        "menu"
+      ],
+      "item": {
+        "kind": "recipe",
+        "param": "recipeId"
+      }
+    },
+    "GetWeeklyMenu": {
+      "kinds": [
+        "menu"
+      ]
+    },
+    "GetMenuSetupGuide": {
+      "kinds": [
+        "menu",
+        "guide",
+        "recipe",
+        "targets"
+      ]
+    }
+  }
+}

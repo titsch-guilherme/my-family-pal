@@ -3,6 +3,7 @@ import { ConflictError, ForbiddenError } from '@mfp/service-kit/errors';
 import { actingMember, assertAdult as assertAdultMember, assertMemberAccess } from '../domain/access.ts';
 import type { DirectoryMember, FamilyDirectory, MemberDirectory } from '../ports/directory.ts';
 import type { DomainEvent } from '../domain/events.ts';
+import { versionsOf } from '../domain/versions.ts';
 import { ConcurrentUpdateError, type Clock, type Delete, type IdGenerator, type Put, type WriteStore } from '../ports/write-store.ts';
 
 /** What every command receives from the HTTP adapter. */
@@ -81,9 +82,13 @@ export async function memberAccess(
 export async function run(deps: RunDeps, envelope: CommandEnvelope, decide: () => Promise<Plan>): Promise<CommandOutput> {
   for (let attempt = 1; ; attempt += 1) {
     const plan = await decide();
+    const versions = versionsOf(plan);
     const output: CommandOutput = {
       aggregateId: plan.aggregateId,
       ...(plan.result === undefined ? {} : { result: plan.result }),
+      // ADR-0078 (DEC-900): what the client waits for on its next read; repeated as is by the idempotent replay. The
+      // follow-up commits come after the answer is recorded, so their documents are not in it (DEC-317).
+      ...(versions.length > 0 ? { versions } : {}),
     };
     try {
       await deps.store.commit({

@@ -34,16 +34,16 @@
     </nav>
     <main class="bko-main">
       <sc-if value="{{narrow}}"><div class="mfp-banner mfp-banner--warning bko-narrow"><svg class="mfp-banner__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3 2 21h20zM12 10v4M12 17h.01"></path></svg><div class="mfp-banner__content"><p class="mfp-banner__title">Tela estreita</p><p class="mfp-banner__body">O backoffice foi feito para telas a partir de 1024 px. Abaixo disso as tabelas rolam na horizontal.</p></div></div></sc-if>
-      <nav class="bko-row mfp-text-body-sm mfp-text-secondary" aria-label="Caminho"><a href="../Busca/Busca.dc.html">Busca</a><span aria-hidden="true">/</span><a href="../FichaFamilia/FichaFamilia.dc.html">Família de Guilherme</a><span aria-hidden="true">/</span><span>Marina</span></nav>
+      <nav class="bko-row mfp-text-body-sm mfp-text-secondary" aria-label="Caminho"><a href="../Busca/Busca.dc.html">Busca</a><span aria-hidden="true">/</span><a href="../FichaFamilia/FichaFamilia.dc.html">Família de Guilherme</a><span aria-hidden="true">/</span><span>{{p.nome}}</span></nav>
       <header class="bko-head">
-        <div class="bko-row" style="gap:16px"><span class="mfp-avatar mfp-avatar--lg mfp-avatar--tone-2" aria-hidden="true">M</span><div><p class="mfp-top-bar__overline">Usuário</p><h1 class="mfp-text-h1">Marina</h1><p class="mfp-text-body-sm mfp-text-secondary">marina@exemplo.com · usr_M4R1 · conta Google</p></div><span class="{{badge}}">{{sit}}</span></div>
+        <div class="bko-row" style="gap:16px"><span class="{{p.avatar}}" aria-hidden="true">{{p.ini}}</span><div><p class="mfp-top-bar__overline">Usuário</p><h1 class="mfp-text-h1">{{p.nome}}</h1><p class="mfp-text-body-sm mfp-text-secondary">{{p.email}} · {{p.id}} · conta Google</p></div><span class="{{badge}}">{{sit}}</span></div>
         <div class="bko-row">
           <sc-if value="{{ativo}}"><div class="mfp-inline-confirm">
             <button type="button" class="mfp-button mfp-button--outline" aria-expanded="{{open.confirmarBloqueio}}" onClick="{{ask.confirmarBloqueio}}">Bloquear</button>
             <sc-if value="{{s.confirmarBloqueio}}">
-            <section class="mfp-inline-confirm__panel" role="dialog" aria-label="Bloquear Marina?">
-              <p class="mfp-inline-confirm__title">Bloquear Marina?</p>
-              <p class="mfp-inline-confirm__body">Marina perde o acesso ao app e as sessões dela terminam. Os dados ficam guardados. Dá para desfazer.</p>
+            <section class="mfp-inline-confirm__panel" role="dialog" aria-label="Bloquear {{p.nome}}?">
+              <p class="mfp-inline-confirm__title">Bloquear {{p.nome}}?</p>
+              <p class="mfp-inline-confirm__body">{{p.nome}} perde o acesso ao app e as sessões terminam. Os dados ficam guardados. Dá para desfazer.</p>
               <div class="mfp-field"><label class="mfp-field__label">Motivo</label><select class="mfp-field__input"><option>Pedido do titular (caso 4821)</option><option>Suspeita de acesso indevido</option><option>Abuso</option><option>Outro</option></select></div>
               <div class="mfp-inline-confirm__actions"><button type="button" class="mfp-button mfp-button--text" onClick="{{cancel}}">Cancelar</button><button type="button" class="mfp-button mfp-button--primary" onClick="{{done.confirmarBloqueio}}">Confirmar</button></div>
             </section>
@@ -52,9 +52,9 @@
           <sc-if value="{{bloqueadoAny}}"><div class="mfp-inline-confirm">
             <button type="button" class="mfp-button mfp-button--outline" aria-expanded="{{open.confirmarDesbloqueio}}" onClick="{{ask.confirmarDesbloqueio}}">Desbloquear</button>
             <sc-if value="{{s.confirmarDesbloqueio}}">
-            <section class="mfp-inline-confirm__panel" role="dialog" aria-label="Desbloquear Marina?">
-              <p class="mfp-inline-confirm__title">Desbloquear Marina?</p>
-              <p class="mfp-inline-confirm__body">Marina volta a entrar no app com os mesmos dados e a mesma família.</p>
+            <section class="mfp-inline-confirm__panel" role="dialog" aria-label="Desbloquear {{p.nome}}?">
+              <p class="mfp-inline-confirm__title">Desbloquear {{p.nome}}?</p>
+              <p class="mfp-inline-confirm__body">{{p.nome}} volta a entrar no app com os mesmos dados e a mesma família.</p>
               <div class="mfp-field"><label class="mfp-field__label">Motivo</label><select class="mfp-field__input"><option>Pedido do titular (caso 4821)</option><option>Suspeita de acesso indevido</option><option>Abuso</option><option>Outro</option></select></div>
               <div class="mfp-inline-confirm__actions"><button type="button" class="mfp-button mfp-button--text" onClick="{{cancel}}">Cancelar</button><button type="button" class="mfp-button mfp-button--primary" onClick="{{done.confirmarDesbloqueio}}">Confirmar</button></div>
             </section>
@@ -63,9 +63,9 @@
           <div class="mfp-inline-confirm">
             <button type="button" class="mfp-button mfp-button--outline" aria-expanded="{{open.encerrarSessoes}}" onClick="{{ask.encerrarSessoes}}">Encerrar sessões</button>
             <sc-if value="{{s.encerrarSessoes}}">
-            <section class="mfp-inline-confirm__panel" role="dialog" aria-label="Encerrar as sessões de Marina?">
-              <p class="mfp-inline-confirm__title">Encerrar as sessões de Marina?</p>
-              <p class="mfp-inline-confirm__body">Marina sai do app em todos os aparelhos (2 sessões ativas) e precisa entrar de novo.</p>
+            <section class="mfp-inline-confirm__panel" role="dialog" aria-label="Encerrar as sessões de {{p.nome}}?">
+              <p class="mfp-inline-confirm__title">Encerrar as sessões de {{p.nome}}?</p>
+              <p class="mfp-inline-confirm__body">{{p.nome}} sai do app em todos os aparelhos (2 sessões ativas) e precisa entrar de novo.</p>
               <div class="mfp-field"><label class="mfp-field__label">Motivo</label><select class="mfp-field__input"><option>Pedido do titular (caso 4821)</option><option>Suspeita de acesso indevido</option><option>Abuso</option><option>Outro</option></select></div>
               <div class="mfp-inline-confirm__actions"><button type="button" class="mfp-button mfp-button--text" onClick="{{cancel}}">Cancelar</button><button type="button" class="mfp-button mfp-button--primary" onClick="{{done.encerrarSessoes}}">Confirmar</button></div>
             </section>
@@ -74,9 +74,9 @@
           <div class="mfp-inline-confirm mfp-inline-confirm--end">
             <button type="button" class="mfp-button mfp-button--outline" aria-expanded="{{open.exportar}}" onClick="{{ask.exportar}}">Exportar dados</button>
             <sc-if value="{{s.exportar}}">
-            <section class="mfp-inline-confirm__panel" role="dialog" aria-label="Exportar os dados de Marina?">
-              <p class="mfp-inline-confirm__title">Exportar os dados de Marina?</p>
-              <p class="mfp-inline-confirm__body">Gera um arquivo legível por máquina com os dados dela em todos os serviços. Ele fica disponível por 7 dias, só para você.</p>
+            <section class="mfp-inline-confirm__panel" role="dialog" aria-label="Exportar os dados de {{p.nome}}?">
+              <p class="mfp-inline-confirm__title">Exportar os dados de {{p.nome}}?</p>
+              <p class="mfp-inline-confirm__body">Gera um arquivo legível por máquina com os dados da pessoa em todos os serviços. Ele fica disponível por 7 dias, só para você.</p>
               <div class="mfp-field"><label class="mfp-field__label">Motivo</label><select class="mfp-field__input"><option>Pedido do titular (caso 4821)</option><option>Suspeita de acesso indevido</option><option>Abuso</option><option>Outro</option></select></div>
               <div class="mfp-inline-confirm__actions"><button type="button" class="mfp-button mfp-button--text" onClick="{{cancel}}">Cancelar</button><button type="button" class="mfp-button mfp-button--primary" onClick="{{done.exportar}}">Confirmar</button></div>
             </section>
@@ -85,8 +85,8 @@
           <div class="mfp-inline-confirm mfp-inline-confirm--danger mfp-inline-confirm--end">
             <button type="button" class="mfp-button mfp-button--danger" aria-expanded="{{open.excluir}}" onClick="{{ask.excluir}}">Excluir conta</button>
             <sc-if value="{{s.excluir}}">
-            <section class="mfp-inline-confirm__panel" role="dialog" aria-label="Excluir a conta de Marina?">
-              <p class="mfp-inline-confirm__title">Excluir a conta de Marina?</p>
+            <section class="mfp-inline-confirm__panel" role="dialog" aria-label="Excluir a conta de {{p.nome}}?">
+              <p class="mfp-inline-confirm__title">Excluir a conta de {{p.nome}}?</p>
               <p class="mfp-inline-confirm__body">Pedido do titular. A conta sai da família e os dados pessoais são apagados em até 30 dias. Não dá para desfazer.</p>
               <div class="mfp-field"><label class="mfp-field__label">Motivo</label><select class="mfp-field__input"><option>Pedido do titular (caso 4821)</option><option>Suspeita de acesso indevido</option><option>Abuso</option><option>Outro</option></select></div>
               <p class="mfp-inline-confirm__passkey"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="15" r="4"></circle><path d="M10.8 12.2 20 3M17 6l3 3"></path></svg>Será pedida a sua passkey</p><div class="mfp-inline-confirm__actions"><button type="button" class="mfp-button mfp-button--text" onClick="{{cancel}}">Cancelar</button><button type="button" class="mfp-button mfp-button--danger" onClick="{{done.excluir}}">Confirmar</button></div>
@@ -95,7 +95,7 @@
           </div>
         </div>
       </header>
-      <sc-if value="{{bloqueadoAny}}"><div class="mfp-banner mfp-banner--danger"><svg class="mfp-banner__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3 2 21h20zM12 10v4M12 17h.01"></path></svg><div class="mfp-banner__content"><p class="mfp-banner__title">Bloqueada desde hoje, 10:42, por Bia</p><p class="mfp-banner__body">Motivo: suspeita de acesso indevido (caso 4821). No app, Marina vê "Sua conta está bloqueada" com o contato do suporte.</p></div></div></sc-if>
+      <sc-if value="{{bloqueadoAny}}"><div class="mfp-banner mfp-banner--danger"><svg class="mfp-banner__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3 2 21h20zM12 10v4M12 17h.01"></path></svg><div class="mfp-banner__content"><p class="mfp-banner__title">{{sit}} desde hoje, 10:42, por Bia</p><p class="mfp-banner__body">Motivo: suspeita de acesso indevido (caso 4821). No app, {{p.nome}} vê "Sua conta está bloqueada" com o contato do suporte.</p></div></div></sc-if>
       <div class="mfp-tabs" role="tablist">
         <button type="button" class="mfp-tabs__tab" role="tab" aria-selected="{{tabFicha}}" onClick="{{toFicha}}">Ficha</button>
         <button type="button" class="mfp-tabs__tab" role="tab" aria-selected="{{tabTempo}}" onClick="{{toTempo}}">Linha do tempo</button>
@@ -104,15 +104,45 @@
       <div class="bko-grid">
         <div class="bko-col">
           <section class="mfp-card"><h2 class="mfp-card__title">Conta</h2>
-            <dl class="bko-facts"><dt>Nome</dt><dd>Marina</dd><dt>E-mail</dt><dd>marina@exemplo.com</dd><dt>Login</dt><dd>Google</dd><dt>Idioma</dt><dd>Português (Brasil)</dd><dt>Criada em</dt><dd>03/12/2026</dd><dt>Último acesso</dt><dd>hoje, 09:58 · Android</dd><dt>Sessões ativas</dt><dd>{{sessoes}}</dd></dl>
+            <dl class="bko-facts"><dt>Nome</dt><dd>{{p.nome}}</dd><dt>E-mail</dt><dd style="overflow-wrap:anywhere">{{p.email}}</dd><dt>Login</dt><dd>Google</dd><dt>Idioma</dt><dd>Português (Brasil)</dd><dt>Criada em</dt><dd>{{p.criada}}</dd><dt>Último acesso</dt><dd>hoje, 09:58 · Android</dd><dt>Sessões ativas</dt><dd>{{sessoes}}</dd></dl>
           </section>
           <section class="mfp-card"><h2 class="mfp-card__title">Família</h2>
-            <dl class="bko-facts"><dt>Família</dt><dd><a href="../FichaFamilia/FichaFamilia.dc.html">Família de Guilherme</a></dd><dt>Papel</dt><dd>Membro</dd><dt>Entrou em</dt><dd>03/12/2026, por convite de Guilherme</dd></dl>
+            <dl class="bko-facts"><dt>Família</dt><dd><a href="../FichaFamilia/FichaFamilia.dc.html">Família de Guilherme</a></dd><dt>Papel</dt><dd>{{p.papel}}</dd><dt>Entrou em</dt><dd>{{p.entrou}}</dd></dl>
           </section>
         </div>
         <div class="bko-col">
+          <section class="mfp-card" aria-labelledby="mcp"><div class="bko-row" style="justify-content:space-between"><h2 class="mfp-card__title" id="mcp">Acesso ao MCP</h2><span class="{{mcp.badge}}">{{mcp.sit}}</span></div>
+            <sc-if value="{{mcp.on}}"><dl class="bko-facts"><dt>Liberado em</dt><dd>05/12/2026, 10:55</dd><dt>Por</dt><dd>Rafa</dd><dt>Motivo</dt><dd>Teste com a equipe</dd><dt>Último uso</dt><dd>{{mcp.uso}}</dd><dt>Clientes conectados</dt><dd>{{mcp.clientes}}</dd></dl></sc-if>
+            <sc-if value="{{mcp.off}}"><p class="mfp-card__body">Liberado, o membro pode usar o My Family Pal por um cliente de IA, com as permissões que já tem. Vale só para {{p.nome}}, não para a família.</p></sc-if>
+            <div class="bko-row" style="margin-top:12px">
+            <sc-if value="{{mcp.podeLiberar}}"><div class="mfp-inline-confirm">
+              <button type="button" class="mfp-button mfp-button--outline" aria-expanded="{{open.liberarMcp}}" onClick="{{ask.liberarMcp}}">Liberar MCP</button>
+              <sc-if value="{{s.liberarMcp}}">
+              <section class="mfp-inline-confirm__panel" role="dialog" aria-label="Liberar o MCP para {{p.nome}}?">
+                <p class="mfp-inline-confirm__title">Liberar o MCP para {{p.nome}}?</p>
+                <p class="mfp-inline-confirm__body">{{p.nome}} passa a ver no app como conectar um cliente de IA. Esse cliente recebe os dados que a pessoa consultar, inclusive os de saúde.</p>
+                <div class="mfp-field"><label class="mfp-field__label" for="mt-liberarMcp">Motivo</label><select class="mfp-field__input" id="mt-liberarMcp"><option>Teste com a equipe</option><option>Pedido do membro (caso 4821)</option><option>Outro</option></select></div>
+                <p class="mfp-inline-confirm__passkey"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="15" r="4"></circle><path d="M10.8 12.2 20 3M17 6l3 3"></path></svg>Será pedida a sua passkey</p><div class="mfp-inline-confirm__actions"><button type="button" class="mfp-button mfp-button--text" onClick="{{cancelMcp}}">Cancelar</button><button type="button" class="mfp-button mfp-button--primary" onClick="{{done.liberarMcp}}">Confirmar</button></div>
+              </section>
+              </sc-if>
+            </div></sc-if>
+            <sc-if value="{{mcp.podeRetirar}}"><div class="mfp-inline-confirm">
+              <button type="button" class="mfp-button mfp-button--outline" aria-expanded="{{open.retirarMcp}}" onClick="{{ask.retirarMcp}}">Retirar MCP</button>
+              <sc-if value="{{s.retirarMcp}}">
+              <section class="mfp-inline-confirm__panel" role="dialog" aria-label="Retirar o MCP de {{p.nome}}?">
+                <p class="mfp-inline-confirm__title">Retirar o MCP de {{p.nome}}?</p>
+                <p class="mfp-inline-confirm__body">Os clientes de IA conectados param na próxima chamada. Para usar de novo, é preciso liberar e conectar outra vez.</p>
+                <div class="mfp-field"><label class="mfp-field__label" for="mt-retirarMcp">Motivo</label><select class="mfp-field__input" id="mt-retirarMcp"><option>Pedido do membro (caso 4821)</option><option>Suspeita de uso indevido</option><option>Sem uso</option><option>Outro</option></select></div>
+                <div class="mfp-inline-confirm__actions"><button type="button" class="mfp-button mfp-button--text" onClick="{{cancelMcp}}">Cancelar</button><button type="button" class="mfp-button mfp-button--primary" onClick="{{done.retirarMcp}}">Confirmar</button></div>
+              </section>
+              </sc-if>
+            </div></sc-if>
+            <sc-if value="{{mcp.dependente}}"><button type="button" class="mfp-button mfp-button--outline" disabled aria-describedby="mcp-dep">Liberar MCP</button><p class="mfp-text-body-sm mfp-text-secondary" id="mcp-dep" style="margin:0">Só adultos podem usar o MCP</p></sc-if>
+            <sc-if value="{{mcp.temHistorico}}"><a class="mfp-button mfp-button--text" href="{{mcp.historico}}">Ver histórico</a></sc-if>
+            </div>
+          </section>
           <section class="mfp-card"><h2 class="mfp-card__title">Pedidos de privacidade</h2><p class="mfp-card__body">Nenhum pedido aberto. Exportação e exclusão a pedido do titular são feitas pelos botões acima, com o caso de atendimento.</p></section>
-          <section class="mfp-card"><h2 class="mfp-card__title">Dados por módulo</h2><p class="mfp-card__body">Cardápio, receitas, metas, treinos e objetivos de Marina ficam na ficha da família, no perfil dela.</p><div class="mfp-card__actions"><a class="mfp-button mfp-button--text" href="../FichaFamilia/FichaFamilia.dc.html?state=membro">Abrir o perfil na família</a></div></section>
+          <section class="mfp-card"><h2 class="mfp-card__title">Dados por módulo</h2><p class="mfp-card__body">Cardápio, receitas, metas, treinos e objetivos de {{p.nome}} ficam na ficha da família, no perfil da pessoa.</p><div class="mfp-card__actions"><a class="mfp-button mfp-button--text" href="../FichaFamilia/FichaFamilia.dc.html?state=membro">Abrir o perfil na família</a></div></section>
         </div>
       </div>
       </sc-if>
@@ -164,21 +194,34 @@ class Component extends DCLogic {
     const st = this.state || {};
     const B = window.mfpBko;
     const theme = st.theme || q.get('theme') || 'system';
-    const STATES = [["ficha", "Ficha"], ["confirmarBloqueio", "Bloquear: confirmação com motivo"], ["bloqueado", "Bloqueada (Desfazer por 10 s)"], ["confirmarDesbloqueio", "Desbloquear: confirmação com motivo"], ["encerrarSessoes", "Encerrar sessões: confirmação"], ["sessoesEncerradas", "Sessões encerradas"], ["exportar", "Exportar dados: confirmação"], ["excluir", "Excluir conta: confirmação com passkey"], ["linhaDoTempo", "Linha do tempo"]];
+    const STATES = [["ficha", "Ficha"], ["confirmarBloqueio", "Bloquear: confirmação com motivo"], ["bloqueado", "Bloqueada (Desfazer por 10 s)"], ["confirmarDesbloqueio", "Desbloquear: confirmação com motivo"], ["encerrarSessoes", "Encerrar sessões: confirmação"], ["sessoesEncerradas", "Sessões encerradas"], ["exportar", "Exportar dados: confirmação"], ["excluir", "Excluir conta: confirmação com passkey"], ["linhaDoTempo", "Linha do tempo"], ["mcpNaoLiberado", "Guilherme: MCP não liberado"], ["liberarMcp", "Liberar MCP: confirmação com passkey"], ["mcpLiberado", "MCP liberado"], ["retirarMcp", "Retirar MCP: confirmação com motivo"], ["mcpRetirado", "MCP retirado"], ["mcpDependente", "Lia (dependente com conta vinculada): só adultos"], ["mcpSuporte", "Suporte: vê o acesso, sem botões"]];
     const state = st.state || q.get('state') || STATES[0][0];
     const s = {}; STATES.forEach(([id]) => { s[id] = id === state; });
-    const papel = st.papel || q.get('papel') || 'admin';
+    const papel = state === 'mcpSuporte' ? 'suporte' : (st.papel || q.get('papel') || 'admin');
     const set = (o) => this.setState(o);
     const go = (id) => () => this.setState({ state: id });
-    const keys = ['confirmarBloqueio', 'confirmarDesbloqueio', 'encerrarSessoes', 'exportar', 'excluir'];
+    const keys = ['confirmarBloqueio', 'confirmarDesbloqueio', 'encerrarSessoes', 'exportar', 'excluir', 'liberarMcp', 'retirarMcp'];
     const open = {}, ask = {}, done = {};
     keys.forEach((k) => { open[k] = String(!!s[k]); ask[k] = go(k); });
-    done.confirmarBloqueio = go('bloqueado'); done.confirmarDesbloqueio = go('ficha'); done.encerrarSessoes = go('sessoesEncerradas'); done.exportar = go('ficha'); done.excluir = () => {};
+    done.confirmarBloqueio = go('bloqueado'); done.confirmarDesbloqueio = go('ficha'); done.encerrarSessoes = go('sessoesEncerradas'); done.exportar = go('ficha'); done.excluir = () => {}; done.liberarMcp = go('mcpLiberado'); done.retirarMcp = go('mcpRetirado');
     const bloqueadoAny = s.bloqueado || s.confirmarDesbloqueio;
-    const v = { open, ask, done, cancel: go('ficha'), bloqueadoAny, ativo: !bloqueadoAny,
-      badge: bloqueadoAny ? 'mfp-badge mfp-badge--danger' : 'mfp-badge mfp-badge--success', sit: bloqueadoAny ? 'Bloqueada' : 'Ativa',
+    const PESSOAS = {
+      marina: { nome: 'Marina', ini: 'M', tone: 2, email: 'marina@exemplo.com', id: 'usr_M4R1', criada: '03/12/2026', papel: 'Membro', entrou: '03/12/2026, por convite de Guilherme', ativa: 'Ativa', bloq: 'Bloqueada' },
+      guilherme: { nome: 'Guilherme', ini: 'G', tone: 1, email: 'guilherme@exemplo.com', id: 'usr_GU1L', criada: '02/12/2026', papel: 'Administrador', entrou: '02/12/2026, criou a família', ativa: 'Ativo', bloq: 'Bloqueado' },
+      lia: { nome: 'Lia', ini: 'L', tone: 3, email: 'lia@exemplo.com', id: 'usr_L1A0', criada: '04/12/2026', papel: 'Dependente', entrou: '02/12/2026, cadastrada por Guilherme', ativa: 'Ativa', bloq: 'Bloqueada' }
+    };
+    const quem = s.mcpDependente ? 'lia' : (/mcp/i.test(state) ? 'guilherme' : 'marina');
+    const p = Object.assign({}, PESSOAS[quem], { avatar: 'mfp-avatar mfp-avatar--lg mfp-avatar--tone-' + PESSOAS[quem].tone });
+    const mcpOn = s.mcpLiberado || s.retirarMcp || s.mcpSuporte;
+    const admin = papel === 'admin', dep = quem === 'lia';
+    const mcp = { temHistorico: quem === 'guilherme', on: mcpOn, off: !mcpOn, sit: mcpOn ? 'MCP liberado' : 'MCP não liberado', badge: 'mfp-badge ' + (mcpOn ? 'mfp-badge--success' : ''),
+      uso: s.mcpLiberado ? 'ainda não usou' : 'hoje, 12:40', clientes: s.mcpLiberado ? 'nenhum' : 'Claude', dependente: dep && admin,
+      podeLiberar: !mcpOn && admin && !dep && !bloqueadoAny, podeRetirar: mcpOn && admin,
+      historico: '../UsoDoAssistente/UsoDoAssistente.dc.html?state=mcpHistorico' + (admin ? '' : '&papel=' + papel) };
+    const v = { p, mcp, cancelMcp: go(s.retirarMcp ? 'mcpLiberado' : 'mcpNaoLiberado'), open, ask, done, cancel: go('ficha'), bloqueadoAny, ativo: !bloqueadoAny,
+      badge: bloqueadoAny ? 'mfp-badge mfp-badge--danger' : 'mfp-badge mfp-badge--success', sit: bloqueadoAny ? p.bloq : p.ativa,
       sessoes: s.sessoesEncerradas || bloqueadoAny ? '0' : '2 (Android, web)',
-      snack: s.bloqueado ? 'Marina foi bloqueada.' : (s.sessoesEncerradas ? 'As sessões de Marina foram encerradas.' : ''), undo: s.bloqueado,
+      snack: s.bloqueado ? 'Marina foi bloqueada.' : (s.sessoesEncerradas ? 'As sessões de Marina foram encerradas.' : (s.mcpLiberado ? 'MCP liberado para Guilherme.' : (s.mcpRetirado ? 'MCP retirado de Guilherme.' : ''))), undo: s.bloqueado,
       unblock: go('ficha'), showFicha: !s.linhaDoTempo, tabFicha: String(!s.linhaDoTempo), tabTempo: String(!!s.linhaDoTempo), toFicha: go('ficha'), toTempo: go('linhaDoTempo') };
     return Object.assign({
       theme, themes: B.themes(this, theme), sizes: B.sizes(), nav: B.nav('busca', papel), op: B.op(papel),

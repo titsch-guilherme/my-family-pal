@@ -5,6 +5,7 @@ import { createQueryHandlers } from '../application/queries.ts';
 import { createRecipeQueries } from '../application/recipe-queries.ts';
 import { createSuggestionQueries } from '../application/suggested-queries.ts';
 import { createMenuQueries } from '../application/menu-queries.ts';
+import { waitingForVersions } from '../application/read-your-writes.ts';
 import type { BaseCatalogSource, ReadModel, WriteModelSource } from '../ports/read-model.ts';
 import type { Config } from './config.ts';
 
@@ -54,7 +55,14 @@ export const createContainer = async (config: Config, overrides: Overrides = {})
     config,
     ...(overrides.localIdentity ? { localIdentity: overrides.localIdentity } : {}),
     views,
-    handlers: { ...createQueryHandlers(views, baseCatalog), ...createMemberQueries(views, baseCatalog, clock), ...createRecipeQueries(views, clock), ...createMenuQueries(views), ...createSuggestionQueries(views, clock) },
+    // Every query waits first for the versions the client sent (ADR-0078, DEC-900).
+    handlers: waitingForVersions<QueryHandlers>(views, {
+      ...createQueryHandlers(views, baseCatalog),
+      ...createMemberQueries(views, baseCatalog, clock),
+      ...createRecipeQueries(views, clock),
+      ...createMenuQueries(views),
+      ...createSuggestionQueries(views, clock),
+    }),
     project: createProjector(source, views),
   };
 };

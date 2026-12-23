@@ -1,8 +1,8 @@
 {
   "modulo": "07-inicio",
-  "sha": "d500d251",
-  "base": "d500d25110967d9fdcd8cefcde2620f35842138e",
-  "gerado_em": "2026-12-14T07:38:46",
+  "sha": "8cc493c62",
+  "base": "a80f0ede45e44ccab27fe53a7be7d1c14ba27a65",
+  "gerado_em": "2026-12-22T21:34:38",
   "telas": {
     "Inicio": {
       "hash": "430bafc8f286538f",
@@ -37,14 +37,48 @@
         }
       },
       "mudou": {}
+    },
+    "InicioPainel": {
+      "hash": "ad1e383106fa4e50",
+      "por_tamanho": {
+        "compact": {
+          "nav": "barra",
+          "paineis": 1,
+          "grade": 2,
+          "dock": "",
+          "estados_diferentes": 0
+        },
+        "medium": {
+          "nav": "rail",
+          "paineis": 1,
+          "grade": 4,
+          "dock": "",
+          "estados_diferentes": 2
+        },
+        "expanded": {
+          "nav": "rail",
+          "paineis": 1,
+          "grade": 3,
+          "dock": "",
+          "estados_diferentes": 2
+        },
+        "large": {
+          "nav": "gaveta",
+          "paineis": 1,
+          "grade": 3,
+          "dock": "",
+          "estados_diferentes": 0
+        }
+      },
+      "mudou": {}
     }
   },
   "escopo": {},
   "achados": [],
   "aceitos": [],
   "resumo": {
-    "telas": 1,
-    "celulas": 44,
+    "telas": 2,
+    "celulas": 88,
     "telas_mudadas": 0,
     "bloqueios": 0,
     "conferir": 0,

@@ -4,14 +4,14 @@ status: gerado
 rf: RF-ALI-CARDAPIO-008
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/cardapio-semanal]
 afeta: [servico-alimentacao, app-android, app-ios, web-app]
-atualizado: 2026-12-18
+atualizado: 2026-12-22
 ---
 
 # RF-ALI-CARDAPIO-008 — Navegar entre semanas e consultar semanas passadas
 
 _Gerado por `11-especificacoes/_ferramentas/especificacao.py`; não edite à mão._
 
-Requisito: [RF-ALI-CARDAPIO-008](../../../../01-requisitos-funcionais/02-alimentacao/capacidades/cardapio-semanal/historias-de-usuario/README.md#rf-ali-cardapio-008--navegar-entre-semanas-e-consultar-semanas-passadas) · capacidade `cardapio-semanal` · revisão: aprovado em 2026-12-12-r07 · registro de validação: `06-qualidade/validacoes/02-alimentacao/cardapio-semanal/RF-ALI-CARDAPIO-008.md`
+Requisito: [RF-ALI-CARDAPIO-008](../../../../01-requisitos-funcionais/02-alimentacao/capacidades/cardapio-semanal/historias-de-usuario/README.md#rf-ali-cardapio-008--navegar-entre-semanas-e-consultar-semanas-passadas) · capacidade `cardapio-semanal` · revisão: aprovado em 2026-12-19-r18 · registro de validação: `06-qualidade/validacoes/02-alimentacao/cardapio-semanal/RF-ALI-CARDAPIO-008.md`
 
 ## Specs por componente
 
@@ -34,4 +34,4 @@ Requisito: [RF-ALI-CARDAPIO-008](../../../../01-requisitos-funcionais/02-aliment
 
 ## Design
 
-[Cardapio](../../../../05-design/telas/3-aprovado/alimentacao/Cardapio/README.md) · fluxos: [02-planejar-a-semana](../../../../05-design/fluxos/3-aprovado/alimentacao/02-planejar-a-semana/README.md) · componentes do design system: ActionDock, Avatar, Badge, Banner, Button, Card, Checkbox, Chip, EmptyState, Field, IconButton, ListItem, MealCard, NavigationRail, ProgressBar, SegmentedControl, Sheet, Snackbar, TabBar, TopBar
+[Cardapio](../../../../05-design/telas/3-aprovado/alimentacao/Cardapio/README.md) · fluxos: [02-planejar-a-semana](../../../../05-design/fluxos/3-aprovado/alimentacao/02-planejar-a-semana/README.md) · componentes do design system: ActionDock, Avatar, Badge, Banner, BannerStack, Button, Card, Checkbox, Chip, EmptyState, Field, IconButton, ListItem, MealCard, NavigationRail, ProgressBar, SegmentedControl, SetupGuide, Sheet, Snackbar, TabBar, TopBar

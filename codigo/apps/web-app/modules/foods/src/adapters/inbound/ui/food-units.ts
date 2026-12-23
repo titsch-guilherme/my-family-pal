@@ -3,7 +3,7 @@
 // way out and on the way in. Nutrients (g, mg, kcal) keep their units.
 
 import { useSyncExternalStore } from 'react';
-import { effectiveUnits, getMemberPreferences, shownFood, storedFood, subscribeMemberPreferences, uiLocale, type FoodBase } from '@mfp/web-navigation';
+import { effectiveUnits, getMemberPreferences, shownFood, shownFromSi, storedFood, subscribeMemberPreferences, toSi, uiLocale, type FoodBase } from '@mfp/web-navigation';
 
 import { t } from './texts.ts';
 
@@ -42,6 +42,18 @@ export const storedAmount = (typed: number, base: FoodBase) => storedFood(typed,
 /** The base of the measures that are a plain amount: "gram" → g, "milliliter" → mL. */
 export const plainMeasureBase = (measureId: string | undefined): FoodBase | null =>
   measureId === 'gram' ? 'g' : measureId === 'milliliter' ? 'mL' : null;
+
+/** Body weight in the Meta nutricional (RN-IDF-MEMBRO-018/019): "kg" or "lb"; the service keeps kg. */
+export const weightUnit = () => effectiveUnits(choice(), uiLocale()).bodyWeight;
+
+/** "kg" or "lb", from the catalog. */
+export const weightUnitLabel = () => (weightUnit() === 'lb' ? t.health.unitLb : t.health.unitKg);
+
+/** A body weight kept in kg, as the screen shows it (one decimal in lb, DEC-647). */
+export const shownWeight = (kg: number) => (weightUnit() === 'lb' ? shownFromSi(kg, 'lb') : kg);
+
+/** A body weight typed on the screen, as kept in kg with two decimals: 180 lb → 81,65 kg. */
+export const storedWeight = (typed: number) => (weightUnit() === 'lb' ? toSi(typed, 'lb') : typed);
 
 /** Re-renders the screen when the units change (another tab, or the preference read after the screen opened). */
 export function useFoodUnits(): 'metric' | 'us' {

@@ -1,9 +1,9 @@
 ---
 id: QUAL-ESTRATEGIA-TESTES
 status: rascunho
-deriva_de: [03-arquitetura/01-sistema/02-decisoes-adr/0066-e2e-caixa-preta-e-login-de-teste.md, 02-requisitos-nao-funcionais, 03-arquitetura/01-sistema/02-decisoes-adr/0009-ci-cd-github-actions-oidc.md, 03-arquitetura/01-sistema/02-decisoes-adr/0035-ambiente-local-completo.md, 03-arquitetura/01-sistema/02-decisoes-adr/0036-workflows-github-templates-de-pr-e-testes-locais.md, 08-governanca/atas-e-decisoes/2026-12-07-revisao-do-responsavel.md, 03-arquitetura/01-sistema/02-decisoes-adr/0008-iac-aws-cdk-typescript.md, 03-arquitetura/01-sistema/02-decisoes-adr/0018-contratos-cqrs-sobre-http-e-envelope-de-eventos.md, 03-arquitetura/01-sistema/02-decisoes-adr/0030-codigo-em-pasta-raiz-codigo.md, 03-arquitetura/01-sistema/09-modulos-e-camadas/README.md, 07-devops/ci-cd/README.md]
+deriva_de: [03-arquitetura/01-sistema/02-decisoes-adr/0066-e2e-caixa-preta-e-login-de-teste.md, 03-arquitetura/01-sistema/02-decisoes-adr/0085-e2e-do-mcp-e-do-assistente-sem-o-app.md, 02-requisitos-nao-funcionais, 03-arquitetura/01-sistema/02-decisoes-adr/0009-ci-cd-github-actions-oidc.md, 03-arquitetura/01-sistema/02-decisoes-adr/0035-ambiente-local-completo.md, 03-arquitetura/01-sistema/02-decisoes-adr/0036-workflows-github-templates-de-pr-e-testes-locais.md, 08-governanca/atas-e-decisoes/2026-12-07-revisao-do-responsavel.md, 03-arquitetura/01-sistema/02-decisoes-adr/0008-iac-aws-cdk-typescript.md, 03-arquitetura/01-sistema/02-decisoes-adr/0018-contratos-cqrs-sobre-http-e-envelope-de-eventos.md, 03-arquitetura/01-sistema/02-decisoes-adr/0030-codigo-em-pasta-raiz-codigo.md, 03-arquitetura/01-sistema/09-modulos-e-camadas/README.md, 07-devops/ci-cd/README.md]
 afeta: [codigo, codigo/e2e-mobile, codigo/e2e-web, .github, codigo/ambiente-local, 07-devops/ci-cd, 06-qualidade/rastreabilidade, 06-qualidade/validacoes]
-atualizado: 2026-12-13
+atualizado: 2026-12-23
 ---
 
 # Estratégia de testes
@@ -99,7 +99,13 @@ Coluna **Onde**: `CI` = workflow `ci-app-android`/`ci-app-ios` em runner Linux; 
 | Segurança do convite | Entropia do token, expiração, uso único, resposta genérica para token inexistente (RNF-SEG-014) | dev |
 | Privacidade | Exclusão/exportação ponta a ponta; TTL de retenção (RNF-PRIV-005/006/007, RNF-CQRS-PRIV-001) | dev, semestral em prod |
 
-### 2.4 `api-agente`
+### 2.4 `api-agente` e `mcp-membros`
+
+#### `mcp-membros` (ADR-0085)
+
+O servidor não chama modelo de linguagem, então tudo nele passa ou falha. Unidade e servidor simulado seguem o padrão 2.3. O E2E entra por um **cliente MCP de teste** contra `dev` (§2.7.1), e a conexão manual com os clientes Claude continua a cada versão (`RNF-MCPMEM-COMPAT-001`).
+
+#### `api-agente`
 
 Testes tradicionais (unidade do laço do agente, filtro de ferramentas por permissão, propagação do token, limites de custo/iterações, streaming pela borda) seguem o padrão 2.3, com `fastify.inject()` em `/invocations` e `/ping` (ADR-0033). Na CI o LLM é o adaptador **`mock`** (determinístico, sem custo); o modelo real só entra no uso em `dev` e, opcionalmente, no ambiente local com `--llm dev` (ADR-0035, ADR-0036). A qualidade **do comportamento do modelo** é acompanhada por telemetria, em [`avaliacao-do-assistente`](../avaliacao-do-assistente/README.md); não há portão automático para ela. Testes de contrato do agente validam que **cada ferramenta** corresponde a um CMD/QRY publicado (`RF-IA-FERRAMENTAS-003`) e que o agente nunca chama dados diretamente (RNF-AGENTE-SEG-005).
 
@@ -112,9 +118,9 @@ O que o **sistema** garante é provado por teste. O que o **modelo** faz é acom
 | Cobre | Permissão, confirmação, validação, cartões, limites, telas | Entender o pedido, escolher a ferramenta, perguntar, recusar, montar uma proposta |
 | Modelo | Roteirizado (`mock`) | O de verdade, no uso real em `dev` e `prod` |
 | Resultado | Passa ou falha | Sinais ao longo do tempo ([`sinais.json`](../avaliacao-do-assistente/sinais.json)) |
-| Portão | G0 e G1 (merge) | Nenhum automático; roteiro de fumaça à mão em `dev` e leitura dos sinais |
+| Portão | G0 e G1 (merge) | Nenhum automático pelo comportamento do modelo; roteiro com modelo real em `dev` (§2.7.1, suíte C) e leitura dos sinais |
 
-Regras: (1) teste comum **nunca** chama o modelo de verdade nem usa "tentar de novo até passar"; (2) nenhuma regra de segurança depende do modelo; (3) as telas do assistente são capturadas com **conversas gravadas** (dados de exemplo no formato do contrato), então a aderência ao protótipo continua determinística; (4) um cenário Gherkin do módulo 04 que depende do modelo é marcado como observado em uso, e o comando de prontidão o conta à parte, sem exigir teste nem captura; (5) a esteira automatizada (casos, limiares, juiz) está no backlog (`BKL-036`).
+Regras: (1) teste comum **nunca** chama o modelo de verdade nem usa "tentar de novo até passar"; (2) nenhuma regra de segurança depende do modelo; (3) as telas do assistente são capturadas com **conversas gravadas** (dados de exemplo no formato do contrato), então a aderência ao protótipo continua determinística; (4) um cenário Gherkin do módulo 04 que depende do modelo é marcado como observado em uso, e o comando de prontidão o conta à parte, sem exigir teste nem captura; (5) a esteira automatizada (casos, limiares, juiz) está no backlog (`BKL-036`); (6) as garantias do sistema são provadas em **conversas roteirizadas**, com o modelo simulado se comportando bem e mal (§2.7.1, suíte B).
 
 ### 2.5 Contratos (`codigo/contratos/`)
 
@@ -170,6 +176,31 @@ Um PR que muda serviço ou infraestrutura só tem o E2E valendo depois que a mud
 
 Jornadas E2E mínimas (todas derivadas dos RF, todas a partir de conta vazia): (1) primeiro login, termos, criação da família, gestão da família, convite criado, corrigido e cancelado, dependente, perfil próprio, sair, entrar de novo e excluir a conta; (2) convidar adulto, aceitar com outra conta, promover, rebaixar e remover; (3) convite indisponível e vínculo de conta de dependente; (4) navegação principal e dados guardados; (5) mesmas ações pelo assistente, incluindo confirmação, quando o módulo 04 estiver em `dev`; (6) backoffice: buscar família e ver ação auditada.
 
+### 2.7.1 MCP e assistente, isolados do app (ADR-0085)
+
+O MCP para membros não tem tela, e o assistente mistura sistema e modelo. Os dois têm suítes que falam direto com o servidor, sem app. As regras 1 a 6 do §2.7 valem para as suítes A e C.
+
+| Suíte | O que prova | Contra o quê | Modelo | Camada nos casos de teste |
+|---|---|---|---|---|
+| **A. E2E do MCP** | Conectar, listar, consultar, alterar, prévia e confirmação, e todas as recusas alcançáveis | `dev` publicado | Nenhum | **E2E**, componente `mcp-mem` |
+| **B. Conversas roteirizadas** | Permissão, cartão, confirmação, limites e gravação, com respostas do modelo já escritas | Código do `api-agente` e dos serviços, perfil `memory` do ambiente local | Roteirizado | **Mockado**, componente `agente` (não é E2E) |
+| **C. Roteiro com modelo real** | Os 8 pedidos principais chegam ao efeito certo | `dev` publicado | O de verdade | Nenhuma: a observação da linha cita o item `ROT-IA-NN` |
+
+Como executar, a partir de `codigo/`. Os comandos nascem com o código de cada componente:
+
+| Suíte | Comando | Quando | Precisa de | Se falhar |
+|---|---|---|---|---|
+| A | `pnpm --filter @mfp/e2e-channels e2e:mcp` | Depois do deploy em `dev` que muda servidor, identidade, contratos ou login (automático); à mão, no Mac | `MFP_E2E_TEST_KEY`; Chromium do Playwright; login por senha ligado em `dev` | Não promove a `prod` nem fecha a capacidade |
+| B | `pnpm --filter @mfp/api-agente test:conversations` | Todo PR que toca `api-agente`, contratos ou ambiente local; no Mac e na CI | Só Node, sem Docker nem AWS | Não entra na `main` |
+| C | `pnpm --filter @mfp/e2e-channels e2e:assistant` | Mudança de prompt, modelo ou catálogo; disparo manual, nunca agendado | `MFP_E2E_TEST_KEY`; gasta tokens | Expectativa só avisa; garantia segura a promoção a `prod` até ser explicada (`IA-P-35`) |
+
+Regras próprias:
+
+1. **Login da suíte A:** cliente de teste separado, só em `dev` e só para conta de teste (`RF-IA-MCP-009`). O cliente dos membros continua só com o Google.
+2. **Efeito, nunca texto:** a suíte C confere a ferramenta pedida, o cartão e o que ficou gravado. Cada pedido roda uma vez.
+3. **Evidência:** JUnit das três suítes e relatório da C, com versões, tokens e tempo. Token, senha e chave nunca aparecem.
+4. **O que fica fora da suíte A:** login com Google, clientes Claude, pausa e exigência do operador, e teto mensal. A observação de cada caso diz por quê.
+
 ### 2.8 Acessibilidade, dark mode, foldable/tablet, desempenho
 
 | Tema | Automático | Manual | RNF |
@@ -188,7 +219,7 @@ Jornadas E2E mínimas (todas derivadas dos RF, todas a partir de conta vazia): (
 | **Unitário** | Uma regra, caso de uso, view model ou handler isolado, com dublês das portas. Sem desenhar tela e sem pilha HTTP | JUnit + Turbine, Swift Testing, Vitest | Todos |
 | **Mockado** | A tela desenhada ou a integração com dados e adaptadores simulados: interação, navegação, estados que o ambiente real não produz (sem conexão, erro do servidor, data, convite expirado) | Compose UI/Robolectric, SwiftUI (ViewInspector/XCUITest com fakes), Testing Library + jsdom, `fastify.inject()` com tabela em memória | Todos |
 | **Screenshot** | Um estado de tela desenhado como o protótipo aprovado | Roborazzi, swift-snapshot-testing, `capturar-web.cjs` (capturas de estado, `DEC-225`) | Só com interface (`and`, `ios`, `web`, `admin`, `land`) |
-| **E2E** | O caso de uso de ponta a ponta, caixa preta, no ambiente real (§2.7) | Maestro, Playwright | Só com interface; o serviço é exercitado pela jornada |
+| **E2E** | O caso de uso de ponta a ponta, caixa preta, no ambiente real (§2.7) | Maestro, Playwright, cliente MCP de teste (§2.7.1) | Com interface, mais `mcp-mem`; os outros serviços são exercitados pela jornada |
 
 Regras:
 
@@ -207,6 +238,8 @@ Regras:
 | Adaptadores DynamoDB dos serviços | Sim (DynamoDB Local como *service container*) | Sim | — | — |
 | Tudo que exige **Mac/Xcode** (build e testes do iOS, `scripts/verify.sh` completo) | Não (só regras e pacotes compatíveis com Linux, se houver) | **Sim** (MCP do Xcode ou `xcodebuild`) | — | — |
 | **Instrumentados em emulador/simulador**, acessibilidade manual, tablet/dobrável em dispositivo, benchmark | **Não** | **Sim**, contra o ambiente local ou `dev` | Apps locais apontando para `dev` | — |
+| Conversas roteirizadas do assistente (§2.7.1, suíte B) | Sim | Sim | — | — |
+| E2E do MCP e roteiro com modelo real (§2.7.1, suítes A e C) | — | À mão, contra `dev` | **Sim** (A depois do deploy; C por disparo manual) | Não |
 | Fluxos transversais (vários serviços, eventos, agente, frontends) | Não (pergunta 4 do ADR-0035) | **Sim**, no ambiente local (ADR-0035) | Sim (G2) | — |
 | Integração com pilhas reais, autorização ponta a ponta, idempotência/DLQ reais, carga leve, E2E web, segurança de borda | — | Uso opcional do assistente com `--llm dev` | **Sim** (G2, `deploy-dev.yml`) | Não |
 | Build de loja e distribuição interna | **Não** | **Sim** (PR de release) | Variante `dev` dos apps aponta para `dev` | — |
@@ -248,7 +281,7 @@ Alinhados a [`07-devops/ci-cd`](../../07-devops/ci-cd/README.md), ao ADR-0009 e 
 | G1 — Pull request (CI) | Antes do merge | Job `resultado` verde em todos os `ci-<componente>.yml` afetados: unidade; **testes de arquitetura** (RNF-MANUT-010); **toolchain e lockfile** (RNF-MANUT-011); **contrato de remotes MF**; cobertura do domínio >= limiar; **contratos** (validade e retrocompatibilidade); adaptadores contra DynamoDB Local; `cdk synth` + `cdk-nag` + snapshot; gitleaks; dependências sem vulnerabilidade crítica; axe/Lighthouse CI nos web; capturas de UI na JVM (Android); tamanho de bundle; links e front matter (`ci-docs`) | Merge |
 | G0 — Portão de código, antes de abrir o PR (local) | Máquina do desenvolvedor | `auditoria_dev.py gate --base origin/main` sem bloqueio, uma vez por PR, para os RFs que o código toca, nos componentes que ele muda ([ADR-0081](../../03-arquitetura/01-sistema/02-decisoes-adr/0081-portoes-por-capacidade.md)): testes dos componentes afetados passando e gerados no código atual; registro de validação sem erro nem ⚠ revalidar; capturas de estado do roteiro (Roborazzi, swift-snapshot-testing, captura de design do web) atualizadas em cada plataforma de UI afetada, com **aderência ao protótipo ≥ limiar** (ADR-0044); **jornadas E2E que já existem (Maestro e Playwright) passando contra `dev`** (ADR-0066). Caso E2E sem jornada só gera aviso; ele e a matriz de cobertura completa são do portão de qualidade da capacidade (`gate <modulo>/<capacidade> --fechamento`, `DEC-662`) | Abertura do PR |
 | G1L — Pull request (local) | Antes do merge | Template da aplicação preenchido (Definition of Done), **resultado do G0 e link do relatório da auditoria de desenvolvimento** no último commit; instrumentados Android (API 30 e atual) e iOS no simulador (iOS 26 e atual) cobertos pelas suítes do relatório; fluxo transversal no ambiente local quando aplicável (RNF-MANUT-014) | Aprovação do revisor |
-| G2 — Pós-deploy em `dev` | Após o merge (`deploy-dev.yml`) | Fumaça; integração e autorização; E2E web; segurança de borda; sintéticos. O assistente não tem portão automático com modelo de verdade (ADR-0053): mudança de prompt ou de modelo passa pelo roteiro de fumaça à mão e pela leitura dos sinais | Promoção a `prod` |
+| G2 — Pós-deploy em `dev` | Após o merge (`deploy-dev.yml`) | Fumaça; integração e autorização; E2E web; **E2E do MCP** quando o que ele cobre mudou (§2.7.1); segurança de borda; sintéticos. O assistente não tem portão automático pelo comportamento do modelo (ADR-0053): mudança de prompt, modelo ou catálogo passa pelo roteiro com modelo real (suíte C) e pela leitura dos sinais | Promoção a `prod` |
 | G3 — Aprovação para `prod` | Antes do deploy em prod (`deploy-prod.yml`) | G2 verde no mesmo SHA; todo RF da entrega com [registro de validação](../validacoes/README.md) em `verificado em dev` (nenhum em `NI`, `EA`, `REG` ou `⚠ revalidar`) e `validacao.py verificar --estrito` sem erro; change set do CloudFormation revisado (GitHub Environment `prod`); checklist de privacidade quando há dado pessoal novo | Deploy em `prod` |
 | G4 — Deploy gradual em `prod` | Durante o deploy | Canário 10% por 5 a 10 min sem alarme de erro/latência | Rollback automático |
 | G5 — Release de loja (local) | PR de release mobile | Instrumentados em API 30 e atual e iOS 26 e atual; macrobenchmark/XCTest metrics dentro da meta; acessibilidade manual; App Links/Universal Links verificados em `dev`; rótulos de privacidade; build assinado enviado à faixa interna/TestFlight — tudo com **evidência no PR de release** | Envio à produção das lojas |
@@ -256,7 +289,7 @@ Alinhados a [`07-devops/ci-cd`](../../07-devops/ci-cd/README.md), ao ADR-0009 e 
 
 ## 5. Estrutura de testes no repositório (proposta)
 
-Testes de um componente em `codigo/<tipo>/<componente>/tests/`; testes compartilhados (contrato entre componentes, E2E) em um pacote `codigo/` próprio, a definir em [`codigo/README.md`](../../codigo/README.md); E2E em `codigo/e2e-mobile` (Maestro) e `codigo/e2e-web` (Playwright), sem semente: cada jornada cria a própria conta (seção 2.7); dados sintéticos e personas do ambiente local em `codigo/ambiente-local/seed/` (ADR-0035) servem só ao ensaio local. Os binários de evidência dos testes locais **não** entram no repositório (ficam no PR); o registro em texto de cada validação fica em [`06-qualidade/validacoes/<modulo>/<capacidade>/<RF>.md`](../validacoes/README.md). Este documento não cria código.
+Testes de um componente em `codigo/<tipo>/<componente>/tests/`; testes compartilhados (contrato entre componentes, E2E) em um pacote `codigo/` próprio, a definir em [`codigo/README.md`](../../codigo/README.md); E2E em `codigo/e2e-mobile` (Maestro), `codigo/e2e-web` (Playwright) e `codigo/e2e-channels` (MCP e assistente, a criar), sem semente: cada jornada cria a própria conta (seção 2.7); dados sintéticos e personas do ambiente local em `codigo/ambiente-local/seed/` (ADR-0035) servem só ao ensaio local. Os binários de evidência dos testes locais **não** entram no repositório (ficam no PR); o registro em texto de cada validação fica em [`06-qualidade/validacoes/<modulo>/<capacidade>/<RF>.md`](../validacoes/README.md). Este documento não cria código.
 
 ## Perguntas em aberto
 

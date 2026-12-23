@@ -3,7 +3,7 @@ id: TELAS-ALI
 status: rascunho
 deriva_de: [01-requisitos-funcionais/02-alimentacao, 05-design/design-system, 05-design/design-system/componentes, 05-design/telas/saude-e-exercicios.md]
 afeta: [app-android, app-ios, web-app]
-atualizado: 2026-12-12
+atualizado: 2026-12-22
 ---
 
 # Telas de alimentação: cardápio, diário, receitas e alimentos
@@ -89,7 +89,9 @@ Regras aplicadas: as cores dos macros são só os tokens `--mfp-macro-proteina` 
 | RF-ALI-DIARIO-017 Vários itens | AdicionarAlimento `escolhidos`, `descartar` |
 | RF-ALI-ALIMENTO-001 a -016 | Alimentos (todos os estados); AdicionarAlimento `resultados`, `detalhe`, `liquido`, `naoEncontrado` |
 | RF-ALI-RECEITA-001 a -009 | Receitas (todos os estados) |
+| RF-ALI-RECEITA-012 Ingrediente flexível | Receitas `ingrediente`, `ingredienteFlexivel`, `detalheFlexivel` |
 | RF-ALI-CARDAPIO-001 a -012 | Cardapio (todos os estados) |
+| RF-ALI-CARDAPIO-014 Ajuste dos ingredientes flexíveis | Cardapio `semanaFlexivel`, `refeicaoFlexivel`, `hojeFlexivel` |
 | RF-ALI-MACRO-001 a -012 | MetaNutricional (todos os estados); Cardapio `semana` (`-007`) |
 | RF-ALI-RESTRICAO-001 a -003 | Restricoes |
 | RF-ALI-RESTRICAO-004 | Cardapio `gerar`, `refeicao` |

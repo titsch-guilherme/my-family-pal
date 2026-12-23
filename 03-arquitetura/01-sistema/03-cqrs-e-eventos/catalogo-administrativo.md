@@ -92,6 +92,8 @@ Schemas: [`codigo/contratos/family/admin/`](../../../codigo/contratos/family/adm
 | `CMD-AdminDemoteMember` (espelho de `CMD-ChangeMemberRole`) | Admin da plataforma, Suporte | `familyId`, `memberId`, `role` | `EVT-MemberRoleChanged` | duas etapas | `demote_member` | RF-BKO-ACAO-005, RF-BKO-ACAO-009, RF-BKO-API-006 |
 | `CMD-AdminRemoveMember` (espelho de `CMD-RemoveMember`) | Admin da plataforma, Suporte | `familyId`, `memberId` | `EVT-MemberRemoved` | duas etapas + passkey | `remove_member` | RF-BKO-ACAO-006, RF-BKO-API-006, RF-BKO-ACESSO-004 |
 | `CMD-AdminDeleteUserAccount` (espelho de `CMD-DeleteUserAccount`) | Admin da plataforma | `userId`, `privacyRequest` | `EVT-MemberLeft`, `EVT-FamilyDeleted`, `EVT-UserAccountDeleted` | duas etapas + passkey | `delete_user_account` | RF-BKO-ACAO-008, RF-BKO-API-006, RF-BKO-ACESSO-004 |
+| `CMD-AdminGrantMemberMcpAccess` | Admin da plataforma | `familyId`, `memberId` | `EVT-MemberMcpAccessGranted` | duas etapas + passkey | `grant_member_mcp_access` | RF-BKO-MCPMEM-001, RF-BKO-MCPMEM-002 |
+| `CMD-AdminRevokeMemberMcpAccess` | Admin da plataforma | `familyId`, `memberId` | `EVT-MemberMcpAccessRevoked` | duas etapas | `revoke_member_mcp_access` | RF-BKO-MCPMEM-002 |
 
 #### Queries
 
@@ -102,11 +104,14 @@ Schemas: [`codigo/contratos/family/admin/`](../../../codigo/contratos/family/adm
 | `QRY-AdminGetFamily` | Admin da plataforma, Suporte, Leitura | `familyId` | sim | não | `get_family` | RF-BKO-VISAO-003, RF-BKO-API-002 |
 | `QRY-AdminGetFamilyTimeline` | Admin da plataforma, Suporte, Leitura | `familyId`, `userId`, `types`, `cursor` | sim | não | `get_family_timeline` | RF-BKO-VISAO-006 |
 | `QRY-AdminGetUserDataExport` | Admin da plataforma | `exportId` | sim | não | `get_user_data_export` | RF-BKO-ACAO-007, RF-BKO-MCP-006 |
+| `QRY-AdminListMemberMcpAccess` | Admin da plataforma, Suporte, Leitura | `memberId`, `cursor` | não | não | `list_member_mcp_access` | RF-BKO-MCPMEM-001, RF-BKO-MCPMEM-003 |
 
 #### Eventos
 
 | ID | Fato | Dados | Consumidores | Requisitos |
 |---|---|---|---|---|
+| `EVT-MemberMcpAccessGranted` | MCP liberado para um membro. | `familyId`, `memberId`, `userId` | projeções | RF-BKO-MCPMEM-001 |
+| `EVT-MemberMcpAccessRevoked` | MCP retirado de um membro, por um operador ou pelo sistema (saída, remoção, exclusão ou bloqueio da conta; nesse caso `actor.type = system`). | `familyId`, `memberId`, `userId`, `cause` | projeções | RF-BKO-MCPMEM-002 |
 | `EVT-UserBlocked` | Usuário bloqueado por um operador: os serviços recusam o token dele e o app mostra a conta bloqueada. | `userId` | servico-alimentacao, servico-saude, api-agente | RF-BKO-ACAO-001 |
 | `EVT-UserUnblocked` | Usuário desbloqueado. | `userId` | servico-alimentacao, servico-saude, api-agente | RF-BKO-ACAO-001 |
 | `EVT-FamilyBlocked` | Família bloqueada por um operador. | `familyId` | servico-alimentacao, servico-saude, api-agente | RF-BKO-ACAO-002 |
@@ -144,14 +149,14 @@ Schemas: [`codigo/contratos/nutrition/admin/`](../../../codigo/contratos/nutriti
 | ID | Papéis | Parâmetros | Motivo | Sensível | Ferramenta MCP | Requisitos |
 |---|---|---|---|---|---|---|
 | `QRY-AdminGetMemberData` | Admin da plataforma, Suporte, Leitura | `familyId`, `memberId` | sim | não | `get_member_data (module = nutrition)` | RF-BKO-VISAO-004, RF-BKO-API-002 |
-| `QRY-AdminGetWeeklyMenu` (espelho de `QRY-GetWeeklyMenu`) | Admin da plataforma, Suporte, Leitura | `familyId`, `weekStart`, `date` | sim | não | `admin_get_weekly_menu` | RF-BKO-API-003 |
-| `QRY-AdminSearchRecipes` (espelho de `QRY-SearchRecipes`) | Admin da plataforma, Suporte, Leitura | `familyId`, `text`, `meal`, `cursor` | sim | não | `admin_search_recipes` | RF-BKO-API-004 |
-| `QRY-AdminGetRecipe` (espelho de `QRY-GetRecipe`) | Admin da plataforma, Suporte, Leitura | `familyId`, `recipeId` | sim | não | `admin_get_recipe` | RF-BKO-API-004 |
-| `QRY-AdminSearchFoods` (espelho de `QRY-SearchFoods`) | Admin da plataforma, Suporte, Leitura | `familyId`, `text`, `category`, `cursor` | sim | não | `admin_search_foods` | RF-BKO-API-005 |
-| `QRY-AdminGetFood` (espelho de `QRY-GetFood`) | Admin da plataforma, Suporte, Leitura | `familyId`, `foodId` | sim | não | `admin_get_food` | RF-BKO-API-005 |
-| `QRY-AdminGetMemberMacroTargets` (espelho de `QRY-GetMemberMacroTargets`) | Admin da plataforma, Suporte, Leitura | `familyId`, `memberId`, `includeHistory` | sim | sim | `admin_get_member_macro_targets` | RF-BKO-API-005 |
-| `QRY-AdminGetDietaryRestrictions` (espelho de `QRY-GetDietaryRestrictions`) | Admin da plataforma, Suporte, Leitura | `familyId`, `memberId` | sim | sim | `admin_get_dietary_restrictions` | RF-BKO-API-005 |
-| `QRY-AdminGetFoodDiary` (espelho de `QRY-GetFoodDiary`) | Admin da plataforma, Suporte, Leitura | `familyId`, `memberId`, `date` | sim | sim | `admin_get_food_diary` | RF-BKO-API-005 |
+| `QRY-AdminGetWeeklyMenu` (espelho de `QRY-GetWeeklyMenu`) | Admin da plataforma, Suporte, Leitura | `familyId`, `weekStart`, `date`, `versions` | sim | não | `admin_get_weekly_menu` | RF-BKO-API-003 |
+| `QRY-AdminSearchRecipes` (espelho de `QRY-SearchRecipes`) | Admin da plataforma, Suporte, Leitura | `familyId`, `text`, `meal`, `cursor`, `versions` | sim | não | `admin_search_recipes` | RF-BKO-API-004 |
+| `QRY-AdminGetRecipe` (espelho de `QRY-GetRecipe`) | Admin da plataforma, Suporte, Leitura | `familyId`, `recipeId`, `minVersion`, `versions` | sim | não | `admin_get_recipe` | RF-BKO-API-004 |
+| `QRY-AdminSearchFoods` (espelho de `QRY-SearchFoods`) | Admin da plataforma, Suporte, Leitura | `familyId`, `text`, `category`, `cursor`, `versions` | sim | não | `admin_search_foods` | RF-BKO-API-005 |
+| `QRY-AdminGetFood` (espelho de `QRY-GetFood`) | Admin da plataforma, Suporte, Leitura | `familyId`, `foodId`, `minVersion`, `versions` | sim | não | `admin_get_food` | RF-BKO-API-005 |
+| `QRY-AdminGetMemberMacroTargets` (espelho de `QRY-GetMemberMacroTargets`) | Admin da plataforma, Suporte, Leitura | `familyId`, `memberId`, `includeHistory`, `minVersion`, `versions` | sim | sim | `admin_get_member_macro_targets` | RF-BKO-API-005 |
+| `QRY-AdminGetDietaryRestrictions` (espelho de `QRY-GetDietaryRestrictions`) | Admin da plataforma, Suporte, Leitura | `familyId`, `memberId`, `minVersion`, `versions` | sim | sim | `admin_get_dietary_restrictions` | RF-BKO-API-005 |
+| `QRY-AdminGetFoodDiary` (espelho de `QRY-GetFoodDiary`) | Admin da plataforma, Suporte, Leitura | `familyId`, `memberId`, `date`, `versions` | sim | sim | `admin_get_food_diary` | RF-BKO-API-005 |
 | `QRY-AdminSearchBaseFoods` | Admin da plataforma, Suporte, Curador, Leitura | `term`, `status`, `verified`, `origin`, `category`, `cursor`, `limit` | não | não | `search_base_catalog` | RF-BKO-CATBASE-001 |
 | `QRY-AdminGetBaseFood` | Admin da plataforma, Suporte, Curador, Leitura | `baseFoodId` | não | não | `get_base_food` | RF-BKO-CATBASE-001, RF-BKO-CATBASE-008 |
 | `QRY-AdminListCatalogBatches` | Admin da plataforma, Curador, Leitura | `state`, `cursor` | não | não | `list_catalog_batches` | RF-BKO-CATBASE-003, RF-BKO-CATBASE-008 |
