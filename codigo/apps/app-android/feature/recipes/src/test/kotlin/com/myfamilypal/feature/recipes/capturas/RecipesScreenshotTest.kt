@@ -29,7 +29,11 @@ class RecipesScreenshotTest(private val v: Variante<RecipesScreens>) {
 
     @Test
     fun captura() {
-        val persona = if (v.caso.id == "receitas-vazio") FakeRecipesPersona.EmptyFamily else FakeRecipesPersona.Adult
+        val persona = when (v.caso.id) {
+            "receitas-vazio" -> FakeRecipesPersona.EmptyFamily
+            "receitas-detalhe-dependente" -> FakeRecipesPersona.Dependent
+            else -> FakeRecipesPersona.Adult
+        }
         val s = RecipesScreens(compose, RecipesWorld(persona), Moldura.de(v))
         v.caso.roteiro(s)
         Moldura.gravar(compose, v)
@@ -42,6 +46,10 @@ class RecipesScreenshotTest(private val v: Variante<RecipesScreens>) {
             caso("RF-ALI-RECEITA-001", "receitas-lista", abas = true) { list() },
             caso("RF-ALI-RECEITA-001", "receitas-vazio", abas = true) { list() },
             caso("RF-ALI-RECEITA-002", "receitas-detalhe") { detail() },
+            caso("RF-ALI-RECEITA-002", "receitas-detalhe-dependente") {
+                detail()
+                tap("Mais ações")
+            },
             caso("RF-ALI-RECEITA-004", "receitas-acoes") {
                 detail()
                 tap("Mais ações")

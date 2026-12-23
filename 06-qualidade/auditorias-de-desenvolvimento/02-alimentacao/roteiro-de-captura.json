@@ -912,6 +912,22 @@
    "como_chegar": "Alimentos, estado `detalheFamilia` do protótipo: Alimento da família, com alérgenos"
   },
   {
+   "id": "alimentos-detalhe-dependente",
+   "tela": "Alimentos",
+   "estado": "detalheFamilia",
+   "rfs": [
+    "RF-ALI-ALIMENTO-003"
+   ],
+   "criterios": [
+    "RF-ALI-ALIMENTO-003:C02"
+   ],
+   "descricao": "Dependente com conta vinculada vê o alimento da família sem editar nem excluir",
+   "plataformas": [
+    "and"
+   ],
+   "como_chegar": "Alimentos, estado `detalheFamilia` do protótipo: Lia entra com a própria conta; sem o botão \"Mais ações\""
+  },
+  {
    "id": "alimentos-detalhe-sem-alergenos",
    "tela": "Alimentos",
    "estado": "detalheSemAlergenos",
@@ -3158,6 +3174,22 @@
     ]
    },
    "como_chegar": "Receitas, estado `acoes` do protótipo: Ações da receita"
+  },
+  {
+   "id": "receitas-detalhe-dependente",
+   "tela": "Receitas",
+   "estado": "acoes",
+   "rfs": [
+    "RF-ALI-RECEITA-002"
+   ],
+   "criterios": [
+    "RF-ALI-RECEITA-002:C02"
+   ],
+   "descricao": "Dependente com conta vinculada vê a receita e as ações, sem editar nem excluir",
+   "plataformas": [
+    "and"
+   ],
+   "como_chegar": "Receitas, estado `acoes` do protótipo: Lia entra com a própria conta; a folha não tem \"Editar\" nem \"Excluir\""
   },
   {
    "id": "receitas-criar",

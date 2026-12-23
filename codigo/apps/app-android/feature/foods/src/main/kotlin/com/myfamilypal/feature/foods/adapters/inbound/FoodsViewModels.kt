@@ -348,10 +348,8 @@ class FoodFormViewModel @Inject constructor(useCases: FoodsUseCases, changes: Fo
     private var barcode: String? = null
     private var forRecipe = false
 
-    /**
-     * [barcode]: "Cadastrar com este código" fills the code in (RF-ALI-ALIMENTO-008 C01). [forRecipe]: opened by a
-     * recipe that misses this food, which gets it back when saved (RF-ALI-RECEITA-003 C05).
-     */
+    // [forRecipe]: opened by a recipe that misses this food, which gets it back when saved (RF-ALI-RECEITA-003 C05).
+    /** [barcode]: "Cadastrar com este código" fills the code in (RF-ALI-ALIMENTO-008 C01). */
     fun load(foodId: String?, barcode: String? = null, forRecipe: Boolean = false) {
         if (loaded) return
         loaded = true
