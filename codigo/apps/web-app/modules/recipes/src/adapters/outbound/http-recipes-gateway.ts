@@ -1,7 +1,7 @@
 // HTTP adapter of RecipesGateway: servico-alimentacao (slug nutrition) over @mfp/web-networking; the user's family,
 // role and name come from the identity service (QRY-GetMyContext, QRY-ListFamilyMembers).
 
-import { command, isHttpError, query, type HttpClient } from '@mfp/web-networking';
+import { command, isHttpError, query, readYourWritesOf, type HttpClient } from '@mfp/web-networking';
 import { withTimeZone } from './nutrition-http-client.ts';
 import type { FoodDetail, MemberRestrictions, RecipeDetail, RecipePage, RecipesContext } from '../../domain/recipe.ts';
 import { RecipesError, type Call, type RecipesGateway } from '../../domain/recipes-gateway.ts';
@@ -12,11 +12,15 @@ interface MyContext {
 
 export function createHttpRecipesGateway(client: HttpClient): RecipesGateway {
   const http = withTimeZone(client);
+  /** What this session wrote, shared with every module of the same API client: the Home waits for it (ADR-0078, DEC-900). */
+  const versions = readYourWritesOf(client);
   const signal = (call?: Call) => (call?.signal ? { signal: call.signal } : {});
   const get = <T>(service: 'nutrition' | 'family', name: string, params: Record<string, string>, call?: Call) => query<T>(http, { service, name, params, ...signal(call) });
   const send = async <T = Record<string, unknown>>(name: string, body: object): Promise<T> => {
     try {
-      return ((await command<T>(http, { service: 'nutrition', name, body })).result ?? {}) as T;
+      const accepted = await command<T>(http, { service: 'nutrition', name, body });
+      versions.record(accepted.versions);
+      return (accepted.result ?? {}) as T;
     } catch (error) {
       const code = isHttpError(error) ? (error.problem?.code as string | undefined) : undefined;
       throw code ? new RecipesError(code) : error;

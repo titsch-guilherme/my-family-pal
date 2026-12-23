@@ -5,6 +5,7 @@
 // Covers (requirement · case), as the coverage matrix of the module records:
 //   RF-INI-RESUMO-001 · C07 Data por extenso no idioma do app; C08 Avatar leva ao próprio perfil
 //   RF-INI-PASSOS-001 · C02 Cada passo leva à tela certa
+//   RF-INI-PASSOS-002 · C01 Passo concluído; C02 Treino cadastrado
 //   RF-INI-PASSOS-003 · C01 Dispensar
 //   RF-INI-RESUMO-002 · C01 Cardápio da semana em rascunho
 //   RF-INI-RESUMO-003 · C07 Cardápio ainda em rascunho; C08 Semana sem cardápio
@@ -12,8 +13,7 @@
 //   RF-INI-RESUMO-006 · C01 Módulos futuros não aparecem
 //   RF-INI-ATALHO-001 · C03 Sem atalhos
 //   RF-INI-ATALHO-003 · C02 Cinco destinos ou menos
-// Out of this list: the fourth first step and the assistant on the Home (DIV-209) and the steps that go away when
-// the person goes back to the Home (DIV-210).
+// Out of this list: the fourth first step and the assistant on the Home (DIV-209).
 import { expect, openSignIn, signInWithPassword, test, tick } from '../../support/journey.mjs';
 
 const nav = (page) => page.getByRole('navigation', { name: 'Navegação principal' });
@@ -30,7 +30,7 @@ const enter = async (page, env, account) => {
   await signInWithPassword(page, account);
 };
 
-test('[RF-INI-RESUMO-001][RF-INI-PASSOS-001][RF-INI-PASSOS-003][RF-INI-RESUMO-002][RF-INI-RESUMO-003][RF-INI-RESUMO-004][RF-INI-RESUMO-006][RF-INI-ATALHO-001][RF-INI-ATALHO-003] 01 início do adulto', async ({ page, browser, env, accounts }) => {
+test('[RF-INI-RESUMO-001][RF-INI-PASSOS-001][RF-INI-PASSOS-002][RF-INI-PASSOS-003][RF-INI-RESUMO-002][RF-INI-RESUMO-003][RF-INI-RESUMO-004][RF-INI-RESUMO-006][RF-INI-ATALHO-001][RF-INI-ATALHO-003] 01 início do adulto', async ({ page, browser, env, accounts }) => {
   test.setTimeout(300_000);
   const account = await accounts.create('Marina Teste');
 
@@ -71,7 +71,7 @@ test('[RF-INI-RESUMO-001][RF-INI-PASSOS-001][RF-INI-PASSOS-003][RF-INI-RESUMO-00
     await openHome(page);
   });
 
-  await test.step('a família cadastra a primeira receita e o primeiro treino e gera um cardápio em rascunho', async () => {
+  await test.step('a família cadastra a primeira receita e o primeiro treino e gera um cardápio em rascunho; de volta ao Início, cada passo feito sai da lista (PASSOS-002 C01 e C02)', async () => {
     await steps(page).getByRole('link', { name: 'Cadastrar a primeira receita' }).click();
     await expect(page.getByRole('heading', { level: 1, name: 'Nova receita' })).toBeVisible();
     await page.getByLabel('Nome', { exact: true }).fill('Arroz branco');
@@ -87,7 +87,9 @@ test('[RF-INI-RESUMO-001][RF-INI-PASSOS-001][RF-INI-PASSOS-003][RF-INI-RESUMO-00
     await expect(page.getByRole('heading', { level: 1, name: 'Arroz branco' })).toBeVisible();
 
     await openHome(page);
-    // Back on the Home right away, the steps still offer the recipe (DIV-210): PASSOS-002 C01 and C02 stay out.
+    // Same visit, no reload: the Home reads again and waits for what was just written (DIV-210, ADR-0078).
+    await expect(steps(page).getByRole('link', { name: 'Cadastrar o primeiro treino' })).toBeVisible();
+    await expect(steps(page).getByRole('link', { name: 'Cadastrar a primeira receita' })).toHaveCount(0);
     await steps(page).getByRole('link', { name: 'Cadastrar o primeiro treino' }).click();
     await expect(page.getByRole('heading', { level: 1, name: 'Novo treino' })).toBeVisible();
     await page.getByRole('link', { name: 'Adicionar exercício' }).click();
@@ -97,6 +99,10 @@ test('[RF-INI-RESUMO-001][RF-INI-PASSOS-001][RF-INI-PASSOS-003][RF-INI-RESUMO-00
     await page.getByRole('textbox', { name: 'Nome do treino' }).fill('Treino A');
     await page.getByRole('button', { name: 'Salvar' }).click();
     await expect(page.getByRole('list', { name: 'Treinos' }).getByRole('link').filter({ hasText: 'Treino A' })).toBeVisible();
+
+    await openHome(page);
+    await expect(steps(page).getByRole('link', { name: 'Adicionar membros' })).toBeVisible();
+    await expect(steps(page).getByRole('link', { name: 'Cadastrar o primeiro treino' })).toHaveCount(0);
 
     await nav(page).getByRole('link', { name: 'Alimentação' }).click();
     await nav(page).getByRole('link', { name: 'Cardápio' }).click();
