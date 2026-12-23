@@ -131,7 +131,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E10 | 2026-12-17 | `b78968cee` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#282 |
 | E11 | 2026-12-18 | `5d40d6211` | Local macOS: swift test (Workouts 171) e JVM (Gradle 685) | passou | PR titsch-guilherme/my-family-pal#318 |
 | E12 | 2026-12-18 | `0f3a8b3cb` | Local macOS: Vitest (serviço, web-app), JVM (Gradle) e xcodebuild (simulador) | passou | PR titsch-guilherme/my-family-pal#318: depois da main com o Card novo; serviço 226, web workouts 248, ui-web 88, Android 685, iOS Workouts 171 |
-| E13 | 2026-12-23 | `4a103ffa3` | Local Linux (nuvem): Vitest (serviço: command-side 245, query-side 100; web-app: workouts 301, goals 115, ui-web 92), teclado e capturas no Chromium | passou | branch `claude/treinos-novo-treino` (TRE-06 a TRE-09 e TRE-12 no serviço e no web); PR a abrir |
+| E13 | 2026-12-23 | `4a103ffa3` | Local Linux (nuvem): Vitest (serviço: command-side 245, query-side 100; web-app: workouts 301, goals 116, ui-web 92), teclado e capturas no Chromium | passou | branch `claude/treinos-novo-treino` (TRE-06 a TRE-09 e TRE-12 no serviço e no web); PR a abrir |
 
 ## 3. RNF verificados junto
 
