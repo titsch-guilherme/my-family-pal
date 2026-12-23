@@ -2,7 +2,7 @@
 // A family created after the foods remote was loaded (E2E against dev, 2026-12-18): the context said "no family" and
 // the list showed "Não foi possível carregar"; "Tentar de novo" then asked SearchFoods with an empty familyId (400).
 // The context now asks again while it has no family, and the retry asks for the context, never the search without it.
-import { cleanup, fireEvent, screen } from '@testing-library/react';
+import { cleanup, fireEvent, screen, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { renderFoods } from './harness.tsx';
 import { createFakeFoodsState } from '../src/adapters/outbound/fake-foods-gateway.ts';
@@ -36,6 +36,20 @@ describe('RF-ALI-ALIMENTO-001 a lista abre com a família criada depois de o mó
     fireEvent.click(screen.getByRole('button', { name: 'Tentar de novo' }));
     await screen.findByText('Da família (3)');
     expect(noFamilyCalls(h.calls.searchFoods)).toBe(0);
+  });
+
+  it('[RF-ALI-DIARIO-001] Diário sem família quando abriu; criada depois, "Tentar de novo" lê o contexto e não o diário sem família', async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    const state = createFakeFoodsState();
+    let created = false;
+    const h = await renderFoods('/diary', { state, gateway: { getContext: async () => (created ? state.context : null) } });
+    await vi.advanceTimersByTimeAsync(10_000);
+    await screen.findByText('Não foi possível carregar');
+    created = true;
+    fireEvent.click(screen.getByRole('button', { name: 'Tentar de novo' }));
+    await waitFor(() => expect(screen.queryByText('Não foi possível carregar')).toBeNull());
+    await screen.findByRole('heading', { name: 'Almoço' });
+    expect(noFamilyCalls(h.calls.getFoodDiary)).toBe(0);
   });
 
   it('untilFamily lê de novo enquanto não há família e para na primeira resposta com ela', async () => {
