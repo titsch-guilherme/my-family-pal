@@ -6,10 +6,11 @@ import { WebRuntimeProvider } from '@mfp/web-runtime/react';
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router';
 import { afterEach, vi } from 'vitest';
+import { ActionsPage } from '../src/adapters/inbound/ui/ActionsPage.tsx';
 import { AssistantPage } from '../src/adapters/inbound/ui/AssistantPage.tsx';
 import { ConversationsPage } from '../src/adapters/inbound/ui/ConversationsPage.tsx';
 import { AssistantDependenciesProvider } from '../src/di/assistant-dependencies.tsx';
-import type { AssistantGateway, AssistantRequest, AssistantStart, ConversationSummary } from '../src/domain/assistant-gateway.ts';
+import type { AssistantAction, AssistantGateway, AssistantRequest, AssistantStart, ConversationSummary } from '../src/domain/assistant-gateway.ts';
 import type { AnswerEvent, Conversation, Decision, NoticePart, Resolution } from '../src/domain/conversation.ts';
 
 document.documentElement.lang = 'pt-BR';
@@ -49,6 +50,8 @@ export class ScriptedGateway implements AssistantGateway {
     this.history = [];
     return Promise.resolve();
   };
+  done: AssistantAction[] = [];
+  actions = () => Promise.resolve([...this.done]);
   readonly decisions: [string, Decision][] = [];
   resolution: Promise<Resolution> = Promise.resolve('confirmed');
   decide = (pendingActionId: string, decision: Decision) => {
@@ -91,6 +94,7 @@ export async function open(gateway = new ScriptedGateway(), conversation?: Conve
             <Routes>
               <Route path="/assistant" element={<AssistantPage />} />
               <Route path="/assistant/conversations" element={<ConversationsPage />} />
+              <Route path="/assistant/actions" element={<ActionsPage />} />
             </Routes>
           </AssistantDependenciesProvider>
         </SnackbarProvider>

@@ -3,6 +3,7 @@
 import { routes } from '@mfp/web-navigation';
 import type { FeatureModule } from '@mfp/web-navigation/react';
 import { Outlet } from 'react-router';
+import { ActionsPage } from './adapters/inbound/ui/ActionsPage.tsx';
 import { AssistantPage } from './adapters/inbound/ui/AssistantPage.tsx';
 import { ConversationsPage } from './adapters/inbound/ui/ConversationsPage.tsx';
 import { AssistantDependenciesProvider } from './di/assistant-dependencies.tsx';
@@ -24,6 +25,7 @@ const assistantModule: FeatureModule<'assistant'> = {
       children: [
         { index: true, element: <AssistantPage /> },
         { path: 'conversations', element: <ConversationsPage /> },
+        { path: 'actions', element: <ActionsPage /> },
       ],
     },
   ],

@@ -2,6 +2,7 @@
 // Mocked cases of the history (RF-IA-CONVERSA-009) and of the confirmation cards (RF-IA-LIMITES-005, -010, -011).
 import { act, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
+import type { AssistantAction } from '../src/domain/assistant-gateway.ts';
 import type { ConfirmationPart, Conversation, MessagePart } from '../src/domain/conversation.ts';
 import { button, DONE, field, open, says, ScriptedGateway, send, STARTED } from './harness.tsx';
 
@@ -50,7 +51,7 @@ describe('RF-IA-CONVERSA-009 Histórico de conversas', () => {
   it('[RF-IA-CONVERSA-009] C01 Lista de conversas: título e data, na ordem do serviço', async () => {
     await open(history());
     await act(async () => void fireEvent.click(screen.getByRole('link', { name: 'Conversas' })));
-    const rows = await screen.findAllByRole('listitem');
+    const rows = (await screen.findAllByRole('listitem')).filter((row) => within(row).queryAllByRole('button').length > 0);
     expect(rows.map((row) => row.querySelector('.mfp-list-item__title')?.textContent)).toEqual(['Convite do Pedro', 'Creme de abóbora']);
     expect(rows[0]?.textContent).toMatch(/Hoje, \d\d:\d\d/);
     expect(rows[1]?.textContent).toContain('28 nov');
@@ -68,6 +69,8 @@ describe('RF-IA-CONVERSA-009 Histórico de conversas', () => {
     expect(screen.queryByRole('button', { name: 'Confirmar' })).toBeNull();
     await send('e agora?');
     expect(gateway.requests).toMatchObject([{ conversationId: 'c1', text: 'e agora?' }]);
+    await act(async () => void fireEvent.click(screen.getByRole('link', { name: 'Voltar' })));
+    expect(screen.getByRole('heading', { name: 'Conversas' })).toBeTruthy();
   });
   it('[RF-IA-CONVERSA-009] C04 Nova conversa: vazia, com as sugestões', async () => {
     await open(history(), withCard(card()));
@@ -231,5 +234,52 @@ describe('RF-IA-LIMITES-011 Pedidos em lote', () => {
     await waitFor(() => expect(screen.getByText('Não foi salvo: Dois')).toBeTruthy());
     expect(screen.getAllByText('Um')).toHaveLength(2);
     expect(field().disabled).toBe(false);
+  });
+});
+
+describe('RF-IA-LIMITES-013 Tela "Ações do assistente"', () => {
+  const action = (actionId: string, summary: string, more: Partial<AssistantAction> = {}): AssistantAction => ({
+    actionId,
+    occurredAt: '2025-11-28T12:00:00Z',
+    summary,
+    outcome: 'done',
+    confirmation: 'none',
+    ...more,
+  });
+  const openActions = async (...done: AssistantAction[]) => {
+    const gateway = history();
+    gateway.done = done;
+    await openHistory(gateway);
+    await act(async () => void fireEvent.click(await screen.findByRole('link', { name: 'Ações do assistente' })));
+    await screen.findByText(done.length > 0 ? /^Últimos 90 dias/ : 'O assistente ainda não fez nada em seu nome');
+    return (screen.queryAllByRole('listitem') as HTMLElement[]).map((row) => [...row.querySelectorAll('.mfp-list-item__title, .mfp-list-item__meta, .mfp-badge')].map((each) => each.textContent));
+  };
+
+  it('[RF-IA-LIMITES-013] C01 Minhas ações, C05 Sem valores de saúde e C07 Período', async () => {
+    const rows = await openActions(action('2', 'Registrou o peso', { target: { displayName: 'Marina' } }), action('1', 'Criou o convite da Ana'));
+    expect(rows).toEqual([
+      ['Registrou o peso', 'Para Marina · 28 nov', 'Feita'],
+      ['Criou o convite da Ana', '28 nov', 'Feita'],
+    ]);
+    expect(screen.getByText('Últimos 90 dias. Valores de saúde não aparecem nesta lista.')).toBeTruthy();
+  });
+  it('[RF-IA-LIMITES-013] C02 Resultado de cada ação e "Confirmada por você"', async () => {
+    const rows = await openActions(
+      action('5', 'Cancelou o convite do Pedro', { confirmation: 'confirmed' }),
+      action('4', 'Remover a Marina da família', { outcome: 'declined', confirmation: 'confirmed' }),
+      action('3', 'Criar o Treino de sexta', { outcome: 'failed' }),
+      action('2', 'Cancelar o convite da Ana', { outcome: 'cancelled' }),
+      action('1', 'Registrou o peso', { undone: true }),
+    );
+    expect(rows.map(([, , outcome]) => outcome)).toEqual(['Feita', 'Recusada', 'Falhou', 'Cancelada', 'Desfeita']);
+    expect(rows.map(([, line]) => line?.includes('Confirmada por você'))).toEqual([true, true, false, false, false]);
+  });
+  it('[RF-IA-LIMITES-013] C03 Ações sobre os dependentes: o nome de quem pediu, sem dizer que quem lê confirmou', async () => {
+    const rows = await openActions(action('1', 'Excluiu o registro', { target: { displayName: 'Lia' }, requestedBy: 'Marina', confirmation: 'confirmed' }));
+    expect(rows).toEqual([['Excluiu o registro', 'Para Lia · 28 nov · Pedido por Marina', 'Feita']]);
+  });
+  it('[RF-IA-LIMITES-013] C06 Nenhuma ação', async () => {
+    expect(await openActions()).toEqual([]);
+    expect(screen.getByText('O assistente ainda não fez nada em seu nome')).toBeTruthy();
   });
 });

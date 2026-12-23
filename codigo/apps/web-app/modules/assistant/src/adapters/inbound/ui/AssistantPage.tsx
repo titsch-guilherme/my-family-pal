@@ -6,12 +6,13 @@ import { useOptionalSession } from '@mfp/web-auth/react';
 import { routes } from '@mfp/web-navigation';
 import { newIdempotencyKey } from '@mfp/web-networking';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { Link } from 'react-router';
+import { Link, useLocation, useNavigate } from 'react-router';
 import { useAssistantDependencies } from '../../../di/assistant-dependencies.tsx';
 import type { AssistantStart } from '../../../domain/assistant-gateway.ts';
 import { isAnswering, MAX_MESSAGE_LENGTH, requestOf, textOf, type Message } from '../../../domain/conversation.ts';
 import { ConversationView } from './ConversationView.tsx';
 import { Glyph, HISTORY, PLUS } from './Glyph.tsx';
+import { BackTo } from './inner-screen.tsx';
 import { count, longDay, shortDay, suggestionText } from './labels.ts';
 import { t } from './texts.ts';
 import { useAssistantStart, useTalk } from './use-talk.ts';
@@ -19,6 +20,8 @@ import './assistant.css';
 
 const SPARK = 'M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z';
 const OFFLINE = 'M2 9a15 15 0 0 1 20 0M5.5 12.5a10 10 0 0 1 13 0M9 16a5 5 0 0 1 6 0M12 19.5h.01M3 3l18 18';
+/** Navigation state of a conversation opened from the history: the screen then has the way back to it. */
+export const FROM_CONVERSATIONS = 'conversations';
 /** Distance from the end that still counts as "reading the end". */
 const NEAR_END_PX = 80;
 
@@ -57,6 +60,8 @@ export function AssistantPage() {
   const { talk, conversation } = useTalk(online);
   const session = useOptionalSession();
   const [text, setText] = useState(draft);
+  const resumed = useLocation().state === FROM_CONVERSATIONS;
+  const navigate = useNavigate();
   const field = useRef<HTMLTextAreaElement | null>(null);
   const end = useRef<HTMLDivElement | null>(null);
 
@@ -126,12 +131,14 @@ export function AssistantPage() {
         <TopBar
           large
           title={t.nav.assistant}
+          navigation={resumed ? <BackTo to={routes.assistant.conversations()} /> : undefined}
           actions={
             <>
               <IconButton
                 label={t.assistant.newConversation}
                 onClick={() => {
                   talk.restart();
+                  if (resumed) void navigate(routes.assistant.root(), { replace: true });
                   field.current?.focus();
                 }}
               >

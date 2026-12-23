@@ -421,6 +421,17 @@
      "medium",
      "expanded",
      "large"
+    ],
+    "passos": [
+     {
+      "esperar": "Fazer 6 alterações"
+     },
+     {
+      "topo": true
+     },
+     {
+      "pausa": 200
+     }
     ]
    },
    "como_chegar": "Aba Assistente, com a conversa gravada `lote` dos dados de exemplo (04-assistente-ia.json): Pedido em lote"
@@ -1553,12 +1564,20 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant?state=retomada",
+    "rota": "assistant/conversations",
     "tamanhos": [
      "compact",
      "medium",
      "expanded",
      "large"
+    ],
+    "passos": [
+     {
+      "clicar": "Convite do Pedro"
+     },
+     {
+      "esperar": "Esta confirmação expirou"
+     }
     ]
    },
    "como_chegar": "Aba Assistente, com a conversa gravada `retomada` dos dados de exemplo (04-assistente-ia.json): Conversa retomada do histórico"
@@ -2757,7 +2776,10 @@
       "clicar": "Apagar conversa"
      },
      {
-      "clicar": "Apagar"
+      "clicar": {
+       "texto": "Apagar",
+       "exato": true
+      }
      },
      {
       "pausa": 300
@@ -2876,7 +2898,7 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant/actions",
+    "rota": "assistant/actions?state=membro",
     "tamanhos": [
      "compact",
      "medium",
@@ -2903,7 +2925,7 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant/actions",
+    "rota": "assistant/actions?state=vazia",
     "tamanhos": [
      "compact",
      "medium",

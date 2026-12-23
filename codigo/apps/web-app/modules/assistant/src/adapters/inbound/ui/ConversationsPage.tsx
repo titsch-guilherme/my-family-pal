@@ -1,22 +1,23 @@
 // Conversas (approved prototype assistente-ia/HistoricoConversas): the person's own conversations, to go on with or to
 // delete (RF-IA-CONVERSA-009).
 
-import { Button, Dialog, EmptyState, IconButton, iconButtonClass, Screen, TopBar, useOnlineStatus, useSnackbar } from '@mfp/ui';
+import { Button, Dialog, EmptyState, IconButton, ListItemContent, ListItemIcon, listItemClass, Screen, TopBar, useSnackbar } from '@mfp/ui';
 import { routes } from '@mfp/web-navigation';
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { useAssistantDependencies } from '../../../di/assistant-dependencies.tsx';
-import { BACK, Glyph, HISTORY, PLUS, TRASH } from './Glyph.tsx';
+import { Glyph, HISTORY, LIST, PLUS, TRASH } from './Glyph.tsx';
+import { BackTo, NotLoaded } from './inner-screen.tsx';
 import { moment } from './labels.ts';
 import { t } from './texts.ts';
+import { FROM_CONVERSATIONS } from './AssistantPage.tsx';
 import { useConversations, useDeleteConversations } from './use-talk.ts';
 import './assistant.css';
 
 export function ConversationsPage() {
   const { talk } = useAssistantDependencies();
-  const { data: list, isPending, isLoadingError, refetch } = useConversations();
+  const { data: list, isLoadingError, refetch } = useConversations();
   const { mutate, isPending: deleting } = useDeleteConversations();
-  const online = useOnlineStatus();
   const navigate = useNavigate();
   const snackbar = useSnackbar();
   /** What the open dialog is about to delete. */
@@ -30,7 +31,7 @@ export function ConversationsPage() {
     try {
       // The one on the screen is already there, maybe with an answer still arriving.
       if (talk.current().conversationId !== conversationId) await talk.resume(conversationId);
-      await navigate(routes.assistant.root());
+      await navigate(routes.assistant.root(), { state: FROM_CONVERSATIONS });
     } catch {
       snackbar({ text: navigator.onLine ? t.common.loadError : t.assistant.offline });
     }
@@ -44,6 +45,23 @@ export function ConversationsPage() {
   };
 
   const retention = <p className="ast-note">{t.assistant.history.retention}</p>;
+  const actions = (
+    <ul className="mfp-list ast-list">
+      <li>
+        <Link className={listItemClass()} to={routes.assistant.actions()}>
+          <ListItemContent
+            leading={
+              <ListItemIcon module="assistente">
+                <Glyph d={LIST} />
+              </ListItemIcon>
+            }
+            title={t.assistant.actions.title}
+            chevron
+          />
+        </Link>
+      </li>
+    </ul>
+  );
   const one = asking?.conversationId !== undefined;
   return (
     <Screen
@@ -53,11 +71,7 @@ export function ConversationsPage() {
         <TopBar
           large
           title={t.assistant.history.title}
-          navigation={
-            <Link className={iconButtonClass('outline')} to={routes.assistant.root()} aria-label={t.common.back}>
-              <Glyph d={BACK} />
-            </Link>
-          }
+          navigation={<BackTo to={routes.assistant.root()} />}
           actions={
             <IconButton label={t.assistant.newConversation} onClick={startNew}>
               <Glyph d={PLUS} />
@@ -85,19 +99,7 @@ export function ConversationsPage() {
       }
     >
       {list === undefined ? (
-        isLoadingError || !online ? (
-          <EmptyState
-            role="alert"
-            title={online ? t.common.loadError : t.assistant.offline}
-            actions={
-              <Button variant="outline" onClick={() => void refetch()}>
-                {t.assistant.retry}
-              </Button>
-            }
-          />
-        ) : isPending ? (
-          <p role="status">{t.common.loading}</p>
-        ) : null
+        <NotLoaded failed={isLoadingError} onRetry={() => void refetch()} />
       ) : list.length === 0 ? (
         <>
           <EmptyState
@@ -106,11 +108,12 @@ export function ConversationsPage() {
             illustration={<Glyph d={HISTORY} />}
             title={t.assistant.history.empty}
             body={t.assistant.history.emptyBody}
-            actions={
-              <Button onClick={startNew}>{t.assistant.newConversation}</Button>
-            }
+            actions={<Button onClick={startNew}>{t.assistant.newConversation}</Button>}
           />
-          {retention}
+          <div className="ast-foot">
+            {retention}
+            {actions}
+          </div>
         </>
       ) : (
         <>
@@ -134,6 +137,7 @@ export function ConversationsPage() {
             <Button variant="text" className="ast-delete-all" onClick={() => setAsking({})}>
               {t.assistant.history.deleteAll}
             </Button>
+            {actions}
           </div>
         </>
       )}

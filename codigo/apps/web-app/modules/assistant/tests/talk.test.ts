@@ -59,6 +59,7 @@ const gatewayWith = (send: AssistantGateway['send'], more: Partial<AssistantGate
   start: () => Promise.reject(new Error('not used')),
   conversation: () => Promise.reject(new Error('not used')),
   conversations: () => Promise.resolve([]),
+  actions: () => Promise.resolve([]),
   deleteConversation: () => Promise.resolve(),
   deleteAllConversations: () => Promise.resolve(),
   decide: () => Promise.resolve('confirmed'),

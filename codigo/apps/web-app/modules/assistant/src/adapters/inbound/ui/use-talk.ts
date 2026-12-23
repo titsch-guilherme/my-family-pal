@@ -21,6 +21,11 @@ export function useConversations() {
   return useQuery({ queryKey: CONVERSATIONS, queryFn: ({ signal }) => gateway.conversations({ signal }), staleTime: 0 });
 }
 
+export function useAssistantActions() {
+  const { gateway } = useAssistantDependencies();
+  return useQuery({ queryKey: ['assistant', 'actions'], queryFn: ({ signal }) => gateway.actions({ signal }), staleTime: 0 });
+}
+
 /** Deletes one conversation, or all of them without an id. The one on the screen goes away with them. */
 export function useDeleteConversations() {
   const { gateway, talk } = useAssistantDependencies();

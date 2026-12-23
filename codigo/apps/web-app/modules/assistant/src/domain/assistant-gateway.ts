@@ -16,6 +16,21 @@ export interface ConversationSummary {
   readonly updatedAt: string;
 }
 
+/** Something the assistant did, tried or was refused on behalf of the person, or about one of their dependents. */
+export interface AssistantAction {
+  readonly actionId: string;
+  readonly occurredAt: string;
+  /** Built by the service, without health values (RF-IA-LIMITES-013). */
+  readonly summary: string;
+  readonly outcome: 'done' | 'declined' | 'failed' | 'cancelled';
+  readonly confirmation: 'none' | 'confirmed' | 'proposal';
+  /** Whom it was about, when not the person. */
+  readonly target?: { readonly displayName: string };
+  /** Who asked, when not the person. */
+  readonly requestedBy?: string;
+  readonly undone?: boolean;
+}
+
 export interface AssistantRequest {
   readonly conversationId?: string;
   /** Same id when sending again: the service answers the same request once. */
@@ -31,6 +46,8 @@ export interface AssistantGateway {
   conversation(conversationId: string, options?: { readonly signal?: AbortSignal }): Promise<Conversation>;
   /** Every conversation of the person, newest first (RF-IA-CONVERSA-009). */
   conversations(options?: { readonly signal?: AbortSignal }): Promise<readonly ConversationSummary[]>;
+  /** What the assistant did in the last 90 days, newest first (RF-IA-LIMITES-013). */
+  actions(options?: { readonly signal?: AbortSignal }): Promise<readonly AssistantAction[]>;
   deleteConversation(conversationId: string): Promise<void>;
   deleteAllConversations(): Promise<void>;
   /** The answer as it arrives. Fails when the request is not accepted or the connection falls. */

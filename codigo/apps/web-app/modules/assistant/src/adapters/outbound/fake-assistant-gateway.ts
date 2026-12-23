@@ -2,7 +2,7 @@
 // approved prototype (`?state=`), with the conversations of
 // 01-requisitos-funcionais/_artefatos/dados-de-exemplo/04-assistente-ia.json.
 
-import type { AssistantGateway, AssistantStart, ConversationSummary } from '../../domain/assistant-gateway.ts';
+import type { AssistantAction, AssistantGateway, AssistantStart, ConversationSummary } from '../../domain/assistant-gateway.ts';
 import type { AnswerEvent, ConfirmationPart, Conversation, Message, MessagePart, MessageState } from '../../domain/conversation.ts';
 
 const ADMIN: AssistantStart = {
@@ -119,20 +119,43 @@ export const PROTOTYPE_DRAFTS: Readonly<Record<string, string>> = {
   longa: '…e no sábado quero repetir o almoço de quinta, com a mesma quantidade para todo mundo aqui de casa.'.padStart(2140, 'Quero montar o cardápio da semana. '),
 };
 
+const at = (daysAgo: number, hours: number, minutes: number): string => {
+  const date = new Date();
+  date.setDate(date.getDate() - daysAgo);
+  date.setHours(hours, minutes, 0, 0);
+  return date.toISOString();
+};
 /** Of the prototype's history: two of today, one of yesterday and two older ones. */
-const prototypeHistory = (): ConversationSummary[] => {
-  const at = (daysAgo: number, hours: number, minutes: number) => {
-    const date = new Date();
-    date.setDate(date.getDate() - daysAgo);
-    date.setHours(hours, minutes, 0, 0);
-    return date.toISOString();
-  };
+const prototypeHistory = (): ConversationSummary[] => [
+  { conversationId: 'conv-refeicao', title: 'Almoço de hoje', updatedAt: at(0, 13, 1) },
+  { conversationId: 'conv-plano', title: 'Treino de força', updatedAt: at(0, 12, 3) },
+  { conversationId: 'conv-retomada', title: 'Convite do Pedro', updatedAt: at(1, 9, 1) },
+  { conversationId: 'conv-cardapio', title: 'Cardápio sem peixe', updatedAt: '2026-12-05T18:20:00Z' },
+  { conversationId: 'conv-receita-salva', title: 'Creme de abóbora', updatedAt: '2026-11-28T14:05:00Z' },
+];
+
+const action = (occurredAt: string, summary: string, more: Partial<AssistantAction> = {}): AssistantAction => ({
+  actionId: `act-${occurredAt}`,
+  occurredAt,
+  summary,
+  outcome: 'done',
+  confirmation: 'none',
+  ...more,
+});
+const LIA = { target: { displayName: 'Lia' }, confirmation: 'proposal' } as const;
+const prototypeActions = (state: string): readonly AssistantAction[] => {
+  if (state === 'vazia') return [];
+  if (state === 'membro') return [action(at(0, 16, 10), 'Registrou o lanche da tarde', LIA), action(at(0, 13, 10), 'Registrou o almoço', { confirmation: 'proposal' })];
   return [
-    { conversationId: 'conv-refeicao', title: 'Almoço de hoje', updatedAt: at(0, 13, 1) },
-    { conversationId: 'conv-plano', title: 'Treino de força', updatedAt: at(0, 12, 3) },
-    { conversationId: 'conv-retomada', title: 'Convite do Pedro', updatedAt: at(1, 9, 1) },
-    { conversationId: 'conv-cardapio', title: 'Cardápio sem peixe', updatedAt: '2026-12-05T18:20:00Z' },
-    { conversationId: 'conv-receita-salva', title: 'Creme de abóbora', updatedAt: '2026-11-28T14:05:00Z' },
+    action(at(0, 12, 10), 'Registrou o peso', { target: { displayName: 'Marina' } }),
+    action(at(0, 11, 10), 'Criou o convite da Ana'),
+    action(at(0, 10, 10), 'Registrou o lanche da tarde', { ...LIA, requestedBy: 'Marina' }),
+    action(at(0, 9, 10), 'Cancelou o convite do Pedro', { confirmation: 'confirmed' }),
+    action(at(1, 19, 10), 'Cancelar o convite da Ana', { outcome: 'cancelled' }),
+    action(at(1, 18, 10), 'Salvou o plano Força 4 dias', { confirmation: 'proposal' }),
+    action(at(1, 17, 10), 'Remover a Marina da família', { outcome: 'declined', confirmation: 'confirmed' }),
+    action(at(1, 16, 10), 'Criar o Treino de sexta', { outcome: 'failed' }),
+    action('2026-12-06T08:10:00Z', 'Registrou o peso', { undone: true }),
   ];
 };
 
@@ -156,6 +179,7 @@ export function createFakeAssistantGateway({ state = '', stepMs = 180 }: FakeAss
   return {
     start: () => Promise.resolve(STARTS[state] ?? ADMIN),
     conversation: (conversationId) => Promise.resolve(stored.get(conversationId) ?? { conversationId, messages: [] }),
+    actions: () => Promise.resolve(prototypeActions(state)),
     stop: () => Promise.resolve(),
     decide: (pendingActionId, decision) => {
       const cardState = decision === 'confirm' ? 'confirmed' : 'cancelled';
