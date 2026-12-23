@@ -3131,9 +3131,9 @@
       "tema": "claro",
       "descricao": "9:00: família recém-criada com os quatro primeiros passos e a semana sem cardápio",
       "roteiro": "inicio-familia-nova",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3600: servidor desta worktree (pid 8941)",
-      "sha": "827539562",
-      "capturado_em": "2026-12-18T15:32:48",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 92363)",
+      "sha": "39bee1135",
+      "capturado_em": "2026-12-23T12:15:11",
       "origem": "playwright"
     },
     {
@@ -3159,9 +3159,9 @@
       "tema": "claro",
       "descricao": "9:00: família recém-criada com os quatro primeiros passos e a semana sem cardápio",
       "roteiro": "inicio-familia-nova",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3600: servidor desta worktree (pid 8941)",
-      "sha": "827539562",
-      "capturado_em": "2026-12-18T15:32:53",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 92363)",
+      "sha": "39bee1135",
+      "capturado_em": "2026-12-23T12:15:15",
       "origem": "playwright"
     },
     {
@@ -3187,9 +3187,9 @@
       "tema": "claro",
       "descricao": "9:00: família recém-criada com os quatro primeiros passos e a semana sem cardápio",
       "roteiro": "inicio-familia-nova",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3600: servidor desta worktree (pid 8941)",
-      "sha": "827539562",
-      "capturado_em": "2026-12-18T15:32:55",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 92363)",
+      "sha": "39bee1135",
+      "capturado_em": "2026-12-23T12:15:17",
       "origem": "playwright"
     },
     {
@@ -3215,9 +3215,9 @@
       "tema": "claro",
       "descricao": "9:00: família recém-criada com os quatro primeiros passos e a semana sem cardápio",
       "roteiro": "inicio-familia-nova",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3600: servidor desta worktree (pid 8941)",
-      "sha": "827539562",
-      "capturado_em": "2026-12-18T15:32:50",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 92363)",
+      "sha": "39bee1135",
+      "capturado_em": "2026-12-23T12:15:13",
       "origem": "playwright"
     },
     {
@@ -3324,20 +3324,22 @@
       "rfs": [
         "RF-INI-RESUMO-001",
         "RF-INI-RESUMO-002",
-        "RF-INI-RESUMO-003"
+        "RF-INI-RESUMO-003",
+        "RF-INI-PASSOS-002"
       ],
       "criterios": [
         "RF-INI-RESUMO-001:C02",
         "RF-INI-RESUMO-002:C06",
-        "RF-INI-RESUMO-003:C01"
+        "RF-INI-RESUMO-003:C01",
+        "RF-INI-PASSOS-002:C03"
       ],
       "tamanho": "compact",
       "tema": "claro",
-      "descricao": "12:30: sem avisos, almoço do cardápio aprovado",
+      "descricao": "12:30: sem avisos, almoço do cardápio aprovado; todos os primeiros passos feitos, sem a área",
       "roteiro": "inicio-nada-pendente",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3600: servidor desta worktree (pid 8941)",
-      "sha": "827539562",
-      "capturado_em": "2026-12-18T15:32:45",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 92363)",
+      "sha": "39bee1135",
+      "capturado_em": "2026-12-23T12:15:09",
       "origem": "playwright"
     },
     {
@@ -3356,9 +3358,9 @@
       "tema": "claro",
       "descricao": "A primeira receita foi cadastrada: o passo sai da lista",
       "roteiro": "inicio-passo-feito",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3600: servidor desta worktree (pid 8941)",
-      "sha": "827539562",
-      "capturado_em": "2026-12-18T15:32:58",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 92363)",
+      "sha": "39bee1135",
+      "capturado_em": "2026-12-23T12:15:19",
       "origem": "playwright"
     },
     {
@@ -3381,6 +3383,27 @@
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3600: servidor desta worktree (pid 8941)",
       "sha": "827539562",
       "capturado_em": "2026-12-18T15:33:10",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-inicio-treino-feito-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Inicio",
+      "estado": "passoFeito",
+      "rfs": [
+        "RF-INI-PASSOS-002"
+      ],
+      "criterios": [
+        "RF-INI-PASSOS-002:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "O primeiro treino foi cadastrado: o passo sai da lista (o protótipo só desenha o caso da receita)",
+      "roteiro": "inicio-treino-feito",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 92363)",
+      "sha": "39bee1135",
+      "capturado_em": "2026-12-23T12:15:21",
       "origem": "playwright"
     },
     {
@@ -3426,5 +3449,5 @@
       "origem": "playwright"
     }
   ],
-  "atualizado": "2026-12-18T15:33:25"
+  "atualizado": "2026-12-23T12:15:21"
 }

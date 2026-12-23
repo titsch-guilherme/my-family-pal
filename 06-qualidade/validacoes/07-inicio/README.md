@@ -42,7 +42,7 @@ Registros: 14 de 27 RFs; a revalidar: 0.
 | RF | Título | Status de teste | Critérios cobertos | Última execução | Registro |
 |---|---|---|---|---|---|
 | RF-INI-PASSOS-001 | Sugerir os primeiros passos | em andamento | 10/10 | E5 2026-12-14 `5eb217e` Local (JVM, Gradle; swift test, macOS): passou | [RF-INI-PASSOS-001.md](primeiros-passos/RF-INI-PASSOS-001.md) |
-| RF-INI-PASSOS-002 | Passo feito some da lista | em andamento | 12/12 | E4 2026-12-23 `0ba6f3f` Local (Vitest): passou | [RF-INI-PASSOS-002.md](primeiros-passos/RF-INI-PASSOS-002.md) |
+| RF-INI-PASSOS-002 | Passo feito some da lista | em andamento | 13/13 | E4 2026-12-23 `39bee11` Local (Vitest): passou | [RF-INI-PASSOS-002.md](primeiros-passos/RF-INI-PASSOS-002.md) |
 | RF-INI-PASSOS-003 | Dispensar os primeiros passos | em andamento | 6/6 | E3 2026-12-14 `5eb217e` Local (JVM, Gradle; swift test, macOS): passou | [RF-INI-PASSOS-003.md](primeiros-passos/RF-INI-PASSOS-003.md) |
 | RF-INI-PASSOS-004 | Guia por módulo no Início | não iniciado | — | — | — |
 
