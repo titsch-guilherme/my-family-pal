@@ -26,7 +26,7 @@ const familyBehind = () => {
   return { http, asked };
 };
 
-it('[RF-APP-DADOS-006] C01 Criar e voltar: a leitura da família espera a versão gravada em Família', async () => {
+it('[RF-APP-DADOS-006] C04 O serviço ainda não mostra o item novo: a leitura da família espera a versão gravada em Família', async () => {
   const { http, asked } = familyBehind();
   readYourWritesOf(http).record([{ aggregateId: 'f-1', version: 2 }]);
   expect((await createHttpRecipesGateway(http).getContext())?.displayName).toBe('Guilherme');

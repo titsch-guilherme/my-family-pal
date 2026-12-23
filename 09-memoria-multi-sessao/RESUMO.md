@@ -78,7 +78,7 @@ Detalhe e próximo passo de cada um no arquivo da thread dona, na branch `claude
 
 **Faixa reservada em 2026-12-22 (MCP para membros, módulo 04):** ADR-0084, DEC-940 a DEC-949, PQ-421 a PQ-425 e a rodada r08 do 04. O ADR-0083 foi recusado (DEC-933) e não se reaproveita.
 
-**Faixa reservada em 2026-12-22 (Início em widgets, módulo 07):** DEC-315 a DEC-329 (usadas até a DEC-317; a DEC-318 está reservada para o plano em vigor), PQ-426 a PQ-435 (usadas até PQ-434), DIV-370 a DIV-379 (usadas até a DIV-371) e a rodada r11 do 07.
+**Faixa reservada em 2026-12-22 (Início em widgets, módulo 07):** DEC-315 a DEC-329 (usadas até a DEC-317; a DEC-318 está reservada para o plano em vigor), PQ-426 a PQ-435 (usadas até PQ-434), DIV-370 a DIV-379 (usadas até a DIV-372) e a rodada r11 do 07.
 
 ## Decisões vigentes do responsável
 

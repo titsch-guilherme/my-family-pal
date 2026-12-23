@@ -26,7 +26,7 @@ const familyBehind = () => {
   return { http, asked };
 };
 
-it('[RF-APP-DADOS-006] C01 Criar e voltar: quem acabou de entrar na família aparece no cardápio', async () => {
+it('[RF-APP-DADOS-006] C04 O serviço ainda não mostra o item novo: quem acabou de entrar na família aparece no cardápio', async () => {
   const { http, asked } = familyBehind();
   readYourWritesOf(http).record([{ aggregateId: 'f-1', version: 2 }]);
   expect((await createHttpMenuGateway(http).getContext())?.members.map((m) => m.displayName)).toEqual(['Guilherme', 'Leo']);
