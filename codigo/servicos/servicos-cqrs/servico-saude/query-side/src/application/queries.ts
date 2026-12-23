@@ -5,7 +5,8 @@ import { HEALTH_READ_SCOPES, type HealthDocKind, type HealthQueryName, type Heal
 import { DomainError, ForbiddenError, NotFoundError, ValidationError } from '@mfp/service-kit/errors';
 import { actingMember, assertAccess } from '../domain/access.ts';
 import type { Equipment, Locale, MuscleGroup } from '../domain/catalogs.ts';
-import { localNow } from '../domain/local-date.ts';
+import { datesOf, sessionsOn, todayWorkout, trainingDay, type MemberTraining } from '../domain/home.ts';
+import { addDays, daysBetween, localNow } from '../domain/local-date.ts';
 import { statusChangedAtOf, type CustomExercise, type DocKind, type DirectoryMember, type FamilyDirectory, type ProgressEntry, type Session, type SessionExercise, type Workout } from '../domain/model.ts';
 import {
   assessmentSummary,
@@ -48,6 +49,9 @@ export interface Caller {
 }
 
 const DEFAULT_LIMIT = 50;
+
+/** Days of one GetHomeHealthSummary, `date` included (a longer streak asks for the period before). */
+const MAX_HOME_DAYS = 92;
 
 /** The acting member on the service's own family projection (never the token claims alone). */
 const membership = async (deps: QueryDeps, actor: Actor, familyId: string): Promise<{ directory: FamilyDirectory; me: DirectoryMember }> => {
@@ -344,6 +348,84 @@ const handlersOf = (deps: QueryDeps) => {
             estimatedMinutes: w.estimatedMinutes ?? estimatedMinutes(w),
             lastSessionAt: sessions.filter((x) => x.workoutId === w.id).map((x) => x.performedAt).sort().at(-1) ?? null,
           })),
+      };
+    },
+
+    // --- Início -----------------------------------------------------------------------------------------------
+    /**
+     * Saúde do Início (RN-INI-PAINEL-011): one read per opening for every widget of the panel, never one per member or
+     * per day. Each kind of document is read once for the family.
+     */
+    getHomeHealthSummary: async ({ actor, timeZone }: Caller, q: { familyId: string; date: string; from: string }) => {
+      const { directory, me } = await membership(deps, actor, q.familyId);
+      if (me.kind !== 'adult') throw new ForbiddenError('O painel do Início é dos adultos da família.', 'adult-required');
+      const span = daysBetween(q.from, q.date) + 1;
+      if (span < 1 || span > MAX_HOME_DAYS) {
+        throw new ValidationError(`O período vai de 1 a ${MAX_HOME_DAYS} dias.`, [{ pointer: '/from', detail: 'invalid-period' }]);
+      }
+      const { familyId } = q;
+      const [plans, logs, workouts, sessions, goals, entries, assessments] = await Promise.all([
+        read.list(familyId, 'PLAN'),
+        read.list(familyId, 'PLANLOG'),
+        read.list(familyId, 'WORKOUT'),
+        read.list(familyId, 'SESSION'),
+        read.list(familyId, 'GOAL'),
+        read.list(familyId, 'ENTRY'),
+        read.list(familyId, 'ASSESSMENT'),
+      ]);
+      const today = localNow(deps.clock.now(), timeZone).date;
+      const dates = Array.from({ length: span }, (_, i) => addDays(q.from, i));
+      const names = new Map(workouts.map((w) => [w.id, w.name]));
+      const sessionDates = datesOf(sessions, timeZone);
+      // Adults see each other and the dependents (RN-INI-PAINEL-010); whoever asks comes first.
+      const members = directory.members.filter((m) => m.status === 'active').sort((a, b) => Number(b.memberId === me.memberId) - Number(a.memberId === me.memberId));
+
+      const memberView = ({ memberId }: DirectoryMember) => {
+        const training: MemberTraining = {
+          active: plans.find((p) => p.active && p.memberId === memberId),
+          log: logs.find((l) => l.memberId === memberId),
+          sessions: sessions.filter((s) => s.memberId === memberId),
+          dates: sessionDates,
+          timeZone,
+          today,
+        };
+        const now = todayWorkout(training, q.date);
+        const active = goals
+          .filter((g) => g.memberId === memberId && g.status === 'active')
+          .map((g) => ({ goal: g, percentComplete: goalProgress(g, entries).percentComplete }))
+          .sort((a, b) => b.percentComplete - a.percentComplete || a.goal.createdAt.localeCompare(b.goal.createdAt) || a.goal.id.localeCompare(b.goal.id));
+        const top = active[0];
+        return {
+          memberId,
+          today: {
+            state: now.state,
+            workoutId: now.workoutId,
+            workoutName: now.workoutId ? (names.get(now.workoutId) ?? now.session?.workoutName ?? null) : null,
+            time: now.time,
+            sessionId: now.session?.id ?? null,
+          },
+          days: dates.map((date) => {
+            const day = trainingDay(training, date);
+            const required = day?.required ?? false;
+            return { date, sessions: sessionsOn(training, date), workoutRequired: required, workoutComplete: !required || day?.done !== undefined };
+          }),
+          topGoal: top ? { goalId: top.goal.id, title: goalTitle(top.goal), percentComplete: top.percentComplete } : null,
+          activeGoals: active.length,
+        };
+      };
+
+      const mine = <T extends { readonly memberId: string | null }>(docs: ReadonlyArray<T>): T[] => docs.filter((d) => d.memberId === me.memberId);
+      return {
+        date: q.date,
+        from: q.from,
+        members: members.map(memberView),
+        setup: {
+          workouts: mine(workouts).length,
+          hasPlan: mine(plans).some((p) => p.active),
+          everHadGoal: mine(goals).length > 0,
+          // The entry a goal starts with is not a progress the person recorded.
+          hasProgress: mine(entries).some((e) => e.source !== 'goal_initial') || mine(assessments).length > 0,
+        },
       };
     },
 
