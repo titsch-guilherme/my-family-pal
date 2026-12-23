@@ -87,8 +87,8 @@ export class ServiceClient {
   }
 
   /** Body of a query the agent itself depends on, or `undefined` on 404. */
-  async query(caller: Caller, slug: ServiceSlug, name: string): Promise<unknown> {
-    const outcome = await this.ask(caller, slug, name);
+  async query(caller: Caller, slug: ServiceSlug, name: string, params: Readonly<Record<string, string>> = {}): Promise<unknown> {
+    const outcome = await this.ask(caller, slug, name, { params });
     if (outcome.state === 'ok') return outcome.body;
     if (outcome.state === 'refused') {
       if (outcome.status === 404) return undefined;

@@ -9,12 +9,12 @@ export interface TranscriptEntry {
 }
 
 /** What became of the proposed actions, so that "yes, do it" is not taken for a touch. The names in it are data. */
-const cardText = (part: MessagePart): string | undefined => {
+const cardText = (part: MessagePart, interrupted: boolean): string | undefined => {
   switch (part.type) {
     case 'confirmation': {
       const { titleKey, titleParams, details, state } = part;
       const changes = (details as ReadonlyArray<{ labelKey: string; value: string }>).filter(({ labelKey }) => labelKey === 'assistant.confirm.label.change').map(({ value }) => value);
-      return JSON.stringify({ action: titleKey, ...(titleParams as object | undefined), ...(changes.length > 0 ? { changes } : {}), state });
+      return JSON.stringify({ action: titleKey, ...(titleParams as object | undefined), ...(changes.length > 0 ? { changes } : {}), state: interrupted && state === 'confirmed' ? 'unknown' : state });
     }
     case 'result_card':
       return JSON.stringify({ done: part.title, ...(part.meta ? { what: part.meta } : {}) });
@@ -29,7 +29,7 @@ const textOf = (message: Message): string =>
   message.parts
     .flatMap((part) => {
       if (part.type === 'text') return [String(part.text)];
-      const card = cardText(part);
+      const card = cardText(part, message.state === 'interrupted');
       return card ? [`[card ${card}]`] : [];
     })
     .join('\n')

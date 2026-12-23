@@ -1,3 +1,4 @@
+import type { ChatRole } from './suggestions.ts';
 import type { Conversation, Message, MessagePart } from './conversation.ts';
 
 /** How long a confirmation waits for the touch (RN-IA-LIMITES-007). */
@@ -33,6 +34,9 @@ export interface ActionStep {
   readonly command: PendingCommand;
   /** The change in one line, in the language of the person. */
   readonly line: string;
+  readonly level: ConfirmationSummary['level'];
+  /** Who it is about, when it is about someone. */
+  readonly target?: ConfirmationSummary['target'];
 }
 
 /** An action the model proposed and only a touch of the person sends out. */
@@ -61,6 +65,8 @@ export interface PendingAction {
   readonly conversationId: string;
   readonly messageId: string;
   readonly familyId: string;
+  /** Whose name it is in, as they were when it was proposed. */
+  readonly actor: { readonly memberId: string; readonly displayName: string; readonly role: ChatRole };
   /** Sent out in this order, until the first that fails. */
   readonly steps: readonly ActionStep[];
   readonly expiresAt: string;
@@ -78,6 +84,11 @@ export const confirmationCard = (pendingActionId: string, summary: ConfirmationS
   expiresAt,
 });
 
+/** Longer than a command can take: whoever was executing it is gone, and the same key makes it safe to send again. */
+const ABANDONED_AFTER_MS = 60_000;
+
+export const executingUntil = ({ confirmedAt = '', steps }: PendingAction): string => new Date(Date.parse(confirmedAt) + ABANDONED_AFTER_MS * steps.length).toISOString();
+
 export const isExpired = (expiresAt: unknown, now: Date): boolean => typeof expiresAt !== 'string' || Date.parse(expiresAt) <= now.getTime();
 
 /**
@@ -90,7 +101,12 @@ export const currentCards = ({ messages, pendingActionId }: Pick<Conversation, '
     if (isExpired(part.expiresAt, now)) return { ...part, state: 'expired' };
     return part.pendingActionId === pendingActionId ? part : { ...part, state: 'superseded' };
   };
-  return messages.map((message) => ({ ...message, parts: message.parts.map(current) }));
+  return messages.map(({ executingUntil, ...message }) => ({
+    ...message,
+    // Nobody knows whether it was made: neither "confirmed" alone nor a failure would be true.
+    ...(executingUntil && isExpired(executingUntil, now) ? { state: 'interrupted' as const } : {}),
+    parts: message.parts.map(current),
+  }));
 };
 
 /** The message with the card of this action in another state, and whatever is added after it. */

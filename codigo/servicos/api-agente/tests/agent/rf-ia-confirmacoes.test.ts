@@ -164,6 +164,28 @@ describe('RF-IA-LIMITES-005 Como a confirmação acontece', () => {
     expect(chat.commands()).toHaveLength(2);
   });
 
+  it('reopened after its execution was lost, the conversation does not leave the action as simply confirmed', async () => {
+    let lost = true;
+    const chat = await setup(new ScriptedModel(cancelInvite, say('Confira na família.')), (made) => (made.body && lost ? new Promise<Response>(() => undefined) : family(made)));
+    const { events } = await chat.send('cancela o convite do pedro');
+    const conversationId = conversationOf(events);
+    void chat.touch(cardOf(events).pendingActionId);
+    while (chat.commands().length === 0) await new Promise(setImmediate);
+    expect((await chat.read(conversationId)).messages[1]).toMatchObject({ state: 'complete', parts: [{ state: 'confirmed' }] });
+    chat.wait(2 * MINUTE);
+    const read = await chat.read(conversationId);
+    expect(contractErrors('GetConversation', read)).toEqual([]);
+    expect(read.messages[1]).toMatchObject({ state: 'interrupted', parts: [{ state: 'confirmed' }] });
+    expect(read.messages[1]).not.toHaveProperty('executingUntil');
+    // The model does not say that it was done either.
+    await chat.send({ conversationId, text: 'deu certo?' });
+    expect(JSON.stringify(chat.model.requests.at(-1)?.messages)).toContain('unknown');
+    // The touch sent again gets the result, and the answer is whole.
+    lost = false;
+    expect(await chat.touch(cardOf(events).pendingActionId)).toBe('confirmed');
+    expect((await chat.read(conversationId)).messages[1]).toMatchObject({ state: 'complete', parts: [{ state: 'confirmed' }] });
+  });
+
   it("nobody else's touch counts, and it says nothing about the action", async () => {
     const chat = await setup(new ScriptedModel(cancelInvite));
     const { pendingActionId } = cardOf((await chat.send('cancela o convite do pedro')).events);
@@ -186,7 +208,7 @@ describe('RF-IA-LIMITES-005 Como a confirmação acontece', () => {
     const chat = await setup(new ScriptedModel(cancelInvite));
     const { events } = await chat.send('cancela o convite do pedro');
     await chat.post('DeleteConversation', { conversationId: conversationOf(events) }, 'guilherme');
-    expect(await chat.touch(cardOf(events).pendingActionId)).toBe('cancelled');
+    expect(await chat.touch(cardOf(events).pendingActionId)).toBe('expired');
     expect(chat.commands()).toEqual([]);
   });
 });
@@ -323,6 +345,14 @@ describe('RF-IA-LIMITES-011 Pedidos em lote', () => {
     const chat = await setup(new ScriptedModel({ calls: [['cancel_invite', { inviteId: 'inv-1' }], ['remove_member', { memberId: 'marina' }], ['cancel_invite', { inviteId: 'inv-1' }]] }));
     const card = cardOf((await chat.send('cancela o convite e remove a marina')).events);
     expect(card).toMatchObject({ level: 'reinforced', titleParams: { count: '2' }, consequenceKey: 'assistant.confirm.irreversible' });
+  });
+
+  it('a new name in a list says whose name it is', async () => {
+    const rename = ['update_member_name', { memberId: 'marina', displayName: 'Nome novo' }] as const;
+    const chat = await setup(new ScriptedModel({ calls: [...recipes(5).calls, rename] }));
+    const card = cardOf((await chat.send('apaga as receitas e muda o nome')).events);
+    expect(card.details).toContainEqual({ labelKey: 'assistant.confirm.label.change', value: 'Editar nome: Marina → Nome novo' });
+    expect(chat.commands()).toEqual([]);
   });
 
   it('[RF-IA-LIMITES-011] C03 Falha no meio do lote', async () => {

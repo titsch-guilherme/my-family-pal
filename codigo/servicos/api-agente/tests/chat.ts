@@ -60,6 +60,10 @@ export const makeChat = async (model: ScriptedModel, { service = () => Response.
   const list = async (user = 'guilherme') =>
     (await made.app.inject({ url: '/agent/v1/queries/ListConversations', headers: as(user) })).json().items as ReadonlyArray<{ conversationId: string }>;
 
+  /** The screen "Ações do assistente". */
+  const actionsOf = async (user = 'guilherme', query = '') =>
+    (await made.app.inject({ url: `/agent/v1/queries/ListMyAssistantActions${query}`, headers: as(user) })).json() as { items: Array<Record<string, unknown>>; nextCursor?: string };
+
   /** The answer in progress of the newest conversation, once it exists. */
   const beingAnswered = async (): Promise<{ conversationId: string; messageId: string }> => {
     for (;;) {
@@ -70,7 +74,7 @@ export const makeChat = async (model: ScriptedModel, { service = () => Response.
     }
   };
 
-  return { ...made, model, calls, post, send, touch, read, list, beingAnswered };
+  return { ...made, model, calls, post, send, touch, read, list, actionsOf, beingAnswered };
 };
 
 export const cardOf = (events: readonly StreamEvent[]): MessagePart & { readonly pendingActionId: string } => {
