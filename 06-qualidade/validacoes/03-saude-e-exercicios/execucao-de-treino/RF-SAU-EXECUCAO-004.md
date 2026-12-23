@@ -17,38 +17,38 @@ Formato e regras: [`06-qualidade/validacoes`](../../README.md).
 
 Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que esta validação cobre e a execução que o validou. `—` = ainda não validado. Se um artefato muda, o registro fica **a revalidar** (ver [Revisitar após mudança](../../README.md#revisitar-a-validação-quando-algo-muda)).
 
-| Tipo | Artefato | Hash | Validado por | Falta revalidar |
-|---|---|---|---|---|
-| RF | `RF-SAU-EXECUCAO-004` | `0d4b199371096f8a` | E2 | — |
-| Cenário | `Descanso automático` | `5c091002548e7adf` | E2 | — |
-| Cenário | `Ajustar e pular` | `8cfe6ac8f9f67c64` | E2 | — |
-| Cenário | `Fim do descanso com o app em segundo plano` | `e8c1ae93e9f63df0` | E2 | — |
-| Cenário | `Treino visível fora do app (apps mobile)` | `c8d7e05ea2b6f749` | E2 | — |
-| Cenário | `Web sem segundo plano` | `b95d2a432de9d8ad` | E2 | — |
-| Cenário | `Superset` | `4281e618b46e6849` | E2 | — |
-| Cenário | `Som nos últimos 3 segundos` | `0f32fd5d48eaeccd` | E2 | — |
-| Cenário | `Movimento reduzido` | `e46f7749ccfcb04d` | E2 | — |
-| Cenário | `Pausar o descanso` | `d9f3193d15e4c36c` | E18 | — |
-| Cenário | `Guardar o novo descanso` | `5a9173c7aaaf7388` | E18 | — |
-| Cenário | `Som com o aparelho no silencioso` | `24fcd4ebe5cf52f1` | E18 | — |
-| Cenário | `Som desligado` | `1c21b6e60f452903` | E18 | — |
-| RN | `RN-SAU-EXECUCAO-005` | `c201ba7b9285ec37` | E18 | — |
-| RN | `RN-SAU-EXECUCAO-013` | `0ed508fbdbf2593e` | E18 | — |
-| RN | `RN-SAU-EXECUCAO-014` | `85164c36ce624b8d` | E18 | — |
-| Tela | `saude-e-exercicios/ExecucaoTreino` | `287139c174acd9d6` | E20 | ios |
-| Componente | `Banner` | `ccded58ba9b878c6` | E2 | — |
-| Componente | `Button` | `14619664fcc3d575` | E2 | — |
-| Componente | `Chip` | `7b4bc821aeb40fc0` | E20 | ios |
-| Componente | `EmptyState` | `e81b481a75b072a7` | E2 | — |
-| Componente | `IconButton` | `9f61e15a74322502` | E2 | — |
-| Componente | `ListItem` | `e28783b7588ad6d2` | E2 | — |
-| Componente | `NavigationRail` | `6018bfc482d1154d` | E18 | — |
-| Componente | `RestTimer` | `863e1849bde4e57a` | E18 | — |
-| Componente | `SetRow` | `7ca14cadeb36cf5c` | E18 | — |
-| Componente | `Sheet` | `3bc0c698c67722db` | E18 | — |
-| Componente | `StepProgress` | `31f512198ce7e7a4` | E18 | — |
-| Componente | `TopBar` | `b587f4f3dccd38b7` | E2 | — |
-| Fluxo | `saude-e-exercicios/02-fazer-treino-guiado` | `7c5fc2e98682dd63` | E18 | — |
+| Tipo | Artefato | Hash | Validado por |
+|---|---|---|---|
+| RF | `RF-SAU-EXECUCAO-004` | `0d4b199371096f8a` | E2 |
+| Cenário | `Descanso automático` | `5c091002548e7adf` | E2 |
+| Cenário | `Ajustar e pular` | `8cfe6ac8f9f67c64` | E2 |
+| Cenário | `Fim do descanso com o app em segundo plano` | `e8c1ae93e9f63df0` | E2 |
+| Cenário | `Treino visível fora do app (apps mobile)` | `c8d7e05ea2b6f749` | E2 |
+| Cenário | `Web sem segundo plano` | `b95d2a432de9d8ad` | E2 |
+| Cenário | `Superset` | `4281e618b46e6849` | E2 |
+| Cenário | `Som nos últimos 3 segundos` | `0f32fd5d48eaeccd` | E2 |
+| Cenário | `Movimento reduzido` | `e46f7749ccfcb04d` | E2 |
+| Cenário | `Pausar o descanso` | `d9f3193d15e4c36c` | E18 |
+| Cenário | `Guardar o novo descanso` | `5a9173c7aaaf7388` | E18 |
+| Cenário | `Som com o aparelho no silencioso` | `24fcd4ebe5cf52f1` | E18 |
+| Cenário | `Som desligado` | `1c21b6e60f452903` | E18 |
+| RN | `RN-SAU-EXECUCAO-005` | `c201ba7b9285ec37` | E18 |
+| RN | `RN-SAU-EXECUCAO-013` | `0ed508fbdbf2593e` | E18 |
+| RN | `RN-SAU-EXECUCAO-014` | `85164c36ce624b8d` | E18 |
+| Tela | `saude-e-exercicios/ExecucaoTreino` | `287139c174acd9d6` | E21 |
+| Componente | `Banner` | `ccded58ba9b878c6` | E2 |
+| Componente | `Button` | `14619664fcc3d575` | E2 |
+| Componente | `Chip` | `7b4bc821aeb40fc0` | E21 |
+| Componente | `EmptyState` | `e81b481a75b072a7` | E2 |
+| Componente | `IconButton` | `9f61e15a74322502` | E2 |
+| Componente | `ListItem` | `e28783b7588ad6d2` | E2 |
+| Componente | `NavigationRail` | `6018bfc482d1154d` | E18 |
+| Componente | `RestTimer` | `863e1849bde4e57a` | E18 |
+| Componente | `SetRow` | `7ca14cadeb36cf5c` | E18 |
+| Componente | `Sheet` | `3bc0c698c67722db` | E18 |
+| Componente | `StepProgress` | `31f512198ce7e7a4` | E18 |
+| Componente | `TopBar` | `b587f4f3dccd38b7` | E2 |
+| Fluxo | `saude-e-exercicios/02-fazer-treino-guiado` | `7c5fc2e98682dd63` | E18 |
 
 ## 1. Critérios de aceite → testes
 
@@ -182,6 +182,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V8 | 2026-12-19 | só ios: Cenário `Pausar o descanso` falta em ios; Cenário `Guardar o novo descanso` falta em ios; Cenário `Som com o aparelho no silencioso` falta em ios; Cenário `Som desligado` falta em ios; RN `RN-SAU-EXECUCAO-005` falta em ios; RN `RN-SAU-EXECUCAO-013` falta em ios; RN `RN-SAU-EXECUCAO-014` falta em ios; Tela `saude-e-exercicios/ExecucaoTreino` falta em ios; Componente `NavigationRail` falta em ios; Componente `RestTimer` falta em ios; Componente `SetRow` falta em ios; Componente `Sheet` falta em ios; Componente `StepProgress` falta em ios; Fluxo `saude-e-exercicios/02-fazer-treino-guiado` falta em ios | C01, C02, C03, C04, C05, C06, C07, C08, C09, C10 | C11: som com o aparelho no silencioso adiado no iPhone para o PR do som do descanso (DEC-653); C12: som desligado adiado no iPhone para o PR do som do descanso (DEC-653) | E18 |
 | V9 | 2026-12-20 | só web: Tela `saude-e-exercicios/ExecucaoTreino` 312d0c84→287139c1; Componente `Chip` e8dd6477→7b4bc821 | C01, C02, C03, C04, C05, C06, C07, C08, C09, C10 | C11: N/A no web, só nos apps; C12: N/A no web, só nos apps | E19 |
 | V10 | 2026-12-23 | só and: Tela `saude-e-exercicios/ExecucaoTreino` falta em and, ios; Componente `Chip` falta em and, ios | C01, C02, C03, C04, C05, C06, C07, C08, C09, C10, C11, C12 | — | E20 |
+| V11 | 2026-12-23 | só ios: Tela `saude-e-exercicios/ExecucaoTreino` falta em ios; Componente `Chip` falta em ios | C01, C02, C03, C04, C05, C06, C07, C08, C09, C10 | C11: som com o aparelho no silencioso adiado no iPhone para o PR do som do descanso (DEC-653); C12: som desligado adiado no iPhone para o PR do som do descanso (DEC-653) | E21 |
 
 ## 5. Critérios retirados
 
