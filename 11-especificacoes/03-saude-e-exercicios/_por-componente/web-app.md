@@ -57,13 +57,13 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 | 7 | RF-SAU-EXERCICIO-007 | Vídeo de execução do exercício (link do YouTube da família) | [spec](../exercicios/RF-SAU-EXERCICIO-007/web-app.md) | em implementação | pronta |  |
 | 8 | RF-SAU-TREINO-001 | Listar os treinos do membro | [spec](../treinos/RF-SAU-TREINO-001/web-app.md) | a atualizar | pronta |  |
 | 9 | RF-SAU-TREINO-002 | Ver treino | [spec](../treinos/RF-SAU-TREINO-002/web-app.md) | a atualizar | pronta |  |
-| 10 | RF-SAU-TREINO-003 | Criar treino | [spec](../treinos/RF-SAU-TREINO-003/web-app.md) | a atualizar | pronta |  |
+| 10 | RF-SAU-TREINO-003 | Criar treino | [spec](../treinos/RF-SAU-TREINO-003/web-app.md) | implementada | pronta |  |
 | 11 | RF-SAU-TREINO-004 | Editar treino | [spec](../treinos/RF-SAU-TREINO-004/web-app.md) | a atualizar | pronta |  |
 | 12 | RF-SAU-TREINO-005 | Excluir treino | [spec](../treinos/RF-SAU-TREINO-005/web-app.md) | a atualizar | pronta |  |
 | 13 | RF-SAU-TREINO-006 | Plano semanal de treinos | [spec](../treinos/RF-SAU-TREINO-006/web-app.md) | a atualizar | pronta |  |
 | 14 | RF-SAU-TREINO-007 | Registrar sessão de treino realizada | [spec](../treinos/RF-SAU-TREINO-007/web-app.md) | a atualizar | pronta |  |
 | 15 | RF-SAU-TREINO-008 | Gerenciar os treinos de um dependente | [spec](../treinos/RF-SAU-TREINO-008/web-app.md) | a atualizar | pronta |  |
-| 16 | RF-SAU-TREINO-010 | Plano de treino por estrutura (ciclo com folgas) | [spec](../treinos/RF-SAU-TREINO-010/web-app.md) | a atualizar | pronta |  |
+| 16 | RF-SAU-TREINO-010 | Plano de treino por estrutura (ciclo com folgas) | [spec](../treinos/RF-SAU-TREINO-010/web-app.md) | implementada | pronta |  |
 | 17 | RF-SAU-TREINO-011 | Alvo por série (repetições e carga diferentes em cada série) | [spec](../treinos/RF-SAU-TREINO-011/web-app.md) | a atualizar | pronta |  |
 | 18 | RF-SAU-TREINO-012 | Reordenar exercícios do treino | [spec](../treinos/RF-SAU-TREINO-012/web-app.md) | a atualizar | pronta |  |
 | 19 | RF-SAU-TREINO-013 | Agrupar exercícios em superset | [spec](../treinos/RF-SAU-TREINO-013/web-app.md) | a atualizar | pronta |  |

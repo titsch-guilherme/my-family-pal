@@ -22,7 +22,7 @@ const exercisesText = (n: number) => countText(n, t.workouts.countExercisesOne, 
 /** "Por estrutura · Ciclo de 8 dias · 6 treinos, 2 folgas" / "Por dia da semana · 3 treinos". */
 export function planSummaryText(p: PlanSummary): string {
   if (p.model === 'weekly') return dot(t.workouts.planByWeekday, workoutsText(p.workouts));
-  return dot(t.workouts.planByStructure, t.workouts.cycleSummary(p.days, workoutsText(p.workouts), countText(p.rests, t.workouts.countRestsOne, t.workouts.countRests)));
+  return dot(t.workouts.workoutPlanByStructure, t.workouts.cycleSummary(p.days, workoutsText(p.workouts), countText(p.rests, t.workouts.countRestsOne, t.workouts.countRests)));
 }
 
 /** "2 de nov." / "Nov 2". */
