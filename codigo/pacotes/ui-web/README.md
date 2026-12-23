@@ -33,6 +33,9 @@ import '@mfp/ui/styles.css';
 | `Button({ variant? = 'primary' \| 'secondary' \| 'outline' \| 'text' \| 'danger', size? = 'md' \| 'sm' \| 'lg', block?, busy?, icon?, ...button })` | `mfp-button`; `type="button"` por padrão; `busy` → `aria-busy` |
 | `Card({ variant? = 'outlined' \| 'filled' \| 'elevated' \| 'brand', overline?, title?, actions?, as? = 'section' })` | `mfp-card` com `__overline`, `__title`, `__body`, `__actions` |
 | `EmptyState({ title, body?, illustration?, tone?: 'alimentacao' \| 'saude' \| 'assistente' \| 'success' \| 'danger', actions? })` | `mfp-empty-state` |
+| `Chat`, `ChatBubble({ from, authorLabel?, streaming?, meta? })`, `ChatStatus`, `ChatResult` | `mfp-chat*`. Texto em `children` vira parágrafos, listas e negrito; link e HTML ficam como caracteres |
+| `ConfirmCard({ header, title, details? \| changes?, consequence?, actor, destructive?, resolved?, actions })` | `mfp-confirm-card`; textos da `PendingAction`, nunca do modelo |
+| `Composer({ value, onChange, onSend, responding?, onStop?, labels, context?, overLimit?, … })` | `mfp-composer`; Enter envia, Shift+Enter quebra linha; "Enviar" vira "Parar" durante a resposta |
 
 Próximos componentes seguem o índice de `05-design/design-system/componentes/README.md` (TopBar, ListItem, Avatar, Badge, TabBar/NavigationRail como componentes React etc.). O shell do web-app ainda usa as classes `mfp-tab-bar`/`mfp-nav-rail`/`mfp-list-item` diretamente.
 

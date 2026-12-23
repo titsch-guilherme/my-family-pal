@@ -90,6 +90,16 @@ describe('logs (RNF-AGENTE-PRIV-002)', () => {
   });
 });
 
+describe('record of a request cut by a limit', () => {
+  it('names the tool that caused it (ADR-0063 §8)', async () => {
+    const lines: string[] = [];
+    const again = call('get_family');
+    const chat = await makeChat(new ScriptedModel(again, again, again), {}, { write: (line) => void lines.push(line) });
+    await chat.send('qual o nome da família?');
+    expect(lines.join('')).toMatch(/"event":"turn.limited","limit":"repeatedCall","tool":"get_family"/);
+  });
+});
+
 describe('configuration', () => {
   const aws = {
     SERVICE_ENV: 'dev',
