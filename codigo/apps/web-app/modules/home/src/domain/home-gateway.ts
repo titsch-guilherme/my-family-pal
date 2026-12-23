@@ -3,6 +3,14 @@
 import type { FailedInvite } from './notices.ts';
 import type { WeekMenu } from './meals.ts';
 import type { WorkoutPlanView } from './next-workout.ts';
+import type { PanelMember } from './panel.ts';
+import type { HomeHealthSummary, HomeNutritionSummary } from './summaries.ts';
+
+/** Days of a summary: `date` is today, local; `from` at most 91 days before. */
+export interface SummaryPeriod {
+  readonly date: string;
+  readonly from: string;
+}
 
 export interface MyContext {
   readonly userId: string;
@@ -23,6 +31,12 @@ export interface HomeGateway {
   weekMenu(familyId: string, weekStart: string, call?: Call): Promise<WeekMenu | null>;
   /** QRY-GetWorkoutPlan of whoever is using the app (never another member, RN-INI-RESUMO-004). */
   workoutPlan(familyId: string, memberId: string, call?: Call): Promise<WorkoutPlanView>;
+  /** Every member of the family, in the order of the Family screen (QRY-ListFamilyMembers, all pages). */
+  members(familyId: string, call?: Call): Promise<PanelMember[]>;
+  /** QRY-GetHomeNutritionSummary. */
+  nutritionSummary(familyId: string, period: SummaryPeriod, call?: Call): Promise<HomeNutritionSummary>;
+  /** QRY-GetHomeHealthSummary. */
+  healthSummary(familyId: string, period: SummaryPeriod, call?: Call): Promise<HomeHealthSummary>;
   /** Active or pending members other than `memberId` (QRY-ListFamilyMembers, first page). */
   otherMembers(familyId: string, memberId: string, call?: Call): Promise<number>;
   /** Recipes of the family (QRY-SearchRecipes, first page). */
