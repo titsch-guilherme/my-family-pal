@@ -1,6 +1,6 @@
 {
   "modulo": "03-saude-e-exercicios",
-  "atualizado": "2026-12-23T21:04:06",
+  "atualizado": "2026-12-23T21:04:52",
   "itens": {
     "MOD:03-saude-e-exercicios": {
       "tipo": "MOD",
@@ -3697,7 +3697,7 @@
       "data": "2026-12-23",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "ab27610d2cc9cea0",
+      "hash": "18eb75daa2468c15",
       "historico": [
         {
           "rodada": "2026-12-12-r09",
@@ -3816,6 +3816,21 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "ab27610d2cc9cea0"
+        },
+        {
+          "rodada": "2026-12-23-r34",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: dois textos já aprovados ganharam o destino iOS no PR 384; nenhum texto mudou",
+          "divergencias": [
+            "DIV-340",
+            "DIV-341"
+          ],
+          "hash": "18eb75daa2468c15",
+          "hash_anterior": "ab27610d2cc9cea0",
+          "feedback": "correção mecânica (DEC-054: dois textos já aprovados ganharam o destino iOS no PR 384; nenhum texto mudou); DIV-340, DIV-341"
         }
       ]
     },
@@ -6142,7 +6157,7 @@
     },
     {
       "data": "2026-12-23",
-      "gerado_em": "2026-12-23T21:04:06",
+      "gerado_em": "2026-12-23T21:04:52",
       "total_rf": 56,
       "prontos": 52,
       "percentual": 92.9,
@@ -6153,7 +6168,7 @@
         "PQ": 8,
         "RF": 56,
         "CAP": 5,
-        "ART": 3,
+        "ART": 4,
         "CT": 56,
         "TELA": 7,
         "FLUXO": 2,

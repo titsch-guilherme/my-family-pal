@@ -3,7 +3,7 @@
   "titulo": "03-saude-e-exercicios",
   "sigla": "SAU",
   "data": "2026-12-23",
-  "gerado_em": "2026-12-23T21:04:06",
+  "gerado_em": "2026-12-23T21:04:52",
   "total_rf": 56,
   "prontos": 52,
   "percentual": 92.9,
@@ -7315,12 +7315,11 @@
     },
     "ART": {
       "total": 4,
-      "aprovado": 3,
-      "em_revisao": 1,
+      "aprovado": 4,
+      "em_revisao": 0,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 3,
-      "invalidado": 1
+      "rev_aprovado": 4
     },
     "CT": {
       "total": 56,
@@ -7419,15 +7418,6 @@
       "decisao": "rejeitado",
       "rodada": "2026-12-09-r01",
       "invalida_aprovacao": false
-    },
-    {
-      "chave": "ART:catalogo-de-textos",
-      "tipo": "ART",
-      "id": "ART-TEXTOS",
-      "titulo": "Catálogo de textos dos apps",
-      "decisao": "aprovado",
-      "rodada": "2026-12-23-r34",
-      "invalida_aprovacao": true
     }
   ],
   "telas_a_atualizar": [
@@ -7564,6 +7554,7 @@
     "ART:catalogo-de-exercicios": "aprovado na rodada 2026-12-18-r27",
     "ART:catalogo-de-medidas": "aprovado na rodada 2026-12-10-r03",
     "ART:catalogo-de-objetivos-nutricionais": "aprovado na rodada 2026-12-12-r02 de 02-alimentacao",
+    "ART:catalogo-de-textos": "aprovado na rodada 2026-12-23-r34",
     "CT:RF-SAU-EXECUCAO-001": "aprovado na rodada 2026-12-16-r23",
     "CT:RF-SAU-EXECUCAO-002": "aprovado na rodada 2026-12-17-r26",
     "CT:RF-SAU-EXECUCAO-003": "aprovado na rodada 2026-12-13-r16",

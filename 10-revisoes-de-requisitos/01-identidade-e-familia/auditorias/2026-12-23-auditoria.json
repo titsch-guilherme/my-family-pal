@@ -3,7 +3,7 @@
   "titulo": "01-identidade-e-familia",
   "sigla": "IDF",
   "data": "2026-12-23",
-  "gerado_em": "2026-12-23T21:04:07",
+  "gerado_em": "2026-12-23T21:04:53",
   "total_rf": 65,
   "prontos": 65,
   "percentual": 100.0,
@@ -8430,12 +8430,11 @@
     },
     "ART": {
       "total": 2,
-      "aprovado": 1,
-      "em_revisao": 1,
+      "aprovado": 2,
+      "em_revisao": 0,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 1,
-      "invalidado": 1
+      "rev_aprovado": 2
     },
     "CT": {
       "total": 65,
@@ -8505,17 +8504,7 @@
   ],
   "avisos": [],
   "revisao_adiada": false,
-  "alterados_desde_decisao": [
-    {
-      "chave": "ART:catalogo-de-textos",
-      "tipo": "ART",
-      "id": "ART-TEXTOS",
-      "titulo": "Catálogo de textos dos apps",
-      "decisao": "aprovado",
-      "rodada": "2026-12-23-r34",
-      "invalida_aprovacao": true
-    }
-  ],
+  "alterados_desde_decisao": [],
   "telas_a_atualizar": [
     {
       "chave": "TELA:identidade-e-familia/Login",
@@ -8666,6 +8655,7 @@
     "RF:RF-IDF-SOBRE-005": "aprovado na rodada 2026-12-13-r13",
     "RF:RF-IDF-SOBRE-006": "aprovado na rodada 2026-12-13-r13",
     "CAP:sobre-o-app": "aprovado na rodada 2026-12-13-r13",
+    "ART:catalogo-de-textos": "aprovado na rodada 2026-12-23-r34 de 03-saude-e-exercicios",
     "ART:dados-de-exemplo": "aprovado na rodada 2026-12-22-r10 de 04-assistente-ia",
     "CT:RF-IDF-SENHA-001": "aprovado na rodada 2026-12-13-r24",
     "CT:RF-IDF-SENHA-002": "aprovado na rodada 2026-12-13-r24",
