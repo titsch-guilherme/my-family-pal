@@ -17,7 +17,7 @@ Requisito: [RF-IA-CONVERSA-007](../../../../01-requisitos-funcionais/04-assisten
 
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
-| `api-agente` | [api-agente.md](api-agente.md) | a fazer | bloqueada |
+| `api-agente` | [api-agente.md](api-agente.md) | a fazer | pronta |
 
 ## Contratos (costura entre componentes)
 

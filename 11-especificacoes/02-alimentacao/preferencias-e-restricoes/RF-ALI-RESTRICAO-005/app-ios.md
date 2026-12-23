@@ -7,8 +7,8 @@ rf: RF-ALI-RESTRICAO-005
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/preferencias-e-restricoes/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [app-ios]
-base: 66d4e383d1220864
-atualizado: 2026-12-18
+base: 7bcc7f611e0f68e9
+atualizado: 2026-12-22
 ---
 
 # RF-ALI-RESTRICAO-005 · app-ios — Avisos de restrição no alimento, na receita e no diário
@@ -53,8 +53,8 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | Tela | Estados (`?state=`) | Tamanhos (`?size=`) | Protótipo | Etapa |
 |---|---|---|---|---|
 | [AdicionarAlimento](../../../../05-design/telas/3-aprovado/alimentacao/AdicionarAlimento/README.md) | `busca`, `resultados`, `favoritos`, `escolhidos`, `descartar`, `registrado`, `cadastrar`, `semResultado`, `detalhe`, `liquido`, `receita`, `aviso`, `leitor`, `digitarCodigo`, `codigoInvalido`, `naoEncontrado`, `caloriasRapidas` | compact, medium, expanded, large | [AdicionarAlimento.dc.html](../../../../05-design/telas/3-aprovado/alimentacao/AdicionarAlimento/AdicionarAlimento.dc.html) | 3-aprovado |
-| [Diario](../../../../05-design/telas/3-aprovado/alimentacao/Diario/README.md) | `hoje`, `menuAdd`, `refeicao`, `itemAcoes`, `editar`, `removido`, `comiPlanejado`, `copiarRefeicao`, `copiado`, `ontem`, `futuro`, `acima`, `nutrientes`, `marina`, `lia`, `liaPropria`, `semConexao`, `maisAcoes`, `vazio` | compact, medium, expanded, large | [Diario.dc.html](../../../../05-design/telas/3-aprovado/alimentacao/Diario/Diario.dc.html) | 3-aprovado |
-| [Receitas](../../../../05-design/telas/3-aprovado/alimentacao/Receitas/README.md) | `lista`, `vazio`, `detalhe`, `acoes`, `criar`, `ingrediente`, `editar`, `excluir`, `excluida` | compact, medium, expanded, large | [Receitas.dc.html](../../../../05-design/telas/3-aprovado/alimentacao/Receitas/Receitas.dc.html) | 3-aprovado |
+| [Diario](../../../../05-design/telas/3-aprovado/alimentacao/Diario/README.md) | `hoje`, `menuAdd`, `refeicao`, `itemAcoes`, `editar`, `removido`, `registrarPlanejado`, `trocarItem`, `comiPlanejado`, `copiarRefeicao`, `copiado`, `ontem`, `futuro`, `acima`, `nutrientes`, `marina`, `lia`, `liaPropria`, `semConexao`, `maisAcoes`, `vazio` | compact, medium, expanded, large | [Diario.dc.html](../../../../05-design/telas/3-aprovado/alimentacao/Diario/Diario.dc.html) | 3-aprovado |
+| [Receitas](../../../../05-design/telas/3-aprovado/alimentacao/Receitas/README.md) | `lista`, `vazio`, `catalogoBase`, `detalheBase`, `detalhe`, `detalheFlexivel`, `acoes`, `criar`, `ingrediente`, `ingredienteFlexivel`, `editar`, `excluir`, `excluida` | compact, medium, expanded, large | [Receitas.dc.html](../../../../05-design/telas/3-aprovado/alimentacao/Receitas/Receitas.dc.html) | 3-aprovado |
 
 **Estrutura por tamanho** (medida no protótipo aprovado, no estado mais comum de cada tamanho; "Protótipo que vale" vem do `design_por_tamanho` do roteiro de captura. Abra o protótipo com `?size=` para ver o desenho):
 
@@ -68,10 +68,10 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | Diario | medium | NavigationRail | 1 | 3 colunas | botão alinhado ao fim | o próprio |
 | Diario | expanded | NavigationRail (2 estado(s) diferem) | 2 (lado a lado) | 2 colunas | botão alinhado ao fim | o próprio |
 | Diario | large | rail expandido (gaveta) (2 estado(s) diferem) | 2 (lado a lado) | 2 colunas | botão alinhado ao fim | o próprio |
-| Receitas | compact | sem navegação (3 estado(s) diferem) | 1 | 2 colunas | botão de largura total | o próprio |
+| Receitas | compact | sem navegação (4 estado(s) diferem) | 1 | 2 colunas | botão de largura total | o próprio |
 | Receitas | medium | NavigationRail | 1 | 2 colunas | botão alinhado ao fim | o próprio |
-| Receitas | expanded | NavigationRail (3 estado(s) diferem) | 1 | 2 colunas | botão alinhado ao fim | o próprio |
-| Receitas | large | rail expandido (gaveta) (3 estado(s) diferem) | 1 | 3 colunas | botão alinhado ao fim | o próprio |
+| Receitas | expanded | NavigationRail (5 estado(s) diferem) | 1 | 2 colunas | botão alinhado ao fim | o próprio |
+| Receitas | large | rail expandido (gaveta) (4 estado(s) diferem) | 1 | 3 colunas | botão alinhado ao fim | o próprio |
 
 **Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
 
@@ -137,6 +137,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | Diario | `mfp-badge` | `success` | `MfpBadge` | ✓ |
 | Diario | `mfp-banner` | `info`, `warning` | `MfpBanner` | ✓ |
 | Diario | `mfp-button` | `lg`, `outline`, `primary`, `secondary`, `sm`, `text` | `MfpButton` | ✓ |
+| Diario | `mfp-checkbox` | — | `MfpCheckbox` | ✓ |
 | Diario | `mfp-chip` | — | `MfpChip` | ✓ |
 | Diario | `mfp-energy-summary` | `over` | `MfpEnergySummary` | ✓ |
 | Diario | `mfp-fab` | `floating` | `MfpFab` | ✓ |
@@ -155,7 +156,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | Diario | `mfp-top-bar` | `large` | `MfpTopBar (DEC-001: do design system, não a barra do sistema)` | ✓ |
 | Receitas | `mfp-action-dock` | — | `MfpActionDock` | ✓ |
 | Receitas | `mfp-avatar` | `sm` | `MfpAvatar` | ✓ |
-| Receitas | `mfp-badge` | `warning` | `MfpBadge` | ✓ |
+| Receitas | `mfp-badge` | `info`, `success`, `warning` | `MfpBadge` | ✓ |
 | Receitas | `mfp-banner` | `info`, `warning` | `MfpBanner` | ✓ |
 | Receitas | `mfp-button` | `danger`, `lg`, `outline`, `primary`, `secondary`, `text` | `MfpButton` | ✓ |
 | Receitas | `mfp-card` | — | `MfpCard` | ✓ |
@@ -330,9 +331,9 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-ALI-RESTRICAO-003` | `e32d3dc0a386967a` |
 | RN | `RN-ALI-RESTRICAO-006` | `d853da11709ec804` |
 | Contrato | `codigo/contratos/nutrition/queries/GetDietaryRestrictions.v1.json` | `7f323bbd548ddbb0` |
-| Tela | `alimentacao/AdicionarAlimento` | `20a8dae28b756153` |
-| Tela | `alimentacao/Diario` | `4f03bd4aa9b6c710` |
-| Tela | `alimentacao/Receitas` | `4d0241429c31f748` |
+| Tela | `alimentacao/AdicionarAlimento` | `e9bbd91c51d50c47` |
+| Tela | `alimentacao/Diario` | `430e9b6386d6096d` |
+| Tela | `alimentacao/Receitas` | `8a15d005f4e57c3e` |
 | Componente | `ActionDock` | `d67f7589857e9fd0` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
@@ -340,7 +341,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Componente | `Button` | `14619664fcc3d575` |
 | Componente | `Card` | `45548f5420e11dbb` |
 | Componente | `Checkbox` | `ea5728feccf3b51b` |
-| Componente | `Chip` | `e8dd6477845bc4e8` |
+| Componente | `Chip` | `7b4bc821aeb40fc0` |
 | Componente | `EmptyState` | `e81b481a75b072a7` |
 | Componente | `EnergySummary` | `78a26a322201cfa5` |
 | Componente | `EnergySummaryCompact` | `b9fbf30b430c0ebe` |
@@ -360,7 +361,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Componente | `Snackbar` | `40edabe787a2d1cc` |
 | Componente | `TabBar` | `09a5d97222cbf08e` |
 | Componente | `TopBar` | `b587f4f3dccd38b7` |
-| Fluxo | `alimentacao/01-registrar-no-diario` | `13ded2057ccde397` |
+| Fluxo | `alimentacao/01-registrar-no-diario` | `c4a3e8c30653c7fc` |
 | Fluxo | `alimentacao/02-planejar-a-semana` | `16f825fa588a75da` |
 <!-- gerado:fim -->
 
@@ -384,3 +385,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-18 | base alterada | Componente `Card` (b0220584→45548f54); Tela `alimentacao/AdicionarAlimento` (b75fabfb→20a8dae2); Tela `alimentacao/Diario` (2a95ceda→9ec41da8) |
 | 2026-12-18 | base alterada | Tela `alimentacao/Diario` (9ec41da8→09765486) |
 | 2026-12-18 | base alterada | Tela `alimentacao/Diario` (09765486→4f03bd4a) |
+| 2026-12-22 | base alterada | Componente `Chip` (e8dd6477→7b4bc821); Fluxo `alimentacao/01-registrar-no-diario` (13ded205→c4a3e8c3); Tela `alimentacao/AdicionarAlimento` (20a8dae2→e9bbd91c); Tela `alimentacao/Diario` (4f03bd4a→430e9b63); Tela `alimentacao/Receitas` (4d024142→8a15d005) |

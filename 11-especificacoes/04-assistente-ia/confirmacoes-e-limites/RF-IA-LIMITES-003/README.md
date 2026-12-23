@@ -17,8 +17,8 @@ Requisito: [RF-IA-LIMITES-003](../../../../01-requisitos-funcionais/04-assistent
 
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
-| `servico-identidade-familia` | [servico-identidade-familia.md](servico-identidade-familia.md) | a fazer | bloqueada |
-| `api-agente` | [api-agente.md](api-agente.md) | a fazer | bloqueada |
+| `servico-identidade-familia` | [servico-identidade-familia.md](servico-identidade-familia.md) | a fazer | pronta |
+| `api-agente` | [api-agente.md](api-agente.md) | a fazer | pronta |
 
 ## Contratos (costura entre componentes)
 

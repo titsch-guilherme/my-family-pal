@@ -12,7 +12,7 @@ atualizado: 2026-12-22
 O texto completo de cada DEC está no [registro](atas-e-decisoes/decisoes-de-implementacao.md); as que deixaram de valer, no [arquivo](atas-e-decisoes/arquivo/decisoes-arquivadas.md).
 Decisões adiadas (ainda sem decisão) ficam em [`09-memoria-multi-sessao/decisoes-adiadas.md`](../09-memoria-multi-sessao/decisoes-adiadas.md) e perguntas em [`backlog/perguntas-em-aberto.md`](backlog/perguntas-em-aberto.md).
 
-## Decisões de implementação perenes (255)
+## Decisões de implementação perenes (258)
 
 | ID | Decisão | Onde vale |
 |---|---|---|
@@ -271,6 +271,9 @@ Decisões adiadas (ainda sem decisão) ficam em [`09-memoria-multi-sessao/deciso
 | DEC-945 | Aviso de assistente pausado. | RF-IA-CONVERSA-018; rodada r10 do 04; tela `Assistente` |
 | DEC-947 | Páginas de login gerenciadas no pool das famílias. | ADR-0084 (item 4); `03-arquitetura/02-por-componente/mcp-membros`; PQ-424; `auth.loginPages` em `codigo/infra/envs` |
 | DEC-948 | Lacunas do MCP para membros. | Rodada r11 do 04; IA-P-33, IA-P-34; PQ-425; RF-IA-MCP-002, RF-IA-MCP-007; `RNF-MCPMEM-*` |
+| DEC-949 | MCP para membros só com o Google, e E2E próprio para o MCP e para o assistente. | ADR-0085 (proposto); `06-qualidade`; módulo 04 |
+| DEC-950 | Ingrediente flexível no cardápio. O ajuste de cada ingrediente flexível fica entre metade e o dobro da quantidade da receita. Um adulto pode mudar a quantidade à mão em "Ajustar… | Rodada r20 do 02; ALI-P-38 a ALI-P-41; PQ-436 a PQ-439; RF-ALI-RECEITA-012, RF-ALI-CARDAPIO-014 |
+| DEC-960 | E2E do MCP e do assistente sem o app: como executar. | Rodada r12 do 04; ADR-0085; IA-P-35; RF-IA-MCP-009; `RNF-MCPMEM-QUAL-001`, `RNF-AGENTE-QUAL-007`, `RNF-AGENTE-QUAL-008` |
 
 ## Decisões de implementação temporárias abertas (62)
 
@@ -341,7 +344,7 @@ Saem para o arquivo quando o gatilho é atingido (`decisoes.py arquivar`).
 | DEC-932 | a jornada 12 do 03 passar contra dev depois do deploy do PR 396 | O PR 396 entra com o portão bloqueado só pela jornada 12 do 03 no web. |
 | DEC-946 | o código dos RFs citados entrar com as provas | Exceção do portão de código só para o PR 405 (telas, contratos e specs do MCP para membros). |
 
-## ADRs aprovados e propostos (79)
+## ADRs aprovados e propostos (80)
 
 ADRs são perenes: deixam de valer só pelo status (substituído ou rejeitado), no próprio arquivo.
 
@@ -426,3 +429,4 @@ ADRs são perenes: deixam de valer só pelo status (substituído ou rejeitado), 
 | [ADR-0081 — Portões de código e de qualidade por capacidade](../03-arquitetura/01-sistema/02-decisoes-adr/0081-portoes-por-capacidade.md) | aprovado |
 | [ADR-0082 — Idioma e unidades nas preferências do membro](../03-arquitetura/01-sistema/02-decisoes-adr/0082-idioma-e-unidades-nas-preferencias-do-membro.md) | aprovado |
 | [ADR-0084 — Servidor MCP para membros: componente próprio, acesso liberado membro a membro e token derivado](../03-arquitetura/01-sistema/02-decisoes-adr/0084-servidor-mcp-para-membros.md) | aprovado |
+| [ADR-0085 — E2E do MCP para membros e do assistente, isolados do app](../03-arquitetura/01-sistema/02-decisoes-adr/0085-e2e-do-mcp-e-do-assistente-sem-o-app.md) | aprovado |

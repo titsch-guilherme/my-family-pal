@@ -11,14 +11,14 @@ atualizado: 2026-12-22
 
 _Gerado por `11-especificacoes/_ferramentas/especificacao.py`; não edite à mão._
 
-Requisito: [RF-IA-MCP-009](../../../../01-requisitos-funcionais/04-assistente-ia/capacidades/acesso-por-mcp/historias-de-usuario/README.md#rf-ia-mcp-009--entrada-de-teste-do-mcp-só-em-dev) · capacidade `acesso-por-mcp` · revisão: — em — · registro de validação: `06-qualidade/validacoes/04-assistente-ia/acesso-por-mcp/RF-IA-MCP-009.md`
+Requisito: [RF-IA-MCP-009](../../../../01-requisitos-funcionais/04-assistente-ia/capacidades/acesso-por-mcp/historias-de-usuario/README.md#rf-ia-mcp-009--entrada-de-teste-do-mcp-só-em-dev) · capacidade `acesso-por-mcp` · revisão: aprovado em 2026-12-22-r12 · registro de validação: `06-qualidade/validacoes/04-assistente-ia/acesso-por-mcp/RF-IA-MCP-009.md`
 
 ## Specs por componente
 
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
-| `servico-identidade-familia` | [servico-identidade-familia.md](servico-identidade-familia.md) | a fazer | bloqueada |
-| `mcp-membros` | [mcp-membros.md](mcp-membros.md) | a fazer | bloqueada |
+| `servico-identidade-familia` | [servico-identidade-familia.md](servico-identidade-familia.md) | a fazer | pronta |
+| `mcp-membros` | [mcp-membros.md](mcp-membros.md) | a fazer | pronta |
 
 ## Contratos (costura entre componentes)
 

@@ -17,7 +17,7 @@ Requisito: [RF-IA-MCP-008](../../../../01-requisitos-funcionais/04-assistente-ia
 
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
-| `mcp-membros` | [mcp-membros.md](mcp-membros.md) | a fazer | bloqueada |
+| `mcp-membros` | [mcp-membros.md](mcp-membros.md) | a fazer | pronta |
 
 ## Contratos (costura entre componentes)
 

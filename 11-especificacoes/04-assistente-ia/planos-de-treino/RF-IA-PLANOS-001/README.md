@@ -17,11 +17,11 @@ Requisito: [RF-IA-PLANOS-001](../../../../01-requisitos-funcionais/04-assistente
 
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
-| `servico-saude` | [servico-saude.md](servico-saude.md) | a fazer | bloqueada |
-| `api-agente` | [api-agente.md](api-agente.md) | a fazer | bloqueada |
-| `app-android` | [app-android.md](app-android.md) | a fazer | bloqueada |
-| `app-ios` | [app-ios.md](app-ios.md) | a fazer | bloqueada |
-| `web-app` | [web-app.md](web-app.md) | a fazer | bloqueada |
+| `servico-saude` | [servico-saude.md](servico-saude.md) | a fazer | pronta |
+| `api-agente` | [api-agente.md](api-agente.md) | a fazer | pronta |
+| `app-android` | [app-android.md](app-android.md) | a fazer | pronta |
+| `app-ios` | [app-ios.md](app-ios.md) | a fazer | pronta |
+| `web-app` | [web-app.md](web-app.md) | a fazer | pronta |
 
 ## Contratos (costura entre componentes)
 
