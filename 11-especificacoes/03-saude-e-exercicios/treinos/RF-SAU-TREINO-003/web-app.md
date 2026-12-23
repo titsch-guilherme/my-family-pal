@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-SAU-TREINO-003-web-app
-status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-SAU-TREINO-003
 componente: web-app
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/treinos/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [web-app]
-base: 309e01d532df1644
-atualizado: 2026-12-19
+base: 86b3c5e40fbb2b16
+atualizado: 2026-12-23
 ---
 
 # RF-SAU-TREINO-003 · web-app — Criar treino
@@ -53,7 +53,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | Tela | Estados (`?state=`) | Tamanhos (`?size=`) | Protótipo | Etapa |
 |---|---|---|---|---|
 | [BibliotecaExercicios](../../../../05-design/telas/3-aprovado/saude-e-exercicios/BibliotecaExercicios/README.md) | `lista`, `ingles`, `filtro`, `filtros`, `trocar`, `vazio`, `criar`, `detalhe`, `detalheVideo`, `adicionarVideo`, `videoInvalido`, `historico`, `historicoMembro` | compact, medium, expanded, large | [BibliotecaExercicios.dc.html](../../../../05-design/telas/3-aprovado/saude-e-exercicios/BibliotecaExercicios/BibliotecaExercicios.dc.html) | 3-aprovado |
-| [TreinosPlano](../../../../05-design/telas/3-aprovado/saude-e-exercicios/TreinosPlano/README.md) | `visaoGeral`, `dia`, `arrastar`, `acoes`, `series`, `trocar`, `removido`, `copiar`, `copiado`, `emAndamento`, `sessaoAberta`, `dependente`, `vazio`, `acoesTreino`, `editarTreino`, `excluirTreino`, `planoSemanal`, `criarPlano`, `copiarDe`, `novoTreino`, `novoTreinoSemanal`, `registrarFeito`, `registrado`, `tirarDoPlano`, `acoesPlano`, `planos`, `arquivarPlano`, `semPlano`, `escolherPlano`, `escolherPlanoOutro`, `excluirPlano` | compact, medium, expanded, large | [TreinosPlano.dc.html](../../../../05-design/telas/3-aprovado/saude-e-exercicios/TreinosPlano/TreinosPlano.dc.html) | 3-aprovado |
+| [TreinosPlano](../../../../05-design/telas/3-aprovado/saude-e-exercicios/TreinosPlano/README.md) | `visaoGeral`, `dia`, `arrastar`, `acoes`, `series`, `trocar`, `removido`, `copiar`, `copiado`, `emAndamento`, `sessaoAberta`, `dependente`, `vazio`, `acoesTreino`, `editarTreino`, `excluirTreino`, `planoSemanal`, `criarPlano`, `copiarDe`, `novoTreino`, `novoTreinoSemanal`, `novoTreinoSemPlano`, `registrarFeito`, `registrado`, `tirarDoPlano`, `acoesPlano`, `planos`, `arquivarPlano`, `semPlano`, `escolherPlano`, `escolherPlanoOutro`, `excluirPlano` | compact, medium, expanded, large | [TreinosPlano.dc.html](../../../../05-design/telas/3-aprovado/saude-e-exercicios/TreinosPlano/TreinosPlano.dc.html) | 3-aprovado |
 
 **Estrutura por tamanho** (medida no protótipo aprovado, no estado mais comum de cada tamanho; "Protótipo que vale" vem do `design_por_tamanho` do roteiro de captura. Abra o protótipo com `?size=` para ver o desenho):
 
@@ -67,6 +67,9 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | TreinosPlano | medium | NavigationRail | 1 | — | botão alinhado ao fim | o próprio |
 | TreinosPlano | expanded | NavigationRail (11 estado(s) diferem) | 2 (lado a lado) | — | botão alinhado ao fim | o próprio |
 | TreinosPlano | large | rail expandido (gaveta) (11 estado(s) diferem) | 2 (lado a lado) | — | botão alinhado ao fim | o próprio |
+
+- BibliotecaExercicios: a medição é anterior ao protótipo atual (rode `auditoria_dev.py consistencia <modulo>` e gere a spec de novo).
+- TreinosPlano: a medição é anterior ao protótipo atual (rode `auditoria_dev.py consistencia <modulo>` e gere a spec de novo).
 
 **Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
 
@@ -122,6 +125,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | TreinosPlano | `mfp-button` | `block`, `danger`, `lg`, `outline`, `primary`, `sm`, `text` | `Button` | ✓ |
 | TreinosPlano | `mfp-checkbox` | `card` | `Checkbox` | ✓ |
 | TreinosPlano | `mfp-chip` | — | `Chip` | ✓ |
+| TreinosPlano | `mfp-date-field` | — | `DateField` | ✓ |
 | TreinosPlano | `mfp-dialog` | — | `Dialog` | ✓ |
 | TreinosPlano | `mfp-empty-state` | — | `EmptyState` | ✓ |
 | TreinosPlano | `mfp-field` | `unit` | `Field` | ✓ |
@@ -207,6 +211,7 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 - TreinosPlano: `.tp-block__title`: margin 0 · font 700 13px/1.3 "DM Sans"
 - TreinosPlano: `.tp-block__hint`: margin 0 · font 400 13px/1.4 "DM Sans"
 - TreinosPlano: `.tp-form`: gap 16px · padding-bottom 8px
+- TreinosPlano: `.tp-when` (max-width: 379px): gap 16px
 - TreinosPlano: `.tp-weekdays`: gap 8px
 - TreinosPlano: `.tp-plan-sheet__days`: margin 0 · padding 0 · gap 6px · font 400 14px/1.4 "DM Sans"
 - TreinosPlano: `.tp-sheet-actions`: gap 8px · padding-top 8px
@@ -222,6 +227,9 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 | `biblioteca-exercicios-lista` | BibliotecaExercicios `lista` | compact, medium, expanded, large | — |
 | `treinos-plano-vazio` | TreinosPlano `vazio` | compact | — |
 | `treinos-plano-editar-treino` | TreinosPlano `editarTreino` | compact | — |
+| `treinos-plano-novo-treino` | TreinosPlano `novoTreino` | compact | — |
+| `treinos-plano-novo-treino-semanal` | TreinosPlano `novoTreinoSemanal` | compact | — |
+| `treinos-plano-novo-treino-sem-plano` | TreinosPlano `novoTreinoSemPlano` | compact | — |
 
 **Fluxos:** [01-montar-plano](../../../../05-design/fluxos/3-aprovado/saude-e-exercicios/01-montar-plano/README.md).
 
@@ -273,7 +281,6 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 - **DEC-743** (2026-12-18): **Meta sugerida agora, num PR próprio (gatilho da DEC-070 cumprido).** O `servico-saude` já publica peso, objetivo e perfil de saúde, então o adiamento do item 2 da DEC-070 acaba: `RF-ALI-MACRO-010` e `-012` entram em PRs próprios, lendo peso e objetivo da Saúde, e a tela de ver a meta no web chega a 95% com a linha…
 - **DEC-745** (2026-12-18): **Meta sugerida: o caso "Meta manual" do web fica para o PR do web.** Estende a DEC-070 só ao caso `RF-ALI-MACRO-012` C02 no `web-app`: o PR do serviço muda os contratos da meta sugerida, o portão conta o web como afetado e cobraria a captura do caso, que chega no PR do web (branch `claude/meta-sugerida-web-u09xzi`,…
 - **DEC-810** (2026-12-19): **Tela de treinos: a rodada r31 do 03 vale para o pacote de implementação.** Os protótipos `TreinosPlano`, `BibliotecaExercicios` e `Objetivos` mudaram depois do carimbo do pacote do 03 para os itens da tela de treinos (novo treino, registrar treino feito, tirar do plano, ações e lista de planos, sem plano, filtros…
-- **DEC-811** (2026-12-20): **Três diferenças do protótipo r31 aceitas na tela de planos do web (PR 386).** (1) O menu do plano mantém a troca de modelo ("Por dia da semana" / "Por estrutura"), que o RF-SAU-TREINO-010 C08 aprovado pede e o protótipo `acoesPlano` tirou; o item volta ao protótipo `TreinosPlano` na próxima rodada do 03. (2) A lis…
 - **DEC-812** (2026-12-20): **Adiamento do C07 do RF-SAU-EXERCICIO-001 (filtros recolhidos) no iPhone e no web até o PR da biblioteca da r31.** O cenário entrou com a rodada r31, aprovada depois que o PR 383 (tela de treinos do iPhone) estava pronto. O 383 toca o RF, e o portão cobrava o C07 em mockado e screenshot. O C07 é da capacidade "bibl…
 - **DEC-901** (2026-12-20): **ADR-0078 nos apps: a saúde começa pelo fim do treino, a alimentação pelo diário.** Na saúde, web, Android e iPhone trocam primeiro a janela de 30 s do fim do treino (sessão salva ou descartada, treino em andamento, treino e plano atualizados) pela leitura até a versão; as outras telas da saúde passam depois, uma d…
 - **DEC-931** (2026-12-20): **O PR 392 entra com o portão bloqueado só pela suíte E2E do 03 no web.** A jornada 12 do 03, e também a 01 do 00, falham contra dev com "Não foi possível carregar os membros" logo depois de aceitar um convite. A correção desse defeito está no próprio PR, no gateway da família, e o E2E roda contra o que está publica…
@@ -340,10 +347,10 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-SAU-TREINO-003` | `10c61064eee30d13` |
 | RN | `RN-SAU-TREINO-004` | `3ad99b820b294a25` |
 | RN | `RN-SAU-TREINO-017` | `dd109eaf1382e1d0` |
-| Contrato | `codigo/contratos/health/commands/CreateWorkout.v1.json` | `041a970cae0c4ee1` |
+| Contrato | `codigo/contratos/health/commands/CreateWorkout.v1.json` | `9394534f59a8ff8b` |
 | Contrato | `codigo/contratos/health/events/WorkoutCreated.v1.json` | `0bbd9f08658010e3` |
-| Tela | `saude-e-exercicios/BibliotecaExercicios` | `ce079c512e58db4d` |
-| Tela | `saude-e-exercicios/TreinosPlano` | `6f5c63e830a0f215` |
+| Tela | `saude-e-exercicios/BibliotecaExercicios` | `4daa60d8c0a5234d` |
+| Tela | `saude-e-exercicios/TreinosPlano` | `ae9fbef8a43ad6fe` |
 | Componente | `ActionDock` | `d67f7589857e9fd0` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
@@ -393,3 +400,7 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-19 | base alterada | Tela `saude-e-exercicios/BibliotecaExercicios` (6186bb39→4c52150e); Tela `saude-e-exercicios/TreinosPlano` (b6970de6→02fe7525) |
 | 2026-12-19 | base alterada | Tela `saude-e-exercicios/BibliotecaExercicios` (4c52150e→c618764c); Tela `saude-e-exercicios/TreinosPlano` (02fe7525→f06d7c64) |
 | 2026-12-19 | base alterada | Cenário `Dia da semana no plano semanal` (novo); Cenário `Entra no plano por padrão (decidido em 2026-12-15, TRE-06)` (novo); Cenário `Nome antes dos exercícios (pedido de 2026-12-15, TRE-07)` (novo); Cenário `Sem plano de treino ativo` (novo); Cenário `Treino livre` (novo); Componente `Chip` (e8dd6477→7b4bc821); RF `RF-SAU-TREINO-003` (47d618f0→83b870e3); RN `RN-SAU-TREINO-017` (novo); Tela `saude-e-exercicios/BibliotecaExercicios` (c618764c→ce079c51); Tela `saude-e-exercicios/TreinosPlano` (f06d7c64→6f5c63e8) |
+| 2026-12-23 | base alterada | Tela `saude-e-exercicios/TreinosPlano` (6f5c63e8→f4f18a38) |
+| 2026-12-23 | base alterada | Tela `saude-e-exercicios/TreinosPlano` (f4f18a38→caa361d9) |
+| 2026-12-23 | base alterada | Tela `saude-e-exercicios/BibliotecaExercicios` (ce079c51→4daa60d8) |
+| 2026-12-23 | base alterada | Contrato `codigo/contratos/health/commands/CreateWorkout.v1.json` (041a970c→9394534f); Tela `saude-e-exercicios/TreinosPlano` (caa361d9→ae9fbef8) |

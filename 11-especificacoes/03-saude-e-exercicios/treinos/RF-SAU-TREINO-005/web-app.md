@@ -7,8 +7,8 @@ rf: RF-SAU-TREINO-005
 componente: web-app
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/treinos/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [web-app]
-base: 043ef47d7eae354e
-atualizado: 2026-12-19
+base: 443bf4cfbfacbe0e
+atualizado: 2026-12-23
 ---
 
 # RF-SAU-TREINO-005 · web-app — Excluir treino
@@ -51,7 +51,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 
 | Tela | Estados (`?state=`) | Tamanhos (`?size=`) | Protótipo | Etapa |
 |---|---|---|---|---|
-| [TreinosPlano](../../../../05-design/telas/3-aprovado/saude-e-exercicios/TreinosPlano/README.md) | `visaoGeral`, `dia`, `arrastar`, `acoes`, `series`, `trocar`, `removido`, `copiar`, `copiado`, `emAndamento`, `sessaoAberta`, `dependente`, `vazio`, `acoesTreino`, `editarTreino`, `excluirTreino`, `planoSemanal`, `criarPlano`, `copiarDe`, `novoTreino`, `novoTreinoSemanal`, `registrarFeito`, `registrado`, `tirarDoPlano`, `acoesPlano`, `planos`, `arquivarPlano`, `semPlano`, `escolherPlano`, `escolherPlanoOutro`, `excluirPlano` | compact, medium, expanded, large | [TreinosPlano.dc.html](../../../../05-design/telas/3-aprovado/saude-e-exercicios/TreinosPlano/TreinosPlano.dc.html) | 3-aprovado |
+| [TreinosPlano](../../../../05-design/telas/3-aprovado/saude-e-exercicios/TreinosPlano/README.md) | `visaoGeral`, `dia`, `arrastar`, `acoes`, `series`, `trocar`, `removido`, `copiar`, `copiado`, `emAndamento`, `sessaoAberta`, `dependente`, `vazio`, `acoesTreino`, `editarTreino`, `excluirTreino`, `planoSemanal`, `criarPlano`, `copiarDe`, `novoTreino`, `novoTreinoSemanal`, `novoTreinoSemPlano`, `registrarFeito`, `registrado`, `tirarDoPlano`, `acoesPlano`, `planos`, `arquivarPlano`, `semPlano`, `escolherPlano`, `escolherPlanoOutro`, `excluirPlano` | compact, medium, expanded, large | [TreinosPlano.dc.html](../../../../05-design/telas/3-aprovado/saude-e-exercicios/TreinosPlano/TreinosPlano.dc.html) | 3-aprovado |
 
 **Estrutura por tamanho** (medida no protótipo aprovado, no estado mais comum de cada tamanho; "Protótipo que vale" vem do `design_por_tamanho` do roteiro de captura. Abra o protótipo com `?size=` para ver o desenho):
 
@@ -61,6 +61,8 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | TreinosPlano | medium | NavigationRail | 1 | — | botão alinhado ao fim | o próprio |
 | TreinosPlano | expanded | NavigationRail (11 estado(s) diferem) | 2 (lado a lado) | — | botão alinhado ao fim | o próprio |
 | TreinosPlano | large | rail expandido (gaveta) (11 estado(s) diferem) | 2 (lado a lado) | — | botão alinhado ao fim | o próprio |
+
+- TreinosPlano: a medição é anterior ao protótipo atual (rode `auditoria_dev.py consistencia <modulo>` e gere a spec de novo).
 
 **Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
 
@@ -96,6 +98,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | TreinosPlano | `mfp-button` | `block`, `danger`, `lg`, `outline`, `primary`, `sm`, `text` | `Button` | ✓ |
 | TreinosPlano | `mfp-checkbox` | `card` | `Checkbox` | ✓ |
 | TreinosPlano | `mfp-chip` | — | `Chip` | ✓ |
+| TreinosPlano | `mfp-date-field` | — | `DateField` | ✓ |
 | TreinosPlano | `mfp-dialog` | — | `Dialog` | ✓ |
 | TreinosPlano | `mfp-empty-state` | — | `EmptyState` | ✓ |
 | TreinosPlano | `mfp-field` | `unit` | `Field` | ✓ |
@@ -155,6 +158,7 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 - TreinosPlano: `.tp-block__title`: margin 0 · font 700 13px/1.3 "DM Sans"
 - TreinosPlano: `.tp-block__hint`: margin 0 · font 400 13px/1.4 "DM Sans"
 - TreinosPlano: `.tp-form`: gap 16px · padding-bottom 8px
+- TreinosPlano: `.tp-when` (max-width: 379px): gap 16px
 - TreinosPlano: `.tp-weekdays`: gap 8px
 - TreinosPlano: `.tp-plan-sheet__days`: margin 0 · padding 0 · gap 6px · font 400 14px/1.4 "DM Sans"
 - TreinosPlano: `.tp-sheet-actions`: gap 8px · padding-top 8px
@@ -216,7 +220,6 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 - **DEC-743** (2026-12-18): **Meta sugerida agora, num PR próprio (gatilho da DEC-070 cumprido).** O `servico-saude` já publica peso, objetivo e perfil de saúde, então o adiamento do item 2 da DEC-070 acaba: `RF-ALI-MACRO-010` e `-012` entram em PRs próprios, lendo peso e objetivo da Saúde, e a tela de ver a meta no web chega a 95% com a linha…
 - **DEC-745** (2026-12-18): **Meta sugerida: o caso "Meta manual" do web fica para o PR do web.** Estende a DEC-070 só ao caso `RF-ALI-MACRO-012` C02 no `web-app`: o PR do serviço muda os contratos da meta sugerida, o portão conta o web como afetado e cobraria a captura do caso, que chega no PR do web (branch `claude/meta-sugerida-web-u09xzi`,…
 - **DEC-810** (2026-12-19): **Tela de treinos: a rodada r31 do 03 vale para o pacote de implementação.** Os protótipos `TreinosPlano`, `BibliotecaExercicios` e `Objetivos` mudaram depois do carimbo do pacote do 03 para os itens da tela de treinos (novo treino, registrar treino feito, tirar do plano, ações e lista de planos, sem plano, filtros…
-- **DEC-811** (2026-12-20): **Três diferenças do protótipo r31 aceitas na tela de planos do web (PR 386).** (1) O menu do plano mantém a troca de modelo ("Por dia da semana" / "Por estrutura"), que o RF-SAU-TREINO-010 C08 aprovado pede e o protótipo `acoesPlano` tirou; o item volta ao protótipo `TreinosPlano` na próxima rodada do 03. (2) A lis…
 - **DEC-901** (2026-12-20): **ADR-0078 nos apps: a saúde começa pelo fim do treino, a alimentação pelo diário.** Na saúde, web, Android e iPhone trocam primeiro a janela de 30 s do fim do treino (sessão salva ou descartada, treino em andamento, treino e plano atualizados) pela leitura até a versão; as outras telas da saúde passam depois, uma d…
 - **DEC-931** (2026-12-20): **O PR 392 entra com o portão bloqueado só pela suíte E2E do 03 no web.** A jornada 12 do 03, e também a 01 do 00, falham contra dev com "Não foi possível carregar os membros" logo depois de aceitar um convite. A correção desse defeito está no próprio PR, no gateway da família, e o E2E roda contra o que está publica…
 - **DEC-932** (2026-12-20): **O PR 396 entra com o portão bloqueado só pela jornada 12 do 03 no web.** O PR corrige o que a jornada acusa depois do aceite do convite (a tela relê o contexto da conta antes de ir ao Início), e o E2E roda contra o que está publicado, então a jornada só passa depois do merge e do deploy-dev. A exceção vale só para…
@@ -262,7 +265,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-SAU-TREINO-007` | `a8242ce047d94c9b` |
 | Contrato | `codigo/contratos/health/commands/DeleteWorkout.v1.json` | `3fab19966d718983` |
 | Contrato | `codigo/contratos/health/events/WorkoutDeleted.v1.json` | `e3a39c2d39a8c945` |
-| Tela | `saude-e-exercicios/TreinosPlano` | `6f5c63e830a0f215` |
+| Tela | `saude-e-exercicios/TreinosPlano` | `ae9fbef8a43ad6fe` |
 | Componente | `ActionDock` | `d67f7589857e9fd0` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
@@ -306,3 +309,6 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-19 | base alterada | Tela `saude-e-exercicios/TreinosPlano` (b6970de6→02fe7525) |
 | 2026-12-19 | base alterada | Tela `saude-e-exercicios/TreinosPlano` (02fe7525→f06d7c64) |
 | 2026-12-19 | base alterada | Componente `Chip` (e8dd6477→7b4bc821); Tela `saude-e-exercicios/TreinosPlano` (f06d7c64→6f5c63e8) |
+| 2026-12-23 | base alterada | Tela `saude-e-exercicios/TreinosPlano` (6f5c63e8→f4f18a38) |
+| 2026-12-23 | base alterada | Tela `saude-e-exercicios/TreinosPlano` (f4f18a38→caa361d9) |
+| 2026-12-23 | base alterada | Tela `saude-e-exercicios/TreinosPlano` (caa361d9→ae9fbef8) |

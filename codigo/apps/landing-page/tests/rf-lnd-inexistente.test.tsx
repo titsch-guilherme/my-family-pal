@@ -32,7 +32,7 @@ describe('RF-LND-INEXISTENTE', () => {
   });
 
   it('[RF-LND-INEXISTENTE-002] Link de convite', async () => {
-    await renderSite('/invite/abcDEF1234567890_-xyz');
+    await renderSite('/invite/abcDEF1234567890_-xyz01');
     expect(screen.getByRole('heading', { level: 1 }).textContent).not.toMatch(/404|não está aqui|isn’t here/);
   });
 

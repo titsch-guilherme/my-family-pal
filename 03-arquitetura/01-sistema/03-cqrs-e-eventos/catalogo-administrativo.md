@@ -178,7 +178,7 @@ Schemas: [`codigo/contratos/health/admin/`](../../../codigo/contratos/health/adm
 
 | ID | Papéis | Entrada principal | Eventos | Confirmação | Ferramenta MCP | Requisitos |
 |---|---|---|---|---|---|---|
-| `CMD-AdminCreateWorkout` (espelho de `CMD-CreateWorkout`) | Admin da plataforma, Suporte | `familyId`, `memberId`, `name`, `estimatedMinutes`, `exercises` | `EVT-WorkoutCreated` | duas etapas; exige revelação | `admin_create_workout` | RF-BKO-API-009 |
+| `CMD-AdminCreateWorkout` (espelho de `CMD-CreateWorkout`) | Admin da plataforma, Suporte | `familyId`, `memberId`, `name`, `estimatedMinutes`, `exercises`, `placement` | `EVT-WorkoutCreated`, `EVT-WorkoutPlanSet` | duas etapas; exige revelação | `admin_create_workout` | RF-BKO-API-009 |
 | `CMD-AdminUpdateWorkout` (espelho de `CMD-UpdateWorkout`) | Admin da plataforma, Suporte | `familyId`, `workoutId`, `name`, `estimatedMinutes`, `exercises` | `EVT-WorkoutUpdated` | duas etapas; exige revelação | `admin_update_workout` | RF-BKO-API-009 |
 | `CMD-AdminDeleteWorkout` (espelho de `CMD-DeleteWorkout`) | Admin da plataforma, Suporte | `familyId`, `workoutId` | `EVT-WorkoutDeleted` | duas etapas; exige revelação | `admin_delete_workout` | RF-BKO-API-009 |
 | `CMD-AdminSetWorkoutPlan` (espelho de `CMD-SetWorkoutPlan`) | Admin da plataforma, Suporte | `familyId`, `memberId`, `planId`, `plan` | `EVT-WorkoutPlanSet` | duas etapas; exige revelação | `admin_set_workout_plan` | RF-BKO-API-009 |
@@ -212,9 +212,9 @@ Schemas: [`codigo/contratos/agent/admin/`](../../../codigo/contratos/agent/admin
 | `CMD-AdminRemoveFamilyAssistantCapException` | Admin da plataforma | `familyId` | — | duas etapas | `remove_family_assistant_cap_exception` | RF-BKO-USOIA-003 |
 | `CMD-AdminSetAssistantRequestLimits` | Admin da plataforma | `limits` | — | duas etapas + passkey | `set_assistant_request_limits` | RF-BKO-USOIA-004 |
 | `CMD-AdminSuspendAssistant` | Admin da plataforma | `scope`, `familyId`, `userId`, `until` | — | duas etapas + passkey | `suspend_assistant` | RF-BKO-USOIA-007 |
-| `CMD-AdminResumeAssistant` | Admin da plataforma | `scope`, `familyId`, `userId` | — | duas etapas | `resume_assistant` | RF-BKO-USOIA-007 |
+| `CMD-AdminResumeAssistant` | Admin da plataforma | `scope`, `familyId`, `userId` | — | duas etapas + passkey | `resume_assistant` | RF-BKO-USOIA-007 |
 | `CMD-AdminSetToolConfirmationOverride` | Admin da plataforma | `tool`, `level`, `until` | — | duas etapas + passkey | `set_tool_confirmation_override` | RF-BKO-USOIA-008 |
-| `CMD-AdminRemoveToolConfirmationOverride` | Admin da plataforma | `tool` | — | duas etapas | `remove_tool_confirmation_override` | RF-BKO-USOIA-008 |
+| `CMD-AdminRemoveToolConfirmationOverride` | Admin da plataforma | `tool` | — | duas etapas + passkey | `remove_tool_confirmation_override` | RF-BKO-USOIA-008 |
 
 #### Queries
 

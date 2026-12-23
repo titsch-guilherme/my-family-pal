@@ -3,7 +3,7 @@ id: REV-SAU-CORRECOES-MECANICAS
 status: registro
 deriva_de: [08-governanca/backlog/divergencias.md, 08-governanca/atas-e-decisoes/decisoes-de-implementacao.md]
 afeta: [10-revisoes-de-requisitos/03-saude-e-exercicios/estado.json]
-atualizado: 2026-12-20
+atualizado: 2026-12-23
 ---
 
 # Correções mecânicas — 03-saude-e-exercicios
@@ -31,3 +31,7 @@ Itens aprovados que mudaram só para obedecer a algo já aprovado, sem escolha n
 | 2026-12-20 | Tela saude-e-exercicios/Objetivos | DIV-345 | DEC-054: as duas mudanças já foram aprovadas, na r28 (unidades) e na r31 (Treinos); o merge só as junta | Merge da main no PR 375: a linha de requisitos das unidades (r28) junto com as mudanças da r31; nenhum estado muda | `3e59e6f3` → `ef6feba9` |
 | 2026-12-20 | Tela saude-e-exercicios/TreinosPlano | DIV-345 | DEC-054: as duas mudanças já foram aprovadas, na r28 (unidades) e na r31 (Treinos); o merge só as junta | Merge da main no PR 375: a linha de requisitos das unidades (r28) junto com as mudanças da r31; nenhum estado muda | `02fe7525` → `6f5c63e8` |
 | 2026-12-20 | Tela saude-e-exercicios/ExecucaoTreino | DIV-345 | DEC-054: as duas mudanças já foram aprovadas, na r28 (unidades) e na correção DIV-235 (DEC-646); o merge só as junta | Merge da main no PR 375: as unidades da r28 junto com as linhas do catálogo novo (DIV-235); nenhum estado muda | `a5a528c3` → `287139c1` |
+| 2026-12-23 | Tela saude-e-exercicios/TreinosPlano | DIV-530 | DEC-054: rodada r33 do 03 (2026-12-20), 3 de 3 decididos pelo responsável; o protótipo segue o RF aprovado | Troca de modelo de volta em acoesPlano, treinos dos planos guardados em Treinos livres e aviso de semPlano acima da TabBar; os outros estados não mudam | `6f5c63e8` → `f4f18a38` |
+| 2026-12-23 | Tela saude-e-exercicios/TreinosPlano | DIV-531 | DEC-003: valem a regra (RN-SAU-TREINO-010) e o componente aprovados | Registro rápido: o próximo dia pula a folga (Dia 5), a duração é a estimada do treino (62 min) e a data usa o DatePicker | `f4f18a38` → `caa361d9` |
+| 2026-12-23 | Tela saude-e-exercicios/BibliotecaExercicios | DIV-534 | DEC-003: valem os RFs aprovados (EXERCICIO-001 C07 e EXERCICIO-003 C04) | A dica do atalho deixa de ocupar a altura da tela: os filtros escolhidos e a lista voltam a aparecer; o conteúdo não muda | `ce079c51` → `4daa60d8` |
+| 2026-12-23 | Tela saude-e-exercicios/TreinosPlano | DIV-533 | DEC-003: valem os cenários aprovados de RF-SAU-TREINO-003, -006 e -010 | Novo treino: botão "Usar um treino que já existe" e o estado novoTreinoSemPlano; os outros estados não mudam | `caa361d9` → `ae9fbef8` |

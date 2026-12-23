@@ -1,0 +1,197 @@
+---
+id: ESP-RF-BKO-USOIA-002-web-admin-app
+status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+prontidao: pronta   # gerado
+responsavel: 
+rf: RF-BKO-USOIA-002
+componente: web-admin-app
+deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/uso-do-assistente/historias-de-usuario, 10-revisoes-de-requisitos/05-backoffice]
+afeta: [web-admin-app]
+base: 4307b182872dcc52
+atualizado: 2026-12-23
+---
+
+# RF-BKO-USOIA-002 · web-admin-app — Alterar o teto mensal padrão por família
+
+<!-- gerado:inicio -->
+_Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numeradas são reescritas a cada geração; escreva só em "Notas de implementação"._
+
+**Requisito:** [RF-BKO-USOIA-002](../../../../01-requisitos-funcionais/05-backoffice/capacidades/uso-do-assistente/historias-de-usuario/README.md#rf-bko-usoia-002--alterar-o-teto-mensal-padrão-por-família) · capacidade `uso-do-assistente` · visão do RF: [README](README.md) · fila: [_por-componente/web-admin-app.md](../../_por-componente/web-admin-app.md)
+
+> Como administrador da plataforma, quero mudar o teto mensal padrão sem depender de deploy, para ajustar o custo do assistente ao que as famílias realmente usam.
+
+## 1. Pronta para implementar?
+
+| Verificação | Situação | Detalhe |
+|---|---|---|
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-13-r01 (2026-12-13) |
+| Auditoria de prontidão do RF | ✅ | sem falhas |
+| Telas em `3-aprovado` | ✅ | UsoDoAssistente |
+| Componentes do design system em `3-aprovado` | ✅ | 11 componentes |
+| Fluxos em `3-aprovado` | ✅ | 03-calibrar-assistente |
+| Schemas dos contratos em `codigo/contratos` | ✅ | 1 publicados |
+| Perguntas em aberto ligadas ao RF | ✅ | todas decididas: BKO-P-25 |
+
+**Pronta.**
+
+## 2. Onde implementar
+
+- **Módulo:** módulo `uso-do-assistente` em `codigo/apps/web-admin-app/src/modules/uso-do-assistente/` (a criar pela receita de 09-modulos-e-camadas §6).
+- **Camadas:** `{domain,application,adapters/outbound,adapters/inbound,di}`. `domain` com entidades e portas; `application` com um caso de uso por intenção; `adapters/outbound` com o cliente HTTP do contrato e um fake; `adapters/inbound` com estado de tela (UDF) e a tela; `di` com a composição.
+- **Regras de arquitetura:** [09-modulos-e-camadas §3.3](../../../../03-arquitetura/01-sistema/09-modulos-e-camadas/README.md#33-regras-obrigatórias-e-verificáveis) (R1 a R7). Navegação para outro domínio só por `core:navigation`.
+- **Arquitetura do componente:** [03-arquitetura/02-por-componente/web-admin-app](../../../../03-arquitetura/02-por-componente/web-admin-app/README.md) · ficha [04-componentes/web-admin-app](../../../../04-componentes/web-admin-app/README.md).
+
+## 3. Contratos
+
+| Contrato | Papel neste componente | Schema | Catálogo |
+|---|---|---|---|
+| `CMD-AdminSetAssistantMonthlyCap` | envia (`POST`, com `Idempotency-Key` por tentativa) | [AdminSetAssistantMonthlyCap.v1.json](../../../../codigo/contratos/agent/admin/commands/AdminSetAssistantMonthlyCap.v1.json) | [catálogo](../../../../03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-administrativo.md) |
+
+Implemente contra o **fake** do contrato (`adapters/outbound`) para não depender do serviço; a integração real entra no teste E2E do RF depois que o serviço estiver em `implementada`. Tipos e paths vêm de `@mfp/contracts`.
+
+## 4. Interface: telas, design system e fluxos
+
+| Tela | Estados (`?state=`) | Tamanhos (`?size=`) | Protótipo | Etapa |
+|---|---|---|---|---|
+| [UsoDoAssistente](../../../../05-design/telas/3-aprovado/backoffice/UsoDoAssistente/README.md) | `painel`, `config`, `impacto`, `familias`, `mcp`, `mcpHistorico`, `mcpVazio`, `pausas`, `alerta`, `confirmacoes`, `exigirConfirmacao`, `confirmacaoExigida`, `retirarExigencia` | compact, medium, expanded, large | [UsoDoAssistente.dc.html](../../../../05-design/telas/3-aprovado/backoffice/UsoDoAssistente/UsoDoAssistente.dc.html) | 3-aprovado |
+
+**Estrutura por tamanho** (medida no protótipo aprovado, no estado mais comum de cada tamanho; "Protótipo que vale" vem do `design_por_tamanho` do roteiro de captura. Abra o protótipo com `?size=` para ver o desenho):
+
+| Tela | Tamanho | Navegação | Painéis | Grade de cartões | ActionDock | Protótipo que vale |
+|---|---|---|---|---|---|---|
+| UsoDoAssistente | compact | NavigationRail | 1 | — | — | o próprio |
+| UsoDoAssistente | medium | NavigationRail | 1 | 4 colunas | — | o próprio |
+| UsoDoAssistente | expanded | NavigationRail | 1 | 4 colunas | — | o próprio |
+| UsoDoAssistente | large | rail expandido (gaveta) | 1 | 4 colunas | — | o próprio |
+
+**Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
+
+| Componente | Spec na plataforma | Etapa do design |
+|---|---|---|
+| Avatar | [Avatar/web-app.md](../../../00-design-system/Avatar/web-app.md) | 3-aprovado |
+| Badge | [Badge/web-app.md](../../../00-design-system/Badge/web-app.md) | 3-aprovado |
+| Banner | [Banner/web-app.md](../../../00-design-system/Banner/web-app.md) | 3-aprovado |
+| Button | [Button/web-app.md](../../../00-design-system/Button/web-app.md) | 3-aprovado |
+| Card | [Card/web-app.md](../../../00-design-system/Card/web-app.md) | 3-aprovado |
+| DataTable | [DataTable/web-app.md](../../../00-design-system/DataTable/web-app.md) | 3-aprovado |
+| Field | [Field/web-app.md](../../../00-design-system/Field/web-app.md) | 3-aprovado |
+| NavigationRail | [NavigationRail/web-app.md](../../../00-design-system/NavigationRail/web-app.md) | 3-aprovado |
+| ProgressBar | [ProgressBar/web-app.md](../../../00-design-system/ProgressBar/web-app.md) | 3-aprovado |
+| SegmentedControl | [SegmentedControl/web-app.md](../../../00-design-system/SegmentedControl/web-app.md) | 3-aprovado |
+| StatGroup | [StatGroup/web-app.md](../../../00-design-system/StatGroup/web-app.md) | 3-aprovado |
+
+**Mapa da tela para React (@mfp/ui, backoffice)** (gerado do protótipo aprovado; medidas dos componentes na spec de cada um em `00-design-system`; px; as classes mfp-* de @mfp/ui já trazem as medidas):
+
+| Tela | Bloco do protótipo | Variantes usadas | No código | Existe |
+|---|---|---|---|---|
+| UsoDoAssistente | `mfp-badge` | `info`, `success`, `warning` | `Badge` | ✓ |
+| UsoDoAssistente | `mfp-banner` | `warning` | `Banner` | ✓ |
+| UsoDoAssistente | `mfp-button` | `outline`, `primary`, `sm`, `text` | `Button` | ✓ |
+| UsoDoAssistente | `mfp-card` | — | `Card` | ✓ |
+| UsoDoAssistente | `mfp-checkbox` | `card` | `Checkbox` | ✓ |
+| UsoDoAssistente | `mfp-data-table` | `compact` | `DataTable` | falta |
+| UsoDoAssistente | `mfp-date-field` | — | `DateField` | ✓ |
+| UsoDoAssistente | `mfp-dialog` | — | `Dialog` | ✓ |
+| UsoDoAssistente | `mfp-empty-state` | — | `EmptyState` | ✓ |
+| UsoDoAssistente | `mfp-field` | `unit` | `Field` | ✓ |
+| UsoDoAssistente | `mfp-inline-confirm` | — | `InlineConfirm` | falta |
+| UsoDoAssistente | `mfp-nav-rail` | `expanded` | `NavigationRail` | ✓ |
+| UsoDoAssistente | `mfp-progress` | — | `ProgressBar` | ✓ |
+| UsoDoAssistente | `mfp-progress-label` | — | `ProgressLabel` | falta |
+| UsoDoAssistente | `mfp-segmented` | — | `Segmented` | falta |
+| UsoDoAssistente | `mfp-stat` | — | `Stat` | falta |
+| UsoDoAssistente | `mfp-stat-group` | — | `StatGroup` | ✓ |
+| UsoDoAssistente | `mfp-tabs` | — | `Tabs` | falta |
+| UsoDoAssistente | `mfp-top-bar` | — | `TopBar` | ✓ |
+
+Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco>--<variante>`). Bloco que "falta" é implementado (ou estendido) no design system da plataforma antes da tela.
+
+**Fluxos:** [03-calibrar-assistente](../../../../05-design/fluxos/3-aprovado/backoffice/03-calibrar-assistente/README.md).
+
+**Decisões do responsável que valem aqui** ([registro de decisões](../../../../08-governanca/atas-e-decisoes/decisoes-de-implementacao.md); leia a linha inteira antes de implementar):
+
+- **DEC-182** (2026-12-14): Os pontos 1 a 3 do catálogo administrativo do backoffice (um arquivo com uma seção por serviço; funções próprias para operadores, clientes conectados e trilha em `/api/backoffice/v1`; espelho gerado do contrato público) ficam aprovados como decisão de arquitetura. Como o ADR-0061 está aprovado e não se edita, eles v…
+- **DEC-243** (2026-12-13): No web, o que é só local mora num arquivo `*.local.ts(x)` com um gêmeo `*.release.ts(x)` (que exporta `undefined` ou o vazio). O build de produção troca um pelo outro (`NormalModuleReplacementPlugin` no webpack do web-app; plugin `releaseTwins` em `codigo/apps/scripts/vite-release.ts` na landing e no backoffice), e… _(vigente (aprovada pelo responsável em 2026-12-13 com o ADR-0067: "Aprovado" no chat do projeto, rodada 2026-12-13-revisao-adr-0067))_
+- **DEC-245** (2026-12-13): Módulos web sem serviço recebem em dev e prod um adaptador vazio ou indisponível, nunca o simulado: no web-app, `home`, `foods`, `recipes`, `menu` e `assistant` listam vazio; no backoffice, catálogo e monitoramento do assistente mostram o estado de erro, e o diretório de usuários e famílias fica sem dados até o serv… _(vigente (aprovada pelo responsável em 2026-12-13, cartão de decisão no chat do projeto: "Vazios em dev"))_
+- **DEC-437** (2026-12-14): **Contratos administrativos do 05: dado pessoal fora da URL, promover só promove, motivo condicional e papéis sem repetição (code review cr01, BKO-007, -009, -011, -012).** (1) BKO-007: o `term` das buscas e o `reason` das queries vão no cabeçalho `X-Mfp-Admin-Params` (JSON em base64url, mesmas regras de `params`),… _(vigente; rodada 05 r04 aprovada pelo Guilherme em 2026-12-14 13:39 UTC ("Pode aprovar de 1 a 4"))_
+- **DEC-500** (2026-12-14): (Faixa DEC-500 a DEC-509 para os controles de plataforma do assistente.) **As ideias do post da Netflix sobre isolar, observar e controlar agentes entram nos requisitos e na arquitetura do assistente como proposta.** Pedido do responsável na thread: "vamos ajustar as ADRs RF e RNF com essas sugestões". Entram: (1) o… _(vigente (ADR-0072, RF-IA-CONVERSA-018 e RF-BKO-USOIA-007 e -008 aprovados em 2026-12-14 nas rodadas 04 r07 e 05 r05; os RNF novos seguem `proposto`))_
+- **DEC-940** (2026-12-22): **Haverá um serviço de MCP também para membros, com acesso liberado membro a membro pelo operador, no backoffice.** (Faixa DEC-940 a DEC-949 do MCP para membros.) O acesso nasce desligado para todos, e o administrador da família não consegue ligar. Muda a decisão de ter MCP só para o backoffice
+- **DEC-944** (2026-12-22): **Onde o MCP para membros aparece.** Para o membro liberado, a entrada "Conectar outra IA" fica em Conversas, abaixo de "Ações do assistente". Para a equipe, liberar e retirar ficam num cartão da ficha do usuário, e a lista de liberados é uma aba em "Uso do assistente", que Suporte e Leitura também consultam
+
+**Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
+
+## 5. Regras de negócio
+
+| Regra | Texto |
+|---|---|
+| `RN-BKO-USOIA-002` | **Quem altera:** só o Administrador da plataforma; Suporte e Leitura consultam; o Curador não vê. Alterar é ação irreversível no sentido do `RN-BKO-ACESSO-*`: pede passkey e motivo. |
+| `RN-BKO-USOIA-003` | **Unidade e faixa do teto:** o teto é em dólares por família por mês (custo de LLM, como no RNF-CUSTOS-006), entre USD 0,50 e USD 20,00; valor de partida USD 3,00. A família nunca vê o valor, só o aviso do `RF-IA-CONVERSA-012`. |
+| `RN-BKO-USOIA-004` | **Quando vale:** a mudança vale em até 1 minuto, sem deploy, para o mês corrente. Subir o teto devolve o assistente na hora às famílias que estavam no limite; baixar deixa sem assistente, até o primeiro dia do mês seguinte, as famílias que já passaram do novo valor, e a prévia mostra quantas são antes de confirmar. O mês é o do calendário no fuso de referência do RF-IA-CONVERSA-012. |
+| `RN-BKO-USOIA-005` | **Registro:** cada mudança (inclusive a volta a um valor anterior e o fim automático de uma exceção) entra na trilha com valor anterior, novo valor, operador ou "sistema", canal, motivo e data e hora. |
+
+Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/05-backoffice/capacidades/uso-do-assistente/regras-de-negocio/README.md).
+
+## 6. Qualidade exigida
+
+- **RNF:** [RNF-CUSTOS-006](../../../../02-requisitos-nao-funcionais/01-sistema/custos/README.md), [RNF-AGENTE-CUSTOS-001](../../../../02-requisitos-nao-funcionais/02-por-componente/api-agente/README.md), [RNF-ADMIN-SEG-005](../../../../02-requisitos-nao-funcionais/02-por-componente/web-admin-app/README.md) (mais os transversais da matriz: RNF-SEG-008, RNF-OBS-001, RNF-OBS-003, RNF-USAB-001, RNF-USAB-003, RNF-COMPAT-004).
+- **ADRs:** [ADR-0061](../../../../03-arquitetura/01-sistema/02-decisoes-adr/0061-api-de-gestao-contrato-unico-espelho-administrativo-e-lotes.md) (aprovado).
+
+## 7. Critérios de aceite → testes
+
+| Critério | Sugestão | Camada (casos de teste do RF) | Teste esperado |
+|---|---|---|---|
+| C01 Aumentar o teto | cobre | Mockado, Screenshot | `codigo/apps/web-admin-app/tests/rf-bko-usoia-002.test.tsx` |
+| C02 Reduzir o teto | cobre | Mockado, Screenshot, E2E | `codigo/apps/web-admin-app/tests/rf-bko-usoia-002.test.tsx` |
+| C03 Fora da faixa | cobre | Mockado, Screenshot, E2E | `codigo/apps/web-admin-app/tests/rf-bko-usoia-002.test.tsx` |
+| C04 A família não vê valor em dinheiro | cobre | Mockado, Screenshot, E2E | `codigo/apps/web-admin-app/tests/rf-bko-usoia-002.test.tsx` |
+
+"Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-BKO-USOIA-002] <título do cenário>`, para `grep -r RF-BKO-USOIA-002 codigo/` achar todos.
+
+- **Níveis:** unidade e componente (Vitest + Testing Library) em `tests/`. Onde roda: CI ci-web-admin-app ([estratégia de testes](../../../../06-qualidade/estrategia-de-testes/README.md)).
+- **Camadas:** a coluna Camada vem da tabela **Casos de teste** do RF, aprovada na revisão. Cada caso precisa de um teste nessa camada (no registro, a coluna `Nível` começa pelo nome da camada), e a auditoria de desenvolvimento confere.
+- **Verificar antes do PR:** `pnpm --filter @mfp/web-admin-app run "/^(typecheck|test|lint|build)$/"` (em `codigo/`) ([comandos de verificação](../../../../07-devops/README.md#comandos-de-verificação-o-mesmo-que-o-ci-roda)).
+- **Registro de validação:** `06-qualidade/validacoes/05-backoffice/uso-do-assistente/RF-BKO-USOIA-002.md` (ainda não criado). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-BKO-USOIA-002 --componentes admin`. Cada componente preenche as próprias linhas (`Componente` = `admin`), acrescenta a execução e, no fim, `revalidar` e `indice 05-backoffice --matriz` (`/validar-requisito`).
+- **Definition of Done:** [template de PR do componente](../../../../.github/PULL_REQUEST_TEMPLATE/web-admin-app.md); marque esta spec como `implementada` com `especificacao.py status`.
+
+## 8. Base desta spec
+
+Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validações). Se mudar, a spec fica desatualizada.
+
+| Tipo | Artefato | Hash |
+|---|---|---|
+| RF | `RF-BKO-USOIA-002` | `8db7d8131dadd224` |
+| Cenário | `A família não vê valor em dinheiro` | `eed155d16631e44a` |
+| Cenário | `Aumentar o teto` | `75f962dcdc77e60c` |
+| Cenário | `Fora da faixa` | `dbcede1fb1eae83f` |
+| Cenário | `Reduzir o teto` | `7af9033ad618d19c` |
+| RN | `RN-BKO-USOIA-002` | `2a13f45b57d8815b` |
+| RN | `RN-BKO-USOIA-003` | `ba582380244ed880` |
+| RN | `RN-BKO-USOIA-004` | `a74d777d24208e17` |
+| RN | `RN-BKO-USOIA-005` | `183897208056deee` |
+| Contrato | `codigo/contratos/agent/admin/commands/AdminSetAssistantMonthlyCap.v1.json` | `36ef17cd07a98f64` |
+| Tela | `backoffice/UsoDoAssistente` | `d5494f47e3f7b37d` |
+| Componente | `Avatar` | `6401c9f0d21fa338` |
+| Componente | `Badge` | `ee6d5a9ea892e214` |
+| Componente | `Banner` | `ccded58ba9b878c6` |
+| Componente | `Button` | `14619664fcc3d575` |
+| Componente | `Card` | `45548f5420e11dbb` |
+| Componente | `DataTable` | `37cd167958beaa19` |
+| Componente | `Field` | `d52ff7b13a7cc200` |
+| Componente | `NavigationRail` | `6018bfc482d1154d` |
+| Componente | `ProgressBar` | `0eee6fe36a1ffd6d` |
+| Componente | `SegmentedControl` | `7abe6fd2d73d2460` |
+| Componente | `StatGroup` | `cc5cce7564c42049` |
+| Fluxo | `backoffice/03-calibrar-assistente` | `63e21bbde21b6b9d` |
+<!-- gerado:fim -->
+
+## Notas de implementação
+
+<!-- manual:inicio -->
+Escreva aqui decisões locais, desvios, links de PR e o que o próximo implementador precisa saber. Esta seção não é reescrita.
+<!-- manual:fim -->
+
+## Histórico
+
+| Data | Evento | Detalhe |
+|---|---|---|
+| 2026-12-23 | criada | gerada a partir do RF aprovado |

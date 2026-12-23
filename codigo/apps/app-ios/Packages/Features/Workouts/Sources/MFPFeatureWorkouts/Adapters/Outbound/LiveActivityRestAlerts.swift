@@ -24,12 +24,19 @@ public actor LiveActivityRestAlerts: RestAlerts {
     let notifier: any LocalNotifier
     let presenter: any SessionActivityPresenting
     let now: @Sendable () -> Date
+    /// Onde fica o "Agora não" (UserDefaults do app; os testes passam uma chave própria).
+    let declinedKey: String
 
-    public init(notifier: any LocalNotifier, presenter: any SessionActivityPresenting, now: @escaping @Sendable () -> Date = { Date() }) {
-        self.notifier = notifier; self.presenter = presenter; self.now = now
+    public init(notifier: any LocalNotifier, presenter: any SessionActivityPresenting, now: @escaping @Sendable () -> Date = { Date() },
+                declinedKey: String = "workouts.notifications.declined") {
+        self.notifier = notifier; self.presenter = presenter; self.now = now; self.declinedKey = declinedKey
     }
 
-    public func notificationsDecided() async -> Bool { await notifier.authorizationDecided() }
+    public func notificationsDecided() async -> Bool {
+        if UserDefaults.standard.bool(forKey: declinedKey) { return true }
+        return await notifier.authorizationDecided()
+    }
+    public func declineNotifications() async { UserDefaults.standard.set(true, forKey: declinedKey) }
     public func requestNotifications() async -> Bool { await notifier.requestAuthorization() }
 
     public func sessionChanged(_ s: WorkoutSession, language: AppLanguage) async {

@@ -162,6 +162,9 @@ public enum WorkoutRules {
         }
     }
 
+    /// Máximo de exercícios num superset (RN-SAU-TREINO-013).
+    public static let supersetMax = 4
+
     /// Superset de 2 a 4 exercícios consecutivos (RN-SAU-TREINO-013): junta `itemId` com o vizinho `otherId`.
     public static func makeSuperset(_ items: [WorkoutItem], _ itemId: String, with otherId: String, groupId: String) -> [WorkoutItem]? {
         guard let a = items.firstIndex(where: { $0.id == itemId }), let b = items.firstIndex(where: { $0.id == otherId }),
@@ -170,7 +173,7 @@ public enum WorkoutRules {
         let existing = out[a].supersetId ?? out[b].supersetId
         let id = existing ?? groupId
         let members = out.filter { $0.supersetId == id }.count + [out[a], out[b]].filter { $0.supersetId != id }.count
-        guard members <= 4 else { return nil }
+        guard members <= supersetMax else { return nil }
         out[a].supersetId = id
         out[b].supersetId = id
         return out

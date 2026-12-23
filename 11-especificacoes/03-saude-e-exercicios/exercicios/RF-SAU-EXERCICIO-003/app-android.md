@@ -7,8 +7,8 @@ rf: RF-SAU-EXERCICIO-003
 componente: app-android
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/exercicios/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [app-android]
-base: 05357cc17d3273ae
-atualizado: 2026-12-19
+base: 32ce3b212ac1dfb7
+atualizado: 2026-12-23
 ---
 
 # RF-SAU-EXERCICIO-003 · app-android — Criar exercício personalizado da família
@@ -62,6 +62,8 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | BibliotecaExercicios | medium | NavigationRail | 1 | 2 colunas | botão alinhado ao fim | o próprio |
 | BibliotecaExercicios | expanded | NavigationRail (4 estado(s) diferem) | 1 | 2 colunas | botão alinhado ao fim | o próprio |
 | BibliotecaExercicios | large | rail expandido (gaveta) (4 estado(s) diferem) | 1 | 2 colunas | botão alinhado ao fim | o próprio |
+
+- BibliotecaExercicios: a medição é anterior ao protótipo atual (rode `auditoria_dev.py consistencia <modulo>` e gere a spec de novo).
 
 **Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
 
@@ -142,6 +144,7 @@ Variante no código: parâmetro `variant`/`size` do composable (enum na ficha do
 
 | Captura | Tela e estado | Tamanhos | Observação |
 |---|---|---|---|
+| `biblioteca-exercicios-lista` | BibliotecaExercicios `lista` | compact | — |
 | `biblioteca-exercicios-vazio` | BibliotecaExercicios `vazio` | compact | — |
 | `biblioteca-exercicios-criar` | BibliotecaExercicios `criar` | compact | — |
 
@@ -222,7 +225,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-SAU-EXERCICIO-003` | `5f598b980bc66eed` |
 | Contrato | `codigo/contratos/health/commands/CreateCustomExercise.v1.json` | `f1e4bf5529358264` |
 | Contrato | `codigo/contratos/health/events/CustomExerciseCreated.v1.json` | `cf2f43ae2a6d74a6` |
-| Tela | `saude-e-exercicios/BibliotecaExercicios` | `ce079c512e58db4d` |
+| Tela | `saude-e-exercicios/BibliotecaExercicios` | `4daa60d8c0a5234d` |
 | Componente | `ActionDock` | `d67f7589857e9fd0` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
@@ -265,3 +268,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-19 | base alterada | Tela `saude-e-exercicios/BibliotecaExercicios` (6186bb39→4c52150e) |
 | 2026-12-19 | base alterada | RN `RN-SAU-EXERCICIO-002` (a800938f→c626d49c); Tela `saude-e-exercicios/BibliotecaExercicios` (4c52150e→c618764c) |
 | 2026-12-19 | base alterada | Cenário `Atalho na busca (pedido de 2026-12-15, EXR-02)` (novo); Componente `Chip` (e8dd6477→7b4bc821); Componente `Sheet` (novo); RF `RF-SAU-EXERCICIO-003` (4355936a→ff1d96d4); Tela `saude-e-exercicios/BibliotecaExercicios` (c618764c→ce079c51) |
+| 2026-12-23 | base alterada | Tela `saude-e-exercicios/BibliotecaExercicios` (ce079c51→4daa60d8) |

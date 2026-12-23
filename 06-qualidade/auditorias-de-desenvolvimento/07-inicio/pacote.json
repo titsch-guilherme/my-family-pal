@@ -185,7 +185,17 @@
     "TEXTO:profile.title": "b1f86900703e85d4",
     "TEXTO:workouts.nextWorkout": "25680a7f520001d9",
     "DADOS": "8950072e30fd8f6f",
-    "ROTEIRO": "b7b09412916013f2"
+    "ROTEIRO": "3ba3dbcd3d0f40d6"
   },
-  "mudancas": []
+  "mudancas": [
+    {
+      "item": "ROTEIRO",
+      "classe": "mecanica",
+      "ref": "DIV-371",
+      "em": "2026-12-23T12:17:06",
+      "sha": "51b05ddcb",
+      "de": "b7b09412916013f2",
+      "para": "3ba3dbcd3d0f40d6"
+    }
+  ]
 }

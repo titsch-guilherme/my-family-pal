@@ -3,7 +3,7 @@
   "titulo": "03-saude-e-exercicios",
   "sigla": "SAU",
   "data": "2026-12-23",
-  "gerado_em": "2026-12-23T13:08:00",
+  "gerado_em": "2026-12-23T16:12:16",
   "total_rf": 57,
   "prontos": 51,
   "percentual": 89.5,
@@ -7564,7 +7564,7 @@
       "id": "REV-011",
       "item": "Devolver a troca de modelo (\"Por dia da semana\" / \"Por estrutura\") ao menu do plano no protótipo `TreinosPlano` (estado `acoesPlano`), como pede o RF-SAU-TREINO-010 C08",
       "falta": "A r31 tirou o item do menu; a DEC-811 o manteve no web e aceitou a captura como exceção",
-      "estado": "Próxima rodada do 03 (`REVISAO`)",
+      "estado": "**Concluída.** Decidida na r33 do 03 (2026-12-20, Guilherme): volta ao protótipo. Corrigido em 2026-12-23 (DIV-530), sem as exceções da DEC-811",
       "retomar": ""
     }
   ],

@@ -74,6 +74,11 @@ export class Work {
       .filter((doc) => memberId === undefined || doc.memberId === memberId);
   }
 
+  /** Documents of a kind as they were read, before the rule changed them. */
+  before<K extends DocKind>(kind: K): DocMap[K][] {
+    return [...this.#read.values()].filter((doc): doc is DocMap[K] => doc.kind === kind);
+  }
+
   put(doc: AnyDoc): void {
     const key = keyOf(doc.kind, doc.id);
     this.#deletes.delete(key);

@@ -140,12 +140,28 @@ public struct MfpSearchField: View {
 /// `mfp-step-progress`: um traço por etapa (feita em `success-fg`, atual de 6 pt em `action-primary`, pulada tracejada),
 /// alvo de toque de 24 pt de altura, legenda 12/500 embaixo.
 public struct MfpStepProgress: View {
-    public enum Step: Sendable { case done, current, pending, skipped }
+    /// `--partial`: com registro e não concluído (metade `success-fg`, metade trilho).
+    public enum Step: Sendable { case done, current, pending, skipped, partial }
+    /// `.ex-nav`: "Exercício anterior" e "Próximo exercício" dos dois lados do rótulo, sem gesto (RF-SAU-EXECUCAO-005 C05).
+    public struct Nav {
+        let previous: String, next: String
+        let onPrevious: (() -> Void)?, onNext: (() -> Void)?
+        public init(previous: String, next: String, onPrevious: (() -> Void)?, onNext: (() -> Void)?) {
+            self.previous = previous; self.next = next; self.onPrevious = onPrevious; self.onNext = onNext
+        }
+    }
+    /// `--summary`: a última página, o resumo da sessão (24 pt, contornada); o toque chama `onSelect(steps.count)`.
+    public struct Summary {
+        let label: String, current: Bool, enabled: Bool
+        public init(label: String, current: Bool, enabled: Bool) { self.label = label; self.current = current; self.enabled = enabled }
+    }
     let steps: [(Step, String)]
     let label: String
+    let nav: Nav?
+    let summary: Summary?
     let onSelect: (Int) -> Void
-    public init(steps: [(Step, String)], label: String, onSelect: @escaping (Int) -> Void = { _ in }) {
-        self.steps = steps; self.label = label; self.onSelect = onSelect
+    public init(steps: [(Step, String)], label: String, nav: Nav? = nil, summary: Summary? = nil, onSelect: @escaping (Int) -> Void = { _ in }) {
+        self.steps = steps; self.label = label; self.nav = nav; self.summary = summary; self.onSelect = onSelect
     }
     public var body: some View {
         VStack(alignment: .leading, spacing: 2) {
@@ -155,15 +171,57 @@ public struct MfpStepProgress: View {
                         .buttonStyle(.plain)
                         .accessibilityLabel(s.1)
                 }
+                if let summary {
+                    Button { onSelect(steps.count) } label: {
+                        Group {
+                            if summary.current { Capsule().fill(MfpColor.actionPrimaryBg).frame(height: 6) }
+                            else { Capsule().strokeBorder(MfpColor.borderStrong, lineWidth: 1).frame(height: 6) }
+                        }
+                        .frame(width: 24).frame(minHeight: 24).contentShape(.rect)
+                    }
+                    .buttonStyle(.plain)
+                    .disabled(!summary.enabled)
+                    .accessibilityLabel(summary.label)
+                }
             }
-            Text(label).font(MfpFont.sans(12, .caption, .medium)).foregroundStyle(MfpColor.textSecondary)
+            if let nav {
+                HStack(spacing: 4) {
+                    arrow("M15 6l-6 6 6 6", nav.previous, nav.onPrevious)
+                    Text(label).font(MfpFont.sans(12, .caption, .medium)).foregroundStyle(MfpColor.textSecondary)
+                        .frame(maxWidth: .infinity)
+                    arrow("M9 6l6 6-6 6", nav.next, nav.onNext)
+                }
+            } else {
+                Text(label).font(MfpFont.sans(12, .caption, .medium)).foregroundStyle(MfpColor.textSecondary)
+            }
         }
+    }
+    private func arrow(_ glyph: String, _ label: String, _ action: (() -> Void)?) -> some View {
+        // Sem destino (o primeiro exercício), a seta fica desabilitada mas sem o fundo do IconButton desabilitado,
+        // como no StepProgress do protótipo (ExecucaoTreino `pesoCorporal`).
+        Group {
+            if let action {
+                Button { action() } label: { MfpStrokeIcon(glyph) }.buttonStyle(.mfpIcon())
+            } else {
+                Button {} label: { MfpStrokeIcon(glyph) }
+                    .buttonStyle(.plain)
+                    .foregroundStyle(MfpColor.textPrimary)
+                    .frame(width: 44, height: 44)
+                    .disabled(true)
+            }
+        }
+        .opacity(action == nil ? 0.4 : 1)
+        .accessibilityLabel(label)
     }
     @ViewBuilder private func bar(_ s: Step) -> some View {
         switch s {
         case .done: Capsule().fill(MfpColor.successFg).frame(height: 4)
         case .current: Capsule().fill(MfpColor.actionPrimaryBg).frame(height: 6)
         case .pending: Capsule().fill(MfpColor.progressTrack).frame(height: 4)
+        case .partial:
+            Capsule().fill(MfpColor.progressTrack).frame(height: 4).overlay(alignment: .leading) {
+                GeometryReader { g in Rectangle().fill(MfpColor.successFg).frame(width: g.size.width / 2) }
+            }.clipShape(.capsule)
         case .skipped:
             Capsule().fill(.clear).frame(height: 4).overlay {
                 GeometryReader { g in
@@ -180,6 +238,21 @@ public struct MfpStepProgress: View {
 /// com a barra de 4 pt à esquerda e os valores em campos; a feita com o check em `success`.
 public struct MfpSetRow: View {
     public enum State: Sendable { case done, current, pending }
+    /// The fields of the current row, typed by the person (RF-SAU-EXECUCAO-002). The number pads have no return key, so
+    /// `submitLabel` stands on the keyboard and runs `onSubmit`, the main action of the row (Field, "Envio pelo teclado").
+    public struct Editor {
+        let load: Binding<String>?
+        let reps: Binding<String>
+        let focus: FocusState<MfpSetField?>.Binding
+        let decimalReps: Bool
+        let submitLabel: String
+        let onSubmit: () -> Void
+        public init(load: Binding<String>?, reps: Binding<String>, focus: FocusState<MfpSetField?>.Binding, decimalReps: Bool = false,
+                    submitLabel: String, onSubmit: @escaping () -> Void) {
+            self.load = load; self.reps = reps; self.focus = focus; self.decimalReps = decimalReps
+            self.submitLabel = submitLabel; self.onSubmit = onSubmit
+        }
+    }
     let index: Int
     let state: State
     let load: String?
@@ -190,17 +263,18 @@ public struct MfpSetRow: View {
     let loadLabel: String
     let repsLabel: String
     let onCheck: () -> Void
+    let editor: Editor?
     public init(index: Int, state: State, load: String?, reps: String, hint: String? = nil, recordLabel: String? = nil,
-                checkLabel: String, loadLabel: String = "", repsLabel: String = "", onCheck: @escaping () -> Void) {
+                checkLabel: String, loadLabel: String = "", repsLabel: String = "", editor: Editor? = nil, onCheck: @escaping () -> Void) {
         self.index = index; self.state = state; self.load = load; self.reps = reps; self.hint = hint; self.recordLabel = recordLabel
-        self.checkLabel = checkLabel; self.loadLabel = loadLabel; self.repsLabel = repsLabel; self.onCheck = onCheck
+        self.checkLabel = checkLabel; self.loadLabel = loadLabel; self.repsLabel = repsLabel; self.onCheck = onCheck; self.editor = editor
     }
 
     public var body: some View {
         HStack(spacing: 8) {
             Text("\(index)").font(MfpFont.sans(15, .subheadline, .bold)).foregroundStyle(MfpColor.textPrimary).frame(width: 44, alignment: .leading)
-            if let load { cell(load, hint: hint, label: loadLabel, record: nil) }
-            cell(reps, hint: nil, label: repsLabel, record: recordLabel)
+            if let load { cell(load, hint: hint, label: loadLabel, record: nil, field: .load) }
+            cell(reps, hint: nil, label: repsLabel, record: recordLabel, field: .reps)
             Button(action: onCheck) {
                 MfpStrokeIcon(MfpGlyph.check, size: 22)
                     .foregroundStyle(state == .done ? MfpColor.successFg : state == .current ? MfpColor.actionPrimaryBg : MfpColor.textDisabled)
@@ -221,9 +295,12 @@ public struct MfpSetRow: View {
         .overlay(alignment: .top) { Rectangle().fill(MfpColor.borderDefault).frame(height: 1) }
     }
 
-    private func cell(_ value: String, hint: String?, label: String, record: String?) -> some View {
+    private func cell(_ value: String, hint: String?, label: String, record: String?, field: MfpSetField) -> some View {
         VStack(alignment: .leading, spacing: 2) {
-            if state == .current {
+            if state == .current, let editor, let text = field == .load ? editor.load : editor.reps {
+                SetInput(text: text, field: field, focus: editor.focus, decimal: field == .load || editor.decimalReps, label: label,
+                         submitLabel: editor.submitLabel, onSubmit: editor.onSubmit)
+            } else if state == .current {
                 Text(value).font(MfpFont.sans(20, .title3, .semibold)).monospacedDigit().foregroundStyle(MfpColor.textPrimary)
                     .padding(.horizontal, 8).frame(maxWidth: 96, minHeight: 40, alignment: .leading)
                     .background(MfpColor.bgSurface, in: .rect(cornerRadius: MfpRadius.sm))
@@ -244,6 +321,38 @@ public struct MfpSetRow: View {
     }
 }
 
+/// The fields of the current set row.
+public enum MfpSetField: Hashable, Sendable { case load, reps }
+
+/// A value of the current set, typed with the number pad; the bar over it sends the set.
+private struct SetInput: View {
+    @Binding var text: String
+    let field: MfpSetField
+    let focus: FocusState<MfpSetField?>.Binding
+    let decimal: Bool
+    let label: String
+    let submitLabel: String
+    let onSubmit: () -> Void
+
+    var body: some View {
+        TextField("", text: $text)
+            .font(MfpFont.sans(20, .title3, .semibold)).monospacedDigit().foregroundStyle(MfpColor.textPrimary)
+            #if os(iOS)
+            .keyboardType(decimal ? .decimalPad : .numberPad)
+            #endif
+            .submitLabel(.done)
+            .onSubmit(onSubmit)
+            .focused(focus, equals: field)
+            .padding(.horizontal, 8).frame(maxWidth: 96, minHeight: 40, alignment: .leading)
+            .background(MfpColor.bgSurface, in: .rect(cornerRadius: MfpRadius.sm))
+            .overlay(RoundedRectangle(cornerRadius: MfpRadius.sm)
+                .strokeBorder(focus.wrappedValue == field ? MfpColor.borderFocus : MfpColor.borderControl, lineWidth: focus.wrappedValue == field ? 2 : 1.5))
+            .accessibilityLabel(label)
+            .mfpKeptInView(focus.wrappedValue == field)
+            .mfpNumberPadAction(submitLabel, on: focus.wrappedValue == field, action: onSubmit)
+    }
+}
+
 // MARK: - RestTimer
 
 /// `mfp-rest-timer`: painel de descanso acima da ActionDock (marca), com −/+ e a trilha; `done` em `success`.
@@ -252,7 +361,11 @@ public struct MfpRestTimer: View {
         public let text: String
         public let label: String
         public let action: () -> Void
-        public init(text: String, label: String, action: @escaping () -> Void) { self.text = text; self.label = label; self.action = action }
+        /// Ícone de traço 24 × 24 das ações de baixo (`__action`).
+        public let icon: String?
+        public init(text: String, label: String, icon: String? = nil, action: @escaping () -> Void) {
+            self.text = text; self.label = label; self.icon = icon; self.action = action
+        }
     }
     let title: String
     let time: String
@@ -265,9 +378,13 @@ public struct MfpRestTimer: View {
     /// One line with the time and this button, while the keyboard is open (RN-APP-TELA-003). The count goes on.
     let oneLine: Bool
     let skip: Adjust?
+    /// `--paused`: o tempo parado e mais claro.
+    let paused: Bool
+    /// `__actions`: "Pausar" ou "Retomar" e "Usar {tempo} sempre", embaixo da barra.
+    let actions: [Adjust]
     public init(title: String, time: String, next: String, progress: Double, done: Bool, minus: Adjust?, plus: Adjust?, accessibilityText: String,
-                oneLine: Bool = false, skip: Adjust? = nil) {
-        self.oneLine = oneLine; self.skip = skip
+                oneLine: Bool = false, skip: Adjust? = nil, paused: Bool = false, actions: [Adjust] = []) {
+        self.oneLine = oneLine; self.skip = skip; self.paused = paused; self.actions = actions
         self.title = title; self.time = time; self.next = next; self.progress = progress; self.done = done
         self.minus = minus; self.plus = plus; self.accessibilityText = accessibilityText
     }
@@ -301,6 +418,7 @@ public struct MfpRestTimer: View {
                     Text(title.uppercased()).font(MfpFont.sans(12, .caption, .semibold)).tracking(0.96).opacity(0.85)
                         .mfpLineHeight(1.3, size: 12)
                     Text(time).font(MfpFont.serif(48, .largeTitle)).monospacedDigit().mfpLineHeight(1.05, size: 48, serif: true)
+                        .opacity(paused ? 0.7 : 1)
                     Text(next).font(MfpFont.sans(13, .footnote)).opacity(0.9).mfpLineHeight(1.3, size: 13).padding(.top, 2)
                 }
                 .frame(maxWidth: .infinity)
@@ -313,6 +431,10 @@ public struct MfpRestTimer: View {
                         .clipShape(.capsule)
                 }
                 .frame(height: 4)
+                if !actions.isEmpty {
+                    HStack(spacing: MfpSpace.s2) { ForEach(actions.indices, id: \.self) { action(actions[$0]) } }
+                        .frame(maxWidth: .infinity)
+                }
             }
         }
         .foregroundStyle(done ? MfpColor.successFg : MfpColor.textOnBrand)
@@ -322,6 +444,21 @@ public struct MfpRestTimer: View {
         .accessibilityElement(children: .contain)
         .accessibilityLabel(accessibilityText)
     }
+    /// `__action`: pílula de 48 com fundo branco a 16 %, 700 14 e ícone de 18.
+    private func action(_ a: Adjust) -> some View {
+        Button(action: a.action) {
+            HStack(spacing: 6) {
+                if let icon = a.icon { MfpStrokeIcon(icon, size: 18) }
+                Text(a.text).font(MfpFont.sans(14, .subheadline, .bold))
+            }
+            .padding(.horizontal, 16).frame(minHeight: 48)
+            .background(Color.white.opacity(0.16), in: .capsule)
+            .contentShape(.capsule)
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(a.label)
+    }
+
     private func adjust(_ a: Adjust, height: CGFloat = 48) -> some View {
         Button(action: a.action) {
             Text(a.text).font(MfpFont.sans(15, .subheadline, .bold))

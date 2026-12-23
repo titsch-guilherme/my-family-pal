@@ -104,4 +104,14 @@ import MFPTesting
         #expect(await alerts.requestNotifications())
         #expect(await alerts.notificationsDecided())
     }
+
+    @Test("[RF-SAU-EXECUCAO-004] \"Agora não\" não pergunta de novo")
+    func declined() async {
+        let key = "test.declined.\(UUID().uuidString)"
+        defer { UserDefaults.standard.removeObject(forKey: key) }
+        let alerts = LiveActivityRestAlerts(notifier: RecordingNotifier(decided: false), presenter: RecordingActivityPresenter(), declinedKey: key)
+        #expect(await alerts.notificationsDecided() == false)
+        await alerts.declineNotifications()
+        #expect(await alerts.notificationsDecided())
+    }
 }
