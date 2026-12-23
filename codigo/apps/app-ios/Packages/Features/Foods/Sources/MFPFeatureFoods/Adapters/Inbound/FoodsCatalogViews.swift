@@ -22,7 +22,7 @@ struct FoodsListView: View {
         FoodsPage(title: T.foodsTitle, large: true, sectionNav: sectionNav,
                   fab: canEdit && s?.emptyFamily == false ? (T.nutritionAdd, onCreate) : nil, snackbar: snackbar) {
             switch model.state {
-            case .loading: FoodsLoading()
+            case .loading: FoodsLoading(shape: .list)
             case .failed: FoodsLoadError { Task { await model.retry() } }
             case .ready(let s): body(s)
             }
@@ -45,7 +45,7 @@ struct FoodsListView: View {
             .accessibilityLabel(T.foodsCategory)
         }
         switch s.results {
-        case .loading: FoodsLoading()
+        case .loading: FoodsLoading(shape: .list)
         case .failed: FoodsLoadError { Task { await model.retry() } }
         case .ready(let r):
             if s.emptyFamily {

@@ -113,11 +113,44 @@ struct FoodsDock: View {
     }
 }
 
+/// The first load (RN-APP-DADOS-007, DAD-01): after 300 ms, the shape of the screen's content with the Skeleton, as the
+/// table "Esqueleto por tela" of the 00 asks for the 02: the diary's summary block and four groups of lines, the list's
+/// lines, and the detail's title, nutrients block and lines.
 struct FoodsLoading: View {
+    enum Shape { case diary, list, detail }
+    var shape: Shape = .detail
+
     var body: some View {
-        ProgressView().controlSize(.large).tint(MfpColor.actionPrimaryBg)
-            .frame(maxWidth: .infinity).padding(.vertical, 48)
-            .accessibilityLabel(T.commonLoading)
+        MfpFirstLoad {
+            MfpSkeleton(label: T.commonLoading) {
+                switch shape {
+                case .diary:
+                    MfpSkeletonShapeView(.block)
+                    ForEach(0..<4, id: \.self) { _ in
+                        VStack(alignment: .leading, spacing: MfpSpace.s2) {
+                            MfpSkeletonShapeView(.title)
+                            MfpSkeletonShapeView(.text)
+                            MfpSkeletonShapeView(.textSmall)
+                        }
+                        .padding(.vertical, MfpSpace.s2)
+                    }
+                case .list:
+                    ForEach(0..<6, id: \.self) { _ in line }
+                case .detail:
+                    MfpSkeletonShapeView(.title)
+                    MfpSkeletonShapeView(.block)
+                    ForEach(0..<4, id: \.self) { _ in line }
+                }
+            }
+        }
+    }
+
+    private var line: some View {
+        VStack(alignment: .leading, spacing: MfpSpace.s2) {
+            MfpSkeletonShapeView(.text)
+            MfpSkeletonShapeView(.textSmall)
+        }
+        .padding(.vertical, MfpSpace.s2)
     }
 }
 

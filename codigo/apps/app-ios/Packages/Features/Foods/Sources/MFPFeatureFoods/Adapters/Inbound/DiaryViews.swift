@@ -44,7 +44,7 @@ struct DiaryDayView: View {
         FoodsPage(title: T.navDiary, overline: other.map { "\(T.navNutrition) · \($0)" }, large: true, onMore: day == nil ? nil : { moreOpen = true }, sectionNav: sectionNav,
                   fab: day?.canLog == true && day?.diary.value != nil ? (T.nutritionAdd, { addOpen = true }) : nil, snackbar: snackbar) {
             switch model.state {
-            case .loading: FoodsLoading()
+            case .loading: FoodsLoading(shape: .diary)
             case .failed: FoodsLoadError { Task { await model.retry() } }
             case .ready(let d): DiaryDayContent(model: model, day: d, navigator: navigator, onNavigate: onNavigate,
                                                 onOpen: { itemOpen = $0 }, onCopy: { copy($0) }, onPickDate: { pickDate = true },
@@ -239,7 +239,7 @@ private struct DiaryDayContent: View {
         }
         DayNavigation(day: day, onPickDate: onPickDate) { d in Task { await model.go(date: d) } }
         switch day.diary {
-        case .loading: FoodsLoading()
+        case .loading: FoodsLoading(shape: .diary)
         case .failed: FoodsLoadError { Task { await model.retry() } }
         case .ready(let d):
             if day.future && d.plannedMeals.isEmpty {
