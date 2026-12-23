@@ -21,7 +21,7 @@ const SPOKEN_REST_STEP = 15;
 
 const minutesText = (n: number): string => (n === 1 ? t.workouts.sessionBarMinute : t.workouts.sessionBarMinutes(n));
 
-/** Whose workouts the person continues: their own first, then the ones of the dependents they are responsible for. */
+/** Whose workouts may be the person's to continue: their own first, then the dependents'. */
 const followed = (hh: Household): ReadonlyArray<Member> =>
   hh.members.filter((m) => m.memberId === hh.viewerMemberId || (hh.viewerKind !== 'dependent' && leadsDependent(hh, m))).sort((a, b) => Number(b.memberId === hh.viewerMemberId) - Number(a.memberId === hh.viewerMemberId));
 
@@ -37,7 +37,8 @@ function Bar() {
   const reads = useQueries({
     queries: members.map((m) => ({ queryKey: keys.session(m.memberId), queryFn: ({ signal }: { signal: AbortSignal }) => uc.getActiveSession(m.memberId, { signal }), staleTime: FRESH_MS })),
   });
-  const at = reads.findIndex((r) => r.data);
+  // A dependent's workout is theirs only when they lead it: another guardian, or the dependent, may be the one in it (C06).
+  const at = reads.findIndex((r, i) => r.data && (members[i]?.memberId === household?.viewerMemberId || r.data.recordedBy === household?.viewerMemberId));
   const session = reads[at]?.data;
   const member = members[at];
   useTick(!!session && !session.pausedAt);
@@ -45,7 +46,8 @@ function Bar() {
 
   const now = uc.now();
   const elapsed = elapsedMs(session, now);
-  const restLeft = session.rest && !session.pausedAt ? Math.ceil(restLeftMs(session.rest, now) / 1000) : 0;
+  // With only the rest paused, the workout's clock goes on (RN-SAU-EXECUCAO-014) and is what the card shows.
+  const restLeft = session.rest && !session.rest.paused && !session.pausedAt ? Math.ceil(restLeftMs(session.rest, now) / 1000) : 0;
   const variant = session.pausedAt ? 'paused' : restLeft > 0 ? 'rest' : 'running';
   const workout = session.workoutName ?? t.workouts.freeWorkout;
   const total = session.exercises.length;

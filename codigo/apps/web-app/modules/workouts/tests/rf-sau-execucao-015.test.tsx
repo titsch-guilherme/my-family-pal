@@ -6,7 +6,7 @@ import { WebRuntimeProvider } from '@mfp/web-runtime/react';
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter, useLocation } from 'react-router';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { GUILHERME, NOW, THEO } from '../src/adapters/outbound/fake-household.ts';
+import { GUILHERME, MARINA, NOW, THEO } from '../src/adapters/outbound/fake-household.ts';
 import { forgetEndedSessions } from '../src/application/session-use-cases.ts';
 import { createFakeWorkouts, type FakeWorkouts } from '../src/di/local-adapters.local.ts';
 import { WorkoutsDependenciesProvider } from '../src/di/workouts-dependencies.tsx';
@@ -87,6 +87,16 @@ describe('RF-SAU-EXECUCAO-015', () => {
     await waitFor(() => expect(bar.textContent).toContain('12:50 · Exercício 3 de 7'));
   });
 
+  it('[RF-SAU-EXECUCAO-015] C03 com só o descanso pausado, o cartão mostra o tempo do treino, que segue correndo', async () => {
+    await renderBar('treinoDescanso', '/home', (fake) => {
+      const s = fake.state.session.sessions.get(GUILHERME)!;
+      fake.state.session.sessions.set(GUILHERME, { ...s, rest: { ...s.rest!, paused: { leftMs: 45_000, by: 'rest' } } });
+    });
+    const bar = await card();
+    expect(bar.className).not.toContain('mfp-session-bar--rest');
+    expect(bar.textContent).toContain('12:04 · Exercício 3 de 7');
+  });
+
   it('[RF-SAU-EXECUCAO-015] C04 Pausado', async () => {
     await renderBar('treinoPausado');
     const bar = await card();
@@ -108,6 +118,16 @@ describe('RF-SAU-EXECUCAO-015', () => {
     await renderBar('treinoEmAndamento', '/home', (fake) => void fake.state.session.sessions.set(THEO, theo));
     expect((await card()).textContent).toContain('Puxar 1');
     expect(screen.getAllByRole('link')).toHaveLength(1);
+  });
+
+  it('[RF-SAU-EXECUCAO-015] C06 o treino do dependente que outra pessoa conduz não aparece', async () => {
+    const { reads } = await renderBar('treinoDoTheo', '/home', (fake) => {
+      const s = fake.state.session.sessions.get(THEO)!;
+      fake.state.session.sessions.set(THEO, { ...s, recordedBy: MARINA });
+    });
+    await waitFor(() => expect(reads).toHaveBeenCalledTimes(2));
+    await act(async () => {});
+    expect(screen.queryByRole('link')).toBeNull();
   });
 
   it('[RF-SAU-EXECUCAO-015] C07 Leitor de tela', async () => {
