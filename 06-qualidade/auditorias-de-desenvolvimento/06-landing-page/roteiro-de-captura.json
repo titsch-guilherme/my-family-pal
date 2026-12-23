@@ -48,7 +48,11 @@
         "RF-LND-COOKIES-001",
         "RF-LND-COOKIES-002"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-LND-COOKIES-001:C01",
+        "RF-LND-COOKIES-001:C02",
+        "RF-LND-COOKIES-002:C01"
+      ],
       "descricao": "Primeira visita: aviso de cookies aberto",
       "plataformas": [
         "web"
@@ -94,11 +98,16 @@
       "tela": "LandingInicio",
       "estado": "recusado",
       "rfs": [
+        "RF-LND-COOKIES-001",
+        "RF-LND-COOKIES-002",
         "RF-LND-COOKIES-003",
         "RF-LND-COOKIES-006"
       ],
-      "criterios": [],
-      "descricao": "Página completa depois de recusar a medição",
+      "criterios": [
+        "RF-LND-COOKIES-001:C03",
+        "RF-LND-COOKIES-002:C02"
+      ],
+      "descricao": "Página completa depois de recusar a medição, aberta de novo: sem aviso",
       "plataformas": [
         "web"
       ],
@@ -107,6 +116,71 @@
         "tamanhos": [
           "compact",
           "large"
+        ],
+        "passos": [
+          {
+            "ir": "/pt-br/"
+          }
+        ]
+      }
+    },
+    {
+      "id": "inicio-aceito",
+      "tela": "LandingInicio",
+      "estado": "lista-de-espera",
+      "rfs": [
+        "RF-LND-COOKIES-001",
+        "RF-LND-COOKIES-002"
+      ],
+      "criterios": [
+        "RF-LND-COOKIES-001:C03",
+        "RF-LND-COOKIES-002:C03"
+      ],
+      "descricao": "Página completa depois de aceitar a medição, aberta de novo: sem aviso",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "/pt-br/",
+        "tamanhos": [
+          "compact",
+          "large"
+        ],
+        "cookies": "aceitar",
+        "passos": [
+          {
+            "ir": "/pt-br/"
+          }
+        ]
+      }
+    },
+    {
+      "id": "recursos-consentimento",
+      "tela": "LandingRecursos",
+      "estado": "consentimento",
+      "rfs": [
+        "RF-LND-COOKIES-001",
+        "RF-LND-COOKIES-002"
+      ],
+      "criterios": [
+        "RF-LND-COOKIES-001:C02",
+        "RF-LND-COOKIES-002:C04"
+      ],
+      "descricao": "Navegou sem responder ao aviso: ele volta na próxima página",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "/pt-br/",
+        "tamanhos": [
+          "compact",
+          "large"
+        ],
+        "cookies": "manter",
+        "passos": [
+          {
+            "ir": "/pt-br/features/"
+          }
         ]
       }
     },
@@ -348,7 +422,7 @@
         "web"
       ],
       "web": {
-        "rota": "/pt-br/waitlist/leave/#t=token-qualquer",
+        "rota": "/pt-br/waitlist/leave/#t=local-leave-token-00000001",
         "tamanhos": [
           "compact",
           "large"
