@@ -326,6 +326,20 @@
    "motivo": "Recusa de chamada ou de autorização pelo servidor, sem tela. Provado por teste do mcp-membros e teste negativo de autorização."
   },
   {
+   "rf": "RF-IA-MCP-002",
+   "criterios": [
+    "C08"
+   ],
+   "motivo": "Conteúdo do token, sem tela. Provado por teste do gatilho de geração do token no servico-identidade-familia e conferência de um token real em dev."
+  },
+  {
+   "rf": "RF-IA-MCP-002",
+   "criterios": [
+    "C09"
+   ],
+   "motivo": "O login acontece na página do navegador, fora do app. Provado por teste do servico-identidade-familia e do mcp-membros."
+  },
+  {
    "rf": "RF-IA-MCP-003",
    "criterios": [
     "C02"

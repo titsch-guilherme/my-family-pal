@@ -15,11 +15,11 @@ Tudo o que `mcp-membros` precisa implementar neste módulo, na ordem sugerida. P
 
 | # | RF | Título | Spec | Status | Prontidão | Responsável |
 |---|---|---|---|---|---|---|
-| 1 | RF-IA-MCP-001 | Só o membro liberado usa o MCP | [spec](../acesso-por-mcp/RF-IA-MCP-001/mcp-membros.md) | a fazer | bloqueada |  |
-| 2 | RF-IA-MCP-002 | Conectar um cliente de IA com a conta do app | [spec](../acesso-por-mcp/RF-IA-MCP-002/mcp-membros.md) | a fazer | bloqueada |  |
+| 1 | RF-IA-MCP-001 | Só o membro liberado usa o MCP | [spec](../acesso-por-mcp/RF-IA-MCP-001/mcp-membros.md) | a fazer | pronta |  |
+| 2 | RF-IA-MCP-002 | Conectar um cliente de IA com a conta do app | [spec](../acesso-por-mcp/RF-IA-MCP-002/mcp-membros.md) | a fazer | pronta |  |
 | 3 | RF-IA-MCP-003 | Aviso e aceite antes de conectar | [spec](../acesso-por-mcp/RF-IA-MCP-003/mcp-membros.md) | a fazer | pronta |  |
 | 4 | RF-IA-MCP-004 | As mesmas ferramentas do assistente, com as permissões da pessoa | [spec](../acesso-por-mcp/RF-IA-MCP-004/mcp-membros.md) | a fazer | pronta |  |
 | 5 | RF-IA-MCP-005 | Prévia e confirmação, e ações que ficam só no app | [spec](../acesso-por-mcp/RF-IA-MCP-005/mcp-membros.md) | a fazer | pronta |  |
 | 6 | RF-IA-MCP-006 | O que foi feito por MCP aparece em "Ações do assistente" | [spec](../acesso-por-mcp/RF-IA-MCP-006/mcp-membros.md) | a fazer | pronta |  |
-| 7 | RF-IA-MCP-007 | Ver e desconectar os clientes conectados | [spec](../acesso-por-mcp/RF-IA-MCP-007/mcp-membros.md) | a fazer | bloqueada |  |
+| 7 | RF-IA-MCP-007 | Ver e desconectar os clientes conectados | [spec](../acesso-por-mcp/RF-IA-MCP-007/mcp-membros.md) | a fazer | pronta |  |
 | 8 | RF-IA-MCP-008 | Erros, limites e conteúdo para o cliente | [spec](../acesso-por-mcp/RF-IA-MCP-008/mcp-membros.md) | a fazer | pronta |  |

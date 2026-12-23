@@ -47,11 +47,11 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 
 | # | RF | Título | Spec | Status | Prontidão | Responsável |
 |---|---|---|---|---|---|---|
-| 1 | RF-IA-MCP-001 | Só o membro liberado usa o MCP | [spec](../acesso-por-mcp/RF-IA-MCP-001/web-app.md) | a fazer | bloqueada |  |
-| 2 | RF-IA-MCP-002 | Conectar um cliente de IA com a conta do app | [spec](../acesso-por-mcp/RF-IA-MCP-002/web-app.md) | a fazer | bloqueada |  |
+| 1 | RF-IA-MCP-001 | Só o membro liberado usa o MCP | [spec](../acesso-por-mcp/RF-IA-MCP-001/web-app.md) | a fazer | pronta |  |
+| 2 | RF-IA-MCP-002 | Conectar um cliente de IA com a conta do app | [spec](../acesso-por-mcp/RF-IA-MCP-002/web-app.md) | a fazer | pronta |  |
 | 3 | RF-IA-MCP-003 | Aviso e aceite antes de conectar | [spec](../acesso-por-mcp/RF-IA-MCP-003/web-app.md) | a fazer | pronta |  |
 | 4 | RF-IA-MCP-006 | O que foi feito por MCP aparece em "Ações do assistente" | [spec](../acesso-por-mcp/RF-IA-MCP-006/web-app.md) | a fazer | pronta |  |
-| 5 | RF-IA-MCP-007 | Ver e desconectar os clientes conectados | [spec](../acesso-por-mcp/RF-IA-MCP-007/web-app.md) | a fazer | bloqueada |  |
+| 5 | RF-IA-MCP-007 | Ver e desconectar os clientes conectados | [spec](../acesso-por-mcp/RF-IA-MCP-007/web-app.md) | a fazer | pronta |  |
 | 6 | RF-IA-TREINO-001 | Entrar e sair do modo treino | [spec](../acompanhamento-de-treino/RF-IA-TREINO-001/web-app.md) | a fazer | pronta |  |
 | 7 | RF-IA-TREINO-002 | Painel do treino em andamento | [spec](../acompanhamento-de-treino/RF-IA-TREINO-002/web-app.md) | a fazer | pronta |  |
 | 8 | RF-IA-TREINO-003 | Registrar a série por toque, por fala ou por texto | [spec](../acompanhamento-de-treino/RF-IA-TREINO-003/web-app.md) | a fazer | pronta |  |

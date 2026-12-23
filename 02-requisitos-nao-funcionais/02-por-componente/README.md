@@ -17,7 +17,7 @@ RNF específicos de cada componente. Um `README.md` por componente, com tabela d
 | [web-app](web-app/README.md) | `RNF-WEB` | `my-family-pal.com/app`, Core Web Vitals, SPA estática |
 | [web-admin-app](web-admin-app/README.md) | `RNF-ADMIN` | `admin.my-family-pal.com`, MFA com passkey, acesso restrito, API de gestão |
 | [mcp-backoffice](mcp-backoffice/README.md) | `RNF-MCPBKO` | Servidor MCP do backoffice: token do operador, paridade, confirmação em duas etapas (proposto, 2026-12-13) |
-| [mcp-membros](mcp-membros/README.md) | `RNF-MCPMEM` | Servidor MCP para membros: liberação individual, token próprio, aceite, confirmação (proposto, 2026-12-22) |
+| [mcp-membros](mcp-membros/README.md) | `RNF-MCPMEM` | Servidor MCP para membros: liberação individual, token próprio, aceite, confirmação (aprovado, 2026-12-23) |
 | [landing-page](landing-page/README.md) | `RNF-LANDING` | SEO, LCP, acessibilidade, pré-renderização |
 | [api-agente](api-agente/README.md) | `RNF-AGENTE` | Capacidades do usuário, confirmação, custo/tokens, [segurança do agente](api-agente/seguranca-do-agente/README.md) |
 | [servicos-cqrs](servicos-cqrs/README.md) | `RNF-CQRS` | Latência, idempotência, consistência eventual, autorização |

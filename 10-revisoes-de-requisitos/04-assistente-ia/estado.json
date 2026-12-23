@@ -1,6 +1,6 @@
 {
   "modulo": "04-assistente-ia",
-  "atualizado": "2026-12-22T21:06:32",
+  "atualizado": "2026-12-22T21:14:45",
   "itens": {
     "MOD:04-assistente-ia": {
       "tipo": "MOD",
@@ -774,6 +774,20 @@
           "hash": "bc492838e9762d33",
           "hash_anterior": "ab8f85663bb1cd3f",
           "feedback": "correção mecânica (DEC-944: a pessoa liberada vê a entrada Conectar outra IA em Conversas); DIV-361"
+        },
+        {
+          "rodada": "2026-12-22-r09",
+          "data": "2026-12-22",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-948: os cenários novos não aparecem nessas telas",
+          "divergencias": [
+            "DIV-366"
+          ],
+          "hash": "bc492838e9762d33",
+          "hash_anterior": "bc492838e9762d33",
+          "feedback": "correção mecânica (DEC-948: os cenários novos não aparecem nessas telas); DIV-366"
         }
       ],
       "decisao": "aprovado",
@@ -784,7 +798,7 @@
       "hash": "bc492838e9762d33",
       "rfs_hash": {
         "RF-IA-CONVERSA-009": "cdf41bde8ad6adbb",
-        "RF-IA-MCP-002": "f9ab05a9d61da24b"
+        "RF-IA-MCP-002": "cc61b881c8181d60"
       }
     },
     "PQ:IA-P-20": {
@@ -3530,14 +3544,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "f9ab05a9d61da24b"
+        },
+        {
+          "rodada": "2026-12-22-r11",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "cc61b881c8181d60"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-22-r09",
-      "data": "2026-12-22",
+      "rodada": "2026-12-22-r11",
+      "data": "2026-12-23",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "f9ab05a9d61da24b"
+      "hash": "cc61b881c8181d60"
     },
     "RF:RF-IA-MCP-003": {
       "tipo": "RF",
@@ -3717,14 +3739,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "78d12e418ff40d75"
+        },
+        {
+          "rodada": "2026-12-22-r11",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "e24e5d14c9350431"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-22-r09",
-      "data": "2026-12-22",
+      "rodada": "2026-12-22-r11",
+      "data": "2026-12-23",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "78d12e418ff40d75"
+      "hash": "e24e5d14c9350431"
     },
     "CT:RF-IA-MCP-001": {
       "tipo": "CT",
@@ -3767,14 +3797,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "89a734393fdecff0"
+        },
+        {
+          "rodada": "2026-12-22-r11",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "1bd5e55f480fe53d"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-22-r08",
-      "data": "2026-12-22",
+      "rodada": "2026-12-22-r11",
+      "data": "2026-12-23",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "89a734393fdecff0"
+      "hash": "1bd5e55f480fe53d"
     },
     "CT:RF-IA-MCP-003": {
       "tipo": "CT",
@@ -3880,14 +3918,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "62e6c25b1e96de26"
+        },
+        {
+          "rodada": "2026-12-22-r11",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "bb206db4f3049878"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-22-r08",
-      "data": "2026-12-22",
+      "rodada": "2026-12-22-r11",
+      "data": "2026-12-23",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "62e6c25b1e96de26"
+      "hash": "bb206db4f3049878"
     },
     "CT:RF-IA-MCP-008": {
       "tipo": "CT",
@@ -3985,6 +4031,20 @@
           "hash": "554e67412b7b64c6",
           "hash_anterior": "08c5e4cac56581de",
           "feedback": "correção mecânica (DEC-944: telas aprovadas na r09, com os mesmos valores); DIV-363"
+        },
+        {
+          "rodada": "2026-12-22-r09",
+          "data": "2026-12-22",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-948: os cenários novos não aparecem nessas telas",
+          "divergencias": [
+            "DIV-366"
+          ],
+          "hash": "554e67412b7b64c6",
+          "hash_anterior": "554e67412b7b64c6",
+          "feedback": "correção mecânica (DEC-948: os cenários novos não aparecem nessas telas); DIV-366"
         }
       ],
       "decisao": "aprovado",
@@ -3995,10 +4055,80 @@
       "hash": "554e67412b7b64c6",
       "rfs_hash": {
         "RF-IA-MCP-001": "fe871fab7f48b13c",
-        "RF-IA-MCP-002": "f9ab05a9d61da24b",
+        "RF-IA-MCP-002": "cc61b881c8181d60",
         "RF-IA-MCP-003": "0113cc5b3647cd1b",
         "RF-IA-MCP-007": "648b61244c18e6c6"
       }
+    },
+    "PQ:IA-P-33": {
+      "tipo": "PQ",
+      "id": "IA-P-33",
+      "titulo": "Quem usa só e-mail e senha pode conectar um cliente ao MCP? A página de login das famílias mostra só o Google (PQ-425)",
+      "historico": [
+        {
+          "rodada": "2026-12-22-r11",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "d3bc6671253b946e"
+        },
+        {
+          "rodada": "2026-12-22-r11",
+          "data": "2026-12-22",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: a linha passou a registrar a decisão já aprovada na rodada",
+          "divergencias": [
+            "DIV-365"
+          ],
+          "hash": "379ad52c36a2874f",
+          "hash_anterior": "d3bc6671253b946e",
+          "feedback": "correção mecânica (DEC-054: a linha passou a registrar a decisão já aprovada na rodada); DIV-365"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-22-r11",
+      "data": "2026-12-23",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "379ad52c36a2874f"
+    },
+    "PQ:IA-P-34": {
+      "tipo": "PQ",
+      "id": "IA-P-34",
+      "titulo": "As 12 metas de segurança, privacidade, desempenho e custo do servidor MCP (`RNF-MCPMEM-*`) valem para o código?",
+      "historico": [
+        {
+          "rodada": "2026-12-22-r11",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "88dd50ce350141ef"
+        },
+        {
+          "rodada": "2026-12-22-r11",
+          "data": "2026-12-22",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: a linha passou a registrar a decisão já aprovada na rodada",
+          "divergencias": [
+            "DIV-365"
+          ],
+          "hash": "9d1f86f17157d77a",
+          "hash_anterior": "88dd50ce350141ef",
+          "feedback": "correção mecânica (DEC-054: a linha passou a registrar a decisão já aprovada na rodada); DIV-365"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-22-r11",
+      "data": "2026-12-23",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "9d1f86f17157d77a"
     }
   },
   "rodadas": [
@@ -4114,7 +4244,15 @@
       "rodada": "2026-12-22-r11",
       "gerada_em": "2026-12-22T21:06:31",
       "itens": 219,
-      "registrada_em": null
+      "registrada_em": "2026-12-22T21:12:58",
+      "revisor": "Guilherme",
+      "aprovados": 6,
+      "rejeitados": 0,
+      "pendentes": 0,
+      "propagado": {
+        "em": "2026-12-22T21:12:58",
+        "confirmado_por": "Guilherme, thread \"Continuar o MCP para membros no Air\", 2026-12-23 02:12 UTC (aprovado)"
+      }
     }
   ],
   "auditorias": [
@@ -4159,7 +4297,7 @@
     },
     {
       "data": "2026-12-22",
-      "gerado_em": "2026-12-22T21:03:07",
+      "gerado_em": "2026-12-22T21:14:45",
       "total_rf": 59,
       "prontos": 59,
       "percentual": 100.0,
@@ -4167,7 +4305,7 @@
       "arquivo": "2026-12-22-auditoria.html",
       "aprovados": {
         "MOD": 1,
-        "PQ": 32,
+        "PQ": 34,
         "RF": 59,
         "CAP": 9,
         "ART": 3,
