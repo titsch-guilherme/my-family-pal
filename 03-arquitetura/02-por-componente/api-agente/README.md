@@ -3,7 +3,7 @@ id: ARQ-COMP-API-AGENTE
 status: proposto
 deriva_de: [AGENTS.md, 01-requisitos-funcionais/04-assistente-ia, 02-requisitos-nao-funcionais/02-por-componente/api-agente/seguranca-do-agente, 03-arquitetura/01-sistema/09-modulos-e-camadas, ADR-0007, ADR-0016, ADR-0017, ADR-0024, ADR-0033, ADR-0072]
 afeta: [api-agente]
-atualizado: 2026-12-14
+atualizado: 2026-12-23
 ---
 
 # Arquitetura — `api-agente`
@@ -30,7 +30,7 @@ Servidor Fastify hexagonal, **app próprio e isolado** dos serviços CQRS: não 
 | `ports/` | LLM, ferramentas (contratos CQRS), conversas/memória, auditoria, validação de token |
 | `adapters/inbound/` | `http/`: Fastify (`/invocations`, `/ping`, streaming); roteia a ação lógica pelo campo `action` |
 | `adapters/outbound/` | `llm/` (Bedrock + Guardrails), `tools/`/`executor` HTTP (lista de hosts permitidos, token do usuário), DynamoDB `mfp-<env>-agente`, `auth/` (JWKS do Cognito) |
-| `main/` | `container.ts` (composition root), `server.ts` (`app.listen` na 8080) |
+| `main/` | `container.ts` (composition root), `runtime.ts` (entrada na AWS, `app.listen` na 8080), `server.ts` e `local.ts` (só local, ADR-0067) |
 
 Estrutura por responsabilidade (as pastas abaixo se distribuem nas camadas da tabela):
 
@@ -80,9 +80,13 @@ Os contratos estão em [`codigo/contratos/agent/`](../../../codigo/contratos/age
 
 No AgentCore Runtime todas chegam em `/invocations` (reescrita de path no CloudFront) e o servidor roteia pelo campo `action` do corpo; o `conversationId` é o identificador de sessão do runtime.
 
+Formato do corpo de `/invocations` (proposto com o código): `{ "action": "<Nome do contrato>", "input": { ... }, "idempotencyKey": "..." }`. `input` é o corpo do command ou os parâmetros da query, com o mesmo schema; `idempotencyKey` só vale quando o cabeçalho `Idempotency-Key` não chega ao runtime. A resposta é a mesma da rota `/agent/v1/...`.
+
 ## Autenticação e autorização
 
-- JWT validado **em código** em toda chamada, além do autorizador de entrada do runtime (defesa em profundidade).
+- JWT validado **em código** em toda chamada, além do autorizador de entrada do runtime (defesa em profundidade), com `aws-jwt-verify`. Falha ao buscar as chaves responde `503`, e não `401`, para não desconectar a pessoa.
+- O escopo `mfp-agent/chat` (ADR-0015) ainda não é emitido pelo pool: a cobrança liga por configuração (`REQUIRED_SCOPE`), junto com a infraestrutura do agente. Até lá valem emissor, tipo do token, cliente e validade.
+- Ver e apagar o histórico pede sessão, mas não família: quem saiu da família ou está com o assistente pausado continua podendo apagar as próprias conversas (`RN-IA-CONVERSA-010`, `RN-IA-CONVERSA-023`).
 - Para os serviços, o agente **repassa o access token do usuário** (ADR-0017); não tem credencial própria para `/api` nem permissão IAM em tabelas de domínio. Permissões IAM do agente: Bedrock (modelos/guardrail permitidos), tabela própria, KMS da própria chave, logs/traces.
 - Obtenção do token de saída centralizada em `getDownstreamToken(context)` para permitir a evolução para token derivado (opção B).
 
@@ -95,6 +99,13 @@ No AgentCore Runtime todas chegam em `/invocations` (reescrita de path no CloudF
 ## Estado e cache
 
 Sem cache de dados de domínio (sempre consulta os serviços). Estado: histórico da conversa e ações pendentes na tabela própria; sessão do runtime é efêmera.
+
+| Item da tabela `mfp-<env>-agente` | Chave | Observação |
+|---|---|---|
+| Conversa | `PK=USER#<userId>`, `SK=CONV#<conversationId>` | Índice **local** `byUpdatedAt` (`PK` + `updatedAt`), com leitura consistente: a conversa apagada some da lista na hora. Índice local só se cria junto com a tabela |
+| Mensagem | `PK=USER#<userId>#CONV#<conversationId>`, `SK=MSG#<messageId>` | O dono faz parte da chave. Apagar remove as mensagens antes da conversa, para uma nova tentativa terminar o que parou no meio |
+
+Retenção de 90 dias: a leitura já esconde o que venceu; o TTL apaga depois.
 
 ## Observabilidade
 

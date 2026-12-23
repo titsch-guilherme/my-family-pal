@@ -3,14 +3,14 @@ id: CODIGO-AMBIENTE-LOCAL
 status: proposto
 deriva_de: [03-arquitetura/01-sistema/02-decisoes-adr/0035-ambiente-local-completo.md, 03-arquitetura/01-sistema/02-decisoes-adr/0036-workflows-github-templates-de-pr-e-testes-locais.md, 07-devops/ambientes]
 afeta: [servicos-cqrs, api-agente, web-app, web-admin-app, landing-page, app-android, app-ios]
-atualizado: 2026-12-09
+atualizado: 2026-12-23
 ---
 
 # codigo/ambiente-local
 
 Ambiente local completo do My Family Pal: sobe serviços, `api-agente`, frontends e emuladores na máquina do desenvolvedor, para mudanças transversais e testes com dispositivo **sem depender do `dev`**. Decisão: [ADR-0035](../../03-arquitetura/01-sistema/02-decisoes-adr/0035-ambiente-local-completo.md) (proposto). Uso nos PRs: [ADR-0036](../../03-arquitetura/01-sistema/02-decisoes-adr/0036-workflows-github-templates-de-pr-e-testes-locais.md) (evidências).
 
-> **Implementado (perfis `full`, `memory` e `hybrid-dev`).** Pendentes: a opção `--llm` (depende da `api-agente`, que ainda não existe) e a leitura das pertenças pelo gateway (ver abaixo). Os nomes de perfis, personas e opções estão em inglês, como todo o código (`RNF-MANUT-015`).
+> **Implementado (perfis `full`, `memory` e `hybrid-dev`).** Pendentes: a opção `--llm` (entra com a conversa do `api-agente`) e a leitura das pertenças pelo gateway (ver abaixo). Os nomes de perfis, personas e opções estão em inglês, como todo o código (`RNF-MANUT-015`).
 
 ## Estrutura
 
@@ -83,7 +83,7 @@ pnpm local:up --profile hybrid-dev --api dev  # web-app local, login real e a AP
 | Perfil | Sobe | Quando usar |
 |---|---|---|
 | `memory` | Só os processos pedidos, `STORE=memory`, login de desenvolvimento (`auth.mode: "dev"`); sem Docker | Trabalho dentro de um serviço ou frontend |
-| `full` (padrão) | Emuladores + gateway + roteador de eventos + serviços + projetores + frontends (`api-agente` com LLM `mock` quando existir) | Mudanças transversais, testes com dispositivo, E2E local |
+| `full` (padrão) | Emuladores + gateway + roteador de eventos + serviços + projetores + frontends + `api-agente` (dados em memória, ainda sem LLM) | Mudanças transversais, testes com dispositivo, E2E local |
 | `hybrid-dev` | `full` com o login Google real do pool Cognito de `dev` no web-app. O gateway aceita os access tokens dos três app clients de `dev` (web-app, Android, iOS) e os do emissor local (seed e backoffice continuam com personas). Com `--api dev`, o web-app chama a API de `dev` e só sobem a borda, a landing e o web-app | Testar com o mínimo de simulação: login real com o código local, ou tudo real menos o frontend |
 
 ## URLs e portas (perfil `full`)

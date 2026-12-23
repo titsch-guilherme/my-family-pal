@@ -4,7 +4,7 @@ status: gerado
 rf: RF-IA-MCP-009
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/acesso-por-mcp]
 afeta: [servico-identidade-familia, mcp-membros]
-atualizado: 2026-12-22
+atualizado: 2026-12-23
 ---
 
 # RF-IA-MCP-009 — Entrada de teste do MCP, só em dev

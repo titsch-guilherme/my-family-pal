@@ -2,7 +2,7 @@
 id: ESP-FILA-AGENTE-IA
 status: gerado
 afeta: [api-agente]
-atualizado: 2026-12-22
+atualizado: 2026-12-23
 ---
 
 # Fila de `api-agente` — 04-assistente-ia
@@ -45,15 +45,15 @@ Tudo o que `api-agente` precisa implementar neste módulo, na ordem sugerida. Pe
 | 28 | RF-IA-LIMITES-013 | Tela "Ações do assistente" | [spec](../confirmacoes-e-limites/RF-IA-LIMITES-013/api-agente.md) | a fazer | pronta |  |
 | 29 | RF-IA-LIMITES-014 | Limites em temas de saúde | [spec](../confirmacoes-e-limites/RF-IA-LIMITES-014/api-agente.md) | a fazer | pronta |  |
 | 30 | RF-IA-LIMITES-015 | Limite de tentativas por pedido | [spec](../confirmacoes-e-limites/RF-IA-LIMITES-015/api-agente.md) | a fazer | pronta |  |
-| 31 | RF-IA-CONVERSA-001 | Acesso ao assistente | [spec](../conversacao/RF-IA-CONVERSA-001/api-agente.md) | a fazer | pronta |  |
+| 31 | RF-IA-CONVERSA-001 | Acesso ao assistente | [spec](../conversacao/RF-IA-CONVERSA-001/api-agente.md) | em implementação | pronta | Implementar o módulo do assistente |
 | 32 | RF-IA-CONVERSA-002 | Pedido em linguagem natural | [spec](../conversacao/RF-IA-CONVERSA-002/api-agente.md) | a fazer | pronta |  |
 | 33 | RF-IA-CONVERSA-003 | O assistente sabe quem é o usuário | [spec](../conversacao/RF-IA-CONVERSA-003/api-agente.md) | a fazer | pronta |  |
 | 34 | RF-IA-CONVERSA-004 | Referência a membros por nome e desambiguação | [spec](../conversacao/RF-IA-CONVERSA-004/api-agente.md) | a fazer | pronta |  |
 | 35 | RF-IA-CONVERSA-005 | Resultado da ação com cartão e atalho | [spec](../conversacao/RF-IA-CONVERSA-005/api-agente.md) | a fazer | pronta |  |
-| 36 | RF-IA-CONVERSA-006 | Sugestões iniciais conforme permissões | [spec](../conversacao/RF-IA-CONVERSA-006/api-agente.md) | a fazer | pronta |  |
+| 36 | RF-IA-CONVERSA-006 | Sugestões iniciais conforme permissões | [spec](../conversacao/RF-IA-CONVERSA-006/api-agente.md) | em implementação | pronta | Implementar o módulo do assistente |
 | 37 | RF-IA-CONVERSA-007 | Pedido fora do que o app faz ou não permitido | [spec](../conversacao/RF-IA-CONVERSA-007/api-agente.md) | a fazer | pronta |  |
 | 38 | RF-IA-CONVERSA-008 | Falha ao executar | [spec](../conversacao/RF-IA-CONVERSA-008/api-agente.md) | a fazer | pronta |  |
-| 39 | RF-IA-CONVERSA-009 | Histórico de conversas | [spec](../conversacao/RF-IA-CONVERSA-009/api-agente.md) | a fazer | pronta |  |
+| 39 | RF-IA-CONVERSA-009 | Histórico de conversas | [spec](../conversacao/RF-IA-CONVERSA-009/api-agente.md) | em implementação | pronta | Implementar o módulo do assistente |
 | 40 | RF-IA-CONVERSA-010 | Ações que dependem do dispositivo | [spec](../conversacao/RF-IA-CONVERSA-010/api-agente.md) | a fazer | pronta |  |
 | 41 | RF-IA-CONVERSA-011 | Resposta em tempo real, com opção de parar | [spec](../conversacao/RF-IA-CONVERSA-011/api-agente.md) | a fazer | pronta |  |
 | 42 | RF-IA-CONVERSA-012 | Limite de uso atingido e assistente indisponível | [spec](../conversacao/RF-IA-CONVERSA-012/api-agente.md) | a fazer | pronta |  |

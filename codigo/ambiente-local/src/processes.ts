@@ -39,6 +39,7 @@ export const componentNames = (services: readonly ServiceDefinition[]): string[]
   'gateway',
   'event-router',
   ...services.map((service) => service.name),
+  'api-agente',
   'landing-page',
   'web-admin-app',
   'web-app',
@@ -86,6 +87,20 @@ export const processesFor = (
         health: undefined,
       });
     }
+  }
+
+  // The assistant calls the services through the edge with the user's token, as in AWS. Its store is in memory until the
+  // table exists in the IaC. With `--api dev` it would only be an extra process nobody calls.
+  if (!remoteApi) {
+    specs.push({
+      name: 'api-agente',
+      component: 'api-agente',
+      cwd: path.join(CODE_ROOT, 'servicos/api-agente'),
+      command: process.execPath,
+      args: ['--watch', 'src/main/server.ts'],
+      env: { SERVICE_ENV: 'local', STORE: 'memory', PORT: String(port('agent', env)), API_BASE_URL: `http://127.0.0.1:${port('gateway', env)}` },
+      health: `http://127.0.0.1:${port('agent', env)}/ping`,
+    });
   }
 
   const vite = (dir: string, targetPort: number, name: string): ProcessSpec => ({
