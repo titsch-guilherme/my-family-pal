@@ -4,8 +4,8 @@ import { Avatar, Badge, Button, EnergySummaryCompact, WidgetArt, WidgetCheck, wi
 import { routes } from '@mfp/web-navigation';
 import type { CSSProperties, MouseEvent, ReactNode } from 'react';
 import { Link } from 'react-router';
-import type { DayProgress, DiaryRing, GoalWidget, MenuWeek, PanelMember, Streak, TodayMenu, TodayWorkouts, TrainingWeek } from '../../../domain/panel.ts';
-import type { MacroToday, MemberNutrition } from '../../../domain/summaries.ts';
+import { diaryDone, energyToday, type DayProgress, type DiaryRing, type GoalWidget, type MenuWeek, type PanelMember, type Streak, type TodayMenu, type TodayWorkouts, type TrainingWeek } from '../../../domain/panel.ts';
+import type { HomeNutritionSummary, MacroToday } from '../../../domain/summaries.ts';
 import { dayCount, dayInitial, MEAL_LABEL, MEAL_SHORT, mealCount, missingText, streakText, weekRange, whole } from './format.ts';
 import { Flame, Glyph, ICON } from './icons.tsx';
 import { t } from './texts.ts';
@@ -71,12 +71,13 @@ function strongIn(sentence: (value: string) => string, value: string): ReactNode
 }
 
 /** RF-INI-PAINEL-011: only the numbers of whoever is using the app; without a calorie target it does not show. */
-export function EnergyWidget({ mine }: { readonly mine: MemberNutrition | undefined }) {
-  const target = mine?.today.targetKcal;
-  if (!mine || !target) return null;
-  const { consumedKcal, carbs, protein, fat } = mine.today;
-  const over = consumedKcal > target;
-  const left = whole(Math.abs(target - consumedKcal));
+export function EnergyWidget({ me, nutrition }: { readonly me: string; readonly nutrition: HomeNutritionSummary }) {
+  const energy = energyToday(me, nutrition);
+  const mine = nutrition.members.find((m) => m.memberId === me);
+  if (!energy || !mine) return null;
+  const { consumedKcal, targetKcal: target, over } = energy;
+  const { carbs, protein, fat } = mine.today;
+  const left = whole(energy.differenceKcal);
   const macro = (kind: 'carbs' | 'protein' | 'fat', name: string, m: MacroToday) => ({
     kind,
     label: name,
@@ -101,8 +102,7 @@ export function EnergyWidget({ mine }: { readonly mine: MemberNutrition | undefi
 
 /** RF-INI-PAINEL-002: one ring per member; each opens that member's diary. */
 export function DiaryWidget({ rings, empty, places }: { readonly rings: readonly DiaryRing[]; readonly empty: boolean; readonly places: Places }) {
-  const adults = rings.filter((r) => r.member.kind === 'adult');
-  const done = !empty && adults.length > 0 && adults.every((r) => r.dayComplete);
+  const done = !empty && diaryDone(rings);
   const icon = <Glyph d={ICON.nutrition} />;
   return (
     <section className={widgetClass({ format: 'rect', module: 'alimentacao', empty, done })} aria-labelledby="ini-diary-title">

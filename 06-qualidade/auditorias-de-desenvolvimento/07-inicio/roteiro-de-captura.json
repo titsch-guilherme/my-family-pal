@@ -1,5 +1,5 @@
 {
-  "descricao": "Capturas do módulo 07 (Início): um item por estado do painel (inicio/InicioPainel), um por estado da tela atual inicio/Inicio (sai de cada plataforma quando o painel entrar nela, INI-P-25) e os estados de atalhos da NavegacaoPrincipal. Na web, o build local (`dev.fakeAdapters`) reproduz cada estado por `?state=` com o relógio do protótipo (8 de dezembro, hora do estado).",
+  "descricao": "Capturas do módulo 07 (Início): um item por estado do painel (inicio/InicioPainel), um por estado da tela anterior inicio/Inicio, que segue no Android e no iPhone (já saiu do web, onde o painel entrou, INI-P-25) e os estados de atalhos da NavegacaoPrincipal. Na web, o build local (`dev.fakeAdapters`) reproduz cada estado por `?state=` com o relógio do protótipo (8 de dezembro, hora do estado).",
   "capturas": [
     {
       "id": "painel-vazio",
@@ -13,7 +13,8 @@
         "RF-INI-PAINEL-009",
         "RF-INI-PAINEL-011",
         "RF-INI-PAINEL-012",
-        "RF-INI-PASSOS-004"
+        "RF-INI-PASSOS-004",
+        "RF-INI-RESUMO-001"
       ],
       "criterios": [
         "RF-INI-PAINEL-003:C03",
@@ -23,7 +24,8 @@
         "RF-INI-PAINEL-009:C01",
         "RF-INI-PAINEL-011:C04",
         "RF-INI-PAINEL-012:C04",
-        "RF-INI-PASSOS-004:C01"
+        "RF-INI-PASSOS-004:C01",
+        "RF-INI-RESUMO-001:C01"
       ],
       "descricao": "9:00: família nova, guia na aba Família, widgets vazios e sem o resumo do dia",
       "plataformas": [
@@ -63,6 +65,20 @@
         "rota": "home?state=guiaAlimentacao",
         "tamanhos": [
           "compact"
+        ],
+        "passos": [
+          {
+            "esperar": "Primeiros passos"
+          },
+          {
+            "clicar": {
+              "papel": "tab",
+              "texto": "Alimentação"
+            }
+          },
+          {
+            "pausa": 300
+          }
         ]
       },
       "como_chegar": "Início → aba Alimentação do guia"
@@ -87,6 +103,20 @@
         "rota": "home?state=guiaSaude",
         "tamanhos": [
           "compact"
+        ],
+        "passos": [
+          {
+            "esperar": "Primeiros passos"
+          },
+          {
+            "clicar": {
+              "papel": "tab",
+              "texto": "Saúde"
+            }
+          },
+          {
+            "pausa": 300
+          }
         ]
       },
       "como_chegar": "Início → aba Saúde do guia"
@@ -111,7 +141,8 @@
         "RF-INI-RESUMO-001",
         "RF-INI-RESUMO-002",
         "RF-INI-RESUMO-005",
-        "RF-INI-RESUMO-006"
+        "RF-INI-RESUMO-006",
+        "RF-INI-ATALHO-003"
       ],
       "criterios": [
         "RF-INI-PAINEL-001:C01",
@@ -133,7 +164,11 @@
         "RF-INI-PAINEL-011:C01",
         "RF-INI-PAINEL-012:C01",
         "RF-INI-PAINEL-012:C02",
-        "RF-INI-PAINEL-012:C03"
+        "RF-INI-PAINEL-012:C03",
+        "RF-INI-RESUMO-001:C03",
+        "RF-INI-RESUMO-001:C07",
+        "RF-INI-RESUMO-002:C02",
+        "RF-INI-ATALHO-003:C02"
       ],
       "descricao": "19:30: dia em andamento, convite no topo da pilha",
       "plataformas": [
@@ -237,10 +272,12 @@
       "tela": "InicioPainel",
       "estado": "sequenciaZerada",
       "rfs": [
-        "RF-INI-PAINEL-008"
+        "RF-INI-PAINEL-008",
+        "RF-INI-RESUMO-001"
       ],
       "criterios": [
-        "RF-INI-PAINEL-008:C03"
+        "RF-INI-PAINEL-008:C03",
+        "RF-INI-RESUMO-001:C02"
       ],
       "descricao": "\"0 dias\" e \"Recorde: 12 dias\"",
       "plataformas": [
@@ -267,7 +304,8 @@
       ],
       "criterios": [
         "RF-INI-PAINEL-007:C05",
-        "RF-INI-PAINEL-008:C08"
+        "RF-INI-PAINEL-008:C08",
+        "RF-INI-RESUMO-007:C01"
       ],
       "descricao": "Saúde fora do ar: erro nos widgets de saúde, no Dia completo e na Sequência",
       "plataformas": [
@@ -291,7 +329,10 @@
       "rfs": [
         "RF-INI-RESUMO-007"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-INI-RESUMO-007:C02",
+        "RF-INI-RESUMO-007:C03"
+      ],
       "descricao": "\"Sem conexão, mostrando dados de 18:42\"",
       "plataformas": [
         "web",
@@ -324,7 +365,9 @@
       "rfs": [
         "RF-INI-RESUMO-007"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-INI-RESUMO-007:C05"
+      ],
       "descricao": "Primeira abertura: espaços reservados",
       "plataformas": [
         "web",
@@ -339,6 +382,149 @@
         ]
       },
       "como_chegar": "Primeira abertura neste aparelho"
+    },
+    {
+      "id": "painel-aviso-dispensado",
+      "tela": "InicioPainel",
+      "estado": "andamento",
+      "rfs": [
+        "RF-INI-RESUMO-002"
+      ],
+      "criterios": [
+        "RF-INI-RESUMO-002:C01",
+        "RF-INI-RESUMO-002:C03"
+      ],
+      "descricao": "Depois de dispensar o convite: o aviso do cardápio sobe (o protótipo do painel não desenha este estado)",
+      "plataformas": [
+        "web"
+      ],
+      "so_evidencia": [
+        "web"
+      ],
+      "web": {
+        "rota": "home?state=avisoDispensado",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Início → Dispensar no aviso do convite"
+    },
+    {
+      "id": "painel-nada-pendente",
+      "tela": "InicioPainel",
+      "estado": "andamento",
+      "rfs": [
+        "RF-INI-PASSOS-004",
+        "RF-INI-RESUMO-002"
+      ],
+      "criterios": [
+        "RF-INI-RESUMO-002:C06",
+        "RF-INI-PASSOS-004:C05"
+      ],
+      "descricao": "12:30: sem avisos e sem guia, com o cardápio aprovado (o protótipo do painel não desenha este estado)",
+      "plataformas": [
+        "web"
+      ],
+      "so_evidencia": [
+        "web"
+      ],
+      "web": {
+        "rota": "home?state=nadaPendente",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Abrir o Início sem nada pendente"
+    },
+    {
+      "id": "painel-de-madrugada",
+      "tela": "InicioPainel",
+      "estado": "andamento",
+      "rfs": [
+        "RF-INI-RESUMO-001"
+      ],
+      "criterios": [
+        "RF-INI-RESUMO-001:C04"
+      ],
+      "descricao": "23:00: ainda é noite (o protótipo do painel não desenha este estado)",
+      "plataformas": [
+        "web"
+      ],
+      "so_evidencia": [
+        "web"
+      ],
+      "web": {
+        "rota": "home?state=lancheDaNoite",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Abrir o Início às 23:00"
+    },
+    {
+      "id": "painel-com-atalhos",
+      "tela": "InicioPainel",
+      "estado": "andamento",
+      "rfs": [
+        "RF-INI-ATALHO-001"
+      ],
+      "criterios": [
+        "RF-INI-ATALHO-001:C02"
+      ],
+      "descricao": "Atalhos escolhidos: Receitas e Medidas (o protótipo do painel não desenha este estado)",
+      "plataformas": [
+        "web"
+      ],
+      "so_evidencia": [
+        "web"
+      ],
+      "web": {
+        "rota": "home?state=comAtalhos",
+        "tamanhos": [
+          "compact",
+          "expanded"
+        ]
+      },
+      "como_chegar": "Personalizar navegação → marcar Receitas e Medidas → Salvar → Início"
+    },
+    {
+      "id": "painel-acao-sem-conexao",
+      "tela": "InicioPainel",
+      "estado": "andamento",
+      "rfs": [
+        "RF-INI-RESUMO-007"
+      ],
+      "criterios": [
+        "RF-INI-RESUMO-007:C04"
+      ],
+      "descricao": "Sem conexão, tocar em \"Gerar cardápio\": aviso de ação indisponível (o protótipo do painel não desenha este estado)",
+      "plataformas": [
+        "web"
+      ],
+      "so_evidencia": [
+        "web"
+      ],
+      "web": {
+        "rota": "home?state=acaoSemConexao",
+        "passos": [
+          {
+            "esperar": "Gerar cardápio"
+          },
+          {
+            "offline": true
+          },
+          {
+            "clicar": "Gerar cardápio"
+          },
+          {
+            "pausa": 300
+          }
+        ],
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Início sem conexão → Gerar cardápio"
     },
     {
       "id": "inicio",
@@ -367,19 +553,9 @@
       ],
       "descricao": "19:30: dois avisos (convite que falhou no topo, \"1 de 2\"), jantar em Rascunho, próximo treino amanhã 18:00",
       "plataformas": [
-        "web",
         "and",
         "ios"
       ],
-      "web": {
-        "rota": "home?state=inicio",
-        "tamanhos": [
-          "compact",
-          "medium",
-          "expanded",
-          "large"
-        ]
-      },
       "como_chegar": "Abrir o app às 19:30 de terça, 8 de dezembro"
     },
     {
@@ -395,16 +571,9 @@
       ],
       "descricao": "Depois de dispensar o convite: o aviso do cardápio sobe",
       "plataformas": [
-        "web",
         "and",
         "ios"
       ],
-      "web": {
-        "rota": "home?state=avisoDispensado",
-        "tamanhos": [
-          "compact"
-        ]
-      },
       "como_chegar": "Início → Dispensar no aviso do convite"
     },
     {
@@ -425,16 +594,9 @@
       ],
       "descricao": "12:30: sem avisos, almoço do cardápio aprovado; todos os primeiros passos feitos, sem a área",
       "plataformas": [
-        "web",
         "and",
         "ios"
       ],
-      "web": {
-        "rota": "home?state=nadaPendente",
-        "tamanhos": [
-          "compact"
-        ]
-      },
       "como_chegar": "Abrir o Início às 12:30 sem nada pendente"
     },
     {
@@ -456,19 +618,9 @@
       ],
       "descricao": "9:00: família recém-criada com os quatro primeiros passos e a semana sem cardápio",
       "plataformas": [
-        "web",
         "and",
         "ios"
       ],
-      "web": {
-        "rota": "home?state=familiaNova",
-        "tamanhos": [
-          "compact",
-          "medium",
-          "expanded",
-          "large"
-        ]
-      },
       "como_chegar": "Criar a família e abrir o Início às 9:00"
     },
     {
@@ -483,42 +635,10 @@
       ],
       "descricao": "A primeira receita foi cadastrada: o passo sai da lista",
       "plataformas": [
-        "web",
         "and",
         "ios"
       ],
-      "web": {
-        "rota": "home?state=passoFeito",
-        "tamanhos": [
-          "compact"
-        ]
-      },
       "como_chegar": "Família nova → cadastrar uma receita → voltar ao Início"
-    },
-    {
-      "id": "inicio-treino-feito",
-      "tela": "Inicio",
-      "estado": "passoFeito",
-      "rfs": [
-        "RF-INI-PASSOS-002"
-      ],
-      "criterios": [
-        "RF-INI-PASSOS-002:C02"
-      ],
-      "descricao": "O primeiro treino foi cadastrado: o passo sai da lista (o protótipo só desenha o caso da receita)",
-      "plataformas": [
-        "web"
-      ],
-      "so_evidencia": [
-        "web"
-      ],
-      "web": {
-        "rota": "home?state=treinoFeito",
-        "tamanhos": [
-          "compact"
-        ]
-      },
-      "como_chegar": "Família nova → cadastrar um treino → voltar ao Início"
     },
     {
       "id": "inicio-lanche-da-noite",
@@ -534,16 +654,9 @@
       ],
       "descricao": "23:00: lanche da noite no cardápio",
       "plataformas": [
-        "web",
         "and",
         "ios"
       ],
-      "web": {
-        "rota": "home?state=lancheDaNoite",
-        "tamanhos": [
-          "compact"
-        ]
-      },
       "como_chegar": "Abrir o Início às 23:00"
     },
     {
@@ -558,17 +671,9 @@
       ],
       "descricao": "Atalhos escolhidos: Receitas e Medidas",
       "plataformas": [
-        "web",
         "and",
         "ios"
       ],
-      "web": {
-        "rota": "home?state=comAtalhos",
-        "tamanhos": [
-          "compact",
-          "expanded"
-        ]
-      },
       "como_chegar": "Personalizar navegação → marcar Receitas e Medidas → Salvar → Início"
     },
     {
@@ -583,16 +688,9 @@
       ],
       "descricao": "O serviço de saúde não responde: só o cartão do treino falha",
       "plataformas": [
-        "web",
         "and",
         "ios"
       ],
-      "web": {
-        "rota": "home?state=erroTreino",
-        "tamanhos": [
-          "compact"
-        ]
-      },
       "como_chegar": "Abrir o Início com o serviço de saúde fora do ar"
     },
     {
@@ -608,27 +706,9 @@
       ],
       "descricao": "Sem conexão: o resumo carregado fica com a hora",
       "plataformas": [
-        "web",
         "and",
         "ios"
       ],
-      "web": {
-        "rota": "home?state=semConexao",
-        "passos": [
-          {
-            "esperar": "Treino A — Peito e tríceps"
-          },
-          {
-            "offline": true
-          },
-          {
-            "pausa": 300
-          }
-        ],
-        "tamanhos": [
-          "compact"
-        ]
-      },
       "como_chegar": "Abrir o Início e ligar o modo avião"
     },
     {
@@ -643,30 +723,9 @@
       ],
       "descricao": "Sem conexão, tocar em \"Gerar cardápio\": aviso de ação indisponível",
       "plataformas": [
-        "web",
         "and",
         "ios"
       ],
-      "web": {
-        "rota": "home?state=acaoSemConexao",
-        "passos": [
-          {
-            "esperar": "Gerar cardápio"
-          },
-          {
-            "offline": true
-          },
-          {
-            "clicar": "Gerar cardápio"
-          },
-          {
-            "pausa": 300
-          }
-        ],
-        "tamanhos": [
-          "compact"
-        ]
-      },
       "como_chegar": "Família nova, modo avião, tocar em Gerar cardápio"
     },
     {
@@ -681,16 +740,9 @@
       ],
       "descricao": "Primeira abertura: espaços reservados",
       "plataformas": [
-        "web",
         "and",
         "ios"
       ],
-      "web": {
-        "rota": "home?state=carregando",
-        "tamanhos": [
-          "compact"
-        ]
-      },
       "como_chegar": "Primeira abertura do app neste aparelho"
     },
     {

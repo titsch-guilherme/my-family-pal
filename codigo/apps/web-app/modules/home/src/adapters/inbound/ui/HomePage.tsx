@@ -26,13 +26,13 @@ import {
 import { routes, updateMemberPreferences, type ShortcutOption } from '@mfp/web-navigation';
 import { useMainNavigation } from '@mfp/web-navigation/react';
 import type { UseQueryResult } from '@tanstack/react-query';
-import { useCallback, useEffect, useMemo, useState, type MouseEvent, type ReactNode } from 'react';
+import { Fragment, useCallback, useEffect, useMemo, useState, type MouseEvent, type ReactNode } from 'react';
 import { useOptionalSession } from '@mfp/web-auth/react';
 import { Link } from 'react-router';
 import { localDate, weekStartOf } from '../../../domain/calendar.ts';
 import { firstName, greetingPeriod } from '../../../domain/greeting.ts';
 import type { Notice } from '../../../domain/notices.ts';
-import { bestStreak, dayProgress, diaryIsEmpty, diaryRings, familyWeek, goalWidget, menuWeek, todayMenu, todayWorkouts, trainingWeek } from '../../../domain/panel.ts';
+import { bestStreak, celebratesNow, todayOf, diaryIsEmpty, diaryRings, familyWeek, goalWidget, menuWeek, panelOrder, todayMenu, todayWorkouts, trainingWeek, type DayProgress, type PanelSlot } from '../../../domain/panel.ts';
 import { useCelebrationStore } from '../../../di/home-dependencies.tsx';
 import { celebrationText, longDate, weekRange } from './format.ts';
 import { GuideCard } from './GuideCard.tsx';
@@ -127,15 +127,15 @@ function fromSources(sources: readonly Source[], skeleton: ReactNode, error: (re
 }
 
 /** True while the day just completed is being celebrated: once a day on this device (RF-INI-PAINEL-007 C04). */
-function useCelebration(memberId: string | undefined, today: string, complete: boolean): boolean {
+function useCelebration(memberId: string, today: string, day: DayProgress | undefined): boolean {
   const store = useCelebrationStore();
   const [shown, setShown] = useState<string | null>(null);
   useEffect(() => {
-    if (!memberId || !complete || store.last(memberId) === today) return;
+    if (!celebratesNow(day, today, store.last(memberId))) return;
     store.celebrated(memberId, today);
     setShown(today);
-  }, [store, memberId, today, complete]);
-  return complete && shown === today;
+  }, [store, memberId, today, day]);
+  return day?.complete === true && shown === today;
 }
 
 /** The widgets of today, of the streak and of the week, in the fixed order of RN-INI-PAINEL-002. */
@@ -146,11 +146,9 @@ function Panel({ data, launched, now, onGenerate }: { readonly data: HomeData; r
   const shown = data.members ?? [];
   const today = localDate(now);
   const training = dayHealth?.members.find((m) => m.memberId === me);
-  // Both modules of the day answered: never a partial number (INI-P-24).
   const daySources: readonly Source[] = [nutrition, ...(launched.workouts ? [health] : [])];
-  const dayKnown = daySources.every((q) => q.data !== undefined);
-  const day = dayKnown && nutrition.data ? dayProgress(nutrition.data.date, nutrition.data.members.find((m) => m.memberId === me), training) : undefined;
-  const celebrate = useCelebration(me, today, day?.complete === true && nutrition.data?.date === today && streak !== undefined);
+  const day = useMemo(() => todayOf(me, nutrition.data, launched.workouts ? health.data : 'hidden'), [me, nutrition.data, launched.workouts, health.data]);
+  const celebrate = useCelebration(me, today, nutrition.data?.date === today && streak ? day : undefined);
 
   // The record is the member's preference and only grows (INI-P-21).
   const record = streak ? bestStreak(data.bestStreak, streak) : 0;
@@ -160,47 +158,38 @@ function Panel({ data, launched, now, onGenerate }: { readonly data: HomeData; r
 
   const rect = <WidgetSkeleton kind="rect" />;
   const square = <WidgetSkeleton kind="square" />;
-  return (
-    <>
-      {launched.diary
-        ? fromSources([members, nutrition], rect, (retry) => <WidgetError format="rect" title={t.home.widgetDiary} text={t.home.diaryLoadError} onRetry={retry} />, () => (
-            // Without Health the ticks are not known: the rings show, without them.
-            <DiaryWidget rings={diaryRings(shown, nutrition.data!, !launched.workouts ? undefined : (health.data ?? null))} empty={diaryIsEmpty(nutrition.data!)} places={places} />
-          ))
-        : null}
-      {launched.menu
-        ? fromSources([menus], rect, (retry) => <WidgetError format="rect" title={t.home.widgetMenuToday} text={t.home.mealLoadError} onRetry={retry} />, () => (
-            <TodayMenuWidget menu={todayMenu(menus.data!, now)} today={today} weekStart={weekStartOf(now)} onGenerate={onGenerate} />
-          ))
-        : null}
-      {launched.workouts
-        ? fromSources([members, health], rect, (retry) => <WidgetError format="rect" title={t.nav.workoutsSection} text={t.home.workoutsLoadError} onRetry={retry} />, () => (
-            <TodayWorkoutWidget workouts={todayWorkouts(shown, health.data!, me)} places={places} />
-          ))
-        : null}
-
-      {celebrate && streak ? <WidgetCelebration title={t.home.celebrateTitle}>{celebrationText(streak.days, training?.days.find((d) => d.date === today)?.workoutRequired === true)}</WidgetCelebration> : null}
-      {launched.diary
-        ? fromSources(daySources, square, (retry) => <WidgetError format="circle" text={t.home.fullDayLoadError} onRetry={retry} />, () => <FullDayWidget day={day!} training={training?.today.state === 'in_progress'} />)
-        : null}
-      {launched.diary
-        ? fromSources([members, ...daySources, ...(earlier.isLoadingError ? [earlier] : [])], square, (retry) => <WidgetError format="circle" text={t.home.streakLoadError} onRetry={retry} />, () =>
-            streak ? <StreakWidget streak={streak} best={record} familyDays={familyWeek(shown, nutrition.data!, dayHealth, now)} /> : square,
-          )
-        : null}
-
-      {launched.menu && launched.diary
-        ? fromSources([menus, nutrition], rect, (retry) => <WidgetError format="rect" title={t.home.widgetMenuWeek} text={t.home.mealLoadError} onRetry={retry} />, () => (
-            <MenuWeekWidget week={menuWeek(menus.data!, nutrition.data!, me, now)} onGenerate={onGenerate} />
-          ))
-        : null}
-      {/* The error of today's workout already speaks for both widgets of Workouts, as the prototype draws it. */}
-      {launched.workouts ? fromSources([members, health], square, () => null, () => <TrainingWeekWidget week={trainingWeek(shown, health.data!, now)} today={today} places={places} />) : null}
-      {launched.goals
-        ? fromSources([members, health], square, (retry) => <WidgetError format="circle" text={t.home.goalsLoadError} onRetry={retry} />, () => <GoalsWidget goal={goalWidget(shown, health.data!, me)} places={places} />)
-        : null}
-    </>
-  );
+  const slots: Record<PanelSlot, () => ReactNode> = {
+    diary: () =>
+      fromSources([members, nutrition], rect, (retry) => <WidgetError format="rect" title={t.home.widgetDiary} text={t.home.diaryLoadError} onRetry={retry} />, () => (
+        // Without Health the ticks are not known: the rings show, without them.
+        <DiaryWidget rings={diaryRings(shown, nutrition.data!, !launched.workouts ? undefined : (health.data ?? null))} empty={diaryIsEmpty(nutrition.data!)} places={places} />
+      )),
+    menuToday: () =>
+      fromSources([menus], rect, (retry) => <WidgetError format="rect" title={t.home.widgetMenuToday} text={t.home.mealLoadError} onRetry={retry} />, () => (
+        <TodayMenuWidget menu={todayMenu(menus.data!, now)} today={today} weekStart={weekStartOf(now)} onGenerate={onGenerate} />
+      )),
+    workoutToday: () =>
+      fromSources([members, health], rect, (retry) => <WidgetError format="rect" title={t.nav.workoutsSection} text={t.home.workoutsLoadError} onRetry={retry} />, () => (
+        <TodayWorkoutWidget workouts={todayWorkouts(shown, health.data!, me)} places={places} />
+      )),
+    celebration: () =>
+      celebrate && streak ? <WidgetCelebration title={t.home.celebrateTitle}>{celebrationText(streak.days, training?.days.find((d) => d.date === today)?.workoutRequired === true)}</WidgetCelebration> : null,
+    fullDay: () =>
+      fromSources(daySources, square, (retry) => <WidgetError format="circle" text={t.home.fullDayLoadError} onRetry={retry} />, () => <FullDayWidget day={day!} training={training?.today.state === 'in_progress'} />),
+    streak: () =>
+      fromSources([members, ...daySources, ...(earlier.isLoadingError ? [earlier] : [])], square, (retry) => <WidgetError format="circle" text={t.home.streakLoadError} onRetry={retry} />, () =>
+        streak ? <StreakWidget streak={streak} best={record} familyDays={familyWeek(shown, nutrition.data!, dayHealth, now)} /> : square,
+      ),
+    menuWeek: () =>
+      fromSources([menus, nutrition], rect, (retry) => <WidgetError format="rect" title={t.home.widgetMenuWeek} text={t.home.mealLoadError} onRetry={retry} />, () => (
+        <MenuWeekWidget week={menuWeek(menus.data!, nutrition.data!, me, now)} onGenerate={onGenerate} />
+      )),
+    // The error of today's workout already speaks for both widgets of Workouts, as the prototype draws it.
+    workoutWeek: () => fromSources([members, health], square, () => null, () => <TrainingWeekWidget week={trainingWeek(shown, health.data!, now)} today={today} places={places} />),
+    goals: () =>
+      fromSources([members, health], square, (retry) => <WidgetError format="circle" text={t.home.goalsLoadError} onRetry={retry} />, () => <GoalsWidget goal={goalWidget(shown, health.data!, me)} places={places} />),
+  };
+  return panelOrder(launched).map((slot) => <Fragment key={slot}>{slots[slot]()}</Fragment>);
 }
 
 export function HomePage() {
@@ -300,7 +289,7 @@ export function HomePage() {
         ) : (
           <WidgetGrid>
             {data.familyId && launched.diary && !nutrition.isLoadingError ? (
-              nutrition.data ? <EnergyWidget mine={nutrition.data.members.find((m) => m.memberId === data.me)} /> : <WidgetSkeleton kind="energy" />
+              nutrition.data ? <EnergyWidget me={data.me!} nutrition={nutrition.data} /> : <WidgetSkeleton kind="energy" />
             ) : null}
             {data.guide ? <GuideCard tabs={data.guide} /> : null}
             {/* RF-INI-RESUMO-002 */}

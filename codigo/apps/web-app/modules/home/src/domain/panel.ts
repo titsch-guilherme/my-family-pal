@@ -263,3 +263,57 @@ export function menuWeek(menus: readonly (WeekMenu | null)[], nutrition: HomeNut
   const dish = (slot: MealSlot) => menus.flatMap((m) => m?.meals ?? []).find((m) => m.date === next && m.meal === slot)?.recipeName ?? null;
   return { weekStart: week.weekStart, draft: week.status === 'draft', logged: meals.filter((m) => m.logged).length, total: meals.length, days, tomorrow: { lunch: dish('lunch'), dinner: dish('dinner') } };
 }
+
+export type PanelSlot = 'diary' | 'menuToday' | 'workoutToday' | 'celebration' | 'fullDay' | 'streak' | 'menuWeek' | 'workoutWeek' | 'goals';
+
+/** Reading order of the widgets, the same at every size (RN-INI-PAINEL-002), without the ones of a module hidden here. */
+export function panelOrder(launched: { readonly diary: boolean; readonly menu: boolean; readonly workouts: boolean; readonly goals: boolean }): PanelSlot[] {
+  const { diary, menu, workouts, goals } = launched;
+  const slots: ReadonlyArray<readonly [PanelSlot, boolean]> = [
+    ['diary', diary],
+    ['menuToday', menu],
+    ['workoutToday', workouts],
+    ['celebration', diary],
+    ['fullDay', diary],
+    ['streak', diary],
+    // The week's menu counts the meals logged in the diary.
+    ['menuWeek', menu && diary],
+    ['workoutWeek', workouts],
+    ['goals', goals],
+  ];
+  return slots.filter(([, shown]) => shown).map(([slot]) => slot);
+}
+
+/** Every adult completed the day (RN-INI-PAINEL-010). */
+export const diaryDone = (rings: readonly DiaryRing[]): boolean => {
+  const adults = rings.filter((r) => r.member.kind === 'adult');
+  return adults.length > 0 && adults.every((r) => r.dayComplete);
+};
+
+/**
+ * Today of whoever is using the app: `undefined` while (or if) one of the two modules has no answer, never a partial
+ * number (INI-P-24). Without Workouts in the environment only the diary counts (`health: 'hidden'`).
+ */
+export function todayOf(me: string, nutrition: HomeNutritionSummary | undefined, health: HomeHealthSummary | undefined | 'hidden'): DayProgress | undefined {
+  if (!nutrition || !health) return undefined;
+  return dayProgress(nutrition.date, byMember(nutrition.members).get(me), health === 'hidden' ? undefined : byMember(health.members).get(me));
+}
+
+/** Once a day (RN-INI-PAINEL-008): the day is complete and it was not celebrated yet on this device. */
+export const celebratesNow = (day: DayProgress | undefined, today: string, lastCelebrated: string | null): boolean => day?.complete === true && lastCelebrated !== today;
+
+export interface EnergyToday {
+  readonly consumedKcal: number;
+  readonly targetKcal: number;
+  readonly over: boolean;
+  /** How much is left, or how much it went over. */
+  readonly differenceKcal: number;
+}
+
+/** Day summary of whoever is using the app (RN-INI-PAINEL-012); `null` without a calorie target. */
+export function energyToday(me: string, nutrition: HomeNutritionSummary): EnergyToday | null {
+  const mine = byMember(nutrition.members).get(me)?.today;
+  if (!mine?.targetKcal) return null;
+  const { consumedKcal, targetKcal } = mine;
+  return { consumedKcal, targetKcal, over: consumedKcal > targetKcal, differenceKcal: Math.abs(targetKcal - consumedKcal) };
+}

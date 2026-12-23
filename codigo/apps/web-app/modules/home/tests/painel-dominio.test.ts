@@ -1,7 +1,7 @@
 // Unit cases of the Home panel (07-inicio, painel-da-familia): rules of each widget, without the screen.
 import { describe, expect, it } from 'vitest';
 import type { MealSlot, WeekMenu } from '../src/domain/meals.ts';
-import { bestStreak, dayProgress, diaryRings, familyWeek, goalWidget, menuWeek, panelMembers, streakOf, todayMenu, todayWorkouts, trainingWeek, type PanelMember } from '../src/domain/panel.ts';
+import { bestStreak, celebratesNow, todayOf, dayProgress, diaryDone, diaryIsEmpty, diaryRings, earlierRun, energyToday, familyWeek, goalWidget, menuWeek, panelMembers, panelOrder, streakOf, todayMenu, todayWorkouts, trainingWeek, type PanelMember } from '../src/domain/panel.ts';
 import { summaryPeriod, type HomeHealthSummary, type HomeNutritionSummary, type MemberHealth } from '../src/domain/summaries.ts';
 
 // Tuesday, 8 December 2026, 19:30.
@@ -254,5 +254,61 @@ describe('RF-INI-PAINEL-012 Widget Cardápio da semana', () => {
   });
   it('[RF-INI-PAINEL-012] C04 Semana sem cardápio', () => {
     expect(menuWeek([null], food, 'guilherme', now)).toBeNull();
+  });
+});
+
+describe('RF-INI-PAINEL-001 e -009 Ordem e estados', () => {
+  it('[RF-INI-PAINEL-001] C01 Ordem do painel, sem os widgets de um módulo escondido (DEC-330)', () => {
+    expect(panelOrder({ diary: true, menu: true, workouts: true, goals: true })).toEqual(['diary', 'menuToday', 'workoutToday', 'celebration', 'fullDay', 'streak', 'menuWeek', 'workoutWeek', 'goals']);
+    expect(panelOrder({ diary: true, menu: false, workouts: false, goals: false })).toEqual(['diary', 'celebration', 'fullDay', 'streak']);
+    expect(panelOrder({ diary: false, menu: false, workouts: true, goals: true })).toEqual(['workoutToday', 'workoutWeek', 'goals']);
+  });
+  it('[RF-INI-PAINEL-009] C01 Tudo vazio na família nova', () => {
+    const n = nutrition({ guilherme: { planned: [] } });
+    const h = health({ guilherme: { state: 'no_plan' } });
+    expect(diaryIsEmpty(n)).toBe(true);
+    expect(todayMenu([], now)).toBeNull();
+    expect(todayWorkouts([guilherme], h, 'guilherme')).toBeNull();
+    expect(goalWidget([guilherme], h, 'guilherme')).toBeNull();
+    expect(menuWeek([], n, 'guilherme', now)).toBeNull();
+  });
+  it('[RF-INI-PAINEL-009] C02 Em andamento e C03 feito no dia: feito quando todos os adultos completaram, com ou sem o dependente', () => {
+    const rest = health({ guilherme: { state: 'rest' }, marina: { state: 'rest' }, lia: { state: 'rest' } });
+    const half = nutrition({ guilherme: { logged: { 0: ALL } }, marina: { logged: { 0: ['breakfast'] } }, lia: {} });
+    expect(diaryIsEmpty(half)).toBe(false);
+    expect(diaryDone(diaryRings(family, half, rest))).toBe(false);
+    expect(diaryDone(diaryRings(family, nutrition({ guilherme: { logged: { 0: ALL } }, marina: { logged: { 0: ALL } }, lia: {} }), rest))).toBe(true);
+  });
+});
+
+describe('RF-INI-PAINEL-007, -008 e -011 O dia de quem está usando', () => {
+  const full = nutrition({ guilherme: { logged: { 0: ALL } } });
+  const rest = health({ guilherme: { state: 'rest' } });
+  it('[RF-INI-PAINEL-007] C04 Comemoração uma vez por dia', () => {
+    const day = todayOf('guilherme', full, rest);
+    expect(celebratesNow(day, TODAY, null)).toBe(true);
+    expect(celebratesNow(day, TODAY, TODAY)).toBe(false);
+    expect(celebratesNow(day, TODAY, '2026-12-07')).toBe(true);
+    expect(celebratesNow(todayOf('guilherme', nutrition({ guilherme: {} }), rest), TODAY, null)).toBe(false);
+  });
+  it('[RF-INI-PAINEL-007] C05 e [RF-INI-PAINEL-008] C08 um dos módulos não responde: o dia não é conhecido', () => {
+    expect(todayOf('guilherme', full, undefined)).toBeUndefined();
+    expect(todayOf('guilherme', undefined, rest)).toBeUndefined();
+    expect(todayOf('guilherme', full, 'hidden')?.complete).toBe(true);
+    // Nothing to celebrate, and the record stays as it was kept.
+    expect(celebratesNow(undefined, TODAY, null)).toBe(false);
+    expect(bestStreak(12, { days: 0 })).toBe(12);
+  });
+  it('[RF-INI-PAINEL-008] C01 a sequência que enche um período continua no anterior até o dia que a quebrou', () => {
+    const all = Object.fromEntries(Array.from({ length: 8 }, (_, ago) => [ago, ALL]));
+    expect(earlierRun('guilherme', nutrition({ guilherme: { logged: all } }), undefined)).toEqual({ days: 8, openEnded: true });
+    expect(earlierRun('guilherme', nutrition({ guilherme: { logged: { 0: ALL, 1: ALL } } }), undefined)).toEqual({ days: 2, openEnded: false });
+    expect(earlierRun('guilherme', nutrition({ marina: {} }), undefined)).toEqual({ days: 0, openEnded: false });
+  });
+  it('[RF-INI-PAINEL-011] C01 Resumo do dia no topo, C02 acima da meta, C03 só quem está usando e C04 sem meta', () => {
+    const n = nutrition({ guilherme: { kcal: 1240, target: 2100 }, marina: { kcal: 1950, target: 1800 }, lia: { kcal: 500 } });
+    expect(energyToday('guilherme', n)).toEqual({ consumedKcal: 1240, targetKcal: 2100, over: false, differenceKcal: 860 });
+    expect(energyToday('marina', n)).toEqual({ consumedKcal: 1950, targetKcal: 1800, over: true, differenceKcal: 150 });
+    expect(energyToday('lia', n)).toBeNull();
   });
 });

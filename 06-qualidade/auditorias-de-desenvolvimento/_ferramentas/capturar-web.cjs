@@ -96,7 +96,9 @@ async function localizar(page, alvo) {
   const exato = typeof alvo === 'object' && alvo.exato;
   const ultimo = typeof alvo === 'object' && alvo.ultimo;   // ex.: o botão de confirmar no diálogo, com o mesmo nome da ação
   const indice = typeof alvo === 'object' && Number.isInteger(alvo.indice) ? alvo.indice : null;   // ex.: o 3º "Copiar de outro dia", o da 3ª refeição
-  for (const papel of ['button', 'link', 'tab', 'menuitem', 'checkbox', 'switch', 'radio']) {
+  // `papel` escolhe entre dois controles com o mesmo nome (ex.: a aba "Saúde" do guia e o destino "Saúde").
+  const papeis = typeof alvo === 'object' && alvo.papel ? [alvo.papel] : ['button', 'link', 'tab', 'menuitem', 'checkbox', 'switch', 'radio'];
+  for (const papel of papeis) {
     const l = page.getByRole(papel, { name: nome, exact: !!exato });
     if (await l.count()) return indice !== null ? l.nth(indice) : ultimo ? l.last() : l.first();
   }

@@ -83,7 +83,17 @@
     }
   ],
   "excecoes_aderencia": [],
-  "telas_por_plataforma": {},
+  "telas_por_plataforma": [
+    {
+      "tela": "Inicio",
+      "plataformas": [
+        "and",
+        "ios"
+      ],
+      "decisao": "DEC-319",
+      "motivo": "No web o painel de widgets (`InicioPainel`) substituiu esta tela; Android e iPhone seguem com ela até o painel entrar neles (INI-P-25, PQ-433)."
+    }
+  ],
   "adiamentos": [],
   "nativos": [
     {
