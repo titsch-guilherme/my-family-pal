@@ -636,7 +636,7 @@ Módulo [`06-landing-page`](../../01-requisitos-funcionais/06-landing-page/READM
 
 | RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
 |---|---|---|---|---|---|---|---|
-| RF-LND-INEXISTENTE-001 | Página 404 própria com caminhos de volta | land | — | RNF-LANDING-COMPAT-001, RNF-LANDING-SEO-001 | ADR-0003 | Landing404 | EA 3/3 ⚠ revalidar (2) ([registro](../validacoes/06-landing-page/pagina-nao-encontrada/RF-LND-INEXISTENTE-001.md)) |
+| RF-LND-INEXISTENTE-001 | Página 404 própria com caminhos de volta | land | — | RNF-LANDING-COMPAT-001, RNF-LANDING-SEO-001 | ADR-0003 | Landing404 | EA 3/3 ([registro](../validacoes/06-landing-page/pagina-nao-encontrada/RF-LND-INEXISTENTE-001.md)) |
 | RF-LND-INEXISTENTE-002 | Endereços reservados não usam o 404 da landing | land, web | QRY-GetInvitePreview (na página de convite, RF-IDF-CONVITE-004) | RNF-LANDING-COMPAT-001 | ADR-0003, ADR-0023 | Landing404 | EA 3/4 ([registro](../validacoes/06-landing-page/pagina-nao-encontrada/RF-LND-INEXISTENTE-002.md)) |
 
 ### 1.7 Início (`RF-INI-*`)
