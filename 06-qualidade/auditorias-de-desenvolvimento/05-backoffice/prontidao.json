@@ -1,27 +1,21 @@
 {
   "modulo": "05-backoffice",
-  "sha": "0457e2e97",
-  "data": "2026-12-23T19:17:23",
-  "pronto": false,
-  "bloqueios": 4,
+  "sha": "e84aa6c8d",
+  "data": "2026-12-23T20:30:49",
+  "pronto": true,
+  "bloqueios": 0,
   "secoes": [
     {
       "chave": "requisitos",
       "titulo": "Requisitos aprovados e sem mudança depois",
-      "bloqueios": [
-        "5 RF(s) não prontos: RF-BKO-ACAO-005, RF-BKO-USOIA-001, RF-BKO-USOIA-005, RF-BKO-VISAO-004, RF-BKO-VISAO-005",
-        "7 tela(s) ou fluxo(s) aprovados antes de uma mudança do RF (/sincronizar-prototipo), ex.: backoffice/UsoDoAssistente × RF-BKO-USOIA-001; backoffice/UsoDoAssistente × RF-BKO-USOIA-005; backoffice/01-atender-suporte × RF-BKO-ACAO-005",
-        "7 item(ns) aprovados e alterados depois (nova rodada, ou `recarimbar` se a correção foi mecânica): RF-BKO-ACAO-005, RF-BKO-USOIA-001, RF-BKO-USOIA-005, CAP-BKO-USOIA, RF-BKO-VISAO-004, RF-BKO-VISAO-005, CAP-BKO-VISAO"
-      ],
+      "bloqueios": [],
       "avisos": [],
-      "resumo": "57 de 62 RFs prontos"
+      "resumo": "62 de 62 RFs prontos"
     },
     {
       "chave": "prototipo",
       "titulo": "Protótipos: auditoria do gabarito (controles nativos, tamanho zero, vazamento, classes, estados)",
-      "bloqueios": [
-        "a auditoria do protótipo é anterior ao protótipo atual de: Operadores (rode de novo)"
-      ],
+      "bloqueios": [],
       "avisos": [],
       "resumo": "332 renderizações em 9 telas"
     },
