@@ -21,7 +21,7 @@ const weekly = (f: Awaited<ReturnType<typeof renderWorkouts>>) => {
 describe('RF-SAU-TREINO-006', () => {
   it('[RF-SAU-TREINO-006] C01 Montar o plano', async () => {
     const fake = await renderWorkouts('/workouts');
-    fireEvent.click(await button('Ações do plano'));
+    fireEvent.click(await button('Ações do plano de treino'));
     fireEvent.click(await button(/Por dia da semana/));
     const sheet = within(await screen.findByRole('dialog', { name: 'Por dia da semana' }));
     const pick = (day: string, value: string) => fireEvent.change(sheet.getByRole('combobox', { name: day }), { target: { value } });

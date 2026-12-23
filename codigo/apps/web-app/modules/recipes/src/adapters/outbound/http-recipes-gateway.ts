@@ -35,7 +35,11 @@ export function createHttpRecipesGateway(client: HttpClient): RecipesGateway {
       const { familyId, memberId, kind, role } = me.family;
       let displayName = '';
       try {
-        const page = await get<{ items: Array<{ memberId: string; displayName: string }> }>('family', 'ListFamilyMembers', { familyId, limit: '100' }, call);
+        const page = await versions.read(
+          familyId,
+          (minVersion) => get<{ items: Array<{ memberId: string; displayName: string }> }>('family', 'ListFamilyMembers', { familyId, limit: '100', ...(minVersion === undefined ? {} : { minVersion: String(minVersion) }) }, call),
+          call?.signal,
+        );
         displayName = page.items.find((m) => m.memberId === memberId)?.displayName ?? '';
       } catch {
         // The name only decorates the restriction warning.

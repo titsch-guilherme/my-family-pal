@@ -66,6 +66,9 @@ const touched = (name: string, data: Data): { refs: Ref[]; memberKinds: DocKind[
   }
 };
 
+/** Events that may change which plan a member follows: the log of the plans in force is copied before the plan (DEC-318). */
+const CHANGES_THE_PLAN: ReadonlySet<string> = new Set(['WorkoutPlanSet', 'WorkoutPlanArchived', 'WorkoutDeleted', 'WorkoutCopied']);
+
 /** Copy of the document with only its own fields (the source may carry storage attributes). */
 const clean = (doc: AnyDoc): AnyDoc => {
   const { PK: _pk, SK: _sk, entity: _entity, ...rest } = doc as AnyDoc & Record<string, unknown>;
@@ -156,8 +159,13 @@ export const createProjector = (read: ReadModelRepository, source: WriteModelSou
     const data = (event.data ?? {}) as Data;
     const { refs, memberKinds } = touched(nameOf(event.type), data);
     if (refs.length === 0 && memberKinds.length === 0) return 'ignored';
-    for (const [kind, id] of refs) await resync(event.familyid, kind, id);
     const memberId = str(data, 'memberId') ?? str(data, 'targetMemberId');
+    if (memberId && CHANGES_THE_PLAN.has(nameOf(event.type))) {
+      // Never removed: without a log yet there is nothing to copy, and a tombstone would refuse the one that comes later.
+      const log = await source.get(event.familyid, 'PLANLOG', memberId);
+      if (log) await read.putIfNewer(clean(log));
+    }
+    for (const [kind, id] of refs) await resync(event.familyid, kind, id);
     if (memberId) for (const kind of memberKinds) await resyncMemberKind(event.familyid, kind, memberId);
     return 'applied';
   };
