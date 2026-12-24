@@ -3,7 +3,7 @@ id: ARQ-INFRA-IAC-CICD
 status: proposto
 deriva_de: [03-arquitetura/01-sistema/02-decisoes-adr/0001-estrategia-multi-conta-aws.md, 03-arquitetura/01-sistema/02-decisoes-adr/0002-regiao-aws-primaria.md, 03-arquitetura/01-sistema/02-decisoes-adr/0008-iac-aws-cdk-typescript.md, 03-arquitetura/01-sistema/02-decisoes-adr/0009-ci-cd-github-actions-oidc.md, 03-arquitetura/01-sistema/02-decisoes-adr/0036-workflows-github-templates-de-pr-e-testes-locais.md, codigo/infra, .github/workflows, 98-prompt/2026-12-13-001-diagrama-iac-e-ci-cd.md]
 afeta: [07-devops/ci-cd, 07-devops/infra-como-codigo, codigo/infra]
-atualizado: 2026-12-13
+atualizado: 2026-12-24
 ---
 
 # IaC e esteira de CI/CD — diagrama arquitetural
@@ -86,7 +86,7 @@ flowchart TB
     direction TB
     S1["mfp-org-structure<br/>OUs e contas (importadas, retidas)"]
     S2["mfp-org-identity<br/>Identity Center: permission sets e atribuições"]
-    S3["mfp-org-billing<br/>Budgets dev US$ 20 · prod US$ 50<br/>Cost Anomaly Detection"]
+    S3["mfp-org-billing<br/>Budgets dev US$ 40 · prod US$ 50<br/>Cost Anomaly Detection"]
     S4["mfp-org-services<br/>tipos de política, acesso confiável,<br/>administrador delegado = mfp-security"]
     S5["mfp-org-guardrails<br/>SCPs, RCPs, tag policy por estágio"]
     S6["mfp-org-baseline<br/>StackSets mfp-cdk-bootstrap e mfp-baseline"]
@@ -117,6 +117,7 @@ flowchart TB
     E7["mfp-ENV-svc-identidade-familia<br/>Lambdas, rotas, Pipe do outbox, SQS + DLQ"]
     E8["mfp-ENV-edge -c edge=true<br/>CloudFront + S3 (bloqueado)"]
     E9["mfp-ENV-preview -c preview=true<br/>Amplify Hosting, ponte provisória"]
+    E10["mfp-ENV-backoffice-web (só dev)<br/>painel em admin.dev, ponte provisória"]
     E2 --> E4 --> E5 --> E6 --> E7
     E3 --> E7
   end
@@ -219,6 +220,7 @@ O que garante cada etapa:
 |---|---|---|
 | `mfp-<env>-edge` (CloudFront + S3) | No código, ligado por `-c edge=true`. Bloqueado enquanto a conta não puder usar CloudFront (verificação de conta na AWS) | [`frontends-s3-cloudfront.md`](frontends-s3-cloudfront.md) |
 | `mfp-dev-preview` (Amplify Hosting) | Ponte provisória: mesma landing e `web-app`, com proxy de `/api/*` para a HTTP API. Deploy à mão com `-c preview=true -c version=<sha>`, depois do build web; sai quando o edge subir | [`codigo/infra`](../../../codigo/infra/README.md) |
+| `mfp-dev-backoffice-web` (Amplify Hosting) | Ponte provisória do `web-admin-app` em `admin.dev.my-family-pal.com`, com proxy de `/api/*` para a API de gestão. Publicada pelo `deploy-dev`; sai quando o edge servir esse endereço (`DEC-1200`) | [`codigo/infra`](../../../codigo/infra/README.md) |
 | Frontends, `api-agente` e o portão G2 | Planejados em `deploy-dev.yml` (`_frontend-deploy.yml`, imagem do agente, fumaça, E2E; o assistente entra com um roteiro de fumaça feito à mão e a leitura dos sinais de telemetria, sem portão automático, conforme o ADR-0053); entram quando as suítes existirem | [`07-devops/ci-cd` §4](../../../07-devops/ci-cd/README.md#4-promoção-dev--prod) |
 | Primeiro `cdk import` e bootstrap da gerenciamento | Manuais, com SSO | [`infra-como-codigo` §4.1](../../../07-devops/infra-como-codigo/README.md#41-adoção-da-organização-criada-à-mão-e-ordem-de-deploy) |
 | Drift de `prod` | Hoje só `dev`; `prod` entra na matriz com o primeiro deploy | `ci-infra.yml`, job `drift` |

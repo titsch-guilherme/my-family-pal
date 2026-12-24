@@ -57,7 +57,7 @@
       "type": "string",
       "minLength": 1,
       "maxLength": 64,
-      "description": "Identificador opaco (ULID)."
+      "description": "Receita da família, ou o alimento que já está neste cardápio (RF-ALI-ALIMENTO-019)."
     },
     "servings": {
       "type": "array",

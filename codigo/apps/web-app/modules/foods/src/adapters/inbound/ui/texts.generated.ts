@@ -18,6 +18,9 @@ export const PT_BR = {
     nutrition: 'Alimentação',
     diary: 'Diário',
   },
+  shell: {
+    loadingModule: (module: string) => `Carregando ${module}…`,
+  },
   foods: {
     skeletonBody: 'Catálogo de alimentos e macros por membro. (esqueleto)',
     empty: 'Nenhum alimento cadastrado',
@@ -71,6 +74,11 @@ export const PT_BR = {
     deleted: 'Alimento excluído.',
     measureAdded: 'Medida adicionada.',
     allergensSaved: 'Alérgenos e dietas salvos.',
+    menuMeals: 'Usar ao gerar o cardápio',
+    menuMealsNone: 'Não usado',
+    menuMealsTitle: 'Usar no cardápio',
+    menuMealsHint: (name: string) => `O cardápio pode sugerir ${name} nas refeições marcadas, na medida padrão. Sem nenhuma marcada, ele só entra pelo diário.`,
+    menuMealsSaved: 'Refeições do cardápio salvas.',
     editFood: 'Editar alimento',
     dietBadgeVegan: 'Vegano',
     dietBadgeVegetarian: 'Vegetariano',
@@ -98,6 +106,9 @@ export const PT_BR = {
   },
   navigation: {
     nutritionSections: 'Seções de alimentação',
+  },
+  data: {
+    offlineAction: 'Sem conexão. Tente quando estiver online',
   },
   nutrition: {
     breakfast: 'Café da manhã',
@@ -377,6 +388,10 @@ export const PT_BR = {
     dependentBanner: (name: string) => `Restrições da ${name}. Todo adulto da família é responsável por ela e pode alterar.`,
     healthNotice: 'Os avisos dependem dos dados informados em cada alimento e não substituem orientação médica.',
   },
+  recipes: {
+    lunchAndDinner: 'Almoço e jantar',
+    snacks: 'Lanches',
+  },
   health: {
     unitKg: 'kg',
     unitLb: 'lb',
@@ -410,6 +425,9 @@ export const EN_US: Texts = {
     foods: 'Foods',
     nutrition: 'Nutrition',
     diary: 'Diary',
+  },
+  shell: {
+    loadingModule: (module: string) => `Loading ${module}…`,
   },
   foods: {
     skeletonBody: 'Food catalog and macros per member. (skeleton)',
@@ -464,6 +482,11 @@ export const EN_US: Texts = {
     deleted: 'Food deleted.',
     measureAdded: 'Measure added.',
     allergensSaved: 'Allergens and diets saved.',
+    menuMeals: 'Use when generating the menu',
+    menuMealsNone: 'Not used',
+    menuMealsTitle: 'Use on the menu',
+    menuMealsHint: (name: string) => `The menu can suggest ${name} in the marked meals, in the default measure. With none marked, it only goes in through the diary.`,
+    menuMealsSaved: 'Menu meals saved.',
     editFood: 'Edit food',
     dietBadgeVegan: 'Vegan',
     dietBadgeVegetarian: 'Vegetarian',
@@ -491,6 +514,9 @@ export const EN_US: Texts = {
   },
   navigation: {
     nutritionSections: 'Food sections',
+  },
+  data: {
+    offlineAction: "Offline. Try again when you're online",
   },
   nutrition: {
     breakfast: 'Breakfast',
@@ -769,6 +795,10 @@ export const EN_US: Texts = {
     saved: 'Restrictions saved. The next menu already takes them into account.',
     dependentBanner: (name: string) => `${name}'s restrictions. Every adult in the family is responsible for them and can change them.`,
     healthNotice: 'Warnings depend on the data entered for each food and do not replace medical guidance.',
+  },
+  recipes: {
+    lunchAndDinner: 'Lunch and dinner',
+    snacks: 'Snacks',
   },
   health: {
     unitKg: 'kg',

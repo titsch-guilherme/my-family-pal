@@ -3,7 +3,7 @@ id: FL-SAU-EXECUCAO
 status: rascunho
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino]
 afeta: [app-android, app-ios, web-app]
-atualizado: 2026-12-09
+atualizado: 2026-12-24
 ---
 
 # fluxos — execucao-de-treino
@@ -13,7 +13,7 @@ Design: [`02-fazer-treino-guiado`](../../../../../05-design/fluxos/3-aprovado/sa
 ### FL-SAU-EXECUCAO-01 — Fazer um treino guiado
 
 - Ator principal: o membro (ou o responsável pelo dependente).
-- Requisitos: RF-SAU-EXECUCAO-001 a -008, -011, -012.
+- Requisitos: RF-SAU-EXECUCAO-001 a -008, -011, -012, -016.
 - Gatilho: "Iniciar treino" no plano ou num treino.
 
 **Caminho feliz**
@@ -34,6 +34,8 @@ Design: [`02-fazer-treino-guiado`](../../../../../05-design/fluxos/3-aprovado/sa
 - A6 — toca no relógio: pausa os dois relógios; "Retomar" ou registrar uma série continua.
 - A7 — ajusta o descanso e toca em "Usar {tempo} sempre": vale para as próximas séries da sessão.
 - A8 — toca no nome do exercício: vê o detalhe e volta à mesma série.
+- A9 — exercício por contagem regressiva: toca em "Iniciar contagem", 5 s de preparo, e a série se registra sozinha no fim; o descanso começa.
+- A10 — exercício por cronômetro: toca em "Iniciar cronômetro" e, ao terminar, em "Concluir série".
 
 **Erros**
 - E1 — app fechado ou sem rede: `FL-SAU-EXECUCAO-03`.

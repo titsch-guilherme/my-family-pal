@@ -343,6 +343,15 @@ export function fakeDiaryMethods(
         return { entryIds: [entry.entryId] };
       }
       const quantity = input.servings ?? plan.portion;
+      // A food of the menu is logged as a food, in its measure (DEC-1185).
+      if (plan.serving) {
+        const planned = foodEntry(
+          { kind: 'food', foodId: plan.recipeId, measureId: plan.serving.measureId, quantity: round2(quantity * plan.serving.quantity) },
+          { memberId: input.memberId, date: input.date, meal: input.meal, recordedBy: me.memberId },
+        );
+        state.entries = [...state.entries, { ...planned, fromMenu: true }];
+        return { entryIds: [planned.entryId] };
+      }
       const recipe = FAKE_DIARY_RECIPES.find((r) => r.recipeId === plan.recipeId);
       const per = recipe?.perServing ?? { kcal: plan.kcal / plan.portion, proteinG: 0, carbsG: 0, fatG: 0 };
       const entry: StoredEntry = {

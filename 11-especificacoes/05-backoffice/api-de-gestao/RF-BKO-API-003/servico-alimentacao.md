@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-BKO-API-003-servico-alimentacao
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
-responsavel: 
+responsavel: Implementar a API de gestão por módulo no backoffice
 rf: RF-BKO-API-003
 componente: servico-alimentacao
 deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/api-de-gestao/historias-de-usuario, 10-revisoes-de-requisitos/05-backoffice]
 afeta: [servico-alimentacao]
-base: 5e92dbef060d382b
-atualizado: 2026-12-23
+base: 223f5d8bd8392589
+atualizado: 2026-12-24
 ---
 
 # RF-BKO-API-003 · servico-alimentacao — Gerir o cardápio de uma família pela API
@@ -75,7 +75,7 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 - **Níveis:** unidade (domínio e handlers) e integração (Fastify `inject`, adaptadores) em `tests/` de cada lado; contrato (payload validado pelo JSON Schema). Onde roda: CI ci-servicos-cqrs ([estratégia de testes](../../../../06-qualidade/estrategia-de-testes/README.md)).
 - **Camadas:** a coluna Camada vem da tabela **Casos de teste** do RF, aprovada na revisão. Cada caso precisa de um teste nessa camada (no registro, a coluna `Nível` começa pelo nome da camada), e a auditoria de desenvolvimento confere.
 - **Verificar antes do PR:** `pnpm typecheck && pnpm test && pnpm build` em `command-side` e `query-side` ([comandos de verificação](../../../../07-devops/README.md#comandos-de-verificação-o-mesmo-que-o-ci-roda)).
-- **Registro de validação:** `06-qualidade/validacoes/05-backoffice/api-de-gestao/RF-BKO-API-003.md` (ainda não criado). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-BKO-API-003 --componentes id-fam,ali,sau,admin`. Cada componente preenche as próprias linhas (`Componente` = `ali`), acrescenta a execução e, no fim, `revalidar` e `indice 05-backoffice --matriz` (`/validar-requisito`).
+- **Registro de validação:** [RF-BKO-API-003.md](../../../../06-qualidade/validacoes/05-backoffice/api-de-gestao/RF-BKO-API-003.md). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-BKO-API-003 --componentes id-fam,ali,sau,admin`. Cada componente preenche as próprias linhas (`Componente` = `ali`), acrescenta a execução e, no fim, `revalidar` (`/validar-requisito`).
 - **Definition of Done:** [template de PR do componente](../../../../.github/PULL_REQUEST_TEMPLATE/servicos-cqrs.md); marque esta spec como `implementada` com `especificacao.py status`.
 
 ## 7. Base desta spec
@@ -93,14 +93,14 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-BKO-API-003` | `190af76fb9438660` |
 | RN | `RN-BKO-API-004` | `5ac71c2723639dca` |
 | Contrato | `codigo/contratos/nutrition/admin/commands/AdminGenerateWeeklyMenu.v1.json` | `f3ef6a4571a16e1e` |
-| Contrato | `codigo/contratos/nutrition/admin/commands/AdminUpdateMenuMeal.v1.json` | `77d6b23d8f716439` |
-| Contrato | `codigo/contratos/nutrition/admin/queries/AdminGetWeeklyMenu.v1.json` | `71983af8ae436b76` |
+| Contrato | `codigo/contratos/nutrition/admin/commands/AdminUpdateMenuMeal.v1.json` | `ea794166a4468b60` |
+| Contrato | `codigo/contratos/nutrition/admin/queries/AdminGetWeeklyMenu.v1.json` | `604bb16f539dfd2f` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
 
 <!-- manual:inicio -->
-Escreva aqui decisões locais, desvios, links de PR e o que o próximo implementador precisa saber. Esta seção não é reescrita.
+- Usa o `admin-mirror.ts` do RF-BKO-API-004. Decisões: cobertura à vista (DEC-1502); 422 para receita de fora e avisos da prévia (DEC-1503).
 <!-- manual:fim -->
 
 ## Histórico
@@ -108,3 +108,6 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-23 | criada | gerada a partir do RF aprovado |
+| 2026-12-24 | base alterada | Contrato `codigo/contratos/nutrition/admin/commands/AdminUpdateMenuMeal.v1.json` (77d6b23d→ea794166); Contrato `codigo/contratos/nutrition/admin/queries/AdminGetWeeklyMenu.v1.json` (71983af8→1b48096b) |
+| 2026-12-24 | base alterada | Contrato `codigo/contratos/nutrition/admin/queries/AdminGetWeeklyMenu.v1.json` (1b48096b→604bb16f) |
+| 2026-12-24 | status a fazer → implementada | Implementar a API de gestão por módulo no backoffice |

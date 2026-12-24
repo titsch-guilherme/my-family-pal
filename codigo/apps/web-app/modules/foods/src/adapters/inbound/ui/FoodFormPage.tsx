@@ -58,7 +58,7 @@ export function FoodFormPage() {
   const fromDiary = editing ? null : diaryAddFrom(searchParams);
   const back = editing ? routes.foods.food(foodId!) : (returnTo ?? fromDiary ?? routes.foods.root());
   const title = editing ? t.foods.editFood : t.foods.createFood;
-  if (context.isPending || (editing && food.isPending)) return <Screen centered topBar={<FoodBar title={title} back={back} />}><Loading /></Screen>;
+  if (context.isPending || (editing && food.isPending)) return <Screen centered topBar={<FoodBar title={title} back={back} />}><Loading shape="item" /></Screen>;
   if (!context.data || (editing && (!food.data || food.data.source !== 'family')) || !context.data.canEdit) {
     return (
       <Screen centered topBar={<FoodBar title={title} back={back} />}>

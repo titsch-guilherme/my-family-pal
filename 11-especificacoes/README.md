@@ -3,7 +3,7 @@ id: ESP
 status: proposto
 deriva_de: [AGENTS.md, 01-requisitos-funcionais, 10-revisoes-de-requisitos, 05-design, 03-arquitetura/01-sistema/09-modulos-e-camadas, 06-qualidade/validacoes, 98-prompt/2026-12-08-008-specs-de-implementacao.md]
 afeta: [codigo, 04-componentes, 06-qualidade/validacoes]
-atualizado: 2026-12-08
+atualizado: 2026-12-23
 ---
 
 # Especificações de implementação
@@ -53,7 +53,7 @@ O gerador não inventa nada: lê o mesmo inventário da revisão de requisitos (
 |---|---|
 | Quais componentes implementam o RF | Coluna "Componentes" da [matriz de rastreabilidade](../06-qualidade/rastreabilidade/README.md) (`apps` = Android, iOS e web), exceto `api-agente` fora do módulo dele (ver abaixo) |
 | Contratos | Coluna "Contratos" da matriz, schemas em `codigo/contratos/`, catálogo em `03-arquitetura/01-sistema/03-cqrs-e-eventos` |
-| Telas, estados, tamanhos, componentes do design system, fluxos | `05-design/telas/<etapa>/<modulo>/` e `05-design/fluxos/<etapa>/<modulo>/` cuja linha "Requisitos" cita o RF |
+| Telas, estados, tamanhos, componentes do design system, fluxos | `05-design/telas/<etapa>/<modulo>/` e `05-design/fluxos/<etapa>/<modulo>/` cuja linha "Requisitos" cita o RF. Tela aprovada de outro módulo que cita o RF também entra: se o módulo do RF não tem tela para ele, é a tela da spec; se tem, vira só um link |
 | Regras, cenários, história | `01-requisitos-funcionais/<modulo>/capacidades/<capacidade>/` |
 | RNF e ADRs | Colunas "RNF" e "ADR" da matriz |
 | Aprovação | `10-revisoes-de-requisitos/<modulo>/estado.json` (com o hash: aprovação invalidada não conta) |

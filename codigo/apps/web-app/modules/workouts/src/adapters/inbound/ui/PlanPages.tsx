@@ -51,6 +51,8 @@ const countText = (n: number, one: (n: number) => string, many: (n: number) => s
 const exercisesText = (n: number) => countText(n, t.workouts.countExercisesOne, t.workouts.countExercises);
 /** The error code of a refused command (`problem.code`). */
 const problemCode = (e: unknown): string | undefined => (e as { problem?: { code?: string } } | null)?.problem?.code;
+/** The place chosen in the plan is no longer there (RN-SAU-TREINO-017). */
+const PLACE_REFUSED: ReadonlySet<string> = new Set(['plan-placement-invalid', 'plan-cycle-full']);
 const timeOf = (iso: string) => new Intl.DateTimeFormat(uiLocale(), { hour: 'numeric', minute: '2-digit' }).format(new Date(iso));
 
 /** "Puxar 1 · 3 de 7 exercícios · começou às 7:42". */
@@ -1186,9 +1188,14 @@ export function WorkoutEditPage() {
   const editing = useQuery({ queryKey: keys.workout(workoutId ?? ''), queryFn: ({ signal }) => uc.getWorkout(workoutId!, { signal }), enabled: !!workoutId });
   const chosenIds = useMemo(() => (params.get('ex') ?? '').split(',').filter(Boolean), [params]);
   const chosen = useQuery({ queryKey: keys.search({ ids: chosenIds }), queryFn: ({ signal }) => Promise.all(chosenIds.map((id) => uc.getExercise(id, { signal }))), enabled: !workoutId && chosenIds.length > 0 });
+  // Of the owner of the workout, whoever builds it (RF-SAU-TREINO-019). Not kept after the screen: Preferências changes them.
+  const defaults = useQuery({ queryKey: keys.trainingDefaults(member?.memberId ?? ''), queryFn: ({ signal }) => uc.trainingDefaults(member!.memberId, { signal }), enabled: !workoutId && !!member && chosenIds.length > 0, gcTime: 0 });
   const [name, setName] = useState(params.get('name') ?? '');
   // The place in the plan chosen with the name, before the exercises (RN-SAU-TREINO-017).
-  const place = params.get('place');
+  const askedPlace = params.get('place');
+  // The service refused that place: the plan changed while the workout was being made. The next save keeps it free.
+  const [placeRefused, setPlaceRefused] = useState(false);
+  const place = placeRefused ? '' : askedPlace;
   // The plan being created with this workout as its first one.
   const newPlan = params.get('plan');
   const [exercises, setExercises] = useState<WorkoutExercise[] | null>(null);
@@ -1211,16 +1218,16 @@ export function WorkoutEditPage() {
     }
   }, [editing.data, exercises]);
   useEffect(() => {
-    if (!workoutId && exercises === null && member && (chosenIds.length === 0 || chosen.data)) {
+    if (!workoutId && exercises === null && member && (chosenIds.length === 0 || (chosen.data && defaults.data))) {
       // Coming back from the library: what was already set in the exercises of the workout being created stays.
       const kept = newWorkoutDraft && member && newWorkoutDraft.memberId === member.memberId ? [...newWorkoutDraft.exercises] : [];
       const take = (id: string) => {
         const i = kept.findIndex((x) => x.exerciseId === id);
         return i < 0 ? undefined : kept.splice(i, 1)[0];
       };
-      setExercises((chosen.data ?? []).map((e) => take(e.exerciseId) ?? newWorkoutExercise(e as ExerciseSummary)));
+      setExercises((chosen.data ?? []).map((e) => take(e.exerciseId) ?? newWorkoutExercise(e as ExerciseSummary, defaults.data!)));
     }
-  }, [workoutId, chosen.data, chosenIds.length, exercises, member]);
+  }, [workoutId, chosen.data, defaults.data, chosenIds.length, exercises, member]);
   useEffect(() => {
     if (workoutId || exercises === null || !member) return;
     const createdId = newWorkoutDraft?.memberId === member.memberId ? newWorkoutDraft.createdId : undefined;
@@ -1234,7 +1241,7 @@ export function WorkoutEditPage() {
   }, [member, workoutId]);
 
   if (hh && member && !workoutId && !params.has('name') && chosenIds.length === 0) return <Navigate replace to={withParams(ROOT, { ...memberParam(hh, member), new: '1' })} />;
-  if (!hh || !member || exercises === null) return <LoadState of={[household, editing, chosen]} />;
+  if (!hh || !member || exercises === null) return <LoadState of={[household, editing, chosen, defaults]} />;
   const keep = memberParam(hh, member);
   const list_ = exercises;
   const base: Workout = editing.data ?? { workoutId: '', memberId: member.memberId, name, estimatedMinutes: 0, estimatedMinutesSource: 'calculated', exercises: list_, updatedAt: '' };
@@ -1265,8 +1272,9 @@ export function WorkoutEditPage() {
     setFailed(false);
     try {
       await saveAll();
-    } catch {
+    } catch (e) {
       // What was typed stays on the screen, to save again (FL-SAU-TREINO-02, E2).
+      if (PLACE_REFUSED.has(problemCode(e) ?? '')) setPlaceRefused(true);
       setFailed(true);
     }
   };
@@ -1316,7 +1324,7 @@ export function WorkoutEditPage() {
         ) : null}
         {failed ? (
           <p className="mfp-field__error" role="alert" style={{ display: 'flex', margin: 0 }}>
-            {t.workouts.saveFailed}
+            {placeRefused ? t.workouts.placeRefused : t.workouts.saveFailed}
           </p>
         ) : null}
         <Link to={addHref} className="mfp-button mfp-button--outline">

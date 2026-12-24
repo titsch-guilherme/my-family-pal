@@ -1,0 +1,35 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "05-backoffice",
+  "rodada": "2026-12-24-r12",
+  "gerado_em": "2026-12-24T02:37:41",
+  "exportado_em": "2026-12-24T02:38:45Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Aprovado no cartão da r12, na thread \"Implementar o módulo do backoffice\", em 2026-12-24 02:38 UTC (\"Aprovar a r12\"). A página foi atualizada às 02:37 UTC, depois do cartão: as três ações em todas as linhas e os textos de erro.",
+  "itens": {
+    "RF:RF-BKO-ACESSO-006": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "61d56dd08e95457f",
+      "tipo": "RF",
+      "id": "RF-BKO-ACESSO-006",
+      "titulo": "Gerir operadores"
+    },
+    "ART:catalogo-de-textos": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "b0e8a6211dc3fc14",
+      "tipo": "ART",
+      "id": "ART-TEXTOS",
+      "titulo": "Catálogo de textos dos apps"
+    },
+    "TELA:backoffice/Operadores": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "2f37f25374771332",
+      "tipo": "TELA",
+      "id": "backoffice/Operadores",
+      "titulo": "9. Operadores e clientes"
+    }
+  }
+}

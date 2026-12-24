@@ -5,6 +5,8 @@ import { createQueryHandlers } from '../application/queries.ts';
 import { createRecipeQueries } from '../application/recipe-queries.ts';
 import { createSuggestionQueries } from '../application/suggested-queries.ts';
 import { createMenuQueries } from '../application/menu-queries.ts';
+import { createHomeQueries } from '../application/home-queries.ts';
+import { createShoppingQueries } from '../application/shopping-queries.ts';
 import { waitingForVersions } from '../application/read-your-writes.ts';
 import type { BaseCatalogSource, ReadModel, WriteModelSource } from '../ports/read-model.ts';
 import type { Config } from './config.ts';
@@ -26,7 +28,7 @@ export interface Overrides {
   readonly clock?: Clock;
 }
 
-export type QueryHandlers = ReturnType<typeof createQueryHandlers> & ReturnType<typeof createMemberQueries> & ReturnType<typeof createRecipeQueries> & ReturnType<typeof createMenuQueries> & ReturnType<typeof createSuggestionQueries>;
+export type QueryHandlers = ReturnType<typeof createQueryHandlers> & ReturnType<typeof createMemberQueries> & ReturnType<typeof createRecipeQueries> & ReturnType<typeof createMenuQueries> & ReturnType<typeof createHomeQueries> & ReturnType<typeof createSuggestionQueries> & ReturnType<typeof createShoppingQueries>;
 
 const AWS = 'the AWS composition only builds DynamoDB adapters; the in-memory ones live in main/local.ts (ADR-0067)';
 
@@ -61,7 +63,9 @@ export const createContainer = async (config: Config, overrides: Overrides = {})
       ...createMemberQueries(views, baseCatalog, clock),
       ...createRecipeQueries(views, clock),
       ...createMenuQueries(views),
+      ...createHomeQueries(views),
       ...createSuggestionQueries(views, clock),
+      ...createShoppingQueries(views, clock),
     }),
     project: createProjector(source, views),
   };

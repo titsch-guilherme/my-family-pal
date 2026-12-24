@@ -112,6 +112,7 @@ export const org: OrgConfig = {
     // Moves to `nonprod` and then `all` only with the owner's explicit approval (SCPs can lock access).
     stage: 'all',
     allowedRegions: ['us-east-1'],
+    modelRegions: ['us-east-1', 'us-east-2', 'us-west-2'],
     attachments: {
       'deny-leave-organization': ['root'],
       'protect-audit-trail': ['root'],
@@ -130,7 +131,7 @@ export const org: OrgConfig = {
   billing: {
     alertEmail: envVar('MFP_BILLING_ALERT_EMAIL', 'billing@example.com'),
     budgets: [
-      { name: 'mfp-dev-mensal', account: 'dev', monthlyUsd: 20, alertsPercentActual: [50, 80, 100], alertsPercentForecast: [100] },
+      { name: 'mfp-dev-mensal', account: 'dev', monthlyUsd: 40, alertsPercentActual: [50, 80, 100], alertsPercentForecast: [100] },
       { name: 'mfp-prod-mensal', account: 'prod', monthlyUsd: 50, alertsPercentActual: [50, 80, 100], alertsPercentForecast: [100] },
     ],
     anomaly: { monitorName: 'Default-Services-Monitor', subscriptionName: 'Default-Services-Subscription', thresholdUsd: 5, thresholdPercent: 40 },

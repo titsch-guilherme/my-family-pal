@@ -3,7 +3,7 @@ id: HU-SAU-EXECUCAO
 status: rascunho
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino]
 afeta: [app-android, app-ios, web-app, servico-saude]
-atualizado: 2026-12-16
+atualizado: 2026-12-24
 ---
 
 # historias-de-usuario — execucao-de-treino
@@ -692,3 +692,157 @@ Cenário: Leitor de tela
 | C05 Tela larga | — | and, ios, web | and, ios, web | — |
 | C06 Sessão de outro membro | — | and, ios, web | — | — |
 | C07 Leitor de tela | — | and, ios, web | — | — |
+
+### RF-SAU-EXECUCAO-016 — Marcar a série por tempo com cronômetro ou contagem regressiva
+
+**Como** membro, **quero** que o app conte o tempo dos exercícios que não são por repetições, **para** fazer a prancha até o tempo combinado e saber quanto corri sem usar outro relógio.
+
+- Origem: pedido (2026-12-24: "corrida é por cronômetro, prancha é um exercício de countdown"). Regras: `RN-SAU-EXECUCAO-017`, `-003`, `-005`, `-010`, `-013`, `-014`; `RN-SAU-EXERCICIO-010`; `RN-SAU-TREINO-003`. Componente: `SetTimer` (novo). Decisões na rodada: `SAU-P-32` a `SAU-P-36`.
+
+```gherkin
+Cenário: Iniciar a contagem regressiva
+  Dado a "Prancha" com 3 séries de 30 s
+  Quando o usuário toca em "Iniciar contagem"
+  Então vê "Prepare-se" por 5 s e a contagem começa em 0:30
+  E "Começar agora" pula o preparo
+
+Cenário: Contagem chega ao fim
+  Dado a contagem da série 1 da "Prancha" nos últimos 3 s
+  Quando ela chega a zero
+  Então o som e a vibração avisam o fim
+  E a série 1 fica feita com 30 s, sem nenhum toque, e o descanso começa
+
+Cenário: Parar antes do fim
+  Dado a contagem da "Prancha" com 0:08 restantes de 0:30
+  Quando o usuário toca em "Parar e registrar"
+  Então a série fica feita com 22 s e o descanso começa
+
+Cenário: Um lado de cada vez
+  Dado a "Prancha lateral", por lado, com 30 s
+  Quando a contagem do primeiro lado chega a zero
+  Então o app mostra "Troque de lado" por 5 s e conta o segundo lado
+  E a série só é registrada no fim do segundo, com 30 s por lado
+
+Cenário: Registrar com o cronômetro
+  Dado a "Corrida" com 1 série de 20:00
+  Quando o usuário toca em "Iniciar cronômetro", corre e toca em "Concluir série" aos 23:41
+  Então a série fica feita com 23:41
+
+Cenário: Cronômetro passa do alvo
+  Dado o cronômetro da "Corrida" com alvo de 20:00
+  Quando ele chega a 20:00
+  Então o app toca e vibra uma vez e mostra "Alvo de 20:00 alcançado"
+  E o tempo continua contando
+
+Cenário: Pausar o relógio da série
+  Dado a contagem da "Prancha" em 0:18
+  Quando o usuário toca em "Pausar" e, um minuto depois, em "Retomar"
+  Então a contagem segue de 0:18 e o relógio do treino não parou
+
+Cenário: Cancelar sem registrar
+  Dado a contagem da "Prancha" correndo
+  Quando o usuário toca em "Cancelar"
+  Então nada é registrado e a série volta a mostrar o alvo de 30 s
+
+Cenário: Digitar o tempo
+  Quando o usuário digita 45 s na série 1 da "Prancha" e toca no check
+  Então a série fica feita com 45 s, sem usar o relógio
+
+Cenário: Um relógio de série por vez
+  Dado o cronômetro da "Corrida" correndo
+  Quando o usuário abre a "Prancha" e toca em "Iniciar contagem"
+  Então o app diz "Corrida está contando." e oferece "Ir para Corrida"
+  E nenhuma contagem nova começa
+
+Cenário: Fora do app
+  Dado a contagem da "Prancha" correndo no iOS ou no Android
+  Quando o usuário sai do app
+  Então a Live Activity ou a notificação fixa mostra o tempo que falta
+  E, no fim, o aviso local diz que a série foi registrada
+
+Cenário: App fechado durante a contagem
+  Dado o cronômetro da "Corrida" em 5:00 quando o app é fechado
+  Quando o usuário reabre o app 2 minutos depois
+  Então o cronômetro mostra 7:00 e continua
+
+Cenário: Leitor de tela
+  Dado o leitor de tela ligado e a contagem da "Prancha" correndo
+  Então ele anuncia o início, a metade, os últimos 10 segundos e o fim, e não cada segundo
+```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Iniciar a contagem regressiva | and, ios, web | and, ios, web | and, ios, web | and, ios, web |
+| C02 Contagem chega ao fim | and, ios, web, sau | and, ios, web | and, ios, web | and, ios, web |
+| C03 Parar antes do fim | and, ios, web, sau | and, ios, web | — | and, ios, web |
+| C04 Um lado de cada vez | and, ios, web | and, ios, web | and, ios, web | and, ios, web |
+| C05 Registrar com o cronômetro | and, ios, web, sau | and, ios, web | and, ios, web | and, ios, web |
+| C06 Cronômetro passa do alvo | and, ios, web | and, ios, web | and, ios, web | — |
+| C07 Pausar o relógio da série | and, ios, web | and, ios, web | and, ios, web | and, ios, web |
+| C08 Cancelar sem registrar | — | and, ios, web | — | and, ios, web |
+| C09 Digitar o tempo | sau | and, ios, web | and, ios, web | and, ios, web |
+| C10 Um relógio de série por vez | — | and, ios, web | — | — |
+| C11 Fora do app | — | and, ios | and, ios | — |
+| C12 App fechado durante a contagem | and, ios, web | and, ios, web | — | and, ios, web |
+| C13 Leitor de tela | — | and, ios, web | — | — |
+
+### RF-SAU-EXECUCAO-017 — Atualizar o treino pelo resumo de um treino já salvo
+
+**Como** membro, **quero** abrir o resumo do treino que concluí pelo assistente e levar as mudanças do dia para o treino, **para** não perder o que ajustei só porque o treino já foi salvo.
+
+- Origem: derivado (`RF-IA-TREINO-007` C06: "Abrir resumo" traz as opções de atualizar o treino); decidido em 2026-12-24 (PQ-1532). Regras: `RN-SAU-EXECUCAO-018`, `-006`, `-011`. Tela: `ResumoTreino`.
+
+```gherkin
+Cenário: Abrir o resumo do treino salvo
+  Dado que o usuário concluiu o "Puxar 1" pelo assistente
+  Quando toca em "Abrir resumo"
+  Então vê a duração, o volume, as séries, os recordes, o mapa muscular e os exercícios do treino salvo
+  E não vê "Salvar treino" nem "Descartar", e as séries não podem ser corrigidas ali
+
+Cenário: Levar as mudanças para o treino
+  Dado que na sessão salva o usuário trocou um exercício
+  Quando marca "Atualizar o treino com essas mudanças" e toca em "Atualizar treino"
+  Então o treino passa a ter o exercício trocado
+  E o app mostra "Treino atualizado." e as opções somem do resumo
+
+Cenário: Usar as cargas de hoje
+  Quando marca "Usar as cargas de hoje como alvo" e toca em "Atualizar treino"
+  Então as cargas alvo do treino passam a ser as da sessão salva
+
+Cenário: Nenhuma opção marcada
+  Então as duas opções aparecem desmarcadas e "Atualizar treino" fica desligado
+
+Cenário: Nada a levar
+  Dado que a sessão foi igual ao treino
+  Então o resumo não mostra as opções nem "Atualizar treino"
+
+Cenário: O treino mudou depois
+  Dado que alguém editou o "Puxar 1" depois da sessão
+  Então o resumo não mostra as opções
+  E, se a edição chegar com o resumo já aberto, "Atualizar treino" não muda nada e o app mostra "O treino mudou depois desta sessão. Nada foi atualizado."
+
+Cenário: Treino livre
+  Dado que a sessão salva era um treino livre
+  Quando o usuário marca "Salvar como treino novo", confere o nome e toca em "Salvar treino novo"
+  Então o treino novo entra na lista uma vez só, mesmo que o pedido se repita
+
+Cenário: Resumo de um dependente
+  Dado que o responsável concluiu o treino da Lia pelo assistente
+  Quando toca em "Abrir resumo"
+  Então vê o resumo da Lia, e as opções mudam o treino da Lia
+```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Abrir o resumo do treino salvo | — | and, ios, web | and, ios, web | and, ios, web |
+| C02 Levar as mudanças para o treino | sau | and, ios, web | and, ios, web | and, ios, web |
+| C03 Usar as cargas de hoje | sau | and, ios, web | — | and, ios, web |
+| C04 Nenhuma opção marcada | — | and, ios, web | and, ios, web | — |
+| C05 Nada a levar | sau | and, ios, web | — | — |
+| C06 O treino mudou depois | sau | and, ios, web | — | — |
+| C07 Treino livre | sau | and, ios, web | and, ios, web | — |
+| C08 Resumo de um dependente | sau | and, ios, web | — | and, ios, web |

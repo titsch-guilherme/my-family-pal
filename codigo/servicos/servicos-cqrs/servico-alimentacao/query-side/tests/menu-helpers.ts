@@ -23,6 +23,7 @@ export const exampleMenu = (over: Partial<MenuRecord> = {}): MenuRecord & Record
   ],
   warnings: ['repeated-recipes', `coverage:${MEMBERS.marina}:2026-12-10:protein:70`],
   approvedAt: null,
+  version: 1,
   ...over,
 });
 

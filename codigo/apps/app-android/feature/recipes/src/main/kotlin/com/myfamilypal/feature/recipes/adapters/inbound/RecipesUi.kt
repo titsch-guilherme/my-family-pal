@@ -126,7 +126,7 @@ internal fun RecipesFrame(
         floatingActionButton = { fab?.invoke() },
         // With a dock the Snackbar sits above it; without one it floats over the content and the FAB, as proto.css
         // `.proto-snackbar` (84 dp from the bottom, 20 dp above the tab bar on the phone's root screens).
-        snackbarHost = { if (dock != null) MfpSnackbarHost(snackbar) },
+        snackbarHost = { if (dock != null) MfpSnackbarHost(snackbar, wideBottom = 84.dp) },
     ) { padding ->
         BoxWithConstraints(Modifier.fillMaxSize().padding(padding)) {
             val margin = if (mfpCompactWindow()) 16.dp else 24.dp
@@ -140,7 +140,7 @@ internal fun RecipesFrame(
     }
     if (dock == null) {
         val bottom = if (!back && mfpCompactWindow()) 20.dp else 84.dp
-        MfpSnackbarHost(snackbar, Modifier.align(Alignment.BottomCenter).padding(bottom = bottom))
+        MfpSnackbarHost(snackbar, Modifier.align(Alignment.BottomCenter).padding(bottom = bottom), wideBottom = 84.dp)
     }
     }
 }

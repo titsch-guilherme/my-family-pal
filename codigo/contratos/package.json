@@ -8,12 +8,15 @@
   "exports": {
     ".": "./src/index.ts",
     "./agent/*": "./agent/*",
+    "./backoffice/*": "./backoffice/*",
     "./family/*": "./family/*",
     "./flags/*": "./flags/*",
     "./health/*": "./health/*",
     "./waitlist/*": "./waitlist/*",
     "./legal/*": "./legal/*",
-    "./nutrition/*": "./nutrition/*"
+    "./notifications/*": "./notifications/*",
+    "./nutrition/*": "./nutrition/*",
+    "./planner/*": "./planner/*"
   },
   "scripts": {
     "typecheck": "tsc -p tsconfig.json",

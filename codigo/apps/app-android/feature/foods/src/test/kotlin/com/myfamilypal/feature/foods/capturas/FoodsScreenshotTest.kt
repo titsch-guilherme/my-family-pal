@@ -35,7 +35,11 @@ class FoodsScreenshotTest(private val v: Variante<FoodsScreens>) {
 
     @Test
     fun captura() {
-        val persona = if (v.caso.id == "alimentos-vazio-familia") FakePersona.EmptyFamily else FakePersona.Adult
+        val persona = when (v.caso.id) {
+            "alimentos-vazio-familia" -> FakePersona.EmptyFamily
+            "alimentos-detalhe-dependente" -> FakePersona.Dependent
+            else -> FakePersona.Adult
+        }
         val s = FoodsScreens(compose, FoodsWorld(persona), Moldura.de(v))
         v.caso.roteiro(s)
         Moldura.gravar(compose, v)
@@ -59,6 +63,11 @@ class FoodsScreenshotTest(private val v: Variante<FoodsScreens>) {
         val casos: List<Caso<FoodsScreens>> = listOf(
             // ------------------------------------------------------------------ Diário
             diario("RF-ALI-DIARIO-001", "diario-hoje") { diary() },
+            // RN-ALI-DIARIO-019: offline, the day kept on the device with the notice and no add button.
+            diario("RF-ALI-DIARIO-003", "diario-sem-conexao") {
+                world.connectivity.set(false)
+                diary()
+            },
             diario("RF-ALI-DIARIO-015", "diario-menu-add") {
                 diary()
                 clickLast("Adicionar")
@@ -176,7 +185,11 @@ class FoodsScreenshotTest(private val v: Variante<FoodsScreens>) {
             // RF-ALI-MACRO-010 and -012 adjourned (DEC-070): the target screen, as on the web and iOS.
             adicionar("RF-ALI-MACRO-003", "meta-nutricional-sugerida") { targets() },
             adicionar("RF-ALI-MACRO-003", "meta-nutricional-antiga") { targets() },
-            adicionar("RF-ALI-MACRO-002", "meta-nutricional-dependente") { targets(member = "lia") },
+            // The dependent's target in grams, as the prototype draws it (MetaNutricional `dependente`): 30 g of protein.
+            adicionar("RF-ALI-MACRO-002", "meta-nutricional-dependente") {
+                targetsEdit(member = "lia")
+                type("Proteína", "30")
+            },
             adicionar("RF-ALI-MACRO-003", "meta-nutricional-outro-adulto") { targets(member = "marina") },
             adicionar("RF-ALI-MACRO-008", "meta-nutricional-historico") { targetsHistory() },
             adicionar("RF-ALI-MACRO-005", "meta-nutricional-remover") {
@@ -203,7 +216,16 @@ class FoodsScreenshotTest(private val v: Variante<FoodsScreens>) {
                 click("Adicionar ao catálogo da família")
                 detail(ARROZ)
             },
+            // RF-ALI-ALIMENTO-004 C02: the family already copied the item; the add is refused, the action goes away.
+            alimentos("RF-ALI-ALIMENTO-004", "alimentos-ja-na-familia") {
+                world.state.family = world.state.family + world.state.base.first { it.foodId == ARROZ }.copy(foodId = "copia-arroz", fromBaseFoodId = ARROZ)
+                detail(ARROZ)
+                click("Adicionar ao catálogo da família")
+                exists("Já está no catálogo da família")
+                absent("Adicionar ao catálogo da família")
+            },
             alimentos("RF-ALI-ALIMENTO-003", "alimentos-detalhe-familia") { detail(PAO_DE_QUEIJO) },
+            alimentos("RF-ALI-ALIMENTO-003", "alimentos-detalhe-dependente") { detail(PAO_DE_QUEIJO) },
             alimentos("RF-ALI-ALIMENTO-006", "alimentos-acoes") {
                 detail(PAO_DE_QUEIJO)
                 tap("Mais ações")
@@ -215,6 +237,14 @@ class FoodsScreenshotTest(private val v: Variante<FoodsScreens>) {
                 type("Carboidrato, g", "52")
                 type("Proteína, g", "5")
                 type("Gordura, g", "12")
+            },
+            alimentos("RF-ALI-ALIMENTO-005", "alimentos-criar-erro") {
+                form()
+                type("Nome", "Bolo de fubá da tia")
+                type("Calorias, kcal", "340")
+                type("Carboidrato, g", "52")
+                type("Gordura, g", "12")
+                click("Salvar")
             },
             alimentos("RF-ALI-ALIMENTO-016", "alimentos-criar-porcao") {
                 form()
@@ -234,6 +264,7 @@ class FoodsScreenshotTest(private val v: Variante<FoodsScreens>) {
                 type("Nome", "1 porção da festa")
             },
             alimentos("RF-ALI-RESTRICAO-006", "alimentos-alergenos") { allergens(PAO_DE_QUEIJO) },
+            alimentos("RF-ALI-ALIMENTO-019", "alimentos-refeicoes") { menuMeals(PAO_DE_QUEIJO) },
             alimentos("RF-ALI-ALIMENTO-007", "alimentos-excluir") {
                 detail(PAO_DE_QUEIJO)
                 tap("Mais ações")

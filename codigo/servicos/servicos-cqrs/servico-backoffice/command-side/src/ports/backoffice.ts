@@ -1,0 +1,75 @@
+import type { ConfirmationStore, Operator, OperatorAccounts, OperatorRole } from '@mfp/admin-kit/core';
+import type { IdempotencyStore } from '@mfp/service-kit';
+
+/** What only reads the operators' pool. */
+export interface OperatorReader extends OperatorAccounts {
+  find(operatorId: string): Promise<Operator | undefined>;
+  list(): Promise<ReadonlyArray<Operator>>;
+}
+
+export interface Invitation {
+  readonly email: string;
+  readonly name: string;
+  readonly roles: ReadonlyArray<OperatorRole>;
+}
+
+/** The operators' pool (ADR-0060). Roles are read from it on every call, so a change is worth on the next one. */
+export interface OperatorDirectory extends OperatorReader {
+  /** Creates the account and has the invitation e-mailed. Refuses an e-mail that is already an operator. */
+  invite(invitation: Invitation): Promise<Operator>;
+  setRoles(operator: Operator, roles: ReadonlyArray<OperatorRole>): Promise<void>;
+  /** Blocks the sign-in and ends every session. */
+  deactivate(operator: Operator): Promise<void>;
+  /** Removes both factors and sends a new invitation, keeping the `operatorId`, the name, the e-mail and the roles. */
+  resetFactors(operator: Operator): Promise<Operator>;
+  /** The same for a deactivated operator, who comes back with the name and the roles of the new invitation. */
+  reactivate(operator: Operator, invitation: Invitation): Promise<Operator>;
+  signOutEverywhere(operator: Operator): Promise<void>;
+}
+
+export interface NewTestOperator extends Invitation {
+  /** Temporary, for the first sign-in. Never stored nor logged. */
+  readonly password: string;
+}
+
+export interface TestOperatorEntry {
+  readonly operatorId: string;
+  readonly email: string;
+  readonly createdAt: Date;
+}
+
+/** Only creates, lists and deletes operators of the reserved prefix (RN-BKO-ACESSO-010). */
+export interface TestOperatorDirectory {
+  createTest(operator: NewTestOperator): Promise<TestOperatorEntry>;
+  listTest(): Promise<ReadonlyArray<TestOperatorEntry>>;
+  /** `false` when there is no such test operator. */
+  deleteTest(email: string): Promise<boolean>;
+}
+
+/** Passkeys of the holder of an access token: Cognito only tells them to the operator, not to an administrator. */
+export interface PasskeyCounter {
+  count(accessToken: string): Promise<number>;
+}
+
+/** What the pool does not keep about an operator, noted each time the operator opens a session. */
+export interface OperatorActivity {
+  readonly lastAccessAt: Date;
+  readonly passkeys: number;
+}
+
+export interface ActivityStore {
+  get(operatorId: string): Promise<OperatorActivity | undefined>;
+  put(operatorId: string, activity: OperatorActivity): Promise<void>;
+}
+
+/** Serializes the commands that could, together, remove the last platform administrator. */
+export interface AdminLock {
+  run<T>(work: () => Promise<T>): Promise<T>;
+}
+
+export interface ControlStores {
+  readonly activity: ActivityStore;
+  readonly confirmations: ConfirmationStore;
+  readonly adminLock: AdminLock;
+  readonly idempotency: IdempotencyStore;
+}

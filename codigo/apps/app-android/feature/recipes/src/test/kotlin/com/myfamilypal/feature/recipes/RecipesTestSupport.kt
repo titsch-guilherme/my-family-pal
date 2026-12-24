@@ -21,6 +21,7 @@ import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextReplacement
 import com.myfamilypal.core.designsystem.theme.MfpTheme
+import com.myfamilypal.core.navigation.CreatedFood
 import com.myfamilypal.core.navigation.LocalMfpNavigator
 import com.myfamilypal.core.navigation.MfpNavigator
 import com.myfamilypal.core.navigation.MfpRoute
@@ -62,6 +63,7 @@ class RecipesWorld(persona: FakeRecipesPersona = FakeRecipesPersona.Adult) {
     val gateway = FakeRecipesGateway(state)
     val useCases = RecipesUseCases(gateway)
     val changes = RecipesChanges()
+    val createdFood = CreatedFood()
     val navigator = RecordingNavigator()
 
     fun recipe(id: String) = state.recipes.firstOrNull { it.recipeId == id }
@@ -96,7 +98,7 @@ class RecipesScreens(
 
     fun list(meal: String? = null) = RecipesListViewModel(world.useCases, world.changes).also { vm -> show { RecipesRoute(vm, meal) } }
     fun detail(id: String = CURRY) = RecipeDetailViewModel(world.useCases, world.changes).also { vm -> show { RecipeDetailRoute(id, vm) } }
-    fun form(id: String? = null) = RecipeFormViewModel(world.useCases, world.changes).also { vm -> show { RecipeFormRoute(id, vm) } }
+    fun form(id: String? = null) = RecipeFormViewModel(world.useCases, world.changes, world.createdFood).also { vm -> show { RecipeFormRoute(id, vm) } }
 
     fun type(label: String, text: String) {
         compose.onAllNodes(hasContentDescription(label, substring = true) and hasSetTextAction())[0].performTextReplacement(text)

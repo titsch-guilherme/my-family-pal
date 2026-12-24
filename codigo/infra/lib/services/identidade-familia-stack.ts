@@ -11,18 +11,17 @@ import type * as cognito from 'aws-cdk-lib/aws-cognito';
 import * as events from 'aws-cdk-lib/aws-events';
 import * as targets from 'aws-cdk-lib/aws-events-targets';
 import * as iam from 'aws-cdk-lib/aws-iam';
-import { SqsEventSource } from 'aws-cdk-lib/aws-lambda-event-sources';
 import * as secretsmanager from 'aws-cdk-lib/aws-secretsmanager';
-import * as sqs from 'aws-cdk-lib/aws-sqs';
 import type * as kms from 'aws-cdk-lib/aws-kms';
 import type { Construct } from 'constructs';
 import type { EnvConfig } from '../../envs/_schema.ts';
 import type { FlagsAccess } from '../flags-stack.ts';
-import { dlqAlarm, type AlarmTarget } from '../observability/alarms.ts';
+import type { AlarmTarget } from '../observability/alarms.ts';
 import { serviceDist } from '../paths.ts';
-import { eventSource, outboxRelay, projectorQueue, pseudonymSecretAccess, serviceAlarms, serviceFunctions, serviceRoutes, subscribe } from './cqrs-service.ts';
+import { accountErasure, eventSource, outboxRelay, projectorQueue, pseudonymSecretAccess, serviceAlarms, serviceFunctions, serviceRoutes, subscribe } from './cqrs-service.ts';
 import { signUpSigningKeySecretName } from '../identity-stack.ts';
 import { SERVICE } from './identidade-familia-data-stack.ts';
+import { grantManagement, managementRoutes, managementVariables, type ManagementAccess } from './management-access.ts';
 
 export interface IdentidadeFamiliaStackProps extends StackProps {
   readonly key: kms.IKey;
@@ -41,6 +40,10 @@ export interface IdentidadeFamiliaStackProps extends StackProps {
   /** Public app client of the web-app and managed login URL: used by the token handler (PQ-062, DEC-300). */
   readonly webAppClient: cognito.IUserPoolClient;
   readonly managedLoginDomain: string;
+  /** Kind of device of each app client of the user pool, for the sessions the operators see. */
+  readonly devices: Readonly<Record<'android' | 'ios' | 'web', cognito.IUserPoolClient>>;
+  /** API of the operators; an environment without the backoffice has none. */
+  readonly management?: ManagementAccess | undefined;
 }
 
 /** Secret with the key of the test account API (`x-mfp-test-key`); the E2E runner reads it by name. */
@@ -174,27 +177,7 @@ export class IdentidadeFamiliaStack extends Stack {
     erasure.addToRolePolicy(
       new iam.PolicyStatement({ actions: ['cognito-idp:ListUsers', 'cognito-idp:AdminDeleteUser'], resources: [props.userPool.userPoolArn] }),
     );
-    const erasureDlq = new sqs.Queue(this, 'AccountErasureDlq', {
-      queueName: `${prefix}-account-erasure-dlq`,
-      retentionPeriod: Duration.days(14),
-      encryption: sqs.QueueEncryption.SQS_MANAGED,
-      enforceSSL: true,
-    });
-    const erasureQueue = new sqs.Queue(this, 'AccountErasureQueue', {
-      queueName: `${prefix}-account-erasure`,
-      visibilityTimeout: Duration.seconds(180),
-      encryption: sqs.QueueEncryption.SQS_MANAGED,
-      enforceSSL: true,
-      deadLetterQueue: { queue: erasureDlq, maxReceiveCount: 5 },
-    });
-    erasure.addEventSource(new SqsEventSource(erasureQueue, { batchSize: 10, reportBatchItemFailures: true }));
-    const erasureRule = new events.Rule(this, 'AccountDeleted', {
-      ruleName: `${prefix}-account-erasure`,
-      eventBus: props.bus,
-      eventPattern: { source: [SOURCE], detailType: [{ prefix: `mfp.${SLUG}.UserAccountDeleted.` }] as unknown as string[] },
-      targets: [new targets.SqsQueue(erasureQueue)],
-    });
-    dlqAlarm(this, props.alarms, 'AccountErasureDlqAlarm', erasureDlq, `${SERVICE}-account-erasure`);
+    accountErasure(this, prefix, erasure, { bus: props.bus, alarms: props.alarms, service: SERVICE });
 
     // Invite expiry sweep (CMD-ExpireInvite, RF-IDF-CONVITE-005): every 6 hours, expires the open invites past their
     // validity, so EVT-InviteExpired goes out and a dependent's pending link goes back to none (cr01 IDF-007).
@@ -225,6 +208,30 @@ export class IdentidadeFamiliaStack extends Stack {
     props.api.addRoutes({ path: `/api/${SLUG}/v1/queries/GetInvitePreview`, methods: [apigw.HttpMethod.GET], integration: queries });
     // Public as well: the flags marked for clients carry no personal data (ADR-0013, ADR-0066).
     props.api.addRoutes({ path: `/api/${SLUG}/v1/queries/GetFeatureFlags`, methods: [apigw.HttpMethod.GET], integration: queries });
+
+    if (props.management) {
+      // Search and records of the backoffice (RF-BKO-VISAO, ADR-0061): only reads the projections, and writes the trail.
+      const adminQuery = fn('AdminQuery', serviceDist(SERVICE, 'query-side', 'admin-query'), 'index.handler', {
+        TABLE_NAME: props.readTable.tableName,
+        APP_CLIENTS: this.toJsonString(Object.fromEntries(Object.entries(props.devices).map(([device, client]) => [client.userPoolClientId, device]))),
+        ...pseudonym.variables,
+        ...managementVariables(this, props.management),
+      });
+      props.readTable.grantReadData(adminQuery);
+      pseudonym.grantRead(adminQuery);
+      grantManagement(adminQuery, 'query', props.management);
+
+      // Commands of the operators: the reveal of sensitive data (RF-BKO-VISAO-005), written with its event in one transaction.
+      const adminCommand = fn('AdminCommand', serviceDist(SERVICE, 'command-side', 'admin-command'), 'index.handler', {
+        TABLE_NAME: props.writeTable.tableName,
+        ...pseudonym.variables,
+        ...managementVariables(this, props.management),
+      });
+      props.writeTable.grant(adminCommand, 'dynamodb:GetItem', 'dynamodb:Query', 'dynamodb:PutItem');
+      pseudonym.grantRead(adminCommand);
+      grantManagement(adminCommand, 'command', props.management);
+      managementRoutes(props.management, SLUG, { command: adminCommand, query: adminQuery });
+    }
 
     // Token handler of the web-app (PQ-062, DEC-300): refresh token in an HttpOnly cookie under `/api/auth`, so a
     // full page load keeps the session (RF-IDF-AUTH-006). No JWT authorizer: these routes authenticate by the cookie.

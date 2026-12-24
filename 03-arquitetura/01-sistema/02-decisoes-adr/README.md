@@ -213,6 +213,12 @@ Criados pelo agente devops-qualidade; a seção "CI e testes" de cada componente
 | [ADR-0082](0082-idioma-e-unidades-nas-preferencias-do-membro.md) | Idioma e unidades nas preferências do membro (campos `language` e `units`), idioma por plataforma e conversão só nos apps. Complementa o ADR-0070 | proposto |
 | [ADR-0084](0084-servidor-mcp-para-membros.md) | Servidor MCP para membros: componente próprio, acesso liberado membro a membro e token derivado. Complementa o ADR-0062 | aprovado |
 | [ADR-0085](0085-e2e-do-mcp-e-do-assistente-sem-o-app.md) | E2E do MCP para membros e do assistente, isolados do app: três suítes, como e quando executar. Complementa o ADR-0066 e ajusta o ADR-0053 | aprovado |
+| [ADR-0086](0086-servico-de-tarefas-e-calendario.md) | Serviço único para tarefas e calendário (`servico-tarefas-e-calendario`) | aprovado |
+| [ADR-0087](0087-recorrencia-e-ocorrencias-calculadas-na-leitura.md) | Repetição e ocorrências calculadas na leitura, sem processo noturno | aprovado |
+| [ADR-0088](0088-agendas-externas-somente-leitura.md) | Agendas externas somente leitura: conta Google e link iCalendar | aprovado |
+| [ADR-0089](0089-lembretes-e-notificacoes-como-recurso-comum.md) | Lembretes e notificações como recurso comum (`servico-notificacoes`) | aprovado |
+| [ADR-0090](0090-estrelas-como-extrato-e-habitos-na-leitura.md) | Estrelas como extrato e hábitos calculados na leitura | aprovado |
+| [ADR-0091](0091-apresentacao-empacotada-e-registro-no-aparelho.md) | Apresentação empacotada no app, cenas nativas e registro no aparelho | aprovado |
 
 ## Relações importantes entre ADRs
 
@@ -233,6 +239,11 @@ Criados pelo agente devops-qualidade; a seção "CI e testes" de cada componente
 | ADR-0038 (token de convite cifrado) | ADR-0023 (convites: o hash continua a única chave de busca), ADR-0020 (campo no agregado `Family`), ADR-0033 (`@mfp/service-kit/crypto`), ADR-0014 (token nunca em log ou telemetria); primeiro uso da AWS KMS com chave própria |
 | ADR-0084 (MCP para membros) | **Substitui** a linha do servidor MCP no ADR-0052; **complementa** ADR-0062 (MCP dos operadores) e ADR-0003 (`/mcp` no domínio principal); primeiro uso da opção B do ADR-0017; ADR-0015 (pool das famílias), ADR-0061 (contratos administrativos) |
 | ADR-0085 (E2E do MCP e do assistente) | **Complementa** ADR-0066 (entrada sem tela) e ADR-0084 (cliente e liberação de teste); **ajusta** o ADR-0053, itens 1 e 2 (o roteiro de fumaça vira suíte); responde, só para a suíte B, a pergunta 4 do ADR-0035 |
+| ADR-0086 (tarefas e calendário) | ADR-0018, ADR-0019, ADR-0020 e ADR-0033 (serviço CQRS novo pelo template), ADR-0042, ADR-0078; base de ADR-0087 a ADR-0089 |
+| ADR-0088 (agendas externas) | ADR-0015 (login separado da conexão), ADR-0041 (cifra com KMS), ADR-0084 (dados do Google fora do MCP de membros até TAR-P-12) |
+| ADR-0089 (lembretes) | ADR-0012 (Firebase), ADR-0019 (eventos), ADR-0070 (preferências), ADR-0087 (só a próxima ocorrência é agendada) |
+| ADR-0090 (estrelas e hábitos) | ADR-0086 (mesmo serviço e transação), ADR-0087 (ocorrências), ADR-0042, ADR-0089 (o fim do cronômetro é notificação local) |
+| ADR-0091 (apresentação dos módulos) | **Complementa** ADR-0038 (preferência do aparelho, com local próprio no iPhone); ADR-0080 (blocos da marca), ADR-0031 e ADR-0032 (módulos), ADR-0042 (sem conexão), ADR-0066 (E2E passa pela apresentação) |
 | ADR-0034 (monorepo JS/TS) | **Complementa** ADR-0016 (Node 26.14.0, workspace) e ADR-0030 (organização de `codigo/`); base de ADR-0032 e ADR-0033 |
 | Notas de implementação (iteração 06) | ADR-0023 (prévia do convite buscada no cliente por `QRY-GetInvitePreview`), ADR-0025 e ADR-0029 (gerador de tokens, fontes e ícones ainda não implementados), ADR-0026 (nomes dos módulos de design system), ADR-0031 (XcodeGen, `verifyArchitecture` em vez de Konsist, contornos do Hilt/`compileSdk`), ADR-0032 (`@mfp/web-runtime`, `./Module`, runtime MF do shell, checagem por Vitest), ADR-0033 (Ajv + JSON Schema, idempotência por usuário), ADR-0034 (`lint` = checagem de arquitetura) receberam notas datadas sem mudar a decisão principal |
 
@@ -241,7 +252,7 @@ Criados pelo agente devops-qualidade; a seção "CI e testes" de cada componente
 | Tema | Onde está a discussão |
 |---|---|
 | Base de alimentos e código de barras (direção decidida: catálogo dos EUA primeiro — USDA FoodData Central + Open Food Facts; TACO/TBCA secundária, PQ-147) | `03-arquitetura/01-sistema/06-integracoes` |
-| Notificações push e e-mail transacional | `03-arquitetura/01-sistema/06-integracoes` |
+| E-mail transacional para notificações (o push está no ADR-0089) | `03-arquitetura/01-sistema/06-integracoes` |
 | Consentimento e retenção de dados sensíveis | `03-arquitetura/01-sistema/04-dados` (depende de RNF de privacidade) |
 | Segundo IdP (Sign in with Apple) por exigência da App Store; backlog de e-mail e senha + vinculação de contas (PQ-059) | `03-arquitetura/01-sistema/06-integracoes`, [ADR-0015 — Evolução decidida](0015-identidade-cognito-com-google-federado.md) |
 | Internacionalização (en-US e pt-BR) e unidades (armazenamento em SI, conversão na apresentação) (PQ-147) | `03-arquitetura/01-sistema/04-dados` §unidades e locale, `03-arquitetura/01-sistema/09-modulos-e-camadas` |
@@ -249,6 +260,6 @@ Criados pelo agente devops-qualidade; a seção "CI e testes" de cada componente
 
 ## Como adicionar
 
-1. Pegue o próximo número livre (hoje **ADR-0086**; o ADR-0083 foi recusado, DEC-933, e não se reaproveita; o ADR-0045 segue reservado, e os números ADR-0058 e ADR-0059 estão em uso ou reservados por outras frentes ainda não mescladas).
+1. Pegue o próximo número livre (hoje **ADR-0092**; o ADR-0083 foi recusado, DEC-933, e não se reaproveita; o ADR-0045 segue reservado, e os números ADR-0058 e ADR-0059 estão em uso ou reservados por outras frentes ainda não mescladas).
 2. Crie `NNNN-titulo-em-kebab.md` com o template e `status: proposto`.
 3. Inclua a linha neste índice e, se mudar a lista de decisões, em `03-arquitetura/README.md`.

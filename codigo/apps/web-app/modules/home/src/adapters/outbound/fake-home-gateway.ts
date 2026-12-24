@@ -1,59 +1,60 @@
-// Fake of the local build (ADR-0067: never in a published bundle). Canonical sample data of the prototype
-// (05-design/telas/3-aprovado/inicio/Inicio): Tuesday, 8 December 2026; Guilherme is admin; Ana's invite expired; the
-// menu of the week is a draft with lunch and dinner on Tuesday; the plan has "Treino A — Peito e tríceps" on Wednesday
-// at 18:00. `variant` seeds a prototype state (`?state=`), as the other modules' fakes do.
+// Fake of the local build (ADR-0067: never in a published bundle), with the canonical sample data of the prototype
+// (05-design/telas/3-aprovado/inicio/InicioPainel). `variant` seeds a prototype state (`?state=`), as the other modules'
+// fakes do.
 
-import type { HomeGateway } from '../../domain/home-gateway.ts';
-import type { MenuMeal, WeekMenu } from '../../domain/meals.ts';
+import type { HomeGateway, SummaryPeriod } from '../../domain/home-gateway.ts';
+import type { WeekMenu } from '../../domain/meals.ts';
+import { FAKE_MEMBERS, FAKE_WEEK_MEALS, fakeHealthSummary, fakeNutritionSummary, panelState } from './fake-panel.ts';
 
 const delay = <T>(value: T, ms: number) => new Promise<T>((resolve) => setTimeout(() => resolve(value), ms));
 const never = <T>() => new Promise<T>(() => undefined);
 
-const NEW_FAMILY = ['familiaNova', 'passoFeito', 'treinoFeito', 'acaoSemConexao'];
-
 /** Device time of each prototype state (the clock runs from there). */
-export const PROTOTYPE_TIME: Readonly<Record<string, readonly [number, number]>> = {
-  familiaNova: [9, 0],
-  passoFeito: [9, 0],
-  treinoFeito: [9, 0],
-  acaoSemConexao: [9, 0],
+export const PROTOTYPE_TIME: Readonly<Record<string, readonly [number, number, number?]>> = {
+  vazio: [9, 0],
+  guiaAlimentacao: [9, 0],
+  guiaSaude: [9, 0],
+  guiaDaMarina: [9, 0],
+  viradaDaSaudacao: [11, 59, 55],
+  sequenciaZerada: [12, 0],
   nadaPendente: [12, 30],
+  treinoEmAndamento: [18, 20],
+  acimaDaMeta: [21, 30],
+  feito: [21, 30],
   lancheDaNoite: [23, 0],
 };
+
+/** Device in another time zone: 9:00 in Lisbon, 4:00 in New York, whatever the zone of the browser says. */
+export const PROTOTYPE_INSTANT: Readonly<Record<string, string>> = { emLisboa: '2026-12-08T09:00:00Z' };
 
 /** Home shortcuts the member chose in a prototype state. */
 export const PROTOTYPE_SHORTCUTS: Readonly<Record<string, readonly string[]>> = { comAtalhos: ['nutrition/recipes', 'health/measurements'] };
 
+/** Record of the streak, in the state that shows it. */
+export const PROTOTYPE_BEST_STREAK: Readonly<Record<string, number>> = { sequenciaZerada: 12 };
+
+/** States of the notice stack: the menu is a draft in the first ones; only two still have Ana's invite. */
+const DRAFT = ['andamento', 'semConexao', 'avisoDispensado'];
+const INVITE_FAILED = ['andamento', 'semConexao'];
+
 export function createFakeHomeGateway(latency = 150, variant: string | null = null): HomeGateway {
-  const isNew = variant !== null && NEW_FAMILY.includes(variant);
-  const days = (['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'] as const).map((weekday) => ({
-    weekday,
-    workoutId: weekday === 'wed' ? 'W-TREINO-A' : null,
-    time: weekday === 'wed' ? '18:00' : null,
-  }));
-  const meals: MenuMeal[] =
-    variant === 'lancheDaNoite'
-      ? [{ date: '2026-12-08', meal: 'late_snack', recipeId: 'R-IOGURTE', recipeName: 'Iogurte com granola' }]
-      : [
-          { date: '2026-12-08', meal: 'lunch', recipeId: 'R-CURRY', recipeName: 'Frango ao curry com arroz' },
-          { date: '2026-12-08', meal: 'dinner', recipeId: 'R-GRAO', recipeName: 'Salada de grão-de-bico' },
-        ];
-  const menu: WeekMenu | null = isNew ? null : { menuId: 'MENU-2026-12-07', weekStart: '2026-12-07', status: variant === 'nadaPendente' ? 'approved' : 'draft', meals };
-  const inviteFailed = !isNew && !['avisoDispensado', 'nadaPendente', 'lancheDaNoite'].includes(variant ?? '');
+  const state = variant ?? 'andamento';
+  const { isNew, noMenu } = panelState(state);
+  // The other administrator of the same new family, who did not dismiss the guide (RF-INI-PASSOS-003 C02).
+  const me = FAKE_MEMBERS[state === 'guiaDaMarina' ? 1 : 0]!;
+  const alone = state === 'vazio';
+  const menu: WeekMenu | null = isNew || noMenu ? null : { menuId: 'MENU-2026-12-07', weekStart: '2026-12-07', status: DRAFT.includes(state) ? 'draft' : 'approved', meals: FAKE_WEEK_MEALS };
   return {
     myContext: () =>
-      variant === 'carregando'
+      state === 'carregando'
         ? never()
-        : delay({ userId: 'U-GUILHERME', displayName: 'Guilherme', family: { familyId: 'F-SILVA', memberId: 'M-GUILHERME', kind: 'adult' as const, role: 'admin' as const } }, latency),
-    failedInvites: () => delay(inviteFailed ? [{ inviteId: 'I-ANA', invitedName: 'Ana', targetMemberId: 'M-ANA' }] : [], latency),
+        : delay({ userId: me.memberId.replace('M-', 'U-'), displayName: me.displayName, family: { familyId: 'F-SILVA', memberId: me.memberId, kind: 'adult' as const, role: 'admin' as const } }, latency),
+    failedInvites: () => delay(INVITE_FAILED.includes(state) ? [{ inviteId: 'I-ANA', invitedName: 'Ana', targetMemberId: 'M-ANA' }] : [], latency),
     weekMenu: (_familyId, weekStart) => delay(weekStart === '2026-12-07' ? menu : null, latency),
-    workoutPlan: () =>
-      variant === 'erroTreino'
-        ? delay(null, latency).then(() => Promise.reject(new Error('health service unavailable')))
-        : delay(isNew ? { active: null, next: null } : { active: { model: 'weekly' as const, days }, next: { weekday: 'wed', workoutId: 'W-TREINO-A', workoutName: 'Treino A — Peito e tríceps' } }, latency),
-    otherMembers: () => delay(isNew ? 0 : 3, latency),
-    recipes: () => delay(isNew && variant !== 'passoFeito' ? 0 : 12, latency),
-    ownWorkouts: () => delay(isNew ? (variant === 'treinoFeito' ? 1 : 0) : 2, latency),
+    members: () => delay(alone ? FAKE_MEMBERS.slice(0, 1) : [...FAKE_MEMBERS], latency),
+    nutritionSummary: (_familyId, period: SummaryPeriod) => delay(fakeNutritionSummary(period, state), latency),
+    healthSummary: (_familyId, period: SummaryPeriod) =>
+      state === 'erroSaude' ? delay(null, latency).then(() => Promise.reject(new Error('health service unavailable'))) : delay(fakeHealthSummary(period, state), latency),
     ownConversations: () => delay(isNew ? 0 : 1, latency),
   };
 }

@@ -1,0 +1,19 @@
+{
+ "formato": "mfp-revisao/1",
+ "modulo": "05-backoffice",
+ "rodada": "2026-12-24-r10",
+ "gerado_em": "2026-12-24T00:21:28",
+ "exportado_em": "2026-12-24T00:23:35Z",
+ "revisor": "Guilherme",
+ "comentario_geral": "Aprovado na thread \"Implementar o módulo do backoffice\" em 2026-12-24 00:23 UTC (\"aprovado\", em resposta ao cartão da r10).",
+ "itens": {
+  "CAP:acesso-de-operadores": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "d18d4bd39faa2424",
+   "tipo": "CAP",
+   "id": "CAP-BKO-ACESSO",
+   "titulo": "acesso-de-operadores"
+  }
+ }
+}

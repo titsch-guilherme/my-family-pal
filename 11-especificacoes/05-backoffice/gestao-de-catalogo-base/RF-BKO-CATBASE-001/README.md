@@ -4,7 +4,7 @@ status: gerado
 rf: RF-BKO-CATBASE-001
 deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/gestao-de-catalogo-base]
 afeta: [servico-alimentacao, web-admin-app]
-atualizado: 2026-12-23
+atualizado: 2026-12-24
 ---
 
 # RF-BKO-CATBASE-001 — Consultar o catálogo base
@@ -22,7 +22,7 @@ Requisito: [RF-BKO-CATBASE-001](../../../../01-requisitos-funcionais/05-backoffi
 
 ## Contratos (costura entre componentes)
 
-`QRY-AdminSearchBaseFoods` ([AdminSearchBaseFoods.v1.json](../../../../codigo/contratos/nutrition/admin/queries/AdminSearchBaseFoods.v1.json)), `QRY-AdminGetBaseFood` ([AdminGetBaseFood.v1.json](../../../../codigo/contratos/nutrition/admin/queries/AdminGetBaseFood.v1.json))
+`QRY-AdminSearchBaseFoods` ([AdminSearchBaseFoods.v1.json](../../../../codigo/contratos/nutrition/admin/queries/AdminSearchBaseFoods.v1.json)), `CMD-AdminExportBaseFoods` ([AdminExportBaseFoods.v1.json](../../../../codigo/contratos/nutrition/admin/commands/AdminExportBaseFoods.v1.json)), `QRY-AdminGetBaseFood` ([AdminGetBaseFood.v1.json](../../../../codigo/contratos/nutrition/admin/queries/AdminGetBaseFood.v1.json))
 
 ## Ordem e paralelismo
 
@@ -32,4 +32,4 @@ Requisito: [RF-BKO-CATBASE-001](../../../../01-requisitos-funcionais/05-backoffi
 
 ## Design
 
-[Catalogo](../../../../05-design/telas/3-aprovado/backoffice/Catalogo/README.md) · fluxos: [02-lote-do-catalogo](../../../../05-design/fluxos/3-aprovado/backoffice/02-lote-do-catalogo/README.md) · componentes do design system: Avatar, Badge, Banner, Button, Card, Chip, DataTable, Field, NavigationRail, SegmentedControl, Snackbar
+[Catalogo](../../../../05-design/telas/3-aprovado/backoffice/Catalogo/README.md) · fluxos: [02-lote-do-catalogo](../../../../05-design/fluxos/3-aprovado/backoffice/02-lote-do-catalogo/README.md) · componentes do design system: Avatar, Badge, Banner, Button, Card, Checkbox, Chip, DataTable, Field, NavigationRail, SegmentedControl, Sheet, Snackbar

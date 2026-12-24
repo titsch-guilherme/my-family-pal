@@ -23,6 +23,7 @@ import { pseudonymSecretName } from '../data-stack.ts';
 import { dlqAlarm, type AlarmTarget } from '../observability/alarms.ts';
 import { infraFunction } from '../paths.ts';
 import { retainInProd } from '../removal.ts';
+import { SERVICE as FAMILY_SERVICE } from './identidade-familia-data-stack.ts';
 
 /** `source` of the events a service publishes on the bus (the Pipe sets it; the CloudEvent carries the same value). */
 export const eventSource = (service: string): string => `mfp/servico-${service}`;
@@ -107,6 +108,39 @@ export const projectorQueue = (scope: Stack, prefix: string, projector: lambda.F
   });
   projector.addEventSource(new SqsEventSource(queue, { batchSize: 10, reportBatchItemFailures: true }));
   return { queue, dlq };
+};
+
+/**
+ * Reaction of a service to a deleted account: EVT-UserAccountDeleted -> SQS (+ DLQ, 5 receives, 14 days) -> `erasure`, so
+ * a failure is retried and never lost (RN-IDF-AUTH-010).
+ */
+export const accountErasure = (
+  scope: Stack,
+  prefix: string,
+  erasure: lambda.Function,
+  props: { bus: events.IEventBus; alarms: AlarmTarget; service: string },
+): void => {
+  const dlq = new sqs.Queue(scope, 'AccountErasureDlq', {
+    queueName: `${prefix}-account-erasure-dlq`,
+    retentionPeriod: Duration.days(14),
+    encryption: sqs.QueueEncryption.SQS_MANAGED,
+    enforceSSL: true,
+  });
+  const queue = new sqs.Queue(scope, 'AccountErasureQueue', {
+    queueName: `${prefix}-account-erasure`,
+    visibilityTimeout: Duration.seconds(180),
+    encryption: sqs.QueueEncryption.SQS_MANAGED,
+    enforceSSL: true,
+    deadLetterQueue: { queue: dlq, maxReceiveCount: 5 },
+  });
+  erasure.addEventSource(new SqsEventSource(queue, { batchSize: 10, reportBatchItemFailures: true }));
+  new events.Rule(scope, 'AccountDeleted', {
+    ruleName: `${prefix}-account-erasure`,
+    eventBus: props.bus,
+    eventPattern: { source: [eventSource(FAMILY_SERVICE)], detailType: [{ prefix: 'mfp.family.UserAccountDeleted.' }] as unknown as string[] },
+    targets: [new targets.SqsQueue(queue)],
+  });
+  dlqAlarm(scope, props.alarms, 'AccountErasureDlqAlarm', dlq, `${props.service}-account-erasure`);
 };
 
 /** Rule on the environment bus: events of `source` whose type starts with `mfp.<slug>.` go to the queue (ADR-0019). */

@@ -4,7 +4,7 @@ status: gerado
 rf: RF-APP-NAV-010
 deriva_de: [01-requisitos-funcionais/00-compartilhado/capacidades/navegacao-principal]
 afeta: [app-android, app-ios, web-app]
-atualizado: 2026-12-17
+atualizado: 2026-12-24
 ---
 
 # RF-APP-NAV-010 — Ordem dos destinos configurável e item "Mais"

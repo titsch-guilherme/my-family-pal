@@ -4,7 +4,7 @@ status: gerado
 rf: RF-IA-FERRAMENTAS-005
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/catalogo-de-ferramentas]
 afeta: [servico-identidade-familia, api-agente]
-atualizado: 2026-12-23
+atualizado: 2026-12-24
 ---
 
 # RF-IA-FERRAMENTAS-005 — Membro-alvo nas ferramentas
@@ -18,7 +18,7 @@ Requisito: [RF-IA-FERRAMENTAS-005](../../../../01-requisitos-funcionais/04-assis
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
 | `servico-identidade-familia` | [servico-identidade-familia.md](servico-identidade-familia.md) | a fazer | pronta |
-| `api-agente` | [api-agente.md](api-agente.md) | a fazer | pronta |
+| `api-agente` | [api-agente.md](api-agente.md) | em implementação | pronta |
 
 ## Contratos (costura entre componentes)
 

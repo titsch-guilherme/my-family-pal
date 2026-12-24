@@ -1,0 +1,151 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/planner/commands/FinishCalendarConnection.v1.json",
+  "title": "FinishCalendarConnection",
+  "description": "Termina a conexão com o código do Google. O serviço troca o código; o app nunca vê os tokens. As agendas começam desligadas.",
+  "x-contract": {
+    "id": "CMD-FinishCalendarConnection",
+    "service": "planner",
+    "route": "POST /api/planner/v1/commands/FinishCalendarConnection",
+    "authorization": "adulto da família que começou",
+    "events": [
+      "EVT-CalendarAccountConnected"
+    ],
+    "aggregateId": "connectionId",
+    "requirements": [
+      "RF-TAR-AGENDA-001",
+      "RF-TAR-AGENDA-005"
+    ]
+  },
+  "x-assistant": {
+    "exposed": false,
+    "tool": null,
+    "confirmation": "none",
+    "description": "Termina a conexão com o código do Google. O serviço troca o código; o app nunca vê os tokens. As agendas começam desligadas."
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "familyId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "state": {
+      "type": "string",
+      "minLength": 16,
+      "maxLength": 200
+    },
+    "code": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000,
+      "description": "Código de autorização do Google. Nunca vai para log."
+    }
+  },
+  "required": [
+    "familyId",
+    "state",
+    "code"
+  ],
+  "x-result": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "connectionId": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Conexão (ULID)."
+      },
+      "calendars": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "calendarId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64,
+              "description": "Agenda (ULID)."
+            },
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            },
+            "enabled": {
+              "type": "boolean",
+              "description": "Aparece no calendário da família."
+            },
+            "detail": {
+              "type": "string",
+              "enum": [
+                "full",
+                "busyOnly"
+              ],
+              "description": "Tudo ou só ocupado (RN-TAR-AGENDA-006)."
+            },
+            "ownerMemberId": {
+              "oneOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "De quem é; `null` é a família toda."
+            },
+            "lastSyncedAt": {
+              "oneOf": [
+                {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Instante em UTC."
+            },
+            "problem": {
+              "oneOf": [
+                {
+                  "type": "string",
+                  "enum": [
+                    "reauthRequired",
+                    "notUpdating"
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Precisa reconectar, ou sem atualizar há mais de 24 horas (RN-TAR-AGENDA-011)."
+            }
+          },
+          "required": [
+            "calendarId",
+            "name",
+            "enabled",
+            "detail",
+            "ownerMemberId",
+            "lastSyncedAt",
+            "problem"
+          ]
+        },
+        "minItems": 0,
+        "maxItems": 250
+      }
+    },
+    "required": [
+      "connectionId",
+      "calendars"
+    ]
+  }
+}

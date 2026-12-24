@@ -20,6 +20,9 @@ aprovado_em: 2026-12-07   # revisão do responsável (iteração 07)
 | Google Analytics 4 | Analytics de produto e funil nos frontends web (landing, web-app, web-admin-app) | Frontends web, pela porta de telemetria; só após consentimento | Decidido pelo responsável (ADR-0012, evolução de 2026-12-07); detalhe em `08-observabilidade-e-feature-toggles` |
 | Provedor de LLM | Assistente | `api-agente` | Proposto: Amazon Bedrock (ADR-0024, **decisão adiada** até a implementação do `api-agente`); inferência na região primária `us-east-1` (PQ-053) |
 | Base de alimentos / código de barras | Composição nutricional, busca por código | `servico-alimentacao` | Direção decidida (PQ-147): catálogo dos EUA primeiro — USDA FoodData Central e Open Food Facts; TACO/TBCA secundária (seção 5) |
+| Google Calendar | Ler as agendas que a pessoa escolher | `servico-tarefas-e-calendario` | Aprovado (ADR-0088), ainda sem código; pede verificação de escopos sensíveis antes de `prod` |
+| Agendas por link (iCalendar: iCloud, Outlook, escola, time, feriados) | Ler agendas publicadas | `servico-tarefas-e-calendario` | Aprovado (ADR-0088), ainda sem código |
+| Firebase Cloud Messaging | Lembretes no Android e no iOS | `servico-notificacoes` | Aprovado (ADR-0089), ainda sem código; pede chave do APNs no Firebase |
 
 ## 1. Google (login via Cognito)
 
@@ -78,7 +81,7 @@ flowchart TD
 | Analytics | Eventos de produto | Consentimento e minimização; sem dados de saúde; cuidado com usuários dependentes (pergunta 4). Taxonomia de eventos alinhada com o GA4 da web (mesmo produto Google Analytics) |
 | Remote Config | Possível fornecedor de feature toggles mobile | Decisão em `03-arquitetura/01-sistema/08-observabilidade-e-feature-toggles` |
 | App Distribution | Builds `dev` para testadores | Alternativa: trilha interna do Play e TestFlight |
-| Cloud Messaging (FCM) | Push (futuro: lembretes, convite aceito) | Para iOS, FCM entrega via APNs; exige chave APNs |
+| Cloud Messaging (FCM) | Push: lembretes (ADR-0089); convite aceito no futuro | Para iOS, FCM entrega via APNs; exige chave APNs |
 | App Check | Opcional: atestar que a chamada vem do app genuíno (Play Integrity / App Attest) | Avaliar quando houver abuso; exige verificação no back-end |
 
 Um projeto Firebase por ambiente (`dev`, `prod`), configuração por build variant/scheme. Firebase **não** é usado para autenticação (Cognito é o único emissor) nem para dados de domínio.
@@ -133,7 +136,8 @@ A exclusão de conta é atendida por `CMD-DeleteUserAccount` (app) e por uma pá
 ## 7. Outras integrações (fora do MVP, para registro)
 
 - **E-mail transacional** (Amazon SES) e **SMS**: não necessários para convites; avaliar para notificações. O backlog de usuários com e-mail e senha (PQ-059) passa a exigir SES para os e-mails de verificação e recuperação de senha do Cognito (ver ADR-0015, evolução decidida).
-- **Calendários, finanças etc.** (visão de longo prazo em `00-visao`): cada nova integração entra aqui com ADR.
+- **Calendários:** ver ADR-0088 (aprovado).
+- **Finanças etc.** (visão de longo prazo em `00-visao`): cada nova integração entra aqui com ADR.
 
 ## Perguntas em aberto
 

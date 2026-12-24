@@ -4,7 +4,7 @@ status: gerado
 rf: RF-IA-MCP-005
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/acesso-por-mcp]
 afeta: [mcp-membros]
-atualizado: 2026-12-23
+atualizado: 2026-12-24
 ---
 
 # RF-IA-MCP-005 — Prévia e confirmação, e ações que ficam só no app

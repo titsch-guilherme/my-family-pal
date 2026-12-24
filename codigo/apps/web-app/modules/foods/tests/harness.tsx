@@ -4,6 +4,7 @@ import { parseRuntimeConfig } from '@mfp/web-config';
 import { StandaloneModuleRoutes } from '@mfp/web-navigation/react';
 import { createWebRuntime } from '@mfp/web-runtime';
 import { WebRuntimeProvider } from '@mfp/web-runtime/react';
+import type { QueryClient } from '@tanstack/react-query';
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router';
 import { vi } from 'vitest';
@@ -21,6 +22,8 @@ export interface Harness {
   readonly gateway: FoodsGateway;
   /** Spies of every gateway method, to check what was sent. */
   readonly calls: { [K in keyof FoodsGateway]: ReturnType<typeof vi.fn> };
+  /** The runtime's query client, as the family module sees it. */
+  readonly client: QueryClient;
 }
 
 export async function renderFoods(path: string, options: { readonly persona?: FakePersona; readonly state?: FakeFoodsState; readonly gateway?: Partial<FoodsGateway>; readonly now?: () => Date; readonly staleTime?: number } = {}): Promise<Harness> {
@@ -45,7 +48,7 @@ export async function renderFoods(path: string, options: { readonly persona?: Fa
       </SnackbarProvider>
     </WebRuntimeProvider>,
   );
-  return { state, gateway, calls };
+  return { state, gateway, calls, client: runtime.queryClient };
 }
 
 export const family = (state: FakeFoodsState, name: string) => state.family.find((f) => f.name === name);

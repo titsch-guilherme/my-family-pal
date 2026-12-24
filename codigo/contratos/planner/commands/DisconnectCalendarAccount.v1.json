@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/planner/commands/DisconnectCalendarAccount.v1.json",
+  "title": "DisconnectCalendarAccount",
+  "description": "Desconecta uma conta: revoga o acesso no Google e apaga os eventos trazidos.",
+  "x-contract": {
+    "id": "CMD-DisconnectCalendarAccount",
+    "service": "planner",
+    "route": "POST /api/planner/v1/commands/DisconnectCalendarAccount",
+    "authorization": "adulto que conectou; administrador da família",
+    "events": [
+      "EVT-CalendarAccountDisconnected"
+    ],
+    "aggregateId": "connectionId",
+    "requirements": [
+      "RF-TAR-AGENDA-006"
+    ]
+  },
+  "x-assistant": {
+    "exposed": false,
+    "tool": null,
+    "confirmation": "simple",
+    "description": "Desconecta uma conta: revoga o acesso no Google e apaga os eventos trazidos."
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "familyId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "connectionId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Conexão (ULID)."
+    }
+  },
+  "required": [
+    "familyId",
+    "connectionId"
+  ]
+}

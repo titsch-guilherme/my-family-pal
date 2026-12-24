@@ -1,19 +1,21 @@
 # Backoffice checks (ADR-0036, ADR-0069; code review cr01, BKO-017). Linux runner, no secret.
 # Typecheck, unit and component tests, the architecture rules (lint) and the Vite build of codigo/apps/web-admin-app.
-# Runs when the app, the web packages it uses, the contracts or the workspace base change.
+# Runs when the app, the web packages it uses, the contracts or the workspace base change. Also
+# called by deploy-dev (workflow_call), which deploys only after it passes.
 name: ci-web-admin-app
 
 on:
   pull_request:
-  push:
-    branches: [main]
+  # No push trigger: on main, deploy-dev calls this suite on the SHA it deploys (DEC-1650).
+  workflow_call:
 
 permissions:
   contents: read
 
 concurrency:
-  group: ci-web-admin-app-${{ github.ref }}
-  cancel-in-progress: true
+  # github.workflow is the caller's name under workflow_call, so the run deploy-dev starts never cancels this one.
+  group: ${{ github.workflow }}-ci-web-admin-app-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   changes:
@@ -33,7 +35,7 @@ jobs:
         run: |
           if [ "${{ github.event_name }}" != "pull_request" ]; then echo "app=true" >> "$GITHUB_OUTPUT"; exit 0; fi
           changed=$(git diff --name-only "$BASE" HEAD)
-          if echo "$changed" | grep -qE '^(codigo/apps/web-admin-app/|codigo/pacotes/(ui-web|design-tokens|web-[a-z-]+)/|codigo/contratos/|codigo/(package\.json|pnpm-workspace\.yaml|pnpm-lock\.yaml|tsconfig\.base\.json|\.nvmrc)$|\.github/workflows/ci-web-admin-app\.yml$|\.github/actions/node-setup/)'; then
+          if echo "$changed" | grep -qE '^(codigo/apps/web-admin-app/|codigo/pacotes/(ui-web|design-tokens|web-[a-z-]+)/|codigo/contratos/|codigo/apps/scripts/|05-design/design-system/tokens/|05-design/design-system/componentes/mfp-components\.css$|05-design/marca/logotipo/|codigo/(package\.json|pnpm-workspace\.yaml|pnpm-lock\.yaml|tsconfig\.base\.json|\.nvmrc|\.npmrc)$|\.github/workflows/ci-web-admin-app\.yml$|\.github/actions/node-setup/)'; then
             echo "app=true" >> "$GITHUB_OUTPUT"
           else
             echo "app=false" >> "$GITHUB_OUTPUT"
@@ -66,7 +68,8 @@ jobs:
 
   resultado:
     name: resultado
-    if: always()
+    # Not always(): that kept a cancelled run in the queue, waiting for a runner only to report.
+    if: ${{ !cancelled() }}
     needs: [changes, verify]
     runs-on: ubuntu-latest
     steps:

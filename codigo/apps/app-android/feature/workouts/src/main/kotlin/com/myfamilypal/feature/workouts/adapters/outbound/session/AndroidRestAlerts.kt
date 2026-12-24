@@ -211,7 +211,7 @@ class AndroidRestAlerts(private val context: Context) : RestAlerts {
             .setSilent(true)
             .setCategory(NotificationCompat.CATEGORY_WORKOUT)
             .setContentIntent(launch(context))
-            .setContentTitle(context.getString(R.string.health_join_dot, o.exerciseName, context.getString(R.string.session_set_of_total, o.setNumber, o.setTotal)))
+            .setContentTitle(context.getString(R.string.health_join_dot, o.exerciseName, context.getString(R.string.session_set_of_total, o.setNumber.toString(), o.setTotal.toString())))
             .apply {
                 val end = o.restEndsAt
                 if (end != null && end.isAfter(now)) {
@@ -223,7 +223,7 @@ class AndroidRestAlerts(private val context: Context) : RestAlerts {
                     setShowWhen(true)
                     if (o.restTotalSeconds > 0) setProgress(o.restTotalSeconds, left.coerceAtMost(o.restTotalSeconds), false)
                     addAction(0, context.getString(R.string.session_skip_rest), action(context, ACTION_SKIP, o.memberId, 1))
-                    addAction(0, context.getString(R.string.session_plus_seconds, 15), action(context, ACTION_PLUS, o.memberId, 2))
+                    addAction(0, context.getString(R.string.session_plus_seconds, "15"), action(context, ACTION_PLUS, o.memberId, 2))
                 } else if (o.paused) {
                     setContentText(context.getString(R.string.health_join_dot, context.getString(R.string.session_paused), o.workoutName))
                 } else {
@@ -236,7 +236,7 @@ class AndroidRestAlerts(private val context: Context) : RestAlerts {
         fun restDoneNotification(context: Context, o: OngoingSession) = NotificationCompat.Builder(context, CHANNEL_REST)
             .setSmallIcon(R.drawable.ic_stat_workout)
             .setContentTitle(context.applicationInfo.loadLabel(context.packageManager))
-            .setContentText(context.getString(R.string.session_rest_done_notification, o.setNumber, o.exerciseName))
+            .setContentText(context.getString(R.string.session_rest_done_notification, o.setNumber.toString(), o.exerciseName))
             .setPriority(NotificationCompat.PRIORITY_HIGH)
             .setCategory(NotificationCompat.CATEGORY_REMINDER)
             .setContentIntent(launch(context))

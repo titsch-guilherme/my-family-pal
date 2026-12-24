@@ -3,7 +3,7 @@ id: UA-SAU-EXECUCAO
 status: rascunho
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino, 01-requisitos-funcionais/04-assistente-ia]
 afeta: [api-agente]
-atualizado: 2026-12-09
+atualizado: 2026-12-24
 ---
 
 # uso-via-assistente — execucao-de-treino
@@ -27,13 +27,14 @@ Dado de **saúde** e, de dependente, também de **dependente**: auditoria minimi
 |---|---|
 | "Começa meu treino" | `start_workout_session` do próximo dia; responde "Puxar 1, 7 exercícios. Primeiro: barra fixa, 4 séries." |
 | "Fiz 10 com 30" (durante a sessão) | `log_workout_set(carga=30, reps=10)` no exercício atual; responde com a próxima série. Ambíguo (sem sessão): pergunta. |
+| "Fiz 45 segundos de prancha" (durante a sessão) | `log_workout_set(duração=45 s)` na "Prancha"; responde com a próxima série. |
 | "Quantas séries faltam?" | `get_active_workout_session`. |
 | "Terminei, salva" | `finish_workout_session`; se há séries por fazer, confirmação simples; mostra o resumo como cartão de resultado. |
 | "Descarta esse treino" | Confirmação simples; `discard_workout_session`. |
 
 ## Permissões e limites
 
-- O assistente não controla o timer de descanso nem a navegação da tela.
+- O assistente não controla o timer de descanso, o relógio da série (`RN-SAU-EXECUCAO-017`) nem a navegação da tela.
 - Não recomenda carga, número de séries ou progressão (decidido em 2026-12-09, SAU-P-14); usa os valores que o usuário diz ou os sugeridos pela regra `RN-SAU-EXECUCAO-003`.
 - Valores fora dos limites (`RN-SAU-TREINO-003`) são recusados com a mensagem da regra.
 
@@ -48,6 +49,11 @@ Cenário: Registrar série por voz
   Dado uma sessão em andamento no "Pullover com halter", série 2
   Quando o usuário diz "fiz 12 com 14"
   Então o assistente chama log_workout_set com 14 kg e 12 repetições na série 2
+
+Cenário: Registrar série por tempo
+  Dado uma sessão em andamento na "Prancha", série 1
+  Quando o usuário diz "fiz 45 segundos"
+  Então o assistente chama log_workout_set com 45 segundos na série 1
 
 Cenário: Descartar pede confirmação
   Quando o usuário pede "descarta esse treino"

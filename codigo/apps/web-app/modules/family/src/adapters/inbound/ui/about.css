@@ -9,7 +9,11 @@
 .mfp-about-lead { margin-bottom: var(--mfp-space-3); }
 /* The entry follows the member list, 12 px below it (Familia and FamiliaAdaptativa); a long list scrolls, it does not squeeze the entry. */
 .mfp-about-entry { flex: none; margin-top: var(--mfp-space-3); }
-/* Família with the action dock: the snackbar sits above it, not over the button (DadosEConexao `acaoIndisponivel`). */
-@media (max-width: 839.98px) { body:has(.mfp-list-detail[data-pane='list'] .mfp-about-entry) .mfp-snackbar-host { bottom: 156px; } }
+/* Família with the action dock: the snackbar sits above it, not over the button at any width (Familia `aposCompartilhar`, DadosEConexao `acaoIndisponivel`). */
+body:has(.mfp-list-detail[data-pane='list'] .mfp-about-entry) .mfp-snackbar-host { bottom: 156px; }
 /* Internal screen without the TabBar (RF-APP-NAV-005): the snackbar sits 24 px from the bottom, as in SobreApp `semConexao` (RF-APP-DADOS-004). */
 body:has(.mfp-about-bar) .mfp-snackbar-host { bottom: var(--mfp-space-6); }
+/* The share dialog has no TabBar under it: 24 px from the bottom (prototype Compartilhar `copiado`). */
+body:has(.mfp-share-dialog) .mfp-snackbar-host { bottom: var(--mfp-space-6); }
+/* A profile on its own (below 840 px) has no TabBar either (prototype Dependente `criado`). Beside the list, the snackbar stays above the list's dock. */
+@media (max-width: 839.98px) { body:has(.mfp-list-detail[data-pane='detail']):not(:has(.mfp-list-detail__detail .mfp-action-dock)) .mfp-snackbar-host { bottom: var(--mfp-space-6); } }

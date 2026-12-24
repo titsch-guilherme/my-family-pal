@@ -3,8 +3,8 @@ id: ESP-RF-BKO-ACESSO-008
 status: gerado
 rf: RF-BKO-ACESSO-008
 deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/acesso-de-operadores]
-afeta: [web-admin-app]
-atualizado: 2026-12-23
+afeta: [servico-backoffice, web-admin-app]
+atualizado: 2026-12-24
 ---
 
 # RF-BKO-ACESSO-008 — Recuperar o acesso quando perde a passkey
@@ -17,6 +17,7 @@ Requisito: [RF-BKO-ACESSO-008](../../../../01-requisitos-funcionais/05-backoffic
 
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
+| `servico-backoffice` | [servico-backoffice.md](servico-backoffice.md) | em implementação | pronta |
 | `web-admin-app` | [web-admin-app.md](web-admin-app.md) | a fazer | pronta |
 
 ## Contratos (costura entre componentes)
@@ -26,8 +27,9 @@ Requisito: [RF-BKO-ACESSO-008](../../../../01-requisitos-funcionais/05-backoffic
 ## Ordem e paralelismo
 
 1. **Contrato** publicado em `codigo/contratos` (já é a costura entre os componentes).
-2. **Em paralelo:** `web-admin-app`. Clientes e assistente usam o fake do contrato; o serviço implementa o handler.
+2. **Em paralelo:** `servico-backoffice`, `web-admin-app`. Clientes e assistente usam o fake do contrato; o serviço implementa o handler.
+3. **Integração:** quando `servico-backoffice` estiver `implementada`, o teste E2E ou de integração do fluxo troca o fake pelo serviço real (ambiente local, ADR-0035).
 
 ## Design
 
-[Entrar](../../../../05-design/telas/3-aprovado/backoffice/Entrar/README.md) · componentes do design system: Badge, Banner, Button, Card, Field, Sheet
+[Entrar](../../../../05-design/telas/3-aprovado/backoffice/Entrar/README.md), [Operadores](../../../../05-design/telas/3-aprovado/backoffice/Operadores/README.md) · componentes do design system: Avatar, Badge, Banner, Button, Card, Checkbox, DataTable, Field, NavigationRail, SegmentedControl, Sheet, Snackbar

@@ -51,6 +51,7 @@ Antes de qualquer escrita, rodar com `--dry-run` e conferir o resultado real dep
 | Renovação automática | `gddy domain auto-renew set my-family-pal.com ...` (manter ligada em `prod`) |
 | Trava de transferência | `gddy domain transfer-lock set my-family-pal.com ...` (manter travada, salvo transferência planejada) |
 | Exportar / importar zona | `gddy guide dns` (backup da zona antes de trocar servidores de nome) |
+| Endereço do backoffice em dev (`admin.dev.my-family-pal.com`) | Nada à mão: a pilha `mfp-dev-backoffice-web` associa o endereço ao Amplify, que grava os registros e a validação do certificado na zona `dev.my-family-pal.com` (Route 53, conta dev). Remover a pilha remove os registros |
 | Conferir propagação | `dig NS my-family-pal.com +short` e `dig dev.my-family-pal.com NS +short` |
 
 Tipos de registro válidos: `A AAAA ALIAS CAA CNAME MX NS SOA SRV TXT`; `NS` e `SOA` do GoDaddy são somente leitura. `MX` exige `--priority`; `SRV` exige também `--port`, `--weight`, `--protocol` e `--service`; `CAA` exige `--tag`.

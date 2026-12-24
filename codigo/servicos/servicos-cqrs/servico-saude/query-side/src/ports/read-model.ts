@@ -1,4 +1,5 @@
-import type { AnyDoc, DocKind, DocMap, FamilyDirectory } from '../domain/model.ts';
+import type { AnyDoc, DocKind, DocMap, FamilyDirectory, SessionHeader } from '../domain/model.ts';
+import type { Reveal } from '../domain/reveal.ts';
 
 /** Family projection with its own version (optimistic writes by concurrent projector runs). */
 export interface StoredDirectory {
@@ -9,13 +10,23 @@ export interface StoredDirectory {
 /** See `ReadModelRepository.progressOf`. */
 export type DocProgress = { readonly version: number } | 'removed' | undefined;
 
+/** The operators' reveals still open, copied from the identity events (RN-BKO-VISAO-005). */
+export interface RevealCopies {
+  /** Never shortens one already stored: events may arrive twice or out of order. */
+  putReveal(reveal: Reveal): Promise<void>;
+  /** May answer one that is over: who reads it compares the deadline. */
+  getReveal(familyId: string, memberId: string, operatorId: string): Promise<Reveal | undefined>;
+}
+
 /**
  * Read model (`-read` table, ADR-0020): copies of the command side's documents, moved forward by the projector, and
  * the family projection built from the identity events. Reads always carry the family.
  */
-export interface ReadModelRepository {
+export interface ReadModelRepository extends RevealCopies {
   get<K extends DocKind>(familyId: string, kind: K, id: string): Promise<DocMap[K] | undefined>;
   list<K extends DocKind>(familyId: string, kind: K, memberId?: string | null): Promise<DocMap[K][]>;
+  /** Every session of the family without its exercises: the history grows without end and the Home reads all of it. */
+  listSessionHeaders(familyId: string): Promise<SessionHeader[]>;
   /**
    * How far the projection got with one document (ADR-0078): its version, `removed` when it left a tombstone, or
    * `undefined` when the projection has not seen it yet.

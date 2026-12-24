@@ -38,6 +38,8 @@ export interface MemberPreferences {
   readonly language?: Timed<AppLanguage | null>;
   readonly units?: Timed<UnitChoice | null>;
   readonly restSound?: Timed<RestSound | null>;
+  /** Best streak of the Home, in days (RN-INI-PAINEL-009): the one field where the largest value stays, not the latest. */
+  readonly homeBestStreak?: Timed<number>;
   /** Dismissed notice keys (`failed-invite:<id>`, `draft-menu:<menuId>`, `no-menu:<weekStart>`). */
   readonly dismissedNotices: readonly { readonly key: string; readonly dismissedAt: string }[];
 }
@@ -49,6 +51,8 @@ export interface PreferencesUpdate {
   readonly language?: Timed<AppLanguage | null>;
   readonly units?: Timed<UnitChoice | null>;
   readonly restSound?: Timed<RestSound | null>;
+  /** Best streak of the Home, in days (RN-INI-PAINEL-009): the one field where the largest value stays, not the latest. */
+  readonly homeBestStreak?: Timed<number>;
   readonly notices?: readonly { readonly key: string; readonly dismissed: boolean; readonly updatedAt: string }[];
 }
 
@@ -148,6 +152,7 @@ function notYetRead(update: PreferencesUpdate, remote: MemberPreferences): Prefe
   const language = ahead(update.language, remote.language);
   const units = ahead(update.units, remote.units);
   const restSound = ahead(update.restSound, remote.restSound);
+  const homeBestStreak = update.homeBestStreak && update.homeBestStreak.value > (remote.homeBestStreak?.value ?? 0) ? update.homeBestStreak : undefined;
   const notices = (update.notices ?? []).filter((n) => {
     const there = remote.dismissedNotices.find((d) => d.key === n.key);
     return n.dismissed ? !there || time(there.dismissedAt) < time(n.updatedAt) : !!there && time(there.dismissedAt) < time(n.updatedAt);
@@ -159,6 +164,7 @@ function notYetRead(update: PreferencesUpdate, remote: MemberPreferences): Prefe
     ...(language ? { language } : {}),
     ...(units ? { units } : {}),
     ...(restSound ? { restSound } : {}),
+    ...(homeBestStreak ? { homeBestStreak } : {}),
     ...(notices.length ? { notices } : {}),
   };
   return Object.keys(rest).length ? rest : null;
@@ -190,7 +196,10 @@ const time = (iso: string | undefined) => (iso ? Date.parse(iso) || 0 : 0);
 const newer = <T>(a: Timed<T> | undefined, b: Timed<T> | undefined): Timed<T> | undefined =>
   !a ? b : !b ? a : time(b.updatedAt) > time(a.updatedAt) ? b : a;
 
-/** Applies an update on top of preferences, the latest per field (same rule as the service). */
+/** Of two best streaks the largest stays, whichever device saw it last (INI-P-21). */
+const largest = (a: Timed<number> | undefined, b: Timed<number> | undefined): Timed<number> | undefined => (!a ? b : !b ? a : b.value > a.value ? b : a);
+
+/** Applies an update on top of preferences, the latest per field and the largest best streak (same rule as the service). */
 export function applyUpdate(base: MemberPreferences, update: PreferencesUpdate): MemberPreferences {
   let dismissed = base.dismissedNotices;
   for (const notice of update.notices ?? []) {
@@ -205,6 +214,7 @@ export function applyUpdate(base: MemberPreferences, update: PreferencesUpdate):
   const language = newer(base.language, update.language);
   const units = newer(base.units, update.units);
   const restSound = newer(base.restSound, update.restSound);
+  const homeBestStreak = largest(base.homeBestStreak, update.homeBestStreak);
   return {
     ...(navigationOrder ? { navigationOrder } : {}),
     ...(homeShortcuts ? { homeShortcuts } : {}),
@@ -212,6 +222,7 @@ export function applyUpdate(base: MemberPreferences, update: PreferencesUpdate):
     ...(language ? { language } : {}),
     ...(units ? { units } : {}),
     ...(restSound ? { restSound } : {}),
+    ...(homeBestStreak ? { homeBestStreak } : {}),
     dismissedNotices: dismissed,
   };
 }
@@ -219,6 +230,7 @@ export function applyUpdate(base: MemberPreferences, update: PreferencesUpdate):
 /** Joins two pending updates; the later call wins per field and per notice key. */
 function joinUpdates(a: PreferencesUpdate | null, b: PreferencesUpdate): PreferencesUpdate {
   if (!a) return b;
+  const homeBestStreak = largest(a.homeBestStreak, b.homeBestStreak);
   const notices = new Map((a.notices ?? []).map((n) => [n.key, n]));
   for (const n of b.notices ?? []) notices.set(n.key, n);
   return {
@@ -229,6 +241,7 @@ function joinUpdates(a: PreferencesUpdate | null, b: PreferencesUpdate): Prefere
     ...(b.language ? { language: b.language } : {}),
     ...(b.units ? { units: b.units } : {}),
     ...(b.restSound ? { restSound: b.restSound } : {}),
+    ...(homeBestStreak ? { homeBestStreak } : {}),
     ...(notices.size ? { notices: [...notices.values()] } : {}),
   };
 }
@@ -284,10 +297,13 @@ export function updateMemberPreferences(change: {
   readonly language?: AppLanguage | null;
   readonly units?: UnitChoice | null;
   readonly restSound?: RestSound | null;
+  /** A streak not above the one kept changes nothing and is not sent. */
+  readonly homeBestStreak?: number;
   readonly dismissNotice?: string;
   readonly restoreNotice?: string;
 }): void {
   const updatedAt = clock().toISOString();
+  const record = change.homeBestStreak !== undefined && change.homeBestStreak > (state.preferences.homeBestStreak?.value ?? 0) ? change.homeBestStreak : undefined;
   const update: PreferencesUpdate = {
     ...('navigationOrder' in change ? { navigationOrder: { value: change.navigationOrder ?? null, updatedAt } } : {}),
     ...('homeShortcuts' in change ? { homeShortcuts: { value: change.homeShortcuts ?? null, updatedAt } } : {}),
@@ -295,6 +311,7 @@ export function updateMemberPreferences(change: {
     ...('language' in change ? { language: { value: change.language ?? null, updatedAt } } : {}),
     ...('units' in change ? { units: { value: change.units ?? null, updatedAt } } : {}),
     ...('restSound' in change ? { restSound: { value: change.restSound ?? null, updatedAt } } : {}),
+    ...(record !== undefined ? { homeBestStreak: { value: record, updatedAt } } : {}),
     ...(change.dismissNotice || change.restoreNotice
       ? {
           notices: [
@@ -304,6 +321,7 @@ export function updateMemberPreferences(change: {
         }
       : {}),
   };
+  if (Object.keys(update).length === 0) return;
   queued = joinUpdates(queued, update);
   // On the device before anything else: a reload right now still has the change (RF-APP-NAV-010 C01).
   persistPending();
@@ -336,6 +354,7 @@ const toUpdate = (p: MemberPreferences): PreferencesUpdate => ({
   ...(p.language ? { language: p.language } : {}),
   ...(p.units ? { units: p.units } : {}),
   ...(p.restSound ? { restSound: p.restSound } : {}),
+  ...(p.homeBestStreak ? { homeBestStreak: p.homeBestStreak } : {}),
   ...(p.dismissedNotices.length ? { notices: p.dismissedNotices.map((n) => ({ key: n.key, dismissed: true, updatedAt: n.dismissedAt })) } : {}),
 });
 

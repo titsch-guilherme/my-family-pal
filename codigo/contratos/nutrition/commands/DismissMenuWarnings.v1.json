@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/nutrition/commands/DismissMenuWarnings.v1.json",
+  "title": "DismissMenuWarnings",
+  "description": "Dispensa avisos de um cardápio só para o membro que dispensou, em todos os aparelhos dele. Os avisos voltam quando o cardápio da semana muda e eles continuam valendo.",
+  "x-contract": {
+    "id": "CMD-DismissMenuWarnings",
+    "service": "nutrition",
+    "route": "POST /api/nutrition/v1/commands/DismissMenuWarnings",
+    "authorization": "any-member (só para si; um dependente só dispensa os avisos que vê)",
+    "events": [
+      "EVT-MenuWarningsDismissed"
+    ],
+    "requirements": [
+      "RF-ALI-CARDAPIO-009"
+    ]
+  },
+  "x-assistant": {
+    "exposed": false,
+    "tool": null,
+    "confirmation": "none",
+    "description": "Dispensa avisos de um cardápio só para o membro que dispensou, em todos os aparelhos dele. Os avisos voltam quando o cardápio da semana muda e eles continuam valendo."
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "familyId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "menuId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Cardápio dos avisos (ULID)."
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200,
+        "pattern": "^\\S(.*\\S)?$",
+        "description": "Código do aviso, como veio em `warnings` de QRY-GetWeeklyMenu."
+      },
+      "minItems": 1,
+      "maxItems": 50,
+      "uniqueItems": true,
+      "description": "Os códigos do aviso fechado: um aviso da tela pode juntar vários (as metas de um membro em dias diferentes). Um código que o cardápio não tem mais é ignorado."
+    }
+  },
+  "required": [
+    "familyId",
+    "menuId",
+    "warnings"
+  ]
+}

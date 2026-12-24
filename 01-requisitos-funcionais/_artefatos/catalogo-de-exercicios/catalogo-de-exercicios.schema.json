@@ -66,12 +66,16 @@
         "secondaryMuscles": { "type": "array", "items": { "$ref": "#/$defs/muscle" }, "maxItems": 5, "uniqueItems": true },
         "equipment": { "enum": ["barbell", "dumbbell_pair", "dumbbell_single", "machine", "cable", "kettlebell", "band", "bodyweight", "other"] },
         "logType": { "enum": ["weight_reps", "reps", "duration", "distance_duration"] },
+        "timerMode": { "enum": ["countdown", "stopwatch"], "description": "How the app times a set (RN-SAU-EXERCICIO-010): countdown from the target, or stopwatch from zero. Present only, and always, when logType is duration or distance_duration" },
         "steps": { "$ref": "#/$defs/localizedSteps" },
         "illustration": { "type": ["string", "null"], "description": "Path of the product's own static illustration; null until drawn" },
         "translation": { "enum": ["machine", "reviewed"], "description": "Origin of the pt-BR text: machine translation, or reviewed on top of it with the files next to the generator (PQ-355). Absent in the curated exercises" },
         "source": { "type": "string", "pattern": "^(free-exercise-db:|per-side-catalogo\\.csv$)", "description": "Item of the free-exercise-db the generator mapped (ADR-0074 item 7), or per-side-catalogo.csv for the exercises the CSV added (FB-EXR-04)" },
         "perSide": { "type": "boolean", "description": "Shows the per side label: the exercise works one side at a time (unilateral), with or without dumbbells (FB-EXR-03, RN-SAU-EXERCICIO-002). Absent means false" }
-      }
+      },
+      "if": { "properties": { "logType": { "enum": ["duration", "distance_duration"] } } },
+      "then": { "required": ["timerMode"] },
+      "else": { "properties": { "timerMode": false } }
     }
   }
 }

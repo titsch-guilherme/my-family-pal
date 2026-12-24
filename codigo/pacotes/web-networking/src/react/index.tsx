@@ -1,9 +1,9 @@
 import { createContext, useContext, type ReactNode } from 'react';
-import type { HttpClient } from '../http-client.ts';
+import type { HttpClient, StreamingHttpClient } from '../http-client.ts';
 
 /** `api` = `/api/*` (CQRS microservices); `agent` = `/agent/*` (api-agente, isolated). */
 export type HttpClientName = 'api' | 'agent';
-export type HttpClients = Readonly<Partial<Record<HttpClientName, HttpClient>>>;
+export type HttpClients = { readonly api?: HttpClient; readonly agent?: StreamingHttpClient };
 
 const HttpClientsContext = createContext<HttpClients | null>(null);
 
@@ -11,6 +11,8 @@ export function HttpClientsProvider(props: { readonly clients: HttpClients; read
   return <HttpClientsContext.Provider value={props.clients}>{props.children}</HttpClientsContext.Provider>;
 }
 
+export function useHttpClient(name?: 'api'): HttpClient;
+export function useHttpClient(name: 'agent'): StreamingHttpClient;
 export function useHttpClient(name: HttpClientName = 'api'): HttpClient {
   const clients = useContext(HttpClientsContext);
   const client = clients?.[name];

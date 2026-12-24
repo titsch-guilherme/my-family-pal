@@ -74,4 +74,16 @@ describe('DynamoReadModel', () => {
     const { client } = recorder({ Items: [{ PK: 'FAMILY#F', SK: 'GOAL#G1', kind: 'GOAL', id: 'G1', memberId: 'm1', deleted: true }, { PK: 'FAMILY#F', SK: 'GOAL#G2', kind: 'GOAL', id: 'G2', memberId: 'm1' }] });
     expect((await new DynamoReadModel(client, 't').list('F', 'GOAL', 'm1')).map((g) => g.id)).toEqual(['G2']);
   });
+
+  it('[RF-INI-PAINEL-008] the Home reads the sessions without the exercises, page after page, and leaves the deleted ones out', async () => {
+    const sent: Array<Record<string, unknown>> = [];
+    const pages = [{ Items: [{ id: 'S1' }, { id: 'S2', deleted: true }], LastEvaluatedKey: { PK: 'FAMILY#F', SK: 'SESSION#S2' } }, { Items: [{ id: 'S3' }] }];
+    const client = { send: (c: unknown) => { sent.push((c as { input: Record<string, unknown> }).input); return Promise.resolve(pages[sent.length - 1]); } };
+    expect(await new DynamoReadModel(client, 't').listSessionHeaders('F')).toEqual([{ id: 'S1' }, { id: 'S3' }]);
+    const names = Object.values(sent[0]?.ExpressionAttributeNames as Record<string, string>);
+    expect(names).toEqual(expect.arrayContaining(['id', 'performedAt', 'status', 'deleted']));
+    expect(names).not.toContain('exercises');
+    expect(sent[0]?.ProjectionExpression).toBe(names.map((n) => `#${n}`).join(', '));
+    expect(sent[1]?.ExclusiveStartKey).toEqual({ PK: 'FAMILY#F', SK: 'SESSION#S2' });
+  });
 });

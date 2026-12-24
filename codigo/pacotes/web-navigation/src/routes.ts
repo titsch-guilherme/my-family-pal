@@ -6,6 +6,9 @@ const seg = (value: string): string => encodeURIComponent(value);
 /** `?member=<id>`: the screen opens filtered to that member (a dependent's data, FL-IDF-MEMBRO-02). */
 const forMember = (path: string, memberId?: string): string => (memberId ? `${path}?member=${seg(memberId)}` : path);
 
+/** Navigation state of an entry that takes the person to the assistant to write: it opens with the focus on the field (RN-INI-RESUMO-005). */
+export const TO_ASSISTANT_FIELD = 'assistant-field';
+
 export const routes = {
   root: () => '/',
   auth: {
@@ -62,15 +65,25 @@ export const routes = {
     week: (weekStart: string, day?: string) => `/menu?week=${seg(weekStart)}${day ? `&day=${seg(day)}` : ''}`,
     /** Today's and tomorrow's meals of the family menu (RF-ALI-CARDAPIO-011). */
     today: () => '/menu/today',
+    /** The family's shopping list (RF-ALI-COMPRAS-001). */
+    shopping: () => '/menu/shopping',
   },
   workouts: {
     root: (memberId?: string) => forMember('/workouts', memberId),
     workout: (workoutId: string) => `/workouts/${seg(workoutId)}`,
     /** New workout form (RF-SAU-TREINO-003); the Home's first step opens it (RN-INI-PASSOS-001). */
     create: () => '/workouts/new',
+    /** The library, and one exercise of it. */
+    exercises: () => '/workouts/exercises',
+    exercise: (exerciseId: string) => `/workouts/exercises/${seg(exerciseId)}`,
+    /** The open session of whoever is using the app; with the workout, that one. */
+    session: (workoutId?: string) => (workoutId ? `/workouts/session?workout=${seg(workoutId)}` : '/workouts/session'),
   },
   goals: {
     root: (memberId?: string) => forMember('/goals', memberId),
+    /** New goal form; the Home's guide opens it (RN-INI-PASSOS-004). */
+    create: () => '/goals/new',
+    goal: (goalId: string) => `/goals/${seg(goalId)}`,
   },
   /** Medidas (seção de Saúde, módulo 03; montada pelo módulo `goals`). */
   measurements: {
@@ -82,6 +95,10 @@ export const routes = {
   },
   assistant: {
     root: () => '/assistant',
+    /** The person's own conversations (RF-IA-CONVERSA-009). */
+    conversations: () => '/assistant/conversations',
+    /** What the assistant did on behalf of the person (RF-IA-LIMITES-013). */
+    actions: () => '/assistant/actions',
   },
 } as const;
 

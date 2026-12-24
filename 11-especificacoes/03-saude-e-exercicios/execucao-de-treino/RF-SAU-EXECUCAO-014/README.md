@@ -4,7 +4,7 @@ status: gerado
 rf: RF-SAU-EXECUCAO-014
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino]
 afeta: []
-atualizado: 2026-12-23
+atualizado: 2026-12-24
 ---
 
 # RF-SAU-EXECUCAO-014 — Escolher o som do fim do descanso
@@ -28,4 +28,4 @@ Sem contrato: os componentes () são independentes entre si.
 
 ## Design
 
-Sem tela.
+[Preferencias](../../../../05-design/telas/3-aprovado/identidade-e-familia/Preferencias/README.md) · componentes do design system: Button, Checkbox, Field, IconButton, ListItem, NavigationRail, SegmentedControl, Sheet, TopBar

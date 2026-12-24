@@ -3,10 +3,10 @@
   "titulo": "03-saude-e-exercicios",
   "sigla": "SAU",
   "data": "2026-12-23",
-  "gerado_em": "2026-12-23T16:12:16",
-  "total_rf": 57,
-  "prontos": 51,
-  "percentual": 89.5,
+  "gerado_em": "2026-12-23T21:04:52",
+  "total_rf": 56,
+  "prontos": 52,
+  "percentual": 92.9,
   "rfs": [
     {
       "id": "RF-SAU-EXECUCAO-001",
@@ -1672,135 +1672,6 @@
           "rotulo": "Componentes aprovados",
           "status": "ok",
           "detalhe": ""
-        },
-        {
-          "grupo": "Design",
-          "chave": "fluxo",
-          "rotulo": "Fluxo aprovado",
-          "status": "aviso",
-          "detalhe": "Nenhum fluxo cita o RF."
-        }
-      ],
-      "falhas": 1,
-      "avisos": 2,
-      "pronto": false
-    },
-    {
-      "id": "RF-SAU-EXECUCAO-014",
-      "titulo": "Escolher o som do fim do descanso",
-      "capacidade": "execucao-de-treino",
-      "checks": [
-        {
-          "grupo": "Requisito",
-          "chave": "historia",
-          "rotulo": "História com critérios de aceite",
-          "status": "ok",
-          "detalhe": ""
-        },
-        {
-          "grupo": "Requisito",
-          "chave": "aprovado",
-          "rotulo": "Requisito aprovado",
-          "status": "ok",
-          "detalhe": "status `aprovado`"
-        },
-        {
-          "grupo": "Requisito",
-          "chave": "sugestoes",
-          "rotulo": "Sem sugestão a confirmar",
-          "status": "ok",
-          "detalhe": ""
-        },
-        {
-          "grupo": "Requisito",
-          "chave": "assistente",
-          "rotulo": "Uso via assistente",
-          "status": "aviso",
-          "detalhe": "O RF não é citado no uso-via-assistente da capacidade (pode ser só de interface)."
-        },
-        {
-          "grupo": "Requisito",
-          "chave": "casos",
-          "rotulo": "Casos de teste com camada",
-          "status": "ok",
-          "detalhe": "aprovados na rodada 2026-12-19-r29; cenários por camada: Unitário 2, Mockado 2, Screenshot 1, E2E 1"
-        },
-        {
-          "grupo": "Requisito",
-          "chave": "regras",
-          "rotulo": "Regras de negócio",
-          "status": "ok",
-          "detalhe": "RN-SAU-EXECUCAO-013"
-        },
-        {
-          "grupo": "Requisito",
-          "chave": "artefatos",
-          "rotulo": "Artefatos anexos aprovados",
-          "status": "na",
-          "detalhe": "O RF não tem artefato anexo."
-        },
-        {
-          "grupo": "Arquitetura",
-          "chave": "matriz",
-          "rotulo": "Linha na matriz de rastreabilidade",
-          "status": "falha",
-          "detalhe": "06-qualidade/rastreabilidade/README.md"
-        },
-        {
-          "grupo": "Arquitetura",
-          "chave": "adr",
-          "rotulo": "ADRs aprovados",
-          "status": "na",
-          "detalhe": ""
-        },
-        {
-          "grupo": "Arquitetura",
-          "chave": "contratos",
-          "rotulo": "Contratos no catálogo",
-          "status": "na",
-          "detalhe": ""
-        },
-        {
-          "grupo": "Arquitetura",
-          "chave": "schema",
-          "rotulo": "Schema em codigo/contratos",
-          "status": "na",
-          "detalhe": ""
-        },
-        {
-          "grupo": "Arquitetura",
-          "chave": "rnf",
-          "rotulo": "RNF citados existem",
-          "status": "na",
-          "detalhe": ""
-        },
-        {
-          "grupo": "Design",
-          "chave": "tela",
-          "rotulo": "Tela desenhada",
-          "status": "ok",
-          "detalhe": "Preferencias (tela de identidade-e-familia, DEC-314)"
-        },
-        {
-          "grupo": "Design",
-          "chave": "tela_aprovada",
-          "rotulo": "Telas aprovadas",
-          "status": "ok",
-          "detalhe": "aprovadas no módulo dono"
-        },
-        {
-          "grupo": "Design",
-          "chave": "tamanhos",
-          "rotulo": "Layouts por tamanho de tela",
-          "status": "ok",
-          "detalhe": "celular, foldable, tablet e web declarados em todas as telas"
-        },
-        {
-          "grupo": "Design",
-          "chave": "componentes",
-          "rotulo": "Componentes aprovados",
-          "status": "na",
-          "detalhe": "conferidos na revisão do módulo dono da tela"
         },
         {
           "grupo": "Design",
@@ -7269,8 +7140,8 @@
           "grupo": "Requisito",
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
-          "status": "falha",
-          "detalhe": "C01 (Unitário): componente desconhecido `idf`; C03 (Unitário): componente desconhecido `idf`; C05 (Unitário): componente desconhecido `idf`"
+          "status": "aviso",
+          "detalhe": "aprovados na rodada 2026-12-23-r34; cenários por camada: Unitário 6, Mockado 7, Screenshot 3, E2E 7; componente(s) do RF sem nenhum caso: agente"
         },
         {
           "grupo": "Requisito",
@@ -7290,64 +7161,64 @@
           "grupo": "Arquitetura",
           "chave": "matriz",
           "rotulo": "Linha na matriz de rastreabilidade",
-          "status": "falha",
-          "detalhe": "06-qualidade/rastreabilidade/README.md"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "na",
-          "detalhe": ""
+          "status": "aviso",
+          "detalhe": "Nenhum ADR na matriz."
         },
         {
           "grupo": "Arquitetura",
           "chave": "contratos",
           "rotulo": "Contratos no catálogo",
-          "status": "na",
-          "detalhe": ""
+          "status": "ok",
+          "detalhe": "CMD-SetTrainingDefaults, EVT-TrainingDefaultsSet, QRY-GetTrainingDefaults"
         },
         {
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
           "grupo": "Arquitetura",
           "chave": "rnf",
           "rotulo": "RNF citados existem",
-          "status": "na",
-          "detalhe": ""
+          "status": "ok",
+          "detalhe": "RNF-CQRS-SEG-001, RNF-PRIV-003"
         },
         {
           "grupo": "Design",
           "chave": "tela",
           "rotulo": "Tela desenhada",
-          "status": "falha",
-          "detalhe": "Nenhuma tela em 05-design/telas/<etapa>/saude-e-exercicios/ cita o RF. Matriz: —"
+          "status": "ok",
+          "detalhe": "Dependente (tela de identidade-e-familia, DEC-314), Preferencias (tela de identidade-e-familia, DEC-314)"
         },
         {
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "na",
-          "detalhe": ""
+          "status": "ok",
+          "detalhe": "aprovadas no módulo dono"
         },
         {
           "grupo": "Design",
           "chave": "tamanhos",
           "rotulo": "Layouts por tamanho de tela",
-          "status": "na",
-          "detalhe": ""
+          "status": "ok",
+          "detalhe": "celular, foldable, tablet e web declarados em todas as telas"
         },
         {
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
           "status": "na",
-          "detalhe": ""
+          "detalhe": "conferidos na revisão do módulo dono da tela"
         },
         {
           "grupo": "Design",
@@ -7357,23 +7228,12 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 3,
-      "avisos": 1,
-      "pronto": false
+      "falhas": 0,
+      "avisos": 3,
+      "pronto": true
     }
   ],
   "bloqueios": [
-    {
-      "chave": "CT:RF-SAU-TREINO-019",
-      "tipo": "CT",
-      "rotulo": "Casos de teste de RF-SAU-TREINO-019",
-      "situacao": "incoerentes com os cenários",
-      "rfs": [
-        "RF-SAU-TREINO-019"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
     {
       "chave": "MATRIZ:RF-SAU-EXECUCAO-013",
       "tipo": "MATRIZ",
@@ -7381,17 +7241,6 @@
       "situacao": "ausente",
       "rfs": [
         "RF-SAU-EXECUCAO-013"
-      ],
-      "ausente": true,
-      "detalhes": []
-    },
-    {
-      "chave": "MATRIZ:RF-SAU-EXECUCAO-014",
-      "tipo": "MATRIZ",
-      "rotulo": "RF-SAU-EXECUCAO-014: linha na matriz de rastreabilidade",
-      "situacao": "ausente",
-      "rfs": [
-        "RF-SAU-EXECUCAO-014"
       ],
       "ausente": true,
       "detalhes": []
@@ -7428,30 +7277,6 @@
       ],
       "ausente": true,
       "detalhes": []
-    },
-    {
-      "chave": "MATRIZ:RF-SAU-TREINO-019",
-      "tipo": "MATRIZ",
-      "rotulo": "RF-SAU-TREINO-019: linha na matriz de rastreabilidade",
-      "situacao": "ausente",
-      "rfs": [
-        "RF-SAU-TREINO-019"
-      ],
-      "ausente": true,
-      "detalhes": []
-    },
-    {
-      "chave": "TELA-AUSENTE:treinos",
-      "tipo": "TELA",
-      "rotulo": "Telas da capacidade treinos (não desenhadas)",
-      "situacao": "ausentes",
-      "rfs": [
-        "RF-SAU-TREINO-019"
-      ],
-      "ausente": true,
-      "detalhes": [
-        "TREINO-019 Padrões de série do membro"
-      ]
     }
   ],
   "por_tipo": {
@@ -7464,47 +7289,45 @@
       "rev_aprovado": 1
     },
     "PQ": {
-      "total": 29,
-      "aprovado": 6,
+      "total": 31,
+      "aprovado": 8,
       "em_revisao": 23,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 3,
+      "rev_aprovado": 5,
       "invalidado": 23
     },
     "RF": {
-      "total": 57,
-      "aprovado": 57,
+      "total": 56,
+      "aprovado": 56,
       "em_revisao": 0,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 57
+      "rev_aprovado": 56
     },
     "CAP": {
       "total": 5,
-      "aprovado": 4,
-      "em_revisao": 1,
-      "rascunho": 0,
-      "rejeitado": 0,
-      "rev_aprovado": 4,
-      "invalidado": 1
-    },
-    "ART": {
-      "total": 4,
-      "aprovado": 3,
-      "em_revisao": 1,
-      "rascunho": 0,
-      "rejeitado": 0,
-      "rev_aprovado": 3,
-      "invalidado": 1
-    },
-    "CT": {
-      "total": 57,
-      "aprovado": 57,
+      "aprovado": 5,
       "em_revisao": 0,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 57
+      "rev_aprovado": 5
+    },
+    "ART": {
+      "total": 4,
+      "aprovado": 4,
+      "em_revisao": 0,
+      "rascunho": 0,
+      "rejeitado": 0,
+      "rev_aprovado": 4
+    },
+    "CT": {
+      "total": 56,
+      "aprovado": 56,
+      "em_revisao": 0,
+      "rascunho": 0,
+      "rejeitado": 0,
+      "rev_aprovado": 56
     },
     "TELA": {
       "total": 7,
@@ -7540,9 +7363,7 @@
     }
   },
   "falhas_por_check": {
-    "Linha na matriz de rastreabilidade": 6,
-    "Casos de teste com camada": 1,
-    "Tela desenhada": 1
+    "Linha na matriz de rastreabilidade": 4
   },
   "pqs_abertas": [],
   "adiadas": [
@@ -7597,24 +7418,6 @@
       "decisao": "rejeitado",
       "rodada": "2026-12-09-r01",
       "invalida_aprovacao": false
-    },
-    {
-      "chave": "CAP:treinos",
-      "tipo": "CAP",
-      "id": "CAP-SAU-TREINO",
-      "titulo": "treinos",
-      "decisao": "aprovado",
-      "rodada": "2026-12-19-r31",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "ART:catalogo-de-textos",
-      "tipo": "ART",
-      "id": "ART-TEXTOS",
-      "titulo": "Catálogo de textos dos apps",
-      "decisao": "aprovado",
-      "rodada": "2026-12-22-r11",
-      "invalida_aprovacao": true
     }
   ],
   "telas_a_atualizar": [
@@ -7685,10 +7488,12 @@
     "PQ:SAU-P-27": "decidida (registrada no módulo)",
     "PQ:SAU-P-28": "decidida (registrada no módulo)",
     "PQ:SAU-P-29": "decidida (registrada no módulo)",
+    "PQ:SAU-P-30": "decidida (registrada no módulo)",
+    "PQ:SAU-P-31": "decidida (registrada no módulo)",
     "RF:RF-SAU-EXECUCAO-001": "aprovado na rodada 2026-12-16-r23",
     "RF:RF-SAU-EXECUCAO-002": "aprovado na rodada 2026-12-16-r23",
     "RF:RF-SAU-EXECUCAO-003": "aprovado na rodada 2026-12-16-r23",
-    "RF:RF-SAU-EXECUCAO-004": "aprovado na rodada 2026-12-19-r29",
+    "RF:RF-SAU-EXECUCAO-004": "aprovado na rodada 2026-12-16-r23",
     "RF:RF-SAU-EXECUCAO-005": "aprovado na rodada 2026-12-16-r23",
     "RF:RF-SAU-EXECUCAO-006": "aprovado na rodada 2026-12-09-r02",
     "RF:RF-SAU-EXECUCAO-007": "aprovado na rodada 2026-12-16-r23",
@@ -7698,9 +7503,8 @@
     "RF:RF-SAU-EXECUCAO-011": "aprovado na rodada 2026-12-16-r23",
     "RF:RF-SAU-EXECUCAO-012": "aprovado na rodada 2026-12-16-r23",
     "RF:RF-SAU-EXECUCAO-013": "aprovado na rodada 2026-12-19-r28",
-    "RF:RF-SAU-EXECUCAO-014": "aprovado na rodada 2026-12-19-r29",
     "RF:RF-SAU-EXECUCAO-015": "aprovado na rodada 2026-12-19-r31",
-    "CAP:execucao-de-treino": "aprovado na rodada 2026-12-19-r29",
+    "CAP:execucao-de-treino": "aprovado na rodada 2026-12-19-r28",
     "RF:RF-SAU-EXERCICIO-001": "aprovado na rodada 2026-12-19-r31",
     "RF:RF-SAU-EXERCICIO-002": "aprovado na rodada 2026-12-09-r02",
     "RF:RF-SAU-EXERCICIO-003": "aprovado na rodada 2026-12-19-r31",
@@ -7745,10 +7549,12 @@
     "RF:RF-SAU-TREINO-016": "aprovado na rodada 2026-12-09-r02",
     "RF:RF-SAU-TREINO-017": "aprovado na rodada 2026-12-19-r31",
     "RF:RF-SAU-TREINO-018": "aprovado na rodada 2026-12-19-r31",
-    "RF:RF-SAU-TREINO-019": "aprovado na rodada 2026-12-19-r31",
+    "RF:RF-SAU-TREINO-019": "aprovado na rodada 2026-12-23-r34",
+    "CAP:treinos": "aprovado na rodada 2026-12-23-r34",
     "ART:catalogo-de-exercicios": "aprovado na rodada 2026-12-18-r27",
     "ART:catalogo-de-medidas": "aprovado na rodada 2026-12-10-r03",
     "ART:catalogo-de-objetivos-nutricionais": "aprovado na rodada 2026-12-12-r02 de 02-alimentacao",
+    "ART:catalogo-de-textos": "aprovado na rodada 2026-12-23-r34",
     "CT:RF-SAU-EXECUCAO-001": "aprovado na rodada 2026-12-16-r23",
     "CT:RF-SAU-EXECUCAO-002": "aprovado na rodada 2026-12-17-r26",
     "CT:RF-SAU-EXECUCAO-003": "aprovado na rodada 2026-12-13-r16",
@@ -7762,7 +7568,6 @@
     "CT:RF-SAU-EXECUCAO-011": "aprovado na rodada 2026-12-16-r23",
     "CT:RF-SAU-EXECUCAO-012": "aprovado na rodada 2026-12-16-r23",
     "CT:RF-SAU-EXECUCAO-013": "aprovado na rodada 2026-12-19-r28",
-    "CT:RF-SAU-EXECUCAO-014": "aprovado na rodada 2026-12-19-r29",
     "CT:RF-SAU-EXECUCAO-015": "aprovado na rodada 2026-12-19-r31",
     "CT:RF-SAU-EXERCICIO-001": "aprovado na rodada 2026-12-19-r32",
     "CT:RF-SAU-EXERCICIO-002": "aprovado na rodada 2026-12-13-r16",
@@ -7805,7 +7610,7 @@
     "CT:RF-SAU-TREINO-016": "aprovado na rodada 2026-12-13-r16",
     "CT:RF-SAU-TREINO-017": "aprovado na rodada 2026-12-19-r31",
     "CT:RF-SAU-TREINO-018": "aprovado na rodada 2026-12-19-r31",
-    "CT:RF-SAU-TREINO-019": "aprovado na rodada 2026-12-19-r31",
+    "CT:RF-SAU-TREINO-019": "aprovado na rodada 2026-12-23-r34",
     "TELA:saude-e-exercicios/AvaliacaoCorporal": "aprovado na rodada 2026-12-19-r28",
     "TELA:saude-e-exercicios/BibliotecaExercicios": "aprovado na rodada 2026-12-19-r28",
     "TELA:saude-e-exercicios/ExecucaoTreino": "aprovado na rodada 2026-12-19-r28",
@@ -7850,7 +7655,7 @@
     "ADR:ADR-0039": "aprovado na rodada 2026-12-16-r23",
     "ADR:ADR-0040": "aprovado na rodada 2026-12-10-r04",
     "ADR:ADR-0065": "aprovado na rodada 2026-12-13-r02 de 04-assistente-ia",
-    "ADR:ADR-0070": "aprovado na rodada 2026-12-19-r30",
+    "ADR:ADR-0070": "aprovado na rodada 2026-12-13-r07 de 07-inicio",
     "ADR:ADR-0076": "aprovado (status `aprovado` no documento)",
     "ADR:ADR-0082": "aprovado na rodada 2026-12-17-r28 de 01-identidade-e-familia"
   }

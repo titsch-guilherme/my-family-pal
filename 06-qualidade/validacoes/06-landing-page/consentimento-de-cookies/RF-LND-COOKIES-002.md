@@ -74,6 +74,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|
 | E1 | 2026-12-08 | `e2b9264` | Local macOS, Node 26, `pnpm --filter @mfp/landing-page test` (+ `@mfp/web-consent`) | passou (landing-page) | branch `claude/project-thread-c521po`; ainda sem CI nem PR |
 | E2 | 2026-12-23 | `a5688859f` | Nuvem (Linux), Vitest e Playwright (Chromium) | passou (landing-page, web-consent, ui-web) | branch `claude/project-thread-u1c1oo`; DIV-541: "Aceitar" e "Recusar" com o mesmo botão; capturas `inicio-consentimento`, `inicio-recusado`, `inicio-aceito` e `recursos-consentimento` |
+| E3 | 2026-12-23 | `2ade6a272` | dev, Playwright (Chromium), jornada `06-landing-page/01-visitar-a-landing` | passou (landing-page) | branch `claude/project-thread-u1c1oo`; C01, C02 e C04: "Aceitar" e "Recusar" com a mesma aparência (DIV-541, conferida também em `/app/`); sair sem responder não grava escolha nem mede nada, e o aviso volta na página seguinte. O aviso aprovado não tem botão de fechar (DIV-542) |
 
 ## 3. RNF verificados junto
 

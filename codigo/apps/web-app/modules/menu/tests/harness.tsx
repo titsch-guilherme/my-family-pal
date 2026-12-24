@@ -1,6 +1,7 @@
 // Renders the menu module as the shell does (StandaloneModuleRoutes) over the fake gateway, with a snackbar host and
 // the example data's clock (Saturday 12 December 2026, 16:10).
 import { SnackbarProvider } from '@mfp/ui';
+import type { QueryClient } from '@tanstack/react-query';
 import { parseRuntimeConfig } from '@mfp/web-config';
 import { StandaloneModuleRoutes } from '@mfp/web-navigation/react';
 import { createWebRuntime } from '@mfp/web-runtime';
@@ -22,6 +23,8 @@ export interface Harness {
   readonly state: FakeMenuState;
   readonly calls: { [K in keyof MenuGateway]: ReturnType<typeof vi.fn> };
   readonly location: () => string;
+  /** The runtime's query client, as the family module sees it. */
+  readonly client: QueryClient;
 }
 
 export async function renderMenu(path: string, options: { readonly persona?: FakePersona; readonly state?: FakeMenuState; readonly gateway?: Partial<MenuGateway>; readonly now?: () => Date } = {}): Promise<Harness> {
@@ -55,7 +58,7 @@ export async function renderMenu(path: string, options: { readonly persona?: Fak
       </SnackbarProvider>
     </WebRuntimeProvider>,
   );
-  return { state, calls, location: () => current };
+  return { state, calls, location: () => current, client: runtime.queryClient };
 }
 
 export const button = (name: string | RegExp) => screen.findByRole('button', { name });

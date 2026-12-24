@@ -45,6 +45,7 @@
    ],
    "criterios": [
     "RF-ALI-ALIMENTO-001:C01",
+    "RF-ALI-ALIMENTO-001:C04",
     "RF-ALI-ALIMENTO-015:C01",
     "RF-ALI-ALIMENTO-015:C02"
    ],
@@ -818,14 +819,16 @@
     "RF-ALI-RESTRICAO-006",
     "RF-ALI-ALIMENTO-015",
     "RF-ALI-ALIMENTO-010",
-    "RF-ALI-ALIMENTO-011"
+    "RF-ALI-ALIMENTO-011",
+    "RF-ALI-ALIMENTO-019"
    ],
    "criterios": [
     "RF-ALI-ALIMENTO-003:C01",
     "RF-ALI-ALIMENTO-006:C02",
     "RF-ALI-ALIMENTO-013:C01",
     "RF-ALI-ALIMENTO-014:C01",
-    "RF-ALI-RESTRICAO-006:C02"
+    "RF-ALI-RESTRICAO-006:C02",
+    "RF-ALI-ALIMENTO-019:C02"
    ],
    "descricao": "Alimento do catálogo base, só leitura",
    "plataformas": [
@@ -880,6 +883,49 @@
    "como_chegar": "Alimentos, estado `adicionado` do protótipo: Adicionado à família"
   },
   {
+   "id": "alimentos-ja-na-familia",
+   "tela": "Alimentos",
+   "estado": "adicionado",
+   "rfs": [
+    "RF-ALI-ALIMENTO-004"
+   ],
+   "criterios": [
+    "C02"
+   ],
+   "descricao": "Já está no catálogo da família: a ação some e o aviso aparece",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "so_evidencia": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "foods/alimento-arroz-branco-cozido?persona=ja-na-familia",
+    "passos": [
+     {
+      "clicar": "Adicionar ao catálogo da família"
+     },
+     {
+      "esperar": "Já está no catálogo da família"
+     },
+     {
+      "ausente": "Adicionar ao catálogo da família"
+     }
+    ],
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Alimentos, detalhe de um item do catálogo base que a família já copiou (persona `ja-na-familia`); tocar em \"Adicionar ao catálogo da família\". O protótipo não tem este estado: a captura é só evidência do cenário."
+  },
+  {
    "id": "alimentos-detalhe-familia",
    "tela": "Alimentos",
    "estado": "detalheFamilia",
@@ -887,12 +933,14 @@
     "RF-ALI-ALIMENTO-003",
     "RF-ALI-ALIMENTO-013",
     "RF-ALI-ALIMENTO-015",
-    "RF-ALI-RESTRICAO-006"
+    "RF-ALI-RESTRICAO-006",
+    "RF-ALI-ALIMENTO-019"
    ],
    "criterios": [
     "RF-ALI-ALIMENTO-003:C01",
     "RF-ALI-ALIMENTO-013:C02",
-    "RF-ALI-ALIMENTO-015:C02"
+    "RF-ALI-ALIMENTO-015:C02",
+    "RF-ALI-ALIMENTO-019:C01"
    ],
    "descricao": "Alimento da família, com alérgenos",
    "plataformas": [
@@ -910,6 +958,36 @@
     ]
    },
    "como_chegar": "Alimentos, estado `detalheFamilia` do protótipo: Alimento da família, com alérgenos"
+  },
+  {
+   "id": "alimentos-detalhe-dependente",
+   "tela": "Alimentos",
+   "estado": "detalheDependente",
+   "rfs": [
+    "RF-ALI-ALIMENTO-003"
+   ],
+   "criterios": [
+    "RF-ALI-ALIMENTO-003:C02"
+   ],
+   "descricao": "Alimento da família visto pelo dependente com conta: os mesmos dados, sem as ações de editar, excluir e marcar refeições",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "so_evidencia": [
+    "ios"
+   ],
+   "web": {
+    "rota": "foods/alimento-pao-de-queijo-da-vo?persona=dependente",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Alimentos, estado `detalheDependente` do protótipo, com a conta do dependente"
   },
   {
    "id": "alimentos-detalhe-sem-alergenos",
@@ -1331,6 +1409,33 @@
    "como_chegar": "Alimentos, estado `alergenos` do protótipo: Alérgenos e dietas do alimento"
   },
   {
+   "id": "alimentos-refeicoes",
+   "tela": "Alimentos",
+   "estado": "refeicoes",
+   "rfs": [
+    "RF-ALI-ALIMENTO-019"
+   ],
+   "criterios": [
+    "C01"
+   ],
+   "descricao": "Refeições em que o alimento entra no cardápio",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "foods/alimento-pao-de-queijo-da-vo/menu",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Alimentos, estado `refeicoes` do protótipo: \"Usar ao gerar o cardápio\" no detalhe do alimento"
+  },
+  {
    "id": "alimentos-excluir",
    "tela": "Alimentos",
    "estado": "excluir",
@@ -1372,14 +1477,16 @@
    "rfs": [
     "RF-ALI-CARDAPIO-001",
     "RF-ALI-CARDAPIO-003",
-    "RF-ALI-CARDAPIO-008"
+    "RF-ALI-CARDAPIO-008",
+    "RF-ALI-COMPRAS-001"
    ],
    "criterios": [
     "RF-ALI-CARDAPIO-001:C01",
     "RF-ALI-CARDAPIO-003:C01",
     "RF-ALI-CARDAPIO-003:C02",
     "RF-ALI-CARDAPIO-003:C03",
-    "RF-ALI-CARDAPIO-008:C01"
+    "RF-ALI-CARDAPIO-008:C01",
+    "RF-ALI-COMPRAS-001:C01"
    ],
    "descricao": "Semana aprovada com a cobertura das metas",
    "plataformas": [
@@ -1562,10 +1669,12 @@
    "tela": "Cardapio",
    "estado": "rascunho",
    "rfs": [
-    "RF-ALI-CARDAPIO-005"
+    "RF-ALI-CARDAPIO-005",
+    "RF-ALI-CARDAPIO-009"
    ],
    "criterios": [
-    "C01"
+    "RF-ALI-CARDAPIO-005:C01",
+    "RF-ALI-CARDAPIO-009:C04"
    ],
    "descricao": "Rascunho para aprovar",
    "plataformas": [
@@ -1611,9 +1720,10 @@
    ],
    "criterios": [
     "RF-ALI-CARDAPIO-009:C01",
-    "RF-ALI-RESTRICAO-004:C03"
+    "RF-ALI-RESTRICAO-004:C03",
+    "RF-ALI-CARDAPIO-009:C04"
    ],
-   "descricao": "Metas não atendidas",
+   "descricao": "Avisos do cardápio, com a pilha aberta",
    "plataformas": [
     "web",
     "and",
@@ -1636,6 +1746,9 @@
      },
      {
       "pausa": 4500
+     },
+     {
+      "clicar": "Mais 2 avisos"
      }
     ],
     "tamanhos": [
@@ -1646,6 +1759,68 @@
     ]
    },
    "como_chegar": "Cardapio, estado `avisos` do protótipo: Metas não atendidas"
+  },
+  {
+   "id": "cardapio-dois-avisos",
+   "tela": "Cardapio",
+   "estado": "doisAvisos",
+   "rfs": [
+    "RF-ALI-CARDAPIO-009"
+   ],
+   "criterios": [
+    "RF-ALI-CARDAPIO-009:C04",
+    "RF-ALI-CARDAPIO-009:C05"
+   ],
+   "descricao": "Pilha com dois avisos, depois de fechar um: \"Mais 1 aviso\"",
+   "plataformas": [
+    "web"
+   ],
+   "web": {
+    "rota": "menu?week=2026-12-14",
+    "passos": [
+     {
+      "clicar": "Gerar cardápio"
+     },
+     {
+      "clicar": {
+       "texto": "Gerar",
+       "exato": true
+      }
+     },
+     {
+      "esperar": "Rascunho. Ajuste o que quiser"
+     },
+     {
+      "pausa": 4500
+     },
+     {
+      "clicar": "Mais 2 avisos"
+     },
+     {
+      "clicar": {
+       "texto": "Fechar aviso",
+       "exato": true,
+       "ultimo": true
+      }
+     },
+     {
+      "clicar": "Mostrar menos"
+     },
+     {
+      "esperar": "Mais 1 aviso"
+     },
+     {
+      "topo": true
+     }
+    ],
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Cardapio, estado `doisAvisos` do protótipo: abrir a pilha, fechar o último aviso e recolher"
   },
   {
    "id": "cardapio-aprovar",
@@ -1705,10 +1880,12 @@
    "tela": "Cardapio",
    "estado": "aprovado",
    "rfs": [
-    "RF-ALI-CARDAPIO-005"
+    "RF-ALI-CARDAPIO-005",
+    "RF-ALI-COMPRAS-002"
    ],
    "criterios": [
-    "C01"
+    "RF-ALI-CARDAPIO-005:C01",
+    "RF-ALI-COMPRAS-002:C01"
    ],
    "descricao": "Cardápio aprovado",
    "plataformas": [
@@ -1913,6 +2090,312 @@
     ]
    },
    "como_chegar": "Cardapio, estado `hoje` do protótipo: Cardápio de hoje e amanhã"
+  },
+  {
+   "id": "compras-lista",
+   "tela": "ListaDeCompras",
+   "estado": "lista",
+   "rfs": [
+    "RF-ALI-COMPRAS-001",
+    "RF-ALI-COMPRAS-002",
+    "RF-ALI-COMPRAS-003",
+    "RF-ALI-COMPRAS-005"
+   ],
+   "criterios": [
+    "RF-ALI-COMPRAS-002:C01"
+   ],
+   "descricao": "O que falta comprar",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "menu/shopping",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "ListaDeCompras, estado `lista` do protótipo: O que falta comprar"
+  },
+  {
+   "id": "compras-adicionar",
+   "tela": "ListaDeCompras",
+   "estado": "adicionar",
+   "rfs": [
+    "RF-ALI-COMPRAS-004"
+   ],
+   "criterios": [
+    "RF-ALI-COMPRAS-004:C01"
+   ],
+   "descricao": "Escrever um item",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "menu/shopping",
+    "passos": [
+     {
+      "clicar": "Adicionar item"
+     }
+    ],
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "ListaDeCompras, estado `adicionar` do protótipo: Escrever um item"
+  },
+  {
+   "id": "compras-editar",
+   "tela": "ListaDeCompras",
+   "estado": "editar",
+   "rfs": [
+    "RF-ALI-COMPRAS-004"
+   ],
+   "criterios": [
+    "RF-ALI-COMPRAS-004:C03"
+   ],
+   "descricao": "Editar ou remover um item",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "menu/shopping",
+    "passos": [
+     {
+      "clicar": {
+       "texto": "Parmesão",
+       "exato": true
+      }
+     }
+    ],
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "ListaDeCompras, estado `editar` do protótipo: Editar ou remover um item"
+  },
+  {
+   "id": "compras-removido",
+   "tela": "ListaDeCompras",
+   "estado": "removido",
+   "rfs": [
+    "RF-ALI-COMPRAS-004"
+   ],
+   "criterios": [
+    "RF-ALI-COMPRAS-004:C05"
+   ],
+   "descricao": "Item removido, com Desfazer",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "menu/shopping",
+    "passos": [
+     {
+      "clicar": {
+       "texto": "Parmesão",
+       "exato": true
+      }
+     },
+     {
+      "clicar": "Remover"
+     },
+     {
+      "esperar": "Parmesão removido."
+     }
+    ],
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "ListaDeCompras, estado `removido` do protótipo: Item removido, com Desfazer"
+  },
+  {
+   "id": "compras-comprados",
+   "tela": "ListaDeCompras",
+   "estado": "comprados",
+   "rfs": [
+    "RF-ALI-COMPRAS-005",
+    "RF-ALI-COMPRAS-007"
+   ],
+   "criterios": [
+    "RF-ALI-COMPRAS-005:C02"
+   ],
+   "descricao": "Comprados abertos",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "menu/shopping",
+    "passos": [
+     {
+      "clicar": "4 comprados"
+     }
+    ],
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "ListaDeCompras, estado `comprados` do protótipo: Comprados abertos"
+  },
+  {
+   "id": "compras-limpo",
+   "tela": "ListaDeCompras",
+   "estado": "limpo",
+   "rfs": [
+    "RF-ALI-COMPRAS-007"
+   ],
+   "criterios": [
+    "RF-ALI-COMPRAS-007:C01"
+   ],
+   "descricao": "Comprados apagados, com Desfazer",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "menu/shopping",
+    "passos": [
+     {
+      "clicar": "4 comprados"
+     },
+     {
+      "clicar": "Limpar comprados"
+     },
+     {
+      "esperar": "4 comprados apagados."
+     }
+    ],
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "ListaDeCompras, estado `limpo` do protótipo: Comprados apagados, com Desfazer"
+  },
+  {
+   "id": "compras-mover",
+   "tela": "ListaDeCompras",
+   "estado": "mover",
+   "rfs": [
+    "RF-ALI-COMPRAS-006"
+   ],
+   "criterios": [
+    "RF-ALI-COMPRAS-006:C02"
+   ],
+   "descricao": "Mover sem arrastar",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "menu/shopping",
+    "passos": [
+     {
+      "clicar": "Mover Cebola"
+     }
+    ],
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "ListaDeCompras, estado `mover` do protótipo: Mover sem arrastar"
+  },
+  {
+   "id": "compras-vazia",
+   "tela": "ListaDeCompras",
+   "estado": "vazia",
+   "rfs": [
+    "RF-ALI-COMPRAS-001"
+   ],
+   "criterios": [
+    "RF-ALI-COMPRAS-001:C03"
+   ],
+   "descricao": "Nada para comprar",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "menu/shopping?persona=vazio",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "ListaDeCompras, estado `vazia` do protótipo: Nada para comprar"
+  },
+  {
+   "id": "compras-sem-conexao",
+   "tela": "ListaDeCompras",
+   "estado": "semConexao",
+   "rfs": [
+    "RF-ALI-COMPRAS-001"
+   ],
+   "criterios": [
+    "RF-ALI-COMPRAS-001:C05"
+   ],
+   "descricao": "Sem conexão, só leitura",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "menu/shopping",
+    "passos": [
+     {
+      "esperar": "Papel-toalha"
+     },
+     {
+      "offline": true
+     },
+     {
+      "pausa": 300
+     }
+    ],
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "ListaDeCompras, estado `semConexao` do protótipo: Sem conexão, só leitura"
   },
   {
    "id": "diario-hoje",
@@ -3160,6 +3643,22 @@
    "como_chegar": "Receitas, estado `acoes` do protótipo: Ações da receita"
   },
   {
+   "id": "receitas-detalhe-dependente",
+   "tela": "Receitas",
+   "estado": "acoes",
+   "rfs": [
+    "RF-ALI-RECEITA-002"
+   ],
+   "criterios": [
+    "RF-ALI-RECEITA-002:C02"
+   ],
+   "descricao": "Dependente com conta vinculada vê a receita e as ações, sem editar nem excluir",
+   "plataformas": [
+    "and"
+   ],
+   "como_chegar": "Receitas, estado `acoes` do protótipo: Lia entra com a própria conta; a folha não tem \"Editar\" nem \"Excluir\""
+  },
+  {
    "id": "receitas-criar",
    "tela": "Receitas",
    "estado": "criar",
@@ -3244,6 +3743,22 @@
     ]
    },
    "como_chegar": "Receitas, estado `ingrediente` do protótipo: Ingrediente numa medida do alimento"
+  },
+  {
+   "id": "receitas-ingrediente-medidas",
+   "tela": "Receitas",
+   "estado": "ingrediente",
+   "rfs": [
+    "RF-ALI-RECEITA-008"
+   ],
+   "criterios": [
+    "RF-ALI-RECEITA-008:C02"
+   ],
+   "descricao": "Medidas de um alimento sólido sem densidade: sem colher de sopa",
+   "plataformas": [
+    "and"
+   ],
+   "como_chegar": "Receitas, estado `ingrediente` do protótipo: escolher \"Aveia em flocos\" e tocar em \"Medida\""
   },
   {
    "id": "receitas-editar",

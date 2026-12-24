@@ -25,7 +25,7 @@ const { chromium } = require('playwright');
 const { spawnSync } = require('node:child_process');
 const fs = require('node:fs');
 const path = require('node:path');
-const url = require('node:url');
+const servir = require('./servir-repositorio.cjs');
 
 const AREA_MIN = 0.02;   // divergência localizada a partir de 2% da tela
 const PESOS = { estrutura: 0.5, layout: 0.3, cor: 0.2 };
@@ -223,6 +223,8 @@ async function compararNoNavegador({ protoUrl, implUrl, largura, busca, corte, m
   const ctxCalc = await browser.newContext();
   const calc = await ctxCalc.newPage();
   await calc.goto('about:blank');
+  const servidor = await servir();
+  const enderecoDe = (arquivo) => `http://127.0.0.1:${servidor.address().port}/${path.relative(raiz, arquivo).split(path.sep).map(encodeURIComponent).join('/')}`;
   const cacheProto = new Map();
   let n = 0;
   const comEstado = new Set(man.filter((c) => c.tipo === 'imagem' && c.roteiro && !ORIGENS_DE_EXECUCAO.has(c.origem)).map((c) => `${c.roteiro}|${c.plataforma}`));
@@ -281,8 +283,11 @@ async function compararNoNavegador({ protoUrl, implUrl, largura, busca, corte, m
       // regras @media (min-width: 600px) da folha de referência valem até no tamanho compacto (margens de 24 px).
       const page = await ctxProto.newPage();
       await page.setViewportSize({ width: w + 80, height: h + 400 });
-      const q = new URLSearchParams({ state: estado, size: tamanho, theme: tema, plataforma: c.plataforma });
-      await page.goto(url.pathToFileURL(proto).href + '?' + q.toString(), { waitUntil: 'load' });
+      // `prototipo_opcoes` (na config do módulo): opções do protótipo para a plataforma, por tela. Ex.: `campo=texto`
+      // enquanto a plataforma não tem foto e ditado no assistente.
+      const opcoes = cfg.prototipo_opcoes?.[c.plataforma]?.[tela];
+      const q = new URLSearchParams({ state: estado, size: tamanho, theme: tema, plataforma: c.plataforma, ...opcoes });
+      await page.goto(enderecoDe(proto) + '?' + q.toString(), { waitUntil: 'load' });
       // Captura do aparelho: a moldura do protótipo toma a largura lógica do aparelho e a altura da área do app.
       if (tela_app) await page.addStyleTag({ content: `.proto--adaptive[data-size] { --proto-w: ${tela_app[0]}px !important; --proto-h: ${tela_app[1]}px !important; }` });
       // A barra do navegador simulada (proto-browser-bar) é a moldura do navegador, não a página: fica fora, como o proto-dock.
@@ -298,8 +303,9 @@ async function compararNoNavegador({ protoUrl, implUrl, largura, busca, corte, m
         // tamanho abre a página sem a moldura; a barra "Protótipo" sai (dock=0 e CSS) e a captura é da página inteira.
         await page.setViewportSize({ width: w, height: h });
         q.set('dock', '0');
-        await page.goto(url.pathToFileURL(proto).href + '?' + q.toString(), { waitUntil: 'load' });
-        await page.addStyleTag({ content: '.proto-dock,.lp-dock-pill{display:none!important}' });
+        await page.goto(enderecoDe(proto) + '?' + q.toString(), { waitUntil: 'load' });
+        // O segundo `goto` descarta o estilo aplicado acima: `prototipo_ocultar` entra de novo aqui.
+        await page.addStyleTag({ content: `.proto-dock,.lp-dock-pill${ocultar ? ',' + ocultar : ''}{display:none!important}` });
         await page.waitForTimeout(1200);
         await page.screenshot({ path: protoPng, fullPage: true });
       } else {
@@ -307,7 +313,14 @@ async function compararNoNavegador({ protoUrl, implUrl, largura, busca, corte, m
         // do protótipo (proto-dock) não fazem parte dela.
         const wp = nav ? w - nav.implementacao + nav.prototipo : w;
         await page.setViewportSize({ width: wp, height: h });
-        await page.addStyleTag({ content: '.proto-dock { display: none !important; }' });
+        // Com `landing-size.js` (telas do backoffice), a janela folgada abriu a página dentro da moldura de tamanho: na
+        // largura exata ela reabre sem a moldura.
+        if (await page.evaluate(() => Boolean(window.mfpLandingSize))) {
+          await page.goto(enderecoDe(proto) + '?' + q.toString(), { waitUntil: 'load' });
+          await page.waitForTimeout(600);
+        }
+        // `prototipo_ocultar` de novo: reabrir a página descarta o estilo aplicado acima.
+        await page.addStyleTag({ content: `.proto-dock${ocultar ? ',' + ocultar : ''} { display: none !important; }` });
         await page.waitForTimeout(400);
         await page.screenshot({ path: protoPng });
       }
@@ -341,10 +354,10 @@ async function compararNoNavegador({ protoUrl, implUrl, largura, busca, corte, m
     n++;
     console.log(`${aderencia >= limiar && !r.regioes.length ? '✓' : '✗'} ${c.arquivo}: ${(aderencia * 100).toFixed(1)}%${r.regioes.length ? ' · ' + r.regioes.map((g) => `${g.tipo} ${(g.area * 100).toFixed(0)}% em y=${(g.y * 100).toFixed(0)}%`).join(', ') : ''} (estrutura ${(r.ssim * 100).toFixed(1)}%, layout ${(r.layout * 100).toFixed(1)}%, cor ${(r.cor * 100).toFixed(1)}%, conteúdo ${(r.conteudo * 100).toFixed(0)}% da tela)`);
   }
-  await browser.close();
+  await browser.close(); servidor.close();
   const comparacoes = [...resultado.values()].filter((c) => man.some((m) => m.arquivo === c.arquivo))
     .sort((a, b) => a.arquivo.localeCompare(b.arquivo));
-  fs.writeFileSync(jsonP, JSON.stringify({ modulo: mod, limiar, metodo: 'imagens com desfoque leve; só regiões com conteúdo (fundo liso igual nas duas é ignorado); nota = 0,5 × estrutura (SSIM da luminância, alinhamento vertical) + 0,3 × layout (cobertura das áreas com conteúdo) + 0,2 × cor (histogramas RGB); divergência localizada = bloco ≥ 2% da tela com componente a mais, faltando ou fundo de outro tom', atualizado: new Date().toISOString().slice(0, 19), comparacoes }, null, 2) + '\n');
+  fs.writeFileSync(jsonP, JSON.stringify({ modulo: mod, limiar, metodo: 'imagens com desfoque leve; só regiões com conteúdo (fundo liso igual nas duas é ignorado); nota = 0,5 × estrutura (SSIM da luminância, alinhamento vertical) + 0,3 × layout (cobertura das áreas com conteúdo) + 0,2 × cor (histogramas RGB); divergência localizada = bloco ≥ 2% da tela com componente a mais, faltando ou fundo de outro tom', comparacoes }, null, 2) + '\n');
   const abaixo = comparacoes.filter((c) => c.aderencia < limiar || (c.regioes || []).length).length;
   console.log(`\n${n} comparação(ões) nesta rodada; ${comparacoes.length - abaixo}/${comparacoes.length} aprovadas (≥ ${(limiar * 100).toFixed(0)}% e sem divergência localizada). Resultado em ${path.relative(raiz, jsonP)}`);
 })().catch((e) => { console.error(e); process.exit(1); });

@@ -4,7 +4,7 @@ status: gerado
 rf: RF-IA-CONVERSA-016
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/conversacao]
 afeta: [servico-alimentacao, servico-saude, api-agente, app-android, app-ios, web-app]
-atualizado: 2026-12-23
+atualizado: 2026-12-24
 ---
 
 # RF-IA-CONVERSA-016 — Cartões de visualização
@@ -19,7 +19,7 @@ Requisito: [RF-IA-CONVERSA-016](../../../../01-requisitos-funcionais/04-assisten
 |---|---|---|---|
 | `servico-alimentacao` | [servico-alimentacao.md](servico-alimentacao.md) | a fazer | pronta |
 | `servico-saude` | [servico-saude.md](servico-saude.md) | a fazer | pronta |
-| `api-agente` | [api-agente.md](api-agente.md) | a fazer | pronta |
+| `api-agente` | [api-agente.md](api-agente.md) | em implementação | pronta |
 | `app-android` | [app-android.md](app-android.md) | a fazer | pronta |
 | `app-ios` | [app-ios.md](app-ios.md) | a fazer | pronta |
 | `web-app` | [web-app.md](web-app.md) | a fazer | pronta |
