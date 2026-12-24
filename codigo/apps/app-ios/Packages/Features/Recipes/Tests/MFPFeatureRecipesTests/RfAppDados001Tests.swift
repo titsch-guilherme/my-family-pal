@@ -66,6 +66,13 @@ import ViewInspector
         await w.gateway.edit { $0.failWith = RecipesError(.network) }
         await model.load()
         #expect(model.names == ["Omelete de legumes"], "a read that fails keeps the list")
+        // The change was not read yet: opening the screen again reads it, with no new change.
+        await w.gateway.edit {
+            $0.failWith = nil
+            $0.recipes.removeAll { $0.recipeId == "receita-omelete-de-legumes" }
+        }
+        await model.load()
+        #expect(model.names.isEmpty)
     }
 
     @Test("[RF-APP-DADOS-001] C02 Primeira vez no aparelho: sair durante a primeira busca não deixa o esqueleto para sempre")

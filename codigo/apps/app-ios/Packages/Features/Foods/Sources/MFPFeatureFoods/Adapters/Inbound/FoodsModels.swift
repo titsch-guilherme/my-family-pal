@@ -187,14 +187,13 @@ public final class FoodsListModel {
 
     var current: State? { state.value }
 
-    /// On appearing: the first load, or a reload when something changed under another screen. Leaving the screen cancels
-    /// what is being read, and the next time it appears reads it again.
+    /// On appearing: the first load, or a reload when something changed under another screen. The change counts as seen
+    /// only once read: after a read that failed, or was cancelled by leaving the screen, the next time reads it again.
     public func load() async {
         guard let s = current else { return await loadContext() }
         let version = changes.version
         guard version != seenVersion || s.results == .loading else { return }
-        await search(s, debounced: false)
-        if !Task.isCancelled { seenVersion = version }
+        if await search(s, debounced: false) { seenVersion = version }
     }
 
     public func retry() async { if let s = current { await search(s, debounced: false) } else { await loadContext() } }
@@ -240,7 +239,9 @@ public final class FoodsListModel {
         state = .ready(now)
     }
 
-    private func search(_ next: State, debounced: Bool) async {
+    /// Whether the answer arrived and is on screen.
+    @discardableResult
+    private func search(_ next: State, debounced: Bool) async -> Bool {
         let text = FoodsUseCases.searchText(next.text)
         // Data already shown is never covered (RN-APP-DADOS-007): the last results stay while typing and while the same
         // search is read again, even if that read fails; a new category shows the skeleton.
@@ -250,7 +251,7 @@ public final class FoodsListModel {
         state = .ready(shown)
         if debounced {
             try? await Task.sleep(for: debounce)
-            if Task.isCancelled { return }
+            if Task.isCancelled { return false }
         }
         let result: Load<Results>
         do {
@@ -259,13 +260,14 @@ public final class FoodsListModel {
         } catch {
             result = .failed(asFoodsError(error))
         }
-        if Task.isCancelled { return }
+        if Task.isCancelled { return false }
         var now = current ?? next
-        guard FoodsUseCases.searchText(now.text) == text, now.category == next.category else { return }
-        if reload, result.value == nil { return }
+        guard FoodsUseCases.searchText(now.text) == text, now.category == next.category else { return false }
+        if reload, result.value == nil { return false }
         answered = (text, next.category)
         now.results = result
         state = .ready(now)
+        return result.value != nil
     }
 }
 

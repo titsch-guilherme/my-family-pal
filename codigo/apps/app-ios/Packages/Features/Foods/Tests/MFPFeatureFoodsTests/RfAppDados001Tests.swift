@@ -75,7 +75,7 @@ import ViewInspector
         #expect(model.current?.results.value == before)
         await w.gateway.fail(with: nil)
         await w.gateway.update { $0.family.removeAll() }
-        w.changes.changed()
+        // The change was not read yet: opening the screen again reads it, with no new change.
         await model.load()
         #expect(model.current?.results.value?.family.isEmpty == true)
     }

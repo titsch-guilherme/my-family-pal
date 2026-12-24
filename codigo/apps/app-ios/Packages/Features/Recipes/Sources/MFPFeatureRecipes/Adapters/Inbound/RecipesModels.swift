@@ -150,20 +150,19 @@ public final class RecipesListModel {
 
     var current: State? { state.value }
 
-    /// On appearing: the first load, or a refresh when something changed under another screen. Leaving the screen
-    /// cancels what is being read, and the next time it appears reads it again.
+    /// On appearing: the first load, or a refresh when something changed under another screen. The change
+    /// counts as seen only once read: after a read that failed, or was cancelled by leaving the screen, the next time
+    /// reads it again.
     public func load() async {
         guard let s = current else { return await loadAll() }
         let version = changes.version
         let changed = version != seenVersion
         guard changed || s.results == .loading else { return }
-        await refresh()
-        if Task.isCancelled { return }
-        seenVersion = version
-        guard changed else { return }
+        if await refresh() { seenVersion = version }
+        guard changed, !Task.isCancelled else { return }
         try? await Task.sleep(for: .seconds(1))
         if Task.isCancelled { return }
-        await refresh()
+        if await refresh() { seenVersion = version }
     }
 
     public func retry() async { await loadAll() }
@@ -192,11 +191,14 @@ public final class RecipesListModel {
         state = .ready(s)
     }
 
-    private func refresh() async {
-        guard let s = current else { return }
-        if let all = try? await useCases.search(s.context) { update { $0.all = all } }
-        await search(debounced: false)
+    /// Whether the list and the search on screen were read.
+    private func refresh() async -> Bool {
+        guard let s = current else { return false }
+        let all = try? await useCases.search(s.context)
+        if let all { update { $0.all = all } }
+        let found = await search(debounced: false)
         await loadExtras(s.context)
+        return all != nil && found
     }
 
     public func setFilter(_ filter: Filter?) {
@@ -217,15 +219,18 @@ public final class RecipesListModel {
         searchTask = Task { await search(debounced: true) }
     }
 
-    private func search(debounced: Bool) async {
+    /// Whether the answer arrived and is on screen.
+    @discardableResult
+    private func search(debounced: Bool) async -> Bool {
         if debounced {
             try? await Task.sleep(for: debounce)
-            if Task.isCancelled { return }
+            if Task.isCancelled { return false }
         }
-        guard let s = current else { return }
+        guard let s = current else { return false }
         guard s.searching else {
             answered = nil
-            return update { $0.results = .ready($0.all) }
+            update { $0.results = .ready($0.all) }
+            return true
         }
         let text = RecipesUseCases.searchText(s.text)
         // Data already shown is never covered (RN-APP-DADOS-007): the results stay while the same search is read again,
@@ -234,11 +239,12 @@ public final class RecipesListModel {
         if !reload { update { $0.results = .loading } }
         let result: Load<[RecipeSummary]>
         do { result = .ready(try await useCases.search(s.context, text: s.text)) } catch { result = .failed(asRecipesError(error)) }
-        if Task.isCancelled { return }
-        guard let now = current, RecipesUseCases.searchText(now.text) == text else { return }
-        if reload, result.value == nil { return }
+        if Task.isCancelled { return false }
+        guard let now = current, RecipesUseCases.searchText(now.text) == text else { return false }
+        if reload, result.value == nil { return false }
         answered = text
         update { $0.results = result }
+        return result.value != nil
     }
 }
 
