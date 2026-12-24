@@ -148,6 +148,7 @@ stack('svc-saude', 'service', 'servico-saude', 'sensitive-health', (id) =>
     authorizer: api.authorizer,
     version,
     alarms: observability.alarms,
+    management: managementAccess,
   }),
 );
 
@@ -183,6 +184,7 @@ stack('svc-alimentacao', 'service', 'servico-alimentacao', 'personal', (id) =>
     api: api.api,
     authorizer: api.authorizer,
     version,
+    management: managementAccess,
   }),
 );
 

@@ -10,6 +10,8 @@ import type * as dynamodb from 'aws-cdk-lib/aws-dynamodb';
 import * as iam from 'aws-cdk-lib/aws-iam';
 import type * as kms from 'aws-cdk-lib/aws-kms';
 import type * as lambda from 'aws-cdk-lib/aws-lambda';
+import { serviceDist } from '../paths.ts';
+import type { PseudonymSecretAccess, ServiceFunctionFactory } from './cqrs-service.ts';
 
 export interface ManagementResources {
   readonly key: kms.IKey;
@@ -37,7 +39,8 @@ export const managementVariables = (scope: Stack, { userPool, webClient, control
 export const grantManagement = (fn: lambda.Function, side: 'command' | 'query', { key, userPool, controlTable, auditTable }: ManagementResources): void => {
   fn.addToRolePolicy(new iam.PolicyStatement({ actions: ['cognito-idp:AdminGetUser', 'cognito-idp:AdminListGroupsForUser'], resources: [userPool.userPoolArn] }));
   // The trail is append-only: no function may read, change or delete a record.
-  auditTable.grant(fn, 'dynamodb:PutItem');
+  // Only on the table: `grant` would add its indexes, which nobody writes.
+  fn.addToRolePolicy(new iam.PolicyStatement({ actions: ['dynamodb:PutItem'], resources: [auditTable.tableArn] }));
   if (side === 'command') controlTable.grant(fn, 'dynamodb:PutItem', 'dynamodb:DeleteItem');
   key.grantEncryptDecrypt(fn);
 };
@@ -50,4 +53,18 @@ export const managementRoutes = ({ api, authorizer }: ManagementAccess, slug: st
   if (query) {
     api.addRoutes({ path: `/api/${slug}/v1/queries/{name}`, methods: [apigw.HttpMethod.GET], integration: new HttpLambdaIntegration('AdminQueryIntegration', query), authorizer });
   }
+};
+
+/** The management queries of a service that only read its projections: `dist/admin-query` of its query side, with the routes. */
+export const managementQuery = (
+  scope: Stack,
+  fn: ServiceFunctionFactory,
+  management: ManagementAccess,
+  { service, slug, readTable, pseudonym }: { readonly service: string; readonly slug: string; readonly readTable: dynamodb.ITableV2; readonly pseudonym: PseudonymSecretAccess },
+): void => {
+  const query = fn('AdminQuery', serviceDist(service, 'query-side', 'admin-query'), 'index.handler', { TABLE_NAME: readTable.tableName, ...pseudonym.variables, ...managementVariables(scope, management) });
+  readTable.grantReadData(query);
+  pseudonym.grantRead(query);
+  grantManagement(query, 'query', management);
+  managementRoutes(management, slug, { query });
 };
