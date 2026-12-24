@@ -25,12 +25,12 @@ export type ToolOutcome =
    * there is an `undo`. Without a card, `data` is what the model tells the person.
    */
   | { readonly state: 'done'; readonly card?: MessagePart; readonly undo?: PendingCommand; readonly data?: unknown; readonly shown?: readonly MessagePart[]; readonly notices?: readonly NoticePart[] }
+  /** Nothing was changed: the action waits for the touch of the person. */
   | { readonly state: 'to_confirm'; readonly draft: ActionDraft }
   /** Nothing was changed: the person reviews it on a card, and saves it or asks for another. */
   | { readonly state: 'proposed'; readonly proposal: ProposalDraft }
   /** The person has to say which one: their touch is the next request. */
   | { readonly state: 'to_choose'; readonly options: readonly ChoiceOption[] }
-  /** `reason`: why, for the model to explain. */
   /** `reason`: why, for the model to explain. `notices`: what the app says about it by itself. */
   | { readonly state: 'denied' | 'rejected' | 'not_found' | 'failed'; readonly reason?: string; readonly notices?: readonly NoticePart[] };
 

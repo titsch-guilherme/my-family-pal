@@ -16,7 +16,10 @@ export class InactiveOperatorError extends ForbiddenError {
 
 /** RN-BKO-ACESSO-004: no channel keeps a session for longer than 8 hours after the sign-in. */
 export const SESSION_TTL_MS = 8 * 60 * 60_000;
-/** RN-BKO-ACESSO-005: an action that is irreversible or gives access asks for a sign-in of the last 5 minutes. */
+/**
+ * RN-BKO-ACESSO-005: an action that is irreversible or gives access asks for a sign-in of the last 5 minutes. In the MCP the
+ * sign-in never counts: there the passkey approves one action, and not everything an AI client asks for (DEC-1460).
+ */
 export const RECENT_SIGN_IN_MS = 5 * 60_000;
 
 /** Claims of the access token, already verified by the authorizer of the management API. */
@@ -54,7 +57,7 @@ export const openSession =
     const operator = await operators.ofAccount(claims.subject);
     // 403, not 401: signing in again does not help, and the dashboard then says so.
     if (operator?.status !== 'active') throw new InactiveOperatorError(operator, channel);
-    return { operator, clientId: claims.clientId, channel, expiresAt, recentUntil: new Date(claims.authTime.getTime() + RECENT_SIGN_IN_MS) };
+    return { operator, clientId: claims.clientId, channel, expiresAt, recentUntil: new Date(claims.authTime.getTime() + (channel === 'mcp' ? 0 : RECENT_SIGN_IN_MS)) };
   };
 
 export const assertRole = (session: Session, allowed: ReadonlyArray<OperatorRole>): void => {
