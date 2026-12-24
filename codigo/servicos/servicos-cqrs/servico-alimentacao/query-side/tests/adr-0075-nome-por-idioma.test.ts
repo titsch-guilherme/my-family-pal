@@ -4,7 +4,8 @@ import { describe, expect, it } from 'vitest';
 import { MemoryBaseCatalog } from '../src/adapters/outbound/memory/memory-read-model.ts';
 import type { BaseFoodView } from '../src/domain/food-view.ts';
 import { seedBaseFoods } from '../src/main/local.ts';
-import { PEOPLE, familyFood, makeHarness } from './helpers.ts';
+import { seedFavorite } from './diary-helpers.ts';
+import { MEMBERS, PEOPLE, familyFood, makeHarness } from './helpers.ts';
 
 type Page = { items: Array<{ foodId: string; source: string; name: string }> };
 
@@ -46,5 +47,18 @@ describe('ADR-0075 nome do catálogo base no idioma do app (RF-ALI-ALIMENTO-001,
   it('[RF-ALI-ALIMENTO-001] locale fora da lista é recusado pelo contrato', async () => {
     const h = await harness();
     expect((await h.get(PEOPLE.marina, 'SearchFoods', { text: 'ovo', locale: 'fr-FR' })).status).toBe(400);
+  });
+
+  it('[RF-ALI-DIARIO-009] favoritos: o item do catálogo base no locale pedido; o da família fica como está', async () => {
+    const h = await harness();
+    await seedFavorite(h.views, MEMBERS.marina, egg.foodId);
+    await seedFavorite(h.views, MEMBERS.marina, 'F-OVO');
+    const names = async (params: Record<string, string>) => {
+      const { body } = await h.get<{ favorites: Array<{ name: string }> }>(PEOPLE.marina, 'ListRecentAndFavoriteItems', { memberId: MEMBERS.marina, ...params });
+      return body.favorites.map((f) => f.name).sort();
+    };
+    expect(await names({ locale: 'pt-BR' })).toEqual(['Ovo caipira da feira', 'Ovo, inteiro, cru, fresco']);
+    expect(await names({ locale: 'en-US' })).toEqual(['Egg, whole, raw, fresh', 'Ovo caipira da feira']);
+    expect(await names({})).toEqual(['Egg, whole, raw, fresh', 'Ovo caipira da feira']);
   });
 });

@@ -53,6 +53,61 @@ describe('ADR-0075 relevância da busca do catálogo base (buscas de referência
     expect(top(text, n, 'pt-BR').some((name) => expected.test(name)), top(text, 5, 'pt-BR').join(' | ')).toBe(true);
   });
 
+  // Names the first machine translation got wrong or swapped (veal as "vinho", cauliflower as "vagem"…, PR 315): each
+  // search brings its food first, and nothing of another food among the first three.
+  it.each([
+    ['vitela', /^Veal, /],
+    ['ervilha', /^Peas, /],
+    ['couve-flor', /^Cauliflower, /],
+    ['couve flor', /^Cauliflower, /],
+    ['couve', /^(Collards|Kale|Cauliflower), /],
+    ['lentilha', /^Lentils, /],
+    ['feijão preto', /^Beans, black/],
+    ['feijões', /^Beans, /],
+    ['damasco', /^Apricots?, /],
+    ['ameixa', /^Plums?, /],
+    ['aipo', /^Cele(ry|riac), /],
+    ['pera', /^Pears, /],
+    ['maçã', /^Apples, /],
+    ['pêssego', /^Peaches, /],
+    ['mandioca', /^(Cassava|Flour, cassava|Snacks, .*cassava)/],
+    ['avelã', /^Nuts, hazelnuts/],
+    ['castanha do pará', /^Nuts, brazilnuts/],
+    ['castanha de caju', /^Nuts, cashew/],
+    ['limão', /^(Limes?|Lemons?)\b/],
+    ['limões', /^(Limes?|Lemons?)\b/],
+    ['maminha', /^Beef, .*tri-tip/],
+    ['picanha', /^Beef, .*(cap|coulotte)/],
+    ['peito de frango cru', /^Chicken.* (breast|tenders)/],
+    ['camarão', /^Crustaceans, shrimp/],
+    ['alho', /^(Garlic|Leeks)/],
+    ['berinjela', /^Eggplant, /],
+    ['nabo', /^Turnips/],
+    ['abacaxi', /^Pineapple/],
+    ['espinafre', /^(Spinach|Mustard spinach|New Zealand spinach)/],
+  ])('[ADR-0075] pt-BR: "%s" só traz %s nos 3 primeiros', (text, expected) => {
+    const names = top(text, 3, 'pt-BR');
+    expect(names.length > 0 && names.every((name) => expected.test(name)), names.join(' | ')).toBe(true);
+  });
+
+  it('[ADR-0075] pt-BR: "vinho" não traz vitela', () => {
+    expect(top('vinho', 50, 'pt-BR').filter((name) => /^Veal/.test(name))).toEqual([]);
+  });
+
+  it('[ADR-0075] pt-BR: erro de digitação só conta quando nada é achado como foi digitado', () => {
+    expect(top('mantega', 3, 'pt-BR').some((name) => /^Butter/.test(name))).toBe(true);
+    expect(top('maminha', 50, 'pt-BR').filter((name) => /^Seaweed/.test(name))).toEqual([]);
+  });
+
+  it('[ADR-0075] dois alimentos diferentes não ficam com o mesmo nome em pt-BR', () => {
+    const items = readArtifact(readFileSync(ARTIFACT));
+    // The same food written in two ways by the USDA: "Flour, rice, brown" and "Rice flour, brown".
+    const key = (name: string) => [...new Set(normalize(name).split(/[^a-z0-9]+/).filter((w) => !['or', 'meal', 'with', 'fortified'].includes(w)))].sort().join(' ');
+    const english = new Map<string, Set<string>>();
+    for (const i of items) english.set(i.names!['pt-BR']!, (english.get(i.names!['pt-BR']!) ?? new Set()).add(key(i.name)));
+    expect([...english].filter(([, names]) => names.size > 1).map(([pt, names]) => `${pt}: ${[...names].join(' | ')}`)).toEqual([]);
+  });
+
   it('[ADR-0075] todo item do catálogo base tem o nome em pt-BR, marcado como tradução automática', () => {
     const items = readArtifact(readFileSync(ARTIFACT)) as Array<{ names?: { 'pt-BR'?: string }; translation?: string }>;
     expect(items.filter((i) => !i.names?.['pt-BR']?.trim() || i.translation !== 'machine')).toEqual([]);

@@ -28,4 +28,13 @@ describe('locale nos comandos que gravam o nome do alimento (DEC-347)', () => {
     await gateway.addFoodToFamilyCatalog('F1', 'usda-1');
     expect(bodyOf(sent, 'AddFoodToFamilyCatalog')).toMatchObject({ locale: 'en-US' });
   });
+
+  it('LogPlannedMeal (troca por alimento) e os favoritos levam o idioma da interface', async () => {
+    document.documentElement.lang = 'pt-BR';
+    const { sent, gateway } = capture();
+    await gateway.logPlannedMeal('F1', { memberId: 'M1', date: '2026-12-18', meal: 'dinner', replacement: { kind: 'food', foodId: 'usda-1', quantity: 1 } });
+    await gateway.listRecentAndFavoriteItems('F1', 'M1').catch(() => undefined);
+    expect(bodyOf(sent, 'LogPlannedMeal')).toMatchObject({ locale: 'pt-BR' });
+    expect(JSON.stringify(sent.find((r) => r.path.includes('ListRecentAndFavoriteItems')))).toContain('pt-BR');
+  });
 });

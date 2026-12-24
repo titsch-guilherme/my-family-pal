@@ -6,6 +6,7 @@ import type { BaseFood } from '../src/domain/food.ts';
 import { ARROZ, IOGURTE, TODAY, dayEntries, logBody } from './diary-helpers.ts';
 import { seedBaseFoods } from '../src/main/local.ts';
 import { FAMILY, MEMBERS, PEOPLE, makeHarness } from './helpers.ts';
+import { exampleTargets, generate, seedRecipes } from './menu-helpers.ts';
 
 const ENGLISH: Record<string, string> = { [ARROZ]: 'Rice, white, cooked', [IOGURTE]: 'Yogurt, plain, whole milk' };
 
@@ -43,6 +44,20 @@ describe('DEC-347 nome do item do catálogo base no idioma do app', () => {
     const h = await makeHarness(translated().map((f) => (f.foodId === ARROZ ? { ...f, names: undefined } : f)));
     await h.ok(PEOPLE.marina, 'LogFood', logBody([{ kind: 'food', foodId: ARROZ, measureId: 'gram', quantity: 100 }], { locale: 'pt-BR' }));
     expect(dayEntries(h, MEMBERS.marina)[0]).toMatchObject({ name: 'Rice, white, cooked' });
+  });
+
+  it('refeição planejada trocada por um alimento: o nome no idioma do app (RN-ALI-DIARIO-020)', async () => {
+    const h = await makeHarness(translated());
+    await seedRecipes(h, [{ name: 'Frango ao curry', meals: ['lunch', 'dinner'], kcal: 600 }]);
+    await exampleTargets(h);
+    await generate(h);
+    const swap = (meal: string, extra: object = {}) => ({
+      familyId: FAMILY, memberId: MEMBERS.marina, date: TODAY, meal, replacement: { kind: 'food', foodId: ARROZ, measureId: 'gram', quantity: 100 }, ...extra,
+    });
+    await h.ok(PEOPLE.marina, 'LogPlannedMeal', swap('dinner', { locale: 'pt-BR' }));
+    await h.ok(PEOPLE.marina, 'LogPlannedMeal', swap('lunch'));
+    const names = Object.fromEntries(dayEntries(h, MEMBERS.marina, TODAY).map((e) => [e.meal, e.name]));
+    expect(names).toEqual({ dinner: 'Arroz branco cozido', lunch: 'Rice, white, cooked' });
   });
 
   it('locale fora da lista é recusado pelo contrato', async () => {

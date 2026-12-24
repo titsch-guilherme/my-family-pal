@@ -56,7 +56,7 @@ export const registerQueryRoutes = (app: ServiceApp, handlers: QueryHandlers): v
     querySchema: params(getFoodDiary),
     handler: ({ actor, query, request }) => handlers.getFoodDiary({ actor, timeZone: timeZoneOf(request.headers['x-time-zone']), ...query }),
   });
-  registerQuery<{ familyId: string; memberId: string }, unknown>(app, {
+  registerQuery<{ familyId: string; memberId: string; locale?: 'pt-BR' | 'en-US' }, unknown>(app, {
     ...base,
     name: 'ListRecentAndFavoriteItems',
     querySchema: params(listRecentAndFavoriteItems),

@@ -74,6 +74,8 @@ export interface LogPlannedMealBody {
     readonly measureId?: string;
     readonly quantity: number;
   };
+  /** Language of the app (DEC-347): a food in place of the planned one keeps its name in it. */
+  readonly locale?: Locale;
 }
 
 export interface EntryRef {
@@ -251,7 +253,7 @@ export function diaryCommands(deps: DiaryDeps) {
         if (swap?.kind === 'food') {
           const food = swap.foodId ? await loadFood(body.familyId, swap.foodId) : undefined;
           if (!food) throw new NotFoundError('Food not found in the catalog.', 'food-not-found');
-          entry = { ...foodEntry(ctx, food, swap), menuRef };
+          entry = { ...foodEntry(ctx, named(food, body.locale), swap), menuRef };
         } else if (swap?.kind === 'recipe') {
           if (!swap.recipeId) throw new NotFoundError('Recipe not found in the family.', 'recipe-not-found');
           entry = recipeEntry(ctx, await loadRecipe(body.familyId, swap.recipeId), swap.quantity, menuRef);

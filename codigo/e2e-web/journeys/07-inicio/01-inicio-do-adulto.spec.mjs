@@ -78,8 +78,8 @@ test('[RF-INI-RESUMO-001][RF-INI-PASSOS-001][RF-INI-PASSOS-002][RF-INI-PASSOS-00
     for (const meal of ['Café da manhã', 'Almoço e jantar', 'Lanches']) await page.getByRole('checkbox', { name: meal }).check();
     await page.getByLabel('Rende (porções)').fill('2');
     await page.getByRole('button', { name: 'Adicionar ingrediente' }).click();
-    await page.getByRole('searchbox', { name: 'Buscar alimento' }).fill('rice white cooked');
-    await page.getByRole('button', { name: /^Rice, white, long-grain, regular, enriched, cooked / }).first().click();
+    await page.getByRole('searchbox', { name: 'Buscar alimento' }).fill('arroz branco cozido');
+    await page.getByRole('button', { name: /^Arroz, branco, grão longo, comum, enriquecido, cozido / }).first().click();
     await page.getByLabel('Quanto?').fill('300');
     await page.getByRole('combobox', { name: 'Medida' }).selectOption({ label: 'gramas' });
     await page.getByRole('button', { name: 'Adicionar', exact: true }).click();

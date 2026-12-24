@@ -82,14 +82,21 @@ const BOOST: Readonly<Record<'pt-BR' | 'en-US', { fields: string[]; boost: Recor
     },
   },
 };
-/** Portuguese words that join the parts of a name ("Óleo de soja") and say nothing about the food. */
-export const PT_STOP_WORDS: ReadonlySet<string> = new Set(['a', 'o', 'as', 'os', 'de', 'da', 'do', 'das', 'dos', 'e', 'em', 'na', 'no', 'nas', 'nos', 'com', 'ou', 'para', 'por']);
+/** Portuguese words that join the parts of a name ("Óleo de soja") and say nothing about the food. "para" stays out of the
+ * list: without accents it is also "pará" ("castanha-do-pará"). */
+export const PT_STOP_WORDS: ReadonlySet<string> = new Set(['a', 'o', 'as', 'os', 'de', 'da', 'do', 'das', 'dos', 'e', 'em', 'na', 'no', 'nas', 'nos', 'com', 'ou', 'por']);
 const isPtStopWord = (t: string) => PT_STOP_WORDS.has(normalize(t));
+
+/** "Limões", "pimentões" -> "limao", "pimentao": the Portuguese plural the English rule of `searchTerm` does not reach. */
+const ptTerm = (word: string): string | null => {
+  const w = normalize(word);
+  return w.length > 4 && w.endsWith('oes') && w !== 'potatoes' && w !== 'tomatoes' ? `${w.slice(0, -3)}ao` : searchTerm(word);
+};
 
 const OPTIONS = {
   fields: FIELDS,
   storeFields: [],
-  processTerm: (t: string, field?: string) => (field?.startsWith('pt') && isPtStopWord(t) ? null : searchTerm(t)),
+  processTerm: (t: string, field?: string) => (field?.startsWith('pt') ? (isPtStopWord(t) ? null : ptTerm(t)) : searchTerm(t)),
 };
 
 type Row = readonly [foodId: string, category: string | null, weight: number];
@@ -103,15 +110,6 @@ const weightOf = (i: IndexedFood, family: number): number =>
 /** Words of a translated field, each once: "Manteiga, Manteiga clarificada" must not count butter twice. */
 const once = (text: string): string => [...new Set(text.split(/\s+/).filter(Boolean))].join(' ');
 
-/**
- * The leading part of the pt-BR name. The translation keeps the USDA's comma parts most of the time ("Ovo, inteiro, cru"),
- * but sometimes joins the first two ("Butter, salted" -> "Manteiga salgada"): then only its first word leads.
- */
-const ptLead = (pt: string, en: string): string => {
-  const first = pt.split(',')[0]!;
-  return pt.split(',').length < en.split(',').length ? first.split(/\s+/)[0]! : first;
-};
-
 /** Builds the serialized index (JSON) of the active items. Rows are sorted by normalized name: browsing shows that order. */
 export function buildIndex(items: ReadonlyArray<IndexedFood>): { json: string; count: number } {
   const rows = items
@@ -124,7 +122,7 @@ export function buildIndex(items: ReadonlyArray<IndexedFood>): { json: string; c
   ms.addAll(
     rows.map((r, n) => {
       const pt = r.names?.['pt-BR'] ?? '';
-      return { id: n, first: r.name.split(',')[0]!, head: nameHead(r.name), name: r.name, brand: r.brand ?? '', ptFirst: once(ptLead(pt, r.name)), ptHead: once(nameHead(pt)), ptName: once(pt) };
+      return { id: n, first: r.name.split(',')[0]!, head: nameHead(r.name), name: r.name, brand: r.brand ?? '', ptFirst: once(pt.split(',')[0]!), ptHead: once(nameHead(pt)), ptName: once(pt) };
     }),
   );
   const rowOf = (r: (typeof rows)[number]): Row => [r.foodId, r.category, weightOf(r, families.get(normalize(nameHead(r.name)))!)];
@@ -148,10 +146,11 @@ export class BaseSearchIndex {
       const [foodId, category] = this.#rows[n]!;
       return (q.category === undefined || category === q.category) && !q.exclude.has(foodId);
     };
-    const typed = q.needle.split(/\s+/);
+    // The same cut as the index: "couve-flor" is two words there, so it is two words here.
+    const typed = q.needle.split(/[^\p{L}\p{N}]+/u).filter(Boolean);
     // "azeite de oliva": in pt-BR the joining words are left out of the search, unless they are all there is.
     const meaningful = q.locale === 'pt-BR' && typed.some((w) => !isPtStopWord(w)) ? typed.filter((w) => !isPtStopWord(w)) : typed;
-    const words = meaningful.map(searchTerm).filter((w): w is string => w !== null);
+    const words = meaningful.map(q.locale === 'pt-BR' ? ptTerm : searchTerm).filter((w): w is string => w !== null);
     let order: number[];
     if (words.length === 0) {
       order = [];
@@ -160,7 +159,6 @@ export class BaseSearchIndex {
       const options: SearchOptions = {
         combineWith: 'AND',
         prefix: true,
-        fuzzy: (term) => (term.length >= RELEVANCE.fuzzyMinLength ? RELEVANCE.fuzzyDistance : false),
         weights: { prefix: RELEVANCE.prefixWeight, fuzzy: RELEVANCE.fuzzyWeight },
         fields: BOOST[q.locale ?? 'en-US'].fields,
         boost: BOOST[q.locale ?? 'en-US'].boost,
@@ -168,7 +166,11 @@ export class BaseSearchIndex {
         boostDocument: (id) => this.#rows[id as number]![2],
       };
       // Same score: the order of the name, so a page never shuffles between calls.
-      order = this.#ms.search(words.join(' '), options).sort((a, b) => b.score - a.score || (a.id as number) - (b.id as number)).map((r) => r.id as number);
+      const text = words.join(' ');
+      const exact = this.#ms.search(text, options);
+      // Typos only when nothing matches as typed: "maminha" must not bring "marinha" (seaweed) above the beef cut.
+      const found = exact.length > 0 ? exact : this.#ms.search(text, { ...options, fuzzy: (term) => (term.length >= RELEVANCE.fuzzyMinLength ? RELEVANCE.fuzzyDistance : false) });
+      order = found.sort((a, b) => b.score - a.score || (a.id as number) - (b.id as number)).map((r) => r.id as number);
     }
     return { ids: order.slice(q.offset, q.offset + q.limit).map((n) => this.#rows[n]![0]), total: order.length };
   }

@@ -79,7 +79,7 @@ export function createHttpFoodsGateway(client: HttpClient): FoodsGateway {
       void (await send('SetFoodAllergens', { familyId, foodId, allergens: [...allergens], notForDiets: [...notForDiets] })),
     setFoodMenuMeals: async (familyId, foodId, meals) => void (await send('SetFoodMenuMeals', { familyId, foodId, meals: [...meals] })),
     getFoodDiary: (familyId, memberId, date, call) => get<FoodDiary>('nutrition', 'GetFoodDiary', { familyId, memberId, date }, call),
-    listRecentAndFavoriteItems: (familyId, memberId, call) => get<RecentAndFavorites>('nutrition', 'ListRecentAndFavoriteItems', { familyId, memberId }, call),
+    listRecentAndFavoriteItems: (familyId, memberId, call) => get<RecentAndFavorites>('nutrition', 'ListRecentAndFavoriteItems', { familyId, memberId, locale: uiLocale() }, call),
     logFood: async (familyId, input) => {
       const result = await send<{ entryIds?: string[]; warnings?: string[] }>('LogFood', { familyId, ...input, items: [...input.items], locale: uiLocale() });
       return { entryIds: result.entryIds ?? [], warnings: result.warnings ?? [] };
@@ -87,7 +87,7 @@ export function createHttpFoodsGateway(client: HttpClient): FoodsGateway {
     updateDiaryEntry: async (familyId, entryId, changes) => void (await send('UpdateDiaryEntry', { familyId, entryId, ...changes })),
     deleteDiaryEntry: async (familyId, entryId) => void (await send('DeleteDiaryEntry', { familyId, entryId })),
     logPlannedMeal: async (familyId, input) => {
-      const result = await send<{ entryIds?: string[] }>('LogPlannedMeal', { familyId, ...input });
+      const result = await send<{ entryIds?: string[] }>('LogPlannedMeal', { familyId, ...input, locale: uiLocale() });
       return { entryIds: result.entryIds ?? [] };
     },
     copyDiaryMeal: async (familyId, input) => {

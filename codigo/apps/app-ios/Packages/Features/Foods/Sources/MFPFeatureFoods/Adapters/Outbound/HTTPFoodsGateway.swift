@@ -138,7 +138,7 @@ public actor HTTPFoodsGateway: FoodsGateway {
     }
 
     public func recentAndFavorites(familyId: String, memberId: String) async throws -> RecentAndFavorites {
-        let r: RecentAndFavoritesDTO = try await query(NutritionContracts.listRecentAndFavoriteItems, ["familyId": familyId, "memberId": memberId])
+        let r: RecentAndFavoritesDTO = try await query(NutritionContracts.listRecentAndFavoriteItems, ["familyId": familyId, "memberId": memberId, "locale": locale])
         return RecentAndFavorites(recent: (r.recent ?? []).map(Self.quick), favorites: (r.favorites ?? []).map(Self.quick))
     }
 

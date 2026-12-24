@@ -170,7 +170,7 @@ class HttpFoodsGateway @Inject constructor(private val api: ApiClient) : FoodsGa
         api.query<FoodDiaryDto>(N.getFoodDiary, mapOf("familyId" to familyId, "memberId" to memberId, "date" to date.toString())).map { it.toDomain() }
 
     override suspend fun listRecentAndFavoriteItems(familyId: String, memberId: String) =
-        api.query<RecentAndFavoritesDto>(N.listRecentAndFavoriteItems, mapOf("familyId" to familyId, "memberId" to memberId)).map { r ->
+        api.query<RecentAndFavoritesDto>(N.listRecentAndFavoriteItems, mapOf("familyId" to familyId, "memberId" to memberId, "locale" to appLocale())).map { r ->
             RecentAndFavorites(r.recent.map { it.toDomain() }, r.favorites.map { it.toDomain() })
         }
 
