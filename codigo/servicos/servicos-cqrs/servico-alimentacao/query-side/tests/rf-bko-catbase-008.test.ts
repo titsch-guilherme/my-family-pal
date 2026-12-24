@@ -26,6 +26,12 @@ describe('RF-BKO-CATBASE-008 C01: histórico do item', () => {
     expect(api.trail.at(-1)?.target).toEqual({ type: 'baseFood', id: 'yogurt', label: food.name });
   });
 
+  it('mostra os valores com o arredondamento da correção: devolvidos como vieram, não são mudança', async () => {
+    const api = makeManagement([managedFood({ foodId: 'yogurt', per100: { kcal: 61.25, proteinG: 1.005, carbsG: 4.35, fatG: 2.15 } })]);
+    const { body } = await api.query('AdminGetBaseFood', { baseFoodId: 'yogurt' });
+    expect(body.item.values).toEqual({ kcal: 61.3, proteinG: 1, carbsG: 4.4, fatG: 2.2 });
+  });
+
   it('um item criado pelo backoffice não mostra a carga', async () => {
     const api = makeManagement([managedFood({ foodId: 'new', loadedAt: undefined })], { new: [entry(1, { changes: [] })] });
     expect((await api.query('AdminGetBaseFood', { baseFoodId: 'new' })).body.history.map((h: { channel: string }) => h.channel)).toEqual(['web']);
