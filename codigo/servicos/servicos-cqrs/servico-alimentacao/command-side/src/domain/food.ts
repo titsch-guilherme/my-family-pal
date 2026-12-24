@@ -3,6 +3,7 @@
 // restrictions catalog. The base catalog is read-only reference data kept by operators (RN-ALI-ALIMENTO-001).
 
 import { DomainError } from '@mfp/service-kit/errors';
+import { stable } from './stable-json.ts';
 import { ALLERGENS, CATEGORIES, DIETS, ENERGY_FACTORS, OPTIONAL_NUTRIENTS, UNIVERSAL_MEASURES } from './reference-data.ts';
 
 export type FoodState = 'solid' | 'liquid';
@@ -296,7 +297,8 @@ export function updateFamilyFood(food: FamilyFood, changes: FoodChanges, now: Da
     version: food.version + 1,
   };
   // Nothing changed: the seal stays and nothing is written (cr01 ALI-004; RN-ALI-ALIMENTO-017 drops it on a real edit).
-  const content = (f: FamilyFood) => JSON.stringify([f.name, f.brand, f.category, f.per100, f.nutrientsPer100, f.measures, f.defaultMeasureId]);
+  // Compared by stable JSON: the stored food comes back from DynamoDB with its keys in any order.
+  const content = (f: FamilyFood) => stable([f.name, f.brand, f.category, f.per100, f.nutrientsPer100, f.measures, f.defaultMeasureId]);
   return content(next) === content(food) ? food : next;
 }
 
