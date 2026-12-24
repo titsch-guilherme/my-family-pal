@@ -3,7 +3,7 @@ id: REV-ALI-CORRECOES-MECANICAS
 status: registro
 deriva_de: [08-governanca/backlog/divergencias.md, 08-governanca/atas-e-decisoes/decisoes-de-implementacao.md]
 afeta: [10-revisoes-de-requisitos/02-alimentacao/estado.json]
-atualizado: 2026-12-23
+atualizado: 2026-12-24
 ---
 
 # Correções mecânicas — 02-alimentacao
@@ -73,3 +73,10 @@ Itens aprovados que mudaram só para obedecer a algo já aprovado, sem escolha n
 | 2026-12-22 | Pergunta em aberto ALI-P-40 | DIV-380 | DEC-950: aceitas as sugestões na r20 | Linhas das perguntas ALI-P-38 a ALI-P-41 com a decisão da r20 | `b5d007c5` → `9db5e8c8` |
 | 2026-12-22 | Pergunta em aberto ALI-P-41 | DIV-380 | DEC-950: aceitas as sugestões na r20 | Linhas das perguntas ALI-P-38 a ALI-P-41 com a decisão da r20 | `ac945eca` → `ce2aa90e` |
 | 2026-12-23 | Tela alimentacao/Alimentos | DIV-1185, DIV-1187 | DEC-003: valem os RFs aprovados (ALIMENTO-019 e ALIMENTO-003 C02) | Painel "No cardápio" no alimento sem alérgenos e o estado detalheDependente; os outros estados não mudam | `10d63832` → `41d26bc3` |
+| 2026-12-24 | Pergunta em aberto ALI-P-42 | DIV-1220 | DEC-054: o texto só registra a decisão já dada (DEC-1220) | perguntas e tela marcadas como decididas na r22 | `57a3863e` → `b28a9eaf` |
+| 2026-12-24 | Pergunta em aberto ALI-P-43 | DIV-1220 | DEC-054: o texto só registra a decisão já dada (DEC-1220) | perguntas e tela marcadas como decididas na r22 | `d98045a2` → `243b2fdb` |
+| 2026-12-24 | Pergunta em aberto ALI-P-44 | DIV-1220 | DEC-054: o texto só registra a decisão já dada (DEC-1220) | perguntas e tela marcadas como decididas na r22 | `2c904fc0` → `71ff2aae` |
+| 2026-12-24 | Pergunta em aberto ALI-P-45 | DIV-1220 | DEC-054: o texto só registra a decisão já dada (DEC-1220) | perguntas e tela marcadas como decididas na r22 | `7b356b8e` → `449e57e3` |
+| 2026-12-24 | Pergunta em aberto ALI-P-46 | DIV-1220 | DEC-054: o texto só registra a decisão já dada (DEC-1220) | perguntas e tela marcadas como decididas na r22 | `5b93856b` → `9a0d379a` |
+| 2026-12-24 | Pergunta em aberto ALI-P-47 | DIV-1220 | DEC-054: o texto só registra a decisão já dada (DEC-1220) | perguntas e tela marcadas como decididas na r22 | `b02dcce5` → `21627442` |
+| 2026-12-24 | Tela alimentacao/ListaDeCompras | DIV-1220 | DEC-054: o texto só registra a decisão já dada (DEC-1220) | perguntas e tela marcadas como decididas na r22 | `ec37d1c9` → `97830bac` |

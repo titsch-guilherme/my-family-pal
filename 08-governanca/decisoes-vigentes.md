@@ -12,7 +12,7 @@ atualizado: 2026-12-24
 O texto completo de cada DEC está no [registro](atas-e-decisoes/decisoes-de-implementacao.md); as que deixaram de valer, no [arquivo](atas-e-decisoes/arquivo/decisoes-arquivadas.md).
 Decisões adiadas (ainda sem decisão) ficam em [`09-memoria-multi-sessao/decisoes-adiadas.md`](../09-memoria-multi-sessao/decisoes-adiadas.md) e perguntas em [`backlog/perguntas-em-aberto.md`](backlog/perguntas-em-aberto.md).
 
-## Decisões de implementação perenes (274)
+## Decisões de implementação perenes (275)
 
 | ID | Decisão | Onde vale |
 |---|---|---|
@@ -290,6 +290,7 @@ Decisões adiadas (ainda sem decisão) ficam em [`09-memoria-multi-sessao/deciso
 | DEC-1040 | O aviso de cookies da landing não cobre a chamada principal. No computador (janela a partir de 840 px), vai para o canto inferior direito, sobre a ilustração. No celular e em… | DIV-176; RF-LND-COOKIES-001 C02; `ConsentBanner`; telas da landing com o estado `consentimento`; fluxo… |
 | DEC-1041 | O aviso de cookies fica no canto direito também nas páginas com a ação principal à direita. | DEC-1040; RF-LND-COOKIES-001; `Landing404`, `LandingExcluirConta`, `LandingListaDeEspera`, `ConviteWeb`;… |
 | DEC-1185 | A marcação "No cardápio" é um registro da família à parte do alimento | `CMD-SetFoodMenuMeals`, `QRY-GetFood`, `QRY-GetWeeklyMenu`, `QRY-GetFoodDiary`; RF-ALI-ALIMENTO-019; RN-ALI-ALIMENTO-021 |
+| DEC-1220 | Lista de compras automática, simples como uma nota de lista. Os ingredientes entram sozinhos quando o cardápio da semana é aprovado. Todo membro com conta, inclusive o dependente,… | Rodada r22 do 02; ALI-P-42 a ALI-P-47; PQ-1220 a PQ-1225; RF-ALI-COMPRAS-001 a -007; tela `ListaDeCompras` |
 
 ## Decisões de implementação temporárias abertas (67)
 

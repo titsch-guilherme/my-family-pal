@@ -240,7 +240,7 @@
       "bloqueios": 0
     },
     "ListaDeCompras": {
-      "prototipo": "05-design/telas/2-em-revisao/alimentacao/ListaDeCompras/ListaDeCompras.dc.html",
+      "prototipo": "05-design/telas/3-aprovado/alimentacao/ListaDeCompras/ListaDeCompras.dc.html",
       "etapa": "2-em-revisao",
       "hash": "e354a5a1f31d084a",
       "estados": [

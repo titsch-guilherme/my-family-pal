@@ -1,6 +1,6 @@
 {
   "modulo": "02-alimentacao",
-  "atualizado": "2026-12-24T01:04:15",
+  "atualizado": "2026-12-24T01:23:20",
   "itens": {
     "MOD:02-alimentacao": {
       "tipo": "MOD",
@@ -46,14 +46,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "ff9ee05f37aece64"
+        },
+        {
+          "rodada": "2026-12-24-r22",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "db2138e81c2ca375"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-22-r20",
-      "data": "2026-12-23",
+      "rodada": "2026-12-24-r22",
+      "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "ff9ee05f37aece64"
+      "hash": "db2138e81c2ca375"
     },
     "PQ:ALI-P-02": {
       "tipo": "PQ",
@@ -3982,14 +3990,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "0fe378b85601443f"
+        },
+        {
+          "rodada": "2026-12-24-r22",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "0b7b890f0188861a"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-22-r20",
-      "data": "2026-12-23",
+      "rodada": "2026-12-24-r22",
+      "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "0fe378b85601443f",
+      "hash": "0b7b890f0188861a",
       "rfs_hash": {
         "RF-ALI-CARDAPIO-001": "71cb1c0d8f6a01b3",
         "RF-ALI-CARDAPIO-002": "d174b440ba1c9baa",
@@ -4004,6 +4020,8 @@
         "RF-ALI-CARDAPIO-012": "ca9289e431019bf4",
         "RF-ALI-CARDAPIO-013": "d1aa42202b19f782",
         "RF-ALI-CARDAPIO-014": "926fde5df210686e",
+        "RF-ALI-COMPRAS-001": "b989e230e891c1dc",
+        "RF-ALI-COMPRAS-002": "67694065cea14b78",
         "RF-ALI-MACRO-007": "0942f47a01dad69e",
         "RF-ALI-RESTRICAO-004": "c4eb3203814ba8ae"
       }
@@ -7639,6 +7657,596 @@
       "revisor": "Guilherme",
       "feedback": "",
       "hash": "2089082ca692e1e0"
+    },
+    "PQ:ALI-P-42": {
+      "tipo": "PQ",
+      "id": "ALI-P-42",
+      "titulo": "Os ingredientes entram na lista **sozinhos ao aprovar** o cardápio, ou só quando alguém toca em \"Adicionar à lista\"?",
+      "historico": [
+        {
+          "rodada": "2026-12-24-r22",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "57a3863e38dee3e0"
+        },
+        {
+          "rodada": "2026-12-24-r22",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: o texto só registra a decisão já dada (DEC-1220)",
+          "divergencias": [
+            "DIV-1220"
+          ],
+          "hash": "b28a9eafc49aaafd",
+          "hash_anterior": "57a3863e38dee3e0",
+          "feedback": "correção mecânica (DEC-054: o texto só registra a decisão já dada (DEC-1220)); DIV-1220"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-24-r22",
+      "data": "2026-12-24",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "b28a9eafc49aaafd"
+    },
+    "PQ:ALI-P-43": {
+      "tipo": "PQ",
+      "id": "ALI-P-43",
+      "titulo": "O **dependente com conta** pode mexer na lista (adicionar, marcar, remover, limpar)?",
+      "historico": [
+        {
+          "rodada": "2026-12-24-r22",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "d98045a2e0a8e235"
+        },
+        {
+          "rodada": "2026-12-24-r22",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: o texto só registra a decisão já dada (DEC-1220)",
+          "divergencias": [
+            "DIV-1220"
+          ],
+          "hash": "243b2fdb5ec42515",
+          "hash_anterior": "d98045a2e0a8e235",
+          "feedback": "correção mecânica (DEC-054: o texto só registra a decisão já dada (DEC-1220)); DIV-1220"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-24-r22",
+      "data": "2026-12-24",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "243b2fdb5ec42515"
+    },
+    "PQ:ALI-P-44": {
+      "tipo": "PQ",
+      "id": "ALI-P-44",
+      "titulo": "Na primeira versão, dá para **marcar itens sem conexão**?",
+      "historico": [
+        {
+          "rodada": "2026-12-24-r22",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "2c904fc0ea6569e3"
+        },
+        {
+          "rodada": "2026-12-24-r22",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: o texto só registra a decisão já dada (DEC-1220)",
+          "divergencias": [
+            "DIV-1220"
+          ],
+          "hash": "71ff2aaeac1bb2c6",
+          "hash_anterior": "2c904fc0ea6569e3",
+          "feedback": "correção mecânica (DEC-054: o texto só registra a decisão já dada (DEC-1220)); DIV-1220"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-24-r22",
+      "data": "2026-12-24",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "71ff2aaeac1bb2c6"
+    },
+    "PQ:ALI-P-45": {
+      "tipo": "PQ",
+      "id": "ALI-P-45",
+      "titulo": "Os **alimentos do dia a dia** de cada membro (`RN-ALI-MACRO-017`) também entram na lista?",
+      "historico": [
+        {
+          "rodada": "2026-12-24-r22",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "7b356b8ee2d8f21c"
+        },
+        {
+          "rodada": "2026-12-24-r22",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: o texto só registra a decisão já dada (DEC-1220)",
+          "divergencias": [
+            "DIV-1220"
+          ],
+          "hash": "449e57e3c699b00b",
+          "hash_anterior": "7b356b8ee2d8f21c",
+          "feedback": "correção mecânica (DEC-054: o texto só registra a decisão já dada (DEC-1220)); DIV-1220"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-24-r22",
+      "data": "2026-12-24",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "449e57e3c699b00b"
+    },
+    "PQ:ALI-P-46": {
+      "tipo": "PQ",
+      "id": "ALI-P-46",
+      "titulo": "Os **comprados** somem sozinhos depois de um tempo?",
+      "historico": [
+        {
+          "rodada": "2026-12-24-r22",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "5b93856bc96796ee"
+        },
+        {
+          "rodada": "2026-12-24-r22",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: o texto só registra a decisão já dada (DEC-1220)",
+          "divergencias": [
+            "DIV-1220"
+          ],
+          "hash": "9a0d379ac3d7438f",
+          "hash_anterior": "5b93856bc96796ee",
+          "feedback": "correção mecânica (DEC-054: o texto só registra a decisão já dada (DEC-1220)); DIV-1220"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-24-r22",
+      "data": "2026-12-24",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "9a0d379ac3d7438f"
+    },
+    "PQ:ALI-P-47": {
+      "tipo": "PQ",
+      "id": "ALI-P-47",
+      "titulo": "Por onde se **abre** a lista?",
+      "historico": [
+        {
+          "rodada": "2026-12-24-r22",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "b02dcce51ca3556e"
+        },
+        {
+          "rodada": "2026-12-24-r22",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: o texto só registra a decisão já dada (DEC-1220)",
+          "divergencias": [
+            "DIV-1220"
+          ],
+          "hash": "21627442921b0a8f",
+          "hash_anterior": "b02dcce51ca3556e",
+          "feedback": "correção mecânica (DEC-054: o texto só registra a decisão já dada (DEC-1220)); DIV-1220"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-24-r22",
+      "data": "2026-12-24",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "21627442921b0a8f"
+    },
+    "RF:RF-ALI-COMPRAS-001": {
+      "tipo": "RF",
+      "id": "RF-ALI-COMPRAS-001",
+      "titulo": "Ver a lista de compras da família",
+      "historico": [
+        {
+          "rodada": "2026-12-24-r22",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "b989e230e891c1dc"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-24-r22",
+      "data": "2026-12-24",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "b989e230e891c1dc"
+    },
+    "RF:RF-ALI-COMPRAS-002": {
+      "tipo": "RF",
+      "id": "RF-ALI-COMPRAS-002",
+      "titulo": "Receber na lista os ingredientes do cardápio aprovado",
+      "historico": [
+        {
+          "rodada": "2026-12-24-r22",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "67694065cea14b78"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-24-r22",
+      "data": "2026-12-24",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "67694065cea14b78"
+    },
+    "RF:RF-ALI-COMPRAS-003": {
+      "tipo": "RF",
+      "id": "RF-ALI-COMPRAS-003",
+      "titulo": "Manter a lista em dia quando o cardápio muda",
+      "historico": [
+        {
+          "rodada": "2026-12-24-r22",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "5bb8be3af7abf5da"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-24-r22",
+      "data": "2026-12-24",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "5bb8be3af7abf5da"
+    },
+    "RF:RF-ALI-COMPRAS-004": {
+      "tipo": "RF",
+      "id": "RF-ALI-COMPRAS-004",
+      "titulo": "Adicionar, editar e remover um item",
+      "historico": [
+        {
+          "rodada": "2026-12-24-r22",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "9f940b7b197b9569"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-24-r22",
+      "data": "2026-12-24",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "9f940b7b197b9569"
+    },
+    "RF:RF-ALI-COMPRAS-005": {
+      "tipo": "RF",
+      "id": "RF-ALI-COMPRAS-005",
+      "titulo": "Marcar como comprado e desmarcar",
+      "historico": [
+        {
+          "rodada": "2026-12-24-r22",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "270e2d35ff3b6b1a"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-24-r22",
+      "data": "2026-12-24",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "270e2d35ff3b6b1a"
+    },
+    "RF:RF-ALI-COMPRAS-006": {
+      "tipo": "RF",
+      "id": "RF-ALI-COMPRAS-006",
+      "titulo": "Mudar a ordem dos itens",
+      "historico": [
+        {
+          "rodada": "2026-12-24-r22",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "f2bf63e3cb50b20d"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-24-r22",
+      "data": "2026-12-24",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "f2bf63e3cb50b20d"
+    },
+    "RF:RF-ALI-COMPRAS-007": {
+      "tipo": "RF",
+      "id": "RF-ALI-COMPRAS-007",
+      "titulo": "Limpar os comprados",
+      "historico": [
+        {
+          "rodada": "2026-12-24-r22",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "19f9ee159a823227"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-24-r22",
+      "data": "2026-12-24",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "19f9ee159a823227"
+    },
+    "CAP:lista-de-compras": {
+      "tipo": "CAP",
+      "id": "CAP-ALI-COMPRAS",
+      "titulo": "lista-de-compras",
+      "historico": [
+        {
+          "rodada": "2026-12-24-r22",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "339a8f982a077945"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-24-r22",
+      "data": "2026-12-24",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "339a8f982a077945"
+    },
+    "CT:RF-ALI-COMPRAS-001": {
+      "tipo": "CT",
+      "id": "RF-ALI-COMPRAS-001 · casos de teste",
+      "titulo": "Ver a lista de compras da família",
+      "historico": [
+        {
+          "rodada": "2026-12-24-r22",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "e1980110d46a48a9"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-24-r22",
+      "data": "2026-12-24",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "e1980110d46a48a9"
+    },
+    "CT:RF-ALI-COMPRAS-002": {
+      "tipo": "CT",
+      "id": "RF-ALI-COMPRAS-002 · casos de teste",
+      "titulo": "Receber na lista os ingredientes do cardápio aprovado",
+      "historico": [
+        {
+          "rodada": "2026-12-24-r22",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "7138beaa977f8112"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-24-r22",
+      "data": "2026-12-24",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "7138beaa977f8112"
+    },
+    "CT:RF-ALI-COMPRAS-003": {
+      "tipo": "CT",
+      "id": "RF-ALI-COMPRAS-003 · casos de teste",
+      "titulo": "Manter a lista em dia quando o cardápio muda",
+      "historico": [
+        {
+          "rodada": "2026-12-24-r22",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "b795179ab73963d3"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-24-r22",
+      "data": "2026-12-24",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "b795179ab73963d3"
+    },
+    "CT:RF-ALI-COMPRAS-004": {
+      "tipo": "CT",
+      "id": "RF-ALI-COMPRAS-004 · casos de teste",
+      "titulo": "Adicionar, editar e remover um item",
+      "historico": [
+        {
+          "rodada": "2026-12-24-r22",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "6c54e72ab9b51336"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-24-r22",
+      "data": "2026-12-24",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "6c54e72ab9b51336"
+    },
+    "CT:RF-ALI-COMPRAS-005": {
+      "tipo": "CT",
+      "id": "RF-ALI-COMPRAS-005 · casos de teste",
+      "titulo": "Marcar como comprado e desmarcar",
+      "historico": [
+        {
+          "rodada": "2026-12-24-r22",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "99c7510f13843d4a"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-24-r22",
+      "data": "2026-12-24",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "99c7510f13843d4a"
+    },
+    "CT:RF-ALI-COMPRAS-006": {
+      "tipo": "CT",
+      "id": "RF-ALI-COMPRAS-006 · casos de teste",
+      "titulo": "Mudar a ordem dos itens",
+      "historico": [
+        {
+          "rodada": "2026-12-24-r22",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "2ab5c6c5c13fbcba"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-24-r22",
+      "data": "2026-12-24",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "2ab5c6c5c13fbcba"
+    },
+    "CT:RF-ALI-COMPRAS-007": {
+      "tipo": "CT",
+      "id": "RF-ALI-COMPRAS-007 · casos de teste",
+      "titulo": "Limpar os comprados",
+      "historico": [
+        {
+          "rodada": "2026-12-24-r22",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "62d0e970a2ceab9d"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-24-r22",
+      "data": "2026-12-24",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "62d0e970a2ceab9d"
+    },
+    "TELA:alimentacao/ListaDeCompras": {
+      "tipo": "TELA",
+      "id": "alimentacao/ListaDeCompras",
+      "titulo": "Lista de compras",
+      "historico": [
+        {
+          "rodada": "2026-12-24-r22",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "ec37d1c91ba81ff5"
+        },
+        {
+          "rodada": "2026-12-24-r22",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: o texto só registra a decisão já dada (DEC-1220)",
+          "divergencias": [
+            "DIV-1220"
+          ],
+          "hash": "97830bacecd7555c",
+          "hash_anterior": "ec37d1c91ba81ff5",
+          "feedback": "correção mecânica (DEC-054: o texto só registra a decisão já dada (DEC-1220)); DIV-1220"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-24-r22",
+      "data": "2026-12-24",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "97830bacecd7555c",
+      "rfs_hash": {
+        "RF-ALI-COMPRAS-001": "b989e230e891c1dc",
+        "RF-ALI-COMPRAS-002": "67694065cea14b78",
+        "RF-ALI-COMPRAS-003": "5bb8be3af7abf5da",
+        "RF-ALI-COMPRAS-004": "9f940b7b197b9569",
+        "RF-ALI-COMPRAS-005": "270e2d35ff3b6b1a",
+        "RF-ALI-COMPRAS-006": "f2bf63e3cb50b20d",
+        "RF-ALI-COMPRAS-007": "19f9ee159a823227"
+      }
+    },
+    "ADR:ADR-0078": {
+      "tipo": "ADR",
+      "id": "ADR-0078",
+      "titulo": "Ler a própria escrita pela versão do agregado, começando pela família",
+      "historico": [
+        {
+          "rodada": "2026-12-24-r22",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "425306e903d3efee"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-24-r22",
+      "data": "2026-12-24",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "425306e903d3efee"
     }
   },
   "rodadas": [
@@ -7934,7 +8542,15 @@
       "rodada": "2026-12-24-r22",
       "gerada_em": "2026-12-24T01:04:14",
       "itens": 293,
-      "registrada_em": null
+      "registrada_em": "2026-12-24T01:20:03",
+      "revisor": "Guilherme",
+      "aprovados": 25,
+      "rejeitados": 0,
+      "pendentes": 0,
+      "propagado": {
+        "em": "2026-12-24T01:20:03",
+        "confirmado_por": "Guilherme, thread \"Escrever requisitos da lista de compras automática\", 2026-12-24 01:19 UTC (\"aprovado, gere um audit dos requisitos e se passar pode implementar\")"
+      }
     }
   ],
   "auditorias": [
@@ -8044,23 +8660,23 @@
     },
     {
       "data": "2026-12-24",
-      "gerado_em": "2026-12-24T01:04:14",
+      "gerado_em": "2026-12-24T01:23:11",
       "total_rf": 86,
-      "prontos": 60,
-      "percentual": 69.8,
-      "bloqueios": 18,
+      "prontos": 74,
+      "percentual": 86.0,
+      "bloqueios": 8,
       "arquivo": "2026-12-24-auditoria.html",
       "aprovados": {
-        "MOD": 0,
+        "MOD": 1,
         "PQ": 40,
-        "RF": 79,
-        "CAP": 6,
+        "RF": 86,
+        "CAP": 7,
         "ART": 7,
-        "CT": 79,
-        "TELA": 6,
+        "CT": 86,
+        "TELA": 7,
         "FLUXO": 3,
         "COMP": 32,
-        "ADR": 14
+        "ADR": 15
       }
     }
   ]

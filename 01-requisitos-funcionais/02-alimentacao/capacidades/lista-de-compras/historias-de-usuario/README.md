@@ -14,7 +14,7 @@ Os números dos cenários partem da receita de exemplo "Frango ao curry com arro
 
 **Como** membro da família, **quero** abrir uma lista única com o que falta comprar, **para** saber o que pegar sem perguntar a ninguém.
 
-- Origem: pedido do responsável (2026-12-24): lista automática a partir do cardápio, simples como a nota de lista do Google Keep. Entrada pelo Cardápio: [sugestão ALI-P-47]. Regras: `RN-ALI-COMPRAS-001`, `-013`, `-014`, `-015`. Fluxo: `FL-ALI-COMPRAS-01`, `-02`. Telas: `ListaDeCompras` (estados `lista`, `vazia`, `carregando`, `semConexao`) e `Cardapio` (ícone no topo).
+- Origem: pedido do responsável (2026-12-24): lista automática a partir do cardápio, simples como a nota de lista do Google Keep. Entrada pelo Cardápio: (decidido em 2026-12-23, ALI-P-47). Regras: `RN-ALI-COMPRAS-001`, `-013`, `-014`, `-015`. Fluxo: `FL-ALI-COMPRAS-01`, `-02`. Telas: `ListaDeCompras` (estados `lista`, `vazia`, `carregando`, `semConexao`) e `Cardapio` (ícone no topo).
 
 ```gherkin
 Cenário: Abrir a lista pelo Cardápio
@@ -65,7 +65,7 @@ Cenário: Quem não é da família
 
 **Como** membro adulto, **quero** que os ingredientes do cardápio entrem na lista quando eu o aprovo, **para** não montar a lista de cabeça nem somar receita por receita.
 
-- Origem: pedido do responsável (2026-12-24); entrada na aprovação: [sugestão ALI-P-42]; alimentos do dia a dia fora: [sugestão ALI-P-45]. Regras: `RN-ALI-COMPRAS-002` a `-006`, `-011`; `RN-ALI-CARDAPIO-004`, `-017`. Fluxo: `FL-ALI-COMPRAS-01`. Telas: `ListaDeCompras` (estado `lista`) e `Cardapio` (estado `aprovado`, com "Ver lista").
+- Origem: pedido do responsável (2026-12-24); entrada na aprovação: (decidido em 2026-12-23, ALI-P-42); alimentos do dia a dia fora: (decidido em 2026-12-23, ALI-P-45). Regras: `RN-ALI-COMPRAS-002` a `-006`, `-011`; `RN-ALI-CARDAPIO-004`, `-017`. Fluxo: `FL-ALI-COMPRAS-01`. Telas: `ListaDeCompras` (estado `lista`) e `Cardapio` (estado `aprovado`, com "Ver lista").
 
 ```gherkin
 Cenário: Aprovar o cardápio preenche a lista
@@ -283,7 +283,7 @@ Cenário: Mover sem arrastar
 
 **Como** membro da família, **quero** apagar de uma vez o que já foi comprado, **para** a lista não acumular centenas de itens antigos.
 
-- Origem: derivado da nota de exemplo do pedido (221 itens concluídos); 30 dias: [sugestão ALI-P-46]. Regras: `RN-ALI-COMPRAS-012`. Tela: `ListaDeCompras` (estados `comprados`, `limpo`).
+- Origem: derivado da nota de exemplo do pedido (221 itens concluídos); 30 dias: (decidido em 2026-12-23, ALI-P-46). Regras: `RN-ALI-COMPRAS-012`. Tela: `ListaDeCompras` (estados `comprados`, `limpo`).
 
 ```gherkin
 Cenário: Limpar e desfazer

@@ -1,6 +1,6 @@
 ---
 id: CAP-ALI-COMPRAS
-status: proposto
+status: aprovado
 deriva_de: [01-requisitos-funcionais/02-alimentacao, 01-requisitos-funcionais/02-alimentacao/capacidades/cardapio-semanal]
 afeta: [app-android, app-ios, web-app, api-agente, servico-alimentacao]
 atualizado: 2026-12-24
@@ -14,19 +14,19 @@ atualizado: 2026-12-24
 
 ## Atores
 
-Todos os membros da família com conta, inclusive o dependente [sugestão ALI-P-43]; assistente.
+Todos os membros da família com conta, inclusive o dependente (decidido em 2026-12-23, ALI-P-43); assistente.
 
 ## Requisitos
 
 | ID | Título | Origem | Status |
 |---|---|---|---|
-| RF-ALI-COMPRAS-001 | Ver a lista de compras da família | pedido do responsável (2026-12-24) | proposto |
-| RF-ALI-COMPRAS-002 | Receber na lista os ingredientes do cardápio aprovado | pedido do responsável (2026-12-24); [sugestão ALI-P-42] | proposto |
-| RF-ALI-COMPRAS-003 | Manter a lista em dia quando o cardápio muda | derivado do pedido | proposto |
-| RF-ALI-COMPRAS-004 | Adicionar, editar e remover um item | pedido do responsável (2026-12-24, nota de lista do Google Keep) | proposto |
-| RF-ALI-COMPRAS-005 | Marcar como comprado e desmarcar | pedido do responsável (2026-12-24, nota de lista do Google Keep) | proposto |
-| RF-ALI-COMPRAS-006 | Mudar a ordem dos itens | pedido do responsável (2026-12-24, nota de lista do Google Keep) | proposto |
-| RF-ALI-COMPRAS-007 | Limpar os comprados | derivado: a nota de exemplo tinha 221 itens concluídos | proposto |
+| RF-ALI-COMPRAS-001 | Ver a lista de compras da família | pedido do responsável (2026-12-24) | aprovado |
+| RF-ALI-COMPRAS-002 | Receber na lista os ingredientes do cardápio aprovado | pedido do responsável (2026-12-24); (decidido em 2026-12-23, ALI-P-42) | aprovado |
+| RF-ALI-COMPRAS-003 | Manter a lista em dia quando o cardápio muda | derivado do pedido | aprovado |
+| RF-ALI-COMPRAS-004 | Adicionar, editar e remover um item | pedido do responsável (2026-12-24, nota de lista do Google Keep) | aprovado |
+| RF-ALI-COMPRAS-005 | Marcar como comprado e desmarcar | pedido do responsável (2026-12-24, nota de lista do Google Keep) | aprovado |
+| RF-ALI-COMPRAS-006 | Mudar a ordem dos itens | pedido do responsável (2026-12-24, nota de lista do Google Keep) | aprovado |
+| RF-ALI-COMPRAS-007 | Limpar os comprados | derivado: a nota de exemplo tinha 221 itens concluídos | aprovado |
 
 ## Fora desta capacidade
 
@@ -36,7 +36,7 @@ De propósito, para a lista continuar simples: mais de uma lista, seções ou t�
 
 | ID | Item | Origem |
 |---|---|---|
-| BL-ALI-COMPRAS-01 | **Marcar sem conexão**, para o mercado com sinal ruim. Pede exceção à regra do app (`RN-APP-DADOS-006`) e um ADR que complete o ADR-0042 | [sugestão ALI-P-44] |
+| BL-ALI-COMPRAS-01 | **Marcar sem conexão**, para o mercado com sinal ruim. Pede exceção à regra do app (`RN-APP-DADOS-006`) e um ADR que complete o ADR-0042 | (decidido em 2026-12-23, ALI-P-44) |
 | BL-ALI-COMPRAS-02 | **Atalho no Início** para a lista de compras (módulo 07) | derivado |
 | BL-ALI-COMPRAS-03 | **"Sempre tenho em casa"**: alimentos que não entram na lista (sal, azeite), para não remover toda semana | derivado |
 

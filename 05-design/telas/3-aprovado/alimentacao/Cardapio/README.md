@@ -50,7 +50,7 @@ Ingredientes flexíveis (feedback ALI-09, `RF-ALI-CARDAPIO-014`):
 
 Lista de compras (pedido do responsável em 2026-12-24, `RF-ALI-COMPRAS-001`, `-002`):
 
-- Os estados com as seções no topo ganham o ícone "Lista de compras" (IconButton), que abre a tela [ListaDeCompras](../../../2-em-revisao/alimentacao/ListaDeCompras/README.md) (`ALI-P-47`).
+- Os estados com as seções no topo ganham o ícone "Lista de compras" (IconButton), que abre a tela [ListaDeCompras](../ListaDeCompras/README.md) (`ALI-P-47`).
 - Em `aprovado`, o aviso ganha a ação "Ver lista".
 
 Visão do módulo, rastreabilidade e decisões aplicadas: [`alimentacao.md`](../../../alimentacao.md).

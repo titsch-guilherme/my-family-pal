@@ -3,10 +3,10 @@
   "titulo": "02-alimentacao",
   "sigla": "ALI",
   "data": "2026-12-24",
-  "gerado_em": "2026-12-24T01:04:14",
+  "gerado_em": "2026-12-24T01:23:11",
   "total_rf": 86,
-  "prontos": 60,
-  "percentual": 69.8,
+  "prontos": 74,
+  "percentual": 86.0,
   "rfs": [
     {
       "id": "RF-ALI-CARDAPIO-001",
@@ -108,8 +108,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "Cardapio (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -133,9 +133,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-ALI-CARDAPIO-002",
@@ -237,8 +237,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "Cardapio (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -262,9 +262,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-ALI-CARDAPIO-003",
@@ -366,8 +366,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "Cardapio (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -391,9 +391,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-ALI-CARDAPIO-004",
@@ -495,8 +495,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "Cardapio (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -520,9 +520,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-ALI-CARDAPIO-005",
@@ -624,8 +624,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "Cardapio (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -649,9 +649,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-ALI-CARDAPIO-006",
@@ -753,8 +753,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "Cardapio (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -778,9 +778,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-ALI-CARDAPIO-008",
@@ -882,8 +882,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "Cardapio (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -907,9 +907,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-ALI-CARDAPIO-009",
@@ -1011,8 +1011,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "Cardapio (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -1036,9 +1036,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-ALI-CARDAPIO-010",
@@ -1140,8 +1140,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "Cardapio (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -1165,9 +1165,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-ALI-CARDAPIO-012",
@@ -1269,8 +1269,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "Cardapio (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -1294,9 +1294,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-ALI-CARDAPIO-011",
@@ -1398,8 +1398,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "Cardapio (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -1423,9 +1423,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-ALI-CARDAPIO-013",
@@ -1527,8 +1527,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "Cardapio (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -1552,7 +1552,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 2,
+      "falhas": 1,
       "avisos": 1,
       "pronto": false
     },
@@ -1656,8 +1656,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "Cardapio (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -1681,9 +1681,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-ALI-ALIMENTO-001",
@@ -4072,8 +4072,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0078 (alterado depois da aprovação)"
+          "status": "ok",
+          "detalhe": "ADR-0018, ADR-0046, ADR-0047, ADR-0078"
         },
         {
           "grupo": "Arquitetura",
@@ -4132,9 +4132,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 2,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-ALI-RECEITA-001",
@@ -7764,15 +7764,15 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
           "chave": "sugestoes",
           "rotulo": "Sem sugestão a confirmar",
-          "status": "falha",
-          "detalhe": "ALI-P-47"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Requisito",
@@ -7785,8 +7785,8 @@
           "grupo": "Requisito",
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
-          "status": "falha",
-          "detalhe": "a aprovar; cenários por camada: Unitário 3, Mockado 2, Screenshot 3, E2E 4"
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-24-r22; cenários por camada: Unitário 3, Mockado 2, Screenshot 3, E2E 4"
         },
         {
           "grupo": "Requisito",
@@ -7849,7 +7849,7 @@
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
           "status": "falha",
-          "detalhe": "Cardapio (alterada depois da aprovação), ListaDeCompras (em revisão)"
+          "detalhe": "ListaDeCompras (alterada depois da aprovação)"
         },
         {
           "grupo": "Design",
@@ -7873,7 +7873,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 5,
+      "falhas": 2,
       "avisos": 1,
       "pronto": false
     },
@@ -7893,15 +7893,15 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
           "chave": "sugestoes",
           "rotulo": "Sem sugestão a confirmar",
-          "status": "falha",
-          "detalhe": "ALI-P-42, ALI-P-45"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Requisito",
@@ -7914,8 +7914,8 @@
           "grupo": "Requisito",
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
-          "status": "falha",
-          "detalhe": "a aprovar; cenários por camada: Unitário 5, Mockado 1, Screenshot 1, E2E 4"
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-24-r22; cenários por camada: Unitário 5, Mockado 1, Screenshot 1, E2E 4"
         },
         {
           "grupo": "Requisito",
@@ -7978,7 +7978,7 @@
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
           "status": "falha",
-          "detalhe": "Cardapio (alterada depois da aprovação), ListaDeCompras (em revisão)"
+          "detalhe": "ListaDeCompras (alterada depois da aprovação)"
         },
         {
           "grupo": "Design",
@@ -8002,7 +8002,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 5,
+      "falhas": 2,
       "avisos": 1,
       "pronto": false
     },
@@ -8022,8 +8022,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -8043,8 +8043,8 @@
           "grupo": "Requisito",
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
-          "status": "falha",
-          "detalhe": "a aprovar; cenários por camada: Unitário 6, E2E 4"
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-24-r22; cenários por camada: Unitário 6, E2E 4"
         },
         {
           "grupo": "Requisito",
@@ -8107,7 +8107,7 @@
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
           "status": "falha",
-          "detalhe": "ListaDeCompras (em revisão)"
+          "detalhe": "ListaDeCompras (alterada depois da aprovação)"
         },
         {
           "grupo": "Design",
@@ -8131,7 +8131,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 4,
+      "falhas": 2,
       "avisos": 2,
       "pronto": false
     },
@@ -8151,8 +8151,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -8172,8 +8172,8 @@
           "grupo": "Requisito",
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
-          "status": "falha",
-          "detalhe": "a aprovar; cenários por camada: Unitário 4, Mockado 2, Screenshot 3, E2E 5"
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-24-r22; cenários por camada: Unitário 4, Mockado 2, Screenshot 3, E2E 5"
         },
         {
           "grupo": "Requisito",
@@ -8236,7 +8236,7 @@
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
           "status": "falha",
-          "detalhe": "ListaDeCompras (em revisão)"
+          "detalhe": "ListaDeCompras (alterada depois da aprovação)"
         },
         {
           "grupo": "Design",
@@ -8260,7 +8260,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 4,
+      "falhas": 2,
       "avisos": 1,
       "pronto": false
     },
@@ -8280,8 +8280,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -8301,8 +8301,8 @@
           "grupo": "Requisito",
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
-          "status": "falha",
-          "detalhe": "a aprovar; cenários por camada: Unitário 3, Screenshot 1, E2E 4"
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-24-r22; cenários por camada: Unitário 3, Screenshot 1, E2E 4"
         },
         {
           "grupo": "Requisito",
@@ -8365,7 +8365,7 @@
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
           "status": "falha",
-          "detalhe": "ListaDeCompras (em revisão)"
+          "detalhe": "ListaDeCompras (alterada depois da aprovação)"
         },
         {
           "grupo": "Design",
@@ -8389,7 +8389,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 4,
+      "falhas": 2,
       "avisos": 1,
       "pronto": false
     },
@@ -8409,8 +8409,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -8430,8 +8430,8 @@
           "grupo": "Requisito",
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
-          "status": "falha",
-          "detalhe": "a aprovar; cenários por camada: Unitário 1, Screenshot 1, E2E 2"
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-24-r22; cenários por camada: Unitário 1, Screenshot 1, E2E 2"
         },
         {
           "grupo": "Requisito",
@@ -8494,7 +8494,7 @@
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
           "status": "falha",
-          "detalhe": "ListaDeCompras (em revisão)"
+          "detalhe": "ListaDeCompras (alterada depois da aprovação)"
         },
         {
           "grupo": "Design",
@@ -8518,7 +8518,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 4,
+      "falhas": 2,
       "avisos": 1,
       "pronto": false
     },
@@ -8538,15 +8538,15 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
           "chave": "sugestoes",
           "rotulo": "Sem sugestão a confirmar",
-          "status": "falha",
-          "detalhe": "ALI-P-46"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Requisito",
@@ -8559,8 +8559,8 @@
           "grupo": "Requisito",
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
-          "status": "falha",
-          "detalhe": "a aprovar; cenários por camada: Unitário 3, Screenshot 1, E2E 1"
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-24-r22; cenários por camada: Unitário 3, Screenshot 1, E2E 1"
         },
         {
           "grupo": "Requisito",
@@ -8623,7 +8623,7 @@
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
           "status": "falha",
-          "detalhe": "ListaDeCompras (em revisão)"
+          "detalhe": "ListaDeCompras (alterada depois da aprovação)"
         },
         {
           "grupo": "Design",
@@ -8647,7 +8647,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 5,
+      "falhas": 2,
       "avisos": 1,
       "pronto": false
     },
@@ -10815,8 +10815,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "Cardapio (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -10840,9 +10840,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-ALI-RESTRICAO-005",
@@ -11105,74 +11105,6 @@
   ],
   "bloqueios": [
     {
-      "chave": "TELA:alimentacao/Cardapio",
-      "tipo": "TELA",
-      "rotulo": "Tela Cardapio",
-      "situacao": "alterada depois da aprovação",
-      "rfs": [
-        "RF-ALI-CARDAPIO-001",
-        "RF-ALI-CARDAPIO-002",
-        "RF-ALI-CARDAPIO-003",
-        "RF-ALI-CARDAPIO-004",
-        "RF-ALI-CARDAPIO-005",
-        "RF-ALI-CARDAPIO-006",
-        "RF-ALI-CARDAPIO-008",
-        "RF-ALI-CARDAPIO-009",
-        "RF-ALI-CARDAPIO-010",
-        "RF-ALI-CARDAPIO-012",
-        "RF-ALI-CARDAPIO-011",
-        "RF-ALI-CARDAPIO-013",
-        "RF-ALI-CARDAPIO-014",
-        "RF-ALI-COMPRAS-001",
-        "RF-ALI-COMPRAS-002",
-        "RF-ALI-RESTRICAO-004"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "RFCAP:lista-de-compras",
-      "tipo": "RF",
-      "rotulo": "Aprovação dos RFs da capacidade lista-de-compras",
-      "situacao": "não aprovados",
-      "rfs": [
-        "RF-ALI-COMPRAS-001",
-        "RF-ALI-COMPRAS-002",
-        "RF-ALI-COMPRAS-003",
-        "RF-ALI-COMPRAS-004",
-        "RF-ALI-COMPRAS-005",
-        "RF-ALI-COMPRAS-006",
-        "RF-ALI-COMPRAS-007"
-      ],
-      "ausente": false,
-      "detalhes": [
-        "COMPRAS-001 `proposto`",
-        "COMPRAS-002 `proposto`",
-        "COMPRAS-003 `proposto`",
-        "COMPRAS-004 `proposto`",
-        "COMPRAS-005 `proposto`",
-        "COMPRAS-006 `proposto`",
-        "COMPRAS-007 `proposto`"
-      ]
-    },
-    {
-      "chave": "CTCAP:lista-de-compras",
-      "tipo": "CT",
-      "rotulo": "Aprovação dos casos de teste da capacidade lista-de-compras",
-      "situacao": "não aprovados",
-      "rfs": [
-        "RF-ALI-COMPRAS-001",
-        "RF-ALI-COMPRAS-002",
-        "RF-ALI-COMPRAS-003",
-        "RF-ALI-COMPRAS-004",
-        "RF-ALI-COMPRAS-005",
-        "RF-ALI-COMPRAS-006",
-        "RF-ALI-COMPRAS-007"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
       "chave": "CAT:ALI",
       "tipo": "CONTRATO",
       "rotulo": "Contratos CQRS no catálogo (`03-arquitetura/01-sistema/03-cqrs-e-eventos`)",
@@ -11200,7 +11132,7 @@
       "chave": "TELA:alimentacao/ListaDeCompras",
       "tipo": "TELA",
       "rotulo": "Tela ListaDeCompras",
-      "situacao": "em revisão",
+      "situacao": "alterada depois da aprovação",
       "rfs": [
         "RF-ALI-COMPRAS-001",
         "RF-ALI-COMPRAS-002",
@@ -11209,70 +11141,6 @@
         "RF-ALI-COMPRAS-005",
         "RF-ALI-COMPRAS-006",
         "RF-ALI-COMPRAS-007"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "PQ:ALI-P-42",
-      "tipo": "PQ",
-      "rotulo": "ALI-P-42 — Os ingredientes entram na lista **sozinhos ao aprovar** o cardápio, ou só quando alguém to",
-      "situacao": "a confirmar",
-      "rfs": [
-        "RF-ALI-COMPRAS-002"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "PQ:ALI-P-43",
-      "tipo": "PQ",
-      "rotulo": "ALI-P-43 — O **dependente com conta** pode mexer na lista (adicionar, marcar, remover, limpar)?",
-      "situacao": "a confirmar",
-      "rfs": [
-        "RF-ALI-COMPRAS-001"
-      ],
-      "ausente": false
-    },
-    {
-      "chave": "PQ:ALI-P-44",
-      "tipo": "PQ",
-      "rotulo": "ALI-P-44 — Na primeira versão, dá para **marcar itens sem conexão**?",
-      "situacao": "a confirmar",
-      "rfs": [
-        "RF-ALI-COMPRAS-001"
-      ],
-      "ausente": false
-    },
-    {
-      "chave": "PQ:ALI-P-45",
-      "tipo": "PQ",
-      "rotulo": "ALI-P-45 — Os **alimentos do dia a dia** de cada membro (`RN-ALI-MACRO-017`) também entram na lista?",
-      "situacao": "a confirmar",
-      "rfs": [
-        "RF-ALI-COMPRAS-002"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "PQ:ALI-P-46",
-      "tipo": "PQ",
-      "rotulo": "ALI-P-46 — Os **comprados** somem sozinhos depois de um tempo?",
-      "situacao": "a confirmar",
-      "rfs": [
-        "RF-ALI-COMPRAS-007"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "PQ:ALI-P-47",
-      "tipo": "PQ",
-      "rotulo": "ALI-P-47 — Por onde se **abre** a lista?",
-      "situacao": "a confirmar",
-      "rfs": [
-        "RF-ALI-COMPRAS-001"
       ],
       "ausente": false,
       "detalhes": []
@@ -11333,17 +11201,6 @@
       "detalhes": []
     },
     {
-      "chave": "ADR:ADR-0078",
-      "tipo": "ADR",
-      "rotulo": "ADR-0078 — Ler a própria escrita pela versão do agregado, começando pela família",
-      "situacao": "alterado depois da aprovação",
-      "rfs": [
-        "RF-ALI-ALIMENTO-019"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
       "chave": "TELA-AUSENTE:catalogo-de-receitas",
       "tipo": "TELA",
       "rotulo": "Telas da capacidade catalogo-de-receitas (não desenhadas)",
@@ -11360,12 +11217,11 @@
   "por_tipo": {
     "MOD": {
       "total": 1,
-      "aprovado": 0,
-      "em_revisao": 1,
+      "aprovado": 1,
+      "em_revisao": 0,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 0,
-      "invalidado": 1
+      "rev_aprovado": 1
     },
     "PQ": {
       "total": 47,
@@ -11374,23 +11230,23 @@
       "rascunho": 0,
       "rejeitado": 0,
       "rev_aprovado": 30,
-      "invalidado": 1
+      "invalidado": 7
     },
     "RF": {
       "total": 86,
-      "aprovado": 79,
-      "em_revisao": 7,
+      "aprovado": 86,
+      "em_revisao": 0,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 79
+      "rev_aprovado": 86
     },
     "CAP": {
       "total": 7,
-      "aprovado": 6,
-      "em_revisao": 1,
+      "aprovado": 7,
+      "em_revisao": 0,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 6
+      "rev_aprovado": 7
     },
     "ART": {
       "total": 7,
@@ -11402,19 +11258,19 @@
     },
     "CT": {
       "total": 86,
-      "aprovado": 79,
-      "em_revisao": 7,
+      "aprovado": 86,
+      "em_revisao": 0,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 79
+      "rev_aprovado": 86
     },
     "TELA": {
       "total": 8,
-      "aprovado": 6,
-      "em_revisao": 2,
+      "aprovado": 7,
+      "em_revisao": 1,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 6,
+      "rev_aprovado": 7,
       "invalidado": 1
     },
     "FLUXO": {
@@ -11435,56 +11291,20 @@
     },
     "ADR": {
       "total": 16,
-      "aprovado": 14,
-      "em_revisao": 2,
+      "aprovado": 15,
+      "em_revisao": 1,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 13,
-      "invalidado": 1
+      "rev_aprovado": 14
     }
   },
   "falhas_por_check": {
-    "Telas aprovadas": 21,
     "Linha na matriz de rastreabilidade": 5,
-    "ADRs aprovados": 1,
     "Tela desenhada": 1,
-    "Requisito aprovado": 7,
-    "Sem sugestão a confirmar": 3,
-    "Casos de teste com camada": 7,
-    "Contratos no catálogo": 7
+    "Contratos no catálogo": 7,
+    "Telas aprovadas": 7
   },
-  "pqs_abertas": [
-    {
-      "id": "ALI-P-42",
-      "titulo": "Os ingredientes entram na lista **sozinhos ao aprovar** o cardápio, ou só quando alguém toca em \"Adicionar à lista\"?",
-      "sugestao": "Sozinhos, ao aprovar. É o que faz a lista ser automática, e quem já tem algo em casa remove com dois toques (PQ-1220)"
-    },
-    {
-      "id": "ALI-P-43",
-      "titulo": "O **dependente com conta** pode mexer na lista (adicionar, marcar, remover, limpar)?",
-      "sugestao": "Sim, como qualquer membro. A lista não mostra metas nem dados de saúde, e pedir algo que acabou é útil para todos (PQ-1221)"
-    },
-    {
-      "id": "ALI-P-44",
-      "titulo": "Na primeira versão, dá para **marcar itens sem conexão**?",
-      "sugestao": "Não: a lista guardada aparece, mas marcar pede conexão, como no resto do app. No mercado com sinal ruim isso vai incomodar, então `BL-ALI-COMPRAS-01` seria a primeira melhoria depois. Fazer já exige uma exceção ao ADR-0042 e regras para juntar mudanças de aparelhos diferentes (PQ-1222)"
-    },
-    {
-      "id": "ALI-P-45",
-      "titulo": "Os **alimentos do dia a dia** de cada membro (`RN-ALI-MACRO-017`) também entram na lista?",
-      "sugestao": "Não por enquanto: eles não aparecem no cardápio, e a pessoa não entenderia de onde vieram. Quem quiser escreve o item (PQ-1223)"
-    },
-    {
-      "id": "ALI-P-46",
-      "titulo": "Os **comprados** somem sozinhos depois de um tempo?",
-      "sugestao": "Sim, 30 dias depois de marcados, além do botão \"Limpar comprados\". Evita acumular centenas de itens antigos (PQ-1224)"
-    },
-    {
-      "id": "ALI-P-47",
-      "titulo": "Por onde se **abre** a lista?",
-      "sugestao": "Por um ícone no topo do Cardápio e por \"Ver lista\" ao aprovar. Uma quinta seção em Alimentação apertaria as quatro atuais no celular (PQ-1225)"
-    }
-  ],
+  "pqs_abertas": [],
   "adiadas": [
     {
       "id": "ADI-005",
@@ -11511,15 +11331,6 @@
   "avisos": [],
   "revisao_adiada": false,
   "alterados_desde_decisao": [
-    {
-      "chave": "MOD:02-alimentacao",
-      "tipo": "MOD",
-      "id": "MOD-ALI",
-      "titulo": "02-alimentacao",
-      "decisao": "aprovado",
-      "rodada": "2026-12-22-r20",
-      "invalida_aprovacao": true
-    },
     {
       "chave": "PQ:ALI-P-14",
       "tipo": "PQ",
@@ -11566,21 +11377,66 @@
       "invalida_aprovacao": false
     },
     {
-      "chave": "TELA:alimentacao/Cardapio",
-      "tipo": "TELA",
-      "id": "alimentacao/Cardapio",
-      "titulo": "Cardápio",
+      "chave": "PQ:ALI-P-42",
+      "tipo": "PQ",
+      "id": "ALI-P-42",
+      "titulo": "Os ingredientes entram na lista **sozinhos ao aprovar** o cardápio, ou só quando alguém toca em \"Adicionar à lista\"?",
       "decisao": "aprovado",
-      "rodada": "2026-12-22-r20",
+      "rodada": "2026-12-24-r22",
       "invalida_aprovacao": true
     },
     {
-      "chave": "ADR:ADR-0078",
-      "tipo": "ADR",
-      "id": "ADR-0078",
-      "titulo": "Ler a própria escrita pela versão do agregado, começando pela família",
+      "chave": "PQ:ALI-P-43",
+      "tipo": "PQ",
+      "id": "ALI-P-43",
+      "titulo": "O **dependente com conta** pode mexer na lista (adicionar, marcar, remover, limpar)?",
       "decisao": "aprovado",
-      "rodada": "2026-12-16-r13",
+      "rodada": "2026-12-24-r22",
+      "invalida_aprovacao": true
+    },
+    {
+      "chave": "PQ:ALI-P-44",
+      "tipo": "PQ",
+      "id": "ALI-P-44",
+      "titulo": "Na primeira versão, dá para **marcar itens sem conexão**?",
+      "decisao": "aprovado",
+      "rodada": "2026-12-24-r22",
+      "invalida_aprovacao": true
+    },
+    {
+      "chave": "PQ:ALI-P-45",
+      "tipo": "PQ",
+      "id": "ALI-P-45",
+      "titulo": "Os **alimentos do dia a dia** de cada membro (`RN-ALI-MACRO-017`) também entram na lista?",
+      "decisao": "aprovado",
+      "rodada": "2026-12-24-r22",
+      "invalida_aprovacao": true
+    },
+    {
+      "chave": "PQ:ALI-P-46",
+      "tipo": "PQ",
+      "id": "ALI-P-46",
+      "titulo": "Os **comprados** somem sozinhos depois de um tempo?",
+      "decisao": "aprovado",
+      "rodada": "2026-12-24-r22",
+      "invalida_aprovacao": true
+    },
+    {
+      "chave": "PQ:ALI-P-47",
+      "tipo": "PQ",
+      "id": "ALI-P-47",
+      "titulo": "Por onde se **abre** a lista?",
+      "decisao": "aprovado",
+      "rodada": "2026-12-24-r22",
+      "invalida_aprovacao": true
+    },
+    {
+      "chave": "TELA:alimentacao/ListaDeCompras",
+      "tipo": "TELA",
+      "id": "alimentacao/ListaDeCompras",
+      "titulo": "Lista de compras",
+      "decisao": "aprovado",
+      "rodada": "2026-12-24-r22",
       "invalida_aprovacao": true
     }
   ],
@@ -11615,6 +11471,7 @@
     }
   ],
   "resolvidos": {
+    "MOD:02-alimentacao": "aprovado na rodada 2026-12-24-r22",
     "PQ:ALI-P-01": "decidida (registrada no módulo)",
     "PQ:ALI-P-02": "decidida (registrada no módulo)",
     "PQ:ALI-P-03": "decidida (registrada no módulo)",
@@ -11656,6 +11513,12 @@
     "PQ:ALI-P-39": "decidida (registrada no módulo)",
     "PQ:ALI-P-40": "decidida (registrada no módulo)",
     "PQ:ALI-P-41": "decidida (registrada no módulo)",
+    "PQ:ALI-P-42": "decidida (registrada no módulo)",
+    "PQ:ALI-P-43": "decidida (registrada no módulo)",
+    "PQ:ALI-P-44": "decidida (registrada no módulo)",
+    "PQ:ALI-P-45": "decidida (registrada no módulo)",
+    "PQ:ALI-P-46": "decidida (registrada no módulo)",
+    "PQ:ALI-P-47": "decidida (registrada no módulo)",
     "RF:RF-ALI-CARDAPIO-001": "aprovado na rodada 2026-12-19-r18",
     "RF:RF-ALI-CARDAPIO-002": "aprovado na rodada 2026-12-12-r03",
     "RF:RF-ALI-CARDAPIO-003": "aprovado na rodada 2026-12-12-r02",
@@ -11720,6 +11583,14 @@
     "RF:RF-ALI-DIARIO-016": "aprovado na rodada 2026-12-12-r07",
     "RF:RF-ALI-DIARIO-017": "aprovado na rodada 2026-12-12-r02",
     "CAP:diario-alimentar": "aprovado na rodada 2026-12-19-r18",
+    "RF:RF-ALI-COMPRAS-001": "aprovado na rodada 2026-12-24-r22",
+    "RF:RF-ALI-COMPRAS-002": "aprovado na rodada 2026-12-24-r22",
+    "RF:RF-ALI-COMPRAS-003": "aprovado na rodada 2026-12-24-r22",
+    "RF:RF-ALI-COMPRAS-004": "aprovado na rodada 2026-12-24-r22",
+    "RF:RF-ALI-COMPRAS-005": "aprovado na rodada 2026-12-24-r22",
+    "RF:RF-ALI-COMPRAS-006": "aprovado na rodada 2026-12-24-r22",
+    "RF:RF-ALI-COMPRAS-007": "aprovado na rodada 2026-12-24-r22",
+    "CAP:lista-de-compras": "aprovado na rodada 2026-12-24-r22",
     "RF:RF-ALI-MACRO-001": "aprovado na rodada 2026-12-12-r02",
     "RF:RF-ALI-MACRO-002": "aprovado na rodada 2026-12-12-r02",
     "RF:RF-ALI-MACRO-003": "aprovado na rodada 2026-12-12-r07",
@@ -11808,6 +11679,13 @@
     "CT:RF-ALI-DIARIO-015": "aprovado na rodada 2026-12-14-r12",
     "CT:RF-ALI-DIARIO-016": "aprovado na rodada 2026-12-14-r12",
     "CT:RF-ALI-DIARIO-017": "aprovado na rodada 2026-12-14-r12",
+    "CT:RF-ALI-COMPRAS-001": "aprovado na rodada 2026-12-24-r22",
+    "CT:RF-ALI-COMPRAS-002": "aprovado na rodada 2026-12-24-r22",
+    "CT:RF-ALI-COMPRAS-003": "aprovado na rodada 2026-12-24-r22",
+    "CT:RF-ALI-COMPRAS-004": "aprovado na rodada 2026-12-24-r22",
+    "CT:RF-ALI-COMPRAS-005": "aprovado na rodada 2026-12-24-r22",
+    "CT:RF-ALI-COMPRAS-006": "aprovado na rodada 2026-12-24-r22",
+    "CT:RF-ALI-COMPRAS-007": "aprovado na rodada 2026-12-24-r22",
     "CT:RF-ALI-MACRO-001": "aprovado na rodada 2026-12-14-r12",
     "CT:RF-ALI-MACRO-002": "aprovado na rodada 2026-12-14-r12",
     "CT:RF-ALI-MACRO-003": "aprovado na rodada 2026-12-14-r12",
@@ -11829,6 +11707,7 @@
     "CT:RF-ALI-RESTRICAO-006": "aprovado na rodada 2026-12-14-r12",
     "TELA:alimentacao/AdicionarAlimento": "aprovado na rodada 2026-12-19-r18",
     "TELA:alimentacao/Alimentos": "aprovado na rodada 2026-12-19-r19",
+    "TELA:alimentacao/Cardapio": "aprovado na rodada 2026-12-24-r22",
     "TELA:alimentacao/Diario": "aprovado na rodada 2026-12-19-r18",
     "TELA:alimentacao/MetaNutricional": "aprovado na rodada 2026-12-19-r19",
     "TELA:alimentacao/Receitas": "aprovado na rodada 2026-12-22-r20",
@@ -11882,6 +11761,7 @@
     "ADR:ADR-0049": "aprovado na rodada 2026-12-12-r02; falta propagar o status",
     "ADR:ADR-0050": "aprovado na rodada 2026-12-12-r02",
     "ADR:ADR-0074": "aprovado na rodada 2026-12-17-r16",
-    "ADR:ADR-0075": "aprovado (status `aprovado` no documento)"
+    "ADR:ADR-0075": "aprovado (status `aprovado` no documento)",
+    "ADR:ADR-0078": "aprovado na rodada 2026-12-24-r22"
   }
 }
