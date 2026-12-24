@@ -7,9 +7,11 @@ import type { AnswerEvent, Conversation, Message, MessagePart, Resolution } from
 const PATH = '/agent/v1';
 /** Most items the contracts give at a time. Both lists cover 90 days, so the pages are few. */
 const PAGE = 50;
-const DRAWN: ReadonlySet<string> = new Set<MessagePart['type']>(['text', 'tool_status', 'result_card', 'notice', 'confirmation', 'proposal', 'choice']);
+const DRAWN: ReadonlySet<string> = new Set<MessagePart['type']>(['text', 'tool_status', 'result_card', 'notice', 'confirmation', 'proposal', 'choice', 'attachment']);
 
-const isDrawn = (part: MessagePart): boolean => DRAWN.has(part.type) || (part.type === 'device_action' && part.action === 'open_screen');
+const isDrawn = (part: MessagePart): boolean => DRAWN.has(part.type) || (part.type === 'device_action' && (part.action === 'open_screen' || part.action === 'pick_photo'));
+/** Most time to send a photo, on a slow connection. */
+const UPLOAD_MS = 60_000;
 /** How long a change can be confirmed (RF-IA-LIMITES-005) and a proposal saved (RF-IA-PLANOS-001). */
 const TIME_TO_DECIDE_MS = { confirmation: 5 * 60_000, proposal: 30 * 60_000 } as const;
 
@@ -30,8 +32,8 @@ const eventOf = (event: AnswerEvent): AnswerEvent => (event.type === 'part.added
 const isProblem = (error: unknown, code: string): boolean => isHttpError(error) && error.problem?.code === code;
 const readable = (error: unknown): unknown => (isProblem(error, 'conversation-not-found') ? new ConversationGoneError() : error);
 
-export function createHttpAssistantGateway(http: StreamingHttpClient): AssistantGateway {
-  const command = async <T = unknown>(name: string, body: Readonly<Record<string, string | boolean>>): Promise<T> => {
+export function createHttpAssistantGateway(http: StreamingHttpClient, upload: typeof globalThis.fetch = (input, init) => globalThis.fetch(input, init)): AssistantGateway {
+  const command = async <T = unknown>(name: string, body: Readonly<Record<string, string | number | boolean>>): Promise<T> => {
     const { data } = await http.request<T>({ method: 'POST', path: `${PATH}/commands/${name}`, body, idempotencyKey: newIdempotencyKey() });
     return data;
   };
@@ -50,6 +52,22 @@ export function createHttpAssistantGateway(http: StreamingHttpClient): Assistant
       cursor = data.nextCursor;
     } while (cursor);
     return all;
+  };
+
+  /** Straight to the store, by an address that is good for this photo only (ADR-0055): no token of the person goes there. */
+  const sendPhoto = async (photo: Blob, signal: AbortSignal | undefined): Promise<string> => {
+    const { attachmentId, uploadUrl } = await command<{ readonly attachmentId: string; readonly uploadUrl: string }>('CreateAttachmentUpload', { contentType: photo.type, sizeBytes: photo.size });
+    const timeout = AbortSignal.timeout(UPLOAD_MS);
+    const answer = await upload(uploadUrl, {
+      method: 'PUT',
+      headers: { 'content-type': photo.type },
+      body: photo,
+      credentials: 'omit',
+      referrerPolicy: 'no-referrer',
+      signal: signal ? AbortSignal.any([signal, timeout]) : timeout,
+    });
+    if (!answer.ok) throw new Error(`The photo was not stored: ${answer.status}`);
+    return attachmentId;
   };
 
   return {
@@ -110,11 +128,12 @@ export function createHttpAssistantGateway(http: StreamingHttpClient): Assistant
       }
     },
 
-    async *send({ text, ...request }, options) {
+    async *send({ text, photo, ...request }, options) {
+      const attachmentId = photo && (await sendPhoto(photo, options?.signal));
       const events = http.stream<AnswerEvent>({
         method: 'POST',
         path: `${PATH}/commands/SendMessage`,
-        body: { ...request, ...(request.choice ? {} : { text }), inputMode: 'text' },
+        body: { ...request, ...(request.choice || !text ? {} : { text }), ...(attachmentId ? { attachmentId } : {}), inputMode: 'text' },
         idempotencyKey: request.clientMessageId,
         ...options,
       });

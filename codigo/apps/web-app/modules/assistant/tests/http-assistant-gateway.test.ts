@@ -16,7 +16,7 @@ function http(answer: { readonly data?: unknown; readonly events?: readonly unkn
       yield* answer.events ?? [];
     },
   } as unknown as StreamingHttpClient;
-  return { requests, gateway: createHttpAssistantGateway(client) };
+  return { client, requests, gateway: createHttpAssistantGateway(client) };
 }
 
 describe('HTTP gateway of the assistant', () => {
@@ -49,8 +49,32 @@ describe('HTTP gateway of the assistant', () => {
     ]);
   });
 
+  it('sends the photo straight to the store, without the token of the person, and then its id with the request', async () => {
+    const { client, requests } = http({ data: { attachmentId: 'photo-1', uploadUrl: 'https://store.example/photo-1?signed', expiresAt: 'x' } });
+    const uploads: [unknown, RequestInit | undefined][] = [];
+    let status = 200;
+    const gateway = createHttpAssistantGateway(client, (input, init) => {
+      uploads.push([input, init]);
+      return Promise.resolve(new Response(null, { status }));
+    });
+    const photo = new Blob(['photo'], { type: 'image/jpeg' });
+    const sending = async () => {
+      for await (const _ of gateway.send({ clientMessageId: 'q1', text: '', photo, locale: 'pt-BR' }));
+    };
+    await sending();
+    expect(requests.map(({ path, body }) => [path, body])).toEqual([
+      ['/agent/v1/commands/CreateAttachmentUpload', { contentType: 'image/jpeg', sizeBytes: 5 }],
+      ['/agent/v1/commands/SendMessage', { clientMessageId: 'q1', locale: 'pt-BR', attachmentId: 'photo-1', inputMode: 'text' }],
+    ]);
+    expect(uploads).toMatchObject([['https://store.example/photo-1?signed', { method: 'PUT', headers: { 'content-type': 'image/jpeg' }, body: photo, credentials: 'omit' }]]);
+    // Not stored: the request does not go without it.
+    status = 403;
+    await expect(sending()).rejects.toThrow('403');
+    expect(requests).toHaveLength(3);
+  });
+
   it('reads a conversation and stops an answer', async () => {
-    const { requests, gateway } = http({ data: { conversationId: 'c1', title: 'x', messages: [{ messageId: 'm', role: 'user', state: 'complete', createdAt: 'x', parts: [{ type: 'attachment' }] }] } });
+    const { requests, gateway } = http({ data: { conversationId: 'c1', title: 'x', messages: [{ messageId: 'm', role: 'user', state: 'complete', createdAt: 'x', parts: [{ type: 'viewer' }] }] } });
     expect(await gateway.conversation('c1')).toEqual({ conversationId: 'c1', messages: [{ messageId: 'm', role: 'user', state: 'complete', parts: [{ type: 'unknown' }] }] });
     await gateway.stop('c1', 'a1');
     expect(requests).toMatchObject([

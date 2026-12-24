@@ -12,6 +12,7 @@ import { ConversationsPage } from '../src/adapters/inbound/ui/ConversationsPage.
 import { AssistantDependenciesProvider } from '../src/di/assistant-dependencies.tsx';
 import type { AssistantAction, AssistantGateway, AssistantRequest, AssistantStart, ConversationSummary } from '../src/domain/assistant-gateway.ts';
 import type { AnswerEvent, Conversation, Decision, Feedback, NoticePart, Resolution, UndoResult } from '../src/domain/conversation.ts';
+import type { ReducePhoto } from '../src/domain/photo.ts';
 
 document.documentElement.lang = 'pt-BR';
 
@@ -19,6 +20,7 @@ export const START: AssistantStart = {
   availability: 'available',
   actingAs: { memberId: 'guilherme', displayName: 'Guilherme' },
   suggestions: ['weeklyMenu', 'logMeal', 'createWorkout', 'invite'],
+  photoInput: false,
 };
 
 /** A service that says what the test tells it to, when the test tells it to. */
@@ -99,7 +101,7 @@ const StartOfTheApp = () => (
   </>
 );
 
-export async function open(gateway = new ScriptedGateway(), conversation?: Conversation, path = '/assistant') {
+export async function open(gateway = new ScriptedGateway(), conversation?: Conversation, path = '/assistant', reducePhoto?: ReducePhoto) {
   const runtime = createWebRuntime(parseRuntimeConfig({ environment: 'local', auth: { mode: 'dev' }, flags: {} }), {
     app: 'web-app',
     origin: 'http://localhost',
@@ -109,7 +111,7 @@ export async function open(gateway = new ScriptedGateway(), conversation?: Conve
     <WebRuntimeProvider runtime={runtime}>
       <MemoryRouter initialEntries={[path]}>
         <SnackbarProvider>
-          <AssistantDependenciesProvider gateway={gateway} {...(conversation ? { conversation } : {})}>
+          <AssistantDependenciesProvider gateway={gateway} {...(conversation ? { conversation } : {})} {...(reducePhoto ? { reducePhoto } : {})}>
             <Routes>
               <Route path="/assistant" element={<AssistantPage />} />
               <Route path="/assistant/conversations" element={<ConversationsPage />} />

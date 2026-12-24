@@ -1,7 +1,7 @@
 // Assistente (approved prototype assistente-ia/Assistente): start and conversation. RF-IA-CONVERSA-001, -006, -008, -009, -011
-// to -013 and -018.
+// to -014 and -018.
 
-import { Banner, BannerIcon, Chip, Composer, EmptyState, IconButton, iconButtonClass, Screen, TopBar, useOnlineStatus } from '@mfp/ui';
+import { Banner, BannerIcon, ChatBubble, Chip, Composer, EmptyState, IconButton, iconButtonClass, Screen, TopBar, useOnlineStatus } from '@mfp/ui';
 import { useOptionalSession } from '@mfp/web-auth/react';
 import { routes } from '@mfp/web-navigation';
 import { newIdempotencyKey } from '@mfp/web-networking';
@@ -11,10 +11,11 @@ import { useAssistantDependencies } from '../../../di/assistant-dependencies.tsx
 import { NotInFamilyError, type AssistantStart } from '../../../domain/assistant-gateway.ts';
 import { isAnswering, isBusy, MAX_MESSAGE_LENGTH, requestOf, textOf, type Choice, type Message } from '../../../domain/conversation.ts';
 import { ConversationView } from './ConversationView.tsx';
-import { Glyph, HISTORY, PLUS } from './Glyph.tsx';
+import { CAMERA, Glyph, HISTORY, PLUS } from './Glyph.tsx';
 import { BackTo } from './inner-screen.tsx';
 import { count, longDay, shortDay, suggestionText } from './labels.ts';
 import { t } from './texts.ts';
+import { usePhoto } from './use-photo.tsx';
 import { isBlocked, useAssistantStart, useTalk } from './use-talk.ts';
 import './assistant.css';
 
@@ -67,16 +68,19 @@ export function AssistantPage() {
   const field = useRef<HTMLTextAreaElement | null>(null);
   const end = useRef<HTMLDivElement | null>(null);
 
+  const photo = usePhoto({ onChange: () => field.current?.focus() });
+
   const answering = isAnswering(conversation);
   const empty = conversation.messages.length === 0;
   const blocked = isBlocked(start);
-  const lockedOffline = useLockedOffline(online, () => text.trim() !== '' || conversation.messages.at(-1)?.state === 'not_sent');
+  const lockedOffline = useLockedOffline(online, () => text.trim() !== '' || photo.photo !== undefined || conversation.messages.at(-1)?.state === 'not_sent');
   const disabled = blocked || lockedOffline;
   const busy = isBusy(conversation);
+  const takesPhotos = start?.photoInput === true;
   const name = start?.actingAs.displayName ?? session.session?.user.name?.split(' ')[0] ?? '';
   const length = [...text.trim()].length;
 
-  const ask = (request: string, options: { readonly clientMessageId?: string; readonly suggestionId?: string; readonly choice?: Choice } = {}) => {
+  const ask = (request: string, options: { readonly clientMessageId?: string; readonly suggestionId?: string; readonly choice?: Choice; readonly photo?: Blob } = {}) => {
     const locale = document.documentElement.lang === 'pt-BR' ? 'pt-BR' : 'en-US';
     void talk.ask({ clientMessageId: newIdempotencyKey(), text: request, locale, ...options });
   };
@@ -85,7 +89,10 @@ export function AssistantPage() {
     if (!request) return;
     // The service never took it, or refused it before it began: the same request. Otherwise its answer already exists.
     const same = request.state === 'not_sent' || message.refuses !== undefined;
-    ask(textOf(request), same ? { clientMessageId: request.messageId, ...(request.choice ? { choice: request.choice } : {}) } : {});
+    const again = request.photo ? { photo: request.photo } : {};
+    // The photo is gone, here and on the service, and nothing was written: there is nothing to ask again.
+    if (!textOf(request) && !request.photo) return;
+    ask(textOf(request), same ? { ...again, clientMessageId: request.messageId, ...(request.choice ? { choice: request.choice } : {}) } : again);
   };
 
   // The limit, a pause or the end of the person's time in the family may have come in the middle of the conversation.
@@ -113,7 +120,7 @@ export function AssistantPage() {
     if (!body) return;
     if (followed.current !== messages || atEnd.current) body.scrollTop = body.scrollHeight;
     followed.current = messages;
-  }, [conversation, messages]);
+  }, [conversation, messages, photo.problem]);
 
   // "Parar" turns into a disabled "Enviar" when the answer ends: the keyboard focus goes to the field instead of nowhere.
   const wasAnswering = useRef(answering);
@@ -124,7 +131,7 @@ export function AssistantPage() {
     if (ended && text.trim() === '' && focused instanceof HTMLButtonElement && field.current?.form?.contains(focused)) field.current.focus();
   }, [answering, text]);
 
-  const suggestions = empty && text === '' && !disabled ? (start?.suggestions ?? []).flatMap((id) => [{ id, label: suggestionText(id) }]).filter((item) => item.label !== undefined) : [];
+  const suggestions = empty && text === '' && !photo.photo && !disabled ? (start?.suggestions ?? []).flatMap((id) => [{ id, label: suggestionText(id) }]).filter((item) => item.label !== undefined) : [];
 
   // The entry of the app knows where to take who has no family, and says so to who was removed from one.
   // Not by the answer of a past visit: the person may have joined a family since.
@@ -146,6 +153,7 @@ export function AssistantPage() {
                 onClick={() => {
                   talk.restart();
                   setAdjusting(false);
+                  photo.clear();
                   if (resumed) void navigate(routes.assistant.root(), { replace: true });
                   field.current?.focus();
                 }}
@@ -166,15 +174,25 @@ export function AssistantPage() {
           onChange={setText}
           onSend={(request) => {
             if (busy) return;
-            ask(request);
+            ask(request, photo.photo ? { photo: photo.photo } : {});
+            photo.clear();
             setText('');
             setAdjusting(false);
           }}
+          leading={
+            takesPhotos ? (
+              <IconButton label={t.assistant.photo.attach} disabled={disabled} onClick={photo.pick}>
+                <Glyph d={CAMERA} />
+              </IconButton>
+            ) : undefined
+          }
+          attachment={photo.attachment}
+          waiting={photo.preparing}
           responding={answering}
           onStop={() => void talk.stop()}
           disabled={disabled}
           overLimit={length > MAX_MESSAGE_LENGTH ? t.assistant.counter(count(length)) : undefined}
-          labels={{ input: t.assistant.inputLabel, placeholder: adjusting ? t.assistant.proposal.adjustHint : t.assistant.inputLabel, send: t.assistant.send, stop: t.assistant.stop }}
+          labels={{ input: t.assistant.inputLabel, placeholder: adjusting ? t.assistant.proposal.adjustHint : takesPhotos ? t.assistant.inputShort : t.assistant.inputLabel, send: t.assistant.send, stop: t.assistant.stop }}
           inputRef={field}
           {...(name ? { context: t.assistant.actingAs(name), actor: { name } } : {})}
           suggestions={
@@ -190,12 +208,18 @@ export function AssistantPage() {
       }
     >
       <StateBanner online={online} start={start} />
+      {photo.chooser}
       {empty ? (
-        <EmptyState className="ast-greeting" tone="assistente" illustration={<Glyph d={SPARK} />} title={t.assistant.greeting} />
+        <>
+          <EmptyState className="ast-greeting" tone="assistente" illustration={<Glyph d={SPARK} />} title={t.assistant.greeting} />
+          {photo.problem ? <ChatBubble from="error">{photo.problem}</ChatBubble> : null}
+        </>
       ) : (
         <ConversationView
           conversation={conversation}
           onChoose={busy || disabled ? undefined : (choice, label) => ask(label, { choice })}
+          onPickPhoto={takesPhotos && !disabled ? photo.pick : undefined}
+          photoProblem={photo.problem}
           onRate={online ? (messageId, feedback) => void talk.rate(messageId, feedback) : undefined}
           onRetry={busy || disabled ? undefined : retry}
           // A card already shown can still be decided when the limit or a pause begins: it calls no model.

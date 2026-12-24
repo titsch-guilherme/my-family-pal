@@ -718,7 +718,8 @@
         "ios:goals",
         "web:goals",
         "ios:foods",
-        "ios:menu"
+        "ios:menu",
+        "web:assistant"
       ]
     },
     "common.back": {

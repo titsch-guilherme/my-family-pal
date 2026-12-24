@@ -83,6 +83,17 @@ export interface Choice {
   readonly choiceId: string;
   readonly optionId: string;
 }
+/** A photo went with the request. The service reads it once and deletes it: only this mark stays (RF-IA-CONVERSA-014). */
+export interface AttachmentPart {
+  readonly type: 'attachment';
+  readonly kind: 'image';
+  readonly state: 'sent' | 'discarded';
+}
+/** Asks for a photo, by the same way of the button of the field (RF-IA-RECEITA-001). */
+export interface PickPhotoPart {
+  readonly type: 'device_action';
+  readonly action: 'pick_photo';
+}
 /** Takes the person to the screen of something the assistant never does itself (RF-IA-LIMITES-004). */
 export interface OpenScreenPart {
   readonly type: 'device_action';
@@ -94,7 +105,7 @@ export interface OpenScreenPart {
 export interface UnknownPart {
   readonly type: 'unknown';
 }
-export type MessagePart = TextPart | ToolStatusPart | ResultCardPart | NoticePart | ConfirmationPart | ProposalPart | ChoicePart | OpenScreenPart | UnknownPart;
+export type MessagePart = TextPart | ToolStatusPart | ResultCardPart | NoticePart | ConfirmationPart | ProposalPart | ChoicePart | AttachmentPart | PickPhotoPart | OpenScreenPart | UnknownPart;
 
 export type Rating = 'helped' | 'not_helped';
 export type RatingReason = 'not_understood' | 'wrong_information' | 'unrequested_action' | 'other';
@@ -114,6 +125,8 @@ export interface Message {
   readonly state: MessageState;
   readonly parts: readonly MessagePart[];
   readonly rating?: Rating;
+  /** The photo of this request, while this screen is open: what is shown, and what is sent again. */
+  readonly photo?: Blob;
   /** This request was a touch on a button: sent again, it still is. */
   readonly choice?: Choice;
   /** The request this notice refused. The service keeps neither of them, so sending again replaces both. */
@@ -229,9 +242,13 @@ export function rated({ notRated: _, ...conversation }: Conversation, messageId:
 export const canBeRated = ({ role, state, parts }: Message): boolean =>
   role === 'assistant' && state === 'complete' && parts.length > 0 && !parts.some((part) => part.type === 'notice' || part.type === 'choice' || isPending(part));
 
+const PHOTO: AttachmentPart = { type: 'attachment', kind: 'image', state: 'sent' };
+export const hasPhoto = (message: Message): boolean => message.parts.some((part) => part.type === 'attachment');
+
 /** The request shows right away, before the service answers. Sending again puts it at the end instead of repeating it. */
-export function asked(conversation: Conversation, clientMessageId: string, text: string, choice?: Choice): Conversation {
-  const message: Message = { messageId: clientMessageId, role: 'user', state: 'complete', parts: [{ type: 'text', text }], ...(choice ? { choice } : {}) };
+export function asked(conversation: Conversation, { clientMessageId, text, choice, photo }: { readonly clientMessageId: string; readonly text: string; readonly choice?: Choice; readonly photo?: Blob }): Conversation {
+  const parts: MessagePart[] = [...(photo ? [PHOTO] : []), ...(text ? [{ type: 'text' as const, text }] : [])];
+  const message: Message = { messageId: clientMessageId, role: 'user', state: 'complete', parts, ...(choice ? { choice } : {}), ...(photo ? { photo } : {}) };
   // Another request takes the place of a change still to be confirmed.
   const others = withCards(choice ? chosen(conversation, choice) : conversation, 'superseded').messages.filter((other) => other.messageId !== clientMessageId && other.refuses !== clientMessageId);
   return { ...conversation, messages: [...others, message], activity: THINKING };
@@ -259,6 +276,15 @@ export function cut(conversation: Conversation): Conversation {
   return withoutActivity({ ...conversation, messages, outdated: true });
 }
 
+/** The service has no photo to give, and its own ids: the ones still here go back to the last requests that had one, in order. */
+function withPhotos(stored: readonly Message[], shown: readonly Message[]): readonly Message[] {
+  const photos = shown.filter(hasPhoto).map((message) => message.photo);
+  return stored.toReversed().map((message) => {
+    const photo = hasPhoto(message) ? photos.pop() : undefined;
+    return photo ? { ...message, photo } : message;
+  }).toReversed();
+}
+
 /**
  * What the service keeps, plus what only this screen knows: requests that were not sent or were refused. While the service
  * is still writing the answer that was cut here, nothing changes on the screen.
@@ -267,7 +293,7 @@ export function readAgain(conversation: Conversation, stored: Conversation): Con
   if (stored.messages.some((message) => message.state === 'streaming')) return conversation;
   const refused = new Set(conversation.messages.map((message) => message.refuses));
   const onlyHere = conversation.messages.filter((message) => message.state === 'not_sent' || message.refuses !== undefined || refused.has(message.messageId));
-  return { ...stored, messages: [...stored.messages, ...onlyHere] };
+  return { ...stored, messages: [...withPhotos(stored.messages, conversation.messages.filter((message) => !onlyHere.includes(message))), ...onlyHere] };
 }
 
 /** Parts may be skipped by index (a card between two texts): the gap is held by an unknown part until its own arrives. */

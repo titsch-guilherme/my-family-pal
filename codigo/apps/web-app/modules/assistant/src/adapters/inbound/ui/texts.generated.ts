@@ -3,6 +3,7 @@
 
 export const PT_BR = {
   common: {
+    close: 'Fechar',
     back: 'Voltar',
     loading: 'Carregando…',
     loadError: 'Não foi possível carregar',
@@ -433,6 +434,7 @@ export type Texts = typeof PT_BR;
 
 export const EN_US: Texts = {
   common: {
+    close: 'Close',
     back: 'Back',
     loading: 'Loading…',
     loadError: "Couldn't load",

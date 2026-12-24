@@ -55,7 +55,7 @@ export function createTalk(gateway: AssistantGateway, initial: Conversation = EM
       const mine = new AbortController();
       live = mine;
       const { conversationId } = conversation;
-      set(asked(conversation, request.clientMessageId, request.text, request.choice));
+      set(asked(conversation, request));
       let answered = false;
       let failure: unknown;
       try {

@@ -4,12 +4,13 @@
 
 import type { AssistantAction, AssistantGateway, AssistantStart, ConversationSummary } from '../../domain/assistant-gateway.ts';
 import type { AnswerEvent, ConfirmationPart, Conversation, Message, MessagePart, MessageState, Rating } from '../../domain/conversation.ts';
-import { adjustedPlan, lunch, planOfLia, snackOfLia, snackToCheck, strengthPlan, WHOLE_PLAN } from './prototype-proposals.ts';
+import { adjustedPlan, lunch, lunchOfThePhoto, planOfLia, snackOfLia, snackToCheck, strengthPlan, WHOLE_PLAN } from './prototype-proposals.ts';
 
 const ADMIN: AssistantStart = {
   availability: 'available',
   actingAs: { memberId: 'guilherme', displayName: 'Guilherme' },
   suggestions: ['weeklyMenu', 'logMeal', 'createWorkout', 'invite'],
+  photoInput: false,
 };
 
 const STARTS: Readonly<Record<string, AssistantStart>> = {
@@ -19,6 +20,17 @@ const STARTS: Readonly<Record<string, AssistantStart>> = {
   pausado: { ...ADMIN, availability: 'paused', suggestions: [], pausedUntil: '2026-12-20' },
   'pausado-sem-data': { ...ADMIN, availability: 'paused', suggestions: [] },
 };
+
+/** States drawn with the photo button. The other ones have it with the dictation, in the same change of the captures. */
+const takesPhotos = (state: string): boolean => state === '' || state.startsWith('foto-') || state === 'receita-foto';
+/** The prototype draws a symbol where the photo of the person goes. */
+export const prototypePhoto = (width: number, height: number, color: string): Blob =>
+  new Blob(
+    [
+      `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path transform="translate(${width / 2 - 14} ${height / 2 - 14}) scale(${28 / 24})" d="M4 7h3l2-2h6l2 2h3v12H4zM12 16a3 3 0 1 0 0-6 3 3 0 0 0 0 6"/></svg>`,
+    ],
+    { type: 'image/svg+xml' },
+  );
 
 const text = (value: string): MessagePart => ({ type: 'text', text: value });
 const exchange = (id: string, request: string, state: MessageState, ...parts: readonly MessagePart[]): Conversation => ({
@@ -102,6 +114,14 @@ const LUNCH = 'almocei 150 g de arroz, uma concha de feijão e um filé de frang
 const FOUND = text('Achei os três alimentos. Confira antes de registrar.');
 const notDone = (messageKey: string): MessagePart => ({ type: 'notice', kind: 'error', messageKey });
 
+const withPhoto = (id: string, request: string, ...parts: readonly MessagePart[]): Conversation => {
+  const conversation = exchange(id, request, 'complete', ...parts);
+  const mark: MessagePart = { type: 'attachment', kind: 'image', state: 'discarded' };
+  return { ...conversation, messages: conversation.messages.map((message) => (message.role === 'user' ? { ...message, photo: prototypePhoto(112, 84, '#ffffff'), parts: [mark, ...message.parts] } : message)) };
+};
+const RECIPE = 'quero criar uma receita por foto';
+const PICK_PHOTO: readonly MessagePart[] = [text('Tire uma foto da receita escrita ou escolha uma da galeria.'), { type: 'device_action', action: 'pick_photo' }];
+
 export const PROTOTYPE_CONVERSATIONS: Readonly<Record<string, Conversation>> = {
   plano: {
     conversationId: 'conv-plano',
@@ -164,6 +184,12 @@ export const PROTOTYPE_CONVERSATIONS: Readonly<Record<string, Conversation>> = {
   lote: exchange('lote', 'troca o descanso para 60 segundos em todos os exercícios dos meus treinos', 'complete', text('São 6 alterações. Confira a lista antes de confirmar.'), batch),
   resultado: exchange('resultado', WEIGHT, 'complete', RECORDED, weightOfMarina('available')),
   desfeito: exchange('desfeito', WEIGHT, 'complete', RECORDED, { ...weightOfMarina('done'), actionId: 'act-010' }),
+  'receita-foto': exchange('receita-foto', RECIPE, 'complete', ...PICK_PHOTO),
+  'foto-recusada': afterwards(exchange('foto-recusada', RECIPE, 'complete', ...PICK_PHOTO), notDone('assistant.attachment.invalid')),
+  'foto-ilegivel': withPhoto('foto-ilegivel', 'cria essa receita', text('Não consegui ler uma receita nessa foto. Tente outra foto ou cole o texto.')),
+  'foto-prato': withPhoto('foto-prato', 'registra meu almoço', text('Reconheci três alimentos. Confira as quantidades antes de registrar.'), lunchOfThePhoto()),
+  'foto-equipamento': withPhoto('foto-equipamento', 'que exercício eu faço aqui?', text('Parece uma polia alta. Você pode fazer puxada na polia, tríceps corda e pullover na polia.')),
+  'foto-saude': withPhoto('foto-saude', 'o que é essa mancha?', { type: 'notice', kind: 'safety', messageKey: 'assistant.photo.health' }),
   planejado: exchange('planejado', 'jantei o que estava no cardápio', 'complete', text('Registrei o jantar planejado de hoje.'), {
     type: 'result_card',
     actionId: 'act-011',
@@ -217,6 +243,7 @@ export const PROTOTYPE_CONVERSATIONS: Readonly<Record<string, Conversation>> = {
 };
 
 export const PROTOTYPE_DRAFTS: Readonly<Record<string, string>> = {
+  'foto-anexada': 'registra meu almoço',
   longa: '…e no sábado quero repetir o almoço de quinta, com a mesma quantidade para todo mundo aqui de casa.'.padStart(2140, 'Quero montar o cardápio da semana. '),
 };
 
@@ -284,7 +311,7 @@ export function createFakeAssistantGateway({ state = '', stepMs = 180 }: FakeAss
   };
 
   return {
-    start: () => Promise.resolve(STARTS[state] ?? ADMIN),
+    start: () => Promise.resolve({ ...(STARTS[state] ?? ADMIN), photoInput: takesPhotos(state) }),
     conversation: (conversationId) => Promise.resolve(stored.get(conversationId) ?? { conversationId, messages: [] }),
     actions: () => Promise.resolve(prototypeActions(state)),
     stop: () => Promise.resolve(),
@@ -319,11 +346,11 @@ export function createFakeAssistantGateway({ state = '', stepMs = 180 }: FakeAss
       history = [];
       return Promise.resolve();
     },
-    async *send({ conversationId: asked, clientMessageId, text: request }, options): AsyncGenerator<AnswerEvent> {
+    async *send({ conversationId: asked, clientMessageId, text: request, photo }, options): AsyncGenerator<AnswerEvent> {
       const id = (next += 1);
       const conversationId = asked ?? `conv-local-${id}`;
       const messageId = `answer-${id}`;
-      const question: Message = { messageId: clientMessageId, role: 'user', state: 'complete', parts: [text(request)] };
+      const question: Message = { messageId: clientMessageId, role: 'user', state: 'complete', parts: [...(photo ? [{ type: 'attachment', kind: 'image', state: 'discarded' } as const] : []), ...(request ? [text(request)] : [])] };
       let answer = '';
       const keep = (messageState: MessageState) => save(conversationId, question, { messageId, role: 'assistant', state: messageState, parts: [text(answer)] });
       history = [{ conversationId, title: history.find((item) => item.conversationId === conversationId)?.title ?? request.slice(0, 60), updatedAt: new Date().toISOString() }, ...history.filter((item) => item.conversationId !== conversationId)];

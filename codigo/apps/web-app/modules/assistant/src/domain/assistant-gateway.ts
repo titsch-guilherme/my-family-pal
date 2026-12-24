@@ -7,6 +7,8 @@ export interface AssistantStart {
   readonly actingAs: { readonly memberId: string; readonly displayName: string };
   /** Ids of the suggestions the role allows, in the order to show them (RN-IA-CONVERSA-007). */
   readonly suggestions: readonly string[];
+  /** Whether this person can send photos in this environment (RN-IA-CONVERSA-018). */
+  readonly photoInput: boolean;
 }
 
 export interface ConversationSummary {
@@ -35,7 +37,10 @@ export interface AssistantRequest {
   readonly conversationId?: string;
   /** Same id when sending again: the service answers the same request once. */
   readonly clientMessageId: string;
+  /** Empty only with a photo. */
   readonly text: string;
+  /** Already reduced on the device, without metadata. Sent each time the request is: the service deletes it once read. */
+  readonly photo?: Blob;
   readonly suggestionId?: string;
   /** The touch on a button: `text` is what it says, and only shows on the screen. */
   readonly choice?: Choice;
