@@ -1,0 +1,51 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "04-assistente-ia",
+  "rodada": "2026-12-24-r17",
+  "gerado_em": "2026-12-24T16:59:04",
+  "exportado_em": "2026-12-24T17:00:44Z",
+  "revisor": "Coordenador, por delegação de Guilherme",
+  "comentario_geral": "Aprovado pelo coordenador por delegação do Guilherme (chat do projeto, 2026-12-24 13:38 UTC: \"siga com todas as aprovações por mim\"). A revisar pelo Guilherme (DEC-1006).",
+  "itens": {
+    "RF:RF-IA-FERRAMENTAS-003": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "cd2d58489a2645e3",
+      "tipo": "RF",
+      "id": "RF-IA-FERRAMENTAS-003",
+      "titulo": "Ferramentas espelham commands e queries"
+    },
+    "CAP:catalogo-de-ferramentas": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "01d9c76a92f934b2",
+      "tipo": "CAP",
+      "id": "CAP-IA-FERRAMENTAS",
+      "titulo": "catalogo-de-ferramentas"
+    },
+    "RF:RF-IA-LIMITES-015": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "46d1629164e79812",
+      "tipo": "RF",
+      "id": "RF-IA-LIMITES-015",
+      "titulo": "Limite de tentativas por pedido"
+    },
+    "CAP:conversacao": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "5be9fb7463094720",
+      "tipo": "CAP",
+      "id": "CAP-IA-CONVERSA",
+      "titulo": "conversacao"
+    },
+    "CAP:registro-alimentar": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "63d6492e5339c8be",
+      "tipo": "CAP",
+      "id": "CAP-IA-REGISTRO",
+      "titulo": "registro-alimentar"
+    }
+  }
+}

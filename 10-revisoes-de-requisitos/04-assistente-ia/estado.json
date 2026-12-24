@@ -1392,14 +1392,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "527b028d63285dc9"
+        },
+        {
+          "rodada": "2026-12-24-r17",
+          "data": "2026-12-24",
+          "revisor": "Coordenador, por delegação de Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "cd2d58489a2645e3"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r02",
-      "data": "2026-12-13",
-      "revisor": "Guilherme",
+      "rodada": "2026-12-24-r17",
+      "data": "2026-12-24",
+      "revisor": "Coordenador, por delegação de Guilherme",
       "feedback": "",
-      "hash": "527b028d63285dc9"
+      "hash": "cd2d58489a2645e3"
     },
     "RF:RF-IA-FERRAMENTAS-004": {
       "tipo": "RF",
@@ -1516,14 +1524,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "532ab08e30e3ca2e"
+        },
+        {
+          "rodada": "2026-12-24-r17",
+          "data": "2026-12-24",
+          "revisor": "Coordenador, por delegação de Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "01d9c76a92f934b2"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-24-r14",
+      "rodada": "2026-12-24-r17",
       "data": "2026-12-24",
-      "revisor": "Guilherme",
+      "revisor": "Coordenador, por delegação de Guilherme",
       "feedback": "",
-      "hash": "532ab08e30e3ca2e"
+      "hash": "01d9c76a92f934b2"
     },
     "RF:RF-IA-LIMITES-001": {
       "tipo": "RF",
@@ -1831,14 +1847,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "f28e03ce5dac81c6"
+        },
+        {
+          "rodada": "2026-12-24-r17",
+          "data": "2026-12-24",
+          "revisor": "Coordenador, por delegação de Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "46d1629164e79812"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r02",
-      "data": "2026-12-13",
-      "revisor": "Guilherme",
+      "rodada": "2026-12-24-r17",
+      "data": "2026-12-24",
+      "revisor": "Coordenador, por delegação de Guilherme",
       "feedback": "",
-      "hash": "f28e03ce5dac81c6"
+      "hash": "46d1629164e79812"
     },
     "CAP:confirmacoes-e-limites": {
       "tipo": "CAP",
@@ -2254,14 +2278,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "2380cfda0f4c3618"
+        },
+        {
+          "rodada": "2026-12-24-r17",
+          "data": "2026-12-24",
+          "revisor": "Coordenador, por delegação de Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "5be9fb7463094720"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-14-r07",
-      "data": "2026-12-14",
-      "revisor": "Guilherme",
+      "rodada": "2026-12-24-r17",
+      "data": "2026-12-24",
+      "revisor": "Coordenador, por delegação de Guilherme",
       "feedback": "",
-      "hash": "2380cfda0f4c3618"
+      "hash": "5be9fb7463094720"
     },
     "RF:RF-IA-PLANOS-001": {
       "tipo": "RF",
@@ -2380,14 +2412,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "1df31ec9b1c75afc"
+        },
+        {
+          "rodada": "2026-12-24-r17",
+          "data": "2026-12-24",
+          "revisor": "Coordenador, por delegação de Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "63d6492e5339c8be"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r02",
-      "data": "2026-12-13",
-      "revisor": "Guilherme",
+      "rodada": "2026-12-24-r17",
+      "data": "2026-12-24",
+      "revisor": "Coordenador, por delegação de Guilherme",
       "feedback": "",
-      "hash": "1df31ec9b1c75afc"
+      "hash": "63d6492e5339c8be"
     },
     "COMP:ViewCard": {
       "tipo": "COMP",
@@ -4947,7 +4987,15 @@
       "rodada": "2026-12-24-r17",
       "gerada_em": "2026-12-24T16:59:04",
       "itens": 224,
-      "registrada_em": null
+      "registrada_em": "2026-12-24T17:01:30",
+      "revisor": "Coordenador, por delegação de Guilherme",
+      "aprovados": 5,
+      "rejeitados": 0,
+      "pendentes": 2,
+      "propagado": {
+        "em": "2026-12-24T17:01:30",
+        "confirmado_por": "Coordenador, por delegação de Guilherme (chat do projeto, 2026-12-24 13:38 UTC), 2026-12-24 17:00 UTC; a revisar"
+      }
     }
   ],
   "auditorias": [
