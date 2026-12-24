@@ -50,7 +50,8 @@ function ResultCard({ part, failed, onUndo }: {
             <>
               {path ? (
                 <Link className="mfp-button mfp-button--text mfp-button--sm" to={path}>
-                  {t.assistant.card.open}
+                  {/* A menu is a draft to look over before it is approved. */}
+                  {part.link?.destination === 'nutrition.menu' ? t.assistant.card.review : t.assistant.card.open}
                 </Link>
               ) : null}
               {canUndo ? (
@@ -123,7 +124,8 @@ function RetryButton({ onRetry }: { readonly onRetry: () => void }) {
 
 function Notice({ part, onRetry }: { readonly part: NoticePart; readonly onRetry: (() => void) | undefined }) {
   const { title, body } = noticeText(part);
-  if (part.kind === 'safety') return <Banner tone="warning">{title}</Banner>;
+  // A request of the menu that did not fit: the menu itself was made (RN-IA-CARDAPIO-003).
+  if (part.kind === 'safety' || part.messageKey === 'assistant.menu.notApplied') return <Banner tone="warning">{title}</Banner>;
   return (
     <ChatBubble from="error">
       <p>{body ? <strong>{title}</strong> : title}</p>

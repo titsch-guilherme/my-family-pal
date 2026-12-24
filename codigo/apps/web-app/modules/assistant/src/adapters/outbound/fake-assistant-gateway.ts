@@ -100,6 +100,8 @@ const PLAN = 'monta um treino de força de 4 dias para mim';
 const PLAN_READY = text('Montei um plano de 4 treinos, na ordem A B C D. Veja se faz sentido.');
 const LUNCH = 'almocei 150 g de arroz, uma concha de feijão e um filé de frango grelhado de 120 g';
 const FOUND = text('Achei os três alimentos. Confira antes de registrar.');
+const weekMenu = (actionId: string, title: string, meta: string) =>
+  ({ type: 'result_card', actionId, domain: 'nutrition', title, meta, link: { destination: 'nutrition.menu' } }) as const satisfies MessagePart;
 const notDone = (messageKey: string): MessagePart => ({ type: 'notice', kind: 'error', messageKey });
 
 export const PROTOTYPE_CONVERSATIONS: Readonly<Record<string, Conversation>> = {
@@ -141,6 +143,42 @@ export const PROTOTYPE_CONVERSATIONS: Readonly<Record<string, Conversation>> = {
   'refeicao-dependente': exchange('refeicao-dependente', 'a lia comeu meio sanduíche de queijo no lanche', 'complete', text('Confira o lanche da Lia antes de registrar.'), snackOfLia()),
   'refeicao-registrada': afterwards(exchange('refeicao-registrada', LUNCH, 'complete', FOUND, lunch({ state: 'saved', link: { destination: 'nutrition.diary' } })), text('Almoço registrado no seu diário.')),
   'refeicao-falha': exchange('refeicao-falha', LUNCH, 'complete', FOUND, lunch(), notDone('assistant.proposal.logFailed')),
+  cardapio: exchange(
+    'cardapio',
+    'monta o cardápio da semana que vem sem peixe',
+    'complete',
+    text('Gerei o cardápio de 14 a 20 de dezembro, sem receitas com peixe.'),
+    weekMenu('act-044', 'Cardápio de 14 a 20 dez', 'Rascunho · Pedido aplicado: sem peixes'),
+  ),
+  'cardapio-avisos': exchange(
+    'cardapio-avisos',
+    'monta o cardápio da semana que vem sem peixe e só com receitas de até 15 minutos',
+    'complete',
+    text('Gerei o cardápio, mas um pedido não coube em todos os dias.'),
+    weekMenu('act-045', 'Cardápio de 14 a 20 dez', 'Rascunho · Pedido aplicado: sem peixes'),
+    { type: 'notice', kind: 'error', messageKey: 'assistant.menu.notApplied', params: { detail: 'Jantar de terça e de quinta: nenhuma receita de até 15 minutos' } },
+  ),
+  'cardapio-recusado': exchange(
+    'cardapio-recusado',
+    'monta o cardápio com um jantar mais leve na quarta',
+    'complete',
+    text('Não tenho como aplicar um pedido de jantar mais leve.'),
+    text('Posso tirar um ingrediente, fixar uma receita num dia ou limitar o tempo de preparo.'),
+  ),
+  'limite-tentativas': exchange(
+    'limite-tentativas',
+    'monta o cardápio, a lista de compras e registra o almoço de todo mundo',
+    'failed',
+    weekMenu('act-062', 'Cardápio de 14 a 20 de dezembro', 'Rascunho'),
+    { type: 'notice', kind: 'attempts', messageKey: 'assistant.attempts.title', retry: true },
+  ),
+  // The photo of the request comes with the photos (RF-IA-CONVERSA-014).
+  'proposta-nao-fechou': exchange('proposta-nao-fechou', 'monta um treino com os aparelhos da foto', 'failed', {
+    type: 'notice',
+    kind: 'attempts',
+    messageKey: 'assistant.attempts.proposal',
+    retry: true,
+  }),
   escolha: exchange('escolha', 'comi um iogurte no lanche', 'complete', text('Achei mais de um iogurte no catálogo da família. Qual deles?'), {
     type: 'choice',
     choiceId: 'choice-iogurte',
