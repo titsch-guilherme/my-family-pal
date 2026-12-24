@@ -135,6 +135,8 @@ const KEYS = [
   'preferences.languagePortuguese',
   'preferences.languageSystem',
   'preferences.title',
+  'preferences.training',
+  'preferences.trainingMeta',
   'preferences.units',
   'preferences.unitsBodyMeasures',
   'preferences.unitsBodyWeight',

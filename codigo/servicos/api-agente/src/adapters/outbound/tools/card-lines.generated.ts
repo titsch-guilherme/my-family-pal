@@ -984,6 +984,22 @@ export const TEXTS = {
       "Preferências"
     ]
   },
+  "preferences.training": {
+    "en-US": [
+      "Workout defaults"
+    ],
+    "pt-BR": [
+      "Padrões de treino"
+    ]
+  },
+  "preferences.trainingMeta": {
+    "en-US": [
+      "{sets} × {reps} · {sets} × {seconds} s timed · {rest} rest"
+    ],
+    "pt-BR": [
+      "{sets} × {reps} · {sets} × {seconds} s por tempo · descanso {rest}"
+    ]
+  },
   "preferences.units": {
     "en-US": [
       "Units"

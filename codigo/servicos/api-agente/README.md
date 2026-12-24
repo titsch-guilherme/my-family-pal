@@ -31,7 +31,7 @@ Node 26.14.0, TypeScript 7.0.2 e **Fastify 5.12.8**, arquitetura hexagonal ([ADR
 Ações: `COMMANDS`, em `scripts/generate-tools.ts`, diz quais commands o assistente usa. Cada um tem o seu cartão em `adapters/outbound/tools`: `confirmations.ts` (o que muda, antes do toque) ou `results.ts` (o que mudou, quando o contrato não pede confirmação). Um command sem cartão impede o serviço de subir. Hoje há:
 
 - **Família**: nome, papéis, convites, dependentes, perfis e, das preferências, o idioma e as unidades (`family.ts`).
-- **Saúde**: progresso, avaliação corporal, objetivos, treinos, planos, exercícios próprios e o treino já feito. Um plano inteiro sai como proposta.
+- **Saúde**: progresso, avaliação corporal, objetivos, treinos, planos, exercícios próprios, padrões de treino e o treino já feito. Um plano inteiro sai como proposta.
 - **Alimentação**: diário, metas, dieta e alergias, favoritos, cardápio da semana, alimentos da família e receitas. Gerar o cardápio da semana com pedidos. Uma refeição dita em palavras livres e uma receita por texto saem como propostas.
 
 Quem vê cada ferramenta sai da autorização do contrato: as só de administrador não vão para os outros adultos, e o dependente com conta recebe só as que o contrato abre para ele (`RN-IA-FERRAMENTAS-004`). É uma camada a mais: quem decide é o serviço dono.
@@ -51,6 +51,8 @@ Ação que depende do aparelho sai como botão (`device_action`), e nada acontec
 Em `update_my_preferences`, o modelo escolhe idioma e unidades por nome, e o sistema monta o command: as unidades que a pessoa não citou ficam como estavam. A ordem da navegação, os atalhos do Início, os avisos e o recorde da sequência não são parâmetros (`DEC-1551`).
 
 Na lista de compras (`shopping.ts`), a consulta entrega ao modelo a quantidade já arredondada para cima, como a tela, e só os 50 comprados mais recentes. Se a família ainda não tem a lista (`ready: false`), o sistema manda `PrepareShoppingList` e lê de novo, como a tela faz ao abrir: o modelo não escolhe isso. "Desfazer" existe para um item adicionado e para itens marcados; vários itens adicionados de uma vez não têm, porque o serviço remove um por vez.
+
+`list_my_assistant_actions` ("O que você fez por mim hoje?") é a única consulta do próprio serviço: usa a mesma leitura de `QRY-ListMyAssistantActions`, traz até 50 ações e mostra o botão que abre a tela "Ações do assistente". O modelo recebe o resumo de cada ação, sem ids nem valores de saúde.
 
 Uma lista de alterações conta como uma chamada no limite de 8 do ADR-0063: ela vira um cartão só, e sem isso o lote de até 20 da `RN-IA-LIMITES-013` nunca caberia num pedido.
 

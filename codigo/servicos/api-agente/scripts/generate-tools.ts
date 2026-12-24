@@ -63,6 +63,7 @@ const COMMANDS = new Set([
   'SetFoodAllergens',
   'SetMemberMacroTargets',
   'SetShoppingItemsChecked',
+  'SetTrainingDefaults',
   'SetWorkoutPlan',
   'StartWorkoutSession',
   'UnlinkAccountFromMember',

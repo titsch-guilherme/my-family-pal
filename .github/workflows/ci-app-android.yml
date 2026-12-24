@@ -56,9 +56,11 @@ jobs:
         working-directory: codigo/apps/app-android
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # Corretto, not Temurin: our own runners have no Java 25 and would ask api.adoptium.net, taken offline on 2026-12-24
+      # over a security incident. setup-java checks the SHA-256 that Amazon publishes. Same choice in android-release.yml.
       - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
-          distribution: temurin
+          distribution: corretto
           java-version: '25'
       - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
       # --continue: one failing module does not hide the failures of the others.

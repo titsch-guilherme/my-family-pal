@@ -19,7 +19,7 @@ describe('tools (ADR-0052 §3)', () => {
   });
 
   it('only look things up, have a card or show a button (RN-IA-CONVERSA-011)', () => {
-    const { offeredTo } = createToolCatalog(new ServiceClient('https://api.example.com'));
+    const { offeredTo } = createToolCatalog(new ServiceClient('https://api.example.com'), () => Promise.resolve({ items: [] }));
     const names = offeredTo('admin').map(({ name }) => name);
     expect(names.filter((name) => !/^(get|list|search|lookup|calculate)_/.test(name))).toEqual([
       'add_dependent_member',
@@ -75,6 +75,7 @@ describe('tools (ADR-0052 §3)', () => {
       'set_food_allergens',
       'set_member_macro_targets',
       'set_shopping_items_checked',
+      'set_training_defaults',
       'set_workout_plan',
       'share_invite_again',
       'start_workout_session',
