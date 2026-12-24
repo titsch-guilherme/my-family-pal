@@ -65,6 +65,9 @@ public final class WorkoutsFlow {
     @ObservationIgnored private var writing: Task<Void, Never>?
     /// Treino de onde a sessão veio (para "Atualizar o treino com essas mudanças").
     public var sessionWorkout: Workout?
+    /// O treino mostrado sem começar (RF-SAU-EXECUCAO-001 C05). Enquanto existe, a execução mostra ele, e não a sessão em
+    /// andamento, e nada é guardado.
+    public var preview: WorkoutPreview?
     public var flash: WorkoutsFlash?
     public var language: AppLanguage = .ptBR
     /// Nome da sessão livre ("Treino livre"), do catálogo de textos.
@@ -78,7 +81,7 @@ public final class WorkoutsFlow {
     public var screen: WorkoutsScreen { stack.last ?? .plan }
     public func push(_ s: WorkoutsScreen) { stack.append(s) }
     public func pop() { _ = stack.popLast() }
-    public func reset(to s: WorkoutsScreen? = nil) { stack = s.map { [$0] } ?? [] }
+    public func reset(to s: WorkoutsScreen? = nil) { stack = s.map { [$0] } ?? []; preview = nil }
 
     func write(_ job: @escaping @Sendable () async -> Void) {
         let previous = writing
@@ -91,6 +94,14 @@ public final class WorkoutsFlow {
         await writing?.value
         do { return try await job() } catch { closing = false; throw error }
     }
+}
+
+/// Um treino aberto sem iniciar: a sessão parada, só para mostrar, e o que "Iniciar treino" precisa para começar.
+public struct WorkoutPreview: Sendable {
+    public var session: WorkoutSession
+    let workout: Workout
+    let member: HealthMember
+    let viewer: Viewer
 }
 
 // MARK: - TreinosPlano
@@ -409,6 +420,7 @@ public final class TrainingModel {
         do {
             let s = try await useCases.start(workout: workout, member: member, viewer: viewer, freeName: flow.freeWorkoutName, replacing: replacing)
             sheet = nil
+            flow.preview = nil
             flow.session = s
             flow.sessionWorkout = workout
             flow.push(.session)
@@ -422,8 +434,35 @@ public final class TrainingModel {
         }
     }
 
+    /// Toque num exercício do dia: com o treino em andamento, a sessão nesse exercício (RF-SAU-EXECUCAO-001 C06); senão, o
+    /// treino parado nele, sem iniciar (C05).
+    public func openExercise(_ item: WorkoutItem) async {
+        guard let d = data, let w = selectedDay?.workout, let i = w.items.firstIndex(where: { $0.id == item.id }) else { return }
+        guard var s = await useCases.ongoing(memberId: d.member.id), s.workoutId == w.id else {
+            flow.preview = WorkoutPreview(session: useCases.preview(w, member: d.member, viewer: d.viewer, exercise: i),
+                                          workout: w, member: d.member, viewer: d.viewer)
+            flow.push(.session)
+            return
+        }
+        // A sessão esquecida pergunta antes: ir ao exercício contaria as horas em que ficou aberta (RF-SAU-EXECUCAO-009 C03).
+        if !SessionRules.isForgotten(s, now: useCases.now) {
+            // A sessão pode ter trocado ou acrescentado exercícios: vale o exercício, e não só o lugar dele no treino.
+            let same = s.exercises.indices.filter { s.exercises[$0].exercise.id == item.exercise.id }
+            if let to = same.contains(i) ? i : same.first, to != s.currentIndex {
+                SessionRules.go(&s, to: to)
+                s.lastActivityAt = useCases.now
+                await useCases.persist(s, language: flow.language)
+            }
+        }
+        flow.preview = nil
+        flow.session = s
+        flow.sessionWorkout = w
+        flow.push(.session)
+    }
+
     /// "Continuar a sessão".
     public func resume() async {
+        flow.preview = nil
         guard case .conflict(let s, _)? = sheet else {
             if let s = data?.ongoing ?? offlineSession { flow.session = s; flow.push(.session) }
             return
@@ -634,7 +673,11 @@ public final class ExerciseModel {
 
 @Observable @MainActor
 public final class SessionModel {
-    public enum Sheet: Equatable, Sendable { case menu, history, swap([Exercise]), permission, add }
+    public enum Sheet: Equatable, Sendable {
+        case menu, history, swap([Exercise]), permission, add
+        /// "Iniciar treino" com a sessão de outro treino em andamento.
+        case conflict(WorkoutSession)
+    }
     /// Busca das folhas "Adicionar exercício depois deste" e "Buscar outro exercício" (troca só de hoje).
     public var query = ""
     public private(set) var found: [Exercise] = []
@@ -666,6 +709,13 @@ public final class SessionModel {
         guard !reading else { return }
         reading = true
         defer { reading = false }
+        // Sem iniciar, só o histórico do exercício na tela: é dele que vem a carga da última vez.
+        while let s = flow.preview?.session, let id = s.current?.exercise.id, SessionRules.withoutHistory(s).contains(id) {
+            guard let history = await useCases.history(for: s, exerciseId: id) else { return }
+            guard flow.preview?.session.id == s.id else { break }
+            SessionRules.withHistory(&flow.preview!.session, exerciseId: id, history)
+        }
+        guard !isPreview else { return }
         while let s = session, let id = SessionRules.withoutHistory(s).first {
             guard let history = await useCases.history(for: s, exerciseId: id) else { return }
             mutate(activity: false) { if $0.id == s.id { SessionRules.withHistory(&$0, exerciseId: id, history) } }
@@ -679,7 +729,7 @@ public final class SessionModel {
         mutate(activity: false) { if $0.id == s.id { SessionRules.followSupersets(&$0, of: items) } }
     }
 
-    private var closed: Bool { flow.closing || flow.session == nil }
+    private var closed: Bool { flow.closing || flow.session == nil || isPreview }
 
     /// De volta ao app: o aviso do descanso que já acabou sai e a Live Activity fica como a sessão está.
     public func becameActive() async {
@@ -689,13 +739,54 @@ public final class SessionModel {
         await followWorkout()
     }
 
-    public var session: WorkoutSession? { flow.session }
+    public var session: WorkoutSession? { flow.preview?.session ?? flow.session }
+    /// O treino está só à mostra: sem relógio e sem nada para registrar (RF-SAU-EXECUCAO-001 C05).
+    public var isPreview: Bool { flow.preview != nil }
+    private var starting = false
+
+    /// "Iniciar treino" do treino à mostra: começa no primeiro exercício. Com outra sessão em andamento, pergunta.
+    public func startWorkout(replacing: Bool = false) async {
+        guard let p = flow.preview, !starting else { return }
+        starting = true
+        defer { starting = false }
+        do {
+            let s = try await useCases.start(workout: p.workout, member: p.member, viewer: p.viewer, freeName: flow.freeWorkoutName, replacing: replacing)
+            show(s, workout: p.workout)
+        } catch let e as WorkoutsError where e.kind == .conflict {
+            if let open = await useCases.ongoing(memberId: p.member.id) { sheet = .conflict(open) }
+        } catch {}
+        if !isPreview { await loadMembers() }
+    }
+
+    /// "Descartar e começar outra".
+    public func discardAndStart() async {
+        guard case .conflict(let open)? = sheet else { return }
+        sheet = nil
+        _ = try? await flow.close { await useCases.discard(open) }
+        await startWorkout(replacing: true)
+    }
+
+    /// "Continuar a sessão": a que está em andamento, de outro treino.
+    public func continueOpen() async {
+        guard case .conflict(let open)? = sheet else { return }
+        show(open, workout: nil)
+        await loadMembers()
+    }
+
+    private func show(_ s: WorkoutSession, workout: Workout?) {
+        sheet = nil
+        flow.session = s
+        flow.sessionWorkout = workout
+        flow.preview = nil
+        fieldsOf = nil
+        syncFields()
+    }
     public var now: Date { useCases.now }
 
     /// Mudança na sessão: guarda no aparelho e atualiza a Live Activity.
     /// `activity`: foi a pessoa quem mudou (conta para a sessão esquecida).
     private func mutate(activity: Bool = true, _ change: (inout WorkoutSession) -> Void) {
-        guard !flow.closing, let before = flow.session else { return }
+        guard !isPreview, !flow.closing, let before = flow.session else { return }
         var s = before
         change(&s)
         if activity { s.lastActivityAt = now } else if s == before { return }
@@ -872,19 +963,24 @@ public final class SessionModel {
         guard let s = session else { return 0 }
         return Int(SessionPause.elapsed(s, at: isForgotten ? s.lastActivityAt : now))
     }
-    public func go(to index: Int) { mutate { SessionRules.go(&$0, to: index) } }
+    public func go(to index: Int) {
+        guard isPreview else { return mutate { SessionRules.go(&$0, to: index) } }
+        SessionRules.go(&flow.preview!.session, to: index)
+        Task { await readHistories() }
+    }
     /// "Exercício anterior", "Próximo exercício" e o deslizar (RF-SAU-EXECUCAO-005 C05); depois do último, o resumo.
     public var canGoPrevious: Bool { (session?.currentIndex ?? 0) > 0 }
     public func goPrevious() { guard let i = session?.currentIndex, i > 0 else { return }; go(to: i - 1); fieldsOf = nil; syncFields() }
     public var isLastExercise: Bool { session.map { $0.currentIndex >= $0.exercises.count - 1 } ?? true }
     public func goNext() {
         guard let s = session, !s.exercises.isEmpty else { return }
-        if isLastExercise { finish(); return }
+        if isLastExercise { if !isPreview { finish() }; return }
         go(to: s.currentIndex + 1); fieldsOf = nil; syncFields()
     }
     /// O botão principal do rodapé: com tudo feito, ou no último exercício já feito, é "Concluir treino" (RF-SAU-EXECUCAO-007 C05).
-    public enum MainAction: Equatable, Sendable { case skipRest, addExercise, finish, nextExercise, logSet }
+    public enum MainAction: Equatable, Sendable { case start, skipRest, addExercise, finish, nextExercise, logSet }
     public var mainAction: MainAction {
+        if isPreview { return .start }
         guard let s = session else { return .addExercise }
         if let r = s.rest, r.remaining(at: now) > 0 { return .skipRest }
         guard let e = s.current else { return .addExercise }
@@ -911,7 +1007,7 @@ public final class SessionModel {
     public func addSet() { mutate { SessionRules.addSet(&$0, exercise: $0.currentIndex) } }
 
     public func removeSet(_ set: Int) {
-        guard let s = flow.session else { return }
+        guard !isPreview, let s = flow.session else { return }
         var copy = s
         guard let value = SessionRules.removeSet(&copy, exercise: s.currentIndex, set: set) else { return }
         removed = (s.currentIndex, set, value)
@@ -968,6 +1064,7 @@ public final class SessionModel {
 
     /// "Concluir treino": vai para o resumo (a confirmação de séries faltando fica no resumo).
     public func finish() {
+        guard !isPreview else { return }
         sheet = nil
         let t = now
         mutate { $0.endedAt = t; $0.rest = nil }
@@ -985,7 +1082,7 @@ public final class SessionModel {
     public var resumeHandled = false
 
     /// Sessão esquecida (6 h sem atividade); o tempo de treino para na última atividade.
-    public var isForgotten: Bool { session.map { SessionRules.isForgotten($0, now: now) } ?? false }
+    public var isForgotten: Bool { isPreview ? false : session.map { SessionRules.isForgotten($0, now: now) } ?? false }
 }
 
 // MARK: - ResumoTreino

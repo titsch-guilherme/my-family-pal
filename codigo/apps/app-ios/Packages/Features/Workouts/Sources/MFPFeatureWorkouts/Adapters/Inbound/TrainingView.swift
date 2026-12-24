@@ -565,6 +565,21 @@ public struct TrainingView: View {
 
     private func art(_ e: Exercise) -> some View { LibraryView.art(e, size: 52, icon: 28) }
 
+    private func open(_ item: WorkoutItem) { Task { await model.openExercise(item) } }
+
+    private func exerciseText(_ item: WorkoutItem) -> some View {
+        HStack(spacing: 10) {
+            art(item.exercise)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(item.exercise.name(Fmt.language)).font(MfpFont.sans(15, .subheadline, .bold)).foregroundStyle(MfpColor.textPrimary)
+                    .mfpLineHeight(1.3, size: 15)
+                Text(Fmt.target(item.sets)).font(MfpFont.sans(14, .subheadline)).monospacedDigit().foregroundStyle(MfpColor.textSecondary)
+                    .mfpLineHeight(1.35, size: 14)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+        }
+    }
+
     private func exerciseRow(_ item: WorkoutItem, handle: Bool, lifted: Bool = false, drag: (Int, Int, (Int, Int) -> Void)? = nil) -> some View {
         HStack(spacing: 10) {
             if handle || drag != nil {
@@ -578,14 +593,18 @@ public struct TrainingView: View {
                     icon.accessibilityHidden(true)
                 }
             }
-            art(item.exercise)
-            VStack(alignment: .leading, spacing: 2) {
-                Text(item.exercise.name(Fmt.language)).font(MfpFont.sans(15, .subheadline, .bold)).foregroundStyle(MfpColor.textPrimary)
-                    .mfpLineHeight(1.3, size: 15)
-                Text(Fmt.target(item.sets)).font(MfpFont.sans(14, .subheadline)).monospacedDigit().foregroundStyle(MfpColor.textSecondary)
-                    .mfpLineHeight(1.35, size: 14)
+            // O toque no exercício abre a execução nele, sem iniciar o treino (RF-SAU-EXECUCAO-001 C05 e C06); editando, não.
+            if editing == nil {
+                // Um toque, e não um Button: o Button tomaria o "tocar e segurar" que move o superset (RF-SAU-TREINO-012).
+                exerciseText(item)
+                    .contentShape(.rect)
+                    .simultaneousGesture(TapGesture().onEnded { open(item) })
+                    .accessibilityElement(children: .combine)
+                    .accessibilityAddTraits(.isButton)
+                    .accessibilityAction { open(item) }
+            } else {
+                exerciseText(item)
             }
-            .frame(maxWidth: .infinity, alignment: .leading)
             Button { model.sheet = .actions(itemId: item.id) } label: { MfpStrokeIcon(HealthGlyph.more) }
                 .buttonStyle(.mfpIcon())
                 .accessibilityLabel(T.workoutsExerciseActions(item.exercise.name(Fmt.language)))

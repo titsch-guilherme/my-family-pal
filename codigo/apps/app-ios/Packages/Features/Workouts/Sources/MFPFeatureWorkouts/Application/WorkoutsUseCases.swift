@@ -277,6 +277,15 @@ public struct WorkoutsUseCases: Sendable {
         return s
     }
 
+    /// O treino antes de começar (RF-SAU-EXECUCAO-001 C05): as séries e os alvos, sem guardar nada no aparelho.
+    public func preview(_ workout: Workout, member: HealthMember, viewer: Viewer, exercise: Int) -> WorkoutSession {
+        var s = SessionRules.start(id: "preview-\(workout.id)", workout: workout, memberId: member.id, recordedBy: viewer.memberId, at: now,
+                                   freeName: "", history: [:])
+        s.member = .init(name: member.name, dependent: member.isDependent)
+        SessionRules.go(&s, to: exercise)
+        return s
+    }
+
     /// Guarda a sessão no aparelho a cada mudança (RN-SAU-EXECUCAO-010) e atualiza a Live Activity.
     public func persist(_ s: WorkoutSession, language: AppLanguage) async {
         guard await !closed.contains(s.id) else { return }

@@ -259,13 +259,14 @@ public struct MfpSetRow: View {
     let reps: String
     let hint: String?
     let recordLabel: String?
-    let checkLabel: String
+    /// `nil`: nothing to log in this row, as in a workout not started yet (RF-SAU-EXECUCAO-001 C05).
+    let checkLabel: String?
     let loadLabel: String
     let repsLabel: String
     let onCheck: () -> Void
     let editor: Editor?
     public init(index: Int, state: State, load: String?, reps: String, hint: String? = nil, recordLabel: String? = nil,
-                checkLabel: String, loadLabel: String = "", repsLabel: String = "", editor: Editor? = nil, onCheck: @escaping () -> Void) {
+                checkLabel: String?, loadLabel: String = "", repsLabel: String = "", editor: Editor? = nil, onCheck: @escaping () -> Void) {
         self.index = index; self.state = state; self.load = load; self.reps = reps; self.hint = hint; self.recordLabel = recordLabel
         self.checkLabel = checkLabel; self.loadLabel = loadLabel; self.repsLabel = repsLabel; self.onCheck = onCheck; self.editor = editor
     }
@@ -275,16 +276,20 @@ public struct MfpSetRow: View {
             Text("\(index)").font(MfpFont.sans(15, .subheadline, .bold)).foregroundStyle(MfpColor.textPrimary).frame(width: 44, alignment: .leading)
             if let load { cell(load, hint: hint, label: loadLabel, record: nil, field: .load) }
             cell(reps, hint: nil, label: repsLabel, record: recordLabel, field: .reps)
-            Button(action: onCheck) {
-                MfpStrokeIcon(MfpGlyph.check, size: 22)
-                    .foregroundStyle(state == .done ? MfpColor.successFg : state == .current ? MfpColor.actionPrimaryBg : MfpColor.textDisabled)
-                    .frame(width: 44, height: 44)
-                    .background(state == .done ? MfpColor.successBg : .clear, in: .circle)
-                    .overlay { if state != .done { Circle().strokeBorder(state == .current ? MfpColor.actionPrimaryBg : MfpColor.borderStrong, lineWidth: 1.5) } }
+            if let checkLabel {
+                Button(action: onCheck) {
+                    MfpStrokeIcon(MfpGlyph.check, size: 22)
+                        .foregroundStyle(state == .done ? MfpColor.successFg : state == .current ? MfpColor.actionPrimaryBg : MfpColor.textDisabled)
+                        .frame(width: 44, height: 44)
+                        .background(state == .done ? MfpColor.successBg : .clear, in: .circle)
+                        .overlay { if state != .done { Circle().strokeBorder(state == .current ? MfpColor.actionPrimaryBg : MfpColor.borderStrong, lineWidth: 1.5) } }
+                }
+                .buttonStyle(.plain)
+                .frame(width: 48)
+                .accessibilityLabel(checkLabel)
+            } else {
+                Color.clear.frame(width: 48, height: 1).accessibilityHidden(true)
             }
-            .buttonStyle(.plain)
-            .frame(width: 48)
-            .accessibilityLabel(checkLabel)
         }
         .padding(.horizontal, MfpSpace.s4)
         .frame(minHeight: 56)

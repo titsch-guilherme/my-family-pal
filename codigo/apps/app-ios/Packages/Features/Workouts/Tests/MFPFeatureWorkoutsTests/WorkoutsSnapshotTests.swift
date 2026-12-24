@@ -376,6 +376,15 @@ import UIKit
         try await gravarSessao("execucao-treino-ultimo", w, f)
     }
 
+    @Test("[RF-SAU-EXECUCAO-001] execucao-treino-nao-iniciado")
+    func execucaoNaoIniciado() async throws {
+        let w = await World()
+        let t = await plano(w)
+        t.tab = .day(try #require(t.data?.days.first { $0.workout?.id == "w-pull1" }).position)
+        await t.openExercise(try #require(t.selectedDay?.workout?.items[3]))
+        try await gravarSessao("execucao-treino-nao-iniciado", w, t.flow)
+    }
+
     @Test("[RF-SAU-EXECUCAO-011] execucao-treino-pausado")
     func execucaoPausado() async throws {
         let w = await World()
