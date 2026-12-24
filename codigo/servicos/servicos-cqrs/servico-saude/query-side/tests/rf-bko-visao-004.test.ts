@@ -61,7 +61,7 @@ const setup = async () => {
 const hiddenFor = (memberId: string) => ({ hidden: true, reveal: { command: 'CMD-AdminRevealSensitiveData', memberId } });
 
 describe('member data of the health module', () => {
-  it('[RF-BKO-VISAO-004] C02 hides every health item, and says how to reveal them', async () => {
+  it('[RF-BKO-VISAO-004] C02 C03 hides every health item, and says how to reveal them', async () => {
     const { ask, trail, logs } = await setup();
     const { status, body, values } = await ask();
     expect(status).toBe(200);

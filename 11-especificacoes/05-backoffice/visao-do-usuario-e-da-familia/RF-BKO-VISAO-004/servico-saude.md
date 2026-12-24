@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-BKO-VISAO-004-servico-saude
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
-responsavel: 
+responsavel: Implementar busca e fichas do backoffice
 rf: RF-BKO-VISAO-004
 componente: servico-saude
 deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/visao-do-usuario-e-da-familia/historias-de-usuario, 10-revisoes-de-requisitos/05-backoffice]
 afeta: [servico-saude]
 base: b37248208a5b1e74
-atualizado: 2026-12-23
+atualizado: 2026-12-24
 ---
 
 # RF-BKO-VISAO-004 · servico-saude — Dados do membro em cada módulo
@@ -106,3 +106,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 |---|---|---|
 | 2026-12-23 | criada | gerada a partir do RF aprovado |
 | 2026-12-23 | base alterada | Cenário `Dados de saúde escondidos` (dcc7f10c→bc5a81b3); Cenário `Saúde e exercícios` (a6f37a2d→1cb2a732) |
+| 2026-12-24 | status a fazer → em implementação | Implementar busca e fichas do backoffice |
