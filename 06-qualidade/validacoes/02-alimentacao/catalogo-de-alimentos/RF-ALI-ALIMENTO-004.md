@@ -76,7 +76,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|
 | E1 | 2026-12-13 | `eba8eb4e` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#67; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 | E2 | 2026-12-13 | `f9f47d5f` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#67; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
-| E3 | 2026-12-24 | `e7d1a53c` | Local (Vitest) | passou | corte do nome da cópia que preserva a parte que diz qual é o alimento (DEC-1562 revista); command-side do `servico-alimentacao`, 311 testes, na nuvem |
+| E3 | 2026-12-24 | `e7d1a53c` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#640: corte do nome da cópia que preserva a parte que diz qual é o alimento (DEC-1562 revista); command-side do `servico-alimentacao`, 311 testes, na nuvem |
 
 ## 3. RNF verificados junto
 
