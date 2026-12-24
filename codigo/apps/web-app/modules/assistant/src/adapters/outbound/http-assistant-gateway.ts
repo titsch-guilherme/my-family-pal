@@ -1,5 +1,6 @@
 // api-agente over HTTP (contracts in codigo/contratos/agent). The routes are `/agent/v1/...`, apart from the `/api` ones.
 
+import type { CommandAccepted } from '@mfp/contracts';
 import { isHttpError, newIdempotencyKey, type StreamingHttpClient } from '@mfp/web-networking';
 import { ConversationGoneError, NotInFamilyError, type AssistantAction, type AssistantGateway, type AssistantStart, type ConversationSummary } from '../../domain/assistant-gateway.ts';
 import type { AnswerEvent, Conversation, Message, MessagePart, Resolution } from '../../domain/conversation.ts';
@@ -34,8 +35,8 @@ const readable = (error: unknown): unknown => (isProblem(error, 'conversation-no
 
 export function createHttpAssistantGateway(http: StreamingHttpClient, upload: typeof globalThis.fetch = (input, init) => globalThis.fetch(input, init)): AssistantGateway {
   const command = async <T = unknown>(name: string, body: Readonly<Record<string, string | number | boolean>>): Promise<T> => {
-    const { data } = await http.request<T>({ method: 'POST', path: `${PATH}/commands/${name}`, body, idempotencyKey: newIdempotencyKey() });
-    return data;
+    const { data } = await http.request<CommandAccepted<T>>({ method: 'POST', path: `${PATH}/commands/${name}`, body, idempotencyKey: newIdempotencyKey() });
+    return (data?.result ?? {}) as T;
   };
 
   const everyPage = async <T>(name: string, options?: { readonly signal?: AbortSignal }): Promise<readonly T[]> => {
