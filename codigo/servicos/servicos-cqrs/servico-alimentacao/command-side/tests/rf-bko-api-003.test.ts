@@ -37,7 +37,7 @@ describe('management of the weekly menu of a family', () => {
     expect(status, JSON.stringify(body)).toBe(200);
     const dinner = mealOf(h, WEDNESDAY, 'dinner')!;
     expect(dinner.recipe.name).toBe(SOPA);
-    // Dinner is 30% of 2,400 kcal: the servings follow the target, as in the app (RF-ALI-CARDAPIO-004 C01).
+    // Dinner is 30% of 2,400 kcal: the servings follow the target, as in the app.
     expect(dinner.servings.find((s: { memberId: string }) => s.memberId === MEMBERS.guilherme).servings).toBe(2.5);
     expect(menuOf(h)).toMatchObject({ status: 'approved', changes: [{ by: 'mfp-team', date: WEDNESDAY, meal: 'dinner' }] });
     // The timeline of the family is written from this event.
