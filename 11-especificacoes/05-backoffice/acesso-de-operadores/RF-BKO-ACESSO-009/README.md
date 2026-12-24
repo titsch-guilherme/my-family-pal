@@ -11,14 +11,14 @@ atualizado: 2026-12-24
 
 _Gerado por `11-especificacoes/_ferramentas/especificacao.py`; não edite à mão._
 
-Requisito: [RF-BKO-ACESSO-009](../../../../01-requisitos-funcionais/05-backoffice/capacidades/acesso-de-operadores/historias-de-usuario/README.md#rf-bko-acesso-009--operador-de-teste-só-em-dev) · capacidade `acesso-de-operadores` · revisão: aprovado em 2026-12-24-r14 · registro de validação: `06-qualidade/validacoes/05-backoffice/acesso-de-operadores/RF-BKO-ACESSO-009.md`
+Requisito: [RF-BKO-ACESSO-009](../../../../01-requisitos-funcionais/05-backoffice/capacidades/acesso-de-operadores/historias-de-usuario/README.md#rf-bko-acesso-009--operador-de-teste-só-em-dev) · capacidade `acesso-de-operadores` · revisão: aprovado em 2026-12-24-r15 · registro de validação: `06-qualidade/validacoes/05-backoffice/acesso-de-operadores/RF-BKO-ACESSO-009.md`
 
 ## Specs por componente
 
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
-| `servico-backoffice` | [servico-backoffice.md](servico-backoffice.md) | a atualizar | bloqueada |
-| `web-admin-app` | [web-admin-app.md](web-admin-app.md) | a fazer | bloqueada |
+| `servico-backoffice` | [servico-backoffice.md](servico-backoffice.md) | a atualizar | pronta |
+| `web-admin-app` | [web-admin-app.md](web-admin-app.md) | a fazer | pronta |
 
 ## Contratos (costura entre componentes)
 
