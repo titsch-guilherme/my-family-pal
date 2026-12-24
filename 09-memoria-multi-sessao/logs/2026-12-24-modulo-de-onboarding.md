@@ -1,5 +1,6 @@
 ---
 status: ativo
+resumo: "Módulo de onboarding: requisitos, ADR-0091 e protótipo animado (módulo 09)"
 ---
 # 2026-12-24: Módulo de onboarding (09)
 
