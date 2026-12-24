@@ -1,9 +1,9 @@
 {
   "modulo": "05-backoffice",
-  "sha": "4f0b5a44",
-  "data": "2026-12-24T15:47:06",
+  "sha": "d8d0e98d6",
+  "data": "2026-12-24T19:10:49",
   "pronto": false,
-  "bloqueios": 2,
+  "bloqueios": 15,
   "secoes": [
     {
       "chave": "requisitos",
@@ -17,14 +17,14 @@
       "titulo": "Protótipos: auditoria do gabarito (controles nativos, tamanho zero, vazamento, classes, estados)",
       "bloqueios": [],
       "avisos": [],
-      "resumo": "384 renderizações em 9 telas"
+      "resumo": "396 renderizações em 9 telas"
     },
     {
       "chave": "consistencia",
       "titulo": "Protótipos: consistência entre tamanhos, estados e telas da capacidade",
       "bloqueios": [],
       "avisos": [],
-      "resumo": "384 células em 9 telas"
+      "resumo": "396 células em 9 telas"
     },
     {
       "chave": "textos",
@@ -57,7 +57,22 @@
     {
       "chave": "dados",
       "titulo": "Dados de exemplo do módulo, válidos contra o contrato",
-      "bloqueios": [],
+      "bloqueios": [
+        "AdminGetFamily[ficha].result: falta o campo obrigatório `hasActiveAdmin`",
+        "AdminGetFamily[ficha].result.members[0]: falta o campo obrigatório `accountStatus`",
+        "AdminGetFamily[ficha].result.members[1]: falta o campo obrigatório `accountStatus`",
+        "AdminGetFamily[ficha].result.members[2]: falta o campo obrigatório `accountStatus`",
+        "AdminGetFamily[ficha].result.members[3]: falta o campo obrigatório `accountStatus`",
+        "AdminGetFamily[ficha].result.members[4]: falta o campo obrigatório `accountStatus`",
+        "AdminGetFamily[bloqueada].result: falta o campo obrigatório `hasActiveAdmin`",
+        "AdminGetFamily[bloqueada].result.members[0]: falta o campo obrigatório `accountStatus`",
+        "AdminGetFamily[bloqueada].result.members[1]: falta o campo obrigatório `accountStatus`",
+        "AdminGetFamily[bloqueada].result.members[2]: falta o campo obrigatório `accountStatus`",
+        "AdminGetFamily[bloqueada].result.members[3]: falta o campo obrigatório `accountStatus`",
+        "AdminGetFamily[bloqueada].result.members[4]: falta o campo obrigatório `accountStatus`",
+        "AdminGetFamily[promovida].result: falta o campo obrigatório `hasActiveAdmin`",
+        "AdminGetFamily[promovida].result.members[0]: falta o campo obrigatório `accountStatus`"
+      ],
       "avisos": [],
       "resumo": "21 de 21 consultas com resposta de exemplo"
     },
@@ -79,7 +94,6 @@
       "chave": "divergencias",
       "titulo": "Nenhuma divergência aberta",
       "bloqueios": [
-        "divergência DIV-1460 (aberta): `RF-BKO-MCP-005` C03 (\"com motivo e confirma\"), `RN-BKO-MCP-004` e DEC-181 pedem duas etap",
         "divergência DIV-1461 (aberta): `RN-BKO-MCP-006` limita as listas a 100 itens por chamada, com cursor; `AdminListAssistant"
       ],
       "avisos": [],

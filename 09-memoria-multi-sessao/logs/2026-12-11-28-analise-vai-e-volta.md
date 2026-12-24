@@ -6,6 +6,7 @@ data: 2026-12-11
 executado_por: agente (Claude Code)
 pedido: 98-prompt/2026-12-11-002-analise-vai-e-volta.md
 atualizado: 2026-12-11
+resumo: "Análise do vai e volta na implementação dos módulos 01 e 06: 14 atritos, propostas de skills, requisitos, specs por stack e operação; épico EP-22 (BKL-002 a BKL-017) no backlog"
 ---
 
 # Iteração 28 — Análise do vai e volta nos módulos 01 e 06

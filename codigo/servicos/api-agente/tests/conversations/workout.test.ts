@@ -91,7 +91,7 @@ describe('starting', () => {
     expect(await sessions()).toMatchObject([{ status: 'in_progress', workoutName: 'Puxar 1' }]);
     // The panel of the app shows it: no card.
     expect(partsOf(events)).toEqual([]);
-    expect(answered().data).toEqual({ workout: 'Puxar 1', exercises: 2, first: { name: 'Remada curvada com barra', sets: 2, reps: 10, loadKg: 30 } });
+    expect(answered().data).toEqual({ workout: 'Puxar 1', exercises: 2, first: { name: 'Remada curvada com barra', sets: 2, reps: 10, load: '30 kg' } });
     expect((await world.actionsOf(guilherme)).items).toMatchObject([{ summary: 'Iniciar treino: Puxar 1', outcome: 'done' }]);
   });
 
@@ -148,7 +148,21 @@ describe('logging a set', () => {
     model.add(call('log_workout_set', { reps: 8 }), say('Usei os 32,5 kg do painel.'));
     const { events } = await say1('fiz 8', panel({ suggestedWeightKg: 32.5 }));
     expect(cardOf(events)).toMatchObject({ title: 'Série 1 registrada', meta: 'Remada curvada com barra · 32,5 kg × 8' });
-    expect(answered().data).toMatchObject({ reps: 8, loadKg: 32.5, takenFromPanel: ['loadKg'] });
+    expect(answered().data).toMatchObject({ reps: 8, load: '32,5 kg', takenFromPanel: ['load'] });
+  });
+
+  it('shows the load in the unit of the person, and keeps it in kg', async () => {
+    await world.onScreen(PEOPLE.guilherme, 'family', 'UpdateMyPreferences', { familyId: undefined, units: { value: { bodyWeight: 'lb', bodyMeasures: 'in', trainingLoad: 'lb', food: 'us' }, updatedAt: '2026-12-08T12:00:00.000Z' } });
+    model.add(call('log_workout_set', { reps: 10, loadKg: 61.23 }), say('Registrei 135 lb.'));
+    const { events } = await say1('fiz 10 com 135', panel());
+    expect(JSON.parse(model.requests[0]?.context.split('\n\n')[0] ?? '')).toMatchObject({ units: { trainingLoad: 'lb' } });
+    expect(cardOf(events)).toMatchObject({ meta: 'Remada curvada com barra · 135 lb × 10' });
+    expect(answered().data).toMatchObject({ load: '135 lb' });
+    expect(await setsOf()).toMatchObject([{ reps: 10, loadKg: 61.23, done: true }, {}]);
+    model.add(call('finish_workout_session'));
+    const { pendingActionId } = cardOf((await say1('terminei', panel({ revision: 2, setIndex: 1 }))).events);
+    await world.touch(pendingActionId, 'confirm', guilherme);
+    expect(JSON.stringify(await world.read(conversationOf(events), guilherme))).not.toMatch(/\d kg/);
   });
 
   it('shows the values, and keeps them out of the record of actions', async () => {

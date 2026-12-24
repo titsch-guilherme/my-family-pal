@@ -7,7 +7,7 @@ rf: RF-ALI-ALIMENTO-004
 componente: app-android
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-alimentos/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [app-android]
-base: 424445a58dd1648a
+base: c5807148b0644df2
 atualizado: 2026-12-24
 ---
 
@@ -153,6 +153,7 @@ Variante no código: parâmetro `variant`/`size` do composable (enum na ficha do
 | Captura | Tela e estado | Tamanhos | Observação |
 |---|---|---|---|
 | `alimentos-adicionado` | Alimentos `adicionado` | compact | — |
+| `alimentos-ja-na-familia` | Alimentos `adicionado` | compact | só evidência, sem nota |
 
 **Fluxos:** [03-meta-restricoes-e-catalogo](../../../../05-design/fluxos/3-aprovado/alimentacao/03-meta-restricoes-e-catalogo/README.md).
 
@@ -225,7 +226,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Já adicionado` | `99808c9aa627dd40` |
 | Cenário | `Porção inválida` | `e0da64935906f0ac` |
 | RN | `RN-ALI-ALIMENTO-003` | `2b266d82b74ae8ac` |
-| Contrato | `codigo/contratos/nutrition/commands/AddFoodToFamilyCatalog.v1.json` | `ac34e0a11b4b42c1` |
+| Contrato | `codigo/contratos/nutrition/commands/AddFoodToFamilyCatalog.v1.json` | `c0a34c6246897d96` |
 | Contrato | `codigo/contratos/nutrition/events/FoodCreated.v1.json` | `7b697268b624609c` |
 | Tela | `alimentacao/Alimentos` | `91b890bb4722a9e5` |
 | Componente | `ActionDock` | `d67f7589857e9fd0` |
@@ -272,5 +273,6 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-18 | base alterada | Tela `alimentacao/Alimentos` (97108a75→3b040308) |
 | 2026-12-18 | base alterada | Tela `alimentacao/Alimentos` (3b040308→63c41b70) |
 | 2026-12-22 | base alterada | Componente `Chip` (e8dd6477→7b4bc821); Tela `alimentacao/Alimentos` (63c41b70→10d63832) |
+| 2026-12-23 | base alterada | Contrato `codigo/contratos/nutrition/commands/AddFoodToFamilyCatalog.v1.json` (ac34e0a1→c0a34c62) |
 | 2026-12-24 | base alterada | Componente `Snackbar` (40edabe7→4043294f); Tela `alimentacao/Alimentos` (10d63832→41d26bc3) |
 | 2026-12-24 | base alterada | Tela `alimentacao/Alimentos` (41d26bc3→91b890bb) |

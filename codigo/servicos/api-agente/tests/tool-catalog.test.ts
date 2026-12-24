@@ -85,6 +85,7 @@ describe('tools (ADR-0052 §3)', () => {
       'update_progress_entry',
       'update_recipe',
       'update_workout',
+      'ask_to_choose',
     ]);
     expect(offeredTo('dependent').length).toBeLessThan(names.length);
     const ofMembers = new Set(offeredTo('member').map(({ name }) => name));

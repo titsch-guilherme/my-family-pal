@@ -25,7 +25,7 @@ Pilhas: `mfp-dev-dns` (zona do subdomínio), `-data` (chave KMS), `-messaging` (
 | Parâmetro | Valor |
 |---|---|
 | Região | **`us-east-1`**, única para todos os ambientes, inclusive o edge (CloudFront, ACM, WAF) ([ADR-0002](../../03-arquitetura/01-sistema/02-decisoes-adr/0002-regiao-aws-primaria.md), PQ-067); o schema de `envs/` rejeita outra região |
-| Orçamento (AWS Budgets) | `dev` **US$ 20/mês**, `prod` **US$ 50/mês** (PQ-068, RNF-CUSTOS-009), valor em `envs/<ambiente>.ts` (`budget.monthlyUsd`); o Budget de cada conta é criado pela app `org` na `mfp-management`, com alertas em 50%, 80% e 100% do real e 100% do previsto (RNF-CUSTOS-003) |
+| Orçamento (AWS Budgets) | `dev` **US$ 40/mês**, `prod` **US$ 50/mês** (PQ-068, RNF-CUSTOS-009), valor em `envs/<ambiente>.ts` (`budget.monthlyUsd`); o Budget de cada conta é criado pela app `org` na `mfp-management`, com alertas em 50%, 80% e 100% do real e 100% do previsto (RNF-CUSTOS-003) |
 | Tela de login | `auth.loginPages` em `envs/*.ts`: `managed` em `dev`, `classic` em `prod` até o responsável aprovar a troca (`DEC-947`) |
 | `dev` restrito | `auth.restrictToAllowlist: true` em `envs/dev.ts` (gatilho Pre sign-up + allowlist no SSM, PQ-073); WAF com allowlist de IP opcional |
 
@@ -37,7 +37,7 @@ A documentação completa (princípios, configuração por ambiente, bootstrap, 
 |---|---|---|---|
 | `org` | `mfp-org-structure` | gerenciamento | OUs e contas-membro (importadas, sempre retidas) |
 | `org` | `mfp-org-identity` | gerenciamento | Permission sets `ReadOnly`, `Developer`, `PlatformAdmin`, `SecurityAudit`, `BreakGlass` (1 h), `Billing` e as atribuições do administrador (as que existem são importadas) |
-| `org` | `mfp-org-billing` | gerenciamento | Budgets `mfp-dev-mensal` (US$ 20) e `mfp-prod-mensal` (US$ 50) e o Cost Anomaly Detection (US$ 5 e 40%), importados |
+| `org` | `mfp-org-billing` | gerenciamento | Budgets `mfp-dev-mensal` (US$ 40) e `mfp-prod-mensal` (US$ 50) e o Cost Anomaly Detection (US$ 5 e 40%), importados |
 | `org` | `mfp-org-services` | gerenciamento | Tipos de política (SCP, RCP, tag), acesso confiável de CloudTrail, GuardDuty, Access Analyzer, IAM e Identity Center, `mfp-security` como administradora delegada, gestão centralizada de root, StackSets da organização |
 | `org` | `mfp-org-guardrails` | gerenciamento | SCPs, RCPs e tag policy de `contas-e-isolamento` §2, anexadas conforme `guardrails.stage` (`detached` → `nonprod` → `all`; hoje `detached`) |
 | `org` | `mfp-org-baseline` | gerenciamento | StackSets `mfp-cdk-bootstrap` (security, shared, prod; a dev já tinha bootstrap manual) e `mfp-baseline` (OIDC do GitHub, `mfp-ci-plan`, `mfp-ci-deploy`, S3 Block Public Access da conta, encaminhamento de alarmes) em todas as contas-membro |
