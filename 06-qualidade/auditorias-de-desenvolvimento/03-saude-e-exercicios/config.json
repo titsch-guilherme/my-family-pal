@@ -357,6 +357,22 @@
       "decisao": "DEC-656",
       "gatilho": "PR do som do fim do descanso (RF-SAU-EXECUCAO-014)",
       "motivo": "O menu do exercício no iPhone ainda não tem a linha \"Som do fim do descanso\", que entra com o PR do som (DEC-653); as capturas do menu voltam a ser cobradas nele."
+    },
+    {
+      "rf": "RF-SAU-EXERCICIO-003",
+      "componentes": [
+        "app-android"
+      ],
+      "casos": [
+        "C05"
+      ],
+      "verificacoes": [
+        "casos",
+        "criterios"
+      ],
+      "decisao": "DEC-1580",
+      "gatilho": "PR do relógio da série no Android (RF-SAU-EXECUCAO-016)",
+      "motivo": "Criar exercício por tempo (C05) entrou com a r35 e não tem código no Android; entra com o relógio da série (aprovado pelo Guilherme em 2026-12-24 14:50 UTC)."
     }
   ],
   "contrato": "health",
