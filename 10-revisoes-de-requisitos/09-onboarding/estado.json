@@ -1,11 +1,10 @@
 {
   "modulo": "09-onboarding",
-  "atualizado": "2026-12-24T04:01:57",
   "itens": {},
   "rodadas": [
     {
       "rodada": "2026-12-24-r01",
-      "gerada_em": "2026-12-24T04:01:56",
+      "gerada_em": "2026-12-24T04:04:10",
       "itens": 52,
       "registrada_em": null
     }
@@ -13,7 +12,7 @@
   "auditorias": [
     {
       "data": "2026-12-24",
-      "gerado_em": "2026-12-24T04:01:56",
+      "gerado_em": "2026-12-24T04:04:10",
       "total_rf": 13,
       "prontos": 0,
       "percentual": 0.0,

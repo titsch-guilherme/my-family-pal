@@ -6,8 +6,7 @@ Cada RF implementado ganha um registro em
 `06-qualidade/validacoes/rnf/<RNF-ID>.md`). O registro é a casa da prova de que o
 código atende o requisito: lista cada cenário Gherkin (critério), o teste que o
 cobre, as execuções (SHA, onde rodou, resultado) e onde está a evidência (run da
-CI ou PR com os anexos, ADR-0036 §7). A matriz de `06-qualidade/rastreabilidade`
-só aponta para ele.
+CI ou PR com os anexos, ADR-0036 §7).
 
 O registro guarda também a **base validada**: o hash de cada artefato que a
 validação cobriu (texto da história, cada cenário, regras de negócio, telas,
@@ -23,14 +22,14 @@ Uso (a partir da raiz do repositório; só biblioteca padrão, Python 3.9+):
         [--reexecutados C01,C05|todos] [--sem-impacto "C02: só muda a cor do botão; C03: ..."]
     python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py impacto [<modulo>|todos]
     python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py verificar [<modulo>|todos] [--estrito]
-    python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py indice [<modulo>|todos] [--matriz]
+    python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py indice [<modulo>|todos]
 
 `verificar` sai com código 1 se houver erro (pode virar passo do `ci-docs`); com
 `--estrito` (portão G3, release), registro a revalidar também é erro.
 `--estrito-no-pr <base>` (CI e `gate` do PR, DEC-933), só é erro o registro a revalidar dos RFs que o PR muda:
 seção da história, linha de regra de negócio que cita o RF ou o próprio registro. Os outros continuam aviso.
-`indice` reescreve o README de cada módulo em `validacoes/` e, com `--matriz`,
-a coluna "Teste" da matriz de rastreabilidade.
+`indice` gera o README de cada módulo em `validacoes/`, que fica fora do git (DEC-1360): com `gerar_indices.py`,
+de `07-devops/ci-cd/_ferramentas`, todos os índices do repositório saem de uma vez.
 
 Os RFs, histórias, cenários, telas, componentes e fluxos são lidos pelo mesmo
 coletor das revisões (`10-revisoes-de-requisitos/_ferramentas/revisao_requisitos.py`),
@@ -55,8 +54,6 @@ REVISAO_PY = "10-revisoes-de-requisitos/_ferramentas/revisao_requisitos.py"
 
 # Status de teste (mesma escala da matriz; 06-qualidade/README.md, regra 2)
 STATUS = ["não iniciado", "em andamento", "automatizado", "verificado em dev", "verificado em prod", "regrediu"]
-SIGLA_STATUS = {"não iniciado": "NI", "em andamento": "EA", "automatizado": "AUT",
-                "verificado em dev": "DEV", "verificado em prod": "PROD", "regrediu": "REG"}
 STATUS_PROVADOS = ("automatizado", "verificado em dev", "verificado em prod")
 RESULTADOS_OK = ("passou",)
 ONDE_VALIDOS = ("CI", "Local", "dev", "prod")
@@ -862,16 +859,14 @@ def cmd_verificar(a) -> None:
         for w in avisos:
             print(f"    aviso: {w}")
         n_err += len(erros)
-    # RF marcado como implementado/testado na matriz sem registro
+    # RF marcado como implementado sem registro
     for mod in alvo_modulos(a.modulo):
         inv = inventario(mod)
         tem = {os.path.basename(p)[:-3] for p in registros_do_modulo(mod)}
         for rid in inv["rfs"]:
-            linha = (inv.get("matriz") or {}).get(rid) or {}
-            teste = str(linha.get("teste", "") if isinstance(linha, dict) else "")
             st_doc = inv["itens"][f"RF:{rid}"]["status_doc"]
-            if (st_doc == "implementado" or (teste and teste not in ("NI", "—"))) and rid not in tem:
-                print(f"[ERRO] {rid}: status '{st_doc}' / matriz '{teste or '?'}' sem registro de validação")
+            if st_doc == "implementado" and rid not in tem:
+                print(f"[ERRO] {rid}: status '{st_doc}' sem registro de validação")
                 n_err += 1
     print(f"\n{len(regs)} registro(s), {n_err} erro(s).")
     sys.exit(1 if n_err else 0)
@@ -898,22 +893,13 @@ def cmd_impacto(a) -> None:
         print("Nenhum registro de validação afetado.")
 
 
-def celula_matriz(r: dict) -> str:
-    sig = SIGLA_STATUS.get(r["status"], r["status"])
-    link = os.path.relpath(r["caminho"], os.path.dirname(MATRIZ))
-    extra = f" ⚠ revalidar ({len(r['revalidar'])})" if r["revalidar"] else ""
-    return f"{sig} {r['cobertos']}/{r['total']}{extra} ([registro]({link}))"
-
-
 def cmd_indice(a) -> None:
-    celulas: dict[str, str] = {}
     for mod in alvo_modulos(a.modulo):
         inv = inventario(mod)
         resumos = {}
         for p in registros_do_modulo(mod):
             _, _, r = checar_registro(p)
             resumos[r["rid"]] = r
-            celulas[r["rid"]] = celula_matriz(r)
         linhas = []
         for cap in inv["caps"]:
             linhas.append(f"\n### `{cap}`\n")
@@ -938,27 +924,14 @@ def cmd_indice(a) -> None:
             "status: rascunho\n"
             f"deriva_de: [{rr.PASTA_RF}/{mod}, {PASTA_VAL}/README.md]\n"
             f"afeta: [{MATRIZ}]\n"
-            f"atualizado: {hoje()}\n"
             "---\n\n"
             f"# Validações — {inv['titulo']}\n\n"
-            "Índice **gerado** por `validacao.py indice` (não edite à mão). Um registro por RF, "
+            "Índice **gerado** por `validacao.py indice`, fora do git (DEC-1360). Um registro por RF, "
             f"na pasta da capacidade. Formato e processo: [`06-qualidade/validacoes`](../README.md).\n\n"
             f"Registros: {n} de {len(inv['rfs'])} RFs; a revalidar: {n_rev}.\n"
         )
         escrever(f"{PASTA_VAL}/{mod}/README.md", cabec + "\n".join(linhas) + "\n")
         print(f"{PASTA_VAL}/{mod}/README.md")
-    if a.matriz and celulas:
-        txt = rr.ler(MATRIZ)
-        out = []
-        for linha in txt.splitlines():
-            m = re.match(r"^\|\s*(RF-[A-Z]+-[A-Z]+-\d{3})\s*\|", linha)
-            if m and m.group(1) in celulas:
-                cs = rr.celulas(linha)
-                cs[-1] = celulas[m.group(1)]
-                linha = "| " + " | ".join(cs) + " |"
-            out.append(linha)
-        escrever(MATRIZ, "\n".join(out) + ("\n" if txt.endswith("\n") else ""))
-        print(f"{MATRIZ} (coluna Teste de {len(celulas)} RF)")
 
 
 def main() -> None:
@@ -988,9 +961,9 @@ def main() -> None:
     s.add_argument("--estrito-no-pr", dest="estrito_no_pr", metavar="BASE",
                    help="só os RFs que o PR muda desde BASE: a revalidar é erro (CI e gate, DEC-933)")
     s.set_defaults(f=cmd_verificar)
-    s = sub.add_parser("indice", help="regera o índice de cada módulo (e a coluna Teste da matriz com --matriz)")
+    s = sub.add_parser("indice", help="gera o índice de cada módulo (fora do git)")
     s.add_argument("modulo", nargs="?", default="todos")
-    s.add_argument("--matriz", action="store_true")
+    s.add_argument("--matriz", action="store_true", help=argparse.SUPPRESS)   # specs written before DEC-1360 still cite it; no effect
     s.set_defaults(f=cmd_indice)
     a = ap.parse_args()
     a.f(a)

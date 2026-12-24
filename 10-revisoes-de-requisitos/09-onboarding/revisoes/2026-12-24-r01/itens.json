@@ -1,7 +1,7 @@
 {
   "modulo": "09-onboarding",
   "rodada": "2026-12-24-r01",
-  "gerado_em": "2026-12-24T04:01:56",
+  "gerado_em": "2026-12-24T04:04:10",
   "itens": {
     "MOD:09-onboarding": {
       "tipo": "MOD",
@@ -143,7 +143,7 @@
       "tipo": "CAP",
       "id": "CAP-ONB-MODULOS",
       "titulo": "apresentacao-dos-modulos",
-      "hash": "9ad35057b2d8ef6c",
+      "hash": "9cc8835237e8a99b",
       "status_doc": "proposto",
       "resolvido": ""
     },
