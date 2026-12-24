@@ -247,17 +247,17 @@ fun MfpCheckboxCard(
  * touch area is 44 dp. `radio` makes it one choice of a group, drawn round: selecting it never unselects.
  */
 @Composable
-fun MfpCheckboxMark(checked: Boolean, label: String, onCheckedChange: (Boolean) -> Unit, modifier: Modifier = Modifier, radio: Boolean = false) {
+fun MfpCheckboxMark(checked: Boolean, label: String, onCheckedChange: (Boolean) -> Unit, modifier: Modifier = Modifier, radio: Boolean = false, enabled: Boolean = true) {
     Box(
         modifier
             .size(44.dp)
             .then(
-                if (radio) Modifier.selectable(checked, role = Role.RadioButton, onClick = { onCheckedChange(true) })
-                else Modifier.toggleable(checked, role = Role.Checkbox, onValueChange = onCheckedChange),
+                if (radio) Modifier.selectable(checked, enabled = enabled, role = Role.RadioButton, onClick = { onCheckedChange(true) })
+                else Modifier.toggleable(checked, enabled = enabled, role = Role.Checkbox, onValueChange = onCheckedChange),
             )
             .semantics { contentDescription = label },
         contentAlignment = Alignment.Center,
-    ) { MfpCheckboxBox(checked, enabled = true, shape = if (radio) CircleShape else RoundedCornerShape(7.dp)) }
+    ) { MfpCheckboxBox(checked, enabled, shape = if (radio) CircleShape else RoundedCornerShape(7.dp)) }
 }
 
 /** mfp-checkbox__box: 24 dp, 2 dp `border-control` border, radius 7, `bg-surface`; checked fills with the primary action. */
@@ -381,6 +381,8 @@ fun MfpField(
      * field (surface and control border), not as the dimmed read-only one.
      */
     select: Boolean = false,
+    /** Capital letters the keyboard offers in a text field; by default one per word (names) or per sentence (long text). */
+    capitalization: KeyboardCapitalization? = null,
 ) {
     val c = MfpTheme.colors
     val dimmed = readOnly && !select
@@ -430,8 +432,8 @@ fun MfpField(
                 MfpFieldKind.Decimal -> KeyboardOptions(keyboardType = KeyboardType.Decimal)
                 MfpFieldKind.Email -> KeyboardOptions(keyboardType = KeyboardType.Email)
                 MfpFieldKind.Search -> KeyboardOptions(keyboardType = KeyboardType.Text)
-                MfpFieldKind.Text -> KeyboardOptions(capitalization = KeyboardCapitalization.Words)
-                MfpFieldKind.LongText -> KeyboardOptions(capitalization = KeyboardCapitalization.Sentences)
+                MfpFieldKind.Text -> KeyboardOptions(capitalization = capitalization ?: KeyboardCapitalization.Words)
+                MfpFieldKind.LongText -> KeyboardOptions(capitalization = capitalization ?: KeyboardCapitalization.Sentences)
             }.copy(imeAction = imeAction),
             keyboardActions = if (onSubmit == null) KeyboardActions.Default else KeyboardActions(
                 onDone = { onSubmit() },

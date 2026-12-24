@@ -295,6 +295,8 @@ fun MfpListItem(
     overline: String? = null,
     compact: Boolean = false,
     divided: Boolean = false,
+    /** `false` dims the item and its [onClick] does nothing (mfp-list-item:disabled). */
+    enabled: Boolean = true,
 ) {
     val c = MfpTheme.colors
     val shape = RoundedCornerShape(16.dp)
@@ -310,7 +312,7 @@ fun MfpListItem(
             .fillMaxWidth()
             .heightIn(min = if (compact) 48.dp else 64.dp)
             .then(container)
-            .then(if (onClick != null) Modifier.clickable(role = Role.Button, onClick = onClick) else Modifier)
+            .then(if (onClick != null) Modifier.clickable(enabled = enabled, role = Role.Button, onClick = onClick) else Modifier)
             .semantics(mergeDescendants = true) { if (selected) stateDescription = "selecionado" }
             // The bordered item reserves its 1 dp border as CSS does (border-box); the divided row has none.
             .padding(horizontal = if (divided) 14.dp else 15.dp, vertical = (if (compact) 6.dp else 10.dp) + (if (divided) 0.dp else 1.dp)),
@@ -320,7 +322,7 @@ fun MfpListItem(
         leading?.invoke()
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             if (overline != null) Text(overline, style = MaterialTheme.typography.labelSmall, color = c.textSecondary)
-            Text(title, style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.Bold, lineHeight = 20.8.sp), maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(title, style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.Bold, lineHeight = 20.8.sp), color = if (enabled) Color.Unspecified else c.textDisabled, maxLines = 1, overflow = TextOverflow.Ellipsis)
             if (meta != null) Text(meta, style = MaterialTheme.typography.bodySmall.copy(fontSize = 13.sp, lineHeight = 18.2.sp, fontWeight = FontWeight.Normal), color = c.textSecondary)
         }
         if (trailing != null || chevron) {

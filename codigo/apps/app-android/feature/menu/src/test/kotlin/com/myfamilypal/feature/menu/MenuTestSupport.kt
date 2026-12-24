@@ -7,6 +7,9 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.focus.FocusManager
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
@@ -20,13 +23,17 @@ import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performImeAction
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextReplacement
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.unit.dp
 import com.myfamilypal.core.designsystem.theme.MfpTheme
 import com.myfamilypal.core.navigation.LocalMfpNavigator
 import com.myfamilypal.core.navigation.MfpNavigator
 import com.myfamilypal.core.navigation.MfpRoute
+import com.myfamilypal.core.networking.FixedConnectivity
 import com.myfamilypal.feature.menu.adapters.inbound.MenuChanges
 import com.myfamilypal.feature.menu.adapters.inbound.MenuMealRoute
 import com.myfamilypal.feature.menu.adapters.inbound.MenuMealViewModel
@@ -34,17 +41,24 @@ import com.myfamilypal.feature.menu.adapters.inbound.MenuRoute
 import com.myfamilypal.feature.menu.adapters.inbound.MenuTodayRoute
 import com.myfamilypal.feature.menu.adapters.inbound.MenuTodayViewModel
 import com.myfamilypal.feature.menu.adapters.inbound.MenuWeekViewModel
+import com.myfamilypal.feature.menu.adapters.inbound.ShoppingRoute
+import com.myfamilypal.feature.menu.adapters.inbound.ShoppingViewModel
 import com.myfamilypal.feature.menu.application.MenuUseCases
+import com.myfamilypal.feature.menu.application.ShoppingUseCases
 import com.myfamilypal.feature.menu.domain.MenuClock
 import com.myfamilypal.feature.menu.domain.MenuGateway
 import com.myfamilypal.feature.menu.domain.MenuMeal
 import com.myfamilypal.feature.menu.domain.Meal
+import com.myfamilypal.feature.menu.domain.ShoppingSnapshot
+import com.myfamilypal.feature.menu.domain.ShoppingSnapshots
 import com.myfamilypal.feature.menu.fake.FAKE_MENU_TODAY
 import com.myfamilypal.feature.menu.fake.FakeMenuGateway
 import com.myfamilypal.feature.menu.fake.FakeMenuPersona
 import com.myfamilypal.feature.menu.fake.FakeMenuState
 import java.time.Duration
 import java.time.LocalDate
+import java.time.LocalDateTime
+import java.time.ZoneId
 import kotlinx.coroutines.runBlocking
 import org.junit.Rule
 import org.junit.runner.RunWith
@@ -73,15 +87,30 @@ val NEXT_WEEK: LocalDate = LocalDate.of(2026, 12, 14)
 class MenuWorld(persona: FakeMenuPersona = FakeMenuPersona.Adult, service: (MenuGateway) -> MenuGateway = { it }) {
     val state = FakeMenuState(persona)
     val gateway = FakeMenuGateway(state)
-    val useCases = MenuUseCases(service(gateway), MenuClock { FAKE_MENU_TODAY })
+    private val served = service(gateway)
+    val useCases = MenuUseCases(served, MenuClock { FAKE_MENU_TODAY })
     val changes = MenuChanges()
     val navigator = RecordingNavigator()
+
+    /** The shopping list: the copy on the device, the connection and the clock (9:30, as in the prototype). */
+    val snapshots = MemoryShoppingSnapshots()
+    val connectivity = FixedConnectivity()
+    val shopping = ShoppingUseCases(served, snapshots) { SHOPPING_NOW }
 
     /** The next week generated as a draft (the web's `stateWithDraft`). */
     fun withDraft() = apply { runBlocking { gateway.generateMenu("familia-exemplo", NEXT_WEEK, replaceExisting = false, includeLateSnack = false) } }
 
     fun menu(weekStart: LocalDate) = state.menus[weekStart]
     fun meal(date: LocalDate, meal: Meal): MenuMeal? = state.menus[com.myfamilypal.feature.menu.domain.MenuRules.mondayOf(date)]?.meals?.firstOrNull { it.date == date && it.meal == meal }
+}
+
+val SHOPPING_NOW: Long = LocalDateTime.of(2026, 12, 12, 9, 30).atZone(ZoneId.systemDefault()).toInstant().toEpochMilli()
+
+class MemoryShoppingSnapshots(var stored: ShoppingSnapshot? = null) : ShoppingSnapshots {
+    override suspend fun read() = stored
+    override suspend fun write(snapshot: ShoppingSnapshot) {
+        stored = snapshot
+    }
 }
 
 /** Menu screens rendered on the JVM with Robolectric, in pt-BR and compact, over the example family. */
@@ -100,12 +129,16 @@ class MenuScreens(
 ) {
     private var current by mutableStateOf<(@Composable () -> Unit)?>(null)
     private var started = false
+    private lateinit var focus: FocusManager
 
     fun show(screen: @Composable () -> Unit) {
         current = screen
         if (!started) {
             started = true
-            compose.setContent { CompositionLocalProvider(LocalMfpNavigator provides world.navigator) { frame { key(current) { current?.invoke() } } } }
+            compose.setContent {
+                focus = LocalFocusManager.current
+                CompositionLocalProvider(LocalMfpNavigator provides world.navigator) { frame { key(current) { current?.invoke() } } }
+            }
         }
         idle()
     }
@@ -120,6 +153,43 @@ class MenuScreens(
 
     fun meal(date: LocalDate, meal: Meal) = MenuMealViewModel(world.useCases, world.changes).also { vm -> show { MenuMealRoute(date.toString(), meal.wire, vm) } }
     fun today() = MenuTodayViewModel(world.useCases, world.changes).also { vm -> show { MenuTodayRoute(vm) } }
+
+    fun shopping() = ShoppingViewModel(world.shopping, world.connectivity).also { vm -> show { ShoppingRoute(vm) } }
+
+    private fun shoppingLines(section: String): List<String> =
+        compose.onAllNodesWithContentDescription(section).fetchSemanticsNodes().firstOrNull()?.children.orEmpty()
+            .mapNotNull { row -> row.config.getOrNull(SemanticsProperties.Text)?.joinToString(" · ") { it.text } }
+
+    /** The lines to buy, in order: "Cebola · 2 grandes". */
+    fun toBuy() = shoppingLines("A comprar")
+
+    /** The bought lines, in order; empty while they are collapsed. */
+    fun bought() = shoppingLines("Comprados")
+
+    fun isDisabled(label: String) = compose.onAllNodesWithContentDescription(label)[0].fetchSemanticsNode().config.contains(SemanticsProperties.Disabled)
+    fun isTextDisabled(text: String) = compose.onAllNodesWithText(text)[0].fetchSemanticsNode().config.contains(SemanticsProperties.Disabled)
+
+    /** The keyboard's "Concluído" on a field. */
+    fun submit(label: String) {
+        compose.onAllNodes(hasContentDescription(label) and hasSetTextAction())[0].performImeAction()
+        idle()
+    }
+
+    /** Leaves the field being typed in. */
+    fun leaveField() {
+        compose.runOnIdle { focus.clearFocus() }
+        idle()
+    }
+
+    /** Drags the grip of an item by a number of lines (52 dp each); negative goes up. */
+    fun dragLines(name: String, lines: Int) {
+        compose.onAllNodesWithContentDescription("Mover $name")[0].performTouchInput {
+            down(center)
+            repeat(10) { moveBy(Offset(0f, lines * 52.dp.toPx() / 10)) }
+            up()
+        }
+        idle()
+    }
 
     fun type(label: String, text: String) {
         compose.onAllNodes(hasContentDescription(label, substring = true) and hasSetTextAction())[0].performTextReplacement(text)
