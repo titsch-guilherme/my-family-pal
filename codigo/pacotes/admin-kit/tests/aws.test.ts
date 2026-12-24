@@ -16,11 +16,21 @@ const fakeDynamo = () => {
       const item = input.Item as Input;
       return void items.set(item.PK as string, item);
     }
+    if (constructor.name === 'GetCommand') return { Item: items.get((input.Key as Input).PK as string) };
     const values = input.ExpressionAttributeValues as Record<string, unknown>;
     const pk = (input.Key as Input).PK as string;
     const saved = items.get(pk);
-    const holds = saved && saved.operatorId === values[':operator'] && saved.fingerprint === values[':fingerprint'] && (saved.expiresAt as number) > (values[':now'] as number);
+    const approval = saved?.approval as Input | undefined;
+    const condition = input.ConditionExpression as string;
+    const holds =
+      saved &&
+      saved.operatorId === values[':operator'] &&
+      (!condition.includes(':fingerprint') || saved.fingerprint === values[':fingerprint']) &&
+      (saved.expiresAt as number) > (values[':now'] as number) &&
+      (!condition.includes('attribute_exists(approval)') || approval) &&
+      (!condition.includes('approval.approved = :yes') || approval?.approved === values[':yes']);
     if (!holds) throw Object.assign(new Error('condition'), { name: 'ConditionalCheckFailedException' });
+    if (constructor.name === 'UpdateCommand') return void items.set(pk, { ...saved, approval: { ...approval, approved: true } });
     return items.delete(pk);
   };
   return { client: { send }, sent };
@@ -36,6 +46,21 @@ describe('tables of the management API', () => {
     expect(await store.consume('c1', 'rafa', 'f', later)).toBe(false);
     expect(await store.consume('c1', 'rafa', 'f', START)).toBe(true);
     expect(await store.consume('c1', 'rafa', 'f', START)).toBe(false);
+  });
+
+  it('keeps what the operator approves, for that operator and only while the confirmation is good', async () => {
+    const later = new Date(START.getTime() + 60_000);
+    const store = new DynamoConfirmationStore(fakeDynamo().client, 'control');
+    const approval = { clientId: 'c', operation: 'AdminRemoveMember', target: { type: 'member', id: 'm-1' }, effect: 'x', requestedAt: START, approved: false } as const;
+    await store.save({ id: 'c1', operatorId: 'rafa', fingerprint: 'f', expiresAt: later, approval });
+    await store.save({ id: 'c2', operatorId: 'rafa', fingerprint: 'f', expiresAt: later });
+    expect(await store.find('c1', 'rafa', START)).toEqual({ id: 'c1', operatorId: 'rafa', fingerprint: 'f', expiresAt: later, approval });
+    expect([await store.find('c1', 'bia', START), await store.find('c1', 'rafa', later), await store.find('none', 'rafa', START)]).toEqual([undefined, undefined, undefined]);
+    expect(await store.consume('c1', 'rafa', 'f', START, { approved: true })).toBe(false);
+    expect([await store.approve('c1', 'bia', START), await store.approve('c1', 'rafa', later), await store.approve('c2', 'rafa', START)]).toEqual([false, false, false]);
+    expect(await store.approve('c1', 'rafa', START)).toBe(true);
+    expect((await store.find('c1', 'rafa', START))?.approval?.approved).toBe(true);
+    expect(await store.consume('c1', 'rafa', 'f', START, { approved: true })).toBe(true);
   });
 
   it('only adds to the trail, in the partition of the day, for two years', async () => {

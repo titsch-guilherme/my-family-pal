@@ -111,6 +111,10 @@ export const createQueryHandlers = (views: ReadModelRepository, clock: Clock, li
     if (!user) throw new NotFoundError('The account has not been created yet.', 'account-not-registered');
     const family = user.familyId ? await views.getFamily(user.familyId) : undefined;
     const member = family?.members.find((m) => m.memberId === user.memberId && m.status === 'active');
+    // The account and the family are two documents: the projector re-reads the account on any of its events (the
+    // registration, just before accepting an invite), so it may point to a family that does not list the member yet.
+    // "No family" for the version the client waits for would send who has just joined to "Criar sua família".
+    if (params.minVersion !== undefined && user.familyId && !member) throw new ProjectionBehindError();
     return {
       userId: user.userId,
       displayName: member?.displayName ?? user.displayName,

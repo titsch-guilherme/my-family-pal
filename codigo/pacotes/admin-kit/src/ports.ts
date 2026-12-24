@@ -20,12 +20,32 @@ export interface Confirmation {
   /** Hash of the operation and its parameters. */
   readonly fingerprint: string;
   readonly expiresAt: Date;
+  /** Only of an action an MCP client asked for and that needs the passkey. */
+  readonly approval?: Approval;
+}
+
+/** What the operator reads in the dashboard before approving one action of an MCP client with the passkey (DEC-1460). */
+export interface Approval {
+  readonly clientId: string;
+  readonly operation: string;
+  readonly target: AuditTarget;
+  readonly effect: string;
+  readonly reason?: Reason;
+  readonly requestedAt: Date;
+  readonly approved: boolean;
 }
 
 export interface ConfirmationStore {
   save(confirmation: Confirmation): Promise<void>;
-  /** Spends the confirmation; `false` when it is unknown, expired, already used or of another operator or parameters. */
-  consume(id: string, operatorId: string, fingerprint: string, now: Date): Promise<boolean>;
+  /** `undefined` when it is unknown, expired, already used or of another operator. */
+  find(id: string, operatorId: string, now: Date): Promise<Confirmation | undefined>;
+  /** Approves the action of a confirmation that has an `approval`; `false` when `find` would not give it. */
+  approve(id: string, operatorId: string, now: Date): Promise<boolean>;
+  /**
+   * Spends the confirmation; `false` when it is unknown, expired, already used or of another operator or parameters, or
+   * when `approved` is asked for and it is not.
+   */
+  consume(id: string, operatorId: string, fingerprint: string, now: Date, options?: { readonly approved?: boolean }): Promise<boolean>;
 }
 
 export type Channel = 'web' | 'api' | 'mcp';

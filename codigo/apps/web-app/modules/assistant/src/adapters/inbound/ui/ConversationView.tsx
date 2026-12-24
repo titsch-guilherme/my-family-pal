@@ -11,6 +11,8 @@ import { noticeText, pathOf, statusText } from './labels.ts';
 import { PhotoThumb } from './PhotoThumb.tsx';
 import { ProposalView } from './ProposalView.tsx';
 import { t } from './texts.ts';
+import { useExpired } from './use-expired.ts';
+import { ViewCardView } from './ViewCardView.tsx';
 
 const DOMAIN_ICON: Readonly<Record<ResultCardPart['domain'], string>> = {
   health: 'M3 12h4l2-6 4 12 2-6h6',
@@ -28,7 +30,8 @@ function ResultCard({ part, failed, onUndo }: {
   const undone = undo?.state === 'done';
   // What was undone is no longer there to be opened.
   const path = undone ? undefined : part.link && pathOf(part.link);
-  const canUndo = undo?.state === 'available';
+  const over = useExpired(undo?.until);
+  const canUndo = undo?.state === 'available' && !(undo.until && over);
   // The button goes away: the keyboard focus goes to what took its place.
   const touched = useRef(false);
   const badge = useRef<HTMLSpanElement | null>(null);
@@ -51,7 +54,8 @@ function ResultCard({ part, failed, onUndo }: {
             <>
               {path ? (
                 <Link className="mfp-button mfp-button--text mfp-button--sm" to={path}>
-                  {t.assistant.card.open}
+                  {/* A menu is a draft to look over before it is approved. */}
+                  {part.link?.destination === 'nutrition.menu' ? t.assistant.card.review : t.assistant.card.open}
                 </Link>
               ) : null}
               {canUndo ? (
@@ -125,7 +129,8 @@ function RetryButton({ onRetry }: { readonly onRetry: () => void }) {
 
 function Notice({ part, onRetry }: { readonly part: NoticePart; readonly onRetry: (() => void) | undefined }) {
   const { title, body } = noticeText(part);
-  if (part.kind === 'safety') return <Banner tone="warning">{title}</Banner>;
+  // A request of the menu that did not fit: the menu itself was made (RN-IA-CARDAPIO-003).
+  if (part.kind === 'safety' || part.messageKey === 'assistant.menu.notApplied') return <Banner tone="warning">{title}</Banner>;
   return (
     <ChatBubble from="error">
       <p>{body ? <strong>{title}</strong> : title}</p>
@@ -211,6 +216,10 @@ function AssistantMessage({ message, conversation: { deciding, notUndone }, onCh
       case 'notice':
         close();
         blocks.push(<Notice key={`notice-${index}`} part={part} onRetry={retryOf(part)} />);
+        break;
+      case 'view_card':
+        close();
+        blocks.push(<ViewCardView key={`view-${index}`} part={part} />);
         break;
       case 'proposal': {
         close();

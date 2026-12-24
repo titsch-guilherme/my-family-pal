@@ -115,7 +115,7 @@
             <div class="mfp-card__actions">
               <sc-if value="{{canReveal}}"><button type="button" class="mfp-button mfp-button--secondary" onClick="{{askReveal}}">Revelar dados sensíveis</button></sc-if>
               <sc-if value="{{s.revelado}}"><span class="mfp-badge mfp-badge--warning">Visível até 11:42 (30 min)</span><button type="button" class="mfp-button mfp-button--text" onClick="{{toMembro}}">Esconder agora</button></sc-if>
-              <a class="mfp-button mfp-button--text" href="../FichaUsuario/FichaUsuario.dc.html">Abrir a ficha do usuário</a>
+              <sc-if value="{{sel.conta}}"><a class="mfp-button mfp-button--text" href="../FichaUsuario/FichaUsuario.dc.html">Abrir a ficha do usuário</a></sc-if>
             </div>
           </section>
         </div>
@@ -287,7 +287,7 @@ class Component extends DCLogic {
       canReveal: (papelEf === 'admin' || papelEf === 'suporte') && !rev,
       famAtiva: !blk, famBadge: blk ? bad : ok, famSit: blk ? 'Bloqueada' : 'Ativa',
       admins: s.promovida ? 'Guilherme, Marina' : 'Guilherme', convites: '2 (Pedro: até 19/12/2026; Ana: expirado 05/12/2026)',
-      sel: lia ? { nome: 'Lia', dep: true, depTxt: ' e a marca "dado de dependente"', nota: 'Dependente sem conta. Os dados são cuidados pelos responsáveis.' } : { nome: 'Marina', dep: false, depTxt: '', nota: 'Cardápio e receitas aparecem direto. Dados de saúde ficam ocultos até você revelar com motivo.' },
+      sel: lia ? { nome: 'Lia', dep: true, conta: false, depTxt: ' e a marca "dado de dependente"', nota: 'Dependente sem conta. Os dados são cuidados pelos responsáveis.' } : { nome: 'Marina', dep: false, conta: true, depTxt: '', nota: 'Cardápio e receitas aparecem direto. Dados de saúde ficam ocultos até você revelar com motivo.' },
       uso: comExc ? { pct: '41%', n: 41, teto: 'teto USD 6,00 (exceção até 31/01/2027)', sit: 'Com exceção', badge: info, acao: 'Alterar exceção' }
                   : { pct: '82%', n: 82, teto: 'teto padrão USD 3,00', sit: pausado ? 'Pausado' : 'Disponível', badge: pausado ? wait : ok, acao: 'Definir exceção de teto' },
       askReveal: go('revelar'), doReveal: go('revelado'), toMembro: go(lia ? 'dependente' : 'membro'), toFicha: go('ficha'),

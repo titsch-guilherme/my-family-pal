@@ -5,6 +5,7 @@ import { BrowserRouter, Navigate, useRoutes, type RouteObject } from 'react-rout
 import { hasAnyRole, OperatorAccessProvider } from '../modules/operator-access/index.ts';
 import { UsersFamiliesHostProvider } from '../modules/users-families/index.ts';
 import { ADMIN_MODULES, adminNavEntries, type AdminModuleRegistration } from './admin-modules.ts';
+import { APPROVE_PATH, ApproveActionPage } from './ApproveActionPage.tsx';
 import { AdminLayout } from './AdminLayout.tsx';
 import { OperatorGate, RequireRole, useOperator } from './OperatorGate.tsx';
 import { AuthCallbackPage, CALLBACK_PATH, RequireSession, SIGN_IN_PATH, SignInPage } from './auth-pages.tsx';
@@ -30,6 +31,16 @@ export function createAdminRoutes(modules: readonly AdminModuleRegistration[] = 
   return [
     { path: CALLBACK_PATH, element: <AuthCallbackPage /> },
     { path: SIGN_IN_PATH, element: <SignInPage /> },
+    {
+      path: APPROVE_PATH,
+      element: (
+        <RequireSession>
+          <OperatorGate>
+            <ApproveActionPage />
+          </OperatorGate>
+        </RequireSession>
+      ),
+    },
     {
       element: (
         <RequireSession>

@@ -67,9 +67,21 @@ export class MemoryConfirmationStore implements ConfirmationStore {
     this.#confirmations.set(confirmation.id, confirmation);
   }
 
-  async consume(id: string, operatorId: string, fingerprint: string, now: Date): Promise<boolean> {
+  async find(id: string, operatorId: string, now: Date): Promise<Confirmation | undefined> {
     const saved = this.#confirmations.get(id);
-    const valid = saved?.operatorId === operatorId && saved.fingerprint === fingerprint && saved.expiresAt > now;
+    return saved?.operatorId === operatorId && saved.expiresAt > now ? saved : undefined;
+  }
+
+  async approve(id: string, operatorId: string, now: Date): Promise<boolean> {
+    const saved = await this.find(id, operatorId, now);
+    if (!saved?.approval) return false;
+    await this.save({ ...saved, approval: { ...saved.approval, approved: true } });
+    return true;
+  }
+
+  async consume(id: string, operatorId: string, fingerprint: string, now: Date, { approved = false } = {}): Promise<boolean> {
+    const saved = await this.find(id, operatorId, now);
+    const valid = saved?.fingerprint === fingerprint && (!approved || saved.approval?.approved === true);
     return valid && this.#confirmations.delete(id);
   }
 }

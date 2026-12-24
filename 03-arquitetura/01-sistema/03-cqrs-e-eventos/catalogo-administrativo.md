@@ -59,8 +59,8 @@ Schemas executáveis (JSON Schema 2020-12): `codigo/contratos/<serviço>/admin/{
 ### Espelhos, auditoria e versão
 
 - **Espelho administrativo:** os contratos "espelho de" copiam o corpo (ou os parâmetros e o resultado) do contrato público e acrescentam `reason` e a confirmação; o handler chama o **mesmo caso de uso** do app com a política de operador (ADR-0061 item 2). Por isso as validações, recálculos, códigos de erro e eventos são os do contrato público. A cópia é feita pelo gerador, e `check` acusa divergência.
-- **Auditoria:** todo handler grava o registro de auditoria (`RN-BKO-AUDIT-002`: operador, papel, canal, cliente, operação, alvo, motivo, resultado e código, correlação) no armazenamento imutável da conta de segurança, inclusive leituras e recusas (`RN-BKO-AUDIT-001`). Os registros não levam valores de dado sensível nem o termo de busca.
-- **MCP:** cada contrato tem uma ferramenta (`x-mcp.tool`), com as anotações de leitura e de destrutiva do schema; o servidor filtra a lista pelos papéis do token (`RN-BKO-MCP-002`, `-003`). O teste de paridade compara este catálogo com a lista de ferramentas. Os contratos não são ferramentas do assistente da família (`x-assistant.exposed = false`).
+- **Auditoria:** todo handler grava o registro de auditoria (`RN-BKO-AUDIT-002`: operador, papel, canal, cliente, operação, alvo, motivo, resultado e código, correlação) no armazenamento imutável da conta de segurança, inclusive leituras e recusas (`RN-BKO-AUDIT-001`). Os registros não levam valores de dado sensível. O termo de uma busca fica só na trilha (`RN-BKO-VISAO-001`): nunca nos logs nem na telemetria.
+- **MCP:** cada contrato tem uma ferramenta (`x-mcp.tool`), com as anotações de leitura e de destrutiva do schema; o servidor filtra a lista pelos papéis que `AdminGetMyOperator` devolve, e não pelos do token (`RN-BKO-MCP-002`, `-003`, `DEC-1469`). O teste de paridade compara este catálogo com a lista de ferramentas. Os contratos não são ferramentas do assistente da família (`x-assistant.exposed = false`).
 - **Versão:** mudança incompatível cria `v2` no caminho; a `v1` continua por 90 dias com o cabeçalho `Deprecation` (`RN-BKO-API-005`).
 
 ## Mudanças em relação ao que já estava escrito
@@ -240,6 +240,7 @@ Schemas: [`codigo/contratos/backoffice/admin/`](../../../codigo/contratos/backof
 | `CMD-AdminDeactivateOperator` | Admin da plataforma | `operatorId` | — | duas etapas + passkey | `deactivate_operator` | RF-BKO-ACESSO-006, RF-BKO-ACESSO-004, RF-BKO-MCP-007 |
 | `CMD-AdminResetOperatorFactors` | Admin da plataforma | `operatorId` | — | duas etapas + passkey | `reset_operator_factors` | RF-BKO-ACESSO-008, RF-BKO-ACESSO-004 |
 | `CMD-AdminSignOutEverywhere` | Admin da plataforma, Suporte, Curador, Leitura | — | — | duas etapas | `sign_out_everywhere` | RF-BKO-ACESSO-005 |
+| `CMD-AdminApproveActionRequest` | Admin da plataforma, Suporte, Curador, Leitura | `requestId` | — | nenhuma + passkey | — (só o painel) | RF-BKO-MCP-004, RF-BKO-ACESSO-004 |
 | `CMD-AdminRevokeConnectedClient` | Admin da plataforma, Suporte, Curador, Leitura | `connectionId` | — | duas etapas | `revoke_connected_client` | RF-BKO-MCP-007 |
 | `CMD-AdminExportAuditLog` | Admin da plataforma | `filter` | — | duas etapas | `export_audit_log` | RF-BKO-AUDIT-002, RF-BKO-MCP-006 |
 
@@ -249,6 +250,7 @@ Schemas: [`codigo/contratos/backoffice/admin/`](../../../codigo/contratos/backof
 |---|---|---|---|---|---|---|
 | `QRY-AdminGetMyOperator` | Admin da plataforma, Suporte, Curador, Leitura | — | não | não | `get_my_operator` | RF-BKO-ACESSO-003, RF-BKO-ACESSO-007, RF-BKO-MCP-003 |
 | `QRY-AdminListOperators` | Admin da plataforma | `status`, `cursor` | não | não | `list_operators` | RF-BKO-ACESSO-006 |
+| `QRY-AdminGetActionRequest` | Admin da plataforma, Suporte, Curador, Leitura | `requestId` | não | não | — (só o painel) | RF-BKO-MCP-004, RF-BKO-ACESSO-004 |
 | `QRY-AdminListConnectedClients` | Admin da plataforma, Suporte, Curador, Leitura | `operatorId`, `cursor` | não | não | `list_connected_clients` | RF-BKO-MCP-007 |
 | `QRY-AdminSearchAuditLog` | Admin da plataforma, Suporte, Curador, Leitura | `operatorId`, `targetId`, `operation`, `channel`, `onlyActions`, `from`, `to`, `cursor` | não | não | `search_audit_log` | RF-BKO-AUDIT-002, RF-BKO-AUDIT-001 |
 
