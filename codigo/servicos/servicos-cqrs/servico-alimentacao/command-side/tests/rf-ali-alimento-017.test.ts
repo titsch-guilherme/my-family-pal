@@ -141,7 +141,7 @@ describe('RF-ALI-ALIMENTO-017 Gerar o catálogo inicial de alimentos e aplicá-l
     expect(store.items.get('usda-1')?.data['active']).toBe(true);
   });
 
-  it('[RF-ALI-ALIMENTO-017] C06 a carga não toma o código de barras que o backoffice deu a outro item', async () => {
+  it('RN-BKO-CATBASE-003: a carga não toma o código de barras que o backoffice deu a outro item', async () => {
     const store = new MemoryLoadStore();
     store.items.set('usda-1', { data: { foodId: 'usda-1', name: 'Suco', barcode: '7890000000017', active: true }, origin: 'backoffice', itemHash: itemHash({ x: 1 }) });
     store.barcodes.set('7890000000017', 'usda-1');
