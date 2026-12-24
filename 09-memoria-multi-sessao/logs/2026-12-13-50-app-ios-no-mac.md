@@ -6,6 +6,7 @@ data: 2026-12-13
 executado_por: agente (Claude Code, Mac do responsável, worktree funny-roentgen-aba4dc, branch claude/project-thread-94kq2f)
 pedido: thread "App iOS no Mac" ([prompt](../../98-prompt/2026-12-13-010-app-ios-no-mac.md))
 atualizado: 2026-12-13
+resumo: "App iOS de dev no Mac com Apple ID gratuito"
 ---
 
 # Iteração 50 — App iOS de dev no Mac com Apple ID gratuito

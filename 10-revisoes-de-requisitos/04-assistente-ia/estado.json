@@ -1416,14 +1416,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "527b028d63285dc9"
+        },
+        {
+          "rodada": "2026-12-24-r17",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "cd2d58489a2645e3"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r02",
-      "data": "2026-12-13",
+      "rodada": "2026-12-24-r17",
+      "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "527b028d63285dc9"
+      "hash": "cd2d58489a2645e3"
     },
     "RF:RF-IA-FERRAMENTAS-004": {
       "tipo": "RF",
@@ -1540,14 +1548,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "532ab08e30e3ca2e"
+        },
+        {
+          "rodada": "2026-12-24-r17",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "01d9c76a92f934b2"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-24-r14",
+      "rodada": "2026-12-24-r17",
       "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "532ab08e30e3ca2e"
+      "hash": "01d9c76a92f934b2"
     },
     "RF:RF-IA-LIMITES-001": {
       "tipo": "RF",
@@ -2278,14 +2294,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "2380cfda0f4c3618"
+        },
+        {
+          "rodada": "2026-12-24-r17",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "5be9fb7463094720"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-14-r07",
-      "data": "2026-12-14",
+      "rodada": "2026-12-24-r17",
+      "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "2380cfda0f4c3618"
+      "hash": "5be9fb7463094720"
     },
     "RF:RF-IA-PLANOS-001": {
       "tipo": "RF",
@@ -2404,14 +2428,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "1df31ec9b1c75afc"
+        },
+        {
+          "rodada": "2026-12-24-r17",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "63d6492e5339c8be"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r02",
-      "data": "2026-12-13",
+      "rodada": "2026-12-24-r17",
+      "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "1df31ec9b1c75afc"
+      "hash": "63d6492e5339c8be"
     },
     "COMP:ViewCard": {
       "tipo": "COMP",
@@ -4979,6 +5011,20 @@
       "propagado": {
         "em": "2026-12-24T14:50:48",
         "confirmado_por": "Guilherme, chat do projeto, 2026-12-24 14:50 UTC"
+      }
+    },
+    {
+      "rodada": "2026-12-24-r17",
+      "gerada_em": "2026-12-24T17:06:05",
+      "itens": 224,
+      "registrada_em": "2026-12-24T17:19:30",
+      "revisor": "Guilherme",
+      "aprovados": 4,
+      "rejeitados": 0,
+      "pendentes": 2,
+      "propagado": {
+        "em": "2026-12-24T17:19:30",
+        "confirmado_por": "Guilherme, cartão na thread Revisar as rodadas r14 e r17 do assistente, 2026-12-24 17:19 UTC"
       }
     }
   ],

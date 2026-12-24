@@ -1,6 +1,6 @@
 // Journey 03 — The food diary (module 02, nutrition). Black box against the real dev environment (ADR-0066): an empty
 // test account without a nutrition target creates its family, walks the days of the diary, registers foods from the
-// base catalog (USDA, in English) and quick calories, edits, moves and removes items, marks a favorite, copies a meal
+// base catalog (USDA, names in pt-BR) and quick calories, edits, moves and removes items, marks a favorite, copies a meal
 // from yesterday and reads the nutrients of the day. Nothing is mocked or intercepted.
 //
 // Covers (requirement · case), as the coverage matrix of the module records:
@@ -88,9 +88,9 @@ test('[RF-ALI-DIARIO-001][RF-ALI-DIARIO-002][RF-ALI-DIARIO-003][RF-ALI-DIARIO-00
   await test.step('ontem: registra banana no café da manhã, para copiar depois', async () => {
     await meal(page, 'Café da manhã').getByRole('link', { name: 'Adicionar' }).click();
     await expect(page.getByRole('combobox', { name: 'Refeição' })).toHaveValue(/.+/);
-    await chooseFood(page, 'banana', 'Bananas, raw');
+    await chooseFood(page, 'banana', 'Bananas, cruas');
     await register(page, { amount: 100, unit: 'gramas' });
-    await expect(page.getByRole('status').filter({ hasText: 'Bananas, raw registrado no café da manhã.' })).toBeVisible();
+    await expect(page.getByRole('status').filter({ hasText: 'Bananas, cruas registrado no café da manhã.' })).toBeVisible();
   });
 
   await test.step('escolher a data no calendário e voltar com Hoje (DIARIO-002 C02)', async () => {
@@ -105,7 +105,7 @@ test('[RF-ALI-DIARIO-001][RF-ALI-DIARIO-002][RF-ALI-DIARIO-003][RF-ALI-DIARIO-00
 
   await test.step('registrar com outra medida; quantidade zero ou em branco não registra (DIARIO-003 C02 e C05)', async () => {
     await meal(page, 'Café da manhã').getByRole('link', { name: 'Adicionar' }).click();
-    await chooseFood(page, 'banana', 'Bananas, raw');
+    await chooseFood(page, 'banana', 'Bananas, cruas');
     const registerButton = page.getByRole('button', { name: 'Registrar' });
     await page.getByLabel('Quanto?').fill('0');
     await expect(registerButton).toBeDisabled();
@@ -118,7 +118,7 @@ test('[RF-ALI-DIARIO-001][RF-ALI-DIARIO-002][RF-ALI-DIARIO-003][RF-ALI-DIARIO-00
     await page.getByLabel('Quanto?').fill('80');
     await expect(page.getByRole('region', { name: 'Calorias' })).toContainText('71kcal');
     await registerButton.click();
-    await expect(page.getByRole('status').filter({ hasText: 'Bananas, raw registrado no café da manhã.' })).toBeVisible();
+    await expect(page.getByRole('status').filter({ hasText: 'Bananas, cruas registrado no café da manhã.' })).toBeVisible();
     // After registering, the screen stays on Adicionar alimento with the snackbar.
     await nav(page).getByRole('link', { name: 'Diário' }).click();
   });
@@ -126,12 +126,12 @@ test('[RF-ALI-DIARIO-001][RF-ALI-DIARIO-002][RF-ALI-DIARIO-003][RF-ALI-DIARIO-00
   await test.step('trocar a refeição antes de registrar: o item entra no lanche da tarde (DIARIO-003 C03)', async () => {
     await meal(page, 'Almoço').getByRole('link', { name: 'Adicionar' }).click();
     await page.getByRole('combobox', { name: 'Refeição' }).selectOption({ label: 'Lanche da tarde' });
-    await chooseFood(page, 'yogurt', 'Yogurt, plain, nonfat');
+    await chooseFood(page, 'iogurte natural desnatado', 'Iogurte, natural, desnatado');
     await register(page, { amount: 100, unit: 'gramas' });
     await expect(page.getByRole('region', { name: 'Resumo do dia' })).toContainText('121');
     await nav(page).getByRole('link', { name: 'Diário' }).click();
-    await expect(meal(page, 'Lanche da tarde').getByRole('button', { name: 'Yogurt, plain, nonfat, 100 g, 50 kcal' })).toBeVisible();
-    await expect(meal(page, 'Café da manhã').getByRole('button', { name: 'Bananas, raw, 80 g, 71 kcal' })).toBeVisible();
+    await expect(meal(page, 'Lanche da tarde').getByRole('button', { name: 'Iogurte, natural, desnatado, 100 g, 50 kcal' })).toBeVisible();
+    await expect(meal(page, 'Café da manhã').getByRole('button', { name: 'Bananas, cruas, 80 g, 71 kcal' })).toBeVisible();
     await expect(summary(page)).toContainText('121');
   });
 
@@ -178,49 +178,49 @@ test('[RF-ALI-DIARIO-001][RF-ALI-DIARIO-002][RF-ALI-DIARIO-003][RF-ALI-DIARIO-00
 
   await test.step('editar a quantidade e mover para outra refeição (DIARIO-008 C01 e C02)', async () => {
     await nav(page).getByRole('link', { name: 'Diário' }).click();
-    await itemMenu(page, 'Bananas, raw, 80 g, 71 kcal', /^Alterar quantidade/);
-    const edit = main(page).getByRole('region', { name: 'Bananas, raw' });
+    await itemMenu(page, 'Bananas, cruas, 80 g, 71 kcal', /^Alterar quantidade/);
+    const edit = main(page).getByRole('region', { name: 'Bananas, cruas' });
     await edit.getByLabel('Quantidade').fill('100');
     await expect(edit).toContainText('89kcal');
     await edit.getByRole('combobox', { name: 'Refeição' }).selectOption({ label: 'Jantar' });
     await main(page).getByRole('button', { name: 'Salvar', exact: true }).click();
-    await expect(meal(page, 'Jantar').getByRole('button', { name: 'Bananas, raw, 100 g, 89 kcal' })).toBeVisible();
-    await expect(meal(page, 'Café da manhã').getByRole('button', { name: /^Bananas, raw/ })).toHaveCount(0);
+    await expect(meal(page, 'Jantar').getByRole('button', { name: 'Bananas, cruas, 100 g, 89 kcal' })).toBeVisible();
+    await expect(meal(page, 'Café da manhã').getByRole('button', { name: /^Bananas, cruas/ })).toHaveCount(0);
     await expect(summary(page)).toContainText('389');
   });
 
   await test.step('remover sem confirmação, com Desfazer (DIARIO-008 C03)', async () => {
-    await itemMenu(page, 'Yogurt, plain, nonfat, 100 g, 50 kcal', 'Remover');
+    await itemMenu(page, 'Iogurte, natural, desnatado, 100 g, 50 kcal', 'Remover');
     const undo = page.getByRole('status').filter({ hasText: 'Item removido.' });
     await expect(undo.getByRole('button', { name: 'Desfazer' })).toBeVisible();
-    await expect(meal(page, 'Lanche da tarde').getByRole('button', { name: /^Yogurt/ })).toHaveCount(0);
+    await expect(meal(page, 'Lanche da tarde').getByRole('button', { name: /^Iogurte/ })).toHaveCount(0);
     await undo.getByRole('button', { name: 'Desfazer' }).click();
-    await expect(meal(page, 'Lanche da tarde').getByRole('button', { name: 'Yogurt, plain, nonfat, 100 g, 50 kcal' })).toBeVisible();
-    await itemMenu(page, 'Yogurt, plain, nonfat, 100 g, 50 kcal', 'Remover');
-    await expect(meal(page, 'Lanche da tarde').getByRole('button', { name: /^Yogurt/ })).toHaveCount(0);
+    await expect(meal(page, 'Lanche da tarde').getByRole('button', { name: 'Iogurte, natural, desnatado, 100 g, 50 kcal' })).toBeVisible();
+    await itemMenu(page, 'Iogurte, natural, desnatado, 100 g, 50 kcal', 'Remover');
+    await expect(meal(page, 'Lanche da tarde').getByRole('button', { name: /^Iogurte/ })).toHaveCount(0);
   });
 
   await test.step('favorito vai para a aba Favoritos; Recentes traz a última quantidade (DIARIO-009 C01 e C02)', async () => {
-    await itemMenu(page, 'Bananas, raw, 100 g, 89 kcal', 'Marcar como favorito');
+    await itemMenu(page, 'Bananas, cruas, 100 g, 89 kcal', 'Marcar como favorito');
     await meal(page, 'Café da manhã').getByRole('link', { name: 'Adicionar' }).click();
     await expect(page.getByRole('tab', { name: 'Recentes' })).toHaveAttribute('aria-selected', 'true');
-    await expect(main(page).getByRole('button', { name: /^Bananas, raw 100 g · 89 kcal/ })).toBeVisible();
+    await expect(main(page).getByRole('button', { name: /^Bananas, cruas 100 g · 89 kcal/ })).toBeVisible();
     await page.getByRole('tab', { name: 'Favoritos' }).click();
-    await expect(main(page).getByRole('button', { name: /^Bananas, raw / })).toBeVisible();
+    await expect(main(page).getByRole('button', { name: /^Bananas, cruas / })).toBeVisible();
   });
 
   await test.step('copiar o café da manhã de ontem soma aos itens de hoje (DIARIO-010 C01 e C02)', async () => {
     await nav(page).getByRole('link', { name: 'Diário' }).click();
     await meal(page, 'Café da manhã').getByRole('link', { name: 'Adicionar' }).click();
-    await chooseFood(page, 'yogurt', 'Yogurt, plain, nonfat');
+    await chooseFood(page, 'iogurte natural desnatado', 'Iogurte, natural, desnatado');
     await register(page, { amount: 100, unit: 'gramas' });
     await nav(page).getByRole('link', { name: 'Diário' }).click();
-    await expect(meal(page, 'Café da manhã').getByRole('button', { name: 'Yogurt, plain, nonfat, 100 g, 50 kcal' })).toBeVisible();
+    await expect(meal(page, 'Café da manhã').getByRole('button', { name: 'Iogurte, natural, desnatado, 100 g, 50 kcal' })).toBeVisible();
     await meal(page, 'Café da manhã').getByRole('button', { name: 'Copiar de outro dia' }).click();
     const copy = page.getByRole('dialog', { name: /^Copiar para o café da manhã/ });
     await copy.getByRole('button', { name: /Ontem/ }).click();
-    await expect(meal(page, 'Café da manhã').getByRole('button', { name: 'Bananas, raw, 100 g, 89 kcal' })).toBeVisible();
-    await expect(meal(page, 'Café da manhã').getByRole('button', { name: 'Yogurt, plain, nonfat, 100 g, 50 kcal' })).toBeVisible();
+    await expect(meal(page, 'Café da manhã').getByRole('button', { name: 'Bananas, cruas, 100 g, 89 kcal' })).toBeVisible();
+    await expect(meal(page, 'Café da manhã').getByRole('button', { name: 'Iogurte, natural, desnatado, 100 g, 50 kcal' })).toBeVisible();
     await expect(total(page, 'Café da manhã')).toContainText(/(^|\D)139\s*kcal/);
   });
 });
