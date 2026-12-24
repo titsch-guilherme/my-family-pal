@@ -252,6 +252,13 @@ describe('RF-TAR-QUADRO-007 tasks that do not repeat, or repeat from the complet
     await t.mark('jessica', `${newSeriesId}~2026-12-26+0~jessica`);
     expect(await titles(t, '2026-12-26', 'guilherme')).toEqual(['Trocar: todo']);
   });
+
+  it('[RF-TAR-QUADRO-007] an emptied field is cleared', async () => {
+    const t = await setup();
+    const id = await t.chore('guilherme', { title: 'Lixo', icon: 'trash', description: 'Atrás da geladeira', durationMinutes: 5, date: WED, time: `${WED}T21:00:00.000Z` });
+    expect((await t.update('jessica', id, { icon: null, description: null, durationMinutes: null, time: null })).status).toBe(200);
+    expect(await t.repo.get(FAMILY, 'TASK', id)).toMatchObject({ icon: null, description: null, durationMinutes: null, time: null });
+  });
 });
 
 describe('RF-TAR-QUADRO-007 a task that was already edited (review of PR 557)', () => {
