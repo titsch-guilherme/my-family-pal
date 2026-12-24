@@ -78,6 +78,20 @@ class RfSauExecucao013ScreenTest {
         // 1.008 kg: 3 × 12 × 14 kg por halter, no par.
         x.sees("2.222,3 lb")
     }
+
+    @Test
+    fun `(RF-SAU-EXECUCAO-013) C02 Corrigir a carga no resumo em libras`() {
+        val s: WorkoutSession = x.prepare {
+            var s = sessions.goTo(start(PULL1), pullover)
+            repeat(3) { i -> s = sessions.edit(s, pullover, i, 12, 14.0) }
+            logAll(s, pullover)
+        }
+        x.summary(s)
+        compose.runOnIdle { x.summary.editSet(pullover, 0) }
+        x.type("Série 1 · lb", "135")
+        x.tap("Pronto")
+        x.sees("135 lb × 12")
+    }
 }
 
 /** RF-SAU-EXECUCAO-013 on the plan (TreinosPlano): targets in the unit of whoever sees them, also another member's. */

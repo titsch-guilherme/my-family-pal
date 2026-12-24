@@ -411,7 +411,7 @@
     <string name="summary_title_pending">Workout summary</string>
     <string name="summary_pending_body">%1$s is left. Go back to finish or save as is.</string>
     <string name="summary_save_anyway">Save as is</string>
-    <string name="summary_set_weight">Set %1$s · kg</string>
+    <string name="summary_set_weight">Set %1$s · %2$s</string>
     <string name="summary_edit_done">Done</string>
     <string name="summary_edit_set">Edit set %1$s</string>
 </resources>

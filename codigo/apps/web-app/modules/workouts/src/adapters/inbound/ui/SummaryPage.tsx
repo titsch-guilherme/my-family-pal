@@ -16,7 +16,7 @@ import { muscleName } from '../../../domain/exercises.ts';
 import { doneSets, hasChanges, isDone, missingExercises, perDumbbell, recordSets, roundHalf, sessionChanges, setOneRm, setValues, summarize, totalSetCount, weighted, type ActiveSession, type SessionExercise, type SessionSet } from '../../../domain/session.ts';
 import type { Household, Member, Muscle } from '../../../domain/workouts.ts';
 import { ICON, Icon } from './session-icons.tsx';
-import { storedLoad, useLoadUnit } from './load-unit.ts';
+import { loadUnitLabel, storedLoad, useLoadUnit } from './load-unit.ts';
 import { formatKg, formatLoad, formatNumber, formatRest, formatWeekdayDate, listAnd, parseNumber } from './session-format.ts';
 import { LoadError, Loading, withMember } from './SessionPages.tsx';
 import { keys, settle, shownBy } from './library-common.tsx';
@@ -416,7 +416,7 @@ function EditSet({ exercise, index, load: typedLoad, onDone }: { readonly exerci
   };
   return (
     <form className="mfp-rs-edit" aria-label={t.summary.editSet(index + 1)} onSubmit={submit}>
-      {weighted(exercise) ? <Field label={t.summary.setWeight(index + 1)} inputMode="decimal" enterKeyHint="done" value={load} onChange={(e) => setLoad(e.target.value)} /> : null}
+      {weighted(exercise) ? <Field label={t.summary.setWeight(index + 1, loadUnitLabel())} inputMode="decimal" enterKeyHint="done" value={load} onChange={(e) => setLoad(e.target.value)} /> : null}
       <Field label={t.health.colReps} inputMode="numeric" enterKeyHint="done" value={reps} onChange={(e) => setReps(e.target.value)} />
       <Button type="submit" disabled={!filled}>
         {t.summary.editDone}

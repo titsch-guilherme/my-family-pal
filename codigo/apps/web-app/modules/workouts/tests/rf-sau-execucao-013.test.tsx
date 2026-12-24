@@ -40,6 +40,17 @@ describe('RF-SAU-EXECUCAO-013 Carga na unidade do usuário', () => {
     expect(screen.getAllByText('135').length).toBeGreaterThan(0);
   });
 
+  it('[RF-SAU-EXECUCAO-013] C02 Corrigir a carga no resumo em libras: o campo diz lb e guarda em kg', async () => {
+    await useUnits();
+    const fake = await open('/workouts/session/summary?state=resumo');
+    await heading('Treino concluído');
+    const section = within(screen.getByRole('heading', { name: /Pullover com halter/ }).closest('section')!);
+    fireEvent.click(section.getByRole('button', { name: /^Corrigir a série 1/ }));
+    fireEvent.change(section.getByLabelText('Série 1 · lb'), { target: { value: '135' } });
+    fireEvent.click(section.getByRole('button', { name: 'Pronto' }));
+    await waitFor(() => expect(sessionOf(fake).exercises[3]!.sets[0]).toMatchObject({ loadKg: 61.23 }));
+  });
+
   it('[RF-SAU-EXECUCAO-013] C03 Botões de passo em libras', async () => {
     // 5 lb na barra e na máquina, 2 lb nos halteres; o passo é dado sobre a carga como a tela mostra.
     expect(stepLoad(61.23, 'barbell', 1, 'lb')).toBe(63.5);

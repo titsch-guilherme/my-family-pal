@@ -411,7 +411,7 @@
     <string name="summary_title_pending">Resumo do treino</string>
     <string name="summary_pending_body">Falta %1$s. Volte para terminar ou salve assim.</string>
     <string name="summary_save_anyway">Salvar assim</string>
-    <string name="summary_set_weight">Série %1$s · kg</string>
+    <string name="summary_set_weight">Série %1$s · %2$s</string>
     <string name="summary_edit_done">Pronto</string>
     <string name="summary_edit_set">Corrigir a série %1$s</string>
 </resources>

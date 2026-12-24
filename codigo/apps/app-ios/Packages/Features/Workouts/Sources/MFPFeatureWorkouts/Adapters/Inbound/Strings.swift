@@ -403,7 +403,7 @@ enum T {
     static var summaryTitlePending: String { pick("Resumo do treino", "Workout summary") }
     static func summaryPendingBody(_ exercise: String) -> String { pick("Falta \(exercise). Volte para terminar ou salve assim.", "\(exercise) is left. Go back to finish or save as is.") }
     static var summarySaveAnyway: String { pick("Salvar assim", "Save as is") }
-    static func summarySetWeight(_ n: Int) -> String { pick("Série \(n) · kg", "Set \(n) · kg") }
+    static func summarySetWeight(_ n: Int, _ unit: String) -> String { pick("Série \(n) · \(unit)", "Set \(n) · \(unit)") }
     static var summaryEditDone: String { pick("Pronto", "Done") }
     static func summaryEditSet(_ n: Int) -> String { pick("Corrigir a série \(n)", "Edit set \(n)") }
 }
