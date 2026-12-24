@@ -956,6 +956,12 @@
         "em": "2026-12-24T04:12:54",
         "confirmado_por": "Guilherme, chat do projeto, 2026-12-24 04:12 UTC"
       }
+    },
+    {
+      "rodada": "2026-12-24-r02",
+      "gerada_em": "2026-12-24T13:24:05",
+      "itens": 52,
+      "registrada_em": null
     }
   ],
   "auditorias": [
