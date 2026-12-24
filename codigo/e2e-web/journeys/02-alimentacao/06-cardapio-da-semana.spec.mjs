@@ -255,6 +255,8 @@ test('[RF-ALI-CARDAPIO-001][RF-ALI-CARDAPIO-002][RF-ALI-CARDAPIO-003][RF-ALI-CAR
     await main(page).getByRole('button', { name: 'Repetir uma semana' }).click();
     await page.getByRole('dialog', { name: 'Repetir qual semana?' }).getByRole('button', { name: /rascunho · \d+ refeições$/ }).first().click();
     await expect(main(page)).toContainText(/Próxima semana\s*\d+(?: de \S+)? a \d+ de \S+ · rascunho/);
+    // The app goes to the target week when the copy is saved: leaving the week before that brings the person back to it.
+    await expect(page.getByRole('status').filter({ hasText: 'Semana repetida em' })).toBeVisible();
     await expect.poll(sameAsThisWeek, { timeout: 60_000 }).toBe(true);
     // A future week shows the coverage of each day under the day's heading.
     await expect(main(page).getByText(/^Prot\. \d+% · Carb\. \d+%$/).first()).toBeVisible();
