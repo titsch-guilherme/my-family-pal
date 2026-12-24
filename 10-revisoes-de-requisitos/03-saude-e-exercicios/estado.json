@@ -3696,7 +3696,7 @@
       "data": "2026-12-23",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "a62b8d30ece93bf5",
+      "hash": "ff98298fa79d2d4c",
       "historico": [
         {
           "rodada": "2026-12-12-r09",
@@ -3843,6 +3843,20 @@
           ],
           "hash": "a62b8d30ece93bf5",
           "hash_anterior": "18eb75daa2468c15",
+          "feedback": "correção mecânica (DEC-054: o merge junta textos já aprovados, os da r34 do 03 e os da main); DIV-1151"
+        },
+        {
+          "rodada": "2026-12-23-r34",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: o merge junta textos já aprovados, os da r34 do 03 e os da main",
+          "divergencias": [
+            "DIV-1151"
+          ],
+          "hash": "ff98298fa79d2d4c",
+          "hash_anterior": "a62b8d30ece93bf5",
           "feedback": "correção mecânica (DEC-054: o merge junta textos já aprovados, os da r34 do 03 e os da main); DIV-1151"
         }
       ]
