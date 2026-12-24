@@ -26,7 +26,8 @@ export interface AdminContract {
     readonly confirmation: Confirmation;
     readonly recentPasskey: boolean;
   };
-  readonly 'x-mcp': { readonly tool: string; readonly annotations: { readonly readOnlyHint: boolean; readonly destructiveHint: boolean } };
+  /** `tool: null`: an operation of the dashboard only, which no AI client may call (RN-BKO-MCP-002). */
+  readonly 'x-mcp': { readonly tool: string | null; readonly annotations: { readonly readOnlyHint: boolean; readonly destructiveHint: boolean } };
   readonly properties: Readonly<Record<string, JsonSchema>>;
   readonly required?: readonly string[];
   readonly 'x-result'?: JsonSchema;
