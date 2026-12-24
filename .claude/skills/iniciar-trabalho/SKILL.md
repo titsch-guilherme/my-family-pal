@@ -19,7 +19,7 @@ Regra no `AGENTS.md` (seção 7, regra 14) e decisão `DEC-792` em [`decisoes-de
    ```
    `<nome>` curto e do tema (`android-01`, `revisao-landing`). Se já existe uma worktree com a branch, reuse-a (`git worktree list`). Nunca crie um clone novo. Se as ferramentas de arquivo da sessão recusarem o caminho, edite pelo shell e diga isso no resumo.
 3. **Toolchain:** corrija o que o script marcou como `ERROR` antes de começar (o `WARN` pode esperar). Playwright e outras ferramentas de apoio ficam em `~/projects/.mfp-tools`, nunca no repositório nem globais. Na nuvem não há `python3.14`: rode os comandos das skills com `python3` (3.13 ou mais novo).
-4. **Antes de implementar:** leia `09-memoria-multi-sessao/RESUMO.md`, os 3 logs mais recentes e o [registro de decisões](../../../08-governanca/atas-e-decisoes/decisoes-de-implementacao.md).
+4. **Antes de implementar:** gere os índices, que ficam fora do git (`DEC-1360`): `python3 -I 07-devops/ci-cd/_ferramentas/gerar_indices.py`. O hook de sessão já faz isso ao abrir, mas não numa worktree criada depois. Leia `09-memoria-multi-sessao/RESUMO.md`, os 3 logs mais recentes e o [registro de decisões](../../../08-governanca/atas-e-decisoes/decisoes-de-implementacao.md).
 5. **Limpeza** (`DEC-780`, seção 6, regra 7 do [ways of working](../../../08-governanca/ways-of-working.md)): quando o trabalho da thread acaba, remova a própria worktree se ela não tem mudança sem commit nem commit fora do remoto (`git worktree remove`). A limpeza das worktrees de outras threads só roda com o ok do responsável e remove só as que cumprem as quatro condições de lá, arquivando antes os `_local/` ignorados em `my-family-pal-arquivo/worktrees-<data>/` e rodando `git worktree prune` no fim.
 
 ## Regras

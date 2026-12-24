@@ -1,11 +1,21 @@
 package com.myfamilypal.core.contracts
 
+import kotlinx.serialization.EncodeDefault
+import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.Serializable
 
 // Contracts of servico-alimentacao (`codigo/contratos/nutrition`, v1): foods, diary, targets, restrictions, recipes
 // and the weekly menu. Written by hand from the schemas until generation (ADR-0018). Enums stay as open Strings.
 
-@Serializable data class MacrosDto(val kcal: Double = 0.0, val proteinG: Double = 0.0, val carbsG: Double = 0.0, val fatG: Double = 0.0)
+/** The commands require the four values, and the client leaves defaults out of the body: a 0 g macro is always written. */
+@OptIn(ExperimentalSerializationApi::class)
+@Serializable
+data class MacrosDto(
+    @EncodeDefault val kcal: Double = 0.0,
+    @EncodeDefault val proteinG: Double = 0.0,
+    @EncodeDefault val carbsG: Double = 0.0,
+    @EncodeDefault val fatG: Double = 0.0,
+)
 
 @Serializable data class MeasureDto(val measureId: String = "", val kind: String, val name: String? = null, val baseAmount: Double)
 

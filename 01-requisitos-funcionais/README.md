@@ -57,6 +57,8 @@ Um RF com registro em [`06-qualidade/validacoes`](../06-qualidade/validacoes/REA
 | [`05-backoffice`](05-backoffice/README.md) | Backoffice (operação do produto) | gestão de usuários e famílias, gestão do catálogo base, monitoramento do assistente | VIS-FASE-0 em diante |
 | [`06-landing-page`](06-landing-page/README.md) | Landing page comercial (`my-family-pal.com`, pública, sem login; módulo aprovado na r01 de 2026-12-08, `conteudo-legal` em retrabalho) | página inicial, recursos, conteúdo legal (privacidade, termos, exclusão de conta), consentimento de cookies, idioma e região, lista de espera (modo de lançamento da landing), página não encontrada | VIS-FASE-0 |
 | [`07-inicio`](07-inicio/README.md) | Início (primeira tela e primeiro destino; sigla `INI`) | primeiros passos da família nova, resumo do dia (aviso que pede ação, próxima refeição, próximo treino, atalho do assistente) | VIS-FASE-0 |
+| [`08-tarefas-e-calendario`](08-tarefas-e-calendario/README.md) | Tarefas e calendário da família (sigla `TAR`; aprovado em 2026-12-24) | quadro de tarefas, rotinas, tarefas domésticas, caixa de tarefas, estrelas e recompensas, hábitos e cronômetro, calendário da família, agendas externas, lembretes | VIS-FASE-3 |
+| [`09-onboarding`](09-onboarding/README.md) | Onboarding (sigla `ONB`; aprovado em 2026-12-24) | apresentação animada dos módulos na primeira instalação, novidades depois de uma atualização, registro no aparelho do que foi visto | VIS-FASE-0 |
 
 ## Módulos futuros planejados
 
@@ -64,11 +66,8 @@ Fazem parte da visão de longo prazo (hub centralizador da casa). **Ainda sem pa
 
 | Módulo (nome provisório) | Escopo resumido | Fase do roadmap | Sensível |
 |---|---|---|---|
-| `calendario` | Calendário da família e eventos, reunindo o que vem dos outros módulos | VIS-FASE-3 | Não |
-| `tarefas-e-lembretes` | Tarefas pontuais com responsável e prazo; lembretes | VIS-FASE-3 | Não |
-| `tarefas-domesticas` | Tarefas domésticas (chores) recorrentes com rodízio entre membros | VIS-FASE-3 | Não |
 | `medicacao` | Medicações por membro, horários, lembretes e registro de tomadas | VIS-FASE-4 | Sim (saúde) |
 | `plano-de-estudo` | Plano de estudo por membro, sessões e acompanhamento | VIS-FASE-5 | Sim, quando de dependente |
 | `financas` | Orçamento da casa, entradas, despesas e vencimentos | VIS-FASE-6 | Sim (financeiro) |
 
-Se calendário, tarefas e lembretes serão módulos separados ou um só, e se lembrete é um recurso comum a todos os módulos, está em aberto (`VIS-PQ-16` em [`00-visao/glossario`](../00-visao/glossario/README.md#perguntas-em-aberto)).
+Calendário, tarefas e lembretes, que estavam nesta lista, viraram o módulo [`08-tarefas-e-calendario`](08-tarefas-e-calendario/README.md). Se lembrete é um recurso comum (`VIS-PQ-16`) foi decidido em TAR-P-13 e no ADR-0089.

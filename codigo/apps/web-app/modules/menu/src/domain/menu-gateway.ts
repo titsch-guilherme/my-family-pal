@@ -18,6 +18,8 @@ export interface MenuGateway {
   generateMenu(familyId: string, weekStart: string, options: { readonly replaceExisting: boolean; readonly includeLateSnack: boolean }): Promise<{ readonly menuId: string; readonly warnings: ReadonlyArray<string> }>;
   updateMeal(familyId: string, menuId: string, input: Slot & { readonly recipeId?: string; readonly servings?: ReadonlyArray<{ readonly memberId: string; readonly servings: number }> }): Promise<void>;
   approveMenu(familyId: string, menuId: string): Promise<void>;
+  /** CMD-DismissMenuWarnings (RN-ALI-CARDAPIO-015): only for the member, until the menu changes. */
+  dismissWarnings(familyId: string, menuId: string, warnings: ReadonlyArray<string>): Promise<void>;
   duplicateMeal(familyId: string, menuId: string, from: Slot, to: ReadonlyArray<Slot>): Promise<void>;
   duplicateWeek(familyId: string, sourceWeekStart: string, targetWeekStart: string, replaceExisting: boolean): Promise<void>;
   listRecipes(familyId: string, call?: Call): Promise<ReadonlyArray<RecipeOption>>;

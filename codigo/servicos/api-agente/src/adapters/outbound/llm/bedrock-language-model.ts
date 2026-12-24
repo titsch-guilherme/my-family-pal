@@ -70,10 +70,10 @@ const contentOf = (block: ModelBlock): ContentBlock => {
   }
 };
 
-const messageOf = (message: ModelMessage): Message => {
+const messageOf = (message: ModelMessage, isFiltered: boolean): Message => {
   switch (message.role) {
     case 'user':
-      return { role: 'user', content: [{ text: message.text }] };
+      return { role: 'user', content: [isFiltered ? { guardContent: { text: { text: message.text } } } : { text: message.text }] };
     case 'assistant':
       return { role: 'assistant', content: message.blocks.map(contentOf) };
     case 'tools':
@@ -86,11 +86,20 @@ const messageOf = (message: ModelMessage): Message => {
   }
 };
 
+/**
+ * With a filter, only the request of now goes through it. Unmarked, the whole history would: paid again in every call, and
+ * one refused message would refuse all the next ones.
+ */
+const messagesOf = (messages: readonly ModelMessage[], hasFilter: boolean): Message[] => {
+  const latest = messages.findLastIndex(({ role }) => role === 'user');
+  return messages.map((message, index) => messageOf(message, hasFilter && index === latest));
+};
+
 /** Tools and instructions are the same for everyone of a role, so they are what the provider caches. */
 const inputOf = ({ modelId, guardrail, fields }: BedrockConfig, request: ModelRequest): ConverseStreamCommandInput => ({
   modelId,
   system: [{ text: request.instructions }, CACHE_POINT, { text: request.context }],
-  messages: request.messages.map(messageOf),
+  messages: messagesOf(request.messages, guardrail !== undefined),
   inferenceConfig: { maxTokens: request.maxOutputTokens },
   ...(request.tools.length > 0
     ? {
