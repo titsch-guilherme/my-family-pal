@@ -35,7 +35,8 @@ const touched = (name: string, data: Data): Array<readonly [MirroredKind, string
     case 'DietaryRestrictionsSet':
       return memberId ? [['restrictions', memberId]] : [];
     case 'FavoriteItemSet':
-      return memberId ? [['favorite', `${memberId}#`]] : [];
+      // The family's (DEC-1563), and the member's own from before it, for an event still on its way.
+      return memberId ? [['favorite', 'family#'], ['favorite', `${memberId}#`]] : [];
     case 'MenuSetupGuideDismissed':
       return memberId ? [['guide', `${memberId}#`]] : [];
     case 'MenuWarningsDismissed': {

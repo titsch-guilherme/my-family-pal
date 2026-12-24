@@ -45,6 +45,12 @@
       "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit={saida}"
     },
     {
+      "componente": "web-app",
+      "nome": "home",
+      "pasta": "codigo/apps/web-app/modules/home",
+      "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit={saida}"
+    },
+    {
       "componente": "landing-page",
       "nome": "landing",
       "pasta": "codigo/apps/landing-page",
@@ -279,7 +285,11 @@
       ],
       "decisao": "DEC-020",
       "gatilho": "início do módulo 07-inicio",
-      "motivo": "A tela depende de metas, cardápio e treinos de outros módulos (Guilherme, 2026-12-12)."
+      "motivo": "A tela depende de metas, cardápio e treinos de outros módulos (Guilherme, 2026-12-12). No web ela entrou com a r31 (DEC-1340).",
+      "componentes": [
+        "app-android",
+        "app-ios"
+      ]
     },
     {
       "rf": "RF-IDF-SOBRE-001",
