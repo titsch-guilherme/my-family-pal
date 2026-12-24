@@ -60,7 +60,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 Adicionar o vídeo | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (Chromium) | E2 | passou |
 | C01 Adicionar o vídeo | and | N/A | N/A — ainda sem código: o teste entra no PR da plataforma que implementar | — | — | — |
 | C01 Adicionar o vídeo | ios | N/A | N/A — ainda sem código: o teste entra no PR da plataforma que implementar | — | — | — |
-| C01 Adicionar o vídeo | agente | N/A | N/A — a ferramenta `set_exercise_video` entra com a api-agente, a partir dos RFs do módulo 04 | — | — | — |
+| C01 Adicionar o vídeo | agente | unidade | `codigo/servicos/api-agente/tests/conversations/workouts.test.ts` | Local (Vitest) | E3 | passou |
 | C02 Só a família vê | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-exercicios.test.ts` | Local (Vitest) | E2 | passou |
 | C02 Só a família vê | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-exercicios.test.ts` | Local (Vitest) | E2 | passou |
 | C02 Só a família vê | web | N/A | N/A — sem camada do web na tabela de casos: quem separa as famílias é o serviço | — | — | — |
@@ -92,6 +92,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|
 | E1 | 2026-12-23 | `8134625b4` | Local Linux (nuvem): Vitest (contratos 500; serviço: command-side 246, query-side 103; web-app: workouts, goals, ui-web), teclado e capturas no Chromium | passou | branch `claude/video-do-exercicio` (TRE-14, vídeo do exercício no serviço e no web); PR a abrir |
 | E2 | 2026-12-24 | `d8ebaf719` | Local Linux (nuvem): Vitest (contratos 596; serviço: command-side 259, query-side 122; web-app: workouts 314, goals 116, ui-web 117) e capturas no Chromium | passou | [PR 439](https://github.com/titsch-guilherme/my-family-pal/pull/439), com a `main` em `141fb32fa` |
+| E3 | 2026-12-24 | `2a7474804` | Local Linux (nuvem): Vitest (api-agente) | passou | [PR 439](https://github.com/titsch-guilherme/my-family-pal/pull/439), com a `main` em `b59d4c16a` |
 
 ## 3. RNF verificados junto
 
