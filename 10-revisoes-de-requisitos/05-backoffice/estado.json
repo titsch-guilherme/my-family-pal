@@ -1825,6 +1825,34 @@
           "hash": "d4e92bf06f0eddaa",
           "hash_anterior": "74439a8f2dce622a",
           "feedback": "correção mecânica (DEC-054: correção mecânica; os dados do módulo 08 vêm das telas aprovadas (DEC-1250, DEC-1251)); DIV-1244"
+        },
+        {
+          "rodada": "2026-12-24-r40",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: soma de conteúdos já aprovados (r40 do 05 e r16 do 04, DEC-1524)",
+          "divergencias": [
+            "DIV-1447"
+          ],
+          "hash": "c1119ea8cf920087",
+          "hash_anterior": "d4e92bf06f0eddaa",
+          "feedback": "correção mecânica (DEC-054: soma de conteúdos já aprovados (r40 do 05 e r16 do 04, DEC-1524)); DIV-1447"
+        },
+        {
+          "rodada": "2026-12-24-r40",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: soma de conteúdos já aprovados (DEC-1220)",
+          "divergencias": [
+            "DIV-1450"
+          ],
+          "hash": "722b2acc5bb7f26d",
+          "hash_anterior": "c1119ea8cf920087",
+          "feedback": "correção mecânica (DEC-054: soma de conteúdos já aprovados (DEC-1220)); DIV-1450"
         }
       ],
       "decisao": "aprovado",
@@ -1832,7 +1860,7 @@
       "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "d4e92bf06f0eddaa"
+      "hash": "722b2acc5bb7f26d"
     },
     "ADR:ADR-0060": {
       "tipo": "ADR",
@@ -4025,12 +4053,54 @@
           "revisor": "Guilherme",
           "decisao": "aprovado",
           "classe": "mecanica",
+          "regra": "DEC-054: só destinos de um texto já aprovado",
+          "divergencias": [
+            "DIV-1448"
+          ],
+          "hash": "ea280d951d30e5f6",
+          "hash_anterior": "ec6f8a0cb61075f7",
+          "feedback": "correção mecânica (DEC-054: só destinos de um texto já aprovado); DIV-1448"
+        },
+        {
+          "rodada": "2026-12-24-r40",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: soma de conteúdos já aprovados (DEC-810, DEC-1220)",
+          "divergencias": [
+            "DIV-1449"
+          ],
+          "hash": "6cb3ed8ffaab8be1",
+          "hash_anterior": "1343c89c9bf038f9",
+          "feedback": "correção mecânica (DEC-054: soma de conteúdos já aprovados (DEC-810, DEC-1220)); DIV-1449"
+        },
+        {
+          "rodada": "2026-12-24-r40",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
           "regra": "DEC-054: um texto já aprovado ganhou destinos do iPhone, como pede a RN-APP-DADOS-007; nenhum texto mudou",
           "divergencias": [
             "DIV-1602"
           ],
           "hash": "9eec3f1cedfca060",
           "hash_anterior": "1343c89c9bf038f9",
+          "feedback": "correção mecânica (DEC-054: um texto já aprovado ganhou destinos do iPhone, como pede a RN-APP-DADOS-007; nenhum texto mudou); DIV-1602"
+        },
+        {
+          "rodada": "2026-12-24-r40",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: um texto já aprovado ganhou destinos do iPhone, como pede a RN-APP-DADOS-007; nenhum texto mudou",
+          "divergencias": [
+            "DIV-1602"
+          ],
+          "hash": "9eec3f1cedfca060",
+          "hash_anterior": "6cb3ed8ffaab8be1",
           "feedback": "correção mecânica (DEC-054: um texto já aprovado ganhou destinos do iPhone, como pede a RN-APP-DADOS-007; nenhum texto mudou); DIV-1602"
         }
       ],
@@ -4513,7 +4583,7 @@
     },
     {
       "data": "2026-12-24",
-      "gerado_em": "2026-12-24T14:07:02",
+      "gerado_em": "2026-12-24T15:04:29",
       "total_rf": 63,
       "prontos": 63,
       "percentual": 100.0,

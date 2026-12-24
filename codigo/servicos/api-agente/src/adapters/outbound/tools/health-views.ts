@@ -1,11 +1,11 @@
 import type { ViewCard } from '../../../domain/conversation.ts';
 import type { Locale } from '../../../domain/message-request.ts';
+import { unitsOf, type UnitChoice } from '../../../domain/units.ts';
 import type { ToolContext } from '../../../ports/tools.ts';
 import { EXERCISE_TRAITS, MEASURES } from './card-lines.generated.ts';
 import { daysAfter } from './dates.ts';
-import { dateLabel, joined, measureLabel, numberLabel, textOf } from './labels.ts';
+import { dateLabel, joined, measureLabel, numberLabel, rounded, shownIn, textOf, unitShown, withUnit } from './labels.ts';
 import type { Read } from './reads.ts';
-import { rounded, shownIn, unitsOf, withUnit, type Units } from './units.ts';
 import { MAX_ROWS, clipped, ofMember, type BuildView } from './view-card.ts';
 
 interface WorkoutPlan {
@@ -45,7 +45,7 @@ interface Progress {
 const WEEKDAYS = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
 
 /** What a list of sets asks for: "4 × 10 · 40 kg", "4 × 10, 8, 6 · 60 a 80 kg", "3 × 45 s". */
-const targetLabel = (sets: readonly WorkoutSet[], logType: string, unit: Units['trainingLoad'], locale: Locale): string => {
+const targetLabel = (sets: readonly WorkoutSet[], logType: string, unit: UnitChoice['trainingLoad'], locale: Locale): string => {
   const isTimed = logType === 'duration' || logType === 'distance_duration';
   const asked = sets.flatMap(({ reps, durationSeconds }) => {
     const value = isTimed ? durationSeconds : reps;
@@ -86,7 +86,8 @@ export const todaysWorkout: BuildView<WorkoutPlan> = async ({ result, params }, 
   const memberId = String(params.memberId);
   const workoutId = await workoutOfToday(result, memberId, context, read);
   if (!workoutId) return undefined;
-  const [{ name, estimatedMinutes, exercises }, { trainingLoad }] = await Promise.all([read<Workout>('health', 'GetWorkout', { workoutId }), unitsOf(read, locale)]);
+  const { name, estimatedMinutes, exercises } = await read<Workout>('health', 'GetWorkout', { workoutId });
+  const { trainingLoad } = unitsOf(context.member.units, locale);
   const { active, next } = result;
   const day = active?.model === 'cycle' && next?.workoutId === workoutId && typeof next.position === 'number' ? textOf('workouts.dayN', locale, { n: String(next.position + 1) }) : undefined;
   const card: ViewCard = {
@@ -128,11 +129,6 @@ export const exerciseGuide: BuildView<Exercise> = ({ result }, { locale }) => {
 
 const TREND_DAYS = 30;
 
-const shownUnit = (unit: string, units: Units): string => {
-  if (unit === 'kg') return units.bodyWeight;
-  return unit === 'cm' ? units.bodyMeasures : unit;
-};
-
 /** "−1,6 kg", "+0,4 kg", "0 kg". */
 const changeLabel = (change: number, unit: string, locale: Locale): string => `${change > 0 ? '+' : ''}${withUnit(change, unit, locale)}`.replace('-', '−');
 
@@ -147,7 +143,7 @@ export const measureTrend: BuildView<Progress> = async ({ result, params }, cont
   if (!last || new Set(entries.map(({ measureId, performanceName, unit }) => measureId ?? `${performanceName} ${unit}`)).size > 1) return undefined;
 
   // The unit of a performance is free text, even "lb": what was written stays (RN-SAU-PROGRESSO-012).
-  const unit = last.measureId ? shownUnit(MEASURES[last.measureId]?.unit ?? last.unit, await unitsOf(read, locale)) : last.unit;
+  const unit = last.measureId ? unitShown(MEASURES[last.measureId]?.unit ?? last.unit, unitsOf(context.member.units, locale)) : last.unit;
   const amount = (value: number): number => (last.measureId ? shownIn(value, unit) : rounded(value));
   // The last one of each day.
   const series = [...new Map(entries.filter(({ date }) => date >= since).map(({ date, value }) => [date, { date, value }])).values()];
