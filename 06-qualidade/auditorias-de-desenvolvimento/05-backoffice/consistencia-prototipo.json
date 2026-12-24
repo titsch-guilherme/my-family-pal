@@ -1,8 +1,8 @@
 {
   "modulo": "05-backoffice",
-  "sha": "b77bcd8d",
-  "base": "b77bcd8d9ca2916d227777349a9094cc18701855",
-  "gerado_em": "2026-12-24T11:16:19",
+  "sha": "88aea9a6b",
+  "base": "origin/main",
+  "gerado_em": "2026-12-24T13:01:32",
   "telas": {
     "Busca": {
       "hash": "9b8e191e457bf4fb",
@@ -74,14 +74,14 @@
         "lista": [
           "compact",
           "medium",
-          "expanded",
-          "large"
+          "large",
+          "expanded"
         ],
         "editar": [
           "expanded",
-          "medium",
           "large",
-          "compact"
+          "compact",
+          "medium"
         ],
         "salvo": [
           "compact",
@@ -92,8 +92,8 @@
         "sugestoes": [
           "compact",
           "medium",
-          "large",
-          "expanded"
+          "expanded",
+          "large"
         ],
         "leitura": [
           "compact",
@@ -247,14 +247,14 @@
         "enviar": [
           "expanded",
           "large",
-          "compact",
-          "medium"
+          "medium",
+          "compact"
         ],
         "previa": [
           "compact",
           "medium",
-          "large",
-          "expanded"
+          "expanded",
+          "large"
         ],
         "vencida": [
           "compact",
@@ -270,9 +270,9 @@
         ],
         "desfazer": [
           "compact",
+          "expanded",
           "medium",
-          "large",
-          "expanded"
+          "large"
         ]
       }
     },

@@ -42,12 +42,26 @@ export const grantManagement = (fn: lambda.Function, side: 'command' | 'query', 
   key.grantEncryptDecrypt(fn);
 };
 
-/** `/api/<slug>/v1/{commands,queries}/{name}` of the management API, for the functions a service has for its operators. */
-export const managementRoutes = ({ api, authorizer }: ManagementAccess, slug: string, { command, query }: { readonly command?: lambda.IFunction; readonly query?: lambda.IFunction }): void => {
+/** The functions a service has for its operators, and the exact operations of each side when it is not all of them. */
+export interface ManagementFunctions {
+  readonly command?: lambda.IFunction;
+  readonly query?: lambda.IFunction;
+  /** Without it the functions answer `{name}`; an exact route wins over `{name}`, so two pairs can share a slug. */
+  readonly operations?: { readonly commands: ReadonlyArray<string>; readonly queries: ReadonlyArray<string> };
+}
+
+/** `/api/<slug>/v1/{commands,queries}/{name}` of the management API. */
+export const managementRoutes = ({ api, authorizer }: ManagementAccess, slug: string, { command, query, operations }: ManagementFunctions): void => {
+  const { commands, queries } = operations ?? { commands: ['{name}'], queries: ['{name}'] };
+  const route = (side: string, name: string, method: apigw.HttpMethod, integration: HttpLambdaIntegration) =>
+    api.addRoutes({ path: `/api/${slug}/v1/${side}/${name}`, methods: [method], integration, authorizer });
+  const suffix = operations ? 'OperationIntegration' : 'Integration';
   if (command) {
-    api.addRoutes({ path: `/api/${slug}/v1/commands/{name}`, methods: [apigw.HttpMethod.POST], integration: new HttpLambdaIntegration('AdminCommandIntegration', command), authorizer });
+    const integration = new HttpLambdaIntegration(`AdminCommand${suffix}`, command);
+    for (const name of commands) route('commands', name, apigw.HttpMethod.POST, integration);
   }
   if (query) {
-    api.addRoutes({ path: `/api/${slug}/v1/queries/{name}`, methods: [apigw.HttpMethod.GET], integration: new HttpLambdaIntegration('AdminQueryIntegration', query), authorizer });
+    const integration = new HttpLambdaIntegration(`AdminQuery${suffix}`, query);
+    for (const name of queries) route('queries', name, apigw.HttpMethod.GET, integration);
   }
 };

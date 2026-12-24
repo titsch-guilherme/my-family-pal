@@ -1,0 +1,87 @@
+---
+id: VAL-RF-BKO-CATBASE-001
+status: rascunho
+deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/gestao-de-catalogo-base/historias-de-usuario]
+afeta: [servico-alimentacao, web-admin-app]
+rf: RF-BKO-CATBASE-001
+status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
+atualizado: 2026-12-24
+---
+
+# Validação — RF-BKO-CATBASE-001 Consultar o catálogo base
+
+Requisito: [RF-BKO-CATBASE-001](../../../../01-requisitos-funcionais/05-backoffice/capacidades/gestao-de-catalogo-base/historias-de-usuario/README.md#rf-bko-catbase-001--consultar-o-catálogo-base) · capacidade `gestao-de-catalogo-base` · matriz: [RF-BKO-CATBASE-001](../../../rastreabilidade/README.md).
+Formato e regras: [`06-qualidade/validacoes`](../../README.md).
+
+## 0. Base validada
+
+Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que esta validação cobre e a execução que o validou. `—` = ainda não validado. Se um artefato muda, o registro fica **a revalidar** (ver [Revisitar após mudança](../../README.md#revisitar-a-validação-quando-algo-muda)).
+
+| Tipo | Artefato | Hash | Validado por |
+|---|---|---|---|
+| RF | `RF-BKO-CATBASE-001` | `49a09410598cfe0c` | — |
+| Cenário | `Busca por código de barras` | `014ca0c520ee4f60` | — |
+| Cenário | `Filtros` | `bb7bb90c687457eb` | — |
+| Cenário | `Exportar o resultado` | `16e0cc105aef7fee` | — |
+| RN | `RN-BKO-CATBASE-005` | `c84b18443b024894` | — |
+| Contrato | `codigo/contratos/nutrition/admin/commands/AdminExportBaseFoods.v1.json` | `9ed95384e277c2f5` | — |
+| Contrato | `codigo/contratos/nutrition/admin/queries/AdminGetBaseFood.v1.json` | `2b4226e8c897bb6c` | — |
+| Contrato | `codigo/contratos/nutrition/admin/queries/AdminSearchBaseFoods.v1.json` | `b13beba0713c1114` | — |
+| Tela | `backoffice/Catalogo` | `002b982165b48090` | — |
+| Componente | `Avatar` | `6401c9f0d21fa338` | — |
+| Componente | `Badge` | `ee6d5a9ea892e214` | — |
+| Componente | `Banner` | `ccded58ba9b878c6` | — |
+| Componente | `Button` | `14619664fcc3d575` | — |
+| Componente | `Card` | `45548f5420e11dbb` | — |
+| Componente | `Checkbox` | `ea5728feccf3b51b` | — |
+| Componente | `Chip` | `7b4bc821aeb40fc0` | — |
+| Componente | `DataTable` | `37cd167958beaa19` | — |
+| Componente | `Field` | `d52ff7b13a7cc200` | — |
+| Componente | `NavigationRail` | `6018bfc482d1154d` | — |
+| Componente | `SegmentedControl` | `7abe6fd2d73d2460` | — |
+| Componente | `Sheet` | `3bc0c698c67722db` | — |
+| Componente | `Snackbar` | `4043294fb5739ed8` | — |
+| Fluxo | `backoffice/02-lote-do-catalogo` | `37b4080fe8225c20` | — |
+
+## 1. Critérios de aceite → testes
+
+Um critério por cenário Gherkin da história, com o título exato. `Teste` = caminho em `codigo/` (o teste cita o `RF-BKO-CATBASE-001` no nome ou na anotação) ou `N/A — motivo`. `Execução` e `Resultado` = a execução mais recente que cobre o critério.
+
+| Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
+|---|---|---|---|---|---|---|
+| C01 Busca por código de barras | ali | mockado | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-bko-catbase-001.test.ts` | Local (Vitest) | E1 | passou |
+| C01 Busca por código de barras | admin |  |  |  |  |  |
+| C02 Filtros | ali | mockado | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-bko-catbase-001.test.ts` | Local (Vitest) | E1 | passou |
+| C02 Filtros | admin |  |  |  |  |  |
+| C03 Exportar o resultado | ali, admin |  |  |  |  |  |
+
+## 2. Execuções
+
+`Onde`: `CI <workflow>`, `Local <dispositivo/perfil>`, `dev` ou `prod`. `Registro e evidência`: link do run da CI ou do PR com os anexos (ADR-0036 §7). Execuções antigas ficam; a nova entra embaixo.
+
+| Execução | Data | SHA | Onde | Resultado | Registro e evidência |
+|---|---|---|---|---|---|
+| E1 | 2026-12-24 | `af84cad00` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#PENDENTE; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
+
+## 3. RNF verificados junto
+
+| RNF | Como foi verificado | Execução | Resultado |
+|---|---|---|---|
+
+## 4. Revalidações
+
+Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação inicial).
+
+| Rodada | Data | Artefatos alterados | Critérios reexecutados | Sem impacto (motivo) | Execução |
+|---|---|---|---|---|---|
+
+## 5. Critérios retirados
+
+Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a última prova.
+
+| Critério retirado | Retirado em | Rodada | Última execução | Resultado |
+|---|---|---|---|---|
+
+## 6. Desvios e observações
+
+O serviço prova a busca e os filtros com o catálogo em memória (linhas `ali`). A exportação (C03) e as telas do painel vêm nos próximos PRs. Faltam a prova com o DynamoDB real em dev e a jornada E2E.

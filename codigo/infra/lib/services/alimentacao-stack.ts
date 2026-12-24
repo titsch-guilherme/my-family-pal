@@ -20,7 +20,7 @@ import { serviceDist } from '../paths.ts';
 import { SERVICE } from './alimentacao-data-stack.ts';
 import { BATCH_WORKER_TIMEOUT, catalogBatches } from './catalog-batches.ts';
 import { eventSource, outboxRelay, projectorQueue, pseudonymSecretAccess, serviceAlarms, serviceFunctions, serviceRoutes, type ServiceFunctionFactory } from './cqrs-service.ts';
-import { grantManagement, managementRoutes, managementVariables, type ManagementAccess } from './management-access.ts';
+import { grantManagement, managementRoutes, managementVariables, type ManagementAccess, type ManagementFunctions } from './management-access.ts';
 import { dlqAlarm, type AlarmTarget } from '../observability/alarms.ts';
 
 export interface AlimentacaoStackProps extends StackProps {
@@ -38,6 +38,11 @@ export interface AlimentacaoStackProps extends StackProps {
 }
 
 const SLUG = 'nutrition';
+/** Served by the operators' functions of the base catalog; the families' functions keep the rest of the slug. */
+const BASE_CATALOG_OPERATIONS: NonNullable<ManagementFunctions['operations']> = {
+  commands: ['AdminApplyCatalogBatch', 'AdminCreateCatalogBatchUpload', 'AdminSubmitCatalogBatch', 'AdminUndoCatalogBatch', 'AdminUpdateBaseFood'],
+  queries: ['AdminGetBaseFood', 'AdminGetCatalogBatch', 'AdminListCatalogBatches', 'AdminSearchBaseFoods'],
+};
 const SOURCE = eventSource(SERVICE);
 /** Identity events: the projector keeps the family directory the service authorizes on (DEC-070 item 5). */
 const IDENTITY_SOURCE = eventSource('identidade-familia');
@@ -157,7 +162,7 @@ export class AlimentacaoStack extends Stack {
     allow(command, ['GetItem', 'BatchGetItem', 'Query', 'PutItem', 'BatchWriteItem', 'DeleteItem', 'UpdateItem'], ['CATALOG#*', 'IDEMP#*']);
     allow(worker, ['GetItem', 'BatchGetItem', 'Query', 'PutItem', 'BatchWriteItem', 'DeleteItem'], ['CATALOG#*']);
     allow(query, ['GetItem', 'BatchGetItem', 'Query'], ['CATALOG#*']);
-    managementRoutes(management, SLUG, { command, query });
+    managementRoutes(management, SLUG, { command, query, operations: BASE_CATALOG_OPERATIONS });
     this.baseFoodRecipes(config, { writeTable, bus, alarms }, fn, pseudonym);
     this.foodSuggestions(config, { writeTable, bus, alarms }, fn, pseudonym);
   }
