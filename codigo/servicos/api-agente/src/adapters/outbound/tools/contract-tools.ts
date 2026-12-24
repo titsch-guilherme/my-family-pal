@@ -8,6 +8,7 @@ import { maySendPhotos } from '../../../domain/photo.ts';
 import type { ChatRole } from '../../../domain/suggestions.ts';
 import type { Clock } from '../../../ports/conversation-repository.ts';
 import type { AssistantTool, CommandSender, ToolCatalog, ToolContext, ToolOutcome } from '../../../ports/tools.ts';
+import { askToChoose } from './ask-to-choose.ts';
 import { CATALOG_VERSION, TOOL_DEFINITIONS } from './catalog.generated.ts';
 import { CONFIRMATIONS, leaveFamily } from './confirmations.ts';
 import { DEVICE_QUERIES, shareInviteButton } from './device-actions.ts';
@@ -210,7 +211,8 @@ export const createCommandSender = (services: ServiceClient, clock: Clock): Comm
 
 export const createToolCatalog = (services: ServiceClient, definitions: readonly ToolDefinition[] = TOOL_DEFINITIONS): ToolCatalog => {
   const all = definitions.map((definition) => ({ definition, tool: toolOf(definition, services) }));
-  const toolsFor = (can: (definition: ToolDefinition) => boolean) => all.filter(({ definition }) => can(definition)).map(({ tool }) => tool);
+  const choice = checked(askToChoose(services));
+  const toolsFor = (can: (definition: ToolDefinition) => boolean) => [...all.filter(({ definition }) => can(definition)).map(({ tool }) => tool), choice];
   const byRole: Readonly<Record<ChatRole, readonly AssistantTool[]>> = {
     admin: toolsFor(() => true),
     member: toolsFor(({ adminsOnly }) => !adminsOnly),

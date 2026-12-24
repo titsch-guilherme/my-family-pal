@@ -47,7 +47,7 @@ export type DescribeDirect = (args: Readonly<Record<string, unknown>>, context: 
 
 const progressCard = (memberId: string, measured: Measured, value: number, date: string, context: ToolContext): DirectCommand['result'] => ({
   title: measureLabel(measured, context.locale),
-  meta: joined(amountLabel(value, measured, context.locale), dateLabel(date, context)),
+  meta: joined(amountLabel(value, measured, context), dateLabel(date, context)),
   link: { destination: 'health.progress', entityId: memberId },
 });
 
@@ -97,7 +97,7 @@ const logPlannedMeal: DescribeDirect = async (args, context, read) => {
     value: joined(planned.recipeName, when),
     record: `${textOf('diary.atePlanned', locale)}: ${joined(planned.recipeName, meal, dayLabel(date, context))}`,
     ...whose,
-    result: { title: planned.recipeName, meta: joined(when, portionLabel(servings, 'serving', locale), `${numberLabel(Math.round((planned.kcal * servings) / planned.portion), locale)} kcal`), link: { destination: 'nutrition.diary', entityId: memberId } },
+    result: { title: planned.recipeName, meta: joined(when, portionLabel(servings, 'serving', context), `${numberLabel(Math.round((planned.kcal * servings) / planned.portion), locale)} kcal`), link: { destination: 'nutrition.diary', entityId: memberId } },
     undo: (made) => ({ service: 'nutrition', name: 'DeleteDiaryEntry', body: { familyId: member.familyId, entryId: (made as { entryIds: [string] }).entryIds[0] } }),
   };
 };

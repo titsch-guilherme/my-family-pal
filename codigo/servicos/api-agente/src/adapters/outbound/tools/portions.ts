@@ -1,7 +1,7 @@
 import type { Locale } from '../../../domain/message-request.ts';
 import type { ToolContext } from '../../../ports/tools.ts';
 import { UNIVERSAL_PORTIONS } from './card-lines.generated.ts';
-import { numberLabel, portionLabel, textOf } from './labels.ts';
+import { foodAmountLabel, numberLabel, portionLabel, textOf } from './labels.ts';
 import { invalid, type Read, type Refusal } from './reads.ts';
 
 export interface Values {
@@ -70,7 +70,7 @@ interface MeasuredFood {
 }
 
 /** An amount of a food of the catalogs, with the values the service will calculate. */
-export const measuredFood = async (read: Read, { foodId, measureId, quantity }: AskedAmount, { locale }: ToolContext): Promise<MeasuredFood | Refusal> => {
+export const measuredFood = async (read: Read, { foodId, measureId, quantity }: AskedAmount, context: ToolContext): Promise<MeasuredFood | Refusal> => {
   if (measureId && quantity === undefined) return invalid('With a measure, the quantity is needed. Without both, the default measure of the food is used.');
   const food = await read<Food>('nutrition', 'GetFood', { foodId });
   const plain = food.state === 'liquid' ? 'milliliter' : 'gram';
@@ -84,10 +84,10 @@ export const measuredFood = async (read: Read, { foodId, measureId, quantity }: 
     return invalid(`${JSON.stringify(food.name)} does not have this measure. The ones it has: ${known.join(', ')}.`);
   }
   const base = amount * measure.baseAmount;
-  const portion = portionLabel(amount, measure.name, locale);
+  const portion = portionLabel(amount, measure.name, context);
   return {
     food,
-    portion: chosen === plain ? portion : `${portion} (${numberLabel(base, locale)} ${food.state === 'liquid' ? 'mL' : 'g'})`,
+    portion: chosen === plain ? portion : `${portion} (${foodAmountLabel(base, food.state === 'liquid' ? 'mL' : 'g', context)})`,
     values: times(food.per100, base / 100),
     chosen: { measureId: chosen, quantity: amount },
   };

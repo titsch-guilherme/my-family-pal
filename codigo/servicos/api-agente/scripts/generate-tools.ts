@@ -293,7 +293,7 @@ const PROPOSALS: Readonly<Record<string, { readonly tool: string; readonly descr
                 exercises: {
                   ...exercises,
                   maxItems: 12,
-                  items: { ...exercise, properties: { ...exercise.properties, sets: { ...sets, items: { ...set, properties: without(set.properties, 'loadKg'), description: 'reps, or durationSeconds when the exercise is logged by time.' } } } },
+                  items: { ...exercise, properties: { ...exercise.properties, note: { type: 'string', maxLength: 60, description: 'A short tip. It goes whole in the line of the card.' }, sets: { ...sets, items: { ...set, properties: without(set.properties, 'loadKg'), description: 'reps, or durationSeconds when the exercise is logged by time.' } } } },
                 },
               },
               required: ['name', 'exercises'],
