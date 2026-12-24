@@ -899,7 +899,8 @@
         "web:family",
         "android:workouts",
         "ios:workouts",
-        "web:workouts"
+        "web:workouts",
+        "web:calendar"
       ],
       "chaves": {
         "web:family": "common.nameLabel"
@@ -18829,7 +18830,8 @@
       "destinos": [
         "android:workouts",
         "ios:workouts",
-        "web:workouts"
+        "web:workouts",
+        "web:calendar"
       ]
     },
     "session.finishWithLogged": {
@@ -33222,6 +33224,90 @@
     "agendas.limit": {
       "en-US": "The family already has 20 calendars on. Turn one off to turn on another.",
       "pt-BR": "A família já tem 20 agendas ligadas. Desligue uma para ligar outra.",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "agendas.todayAt": {
+      "en-US": "at {time}",
+      "pt-BR": "às {time}",
+      "parametros": [
+        "time"
+      ],
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "agendas.dayAt": {
+      "en-US": "{day} at {time}",
+      "pt-BR": "{day} às {time}",
+      "parametros": [
+        "day",
+        "time"
+      ],
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "agendas.loading": {
+      "en-US": "Loading the connected calendars",
+      "pt-BR": "Carregando as agendas conectadas",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "agendas.connecting": {
+      "en-US": "Connecting the account",
+      "pt-BR": "Conectando a conta",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "agendas.nameRequired": {
+      "en-US": "Enter a name for the calendar.",
+      "pt-BR": "Dê um nome para a agenda.",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "agendas.linkTooLarge": {
+      "en-US": "This calendar is too large for the app.",
+      "pt-BR": "Esta agenda é grande demais para o app.",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "agendas.linkUnreachable": {
+      "en-US": "This link didn't respond. Check the address and try again.",
+      "pt-BR": "Este link não respondeu. Confira o endereço e tente de novo.",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "agendas.accountLimit": {
+      "en-US": "The family already has 5 connected accounts. Disconnect one to connect another.",
+      "pt-BR": "A família já tem 5 contas conectadas. Desconecte uma para conectar outra.",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "agendas.wrongAccount": {
+      "en-US": "This is a different Google account. Choose the same account to reconnect.",
+      "pt-BR": "Esta é outra conta do Google. Escolha a mesma conta para reconectar.",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "agendas.expired": {
+      "en-US": "The authorization expired. Start the connection again.",
+      "pt-BR": "A autorização venceu. Comece a conexão de novo.",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "agendas.gone": {
+      "en-US": "This calendar isn't connected anymore.",
+      "pt-BR": "Esta agenda não está mais conectada.",
       "destinos": [
         "web:calendar"
       ]
