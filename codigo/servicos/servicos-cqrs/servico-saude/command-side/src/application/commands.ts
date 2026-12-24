@@ -5,6 +5,7 @@ import * as exercises from '../domain/exercises.ts';
 import * as goals from '../domain/goals.ts';
 import type { Locale } from '../domain/catalogs.ts';
 import type { AnyDoc, DirectoryMember, DocKey, DocKind, FamilyDirectory, Session, SessionExercise, SessionSet } from '../domain/model.ts';
+import { compareInstants } from '../domain/local-date.ts';
 import * as profiles from '../domain/profile.ts';
 import { setTrainingDefaults, type TrainingDefaultsInput } from '../domain/training-defaults.ts';
 import * as sessions from '../domain/sessions.ts';
@@ -211,7 +212,7 @@ const lastSetsByExercise = (docs: ReadonlyArray<AnyDoc>, memberId: string): Map<
   const last = new Map<string, ReadonlyArray<SessionSet>>();
   const done = docs
     .filter((d) => d.kind === 'SESSION' && d.memberId === memberId && d.status === 'completed')
-    .sort((a, b) => ((a as { performedAt: string }).performedAt < (b as { performedAt: string }).performedAt ? -1 : 1));
+    .sort((a, b) => compareInstants((a as { performedAt: string }).performedAt, (b as { performedAt: string }).performedAt));
   for (const doc of done) {
     if (doc.kind !== 'SESSION') continue;
     for (const e of doc.exercises) {

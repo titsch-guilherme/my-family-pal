@@ -1,7 +1,7 @@
 import { baseExercise, BASE_EXERCISES, type Equipment, type Locale, type LogType, type MuscleGroup } from './catalogs.ts';
 import type { BodyAssessment, CustomExercise, Goal, Plan, ProgressEntry, Session, SessionExercise, SessionSet, Weekday, Workout } from './model.ts';
 import { WEEKDAYS } from './model.ts';
-import { localDateOf, type LocalNow } from './local-date.ts';
+import { compareInstants, localDateOf, type LocalNow } from './local-date.ts';
 
 // Values derived on reading (never stored): estimated duration, estimated 1RM, volume, records, goal progress and the
 // next workout of the plan. Pure functions over the read model.
@@ -200,7 +200,7 @@ const bestOf = (e: SessionExercise): Partial<Record<RecordKind, number>> => {
 const chronological = (sessions: ReadonlyArray<Session>): Session[] =>
   sessions
     .filter((s) => s.status === 'completed')
-    .sort((a, b) => a.performedAt.localeCompare(b.performedAt) || a.createdAt.localeCompare(b.createdAt) || a.id.localeCompare(b.id));
+    .sort((a, b) => compareInstants(a.performedAt, b.performedAt) || a.createdAt.localeCompare(b.createdAt) || a.id.localeCompare(b.id));
 
 /**
  * Records of a member (RN-SAU-EXERCICIO-007): from the second session of an exercise on, a value that beats every

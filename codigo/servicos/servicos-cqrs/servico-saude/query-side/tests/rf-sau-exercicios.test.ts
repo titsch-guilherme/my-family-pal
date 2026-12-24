@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { PEOPLE, customExercise, makeHarness, session, sessionExercise, sets, type Harness } from './helpers.ts';
+import { PEOPLE, customExercise, makeHarness, session, sessionExercise, sets, workout, type Harness } from './helpers.ts';
 
 interface Item { exerciseId: string; name: string; synonyms: string[]; origin: string; primaryMuscles: string[]; equipment: string; logType: string; lastUsedAt: string | null }
 const search = (h: Harness, params: Record<string, string | number>, headers: Record<string, string> = {}) =>
@@ -134,6 +134,24 @@ describe('RF-SAU-EXERCICIO-005 Histórico do exercício', () => {
     const rest = await h.ok<{ items: unknown[]; nextToken: string | null }>(PEOPLE.guilherme, 'GetExerciseHistory', { memberId: 'guilherme', exerciseId: 'dumbbell-pullover', limit: 4, nextToken: page.nextToken });
     expect(rest).toMatchObject({ nextToken: null });
     expect(rest.items).toHaveLength(2);
+  });
+
+  it('[RF-SAU-EXERCICIO-005] C01 Histórico: a ordem é a do tempo, mesmo com sessões de outro fuso', async () => {
+    const h = await makeHarness();
+    // 22:00 in Sao Paulo is 01:00 of the next day in UTC: after the one of 23:00Z.
+    const [first, last] = ['2026-12-06T23:00:00Z', '2026-12-06T22:00:00-03:00'] as const;
+    await h.save(
+      workout('W1', 'guilherme', 'Puxar 1', [{ exerciseId: 'dumbbell-pullover' }]),
+      session('S-LAST', 'guilherme', last, [sessionExercise('dumbbell-pullover', sets(last, [16, 12]))], { workoutId: 'W1', workoutName: 'Puxar 1' }),
+      session('S-FIRST', 'guilherme', first, [sessionExercise('dumbbell-pullover', sets(first, [14, 12]))], { workoutId: 'W1', workoutName: 'Puxar 1' }),
+    );
+    const history = await h.ok<{ items: Array<{ sessionId: string }> }>(PEOPLE.guilherme, 'GetExerciseHistory', { memberId: 'guilherme', exerciseId: 'dumbbell-pullover' });
+    expect(history.items.map((i) => i.sessionId)).toEqual(['S-LAST', 'S-FIRST']);
+    const list = await h.ok<{ items: Array<{ lastSessionAt: string }> }>(PEOPLE.guilherme, 'ListWorkouts', { memberId: 'guilherme' });
+    expect(list.items[0]?.lastSessionAt).toBe(last);
+    // The heavier load came second, so it is the record.
+    const summary = await h.ok<{ records: Array<{ kind: string; value: number }> }>(PEOPLE.guilherme, 'GetWorkoutSessionSummary', { sessionId: 'S-LAST' });
+    expect(summary.records).toEqual(expect.arrayContaining([expect.objectContaining({ kind: 'max_load', value: 16 })]));
   });
 
   it('[RF-SAU-EXERCICIO-005] C02 Durante a execução', async () => {
