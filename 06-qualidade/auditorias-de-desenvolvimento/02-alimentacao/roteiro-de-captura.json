@@ -3278,6 +3278,22 @@
    "como_chegar": "Receitas, estado `ingrediente` do protótipo: Ingrediente numa medida do alimento"
   },
   {
+   "id": "receitas-ingrediente-medidas",
+   "tela": "Receitas",
+   "estado": "ingrediente",
+   "rfs": [
+    "RF-ALI-RECEITA-008"
+   ],
+   "criterios": [
+    "RF-ALI-RECEITA-008:C02"
+   ],
+   "descricao": "Medidas de um alimento sólido sem densidade: sem colher de sopa",
+   "plataformas": [
+    "and"
+   ],
+   "como_chegar": "Receitas, estado `ingrediente` do protótipo: escolher \"Aveia em flocos\" e tocar em \"Medida\""
+  },
+  {
    "id": "receitas-editar",
    "tela": "Receitas",
    "estado": "editar",
