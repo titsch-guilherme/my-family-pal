@@ -10094,6 +10094,204 @@
       "origem": "playwright"
     },
     {
+      "arquivo": "web-inicio-dependente-carregando-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "InicioDependente",
+      "estado": "carregando",
+      "rfs": [
+        "RF-IDF-MEMBRO-005"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Primeira abertura: os três cartões guardam o lugar",
+      "roteiro": "inicio-dependente-carregando",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 89645)",
+      "sha": "f406cd630",
+      "capturado_em": "2026-12-23T21:52:59",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-inicio-dependente-carregando-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "InicioDependente",
+      "estado": "carregando",
+      "rfs": [
+        "RF-IDF-MEMBRO-005"
+      ],
+      "criterios": [],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Primeira abertura: os três cartões guardam o lugar",
+      "roteiro": "inicio-dependente-carregando",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 89645)",
+      "sha": "f406cd630",
+      "capturado_em": "2026-12-23T21:53:01",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-inicio-dependente-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "InicioDependente",
+      "estado": "inicio",
+      "rfs": [
+        "RF-IDF-MEMBRO-005"
+      ],
+      "criterios": [
+        "RF-IDF-MEMBRO-005:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Início da dependente com conta vinculada: metas, cardápio de hoje, objetivos e treinos",
+      "roteiro": "inicio-dependente",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 89645)",
+      "sha": "f406cd630",
+      "capturado_em": "2026-12-23T21:52:40",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-inicio-dependente-erro-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "InicioDependente",
+      "estado": "erro",
+      "rfs": [
+        "RF-IDF-MEMBRO-005"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Saúde fora do ar: só o cartão de objetivos e treinos falha",
+      "roteiro": "inicio-dependente-erro",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 89645)",
+      "sha": "f406cd630",
+      "capturado_em": "2026-12-23T21:53:03",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-inicio-dependente-erro-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "InicioDependente",
+      "estado": "erro",
+      "rfs": [
+        "RF-IDF-MEMBRO-005"
+      ],
+      "criterios": [],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Saúde fora do ar: só o cartão de objetivos e treinos falha",
+      "roteiro": "inicio-dependente-erro",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 89645)",
+      "sha": "f406cd630",
+      "capturado_em": "2026-12-23T21:53:06",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-inicio-dependente-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "InicioDependente",
+      "estado": "inicio",
+      "rfs": [
+        "RF-IDF-MEMBRO-005"
+      ],
+      "criterios": [
+        "RF-IDF-MEMBRO-005:C01"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Início da dependente com conta vinculada: metas, cardápio de hoje, objetivos e treinos",
+      "roteiro": "inicio-dependente",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 89645)",
+      "sha": "f406cd630",
+      "capturado_em": "2026-12-23T21:52:46",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-inicio-dependente-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "InicioDependente",
+      "estado": "inicio",
+      "rfs": [
+        "RF-IDF-MEMBRO-005"
+      ],
+      "criterios": [
+        "RF-IDF-MEMBRO-005:C01"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Início da dependente com conta vinculada: metas, cardápio de hoje, objetivos e treinos",
+      "roteiro": "inicio-dependente",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 89645)",
+      "sha": "f406cd630",
+      "capturado_em": "2026-12-23T21:52:49",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-inicio-dependente-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "InicioDependente",
+      "estado": "inicio",
+      "rfs": [
+        "RF-IDF-MEMBRO-005"
+      ],
+      "criterios": [
+        "RF-IDF-MEMBRO-005:C01"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Início da dependente com conta vinculada: metas, cardápio de hoje, objetivos e treinos",
+      "roteiro": "inicio-dependente",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 89645)",
+      "sha": "f406cd630",
+      "capturado_em": "2026-12-23T21:52:43",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-inicio-dependente-vazio-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "InicioDependente",
+      "estado": "vazio",
+      "rfs": [
+        "RF-IDF-MEMBRO-005"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Sem metas, cardápio, objetivo nem plano: cada cartão diz o que falta",
+      "roteiro": "inicio-dependente-vazio",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 89645)",
+      "sha": "f406cd630",
+      "capturado_em": "2026-12-23T21:52:53",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-inicio-dependente-vazio-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "InicioDependente",
+      "estado": "vazio",
+      "rfs": [
+        "RF-IDF-MEMBRO-005"
+      ],
+      "criterios": [],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Sem metas, cardápio, objetivo nem plano: cada cartão diz o que falta",
+      "roteiro": "inicio-dependente-vazio",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 89645)",
+      "sha": "f406cd630",
+      "capturado_em": "2026-12-23T21:52:56",
+      "origem": "playwright"
+    },
+    {
       "arquivo": "web-login-compact-escuro.png",
       "tipo": "imagem",
       "plataforma": "web",
@@ -11784,5 +11982,5 @@
       "origem": "playwright"
     }
   ],
-  "atualizado": "2026-12-23T23:42:19"
+  "atualizado": "2026-12-23T21:53:06"
 }
