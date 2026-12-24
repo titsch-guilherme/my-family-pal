@@ -1,7 +1,7 @@
 {
   "modulo": "05-backoffice",
-  "sha": "2fe77658c",
-  "gerado_em": "2026-12-24T11:50:50",
+  "sha": "d3eaa721e",
+  "gerado_em": "2026-12-24T14:14:38",
   "tamanhos": [
     "compact",
     "medium",
@@ -55,7 +55,7 @@
     "Entrar": {
       "prototipo": "05-design/telas/3-aprovado/backoffice/Entrar/Entrar.dc.html",
       "etapa": "3-aprovado",
-      "hash": "4aa8c8c0fc2ed122",
+      "hash": "3939a5201efb1cf7",
       "estados": [
         "entrar",
         "primeiroAcesso",
@@ -140,8 +140,8 @@
       "aceitos": [],
       "textos_fora": [],
       "textos": {
-        "catalogo": 118,
-        "dado": 13,
+        "catalogo": 119,
+        "dado": 12,
         "fora": 0
       },
       "bloqueios": 0
@@ -265,8 +265,8 @@
       "estado": 0
     },
     "textos": {
-      "catalogo": 840,
-      "dado": 62,
+      "catalogo": 841,
+      "dado": 61,
       "fora": 0
     }
   }

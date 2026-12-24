@@ -41,9 +41,12 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Configuração obrigatória |  |  |  |  |  |  |
-| C02 Desistir no meio |  |  |  |  |  |  |
-| C03 Convite vencido |  |  |  |  |  |  |
+| C01 Configuração obrigatória | bko | unitário | `codigo/servicos/servicos-cqrs/servico-backoffice/command-side/tests/operators.test.ts` | Local (Vitest) | E1 | passou |
+| C01 Configuração obrigatória | admin | mockado | `codigo/apps/web-admin-app/tests/operator-access.test.tsx` | Local (Vitest) | E1 | passou |
+| C02 Desistir no meio | admin | mockado | `codigo/apps/web-admin-app/tests/operator-access.test.tsx` | Local (Vitest) | E1 | passou |
+| C03 Convite vencido | admin | mockado | `codigo/apps/web-admin-app/tests/operator-access.test.tsx` | Local (Vitest) | E1 | passou |
+| C01 Configuração obrigatória | admin | screenshot (Chromium, captura `bko-entrar-primeiro-acesso`) | `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/roteiro-de-captura.json` | Local (Chromium) | E1 | passou |
+| C03 Convite vencido | admin | screenshot (Chromium, captura `bko-entrar-recuperar`) | `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/roteiro-de-captura.json` | Local (Chromium) | E1 | passou |
 
 ## 2. Execuções
 
@@ -51,6 +54,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
+| E1 | 2026-12-24 | `d3eaa721e` | Local (Vitest e Chromium) | passou | PR titsch-guilherme/my-family-pal#PRNUM; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
 
 ## 3. RNF verificados junto
 
@@ -73,4 +77,4 @@ Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a últ
 
 ## 6. Desvios e observações
 
-Nenhum.
+O Cognito cadastra o autenticador antes da passkey e deixa pular a passkey; o painel para em "Crie sua passkey" (DEC-1210). Em 2026-12-24, contra dev e antes desta correção, uma jornada com o Cognito real provou o C02 e mostrou que pular a passkey dava acesso ao painel. Falta a jornada E2E depois do deploy. O C03 não tem jornada possível: o convite só vence em 72 horas.

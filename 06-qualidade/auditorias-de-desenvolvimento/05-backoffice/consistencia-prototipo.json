@@ -1,8 +1,8 @@
 {
   "modulo": "05-backoffice",
-  "sha": "2fe77658c",
+  "sha": "d3eaa721e",
   "base": "c6bc0706f294aa4eb80c70bacd79ec9527a79bf3",
-  "gerado_em": "2026-12-24T12:01:18",
+  "gerado_em": "2026-12-24T14:23:25",
   "telas": {
     "Busca": {
       "hash": "9b8e191e457bf4fb",
@@ -73,7 +73,7 @@
       "mudou": {}
     },
     "Entrar": {
-      "hash": "4aa8c8c0fc2ed122",
+      "hash": "3939a5201efb1cf7",
       "por_tamanho": {
         "compact": {
           "nav": "sem",
@@ -105,6 +105,12 @@
         }
       },
       "mudou": {
+        "primeiroAcesso": [
+          "compact",
+          "expanded",
+          "large",
+          "medium"
+        ],
         "recuperar": [
           "compact",
           "medium",
@@ -153,8 +159,8 @@
       },
       "mudou": {
         "ficha": [
-          "medium",
           "compact",
+          "medium",
           "expanded",
           "large"
         ],
@@ -172,8 +178,8 @@
         ],
         "revelado": [
           "compact",
-          "medium",
           "expanded",
+          "medium",
           "large"
         ],
         "dependente": [
@@ -189,8 +195,8 @@
           "large"
         ],
         "bloqueada": [
-          "compact",
           "medium",
+          "compact",
           "expanded",
           "large"
         ],
@@ -214,8 +220,8 @@
         ],
         "remover": [
           "compact",
-          "medium",
           "expanded",
+          "medium",
           "large"
         ],
         "excecaoTeto": [
@@ -231,8 +237,8 @@
           "large"
         ],
         "leitura": [
-          "compact",
           "medium",
+          "compact",
           "expanded",
           "large"
         ]
@@ -274,12 +280,12 @@
         "ficha": [
           "compact",
           "medium",
-          "expanded",
-          "large"
+          "large",
+          "expanded"
         ],
         "confirmarBloqueio": [
-          "compact",
           "expanded",
+          "compact",
           "large",
           "medium"
         ],
@@ -298,8 +304,8 @@
         "encerrarSessoes": [
           "compact",
           "medium",
-          "expanded",
-          "large"
+          "large",
+          "expanded"
         ],
         "sessoesEncerradas": [
           "compact",
@@ -335,14 +341,14 @@
         ],
         "mcpDependente": [
           "compact",
-          "expanded",
           "medium",
+          "expanded",
           "large"
         ],
         "mcpSuporte": [
           "compact",
-          "expanded",
           "medium",
+          "expanded",
           "large"
         ]
       }
@@ -420,8 +426,8 @@
       },
       "mudou": {
         "lista": [
-          "medium",
           "compact",
+          "medium",
           "expanded",
           "large"
         ],
@@ -556,8 +562,8 @@
           "medium"
         ],
         "impacto": [
-          "medium",
           "compact",
+          "medium",
           "expanded",
           "large"
         ],
@@ -569,14 +575,14 @@
         ],
         "mcp": [
           "compact",
-          "expanded",
           "medium",
+          "expanded",
           "large"
         ],
         "mcpHistorico": [
           "compact",
-          "expanded",
           "medium",
+          "expanded",
           "large"
         ],
         "mcpVazio": [

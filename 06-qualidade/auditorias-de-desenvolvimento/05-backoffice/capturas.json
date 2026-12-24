@@ -62,8 +62,8 @@
       "descricao": "Primeiro acesso: criar passkey",
       "roteiro": "bko-entrar-primeiro-acesso",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 24282)",
-      "sha": "bbb3e7c19",
-      "capturado_em": "2026-12-24T14:07:35",
+      "sha": "d3eaa721e",
+      "capturado_em": "2026-12-24T14:12:37",
       "origem": "playwright"
     },
     {
@@ -83,8 +83,8 @@
       "descricao": "Primeiro acesso: criar passkey",
       "roteiro": "bko-entrar-primeiro-acesso",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 24282)",
-      "sha": "bbb3e7c19",
-      "capturado_em": "2026-12-24T14:07:39",
+      "sha": "d3eaa721e",
+      "capturado_em": "2026-12-24T14:12:41",
       "origem": "playwright"
     },
     {
@@ -94,9 +94,11 @@
       "tela": "Entrar",
       "estado": "recuperar",
       "rfs": [
+        "RF-BKO-ACESSO-002",
         "RF-BKO-ACESSO-008"
       ],
       "criterios": [
+        "RF-BKO-ACESSO-002:C03",
         "RF-BKO-ACESSO-008:C02",
         "RF-BKO-ACESSO-008:C03"
       ],
@@ -104,9 +106,9 @@
       "tema": "claro",
       "descricao": "Perdi minha passkey",
       "roteiro": "bko-entrar-recuperar",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 14006)",
-      "sha": "d4b0a2e84",
-      "capturado_em": "2026-12-24T11:43:47",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 24282)",
+      "sha": "d3eaa721e",
+      "capturado_em": "2026-12-24T14:12:44",
       "origem": "playwright"
     },
     {
@@ -116,9 +118,11 @@
       "tela": "Entrar",
       "estado": "recuperar",
       "rfs": [
+        "RF-BKO-ACESSO-002",
         "RF-BKO-ACESSO-008"
       ],
       "criterios": [
+        "RF-BKO-ACESSO-002:C03",
         "RF-BKO-ACESSO-008:C02",
         "RF-BKO-ACESSO-008:C03"
       ],
@@ -126,9 +130,9 @@
       "tema": "claro",
       "descricao": "Perdi minha passkey",
       "roteiro": "bko-entrar-recuperar",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 14006)",
-      "sha": "d4b0a2e84",
-      "capturado_em": "2026-12-24T11:43:51",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 24282)",
+      "sha": "d3eaa721e",
+      "capturado_em": "2026-12-24T14:12:48",
       "origem": "playwright"
     },
     {
