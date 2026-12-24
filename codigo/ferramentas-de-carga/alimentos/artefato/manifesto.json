@@ -2,7 +2,7 @@
   "catalogo": "alimentos-base",
   "servico": "servico-alimentacao",
   "particao": "CATALOG#base",
-  "versao": "2026-12-24.1",
+  "versao": "2026-12-24.2",
   "fontes": [
     {
       "id": "usda-foundation",
@@ -24,8 +24,8 @@
   "arquivos": [
     {
       "nome": "alimentos-base.jsonl.gz",
-      "sha256": "86fa02941c7e60c3c95c555b17f8e4ea8c3c3c9afc9bf7c8bb0b308805ad2610",
-      "sha256Conteudo": "d4dcc50f98081e87551e8a79941cb6d883bffae8273a36cca0e60b0f02719976",
+      "sha256": "55a577ff8c97ff6aa2f64128dedaa19e5021407892f70bd4d2419c9e387b3357",
+      "sha256Conteudo": "2aebc2ea91c9738925d9dcc3db66efeddfafd8e9ab2efbaede74e2d685df4f6f",
       "itens": 8157
     }
   ],
