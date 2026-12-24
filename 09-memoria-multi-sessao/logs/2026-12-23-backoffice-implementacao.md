@@ -17,5 +17,5 @@ status: ativo
 - O deploy em dev do PR 445 falhou na criação do pool: o Cognito recusa o domínio de prefixo como `RelyingPartyId`, porque o domínio só nasce depois do pool. Corrigido sem o valor explícito, que por padrão já é o domínio de prefixo. O synth e o `cdk diff` não pegam esse tipo de recusa.
 - Serviço `servico-backoffice` com os operadores, e a API administrativa em dev (DEC-1013, DEC-1014, DIV-516 a DIV-518). Escrever o serviço mostrou dois ajustes no esquema do pool, que foram no PR 445 porque o Cognito não deixa mudá-lo depois.
 - PR 461 (correção) na `main`: pilha dos operadores criada em dev em 2026-12-23 23:39 UTC, com o primeiro administrador convidado. A prova do ADR-0060 §8 passou (DEC-1015).
-- DIV-517 e DIV-518 decididas pelo responsável em 2026-12-24 00:19 UTC (DEC-1016, DEC-1017). As regras, os contratos e o serviço mudam juntos, com a capacidade na r10. O convite entrou junto com a mudança de papel, porque a tela aprovada também pede a passkey nele.
+- DIV-517 e DIV-518 decididas pelo responsável em 2026-12-24 00:19 UTC (DEC-1016, DEC-1017). As regras, os contratos e o serviço mudam juntos, com a capacidade na r10, aprovada em 2026-12-24 00:23 UTC. O convite entrou junto com a mudança de papel, porque a tela aprovada também pede a passkey nele.
 - Faixas desta thread: DEC-1010 a 1019 (até 1017, e 1019), DIV-510 a 519, PQ-605 a 609.
