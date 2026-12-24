@@ -115,7 +115,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E10 | 2026-12-18 | `5b2a4bbf7` | Local macOS: JVM (Gradle), Maestro e jornadas do Android contra dev, Vitest | passou | PR titsch-guilherme/my-family-pal#342; suítes inteiras de and e web do 03 depois da mudança do `Card` na main |
 | E11 | 2026-12-23 | `1742fe70` | Local Linux (Vitest) | passou | PR titsch-guilherme/my-family-pal#424; suítes do serviço: command-side 241 e query-side 100, todas passaram, com a recusa de data de mais de 30 dias |
 | E12 | 2026-12-23 | `7b18ad13` | Local Linux (Vitest; capturas no Chromium) | passou | PR titsch-guilherme/my-family-pal#424; web-app: workouts 281 testes e as capturas da tela de planos |
-| E13 | 2026-12-24 | `650171fd2` | Local macOS: JVM (Gradle), Roborazzi, Maestro simulado e jornadas do Android contra dev (emulador de referência) | passou | SEM-PR; Android: 798 testes do módulo 03, 2 fluxos simulados e as jornadas do 03 |
+| E13 | 2026-12-24 | `650171fd2` | Local macOS: JVM (Gradle), Roborazzi, Maestro simulado e jornadas do Android contra dev (emulador de referência) | passou | [PR 561](https://github.com/titsch-guilherme/my-family-pal/pull/561); Android: 798 testes do módulo 03, 2 fluxos simulados e as jornadas do 03 |
 
 ## 3. RNF verificados junto
 
