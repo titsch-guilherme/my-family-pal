@@ -41,6 +41,14 @@ describe('management of the foods of a family', () => {
     });
   });
 
+  it('says that only the kind of a named measure changed', async () => {
+    const h = await makeAdminHarness();
+    const { foodId } = await h.ok<{ foodId: string }>(PEOPLE.marina, 'CreateFood', { ...BOLO, measures: [{ kind: 'slice', name: 'Pedaço', baseAmount: 25 }] });
+    const { effect } = await h.confirm('bia', 'AdminUpdateFood', { familyId: FAMILY, foodId, values: BOLO.values, measures: [{ kind: 'unit', name: 'Pedaço', baseAmount: 25 }] });
+    expect(effect).toContain('mudam: medidas');
+    expect(h.trail.records.at(-1)?.changes).toContainEqual({ field: 'measures', before: expect.arrayContaining(['Pedaço (slice): 25']), after: expect.arrayContaining(['Pedaço (unit): 25']) });
+  });
+
   it('[RF-BKO-API-005] C01 Corrigir um alimento da família: the use case alone says what changes, and its preview writes nothing', async () => {
     const { h, fix } = await withFoodInRecipe();
     const before = structuredClone([...h.store.records]);
