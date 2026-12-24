@@ -8,8 +8,8 @@ import { NOW, commandUrl, makeHarness, testConfig } from './helpers.ts';
 export const REASON = { category: 'data-correction', text: 'Caso 4821' } as const;
 
 /** The families' app and the operators' app over the same store, as in the service. */
-export const makeAdminHarness = async () => {
-  const family = await makeHarness();
+export const makeAdminHarness = async (baseFoods = seedBaseFoods()) => {
+  const family = await makeHarness(baseFoods);
   const trail = new MemoryAuditWriter();
   const logs: string[] = [];
   let seq = 0;
@@ -17,7 +17,7 @@ export const makeAdminHarness = async () => {
     {
       config: { ...testConfig, logLevel: 'info' },
       store: family.store,
-      baseCatalog: new MemoryBaseCatalog(seedBaseFoods()),
+      baseCatalog: new MemoryBaseCatalog(baseFoods),
       directory: family.directory,
       idempotencyStore: new InMemoryIdempotencyStore(),
       admin: {

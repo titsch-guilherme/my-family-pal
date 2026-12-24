@@ -270,6 +270,15 @@ describe('cards of data, with the real services', () => {
     expect(cardsOf(events)).toMatchObject([{ type: 'proposal', kind: 'meal_log', state: 'pending' }]);
   });
 
+  it('shows only the question when a request that looked something up ends in one', async () => {
+    const world = await makeWorld(new ScriptedModel());
+    const { guilhermeId, liaId } = world.family;
+    await eat(world, guilhermeId, 'breakfast', 'Pão', 300);
+    world.model.add(call('get_food_diary', { memberId: guilhermeId, date: TODAY }), { deltas: ['De quem?'], calls: [['ask_to_choose', { of: 'members', options: [{ id: guilhermeId, label: 'Guilherme' }, { id: liaId, label: 'Lia' }] }]] });
+    const { events } = await world.send('repete o café de ontem', guilherme);
+    expect(cardsOf(events)).toMatchObject([{ type: 'choice', options: [{ optionId: guilhermeId }, { optionId: liaId }] }]);
+  });
+
   it('tells the model about the card when the data is too long for it', async () => {
     const world = await makeWorld(new ScriptedModel());
     const { guilhermeId } = world.family;

@@ -1,5 +1,6 @@
 import type { AdminApi, AuditSubject } from '@mfp/admin-kit';
 import AdminGetFood from '@mfp/contracts/nutrition/admin/queries/AdminGetFood.v1.json' with { type: 'json' };
+import AdminGetMemberData from '@mfp/contracts/nutrition/admin/queries/AdminGetMemberData.v1.json' with { type: 'json' };
 import AdminGetRecipe from '@mfp/contracts/nutrition/admin/queries/AdminGetRecipe.v1.json' with { type: 'json' };
 import AdminGetWeeklyMenu from '@mfp/contracts/nutrition/admin/queries/AdminGetWeeklyMenu.v1.json' with { type: 'json' };
 import AdminSearchFoods from '@mfp/contracts/nutrition/admin/queries/AdminSearchFoods.v1.json' with { type: 'json' };
@@ -10,12 +11,18 @@ import type { FastifyRequest } from 'fastify';
 import type { AdminFoodQueries } from '../../../application/admin-food-queries.ts';
 import type { AdminMenuQueries } from '../../../application/admin-menu-queries.ts';
 import type { AdminRecipeQueries } from '../../../application/admin-recipe-queries.ts';
+import type { MemberData } from '../../../application/member-data.ts';
 import type { WeeklyMenuQuery } from '../../../application/menu-queries.ts';
 import type { FoodQuery, SearchFoodsQuery } from '../../../application/queries.ts';
 import type { RecipeQuery, SearchRecipesQuery } from '../../../application/recipe-queries.ts';
 import { timeZoneOf } from '../../../domain/local-date.ts';
 
-export type AdminQueryHandlers = AdminRecipeQueries & AdminMenuQueries & AdminFoodQueries;
+/** Roles that may see sensitive data (matrix in the README of the module 05). */
+const REVEALS: ReadonlySet<string> = new Set(['platform-admin', 'support']);
+
+export interface AdminQueryHandlers extends AdminRecipeQueries, AdminMenuQueries, AdminFoodQueries {
+  readonly memberData: MemberData;
+}
 
 const actorOf = ({ actor }: FastifyRequest): Actor => {
   if (!actor) throw new UnauthorizedError();
@@ -36,4 +43,15 @@ export const registerAdminQueries = (admin: AdminApi, handlers: AdminQueryHandle
   admin.query(AdminGetWeeklyMenu, (query: Omit<WeeklyMenuQuery, 'actor'>, _session, request) => handlers.getWeeklyMenu({ ...query, actor: actorOf(request) }), ofFamily);
   admin.query(AdminSearchFoods, (query: Omit<SearchFoodsQuery, 'actor'>, _session, request) => handlers.searchFoods({ ...query, actor: actorOf(request) }), ofFamily);
   admin.query(AdminGetFood, (query: Omit<FoodQuery, 'actor'>, _session, request) => handlers.getFood({ ...query, actor: actorOf(request) }), ofFamily);
+  admin.query(
+    AdminGetMemberData,
+    ({ familyId, memberId }: { readonly familyId: string; readonly memberId: string }, { operator }, request) =>
+      handlers.memberData({
+        familyId,
+        memberId,
+        viewer: { operatorId: operator.operatorId, mayReveal: operator.roles.some((role) => REVEALS.has(role)) },
+        timeZone: timeZoneOf(request.headers['x-time-zone']),
+      }),
+    ({ familyId, memberId }) => ({ target: { type: 'member', id: memberId }, familyId }),
+  );
 };
