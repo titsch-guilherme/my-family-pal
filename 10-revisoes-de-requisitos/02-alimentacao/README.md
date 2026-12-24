@@ -3,7 +3,7 @@ id: REV-ALI
 status: ativo
 deriva_de: [01-requisitos-funcionais/02-alimentacao, 10-revisoes-de-requisitos/README.md]
 afeta: [01-requisitos-funcionais/02-alimentacao, 05-design, 03-arquitetura/01-sistema/02-decisoes-adr]
-atualizado: 2026-12-22
+atualizado: 2026-12-23
 ---
 
 # Revisões — 02-alimentacao (`02-alimentacao`)
@@ -16,9 +16,9 @@ Registro das auditorias de prontidão e das rodadas de revisão holística do m�
 
 <!-- gerado:inicio -->
 
-_Seção gerada por `revisao_requisitos.py` em 2026-12-22T21:50:39. Não edite à mão._
+_Seção gerada por `revisao_requisitos.py` em 2026-12-23T23:39:06. Não edite à mão._
 
-## Prontidão atual (2026-12-22)
+## Prontidão atual (2026-12-23)
 
 **73 de 79 RFs prontos para desenvolvimento (92.4%)**; 7 artefatos bloqueando.
 
@@ -26,7 +26,7 @@ _Seção gerada por `revisao_requisitos.py` em 2026-12-22T21:50:39. Não edite �
 |---|---|---|---|
 | Requisito | 79 | 79 | 0 |
 | Pergunta em aberto | 41 | 40 | 0 |
-| ADR | 15 | 14 | 0 |
+| ADR | 16 | 14 | 0 |
 | Componente | 30 | 30 | 0 |
 | Tela | 7 | 7 | 0 |
 | Fluxo | 3 | 3 | 0 |
@@ -34,11 +34,11 @@ _Seção gerada por `revisao_requisitos.py` em 2026-12-22T21:50:39. Não edite �
 Principais bloqueios:
 
 - RF-ALI-ALIMENTO-018: linha na matriz de rastreabilidade — ausente (1 RF)
-- RF-ALI-ALIMENTO-019: linha na matriz de rastreabilidade — ausente (1 RF)
 - RF-ALI-CARDAPIO-013: linha na matriz de rastreabilidade — ausente (1 RF)
 - RF-ALI-MACRO-013: linha na matriz de rastreabilidade — ausente (1 RF)
 - RF-ALI-RECEITA-010: linha na matriz de rastreabilidade — ausente (1 RF)
 - RF-ALI-RECEITA-011: linha na matriz de rastreabilidade — ausente (1 RF)
+- ADR-0078 — Ler a própria escrita pela versão do agregado, começando pela família — alterado depois da aprovação (1 RF)
 - Telas da capacidade catalogo-de-receitas (não desenhadas) — ausentes (1 RF)
 
 ## Auditorias

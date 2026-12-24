@@ -1,0 +1,102 @@
+import type { IdempotencyStore } from '@mfp/service-kit';
+import type { Operator, OperatorRole } from '../domain/operator.ts';
+
+export interface Clock {
+  now(): Date;
+}
+
+export interface IdGenerator {
+  next(): string;
+}
+
+/** What only reads the operators' pool. */
+export interface OperatorReader {
+  /** The operator of the account a token was issued to (`sub`). An account replaced by a reset of the factors is not one. */
+  ofAccount(subject: string): Promise<Operator | undefined>;
+  find(operatorId: string): Promise<Operator | undefined>;
+  list(): Promise<ReadonlyArray<Operator>>;
+}
+
+export interface Invitation {
+  readonly email: string;
+  readonly name: string;
+  readonly roles: ReadonlyArray<OperatorRole>;
+}
+
+/** The operators' pool (ADR-0060). Roles are read from it on every call, so a change is worth on the next one. */
+export interface OperatorDirectory extends OperatorReader {
+  /** Creates the account and has the invitation e-mailed. Refuses an e-mail that is already an operator. */
+  invite(invitation: Invitation): Promise<Operator>;
+  setRoles(operator: Operator, roles: ReadonlyArray<OperatorRole>): Promise<void>;
+  /** Blocks the sign-in and ends every session. */
+  deactivate(operator: Operator): Promise<void>;
+  /** Removes both factors and sends a new invitation, keeping the `operatorId`, the name, the e-mail and the roles. */
+  resetFactors(operator: Operator): Promise<Operator>;
+  signOutEverywhere(operator: Operator): Promise<void>;
+}
+
+/** Passkeys of the holder of an access token: Cognito only tells them to the operator, not to an administrator. */
+export interface PasskeyCounter {
+  count(accessToken: string): Promise<number>;
+}
+
+/** What the pool does not keep about an operator, noted each time the operator opens a session. */
+export interface OperatorActivity {
+  readonly lastAccessAt: Date;
+  readonly passkeys: number;
+}
+
+export interface ActivityStore {
+  get(operatorId: string): Promise<OperatorActivity | undefined>;
+  put(operatorId: string, activity: OperatorActivity): Promise<void>;
+}
+
+export interface Confirmation {
+  readonly id: string;
+  readonly operatorId: string;
+  /** Hash of the operation and its parameters. */
+  readonly fingerprint: string;
+  readonly expiresAt: Date;
+}
+
+export interface ConfirmationStore {
+  save(confirmation: Confirmation): Promise<void>;
+  /** Spends the confirmation; `false` when it is unknown, expired, already used or of another operator or parameters. */
+  consume(id: string, operatorId: string, fingerprint: string, now: Date): Promise<boolean>;
+}
+
+/** Serializes the commands that could, together, remove the last platform administrator. */
+export interface AdminLock {
+  run<T>(work: () => Promise<T>): Promise<T>;
+}
+
+export type Channel = 'web' | 'api' | 'mcp';
+
+/** Fields of RN-BKO-AUDIT-002. Never the values of health data. */
+export interface AuditRecord {
+  readonly id: string;
+  readonly at: Date;
+  readonly operatorId: string;
+  readonly roles: ReadonlyArray<OperatorRole>;
+  readonly channel: Channel | undefined;
+  readonly clientId: string;
+  readonly operation: string;
+  readonly target?: { readonly type: 'operator'; readonly id: string };
+  readonly reason?: { readonly category: string; readonly text: string };
+  /** `requested` is written before a command takes effect, so nothing changes without a record. */
+  readonly result: 'requested' | 'done' | 'refused' | 'failed';
+  readonly code?: string;
+  readonly correlationId: string;
+}
+
+/** Append-only. */
+export interface AuditTrail {
+  append(record: AuditRecord): Promise<void>;
+}
+
+export interface ControlStores {
+  readonly activity: ActivityStore;
+  readonly confirmations: ConfirmationStore;
+  readonly adminLock: AdminLock;
+  readonly idempotency: IdempotencyStore;
+}
