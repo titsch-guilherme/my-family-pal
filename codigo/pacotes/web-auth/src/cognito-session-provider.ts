@@ -292,7 +292,10 @@ export function createCognitoSessionProvider(options: CognitoSessionProviderOpti
       const raw = storage.getItem(PENDING_KEY);
       storage.removeItem(PENDING_KEY);
       const pending = raw ? (JSON.parse(raw) as PendingLogin) : null;
-      if (params.get('error') && saysBlocked(params.get('error_description'))) {
+      // Only for a sign-in that this tab started: this ends the session and erases the family's data of the browser, so a
+      // link with the message in its address must not be enough.
+      const ours = pending !== null && (params.get('state') ?? pending.state) === pending.state;
+      if (params.get('error') && ours && saysBlocked(params.get('error_description'))) {
         endBlocked();
         throw blockedError();
       }

@@ -49,6 +49,16 @@ describe('[RF-IDF-AUTH-012] C02 Entrar com a conta bloqueada', () => {
     expect(session.getSnapshot()).toEqual(BLOCKED);
   });
 
+  it('[RF-IDF-AUTH-012] C07 um endereço montado por outra pessoa não encerra a sessão nem mostra o bloqueio', async () => {
+    const error = `error=invalid_request&error_description=${encodeURIComponent(REFUSAL)}`;
+    const { session, calls } = provider(() => Response.json({}), { handler: true });
+    await expect(session.handleRedirectCallback(`${CALLBACK}?${error}`)).rejects.toMatchObject({ code: 'idp-error' });
+    await session.signIn();
+    await expect(session.handleRedirectCallback(`${CALLBACK}?${error}&state=outro`)).rejects.toMatchObject({ code: 'idp-error' });
+    expect(session.getSnapshot().status).not.toBe('blocked');
+    expect(calls).toEqual([]);
+  });
+
   it('[RF-IDF-AUTH-012] C02 Google: a recusa vem na troca do código, com e sem o token handler', async () => {
     const direct = provider(() => Response.json({ error: 'invalid_grant', error_description: REFUSAL }, { status: 400 }));
     await expect(direct.callback('code=c')).rejects.toMatchObject({ code: 'account-blocked' });
