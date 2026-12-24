@@ -584,7 +584,8 @@
     "TEXTO:menu.closeWarning": "96771066234602c9",
     "TEXTO:menu.fewerWarnings": "614a209e330c7e22",
     "TEXTO:menu.moreWarnings": "905097236c6d59d1",
-    "TEXTO:menu.oneMoreWarning": "ee021d25eda5124d"
+    "TEXTO:menu.oneMoreWarning": "ee021d25eda5124d",
+    "TEXTO:shell.loadingModule": "4e91a129f666f92c"
   },
   "mudancas": [
     {
@@ -4249,6 +4250,15 @@
       "sha": "02e842280",
       "de": "82118875911b9cc5",
       "para": "d6255348b51ca274"
+    },
+    {
+      "item": "TEXTO:shell.loadingModule",
+      "classe": "mecanica",
+      "ref": "DIV-1600",
+      "em": "2026-12-24T12:11:44",
+      "sha": "93f60180d",
+      "de": "",
+      "para": "4e91a129f666f92c"
     }
   ]
 }

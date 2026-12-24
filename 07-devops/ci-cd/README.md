@@ -48,6 +48,7 @@ flowchart LR
 | `ci-app-ios.yml` | `codigo/apps/app-ios/**` | Linux | Seção 3.4 (sem Mac) |
 | `ci-servicos.yml` | `codigo/servicos/servicos-cqrs/**`, `codigo/pacotes/service-kit/**`, `codigo/contratos/**`, base | Linux + DynamoDB Local | Matriz serviço × lado; seção 3.2 |
 | `ci-api-agente.yml` | `codigo/servicos/api-agente/**`, `service-kit`, contratos, base | Linux | Seção 3.3 |
+| `ci-mcp-backoffice.yml` | `codigo/servicos/mcp-backoffice/**`, serviços, `service-kit`, contratos, base | Linux | Typecheck, test e pacote do Lambda |
 | `ci-contratos.yml` | `codigo/contratos/**` | Linux | Seção 3.6 |
 | `ci-infra.yml` | `codigo/infra/**` | Linux | Seção 3.5 |
 | `ci-docs.yml` | `**/*.md`, `.github/**` | Linux | Links relativos e front matter (templates de PR são exceção) |
