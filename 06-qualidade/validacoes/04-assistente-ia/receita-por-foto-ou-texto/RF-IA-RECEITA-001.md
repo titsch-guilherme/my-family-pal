@@ -75,7 +75,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 Texto colado | ali, and, ios | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C01 Texto colado | web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C02 Escolher a foto | agente | — | N/A — a tabela de casos prova este cenário nas telas | — | — | — |
-| C02 Escolher a foto | ali, and, ios, web |  |  |  |  |  |
+| C02 Escolher a foto | ali, and, ios |  |  |  |  |  |
+| C02 Escolher a foto | web | mockado (Vitest + Testing Library) e screenshot | `codigo/apps/web-app/modules/assistant/tests/foto.test.tsx` | Local (Vitest) | E3 | passou |
 | C03 Foto de uma receita escrita | agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C03 Foto de uma receita escrita | ali, and, ios | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C03 Foto de uma receita escrita | web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
@@ -94,10 +95,12 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C08 Foto que não é receita | agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C08 Foto que não é receita | ali, and, ios | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C08 Foto que não é receita | web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
-| C09 Foto não é guardada | agente | unitário | `codigo/servicos/api-agente/tests/agent/rf-ia-conversa-photo.test.ts` | Local (Vitest) | E1 | passou |
-| C09 Foto não é guardada | ali, and, ios, web |  |  |  |  |  |
-| C10 Arquivo não aceito | agente | unitário | `codigo/servicos/api-agente/tests/agent/rf-ia-conversa-photo.test.ts` | Local (Vitest) | E1 | passou |
-| C10 Arquivo não aceito | ali, and, ios, web |  |  |  |  |  |
+| C09 Foto não é guardada | agente | unitário | `codigo/servicos/api-agente/tests/agent/rf-ia-conversa-photo.test.ts` | Local (Vitest) | E2 | passou |
+| C09 Foto não é guardada | ali, and, ios |  |  |  |  |  |
+| C09 Foto não é guardada | web | mockado (Vitest + Testing Library) e screenshot | `codigo/apps/web-app/modules/assistant/tests/foto.test.tsx` | Local (Vitest) | E3 | passou |
+| C10 Arquivo não aceito | agente | unitário | `codigo/servicos/api-agente/tests/agent/rf-ia-conversa-photo.test.ts` | Local (Vitest) | E2 | passou |
+| C10 Arquivo não aceito | ali, and, ios |  |  |  |  |  |
+| C10 Arquivo não aceito | web | mockado (Vitest + Testing Library) | `codigo/apps/web-app/modules/assistant/tests/foto.test.tsx` | Local (Vitest) | E3 | passou |
 | C11 Link de site | agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C11 Link de site | ali, and, ios | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C11 Link de site | web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
@@ -112,6 +115,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
 | E1 | 2026-12-24 | `2092adc6` | Local Linux (nuvem): Vitest (api-agente 331, infra 168) | passou | PR titsch-guilherme/my-family-pal#510; anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/` |
+| E2 | 2026-12-24 | `cac314cb` | Local Linux (nuvem): Vitest (api-agente 392) | passou | PR titsch-guilherme/my-family-pal#539; anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/` |
+| E3 | 2026-12-24 | `1a3142d5` | Local Linux (nuvem): Vitest (assistant 122, ui-web 121) e capturas no Chromium (48, 44 comparadas) | passou | PR titsch-guilherme/my-family-pal#522; anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/` |
 
 ## 3. RNF verificados junto
 
@@ -134,4 +139,4 @@ Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a últ
 
 ## 6. Desvios e observações
 
-- O serviço recebe a foto, usa uma vez e apaga (C09, C10). A proposta de receita (C01, C03 a C08, C11, C12) é da branch `claude/assistente-proposta-receita` e entra em outro PR. O teste com o modelo real espera a liberação da conta na AWS.
+- O serviço recebe a foto, usa uma vez e apaga (C09, C10). O botão "Escolher foto" (C02) vem da ferramenta `pick_photo`, só para adultos e onde há armazenamento de fotos. A proposta de receita (C01, C03 a C08, C11, C12) é da branch `claude/assistente-proposta-receita` e entra em outro PR. O teste com o modelo real espera a liberação da conta na AWS.

@@ -1,5 +1,6 @@
 ---
 status: ativo
+resumo: "MCP para membros, liberado membro a membro: ADR-0084, 8 RFs no 04 e 3 no 05, aprovados nas rodadas r08 e r06 (DEC-940 a DEC-943); telas aprovadas nas rodadas r09 do 04 e r07 do 05 (DEC-944); contratos do acesso escritos; assistente pausado aprovado na r10 do 04 (DEC-945); falta a prova do login em dev"
 ---
 # 2026-12-22: MCP para membros (módulos 04 e 05)
 

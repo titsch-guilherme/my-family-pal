@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 // Mocked cases of the history (RF-IA-CONVERSA-009) and of the confirmation cards (RF-IA-LIMITES-005, -010, -011).
 import { act, fireEvent, screen, waitFor, within } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import type { AssistantAction } from '../src/domain/assistant-gateway.ts';
 import type { ConfirmationPart, Conversation, MessagePart } from '../src/domain/conversation.ts';
 import { button, DONE, field, open, says, ScriptedGateway, send, STARTED } from './harness.tsx';
@@ -27,7 +27,7 @@ const removal = card({
   consequenceKey: 'assistant.confirm.irreversible',
   confirmLabelKey: 'assistant.confirm.removeMember',
 });
-const withCard = (part: ConfirmationPart, ...after: readonly MessagePart[]): Conversation => ({
+const withCard = (part: MessagePart, ...after: readonly MessagePart[]): Conversation => ({
   conversationId: 'c1',
   messages: [
     { messageId: 'q', role: 'user', state: 'complete', parts: [{ type: 'text', text: 'cancela o convite do pedro' }] },
@@ -111,6 +111,75 @@ describe('RF-IA-CONVERSA-009 Histórico de conversas', () => {
   });
 });
 
+describe('RF-IA-CONVERSA-005 Resultado da ação com cartão e atalho', () => {
+  const weight = (over: object = {}) =>
+    ({ type: 'result_card', actionId: 'act-1', domain: 'health', title: 'Peso', meta: '62 kg · Hoje', target: { memberId: 'marina', displayName: 'Marina' }, link: { destination: 'health.progress', entityId: 'marina' }, undo: { state: 'available' }, ...over }) as const;
+
+  it('[RF-IA-CONVERSA-005] C02 Desfazer um registro simples: de quem é, "Abrir" nos dados dela, e "Desfeito" depois do toque', async () => {
+    const gateway = await open(new ScriptedGateway(), withCard(weight()));
+    expect(screen.getByText('Peso · Marina')).toBeTruthy();
+    expect(screen.getByRole('link', { name: 'Abrir' }).getAttribute('href')).toBe('/measurements?member=marina');
+    await click('Desfazer');
+    expect(gateway.undone).toEqual(['act-1']);
+    expect(document.activeElement).toBe(screen.getByText('Desfeito').parentElement);
+    expect(screen.queryByRole('button', { name: 'Desfazer' })).toBeNull();
+    expect(screen.queryByRole('link', { name: 'Abrir' })).toBeNull();
+  });
+
+  it('sends one touch at a time, and nothing else meanwhile', async () => {
+    const answer = Promise.withResolvers<'done'>();
+    const gateway = new ScriptedGateway();
+    gateway.undoResult = answer.promise;
+    await open(gateway, withCard(weight()));
+    await click('Desfazer');
+    expect((button('Desfazer') as HTMLButtonElement).disabled).toBe(true);
+    await click('Desfazer');
+    expect(gateway.undone).toHaveLength(1);
+    await act(async () => answer.resolve('done'));
+    expect(screen.getByText('Desfeito')).toBeTruthy();
+  });
+
+  it('says when it was not undone, and lets the person try again', async () => {
+    const gateway = new ScriptedGateway();
+    gateway.undoResult = Promise.resolve('refused');
+    await open(gateway, withCard(weight()));
+    await click('Desfazer');
+    expect(screen.getByRole('alert').textContent).toBe('Não consegui concluir. Nada foi alterado.');
+    gateway.undoResult = Promise.resolve('done');
+    await click('Desfazer');
+    expect(screen.queryByRole('alert')).toBeNull();
+    expect(screen.getByText('Desfeito')).toBeTruthy();
+  });
+
+  it('takes the button away when the time is over', async () => {
+    const gateway = new ScriptedGateway();
+    gateway.undoResult = Promise.resolve('expired');
+    await open(gateway, withCard(weight()));
+    await click('Desfazer');
+    expect(screen.queryByRole('button', { name: 'Desfazer' })).toBeNull();
+    expect(screen.queryByText('Desfeito')).toBeNull();
+    expect(screen.getByRole('link', { name: 'Abrir' })).toBeTruthy();
+  });
+
+  it('takes the button away by itself when the time ends on the screen', async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    await open(new ScriptedGateway(), withCard(weight({ undo: { state: 'available', until: new Date(Date.now() + 60_000).toISOString() } })));
+    expect(button('Desfazer')).toBeTruthy();
+    await act(async () => void vi.advanceTimersByTime(61_000));
+    expect(screen.queryByRole('button', { name: 'Desfazer' })).toBeNull();
+    expect(screen.getByRole('link', { name: 'Abrir' })).toBeTruthy();
+  });
+
+  it('reads the conversation again when no answer comes back', async () => {
+    const gateway = new ScriptedGateway();
+    gateway.undo = () => Promise.reject(new Error('offline'));
+    gateway.stored = withCard(weight({ undo: { state: 'done' } }));
+    await open(gateway, withCard(weight()));
+    await click('Desfazer');
+    expect(await screen.findByText('Desfeito')).toBeTruthy();
+  });
+});
+
 describe('RF-IA-LIMITES-005 Como a confirmação acontece', () => {
   it('[RF-IA-LIMITES-005] C01 Confirmação por botão: vira "Confirmada", sem botões, e a conversa é lida do serviço', async () => {
     const gateway = new ScriptedGateway();
@@ -169,6 +238,13 @@ describe('RF-IA-LIMITES-005 Como a confirmação acontece', () => {
     await open(gateway, withCard(card()));
     await click('Confirmar');
     expect(await screen.findByText('Confirmada')).toBeTruthy();
+  });
+  it('names the cards of the shopping list, and opens it', async () => {
+    const clear = card({ titleKey: 'shopping.clear', titleParams: {}, details: [{ labelKey: 'assistant.confirm.label.data', value: '2 comprados: Leite, Ovos' }] });
+    await open(new ScriptedGateway(), withCard(clear, { type: 'result_card', actionId: 'x', domain: 'nutrition', title: 'Lista de compras', meta: 'Pão', link: { destination: 'nutrition.shopping' } }));
+    expect(screen.getByRole('heading', { name: 'Limpar comprados' })).toBeTruthy();
+    expect(button('Confirmar').disabled).toBe(false);
+    expect(screen.getByRole('link', { name: 'Abrir' }).getAttribute('href')).toBe('/menu/shopping');
   });
   it('does not confirm what this version cannot name', async () => {
     await open(new ScriptedGateway(), withCard(card({ titleKey: 'something.new' })));

@@ -65,6 +65,7 @@ import nutrition_AdminCreateFood_v1 from '@mfp/contracts/nutrition/admin/command
 import nutrition_AdminCreateRecipe_v1 from '@mfp/contracts/nutrition/admin/commands/AdminCreateRecipe.v1.json' with { type: 'json' };
 import nutrition_AdminDeleteFood_v1 from '@mfp/contracts/nutrition/admin/commands/AdminDeleteFood.v1.json' with { type: 'json' };
 import nutrition_AdminDeleteRecipe_v1 from '@mfp/contracts/nutrition/admin/commands/AdminDeleteRecipe.v1.json' with { type: 'json' };
+import nutrition_AdminExportBaseFoods_v1 from '@mfp/contracts/nutrition/admin/commands/AdminExportBaseFoods.v1.json' with { type: 'json' };
 import nutrition_AdminGenerateWeeklyMenu_v1 from '@mfp/contracts/nutrition/admin/commands/AdminGenerateWeeklyMenu.v1.json' with { type: 'json' };
 import nutrition_AdminReviewFoodSuggestions_v1 from '@mfp/contracts/nutrition/admin/commands/AdminReviewFoodSuggestions.v1.json' with { type: 'json' };
 import nutrition_AdminSetDietaryRestrictions_v1 from '@mfp/contracts/nutrition/admin/commands/AdminSetDietaryRestrictions.v1.json' with { type: 'json' };
@@ -157,6 +158,7 @@ export const CONTRACTS: readonly unknown[] = [
   nutrition_AdminCreateRecipe_v1,
   nutrition_AdminDeleteFood_v1,
   nutrition_AdminDeleteRecipe_v1,
+  nutrition_AdminExportBaseFoods_v1,
   nutrition_AdminGenerateWeeklyMenu_v1,
   nutrition_AdminReviewFoodSuggestions_v1,
   nutrition_AdminSetDietaryRestrictions_v1,

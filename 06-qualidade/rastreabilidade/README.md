@@ -74,11 +74,12 @@ Sem contrato: a navegação é só de cliente. Tela: componentes e telas de `05-
 | RF-IDF-AUTH-004 | Criação da conta no primeiro acesso | id-fam | CMD-RegisterUserAccount, EVT-UserAccountRegistered | RNF-PRIV-004, RNF-CQRS-DISP-001 | ADR-0015, ADR-0019 | 1 → 2 (nenhum formulário de cadastro) |
 | RF-IDF-AUTH-005 | Destino após o login | and, ios, web, id-fam | QRY-GetMyContext | RNF-DESEMP-001 | ADR-0015 | 1 `primeiro` → 2; `comFamilia` → Início; 11 `valido` → Início |
 | RF-IDF-AUTH-006 | Sessão mantida entre aberturas | and, ios, web, id-fam | — (refresh do Cognito; web: token handler `/api/auth/v1/*`, DEC-300) | RNF-SEG-009, RNF-WEB-SEG-001 | ADR-0015 | 1 `sessao` |
-| RF-IDF-AUTH-007 | Login cancelado ou com falha | and, ios | — | RNF-USAB-011 | ADR-0015 | 1 `carregando`, `erro`; FL-IDF-AUTH-01 E3 em 1 `bloqueada` |
+| RF-IDF-AUTH-007 | Login cancelado ou com falha | and, ios | — | RNF-USAB-011 | ADR-0015 | 1 `carregando`, `erro`; FL-IDF-AUTH-01 E3 em 21 |
 | RF-IDF-AUTH-008 | Sair da conta | and, ios, web | — | RNF-SEG-009 | ADR-0015 | 7 `confirmarSairConta`; 2 `sairConta` |
 | RF-IDF-AUTH-009 | Login no web-app | web | QRY-GetMyContext | RNF-SEG-009, RNF-WEB-SEG-001 | ADR-0015, ADR-0032 | Mesma tela 1, sem splash |
 | RF-IDF-AUTH-010 | Excluir conta | and, ios, web, id-fam | CMD-DeleteUserAccount, EVT-MemberLeft, EVT-FamilyDeleted, EVT-UserAccountDeleted | RNF-PRIV-006, RNF-SEG-009 | ADR-0015 | 7 `confirmarExcluirConta`, `confirmarExcluirContaUnico` |
 | RF-IDF-AUTH-011 | Aceitar Termos de Uso e Política de Privacidade no primeiro acesso | and, ios, web, id-fam | CMD-RegisterUserAccount, QRY-GetMyContext | RNF-PRIV-011, RNF-PRIV-002 | ADR-0015 | 12 Termos `primeiroAcesso`, `novaVersao`, `recusou` |
+| RF-IDF-AUTH-012 | Conta bloqueada | and, ios, web | — (recusa `403 account-blocked` de qualquer contrato; recusa do Cognito no login) | RNF-SEG-009, RNF-USAB-011 | ADR-0015 | 21 ContaBloqueada `padrao`, `copiado` |
 
 #### Gestão de família (`gestao-de-familia`)
 
@@ -290,6 +291,7 @@ Contratos: [`catalogo-alimentacao.md`](../../03-arquitetura/01-sistema/03-cqrs-e
 | RF-ALI-ALIMENTO-015 | Selo de alimento verificado | and, ios, web, ali | QRY-GetFood, QRY-SearchFoods | RNF-CQRS-DESEMP-001 | ADR-0018, ADR-0046, ADR-0047 | R1 Alimentos, R1 AdicionarAlimento |
 | RF-ALI-ALIMENTO-016 | Cadastrar alimento com os valores de uma porção do rótulo | and, ios, web, ali | CMD-CreateFood | RNF-CQRS-DESEMP-001 | ADR-0018, ADR-0046, ADR-0047 | R1 Alimentos |
 | RF-ALI-ALIMENTO-017 | Gerar o catálogo inicial de alimentos (carga única) | ali | — | RNF-CQRS-DESEMP-001 | ADR-0046, ADR-0047 | — |
+| RF-ALI-ALIMENTO-018 | Cadastrar alimento composto | and, ios, web, ali | CMD-CreateCompositeFood, CMD-UpdateCompositeFood, QRY-GetFood | RNF-CQRS-DESEMP-001 | ADR-0018, ADR-0046, ADR-0047 | R1 Alimentos |
 | RF-ALI-ALIMENTO-019 | Refeições em que o alimento entra no cardápio | and, ios, web, ali | CMD-SetFoodMenuMeals, QRY-GetFood, CMD-GenerateWeeklyMenu, QRY-GetWeeklyMenu, QRY-GetFoodDiary, EVT-FoodMenuMealsSet | RNF-CQRS-DESEMP-001 | ADR-0018, ADR-0046, ADR-0047, ADR-0078 | R1 Alimentos |
 
 #### Catálogo de receitas (`catalogo-de-receitas`)
@@ -304,6 +306,8 @@ Contratos: [`catalogo-alimentacao.md`](../../03-arquitetura/01-sistema/03-cqrs-e
 | RF-ALI-RECEITA-006 | Macros calculados da receita | ali | QRY-GetRecipe | RNF-CQRS-CONS-001 | ADR-0020, ADR-0047 | — |
 | RF-ALI-RECEITA-008 | Ingrediente numa medida do alimento | and, ios, web, ali | CMD-CreateRecipe, CMD-UpdateRecipe | RNF-CQRS-CONS-001 | ADR-0018, ADR-0047 | R1 Receitas |
 | RF-ALI-RECEITA-009 | Valores por ingrediente e nutrientes por porção | and, ios, web, ali | QRY-GetRecipe | RNF-CQRS-CONS-001 | ADR-0018, ADR-0047 | R1 Receitas |
+| RF-ALI-RECEITA-010 | Ver as receitas do app e adicionar à família | and, ios, web, ali | pendente (cat. ali) | RNF-CQRS-DESEMP-001 | ADR-0018, ADR-0047 | R1 Receitas |
+| RF-ALI-RECEITA-011 | Gerar o catálogo base de receitas e aplicá-lo no deploy | ali | — | RNF-CQRS-DESEMP-001 | ADR-0047, ADR-0074 | — |
 | RF-ALI-RECEITA-012 | Marcar um ingrediente como flexível | and, ios, web, ali | CMD-CreateRecipe, CMD-UpdateRecipe, QRY-GetRecipe | RNF-CQRS-CONS-001 | ADR-0018, ADR-0047 | R1 Receitas |
 
 #### Macros por membro (`macros-por-membro`)
@@ -322,6 +326,7 @@ Contratos: [`catalogo-alimentacao.md`](../../03-arquitetura/01-sistema/03-cqrs-e
 | RF-ALI-MACRO-010 | Calcular uma meta sugerida a partir do objetivo de peso | and, ios, web, ali | QRY-CalculateSuggestedMacroTargets | RNF-PRIV-002, RNF-PRIV-004 | ADR-0018, ADR-0047 | R1 MetaNutricional |
 | RF-ALI-MACRO-011 | Restaurar a distribuição padrão | and, ios, web, ali | CMD-SetMemberMacroTargets | RNF-PRIV-002, RNF-PRIV-004 | ADR-0018, ADR-0047 | R1 MetaNutricional |
 | RF-ALI-MACRO-012 | Avisar quando a meta sugerida ficou antiga | and, ios, web, ali | QRY-CalculateSuggestedMacroTargets, QRY-GetMemberMacroTargets | RNF-PRIV-002, RNF-PRIV-004 | ADR-0018, ADR-0047 | R1 MetaNutricional |
+| RF-ALI-MACRO-013 | Alimentos do dia a dia, descontados da meta no cardápio | and, ios, web, ali | pendente (cat. ali) | RNF-PRIV-002, RNF-PRIV-004 | ADR-0018, ADR-0047 | R1 MetaNutricional |
 
 #### Cardápio semanal (`cardapio-semanal`)
 
@@ -337,8 +342,21 @@ Contratos: [`catalogo-alimentacao.md`](../../03-arquitetura/01-sistema/03-cqrs-e
 | RF-ALI-CARDAPIO-009 | Avisos quando não é possível atender as metas | and, ios, web, ali | CMD-GenerateWeeklyMenu | RNF-USAB-011 | ADR-0017, ADR-0018, ADR-0050 | R1 Cardapio |
 | RF-ALI-CARDAPIO-010 | Replicar (duplicar) uma refeição | and, ios, web, ali | CMD-DuplicateMeal, CMD-UpdateMenuMeal, EVT-WeeklyMenuUpdated | RNF-CQRS-SEG-001 | ADR-0018, ADR-0050 | R1 Cardapio |
 | RF-ALI-CARDAPIO-012 | Replicar (duplicar) um cardápio semanal anterior | and, ios, web, ali | CMD-DuplicateWeeklyMenu, EVT-WeeklyMenuGenerated | RNF-CQRS-DESEMP-001 | ADR-0018, ADR-0050 | R1 Cardapio |
+| RF-ALI-CARDAPIO-013 | Guia de primeiro uso do cardápio | and, ios, web, ali | CMD-DismissMenuSetupGuide, QRY-GetMenuSetupGuide, EVT-MenuSetupGuideDismissed | RNF-CQRS-DESEMP-001 | ADR-0018, ADR-0050 | R1 Cardapio |
 | RF-ALI-CARDAPIO-011 | Consultar o cardápio de hoje | and, ios, web, ali | QRY-GetWeeklyMenu | RNF-CQRS-DESEMP-001, RNF-DISP-007 | ADR-0020, ADR-0050 | R1 Cardapio |
 | RF-ALI-CARDAPIO-014 | Ajustar os ingredientes flexíveis à meta de cada membro | and, ios, web, ali | CMD-GenerateWeeklyMenu, CMD-UpdateMenuMeal, QRY-GetWeeklyMenu, CMD-LogPlannedMeal | RNF-DESEMP-008, RNF-CQRS-CONS-002 | ADR-0018, ADR-0050 | R1 Cardapio |
+
+#### Lista de compras (`lista-de-compras`)
+
+| RF | Título | Componentes | Contratos | RNF | ADR | Tela |
+|---|---|---|---|---|---|---|
+| RF-ALI-COMPRAS-001 | Ver a lista de compras da família | and, ios, web, ali | QRY-GetShoppingList, CMD-PrepareShoppingList | RNF-CQRS-DESEMP-001, RNF-DISP-007 | ADR-0020, ADR-0042 | R1 ListaDeCompras, Cardapio |
+| RF-ALI-COMPRAS-002 | Receber na lista os ingredientes do cardápio aprovado | and, ios, web, ali | CMD-ApproveWeeklyMenu, CMD-PrepareShoppingList, QRY-GetShoppingList, EVT-WeeklyMenuApproved | RNF-CQRS-CONS-002 | ADR-0018, ADR-0050 | R1 ListaDeCompras, Cardapio |
+| RF-ALI-COMPRAS-003 | Manter a lista em dia quando o cardápio muda | and, ios, web, ali | CMD-UpdateMenuMeal, CMD-DuplicateMeal, CMD-ApproveWeeklyMenu, QRY-GetShoppingList, EVT-WeeklyMenuUpdated | RNF-CQRS-CONS-002 | ADR-0018, ADR-0050 | R1 ListaDeCompras |
+| RF-ALI-COMPRAS-004 | Adicionar, editar e remover um item | and, ios, web, ali | CMD-AddShoppingItems, CMD-UpdateShoppingItem, CMD-RemoveShoppingItem, CMD-RestoreShoppingItems, EVT-ShoppingListUpdated | RNF-CQRS-DESEMP-002, RNF-PRIV-002 | ADR-0018 | R1 ListaDeCompras |
+| RF-ALI-COMPRAS-005 | Marcar como comprado e desmarcar | and, ios, web, ali | CMD-SetShoppingItemsChecked, EVT-ShoppingListUpdated | RNF-CQRS-DESEMP-002 | ADR-0018 | R1 ListaDeCompras |
+| RF-ALI-COMPRAS-006 | Mudar a ordem dos itens | and, ios, web, ali | CMD-UpdateShoppingItem, EVT-ShoppingListUpdated | RNF-CQRS-DESEMP-002, RNF-USAB-011 | ADR-0018 | R1 ListaDeCompras |
+| RF-ALI-COMPRAS-007 | Limpar os comprados | and, ios, web, ali | CMD-ClearCheckedShoppingItems, CMD-RestoreShoppingItems, EVT-ShoppingListUpdated | RNF-CQRS-DESEMP-002 | ADR-0018 | R1 ListaDeCompras |
 
 #### Diário alimentar (`diario-alimentar`)
 
@@ -423,6 +441,7 @@ Contratos: `servico-saude` ainda **não tem catálogo** (candidatos no `README.m
 | RF-SAU-EXERCICIO-004 | Editar e excluir exercício personalizado | and, ios, web, sau, agente | CMD-DeleteCustomExercise, CMD-UpdateCustomExercise, EVT-CustomExerciseDeleted, EVT-CustomExerciseUpdated | RNF-AGENTE-SEG-007 | ADR-0017 | R1 BibliotecaExercicios |
 | RF-SAU-EXERCICIO-005 | Ver o histórico do exercício de um membro | and, ios, web, sau, agente | QRY-GetExerciseHistory | RNF-CQRS-DESEMP-001, RNF-USAB-008 | ADR-0020 | R1 BibliotecaExercicios |
 | RF-SAU-EXERCICIO-006 | Recordes pessoais por exercício | and, ios, web, sau, agente | CMD-DeleteWorkoutSession, CMD-UpdateWorkoutSession, QRY-ListPersonalRecords | RNF-CQRS-CONS-001 | ADR-0020 | R1 ResumoTreino |
+| RF-SAU-EXERCICIO-007 | Vídeo de execução do exercício | and, ios, web, sau, agente | CMD-SetExerciseVideo, EVT-ExerciseVideoSet, QRY-GetExercise | RNF-CQRS-SEG-001, RNF-PRIV-004 | ADR-0018 | R1 BibliotecaExercicios `detalhe`, `detalheVideo`, `adicionarVideo`, `videoInvalido` |
 
 #### Execução de treino (`execucao-de-treino`)
 
@@ -440,7 +459,9 @@ Contratos: `servico-saude` ainda **não tem catálogo** (candidatos no `README.m
 | RF-SAU-EXECUCAO-010 | Sessão guiada de um dependente | and, ios, web, sau, agente | CMD-FinishWorkoutSession, CMD-StartWorkoutSession | RNF-PRIV-003, RNF-AGENTE-SEG-009 | ADR-0015, ADR-0017 | R1 ExecucaoTreino |
 | RF-SAU-EXECUCAO-011 | Pausar e retomar o treino | and, ios, web, sau | CMD-FinishWorkoutSession, CMD-UpdateWorkoutSessionDraft, QRY-GetActiveWorkoutSession | RNF-DISP-007 | ADR-0018, ADR-0038 | R1 ExecucaoTreino |
 | RF-SAU-EXECUCAO-012 | Indicação de aumentar, manter ou diminuir a carga | and, ios, web | QRY-GetExerciseHistory | RNF-CQRS-DESEMP-001 | ADR-0018 | R1 ExecucaoTreino |
+| RF-SAU-EXECUCAO-015 | Treino em andamento à vista nas telas principais | and, ios, web | QRY-GetActiveWorkoutSession | RNF-USAB-001 | ADR-0028 | R1 Objetivos `treinoEmAndamento`, `treinoDescanso`, `treinoPausado`, `treinoDoTheo` |
 | RF-SAU-EXECUCAO-016 | Marcar a série por tempo com cronômetro ou contagem regressiva | and, ios, web, sau, agente | CMD-LogWorkoutSet, CMD-UpdateWorkoutSessionDraft, QRY-GetExercise | RNF-USAB-010, RNF-DISP-007 | ADR-0038, ADR-0039 | R1 ExecucaoTreino |
+| RF-SAU-EXECUCAO-017 | Atualizar o treino pelo resumo de um treino já salvo | and, ios, web, sau | CMD-UpdateWorkoutFromSession, QRY-GetWorkoutSessionSummary, EVT-WorkoutUpdated, EVT-WorkoutCreated | RNF-CQRS-CONS-001 | ADR-0038, ADR-0065 | R1 ResumoTreino |
 
 #### Progresso (`progresso`)
 
@@ -516,7 +537,7 @@ Módulo [`05-backoffice`](../../01-requisitos-funcionais/05-backoffice/README.md
 
 | RF | Título | Componentes | Contratos | RNF | ADR | Tela |
 |---|---|---|---|---|---|---|
-| RF-BKO-CATBASE-001 | Consultar o catálogo base | admin, mcp, ali | `QRY-AdminSearchBaseFoods`, `QRY-AdminGetBaseFood` | RNF-ADMIN-API-002, RNF-OBS-007 | ADR-0046, ADR-0061 | 5 Catalogo |
+| RF-BKO-CATBASE-001 | Consultar o catálogo base | admin, mcp, ali | `QRY-AdminSearchBaseFoods`, `CMD-AdminExportBaseFoods`, `QRY-AdminGetBaseFood` | RNF-ADMIN-API-002, RNF-OBS-007 | ADR-0046, ADR-0061 | 5 Catalogo |
 | RF-BKO-CATBASE-002 | Enviar um lote e ver a prévia | admin, mcp, ali | `CMD-AdminCreateCatalogBatchUpload`, `CMD-AdminSubmitCatalogBatch`, `QRY-AdminGetCatalogBatch` | RNF-ADMIN-API-002, RNF-OBS-007 | ADR-0046, ADR-0061 | 6 Lotes |
 | RF-BKO-CATBASE-003 | Aplicar o lote e acompanhar o processamento | admin, mcp, ali | `QRY-AdminListCatalogBatches`, `QRY-AdminGetCatalogBatch`, `CMD-AdminApplyCatalogBatch` | RNF-ADMIN-API-002, RNF-OBS-007 | ADR-0046, ADR-0061 | 6 Lotes |
 | RF-BKO-CATBASE-004 | Desativar, reativar e verificar itens em lote | admin, mcp, ali | `CMD-AdminUpdateBaseFood`, `CMD-AdminSubmitCatalogBatch`, `CMD-AdminApplyCatalogBatch` | RNF-ADMIN-API-002, RNF-OBS-007 | ADR-0046, ADR-0061 | 6 Lotes |
@@ -906,7 +927,7 @@ Fonte das metas: [`02-requisitos-nao-funcionais/01-sistema`](../../02-requisitos
 | RNF-MANUT-014 | Verificação mobile local com evidência no PR; CI sem Mac nem emulador | Seção "Evidências" do template da aplicação | Revisão do PR (portão G1L); estrutura de `.github/workflows` (ADR-0036) |
 | RNF-MANUT-015 | (HARD) Código em inglês: identificadores, arquivos, rotas, logs, comentários e commits | Revisão de PR (checklist do template); testes de rotas por app | PR |
 | RNF-I18N-010 | (HARD) URLs, slugs e âncoras em inglês; en-US sem prefixo, pt-BR sob `/pt-br/` com os mesmos slugs | Teste de rotas do app (ex.: `codigo/apps/landing-page/tests/prerender.test.tsx`); auditoria de requisitos | PR (Vitest do app) |
-| RNF-CUSTOS-009/010 | Orçamento `dev` US$ 20 e `prod` US$ 50; custos fixos aceitos listados | Budgets e lista de fixos em IaC | `cdk synth`/`cdk-nag` em PR; revisão mensal |
+| RNF-CUSTOS-009/010 | Orçamento `dev` US$ 40 e `prod` US$ 50; custos fixos aceitos listados | Budgets e lista de fixos em IaC | `cdk synth`/`cdk-nag` em PR; revisão mensal |
 | RNF-CUSTOS-011 | Dashboard de custos | Painel versionado em IaC (camada 1) e visão do backoffice (camada 2) | Snapshot de IaC em PR; revisão mensal ([`07-devops/operacao`](../../07-devops/operacao/README.md)) |
 | RNF-DESEMP-010/011 | Quadro e calendário <= 400 ms p95; marcação em <= 60 s nos outros aparelhos | Teste de carga e com dois clientes | k6 e teste de integração em dev |
 | RNF-DISP-010 | Lembrete em até 60 s, sem repetir | Métrica própria e lembrete sintético | Alarme em IaC; sintético em dev |

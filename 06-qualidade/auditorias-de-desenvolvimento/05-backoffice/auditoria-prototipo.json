@@ -1,7 +1,7 @@
 {
   "modulo": "05-backoffice",
-  "sha": "9a95de68",
-  "gerado_em": "2026-12-24T11:55:12",
+  "sha": "09b8ac1604",
+  "gerado_em": "2026-12-24T20:22:40",
   "tamanhos": [
     "compact",
     "medium",
@@ -33,20 +33,22 @@
     "Catalogo": {
       "prototipo": "05-design/telas/3-aprovado/backoffice/Catalogo/Catalogo.dc.html",
       "etapa": "3-aprovado",
-      "hash": "c155eff5900eaf29",
+      "hash": "19c81e12b20c6902",
       "estados": [
         "lista",
         "editar",
         "salvo",
+        "desativar",
         "sugestoes",
+        "recusar",
         "leitura"
       ],
-      "renderizacoes": 20,
+      "renderizacoes": 28,
       "achados": [],
       "aceitos": [],
       "textos_fora": [],
       "textos": {
-        "catalogo": 87,
+        "catalogo": 100,
         "dado": 7,
         "fora": 0
       },
@@ -144,8 +146,8 @@
       "aceitos": [],
       "textos_fora": [],
       "textos": {
-        "catalogo": 118,
-        "dado": 13,
+        "catalogo": 119,
+        "dado": 12,
         "fora": 0
       },
       "bloqueios": 0
@@ -153,23 +155,24 @@
     "Lotes": {
       "prototipo": "05-design/telas/3-aprovado/backoffice/Lotes/Lotes.dc.html",
       "etapa": "3-aprovado",
-      "hash": "e4fb2642f5c04c0f",
+      "hash": "491098cdc60ae14e",
       "estados": [
         "lista",
         "enviar",
         "validando",
+        "recusado",
         "previa",
         "vencida",
         "aplicando",
         "aplicado",
         "desfazer"
       ],
-      "renderizacoes": 32,
+      "renderizacoes": 36,
       "achados": [],
       "aceitos": [],
       "textos_fora": [],
       "textos": {
-        "catalogo": 78,
+        "catalogo": 94,
         "dado": 4,
         "fora": 0
       },
@@ -206,13 +209,14 @@
     "Trilha": {
       "prototipo": "05-design/telas/3-aprovado/backoffice/Trilha/Trilha.dc.html",
       "etapa": "3-aprovado",
-      "hash": "0e004162b2b8a7f1",
+      "hash": "8b066feaa9960b2b",
       "estados": [
         "lista",
         "filtrada",
-        "exportar"
+        "exportar",
+        "proprias"
       ],
-      "renderizacoes": 12,
+      "renderizacoes": 16,
       "achados": [],
       "aceitos": [],
       "textos_fora": [],
@@ -226,11 +230,16 @@
     "UsoDoAssistente": {
       "prototipo": "05-design/telas/3-aprovado/backoffice/UsoDoAssistente/UsoDoAssistente.dc.html",
       "etapa": "3-aprovado",
-      "hash": "6cc450ff4631238c",
+      "hash": "4892b37f44466918",
       "estados": [
         "painel",
         "config",
         "impacto",
+        "impactoSobe",
+        "impactoLimite",
+        "foraDaFaixa",
+        "salvo",
+        "configLeitura",
         "familias",
         "mcp",
         "mcpHistorico",
@@ -242,44 +251,22 @@
         "confirmacaoExigida",
         "retirarExigencia"
       ],
-      "renderizacoes": 52,
+      "renderizacoes": 72,
       "achados": [],
       "aceitos": [],
       "textos_fora": [],
       "textos": {
-        "catalogo": 166,
-        "dado": 9,
-        "fora": 0
-      },
-      "bloqueios": 0
-    },
-    "MinhaConta": {
-      "prototipo": "05-design/telas/3-aprovado/backoffice/MinhaConta/MinhaConta.dc.html",
-      "etapa": "2-em-revisao",
-      "hash": "bde086c0884701f5",
-      "estados": [
-        "lista",
-        "soEste",
-        "desconectar",
-        "desconectado",
-        "sairDeTodos"
-      ],
-      "renderizacoes": 20,
-      "achados": [],
-      "aceitos": [],
-      "textos_fora": [],
-      "textos": {
-        "catalogo": 41,
-        "dado": 3,
+        "catalogo": 193,
+        "dado": 10,
         "fora": 0
       },
       "bloqueios": 0
     }
   },
   "resumo": {
-    "telas": 10,
-    "estados": 96,
-    "renderizacoes": 384,
+    "telas": 9,
+    "estados": 100,
+    "renderizacoes": 400,
     "bloqueios": 0,
     "aceitos": 0,
     "por_checagem": {
@@ -290,8 +277,8 @@
       "estado": 0
     },
     "textos": {
-      "catalogo": 897,
-      "dado": 66,
+      "catalogo": 913,
+      "dado": 63,
       "fora": 0
     }
   }

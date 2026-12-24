@@ -6,6 +6,7 @@ data: 2026-12-13
 executado_por: agente (Claude Code, Mac do responsável, worktree vigilant-carson-96d886, branch claude/project-thread-llpxgm)
 pedido: thread "Aplicar DIV-012 e DIV-015" ([prompt](../../98-prompt/2026-12-13-003-dependentes-por-qualquer-adulto-e-perfil-de-saude.md))
 atualizado: 2026-12-13
+resumo: "DIV-012 e DIV-015 aplicadas nos requisitos e protótipos do 01 e do 03 (qualquer adulto gerencia dependentes; perfil de saúde opcional em `RN-SAU-PROGRESSO-011`); rodadas r11 do 01 e r13 do 03 aguardando o responsável"
 ---
 
 # Iteração 39 — Dependentes geridos por qualquer adulto e perfil de saúde

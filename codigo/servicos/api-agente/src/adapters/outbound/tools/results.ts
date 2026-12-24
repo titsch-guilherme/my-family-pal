@@ -7,11 +7,15 @@ import { diaryOf, findDiaryEntry, findProgressEntry, portionAfter, recordedMeasu
 import { FAMILY_RESULTS } from './family.ts';
 import { addFoodMeasure, addFoodToFamily, createFood, setFoodAllergens, updateFood, updateRecipe } from './foods.ts';
 import { createGoal, updateGoal } from './goals.ts';
-import { MAX_VALUE, amountLabel, dateLabel, dayLabel, joined, mealLabel, measureLabel, numberLabel, portionLabel, textOf, type Meal, type Measured, type TextKey } from './labels.ts';
+import { amountLabel, dateLabel, dayLabel, fitted, joined, mealLabel, measureLabel, numberLabel, portionLabel, textOf, type Meal, type Measured, type TextKey } from './labels.ts';
 import { duplicateMeal, duplicateWeeklyMenu, updateMenuMeal } from './menu.ts';
+import { generateWeeklyMenu } from './menu-generation.ts';
+import { setTrainingDefaults } from './training-defaults.ts';
+import { createWorkout, setWorkoutPlan, updateWorkout } from './workout-changes.ts';
 import { copyDiaryMeal, setFavoriteItem, setMemberMacroTargets } from './member-nutrition.ts';
 import { invalid, isRefusal, targetOf, type Read, type Refusal } from './reads.ts';
-import { createCustomExercise, logWorkoutSession, updateCustomExercise } from './workouts.ts';
+import { addShoppingItems, setShoppingItemsChecked, updateShoppingItem } from './shopping.ts';
+import { createCustomExercise, logWorkoutSession, setExerciseVideo, updateCustomExercise } from './workouts.ts';
 
 /** What the person sees of a command that needs no confirmation, written by the system (RN-IA-CONVERSA-006). */
 export interface DirectCommand {
@@ -29,8 +33,12 @@ export interface DirectCommand {
   readonly completed?: (result: unknown) => { readonly meta?: string; readonly shown?: readonly MessagePart[] };
   /** Id of what was created, for the link of the card. */
   readonly createdId?: (result: unknown, aggregateId: string) => string;
+  /** What the model tells the person and the card does not say. */
+  readonly data?: unknown;
   /** What the tool adds to the command. */
   readonly added?: Args;
+  /** What was asked for in the command, one by one, in words: the card says the ones that were applied. */
+  readonly requests?: readonly string[];
   /** Only of a simple record: the command that deletes what was created, from the result of the one that created it. */
   readonly undo?: (result: unknown) => PendingCommand;
 }
@@ -42,7 +50,7 @@ export type DescribeDirect = (args: Readonly<Record<string, unknown>>, context: 
 
 const progressCard = (memberId: string, measured: Measured, value: number, date: string, context: ToolContext): DirectCommand['result'] => ({
   title: measureLabel(measured, context.locale),
-  meta: joined(amountLabel(value, measured, context.locale), dateLabel(date, context)),
+  meta: joined(amountLabel(value, measured, context), dateLabel(date, context)),
   link: { destination: 'health.progress', entityId: memberId },
 });
 
@@ -92,7 +100,7 @@ const logPlannedMeal: DescribeDirect = async (args, context, read) => {
     value: joined(planned.recipeName, when),
     record: `${textOf('diary.atePlanned', locale)}: ${joined(planned.recipeName, meal, dayLabel(date, context))}`,
     ...whose,
-    result: { title: planned.recipeName, meta: joined(when, portionLabel(servings, 'serving', locale), `${numberLabel(Math.round((planned.kcal * servings) / planned.portion), locale)} kcal`), link: { destination: 'nutrition.diary', entityId: memberId } },
+    result: { title: planned.recipeName, meta: joined(when, portionLabel(servings, 'serving', context), `${numberLabel(Math.round((planned.kcal * servings) / planned.portion), locale)} kcal`), link: { destination: 'nutrition.diary', entityId: memberId } },
     undo: (made) => ({ service: 'nutrition', name: 'DeleteDiaryEntry', body: { familyId: member.familyId, entryId: (made as { entryIds: [string] }).entryIds[0] } }),
   };
 };
@@ -121,6 +129,10 @@ export const RESULTS: Readonly<Record<string, DescribeDirect>> = {
     result: { title: String(displayName), meta: textOf('badge.dependent', locale), link: { destination: 'family' } },
   }),
   AddFoodMeasure: addFoodMeasure,
+  AddShoppingItems: addShoppingItems,
+  CreateWorkout: createWorkout,
+  SetWorkoutPlan: setWorkoutPlan,
+  UpdateWorkout: updateWorkout,
   AddFoodToFamilyCatalog: addFoodToFamily,
   CopyDiaryMeal: copyDiaryMeal,
   CreateCustomExercise: createCustomExercise,
@@ -128,12 +140,16 @@ export const RESULTS: Readonly<Record<string, DescribeDirect>> = {
   CreateGoal: createGoal,
   DuplicateMeal: duplicateMeal,
   DuplicateWeeklyMenu: duplicateWeeklyMenu,
+  GenerateWeeklyMenu: generateWeeklyMenu,
   LogPlannedMeal: logPlannedMeal,
   LogWorkoutSession: logWorkoutSession,
   RecordProgress: recordProgress,
+  SetExerciseVideo: setExerciseVideo,
   SetFavoriteItem: setFavoriteItem,
   SetFoodAllergens: setFoodAllergens,
   SetMemberMacroTargets: setMemberMacroTargets,
+  SetShoppingItemsChecked: setShoppingItemsChecked,
+  SetTrainingDefaults: setTrainingDefaults,
   UpdateCustomExercise: updateCustomExercise,
   UpdateDiaryEntry: updateDiaryEntry,
   UpdateFood: updateFood,
@@ -147,15 +163,32 @@ export const RESULTS: Readonly<Record<string, DescribeDirect>> = {
   UpdateMenuMeal: updateMenuMeal,
   UpdateProgressEntry: updateProgressEntry,
   UpdateRecipe: updateRecipe,
+  UpdateShoppingItem: updateShoppingItem,
+};
+
+/** Which requests of the command the service could not meet: it says `constraint:<index>:<reason>` for each one. */
+export const unmetIn = (made: unknown): ReadonlySet<number> => {
+  const { warnings = [] } = (made ?? {}) as { readonly warnings?: readonly string[] };
+  return new Set(warnings.flatMap((code) => /^constraint:(\d+):/.exec(code)?.[1] ?? []).map(Number));
+};
+
+/** The meta of a card, with the requests that were applied. */
+const metaOf = ({ result, requests = [] }: DirectCommand, made: unknown): string => {
+  const unmet = unmetIn(made);
+  return joined(...(result.meta ? [result.meta] : []), ...requests.filter((_, index) => !unmet.has(index)));
 };
 
 /** `target` only for data of someone: in the family, the title already says who it is. */
-export const resultCard = (domain: ServiceSlug, { result, target, createdId }: DirectCommand, { result: made, aggregateId }: { readonly result?: unknown; readonly aggregateId: string }): MessagePart => ({
-  type: 'result_card',
-  domain,
-  ...result,
-  title: result.title.slice(0, MAX_TITLE),
-  ...(result.meta ? { meta: result.meta.slice(0, MAX_VALUE) } : {}),
-  ...(createdId ? { link: { ...result.link, entityId: createdId(made, aggregateId) } } : {}),
-  ...(target && domain !== 'family' ? { target } : {}),
-});
+export const resultCard = (domain: ServiceSlug, command: DirectCommand, { result: made, aggregateId }: { readonly result?: unknown; readonly aggregateId: string }): MessagePart => {
+  const { result, target, createdId } = command;
+  const meta = metaOf(command, made);
+  return {
+    type: 'result_card',
+    domain,
+    ...result,
+    title: result.title.slice(0, MAX_TITLE),
+    ...(meta ? { meta: fitted(meta) } : {}),
+    ...(createdId ? { link: { ...result.link, entityId: createdId(made, aggregateId) } } : {}),
+    ...(target && domain !== 'family' ? { target } : {}),
+  };
+};

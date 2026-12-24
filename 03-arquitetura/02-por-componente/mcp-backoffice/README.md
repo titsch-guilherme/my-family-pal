@@ -43,7 +43,7 @@ sequenceDiagram
 ## Camadas (hexagonal, como os serviços)
 
 - `domain`: ferramenta derivada do contrato, resposta (prévia ou resultado), erros e limite de chamadas.
-- `application`: executar ferramenta (leitura direta; escrita em duas etapas). A etapa sai do servidor, nunca do modelo: sem `confirmationId`, a chamada vai como prévia.
+- `application`: listar as ferramentas dos papéis do operador, lidos da API de gestão a cada lista e não do token (DEC-1469), e executar ferramenta (leitura direta; escrita em duas etapas). A etapa sai do servidor, nunca do modelo: sem `confirmationId`, a chamada vai como prévia.
 - `adapters/inbound`: rotas MCP (`POST /mcp`, `GET /.well-known/oauth-protected-resource/mcp`), validação JWT do pool do backoffice.
 - `adapters/outbound`: validação do token no pool do backoffice e cliente HTTP da API de gestão (repassa o token do operador).
 - `generated/`: lista gerada dos contratos `codigo/contratos/*/admin`, de onde saem as ferramentas (não editar à mão) + teste de paridade.

@@ -1,0 +1,887 @@
+{
+  "modulo": "07-inicio",
+  "rodada": "2026-12-23-r12",
+  "gerado_em": "2026-12-23T21:46:31",
+  "itens": {
+    "MOD:07-inicio": {
+      "tipo": "MOD",
+      "id": "MOD-INI",
+      "titulo": "07-inicio",
+      "hash": "863b56e1a8277ba5",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-22-r11"
+    },
+    "PQ:INI-P-01": {
+      "tipo": "PQ",
+      "id": "INI-P-01",
+      "titulo": "Quais são os primeiros passos e quando somem?",
+      "hash": "9e254f9325debf41",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:INI-P-02": {
+      "tipo": "PQ",
+      "id": "INI-P-02",
+      "titulo": "Que avisos que pedem ação o Início mostra, e em que ordem, se houver mais de um?",
+      "hash": "563649ba671b565e",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:INI-P-03": {
+      "tipo": "PQ",
+      "id": "INI-P-03",
+      "titulo": "A próxima refeição mostra o horário? O cardápio hoje não tem horário de refeição",
+      "hash": "374cc890f69a8cd7",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:INI-P-04": {
+      "tipo": "PQ",
+      "id": "INI-P-04",
+      "titulo": "O Início mostra \"Módulos da família\" com os módulos futuros \"em breve\", como no protótipo?",
+      "hash": "62acefc33dbeec82",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:INI-P-05": {
+      "tipo": "PQ",
+      "id": "INI-P-05",
+      "titulo": "Sem conexão, o Início mostra o último conteúdo carregado?",
+      "hash": "54c3859b9db775c7",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:INI-P-06": {
+      "tipo": "PQ",
+      "id": "INI-P-06",
+      "titulo": "O avatar no topo leva aonde?",
+      "hash": "42c5477a7e410b57",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:INI-P-07": {
+      "tipo": "PQ",
+      "id": "INI-P-07",
+      "titulo": "Um aviso dispensado volta? Quando?",
+      "hash": "43416b11049ef853",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:INI-P-08": {
+      "tipo": "PQ",
+      "id": "INI-P-08",
+      "titulo": "Como se chama a refeição de 22h01 a 4h, e ela entra no cardápio? O cardápio hoje tem só café da manhã, almoço, lanche e jantar (`RN-ALI-CARDAPIO-003`)",
+      "hash": "676e6f92eedbc20b",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:INI-P-09": {
+      "tipo": "PQ",
+      "id": "INI-P-09",
+      "titulo": "Quais são os atalhos padrão do Início e quantos cabem?",
+      "hash": "15b9c66929ee9c62",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:INI-P-10": {
+      "tipo": "PQ",
+      "id": "INI-P-10",
+      "titulo": "O passo \"Falar com o assistente\" (`RN-INI-PASSOS-002`) é feito quando há uma conversa do membro (`QRY-ListConversations`), mas o `api-agente` ainda não serve essa consulta. O que fazer até ele existir?",
+      "hash": "d5fd4b3110682560",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:INI-P-11": {
+      "tipo": "PQ",
+      "id": "INI-P-11",
+      "titulo": "De 0h até 4h a janela é a do lanche da noite (`RN-INI-RESUMO-003`). Vale o lanche da noite **de ontem** (a noite que começou às 22h01) ou o de hoje?",
+      "hash": "af74fd5b511dd4c7",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:INI-P-12": {
+      "tipo": "PQ",
+      "id": "INI-P-12",
+      "titulo": "O painel mostra diário, treino e objetivos de **todos os membros**? Hoje `RN-INI-RESUMO-004` diz que o Início nunca mostra treino, objetivo ou medida de outro membro (PQ-415)",
+      "hash": "c85127f42d616c08",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:INI-P-13": {
+      "tipo": "PQ",
+      "id": "INI-P-13",
+      "titulo": "O que conta como **dia completo** de um membro? (PQ-416)",
+      "hash": "a25a6fb7694d586e",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:INI-P-14": {
+      "tipo": "PQ",
+      "id": "INI-P-14",
+      "titulo": "Como é a **gamificação**? (PQ-417)",
+      "hash": "a001df0bbe0d23d2",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:INI-P-15": {
+      "tipo": "PQ",
+      "id": "INI-P-15",
+      "titulo": "O membro escolhe, esconde ou reordena os widgets? (PQ-418)",
+      "hash": "f9e50418be1daaea",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:INI-P-16": {
+      "tipo": "PQ",
+      "id": "INI-P-16",
+      "titulo": "O guia por módulo do Início **substitui** a lista de primeiros passos, e que outras telas ganham o próprio guia de primeiro uso, como o cardápio? (PQ-419)",
+      "hash": "110cc23beeaf4bf6",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:INI-P-17": {
+      "tipo": "PQ",
+      "id": "INI-P-17",
+      "titulo": "\"Widgets\" também na **tela inicial do sistema** (Android e iOS), fora do app? (PQ-420)",
+      "hash": "291f05927728c3a1",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:INI-P-18": {
+      "tipo": "PQ",
+      "id": "INI-P-18",
+      "titulo": "O plano **por estrutura** (o modelo padrão) tem dias livres. Quando \"hoje\" é dia de treino nele? (PQ-426)",
+      "hash": "4346aec37ef25610",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:INI-P-19": {
+      "tipo": "PQ",
+      "id": "INI-P-19",
+      "titulo": "A sequência olha dias passados. O que vale quando o plano mudou depois, ou quando o registro é feito com atraso? (PQ-427)",
+      "hash": "faff6f07e8d9045e",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:INI-P-20": {
+      "tipo": "PQ",
+      "id": "INI-P-20",
+      "titulo": "Com as consultas de hoje, abrir o Início faria dezenas de chamadas (por membro e por dia). Criamos consultas próprias? (PQ-428)",
+      "hash": "69ffa1a0acc0eb90",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:INI-P-21": {
+      "tipo": "PQ",
+      "id": "INI-P-21",
+      "titulo": "Onde fica guardado o **recorde** da sequência? (PQ-429)",
+      "hash": "8516d96ad0adc3d2",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:INI-P-22": {
+      "tipo": "PQ",
+      "id": "INI-P-22",
+      "titulo": "O treino que outro membro está fazendo agora aparece como \"Em andamento\"? (PQ-430)",
+      "hash": "80697bd57bcb265e",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:INI-P-23": {
+      "tipo": "PQ",
+      "id": "INI-P-23",
+      "titulo": "Tocar em \"Semana de treinos\" abriria um histórico de treinos, tela que não existe. Para onde leva? (PQ-431)",
+      "hash": "0f3e6c13d1b05a38",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:INI-P-24": {
+      "tipo": "PQ",
+      "id": "INI-P-24",
+      "titulo": "Dia completo e Sequência dependem de Alimentação e de Saúde. O que mostram quando uma falha ou está escondida? (PQ-432)",
+      "hash": "8c1f1ae33ba205d3",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:INI-P-25": {
+      "tipo": "PQ",
+      "id": "INI-P-25",
+      "titulo": "O que acontece com os requisitos do Início atual que o painel contradiz (`RF-INI-PASSOS-001` e `-002`, `RF-INI-RESUMO-003`, `-004` e `-008`)? (PQ-433)",
+      "hash": "32b747f4d20294de",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:INI-P-26": {
+      "tipo": "PQ",
+      "id": "INI-P-26",
+      "titulo": "A tela de exemplo mostrava \"4 de 9 receitas\", mas o guia do cardápio pede 2 + 3 + 2. Qual é o total? (PQ-434)",
+      "hash": "c6d5a767c5b7d715",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "RF:RF-INI-ATALHO-001": {
+      "tipo": "RF",
+      "id": "RF-INI-ATALHO-001",
+      "titulo": "Atalhos no Início",
+      "hash": "b24b6ddd5deac92e",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-10-r02"
+    },
+    "RF:RF-INI-ATALHO-002": {
+      "tipo": "RF",
+      "id": "RF-INI-ATALHO-002",
+      "titulo": "Escolher os atalhos junto com a navegação",
+      "hash": "459839818d0b20bd",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-10-r02"
+    },
+    "RF:RF-INI-ATALHO-003": {
+      "tipo": "RF",
+      "id": "RF-INI-ATALHO-003",
+      "titulo": "Atalhos padrão",
+      "hash": "3bc456c0d3b84fb1",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-10-r02"
+    },
+    "CAP:atalhos": {
+      "tipo": "CAP",
+      "id": "CAP-INI-ATALHO",
+      "titulo": "atalhos",
+      "hash": "8ee0a387d6a78af5",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-10-r02"
+    },
+    "RF:RF-INI-PAINEL-001": {
+      "tipo": "RF",
+      "id": "RF-INI-PAINEL-001",
+      "titulo": "Painel de widgets em três formatos",
+      "hash": "ce03594b196fe58e",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-20-r10"
+    },
+    "RF:RF-INI-PAINEL-002": {
+      "tipo": "RF",
+      "id": "RF-INI-PAINEL-002",
+      "titulo": "Widget Diário da família",
+      "hash": "8d1493da0b77ac60",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-20-r10"
+    },
+    "RF:RF-INI-PAINEL-003": {
+      "tipo": "RF",
+      "id": "RF-INI-PAINEL-003",
+      "titulo": "Widget Cardápio de hoje",
+      "hash": "8bb17050c4f00394",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-20-r10"
+    },
+    "RF:RF-INI-PAINEL-004": {
+      "tipo": "RF",
+      "id": "RF-INI-PAINEL-004",
+      "titulo": "Widget Treino de hoje",
+      "hash": "19eafee82008072d",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-22-r11"
+    },
+    "RF:RF-INI-PAINEL-005": {
+      "tipo": "RF",
+      "id": "RF-INI-PAINEL-005",
+      "titulo": "Widget Semana de treinos",
+      "hash": "0cef6230fe12ce57",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-22-r11"
+    },
+    "RF:RF-INI-PAINEL-006": {
+      "tipo": "RF",
+      "id": "RF-INI-PAINEL-006",
+      "titulo": "Widget Objetivos",
+      "hash": "86c6f5ce2735cdbe",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-20-r10"
+    },
+    "RF:RF-INI-PAINEL-007": {
+      "tipo": "RF",
+      "id": "RF-INI-PAINEL-007",
+      "titulo": "Dia completo de cada membro",
+      "hash": "f8ccd9c8a82e324a",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-22-r11"
+    },
+    "RF:RF-INI-PAINEL-008": {
+      "tipo": "RF",
+      "id": "RF-INI-PAINEL-008",
+      "titulo": "Sequência de dias completos",
+      "hash": "301c039019b39843",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-22-r11"
+    },
+    "RF:RF-INI-PAINEL-009": {
+      "tipo": "RF",
+      "id": "RF-INI-PAINEL-009",
+      "titulo": "Estados vazio, em andamento e feito",
+      "hash": "c5fbedd14772c460",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-20-r10"
+    },
+    "RF:RF-INI-PAINEL-010": {
+      "tipo": "RF",
+      "id": "RF-INI-PAINEL-010",
+      "titulo": "Dados de todos os membros que o usuário pode ver",
+      "hash": "100ee8fc7d29989a",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-20-r10"
+    },
+    "RF:RF-INI-PAINEL-011": {
+      "tipo": "RF",
+      "id": "RF-INI-PAINEL-011",
+      "titulo": "Resumo do dia de quem está usando",
+      "hash": "cafe2b13ab430302",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-20-r10"
+    },
+    "RF:RF-INI-PAINEL-012": {
+      "tipo": "RF",
+      "id": "RF-INI-PAINEL-012",
+      "titulo": "Widget Cardápio da semana",
+      "hash": "ebd8ad563c6d715c",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-20-r10"
+    },
+    "CAP:painel-da-familia": {
+      "tipo": "CAP",
+      "id": "CAP-INI-PAINEL",
+      "titulo": "painel-da-familia",
+      "hash": "214e809a6271d267",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-22-r11"
+    },
+    "RF:RF-INI-PASSOS-001": {
+      "tipo": "RF",
+      "id": "RF-INI-PASSOS-001",
+      "titulo": "Sugerir os primeiros passos",
+      "hash": "fb21df7af6af83a9",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-10-r02"
+    },
+    "RF:RF-INI-PASSOS-002": {
+      "tipo": "RF",
+      "id": "RF-INI-PASSOS-002",
+      "titulo": "Passo feito some da lista",
+      "hash": "fe35dd21b92d9a08",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-10-r02"
+    },
+    "RF:RF-INI-PASSOS-003": {
+      "tipo": "RF",
+      "id": "RF-INI-PASSOS-003",
+      "titulo": "Dispensar os primeiros passos",
+      "hash": "78e465dd5c3fa040",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-10-r02"
+    },
+    "RF:RF-INI-PASSOS-004": {
+      "tipo": "RF",
+      "id": "RF-INI-PASSOS-004",
+      "titulo": "Guia por módulo no Início",
+      "hash": "0d3a584174c015df",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-22-r11"
+    },
+    "CAP:primeiros-passos": {
+      "tipo": "CAP",
+      "id": "CAP-INI-PASSOS",
+      "titulo": "primeiros-passos",
+      "hash": "9000a51ccce64e39",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-22-r11"
+    },
+    "RF:RF-INI-RESUMO-001": {
+      "tipo": "RF",
+      "id": "RF-INI-RESUMO-001",
+      "titulo": "Saudação com o nome e a data",
+      "hash": "8e07b5107af6658e",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-11-r04"
+    },
+    "RF:RF-INI-RESUMO-002": {
+      "tipo": "RF",
+      "id": "RF-INI-RESUMO-002",
+      "titulo": "Pilha de avisos que pedem ação",
+      "hash": "c6d4549d7f163680",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-10-r02"
+    },
+    "RF:RF-INI-RESUMO-003": {
+      "tipo": "RF",
+      "id": "RF-INI-RESUMO-003",
+      "titulo": "Próxima refeição da família",
+      "hash": "dc9b39cc28b5dca6",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-14-r08"
+    },
+    "RF:RF-INI-RESUMO-004": {
+      "tipo": "RF",
+      "id": "RF-INI-RESUMO-004",
+      "titulo": "Próximo treino de quem está usando",
+      "hash": "f038961f08ab00cc",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-10-r01"
+    },
+    "RF:RF-INI-RESUMO-005": {
+      "tipo": "RF",
+      "id": "RF-INI-RESUMO-005",
+      "titulo": "Atalho para o assistente",
+      "hash": "8f37f3db671c321e",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-10-r01"
+    },
+    "RF:RF-INI-RESUMO-006": {
+      "tipo": "RF",
+      "id": "RF-INI-RESUMO-006",
+      "titulo": "Sem módulos \"em breve\" no app",
+      "hash": "c6b17790a523ebe3",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-10-r02"
+    },
+    "RF:RF-INI-RESUMO-007": {
+      "tipo": "RF",
+      "id": "RF-INI-RESUMO-007",
+      "titulo": "Carregamento, erro e sem conexão",
+      "hash": "0151f776ff785a1a",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-10-r02"
+    },
+    "RF:RF-INI-RESUMO-008": {
+      "tipo": "RF",
+      "id": "RF-INI-RESUMO-008",
+      "titulo": "Layout por tamanho de tela",
+      "hash": "84ec21e35ab55bba",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-10-r02"
+    },
+    "CAP:resumo-do-dia": {
+      "tipo": "CAP",
+      "id": "CAP-INI-RESUMO",
+      "titulo": "resumo-do-dia",
+      "hash": "47f11a8ec72240ce",
+      "status_doc": "aprovado",
+      "resolvido": ""
+    },
+    "ART:catalogo-de-textos": {
+      "tipo": "ART",
+      "id": "ART-TEXTOS",
+      "titulo": "Catálogo de textos dos apps",
+      "hash": "68573da81bd0b3ab",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-22-r11"
+    },
+    "CT:RF-INI-ATALHO-001": {
+      "tipo": "CT",
+      "id": "RF-INI-ATALHO-001 · casos de teste",
+      "titulo": "Atalhos no Início",
+      "hash": "81c5f630f119ecb6",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r05"
+    },
+    "CT:RF-INI-ATALHO-002": {
+      "tipo": "CT",
+      "id": "RF-INI-ATALHO-002 · casos de teste",
+      "titulo": "Escolher os atalhos junto com a navegação",
+      "hash": "9fd9ea7f2712c198",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r05"
+    },
+    "CT:RF-INI-ATALHO-003": {
+      "tipo": "CT",
+      "id": "RF-INI-ATALHO-003 · casos de teste",
+      "titulo": "Atalhos padrão",
+      "hash": "77cb61e674e15f93",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r06"
+    },
+    "CT:RF-INI-PAINEL-001": {
+      "tipo": "CT",
+      "id": "RF-INI-PAINEL-001 · casos de teste",
+      "titulo": "Painel de widgets em três formatos",
+      "hash": "354b1afd80b24347",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-20-r10"
+    },
+    "CT:RF-INI-PAINEL-002": {
+      "tipo": "CT",
+      "id": "RF-INI-PAINEL-002 · casos de teste",
+      "titulo": "Widget Diário da família",
+      "hash": "805bbbf170220ce5",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-20-r10"
+    },
+    "CT:RF-INI-PAINEL-003": {
+      "tipo": "CT",
+      "id": "RF-INI-PAINEL-003 · casos de teste",
+      "titulo": "Widget Cardápio de hoje",
+      "hash": "adf70a384f2d7464",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-20-r10"
+    },
+    "CT:RF-INI-PAINEL-004": {
+      "tipo": "CT",
+      "id": "RF-INI-PAINEL-004 · casos de teste",
+      "titulo": "Widget Treino de hoje",
+      "hash": "ff9bfb1c68e5b923",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-22-r11"
+    },
+    "CT:RF-INI-PAINEL-005": {
+      "tipo": "CT",
+      "id": "RF-INI-PAINEL-005 · casos de teste",
+      "titulo": "Widget Semana de treinos",
+      "hash": "7a9d9c7591b7d198",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-22-r11"
+    },
+    "CT:RF-INI-PAINEL-006": {
+      "tipo": "CT",
+      "id": "RF-INI-PAINEL-006 · casos de teste",
+      "titulo": "Widget Objetivos",
+      "hash": "40f004540fe0909a",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-20-r10"
+    },
+    "CT:RF-INI-PAINEL-007": {
+      "tipo": "CT",
+      "id": "RF-INI-PAINEL-007 · casos de teste",
+      "titulo": "Dia completo de cada membro",
+      "hash": "4d1a355d6df4a09d",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-22-r11"
+    },
+    "CT:RF-INI-PAINEL-008": {
+      "tipo": "CT",
+      "id": "RF-INI-PAINEL-008 · casos de teste",
+      "titulo": "Sequência de dias completos",
+      "hash": "4bba53fa5d173d94",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-22-r11"
+    },
+    "CT:RF-INI-PAINEL-009": {
+      "tipo": "CT",
+      "id": "RF-INI-PAINEL-009 · casos de teste",
+      "titulo": "Estados vazio, em andamento e feito",
+      "hash": "1bd79c1373e08725",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-20-r10"
+    },
+    "CT:RF-INI-PAINEL-010": {
+      "tipo": "CT",
+      "id": "RF-INI-PAINEL-010 · casos de teste",
+      "titulo": "Dados de todos os membros que o usuário pode ver",
+      "hash": "1813fdc522d636a1",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-20-r10"
+    },
+    "CT:RF-INI-PAINEL-011": {
+      "tipo": "CT",
+      "id": "RF-INI-PAINEL-011 · casos de teste",
+      "titulo": "Resumo do dia de quem está usando",
+      "hash": "c86ff049f0b25f2d",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-20-r10"
+    },
+    "CT:RF-INI-PAINEL-012": {
+      "tipo": "CT",
+      "id": "RF-INI-PAINEL-012 · casos de teste",
+      "titulo": "Widget Cardápio da semana",
+      "hash": "84ee4686c5154130",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-20-r10"
+    },
+    "CT:RF-INI-PASSOS-001": {
+      "tipo": "CT",
+      "id": "RF-INI-PASSOS-001 · casos de teste",
+      "titulo": "Sugerir os primeiros passos",
+      "hash": "cbe973a8231dfb24",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r05"
+    },
+    "CT:RF-INI-PASSOS-002": {
+      "tipo": "CT",
+      "id": "RF-INI-PASSOS-002 · casos de teste",
+      "titulo": "Passo feito some da lista",
+      "hash": "17d46cb06c1c0493",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r05"
+    },
+    "CT:RF-INI-PASSOS-003": {
+      "tipo": "CT",
+      "id": "RF-INI-PASSOS-003 · casos de teste",
+      "titulo": "Dispensar os primeiros passos",
+      "hash": "866dc326d7b4bca1",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r05"
+    },
+    "CT:RF-INI-PASSOS-004": {
+      "tipo": "CT",
+      "id": "RF-INI-PASSOS-004 · casos de teste",
+      "titulo": "Guia por módulo no Início",
+      "hash": "90810b0f234bcafa",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-20-r10"
+    },
+    "CT:RF-INI-RESUMO-001": {
+      "tipo": "CT",
+      "id": "RF-INI-RESUMO-001 · casos de teste",
+      "titulo": "Saudação com o nome e a data",
+      "hash": "c9c3345cbd641956",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r05"
+    },
+    "CT:RF-INI-RESUMO-002": {
+      "tipo": "CT",
+      "id": "RF-INI-RESUMO-002 · casos de teste",
+      "titulo": "Pilha de avisos que pedem ação",
+      "hash": "1dda8f94e840e653",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r05"
+    },
+    "CT:RF-INI-RESUMO-003": {
+      "tipo": "CT",
+      "id": "RF-INI-RESUMO-003 · casos de teste",
+      "titulo": "Próxima refeição da família",
+      "hash": "cb93873a60272348",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r05"
+    },
+    "CT:RF-INI-RESUMO-004": {
+      "tipo": "CT",
+      "id": "RF-INI-RESUMO-004 · casos de teste",
+      "titulo": "Próximo treino de quem está usando",
+      "hash": "e6cca5155fdf8df3",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r05"
+    },
+    "CT:RF-INI-RESUMO-005": {
+      "tipo": "CT",
+      "id": "RF-INI-RESUMO-005 · casos de teste",
+      "titulo": "Atalho para o assistente",
+      "hash": "b6c2855753b2ed6a",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r05"
+    },
+    "CT:RF-INI-RESUMO-006": {
+      "tipo": "CT",
+      "id": "RF-INI-RESUMO-006 · casos de teste",
+      "titulo": "Sem módulos \"em breve\" no app",
+      "hash": "2465116adb83ed3e",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r05"
+    },
+    "CT:RF-INI-RESUMO-007": {
+      "tipo": "CT",
+      "id": "RF-INI-RESUMO-007 · casos de teste",
+      "titulo": "Carregamento, erro e sem conexão",
+      "hash": "4bc44268d99f806d",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r05"
+    },
+    "CT:RF-INI-RESUMO-008": {
+      "tipo": "CT",
+      "id": "RF-INI-RESUMO-008 · casos de teste",
+      "titulo": "Layout por tamanho de tela",
+      "hash": "814c5780ef4baccc",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r05"
+    },
+    "TELA:inicio/Inicio": {
+      "tipo": "TELA",
+      "id": "inicio/Inicio",
+      "titulo": "Início (adulto)",
+      "hash": "73ea735fbe5dbe7b",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-22-r11"
+    },
+    "TELA:inicio/InicioPainel": {
+      "tipo": "TELA",
+      "id": "inicio/InicioPainel",
+      "titulo": "Início (painel da família)",
+      "hash": "8e4e20738f0c5071",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-22-r11"
+    },
+    "COMP:Avatar": {
+      "tipo": "COMP",
+      "id": "Avatar",
+      "titulo": "Avatar",
+      "hash": "6401c9f0d21fa338",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02 de 06-landing-page"
+    },
+    "COMP:Badge": {
+      "tipo": "COMP",
+      "id": "Badge",
+      "titulo": "Badge",
+      "hash": "ee6d5a9ea892e214",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02 de 06-landing-page"
+    },
+    "COMP:Banner": {
+      "tipo": "COMP",
+      "id": "Banner",
+      "titulo": "Banner",
+      "hash": "ccded58ba9b878c6",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02 de 06-landing-page"
+    },
+    "COMP:Button": {
+      "tipo": "COMP",
+      "id": "Button",
+      "titulo": "Button",
+      "hash": "14619664fcc3d575",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02 de 06-landing-page"
+    },
+    "COMP:Card": {
+      "tipo": "COMP",
+      "id": "Card",
+      "titulo": "Card",
+      "hash": "45548f5420e11dbb",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-17-r27 de 01-identidade-e-familia"
+    },
+    "COMP:Composer": {
+      "tipo": "COMP",
+      "id": "Composer",
+      "titulo": "Composer",
+      "hash": "87b07821f778a31d",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02 de 06-landing-page"
+    },
+    "COMP:EnergySummaryCompact": {
+      "tipo": "COMP",
+      "id": "EnergySummaryCompact",
+      "titulo": "EnergySummaryCompact",
+      "hash": "b9fbf30b430c0ebe",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-12-r03 de 02-alimentacao"
+    },
+    "COMP:IconButton": {
+      "tipo": "COMP",
+      "id": "IconButton",
+      "titulo": "IconButton",
+      "hash": "9f61e15a74322502",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02 de 06-landing-page"
+    },
+    "COMP:ListItem": {
+      "tipo": "COMP",
+      "id": "ListItem",
+      "titulo": "ListItem (e MemberRow)",
+      "hash": "e28783b7588ad6d2",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02 de 06-landing-page"
+    },
+    "COMP:NavigationRail": {
+      "tipo": "COMP",
+      "id": "NavigationRail",
+      "titulo": "NavigationRail",
+      "hash": "6018bfc482d1154d",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-17-r15 de 00-compartilhado"
+    },
+    "COMP:SegmentedControl": {
+      "tipo": "COMP",
+      "id": "SegmentedControl",
+      "titulo": "SegmentedControl (e Tabs)",
+      "hash": "7abe6fd2d73d2460",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-09-r02 de 03-saude-e-exercicios"
+    },
+    "COMP:SetupGuide": {
+      "tipo": "COMP",
+      "id": "SetupGuide",
+      "titulo": "SetupGuide",
+      "hash": "90d8ae17502a4a3c",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-19-r18 de 02-alimentacao"
+    },
+    "COMP:Snackbar": {
+      "tipo": "COMP",
+      "id": "Snackbar",
+      "titulo": "Snackbar (toast)",
+      "hash": "4043294fb5739ed8",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02 de 01-identidade-e-familia"
+    },
+    "COMP:TabBar": {
+      "tipo": "COMP",
+      "id": "TabBar",
+      "titulo": "TabBar",
+      "hash": "09a5d97222cbf08e",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02 de 01-identidade-e-familia"
+    },
+    "COMP:TopBar": {
+      "tipo": "COMP",
+      "id": "TopBar",
+      "titulo": "TopBar (AppBar)",
+      "hash": "b587f4f3dccd38b7",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02 de 01-identidade-e-familia"
+    },
+    "COMP:Widget": {
+      "tipo": "COMP",
+      "id": "Widget",
+      "titulo": "Widget",
+      "hash": "37e87a4e34bfb7b9",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-20-r10"
+    },
+    "ADR:ADR-0015": {
+      "tipo": "ADR",
+      "id": "ADR-0015",
+      "titulo": "Identidade com Amazon Cognito, Google federado e claims de família",
+      "hash": "d26bb51bf8abee9c",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-13-r24 de 01-identidade-e-familia"
+    },
+    "ADR:ADR-0028": {
+      "tipo": "ADR",
+      "id": "ADR-0028",
+      "titulo": "Layout adaptativo por classes de largura de janela",
+      "hash": "04c17e5ea0a1a7a4",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado (status `aprovado` no documento)"
+    },
+    "ADR:ADR-0038": {
+      "tipo": "ADR",
+      "id": "ADR-0038",
+      "titulo": "Armazenamento local nos apps: o que fica no aparelho, onde e por quanto tempo",
+      "hash": "17364cbd56b44095",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-09-r02 de 03-saude-e-exercicios"
+    },
+    "ADR:ADR-0042": {
+      "tipo": "ADR",
+      "id": "ADR-0042",
+      "titulo": "Offline first para exibir, online first para agir",
+      "hash": "9a65e9cabe7b5052",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-11-r04"
+    },
+    "ADR:ADR-0070": {
+      "tipo": "ADR",
+      "id": "ADR-0070",
+      "titulo": "Preferências do membro no servidor",
+      "hash": "a8c6bd9681fbd43e",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-13-r07"
+    },
+    "ADR:ADR-0080": {
+      "tipo": "ADR",
+      "id": "ADR-0080",
+      "titulo": "Logo sem a letra, com versão clara e escura",
+      "hash": "81db952b83440d62",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-16-r14 de 00-compartilhado"
+    }
+  }
+}

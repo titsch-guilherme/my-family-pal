@@ -1,16 +1,14 @@
 {
   "modulo": "05-backoffice",
-  "sha": "3660a8a0",
-  "data": "2026-12-24T11:47:20",
+  "sha": "09b8ac1604",
+  "data": "2026-12-24T20:27:28",
   "pronto": false,
-  "bloqueios": 3,
+  "bloqueios": 15,
   "secoes": [
     {
       "chave": "requisitos",
       "titulo": "Requisitos aprovados e sem mudança depois",
-      "bloqueios": [
-        "1 item(ns) aprovados e alterados depois (nova rodada, ou `recarimbar` se a correção foi mecânica): ART-TEXTOS"
-      ],
+      "bloqueios": [],
       "avisos": [],
       "resumo": "63 de 63 RFs prontos"
     },
@@ -19,14 +17,18 @@
       "titulo": "Protótipos: auditoria do gabarito (controles nativos, tamanho zero, vazamento, classes, estados)",
       "bloqueios": [],
       "avisos": [],
-      "resumo": "364 renderizações em 9 telas"
+      "resumo": "400 renderizações em 9 telas"
     },
     {
       "chave": "consistencia",
       "titulo": "Protótipos: consistência entre tamanhos, estados e telas da capacidade",
       "bloqueios": [],
-      "avisos": [],
-      "resumo": "364 células em 9 telas"
+      "avisos": [
+        "Trilha [parcial] `mfp-badge` \"web\": 3× → 1×, ou com outra forma em Trilha: filtrada@compact, filtrada@expanded, filtrada@large, filtrada@medium; continua como era em Trilha: proprias@compact, proprias@expanded, proprias@large, proprias@medium",
+        "Trilha [parcial] `mfp-button` \"Revelou dados sensíveis\": saiu em Trilha: filtrada@compact, filtrada@expanded, filtrada@large, filtrada@medium; continua como era em Trilha: exportar@compact, exportar@expanded, exportar@large, exportar@medium, lista@compact, lista@expanded (+6)",
+        "Trilha [parcial] `mfp-button` \"Removeu membro\": largura/posição/fonte (2, 8, 14) → (1, 8, 14) (vigésimos da tela, px) em Trilha: filtrada@large; continua como era em Trilha: exportar@large, lista@large, proprias@large"
+      ],
+      "resumo": "400 células em 9 telas"
     },
     {
       "chave": "textos",
@@ -59,7 +61,22 @@
     {
       "chave": "dados",
       "titulo": "Dados de exemplo do módulo, válidos contra o contrato",
-      "bloqueios": [],
+      "bloqueios": [
+        "AdminGetFamily[ficha].result: falta o campo obrigatório `hasActiveAdmin`",
+        "AdminGetFamily[ficha].result.members[0]: falta o campo obrigatório `accountStatus`",
+        "AdminGetFamily[ficha].result.members[1]: falta o campo obrigatório `accountStatus`",
+        "AdminGetFamily[ficha].result.members[2]: falta o campo obrigatório `accountStatus`",
+        "AdminGetFamily[ficha].result.members[3]: falta o campo obrigatório `accountStatus`",
+        "AdminGetFamily[ficha].result.members[4]: falta o campo obrigatório `accountStatus`",
+        "AdminGetFamily[bloqueada].result: falta o campo obrigatório `hasActiveAdmin`",
+        "AdminGetFamily[bloqueada].result.members[0]: falta o campo obrigatório `accountStatus`",
+        "AdminGetFamily[bloqueada].result.members[1]: falta o campo obrigatório `accountStatus`",
+        "AdminGetFamily[bloqueada].result.members[2]: falta o campo obrigatório `accountStatus`",
+        "AdminGetFamily[bloqueada].result.members[3]: falta o campo obrigatório `accountStatus`",
+        "AdminGetFamily[bloqueada].result.members[4]: falta o campo obrigatório `accountStatus`",
+        "AdminGetFamily[promovida].result: falta o campo obrigatório `hasActiveAdmin`",
+        "AdminGetFamily[promovida].result.members[0]: falta o campo obrigatório `accountStatus`"
+      ],
       "avisos": [],
       "resumo": "21 de 21 consultas com resposta de exemplo"
     },
@@ -81,7 +98,6 @@
       "chave": "divergencias",
       "titulo": "Nenhuma divergência aberta",
       "bloqueios": [
-        "divergência DIV-1460 (aberta): `RF-BKO-MCP-005` C03 (\"com motivo e confirma\"), `RN-BKO-MCP-004` e DEC-181 pedem duas etap",
         "divergência DIV-1461 (aberta): `RN-BKO-MCP-006` limita as listas a 100 itens por chamada, com cursor; `AdminListAssistant"
       ],
       "avisos": [],
