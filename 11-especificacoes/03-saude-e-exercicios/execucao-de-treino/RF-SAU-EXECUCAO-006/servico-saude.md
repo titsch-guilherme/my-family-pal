@@ -7,8 +7,8 @@ rf: RF-SAU-EXECUCAO-006
 componente: servico-saude
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [servico-saude]
-base: 39daef453eac2b95
-atualizado: 2026-12-16
+base: 0ff91af2e470ed9b
+atualizado: 2026-12-24
 ---
 
 # RF-SAU-EXECUCAO-006 · servico-saude — Anotações da sessão
@@ -83,8 +83,8 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Nota do exercício` | `26a02dc452945b4f` |
 | Cenário | `Nota geral` | `5ad4fadc740b0946` |
 | RN | `RN-SAU-EXECUCAO-009` | `8e81664a5076b792` |
-| Contrato | `codigo/contratos/health/commands/FinishWorkoutSession.v1.json` | `66b64dc0544dc057` |
-| Contrato | `codigo/contratos/health/commands/UpdateWorkoutSessionDraft.v1.json` | `fb45a0891d6180ac` |
+| Contrato | `codigo/contratos/health/commands/FinishWorkoutSession.v1.json` | `79375315d1e0410d` |
+| Contrato | `codigo/contratos/health/commands/UpdateWorkoutSessionDraft.v1.json` | `dd2b310f53b78514` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -103,3 +103,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-12 | status a fazer → implementada |  |
 | 2026-12-16 | base alterada; status implementada → a atualizar | Contrato `codigo/contratos/health/commands/FinishWorkoutSession.v1.json` (55a1f095→eabaee72); Contrato `codigo/contratos/health/commands/UpdateWorkoutSessionDraft.v1.json` (9cb2d868→1dff4c5f) |
 | 2026-12-16 | base alterada | Contrato `codigo/contratos/health/commands/FinishWorkoutSession.v1.json` (eabaee72→66b64dc0); Contrato `codigo/contratos/health/commands/UpdateWorkoutSessionDraft.v1.json` (1dff4c5f→fb45a089) |
+| 2026-12-24 | base alterada | Contrato `codigo/contratos/health/commands/FinishWorkoutSession.v1.json` (66b64dc0→79375315); Contrato `codigo/contratos/health/commands/UpdateWorkoutSessionDraft.v1.json` (fb45a089→dd2b310f) |

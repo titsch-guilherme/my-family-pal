@@ -7,7 +7,7 @@ rf: RF-SAU-EXECUCAO-001
 componente: web-app
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [web-app]
-base: 0996e32321787ea9
+base: 93b8196411cf17ab
 atualizado: 2026-12-24
 ---
 
@@ -114,7 +114,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | ExecucaoTreino | `mfp-rest-timer` | `done`, `paused` | `RestTimer` | ✓ |
 | ExecucaoTreino | `mfp-set-row` | `current`, `done` | `SetRow` | ✓ |
 | ExecucaoTreino | `mfp-set-table` | `reps` | `SetTable` | ✓ |
-| ExecucaoTreino | `mfp-set-timer` | `paused`, `prep`, `target` | `SetTimer` | falta |
+| ExecucaoTreino | `mfp-set-timer` | `paused`, `prep`, `target` | `SetTimer` | ✓ |
 | ExecucaoTreino | `mfp-sheet` | `contained` | `Sheet` | ✓ |
 | ExecucaoTreino | `mfp-step-progress` | — | `StepProgress` | ✓ |
 | TreinosPlano | `mfp-action-dock` | — | `ActionDock` | ✓ |
@@ -363,9 +363,9 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Treino livre` | `49d4a0f89f8472b0` |
 | RN | `RN-SAU-EXECUCAO-001` | `b06842825779a6a3` |
 | RN | `RN-SAU-EXECUCAO-002` | `39d44eee8738dfa9` |
-| Contrato | `codigo/contratos/health/commands/StartWorkoutSession.v1.json` | `509a342bd7b8e190` |
+| Contrato | `codigo/contratos/health/commands/StartWorkoutSession.v1.json` | `e6dc7951a24a4acd` |
 | Contrato | `codigo/contratos/health/events/WorkoutSessionStarted.v1.json` | `949aae72263508ea` |
-| Contrato | `codigo/contratos/health/queries/GetActiveWorkoutSession.v1.json` | `6f96ab9e4556e274` |
+| Contrato | `codigo/contratos/health/queries/GetActiveWorkoutSession.v1.json` | `b83463a6528ec41e` |
 | Tela | `saude-e-exercicios/ExecucaoTreino` | `ab4aadcddc9dd541` |
 | Tela | `saude-e-exercicios/TreinosPlano` | `ae9fbef8a43ad6fe` |
 | Componente | `ActionDock` | `d67f7589857e9fd0` |
@@ -423,3 +423,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-23 | base alterada | Tela `saude-e-exercicios/TreinosPlano` (f4f18a38→caa361d9) |
 | 2026-12-23 | base alterada | Tela `saude-e-exercicios/TreinosPlano` (caa361d9→ae9fbef8) |
 | 2026-12-24 | base alterada | Componente `SetTimer` (novo); Componente `Snackbar` (40edabe7→4043294f); Tela `saude-e-exercicios/ExecucaoTreino` (287139c1→ab4aadcd) |
+| 2026-12-24 | base alterada | Contrato `codigo/contratos/health/commands/StartWorkoutSession.v1.json` (509a342b→e6dc7951); Contrato `codigo/contratos/health/queries/GetActiveWorkoutSession.v1.json` (6f96ab9e→b83463a6) |

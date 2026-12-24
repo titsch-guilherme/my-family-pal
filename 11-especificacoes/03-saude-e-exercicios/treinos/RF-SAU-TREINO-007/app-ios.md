@@ -7,7 +7,7 @@ rf: RF-SAU-TREINO-007
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/treinos/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [app-ios]
-base: e63ae99f468798a1
+base: f9e24ccc5e72cea4
 atualizado: 2026-12-24
 ---
 
@@ -295,8 +295,8 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Treino em andamento` | `46962bf8e984f59d` |
 | RN | `RN-SAU-TREINO-006` | `5361cd5673bacc10` |
 | Contrato | `codigo/contratos/health/commands/DeleteWorkoutSession.v1.json` | `fb318efc16e94d88` |
-| Contrato | `codigo/contratos/health/commands/LogWorkoutSession.v1.json` | `66a3096b949adb03` |
-| Contrato | `codigo/contratos/health/commands/UpdateWorkoutSession.v1.json` | `c45b44340c17990e` |
+| Contrato | `codigo/contratos/health/commands/LogWorkoutSession.v1.json` | `716b8b2a159c25ec` |
+| Contrato | `codigo/contratos/health/commands/UpdateWorkoutSession.v1.json` | `ed5380d6d5534519` |
 | Contrato | `codigo/contratos/health/events/WorkoutSessionCompleted.v1.json` | `c84a0edbc907edb6` |
 | Contrato | `codigo/contratos/health/events/WorkoutSessionDeleted.v1.json` | `37fb3402e792b0b3` |
 | Contrato | `codigo/contratos/health/events/WorkoutSessionUpdated.v1.json` | `c4d23a7fcf1f6865` |
@@ -349,3 +349,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-23 | base alterada | Contrato `codigo/contratos/health/commands/LogWorkoutSession.v1.json` (bbbe8c0f→66a3096b); Tela `saude-e-exercicios/TreinosPlano` (f4f18a38→caa361d9) |
 | 2026-12-23 | base alterada | Tela `saude-e-exercicios/TreinosPlano` (caa361d9→ae9fbef8) |
 | 2026-12-24 | base alterada | Componente `Snackbar` (40edabe7→4043294f) |
+| 2026-12-24 | base alterada | Contrato `codigo/contratos/health/commands/LogWorkoutSession.v1.json` (66a3096b→716b8b2a); Contrato `codigo/contratos/health/commands/UpdateWorkoutSession.v1.json` (c45b4434→ed5380d6) |

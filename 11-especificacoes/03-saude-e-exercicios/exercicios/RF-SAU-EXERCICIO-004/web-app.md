@@ -7,7 +7,7 @@ rf: RF-SAU-EXERCICIO-004
 componente: web-app
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/exercicios/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [web-app]
-base: 512d9773763babe4
+base: 26a2dc8e14a1c8ea
 atualizado: 2026-12-24
 ---
 
@@ -248,7 +248,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-SAU-EXERCICIO-003` | `5f598b980bc66eed` |
 | RN | `RN-SAU-EXERCICIO-005` | `433f9b2ca641d61b` |
 | Contrato | `codigo/contratos/health/commands/DeleteCustomExercise.v1.json` | `2880b87dbf47fd3c` |
-| Contrato | `codigo/contratos/health/commands/UpdateCustomExercise.v1.json` | `c40f681f232fb98f` |
+| Contrato | `codigo/contratos/health/commands/UpdateCustomExercise.v1.json` | `69ccebd1562c1fed` |
 | Contrato | `codigo/contratos/health/events/CustomExerciseDeleted.v1.json` | `020f394088319d59` |
 | Contrato | `codigo/contratos/health/events/CustomExerciseUpdated.v1.json` | `44dba8968fe56eb5` |
 | Tela | `saude-e-exercicios/BibliotecaExercicios` | `74642d7f8267e7ab` |
@@ -296,3 +296,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-19 | base alterada | Componente `Chip` (e8dd6477→7b4bc821); Componente `Sheet` (novo); Tela `saude-e-exercicios/BibliotecaExercicios` (c618764c→ce079c51) |
 | 2026-12-23 | base alterada | Tela `saude-e-exercicios/BibliotecaExercicios` (ce079c51→4daa60d8) |
 | 2026-12-24 | base alterada | Tela `saude-e-exercicios/BibliotecaExercicios` (4daa60d8→74642d7f) |
+| 2026-12-24 | base alterada | Contrato `codigo/contratos/health/commands/UpdateCustomExercise.v1.json` (c40f681f→69ccebd1) |

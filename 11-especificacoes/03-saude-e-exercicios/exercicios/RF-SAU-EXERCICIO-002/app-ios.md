@@ -7,7 +7,7 @@ rf: RF-SAU-EXERCICIO-002
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/exercicios/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [app-ios]
-base: d2e74380ed67ee00
+base: 8148946567e14436
 atualizado: 2026-12-24
 ---
 
@@ -215,7 +215,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-SAU-EXERCICIO-001` | `ff14aa9fd5757a97` |
 | RN | `RN-SAU-EXERCICIO-002` | `9395e459b6e348e3` |
 | RN | `RN-SAU-EXERCICIO-010` | `5bde15160549fcab` |
-| Contrato | `codigo/contratos/health/queries/GetExercise.v1.json` | `ce8dce4affde9854` |
+| Contrato | `codigo/contratos/health/queries/GetExercise.v1.json` | `13623855f3ae3627` |
 | Tela | `saude-e-exercicios/BibliotecaExercicios` | `74642d7f8267e7ab` |
 | Componente | `ActionDock` | `d67f7589857e9fd0` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
@@ -261,3 +261,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-20 | base alterada | Contrato `codigo/contratos/health/queries/GetExercise.v1.json` (62013224→ce8dce4a) |
 | 2026-12-23 | base alterada | Tela `saude-e-exercicios/BibliotecaExercicios` (ce079c51→4daa60d8) |
 | 2026-12-24 | base alterada | Cenário `Como o tempo é contado (proposta, 2026-12-24)` (novo); RF `RF-SAU-EXERCICIO-002` (3cf121e3→0c0136a5); RN `RN-SAU-EXERCICIO-002` (c626d49c→9395e459); RN `RN-SAU-EXERCICIO-010` (novo); Tela `saude-e-exercicios/BibliotecaExercicios` (4daa60d8→74642d7f) |
+| 2026-12-24 | base alterada | Contrato `codigo/contratos/health/queries/GetExercise.v1.json` (ce8dce4a→13623855) |

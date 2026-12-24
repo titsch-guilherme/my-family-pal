@@ -180,6 +180,30 @@
       "como_chegar": "Saúde → BibliotecaExercicios, estado \"criar\" do protótipo: Criar exercício da família"
     },
     {
+      "id": "biblioteca-exercicios-criar-tempo",
+      "tela": "BibliotecaExercicios",
+      "estado": "criarTempo",
+      "rfs": [
+        "RF-SAU-EXERCICIO-003"
+      ],
+      "criterios": [
+        "RF-SAU-EXERCICIO-003:C05"
+      ],
+      "descricao": "Criar exercício por tempo",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "workouts/exercises/new?state=criarTempo",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Saúde → BibliotecaExercicios, estado \"criarTempo\" do protótipo: Criar exercício por tempo"
+    },
+    {
       "id": "biblioteca-exercicios-detalhe",
       "tela": "BibliotecaExercicios",
       "estado": "detalhe",
@@ -1568,6 +1592,240 @@
         ]
       },
       "como_chegar": "Saúde → ExecucaoTreino, estado \"ultimo\" do protótipo: Último exercício, com \"Concluir treino\" no rodapé"
+    },
+    {
+      "id": "execucao-treino-contagem",
+      "tela": "ExecucaoTreino",
+      "estado": "contagem",
+      "rfs": [
+        "RF-SAU-EXECUCAO-016"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-016:C01",
+        "RF-SAU-EXECUCAO-016:C09"
+      ],
+      "descricao": "Contagem regressiva: Prancha pronta para iniciar",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "workouts/session?state=contagem",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Saúde → ExecucaoTreino, estado \"contagem\" do protótipo: Contagem regressiva: Prancha pronta para iniciar"
+    },
+    {
+      "id": "execucao-treino-contagem-preparo",
+      "tela": "ExecucaoTreino",
+      "estado": "contagemPreparo",
+      "rfs": [
+        "RF-SAU-EXECUCAO-016"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-016:C01"
+      ],
+      "descricao": "Contagem: 5 s para se posicionar",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "workouts/session?state=contagemPreparo",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Saúde → ExecucaoTreino, estado \"contagemPreparo\" do protótipo: Contagem: 5 s para se posicionar"
+    },
+    {
+      "id": "execucao-treino-contagem-correndo",
+      "tela": "ExecucaoTreino",
+      "estado": "contagemCorrendo",
+      "rfs": [
+        "RF-SAU-EXECUCAO-016"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-016:C01"
+      ],
+      "descricao": "Contagem correndo",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "workouts/session?state=contagemCorrendo",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Saúde → ExecucaoTreino, estado \"contagemCorrendo\" do protótipo: Contagem correndo"
+    },
+    {
+      "id": "execucao-treino-contagem-pausada",
+      "tela": "ExecucaoTreino",
+      "estado": "contagemPausada",
+      "rfs": [
+        "RF-SAU-EXECUCAO-016"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-016:C07"
+      ],
+      "descricao": "Contagem em pausa",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "workouts/session?state=contagemPausada",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Saúde → ExecucaoTreino, estado \"contagemPausada\" do protótipo: Contagem em pausa"
+    },
+    {
+      "id": "execucao-treino-contagem-fim",
+      "tela": "ExecucaoTreino",
+      "estado": "contagemFim",
+      "rfs": [
+        "RF-SAU-EXECUCAO-016"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-016:C02"
+      ],
+      "descricao": "Contagem chegou a zero: série registrada e descanso",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "workouts/session?state=contagemFim",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Saúde → ExecucaoTreino, estado \"contagemFim\" do protótipo: Contagem chegou a zero: série registrada e descanso"
+    },
+    {
+      "id": "execucao-treino-contagem-lado",
+      "tela": "ExecucaoTreino",
+      "estado": "contagemLado",
+      "rfs": [
+        "RF-SAU-EXECUCAO-016"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-016:C04"
+      ],
+      "descricao": "Por lado: trocar de lado na Prancha lateral",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "workouts/session?state=contagemLado",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Saúde → ExecucaoTreino, estado \"contagemLado\" do protótipo: Por lado: trocar de lado na Prancha lateral"
+    },
+    {
+      "id": "execucao-treino-cronometro",
+      "tela": "ExecucaoTreino",
+      "estado": "cronometro",
+      "rfs": [
+        "RF-SAU-EXECUCAO-016"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-016:C05"
+      ],
+      "descricao": "Cronômetro: Corrida pronta para iniciar",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "workouts/session?state=cronometro",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Saúde → ExecucaoTreino, estado \"cronometro\" do protótipo: Cronômetro: Corrida pronta para iniciar"
+    },
+    {
+      "id": "execucao-treino-cronometro-correndo",
+      "tela": "ExecucaoTreino",
+      "estado": "cronometroCorrendo",
+      "rfs": [
+        "RF-SAU-EXECUCAO-016"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-016:C05"
+      ],
+      "descricao": "Cronômetro correndo",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "workouts/session?state=cronometroCorrendo",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Saúde → ExecucaoTreino, estado \"cronometroCorrendo\" do protótipo: Cronômetro correndo"
+    },
+    {
+      "id": "execucao-treino-cronometro-alvo",
+      "tela": "ExecucaoTreino",
+      "estado": "cronometroAlvo",
+      "rfs": [
+        "RF-SAU-EXECUCAO-016"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-016:C06"
+      ],
+      "descricao": "Cronômetro depois do alvo: continua contando",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "workouts/session?state=cronometroAlvo",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Saúde → ExecucaoTreino, estado \"cronometroAlvo\" do protótipo: Cronômetro depois do alvo: continua contando"
+    },
+    {
+      "id": "execucao-treino-tempo-segundo-plano",
+      "tela": "ExecucaoTreino",
+      "estado": "tempoSegundoPlano",
+      "rfs": [
+        "RF-SAU-EXECUCAO-016"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-016:C11"
+      ],
+      "descricao": "Fora do app: relógio da série",
+      "plataformas": [
+        "and",
+        "ios"
+      ],
+      "como_chegar": "Saúde → ExecucaoTreino, estado \"tempoSegundoPlano\" do protótipo: Fora do app: relógio da série"
     },
     {
       "id": "resumo-treino-resumo",

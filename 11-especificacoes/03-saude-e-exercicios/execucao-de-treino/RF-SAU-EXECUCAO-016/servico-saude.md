@@ -1,13 +1,13 @@
 ---
 id: ESP-RF-SAU-EXECUCAO-016-servico-saude
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
-responsavel: 
+responsavel: Adicionar exercícios por tempo no treino
 rf: RF-SAU-EXECUCAO-016
 componente: servico-saude
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [servico-saude]
-base: 8316b10e9f68bc5e
+base: cedbf59a9f478f6e
 atualizado: 2026-12-24
 ---
 
@@ -106,9 +106,9 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Um lado de cada vez` | `0b4ad0708492cc16` |
 | Cenário | `Um relógio de série por vez` | `01d107b6e3909769` |
 | RN | `RN-SAU-EXECUCAO-017` | `a497252437f7464b` |
-| Contrato | `codigo/contratos/health/commands/LogWorkoutSet.v1.json` | `5de7f3d79a1d6ead` |
-| Contrato | `codigo/contratos/health/commands/UpdateWorkoutSessionDraft.v1.json` | `fb45a0891d6180ac` |
-| Contrato | `codigo/contratos/health/queries/GetExercise.v1.json` | `ce8dce4affde9854` |
+| Contrato | `codigo/contratos/health/commands/LogWorkoutSet.v1.json` | `5af23863735792b7` |
+| Contrato | `codigo/contratos/health/commands/UpdateWorkoutSessionDraft.v1.json` | `dd2b310f53b78514` |
+| Contrato | `codigo/contratos/health/queries/GetExercise.v1.json` | `13623855f3ae3627` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -122,3 +122,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-24 | criada | gerada a partir do RF aprovado |
+| 2026-12-24 | status a fazer → em implementação | Adicionar exercícios por tempo no treino |
+| 2026-12-24 | base alterada; status em implementação → a atualizar | Contrato `codigo/contratos/health/commands/LogWorkoutSet.v1.json` (5de7f3d7→5af23863); Contrato `codigo/contratos/health/commands/UpdateWorkoutSessionDraft.v1.json` (fb45a089→dd2b310f); Contrato `codigo/contratos/health/queries/GetExercise.v1.json` (ce8dce4a→13623855) |

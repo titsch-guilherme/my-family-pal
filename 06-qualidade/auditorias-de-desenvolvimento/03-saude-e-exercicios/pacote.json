@@ -4,8 +4,8 @@
   "sha": "6eb8e8ead",
   "itens": {
     "TELA:AvaliacaoCorporal": "4d0d00242650475b",
-    "TELA:BibliotecaExercicios": "d4cddfd9d8214427",
-    "TELA:ExecucaoTreino": "1f3f9a955f99efe2",
+    "TELA:BibliotecaExercicios": "58de67c3d1be6f39",
+    "TELA:ExecucaoTreino": "a1e13e34431c4b73",
     "TELA:Objetivos": "de2b06046e7f60ff",
     "TELA:Progresso": "35fa431d143251b0",
     "TELA:ResumoTreino": "5777270d5e74a682",
@@ -613,7 +613,7 @@
     "TEXTO:workouts.workoutName": "ae1685ae452b973d",
     "TEXTO:workouts.workoutsAndRests": "d2c34271dfaa4062",
     "DADOS": "21671eafd0ce329e",
-    "ROTEIRO": "c420dab0c2a9a072",
+    "ROTEIRO": "a95403921c3f5b3e",
     "TEXTO:session.skipRestShort": "c0bb4174c3c72202",
     "TEXTO:session.suggestKeepNewLoadWhy": "0e46e9a0ad3c11ec",
     "TEXTO:common.network": "9e078fad64284c9e",
@@ -703,7 +703,39 @@
     "TEXTO:workouts.workoutPlanView": "a5fd5ad497be4c8e",
     "TEXTO:workouts.workoutWord": "6bd4f215aea50031",
     "TEXTO:workouts.workoutPlanByStructure": "bcda92b2db867fa1",
-    "TEXTO:workouts.placeRefused": "b5e27828969c7838"
+    "TEXTO:workouts.placeRefused": "b5e27828969c7838",
+    "TEXTO:exercises.logTypeCountdown": "824792b6a814466a",
+    "TEXTO:exercises.logTypeCountdownHint": "2ad2a1295025443a",
+    "TEXTO:exercises.logTypeDistance": "069000fea0033c9a",
+    "TEXTO:exercises.logTypeStopwatch": "5275a9d03b7b34f0",
+    "TEXTO:exercises.logTypeStopwatchHint": "766650102079538c",
+    "TEXTO:session.countdownStartedA11y": "c51222e8de856c16",
+    "TEXTO:session.finishSet": "31bf569f3721ce55",
+    "TEXTO:session.getReady": "4ffb52234dbffe22",
+    "TEXTO:session.goToExercise": "1ea1a0cbe8f3150d",
+    "TEXTO:session.halfwayA11y": "9a07e39b18f37398",
+    "TEXTO:session.lastTime": "a1909dc68c9d6b0a",
+    "TEXTO:session.otherTimerRunning": "3f5f594259d87156",
+    "TEXTO:session.secondSide": "cf5259fd4ab70920",
+    "TEXTO:session.seconds": "6e9a950894777071",
+    "TEXTO:session.setPaused": "e2fc305c0b4c4215",
+    "TEXTO:session.setTarget": "1c824d8ba63352b0",
+    "TEXTO:session.setTargetReached": "7ebff8b1230d5c9b",
+    "TEXTO:session.setTimeUpNotification": "9f054d23610da420",
+    "TEXTO:session.startCountdown": "ff211aede62f16e7",
+    "TEXTO:session.startNow": "a60a239ef14a4276",
+    "TEXTO:session.startStopwatch": "2d4c088ca7e3cf23",
+    "TEXTO:session.stopAndLog": "4af80d049bd6f175",
+    "TEXTO:session.stopwatchStartedA11y": "189ed090249ac50c",
+    "TEXTO:session.switchSides": "90e4a07258b0d89a",
+    "TEXTO:session.switchSidesNow": "4efeff4731e9b692",
+    "TEXTO:session.tenSecondsLeftA11y": "45d6cfa4924a1056",
+    "TEXTO:session.timeColumn": "942c2bde8f53192e",
+    "TEXTO:session.timeInvalid": "c395f60b57b1ccb1",
+    "TEXTO:session.timeLeft": "4e3291f8212ef69d",
+    "TEXTO:session.timeOfSet": "3282ca34ef11366b",
+    "TEXTO:session.timeOfTarget": "3ccce3c8c26efde2",
+    "TEXTO:session.timePerSideColumn": "59f8b93ca48b0de0"
   },
   "mudancas": [
     {
@@ -2199,6 +2231,321 @@
       "sha": "341a64c8a",
       "de": "f3dc5fa23ea25373",
       "para": "cac76c03af1e7998"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "decisao",
+      "ref": "DEC-1320",
+      "em": "2026-12-24T11:05:34",
+      "sha": "121f0c3e",
+      "de": "c420dab0c2a9a072",
+      "para": "a95403921c3f5b3e"
+    },
+    {
+      "item": "TELA:BibliotecaExercicios",
+      "classe": "decisao",
+      "ref": "DEC-1325",
+      "em": "2026-12-24T11:05:36",
+      "sha": "121f0c3e",
+      "de": "d4cddfd9d8214427",
+      "para": "58de67c3d1be6f39"
+    },
+    {
+      "item": "TELA:ExecucaoTreino",
+      "classe": "decisao",
+      "ref": "DEC-1320",
+      "em": "2026-12-24T11:05:39",
+      "sha": "121f0c3e",
+      "de": "1f3f9a955f99efe2",
+      "para": "a1e13e34431c4b73"
+    },
+    {
+      "item": "TEXTO:exercises.logTypeCountdown",
+      "classe": "decisao",
+      "ref": "DEC-1325",
+      "em": "2026-12-24T11:05:41",
+      "sha": "121f0c3e",
+      "de": "",
+      "para": "824792b6a814466a"
+    },
+    {
+      "item": "TEXTO:exercises.logTypeCountdownHint",
+      "classe": "decisao",
+      "ref": "DEC-1325",
+      "em": "2026-12-24T11:05:43",
+      "sha": "121f0c3e",
+      "de": "",
+      "para": "2ad2a1295025443a"
+    },
+    {
+      "item": "TEXTO:exercises.logTypeDistance",
+      "classe": "decisao",
+      "ref": "DEC-1323",
+      "em": "2026-12-24T11:05:46",
+      "sha": "121f0c3e",
+      "de": "",
+      "para": "069000fea0033c9a"
+    },
+    {
+      "item": "TEXTO:exercises.logTypeStopwatch",
+      "classe": "decisao",
+      "ref": "DEC-1325",
+      "em": "2026-12-24T11:05:48",
+      "sha": "121f0c3e",
+      "de": "",
+      "para": "5275a9d03b7b34f0"
+    },
+    {
+      "item": "TEXTO:exercises.logTypeStopwatchHint",
+      "classe": "decisao",
+      "ref": "DEC-1325",
+      "em": "2026-12-24T11:05:50",
+      "sha": "121f0c3e",
+      "de": "",
+      "para": "766650102079538c"
+    },
+    {
+      "item": "TEXTO:session.countdownStartedA11y",
+      "classe": "decisao",
+      "ref": "DEC-1320",
+      "em": "2026-12-24T11:05:53",
+      "sha": "121f0c3e",
+      "de": "",
+      "para": "c51222e8de856c16"
+    },
+    {
+      "item": "TEXTO:session.finishSet",
+      "classe": "decisao",
+      "ref": "DEC-1322",
+      "em": "2026-12-24T11:05:56",
+      "sha": "121f0c3e",
+      "de": "",
+      "para": "31bf569f3721ce55"
+    },
+    {
+      "item": "TEXTO:session.getReady",
+      "classe": "decisao",
+      "ref": "DEC-1320",
+      "em": "2026-12-24T11:05:58",
+      "sha": "121f0c3e",
+      "de": "",
+      "para": "4ffb52234dbffe22"
+    },
+    {
+      "item": "TEXTO:session.goToExercise",
+      "classe": "decisao",
+      "ref": "DEC-1320",
+      "em": "2026-12-24T11:06:01",
+      "sha": "121f0c3e",
+      "de": "",
+      "para": "1ea1a0cbe8f3150d"
+    },
+    {
+      "item": "TEXTO:session.halfwayA11y",
+      "classe": "decisao",
+      "ref": "DEC-1320",
+      "em": "2026-12-24T11:06:03",
+      "sha": "121f0c3e",
+      "de": "",
+      "para": "9a07e39b18f37398"
+    },
+    {
+      "item": "TEXTO:session.lastTime",
+      "classe": "decisao",
+      "ref": "DEC-1320",
+      "em": "2026-12-24T11:06:05",
+      "sha": "121f0c3e",
+      "de": "",
+      "para": "a1909dc68c9d6b0a"
+    },
+    {
+      "item": "TEXTO:session.otherTimerRunning",
+      "classe": "decisao",
+      "ref": "DEC-1320",
+      "em": "2026-12-24T11:06:08",
+      "sha": "121f0c3e",
+      "de": "",
+      "para": "3f5f594259d87156"
+    },
+    {
+      "item": "TEXTO:session.secondSide",
+      "classe": "decisao",
+      "ref": "DEC-1324",
+      "em": "2026-12-24T11:06:10",
+      "sha": "121f0c3e",
+      "de": "",
+      "para": "cf5259fd4ab70920"
+    },
+    {
+      "item": "TEXTO:session.seconds",
+      "classe": "decisao",
+      "ref": "DEC-1320",
+      "em": "2026-12-24T11:06:14",
+      "sha": "121f0c3e",
+      "de": "",
+      "para": "6e9a950894777071"
+    },
+    {
+      "item": "TEXTO:session.setPaused",
+      "classe": "decisao",
+      "ref": "DEC-1320",
+      "em": "2026-12-24T11:06:16",
+      "sha": "121f0c3e",
+      "de": "",
+      "para": "e2fc305c0b4c4215"
+    },
+    {
+      "item": "TEXTO:session.setTarget",
+      "classe": "decisao",
+      "ref": "DEC-1320",
+      "em": "2026-12-24T11:06:19",
+      "sha": "121f0c3e",
+      "de": "",
+      "para": "1c824d8ba63352b0"
+    },
+    {
+      "item": "TEXTO:session.setTargetReached",
+      "classe": "decisao",
+      "ref": "DEC-1322",
+      "em": "2026-12-24T11:06:21",
+      "sha": "121f0c3e",
+      "de": "",
+      "para": "7ebff8b1230d5c9b"
+    },
+    {
+      "item": "TEXTO:session.setTimeUpNotification",
+      "classe": "decisao",
+      "ref": "DEC-1321",
+      "em": "2026-12-24T11:06:23",
+      "sha": "121f0c3e",
+      "de": "",
+      "para": "9f054d23610da420"
+    },
+    {
+      "item": "TEXTO:session.startCountdown",
+      "classe": "decisao",
+      "ref": "DEC-1320",
+      "em": "2026-12-24T11:06:26",
+      "sha": "121f0c3e",
+      "de": "",
+      "para": "ff211aede62f16e7"
+    },
+    {
+      "item": "TEXTO:session.startNow",
+      "classe": "decisao",
+      "ref": "DEC-1320",
+      "em": "2026-12-24T11:06:29",
+      "sha": "121f0c3e",
+      "de": "",
+      "para": "a60a239ef14a4276"
+    },
+    {
+      "item": "TEXTO:session.startStopwatch",
+      "classe": "decisao",
+      "ref": "DEC-1322",
+      "em": "2026-12-24T11:06:32",
+      "sha": "121f0c3e",
+      "de": "",
+      "para": "2d4c088ca7e3cf23"
+    },
+    {
+      "item": "TEXTO:session.stopAndLog",
+      "classe": "decisao",
+      "ref": "DEC-1321",
+      "em": "2026-12-24T11:06:34",
+      "sha": "121f0c3e",
+      "de": "",
+      "para": "4af80d049bd6f175"
+    },
+    {
+      "item": "TEXTO:session.stopwatchStartedA11y",
+      "classe": "decisao",
+      "ref": "DEC-1322",
+      "em": "2026-12-24T11:06:37",
+      "sha": "121f0c3e",
+      "de": "",
+      "para": "189ed090249ac50c"
+    },
+    {
+      "item": "TEXTO:session.switchSides",
+      "classe": "decisao",
+      "ref": "DEC-1324",
+      "em": "2026-12-24T11:06:40",
+      "sha": "121f0c3e",
+      "de": "",
+      "para": "90e4a07258b0d89a"
+    },
+    {
+      "item": "TEXTO:session.switchSidesNow",
+      "classe": "decisao",
+      "ref": "DEC-1324",
+      "em": "2026-12-24T11:06:42",
+      "sha": "121f0c3e",
+      "de": "",
+      "para": "4efeff4731e9b692"
+    },
+    {
+      "item": "TEXTO:session.tenSecondsLeftA11y",
+      "classe": "decisao",
+      "ref": "DEC-1320",
+      "em": "2026-12-24T11:06:45",
+      "sha": "121f0c3e",
+      "de": "",
+      "para": "45d6cfa4924a1056"
+    },
+    {
+      "item": "TEXTO:session.timeColumn",
+      "classe": "decisao",
+      "ref": "DEC-1320",
+      "em": "2026-12-24T11:06:49",
+      "sha": "121f0c3e",
+      "de": "",
+      "para": "942c2bde8f53192e"
+    },
+    {
+      "item": "TEXTO:session.timeInvalid",
+      "classe": "decisao",
+      "ref": "DEC-1320",
+      "em": "2026-12-24T11:06:51",
+      "sha": "121f0c3e",
+      "de": "",
+      "para": "c395f60b57b1ccb1"
+    },
+    {
+      "item": "TEXTO:session.timeLeft",
+      "classe": "decisao",
+      "ref": "DEC-1320",
+      "em": "2026-12-24T11:06:54",
+      "sha": "121f0c3e",
+      "de": "",
+      "para": "4e3291f8212ef69d"
+    },
+    {
+      "item": "TEXTO:session.timeOfSet",
+      "classe": "decisao",
+      "ref": "DEC-1320",
+      "em": "2026-12-24T11:06:56",
+      "sha": "121f0c3e",
+      "de": "",
+      "para": "3282ca34ef11366b"
+    },
+    {
+      "item": "TEXTO:session.timeOfTarget",
+      "classe": "decisao",
+      "ref": "DEC-1320",
+      "em": "2026-12-24T11:06:59",
+      "sha": "121f0c3e",
+      "de": "",
+      "para": "3ccce3c8c26efde2"
+    },
+    {
+      "item": "TEXTO:session.timePerSideColumn",
+      "classe": "decisao",
+      "ref": "DEC-1324",
+      "em": "2026-12-24T11:07:01",
+      "sha": "121f0c3e",
+      "de": "",
+      "para": "59f8b93ca48b0de0"
     }
   ]
 }

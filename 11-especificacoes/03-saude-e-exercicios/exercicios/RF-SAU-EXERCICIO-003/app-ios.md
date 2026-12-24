@@ -7,7 +7,7 @@ rf: RF-SAU-EXERCICIO-003
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/exercicios/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [app-ios]
-base: 418d7eb580c59f92
+base: c380f3c3e3b9c81f
 atualizado: 2026-12-24
 ---
 
@@ -147,6 +147,7 @@ Variante no código: parâmetro do inicializador (enum `Variant`/`Size` na ficha
 | `biblioteca-exercicios-lista` | BibliotecaExercicios `lista` | compact | — |
 | `biblioteca-exercicios-vazio` | BibliotecaExercicios `vazio` | compact | — |
 | `biblioteca-exercicios-criar` | BibliotecaExercicios `criar` | compact | — |
+| `biblioteca-exercicios-criar-tempo` | BibliotecaExercicios `criarTempo` | compact | — |
 
 **Fluxos:** [01-montar-plano](../../../../05-design/fluxos/3-aprovado/saude-e-exercicios/01-montar-plano/README.md).
 
@@ -221,7 +222,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-SAU-EXERCICIO-002` | `9395e459b6e348e3` |
 | RN | `RN-SAU-EXERCICIO-003` | `5f598b980bc66eed` |
 | RN | `RN-SAU-EXERCICIO-010` | `5bde15160549fcab` |
-| Contrato | `codigo/contratos/health/commands/CreateCustomExercise.v1.json` | `f1e4bf5529358264` |
+| Contrato | `codigo/contratos/health/commands/CreateCustomExercise.v1.json` | `b6433244ae05df1d` |
 | Contrato | `codigo/contratos/health/events/CustomExerciseCreated.v1.json` | `cf2f43ae2a6d74a6` |
 | Tela | `saude-e-exercicios/BibliotecaExercicios` | `74642d7f8267e7ab` |
 | Componente | `ActionDock` | `d67f7589857e9fd0` |
@@ -267,3 +268,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-19 | base alterada | Cenário `Atalho na busca (pedido de 2026-12-15, EXR-02)` (novo); Componente `Chip` (e8dd6477→7b4bc821); Componente `Sheet` (novo); RF `RF-SAU-EXERCICIO-003` (4355936a→ff1d96d4); Tela `saude-e-exercicios/BibliotecaExercicios` (c618764c→ce079c51) |
 | 2026-12-23 | base alterada | Tela `saude-e-exercicios/BibliotecaExercicios` (ce079c51→4daa60d8) |
 | 2026-12-24 | base alterada | Cenário `Exercício por tempo (proposta, 2026-12-24)` (novo); RF `RF-SAU-EXERCICIO-003` (ff1d96d4→2047fd84); RN `RN-SAU-EXERCICIO-002` (c626d49c→9395e459); RN `RN-SAU-EXERCICIO-010` (novo); Tela `saude-e-exercicios/BibliotecaExercicios` (4daa60d8→74642d7f) |
+| 2026-12-24 | base alterada | Contrato `codigo/contratos/health/commands/CreateCustomExercise.v1.json` (f1e4bf55→b6433244) |

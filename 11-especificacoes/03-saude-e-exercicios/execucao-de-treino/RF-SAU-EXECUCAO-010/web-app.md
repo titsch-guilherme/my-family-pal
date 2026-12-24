@@ -7,7 +7,7 @@ rf: RF-SAU-EXECUCAO-010
 componente: web-app
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [web-app]
-base: 96dc16ca66e7811d
+base: 85f6266bc6adacd0
 atualizado: 2026-12-24
 ---
 
@@ -100,7 +100,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | ExecucaoTreino | `mfp-rest-timer` | `done`, `paused` | `RestTimer` | ✓ |
 | ExecucaoTreino | `mfp-set-row` | `current`, `done` | `SetRow` | ✓ |
 | ExecucaoTreino | `mfp-set-table` | `reps` | `SetTable` | ✓ |
-| ExecucaoTreino | `mfp-set-timer` | `paused`, `prep`, `target` | `SetTimer` | falta |
+| ExecucaoTreino | `mfp-set-timer` | `paused`, `prep`, `target` | `SetTimer` | ✓ |
 | ExecucaoTreino | `mfp-sheet` | `contained` | `Sheet` | ✓ |
 | ExecucaoTreino | `mfp-step-progress` | — | `StepProgress` | ✓ |
 
@@ -264,8 +264,8 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Responsável conduz` | `ef94898b8ac31caf` |
 | Cenário | `Sessões simultâneas na família` | `6d8a7f543ab3f601` |
 | RN | `RN-SAU-EXECUCAO-011` | `56e4fb9ec4476324` |
-| Contrato | `codigo/contratos/health/commands/FinishWorkoutSession.v1.json` | `66b64dc0544dc057` |
-| Contrato | `codigo/contratos/health/commands/StartWorkoutSession.v1.json` | `509a342bd7b8e190` |
+| Contrato | `codigo/contratos/health/commands/FinishWorkoutSession.v1.json` | `79375315d1e0410d` |
+| Contrato | `codigo/contratos/health/commands/StartWorkoutSession.v1.json` | `e6dc7951a24a4acd` |
 | Tela | `saude-e-exercicios/ExecucaoTreino` | `ab4aadcddc9dd541` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
 | Componente | `Button` | `14619664fcc3d575` |
@@ -309,3 +309,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-19 | base alterada | Tela `saude-e-exercicios/ExecucaoTreino` (a5a528c3→287139c1) |
 | 2026-12-19 | base alterada | Componente `Chip` (e8dd6477→7b4bc821) |
 | 2026-12-24 | base alterada | Componente `SetTimer` (novo); Tela `saude-e-exercicios/ExecucaoTreino` (287139c1→ab4aadcd) |
+| 2026-12-24 | base alterada | Contrato `codigo/contratos/health/commands/FinishWorkoutSession.v1.json` (66b64dc0→79375315); Contrato `codigo/contratos/health/commands/StartWorkoutSession.v1.json` (509a342b→e6dc7951) |

@@ -7,7 +7,7 @@ rf: RF-SAU-TREINO-002
 componente: web-app
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/treinos/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [web-app]
-base: 6f6a13ddfcddcf6b
+base: a44a72085b4a9dd6
 atualizado: 2026-12-24
 ---
 
@@ -265,7 +265,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RF | `RF-SAU-TREINO-002` | `24d9526f11bdca21` |
 | Cenário | `Detalhe` | `f65dd5ef880d8ec8` |
 | RN | `RN-SAU-TREINO-003` | `46570656b9876072` |
-| Contrato | `codigo/contratos/health/queries/GetWorkout.v1.json` | `4f55a7eacd4faec3` |
+| Contrato | `codigo/contratos/health/queries/GetWorkout.v1.json` | `fe24d58f27ec3395` |
 | Tela | `saude-e-exercicios/TreinosPlano` | `ae9fbef8a43ad6fe` |
 | Componente | `ActionDock` | `d67f7589857e9fd0` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
@@ -316,3 +316,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-23 | base alterada | Tela `saude-e-exercicios/TreinosPlano` (f4f18a38→caa361d9) |
 | 2026-12-23 | base alterada | Tela `saude-e-exercicios/TreinosPlano` (caa361d9→ae9fbef8) |
 | 2026-12-24 | base alterada | Componente `Snackbar` (40edabe7→4043294f); RN `RN-SAU-TREINO-003` (10c61064→46570656) |
+| 2026-12-24 | base alterada | Contrato `codigo/contratos/health/queries/GetWorkout.v1.json` (4f55a7ea→fe24d58f) |
