@@ -17,7 +17,7 @@ Requisito: [RF-IA-FERRAMENTAS-003](../../../../01-requisitos-funcionais/04-assis
 
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
-| `api-agente` | [api-agente.md](api-agente.md) | em implementação | pronta |
+| `api-agente` | [api-agente.md](api-agente.md) | a fazer | pronta |
 
 ## Contratos (costura entre componentes)
 

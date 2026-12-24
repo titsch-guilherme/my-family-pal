@@ -17,8 +17,8 @@ const setup = async (first: MemberContext) => {
   return { ...chat, person, offered: () => model.requests.at(-1)?.tools.map(({ name }) => name) ?? [] };
 };
 
-describe('RF-IA-FERRAMENTAS-003 Ferramentas espelham commands e queries', () => {
-  it('[RF-IA-FERRAMENTAS-003] C01 Sem atalho de dados', () => {
+describe('where each tool comes from', () => {
+  it('every one is a published command or query of its service', () => {
     const published = (service: string, folder: string) =>
       readdirSync(new URL(`${service}/${folder}/`, CONTRACTS)).map((file) => (JSON.parse(readFileSync(new URL(`${service}/${folder}/${file}`, CONTRACTS), 'utf8')) as { title: string }).title);
     for (const { name, service, kind, operation } of TOOL_DEFINITIONS) {
@@ -27,8 +27,8 @@ describe('RF-IA-FERRAMENTAS-003 Ferramentas espelham commands e queries', () => 
   });
 });
 
-describe('RF-IA-FERRAMENTAS-004 Ferramentas visíveis conforme o papel do usuário', () => {
-  it('[RF-IA-FERRAMENTAS-004] C02 Dependente com conta', async () => {
+describe('the tools of each role (RN-IA-FERRAMENTAS-004)', () => {
+  it('a dependent with an account gets only what the contracts open to them', async () => {
     const chat = await setup(LIA);
     await chat.send('oi');
     const offered = chat.offered();
@@ -38,7 +38,7 @@ describe('RF-IA-FERRAMENTAS-004 Ferramentas visíveis conforme o papel do usuár
     }
   });
 
-  it('[RF-IA-FERRAMENTAS-004] C03 Mudança de papel durante a conversa', async () => {
+  it('whoever becomes an administrator gets theirs in the next request', async () => {
     const chat = await setup(MARINA);
     const { events } = await chat.send('oi');
     expect(chat.offered()).not.toContain('rename_family');
