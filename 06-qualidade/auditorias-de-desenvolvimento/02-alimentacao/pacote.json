@@ -422,7 +422,7 @@
     "TEXTO:foods.errorInRecipes": "02441a0e5d9add78",
     "TEXTO:foods.errorMeasureExists": "dd5b430431467a20",
     "TEXTO:foods.errorTooManyMeasures": "bb9e29f0d29fe792",
-    "TEXTO:foods.loadMore": "c0f9957646d59935",
+    "TEXTO:foods.loadMore": "40f369a6dc5b4183",
     "TEXTO:menu.chooseRecipe": "0846cf9384e0bf79",
     "TEXTO:menu.dayGroup": "6b8e6d83a8969c60",
     "TEXTO:menu.dayIsToday": "bf51293c6fae72e2",
@@ -5422,6 +5422,15 @@
       "sha": "cd9fb5cd2",
       "de": "4428e9e5ec93bb3f",
       "para": "21b6737ff05f9e37"
+    },
+    {
+      "item": "TEXTO:foods.loadMore",
+      "classe": "mecanica",
+      "ref": "DIV-1404",
+      "em": "2026-12-24T22:22:42",
+      "sha": "78ea77ad59",
+      "de": "c0f9957646d59935",
+      "para": "40f369a6dc5b4183"
     }
   ]
 }

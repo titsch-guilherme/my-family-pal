@@ -45,7 +45,7 @@ function MemberRow(props: { readonly member: FamilyMember; readonly family: Fami
   );
 }
 
-/** What the operator can open of the chosen member. Their data in each module comes with RF-BKO-VISAO-004. */
+/** What the operator can open of the chosen member. Their data in each module is not here yet. */
 function MemberCard({ member }: { readonly member: FamilyMember }) {
   const dependent = member.role === 'dependent';
   return (
@@ -54,7 +54,7 @@ function MemberCard({ member }: { readonly member: FamilyMember }) {
         <h2 className="mfp-card__title">{t.opsFamily.memberData(member.name)}</h2>
         {dependent ? <Badge tone="info">{t.opsFamily.dependentData}</Badge> : null}
       </div>
-      {dependent && !member.account ? <p className="mfp-text-body-sm mfp-text-secondary">{t.opsFamily.dependentDataNote}</p> : null}
+      {dependent && !member.account ? <p className="mfp-text-body-sm mfp-text-secondary admin-member__note">{t.opsFamily.dependentDataNote}</p> : null}
       {member.account ? (
         <div className="mfp-card__actions">
           <Link className="mfp-button mfp-button--text" to={recordPath({ kind: 'user', id: member.account.userId })}>

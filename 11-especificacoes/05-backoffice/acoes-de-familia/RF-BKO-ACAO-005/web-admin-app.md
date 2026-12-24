@@ -7,7 +7,7 @@ rf: RF-BKO-ACAO-005
 componente: web-admin-app
 deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/acoes-de-familia/historias-de-usuario, 10-revisoes-de-requisitos/05-backoffice]
 afeta: [web-admin-app]
-base: c6446e7f40d58c8d
+base: aa46adeab3c84841
 atualizado: 2026-12-24
 ---
 
@@ -177,7 +177,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-BKO-ACAO-004` | `197983932f6f9c80` |
 | Contrato | `codigo/contratos/family/admin/commands/AdminDemoteMember.v1.json` | `325f822fc399eda0` |
 | Contrato | `codigo/contratos/family/admin/commands/AdminPromoteMember.v1.json` | `9320495e703feafa` |
-| Tela | `backoffice/FichaFamilia` | `4e2757084e685e56` |
+| Tela | `backoffice/FichaFamilia` | `a0a5722aac7c3a15` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
@@ -208,3 +208,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-23 | base alterada | Tela `backoffice/FichaFamilia` (ab77f525→73493217) |
 | 2026-12-24 | base alterada | Componente `Snackbar` (40edabe7→4043294f) |
 | 2026-12-24 | base alterada | Tela `backoffice/FichaFamilia` (73493217→4e275708) |
+| 2026-12-24 | base alterada | Tela `backoffice/FichaFamilia` (4e275708→a0a5722a) |

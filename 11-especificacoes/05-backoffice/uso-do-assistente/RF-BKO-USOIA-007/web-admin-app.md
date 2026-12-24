@@ -7,7 +7,7 @@ rf: RF-BKO-USOIA-007
 componente: web-admin-app
 deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/uso-do-assistente/historias-de-usuario, 10-revisoes-de-requisitos/05-backoffice]
 afeta: [web-admin-app]
-base: e4f5e0cc655e6f98
+base: 5a9b632814905558
 atualizado: 2026-12-24
 ---
 
@@ -211,7 +211,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Contrato | `codigo/contratos/agent/admin/commands/AdminResumeAssistant.v1.json` | `c14ce522ccc6de6b` |
 | Contrato | `codigo/contratos/agent/admin/commands/AdminSuspendAssistant.v1.json` | `1562e207bce5554e` |
 | Contrato | `codigo/contratos/agent/admin/queries/AdminListAssistantControls.v1.json` | `a09029056165242a` |
-| Tela | `backoffice/FichaFamilia` | `4e2757084e685e56` |
+| Tela | `backoffice/FichaFamilia` | `a0a5722aac7c3a15` |
 | Tela | `backoffice/UsoDoAssistente` | `278cf7be323029c7` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
@@ -245,3 +245,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-24 | base alterada | Tela `backoffice/UsoDoAssistente` (d5494f47→f7a03c02) |
 | 2026-12-24 | base alterada | Tela `backoffice/UsoDoAssistente` (f7a03c02→278cf7be) |
 | 2026-12-24 | base alterada | Tela `backoffice/FichaFamilia` (73493217→4e275708) |
+| 2026-12-24 | base alterada | Tela `backoffice/FichaFamilia` (4e275708→a0a5722a) |

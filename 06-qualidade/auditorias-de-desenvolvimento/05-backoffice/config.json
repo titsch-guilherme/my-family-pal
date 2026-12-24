@@ -145,22 +145,6 @@
    "motivo": "É a captura `bko-entrar-reautenticar`, que abre pela confirmação de uma ação irreversível."
   },
   {
-   "rf": "RF-BKO-ACESSO-004",
-   "componentes": [
-    "web-admin-app"
-   ],
-   "telas": [
-    "FichaUsuario"
-   ],
-   "verificacoes": [
-    "visual",
-    "design"
-   ],
-   "decisao": "DEC-1467",
-   "gatilho": "telas da ficha do usuário (frente Implementar busca e fichas do backoffice)",
-   "motivo": "É a captura `bko-ficha-usuario-ficha`, da tela que o painel ainda não tem."
-  },
-  {
    "rf": "RF-BKO-CATBASE-001",
    "componentes": [
     "servico-alimentacao"
