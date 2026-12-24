@@ -100,7 +100,7 @@ export const proposeWorkoutPlan: DescribeProposal = async (args, context, read):
   const isForDependent = whose?.kind === 'dependent' || (!whose && member.role === 'dependent');
   const { plan, fills } = planCommandOf(asked);
   const savedAs = (exercise: AskedExercise) => ({ ...exercise, sets: setsOf(exercise, known.get(exercise.exerciseId) as Exercise) });
-  const wholeLineOf = (exercise: AskedExercise) => lineOf(savedAs(exercise), known.get(exercise.exerciseId) as Exercise, locale);
+  const wholeLineOf = (exercise: AskedExercise) => lineOf(savedAs(exercise), known.get(exercise.exerciseId) as Exercise, context);
   const linesOf = ({ exercises }: AskedWorkout) => exercises.map((exercise) => fitted(wholeLineOf(exercise), MAX_LINE));
   // The note is saved whole, so it has to be seen whole (RN-IA-PLANOS-007).
   const hidden = workouts.flatMap(({ exercises }) => exercises).find((exercise) => exercise.note && wholeLineOf(exercise).length > MAX_LINE);

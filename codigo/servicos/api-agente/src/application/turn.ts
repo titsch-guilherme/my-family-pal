@@ -1,6 +1,6 @@
 import { AnswerText } from '../domain/answer-text.ts';
 import type { ChoiceOption } from '../domain/choice.ts';
-import type { MessagePart } from '../domain/conversation.ts';
+import type { MessagePart, ViewCard } from '../domain/conversation.ts';
 import { entryOf, type ActionEntry } from '../domain/action-record.ts';
 import { MAX_CHANGES, MAX_DIRECT_CHANGES, UNDO_MS, type ActionDraft, type ProposalDraft } from '../domain/pending-action.ts';
 import type { TurnLimit, TurnLimits } from '../domain/limits.ts';
@@ -25,6 +25,9 @@ const PHOTO_TOKENS = 1_600;
 /** Rough size of a token, for the calls that end without the count of the provider. */
 const CHARS_PER_TOKEN = 4;
 
+/** Cards of data in one answer. More than that is a comparison, which the text makes better. */
+const MAX_VIEWS = 3;
+
 export interface TurnInput {
   readonly messageId: string;
   readonly instructions: string;
@@ -47,7 +50,7 @@ export interface TurnDeps {
 export interface TurnResult {
   readonly outcome: { readonly state: 'complete'; readonly drafts?: readonly ActionDraft[]; readonly proposal?: ProposalDraft; readonly choice?: readonly ChoiceOption[] } | { readonly state: 'interrupted' } | { readonly state: 'failed'; readonly notice: NoticePart; readonly filtered?: true };
   readonly parts: readonly MessagePart[];
-  /** What was changed without confirmation, and what the system shows with the answer. */
+  /** What was changed without confirmation, the buttons to go on from there and the data that answers the request. */
   readonly cards: readonly MessagePart[];
   readonly usage: TokenUsage;
   readonly modelCalls: number;
@@ -84,10 +87,17 @@ const PROBLEMS: Readonly<Record<Exclude<ToolOutcome['state'], 'ok' | 'done' | 'f
   not_found: 'Not found. Tell the person, or ask which one they mean.',
 };
 
-const answerOf = (callId: string, outcome: ToolOutcome): ToolAnswer => {
+const viewOf = (outcome: ToolOutcome | string): ViewCard | undefined => (typeof outcome !== 'string' && outcome.state === 'ok' ? outcome.shown?.find((part): part is ViewCard => part.type === 'view_card') : undefined);
+
+/** Tells the model what the person will see, so that the text does not say it again (RN-IA-CONVERSA-021). */
+const shownOf = ({ kind, title, subtitle, stats }: ViewCard): string =>
+  `"card":${JSON.stringify({ kind, title, subtitle, stats, message: 'The app shows this data in a card below your answer. Do not list it again: answer in one or two sentences with what the card does not say.' })}`;
+
+const answerOf = (callId: string, outcome: ToolOutcome, view?: ViewCard): ToolAnswer => {
   if (outcome.state === 'ok') {
     const data = JSON.stringify(outcome.result) ?? 'null';
-    const content = data.length > MAX_RESULT_CHARS ? JSON.stringify({ truncated: true, data: data.slice(0, MAX_RESULT_CHARS) }) : `{"data":${data}}`;
+    const lookedUp = data.length > MAX_RESULT_CHARS ? `"truncated":true,"data":${JSON.stringify(data.slice(0, MAX_RESULT_CHARS))}` : `"data":${data}`;
+    const content = `{${lookedUp}${view ? `,${shownOf(view)}` : ''}}`;
     return { callId, failed: false, content };
   }
   if (outcome.state === 'done') {
@@ -126,6 +136,11 @@ class ToolGate {
   #sent = 0;
   /** What was changed, and why something was not, in order, with the buttons to go on from there. */
   readonly cards: MessagePart[] = [];
+  /** Data looked up for the answer. */
+  views: readonly ViewCard[] = [];
+  readonly #lookedUp = new Set<ToolOutcome | string>();
+  /** Answered before a change. A repeated call gets the same answer again (ADR-0063 §3), which has no card anymore. */
+  #outdated: ReadonlySet<ToolOutcome | string> = new Set();
 
   constructor(tools: readonly AssistantTool[], context: ToolContext, messageId: string, log: TurnLog, records: ActionRecorder) {
     this.#messageId = messageId;
@@ -177,6 +192,7 @@ class ToolGate {
 
     const outcomes = await Promise.all(pending);
     if (this.#badProposals > PROPOSAL_CORRECTIONS) return this.#cutProposal(calls);
+    const shown = this.#show(outcomes);
     return {
       // The same change twice in a round is one.
       drafts: [...new Set(outcomes)].flatMap((outcome) => (typeof outcome !== 'string' && outcome.state === 'to_confirm' ? [outcome.draft] : [])),
@@ -186,9 +202,28 @@ class ToolGate {
       unavailable: outcomes.some((outcome) => typeof outcome !== 'string' && outcome.state === 'failed'),
       answers: outcomes.map((outcome, index) => {
         const callId = (calls[index] as ToolCall).id;
-        return typeof outcome === 'string' ? { callId, failed: true, content: JSON.stringify({ error: 'not_executed', message: outcome }) } : answerOf(callId, outcome);
+        return typeof outcome === 'string' ? { callId, failed: true, content: JSON.stringify({ error: 'not_executed', message: outcome }) } : answerOf(callId, outcome, shown.get(outcome));
       }),
     };
+  }
+
+  /** The cards that this round adds to the answer. What was looked up before a change is no longer how things are. */
+  #show(outcomes: ReadonlyArray<ToolOutcome | string>): ReadonlyMap<ToolOutcome | string, ViewCard> {
+    for (const outcome of outcomes) this.#lookedUp.add(outcome);
+    if (outcomes.some((outcome) => typeof outcome !== 'string' && outcome.state === 'done' && !this.#outdated.has(outcome))) {
+      this.views = [];
+      this.#outdated = new Set(this.#lookedUp);
+      return new Map();
+    }
+    const found = new Map<ToolOutcome | string, ViewCard>();
+    for (const outcome of outcomes) {
+      const view = viewOf(outcome);
+      if (view && !this.#outdated.has(outcome)) found.set(outcome, view);
+    }
+    const views = [...new Map([...this.views, ...found.values()].map((view) => [canonical(view), view])).values()];
+    if (views.length > MAX_VIEWS) return new Map();
+    this.views = views;
+    return found;
   }
 
   #cutProposal(calls: readonly ToolCall[]): { readonly cut: TurnLimit; readonly tool: string } {
@@ -244,7 +279,7 @@ class ToolGate {
     const isAlone = this.#changes <= MAX_DIRECT_CHANGES;
     const answer = await (tool.prepare && isAlone ? tool.prepare(this.#context, args) : tool.run(this.#context, args));
     const outcome = 'make' in answer ? await this.#change(tool, answer, key) : await this.#asked(tool, args, answer);
-    if (outcome.state === 'ok') this.cards.push(...(outcome.shown ?? []));
+    if (outcome.state === 'ok') this.cards.push(...(outcome.shown ?? []).filter(({ type }) => type !== 'view_card'));
     if (outcome.state === 'to_confirm' || outcome.state === 'proposed' || outcome.state === 'to_choose') this.#proposed.add(callKey);
     if ('notices' in outcome && outcome.notices) this.cards.push(...outcome.notices);
     const canCorrect = tool.change === 'proposal' && (outcome.state === 'rejected' || outcome.state === 'not_found');
@@ -384,7 +419,7 @@ export const runTurn = async (deps: TurnDeps, input: TurnInput): Promise<TurnRes
   /** The notice of failure says that nothing was changed: not true after a change. */
   const truthful = (outcome: TurnResult['outcome']): TurnResult['outcome'] =>
     outcome.state === 'failed' && outcome.notice === NOTICES.failed && gate.cards.some(({ type }) => type !== 'notice' && type !== 'device_action') ? { ...outcome, notice: NOTICES.attempts } : outcome;
-  const finish = (outcome: TurnResult['outcome']): TurnResult => ({ outcome: truthful(outcome), parts: text.parts(), cards: gate.cards, usage, modelCalls, toolCalls });
+  const finish = (outcome: TurnResult['outcome']): TurnResult => ({ outcome: truthful(outcome), parts: text.parts(), cards: [...gate.cards, ...(outcome.state === 'complete' && !outcome.drafts && !outcome.proposal ? gate.views : [])], usage, modelCalls, toolCalls });
   try {
     return finish(await converse());
   } catch (error) {

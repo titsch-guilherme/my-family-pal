@@ -28,7 +28,7 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | RN | `RN-IA-CONVERSA-022` | `ea768ca97593ed91` | — |
 | Contrato | `codigo/contratos/agent/queries/GetConversation.v1.json` | `6081e6d66b13e00f` | — |
 | Contrato | `codigo/contratos/agent/commands/RateAssistantMessage.v1.json` | `bcd2580ff0e01c52` | — |
-| Tela | `assistente-ia/Assistente` | `e3676d7e48902c4b` | — |
+| Tela | `assistente-ia/Assistente` | `cb461d7686b9d5fb` | — |
 | Componente | `Avatar` | `6401c9f0d21fa338` | — |
 | Componente | `Badge` | `ee6d5a9ea892e214` | — |
 | Componente | `Banner` | `ccded58ba9b878c6` | — |
@@ -57,10 +57,28 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
 | C01 Avaliar | agente | — | N/A — a tabela de casos prova este cenário nas telas | — | — | — |
+| C01 Avaliar | and |  |  |  |  |  |
+| C01 Avaliar | ios |  |  |  |  |  |
+| C01 Avaliar | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/escolha-e-avaliacao.test.tsx` | Local (Vitest) | E1 | passou |
+| C01 Avaliar | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (Chromium) | E1 | passou |
 | C02 Não ajudou | agente | — | N/A — a tabela de casos prova este cenário nas telas | — | — | — |
-| C03 Sem enviar a conversa | agente | unitário | `codigo/servicos/api-agente/tests/agent/rf-ia-avaliacao.test.ts` | Local (Vitest) | E1 | passou |
-| C04 Trocar ou retirar | agente | unitário | `codigo/servicos/api-agente/tests/agent/rf-ia-avaliacao.test.ts` | Local (Vitest) | E1 | passou |
+| C02 Não ajudou | and |  |  |  |  |  |
+| C02 Não ajudou | ios |  |  |  |  |  |
+| C02 Não ajudou | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/escolha-e-avaliacao.test.tsx` | Local (Vitest) | E1 | passou |
+| C02 Não ajudou | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (Chromium) | E1 | passou |
+| C03 Sem enviar a conversa | agente | unitário | `codigo/servicos/api-agente/tests/agent/rf-ia-avaliacao.test.ts` | Local (Vitest) | E2 | passou |
+| C03 Sem enviar a conversa | and |  |  |  |  |  |
+| C03 Sem enviar a conversa | ios |  |  |  |  |  |
+| C03 Sem enviar a conversa | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/escolha-e-avaliacao.test.tsx` | Local (Vitest) | E1 | passou |
+| C03 Sem enviar a conversa | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (Chromium) | E1 | passou |
+| C04 Trocar ou retirar | agente | unitário | `codigo/servicos/api-agente/tests/agent/rf-ia-avaliacao.test.ts` | Local (Vitest) | E2 | passou |
+| C04 Trocar ou retirar | and |  |  |  |  |  |
+| C04 Trocar ou retirar | ios |  |  |  |  |  |
+| C04 Trocar ou retirar | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/escolha-e-avaliacao.test.tsx` | Local (Vitest) | E1 | passou |
 | C05 Sem obrigação | agente | — | N/A — a tabela de casos prova este cenário nas telas | — | — | — |
+| C05 Sem obrigação | and |  |  |  |  |  |
+| C05 Sem obrigação | ios |  |  |  |  |  |
+| C05 Sem obrigação | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/escolha-e-avaliacao.test.tsx` | Local (Vitest) | E1 | passou |
 
 ## 2. Execuções
 
@@ -68,7 +86,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
-| E1 | 2026-12-24 | `6bef9b97` | Local Linux (nuvem): Vitest (api-agente: 494) | passou | PR titsch-guilherme/my-family-pal#555; anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/` |
+| E1 | 2026-12-24 | `ae3d6624` | Local Linux (nuvem): Vitest (web-app: assistant 100, ui-web 120) e capturas no Chromium | passou | PR titsch-guilherme/my-family-pal#515; anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/` |
+| E2 | 2026-12-24 | `6bef9b97` | Local Linux (nuvem): Vitest (api-agente: 494) | passou | PR titsch-guilherme/my-family-pal#555; anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/` |
 
 ## 3. RNF verificados junto
 
