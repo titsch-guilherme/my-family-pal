@@ -2,15 +2,15 @@
 // RF-SAU-TREINO-015 — Descanso padrão e duração estimada.
 import { cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
-import { DEFAULT_REST_SECONDS, estimateMinutes, newWorkoutExercise } from '../src/domain/plan.ts';
+import { estimateMinutes, newWorkoutExercise } from '../src/domain/plan.ts';
+import { APP_TRAINING_DEFAULTS } from '../src/domain/training-defaults.ts';
 import { button, renderWorkouts } from './harness.tsx';
 
 afterEach(cleanup);
 
 describe('RF-SAU-TREINO-015', () => {
   it('[RF-SAU-TREINO-015] C01 Descanso padrão', () => {
-    const e = newWorkoutExercise({ exerciseId: 'back-squat', origin: 'base', name: 'Agachamento livre', primaryMuscles: ['quadriceps'], equipment: 'barbell', logType: 'weight_reps' });
-    expect(DEFAULT_REST_SECONDS).toBe(90);
+    const e = newWorkoutExercise({ exerciseId: 'back-squat', origin: 'base', name: 'Agachamento livre', primaryMuscles: ['quadriceps'], equipment: 'barbell', logType: 'weight_reps' }, APP_TRAINING_DEFAULTS);
     expect(e.restSeconds).toBe(90);
   });
 

@@ -52,10 +52,13 @@ export function createLibraryUseCases(library: LibraryGateway, household: Househ
     /** Saves the exercises of a workout as shown (order, sets, rest, supersets, swaps); the manual duration stays. */
     saveExercises: (workout: Workout, exercises: ReadonlyArray<WorkoutExercise>) => library.updateWorkout(workout.workoutId, workoutInput(workout, exercises)),
     rename: (workout: Workout, name: string) => library.updateWorkout(workout.workoutId, workoutInput({ ...workout, name }, workout.exercises)),
-    /** RF-SAU-EXERCICIO-001 C05: the chosen exercises go to the end with 3 sets and the default rest. */
+    /** What new exercises of the member's workouts start with (RF-SAU-TREINO-019). */
+    trainingDefaults: (memberId: string, call?: Call) => library.getTrainingDefaults(memberId, call),
+    /** RF-SAU-EXERCICIO-001 C05: the chosen exercises go to the end, with the defaults of the owner of the workout (RF-SAU-TREINO-019). */
     async addExercises(workoutId: string, chosen: ReadonlyArray<ExerciseSummary>) {
       const workout = await library.getWorkout(workoutId);
-      await library.updateWorkout(workoutId, workoutInput(workout, [...workout.exercises, ...chosen.map(newWorkoutExercise)]));
+      const defaults = await library.getTrainingDefaults(workout.memberId);
+      await library.updateWorkout(workoutId, workoutInput(workout, [...workout.exercises, ...chosen.map((e) => newWorkoutExercise(e, defaults))]));
     },
     /** RF-SAU-TREINO-007 C04, C05: the workout done without the guided session. */
     logDone: (log: QuickLog) => library.logWorkoutSession(log),

@@ -3,6 +3,7 @@
 
 import type { Call, FamilyGateway } from '../domain/family-gateway.ts';
 import { CURRENT_TERMS_VERSION, isInviteToken, isValidName, normalizeName, type InvitePreview, type MemberRole } from '../domain/family.ts';
+import type { TrainingDefaults } from '../domain/training-defaults.ts';
 
 export class InvalidNameError extends Error {
   constructor() {
@@ -27,6 +28,7 @@ export function createFamilyUseCases(gateway: FamilyGateway) {
       /** RF-IDF-CONVITE-011: a token outside the contract format would be a 400; for the person it is an unavailable invite. */
       invitePreview: async (token: string, call?: Call): Promise<InvitePreview> => (isInviteToken(token) ? gateway.getInvitePreview(token, call) : { state: 'unavailable' }),
       inviteShareLink: gateway.getInviteShareLink,
+      trainingDefaults: gateway.getTrainingDefaults,
     },
     /** RF-IDF-FAMILIA-001 */
     createFamily: (name: string) => gateway.createFamily(validName(name)),
@@ -42,6 +44,8 @@ export function createFamilyUseCases(gateway: FamilyGateway) {
     addDependent: (familyId: string, name: string) => gateway.addDependent(familyId, validName(name)),
     /** RF-IDF-MEMBRO-009, RF-IDF-CONVITE-005 (correct the name before acceptance) */
     rename: (familyId: string, memberId: string, name: string) => gateway.updateMemberProfile(familyId, memberId, validName(name)),
+    /** RF-SAU-TREINO-019: the own ones, or a dependent's by a guardian. */
+    setTrainingDefaults: (familyId: string, memberId: string, defaults: TrainingDefaults) => gateway.setTrainingDefaults(familyId, memberId, defaults),
     /** RF-IDF-MEMBRO-006 */
     unlinkAccount: (familyId: string, memberId: string) => gateway.unlinkAccount(familyId, memberId),
     /** RF-IDF-MEMBRO-007 */

@@ -26,6 +26,8 @@ export interface CatalogExercise {
   readonly source?: string;
   /** Works one side at a time: shows the per side label (RN-SAU-EXERCICIO-002, FB-EXR-03). Absent means false. */
   readonly perSide?: boolean;
+  /** Exercises by time only: the time is the goal or the result (RN-SAU-EXERCICIO-010). */
+  readonly timerMode?: string;
 }
 
 export interface ExerciseCatalog {

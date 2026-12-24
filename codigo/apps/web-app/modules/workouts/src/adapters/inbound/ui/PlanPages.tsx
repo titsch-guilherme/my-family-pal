@@ -1188,6 +1188,8 @@ export function WorkoutEditPage() {
   const editing = useQuery({ queryKey: keys.workout(workoutId ?? ''), queryFn: ({ signal }) => uc.getWorkout(workoutId!, { signal }), enabled: !!workoutId });
   const chosenIds = useMemo(() => (params.get('ex') ?? '').split(',').filter(Boolean), [params]);
   const chosen = useQuery({ queryKey: keys.search({ ids: chosenIds }), queryFn: ({ signal }) => Promise.all(chosenIds.map((id) => uc.getExercise(id, { signal }))), enabled: !workoutId && chosenIds.length > 0 });
+  // Of the owner of the workout, whoever builds it (RF-SAU-TREINO-019). Not kept after the screen: Preferências changes them.
+  const defaults = useQuery({ queryKey: keys.trainingDefaults(member?.memberId ?? ''), queryFn: ({ signal }) => uc.trainingDefaults(member!.memberId, { signal }), enabled: !workoutId && !!member && chosenIds.length > 0, gcTime: 0 });
   const [name, setName] = useState(params.get('name') ?? '');
   // The place in the plan chosen with the name, before the exercises (RN-SAU-TREINO-017).
   const askedPlace = params.get('place');
@@ -1216,16 +1218,16 @@ export function WorkoutEditPage() {
     }
   }, [editing.data, exercises]);
   useEffect(() => {
-    if (!workoutId && exercises === null && member && (chosenIds.length === 0 || chosen.data)) {
+    if (!workoutId && exercises === null && member && (chosenIds.length === 0 || (chosen.data && defaults.data))) {
       // Coming back from the library: what was already set in the exercises of the workout being created stays.
       const kept = newWorkoutDraft && member && newWorkoutDraft.memberId === member.memberId ? [...newWorkoutDraft.exercises] : [];
       const take = (id: string) => {
         const i = kept.findIndex((x) => x.exerciseId === id);
         return i < 0 ? undefined : kept.splice(i, 1)[0];
       };
-      setExercises((chosen.data ?? []).map((e) => take(e.exerciseId) ?? newWorkoutExercise(e as ExerciseSummary)));
+      setExercises((chosen.data ?? []).map((e) => take(e.exerciseId) ?? newWorkoutExercise(e as ExerciseSummary, defaults.data!)));
     }
-  }, [workoutId, chosen.data, chosenIds.length, exercises, member]);
+  }, [workoutId, chosen.data, defaults.data, chosenIds.length, exercises, member]);
   useEffect(() => {
     if (workoutId || exercises === null || !member) return;
     const createdId = newWorkoutDraft?.memberId === member.memberId ? newWorkoutDraft.createdId : undefined;
@@ -1239,7 +1241,7 @@ export function WorkoutEditPage() {
   }, [member, workoutId]);
 
   if (hh && member && !workoutId && !params.has('name') && chosenIds.length === 0) return <Navigate replace to={withParams(ROOT, { ...memberParam(hh, member), new: '1' })} />;
-  if (!hh || !member || exercises === null) return <LoadState of={[household, editing, chosen]} />;
+  if (!hh || !member || exercises === null) return <LoadState of={[household, editing, chosen, defaults]} />;
   const keep = memberParam(hh, member);
   const list_ = exercises;
   const base: Workout = editing.data ?? { workoutId: '', memberId: member.memberId, name, estimatedMinutes: 0, estimatedMinutesSource: 'calculated', exercises: list_, updatedAt: '' };

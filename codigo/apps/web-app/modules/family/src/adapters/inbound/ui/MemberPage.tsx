@@ -46,9 +46,10 @@ import {
 import { DataStatusProvider, DataStatusSlot, useDataScreen } from './data-screen.tsx';
 import { DetailBar } from './DetailBar.tsx';
 import { ConfirmDialog, NameDialog, ShareInviteDialog, type ConfirmSpec } from './dialogs.tsx';
-import { FoodIcon, HealthIcon, ShareIcon, WorkoutIcon } from './icons.tsx';
+import { DefaultsIcon, FoodIcon, HealthIcon, ShareIcon, WorkoutIcon } from './icons.tsx';
 import { forgetFamily, httpStatus, problemCode, useAction, useFamilySummary, useMemberProfile, useMembers, useMyContext, usePendingInvites, writeInvite, writeMemberName, type Outcome } from './state.ts';
 import { formatDate, t } from './texts.ts';
+import { TrainingDefaultsSheet } from './TrainingDefaultsSheet.tsx';
 
 interface Shared {
   readonly viewer: Viewer;
@@ -436,6 +437,7 @@ function DependentProfile({ viewer, family, invites, profile, confirm, closeDial
   const rename = useRename(family.familyId, profile, t.adult.editName, () => t.adult.editNameHelp);
   const session = useSessionProvider();
   const self = profile.memberId === viewer.memberId;
+  const [trainingOpen, setTrainingOpen] = useState(false);
 
   const run = async (outcome: Promise<Outcome<unknown>>, done: () => void = () => undefined) => {
     setFailure(undefined);
@@ -574,9 +576,26 @@ function DependentProfile({ viewer, family, invites, profile, confirm, closeDial
             </Link>
           </li>
         ))}
+        {/* RF-SAU-TREINO-019 C05: with or without a linked account, the guardian changes them. */}
+        <li>
+          <ListItem
+            as="button"
+            compact
+            leading={wide ? undefined : <ListItemIcon module="saude"><DefaultsIcon /></ListItemIcon>}
+            title={t.preferences.training}
+            chevron
+            onClick={() => setTrainingOpen(true)}
+          />
+        </li>
       </ul>
     </Card>
   ) : null;
+  const overlays = (
+    <>
+      {rename.dialog}
+      {trainingOpen ? <TrainingDefaultsSheet familyId={family.familyId} memberId={profile.memberId} dependentName={name} onClose={() => setTrainingOpen(false)} /> : null}
+    </>
+  );
   const failureBanner = failure ? (
     <Banner tone="danger" role="alert">
       {failure}
@@ -643,7 +662,7 @@ function DependentProfile({ viewer, family, invites, profile, confirm, closeDial
         </p>
       ) : undefined;
     return (
-      <WideDetail title={name} actions={[...linkActions, ...profileActions]} note={note} overlays={rename.dialog}>
+      <WideDetail title={name} actions={[...linkActions, ...profileActions]} note={note} overlays={overlays}>
         <Header member={profile} name={title} meta={meta} badge={badge} facts={guardian ? [[t.dependent.accountTitle, accountFact]] : undefined} />
         {control}
         {failureBanner}
@@ -652,7 +671,7 @@ function DependentProfile({ viewer, family, invites, profile, confirm, closeDial
   }
 
   return (
-    <Screen centered gap={4} topBar={<DetailBar title={name} />} overlays={rename.dialog}>
+    <Screen centered gap={4} topBar={<DetailBar title={name} />} overlays={overlays}>
       <DataStatusSlot />
       <Header member={profile} name={title} meta={meta} badge={badge} />
       {control}

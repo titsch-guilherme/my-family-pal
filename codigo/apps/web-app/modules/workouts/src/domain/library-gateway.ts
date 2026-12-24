@@ -22,6 +22,7 @@ import type {
   WorkoutSummary,
 } from './workouts.ts';
 import type { PlanPlacement } from './new-workout.ts';
+import type { TrainingDefaults } from './training-defaults.ts';
 
 /** One exercise of a workout as the commands take it (names and log types come from the library). */
 export interface WorkoutExerciseInput {
@@ -68,6 +69,9 @@ export interface LibraryGateway {
   copyWorkout(scope: 'workout' | 'plan', sourceId: string, targetMemberId: string): Promise<CopyResult>;
   /** RF-SAU-TREINO-007 C04: a finished session without sets; the workout does not change and the plan moves on. */
   logWorkoutSession(log: QuickLog): Promise<void>;
+
+  /** RF-SAU-TREINO-019: what an exercise that enters a workout of the member starts with. */
+  getTrainingDefaults(memberId: string, call?: Call): Promise<TrainingDefaults>;
 
   /* plans */
   getWorkoutPlan(memberId: string, call?: Call): Promise<PlanView>;

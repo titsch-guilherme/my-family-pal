@@ -8,6 +8,7 @@ import type { HttpClient } from '@mfp/web-networking';
 import type { Call } from '../../domain/household-gateway.ts';
 import type { LibraryGateway } from '../../domain/library-gateway.ts';
 import type { Exercise, ExerciseHistoryItem, ExerciseSummary, PersonalRecord, PlanView, PlansView, Workout, WorkoutSummary } from '../../domain/workouts.ts';
+import type { TrainingDefaults } from '../../domain/training-defaults.ts';
 import { createHealthCalls } from './health-calls.ts';
 import type { HttpHousehold } from './http-household.ts';
 
@@ -101,6 +102,7 @@ export function createHttpLibraryGateway(client: HttpClient, household: HttpHous
 
     listWorkouts: (memberId, call) => pages<WorkoutSummary>('ListWorkouts', { memberId }, call),
     getWorkout: (workoutId, call) => get<Workout>('GetWorkout', { workoutId }, call),
+    getTrainingDefaults: (memberId, call) => get<TrainingDefaults>('GetTrainingDefaults', { memberId }, call),
     createWorkout: async (memberId, workout, placement) => ({ workoutId: (await send('CreateWorkout', { memberId, ...workout, ...(placement ? { placement } : {}) })).aggregateId ?? '' }),
     updateWorkout: async (workoutId, workout) => {
       await send('UpdateWorkout', { workoutId, ...workout });

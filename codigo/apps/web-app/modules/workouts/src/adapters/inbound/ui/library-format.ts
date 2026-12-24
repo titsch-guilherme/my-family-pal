@@ -4,6 +4,7 @@
 import { uiLocale } from '@mfp/web-navigation';
 import { equipmentName, isPerSide, logTypeName, muscleName } from '../../../domain/exercises.ts';
 import { daysBetween, setsSummary, workoutMuscleGroups } from '../../../domain/plan.ts';
+import { usesStopwatch } from '../../../domain/training-defaults.ts';
 import type { DoneSet, Equipment, ExerciseSummary, LogType, Muscle, SetTarget, Weekday, WorkoutExercise } from '../../../domain/workouts.ts';
 import { loadUnitLabel, shownLoad } from './load-unit.ts';
 import { t } from './texts.ts';
@@ -64,11 +65,12 @@ const weightRange = (min: number, max: number): string => t.workouts.weightRange
 
 /**
  * Target of an exercise in a list (RF-SAU-TREINO-011): "4 × 13, 9, 11, 11", "3 × 12 · 14 kg", "4 × 10, 8, 8, 6 · 60 a
- * 80 kg", "3 × 45 s".
+ * 80 kg", "3 × 45 s"; with a stopwatch, "1 × 20:00" (RF-SAU-TREINO-019 C08).
  */
-export function target(e: Pick<WorkoutExercise, 'sets' | 'logType'>): string {
+export function target(e: Pick<WorkoutExercise, 'exerciseId' | 'sets' | 'logType'>): string {
   const s = setsSummary(e.sets, e.logType);
-  const values = s.targets.map((v) => (v === null ? '' : s.byDuration ? seconds(v) : num(v)));
+  const time = usesStopwatch(e) ? clock : seconds;
+  const values = s.targets.map((v) => (v === null ? '' : s.byDuration ? time(v) : num(v)));
   const reps = s.same ? (values[0] ?? '') : values.join(', ');
   const count = num(s.count);
   if (s.minLoad === null || s.maxLoad === null) return t.workouts.targetShort(count, reps);

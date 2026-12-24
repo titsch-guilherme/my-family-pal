@@ -68,6 +68,8 @@ export const keys = {
   /** The member's workout in progress, as the list shows it. */
   session: (memberId: string) => [ROOT, 'plan', memberId, 'session'] as const,
   workout: (workoutId: string) => [ROOT, 'workout', workoutId] as const,
+  /** What new exercises of the member's workouts start with (RF-SAU-TREINO-019). */
+  trainingDefaults: (memberId: string) => [ROOT, 'training-defaults', memberId] as const,
   search: (q: object) => [ROOT, 'search', q] as const,
   exercise: (exerciseId: string) => [ROOT, 'exercise', exerciseId] as const,
   history: (memberId: string, exerciseId: string) => [ROOT, 'history', memberId, exerciseId] as const,
