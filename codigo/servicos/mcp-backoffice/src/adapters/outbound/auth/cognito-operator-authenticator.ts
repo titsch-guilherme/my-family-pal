@@ -1,7 +1,6 @@
 import { DomainError, UnauthorizedError } from '@mfp/service-kit/errors';
 import { CognitoJwtVerifier } from 'aws-jwt-verify';
 import { FetchError, JwtBaseError, WaitPeriodNotYetEndedJwkError } from 'aws-jwt-verify/error';
-import type { OperatorRole } from '../../../domain/contract.ts';
 import type { Operator, OperatorAuthenticator } from '../../../ports/operator-authenticator.ts';
 
 export interface OperatorTokenRules {
@@ -12,14 +11,6 @@ export interface OperatorTokenRules {
   readonly resource: string;
   readonly scope: string;
 }
-
-/** Groups of the operators' pool. */
-const ROLE_OF_GROUP: Readonly<Record<string, OperatorRole>> = {
-  'platform-admin': 'platform-admin',
-  support: 'support',
-  'catalog-curator': 'catalog-curator',
-  viewer: 'read-only',
-};
 
 /** Signature, issuer, expiry and `token_use`; the other rules are below, because each refusal has its own answer. */
 export const createOperatorTokenVerifier = (userPoolId: string) => CognitoJwtVerifier.create({ userPoolId, tokenUse: 'access', clientId: null });
@@ -43,8 +34,7 @@ export class CognitoOperatorAuthenticator implements OperatorAuthenticator {
     if (!audience.includes(this.#rules.resource) || !scopes.includes(this.#rules.scope)) throw new UnauthorizedError();
     if (!this.#rules.clientIds.includes(claims.client_id)) throw new DomainError('client_not_allowed', 'Cliente não autorizado para o backoffice', 401);
 
-    const groups = claims['cognito:groups'] ?? [];
-    return { id: claims.sub, clientId: claims.client_id, roles: groups.flatMap((group) => ROLE_OF_GROUP[group] ?? []), accessToken };
+    return { id: claims.sub, clientId: claims.client_id, accessToken };
   }
 
   async #claims(accessToken: string) {
