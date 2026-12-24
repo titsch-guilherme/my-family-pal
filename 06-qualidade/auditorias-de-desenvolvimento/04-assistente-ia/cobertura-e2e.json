@@ -1,0 +1,2164 @@
+{
+  "modulo": "04-assistente-ia",
+  "plataformas": [
+    "and",
+    "ios",
+    "web",
+    "mcp-mem"
+  ],
+  "motivos": [
+    "login-google",
+    "tempo",
+    "falha-induzida",
+    "sistema-operacional",
+    "segundo-aparelho",
+    "modulo-escondido",
+    "plataforma",
+    "so-visual"
+  ],
+  "linhas": [
+    {
+      "rf": "RF-IA-MCP-001",
+      "cenario": "C01",
+      "titulo": "Nasce desligado",
+      "plataforma": "mcp-mem",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-MCP-001",
+      "cenario": "C02",
+      "titulo": "Liberar um membro não libera a família",
+      "plataforma": "mcp-mem",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-MCP-001",
+      "cenario": "C04",
+      "titulo": "Acesso retirado",
+      "plataforma": "mcp-mem",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-MCP-001",
+      "cenario": "C05",
+      "titulo": "Dependente não entra",
+      "plataforma": "mcp-mem",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-MCP-001",
+      "cenario": "C06",
+      "titulo": "Saída da família",
+      "plataforma": "mcp-mem",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-MCP-002",
+      "cenario": "C01",
+      "titulo": "Conectar",
+      "plataforma": "mcp-mem",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-MCP-002",
+      "cenario": "C03",
+      "titulo": "Quem não foi liberado não vê a opção",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-MCP-002",
+      "cenario": "C03",
+      "titulo": "Quem não foi liberado não vê a opção",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-MCP-002",
+      "cenario": "C03",
+      "titulo": "Quem não foi liberado não vê a opção",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-MCP-002",
+      "cenario": "C04",
+      "titulo": "Sem login",
+      "plataforma": "mcp-mem",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-MCP-002",
+      "cenario": "C05",
+      "titulo": "Cliente fora da lista",
+      "plataforma": "mcp-mem",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-MCP-002",
+      "cenario": "C06",
+      "titulo": "Token de outro lugar",
+      "plataforma": "mcp-mem",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-MCP-002",
+      "cenario": "C07",
+      "titulo": "O token do cliente não abre o resto",
+      "plataforma": "mcp-mem",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-MCP-002",
+      "cenario": "C08",
+      "titulo": "O token não leva dados pessoais",
+      "plataforma": "mcp-mem",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-MCP-003",
+      "cenario": "C02",
+      "titulo": "Sem aceite não funciona",
+      "plataforma": "mcp-mem",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-MCP-003",
+      "cenario": "C03",
+      "titulo": "Aceite registrado",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-MCP-003",
+      "cenario": "C03",
+      "titulo": "Aceite registrado",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-MCP-003",
+      "cenario": "C03",
+      "titulo": "Aceite registrado",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-MCP-003",
+      "cenario": "C04",
+      "titulo": "Voltar atrás",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-MCP-003",
+      "cenario": "C04",
+      "titulo": "Voltar atrás",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-MCP-003",
+      "cenario": "C04",
+      "titulo": "Voltar atrás",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-MCP-003",
+      "cenario": "C04",
+      "titulo": "Voltar atrás",
+      "plataforma": "mcp-mem",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-MCP-004",
+      "cenario": "C01",
+      "titulo": "Consultar",
+      "plataforma": "mcp-mem",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-MCP-004",
+      "cenario": "C02",
+      "titulo": "Alterar",
+      "plataforma": "mcp-mem",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-MCP-004",
+      "cenario": "C03",
+      "titulo": "Lista conforme o papel",
+      "plataforma": "mcp-mem",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-MCP-004",
+      "cenario": "C04",
+      "titulo": "O serviço dá a palavra final",
+      "plataforma": "mcp-mem",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-MCP-004",
+      "cenario": "C05",
+      "titulo": "Outra família",
+      "plataforma": "mcp-mem",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-MCP-004",
+      "cenario": "C06",
+      "titulo": "Ferramentas de proposta ficam de fora",
+      "plataforma": "mcp-mem",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-MCP-004",
+      "cenario": "C07",
+      "titulo": "Ação que depende do aparelho",
+      "plataforma": "mcp-mem",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-MCP-005",
+      "cenario": "C01",
+      "titulo": "Prévia primeiro",
+      "plataforma": "mcp-mem",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-MCP-005",
+      "cenario": "C02",
+      "titulo": "Confirmar",
+      "plataforma": "mcp-mem",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-MCP-005",
+      "cenario": "C03",
+      "titulo": "Confirmação que não vale",
+      "plataforma": "mcp-mem",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-MCP-005",
+      "cenario": "C04",
+      "titulo": "Só no app",
+      "plataforma": "mcp-mem",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-MCP-005",
+      "cenario": "C05",
+      "titulo": "Sem confirmação",
+      "plataforma": "mcp-mem",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-MCP-005",
+      "cenario": "C07",
+      "titulo": "Muitas alterações seguidas",
+      "plataforma": "mcp-mem",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-MCP-006",
+      "cenario": "C01",
+      "titulo": "Ação com o nome do cliente",
+      "plataforma": "mcp-mem",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-MCP-006",
+      "cenario": "C03",
+      "titulo": "Sem valores de saúde",
+      "plataforma": "mcp-mem",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-MCP-006",
+      "cenario": "C04",
+      "titulo": "Tentativa recusada",
+      "plataforma": "mcp-mem",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-MCP-007",
+      "cenario": "C02",
+      "titulo": "Desconectar",
+      "plataforma": "mcp-mem",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-MCP-007",
+      "cenario": "C03",
+      "titulo": "Nenhum cliente",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-MCP-007",
+      "cenario": "C03",
+      "titulo": "Nenhum cliente",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-MCP-007",
+      "cenario": "C03",
+      "titulo": "Nenhum cliente",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-MCP-008",
+      "cenario": "C01",
+      "titulo": "Regra do app",
+      "plataforma": "mcp-mem",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-MCP-008",
+      "cenario": "C02",
+      "titulo": "Limite de chamadas",
+      "plataforma": "mcp-mem",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-MCP-008",
+      "cenario": "C03",
+      "titulo": "Texto dos dados não é instrução",
+      "plataforma": "mcp-mem",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-MCP-008",
+      "cenario": "C04",
+      "titulo": "Resposta longa",
+      "plataforma": "mcp-mem",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-MCP-009",
+      "cenario": "C01",
+      "titulo": "Liberar uma conta de teste",
+      "plataforma": "mcp-mem",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-MCP-009",
+      "cenario": "C02",
+      "titulo": "Só conta de teste",
+      "plataforma": "mcp-mem",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-TREINO-001",
+      "cenario": "C02",
+      "titulo": "Treino de hoje com botão",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-TREINO-001",
+      "cenario": "C02",
+      "titulo": "Treino de hoje com botão",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-TREINO-001",
+      "cenario": "C02",
+      "titulo": "Treino de hoje com botão",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-TREINO-001",
+      "cenario": "C03",
+      "titulo": "Sessão já em andamento",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-TREINO-001",
+      "cenario": "C03",
+      "titulo": "Sessão já em andamento",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-TREINO-001",
+      "cenario": "C03",
+      "titulo": "Sessão já em andamento",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-TREINO-001",
+      "cenario": "C05",
+      "titulo": "Sair do modo",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-TREINO-001",
+      "cenario": "C05",
+      "titulo": "Sair do modo",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-TREINO-001",
+      "cenario": "C05",
+      "titulo": "Sair do modo",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-TREINO-002",
+      "cenario": "C01",
+      "titulo": "O que o painel mostra",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-TREINO-002",
+      "cenario": "C01",
+      "titulo": "O que o painel mostra",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-TREINO-002",
+      "cenario": "C01",
+      "titulo": "O que o painel mostra",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-TREINO-002",
+      "cenario": "C02",
+      "titulo": "Sempre à vista",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-TREINO-002",
+      "cenario": "C02",
+      "titulo": "Sempre à vista",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-TREINO-002",
+      "cenario": "C02",
+      "titulo": "Sempre à vista",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-TREINO-002",
+      "cenario": "C03",
+      "titulo": "Alvos grandes",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-TREINO-002",
+      "cenario": "C03",
+      "titulo": "Alvos grandes",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-TREINO-002",
+      "cenario": "C03",
+      "titulo": "Alvos grandes",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-TREINO-002",
+      "cenario": "C04",
+      "titulo": "Tela acesa",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-TREINO-002",
+      "cenario": "C04",
+      "titulo": "Tela acesa",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-TREINO-002",
+      "cenario": "C04",
+      "titulo": "Tela acesa",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-TREINO-002",
+      "cenario": "C05",
+      "titulo": "Painel recolhido com o teclado",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-TREINO-002",
+      "cenario": "C05",
+      "titulo": "Painel recolhido com o teclado",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-TREINO-002",
+      "cenario": "C05",
+      "titulo": "Painel recolhido com o teclado",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-TREINO-002",
+      "cenario": "C06",
+      "titulo": "Mesma sessão da tela de execução",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-TREINO-002",
+      "cenario": "C06",
+      "titulo": "Mesma sessão da tela de execução",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-TREINO-002",
+      "cenario": "C06",
+      "titulo": "Mesma sessão da tela de execução",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-TREINO-002",
+      "cenario": "C07",
+      "titulo": "Treino de dependente",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-TREINO-002",
+      "cenario": "C07",
+      "titulo": "Treino de dependente",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-TREINO-002",
+      "cenario": "C07",
+      "titulo": "Treino de dependente",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-TREINO-003",
+      "cenario": "C01",
+      "titulo": "Um toque",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-TREINO-003",
+      "cenario": "C01",
+      "titulo": "Um toque",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-TREINO-003",
+      "cenario": "C01",
+      "titulo": "Um toque",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-TREINO-003",
+      "cenario": "C02",
+      "titulo": "Ajustar antes de registrar",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-TREINO-003",
+      "cenario": "C02",
+      "titulo": "Ajustar antes de registrar",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-TREINO-003",
+      "cenario": "C02",
+      "titulo": "Ajustar antes de registrar",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-TREINO-003",
+      "cenario": "C07",
+      "titulo": "Desfazer",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-TREINO-003",
+      "cenario": "C07",
+      "titulo": "Desfazer",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-TREINO-003",
+      "cenario": "C07",
+      "titulo": "Desfazer",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-TREINO-003",
+      "cenario": "C08",
+      "titulo": "O toque não chama o modelo",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-TREINO-003",
+      "cenario": "C08",
+      "titulo": "O toque não chama o modelo",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-TREINO-003",
+      "cenario": "C08",
+      "titulo": "O toque não chama o modelo",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-TREINO-003",
+      "cenario": "C09",
+      "titulo": "O treino mudou enquanto o assistente respondia",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-TREINO-003",
+      "cenario": "C09",
+      "titulo": "O treino mudou enquanto o assistente respondia",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-TREINO-003",
+      "cenario": "C09",
+      "titulo": "O treino mudou enquanto o assistente respondia",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-TREINO-004",
+      "cenario": "C01",
+      "titulo": "Começa sozinho",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-TREINO-004",
+      "cenario": "C01",
+      "titulo": "Começa sozinho",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-TREINO-004",
+      "cenario": "C01",
+      "titulo": "Começa sozinho",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-TREINO-004",
+      "cenario": "C02",
+      "titulo": "Ajustar e pular",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-TREINO-004",
+      "cenario": "C02",
+      "titulo": "Ajustar e pular",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-TREINO-004",
+      "cenario": "C02",
+      "titulo": "Ajustar e pular",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-TREINO-004",
+      "cenario": "C03",
+      "titulo": "Fim do descanso",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-TREINO-004",
+      "cenario": "C03",
+      "titulo": "Fim do descanso",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-TREINO-004",
+      "cenario": "C03",
+      "titulo": "Fim do descanso",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-TREINO-005",
+      "cenario": "C01",
+      "titulo": "Como fazer",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-TREINO-005",
+      "cenario": "C01",
+      "titulo": "Como fazer",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-TREINO-005",
+      "cenario": "C01",
+      "titulo": "Como fazer",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-TREINO-006",
+      "cenario": "C02",
+      "titulo": "Ir para outro exercício",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-TREINO-006",
+      "cenario": "C02",
+      "titulo": "Ir para outro exercício",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-TREINO-006",
+      "cenario": "C02",
+      "titulo": "Ir para outro exercício",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-TREINO-006",
+      "cenario": "C03",
+      "titulo": "Pular exercício",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-TREINO-006",
+      "cenario": "C03",
+      "titulo": "Pular exercício",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-TREINO-006",
+      "cenario": "C03",
+      "titulo": "Pular exercício",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-TREINO-007",
+      "cenario": "C01",
+      "titulo": "Todas as séries feitas",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-TREINO-007",
+      "cenario": "C01",
+      "titulo": "Todas as séries feitas",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-TREINO-007",
+      "cenario": "C01",
+      "titulo": "Todas as séries feitas",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-TREINO-007",
+      "cenario": "C02",
+      "titulo": "Concluir pelo painel",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-TREINO-007",
+      "cenario": "C02",
+      "titulo": "Concluir pelo painel",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-TREINO-007",
+      "cenario": "C02",
+      "titulo": "Concluir pelo painel",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-TREINO-007",
+      "cenario": "C06",
+      "titulo": "Opções de atualizar o treino",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-TREINO-007",
+      "cenario": "C06",
+      "titulo": "Opções de atualizar o treino",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-TREINO-007",
+      "cenario": "C06",
+      "titulo": "Opções de atualizar o treino",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-TREINO-008",
+      "cenario": "C02",
+      "titulo": "Reabrir o app",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-TREINO-008",
+      "cenario": "C02",
+      "titulo": "Reabrir o app",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-TREINO-008",
+      "cenario": "C02",
+      "titulo": "Reabrir o app",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-TREINO-008",
+      "cenario": "C03",
+      "titulo": "Seis horas sem atividade",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-TREINO-008",
+      "cenario": "C03",
+      "titulo": "Seis horas sem atividade",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-TREINO-008",
+      "cenario": "C03",
+      "titulo": "Seis horas sem atividade",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-CARDAPIO-001",
+      "cenario": "C04",
+      "titulo": "Cartão do cardápio",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-CARDAPIO-001",
+      "cenario": "C04",
+      "titulo": "Cartão do cardápio",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-CARDAPIO-001",
+      "cenario": "C04",
+      "titulo": "Cartão do cardápio",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-LIMITES-005",
+      "cenario": "C01",
+      "titulo": "Confirmação por botão",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-LIMITES-005",
+      "cenario": "C01",
+      "titulo": "Confirmação por botão",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-LIMITES-005",
+      "cenario": "C01",
+      "titulo": "Confirmação por botão",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-LIMITES-005",
+      "cenario": "C05",
+      "titulo": "Toque repetido",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-LIMITES-005",
+      "cenario": "C05",
+      "titulo": "Toque repetido",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-LIMITES-005",
+      "cenario": "C05",
+      "titulo": "Toque repetido",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-LIMITES-013",
+      "cenario": "C01",
+      "titulo": "Minhas ações",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-LIMITES-013",
+      "cenario": "C01",
+      "titulo": "Minhas ações",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-LIMITES-013",
+      "cenario": "C01",
+      "titulo": "Minhas ações",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-LIMITES-013",
+      "cenario": "C02",
+      "titulo": "Resultado de cada ação",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-LIMITES-013",
+      "cenario": "C02",
+      "titulo": "Resultado de cada ação",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-LIMITES-013",
+      "cenario": "C02",
+      "titulo": "Resultado de cada ação",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-LIMITES-013",
+      "cenario": "C03",
+      "titulo": "Ações sobre os dependentes",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-LIMITES-013",
+      "cenario": "C03",
+      "titulo": "Ações sobre os dependentes",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-LIMITES-013",
+      "cenario": "C03",
+      "titulo": "Ações sobre os dependentes",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-LIMITES-013",
+      "cenario": "C05",
+      "titulo": "Sem valores de saúde",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-LIMITES-013",
+      "cenario": "C05",
+      "titulo": "Sem valores de saúde",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-LIMITES-013",
+      "cenario": "C05",
+      "titulo": "Sem valores de saúde",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-LIMITES-013",
+      "cenario": "C06",
+      "titulo": "Nenhuma ação",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-LIMITES-013",
+      "cenario": "C06",
+      "titulo": "Nenhuma ação",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-LIMITES-013",
+      "cenario": "C06",
+      "titulo": "Nenhuma ação",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-LIMITES-015",
+      "cenario": "C02",
+      "titulo": "Erro que não muda repetindo",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-LIMITES-015",
+      "cenario": "C02",
+      "titulo": "Erro que não muda repetindo",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-LIMITES-015",
+      "cenario": "C02",
+      "titulo": "Erro que não muda repetindo",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-LIMITES-015",
+      "cenario": "C03",
+      "titulo": "A mesma ação duas vezes",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-LIMITES-015",
+      "cenario": "C03",
+      "titulo": "A mesma ação duas vezes",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-LIMITES-015",
+      "cenario": "C03",
+      "titulo": "A mesma ação duas vezes",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-LIMITES-015",
+      "cenario": "C04",
+      "titulo": "Limite de passos atingido",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-LIMITES-015",
+      "cenario": "C04",
+      "titulo": "Limite de passos atingido",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-LIMITES-015",
+      "cenario": "C04",
+      "titulo": "Limite de passos atingido",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-LIMITES-015",
+      "cenario": "C05",
+      "titulo": "Proposta que não fecha",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-LIMITES-015",
+      "cenario": "C05",
+      "titulo": "Proposta que não fecha",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-LIMITES-015",
+      "cenario": "C05",
+      "titulo": "Proposta que não fecha",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-LIMITES-015",
+      "cenario": "C06",
+      "titulo": "Tentar de novo é um pedido novo",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-LIMITES-015",
+      "cenario": "C06",
+      "titulo": "Tentar de novo é um pedido novo",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-LIMITES-015",
+      "cenario": "C06",
+      "titulo": "Tentar de novo é um pedido novo",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-CONVERSA-001",
+      "cenario": "C01",
+      "titulo": "Abrir o assistente",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-CONVERSA-001",
+      "cenario": "C01",
+      "titulo": "Abrir o assistente",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-CONVERSA-001",
+      "cenario": "C01",
+      "titulo": "Abrir o assistente",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-CONVERSA-001",
+      "cenario": "C02",
+      "titulo": "Sem sessão ou sem família",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-CONVERSA-001",
+      "cenario": "C02",
+      "titulo": "Sem sessão ou sem família",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-CONVERSA-001",
+      "cenario": "C02",
+      "titulo": "Sem sessão ou sem família",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-CONVERSA-004",
+      "cenario": "C03",
+      "titulo": "Escolha por botão",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-CONVERSA-004",
+      "cenario": "C03",
+      "titulo": "Escolha por botão",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-CONVERSA-004",
+      "cenario": "C03",
+      "titulo": "Escolha por botão",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-CONVERSA-005",
+      "cenario": "C02",
+      "titulo": "Desfazer um registro simples",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-CONVERSA-005",
+      "cenario": "C02",
+      "titulo": "Desfazer um registro simples",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-CONVERSA-005",
+      "cenario": "C02",
+      "titulo": "Desfazer um registro simples",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-CONVERSA-006",
+      "cenario": "C01",
+      "titulo": "Sugestões para administrador",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-CONVERSA-006",
+      "cenario": "C01",
+      "titulo": "Sugestões para administrador",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-CONVERSA-006",
+      "cenario": "C01",
+      "titulo": "Sugestões para administrador",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-CONVERSA-006",
+      "cenario": "C02",
+      "titulo": "Sugestões para membro",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-CONVERSA-006",
+      "cenario": "C02",
+      "titulo": "Sugestões para membro",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-CONVERSA-006",
+      "cenario": "C02",
+      "titulo": "Sugestões para membro",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-CONVERSA-006",
+      "cenario": "C04",
+      "titulo": "Tocar em uma sugestão",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-CONVERSA-006",
+      "cenario": "C04",
+      "titulo": "Tocar em uma sugestão",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-CONVERSA-006",
+      "cenario": "C04",
+      "titulo": "Tocar em uma sugestão",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-CONVERSA-009",
+      "cenario": "C01",
+      "titulo": "Lista de conversas",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-CONVERSA-009",
+      "cenario": "C01",
+      "titulo": "Lista de conversas",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-CONVERSA-009",
+      "cenario": "C01",
+      "titulo": "Lista de conversas",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-CONVERSA-009",
+      "cenario": "C02",
+      "titulo": "Histórico privado",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-CONVERSA-009",
+      "cenario": "C02",
+      "titulo": "Histórico privado",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-CONVERSA-009",
+      "cenario": "C02",
+      "titulo": "Histórico privado",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-CONVERSA-009",
+      "cenario": "C03",
+      "titulo": "Retomar uma conversa",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-CONVERSA-009",
+      "cenario": "C03",
+      "titulo": "Retomar uma conversa",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-CONVERSA-009",
+      "cenario": "C03",
+      "titulo": "Retomar uma conversa",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-CONVERSA-009",
+      "cenario": "C04",
+      "titulo": "Nova conversa",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-CONVERSA-009",
+      "cenario": "C04",
+      "titulo": "Nova conversa",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-CONVERSA-009",
+      "cenario": "C04",
+      "titulo": "Nova conversa",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-CONVERSA-009",
+      "cenario": "C05",
+      "titulo": "Apagar uma conversa",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-CONVERSA-009",
+      "cenario": "C05",
+      "titulo": "Apagar uma conversa",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-CONVERSA-009",
+      "cenario": "C05",
+      "titulo": "Apagar uma conversa",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-CONVERSA-009",
+      "cenario": "C06",
+      "titulo": "Apagar todas as conversas",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-CONVERSA-009",
+      "cenario": "C06",
+      "titulo": "Apagar todas as conversas",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-CONVERSA-009",
+      "cenario": "C06",
+      "titulo": "Apagar todas as conversas",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-CONVERSA-010",
+      "cenario": "C03",
+      "titulo": "No web-app sem câmera",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-CONVERSA-010",
+      "cenario": "C03",
+      "titulo": "No web-app sem câmera",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-CONVERSA-010",
+      "cenario": "C03",
+      "titulo": "No web-app sem câmera",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-CONVERSA-011",
+      "cenario": "C01",
+      "titulo": "Pensando",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-CONVERSA-011",
+      "cenario": "C01",
+      "titulo": "Pensando",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-CONVERSA-011",
+      "cenario": "C01",
+      "titulo": "Pensando",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-CONVERSA-011",
+      "cenario": "C02",
+      "titulo": "Consultando e salvando",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-CONVERSA-011",
+      "cenario": "C02",
+      "titulo": "Consultando e salvando",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-CONVERSA-011",
+      "cenario": "C02",
+      "titulo": "Consultando e salvando",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-CONVERSA-011",
+      "cenario": "C03",
+      "titulo": "Texto chegando",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-CONVERSA-011",
+      "cenario": "C03",
+      "titulo": "Texto chegando",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-CONVERSA-011",
+      "cenario": "C03",
+      "titulo": "Texto chegando",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-CONVERSA-011",
+      "cenario": "C04",
+      "titulo": "Parar a resposta",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-CONVERSA-011",
+      "cenario": "C04",
+      "titulo": "Parar a resposta",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-CONVERSA-011",
+      "cenario": "C04",
+      "titulo": "Parar a resposta",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-CONVERSA-011",
+      "cenario": "C06",
+      "titulo": "Um pedido de cada vez",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-CONVERSA-011",
+      "cenario": "C06",
+      "titulo": "Um pedido de cada vez",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-CONVERSA-011",
+      "cenario": "C06",
+      "titulo": "Um pedido de cada vez",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-CONVERSA-012",
+      "cenario": "C01",
+      "titulo": "Limite do mês atingido",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-CONVERSA-012",
+      "cenario": "C01",
+      "titulo": "Limite do mês atingido",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-CONVERSA-012",
+      "cenario": "C01",
+      "titulo": "Limite do mês atingido",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-CONVERSA-012",
+      "cenario": "C02",
+      "titulo": "Limite atingido no meio de uma conversa",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-CONVERSA-012",
+      "cenario": "C02",
+      "titulo": "Limite atingido no meio de uma conversa",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-CONVERSA-012",
+      "cenario": "C02",
+      "titulo": "Limite atingido no meio de uma conversa",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-CONVERSA-012",
+      "cenario": "C03",
+      "titulo": "Muitos pedidos em pouco tempo",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-CONVERSA-012",
+      "cenario": "C03",
+      "titulo": "Muitos pedidos em pouco tempo",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-CONVERSA-012",
+      "cenario": "C03",
+      "titulo": "Muitos pedidos em pouco tempo",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-CONVERSA-012",
+      "cenario": "C05",
+      "titulo": "Mensagem longa demais",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-CONVERSA-012",
+      "cenario": "C05",
+      "titulo": "Mensagem longa demais",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-CONVERSA-012",
+      "cenario": "C05",
+      "titulo": "Mensagem longa demais",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-CONVERSA-013",
+      "cenario": "C03",
+      "titulo": "Conexão cai durante a resposta",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-CONVERSA-013",
+      "cenario": "C03",
+      "titulo": "Conexão cai durante a resposta",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-CONVERSA-013",
+      "cenario": "C03",
+      "titulo": "Conexão cai durante a resposta",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-CONVERSA-014",
+      "cenario": "C01",
+      "titulo": "Anexar uma foto",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-CONVERSA-014",
+      "cenario": "C01",
+      "titulo": "Anexar uma foto",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-CONVERSA-014",
+      "cenario": "C01",
+      "titulo": "Anexar uma foto",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-CONVERSA-014",
+      "cenario": "C02",
+      "titulo": "Foto enviada",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-CONVERSA-014",
+      "cenario": "C02",
+      "titulo": "Foto enviada",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-CONVERSA-014",
+      "cenario": "C02",
+      "titulo": "Foto enviada",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-CONVERSA-015",
+      "cenario": "C01",
+      "titulo": "Ditar",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-CONVERSA-015",
+      "cenario": "C01",
+      "titulo": "Ditar",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-CONVERSA-015",
+      "cenario": "C01",
+      "titulo": "Ditar",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-CONVERSA-015",
+      "cenario": "C02",
+      "titulo": "Revisar antes de enviar",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-CONVERSA-015",
+      "cenario": "C02",
+      "titulo": "Revisar antes de enviar",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-CONVERSA-015",
+      "cenario": "C02",
+      "titulo": "Revisar antes de enviar",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-CONVERSA-015",
+      "cenario": "C03",
+      "titulo": "Envio ao fim da fala no modo treino",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-CONVERSA-015",
+      "cenario": "C03",
+      "titulo": "Envio ao fim da fala no modo treino",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-CONVERSA-015",
+      "cenario": "C03",
+      "titulo": "Envio ao fim da fala no modo treino",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-CONVERSA-015",
+      "cenario": "C04",
+      "titulo": "O servidor só recebe texto",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-CONVERSA-015",
+      "cenario": "C04",
+      "titulo": "O servidor só recebe texto",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-CONVERSA-015",
+      "cenario": "C04",
+      "titulo": "O servidor só recebe texto",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-CONVERSA-015",
+      "cenario": "C05",
+      "titulo": "Aparelho sem transcrição local",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-CONVERSA-015",
+      "cenario": "C05",
+      "titulo": "Aparelho sem transcrição local",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-CONVERSA-015",
+      "cenario": "C05",
+      "titulo": "Aparelho sem transcrição local",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-CONVERSA-015",
+      "cenario": "C06",
+      "titulo": "Permissão negada",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-CONVERSA-015",
+      "cenario": "C06",
+      "titulo": "Permissão negada",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-CONVERSA-015",
+      "cenario": "C06",
+      "titulo": "Permissão negada",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-CONVERSA-015",
+      "cenario": "C07",
+      "titulo": "Resposta em texto",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-CONVERSA-015",
+      "cenario": "C07",
+      "titulo": "Resposta em texto",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-CONVERSA-015",
+      "cenario": "C07",
+      "titulo": "Resposta em texto",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-CONVERSA-016",
+      "cenario": "C05",
+      "titulo": "Números vêm do serviço",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-CONVERSA-016",
+      "cenario": "C05",
+      "titulo": "Números vêm do serviço",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-CONVERSA-016",
+      "cenario": "C05",
+      "titulo": "Números vêm do serviço",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-CONVERSA-016",
+      "cenario": "C06",
+      "titulo": "Cartão de outro membro",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-CONVERSA-016",
+      "cenario": "C06",
+      "titulo": "Cartão de outro membro",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-CONVERSA-016",
+      "cenario": "C06",
+      "titulo": "Cartão de outro membro",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-CONVERSA-016",
+      "cenario": "C07",
+      "titulo": "Sem dados",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-CONVERSA-016",
+      "cenario": "C07",
+      "titulo": "Sem dados",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-CONVERSA-016",
+      "cenario": "C07",
+      "titulo": "Sem dados",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-CONVERSA-017",
+      "cenario": "C01",
+      "titulo": "Avaliar",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-CONVERSA-017",
+      "cenario": "C01",
+      "titulo": "Avaliar",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-CONVERSA-017",
+      "cenario": "C01",
+      "titulo": "Avaliar",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-CONVERSA-017",
+      "cenario": "C02",
+      "titulo": "Não ajudou",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-CONVERSA-017",
+      "cenario": "C02",
+      "titulo": "Não ajudou",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-CONVERSA-017",
+      "cenario": "C02",
+      "titulo": "Não ajudou",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-CONVERSA-017",
+      "cenario": "C03",
+      "titulo": "Sem enviar a conversa",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-CONVERSA-017",
+      "cenario": "C03",
+      "titulo": "Sem enviar a conversa",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-CONVERSA-017",
+      "cenario": "C03",
+      "titulo": "Sem enviar a conversa",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-CONVERSA-017",
+      "cenario": "C04",
+      "titulo": "Trocar ou retirar",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-CONVERSA-017",
+      "cenario": "C04",
+      "titulo": "Trocar ou retirar",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-CONVERSA-017",
+      "cenario": "C04",
+      "titulo": "Trocar ou retirar",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-CONVERSA-017",
+      "cenario": "C05",
+      "titulo": "Sem obrigação",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-CONVERSA-017",
+      "cenario": "C05",
+      "titulo": "Sem obrigação",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-CONVERSA-017",
+      "cenario": "C05",
+      "titulo": "Sem obrigação",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-PLANOS-001",
+      "cenario": "C05",
+      "titulo": "Ajustar pelo botão",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-PLANOS-001",
+      "cenario": "C05",
+      "titulo": "Ajustar pelo botão",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-PLANOS-001",
+      "cenario": "C05",
+      "titulo": "Ajustar pelo botão",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-PLANOS-001",
+      "cenario": "C09",
+      "titulo": "Proposta expira",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-PLANOS-001",
+      "cenario": "C09",
+      "titulo": "Proposta expira",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-PLANOS-001",
+      "cenario": "C09",
+      "titulo": "Proposta expira",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-RECEITA-001",
+      "cenario": "C02",
+      "titulo": "Escolher a foto",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-RECEITA-001",
+      "cenario": "C02",
+      "titulo": "Escolher a foto",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-RECEITA-001",
+      "cenario": "C02",
+      "titulo": "Escolher a foto",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-RECEITA-001",
+      "cenario": "C09",
+      "titulo": "Foto não é guardada",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-RECEITA-001",
+      "cenario": "C09",
+      "titulo": "Foto não é guardada",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-RECEITA-001",
+      "cenario": "C09",
+      "titulo": "Foto não é guardada",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-RECEITA-001",
+      "cenario": "C10",
+      "titulo": "Arquivo não aceito",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-RECEITA-001",
+      "cenario": "C10",
+      "titulo": "Arquivo não aceito",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-RECEITA-001",
+      "cenario": "C10",
+      "titulo": "Arquivo não aceito",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-REGISTRO-001",
+      "cenario": "C03",
+      "titulo": "Registrar",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-REGISTRO-001",
+      "cenario": "C03",
+      "titulo": "Registrar",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IA-REGISTRO-001",
+      "cenario": "C03",
+      "titulo": "Registrar",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    }
+  ],
+  "atualizado": "2026-12-24"
+}
