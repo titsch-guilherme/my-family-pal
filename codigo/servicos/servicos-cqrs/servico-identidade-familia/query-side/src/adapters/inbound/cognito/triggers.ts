@@ -11,7 +11,7 @@
 //   command side reads) to the access token, from this service's own read model. Fail closed: an error fails the login.
 import { isTestAccountEmail, TEST_ACCOUNT_EMAIL_DOMAIN } from '@mfp/contracts';
 import type { FamilyView, UserView } from '../../../domain/views.ts';
-import type { ReadModelRepository } from '../../../ports/read-model.ts';
+import type { AccessLog, ReadModelRepository } from '../../../ports/read-model.ts';
 
 /** Invited e-mails (lower case), or `undefined` when the environment is open to any Google account. */
 export type AllowlistSource = () => Promise<ReadonlySet<string> | undefined>;
@@ -165,6 +165,7 @@ const ASSISTANT_SCOPE = 'mfp-agent/chat';
 
 export interface PreTokenEvent {
   readonly triggerSource: string;
+  readonly callerContext?: { readonly clientId?: string };
   readonly request: { readonly userAttributes: UserAttributes };
   response: {
     claimsAndScopeOverrideDetails?: {
@@ -233,8 +234,31 @@ export const familyClaims = (user: UserView | undefined, family: FamilyView | un
   return { memberships: `${family.familyId}:${role}`, guardianOf: guardianOf.join(' ') };
 };
 
+/** Keeps the last use of each app for the backoffice (RF-BKO-VISAO-002). Never fails or delays a sign-in. */
+export type AccessRecorder = (userId: string, clientId: string) => Promise<void>;
+
+const RECORD_LIMIT_MS = 500;
+
+export const createAccessRecorder =
+  (log: AccessLog, now: () => Date, onError: (error: unknown) => void, limitMs = RECORD_LIMIT_MS): AccessRecorder =>
+  async (userId, clientId) => {
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    try {
+      await Promise.race([
+        log.recordAccess({ userId, clientId, lastUsedAt: now().toISOString() }),
+        new Promise((_, reject) => {
+          timer = setTimeout(() => reject(new Error('timed out')), limitMs);
+        }),
+      ]);
+    } catch (error) {
+      onError(error);
+    } finally {
+      clearTimeout(timer);
+    }
+  };
+
 export const createPreTokenHandler =
-  (views: ReadModelRepository, allowlist: AllowlistSource, testAccounts: TestAccountGate = noTestAccounts, passwordSignIn: PasswordSignInGate = noPasswordSignIn.enabled) =>
+  (views: ReadModelRepository, allowlist: AllowlistSource, testAccounts: TestAccountGate = noTestAccounts, passwordSignIn: PasswordSignInGate = noPasswordSignIn.enabled, onAccess: AccessRecorder = async () => {}) =>
   async (event: PreTokenEvent) => {
   const attributes = event.request.userAttributes;
   const userId = attributes.sub;
@@ -252,6 +276,9 @@ export const createPreTokenHandler =
   const user = await views.getUser(userId);
   const family = user?.familyId ? await views.getFamily(user.familyId) : undefined;
   const { memberships, guardianOf } = familyClaims(user, family);
+  const clientId = event.callerContext?.clientId;
+  // Only of a registered account: nothing would erase the record of one that does not exist.
+  if (user && clientId) await onAccess(userId, clientId);
   const claims: Record<string, string> = { 'mfp:uid': userId, 'mfp:memberships': memberships, 'mfp:guardian_of': guardianOf };
   // The command side reads the Google profile from the access token claims (RN-IDF-AUTH-003).
   for (const key of ['email', 'name', 'picture'] as const) {

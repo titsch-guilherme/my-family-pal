@@ -12,6 +12,7 @@ export const WILDCARD_RESOURCE_ACTIONS: readonly string[] = [
   'xray:PutTraceSegments',
   'xray:PutTelemetryRecords',
   'route53:ListHostedZones',
+  'ec2:DescribeInstances',
 ];
 
 const EVERY_STACK: Ack[] = [
@@ -107,6 +108,13 @@ const byStack: Record<string, Ack[]> = {
   ],
   'backoffice-identity': [
     { id: 'AwsSolutions-COG8', reason: 'Essentials feature plan: Plus threat protection is open question 2 of ADR-0060, a cost decision not made yet.' },
+  ],
+  'ci-runners': [
+    { id: 'AwsSolutions-VPC7', reason: 'The network only has disposable CI machines, with no inbound rule and no data of the environment.' },
+    {
+      id: 'AwsSolutions-IAM5',
+      reason: 'The id of a machine only exists after it starts; the statements are limited by subnet, type and tag, asserted in test/ci-runners.test.ts.',
+    },
   ],
   preview: AMPLIFY_SITE,
   'backoffice-api': [
