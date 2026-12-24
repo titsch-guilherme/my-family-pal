@@ -1,7 +1,7 @@
 import { ConflictError, ForbiddenError } from '@mfp/service-kit/errors';
 import type { Conversation, Message, MessagePart } from '../domain/conversation.ts';
 import { NOTICES, notSaved, type NoticePart } from '../domain/notices.ts';
-import { currentCards, executingUntil, filled, isExpired, withCard, type PendingAction, type PendingCommand, type ProposalContent, type ProposalLink, type SavedLink } from '../domain/pending-action.ts';
+import { currentCards, executingUntil, filled, isExpired, withCard, type ActionStep, type PendingAction, type PendingCommand, type ProposalContent, type ProposalLink, type SavedLink } from '../domain/pending-action.ts';
 import { actionIdOf, entryOf, type ActionEntry } from '../domain/action-record.ts';
 import type { ActionLog } from '../ports/action-log.ts';
 import type { Alert } from '../ports/alert.ts';
@@ -36,12 +36,24 @@ const NOT_SAVED: Readonly<Record<ProposalContent['kind'], NoticePart>> = { worko
 
 const linkOf = (link: ProposalLink, created: readonly string[]): SavedLink => ('createdBy' in link ? { destination: link.destination, entityId: String(created[link.createdBy]) } : link);
 
+/** By change, what goes on from it by a button, such as an invite to share. */
+type Buttons = ReadonlyArray<readonly MessagePart[]>;
+
+const madeCard = ({ pendingActionId }: PendingAction, { command, line }: ActionStep, index: number, buttons: Buttons): MessagePart[] => [
+  { type: 'result_card', actionId: actionIdOf(pendingActionId, index), domain: command.service, title: line.slice(0, MAX_ITEM) },
+  ...(buttons[index] ?? []),
+];
+
+/** The card of the confirmation already says it all, except whose each button is. */
+const toGoOn = (action: PendingAction, buttons: Buttons): MessagePart[] => action.steps.flatMap((step, index) => (buttons[index]?.length ? madeCard(action, step, index, buttons) : []));
+
 /** What stayed made and what did not, one by one. */
-const unfinished = ({ pendingActionId, steps }: PendingAction, made: ReadonlySet<number>, failure: ToolOutcome['state']): MessagePart[] => {
+const unfinished = (action: PendingAction, made: ReadonlySet<number>, failure: ToolOutcome['state'], buttons: Buttons): MessagePart[] => {
+  const { steps } = action;
   const reason = failure === 'denied' ? [NOTICES.permission] : [];
   if (made.size === 0) return failure === 'denied' ? reason : [NOTICES.failed];
   return [
-    ...steps.flatMap(({ command, line }, index) => (made.has(index) ? [{ type: 'result_card' as const, actionId: actionIdOf(pendingActionId, index), domain: command.service, title: line.slice(0, MAX_ITEM) }] : [])),
+    ...steps.flatMap((step, index) => (made.has(index) ? madeCard(action, step, index, buttons) : [])),
     ...steps.flatMap(({ line }, index) => (made.has(index) ? [] : [notSaved(line.slice(0, MAX_ITEM))])),
     ...reason,
   ];
@@ -75,11 +87,11 @@ export const resolvePendingActionHandler = ({ members, conversations, commands, 
   };
 
   /** A proposal that was not saved is there for another touch, which goes on from `made` when something could not be taken back. */
-  const waitAgain = async (userId: string, action: PendingAction, { message, updatedAt }: Shown, { failure, made, undone }: { readonly failure: ToolOutcome['state']; readonly made: ReadonlySet<number>; readonly undone: boolean }): Promise<void> => {
+  const waitAgain = async (userId: string, action: PendingAction, { message, updatedAt }: Shown, { failure, made, buttons, undone }: { readonly failure: ToolOutcome['state']; readonly made: ReadonlySet<number>; readonly buttons: Buttons; readonly undone: boolean }): Promise<void> => {
     const { pendingActionId, proposal, undoneTimes = 0 } = action;
     const notice = failure === 'denied' || !proposal ? NOTICES.permission : NOT_SAVED[proposal.kind];
     const again = withCard(message, pendingActionId, { state: 'pending' });
-    const parts = [...again.parts, ...(made.size > 0 ? unfinished(action, made, failure) : [notice])];
+    const parts = [...again.parts, ...(made.size > 0 ? unfinished(action, made, failure, buttons) : [notice])];
     await conversations.finishAction(userId, { ...action, state: 'pending', ...(undone ? { undoneTimes: undoneTimes + 1 } : {}) }, { ...again, parts }, updatedAt);
   };
 
@@ -96,6 +108,8 @@ export const resolvePendingActionHandler = ({ members, conversations, commands, 
     const record = recorder({ caller, member, conversationId });
     const entries: ActionEntry[] = [];
     const notices: NoticePart[] = [];
+    /** One entry for each change that was made. */
+    const buttons: Array<readonly MessagePart[]> = [];
     for (const [index, step] of steps.entries()) {
       const entry: ActionEntry = { ...entryOf(step), confirmation: proposal ? 'proposal' : 'confirmed', ...(action.confirmedAt ? { confirmedAt: action.confirmedAt } : {}) };
       // On record before it goes out. When that fails, it is like an execution that stopped halfway: a later touch goes on.
@@ -107,6 +121,7 @@ export const resolvePendingActionHandler = ({ members, conversations, commands, 
         failure = outcome.state;
         break;
       }
+      buttons.push(outcome.shown ?? []);
       notices.push(...(outcome.notices ?? []));
       created.push(String((outcome.result as { readonly aggregateId?: unknown }).aggregateId));
     }
@@ -127,17 +142,17 @@ export const resolvePendingActionHandler = ({ members, conversations, commands, 
     await Promise.all(entries.map((entry, index) => record(actionIdOf(pendingActionId, index), entry)));
     if (!failure) {
       const saved = proposal ? withCard(message, pendingActionId, { state: 'saved', link: linkOf(proposal.link, created) }) : message;
-      await conversations.finishAction(userId, { ...action, state: 'done' }, { ...saved, parts: [...saved.parts, ...notices] });
+      await conversations.finishAction(userId, { ...action, state: 'done' }, { ...saved, parts: [...saved.parts, ...toGoOn(action, buttons), ...notices] });
       return { state: decidedAs(action, true) };
     }
     if (proposal && made.size > 0) alert('proposal.not_undone', { pending_action_id: pendingActionId, left: made.size });
     if (proposal && (isUnknown || made.size === 0)) {
-      await waitAgain(userId, action, { message, updatedAt }, { failure, made, undone: !isUnknown && created.length > 0 });
+      await waitAgain(userId, action, { message, updatedAt }, { failure, made, buttons, undone: !isUnknown && created.length > 0 });
       return { state: 'failed' };
     }
     // Another touch would save it twice.
     const over = proposal ? withCard(message, pendingActionId, { state: 'discarded' }) : message;
-    await conversations.finishAction(userId, { ...action, state: 'failed' }, { ...over, parts: [...over.parts, ...unfinished(action, made, failure), ...notices] });
+    await conversations.finishAction(userId, { ...action, state: 'failed' }, { ...over, parts: [...over.parts, ...unfinished(action, made, failure, buttons), ...notices] });
     return { state: 'failed' };
   };
 

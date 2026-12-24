@@ -3,7 +3,7 @@ import type { SuggestionId } from './suggestions.ts';
 
 export type Locale = 'pt-BR' | 'en-US';
 
-/** Input of CMD-SendMessage this version answers; photo and workout session come with their own capabilities. */
+/** Input of CMD-SendMessage this version answers; the workout session comes with its own capability. */
 export interface MessageRequest {
   readonly conversationId?: string;
   readonly clientMessageId: string;
@@ -11,6 +11,8 @@ export interface MessageRequest {
   readonly suggestionId?: string;
   /** A touch on one of the buttons of a question. */
   readonly choice?: Chosen;
+  /** Photo sent before to the address of CMD-CreateAttachmentUpload. */
+  readonly attachmentId?: string;
   readonly locale: Locale;
   readonly inputMode?: 'text' | 'voice';
 }

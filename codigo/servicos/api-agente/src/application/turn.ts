@@ -19,6 +19,9 @@ const PROPOSAL_CORRECTIONS = 2;
 /** Longest result of a tool handed to the model: a few thousand tokens. */
 const MAX_RESULT_CHARS = 20_000;
 
+/** Rough size of a photo in tokens, for the same calls. */
+const PHOTO_TOKENS = 1_600;
+
 /** Rough size of a token, for the calls that end without the count of the provider. */
 const CHARS_PER_TOKEN = 4;
 
@@ -44,7 +47,7 @@ export interface TurnDeps {
 export interface TurnResult {
   readonly outcome: { readonly state: 'complete'; readonly drafts?: readonly ActionDraft[]; readonly proposal?: ProposalDraft; readonly choice?: readonly ChoiceOption[] } | { readonly state: 'interrupted' } | { readonly state: 'failed'; readonly notice: NoticePart; readonly filtered?: true };
   readonly parts: readonly MessagePart[];
-  /** What was changed without confirmation. */
+  /** What was changed without confirmation, and what the system shows with the answer. */
   readonly cards: readonly MessagePart[];
   readonly usage: TokenUsage;
   readonly modelCalls: number;
@@ -60,6 +63,12 @@ class TurnEnd extends Error {
     this.outcome = outcome;
   }
 }
+
+const estimatedInput = (request: ModelRequest): number => {
+  const text = JSON.stringify(request, (key, value: unknown) => (key === 'photo' ? undefined : value));
+  const photos = request.messages.filter((message) => message.role === 'user' && message.photo).length;
+  return Math.ceil(text.length / CHARS_PER_TOKEN) + photos * PHOTO_TOKENS;
+};
 
 const failed = (notice: NoticePart): TurnEnd => new TurnEnd({ state: 'failed', notice });
 
@@ -82,8 +91,9 @@ const answerOf = (callId: string, outcome: ToolOutcome): ToolAnswer => {
     return { callId, failed: false, content };
   }
   if (outcome.state === 'done') {
-    const { notices = [] } = outcome;
-    const message = notices.length > 0 ? 'Made, except for what could not be met. The app shows a card with it and says what was left out: do not say that it was applied.' : 'Made. The app shows a card with it.';
+    const { notices = [], shown } = outcome;
+    const button = shown ? ' The card has a button: nothing was sent, only the touch of the person shares it.' : '';
+    const message = notices.length > 0 ? 'Made, except for what could not be met. The app shows a card with it and says what was left out: do not say that it was applied.' : `Made. The app shows a card with it.${button}`;
     return { callId, failed: false, content: JSON.stringify({ done: true, message, ...(notices.length > 0 ? { notMet: notices.map(({ params }) => params) } : {}) }) };
   }
   // Only when something else in the round failed: otherwise the card ends the request, for the person to decide.
@@ -113,7 +123,7 @@ class ToolGate {
   /** Changes asked for so far, with or without confirmation (RN-IA-LIMITES-013). */
   #changes = 0;
   #sent = 0;
-  /** What was changed, in order. */
+  /** What was changed, in order, and the buttons to go on from there. */
   readonly cards: MessagePart[] = [];
 
   constructor(tools: readonly AssistantTool[], context: ToolContext, messageId: string, log: TurnLog, records: ActionRecorder) {
@@ -193,7 +203,7 @@ class ToolGate {
     const undo = outcome.state === 'done' && outcome.undo ? { command: outcome.undo, until: new Date(this.#records.now().getTime() + UNDO_MS).toISOString() } : undefined;
     // Already made, or refused: without the outcome on record, it stays there as one that went out.
     const recorded = await this.#record(actionId, { ...entry, outcome: recordedOutcome(outcome.state), ...(undo ? { undo } : {}) });
-    if (outcome.state === 'done') this.cards.push({ ...outcome.card, actionId, ...(undo && recorded ? { undo: { state: 'available', until: undo.until } } : {}) }, ...(outcome.notices ?? []));
+    if (outcome.state === 'done') this.cards.push({ ...outcome.card, actionId, ...(undo && recorded ? { undo: { state: 'available', until: undo.until } } : {}) }, ...(outcome.shown ?? []), ...(outcome.notices ?? []));
     return outcome;
   }
 
@@ -232,6 +242,7 @@ class ToolGate {
     const isAlone = this.#changes <= MAX_DIRECT_CHANGES;
     const answer = await (tool.prepare && isAlone ? tool.prepare(this.#context, args) : tool.run(this.#context, args));
     const outcome = 'make' in answer ? await this.#change(tool, answer, key) : await this.#asked(tool, args, answer);
+    if (outcome.state === 'ok') this.cards.push(...(outcome.shown ?? []));
     if (outcome.state === 'to_confirm' || outcome.state === 'proposed' || outcome.state === 'to_choose') this.#proposed.add(callKey);
     const canCorrect = tool.change === 'proposal' && (outcome.state === 'rejected' || outcome.state === 'not_found');
     if (canCorrect) this.#badProposals += 1;
@@ -302,7 +313,7 @@ export const runTurn = async (deps: TurnDeps, input: TurnInput): Promise<TurnRes
         if (error instanceof TurnEnd) throw error;
         // Stopping or failing halfway still costs, so it still counts.
         if (signal.aborted || received > 0) {
-          usage.input += Math.ceil(JSON.stringify(request).length / CHARS_PER_TOKEN);
+          usage.input += estimatedInput(request);
           usage.output += Math.ceil(received / CHARS_PER_TOKEN);
         }
         checkSignals();
@@ -369,7 +380,7 @@ export const runTurn = async (deps: TurnDeps, input: TurnInput): Promise<TurnRes
 
   /** The notice of failure says that nothing was changed: not true after a change. */
   const truthful = (outcome: TurnResult['outcome']): TurnResult['outcome'] =>
-    outcome.state === 'failed' && outcome.notice === NOTICES.failed && gate.cards.length > 0 ? { ...outcome, notice: NOTICES.attempts } : outcome;
+    outcome.state === 'failed' && outcome.notice === NOTICES.failed && gate.cards.some(({ type }) => type === 'result_card') ? { ...outcome, notice: NOTICES.attempts } : outcome;
   const finish = (outcome: TurnResult['outcome']): TurnResult => ({ outcome: truthful(outcome), parts: text.parts(), cards: gate.cards, usage, modelCalls, toolCalls });
   try {
     return finish(await converse());

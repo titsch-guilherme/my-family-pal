@@ -1,6 +1,6 @@
-import { inviteExpiresAt, type Operator, type OperatorStatus } from '../domain/operator.ts';
-import type { ActivityStore, Clock, OperatorActivity, OperatorReader, PasskeyCounter } from '../ports/backoffice.ts';
-import type { Session } from './session.ts';
+import type { Clock, Operator, OperatorStatus, Session } from '@mfp/admin-kit/core';
+import { inviteExpiresAt } from '../domain/operator.ts';
+import type { ActivityStore, OperatorActivity, OperatorReader, PasskeyCounter } from '../ports/backoffice.ts';
 import { teamOf } from './team.ts';
 
 export interface QueryDeps {
