@@ -110,7 +110,8 @@ jobs:
 
   resultado:
     name: resultado
-    if: always()
+    # Not always(): that kept a cancelled run in the queue, waiting for a runner only to report.
+    if: ${{ !cancelled() }}
     needs: [changes, verify, matrix-complete]
     runs-on: ubuntu-latest
     steps:

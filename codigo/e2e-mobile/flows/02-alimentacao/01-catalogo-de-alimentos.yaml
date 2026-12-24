@@ -7,9 +7,9 @@ onFlowComplete:
   - runScript: ../../scripts/limpeza.js
 ---
 # Jornada 01 — O catálogo de alimentos da família (módulo 02, Android). Caixa preta contra dev (ADR-0066): uma conta de
-# teste vazia cria a família, busca no catálogo base (USDA, em inglês), lê um item verificado, adiciona-o à família,
+# teste vazia cria a família, busca no catálogo base (USDA, nomes em pt-BR), lê um item verificado, adiciona-o à família,
 # cadastra alimentos próprios (por 100 g, por porção do rótulo, um líquido), acrescenta uma medida, filtra por categoria
-# e exclui um alimento. Nada é simulado. Porte da jornada web 02/01; usa "Yogurt, plain, nonfat" onde os cenários falam
+# e exclui um alimento. Nada é simulado. Porte da jornada web 02/01; usa "Iogurte, natural, desnatado" onde os cenários falam
 # de "Iogurte natural integral".
 #
 # Cobre (requisito · caso), como registra a matriz de cobertura do módulo:
@@ -59,7 +59,7 @@ onFlowComplete:
 - inputText: "y"
 - waitForAnimationToEnd
 - assertVisible: "A família ainda não cadastrou alimentos"
-- assertNotVisible: ".*Yogurt.*"
+- assertNotVisible: ".*Iogurte.*"
 - eraseText: 3
 - inputText: "xyzw"
 - extendedWaitUntil:
@@ -75,15 +75,15 @@ onFlowComplete:
 # Item verificado do catálogo base: selo na busca e no detalhe, valores por 100 g, distribuição e nada de edição
 # (ALIMENTO-015 C01, ALIMENTO-003 C01, ALIMENTO-014 C01, ALIMENTO-013 C02, ALIMENTO-006 C02).
 - eraseText: 6
-- inputText: "yogurt"
+- inputText: "iogurte natural desnatado"
 - extendedWaitUntil:
-    visible: "Yogurt, plain, nonfat"
+    visible: "Iogurte, natural, desnatado"
     timeout: 15000
 - assertVisible:
     text: "Verificado"
-    below: "Yogurt, plain, nonfat"
+    below: "Iogurte, natural, desnatado"
 - runFlow: ../../subflows/fechar-teclado.yaml
-- tapOn: "Yogurt, plain, nonfat"
+- tapOn: "Iogurte, natural, desnatado"
 - extendedWaitUntil:
     visible: "Leite e derivados.·.catálogo base.*"
     timeout: 15000
@@ -108,7 +108,7 @@ onFlowComplete:
     direction: DOWN
 - tapOn: "Adicionar ao catálogo da família"
 - extendedWaitUntil:
-    visible: "Yogurt, plain, nonfat agora é da família."
+    visible: "Iogurte, natural, desnatado agora é da família."
     timeout: 15000
 - extendedWaitUntil:
     visible: "Da família \\(1\\)"
@@ -187,15 +187,15 @@ onFlowComplete:
     text: ".*100 g · 259 kcal.*"
     below: "Pão da padaria da esquina"
 - tapOn: "Buscar alimento"
-- inputText: "yogurt"
+- inputText: "iogurte natural desnatado"
 - extendedWaitUntil:
     visible: "Catálogo base"
     timeout: 15000
 - assertVisible:
-    text: "Yogurt, plain, nonfat"
+    text: "Iogurte, natural, desnatado"
     below: "Da família.*"
 - assertVisible:
-    text: "Yogurt, Greek, plain, lowfat"
+    text: "Iogurte, grego, natural, desnatado"
     below: "Catálogo base"
 - runFlow: ../../subflows/fechar-teclado.yaml
 - takeScreenshot: and-e2e-02-01-familia-antes-do-base
@@ -203,7 +203,7 @@ onFlowComplete:
 # Sem sódio informado, o detalhe não mostra sódio; e uma medida nova aparece no alimento (ALIMENTO-013 C02,
 # ALIMENTO-010 C03).
 - tapOn: "Buscar alimento"
-- eraseText: 10
+- eraseText: 30
 - inputText: "pão da padaria"
 - runFlow: ../../subflows/fechar-teclado.yaml
 - tapOn: "Pão da padaria da esquina"

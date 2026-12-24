@@ -1,5 +1,5 @@
 import type { Operator } from '@mfp/admin-kit/core';
-import { DEV_CLAIMS_HEADER, LOCAL_WEB_CLIENT } from '@mfp/admin-kit/local';
+import { DEV_CLAIMS_HEADER, LOCAL_MCP_CLIENT, LOCAL_WEB_CLIENT } from '@mfp/admin-kit/local';
 import { buildApp } from '../src/main/app.ts';
 import type { Config } from '../src/main/config.ts';
 import { createLocalAdapters, createLocalContainer } from '../src/main/local.ts';
@@ -13,6 +13,7 @@ export const testConfig: Config = {
   logLevel: 'info',
   pseudonymSecret: 'test-secret',
   testOperatorKey: 'k'.repeat(48),
+  clientNames: { [LOCAL_MCP_CLIENT]: 'Claude Code' },
 };
 
 export const START = new Date('2026-12-23T12:00:00.000Z');
@@ -35,8 +36,8 @@ export const makeApi = async () => {
       sub: as, client_id: LOCAL_WEB_CLIENT, token_use: 'access', auth_time: String((clock.now().getTime() - signedInAgo) / 1000), ...claims,
     }),
   });
-  const command = (as: string, name: string, body: object, { signedInAgo = 0, idempotencyKey = `test-key-${++key}` } = {}) =>
-    commands.inject({ method: 'POST', url: `/api/backoffice/v1/commands/${name}`, payload: body, headers: { ...headers(as, signedInAgo), 'idempotency-key': idempotencyKey } });
+  const command = (as: string, name: string, body: object, { signedInAgo = 0, idempotencyKey = `test-key-${++key}`, claims = {} }: { signedInAgo?: number; idempotencyKey?: string; claims?: Record<string, unknown> } = {}) =>
+    commands.inject({ method: 'POST', url: `/api/backoffice/v1/commands/${name}`, payload: body, headers: { ...headers(as, signedInAgo, claims), 'idempotency-key': idempotencyKey } });
   const query = (as: string, name: string, { search = '', signedInAgo = 0, claims = {} } = {}) =>
     queries.inject({ method: 'GET', url: `/api/backoffice/v1/queries/${name}${search}`, headers: headers(as, signedInAgo, claims) });
   /** Both steps, as the frontend does them. */

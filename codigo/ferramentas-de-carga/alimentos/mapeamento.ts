@@ -116,6 +116,23 @@ function energyKcal(a: Map<string, number>): number | undefined {
   return kj === undefined ? undefined : kj / 4.184;
 }
 
+/** A name without extra spaces: the family's copy is saved by a form that cleans it, and that must not count as an edit. */
+const cleanName = (name: string) => name.trim().replace(/\s+/g, ' ');
+
+/**
+ * What the family's copy of the item needs to be saved again unchanged: the forms send the macros with one decimal, and
+ * rounded they must still add up to at most 100 g (RN-ALI-ALIMENTO-005). The excess comes out of the largest one.
+ */
+export function tidy(item: BaseFood): BaseFood {
+  const macros = { proteinG: item.per100.proteinG, carbsG: item.per100.carbsG, fatG: item.per100.fatG };
+  const excess = round(Object.values(macros).reduce((sum, v) => sum + round(v, 1), 0) - 100, 1);
+  if (excess > 0) {
+    const largest = (Object.keys(macros) as (keyof typeof macros)[]).reduce((a, b) => (macros[b] > macros[a] ? b : a));
+    macros[largest] = round(round(macros[largest], 1) - excess, 1);
+  }
+  return { ...item, name: cleanName(item.name), per100: { ...item.per100, ...macros } };
+}
+
 const words = (name: string) => ` ${name.toLowerCase().replace(/[^a-z0-9]+/g, ' ')} `;
 const has = (w: string, terms: ReadonlyArray<string>) => terms.some((t) => w.includes(` ${t} `) || w.includes(` ${t}s `));
 

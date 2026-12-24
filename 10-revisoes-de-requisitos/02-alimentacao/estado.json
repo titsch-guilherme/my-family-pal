@@ -1613,14 +1613,30 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "8520beb8cd021e88"
+        },
+        {
+          "rodada": "2026-12-17-r18",
+          "data": "2026-12-18",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "d5e0ee97263b7a13"
+        },
+        {
+          "rodada": "2026-12-23-r21",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "7703d1e659d4c6e5"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-19-r19",
-      "data": "2026-12-19",
+      "rodada": "2026-12-23-r21",
+      "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "8520beb8cd021e88"
+      "hash": "7703d1e659d4c6e5"
     },
     "RF:RF-ALI-ALIMENTO-001": {
       "tipo": "RF",
@@ -8595,6 +8611,20 @@
       }
     },
     {
+      "rodada": "2026-12-23-r21",
+      "gerada_em": "2026-12-23T13:23:51",
+      "itens": 268,
+      "registrada_em": "2026-12-24T11:53:17",
+      "revisor": "Guilherme",
+      "aprovados": 1,
+      "rejeitados": 0,
+      "pendentes": 0,
+      "propagado": {
+        "em": "2026-12-24T11:53:17",
+        "confirmado_por": "Guilherme, thread \"Colocar os nomes em português na main\", 2026-12-24 11:51 UTC (cartão: \"Aprovar\")"
+      }
+    },
+    {
       "rodada": "2026-12-24-r22",
       "gerada_em": "2026-12-24T01:04:14",
       "itens": 293,
@@ -8715,11 +8745,32 @@
       }
     },
     {
+      "data": "2026-12-23",
+      "gerado_em": "2026-12-23T13:22:46",
+      "total_rf": 79,
+      "prontos": 73,
+      "percentual": 92.4,
+      "bloqueios": 7,
+      "arquivo": "2026-12-23-auditoria.html",
+      "aprovados": {
+        "MOD": 1,
+        "PQ": 40,
+        "RF": 79,
+        "CAP": 5,
+        "ART": 6,
+        "CT": 79,
+        "TELA": 7,
+        "FLUXO": 3,
+        "COMP": 30,
+        "ADR": 14
+      }
+    },
+    {
       "data": "2026-12-24",
-      "gerado_em": "2026-12-24T02:34:12",
+      "gerado_em": "2026-12-24T17:01:32",
       "total_rf": 86,
-      "prontos": 83,
-      "percentual": 96.5,
+      "prontos": 84,
+      "percentual": 97.7,
       "bloqueios": 1,
       "arquivo": "2026-12-24-auditoria.html",
       "aprovados": {
@@ -8727,7 +8778,7 @@
         "PQ": 46,
         "RF": 86,
         "CAP": 7,
-        "ART": 7,
+        "ART": 6,
         "CT": 86,
         "TELA": 8,
         "FLUXO": 3,
