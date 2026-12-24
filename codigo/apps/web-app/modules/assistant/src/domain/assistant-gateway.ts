@@ -47,7 +47,7 @@ export interface AssistantRequest {
   readonly locale: 'pt-BR' | 'en-US';
 }
 
-/** An invite to be sent by the person (RF-IDF-CONVITE-015). */
+/** An invite to be sent by the person. */
 export interface SharedInvite {
   readonly url: string;
   readonly name: string;

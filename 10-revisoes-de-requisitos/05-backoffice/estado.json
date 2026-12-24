@@ -4975,6 +4975,20 @@
           "hash": "1b7579b2790f839c",
           "hash_anterior": "9a00f86fb17f1439",
           "feedback": "correção mecânica (DEC-054: o merge junta textos já aprovados, os do módulo 08 (DEC-1254) e os da main); DIV-1249"
+        },
+        {
+          "rodada": "2026-12-24-r50",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: vale o RF aprovado",
+          "divergencias": [
+            "DIV-1550"
+          ],
+          "hash": "be55ce03752674ba",
+          "hash_anterior": "1b7579b2790f839c",
+          "feedback": "correção mecânica (DEC-054: vale o RF aprovado); DIV-1550"
         }
       ],
       "decisao": "aprovado",
@@ -4982,7 +4996,7 @@
       "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "1b7579b2790f839c"
+      "hash": "be55ce03752674ba"
     },
     "CT:RF-BKO-MCPMEM-001": {
       "tipo": "CT",

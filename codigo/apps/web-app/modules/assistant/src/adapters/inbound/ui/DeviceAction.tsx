@@ -13,7 +13,7 @@ import { t } from './texts.ts';
 const COPIED_MS = 2_000;
 const DAY_MS = 86_400_000;
 
-/** The link of the invite, to be copied and sent by the person: the browser has no share sheet (RF-IDF-CONVITE-015). */
+/** The link of the invite, to be copied and sent by the person: the browser has no share sheet. */
 function InviteDialog({ invite, onClose }: { /** `undefined`: its link could not be read. */ readonly invite: SharedInvite | undefined; readonly onClose: () => void }) {
   const snackbar = useSnackbar();
   const [copied, setCopied] = useState(false);
