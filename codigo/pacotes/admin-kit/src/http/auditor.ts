@@ -14,6 +14,8 @@ export interface AuditDetails {
   readonly token?: TokenClaims;
   readonly operator?: Operator | undefined;
   readonly channel?: Channel;
+  /** The operator approved this action with the passkey, in the dashboard (DEC-1460). */
+  readonly approved?: boolean;
 }
 
 export interface Auditor {
@@ -41,7 +43,7 @@ export const createAuditor = ({ trail, clock, ids }: { readonly trail: AuditWrit
       result,
       ...(code ? { code } : {}),
       correlationId: request.ctx.correlationId,
-      ...(operation.recentSignIn && session && session.recentUntil > at ? { recentPasskey: true } : {}),
+      ...(details.approved || (operation.recentSignIn && session && session.recentUntil > at) ? { recentPasskey: true } : {}),
       ...(details.changes ? { changes: details.changes } : {}),
       ...(operator && isTestOperator(operator.email) ? { test: true } : {}),
     });
