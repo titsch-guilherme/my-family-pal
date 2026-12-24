@@ -74,7 +74,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C04 Alimento sem refeição marcada | and | N/A | N/A — quem decide o que entra no cardápio é o gerador do serviço; o Android só mostra o cardápio pronto | — | — | — |
 | C05 Alimento com restrição de um membro | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-019.test.ts` | Local (Vitest) | E1 | passou |
 | C05 Alimento com restrição de um membro | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-alimento-019.test.tsx` | Local (Vitest) | E3 | passou |
-| C05 Alimento com restrição de um membro | and | N/A | N/A — o gerador do serviço deixa o alimento fora da refeição de quem tem a restrição; o Android só mostra o cardápio pronto, com os avisos que vierem do serviço | — | — | — |
+| C05 Alimento com restrição de um membro | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliAlimento019MenuTest.kt` | Local (JVM, Gradle) | E5 | passou |
 | C01 Marcar as refeições de um alimento da família | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliAlimento019Test.kt` | Local (JVM, Gradle) | E4 | passou |
 | C02 Marcar um alimento do catálogo base | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliAlimento019Test.kt` | Local (JVM, Gradle) | E4 | passou |
 | C03 O cardápio usa o alimento nas refeições marcadas | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliAlimento019MenuTest.kt` | Local (JVM, Gradle) | E4 | passou |
@@ -90,6 +90,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E2 | 2026-12-23 | `7fdb5751` | Local (Vitest) | passou | branch `claude/project-thread-l8lig3` (PR do web); módulos `foods` e `menu` do web-app |
 | E3 | 2026-12-23 | `ee503107` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#465, depois de trazer a main; módulos `foods` e `menu` do web-app e capturas do web refeitas |
 | E4 | 2026-12-23 | `7b3eb92b` | Local (JVM, Gradle) | passou | branch `claude/no-cardapio-android-u09xzi` (PR do Android); módulos `feature:foods` e `feature:menu` |
+| E5 | 2026-12-24 | `c5397588` | Local (JVM, Gradle) | passou | revisão do PR titsch-guilherme/my-family-pal#480, na nuvem; módulos `feature:foods` e `feature:menu`, junto com a main |
 
 ## 3. RNF verificados junto
 
