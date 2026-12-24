@@ -1,0 +1,20 @@
+appId: ${APP_ID}
+name: "abrir a categoria no cadastro de alimento"
+---
+# No iPhone um campo escondido atrás do cabeçalho conta como visível, e o toque cairia no Voltar: rola até o topo.
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - scrollUntilVisible:
+          element: "Categoria.*"
+          direction: UP
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - swipe:
+          start: "50%,30%"
+          end: "50%,75%"
+      - waitForAnimationToEnd
+- tapOn: "Categoria.*"

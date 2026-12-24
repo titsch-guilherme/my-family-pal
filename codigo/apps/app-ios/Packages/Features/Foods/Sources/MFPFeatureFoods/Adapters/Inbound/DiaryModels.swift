@@ -58,7 +58,7 @@ public final class DiaryModel: FoodsCommandModel {
     /// Opens the diary of `memberId` (or the user) on `date` (or today); a later call only reloads after a change.
     public func load(memberId: String? = nil, date: DiaryDay? = nil) async {
         if let day {
-            if changes.version != seenVersion { seenVersion = changes.version; await fetch(day) }
+            if changes.version != seenVersion { seenVersion = changes.version; await fetch(day); rereadSoon() }
             return
         }
         asked = (memberId, date)
@@ -97,6 +97,11 @@ public final class DiaryModel: FoodsCommandModel {
 
     func refresh() async { if let d = day { await fetch(d) } }
 
+    private func rereadSoon() {
+        rereadTask?.cancel()
+        rereadTask = rereadLater(after: rereadDelay) { [weak self] in await self?.refresh() }
+    }
+
     private func fetch(_ d: Day) async {
         let result: Result<FoodDiary, Error>
         do { result = .success(try await useCases.day(d.context, member: d.memberId, date: d.date)) } catch { result = .failure(error) }
@@ -114,6 +119,7 @@ public final class DiaryModel: FoodsCommandModel {
         changes.changed()
         seenVersion = changes.version
         await refresh()
+        rereadSoon()
     }
 
     /// RF-ALI-DIARIO-006: "Comi o planejado" logs the menu's recipe with the member's portion; the Snackbar undoes it.

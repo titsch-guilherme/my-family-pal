@@ -98,9 +98,7 @@ onFlowComplete:
     visible: "Meta diária"
     timeout: 20000
 - assertVisible: "2.470"
-- assertVisible: "300 g"
-- assertVisible: "160 g"
-- assertVisible: "70 g"
+- assertVisible: ".*Carboidrato 300 g, Proteína 160 g, Gordura 70 g"
 - assertVisible: "Última alteração: .* · você"
 - assertVisible: "A meta é um ponto de partida e não substitui.*"
 
@@ -144,10 +142,8 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "2.000"
     timeout: 15000
-- assertVisible: "250 g"
-- assertVisible: "100 g"
-- assertVisible: "67 g"
-- assertVisible: "Carboidrato 50%, proteína 20%, gordura 30% das calorias"
+- assertVisible: ".*Carboidrato 250 g, Proteína 100 g, Gordura 67 g"
+- assertVisible: "Carboidrato 50%, proteína 20%, gordura 30% das calorias.*"
 
 # Mudar só as calorias mantém 50/20/30; voltar a Gramas mostra os gramas atuais (MACRO-009 C03 e C04).
 - tapOn: "Alterar a meta"
@@ -208,9 +204,7 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "1.800"
     timeout: 15000
-- assertVisible: "225 g"
-- assertVisible: "90 g"
-- assertVisible: "60 g"
+- assertVisible: ".*Carboidrato 225 g, Proteína 90 g, Gordura 60 g"
 
 # Histórico com cada versão, data, valores e quem alterou (MACRO-008 C01).
 - scrollUntilVisible:
@@ -410,7 +404,7 @@ onFlowComplete:
     visible: "Meta diária"
     timeout: 20000
 - extendedWaitUntil:
-    visible: "160 g"
+    visible: ".*Proteína 160 g.*"
     timeout: 15000
 - assertNotVisible: "kcal por dia"
 

@@ -40,11 +40,14 @@ private struct TargetsSplit: View {
     var body: some View {
         let s = splitOf(t)
         func g(_ v: Double?) -> String { v.map { "\(DiaryFmt.kcal($0)) g" } ?? "—" }
-        return MfpMacroSplit([
+        let rows = [
             MfpMacroSplitRow(.carbs, label: T.nutritionCarbs, percent: s.carbs, percentText: Fmt.percent(s.carbs), amount: g(t.carbsG)),
             MfpMacroSplitRow(.protein, label: T.nutritionProtein, percent: s.protein, percentText: Fmt.percent(s.protein), amount: g(t.proteinG)),
             MfpMacroSplitRow(.fat, label: T.nutritionFat, percent: s.fat, percentText: Fmt.percent(s.fat), amount: g(t.fatG)),
-        ], label: T.nutritionSplitLabel(String(s.carbs), String(s.protein), String(s.fat)))
+        ]
+        // The legend is drawn only: VoiceOver gets the grams of the target from the chart's label (DIV-1173).
+        let split = T.nutritionSplitLabel(String(s.carbs), String(s.protein), String(s.fat))
+        return MfpMacroSplit(rows, label: "\(split). \(rows.map { "\($0.label) \($0.amount)" }.joined(separator: ", "))")
     }
 }
 

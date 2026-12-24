@@ -228,6 +228,9 @@ public final class RecipeDetailModel: RecipesCommandModel {
     public var ingredient: RecipeIngredient?
     private var seenVersion: Int
     private var loaded = false
+    /// The second read after a change (tests await it) and its wait.
+    var rereadTask: Task<Void, Never>?
+    var rereadDelay: Duration = .seconds(1)
 
     public init(recipeId: String, useCases: RecipesUseCases, changes: RecipesChanges) {
         self.recipeId = recipeId
@@ -239,9 +242,17 @@ public final class RecipeDetailModel: RecipesCommandModel {
 
     public func load() async {
         if loaded && changes.version == seenVersion { return }
+        let changed = loaded
         loaded = true
         seenVersion = changes.version
         await refresh()
+        // Again after the projection had time to catch up, as the list does (eventual consistency).
+        guard changed else { return }
+        rereadTask?.cancel()
+        rereadTask = Task { [weak self, rereadDelay] in
+            try? await Task.sleep(for: rereadDelay)
+            if !Task.isCancelled { await self?.refresh() }
+        }
     }
 
     public func retry() async {

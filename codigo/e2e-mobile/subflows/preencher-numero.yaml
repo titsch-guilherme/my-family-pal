@@ -1,19 +1,46 @@
 appId: ${APP_ID}
 name: "preencher um campo com unidade"
 ---
-# O campo com unidade é achado pela descrição ("Proteína, g"). O número fica à direita: o toque é
-# depois dele, para o cursor ficar no fim e o valor antigo sair inteiro.
-# env: CAMPO (em regex) e VALOR (vazio só apaga).
+# O campo com unidade é achado pela descrição ("Proteína, g"), com o número alinhado à direita, antes da unidade.
+# No Android o toque é depois do número, para o cursor ficar no fim e o valor antigo sair inteiro. No iPhone o toque
+# duplo em cima do número o seleciona, e apagar tira a seleção.
+# env: CAMPO (em regex), VALOR (vazio só apaga) e LARGO ("sim" quando o campo ocupa a largura toda: no iPhone o número
+# fica mais perto da borda).
 - scrollUntilVisible:
     element: ${CAMPO}
     direction: DOWN
-- tapOn:
-    text: ${CAMPO}
-    point: "87%,50%"
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - tapOn:
+          text: ${CAMPO}
+          point: "87%,50%"
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - tapOn: ${CAMPO}
+- runFlow:
+    when:
+      platform: iOS
+      true: ${typeof LARGO === 'undefined'}
+    commands:
+      - doubleTapOn:
+          text: ${CAMPO}
+          point: "67%,50%"
+- runFlow:
+    when:
+      platform: iOS
+      true: ${typeof LARGO !== 'undefined'}
+    commands:
+      - doubleTapOn:
+          text: ${CAMPO}
+          point: "84%,50%"
 - eraseText: 10
 - runFlow:
     when:
       true: ${VALOR != ""}
     commands:
       - inputText: ${VALOR}
-- runFlow: fechar-teclado.yaml
+- runFlow: fechar-teclado-da-folha.yaml

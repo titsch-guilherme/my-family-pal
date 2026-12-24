@@ -34,4 +34,19 @@ import Testing
         let copy = try #require(await w.state().family.first { $0.fromBaseFoodId == "alimento-arroz-branco-cozido" })
         #expect(copy.measures.first?.baseAmount == 100)
     }
+
+    @Test("[RF-ALI-ALIMENTO-004] C01 Adicionar: a lista relê sozinha quando a projeção atrasa (DIV-1171)") func rfAliAlimento004C01ProjectionBehind() async throws {
+        let w = FoodsWorld(edit: { $0.family = [] })
+        let list = await w.list()
+        list.rereadDelay = .milliseconds(50)
+        let detail = await w.detail("alimento-iogurte-natural-integral")
+        let food = try #require(detail.content)
+        // The first read after the command still answers without the copy.
+        w.changes.changed(.addedToFamily(food.food.name))
+        await list.load()
+        #expect(list.state.value?.results.value?.family.isEmpty == true)
+        _ = try await w.useCases.addToFamily(food.context, food.food, measure: nil)
+        await list.rereadTask?.value
+        #expect(list.state.value?.results.value?.family.count == 1)
+    }
 }

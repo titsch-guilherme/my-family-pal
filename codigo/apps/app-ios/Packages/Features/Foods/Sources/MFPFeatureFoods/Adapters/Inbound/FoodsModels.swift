@@ -99,6 +99,15 @@ public final class FoodsFlow {
     public func pop() { _ = stack.popLast() }
 }
 
+/// The second read after a change, once the projection had time to catch up (eventual consistency, as on Android).
+@MainActor
+func rereadLater(after delay: Duration, _ reload: @escaping @MainActor () async -> Void) -> Task<Void, Never> {
+    Task { @MainActor in
+        try? await Task.sleep(for: delay)
+        if !Task.isCancelled { await reload() }
+    }
+}
+
 /// Shared runner of the catalog models: one command at a time, the failure kept for the view.
 @Observable @MainActor
 public class FoodsCommandModel {
@@ -106,6 +115,9 @@ public class FoodsCommandModel {
     public var error: ActionError?
     public let useCases: FoodsUseCases
     public let changes: FoodsChanges
+    /// The second read after a change (tests await it) and its wait.
+    var rereadTask: Task<Void, Never>?
+    var rereadDelay: Duration = .seconds(1)
 
     init(useCases: FoodsUseCases, changes: FoodsChanges) { self.useCases = useCases; self.changes = changes }
 
@@ -172,6 +184,9 @@ public final class FoodsListModel {
     public let changes: FoodsChanges
     /// Debounce of the typed search (RF-ALI-ALIMENTO-001); tests set 0.
     var debounce: Duration = .milliseconds(300)
+    /// The second read after a change (tests await it) and its wait.
+    var rereadTask: Task<Void, Never>?
+    var rereadDelay: Duration = .seconds(1)
 
     public init(useCases: FoodsUseCases, changes: FoodsChanges) {
         self.useCases = useCases; self.changes = changes; seenVersion = changes.version
@@ -181,13 +196,27 @@ public final class FoodsListModel {
 
     public func load() async {
         if let s = current {
-            if changes.version != seenVersion { seenVersion = changes.version; await search(s, debounced: false) }
+            if changes.version != seenVersion {
+                seenVersion = changes.version
+                await search(s, debounced: false)
+                rereadTask?.cancel()
+                rereadTask = rereadLater(after: rereadDelay) { [weak self] in await self?.reread() }
+            }
             return
         }
         await loadContext()
     }
 
     public func retry() async { if let s = current { await search(s, debounced: false) } else { await loadContext() } }
+
+    /// Same search again with the results kept on screen; a failure or more pages loaded meanwhile leave them as they are.
+    private func reread() async {
+        guard let s = current, let shown = s.results.value else { return }
+        guard let page = try? await useCases.search(s.context, text: s.text, category: s.category.isEmpty ? nil : s.category) else { return }
+        guard var now = current, now.text == s.text, now.category == s.category, now.results.value == shown else { return }
+        now.results = .ready(Results(items: page.items, nextCursor: page.nextCursor))
+        state = .ready(now)
+    }
 
     private func loadContext() async {
         state = .loading

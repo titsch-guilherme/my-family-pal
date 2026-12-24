@@ -44,13 +44,13 @@ enum Fmt {
     static func defaultMeasureName(_ value: String) -> String { kinds.contains(value) ? lower(measureKindName(value)) : value }
 
     /// "12 de nov" style short date of `createdAt`.
-    static func shortDate(_ iso: String) -> String {
+    static func shortDate(_ iso: String, timeZone: TimeZone = .current) -> String {
         let parser = ISO8601DateFormatter()
         parser.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
         guard let date = parser.date(from: iso) ?? ISO8601DateFormatter().date(from: iso) else { return iso }
         let f = DateFormatter()
         f.locale = locale
-        f.timeZone = TimeZone(identifier: "UTC")
+        f.timeZone = timeZone
         f.dateFormat = pt ? "d 'de' MMM" : "MMM d"
         return f.string(from: date).replacingOccurrences(of: ".", with: "")
     }

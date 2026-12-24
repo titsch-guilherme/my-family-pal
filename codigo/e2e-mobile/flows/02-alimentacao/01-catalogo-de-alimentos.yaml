@@ -3,10 +3,11 @@ name: "[RF-ALI-ALIMENTO-001][RF-ALI-ALIMENTO-003][RF-ALI-ALIMENTO-005][RF-ALI-AL
 tags:
   - 02-alimentacao
   - and
+  - ios
 onFlowComplete:
   - runScript: ../../scripts/limpeza.js
 ---
-# Jornada 01 — O catálogo de alimentos da família (módulo 02, Android). Caixa preta contra dev (ADR-0066): uma conta de
+# Jornada 01 — O catálogo de alimentos da família (módulo 02, Android e iPhone). Caixa preta contra dev (ADR-0066): uma conta de
 # teste vazia cria a família, busca no catálogo base (USDA, em inglês), lê um item verificado, adiciona-o à família,
 # cadastra alimentos próprios (por 100 g, por porção do rótulo, um líquido), acrescenta uma medida, filtra por categoria
 # e exclui um alimento. Nada é simulado. Porte da jornada web 02/01; usa "Yogurt, plain, nonfat" onde os cenários falam
@@ -131,17 +132,26 @@ onFlowComplete:
 - assertVisible: "Cadastrar alimento"
 
 # Macros acima de 100 g a cada 100 g são recusados com o limite (ALIMENTO-005 C03).
-- tapOn:
-    text: "Nome"
-    index: 1
+- runFlow:
+    file: ../../subflows/tocar-campo.yaml
+    env:
+      CAMPO: "Nome"
 - inputText: "Pão da padaria da esquina"
-- tapOn: "Carboidrato, g"
-- inputText: "80"
-- tapOn: "Proteína, g"
-- inputText: "30"
-- tapOn: "Gordura, g"
-- inputText: "3"
-- runFlow: ../../subflows/fechar-teclado.yaml
+- runFlow:
+    file: ../../subflows/preencher-numero.yaml
+    env:
+      CAMPO: "Carboidrato, g"
+      VALOR: "80"
+- runFlow:
+    file: ../../subflows/preencher-numero.yaml
+    env:
+      CAMPO: "Proteína, g"
+      VALOR: "30"
+- runFlow:
+    file: ../../subflows/preencher-numero.yaml
+    env:
+      CAMPO: "Gordura, g"
+      VALOR: "3"
 - scrollUntilVisible:
     element: "Salvar"
     direction: DOWN
@@ -153,27 +163,17 @@ onFlowComplete:
 
 # Cadastro válido sem calorias: o app calcula pelos macros, e a família vem antes do base na busca, sem selo
 # (ALIMENTO-005 C01, ALIMENTO-001 C01, ALIMENTO-015 C02); a categoria é escolhida no cadastro (ALIMENTO-012 C01).
-# Número alinhado à direita: o toque põe o cursor antes dele; as setas levam ao fim antes de apagar.
-- tapOn: "Carboidrato, g"
-- repeat:
-    times: 6
-    commands:
-      - pressKey: Remote Dpad Right
-- eraseText: 6
-- inputText: "50"
-# Número alinhado à direita: o toque põe o cursor antes dele; as setas levam ao fim antes de apagar.
-- tapOn: "Proteína, g"
-- repeat:
-    times: 6
-    commands:
-      - pressKey: Remote Dpad Right
-- eraseText: 6
-- inputText: "8"
-- runFlow: ../../subflows/fechar-teclado.yaml
-- scrollUntilVisible:
-    element: "Categoria.*"
-    direction: UP
-- tapOn: "Categoria.*"
+- runFlow:
+    file: ../../subflows/preencher-numero.yaml
+    env:
+      CAMPO: "Carboidrato, g"
+      VALOR: "50"
+- runFlow:
+    file: ../../subflows/preencher-numero.yaml
+    env:
+      CAMPO: "Proteína, g"
+      VALOR: "8"
+- runFlow: ../../subflows/abrir-categoria-do-alimento.yaml
 - tapOn: "Pães e panificados"
 - scrollUntilVisible:
     element: "Salvar"
@@ -221,9 +221,11 @@ onFlowComplete:
     timeout: 15000
 - tapOn: "Medida: .*"
 - tapOn: "fatia"
-- tapOn: "Equivale a, g"
-- inputText: "40"
-- runFlow: ../../subflows/fechar-teclado.yaml
+- runFlow:
+    file: ../../subflows/preencher-numero.yaml
+    env:
+      CAMPO: "Equivale a, g"
+      VALOR: "40"
 - tapOn: "Adicionar medida"
 - extendedWaitUntil:
     visible: "Medida adicionada."
@@ -243,21 +245,27 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Cadastrar alimento"
     timeout: 15000
-- tapOn:
-    text: "Nome"
-    index: 1
+- runFlow:
+    file: ../../subflows/tocar-campo.yaml
+    env:
+      CAMPO: "Nome"
 - inputText: "Filé de frango"
-- tapOn: "Carboidrato, g"
-- inputText: "0"
-- tapOn: "Proteína, g"
-- inputText: "23"
-- tapOn: "Gordura, g"
-- inputText: "2"
-- runFlow: ../../subflows/fechar-teclado.yaml
-- scrollUntilVisible:
-    element: "Categoria.*"
-    direction: UP
-- tapOn: "Categoria.*"
+- runFlow:
+    file: ../../subflows/preencher-numero.yaml
+    env:
+      CAMPO: "Carboidrato, g"
+      VALOR: "0"
+- runFlow:
+    file: ../../subflows/preencher-numero.yaml
+    env:
+      CAMPO: "Proteína, g"
+      VALOR: "23"
+- runFlow:
+    file: ../../subflows/preencher-numero.yaml
+    env:
+      CAMPO: "Gordura, g"
+      VALOR: "2"
+- runFlow: ../../subflows/abrir-categoria-do-alimento.yaml
 - scrollUntilVisible:
     element: "Aves"
     direction: DOWN
@@ -265,9 +273,12 @@ onFlowComplete:
 - scrollUntilVisible:
     element: "Sódio, mg"
     direction: DOWN
-- tapOn: "Sódio, mg"
-- inputText: "70"
-- runFlow: ../../subflows/fechar-teclado.yaml
+- runFlow:
+    file: ../../subflows/preencher-numero.yaml
+    env:
+      CAMPO: "Sódio, mg"
+      VALOR: "70"
+      LARGO: "sim"
 - scrollUntilVisible:
     element: "Salvar"
     direction: DOWN
@@ -304,17 +315,26 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Cadastrar alimento"
     timeout: 15000
-- tapOn:
-    text: "Nome"
-    index: 1
+- runFlow:
+    file: ../../subflows/tocar-campo.yaml
+    env:
+      CAMPO: "Nome"
 - inputText: "Suco de laranja integral"
-- tapOn: "Carboidrato, g"
-- inputText: "10"
-- tapOn: "Proteína, g"
-- inputText: "0,7"
-- tapOn: "Gordura, g"
-- inputText: "0,2"
-- runFlow: ../../subflows/fechar-teclado.yaml
+- runFlow:
+    file: ../../subflows/preencher-numero.yaml
+    env:
+      CAMPO: "Carboidrato, g"
+      VALOR: "10"
+- runFlow:
+    file: ../../subflows/preencher-numero.yaml
+    env:
+      CAMPO: "Proteína, g"
+      VALOR: "0,7"
+- runFlow:
+    file: ../../subflows/preencher-numero.yaml
+    env:
+      CAMPO: "Gordura, g"
+      VALOR: "0,2"
 - scrollUntilVisible:
     element: "Líquido \\(mL\\)"
     direction: DOWN
@@ -344,26 +364,43 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Cadastrar alimento"
     timeout: 15000
-- tapOn:
-    text: "Nome"
-    index: 1
+- runFlow:
+    file: ../../subflows/tocar-campo.yaml
+    env:
+      CAMPO: "Nome"
 - inputText: "Biscoito de aveia"
 - tapOn: "Por porção do rótulo"
-- tapOn: "Porção do rótulo, g"
-- inputText: "30"
-- tapOn:
-    text: "Nome da porção.*"
-    index: 1
+- runFlow:
+    file: ../../subflows/preencher-numero.yaml
+    env:
+      CAMPO: "Porção do rótulo, g"
+      VALOR: "30"
+      LARGO: "sim"
+- runFlow:
+    file: ../../subflows/tocar-campo.yaml
+    env:
+      CAMPO: "Nome da porção.*"
 - inputText: "3 biscoitos"
-- tapOn: "Calorias, kcal"
-- inputText: "135"
-- tapOn: "Carboidrato, g"
-- inputText: "20"
-- tapOn: "Proteína, g"
-- inputText: "3"
-- tapOn: "Gordura, g"
-- inputText: "5"
-- runFlow: ../../subflows/fechar-teclado.yaml
+- runFlow:
+    file: ../../subflows/preencher-numero.yaml
+    env:
+      CAMPO: "Calorias, kcal"
+      VALOR: "135"
+- runFlow:
+    file: ../../subflows/preencher-numero.yaml
+    env:
+      CAMPO: "Carboidrato, g"
+      VALOR: "20"
+- runFlow:
+    file: ../../subflows/preencher-numero.yaml
+    env:
+      CAMPO: "Proteína, g"
+      VALOR: "3"
+- runFlow:
+    file: ../../subflows/preencher-numero.yaml
+    env:
+      CAMPO: "Gordura, g"
+      VALOR: "5"
 - assertVisible: "O app guarda por 100 g \\(450 kcal\\) e cria a medida “3 biscoitos = 30 g”."
 - scrollUntilVisible:
     element: "Salvar"

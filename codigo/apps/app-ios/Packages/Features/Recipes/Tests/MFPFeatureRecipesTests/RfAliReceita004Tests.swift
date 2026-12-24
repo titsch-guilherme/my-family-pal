@@ -27,4 +27,18 @@ import Testing
         #expect(T.recipesInMenuEditNote(RFmt.weeksText(weeks))
             == "Esta receita está no cardápio de 7 a 13 de dezembro. Esse cardápio mantém os valores de quando ela entrou; gere de novo para usar a versão nova.")
     }
+
+    @Test("[RF-ALI-RECEITA-004] C01 Alterar ingrediente - o detalhe relê sozinho quando a projeção atrasa (DIV-1171)")
+    func rfAliReceita004C01ProjectionBehind() async throws {
+        let w = RecipesWorld()
+        let m = await w.detail()
+        m.rereadDelay = .milliseconds(50)
+        let c = try #require(m.content)
+        w.changes.changed()
+        await m.load()
+        #expect(m.content?.favorite == c.favorite)
+        try await w.useCases.setFavorite(c.context, c.recipe.recipeId, !c.favorite)
+        await m.rereadTask?.value
+        #expect(m.content?.favorite == !c.favorite)
+    }
 }

@@ -7,7 +7,7 @@ import com.myfamilypal.feature.foods.domain.Measure
 import java.math.RoundingMode
 import java.text.NumberFormat
 import java.time.Instant
-import java.time.ZoneOffset
+import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.util.Locale
 import kotlin.math.abs
@@ -52,10 +52,10 @@ internal object FoodsFormat {
 
     fun defaultMeasureName(value: String) = if (value in KINDS) lower(measureKindName(value)) else value
 
-    /** "12 de nov." style short date of `createdAt`. */
-    fun shortDate(iso: String): String = runCatching {
+    /** "12 de nov." style short date of an instant (`createdAt`, `changedAt`), on the user's calendar (DIV-1172). */
+    fun shortDate(iso: String, zone: ZoneId = ZoneId.systemDefault()): String = runCatching {
         val pattern = if (locale().language == "pt") "d 'de' MMM" else "MMM d"
-        DateTimeFormatter.ofPattern(pattern, locale()).format(Instant.parse(iso).atZone(ZoneOffset.UTC)).replace(".", "")
+        DateTimeFormatter.ofPattern(pattern, locale()).format(Instant.parse(iso).atZone(zone)).replace(".", "")
     }.getOrDefault(iso)
 
     /** Names joined as a sentence ("leite e ovo"; "milk and egg"). */

@@ -3,11 +3,11 @@ package com.myfamilypal.feature.foods.adapters.outbound
 import com.myfamilypal.core.common.MfpError
 import com.myfamilypal.core.common.MfpResult
 import com.myfamilypal.core.common.map
-import com.myfamilypal.core.contracts.CommandResult
 import com.myfamilypal.core.contracts.AddFoodMeasureBody
 import com.myfamilypal.core.contracts.AddFoodToFamilyCatalogBody
 import com.myfamilypal.core.contracts.BarcodeLookupDto
 import com.myfamilypal.core.contracts.CommandAck
+import com.myfamilypal.core.contracts.CommandResult
 import com.myfamilypal.core.contracts.CopyDiaryMealBody
 import com.myfamilypal.core.contracts.CreateFoodBody
 import com.myfamilypal.core.contracts.DiaryEntryDto
@@ -41,6 +41,7 @@ import com.myfamilypal.core.contracts.SetDietaryRestrictionsBody
 import com.myfamilypal.core.contracts.SetFavoriteItemBody
 import com.myfamilypal.core.contracts.SetFoodAllergensBody
 import com.myfamilypal.core.contracts.SetMemberMacroTargetsBody
+import com.myfamilypal.core.contracts.SetTargetsDto
 import com.myfamilypal.core.contracts.TargetsDto
 import com.myfamilypal.core.contracts.UpdateDiaryEntryBody
 import com.myfamilypal.core.contracts.UpdateFoodBody
@@ -83,6 +84,7 @@ import com.myfamilypal.feature.foods.domain.TargetsOrigin
 import java.time.LocalDate
 import javax.inject.Inject
 import javax.inject.Singleton
+import kotlinx.serialization.json.JsonPrimitive
 
 /**
  * HTTP adapter of [FoodsGateway] over `:core:networking`: servico-alimentacao (slug nutrition); the family and the role
@@ -201,7 +203,15 @@ class HttpFoodsGateway @Inject constructor(private val api: ApiClient) : FoodsGa
     }
 
     override suspend fun setMemberMacroTargets(familyId: String, memberId: String, targets: TargetsInput): MfpResult<Unit> {
-        val dto = TargetsDto(targets.kcal, targets.proteinG, targets.carbsG, targets.fatG, if (targets.percentMode) "percent" else "grams", targets.percent?.let { PercentDto(it.carbs, it.protein, it.fat) }, targets.origin?.wire)
+        val dto = SetTargetsDto(
+            proteinG = JsonPrimitive(targets.proteinG),
+            carbsG = JsonPrimitive(targets.carbsG),
+            fatG = JsonPrimitive(targets.fatG),
+            mode = if (targets.percentMode) "percent" else "grams",
+            kcal = targets.kcal,
+            percent = targets.percent?.let { PercentDto(it.carbs, it.protein, it.fat) },
+            origin = targets.origin?.wire,
+        )
         return api.command<SetMemberMacroTargetsBody, CommandAck>(N.setMemberMacroTargets, SetMemberMacroTargetsBody(familyId, memberId, dto)).map { }
     }
 

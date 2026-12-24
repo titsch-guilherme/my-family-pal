@@ -3,6 +3,8 @@ package com.myfamilypal.core.contracts
 import kotlinx.serialization.EncodeDefault
 import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.json.JsonNull
+import kotlinx.serialization.json.JsonPrimitive
 
 // Contracts of servico-alimentacao (`codigo/contratos/nutrition`, v1): foods, diary, targets, restrictions, recipes
 // and the weekly menu. Written by hand from the schemas until generation (ADR-0018). Enums stay as open Strings.
@@ -171,7 +173,24 @@ data class QuickItemDto(
 
 @Serializable data class TargetsHistoryItemDto(val targets: TargetsDto, val changedBy: String = "", val changedAt: String = "")
 @Serializable data class MemberTargetsDto(val targets: TargetsDto? = null, val staleSuggestion: Boolean = false, val history: List<TargetsHistoryItemDto>? = null)
-@Serializable data class SetMemberMacroTargetsBody(val familyId: String, val memberId: String, val targets: TargetsDto)
+
+/**
+ * The target CMD-SetMemberMacroTargets receives. The three macros and the mode are required: a macro left blank goes as
+ * `null` ([JsonNull]), and a target in grams says so, instead of being left out of the body (DIV-1170).
+ */
+@Serializable
+data class SetTargetsDto(
+    val proteinG: JsonPrimitive,
+    val carbsG: JsonPrimitive,
+    val fatG: JsonPrimitive,
+    /** `grams` | `percent` */
+    val mode: String,
+    val kcal: Double? = null,
+    val percent: PercentDto? = null,
+    val origin: String? = null,
+)
+
+@Serializable data class SetMemberMacroTargetsBody(val familyId: String, val memberId: String, val targets: SetTargetsDto)
 @Serializable data class MemberRefNutritionBody(val familyId: String, val memberId: String)
 
 @Serializable data class DietaryRestrictionsDto(val diet: String? = null, val restrictions: List<String> = emptyList(), val excludedAllergens: List<String> = emptyList())
