@@ -293,7 +293,7 @@ Decisões adiadas (ainda sem decisão) ficam em [`09-memoria-multi-sessao/deciso
 | DEC-1151 | O responsável muda os padrões do dependente no perfil dele | Rodadas r34 do 03 e r32 do 01; SAU-P-31, PQ-1151; telas Dependente, FamiliaAdaptativa e Preferencias |
 | DEC-1185 | A marcação "No cardápio" é um registro da família à parte do alimento | `CMD-SetFoodMenuMeals`, `QRY-GetFood`, `QRY-GetWeeklyMenu`, `QRY-GetFoodDiary`; RF-ALI-ALIMENTO-019; RN-ALI-ALIMENTO-021 |
 
-## Decisões de implementação temporárias abertas (68)
+## Decisões de implementação temporárias abertas (69)
 
 Saem para o arquivo quando o gatilho é atingido (`decisoes.py arquivar`).
 
@@ -367,6 +367,7 @@ Saem para o arquivo quando o gatilho é atingido (`decisoes.py arquivar`).
 | DEC-1012 | o domínio próprio `auth.admin` | O pool dos operadores começa só em dev e com o domínio de prefixo do Cognito |
 | DEC-1014 | `RF-BKO-AUDIT-003` | A trilha do backoffice começa numa tabela da conta do ambiente |
 | DEC-1019 | o código dos RFs citados entrar com as provas | Exceção do portão de código só para o PR 437 (pacote do módulo 05). |
+| DEC-1152 | o código do RF-SAU-TREINO-019 entrar com as provas | Exceção do portão de código só para o PR 443 (padrões de série do treino). |
 
 ## ADRs aprovados e propostos (80)
 
