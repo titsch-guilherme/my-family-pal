@@ -114,6 +114,16 @@ import Testing
         #expect(!s.exercises[i].sets[0].record)
         #expect(s.exercises[i].currentSetIndex == 1 && s.exercises[i].sets[1].value.loadKg == nil)
     }
+
+    @Test("[RF-SAU-EXECUCAO-005] C03 Trocar o exercício adicionado hoje: continua como adicionado")
+    func swapOfAnAddedExerciseStaysAdded() async throws {
+        let w = await World()
+        var s = try await w.start("w-pull1")
+        SessionRules.addExercise(&s, ex("barbell-bent-over-row"), id: "novo", history: nil)
+        SessionRules.swap(&s, to: ex("one-arm-dumbbell-row"), history: nil)
+        #expect(s.current?.id == "novo" && s.current?.exercise.id == "one-arm-dumbbell-row")
+        #expect(s.current?.addedToday == true && s.current?.swappedFrom == nil)
+    }
 }
 
 /// Ir, trocar, adicionar e pular na tela da execução (mockado: SessionModel sobre os repositórios em memória).

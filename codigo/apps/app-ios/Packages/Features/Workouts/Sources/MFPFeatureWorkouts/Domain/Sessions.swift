@@ -390,7 +390,9 @@ public enum SessionRules {
                                                  supersetId: ex.supersetId), to: exercise)
         var swapped = sessionExercise(id: ex.id, item: item, history: history ?? [])
         if history == nil { swapped.historyRead = false }
-        swapped.swappedFrom = original.id == exercise.id ? nil : original
+        // O que entrou hoje continua "adicionado hoje": não havia outro no treino para dizer de onde veio.
+        swapped.addedToday = ex.addedToday
+        swapped.swappedFrom = ex.addedToday || original.id == exercise.id ? nil : original
         swapped.note = ex.note
         swapped.restChanged = ex.restChanged
         for i in ex.sets.indices where ex.sets[i].done && swapped.sets.indices.contains(i) {
