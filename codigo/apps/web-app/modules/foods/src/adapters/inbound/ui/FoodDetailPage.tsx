@@ -15,7 +15,7 @@ import { amount, categoryName, measureName, menuGroupName, num, scaleKcal, short
 import { EditIcon, LeafIcon, MeasureIcon, MoreIcon, TrashIcon } from './icons.tsx';
 import { t } from './texts.ts';
 import { commandErrorText } from './error-text.ts';
-import { errorCode, useFood, useFoodAction, useFoodsContext } from './use-foods.ts';
+import { errorCode, foodsKeys, useFood, useFoodAction, useFoodsContext } from './use-foods.ts';
 import { useFoodUnits } from './food-units.ts';
 
 export const foodPaths = {
@@ -86,7 +86,7 @@ export function FoodDetailPage() {
     const done = await action.run(async () => {
       await gateway.deleteFood(familyId, f.foodId);
       return true;
-    });
+    }, foodsKeys.food(familyId, foodId));
     if (done) {
       setConfirmDelete(false);
       snackbar({ text: t.foods.deleted });
