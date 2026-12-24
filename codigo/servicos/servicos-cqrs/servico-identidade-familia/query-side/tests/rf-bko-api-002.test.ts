@@ -5,6 +5,7 @@ import AdminSearchAccounts from '@mfp/contracts/family/admin/queries/AdminSearch
 import { queryOperation } from '@mfp/admin-kit';
 import { DEV_CLAIMS_HEADER, LOCAL_WEB_CLIENT, MemoryAuditWriter, MemoryConfirmationStore, devClaims, headerClaims, localOperatorAccounts } from '@mfp/admin-kit/local';
 import { ulid } from '@mfp/service-kit';
+import { InMemoryExports } from '@mfp/service-kit/local';
 import { describe, expect, it } from 'vitest';
 import { buildAdminApp } from '../src/main/admin-app.ts';
 import { PEOPLE, makeHarness, queryUrl, testConfig } from './helpers.ts';
@@ -22,6 +23,7 @@ const setup = async () => {
     {
       config: { ...testConfig, logLevel: 'info' },
       directory: h.views,
+      exports: new InMemoryExports(),
       devices: {},
       admin: { claims: headerClaims, operators: localOperatorAccounts, channels: { [LOCAL_WEB_CLIENT]: 'web' }, confirmations: new MemoryConfirmationStore(), trail, clock, ids: { next: () => ulid() } },
     },

@@ -57,6 +57,14 @@ export interface FamilyView {
   readonly invites: ReadonlyArray<InviteView>;
 }
 
+export interface DataExportView {
+  readonly exportId: string;
+  readonly exportedAt: string;
+  readonly number: string;
+  readonly receivedAt: string;
+  readonly dueAt?: string | undefined;
+}
+
 export interface UserView {
   readonly userId: string;
   readonly email: string;
@@ -76,6 +84,8 @@ export interface UserView {
   readonly preferences?: PreferencesView | undefined;
   /** An operator ended every session open until then (RF-BKO-ACAO-003). */
   readonly sessionsEndedAt?: string | undefined;
+  /** Copies of the data the holder asked for (RF-BKO-ACAO-007). */
+  readonly dataExports?: ReadonlyArray<DataExportView> | undefined;
   readonly version: number;
 }
 

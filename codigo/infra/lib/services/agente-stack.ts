@@ -20,7 +20,7 @@ import { retainInProd } from '../removal.ts';
 import { BY_UPDATED_AT, SERVICE } from './agente-data-stack.ts';
 import { assistantDashboard } from './assistant-dashboard.ts';
 import { assistantModel } from './assistant-model.ts';
-import { accountErasure, pseudonymSecretAccess, serviceFunctions } from './cqrs-service.ts';
+import { accountErasure, dataExport, pseudonymSecretAccess, serviceFunctions } from './cqrs-service.ts';
 
 export interface AgenteStackProps extends StackProps {
   readonly key: kms.IKey;
@@ -33,6 +33,8 @@ export interface AgenteStackProps extends StackProps {
   readonly apiBaseUrl: string;
   readonly bus: events.IEventBus;
   readonly alarms: AlarmTarget;
+  /** Where the copies of the data of a person go; an environment without the backoffice makes none. */
+  readonly exports?: s3.IBucket | undefined;
   readonly version: string;
   readonly settings: NonNullable<EnvConfig['assistant']>;
 }
@@ -132,6 +134,11 @@ export class AgenteStack extends Stack {
     props.key.grantEncryptDecrypt(erasure);
     pseudonym.grantRead(erasure);
     accountErasure(this, prefix, erasure, { bus: props.bus, alarms: props.alarms, service: SERVICE });
+
+    if (props.exports) {
+      const personalData = fn('DataExport', agentDist('data-export'), 'index.handler', { TABLE_NAME: props.table.tableName, SHARED_TABLE_NAME: props.sharedTable.tableName, ...pseudonym.variables }, 60);
+      dataExport(this, prefix, personalData, { bus: props.bus, alarms: props.alarms, service: SERVICE, exports: props.exports, key: props.key, tables: [props.table.tableArn, `${props.table.tableArn}/index/${BY_UPDATED_AT}`], pseudonym });
+    }
 
     const accessLogs = new logs.LogGroup(this, 'AccessLogs', {
       logGroupName: `/mfp/${config.name}/agent/access`,

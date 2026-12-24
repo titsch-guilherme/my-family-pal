@@ -1,6 +1,8 @@
 import { createAdminApi, type AdminApiOptions } from '@mfp/admin-kit';
 import { createServiceApp, type ServiceApp } from '@mfp/service-kit';
+import type { ExportFiles } from '@mfp/service-kit/data-export';
 import { registerAdminQueries } from '../adapters/inbound/http/admin-routes.ts';
+import { createAdminDataExport } from '../application/admin-data-export.ts';
 import { createAdminRecords, type Device } from '../application/admin-records.ts';
 import { createAdminSearch } from '../application/admin-search.ts';
 import type { AccountDirectory } from '../ports/read-model.ts';
@@ -11,13 +13,14 @@ import type { Config } from './config.ts';
 export interface AdminContainer {
   readonly config: Pick<Config, 'env' | 'version' | 'logLevel' | 'pseudonymSecret'>;
   readonly directory: AccountDirectory;
+  readonly exports: ExportFiles;
   /** Kind of device of each app client of the families' user pool. */
   readonly devices: Readonly<Record<string, Device>>;
   readonly admin: Omit<AdminApiOptions, 'slug' | 'major'>;
 }
 
 /** App of the operators, apart from the families' one: another sign-in, another function (ADR-0061). */
-export const buildAdminApp = ({ config, directory, devices, admin }: AdminContainer, extras: AppExtras = {}): ServiceApp => {
+export const buildAdminApp = ({ config, directory, exports, devices, admin }: AdminContainer, extras: AppExtras = {}): ServiceApp => {
   const app = createServiceApp({
     service: `${SERVICE_NAME}-admin-query`,
     side: 'query',
@@ -31,6 +34,7 @@ export const buildAdminApp = ({ config, directory, devices, admin }: AdminContai
   registerAdminQueries(createAdminApi(app, { slug: SERVICE_SLUG, major: API_MAJOR, ...admin }), {
     search: createAdminSearch(directory),
     records: createAdminRecords(directory, admin.clock, devices),
+    dataExport: createAdminDataExport(exports, admin.clock),
   });
   return app;
 };

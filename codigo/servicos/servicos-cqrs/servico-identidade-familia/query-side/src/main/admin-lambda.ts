@@ -2,6 +2,7 @@ import awsLambdaFastify from '@fastify/aws-lambda';
 import { authorizerClaims } from '@mfp/admin-kit';
 import { awsAdminOptions, operatorEnvironment } from '@mfp/admin-kit/aws';
 import { LAMBDA_OPTIONS, ulid } from '@mfp/service-kit';
+import { S3Exports } from '@mfp/service-kit/data-export/aws';
 import { resolveSecretVariables } from '@mfp/service-kit/secrets';
 import { createDocumentClient } from '../adapters/outbound/dynamodb/document-client.ts';
 import { DynamoReadModel } from '../adapters/outbound/dynamodb/dynamo-read-model.ts';
@@ -12,12 +13,13 @@ import { loadConfig } from './config.ts';
 // Lambda entry point of the management queries, on the API of the backoffice.
 const variables = await resolveSecretVariables(process.env);
 const config = loadConfig(variables);
-const { APP_CLIENTS } = variables;
-if (!config.tableName || !APP_CLIENTS) throw new Error('TABLE_NAME and APP_CLIENTS are required by the management queries.');
+const { APP_CLIENTS, EXPORT_BUCKET } = variables;
+if (!config.tableName || !APP_CLIENTS || !EXPORT_BUCKET) throw new Error('TABLE_NAME, APP_CLIENTS and EXPORT_BUCKET are required by the management queries.');
 
 const app = buildAdminApp({
   config,
   directory: new DynamoReadModel(createDocumentClient(), config.tableName),
+  exports: new S3Exports(EXPORT_BUCKET),
   devices: JSON.parse(APP_CLIENTS) as Record<string, Device>,
   admin: {
     ...awsAdminOptions(operatorEnvironment(variables)),

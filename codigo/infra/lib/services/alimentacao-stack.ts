@@ -10,11 +10,12 @@ import type * as dynamodb from 'aws-cdk-lib/aws-dynamodb';
 import * as events from 'aws-cdk-lib/aws-events';
 import * as targets from 'aws-cdk-lib/aws-events-targets';
 import type * as kms from 'aws-cdk-lib/aws-kms';
+import type * as s3 from 'aws-cdk-lib/aws-s3';
 import type { Construct } from 'constructs';
 import type { EnvConfig } from '../../envs/_schema.ts';
 import { serviceDist } from '../paths.ts';
 import { SERVICE } from './alimentacao-data-stack.ts';
-import { eventSource, outboxRelay, projectorQueue, pseudonymSecretAccess, serviceAlarms, serviceFunctions, serviceRoutes } from './cqrs-service.ts';
+import { dataExport, eventSource, outboxRelay, projectorQueue, pseudonymSecretAccess, serviceAlarms, serviceFunctions, serviceRoutes } from './cqrs-service.ts';
 import { managementFunctions, type ManagementAccess } from './management-access.ts';
 import type { AlarmTarget } from '../observability/alarms.ts';
 
@@ -30,6 +31,8 @@ export interface AlimentacaoStackProps extends StackProps {
   readonly alarms: AlarmTarget;
   /** Management API of the operators; an environment without the backoffice has none. */
   readonly management?: ManagementAccess | undefined;
+  /** Where the copies of the data of a person go; an environment without the backoffice makes none. */
+  readonly exports?: s3.IBucket | undefined;
 }
 
 const SLUG = 'nutrition';
@@ -107,6 +110,15 @@ export class AlimentacaoStack extends Stack {
 
     // Minimum alarms of the service (ADR-0011; alertas-e-slos §2).
     serviceAlarms(this, props.alarms, SERVICE, { dlq, outboxDlq });
+
+    if (props.exports) {
+      const personalData = fn('DataExport', serviceDist(SERVICE, 'command-side', 'data-export'), 'index.handler', {
+        TABLE_NAME: props.writeTable.tableName,
+        READ_TABLE_NAME: props.readTable.tableName,
+        ...pseudonym.variables,
+      }, 60);
+      dataExport(this, prefix, personalData, { bus: props.bus, alarms: props.alarms, service: SERVICE, exports: props.exports, key: props.key, tables: [props.writeTable.tableArn, props.readTable.tableArn], pseudonym });
+    }
 
     // Routes (ADR-0018 paths), all behind the JWT authorizer.
     serviceRoutes({ api: props.api, authorizer: props.authorizer, slug: SLUG, command, query });

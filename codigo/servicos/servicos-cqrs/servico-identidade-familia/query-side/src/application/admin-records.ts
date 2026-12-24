@@ -1,6 +1,7 @@
 import { NotFoundError } from '@mfp/service-kit/errors';
 import { inviteState, type BlockView, type FamilyView, type UserView } from '../domain/views.ts';
 import type { AccountDirectory } from '../ports/read-model.ts';
+import { isExportGone } from './admin-data-export.ts';
 import { earliest, lastAccess, statusOf } from './admin-search.ts';
 import type { Clock } from './queries.ts';
 
@@ -53,7 +54,9 @@ export const createAdminRecords = (directory: AccountDirectory, clock: Clock, de
           return device && lastUsedAt >= signedInSince && lastUsedAt > (user.sessionsEndedAt ?? '') ? [{ device, lastUsedAt }] : [];
         })
         .sort((a, b) => b.lastUsedAt.localeCompare(a.lastUsedAt)),
-      openPrivacyRequests: [],
+      openPrivacyRequests: (user.dataExports ?? [])
+        .filter(({ exportedAt }) => !isExportGone(exportedAt, clock.now()))
+        .map(({ number, receivedAt, dueAt, exportId }) => ({ number, receivedAt, ...(dueAt ? { dueAt } : {}), exportId })),
     };
   },
 

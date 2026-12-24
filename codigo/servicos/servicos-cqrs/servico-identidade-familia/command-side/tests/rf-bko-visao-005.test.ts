@@ -2,7 +2,7 @@
 import { DEV_CLAIMS_HEADER, LOCAL_WEB_CLIENT, MemoryAuditWriter, MemoryConfirmationStore, devClaims, headerClaims, localOperatorAccounts } from '@mfp/admin-kit/local';
 import { Headers } from '@mfp/contracts';
 import { DuplicateRequestError } from '@mfp/service-kit/errors';
-import { InMemoryIdempotencyStore } from '@mfp/service-kit/local';
+import { InMemoryExports, InMemoryIdempotencyStore } from '@mfp/service-kit/local';
 import { describe, expect, it } from 'vitest';
 import { DynamoRevealStore } from '../src/adapters/outbound/dynamodb/dynamo-reveal-store.ts';
 import type { RevealCommit } from '../src/ports/reveal-store.ts';
@@ -25,6 +25,7 @@ const setup = async () => {
       repo: h.repo,
       sessions: { endSessions: async () => {} },
       accesses: { listAccesses: async () => [] },
+      exports: new InMemoryExports(),
       reveals: { save: async (commit) => void saved.push(commit) },
       idempotencyStore: new InMemoryIdempotencyStore(),
       admin: { claims: headerClaims, operators: localOperatorAccounts, channels: { [LOCAL_WEB_CLIENT]: 'web' }, confirmations: new MemoryConfirmationStore(), trail, clock, ids: { next: () => `01ADMIN${++seq}` } },
