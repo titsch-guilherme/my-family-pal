@@ -8,7 +8,7 @@ import type { ChatRole } from '../../../domain/suggestions.ts';
 import type { AssistantTool, CommandSender, ToolCatalog, ToolContext, ToolOutcome } from '../../../ports/tools.ts';
 import { CATALOG_VERSION, TOOL_DEFINITIONS } from './catalog.generated.ts';
 import { CONFIRMATIONS, leaveFamily } from './confirmations.ts';
-import { MAX_VALUE, textOf } from './labels.ts';
+import { fitted, textOf } from './labels.ts';
 import { PROPOSALS } from './proposals.ts';
 import { isRefusal, reading, type Refusal } from './reads.ts';
 import { RESULTS, resultCard, unmetIn } from './results.ts';
@@ -109,7 +109,7 @@ const direct = (definition: ToolDefinition, services: ServiceClient): Pick<Assis
     const command = await reading(services, context, (read) => describe(args, context, read));
     if (isRefusal(command) || 'toConfirm' in command) return command;
     const { title, value, record, target } = command;
-    return { command, body: { ...bodyOf(definition, context, args), ...(definition.newIdParam ? { [definition.newIdParam]: randomUUID() } : {}), ...command.added }, step: { line: `${textOf(title, context.locale)}: ${value}`.slice(0, MAX_VALUE), ...(record ? { record } : {}), ...(target ? { target } : {}) } };
+    return { command, body: { ...bodyOf(definition, context, args), ...(definition.newIdParam ? { [definition.newIdParam]: randomUUID() } : {}), ...command.added }, step: { line: fitted(`${textOf(title, context.locale)}: ${value}`), ...(record ? { record } : {}), ...(target ? { target } : {}) } };
   };
   const propose = CONFIRMATIONS[operation] ? proposal(definition, services) : undefined;
   return {
@@ -137,7 +137,7 @@ const direct = (definition: ToolDefinition, services: ServiceClient): Pick<Assis
         if ('toConfirm' in found) return { state: 'failed' };
         if (isRefusal(found)) return outcomeOf(found);
         const { command, body, step } = found;
-        const summary = { level: 'simple', titleKey: command.title, details: [{ labelKey: 'assistant.confirm.label.change', value: command.value.slice(0, MAX_VALUE) }], confirmLabelKey: 'assistant.confirm.confirm' } as const;
+        const summary = { level: 'simple', titleKey: command.title, details: [{ labelKey: 'assistant.confirm.label.change', value: fitted(command.value) }], confirmLabelKey: 'assistant.confirm.confirm' } as const;
         return { state: 'to_confirm', draft: { step: { tool: name, command: { service, name: operation, body }, level: 'simple', ...step }, summary } };
       }),
   };

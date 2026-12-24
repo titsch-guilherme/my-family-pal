@@ -1,7 +1,7 @@
 import type { ProposalContent } from '../../../domain/pending-action.ts';
 import type { Locale } from '../../../domain/message-request.ts';
 import type { ToolContext } from '../../../ports/tools.ts';
-import { joined, mealLabel, numberLabel, portionLabel, textOf, type Meal } from './labels.ts';
+import { fitted, joined, mealLabel, numberLabel, portionLabel, textOf, type Meal } from './labels.ts';
 import { MAX_TITLE, NONE, macrosOf, measuredFood, plus, tenth, type Values } from './portions.ts';
 import type { DescribeProposal } from './proposals.ts';
 import { invalid, isRefusal, type Read, type Refusal } from './reads.ts';
@@ -56,14 +56,14 @@ const linesOf = (text: string): string[] =>
         line = word;
       } else line = next;
     }
-    return line ? [...lines, line.slice(0, MAX_LINE)] : lines;
+    return line ? [...lines, fitted(line, MAX_LINE)] : lines;
   });
 
 /** "Almoço e jantar". */
 const mealsLabel = (meals: readonly Meal[], locale: Locale): string =>
   new Intl.ListFormat(locale).format(meals.map((meal, index) => (index === 0 ? mealLabel(meal, locale) : mealLabel(meal, locale).toLocaleLowerCase(locale))));
 
-/** A recipe the person already has in writing, with its ingredients linked to the catalogs (RF-IA-RECEITA-001). */
+/** A recipe the person already has in writing, with its ingredients linked to the catalogs. */
 export const proposeRecipe: DescribeProposal = async (args, context, read) => {
   const { locale } = context;
   const { name, servings, prepMinutes, meals, ingredients, instructions } = args as unknown as AskedRecipe;

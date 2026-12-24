@@ -75,8 +75,7 @@ const workoutIdsOf = async (read: Read, memberId: string, nextToken?: string): P
 };
 
 /** It leaves the workouts of everyone. One that has nothing else is solved first, which the service would only say after the touch. */
-export const deleteCustomExercise = card(async (read, { exerciseId }, { member }) => {
-  if (member.role === 'dependent') return { state: 'refused', status: 403 };
+export const deleteCustomExercise = card(async (read, { exerciseId }) => {
   const exercise = await familyExercise(read, exerciseId);
   if (isRefusal(exercise)) return exercise;
   const { items } = await read<{ items: readonly Member[] }>('family', 'ListFamilyMembers');

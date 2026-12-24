@@ -314,6 +314,9 @@ const commandContract = (service: string, name: string): CommandContract => JSON
 /** Members with a dependent account are named in the authorization of what they can use. Extra layer: the service decides. */
 const adultsOnly = (authorization: string): boolean => !/^self$|dependent com conta|qualquer membro|^membro da família/.test(authorization);
 
+/** The card counts the workouts of the whole family, which a dependent cannot read: they delete the ones they created on the screen. */
+const ONLY_FOR_ADULTS = new Set(['DeleteCustomExercise']);
+
 /** What a guardian can also do for a dependent stays with every adult: the service looks at who the target is (DIV-015). */
 const adminsOnly = (authorization: string): boolean => authorization.startsWith('admin') && !authorization.includes('guardian');
 
@@ -341,7 +344,7 @@ const toolsOf = (service: string, kind: 'query' | 'command', contract: Omit<Cont
       operation: contract.title,
       description,
       ...(confirmation === 'none' ? {} : { confirmation }),
-      adultsOnly: adultsOnly(contract['x-contract'].authorization),
+      adultsOnly: ONLY_FOR_ADULTS.has(contract.title) || adultsOnly(contract['x-contract'].authorization),
       ...(adminsOnly(contract['x-contract'].authorization) ? { adminsOnly: true } : {}),
       systemParams: names.filter((name) => name === 'familyId' || name === 'locale'),
       ...(fixedParams ? { fixedParams } : {}),
@@ -387,7 +390,7 @@ const contractsIn = <T>(folder: string): T[] =>
 /** The contracts cite the requirements behind a rule; for the model, those ids are noise it pays for on every turn. */
 const withoutCitations = (key: string, value: unknown): unknown =>
   key === 'description' && typeof value === 'string'
-    ? value.replace(/nomes em R[FN]-[A-Z]+-[A-Z]+-\d+: /g, '').replace(/ \((?:(?:RF|RN)-[A-Z]+-[A-Z]+|ADR|DEC)-\d+(?: [C§]\d+)?\)/g, '')
+    ? value.replace(/nomes em R[FN]-[A-Z]+-[A-Z]+-\d+: /g, '').replace(/(?:; | — )R[FN]-[A-Z]+-[A-Z]+-\d+/g, '').replace(/ \((?:(?:(?:RF|RN)-[A-Z]+-[A-Z]+|[A-Z]+(?:-P)?)-\d+(?: [C§]\d+)?(?:, )?)+\)/g, '')
     : value;
 
 export const generate = (): string => {

@@ -1,7 +1,7 @@
 import type { ConfirmationSummary } from '../../../domain/pending-action.ts';
 import type { Locale } from '../../../domain/message-request.ts';
 import type { ToolContext } from '../../../ports/tools.ts';
-import { MAX_VALUE, textOf, type Params, type TextKey } from './labels.ts';
+import { fitted, textOf, type Params, type TextKey } from './labels.ts';
 import { isRefusal, reading, type Read, type Refusal } from './reads.ts';
 import type { ServiceClient } from './service-client.ts';
 
@@ -47,7 +47,7 @@ export type Describe = (services: ServiceClient, context: ToolContext, args: Arg
 
 /** The titles are questions in the dialogs of the screens. */
 const lineOf = (title: TextKey, params: Params | undefined, note: string | undefined, locale: Locale): string =>
-  [textOf(title, locale, params).replace(/\?$/, ''), ...(note ? [note] : [])].join(': ').slice(0, MAX_VALUE);
+  fitted([textOf(title, locale, params).replace(/\?$/, ''), ...(note ? [note] : [])].join(': '));
 
 const cardOf = ({ title, params, details, confirm, irreversible, target, note, recorded, level, accepted, requests }: Card, locale: Locale): Described => ({
   summary: {
@@ -55,7 +55,7 @@ const cardOf = ({ title, params, details, confirm, irreversible, target, note, r
     ...(params ? { titleParams: params } : {}),
     details: details.map(([label, content]) => ({
       labelKey: `assistant.confirm.label.${label}`,
-      value: typeof content === 'string' ? content.slice(0, MAX_VALUE) : textOf(content.text, locale, content.params ?? params, content.item),
+      value: typeof content === 'string' ? fitted(content) : textOf(content.text, locale, content.params ?? params, content.item),
     })),
     ...(irreversible ? { consequenceKey: 'assistant.confirm.irreversible' } : {}),
     confirmLabelKey: confirm ?? 'assistant.confirm.confirm',

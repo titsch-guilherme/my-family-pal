@@ -96,7 +96,7 @@ export const updateWorkout: DescribeDirect = async (args, context, read) => {
 
 const planned = (args: Args) => args.plan as { readonly name: string; readonly model: 'weekly' | 'cycle'; readonly days?: readonly Position[]; readonly cycle?: readonly Position[] };
 
-/** Workouts that already exist, in the days of a plan, which becomes the active one (RF-SAU-TREINO-006 has the rules). */
+/** Workouts that already exist, in the days of a plan, which becomes the active one. */
 export const setWorkoutPlan: DescribeDirect = async (args, context, read) => {
   const { locale } = context;
   const memberId = String(args.memberId);
