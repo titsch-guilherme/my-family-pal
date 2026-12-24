@@ -1,0 +1,225 @@
+// Occurrences of a task (ADR-0087): pure functions of the series, the marks, the day shown and the client's today. No
+// process writes "pending", "not done" or "blank"; they come out of here on every read, so two devices in different
+// zones may see different days at the same moment, each one right (RN-TAR-CHORE-009).
+import { addDays, daysBetween, shiftTime } from './dates.ts';
+import { occurrenceKey, OPEN, parseKey } from './keys.ts';
+import type { ChainLink, DayPart, FamilyDirectory, TaskMark, TaskSeries } from './model.ts';
+import { Cycles, type Cycle } from './recurrence.ts';
+
+/** Marks can be corrected in the last 7 days (RN-TAR-QUADRO-011). */
+export const CORRECTION_DAYS = 7;
+export const ROTATION = 'rotation';
+
+export type OccurrenceState = 'todo' | 'pending' | 'done' | 'skipped' | 'notDone' | 'blank';
+
+export interface Occurrence {
+  readonly key: string;
+  readonly series: TaskSeries;
+  /** Planned date; `null` in a chore without a date. */
+  readonly date: string | null;
+  /** Owner; `null` when the chore is for anyone. */
+  readonly memberId: string | null;
+  readonly dayPart: DayPart | null;
+  /** The next cycle starts on this date and closes this one (RN-TAR-CHORE-008); `null` when nothing does. */
+  readonly closesOn: string | null;
+  /** The occurrence before this one, for the same slot. */
+  readonly previousKey: string | null;
+  /** After completion only: the slot of the chain and the position in it. */
+  readonly chain: { readonly slot: string; readonly link: ChainLink } | null;
+}
+
+const isActive = (directory: FamilyDirectory, memberId: string): boolean =>
+  directory.members.some((m) => m.memberId === memberId && m.status === 'active');
+
+/**
+ * Whose turn it is at a position of the rotation (RN-TAR-CHORE-015): it moves at every cycle, whoever did the last one.
+ * A member who leaves is out from that date on; the turns before it do not change, and the next person in the order
+ * goes on from there.
+ */
+const turnAt = (series: TaskSeries, directory: FamilyDirectory, index: number, cycles: Cycles): string | null => {
+  let order = series.assignment.kind === ROTATION ? [...series.assignment.memberIds] : [];
+  let start = 0;
+  let offset = 0;
+  const left = directory.members
+    .filter((m) => m.status === 'removed' && order.includes(m.memberId))
+    .map((m) => ({ memberId: m.memberId, on: m.removedOn ?? m.updatedAt.slice(0, 10) }))
+    .sort((a, b) => (a.on < b.on ? -1 : a.on > b.on ? 1 : 0));
+  for (const { memberId, on } of left) {
+    const position = cycles.from(on)?.index;
+    if (position === undefined || position > index) break;
+    const turn = (offset + position - start) % order.length;
+    const place = order.indexOf(memberId);
+    order = order.filter((id) => id !== memberId);
+    if (order.length === 0) return null;
+    start = position;
+    offset = (place < turn ? turn - 1 : turn) % order.length;
+  }
+  return order[(offset + index - start) % order.length] ?? null;
+};
+
+const cyclesOf = (series: TaskSeries, cut = true): Cycles | undefined =>
+  series.recurrence?.mode === 'scheduled' && series.date !== null
+    ? new Cycles(series.recurrence, series.date, cut ? series.endsBefore : null)
+    : undefined;
+
+/** Members (or `null`, open) that have an occurrence in a cycle. */
+const ownersAt = (series: TaskSeries, directory: FamilyDirectory, turn: () => string | null): Array<string | null> => {
+  switch (series.assignment.kind) {
+    case 'members':
+      return series.assignment.memberIds.filter((id) => isActive(directory, id));
+    case 'open':
+      return [null];
+    case 'rotation': {
+      const memberId = turn();
+      return memberId ? [memberId] : [];
+    }
+  }
+};
+
+const partsOf = (series: TaskSeries): ReadonlyArray<DayPart | null> => (series.type === 'routine' ? series.dayParts : [null]);
+
+const occurrencesIn = (series: TaskSeries, directory: FamilyDirectory, cycles: Cycles, cycle: Cycle): Occurrence[] => {
+  const next = cyclesOf(series, false)?.at(cycle.index + 1);
+  const previous = cycles.at(cycle.index - 1);
+  return ownersAt(series, directory, () => turnAt(series, directory, cycle.index, cycles)).flatMap((memberId) =>
+    partsOf(series).map((dayPart) => ({
+      key: occurrenceKey({ seriesId: series.id, date: cycle.date, memberId, dayPart }),
+      series,
+      date: cycle.date,
+      memberId,
+      dayPart,
+      closesOn: next?.date ?? null,
+      previousKey: previous
+        ? occurrenceKey({
+            seriesId: series.id,
+            date: previous.date,
+            memberId: series.assignment.kind === ROTATION ? turnAt(series, directory, previous.index, cycles) : memberId,
+            dayPart,
+          })
+        : null,
+      chain: null,
+    })),
+  );
+};
+
+const linked = (series: TaskSeries, slot: string, link: ChainLink, memberId: string | null): Occurrence => ({
+  key: occurrenceKey({ seriesId: series.id, date: link.date, link: link.n, memberId, dayPart: null }),
+  series,
+  date: link.date,
+  memberId,
+  dayPart: null,
+  closesOn: null,
+  previousKey: null,
+  chain: { slot, link },
+});
+
+/** The open occurrence of each slot of an after-completion series. */
+const openLinks = (series: TaskSeries, directory: FamilyDirectory): Occurrence[] =>
+  Object.entries(series.chain ?? {}).flatMap(([slot, link]) => {
+    if (slot === OPEN) return [linked(series, slot, link, null)];
+    if (slot !== ROTATION) return isActive(directory, slot) ? [linked(series, slot, link, slot)] : [];
+    const order = series.assignment.kind === ROTATION ? series.assignment.memberIds : [];
+    const turn = order.map((_, i) => order[(link.n + i) % order.length] as string).find((id) => isActive(directory, id));
+    return turn ? [linked(series, slot, link, turn)] : [];
+  });
+
+/** Slots of a new after-completion series, all waiting for the first date. */
+export const firstLinks = (series: Pick<TaskSeries, 'assignment'>, date: string): Record<string, ChainLink> => {
+  const slots = series.assignment.kind === 'members' ? series.assignment.memberIds : [series.assignment.kind === 'open' ? OPEN : ROTATION];
+  return Object.fromEntries(slots.map((slot) => [slot, { n: 0, date }]));
+};
+
+/** Occurrences that do not depend on a period: a chore that does not repeat, or the open link of a chain. */
+const standing = (series: TaskSeries, directory: FamilyDirectory): Occurrence[] => {
+  if (series.recurrence?.mode === 'afterCompletion') return openLinks(series, directory);
+  if (series.recurrence) return [];
+  return ownersAt(series, directory, () => null).flatMap((memberId) =>
+    partsOf(series).map((dayPart) => ({
+      key: occurrenceKey({ seriesId: series.id, date: series.date, memberId, dayPart }),
+      series,
+      date: series.date,
+      memberId,
+      dayPart,
+      closesOn: null,
+      previousKey: null,
+      chain: null,
+    })),
+  );
+};
+
+/**
+ * Occurrences planned in a period, plus the ones that may be open today whatever their date: the current cycle of a
+ * chore, the next one (the only one that can be done early) and the standing ones.
+ */
+export const occurrencesOf = (series: TaskSeries, directory: FamilyDirectory, from: string, to: string, today: string): Occurrence[] => {
+  const cycles = cyclesOf(series);
+  if (!cycles) return standing(series, directory);
+  const wanted = new Map<number, Cycle>(cycles.between(from, to).map((c) => [c.index, c]));
+  if (series.type === 'chore') {
+    for (const cycle of [cycles.upTo(today), cycles.from(addDays(today, 1))]) if (cycle) wanted.set(cycle.index, cycle);
+  }
+  return [...wanted.values()].flatMap((cycle) => occurrencesIn(series, directory, cycles, cycle));
+};
+
+/** The occurrence a key names, or `undefined` when the series has no such one. */
+export const occurrenceOf = (series: TaskSeries, directory: FamilyDirectory, key: string, mark?: TaskMark): Occurrence | undefined => {
+  const cycles = cyclesOf(series);
+  const parts = parseKey(key);
+  if (!parts || parts.seriesId !== series.id) return undefined;
+  if (cycles) {
+    const cycle = parts.date ? cycles.from(parts.date) : undefined;
+    if (!cycle || cycle.date !== parts.date) return undefined;
+    return occurrencesIn(series, directory, cycles, cycle).find((o) => o.key === key);
+  }
+  const open = standing(series, directory).find((o) => o.key === key);
+  if (open || !mark || !series.chain || parts.date === null || parts.link === undefined) return open;
+  // A link of the chain that was already done or skipped: only its mark still knows it.
+  const slot = parts.memberId === null ? OPEN : (series.assignment.kind === ROTATION ? ROTATION : parts.memberId);
+  return linked(series, slot, { n: parts.link, date: parts.date }, parts.memberId);
+};
+
+/** Day the board shows a handled occurrence on: done late or early, it counts on the day it was done. */
+export const shownOn = (mark: Pick<TaskMark, 'completion' | 'skip'>, date: string | null): string | null => {
+  if (mark.completion) return mark.completion.date;
+  if (mark.skip) return date !== null && date > mark.skip.on ? date : mark.skip.on;
+  return date;
+};
+
+/** The cycle ended without anybody doing it. */
+const isClosed = (o: Occurrence, today: string): boolean => o.closesOn !== null && o.closesOn <= today;
+
+/** State of an occurrence on a day of the board, or `undefined` when that day does not show it. */
+export const stateOn = (o: Occurrence, mark: TaskMark | undefined, day: string, today: string): OccurrenceState | undefined => {
+  if (mark?.completion || mark?.skip) return shownOn(mark, o.date) === day ? (mark.completion ? 'done' : 'skipped') : undefined;
+  if (o.series.type === 'routine') return o.date === day ? (day < today ? 'blank' : 'todo') : undefined;
+  // Without a date it waits in today's board until somebody does it (RN-TAR-CHORE-002).
+  if (o.date === null) return day === today ? 'todo' : undefined;
+  if (o.date === day) return day >= today ? 'todo' : isClosed(o, today) ? 'notDone' : 'pending';
+  return day === today && o.date < today && !isClosed(o, today) ? 'pending' : undefined;
+};
+
+/** Hour of an occurrence, as a UTC instant. */
+export const timeOf = (o: Occurrence): string | null => {
+  const { time, date, recurrence } = o.series;
+  if (time === null || date === null || o.date === null) return null;
+  return shiftTime(time, daysBetween(date, o.date), recurrence?.mode === 'scheduled' ? recurrence.timeZone : undefined);
+};
+
+export type Marks = ReadonlyMap<string, TaskMark>;
+
+const isHandled = (mark: TaskMark | undefined): boolean => Boolean(mark?.completion ?? mark?.skip);
+
+/**
+ * Whether a mark on `date` is possible (RN-TAR-QUADRO-011, RN-TAR-CHORE-010, RN-TAR-ROTINA-006): today or one of the last
+ * 7 days. A routine only counts on its own day. A chore whose cycle ended is corrected inside that cycle, and one that
+ * is still ahead can be done early if nothing before it is waiting.
+ */
+export const canCompleteOn = (o: Occurrence, marks: Marks, date: string, today: string): boolean => {
+  if (date > today || daysBetween(date, today) > CORRECTION_DAYS) return false;
+  if (o.series.type === 'routine') return o.date === date;
+  if (o.date === null || o.series.recurrence === null || o.chain) return true;
+  if (isClosed(o, today)) return date >= o.date && date < (o.closesOn as string);
+  if (o.date <= today) return true;
+  if (o.previousKey === null || isHandled(marks.get(o.previousKey))) return cyclesOf(o.series)?.from(addDays(today, 1))?.date === o.date;
+  return false;
+};
