@@ -121,7 +121,8 @@ public struct WorkoutSession: Sendable, Equatable, Identifiable, Codable {
     public var isFree: Bool { workoutId == nil }
     public var current: SessionExercise? { exercises.indices.contains(currentIndex) ? exercises[currentIndex] : nil }
     public var doneSets: Int { exercises.reduce(0) { $0 + $1.doneCount } }
-    public var totalSets: Int { exercises.filter { !$0.skipped }.reduce(0) { $0 + $1.sets.count } }
+    /// De um exercício pulado contam só as séries feitas: o total nunca fica abaixo das feitas.
+    public var totalSets: Int { exercises.reduce(0) { $0 + ($1.skipped ? $1.doneCount : $1.sets.count) } }
     public var canSave: Bool { doneSets > 0 }
     public var recordCount: Int { exercises.reduce(0) { $0 + $1.sets.filter(\.record).count } }
 }
@@ -188,6 +189,8 @@ public enum SessionRules {
             }
         }
         s.exercises[e].sets[i].done = true
+        // Fazer uma série de um exercício pulado o traz de volta.
+        s.exercises[e].skipped = false
         s.exercises[e].sets[i].completedAt = s.exercises[e].sets[i].completedAt ?? now
         recomputeRecords(&s, exercise: e)
         s.lastActivityAt = now
@@ -332,9 +335,10 @@ public enum SessionRules {
         s.exercises[e].sets.insert(removed, at: min(i, s.exercises[e].sets.count))
     }
 
-    /// Ir para outro exercício pelo segmento da barra (o que estava em andamento fica guardado).
+    /// Ir para outro exercício pelo segmento da barra (o que estava em andamento fica guardado). Passar por um pulado não
+    /// tira a marca dele (RF-SAU-EXECUCAO-005 C04).
     public static func go(_ s: inout WorkoutSession, to index: Int) {
-        if s.exercises.indices.contains(index) { s.currentIndex = index; s.exercises[index].skipped = false }
+        if s.exercises.indices.contains(index) { s.currentIndex = index }
     }
 
     /// O exercício tem um seguinte, e o superset dos dois fica com no máximo 4 (RN-SAU-TREINO-013).
@@ -378,7 +382,7 @@ public enum SessionRules {
         s.rest = nil
     }
 
-    /// Trocar só hoje (RN-SAU-EXECUCAO-006): a sessão segue com o equivalente, o treino não muda.
+    /// Trocar só hoje (RN-SAU-EXECUCAO-006): a sessão segue com o equivalente, o treino não muda, e as séries já feitas ficam.
     public static func swap(_ s: inout WorkoutSession, to exercise: Exercise, history: [ExerciseHistoryEntry]?) {
         guard var ex = s.current else { return }
         let original = ex.swappedFrom ?? ex.exercise
@@ -388,8 +392,15 @@ public enum SessionRules {
         if history == nil { swapped.historyRead = false }
         swapped.swappedFrom = original.id == exercise.id ? nil : original
         swapped.note = ex.note
+        swapped.restChanged = ex.restChanged
+        for i in ex.sets.indices where ex.sets[i].done && swapped.sets.indices.contains(i) {
+            swapped.sets[i] = ex.sets[i]
+            // O recorde era do exercício de antes; o do novo sai do histórico dele.
+            swapped.sets[i].record = false
+        }
         ex = swapped
         s.exercises[s.currentIndex] = ex
+        recomputeRecords(&s, exercise: s.currentIndex)
     }
 
     /// Adicionar exercício na hora: entra depois do atual, com 3 séries (RF-SAU-EXECUCAO-005 C03).

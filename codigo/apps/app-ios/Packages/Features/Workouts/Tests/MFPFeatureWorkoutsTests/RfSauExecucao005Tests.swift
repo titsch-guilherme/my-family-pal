@@ -85,6 +85,35 @@ import Testing
         #expect(s.currentIndex == 1)
         #expect(s.totalSets == 21 - 3)
     }
+
+    @Test("[RF-SAU-EXECUCAO-005] C04 Pular exercício: passar por ele não tira a marca, fazer uma série tira")
+    func skippedStaysSkipped() async throws {
+        let w = await World()
+        var s = try await w.start("w-pull1")
+        SessionRules.logCurrentSet(&s, at: w.clock.now)
+        SessionRules.skip(&s)
+        // A série feita antes de pular conta; as que faltavam, não.
+        #expect(s.doneSets == 1 && s.totalSets == 21 - 2)
+        SessionRules.go(&s, to: 0)
+        #expect(s.currentIndex == 0 && s.exercises[0].skipped && s.totalSets == 21 - 2)
+        SessionRules.logCurrentSet(&s, at: w.clock.now)
+        #expect(!s.exercises[0].skipped && s.doneSets == 2 && s.totalSets == 21)
+    }
+
+    @Test("[RF-SAU-EXECUCAO-005] C02 Trocar na hora com séries feitas: elas ficam")
+    func swapKeepsLoggedSets() async throws {
+        let w = await World()
+        var s = try await w.start("w-pull1")
+        let i = s.index(of: "barbell-bent-over-row")
+        SessionRules.go(&s, to: i)
+        SessionRules.logCurrentSet(&s, value: LoggedSet(loadKg: 42, reps: 9), at: w.clock.now)
+        let done = s.exercises[i].sets[0]
+        SessionRules.swap(&s, to: ex("one-arm-dumbbell-row"), history: nil)
+        #expect(s.exercises[i].exercise.id == "one-arm-dumbbell-row" && s.exercises[i].sets.count == 3)
+        #expect(s.exercises[i].sets[0].done && s.exercises[i].sets[0].value == done.value && s.exercises[i].sets[0].completedAt == done.completedAt)
+        #expect(!s.exercises[i].sets[0].record)
+        #expect(s.exercises[i].currentSetIndex == 1 && s.exercises[i].sets[1].value.loadKg == nil)
+    }
 }
 
 /// Ir, trocar, adicionar e pular na tela da execução (mockado: SessionModel sobre os repositórios em memória).
