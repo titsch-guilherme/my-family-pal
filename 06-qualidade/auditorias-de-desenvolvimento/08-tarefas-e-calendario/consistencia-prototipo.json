@@ -1,0 +1,393 @@
+{
+  "modulo": "08-tarefas-e-calendario",
+  "sha": "d2bd1607b",
+  "base": "20b0fdcc1ea94723b3ffb7c8bacb665dd1724e7f",
+  "gerado_em": "2026-12-24T03:38:30",
+  "telas": {
+    "AgendasConectadas": {
+      "hash": "615b329bcd08e528",
+      "por_tamanho": {
+        "compact": {
+          "nav": "sem",
+          "paineis": 1,
+          "grade": 1,
+          "dock": "total",
+          "estados_diferentes": 0
+        },
+        "medium": {
+          "nav": "rail",
+          "paineis": 1,
+          "grade": 1,
+          "dock": "fim",
+          "estados_diferentes": 0
+        },
+        "expanded": {
+          "nav": "rail",
+          "paineis": 1,
+          "grade": 1,
+          "dock": "fim",
+          "estados_diferentes": 0
+        },
+        "large": {
+          "nav": "gaveta",
+          "paineis": 1,
+          "grade": 1,
+          "dock": "fim",
+          "estados_diferentes": 0
+        }
+      },
+      "mudou": {}
+    },
+    "CaixaTarefas": {
+      "hash": "fab39ee69fcb8e59",
+      "por_tamanho": {
+        "compact": {
+          "nav": "sem",
+          "paineis": 1,
+          "grade": 1,
+          "dock": "total",
+          "estados_diferentes": 0
+        },
+        "medium": {
+          "nav": "rail",
+          "paineis": 1,
+          "grade": 1,
+          "dock": "fim",
+          "estados_diferentes": 0
+        },
+        "expanded": {
+          "nav": "rail",
+          "paineis": 1,
+          "grade": 1,
+          "dock": "fim",
+          "estados_diferentes": 0
+        },
+        "large": {
+          "nav": "gaveta",
+          "paineis": 1,
+          "grade": 1,
+          "dock": "fim",
+          "estados_diferentes": 0
+        }
+      },
+      "mudou": {}
+    },
+    "Calendario": {
+      "hash": "5157780514eed2cf",
+      "por_tamanho": {
+        "compact": {
+          "nav": "barra",
+          "paineis": 1,
+          "grade": 1,
+          "dock": "total",
+          "estados_diferentes": 2
+        },
+        "medium": {
+          "nav": "rail",
+          "paineis": 1,
+          "grade": 1,
+          "dock": "fim",
+          "estados_diferentes": 0
+        },
+        "expanded": {
+          "nav": "rail",
+          "paineis": 2,
+          "grade": 7,
+          "dock": "fim",
+          "estados_diferentes": 7
+        },
+        "large": {
+          "nav": "gaveta",
+          "paineis": 2,
+          "grade": 7,
+          "dock": "fim",
+          "estados_diferentes": 7
+        }
+      },
+      "mudou": {}
+    },
+    "Cronometro": {
+      "hash": "754e7beca8059afe",
+      "por_tamanho": {
+        "compact": {
+          "nav": "sem",
+          "paineis": 1,
+          "grade": 1,
+          "dock": "total",
+          "estados_diferentes": 0
+        },
+        "medium": {
+          "nav": "rail",
+          "paineis": 1,
+          "grade": 1,
+          "dock": "fim",
+          "estados_diferentes": 0
+        },
+        "expanded": {
+          "nav": "rail",
+          "paineis": 1,
+          "grade": 1,
+          "dock": "fim",
+          "estados_diferentes": 0
+        },
+        "large": {
+          "nav": "gaveta",
+          "paineis": 1,
+          "grade": 1,
+          "dock": "fim",
+          "estados_diferentes": 0
+        }
+      },
+      "mudou": {}
+    },
+    "Estrelas": {
+      "hash": "882f5245506506e9",
+      "por_tamanho": {
+        "compact": {
+          "nav": "sem",
+          "paineis": 1,
+          "grade": 1,
+          "dock": "total",
+          "estados_diferentes": 0
+        },
+        "medium": {
+          "nav": "rail",
+          "paineis": 1,
+          "grade": 1,
+          "dock": "fim",
+          "estados_diferentes": 0
+        },
+        "expanded": {
+          "nav": "rail",
+          "paineis": 1,
+          "grade": 1,
+          "dock": "fim",
+          "estados_diferentes": 0
+        },
+        "large": {
+          "nav": "gaveta",
+          "paineis": 1,
+          "grade": 1,
+          "dock": "fim",
+          "estados_diferentes": 0
+        }
+      },
+      "mudou": {}
+    },
+    "FormularioEvento": {
+      "hash": "f93f89bc534851d1",
+      "por_tamanho": {
+        "compact": {
+          "nav": "sem",
+          "paineis": 1,
+          "grade": 2,
+          "dock": "total",
+          "estados_diferentes": 0
+        },
+        "medium": {
+          "nav": "rail",
+          "paineis": 1,
+          "grade": 2,
+          "dock": "fim",
+          "estados_diferentes": 0
+        },
+        "expanded": {
+          "nav": "rail",
+          "paineis": 1,
+          "grade": 2,
+          "dock": "fim",
+          "estados_diferentes": 0
+        },
+        "large": {
+          "nav": "gaveta",
+          "paineis": 1,
+          "grade": 2,
+          "dock": "fim",
+          "estados_diferentes": 0
+        }
+      },
+      "mudou": {}
+    },
+    "FormularioTarefa": {
+      "hash": "2a9f279da05da627",
+      "por_tamanho": {
+        "compact": {
+          "nav": "sem",
+          "paineis": 1,
+          "grade": 2,
+          "dock": "total",
+          "estados_diferentes": 0
+        },
+        "medium": {
+          "nav": "rail",
+          "paineis": 1,
+          "grade": 2,
+          "dock": "fim",
+          "estados_diferentes": 0
+        },
+        "expanded": {
+          "nav": "rail",
+          "paineis": 1,
+          "grade": 2,
+          "dock": "fim",
+          "estados_diferentes": 0
+        },
+        "large": {
+          "nav": "gaveta",
+          "paineis": 1,
+          "grade": 2,
+          "dock": "fim",
+          "estados_diferentes": 0
+        }
+      },
+      "mudou": {}
+    },
+    "Habito": {
+      "hash": "8778a082059daf36",
+      "por_tamanho": {
+        "compact": {
+          "nav": "sem",
+          "paineis": 1,
+          "grade": 1,
+          "dock": "",
+          "estados_diferentes": 0
+        },
+        "medium": {
+          "nav": "rail",
+          "paineis": 1,
+          "grade": 3,
+          "dock": "",
+          "estados_diferentes": 0
+        },
+        "expanded": {
+          "nav": "rail",
+          "paineis": 1,
+          "grade": 3,
+          "dock": "",
+          "estados_diferentes": 0
+        },
+        "large": {
+          "nav": "gaveta",
+          "paineis": 1,
+          "grade": 3,
+          "dock": "",
+          "estados_diferentes": 0
+        }
+      },
+      "mudou": {}
+    },
+    "Lembretes": {
+      "hash": "4665b9e03f5c1f21",
+      "por_tamanho": {
+        "compact": {
+          "nav": "sem",
+          "paineis": 1,
+          "grade": 2,
+          "dock": "total",
+          "estados_diferentes": 0
+        },
+        "medium": {
+          "nav": "rail",
+          "paineis": 1,
+          "grade": 2,
+          "dock": "fim",
+          "estados_diferentes": 0
+        },
+        "expanded": {
+          "nav": "rail",
+          "paineis": 1,
+          "grade": 2,
+          "dock": "fim",
+          "estados_diferentes": 0
+        },
+        "large": {
+          "nav": "gaveta",
+          "paineis": 1,
+          "grade": 2,
+          "dock": "fim",
+          "estados_diferentes": 0
+        }
+      },
+      "mudou": {}
+    },
+    "QuadroTarefas": {
+      "hash": "97ae5a33d5fdb76e",
+      "por_tamanho": {
+        "compact": {
+          "nav": "barra",
+          "paineis": 1,
+          "grade": 1,
+          "dock": "total",
+          "estados_diferentes": 2
+        },
+        "medium": {
+          "nav": "rail",
+          "paineis": 2,
+          "grade": 2,
+          "dock": "fim",
+          "estados_diferentes": 11
+        },
+        "expanded": {
+          "nav": "rail",
+          "paineis": 4,
+          "grade": 4,
+          "dock": "fim",
+          "estados_diferentes": 10
+        },
+        "large": {
+          "nav": "gaveta",
+          "paineis": 4,
+          "grade": 4,
+          "dock": "fim",
+          "estados_diferentes": 12
+        }
+      },
+      "mudou": {}
+    },
+    "Recompensas": {
+      "hash": "9cc12bc7f6f3f6ca",
+      "por_tamanho": {
+        "compact": {
+          "nav": "sem",
+          "paineis": 1,
+          "grade": 1,
+          "dock": "total",
+          "estados_diferentes": 0
+        },
+        "medium": {
+          "nav": "rail",
+          "paineis": 1,
+          "grade": 2,
+          "dock": "fim",
+          "estados_diferentes": 0
+        },
+        "expanded": {
+          "nav": "rail",
+          "paineis": 1,
+          "grade": 2,
+          "dock": "fim",
+          "estados_diferentes": 0
+        },
+        "large": {
+          "nav": "gaveta",
+          "paineis": 1,
+          "grade": 2,
+          "dock": "fim",
+          "estados_diferentes": 0
+        }
+      },
+      "mudou": {}
+    }
+  },
+  "escopo": {},
+  "achados": [],
+  "aceitos": [],
+  "resumo": {
+    "telas": 11,
+    "celulas": 708,
+    "telas_mudadas": 0,
+    "bloqueios": 0,
+    "conferir": 0,
+    "aceitos": 0
+  }
+}

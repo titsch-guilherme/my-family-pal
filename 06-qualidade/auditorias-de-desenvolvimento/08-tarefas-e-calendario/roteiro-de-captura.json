@@ -1,0 +1,4214 @@
+{
+  "descricao": "Capturas do módulo 08 (tarefas e calendário): um item por estado dos protótipos aprovados. Na web, o build local (`dev.fakeAdapters`) reproduz cada estado por `?state=`, com os dados de `dados-de-exemplo/08-tarefas-e-calendario.json` e o relógio do protótipo (terça-feira, 8 de dezembro de 2026). Lembretes chegam só nos apps: na web, a tela mostra as preferências e o aviso de que o navegador não notifica (RN-TAR-LEMBRETE-002).",
+  "capturas": [
+    {
+      "id": "agendas-conectadas-lista",
+      "tela": "AgendasConectadas",
+      "estado": "lista",
+      "rfs": [
+        "RF-TAR-AGENDA-004",
+        "RF-TAR-AGENDA-003"
+      ],
+      "criterios": [],
+      "descricao": "Contas e links, com a última atualização",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "calendar/connections?state=lista",
+        "tamanhos": [
+          "compact",
+          "large"
+        ]
+      },
+      "como_chegar": "Contas e links, com a última atualização"
+    },
+    {
+      "id": "agendas-conectadas-vazia",
+      "tela": "AgendasConectadas",
+      "estado": "vazia",
+      "rfs": [
+        "RF-TAR-AGENDA-003"
+      ],
+      "criterios": [],
+      "descricao": "Nenhuma agenda ainda",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "calendar/connections?state=vazia",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Nenhuma agenda ainda"
+    },
+    {
+      "id": "agendas-conectadas-escolher-origem",
+      "tela": "AgendasConectadas",
+      "estado": "escolherOrigem",
+      "rfs": [
+        "RF-TAR-AGENDA-001",
+        "RF-TAR-AGENDA-002"
+      ],
+      "criterios": [],
+      "descricao": "De onde vem a agenda",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "calendar/connections?state=escolherOrigem",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "De onde vem a agenda"
+    },
+    {
+      "id": "agendas-conectadas-google",
+      "tela": "AgendasConectadas",
+      "estado": "google",
+      "rfs": [
+        "RF-TAR-AGENDA-001"
+      ],
+      "criterios": [
+        "RF-TAR-AGENDA-001:C04"
+      ],
+      "descricao": "Antes de abrir o Google: o que será lido",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "calendar/connections?state=google",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Antes de abrir o Google: o que será lido"
+    },
+    {
+      "id": "agendas-conectadas-google-cancelado",
+      "tela": "AgendasConectadas",
+      "estado": "googleCancelado",
+      "rfs": [
+        "RF-TAR-AGENDA-001"
+      ],
+      "criterios": [
+        "RF-TAR-AGENDA-001:C03"
+      ],
+      "descricao": "A pessoa cancelou no Google",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "calendar/connections?state=googleCancelado",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "A pessoa cancelou no Google"
+    },
+    {
+      "id": "agendas-conectadas-google-sem-permissao",
+      "tela": "AgendasConectadas",
+      "estado": "googleSemPermissao",
+      "rfs": [
+        "RF-TAR-AGENDA-001"
+      ],
+      "criterios": [],
+      "descricao": "Faltou dar a permissão de leitura",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "calendar/connections?state=googleSemPermissao",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Faltou dar a permissão de leitura"
+    },
+    {
+      "id": "agendas-conectadas-escolher",
+      "tela": "AgendasConectadas",
+      "estado": "escolher",
+      "rfs": [
+        "RF-TAR-AGENDA-001"
+      ],
+      "criterios": [
+        "RF-TAR-AGENDA-001:C01"
+      ],
+      "descricao": "Escolher as agendas: todas começam desligadas",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "calendar/connections?state=escolher",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Escolher as agendas: todas começam desligadas"
+    },
+    {
+      "id": "agendas-conectadas-agenda",
+      "tela": "AgendasConectadas",
+      "estado": "agenda",
+      "rfs": [
+        "RF-TAR-AGENDA-003"
+      ],
+      "criterios": [
+        "RF-TAR-AGENDA-003:C01",
+        "RF-TAR-AGENDA-003:C03"
+      ],
+      "descricao": "Uma agenda: dono, nome e detalhe",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "calendar/connections?state=agenda",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Uma agenda: dono, nome e detalhe"
+    },
+    {
+      "id": "agendas-conectadas-agenda-link",
+      "tela": "AgendasConectadas",
+      "estado": "agendaLink",
+      "rfs": [
+        "RF-TAR-AGENDA-003",
+        "RF-TAR-AGENDA-006"
+      ],
+      "criterios": [
+        "RF-TAR-AGENDA-003:C01"
+      ],
+      "descricao": "Uma agenda por link: dono, nome, detalhe, trocar o link ou tirar",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "calendar/connections?state=agendaLink",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Uma agenda por link: dono, nome, detalhe, trocar o link ou tirar"
+    },
+    {
+      "id": "agendas-conectadas-link",
+      "tela": "AgendasConectadas",
+      "estado": "link",
+      "rfs": [
+        "RF-TAR-AGENDA-002"
+      ],
+      "criterios": [
+        "RF-TAR-AGENDA-002:C01",
+        "RF-TAR-AGENDA-002:C05"
+      ],
+      "descricao": "Assinar por link",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "calendar/connections?state=link",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Assinar por link"
+    },
+    {
+      "id": "agendas-conectadas-link-icloud",
+      "tela": "AgendasConectadas",
+      "estado": "linkIcloud",
+      "rfs": [
+        "RF-TAR-AGENDA-002"
+      ],
+      "criterios": [
+        "RF-TAR-AGENDA-002:C04"
+      ],
+      "descricao": "Como conseguir o link no iCloud",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "calendar/connections?state=linkIcloud",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Como conseguir o link no iCloud"
+    },
+    {
+      "id": "agendas-conectadas-link-outlook",
+      "tela": "AgendasConectadas",
+      "estado": "linkOutlook",
+      "rfs": [
+        "RF-TAR-AGENDA-002"
+      ],
+      "criterios": [
+        "RF-TAR-AGENDA-002:C04"
+      ],
+      "descricao": "Como conseguir o link no Outlook",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "calendar/connections?state=linkOutlook",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Como conseguir o link no Outlook"
+    },
+    {
+      "id": "agendas-conectadas-link-invalido",
+      "tela": "AgendasConectadas",
+      "estado": "linkInvalido",
+      "rfs": [
+        "RF-TAR-AGENDA-002"
+      ],
+      "criterios": [
+        "RF-TAR-AGENDA-002:C02"
+      ],
+      "descricao": "O link não é de uma agenda",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "calendar/connections?state=linkInvalido",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "O link não é de uma agenda"
+    },
+    {
+      "id": "agendas-conectadas-link-recusado",
+      "tela": "AgendasConectadas",
+      "estado": "linkRecusado",
+      "rfs": [
+        "RF-TAR-AGENDA-002"
+      ],
+      "criterios": [
+        "RF-TAR-AGENDA-002:C03"
+      ],
+      "descricao": "Endereço não permitido",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "calendar/connections?state=linkRecusado",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Endereço não permitido"
+    },
+    {
+      "id": "agendas-conectadas-problema",
+      "tela": "AgendasConectadas",
+      "estado": "problema",
+      "rfs": [
+        "RF-TAR-AGENDA-005"
+      ],
+      "criterios": [
+        "RF-TAR-AGENDA-005:C01"
+      ],
+      "descricao": "Precisa reconectar",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "calendar/connections?state=problema",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Precisa reconectar"
+    },
+    {
+      "id": "agendas-conectadas-link-parado",
+      "tela": "AgendasConectadas",
+      "estado": "linkParado",
+      "rfs": [
+        "RF-TAR-AGENDA-005"
+      ],
+      "criterios": [
+        "RF-TAR-AGENDA-005:C03"
+      ],
+      "descricao": "O link parou de funcionar",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "calendar/connections?state=linkParado",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "O link parou de funcionar"
+    },
+    {
+      "id": "agendas-conectadas-desconectar",
+      "tela": "AgendasConectadas",
+      "estado": "desconectar",
+      "rfs": [
+        "RF-TAR-AGENDA-006"
+      ],
+      "criterios": [
+        "RF-TAR-AGENDA-006:C01"
+      ],
+      "descricao": "Desconectar a conta: o que acontece",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "calendar/connections?state=desconectar",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Desconectar a conta: o que acontece"
+    },
+    {
+      "id": "agendas-conectadas-tirar-link",
+      "tela": "AgendasConectadas",
+      "estado": "tirarLink",
+      "rfs": [
+        "RF-TAR-AGENDA-006"
+      ],
+      "criterios": [
+        "RF-TAR-AGENDA-006:C03"
+      ],
+      "descricao": "Tirar uma agenda por link",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "calendar/connections?state=tirarLink",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Tirar uma agenda por link"
+    },
+    {
+      "id": "agendas-conectadas-desconectada",
+      "tela": "AgendasConectadas",
+      "estado": "desconectada",
+      "rfs": [
+        "RF-TAR-AGENDA-006"
+      ],
+      "criterios": [
+        "RF-TAR-AGENDA-006:C01"
+      ],
+      "descricao": "Conta desconectada",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "calendar/connections?state=desconectada",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Conta desconectada"
+    },
+    {
+      "id": "agendas-conectadas-outro-adulto",
+      "tela": "AgendasConectadas",
+      "estado": "outroAdulto",
+      "rfs": [
+        "RF-TAR-AGENDA-003"
+      ],
+      "criterios": [
+        "RF-TAR-AGENDA-003:C04"
+      ],
+      "descricao": "Marina vê o que o Guilherme conectou, sem mudar",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "calendar/connections?state=outroAdulto",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Marina vê o que o Guilherme conectou, sem mudar"
+    },
+    {
+      "id": "agendas-conectadas-limite",
+      "tela": "AgendasConectadas",
+      "estado": "limite",
+      "rfs": [
+        "RF-TAR-AGENDA-003"
+      ],
+      "criterios": [],
+      "descricao": "Limite de 20 agendas",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "calendar/connections?state=limite",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Limite de 20 agendas"
+    },
+    {
+      "id": "caixa-tarefas-lista",
+      "tela": "CaixaTarefas",
+      "estado": "lista",
+      "rfs": [
+        "RF-TAR-MODELO-002"
+      ],
+      "criterios": [
+        "RF-TAR-MODELO-002:C01"
+      ],
+      "descricao": "Modelos da família",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "tasks/box?state=lista",
+        "tamanhos": [
+          "compact",
+          "large"
+        ]
+      },
+      "como_chegar": "Modelos da família"
+    },
+    {
+      "id": "caixa-tarefas-vazia",
+      "tela": "CaixaTarefas",
+      "estado": "vazia",
+      "rfs": [
+        "RF-TAR-MODELO-002"
+      ],
+      "criterios": [
+        "RF-TAR-MODELO-002:C02"
+      ],
+      "descricao": "Caixa vazia: como guardar o primeiro",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "tasks/box?state=vazia",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Caixa vazia: como guardar o primeiro"
+    },
+    {
+      "id": "caixa-tarefas-guardada",
+      "tela": "CaixaTarefas",
+      "estado": "guardada",
+      "rfs": [
+        "RF-TAR-MODELO-001"
+      ],
+      "criterios": [
+        "RF-TAR-MODELO-001:C01"
+      ],
+      "descricao": "Modelo guardado",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "tasks/box?state=guardada",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Modelo guardado"
+    },
+    {
+      "id": "caixa-tarefas-acoes",
+      "tela": "CaixaTarefas",
+      "estado": "acoes",
+      "rfs": [
+        "RF-TAR-MODELO-003"
+      ],
+      "criterios": [
+        "RF-TAR-MODELO-003:C01"
+      ],
+      "descricao": "Opções do modelo",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "tasks/box?state=acoes",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Opções do modelo"
+    },
+    {
+      "id": "caixa-tarefas-editar",
+      "tela": "CaixaTarefas",
+      "estado": "editar",
+      "rfs": [
+        "RF-TAR-MODELO-003"
+      ],
+      "criterios": [
+        "RF-TAR-MODELO-003:C01"
+      ],
+      "descricao": "Mudar o modelo",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "tasks/box?state=editar",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Mudar o modelo"
+    },
+    {
+      "id": "caixa-tarefas-excluir",
+      "tela": "CaixaTarefas",
+      "estado": "excluir",
+      "rfs": [
+        "RF-TAR-MODELO-003"
+      ],
+      "criterios": [
+        "RF-TAR-MODELO-003:C02"
+      ],
+      "descricao": "Excluir o modelo",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "tasks/box?state=excluir",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Excluir o modelo"
+    },
+    {
+      "id": "caixa-tarefas-excluido",
+      "tela": "CaixaTarefas",
+      "estado": "excluido",
+      "rfs": [
+        "RF-TAR-MODELO-003"
+      ],
+      "criterios": [
+        "RF-TAR-MODELO-003:C02"
+      ],
+      "descricao": "Modelo excluído",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "tasks/box?state=excluido",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Modelo excluído"
+    },
+    {
+      "id": "calendario-mes",
+      "tela": "Calendario",
+      "estado": "mes",
+      "rfs": [
+        "RF-TAR-CALENDARIO-001"
+      ],
+      "criterios": [
+        "RF-TAR-CALENDARIO-001:C01",
+        "RF-TAR-CALENDARIO-001:C05"
+      ],
+      "descricao": "Mês, com hoje em destaque",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "calendar?state=mes",
+        "tamanhos": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ]
+      },
+      "como_chegar": "Mês, com hoje em destaque"
+    },
+    {
+      "id": "calendario-mes-dia",
+      "tela": "Calendario",
+      "estado": "mesDia",
+      "rfs": [
+        "RF-TAR-CALENDARIO-001"
+      ],
+      "criterios": [
+        "RF-TAR-CALENDARIO-001:C01"
+      ],
+      "descricao": "Mês, com um dia cheio escolhido",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "calendar?state=mesDia",
+        "tamanhos": [
+          "compact",
+          "large"
+        ]
+      },
+      "como_chegar": "Mês, com um dia cheio escolhido"
+    },
+    {
+      "id": "calendario-semana",
+      "tela": "Calendario",
+      "estado": "semana",
+      "rfs": [
+        "RF-TAR-CALENDARIO-001"
+      ],
+      "criterios": [
+        "RF-TAR-CALENDARIO-001:C02"
+      ],
+      "descricao": "Semana",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "calendar?state=semana",
+        "tamanhos": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ]
+      },
+      "como_chegar": "Semana"
+    },
+    {
+      "id": "calendario-agenda",
+      "tela": "Calendario",
+      "estado": "agenda",
+      "rfs": [
+        "RF-TAR-CALENDARIO-001"
+      ],
+      "criterios": [
+        "RF-TAR-CALENDARIO-001:C03",
+        "RF-TAR-CALENDARIO-001:C04"
+      ],
+      "descricao": "Agenda; o que já passou fica esmaecido",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "calendar?state=agenda",
+        "tamanhos": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ]
+      },
+      "como_chegar": "Agenda; o que já passou fica esmaecido"
+    },
+    {
+      "id": "calendario-vazio",
+      "tela": "Calendario",
+      "estado": "vazio",
+      "rfs": [
+        "RF-TAR-CALENDARIO-001"
+      ],
+      "criterios": [],
+      "descricao": "Sem eventos ainda",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "calendar?state=vazio",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Sem eventos ainda"
+    },
+    {
+      "id": "calendario-detalhe",
+      "tela": "Calendario",
+      "estado": "detalhe",
+      "rfs": [
+        "RF-TAR-CALENDARIO-003"
+      ],
+      "criterios": [],
+      "descricao": "Detalhe de um evento da família",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "calendar?state=detalhe",
+        "tamanhos": [
+          "compact",
+          "large"
+        ]
+      },
+      "como_chegar": "Detalhe de um evento da família"
+    },
+    {
+      "id": "calendario-detalhe-repete",
+      "tela": "Calendario",
+      "estado": "detalheRepete",
+      "rfs": [
+        "RF-TAR-CALENDARIO-003"
+      ],
+      "criterios": [],
+      "descricao": "Detalhe de um evento que se repete",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "calendar?state=detalheRepete",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Detalhe de um evento que se repete"
+    },
+    {
+      "id": "calendario-detalhe-conectada",
+      "tela": "Calendario",
+      "estado": "detalheConectada",
+      "rfs": [
+        "RF-TAR-CALENDARIO-003"
+      ],
+      "criterios": [
+        "RF-TAR-CALENDARIO-003:C03"
+      ],
+      "descricao": "Evento de agenda conectada: sem editar",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "calendar?state=detalheConectada",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Evento de agenda conectada: sem editar"
+    },
+    {
+      "id": "calendario-ocupado",
+      "tela": "Calendario",
+      "estado": "ocupado",
+      "rfs": [
+        "RF-TAR-AGENDA-003"
+      ],
+      "criterios": [
+        "RF-TAR-AGENDA-003:C02"
+      ],
+      "descricao": "“Só ocupado”: só o horário",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "calendar?state=ocupado",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "“Só ocupado”: só o horário"
+    },
+    {
+      "id": "calendario-excluir",
+      "tela": "Calendario",
+      "estado": "excluir",
+      "rfs": [
+        "RF-TAR-CALENDARIO-003"
+      ],
+      "criterios": [
+        "RF-TAR-CALENDARIO-003:C02"
+      ],
+      "descricao": "Excluir um evento que se repete: alcance",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "calendar?state=excluir",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Excluir um evento que se repete: alcance"
+    },
+    {
+      "id": "calendario-excluir-unico",
+      "tela": "Calendario",
+      "estado": "excluirUnico",
+      "rfs": [
+        "RF-TAR-CALENDARIO-003"
+      ],
+      "criterios": [],
+      "descricao": "Excluir um evento que não se repete",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "calendar?state=excluirUnico",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Excluir um evento que não se repete"
+    },
+    {
+      "id": "calendario-excluido",
+      "tela": "Calendario",
+      "estado": "excluido",
+      "rfs": [
+        "RF-TAR-CALENDARIO-003"
+      ],
+      "criterios": [],
+      "descricao": "Evento excluído",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "calendar?state=excluido",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Evento excluído"
+    },
+    {
+      "id": "calendario-filtro",
+      "tela": "Calendario",
+      "estado": "filtro",
+      "rfs": [
+        "RF-TAR-CALENDARIO-004",
+        "RF-TAR-CALENDARIO-006"
+      ],
+      "criterios": [
+        "RF-TAR-CALENDARIO-004:C02",
+        "RF-TAR-CALENDARIO-006:C01"
+      ],
+      "descricao": "Filtro: membros, agendas e camadas",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "calendar?state=filtro",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Filtro: membros, agendas e camadas"
+    },
+    {
+      "id": "calendario-filtrado",
+      "tela": "Calendario",
+      "estado": "filtrado",
+      "rfs": [
+        "RF-TAR-CALENDARIO-004"
+      ],
+      "criterios": [
+        "RF-TAR-CALENDARIO-004:C01"
+      ],
+      "descricao": "Só a Lia ligada: os dela e os da família toda",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "calendar?state=filtrado",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Só a Lia ligada: os dela e os da família toda"
+    },
+    {
+      "id": "calendario-camadas",
+      "tela": "Calendario",
+      "estado": "camadas",
+      "rfs": [
+        "RF-TAR-CALENDARIO-006"
+      ],
+      "criterios": [
+        "RF-TAR-CALENDARIO-006:C02"
+      ],
+      "descricao": "Camadas ligadas, com aparência diferente",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "calendar?state=camadas",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Camadas ligadas, com aparência diferente"
+    },
+    {
+      "id": "calendario-camada-falhou",
+      "tela": "Calendario",
+      "estado": "camadaFalhou",
+      "rfs": [
+        "RF-TAR-CALENDARIO-006"
+      ],
+      "criterios": [
+        "RF-TAR-CALENDARIO-006:C04"
+      ],
+      "descricao": "Uma camada não carregou",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "calendar?state=camadaFalhou",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Uma camada não carregou"
+    },
+    {
+      "id": "calendario-busca",
+      "tela": "Calendario",
+      "estado": "busca",
+      "rfs": [
+        "RF-TAR-CALENDARIO-005"
+      ],
+      "criterios": [
+        "RF-TAR-CALENDARIO-005:C01"
+      ],
+      "descricao": "Busca, dos próximos para os passados",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "calendar?state=busca",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Busca, dos próximos para os passados"
+    },
+    {
+      "id": "calendario-busca-vazia",
+      "tela": "Calendario",
+      "estado": "buscaVazia",
+      "rfs": [
+        "RF-TAR-CALENDARIO-005"
+      ],
+      "criterios": [
+        "RF-TAR-CALENDARIO-005:C02"
+      ],
+      "descricao": "Busca sem resultado",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "calendar?state=buscaVazia",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Busca sem resultado"
+    },
+    {
+      "id": "calendario-menu",
+      "tela": "Calendario",
+      "estado": "menu",
+      "rfs": [
+        "RF-TAR-AGENDA-004"
+      ],
+      "criterios": [
+        "RF-TAR-AGENDA-004:C03"
+      ],
+      "descricao": "Mais opções: agendas, lembretes e atualizar",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "calendar?state=menu",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Mais opções: agendas, lembretes e atualizar"
+    },
+    {
+      "id": "calendario-atualizado",
+      "tela": "Calendario",
+      "estado": "atualizado",
+      "rfs": [
+        "RF-TAR-AGENDA-004"
+      ],
+      "criterios": [
+        "RF-TAR-AGENDA-004:C03"
+      ],
+      "descricao": "Atualizar agora: hora da última atualização",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "calendar?state=atualizado",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Atualizar agora: hora da última atualização"
+    },
+    {
+      "id": "calendario-conexao-com-problema",
+      "tela": "Calendario",
+      "estado": "conexaoComProblema",
+      "rfs": [
+        "RF-TAR-AGENDA-005"
+      ],
+      "criterios": [
+        "RF-TAR-AGENDA-005:C01"
+      ],
+      "descricao": "Uma agenda precisa reconectar",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "calendar?state=conexaoComProblema",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Uma agenda precisa reconectar"
+    },
+    {
+      "id": "calendario-nao-existe",
+      "tela": "Calendario",
+      "estado": "naoExiste",
+      "rfs": [
+        "RF-TAR-LEMBRETE-004"
+      ],
+      "criterios": [
+        "RF-TAR-LEMBRETE-004:C02"
+      ],
+      "descricao": "O lembrete era de um evento que não existe mais",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "calendar?state=naoExiste",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "O lembrete era de um evento que não existe mais"
+    },
+    {
+      "id": "calendario-sem-conexao",
+      "tela": "Calendario",
+      "estado": "semConexao",
+      "rfs": [
+        "RF-TAR-CALENDARIO-001"
+      ],
+      "criterios": [],
+      "descricao": "Sem conexão: período já carregado",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "calendar?state=semConexao",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Sem conexão: período já carregado"
+    },
+    {
+      "id": "calendario-carregando",
+      "tela": "Calendario",
+      "estado": "carregando",
+      "rfs": [
+        "RF-TAR-CALENDARIO-001"
+      ],
+      "criterios": [],
+      "descricao": "Carregando",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "calendar?state=carregando",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Carregando"
+    },
+    {
+      "id": "calendario-dependente",
+      "tela": "Calendario",
+      "estado": "dependente",
+      "rfs": [
+        "RF-TAR-CALENDARIO-007"
+      ],
+      "criterios": [
+        "RF-TAR-CALENDARIO-007:C01"
+      ],
+      "descricao": "O calendário do Theo: os dele e os da família",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "calendar?state=dependente",
+        "tamanhos": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ]
+      },
+      "como_chegar": "O calendário do Theo: os dele e os da família"
+    },
+    {
+      "id": "calendario-dependente-evento",
+      "tela": "Calendario",
+      "estado": "dependenteEvento",
+      "rfs": [
+        "RF-TAR-CALENDARIO-007"
+      ],
+      "criterios": [
+        "RF-TAR-CALENDARIO-007:C02"
+      ],
+      "descricao": "Theo abre um evento: só leitura",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "calendar?state=dependenteEvento",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Theo abre um evento: só leitura"
+    },
+    {
+      "id": "cronometro-pronto",
+      "tela": "Cronometro",
+      "estado": "pronto",
+      "rfs": [
+        "RF-TAR-HABITO-003",
+        "RF-TAR-HABITO-004"
+      ],
+      "criterios": [
+        "RF-TAR-HABITO-003:C01"
+      ],
+      "descricao": "Pronto para começar",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "tasks/timer?state=pronto",
+        "tamanhos": [
+          "compact",
+          "large"
+        ]
+      },
+      "como_chegar": "Pronto para começar"
+    },
+    {
+      "id": "cronometro-contando",
+      "tela": "Cronometro",
+      "estado": "contando",
+      "rfs": [
+        "RF-TAR-HABITO-004"
+      ],
+      "criterios": [
+        "RF-TAR-HABITO-004:C01"
+      ],
+      "descricao": "Contando até o fim",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "tasks/timer?state=contando",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Contando até o fim"
+    },
+    {
+      "id": "cronometro-pausado",
+      "tela": "Cronometro",
+      "estado": "pausado",
+      "rfs": [
+        "RF-TAR-HABITO-004"
+      ],
+      "criterios": [
+        "RF-TAR-HABITO-004:C02"
+      ],
+      "descricao": "Em pausa",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "tasks/timer?state=pausado",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Em pausa"
+    },
+    {
+      "id": "cronometro-fim",
+      "tela": "Cronometro",
+      "estado": "fim",
+      "rfs": [
+        "RF-TAR-HABITO-004"
+      ],
+      "criterios": [
+        "RF-TAR-HABITO-004:C01",
+        "RF-TAR-HABITO-004:C05"
+      ],
+      "descricao": "O tempo acabou: oferece marcar, não marca sozinho",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "tasks/timer?state=fim",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "O tempo acabou: oferece marcar, não marca sozinho"
+    },
+    {
+      "id": "cronometro-sem-duracao",
+      "tela": "Cronometro",
+      "estado": "semDuracao",
+      "rfs": [
+        "RF-TAR-HABITO-003"
+      ],
+      "criterios": [
+        "RF-TAR-HABITO-003:C02"
+      ],
+      "descricao": "Tarefa sem duração: conta para a frente",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "tasks/timer?state=semDuracao",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Tarefa sem duração: conta para a frente"
+    },
+    {
+      "id": "cronometro-sem-movimento",
+      "tela": "Cronometro",
+      "estado": "semMovimento",
+      "rfs": [
+        "RF-TAR-HABITO-004"
+      ],
+      "criterios": [
+        "RF-TAR-HABITO-004:C06"
+      ],
+      "descricao": "Movimento reduzido: só números",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "tasks/timer?state=semMovimento",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Movimento reduzido: só números"
+    },
+    {
+      "id": "cronometro-sem-conexao",
+      "tela": "Cronometro",
+      "estado": "semConexao",
+      "rfs": [
+        "RF-TAR-HABITO-004"
+      ],
+      "criterios": [],
+      "descricao": "Marcar sem conexão: explica e não marca",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "tasks/timer?state=semConexao",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Marcar sem conexão: explica e não marca"
+    },
+    {
+      "id": "estrelas-saldo",
+      "tela": "Estrelas",
+      "estado": "saldo",
+      "rfs": [
+        "RF-TAR-ESTRELA-002",
+        "RF-TAR-ESTRELA-003",
+        "RF-TAR-ESTRELA-006"
+      ],
+      "criterios": [
+        "RF-TAR-ESTRELA-002:C01",
+        "RF-TAR-ESTRELA-003:C01",
+        "RF-TAR-ESTRELA-003:C04",
+        "RF-TAR-ESTRELA-006:C02"
+      ],
+      "descricao": "Saldo e histórico da Lia",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "tasks/stars?state=saldo",
+        "tamanhos": [
+          "compact",
+          "large"
+        ]
+      },
+      "como_chegar": "Saldo e histórico da Lia"
+    },
+    {
+      "id": "estrelas-reservadas",
+      "tela": "Estrelas",
+      "estado": "reservadas",
+      "rfs": [
+        "RF-TAR-ESTRELA-002"
+      ],
+      "criterios": [
+        "RF-TAR-ESTRELA-002:C04"
+      ],
+      "descricao": "Theo, com estrelas reservadas num pedido",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "tasks/stars?state=reservadas",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Theo, com estrelas reservadas num pedido"
+    },
+    {
+      "id": "estrelas-negativo",
+      "tela": "Estrelas",
+      "estado": "negativo",
+      "rfs": [
+        "RF-TAR-ESTRELA-002"
+      ],
+      "criterios": [
+        "RF-TAR-ESTRELA-002:C06"
+      ],
+      "descricao": "Saldo negativo depois de desmarcar",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "tasks/stars?state=negativo",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Saldo negativo depois de desmarcar"
+    },
+    {
+      "id": "estrelas-sem-estrelas",
+      "tela": "Estrelas",
+      "estado": "semEstrelas",
+      "rfs": [
+        "RF-TAR-ESTRELA-003"
+      ],
+      "criterios": [],
+      "descricao": "Membro ainda sem estrelas",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "tasks/stars?state=semEstrelas",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Membro ainda sem estrelas"
+    },
+    {
+      "id": "estrelas-ajustar",
+      "tela": "Estrelas",
+      "estado": "ajustar",
+      "rfs": [
+        "RF-TAR-ESTRELA-006"
+      ],
+      "criterios": [
+        "RF-TAR-ESTRELA-006:C01"
+      ],
+      "descricao": "Ajustar: dar ou tirar, com motivo",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "tasks/stars?state=ajustar",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Ajustar: dar ou tirar, com motivo"
+    },
+    {
+      "id": "estrelas-ajustar-erro",
+      "tela": "Estrelas",
+      "estado": "ajustarErro",
+      "rfs": [
+        "RF-TAR-ESTRELA-003"
+      ],
+      "criterios": [],
+      "descricao": "Ajustar sem motivo",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "tasks/stars?state=ajustarErro",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Ajustar sem motivo"
+    },
+    {
+      "id": "estrelas-ajustado",
+      "tela": "Estrelas",
+      "estado": "ajustado",
+      "rfs": [
+        "RF-TAR-ESTRELA-006"
+      ],
+      "criterios": [
+        "RF-TAR-ESTRELA-006:C01"
+      ],
+      "descricao": "Ajuste no histórico, com o nome de quem fez",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "tasks/stars?state=ajustado",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Ajuste no histórico, com o nome de quem fez"
+    },
+    {
+      "id": "estrelas-dependente",
+      "tela": "Estrelas",
+      "estado": "dependente",
+      "rfs": [
+        "RF-TAR-ESTRELA-003"
+      ],
+      "criterios": [
+        "RF-TAR-ESTRELA-003:C02"
+      ],
+      "descricao": "Theo, com conta própria: só as dele",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "tasks/stars?state=dependente",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Theo, com conta própria: só as dele"
+    },
+    {
+      "id": "formulario-evento-novo",
+      "tela": "FormularioEvento",
+      "estado": "novo",
+      "rfs": [
+        "RF-TAR-CALENDARIO-002"
+      ],
+      "criterios": [],
+      "descricao": "Novo evento",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "calendar/edit?state=novo",
+        "tamanhos": [
+          "compact",
+          "large"
+        ]
+      },
+      "como_chegar": "Novo evento"
+    },
+    {
+      "id": "formulario-evento-preenchido",
+      "tela": "FormularioEvento",
+      "estado": "preenchido",
+      "rfs": [
+        "RF-TAR-CALENDARIO-002"
+      ],
+      "criterios": [
+        "RF-TAR-CALENDARIO-002:C01"
+      ],
+      "descricao": "Com participantes, local e lembrete",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "calendar/edit?state=preenchido",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Com participantes, local e lembrete"
+    },
+    {
+      "id": "formulario-evento-dia-inteiro",
+      "tela": "FormularioEvento",
+      "estado": "diaInteiro",
+      "rfs": [
+        "RF-TAR-CALENDARIO-002"
+      ],
+      "criterios": [
+        "RF-TAR-CALENDARIO-002:C02"
+      ],
+      "descricao": "Dia inteiro",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "calendar/edit?state=diaInteiro",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Dia inteiro"
+    },
+    {
+      "id": "formulario-evento-repetir",
+      "tela": "FormularioEvento",
+      "estado": "repetir",
+      "rfs": [
+        "RF-TAR-CALENDARIO-002"
+      ],
+      "criterios": [
+        "RF-TAR-CALENDARIO-002:C03"
+      ],
+      "descricao": "Repete toda semana, até junho",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "calendar/edit?state=repetir",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Repete toda semana, até junho"
+    },
+    {
+      "id": "formulario-evento-fim-antes",
+      "tela": "FormularioEvento",
+      "estado": "fimAntes",
+      "rfs": [
+        "RF-TAR-CALENDARIO-002"
+      ],
+      "criterios": [
+        "RF-TAR-CALENDARIO-002:C04"
+      ],
+      "descricao": "O fim antes do início",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "calendar/edit?state=fimAntes",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "O fim antes do início"
+    },
+    {
+      "id": "formulario-evento-conflito",
+      "tela": "FormularioEvento",
+      "estado": "conflito",
+      "rfs": [
+        "RF-TAR-CALENDARIO-002"
+      ],
+      "criterios": [
+        "RF-TAR-CALENDARIO-002:C05"
+      ],
+      "descricao": "Conflito de horário: avisa e deixa salvar",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "calendar/edit?state=conflito",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Conflito de horário: avisa e deixa salvar"
+    },
+    {
+      "id": "formulario-evento-lembretes",
+      "tela": "FormularioEvento",
+      "estado": "lembretes",
+      "rfs": [
+        "RF-TAR-LEMBRETE-003"
+      ],
+      "criterios": [],
+      "descricao": "Escolher os lembretes",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "calendar/edit?state=lembretes",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Escolher os lembretes"
+    },
+    {
+      "id": "formulario-evento-editar",
+      "tela": "FormularioEvento",
+      "estado": "editar",
+      "rfs": [
+        "RF-TAR-CALENDARIO-003"
+      ],
+      "criterios": [
+        "RF-TAR-CALENDARIO-003:C01"
+      ],
+      "descricao": "Editar evento",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "calendar/edit?state=editar",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Editar evento"
+    },
+    {
+      "id": "formulario-evento-alcance",
+      "tela": "FormularioEvento",
+      "estado": "alcance",
+      "rfs": [
+        "RF-TAR-CALENDARIO-003"
+      ],
+      "criterios": [
+        "RF-TAR-CALENDARIO-003:C01"
+      ],
+      "descricao": "Editar: só este, este e os próximos ou todos",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "calendar/edit?state=alcance",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Editar: só este, este e os próximos ou todos"
+    },
+    {
+      "id": "formulario-evento-descartar",
+      "tela": "FormularioEvento",
+      "estado": "descartar",
+      "rfs": [
+        "RF-TAR-CALENDARIO-002"
+      ],
+      "criterios": [],
+      "descricao": "Sair sem salvar",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "calendar/edit?state=descartar",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Sair sem salvar"
+    },
+    {
+      "id": "formulario-evento-salvar-erro",
+      "tela": "FormularioEvento",
+      "estado": "salvarErro",
+      "rfs": [
+        "RF-TAR-CALENDARIO-002"
+      ],
+      "criterios": [],
+      "descricao": "Salvar sem conexão: nada se perde",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "calendar/edit?state=salvarErro",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Salvar sem conexão: nada se perde"
+    },
+    {
+      "id": "formulario-tarefa-rotina",
+      "tela": "FormularioTarefa",
+      "estado": "rotina",
+      "rfs": [
+        "RF-TAR-ROTINA-001"
+      ],
+      "criterios": [
+        "RF-TAR-ROTINA-001:C01"
+      ],
+      "descricao": "Nova rotina",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "tasks/edit?state=rotina",
+        "tamanhos": [
+          "compact",
+          "large"
+        ]
+      },
+      "como_chegar": "Nova rotina"
+    },
+    {
+      "id": "formulario-tarefa-rotina-preenchida",
+      "tela": "FormularioTarefa",
+      "estado": "rotinaPreenchida",
+      "rfs": [
+        "RF-TAR-ROTINA-001",
+        "RF-TAR-ROTINA-003"
+      ],
+      "criterios": [
+        "RF-TAR-ROTINA-001:C03",
+        "RF-TAR-ROTINA-003:C01"
+      ],
+      "descricao": "Rotina de vários membros, em duas partes do dia e com fim",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "tasks/edit?state=rotinaPreenchida",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Rotina de vários membros, em duas partes do dia e com fim"
+    },
+    {
+      "id": "formulario-tarefa-rotina-erros",
+      "tela": "FormularioTarefa",
+      "estado": "rotinaErros",
+      "rfs": [
+        "RF-TAR-ROTINA-001"
+      ],
+      "criterios": [
+        "RF-TAR-ROTINA-001:C04"
+      ],
+      "descricao": "Campos que faltam",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "tasks/edit?state=rotinaErros",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Campos que faltam"
+    },
+    {
+      "id": "formulario-tarefa-icone",
+      "tela": "FormularioTarefa",
+      "estado": "icone",
+      "rfs": [
+        "RF-TAR-CHORE-001"
+      ],
+      "criterios": [],
+      "descricao": "Escolher o ícone",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "tasks/edit?state=icone",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Escolher o ícone"
+    },
+    {
+      "id": "formulario-tarefa-mais",
+      "tela": "FormularioTarefa",
+      "estado": "mais",
+      "rfs": [
+        "RF-TAR-ESTRELA-001",
+        "RF-TAR-HABITO-003"
+      ],
+      "criterios": [
+        "RF-TAR-ESTRELA-001:C01"
+      ],
+      "descricao": "Mais opções: descrição, estrelas e duração",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "tasks/edit?state=mais",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Mais opções: descrição, estrelas e duração"
+    },
+    {
+      "id": "formulario-tarefa-domestica",
+      "tela": "FormularioTarefa",
+      "estado": "domestica",
+      "rfs": [
+        "RF-TAR-CHORE-001"
+      ],
+      "criterios": [
+        "RF-TAR-CHORE-001:C01",
+        "RF-TAR-CHORE-001:C02"
+      ],
+      "descricao": "Nova tarefa doméstica, com data e hora",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "tasks/edit?state=domestica",
+        "tamanhos": [
+          "compact",
+          "large"
+        ]
+      },
+      "como_chegar": "Nova tarefa doméstica, com data e hora"
+    },
+    {
+      "id": "formulario-tarefa-sem-data",
+      "tela": "FormularioTarefa",
+      "estado": "semData",
+      "rfs": [
+        "RF-TAR-CHORE-001"
+      ],
+      "criterios": [
+        "RF-TAR-CHORE-001:C03"
+      ],
+      "descricao": "Sem data",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "tasks/edit?state=semData",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Sem data"
+    },
+    {
+      "id": "formulario-tarefa-repetir-data",
+      "tela": "FormularioTarefa",
+      "estado": "repetirData",
+      "rfs": [
+        "RF-TAR-CHORE-001"
+      ],
+      "criterios": [
+        "RF-TAR-CHORE-001:C04"
+      ],
+      "descricao": "Repetir pela data, com fim",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "tasks/edit?state=repetirData",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Repetir pela data, com fim"
+    },
+    {
+      "id": "formulario-tarefa-repetir-conclusao",
+      "tela": "FormularioTarefa",
+      "estado": "repetirConclusao",
+      "rfs": [
+        "RF-TAR-CHORE-004"
+      ],
+      "criterios": [
+        "RF-TAR-CHORE-004:C01",
+        "RF-TAR-CHORE-004:C02"
+      ],
+      "descricao": "Repetir depois de feita",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "tasks/edit?state=repetirConclusao",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Repetir depois de feita"
+    },
+    {
+      "id": "formulario-tarefa-livre",
+      "tela": "FormularioTarefa",
+      "estado": "livre",
+      "rfs": [
+        "RF-TAR-CHORE-005"
+      ],
+      "criterios": [
+        "RF-TAR-CHORE-005:C01"
+      ],
+      "descricao": "Livre para qualquer um",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "tasks/edit?state=livre",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Livre para qualquer um"
+    },
+    {
+      "id": "formulario-tarefa-cada-um",
+      "tela": "FormularioTarefa",
+      "estado": "cadaUm",
+      "rfs": [
+        "RF-TAR-CHORE-006"
+      ],
+      "criterios": [
+        "RF-TAR-CHORE-006:C01"
+      ],
+      "descricao": "Vários membros, uma para cada",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "tasks/edit?state=cadaUm",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Vários membros, uma para cada"
+    },
+    {
+      "id": "formulario-tarefa-revezar",
+      "tela": "FormularioTarefa",
+      "estado": "revezar",
+      "rfs": [
+        "RF-TAR-CHORE-007"
+      ],
+      "criterios": [
+        "RF-TAR-CHORE-007:C01"
+      ],
+      "descricao": "Revezamento, com a ordem",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "tasks/edit?state=revezar",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Revezamento, com a ordem"
+    },
+    {
+      "id": "formulario-tarefa-domestica-erros",
+      "tela": "FormularioTarefa",
+      "estado": "domesticaErros",
+      "rfs": [
+        "RF-TAR-CHORE-001"
+      ],
+      "criterios": [
+        "RF-TAR-CHORE-001:C05"
+      ],
+      "descricao": "Título vazio e fim antes do início",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "tasks/edit?state=domesticaErros",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Título vazio e fim antes do início"
+    },
+    {
+      "id": "formulario-tarefa-do-modelo",
+      "tela": "FormularioTarefa",
+      "estado": "doModelo",
+      "rfs": [
+        "RF-TAR-MODELO-002"
+      ],
+      "criterios": [
+        "RF-TAR-MODELO-002:C01"
+      ],
+      "descricao": "Aberto da caixa: preenchido, sem membro",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "tasks/edit?state=doModelo",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Aberto da caixa: preenchido, sem membro"
+    },
+    {
+      "id": "formulario-tarefa-modelo-repetido",
+      "tela": "FormularioTarefa",
+      "estado": "modeloRepetido",
+      "rfs": [
+        "RF-TAR-MODELO-001"
+      ],
+      "criterios": [
+        "RF-TAR-MODELO-001:C02"
+      ],
+      "descricao": "Já existe um modelo com esse nome",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "tasks/edit?state=modeloRepetido",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Já existe um modelo com esse nome"
+    },
+    {
+      "id": "formulario-tarefa-caixa-cheia",
+      "tela": "FormularioTarefa",
+      "estado": "caixaCheia",
+      "rfs": [
+        "RF-TAR-MODELO-001"
+      ],
+      "criterios": [],
+      "descricao": "A caixa está cheia: a tarefa é criada",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "tasks/edit?state=caixaCheia",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "A caixa está cheia: a tarefa é criada"
+    },
+    {
+      "id": "formulario-tarefa-editar",
+      "tela": "FormularioTarefa",
+      "estado": "editar",
+      "rfs": [
+        "RF-TAR-QUADRO-007"
+      ],
+      "criterios": [],
+      "descricao": "Editar",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "tasks/edit?state=editar",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Editar"
+    },
+    {
+      "id": "formulario-tarefa-alcance",
+      "tela": "FormularioTarefa",
+      "estado": "alcance",
+      "rfs": [
+        "RF-TAR-QUADRO-007"
+      ],
+      "criterios": [
+        "RF-TAR-QUADRO-007:C01",
+        "RF-TAR-QUADRO-007:C02"
+      ],
+      "descricao": "Editar: só esta ou esta e as próximas",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "tasks/edit?state=alcance",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Editar: só esta ou esta e as próximas"
+    },
+    {
+      "id": "formulario-tarefa-alcance-repeticao",
+      "tela": "FormularioTarefa",
+      "estado": "alcanceRepeticao",
+      "rfs": [
+        "RF-TAR-QUADRO-007"
+      ],
+      "criterios": [
+        "RF-TAR-QUADRO-007:C02"
+      ],
+      "descricao": "Mudou a repetição: só vale daqui para a frente",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "tasks/edit?state=alcanceRepeticao",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Mudou a repetição: só vale daqui para a frente"
+    },
+    {
+      "id": "formulario-tarefa-alcance-membros",
+      "tela": "FormularioTarefa",
+      "estado": "alcanceMembros",
+      "rfs": [
+        "RF-TAR-QUADRO-007"
+      ],
+      "criterios": [
+        "RF-TAR-QUADRO-007:C03"
+      ],
+      "descricao": "Tarefa de vários: para um ou para todos",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "tasks/edit?state=alcanceMembros",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Tarefa de vários: para um ou para todos"
+    },
+    {
+      "id": "formulario-tarefa-excluida-por-outro",
+      "tela": "FormularioTarefa",
+      "estado": "excluidaPorOutro",
+      "rfs": [
+        "RF-TAR-QUADRO-007"
+      ],
+      "criterios": [
+        "RF-TAR-QUADRO-007:C04"
+      ],
+      "descricao": "Excluída por outra pessoa enquanto era editada",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "tasks/edit?state=excluidaPorOutro",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Excluída por outra pessoa enquanto era editada"
+    },
+    {
+      "id": "formulario-tarefa-mudada-por-outro",
+      "tela": "FormularioTarefa",
+      "estado": "mudadaPorOutro",
+      "rfs": [
+        "RF-TAR-QUADRO-007"
+      ],
+      "criterios": [],
+      "descricao": "Mudada por outra pessoa enquanto era editada",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "tasks/edit?state=mudadaPorOutro",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Mudada por outra pessoa enquanto era editada"
+    },
+    {
+      "id": "formulario-tarefa-descartar",
+      "tela": "FormularioTarefa",
+      "estado": "descartar",
+      "rfs": [
+        "RF-TAR-CHORE-001"
+      ],
+      "criterios": [],
+      "descricao": "Sair sem salvar",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "tasks/edit?state=descartar",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Sair sem salvar"
+    },
+    {
+      "id": "formulario-tarefa-salvar-erro",
+      "tela": "FormularioTarefa",
+      "estado": "salvarErro",
+      "rfs": [
+        "RF-TAR-CHORE-001"
+      ],
+      "criterios": [],
+      "descricao": "Salvar sem conexão: nada se perde",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "tasks/edit?state=salvarErro",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Salvar sem conexão: nada se perde"
+    },
+    {
+      "id": "habito-mes",
+      "tela": "Habito",
+      "estado": "mes",
+      "rfs": [
+        "RF-TAR-HABITO-001",
+        "RF-TAR-HABITO-002"
+      ],
+      "criterios": [
+        "RF-TAR-HABITO-001:C01",
+        "RF-TAR-HABITO-002:C01"
+      ],
+      "descricao": "Mês, sequência e recorde",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "tasks/habit?state=mes",
+        "tamanhos": [
+          "compact",
+          "large"
+        ]
+      },
+      "como_chegar": "Mês, sequência e recorde"
+    },
+    {
+      "id": "habito-hoje-por-fazer",
+      "tela": "Habito",
+      "estado": "hojePorFazer",
+      "rfs": [
+        "RF-TAR-HABITO-002"
+      ],
+      "criterios": [
+        "RF-TAR-HABITO-002:C02"
+      ],
+      "descricao": "Hoje ainda por fazer: a sequência continua",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "tasks/habit?state=hojePorFazer",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Hoje ainda por fazer: a sequência continua"
+    },
+    {
+      "id": "habito-nao-previstos",
+      "tela": "Habito",
+      "estado": "naoPrevistos",
+      "rfs": [
+        "RF-TAR-HABITO-001"
+      ],
+      "criterios": [
+        "RF-TAR-HABITO-001:C03"
+      ],
+      "descricao": "Só terças e quintas-feiras: os outros dias apagados",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "tasks/habit?state=naoPrevistos",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Só terças e quintas-feiras: os outros dias apagados"
+    },
+    {
+      "id": "habito-recomeco",
+      "tela": "Habito",
+      "estado": "recomeco",
+      "rfs": [
+        "RF-TAR-HABITO-001",
+        "RF-TAR-HABITO-002"
+      ],
+      "criterios": [
+        "RF-TAR-HABITO-001:C02",
+        "RF-TAR-HABITO-002:C03",
+        "RF-TAR-HABITO-002:C04"
+      ],
+      "descricao": "Depois de dias em branco: recomeça em 1, sem cobrança",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "tasks/habit?state=recomeco",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Depois de dias em branco: recomeça em 1, sem cobrança"
+    },
+    {
+      "id": "habito-mes-anterior",
+      "tela": "Habito",
+      "estado": "mesAnterior",
+      "rfs": [
+        "RF-TAR-HABITO-001"
+      ],
+      "criterios": [],
+      "descricao": "Mês anterior",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "tasks/habit?state=mesAnterior",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Mês anterior"
+    },
+    {
+      "id": "habito-novo",
+      "tela": "Habito",
+      "estado": "novo",
+      "rfs": [
+        "RF-TAR-HABITO-001"
+      ],
+      "criterios": [],
+      "descricao": "Rotina criada hoje",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "tasks/habit?state=novo",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Rotina criada hoje"
+    },
+    {
+      "id": "habito-sem-conexao",
+      "tela": "Habito",
+      "estado": "semConexao",
+      "rfs": [
+        "RF-TAR-HABITO-001"
+      ],
+      "criterios": [],
+      "descricao": "Sem conexão: último histórico carregado",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "tasks/habit?state=semConexao",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Sem conexão: último histórico carregado"
+    },
+    {
+      "id": "habito-dependente",
+      "tela": "Habito",
+      "estado": "dependente",
+      "rfs": [
+        "RF-TAR-HABITO-001"
+      ],
+      "criterios": [],
+      "descricao": "Theo vê o próprio hábito",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "tasks/habit?state=dependente",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Theo vê o próprio hábito"
+    },
+    {
+      "id": "lembretes-oferta",
+      "tela": "Lembretes",
+      "estado": "oferta",
+      "rfs": [
+        "RF-TAR-LEMBRETE-001"
+      ],
+      "criterios": [
+        "RF-TAR-LEMBRETE-001:C01"
+      ],
+      "descricao": "Oferta no momento certo, antes do pedido do sistema",
+      "plataformas": [
+        "and",
+        "ios"
+      ],
+      "como_chegar": "Oferta no momento certo, antes do pedido do sistema"
+    },
+    {
+      "id": "lembretes-ligados",
+      "tela": "Lembretes",
+      "estado": "ligados",
+      "rfs": [
+        "RF-TAR-LEMBRETE-005"
+      ],
+      "criterios": [],
+      "descricao": "Lembretes ligados",
+      "plataformas": [
+        "and",
+        "ios"
+      ],
+      "como_chegar": "Lembretes ligados"
+    },
+    {
+      "id": "lembretes-negado",
+      "tela": "Lembretes",
+      "estado": "negado",
+      "rfs": [
+        "RF-TAR-LEMBRETE-001"
+      ],
+      "criterios": [
+        "RF-TAR-LEMBRETE-001:C02"
+      ],
+      "descricao": "Permissão negada: como ligar nos ajustes",
+      "plataformas": [
+        "and",
+        "ios"
+      ],
+      "como_chegar": "Permissão negada: como ligar nos ajustes"
+    },
+    {
+      "id": "lembretes-preferencias",
+      "tela": "Lembretes",
+      "estado": "preferencias",
+      "rfs": [
+        "RF-TAR-LEMBRETE-005"
+      ],
+      "criterios": [],
+      "descricao": "Escolher quais receber",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "calendar/reminders?state=preferencias",
+        "tamanhos": [
+          "compact",
+          "large"
+        ]
+      },
+      "como_chegar": "Escolher quais receber"
+    },
+    {
+      "id": "lembretes-sem-tarefas",
+      "tela": "Lembretes",
+      "estado": "semTarefas",
+      "rfs": [
+        "RF-TAR-LEMBRETE-005"
+      ],
+      "criterios": [
+        "RF-TAR-LEMBRETE-005:C01"
+      ],
+      "descricao": "Sem lembretes de tarefas",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "calendar/reminders?state=semTarefas",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Sem lembretes de tarefas"
+    },
+    {
+      "id": "lembretes-esconder",
+      "tela": "Lembretes",
+      "estado": "esconder",
+      "rfs": [
+        "RF-TAR-LEMBRETE-004"
+      ],
+      "criterios": [
+        "RF-TAR-LEMBRETE-004:C03"
+      ],
+      "descricao": "Esconder detalhes",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "calendar/reminders?state=esconder",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Esconder detalhes"
+    },
+    {
+      "id": "lembretes-web",
+      "tela": "Lembretes",
+      "estado": "web",
+      "rfs": [
+        "RF-TAR-LEMBRETE-001",
+        "RF-TAR-LEMBRETE-002",
+        "RF-TAR-LEMBRETE-003"
+      ],
+      "criterios": [],
+      "descricao": "No navegador não há notificação",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "calendar/reminders?state=web",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "No navegador não há notificação"
+    },
+    {
+      "id": "lembretes-notificacao-tarefa",
+      "tela": "Lembretes",
+      "estado": "notificacaoTarefa",
+      "rfs": [
+        "RF-TAR-LEMBRETE-002"
+      ],
+      "criterios": [
+        "RF-TAR-LEMBRETE-002:C01"
+      ],
+      "descricao": "Notificação de tarefa na tela de bloqueio",
+      "plataformas": [
+        "and",
+        "ios"
+      ],
+      "como_chegar": "Notificação de tarefa na tela de bloqueio"
+    },
+    {
+      "id": "lembretes-notificacao-evento",
+      "tela": "Lembretes",
+      "estado": "notificacaoEvento",
+      "rfs": [
+        "RF-TAR-LEMBRETE-003"
+      ],
+      "criterios": [
+        "RF-TAR-LEMBRETE-003:C01"
+      ],
+      "descricao": "Notificação de evento",
+      "plataformas": [
+        "and",
+        "ios"
+      ],
+      "como_chegar": "Notificação de evento"
+    },
+    {
+      "id": "lembretes-notificacao-escondida",
+      "tela": "Lembretes",
+      "estado": "notificacaoEscondida",
+      "rfs": [
+        "RF-TAR-LEMBRETE-004"
+      ],
+      "criterios": [
+        "RF-TAR-LEMBRETE-004:C03"
+      ],
+      "descricao": "Notificação com os detalhes escondidos",
+      "plataformas": [
+        "and",
+        "ios"
+      ],
+      "como_chegar": "Notificação com os detalhes escondidos"
+    },
+    {
+      "id": "quadro-tarefas-hoje",
+      "tela": "QuadroTarefas",
+      "estado": "hoje",
+      "rfs": [
+        "RF-TAR-QUADRO-001",
+        "RF-TAR-ROTINA-002",
+        "RF-TAR-CHORE-002",
+        "RF-TAR-CHORE-005"
+      ],
+      "criterios": [
+        "RF-TAR-QUADRO-001:C01",
+        "RF-TAR-QUADRO-001:C02",
+        "RF-TAR-ROTINA-002:C01",
+        "RF-TAR-ROTINA-002:C03",
+        "RF-TAR-CHORE-002:C01",
+        "RF-TAR-CHORE-002:C03",
+        "RF-TAR-CHORE-005:C01"
+      ],
+      "descricao": "Hoje: livres e um grupo por membro, com a pendência primeiro",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "tasks?state=hoje",
+        "tamanhos": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ]
+      },
+      "como_chegar": "Hoje: livres e um grupo por membro, com a pendência primeiro"
+    },
+    {
+      "id": "quadro-tarefas-membro",
+      "tela": "QuadroTarefas",
+      "estado": "membro",
+      "rfs": [
+        "RF-TAR-QUADRO-001"
+      ],
+      "criterios": [
+        "RF-TAR-QUADRO-001:C03"
+      ],
+      "descricao": "Só o grupo de um membro",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "tasks?state=membro",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Só o grupo de um membro"
+    },
+    {
+      "id": "quadro-tarefas-parte-escondida",
+      "tela": "QuadroTarefas",
+      "estado": "parteEscondida",
+      "rfs": [
+        "RF-TAR-QUADRO-001"
+      ],
+      "criterios": [
+        "RF-TAR-QUADRO-001:C04"
+      ],
+      "descricao": "Manhã escondida no grupo da Marina",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "tasks?state=parteEscondida",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Manhã escondida no grupo da Marina"
+    },
+    {
+      "id": "quadro-tarefas-vazio",
+      "tela": "QuadroTarefas",
+      "estado": "vazio",
+      "rfs": [
+        "RF-TAR-QUADRO-001"
+      ],
+      "criterios": [
+        "RF-TAR-QUADRO-001:C07"
+      ],
+      "descricao": "Família sem tarefas",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "tasks?state=vazio",
+        "tamanhos": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ]
+      },
+      "como_chegar": "Família sem tarefas"
+    },
+    {
+      "id": "quadro-tarefas-marcada",
+      "tela": "QuadroTarefas",
+      "estado": "marcada",
+      "rfs": [
+        "RF-TAR-QUADRO-005"
+      ],
+      "criterios": [
+        "RF-TAR-QUADRO-005:C01"
+      ],
+      "descricao": "Marcar com um toque: “Treinar”",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "tasks?state=marcada",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Marcar com um toque: “Treinar”"
+    },
+    {
+      "id": "quadro-tarefas-livre-feita",
+      "tela": "QuadroTarefas",
+      "estado": "livreFeita",
+      "rfs": [
+        "RF-TAR-CHORE-005"
+      ],
+      "criterios": [
+        "RF-TAR-CHORE-005:C02"
+      ],
+      "descricao": "Livre marcada: conta para quem fez, e dá para trocar",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "tasks?state=livreFeita",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Livre marcada: conta para quem fez, e dá para trocar"
+    },
+    {
+      "id": "quadro-tarefas-quem-fez",
+      "tela": "QuadroTarefas",
+      "estado": "quemFez",
+      "rfs": [
+        "RF-TAR-CHORE-005"
+      ],
+      "criterios": [
+        "RF-TAR-CHORE-005:C02"
+      ],
+      "descricao": "Trocar quem fez a tarefa livre",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "tasks?state=quemFez",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Trocar quem fez a tarefa livre"
+    },
+    {
+      "id": "quadro-tarefas-pega",
+      "tela": "QuadroTarefas",
+      "estado": "pega",
+      "rfs": [
+        "RF-TAR-CHORE-005"
+      ],
+      "criterios": [
+        "RF-TAR-CHORE-005:C03"
+      ],
+      "descricao": "“Pegar para mim”: a livre passa para o grupo",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "tasks?state=pega",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "“Pegar para mim”: a livre passa para o grupo"
+    },
+    {
+      "id": "quadro-tarefas-ja-pega",
+      "tela": "QuadroTarefas",
+      "estado": "jaPega",
+      "rfs": [
+        "RF-TAR-CHORE-005"
+      ],
+      "criterios": [
+        "RF-TAR-CHORE-005:C04"
+      ],
+      "descricao": "Alguém pegou antes",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "tasks?state=jaPega",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Alguém pegou antes"
+    },
+    {
+      "id": "quadro-tarefas-comemoracao",
+      "tela": "QuadroTarefas",
+      "estado": "comemoracao",
+      "rfs": [
+        "RF-TAR-QUADRO-010"
+      ],
+      "criterios": [
+        "RF-TAR-QUADRO-010:C01"
+      ],
+      "descricao": "Tudo feito hoje: comemoração",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "tasks?state=comemoracao",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Tudo feito hoje: comemoração"
+    },
+    {
+      "id": "quadro-tarefas-sem-movimento",
+      "tela": "QuadroTarefas",
+      "estado": "semMovimento",
+      "rfs": [
+        "RF-TAR-QUADRO-010"
+      ],
+      "criterios": [
+        "RF-TAR-QUADRO-010:C03"
+      ],
+      "descricao": "Tudo feito hoje, com movimento reduzido",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "tasks?state=semMovimento",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Tudo feito hoje, com movimento reduzido"
+    },
+    {
+      "id": "quadro-tarefas-amanha",
+      "tela": "QuadroTarefas",
+      "estado": "amanha",
+      "rfs": [
+        "RF-TAR-QUADRO-002"
+      ],
+      "criterios": [
+        "RF-TAR-QUADRO-002:C01",
+        "RF-TAR-QUADRO-002:C03"
+      ],
+      "descricao": "Dia seguinte: só o previsto",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "tasks?state=amanha",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Dia seguinte: só o previsto"
+    },
+    {
+      "id": "quadro-tarefas-ontem",
+      "tela": "QuadroTarefas",
+      "estado": "ontem",
+      "rfs": [
+        "RF-TAR-QUADRO-002",
+        "RF-TAR-QUADRO-005",
+        "RF-TAR-ROTINA-002"
+      ],
+      "criterios": [
+        "RF-TAR-QUADRO-002:C02",
+        "RF-TAR-QUADRO-005:C06"
+      ],
+      "descricao": "Dia passado: o que foi feito, sem cobrança",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "tasks?state=ontem",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Dia passado: o que foi feito, sem cobrança"
+    },
+    {
+      "id": "quadro-tarefas-novo-ciclo",
+      "tela": "QuadroTarefas",
+      "estado": "novoCiclo",
+      "rfs": [
+        "RF-TAR-CHORE-003"
+      ],
+      "criterios": [
+        "RF-TAR-CHORE-003:C02"
+      ],
+      "descricao": "Sexta-feira: o novo ciclo de “Levar o lixo” encerrou o de terça",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "tasks?state=novoCiclo",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Sexta-feira: o novo ciclo de “Levar o lixo” encerrou o de terça"
+    },
+    {
+      "id": "quadro-tarefas-semana",
+      "tela": "QuadroTarefas",
+      "estado": "semana",
+      "rfs": [
+        "RF-TAR-QUADRO-002"
+      ],
+      "criterios": [
+        "RF-TAR-QUADRO-002:C04"
+      ],
+      "descricao": "Semana",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "tasks?state=semana",
+        "tamanhos": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ]
+      },
+      "como_chegar": "Semana"
+    },
+    {
+      "id": "quadro-tarefas-filtro",
+      "tela": "QuadroTarefas",
+      "estado": "filtro",
+      "rfs": [
+        "RF-TAR-QUADRO-003"
+      ],
+      "criterios": [
+        "RF-TAR-QUADRO-003:C02"
+      ],
+      "descricao": "Filtro",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "tasks?state=filtro",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Filtro"
+    },
+    {
+      "id": "quadro-tarefas-filtrado",
+      "tela": "QuadroTarefas",
+      "estado": "filtrado",
+      "rfs": [
+        "RF-TAR-QUADRO-003"
+      ],
+      "criterios": [
+        "RF-TAR-QUADRO-003:C01",
+        "RF-TAR-QUADRO-003:C03"
+      ],
+      "descricao": "Filtro ligado, com indicação",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "tasks?state=filtrado",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Filtro ligado, com indicação"
+    },
+    {
+      "id": "quadro-tarefas-busca",
+      "tela": "QuadroTarefas",
+      "estado": "busca",
+      "rfs": [
+        "RF-TAR-QUADRO-004"
+      ],
+      "criterios": [
+        "RF-TAR-QUADRO-004:C01"
+      ],
+      "descricao": "Busca",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "tasks?state=busca",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Busca"
+    },
+    {
+      "id": "quadro-tarefas-busca-vazia",
+      "tela": "QuadroTarefas",
+      "estado": "buscaVazia",
+      "rfs": [
+        "RF-TAR-QUADRO-004"
+      ],
+      "criterios": [
+        "RF-TAR-QUADRO-004:C02"
+      ],
+      "descricao": "Busca sem resultado",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "tasks?state=buscaVazia",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Busca sem resultado"
+    },
+    {
+      "id": "quadro-tarefas-acoes",
+      "tela": "QuadroTarefas",
+      "estado": "acoes",
+      "rfs": [
+        "RF-TAR-QUADRO-006",
+        "RF-TAR-QUADRO-007",
+        "RF-TAR-QUADRO-008"
+      ],
+      "criterios": [
+        "RF-TAR-QUADRO-006:C01"
+      ],
+      "descricao": "Opções de uma tarefa que se repete",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "tasks?state=acoes",
+        "tamanhos": [
+          "compact",
+          "large"
+        ]
+      },
+      "como_chegar": "Opções de uma tarefa que se repete"
+    },
+    {
+      "id": "quadro-tarefas-acoes-rotina",
+      "tela": "QuadroTarefas",
+      "estado": "acoesRotina",
+      "rfs": [
+        "RF-TAR-HABITO-001"
+      ],
+      "criterios": [],
+      "descricao": "Opções de uma rotina, com histórico",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "tasks?state=acoesRotina",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Opções de uma rotina, com histórico"
+    },
+    {
+      "id": "quadro-tarefas-acoes-unica",
+      "tela": "QuadroTarefas",
+      "estado": "acoesUnica",
+      "rfs": [
+        "RF-TAR-QUADRO-006"
+      ],
+      "criterios": [
+        "RF-TAR-QUADRO-006:C03"
+      ],
+      "descricao": "Opções de uma tarefa que não se repete: sem “Pular”",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "tasks?state=acoesUnica",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Opções de uma tarefa que não se repete: sem “Pular”"
+    },
+    {
+      "id": "quadro-tarefas-acoes-livre",
+      "tela": "QuadroTarefas",
+      "estado": "acoesLivre",
+      "rfs": [
+        "RF-TAR-CHORE-005"
+      ],
+      "criterios": [
+        "RF-TAR-CHORE-005:C01"
+      ],
+      "descricao": "Opções de uma tarefa livre",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "tasks?state=acoesLivre",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Opções de uma tarefa livre"
+    },
+    {
+      "id": "quadro-tarefas-acoes-pega",
+      "tela": "QuadroTarefas",
+      "estado": "acoesPega",
+      "rfs": [
+        "RF-TAR-CHORE-005"
+      ],
+      "criterios": [
+        "RF-TAR-CHORE-005:C03"
+      ],
+      "descricao": "Opções da livre que você pegou: “Devolver” no lugar de “Pegar para mim”",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "tasks?state=acoesPega",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Opções da livre que você pegou: “Devolver” no lugar de “Pegar para mim”"
+    },
+    {
+      "id": "quadro-tarefas-acoes-pulada",
+      "tela": "QuadroTarefas",
+      "estado": "acoesPulada",
+      "rfs": [
+        "RF-TAR-QUADRO-006"
+      ],
+      "criterios": [
+        "RF-TAR-QUADRO-006:C02"
+      ],
+      "descricao": "Opções de uma pulada: “Desfazer pulo” no lugar de “Pular desta vez”",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "tasks?state=acoesPulada",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Opções de uma pulada: “Desfazer pulo” no lugar de “Pular desta vez”"
+    },
+    {
+      "id": "quadro-tarefas-acoes-dia",
+      "tela": "QuadroTarefas",
+      "estado": "acoesDia",
+      "rfs": [
+        "RF-TAR-QUADRO-005"
+      ],
+      "criterios": [
+        "RF-TAR-QUADRO-005:C02",
+        "RF-TAR-QUADRO-005:C03"
+      ],
+      "descricao": "Opções de uma tarefa feita: por quem conta e quem marcou",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "tasks?state=acoesDia",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Opções de uma tarefa feita: por quem conta e quem marcou"
+    },
+    {
+      "id": "quadro-tarefas-pulada",
+      "tela": "QuadroTarefas",
+      "estado": "pulada",
+      "rfs": [
+        "RF-TAR-QUADRO-006"
+      ],
+      "criterios": [
+        "RF-TAR-QUADRO-006:C01"
+      ],
+      "descricao": "Pulada desta vez, com desfazer",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "tasks?state=pulada",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Pulada desta vez, com desfazer"
+    },
+    {
+      "id": "quadro-tarefas-excluir",
+      "tela": "QuadroTarefas",
+      "estado": "excluir",
+      "rfs": [
+        "RF-TAR-QUADRO-008"
+      ],
+      "criterios": [
+        "RF-TAR-QUADRO-008:C01"
+      ],
+      "descricao": "Excluir: alcance",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "tasks?state=excluir",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Excluir: alcance"
+    },
+    {
+      "id": "quadro-tarefas-excluir-tudo",
+      "tela": "QuadroTarefas",
+      "estado": "excluirTudo",
+      "rfs": [
+        "RF-TAR-QUADRO-008"
+      ],
+      "criterios": [
+        "RF-TAR-QUADRO-008:C02"
+      ],
+      "descricao": "Excluir tudo: diz o que será perdido",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "tasks?state=excluirTudo",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Excluir tudo: diz o que será perdido"
+    },
+    {
+      "id": "quadro-tarefas-excluida",
+      "tela": "QuadroTarefas",
+      "estado": "excluida",
+      "rfs": [
+        "RF-TAR-QUADRO-008"
+      ],
+      "criterios": [
+        "RF-TAR-QUADRO-008:C01"
+      ],
+      "descricao": "Excluída a partir de hoje",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "tasks?state=excluida",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Excluída a partir de hoje"
+    },
+    {
+      "id": "quadro-tarefas-adicionar",
+      "tela": "QuadroTarefas",
+      "estado": "adicionar",
+      "rfs": [
+        "RF-TAR-QUADRO-001"
+      ],
+      "criterios": [],
+      "descricao": "Adicionar: rotina, tarefa doméstica ou da caixa",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "tasks?state=adicionar",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Adicionar: rotina, tarefa doméstica ou da caixa"
+    },
+    {
+      "id": "quadro-tarefas-menu",
+      "tela": "QuadroTarefas",
+      "estado": "menu",
+      "rfs": [
+        "RF-TAR-QUADRO-001"
+      ],
+      "criterios": [],
+      "descricao": "Mais opções: estrelas, recompensas, caixa e lembretes",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "tasks?state=menu",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Mais opções: estrelas, recompensas, caixa e lembretes"
+    },
+    {
+      "id": "quadro-tarefas-pedido",
+      "tela": "QuadroTarefas",
+      "estado": "pedido",
+      "rfs": [
+        "RF-TAR-QUADRO-001"
+      ],
+      "criterios": [],
+      "descricao": "Aviso discreto de um pedido de recompensa",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "tasks?state=pedido",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Aviso discreto de um pedido de recompensa"
+    },
+    {
+      "id": "quadro-tarefas-nao-existe",
+      "tela": "QuadroTarefas",
+      "estado": "naoExiste",
+      "rfs": [
+        "RF-TAR-LEMBRETE-004"
+      ],
+      "criterios": [
+        "RF-TAR-LEMBRETE-004:C02"
+      ],
+      "descricao": "O lembrete era de uma tarefa que não existe mais",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "tasks?state=naoExiste",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "O lembrete era de uma tarefa que não existe mais"
+    },
+    {
+      "id": "quadro-tarefas-sem-conexao",
+      "tela": "QuadroTarefas",
+      "estado": "semConexao",
+      "rfs": [
+        "RF-TAR-QUADRO-001"
+      ],
+      "criterios": [],
+      "descricao": "Sem conexão: último quadro carregado",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "tasks?state=semConexao",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Sem conexão: último quadro carregado"
+    },
+    {
+      "id": "quadro-tarefas-marcar-sem-conexao",
+      "tela": "QuadroTarefas",
+      "estado": "marcarSemConexao",
+      "rfs": [
+        "RF-TAR-QUADRO-005"
+      ],
+      "criterios": [
+        "RF-TAR-QUADRO-005:C05"
+      ],
+      "descricao": "Marcar sem conexão: nada muda",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "tasks?state=marcarSemConexao",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Marcar sem conexão: nada muda"
+    },
+    {
+      "id": "quadro-tarefas-carregando",
+      "tela": "QuadroTarefas",
+      "estado": "carregando",
+      "rfs": [
+        "RF-TAR-QUADRO-001"
+      ],
+      "criterios": [],
+      "descricao": "Carregando",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "tasks?state=carregando",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Carregando"
+    },
+    {
+      "id": "quadro-tarefas-dependente",
+      "tela": "QuadroTarefas",
+      "estado": "dependente",
+      "rfs": [
+        "RF-TAR-QUADRO-009"
+      ],
+      "criterios": [
+        "RF-TAR-QUADRO-009:C01"
+      ],
+      "descricao": "O quadro do Theo, com conta própria",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "tasks?state=dependente",
+        "tamanhos": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ]
+      },
+      "como_chegar": "O quadro do Theo, com conta própria"
+    },
+    {
+      "id": "quadro-tarefas-dependente-acoes",
+      "tela": "QuadroTarefas",
+      "estado": "dependenteAcoes",
+      "rfs": [
+        "RF-TAR-QUADRO-009"
+      ],
+      "criterios": [
+        "RF-TAR-QUADRO-009:C03"
+      ],
+      "descricao": "Opções do Theo: sem criar, editar, pular nem excluir",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "tasks?state=dependenteAcoes",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Opções do Theo: sem criar, editar, pular nem excluir"
+    },
+    {
+      "id": "recompensas-lista",
+      "tela": "Recompensas",
+      "estado": "lista",
+      "rfs": [
+        "RF-TAR-ESTRELA-004",
+        "RF-TAR-ESTRELA-005"
+      ],
+      "criterios": [
+        "RF-TAR-ESTRELA-004:C01",
+        "RF-TAR-ESTRELA-005:C04"
+      ],
+      "descricao": "Recompensas para a Lia, com o que falta",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "tasks/rewards?state=lista",
+        "tamanhos": [
+          "compact",
+          "large"
+        ]
+      },
+      "como_chegar": "Recompensas para a Lia, com o que falta"
+    },
+    {
+      "id": "recompensas-vazia",
+      "tela": "Recompensas",
+      "estado": "vazia",
+      "rfs": [
+        "RF-TAR-ESTRELA-005"
+      ],
+      "criterios": [],
+      "descricao": "Nenhuma recompensa ainda",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "tasks/rewards?state=vazia",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Nenhuma recompensa ainda"
+    },
+    {
+      "id": "recompensas-nova",
+      "tela": "Recompensas",
+      "estado": "nova",
+      "rfs": [
+        "RF-TAR-ESTRELA-004"
+      ],
+      "criterios": [
+        "RF-TAR-ESTRELA-004:C01"
+      ],
+      "descricao": "Nova recompensa",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "tasks/rewards?state=nova",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Nova recompensa"
+    },
+    {
+      "id": "recompensas-nova-erros",
+      "tela": "Recompensas",
+      "estado": "novaErros",
+      "rfs": [
+        "RF-TAR-ESTRELA-004"
+      ],
+      "criterios": [
+        "RF-TAR-ESTRELA-004:C02"
+      ],
+      "descricao": "Título e custo faltando",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "tasks/rewards?state=novaErros",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Título e custo faltando"
+    },
+    {
+      "id": "recompensas-acoes",
+      "tela": "Recompensas",
+      "estado": "acoes",
+      "rfs": [
+        "RF-TAR-ESTRELA-005"
+      ],
+      "criterios": [],
+      "descricao": "Opções da recompensa",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "tasks/rewards?state=acoes",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Opções da recompensa"
+    },
+    {
+      "id": "recompensas-excluir",
+      "tela": "Recompensas",
+      "estado": "excluir",
+      "rfs": [
+        "RF-TAR-ESTRELA-004"
+      ],
+      "criterios": [
+        "RF-TAR-ESTRELA-004:C04"
+      ],
+      "descricao": "Excluir recompensa",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "tasks/rewards?state=excluir",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Excluir recompensa"
+    },
+    {
+      "id": "recompensas-resgatar",
+      "tela": "Recompensas",
+      "estado": "resgatar",
+      "rfs": [
+        "RF-TAR-ESTRELA-005"
+      ],
+      "criterios": [
+        "RF-TAR-ESTRELA-005:C01"
+      ],
+      "descricao": "Confirmar o resgate",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "tasks/rewards?state=resgatar",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Confirmar o resgate"
+    },
+    {
+      "id": "recompensas-resgatada",
+      "tela": "Recompensas",
+      "estado": "resgatada",
+      "rfs": [
+        "RF-TAR-ESTRELA-005"
+      ],
+      "criterios": [
+        "RF-TAR-ESTRELA-005:C01"
+      ],
+      "descricao": "Resgate feito, com o saldo novo",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "tasks/rewards?state=resgatada",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Resgate feito, com o saldo novo"
+    },
+    {
+      "id": "recompensas-saldo-mudou",
+      "tela": "Recompensas",
+      "estado": "saldoMudou",
+      "rfs": [
+        "RF-TAR-ESTRELA-005"
+      ],
+      "criterios": [
+        "RF-TAR-ESTRELA-005:C05"
+      ],
+      "descricao": "O saldo mudou em outro aparelho",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "tasks/rewards?state=saldoMudou",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "O saldo mudou em outro aparelho"
+    },
+    {
+      "id": "recompensas-pedidos",
+      "tela": "Recompensas",
+      "estado": "pedidos",
+      "rfs": [
+        "RF-TAR-ESTRELA-005"
+      ],
+      "criterios": [
+        "RF-TAR-ESTRELA-005:C03"
+      ],
+      "descricao": "Pedido do Theo para aceitar ou recusar",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "tasks/rewards?state=pedidos",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Pedido do Theo para aceitar ou recusar"
+    },
+    {
+      "id": "recompensas-aceito",
+      "tela": "Recompensas",
+      "estado": "aceito",
+      "rfs": [
+        "RF-TAR-ESTRELA-005"
+      ],
+      "criterios": [
+        "RF-TAR-ESTRELA-005:C03"
+      ],
+      "descricao": "Pedido aceito",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "tasks/rewards?state=aceito",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Pedido aceito"
+    },
+    {
+      "id": "recompensas-recusado",
+      "tela": "Recompensas",
+      "estado": "recusado",
+      "rfs": [
+        "RF-TAR-ESTRELA-005"
+      ],
+      "criterios": [
+        "RF-TAR-ESTRELA-005:C03"
+      ],
+      "descricao": "Pedido recusado: as estrelas voltam",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "tasks/rewards?state=recusado",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Pedido recusado: as estrelas voltam"
+    },
+    {
+      "id": "recompensas-dependente",
+      "tela": "Recompensas",
+      "estado": "dependente",
+      "rfs": [
+        "RF-TAR-ESTRELA-005"
+      ],
+      "criterios": [
+        "RF-TAR-ESTRELA-005:C02"
+      ],
+      "descricao": "Theo escolhe uma recompensa",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "tasks/rewards?state=dependente",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Theo escolhe uma recompensa"
+    },
+    {
+      "id": "recompensas-pedir",
+      "tela": "Recompensas",
+      "estado": "pedir",
+      "rfs": [
+        "RF-TAR-ESTRELA-005"
+      ],
+      "criterios": [
+        "RF-TAR-ESTRELA-005:C02"
+      ],
+      "descricao": "Theo confirma o pedido",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "tasks/rewards?state=pedir",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Theo confirma o pedido"
+    },
+    {
+      "id": "recompensas-aguardando",
+      "tela": "Recompensas",
+      "estado": "aguardando",
+      "rfs": [
+        "RF-TAR-ESTRELA-005"
+      ],
+      "criterios": [
+        "RF-TAR-ESTRELA-005:C02"
+      ],
+      "descricao": "“Aguardando um adulto”, com as estrelas reservadas",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "tasks/rewards?state=aguardando",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "“Aguardando um adulto”, com as estrelas reservadas"
+    },
+    {
+      "id": "recompensas-nao-aceito",
+      "tela": "Recompensas",
+      "estado": "naoAceito",
+      "rfs": [
+        "RF-TAR-ESTRELA-005"
+      ],
+      "criterios": [
+        "RF-TAR-ESTRELA-005:C03"
+      ],
+      "descricao": "O pedido do Theo não foi aceito",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "tasks/rewards?state=naoAceito",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "O pedido do Theo não foi aceito"
+    }
+  ]
+}

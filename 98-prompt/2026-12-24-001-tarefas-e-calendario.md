@@ -21,3 +21,11 @@ quando o PR entrar gere uma auditoria de requisito para garantir que está pront
 ## Prompt 5 (2026-12-24, sobre a r05 e os 11 RNFs)
 
 aprovado
+
+## Prompt 6 (2026-12-24)
+
+assim que os PRs entrarem pode iniciar o desenvolvimento
+
+## Prompt 7 (2026-12-24, sobre os textos em português e inglês)
+
+considere os textos pre-aprovados
