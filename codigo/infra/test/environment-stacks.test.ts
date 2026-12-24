@@ -74,6 +74,9 @@ const PUBLIC_ROUTES = {
     'POST /api/waitlist/v1/unsubscribe',
   ],
   dev: [
+    // The MCP server checks the token itself: its 401 says where to sign in (ADR-0062).
+    'ANY /mcp',
+    'GET /.well-known/oauth-protected-resource/mcp',
     'POST /api/auth/v1/session',
     'POST /api/backoffice/v1/commands/CreateTestOperator',
     'POST /api/backoffice/v1/commands/DeleteTestOperator',
@@ -197,6 +200,13 @@ describe.each(['dev', 'prod'] as const)('environment app %s', (env) => {
     expect(policy.FiltersConfig.filter(({ InputModalities }) => InputModalities?.includes('IMAGE')).map(({ Type }) => Type)).toEqual(['HATE', 'INSULTS', 'SEXUAL', 'VIOLENCE']);
     // The only tier that reads Portuguese.
     expect(policy.ContentFiltersTierConfig).toEqual({ TierName: 'STANDARD' });
+  });
+
+  it.runIf(env === 'dev')('svc-agente: a proposal saved only in part reaches the alarms (ADR-0054 §5)', () => {
+    const stack = services.find((s) => s.name === 'mfp-dev-svc-agente')!;
+    const [, filter] = ofType(stack, 'AWS::Logs::MetricFilter')[0]!;
+    expect(filter.Properties).toMatchObject({ FilterPattern: '{ $.event = "proposal.not_undone" }', MetricTransformations: [{ MetricName: 'ProposalNotUndone', MetricValue: '1' }] });
+    expect(ofType(stack, 'AWS::CloudWatch::Alarm').map(([, r]) => r.Properties)).toContainEqual(expect.objectContaining({ MetricName: 'ProposalNotUndone', Threshold: 0, AlarmActions: [expect.anything()] }));
   });
 
   it.runIf(env === 'dev')('svc-agente: a deleted account, and no other event, reaches the erasure of the history', () => {

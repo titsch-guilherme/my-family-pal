@@ -42,7 +42,7 @@ export function RecipeDetailPage() {
   if (context.isPending || recipe.isPending) {
     return (
       <Screen centered gap={4} topBar={<RecipeBar title={t.nav.recipes} back={back} />}>
-        <Loading />
+        <Loading shape="item" />
       </Screen>
     );
   }
