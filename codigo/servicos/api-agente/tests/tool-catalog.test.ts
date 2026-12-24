@@ -43,6 +43,7 @@ describe('tools (ADR-0052 §3)', () => {
       'delete_workout_plan',
       'duplicate_meal',
       'duplicate_weekly_menu',
+      'generate_weekly_menu',
       'leave_family',
       'log_planned_meal',
       'log_workout_session',

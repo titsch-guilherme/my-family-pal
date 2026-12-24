@@ -1,6 +1,6 @@
 import { ConflictError, ForbiddenError } from '@mfp/service-kit/errors';
 import type { Conversation, Message, MessagePart } from '../domain/conversation.ts';
-import { NOTICES, notSaved } from '../domain/notices.ts';
+import { NOTICES, notSaved, type NoticePart } from '../domain/notices.ts';
 import { executingUntil, isExpired, withCard, type PendingAction } from '../domain/pending-action.ts';
 import { actionIdOf, entryOf, type ActionEntry } from '../domain/action-record.ts';
 import type { ActionLog } from '../ports/action-log.ts';
@@ -85,12 +85,15 @@ export const resolvePendingActionHandler = ({ members, conversations, commands, 
     let failure: ToolOutcome['state'] | undefined;
     const record = recorder({ caller, member, conversationId });
     const entries: ActionEntry[] = [];
+    const notices: NoticePart[] = [];
     for (const [index, step] of steps.entries()) {
       const { command } = step;
       const entry: ActionEntry = { ...entryOf(step), confirmation: action.proposal ? 'proposal' : 'confirmed', ...(action.confirmedAt ? { confirmedAt: action.confirmedAt } : {}) };
       // On record before it goes out. When that fails, it is like an execution that stopped halfway: a later touch goes on.
       await record(actionIdOf(pendingActionId, index), entry);
-      const { state } = await commands.send(command, { caller, member, conversationId, idempotencyKey: keyOf(index) });
+      const sent = await commands.send(command, { caller, member, conversationId, idempotencyKey: keyOf(index) });
+      const { state } = sent;
+      if (sent.state === 'ok') notices.push(...(sent.notices ?? []));
       entries.push({ ...entry, outcome: recordedOutcome(state) });
       // What was made stays, and nothing after the first failure goes out (RN-IA-LIMITES-013).
       if (state !== 'ok') {
@@ -105,7 +108,7 @@ export const resolvePendingActionHandler = ({ members, conversations, commands, 
       await finishProposal(caller.userId, action, { message, updatedAt }, failure);
       return { state: failure ? 'failed' : 'saved' };
     }
-    const outcome = failure ? unfinished(action, made, failure) : [];
+    const outcome = [...(failure ? unfinished(action, made, failure) : []), ...notices];
     await conversations.finishAction(caller.userId, { ...action, state: failure ? 'failed' : 'done' }, { ...message, parts: [...message.parts, ...outcome] });
     return { state: failure ? 'failed' : 'confirmed' };
   };

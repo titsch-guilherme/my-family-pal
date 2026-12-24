@@ -80,7 +80,11 @@ const answerOf = (callId: string, outcome: ToolOutcome): ToolAnswer => {
     const content = data.length > MAX_RESULT_CHARS ? JSON.stringify({ truncated: true, data: data.slice(0, MAX_RESULT_CHARS) }) : `{"data":${data}}`;
     return { callId, failed: false, content };
   }
-  if (outcome.state === 'done') return { callId, failed: false, content: '{"done":true,"message":"Made. The app shows a card with it."}' };
+  if (outcome.state === 'done') {
+    const { notices = [] } = outcome;
+    const message = notices.length > 0 ? 'Made, except for what could not be met. The app shows a card with it and says what was left out: do not say that it was applied.' : 'Made. The app shows a card with it.';
+    return { callId, failed: false, content: JSON.stringify({ done: true, message, ...(notices.length > 0 ? { notMet: notices.map(({ params }) => params) } : {}) }) };
+  }
   // Only when something else in the round failed: otherwise the card ends the request, for the person to decide.
   if (outcome.state === 'to_confirm') return { callId, failed: true, content: JSON.stringify({ error: 'not_executed', message: 'No card yet, because another call failed. Solve that one with the person, or propose the others again together.' }) };
   if (outcome.state === 'proposed') return { callId, failed: true, content: JSON.stringify({ error: 'not_executed', message: 'No card: a proposal goes alone, one at a time. Solve what failed, or propose only one now and leave the rest for after the person decides.' }) };
@@ -186,7 +190,7 @@ class ToolGate {
     const undo = outcome.state === 'done' && outcome.undo ? { command: outcome.undo, until: new Date(this.#records.now().getTime() + UNDO_MS).toISOString() } : undefined;
     // Already made, or refused: without the outcome on record, it stays there as one that went out.
     const recorded = await this.#record(actionId, { ...entry, outcome: recordedOutcome(outcome.state), ...(undo ? { undo } : {}) });
-    if (outcome.state === 'done') this.cards.push({ ...outcome.card, actionId, ...(undo && recorded ? { undo: { state: 'available', until: undo.until } } : {}) });
+    if (outcome.state === 'done') this.cards.push({ ...outcome.card, actionId, ...(undo && recorded ? { undo: { state: 'available', until: undo.until } } : {}) }, ...(outcome.notices ?? []));
     return outcome;
   }
 

@@ -1,4 +1,5 @@
 import type { MessagePart } from '../domain/conversation.ts';
+import type { NoticePart } from '../domain/notices.ts';
 import type { ActionDraft, ActionStep, PendingCommand, ProposalDraft } from '../domain/pending-action.ts';
 import type { Locale } from '../domain/message-request.ts';
 import type { ChatRole } from '../domain/suggestions.ts';
@@ -8,9 +9,10 @@ import type { MemberContext } from './member-context.ts';
 
 /** `denied` and `rejected` do not change by repeating; `failed` already includes the automatic repetition. */
 export type ToolOutcome =
-  | { readonly state: 'ok'; readonly result: unknown }
+  /** `notices`: what a command did not do of what was asked. */
+  | { readonly state: 'ok'; readonly result: unknown; readonly notices?: readonly NoticePart[] }
   /** Changed without confirmation. Whoever records the action gives the card its `actionId`, and its "Desfazer" when there is an `undo`. */
-  | { readonly state: 'done'; readonly card: MessagePart; readonly undo?: PendingCommand }
+  | { readonly state: 'done'; readonly card: MessagePart; readonly undo?: PendingCommand; readonly notices?: readonly NoticePart[] }
   /** Nothing was changed: the action waits for the touch of the person. */
   | { readonly state: 'to_confirm'; readonly draft: ActionDraft }
   /** Nothing was changed: the person reviews it on a card, and saves it or asks for another. */

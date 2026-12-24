@@ -12,6 +12,8 @@ export interface PendingCommand {
   readonly service: string;
   readonly name: string;
   readonly body: Readonly<Record<string, unknown>>;
+  /** What the person asked for in it, one by one, in words: the service says which ones it could not meet. */
+  readonly requests?: readonly string[];
 }
 
 /** What the card shows. Built by the system from the action and the services, never by the model (ADR-0056 §3). */

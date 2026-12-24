@@ -3,6 +3,7 @@ import { Ajv2020, type ValidateFunction } from 'ajv/dist/2020.js';
 import addFormats from 'ajv-formats';
 import type { ServiceSlug } from '@mfp/contracts';
 import { localDate } from '../../../domain/local-date.ts';
+import { notApplied } from '../../../domain/notices.ts';
 import type { ChatRole } from '../../../domain/suggestions.ts';
 import type { AssistantTool, CommandSender, ToolCatalog, ToolContext, ToolOutcome } from '../../../ports/tools.ts';
 import { CATALOG_VERSION, TOOL_DEFINITIONS } from './catalog.generated.ts';
@@ -10,7 +11,7 @@ import { CONFIRMATIONS, leaveFamily } from './confirmations.ts';
 import { MAX_VALUE, textOf } from './labels.ts';
 import { PROPOSALS } from './meal-proposal.ts';
 import { isRefusal, reading, type Refusal } from './reads.ts';
-import { RESULTS, resultCard } from './results.ts';
+import { RESULTS, resultCard, unmetIn } from './results.ts';
 import type { ServiceClient, ServiceOutcome } from './service-client.ts';
 
 /** One query or command exposed to the assistant (`x-assistant`), as written by `scripts/generate-tools.ts`. */
@@ -37,6 +38,9 @@ export interface ToolDefinition {
   readonly inputSchema: { readonly type: string; readonly additionalProperties: boolean; readonly properties: object; readonly required: readonly string[] };
 }
 
+/** Limit of the contract for a value of a notice. */
+const MAX_PARAM = 120;
+
 const ajv = new Ajv2020({ strict: false, allErrors: true, multipleOfPrecision: 6 });
 addFormats.default(ajv);
 
@@ -48,6 +52,13 @@ const outcomeOf = (answer: ServiceOutcome | Refusal): ToolOutcome => {
   if (answer.status === 401 || answer.status === 403) return { state: 'denied' };
   if (answer.status === 404) return { state: 'not_found' };
   return { state: 'rejected', ...('reason' in answer && answer.reason ? { reason: answer.reason } : {}) };
+};
+
+const withNotices = (outcome: ToolOutcome, requests: readonly string[] = []): ToolOutcome => {
+  if (outcome.state !== 'ok') return outcome;
+  const unmet = unmetIn((outcome.result as { readonly result?: unknown }).result);
+  const notices = requests.filter((_, index) => unmet.has(index)).map((request) => notApplied(request.slice(0, MAX_PARAM)));
+  return notices.length > 0 ? { ...outcome, notices } : outcome;
 };
 
 const paramsFor = ({ systemParams }: ToolDefinition, { member, locale }: ToolContext) => ({
@@ -79,11 +90,11 @@ const proposal = (definition: ToolDefinition, services: ServiceClient): Assistan
     const chosen = { ...targeted(definition, context, args), ...definition.fixedParams };
     const described = await describe(services, context, chosen);
     if (!('summary' in described)) return outcomeOf(described);
-    const { summary, line, record, accepted } = described;
+    const { summary, line, record, accepted, requests } = described;
     // The highest, when a card does not say it.
     const level = confirmation === 'conditional' ? (described.level ?? 'reinforced') : confirmation;
     const body = { ...bodyOf(definition, context, chosen), ...(definition.newIdParam ? { [definition.newIdParam]: randomUUID() } : {}), ...accepted };
-    return { state: 'to_confirm', draft: { step: { tool: name, command: { service, name: operation, body }, line, level, ...(record ? { record } : {}), ...(summary.target ? { target: summary.target } : {}) }, summary: { level, ...summary } } };
+    return { state: 'to_confirm', draft: { step: { tool: name, command: { service, name: operation, body, ...(requests ? { requests } : {}) }, line, level, ...(record ? { record } : {}), ...(summary.target ? { target: summary.target } : {}) }, summary: { level, ...summary } } };
   };
 };
 
@@ -110,11 +121,11 @@ const direct = (definition: ToolDefinition, services: ServiceClient): Pick<Assis
         ...step,
         make: async (idempotencyKey) => {
           const { caller, conversationId } = context;
-          const outcome = outcomeOf(await services.send(caller, service, operation, { body, conversationId, idempotencyKey }));
+          const outcome = withNotices(outcomeOf(await services.send(caller, service, operation, { body, conversationId, idempotencyKey })), command.requests);
           if (outcome.state !== 'ok') return outcome;
           const made = outcome.result as { readonly result?: unknown; readonly aggregateId: string };
           const undo = command.undo?.(made.result);
-          return { state: 'done', card: resultCard(service, command, made), ...(undo ? { undo } : {}) };
+          return { state: 'done', card: resultCard(service, command, made), ...(undo ? { undo } : {}), ...(outcome.notices ? { notices: outcome.notices } : {}) };
         },
       };
     },
@@ -167,14 +178,14 @@ const toolOf = (definition: ToolDefinition, services: ServiceClient): AssistantT
 };
 
 export const createCommandSender = (services: ServiceClient): CommandSender => ({
-  send: async ({ service, name, body }, { caller, member, conversationId, idempotencyKey }) => {
+  send: async ({ service, name, body, requests }, { caller, member, conversationId, idempotencyKey }) => {
     // The same command deletes the family when nobody else is left, which the card did not say (RN-IA-LIMITES-006).
     if (name === 'LeaveFamily') {
       const now = new Date();
       const card = await leaveFamily(services, { caller, member, locale: 'en-US', conversationId, now, today: localDate(now, caller.timeZone) }, body);
       if (!('summary' in card)) return outcomeOf(card);
     }
-    return outcomeOf(await services.send(caller, service as ServiceSlug, name, { body, conversationId, idempotencyKey }));
+    return withNotices(outcomeOf(await services.send(caller, service as ServiceSlug, name, { body, conversationId, idempotencyKey })), requests);
   },
 });
 

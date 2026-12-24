@@ -4,6 +4,7 @@ import { findDiaryEntry, findProgressEntry } from './entries.ts';
 import { deleteGoal, recordBodyAssessment } from './goals.ts';
 import { amountLabel, dateLabel, dayLabel, joined, mealLabel, measureLabel, numberLabel, type TextKey } from './labels.ts';
 import { approveWeeklyMenu, confirmDuplicateMeal, confirmDuplicateWeeklyMenu, confirmUpdateMenuMeal } from './menu.ts';
+import { confirmGenerateWeeklyMenu } from './menu-generation.ts';
 import { deleteMemberMacroTargets, setDietaryRestrictions } from './member-nutrition.ts';
 import { NOT_FOUND, findMember, invalid, isRefusal, targetOf, type Member, type Refusal } from './reads.ts';
 import { archiveWorkoutPlan, chooseWorkoutPlan, copyWorkout, deleteCustomExercise, deleteWorkoutPlan, removeWorkoutFromPlan } from './workouts.ts';
@@ -153,6 +154,7 @@ export const CONFIRMATIONS: Readonly<Record<string, Describe>> = {
   DeleteWorkoutPlan: deleteWorkoutPlan,
   DuplicateMeal: confirmDuplicateMeal,
   DuplicateWeeklyMenu: confirmDuplicateWeeklyMenu,
+  GenerateWeeklyMenu: confirmGenerateWeeklyMenu,
   LeaveFamily: leaveFamily,
   RecordBodyAssessment: recordBodyAssessment,
   RemoveMember: removeMember,

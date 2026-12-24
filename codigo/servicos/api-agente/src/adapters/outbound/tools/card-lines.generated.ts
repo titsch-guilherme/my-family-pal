@@ -504,6 +504,22 @@ export const TEXTS = {
       "Aprovar o cardápio de {range}?"
     ]
   },
+  "menu.generate": {
+    "en-US": [
+      "Generate menu"
+    ],
+    "pt-BR": [
+      "Gerar cardápio"
+    ]
+  },
+  "menu.includeLateSnack": {
+    "en-US": [
+      "Include the late-night snack"
+    ],
+    "pt-BR": [
+      "Incluir o lanche da noite"
+    ]
+  },
   "menu.rangeSameMonth": {
     "en-US": [
       "{month} {start} to {end}"
@@ -534,6 +550,22 @@ export const TEXTS = {
     ],
     "pt-BR": [
       "Repetir uma semana"
+    ]
+  },
+  "menu.replaceApprovedHint": {
+    "en-US": [
+      "The current menu is discarded and the new one starts as a draft."
+    ],
+    "pt-BR": [
+      "O cardápio de agora é descartado e o novo nasce em rascunho."
+    ]
+  },
+  "menu.replaceDraftHint": {
+    "en-US": [
+      "The current draft is discarded."
+    ],
+    "pt-BR": [
+      "O rascunho de agora é descartado."
     ]
   },
   "menu.replaceWeekBody": {

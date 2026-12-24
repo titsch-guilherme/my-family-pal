@@ -32,11 +32,11 @@ interface Change {
   readonly isApproved: boolean;
 }
 
-const daysAfter = (date: string, days: number): string => new Date(Date.parse(`${date}T00:00:00Z`) + days * 86_400_000).toISOString().slice(0, 10);
+export const daysAfter = (date: string, days: number): string => new Date(Date.parse(`${date}T00:00:00Z`) + days * 86_400_000).toISOString().slice(0, 10);
 
-const mondayOf = (date: string): string => daysAfter(date, -((new Date(`${date}T00:00:00Z`).getUTCDay() + 6) % 7));
+export const mondayOf = (date: string): string => daysAfter(date, -((new Date(`${date}T00:00:00Z`).getUTCDay() + 6) % 7));
 
-const menuOf = async (read: Read, weekStart: string): Promise<WeeklyMenu | null> => (await read<{ menu: WeeklyMenu | null }>('nutrition', 'GetWeeklyMenu', { weekStart })).menu;
+export const menuOf = async (read: Read, weekStart: string): Promise<WeeklyMenu | null> => (await read<{ menu: WeeklyMenu | null }>('nutrition', 'GetWeeklyMenu', { weekStart })).menu;
 
 const NO_MENU = invalid('There is no such menu in the week of that day.');
 
@@ -50,7 +50,7 @@ const mealIn = ({ meals }: WeeklyMenu, { date, meal }: Slot): MenuMeal | undefin
 const slotLabel = ({ date, meal }: Slot, context: ToolContext, label: DateLabel): string => joined(mealLabel(meal, context.locale), label(date, context));
 
 /** "7 a 13 de dezembro". */
-const rangeOf = (weekStart: string, { locale }: ToolContext): string => {
+export const rangeOf = (weekStart: string, { locale }: ToolContext): string => {
   const end = daysAfter(weekStart, 6);
   const monthOf = (date: string): string => new Intl.DateTimeFormat(locale, { month: 'long', timeZone: 'UTC' }).format(new Date(`${date}T00:00:00Z`));
   const dayOf = (date: string): string => String(Number(date.slice(8)));

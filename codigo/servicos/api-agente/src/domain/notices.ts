@@ -17,6 +17,9 @@ export const NOTICES = {
 /** One change of a confirmed list that was not made. */
 export const notSaved = (item: string): NoticePart => ({ type: 'notice', kind: 'error', messageKey: 'assistant.error.partial', params: { item } });
 
+/** One request of a command that was made, which the service could not meet. */
+export const notApplied = (detail: string): NoticePart => ({ type: 'notice', kind: 'error', messageKey: 'assistant.menu.notApplied', params: { detail } });
+
 /** Why a request is refused before reaching the model, or `undefined` when it can go on. */
 export const refusalNotice = (availability: Availability): NoticePart | undefined => {
   switch (availability.state) {
