@@ -17,10 +17,21 @@
         "ios"
       ],
       "web": {
-        "rota": "calendar/connections?state=lista",
+        "rota": "calendar/connected?state=lista",
         "tamanhos": [
           "compact",
           "large"
+        ],
+        "passos": [
+          {
+            "pausa": 600
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "topo": true
+          }
         ]
       },
       "como_chegar": "Contas e links, com a última atualização"
@@ -40,9 +51,20 @@
         "ios"
       ],
       "web": {
-        "rota": "calendar/connections?state=vazia",
+        "rota": "calendar/connected?state=vazia",
         "tamanhos": [
           "compact"
+        ],
+        "passos": [
+          {
+            "pausa": 600
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "topo": true
+          }
         ]
       },
       "como_chegar": "Nenhuma agenda ainda"
@@ -63,9 +85,20 @@
         "ios"
       ],
       "web": {
-        "rota": "calendar/connections?state=escolherOrigem",
+        "rota": "calendar/connected",
         "tamanhos": [
           "compact"
+        ],
+        "passos": [
+          {
+            "pausa": 600
+          },
+          {
+            "clicar": "Conectar agenda"
+          },
+          {
+            "pausa": 300
+          }
         ]
       },
       "como_chegar": "De onde vem a agenda"
@@ -87,9 +120,14 @@
         "ios"
       ],
       "web": {
-        "rota": "calendar/connections?state=google",
+        "rota": "calendar/connected/google?state=google",
         "tamanhos": [
           "compact"
+        ],
+        "passos": [
+          {
+            "pausa": 600
+          }
         ]
       },
       "como_chegar": "Antes de abrir o Google: o que será lido"
@@ -111,9 +149,14 @@
         "ios"
       ],
       "web": {
-        "rota": "calendar/connections?state=googleCancelado",
+        "rota": "calendar/callback?state=vazia&error=access_denied",
         "tamanhos": [
           "compact"
+        ],
+        "passos": [
+          {
+            "pausa": 700
+          }
         ]
       },
       "como_chegar": "A pessoa cancelou no Google"
@@ -133,9 +176,14 @@
         "ios"
       ],
       "web": {
-        "rota": "calendar/connections?state=googleSemPermissao",
+        "rota": "calendar/connected/google?missing=1",
         "tamanhos": [
           "compact"
+        ],
+        "passos": [
+          {
+            "pausa": 600
+          }
         ]
       },
       "como_chegar": "Faltou dar a permissão de leitura"
@@ -157,9 +205,29 @@
         "ios"
       ],
       "web": {
-        "rota": "calendar/connections?state=escolher",
+        "rota": "calendar/connected/google?state=vazia",
         "tamanhos": [
           "compact"
+        ],
+        "passos": [
+          {
+            "pausa": 600
+          },
+          {
+            "clicar": "Continuar no Google"
+          },
+          {
+            "esperar": "Escolher agendas"
+          },
+          {
+            "pausa": 500
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "topo": true
+          }
         ]
       },
       "como_chegar": "Escolher as agendas: todas começam desligadas"
@@ -182,9 +250,20 @@
         "ios"
       ],
       "web": {
-        "rota": "calendar/connections?state=agenda",
+        "rota": "calendar/connected/cal-trabalho",
         "tamanhos": [
           "compact"
+        ],
+        "passos": [
+          {
+            "pausa": 600
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "topo": true
+          }
         ]
       },
       "como_chegar": "Uma agenda: dono, nome e detalhe"
@@ -207,9 +286,20 @@
         "ios"
       ],
       "web": {
-        "rota": "calendar/connections?state=agendaLink",
+        "rota": "calendar/connected/cal-escola",
         "tamanhos": [
           "compact"
+        ],
+        "passos": [
+          {
+            "pausa": 600
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "topo": true
+          }
         ]
       },
       "como_chegar": "Uma agenda por link: dono, nome, detalhe, trocar o link ou tirar"
@@ -232,9 +322,39 @@
         "ios"
       ],
       "web": {
-        "rota": "calendar/connections?state=link",
+        "rota": "calendar/connected/link",
         "tamanhos": [
           "compact"
+        ],
+        "passos": [
+          {
+            "esperar": "Nome"
+          },
+          {
+            "preencher": {
+              "campo": "Link da agenda",
+              "valor": "https://agenda.escola.example/publica.ics"
+            }
+          },
+          {
+            "preencher": {
+              "campo": "Nome",
+              "valor": "Escola da Lia"
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Lia",
+              "papel": "button",
+              "exato": true
+            }
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "topo": true
+          }
         ]
       },
       "como_chegar": "Assinar por link"
@@ -256,9 +376,27 @@
         "ios"
       ],
       "web": {
-        "rota": "calendar/connections?state=linkIcloud",
+        "rota": "calendar/connected/link?from=icloud",
         "tamanhos": [
           "compact"
+        ],
+        "passos": [
+          {
+            "esperar": "Nome"
+          },
+          {
+            "clicar": {
+              "texto": "Lia",
+              "papel": "button",
+              "exato": true
+            }
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "topo": true
+          }
         ]
       },
       "como_chegar": "Como conseguir o link no iCloud"
@@ -280,9 +418,27 @@
         "ios"
       ],
       "web": {
-        "rota": "calendar/connections?state=linkOutlook",
+        "rota": "calendar/connected/link?from=outlook",
         "tamanhos": [
           "compact"
+        ],
+        "passos": [
+          {
+            "esperar": "Nome"
+          },
+          {
+            "clicar": {
+              "texto": "Lia",
+              "papel": "button",
+              "exato": true
+            }
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "topo": true
+          }
         ]
       },
       "como_chegar": "Como conseguir o link no Outlook"
@@ -304,9 +460,49 @@
         "ios"
       ],
       "web": {
-        "rota": "calendar/connections?state=linkInvalido",
+        "rota": "calendar/connected/link",
         "tamanhos": [
           "compact"
+        ],
+        "passos": [
+          {
+            "esperar": "Nome"
+          },
+          {
+            "preencher": {
+              "campo": "Link da agenda",
+              "valor": "https://www.escola.example"
+            }
+          },
+          {
+            "preencher": {
+              "campo": "Nome",
+              "valor": "Escola da Lia"
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Lia",
+              "papel": "button",
+              "exato": true
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Salvar agenda",
+              "papel": "button",
+              "exato": true
+            }
+          },
+          {
+            "pausa": 600
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "topo": true
+          }
         ]
       },
       "como_chegar": "O link não é de uma agenda"
@@ -328,9 +524,49 @@
         "ios"
       ],
       "web": {
-        "rota": "calendar/connections?state=linkRecusado",
+        "rota": "calendar/connected/link",
         "tamanhos": [
           "compact"
+        ],
+        "passos": [
+          {
+            "esperar": "Nome"
+          },
+          {
+            "preencher": {
+              "campo": "Link da agenda",
+              "valor": "http://192.168.0.10/agenda.ics"
+            }
+          },
+          {
+            "preencher": {
+              "campo": "Nome",
+              "valor": "Escola da Lia"
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Lia",
+              "papel": "button",
+              "exato": true
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Salvar agenda",
+              "papel": "button",
+              "exato": true
+            }
+          },
+          {
+            "pausa": 600
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "topo": true
+          }
         ]
       },
       "como_chegar": "Endereço não permitido"
@@ -352,9 +588,20 @@
         "ios"
       ],
       "web": {
-        "rota": "calendar/connections?state=problema",
+        "rota": "calendar/connected?state=problema",
         "tamanhos": [
           "compact"
+        ],
+        "passos": [
+          {
+            "pausa": 600
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "topo": true
+          }
         ]
       },
       "como_chegar": "Precisa reconectar"
@@ -376,9 +623,20 @@
         "ios"
       ],
       "web": {
-        "rota": "calendar/connections?state=linkParado",
+        "rota": "calendar/connected?state=linkParado",
         "tamanhos": [
           "compact"
+        ],
+        "passos": [
+          {
+            "pausa": 600
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "topo": true
+          }
         ]
       },
       "como_chegar": "O link parou de funcionar"
@@ -400,9 +658,20 @@
         "ios"
       ],
       "web": {
-        "rota": "calendar/connections?state=desconectar",
+        "rota": "calendar/connected",
         "tamanhos": [
           "compact"
+        ],
+        "passos": [
+          {
+            "pausa": 600
+          },
+          {
+            "clicar": "Desconectar conta"
+          },
+          {
+            "pausa": 300
+          }
         ]
       },
       "como_chegar": "Desconectar a conta: o que acontece"
@@ -424,9 +693,20 @@
         "ios"
       ],
       "web": {
-        "rota": "calendar/connections?state=tirarLink",
+        "rota": "calendar/connected/cal-escola",
         "tamanhos": [
           "compact"
+        ],
+        "passos": [
+          {
+            "pausa": 600
+          },
+          {
+            "clicar": "Tirar agenda"
+          },
+          {
+            "pausa": 300
+          }
         ]
       },
       "como_chegar": "Tirar uma agenda por link"
@@ -448,9 +728,33 @@
         "ios"
       ],
       "web": {
-        "rota": "calendar/connections?state=desconectada",
+        "rota": "calendar/connected",
         "tamanhos": [
           "compact"
+        ],
+        "passos": [
+          {
+            "pausa": 600
+          },
+          {
+            "clicar": "Desconectar conta"
+          },
+          {
+            "pausa": 300
+          },
+          {
+            "clicar": {
+              "texto": "Desconectar",
+              "papel": "button",
+              "exato": true
+            }
+          },
+          {
+            "pausa": 900
+          },
+          {
+            "topo": true
+          }
         ]
       },
       "como_chegar": "Conta desconectada"
@@ -472,9 +776,20 @@
         "ios"
       ],
       "web": {
-        "rota": "calendar/connections?state=outroAdulto",
+        "rota": "calendar/connected?state=outroAdulto",
         "tamanhos": [
           "compact"
+        ],
+        "passos": [
+          {
+            "pausa": 600
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "topo": true
+          }
         ]
       },
       "como_chegar": "Marina vê o que o Guilherme conectou, sem mudar"
@@ -494,9 +809,20 @@
         "ios"
       ],
       "web": {
-        "rota": "calendar/connections?state=limite",
+        "rota": "calendar/connected/accounts/google-1?state=limite",
         "tamanhos": [
           "compact"
+        ],
+        "passos": [
+          {
+            "pausa": 600
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "topo": true
+          }
         ]
       },
       "como_chegar": "Limite de 20 agendas"
@@ -775,12 +1101,20 @@
         "ios"
       ],
       "web": {
-        "rota": "calendar?state=mes",
+        "rota": "calendar",
         "tamanhos": [
           "compact",
           "medium",
           "expanded",
           "large"
+        ],
+        "passos": [
+          {
+            "esperar": "Novo evento"
+          },
+          {
+            "pausa": 400
+          }
         ]
       },
       "como_chegar": "Mês, com hoje em destaque"
@@ -802,10 +1136,18 @@
         "ios"
       ],
       "web": {
-        "rota": "calendar?state=mesDia",
+        "rota": "calendar?date=2026-12-10",
         "tamanhos": [
           "compact",
           "large"
+        ],
+        "passos": [
+          {
+            "esperar": "Novo evento"
+          },
+          {
+            "pausa": 400
+          }
         ]
       },
       "como_chegar": "Mês, com um dia cheio escolhido"
@@ -827,12 +1169,20 @@
         "ios"
       ],
       "web": {
-        "rota": "calendar?state=semana",
+        "rota": "calendar?view=week",
         "tamanhos": [
           "compact",
           "medium",
           "expanded",
           "large"
+        ],
+        "passos": [
+          {
+            "esperar": "Novo evento"
+          },
+          {
+            "pausa": 400
+          }
         ]
       },
       "como_chegar": "Semana"
@@ -855,12 +1205,20 @@
         "ios"
       ],
       "web": {
-        "rota": "calendar?state=agenda",
+        "rota": "calendar?view=agenda",
         "tamanhos": [
           "compact",
           "medium",
           "expanded",
           "large"
+        ],
+        "passos": [
+          {
+            "esperar": "Novo evento"
+          },
+          {
+            "pausa": 400
+          }
         ]
       },
       "como_chegar": "Agenda; o que já passou fica esmaecido"
@@ -902,10 +1260,30 @@
         "ios"
       ],
       "web": {
-        "rota": "calendar?state=detalhe",
+        "rota": "calendar",
         "tamanhos": [
           "compact",
           "large"
+        ],
+        "passos": [
+          {
+            "esperar": "Novo evento"
+          },
+          {
+            "pausa": 500
+          },
+          {
+            "clicar": {
+              "texto": "Consulta da Lia",
+              "papel": "link"
+            }
+          },
+          {
+            "pausa": 500
+          },
+          {
+            "topo": true
+          }
         ]
       },
       "como_chegar": "Detalhe de um evento da família"
@@ -925,9 +1303,29 @@
         "ios"
       ],
       "web": {
-        "rota": "calendar?state=detalheRepete",
+        "rota": "calendar",
         "tamanhos": [
           "compact"
+        ],
+        "passos": [
+          {
+            "esperar": "Novo evento"
+          },
+          {
+            "pausa": 500
+          },
+          {
+            "clicar": {
+              "texto": "Natação",
+              "papel": "link"
+            }
+          },
+          {
+            "pausa": 500
+          },
+          {
+            "topo": true
+          }
         ]
       },
       "como_chegar": "Detalhe de um evento que se repete"
@@ -949,9 +1347,29 @@
         "ios"
       ],
       "web": {
-        "rota": "calendar?state=detalheConectada",
+        "rota": "calendar?date=2026-12-10",
         "tamanhos": [
           "compact"
+        ],
+        "passos": [
+          {
+            "esperar": "Novo evento"
+          },
+          {
+            "pausa": 500
+          },
+          {
+            "clicar": {
+              "texto": "Dia de uniforme livre",
+              "papel": "link"
+            }
+          },
+          {
+            "pausa": 500
+          },
+          {
+            "topo": true
+          }
         ]
       },
       "como_chegar": "Evento de agenda conectada: sem editar"
@@ -973,9 +1391,29 @@
         "ios"
       ],
       "web": {
-        "rota": "calendar?state=ocupado",
+        "rota": "calendar",
         "tamanhos": [
           "compact"
+        ],
+        "passos": [
+          {
+            "esperar": "Novo evento"
+          },
+          {
+            "pausa": 500
+          },
+          {
+            "clicar": {
+              "texto": "Ocupado",
+              "papel": "link"
+            }
+          },
+          {
+            "pausa": 500
+          },
+          {
+            "topo": true
+          }
         ]
       },
       "como_chegar": "“Só ocupado”: só o horário"
@@ -997,9 +1435,41 @@
         "ios"
       ],
       "web": {
-        "rota": "calendar?state=excluir",
+        "rota": "calendar",
         "tamanhos": [
           "compact"
+        ],
+        "passos": [
+          {
+            "esperar": "Novo evento"
+          },
+          {
+            "pausa": 500
+          },
+          {
+            "clicar": {
+              "texto": "Natação",
+              "papel": "link"
+            }
+          },
+          {
+            "pausa": 500
+          },
+          {
+            "topo": true
+          },
+          {
+            "clicar": {
+              "texto": "Excluir",
+              "exato": true
+            }
+          },
+          {
+            "pausa": 300
+          },
+          {
+            "topo": true
+          }
         ]
       },
       "como_chegar": "Excluir um evento que se repete: alcance"
@@ -1019,9 +1489,41 @@
         "ios"
       ],
       "web": {
-        "rota": "calendar?state=excluirUnico",
+        "rota": "calendar",
         "tamanhos": [
           "compact"
+        ],
+        "passos": [
+          {
+            "esperar": "Novo evento"
+          },
+          {
+            "pausa": 500
+          },
+          {
+            "clicar": {
+              "texto": "Consulta da Lia",
+              "papel": "link"
+            }
+          },
+          {
+            "pausa": 500
+          },
+          {
+            "topo": true
+          },
+          {
+            "clicar": {
+              "texto": "Excluir",
+              "exato": true
+            }
+          },
+          {
+            "pausa": 300
+          },
+          {
+            "topo": true
+          }
         ]
       },
       "como_chegar": "Excluir um evento que não se repete"
@@ -1041,9 +1543,51 @@
         "ios"
       ],
       "web": {
-        "rota": "calendar?state=excluido",
+        "rota": "calendar",
         "tamanhos": [
           "compact"
+        ],
+        "passos": [
+          {
+            "esperar": "Novo evento"
+          },
+          {
+            "pausa": 500
+          },
+          {
+            "clicar": {
+              "texto": "Consulta da Lia",
+              "papel": "link"
+            }
+          },
+          {
+            "pausa": 500
+          },
+          {
+            "topo": true
+          },
+          {
+            "clicar": {
+              "texto": "Excluir",
+              "exato": true
+            }
+          },
+          {
+            "pausa": 300
+          },
+          {
+            "clicar": {
+              "texto": "Excluir",
+              "papel": "button",
+              "exato": true
+            }
+          },
+          {
+            "pausa": 900
+          },
+          {
+            "topo": true
+          }
         ]
       },
       "como_chegar": "Evento excluído"
@@ -1067,9 +1611,24 @@
         "ios"
       ],
       "web": {
-        "rota": "calendar?state=filtro",
+        "rota": "calendar",
         "tamanhos": [
           "compact"
+        ],
+        "passos": [
+          {
+            "esperar": "Novo evento"
+          },
+          {
+            "clicar": {
+              "texto": "Filtrar",
+              "papel": "button",
+              "exato": true
+            }
+          },
+          {
+            "pausa": 300
+          }
         ]
       },
       "como_chegar": "Filtro: membros, agendas e camadas"
@@ -1091,9 +1650,51 @@
         "ios"
       ],
       "web": {
-        "rota": "calendar?state=filtrado",
+        "rota": "calendar",
         "tamanhos": [
           "compact"
+        ],
+        "passos": [
+          {
+            "esperar": "Novo evento"
+          },
+          {
+            "clicar": {
+              "texto": "Filtrar",
+              "papel": "button",
+              "exato": true
+            }
+          },
+          {
+            "pausa": 300
+          },
+          {
+            "clicar": {
+              "texto": "Guilherme",
+              "papel": "checkbox"
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Marina",
+              "papel": "checkbox"
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Theo",
+              "papel": "checkbox"
+            }
+          },
+          {
+            "clicar": "Mostrar calendário"
+          },
+          {
+            "pausa": 400
+          },
+          {
+            "topo": true
+          }
         ]
       },
       "como_chegar": "Só a Lia ligada: os dela e os da família toda"
@@ -1115,9 +1716,51 @@
         "ios"
       ],
       "web": {
-        "rota": "calendar?state=camadas",
+        "rota": "calendar",
         "tamanhos": [
           "compact"
+        ],
+        "passos": [
+          {
+            "esperar": "Novo evento"
+          },
+          {
+            "clicar": {
+              "texto": "Filtrar",
+              "papel": "button",
+              "exato": true
+            }
+          },
+          {
+            "pausa": 300
+          },
+          {
+            "clicar": {
+              "texto": "Tarefas domésticas",
+              "papel": "checkbox"
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Refeições",
+              "papel": "checkbox"
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Treinos",
+              "papel": "checkbox"
+            }
+          },
+          {
+            "clicar": "Mostrar calendário"
+          },
+          {
+            "pausa": 600
+          },
+          {
+            "topo": true
+          }
         ]
       },
       "como_chegar": "Camadas ligadas, com aparência diferente"
@@ -1142,6 +1785,51 @@
         "rota": "calendar?state=camadaFalhou",
         "tamanhos": [
           "compact"
+        ],
+        "passos": [
+          {
+            "esperar": "Novo evento"
+          },
+          {
+            "clicar": {
+              "texto": "Filtrar",
+              "papel": "button",
+              "exato": true
+            }
+          },
+          {
+            "pausa": 300
+          },
+          {
+            "clicar": {
+              "texto": "Tarefas domésticas",
+              "papel": "checkbox"
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Refeições",
+              "papel": "checkbox"
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Treinos",
+              "papel": "checkbox"
+            }
+          },
+          {
+            "clicar": "Mostrar calendário"
+          },
+          {
+            "esperar": "As refeições não carregaram"
+          },
+          {
+            "pausa": 300
+          },
+          {
+            "topo": true
+          }
         ]
       },
       "como_chegar": "Uma camada não carregou"
@@ -1163,9 +1851,23 @@
         "ios"
       ],
       "web": {
-        "rota": "calendar?state=busca",
+        "rota": "calendar/search",
         "tamanhos": [
           "compact"
+        ],
+        "passos": [
+          {
+            "preencher": {
+              "campo": "Buscar",
+              "valor": "consulta"
+            }
+          },
+          {
+            "pausa": 900
+          },
+          {
+            "desfocar": true
+          }
         ]
       },
       "como_chegar": "Busca, dos próximos para os passados"
@@ -1187,9 +1889,23 @@
         "ios"
       ],
       "web": {
-        "rota": "calendar?state=buscaVazia",
+        "rota": "calendar/search",
         "tamanhos": [
           "compact"
+        ],
+        "passos": [
+          {
+            "preencher": {
+              "campo": "Buscar",
+              "valor": "teatro"
+            }
+          },
+          {
+            "pausa": 900
+          },
+          {
+            "desfocar": true
+          }
         ]
       },
       "como_chegar": "Busca sem resultado"
@@ -1211,9 +1927,26 @@
         "ios"
       ],
       "web": {
-        "rota": "calendar?state=menu",
+        "rota": "calendar",
         "tamanhos": [
           "compact"
+        ],
+        "passos": [
+          {
+            "esperar": "Novo evento"
+          },
+          {
+            "pausa": 400
+          },
+          {
+            "clicar": {
+              "texto": "Mais opções",
+              "exato": true
+            }
+          },
+          {
+            "pausa": 300
+          }
         ]
       },
       "como_chegar": "Mais opções: agendas, lembretes e atualizar"
@@ -1235,9 +1968,32 @@
         "ios"
       ],
       "web": {
-        "rota": "calendar?state=atualizado",
+        "rota": "calendar",
         "tamanhos": [
           "compact"
+        ],
+        "passos": [
+          {
+            "esperar": "Novo evento"
+          },
+          {
+            "pausa": 400
+          },
+          {
+            "clicar": {
+              "texto": "Mais opções",
+              "exato": true
+            }
+          },
+          {
+            "clicar": "Atualizar agora"
+          },
+          {
+            "pausa": 1500
+          },
+          {
+            "topo": true
+          }
         ]
       },
       "como_chegar": "Atualizar agora: hora da última atualização"
@@ -1283,9 +2039,17 @@
         "ios"
       ],
       "web": {
-        "rota": "calendar?state=naoExiste",
+        "rota": "calendar?event=e-antigo",
         "tamanhos": [
           "compact"
+        ],
+        "passos": [
+          {
+            "esperar": "Novo evento"
+          },
+          {
+            "pausa": 900
+          }
         ]
       },
       "como_chegar": "O lembrete era de um evento que não existe mais"
@@ -1305,9 +2069,23 @@
         "ios"
       ],
       "web": {
-        "rota": "calendar?state=semConexao",
+        "rota": "calendar",
         "tamanhos": [
           "compact"
+        ],
+        "passos": [
+          {
+            "esperar": "Novo evento"
+          },
+          {
+            "pausa": 600
+          },
+          {
+            "offline": true
+          },
+          {
+            "pausa": 300
+          }
         ]
       },
       "como_chegar": "Sem conexão: período já carregado"
@@ -1330,7 +2108,8 @@
         "rota": "calendar?state=carregando",
         "tamanhos": [
           "compact"
-        ]
+        ],
+        "movimento_reduzido": true
       },
       "como_chegar": "Carregando"
     },
@@ -1381,6 +2160,20 @@
         "rota": "calendar?state=dependenteEvento",
         "tamanhos": [
           "compact"
+        ],
+        "passos": [
+          {
+            "esperar": "Natação"
+          },
+          {
+            "clicar": {
+              "texto": "Natação",
+              "papel": "link"
+            }
+          },
+          {
+            "pausa": 500
+          }
         ]
       },
       "como_chegar": "Theo abre um evento: só leitura"
@@ -1989,10 +2782,21 @@
         "ios"
       ],
       "web": {
-        "rota": "calendar/edit?state=novo",
+        "rota": "calendar/new",
         "tamanhos": [
           "compact",
           "large"
+        ],
+        "passos": [
+          {
+            "esperar": "Salvar"
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "topo": true
+          }
         ]
       },
       "como_chegar": "Novo evento"
@@ -2014,9 +2818,85 @@
         "ios"
       ],
       "web": {
-        "rota": "calendar/edit?state=preenchido",
+        "rota": "calendar/new?state=preenchido",
         "tamanhos": [
           "compact"
+        ],
+        "passos": [
+          {
+            "esperar": "Salvar"
+          },
+          {
+            "preencher": {
+              "campo": "Título",
+              "valor": "Consulta da Lia"
+            }
+          },
+          {
+            "preencher": {
+              "campo": "Hora de início",
+              "valor": "14:00"
+            }
+          },
+          {
+            "preencher": {
+              "campo": "Hora de fim",
+              "valor": "15:00"
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Marina",
+              "papel": "button",
+              "exato": true
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Lia",
+              "papel": "button",
+              "exato": true
+            }
+          },
+          {
+            "clicar": "30 minutos antes"
+          },
+          {
+            "pausa": 200
+          },
+          {
+            "clicar": {
+              "texto": "30 minutos antes",
+              "papel": "checkbox"
+            }
+          },
+          {
+            "clicar": {
+              "texto": "1 hora antes",
+              "papel": "checkbox"
+            }
+          },
+          {
+            "clicar": "Pronto"
+          },
+          {
+            "preencher": {
+              "campo": "Local (opcional)",
+              "valor": "Clínica Girassol"
+            }
+          },
+          {
+            "preencher": {
+              "campo": "Notas (opcional)",
+              "valor": "Levar a carteira de vacinação."
+            }
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "topo": true
+          }
         ]
       },
       "como_chegar": "Com participantes, local e lembrete"
@@ -2038,9 +2918,128 @@
         "ios"
       ],
       "web": {
-        "rota": "calendar/edit?state=diaInteiro",
+        "rota": "calendar/new?date=2026-12-08",
         "tamanhos": [
           "compact"
+        ],
+        "passos": [
+          {
+            "esperar": "Salvar"
+          },
+          {
+            "preencher": {
+              "campo": "Título",
+              "valor": "Aniversário da vovó"
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Dia inteiro",
+              "papel": "checkbox",
+              "exato": true
+            }
+          },
+          {
+            "clicar": "Início Hoje"
+          },
+          {
+            "clicar": {
+              "texto": "Próximo mês",
+              "papel": "button",
+              "exato": true
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Próximo mês",
+              "papel": "button",
+              "exato": true
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Próximo mês",
+              "papel": "button",
+              "exato": true
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Próximo mês",
+              "papel": "button",
+              "exato": true
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Próximo mês",
+              "papel": "button",
+              "exato": true
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Próximo mês",
+              "papel": "button",
+              "exato": true
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Próximo mês",
+              "papel": "button",
+              "exato": true
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Próximo mês",
+              "papel": "button",
+              "exato": true
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Próximo mês",
+              "papel": "button",
+              "exato": true
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Próximo mês",
+              "papel": "button",
+              "exato": true
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Próximo mês",
+              "papel": "button",
+              "exato": true
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Próximo mês",
+              "papel": "button",
+              "exato": true
+            }
+          },
+          {
+            "clicar": {
+              "texto": "5 de dezembro"
+            }
+          },
+          {
+            "clicar": "Usar "
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "topo": true
+          }
         ]
       },
       "como_chegar": "Dia inteiro"
@@ -2062,9 +3061,116 @@
         "ios"
       ],
       "web": {
-        "rota": "calendar/edit?state=repetir",
+        "rota": "calendar/new?state=preenchido",
         "tamanhos": [
           "compact"
+        ],
+        "passos": [
+          {
+            "esperar": "Salvar"
+          },
+          {
+            "preencher": {
+              "campo": "Título",
+              "valor": "Natação"
+            }
+          },
+          {
+            "preencher": {
+              "campo": "Hora de início",
+              "valor": "18:00"
+            }
+          },
+          {
+            "preencher": {
+              "campo": "Hora de fim",
+              "valor": "19:00"
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Theo",
+              "papel": "button",
+              "exato": true
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Repetir",
+              "papel": "checkbox",
+              "exato": true
+            }
+          },
+          {
+            "clicar": {
+              "texto": "semanas",
+              "papel": "button",
+              "exato": true
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Sem fim",
+              "papel": "button",
+              "exato": true
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Próximo mês",
+              "papel": "button",
+              "exato": true
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Próximo mês",
+              "papel": "button",
+              "exato": true
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Próximo mês",
+              "papel": "button",
+              "exato": true
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Próximo mês",
+              "papel": "button",
+              "exato": true
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Próximo mês",
+              "papel": "button",
+              "exato": true
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Próximo mês",
+              "papel": "button",
+              "exato": true
+            }
+          },
+          {
+            "clicar": {
+              "texto": "29 de junho"
+            }
+          },
+          {
+            "clicar": "Usar "
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "topo": true
+          }
         ]
       },
       "como_chegar": "Repete toda semana, até junho"
@@ -2086,9 +3192,62 @@
         "ios"
       ],
       "web": {
-        "rota": "calendar/edit?state=fimAntes",
+        "rota": "calendar/new",
         "tamanhos": [
           "compact"
+        ],
+        "passos": [
+          {
+            "esperar": "Salvar"
+          },
+          {
+            "preencher": {
+              "campo": "Título",
+              "valor": "Consulta da Lia"
+            }
+          },
+          {
+            "preencher": {
+              "campo": "Hora de início",
+              "valor": "14:00"
+            }
+          },
+          {
+            "preencher": {
+              "campo": "Hora de fim",
+              "valor": "13:00"
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Marina",
+              "papel": "button",
+              "exato": true
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Lia",
+              "papel": "button",
+              "exato": true
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Salvar",
+              "papel": "button",
+              "exato": true
+            }
+          },
+          {
+            "pausa": 300
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "topo": true
+          }
         ]
       },
       "como_chegar": "O fim antes do início"
@@ -2110,9 +3269,54 @@
         "ios"
       ],
       "web": {
-        "rota": "calendar/edit?state=conflito",
+        "rota": "calendar/new",
         "tamanhos": [
           "compact"
+        ],
+        "passos": [
+          {
+            "esperar": "Salvar"
+          },
+          {
+            "preencher": {
+              "campo": "Título",
+              "valor": "Reunião de condomínio"
+            }
+          },
+          {
+            "preencher": {
+              "campo": "Hora de início",
+              "valor": "14:30"
+            }
+          },
+          {
+            "preencher": {
+              "campo": "Hora de fim",
+              "valor": "15:30"
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Marina",
+              "papel": "button",
+              "exato": true
+            }
+          },
+          {
+            "preencher": {
+              "campo": "Local (opcional)",
+              "valor": "Salão de festas"
+            }
+          },
+          {
+            "pausa": 900
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "topo": true
+          }
         ]
       },
       "como_chegar": "Conflito de horário: avisa e deixa salvar"
@@ -2132,9 +3336,88 @@
         "ios"
       ],
       "web": {
-        "rota": "calendar/edit?state=lembretes",
+        "rota": "calendar/new?state=preenchido",
         "tamanhos": [
           "compact"
+        ],
+        "passos": [
+          {
+            "esperar": "Salvar"
+          },
+          {
+            "preencher": {
+              "campo": "Título",
+              "valor": "Consulta da Lia"
+            }
+          },
+          {
+            "preencher": {
+              "campo": "Hora de início",
+              "valor": "14:00"
+            }
+          },
+          {
+            "preencher": {
+              "campo": "Hora de fim",
+              "valor": "15:00"
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Marina",
+              "papel": "button",
+              "exato": true
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Lia",
+              "papel": "button",
+              "exato": true
+            }
+          },
+          {
+            "clicar": "30 minutos antes"
+          },
+          {
+            "pausa": 200
+          },
+          {
+            "clicar": {
+              "texto": "30 minutos antes",
+              "papel": "checkbox"
+            }
+          },
+          {
+            "clicar": {
+              "texto": "1 hora antes",
+              "papel": "checkbox"
+            }
+          },
+          {
+            "clicar": "Pronto"
+          },
+          {
+            "preencher": {
+              "campo": "Local (opcional)",
+              "valor": "Clínica Girassol"
+            }
+          },
+          {
+            "preencher": {
+              "campo": "Notas (opcional)",
+              "valor": "Levar a carteira de vacinação."
+            }
+          },
+          {
+            "clicar": "1 hora antes"
+          },
+          {
+            "pausa": 300
+          },
+          {
+            "topo": true
+          }
         ]
       },
       "como_chegar": "Escolher os lembretes"
@@ -2156,9 +3439,20 @@
         "ios"
       ],
       "web": {
-        "rota": "calendar/edit?state=editar",
+        "rota": "calendar/e-consulta/edit",
         "tamanhos": [
           "compact"
+        ],
+        "passos": [
+          {
+            "esperar": "Salvar"
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "topo": true
+          }
         ]
       },
       "como_chegar": "Editar evento"
@@ -2180,9 +3474,39 @@
         "ios"
       ],
       "web": {
-        "rota": "calendar/edit?state=alcance",
+        "rota": "calendar/e-natacao/edit?on=2026-12-08",
         "tamanhos": [
           "compact"
+        ],
+        "passos": [
+          {
+            "esperar": "Salvar"
+          },
+          {
+            "preencher": {
+              "campo": "Título",
+              "valor": "Natação "
+            }
+          },
+          {
+            "preencher": {
+              "campo": "Local (opcional)",
+              "valor": "Clube"
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Salvar",
+              "papel": "button",
+              "exato": true
+            }
+          },
+          {
+            "pausa": 300
+          },
+          {
+            "topo": true
+          }
         ]
       },
       "como_chegar": "Editar: só este, este e os próximos ou todos"
@@ -2202,9 +3526,91 @@
         "ios"
       ],
       "web": {
-        "rota": "calendar/edit?state=descartar",
+        "rota": "calendar/new?state=preenchido",
         "tamanhos": [
           "compact"
+        ],
+        "passos": [
+          {
+            "esperar": "Salvar"
+          },
+          {
+            "preencher": {
+              "campo": "Título",
+              "valor": "Consulta da Lia"
+            }
+          },
+          {
+            "preencher": {
+              "campo": "Hora de início",
+              "valor": "14:00"
+            }
+          },
+          {
+            "preencher": {
+              "campo": "Hora de fim",
+              "valor": "15:00"
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Marina",
+              "papel": "button",
+              "exato": true
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Lia",
+              "papel": "button",
+              "exato": true
+            }
+          },
+          {
+            "clicar": "30 minutos antes"
+          },
+          {
+            "pausa": 200
+          },
+          {
+            "clicar": {
+              "texto": "30 minutos antes",
+              "papel": "checkbox"
+            }
+          },
+          {
+            "clicar": {
+              "texto": "1 hora antes",
+              "papel": "checkbox"
+            }
+          },
+          {
+            "clicar": "Pronto"
+          },
+          {
+            "preencher": {
+              "campo": "Local (opcional)",
+              "valor": "Clínica Girassol"
+            }
+          },
+          {
+            "preencher": {
+              "campo": "Notas (opcional)",
+              "valor": "Levar a carteira de vacinação."
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Voltar",
+              "exato": true
+            }
+          },
+          {
+            "pausa": 300
+          },
+          {
+            "topo": true
+          }
         ]
       },
       "como_chegar": "Sair sem salvar"
@@ -2224,9 +3630,98 @@
         "ios"
       ],
       "web": {
-        "rota": "calendar/edit?state=salvarErro",
+        "rota": "calendar/new?state=preenchido",
         "tamanhos": [
           "compact"
+        ],
+        "passos": [
+          {
+            "esperar": "Salvar"
+          },
+          {
+            "preencher": {
+              "campo": "Título",
+              "valor": "Consulta da Lia"
+            }
+          },
+          {
+            "preencher": {
+              "campo": "Hora de início",
+              "valor": "14:00"
+            }
+          },
+          {
+            "preencher": {
+              "campo": "Hora de fim",
+              "valor": "15:00"
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Marina",
+              "papel": "button",
+              "exato": true
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Lia",
+              "papel": "button",
+              "exato": true
+            }
+          },
+          {
+            "clicar": "30 minutos antes"
+          },
+          {
+            "pausa": 200
+          },
+          {
+            "clicar": {
+              "texto": "30 minutos antes",
+              "papel": "checkbox"
+            }
+          },
+          {
+            "clicar": {
+              "texto": "1 hora antes",
+              "papel": "checkbox"
+            }
+          },
+          {
+            "clicar": "Pronto"
+          },
+          {
+            "preencher": {
+              "campo": "Local (opcional)",
+              "valor": "Clínica Girassol"
+            }
+          },
+          {
+            "preencher": {
+              "campo": "Notas (opcional)",
+              "valor": "Levar a carteira de vacinação."
+            }
+          },
+          {
+            "offline": true
+          },
+          {
+            "clicar": {
+              "texto": "Salvar",
+              "papel": "button",
+              "exato": true
+            }
+          },
+          {
+            "pausa": 300
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "topo": true
+          }
         ]
       },
       "como_chegar": "Salvar sem conexão: nada se perde"
@@ -4060,17 +5555,9 @@
       "criterios": [],
       "descricao": "Escolher quais receber",
       "plataformas": [
-        "web",
         "and",
         "ios"
       ],
-      "web": {
-        "rota": "calendar/reminders?state=preferencias",
-        "tamanhos": [
-          "compact",
-          "large"
-        ]
-      },
       "como_chegar": "Escolher quais receber"
     },
     {
@@ -4085,16 +5572,9 @@
       ],
       "descricao": "Sem lembretes de tarefas",
       "plataformas": [
-        "web",
         "and",
         "ios"
       ],
-      "web": {
-        "rota": "calendar/reminders?state=semTarefas",
-        "tamanhos": [
-          "compact"
-        ]
-      },
       "como_chegar": "Sem lembretes de tarefas"
     },
     {
@@ -4109,16 +5589,9 @@
       ],
       "descricao": "Esconder detalhes",
       "plataformas": [
-        "web",
         "and",
         "ios"
       ],
-      "web": {
-        "rota": "calendar/reminders?state=esconder",
-        "tamanhos": [
-          "compact"
-        ]
-      },
       "como_chegar": "Esconder detalhes"
     },
     {
@@ -4136,9 +5609,15 @@
         "web"
       ],
       "web": {
-        "rota": "calendar/reminders?state=web",
         "tamanhos": [
-          "compact"
+          "compact",
+          "large"
+        ],
+        "rota": "calendar/reminders",
+        "passos": [
+          {
+            "pausa": 600
+          }
         ]
       },
       "como_chegar": "No navegador não há notificação"
