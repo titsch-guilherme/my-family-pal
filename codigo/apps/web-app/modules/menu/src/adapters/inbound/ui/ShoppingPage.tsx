@@ -91,16 +91,19 @@ export function ShoppingPage() {
     );
   }
 
+  /** The same key before and after the service's id arrives, so an item opened right after it was added stays open. */
+  const localIds = new Map([...ids.current].map(([local, given]) => [given, local]));
+  const keyOf = (item: ShoppingItem) => localIds.get(item.itemId) ?? item.itemId;
   const row = (item: ShoppingItem) => (
     <ItemRow
-      key={item.itemId}
+      key={keyOf(item)}
       item={item}
       disabled={!online}
       onCheck={(checked) => check(item.itemId, checked)}
-      {...(item.checkedAt ? {} : { grip: { ...drag.grip(item.itemId), onClick: () => drag.wasDragged() || setMoving(item) }, onEdit: () => item.itemId.startsWith(LOCAL_ID) || setEditing(item.itemId) })}
+      {...(item.checkedAt ? {} : { grip: { ...drag.grip(item.itemId), onClick: () => drag.wasDragged() || setMoving(item) }, onEdit: () => setEditing(keyOf(item)) })}
       row={drag.row(item.itemId)}
     >
-      {editing === item.itemId && online ? (
+      {editing === keyOf(item) && online ? (
         <TextField
           label={t.shopping.item}
           initial={itemName(item)}
