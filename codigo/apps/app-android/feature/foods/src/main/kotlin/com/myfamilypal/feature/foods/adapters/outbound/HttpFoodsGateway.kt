@@ -3,11 +3,11 @@ package com.myfamilypal.feature.foods.adapters.outbound
 import com.myfamilypal.core.common.MfpError
 import com.myfamilypal.core.common.MfpResult
 import com.myfamilypal.core.common.map
+import com.myfamilypal.core.contracts.CommandResult
 import com.myfamilypal.core.contracts.AddFoodMeasureBody
 import com.myfamilypal.core.contracts.AddFoodToFamilyCatalogBody
 import com.myfamilypal.core.contracts.BarcodeLookupDto
 import com.myfamilypal.core.contracts.CommandAck
-import com.myfamilypal.core.contracts.CommandResult
 import com.myfamilypal.core.contracts.CopyDiaryMealBody
 import com.myfamilypal.core.contracts.CreateFoodBody
 import com.myfamilypal.core.contracts.DiaryEntryDto
@@ -86,7 +86,6 @@ import com.myfamilypal.feature.foods.domain.TargetsOrigin
 import java.time.LocalDate
 import javax.inject.Inject
 import javax.inject.Singleton
-import kotlinx.serialization.json.JsonPrimitive
 
 /**
  * HTTP adapter of [FoodsGateway] over `:core:networking`: servico-alimentacao (slug nutrition); the family and the role
