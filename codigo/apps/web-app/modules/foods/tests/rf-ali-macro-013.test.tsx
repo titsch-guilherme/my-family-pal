@@ -33,7 +33,8 @@ describe('RF-ALI-MACRO-013 Alimentos do dia a dia, descontados da meta no cardá
   });
 
   it('[RF-ALI-MACRO-013] C01 o mesmo alimento de novo troca a quantidade, e a recusa aparece onde foi pedida', async () => {
-    await renderFoods('/diary/targets/daily?member=marina');
+    await renderFoods('/diary/targets?member=marina');
+    fireEvent.click(await screen.findByRole('link', { name: /^Alimentos do dia a dia/ }));
     expect(await screen.findByText(/^O que Marina come todo dia/)).toBeTruthy();
     await add('Maçã', /^Maçã/, '1');
     await add('Maçã', /^Maçã/, '2');

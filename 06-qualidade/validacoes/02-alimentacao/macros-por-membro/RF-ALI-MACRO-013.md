@@ -95,4 +95,4 @@ Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a últ
 
 ## 6. Desvios e observações
 
-Serviço, contratos e web. Escolhas de desenho na DEC-1673. A meta de outro adulto não mostra a linha, como no protótipo (DIV-1673). Android e iOS entram nos PRs de cada plataforma; a jornada E2E do web, depois do deploy em dev (DEC-673).
+Serviço, contratos e web. Escolhas de desenho na DEC-1673. A linha aparece também na meta de outro adulto e na meta sugerida antiga (DEC-1674, DIV-1673). Android e iOS entram nos PRs de cada plataforma; a jornada E2E do web, depois do deploy em dev (DEC-673).

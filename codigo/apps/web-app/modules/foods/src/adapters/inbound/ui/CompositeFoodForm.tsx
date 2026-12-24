@@ -30,6 +30,9 @@ import { useFoodAction } from './use-foods.ts';
 /** How the values of a new food are given; `ingredients` makes a composite one. */
 export type Basis = FoodForm['basis'] | 'ingredients';
 
+/** Three options do not fit side by side on a phone: the text wraps instead of leaving the screen (DEC-1675). */
+const wrapping = (text: string) => <span style={{ whiteSpace: 'normal' }}>{text}</span>;
+
 export function BasisControl({ value, onChange }: { readonly value: Basis; readonly onChange: (value: Basis) => void }) {
   return (
     <SegmentedControl
@@ -38,9 +41,9 @@ export function BasisControl({ value, onChange }: { readonly value: Basis; reado
       value={value}
       onChange={onChange}
       items={[
-        { id: 'per100', label: t.foods.per100g },
-        { id: 'perServing', label: t.foods.perLabelServing },
-        { id: 'ingredients', label: t.foods.byIngredients },
+        { id: 'per100', label: wrapping(t.foods.per100g) },
+        { id: 'perServing', label: wrapping(t.foods.perLabelServing) },
+        { id: 'ingredients', label: wrapping(t.foods.byIngredients) },
       ]}
     />
   );
