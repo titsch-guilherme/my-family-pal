@@ -2,6 +2,7 @@ import { Badge, Banner, Button, Card } from '@mfp/ui';
 import { useState } from 'react';
 import { Link, useLocation, useNavigate, useParams } from 'react-router';
 import { useUsersFamiliesHost } from '../../../di/users-families-host.tsx';
+import type { Reason } from '../../../domain/reason.ts';
 import type { FamilyMember, FamilyRecord } from '../../../domain/records.ts';
 import { lastAccess, shortDate } from './dates.ts';
 import { FAMILIES_PATH, recordPath, type CameFromMember } from './paths.ts';
@@ -66,7 +67,7 @@ function MemberCard({ member }: { readonly member: FamilyMember }) {
   );
 }
 
-function Record({ family }: { readonly family: FamilyRecord }) {
+function Record({ family, reason }: { readonly family: FamilyRecord; readonly reason: Reason }) {
   const { readOnly, assistantCard } = useUsersFamiliesHost();
   const now = new Date();
   const { block, members, invites } = family;
@@ -131,6 +132,7 @@ function Record({ family }: { readonly family: FamilyRecord }) {
           {assistantCard?.({
             familyId: family.id,
             name: family.name,
+            reason,
             members: members.map((m) => ({ memberId: m.id, name: m.name, userId: m.account?.userId ?? null, dependent: m.role === 'dependent' })),
           })}
         </div>
@@ -143,9 +145,10 @@ function Record({ family }: { readonly family: FamilyRecord }) {
 export function FamilyRecordPage() {
   const { familyId = '' } = useParams();
   const navigate = useNavigate();
+  const record = useFamilyRecord(familyId);
   return (
-    <RecordFrame key={familyId} id={familyId} record={useFamilyRecord(familyId)} onLeave={() => void navigate(FAMILIES_PATH)}>
-      {(family) => <Record family={family} />}
+    <RecordFrame key={familyId} id={familyId} record={record} onLeave={() => void navigate(FAMILIES_PATH)}>
+      {(family) => <Record family={family} reason={record.reason!} />}
     </RecordFrame>
   );
 }

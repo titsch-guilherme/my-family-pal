@@ -1,12 +1,9 @@
 // @vitest-environment jsdom
-// The card of the assistant in the record of a family. The record belongs to another module: a route of the test holds the
-// card the way the record does. The management API is the only simulated part.
+// The card of the assistant in the record of a family. The management API is the only simulated part.
 import { createDevSessionProvider } from '@mfp/web-auth/local';
 import { cleanup, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { AdminModuleRegistration } from '../src/app/admin-modules.ts';
-import { AssistantFamilyCard } from '../src/modules/assistant-monitoring/index.ts';
 import { expectAccessible, open, operator, problem } from './support.tsx';
 
 beforeEach(() => {
@@ -17,22 +14,29 @@ afterEach(() => {
   sessionStorage.clear();
 });
 
-const FAMILY = {
-  familyId: 'fam_g',
-  familyName: 'Família de Guilherme',
-  reason: { category: 'support' as const, text: 'caso 4907' },
-  members: [
-    { memberId: 'm1', displayName: 'Guilherme', userId: 'usr_g', kind: 'adult' as const },
-    { memberId: 'm2', displayName: 'Marina', userId: 'usr_m', kind: 'adult' as const },
-    { memberId: 'm3', displayName: 'Lia', userId: null, kind: 'dependent' as const },
-  ],
+const member = (memberId: string, displayName: string, userId: string | null) => ({
+  memberId,
+  displayName,
+  kind: userId ? 'adult' : 'dependent',
+  role: userId ? 'member' : 'dependent',
+  status: 'active',
+  accountStatus: userId && 'active',
+  userId,
+  email: null,
+  guardians: [],
+  lastAccessAt: null,
+});
+const FAMILY = { familyId: 'fam_g', familyName: 'Família de Guilherme' };
+const RECORD = {
+  familyId: FAMILY.familyId,
+  name: FAMILY.familyName,
+  createdAt: '2026-12-02T12:00:00Z',
+  status: 'active',
+  block: null,
+  hasActiveAdmin: true,
+  members: [member('m1', 'Guilherme', 'usr_g'), member('m2', 'Marina', 'usr_m'), member('m3', 'Lia', null)],
+  invites: [],
 };
-const record = (canChange: boolean): readonly AdminModuleRegistration[] => [
-  {
-    module: { id: 'users-families', title: '', routes: [{ path: 'families', children: [{ path: ':familyId', element: <AssistantFamilyCard family={FAMILY} canChange={canChange} /> }] }], navItems: [] },
-    nav: { id: 'users-families', to: '/families', order: 10, label: 'search', icon: 'M0 0', roles: ['platform-admin', 'support', 'read-only'] },
-  } as unknown as AdminModuleRegistration,
-];
 
 interface Exception {
   readonly monthlyCapUsd: number;
@@ -69,7 +73,7 @@ function api(options: Options = {}) {
   const calls: { readonly name: string; readonly body: Body; readonly key: string | null }[] = [];
   const answer = (url: string, init?: RequestInit): Response => {
     const name = new URL(url, 'http://localhost').pathname.split('/').pop()!;
-    if (name === 'AdminGetMyOperator') return operator(['platform-admin'], { name: 'Rafa' });
+    if (name === 'AdminGetFamily') return Response.json(RECORD);
     if (name === options.down) return problem(500, 'internal');
     if (name === 'AdminGetAssistantUsage') {
       const month = { familyId: 'fam_g', familyName: FAMILY.familyName, percentOfCap: 82.4, available: true, resetsOn: '2027-01-01', limitedRequests: { toolCalls: 2, duration: 1 }, ...options.month };
@@ -98,7 +102,16 @@ function api(options: Options = {}) {
   return { answer, calls };
 }
 
-const openRecord = (answer: ReturnType<typeof api>['answer'], { canChange = true, path = '/families/fam_g', session = createDevSessionProvider() } = {}) => open(path, answer, session, record(canChange));
+const REASON = { category: 'support', text: 'caso 4907' };
+/** Opens the record of the family, after the reason, the way an operator does. */
+async function openRecord(answer: ReturnType<typeof api>['answer'], { canChange = true, path = '/families/fam_g', session = createDevSessionProvider() } = {}) {
+  const roles = [canChange ? 'platform-admin' : 'support'] as const;
+  const opened = await open(path, (url, init) => (url.includes('AdminGetMyOperator') ? operator(roles, { name: 'Rafa' }) : answer(url, init)), session);
+  const asked = within(await screen.findByRole('dialog', { name: 'Por que abrir esta ficha?' }));
+  await userEvent.type(asked.getByRole('textbox', { name: 'Motivo' }), REASON.text);
+  await userEvent.click(asked.getByRole('button', { name: 'Abrir ficha' }));
+  return opened;
+}
 const press = async (name: string, within_: { findByRole: typeof screen.findByRole } = screen) => userEvent.click(await within_.findByRole('button', { name }));
 const card = async () => (await screen.findByRole('heading', { name: 'Assistente neste mês' })).closest('section')!;
 const dialog = () => screen.findByRole('dialog');
@@ -108,7 +121,6 @@ const pickDate = async (typed: string) => {
   await press('Digitar');
   await userEvent.type(await screen.findByPlaceholderText('dd/mm/aaaa'), `${typed}{Enter}`);
 };
-const REASON = { category: 'support', text: 'caso 4907' };
 
 describe('the assistant in the record of the family', () => {
   it('[RF-BKO-USOIA-005] C01 Na ficha da família: the use, the cap that applies, when it goes back to zero and the requests cut', async () => {
