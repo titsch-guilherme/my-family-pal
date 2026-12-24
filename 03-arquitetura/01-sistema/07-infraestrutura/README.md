@@ -3,7 +3,7 @@ id: ARQ-INFRA
 status: aprovado
 deriva_de: [00-visao, 02-requisitos-nao-funcionais/01-sistema/custos, 02-requisitos-nao-funcionais/01-sistema/escalabilidade, 02-requisitos-nao-funcionais/01-sistema/seguranca, 02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade, 02-requisitos-nao-funcionais/01-sistema/disponibilidade-e-resiliencia, 98-prompt/2026-12-07-001-initial-review.md]
 afeta: [landing-page, web-app, web-admin-app, app-android, app-ios, api-agente, servicos-cqrs, 07-devops, codigo/infra]
-atualizado: 2026-12-13
+atualizado: 2026-12-24
 aprovado_em: 2026-12-07   # revisão do responsável (iteração 07)
 ---
 
@@ -85,7 +85,7 @@ flowchart LR
 
 | Camada | Escolha proposta | Detalhe |
 |---|---|---|
-| Orçamento | AWS Budgets por conta: `dev` US$ 20/mês, `prod` US$ 50/mês (PQ-068); custos fixos inevitáveis aceitos (PQ-069); dashboard de custos proposto | [`escalabilidade-e-custos.md`](escalabilidade-e-custos.md) |
+| Orçamento | AWS Budgets por conta: `dev` US$ 40/mês, `prod` US$ 50/mês (PQ-068); custos fixos inevitáveis aceitos (PQ-069); dashboard de custos proposto | [`escalabilidade-e-custos.md`](escalabilidade-e-custos.md) |
 | Contas | `mfp-management`, `mfp-security`, `mfp-shared`, `mfp-dev`, `mfp-prod` em OUs `Security`, `Infrastructure`, `Workloads/NonProd`, `Workloads/Prod` | [`contas-e-isolamento.md`](contas-e-isolamento.md) |
 | Região | `us-east-1` para tudo (workload, dados, identidade, LLM e edge) | [ADR-0002](../02-decisoes-adr/0002-regiao-aws-primaria.md) |
 | DNS | Zona apex na `mfp-shared`; `dev.my-family-pal.com` delegada à `mfp-dev` | [`dominio-e-roteamento.md`](dominio-e-roteamento.md) |
@@ -105,5 +105,5 @@ flowchart LR
 2. ~~**Público-alvo geográfico**~~ — **respondida (PQ-001):** EUA primário, Brasil secundário.
 3. ~~**Bedrock e residência de dados**~~ — **respondida (PQ-053):** inferência na região primária por enquanto; provedor de LLM adiado (ADR-0024).
 4. ~~**Ambiente dev público ou restrito**~~ — **respondida (PQ-073):** por enquanto só contas Google convidadas, com possibilidade de WAF/allowlist de IP; mecanismo em [ADR-0015](../02-decisoes-adr/0015-identidade-cognito-com-google-federado.md) e [`dominio-e-roteamento.md`](dominio-e-roteamento.md).
-5. ~~**Orçamento mensal**~~ — **respondida (PQ-068/PQ-069):** `dev` US$ 20/mês, `prod` US$ 50/mês; custos fixos inevitáveis aceitos ([`escalabilidade-e-custos.md`](escalabilidade-e-custos.md)).
+5. ~~**Orçamento mensal**~~ — **respondida (PQ-068/PQ-069):** `dev` US$ 40/mês, `prod` US$ 50/mês; custos fixos inevitáveis aceitos ([`escalabilidade-e-custos.md`](escalabilidade-e-custos.md)).
 6. **AWS Control Tower**: usar desde o início ou só Organizations + IaC próprio (recomendado para custo)? Ver [ADR-0001](../02-decisoes-adr/0001-estrategia-multi-conta-aws.md).

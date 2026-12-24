@@ -8,6 +8,7 @@ import { createDocumentClient } from '../adapters/outbound/dynamodb/document-cli
 import { DynamoAccessLog } from '../adapters/outbound/dynamodb/dynamo-access-log.ts';
 import { DynamoIdempotencyStore } from '../adapters/outbound/dynamodb/dynamo-idempotency-store.ts';
 import { DynamoIdentityRepository } from '../adapters/outbound/dynamodb/dynamo-identity-repository.ts';
+import { DynamoRevealStore } from '../adapters/outbound/dynamodb/dynamo-reveal-store.ts';
 import { buildAdminApp } from './admin-app.ts';
 
 // Lambda entry point of the management commands, on the API of the backoffice. It has no part in the sign-in of the
@@ -24,6 +25,7 @@ const app = buildAdminApp({
   repo: new DynamoIdentityRepository(client, TABLE_NAME),
   sessions: new CognitoSignInDirectory(USER_POOL_ID),
   accesses: new DynamoAccessLog(client, READ_TABLE_NAME, Object.keys(JSON.parse(APP_CLIENTS) as object)),
+  reveals: new DynamoRevealStore(client, TABLE_NAME),
   idempotencyStore: new DynamoIdempotencyStore(client, TABLE_NAME),
   admin: {
     ...awsAdminOptions(operatorEnvironment(variables)),

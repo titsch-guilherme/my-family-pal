@@ -4,13 +4,16 @@ import addFormats from 'ajv-formats';
 import type { ServiceSlug } from '@mfp/contracts';
 import { localDate } from '../../../domain/local-date.ts';
 import { notApplied } from '../../../domain/notices.ts';
+import { maySendPhotos } from '../../../domain/photo.ts';
 import type { ChatRole } from '../../../domain/suggestions.ts';
 import type { Clock } from '../../../ports/conversation-repository.ts';
 import type { AssistantTool, CommandSender, ToolCatalog, ToolContext, ToolOutcome } from '../../../ports/tools.ts';
+import { askToChoose } from './ask-to-choose.ts';
 import { CATALOG_VERSION, TOOL_DEFINITIONS } from './catalog.generated.ts';
 import { CONFIRMATIONS, leaveFamily } from './confirmations.ts';
 import { DEVICE_QUERIES, shareInviteButton } from './device-actions.ts';
 import { fitted, textOf } from './labels.ts';
+import { pickPhoto } from './pick-photo.ts';
 import { PROPOSALS } from './proposals.ts';
 import { isRefusal, outcomeOf, reading } from './reads.ts';
 import { RESULTS, resultCard, unmetIn } from './results.ts';
@@ -175,16 +178,14 @@ const behaviorOf = (definition: ToolDefinition, services: ServiceClient): Pick<A
   return definition.confirmation && !mayBeDirect ? { change: 'confirmed', run: proposal(definition, services) } : { change: 'direct', ...direct(definition, services) };
 };
 
+const checked = (tool: Omit<AssistantTool, 'validate'>): AssistantTool => {
+  const validate = ajv.compile(tool.inputSchema);
+  return { ...tool, validate: (args) => (validate(args) ? [] : problemsOf(validate)) };
+};
+
 const toolOf = (definition: ToolDefinition, services: ServiceClient): AssistantTool => {
   const { name, description, inputSchema } = definition;
-  const validate = ajv.compile(inputSchema);
-  return {
-    name,
-    description,
-    inputSchema,
-    validate: (args) => (validate(args) ? [] : problemsOf(validate)),
-    ...behaviorOf(definition, services),
-  };
+  return checked({ name, description, inputSchema, ...behaviorOf(definition, services) });
 };
 
 /** Commands that create a link to share. */
@@ -208,11 +209,13 @@ export const createCommandSender = (services: ServiceClient, clock: Clock): Comm
 
 export const createToolCatalog = (services: ServiceClient, definitions: readonly ToolDefinition[] = TOOL_DEFINITIONS): ToolCatalog => {
   const all = definitions.map((definition) => ({ definition, tool: toolOf(definition, services) }));
-  const toolsFor = (can: (definition: ToolDefinition) => boolean) => all.filter(({ definition }) => can(definition)).map(({ tool }) => tool);
+  const choice = checked(askToChoose(services));
+  const toolsFor = (can: (definition: ToolDefinition) => boolean) => [...all.filter(({ definition }) => can(definition)).map(({ tool }) => tool), choice];
   const byRole: Readonly<Record<ChatRole, readonly AssistantTool[]>> = {
     admin: toolsFor(() => true),
     member: toolsFor(({ adminsOnly }) => !adminsOnly),
     dependent: toolsFor(({ adultsOnly }) => !adultsOnly),
   };
-  return { version: CATALOG_VERSION, offeredTo: (role: ChatRole) => byRole[role] };
+  const photo = checked(pickPhoto);
+  return { version: CATALOG_VERSION, offeredTo: (role: ChatRole, hasPhotos = false) => (hasPhotos && maySendPhotos(role) ? [...byRole[role], photo] : byRole[role]) };
 };

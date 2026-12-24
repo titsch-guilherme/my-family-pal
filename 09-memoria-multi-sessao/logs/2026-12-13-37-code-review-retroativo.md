@@ -6,6 +6,7 @@ data: 2026-12-13
 executado_por: agente (Claude Code, Mac do responsável, worktree inspiring-elbakyan-97d731)
 pedido: thread "Projeto para criar app de gestão familiar" ([prompt](../../98-prompt/2026-12-13-002-code-review-retroativo.md))
 atualizado: 2026-12-13
+resumo: "Code review retroativo dos 53 PRs mergeados: 10 achados corrigidos num PR (segredo de pseudonimização que faltava e derrubaria o serviço em prod, DLQ do outbox, config da landing em prod, papel de DNS de prod, deploy fora da main, injeção no input `stacks`) e 7 registrados (código em português, logs faltando)"
 ---
 
 # Iteração 37 — Code review retroativo dos PRs mergeados

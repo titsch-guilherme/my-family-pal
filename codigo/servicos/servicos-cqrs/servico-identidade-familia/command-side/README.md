@@ -90,3 +90,7 @@ Reação `account-erasure` (`src/main/account-erasure-lambda.ts`): consome `EVT-
 Varredura de convites vencidos (`src/main/invite-expiry-lambda.ts`): a cada 6 horas acha os convites abertos com a validade vencida e roda `ExpireInvite` em cada um, com retentativa de concorrência (RF-IDF-CONVITE-005, RN-IDF-CONVITE-012).
 
 Pendente: o gatilho pre-token do Cognito (claims `mfp:memberships`/`mfp:guardian_of` a partir da projeção).
+
+## Comandos do backoffice
+
+`AdminRevealSensitiveData` (RF-BKO-VISAO-005, contrato em `family/admin`) responde na API de gestão, com o login dos operadores e a função `admin-command` (`main/admin-lambda.ts`). Tem dois passos: o primeiro (`dryRun`) diz o que vai ser revelado e devolve o `confirmationId`, e o segundo grava a revelação de 30 minutos com o evento `SensitiveDataRevealed`, que a alimentação e a saúde copiam. A trilha leva o motivo e a marca de dado de dependente.

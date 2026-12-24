@@ -1,5 +1,6 @@
 ---
 status: ativo
+resumo: "Ações de família do backoffice (módulo 05): serviço de bloquear, encerrar sessões, cancelar convite, promover e remover membro"
 ---
 # 2026-12-24: Ações de família do backoffice (módulo 05)
 

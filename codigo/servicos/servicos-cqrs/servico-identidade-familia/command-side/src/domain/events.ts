@@ -4,6 +4,7 @@
 
 import type { InviteType, MemberKind, MemberRole } from './model.ts';
 import type { PreferenceField } from './preferences.ts';
+import type { Reveal } from './reveal.ts';
 
 /** `familyid` of the account events, which belong to no family (the envelope requires the attribute). */
 export const NO_FAMILY = 'none';
@@ -46,6 +47,7 @@ export interface EventDataMap {
   readonly MemberRoleChanged: { readonly memberId: string; readonly role: MemberRole };
   readonly MemberRemoved: { readonly memberId: string; readonly kind: MemberKind };
   readonly MemberLeft: { readonly memberId: string; readonly kind: MemberKind };
+  readonly SensitiveDataRevealed: Reveal;
 }
 
 export type EventName = keyof EventDataMap;

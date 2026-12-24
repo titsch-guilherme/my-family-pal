@@ -223,7 +223,7 @@ export class IdentidadeFamiliaStack extends Stack {
       grantManagement(adminQuery, 'query', props.management);
 
       // Actions of the operators (RF-BKO-ACAO): the state goes with its event in one transaction, and blocking or ending the
-      // sessions signs the account out of the user pool of the families.
+      // sessions signs the account out of the user pool of the families. The reveal of sensitive data (RF-BKO-VISAO-005) goes the same way.
       const adminCommand = fn('AdminCommand', serviceDist(SERVICE, 'command-side', 'admin-command'), 'index.handler', {
         TABLE_NAME: props.writeTable.tableName,
         READ_TABLE_NAME: props.readTable.tableName,

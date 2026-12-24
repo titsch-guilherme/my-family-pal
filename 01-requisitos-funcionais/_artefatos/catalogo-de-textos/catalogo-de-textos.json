@@ -356,6 +356,16 @@
         "alimentacao/Cardapio"
       ]
     },
+    "shopping": {
+      "descricao": "Lista de compras da família: itens a comprar, comprados, adicionar, editar, mover e limpar. Só no web por enquanto: Android e iPhone entram no PR de cada plataforma.",
+      "capacidades": [
+        "CAP-ALI-COMPRAS"
+      ],
+      "telas": [
+        "alimentacao/ListaDeCompras",
+        "alimentacao/Cardapio"
+      ]
+    },
     "workouts": {
       "descricao": "Treinos: lista, plano (por estrutura ou por dia da semana), detalhe do dia, editor de séries, troca, superset e cópia.",
       "capacidades": [
@@ -5282,7 +5292,7 @@
     "data.offlineAction": {
       "en-US": "Offline. Try again when you're online",
       "pt-BR": "Sem conexão. Tente quando estiver online",
-      "nota": "Ação que muda dados da família tocada sem conexão (RN-APP-DADOS-005).",
+      "nota": "Ação que muda dados da família tocada sem conexão (RN-APP-DADOS-005); no diário, ação que muda o registro tocada sem conexão (RN-ALI-DIARIO-019).",
       "destinos": [
         "android:family",
         "ios:family",
@@ -5290,6 +5300,9 @@
         "android:home",
         "ios:home",
         "web:home",
+        "android:foods",
+        "ios:foods",
+        "web:foods",
         "web:tasks",
         "web:calendar"
       ]
@@ -14903,6 +14916,196 @@
       ],
       "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
     },
+    "shopping.title": {
+      "en-US": "Shopping list",
+      "pt-BR": "Lista de compras",
+      "destinos": [
+        "web:menu"
+      ]
+    },
+    "shopping.viewList": {
+      "en-US": "View list",
+      "pt-BR": "Ver lista",
+      "destinos": [
+        "web:menu"
+      ]
+    },
+    "shopping.viewMenu": {
+      "en-US": "View menu",
+      "pt-BR": "Ver cardápio",
+      "destinos": [
+        "web:menu"
+      ]
+    },
+    "shopping.toBuy": {
+      "en-US": "To buy",
+      "pt-BR": "A comprar",
+      "destinos": [
+        "web:menu"
+      ]
+    },
+    "shopping.checked": {
+      "en-US": "Bought",
+      "pt-BR": "Comprados",
+      "destinos": [
+        "web:menu"
+      ]
+    },
+    "shopping.checkedOne": {
+      "en-US": "1 bought",
+      "pt-BR": "1 comprado",
+      "destinos": [
+        "web:menu"
+      ]
+    },
+    "shopping.checkedMany": {
+      "en-US": "{count} bought",
+      "pt-BR": "{count} comprados",
+      "parametros": [
+        "count"
+      ],
+      "destinos": [
+        "web:menu"
+      ]
+    },
+    "shopping.add": {
+      "en-US": "Add item",
+      "pt-BR": "Adicionar item",
+      "destinos": [
+        "web:menu"
+      ]
+    },
+    "shopping.newItem": {
+      "en-US": "New item",
+      "pt-BR": "Novo item",
+      "destinos": [
+        "web:menu"
+      ]
+    },
+    "shopping.newItemPlaceholder": {
+      "en-US": "Write an item",
+      "pt-BR": "Escreva um item",
+      "destinos": [
+        "web:menu"
+      ]
+    },
+    "shopping.item": {
+      "en-US": "Item",
+      "pt-BR": "Item",
+      "destinos": [
+        "web:menu"
+      ]
+    },
+    "shopping.remove": {
+      "en-US": "Remove",
+      "pt-BR": "Remover",
+      "destinos": [
+        "web:menu"
+      ]
+    },
+    "shopping.removed": {
+      "en-US": "{name} removed.",
+      "pt-BR": "{name} removido.",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "web:menu"
+      ]
+    },
+    "shopping.clear": {
+      "en-US": "Clear bought",
+      "pt-BR": "Limpar comprados",
+      "destinos": [
+        "web:menu"
+      ]
+    },
+    "shopping.clearedOne": {
+      "en-US": "1 bought item deleted.",
+      "pt-BR": "1 comprado apagado.",
+      "destinos": [
+        "web:menu"
+      ]
+    },
+    "shopping.clearedMany": {
+      "en-US": "{count} bought items deleted.",
+      "pt-BR": "{count} comprados apagados.",
+      "parametros": [
+        "count"
+      ],
+      "destinos": [
+        "web:menu"
+      ]
+    },
+    "shopping.move": {
+      "en-US": "Move {name}",
+      "pt-BR": "Mover {name}",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "web:menu"
+      ]
+    },
+    "shopping.moveUp": {
+      "en-US": "Move up",
+      "pt-BR": "Mover para cima",
+      "destinos": [
+        "web:menu"
+      ]
+    },
+    "shopping.moveDown": {
+      "en-US": "Move down",
+      "pt-BR": "Mover para baixo",
+      "destinos": [
+        "web:menu"
+      ]
+    },
+    "shopping.emptyTitle": {
+      "en-US": "Nothing to buy",
+      "pt-BR": "Nada para comprar",
+      "destinos": [
+        "web:menu"
+      ]
+    },
+    "shopping.emptyBody": {
+      "en-US": "Approve the week's menu and the ingredients show up here, or write an item.",
+      "pt-BR": "Aprove o cardápio da semana e os ingredientes aparecem aqui, ou escreva um item.",
+      "destinos": [
+        "web:menu"
+      ]
+    },
+    "shopping.full": {
+      "en-US": "The list has reached 300 items. Check or remove one to add another.",
+      "pt-BR": "A lista chegou a 300 itens. Marque ou remova algum para adicionar outro.",
+      "destinos": [
+        "web:menu"
+      ]
+    },
+    "shopping.offline": {
+      "en-US": "Offline, showing data from {time}. Connect to change the list.",
+      "pt-BR": "Sem conexão, mostrando dados de {time}. Conecte-se para mudar a lista.",
+      "parametros": [
+        "time"
+      ],
+      "destinos": [
+        "web:menu"
+      ]
+    },
+    "shopping.loading": {
+      "en-US": "Loading",
+      "pt-BR": "Carregando",
+      "destinos": [
+        "web:menu"
+      ]
+    },
+    "shopping.gone": {
+      "en-US": "This item is no longer on the list.",
+      "pt-BR": "Este item já saiu da lista.",
+      "destinos": [
+        "web:menu"
+      ]
+    },
     "recipes.inMenuEditNote": {
       "en-US": "This recipe is on the menu for {range}. That menu keeps the values from when it was added; generate it again to use the new version.",
       "pt-BR": "Esta receita está no cardápio de {range}. Esse cardápio mantém os valores de quando ela entrou; gere de novo para usar a versão nova.",
@@ -15708,6 +15911,7 @@
       "en-US": "Filters",
       "pt-BR": "Filtros",
       "destinos": [
+        "android:workouts",
         "web:workouts"
       ],
       "nota": "Botão que abre os filtros da biblioteca e título do painel (RF-SAU-EXERCICIO-001 C07)."
@@ -15719,6 +15923,7 @@
         "count:number"
       ],
       "destinos": [
+        "android:workouts",
         "web:workouts"
       ],
       "nota": "Rótulo acessível do botão Filtros com um filtro escolhido."
@@ -15730,6 +15935,7 @@
         "count:number"
       ],
       "destinos": [
+        "android:workouts",
         "web:workouts"
       ],
       "nota": "Rótulo acessível do botão Filtros com dois filtros ou mais."
@@ -15738,6 +15944,7 @@
       "en-US": "Active filters",
       "pt-BR": "Filtros ativos",
       "destinos": [
+        "android:workouts",
         "web:workouts"
       ],
       "nota": "Rótulo acessível do grupo de filtros escolhidos, abaixo da busca."
@@ -15749,6 +15956,7 @@
         "filter"
       ],
       "destinos": [
+        "android:workouts",
         "web:workouts"
       ],
       "nota": "Rótulo acessível do chip removível."
@@ -15757,6 +15965,7 @@
       "en-US": "Muscle group",
       "pt-BR": "Grupo muscular",
       "destinos": [
+        "android:workouts",
         "web:workouts"
       ],
       "nota": "Título do grupo no painel de filtros."
@@ -15768,6 +15977,7 @@
         "count:number"
       ],
       "destinos": [
+        "android:workouts",
         "web:workouts"
       ],
       "nota": "Botão que fecha o painel de filtros, com um resultado."
@@ -15779,6 +15989,7 @@
         "count:number"
       ],
       "destinos": [
+        "android:workouts",
         "web:workouts"
       ],
       "nota": "Botão que fecha o painel de filtros (zero, dois ou mais)."
@@ -15787,6 +15998,7 @@
       "en-US": "Clear",
       "pt-BR": "Limpar",
       "destinos": [
+        "android:workouts",
         "web:workouts"
       ],
       "nota": "Tira todos os filtros."
@@ -15795,6 +16007,7 @@
       "en-US": "Can't find it? Create a family exercise.",
       "pt-BR": "Não achou? Crie um exercício da família.",
       "destinos": [
+        "android:workouts",
         "web:workouts"
       ],
       "nota": "Dica do atalho de criação na busca (RF-SAU-EXERCICIO-003 C04)."

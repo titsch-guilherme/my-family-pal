@@ -2,8 +2,10 @@ import { createAdminApi, type AdminApiOptions } from '@mfp/admin-kit';
 import { createServiceApp, type IdempotencyStore, type ServiceApp } from '@mfp/service-kit';
 import { registerAdminCommands } from '../adapters/inbound/http/admin-routes.ts';
 import { createAdminActions } from '../application/admin-actions.ts';
+import { createRevealSensitiveData } from '../application/reveal-sensitive-data.ts';
 import type { AccessLog } from '../ports/access-log.ts';
 import type { IdentityRepository } from '../ports/identity-repository.ts';
+import type { RevealStore } from '../ports/reveal-store.ts';
 import type { SessionDirectory } from '../ports/sign-in-directory.ts';
 import { API_MAJOR, SERVICE_NAME, SERVICE_SLUG } from '../service-info.ts';
 import type { AppExtras } from './app.ts';
@@ -14,12 +16,13 @@ export interface AdminContainer {
   readonly repo: IdentityRepository;
   readonly sessions: SessionDirectory;
   readonly accesses: AccessLog;
+  readonly reveals: RevealStore;
   readonly idempotencyStore: IdempotencyStore;
   readonly admin: Omit<AdminApiOptions, 'slug' | 'major'>;
 }
 
 /** App of the operators, apart from the families' one: another sign-in, another function (ADR-0061). */
-export const buildAdminApp = ({ config, repo, sessions, accesses, idempotencyStore, admin }: AdminContainer, extras: AppExtras = {}): ServiceApp => {
+export const buildAdminApp = ({ config, repo, sessions, accesses, reveals, idempotencyStore, admin }: AdminContainer, extras: AppExtras = {}): ServiceApp => {
   const app = createServiceApp({
     service: `${SERVICE_NAME}-admin-command`,
     side: 'command',
@@ -31,9 +34,10 @@ export const buildAdminApp = ({ config, repo, sessions, accesses, idempotencySto
     ...(config.pseudonymSecret ? { pseudonymSecret: config.pseudonymSecret } : {}),
     ...(extras.logStream ? { logStream: extras.logStream } : {}),
   });
-  registerAdminCommands(
-    createAdminApi(app, { slug: SERVICE_SLUG, major: API_MAJOR, ...admin }),
-    createAdminActions({ repo, sessions, accesses, clock: admin.clock, ids: admin.ids }),
-  );
+  const { clock, ids } = admin;
+  registerAdminCommands(createAdminApi(app, { slug: SERVICE_SLUG, major: API_MAJOR, ...admin }), {
+    ...createAdminActions({ repo, sessions, accesses, clock, ids }),
+    revealSensitiveData: createRevealSensitiveData({ families: repo, reveals, clock, ids }),
+  });
   return app;
 };

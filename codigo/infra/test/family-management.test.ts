@@ -1,5 +1,5 @@
-// Search and records of the backoffice in the identity service (RF-BKO-VISAO, RF-BKO-API-002, ADR-0061): a function of its
-// own on the API of the operators, reading only the projections. Needs the service bundles, as the environment synth does.
+// Search, records and reveal of the backoffice in the identity service (RF-BKO-VISAO, RF-BKO-API-002, ADR-0061): functions of their
+// own on the API of the operators; the queries only read the projections. Needs the service bundles, as the environment synth does.
 import { App } from 'aws-cdk-lib';
 import { Template } from 'aws-cdk-lib/assertions';
 import { describe, expect, it } from 'vitest';
