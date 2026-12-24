@@ -5294,6 +5294,90 @@
           "revisor": "Guilherme",
           "decisao": "aprovado",
           "classe": "mecanica",
+          "regra": "DEC-054: só o destino do texto muda, para o iPhone usar o texto já aprovado",
+          "divergencias": [
+            "DIV-1583"
+          ],
+          "hash": "25fd38932bbfacf7",
+          "hash_anterior": "ed6fb1056cd7735c",
+          "feedback": "correção mecânica (DEC-054: só o destino do texto muda, para o iPhone usar o texto já aprovado); DIV-1583"
+        },
+        {
+          "rodada": "2026-12-24-r50",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: só o destino do texto muda, para o iPhone usar o texto já aprovado",
+          "divergencias": [
+            "DIV-1583"
+          ],
+          "hash": "2232da3513531fe9",
+          "hash_anterior": "8c47db89eab8c56d",
+          "feedback": "correção mecânica (DEC-054: só o destino do texto muda, para o iPhone usar o texto já aprovado); DIV-1583"
+        },
+        {
+          "rodada": "2026-12-24-r50",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: só o destino do texto muda, para o iPhone usar o texto já aprovado",
+          "divergencias": [
+            "DIV-1583"
+          ],
+          "hash": "7ec532b9105949a8",
+          "hash_anterior": "13878ae6fc7522c4",
+          "feedback": "correção mecânica (DEC-054: só o destino do texto muda, para o iPhone usar o texto já aprovado); DIV-1583"
+        },
+        {
+          "rodada": "2026-12-24-r50",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: só o destino do texto muda, para o iPhone usar o texto já aprovado",
+          "divergencias": [
+            "DIV-1583"
+          ],
+          "hash": "febf0ab581d5f70a",
+          "hash_anterior": "1b7579b2790f839c",
+          "feedback": "correção mecânica (DEC-054: só o destino do texto muda, para o iPhone usar o texto já aprovado); DIV-1583"
+        },
+        {
+          "rodada": "2026-12-24-r50",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: só o destino do texto muda, para o iPhone usar o texto já aprovado",
+          "divergencias": [
+            "DIV-1583"
+          ],
+          "hash": "96454f78e15b2446",
+          "hash_anterior": "f4b992bfadb3f997",
+          "feedback": "correção mecânica (DEC-054: só o destino do texto muda, para o iPhone usar o texto já aprovado); DIV-1583"
+        },
+        {
+          "rodada": "2026-12-24-r50",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: só o destino do texto muda, para o iPhone usar o texto já aprovado",
+          "divergencias": [
+            "DIV-1583"
+          ],
+          "hash": "ed55aaa25b244c8f",
+          "hash_anterior": "6ad55507b8012573",
+          "feedback": "correção mecânica (DEC-054: só o destino do texto muda, para o iPhone usar o texto já aprovado); DIV-1583"
+        },
+        {
+          "rodada": "2026-12-24-r50",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
           "regra": "DEC-054: vale o RF aprovado",
           "divergencias": [
             "DIV-1550"
@@ -5329,6 +5413,20 @@
           "hash": "fb58be67af0fe363",
           "hash_anterior": "6ad55507b8012573",
           "feedback": "correção mecânica (DEC-054: vale o RF aprovado); DIV-1550"
+        },
+        {
+          "rodada": "2026-12-24-r50",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: vale o RF aprovado",
+          "divergencias": [
+            "DIV-1550"
+          ],
+          "hash": "538b3aacbd0a8d26",
+          "hash_anterior": "ed55aaa25b244c8f",
+          "feedback": "correção mecânica (DEC-054: vale o RF aprovado); DIV-1550"
         }
       ],
       "decisao": "aprovado",
@@ -5336,7 +5434,7 @@
       "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "fb58be67af0fe363"
+      "hash": "538b3aacbd0a8d26"
     },
     "CT:RF-BKO-MCPMEM-001": {
       "tipo": "CT",
