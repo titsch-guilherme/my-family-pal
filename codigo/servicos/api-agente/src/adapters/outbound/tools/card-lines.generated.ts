@@ -624,6 +624,22 @@ export const TEXTS = {
       "{count} série"
     ]
   },
+  "health.durationHours": {
+    "en-US": [
+      "{hours} h"
+    ],
+    "pt-BR": [
+      "{hours} h"
+    ]
+  },
+  "health.durationHoursMinutes": {
+    "en-US": [
+      "{hours} h {minutes}"
+    ],
+    "pt-BR": [
+      "{hours} h {minutes}"
+    ]
+  },
   "health.durationMinutes": {
     "en-US": [
       "{minutes} min"
@@ -894,6 +910,14 @@ export const TEXTS = {
     ],
     "pt-BR": [
       "Valores por {amount}"
+    ]
+  },
+  "opsAudit.last30": {
+    "en-US": [
+      "Last 30 days"
+    ],
+    "pt-BR": [
+      "Últimos 30 dias"
     ]
   },
   "pending.cancelBody": {
@@ -1464,12 +1488,36 @@ export const TEXTS = {
       "Esse dia passa a ser folga. O treino e as sessões ficam, em Treinos livres."
     ]
   },
+  "workouts.targetShort": {
+    "en-US": [
+      "{sets} × {reps}"
+    ],
+    "pt-BR": [
+      "{sets} × {reps}"
+    ]
+  },
+  "workouts.targetShortWeight": {
+    "en-US": [
+      "{sets} × {reps} · {weight}"
+    ],
+    "pt-BR": [
+      "{sets} × {reps} · {weight}"
+    ]
+  },
   "workouts.useThisPlan": {
     "en-US": [
       "Use this workout plan"
     ],
     "pt-BR": [
       "Usar este plano de treino"
+    ]
+  },
+  "workouts.weightRange": {
+    "en-US": [
+      "{min}–{max} {unit}"
+    ],
+    "pt-BR": [
+      "{min} a {max} {unit}"
     ]
   }
 } as const;
