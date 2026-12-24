@@ -25,8 +25,8 @@ Tempos de resposta percebidos pelo usuário em apps, web, API e assistente. Meta
 | RNF-DESEMP-007 | Interações de UI sem travamento | Frames perdidos | >= 95% dos frames dentro de 16,7 ms (60 Hz) nas telas principais | Local: profiling e testes de jank em emulador/simulador/dispositivo, evidência no PR ([ADR-0036](../../../03-arquitetura/01-sistema/02-decisoes-adr/0036-workflows-github-templates-de-pr-e-testes-locais.md)); fora da CI | app-android, app-ios | proposto |
 | RNF-DESEMP-008 | Planejamento semanal de cardápio concluído em tempo útil | Tempo total (job assíncrono) | <= 20 s p95 para família de até 6 membros e catálogo de 200 receitas; progresso visível | Teste de carga do serviço | servicos-cqrs | proposto |
 | RNF-DESEMP-009 | Busca por código de barras | Latência p95 (cache + fonte externa) | <= 1,5 s p95 | Teste sintético | servicos-cqrs | proposto |
-| RNF-DESEMP-010 | Quadro de tarefas e calendário rápidos de abrir | Latência p95 no servidor de `QRY-GetTaskBoard` (7 dias) e `QRY-ListCalendarEntries` (6 semanas), família com 8 membros, 100 séries e 2.000 eventos | <= 400 ms p95 | Teste de carga em dev com dados gerados | servicos-cqrs | proposto |
-| RNF-DESEMP-011 | Marcação reflete na hora e chega aos outros aparelhos | Tempo do toque à aparência de feita no mesmo aparelho; tempo até outro aparelho com a tela aberta | <= 100 ms no mesmo aparelho; <= 60 s nos outros | Teste de interface; teste com dois clientes em dev | apps, web, servicos-cqrs | proposto |
+| RNF-DESEMP-010 | Quadro de tarefas e calendário rápidos de abrir | Latência p95 no servidor de `QRY-GetTaskBoard` (7 dias) e `QRY-ListCalendarEntries` (6 semanas), família com 8 membros, 100 séries e 2.000 eventos | <= 400 ms p95 | Teste de carga em dev com dados gerados | servicos-cqrs | aprovado |
+| RNF-DESEMP-011 | Marcação reflete na hora e chega aos outros aparelhos | Tempo do toque à aparência de feita no mesmo aparelho; tempo até outro aparelho com a tela aberta | <= 100 ms no mesmo aparelho; <= 60 s nos outros | Teste de interface; teste com dois clientes em dev | apps, web, servicos-cqrs | aprovado |
 
 ## Cenários de qualidade
 

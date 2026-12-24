@@ -27,9 +27,10 @@ export function ModuleSessionEffects() {
   );
 }
 
-function SilentBoundary(props: { readonly moduleId: ModuleId; readonly children: ReactNode }) {
+/** Drops what throws and reports it, without touching the screen. */
+export function SilentBoundary(props: { readonly moduleId: ModuleId; readonly reason?: string; readonly children: ReactNode }) {
   const telemetry = useTelemetry();
-  return <SilentBoundaryImpl onError={(error) => telemetry.error(error, { moduleId: props.moduleId, reason: 'session-effects' })}>{props.children}</SilentBoundaryImpl>;
+  return <SilentBoundaryImpl onError={(error) => telemetry.error(error, { moduleId: props.moduleId, reason: props.reason ?? 'session-effects' })}>{props.children}</SilentBoundaryImpl>;
 }
 
 class SilentBoundaryImpl extends Component<{ readonly onError: (error: unknown) => void; readonly children: ReactNode }, { failed: boolean }> {

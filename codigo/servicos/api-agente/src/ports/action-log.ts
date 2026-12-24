@@ -7,6 +7,8 @@ export type ActionScope = { readonly userId: string } | { readonly familyId: str
 export interface ActionLog {
   /** The same `actionId` again replaces what was there. */
   write(record: ActionRecord): Promise<void>;
+  /** A change this person asked for. */
+  find(userId: string, actionId: string): Promise<ActionRecord | undefined>;
   /** Changes with an outcome and a summary, newest first. */
   list(scope: ActionScope, options: { readonly after: string; readonly before?: string; readonly limit: number }): Promise<readonly ActionRecord[]>;
 }

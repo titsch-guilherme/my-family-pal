@@ -37,6 +37,8 @@ import '@mfp/ui/styles.css';
 | `ConfirmCard({ header, title, details? \| changes?, consequence?, actor, destructive?, resolved?, actions })` | `mfp-confirm-card`; textos da `PendingAction`, nunca do modelo |
 | `ChatFeedback({ rating, labels, reasons, disabled?, onRate, onDetail })` | `mfp-chat-feedback`; "Ajudou" e "Não ajudou", com o painel de motivos e a opção, desmarcada, de enviar a conversa |
 | `ProposalCard({ header, title, subtitle?, target?, items, total?, notice?, noticeEmphasis?, resolved?, actions })` | `mfp-proposal-card`; mostra tudo o que será salvo, com os textos da proposta, nunca do modelo |
+| `ModuleScene({ scene, still? })` | `mfp-module-scene`; cena decorativa de um módulo (`welcome`, `family`, `nutrition`, `health`, `tasks-calendar`, `assistant`) |
+| `useModal(open, onClose, dismissible)` | foco preso, Esc e volta do foco para uma tela cheia por cima do app; devolve a `ref` do contêiner |
 | `Composer({ value, onChange, onSend, responding?, onStop?, labels, context?, overLimit?, … })` | `mfp-composer`; Enter envia, Shift+Enter quebra linha; "Enviar" vira "Parar" durante a resposta |
 
 Próximos componentes seguem o índice de `05-design/design-system/componentes/README.md` (TopBar, ListItem, Avatar, Badge, TabBar/NavigationRail como componentes React etc.). O shell do web-app ainda usa as classes `mfp-tab-bar`/`mfp-nav-rail`/`mfp-list-item` diretamente.

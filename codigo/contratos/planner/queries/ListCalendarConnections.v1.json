@@ -1,0 +1,325 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/planner/queries/ListCalendarConnections.v1.json",
+  "title": "ListCalendarConnections",
+  "description": "Contas e links conectados pela família, com as agendas, o estado e a última atualização. Só quem conectou pode mudar.",
+  "x-contract": {
+    "id": "QRY-ListCalendarConnections",
+    "service": "planner",
+    "route": "GET /api/planner/v1/queries/ListCalendarConnections",
+    "authorization": "adulto da família",
+    "requirements": [
+      "RF-TAR-AGENDA-003",
+      "RF-TAR-AGENDA-004",
+      "RF-TAR-AGENDA-005"
+    ]
+  },
+  "x-assistant": {
+    "exposed": false,
+    "tool": null,
+    "confirmation": "none",
+    "description": "Contas e links conectados pela família, com as agendas, o estado e a última atualização. Só quem conectou pode mudar."
+  },
+  "type": "object",
+  "properties": {
+    "params": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "familyId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Identificador opaco (ULID)."
+        },
+        "versions": {
+          "type": "string",
+          "maxLength": 4000,
+          "pattern": "^[a-z]+/[^/:,]+:[1-9][0-9]{0,9}(,[a-z]+/[^/:,]+:[1-9][0-9]{0,9}){0,49}$",
+          "description": "Pares `<tipo>/<id>:<versão>` separados por vírgula, como vieram em `versions` de commands aceitos (ADR-0078). A query espera só os tipos de documento que lê; enquanto algum estiver atrás na projeção, responde 409 `projection-behind` com `Retry-After`."
+        }
+      },
+      "required": [
+        "familyId"
+      ],
+      "description": "Parâmetros da query string."
+    },
+    "result": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "accounts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "connectionId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64,
+                "description": "Conexão (ULID)."
+              },
+              "provider": {
+                "const": "google"
+              },
+              "connectedBy": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64,
+                "description": "Membro da família (ULID)."
+              },
+              "accountLabel": {
+                "oneOf": [
+                  {
+                    "type": "string",
+                    "maxLength": 320
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "E-mail da conta conectada; `null` para quem não conectou."
+              },
+              "canChange": {
+                "type": "boolean"
+              },
+              "problem": {
+                "oneOf": [
+                  {
+                    "type": "string",
+                    "enum": [
+                      "reauthRequired",
+                      "notUpdating"
+                    ]
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Precisa reconectar, ou sem atualizar há mais de 24 horas (RN-TAR-AGENDA-011)."
+              },
+              "lastSyncedAt": {
+                "oneOf": [
+                  {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Instante em UTC."
+              },
+              "calendars": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "calendarId": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 64,
+                      "description": "Agenda (ULID)."
+                    },
+                    "name": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 100
+                    },
+                    "enabled": {
+                      "type": "boolean",
+                      "description": "Aparece no calendário da família."
+                    },
+                    "detail": {
+                      "type": "string",
+                      "enum": [
+                        "full",
+                        "busyOnly"
+                      ],
+                      "description": "Tudo ou só ocupado (RN-TAR-AGENDA-006)."
+                    },
+                    "ownerMemberId": {
+                      "oneOf": [
+                        {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 64
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "description": "De quem é; `null` é a família toda."
+                    },
+                    "lastSyncedAt": {
+                      "oneOf": [
+                        {
+                          "type": "string",
+                          "format": "date-time"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "description": "Instante em UTC."
+                    },
+                    "problem": {
+                      "oneOf": [
+                        {
+                          "type": "string",
+                          "enum": [
+                            "reauthRequired",
+                            "notUpdating"
+                          ]
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "description": "Precisa reconectar, ou sem atualizar há mais de 24 horas (RN-TAR-AGENDA-011)."
+                    }
+                  },
+                  "required": [
+                    "calendarId",
+                    "name",
+                    "enabled",
+                    "detail",
+                    "ownerMemberId",
+                    "lastSyncedAt",
+                    "problem"
+                  ]
+                },
+                "minItems": 0,
+                "maxItems": 250,
+                "description": "Quem não conectou recebe só as ligadas."
+              }
+            },
+            "required": [
+              "connectionId",
+              "provider",
+              "connectedBy",
+              "accountLabel",
+              "canChange",
+              "problem",
+              "lastSyncedAt",
+              "calendars"
+            ]
+          },
+          "minItems": 0,
+          "maxItems": 100
+        },
+        "links": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "calendarId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64,
+                "description": "Agenda (ULID)."
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100
+              },
+              "enabled": {
+                "type": "boolean",
+                "description": "Aparece no calendário da família."
+              },
+              "detail": {
+                "type": "string",
+                "enum": [
+                  "full",
+                  "busyOnly"
+                ],
+                "description": "Tudo ou só ocupado (RN-TAR-AGENDA-006)."
+              },
+              "ownerMemberId": {
+                "oneOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "De quem é; `null` é a família toda."
+              },
+              "lastSyncedAt": {
+                "oneOf": [
+                  {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Instante em UTC."
+              },
+              "problem": {
+                "oneOf": [
+                  {
+                    "type": "string",
+                    "enum": [
+                      "reauthRequired",
+                      "notUpdating"
+                    ]
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Precisa reconectar, ou sem atualizar há mais de 24 horas (RN-TAR-AGENDA-011)."
+              },
+              "connectedBy": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64,
+                "description": "Membro da família (ULID)."
+              },
+              "canChange": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "calendarId",
+              "name",
+              "enabled",
+              "detail",
+              "ownerMemberId",
+              "lastSyncedAt",
+              "problem",
+              "connectedBy",
+              "canChange"
+            ]
+          },
+          "minItems": 0,
+          "maxItems": 20
+        },
+        "enabledCount": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 20,
+          "description": "Agendas ligadas na família."
+        },
+        "enabledLimit": {
+          "const": 20
+        }
+      },
+      "required": [
+        "accounts",
+        "links",
+        "enabledCount",
+        "enabledLimit"
+      ]
+    }
+  }
+}
