@@ -196,6 +196,8 @@ export interface ChatFeedbackProps<Reason extends string> {
   readonly labels: ChatFeedbackLabels;
   readonly reasons: ReadonlyArray<{ readonly id: Reason; readonly label: string }>;
   readonly disabled?: boolean;
+  /** What was said did not arrive: no thanks, and the panel comes back with it, to be sent again. */
+  readonly failed?: boolean;
   /** `undefined`: the marked button was touched again. */
   readonly onRate: (rating: 'helped' | 'not_helped' | undefined) => void;
   /** "Enviar" of the panel. Nothing in it is required, and the conversation only goes with `share`. */
@@ -203,7 +205,7 @@ export interface ChatFeedbackProps<Reason extends string> {
 }
 
 /** "Ajudou" and "Não ajudou" below an answer. The second opens a panel, for who wants to say why. */
-export function ChatFeedback<Reason extends string>({ rating, labels, reasons, disabled, onRate, onDetail }: ChatFeedbackProps<Reason>) {
+export function ChatFeedback<Reason extends string>({ rating, labels, reasons, disabled, failed, onRate, onDetail }: ChatFeedbackProps<Reason>) {
   const titleId = useId();
   const [open, setOpen] = useState(false);
   const [thanked, setThanked] = useState(false);
@@ -236,13 +238,13 @@ export function ChatFeedback<Reason extends string>({ rating, labels, reasons, d
         <IconButton label={labels.notHelped} aria-pressed={rating === 'not_helped'} disabled={disabled} onClick={() => touch('not_helped')}>
           <Glyph d={THUMB_DOWN} />
         </IconButton>
-        {rating === 'helped' || (rating === 'not_helped' && thanked) ? (
+        {!failed && (rating === 'helped' || (rating === 'not_helped' && thanked)) ? (
           <span ref={thanks} className="mfp-chat-feedback__thanks" role="status" tabIndex={-1}>
             {labels.thanks}
           </span>
         ) : null}
       </div>
-      {open && rating === 'not_helped' ? (
+      {(open || (thanked && failed)) && rating === 'not_helped' ? (
         <section className="mfp-chat-feedback__panel" aria-labelledby={titleId}>
           <h3 className="mfp-chat-feedback__title" id={titleId}>
             {labels.reasonTitle}

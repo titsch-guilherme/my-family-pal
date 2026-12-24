@@ -35,7 +35,7 @@ import '@mfp/ui/styles.css';
 | `EmptyState({ title, body?, illustration?, tone?: 'alimentacao' \| 'saude' \| 'assistente' \| 'success' \| 'danger', actions? })` | `mfp-empty-state` |
 | `Chat`, `ChatBubble({ from, authorLabel?, streaming?, meta? })`, `ChatStatus`, `ChatResult` | `mfp-chat*`. Texto em `children` vira parágrafos, listas e negrito; link e HTML ficam como caracteres |
 | `ConfirmCard({ header, title, details? \| changes?, consequence?, actor, destructive?, resolved?, actions })` | `mfp-confirm-card`; textos da `PendingAction`, nunca do modelo |
-| `ChatFeedback({ rating, labels, reasons, disabled?, onRate, onDetail })` | `mfp-chat-feedback`; "Ajudou" e "Não ajudou", com o painel de motivos e a opção, desmarcada, de enviar a conversa |
+| `ChatFeedback({ rating, labels, reasons, disabled?, failed?, onRate, onDetail })` | `mfp-chat-feedback`; "Ajudou" e "Não ajudou", com o painel de motivos e a opção, desmarcada, de enviar a conversa |
 | `ProposalCard({ header, title, subtitle?, target?, items, total?, notice?, noticeEmphasis?, resolved?, actions })` | `mfp-proposal-card`; mostra tudo o que será salvo, com os textos da proposta, nunca do modelo |
 | `ModuleScene({ scene, still? })` | `mfp-module-scene`; cena decorativa de um módulo (`welcome`, `family`, `nutrition`, `health`, `tasks-calendar`, `assistant`) |
 | `useModal(open, onClose, dismissible)` | foco preso, Esc e volta do foco para uma tela cheia por cima do app; devolve a `ref` do contêiner |
