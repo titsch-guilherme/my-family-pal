@@ -21,6 +21,7 @@ import {
 } from '@mfp/servico-tarefas-e-calendario-shared';
 import type { Actor } from '@mfp/service-kit';
 import { DomainError, ForbiddenError, NotFoundError } from '@mfp/service-kit/errors';
+import { habitOf, type HabitProgress } from './habits.ts';
 import type { Clock, ReadModelRepository } from '../ports/read-model.ts';
 import { assertCaughtUp } from './read-your-writes.ts';
 import { listRewards, statementOf, type RewardList, type StarsAnswer } from './stars.ts';
@@ -68,6 +69,15 @@ export interface SearchParams {
   readonly text: string;
   readonly today: string;
   readonly nextToken?: string;
+  readonly versions?: string;
+}
+
+export interface HabitParams {
+  readonly familyId: string;
+  readonly seriesId: string;
+  readonly memberId: string;
+  readonly month: string;
+  readonly today: string;
   readonly versions?: string;
 }
 
@@ -146,6 +156,13 @@ export const createQueryHandlers = ({ read, clock }: QueryDeps) => {
       const { directory, member } = await authorize(actor, familyId, today);
       await assertCaughtUp(read, familyId, versions);
       return searchTasks(read, directory, member, { text, today, nextToken });
+    },
+
+    /** RF-TAR-HABITO-001, -002. */
+    getHabitProgress: async ({ actor }: Caller, { familyId, versions, ...asked }: HabitParams): Promise<HabitProgress> => {
+      const { directory, member } = await authorize(actor, familyId, asked.today);
+      await assertCaughtUp(read, familyId, versions);
+      return habitOf(read, directory, member, asked);
     },
 
     /** RF-TAR-ESTRELA-003. */

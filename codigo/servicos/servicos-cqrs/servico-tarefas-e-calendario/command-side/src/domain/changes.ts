@@ -405,7 +405,7 @@ const changeFollowing = (work: Work, window: Window, series: TaskSeries, target:
   if (only !== null && !split.old.finished) assertRoom(activeTasks);
   store(work, window, series, split.old);
   const id = work.ctx.newId();
-  store(work, window, { ...series, id, version: 0, finished: false, continues: split.continues ?? {}, createdAt: work.now }, fields);
+  store(work, window, { ...series, id, version: 0, follows: series.id, finished: false, continues: split.continues ?? {}, createdAt: work.now }, fields);
   // Who had taken an open one keeps it, if it is still on the same date.
   for (const mark of window.marks.values()) {
     if (mark.seriesId !== series.id || !mark.claimedBy || mark.completion || mark.skip) continue;
