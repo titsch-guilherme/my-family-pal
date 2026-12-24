@@ -29,8 +29,8 @@ import {
 import type { FamilyDirectory } from '../domain/members.ts';
 import type { Put, StoredRecord } from '../ports/write-store.ts';
 import type { Recipe } from '../domain/recipe.ts';
-import type { FamilyFood } from '../domain/food.ts';
 import { listRecipes, type RecipeDeps } from './recipe-commands.ts';
+import { foodLoader, shoppingList } from './shopping-commands.ts';
 
 /** The base catalog gives the category of base foods used as ingredients. */
 export type MenuDeps = RecipeDeps;
@@ -117,6 +117,8 @@ export function menuCommands(deps: MenuDeps) {
   const now = () => deps.clock.now();
   const today = (env: CommandEnvelope) => localDateOf(now(), env.timeZone);
 
+  const shopping = shoppingList(deps);
+
   const findMenu = async (ref: MenuRef): Promise<StoredRecord<WeeklyMenu>> => {
     const found = (await deps.store.list<WeeklyMenu>(ref.familyId, 'menu')).find((r) => r.data.menuId === ref.menuId);
     if (!found) throw new NotFoundError('Menu not found in the family.', 'menu-not-found');
@@ -138,15 +140,14 @@ export function menuCommands(deps: MenuDeps) {
       const members = await loadMembers(deps, ref.familyId);
       const { menu, changed } = await change(stored.data, members, member.memberId, now());
       return {
-        puts: [putMenu(menu, stored.version)],
+        // RN-ALI-COMPRAS-007: the shopping list follows an approved menu; a draft does not touch it.
+        puts: [putMenu(menu, stored.version), ...(menu.status === 'approved' ? [await shopping.withMenu(env, menu)] : [])],
         events: [menuEvent('WeeklyMenuUpdated', { eventId: nextId(), menu, now: now(), data: { changed: changed.map((c) => ({ date: c.date, meal: c.meal })) } })],
         aggregateId: menu.menuId,
       };
     });
 
-  /** The family's copy of a food, else the base item, also one deactivated after the family started to use it. */
-  const loadFood = async (familyId: string, foodId: string) =>
-    (await deps.store.get<FamilyFood>(familyId, 'food', foodId))?.data ?? (await deps.baseCatalog.get(foodId));
+  const loadFood = foodLoader(deps);
 
   /** The foods marked for at least one meal, as dishes of one serving (RF-ALI-ALIMENTO-019). */
   const markedFoods = async (familyId: string): Promise<Dish[]> => {
@@ -279,7 +280,8 @@ export function menuCommands(deps: MenuDeps) {
         assertNotPast(stored.data.weekStart, today(env));
         const menu = approve(stored.data, await loadMembers(deps, body.familyId), member.memberId, now());
         return {
-          puts: [putMenu(menu, stored.version)],
+          // RN-ALI-COMPRAS-003: approving fills the shopping list, in the same transaction.
+          puts: [putMenu(menu, stored.version), await shopping.withMenu(env, menu)],
           events: [menuEvent('WeeklyMenuApproved', { eventId: nextId(), menu, now: now(), data: {} })],
           aggregateId: menu.menuId,
           };

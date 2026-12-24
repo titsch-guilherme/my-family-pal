@@ -56,8 +56,11 @@ const touched = (name: string, data: Data): Array<readonly [MirroredKind, string
     case 'WeeklyMenuApproved': {
       // One menu per family and week, id `<weekStart>` (RN-ALI-CARDAPIO-001).
       const weekStart = str(data, 'weekStart');
-      return weekStart ? [['menu', weekStart]] : [];
+      // The shopping list changes with an approved menu, in the same transaction (RN-ALI-COMPRAS-007).
+      return weekStart ? [['menu', weekStart], ...(name === 'WeeklyMenuGenerated' ? [] : [['shopping', 'list'] as const])] : [];
     }
+    case 'ShoppingListUpdated':
+      return [['shopping', 'list']];
     default:
       return [];
   }
@@ -80,7 +83,7 @@ const removed = (name: string, data: Data): readonly [MirroredKind, string] | un
  * Projector (SQS -> `-read`). The events are thin (ids only, RNF-PRIV-004), so it mirrors the CURRENT state of what
  * the event points to, which makes redelivery and out-of-order delivery safe:
  * - foods: present in the write table -> upsert if newer; absent -> tombstone;
- * - a member's data (diary day, targets, restrictions, favorites), the recipes and the weekly menus: the whole group is re-read; each record is copied
+ * - a member's data (diary day, targets, restrictions, favorites), the recipes, the weekly menus and the shopping list: the whole group is re-read; each record is copied
  *   if newer and a record gone from the write table leaves a tombstone with its last version. The one a removal event
  *   names leaves it even when no copy ever got here, or who waits for the removal would wait in vain (ADR-0078);
  * - identity events (`mfp.family.*`): the family directory used to authorize (DEC-070 item 5);

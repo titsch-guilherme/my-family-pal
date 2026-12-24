@@ -7,6 +7,7 @@ import lookupFoodByBarcode from '@mfp/contracts/nutrition/queries/LookupFoodByBa
 import getWeeklyMenu from '@mfp/contracts/nutrition/queries/GetWeeklyMenu.v1.json' with { type: 'json' };
 import getMenuSetupGuide from '@mfp/contracts/nutrition/queries/GetMenuSetupGuide.v1.json' with { type: 'json' };
 import getHomeNutritionSummary from '@mfp/contracts/nutrition/queries/GetHomeNutritionSummary.v1.json' with { type: 'json' };
+import getShoppingList from '@mfp/contracts/nutrition/queries/GetShoppingList.v1.json' with { type: 'json' };
 import getRecipe from '@mfp/contracts/nutrition/queries/GetRecipe.v1.json' with { type: 'json' };
 import searchRecipes from '@mfp/contracts/nutrition/queries/SearchRecipes.v1.json' with { type: 'json' };
 import calculateSuggestedMacroTargets from '@mfp/contracts/nutrition/queries/CalculateSuggestedMacroTargets.v1.json' with { type: 'json' };
@@ -108,5 +109,11 @@ export const registerQueryRoutes = (app: ServiceApp, handlers: QueryHandlers): v
     name: 'GetHomeNutritionSummary',
     querySchema: params(getHomeNutritionSummary),
     handler: ({ actor, query }) => handlers.getHomeNutritionSummary({ actor, ...query }),
+  });
+  registerQuery<{ familyId: string }, unknown>(app, {
+    ...base,
+    name: 'GetShoppingList',
+    querySchema: params(getShoppingList),
+    handler: ({ actor, query, request }) => handlers.getShoppingList({ actor, timeZone: timeZoneOf(request.headers['x-time-zone']), ...query }),
   });
 };

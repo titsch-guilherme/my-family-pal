@@ -5,10 +5,11 @@
 
 import { DomainError } from '@mfp/service-kit/errors';
 import { addDays, isDate } from './dates.ts';
-import { MEALS, foodSnapshot, restrictionWarnings, type Meal, type PlannedFood, type RecipeSnapshot } from './diary.ts';
+import { MEALS, foodSnapshot, restrictionWarnings, type DishIngredient, type Meal, type PlannedFood, type RecipeSnapshot } from './diary.ts';
 import type { FoodValues } from './food.ts';
 import type { Targets } from './member-data.ts';
-import type { Recipe } from './recipe.ts';
+import type { Ingredient, Recipe } from './recipe.ts';
+import { buyingMeasure } from './shopping.ts';
 
 export const PLANNED_MEALS: ReadonlyArray<Meal> = ['breakfast', 'lunch', 'afternoon_snack', 'dinner'];
 export const LATE_SNACK: Meal = 'late_snack';
@@ -37,6 +38,11 @@ export interface MemberServing {
   readonly servings: number;
   /** Set by hand (RF-ALI-CARDAPIO-004 C02): kept when the meal is recomputed, dropped when the menu is regenerated. */
   readonly manual: boolean;
+  /**
+   * Amount of each flexible ingredient the menu adjusted for the member, in g or mL (RN-ALI-CARDAPIO-017). The
+   * generation does not fill it yet (RF-ALI-CARDAPIO-014); the shopping list already counts by it.
+   */
+  readonly ingredientAmounts?: Readonly<Record<string, number>>;
 }
 
 export interface MenuMeal {
@@ -129,7 +135,7 @@ export const effectiveKcal = (t: Targets | null): number | null => {
 
 /** What the generation chooses from: a recipe, or a marked food as a recipe of one serving (RN-ALI-ALIMENTO-021). */
 export type Dish = Pick<Recipe, 'recipeId' | 'name' | 'servings' | 'meals' | 'prepMinutes' | 'perServing' | 'nutrientsPerServing' | 'allergens' | 'notForDiets'> & {
-  readonly ingredients: ReadonlyArray<{ readonly foodId: string }>;
+  readonly ingredients: ReadonlyArray<Ingredient | { readonly foodId: string }>;
   readonly food?: PlannedFood;
 };
 
@@ -170,6 +176,14 @@ export const dishOfFood = (food: FoodValues & { readonly foodId: string }, meals
 /** RN-ALI-RECEITA-007: a recipe with at least one ingredient and one serving, in the meals it applies to. */
 export const eligible = (recipe: Dish, meal: Meal): boolean => recipe.ingredients.length > 0 && recipe.servings >= 1 && recipe.meals.includes(meal);
 
+/** What one serving of the recipe takes of each ingredient (RN-ALI-COMPRAS-004). */
+export const ingredientsPerServing = (r: Pick<Dish, 'servings' | 'ingredients'>): DishIngredient[] =>
+  r.ingredients.flatMap((i) => {
+    if (!('baseAmount' in i)) return [];
+    const measure = buyingMeasure({ measureId: i.measureId, measureName: i.measureName, baseAmount: i.baseAmount / i.quantity });
+    return [{ foodId: i.foodId, name: i.name, unit: i.baseUnit, amount: i.baseAmount / r.servings, measure }];
+  });
+
 export const snapshotOf = (r: Dish): RecipeSnapshot => ({
   recipeId: r.recipeId,
   name: r.name,
@@ -177,7 +191,7 @@ export const snapshotOf = (r: Dish): RecipeSnapshot => ({
   nutrientsPerServing: r.nutrientsPerServing,
   allergens: r.allergens,
   notForDiets: r.notForDiets,
-  ...(r.food ? { food: r.food } : {}),
+  ...(r.food ? { food: r.food } : { ingredientsPerServing: ingredientsPerServing(r) }),
 });
 
 /**

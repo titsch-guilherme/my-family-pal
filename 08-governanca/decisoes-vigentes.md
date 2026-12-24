@@ -12,7 +12,7 @@ atualizado: 2026-12-24
 O texto completo de cada DEC está no [registro](atas-e-decisoes/decisoes-de-implementacao.md); as que deixaram de valer, no [arquivo](atas-e-decisoes/arquivo/decisoes-arquivadas.md).
 Decisões adiadas (ainda sem decisão) ficam em [`09-memoria-multi-sessao/decisoes-adiadas.md`](../09-memoria-multi-sessao/decisoes-adiadas.md) e perguntas em [`backlog/perguntas-em-aberto.md`](backlog/perguntas-em-aberto.md).
 
-## Decisões de implementação perenes (275)
+## Decisões de implementação perenes (278)
 
 | ID | Decisão | Onde vale |
 |---|---|---|
@@ -293,6 +293,7 @@ Decisões adiadas (ainda sem decisão) ficam em [`09-memoria-multi-sessao/deciso
 | DEC-1185 | A marcação "No cardápio" é um registro da família à parte do alimento | `CMD-SetFoodMenuMeals`, `QRY-GetFood`, `QRY-GetWeeklyMenu`, `QRY-GetFoodDiary`; RF-ALI-ALIMENTO-019; RN-ALI-ALIMENTO-021 |
 | DEC-1186 | O "Fechar" de um aviso do cardápio vale para uma versão do cardápio | `CMD-DismissMenuWarnings`, `QRY-GetWeeklyMenu`; RF-ALI-CARDAPIO-009; RN-ALI-CARDAPIO-015 |
 | DEC-1220 | Lista de compras automática, simples como uma nota de lista. Os ingredientes entram sozinhos quando o cardápio da semana é aprovado. Todo membro com conta, inclusive o dependente,… | Rodada r22 do 02; ALI-P-42 a ALI-P-47; PQ-1220 a PQ-1225; RF-ALI-COMPRAS-001 a -007; tela `ListaDeCompras` |
+| DEC-1221 | A lista de compras é um registro só por família, atualizado junto com o cardápio. | Contratos `*Shopping*`; RF-ALI-COMPRAS-001 a -007; RN-ALI-COMPRAS-003, -005, -006, -007, -010 e -012 |
 
 ## Decisões de implementação temporárias abertas (67)
 
