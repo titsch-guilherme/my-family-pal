@@ -448,7 +448,9 @@ class HttpHealthStore(
                 put("performedAt", log.performedAt.toString())
                 log.durationMinutes?.let { put("durationMinutes", it) }
             }
-            send("LogWorkoutSession", body, key = log.sessionId).map { }
+            // The service knows the session by its id and answers a repeated one with the saved session. The id is not the
+            // idempotency key: sent again with another duration after a lost answer, the key would be refused (409) for good.
+            send("LogWorkoutSession", body).map { }
         }
     }
 

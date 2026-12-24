@@ -38,6 +38,7 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertIs
+import kotlin.test.assertNotEquals
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import kotlinx.coroutines.test.runTest
@@ -192,7 +193,8 @@ class HttpHealthStoreTest {
         // "Registrar como feito" (RF-SAU-TREINO-007 C04): no sets; without a duration the field is left out.
         r.logDone(QuickLog("s-quick", "m-mar", "w-1", Instant.parse("2026-12-08T11:14:00Z"), 62)).ok()
         assertValid("LogWorkoutSession")
-        assertEquals("s-quick", command("LogWorkoutSession").request.headers[MfpHeaders.IDEMPOTENCY_KEY])
+        // The key is not the session id: changed and sent again after a lost answer, it would be refused (409).
+        assertNotEquals("s-quick", command("LogWorkoutSession").request.headers[MfpHeaders.IDEMPOTENCY_KEY])
         r.logDone(QuickLog("s-quick-2", "m-mar", "w-1", Instant.parse("2026-12-08T11:14:00Z"), null)).ok()
         assertValid("LogWorkoutSession")
     }
