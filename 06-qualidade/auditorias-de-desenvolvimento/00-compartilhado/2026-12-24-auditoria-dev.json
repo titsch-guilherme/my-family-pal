@@ -1,8 +1,8 @@
 {
   "modulo": "00-compartilhado",
   "titulo": "00-compartilhado",
-  "gerado_em": "2026-12-24T12:18:28",
-  "sha": "93f60180d",
+  "gerado_em": "2026-12-24T12:26:19",
+  "sha": "9c38cdac3",
   "rfs": [
     {
       "id": "RF-APP-DADOS-001",
@@ -119,23 +119,26 @@
         {
           "id": "E10",
           "data": "2026-12-24",
-          "sha": "93f601804",
+          "sha": "93f60180d",
           "onde": "Local (Linux, contêiner da nuvem): Vitest e Chromium",
           "resultado": "passou",
           "evidencia": "PR titsch-guilherme/my-family-pal#525; web: shell 147, família 189, alimentos 193, cardápio 63, receitas 44, metas 116, treinos 306, ui-web 117 e navegação 60 testes; 12 capturas comparadas, todas acima de 95%"
+        },
+        {
+          "id": "E11",
+          "data": "2026-12-24",
+          "sha": "93f60180d",
+          "onde": "Local: Gradle JVM no Linux da nuvem (Android) e swift test no macOS (iOS)",
+          "resultado": "passou",
+          "evidencia": "PR titsch-guilherme/my-family-pal#525; só as suítes que citam os critérios: Android `DataAndConnectionTest` 18 testes; iOS `DataAndConnectionTests` e `RfAppDadosSkeletonAnd006Tests` 23 e `SkeletonTests` 4; sem build do app nem suítes inteiras"
         }
       ],
-      "a_revalidar": [
-        "app-android",
-        "app-ios"
-      ],
+      "a_revalidar": null,
       "base_adiada": {},
       "adiamentos": [],
       "criterios_adiados": {},
       "erros_registro": [],
-      "avisos_registro": [
-        "a revalidar: Tela `compartilhado/DadosEConexao` falta em and, ios; Componente `NavigationRail` falta em and, ios; Componente `Snackbar` falta em and, ios → critérios C01, C02, C03, C04, C05"
-      ],
+      "avisos_registro": [],
       "testes": {
         "web-app": [
           {
@@ -479,7 +482,7 @@
               "nivel": "unidade",
               "teste": "`codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/DataAndConnectionTest.kt`",
               "onde": "Local (JVM, Gradle)",
-              "execucao": "E7",
+              "execucao": "E11",
               "resultado": "passou"
             },
             {
@@ -488,7 +491,7 @@
               "nivel": "mockado (Compose + gateway em memória)",
               "teste": "`codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/DataAndConnectionTest.kt`",
               "onde": "Local (JVM, Gradle)",
-              "execucao": "E7",
+              "execucao": "E11",
               "resultado": "passou"
             },
             {
@@ -497,7 +500,7 @@
               "nivel": "unidade",
               "teste": "`codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/DataAndConnectionTests.swift`",
               "onde": "Local (swift test, macOS)",
-              "execucao": "E7",
+              "execucao": "E11",
               "resultado": "passou"
             },
             {
@@ -506,7 +509,7 @@
               "nivel": "mockado (SwiftUI + ViewInspector + gateway em memória)",
               "teste": "`codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/RfAppDadosSkeletonAnd006Tests.swift`",
               "onde": "Local (swift test, macOS)",
-              "execucao": "E7",
+              "execucao": "E11",
               "resultado": "passou"
             },
             {
@@ -550,7 +553,7 @@
               "nivel": "unidade",
               "teste": "`codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/DataAndConnectionTest.kt`",
               "onde": "Local (JVM, Gradle)",
-              "execucao": "E7",
+              "execucao": "E11",
               "resultado": "passou"
             },
             {
@@ -559,7 +562,7 @@
               "nivel": "mockado (Compose + gateway em memória)",
               "teste": "`codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/DataAndConnectionTest.kt`",
               "onde": "Local (JVM, Gradle)",
-              "execucao": "E7",
+              "execucao": "E11",
               "resultado": "passou"
             },
             {
@@ -568,7 +571,7 @@
               "nivel": "unidade",
               "teste": "`codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/DataAndConnectionTests.swift`",
               "onde": "Local (swift test, macOS)",
-              "execucao": "E7",
+              "execucao": "E11",
               "resultado": "passou"
             },
             {
@@ -577,7 +580,7 @@
               "nivel": "unidade",
               "teste": "`codigo/apps/app-ios/Packages/Core/Tests/MFPDesignSystemTests/SkeletonTests.swift`",
               "onde": "Local (swift test, macOS)",
-              "execucao": "E7",
+              "execucao": "E11",
               "resultado": "passou"
             },
             {
@@ -586,7 +589,7 @@
               "nivel": "mockado (SwiftUI + ViewInspector + gateway em memória)",
               "teste": "`codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/RfAppDadosSkeletonAnd006Tests.swift`",
               "onde": "Local (swift test, macOS)",
-              "execucao": "E7",
+              "execucao": "E11",
               "resultado": "passou"
             },
             {
@@ -654,7 +657,7 @@
               "nivel": "mockado (Compose + gateway em memória)",
               "teste": "`codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/DataAndConnectionTest.kt`",
               "onde": "Local (JVM, Gradle)",
-              "execucao": "E7",
+              "execucao": "E11",
               "resultado": "passou"
             },
             {
@@ -663,7 +666,7 @@
               "nivel": "mockado (SwiftUI + ViewInspector + gateway em memória)",
               "teste": "`codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/RfAppDadosSkeletonAnd006Tests.swift`",
               "onde": "Local (swift test, macOS)",
-              "execucao": "E7",
+              "execucao": "E11",
               "resultado": "passou"
             },
             {
@@ -672,7 +675,7 @@
               "nivel": "unidade",
               "teste": "`codigo/apps/app-ios/Packages/Core/Tests/MFPDesignSystemTests/SkeletonTests.swift`",
               "onde": "Local (swift test, macOS)",
-              "execucao": "E7",
+              "execucao": "E11",
               "resultado": "passou"
             },
             {
@@ -713,7 +716,7 @@
               "nivel": "unidade",
               "teste": "`codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/DataAndConnectionTest.kt`",
               "onde": "Local (JVM, Gradle)",
-              "execucao": "E7",
+              "execucao": "E11",
               "resultado": "passou"
             },
             {
@@ -722,7 +725,7 @@
               "nivel": "unidade",
               "teste": "`codigo/apps/app-ios/Packages/Core/Tests/MFPDesignSystemTests/SkeletonTests.swift`",
               "onde": "Local (swift test, macOS)",
-              "execucao": "E7",
+              "execucao": "E11",
               "resultado": "passou"
             },
             {
@@ -785,7 +788,7 @@
               "nivel": "unidade",
               "teste": "`codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/DataAndConnectionTest.kt`",
               "onde": "Local (JVM, Gradle)",
-              "execucao": "E7",
+              "execucao": "E11",
               "resultado": "passou"
             },
             {
@@ -794,7 +797,7 @@
               "nivel": "unidade",
               "teste": "`codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/DataAndConnectionTests.swift`",
               "onde": "Local (swift test, macOS)",
-              "execucao": "E7",
+              "execucao": "E11",
               "resultado": "passou"
             },
             {
@@ -837,8 +840,8 @@
         {
           "chave": "registro",
           "rotulo": "Registro de validação consistente (`validacao.py verificar`)",
-          "status": "aviso",
-          "detalhe": "a revalidar: Tela `compartilhado/DadosEConexao` falta em and, ios; Componente `NavigationRail` falta em and, ios; Componente `Snackbar` falta em and, ios → critérios C01, C02, C03, C04, C05"
+          "status": "ok",
+          "detalhe": "sem erros"
         },
         {
           "chave": "criterios",
@@ -855,8 +858,8 @@
         {
           "chave": "base",
           "rotulo": "Base validada fechada e sem mudança depois (sem ⚠ revalidar)",
-          "status": "falha",
-          "detalhe": "a revalidar: Tela `compartilhado/DadosEConexao` falta em and, ios; Componente `NavigationRail` falta em and, ios; Componente `Snackbar` falta em and, ios"
+          "status": "ok",
+          "detalhe": "fechada"
         },
         {
           "chave": "execucao",
@@ -13802,8 +13805,8 @@
       },
       "registro": {
         "rotulo": "Registro de validação consistente (`validacao.py verificar`)",
-        "ok": 2,
-        "aviso": 16,
+        "ok": 3,
+        "aviso": 15,
         "falha": 0,
         "na": 0,
         "adiado": 0
@@ -13826,9 +13829,9 @@
       },
       "base": {
         "rotulo": "Base validada fechada e sem mudança depois (sem ⚠ revalidar)",
-        "ok": 1,
+        "ok": 2,
         "aviso": 1,
-        "falha": 16,
+        "falha": 15,
         "na": 0,
         "adiado": 0
       },
@@ -20404,7 +20407,7 @@
       "id": "00/dados-e-conexao",
       "completos": 0,
       "total": 6,
-      "faltam": 102
+      "faltam": 99
     },
     {
       "id": "00/navegacao-principal",
