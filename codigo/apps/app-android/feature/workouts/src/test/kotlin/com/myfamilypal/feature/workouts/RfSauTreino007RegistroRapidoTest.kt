@@ -166,6 +166,7 @@ class RfSauTreino007RegistroRapidoTest {
         // Another workout can still be logged.
         vm.openDay(2)
         assertFalse(ui(vm).ongoingHere)
+        vm.openWorkoutActions()
         vm.openLogDone()
         assertNotNull(sheet(vm))
     }
