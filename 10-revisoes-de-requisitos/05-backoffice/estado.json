@@ -494,14 +494,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "84e4f0aae28da8c5"
+        },
+        {
+          "rodada": "2026-12-24-r15",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "cd850fba6d515f38"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-24-r14",
+      "rodada": "2026-12-24-r15",
       "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "84e4f0aae28da8c5"
+      "hash": "cd850fba6d515f38"
     },
     "RF:RF-BKO-ACAO-001": {
       "tipo": "RF",
@@ -3977,14 +3985,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "8ed8b7e0f81bbd46"
+        },
+        {
+          "rodada": "2026-12-24-r15",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "46158e7f195a0508"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-24-r14",
+      "rodada": "2026-12-24-r15",
       "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "8ed8b7e0f81bbd46"
+      "hash": "46158e7f195a0508"
     },
     "CT:RF-BKO-ACESSO-009": {
       "tipo": "CT",
@@ -4233,7 +4249,15 @@
       "rodada": "2026-12-24-r15",
       "gerada_em": "2026-12-24T10:54:28",
       "itens": 194,
-      "registrada_em": null
+      "registrada_em": "2026-12-24T10:57:33",
+      "revisor": "Guilherme",
+      "aprovados": 2,
+      "rejeitados": 0,
+      "pendentes": 0,
+      "propagado": {
+        "em": "2026-12-24T10:57:33",
+        "confirmado_por": "Guilherme, thread Implementar o módulo do backoffice, 2026-12-24 10:56 UTC"
+      }
     }
   ],
   "auditorias": [
