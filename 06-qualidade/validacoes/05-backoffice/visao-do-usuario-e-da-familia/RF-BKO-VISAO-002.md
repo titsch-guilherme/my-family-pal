@@ -55,6 +55,12 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 Ficha | admin | mockado | `codigo/apps/web-admin-app/tests/users-families.test.tsx` | Local (Vitest) | E3 | passou |
 | C02 Motivo pedido uma vez por atendimento | admin | mockado | `codigo/apps/web-admin-app/tests/users-families.test.tsx` | Local (Vitest) | E3 | passou |
 | C03 Papel sem acesso | admin | mockado | `codigo/apps/web-admin-app/tests/users-families.test.tsx` | Local (Vitest) | E3 | passou |
+| C01 Ficha | ali | N/A | N/A — a ficha é da identidade; os dados do módulo são do `RF-BKO-VISAO-004` | — | — | N/A |
+| C01 Ficha | sau | N/A | N/A — a ficha é da identidade; os dados do módulo são do `RF-BKO-VISAO-004` | — | — | N/A |
+| C02 Motivo pedido uma vez por atendimento | ali | N/A | N/A — a ficha é da identidade; os dados do módulo são do `RF-BKO-VISAO-004` | — | — | N/A |
+| C02 Motivo pedido uma vez por atendimento | sau | N/A | N/A — a ficha é da identidade; os dados do módulo são do `RF-BKO-VISAO-004` | — | — | N/A |
+| C03 Papel sem acesso | ali | N/A | N/A — a ficha é da identidade; os dados do módulo são do `RF-BKO-VISAO-004` | — | — | N/A |
+| C03 Papel sem acesso | sau | N/A | N/A — a ficha é da identidade; os dados do módulo são do `RF-BKO-VISAO-004` | — | — | N/A |
 
 ## 2. Execuções
 

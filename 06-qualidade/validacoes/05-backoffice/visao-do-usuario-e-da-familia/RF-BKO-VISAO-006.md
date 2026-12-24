@@ -2,7 +2,7 @@
 id: VAL-RF-BKO-VISAO-006
 status: rascunho
 deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/visao-do-usuario-e-da-familia/historias-de-usuario]
-afeta: [servico-identidade-familia, web-admin-app]
+afeta: [servico-identidade-familia, servico-alimentacao, servico-saude, web-admin-app]
 rf: RF-BKO-VISAO-006
 status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
 atualizado: 2026-12-24
@@ -62,6 +62,14 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C02 Ações da equipe | admin | mockado | `codigo/apps/web-admin-app/tests/users-families.test.tsx` | Local (Vitest) | E1 | passou |
 | C03 Filtro | admin | mockado | `codigo/apps/web-admin-app/tests/users-families.test.tsx` | Local (Vitest) | E1 | passou |
 | C04 Sem conteúdo sensível | admin | mockado | `codigo/apps/web-admin-app/tests/users-families.test.tsx` | Local (Vitest) | E1 | passou |
+| C01 Eventos da família | ali | unitário | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-bko-visao-006.test.ts` | Local (Vitest) | E1 | passou |
+| C01 Eventos da família | sau | unitário | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-bko-visao-006.test.ts` | Local (Vitest) | E1 | passou |
+| C02 Ações da equipe | ali | N/A | N/A — a linha do tempo é da identidade; o serviço só diz no evento o que houve e quem fez | — | — | N/A |
+| C02 Ações da equipe | sau | N/A | N/A — a linha do tempo é da identidade; o serviço só diz no evento o que houve e quem fez | — | — | N/A |
+| C03 Filtro | ali | N/A | N/A — a linha do tempo é da identidade; o serviço só diz no evento o que houve e quem fez | — | — | N/A |
+| C03 Filtro | sau | N/A | N/A — a linha do tempo é da identidade; o serviço só diz no evento o que houve e quem fez | — | — | N/A |
+| C04 Sem conteúdo sensível | ali | unitário | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-bko-visao-006.test.ts` | Local (Vitest) | E1 | passou |
+| C04 Sem conteúdo sensível | sau | N/A | N/A — a linha do tempo é da identidade, que descarta os valores que o evento leva para a alimentação | — | — | N/A |
 
 ## 2. Execuções
 
