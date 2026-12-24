@@ -395,3 +395,51 @@ describe('RF-TAR-QUADRO-008 Excluir uma tarefa', () => {
     expect(JSON.stringify([...t.repo.docs.values()])).not.toContain('Quarto');
   });
 });
+
+describe('what the review of PR 557 left for later', () => {
+  /** The trash of every Monday, cut on 28 December; the one of 21 December is still waiting. */
+  const cut = async (changes: object = { title: 'Lixo e vidro' }) => {
+    const t = await trash();
+    const { newSeriesId } = (await t.update('jessica', t.id, changes, { occurrenceKey: await keyOn(t, '2026-12-28') })).body.result;
+    return { t, pending: await keyOn(t, WED), next: `${newSeriesId}~${(changes as { date?: string }).date ?? '2026-12-28'}~guilherme` };
+  };
+
+  it('[RF-TAR-CHORE-003] after a cut, the next one waits for the one still open in the series before (RN-TAR-CHORE-010)', async () => {
+    const { t, pending, next } = await cut();
+    expect((await t.mark('guilherme', next)).status).toBe(422);
+    expect((await t.mark('guilherme', pending)).status).toBe(200);
+    expect((await t.mark('guilherme', next)).status).toBe(200);
+  });
+
+  it('[RF-TAR-CHORE-003] once the cycle before is over, it does not hold the next one', async () => {
+    const { t, next } = await cut({ date: '2027-01-04' });
+    expect((await t.mark('guilherme', next)).status).toBe(422);
+    t.goTo('2026-12-28');
+    expect((await t.mark('guilherme', next)).status).toBe(200);
+  });
+
+  it('[RF-TAR-CHORE-003] a turn of a rotation and an open chore wait too; someone new has nothing to wait for', async () => {
+    for (const assignment of [{ kind: 'rotation', memberIds: ['guilherme', 'jessica'] }, { kind: 'open' }]) {
+      const t = await setup();
+      const id = await t.chore('guilherme', { title: 'Lixo', date: MON, recurrence: weekly('MO'), assignment });
+      const key = (series: string, date: string, who: string) => `${series}~${date}~${assignment.kind === 'open' ? 'open' : who}`;
+      const { newSeriesId } = (await t.update('jessica', id, { title: 'Vidro' }, { occurrenceKey: key(id, '2026-12-28', 'jessica') })).body.result;
+      const next = key(newSeriesId as string, '2026-12-28', 'jessica');
+      expect((await t.mark('jessica', next)).status).toBe(422);
+      expect((await t.mark('jessica', key(id, MON, 'guilherme'))).status).toBe(200);
+      expect((await t.mark('jessica', next)).status).toBe(200);
+    }
+    const { t, next } = await cut({ assignment: members('jessica') });
+    expect((await t.mark('jessica', next.replace('guilherme', 'jessica'))).status).toBe(200);
+  });
+
+  it('[RF-TAR-QUADRO-007] a change for one member leaves one more active task: not over 500 (DEC-1256)', async () => {
+    const t = await setup();
+    const id = await t.routine('guilherme', { title: 'Louça', memberIds: ['guilherme', 'jessica'] });
+    const series = await t.repo.get(FAMILY, 'TASK', id);
+    for (let i = 1; i < 500; i += 1) t.repo.docs.set(`${FAMILY}|TASK|F${i}`, { ...series, id: `F${i}` } as never);
+    const occurrenceKey = `${id}~${THU}~guilherme~morning`;
+    expect(await t.update('guilherme', id, { title: 'Fio' }, { occurrenceKey, memberScope: 'one' })).toMatchObject({ status: 422, body: { code: 'too-many-tasks' } });
+    expect((await t.update('guilherme', id, { title: 'Fio' }, { occurrenceKey })).status).toBe(200);
+  });
+});

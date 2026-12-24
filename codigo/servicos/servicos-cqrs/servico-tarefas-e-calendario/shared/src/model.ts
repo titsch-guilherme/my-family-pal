@@ -69,6 +69,12 @@ interface Doc {
   readonly version: number;
 }
 
+export interface LastOccurrence {
+  readonly key: string;
+  /** Its cycle ends on this date: from then on it does not hold back the next one. */
+  readonly closesOn: string;
+}
+
 export interface TaskSeries extends Doc {
   readonly kind: 'TASK';
   readonly type: TaskType;
@@ -86,6 +92,8 @@ export interface TaskSeries extends Doc {
   readonly endsBefore: string | null;
   /** Members who left the series by an edit "for one member only": no occurrence for them on or after the date. */
   readonly memberEnds: Readonly<Record<string, string>>;
+  /** A chore that goes on from another series: the last occurrence there of each slot (member, `open` or `rotation`). */
+  readonly continues?: Readonly<Record<string, LastOccurrence>>;
   /** Changes to one occurrence only, by its key without the series id (`slotOf`). */
   readonly exceptions: Readonly<Record<string, OneTimeChange>>;
   /** After completion only: the open occurrence of each slot (member, `open` or `rotation`). */

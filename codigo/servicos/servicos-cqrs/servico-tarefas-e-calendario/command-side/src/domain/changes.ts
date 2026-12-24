@@ -14,6 +14,7 @@ import {
   occurrencesOf,
   parseKey,
   shiftTime,
+  slotOfOwner,
   slotOf,
   timeOf,
   type Assignment,
@@ -26,7 +27,7 @@ import {
 } from '@mfp/servico-tarefas-e-calendario-shared';
 import { ConflictError, DomainError, NotFoundError } from '@mfp/service-kit/errors';
 import { advance, hasEnded, settle } from './marks.ts';
-import { checkChore, checkRule, checkTime, invalid } from './tasks.ts';
+import { assertRoom, checkChore, checkRule, checkTime, invalid } from './tasks.ts';
 import type { Work } from './work.ts';
 
 export interface TaskChanges {
@@ -209,6 +210,7 @@ interface Split {
   readonly links: TaskSeries['chain'];
   /** Changes to one occurrence only that go on in the new series. */
   readonly exceptions: Exceptions;
+  readonly continues?: TaskSeries['continues'] | undefined;
 }
 
 const activeOf = (series: TaskSeries, window: Window, date: string | null): string[] =>
@@ -271,6 +273,14 @@ const splitChain = (series: TaskSeries, window: Window, only: string | null): Sp
 };
 
 /** Separates a repetition on dates, from the date of the occurrence or, if its time is over, from the current one. */
+/** The last occurrence before a cut, of each slot: the first one after it waits for that one (RN-TAR-CHORE-010). */
+const lastBefore = (series: TaskSeries, window: Window, cycles: Cycles, from: string): TaskSeries['continues'] => {
+  const last = series.type === 'chore' ? cycles.upTo(addDays(from, -1)) : undefined;
+  if (!last) return series.continues;
+  const own = occurrencesOf(series, window.directory, last.date, last.date, window.today).filter((o) => o.originalDate === last.date && !o.change?.added);
+  return Object.fromEntries(own.map((o) => [slotOfOwner(series, parseKey(o.key)?.memberId ?? null), { key: o.key, closesOn: from }]));
+};
+
 const splitDates = (series: TaskSeries, window: Window, target: Occurrence, only: string | null): Split => {
   const cycles = new Cycles(series.recurrence as ConstructorParameters<typeof Cycles>[0], series.date as string, series.endsBefore);
   const { today } = window;
@@ -304,6 +314,7 @@ const splitDates = (series: TaskSeries, window: Window, target: Occurrence, only
           ? { kind: 'members', memberIds: only === null ? active : [only] }
           : { kind: 'rotation', memberIds: [...order.slice(start), ...order.slice(0, start)].filter((id) => active.includes(id)) },
     links: null,
+    continues: lastBefore(series, window, cycles, from),
     exceptions: { ...Object.fromEntries(later), ...Object.fromEntries(Object.keys(added).map((slot) => [slot, { deleted: true as const }])) },
   };
 };
@@ -377,7 +388,7 @@ const checkStart = (series: TaskSeries, from: string, date: string, today: strin
   }
 };
 
-const changeFollowing = (work: Work, window: Window, series: TaskSeries, target: Occurrence | undefined, input: UpdateInput): string | null => {
+const changeFollowing = (work: Work, window: Window, series: TaskSeries, target: Occurrence | undefined, input: UpdateInput, activeTasks: number): string | null => {
   const { changes } = input;
   // The member of the series, even if that time was given to someone else.
   const owner = (target && parseKey(target.key)?.memberId) ?? null;
@@ -390,9 +401,11 @@ const changeFollowing = (work: Work, window: Window, series: TaskSeries, target:
     settle(work, window, store(work, window, series, fields));
     return null;
   }
+  // For one member only, both go on.
+  if (only !== null && !split.old.finished) assertRoom(activeTasks);
   store(work, window, series, split.old);
   const id = work.ctx.newId();
-  store(work, window, { ...series, id, version: 0, finished: false, createdAt: work.now }, fields);
+  store(work, window, { ...series, id, version: 0, finished: false, continues: split.continues ?? {}, createdAt: work.now }, fields);
   // Who had taken an open one keeps it, if it is still on the same date.
   for (const mark of window.marks.values()) {
     if (mark.seriesId !== series.id || !mark.claimedBy || mark.completion || mark.skip) continue;
@@ -405,7 +418,7 @@ const changeFollowing = (work: Work, window: Window, series: TaskSeries, target:
 };
 
 /** RF-TAR-QUADRO-007. */
-export const updateTask = (work: Work, window: Window, input: UpdateInput): { seriesId: string; newSeriesId: string | null } => {
+export const updateTask = (work: Work, window: Window, input: UpdateInput, activeTasks: number): { seriesId: string; newSeriesId: string | null } => {
   assertAdult(work.actor);
   const series = find(work, input.seriesId);
   const { changes, scope, seriesId } = input;
@@ -416,7 +429,7 @@ export const updateTask = (work: Work, window: Window, input: UpdateInput): { se
   let newSeriesId: string | null = null;
   // In a task that does not repeat, "only this" and "this and the next ones" are the same thing.
   if (scope === 'this' && series.recurrence) changeOne(work, window, series, target as Occurrence, input);
-  else newSeriesId = changeFollowing(work, window, series, target, input);
+  else newSeriesId = changeFollowing(work, window, series, target, input, activeTasks);
   work.emit('TaskUpdated', { seriesId, scope, ...(newSeriesId ? { newSeriesId } : {}) }, seriesId);
   return { seriesId, newSeriesId };
 };

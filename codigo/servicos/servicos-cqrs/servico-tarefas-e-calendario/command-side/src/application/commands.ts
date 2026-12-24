@@ -33,7 +33,7 @@ interface Outcome {
 }
 
 type Fam = { readonly familyId: string };
-type OnSeries = Fam & { readonly seriesId: string; readonly occurrenceKey?: string; readonly today: string; readonly changes?: changes.TaskChanges };
+type OnSeries = Fam & { readonly seriesId: string; readonly occurrenceKey?: string; readonly today: string; readonly changes?: changes.TaskChanges; readonly memberScope?: 'all' | 'one' };
 type OnOccurrence = Fam & { readonly occurrenceKey: string; readonly today: string };
 
 /**
@@ -74,6 +74,9 @@ const run = async <R>(
 export const createCommandHandlers = (deps: CommandDeps) => {
   const { repo, clock } = deps;
 
+  /** A series cut by "this and the next ones" goes on in another one: only the last one counts. */
+  const countActive = (active: ReadonlyArray<TaskSeries>) => active.filter((t) => t.endsBefore === null).length;
+
   const createTask = (env: CommandEnvelope, { familyId, saveAsTemplate }: Fam & { readonly saveAsTemplate?: boolean }, create: (work: Work, active: number) => string) =>
     run(
       deps,
@@ -81,7 +84,7 @@ export const createCommandHandlers = (deps: CommandDeps) => {
       familyId,
       async () => {
         const [active, box] = await Promise.all([repo.activeTasks(familyId), saveAsTemplate ? repo.templates(familyId) : []]);
-        return { docs: [], read: { active: active.filter((t) => t.endsBefore === null).length, room: box.length < templates.MAX_TEMPLATES } };
+        return { docs: [], read: { active: countActive(active), room: box.length < templates.MAX_TEMPLATES } };
       },
       (work, { active, room }) => {
         const seriesId = create(work, active);
@@ -127,7 +130,7 @@ export const createCommandHandlers = (deps: CommandDeps) => {
   };
 
   /** A change to a series: reads it with every mark from the occurrence on, which the change may have to leave alone. */
-  const onSeries = (env: CommandEnvelope, body: OnSeries, apply: (work: Work, window: Window) => object | undefined) => {
+  const onSeries = (env: CommandEnvelope, body: OnSeries, apply: (work: Work, window: Window, active: number) => object | undefined) => {
     assertToday(body.today, clock.now());
     const { familyId, seriesId, occurrenceKey, today } = body;
     const date = (occurrenceKey && parseKey(occurrenceKey)?.date) || today;
@@ -136,25 +139,30 @@ export const createCommandHandlers = (deps: CommandDeps) => {
       env,
       familyId,
       async (directory) => {
-        const [series, ahead] = await Promise.all([repo.get(familyId, 'TASK', seriesId), repo.marksBetween(familyId, date < today ? date : today, LAST_DAY)]);
+        const [series, ahead, active] = await Promise.all([
+          repo.get(familyId, 'TASK', seriesId),
+          repo.marksBetween(familyId, date < today ? date : today, LAST_DAY),
+          // Only a change for one member leaves one more active series.
+          body.memberScope === 'one' ? repo.activeTasks(familyId) : [],
+        ]);
         const { assignment, date: newDate, recurrence } = body.changes ?? {};
         // As it is and as it will be: a task that goes back to an owner or a date it had finds the marks of that time.
         const after = series && { ...series, ...(assignment ? { assignment } : {}), ...(newDate !== undefined ? { date: newDate } : {}), ...(recurrence !== undefined ? { recurrence } : {}) };
         const keys = [series, after].flatMap((s) => (s ? occurrencesOf(s, directory, today, today, today).map((o) => o.key) : []));
         const byKey = await repo.marks(familyId, [...new Set([...keys, ...(occurrenceKey ? [occurrenceKey] : [])])]);
         const own = [...ahead, ...byKey].filter((m) => m.seriesId === seriesId);
-        const read: Window = { directory, from: today, to: today, today, tasks: new Map(series ? [[seriesId, series]] : []), marks: new Map(own.map((m) => [m.id, m])) };
-        return { docs: [...read.tasks.values(), ...read.marks.values()], read };
+        const window: Window = { directory, from: today, to: today, today, tasks: new Map(series ? [[seriesId, series]] : []), marks: new Map(own.map((m) => [m.id, m])) };
+        return { docs: [...window.tasks.values(), ...window.marks.values()], read: { window, active: countActive(active) } };
       },
-      (work, window) => {
-        const result = apply(work, window);
+      (work, { window, active }) => {
+        const result = apply(work, window, active);
         return { aggregateId: seriesId, ...(result ? { result } : {}) };
       },
     );
   };
 
   return {
-    updateTask: (env: CommandEnvelope, body: OnSeries & changes.UpdateInput) => onSeries(env, body, (work, window) => changes.updateTask(work, window, body)),
+    updateTask: (env: CommandEnvelope, body: OnSeries & changes.UpdateInput) => onSeries(env, body, (work, window, active) => changes.updateTask(work, window, body, active)),
     deleteTask: (env: CommandEnvelope, body: OnSeries & changes.DeleteInput) => onSeries(env, body, (work, window) => void changes.deleteTask(work, window, body)),
     createRoutine: (env: CommandEnvelope, body: Fam & tasks.RoutineInput) => createTask(env, body, (work, active) => tasks.createRoutine(work, active, body)),
     createChore: (env: CommandEnvelope, body: Fam & tasks.ChoreInput) => createTask(env, body, (work, active) => tasks.createChore(work, active, body)),
