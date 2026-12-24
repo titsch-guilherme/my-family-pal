@@ -6,6 +6,7 @@ data: 2026-12-13
 executado_por: Claude (thread "Implementar módulo de alimentação")
 pedido: 98-prompt/2026-12-13-003-implementar-modulo-02.md
 atualizado: 2026-12-13
+resumo: "Catálogo de alimentos do módulo 02 no `servico-alimentacao` (comandos, consultas, IaC) e no web-app (telas Alimentos, 33 testes por cenário); 14 RFs com registro de validação; aderência 23 de 44 em 95%, o resto com exceção e adiamento na `DEC-071`; PR 67 em rascunho"
 ---
 
 # Iteração 42 — Catálogo de alimentos no serviço e no web-app (módulo 02)

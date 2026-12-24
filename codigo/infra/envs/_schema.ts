@@ -92,6 +92,18 @@ export interface EnvConfig {
       readonly fields?: Readonly<Record<string, unknown>>;
     };
   };
+  /** Disposable GitHub Actions runners in EC2 (DEC-1652). Only in dev: jobs run the code of pull requests. */
+  readonly ciRunners?: {
+    readonly repository: string;
+    /** Only this workflow is looked at, so a job of another one never waits for a machine. */
+    readonly workflow: string;
+    readonly label: string;
+    readonly max: number;
+    /** In order of preference, x86_64. */
+    readonly instanceTypes: readonly string[];
+    /** Secret created by hand with a fine-grained token of the repository (07-devops/operacao §3.4). */
+    readonly tokenSecretName: string;
+  };
   /**
    * Apex zone of `mfp-shared` where prod writes its records (ADR-0003: prod lives on the apex) through the role
    * `mfp-dns-prod-writer`. The account id comes from `MFP_AWS_ACCOUNT_SHARED`.
@@ -144,6 +156,7 @@ export const validate = (config: EnvConfig): EnvConfig => {
   // An alarm topic nobody subscribes to would let every critical alarm of prod go unseen (TRV-018).
   if (config.name === 'prod' && !config.observability.alarmEmail) throw new Error('prod needs the alarm e-mail: set MFP_ALARM_EMAIL_PROD.');
   if (config.name === 'prod' && config.auth.testAccounts) throw new Error('prod never has E2E test accounts nor password sign-in (ADR-0066).');
+  if (config.name === 'prod' && config.ciRunners) throw new Error('CI runners stay out of prod (DEC-1652).');
   if (!config.auth.googleClientId) {
     throw new Error(`Google OAuth client of ${config.name} missing: set MFP_GOOGLE_CLIENT_ID_${config.name.toUpperCase()} or envs/${config.name}.ts.`);
   }
