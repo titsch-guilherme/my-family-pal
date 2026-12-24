@@ -128,7 +128,7 @@ describe('a menu made from what was asked, with the real services', () => {
   const noticesOf = (events: Awaited<ReturnType<World['send']>>['events']) =>
     events.flatMap((event) => (event.type === 'part.added' && event.part.type === 'notice' ? [event.part] : []));
 
-  it('in a week without one it is made right away, and the card says what was applied', async () => {
+  it('[RF-IA-CARDAPIO-001] C04 Cartão do cardápio', async () => {
     const { world, soup } = await setup();
     const options = { constraints: [{ type: 'pin_recipe', recipeId: soup, weekday: 'friday', meal: 'dinner' }, { type: 'max_prep_minutes', minutes: 30, weekdays: ['monday', 'tuesday'] }] };
     const card = await ask(world, 'generate_weekly_menu', { weekStart: NEXT_WEEK, options }, true);
@@ -163,6 +163,24 @@ describe('a menu made from what was asked, with the real services', () => {
     expect(await world.touch(card.pendingActionId, 'confirm', guilherme)).toBe('confirmed');
     expect(await dishAt(world, '2026-12-11', 'dinner')).toBe('Sopa');
     expect((await world.read(conversationOf(events), guilherme)).messages[1].parts).toMatchObject([{ state: 'confirmed' }, { messageKey: 'assistant.menu.notApplied', params: { detail: 'Jantar, sexta-feira: Sopa' } }]);
+  });
+
+  it('[RF-IA-CARDAPIO-001] C09 Restrições permanentes continuam valendo', async () => {
+    const { world, soup } = await setup();
+    const { foodId } = await world.onScreen<{ foodId: string }>(PEOPLE.marina, 'nutrition', 'CreateFood', { name: 'Pasta de amendoim', state: 'solid', basis: { kind: 'per100' }, values: { kcal: 100, proteinG: 7.5, carbsG: 12.5, fatG: 2.2 }, allergens: ['peanut'] });
+    await world.onScreen(PEOPLE.marina, 'nutrition', 'CreateRecipe', { name: 'Frango com amendoim', servings: 1, meals: ['lunch', 'dinner'], ingredients: [{ foodId, measureId: 'gram', quantity: 400 }] });
+    const options = { constraints: [{ type: 'pin_recipe', recipeId: soup, weekday: 'friday', meal: 'dinner' }] };
+    const dishesOf = async (weekStart: string) => new Set((await menuOf(world, weekStart))?.meals.map(({ recipe }) => recipe.name));
+
+    await ask(world, 'generate_weekly_menu', { weekStart: NEXT_WEEK, options }, true);
+    expect(await dishesOf(NEXT_WEEK)).toContain('Frango com amendoim');
+
+    // Nobody mentions the allergy: the service keeps it, whatever is asked.
+    await world.onScreen(PEOPLE.guilherme, 'nutrition', 'SetDietaryRestrictions', { memberId: world.family.liaId, diet: null, restrictions: ['allergy-peanut'] });
+    await ask(world, 'generate_weekly_menu', { weekStart: '2026-12-21', options }, true);
+    const dishes = await dishesOf('2026-12-21');
+    expect(dishes).toContain('Sopa');
+    expect(dishes).not.toContain('Frango com amendoim');
   });
 
   it('only for a week that starts on a Monday and is not over', async () => {
