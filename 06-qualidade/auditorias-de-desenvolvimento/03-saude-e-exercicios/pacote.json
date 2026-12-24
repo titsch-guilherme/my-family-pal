@@ -488,7 +488,7 @@
     "TEXTO:summary.saveOrDiscard": "54073b8bab34b0a4",
     "TEXTO:summary.saved": "3ed217c816a3ec21",
     "TEXTO:summary.savedPlain": "988faacd82dd54f3",
-    "TEXTO:summary.setWeight": "f64b1923766228f9",
+    "TEXTO:summary.setWeight": "d0fe6ce15584bcb8",
     "TEXTO:summary.sets": "c37ff49c832d1464",
     "TEXTO:summary.subtitle": "3aa3a00153f8058b",
     "TEXTO:summary.subtitleNoRecords": "997eefa67acae68c",
@@ -5311,6 +5311,15 @@
       "sha": "6e199591",
       "de": "792e6727b0fd34ce",
       "para": "9dd24cf950434eb7"
+    },
+    {
+      "item": "TEXTO:summary.setWeight",
+      "classe": "mecanica",
+      "ref": "DIV-520",
+      "em": "2026-12-24T16:09:22",
+      "sha": "a503c9474",
+      "de": "f64b1923766228f9",
+      "para": "d0fe6ce15584bcb8"
     }
   ]
 }
