@@ -30,13 +30,14 @@ public struct MfpParagraph: UIViewRepresentable {
         self.alignment = switch alignment { case .center: .center; case .trailing: .right; default: .left }
     }
 
-    private var font: UIFont {
+    /// The text size comes from the environment, as in `Text`: a screen drawn at another size (a capture, a preview) scales.
+    private func font(_ size: DynamicTypeSize) -> UIFont {
         _ = MfpFont.registered
         let name = switch family {
         case .serif: "Fraunces-SemiBold"
         case .sans(let w): w == .regular ? "DMSans-Regular" : w == .medium ? "DMSans-Medium" : "DMSans-Bold"
         }
-        let base = UIFont(name: name, size: size) ?? .systemFont(ofSize: size)
+        let base = UIFont(name: name, size: self.size) ?? .systemFont(ofSize: self.size)
         let ui: UIFont.TextStyle = switch style {
         case .largeTitle: .largeTitle
         case .title: .title1
@@ -50,7 +51,7 @@ public struct MfpParagraph: UIViewRepresentable {
         case .callout: .callout
         default: .body
         }
-        return UIFontMetrics(forTextStyle: ui).scaledFont(for: base)
+        return UIFontMetrics(forTextStyle: ui).scaledFont(for: base, compatibleWith: UITraitCollection(preferredContentSizeCategory: UIContentSizeCategory(size)))
     }
 
     /// Rótulo com folga vertical no desenho: o quadro chega arredondado ao pixel (2 × 27,6 = 55,2 vira 55,0) e o
@@ -73,12 +74,11 @@ public struct MfpParagraph: UIViewRepresentable {
     }
 
     public func updateUIView(_ label: Label, context: Context) {
-        label.attributedText = attributed(color: UIColor(cgColor: color.resolve(in: context.environment).cgColor),
+        label.attributedText = attributed(font(context.environment.dynamicTypeSize), color: UIColor(cgColor: color.resolve(in: context.environment).cgColor),
                                           underline: UIColor(cgColor: MfpColor.borderStrong.resolve(in: context.environment).cgColor))
     }
 
-    private func attributed(color resolved: UIColor, underline lineColor: UIColor? = nil) -> NSAttributedString {
-        let font = self.font
+    private func attributed(_ font: UIFont, color resolved: UIColor, underline lineColor: UIColor? = nil) -> NSAttributedString {
         // Altura de linha fracionária, como o navegador (30 × 1,15 = 34,5, sem arredondar).
         let line = font.pointSize * lineHeight
         let paragraph = NSMutableParagraphStyle()
@@ -104,8 +104,9 @@ public struct MfpParagraph: UIViewRepresentable {
         // Mede o texto atribuído na largura proposta pela coluna, a mesma medida com que o rótulo desenha.
         // Largura 0 no boundingRect quer dizer "sem limite"; a sonda de largura mínima do SwiftUI (0) tem de receber
         // o texto quebrado palavra a palavra, como o Text responde, e não uma linha só.
+        let font = font(context.environment.dynamicTypeSize)
         let width = max(1, proposal.width ?? .greatestFiniteMagnitude)
-        let fit = attributed(color: .label).boundingRect(
+        let fit = attributed(font, color: .label).boundingRect(
             with: CGSize(width: width, height: .greatestFiniteMagnitude),
             options: [.usesLineFragmentOrigin, .usesFontLeading], context: nil)
         // A altura é linhas × altura de linha exata: o UILabel arredonda para cima, o CSS não.

@@ -217,7 +217,7 @@ private struct TourText: View {
             if let kicker = page.kicker {
                 HStack(spacing: 8) {
                     Text(kicker).font(MfpFont.sans(14, .subheadline, .bold)).foregroundStyle(MfpColor.actionSecondaryFg)
-                    if page.isNew { MfpBadge(T.onboardingNewBadge, tone: .success) }
+                    if page.isNew { MfpBadge(T.onboardingNewBadge, tone: .success).fixedSize() }
                 }
                 .frame(minHeight: 22)
             }
