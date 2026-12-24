@@ -28,7 +28,7 @@ Entrada: login com conta Google e, atrás de toggle, com e-mail e senha (RFs apr
 | Identidade | Amazon Cognito com Google federado; managed login em aba do navegador aceito; plano Essentials. Futuro (backlog): e-mail e senha, vincular conta Google e criar senha (PQ-059) |
 | Região AWS | `us-east-1` como primária (inclusive inferência do LLM, por enquanto) — ADR-0002 |
 | Mercado e idiomas | EUA primário, Brasil secundário; público: famílias com crianças que pedem gestão ativa. Multi-idioma desde o início (en-US primário e pt-BR secundário; ver 2026-12-08), unidade de medida configurável com armazenamento em SI; catálogo de alimentos dos EUA primeiro |
-| Custos | AWS Budgets: `dev` US$ 20/mês, `prod` US$ 50/mês; custos fixos inevitáveis aceitos; LLM: meta US$ 1 e teto US$ 3 por família/mês; dashboard de custos |
+| Custos | AWS Budgets: `dev` US$ 40/mês, `prod` US$ 50/mês; custos fixos inevitáveis aceitos; LLM: meta US$ 1 e teto US$ 3 por família/mês; dashboard de custos |
 | Ambiente `dev` | Só contas Google convidadas (WAF/allowlist possível) |
 | IaC | AWS CDK (TypeScript) |
 | Testes e CI | Testes com emulador/simulador e builds de loja rodam **no Mac**; os de serviço e web, na nuvem (`DEC-792`); a evidência é o **relatório da auditoria de desenvolvimento**, gerado pelo portão de código (G0, `auditoria_dev.py gate`) antes de abrir o PR e linkado nele (ADR-0044, ADR-0081); a CI roda só o que não depende de Mac/emulador. Template de PR por aplicação = Definition of Done. iOS local com o MCP do Xcode. Ambiente local completo para mudanças transversais (ADR-0035, ADR-0036) |

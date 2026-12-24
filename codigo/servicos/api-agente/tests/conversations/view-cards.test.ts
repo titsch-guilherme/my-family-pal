@@ -216,11 +216,12 @@ describe('cards of data, with the real services', () => {
 
   it('answers in text what has no card, and when the card could not be read', async () => {
     const world = await makeWorld(new ScriptedModel());
-    const { guilhermeId } = world.family;
+    const { guilhermeId, marinaId } = world.family;
     expect(await shown(world, 'get_dietary_restrictions', { memberId: guilhermeId })).toBeUndefined();
-    await weigh(world, guilhermeId, 84, TODAY);
-    world.down.add('GetMyPreferences');
-    expect(await shown(world, 'get_progress_history', { memberId: guilhermeId, measureId: 'body-weight' })).toBeUndefined();
+    await weigh(world, marinaId, 84, TODAY);
+    // Whose data it is, which only the card asks for.
+    world.down.add('ListFamilyMembers');
+    expect(await shown(world, 'get_progress_history', { memberId: marinaId, measureId: 'body-weight' })).toBeUndefined();
     expect(world.lastAnswers()[0]).toMatchObject({ failed: false, content: expect.not.stringContaining('"card"') });
   });
 
