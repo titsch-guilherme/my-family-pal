@@ -3,7 +3,7 @@ id: VAL-MOD-ALI
 status: rascunho
 deriva_de: [01-requisitos-funcionais/02-alimentacao, 06-qualidade/validacoes/README.md]
 afeta: [06-qualidade/rastreabilidade/README.md]
-atualizado: 2026-12-24
+atualizado: 2026-12-23
 ---
 
 # Validações — 02-alimentacao
@@ -97,7 +97,7 @@ Registros: 73 de 79 RFs; a revalidar: 0.
 | RF | Título | Status de teste | Critérios cobertos | Última execução | Registro |
 |---|---|---|---|---|---|
 | RF-ALI-MACRO-001 | Definir a própria meta de macros | em andamento | 12/12 | E2 2026-12-13 `f9f47d5` Local (JVM, Gradle): passou | [RF-ALI-MACRO-001.md](macros-por-membro/RF-ALI-MACRO-001.md) |
-| RF-ALI-MACRO-002 | Definir a meta de macros de um dependente | em andamento | 12/12 | E2 2026-12-13 `f9f47d5` Local (JVM, Gradle): passou | [RF-ALI-MACRO-002.md](macros-por-membro/RF-ALI-MACRO-002.md) |
+| RF-ALI-MACRO-002 | Definir a meta de macros de um dependente | em andamento | 14/14 | E3 2026-12-24 `afed4fe` Local (JVM, Gradle): passou | [RF-ALI-MACRO-002.md](macros-por-membro/RF-ALI-MACRO-002.md) |
 | RF-ALI-MACRO-003 | Ver meta de macros | em andamento | 8/8 | E2 2026-12-13 `f9f47d5` Local (JVM, Gradle): passou | [RF-ALI-MACRO-003.md](macros-por-membro/RF-ALI-MACRO-003.md) |
 | RF-ALI-MACRO-004 | Alterar meta de macros | em andamento | 4/4 | E2 2026-12-13 `f9f47d5` Local (JVM, Gradle): passou | [RF-ALI-MACRO-004.md](macros-por-membro/RF-ALI-MACRO-004.md) |
 | RF-ALI-MACRO-005 | Remover meta de macros | em andamento | 4/4 | E2 2026-12-13 `f9f47d5` Local (JVM, Gradle): passou | [RF-ALI-MACRO-005.md](macros-por-membro/RF-ALI-MACRO-005.md) |
