@@ -39,7 +39,9 @@
     },
     "GetMemberMacroTargets": {
       "kinds": [
-        "targets"
+        "targets",
+        "dailyfoods",
+        "food"
       ],
       "item": {
         "kind": "targets",

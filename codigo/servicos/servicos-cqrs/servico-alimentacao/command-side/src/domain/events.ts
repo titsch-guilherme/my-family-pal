@@ -20,6 +20,8 @@ export type RecordKind =
   | 'targets'
   /** One version of the target history, id `<memberId>#<changedAt>#<eventId>`. */
   | 'targetsversion'
+  /** Foods a member eats every day outside the menu, id `<memberId>` (RN-ALI-MACRO-017). */
+  | 'dailyfoods'
   /** Diet and allergies of a member, id `<memberId>`. */
   | 'restrictions'
   /** Favorite of a member, id `<memberId>#<itemKind>#<itemId>`. */

@@ -15,13 +15,14 @@ import {
   entryView,
   mealSummaries,
   sumMacros,
+  type DailyFoodsRecord,
   type DiaryEntryRecord,
   type FavoriteRecord,
   type MemberTargetsRecord,
   type RestrictionsRecord,
   type TargetsVersionRecord,
 } from '../domain/diary-view.ts';
-import { defaultMeasureOf, type FamilyFoodView, type FoodValues } from '../domain/food-view.ts';
+import { defaultMeasureOf, scale, type FamilyFoodView, type FoodValues } from '../domain/food-view.ts';
 import type { BaseCatalogSource, ReadModel } from '../ports/read-model.ts';
 import { dishKind, mondayOf, type MenuRecord } from './menu-queries.ts';
 import { staleness } from './suggested-queries.ts';
@@ -82,6 +83,27 @@ export function createMemberQueries(views: ReadModel, base: BaseCatalogSource, c
       baseUnit: f.state === 'liquid' ? ('mL' as const) : ('g' as const),
       ...(Object.keys(f.nutrientsPer100).length > 0 ? { nutrients: Object.fromEntries(Object.entries(f.nutrientsPer100).map(([id, v]) => [id, round2(v * k)])) } : {}),
     };
+  };
+
+  /** The daily foods with the values the foods have now (RN-ALI-MACRO-017); a food the family deleted is left out. */
+  const dailyFoods = async (familyId: string, memberId: string) => {
+    const record = await views.getRecord<DailyFoodsRecord>(familyId, 'dailyfoods', memberId);
+    const found = await Promise.all((record?.items ?? []).map(async (item) => ({ item, current: await food(familyId, item.foodId) })));
+    const items = found.flatMap(({ item, current }) => {
+      if (!current) return [];
+      const baseUnit = current.state === 'liquid' ? ('mL' as const) : ('g' as const);
+      const own = current.measures.find((m) => m.measureId === item.measureId);
+      const baseAmount = own ? round2(own.baseAmount * item.quantity) : item.baseAmount;
+      const universal = baseUnit === 'mL' ? 'milliliter' : 'gram';
+      // The food lost the measure: the amount stays, in grams or milliliters.
+      const measured = own
+        ? { measureId: own.measureId, measureName: own.name ?? own.kind, quantity: item.quantity }
+        : item.ownMeasure
+          ? { measureId: universal, measureName: universal, quantity: baseAmount }
+          : { measureId: item.measureId, measureName: item.measureId, quantity: item.quantity };
+      return [{ foodId: item.foodId, name: current.name, composite: 'composition' in current, ...measured, baseAmount, baseUnit, values: scale(current.per100, baseAmount) }];
+    });
+    return items.length > 0 ? { dailyFoods: { totals: sumMacros(items), items } } : {};
   };
 
   return {
@@ -168,14 +190,14 @@ export function createMemberQueries(views: ReadModel, base: BaseCatalogSource, c
       return { recent, favorites };
     },
 
-    /** QRY-GetMemberMacroTargets (RF-ALI-MACRO-003, -007, -008). */
+    /** QRY-GetMemberMacroTargets (RF-ALI-MACRO-003, -007, -008, -013). */
     getMemberMacroTargets: async (q: TargetsQuery) => {
       const target = await access(q);
       const current = await views.getRecord<MemberTargetsRecord>(q.familyId, 'targets', target.memberId);
       // The suggestion goes stale when the weight moves (RF-ALI-MACRO-012, RN-ALI-MACRO-016): the weights arrive with
       // the health events (DEC-744).
       const health = current?.targets?.origin === 'suggested' ? (await views.getHealth(q.familyId, target.memberId))?.health : undefined;
-      const result = { targets: current?.targets ?? null, ...staleness(current?.targets ?? null, current?.changedAt, health) };
+      const result = { targets: current?.targets ?? null, ...staleness(current?.targets ?? null, current?.changedAt, health), ...(current?.targets ? await dailyFoods(q.familyId, target.memberId) : {}) };
       if (!q.includeHistory) return result;
       const versions = await views.listRecords<TargetsVersionRecord>(q.familyId, 'targetsversion', `${target.memberId}#`);
       // Removals stay in the write model; the contract's history lists the targets that were in force.

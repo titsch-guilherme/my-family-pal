@@ -33,6 +33,8 @@ const touched = (name: string, data: Data): Array<readonly [MirroredKind, string
       return memberId ? [['targetsversion', `${memberId}#`], ['targets', memberId]] : [];
     case 'DietaryRestrictionsSet':
       return memberId ? [['restrictions', memberId]] : [];
+    case 'DailyFoodSet':
+      return memberId ? [['dailyfoods', memberId]] : [];
     case 'FavoriteItemSet':
       return memberId ? [['favorite', `${memberId}#`]] : [];
     case 'MenuSetupGuideDismissed':

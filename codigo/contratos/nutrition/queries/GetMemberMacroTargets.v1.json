@@ -12,7 +12,8 @@
       "RF-ALI-MACRO-003",
       "RF-ALI-MACRO-007",
       "RF-ALI-MACRO-008",
-      "RF-ALI-MACRO-012"
+      "RF-ALI-MACRO-012",
+      "RF-ALI-MACRO-013"
     ]
   },
   "x-assistant": {
@@ -317,7 +318,7 @@
               "changedAt"
             ]
           },
-          "minItems": 0,
+          "minItems": 1,
           "maxItems": 100
         },
         "suggestionWeightKg": {
@@ -358,6 +359,141 @@
             }
           ],
           "description": "Alvo do objetivo de peso ativo na Saúde, para a nota \"Sugerida a partir do objetivo\" da meta sugerida (DEC-744); null para meta manual ou sem objetivo de peso."
+        },
+        "dailyFoods": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Alimentos do dia a dia do membro, que o cardápio desconta da meta (RN-ALI-MACRO-017). Só com meta e com ao menos um alimento.",
+          "properties": {
+            "totals": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "kcal": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "proteinG": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "carbsG": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "fatG": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "kcal",
+                "proteinG",
+                "carbsG",
+                "fatG"
+              ],
+              "description": "Soma de um dia."
+            },
+            "items": {
+              "type": "array",
+              "minItems": 0,
+              "maxItems": 20,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "foodId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64,
+                    "description": "Alimento: id do catálogo base ou ULID de um alimento da família."
+                  },
+                  "name": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 120
+                  },
+                  "composite": {
+                    "type": "boolean",
+                    "description": "Alimento composto (RF-ALI-ALIMENTO-018)."
+                  },
+                  "measureId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64,
+                    "description": "Medida: id universal do ART-MEDIDAS-PORCAO (ex.: `gram`, `tbsp`) ou id de uma medida própria do alimento."
+                  },
+                  "measureName": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 60
+                  },
+                  "quantity": {
+                    "type": "number",
+                    "maximum": 9999,
+                    "multipleOf": 0.01,
+                    "exclusiveMinimum": 0,
+                    "description": "Quantidade na medida escolhida (positiva, até duas casas)."
+                  },
+                  "baseAmount": {
+                    "type": "number",
+                    "minimum": 0,
+                    "description": "Quantidade em g ou mL."
+                  },
+                  "baseUnit": {
+                    "type": "string",
+                    "enum": [
+                      "g",
+                      "mL"
+                    ]
+                  },
+                  "values": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "kcal": {
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      "proteinG": {
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      "carbsG": {
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      "fatG": {
+                        "type": "number",
+                        "minimum": 0
+                      }
+                    },
+                    "required": [
+                      "kcal",
+                      "proteinG",
+                      "carbsG",
+                      "fatG"
+                    ]
+                  }
+                },
+                "required": [
+                  "foodId",
+                  "name",
+                  "composite",
+                  "measureId",
+                  "measureName",
+                  "quantity",
+                  "baseAmount",
+                  "baseUnit",
+                  "values"
+                ]
+              }
+            }
+          },
+          "required": [
+            "totals",
+            "items"
+          ]
         }
       },
       "required": [
