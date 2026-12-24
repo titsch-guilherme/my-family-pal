@@ -4493,6 +4493,91 @@
           "classe": "mecanica",
           "regra": "DEC-054: soma de conteúdos já aprovados",
           "divergencias": [
+            "DIV-1536",
+            "DIV-1185"
+          ],
+          "hash": "67a9b2050ad73be7",
+          "hash_anterior": "ec6f8a0cb61075f7",
+          "feedback": "correção mecânica (DEC-054: soma de conteúdos já aprovados); DIV-1536, DIV-1185"
+        },
+        {
+          "rodada": "2026-12-24-r40",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: catálogo somado ao trazer a main; os textos de cada lado já foram aprovados nas próprias rodadas",
+          "divergencias": [
+            "DIV-1242"
+          ],
+          "hash": "ee96bb748bbf5108",
+          "hash_anterior": "1343c89c9bf038f9",
+          "feedback": "correção mecânica (DEC-054: catálogo somado ao trazer a main; os textos de cada lado já foram aprovados nas próprias rodadas); DIV-1242"
+        },
+        {
+          "rodada": "2026-12-24-r40",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: soma de conteúdos já aprovados",
+          "divergencias": [
+            "DIV-1536"
+          ],
+          "hash": "8fc046320d39ea12",
+          "hash_anterior": "6cb3ed8ffaab8be1",
+          "feedback": "correção mecânica (DEC-054: soma de conteúdos já aprovados); DIV-1536"
+        },
+        {
+          "rodada": "2026-12-24-r40",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: soma de conteúdos já aprovados",
+          "divergencias": [
+            "DIV-1536"
+          ],
+          "hash": "03d00279d45dff0f",
+          "hash_anterior": "8fc046320d39ea12",
+          "feedback": "correção mecânica (DEC-054: soma de conteúdos já aprovados); DIV-1536"
+        },
+        {
+          "rodada": "2026-12-24-r40",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: soma de conteúdos já aprovados",
+          "divergencias": [
+            "DIV-1536"
+          ],
+          "hash": "a43e6b9264c78923",
+          "hash_anterior": "0f1dee4feb9dce0e",
+          "feedback": "correção mecânica (DEC-054: soma de conteúdos já aprovados); DIV-1536"
+        },
+        {
+          "rodada": "2026-12-24-r50",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: soma de conteúdos já aprovados",
+          "divergencias": [
+            "DIV-1536"
+          ],
+          "hash": "8c47db89eab8c56d",
+          "hash_anterior": "ed6fb1056cd7735c",
+          "feedback": "correção mecânica (DEC-054: soma de conteúdos já aprovados); DIV-1536"
+        },
+        {
+          "rodada": "2026-12-24-r40",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: soma de conteúdos já aprovados",
+          "divergencias": [
             "DIV-1533"
           ],
           "hash": "ae13cdbed9f1f83b",
@@ -4512,6 +4597,20 @@
           "hash": "ee4434ee71766890",
           "hash_anterior": "ed6fb1056cd7735c",
           "feedback": "correção mecânica (DEC-054: soma de conteúdos já aprovados); DIV-1533"
+        },
+        {
+          "rodada": "2026-12-24-r50",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: soma de conteúdos já aprovados",
+          "divergencias": [
+            "DIV-1533"
+          ],
+          "hash": "e4eeed318177cbd7",
+          "hash_anterior": "8c47db89eab8c56d",
+          "feedback": "correção mecânica (DEC-054: soma de conteúdos já aprovados); DIV-1533"
         }
       ],
       "decisao": "aprovado",
@@ -4519,7 +4618,7 @@
       "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "ee4434ee71766890"
+      "hash": "e4eeed318177cbd7"
     },
     "CT:RF-BKO-MCPMEM-001": {
       "tipo": "CT",

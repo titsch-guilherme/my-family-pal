@@ -183,7 +183,7 @@ const StartOfTheApp = () => (
   </>
 );
 
-export async function open(gateway = new ScriptedGateway(), conversation?: Conversation, path = '/assistant', workouts: WorkoutGateway = new ScriptedWorkouts(), device: WorkoutDevice = new FakeDevice(), reducePhoto?: ReducePhoto) {
+export async function open(gateway = new ScriptedGateway(), conversation?: Conversation, path = '/assistant', workouts: WorkoutGateway = new ScriptedWorkouts(), device: WorkoutDevice = new FakeDevice(), reducePhoto?: ReducePhoto, state?: unknown) {
   const runtime = createWebRuntime(parseRuntimeConfig({ environment: 'local', auth: { mode: 'dev' }, flags: {} }), {
     app: 'web-app',
     origin: 'http://localhost',
@@ -191,7 +191,7 @@ export async function open(gateway = new ScriptedGateway(), conversation?: Conve
   });
   render(
     <WebRuntimeProvider runtime={runtime}>
-      <MemoryRouter initialEntries={[path]}>
+      <MemoryRouter initialEntries={[{ pathname: path, state }]}>
         <SnackbarProvider>
           <AssistantDependenciesProvider gateway={gateway} workouts={workouts} device={device} {...(conversation ? { conversation } : {})} {...(reducePhoto ? { reducePhoto } : {})}>
             <Routes>

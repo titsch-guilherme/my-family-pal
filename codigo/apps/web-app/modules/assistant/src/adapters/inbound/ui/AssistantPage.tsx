@@ -3,7 +3,7 @@
 
 import { Banner, BannerIcon, ChatBubble, Chip, Composer, EmptyState, IconButton, iconButtonClass, Screen, TopBar, useKeyboardOpen, useOnlineStatus, useSnackbar } from '@mfp/ui';
 import { useOptionalSession } from '@mfp/web-auth/react';
-import { routes } from '@mfp/web-navigation';
+import { routes, TO_ASSISTANT_FIELD } from '@mfp/web-navigation';
 import { newIdempotencyKey } from '@mfp/web-networking';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link, Navigate, useLocation, useNavigate } from 'react-router';
@@ -67,11 +67,17 @@ export function AssistantPage() {
   const [text, setText] = useState(draft);
   /** "Ajustar" was touched: the field asks what to change. */
   const [adjusting, setAdjusting] = useState(false);
-  const resumed = useLocation().state === FROM_CONVERSATIONS;
+  const from: unknown = useLocation().state;
+  const resumed = from === FROM_CONVERSATIONS;
   const navigate = useNavigate();
   const snackbar = useSnackbar();
   const field = useRef<HTMLTextAreaElement | null>(null);
   const end = useRef<HTMLDivElement | null>(null);
+
+  // Who came by "Peça algo ao assistente…" came to write (RN-INI-RESUMO-005).
+  useEffect(() => {
+    if (from === TO_ASSISTANT_FIELD) field.current?.focus();
+  }, [from]);
 
   const photo = usePhoto({ onChange: () => field.current?.focus() });
 
