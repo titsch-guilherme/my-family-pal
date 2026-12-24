@@ -118,7 +118,11 @@ test('[RF-ALI-DIARIO-009][RF-ALI-DIARIO-011][RF-ALI-MACRO-002][RF-ALI-RECEITA-00
     await openDiary(page);
     await meal(page, 'Café da manhã').getByRole('button', { name: 'Bananas, cruas, 100 g, 89 kcal' }).click();
     await page.getByRole('dialog').getByRole('button', { name: 'Marcar como favorito' }).click();
+    await bruno.reload(); // the web keeps a read for 30 s, and Bruno has opened this list before
     await openDiary(bruno);
+    // In his own diary: in Ana's, her favorites would show even if they were hers alone.
+    await whose(bruno, 'Você').click();
+    await expect(whose(bruno, 'Você')).toBeChecked();
     await meal(bruno, 'Café da manhã').getByRole('link', { name: 'Adicionar' }).click();
     await bruno.getByRole('tab', { name: 'Favoritos' }).click();
     await expect(main(bruno).getByRole('button', { name: /^Bananas, cruas / })).toBeVisible(SETTLED);
