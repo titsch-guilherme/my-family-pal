@@ -1,0 +1,148 @@
+import AdminGetFamily from '@mfp/contracts/family/admin/queries/AdminGetFamily.v1.json' with { type: 'json' };
+import AdminGetUser from '@mfp/contracts/family/admin/queries/AdminGetUser.v1.json' with { type: 'json' };
+import { Ajv2020 } from 'ajv/dist/2020.js';
+import { describe, expect, it } from 'vitest';
+import { createAccessRecorder, createPreTokenHandler } from '../src/adapters/inbound/cognito/triggers.ts';
+import { DynamoReadModel } from '../src/adapters/outbound/dynamodb/dynamo-read-model.ts';
+import { createAdminRecords } from '../src/application/admin-records.ts';
+import { createAdminSearch } from '../src/application/admin-search.ts';
+import type { UserView } from '../src/domain/views.ts';
+import { PEOPLE, makeHarness } from './helpers.ts';
+
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+const setup = async () => {
+  const h = await makeHarness();
+  const ids = await h.commands.familyWithMembers();
+  await h.sync();
+  const now = h.commands.clock.now();
+  const daysAgo = (n: number) => new Date(now.getTime() - n * DAY_MS).toISOString();
+  const records = createAdminRecords(h.views, h.commands.clock, { 'client-a': 'android', 'client-w': 'web' });
+  const used = (userId: string, clientId: string, days: number) => h.views.recordAccess({ userId, clientId, lastUsedAt: daysAgo(days) });
+  const block = (userId: string) => {
+    const user = h.views.users.get(userId) as UserView;
+    h.views.users.set(userId, { ...user, block: { since: daysAgo(1), by: 'Bia', reasonCategory: 'abuse' } });
+  };
+  return { h, ids, records, daysAgo, used, block };
+};
+
+const expectContract = (contract: { properties: { result: object } }, result: unknown) => {
+  const validate = new Ajv2020({ strict: false, validateFormats: false }).compile(contract.properties.result);
+  expect(validate(result), JSON.stringify(validate.errors)).toBe(true);
+};
+
+describe('user record', () => {
+  it('[RF-BKO-VISAO-002] C01 shows the account, the family, the last access and the sessions still open', async () => {
+    const { ids, records, daysAgo, used } = await setup();
+    await used(PEOPLE.marina.userId, 'client-a', 40);
+    await used(PEOPLE.marina.userId, 'client-w', 2);
+    await used(PEOPLE.marina.userId, 'client-unknown', 1);
+    const record = await records.getUser({ userId: PEOPLE.marina.userId });
+    expect(record).toMatchObject({
+      name: 'Marina',
+      email: 'marina@example.test',
+      createdAt: daysAgo(0),
+      lastAccessAt: daysAgo(1),
+      status: 'active',
+      block: null,
+      locale: 'und',
+      unitSystem: 'metric',
+      family: { familyId: ids.familyId, name: 'Família de Guilherme', role: 'member' },
+      sessions: [{ device: 'web', lastUsedAt: daysAgo(2) }],
+    });
+    expectContract(AdminGetUser, record);
+  });
+
+  it('[RF-BKO-VISAO-002] C01 shows a blocked account without a family', async () => {
+    const { records, block } = await setup();
+    block(PEOPLE.outsider.userId);
+    const record = await records.getUser({ userId: PEOPLE.outsider.userId });
+    expect(record).toMatchObject({ status: 'blocked', block: { by: 'Bia', reasonCategory: 'abuse' }, family: null, sessions: [], lastAccessAt: null });
+    expectContract(AdminGetUser, record);
+    await expect(records.getUser({ userId: 'nobody' })).rejects.toMatchObject({ status: 404 });
+  });
+});
+
+describe('family record', () => {
+  it('[RF-BKO-VISAO-003] C01 shows the members, the guardians and the pending invites without the link', async () => {
+    const { h, ids, records, daysAgo, used } = await setup();
+    const invite = await h.commands.ok<{ url: string; memberId: string }>(PEOPLE.guilherme, 'CreateInvite', { familyId: ids.familyId, invitedName: 'Pedro' });
+    await h.sync();
+    await used(PEOPLE.guilherme.userId, 'client-a', 1);
+    const record = await records.getFamily({ familyId: ids.familyId });
+    expect(record).toMatchObject({ name: 'Família de Guilherme', createdAt: daysAgo(0), status: 'active', hasActiveAdmin: true });
+    expect(record.members.map((m) => [m.displayName, m.kind, m.role, m.status, m.accountStatus, m.email, m.lastAccessAt])).toEqual([
+      ['Guilherme Silva', 'adult', 'admin', 'active', 'active', 'guilherme@example.test', daysAgo(1)],
+      ['Marina', 'adult', 'member', 'active', 'active', 'marina@example.test', null],
+      ['Lia', 'dependent', 'dependent', 'active', null, null, null],
+      ['Pedro', 'adult', 'member', 'pending', null, null, null],
+    ]);
+    expect(record.members[2]?.guardians).toEqual([ids.guilhermeId, ids.marinaId]);
+    expect(record.invites).toMatchObject([{ memberId: invite.memberId, invitedName: 'Pedro', type: 'join', status: 'valid' }]);
+    expect(JSON.stringify(record)).not.toContain('token');
+    expectContract(AdminGetFamily, record);
+    await expect(records.getFamily({ familyId: 'none' })).rejects.toMatchObject({ status: 404 });
+  });
+
+  it('[RF-BKO-VISAO-003] C03 tells when the only admin is blocked', async () => {
+    const { ids, records, block } = await setup();
+    block(PEOPLE.guilherme.userId);
+    const record = await records.getFamily({ familyId: ids.familyId });
+    expect(record.hasActiveAdmin).toBe(false);
+    expect(record.members[0]).toMatchObject({ role: 'admin', status: 'active', accountStatus: 'blocked' });
+  });
+});
+
+describe('last access', () => {
+  const token = (sub: string, clientId = 'client-a') => ({
+    triggerSource: 'TokenGeneration_RefreshTokens',
+    callerContext: { clientId },
+    request: { userAttributes: { sub, email: 'marina@example.test', identities: '[]' } },
+    response: {},
+  });
+  const open = async () => undefined;
+
+  it('is kept on every token of a registered account, shown in the search and erased with the account', async () => {
+    const { h } = await setup();
+    const now = h.commands.clock.now;
+    const handler = createPreTokenHandler(h.views, open, undefined, undefined, createAccessRecorder(h.views, now, () => {}));
+    await handler(token(PEOPLE.marina.userId));
+    await handler(token('not-registered'));
+    expect([...h.views.accesses.values()]).toEqual([{ userId: PEOPLE.marina.userId, clientId: 'client-a', lastUsedAt: now().toISOString() }]);
+    const { items } = await createAdminSearch(h.views)({ term: 'Família' });
+    expect(items[0]?.lastAccessAt).toBe(now().toISOString());
+    await h.views.deleteUser(PEOPLE.marina.userId);
+    expect(h.views.accesses.size).toBe(0);
+  });
+
+  it('never fails or holds a sign-in', async () => {
+    const { h } = await setup();
+    const errors: unknown[] = [];
+    for (const recordAccess of [() => Promise.reject(new Error('throttled')), () => new Promise<void>(() => {})]) {
+      const recorder = createAccessRecorder({ recordAccess }, () => new Date(), (error) => errors.push(error), 5);
+      const { response } = await createPreTokenHandler(h.views, open, undefined, undefined, recorder)(token(PEOPLE.marina.userId));
+      expect(response).toHaveProperty('claimsAndScopeOverrideDetails');
+    }
+    expect(errors).toHaveLength(2);
+  });
+
+  it('is stored next to the account and deleted before it', async () => {
+    const sent: Array<{ name: string; input: Record<string, unknown> }> = [];
+    const model = new DynamoReadModel(
+      {
+        send: async (command) => {
+          sent.push({ name: (command as object).constructor.name, input: (command as { input: Record<string, unknown> }).input });
+          return { Items: [{ PK: 'USER#U1', SK: 'ACCESS#c1', userId: 'U1', clientId: 'c1', lastUsedAt: '2026-01-01T00:00:00.000Z' }] };
+        },
+      },
+      'table',
+    );
+    await model.recordAccess({ userId: 'U1', clientId: 'c1', lastUsedAt: '2026-01-01T00:00:00.000Z' });
+    expect(sent[0]?.input.Item).toMatchObject({ PK: 'USER#U1', SK: 'ACCESS#c1' });
+    await model.deleteUser('U1');
+    expect(sent.slice(2).map((s) => s.input.Key)).toEqual([
+      { PK: 'USER#U1', SK: 'ACCESS#c1' },
+      { PK: 'USER#U1', SK: 'VIEW' },
+    ]);
+  });
+});

@@ -1,20 +1,23 @@
-import { DeleteCommand, GetCommand, PutCommand, ScanCommand } from '@aws-sdk/lib-dynamodb';
-import type { FamilyView, InvitePreviewView, UserView } from '../../../domain/views.ts';
-import type { AccountDirectory, ReadModelRepository } from '../../../ports/read-model.ts';
+import { DeleteCommand, GetCommand, PutCommand, QueryCommand, ScanCommand } from '@aws-sdk/lib-dynamodb';
+import type { AccessView, FamilyView, InvitePreviewView, UserView } from '../../../domain/views.ts';
+import type { AccessLog, AccountDirectory, ReadModelRepository } from '../../../ports/read-model.ts';
 import type { DocumentClientLike } from './document-client.ts';
 
 // Table `mfp-<env>-identidade-familia-read` (ADR-0020):
 //   FAMILY#<familyId>   VIEW   family document (members, invites, version)
 //   USER#<userId>       VIEW   account document (current family pointer)
+//   USER#<userId>       ACCESS#<clientId>   last use of each app client (written by the pre token trigger, not projected)
 //   PREVIEW#<hash>      VIEW   public invite preview (only while the invite is open)
 
 const familyKey = (familyId: string) => ({ PK: `FAMILY#${familyId}`, SK: 'VIEW' });
 const userKey = (userId: string) => ({ PK: `USER#${userId}`, SK: 'VIEW' });
+const ACCESS = 'ACCESS#';
+const accessKey = (userId: string, clientId: string) => ({ PK: `USER#${userId}`, SK: `${ACCESS}${clientId}` });
 const previewKey = (tokenHash: string) => ({ PK: `PREVIEW#${tokenHash}`, SK: 'VIEW' });
 
 const isConditionFailure = (error: unknown) => error instanceof Error && error.name === 'ConditionalCheckFailedException';
 
-export class DynamoReadModel implements ReadModelRepository, AccountDirectory {
+export class DynamoReadModel implements ReadModelRepository, AccountDirectory, AccessLog {
   readonly #client: DocumentClientLike;
   readonly #table: string;
 
@@ -60,25 +63,42 @@ export class DynamoReadModel implements ReadModelRepository, AccountDirectory {
   async listAccounts() {
     const families: FamilyView[] = [];
     const users: UserView[] = [];
+    const accesses: AccessView[] = [];
     let start: Record<string, unknown> | undefined;
     do {
       const out = (await this.#client.send(
         new ScanCommand({
           TableName: this.#table,
-          FilterExpression: 'SK = :view AND (begins_with(PK, :family) OR begins_with(PK, :user))',
-          ExpressionAttributeValues: { ':view': 'VIEW', ':family': 'FAMILY#', ':user': 'USER#' },
-          ProjectionExpression: 'PK, familyId, #name, createdAt, #block, #members, #version, userId, email, displayName, memberId',
+          FilterExpression: 'begins_with(PK, :family) OR begins_with(PK, :user)',
+          ExpressionAttributeValues: { ':family': 'FAMILY#', ':user': 'USER#' },
+          ProjectionExpression: 'PK, SK, clientId, lastUsedAt, familyId, #name, createdAt, #block, #members, #version, userId, email, displayName, memberId',
           ExpressionAttributeNames: { '#name': 'name', '#block': 'block', '#members': 'members', '#version': 'version' },
           ...(start ? { ExclusiveStartKey: start } : {}),
         }),
-      )) as { Items?: Array<{ PK: string }>; LastEvaluatedKey?: Record<string, unknown> } | undefined;
-      for (const { PK, ...view } of out?.Items ?? []) {
+      )) as { Items?: Array<{ PK: string; SK: string }>; LastEvaluatedKey?: Record<string, unknown> } | undefined;
+      for (const { PK, SK, ...view } of out?.Items ?? []) {
         if (PK.startsWith('FAMILY#')) families.push({ ...(view as unknown as FamilyView), invites: [] });
+        else if (SK.startsWith(ACCESS)) accesses.push(view as unknown as AccessView);
         else users.push(view as unknown as UserView);
       }
       start = out?.LastEvaluatedKey;
     } while (start);
-    return { families, users };
+    return { families, users, accesses };
+  }
+
+  async listAccesses(userId: string) {
+    const out = (await this.#client.send(
+      new QueryCommand({
+        TableName: this.#table,
+        KeyConditionExpression: 'PK = :pk AND begins_with(SK, :access)',
+        ExpressionAttributeValues: { ':pk': userKey(userId).PK, ':access': ACCESS },
+      }),
+    )) as { Items?: AccessView[] } | undefined;
+    return (out?.Items ?? []).map(({ clientId, lastUsedAt }) => ({ userId, clientId, lastUsedAt }));
+  }
+
+  async recordAccess(access: AccessView) {
+    await this.#client.send(new PutCommand({ TableName: this.#table, Item: { ...accessKey(access.userId, access.clientId), ...access } }));
   }
 
   getFamily(familyId: string) {
@@ -101,8 +121,10 @@ export class DynamoReadModel implements ReadModelRepository, AccountDirectory {
     return this.#putIfNewer(userKey(view.userId), view);
   }
 
-  deleteUser(userId: string) {
-    return this.#delete(userKey(userId));
+  async deleteUser(userId: string) {
+    // The account goes last: a retry after a failure in the middle still finds it and finishes.
+    for (const { clientId } of await this.listAccesses(userId)) await this.#delete(accessKey(userId, clientId));
+    await this.#delete(userKey(userId));
   }
 
   getPreview(tokenHash: string) {

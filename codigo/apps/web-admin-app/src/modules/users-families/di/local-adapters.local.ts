@@ -2,11 +2,14 @@
 // file; `vite build` resolves it to `local-adapters.release.ts`, so the fake never reaches a published bundle.
 import { useFlag } from '@mfp/web-config/react';
 import { createFakeAccountDirectory } from '../adapters/outbound/fake-account-directory.ts';
+import { createFakeRecordDirectory } from '../adapters/outbound/fake-record-directory.ts';
 import type { AccountDirectory } from '../domain/account-search.ts';
+import type { RecordDirectory } from '../domain/records.ts';
 
 export interface LocalAdapters {
   accounts(): AccountDirectory;
+  records(): RecordDirectory;
 }
-const ADAPTERS: LocalAdapters = { accounts: createFakeAccountDirectory };
+const ADAPTERS: LocalAdapters = { accounts: createFakeAccountDirectory, records: createFakeRecordDirectory };
 
 export const useLocalAdapters = (): LocalAdapters | undefined => (useFlag('dev.fakeAdapters', false) ? ADAPTERS : undefined);

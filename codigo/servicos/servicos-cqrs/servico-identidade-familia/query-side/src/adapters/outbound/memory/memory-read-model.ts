@@ -1,18 +1,28 @@
-import type { FamilyView, InvitePreviewView, UserView } from '../../../domain/views.ts';
-import type { AccountDirectory, ReadModelRepository, WriteModelSource } from '../../../ports/read-model.ts';
+import type { AccessView, FamilyView, InvitePreviewView, UserView } from '../../../domain/views.ts';
+import type { AccessLog, AccountDirectory, ReadModelRepository, WriteModelSource } from '../../../ports/read-model.ts';
 
 /** Same rule as the DynamoDB adapter: a document without `createdAt` is rewritten once at the same version. */
 const isNewer = (current: { version: number; createdAt?: string | undefined }, view: { version: number }) =>
   current.version < view.version || (current.version === view.version && !current.createdAt);
 
 /** In-memory read model (tests and the `memory` local profile). */
-export class MemoryReadModel implements ReadModelRepository, AccountDirectory {
+export class MemoryReadModel implements ReadModelRepository, AccountDirectory, AccessLog {
   readonly families = new Map<string, FamilyView>();
   readonly users = new Map<string, UserView>();
   readonly previews = new Map<string, InvitePreviewView>();
+  readonly accesses = new Map<string, AccessView>();
 
   listAccounts() {
-    return Promise.resolve({ families: [...this.families.values()], users: [...this.users.values()] });
+    return Promise.resolve({ families: [...this.families.values()], users: [...this.users.values()], accesses: [...this.accesses.values()] });
+  }
+
+  listAccesses(userId: string) {
+    return Promise.resolve([...this.accesses.values()].filter((a) => a.userId === userId));
+  }
+
+  recordAccess(access: AccessView) {
+    this.accesses.set(`${access.userId}#${access.clientId}`, access);
+    return Promise.resolve();
   }
 
   getFamily(familyId: string) {
@@ -44,6 +54,7 @@ export class MemoryReadModel implements ReadModelRepository, AccountDirectory {
 
   deleteUser(userId: string) {
     this.users.delete(userId);
+    for (const [key, access] of this.accesses) if (access.userId === userId) this.accesses.delete(key);
     return Promise.resolve();
   }
 

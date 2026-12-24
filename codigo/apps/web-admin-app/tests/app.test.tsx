@@ -38,7 +38,7 @@ describe('app composition', () => {
 
   it('root redirects to users and families, with side navigation', async () => {
     await renderApp('/');
-    expect(await screen.findByRole('heading', { name: 'Usuários e famílias' })).toBeTruthy();
+    expect(await screen.findByRole('heading', { name: 'Busca' })).toBeTruthy();
     const nav = screen.getByRole('navigation', { name: 'Navegação do backoffice' });
     expect(nav.textContent).toBe('My Family PalBackoffice · localBuscaCatálogoUso do assistenteOperadoresRRafaAdministrador da plataformaSair');
   });

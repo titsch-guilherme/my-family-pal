@@ -3,8 +3,10 @@ import { createQueryHandlers, type Clock, type QueryHandlers } from '../applicat
 import type { LocalIdentity } from '@mfp/service-kit';
 import { createFieldCipher } from '@mfp/service-kit/crypto';
 import { flagsFromEnvironment, type FlagClient } from '@mfp/service-kit/flags';
-import type { InviteTokenOpener, ReadModelRepository, WriteModelSource } from '../ports/read-model.ts';
+import type { AccessLog, AccountDirectory, InviteTokenOpener, ReadModelRepository, WriteModelSource } from '../ports/read-model.ts';
 import type { Config } from './config.ts';
+
+type ReadModel = ReadModelRepository & AccountDirectory & AccessLog;
 
 export interface Container {
   readonly config: Config;
@@ -13,14 +15,14 @@ export interface Container {
   readonly handlers: QueryHandlers;
   readonly project: Projector;
   /** Read model, also used by the Cognito pre-token trigger. */
-  readonly views: ReadModelRepository;
+  readonly views: ReadModel;
   /** Feature flags of the environment (AWS AppConfig, ADR-0013); every flag is off where none is configured. */
   readonly flags: FlagClient;
 }
 
 export interface Overrides {
   readonly localIdentity?: LocalIdentity;
-  readonly views?: ReadModelRepository;
+  readonly views?: ReadModel;
   readonly source?: WriteModelSource;
   readonly clock?: Clock;
   readonly opener?: InviteTokenOpener;

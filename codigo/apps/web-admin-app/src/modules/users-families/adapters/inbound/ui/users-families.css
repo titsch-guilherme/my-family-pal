@@ -1,3 +1,14 @@
 /* Busca and the records (prototypes backoffice/Busca, FichaUsuario and FichaFamilia). */
 .admin-search { max-width: 760px; }
 .admin-row { display: flex; align-items: center; gap: var(--mfp-space-2); flex-wrap: wrap; }
+.admin-record__title { display: flex; align-items: center; gap: var(--mfp-space-4); flex-wrap: wrap; }
+.admin-record__title p { margin-block: 0; }
+.admin-record { display: grid; grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr); gap: var(--mfp-space-5); align-items: start; }
+.admin-record__column { display: flex; flex-direction: column; gap: var(--mfp-space-4); min-width: 0; }
+.admin-facts { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px var(--mfp-space-4); margin: var(--mfp-space-3) 0 0; font: 400 14px/1.45 var(--mfp-font-sans); }
+.admin-facts dt { color: var(--mfp-text-secondary); }
+.admin-facts dd { margin: 0; overflow-wrap: anywhere; }
+.admin-reason { display: flex; flex-direction: column; gap: var(--mfp-space-4); }
+@media (max-width: 1199px) {
+  .admin-record { grid-template-columns: minmax(0, 1fr); }
+}

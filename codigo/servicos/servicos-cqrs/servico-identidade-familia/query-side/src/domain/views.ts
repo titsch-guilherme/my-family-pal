@@ -38,6 +38,13 @@ export interface BlockView {
   readonly reasonCategory: string;
 }
 
+/** Last time an app client of the user pool got a token for the account (at least once an hour while in use). */
+export interface AccessView {
+  readonly userId: string;
+  readonly clientId: string;
+  readonly lastUsedAt: string;
+}
+
 export interface FamilyView {
   readonly familyId: string;
   readonly name: string;

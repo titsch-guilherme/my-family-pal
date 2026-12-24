@@ -1,5 +1,5 @@
 import { ValidationError } from '@mfp/service-kit/errors';
-import type { FamilyView, MemberView, UserView } from '../domain/views.ts';
+import type { AccessView, FamilyView, MemberView, UserView } from '../domain/views.ts';
 import type { AccountDirectory } from '../ports/read-model.ts';
 import { decodePageToken, encodePageToken } from './page-token.ts';
 
@@ -42,7 +42,7 @@ interface Found extends Position {
 const fold = (text: string): string =>
   text.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase().replace(/\s+/g, ' ').trim();
 
-const earliest = (members: ReadonlyArray<MemberView>): string =>
+export const earliest = (members: ReadonlyArray<MemberView>): string =>
   members.reduce((first, m) => (!first || m.createdAt < first ? m.createdAt : first), '');
 
 export const adminFamilyRole = (member: MemberView): 'admin' | 'member' | 'pending' | 'dependent' => {
@@ -51,23 +51,38 @@ export const adminFamilyRole = (member: MemberView): 'admin' | 'member' | 'pendi
   return member.role === 'admin' ? 'admin' : 'member';
 };
 
-const statusOf = (view: { readonly block?: unknown }): 'active' | 'blocked' => (view.block ? 'blocked' : 'active');
+export const statusOf = (view: { readonly block?: unknown }): 'active' | 'blocked' => (view.block ? 'blocked' : 'active');
 
-const found = (createdAt: string, item: Omit<AdminSearchItem, 'createdAt' | 'lastAccessAt'>): Found => ({
+const found = (createdAt: string, item: Omit<AdminSearchItem, 'createdAt'>): Found => ({
   createdAt,
-  item: { ...item, createdAt: createdAt || null, lastAccessAt: null },
+  item: { ...item, createdAt: createdAt || null },
 });
 
-const familyFound = (family: FamilyView): Found =>
+/** The latest use among some accounts, `null` when there is none. */
+export const lastAccess = (accesses: ReadonlyArray<AccessView>) => {
+  const latest = new Map<string, string>();
+  for (const { userId, lastUsedAt } of accesses) if (lastUsedAt > (latest.get(userId) ?? '')) latest.set(userId, lastUsedAt);
+  return {
+    of: (userIds: ReadonlyArray<string | undefined>): string | null =>
+      userIds.reduce<string | null>((last, id) => {
+        const at = id ? latest.get(id) : undefined;
+        return at && at > (last ?? '') ? at : last;
+      }, null),
+  };
+};
+type LastAccess = ReturnType<typeof lastAccess>;
+
+const familyFound = (family: FamilyView, accesses: LastAccess): Found =>
   found(family.createdAt ?? earliest(family.members), {
     kind: 'family',
     id: family.familyId,
     name: family.name,
     memberCount: family.members.length,
     status: statusOf(family),
+    lastAccessAt: accesses.of(family.members.map((m) => m.userId)),
   });
 
-const userFound = (user: UserView, family: FamilyView | undefined, member: MemberView | undefined): Found =>
+const userFound = (user: UserView, family: FamilyView | undefined, member: MemberView | undefined, accesses: LastAccess): Found =>
   found(user.createdAt ?? member?.createdAt ?? '', {
     kind: 'user',
     id: user.userId,
@@ -78,6 +93,7 @@ const userFound = (user: UserView, family: FamilyView | undefined, member: Membe
     familyName: family && member ? family.name : null,
     familyRole: member ? adminFamilyRole(member) : null,
     status: statusOf(user),
+    lastAccessAt: accesses.of([user.userId]),
   });
 
 /** Most recent first; kind and id break ties, so the order is total and the cursor never skips or repeats. */
@@ -99,7 +115,7 @@ const positionOf = (cursor: string): Position => {
  * family or member id, or part of a name. The cursor carries a position, never the term: it travels in the URL.
  */
 export const createAdminSearch =
-  (directory: AccountDirectory) =>
+  (directory: Pick<AccountDirectory, 'listAccounts'>) =>
   async (params: AdminSearchParams): Promise<{ items: AdminSearchItem[]; nextCursor: string | null }> => {
     const id = params.term.trim();
     const text = fold(id);
@@ -110,14 +126,15 @@ export const createAdminSearch =
     const byEmail = text.includes('@');
     const email = id.toLowerCase();
 
-    const { families, users } = await directory.listAccounts();
+    const { families, users, accesses: all } = await directory.listAccounts();
+    const accesses = lastAccess(all);
     const familyById = new Map(families.map((f) => [f.familyId, f]));
     const matched: Found[] = [];
 
     if (params.kind !== 'user' && !byEmail) {
       for (const family of families) {
         if (family.familyId === id || family.members.some((m) => m.memberId === id) || fold(family.name).includes(text)) {
-          matched.push(familyFound(family));
+          matched.push(familyFound(family, accesses));
         }
       }
     }
@@ -131,7 +148,7 @@ export const createAdminSearch =
             member?.memberId === id ||
             fold(user.displayName).includes(text) ||
             (!!member && fold(member.displayName).includes(text));
-        if (matches) matched.push(userFound(user, family, member));
+        if (matches) matched.push(userFound(user, family, member, accesses));
       }
     }
 

@@ -1,11 +1,23 @@
-import type { FamilyView, InvitePreviewView, UserView } from '../domain/views.ts';
+import type { AccessView, FamilyView, InvitePreviewView, UserView } from '../domain/views.ts';
 
 /**
  * Every account and family, for the backoffice only (ADR-0061): the family API never gets this port. The adapters
  * leave out what the search does not need (invites, preferences).
  */
 export interface AccountDirectory {
-  listAccounts(): Promise<{ readonly families: ReadonlyArray<FamilyView>; readonly users: ReadonlyArray<UserView> }>;
+  listAccounts(): Promise<{
+    readonly families: ReadonlyArray<FamilyView>;
+    readonly users: ReadonlyArray<UserView>;
+    readonly accesses: ReadonlyArray<AccessView>;
+  }>;
+  getFamily(familyId: string): Promise<FamilyView | undefined>;
+  getUser(userId: string): Promise<UserView | undefined>;
+  listAccesses(userId: string): Promise<ReadonlyArray<AccessView>>;
+}
+
+/** Written by the pre token trigger, the only place that sees every sign-in and refresh. */
+export interface AccessLog {
+  recordAccess(access: AccessView): Promise<void>;
 }
 
 /**

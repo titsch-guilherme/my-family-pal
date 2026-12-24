@@ -23,7 +23,7 @@ const person = (n: number, over: Partial<UserView> = {}): UserView => ({
   ...over,
 });
 
-describe('RF-BKO-VISAO-001 search accounts', () => {
+describe('[RF-BKO-VISAO-001] search of accounts', () => {
   it('finds a person by the whole e-mail, with the family and the role', async () => {
     const { ids, search } = await setup();
     const { items } = await search({ term: ' Guilherme@Example.test ' });
@@ -68,7 +68,7 @@ describe('RF-BKO-VISAO-001 search accounts', () => {
 
   it('pages by 20, most recent first, and the cursor never carries the term', async () => {
     const users = Array.from({ length: 45 }, (_, n) => person(n));
-    const search = createAdminSearch({ listAccounts: async () => ({ families: [], users }) });
+    const search = createAdminSearch({ listAccounts: async () => ({ families: [], users, accesses: [] }) });
     const seen: string[] = [];
     let cursor: string | undefined;
     do {
@@ -83,7 +83,7 @@ describe('RF-BKO-VISAO-001 search accounts', () => {
 
   it('filters by status', async () => {
     const blocked = person(1, { block: { since: '2026-12-01T00:00:00.000Z', by: 'OP-1', reasonCategory: 'abuse' } });
-    const search = createAdminSearch({ listAccounts: async () => ({ families: [], users: [blocked, person(2)] }) });
+    const search = createAdminSearch({ listAccounts: async () => ({ families: [], users: [blocked, person(2)], accesses: [] }) });
     expect((await search({ term: 'ana', status: 'blocked' })).items).toMatchObject([{ id: 'U-001', status: 'blocked' }]);
     expect((await search({ term: 'ana', status: 'active' })).items).toMatchObject([{ id: 'U-002' }]);
   });
@@ -108,18 +108,20 @@ describe('read model of the search', () => {
   });
 
   it('reads every page of the table and separates families from accounts', async () => {
+    const used = { userId: 'U-001', clientId: 'c', lastUsedAt: '2026-01-02T00:00:00.000Z' };
     const pages = [
-      { Items: [{ PK: 'FAMILY#F1', familyId: 'F1', name: 'Casa', members: [], version: 1 }], LastEvaluatedKey: { PK: 'FAMILY#F1' } },
-      { Items: [{ PK: 'USER#U-001', ...person(1) }] },
+      { Items: [{ PK: 'FAMILY#F1', SK: 'VIEW', familyId: 'F1', name: 'Casa', members: [], version: 1 }], LastEvaluatedKey: { PK: 'FAMILY#F1' } },
+      { Items: [{ PK: 'USER#U-001', SK: 'VIEW', ...person(1) }, { PK: 'USER#U-001', SK: 'ACCESS#c', ...used }] },
     ];
     const sent: Array<{ input: Record<string, unknown> }> = [];
     const model = new DynamoReadModel(
       { send: async (command) => pages[sent.push(command as { input: Record<string, unknown> }) - 1] },
       'table',
     );
-    const { families, users } = await model.listAccounts();
+    const { families, users, accesses } = await model.listAccounts();
     expect(families).toEqual([{ familyId: 'F1', name: 'Casa', members: [], invites: [], version: 1 }]);
     expect(users).toEqual([person(1)]);
+    expect(accesses).toEqual([used]);
     expect(sent[1]?.input.ExclusiveStartKey).toEqual({ PK: 'FAMILY#F1' });
   });
 });
