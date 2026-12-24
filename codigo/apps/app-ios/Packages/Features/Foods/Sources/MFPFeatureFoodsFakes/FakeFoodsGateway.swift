@@ -371,6 +371,7 @@ public actor FakeFoodsGateway: FoodsGateway {
         let me = try access(memberId)
         try assertNotFuture(date)
         guard let plan = state.planned[memberId]?[date]?.first(where: { $0.meal == meal }) else { throw refused("planned-meal-not-found") }
+        if answersAfter > .zero { try await Task.sleep(for: answersAfter) }
         // "Trocar" (RN-ALI-DIARIO-020): the food or recipe eaten in its place, still from the menu.
         if let replacement {
             let item: LogItem = switch replacement {
