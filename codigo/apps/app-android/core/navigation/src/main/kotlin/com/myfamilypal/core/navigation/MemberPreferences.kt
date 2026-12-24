@@ -109,6 +109,8 @@ data class MemberPreferences(
     val language: Timed<AppLanguage?>? = null,
     /** Units of the account (RF-IDF-MEMBRO-012); `null` value = the default of the language. */
     val units: Timed<UnitChoice?>? = null,
+    /** Record of the Home's streak, in days (RN-INI-PAINEL-009): the largest value stays, not the latest (INI-P-21). */
+    val homeBestStreak: Timed<Int>? = null,
     /** Dismissed notice keys (`failed-invite:<id>`, `draft-menu:<menuId>`, `no-menu:<weekStart>`). */
     val dismissedNotices: List<DismissedNotice> = emptyList(),
 ) {
@@ -125,6 +127,7 @@ data class PreferencesUpdate(
     val firstStepsDismissed: Timed<Boolean>? = null,
     val language: Timed<AppLanguage?>? = null,
     val units: Timed<UnitChoice?>? = null,
+    val homeBestStreak: Timed<Int>? = null,
     val notices: List<NoticeChange> = emptyList(),
 ) {
     /** The later update wins per field and per notice key. */
@@ -134,6 +137,7 @@ data class PreferencesUpdate(
         firstStepsDismissed = later.firstStepsDismissed ?: firstStepsDismissed,
         language = later.language ?: language,
         units = later.units ?: units,
+        homeBestStreak = largest(homeBestStreak, later.homeBestStreak),
         notices = (notices.associateBy { it.key } + later.notices.associateBy { it.key }).values.toList(),
     )
 }
@@ -156,6 +160,7 @@ internal fun PreferencesUpdate.notYetRead(remote: MemberPreferences): Preference
         firstStepsDismissed = ahead(firstStepsDismissed, remote.firstStepsDismissed),
         language = ahead(language, remote.language),
         units = ahead(units, remote.units),
+        homeBestStreak = homeBestStreak?.takeIf { it.value > (remote.homeBestStreak?.value ?: 0) },
         notices = left,
     )
     return rest.takeIf { it != PreferencesUpdate() }
@@ -193,6 +198,8 @@ private fun <T> newer(a: Timed<T>?, b: Timed<T>?): Timed<T>? = when {
     else -> a
 }
 
+private fun largest(a: Timed<Int>?, b: Timed<Int>?): Timed<Int>? = if (a == null || (b != null && b.value > a.value)) b else a
+
 /** Applies an update on top of preferences, the latest per field (same rule as the service). */
 fun MemberPreferences.apply(update: PreferencesUpdate): MemberPreferences {
     var dismissed = dismissedNotices
@@ -208,6 +215,7 @@ fun MemberPreferences.apply(update: PreferencesUpdate): MemberPreferences {
         firstStepsDismissed = newer(firstStepsDismissed, update.firstStepsDismissed),
         language = newer(language, update.language),
         units = newer(units, update.units),
+        homeBestStreak = largest(homeBestStreak, update.homeBestStreak),
         dismissedNotices = dismissed,
     )
 }
@@ -219,6 +227,7 @@ private fun MemberPreferences.asUpdate() = PreferencesUpdate(
     firstStepsDismissed = firstStepsDismissed,
     language = language,
     units = units,
+    homeBestStreak = homeBestStreak,
     notices = dismissedNotices.map { NoticeChange(it.key, true, it.dismissedAt) },
 )
 
@@ -287,6 +296,7 @@ class MemberPreferencesStore(
         firstStepsDismissed: Boolean? = null,
         language: Change<AppLanguage?> = Change.Keep,
         units: Change<UnitChoice?> = Change.Keep,
+        homeBestStreak: Int? = null,
         dismissNotice: String? = null,
         restoreNotice: String? = null,
     ) {
@@ -297,6 +307,7 @@ class MemberPreferencesStore(
             firstStepsDismissed = firstStepsDismissed?.let { Timed(it, at) },
             language = (language as? Change.Set)?.let { Timed(it.value, at) },
             units = (units as? Change.Set)?.let { Timed(it.value, at) },
+            homeBestStreak = homeBestStreak?.let { Timed(it, at) },
             notices = listOfNotNull(
                 dismissNotice?.let { NoticeChange(it, true, at) },
                 restoreNotice?.let { NoticeChange(it, false, at) },

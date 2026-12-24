@@ -1,23 +1,15 @@
 package com.myfamilypal.feature.home
 
 import com.myfamilypal.feature.home.domain.FailedInvite
-import com.myfamilypal.feature.home.domain.FirstStep
 import com.myfamilypal.feature.home.domain.GreetingPeriod
 import com.myfamilypal.feature.home.domain.MealSlot
 import com.myfamilypal.feature.home.domain.MenuMeal
 import com.myfamilypal.feature.home.domain.Notice
-import com.myfamilypal.feature.home.domain.PlanDay
-import com.myfamilypal.feature.home.domain.StepFacts
 import com.myfamilypal.feature.home.domain.WeekMenu
-import com.myfamilypal.feature.home.domain.WorkoutDay
-import com.myfamilypal.feature.home.domain.WorkoutPlanView
 import com.myfamilypal.feature.home.domain.firstName
-import com.myfamilypal.feature.home.domain.firstSteps
 import com.myfamilypal.feature.home.domain.greetingPeriod
 import com.myfamilypal.feature.home.domain.nextMeal
-import com.myfamilypal.feature.home.domain.nextWorkout
 import com.myfamilypal.feature.home.domain.noticeStack
-import java.time.DayOfWeek
 import java.time.LocalDate
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
@@ -65,17 +57,6 @@ class HomeRulesTest {
         assertNull(nextMeal(listOf(null), at(12)))
     }
 
-    @Test fun `RF-INI-RESUMO-004 C01 próximo treino hoje, amanhã ou na data`() {
-        val days = listOf(PlanDay(DayOfWeek.TUESDAY, "W-A", "19:00"), PlanDay(DayOfWeek.THURSDAY, "W-B", null))
-        fun plan(d: DayOfWeek) = WorkoutPlanView(days, WorkoutPlanView.PlanNext(d, "W", "Treino"))
-        assertEquals(WorkoutDay.Today, nextWorkout(plan(DayOfWeek.TUESDAY), at(8))!!.day)
-        assertEquals("19:00", nextWorkout(plan(DayOfWeek.TUESDAY), at(8))!!.time)
-        assertEquals(WorkoutDay.Tomorrow, nextWorkout(plan(DayOfWeek.WEDNESDAY), at(8))!!.day)
-        assertEquals(WorkoutDay.OnDate(LocalDate.of(2026, 12, 10)), nextWorkout(plan(DayOfWeek.THURSDAY), at(8))!!.day)
-        assertNull(nextWorkout(WorkoutPlanView(days, null), at(8)))
-        assertNull(nextWorkout(null, at(8)))
-    }
-
     @Test fun `RF-INI-RESUMO-002 C01 ordem dos avisos e dispensa por item`() {
         val invite = FailedInvite("I-1", "Ana", "MBR-ANA")
         val draft = menu(true, today to MealSlot.Lunch)
@@ -88,31 +69,4 @@ class HomeRulesTest {
     @Test fun `RF-INI-RESUMO-006 C01 cardápio escondido no ambiente não gera aviso`() {
         assertEquals(emptyList<Notice>(), noticeStack(emptyList(), null, false, week) { false })
     }
-
-    @Test fun `RF-INI-PASSOS-001 C01 família recém-criada vê os quatro passos em ordem`() {
-        val steps = firstSteps(StepFacts(true, 0, 0, 0, 0, assistantLaunched = true), false)!!
-        assertEquals(listOf(FirstStep.AddMembers, FirstStep.FirstRecipe, FirstStep.FirstWorkout, FirstStep.TalkToAssistant), steps.map { it.first })
-    }
-
-    @Test fun `RF-INI-PASSOS-001 C03 quem não é administrador não vê adicionar membros`() {
-        val steps = firstSteps(StepFacts(false, null, 0, 0, 0, assistantLaunched = true), false)!!
-        assertEquals(FirstStep.FirstRecipe, steps.first().first)
-    }
-
-    @Test fun `RF-INI-PASSOS-001 C04 sem assistente lançado o passo não aparece`() {
-        val steps = firstSteps(StepFacts(true, 0, 0, 0, null, assistantLaunched = false), false)!!
-        assertEquals(3, steps.size)
-    }
-
-    @Test fun `RF-INI-PASSOS-001 C05 tudo feito ou dispensado esconde a área`() {
-        assertNull(firstSteps(StepFacts(true, 1, 1, 1, 1, assistantLaunched = true), false))
-        assertNull(firstSteps(StepFacts(true, 0, 0, 0, 0, assistantLaunched = true), true))
-        assertNull(firstSteps(StepFacts(true, null, 0, 0, 0, assistantLaunched = true), false))
-    }
-
-    @Test fun `RF-INI-RESUMO-006 C01 receitas escondidas no ambiente tiram o passo`() {
-        val steps = firstSteps(StepFacts(true, 0, null, 0, 0, assistantLaunched = true, recipesLaunched = false), false)!!
-        assertEquals(listOf(FirstStep.AddMembers, FirstStep.FirstWorkout, FirstStep.TalkToAssistant), steps.map { it.first })
-    }
-
 }

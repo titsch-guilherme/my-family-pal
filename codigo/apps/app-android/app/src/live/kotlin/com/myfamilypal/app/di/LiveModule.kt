@@ -30,9 +30,11 @@ import com.myfamilypal.feature.recipes.domain.RecipesGateway
 import com.myfamilypal.feature.account.domain.AccountGateway
 import com.myfamilypal.feature.family.adapters.outbound.HttpFamilyGateway
 import com.myfamilypal.feature.family.domain.FamilyGateway
+import com.myfamilypal.feature.home.adapters.outbound.DeviceHomeStore
 import com.myfamilypal.feature.home.adapters.outbound.HttpHomeGateway
 import com.myfamilypal.feature.home.domain.HomeClock
 import com.myfamilypal.feature.home.domain.HomeGateway
+import com.myfamilypal.feature.home.domain.HomeStore
 import com.myfamilypal.feature.goals.adapters.outbound.HttpHealthGateway
 import com.myfamilypal.feature.goals.domain.HealthGateway
 import com.myfamilypal.feature.workouts.adapters.outbound.HttpHealthStore
@@ -107,6 +109,10 @@ object LiveModule {
     /** Início (07): lê cada cartão do serviço dono por HTTP (RN-INI-RESUMO-009). */
     @Provides
     fun provideHomeGateway(gateway: HttpHomeGateway): HomeGateway = gateway
+
+    @Provides
+    @Singleton
+    fun provideHomeStore(store: DeviceHomeStore): HomeStore = store
 
     @Provides
     fun provideHomeClock(): HomeClock = HomeClock { java.time.LocalDateTime.now() }

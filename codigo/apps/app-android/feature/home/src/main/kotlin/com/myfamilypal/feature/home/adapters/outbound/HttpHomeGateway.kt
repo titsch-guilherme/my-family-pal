@@ -4,6 +4,7 @@ import com.myfamilypal.core.common.MfpResult
 import com.myfamilypal.core.common.map
 import com.myfamilypal.core.contracts.ApiPaths
 import com.myfamilypal.core.contracts.FamilyContracts
+import com.myfamilypal.core.contracts.FamilyMemberDto
 import com.myfamilypal.core.contracts.ListFamilyMembersResponse
 import com.myfamilypal.core.contracts.ListPendingInvitesResponse
 import com.myfamilypal.core.contracts.MyContextDto
@@ -16,26 +17,27 @@ import com.myfamilypal.core.networking.ReadYourWrites.Companion.withMinVersion
 import com.myfamilypal.feature.home.domain.FailedInvite
 import com.myfamilypal.feature.home.domain.HomeContext
 import com.myfamilypal.feature.home.domain.HomeGateway
+import com.myfamilypal.feature.home.domain.HomeHealthSummary
+import com.myfamilypal.feature.home.domain.HomeNutritionSummary
 import com.myfamilypal.feature.home.domain.MealSlot
+import com.myfamilypal.feature.home.domain.MemberKind
+import com.myfamilypal.feature.home.domain.MemberStatus
 import com.myfamilypal.feature.home.domain.MenuMeal
-import com.myfamilypal.feature.home.domain.PlanDay
+import com.myfamilypal.feature.home.domain.PanelMember
+import com.myfamilypal.feature.home.domain.SummaryPeriod
 import com.myfamilypal.feature.home.domain.WeekMenu
-import com.myfamilypal.feature.home.domain.WorkoutPlanView
-import java.time.DayOfWeek
 import java.time.LocalDate
 import javax.inject.Inject
-import kotlinx.serialization.Serializable
-import kotlinx.serialization.json.JsonElement
 
 /**
- * The Home over HTTP: each owning service's own query (RN-INI-RESUMO-009), the same calls as the web-app. The members
- * wait for the version of the family this run wrote (ADR-0078).
+ * The Home over HTTP: each owning service's own query (RN-INI-RESUMO-009), the same calls as the web-app. What this run
+ * wrote in another module is waited for (ADR-0078): the family by its version, the health summary by the documents it reads.
  */
 class HttpHomeGateway @Inject constructor(private val api: ApiClient, private val versions: ReadYourWrites) : HomeGateway {
 
     override suspend fun myContext(): MfpResult<HomeContext> =
         api.query<MyContextDto>(FamilyContracts.getMyContextPath).map { c ->
-            HomeContext(c.displayName, c.family?.familyId, c.family?.memberId, c.family?.role == "admin")
+            HomeContext(c.displayName, c.family?.familyId, c.family?.memberId, c.family?.role == "admin", c.family?.kind == "dependent")
         }
 
     override suspend fun weekMenu(familyId: String, weekStart: LocalDate): MfpResult<WeekMenu?> =
@@ -51,43 +53,55 @@ class HttpHomeGateway @Inject constructor(private val api: ApiClient, private va
         }
 
     override suspend fun failedInvites(familyId: String): MfpResult<List<FailedInvite>> =
-        api.query<ListPendingInvitesResponse>(FamilyContracts.listPendingInvitesPath, mapOf("familyId" to familyId)).map { page ->
+        versions.read(familyId) { minVersion ->
+            api.query<ListPendingInvitesResponse>(FamilyContracts.listPendingInvitesPath, mapOf("familyId" to familyId).withMinVersion(minVersion))
+        }.map { page ->
             page.items.filter { it.state == "expired" }.map { FailedInvite(it.inviteId, it.invitedName, it.targetMemberId) }
         }
 
-    override suspend fun workoutPlan(familyId: String, memberId: String): MfpResult<WorkoutPlanView?> =
-        api.query<PlanResponse>(ApiPaths.query(ServiceSlug.Health, 1, "GetWorkoutPlan"), mapOf("familyId" to familyId, "memberId" to memberId)).map { r ->
-            val active = r.active ?: return@map null
-            WorkoutPlanView(
-                days = active.days.orEmpty().mapNotNull { d -> weekday(d.weekday)?.let { PlanDay(it, d.workoutId, d.time) } },
-                next = r.next?.takeIf { it.workoutId != null && it.workoutName != null }?.let {
-                    WorkoutPlanView.PlanNext(it.weekday?.let(::weekday), it.workoutId!!, it.workoutName!!)
-                },
-            )
-        }
+    override suspend fun members(familyId: String): MfpResult<List<PanelMember>> {
+        val members = mutableListOf<PanelMember>()
+        var next: String? = null
+        do {
+            val page = when (val r = membersPage(familyId, next)) {
+                is MfpResult.Failure -> return r
+                is MfpResult.Success -> r.value
+            }
+            members += page.items.mapNotNull(::member)
+            next = page.nextToken
+        } while (next != null)
+        return MfpResult.Success(members)
+    }
 
-    override suspend fun otherMembers(familyId: String, memberId: String): MfpResult<Int> =
+    private suspend fun membersPage(familyId: String, next: String?): MfpResult<ListFamilyMembersResponse> =
         versions.read(familyId) { minVersion ->
-            api.query<ListFamilyMembersResponse>(FamilyContracts.listFamilyMembersPath, mapOf("familyId" to familyId, "limit" to "10").withMinVersion(minVersion))
-        }.map { page ->
-            page.items.count { it.memberId != memberId && it.status != "removed" }
+            val page = mapOf("familyId" to familyId, "limit" to "100") + (next?.let { mapOf("nextToken" to it) } ?: emptyMap())
+            api.query(FamilyContracts.listFamilyMembersPath, page.withMinVersion(minVersion))
         }
 
-    override suspend fun recipes(familyId: String): MfpResult<Int> =
-        api.query<Page>(NutritionContracts.searchRecipes, mapOf("familyId" to familyId)).map { it.items.size }
+    /** A kind or status this version does not know is left out. */
+    private fun member(m: FamilyMemberDto): PanelMember? {
+        val kind = MemberKind.entries.firstOrNull { it.name.equals(m.kind, ignoreCase = true) } ?: return null
+        val status = MemberStatus.entries.firstOrNull { it.name.equals(m.status, ignoreCase = true) } ?: return null
+        return PanelMember(m.memberId, m.displayName, kind, status)
+    }
 
-    override suspend fun ownWorkouts(familyId: String, memberId: String): MfpResult<Int> =
-        api.query<Page>(ApiPaths.query(ServiceSlug.Health, 1, "ListWorkouts"), mapOf("familyId" to familyId, "memberId" to memberId, "limit" to "1")).map { it.items.size }
+    override suspend fun nutritionSummary(familyId: String, period: SummaryPeriod): MfpResult<HomeNutritionSummary> =
+        api.query<NutritionSummaryDto>(NutritionContracts.getHomeNutritionSummary, params(familyId, period)).map { it.toDomain() }
+
+    override suspend fun healthSummary(familyId: String, period: SummaryPeriod): MfpResult<HomeHealthSummary> =
+        versions.readMany({ id -> HEALTH_KINDS.any { id.startsWith("$it/") } }) { pending ->
+            val written = if (pending.isEmpty()) emptyMap() else mapOf("versions" to ReadYourWrites.versionsParam(pending))
+            api.query<HealthSummaryDto>(ApiPaths.query(ServiceSlug.Health, 1, "GetHomeHealthSummary"), params(familyId, period) + written)
+        }.map { it.toDomain() }
+
+    private fun params(familyId: String, period: SummaryPeriod) = mapOf("familyId" to familyId, "date" to "${period.date}", "from" to "${period.from}")
 
     /** INI-P-10: the assistant does not serve QRY-ListConversations yet; the step stays not done. */
     override suspend fun ownConversations(): MfpResult<Int?> = MfpResult.Success(null)
 
-    /** `mon` … `sun`, as the health service stores them. */
-    private fun weekday(value: String): DayOfWeek? = DayOfWeek.entries.firstOrNull { it.name.take(3).equals(value, ignoreCase = true) }
-
-    @Serializable private data class Page(val items: List<JsonElement> = emptyList())
-    @Serializable private data class PlanDayDto(val weekday: String, val workoutId: String? = null, val time: String? = null)
-    @Serializable private data class ActivePlanDto(val days: List<PlanDayDto>? = null)
-    @Serializable private data class PlanNextDto(val weekday: String? = null, val workoutId: String? = null, val workoutName: String? = null)
-    @Serializable private data class PlanResponse(val active: ActivePlanDto? = null, val next: PlanNextDto? = null)
+    private companion object {
+        /** The documents GetHomeHealthSummary reads (`codigo/contratos/health/read-scopes.json`). */
+        val HEALTH_KINDS = listOf("plan", "workout", "session", "goal", "entry", "assessment")
+    }
 }

@@ -29,7 +29,9 @@ import com.myfamilypal.feature.family.domain.FamilyGateway
 import com.myfamilypal.feature.family.fake.FakeFamilyGateway
 import com.myfamilypal.feature.home.domain.HomeClock
 import com.myfamilypal.feature.home.domain.HomeGateway
+import com.myfamilypal.feature.home.domain.HomeStore
 import com.myfamilypal.feature.home.fake.FakeHomeGateway
+import com.myfamilypal.feature.home.fake.InMemoryHomeStore
 import com.myfamilypal.feature.goals.domain.HealthGateway
 import com.myfamilypal.feature.goals.fake.FakeHealthGateway
 import com.myfamilypal.feature.workouts.domain.ExerciseRepository
@@ -89,6 +91,10 @@ object MockModule {
     /** Início (07): os dados do protótipo Inicio, no dia dele (terça, 8 de dezembro, 19:30). */
     @Provides
     fun provideHomeGateway(): HomeGateway = FakeHomeGateway()
+
+    @Provides
+    @Singleton
+    fun provideHomeStore(): HomeStore = InMemoryHomeStore()
 
     @Provides
     fun provideHomeClock(): HomeClock = HomeClock { FakeHomeGateway.timeOf(null) }

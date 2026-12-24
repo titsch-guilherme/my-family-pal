@@ -57,7 +57,6 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.myfamilypal.core.designsystem.components.MfpAvatar
 import com.myfamilypal.core.designsystem.components.MfpAvatarSize
-import com.myfamilypal.core.designsystem.components.MfpBadge
 import com.myfamilypal.core.designsystem.components.MfpBanner
 import com.myfamilypal.core.designsystem.components.MfpButton
 import com.myfamilypal.core.designsystem.components.MfpButtonSize
@@ -68,14 +67,13 @@ import com.myfamilypal.core.designsystem.components.MfpCardOverline
 import com.myfamilypal.core.designsystem.components.MfpCardTitle
 import com.myfamilypal.core.designsystem.components.MfpCardVariant
 import com.myfamilypal.core.designsystem.components.MfpGlyphs
-import com.myfamilypal.core.designsystem.components.MfpDividedList
-import com.myfamilypal.core.designsystem.components.MfpListItem
 import com.myfamilypal.core.designsystem.components.MfpListItemIcon
 import com.myfamilypal.core.designsystem.components.MfpModule
 import com.myfamilypal.core.designsystem.components.MfpNavGlyphs
 import com.myfamilypal.core.designsystem.components.MfpProgressBar
 import com.myfamilypal.core.designsystem.components.MfpTone
 import com.myfamilypal.core.designsystem.components.MfpTopBar
+import com.myfamilypal.core.designsystem.components.MfpWidgetGrid
 import com.myfamilypal.core.designsystem.components.mfpStrokeIcon
 import com.myfamilypal.core.designsystem.theme.MfpTheme
 import com.myfamilypal.core.navigation.LocalAvailableDestinations
@@ -86,12 +84,8 @@ import com.myfamilypal.core.navigation.MfpDestination
 import com.myfamilypal.core.navigation.MfpRoute
 import com.myfamilypal.core.navigation.ShortcutOption
 import com.myfamilypal.feature.home.R
-import com.myfamilypal.feature.home.domain.FirstStep
 import com.myfamilypal.feature.home.domain.GreetingPeriod
-import com.myfamilypal.feature.home.domain.MealSlot
-import com.myfamilypal.feature.home.domain.NextWorkout
 import com.myfamilypal.feature.home.domain.Notice
-import com.myfamilypal.feature.home.domain.WorkoutDay
 import com.myfamilypal.feature.home.domain.firstName
 import com.myfamilypal.feature.home.domain.greetingPeriod
 import java.time.LocalDate
@@ -105,8 +99,6 @@ object HomeTags {
     const val LOADING = "home-loading"
     const val STEPS = "home-steps"
     const val NOTICE = "home-notice"
-    const val MEAL = "home-meal"
-    const val WORKOUT = "home-workout"
     const val SHORTCUTS = "home-shortcuts"
     const val ASSISTANT = "home-assistant"
     const val PROGRESS = "home-progress"
@@ -118,7 +110,7 @@ data class HomeActions(
     val refresh: () -> Unit = {},
     val retry: () -> Unit = {},
     val dismissNotice: (String) -> Unit = {},
-    val dismissSteps: () -> Unit = {},
+    val dismissGuide: () -> Unit = {},
     /** An action that changes family data, offline (RF-INI-RESUMO-007 C04). */
     val offlineAction: () -> Unit = {},
 )
@@ -126,16 +118,20 @@ data class HomeActions(
 @Composable
 fun HomeRoute(viewModel: HomeViewModel = hiltViewModel()) {
     val available = LocalAvailableDestinations.current
-    LaunchedEffect(available) {
-        val nutrition = MfpDestination.Nutrition in available.destinations
-        viewModel.setLaunched(
-            HomeLaunched(
-                assistant = MfpDestination.Assistant in available.destinations,
-                menu = nutrition,
-                recipes = nutrition,
-                workouts = MfpDestination.Health in available.destinations,
-            ),
-        )
+    val health = MfpDestination.Health in available.destinations
+    val nutrition = MfpDestination.Nutrition in available.destinations
+    val launched = HomeLaunched(assistant = MfpDestination.Assistant in available.destinations, nutrition = nutrition, health = health)
+    // Each time the Home opens it reads again (DIV-210).
+    LaunchedEffect(launched) {
+        viewModel.open(launched)
+        viewModel.waitForFamily()
+    }
+    LaunchedEffect(Unit) {
+        // The greeting changes at 5h, 12h and 18h (RF-INI-RESUMO-001 C06) and the next meal with its window.
+        while (true) {
+            delay(60_000)
+            viewModel.tick()
+        }
     }
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val navigator = LocalMfpNavigator.current
@@ -148,7 +144,7 @@ fun HomeRoute(viewModel: HomeViewModel = hiltViewModel()) {
             refresh = viewModel::refresh,
             retry = viewModel::retry,
             dismissNotice = viewModel::dismissNotice,
-            dismissSteps = viewModel::dismissSteps,
+            dismissGuide = viewModel::dismissGuide,
             offlineAction = { offlineMessage++ },
         ),
         offlineMessage = offlineMessage,
@@ -172,41 +168,6 @@ private fun weekRange(weekStart: LocalDate, locale: Locale): String {
     } else {
         stringResource(R.string.menu_range_two_months, "${weekStart.dayOfMonth}", month(weekStart), "${end.dayOfMonth}", month(end))
     }
-}
-
-private fun mealLabel(slot: MealSlot) = when (slot) {
-    MealSlot.Breakfast -> R.string.nutrition_breakfast
-    MealSlot.Lunch -> R.string.nutrition_lunch
-    MealSlot.AfternoonSnack -> R.string.nutrition_afternoon_snack
-    MealSlot.Dinner -> R.string.nutrition_dinner
-    MealSlot.LateSnack -> R.string.nutrition_late_snack
-}
-
-@Composable
-private fun workoutWhen(w: NextWorkout, locale: Locale): String {
-    val day = when (val d = w.day) {
-        null -> ""
-        WorkoutDay.Today -> stringResource(R.string.nutrition_today)
-        WorkoutDay.Tomorrow -> stringResource(R.string.nutrition_tomorrow)
-        is WorkoutDay.OnDate -> d.date.dayOfWeek.getDisplayName(TextStyle.FULL, locale)
-    }
-    val whenText = listOf(day, w.time.orEmpty()).filter { it.isNotEmpty() }.joinToString(" ")
-    return if (whenText.isNotEmpty()) stringResource(R.string.workouts_next_workout, whenText)
-    else stringResource(R.string.workouts_next_workout, "").removeSuffix(" · ")
-}
-
-private fun stepLabel(step: FirstStep) = when (step) {
-    FirstStep.AddMembers -> R.string.home_step_add_members
-    FirstStep.FirstRecipe -> R.string.home_step_first_recipe
-    FirstStep.FirstWorkout -> R.string.home_step_first_workout
-    FirstStep.TalkToAssistant -> R.string.home_step_talk_to_assistant
-}
-
-private fun stepRoute(step: FirstStep): MfpRoute = when (step) {
-    FirstStep.AddMembers -> MfpRoute.Family
-    FirstStep.FirstRecipe -> MfpRoute.RecipeCreate
-    FirstStep.FirstWorkout -> MfpRoute.Workouts
-    FirstStep.TalkToAssistant -> MfpRoute.Assistant
 }
 
 private fun shortcutLabel(s: ShortcutOption): Int = when (s.section) {
@@ -344,13 +305,7 @@ fun HomeScreen(state: HomeUiState, shortcuts: List<ShortcutOption>, actions: Hom
 private fun HomeBody(state: HomeUiState, shortcuts: List<ShortcutOption>, actions: HomeActions, locale: Locale) {
     when (state.context) {
         Load.Loading -> {
-            val loading = stringResource(R.string.home_loading)
-            Column(Modifier.testTag(HomeTags.LOADING).semantics { contentDescription = loading }, verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                Placeholder(168)
-                Placeholder(76)
-                Placeholder(76)
-                Placeholder(52)
-            }
+            PanelFirstLoad(state.order)
             return
         }
         Load.Failed -> {
@@ -359,38 +314,22 @@ private fun HomeBody(state: HomeUiState, shortcuts: List<ShortcutOption>, action
         }
         is Load.Ready -> Unit
     }
-    // By the window, as the web media queries (RN-INI-RESUMO-008): one column up to 840 dp and two from there, shortcuts
-    // two per row and four from 600 dp; shortcuts and the assistant entry take the whole width (as the web grid).
-    val windowWidth = LocalConfiguration.current.screenWidthDp
-    Box(Modifier.fillMaxWidth()) {
-        val twoColumns = windowWidth >= 840
-        val wideShortcuts = windowWidth >= 600
-        val cards = buildList<@Composable () -> Unit> {
-            stepsCard(state, actions)?.let(::add)
-            noticesCard(state, actions, locale)?.let(::add)
-            mealCard(state, actions)?.let(::add)
-            workoutCard(state, actions, locale)?.let(::add)
+    val panel = state.panel
+    // The panel is about whoever is using the app: its diary is their own, not the one last seen there.
+    val open = { route: MfpRoute -> actions.navigate(if (route == MfpRoute.Diary() && panel != null) MfpRoute.Diary(memberId = panel.me) else route) }
+    // A screen that changes family data does not open offline: it says why (RF-INI-RESUMO-007 C04).
+    val changingFamilyData = { route: MfpRoute -> if (state.online) actions.navigate(route) else actions.offlineAction() }
+    MfpWidgetGrid {
+        if (panel != null) {
+            PanelEnergy(panel, open)
+            state.guide?.let { GuideCard(it, panel.me, open, actions.dismissGuide) }
         }
-        Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
-            if (twoColumns) {
-                cards.chunked(2).forEach { row ->
-                    Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-                        row.forEach { card -> Box(Modifier.weight(1f)) { card() } }
-                        if (row.size == 1) Box(Modifier.weight(1f))
-                    }
-                }
-            } else {
-                cards.forEach { it() }
-            }
-            if (shortcuts.isNotEmpty()) Shortcuts(shortcuts, actions, wideShortcuts)
-            if (state.assistantLaunched) AssistantEntry { actions.navigate(MfpRoute.Assistant) }
-        }
+        NoticesCard(state.notices, actions, changingFamilyData, locale)
+        if (panel != null) HomePanel(panel, open, onGenerate = { changingFamilyData(MfpRoute.Menu) }, retry = actions.retry)
+        // By the window, as the web media queries (RN-INI-RESUMO-008): two per row and four from 600 dp.
+        if (shortcuts.isNotEmpty()) Shortcuts(shortcuts, actions, LocalConfiguration.current.screenWidthDp >= 600)
+        if (state.assistantLaunched) AssistantEntry { actions.navigate(MfpRoute.Assistant) }
     }
-}
-
-@Composable
-private fun Placeholder(height: Int) {
-    Box(Modifier.fillMaxWidth().height(height.dp).background(MfpTheme.colors.bgSubtle, RoundedCornerShape(20.dp)).clearAndSetSemantics {})
 }
 
 /** The card's error in its own place, with "Tentar de novo" (RF-INI-RESUMO-007 C01). */
@@ -404,104 +343,37 @@ private fun CardError(text: String, retry: () -> Unit) {
     })
 }
 
-/** RF-INI-PASSOS-001 to -003. */
-private fun stepsCard(state: HomeUiState, actions: HomeActions): (@Composable () -> Unit)? = when (val s = state.steps) {
-    Load.Failed -> { { CardError(stringResource(R.string.home_steps_load_error), actions.retry) } }
-    Load.Loading -> { { Placeholder(76) } }
-    is Load.Ready -> s.value?.let { steps ->
-        {
-            MfpCard(Modifier.fillMaxWidth().testTag(HomeTags.STEPS)) {
-                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
-                    MfpCardTitle(stringResource(R.string.home_steps_title), Modifier.weight(1f), display = true)
-                    // The row is as tall as the small button (36 dp, as the prototype); its 48 dp touch area overflows it.
-                    Box(Modifier.height(36.dp), contentAlignment = Alignment.Center) {
-                        MfpButton(stringResource(R.string.home_dismiss), onClick = actions.dismissSteps, Modifier.wrapContentHeight(unbounded = true), style = MfpButtonStyle.Text, size = MfpButtonSize.Small)
-                    }
-                }
-                MfpDividedList(
-                    Modifier.padding(top = 8.dp),
-                    items = steps.filterNot { it.second }.map { (step, _) ->
-                        @Composable { MfpListItem(stringResource(stepLabel(step)), chevron = true, compact = true, divided = true, onClick = { actions.navigate(stepRoute(step)) }) }
-                    },
-                )
-            }
-        }
+/** RF-INI-RESUMO-002: the top of the stack; the menu's actions open a screen that changes family data. */
+@Composable
+private fun NoticesCard(notices: Load<List<Notice>>, actions: HomeActions, changingFamilyData: (MfpRoute) -> Unit, locale: Locale) {
+    val stack = when (notices) {
+        Load.Failed -> return CardError(stringResource(R.string.home_notices_load_error), actions.retry)
+        Load.Loading -> return
+        is Load.Ready -> notices.value
     }
-}
-
-/** RF-INI-RESUMO-002: the top of the stack; its action opens a screen that changes family data (offline it explains). */
-private fun noticesCard(state: HomeUiState, actions: HomeActions, locale: Locale): (@Composable () -> Unit)? = when (val n = state.notices) {
-    Load.Failed -> { { CardError(stringResource(R.string.home_notices_load_error), actions.retry) } }
-    Load.Loading -> { { Placeholder(168) } }
-    is Load.Ready -> n.value.firstOrNull()?.let { top ->
-        {
-            val (title, action, route, familyData) = when (top) {
-                is Notice.FailedInviteNotice -> Quad(stringResource(R.string.home_notice_failed_invite, top.invite.invitedName), stringResource(R.string.home_notice_failed_invite_action), MfpRoute.FamilyMember(top.invite.targetMemberId), false)
-                is Notice.DraftMenu -> Quad(stringResource(R.string.home_notice_draft_menu), stringResource(R.string.home_notice_draft_menu_action), MfpRoute.Menu, true)
-                is Notice.NoMenu -> Quad(stringResource(R.string.home_notice_no_menu), stringResource(R.string.home_notice_no_menu_action), MfpRoute.Menu, true)
-            }
-            val overline = when {
-                n.value.size > 1 -> stringResource(R.string.home_notice_position, "1", "${n.value.size}")
-                top is Notice.DraftMenu -> stringResource(R.string.home_notice_menu_week, weekRange(top.weekStart, locale))
-                top is Notice.NoMenu -> stringResource(R.string.home_notice_menu_week, weekRange(top.weekStart, locale))
-                else -> null
-            }
-            MfpCard(Modifier.fillMaxWidth().testTag(HomeTags.NOTICE), variant = MfpCardVariant.Brand) {
-                overline?.let { MfpCardOverline(it, color = MfpTheme.colors.textOnBrand) }
-                MfpCardTitle(title, display = true)
-                MfpCardActions {
-                    MfpButton(action, onClick = { if (familyData && !state.online) actions.offlineAction() else actions.navigate(route) }, style = MfpButtonStyle.Secondary, onBrand = true)
-                    MfpButton(stringResource(R.string.home_dismiss), onClick = { actions.dismissNotice(top.key) }, style = MfpButtonStyle.Text, onBrand = true)
-                }
-            }
+    val top = stack.firstOrNull() ?: return
+    val (title, action, route, familyData) = when (top) {
+        is Notice.FailedInviteNotice -> Quad(stringResource(R.string.home_notice_failed_invite, top.invite.invitedName), stringResource(R.string.home_notice_failed_invite_action), MfpRoute.FamilyMember(top.invite.targetMemberId), false)
+        is Notice.DraftMenu -> Quad(stringResource(R.string.home_notice_draft_menu), stringResource(R.string.home_notice_draft_menu_action), MfpRoute.Menu, true)
+        is Notice.NoMenu -> Quad(stringResource(R.string.home_notice_no_menu), stringResource(R.string.home_notice_no_menu_action), MfpRoute.Menu, true)
+    }
+    val overline = when {
+        stack.size > 1 -> stringResource(R.string.home_notice_position, "1", "${stack.size}")
+        top is Notice.DraftMenu -> stringResource(R.string.home_notice_menu_week, weekRange(top.weekStart, locale))
+        top is Notice.NoMenu -> stringResource(R.string.home_notice_menu_week, weekRange(top.weekStart, locale))
+        else -> null
+    }
+    MfpCard(Modifier.fillMaxWidth().testTag(HomeTags.NOTICE), variant = MfpCardVariant.Brand) {
+        overline?.let { MfpCardOverline(it, color = MfpTheme.colors.textOnBrand) }
+        MfpCardTitle(title, display = true)
+        MfpCardActions {
+            MfpButton(action, onClick = { if (familyData) changingFamilyData(route) else actions.navigate(route) }, style = MfpButtonStyle.Secondary, onBrand = true)
+            MfpButton(stringResource(R.string.home_dismiss), onClick = { actions.dismissNotice(top.key) }, style = MfpButtonStyle.Text, onBrand = true)
         }
     }
 }
 
 private data class Quad(val title: String, val action: String, val route: MfpRoute, val familyData: Boolean)
-
-/** RF-INI-RESUMO-003. */
-private fun mealCard(state: HomeUiState, actions: HomeActions): (@Composable () -> Unit)? = when (val m = state.meal) {
-    Load.Failed -> { { CardError(stringResource(R.string.home_meal_load_error), actions.retry) } }
-    Load.Loading -> { { Placeholder(76) } }
-    is Load.Ready -> m.value?.let { next ->
-        {
-            val label = stringResource(mealLabel(next.meal.slot))
-            val overline = if (next.tomorrow) "$label · ${stringResource(R.string.nutrition_tomorrow)}" else label
-            MfpCard(Modifier.fillMaxWidth().testTag(HomeTags.MEAL), onClick = { actions.navigate(MfpRoute.MenuMeal(next.meal.date.toString(), next.meal.slot.wire)) }) {
-                Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
-                    MfpListItemIcon(mfpStrokeIcon("food", MfpNavGlyphs.FOOD), module = MfpModule.Alimentacao)
-                    // mfp-card__title: 4 dp below the overline.
-                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                        MfpCardOverline(stringResource(R.string.home_next_meal, overline))
-                        MfpCardTitle(next.meal.recipeName)
-                    }
-                    if (next.draft) MfpBadge(stringResource(R.string.menu_status_draft), tone = MfpTone.Warning)
-                }
-            }
-        }
-    }
-}
-
-/** RF-INI-RESUMO-004. */
-private fun workoutCard(state: HomeUiState, actions: HomeActions, locale: Locale): (@Composable () -> Unit)? = when (val w = state.workout) {
-    Load.Failed -> { { CardError(stringResource(R.string.home_workout_load_error), actions.retry) } }
-    Load.Loading -> { { Placeholder(76) } }
-    is Load.Ready -> w.value?.let { next ->
-        {
-            MfpCard(Modifier.fillMaxWidth().testTag(HomeTags.WORKOUT), onClick = { actions.navigate(MfpRoute.Workouts) }) {
-                Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
-                    MfpListItemIcon(mfpStrokeIcon("health", MfpNavGlyphs.HEALTH), module = MfpModule.Saude)
-                    // mfp-card__title: 4 dp below the overline.
-                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                        MfpCardOverline(workoutWhen(next, locale))
-                        MfpCardTitle(next.name)
-                    }
-                }
-            }
-        }
-    }
-}
 
 /** RF-INI-ATALHO-001: two per row on a phone, four from 600 dp. */
 @Composable

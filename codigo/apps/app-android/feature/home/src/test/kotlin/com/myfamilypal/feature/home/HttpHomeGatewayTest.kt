@@ -2,20 +2,25 @@ package com.myfamilypal.feature.home
 
 import com.myfamilypal.core.common.MfpResult
 import com.myfamilypal.core.config.AppConfig
+import com.myfamilypal.core.contracts.AggregateVersion
 import com.myfamilypal.core.config.Environment
 import com.myfamilypal.core.networking.ApiClient
 import com.myfamilypal.core.networking.MfpHttpClient
 import com.myfamilypal.core.networking.ReadYourWrites
 import com.myfamilypal.core.testing.FakeSessionProvider
+import com.myfamilypal.feature.home.adapters.outbound.HealthSummaryDto
 import com.myfamilypal.feature.home.adapters.outbound.HttpHomeGateway
+import com.myfamilypal.feature.home.adapters.outbound.NutritionSummaryDto
 import com.myfamilypal.feature.home.domain.FailedInvite
 import com.myfamilypal.feature.home.domain.MealSlot
+import com.myfamilypal.feature.home.domain.SummaryPeriod
+import com.myfamilypal.feature.home.domain.WorkoutState
+import com.myfamilypal.feature.home.fake.FakePanel
 import io.ktor.client.engine.mock.MockEngine
 import io.ktor.client.engine.mock.respond
 import io.ktor.http.HttpHeaders
 import io.ktor.http.HttpStatusCode
 import io.ktor.http.headersOf
-import java.time.DayOfWeek
 import java.time.LocalDate
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -27,6 +32,9 @@ import kotlinx.coroutines.test.runTest
 class HttpHomeGatewayTest {
     private val json = headersOf(HttpHeaders.ContentType, "application/json")
     private val calls = mutableListOf<String>()
+    private var workout = "done"
+    private val versions = ReadYourWrites()
+    private val period = SummaryPeriod.of(LocalDate.of(2026, 12, 8))
 
     private fun engine() = MockEngine { request ->
         val path = request.url.encodedPath
@@ -40,12 +48,10 @@ class HttpHomeGatewayTest {
                 {"date":"2026-12-08","meal":"brunch","recipeId":"R-2","recipeName":"?","servings":[],"perServing":{"kcal":1,"protein":1,"carbs":1,"fat":1}}]}}""" else """{"menu":null}"""
             "ListPendingInvites" -> """{"items":[{"inviteId":"I-ANA","type":"join","targetMemberId":"M-ANA","invitedName":"Ana","state":"expired","expiresAt":"2026-12-01T00:00:00Z"},
                 {"inviteId":"I-BIA","type":"join","targetMemberId":"M-BIA","invitedName":"Bia","state":"open","expiresAt":"2026-12-20T00:00:00Z"}]}"""
-            "GetWorkoutPlan" -> """{"active":{"planId":"P-1","name":"Plano","model":"weekly","days":[{"weekday":"wed","workoutId":"W-A","time":"18:00"},{"weekday":"thu","workoutId":null}]},
-                "next":{"weekday":"wed","workoutId":"W-A","workoutName":"Treino A — Peito e tríceps"}}"""
-            "ListFamilyMembers" -> """{"items":[{"memberId":"M-GUI","displayName":"G","kind":"adult","status":"active"},{"memberId":"M-ANA","displayName":"Ana","kind":"adult","status":"pending"},
-                {"memberId":"M-OLD","displayName":"Old","kind":"adult","status":"removed"}]}"""
-            "SearchRecipes" -> """{"items":[{"recipeId":"R-1"},{"recipeId":"R-2"}],"nextToken":null}"""
-            "ListWorkouts" -> """{"items":[{"workoutId":"W-A"}],"nextToken":"x"}"""
+            "ListFamilyMembers" -> if (q["nextToken"] == null) """{"items":[{"memberId":"M-GUI","displayName":"G","kind":"adult","status":"active"},{"memberId":"M-ANA","displayName":"Ana","kind":"adult","status":"pending"},
+                {"memberId":"M-PET","displayName":"Rex","kind":"pet","status":"active"}],"nextToken":"t-2"}""" else """{"items":[{"memberId":"M-LIA","displayName":"Lia","kind":"dependent","status":"active"}],"nextToken":null}"""
+            "GetHomeNutritionSummary" -> NUTRITION
+            "GetHomeHealthSummary" -> HEALTH.replace("STATE", workout)
             else -> return@MockEngine respond("""{"title":"Not found","status":404}""", HttpStatusCode.NotFound, json)
         }
         respond(body, HttpStatusCode.OK, json)
@@ -53,7 +59,7 @@ class HttpHomeGatewayTest {
 
     private fun gateway() = HttpHomeGateway(
         ApiClient(MfpHttpClient.create(AppConfig(Environment.Dev, "https://dev.my-family-pal.com", "test", debug = true), FakeSessionProvider(), engine(), timeZone = { "America/Sao_Paulo" })),
-        ReadYourWrites(),
+        versions,
     )
 
     private fun <T> MfpResult<T>.ok(): T = (this as MfpResult.Success).value
@@ -71,14 +77,8 @@ class HttpHomeGatewayTest {
 
         assertEquals(listOf(FailedInvite("I-ANA", "Ana", "M-ANA")), g.failedInvites("F-1").ok())
 
-        val plan = g.workoutPlan("F-1", "M-GUI").ok()!!
-        assertEquals(DayOfWeek.WEDNESDAY, plan.next!!.weekday)
-        assertEquals("Treino A — Peito e tríceps", plan.next!!.workoutName)
-        assertEquals("18:00", plan.days.first { it.weekday == DayOfWeek.WEDNESDAY }.time)
-
-        assertEquals(1, g.otherMembers("F-1", "M-GUI").ok())
-        assertEquals(2, g.recipes("F-1").ok())
-        assertEquals(1, g.ownWorkouts("F-1", "M-GUI").ok())
+        // Every page of the members; a kind this version does not know is left out.
+        assertEquals(listOf("M-GUI", "M-ANA", "M-LIA"), g.members("F-1").ok().map { it.memberId })
         assertNull(g.ownConversations().ok()) // INI-P-10
 
         assertEquals(
@@ -87,10 +87,8 @@ class HttpHomeGatewayTest {
                 "/api/nutrition/v1/queries/GetWeeklyMenu?familyId=F-1&weekStart=2026-12-07",
                 "/api/nutrition/v1/queries/GetWeeklyMenu?familyId=F-1&weekStart=2026-12-14",
                 "/api/family/v1/queries/ListPendingInvites?familyId=F-1",
-                "/api/health/v1/queries/GetWorkoutPlan?familyId=F-1&memberId=M-GUI",
-                "/api/family/v1/queries/ListFamilyMembers?familyId=F-1&limit=10",
-                "/api/nutrition/v1/queries/SearchRecipes?familyId=F-1",
-                "/api/health/v1/queries/ListWorkouts?familyId=F-1&limit=1&memberId=M-GUI",
+                "/api/family/v1/queries/ListFamilyMembers?familyId=F-1&limit=100",
+                "/api/family/v1/queries/ListFamilyMembers?familyId=F-1&limit=100&nextToken=t-2",
             ),
             calls,
         )
@@ -100,5 +98,50 @@ class HttpHomeGatewayTest {
         val g = gateway()
         assertIs<MfpResult.Failure>(g.weekMenu("F-DOWN", LocalDate.of(2026, 12, 7)))
         assertIs<MfpResult.Success<*>>(g.myContext())
+    }
+
+    @Test fun `RF-INI-PAINEL-002 o resumo de Alimentação pelo contrato`() = runTest {
+        val s = gateway().nutritionSummary("F-1", period).ok()
+        assertEquals(listOf("/api/nutrition/v1/queries/GetHomeNutritionSummary?date=2026-12-08&familyId=F-1&from=2026-09-08"), calls)
+        val member = s.members.single()
+        assertEquals(1240.5, member.today.consumedKcal)
+        assertNull(member.today.targetKcal)
+        assertEquals(210.0, member.today.carbs.targetG)
+        assertEquals(listOf(MealSlot.Breakfast, MealSlot.Dinner), member.days.single().plannedMeals)
+        assertEquals(4, s.setup.recipesReady)
+    }
+
+    @Test fun `RF-INI-PAINEL-004 o resumo de Saúde pelo contrato, em cada situação do treino`() = runTest {
+        val states = mapOf("no_plan" to WorkoutState.NoPlan, "rest" to WorkoutState.Rest, "scheduled" to WorkoutState.Scheduled, "in_progress" to WorkoutState.InProgress, "done" to WorkoutState.Done)
+        for ((wire, state) in states) {
+            workout = wire
+            val s = gateway().healthSummary("F-1", period).ok()
+            assertEquals(state, s.members.single().today.state)
+            assertEquals(60, s.members.single().topGoal?.percentComplete)
+            assertEquals(2, s.setup.workouts)
+        }
+    }
+
+    @Test fun `ADR-0078 o resumo de Saúde espera o que esta sessão gravou na Saúde`() = runTest {
+        versions.record(listOf(AggregateVersion("goal/G-1", 3), AggregateVersion("F-1", 9)))
+        gateway().healthSummary("F-1", period).ok()
+        assertEquals(listOf("/api/health/v1/queries/GetHomeHealthSummary?date=2026-12-08&familyId=F-1&from=2026-09-08&versions=goal/G-1:3"), calls)
+    }
+
+    @Test fun `RF-INI-RESUMO-007 C03 o que o aparelho guarda volta igual`() {
+        val panel = FakePanel()
+        assertEquals(panel.nutrition(period), NutritionSummaryDto.of(panel.nutrition(period)).toDomain())
+        assertEquals(panel.health(period), HealthSummaryDto.of(panel.health(period)).toDomain())
+    }
+
+    private companion object {
+        const val NUTRITION = """{"date":"2026-12-08","from":"2026-09-08","members":[{"memberId":"M-1",
+            "today":{"consumedKcal":1240.5,"targetKcal":null,"carbs":{"consumedG":120.5,"targetG":210},"protein":{"consumedG":80,"targetG":null},"fat":{"consumedG":40,"targetG":70}},
+            "days":[{"date":"2026-12-08","plannedMeals":["breakfast","dinner"],"loggedMeals":["breakfast"],"mealsComplete":false}]}],
+            "setup":{"adultsWithTargets":1,"adults":2,"recipesReady":4,"recipesRequired":7,"everHadMenu":true,"loggedAnyMeal":false}}"""
+        const val HEALTH = """{"date":"2026-12-08","from":"2026-09-08","members":[{"memberId":"M-1",
+            "today":{"state":"STATE","workoutId":null,"workoutName":null,"time":"18:00","sessionId":null},
+            "days":[{"date":"2026-12-08","sessions":1,"workoutRequired":true,"workoutComplete":true}],"topGoal":{"goalId":"G-1","title":"Chegar a 80 kg","percentComplete":60},"activeGoals":1}],
+            "setup":{"workouts":2,"hasPlan":true,"everHadGoal":true,"hasProgress":false}}"""
     }
 }

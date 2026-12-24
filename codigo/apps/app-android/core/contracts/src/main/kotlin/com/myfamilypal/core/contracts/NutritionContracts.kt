@@ -314,6 +314,7 @@ object NutritionContracts {
     val deleteRecipe = c("DeleteRecipe")
 
     val getWeeklyMenu = q("GetWeeklyMenu")
+    val getHomeNutritionSummary = q("GetHomeNutritionSummary")
     val generateWeeklyMenu = c("GenerateWeeklyMenu")
     val updateMenuMeal = c("UpdateMenuMeal")
     val approveWeeklyMenu = c("ApproveWeeklyMenu")
