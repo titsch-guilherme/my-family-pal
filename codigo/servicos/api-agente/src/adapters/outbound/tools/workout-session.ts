@@ -91,7 +91,12 @@ const findWorkout = async (read: Read, { member, workout }: ToolContext, args: A
   return session ? { at: 'service', memberId, session } : { at: 'nowhere', memberId };
 };
 
-const hasChanged = ({ panel, session }: Extract<Found, { at: 'service' }>): boolean => panel !== undefined && panel.revision !== session.revision;
+/** Revision of the session after the set logged by a request. The context is one for each request. */
+const ownRevision = new WeakMap<ToolContext, number>();
+
+/** By someone else: "fiz 10, terminei" logs the set and then finishes, and the set it logged is no reason to stop. */
+const hasChanged = ({ panel, session }: Extract<Found, { at: 'service' }>, context: ToolContext): boolean =>
+  panel !== undefined && (ownRevision.get(context) ?? panel.revision) !== session.revision;
 
 interface Exercise {
   readonly name: string;
@@ -249,7 +254,7 @@ const logSet: Build = async (read, context, args, services) => {
   alreadyLogged.add(context);
   const found = await findWorkout(read, context, args);
   if (found.at === 'nowhere') return NO_WORKOUT;
-  if (found.at === 'service' && hasChanged(found)) return STALE;
+  if (found.at === 'service' && hasChanged(found, context)) return STALE;
   if (Number(args.loadKg ?? 0) > MAX_LOAD_KG) return { state: 'rejected', reason: 'The load is above the limit, and nothing was logged. The app already says it.', notices: [loadLimit(numberLabel(MAX_LOAD_KG, locale))] };
   if (found.at === 'device') return logOnDevice(found.panel, args, context);
 
@@ -288,6 +293,7 @@ const logSet: Build = async (read, context, args, services) => {
       if (answer.state === 'refused' && (answer.status === 404 || answer.status === 409)) return STALE;
       const outcome = outcomeOf(answer);
       if (outcome.state !== 'ok') return outcome;
+      ownRevision.set(context, (outcome.result as { readonly result: Pick<Session, 'revision'> }).result.revision);
       return {
         state: 'done',
         card: { type: 'result_card', domain: 'health', title, meta, ...whose },
@@ -406,7 +412,7 @@ const finishing = async (read: Read, context: ToolContext, args: Args): Promise<
     };
   }
   const { session, memberId } = found;
-  if (hasChanged(found)) return { refused: STALE };
+  if (hasChanged(found, context)) return { refused: STALE };
   const done = countSets(session.exercises, doneIn);
   if (done.sets === 0) return { refused: rejected('No set was logged, so this workout cannot be saved. It can go on, or be discarded.') };
   const whose = await targetOf(read, context, memberId);
@@ -453,7 +459,7 @@ const discard = async (...[read, context, args]: Parameters<Build>): Promise<Too
   const { locale, member } = context;
   const found = await findWorkout(read, context, args);
   if (found.at === 'nowhere') return NO_WORKOUT;
-  if (found.at === 'service' && hasChanged(found)) return STALE;
+  if (found.at === 'service' && hasChanged(found, context)) return STALE;
   const whose = found.at === 'service' ? await targetOf(read, context, found.memberId) : found.panel.target ? { target: found.panel.target } : {};
   if (isRefusal(whose)) return outcomeOf(whose);
   const name = found.at === 'service' ? nameOf(found.session, locale) : found.panel.workoutName;

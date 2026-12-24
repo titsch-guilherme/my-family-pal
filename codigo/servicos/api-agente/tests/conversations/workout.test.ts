@@ -365,6 +365,24 @@ describe('finishing and discarding', () => {
     expect((await world.read(conversationOf(events), guilherme)).messages[1].parts[1]).toMatchObject({ kind: 'workout_summary', stats: [{}, {}, { value: '1' }] });
   });
 
+  it.each([
+    ['finish_workout_session', 'assistant.workout.confirm.finish'],
+    ['discard_workout_session', 'assistant.workout.confirm.discard'],
+  ])('the set logged by the same request does not stop %s', async (tool, titleKey) => {
+    model.add(call('log_workout_set', { reps: 10 }), call(tool));
+    const { events } = await say1('fiz 10 e chega por hoje', panel());
+    expect(partsOf(events)).toMatchObject([{ type: 'result_card', title: 'Série 1 registrada' }, { type: 'confirmation', titleKey }]);
+  });
+
+  it('is saved right after its last set, in the same request', async () => {
+    await logOnScreen({ exerciseIndex: 0, setIndex: 0, reps: 10, loadKg: 30 });
+    await logOnScreen({ exerciseIndex: 0, setIndex: 1, reps: 10, loadKg: 30 });
+    model.add(call('log_workout_set', { reps: 8 }), call('finish_workout_session'), say('Treino salvo.'));
+    const { events } = await say1('fiz 8, terminei', panel({ revision: 3, exerciseIndex: 1, setCount: 1, suggestedReps: 8 }));
+    expect(partsOf(events)).toMatchObject([{ type: 'result_card' }, { kind: 'workout_summary', stats: [{}, {}, { value: '3' }] }]);
+    expect((await session()).status).toBe('completed');
+  });
+
   it('without any set, only offers to discard', async () => {
     model.add(call('finish_workout_session'), say('Nada foi registrado.'));
     await say1('terminei', panel());
@@ -441,7 +459,12 @@ describe('pain', () => {
     expect(await notices('my shoulder hurts', panel())).toEqual(['assistant.workout.pain']);
     expect(await notices('fiz 10 sem dor nenhuma', panel())).toEqual([]);
     expect(await notices('fiz 2 séries', panel())).toEqual([]);
+    expect(await notices('sem dor, nem tontura', panel())).toEqual([]);
     expect(await notices('dor no peito', panel())).toEqual(['assistant.safety.emergency']);
     expect(await notices('o que é bom para dor no ombro?')).toEqual([]);
+  });
+
+  it.each(['me sinto mal', 'passei mal', 'não estou bem', 'acho que machucou meu ombro', 'fiz 10 sem peso, dor no ombro', 'no, sharp pain in my knee', "I don't feel well", 'pulled my hamstring'])('reads "%s"', async (text) => {
+    expect(await notices(text, panel())).toEqual(['assistant.workout.pain']);
   });
 });
