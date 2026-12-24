@@ -1,6 +1,6 @@
 {
   "modulo": "05-backoffice",
-  "atualizado": "2026-12-24T02:37:52",
+  "atualizado": "2026-12-24T02:39:18",
   "itens": {
     "MOD:05-backoffice": {
       "tipo": "MOD",
@@ -408,14 +408,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "2f088e8c49ea49e9"
+        },
+        {
+          "rodada": "2026-12-24-r12",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "61d56dd08e95457f"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r01",
-      "data": "2026-12-13",
+      "rodada": "2026-12-24-r12",
+      "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "2f088e8c49ea49e9"
+      "hash": "61d56dd08e95457f"
     },
     "RF:RF-BKO-ACESSO-007": {
       "tipo": "RF",
@@ -2099,17 +2107,26 @@
           "hash": "67f51870e9ced59d",
           "hash_anterior": "a4ef80a1cd5db0e5",
           "feedback": "correção mecânica (DEC-054: correção mecânica; o app não guarda gênero e vale o texto do catálogo (DIV-017)); DIV-514"
+        },
+        {
+          "rodada": "2026-12-24-r12",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "2f37f25374771332"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r02",
-      "data": "2026-12-13",
+      "rodada": "2026-12-24-r12",
+      "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "67f51870e9ced59d",
+      "hash": "2f37f25374771332",
       "rfs_hash": {
-        "RF-BKO-ACESSO-006": "2f088e8c49ea49e9",
+        "RF-BKO-ACESSO-006": "61d56dd08e95457f",
         "RF-BKO-ACESSO-007": "2057be0c627a7431",
+        "RF-BKO-ACESSO-008": "8906e5e0a2f3d646",
         "RF-BKO-MCP-007": "0525737c5ad81810"
       }
     },
@@ -3808,14 +3825,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "585e871cb8ea5773"
+        },
+        {
+          "rodada": "2026-12-24-r12",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "b0e8a6211dc3fc14"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-22-r07",
-      "data": "2026-12-22",
+      "rodada": "2026-12-24-r12",
+      "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "585e871cb8ea5773"
+      "hash": "b0e8a6211dc3fc14"
     },
     "CT:RF-BKO-MCPMEM-001": {
       "tipo": "CT",
@@ -4085,7 +4110,15 @@
       "rodada": "2026-12-24-r12",
       "gerada_em": "2026-12-24T02:37:41",
       "itens": 191,
-      "registrada_em": null
+      "registrada_em": "2026-12-24T02:39:18",
+      "revisor": "Guilherme",
+      "aprovados": 3,
+      "rejeitados": 0,
+      "pendentes": 0,
+      "propagado": {
+        "em": "2026-12-24T02:39:18",
+        "confirmado_por": "Guilherme, thread Implementar o módulo do backoffice, 2026-12-24 02:38 UTC"
+      }
     }
   ],
   "auditorias": [

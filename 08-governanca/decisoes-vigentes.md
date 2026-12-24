@@ -12,7 +12,7 @@ atualizado: 2026-12-24
 O texto completo de cada DEC está no [registro](atas-e-decisoes/decisoes-de-implementacao.md); as que deixaram de valer, no [arquivo](atas-e-decisoes/arquivo/decisoes-arquivadas.md).
 Decisões adiadas (ainda sem decisão) ficam em [`09-memoria-multi-sessao/decisoes-adiadas.md`](../09-memoria-multi-sessao/decisoes-adiadas.md) e perguntas em [`backlog/perguntas-em-aberto.md`](backlog/perguntas-em-aberto.md).
 
-## Decisões de implementação perenes (280)
+## Decisões de implementação perenes (281)
 
 | ID | Decisão | Onde vale |
 |---|---|---|
@@ -292,6 +292,7 @@ Decisões adiadas (ainda sem decisão) ficam em [`09-memoria-multi-sessao/deciso
 | DEC-1017 | O bloqueio por senha errada é o do próprio Cognito. | `RN-BKO-ACESSO-009`; `AdminGetMyOperator`, `AdminListOperators` |
 | DEC-1018 | Convidar de novo o e-mail de um operador desativado o reativa. | `RF-BKO-ACESSO-006`; `AdminInviteOperator`; `servico-backoffice` |
 | DEC-1201 | O painel leva o operador ao login gerenciado e não repete as mensagens dele. | `RF-BKO-ACESSO-001`; tela `backoffice/Entrar`; `web-admin-app` |
+| DEC-1202 | A tela Operadores pede tudo o que o serviço exige e confirma num diálogo. | tela `backoffice/Operadores`; `RF-BKO-ACESSO-006` C02; catálogo de textos (`opsTeam`) |
 | DEC-1040 | O aviso de cookies da landing não cobre a chamada principal. No computador (janela a partir de 840 px), vai para o canto inferior direito, sobre a ilustração. No celular e em… | DIV-176; RF-LND-COOKIES-001 C02; `ConsentBanner`; telas da landing com o estado `consentimento`; fluxo… |
 | DEC-1041 | O aviso de cookies fica no canto direito também nas páginas com a ação principal à direita. | DEC-1040; RF-LND-COOKIES-001; `Landing404`, `LandingExcluirConta`, `LandingListaDeEspera`, `ConviteWeb`;… |
 | DEC-1185 | A marcação "No cardápio" é um registro da família à parte do alimento | `CMD-SetFoodMenuMeals`, `QRY-GetFood`, `QRY-GetWeeklyMenu`, `QRY-GetFoodDiary`; RF-ALI-ALIMENTO-019; RN-ALI-ALIMENTO-021 |
