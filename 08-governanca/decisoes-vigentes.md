@@ -306,7 +306,7 @@ Decisões adiadas (ainda sem decisão) ficam em [`09-memoria-multi-sessao/deciso
 | DEC-1247 | O módulo 08 inclui estrelas, recompensas, acompanhamento de hábito e cronômetro | `01-requisitos-funcionais/08-tarefas-e-calendario`; INI-P-14; ADR-0090 |
 | DEC-1248 | Rodada r03 do módulo 08 aprovada inteira: | `01-requisitos-funcionais/08-tarefas-e-calendario`; ADR-0071; ADR-0078; ADR-0086 a ADR-0090 |
 
-## Decisões de implementação temporárias abertas (67)
+## Decisões de implementação temporárias abertas (68)
 
 Saem para o arquivo quando o gatilho é atingido (`decisoes.py arquivar`).
 
@@ -379,6 +379,7 @@ Saem para o arquivo quando o gatilho é atingido (`decisoes.py arquivar`).
 | DEC-1012 | o domínio próprio `auth.admin` | O pool dos operadores começa só em dev e com o domínio de prefixo do Cognito |
 | DEC-1014 | `RF-BKO-AUDIT-003` | A trilha do backoffice começa numa tabela da conta do ambiente |
 | DEC-1019 | o código dos RFs citados entrar com as provas | Exceção do portão de código só para o PR 437 (pacote do módulo 05). |
+| DEC-1153 | a validação nativa do RF-SAU-EXECUCAO-009 | Exceção à DEC-933 só para o PR 488 (sair da execução do treino no web). O PR entra na `main` com o portão de código e o passo `validacao.py… |
 
 ## ADRs aprovados e propostos (85)
 
