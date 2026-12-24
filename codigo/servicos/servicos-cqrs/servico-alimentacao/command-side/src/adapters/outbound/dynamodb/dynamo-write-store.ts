@@ -4,7 +4,7 @@ import type { RecordKind } from '../../../domain/events.ts';
 import { ConcurrentUpdateError, type BaseCatalog, type Commit, type StoredRecord, type WriteStore } from '../../../ports/write-store.ts';
 import { toCloudEvent, toOutboxItem } from '../outbox/cloud-event.ts';
 import type { DocumentClientLike } from './document-client.ts';
-import { idempotencyItem } from './dynamo-idempotency-store.ts';
+import { idempotencyPut } from './dynamo-idempotency-store.ts';
 
 // Table `mfp-<env>-servico-alimentacao-write` (ADR-0020, 04-dados §3 "Chaves e isolamento por família"):
 //   FAMILY#<familyId>     <KIND>#<id>     record of one aggregate (food, ...); `version` = optimistic concurrency
@@ -94,17 +94,7 @@ export class DynamoWriteStore implements WriteStore {
     }
     const stateCount = transactItems.length;
     for (const event of commit.events) transactItems.push({ Put: { TableName, Item: toOutboxItem(toCloudEvent(event, commit.meta), now) } });
-    if (commit.idempotency) {
-      transactItems.push({
-        Put: {
-          TableName,
-          Item: idempotencyItem(commit.idempotency),
-          // An expired key may still be in the table (DynamoDB TTL deletes late): the read ignores it, so the write takes it over.
-          ConditionExpression: 'attribute_not_exists(PK) OR expiresAt <= :nowSeconds',
-          ExpressionAttributeValues: { ':nowSeconds': Math.floor(now.getTime() / 1000) },
-        },
-      });
-    }
+    if (commit.idempotency) transactItems.push(idempotencyPut(TableName, commit.idempotency, now));
     const idempotencyIndex = commit.idempotency ? transactItems.length - 1 : -1;
     try {
       await this.#client.send(new TransactWriteCommand({ TransactItems: transactItems }));

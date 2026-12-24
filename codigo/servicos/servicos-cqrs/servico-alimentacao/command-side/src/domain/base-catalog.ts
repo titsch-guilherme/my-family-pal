@@ -12,6 +12,7 @@ import {
   checkNutrients,
   checkPer100,
   cleanText,
+  round1,
   scaleNutrients,
   servingToPer100,
   type FoodState,
@@ -39,8 +40,8 @@ export interface StoredBaseItem {
   readonly item: BaseItem;
   /** An item no operator has touched is in version 1. */
   readonly version: number;
-  /** Hash of the load's artifact: the load rewrites an item without a new version, and a write must notice it. */
-  readonly itemHash?: string | undefined;
+  /** Version of the load that wrote the item last: a load makes no new version of the item, and a write must notice it. */
+  readonly loadVersion?: string | undefined;
 }
 
 export interface BaseItemChanges {
@@ -94,6 +95,14 @@ const invalid = (code: string, message: string): never => {
   throw new DomainError(code, message);
 };
 
+const MACROS = ['kcal', 'proteinG', 'carbsG', 'fatG'] as const;
+
+/** The load keeps more decimals than the operators see: a value sent back as it was shown is not a change. */
+const keepUnchanged = (stored: Macros, given: Macros): Macros => {
+  const value = (macro: (typeof MACROS)[number]) => (round1(stored[macro]) === given[macro] ? stored[macro] : given[macro]);
+  return { kcal: value('kcal'), proteinG: value('proteinG'), carbsG: value('carbsG'), fatG: value('fatG') };
+};
+
 /** The values given for 100 g (or mL) or for the label's serving, as the item keeps them: per 100. */
 const valuesPer100 = (item: BaseItem, changes: BaseItemChanges): Pick<BaseItem, 'per100' | 'nutrientsPer100'> => {
   const perServing = changes.basis?.kind === 'perServing';
@@ -101,12 +110,10 @@ const valuesPer100 = (item: BaseItem, changes: BaseItemChanges): Pick<BaseItem, 
   if (perServing && !(serving > 0)) invalid('invalid-serving', 'The label serving must be greater than 0.');
   const { values, nutrients } = changes;
   return {
-    per100: values ? checkPer100(perServing ? servingToPer100(values, serving) : values) : item.per100,
+    per100: values ? keepUnchanged(item.per100, checkPer100(perServing ? servingToPer100(values, serving) : values)) : item.per100,
     nutrientsPer100: nutrients ? checkNutrients(perServing ? scaleNutrients(nutrients, 100 / serving) : nutrients) : item.nutrientsPer100,
   };
 };
-
-const MACROS = ['kcal', 'proteinG', 'carbsG', 'fatG'] as const;
 
 /** What a person sees change: one entry per field, one per value. */
 export function differences(before: BaseItem, after: BaseItem): FieldChange[] {
@@ -115,7 +122,7 @@ export function differences(before: BaseItem, after: BaseItem): FieldChange[] {
     if (JSON.stringify(a ?? null) !== JSON.stringify(b ?? null)) out.push({ field, before: a ?? null, after: b ?? null });
   };
   for (const field of ['name', 'brand', 'barcode', 'state', 'category'] as const) compare(field, before[field], after[field]);
-  for (const macro of MACROS) compare(`values.${macro}`, before.per100[macro], after.per100[macro]);
+  for (const macro of MACROS) compare(`values.${macro}`, round1(before.per100[macro]), round1(after.per100[macro]));
   for (const id of [...new Set([...Object.keys(before.nutrientsPer100), ...Object.keys(after.nutrientsPer100)])].sort()) {
     compare(`nutrients.${id}`, before.nutrientsPer100[id], after.nutrientsPer100[id]);
   }
