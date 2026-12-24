@@ -1811,6 +1811,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "74439a8f2dce622a"
+        },
+        {
+          "rodada": "2026-12-24-r40",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: correção mecânica; os dados do módulo 08 vêm das telas aprovadas (DEC-1250, DEC-1251)",
+          "divergencias": [
+            "DIV-1244"
+          ],
+          "hash": "d4e92bf06f0eddaa",
+          "hash_anterior": "74439a8f2dce622a",
+          "feedback": "correção mecânica (DEC-054: correção mecânica; os dados do módulo 08 vêm das telas aprovadas (DEC-1250, DEC-1251)); DIV-1244"
         }
       ],
       "decisao": "aprovado",
@@ -1818,7 +1832,7 @@
       "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "74439a8f2dce622a"
+      "hash": "d4e92bf06f0eddaa"
     },
     "ADR:ADR-0060": {
       "tipo": "ADR",
@@ -4443,23 +4457,23 @@
     },
     {
       "data": "2026-12-24",
-      "gerado_em": "2026-12-24T11:11:03",
-      "total_rf": 62,
-      "prontos": 54,
-      "percentual": 87.1,
-      "bloqueios": 2,
+      "gerado_em": "2026-12-24T13:02:18",
+      "total_rf": 63,
+      "prontos": 63,
+      "percentual": 100.0,
+      "bloqueios": 0,
       "arquivo": "2026-12-24-auditoria.html",
       "aprovados": {
         "MOD": 1,
         "PQ": 13,
-        "RF": 61,
+        "RF": 63,
         "CAP": 9,
-        "ART": 0,
-        "CT": 62,
-        "TELA": 8,
+        "ART": 2,
+        "CT": 63,
+        "TELA": 9,
         "FLUXO": 3,
         "COMP": 17,
-        "ADR": 13
+        "ADR": 14
       }
     }
   ]
