@@ -1,4 +1,4 @@
-// The health data of a member for the operators (RF-BKO-VISAO-004, RF-BKO-API-009, ADR-0061): two functions in the health
+// The health data of a member for the operators (RF-BKO-API-009, ADR-0061): two functions in the health
 // service, with the least access to its tables. The ones of nutrition are in nutrition-management.test.ts. Needs the service bundles, as the environment synth does.
 import { App } from 'aws-cdk-lib';
 import { Template } from 'aws-cdk-lib/assertions';
