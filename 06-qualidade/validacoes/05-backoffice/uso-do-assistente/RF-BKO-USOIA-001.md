@@ -56,7 +56,6 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 `Onde`: `CI <workflow>`, `Local <dispositivo/perfil>`, `dev` ou `prod`. `Registro e evidência`: link do run da CI ou do PR com os anexos (ADR-0036 §7). Execuções antigas ficam; a nova entra embaixo.
 
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
-| E3 | 2026-12-24 | `d8cd22172` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#628; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
 |---|---|---|---|---|---|
 | E1 | 2026-12-24 | `d4caee5e3` | Local (Vitest e Chromium) | passou | PR titsch-guilherme/my-family-pal#517; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
 | E3 | 2026-12-24 | `d8cd22172` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#628; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
