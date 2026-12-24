@@ -11,6 +11,7 @@ import { noticeText, pathOf, statusText } from './labels.ts';
 import { PhotoThumb } from './PhotoThumb.tsx';
 import { ProposalView } from './ProposalView.tsx';
 import { t } from './texts.ts';
+import { ViewCardView } from './ViewCardView.tsx';
 
 const DOMAIN_ICON: Readonly<Record<ResultCardPart['domain'], string>> = {
   health: 'M3 12h4l2-6 4 12 2-6h6',
@@ -211,6 +212,10 @@ function AssistantMessage({ message, conversation: { deciding, notUndone }, onCh
       case 'notice':
         close();
         blocks.push(<Notice key={`notice-${index}`} part={part} onRetry={retryOf(part)} />);
+        break;
+      case 'view_card':
+        close();
+        blocks.push(<ViewCardView key={`view-${index}`} part={part} />);
         break;
       case 'proposal': {
         close();
