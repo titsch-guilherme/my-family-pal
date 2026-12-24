@@ -60,6 +60,7 @@ jobs:
           - apps/web-app/modules/menu
           - apps/web-app/modules/onboarding
           - apps/web-app/modules/recipes
+          - apps/web-app/modules/tasks
           - apps/web-app/modules/workouts
           - pacotes/ui-web
           - pacotes/web-auth
