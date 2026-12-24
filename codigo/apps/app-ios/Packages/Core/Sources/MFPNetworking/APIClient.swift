@@ -107,6 +107,7 @@ public struct APIClient: Sendable {
             let contentType = response.value(forHTTPHeaderField: "Content-Type") ?? ""
             if contentType.contains("application/problem+json"),
                let problem = try? decoder.decode(ProblemDetails.self, from: data) {
+                for middleware in middlewares { await middleware.refused(status: response.statusCode, problem: problem) }
                 throw APIError.problem(problem)
             }
             throw APIError.unexpectedStatus(response.statusCode)

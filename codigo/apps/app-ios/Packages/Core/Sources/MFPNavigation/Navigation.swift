@@ -10,6 +10,8 @@ public enum Route: Hashable, Sendable {
     case home
     /// Intro and login (RF-IDF-AUTH-002/-003), first screen without a session.
     case intro
+    /// "Sua conta está bloqueada" (RF-IDF-AUTH-012), in place of the whole app; leaves only to the intro.
+    case accountBlocked
     /// Destination after login (RF-IDF-AUTH-005): decides terms, create family or home.
     case accountStart
     case accountTerms

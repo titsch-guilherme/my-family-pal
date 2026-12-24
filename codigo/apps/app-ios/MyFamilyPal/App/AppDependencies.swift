@@ -87,11 +87,17 @@ final class AppDependencies {
         // Último estado de cada tela no aparelho (SwiftData, ADR-0038; RF-APP-DADOS-001); apagado ao sair da conta.
         let cache: any CacheStore = (try? SwiftDataCacheStore.make()) ?? InMemoryCacheStore()
         let cleanup = SignOutCleanup()
-        let session = AppSession(inner: inner) {
+        let session = AppSession(inner: inner, onSignOut: {
             await cache.removeAll()
             await cleanup.workouts?.signedOut()
             await router.sessionEnded()
-        }
+        }, onBlocked: {
+            // Several requests can be refused at once; the first one does it all.
+            guard await router.entry != .accountBlocked else { return }
+            await router.sessionBlocked()
+            await cache.removeAll()
+            await cleanup.workouts?.accountBlocked()
+        })
         self.config = config
         self.session = session
         // Redaction at the source before any adapter (ADR-0014); Firebase goes behind the port (PQ-088).

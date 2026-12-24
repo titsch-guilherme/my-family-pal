@@ -97,15 +97,22 @@ public final class AppRouter: Navigator {
     public func showsBar(form: NavigationForm, keyboardOpen: Bool) -> Bool { form == .bar && atRoot && !keyboardOpen }
 
     public func go(to route: Route) {
+        // Blocked account: links and screens still finishing their work do not take its screen away.
+        if entry == .accountBlocked, route != .intro { return }
         launched = true
         switch route {
-        case .intro, .accountStart, .accountTerms, .familyCreate:
+        case .intro, .accountBlocked, .accountStart, .accountTerms, .familyCreate:
             entry = route
             showingAccount = false
             // The main area is left behind (signed out, or no family any more): its stacks pointed at screens of the
             // previous family and must not come back when the person enters again.
             familyPath = []
             selectedTab = .home
+            if route == .accountBlocked {
+                pendingInviteToken = nil
+                showingMore = false
+                showingNavigationSettings = false
+            }
             return
         case .invite(let token):
             pendingInviteToken = token
@@ -165,11 +172,16 @@ public final class AppRouter: Navigator {
     /// Sessão encerrada (sair, excluir conta): volta à introdução; um convite aberto continua na frente.
     /// As preferências são de cada membro (RN-APP-NAV-013): a sessão encerrada as esquece no aparelho, para quem entrar
     /// depois não herdar as de outro membro (DEC-034); elas continuam no serviço.
-    public func sessionEnded() {
+    public func sessionEnded() { leaveSession(to: .intro) }
+
+    /// The account is blocked (RF-IDF-AUTH-012): its screen takes the place of everything, also of an open invite.
+    public func sessionBlocked() { leaveSession(to: .accountBlocked) }
+
+    private func leaveSession(to route: Route) {
         familyPath = []
         preferences.configure(nil, member: nil)
         DestinationMember.shared.memberId = nil
         DestinationBadges.shared.clearAll()
-        go(to: .intro)
+        go(to: route)
     }
 }

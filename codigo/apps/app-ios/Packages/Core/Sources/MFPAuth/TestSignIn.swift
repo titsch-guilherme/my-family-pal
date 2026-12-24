@@ -39,7 +39,7 @@ public struct ToggledTestSignIn: TestSignIn {
 
 /// `InitiateAuth` of the Cognito API, for E2E test accounts: public call, no AWS credentials. Tokens issued here are
 /// refreshed here too. `nil` for every refusal (wrong password, unknown e-mail, toggle off, challenge); throws without
-/// network.
+/// network, and `AccountBlockedError` for a blocked account, which Cognito only tells after the right password.
 public protocol PasswordAuthAPI: Sendable {
     func signIn(email: String, password: String) async throws -> TokenResponse?
     func refresh(refreshToken: String) async throws -> TokenResponse?
@@ -72,7 +72,10 @@ public struct HTTPPasswordAuthAPI: PasswordAuthAPI {
         request.setValue("AWSCognitoIdentityProviderService.InitiateAuth", forHTTPHeaderField: "X-Amz-Target")
         request.httpBody = try JSONSerialization.data(withJSONObject: ["AuthFlow": flow, "ClientId": clientId, "AuthParameters": parameters])
         let (data, response) = try await session.data(for: request)
-        guard let status = (response as? HTTPURLResponse)?.statusCode, (200..<300).contains(status) else { return nil }
+        guard let status = (response as? HTTPURLResponse)?.statusCode, (200..<300).contains(status) else {
+            if AccountBlockedError.isRefusal(String(decoding: data, as: UTF8.self)) { throw AccountBlockedError() }
+            return nil
+        }
         return Self.parse(data)
     }
 

@@ -49,18 +49,27 @@ public actor FakeSessionProvider: SessionProvider {
     public private(set) var session: Session?
     public var nextSignIn: SignInOutcome = .success
     public private(set) var signOuts = 0
+    private var blocked = false
 
     public init(signedIn: Bool = true) { session = signedIn ? Session(userId: "user-1", name: "Guilherme Silva", email: "guilherme@example.test") : nil }
 
     public func setNextSignIn(_ outcome: SignInOutcome) { nextSignIn = outcome }
     public func accessToken() async -> String? { session == nil ? nil : "test-token" }
     public func currentSession() async -> Session? { session }
+    public func isBlocked() async -> Bool { blocked }
+    public func block() async {
+        guard session != nil else { return }
+        session = nil
+        blocked = true
+    }
     public func signIn() async -> SignInOutcome {
+        blocked = nextSignIn == .blocked
         if nextSignIn == .success { session = Session(userId: "user-1", name: "Guilherme Silva", email: "guilherme@example.test") }
         return nextSignIn
     }
     public func signOut() async {
         signOuts += 1
+        blocked = false
         session = nil
     }
 }

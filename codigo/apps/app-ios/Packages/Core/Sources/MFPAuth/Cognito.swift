@@ -60,7 +60,8 @@ public struct TokenResponse: Sendable, Equatable {
 
 public struct TokenEndpointUnavailable: Error {}
 
-/// `/oauth2/token` and `/oauth2/revoke`. `token` returns `nil` when Cognito refuses; throws without network.
+/// `/oauth2/token` and `/oauth2/revoke`. `token` returns `nil` when Cognito refuses; throws without network, and
+/// `AccountBlockedError` when the account is blocked.
 public protocol TokenEndpoint: Sendable {
     func token(_ form: [String: String]) async throws -> TokenResponse?
     func revoke(refreshToken: String) async
@@ -138,6 +139,7 @@ public actor CognitoSessionProvider: SessionProvider, PasswordSignIn {
     /// Password flow of E2E test accounts (ADR-0066); `nil` in every build but Dev: the sign-in is then refused here.
     private let passwords: (any PasswordAuthAPI)?
     private var tokens: Tokens?
+    private var blocked = false
 
     public init(config: CognitoConfig, endpoint: any TokenEndpoint, store: any TokenStore, authenticator: any WebAuthenticator,
                 now: @escaping @Sendable () -> Date = Date.init, passwords: (any PasswordAuthAPI)? = nil) {
@@ -184,22 +186,32 @@ public actor CognitoSessionProvider: SessionProvider, PasswordSignIn {
         )
         guard query["state"] == state else { return .failed }
         if let error = query["error"] {
-            if (query["error_description"] ?? "").localizedCaseInsensitiveContains("not invited") { return .restricted }
+            let description = query["error_description"] ?? ""
+            if AccountBlockedError.isRefusal(description) { return await refuseBlocked() }
+            if description.localizedCaseInsensitiveContains("not invited") { return .restricted }
             return error == "access_denied" ? .cancelled : .failed
         }
-        guard let code = query["code"],
-              let response = try? await endpoint.token([
-                  "grant_type": "authorization_code", "code": code, "redirect_uri": config.redirectURI, "code_verifier": verifier,
-              ]) else { return .failed }
-        apply(response, previousRefresh: nil)
-        return .success
+        guard let code = query["code"] else { return .failed }
+        do {
+            guard let response = try await endpoint.token([
+                "grant_type": "authorization_code", "code": code, "redirect_uri": config.redirectURI, "code_verifier": verifier,
+            ]) else { return .failed }
+            apply(response, previousRefresh: nil)
+            return .success
+        } catch {
+            return error is AccountBlockedError ? await refuseBlocked() : .failed
+        }
     }
 
     /// RF-IDF-TESTE-002: same session and claims as the Google sign-in; one outcome for every refusal.
     public func signInWithPassword(email: String, password: String) async -> SignInOutcome {
-        guard let passwords, let response = try? await passwords.signIn(email: email, password: password) else { return .failed }
-        apply(response, previousRefresh: nil, viaAPI: true)
-        return .success
+        do {
+            guard let passwords, let response = try await passwords.signIn(email: email, password: password) else { return .failed }
+            apply(response, previousRefresh: nil, viaAPI: true)
+            return .success
+        } catch {
+            return error is AccountBlockedError ? await refuseBlocked() : .failed
+        }
     }
 
     public func accessToken() async -> String? {
@@ -215,7 +227,7 @@ public actor CognitoSessionProvider: SessionProvider, PasswordSignIn {
             } else {
                 response = try await endpoint.token(["grant_type": "refresh_token", "refresh_token": refresh])
             }
-        } catch { return nil }
+        } catch { return error is AccountBlockedError ? clear(blocked: true) : nil }
         guard let response else { return clear() }
         return apply(response, previousRefresh: refresh, viaAPI: viaAPI).accessToken
     }
@@ -226,6 +238,22 @@ public actor CognitoSessionProvider: SessionProvider, PasswordSignIn {
         if let refresh { await endpoint.revoke(refreshToken: refresh) }
     }
 
+    public func isBlocked() async -> Bool { blocked }
+
+    /// RN-IDF-AUTH-015: a late refusal, after the session ended, does not bring the blocked screen back.
+    public func block() async {
+        guard tokens != nil else { return }
+        _ = await refuseBlocked()
+    }
+
+    /// Blocked account; a live session (reauthentication, refused request) ends with it.
+    private func refuseBlocked() async -> SignInOutcome {
+        let refresh = tokens?.refreshToken
+        _ = clear(blocked: true)
+        if let refresh { await endpoint.revoke(refreshToken: refresh) }
+        return .blocked
+    }
+
     @discardableResult
     private func apply(_ response: TokenResponse, previousRefresh: String?, viaAPI: Bool = false) -> Tokens {
         let next = Tokens(accessToken: response.accessToken, idToken: response.idToken, refreshToken: response.refreshToken ?? previousRefresh,
@@ -233,11 +261,13 @@ public actor CognitoSessionProvider: SessionProvider, PasswordSignIn {
                           viaAPI: viaAPI ? true : nil)
         tokens = next
         store.save(next)
+        blocked = false
         return next
     }
 
-    private func clear() -> String? {
+    private func clear(blocked: Bool = false) -> String? {
         tokens = nil
+        self.blocked = blocked
         store.save(nil)
         return nil
     }
@@ -267,6 +297,7 @@ public struct HTTPTokenEndpoint: TokenEndpoint {
 
     public func token(_ form: [String: String]) async throws -> TokenResponse? {
         let (status, data) = try await post("oauth2/token", form.merging(["client_id": config.clientId]) { $1 })
+        if !(200..<300).contains(status), AccountBlockedError.isRefusal(String(decoding: data, as: UTF8.self)) { throw AccountBlockedError() }
         guard (200..<300).contains(status), let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
               let access = json["access_token"] as? String else { return nil }
         return TokenResponse(accessToken: access, idToken: json["id_token"] as? String, refreshToken: json["refresh_token"] as? String,

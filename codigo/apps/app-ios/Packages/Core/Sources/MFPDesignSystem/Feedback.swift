@@ -110,12 +110,17 @@ public struct MfpEmptyState<Actions: View>: View {
     let systemImage: String?
     var glyph: String?
     var inColumn = false
+    var columnVertical: CGFloat = MfpSpace.s6
+    var details: AnyView?
     let colors: (Color, Color)
     let actions: Actions
 
     /// Inside a screen column that already has its side margins (AceitarConvite): 24 pt above and below, none on the
     /// sides (`style="padding: var(--mfp-space-6) 0"` in the prototype), so the text uses the column's full width.
-    public func inColumn(_ on: Bool = true) -> Self { var c = self; c.inColumn = on; return c }
+    public func inColumn(_ on: Bool = true, vertical: CGFloat = MfpSpace.s6) -> Self { var c = self; c.inColumn = on; c.columnVertical = vertical; return c }
+
+    /// Own content after the message (a second paragraph, a contact), inside the state's column.
+    public func details<Details: View>(@ViewBuilder _ content: () -> Details) -> Self { var c = self; c.details = AnyView(content()); return c }
 
     public init(_ title: String, message: String? = nil, systemImage: String? = nil, tone: MfpTone = .neutral,
                 @ViewBuilder actions: () -> Actions = { EmptyView() }) {
@@ -162,6 +167,7 @@ public struct MfpEmptyState<Actions: View>: View {
             if let message {
                 MfpParagraph(message, size: 15, lineHeight: 1.5, color: MfpColor.textSecondary, alignment: .center)
             }
+            if let details { details }
             // mfp-empty-state__actions só existe quando há ações (sem ela não sobra o espaço de 12 + 8 pt embaixo).
             if Actions.self != EmptyView.self {
                 VStack(spacing: MfpSpace.s2) { actions }.frame(maxWidth: 320).padding(.top, MfpSpace.s2)
@@ -169,7 +175,7 @@ public struct MfpEmptyState<Actions: View>: View {
         }
         // .mfp-empty-state é border-box (max-width 400 com 24 de padding dos lados): o conteúdo vai até 352 pt.
         .frame(maxWidth: inColumn ? 400 : 400 - 2 * MfpSpace.s6)
-        .padding(.vertical, inColumn ? MfpSpace.s6 : MfpSpace.s8)
+        .padding(.vertical, inColumn ? columnVertical : MfpSpace.s8)
         .padding(.horizontal, inColumn ? 0 : MfpSpace.s6)
         .frame(maxWidth: .infinity)
     }
@@ -579,11 +585,12 @@ struct MfpSnackbarView: View {
 extension View {
     /// Mostra a Snackbar de `center` acima da área segura inferior, com transição de baixo para cima.
     /// `above`: the action docks on screen, when they are drawn by the screens below this one (the app's own messages).
-    public func mfpSnackbar(_ center: MfpSnackbarCenter, above docks: MfpDocks? = nil) -> some View {
+    /// `inset`: extra distance from the bottom, on the screens whose prototype keeps more than the usual 12 pt.
+    public func mfpSnackbar(_ center: MfpSnackbarCenter, above docks: MfpDocks? = nil, inset: CGFloat = 0) -> some View {
         overlay(alignment: .bottom) {
             if let message = center.current {
                 MfpSnackbarView(message: message, center: center)
-                    .padding(.bottom, docks?.height ?? 0)
+                    .padding(.bottom, (docks?.height ?? 0) + inset)
                     .transition(.move(edge: .bottom).combined(with: .opacity))
                     .id(message.id)
             }

@@ -161,6 +161,23 @@ import Testing
         #expect(r.navigationOrder == Tab.defaultOrder)
     }
 
+    @Test("[RF-IDF-AUTH-012] C01 C05 the blocked account takes the place of everything, links included, and leaves only to the intro")
+    func accountBlocked() {
+        let r = router()
+        r.go(to: .family)
+        r.go(to: .invite(token: "t"))
+        r.showingMore = true
+        r.sessionBlocked()
+        #expect(r.entry == .accountBlocked)
+        #expect(r.pendingInviteToken == nil && !r.showingMore && !r.showingAccount && r.familyPath.isEmpty)
+        for route in [Route.invite(token: "t"), .home, .accountStart, .family] { r.go(to: route) }
+        #expect(r.entry == .accountBlocked && r.pendingInviteToken == nil)
+        r.sessionEnded()
+        #expect(r.entry == .intro)
+        r.go(to: .accountStart)
+        #expect(r.entry == .accountStart)
+    }
+
     @Test("[RF-APP-NAV-010] C05 current destination inside More: More shows as current")
     func currentInsideMore() {
         let seven = ["home", "nutrition", "health", "assistant", "family", "calendar", "shopping"]

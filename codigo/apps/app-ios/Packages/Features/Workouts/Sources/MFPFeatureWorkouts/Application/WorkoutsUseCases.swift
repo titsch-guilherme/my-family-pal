@@ -260,6 +260,12 @@ public struct WorkoutsUseCases: Sendable {
         for s in await store.open() { await ended(s) }
     }
 
+    /// Conta bloqueada (RN-IDF-AUTH-015): nada da família fica no aparelho, nem a fila de envio.
+    public func accountBlocked() async {
+        await signedOut()
+        for s in await store.pendingUploads() { await store.removeUpload(id: s.id) }
+    }
+
     /// Inicia a sessão (RF-SAU-EXECUCAO-001): de um treino ou livre; recusa se já há uma em andamento do mesmo membro.
     /// O histórico não é esperado: chega depois, com a sessão já na tela (`history(for:)`).
     public func start(workout: Workout?, member: HealthMember, viewer: Viewer, freeName: String, replacing: Bool = false) async throws -> WorkoutSession {
