@@ -61,14 +61,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "297ddd2d5e7d16aa"
+        },
+        {
+          "rodada": "2026-12-24-r33",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "1220bb929d697d19"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r24",
-      "data": "2026-12-14",
+      "rodada": "2026-12-24-r33",
+      "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "297ddd2d5e7d16aa"
+      "hash": "1220bb929d697d19"
     },
     "CAP:autenticacao-google": {
       "tipo": "CAP",
@@ -106,14 +114,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "7d59746d734c6637"
+        },
+        {
+          "rodada": "2026-12-24-r33",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "51481e50791820ec"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r24",
-      "data": "2026-12-14",
+      "rodada": "2026-12-24-r33",
+      "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "7d59746d734c6637"
+      "hash": "51481e50791820ec"
     },
     "RF:RF-IDF-AUTH-001": {
       "tipo": "RF",
@@ -3738,6 +3754,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "5671854831596d38"
+        },
+        {
+          "rodada": "2026-12-08-r02",
+          "data": "2026-12-24",
+          "revisor": "Guilherme Titschkoski",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: vale a BKO-P-23 (2026-12-13), com a tela única aprovada na r33",
+          "divergencias": [
+            "DIV-1660"
+          ],
+          "hash": "c782f7686ef2edcc",
+          "hash_anterior": "5671854831596d38",
+          "feedback": "correção mecânica (DEC-054: vale a BKO-P-23 (2026-12-13), com a tela única aprovada na r33); DIV-1660"
         }
       ],
       "decisao": "aprovado",
@@ -3745,7 +3775,16 @@
       "data": "2026-12-08",
       "revisor": "Guilherme Titschkoski",
       "feedback": "",
-      "hash": "5671854831596d38"
+      "hash": "c782f7686ef2edcc",
+      "rfs_hash": {
+        "RF-IDF-AUTH-002": "0c36b1ab06adfd15",
+        "RF-IDF-AUTH-003": "7411c37ac71f9249",
+        "RF-IDF-AUTH-004": "704910ceb929cc00",
+        "RF-IDF-AUTH-005": "69bf446bd7007475",
+        "RF-IDF-AUTH-006": "ebf057f2fbe53d2b",
+        "RF-IDF-AUTH-007": "c3a1a2038f3537bf",
+        "RF-IDF-AUTH-009": "e0ef766bc9da4473"
+      }
     },
     "TELA:identidade-e-familia/MembroPendente": {
       "tipo": "TELA",
@@ -4472,6 +4511,14 @@
           "hash": "ab27610d2cc9cea0"
         },
         {
+          "rodada": "2026-12-24-r33",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "6ebc68050cb3f069"
+        },
+        {
           "rodada": "2026-12-23-r31",
           "data": "2026-12-24",
           "revisor": "Guilherme",
@@ -4481,11 +4528,11 @@
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-23-r31",
+      "rodada": "2026-12-24-r33",
       "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "08233890a751c2a7"
+      "hash": "6ebc68050cb3f069"
     },
     "ADR:ADR-0043": {
       "tipo": "ADR",
@@ -7867,47 +7914,89 @@
         "RF-IDF-MEMBRO-012": "c01cb4a24f9ea60d"
       }
     },
-    "PQ:IDF-P-33": {
-      "tipo": "PQ",
-      "id": "IDF-P-33",
-      "titulo": "O Início do dependente com conta vinculada existe também no web? O requisito previa só Android e iPhone, e o protótipo aprovado já cita o web (PQ-1340)",
+    "RF:RF-IDF-AUTH-012": {
+      "tipo": "RF",
+      "id": "RF-IDF-AUTH-012",
+      "titulo": "Conta bloqueada",
       "historico": [
         {
-          "rodada": "2026-12-23-r31",
+          "rodada": "2026-12-24-r33",
           "data": "2026-12-24",
           "revisor": "Guilherme",
           "decisao": "aprovado",
           "feedback": "",
-          "hash": "5181310fe56e4ff3"
+          "hash": "e6ec683beda0d0c0"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-23-r31",
+      "rodada": "2026-12-24-r33",
       "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "5181310fe56e4ff3"
+      "hash": "e6ec683beda0d0c0"
+    },
+    "CT:RF-IDF-AUTH-012": {
+      "tipo": "CT",
+      "id": "RF-IDF-AUTH-012 · casos de teste",
+      "titulo": "Conta bloqueada",
+      "historico": [
+        {
+          "rodada": "2026-12-24-r33",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "5e3ea6a5491b47fd"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-24-r33",
+      "data": "2026-12-24",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "5e3ea6a5491b47fd"
+    },
+    "PQ:IDF-P-33": {
+      "tipo": "PQ",
+      "id": "IDF-P-33",
+      "titulo": "A tela \"Sua conta está bloqueada\" mostra o motivo do bloqueio, ou se ele é da família? (PQ-1660)",
+      "historico": [
+        {
+          "rodada": "2026-12-24-r33",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "127b21963ca136dc"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-24-r33",
+      "data": "2026-12-24",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "127b21963ca136dc"
     },
     "PQ:IDF-P-34": {
       "tipo": "PQ",
       "id": "IDF-P-34",
-      "titulo": "\"Ajustar metas\" abre um formulário próprio, com três campos, ou a tela Meta nutricional do módulo 02, que é posterior ao protótipo e já serve ao próprio dependente? (PQ-1341)",
+      "titulo": "O que acontece com o que está guardado no aparelho quando a conta é bloqueada? (PQ-1661)",
       "historico": [
         {
-          "rodada": "2026-12-23-r31",
+          "rodada": "2026-12-24-r33",
           "data": "2026-12-24",
           "revisor": "Guilherme",
           "decisao": "aprovado",
           "feedback": "",
-          "hash": "a7d5484fae7631f2"
+          "hash": "bfc510bdef9c0ed1"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-23-r31",
+      "rodada": "2026-12-24-r33",
       "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "a7d5484fae7631f2"
+      "hash": "bfc510bdef9c0ed1"
     },
     "PQ:IDF-P-35": {
       "tipo": "PQ",
@@ -7950,6 +8039,114 @@
       "revisor": "Guilherme",
       "feedback": "",
       "hash": "8040e456043c0654"
+    },
+    "TELA:identidade-e-familia/ContaBloqueada": {
+      "tipo": "TELA",
+      "id": "identidade-e-familia/ContaBloqueada",
+      "titulo": "21. Conta bloqueada",
+      "historico": [
+        {
+          "rodada": "2026-12-24-r33",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "2bb710531e59f58b"
+        },
+        {
+          "rodada": "2026-12-24-r33",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: vale a BKO-P-23 (2026-12-13), com a tela única aprovada na r33",
+          "divergencias": [
+            "DIV-1660"
+          ],
+          "hash": "f1270212df8a6728",
+          "hash_anterior": "2bb710531e59f58b",
+          "feedback": "correção mecânica (DEC-054: vale a BKO-P-23 (2026-12-13), com a tela única aprovada na r33); DIV-1660"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-24-r33",
+      "data": "2026-12-24",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "f1270212df8a6728",
+      "rfs_hash": {
+        "RF-IDF-AUTH-012": "e6ec683beda0d0c0"
+      }
+    },
+    "PQ:IDF-P-37": {
+      "tipo": "PQ",
+      "id": "IDF-P-37",
+      "titulo": "O Início do dependente com conta vinculada existe também no web? O requisito previa só Android e iPhone, e o protótipo aprovado já cita o web (PQ-1340)",
+      "historico": [
+        {
+          "rodada": "2026-12-23-r31",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "5181310fe56e4ff3"
+        },
+        {
+          "rodada": "2026-12-23-r31",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: o merge junta duas versões aprovadas sem sobreposição",
+          "divergencias": [
+            "DIV-1344"
+          ],
+          "hash": "c2ed8397fec1aeb8",
+          "hash_anterior": "5181310fe56e4ff3",
+          "feedback": "correção mecânica (DEC-054: o merge junta duas versões aprovadas sem sobreposição); DIV-1344"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-23-r31",
+      "data": "2026-12-24",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "c2ed8397fec1aeb8"
+    },
+    "PQ:IDF-P-38": {
+      "tipo": "PQ",
+      "id": "IDF-P-38",
+      "titulo": "\"Ajustar metas\" abre um formulário próprio, com três campos, ou a tela Meta nutricional do módulo 02, que é posterior ao protótipo e já serve ao próprio dependente? (PQ-1341)",
+      "historico": [
+        {
+          "rodada": "2026-12-23-r31",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "a7d5484fae7631f2"
+        },
+        {
+          "rodada": "2026-12-23-r31",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: o merge junta duas versões aprovadas sem sobreposição",
+          "divergencias": [
+            "DIV-1344"
+          ],
+          "hash": "288ba3f232bc3dd9",
+          "hash_anterior": "a7d5484fae7631f2",
+          "feedback": "correção mecânica (DEC-054: o merge junta duas versões aprovadas sem sobreposição); DIV-1344"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-23-r31",
+      "data": "2026-12-24",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "288ba3f232bc3dd9"
     }
   },
   "rodadas": [
@@ -8285,6 +8482,20 @@
       "propagado": {
         "em": "2026-12-23T20:54:50",
         "confirmado_por": "Guilherme, na thread \"Definir os padrões de série do treino\", 2026-12-23 20:53 UTC (\"ambos aprovados\")"
+      }
+    },
+    {
+      "rodada": "2026-12-24-r33",
+      "gerada_em": "2026-12-24T16:38:30",
+      "itens": 242,
+      "registrada_em": "2026-12-24T17:21:26",
+      "revisor": "Guilherme",
+      "aprovados": 8,
+      "rejeitados": 0,
+      "pendentes": 1,
+      "propagado": {
+        "em": "2026-12-24T17:21:26",
+        "confirmado_por": "Guilherme, chat do projeto, 2026-12-24 17:20 UTC (\"Pode seguir todas as decisões e recomendações\")"
       }
     }
   ],

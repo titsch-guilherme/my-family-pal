@@ -27,7 +27,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 | RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-08-r02 (2026-12-08) |
 | Auditoria de prontidão do RF | ✅ | sem falhas |
 | Pré-requisito do componente | ⚠️ | Gerar o serviço com `node scripts/new-service.ts servico-identidade-familia family` em `codigo/servicos/servicos-cqrs` (ADR-0033); hoje só existe o README. |
-| Perguntas em aberto ligadas ao RF | ✅ | todas decididas: IDF-P-09, IDF-P-33, IDF-P-34, IDF-P-35, IDF-P-36 |
+| Perguntas em aberto ligadas ao RF | ✅ | todas decididas: IDF-P-09, IDF-P-35, IDF-P-36, IDF-P-37, IDF-P-38 |
 
 **Pronta**, depois de tratar os avisos ⚠️ acima.
 
