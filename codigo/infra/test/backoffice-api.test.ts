@@ -10,10 +10,10 @@ import { DataStack } from '../lib/data-stack.ts';
 import { BackofficeDataStack } from '../lib/services/backoffice-data-stack.ts';
 import { BackofficeStack } from '../lib/services/backoffice-stack.ts';
 import { serviceFunctions } from '../lib/services/cqrs-service.ts';
-import { grantManagement, managementRoutes, managementVariables } from '../lib/services/management-access.ts';
+import { grantManagement, managementRoutes, managementVariables, type ManagementOperations } from '../lib/services/management-access.ts';
 import { serviceDist } from '../lib/paths.ts';
 
-const synth = (overrides: Partial<EnvConfig> = {}, withService = false) => {
+const synth = (overrides: Partial<EnvConfig> = {}, withService = false, operations?: ManagementOperations) => {
   const config: EnvConfig = { ...dev, account: '111111111111', ...overrides };
   if (!config.backoffice) throw new Error('dev has a backoffice.');
   const env = { account: config.account, region: config.region };
@@ -32,6 +32,7 @@ const synth = (overrides: Partial<EnvConfig> = {}, withService = false) => {
   grantManagement(command, 'command', api.management);
   grantManagement(query, 'query', api.management);
   if (withService) managementRoutes(api.management, 'family', { command, query });
+  if (operations) managementRoutes(api.management, 'family', { command: fn('CatalogCommand', code, 'index.handler', {}), query: fn('CatalogQuery', code, 'index.handler', {}) }, operations);
   return { api: Template.fromStack(api), tables: Template.fromStack(tables), service: Template.fromStack(service) };
 };
 
@@ -104,6 +105,22 @@ describe('management API of the backoffice', () => {
     service.hasResourceProperties('AWS::Lambda::Function', {
       Environment: { Variables: Match.objectLike({ OPERATOR_POOL_ID: Match.anyValue(), OPERATOR_CLIENTS: Match.anyValue(), BACKOFFICE_CONTROL_TABLE: Match.anyValue(), BACKOFFICE_AUDIT_TABLE: Match.anyValue() }) },
     });
+  });
+
+  it('gives each operation its own route when two pairs of functions share a slug', () => {
+    const { api: shared } = synth({}, true, { commands: ['AdminUpdateX'], queries: ['AdminGetX', 'AdminSearchXs'] });
+    const routes = Object.values(shared.findResources('AWS::ApiGatewayV2::Route')).map((r) => r['Properties']).filter((r) => r.RouteKey.includes('/api/family/'));
+    expect(routes.map((r) => [r.RouteKey, r.AuthorizationType]).sort()).toEqual([
+      ['GET /api/family/v1/queries/AdminGetX', 'JWT'],
+      ['GET /api/family/v1/queries/AdminSearchXs', 'JWT'],
+      ['GET /api/family/v1/queries/{name}', 'JWT'],
+      ['POST /api/family/v1/commands/AdminUpdateX', 'JWT'],
+      ['POST /api/family/v1/commands/{name}', 'JWT'],
+    ]);
+    // Each pair keeps its own integrations: the exact routes never reach the functions of `{name}`.
+    const target = (key: string) => JSON.stringify(routes.find((r) => r.RouteKey === key)?.Target);
+    expect(target('GET /api/family/v1/queries/AdminGetX')).toBe(target('GET /api/family/v1/queries/AdminSearchXs'));
+    expect(new Set(routes.map((r) => JSON.stringify(r.Target))).size).toBe(4);
   });
 
   it('encrypts both tables and expires their items', () => {

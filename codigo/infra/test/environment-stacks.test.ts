@@ -239,6 +239,15 @@ describe.each(['dev', 'prod'] as const)('environment app %s', (env) => {
     );
   });
 
+  it.runIf(env === 'dev')('ADR-0061: every operation of the base catalog has its own route on the management API', () => {
+    const served = (side: string) =>
+      [...readFileSync(new URL(`../../servicos/servicos-cqrs/servico-alimentacao/${side}/src/adapters/inbound/http/management-routes.ts`, import.meta.url), 'utf8').matchAll(/admin\.(?:command|query)\((\w+)/g)].map(([, name]) => name);
+    const routes = stacks.flatMap((stack) => ofType(stack, 'AWS::ApiGatewayV2::Route')).map(([, r]) => String(r.Properties?.['RouteKey']));
+    const expected = [...served('command-side').map((name) => `POST /api/nutrition/v1/commands/${name}`), ...served('query-side').map((name) => `GET /api/nutrition/v1/queries/${name}`)];
+    expect(expected.length).toBeGreaterThan(0);
+    expect(routes.filter((key) => key.includes('/Admin') && key.includes('/nutrition/')).sort()).toEqual(expected.sort());
+  });
+
   it.each(['svc-alimentacao', 'svc-identidade-familia', 'svc-lista-de-espera', 'svc-saude'])(
     '%s: every queue is a DLQ or has one, every queue requires TLS and the outbox Pipe has a DLQ',
     (service) => {
