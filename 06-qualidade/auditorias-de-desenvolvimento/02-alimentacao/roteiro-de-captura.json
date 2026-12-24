@@ -1676,6 +1676,57 @@
    "como_chegar": "Alimentos, estado `excluir` do protótipo: Excluir alimento da família"
   },
   {
+   "id": "alimentos-excluir-em-uso",
+   "tela": "Alimentos",
+   "estado": "excluir",
+   "rfs": [
+    "RF-ALI-ALIMENTO-007"
+   ],
+   "criterios": [
+    "C02"
+   ],
+   "descricao": "Alimento em uso: o app recusa e lista as receitas que o usam",
+   "plataformas": [
+    "web"
+   ],
+   "so_evidencia": [
+    "web"
+   ],
+   "web": {
+    "rota": "foods/alimento-pao-de-queijo-da-vo",
+    "passos": [
+     {
+      "clicar": "Mais ações"
+     },
+     {
+      "clicar": {
+       "texto": "Excluir",
+       "exato": true
+      }
+     },
+     {
+      "pausa": 800
+     },
+     {
+      "clicar": {
+       "texto": "Excluir",
+       "exato": true
+      }
+     },
+     {
+      "esperar": "Este alimento está nas receitas"
+     }
+    ],
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Alimentos, estado `excluir` do protótipo, com um alimento que é ingrediente de uma receita: confirmar a exclusão. O protótipo não tem este estado: a captura é só evidência do cenário. Android e iPhone: falta o teste de captura (DIV-1656)."
+  },
+  {
    "id": "cardapio-semana",
    "tela": "Cardapio",
    "estado": "semana",

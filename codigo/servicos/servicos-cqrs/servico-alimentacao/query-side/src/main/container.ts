@@ -55,7 +55,7 @@ export const createContainer = async (config: Config, overrides: Overrides = {})
         const { loadBucket } = await import('../adapters/outbound/s3/load-bucket.ts');
         const { searchCatalog } = await import('../adapters/outbound/search/catalog-search.ts');
         const branded = publishedBrandedIndex(loadBucket(config.loadBucket));
-        const index = { search: async (q: BaseSearch) => searchCatalog(generic, await branded(), q) };
+        const index = { search: async (q: BaseSearch) => searchCatalog(generic, await branded(), q), update: generic.update };
         baseCatalog = new DynamoBaseCatalog(client, config.writeTableName as string, index, { brandedTable: config.brandedTableName });
       } else baseCatalog = new DynamoBaseCatalog(client, config.writeTableName as string, generic);
     }
