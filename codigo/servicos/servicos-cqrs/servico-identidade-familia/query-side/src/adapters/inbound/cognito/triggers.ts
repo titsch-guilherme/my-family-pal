@@ -250,7 +250,7 @@ export interface Access {
   readonly loginProviders: ReadonlyArray<LoginProvider>;
 }
 
-/** Keeps the last use of each app and the sign-ins, for the backoffice (RF-BKO-VISAO-002, -006). Never fails or delays a sign-in. */
+/** Keeps the last use of each app for the backoffice (RF-BKO-VISAO-002). Never fails or delays a sign-in. */
 export type AccessRecorder = (access: Access) => Promise<void>;
 
 const RECORD_LIMIT_MS = 500;
