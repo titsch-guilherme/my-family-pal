@@ -2,7 +2,7 @@
   "modulo": "02-alimentacao",
   "limiar": 0.95,
   "metodo": "imagens com desfoque leve; só regiões com conteúdo (fundo liso igual nas duas é ignorado); nota = 0,5 × estrutura (SSIM da luminância, alinhamento vertical) + 0,3 × layout (cobertura das áreas com conteúdo) + 0,2 × cor (histogramas RGB); divergência localizada = bloco ≥ 2% da tela com componente a mais, faltando ou fundo de outro tom",
-  "atualizado": "2026-12-23T23:59:53",
+  "atualizado": "2026-12-24T00:02:43",
   "comparacoes": [
     {
       "arquivo": "and-adicionar-alimento-aviso-compact-escuro-nativo.png",
@@ -18388,6 +18388,238 @@
       "status": "abaixo",
       "sha": "3d6342344",
       "comparado_em": "2026-12-23T23:58:41"
+    },
+    {
+      "arquivo": "and-receitas-ingrediente-medidas-compact-escuro-nativo.png",
+      "plataforma": "and",
+      "roteiro": "receitas-ingrediente-medidas",
+      "tela": "Receitas",
+      "estado": "ingrediente",
+      "tamanho": "compact",
+      "tema": "escuro",
+      "prototipo": "05-design/telas/3-aprovado/alimentacao/Receitas/Receitas.dc.html",
+      "prototipo_img": "proto-Receitas-ingrediente-compact-dark-and.png",
+      "diff_img": "diff-and-receitas-ingrediente-medidas-compact-escuro-nativo.png",
+      "ssim": 0.472,
+      "layout": 0.7275,
+      "cor": 0.893,
+      "conteudo": 1,
+      "aderencia": 0.6328,
+      "deslocamento": 0,
+      "regioes": [
+        {
+          "tipo": "tom diferente",
+          "area": 0.5072,
+          "x": 0.041,
+          "y": 0.303,
+          "w": 0.923,
+          "h": 0.578
+        },
+        {
+          "tipo": "tom diferente",
+          "area": 0.0638,
+          "x": 0.369,
+          "y": 0.019,
+          "w": 0.595,
+          "h": 0.199
+        }
+      ],
+      "limiar": 0.95,
+      "status": "abaixo",
+      "sha": "3f461fb85",
+      "comparado_em": "2026-12-24T00:02:37"
+    },
+    {
+      "arquivo": "and-receitas-ingrediente-medidas-compact-nativo.png",
+      "plataforma": "and",
+      "roteiro": "receitas-ingrediente-medidas",
+      "tela": "Receitas",
+      "estado": "ingrediente",
+      "tamanho": "compact",
+      "tema": "claro",
+      "prototipo": "05-design/telas/3-aprovado/alimentacao/Receitas/Receitas.dc.html",
+      "prototipo_img": "proto-Receitas-ingrediente-compact-light-and.png",
+      "diff_img": "diff-and-receitas-ingrediente-medidas-compact-nativo.png",
+      "ssim": 0.5796,
+      "layout": 0.612,
+      "cor": 0.4393,
+      "conteudo": 0.9998,
+      "aderencia": 0.5612,
+      "deslocamento": 0,
+      "regioes": [
+        {
+          "tipo": "tom diferente",
+          "area": 0.6023,
+          "x": 0,
+          "y": 0.284,
+          "w": 0.985,
+          "h": 0.711
+        },
+        {
+          "tipo": "tom diferente",
+          "area": 0.0618,
+          "x": 0.39,
+          "y": 0.019,
+          "w": 0.595,
+          "h": 0.218
+        }
+      ],
+      "limiar": 0.95,
+      "status": "abaixo",
+      "sha": "3f461fb85",
+      "comparado_em": "2026-12-24T00:02:38"
+    },
+    {
+      "arquivo": "and-receitas-ingrediente-medidas-expanded-escuro-nativo.png",
+      "plataforma": "and",
+      "roteiro": "receitas-ingrediente-medidas",
+      "tela": "Receitas",
+      "estado": "ingrediente",
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "prototipo": "05-design/telas/3-aprovado/alimentacao/Receitas/Receitas.dc.html",
+      "prototipo_img": "proto-Receitas-ingrediente-expanded-dark-and.png",
+      "diff_img": "diff-and-receitas-ingrediente-medidas-expanded-escuro-nativo.png",
+      "ssim": 0.5556,
+      "layout": 0.6286,
+      "cor": 0.9255,
+      "conteudo": 1,
+      "aderencia": 0.6515,
+      "deslocamento": 0,
+      "regioes": [
+        {
+          "tipo": "tom diferente",
+          "area": 0.7393,
+          "x": 0.016,
+          "y": 0.021,
+          "w": 0.969,
+          "h": 0.958
+        },
+        {
+          "tipo": "tom diferente",
+          "area": 0.0259,
+          "x": 0.391,
+          "y": 0.25,
+          "w": 0.5,
+          "h": 0.073
+        }
+      ],
+      "limiar": 0.95,
+      "status": "abaixo",
+      "sha": "3f461fb85",
+      "comparado_em": "2026-12-24T00:02:39"
+    },
+    {
+      "arquivo": "and-receitas-ingrediente-medidas-expanded-nativo.png",
+      "plataforma": "and",
+      "roteiro": "receitas-ingrediente-medidas",
+      "tela": "Receitas",
+      "estado": "ingrediente",
+      "tamanho": "expanded",
+      "tema": "claro",
+      "prototipo": "05-design/telas/3-aprovado/alimentacao/Receitas/Receitas.dc.html",
+      "prototipo_img": "proto-Receitas-ingrediente-expanded-light-and.png",
+      "diff_img": "diff-and-receitas-ingrediente-medidas-expanded-nativo.png",
+      "ssim": 0.6888,
+      "layout": 0.5797,
+      "cor": 0.2944,
+      "conteudo": 0.9997,
+      "aderencia": 0.5772,
+      "deslocamento": 0,
+      "regioes": [
+        {
+          "tipo": "tom diferente",
+          "area": 0.7691,
+          "x": 0,
+          "y": 0.021,
+          "w": 0.984,
+          "h": 0.979
+        }
+      ],
+      "limiar": 0.95,
+      "status": "abaixo",
+      "sha": "3f461fb85",
+      "comparado_em": "2026-12-24T00:02:41"
+    },
+    {
+      "arquivo": "and-receitas-ingrediente-medidas-medium-escuro-nativo.png",
+      "plataforma": "and",
+      "roteiro": "receitas-ingrediente-medidas",
+      "tela": "Receitas",
+      "estado": "ingrediente",
+      "tamanho": "medium",
+      "tema": "escuro",
+      "prototipo": "05-design/telas/3-aprovado/alimentacao/Receitas/Receitas.dc.html",
+      "prototipo_img": "proto-Receitas-ingrediente-medium-dark-and.png",
+      "diff_img": "diff-and-receitas-ingrediente-medidas-medium-escuro-nativo.png",
+      "ssim": 0.5191,
+      "layout": 0.7021,
+      "cor": 0.8963,
+      "conteudo": 1,
+      "aderencia": 0.6495,
+      "deslocamento": 0,
+      "regioes": [
+        {
+          "tipo": "tom diferente",
+          "area": 0.5404,
+          "x": 0.024,
+          "y": 0.295,
+          "w": 0.95,
+          "h": 0.665
+        },
+        {
+          "tipo": "tom diferente",
+          "area": 0.0799,
+          "x": 0.356,
+          "y": 0.019,
+          "w": 0.617,
+          "h": 0.181
+        }
+      ],
+      "limiar": 0.95,
+      "status": "abaixo",
+      "sha": "3f461fb85",
+      "comparado_em": "2026-12-24T00:02:42"
+    },
+    {
+      "arquivo": "and-receitas-ingrediente-medidas-medium-nativo.png",
+      "plataforma": "and",
+      "roteiro": "receitas-ingrediente-medidas",
+      "tela": "Receitas",
+      "estado": "ingrediente",
+      "tamanho": "medium",
+      "tema": "claro",
+      "prototipo": "05-design/telas/3-aprovado/alimentacao/Receitas/Receitas.dc.html",
+      "prototipo_img": "proto-Receitas-ingrediente-medium-light-and.png",
+      "diff_img": "diff-and-receitas-ingrediente-medidas-medium-nativo.png",
+      "ssim": 0.635,
+      "layout": 0.5984,
+      "cor": 0.4063,
+      "conteudo": 0.9934,
+      "aderencia": 0.5783,
+      "deslocamento": 0,
+      "regioes": [
+        {
+          "tipo": "tom diferente",
+          "area": 0.5989,
+          "x": 0,
+          "y": 0.276,
+          "w": 0.997,
+          "h": 0.722
+        },
+        {
+          "tipo": "tom diferente",
+          "area": 0.0886,
+          "x": 0.356,
+          "y": 0.019,
+          "w": 0.641,
+          "h": 0.209
+        }
+      ],
+      "limiar": 0.95,
+      "status": "abaixo",
+      "sha": "3f461fb85",
+      "comparado_em": "2026-12-24T00:02:43"
     },
     {
       "arquivo": "and-receitas-ingrediente-medium-escuro-nativo.png",
