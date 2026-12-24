@@ -23,8 +23,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "3dbf5d7f5",
-      "comparado_em": "2026-12-24T11:33:10"
+      "sha": "92635c3002",
+      "comparado_em": "2026-12-24T22:19:22"
     },
     {
       "arquivo": "web-bko-busca-leitura-large.png",
@@ -46,8 +46,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "3dbf5d7f5",
-      "comparado_em": "2026-12-24T11:33:12"
+      "sha": "92635c3002",
+      "comparado_em": "2026-12-24T22:19:24"
     },
     {
       "arquivo": "web-bko-busca-resultados-expanded.png",
@@ -69,8 +69,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "3dbf5d7f5",
-      "comparado_em": "2026-12-24T11:33:14"
+      "sha": "92635c3002",
+      "comparado_em": "2026-12-24T22:19:26"
     },
     {
       "arquivo": "web-bko-busca-resultados-large.png",
@@ -92,8 +92,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "3dbf5d7f5",
-      "comparado_em": "2026-12-24T11:33:16"
+      "sha": "92635c3002",
+      "comparado_em": "2026-12-24T22:19:28"
     },
     {
       "arquivo": "web-bko-busca-sem-resultados-expanded.png",
@@ -115,8 +115,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "3dbf5d7f5",
-      "comparado_em": "2026-12-24T11:28:25"
+      "sha": "92635c3002",
+      "comparado_em": "2026-12-24T22:19:30"
     },
     {
       "arquivo": "web-bko-busca-sem-resultados-large.png",
@@ -138,8 +138,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "3dbf5d7f5",
-      "comparado_em": "2026-12-24T11:28:26"
+      "sha": "92635c3002",
+      "comparado_em": "2026-12-24T22:19:32"
     },
     {
       "arquivo": "web-bko-busca-vazio-expanded.png",
@@ -156,13 +156,13 @@
       "layout": 0.9954,
       "cor": 0.9995,
       "conteudo": 0.2012,
-      "aderencia": 0.9622,
+      "aderencia": 0.9623,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "3dbf5d7f5",
-      "comparado_em": "2026-12-24T11:28:28"
+      "sha": "92635c3002",
+      "comparado_em": "2026-12-24T22:19:34"
     },
     {
       "arquivo": "web-bko-busca-vazio-large.png",
@@ -184,8 +184,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "3dbf5d7f5",
-      "comparado_em": "2026-12-24T11:28:30"
+      "sha": "92635c3002",
+      "comparado_em": "2026-12-24T22:19:36"
     },
     {
       "arquivo": "web-bko-entrar-acao-aprovada-expanded.png",
@@ -569,14 +569,14 @@
       "ssim": 0.9869,
       "layout": 0.9981,
       "cor": 0.9996,
-      "conteudo": 0.4259,
+      "conteudo": 0.4249,
       "aderencia": 0.9928,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "3dbf5d7f5",
-      "comparado_em": "2026-12-24T11:33:18"
+      "sha": "92635c3002",
+      "comparado_em": "2026-12-24T22:19:38"
     },
     {
       "arquivo": "web-bko-ficha-familia-ficha-large.png",
@@ -592,14 +592,14 @@
       "ssim": 0.9751,
       "layout": 0.9969,
       "cor": 0.9997,
-      "conteudo": 0.3125,
-      "aderencia": 0.9866,
+      "conteudo": 0.3119,
+      "aderencia": 0.9865,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "3dbf5d7f5",
-      "comparado_em": "2026-12-24T11:33:20"
+      "sha": "92635c3002",
+      "comparado_em": "2026-12-24T22:19:40"
     },
     {
       "arquivo": "web-bko-ficha-familia-sem-administrador-expanded.png",
@@ -612,17 +612,17 @@
       "prototipo": "05-design/telas/3-aprovado/backoffice/FichaFamilia/FichaFamilia.dc.html",
       "prototipo_img": "proto-FichaFamilia-semAdministrador-expanded-light-web-bko-ficha-familia-sem-administrador.png",
       "diff_img": "diff-web-bko-ficha-familia-sem-administrador-expanded.png",
-      "ssim": 0.9862,
+      "ssim": 0.9861,
       "layout": 0.9981,
       "cor": 0.9995,
-      "conteudo": 0.411,
+      "conteudo": 0.4099,
       "aderencia": 0.9924,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "3dbf5d7f5",
-      "comparado_em": "2026-12-24T11:33:22"
+      "sha": "92635c3002",
+      "comparado_em": "2026-12-24T22:19:42"
     },
     {
       "arquivo": "web-bko-ficha-familia-sem-administrador-large.png",
@@ -635,17 +635,17 @@
       "prototipo": "05-design/telas/3-aprovado/backoffice/FichaFamilia/FichaFamilia.dc.html",
       "prototipo_img": "proto-FichaFamilia-semAdministrador-large-light-web-bko-ficha-familia-sem-administrador.png",
       "diff_img": "diff-web-bko-ficha-familia-sem-administrador-large.png",
-      "ssim": 0.9761,
-      "layout": 0.9971,
+      "ssim": 0.976,
+      "layout": 0.997,
       "cor": 0.9996,
-      "conteudo": 0.3281,
+      "conteudo": 0.3274,
       "aderencia": 0.9871,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "3dbf5d7f5",
-      "comparado_em": "2026-12-24T11:33:24"
+      "sha": "92635c3002",
+      "comparado_em": "2026-12-24T22:19:44"
     },
     {
       "arquivo": "web-bko-ficha-usuario-ficha-expanded.png",
@@ -667,8 +667,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "3dbf5d7f5",
-      "comparado_em": "2026-12-24T11:33:26"
+      "sha": "92635c3002",
+      "comparado_em": "2026-12-24T22:19:46"
     },
     {
       "arquivo": "web-bko-ficha-usuario-ficha-large.png",
@@ -690,8 +690,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "3dbf5d7f5",
-      "comparado_em": "2026-12-24T11:33:28"
+      "sha": "92635c3002",
+      "comparado_em": "2026-12-24T22:19:48"
     },
     {
       "arquivo": "web-bko-ficha-usuario-motivo-expanded.png",
@@ -713,8 +713,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "3dbf5d7f5",
-      "comparado_em": "2026-12-24T11:33:30"
+      "sha": "92635c3002",
+      "comparado_em": "2026-12-24T22:19:50"
     },
     {
       "arquivo": "web-bko-ficha-usuario-motivo-large.png",
@@ -736,8 +736,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "3dbf5d7f5",
-      "comparado_em": "2026-12-24T11:33:32"
+      "sha": "92635c3002",
+      "comparado_em": "2026-12-24T22:19:52"
     },
     {
       "arquivo": "web-bko-operadores-convidado-expanded.png",
