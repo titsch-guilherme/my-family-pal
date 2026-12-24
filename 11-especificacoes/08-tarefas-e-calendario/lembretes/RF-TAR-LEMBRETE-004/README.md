@@ -1,0 +1,36 @@
+---
+id: ESP-RF-TAR-LEMBRETE-004
+status: gerado
+rf: RF-TAR-LEMBRETE-004
+deriva_de: [01-requisitos-funcionais/08-tarefas-e-calendario/capacidades/lembretes]
+afeta: [servico-notificacoes, app-android, app-ios]
+atualizado: 2026-12-24
+---
+
+# RF-TAR-LEMBRETE-004 — Abrir o item pelo lembrete
+
+_Gerado por `11-especificacoes/_ferramentas/especificacao.py`; não edite à mão._
+
+Requisito: [RF-TAR-LEMBRETE-004](../../../../01-requisitos-funcionais/08-tarefas-e-calendario/capacidades/lembretes/historias-de-usuario/README.md#rf-tar-lembrete-004--abrir-o-item-pelo-lembrete-decidido-em-2026-12-24-tar-p-14) · capacidade `lembretes` · revisão: aprovado em 2026-12-24-r03 · registro de validação: `06-qualidade/validacoes/08-tarefas-e-calendario/lembretes/RF-TAR-LEMBRETE-004.md`
+
+## Specs por componente
+
+| Componente | Spec | Status | Prontidão |
+|---|---|---|---|
+| `servico-notificacoes` | [servico-notificacoes.md](servico-notificacoes.md) | a fazer | pronta |
+| `app-android` | [app-android.md](app-android.md) | a fazer | pronta |
+| `app-ios` | [app-ios.md](app-ios.md) | a fazer | pronta |
+
+## Contratos (costura entre componentes)
+
+`QRY-GetTask` ([GetTask.v1.json](../../../../codigo/contratos/planner/queries/GetTask.v1.json)), `QRY-GetEvent` ([GetEvent.v1.json](../../../../codigo/contratos/planner/queries/GetEvent.v1.json))
+
+## Ordem e paralelismo
+
+1. **Contrato** publicado em `codigo/contratos` (já é a costura entre os componentes).
+2. **Em paralelo:** `servico-notificacoes`, `app-android`, `app-ios`. Clientes e assistente usam o fake do contrato; o serviço implementa o handler.
+3. **Integração:** quando `servico-notificacoes` estiver `implementada`, o teste E2E ou de integração do fluxo troca o fake pelo serviço real (ambiente local, ADR-0035).
+
+## Design
+
+[Calendario](../../../../05-design/telas/3-aprovado/tarefas-e-calendario/Calendario/README.md), [Lembretes](../../../../05-design/telas/3-aprovado/tarefas-e-calendario/Lembretes/README.md), [QuadroTarefas](../../../../05-design/telas/3-aprovado/tarefas-e-calendario/QuadroTarefas/README.md) · componentes do design system: ActionDock, Avatar, Banner, Button, Checkbox, Chip, DatePicker, EmptyState, EventItem, Field, IconButton, ListItem, MonthGrid, NavigationRail, ProgressBar, SegmentedControl, Sheet, Skeleton, Snackbar, TabBar, TaskItem, TopBar, Widget
