@@ -28,6 +28,17 @@ jobs:
           fetch-depth: 0   # the strict validation check compares the PR with its base (DEC-933)
       - name: Conflict markers
         run: python3 -I 07-devops/ci-cd/_ferramentas/verificar_merge.py marcadores
+      - name: Generated indexes stay out of git (DEC-1360)
+        if: always()
+        run: |
+          python3 -I 07-devops/ci-cd/_ferramentas/gerar_indices.py --verificar
+          python3 -I 07-devops/ci-cd/_ferramentas/gerar_indices.py
+          python3 -I 07-devops/ci-cd/_ferramentas/test_resolver_gerados.py
+      - name: One file per decision, divergence and question, no repeated id (DEC-1360)
+        if: always()
+        run: |
+          python3 -I 08-governanca/_ferramentas/registros.py verificar
+          python3 -I 08-governanca/_ferramentas/test_registros.py
       - name: Text catalog (generated files match the catalog)
         if: always()
         run: python3 -I 01-requisitos-funcionais/_artefatos/_ferramentas/catalogo_de_textos.py verificar

@@ -1,5 +1,6 @@
 package com.myfamilypal.feature.recipes
 
+import com.myfamilypal.feature.recipes.adapters.inbound.RecipesFormat
 import com.myfamilypal.core.navigation.MfpRoute
 import com.myfamilypal.feature.recipes.fake.FakeRecipesPersona
 import kotlin.test.Test
@@ -31,5 +32,11 @@ class RfAliReceita002Test : RecipesScreenTest() {
         s.absent("Editar")
         s.absent("Excluir")
         s.exists("Marcar como favorita")
+    }
+
+    @Test
+    fun `(RF-ALI-RECEITA-002) C01 Detalhe - o meio arredonda para cima, como na web (DIV-1166)`() {
+        assertEquals(listOf("103", "101"), listOf(102.5, 100.5).map(RecipesFormat::kcal))
+        assertEquals("0,7", RecipesFormat.num(0.65))
     }
 }

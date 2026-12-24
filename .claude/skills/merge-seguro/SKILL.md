@@ -22,9 +22,10 @@ A branch a atualizar (padrão: a atual) e a base (`origin/main`, `origin/claude/
    ```
 3. **Merge:** `git merge --no-edit origin/<base>`. Nada de rebase nem force-push em branch publicada.
 4. **Conflitos:**
+   - **Primeiro**, se a branch é de antes da `DEC-1360`: `python3 -I 07-devops/ci-cd/_ferramentas/resolver_gerados.py`. Ele tira do git os índices gerados e resolve os conflitos da data no topo dos JSON e da coluna "Teste" da matriz, e leva cada decisão, divergência, pergunta e correção mecânica da branch para o arquivo dela. Um `DEC-`, `DIV-` ou `PQ-` listado como `CONFLICT` tem o número já usado na base ou mudou nos dois lados: se for outro registro, dê a ele outro número da faixa da thread. Os demais `CONFLICT` seguem pelas regras abaixo.
    - **Arquivo gerado** (a lista do passo 2 e a tabela `GENERATED` do script): fique com a versão da base (`git checkout --theirs <arquivo>`) e **regere** com o comando indicado. No `estado.json` de `10-revisoes-de-requisitos`, depois de ficar com a base, rode de novo `revisao_requisitos.py registrar <modulo> <decisoes.json>` (sem `--propagar`) para cada rodada que a branch registrou.
    - **Fonte** (requisito, protótipo, código, catálogo): resolva à mão, mantendo as duas intenções. Se as duas mudam o mesmo protótipo aprovado ou o mesmo trecho de requisito, pare e pergunte ao responsável: é decisão dele.
-   - Depois de resolver a fonte, regere tudo o que deriva dela (catálogo → `catalogo_de_textos.py gerar` e `verificar`; RF/tela → `especificacao.py gerar <modulo>`; validação → `validacao.py indice <modulo> --matriz`).
+   - Depois de resolver a fonte, regere tudo o que deriva dela (catálogo → `catalogo_de_textos.py gerar` e `verificar`; RF/tela → `especificacao.py gerar <modulo>`; os índices fora do git, com `gerar_indices.py`).
 5. **Conferir:**
    ```sh
    python3 -I 07-devops/ci-cd/_ferramentas/verificar_merge.py todos --base origin/<base>

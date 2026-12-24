@@ -3,7 +3,7 @@ id: MEM-RESUMO
 status: ativo
 deriva_de: [09-memoria-multi-sessao/logs, 08-governanca/ways-of-working.md, 08-governanca/decisoes-vigentes.md, 08-governanca/atas-e-decisoes/2026-12-07-iteracao-06.md, 08-governanca/atas-e-decisoes/2026-12-07-revisao-do-responsavel.md]
 afeta: []
-atualizado: 2026-12-23
+atualizado: 2026-12-24
 ---
 
 # Resumo do estado do projeto
@@ -14,6 +14,8 @@ Leitura obrigatória no início de cada sessão (ver `09-memoria-multi-sessao/RE
 
 - **Fase:** produto em construção e já no ar. Dev (`dev.my-family-pal.com`) recebe deploy automático a cada merge na `main` que muda o que vai para a AWS; prod (`my-family-pal.com`) tem a landing, a lista de espera e o web-app, com deploy manual só com o "sim" do responsável. Os apps Android e iOS de dev e de prod vão pelo Firebase App Distribution (PR 192, DEC-455). Contas AWS da ADR-0001, IaC da organização e das plataformas, Cognito real (Google e, atrás de flag, e-mail e senha) e observabilidade estão implantados.
 - **Módulos:** 00 (base e navegação), 01 (identidade e família), 02 (alimentação), 03 (saúde e exercícios), 06 (landing) e 07 (Início) têm código no serviço, no web, no Android e no iOS. O 02 está em prod no web desde o PR 328 (DEC-344). O 04 (assistente) tem os requisitos aprovados, e o código começou em 2026-12-23 pelo serviço `api-agente` (início e histórico, sem deploy); no web, o esqueleto fica escondido no web de dev (PR 174). O 05 (backoffice) tem os requisitos aprovados (PR 71) e só a base do `web-admin-app`: login, API de gestão e servidor MCP ainda não têm código; a implementação começou em 2026-12-23 ([log](logs/2026-12-23-backoffice-implementacao.md)). O 07 teve o painel de widgets aprovado na r10 em 20/12, ainda sem PR (veja "Abertos").
+- **Módulo 08 (tarefas e calendário):** requisitos e ADR-0086 a ADR-0090 aprovados em 2026-12-24 (rodada r03); 11 RNFs ainda propostos; telas aprovadas (r04), sem código ([log](logs/2026-12-24-modulo-de-tarefas-e-calendario.md)). Faltam os schemas e quatro ajustes de tela (r05).
+- **Módulo 09 (onboarding):** requisitos, ADR-0091 e protótipo animado aprovados em 2026-12-24 (rodada r01, DEC-1373); sem código ([log](logs/2026-12-24-modulo-de-onboarding.md)).
 - **Semana de 14 a 20/12:** cerca de 300 PRs mergeados. Os temas estão em "O que mudou na semana" abaixo.
 - **Congelamento de 2026-12-20:** a pedido do responsável (cota semanal a 95%), as threads pararam por volta das 17 h UTC. Todo o código com commit fora da `main` foi para o GitHub. O estado de cada thread está na branch `claude/open-items-2026-12-20`, em `09-memoria-multi-sessao/open-items-2026-12-20/`, com um arquivo por thread e o índice `00-indice-rodada-de-feedbacks.md`. **Comece por ele ao retomar.**
 - **Onde roda (DEC-792):** requisitos, backend, serviços, apps React e todo code review rodam na nuvem do Claude; Android e iOS, no Mac, principalmente o MacBook Air (`/Users/jessicatitschkoski/projects/my-family-pal`; o MacBook Pro continua em `/Users/gcastro/projects/my-family-pal`). No Mac, cada thread usa uma worktree em `.claude/worktrees/<nome>` do clone da máquina, e há um emulador e um simulador por máquina, com revezamento.
@@ -219,3 +221,4 @@ O índice completo de DECs e ADRs está em [`08-governanca/decisoes-vigentes.md`
 | — | 2026-12-23 | Código do módulo 04: base do `api-agente`, início e histórico de conversas | [log](logs/2026-12-23-modulo-do-assistente.md) | ativo |
 | — | 2026-12-23 | Tela de treinos no web: protótipo `TreinosPlano` alinhado ao requisito (REV-011) e os itens TRE e EXR da r31 | [log](logs/2026-12-23-tela-de-treinos-no-web.md) | ativo |
 | — | 2026-12-23 | "No cardápio" de um alimento e Fechar dos avisos do cardápio (módulo 02) | [log](logs/2026-12-23-no-cardapio-da-alimentacao.md) | ativo |
+| — | 2026-12-24 | Módulo de onboarding: requisitos, ADR-0091 e protótipo animado (módulo 09) | [log](logs/2026-12-24-modulo-de-onboarding.md) | ativo |
