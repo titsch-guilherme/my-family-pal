@@ -70,7 +70,8 @@ export const filterBaseFoods = (foods: ReadonlyArray<ListedBaseFood>, { term, st
 
 export const categoryOf = ({ category }: Pick<BaseFoodView, 'category'>): string => category ?? 'other';
 
-const rounded = (value: number, decimals: number): number => Number(value.toFixed(decimals));
+/** The same rounding as the correction (`round1`): a value sent back as shown must not count as a change. `toFixed` differs (2.15). */
+const rounded = (value: number, decimals: number): number => Math.round(value * 10 ** decimals) / 10 ** decimals;
 
 export interface BaseFoodSummary {
   readonly baseFoodId: string;
