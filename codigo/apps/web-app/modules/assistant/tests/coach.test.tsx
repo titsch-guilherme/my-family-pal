@@ -1,10 +1,11 @@
 // @vitest-environment jsdom
 // The panel of the workout when something else writes on the same session, and when a change is not taken (RF-IA-TREINO).
-import { screen } from '@testing-library/react';
+import { act, fireEvent, screen } from '@testing-library/react';
 import { expect, it } from 'vitest';
 import { createCoach } from '../src/application/coach.ts';
+import { workoutOfToday } from '../src/adapters/outbound/prototype-views.ts';
 import { logged, type Workout } from '../src/domain/workout.ts';
-import { DONE, FakeDevice, open, PULL, says, ScriptedGateway, ScriptedWorkouts, send, STARTED } from './harness.tsx';
+import { button, DONE, FakeDevice, open, PULL, says, ScriptedGateway, ScriptedWorkouts, send, STARTED } from './harness.tsx';
 
 const settled = () => new Promise((resolve) => setTimeout(resolve, 0));
 const AT = '2026-12-08T12:30:00.000Z';
@@ -72,4 +73,22 @@ it('opens the workout screen on the session of the dependent', async () => {
     'end',
   );
   expect(screen.getByRole('link', { name: 'Abrir treino completo' }).getAttribute('href')).toBe('/workouts/session?member=lia');
+});
+
+it('starts the workout of a dependent while the person has one in progress', async () => {
+  const lia = { memberId: 'lia', displayName: 'Lia' };
+  const workouts = new ScriptedWorkouts(PULL);
+  await open(new ScriptedGateway(), { conversationId: 'c1', messages: [{ messageId: 'a', role: 'assistant', state: 'complete', parts: [{ ...workoutOfToday(), target: lia }] }] }, '/assistant', workouts);
+  await act(async () => void fireEvent.click(button('Começar treino')));
+  expect(workouts.calls).toEqual(['start puxar-1']);
+});
+
+it('shows the load of a record as it was logged', async () => {
+  const workouts = new ScriptedWorkouts({ ...PULL, exercises: PULL.exercises.map((exercise) => ({ ...exercise, sets: exercise.sets.map((set) => ({ ...set, completedAt: AT })) })) });
+  workouts.finish = ({ sessionId, name }) =>
+    Promise.resolve({ sessionId, name, exerciseCount: 3, durationMinutes: 58, setCount: 5, volumeKg: 6240.5, records: [{ exerciseName: 'Puxada na polia', kind: 'max_load', value: 32.25 }] });
+  await open(new ScriptedGateway(), undefined, '/assistant', workouts);
+  await act(async () => void fireEvent.click(button('Continuar com o assistente')));
+  await act(async () => void fireEvent.click(button('Concluir treino')));
+  expect(screen.getByText('Maior carga: 32,25 kg')).toBeTruthy();
 });

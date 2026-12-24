@@ -95,7 +95,7 @@ function SessionAction({ part }: { readonly part: SessionActionPart }) {
 /** The workout saved on the panel, with what the service counted (RF-IA-TREINO-007). */
 function WorkoutDone({ summary }: { readonly summary: WorkoutSummary }) {
   const { pounds, shown } = useLoadUnit();
-  return <ViewCardView part={summaryCard(summary, (kg) => `${count(Math.round(shown(kg) * 10) / 10)} ${pounds ? t.health.unitLb : t.assistant.workout.kg}`)} />;
+  return <ViewCardView part={summaryCard(summary, (kg) => `${count(Math.round(shown(kg) * 100) / 100)} ${pounds ? t.health.unitLb : t.assistant.workout.kg}`)} />;
 }
 
 /** Which one: each button says the name and what tells it apart (RF-IA-CONVERSA-004). */
