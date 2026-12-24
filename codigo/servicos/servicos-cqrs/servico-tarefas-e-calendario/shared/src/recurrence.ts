@@ -26,6 +26,20 @@ const rawDate = (rule: ScheduledRecurrence, start: string, n: number): string =>
   }
 };
 
+/** More positions than a rule can have in so many days: past this the search would try dates after the year 9999. */
+const positionsIn = (rule: ScheduledRecurrence, days: number): number => {
+  switch (rule.frequency) {
+    case 'daily':
+      return Math.floor(days / rule.interval) + 2;
+    case 'weekly':
+      return (Math.floor(days / (7 * rule.interval)) + 2) * rule.weekdays.length;
+    case 'monthly':
+      return Math.floor(days / (28 * rule.interval)) + 2;
+    case 'yearly':
+      return Math.floor(days / (365 * rule.interval)) + 2;
+  }
+};
+
 export class Cycles {
   readonly #rule: ScheduledRecurrence;
   readonly #start: string;
@@ -52,9 +66,8 @@ export class Cycles {
 
   /** The first date of the repetition on or after `date`. */
   from(date: string): Cycle | undefined {
-    // Dates are at least one day apart, so the position is never beyond the days since the start.
     let low = 0;
-    let high = Math.max(0, daysBetween(this.#start, date));
+    let high = positionsIn(this.#rule, Math.max(0, daysBetween(this.#start, date)));
     while (low < high) {
       const middle = (low + high) >> 1;
       if (rawDate(this.#rule, this.#start, middle + this.#skipped) < date) low = middle + 1;
@@ -69,7 +82,7 @@ export class Cycles {
     const limit = this.#last !== undefined && this.#last < date ? this.#last : date;
     if (limit < this.#start) return undefined;
     let low = 0;
-    let high = daysBetween(this.#start, limit) + 1;
+    let high = positionsIn(this.#rule, daysBetween(this.#start, limit));
     while (low < high) {
       const middle = (low + high) >> 1;
       if (rawDate(this.#rule, this.#start, middle + this.#skipped) <= limit) low = middle + 1;

@@ -16,6 +16,13 @@ describe('dates of a repetition', () => {
     expect(dates(rule, '2026-12-02', '2026-12-01', '2026-12-31')).toEqual(['2026-12-03', '2026-12-14', '2026-12-17', '2026-12-28', '2026-12-31']);
   });
 
+  it('a yearly one that started long ago is still found', () => {
+    const cycles = new Cycles({ ...base, frequency: 'yearly', interval: 1 }, '1950-05-05');
+    expect(cycles.from('2026-12-24')).toEqual({ index: 77, date: '2027-05-05' });
+    expect(cycles.upTo('2026-12-24')).toEqual({ index: 76, date: '2026-05-05' });
+    expect(new Cycles({ ...base, frequency: 'yearly', interval: 5 }, '2016-01-01').from('2028-01-01')?.date).toBe('2031-01-01');
+  });
+
   it('monthly on day 31 uses the last day of a shorter month', () => {
     const rule = { ...base, frequency: 'monthly', interval: 1, monthDay: 31 } as const;
     expect(dates(rule, '2027-01-31', '2027-01-01', '2027-04-30')).toEqual(['2027-01-31', '2027-02-28', '2027-03-31', '2027-04-30']);
