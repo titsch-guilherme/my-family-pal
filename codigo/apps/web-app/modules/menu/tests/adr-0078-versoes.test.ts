@@ -69,4 +69,21 @@ describe('[RNF-CQRS-CONS-001] ADR-0078 nas leituras do módulo menu no web', () 
     await gateway.listRecipes('f-1');
     expect(queriesOf('SearchRecipes')).toEqual([undefined]);
   });
+
+  it('[RNF-CQRS-CONS-001] ler a lista de compras depois de aprovar espera só a lista, e a semana ainda espera a versão dela', async () => {
+    const sent: HttpRequest[] = [];
+    const versions = [{ aggregateId: 'menu/2026-12-21', version: 2 }, { aggregateId: 'shopping/list', version: 5 }];
+    const http: HttpClient = {
+      async request<T>(request: HttpRequest) {
+        sent.push(request);
+        const data = request.path.endsWith('/ApproveWeeklyMenu') ? { status: 'completed', versions, result: {} } : { menu: null, ready: true, toBuy: [], checked: [] };
+        return { status: 200, headers: new Headers(), data: data as T, correlationId: 'c' };
+      },
+    };
+    const gateway = createHttpMenuGateway(http);
+    await gateway.approveMenu('f-1', 'c-1');
+    await gateway.getShoppingList('f-1');
+    await gateway.getWeeklyMenu('f-1', '2026-12-21');
+    expect(sent.slice(1).map((r) => r.query?.versions)).toEqual(['shopping/list:5', 'menu/2026-12-21:2']);
+  });
 });

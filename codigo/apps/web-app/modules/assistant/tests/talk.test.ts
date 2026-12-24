@@ -8,7 +8,7 @@ const RATE: NoticePart = { type: 'notice', kind: 'limit', messageKey: 'assistant
 const STARTED: AnswerEvent = { type: 'message.started', conversationId: 'c1', messageId: 'a1' };
 const delta = (partIndex: number, text: string): AnswerEvent => ({ type: 'text.delta', messageId: 'a1', partIndex, delta: text });
 const apply = (start: Conversation, ...events: readonly AnswerEvent[]) => events.reduce(received, start);
-const question = asked(EMPTY_CONVERSATION, 'q1', 'oi');
+const question = asked(EMPTY_CONVERSATION, { clientMessageId: 'q1', text: 'oi' });
 
 describe('conversation', () => {
   it('goes from thinking to the text, part by part, and ends', () => {
@@ -28,11 +28,29 @@ describe('conversation', () => {
     expect(failed.messages[1]?.refuses).toBeUndefined();
   });
 
+  it('puts the same request in the place of an attempt that did nothing, and only then', () => {
+    const failed = apply(question, STARTED, delta(0, 'Vou'), { type: 'message.failed', messageId: 'a1', notice: RATE });
+    const ids = (conversation: Conversation) => conversation.messages.map((message) => message.messageId);
+    expect(ids(asked(failed, { clientMessageId: 'q2', text: 'oi' }))).toEqual(['q2']);
+    expect(ids(asked(failed, { clientMessageId: 'q2', text: 'e amanhã?' }))).toEqual(['q1', 'a1', 'q2']);
+    const card: AnswerEvent = { type: 'part.added', messageId: 'a1', partIndex: 0, part: { type: 'result_card', actionId: 'x', domain: 'health', title: 'Peso' } };
+    const partly = apply(question, STARTED, card, { type: 'message.failed', messageId: 'a1', notice: RATE });
+    expect(ids(asked(partly, { clientMessageId: 'q2', text: 'oi' }))).toEqual(['q1', 'a1', 'q2']);
+  });
+
+  it('after some attempts, waits for the service to say whether the new one takes the place', () => {
+    const attempts: NoticePart = { type: 'notice', kind: 'attempts', messageKey: 'assistant.attempts.title', retry: true };
+    const again = asked(apply(question, STARTED, { type: 'message.failed', messageId: 'a1', notice: attempts }), { clientMessageId: 'q2', text: 'oi' });
+    const ids = (conversation: Conversation) => conversation.messages.map((message) => message.messageId);
+    expect(ids(apply(again, STARTED))).toEqual(['q2', 'a1']);
+    expect(ids(apply(again, { ...STARTED, messageId: 'a2' }))).toEqual(['q1', 'a1', 'q2', 'a2']);
+  });
+
   it('shows a refusal that comes without a start, and replaces it when the request is sent again', () => {
     const refused = apply(question, { type: 'message.failed', messageId: 'x', notice: RATE });
     expect(refused.messages[1]).toMatchObject({ state: 'failed', parts: [RATE], refuses: 'q1' });
     expect(refused.activity).toBeUndefined();
-    expect(asked(refused, 'q1', 'oi').messages.map((message) => message.messageId)).toEqual(['q1']);
+    expect(asked(refused, { clientMessageId: 'q1', text: 'oi' }).messages.map((message) => message.messageId)).toEqual(['q1']);
   });
 
   it('keeps the emergency notice that comes before a refusal', () => {
@@ -40,11 +58,11 @@ describe('conversation', () => {
     const refused = apply(question, { type: 'part.added', messageId: 'x', partIndex: 0, part: emergency }, { type: 'message.failed', messageId: 'x', notice: RATE });
     expect(refused.messages[1]).toMatchObject({ state: 'failed', parts: [emergency, RATE], refuses: 'q1' });
     expect(refused.activity).toBeUndefined();
-    expect(asked(refused, 'q1', 'oi').messages.map((message) => message.messageId)).toEqual(['q1']);
+    expect(asked(refused, { clientMessageId: 'q1', text: 'oi' }).messages.map((message) => message.messageId)).toEqual(['q1']);
   });
 
   it('finds the request of an answer', () => {
-    const two = asked(apply(question, STARTED), 'q2', 'e amanhã?');
+    const two = asked(apply(question, STARTED), { clientMessageId: 'q2', text: 'e amanhã?' });
     expect(requestOf(two, two.messages[1]!)?.messageId).toBe('q1');
   });
 

@@ -216,11 +216,12 @@ describe('cards of data, with the real services', () => {
 
   it('answers in text what has no card, and when the card could not be read', async () => {
     const world = await makeWorld(new ScriptedModel());
-    const { guilhermeId } = world.family;
+    const { guilhermeId, marinaId } = world.family;
     expect(await shown(world, 'get_dietary_restrictions', { memberId: guilhermeId })).toBeUndefined();
-    await weigh(world, guilhermeId, 84, TODAY);
-    world.down.add('GetMyPreferences');
-    expect(await shown(world, 'get_progress_history', { memberId: guilhermeId, measureId: 'body-weight' })).toBeUndefined();
+    await weigh(world, marinaId, 84, TODAY);
+    // Whose data it is, which only the card asks for.
+    world.down.add('ListFamilyMembers');
+    expect(await shown(world, 'get_progress_history', { memberId: marinaId, measureId: 'body-weight' })).toBeUndefined();
     expect(world.lastAnswers()[0]).toMatchObject({ failed: false, content: expect.not.stringContaining('"card"') });
   });
 
@@ -270,6 +271,15 @@ describe('cards of data, with the real services', () => {
     world.model.add(call('get_food_diary', { memberId: guilhermeId, date: TODAY }), call('propose_meal_log', { meal: 'lunch', items: [{ kind: 'food', foodId, measureId: 'gram', quantity: 150 }] }));
     const { events } = await world.send('almocei arroz', guilherme);
     expect(cardsOf(events)).toMatchObject([{ type: 'proposal', kind: 'meal_log', state: 'pending' }]);
+  });
+
+  it('shows only the question when a request that looked something up ends in one', async () => {
+    const world = await makeWorld(new ScriptedModel());
+    const { guilhermeId, liaId } = world.family;
+    await eat(world, guilhermeId, 'breakfast', 'Pão', 300);
+    world.model.add(call('get_food_diary', { memberId: guilhermeId, date: TODAY }), { deltas: ['De quem?'], calls: [['ask_to_choose', { of: 'members', options: [{ id: guilhermeId, label: 'Guilherme' }, { id: liaId, label: 'Lia' }] }]] });
+    const { events } = await world.send('repete o café de ontem', guilherme);
+    expect(cardsOf(events)).toMatchObject([{ type: 'choice', options: [{ optionId: guilhermeId }, { optionId: liaId }] }]);
   });
 
   it('tells the model about the card when the data is too long for it', async () => {

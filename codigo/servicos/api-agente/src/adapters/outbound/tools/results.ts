@@ -10,6 +10,7 @@ import { createGoal, updateGoal } from './goals.ts';
 import { amountLabel, dateLabel, dayLabel, fitted, joined, mealLabel, measureLabel, numberLabel, portionLabel, textOf, type Meal, type Measured, type TextKey } from './labels.ts';
 import { duplicateMeal, duplicateWeeklyMenu, updateMenuMeal } from './menu.ts';
 import { generateWeeklyMenu } from './menu-generation.ts';
+import { setTrainingDefaults } from './training-defaults.ts';
 import { createWorkout, setWorkoutPlan, updateWorkout } from './workout-changes.ts';
 import { copyDiaryMeal, setFavoriteItem, setMemberMacroTargets } from './member-nutrition.ts';
 import { invalid, isRefusal, targetOf, type Read, type Refusal } from './reads.ts';
@@ -31,6 +32,8 @@ export interface DirectCommand {
   readonly completed?: (result: unknown) => { readonly meta?: string; readonly shown?: readonly MessagePart[] };
   /** Id of what was created, for the link of the card. */
   readonly createdId?: (result: unknown, aggregateId: string) => string;
+  /** What the model tells the person and the card does not say. */
+  readonly data?: unknown;
   /** What the tool adds to the command. */
   readonly added?: Args;
   /** What was asked for in the command, one by one, in words: the card says the ones that were applied. */
@@ -46,7 +49,7 @@ export type DescribeDirect = (args: Readonly<Record<string, unknown>>, context: 
 
 const progressCard = (memberId: string, measured: Measured, value: number, date: string, context: ToolContext): DirectCommand['result'] => ({
   title: measureLabel(measured, context.locale),
-  meta: joined(amountLabel(value, measured, context.locale), dateLabel(date, context)),
+  meta: joined(amountLabel(value, measured, context), dateLabel(date, context)),
   link: { destination: 'health.progress', entityId: memberId },
 });
 
@@ -96,7 +99,7 @@ const logPlannedMeal: DescribeDirect = async (args, context, read) => {
     value: joined(planned.recipeName, when),
     record: `${textOf('diary.atePlanned', locale)}: ${joined(planned.recipeName, meal, dayLabel(date, context))}`,
     ...whose,
-    result: { title: planned.recipeName, meta: joined(when, portionLabel(servings, 'serving', locale), `${numberLabel(Math.round((planned.kcal * servings) / planned.portion), locale)} kcal`), link: { destination: 'nutrition.diary', entityId: memberId } },
+    result: { title: planned.recipeName, meta: joined(when, portionLabel(servings, 'serving', context), `${numberLabel(Math.round((planned.kcal * servings) / planned.portion), locale)} kcal`), link: { destination: 'nutrition.diary', entityId: memberId } },
     undo: (made) => ({ service: 'nutrition', name: 'DeleteDiaryEntry', body: { familyId: member.familyId, entryId: (made as { entryIds: [string] }).entryIds[0] } }),
   };
 };
@@ -142,6 +145,7 @@ export const RESULTS: Readonly<Record<string, DescribeDirect>> = {
   SetFavoriteItem: setFavoriteItem,
   SetFoodAllergens: setFoodAllergens,
   SetMemberMacroTargets: setMemberMacroTargets,
+  SetTrainingDefaults: setTrainingDefaults,
   UpdateCustomExercise: updateCustomExercise,
   UpdateDiaryEntry: updateDiaryEntry,
   UpdateFood: updateFood,

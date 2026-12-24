@@ -3,7 +3,7 @@ id: ARQ-INFRA-IAC-CICD
 status: proposto
 deriva_de: [03-arquitetura/01-sistema/02-decisoes-adr/0001-estrategia-multi-conta-aws.md, 03-arquitetura/01-sistema/02-decisoes-adr/0002-regiao-aws-primaria.md, 03-arquitetura/01-sistema/02-decisoes-adr/0008-iac-aws-cdk-typescript.md, 03-arquitetura/01-sistema/02-decisoes-adr/0009-ci-cd-github-actions-oidc.md, 03-arquitetura/01-sistema/02-decisoes-adr/0036-workflows-github-templates-de-pr-e-testes-locais.md, codigo/infra, .github/workflows, 98-prompt/2026-12-13-001-diagrama-iac-e-ci-cd.md]
 afeta: [07-devops/ci-cd, 07-devops/infra-como-codigo, codigo/infra]
-atualizado: 2026-12-13
+atualizado: 2026-12-24
 ---
 
 # IaC e esteira de CI/CD — diagrama arquitetural
@@ -86,7 +86,7 @@ flowchart TB
     direction TB
     S1["mfp-org-structure<br/>OUs e contas (importadas, retidas)"]
     S2["mfp-org-identity<br/>Identity Center: permission sets e atribuições"]
-    S3["mfp-org-billing<br/>Budgets dev US$ 20 · prod US$ 50<br/>Cost Anomaly Detection"]
+    S3["mfp-org-billing<br/>Budgets dev US$ 40 · prod US$ 50<br/>Cost Anomaly Detection"]
     S4["mfp-org-services<br/>tipos de política, acesso confiável,<br/>administrador delegado = mfp-security"]
     S5["mfp-org-guardrails<br/>SCPs, RCPs, tag policy por estágio"]
     S6["mfp-org-baseline<br/>StackSets mfp-cdk-bootstrap e mfp-baseline"]
