@@ -405,8 +405,7 @@
       },
       "required": [
         "item",
-        "history",
-        "nextCursor"
+        "history"
       ]
     }
   },
