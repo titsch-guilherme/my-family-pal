@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-BKO-VISAO-002-servico-identidade-familia
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
-responsavel: 
+responsavel: Implementar busca e fichas do backoffice
 rf: RF-BKO-VISAO-002
 componente: servico-identidade-familia
 deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/visao-do-usuario-e-da-familia/historias-de-usuario, 10-revisoes-de-requisitos/05-backoffice]
 afeta: [servico-identidade-familia]
 base: af374de88dcfa82c
-atualizado: 2026-12-23
+atualizado: 2026-12-24
 ---
 
 # RF-BKO-VISAO-002 · servico-identidade-familia — Ficha do usuário
@@ -99,3 +99,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-23 | criada | gerada a partir do RF aprovado |
+| 2026-12-24 | status a fazer → em implementação | Implementar busca e fichas do backoffice |

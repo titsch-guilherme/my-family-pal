@@ -1975,6 +1975,9 @@ importers:
       '@fastify/aws-lambda':
         specifier: 6.4.2
         version: 6.4.2
+      '@mfp/admin-kit':
+        specifier: workspace:*
+        version: link:../../../../pacotes/admin-kit
       '@mfp/contracts':
         specifier: workspace:*
         version: link:../../../../contratos
@@ -1991,6 +1994,9 @@ importers:
       '@types/node':
         specifier: 26.6.11
         version: 26.6.11
+      ajv:
+        specifier: 8.20.0
+        version: 8.20.0
       esbuild:
         specifier: 0.28.2
         version: 0.28.2
