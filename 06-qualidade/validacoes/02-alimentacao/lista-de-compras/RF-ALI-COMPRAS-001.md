@@ -31,7 +31,7 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | RN | `RN-ALI-COMPRAS-015` | `a7f91a7ab6944cc6` | E1 |
 | Contrato | `codigo/contratos/nutrition/queries/GetShoppingList.v1.json` | `319a093f23fa5c47` | E1 |
 | Contrato | `codigo/contratos/nutrition/commands/PrepareShoppingList.v1.json` | `736ee1280774420a` | E1 |
-| Tela | `alimentacao/Cardapio` | `0b7b890f0188861a` | E1 |
+| Tela | `alimentacao/Cardapio` | `c3860d37b297df52` | E3 |
 | Tela | `alimentacao/ListaDeCompras` | `4c24bbb93344952c` | E1 |
 | Componente | `Accordion` | `ceea928c8d42482f` | E1 |
 | Componente | `ActionDock` | `d67f7589857e9fd0` | E1 |
@@ -67,25 +67,25 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 Abrir a lista pelo Cardápio | ali | N/A | N/A — a entrada pelo Cardápio é só da tela | — | — | — |
 | C01 Abrir a lista pelo Cardápio | and | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
 | C01 Abrir a lista pelo Cardápio | ios | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
-| C01 Abrir a lista pelo Cardápio | web | mockado | `codigo/apps/web-app/modules/menu/tests/rf-ali-compras-001.test.tsx` | Local (Vitest) | E2 | passou |
-| C02 A mesma lista para todos | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-compras-001.test.ts` | Local (Vitest) | E1 | passou |
+| C01 Abrir a lista pelo Cardápio | web | mockado | `codigo/apps/web-app/modules/menu/tests/rf-ali-compras-001.test.tsx` | Local (Vitest) | E3 | passou |
+| C02 A mesma lista para todos | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-compras-001.test.ts` | Local (Vitest) | E3 | passou |
 | C02 A mesma lista para todos | and | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
 | C02 A mesma lista para todos | ios | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
 | C02 A mesma lista para todos | web | N/A | N/A — regra do serviço, provada em `ali`; no web entra na jornada E2E depois do merge em dev (DEC-673) | — | — | — |
 | C03 Lista vazia | ali | N/A | N/A — o estado vazio é só da tela | — | — | — |
 | C03 Lista vazia | and | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
 | C03 Lista vazia | ios | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
-| C03 Lista vazia | web | mockado | `codigo/apps/web-app/modules/menu/tests/rf-ali-compras-001.test.tsx` | Local (Vitest) | E2 | passou |
-| C04 Dependente com conta usa a lista | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-compras-001.test.ts` | Local (Vitest) | E1 | passou |
+| C03 Lista vazia | web | mockado | `codigo/apps/web-app/modules/menu/tests/rf-ali-compras-001.test.tsx` | Local (Vitest) | E3 | passou |
+| C04 Dependente com conta usa a lista | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-compras-001.test.ts` | Local (Vitest) | E3 | passou |
 | C04 Dependente com conta usa a lista | and | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
 | C04 Dependente com conta usa a lista | ios | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
-| C04 Dependente com conta usa a lista | web | mockado | `codigo/apps/web-app/modules/menu/tests/rf-ali-compras-001.test.tsx` | Local (Vitest) | E2 | passou |
+| C04 Dependente com conta usa a lista | web | mockado | `codigo/apps/web-app/modules/menu/tests/rf-ali-compras-001.test.tsx` | Local (Vitest) | E3 | passou |
 | C05 Sem conexão | ali | N/A | N/A — sem conexão é só do cliente | — | — | — |
 | C05 Sem conexão | and | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
 | C05 Sem conexão | ios | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
-| C05 Sem conexão | web | mockado | `codigo/apps/web-app/modules/menu/tests/rf-ali-compras-001.test.tsx` | Local (Vitest) | E2 | passou |
-| C06 Quem não é da família | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-compras-001.test.ts` | Local (Vitest) | E1 | passou |
-| C06 Quem não é da família | ali | mockado (HTTP + leitura em memória) | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-compras-001.test.ts` | Local (Vitest) | E1 | passou |
+| C05 Sem conexão | web | mockado | `codigo/apps/web-app/modules/menu/tests/rf-ali-compras-001.test.tsx` | Local (Vitest) | E3 | passou |
+| C06 Quem não é da família | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-compras-001.test.ts` | Local (Vitest) | E3 | passou |
+| C06 Quem não é da família | ali | mockado (HTTP + leitura em memória) | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-compras-001.test.ts` | Local (Vitest) | E3 | passou |
 | C06 Quem não é da família | and | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
 | C06 Quem não é da família | ios | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
 | C06 Quem não é da família | web | N/A | N/A — regra do serviço, provada em `ali`; no web entra na jornada E2E depois do merge em dev (DEC-673) | — | — | — |
@@ -98,6 +98,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|
 | E1 | 2026-12-24 | `0289b969` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#475; `command-side` 214 de 214 e `query-side` 190 de 190 |
 | E2 | 2026-12-24 | `0793f8e7` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#475; módulo `menu` do web-app 84 de 84 |
+| E3 | 2026-12-24 | `ea7ba246` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#475, com a `main` em `141fb32f`; `command-side` 214 de 214, `query-side` 190 de 190 e módulo `menu` do web-app 86 de 86 |
 
 ## 3. RNF verificados junto
 
@@ -111,6 +112,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | Rodada | Data | Artefatos alterados | Critérios reexecutados | Sem impacto (motivo) | Execução |
 |---|---|---|---|---|---|
 | V1 | 2026-12-24 | validação inicial | C01, C02, C03, C04, C05, C06 | — | E1 |
+| V2 | 2026-12-24 | Tela `alimentacao/Cardapio` 0b7b890f→c3860d37 | C01, C02, C03, C04, C05, C06 | — | E3 |
 
 ## 5. Critérios retirados
 
