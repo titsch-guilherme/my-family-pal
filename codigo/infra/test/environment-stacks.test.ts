@@ -74,6 +74,9 @@ const PUBLIC_ROUTES = {
     'POST /api/waitlist/v1/unsubscribe',
   ],
   dev: [
+    // The MCP server checks the token itself: its 401 says where to sign in (ADR-0062).
+    'ANY /mcp',
+    'GET /.well-known/oauth-protected-resource/mcp',
     'POST /api/auth/v1/session',
     'POST /api/backoffice/v1/commands/CreateTestOperator',
     'POST /api/backoffice/v1/commands/DeleteTestOperator',

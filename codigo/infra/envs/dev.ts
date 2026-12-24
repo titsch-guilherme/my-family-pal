@@ -40,6 +40,11 @@ export const dev: EnvConfig = {
     cognitoPrefix: 'mfp-dev-backoffice',
     callbacks: [`${backoffice}/auth/callback`, 'http://localhost:3200/auth/callback'],
     logouts: [`${backoffice}/`, 'http://localhost:3200/'],
+    mcpClients: {
+      // The port is fixed: `claude mcp add --callback-port 8765` (runbook of the component).
+      'claude-code': ['http://localhost:8765/callback'],
+      'claude-ai': ['https://claude.ai/api/mcp/auth_callback'],
+    },
     firstAdminEmail: process.env.MFP_BACKOFFICE_ADMIN_EMAIL_DEV ?? '',
   },
   api: { corsOrigins: [origin, preview, 'http://localhost:4000'] },
