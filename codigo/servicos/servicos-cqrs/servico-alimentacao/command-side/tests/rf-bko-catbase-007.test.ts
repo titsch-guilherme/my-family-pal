@@ -11,7 +11,7 @@ const correct = (changes: BaseItemChanges) => {
   const { item, change, changes: fields } = reviseItem(yogurt, changes, false, nextId)!;
   const entry: HistoryEntry = {
     foodId: item.foodId, version: 2, at: '2026-12-24T12:00:00.000Z', change, changes: fields, previous: yogurt,
-    operatorId: 'o1', operatorName: 'Caio', channel: 'web', reason: 'Rótulo novo',
+    operatorId: 'o1', operatorName: 'Caio', channel: 'web', reason: 'Rótulo novo', batchId: 'L-0001',
   };
   return { item, entry };
 };
