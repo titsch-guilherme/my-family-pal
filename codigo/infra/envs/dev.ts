@@ -42,8 +42,8 @@ export const dev: EnvConfig = {
     logouts: [`${backoffice}/`, 'http://localhost:3200/'],
     mcpClients: {
       // The port is fixed: `claude mcp add --callback-port 8765` (runbook of the component).
-      'claude-code': ['http://localhost:8765/callback'],
-      'claude-ai': ['https://claude.ai/api/mcp/auth_callback'],
+      'claude-code': { name: 'Claude Code', callbacks: ['http://localhost:8765/callback'] },
+      'claude-ai': { name: 'Claude', callbacks: ['https://claude.ai/api/mcp/auth_callback'] },
     },
     firstAdminEmail: process.env.MFP_BACKOFFICE_ADMIN_EMAIL_DEV ?? '',
   },
@@ -70,7 +70,8 @@ export const dev: EnvConfig = {
     repository: 'titsch-guilherme/my-family-pal',
     workflow: 'ci-app-android.yml',
     label: 'mfp-ci',
-    max: 2,
+    // Each machine lives for one job, so more of them empty the queue sooner at the same cost per job.
+    max: 6,
     // 8 vCPUs and at least 16 GB, cheapest spot first (2026-12-24).
     instanceTypes: ['m6a.2xlarge', 'c7i.2xlarge', 'm7a.2xlarge', 'c7a.2xlarge'],
     tokenSecretName: 'mfp/dev/ci-runners/github-token',

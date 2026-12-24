@@ -7,7 +7,7 @@ rf: RF-ALI-ALIMENTO-019
 componente: servico-alimentacao
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-alimentos/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [servico-alimentacao]
-base: eb495efdf3cf60bd
+base: a4af76361f1b36e9
 atualizado: 2026-12-24
 ---
 
@@ -91,7 +91,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Contrato | `codigo/contratos/nutrition/commands/GenerateWeeklyMenu.v1.json` | `ef9f23e8cffd8809` |
 | Contrato | `codigo/contratos/nutrition/commands/SetFoodMenuMeals.v1.json` | `12a70637b792fabd` |
 | Contrato | `codigo/contratos/nutrition/events/FoodMenuMealsSet.v1.json` | `4cf71f34ab8b6466` |
-| Contrato | `codigo/contratos/nutrition/queries/GetFood.v1.json` | `17c9e4ecbf5f336a` |
+| Contrato | `codigo/contratos/nutrition/queries/GetFood.v1.json` | `73d0541bfa63d56f` |
 | Contrato | `codigo/contratos/nutrition/queries/GetFoodDiary.v1.json` | `f958d6b7b83b8491` |
 | Contrato | `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` | `02a8cf1e7fd041b5` |
 <!-- gerado:fim -->
@@ -108,3 +108,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 |---|---|---|
 | 2026-12-23 | criada | gerada a partir do RF aprovado |
 | 2026-12-24 | base alterada | Contrato `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` (8648b815→02a8cf1e) |
+| 2026-12-24 | base alterada | Contrato `codigo/contratos/nutrition/queries/GetFood.v1.json` (17c9e4ec→2c750c90) |
+| 2026-12-24 | base alterada | Contrato `codigo/contratos/nutrition/queries/GetFood.v1.json` (2c750c90→73d0541b) |

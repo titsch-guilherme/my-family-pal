@@ -63,6 +63,11 @@ class FoodsScreenshotTest(private val v: Variante<FoodsScreens>) {
         val casos: List<Caso<FoodsScreens>> = listOf(
             // ------------------------------------------------------------------ Diário
             diario("RF-ALI-DIARIO-001", "diario-hoje") { diary() },
+            // RN-ALI-DIARIO-019: offline, the day kept on the device with the notice and no add button.
+            diario("RF-ALI-DIARIO-003", "diario-sem-conexao") {
+                world.connectivity.set(false)
+                diary()
+            },
             diario("RF-ALI-DIARIO-015", "diario-menu-add") {
                 diary()
                 clickLast("Adicionar")
@@ -210,6 +215,14 @@ class FoodsScreenshotTest(private val v: Variante<FoodsScreens>) {
                 detail(ARROZ)
                 click("Adicionar ao catálogo da família")
                 detail(ARROZ)
+            },
+            // RF-ALI-ALIMENTO-004 C02: the family already copied the item; the add is refused, the action goes away.
+            alimentos("RF-ALI-ALIMENTO-004", "alimentos-ja-na-familia") {
+                world.state.family = world.state.family + world.state.base.first { it.foodId == ARROZ }.copy(foodId = "copia-arroz", fromBaseFoodId = ARROZ)
+                detail(ARROZ)
+                click("Adicionar ao catálogo da família")
+                exists("Já está no catálogo da família")
+                absent("Adicionar ao catálogo da família")
             },
             alimentos("RF-ALI-ALIMENTO-003", "alimentos-detalhe-familia") { detail(PAO_DE_QUEIJO) },
             alimentos("RF-ALI-ALIMENTO-003", "alimentos-detalhe-dependente") { detail(PAO_DE_QUEIJO) },

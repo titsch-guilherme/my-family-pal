@@ -1,5 +1,5 @@
 // The base catalog partition of the write table as the load sees it (ADR-0074 items 3 and 4):
-//   CATALOG#base  FOOD#<foodId>   { entity: 'BaseFood', data: <item>, origin, itemHash, loadVersion }
+//   CATALOG#base  FOOD#<foodId>   { entity: 'BaseFood', data: <item>, origin, itemHash, loadVersion, loadedAt }
 //   CATALOG#base  GTIN#<code>     { entity: 'BaseBarcode', foodId }      direct barcode read (ADR-0074 item 5)
 //   CATALOG#base  META#load       { version, report, appliedAt }        the version applied last
 // Base items are not events: the outbox Pipe only forwards `entity = Event`, so a load does not reach the bus.
@@ -57,7 +57,7 @@ export class DynamoBaseCatalogLoadStore implements BaseCatalogLoadStore {
       await this.#client.send(
         new PutCommand({
           TableName: this.#table,
-          Item: { PK: BASE_PK, SK: `FOOD#${item.foodId}`, entity: 'BaseFood', data: item, origin: 'carga', itemHash, loadVersion: version },
+          Item: { PK: BASE_PK, SK: `FOOD#${item.foodId}`, entity: 'BaseFood', data: item, origin: 'carga', itemHash, loadVersion: version, loadedAt: new Date().toISOString() },
           ConditionExpression: 'attribute_not_exists(PK) OR attribute_not_exists(origin) OR origin <> :bo',
           ExpressionAttributeValues: { ':bo': 'backoffice' },
         }),

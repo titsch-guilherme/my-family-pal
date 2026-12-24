@@ -1,0 +1,358 @@
+{
+  "modulo": "09-onboarding",
+  "plataformas": [
+    "and",
+    "ios",
+    "web",
+    "mcp-mem"
+  ],
+  "motivos": [
+    "login-google",
+    "tempo",
+    "falha-induzida",
+    "sistema-operacional",
+    "segundo-aparelho",
+    "modulo-escondido",
+    "plataforma",
+    "so-visual"
+  ],
+  "linhas": [
+    {
+      "rf": "RF-ONB-MODULOS-001",
+      "cenario": "C01",
+      "titulo": "Primeira abertura depois de criar a família",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ONB-MODULOS-001",
+      "cenario": "C01",
+      "titulo": "Primeira abertura depois de criar a família",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ONB-MODULOS-001",
+      "cenario": "C01",
+      "titulo": "Primeira abertura depois de criar a família",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-apresentacao-dos-modulos"
+    },
+    {
+      "rf": "RF-ONB-MODULOS-001",
+      "cenario": "C02",
+      "titulo": "Quem entra por convite",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ONB-MODULOS-001",
+      "cenario": "C02",
+      "titulo": "Quem entra por convite",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ONB-MODULOS-001",
+      "cenario": "C02",
+      "titulo": "Quem entra por convite",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-apresentacao-dos-modulos"
+    },
+    {
+      "rf": "RF-ONB-MODULOS-001",
+      "cenario": "C03",
+      "titulo": "Antes de entrar na conta",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ONB-MODULOS-001",
+      "cenario": "C03",
+      "titulo": "Antes de entrar na conta",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ONB-MODULOS-001",
+      "cenario": "C03",
+      "titulo": "Antes de entrar na conta",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-apresentacao-dos-modulos"
+    },
+    {
+      "rf": "RF-ONB-MODULOS-002",
+      "cenario": "C01",
+      "titulo": "Avançar",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ONB-MODULOS-002",
+      "cenario": "C01",
+      "titulo": "Avançar",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ONB-MODULOS-002",
+      "cenario": "C01",
+      "titulo": "Avançar",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-apresentacao-dos-modulos"
+    },
+    {
+      "rf": "RF-ONB-MODULOS-002",
+      "cenario": "C02",
+      "titulo": "Voltar",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ONB-MODULOS-002",
+      "cenario": "C02",
+      "titulo": "Voltar",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ONB-MODULOS-002",
+      "cenario": "C02",
+      "titulo": "Voltar",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-apresentacao-dos-modulos"
+    },
+    {
+      "rf": "RF-ONB-MODULOS-002",
+      "cenario": "C04",
+      "titulo": "Terminar",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ONB-MODULOS-002",
+      "cenario": "C04",
+      "titulo": "Terminar",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ONB-MODULOS-002",
+      "cenario": "C04",
+      "titulo": "Terminar",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-apresentacao-dos-modulos"
+    },
+    {
+      "rf": "RF-ONB-MODULOS-003",
+      "cenario": "C01",
+      "titulo": "Pular na primeira página",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ONB-MODULOS-003",
+      "cenario": "C01",
+      "titulo": "Pular na primeira página",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ONB-MODULOS-003",
+      "cenario": "C01",
+      "titulo": "Pular na primeira página",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-apresentacao-dos-modulos"
+    },
+    {
+      "rf": "RF-ONB-MODULOS-003",
+      "cenario": "C02",
+      "titulo": "Pular não traz de volta",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ONB-MODULOS-003",
+      "cenario": "C02",
+      "titulo": "Pular não traz de volta",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ONB-MODULOS-003",
+      "cenario": "C02",
+      "titulo": "Pular não traz de volta",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-apresentacao-dos-modulos"
+    },
+    {
+      "rf": "RF-ONB-MODULOS-005",
+      "cenario": "C04",
+      "titulo": "Teclado no navegador",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-apresentacao-dos-modulos"
+    },
+    {
+      "rf": "RF-ONB-MODULOS-006",
+      "cenario": "C01",
+      "titulo": "Rever pelo Sobre o app",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ONB-MODULOS-006",
+      "cenario": "C01",
+      "titulo": "Rever pelo Sobre o app",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ONB-MODULOS-006",
+      "cenario": "C01",
+      "titulo": "Rever pelo Sobre o app",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ONB-NOVIDADE-001",
+      "cenario": "C03",
+      "titulo": "Atualização sem novidade",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ONB-NOVIDADE-001",
+      "cenario": "C03",
+      "titulo": "Atualização sem novidade",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ONB-NOVIDADE-001",
+      "cenario": "C03",
+      "titulo": "Atualização sem novidade",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-apresentacao-dos-modulos"
+    },
+    {
+      "rf": "RF-ONB-REGISTRO-001",
+      "cenario": "C01",
+      "titulo": "Ver até o fim",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ONB-REGISTRO-001",
+      "cenario": "C01",
+      "titulo": "Ver até o fim",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ONB-REGISTRO-001",
+      "cenario": "C01",
+      "titulo": "Ver até o fim",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-apresentacao-dos-modulos"
+    },
+    {
+      "rf": "RF-ONB-REGISTRO-001",
+      "cenario": "C02",
+      "titulo": "Sair da conta",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ONB-REGISTRO-001",
+      "cenario": "C02",
+      "titulo": "Sair da conta",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ONB-REGISTRO-001",
+      "cenario": "C02",
+      "titulo": "Sair da conta",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-apresentacao-dos-modulos"
+    },
+    {
+      "rf": "RF-ONB-REGISTRO-001",
+      "cenario": "C03",
+      "titulo": "Outra pessoa no mesmo aparelho",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ONB-REGISTRO-001",
+      "cenario": "C03",
+      "titulo": "Outra pessoa no mesmo aparelho",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ONB-REGISTRO-001",
+      "cenario": "C03",
+      "titulo": "Outra pessoa no mesmo aparelho",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-apresentacao-dos-modulos"
+    },
+    {
+      "rf": "RF-ONB-REGISTRO-002",
+      "cenario": "C01",
+      "titulo": "Reinstalar",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ONB-REGISTRO-002",
+      "cenario": "C01",
+      "titulo": "Reinstalar",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ONB-REGISTRO-002",
+      "cenario": "C02",
+      "titulo": "Outro canal",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-apresentacao-dos-modulos"
+    },
+    {
+      "rf": "RF-ONB-REGISTRO-002",
+      "cenario": "C04",
+      "titulo": "Dados do navegador apagados",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-apresentacao-dos-modulos"
+    },
+    {
+      "rf": "RF-ONB-REGISTRO-003",
+      "cenario": "C01",
+      "titulo": "Fechar no meio",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ONB-REGISTRO-003",
+      "cenario": "C01",
+      "titulo": "Fechar no meio",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    }
+  ]
+}
