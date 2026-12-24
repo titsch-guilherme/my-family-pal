@@ -81,13 +81,14 @@ class MergeTest(unittest.TestCase):
         self.assertEqual(gerar_indices.tracked(self.root), [])
         self.git("commit", "-q", "--no-edit")
 
-    def test_real_change_on_both_sides_stays_marked(self):
+    def test_real_change_on_both_sides_stays_unmerged(self):
         left = self.merge(
             {SHOTS: shots([{"arquivo": "a", "sha": "1"}], "2026-12-01")},
             {SHOTS: shots([{"arquivo": "a", "sha": "2"}], "2026-12-02")},
             {SHOTS: shots([{"arquivo": "a", "sha": "3"}])})
         self.assertEqual(left, [SHOTS])
-        self.assertIn("<<<<<<<", (self.root / SHOTS).read_text())
+        self.assertEqual(json.loads((self.root / SHOTS).read_text())["capturas"][0]["sha"], "3")
+        self.assertIn(SHOTS, self.git("diff", "--name-only", "--diff-filter=U").stdout)
 
     def test_matrix_loses_the_column_and_keeps_the_branch_row(self):
         old = "| RF-X-A-001 | Um \\| dois | web | C | R | A | T |"

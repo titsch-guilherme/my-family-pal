@@ -1,22 +1,26 @@
 #!/usr/bin/env python3
-"""Resolves, in the middle of a merge, the conflicts that DEC-1360 causes in a branch from before it.
+"""Resolves, in the middle of a merge, the conflicts in the files that the tools write (DEC-1360).
 
     git merge --no-edit origin/main            # stops with conflicts
     python3 -I 07-devops/ci-cd/_ferramentas/resolver_gerados.py
 
 - Generated index (deleted in the base, changed in the branch): leaves git; gerar_indices.py generates it.
-- JSON of the audits and estado.json: the date at the top of the file no longer exists.
+- JSON of the audits and estado.json: merged record by record (rules in juntar_json.py). What both sides changed in a way
+  the rules do not settle is listed with DISPUTED: the file has the value of the base; edit it if the branch is right.
+- Report of an audit of the day (html and json): the one of the base stays; run `auditar` again.
 - Traceability matrix: the "Teste" column no longer exists.
 - Decisions, divergences, questions and mechanical corrections: what the branch wrote in the old tables goes to one file
   per record. An id that the base already uses with another text stays as CONFLICT: take another number.
 
-Each side is rewritten without the date or the column and merged again as text. What still conflicts is a real change on
-both sides and stays marked, for /merge-seguro. Files that did not conflict get the same cleanup, because a clean merge
+A branch from before DEC-1360 also loses here the date at the top of the JSON and the "Teste" column. What is listed with
+CONFLICT stays unmerged, for /merge-seguro. Files that did not conflict get the same cleanup, because a clean merge
 may bring the column back in a new row. Only the standard library.
 """
 from __future__ import annotations
 
+import fnmatch
 import hashlib
+import json
 import re
 import subprocess
 import sys
@@ -26,6 +30,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))  # -I leaves the script folder out of the path
 sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "08-governanca/_ferramentas"))
 import gerar_indices  # noqa: E402
+import juntar_json  # noqa: E402
 import registros  # noqa: E402
 
 MATRIX = "06-qualidade/rastreabilidade/README.md"
@@ -73,6 +78,23 @@ def git(root: Path, *args: str, check: bool = True) -> str:
 
 def names(root: Path, *args: str) -> list[str]:
     return sorted({f for f in git(root, *args).split("\0") if f})
+
+
+def merge_json(root: Path, path: str, captures: dict[str, dict[str, str]]) -> bool:
+    """Merges the three sides record by record. `captures` remembers, by folder, the side of each capture."""
+    def side(stage: int):
+        text = git(root, "show", f":{stage}:{path}", check=False)
+        return json.loads(text) if text else {}
+
+    docs = [side(stage) for stage in (1, 2, 3)]
+    for d in docs:
+        if isinstance(d, dict):
+            d.pop("atualizado", None)
+    merged, disputed = juntar_json.merge(path, *docs, captures.setdefault(path.rsplit("/", 1)[0], {}))
+    (root / path).write_text(json.dumps(merged, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    for d in disputed:
+        print(f"DISPUTED    {path}: {d}")
+    return not disputed
 
 
 def merge_again(root: Path, path: str) -> bool:
@@ -176,10 +198,19 @@ def resolve(root: Path) -> list[str]:
         (root / f).unlink(missing_ok=True)
         print(f"out of git  {f}")
     unmerged = set(names(root, "diff", "--name-only", "--diff-filter=U", "-z"))
-    for f in names(root, "ls-files", "-z", "--", MATRIX, *JSONS):
+    for f in sorted(unmerged):
+        if any(fnmatch.fnmatch(f, p) for p in juntar_json.REPORTS) and git(root, "ls-files", "-s", "--", f).count(" 3\t"):
+            git(root, "checkout", "--theirs", "--", f)
+            git(root, "add", "--", f)
+            unmerged.discard(f)
+            print(f"from base   {f}: run auditoria_dev.py auditar {f.split('/')[2]} again")
+    captures: dict[str, dict[str, str]] = {}
+    generated = {f for f in unmerged if juntar_json.handles(f)}
+    listed = generated | set(names(root, "ls-files", "-z", "--", MATRIX, *JSONS))
+    for f in sorted(listed, key=lambda f: (not f.endswith("/capturas.json"), f)):   # the comparisons follow the captures
         stages = {line.split()[2] for line in git(root, "ls-files", "-u", "--", f).splitlines()}
-        if f in unmerged and stages == {"1", "2", "3"}:
-            if merge_again(root, f):
+        if f in unmerged and stages >= {"2", "3"} and (f in generated or "1" in stages):
+            if merge_json(root, f, captures) if f in generated else merge_again(root, f):
                 git(root, "add", "--", f)
                 print(f"resolved    {f}")
             else:
