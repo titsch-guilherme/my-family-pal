@@ -1,5 +1,5 @@
 // Lambda packaging: one ESM bundle per function, Node 26, arm64 (ADR-0006/0033).
-// Usage: `pnpm build` -> dist/query-api/, dist/projector/, dist/cognito-triggers/ and dist/token-handler/ (index.mjs). Zipping and publishing belong to IaC/CI.
+// Usage: `pnpm build` -> dist/query-api/, dist/admin-query/, dist/projector/, dist/cognito-triggers/ and dist/token-handler/ (index.mjs). Zipping and publishing belong to IaC/CI.
 import { build } from 'esbuild';
 import { assertNoLocalCode } from '../../../scripts/lambda-guard.ts';
 
@@ -14,6 +14,7 @@ const banner = [
 
 const functions = {
   'query-api': 'src/main/lambda.ts',
+  'admin-query': 'src/main/admin-lambda.ts',
   projector: 'src/main/projector-lambda.ts',
   'cognito-triggers': 'src/main/cognito-lambda.ts',
   'token-handler': 'src/main/token-handler-lambda.ts',

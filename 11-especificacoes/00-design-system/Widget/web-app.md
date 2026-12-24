@@ -7,8 +7,8 @@ componente_ds: Widget
 componente: web-app
 deriva_de: [05-design/design-system/componentes/3-aprovado/Widget]
 afeta: [web-app]
-base: 6b777bd4e9054810
-atualizado: 2026-12-22
+base: 96d09a392d0cf22a
+atualizado: 2026-12-24
 ---
 
 # Widget · web-app
@@ -33,6 +33,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 - `.mfp-widget`: gap 8px · min-height 168px · padding 16px · border 1px solid var(--mfp-border-default) · border-radius 28px · font inherit
 - `.mfp-widget--square`: min-height 0
+- `.mfp-widget--square`: min-height auto
 - `.mfp-widget--circle`: width 100% · max-width 220px
 - `.mfp-widget__head`: gap 8px · min-width 0
 - `.mfp-widget__icon`: width 28px · height 28px · border-radius 999px
@@ -63,7 +64,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Tipo | Artefato | Hash |
 |---|---|---|
-| Componente | `Widget` | `322dbe14ab5ce256` |
+| Componente | `Widget` | `37e87a4e34bfb7b9` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -77,3 +78,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-22 | criada | gerada a partir do componente do design system |
+| 2026-12-24 | base alterada | Componente `Widget` (322dbe14→37e87a4e) |
