@@ -15,7 +15,7 @@ JSON Schema (draft 2020-12) dos commands, queries e eventos do `servico-notifica
 - **Eventos** (`events/<Nome>.v1.json`): schema do campo `data` do envelope CloudEvents 1.0 (`type` = `mfp.notifications.<Nome>.v1`).
 - **Consome** `EVT-ReminderScheduled` e `EVT-ReminderCancelled` ([`planner/`](../planner/README.md)) e os eventos de conta e membro, para apagar aparelhos.
 - **O `pushToken` nunca vai para log nem evento.**
-- **Testes:** `tests/planner-contracts.test.ts` compila todos os schemas no Ajv 2020 e confere as regras que o próprio schema impõe.
+- **Testes:** `tests/schemas.test.ts` compila todos os schemas no Ajv 2020, e `tests/planner-contracts.test.ts` confere as regras que o próprio schema impõe.
 
 | Contrato | O que faz | Ferramenta do assistente | Requisitos |
 |---|---|---|---|

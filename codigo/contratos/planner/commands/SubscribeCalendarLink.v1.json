@@ -7,7 +7,7 @@
     "id": "CMD-SubscribeCalendarLink",
     "service": "planner",
     "route": "POST /api/planner/v1/commands/SubscribeCalendarLink",
-    "authorization": "adulto da família",
+    "authorization": "adulto da família; com `calendarId`, só quem conectou",
     "events": [
       "EVT-ExternalCalendarAdded",
       "EVT-ExternalCalendarUpdated"

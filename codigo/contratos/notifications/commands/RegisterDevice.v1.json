@@ -54,7 +54,7 @@
       "type": "string",
       "enum": [
         "pt-BR",
-        "en"
+        "en-US"
       ]
     }
   },

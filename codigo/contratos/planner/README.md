@@ -15,8 +15,8 @@ JSON Schema (draft 2020-12) dos commands, queries e eventos do `servico-tarefas-
 - **Eventos** (`events/<Nome>.v1.json`): schema do campo `data` do envelope CloudEvents 1.0 (`type` = `mfp.planner.<Nome>.v1`).
 - **Datas (`DEC-1244`):** a tarefa é de uma data (`AAAA-MM-DD`), e o cliente manda `today`, a data de hoje no aparelho. Hora é sempre instante em UTC. `timeZone` só existe na repetição com hora (TAR-P-19) e no lembrete de evento de dia inteiro (PQ-1265).
 - **Privacidade (`RNF-PRIV-019`):** nenhum evento leva título, descrição, local, notas nem link. A exceção é o título do lembrete, cifrado.
-- **O serviço confere o que o schema não alcança:** papel e família de quem pede, limites por família, ordem de datas e o tipo da série em `UpdateTask`.
-- **Testes:** `tests/planner-contracts.test.ts` compila todos os schemas no Ajv 2020 e confere as regras que o próprio schema impõe.
+- **O serviço confere o que o schema não alcança:** papel e família de quem pede, limites por família, ordem de datas, o tipo da série em `UpdateTask`, `timeZone` presente só quando a repetição tem hora ou o evento de dia inteiro tem lembrete, e a antecedência certa para evento com hora ou de dia inteiro.
+- **Testes:** `tests/schemas.test.ts` compila todos os schemas no Ajv 2020, e `tests/planner-contracts.test.ts` confere as regras que o próprio schema impõe.
 
 | Contrato | O que faz | Ferramenta do assistente | Requisitos |
 |---|---|---|---|

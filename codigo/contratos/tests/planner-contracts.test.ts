@@ -126,6 +126,22 @@ describe('calendar', () => {
   });
 });
 
+describe('connections and devices', () => {
+  it('(RF-TAR-AGENDA-005) a broken connection says which account or link it is', () => {
+    const valid = compile(load('planner/events/CalendarConnectionBroken'));
+    expect(valid({ calendarId: 'c1', reason: 'notUpdating' })).toBe(true);
+    expect(valid({ connectionId: 'c1', reason: 'reauthRequired' })).toBe(true);
+    expect(valid({ reason: 'notUpdating' })).toBe(false);
+  });
+
+  it('(RF-TAR-LEMBRETE-001) a device sends the same language tags as the member preferences', () => {
+    const valid = compile(load('notifications/commands/RegisterDevice'));
+    const body = { familyId, deviceId: 'install-1', platform: 'android', pushToken: 't' };
+    for (const locale of ['en-US', 'pt-BR']) expect(valid({ ...body, locale })).toBe(true);
+    expect(valid({ ...body, locale: 'en' })).toBe(false);
+  });
+});
+
 describe('privacy', () => {
   const eventsOf = (service: string) => readdirSync(new URL(`../${service}/events/`, import.meta.url)).map((file) => load(`${service}/events/${file.replace('.v1.json', '')}`));
 

@@ -7,7 +7,7 @@
     "id": "CMD-StartCalendarConnection",
     "service": "planner",
     "route": "POST /api/planner/v1/commands/StartCalendarConnection",
-    "authorization": "adulto da família",
+    "authorization": "adulto da família; com `connectionId`, só quem conectou",
     "events": [],
     "requirements": [
       "RF-TAR-AGENDA-001",
