@@ -50,6 +50,14 @@ it('[RF-ONB-MODULOS-001] C01 sem família o Início não responde, e a apresenta
   expect(published).toEqual([]);
 });
 
+it('[RF-ONB-MODULOS-001] C01 família recém-criada, que a primeira leitura ainda não traz: o Início a lê de novo e responde (DIV-1373)', async () => {
+  const gateway = createFakeHomeGateway(0, 'vazio');
+  let reads = 0;
+  await renderHome({ state: 'vazio', gateway: { myContext: async (...args) => ({ ...(await gateway.myContext(...args)), ...(++reads === 1 ? { family: null } : {}) }) } });
+  await waitFor(() => expect(published).toEqual([false]), { timeout: 3_000 });
+  expect(reads).toBe(2);
+});
+
 it('takes the answer back when the person leaves the Home', async () => {
   await renderHome({ state: 'vazio' });
   await waitFor(() => expect(getWorkoutInProgress()).toBe(false));

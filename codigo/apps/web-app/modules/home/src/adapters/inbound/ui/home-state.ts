@@ -46,6 +46,14 @@ export interface HomeLaunched {
 const ON_OPEN = { retry: false, staleTime: 0, refetchOnMount: 'always' } as const;
 
 /**
+ * Waits between reads of a context that has no family. The Home opens right after the family is created, when the context
+ * may still say "no family" for a moment (the projection catching up with CMD-CreateFamily): without reading it again,
+ * the Home would stay empty until a reload (DIV-1373, as DIV-186).
+ */
+const NO_FAMILY_WAITS_MS: readonly number[] = [400, 800, 1_600, 3_200];
+const NO_FAMILY_LAST_WAIT_MS = 30_000;
+
+/**
  * The panel is for adults: the two summaries answer 403 to a dependent with an account (RN-INI-PAINEL-010), whose own
  * Home is the one of module 01 (DEC-313). Until that screen exists, the widgets that need a summary
  * stay out for them instead of showing an error that no retry fixes.
@@ -56,7 +64,11 @@ export function useHomeData(now: Date, launchedHere: HomeLaunched) {
   const gateway = useHomeGateway();
   const prefs = usePreferences();
 
-  const context = useQuery({ queryKey: [KEY, 'context'], ...ON_OPEN, queryFn: ({ signal }) => gateway.myContext({ signal }) });
+  const context = useQuery({
+    queryKey: [KEY, 'context'], ...ON_OPEN,
+    queryFn: ({ signal }) => gateway.myContext({ signal }),
+    refetchInterval: ({ state }) => (state.data && !state.data.family ? (NO_FAMILY_WAITS_MS[state.dataUpdateCount - 1] ?? NO_FAMILY_LAST_WAIT_MS) : false),
+  });
   const family = context.data?.family ?? null;
   const familyId = family?.familyId;
   const memberId = family?.memberId;
