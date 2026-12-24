@@ -200,7 +200,8 @@ class NavigationSectionsMockedTest {
         health()
         app.waitUntil(WAIT) { app.onAllNodes(hasText("Iniciar treino", substring = true)).fetchSemanticsNodes().isNotEmpty() }
         app.onAllNodes(hasText("Iniciar treino", substring = true)).onFirst().performClick()
-        app.waitUntil(WAIT) { app.onAllNodes(hasTestTag(MfpNavTags.TAB_BAR)).fetchSemanticsNodes().isEmpty() || app.onAllNodes(hasTestTag(MfpNavTags.RAIL)).fetchSemanticsNodes().isNotEmpty() }
+        // The workout only exists once the execution shows the first exercise: leaving before that would start nothing.
+        app.waitUntil(WAIT) { app.onAllNodes(hasText("Exercício 1 de", substring = true)).fetchSemanticsNodes().isNotEmpty() }
     }
 
     private val card = hasTestTag(MFP_SESSION_BAR_TAG)
