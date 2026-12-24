@@ -3,7 +3,7 @@
   "titulo": "02-alimentacao",
   "sigla": "ALI",
   "data": "2026-12-24",
-  "gerado_em": "2026-12-24T01:29:06",
+  "gerado_em": "2026-12-24T01:39:16",
   "total_rf": 86,
   "prontos": 81,
   "percentual": 94.2,
@@ -11209,12 +11209,11 @@
     },
     "ART": {
       "total": 7,
-      "aprovado": 6,
-      "em_revisao": 1,
+      "aprovado": 7,
+      "em_revisao": 0,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 6,
-      "invalidado": 1
+      "rev_aprovado": 7
     },
     "CT": {
       "total": 86,
@@ -11332,15 +11331,6 @@
       "decisao": "rejeitado",
       "rodada": "2026-12-12-r01",
       "invalida_aprovacao": false
-    },
-    {
-      "chave": "ART:catalogo-de-textos",
-      "tipo": "ART",
-      "id": "ART-TEXTOS",
-      "titulo": "Catálogo de textos dos apps",
-      "decisao": "aprovado",
-      "rodada": "2026-12-22-r11",
-      "invalida_aprovacao": true
     }
   ],
   "telas_a_atualizar": [
@@ -11521,6 +11511,7 @@
     "ART:catalogo-de-nutrientes": "aprovado na rodada 2026-12-12-r02",
     "ART:catalogo-de-objetivos-nutricionais": "aprovado na rodada 2026-12-12-r02",
     "ART:catalogo-de-restricoes-alimentares": "aprovado na rodada 2026-12-12-r02",
+    "ART:catalogo-de-textos": "aprovado na rodada 2026-12-22-r11 de 07-inicio",
     "CT:RF-ALI-CARDAPIO-001": "aprovado na rodada 2026-12-14-r12",
     "CT:RF-ALI-CARDAPIO-002": "aprovado na rodada 2026-12-14-r12",
     "CT:RF-ALI-CARDAPIO-003": "aprovado na rodada 2026-12-14-r12",

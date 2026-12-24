@@ -80,5 +80,5 @@ Itens aprovados que mudaram só para obedecer a algo já aprovado, sem escolha n
 | 2026-12-24 | Pergunta em aberto ALI-P-46 | DIV-1220 | DEC-054: o texto só registra a decisão já dada (DEC-1220) | perguntas e tela marcadas como decididas na r22 | `5b93856b` → `9a0d379a` |
 | 2026-12-24 | Pergunta em aberto ALI-P-47 | DIV-1220 | DEC-054: o texto só registra a decisão já dada (DEC-1220) | perguntas e tela marcadas como decididas na r22 | `b02dcce5` → `21627442` |
 | 2026-12-24 | Tela alimentacao/ListaDeCompras | DIV-1220 | DEC-054: o texto só registra a decisão já dada (DEC-1220) | perguntas e tela marcadas como decididas na r22 | `ec37d1c9` → `97830bac` |
-| 2026-12-24 | Artefato ART-TEXTOS | DIV-1221 | DEC-1220: textos e título que a r22 já aprovou | textos da lista de compras no catálogo; título da folha Mover num texto só | `0d890cc4` → `bf6910bf` |
 | 2026-12-24 | Tela alimentacao/ListaDeCompras | DIV-1221 | DEC-1220: textos e título que a r22 já aprovou | textos da lista de compras no catálogo; título da folha Mover num texto só | `97830bac` → `4c24bbb9` |
+| 2026-12-24 | Artefato ART-TEXTOS | DIV-1221 | DEC-1220: textos e título que a r22 já aprovou | textos da lista de compras no catálogo | `9be5f238` → `0f1bdbba` |

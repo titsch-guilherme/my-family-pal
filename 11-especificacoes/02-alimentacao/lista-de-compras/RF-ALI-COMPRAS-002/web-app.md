@@ -106,7 +106,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | Cardapio | `mfp-action-dock` | — | `ActionDock` | ✓ |
 | Cardapio | `mfp-avatar` | `sm`, `tone-1`, `tone-2`, `tone-4` | `Avatar` | ✓ |
 | Cardapio | `mfp-banner` | `info`, `warning` | `Banner` | ✓ |
-| Cardapio | `mfp-banner-stack` | `collapsed`, `expanded` | `BannerStack` | falta |
+| Cardapio | `mfp-banner-stack` | `collapsed`, `expanded` | `BannerStack` | ✓ |
 | Cardapio | `mfp-button` | `lg`, `outline`, `primary`, `secondary`, `sm`, `text` | `Button` | ✓ |
 | Cardapio | `mfp-card` | — | `Card` | ✓ |
 | Cardapio | `mfp-checkbox` | — | `Checkbox` | ✓ |

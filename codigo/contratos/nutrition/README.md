@@ -15,7 +15,7 @@ JSON Schema (draft 2020-12) dos commands, queries e eventos do `servico-alimenta
 - **Ler a própria escrita** (ADR-0078, DEC-900): `read-scopes.json` diz os tipos de documento que cada query lê; toda query aceita `versions` e a de um item aceita `minVersion`.
 - **Eventos** (`events/<Nome>.v1.json`): campo `data` do envelope CloudEvents 1.0 (`type` = `mfp.nutrition.<Nome>.v1`), **sem** valores nutricionais, nomes de alimentos, metas nem restrições (dado de saúde, `RNF-PRIV-004`).
 - Unidades: valores por 100 g (sólido) ou 100 mL (líquido); quantidades na medida escolhida, convertidas pelo serviço (ADR-0047).
-- Validação: os 65 schemas passam no `check_schema` do draft 2020-12 (jsonschema, Python); compilar no Ajv 2020 do `@mfp/service-kit` quando o serviço for criado.
+- Validação: os 67 schemas passam no `check_schema` do draft 2020-12 (jsonschema, Python); compilar no Ajv 2020 do `@mfp/service-kit` quando o serviço for criado.
 
 | Contrato | O que faz | Ferramenta do assistente | Requisitos |
 |---|---|---|---|
@@ -25,6 +25,7 @@ JSON Schema (draft 2020-12) dos commands, queries e eventos do `servico-alimenta
 | [`CMD-DuplicateWeeklyMenu`](commands/DuplicateWeeklyMenu.v1.json) | Replica um cardápio semanal anterior para outra semana, recalculando as porções pelas metas atuais. | duplicate_weekly_menu | RF-ALI-CARDAPIO-012 |
 | [`CMD-ApproveWeeklyMenu`](commands/ApproveWeeklyMenu.v1.json) | Aprova o cardápio da semana (Rascunho → Aprovado). | approve_weekly_menu | RF-ALI-CARDAPIO-005 |
 | [`CMD-DismissMenuSetupGuide`](commands/DismissMenuSetupGuide.v1.json) | Dispensa o guia de primeiro uso do cardápio só para o membro que dispensou, em todos os aparelhos dele. | não exposto | RF-ALI-CARDAPIO-013 |
+| [`CMD-DismissMenuWarnings`](commands/DismissMenuWarnings.v1.json) | Dispensa avisos do cardápio só para o membro que dispensou, em todos os aparelhos dele, até o cardápio mudar. | não exposto | RF-ALI-CARDAPIO-009 |
 | [`CMD-CreateRecipe`](commands/CreateRecipe.v1.json) | Cria uma receita da família com ingredientes do catálogo em medidas do alimento, porções e refeições em que se aplica. | create_recipe | RF-ALI-RECEITA-003, RF-ALI-RECEITA-008 |
 | [`CMD-UpdateRecipe`](commands/UpdateRecipe.v1.json) | Altera uma receita da família; cardápios já gerados guardam a cópia dos valores. | update_recipe | RF-ALI-RECEITA-004, RF-ALI-RECEITA-008 |
 | [`CMD-DeleteRecipe`](commands/DeleteRecipe.v1.json) | Exclui uma receita da família; cardápios existentes não mudam. | delete_recipe | RF-ALI-RECEITA-005 |
@@ -69,6 +70,7 @@ JSON Schema (draft 2020-12) dos commands, queries e eventos do `servico-alimenta
 | [`EVT-WeeklyMenuUpdated`](events/WeeklyMenuUpdated.v1.json) | Refeição do cardápio trocada, ajustada ou replicada. | não exposto | RF-ALI-CARDAPIO-004, RF-ALI-CARDAPIO-010 |
 | [`EVT-WeeklyMenuApproved`](events/WeeklyMenuApproved.v1.json) | Cardápio aprovado. | não exposto | RF-ALI-CARDAPIO-005 |
 | [`EVT-MenuSetupGuideDismissed`](events/MenuSetupGuideDismissed.v1.json) | Guia de primeiro uso do cardápio dispensado por um membro. | não exposto | RF-ALI-CARDAPIO-013 |
+| [`EVT-MenuWarningsDismissed`](events/MenuWarningsDismissed.v1.json) | Avisos do cardápio de uma semana dispensados por um membro. | não exposto | RF-ALI-CARDAPIO-009 |
 | [`EVT-RecipeCreated`](events/RecipeCreated.v1.json) | Receita criada. | não exposto | RF-ALI-RECEITA-003 |
 | [`EVT-RecipeUpdated`](events/RecipeUpdated.v1.json) | Receita alterada. | não exposto | RF-ALI-RECEITA-004 |
 | [`EVT-RecipeDeleted`](events/RecipeDeleted.v1.json) | Receita excluída. | não exposto | RF-ALI-RECEITA-005 |

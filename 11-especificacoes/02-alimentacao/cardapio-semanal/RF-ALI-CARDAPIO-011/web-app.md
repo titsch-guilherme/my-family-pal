@@ -7,7 +7,7 @@ rf: RF-ALI-CARDAPIO-011
 componente: web-app
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/cardapio-semanal/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [web-app]
-base: 6fe96e0d08b46e1a
+base: 05e5d05ec97b0338
 atualizado: 2026-12-24
 ---
 
@@ -97,7 +97,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | Cardapio | `mfp-action-dock` | — | `ActionDock` | ✓ |
 | Cardapio | `mfp-avatar` | `sm`, `tone-1`, `tone-2`, `tone-4` | `Avatar` | ✓ |
 | Cardapio | `mfp-banner` | `info`, `warning` | `Banner` | ✓ |
-| Cardapio | `mfp-banner-stack` | `collapsed`, `expanded` | `BannerStack` | falta |
+| Cardapio | `mfp-banner-stack` | `collapsed`, `expanded` | `BannerStack` | ✓ |
 | Cardapio | `mfp-button` | `lg`, `outline`, `primary`, `secondary`, `sm`, `text` | `Button` | ✓ |
 | Cardapio | `mfp-card` | — | `Card` | ✓ |
 | Cardapio | `mfp-checkbox` | — | `Checkbox` | ✓ |
@@ -246,7 +246,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Cardápio em rascunho` | `86ae312401044c8f` |
 | Cenário | `Hoje` | `da9c62b962749771` |
 | RN | `RN-ALI-CARDAPIO-001` | `bf09c5d544d2c0e2` |
-| Contrato | `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` | `8648b815779e1713` |
+| Contrato | `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` | `02a8cf1e7fd041b5` |
 | Tela | `alimentacao/Cardapio` | `0b7b890f0188861a` |
 | Componente | `ActionDock` | `d67f7589857e9fd0` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
@@ -295,3 +295,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-18 | base alterada | Componente `Card` (b0220584→45548f54); Tela `alimentacao/Cardapio` (7fbc12ef→4754c5a3) |
 | 2026-12-22 | base alterada | Componente `BannerStack` (novo); Componente `Chip` (e8dd6477→7b4bc821); Componente `SetupGuide` (novo); Tela `alimentacao/Cardapio` (4754c5a3→0fe378b8) |
 | 2026-12-24 | base alterada | Componente `Snackbar` (40edabe7→4043294f); Contrato `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` (f039e7e4→8648b815); Tela `alimentacao/Cardapio` (0fe378b8→0b7b890f) |
+| 2026-12-24 | base alterada | Contrato `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` (8648b815→02a8cf1e) |

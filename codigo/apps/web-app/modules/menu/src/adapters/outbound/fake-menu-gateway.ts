@@ -146,6 +146,8 @@ export interface FakeMenuState {
   withTargets: ReadonlyArray<string>;
   /** Members who dismissed the guide. */
   guideDismissed: ReadonlyArray<string>;
+  /** Warnings each member dismissed, by week; any change to the menu forgets them (RN-ALI-CARDAPIO-015). */
+  dismissedWarnings: Record<string, Record<string, ReadonlyArray<string>>>;
   recipes: ReadonlyArray<FakeRecipe>;
   /** Foods marked for the menu, each with its default measure. */
   foods: ReadonlyArray<FakeRecipe>;
@@ -162,6 +164,7 @@ export function createFakeMenuState(persona: FakePersona = 'adult'): FakeMenuSta
     persona,
     recipes: empty ? [] : first ? FAKE_MENU_RECIPES.filter((r) => firstRecipes.includes(r.recipeId)) : FAKE_MENU_RECIPES,
     foods: [],
+    dismissedWarnings: {},
     withTargets: first ? ['guilherme'] : ['guilherme', 'marina'],
     // The empty family's screens are the week without a menu (`vazio`); the guide has its own persona.
     guideDismissed: empty ? ['guilherme'] : [],
@@ -182,6 +185,7 @@ const wait = (ms: number) => (ms > 0 ? new Promise((r) => setTimeout(r, ms)) : P
 export function createFakeMenuGateway(state: FakeMenuState = createFakeMenuState(), latency = 0): MenuGateway {
   const today = FAKE_TODAY;
   const isPast = (weekStart: string) => addDays(weekStart, 6) < today; // the service rule (DEC-333)
+  const self = () => (state.persona === 'dependent' ? 'lia' : 'guilherme');
   const adult = () => {
     if (state.persona === 'dependent') throw new MenuError('adult-required');
   };
@@ -193,6 +197,7 @@ export function createFakeMenuGateway(state: FakeMenuState = createFakeMenuState
   };
   const save = (menu: WeeklyMenu) => {
     state.menus = { ...state.menus, [menu.weekStart]: menu };
+    delete state.dismissedWarnings[menu.weekStart];
   };
   const recover = (menu: WeeklyMenu, meals: MenuMeal[]): WeeklyMenu => ({ ...menu, meals: [...meals].sort((a, b) => a.date.localeCompare(b.date) || order(a.meal) - order(b.meal)) });
   const order = (m: Meal) => ['breakfast', 'lunch', 'afternoon_snack', 'dinner', 'late_snack'].indexOf(m);
@@ -208,8 +213,11 @@ export function createFakeMenuGateway(state: FakeMenuState = createFakeMenuState
     async getWeeklyMenu(_familyId, weekStart) {
       await wait(latency);
       const menu = state.menus[mondayOf(weekStart)] ?? null;
-      if (!menu || state.persona !== 'dependent') return menu ? structuredClone(menu) : null;
-      return { ...structuredClone(menu), coverage: [], warnings: (menu.warnings ?? []).filter((w) => !w.startsWith('coverage:')) };
+      if (!menu) return null;
+      const dismissed = state.dismissedWarnings[menu.weekStart]?.[self()] ?? [];
+      const warnings = (menu.warnings ?? []).filter((w) => !dismissed.includes(w));
+      if (state.persona !== 'dependent') return { ...structuredClone(menu), warnings };
+      return { ...structuredClone(menu), coverage: [], warnings: warnings.filter((w) => !w.startsWith('coverage:')) };
     },
     async generateMenu(_familyId, weekStart, options) {
       // Generating takes a few seconds in the service (ADR-0050): long enough to see the `gerando` state.
@@ -261,6 +269,12 @@ export function createFakeMenuGateway(state: FakeMenuState = createFakeMenuState
       const menu = find(menuId);
       if (menu.status === 'approved') throw new MenuError('already-approved');
       save({ ...menu, status: 'approved', approvedAt: `${today}T16:10:00.000Z` });
+    },
+    async dismissWarnings(_familyId, menuId, warnings) {
+      await wait(latency);
+      const { weekStart } = find(menuId);
+      const ofWeek = state.dismissedWarnings[weekStart] ?? {};
+      state.dismissedWarnings = { ...state.dismissedWarnings, [weekStart]: { ...ofWeek, [self()]: [...(ofWeek[self()] ?? []), ...warnings] } };
     },
     async duplicateMeal(_familyId, menuId, from, to) {
       await wait(latency);

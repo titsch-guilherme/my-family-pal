@@ -7,7 +7,7 @@ rf: RF-ALI-CARDAPIO-003
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/cardapio-semanal/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [app-ios]
-base: 8d90374a25d92409
+base: 6ea004d03ddae285
 atualizado: 2026-12-24
 ---
 
@@ -217,7 +217,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Membro sem meta` | `6da7fffac44b7398` |
 | Cenário | `Valores da meta não aparecem` | `67daacfb8fbbe91f` |
 | RN | `RN-ALI-CARDAPIO-005` | `bac8c6405d7a7500` |
-| Contrato | `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` | `8648b815779e1713` |
+| Contrato | `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` | `02a8cf1e7fd041b5` |
 | Tela | `alimentacao/Cardapio` | `0b7b890f0188861a` |
 | Componente | `ActionDock` | `d67f7589857e9fd0` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
@@ -266,3 +266,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-18 | base alterada | Componente `Card` (b0220584→45548f54); Tela `alimentacao/Cardapio` (7fbc12ef→4754c5a3) |
 | 2026-12-22 | base alterada | Componente `BannerStack` (novo); Componente `Chip` (e8dd6477→7b4bc821); Componente `SetupGuide` (novo); Tela `alimentacao/Cardapio` (4754c5a3→0fe378b8) |
 | 2026-12-24 | base alterada | Componente `Snackbar` (40edabe7→4043294f); Contrato `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` (f039e7e4→8648b815); Tela `alimentacao/Cardapio` (0fe378b8→0b7b890f) |
+| 2026-12-24 | base alterada | Contrato `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` (8648b815→02a8cf1e) |

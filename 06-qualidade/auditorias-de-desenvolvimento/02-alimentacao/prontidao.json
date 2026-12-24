@@ -1,7 +1,7 @@
 {
   "modulo": "02-alimentacao",
-  "sha": "24377bfa",
-  "data": "2026-12-24T01:35:42",
+  "sha": "e41f6198",
+  "data": "2026-12-24T01:40:16",
   "pronto": false,
   "bloqueios": 51,
   "secoes": [
@@ -50,7 +50,7 @@
       "chave": "matriz",
       "titulo": "Matriz cenário → estado → item do roteiro",
       "bloqueios": [
-        "25 de 248 cenários sem estado declarado no roteiro (`criterios`) nem em `cenarios_sem_estado`, ex.: RF-ALI-ALIMENTO-019 C03 \"O cardápio usa o alimento nas refeições marcadas\"; RF-ALI-ALIMENTO-019 C04 \"Alimento sem refeição marcada\"; RF-ALI-ALIMENTO-019 C05 \"Alimento com restrição de um membro\"",
+        "24 de 248 cenários sem estado declarado no roteiro (`criterios`) nem em `cenarios_sem_estado`, ex.: RF-ALI-ALIMENTO-019 C03 \"O cardápio usa o alimento nas refeições marcadas\"; RF-ALI-ALIMENTO-019 C04 \"Alimento sem refeição marcada\"; RF-ALI-ALIMENTO-019 C05 \"Alimento com restrição de um membro\"",
         "10 estado(s) de protótipo sem item no roteiro nem em `estados_sem_captura`, ex.: Alimentos `criarComposto`, Cardapio `semanaFlexivel`, Cardapio `refeicaoFlexivel`, Cardapio `trocarReceita`, Cardapio `hojeFlexivel`, MetaNutricional `diaADia`",
         "RF-ALI-RECEITA-012: sem item no roteiro para a tela Receitas em Android (acrescente o item, ou decida `telas_por_plataforma` / `adiamentos`)",
         "RF-ALI-RECEITA-012: sem item no roteiro para a tela Receitas em iOS (acrescente o item, ou decida `telas_por_plataforma` / `adiamentos`)",
@@ -65,7 +65,7 @@
         "RF-ALI-DIARIO-011: cita regras ou requisitos de IDF (telas: Diario); se a tela só fecha com esse módulo, registre um adiamento",
         "RF-ALI-DIARIO-015: cita regras ou requisitos de INI, SAU (telas: Diario); se a tela só fecha com esse módulo, registre um adiamento"
       ],
-      "resumo": "223 de 248 cenários ligados a um estado"
+      "resumo": "224 de 248 cenários ligados a um estado"
     },
     {
       "chave": "dados",

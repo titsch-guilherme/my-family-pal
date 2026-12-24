@@ -2,16 +2,16 @@
 // aprovado, duplicarSemana, semanaPassada and guia): week navigation, day chips, the coverage of the day and its meals.
 // RF-ALI-CARDAPIO-001, -002, -005, -006, -008, -009, -012, -013 and RF-ALI-RESTRICAO-004.
 
-import { Banner, BannerIcon, Button, Checkbox, Chip, ChipGroup, Dialog, EmptyState, IconButton, ListItem, ProgressBar, Screen, SetupGuide, Sheet, useSnackbar } from '@mfp/ui';
+import { Banner, BannerIcon, BannerStack, Button, Checkbox, Chip, ChipGroup, Dialog, EmptyState, IconButton, ListItem, ProgressBar, Screen, SetupGuide, Sheet, useSnackbar } from '@mfp/ui';
 import { routes } from '@mfp/web-navigation';
 import { DestinationSectionNav } from '@mfp/web-navigation/react';
 import { useQueries } from '@tanstack/react-query';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { useMenuGateway } from '../../../di/menu-dependencies.tsx';
-import { addDays, isPastWeek, mealsOf, mondayOf, parseWarning, plannedMeals, weekDays, weekPosition, type MenuContext, type MenuGuide, type MenuWarning, type WeeklyMenu } from '../../../domain/menu.ts';
+import { addDays, isPastWeek, mealsOf, mondayOf, plannedMeals, weekDays, weekPosition, type MenuContext, type Member, type MenuGuide, type WeeklyMenu } from '../../../domain/menu.ts';
 import { commandErrorText } from './error-text.ts';
-import { dayChip, dayLong, relativeDay, tableRestrictionsText, warningViews, weekRange, weekRangeShort } from './format.ts';
+import { dayChip, dayLong, relativeDay, tableRestrictionsText, warningViews, weekRange, weekRangeShort, type WarningView } from './format.ts';
 import { CalendarIcon, CLOCK_PATH, CopyIcon, MoreIcon, NextIcon, BackIcon, SwapIcon, WARNING_PATH } from './icons.tsx';
 import { Loading, MenuBar } from './MenuBar.tsx';
 import { CoveragePanel, FamilyMealCard } from './menu-view.tsx';
@@ -40,6 +40,10 @@ export function WeekPage() {
   const { today, weekStart, day } = useWeekParams();
   const menu = useWeeklyMenu(context.data, weekStart);
   const action = useMenuAction();
+  const dismissal = useMenuAction();
+  /** Warnings just closed, hidden while the service saves it. */
+  const [closing, setClosing] = useState<ReadonlyArray<string>>([]);
+  const title = useRef<HTMLParagraphElement>(null);
   const noMenu = !!context.data && menu.isSuccess && !menu.data && !isPastWeek(weekStart, today);
   const guide = useMenuGuide(context.data, noMenu);
   const [sheet, setSheet] = useState<Sheet>(null);
@@ -95,8 +99,13 @@ export function WeekPage() {
   // "Repetir esta semana" on a past week copies it into the week of today, or the next one if this already has a menu.
   const repeatTarget = past ? mondayOf(today) : weekStart;
 
-  const warnings = (current?.warnings ?? []).map(parseWarning).filter((w): w is MenuWarning => w !== null);
-  const views = ctx.canEdit ? warningViews(warnings, ctx.members, ctx.memberId) : [];
+  const views = ctx.canEdit ? warningViews((current?.warnings ?? []).filter((w) => !closing.includes(w)), ctx.members, ctx.memberId) : [];
+  /** "Fechar aviso" (RF-ALI-CARDAPIO-009 C05): it leaves at once and comes back if the service refuses. */
+  const dismiss = async (menuId: string, codes: ReadonlyArray<string>) => {
+    setClosing((now) => [...now, ...codes]);
+    await dismissal.run(() => gateway.dismissWarnings(ctx.familyId, menuId, codes));
+    setClosing((now) => now.filter((c) => !codes.includes(c)));
+  };
   const dayMeals = mealsOf(current, day);
   const relative = relativeDay(day, today);
   const dayLabel = day === today ? t.menu.dayIsToday(dayLong(day)) : dayLong(day);
@@ -106,7 +115,7 @@ export function WeekPage() {
       <IconButton label={t.menu.previousWeek} onClick={() => go(addDays(weekStart, -7))}>
         <BackIcon />
       </IconButton>
-      <p className="mfp-nutri-day__label">
+      <p ref={title} tabIndex={-1} className="mfp-nutri-day__label">
         {weekTitle(weekStart, today)}
         <small>{current ? t.menu.weekLine(weekRange(weekStart), (current.status === 'approved' ? t.menu.statusApproved : t.menu.statusDraft).toLocaleLowerCase()) : weekRange(weekStart)}</small>
       </p>
@@ -216,38 +225,29 @@ export function WeekPage() {
           {t.menu.draftBanner}
         </Banner>
       ) : null}
-      {!generating && current && !past
-        ? views.map((v) => (
-            <Banner
-              key={v.key}
-              tone="warning"
-              className="mfp-menu-warning"
-              icon={<BannerIcon path={WARNING_PATH} circle={false} />}
-              title={v.title}
-              actions={
-                <>
-                  {v.recipes ? (
-                    <Link className="mfp-button mfp-button--text" to={routes.recipes.root()}>
-                      {t.menu.viewRecipes}
-                    </Link>
-                  ) : null}
-                  {v.targetOf ? (
-                    <Link className="mfp-button mfp-button--text" to={routes.diary.targets(v.targetOf)}>
-                      {t.menu.viewTargetOf(ctx.members.find((m) => m.memberId === v.targetOf)?.displayName ?? '')}
-                    </Link>
-                  ) : null}
-                  {v.key === 'no-targets' ? (
-                    <Link className="mfp-button mfp-button--text" to={routes.diary.targets()}>
-                      {t.menu.setTargets}
-                    </Link>
-                  ) : null}
-                </>
-              }
-            >
-              {v.body}
-            </Banner>
-          ))
-        : null}
+      {dismissal.error && !generating ? (
+        <Banner tone="danger" role="alert">
+          {commandErrorText(dismissal.error)}
+        </Banner>
+      ) : null}
+      {!generating && current && !past ? (
+        <BannerStack
+          key={current.menuId}
+          items={views.map((v) => ({
+            key: v.key,
+            className: 'mfp-menu-warning',
+            icon: <BannerIcon path={WARNING_PATH} circle={false} />,
+            title: v.title,
+            children: v.body,
+            actions: <WarningActions view={v} members={ctx.members} />,
+          }))}
+          closeLabel={t.menu.closeWarning}
+          moreLabel={(n) => (n === 1 ? t.menu.oneMoreWarning : t.menu.moreWarnings(String(n)))}
+          lessLabel={t.menu.fewerWarnings}
+          onClose={(key) => void dismiss(current.menuId, views.find((v) => v.key === key)?.codes ?? [])}
+          onEmptied={() => title.current?.focus()}
+        />
+      ) : null}
       {body}
       {sheet === 'generate' ? <GenerateSheet context={ctx} weekStart={weekStart} menu={current} onClose={() => setSheet(null)} onGenerate={(o) => void generate(o)} /> : null}
       <RepeatWeekSheet open={sheet === 'repeat'} context={ctx} weekStart={weekStart} today={today} onClose={() => setSheet(null)} onPick={(source) => void repeatWeek(source, weekStart, false)} />
@@ -294,6 +294,29 @@ export function WeekPage() {
         }
       />
     </Screen>
+  );
+}
+
+/** What a warning leads to: the recipes, the member's target or everyone's targets. */
+function WarningActions({ view, members }: { readonly view: WarningView; readonly members: ReadonlyArray<Member> }) {
+  return (
+    <>
+      {view.recipes ? (
+        <Link className="mfp-button mfp-button--text" to={routes.recipes.root()}>
+          {t.menu.viewRecipes}
+        </Link>
+      ) : null}
+      {view.targetOf ? (
+        <Link className="mfp-button mfp-button--text" to={routes.diary.targets(view.targetOf)}>
+          {t.menu.viewTargetOf(members.find((m) => m.memberId === view.targetOf)?.displayName ?? '')}
+        </Link>
+      ) : null}
+      {view.key === 'no-targets' ? (
+        <Link className="mfp-button mfp-button--text" to={routes.diary.targets()}>
+          {t.menu.setTargets}
+        </Link>
+      ) : null}
+    </>
   );
 }
 

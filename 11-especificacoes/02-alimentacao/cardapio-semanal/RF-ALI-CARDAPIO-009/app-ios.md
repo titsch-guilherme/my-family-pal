@@ -158,6 +158,7 @@ Variante no código: parâmetro do inicializador (enum `Variant`/`Size` na ficha
 
 | Captura | Tela e estado | Tamanhos | Observação |
 |---|---|---|---|
+| `cardapio-rascunho` | Cardapio `rascunho` | compact | — |
 | `cardapio-avisos` | Cardapio `avisos` | compact | — |
 
 **Fluxos:** [02-planejar-a-semana](../../../../05-design/fluxos/3-aprovado/alimentacao/02-planejar-a-semana/README.md).

@@ -36,6 +36,7 @@ Schemas executáveis (JSON Schema 2020-12): [`codigo/contratos/nutrition/`](../.
 | `CMD-DuplicateWeeklyMenu` | adulto da família | `sourceWeekStart`, `targetWeekStart`, `replaceExisting` | `EVT-WeeklyMenuGenerated` | `duplicate_weekly_menu` | condicional | RF-ALI-CARDAPIO-012 |
 | `CMD-ApproveWeeklyMenu` | adulto da família | `menuId` | `EVT-WeeklyMenuApproved` | `approve_weekly_menu` | simples | RF-ALI-CARDAPIO-005 |
 | `CMD-DismissMenuSetupGuide` | adulto da família (o próprio guia) | — | `EVT-MenuSetupGuideDismissed` | não exposto | nenhuma | RF-ALI-CARDAPIO-013 |
+| `CMD-DismissMenuWarnings` | qualquer membro da família (os próprios avisos) | `menuId`, `warnings` | `EVT-MenuWarningsDismissed` | não exposto | nenhuma | RF-ALI-CARDAPIO-009 |
 | `CMD-CreateRecipe` | adulto da família | `name`, `servings`, `meals`, `ingredients`, `instructions`, `prepMinutes` (opcional) | `EVT-RecipeCreated` | `create_recipe` | nenhuma | RF-ALI-RECEITA-003, RF-ALI-RECEITA-008 |
 | `CMD-UpdateRecipe` | adulto da família | `recipeId`, `name`, `servings`, `meals`, `ingredients`, `instructions`, `prepMinutes` (opcional) | `EVT-RecipeUpdated` | `update_recipe` | nenhuma | RF-ALI-RECEITA-004, RF-ALI-RECEITA-008 |
 | `CMD-DeleteRecipe` | adulto da família | `recipeId` | `EVT-RecipeDeleted` | `delete_recipe` | simples | RF-ALI-RECEITA-005 |
@@ -90,6 +91,7 @@ Schemas executáveis (JSON Schema 2020-12): [`codigo/contratos/nutrition/`](../.
 | `EVT-WeeklyMenuUpdated` | Refeição do cardápio trocada, ajustada ou replicada. | `menuId`, `weekStart`, `changed` | projeções, Início (07) |
 | `EVT-WeeklyMenuApproved` | Cardápio aprovado. | `menuId`, `weekStart` | projeções, Início (07) |
 | `EVT-MenuSetupGuideDismissed` | Guia de primeiro uso do cardápio dispensado por um membro. | `memberId` | projeções |
+| `EVT-MenuWarningsDismissed` | Avisos do cardápio de uma semana dispensados por um membro. | `memberId`, `weekStart` | projeções |
 | `EVT-RecipeCreated` | Receita criada. | `recipeId` | projeções |
 | `EVT-RecipeUpdated` | Receita alterada. | `recipeId` | projeções |
 | `EVT-RecipeDeleted` | Receita excluída. | `recipeId` | projeções |

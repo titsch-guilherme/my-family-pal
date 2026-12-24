@@ -1,6 +1,6 @@
 {
   "modulo": "02-alimentacao",
-  "atualizado": "2026-12-24T01:32:00",
+  "atualizado": "2026-12-24T01:39:16",
   "itens": {
     "MOD:02-alimentacao": {
       "tipo": "MOD",
@@ -8674,7 +8674,7 @@
     },
     {
       "data": "2026-12-24",
-      "gerado_em": "2026-12-24T01:29:06",
+      "gerado_em": "2026-12-24T01:39:16",
       "total_rf": 86,
       "prontos": 81,
       "percentual": 94.2,
@@ -8685,7 +8685,7 @@
         "PQ": 46,
         "RF": 86,
         "CAP": 7,
-        "ART": 6,
+        "ART": 7,
         "CT": 86,
         "TELA": 8,
         "FLUXO": 3,

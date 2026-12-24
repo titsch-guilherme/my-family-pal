@@ -9,7 +9,7 @@ import SCOPES from './read-scopes.json' with { type: 'json' };
  * A document kind of servico-alimentacao, as it goes in `versions`. The target history has no kind of its own here: it
  * is projected before the target it belongs to, so waiting for `targets` covers it (DEC-317).
  */
-export type NutritionDocKind = 'food' | 'entry' | 'targets' | 'restrictions' | 'favorite' | 'recipe' | 'menu' | 'guide' | 'foodmeals' | 'shopping';
+export type NutritionDocKind = 'food' | 'entry' | 'targets' | 'restrictions' | 'favorite' | 'recipe' | 'menu' | 'guide' | 'foodmeals' | 'menuwarnings' | 'shopping';
 
 export interface NutritionReadScope {
   /** Kinds the query reads from the projection. Empty: nothing a nutrition command writes, so it never waits. */

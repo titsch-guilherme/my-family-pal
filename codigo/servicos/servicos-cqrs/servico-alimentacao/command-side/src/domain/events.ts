@@ -27,7 +27,9 @@ export type RecordKind =
   | 'recipe'
   | 'menu'
   /** A setup guide a member dismissed, id `<memberId>#<guide>` (RN-ALI-CARDAPIO-014: `menu`). */
-  | 'guide';
+  | 'guide'
+  /** Warnings of a week's menu a member dismissed, id `<memberId>#<weekStart>` (RN-ALI-CARDAPIO-015). */
+  | 'menuwarnings';
 
 export interface DomainEvent {
   /** Contract name, e.g. `FoodCreated` (`mfp.nutrition.FoodCreated.v1`). */
