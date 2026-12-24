@@ -1,0 +1,572 @@
+appId: ${APP_ID}
+name: "[RF-ALI-DIARIO-005][RF-ALI-DIARIO-006][RF-ALI-DIARIO-011][RF-ALI-DIARIO-016][RF-ALI-MACRO-002] 07 receita no diário e dependente"
+tags:
+  - 02-alimentacao
+  - and
+onFlowComplete:
+  - runScript: ../../scripts/limpeza.js
+---
+# Jornada 07 — Receita e cardápio no diário, detalhe da refeição e diário de um dependente (módulo 02, Android). Caixa
+# preta contra dev (ADR-0066): uma conta de teste vazia cria a família com uma dependente, cadastra três receitas, registra
+# uma receita no diário, define a própria meta, aprova o cardápio da semana, registra o planejado, abre o detalhe da
+# refeição e registra para a dependente. Nada é simulado. Porte da jornada web 02/07.
+# 
+# Cobre (requisito · caso), como registra a matriz de cobertura do módulo:
+#   RF-ALI-DIARIO-005 · C01, C02 e C03
+#   RF-ALI-DIARIO-006 · C01, C02, C03 e C04
+#   RF-ALI-DIARIO-011 · C01
+#   RF-ALI-DIARIO-016 · C01, C02 e C03
+#   RF-ALI-MACRO-002 · C01
+
+# Pré-voo: conta de teste vazia; entra, aceita os termos, cria a família e acrescenta a dependente Lia.
+- runScript:
+    file: ../../scripts/pre-voo.js
+    env:
+      NOME: "Marina Teste"
+- runFlow: ../../subflows/abrir-app.yaml
+- runFlow:
+    file: ../../subflows/entrar-conta-de-teste.yaml
+    env:
+      EMAIL: ${output.conta.email}
+      SENHA: ${output.conta.senha}
+- extendedWaitUntil:
+    visible: "Aceitar e criar conta"
+    timeout: 30000
+- tapOn: "Aceitar e criar conta"
+- extendedWaitUntil:
+    visible: "Criar família"
+    timeout: 30000
+- tapOn: "Criar família"
+- extendedWaitUntil:
+    visible: "Alimentação"
+    timeout: 30000
+- tapOn: "Família"
+- extendedWaitUntil:
+    visible: "Adicionar membro"
+    timeout: 15000
+- tapOn: "Adicionar membro"
+- extendedWaitUntil:
+    visible: "Compartilhar convite"
+    timeout: 15000
+- tapOn: "É dependente.*"
+- scrollUntilVisible:
+    element: "Como a família vai ver"
+    direction: UP
+- tapOn: "Como a família vai ver"
+- inputText: "Lia"
+- runFlow: ../../subflows/fechar-teclado.yaml
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - scrollUntilVisible:
+          element: "Adicionar à família"
+          direction: DOWN
+      - tapOn: "Adicionar à família"
+- extendedWaitUntil:
+    visible: "Você controla tudo"
+    timeout: 30000
+- runFlow: ../../subflows/voltar.yaml
+- extendedWaitUntil:
+    visible: "Alimentação"
+    timeout: 15000
+- tapOn: "Alimentação"
+- tapOn: "Receitas"
+
+# A família cadastra três receitas.
+- runFlow:
+    file: ../../subflows/nova-receita.yaml
+    env:
+      BOTAO: "Criar receita"
+      NOME: "Banana amassada"
+      CATEGORIA: "Café da manhã"
+      BUSCA: "banana"
+      ALIMENTO: "Bananas, raw"
+      GRAMAS: "240"
+- runFlow:
+    file: ../../subflows/nova-receita.yaml
+    env:
+      BOTAO: "Adicionar"
+      NOME: "Frango grelhado"
+      CATEGORIA: "Almoço e jantar"
+      BUSCA: "chicken breast"
+      ALIMENTO: "Chicken, broiler or fryers, breast, skinless, boneless, meat only, cooked, grilled"
+      GRAMAS: "300"
+- runFlow:
+    file: ../../subflows/nova-receita.yaml
+    env:
+      BOTAO: "Adicionar"
+      NOME: "Iogurte com aveia"
+      CATEGORIA: "Lanches"
+      BUSCA: "yogurt"
+      ALIMENTO: "Yogurt, plain, nonfat"
+      GRAMAS: "300"
+- extendedWaitUntil:
+    visible: "Iogurte com aveia"
+    timeout: 20000
+
+# A receita aparece na busca com o selo Receita e 1 porção; o "+" a escolhe com 1 porção; o nome abre as porções
+# (DIARIO-005 C02).
+- tapOn: "Diário"
+- extendedWaitUntil:
+    visible: "Resumo do dia"
+    timeout: 20000
+- runFlow:
+    file: ../../subflows/adicionar-na-refeicao.yaml
+    env:
+      REFEICAO: "Almoço"
+- tapOn: "Buscar alimento ou receita"
+- inputText: "frango"
+- runFlow: ../../subflows/fechar-teclado.yaml
+- extendedWaitUntil:
+    visible: "Escolher Frango grelhado"
+    timeout: 20000
+- assertVisible: ".*1 porção · 227 kcal.*"
+- assertVisible: "Receita"
+- tapOn: "Escolher Frango grelhado"
+- extendedWaitUntil:
+    visible: "Escolhidos \\(1\\)"
+    timeout: 15000
+- tapOn: "Escolhidos \\(1\\)"
+- extendedWaitUntil:
+    visible: "Escolhidos: 1 itens · 227 kcal.*"
+    timeout: 15000
+- assertVisible: "Registrar 1 itens"
+- tapOn: "Tirar Frango grelhado dos escolhidos"
+- extendedWaitUntil:
+    visible: "Recentes"
+    timeout: 15000
+- tapOn: "Recentes"
+- tapOn: "Buscar alimento ou receita"
+- eraseText: 30
+- inputText: "frango"
+- runFlow: ../../subflows/fechar-teclado.yaml
+- extendedWaitUntil:
+    visible: "Frango grelhado"
+    timeout: 20000
+- tapOn: "Frango grelhado"
+- extendedWaitUntil:
+    visible: "Quanto\\?"
+    timeout: 15000
+- assertVisible: "Medida: porção.*"
+- assertVisible: "227"
+
+# 1,5 porção da receita entra no almoço com as kcal multiplicadas, no singular (DIARIO-005 C01).
+- runFlow:
+    file: ../../subflows/trocar-quantidade.yaml
+    env:
+      CAMPO: "Quanto\\?"
+      VALOR: "1,5"
+- extendedWaitUntil:
+    visible: "340"
+    timeout: 15000
+- tapOn: "Registrar"
+- extendedWaitUntil:
+    visible: "Frango grelhado registrado no almoço."
+    timeout: 20000
+- extendedWaitUntil:
+    visible: "Resumo do dia"
+    timeout: 15000
+- runFlow:
+    file: ../../subflows/ir-para-refeicao-do-diario.yaml
+    env:
+      REFEICAO: "Almoço"
+- runFlow:
+    file: ../../subflows/conferir-linha.yaml
+    env:
+      LINHA: "Frango grelhado"
+      VALOR: "340 kcal"
+- runFlow:
+    file: ../../subflows/conferir-linha.yaml
+    env:
+      LINHA: "Frango grelhado"
+      VALOR: "1,5 porção"
+
+# A receita muda depois: o registro mantém os valores de quando foi feito (DIARIO-005 C03).
+- scrollUntilVisible:
+    element: "Próximo dia"
+    direction: UP
+- tapOn: "Receitas"
+- extendedWaitUntil:
+    visible: "Frango grelhado"
+    timeout: 20000
+- tapOn: "Frango grelhado"
+- extendedWaitUntil:
+    visible: "Mais ações"
+    timeout: 20000
+- tapOn: "Mais ações"
+- tapOn: "Editar"
+- extendedWaitUntil:
+    visible: "Editar receita"
+    timeout: 15000
+- scrollUntilVisible:
+    element: "Chicken, broiler or fryers, breast, skinless, boneless, meat only, cooked, grilled"
+    direction: DOWN
+- tapOn: "Chicken, broiler or fryers, breast, skinless, boneless, meat only, cooked, grilled"
+- extendedWaitUntil:
+    visible: "Medida: gramas.*"
+    timeout: 15000
+- runFlow:
+    file: ../../subflows/trocar-quantidade.yaml
+    env:
+      CAMPO: "Quanto\\?"
+      VALOR: "150"
+- tapOn: "Salvar"
+- extendedWaitUntil:
+    visible: "Editar receita"
+    timeout: 15000
+- tapOn: "Salvar"
+- extendedWaitUntil:
+    visible: "Mais ações"
+    timeout: 20000
+- extendedWaitUntil:
+    visible: "113"
+    timeout: 20000
+- runFlow: ../../subflows/voltar.yaml
+- extendedWaitUntil:
+    visible: "Diário"
+    timeout: 15000
+- tapOn: "Diário"
+- extendedWaitUntil:
+    visible: "Resumo do dia"
+    timeout: 20000
+- runFlow:
+    file: ../../subflows/ir-para-refeicao-do-diario.yaml
+    env:
+      REFEICAO: "Almoço"
+- runFlow:
+    file: ../../subflows/conferir-linha.yaml
+    env:
+      LINHA: "Frango grelhado"
+      VALOR: "340 kcal"
+
+# Meta da pessoa: 200 g de carboidrato, 120 g de proteína e 60 g de gordura (1.820 kcal).
+- scrollUntilVisible:
+    element: "Definir meta"
+    direction: UP
+- tapOn: "Definir meta"
+- extendedWaitUntil:
+    visible: "Definir em gramas"
+    timeout: 15000
+- tapOn: "Definir em gramas"
+- extendedWaitUntil:
+    visible: "Alterar meta"
+    timeout: 15000
+- runFlow:
+    file: ../../subflows/preencher-numero.yaml
+    env:
+      CAMPO: "Carboidrato, g"
+      VALOR: "200"
+      LARGO: "sim"
+- runFlow:
+    file: ../../subflows/preencher-numero.yaml
+    env:
+      CAMPO: "Proteína, g"
+      VALOR: "120"
+      LARGO: "sim"
+- runFlow:
+    file: ../../subflows/preencher-numero.yaml
+    env:
+      CAMPO: "Gordura, g"
+      VALOR: "60"
+      LARGO: "sim"
+- tapOn: "Salvar"
+- extendedWaitUntil:
+    visible: "Meta diária"
+    timeout: 20000
+- assertVisible: "1.820"
+- runFlow: ../../subflows/voltar.yaml
+- extendedWaitUntil:
+    visible: "Resumo do dia"
+    timeout: 15000
+
+# O cardápio desta semana é gerado e aprovado.
+- scrollUntilVisible:
+    element: "Próximo dia"
+    direction: UP
+- tapOn: "Cardápio"
+- extendedWaitUntil:
+    visible: "Gerar cardápio"
+    timeout: 20000
+- tapOn: "Gerar cardápio"
+- extendedWaitUntil:
+    visible: "Gerar"
+    timeout: 15000
+- tapOn: "Gerar"
+- extendedWaitUntil:
+    visible: "Rascunho.*"
+    timeout: 60000
+
+# O rascunho aprovado passa a ser o cardápio da semana.
+- scrollUntilVisible:
+    element: "Aprovar"
+    direction: DOWN
+- tapOn: "Aprovar"
+- extendedWaitUntil:
+    visible: "Aprovar o cardápio de .*"
+    timeout: 15000
+- tapOn:
+    text: "Aprovar"
+    below: "A família passa a ver este cardápio.*"
+- extendedWaitUntil:
+    notVisible: "Rascunho.*"
+    timeout: 30000
+
+# Comi o planejado: o jantar ganha a receita com a porção do cardápio e a marca "do cardápio"; o lanche da noite, sem
+# cardápio, não oferece (DIARIO-006 C01 e C03).
+- scrollUntilVisible:
+    element: "Diário"
+    direction: UP
+- tapOn: "Diário"
+- extendedWaitUntil:
+    visible: "Resumo do dia"
+    timeout: 20000
+- runFlow:
+    file: ../../subflows/ir-para-refeicao-do-diario.yaml
+    env:
+      REFEICAO: "Jantar"
+- assertVisible:
+    text: "No cardápio: Frango grelhado · .* porç(ão|ões) · .* kcal"
+    below: "Jantar"
+- tapOn:
+    text: "Comi o planejado"
+    below: "Jantar"
+- extendedWaitUntil:
+    visible: "Jantar registrado: Frango grelhado, .* porç(ão|ões)\\."
+    timeout: 20000
+- runFlow:
+    file: ../../subflows/ir-para-refeicao-do-diario.yaml
+    env:
+      REFEICAO: "Jantar"
+- runFlow:
+    file: ../../subflows/conferir-linha.yaml
+    env:
+      LINHA: "Frango grelhado"
+      VALOR: ".* porç(ão|ões) · do cardápio"
+- runFlow:
+    file: ../../subflows/ir-para-refeicao-do-diario.yaml
+    env:
+      REFEICAO: "Lanche da noite"
+- assertNotVisible:
+    text: "No cardápio:.*"
+    below: "Lanche da noite"
+- assertNotVisible:
+    text: "Comi o planejado"
+    below: "Lanche da noite"
+
+# Comi diferente: mudar para 1 porção mantém a marca "do cardápio" (DIARIO-006 C02).
+- runFlow:
+    file: ../../subflows/ir-para-refeicao-do-diario.yaml
+    env:
+      REFEICAO: "Jantar"
+- tapOn:
+    text: "Frango grelhado"
+    below: "Jantar"
+- tapOn: "Alterar quantidade.*"
+- extendedWaitUntil:
+    visible: "Quantidade"
+    timeout: 15000
+- runFlow:
+    file: ../../subflows/trocar-quantidade.yaml
+    env:
+      CAMPO: "Quantidade"
+      VALOR: "1"
+- tapOn: "Salvar"
+- extendedWaitUntil:
+    notVisible: "Refeição: Jantar"
+    timeout: 20000
+- runFlow:
+    file: ../../subflows/ir-para-refeicao-do-diario.yaml
+    env:
+      REFEICAO: "Jantar"
+- runFlow:
+    file: ../../subflows/conferir-linha.yaml
+    env:
+      LINHA: "Frango grelhado"
+      VALOR: "1 porção · do cardápio"
+- runFlow:
+    file: ../../subflows/conferir-linha.yaml
+    env:
+      LINHA: "Frango grelhado"
+      VALOR: "113 kcal"
+
+# Detalhe da refeição: total de 340 kcal abaixo da faixa recomendada, distribuição em %, itens e nutrientes somados;
+# "Adicionar à refeição" abre a busca dessa refeição (DIARIO-016 C01 e C02).
+- runFlow:
+    file: ../../subflows/ir-para-refeicao-do-diario.yaml
+    env:
+      REFEICAO: "Almoço"
+- tapOn: "Almoço"
+- extendedWaitUntil:
+    visible: "Total da refeição"
+    timeout: 20000
+- assertVisible: "340"
+- assertVisible: "Abaixo da faixa"
+- assertVisible: "Recomendado .* a .* kcal"
+- assertVisible: "Distribuição das calorias"
+- assertVisible: "Carboidrato \\d+%, proteína \\d+%, gordura \\d+% das calorias.*"
+- assertVisible: "Frango grelhado"
+- assertVisible: "1,5 porção · 340 kcal"
+- scrollUntilVisible:
+    element: "Nutrientes da refeição"
+    direction: DOWN
+- scrollUntilVisible:
+    element: "Calorias"
+    direction: DOWN
+- assertVisible: "340 kcal"
+- assertNotVisible: ".*[Pp]arcia.*"
+- scrollUntilVisible:
+    element: "Adicionar à refeição"
+    direction: UP
+- tapOn: "Adicionar à refeição"
+- extendedWaitUntil:
+    visible: "Buscar alimento ou receita"
+    timeout: 15000
+- assertVisible: "Refeição.*Almoço.*"
+- runFlow: ../../subflows/voltar.yaml
+- extendedWaitUntil:
+    visible: "Total da refeição"
+    timeout: 15000
+- runFlow: ../../subflows/voltar.yaml
+- extendedWaitUntil:
+    visible: "Lanche da tarde"
+    timeout: 15000
+
+# Diário da Lia: comi o planejado usa 1 porção, porque ela não tem meta; o item fica no diário dela, com quem
+# registrou (DIARIO-006 C04, DIARIO-011 C01).
+- scrollUntilVisible:
+    element: "Próximo dia"
+    direction: UP
+- scrollUntilVisible:
+    element: "Lia"
+    direction: UP
+- tapOn: "Lia"
+- extendedWaitUntil:
+    visible: "Diário da Lia\\. .* pode registrar o que ela comeu\\."
+    timeout: 15000
+- runFlow:
+    file: ../../subflows/ir-para-refeicao-do-diario.yaml
+    env:
+      REFEICAO: "Almoço"
+- assertVisible: "No cardápio: Frango grelhado · 1 porção · 113 kcal"
+- tapOn:
+    text: "Comi o planejado"
+    below: "Almoço"
+- extendedWaitUntil:
+    visible: "Almoço registrado: Frango grelhado, 1 porção\\."
+    timeout: 20000
+- runFlow:
+    file: ../../subflows/ir-para-refeicao-do-diario.yaml
+    env:
+      REFEICAO: "Almoço"
+- runFlow:
+    file: ../../subflows/conferir-linha.yaml
+    env:
+      LINHA: "Frango grelhado"
+      VALOR: "1 porção · do cardápio"
+- runFlow:
+    file: ../../subflows/conferir-linha.yaml
+    env:
+      LINHA: "Frango grelhado"
+      VALOR: "113 kcal"
+- tapOn:
+    text: "Frango grelhado"
+    below: "Almoço"
+- extendedWaitUntil:
+    visible: "Frango grelhado · 1 porção"
+    timeout: 15000
+- assertVisible: "Almoço · registrado por você às \\d{1,2}:\\d{2}"
+- tapOn: "Fechar"
+- scrollUntilVisible:
+    element: "Próximo dia"
+    direction: UP
+- scrollUntilVisible:
+    element: "Você"
+    direction: UP
+- tapOn: "Você"
+- extendedWaitUntil:
+    notVisible: "Diário da Lia.*"
+    timeout: 15000
+- runFlow:
+    file: ../../subflows/ir-para-refeicao-do-diario.yaml
+    env:
+      REFEICAO: "Almoço"
+- assertNotVisible: "1 porção · do cardápio"
+- scrollUntilVisible:
+    element: "Próximo dia"
+    direction: UP
+- scrollUntilVisible:
+    element: "Lia"
+    direction: UP
+- tapOn: "Lia"
+- extendedWaitUntil:
+    visible: "Diário da Lia.*"
+    timeout: 15000
+
+# Detalhe da refeição da Lia, sem meta: total e nutrientes, sem faixa e sem situação (DIARIO-016 C03).
+- runFlow:
+    file: ../../subflows/ir-para-refeicao-do-diario.yaml
+    env:
+      REFEICAO: "Almoço"
+- tapOn: "Almoço"
+- extendedWaitUntil:
+    visible: "Total da refeição"
+    timeout: 20000
+- assertVisible: "113"
+- assertVisible: "1 porção · do cardápio · 113 kcal"
+- assertNotVisible: ".*(Recomendado|faixa).*"
+- scrollUntilVisible:
+    element: "Nutrientes da refeição"
+    direction: DOWN
+- runFlow: ../../subflows/voltar.yaml
+- extendedWaitUntil:
+    visible: "Lanche da tarde"
+    timeout: 15000
+- scrollUntilVisible:
+    element: "Próximo dia"
+    direction: UP
+
+# A meta da Lia: proteína em 30 g, salva por um adulto sem aprovação de ninguém, e fica depois de reabrir o app
+# (MACRO-002 C01).
+- scrollUntilVisible:
+    element: "Definir meta"
+    direction: UP
+- tapOn: "Definir meta"
+- extendedWaitUntil:
+    visible: "Meta da Lia\\. Todo adulto da família é responsável por ela.*"
+    timeout: 15000
+- tapOn: "Definir em gramas"
+- extendedWaitUntil:
+    visible: "Alterar meta"
+    timeout: 15000
+- runFlow:
+    file: ../../subflows/preencher-numero.yaml
+    env:
+      CAMPO: "Proteína, g"
+      VALOR: "30"
+      LARGO: "sim"
+- tapOn: "Salvar"
+- extendedWaitUntil:
+    visible: "Meta diária"
+    timeout: 20000
+- assertVisible: ".*Proteína 30 g.*"
+- assertNotVisible: ".*[Aa]prova.*"
+- launchApp:
+    stopApp: true
+- extendedWaitUntil:
+    visible: "Alimentação"
+    timeout: 30000
+- tapOn: "Alimentação"
+- tapOn: "Diário"
+- extendedWaitUntil:
+    visible: "Resumo do dia"
+    timeout: 30000
+- tapOn: "Lia"
+- extendedWaitUntil:
+    visible: "Diário da Lia.*"
+    timeout: 15000
+- tapOn: "Mais ações"
+- tapOn: "Meta nutricional"
+- extendedWaitUntil:
+    visible: ".*Proteína 30 g.*"
+    timeout: 20000

@@ -9,6 +9,8 @@ import Testing
         let m = await w.form()
         m.edit { $0.name = "Pão integral da feira"; $0.carbsG = "43"; $0.proteinG = "12"; $0.fatG = "4" }
         #expect(await m.save() == nil && m.saved)
+        // The new food goes back to the recipe that asked for it (DIV-1167).
+        #expect(await w.state().family.contains { $0.foodId == m.savedId })
         // Blank calories come from the macros (4/4/9): 43·4 + 12·4 + 4·9 = 256.
         #expect(await w.state().family.first { $0.name == "Pão integral da feira" }?.per100.kcal == 256)
     }

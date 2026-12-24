@@ -878,7 +878,8 @@
       "cenario": "C01",
       "titulo": "Busca encontra itens do catálogo base e da família",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "01-catalogo-de-alimentos"
     },
     {
       "rf": "RF-ALI-ALIMENTO-001",
@@ -901,7 +902,8 @@
       "cenario": "C02",
       "titulo": "Busca sem resultado",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "01-catalogo-de-alimentos"
     },
     {
       "rf": "RF-ALI-ALIMENTO-001",
@@ -924,7 +926,8 @@
       "cenario": "C03",
       "titulo": "Busca curta demais",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "01-catalogo-de-alimentos"
     },
     {
       "rf": "RF-ALI-ALIMENTO-001",
@@ -1024,7 +1027,8 @@
       "cenario": "C01",
       "titulo": "Detalhes",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "01-catalogo-de-alimentos"
     },
     {
       "rf": "RF-ALI-ALIMENTO-003",
@@ -1131,7 +1135,8 @@
       "cenario": "C01",
       "titulo": "Cadastro válido",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "01-catalogo-de-alimentos"
     },
     {
       "rf": "RF-ALI-ALIMENTO-005",
@@ -1154,7 +1159,8 @@
       "cenario": "C02",
       "titulo": "Dados obrigatórios ausentes",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "01-catalogo-de-alimentos"
     },
     {
       "rf": "RF-ALI-ALIMENTO-005",
@@ -1177,7 +1183,8 @@
       "cenario": "C03",
       "titulo": "Valores impossíveis",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "01-catalogo-de-alimentos"
     },
     {
       "rf": "RF-ALI-ALIMENTO-005",
@@ -1221,7 +1228,8 @@
       "cenario": "C02",
       "titulo": "Item do catálogo base",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "01-catalogo-de-alimentos"
     },
     {
       "rf": "RF-ALI-ALIMENTO-006",
@@ -1244,7 +1252,8 @@
       "cenario": "C01",
       "titulo": "Exclusão de alimento sem uso",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "01-catalogo-de-alimentos"
     },
     {
       "rf": "RF-ALI-ALIMENTO-007",
@@ -1351,7 +1360,8 @@
       "cenario": "C03",
       "titulo": "Adicionar uma medida a um alimento da família",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "01-catalogo-de-alimentos"
     },
     {
       "rf": "RF-ALI-ALIMENTO-010",
@@ -1374,7 +1384,8 @@
       "cenario": "C01",
       "titulo": "Cadastrar em mL",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "01-catalogo-de-alimentos"
     },
     {
       "rf": "RF-ALI-ALIMENTO-011",
@@ -1418,7 +1429,8 @@
       "cenario": "C01",
       "titulo": "Escolher a categoria",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "01-catalogo-de-alimentos"
     },
     {
       "rf": "RF-ALI-ALIMENTO-012",
@@ -1441,7 +1453,8 @@
       "cenario": "C02",
       "titulo": "Filtrar a busca",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "01-catalogo-de-alimentos"
     },
     {
       "rf": "RF-ALI-ALIMENTO-012",
@@ -1485,7 +1498,8 @@
       "cenario": "C02",
       "titulo": "Nutriente não informado",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "01-catalogo-de-alimentos"
     },
     {
       "rf": "RF-ALI-ALIMENTO-013",
@@ -1508,7 +1522,8 @@
       "cenario": "C03",
       "titulo": "Cadastrar nutrientes opcionais",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "01-catalogo-de-alimentos"
     },
     {
       "rf": "RF-ALI-ALIMENTO-013",
@@ -1531,7 +1546,8 @@
       "cenario": "C01",
       "titulo": "Distribuição no detalhe",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "01-catalogo-de-alimentos"
     },
     {
       "rf": "RF-ALI-ALIMENTO-014",
@@ -1575,7 +1591,8 @@
       "cenario": "C01",
       "titulo": "Item curado do catálogo base",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "01-catalogo-de-alimentos"
     },
     {
       "rf": "RF-ALI-ALIMENTO-015",
@@ -1598,7 +1615,8 @@
       "cenario": "C02",
       "titulo": "Alimento da família",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "01-catalogo-de-alimentos"
     },
     {
       "rf": "RF-ALI-ALIMENTO-015",
@@ -1621,7 +1639,8 @@
       "cenario": "C01",
       "titulo": "Valores por porção",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "01-catalogo-de-alimentos"
     },
     {
       "rf": "RF-ALI-ALIMENTO-016",
@@ -2453,7 +2472,8 @@
       "cenario": "C01",
       "titulo": "Dia com registros e meta completa",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "04-meta-nutricional"
     },
     {
       "rf": "RF-ALI-DIARIO-001",
@@ -2475,7 +2495,8 @@
       "cenario": "C02",
       "titulo": "Acima da meta",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "04-meta-nutricional"
     },
     {
       "rf": "RF-ALI-DIARIO-001",
@@ -2497,7 +2518,8 @@
       "cenario": "C03",
       "titulo": "Membro sem meta",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "03-diario-alimentar"
     },
     {
       "rf": "RF-ALI-DIARIO-001",
@@ -2519,7 +2541,8 @@
       "cenario": "C04",
       "titulo": "Dia vazio",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "03-diario-alimentar"
     },
     {
       "rf": "RF-ALI-DIARIO-001",
@@ -2541,7 +2564,8 @@
       "cenario": "C01",
       "titulo": "Dia anterior pelas setas",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "03-diario-alimentar"
     },
     {
       "rf": "RF-ALI-DIARIO-002",
@@ -2563,7 +2587,8 @@
       "cenario": "C02",
       "titulo": "Escolher a data no calendário",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "03-diario-alimentar"
     },
     {
       "rf": "RF-ALI-DIARIO-002",
@@ -2627,7 +2652,8 @@
       "cenario": "C05",
       "titulo": "Dia futuro sem cardápio",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "03-diario-alimentar"
     },
     {
       "rf": "RF-ALI-DIARIO-002",
@@ -2684,7 +2710,8 @@
       "cenario": "C02",
       "titulo": "Trocar a medida",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "03-diario-alimentar"
     },
     {
       "rf": "RF-ALI-DIARIO-003",
@@ -2706,7 +2733,8 @@
       "cenario": "C03",
       "titulo": "Escolher outra refeição",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "03-diario-alimentar"
     },
     {
       "rf": "RF-ALI-DIARIO-003",
@@ -2749,7 +2777,8 @@
       "cenario": "C05",
       "titulo": "Quantidade inválida",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "03-diario-alimentar"
     },
     {
       "rf": "RF-ALI-DIARIO-003",
@@ -3023,7 +3052,8 @@
       "cenario": "C01",
       "titulo": "Calorias rápidas",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "03-diario-alimentar"
     },
     {
       "rf": "RF-ALI-DIARIO-007",
@@ -3045,7 +3075,8 @@
       "cenario": "C02",
       "titulo": "Com macros",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "03-diario-alimentar"
     },
     {
       "rf": "RF-ALI-DIARIO-007",
@@ -3067,7 +3098,8 @@
       "cenario": "C03",
       "titulo": "Valor fora do limite",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "03-diario-alimentar"
     },
     {
       "rf": "RF-ALI-DIARIO-007",
@@ -3089,7 +3121,8 @@
       "cenario": "C01",
       "titulo": "Editar a quantidade",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "03-diario-alimentar"
     },
     {
       "rf": "RF-ALI-DIARIO-008",
@@ -3111,7 +3144,8 @@
       "cenario": "C02",
       "titulo": "Mover para outra refeição",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "03-diario-alimentar"
     },
     {
       "rf": "RF-ALI-DIARIO-008",
@@ -3133,7 +3167,8 @@
       "cenario": "C03",
       "titulo": "Remover",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "03-diario-alimentar"
     },
     {
       "rf": "RF-ALI-DIARIO-008",
@@ -3155,7 +3190,8 @@
       "cenario": "C01",
       "titulo": "Marcar favorito",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "03-diario-alimentar"
     },
     {
       "rf": "RF-ALI-DIARIO-009",
@@ -3177,7 +3213,8 @@
       "cenario": "C02",
       "titulo": "Recentes",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "03-diario-alimentar"
     },
     {
       "rf": "RF-ALI-DIARIO-009",
@@ -3220,7 +3257,8 @@
       "cenario": "C01",
       "titulo": "Copiar o café da manhã de ontem",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "03-diario-alimentar"
     },
     {
       "rf": "RF-ALI-DIARIO-010",
@@ -3242,7 +3280,8 @@
       "cenario": "C02",
       "titulo": "Refeição de destino já tem itens",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "03-diario-alimentar"
     },
     {
       "rf": "RF-ALI-DIARIO-010",
@@ -3352,7 +3391,8 @@
       "cenario": "C01",
       "titulo": "Nutrientes somados",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "03-diario-alimentar"
     },
     {
       "rf": "RF-ALI-DIARIO-012",
@@ -3395,7 +3435,8 @@
       "cenario": "C01",
       "titulo": "Faixa no jantar",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "04-meta-nutricional"
     },
     {
       "rf": "RF-ALI-DIARIO-013",
@@ -3438,7 +3479,8 @@
       "cenario": "C03",
       "titulo": "Sem meta de calorias",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "03-diario-alimentar"
     },
     {
       "rf": "RF-ALI-DIARIO-013",
@@ -3460,7 +3502,8 @@
       "cenario": "C01",
       "titulo": "Resumo com meta",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "04-meta-nutricional"
     },
     {
       "rf": "RF-ALI-DIARIO-014",
@@ -3482,7 +3525,8 @@
       "cenario": "C02",
       "titulo": "Ajustar a meta pelo resumo",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "04-meta-nutricional"
     },
     {
       "rf": "RF-ALI-DIARIO-014",
@@ -3525,7 +3569,8 @@
       "cenario": "C04",
       "titulo": "Sem meta",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "03-diario-alimentar"
     },
     {
       "rf": "RF-ALI-DIARIO-014",
@@ -3568,7 +3613,8 @@
       "cenario": "C01",
       "titulo": "Escolher a refeição",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "03-diario-alimentar"
     },
     {
       "rf": "RF-ALI-DIARIO-015",
@@ -3740,7 +3786,8 @@
       "cenario": "C01",
       "titulo": "Meta completa",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "04-meta-nutricional"
     },
     {
       "rf": "RF-ALI-MACRO-001",
@@ -3762,7 +3809,8 @@
       "cenario": "C02",
       "titulo": "Meta parcial",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "04-meta-nutricional"
     },
     {
       "rf": "RF-ALI-MACRO-001",
@@ -3784,7 +3832,8 @@
       "cenario": "C03",
       "titulo": "Valor inválido",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "04-meta-nutricional"
     },
     {
       "rf": "RF-ALI-MACRO-001",
@@ -3871,7 +3920,8 @@
       "cenario": "C01",
       "titulo": "Ver a própria meta",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "04-meta-nutricional"
     },
     {
       "rf": "RF-ALI-MACRO-003",
@@ -3957,7 +4007,8 @@
       "cenario": "C01",
       "titulo": "Histórico",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "04-meta-nutricional"
     },
     {
       "rf": "RF-ALI-MACRO-008",
@@ -4021,7 +4072,8 @@
       "cenario": "C03",
       "titulo": "Mudar só as calorias",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "04-meta-nutricional"
     },
     {
       "rf": "RF-ALI-MACRO-009",
@@ -4043,7 +4095,8 @@
       "cenario": "C04",
       "titulo": "Trocar de modo",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "04-meta-nutricional"
     },
     {
       "rf": "RF-ALI-MACRO-009",
@@ -4263,7 +4316,8 @@
       "cenario": "C01",
       "titulo": "Restaurar",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "04-meta-nutricional"
     },
     {
       "rf": "RF-ALI-MACRO-011",
@@ -4434,7 +4488,8 @@
       "cenario": "C01",
       "titulo": "Escolher uma dieta",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "05-dieta-e-alergias"
     },
     {
       "rf": "RF-ALI-RESTRICAO-001",
@@ -4456,7 +4511,8 @@
       "cenario": "C02",
       "titulo": "Uma dieta por vez",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "05-dieta-e-alergias"
     },
     {
       "rf": "RF-ALI-RESTRICAO-001",
@@ -4478,7 +4534,8 @@
       "cenario": "C03",
       "titulo": "Sem dieta",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "05-dieta-e-alergias"
     },
     {
       "rf": "RF-ALI-RESTRICAO-001",
@@ -4500,7 +4557,8 @@
       "cenario": "C01",
       "titulo": "Marcar alergias",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "05-dieta-e-alergias"
     },
     {
       "rf": "RF-ALI-RESTRICAO-002",
@@ -4522,7 +4580,8 @@
       "cenario": "C02",
       "titulo": "Salvar só quando muda",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "05-dieta-e-alergias"
     },
     {
       "rf": "RF-ALI-RESTRICAO-002",
@@ -4544,7 +4603,8 @@
       "cenario": "C03",
       "titulo": "Aviso de saúde",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "05-dieta-e-alergias"
     },
     {
       "rf": "RF-ALI-RESTRICAO-002",
@@ -4696,7 +4756,8 @@
       "cenario": "C01",
       "titulo": "Detalhe do alimento",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "05-dieta-e-alergias"
     },
     {
       "rf": "RF-ALI-RESTRICAO-005",
@@ -4718,7 +4779,8 @@
       "cenario": "C02",
       "titulo": "Receita",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "05-dieta-e-alergias"
     },
     {
       "rf": "RF-ALI-RESTRICAO-005",
@@ -4740,7 +4802,8 @@
       "cenario": "C03",
       "titulo": "Alimento sem informação",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "05-dieta-e-alergias"
     },
     {
       "rf": "RF-ALI-RESTRICAO-005",
@@ -4783,7 +4846,8 @@
       "cenario": "C02",
       "titulo": "Alimento do catálogo base",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "05-dieta-e-alergias"
     },
     {
       "rf": "RF-ALI-RESTRICAO-006",

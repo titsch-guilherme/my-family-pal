@@ -9,6 +9,8 @@ public struct FoodsRootView: View {
     let changes: FoodsChanges
     let sectionNav: AnyView?
     let onDepthChange: (Bool) -> Void
+    /// The form another section opened (Cadastrar alimento from a recipe) closed: the food registered, or nil when cancelled.
+    let onCreateDone: ((String?) -> Void)?
     /// Toque no destino atual (RF-APP-NAV-003 C03): numa tela interna, volta à raiz da seção.
     @Environment(\.mfpReselections) private var reselections
     @State private var flow: FoodsFlow
@@ -17,8 +19,9 @@ public struct FoodsRootView: View {
     @State private var snackbar = MfpSnackbarCenter()
 
     public init(useCases: FoodsUseCases, changes: FoodsChanges, flow: FoodsFlow = FoodsFlow(), sectionNav: AnyView? = nil,
-                onDepthChange: @escaping (Bool) -> Void = { _ in }) {
+                onDepthChange: @escaping (Bool) -> Void = { _ in }, onCreateDone: ((String?) -> Void)? = nil) {
         self.useCases = useCases; self.changes = changes; self.sectionNav = sectionNav; self.onDepthChange = onDepthChange
+        self.onCreateDone = onCreateDone
         _flow = State(initialValue: flow)
         _list = State(initialValue: FoodsListModel(useCases: useCases, changes: changes))
     }
@@ -40,7 +43,12 @@ public struct FoodsRootView: View {
         case nil:
             FoodsListView(model: list, sectionNav: sectionNav, snackbar: snackbar, onOpen: { flow.push(.detail($0)) }, onCreate: { flow.push(.create(barcode: nil)) })
         default:
-            FoodsCatalogScreen(screen: flow.screen!, models: models, snackbar: snackbar, flow: flow)
+            FoodsCatalogScreen(screen: flow.screen!, models: models, snackbar: snackbar, flow: flow, onCreateDone: onCreateDone.map { done in
+                { id in
+                    _ = changes.take() // the section that asked shows the food itself
+                    done(id)
+                }
+            })
         }
     }
 }
@@ -70,13 +78,14 @@ struct FoodsCatalogScreen: View {
     let models: FoodsScreenModels
     let snackbar: MfpSnackbarCenter
     let flow: FoodsFlow
+    var onCreateDone: ((String?) -> Void)?
 
     var body: some View {
         switch screen {
         case .detail:
             if let m = models.detail { FoodDetailView(model: m, snackbar: snackbar, onBack: { flow.pop() }, onNavigate: { flow.push($0) }) }
         case .create, .edit:
-            if let m = models.form { FoodFormView(model: m, onBack: { flow.pop() }) }
+            if let m = models.form { FoodFormView(model: m, onBack: { if let onCreateDone, flow.stack == [.create(barcode: nil)] { onCreateDone(m.savedId) } else { flow.pop() } }) }
         case .measures:
             if let m = models.family { FoodMeasuresView(model: m, snackbar: snackbar, onBack: { flow.pop() }) }
         case .allergens:

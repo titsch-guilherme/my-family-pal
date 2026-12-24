@@ -34,6 +34,23 @@ import Testing
         #expect(items(m)?.family.count == 3)
     }
 
+    @Test("[RF-ALI-ALIMENTO-001] C03 Busca curta demais: apagar o texto letra a letra volta à lista inteira (DIV-1174)") func rfAliAlimento001C03Erased() async throws {
+        let m = await FoodsWorld().list()
+        m.setText("iogurte")
+        await settle(m)
+        #expect(items(m)?.family.count == 1)
+        m.debounce = .milliseconds(50)
+        m.setText("i")
+        let pending = m.searchTask
+        try await Task.sleep(for: .milliseconds(10))
+        // "i" and nothing are the same search, still on its way when the last letter goes.
+        m.setText("")
+        await pending?.value
+        await settle(m)
+        #expect(m.state.value?.text == "")
+        #expect(items(m)?.family.count == 3)
+    }
+
     @Test("[RF-ALI-ALIMENTO-001] Carregar mais traz o 26º em diante") func loadMore() async throws {
         let w = FoodsWorld(edit: { s in
             let first = s.family[0]

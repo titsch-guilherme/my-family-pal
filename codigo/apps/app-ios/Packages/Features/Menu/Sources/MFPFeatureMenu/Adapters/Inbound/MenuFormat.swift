@@ -14,7 +14,8 @@ enum MFmt {
 
     /// Up to `digits` decimals, no trailing zeros ("1,75", "2").
     static func num(_ value: Double, _ digits: Int = 2) -> String {
-        value.formatted(.number.precision(.fractionLength(0...digits)).locale(locale))
+        // Half goes up, as the web-app and the service; the default goes to the even neighbor (DIV-1166).
+        value.formatted(.number.precision(.fractionLength(0...digits)).rounded(rule: .toNearestOrAwayFromZero).locale(locale))
     }
 
     static func kcal(_ value: Double) -> String { num(value.rounded(), 0) }
@@ -83,7 +84,8 @@ enum MFmt {
     }
 
     static func servingText(_ servings: Double) -> String { num(servings) }
-    static func servingUnit(_ servings: Double) -> String { servings == 1 ? T.nutritionServing : T.nutritionServings }
+    /// Portuguese takes the plural from 2 on ("1,5 porção"); English, for anything but 1 (DIV-215, as the web-app).
+    static func servingUnit(_ servings: Double) -> String { (pt ? servings < 2 : servings == 1) ? T.nutritionServing : T.nutritionServings }
 
     /// Share of the calories of protein, carbs and fat (the meal card's bar).
     struct Shares: Equatable { let protein: Int, carbs: Int, fat: Int }

@@ -2,9 +2,22 @@ appId: ${APP_ID}
 name: "trocar o número de um campo"
 ---
 # env: CAMPO (o rótulo, em regex) e VALOR (vazio só apaga).
-- tapOn:
-    text: ${CAMPO}
-    index: 1
+# No iPhone o toque duplo em cima do número, à direita do campo, o seleciona, e apagar tira a seleção.
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - tapOn:
+          text: ${CAMPO}
+          index: 1
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - tapOn: ${CAMPO}
+      - doubleTapOn:
+          text: ${CAMPO}
+          point: "84%,50%"
 - eraseText: 10
 - runFlow:
     when:

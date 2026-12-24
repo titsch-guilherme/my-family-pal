@@ -1,14 +1,18 @@
 appId: ${APP_ID}
 name: "mostrar uma refeição do diário"
 ---
-# Volta ao topo do dia e desce até as ações da refeição aparecerem.
+# Volta ao topo do dia, centraliza o nome da refeição e desce até as ações dela aparecerem. Um cartão alto (faixa,
+# itens e "No cardápio") não cabe entre duas rolagens, por isso o nome vem primeiro.
 # env: REFEICAO (o nome, como na tela).
 - scrollUntilVisible:
     element: "Próximo dia"
     direction: UP
 - scrollUntilVisible:
+    element: ${REFEICAO}
+    direction: DOWN
+    centerElement: true
+- scrollUntilVisible:
     element:
       text: "Copiar de outro dia"
       below: ${REFEICAO}
     direction: DOWN
-    centerElement: true

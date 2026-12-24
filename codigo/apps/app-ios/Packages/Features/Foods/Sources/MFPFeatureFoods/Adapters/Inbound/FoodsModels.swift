@@ -213,7 +213,7 @@ public final class FoodsListModel {
     private func reread() async {
         guard let s = current, let shown = s.results.value else { return }
         guard let page = try? await useCases.search(s.context, text: s.text, category: s.category.isEmpty ? nil : s.category) else { return }
-        guard var now = current, now.text == s.text, now.category == s.category, now.results.value == shown else { return }
+        guard var now = current, sameSearch(now, s), now.results.value == shown else { return }
         now.results = .ready(Results(items: page.items, nextCursor: page.nextCursor))
         state = .ready(now)
     }
@@ -248,6 +248,11 @@ public final class FoodsListModel {
         state = .ready(now)
     }
 
+    /// Same words and category: "i" and an empty field ask for the same list, so its answer serves both (DIV-1174).
+    private func sameSearch(_ a: State, _ b: State) -> Bool {
+        FoodsUseCases.searchText(a.text) == FoodsUseCases.searchText(b.text) && a.category == b.category
+    }
+
     private func search(_ next: State, debounced: Bool) async {
         var shown = next
         // Keep the last results on screen while typing; a new category or a reload shows the spinner.
@@ -266,7 +271,7 @@ public final class FoodsListModel {
         }
         if Task.isCancelled { return }
         var now = current ?? next
-        guard now.text == next.text, now.category == next.category else { return }
+        guard sameSearch(now, next) else { return }
         now.results = result
         state = .ready(now)
     }
@@ -421,6 +426,8 @@ public final class FoodFormModel: FoodsCommandModel {
 
     /// Validates; returns the first field with an error for the view to focus, or saves (`saved` becomes true).
     public private(set) var saved = false
+    /// The food just registered or edited, for who asked for it (a recipe being written, DIV-1167).
+    public private(set) var savedId: String?
 
     public func save() async -> FormField? {
         guard var c = content else { return nil }
@@ -431,7 +438,7 @@ public final class FoodFormModel: FoodsCommandModel {
             let order: [FormField] = [.name, .servingAmount, .kcal, .carbsG, .proteinG, .fatG, .barcode]
             return order.first { validation.errors[$0] != nil }
         }
-        if await run({ _ = try await useCases.save(c.context, form: c.form, foodId: c.foodId) }) {
+        if await run({ savedId = try await useCases.save(c.context, form: c.form, foodId: c.foodId) }) {
             let code = barcode
             changes.changed(code != nil && c.foodId == nil && c.form.barcode.trimmingCharacters(in: .whitespaces) == code ? .createdWithCode(code!) : .saved)
             saved = true

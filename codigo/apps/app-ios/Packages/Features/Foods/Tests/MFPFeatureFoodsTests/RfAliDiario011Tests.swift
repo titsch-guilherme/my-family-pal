@@ -4,6 +4,14 @@ import Testing
 @testable import MFPFeatureFoodsFakes
 
 @MainActor @Suite struct RfAliDiario011Tests {
+    @Test("[RF-ALI-DIARIO-011] C01 Registrar para o dependente: a hora do registro sai no relógio de quem lê, não em UTC (DIV-1177)")
+    func rfAliDiario011C01Clock() throws {
+        T.portuguese = true
+        let zone = try #require(TimeZone(identifier: "America/Bogota"))
+        #expect(DiaryFmt.timeOf("2026-12-24T01:54:00.000Z", timeZone: zone) == "20:54")
+        #expect(DiaryFmt.timeOf("2026-12-24T01:54:00Z", timeZone: zone) == "20:54")
+    }
+
     @Test("[RF-ALI-DIARIO-011] C02 Adulto vê o diário de outro adulto") func rfAliDiario011C02() async throws {
         let m = await FoodsWorld().diary()
         await m.go(memberId: "marina")

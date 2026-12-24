@@ -219,7 +219,8 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Medidas do .*"
     timeout: 15000
-- tapOn: "Medida: .*"
+# O campo diz a medida escolhida: no Android junto do rótulo, no iPhone como valor.
+- tapOn: "Medida: .*|porção padrão"
 - tapOn: "fatia"
 - runFlow:
     file: ../../subflows/preencher-numero.yaml

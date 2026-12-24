@@ -56,12 +56,12 @@ enum DiaryFmt {
         return String(format: "%d:%02d %@", hour % 12 == 0 ? 12 : hour % 12, minute, hour < 12 ? "AM" : "PM")
     }
 
-    /// Hour of a record at its own offset ("7:42").
-    static func timeOf(_ iso: String) -> String {
-        // "2026-12-12T07:42:00-03:00": the hour as written, at the record's own offset.
-        guard let t = iso.split(separator: "T").dropFirst().first, t.count >= 5,
-              let h = Int(t.prefix(2)), let m = Int(t.dropFirst(3).prefix(2)) else { return iso }
-        return clock(hour: h, minute: m)
+    /// Hour of a record on the clock of who reads it ("7:42"): the service writes it in UTC (DIV-1177, as the web-app).
+    static func timeOf(_ iso: String, timeZone: TimeZone = .current) -> String {
+        guard let date = try? Date(iso, strategy: Date.ISO8601FormatStyle(includingFractionalSeconds: iso.contains("."))) else { return iso }
+        var cal = Calendar(identifier: .gregorian)
+        cal.timeZone = timeZone
+        return clock(hour: cal.component(.hour, from: date), minute: cal.component(.minute, from: date))
     }
 
     /// Plural of a measure name in pt-BR or en-US ("fatia" → "fatias", "porção" → "porções"); compound names stay.
@@ -78,7 +78,8 @@ enum DiaryFmt {
     /// Name of the measure of an entry: the custom name, a kind ("fatia") or a universal one ("g", "xícara").
     static func measureLabel(_ measureName: String?, _ quantity: Double?) -> String {
         guard let measureName, !measureName.isEmpty else { return "" }
-        let many = quantity != nil && quantity != 1
+        // Portuguese takes the plural from 2 on ("1,5 porção"); English, for anything but 1 (DIV-215, as the web-app).
+        let many = quantity.map { Fmt.pt ? $0 >= 2 : $0 != 1 } ?? false
         if measureName == "serving" { return many ? Fmt.lower(T.nutritionServings) : T.nutritionServing }
         if let kind = NutritionNames.measureKinds.first(where: { $0.id == measureName }) {
             let name = Fmt.lower(kind.name(Fmt.pt))

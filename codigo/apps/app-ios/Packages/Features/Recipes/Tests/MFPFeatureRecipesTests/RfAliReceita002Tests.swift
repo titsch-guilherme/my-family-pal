@@ -31,4 +31,11 @@ import Testing
         #expect(await m.toggleFavorite() == .favorited)
         #expect(noticeText(.favorited) == "Marcar como favorita")
     }
+
+    @Test("[RF-ALI-RECEITA-002] C01 Detalhe - o meio arredonda para cima, como na web (DIV-1166)")
+    func rfAliReceita002C01Half() {
+        T.portuguese = true
+        #expect([102.5, 100.5].map(RFmt.kcal) == ["103", "101"])
+        #expect(RFmt.num(0.65) == "0,7")
+    }
 }

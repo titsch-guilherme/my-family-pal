@@ -22,6 +22,22 @@ import Testing
         #expect(!m.coverage.isEmpty)
     }
 
+    @Test("[RF-ALI-CARDAPIO-002] C01 Geração - o cardápio que demora a aparecer na leitura entra sozinho na tela (DIV-1176)")
+    func rfAliCardapio002C01Late() async throws {
+        let w = MenuWorld()
+        let m = await w.week(nextWeek)
+        m.rereadDelays = [.milliseconds(50)]
+        await m.generate(replaceExisting: false, includeLateSnack: false)
+        // The service as in the cloud: the read right after generating still says the week is empty.
+        let made = try #require(await w.menu(nextWeek))
+        await w.edit { $0.menus[nextWeek] = nil }
+        await m.reloadWeek()
+        #expect(m.menu == nil)
+        await w.edit { $0.menus[nextWeek] = made }
+        await m.rereadTask?.value
+        #expect(m.line == "14 a 20 de dezembro · rascunho")
+    }
+
     @Test("[RF-ALI-CARDAPIO-002] C02 Sem permissão - o dependente não vê Gerar cardápio nem o ajuste das refeições")
     func rfAliCardapio002C02() async throws {
         let m = await MenuWorld(.dependent).week(nextWeek)

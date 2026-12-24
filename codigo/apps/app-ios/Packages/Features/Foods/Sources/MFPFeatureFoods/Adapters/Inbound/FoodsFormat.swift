@@ -10,7 +10,8 @@ enum Fmt {
 
     /// Up to `digits` decimals, no trailing zeros ("2,5", "28", "0,3").
     static func num(_ value: Double, _ digits: Int = 1) -> String {
-        value.formatted(.number.precision(.fractionLength(0...digits)).locale(locale))
+        // Half goes up, as the web-app and the service; the default goes to the even neighbor (DIV-1166).
+        value.formatted(.number.precision(.fractionLength(0...digits)).rounded(rule: .toNearestOrAwayFromZero).locale(locale))
     }
 
     /// Grams on a list or legend: whole grams from 1 g, one decimal below ("25 g", "0,3 g").

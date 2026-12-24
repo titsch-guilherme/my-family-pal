@@ -3,10 +3,11 @@ name: "[RF-ALI-RECEITA-001][RF-ALI-RECEITA-002][RF-ALI-RECEITA-003][RF-ALI-RECEI
 tags:
   - 02-alimentacao
   - and
+  - ios
 onFlowComplete:
   - runScript: ../../scripts/limpeza.js
 ---
-# Jornada 02 — As receitas da família (módulo 02, Android). Caixa preta contra dev (ADR-0066): uma conta de teste vazia
+# Jornada 02 — As receitas da família (módulo 02, Android e iPhone). Caixa preta contra dev (ADR-0066): uma conta de teste vazia
 # cria a família, vê o catálogo de receitas vazio, cria uma receita com ingredientes do catálogo base (USDA, em inglês),
 # lê o detalhe e os valores por porção, cadastra um ingrediente que faltava sem perder a receita em edição, filtra e
 # busca, troca a quantidade de um ingrediente e exclui uma receita. Nada é simulado. Porte da jornada web 02/02.
@@ -53,16 +54,18 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Nova receita"
     timeout: 15000
-- tapOn:
-    text: "Nome"
-    index: 1
+- runFlow:
+    file: ../../subflows/tocar-campo.yaml
+    env:
+      CAMPO: "Nome"
 - inputText: "Panqueca de banana e aveia"
 - runFlow: ../../subflows/fechar-teclado.yaml
 - tapOn: "Café da manhã"
 - tapOn: "Lanches"
-- tapOn:
-    text: "Rende \\(porções\\)"
-    index: 1
+- runFlow:
+    file: ../../subflows/tocar-campo.yaml
+    env:
+      CAMPO: "Rende \\(porções\\)"
 - inputText: "4"
 - runFlow: ../../subflows/fechar-teclado.yaml
 - tapOn: "Tempo de preparo, min"
@@ -86,11 +89,17 @@ onFlowComplete:
 - assertVisible: "214 kcal"
 - assertVisible: "303 kcal"
 - assertVisible: "129"
-- tapOn:
-    text: "Modo de preparo"
-    index: 1
+- runFlow:
+    file: ../../subflows/tocar-campo.yaml
+    env:
+      CAMPO: "Modo de preparo"
 - inputText: "Amasse a banana, misture com a aveia e doure."
-- runFlow: ../../subflows/fechar-teclado.yaml
+# Campo de várias linhas: no iPhone a tecla de retorno quebra a linha, e o botão fica acima do teclado.
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - hideKeyboard
 - tapOn: "Salvar receita"
 
 # Salvar abre o detalhe: porções, tempo, refeições, distribuição, ingredientes, preparo e nutrientes por porção, com os
@@ -115,7 +124,7 @@ onFlowComplete:
 - assertVisible: "27,6 g"
 - assertVisible: "3,2 g"
 - assertVisible: "1,3 g"
-- takeScreenshot: and-e2e-02-02-detalhe
+- takeScreenshot: ${PLAT}-e2e-02-02-detalhe
 - tapOn: "Voltar"
 - extendedWaitUntil:
     visible: "Buscar receita"
@@ -127,15 +136,17 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Nova receita"
     timeout: 15000
-- tapOn:
-    text: "Nome"
-    index: 1
+- runFlow:
+    file: ../../subflows/tocar-campo.yaml
+    env:
+      CAMPO: "Nome"
 - inputText: "Frango grelhado com fubá"
 - runFlow: ../../subflows/fechar-teclado.yaml
 - tapOn: "Almoço e jantar"
-- tapOn:
-    text: "Rende \\(porções\\)"
-    index: 1
+- runFlow:
+    file: ../../subflows/tocar-campo.yaml
+    env:
+      CAMPO: "Rende \\(porções\\)"
 - inputText: "2"
 - runFlow: ../../subflows/fechar-teclado.yaml
 - scrollUntilVisible:
@@ -155,29 +166,43 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Categoria.*"
     timeout: 15000
-- tapOn:
-    text: "Nome"
-    index: 1
+- runFlow:
+    file: ../../subflows/tocar-campo.yaml
+    env:
+      CAMPO: "Nome"
 - eraseText: 20
 - inputText: "Fubá da vó"
-- tapOn: "Calorias, kcal"
-- inputText: "360"
-- tapOn: "Carboidrato, g"
-- inputText: "75"
-- tapOn: "Proteína, g"
-- inputText: "10"
-- tapOn: "Gordura, g"
-- inputText: "1"
 - runFlow: ../../subflows/fechar-teclado.yaml
+- runFlow:
+    file: ../../subflows/preencher-numero.yaml
+    env:
+      CAMPO: "Calorias, kcal"
+      VALOR: "360"
+- runFlow:
+    file: ../../subflows/preencher-numero.yaml
+    env:
+      CAMPO: "Carboidrato, g"
+      VALOR: "75"
+- runFlow:
+    file: ../../subflows/preencher-numero.yaml
+    env:
+      CAMPO: "Proteína, g"
+      VALOR: "10"
+- runFlow:
+    file: ../../subflows/preencher-numero.yaml
+    env:
+      CAMPO: "Gordura, g"
+      VALOR: "1"
 - tapOn: "Salvar"
 # O alimento novo volta como o ingrediente a medir.
 - extendedWaitUntil:
     visible: "Quanto\\?"
     timeout: 20000
 - runFlow: ../../subflows/escolher-gramas.yaml
-- tapOn:
-    text: "Quanto\\?"
-    index: 1
+- runFlow:
+    file: ../../subflows/tocar-campo.yaml
+    env:
+      CAMPO: "Quanto\\?"
 - inputText: "50"
 - runFlow: ../../subflows/fechar-teclado.yaml
 - tapOn: "Adicionar"
@@ -244,9 +269,9 @@ onFlowComplete:
     direction: DOWN
 - tapOn: "Bananas, raw"
 - extendedWaitUntil:
-    visible: "Medida: gramas.*"
+    visible: "Medida: gramas.*|gramas"
     timeout: 15000
-- tapOn: "Medida: gramas.*"
+- tapOn: "Medida: gramas.*|gramas"
 - extendedWaitUntil:
     visible: "NLEA serving.*"
     timeout: 10000
@@ -256,17 +281,11 @@ onFlowComplete:
     direction: DOWN
 - assertNotVisible: ".*colher de sopa.*"
 - tapOn: "Fechar"
-# Número alinhado à direita: o toque põe o cursor antes dele; as setas levam ao fim antes de apagar.
-- tapOn:
-    text: "Quanto\\?"
-    index: 1
-- repeat:
-    times: 6
-    commands:
-      - pressKey: Remote Dpad Right
-- eraseText: 6
-- inputText: "120"
-- runFlow: ../../subflows/fechar-teclado.yaml
+- runFlow:
+    file: ../../subflows/trocar-quantidade.yaml
+    env:
+      CAMPO: "Quanto\\?"
+      VALOR: "120"
 - assertVisible: "120 g = 107 kcal.*"
 - tapOn: "Salvar"
 - extendedWaitUntil:

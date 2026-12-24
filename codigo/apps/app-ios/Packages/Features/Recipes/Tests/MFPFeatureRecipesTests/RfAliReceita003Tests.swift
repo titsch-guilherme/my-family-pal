@@ -26,6 +26,33 @@ import Testing
         #expect(w.changes.take() == .saved)
     }
 
+    @Test("[RF-ALI-RECEITA-003] C01 Receita válida - o detalhe aberto ao salvar espera a leitura ter a receita (DIV-1165)")
+    func rfAliReceita003C01Late() async throws {
+        let w = RecipesWorld()
+        let m = await w.form()
+        m.change { $0.name = "Mingau de aveia"; $0.servings = "2" }
+        m.toggleGroup(.breakfast)
+        await m.addIngredient("aveia", "Aveia em flocos", "80")
+        let id = try #require(await m.save())
+        let made = try #require(await w.recipe(id))
+        await w.gateway.edit { $0.recipes.removeAll { $0.recipeId == id } }
+        let detail = RecipeDetailModel(recipeId: id, useCases: w.useCases, changes: w.changes)
+        detail.createdDelays = [.milliseconds(50), .milliseconds(50), .milliseconds(200)]
+        let loading = Task { await detail.load() }
+        try await Task.sleep(for: .milliseconds(20))
+        #expect(detail.state == .loading)
+        await w.gateway.edit { $0.recipes.append(made) }
+        await loading.value
+        #expect(detail.content?.recipe.name == "Mingau de aveia")
+    }
+
+    @Test("[RF-ALI-RECEITA-003] C01 Receita válida - uma receita que não foi criada agora diz logo que não está mais na família")
+    func rfAliReceita003C01Gone() async {
+        let m = await RecipesWorld().detail("receita-que-saiu")
+        guard case .failed(let e) = m.state else { Issue.record("expected a failure"); return }
+        #expect(e.code == "recipe-not-found")
+    }
+
     @Test("[RF-ALI-RECEITA-003] C02 Sem ingredientes - o app recusa e pede ao menos um ingrediente")
     func rfAliReceita003C02() async {
         let w = RecipesWorld()
@@ -64,6 +91,21 @@ import Testing
         // Back from registering the food, the form has the recipe being written.
         let back = await w.form()
         #expect(back.current?.form.name == "Bolo da vó")
+    }
+
+    @Test("[RF-ALI-RECEITA-003] C05 Ingrediente inexistente - o alimento cadastrado volta como o ingrediente a medir (DIV-1167)")
+    func rfAliReceita003C05Back() async throws {
+        let w = RecipesWorld()
+        let m = await w.form()
+        m.change { $0.name = "Bolo da vó" }
+        m.createFood()
+        let food = try #require(await w.state().foods.first)
+        w.changes.createdFood = food.foodId
+        let back = await w.form()
+        #expect(back.step == .quantity(foodId: food.foodId, editing: nil))
+        #expect(back.quantity?.food.foodId == food.foodId)
+        #expect(back.current?.form.name == "Bolo da vó")
+        #expect(w.changes.createdFood == nil)
     }
 
     @Test("[RF-ALI-RECEITA-003] C06 Sem permissão - Nova receita não é oferecido ao dependente")

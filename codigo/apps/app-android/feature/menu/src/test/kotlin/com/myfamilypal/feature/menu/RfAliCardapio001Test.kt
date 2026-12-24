@@ -17,8 +17,8 @@ class RfAliCardapio001Test : MenuScreenTest() {
         assertEquals(listOf("Pão com ovos mexidos", "Frango ao curry com arroz", "Iogurte com granola", "Omelete de legumes"), s.mealNames())
         s.exists("CAFÉ DA MANHÃ")
         s.exists("234 kcal por porção")
-        assertTrue(s.hasLabel("Marina, 1,75 porções"))
-        assertTrue(s.hasLabel("Guilherme, 1,5 porções"))
+        assertTrue(s.hasLabel("Marina, 1,75 porção"))
+        assertTrue(s.hasLabel("Guilherme, 1,5 porção"))
     }
 
     @Test
