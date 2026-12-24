@@ -1,16 +1,15 @@
 {
   "modulo": "01-identidade-e-familia",
-  "sha": "37b90b1236",
-  "data": "2026-12-24T23:37:41",
+  "sha": "0b1bfe45c",
+  "data": "2026-12-24T23:43:27",
   "pronto": false,
-  "bloqueios": 27,
+  "bloqueios": 26,
   "secoes": [
     {
       "chave": "requisitos",
       "titulo": "Requisitos aprovados e sem mudança depois",
       "bloqueios": [
-        "5 tela(s) ou fluxo(s) aprovados antes de uma mudança do RF (/sincronizar-prototipo), ex.: identidade-e-familia/PerfilAdulto × RF-IDF-MEMBRO-012; identidade-e-familia/01-entrada × RF-IDF-AUTH-006; identidade-e-familia/02-adicionar-membro-e-convidar × RF-IDF-MEMBRO-003",
-        "1 item(ns) aprovados e alterados depois (nova rodada, ou `recarimbar` se a correção foi mecânica): ART-DADOS-EXEMPLO"
+        "5 tela(s) ou fluxo(s) aprovados antes de uma mudança do RF (/sincronizar-prototipo), ex.: identidade-e-familia/PerfilAdulto × RF-IDF-MEMBRO-012; identidade-e-familia/01-entrada × RF-IDF-AUTH-006; identidade-e-familia/02-adicionar-membro-e-convidar × RF-IDF-MEMBRO-003"
       ],
       "avisos": [],
       "resumo": "66 de 66 RFs prontos"

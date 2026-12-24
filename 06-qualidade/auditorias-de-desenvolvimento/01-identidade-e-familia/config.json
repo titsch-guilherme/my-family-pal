@@ -619,7 +619,6 @@
     {
       "rf": "RF-IDF-MEMBRO-005",
       "criterios": [
-        "C01",
         "C02",
         "C03",
         "C04"
