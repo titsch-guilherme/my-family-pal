@@ -281,9 +281,11 @@
       "tela": "Entrar",
       "estado": "recuperar",
       "rfs": [
+        "RF-BKO-ACESSO-002",
         "RF-BKO-ACESSO-008"
       ],
       "criterios": [
+        "RF-BKO-ACESSO-002:C03",
         "RF-BKO-ACESSO-008:C02",
         "RF-BKO-ACESSO-008:C03"
       ],

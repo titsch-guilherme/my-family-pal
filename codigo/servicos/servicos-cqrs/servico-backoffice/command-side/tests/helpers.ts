@@ -21,9 +21,9 @@ export const MINUTE = 60_000;
 export const REASON = { category: 'other', text: 'Mudou de time' };
 
 /** Both apps over the same memory, with a clock the test moves. `as` is who calls, signed in `signedInAgo` ms ago. */
-export const makeApi = async () => {
+export const makeApi = async ({ passkeys = 1 } = {}) => {
   const clock = { at: new Date(START), now() { return new Date(this.at); }, advance(ms: number) { this.at = new Date(this.at.getTime() + ms); } };
-  const adapters = createLocalAdapters(clock);
+  const adapters = { ...createLocalAdapters(clock), passkeys: { count: () => Promise.resolve(passkeys) } };
   const container = await createLocalContainer(testConfig, { adapters, clock });
   const logs: string[] = [];
   const extras = { logStream: { write: (line: string) => void logs.push(line) } };

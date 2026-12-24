@@ -115,6 +115,11 @@ describe('managing operators (RF-BKO-ACESSO-006)', () => {
 });
 
 describe('session', () => {
+  it('[RF-BKO-ACESSO-002] C01 Configuração obrigatória: tells the dashboard who still has no passkey', async () => {
+    const api = await makeApi({ passkeys: 0 });
+    expect((await api.query('caio', 'AdminGetMyOperator')).json().operator.factors).toEqual({ passkeys: 0, totp: true });
+  });
+
   it('RF-BKO-ACESSO-003 tells the operator of the token, the channel and the ends of the session', async () => {
     const api = await makeApi();
     const answer = (await api.query('caio', 'AdminGetMyOperator', { signedInAgo: 2 * MINUTE })).json();

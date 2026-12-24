@@ -165,13 +165,6 @@
    "motivo": "Comportamento sem desenho novo (o resultado reaproveita uma tela já capturada): provado por teste de interface e, onde a tabela pede, pela jornada E2E."
   },
   {
-   "rf": "RF-BKO-ACESSO-002",
-   "criterios": [
-    "C03"
-   ],
-   "motivo": "Variação de um estado já capturado (mensagem de erro, botão ausente ou desligado, filtro aplicado), sem desenho próprio no protótipo: provada por teste de tela, com linha de nível screenshot."
-  },
-  {
    "rf": "RF-BKO-ACESSO-003",
    "criterios": [
     "C02",

@@ -81,6 +81,12 @@ describe('sign-in', () => {
     expect(await screen.findByRole('heading', { name: 'Crie sua passkey' })).toBeDefined();
   });
 
+  it('[RF-BKO-ACESSO-002] C03 Convite vencido: the entrance says who gives a new invitation', async () => {
+    await open('/', () => operator(['support']), createDevSessionProvider({ autoSignIn: false }));
+    await userEvent.click(await screen.findByRole('button', { name: 'Perdi minha passkey' }));
+    expect(screen.getByText(/só um administrador da plataforma pode redefinir o seu acesso, o que gera um convite novo/)).toBeDefined();
+  });
+
   it('[RF-BKO-ACESSO-001] C03 Sem passkey no aparelho: the authenticator code opens the same managed login', async () => {
     const { session, page } = operatorsPool();
     await open('/', () => operator(['support']), session);
