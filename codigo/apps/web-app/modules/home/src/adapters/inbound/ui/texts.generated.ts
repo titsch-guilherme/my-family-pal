@@ -212,6 +212,12 @@ export const PT_BR = {
   workouts: {
     nextWorkout: (when: string) => `Próximo treino · ${when}`,
   },
+  tasks: {
+    title: 'Tarefas',
+  },
+  calendar: {
+    title: 'Calendário',
+  },
 };
 
 export type Texts = typeof PT_BR;
@@ -426,5 +432,11 @@ export const EN_US: Texts = {
   },
   workouts: {
     nextWorkout: (when: string) => `Next workout · ${when}`,
+  },
+  tasks: {
+    title: 'Tasks',
+  },
+  calendar: {
+    title: 'Calendar',
   },
 };
