@@ -76,6 +76,7 @@ A etapa de cada componente é a pasta do link (`2-em-revisao/…`, `3-aprovado/�
 | [StepProgress](3-aprovado/StepProgress/README.md) | `mfp-step-progress` | execução guiada | — |
 | [SetRow](3-aprovado/SetRow/README.md) | `mfp-set-table`, `mfp-set-row` | alvo e registro de séries | — |
 | [RestTimer](3-aprovado/RestTimer/README.md) | `mfp-rest-timer` | descanso entre séries | — |
+| [SetTimer](3-aprovado/SetTimer/README.md) | `mfp-set-timer` + `--prep`, `--paused`, `--target` | série por tempo: contagem regressiva ou cronômetro (`RF-SAU-EXECUCAO-016`) | — |
 | [MuscleMap](3-aprovado/MuscleMap/README.md) | `mfp-muscle-map`, `mfp-muscle-legend` | resumo do treino | — |
 | [StatGroup](3-aprovado/StatGroup/README.md) | `mfp-stat-group`, `mfp-stat` | resumo do treino | — |
 | [SessionBar](3-aprovado/SessionBar/README.md) | `mfp-session-bar` + `--rest`, `--paused`; `__icon`, `__text`, `__title`, `__meta`, `__time`, `__action` | `RF-SAU-EXECUCAO-015` (TRE-04) | — |
@@ -91,6 +92,20 @@ A etapa de cada componente é a pasta do link (`2-em-revisao/…`, `3-aprovado/�
 | [NutritionFacts](3-aprovado/NutritionFacts/README.md) | seção "Alimentação" do CSS | detalhe do alimento | — |
 | [MacroSplit](3-aprovado/MacroSplit/README.md) | seção "Alimentação" do CSS | detalhe do alimento e da refeição | — |
 | [ScannerFrame](3-aprovado/ScannerFrame/README.md) | seção "Alimentação" do CSS | leitor de código de barras | — |
+
+### Tarefas e calendário
+
+| Componente | Classes principais | Origem | Situação |
+|---|---|---|---|
+| [TaskItem](3-aprovado/TaskItem/README.md) | `mfp-task-item` + `--tone-1..4`, `--done`, `--skipped`; `__check`, `__circle`, `__icon`, `__text`, `__title`, `__meta`, `__stars`, `__trailing` | quadro de tarefas (módulo 08) | aprovado (r04 do módulo 08) |
+| [EventItem](3-aprovado/EventItem/README.md) | `mfp-event-item` + `--tone-1..4`, `--all-day`, `--past`, `--busy`, `--layer`, `--stacked`, `--chip`; `__time`, `__content`, `__title`, `__meta`, `__who` | calendário da família (módulo 08) | aprovado (r04 do módulo 08) |
+| [MonthGrid](3-aprovado/MonthGrid/README.md) | `mfp-month-grid` + `--habit`; `__weekdays`, `__week`, `__day` (`--outside`, `--done`, `--skipped`, `--off`), `__number`, `__dots`, `__dot`, `__events`, `__more` | calendário e histórico de hábito (módulo 08) | aprovado (r04 do módulo 08) |
+
+### Onboarding
+
+| Componente | Classes principais | Origem | Situação |
+|---|---|---|---|
+| [ModuleScene](3-aprovado/ModuleScene/README.md) | `mfp-module-scene` + `--still`; `__n`, `__a`, `__b`, `__c`, `__d1` a `__d4` | `RF-ONB-MODULOS-004` | aprovado (r01 do módulo 09) |
 
 ### Backoffice
 

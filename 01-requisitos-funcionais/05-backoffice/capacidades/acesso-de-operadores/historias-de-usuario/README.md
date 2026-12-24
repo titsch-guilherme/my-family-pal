@@ -3,7 +3,7 @@ id: HU-BKO-ACESSO
 status: rascunho
 deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/acesso-de-operadores]
 afeta: [web-admin-app, mcp-backoffice]
-atualizado: 2026-12-13
+atualizado: 2026-12-24
 ---
 
 # historias-de-usuario — acesso-de-operadores
@@ -25,11 +25,12 @@ Cenário: Entrar com passkey
 
 Cenário: Passkey sem verificação do usuário
   Quando o aparelho oferece uma passkey que não verifica o usuário (sem biometria ou PIN)
-  Então o login é recusado com a mensagem "Use uma passkey com biometria ou PIN"
+  Então o login gerenciado não aceita essa passkey e "Bia" continua fora do backoffice
+  E pode entrar com o método de reserva
 
 Cenário: Sem passkey no aparelho
   Dado que "Bia" está num computador sem a passkey dela
-  Quando escolhe "Usar outro método"
+  Quando escolhe "Usar código do aplicativo autenticador"
   Então entra com o método de reserva (código do aplicativo autenticador), como segundo fator
 
 Cenário: Página de login de outro pool
@@ -41,7 +42,7 @@ Cenário: Página de login de outro pool
 | Caso de teste | Unitário | Mockado | Screenshot | E2E |
 |---|---|---|---|---|
 | C01 Entrar com passkey | — | admin | — | admin |
-| C02 Passkey sem verificação do usuário | mcp | admin | — | admin |
+| C02 Passkey sem verificação do usuário | mcp | — | — | admin |
 | C03 Sem passkey no aparelho | — | admin | — | admin |
 | C04 Página de login de outro pool | — | admin | — | — |
 
