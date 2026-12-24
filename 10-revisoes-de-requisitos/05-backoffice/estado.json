@@ -4611,6 +4611,20 @@
           "hash": "f924396b27a54b6c",
           "hash_anterior": "ed6fb1056cd7735c",
           "feedback": "correção mecânica (DEC-054: soma de conteúdos já aprovados (r50 do 05 e textos do alimento composto, r23 do 02)); DIV-1670"
+        },
+        {
+          "rodada": "2026-12-24-r50",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: soma de conteúdos já aprovados (r50 do 05 com os textos da main e textos do alimento composto, r23 do 02)",
+          "divergencias": [
+            "DIV-1670"
+          ],
+          "hash": "aa72635e4c873153",
+          "hash_anterior": "8c47db89eab8c56d",
+          "feedback": "correção mecânica (DEC-054: soma de conteúdos já aprovados (r50 do 05 com os textos da main e textos do alimento composto, r23 do 02)); DIV-1670"
         }
       ],
       "decisao": "aprovado",
@@ -4618,7 +4632,7 @@
       "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "8c47db89eab8c56d"
+      "hash": "aa72635e4c873153"
     },
     "CT:RF-BKO-MCPMEM-001": {
       "tipo": "CT",
