@@ -1,9 +1,6 @@
 import type { FeatureModule } from '@mfp/web-navigation/react';
 import { Outlet } from 'react-router';
-import { FamilyRecordPage } from './adapters/inbound/ui/FamilyRecordPage.tsx';
-import { SearchPage } from './adapters/inbound/ui/SearchPage.tsx';
-import { UserRecordPage } from './adapters/inbound/ui/UserRecordPage.tsx';
-import { AccountSearchProvider } from './adapters/inbound/ui/use-account-search.tsx';
+import { FamiliesPage } from './adapters/inbound/ui/FamiliesPage.tsx';
 import { UsersFamiliesDependenciesProvider } from './di/users-families-dependencies.tsx';
 
 export const USERS_FAMILIES_ID = 'users-families';
@@ -11,9 +8,7 @@ export const USERS_FAMILIES_MOUNT = 'families';
 
 const layout = (
   <UsersFamiliesDependenciesProvider>
-    <AccountSearchProvider>
-      <Outlet />
-    </AccountSearchProvider>
+    <Outlet />
   </UsersFamiliesDependenciesProvider>
 );
 
@@ -21,17 +16,7 @@ const layout = (
 export const usersFamiliesModule: FeatureModule<typeof USERS_FAMILIES_ID> = {
   id: USERS_FAMILIES_ID,
   title: 'Usuários e famílias',
-  routes: [
-    {
-      path: USERS_FAMILIES_MOUNT,
-      element: layout,
-      children: [
-        { index: true, element: <SearchPage /> },
-        { path: ':familyId', element: <FamilyRecordPage /> },
-        { path: 'users/:userId', element: <UserRecordPage /> },
-      ],
-    },
-  ],
+  routes: [{ path: USERS_FAMILIES_MOUNT, element: layout, children: [{ index: true, element: <FamiliesPage /> }] }],
   navItems: [],
 };
 

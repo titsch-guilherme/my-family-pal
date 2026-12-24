@@ -2,9 +2,6 @@
 // 01-requisitos-funcionais/_artefatos/catalogo-de-textos/catalogo-de-textos.json. Não edite à mão: mude o catálogo e rode `gerar`.
 
 export const PT_BR = {
-  foods: {
-    loadMore: 'Carregar mais',
-  },
   ops: {
     search: 'Busca',
     path: 'Caminho',
@@ -17,9 +14,6 @@ export const PT_BR = {
     reasonDataCorrection: 'Correção de dados',
     reasonOther: 'Outro',
     reasonRequired: 'Informe o motivo.',
-    openRecordTitle: 'Por que abrir esta ficha?',
-    openRecordBody: 'O motivo vale para esta família por 30 minutos e entra na trilha de auditoria.',
-    openRecord: 'Abrir ficha',
     passkeyRequired: 'Será pedida a sua passkey',
     until: 'Até',
     noEndDate: 'Sem data final',
@@ -84,9 +78,6 @@ export const PT_BR = {
     email: 'E-mail',
     login: 'Login',
     language: 'Idioma',
-    units: 'Unidades',
-    unitsMetric: 'métricas',
-    unitsImperial: 'imperiais',
     createdOn: 'Criada em',
     activeSessions: 'Sessões ativas',
     role: 'Papel',
@@ -151,7 +142,6 @@ export const PT_BR = {
     blockedReason: (reason: string) => `Motivo: ${reason}. Os adultos veem no app a tela de conta bloqueada com o contato do suporte.`,
     blockedDone: (family: string) => `A ${family} foi bloqueada.`,
     readOnly: 'Papel Leitura: sem ações e sem revelar dados sensíveis.',
-    noAdmin: 'Família sem administrador ativo',
     members: (count: string) => `Membros (${count})`,
     member: 'Membro',
     role: 'Papel',
@@ -254,9 +244,6 @@ export const PT_BR = {
 export type Texts = typeof PT_BR;
 
 export const EN_US: Texts = {
-  foods: {
-    loadMore: 'Load more',
-  },
   ops: {
     search: 'Search',
     path: 'Breadcrumb',
@@ -269,9 +256,6 @@ export const EN_US: Texts = {
     reasonDataCorrection: 'Data correction',
     reasonOther: 'Other',
     reasonRequired: 'Enter the reason.',
-    openRecordTitle: 'Why open this record?',
-    openRecordBody: 'The reason applies to this family for 30 minutes and is recorded in the audit trail.',
-    openRecord: 'Open record',
     passkeyRequired: 'You will be asked for your passkey',
     until: 'Until',
     noEndDate: 'No end date',
@@ -336,9 +320,6 @@ export const EN_US: Texts = {
     email: 'Email',
     login: 'Sign-in method',
     language: 'Language',
-    units: 'Units',
-    unitsMetric: 'metric',
-    unitsImperial: 'imperial',
     createdOn: 'Created on',
     activeSessions: 'Active sessions',
     role: 'Role',
@@ -403,7 +384,6 @@ export const EN_US: Texts = {
     blockedReason: (reason: string) => `Reason: ${reason}. The adults see the blocked account screen in the app, with the support contact.`,
     blockedDone: (family: string) => `${family} was blocked.`,
     readOnly: 'Read only role: no actions and no revealing of sensitive data.',
-    noAdmin: 'Family without an active administrator',
     members: (count: string) => `Members (${count})`,
     member: 'Member',
     role: 'Role',
