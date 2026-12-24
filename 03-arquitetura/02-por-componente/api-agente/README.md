@@ -38,7 +38,7 @@ Estrutura por responsabilidade (as pastas abaixo se distribuem nas camadas da ta
 codigo/servicos/api-agente/src/
 ├── http/          servidor (/invocations, /ping); roteia ações lógicas; streaming
 ├── auth/          validação do JWT do Cognito (JWKS, iss, token_use, client_id, exp, escopo mfp-agent/chat)
-├── context/       contexto da requisição: uid, família ativa, papel (claims) + QRY-GetMyContext
+├── context/       contexto da requisição: uid, família ativa, papel (claims) + QRY-GetMyContext, unidades da conta (QRY-GetMyPreferences)
 ├── tools/         registro de ferramentas gerado de codigo/contratos (x-assistant.*)
 ├── policy/        filtro de ferramentas por escopo/papel, regras de confirmação (nível efetivo = máximo entre contrato e `agent-controls`), pausa por pessoa/família, marcação de conteúdo de terceiros
 ├── executor/      execução determinística: valida schema, fixa contexto, chama /api com o token do usuário
