@@ -33,7 +33,7 @@ export interface HistoryEntry {
 }
 
 export interface BaseFoodFilter {
-  /** Name, brand, barcode or id. */
+  /** Name in either language, brand, barcode or id. */
   readonly term?: string | undefined;
   readonly status?: 'active' | 'inactive' | 'any' | undefined;
   readonly verified?: boolean | undefined;
@@ -46,7 +46,7 @@ export const withoutZeros = (barcode: string): string => barcode.replace(/^0+/, 
 
 const found = (food: ListedBaseFood, term: string, words: ReadonlyArray<string>): boolean => {
   if (food.foodId === term || (food.barcode !== null && withoutZeros(food.barcode) === withoutZeros(term))) return true;
-  const text = searchText(`${food.name} ${food.brand ?? ''}`);
+  const text = searchText(`${food.name} ${food.names?.['pt-BR'] ?? ''} ${food.brand ?? ''}`);
   return words.length > 0 && words.every((word) => text.includes(word));
 };
 

@@ -90,7 +90,8 @@ const PUBLIC_ROUTES = {
 // FoodSuggestions: the products the families register, in the operators' queue (RF-BKO-CATBASE-006).
 // BaseFoodRecipes: the families' recipes that use a corrected item (RN-BKO-CATBASE-004).
 // ManagementCommand and CatalogBatch: the operators' commands on the base catalog and their batches, with no access to a family's partition (ADR-0061).
-const WRITE_TABLE_WRITERS = ['Command', 'TestAccountPurge', 'InviteExpiry', 'Notifications', 'BaseCatalogLoad', 'ManagementCommand', 'CatalogBatch', 'BaseFoodRecipes', 'FoodSuggestions'];
+// AdminCommand: the commands of the backoffice, one function per service that has them (ADR-0061).
+const WRITE_TABLE_WRITERS = ['Command', 'AdminCommand', 'TestAccountPurge', 'InviteExpiry', 'Notifications', 'BaseCatalogLoad', 'ManagementCommand', 'CatalogBatch', 'BaseFoodRecipes', 'FoodSuggestions'];
 const WRITE_ACTIONS = ['dynamodb:PutItem', 'dynamodb:UpdateItem', 'dynamodb:DeleteItem', 'dynamodb:BatchWriteItem'];
 
 describe.each(['dev', 'prod'] as const)('environment app %s', (env) => {
@@ -105,6 +106,7 @@ describe.each(['dev', 'prod'] as const)('environment app %s', (env) => {
       'svc-identidade-familia',
       'svc-lista-de-espera',
       'svc-saude',
+      'svc-tarefas-e-calendario',
     ]);
   });
 
@@ -152,8 +154,8 @@ describe.each(['dev', 'prod'] as const)('environment app %s', (env) => {
   it.runIf(env === 'dev')('svc-agente: reaches its own table and nothing of the other services', () => {
     const stack = services.find((s) => s.name === 'mfp-dev-svc-agente')!;
     const tables = statements(stack).filter((s) => actions(s).some((action) => action.startsWith('dynamodb:')));
-    // The answers, and the erasure of a deleted account.
-    expect(tables).toHaveLength(2);
+    // The answers, what people send to the team, and the erasure of a deleted account.
+    expect(tables).toHaveLength(3);
     for (const table of tables) {
       expect(actions(table)).not.toContain('dynamodb:Scan');
       expect(new Set(JSON.stringify(table.Resource).match(/mfp-dev-[a-z-]+/g))).toEqual(new Set(['mfp-dev-svc-agente-data']));
@@ -204,6 +206,13 @@ describe.each(['dev', 'prod'] as const)('environment app %s', (env) => {
     expect(policy.ContentFiltersTierConfig).toEqual({ TierName: 'STANDARD' });
   });
 
+  it.runIf(env === 'dev')('svc-agente: a proposal saved only in part reaches the alarms (ADR-0054 §5)', () => {
+    const stack = services.find((s) => s.name === 'mfp-dev-svc-agente')!;
+    const [, filter] = ofType(stack, 'AWS::Logs::MetricFilter')[0]!;
+    expect(filter.Properties).toMatchObject({ FilterPattern: '{ $.event = "proposal.not_undone" }', MetricTransformations: [{ MetricName: 'ProposalNotUndone', MetricValue: '1' }] });
+    expect(ofType(stack, 'AWS::CloudWatch::Alarm').map(([, r]) => r.Properties)).toContainEqual(expect.objectContaining({ MetricName: 'ProposalNotUndone', Threshold: 0, AlarmActions: [expect.anything()] }));
+  });
+
   it.runIf(env === 'dev')('svc-agente: a deleted account, and no other event, reaches the erasure of the history', () => {
     const stack = services.find((s) => s.name === 'mfp-dev-svc-agente')!;
     const [[, rule], ...others] = ofType(stack, 'AWS::Events::Rule') as [[string, Resource]];
@@ -217,7 +226,7 @@ describe.each(['dev', 'prod'] as const)('environment app %s', (env) => {
     expect(JSON.stringify(amplify.Properties?.['CustomHeaders'])).toMatch(/connect-src[^;]*dataplane[^;]*mfpdevagentapiid[^;]*mfp-dev-agente-photos-444444444444\.s3\.us-east-1/i);
   });
 
-  it.each(['svc-alimentacao', 'svc-identidade-familia', 'svc-lista-de-espera', 'svc-saude'])(
+  it.each(['svc-alimentacao', 'svc-identidade-familia', 'svc-lista-de-espera', 'svc-saude', 'svc-tarefas-e-calendario'])(
     '%s: only the functions that own the writes can write the write table',
     (service) => {
       const stack = services.find((s) => s.name === `mfp-${env}-${service}`)!;
@@ -268,7 +277,7 @@ describe.each(['dev', 'prod'] as const)('environment app %s', (env) => {
     expect(routes.filter((key) => key.includes('/Admin') && key.includes('/nutrition/')).sort()).toEqual(expected.sort());
   });
 
-  it.each(['svc-alimentacao', 'svc-identidade-familia', 'svc-lista-de-espera', 'svc-saude'])(
+  it.each(['svc-alimentacao', 'svc-identidade-familia', 'svc-lista-de-espera', 'svc-saude', 'svc-tarefas-e-calendario'])(
     '%s: every queue is a DLQ or has one, every queue requires TLS and the outbox Pipe has a DLQ',
     (service) => {
       const stack = services.find((s) => s.name === `mfp-${env}-${service}`)!;

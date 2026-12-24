@@ -5,8 +5,18 @@ import { build } from 'esbuild';
 import { ARTIFACT_FILE, MANIFEST_FILE } from '../src/main/base-catalog-load.ts';
 import { assertNoLocalCode } from '../../../scripts/lambda-guard.ts';
 
-// `lambda`: the families' command API. `management`: the operators' one (ADR-0061). `catalog-batch`: goes through the lines of their batches. `base-food-recipes`: the families' recipes after a correction of the base catalog. `food-suggestions`: the products they register, for the operators' queue. `base-catalog-load`: the load applied at deploy (ADR-0074), with the artifact next to it.
-const functions = { lambda: 'src/main/lambda.ts', management: 'src/main/management-lambda.ts', 'catalog-batch': 'src/main/catalog-batch-lambda.ts', 'base-food-recipes': 'src/main/base-food-recipes-lambda.ts', 'food-suggestions': 'src/main/food-suggestions-lambda.ts', 'base-catalog-load': 'src/main/base-catalog-load-lambda.ts' } as const;
+// `lambda`: the families' command API. `admin-command`: the families' data for the operators. `management`: the operators' base catalog (ADR-0061).
+// `catalog-batch`: goes through the lines of the operators' batches. `base-food-recipes`: the families' recipes after a correction of the base catalog.
+// `food-suggestions`: the products the families register, for the operators' queue. `base-catalog-load`: the load applied at deploy (ADR-0074), with the artifact next to it.
+const functions = {
+  lambda: 'src/main/lambda.ts',
+  'admin-command': 'src/main/admin-lambda.ts',
+  management: 'src/main/management-lambda.ts',
+  'catalog-batch': 'src/main/catalog-batch-lambda.ts',
+  'base-food-recipes': 'src/main/base-food-recipes-lambda.ts',
+  'food-suggestions': 'src/main/food-suggestions-lambda.ts',
+  'base-catalog-load': 'src/main/base-catalog-load-lambda.ts',
+} as const;
 
 for (const [name, entry] of Object.entries(functions)) {
   assertNoLocalCode(await build({

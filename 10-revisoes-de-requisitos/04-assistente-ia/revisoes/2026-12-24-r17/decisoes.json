@@ -1,0 +1,43 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "04-assistente-ia",
+  "rodada": "2026-12-24-r17",
+  "gerado_em": "2026-12-24T17:06:05",
+  "exportado_em": "2026-12-24T17:19:06Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Aprovado num cartão da thread 'Revisar as rodadas r14 e r17 do assistente' em 2026-12-24 17:19 UTC ('Aprovar os 4 itens e mergear').",
+  "itens": {
+    "RF:RF-IA-FERRAMENTAS-003": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "cd2d58489a2645e3",
+      "tipo": "RF",
+      "id": "RF-IA-FERRAMENTAS-003",
+      "titulo": "Ferramentas espelham commands e queries"
+    },
+    "CAP:catalogo-de-ferramentas": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "01d9c76a92f934b2",
+      "tipo": "CAP",
+      "id": "CAP-IA-FERRAMENTAS",
+      "titulo": "catalogo-de-ferramentas"
+    },
+    "CAP:conversacao": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "5be9fb7463094720",
+      "tipo": "CAP",
+      "id": "CAP-IA-CONVERSA",
+      "titulo": "conversacao"
+    },
+    "CAP:registro-alimentar": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "63d6492e5339c8be",
+      "tipo": "CAP",
+      "id": "CAP-IA-REGISTRO",
+      "titulo": "registro-alimentar"
+    }
+  }
+}

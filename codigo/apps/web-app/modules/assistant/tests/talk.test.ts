@@ -8,7 +8,7 @@ const RATE: NoticePart = { type: 'notice', kind: 'limit', messageKey: 'assistant
 const STARTED: AnswerEvent = { type: 'message.started', conversationId: 'c1', messageId: 'a1' };
 const delta = (partIndex: number, text: string): AnswerEvent => ({ type: 'text.delta', messageId: 'a1', partIndex, delta: text });
 const apply = (start: Conversation, ...events: readonly AnswerEvent[]) => events.reduce(received, start);
-const question = asked(EMPTY_CONVERSATION, 'q1', 'oi');
+const question = asked(EMPTY_CONVERSATION, { clientMessageId: 'q1', text: 'oi' });
 
 describe('conversation', () => {
   it('goes from thinking to the text, part by part, and ends', () => {
@@ -32,7 +32,7 @@ describe('conversation', () => {
     const refused = apply(question, { type: 'message.failed', messageId: 'x', notice: RATE });
     expect(refused.messages[1]).toMatchObject({ state: 'failed', parts: [RATE], refuses: 'q1' });
     expect(refused.activity).toBeUndefined();
-    expect(asked(refused, 'q1', 'oi').messages.map((message) => message.messageId)).toEqual(['q1']);
+    expect(asked(refused, { clientMessageId: 'q1', text: 'oi' }).messages.map((message) => message.messageId)).toEqual(['q1']);
   });
 
   it('keeps the emergency notice that comes before a refusal', () => {
@@ -40,11 +40,11 @@ describe('conversation', () => {
     const refused = apply(question, { type: 'part.added', messageId: 'x', partIndex: 0, part: emergency }, { type: 'message.failed', messageId: 'x', notice: RATE });
     expect(refused.messages[1]).toMatchObject({ state: 'failed', parts: [emergency, RATE], refuses: 'q1' });
     expect(refused.activity).toBeUndefined();
-    expect(asked(refused, 'q1', 'oi').messages.map((message) => message.messageId)).toEqual(['q1']);
+    expect(asked(refused, { clientMessageId: 'q1', text: 'oi' }).messages.map((message) => message.messageId)).toEqual(['q1']);
   });
 
   it('finds the request of an answer', () => {
-    const two = asked(apply(question, STARTED), 'q2', 'e amanhã?');
+    const two = asked(apply(question, STARTED), { clientMessageId: 'q2', text: 'e amanhã?' });
     expect(requestOf(two, two.messages[1]!)?.messageId).toBe('q1');
   });
 
@@ -71,6 +71,8 @@ const gatewayWith = (send: AssistantGateway['send'], more: Partial<AssistantGate
   deleteConversation: () => Promise.resolve(),
   deleteAllConversations: () => Promise.resolve(),
   decide: () => Promise.resolve('confirmed'),
+  undo: () => Promise.resolve('done'),
+  rate: () => Promise.resolve(),
   stop: () => Promise.resolve(),
   send,
   ...more,
@@ -78,6 +80,41 @@ const gatewayWith = (send: AssistantGateway['send'], more: Partial<AssistantGate
 const REQUEST = { clientMessageId: 'q1', text: 'oi', locale: 'pt-BR' } as const;
 
 describe('talk', () => {
+  it('sends the ratings in the order of the touches, and goes back when one does not arrive', async () => {
+    const sent: unknown[] = [];
+    const first = Promise.withResolvers<void>();
+    const rate = (_c: string, _m: string, feedback: object) => {
+      sent.push(feedback);
+      return sent.length === 1 ? first.promise : Promise.reject(new Error('offline'));
+    };
+    const answered: Conversation = { conversationId: 'c1', messages: [{ messageId: 'a', role: 'assistant', state: 'complete', parts: [{ type: 'text', text: 'Oi.' }] }] };
+    const talk = createTalk(gatewayWith(async function* () {}, { rate }), answered);
+    void talk.rate('a', { rating: 'helped' });
+    const second = talk.rate('a', {});
+    await Promise.resolve();
+    expect(talk.current().messages[0]).not.toHaveProperty('rating');
+    expect(sent).toEqual([{ rating: 'helped' }]);
+    first.resolve();
+    await second;
+    expect(sent).toEqual([{ rating: 'helped' }, {}]);
+    expect(talk.current()).toMatchObject({ notRated: 'a', messages: [{ rating: 'helped' }] });
+  });
+
+  it('keeps the last rating when only the one before it does not arrive', async () => {
+    const first = Promise.withResolvers<void>();
+    let calls = 0;
+    const rate = () => (calls++ === 0 ? first.promise : Promise.resolve());
+    const answered: Conversation = { conversationId: 'c1', messages: [{ messageId: 'a', role: 'assistant', state: 'complete', parts: [{ type: 'text', text: 'Oi.' }] }] };
+    const talk = createTalk(gatewayWith(async function* () {}, { rate }), answered);
+    void talk.rate('a', { rating: 'helped' });
+    const second = talk.rate('a', { rating: 'not_helped' });
+    first.reject(new Error('offline'));
+    await second;
+    expect(calls).toBe(2);
+    expect(talk.current()).toMatchObject({ messages: [{ rating: 'not_helped' }] });
+    expect(talk.current().notRated).toBeUndefined();
+  });
+
   it('keeps the conversation of the first answer in the next request', async () => {
     const send = vi.fn(async function* (): AsyncGenerator<AnswerEvent> {
       yield STARTED;
@@ -127,6 +164,22 @@ describe('talk', () => {
     await talk.ask(REQUEST);
     expect(asked).toEqual(['c1', undefined]);
     expect(talk.current()).toMatchObject({ conversationId: 'c2', messages: [{ messageId: 'q1', state: 'complete' }, { messageId: 'a1' }] });
+  });
+
+  it('lets go of a request the service had taken before the person deleted the conversation', async () => {
+    let lost = false;
+    const talk = createTalk(
+      gatewayWith(async function* () {
+        // The connection falls before the first event; then the conversation is deleted on another device.
+        if (lost) throw new ConversationGoneError();
+        lost = true;
+        throw new Error('offline');
+      }),
+    );
+    await talk.ask(REQUEST);
+    expect(talk.current().messages).toMatchObject([{ messageId: 'q1', state: 'not_sent' }]);
+    await talk.ask(REQUEST);
+    expect(talk.current()).toEqual({ messages: [] });
   });
 
   it('is empty when the conversation read again is no longer kept, and stays when it only cannot be read', async () => {

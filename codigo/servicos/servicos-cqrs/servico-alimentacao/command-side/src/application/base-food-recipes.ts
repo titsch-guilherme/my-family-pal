@@ -1,10 +1,10 @@
 // RN-BKO-CATBASE-004: a corrected item of the base catalog changes the recipes that use it, in every family. The copies the
 // families made (RN-ALI-ALIMENTO-003) and the menus (RN-ALI-RECEITA-006) stay as they are.
 import { recomputeWithFoods, type Recipe } from '../domain/recipe.ts';
+import { stable } from '../domain/stable-json.ts';
 import type { RecipeRef, RecipeUsage } from '../ports/recipe-usage.ts';
 import { ConcurrentUpdateError, type EventMetadata } from '../ports/write-store.ts';
-import { stable } from './apply-base-catalog.ts';
-import { loadFoods, putRecipe, recipeEvent, type RecipeDeps } from './recipe-commands.ts';
+import { loadFoods, namesOf, putRecipe, recipeEvent, type RecipeDeps } from './recipe-commands.ts';
 
 export interface BaseFoodRecipesDeps extends Omit<RecipeDeps, 'directory'> {
   readonly usage: RecipeUsage;
@@ -25,9 +25,8 @@ export const recomputeBaseFoodRecipes =
       for (let attempt = 1; ; attempt += 1) {
         const stored = await store.get<Recipe>(familyId, 'recipe', recipeId);
         if (!stored) return false;
-        const { ingredients } = stored.data;
         const now = clock.now();
-        const recipe = recomputeWithFoods(stored.data, await loadFoods(deps, familyId, ingredients, new Set(ingredients.map(({ foodId }) => foodId))), now);
+        const recipe = recomputeWithFoods(stored.data, await loadFoods(deps, familyId, stored.data.ingredients, namesOf(stored.data)), now);
         if (derived(recipe) === derived(stored.data)) return false;
         try {
           await store.commit({ puts: [putRecipe(recipe, stored.version)], deletes: [], events: [recipeEvent('RecipeUpdated', { eventId: ids.next(), familyId, recipeId, now })], meta: { ...meta, actorType: 'system' } });

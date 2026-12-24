@@ -3,7 +3,7 @@ import { BatchGetCommand, QueryCommand } from '@aws-sdk/lib-dynamodb';
 import type { BaseFoodView } from '../../../domain/food-view.ts';
 import type { DocumentClientLike } from './document-client.ts';
 
-export const BASE_PK = 'CATALOG#base';
+const BASE_PK = 'CATALOG#base';
 const CHANGES_PK = 'CATALOG#base-changes';
 export const foodKey = (foodId: string) => ({ PK: BASE_PK, SK: `FOOD#${foodId}` });
 

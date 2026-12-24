@@ -52,6 +52,15 @@ describe('RF-BKO-CATBASE-005: corrigir um item', () => {
     expect(revision?.changes.map(({ field }) => field)).toEqual(['name', 'values.fatG', 'verified']);
   });
 
+  it('um nome novo tira a tradução do nome antigo; outra correção a mantém (DEC-1426)', () => {
+    const translated: BaseItem = { ...yogurt, name: 'Yogurt, plain', names: { 'pt-BR': 'Iogurte natural' }, translation: 'machine' };
+    const renamed = reviseItem(translated, { name: 'Iogurte integral' }, false, () => 'm')?.item;
+    expect(renamed).toMatchObject({ name: 'Iogurte integral' });
+    expect(renamed).not.toHaveProperty('names');
+    expect(renamed).not.toHaveProperty('translation');
+    expect(reviseItem(translated, { name: 'Yogurt, plain', brand: 'Serra' }, false, () => 'm')?.item).toMatchObject({ brand: 'Serra', names: { 'pt-BR': 'Iogurte natural' } });
+  });
+
   it('aceita os valores pela porção do rótulo e guarda por 100 g', () => {
     const revision = reviseItem(yogurt, { basis: { kind: 'perServing', servingAmount: 200 }, values: { kcal: 122, proteinG: 7, carbsG: 9.4, fatG: 6 } }, true, () => 'm');
     expect(revision?.item).toMatchObject({ per100: { kcal: 61, proteinG: 3.5, carbsG: 4.7, fatG: 3 }, verified: true });

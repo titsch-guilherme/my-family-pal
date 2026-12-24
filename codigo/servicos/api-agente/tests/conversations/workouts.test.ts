@@ -186,3 +186,68 @@ describe('workouts, with the real services', () => {
     expect(instantOf('2026-03-08', '03:30', 'America/New_York').toISOString()).toBe('2026-03-08T07:30:00.000Z');
   });
 });
+
+describe('a workout told by the person, with the real services', () => {
+  const PRESS = { exerciseId: 'barbell-bench-press', sets: [{ reps: 8, loadKg: 80 }, { reps: 8, loadKg: 80 }] };
+  const DIPS = { exerciseId: 'push-up', sets: [{ reps: 12 }], restSeconds: 60 };
+
+  it('is created right away, with its exercises on the card and no load in the record', async () => {
+    const world = await setup();
+    const card = await ask(world, 'create_workout', { name: 'Treino B', exercises: [PRESS, DIPS] }, true);
+    expect(card).toMatchObject({ title: 'Treino B', meta: 'Supino reto com barra · 2 × 8 · 80 kg · 90 s; Flexão de braços · 1 × 12 · 60 s', link: { destination: 'health.workout', entityId: docsOf(world, 'WORKOUT')[0]?.id } });
+    expect(summariesOf(world).at(-1)).toBe('Novo treino: Treino B');
+    expect(await refused(world, 'create_workout', { name: 'C', exercises: [{ ...PRESS, sets: [{ loadKg: 80 }] }] })).toContain('needs reps');
+    expect(await refused(world, 'create_workout', { name: 'C', exercises: [PRESS], placement: { cycle: 'end' } })).toContain('no active workout plan');
+  });
+
+  it('shows the load in the unit of the person, and keeps it in kg', async () => {
+    const world = await setup();
+    await world.onScreen(PEOPLE.guilherme, 'family', 'UpdateMyPreferences', { familyId: undefined, units: { value: { bodyWeight: 'lb', bodyMeasures: 'in', trainingLoad: 'lb', food: 'us' }, updatedAt: '2026-12-08T12:00:00.000Z' } });
+    const exercise = { ...PRESS, sets: [{ reps: 8, loadKg: 61.23 }] };
+    expect(await ask(world, 'create_workout', { name: 'Treino B', exercises: [exercise] }, true)).toMatchObject({ meta: 'Supino reto com barra · 1 × 8 · 135 lb · 90 s' });
+    const [workout] = docsOf(world, 'WORKOUT');
+    expect(workout?.exercises?.[0]?.sets).toEqual([{ reps: 8, loadKg: 61.23 }]);
+    const heavier = { ...exercise, sets: [{ reps: 8, loadKg: 63.5 }] };
+    expect(await ask(world, 'update_workout', { workoutId: workout?.id, name: 'Treino B', exercises: [heavier] }, true)).toMatchObject({ meta: '− Supino reto com barra · 1 × 8 · 135 lb · 90 s; + Supino reto com barra · 1 × 8 · 140 lb · 90 s' });
+  });
+
+  it('takes its place in the active plan, saying which workout leaves that day', async () => {
+    const world = await setup();
+    const { guilhermeId } = world.family;
+    await makePlan(world, 'guilherme', guilhermeId, 'Semana', 'weekly');
+    expect(await refused(world, 'create_workout', { name: 'C', exercises: [PRESS], placement: { cycle: 'end' } })).toContain('say which one');
+    const card = await ask(world, 'create_workout', { name: 'Ombros', exercises: [DIPS], placement: { weekday: 'mon' } }, true);
+    expect(card.meta).toMatch(/^Semana: segunda-feira \(Peito →\) · Flexão/);
+    expect(activeOf(world, guilhermeId)?.days?.[0]?.workoutId).toBe(docsOf(world, 'WORKOUT').find(({ name }) => name === 'Ombros')?.id);
+  });
+
+  it('is changed right away, with what comes in and what goes out', async () => {
+    const world = await setup();
+    const { marinaId } = world.family;
+    const workoutId = await makeWorkout(world, 'marina', marinaId, 'Peito', ['barbell-bench-press', 'push-up']);
+    const kept = { exerciseId: 'push-up', sets: [{ reps: 10 }], restSeconds: 90 };
+    const card = await ask(world, 'update_workout', { workoutId, name: 'Peito', exercises: [PRESS, kept] }, true);
+    expect(card).toMatchObject({ title: 'Peito', target: { memberId: marinaId }, meta: '− Supino reto com barra · 1 × 10 · 40 kg · 90 s; + Supino reto com barra · 2 × 8 · 80 kg · 90 s' });
+    expect(await refused(world, 'update_workout', { workoutId, name: 'Peito', exercises: [PRESS, kept] })).toContain('Nothing changes');
+    expect((await ask(world, 'update_workout', { workoutId, name: 'Força', exercises: [kept, PRESS] }, true)).meta).toBe('Peito → Força · Flexão de braços, Supino reto com barra');
+    expect(docsOf(world, 'WORKOUT')[0]?.exercises?.map(({ exerciseId }) => exerciseId)).toEqual(['push-up', 'barbell-bench-press']);
+    // One of two equal ones that leaves is a change too.
+    expect((await ask(world, 'update_workout', { workoutId, name: 'Força', exercises: [kept, PRESS, kept] }, true)).meta).toMatch(/^\+ Flexão de braços[^+−]*$/);
+    expect((await ask(world, 'update_workout', { workoutId, name: 'Força', exercises: [kept, PRESS] }, true)).meta).toMatch(/^− Flexão de braços[^+−]*$/);
+  });
+
+  it('goes in a new plan, which says the one it replaces, and in one that changes', async () => {
+    const world = await setup();
+    const { guilhermeId, marinaId } = world.family;
+    const { first, second } = await makePlan(world, 'guilherme', guilhermeId, 'ABC');
+    const cycle = (...ids: ReadonlyArray<string | null>) => ids.map((workoutId) => ({ workoutId }));
+    const created = await ask(world, 'set_workout_plan', { plan: { name: 'Dupla', model: 'cycle', cycle: cycle(second, first) } }, true);
+    expect(created).toMatchObject({ title: 'Dupla', meta: expect.stringMatching(/^ABC → Dupla · Ciclo de 2 dias.* · Dia 1: Pernas, Dia 2: Peito$/), link: { destination: 'health.plan', entityId: guilhermeId } });
+    const planId = activeOf(world, guilhermeId)?.id;
+    await ask(world, 'set_workout_plan', { planId, plan: { name: 'Dupla', model: 'cycle', cycle: cycle(second, null, first) } }, true);
+    expect(activeOf(world, guilhermeId)).toMatchObject({ id: planId, cycle: cycle(second, null, first) });
+    expect(summariesOf(world).slice(-2)).toEqual(['Criar plano de treino: Dupla', 'Plano de treino ativo: Dupla']);
+    expect(await refused(world, 'set_workout_plan', { memberId: marinaId, plan: { name: 'X', model: 'cycle', cycle: cycle(first) } })).toContain('same person');
+    expect(await refused(world, 'set_workout_plan', { plan: { name: 'X', model: 'weekly', cycle: cycle(first) } })).toContain('takes \\"days\\"');
+  });
+});
