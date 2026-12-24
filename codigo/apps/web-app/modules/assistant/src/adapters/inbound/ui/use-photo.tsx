@@ -1,6 +1,6 @@
 // The photo of the next message (RF-IA-CONVERSA-014): chosen, reduced on the device, shown over the field.
 
-import { IconButton, ListItem, Sheet } from '@mfp/ui';
+import { IconButton, ListItem, ListItemIcon, Sheet } from '@mfp/ui';
 import { useRef, useState, type ReactNode } from 'react';
 import { useAssistantDependencies } from '../../../di/assistant-dependencies.tsx';
 import { isAcceptedPhoto, PHOTO_TYPES } from '../../../domain/photo.ts';
@@ -107,10 +107,10 @@ export function usePhoto({ onChange }: { readonly onChange: () => void }): Photo
         <Sheet open={choosing} title={t.assistant.photo.attach} onClose={() => setChoosing(false)} closeLabel={t.common.close}>
           <ul className="mfp-list">
             <li>
-              <ListItem as="button" leading={<Glyph d={CAMERA} />} title={t.assistant.photo.take} onClick={() => open(camera)} />
+              <ListItem as="button" leading={<ListItemIcon><Glyph d={CAMERA} /></ListItemIcon>} title={t.assistant.photo.take} onClick={() => open(camera)} />
             </li>
             <li>
-              <ListItem as="button" leading={<Glyph d={GALLERY} />} title={t.assistant.photo.choose} onClick={() => open(gallery)} />
+              <ListItem as="button" leading={<ListItemIcon><Glyph d={GALLERY} /></ListItemIcon>} title={t.assistant.photo.choose} onClick={() => open(gallery)} />
             </li>
           </ul>
         </Sheet>

@@ -63,15 +63,17 @@ export const lunch = (more: Partial<ProposalPart> = {}): ProposalPart =>
   );
 /** From a photo, every amount is the usual one, to be checked (RN-IA-CONVERSA-019). */
 export const lunchOfThePhoto = (): ProposalPart =>
-  lunch({
+  proposal({
     pendingActionId: 'pa-foto',
+    kind: 'meal_log',
+    title: 'Almoço · hoje',
     items: [
       { title: 'Arroz branco cozido', detail: '1 escumadeira (90 g) · 117 kcal', flag: 'default_measure' },
       { title: 'Feijão carioca cozido', detail: '1 concha (140 g) · 106 kcal', flag: 'default_measure' },
       { title: 'Filé de frango grelhado', detail: '1 filé (120 g) · 191 kcal', flag: 'default_measure' },
     ],
     total: '414 kcal · 36 g de proteína',
-  });
+  }, {});
 const snack = (more: Partial<ProposalPart>): ProposalPart => lunch({ pendingActionId: 'pa-lanche', title: 'Lanche da tarde', ...more });
 export const snackToCheck = (): ProposalPart =>
   snack({
