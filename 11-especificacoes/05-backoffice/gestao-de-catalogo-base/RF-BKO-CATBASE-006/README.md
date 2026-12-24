@@ -32,4 +32,4 @@ Requisito: [RF-BKO-CATBASE-006](../../../../01-requisitos-funcionais/05-backoffi
 
 ## Design
 
-[Catalogo](../../../../05-design/telas/3-aprovado/backoffice/Catalogo/README.md) · fluxos: [02-lote-do-catalogo](../../../../05-design/fluxos/3-aprovado/backoffice/02-lote-do-catalogo/README.md) · componentes do design system: Avatar, Badge, Banner, Button, Card, Chip, DataTable, Field, NavigationRail, SegmentedControl, Snackbar
+[Catalogo](../../../../05-design/telas/3-aprovado/backoffice/Catalogo/README.md) · fluxos: [02-lote-do-catalogo](../../../../05-design/fluxos/3-aprovado/backoffice/02-lote-do-catalogo/README.md) · componentes do design system: Avatar, Badge, Banner, Button, Card, Checkbox, Chip, DataTable, Field, NavigationRail, SegmentedControl, Sheet, Snackbar
