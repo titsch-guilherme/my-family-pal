@@ -46,7 +46,7 @@ export const openSession =
   };
 
 export const assertRole = (session: Session, allowed: ReadonlyArray<OperatorRole>): void => {
-  if (!session.operator.roles.some((role) => allowed.includes(role))) throw new ForbiddenError('Seu papel não permite esta operação.', 'role_forbidden');
+  if (!session.operator.roles.some((role) => allowed.includes(role))) throw new ForbiddenError('Seu papel não permite esta operação.', 'role_not_allowed');
 };
 
 export const assertRecentSignIn = (session: Session, now: Date): void => {

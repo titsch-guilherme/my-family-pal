@@ -18,4 +18,5 @@ status: ativo
 - Serviço `servico-backoffice` com os operadores, e a API administrativa em dev (DEC-1013, DEC-1014, DIV-516 a DIV-518). Escrever o serviço mostrou dois ajustes no esquema do pool, que foram no PR 445 porque o Cognito não deixa mudá-lo depois.
 - PR 461 (correção) na `main`: pilha dos operadores criada em dev em 2026-12-23 23:39 UTC, com o primeiro administrador convidado. A prova do ADR-0060 §8 passou (DEC-1015).
 - DIV-517 e DIV-518 decididas pelo responsável em 2026-12-24 00:19 UTC (DEC-1016, DEC-1017). As regras, os contratos e o serviço mudam juntos, com a capacidade na r10, aprovada em 2026-12-24 00:23 UTC. O convite entrou junto com a mudança de papel, porque a tela aprovada também pede a passkey nele.
-- Faixas desta thread: DEC-1010 a 1019 (até 1017, e 1019), DIV-510 a 519, PQ-605 a 609.
+- Pendências da [revisão do PR 469](../../08-governanca/atas-e-decisoes/revisoes-de-pr/pr-469.md) resolvidas no mesmo PR da r10: `servico-backoffice` nas ferramentas de specs e validação e na matriz (`bko`), código `role_not_allowed` (DIV-519) e a volta de um operador desativado (DEC-1018). Ficam as jornadas E2E, a prova em dev, o limite por operador e o escopo do token que permite apagar a própria conta.
+- Faixas desta thread: DEC-1010 a 1019 (todas usadas), DIV-510 a 519 (todas usadas), PQ-605 a 609.

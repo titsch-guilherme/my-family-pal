@@ -24,6 +24,15 @@ describe('managing operators (RF-BKO-ACESSO-006)', () => {
     expect([taken.statusCode, taken.json().code]).toEqual([409, 'operator_already_exists']);
   });
 
+  it('brings a deactivated operator back with a new invitation, as the same operator (DEC-1018)', async () => {
+    const api = await makeApi();
+    await api.confirm('rafa', 'AdminDeactivateOperator', { operatorId: 'bia', reason: REASON });
+    const body = { ...invitation, email: 'Bia@my-family-pal.com', name: 'Bia', roles: ['read-only'] };
+    expect((await api.command('rafa', 'AdminInviteOperator', { ...body, dryRun: true })).json().result.target).toEqual({ type: 'operator', id: 'bia', label: 'Bia' });
+    expect((await api.confirm('rafa', 'AdminInviteOperator', body)).json().result.operatorId).toBe('bia');
+    expect(await api.operator('bia')).toMatchObject({ status: 'invited', roles: ['read-only'] });
+  });
+
   it('C02 changes the role, and the open session has it on the next call', async () => {
     const api = await makeApi();
     expect((await api.query('bia', 'AdminListOperators')).statusCode).toBe(403);
@@ -72,10 +81,10 @@ describe('managing operators (RF-BKO-ACESSO-006)', () => {
     const api = await makeApi();
     for (const as of ['bia', 'caio']) {
       const answers = [await api.query(as, 'AdminListOperators'), await api.command(as, 'AdminInviteOperator', { ...invitation, dryRun: true })];
-      expect(answers.map((a) => [a.statusCode, a.json().code])).toEqual([[403, 'role_forbidden'], [403, 'role_forbidden']]);
+      expect(answers.map((a) => [a.statusCode, a.json().code])).toEqual([[403, 'role_not_allowed'], [403, 'role_not_allowed']]);
     }
     expect(api.trail.records).toHaveLength(4);
-    expect(api.trail.records[0]).toMatchObject({ operatorId: 'bia', roles: ['support'], operation: 'AdminListOperators', result: 'refused', code: 'role_forbidden' });
+    expect(api.trail.records[0]).toMatchObject({ operatorId: 'bia', roles: ['support'], operation: 'AdminListOperators', result: 'refused', code: 'role_not_allowed' });
   });
 
   it('lists the operators in the shape of the contract, by status and by page', async () => {

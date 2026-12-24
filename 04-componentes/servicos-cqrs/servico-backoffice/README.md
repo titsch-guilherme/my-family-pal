@@ -27,7 +27,7 @@ Funções próprias do backoffice ([ADR-0069](../../../03-arquitetura/01-sistema
 3. Papéis, motivo, confirmação e passkey recente de cada operação vêm do contrato (`x-admin`), não do código.
 4. Todo command tem duas etapas: `dryRun` devolve o efeito e um `confirmationId` de uso único, válido por 5 minutos.
 5. A trilha recebe um registro `requested` antes de o command agir e outro com o resultado. Sem trilha, nada muda e nenhum dado sai.
-6. Redefinir os métodos recria a conta no Cognito, porque um administrador não consegue apagar a passkey de outra pessoa. O `operatorId` continua o mesmo (`custom:operator_id`).
+6. Redefinir os métodos recria a conta no Cognito, porque um administrador não consegue apagar a passkey de outra pessoa. O `operatorId` continua o mesmo (`custom:operator_id`). Convidar de novo um operador desativado usa o mesmo caminho (DEC-1018).
 
 ## Limites conhecidos
 
