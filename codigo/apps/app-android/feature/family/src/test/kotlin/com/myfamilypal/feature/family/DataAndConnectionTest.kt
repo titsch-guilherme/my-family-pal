@@ -134,6 +134,24 @@ class DataAndConnectionTest {
     }
 
     @Test
+    fun `(RF-APP-DADOS-001) C02 Primeira vez no aparelho - the family can be renamed while its members load`() {
+        val w = World()
+        val g = Controlled(w.gateway).apply { hold = CompletableDeferred() }
+        val vm = family(w, g)
+        pastDelay()
+        compose.onNodeWithContentDescription("Renomear a família").performClick()
+        compose.waitForIdle()
+        assertTrue(count("Nome da família") > 0, "the dialog opens at once")
+        compose.runOnIdle { vm.rename("Os Silva") {} }
+        compose.waitForIdle()
+        assertEquals("Os Silva", runBlocking { w.family() }.name)
+        g.hold!!.complete(Unit)
+        compose.mainClock.advanceTimeBy(2_000)
+        compose.waitForIdle()
+        assertTrue(count("Os Silva") > 0)
+    }
+
+    @Test
     fun `(RF-APP-DADOS-001) C02 Primeira vez no aparelho - a failed first read leaves the skeleton for the error`() {
         val w = World()
         val g = Controlled(w.gateway).apply { hold = CompletableDeferred(); networkDown = true }

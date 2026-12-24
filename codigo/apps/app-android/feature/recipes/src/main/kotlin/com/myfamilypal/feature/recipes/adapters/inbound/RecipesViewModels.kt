@@ -166,6 +166,9 @@ class RecipesListViewModel @Inject constructor(useCases: RecipesUseCases, change
     val state: StateFlow<Load<State>> = _state.asStateFlow()
     private var searchJob: Job? = null
 
+    /** The search the results on screen answer: a reload of the same one keeps them meanwhile. */
+    private var answered: String? = null
+
     /** The search and the chip asked while the list still loads; the first list opens on them. */
     data class Opening(val text: String = "", val filter: Filter? = null)
 
@@ -243,9 +246,18 @@ class RecipesListViewModel @Inject constructor(useCases: RecipesUseCases, change
         searchJob = viewModelScope.launch {
             delay(debounce)
             val s = (state.value as? Load.Ready)?.value ?: return@launch
-            if (!s.searching) return@launch update { it.copy(results = Load.Ready(it.all)) }
-            update { it.copy(results = Load.Loading) }
+            if (!s.searching) {
+                answered = null
+                return@launch update { it.copy(results = Load.Ready(it.all)) }
+            }
+            // Data already shown is never covered (RN-APP-DADOS-007): the results stay while the same search is read
+            // again, even if that read fails.
+            val asked = RecipesUseCases.searchText(s.text)
+            val reload = s.results is Load.Ready && answered == asked
+            if (!reload) update { it.copy(results = Load.Loading) }
             val r = useCases.search(s.context, s.text)
+            if (reload && r is MfpResult.Failure) return@launch
+            answered = asked
             update { it.copy(results = if (r is MfpResult.Success) Load.Ready(r.value) else Load.Failed((r as MfpResult.Failure).error)) }
         }
     }

@@ -25,7 +25,7 @@ import java.time.LocalDate
 class RfAppDados001Test : FoodsScreenTest() {
     /** The reads wait for [answer]; with [fails], they answer without connection. */
     private class Slow(private val real: FoodsGateway) : FoodsGateway by real {
-        val answer = CompletableDeferred<Unit>()
+        var answer = CompletableDeferred<Unit>()
         var holdContext: CompletableDeferred<Unit>? = null
         var fails = false
 
@@ -132,6 +132,34 @@ class RfAppDados001Test : FoodsScreenTest() {
         s.idle()
         assertTrue(skeletons().isEmpty())
         s.exists("Tentar de novo")
+    }
+
+    @Test
+    fun `(RF-APP-DADOS-001) C01 Abrir com o que esta guardado - a lista fica na tela enquanto o que mudou e lido de novo`() {
+        val vm = s.list()
+        slow.answer.complete(Unit)
+        s.idle()
+        s.exists("Pão", substring = true)
+        for (fails in listOf(false, true)) {
+            slow.answer = CompletableDeferred()
+            slow.fails = fails
+            s.world.changes.changed()
+            late()
+            s.exists("Pão", substring = true)
+            assertTrue(skeletons().isEmpty(), "data already shown is never covered")
+            slow.answer.complete(Unit)
+            s.idle(1_500)
+            s.exists("Pão", substring = true)
+            s.absent("Tentar de novo")
+        }
+        // Another category is another list: it has its own skeleton.
+        slow.answer = CompletableDeferred()
+        slow.fails = false
+        compose.runOnIdle { vm.setCategory("fruit") }
+        late()
+        assertEquals(1, skeletons().size)
+        slow.answer.complete(Unit)
+        s.idle()
     }
 
     @Test

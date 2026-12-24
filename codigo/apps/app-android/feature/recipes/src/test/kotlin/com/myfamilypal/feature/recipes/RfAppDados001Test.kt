@@ -22,15 +22,20 @@ import kotlin.test.assertTrue
 class RfAppDados001Test : RecipesScreenTest() {
     /** The reads wait for [answer]; with [fails], they answer without connection. */
     private class Slow(private val real: RecipesGateway) : RecipesGateway by real {
-        val answer = CompletableDeferred<Unit>()
+        var answer = CompletableDeferred<Unit>()
         var fails = false
+
+        /** Only the searches with a text wait and fail; the whole list answers at once. */
+        var typedOnly = false
 
         private suspend fun <T> later(block: suspend () -> MfpResult<T>): MfpResult<T> {
             answer.await()
             return if (fails) MfpResult.Failure(MfpError.Network()) else block()
         }
 
-        override suspend fun searchRecipes(familyId: String, text: String?): MfpResult<List<RecipeSummary>> = later { real.searchRecipes(familyId, text) }
+        override suspend fun searchRecipes(familyId: String, text: String?): MfpResult<List<RecipeSummary>> =
+            if (typedOnly && text == null) real.searchRecipes(familyId, text) else later { real.searchRecipes(familyId, text) }
+
         override suspend fun getRecipe(familyId: String, recipeId: String): MfpResult<RecipeDetail> = later { real.getRecipe(familyId, recipeId) }
     }
 
@@ -101,6 +106,29 @@ class RfAppDados001Test : RecipesScreenTest() {
         s.idle()
         assertTrue(skeletons().isEmpty())
         s.exists("Tentar de novo")
+    }
+
+    @Test
+    fun `(RF-APP-DADOS-001) C01 Abrir com o que esta guardado - a busca fica na tela enquanto o que mudou e lido de novo`() {
+        s.list()
+        slow.answer.complete(Unit)
+        s.idle()
+        s.type("Buscar", "omelete")
+        s.idle(400)
+        s.exists("Omelete de legumes")
+        for (fails in listOf(false, true)) {
+            slow.answer = CompletableDeferred()
+            slow.typedOnly = true
+            slow.fails = fails
+            s.world.changes.changed()
+            late()
+            s.exists("Omelete de legumes")
+            assertTrue(skeletons().isEmpty(), "data already shown is never covered")
+            slow.answer.complete(Unit)
+            s.idle(1_500)
+            s.exists("Omelete de legumes")
+            s.absent("Tentar de novo")
+        }
     }
 
     @Test

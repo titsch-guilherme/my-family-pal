@@ -171,6 +171,9 @@ class FoodsListViewModel @Inject constructor(useCases: FoodsUseCases, changes: F
     val state: StateFlow<Load<State>> = _state.asStateFlow()
     private var searchJob: Job? = null
 
+    /** The search and the category the results on screen answer: a reload of the same ones keeps them meanwhile. */
+    private var answered: Pair<String, String>? = null
+
     /** The search and the category asked while the screen still loads: the first search uses them. */
     data class Opening(val text: String = "", val category: String = "")
 
@@ -215,6 +218,8 @@ class FoodsListViewModel @Inject constructor(useCases: FoodsUseCases, changes: F
             val r = useCases.search(s.context, s.text, s.category.ifEmpty { null }, cursor)
             val now = current() ?: return@launch
             val shown = (now.results as? Load.Ready)?.value ?: return@launch
+            // A reload that answered meanwhile starts over from the first page.
+            if (!shown.loadingMore) return@launch
             _state.value = Load.Ready(
                 now.copy(
                     results = Load.Ready(
@@ -232,11 +237,16 @@ class FoodsListViewModel @Inject constructor(useCases: FoodsUseCases, changes: F
 
     private fun search(next: State, debounce: Boolean) {
         searchJob?.cancel()
-        // Keep the last results on screen while typing; a new category or a reload shows the spinner.
-        _state.value = Load.Ready(if (debounce) next else next.copy(results = Load.Loading))
+        // Data already shown is never covered (RN-APP-DADOS-007): the last results stay while typing and while the same
+        // search is read again, even if that read fails; a new category shows the skeleton.
+        val asked = FoodsUseCases.searchText(next.text) to next.category
+        val reload = !debounce && next.results is Load.Ready && answered == asked
+        _state.value = Load.Ready(if (debounce || reload) next else next.copy(results = Load.Loading))
         searchJob = viewModelScope.launch {
             if (debounce) delay(SEARCH_DEBOUNCE_MS)
             val r = useCases.search(next.context, next.text, next.category.ifEmpty { null })
+            if (reload && r is MfpResult.Failure) return@launch
+            answered = asked
             val now = current() ?: next
             _state.value = Load.Ready(
                 now.copy(

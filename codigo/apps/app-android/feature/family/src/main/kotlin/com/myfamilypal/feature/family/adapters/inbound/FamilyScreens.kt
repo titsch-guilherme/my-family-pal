@@ -214,11 +214,11 @@ fun FamilyRoute(viewModel: FamilyViewModel = hiltViewModel()) {
             Box(Modifier.padding(top = 12.dp)) { AboutEntry() }
         }
     }
-    if (renaming && ready != null) {
+    if (renaming && header != null) {
         val renameHelp = stringResource(R.string.family_rename_help)
         NameDialog(
             title = stringResource(R.string.family_rename_title),
-            initial = ready.family.name,
+            initial = header.family.name,
             help = { renameHelp },
             busy = busy,
             error = actionError,

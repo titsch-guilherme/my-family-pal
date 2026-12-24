@@ -439,7 +439,8 @@ class FamilyViewModel @Inject constructor(useCases: FamilyUseCases, env: FamilyD
     override fun shown(): Any? = (_state.value as? Load.Ready)?.value
 
     fun rename(name: String, onDone: () -> Unit) {
-        val familyId = (state.value as? Load.Ready)?.value?.viewer?.familyId ?: return
+        // Before the members arrive, from the header: the pencil is there too (DadosEConexao · primeiraVez).
+        val familyId = ((state.value as? Load.Ready)?.value?.viewer ?: opening.value?.viewer)?.familyId ?: return
         val renamed = FamilyRules.normalizeName(name)
         act({ useCases.renameFamily(familyId, name) }, confirmed = { (it as? FamilyData)?.family?.name == renamed }) { onDone() }
     }
