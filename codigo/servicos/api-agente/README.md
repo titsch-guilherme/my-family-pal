@@ -50,7 +50,7 @@ Em `update_my_preferences`, o modelo escolhe idioma e unidades por nome, e o sis
 
 Uma lista de alterações conta como uma chamada no limite de 8 do ADR-0063: ela vira um cartão só, e sem isso o lote de até 20 da `RN-IA-LIMITES-013` nunca caberia num pedido.
 
-Em `dev`, as pilhas `mfp-dev-svc-agente-data` e `mfp-dev-svc-agente` têm a tabela, a função e a API. Falta o modelo: até ele entrar, o assistente responde que está indisponível e o web-app não o mostra (`hiddenModules`). Em `prod` não há nada.
+Em `dev`, as pilhas `mfp-dev-svc-agente-data` e `mfp-dev-svc-agente` têm a tabela, a função e a API. Falta o modelo: até ele entrar, o assistente responde que está indisponível. O web-app de dev já o mostra (`DEC-1651`). Em `prod` não há nada.
 
 ## Comandos
 

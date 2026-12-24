@@ -21,7 +21,7 @@ function http(answer: { readonly data?: unknown; readonly events?: readonly unkn
 
 describe('HTTP gateway of the assistant', () => {
   it('sends the request with its own id as the idempotency key', async () => {
-    const { requests, gateway } = http({ events: [{ type: 'part.added', messageId: 'a', partIndex: 0, part: { type: 'proposal', kind: 'recipe' } }] });
+    const { requests, gateway } = http({ events: [{ type: 'part.added', messageId: 'a', partIndex: 0, part: { type: 'from_a_newer_service', kind: 'recipe' } }] });
     const events = [];
     for await (const event of gateway.send({ clientMessageId: 'q1', text: 'oi', locale: 'pt-BR', conversationId: 'c1' })) events.push(event);
     expect(requests).toEqual([
@@ -34,6 +34,19 @@ describe('HTTP gateway of the assistant', () => {
     ]);
     // A part this version does not draw keeps its place, without its content.
     expect(events).toEqual([{ type: 'part.added', messageId: 'a', partIndex: 0, part: { type: 'unknown' } }]);
+  });
+
+  it('sends the touch on a button without a text of its own, and the rating with only what was said', async () => {
+    const { requests, gateway } = http({});
+    const choice = { choiceId: 'ch', optionId: 'food-1' };
+    for await (const _ of gateway.send({ clientMessageId: 'q1', text: 'Iogurte grego', choice, locale: 'pt-BR', conversationId: 'c1' }));
+    await gateway.rate('c1', 'a1', { rating: 'not_helped', reason: 'other', shareConversation: false });
+    await gateway.rate('c1', 'a1', {});
+    expect(requests.map(({ body }) => body)).toEqual([
+      { clientMessageId: 'q1', choice, locale: 'pt-BR', conversationId: 'c1', inputMode: 'text' },
+      { conversationId: 'c1', messageId: 'a1', rating: 'not_helped', reason: 'other', shareConversation: false },
+      { conversationId: 'c1', messageId: 'a1' },
+    ]);
   });
 
   it('reads a conversation and stops an answer', async () => {
@@ -95,6 +108,20 @@ describe('HTTP gateway of the assistant', () => {
     expect(await minutesLeft(-7)).toBe(5);
     expect(await minutesLeft(12)).toBe(5);
     expect(await minutesLeft(-7, 'expired')).toBe(-7);
+  });
+
+  it('undoes an action, and says why when it does not', async () => {
+    const { requests, gateway } = http({ data: { ok: true } });
+    expect(await gateway.undo('act-1')).toBe('done');
+    expect(requests).toMatchObject([{ path: '/agent/v1/commands/UndoAssistantAction', body: { actionId: 'act-1' } }]);
+    const refusing = (status: number, code?: string) =>
+      createHttpAssistantGateway({
+        request: () => Promise.reject(new HttpError({ kind: 'http', correlationId: 'c', status, ...(code ? { problem: { type: 'about:blank', title: 'No', status, code } } : {}) })),
+      } as unknown as StreamingHttpClient).undo('act-1');
+    expect(await refusing(409, 'undo-expired')).toBe('expired');
+    expect(await refusing(404, 'action-not-found')).toBe('expired');
+    expect(await refusing(409, 'undo-refused')).toBe('refused');
+    await expect(refusing(502)).rejects.toBeInstanceOf(HttpError);
   });
 
   it('sends the touch on a card', async () => {
