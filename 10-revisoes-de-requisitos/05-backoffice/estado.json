@@ -4744,6 +4744,76 @@
           "revisor": "Guilherme",
           "decisao": "aprovado",
           "classe": "mecanica",
+          "regra": "DEC-054: cada grupo vale pela rodada que o aprovou (blocked na r33 do 01, shopping na r22 do 02)",
+          "divergencias": [
+            "DIV-1661"
+          ],
+          "hash": "9ebc1dc456e970db",
+          "hash_anterior": "1343c89c9bf038f9",
+          "feedback": "correção mecânica (DEC-054: cada grupo vale pela rodada que o aprovou (blocked na r33 do 01, shopping na r22 do 02)); DIV-1661"
+        },
+        {
+          "rodada": "2026-12-24-r40",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: cada grupo vale pela rodada que o aprovou (blocked na r33 do 01, shopping na r22 do 02)",
+          "divergencias": [
+            "DIV-1661"
+          ],
+          "hash": "9ebc1dc456e970db",
+          "hash_anterior": "6cb3ed8ffaab8be1",
+          "feedback": "correção mecânica (DEC-054: cada grupo vale pela rodada que o aprovou (blocked na r33 do 01, shopping na r22 do 02)); DIV-1661"
+        },
+        {
+          "rodada": "2026-12-24-r50",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: soma de conteúdos já aprovados (blocked na r33 do 01, o resto como na main)",
+          "divergencias": [
+            "DIV-1661"
+          ],
+          "hash": "8005476f4d53b5e4",
+          "hash_anterior": "ed6fb1056cd7735c",
+          "feedback": "correção mecânica (DEC-054: soma de conteúdos já aprovados (blocked na r33 do 01, o resto como na main)); DIV-1661"
+        },
+        {
+          "rodada": "2026-12-24-r50",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: soma de conteúdos já aprovados (blocked na r33 do 01, o resto como na main)",
+          "divergencias": [
+            "DIV-1661"
+          ],
+          "hash": "a9ec65ed64f7b246",
+          "hash_anterior": "d6171d269a68a464",
+          "feedback": "correção mecânica (DEC-054: soma de conteúdos já aprovados (blocked na r33 do 01, o resto como na main)); DIV-1661"
+        },
+        {
+          "rodada": "2026-12-24-r50",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: soma de conteúdos já aprovados (blocked na r33 do 01, o resto como na main)",
+          "divergencias": [
+            "DIV-1661"
+          ],
+          "hash": "9a00f86fb17f1439",
+          "hash_anterior": "782c84741f163c40",
+          "feedback": "correção mecânica (DEC-054: soma de conteúdos já aprovados (blocked na r33 do 01, o resto como na main)); DIV-1661"
+        },
+        {
+          "rodada": "2026-12-24-r40",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
           "regra": "DEC-054: soma de conteúdos já aprovados",
           "divergencias": [
             "DIV-1533"
@@ -4793,6 +4863,20 @@
           "hash": "673b331478dad8bf",
           "hash_anterior": "782c84741f163c40",
           "feedback": "correção mecânica (DEC-054: soma de conteúdos já aprovados); DIV-1533"
+        },
+        {
+          "rodada": "2026-12-24-r50",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: soma de conteúdos já aprovados",
+          "divergencias": [
+            "DIV-1533"
+          ],
+          "hash": "dfc9a5db0dc3e82b",
+          "hash_anterior": "9a00f86fb17f1439",
+          "feedback": "correção mecânica (DEC-054: soma de conteúdos já aprovados); DIV-1533"
         }
       ],
       "decisao": "aprovado",
@@ -4800,7 +4884,7 @@
       "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "673b331478dad8bf"
+      "hash": "dfc9a5db0dc3e82b"
     },
     "CT:RF-BKO-MCPMEM-001": {
       "tipo": "CT",
