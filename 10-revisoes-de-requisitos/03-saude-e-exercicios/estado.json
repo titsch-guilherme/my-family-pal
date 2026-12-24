@@ -4329,6 +4329,76 @@
           "hash": "50a51667c236d869",
           "hash_anterior": "80f676d0e4793890",
           "feedback": "correção mecânica (DEC-1220: textos e exemplo da lista de compras que a r22 já aprovou); DIV-1221"
+        },
+        {
+          "rodada": "2026-12-24-r35",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: correção mecânica; a regra aprovada RN-ALI-DIARIO-019 já pede o aviso sem conexão no diário",
+          "divergencias": [
+            "DIV-337"
+          ],
+          "hash": "3779e1c53c6252a2",
+          "hash_anterior": "a066e4f393581d70",
+          "feedback": "correção mecânica (DEC-054: correção mecânica; a regra aprovada RN-ALI-DIARIO-019 já pede o aviso sem conexão no diário); DIV-337"
+        },
+        {
+          "rodada": "2026-12-24-r35",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-003: vale o RF aprovado",
+          "divergencias": [
+            "DIV-1420"
+          ],
+          "hash": "cb090c7b23ac22bf",
+          "hash_anterior": "7d48879203f5a0bc",
+          "feedback": "correção mecânica (DEC-003: vale o RF aprovado); DIV-1420"
+        },
+        {
+          "rodada": "2026-12-24-r35",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-003: vale o RF aprovado",
+          "divergencias": [
+            "DIV-1420"
+          ],
+          "hash": "d888991761a396e9",
+          "hash_anterior": "a066e4f393581d70",
+          "feedback": "correção mecânica (DEC-003: vale o RF aprovado); DIV-1420"
+        },
+        {
+          "rodada": "2026-12-24-r35",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-003: vale o RF aprovado",
+          "divergencias": [
+            "DIV-1420"
+          ],
+          "hash": "406f9b73557ade3e",
+          "hash_anterior": "918ae3d6678eb6f3",
+          "feedback": "correção mecânica (DEC-003: vale o RF aprovado); DIV-1420"
+        },
+        {
+          "rodada": "2026-12-24-r35",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-003: vale o RF aprovado",
+          "divergencias": [
+            "DIV-1420"
+          ],
+          "hash": "839c51d96968c563",
+          "hash_anterior": "80f676d0e4793890",
+          "feedback": "correção mecânica (DEC-003: vale o RF aprovado); DIV-1420"
         }
       ]
     },

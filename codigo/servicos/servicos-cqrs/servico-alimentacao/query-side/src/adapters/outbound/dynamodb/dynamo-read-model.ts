@@ -12,12 +12,14 @@ import {
   type ReadModel,
   type WriteModelSource,
 } from '../../../ports/read-model.ts';
+import type { Reveal } from '../../../domain/reveal.ts';
 import type { MemberHealth } from '../../../domain/member-health.ts';
 import type { DocumentClientLike } from './document-client.ts';
 
 const familyPk = (familyId: string) => `FAMILY#${familyId}`;
 const foodSk = (foodId: string) => `FOOD#${foodId}`;
 const recordSk = (kind: 'food' | MirroredKind, id: string) => `${kind.toUpperCase()}#${id}`;
+const revealSk = (memberId: string, operatorId: string) => `REVEAL#${memberId}#${operatorId}`;
 const conditionFailed = (error: unknown) => (error as { name?: string }).name === 'ConditionalCheckFailedException';
 /** Tombstones of removed records leave the table on their own after a week (DynamoDB TTL on `expiresAt`). */
 const TOMBSTONE_TTL_S = 7 * 24 * 3600;
@@ -49,6 +51,7 @@ const queryAll = async <T>(client: DocumentClientLike, table: string, pk: string
  * `deleted=true` once removed), `<KIND>#<id>` (copy
  * of a write record under `data`, written only if newer; a removal leaves `deleted=true`) and `DIRECTORY` (the
  * family directory under `directory`, optimistic `directoryVersion`; the command side reads it with ConsistentRead).
+ * `REVEAL#<memberId>#<operatorId>` is a reveal of the backoffice, gone by TTL after its deadline.
  */
 export class DynamoReadModel implements ReadModel {
   readonly #client: DocumentClientLike;
@@ -212,6 +215,29 @@ export class DynamoReadModel implements ReadModel {
 
   async deleteHealth(familyId: string, memberId: string) {
     await this.#client.send(new DeleteCommand({ TableName: this.#table, Key: { PK: familyPk(familyId), SK: `HEALTH#${memberId}` } }));
+  }
+
+  async putReveal(reveal: Reveal) {
+    const { familyId, memberId, operatorId, revealedUntil } = reveal;
+    try {
+      await this.#client.send(
+        new PutCommand({
+          TableName: this.#table,
+          Item: { PK: familyPk(familyId), SK: revealSk(memberId, operatorId), entity: 'Reveal', reveal, revealedUntil, expiresAt: Math.ceil(Date.parse(revealedUntil) / 1000) },
+          ConditionExpression: 'attribute_not_exists(PK) OR revealedUntil < :until',
+          ExpressionAttributeValues: { ':until': revealedUntil },
+        }),
+      );
+    } catch (error) {
+      if (!conditionFailed(error)) throw error;
+    }
+  }
+
+  async getReveal(familyId: string, memberId: string, operatorId: string) {
+    const out = (await this.#client.send(new GetCommand({ TableName: this.#table, Key: { PK: familyPk(familyId), SK: revealSk(memberId, operatorId) }, ConsistentRead: true }))) as
+      | { Item?: { reveal: Reveal } }
+      | undefined;
+    return out?.Item?.reveal;
   }
 }
 

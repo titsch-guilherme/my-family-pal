@@ -17,6 +17,8 @@
 
     <string name="foods_empty">No foods yet</string>
 
+    <string name="data_offline_action">Offline. Try again when you\'re online</string>
+
     <string name="nutrition_breakfast">Breakfast</string>
     <string name="nutrition_lunch">Lunch</string>
     <string name="nutrition_afternoon_snack">Afternoon snack</string>
