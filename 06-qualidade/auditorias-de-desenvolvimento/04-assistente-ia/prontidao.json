@@ -1,16 +1,19 @@
 {
   "modulo": "04-assistente-ia",
-  "sha": "0923b89d0",
-  "data": "2026-12-24T12:38:00",
-  "pronto": true,
-  "bloqueios": 0,
+  "sha": "6fc4f965d",
+  "data": "2026-12-24T12:44:17",
+  "pronto": false,
+  "bloqueios": 4,
   "secoes": [
     {
       "chave": "requisitos",
       "titulo": "Requisitos aprovados e sem mudança depois",
-      "bloqueios": [],
+      "bloqueios": [
+        "35 RF(s) não prontos: RF-IA-TREINO-001, RF-IA-TREINO-002, RF-IA-TREINO-003, RF-IA-TREINO-004, RF-IA-TREINO-005, RF-IA-TREINO-006, RF-IA-TREINO-007, RF-IA-TREINO-008…",
+        "1 item(ns) aprovados e alterados depois (nova rodada, ou `recarimbar` se a correção foi mecânica): assistente-ia/Assistente"
+      ],
       "avisos": [],
-      "resumo": "60 de 60 RFs prontos"
+      "resumo": "25 de 60 RFs prontos"
     },
     {
       "chave": "prototipo",
@@ -22,7 +25,9 @@
     {
       "chave": "consistencia",
       "titulo": "Protótipos: consistência entre tamanhos, estados e telas da capacidade",
-      "bloqueios": [],
+      "bloqueios": [
+        "a consistência dos protótipos é anterior ao protótipo atual de: Assistente (rode de novo)"
+      ],
       "avisos": [],
       "resumo": "476 células em 4 telas"
     },
@@ -64,7 +69,9 @@
     {
       "chave": "specs",
       "titulo": "Specs geradas e verificadas",
-      "bloqueios": [],
+      "bloqueios": [
+        "`especificacao.py verificar` acusa erro: 1-especificacoes/04-assistente-ia/conversacao/RF-IA-CONVERSA-013/web-app.md: `implementada` mas o RF não está pronto para implementar ERRO: 11-especificacoes/04-assistente-ia/conversacao/RF-IA-CONVERSA-018/web-app.md: `implementada` mas o RF não está pronto para implementar 29 erro(s), 106 aviso(s)."
+      ],
       "avisos": [],
       "resumo": ""
     },
