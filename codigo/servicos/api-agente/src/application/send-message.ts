@@ -7,6 +7,7 @@ import { CONFIRMATION_MS, confirmationCard, currentCards, summaryOf, type Pendin
 import { EMERGENCY_NOTICE, citesEmergency } from '../domain/emergency.ts';
 import { localDate } from '../domain/local-date.ts';
 import { requestText, type MessageRequest } from '../domain/message-request.ts';
+import { PAIN_NOTICE, citesPain } from '../domain/pain.ts';
 import { NOTICES, refusalNotice, type NoticePart } from '../domain/notices.ts';
 import type { Emit } from '../domain/stream-event.ts';
 import { HISTORY_FOR_MODEL, transcriptOf } from '../domain/transcript.ts';
@@ -52,13 +53,19 @@ export interface SendMessageDeps {
 export type Answer = (emit: Emit, log: TurnLog) => Promise<void>;
 
 const refused =
-  (messageId: string, text: string, notice: NoticePart, reason: string): Answer =>
+  (messageId: string, safety: NoticePart | undefined, notice: NoticePart, reason: string): Answer =>
   (emit, log) => {
     log.record('turn.refused', { reason });
-    if (citesEmergency(text)) emit({ type: 'part.added', messageId, partIndex: 0, part: EMERGENCY_NOTICE });
+    if (safety) emit({ type: 'part.added', messageId, partIndex: 0, part: safety });
     emit({ type: 'message.failed', messageId, notice });
     return Promise.resolve();
   };
+
+/** By words, and never lost with the answer (RN-IA-LIMITES-017). Pain is only of who is working out, and an emergency says more (RN-IA-TREINO-010). */
+const safetyNotice = (text: string, { sessionContext }: MessageRequest): NoticePart | undefined => {
+  if (citesEmergency(text)) return EMERGENCY_NOTICE;
+  return sessionContext && citesPain(text) ? PAIN_NOTICE : undefined;
+};
 
 const isNotice = (part: MessagePart): part is NoticePart => part.type === 'notice';
 
@@ -150,6 +157,7 @@ export const sendMessageHandler = (deps: SendMessageDeps) => {
       const { userId } = caller;
       const startedAt = clock.now();
       emit({ type: 'message.started', conversationId, messageId });
+      const safety = safetyNotice(text, request);
       const watcher = watchStop(userId, conversationId, messageId, log);
       let result: TurnResult | undefined;
       try {
@@ -161,15 +169,15 @@ export const sendMessageHandler = (deps: SendMessageDeps) => {
           {
             messageId,
             instructions: INSTRUCTIONS,
-            context: contextFor({ member, locale: request.locale, timeZone: caller.timeZone, now: startedAt }),
+            context: contextFor({ member, locale: request.locale, timeZone: caller.timeZone, now: startedAt, workout: request.sessionContext }),
             history: toModel(history),
             tools: assistant.tools.offeredTo(member.role),
-            toolContext: { caller, member, locale: request.locale, conversationId, today: localDate(startedAt, caller.timeZone) },
+            toolContext: { caller, member, locale: request.locale, conversationId, now: startedAt, today: localDate(startedAt, caller.timeZone), ...(request.sessionContext ? { workout: request.sessionContext } : {}) },
             stopped: watcher.stopped,
           },
         );
         const pending = pendingFrom(started, result);
-        const cards = [...result.cards, ...(citesEmergency(text) ? [EMERGENCY_NOTICE] : []), ...(pending ? [pending.card] : [])];
+        const cards = [...result.cards, ...(safety ? [safety] : []), ...(pending ? [pending.card] : [])];
         const finished = messageFrom(message, result, cards);
         const cost = costOf(result.usage, assistant.prices);
         if (cost > 0) await usage.addFamilyCost(member.familyId, monthOf(startedAt), cost).catch(log.error);
@@ -179,8 +187,7 @@ export const sendMessageHandler = (deps: SendMessageDeps) => {
         for (const [index, part] of cards.entries()) emit({ type: 'part.added', messageId, partIndex: result.parts.length + index, part });
       } catch (error) {
         log.error(error);
-        // By words, and never lost with the answer (RN-IA-LIMITES-017).
-        if (citesEmergency(text)) emit({ type: 'part.added', messageId, partIndex: result?.parts.length ?? 0, part: EMERGENCY_NOTICE });
+        if (safety) emit({ type: 'part.added', messageId, partIndex: result?.parts.length ?? 0, part: safety });
         emit({ type: 'message.failed', messageId, notice: NOTICES.failed });
         return;
       } finally {
@@ -226,10 +233,11 @@ export const sendMessageHandler = (deps: SendMessageDeps) => {
     const userMessageId = newId(now.getTime());
     const messageId = newId(now.getTime() + 1);
     const current = await availability.read(caller.userId, member);
+    const safety = safetyNotice(text, request);
     const refusal = refusalNotice(current);
-    if (refusal) return refused(messageId, text, refusal, current.state);
-    if (!deps.assistant) return refused(messageId, text, NOTICES.unavailable, 'unavailable');
-    if (!(await usage.takeRequest(caller.userId, now, quota))) return refused(messageId, text, NOTICES.rate, 'rate');
+    if (refusal) return refused(messageId, safety, refusal, current.state);
+    if (!deps.assistant) return refused(messageId, safety, NOTICES.unavailable, 'unavailable');
+    if (!(await usage.takeRequest(caller.userId, now, quota))) return refused(messageId, safety, NOTICES.rate, 'rate');
 
     const createdAt = now.toISOString();
     const conversationId = request.conversationId ?? newId(now.getTime());

@@ -1,0 +1,447 @@
+// The workout in progress, conducted by the assistant over the real health service (ADR-0065).
+import { beforeEach, describe, expect, it } from 'vitest';
+import type { WorkoutContext } from '../../src/domain/workout.ts';
+import type { StreamEvent } from '../../src/domain/stream-event.ts';
+import { contractErrors, streamErrors } from '../contract.ts';
+import { conversationOf, cardOf } from '../chat.ts';
+import { NOW } from '../helpers.ts';
+import { ScriptedModel, call, say } from '../scripted-model.ts';
+import { PEOPLE, makeWorld } from './world.ts';
+
+const guilherme = PEOPLE.guilherme.userId;
+const HOUR = 60 * 60_000;
+
+interface Set {
+  readonly setIndex: number;
+  readonly reps?: number;
+  readonly loadKg?: number;
+  readonly completedAt?: string;
+}
+interface Session {
+  readonly id: string;
+  readonly status: string;
+  readonly revision: number;
+  readonly workoutName: string | null;
+  readonly note?: string;
+  readonly exercises: ReadonlyArray<{ readonly exerciseId: string; readonly sets: readonly Set[]; readonly skipped?: boolean }>;
+}
+
+let world: Awaited<ReturnType<typeof makeWorld>>;
+let model: ScriptedModel;
+let workoutId: string;
+beforeEach(async () => {
+  model = new ScriptedModel();
+  world = await makeWorld(model);
+  world.healthCommands.clock.current = new Date(NOW);
+  workoutId = await createWorkout(world.family.guilhermeId);
+});
+
+const createWorkout = async (memberId: string): Promise<string> => {
+  const exercises = [
+    { exerciseId: 'barbell-bent-over-row', sets: [{ reps: 10, loadKg: 30 }, { reps: 10, loadKg: 30 }] },
+    { exerciseId: 'pull-up', sets: [{ reps: 8 }] },
+  ];
+  await world.onScreen(PEOPLE.guilherme, 'health', 'CreateWorkout', { memberId, name: 'Puxar 1', exercises });
+  const [workout] = await world.healthCommands.repo.list(world.family.familyId, 'WORKOUT', memberId);
+  return workout?.id as string;
+};
+const sessions = async (memberId = world.family.guilhermeId) => (await world.healthCommands.repo.list(world.family.familyId, 'SESSION', memberId)) as unknown as Session[];
+const session = async (memberId?: string) => (await sessions(memberId))[0] as Session;
+const setsOf = async (exercise = 0) => (await session()).exercises[exercise]?.sets.map(({ completedAt, setIndex: _index, ...values }) => ({ ...values, done: completedAt !== undefined }));
+
+const startOnScreen = (memberId = world.family.guilhermeId, workout = workoutId) => world.onScreen(PEOPLE.guilherme, 'health', 'StartWorkoutSession', { memberId, sessionId: `session-of-${memberId}`, workoutId: workout });
+const logOnScreen = (values: object, memberId = world.family.guilhermeId) => world.onScreen(PEOPLE.guilherme, 'health', 'LogWorkoutSet', { sessionId: `session-of-${memberId}`, ...values });
+const logAll = async () => {
+  for (const [exerciseIndex, setIndex, reps, loadKg] of [[0, 0, 10, 30], [0, 1, 10, 30], [1, 0, 8, undefined]] as const) await logOnScreen({ exerciseIndex, setIndex, reps, ...(loadKg ? { loadKg } : {}) });
+};
+
+/** What the panel shows, and the app sends with each request. */
+const panel = (over: Partial<WorkoutContext> = {}): WorkoutContext => ({
+  sessionId: `session-of-${world.family.guilhermeId}`,
+  revision: 1,
+  workoutName: 'Puxar 1',
+  exerciseIndex: 0,
+  exerciseCount: 2,
+  exerciseName: 'Remada curvada com barra',
+  setIndex: 0,
+  setCount: 2,
+  suggestedWeightKg: 30,
+  suggestedReps: 10,
+  remainingSets: 3,
+  remainingExercises: 2,
+  ...over,
+});
+const say1 = (text: string, sessionContext?: WorkoutContext) => world.send({ text, ...(sessionContext ? { sessionContext } : {}) }, guilherme);
+const answered = () => JSON.parse(world.lastAnswers()[0]?.content ?? '{}') as { readonly data?: Record<string, unknown>; readonly message?: string; readonly error?: string };
+const partsOf = (events: readonly StreamEvent[]) => events.flatMap((event) => (event.type === 'part.added' ? [event.part] : []));
+const sentTo = (command: string) => world.reached.filter(({ query }) => query === command).length;
+
+const expectContract = async (events: readonly StreamEvent[]) => {
+  expect(events.flatMap(streamErrors)).toEqual([]);
+  expect(contractErrors('GetConversation', await world.read(conversationOf(events), guilherme))).toEqual([]);
+};
+
+describe('starting', () => {
+  const plan = () => world.onScreen(PEOPLE.guilherme, 'health', 'SetWorkoutPlan', { memberId: world.family.guilhermeId, plan: { name: 'Força', model: 'cycle', cycle: [{ workoutId }, { workoutId: null }] } });
+
+  it('[RF-IA-TREINO-001] C01 Começar por pedido', async () => {
+    await plan();
+    model.add(call('start_workout_session'), say('Puxar 1 começou.'));
+    const { events } = await say1('começa meu treino');
+    expect(await sessions()).toMatchObject([{ status: 'in_progress', workoutName: 'Puxar 1' }]);
+    // The panel of the app shows it: no card.
+    expect(partsOf(events)).toEqual([]);
+    expect(answered().data).toEqual({ workout: 'Puxar 1', exercises: 2, first: { name: 'Remada curvada com barra', sets: 2, reps: 10, loadKg: 30 } });
+    expect((await world.actionsOf(guilherme)).items).toMatchObject([{ summary: 'Iniciar treino: Puxar 1', outcome: 'done' }]);
+  });
+
+  it('asks which one without a plan, and starts nothing', async () => {
+    model.add(call('start_workout_session'), say('Qual treino?'));
+    await say1('começa meu treino');
+    expect(answered().message).toContain('no active plan');
+    expect(await sessions()).toEqual([]);
+  });
+
+  it('starts the one that was named, or a free one', async () => {
+    model.add(call('start_workout_session', { workoutId }), say('Começou.'));
+    await say1('começa o puxar 1');
+    expect((await session()).workoutName).toBe('Puxar 1');
+    model.add(call('start_workout_session', { memberId: world.family.liaId, free: true }), say('Começou.'));
+    await say1('começa um treino livre da lia');
+    expect((await session(world.family.liaId)).exercises).toEqual([]);
+    expect(answered().data).toEqual({ workout: 'Treino livre', of: 'Lia', exercises: 0 });
+  });
+
+  it('never starts a second one', async () => {
+    await startOnScreen();
+    model.add(call('start_workout_session', { workoutId }), say('Já tem um.'));
+    await say1('começa meu treino');
+    expect(answered().message).toContain('already in progress: "Puxar 1"');
+    expect(await sessions()).toHaveLength(1);
+  });
+});
+
+describe('logging a set', () => {
+  beforeEach(async () => {
+    await startOnScreen();
+  });
+
+  it('[RF-IA-TREINO-002] C06 Mesma sessão da tela de execução', async () => {
+    model.add(call('log_workout_set', { reps: 10, loadKg: 30 }), say('Registrei.'));
+    await say1('fiz 10 com 30', panel());
+    const shown = await world.onScreen(PEOPLE.guilherme, 'health', 'LogWorkoutSet', { sessionId: panel().sessionId, exerciseIndex: 0, setIndex: 1, reps: 9, loadKg: 30 });
+    expect(shown).toMatchObject({ revision: 3 });
+    model.add(call('get_active_workout_session'), say('Falta uma.'));
+    await say1('quanto falta?', panel({ revision: 3, setIndex: 1 }));
+    expect(answered().data).toMatchObject({ session: { exercises: [{ setsDone: 2, setsLeft: 0 }, { setsDone: 0, setsLeft: 1 }] } });
+  });
+
+  it('[RF-IA-TREINO-003] C01 Um toque', async () => {
+    await logOnScreen({ exerciseIndex: 0, setIndex: 0, reps: 10, loadKg: 30 });
+    // What was logged by touch is where the conversation goes on from.
+    model.add(call('log_workout_set', {}), say('Registrei.'));
+    await say1('fiz mais uma igual', panel({ revision: 2, setIndex: 1 }));
+    expect(await setsOf()).toEqual([{ reps: 10, loadKg: 30, done: true }, { reps: 10, loadKg: 30, done: true }]);
+  });
+
+  it('[RF-IA-TREINO-003] C02 Ajustar antes de registrar', async () => {
+    model.add(call('log_workout_set', { reps: 8 }), say('Usei os 32,5 kg do painel.'));
+    const { events } = await say1('fiz 8', panel({ suggestedWeightKg: 32.5 }));
+    expect(cardOf(events)).toMatchObject({ title: 'Série 1 registrada', meta: 'Remada curvada com barra · 32,5 kg × 8' });
+    expect(answered().data).toMatchObject({ reps: 8, loadKg: 32.5, takenFromPanel: ['loadKg'] });
+  });
+
+  it('shows the values, and keeps them out of the record of actions', async () => {
+    model.add(call('log_workout_set', { reps: 10, loadKg: 30 }), say('Registrei.'));
+    const { events } = await say1('fiz 10 com 30', panel());
+    expect(cardOf(events)).toMatchObject({ type: 'result_card', domain: 'health', title: 'Série 1 registrada', meta: 'Remada curvada com barra · 30 kg × 10', undo: { state: 'available' } });
+    await expectContract(events);
+    expect((await world.actionsOf(guilherme)).items).toMatchObject([{ summary: 'Série 1 registrada: Remada curvada com barra' }]);
+  });
+
+  it('[RF-IA-TREINO-003] C07 Desfazer', async () => {
+    model.add(call('log_workout_set', { reps: 9, loadKg: 30 }), say('Registrei.'));
+    const { events } = await say1('fiz 9 com 30', panel());
+    // What happens on the screen meanwhile stays.
+    await logOnScreen({ exerciseIndex: 1, setIndex: 0, reps: 8 });
+    await world.onScreen(PEOPLE.guilherme, 'health', 'UpdateWorkoutSessionDraft', { sessionId: panel().sessionId, revision: 4, note: 'ombro bom', exercises: (await session()).exercises.map(({ exerciseId, sets }) => ({ exerciseId, sets })) });
+    expect(await world.undo(cardOf(events).actionId, guilherme)).toBe('ok');
+    expect((await setsOf())?.map(({ done }) => done)).toEqual([false, false]);
+    expect((await setsOf(1))?.map(({ done }) => done)).toEqual([true]);
+    expect((await session()).note).toBe('ombro bom');
+    expect((await world.read(conversationOf(events), guilherme)).messages[1].parts.at(-1)).toMatchObject({ undo: { state: 'done' } });
+  });
+
+  it('undoing takes out a set that was added, and is refused when the workout is over', async () => {
+    await logAll();
+    model.add(call('log_workout_set', { exerciseIndex: 1, setIndex: 1, reps: 6 }), say('Registrei.'));
+    const added = await say1('fiz mais uma de 6', panel({ revision: 4 }));
+    expect(await setsOf(1)).toHaveLength(2);
+    expect(await world.undo(cardOf(added.events).actionId, guilherme)).toBe('ok');
+    expect(await setsOf(1)).toHaveLength(1);
+    model.add(call('log_workout_set', { exerciseIndex: 1, setIndex: 1, reps: 6 }), say('Registrei.'));
+    const again = await say1('fiz mais uma de 6', panel({ revision: 6 }));
+    await world.onScreen(PEOPLE.guilherme, 'health', 'DiscardWorkoutSession', { sessionId: panel().sessionId });
+    expect(await world.undo(cardOf(again.events).actionId, guilherme)).toBe('undo-refused');
+  });
+
+  it('corrects a set that was named, without an undo that could not bring the old values back', async () => {
+    await logOnScreen({ exerciseIndex: 0, setIndex: 0, reps: 10, loadKg: 30 });
+    model.add(call('log_workout_set', { setIndex: 0, reps: 9 }), say('Corrigi.'));
+    const { events } = await say1('a primeira foi 9', panel({ revision: 2, setIndex: 1 }));
+    expect(await setsOf()).toMatchObject([{ reps: 9, loadKg: 30, done: true }, { done: false }]);
+    expect(cardOf(events)).not.toHaveProperty('undo');
+  });
+
+  it('[RF-IA-TREINO-003] C08 O toque não chama o modelo', async () => {
+    await logAll();
+    expect(model.requests).toEqual([]);
+    expect(await world.list(guilherme)).toEqual([]);
+    expect((await world.actionsOf(guilherme)).items).toEqual([]);
+  });
+
+  it('[RF-IA-TREINO-003] C09 O treino mudou enquanto o assistente respondia', async () => {
+    await logOnScreen({ exerciseIndex: 0, setIndex: 0, reps: 10, loadKg: 30 });
+    model.add(call('log_workout_set', { reps: 10, loadKg: 30 }), say('O treino mudou.'));
+    const { events } = await say1('fiz 10 com 30', panel({ revision: 1 }));
+    expect(partsOf(events)).toEqual([{ type: 'notice', kind: 'stale', messageKey: 'assistant.workout.stale' }]);
+    expect(events.at(-1)).toMatchObject({ state: 'complete' });
+    expect((await setsOf())?.map(({ done }) => done)).toEqual([true, false]);
+    await expectContract(events);
+  });
+
+  it('logs one set for each request, whatever the model does', async () => {
+    model.add({ calls: [['log_workout_set', { reps: 10 }], ['log_workout_set', { reps: 10, setIndex: 1 }]] }, say('Registrei uma.'));
+    await say1('fiz duas de 10', panel());
+    expect(sentTo('LogWorkoutSet')).toBe(1);
+  });
+
+  it('says the limit of the app, and logs nothing', async () => {
+    model.add(call('log_workout_set', { reps: 10, loadKg: 1200 }), say('Confira a carga.'));
+    const { events } = await say1('fiz 10 com 1.200 quilos', panel());
+    expect(partsOf(events)).toEqual([{ type: 'notice', kind: 'error', messageKey: 'assistant.workout.limit', params: { max: '999' } }]);
+    expect(sentTo('LogWorkoutSet')).toBe(0);
+  });
+
+  it('a notice of nothing done does not hide a failure', async () => {
+    model.add(call('log_workout_set', { reps: 10, loadKg: 1200 }), { stop: 'filtered' });
+    const { events } = await say1('fiz 10 com 1.200 quilos', panel());
+    expect(events.at(-1)).toMatchObject({ type: 'message.failed', notice: { messageKey: 'assistant.error.failed' } });
+  });
+
+  it('[RF-IA-TREINO-004] C01 Começa sozinho', async () => {
+    model.add(call('log_workout_set', { reps: 10 }), say('Registrei.'));
+    await say1('fiz 10', panel());
+    // The rest is of the panel, which starts it with the set: here, the next one is ready.
+    expect(await setsOf()).toMatchObject([{ done: true }, { reps: 10, loadKg: 30, done: false }]);
+    expect(model.requests[0]?.context).toContain('rest timer');
+  });
+
+  it('[RF-IA-TREINO-004] C03 Fim do descanso', async () => {
+    model.add(call('log_workout_set', { reps: 10 }), say('Registrei.'));
+    await say1('fiz 10', panel());
+    world.wait(90_000);
+    model.add(call('log_workout_set', { reps: 9 }), say('Registrei.'));
+    await say1('fiz 9', panel({ revision: 2, setIndex: 1 }));
+    expect(await setsOf()).toMatchObject([{ reps: 10, done: true }, { reps: 9, done: true }]);
+  });
+
+  it('[RF-IA-TREINO-008] C04 No web-app', async () => {
+    model.add(call('log_workout_set', { reps: 10 }), say('Registrei.'));
+    await say1('fiz 10', panel());
+    expect(sentTo('LogWorkoutSet')).toBe(1);
+    world.down.add('LogWorkoutSet');
+    model.add(call('log_workout_set', { reps: 10 }));
+    const { events } = await say1('fiz 10', panel({ revision: 2, setIndex: 1 }));
+    expect(events.at(-1)).toMatchObject({ type: 'message.failed', notice: { messageKey: 'assistant.error.failed' } });
+    expect((await setsOf())?.map(({ done }) => done)).toEqual([true, false]);
+  });
+
+  it('is of the dependent whose workout is on the screen', async () => {
+    const { liaId } = world.family;
+    await startOnScreen(liaId, await createWorkout(liaId));
+    model.add(call('log_workout_set', { reps: 10 }), say('Registrei.'));
+    const { events } = await say1('fez 10', panel({ sessionId: `session-of-${liaId}`, target: { memberId: liaId, displayName: 'Lia' } }));
+    expect(cardOf(events)).toMatchObject({ target: { memberId: liaId, displayName: 'Lia' } });
+    expect((await session(liaId)).exercises[0]?.sets[0]).toHaveProperty('completedAt');
+    expect((await setsOf())?.map(({ done }) => done)).toEqual([false, false]);
+  });
+});
+
+describe('without a workout in progress', () => {
+  it('logs nothing and asks', async () => {
+    model.add(call('log_workout_set', { reps: 10, loadKg: 30 }), say('Quer começar um treino?'));
+    await say1('fiz 10 com 30');
+    expect(answered().message).toContain('no workout in progress');
+    expect(await sessions()).toEqual([]);
+  });
+});
+
+describe('questions', () => {
+  it('[RF-IA-TREINO-005] C05 Carga sugerida', async () => {
+    const history = () => call('get_exercise_history', { exerciseId: 'barbell-bent-over-row' });
+    model.add(history(), say('Sem histórico.'));
+    await startOnScreen();
+    await say1('quanto eu coloco?', panel());
+    expect(JSON.stringify(answered())).not.toContain('"loadKg":30');
+    await logAll();
+    await world.onScreen(PEOPLE.guilherme, 'health', 'FinishWorkoutSession', { memberId: world.family.guilhermeId, sessionId: panel().sessionId, workoutId, startedAt: NOW.toISOString(), finishedAt: NOW.toISOString(), exercises: (await session()).exercises.map(({ exerciseId, sets }) => ({ exerciseId, sets })) });
+    model.add(history(), say('Na última vez, 30 kg.'));
+    await say1('quanto eu coloco?', panel());
+    expect(JSON.stringify(answered())).toContain('"loadKg":30');
+    expect(model.requests.at(-1)?.context).toContain('Never recommend a load');
+  });
+
+  it('[RF-IA-TREINO-006] C01 Quanto falta', async () => {
+    await startOnScreen();
+    await logOnScreen({ exerciseIndex: 0, setIndex: 0, reps: 10, loadKg: 30 });
+    model.add(call('get_active_workout_session'), say('Faltam 2 séries.'));
+    await say1('quanto falta?', panel({ revision: 2, setIndex: 1 }));
+    expect(answered().data).toMatchObject({ left: { sets: 2, exercises: 2 }, session: { exercises: [{ exerciseName: 'Remada curvada com barra', setsDone: 1, setsLeft: 1 }, { exerciseName: 'Barra fixa', setsLeft: 1 }] } });
+  });
+});
+
+describe('finishing and discarding', () => {
+  beforeEach(async () => {
+    await startOnScreen();
+  });
+
+  it('[RF-IA-TREINO-007] C01 Todas as séries feitas', async () => {
+    await logOnScreen({ exerciseIndex: 0, setIndex: 0, reps: 10, loadKg: 30 });
+    await logOnScreen({ exerciseIndex: 0, setIndex: 1, reps: 10, loadKg: 30 });
+    model.add(call('log_workout_set', { reps: 8 }), say('Última série feita.'));
+    const { suggestedWeightKg: _none, ...bodyweight } = panel({ revision: 3, exerciseIndex: 1, setIndex: 0, setCount: 1, suggestedReps: 8 });
+    await say1('fiz 8', bodyweight);
+    expect(answered().data).toMatchObject({ exercise: 'Barra fixa', set: 1, setsLeftInWorkout: 0 });
+  });
+
+  it('[RF-IA-TREINO-007] C02 Concluir pelo painel', async () => {
+    await logAll();
+    world.wait(40 * 60_000);
+    world.healthCommands.clock.current = new Date(NOW.getTime() + 40 * 60_000);
+    model.add(call('finish_workout_session'), say('Treino salvo.'));
+    const { events } = await say1('terminei', panel({ revision: 4 }));
+    // Nothing left: it is saved without asking.
+    expect(cardOf(events)).toMatchObject({
+      type: 'view_card',
+      kind: 'workout_summary',
+      title: 'Puxar 1',
+      subtitle: 'Hoje · 2 exercícios',
+      syncState: 'synced',
+      stats: [{ labelKey: 'assistant.view.stat.duration', value: '40 min' }, { labelKey: 'assistant.view.stat.volume', value: '600 kg' }, { labelKey: 'assistant.view.stat.sets', value: '3' }],
+      link: { destination: 'health.workoutSummary', entityId: panel().sessionId },
+    });
+    expect((await session()).status).toBe('completed');
+    await expectContract(events);
+  });
+
+  it('with sets left, saves only after the touch', async () => {
+    await logOnScreen({ exerciseIndex: 0, setIndex: 0, reps: 10, loadKg: 30 });
+    model.add(call('finish_workout_session'));
+    const { events } = await say1('terminei, salva', panel({ revision: 2 }));
+    const card = cardOf(events);
+    expect(card).toMatchObject({
+      type: 'confirmation',
+      titleKey: 'assistant.workout.confirm.finish',
+      confirmLabelKey: 'assistant.workout.finish',
+      details: [{ labelKey: 'assistant.workout.confirm.done', value: '1 série · 1 exercício' }, { labelKey: 'assistant.workout.confirm.left', value: '2 séries · 2 exercícios' }],
+    });
+    expect((await session()).status).toBe('in_progress');
+    // Logged after the card: it is saved too.
+    await logOnScreen({ exerciseIndex: 0, setIndex: 1, reps: 9, loadKg: 30 });
+    expect(await world.touch(card.pendingActionId, 'confirm', guilherme)).toBe('confirmed');
+    expect((await session()).status).toBe('completed');
+    const { messages } = await world.read(conversationOf(events), guilherme);
+    expect(messages[1].parts).toMatchObject([{ type: 'confirmation', state: 'confirmed' }, { type: 'view_card', kind: 'workout_summary', stats: [{}, {}, { value: '2' }] }]);
+    await expectContract(events);
+  });
+
+  it('shows what was saved when it was finished on the screen before the touch', async () => {
+    await logOnScreen({ exerciseIndex: 0, setIndex: 0, reps: 10, loadKg: 30 });
+    model.add(call('finish_workout_session'));
+    const { events } = await say1('terminei, salva', panel({ revision: 2 }));
+    await world.onScreen(PEOPLE.guilherme, 'health', 'FinishWorkoutSession', { memberId: world.family.guilhermeId, sessionId: panel().sessionId, workoutId, startedAt: NOW.toISOString(), finishedAt: NOW.toISOString(), exercises: (await session()).exercises.map(({ exerciseId, sets }) => ({ exerciseId, sets })) });
+    expect(await world.touch(cardOf(events).pendingActionId, 'confirm', guilherme)).toBe('confirmed');
+    expect((await world.read(conversationOf(events), guilherme)).messages[1].parts[1]).toMatchObject({ kind: 'workout_summary', stats: [{}, {}, { value: '1' }] });
+  });
+
+  it('without any set, only offers to discard', async () => {
+    model.add(call('finish_workout_session'), say('Nada foi registrado.'));
+    await say1('terminei', panel());
+    expect(answered().message).toContain('cannot be saved');
+  });
+
+  it('discards only after the touch', async () => {
+    await logOnScreen({ exerciseIndex: 0, setIndex: 0, reps: 10, loadKg: 30 });
+    model.add(call('discard_workout_session'));
+    const { events } = await say1('descarta esse treino', panel({ revision: 2 }));
+    const card = cardOf(events);
+    expect(card).toMatchObject({ titleKey: 'assistant.workout.confirm.discard', details: [{ value: 'Puxar 1 · 1 série' }, { value: 'Nada desta sessão fica salvo.' }] });
+    expect(await sessions()).toHaveLength(1);
+    expect(await world.touch(card.pendingActionId, 'confirm', guilherme)).toBe('confirmed');
+    expect(await sessions()).toEqual([]);
+    await expectContract(events);
+  });
+
+  it('[RF-IA-TREINO-008] C03 Seis horas sem atividade', async () => {
+    await logOnScreen({ exerciseIndex: 0, setIndex: 0, reps: 10, loadKg: 30 });
+    world.wait(7 * HOUR);
+    world.health.clock.current = new Date(NOW.getTime() + 7 * HOUR);
+    model.add(call('log_workout_set', { reps: 10 }), say('Quer concluir ou descartar?'));
+    await say1('fiz 10', panel({ revision: 2, setIndex: 1 }));
+    expect(answered().message).toContain('more than 6 hours');
+    expect(sentTo('LogWorkoutSet')).toBe(1);
+    expect(await sessions()).toHaveLength(1);
+  });
+});
+
+describe('a session that lives on the phone', () => {
+  const phone = (over: Partial<WorkoutContext> = {}) => panel({ sessionId: 'only-on-the-phone', revision: 7, setIndex: 1, setCount: 4, exerciseName: 'Puxada na polia', ...over });
+
+  it('[RF-IA-TREINO-008] C01 Sem conexão', async () => {
+    // Without a connection only the phone has the sets; back online, the conversation goes on from what it says.
+    model.add(call('log_workout_set', { reps: 10 }), say('Registrei.'));
+    const { events } = await say1('fiz 10', phone());
+    expect(partsOf(events)).toEqual([
+      { type: 'session_action', sessionId: 'only-on-the-phone', sessionRevision: 7, action: 'log_set', titleKey: 'assistant.workout.setLogged', titleParams: { n: '2' }, meta: 'Puxada na polia · 30 kg × 10', state: 'proposed', set: { exerciseIndex: 0, setIndex: 1, weightKg: 30, reps: 10 } },
+    ]);
+    expect(sentTo('LogWorkoutSet')).toBe(0);
+    await expectContract(events);
+  });
+
+  it('is finished and discarded by the app, after the touch', async () => {
+    model.add(call('finish_workout_session'));
+    const finish = await say1('terminei, salva', phone());
+    expect(cardOf(finish.events)).toMatchObject({ details: [{ labelKey: 'assistant.workout.confirm.left', value: '3 séries · 2 exercícios' }] });
+    expect(await world.touch(cardOf(finish.events).pendingActionId, 'confirm', guilherme)).toBe('confirmed');
+    expect((await world.read(conversationOf(finish.events), guilherme)).messages[1].parts[1]).toMatchObject({ type: 'session_action', action: 'finish', state: 'proposed', sessionRevision: 7 });
+    await expectContract(finish.events);
+    model.add(call('discard_workout_session'));
+    const discard = await say1('descarta', phone());
+    await world.touch(cardOf(discard.events).pendingActionId, 'confirm', guilherme);
+    expect((await world.read(conversationOf(discard.events), guilherme)).messages[1].parts[1]).toMatchObject({ type: 'session_action', action: 'discard' });
+    expect(sentTo('FinishWorkoutSession') + sentTo('DiscardWorkoutSession')).toBe(0);
+  });
+
+  it('is finished without asking when nothing is left', async () => {
+    model.add(call('finish_workout_session'), say('Pronto.'));
+    expect(partsOf((await say1('terminei', phone({ remainingSets: 0 }))).events)).toMatchObject([{ type: 'session_action', action: 'finish' }]);
+  });
+});
+
+describe('pain', () => {
+  const notices = async (text: string, context?: WorkoutContext) => {
+    model.add(say('Você pode pular o exercício.'));
+    return partsOf((await say1(text, context)).events).map(({ messageKey }) => messageKey);
+  };
+
+  it('shows the notice to stop, only during the workout, and an emergency comes first', async () => {
+    expect(await notices('senti uma dor forte no ombro', panel())).toEqual(['assistant.workout.pain']);
+    expect(await notices('fiquei meio tonto', panel())).toEqual(['assistant.workout.pain']);
+    expect(await notices('my shoulder hurts', panel())).toEqual(['assistant.workout.pain']);
+    expect(await notices('fiz 10 sem dor nenhuma', panel())).toEqual([]);
+    expect(await notices('fiz 2 séries', panel())).toEqual([]);
+    expect(await notices('dor no peito', panel())).toEqual(['assistant.safety.emergency']);
+    expect(await notices('o que é bom para dor no ombro?')).toEqual([]);
+  });
+});

@@ -25,12 +25,16 @@ const COMMANDS = new Set([
   'DeleteProgressEntry',
   'DeleteRecipe',
   'DeleteWorkout',
+  'DiscardWorkoutSession',
+  'FinishWorkoutSession',
   'LeaveFamily',
   'LogPlannedMeal',
+  'LogWorkoutSet',
   'RecordProgress',
   'RemoveMember',
   'RenameFamily',
   'RevokeInvite',
+  'StartWorkoutSession',
   'UnlinkAccountFromMember',
   'UpdateDiaryEntry',
   'UpdateMemberProfile',
@@ -64,6 +68,32 @@ const LOOKUP_PARAMS: Readonly<Record<string, Readonly<Record<string, object>>>> 
 /** `replacement`: what was eaten instead goes in the diary as any other food, chosen by the person on a card (ADR-0054). */
 const HIDDEN_PARAMS = new Set(['replacement']);
 
+const WHOSE_WORKOUT = { memberId: { type: 'string', minLength: 1, maxLength: 64 } };
+
+/**
+ * What the model says of the workout in progress. The session, its times and what was done come from the system
+ * (`workout-session.ts`), so nothing here is required: what the person did not say is on the panel (RN-IA-TREINO-006).
+ */
+const WORKOUT_PARAMS: Readonly<Record<string, (params: Schema['properties']) => Schema['properties']>> = {
+  StartWorkoutSession: ({ workoutId }) => ({
+    ...WHOSE_WORKOUT,
+    workoutId: { ...workoutId, type: 'string', minLength: 1, description: 'Only when the person names a workout. Leave out for the next one of the active plan.' },
+    free: { type: 'boolean', description: 'true only when the person asks for a workout with no exercises planned.' },
+  }),
+  LogWorkoutSet: ({ reps = {}, durationSeconds = {}, distanceMeters = {}, loadKg: { maximum: _limit, ...loadKg } = {}, exerciseIndex = {}, setIndex = {} }) => ({
+    ...WHOSE_WORKOUT,
+    reps: { ...reps, description: 'Only when the person says it.' },
+    // Above the limit, the app says which one it is (RF-IA-TREINO-003).
+    loadKg: { ...loadKg, description: 'In kg, only when the person says it.' },
+    durationSeconds: { ...durationSeconds, description: 'Only when the person says it.' },
+    distanceMeters: { ...distanceMeters, description: 'Only when the person says it.' },
+    exerciseIndex: { ...exerciseIndex, description: 'Position in the workout, from 0. Only when the person names another exercise than the current one.' },
+    setIndex: { ...setIndex, description: 'From 0. Only when the person names a set, as to correct one.' },
+  }),
+  FinishWorkoutSession: () => WHOSE_WORKOUT,
+  DiscardWorkoutSession: () => WHOSE_WORKOUT,
+};
+
 /** The context comes from the system, never from the model (ADR-0052 §2); `versions` is a detail of the clients. */
 const SYSTEM_PARAMS = new Set(['familyId', 'locale', 'versions', 'minVersion']);
 
@@ -87,13 +117,15 @@ const adultsOnly = (authorization: string): boolean => !/^self$|dependent com co
 const toolsOf = (service: string, kind: 'query' | 'command', contract: Omit<Contract, 'properties'>, params: Schema) => {
   const { tool, confirmation, description } = contract['x-assistant'] as NonNullable<Contract['x-assistant']>;
   if (kind === 'query' && confirmation !== 'none') throw new Error(`${contract.title}: a query never asks for confirmation.`);
-  if (confirmation === 'conditional') throw new Error(`${contract.title}: only commands with a fixed level are ready.`);
+  const ofWorkout = WORKOUT_PARAMS[contract.title];
+  if (confirmation === 'conditional' && !ofWorkout) throw new Error(`${contract.title}: only commands with a fixed level are ready.`);
   const names = Object.keys(params.properties);
+  const described = ofWorkout ? ofWorkout(params.properties) : params.properties;
   return tool.split(' | ').map((toolName) => {
     const fixedParams = FIXED_PARAMS[toolName];
     const lookup = LOOKUP_PARAMS[contract.title] ?? {};
     const properties: Record<string, object> = {
-      ...Object.fromEntries(Object.entries(params.properties).filter(([name]) => !SYSTEM_PARAMS.has(name) && !HIDDEN_PARAMS.has(name) && !(fixedParams && name in fixedParams))),
+      ...Object.fromEntries(Object.entries(described).filter(([name]) => !SYSTEM_PARAMS.has(name) && !HIDDEN_PARAMS.has(name) && !(fixedParams && name in fixedParams))),
       ...lookup,
     };
     // Who a command of the family is about is never a guess; everywhere else, it is the person of the chat (RN-IA-FERRAMENTAS-005).
@@ -115,7 +147,7 @@ const toolsOf = (service: string, kind: 'query' | 'command', contract: Omit<Cont
         type: 'object',
         additionalProperties: false,
         properties,
-        required: [...(params.required ?? []), ...('entryDate' in lookup ? ['entryDate'] : [])].filter((name) => name in properties && !(defaultsToSelf && name === 'memberId')),
+        required: [...(ofWorkout ? [] : (params.required ?? [])), ...('entryDate' in lookup ? ['entryDate'] : [])].filter((name) => name in properties && !(defaultsToSelf && name === 'memberId')),
       },
     };
   });

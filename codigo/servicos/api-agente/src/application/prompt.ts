@@ -1,9 +1,10 @@
 import { localDate } from '../domain/local-date.ts';
 import type { Locale } from '../domain/message-request.ts';
+import type { WorkoutContext } from '../domain/workout.ts';
 import type { MemberContext } from '../ports/member-context.ts';
 
 /** Change it with any edit to the text below: it goes to the record of every request (RNF-AGENTE-QUAL-003). */
-export const PROMPT_VERSION = '2026-12-24.1';
+export const PROMPT_VERSION = '2026-12-24.2';
 
 export const INSTRUCTIONS = `You are the assistant of My Family Pal, an app where a family keeps its meals, recipes, weekly menu, workouts and goals.
 
@@ -32,21 +33,34 @@ How to write
 - Answer in the language given in the context, in a few short sentences, with the values you found.
 - Plain text only: paragraphs, simple lists and bold. No links, headings, tables or code.`;
 
+/** Goes after the context, only while the person works out (RN-IA-TREINO-004, -008 to -011). */
+const WORKOUT_MODE = `The person is working out now, with the panel of workoutInProgress on the screen. exerciseIndex and setIndex count from 0; to the person, say them from 1.
+- Answer in at most two short sentences.
+- "Did 10 with 30" logs the current set: use log_workout_set with only what the person said. The app fills in the rest from the panel, and you say which values were used when some came from there.
+- How much is left comes from workoutInProgress and get_active_workout_session.
+- The rest timer, going to another exercise and skipping one are done on the panel: say so. Swapping, adding or reordering exercises is done on the workout screen: say so.
+- About an exercise, use only what get_exercise returns. When it has no instructions, say that and do not describe it yourself.
+- Never recommend a load, a number of sets or a progression. Asked how much to lift, say the load of the last session when there is one; the suggested one on the panel is not a recommendation.
+- With pain, dizziness or feeling unwell, the app already shows the notice to stop. Say only that they can skip the exercise or finish the workout on the panel: no treatment, stretch or other exercise.`;
+
 export interface PromptContext {
   readonly member: MemberContext;
   readonly locale: Locale;
   readonly timeZone: string;
   readonly now: Date;
+  readonly workout?: WorkoutContext | undefined;
 }
 
-/** The name is written by the person, so it goes as a JSON value and not as a sentence. */
-export const contextFor = ({ member, locale, timeZone, now }: PromptContext): string => {
+/** The names are written by people, so they go as JSON values and not as sentences. */
+export const contextFor = ({ member, locale, timeZone, now, workout }: PromptContext): string => {
   const weekday = new Intl.DateTimeFormat('en-US', { timeZone, weekday: 'long' }).format(now);
-  return JSON.stringify({
+  const context = JSON.stringify({
     person: { name: member.displayName, memberId: member.memberId, role: member.role },
     answerLanguage: locale === 'pt-BR' ? 'Brazilian Portuguese' : 'US English',
     today: localDate(now, timeZone),
     weekday,
     timeZone,
+    ...(workout ? { workoutInProgress: workout } : {}),
   });
+  return workout ? `${context}\n\n${WORKOUT_MODE}` : context;
 };
