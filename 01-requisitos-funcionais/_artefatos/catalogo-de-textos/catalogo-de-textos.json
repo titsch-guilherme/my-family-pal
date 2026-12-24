@@ -17562,6 +17562,7 @@
       "en-US": "Log as done",
       "pt-BR": "Registrar como feito",
       "destinos": [
+        "android:workouts",
         "web:workouts"
       ],
       "nota": "RF-SAU-TREINO-007 (r31, TreinosPlano `registrarFeito`)."
@@ -17570,6 +17571,7 @@
       "en-US": "Without going through the session",
       "pt-BR": "Sem passar pela execução",
       "destinos": [
+        "android:workouts",
         "web:workouts"
       ],
       "nota": "RF-SAU-TREINO-007 (r31, TreinosPlano `registrarFeito`)."
@@ -17578,6 +17580,7 @@
       "en-US": "Log a finished workout",
       "pt-BR": "Registrar treino feito",
       "destinos": [
+        "android:workouts",
         "web:workouts"
       ],
       "nota": "RF-SAU-TREINO-007 (r31, TreinosPlano `registrarFeito`)."
@@ -17589,6 +17592,7 @@
         "name"
       ],
       "destinos": [
+        "android:workouts",
         "web:workouts"
       ],
       "nota": "RF-SAU-TREINO-007 (r31, TreinosPlano `registrarFeito`)."
@@ -17602,6 +17606,7 @@
         "next"
       ],
       "destinos": [
+        "android:workouts",
         "web:workouts"
       ],
       "nota": "RF-SAU-TREINO-007 (r31, TreinosPlano `registrarFeito`). done e next: workouts.dayN."
@@ -17610,6 +17615,7 @@
       "en-US": "Date",
       "pt-BR": "Data",
       "destinos": [
+        "android:workouts",
         "web:workouts"
       ],
       "nota": "RF-SAU-TREINO-007 (r31, TreinosPlano `registrarFeito`)."
@@ -17618,6 +17624,7 @@
       "en-US": "Time",
       "pt-BR": "Hora",
       "destinos": [
+        "android:workouts",
         "web:workouts"
       ],
       "nota": "RF-SAU-TREINO-007 (r31, TreinosPlano `registrarFeito`)."
@@ -17634,6 +17641,7 @@
       "en-US": "Enter a date from the last 30 days.",
       "pt-BR": "Informe uma data dos últimos 30 dias.",
       "destinos": [
+        "android:workouts",
         "web:workouts"
       ],
       "nota": "RF-SAU-TREINO-007 C05: data digitada fora do limite."
@@ -17642,6 +17650,7 @@
       "en-US": "Enter a time up to now.",
       "pt-BR": "Informe uma hora até agora.",
       "destinos": [
+        "android:workouts",
         "web:workouts"
       ],
       "nota": "RF-SAU-TREINO-007 (r31, TreinosPlano `registrarFeito`). C05."
@@ -17650,6 +17659,7 @@
       "en-US": "The workout's estimate. Change it if it was different.",
       "pt-BR": "A estimada do treino. Ajuste se foi diferente.",
       "destinos": [
+        "android:workouts",
         "web:workouts"
       ],
       "nota": "RF-SAU-TREINO-007 (r31, TreinosPlano `registrarFeito`)."
@@ -17661,6 +17671,7 @@
         "max:number"
       ],
       "destinos": [
+        "android:workouts",
         "web:workouts"
       ],
       "nota": "RF-SAU-TREINO-007 (r31, TreinosPlano `registrarFeito`)."
@@ -17669,6 +17680,7 @@
       "en-US": "Log",
       "pt-BR": "Registrar",
       "destinos": [
+        "android:workouts",
         "web:workouts"
       ],
       "nota": "RF-SAU-TREINO-007 (r31, TreinosPlano `registrarFeito`)."
@@ -17677,6 +17689,7 @@
       "en-US": "Couldn't log the workout. Try again.",
       "pt-BR": "Não foi possível registrar o treino. Tente de novo.",
       "destinos": [
+        "android:workouts",
         "web:workouts"
       ],
       "nota": "RF-SAU-TREINO-007: o serviço recusou ou não respondeu; a folha continua aberta."
@@ -17689,6 +17702,7 @@
         "when"
       ],
       "destinos": [
+        "android:workouts",
         "web:workouts"
       ],
       "nota": "RF-SAU-TREINO-007 (r31, TreinosPlano `registrarFeito`). when: workouts.lastDoneToday, lastDoneYesterday ou lastDoneDaysAgo."
@@ -17702,6 +17716,7 @@
         "next"
       ],
       "destinos": [
+        "android:workouts",
         "web:workouts"
       ],
       "nota": "RF-SAU-TREINO-007 (r31, TreinosPlano `registrarFeito`). next: workouts.dayN."
@@ -17710,6 +17725,7 @@
       "en-US": "Continue workout",
       "pt-BR": "Continuar treino",
       "destinos": [
+        "android:workouts",
         "web:workouts"
       ],
       "nota": "RF-SAU-TREINO-007 C06: há uma sessão guiada aberta do treino."
@@ -21230,6 +21246,7 @@
       "en-US": "Today",
       "pt-BR": "Hoje",
       "destinos": [
+        "android:workouts",
         "web:goals",
         "web:workouts"
       ]
@@ -21238,6 +21255,7 @@
       "en-US": "Yesterday",
       "pt-BR": "Ontem",
       "destinos": [
+        "android:workouts",
         "web:goals",
         "web:workouts"
       ]

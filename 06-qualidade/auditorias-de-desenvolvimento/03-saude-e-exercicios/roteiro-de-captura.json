@@ -751,7 +751,8 @@
       ],
       "descricao": "Registrar como feito, sem a execução",
       "plataformas": [
-        "web"
+        "web",
+        "and"
       ],
       "web": {
         "rota": "workouts?state=registrarFeito",
@@ -773,7 +774,8 @@
       ],
       "descricao": "Treino registrado, com o próximo dia no aviso",
       "plataformas": [
-        "web"
+        "web",
+        "and"
       ],
       "web": {
         "rota": "workouts?state=registrado",

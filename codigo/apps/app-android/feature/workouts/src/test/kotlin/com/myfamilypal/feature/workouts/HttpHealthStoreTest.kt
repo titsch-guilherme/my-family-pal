@@ -18,6 +18,7 @@ import com.myfamilypal.feature.workouts.domain.ExerciseDraft
 import com.myfamilypal.feature.workouts.domain.HealthAccess
 import com.myfamilypal.feature.workouts.domain.LogType
 import com.myfamilypal.feature.workouts.domain.PlanModel
+import com.myfamilypal.feature.workouts.domain.QuickLog
 import com.myfamilypal.feature.workouts.domain.SetTarget
 import com.myfamilypal.feature.workouts.domain.Workout
 import com.myfamilypal.feature.workouts.domain.WorkoutExercise
@@ -188,6 +189,12 @@ class HttpHealthStoreTest {
         assertValid("CopyWorkout")
         r.copy(CopyScope.Plan, "p-1", "m-gui").ok()
         assertValid("CopyWorkout")
+        // "Registrar como feito" (RF-SAU-TREINO-007 C04): no sets; without a duration the field is left out.
+        r.logDone(QuickLog("s-quick", "m-mar", "w-1", Instant.parse("2026-12-08T11:14:00Z"), 62)).ok()
+        assertValid("LogWorkoutSession")
+        assertEquals("s-quick", command("LogWorkoutSession").request.headers[MfpHeaders.IDEMPOTENCY_KEY])
+        r.logDone(QuickLog("s-quick-2", "m-mar", "w-1", Instant.parse("2026-12-08T11:14:00Z"), null)).ok()
+        assertValid("LogWorkoutSession")
     }
 
     @Test
