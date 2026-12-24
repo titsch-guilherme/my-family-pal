@@ -4,7 +4,7 @@
   "sha": "f02675b5d",
   "itens": {
     "TELA:Inicio": "430bafc8f286538f",
-    "TELA:InicioPainel": "ad1e383106fa4e50",
+    "TELA:InicioPainel": "0e5026bf8b371331",
     "TEXTO:common.loadError": "f13bfc3045725d23",
     "TEXTO:common.loadErrorRetry": "9fb430cbcb517a1d",
     "TEXTO:common.loading": "87cdea50552fc986",
@@ -606,6 +606,15 @@
       "sha": "2e8708eb1",
       "de": "421658d376705def",
       "para": "59ddef7af8727499"
+    },
+    {
+      "item": "TELA:InicioPainel",
+      "classe": "mecanica",
+      "ref": "DIV-1343",
+      "em": "2026-12-24T15:38:19",
+      "sha": "9242fb721",
+      "de": "ad1e383106fa4e50",
+      "para": "0e5026bf8b371331"
     }
   ]
 }
