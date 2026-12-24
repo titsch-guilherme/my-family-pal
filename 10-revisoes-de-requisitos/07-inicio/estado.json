@@ -1,6 +1,6 @@
 {
   "modulo": "07-inicio",
-  "atualizado": "2026-12-24T02:32:07",
+  "atualizado": "2026-12-24T03:22:38",
   "itens": {
     "MOD:07-inicio": {
       "tipo": "MOD",
@@ -1000,6 +1000,20 @@
           "hash": "0e24e2cc2e0842cf",
           "hash_anterior": "68573da81bd0b3ab",
           "feedback": "correção mecânica (DEC-1187: a frase de ajuda do No cardápio perde o artigo antes do nome do alimento); DIV-1185"
+        },
+        {
+          "rodada": "2026-12-22-r11",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-003: o texto segue o requisito e a tela aprovados",
+          "divergencias": [
+            "DIV-1185"
+          ],
+          "hash": "2deebfadbc3b0c3a",
+          "hash_anterior": "0e24e2cc2e0842cf",
+          "feedback": "correção mecânica (DEC-003: o texto segue o requisito e a tela aprovados); DIV-1185"
         }
       ],
       "decisao": "aprovado",
@@ -1007,7 +1021,7 @@
       "data": "2026-12-23",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "0e24e2cc2e0842cf"
+      "hash": "2deebfadbc3b0c3a"
     },
     "CT:RF-INI-ATALHO-001": {
       "tipo": "CT",
