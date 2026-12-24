@@ -75,10 +75,13 @@ export interface ProposalDraft {
   readonly steps: readonly ActionStep[];
   readonly content: ProposalContent;
   /** Where it is, once saved. */
-  readonly link: SavedLink;
+  readonly link: ProposalLink;
   /** What the model asked for, to make an adjustment from it. */
   readonly asked: Readonly<Record<string, unknown>>;
 }
+
+/** `createdBy`: the step that creates what it opens. */
+export type ProposalLink = SavedLink | (Pick<SavedLink, 'destination'> & { readonly createdBy: number });
 
 export interface SavedLink {
   readonly destination: string;

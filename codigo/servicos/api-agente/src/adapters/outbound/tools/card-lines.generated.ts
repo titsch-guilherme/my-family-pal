@@ -776,6 +776,22 @@ export const TEXTS = {
       "Registrar medida"
     ]
   },
+  "recipes.newRecipeTitle": {
+    "en-US": [
+      "New recipe"
+    ],
+    "pt-BR": [
+      "Nova receita"
+    ]
+  },
+  "recipes.perServingUnit": {
+    "en-US": [
+      "kcal per serving"
+    ],
+    "pt-BR": [
+      "kcal por porção"
+    ]
+  },
   "recipes.deleteBodyPlain": {
     "en-US": [
       "Menus already planned don't change, and diary entries keep their values."

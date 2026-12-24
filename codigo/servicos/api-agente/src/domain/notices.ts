@@ -11,6 +11,7 @@ export const NOTICES = {
   permission: { type: 'notice', kind: 'error', messageKey: 'assistant.error.permission' },
   unavailable: { type: 'notice', kind: 'unavailable', messageKey: 'assistant.unavailable.title', retry: true },
   rate: { type: 'notice', kind: 'limit', messageKey: 'assistant.error.rate' },
+  recipeNotSaved: { type: 'notice', kind: 'error', messageKey: 'assistant.error.failed' },
   planNotSaved: { type: 'notice', kind: 'error', messageKey: 'assistant.proposal.saveFailedPlan' },
   mealNotLogged: { type: 'notice', kind: 'error', messageKey: 'assistant.proposal.logFailed' },
 } as const satisfies Record<string, NoticePart>;

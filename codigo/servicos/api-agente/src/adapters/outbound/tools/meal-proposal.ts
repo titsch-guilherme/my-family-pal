@@ -1,31 +1,11 @@
 import type { ProposalContent } from '../../../domain/pending-action.ts';
 import { localTime } from '../../../domain/local-date.ts';
 import type { ToolContext } from '../../../ports/tools.ts';
-import { UNIVERSAL_PORTIONS } from './card-lines.generated.ts';
 import type { Args } from './confirmation-card.ts';
 import { dayLabel, joined, mealLabel, numberLabel, portionLabel, textOf, type Meal } from './labels.ts';
+import { MAX_TITLE, NONE, macrosOf, measuredFood, plus, times, type Marked, type Values } from './portions.ts';
 import type { DescribeProposal } from './proposals.ts';
 import { invalid, isRefusal, targetOf, type Read, type Refusal } from './reads.ts';
-
-interface Values {
-  readonly kcal: number;
-  readonly proteinG: number;
-  readonly carbsG: number;
-  readonly fatG: number;
-}
-
-interface Marked {
-  readonly name: string;
-  readonly allergens: readonly string[];
-  readonly notForDiets?: readonly string[];
-}
-
-interface Food extends Marked {
-  readonly state: 'solid' | 'liquid';
-  readonly per100: Values;
-  readonly measures: ReadonlyArray<{ readonly measureId?: string; readonly kind: string; readonly name?: string; readonly baseAmount: number }>;
-  readonly defaultMeasureId?: string | null;
-}
 
 interface Restrictions {
   readonly diet: string | null;
@@ -51,29 +31,9 @@ interface Item {
   readonly hasAllergen?: boolean;
 }
 
-const NONE: Values = { kcal: 0, proteinG: 0, carbsG: 0, fatG: 0 };
-
-/** Limit of the contract for a line of the card. */
-const MAX_LINE = 120;
-
-const tenth = (value: number): number => Math.round((value + Number.EPSILON) * 10) / 10;
-
-const combine = (values: Values, other: Values, by: (a: number, b: number) => number): Values => ({
-  kcal: tenth(by(values.kcal, other.kcal)),
-  proteinG: tenth(by(values.proteinG, other.proteinG)),
-  carbsG: tenth(by(values.carbsG, other.carbsG)),
-  fatG: tenth(by(values.fatG, other.fatG)),
-});
-
-/** As the service does when it logs the item. */
-const times = (values: Values, factor: number): Values => combine(values, NONE, (value) => value * factor);
-
 const kcalOf = ({ kcal }: Values, { locale }: ToolContext): string => `${numberLabel(Math.round(kcal), locale)} kcal`;
 
-const totalOf = (values: Values, context: ToolContext): string => {
-  const grams = (value: number): string => numberLabel(Math.round(value), context.locale);
-  return joined(kcalOf(values, context), textOf('recipes.macroLine', context.locale, { protein: grams(values.proteinG), carbs: grams(values.carbsG), fat: grams(values.fatG) }));
-};
+const totalOf = (values: Values, context: ToolContext): string => joined(kcalOf(values, context), macrosOf(values, context.locale));
 
 /** The mark says why to look at the item: what it may do to the person comes before how it was measured. */
 const flagOf = (marked: Marked, { diet, excludedAllergens }: Restrictions, isDefault: boolean): { readonly hasAllergen: boolean; readonly flag: Pick<Item['shown'], 'flag'> } => {
@@ -83,38 +43,13 @@ const flagOf = (marked: Marked, { diet, excludedAllergens }: Restrictions, isDef
   return { hasAllergen, flag: isRestricted || isDefault ? { flag } : {} };
 };
 
-const measureOf = ({ state, measures }: Food, measureId: string): { readonly name: string; readonly baseAmount: number } | undefined => {
-  const own = measures.find((each) => each.measureId === measureId);
-  if (own) return { name: own.name ?? own.kind, baseAmount: own.baseAmount };
-  const universal = UNIVERSAL_PORTIONS[measureId];
-  return universal?.unit === (state === 'liquid' ? 'mL' : 'g') ? { name: measureId, baseAmount: universal.baseAmount } : undefined;
-};
-
 const foodItem = async (read: Read, { foodId, measureId, quantity }: Asked, restrictions: Restrictions, context: ToolContext): Promise<Item | Refusal> => {
   if (!foodId) return invalid('An item of the kind "food" needs its foodId.');
-  if (measureId && quantity === undefined) return invalid('With a measure, the quantity is needed. Without both, the default measure of the food is used.');
-  const food = await read<Food>('nutrition', 'GetFood', { foodId });
-  const { locale } = context;
-  const plain = food.state === 'liquid' ? 'milliliter' : 'gram';
-  const standard = food.defaultMeasureId;
-  if (!measureId && !standard && quantity !== undefined) return invalid(`${JSON.stringify(food.name)} has no default measure: say in which one the quantity is.`);
-  // Without a default measure of its own, it is 100 g or mL (RN-ALI-ALIMENTO-013).
-  const [chosen, amount] = [measureId ?? standard ?? plain, quantity ?? (standard ? 1 : 100)];
-  const measure = measureOf(food, chosen);
-  if (!measure) {
-    const known = [...food.measures.flatMap((each) => (each.measureId ? [each.measureId] : [])), plain];
-    return invalid(`${JSON.stringify(food.name)} does not have this measure. The ones it has: ${known.join(', ')}.`);
-  }
-  const base = amount * measure.baseAmount;
-  const values = times(food.per100, base / 100);
-  const portion = portionLabel(amount, measure.name, locale);
+  const measured = await measuredFood(read, { foodId, ...(measureId ? { measureId } : {}), ...(quantity === undefined ? {} : { quantity }) }, context);
+  if (isRefusal(measured)) return measured;
+  const { food, portion, values, chosen } = measured;
   const { flag, hasAllergen } = flagOf(food, restrictions, quantity === undefined);
-  return {
-    shown: { title: food.name, detail: joined(chosen === plain ? portion : `${portion} (${numberLabel(base, locale)} ${food.state === 'liquid' ? 'mL' : 'g'})`, kcalOf(values, context)), ...flag },
-    values,
-    logged: { kind: 'food', foodId, measureId: chosen, quantity: amount },
-    hasAllergen,
-  };
+  return { shown: { title: food.name, detail: joined(portion, kcalOf(values, context)), ...flag }, values, logged: { kind: 'food', foodId, ...chosen }, hasAllergen };
 };
 
 const recipeItem = async (read: Read, { recipeId, quantity }: Asked, restrictions: Restrictions, context: ToolContext): Promise<Item | Refusal> => {
@@ -183,8 +118,8 @@ export const proposeMealLog: DescribeProposal = async (args, context, read) => {
       title: mealLabel(meal, locale),
       subtitle: date === today ? textOf('progress.today', locale, { date: day }) : day,
       ...whose,
-      items: items.map(({ shown }) => ({ ...shown, title: shown.title.slice(0, MAX_LINE) })),
-      ...(items.some(({ values }) => values) ? { total: totalOf(items.reduce((sum, { values = NONE }) => combine(sum, values, (a, b) => a + b), NONE), context) } : {}),
+      items: items.map(({ shown }) => ({ ...shown, title: shown.title.slice(0, MAX_TITLE) })),
+      ...(items.some(({ values }) => values) ? { total: totalOf(items.reduce((sum, { values = NONE }) => plus(sum, values), NONE), context) } : {}),
       ...(items.some(({ hasAllergen }) => hasAllergen) ? { noticeKey: 'assistant.proposal.restrictionNotice', noticeEmphasis: true } : {}),
       saveEnabled,
     },

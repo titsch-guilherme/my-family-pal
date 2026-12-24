@@ -109,6 +109,8 @@ const KEYS = [
   'progress.deleteBody',
   'progress.deleteTitle',
   'progress.recordAnyMeasure',
+  'recipes.newRecipeTitle',
+  'recipes.perServingUnit',
   'recipes.deleteBodyPlain',
   'recipes.editTitle',
   'recipes.instructions',

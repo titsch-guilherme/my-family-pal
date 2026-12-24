@@ -1,7 +1,7 @@
 import { ConflictError, ForbiddenError } from '@mfp/service-kit/errors';
 import type { Conversation, Message, MessagePart } from '../domain/conversation.ts';
 import { NOTICES, notSaved, type NoticePart } from '../domain/notices.ts';
-import { executingUntil, filled, isExpired, withCard, type PendingAction, type PendingCommand } from '../domain/pending-action.ts';
+import { executingUntil, filled, isExpired, withCard, type PendingAction, type PendingCommand, type ProposalContent, type ProposalLink, type SavedLink } from '../domain/pending-action.ts';
 import { actionIdOf, entryOf, type ActionEntry } from '../domain/action-record.ts';
 import type { ActionLog } from '../ports/action-log.ts';
 import type { Alert } from '../ports/alert.ts';
@@ -31,6 +31,10 @@ const decidedAs = ({ proposal }: PendingAction, confirmed: boolean): 'confirmed'
   if (proposal) return confirmed ? 'saved' : 'discarded';
   return confirmed ? 'confirmed' : 'cancelled';
 };
+
+const NOT_SAVED: Readonly<Record<ProposalContent['kind'], NoticePart>> = { workout_plan: NOTICES.planNotSaved, meal_log: NOTICES.mealNotLogged, recipe: NOTICES.recipeNotSaved };
+
+const linkOf = (link: ProposalLink, created: readonly string[]): SavedLink => ('createdBy' in link ? { destination: link.destination, entityId: String(created[link.createdBy]) } : link);
 
 /** What stayed made and what did not, one by one. */
 const unfinished = ({ pendingActionId, steps }: PendingAction, made: ReadonlySet<number>, failure: ToolOutcome['state']): MessagePart[] => {
@@ -67,7 +71,7 @@ export const resolvePendingActionHandler = ({ members, conversations, commands, 
   /** A proposal that was not saved is there for another touch: nothing was changed (ADR-0054 §5). */
   const waitAgain = async (userId: string, action: PendingAction, { message, updatedAt }: Shown, failure: ToolOutcome['state'], undone: boolean): Promise<void> => {
     const { pendingActionId, proposal, undoneTimes = 0 } = action;
-    const notice = failure === 'denied' ? NOTICES.permission : proposal?.kind === 'workout_plan' ? NOTICES.planNotSaved : NOTICES.mealNotLogged;
+    const notice = failure === 'denied' || !proposal ? NOTICES.permission : NOT_SAVED[proposal.kind];
     const again = withCard(message, pendingActionId, { state: 'pending' });
     // Said once, however many times it fails.
     const parts = [...again.parts.filter(({ type, messageKey }) => type !== 'notice' || messageKey !== notice.messageKey), notice];
@@ -113,7 +117,7 @@ export const resolvePendingActionHandler = ({ members, conversations, commands, 
     // Before the action is closed: when this fails, a later touch goes on, and completes the record with the same keys.
     await Promise.all(entries.map((entry, index) => record(actionIdOf(pendingActionId, index), entry)));
     if (!failure) {
-      const saved = proposal ? withCard(message, pendingActionId, { state: 'saved', link: proposal.link }) : message;
+      const saved = proposal ? withCard(message, pendingActionId, { state: 'saved', link: linkOf(proposal.link, created) }) : message;
       await conversations.finishAction(userId, { ...action, state: 'done' }, { ...saved, parts: [...saved.parts, ...notices] });
       return { state: decidedAs(action, true) };
     }
