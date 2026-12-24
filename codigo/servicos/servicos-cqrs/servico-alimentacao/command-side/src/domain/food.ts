@@ -3,6 +3,7 @@
 // restrictions catalog. The base catalog is read-only reference data kept by operators (RN-ALI-ALIMENTO-001).
 
 import { DomainError } from '@mfp/service-kit/errors';
+import { stable } from './stable-json.ts';
 import { ALLERGENS, CATEGORIES, DIETS, ENERGY_FACTORS, OPTIONAL_NUTRIENTS, UNIVERSAL_MEASURES } from './reference-data.ts';
 
 export type FoodState = 'solid' | 'liquid';
@@ -312,6 +313,16 @@ export interface FoodChanges {
   readonly measures?: ReadonlyArray<MeasureInput> | undefined;
 }
 
+/**
+ * The base catalog keeps two decimals (0.38 g of fat) and the forms send one (0.4): values that only differ by that
+ * rounding are the ones already stored, so they stay as they are and do not count as an edit (RN-ALI-ALIMENTO-017).
+ */
+function changedPer100(stored: Macros, values: Macros): Macros {
+  const next = checkPer100(values);
+  const same = (['kcal', 'proteinG', 'carbsG', 'fatG'] as const).every((k) => next[k] === round1(stored[k]));
+  return same ? stored : next;
+}
+
 /** CMD-UpdateFood (RF-ALI-ALIMENTO-006): any edit drops the base item's seal (RN-ALI-ALIMENTO-017). */
 export function updateFamilyFood(food: FamilyFood, changes: FoodChanges, now: Date, nextId: () => string): FamilyFood {
   const measures = changes.measures === undefined ? food.measures : checkMeasures(changes.measures, nextId);
@@ -321,7 +332,7 @@ export function updateFamilyFood(food: FamilyFood, changes: FoodChanges, now: Da
     name: changes.name === undefined ? food.name : cleanText(changes.name, NAME_MAX, 'invalid-food-name', 'The food name'),
     brand: changes.brand === undefined ? food.brand : changes.brand === null ? null : cleanText(changes.brand, BRAND_MAX, 'invalid-brand', 'The brand'),
     category: changes.category === undefined ? food.category : checkCategory(changes.category),
-    per100: changes.values === undefined ? food.per100 : checkPer100(changes.values),
+    per100: changes.values === undefined ? food.per100 : changedPer100(food.per100, changes.values),
     nutrientsPer100: changes.nutrients === undefined ? food.nutrientsPer100 : checkNutrients(changes.nutrients),
     measures,
     defaultMeasureId: keepsDefault ? food.defaultMeasureId : ((measures.find((m) => m.kind === 'serving') ?? measures[0])?.measureId ?? null),
@@ -330,7 +341,8 @@ export function updateFamilyFood(food: FamilyFood, changes: FoodChanges, now: Da
     version: food.version + 1,
   };
   // Nothing changed: the seal stays and nothing is written (cr01 ALI-004; RN-ALI-ALIMENTO-017 drops it on a real edit).
-  const content = (f: FamilyFood) => JSON.stringify([f.name, f.brand, f.category, f.per100, f.nutrientsPer100, f.measures, f.defaultMeasureId]);
+  // Compared by stable JSON: the stored food comes back from DynamoDB with its keys in any order.
+  const content = (f: FamilyFood) => stable([f.name, f.brand, f.category, f.per100, f.nutrientsPer100, f.measures, f.defaultMeasureId]);
   return content(next) === content(food) ? food : next;
 }
 

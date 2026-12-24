@@ -18,6 +18,9 @@ export const PT_BR = {
     nutrition: 'Alimentação',
     diary: 'Diário',
   },
+  shell: {
+    loadingModule: (module: string) => `Carregando ${module}…`,
+  },
   foods: {
     skeletonBody: 'Catálogo de alimentos e macros por membro. (esqueleto)',
     empty: 'Nenhum alimento cadastrado',
@@ -422,6 +425,9 @@ export const EN_US: Texts = {
     foods: 'Foods',
     nutrition: 'Nutrition',
     diary: 'Diary',
+  },
+  shell: {
+    loadingModule: (module: string) => `Loading ${module}…`,
   },
   foods: {
     skeletonBody: 'Food catalog and macros per member. (skeleton)',
