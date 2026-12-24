@@ -41425,8 +41425,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "50db07707",
-      "comparado_em": "2026-12-24T19:27:21"
+      "sha": "e5b80cd1f",
+      "comparado_em": "2026-12-24T21:13:38"
     },
     {
       "arquivo": "web-adicionar-alimento-busca-expanded-escuro.png",
@@ -41471,8 +41471,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "50db07707",
-      "comparado_em": "2026-12-24T19:27:22"
+      "sha": "e5b80cd1f",
+      "comparado_em": "2026-12-24T21:13:40"
     },
     {
       "arquivo": "web-adicionar-alimento-busca-large-escuro.png",
@@ -41517,8 +41517,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "50db07707",
-      "comparado_em": "2026-12-24T19:27:24"
+      "sha": "e5b80cd1f",
+      "comparado_em": "2026-12-24T21:13:41"
     },
     {
       "arquivo": "web-adicionar-alimento-busca-medium-escuro.png",
@@ -41563,8 +41563,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "50db07707",
-      "comparado_em": "2026-12-24T19:27:25"
+      "sha": "e5b80cd1f",
+      "comparado_em": "2026-12-24T21:13:43"
     },
     {
       "arquivo": "web-adicionar-alimento-cadastrar-compact.png",
@@ -41586,8 +41586,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "50db07707",
-      "comparado_em": "2026-12-24T19:27:26"
+      "sha": "e5b80cd1f",
+      "comparado_em": "2026-12-24T21:13:44"
     },
     {
       "arquivo": "web-adicionar-alimento-cadastrar-expanded.png",
@@ -41609,8 +41609,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "50db07707",
-      "comparado_em": "2026-12-24T19:27:28"
+      "sha": "e5b80cd1f",
+      "comparado_em": "2026-12-24T21:13:45"
     },
     {
       "arquivo": "web-adicionar-alimento-cadastrar-large.png",
@@ -41632,8 +41632,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "50db07707",
-      "comparado_em": "2026-12-24T19:27:29"
+      "sha": "e5b80cd1f",
+      "comparado_em": "2026-12-24T21:13:47"
     },
     {
       "arquivo": "web-adicionar-alimento-cadastrar-medium.png",
@@ -41655,8 +41655,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "50db07707",
-      "comparado_em": "2026-12-24T19:27:31"
+      "sha": "e5b80cd1f",
+      "comparado_em": "2026-12-24T21:13:48"
     },
     {
       "arquivo": "web-adicionar-alimento-calorias-rapidas-compact.png",
@@ -41770,8 +41770,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "50db07707",
-      "comparado_em": "2026-12-24T19:27:37"
+      "sha": "e5b80cd1f",
+      "comparado_em": "2026-12-24T21:13:49"
     },
     {
       "arquivo": "web-adicionar-alimento-codigo-invalido-expanded.png",
@@ -41793,8 +41793,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "50db07707",
-      "comparado_em": "2026-12-24T19:27:39"
+      "sha": "e5b80cd1f",
+      "comparado_em": "2026-12-24T21:13:51"
     },
     {
       "arquivo": "web-adicionar-alimento-codigo-invalido-large.png",
@@ -41816,8 +41816,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "50db07707",
-      "comparado_em": "2026-12-24T19:27:40"
+      "sha": "e5b80cd1f",
+      "comparado_em": "2026-12-24T21:13:52"
     },
     {
       "arquivo": "web-adicionar-alimento-codigo-invalido-medium.png",
@@ -41839,8 +41839,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "50db07707",
-      "comparado_em": "2026-12-24T19:27:41"
+      "sha": "e5b80cd1f",
+      "comparado_em": "2026-12-24T21:13:54"
     },
     {
       "arquivo": "web-adicionar-alimento-descartar-compact.png",
@@ -41954,8 +41954,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "3b638c1f4",
-      "comparado_em": "2026-12-24T17:23:36"
+      "sha": "e5b80cd1f",
+      "comparado_em": "2026-12-24T21:13:55"
     },
     {
       "arquivo": "web-adicionar-alimento-detalhe-expanded.png",
@@ -41977,8 +41977,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "3b638c1f4",
-      "comparado_em": "2026-12-24T17:23:38"
+      "sha": "e5b80cd1f",
+      "comparado_em": "2026-12-24T21:13:57"
     },
     {
       "arquivo": "web-adicionar-alimento-detalhe-large.png",
@@ -41994,14 +41994,14 @@
       "ssim": 0.9537,
       "layout": 0.9924,
       "cor": 0.9966,
-      "conteudo": 0.2921,
+      "conteudo": 0.2922,
       "aderencia": 0.9739,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "3b638c1f4",
-      "comparado_em": "2026-12-24T17:23:39"
+      "sha": "e5b80cd1f",
+      "comparado_em": "2026-12-24T21:13:58"
     },
     {
       "arquivo": "web-adicionar-alimento-detalhe-medium.png",
@@ -42016,15 +42016,15 @@
       "diff_img": "diff-web-adicionar-alimento-detalhe-medium.png",
       "ssim": 0.9719,
       "layout": 1,
-      "cor": 0.9951,
+      "cor": 0.9952,
       "conteudo": 0.4888,
       "aderencia": 0.985,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "3b638c1f4",
-      "comparado_em": "2026-12-24T17:23:41"
+      "sha": "e5b80cd1f",
+      "comparado_em": "2026-12-24T21:13:59"
     },
     {
       "arquivo": "web-adicionar-alimento-digitar-codigo-compact.png",
@@ -42046,8 +42046,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "50db07707",
-      "comparado_em": "2026-12-24T19:27:54"
+      "sha": "e5b80cd1f",
+      "comparado_em": "2026-12-24T21:14:01"
     },
     {
       "arquivo": "web-adicionar-alimento-digitar-codigo-expanded.png",
@@ -42069,8 +42069,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "50db07707",
-      "comparado_em": "2026-12-24T19:27:55"
+      "sha": "e5b80cd1f",
+      "comparado_em": "2026-12-24T21:14:02"
     },
     {
       "arquivo": "web-adicionar-alimento-digitar-codigo-large.png",
@@ -42092,8 +42092,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "50db07707",
-      "comparado_em": "2026-12-24T19:27:57"
+      "sha": "e5b80cd1f",
+      "comparado_em": "2026-12-24T21:14:04"
     },
     {
       "arquivo": "web-adicionar-alimento-digitar-codigo-medium.png",
@@ -42115,8 +42115,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "50db07707",
-      "comparado_em": "2026-12-24T19:27:58"
+      "sha": "e5b80cd1f",
+      "comparado_em": "2026-12-24T21:14:05"
     },
     {
       "arquivo": "web-adicionar-alimento-escolhidos-compact.png",
@@ -42322,8 +42322,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "50db07707",
-      "comparado_em": "2026-12-24T19:28:10"
+      "sha": "e5b80cd1f",
+      "comparado_em": "2026-12-24T21:14:06"
     },
     {
       "arquivo": "web-adicionar-alimento-liquido-expanded.png",
@@ -42345,8 +42345,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "50db07707",
-      "comparado_em": "2026-12-24T19:28:12"
+      "sha": "e5b80cd1f",
+      "comparado_em": "2026-12-24T21:14:08"
     },
     {
       "arquivo": "web-adicionar-alimento-liquido-large.png",
@@ -42368,8 +42368,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "50db07707",
-      "comparado_em": "2026-12-24T19:28:13"
+      "sha": "e5b80cd1f",
+      "comparado_em": "2026-12-24T21:14:09"
     },
     {
       "arquivo": "web-adicionar-alimento-liquido-medium.png",
@@ -42391,8 +42391,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "50db07707",
-      "comparado_em": "2026-12-24T19:28:15"
+      "sha": "e5b80cd1f",
+      "comparado_em": "2026-12-24T21:14:10"
     },
     {
       "arquivo": "web-adicionar-alimento-nao-encontrado-compact.png",
@@ -42414,8 +42414,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "50db07707",
-      "comparado_em": "2026-12-24T19:28:16"
+      "sha": "e5b80cd1f",
+      "comparado_em": "2026-12-24T21:14:12"
     },
     {
       "arquivo": "web-adicionar-alimento-nao-encontrado-expanded.png",
@@ -42437,8 +42437,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "50db07707",
-      "comparado_em": "2026-12-24T19:28:17"
+      "sha": "e5b80cd1f",
+      "comparado_em": "2026-12-24T21:14:13"
     },
     {
       "arquivo": "web-adicionar-alimento-nao-encontrado-large.png",
@@ -42460,8 +42460,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "50db07707",
-      "comparado_em": "2026-12-24T19:28:19"
+      "sha": "e5b80cd1f",
+      "comparado_em": "2026-12-24T21:14:15"
     },
     {
       "arquivo": "web-adicionar-alimento-nao-encontrado-medium.png",
@@ -42483,8 +42483,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "50db07707",
-      "comparado_em": "2026-12-24T19:28:20"
+      "sha": "e5b80cd1f",
+      "comparado_em": "2026-12-24T21:14:16"
     },
     {
       "arquivo": "web-adicionar-alimento-receita-compact.png",
@@ -42713,8 +42713,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "50db07707",
-      "comparado_em": "2026-12-24T19:28:33"
+      "sha": "e5b80cd1f",
+      "comparado_em": "2026-12-24T21:14:17"
     },
     {
       "arquivo": "web-adicionar-alimento-resultados-expanded-escuro.png",
@@ -42759,8 +42759,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "50db07707",
-      "comparado_em": "2026-12-24T19:28:34"
+      "sha": "e5b80cd1f",
+      "comparado_em": "2026-12-24T21:14:19"
     },
     {
       "arquivo": "web-adicionar-alimento-resultados-large-escuro.png",
@@ -42805,8 +42805,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "50db07707",
-      "comparado_em": "2026-12-24T19:28:35"
+      "sha": "e5b80cd1f",
+      "comparado_em": "2026-12-24T21:14:20"
     },
     {
       "arquivo": "web-adicionar-alimento-resultados-medium-escuro.png",
@@ -42851,8 +42851,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "50db07707",
-      "comparado_em": "2026-12-24T19:28:37"
+      "sha": "e5b80cd1f",
+      "comparado_em": "2026-12-24T21:14:21"
     },
     {
       "arquivo": "web-adicionar-alimento-sem-resultado-compact-escuro.png",
@@ -42897,8 +42897,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "50db07707",
-      "comparado_em": "2026-12-24T19:28:38"
+      "sha": "e5b80cd1f",
+      "comparado_em": "2026-12-24T21:14:23"
     },
     {
       "arquivo": "web-adicionar-alimento-sem-resultado-expanded-escuro.png",
@@ -42943,8 +42943,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "50db07707",
-      "comparado_em": "2026-12-24T19:28:40"
+      "sha": "e5b80cd1f",
+      "comparado_em": "2026-12-24T21:14:24"
     },
     {
       "arquivo": "web-adicionar-alimento-sem-resultado-large-escuro.png",
@@ -42989,8 +42989,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "50db07707",
-      "comparado_em": "2026-12-24T19:28:41"
+      "sha": "e5b80cd1f",
+      "comparado_em": "2026-12-24T21:14:26"
     },
     {
       "arquivo": "web-adicionar-alimento-sem-resultado-medium-escuro.png",
@@ -43035,8 +43035,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "50db07707",
-      "comparado_em": "2026-12-24T19:28:42"
+      "sha": "e5b80cd1f",
+      "comparado_em": "2026-12-24T21:14:27"
     },
     {
       "arquivo": "web-alimentos-acoes-compact.png",
@@ -43058,8 +43058,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "cd9fb5cd2",
-      "comparado_em": "2026-12-24T19:06:57"
+      "sha": "e5b80cd1f",
+      "comparado_em": "2026-12-24T21:14:28"
     },
     {
       "arquivo": "web-alimentos-acoes-expanded.png",
@@ -43081,8 +43081,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "cd9fb5cd2",
-      "comparado_em": "2026-12-24T19:06:58"
+      "sha": "e5b80cd1f",
+      "comparado_em": "2026-12-24T21:14:30"
     },
     {
       "arquivo": "web-alimentos-acoes-large.png",
@@ -43104,8 +43104,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "cd9fb5cd2",
-      "comparado_em": "2026-12-24T19:07:00"
+      "sha": "e5b80cd1f",
+      "comparado_em": "2026-12-24T21:14:31"
     },
     {
       "arquivo": "web-alimentos-acoes-medium.png",
@@ -43127,8 +43127,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "cd9fb5cd2",
-      "comparado_em": "2026-12-24T19:07:01"
+      "sha": "e5b80cd1f",
+      "comparado_em": "2026-12-24T21:14:33"
     },
     {
       "arquivo": "web-alimentos-adicionado-compact.png",
@@ -43150,8 +43150,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "50db07707",
-      "comparado_em": "2026-12-24T19:28:49"
+      "sha": "e5b80cd1f",
+      "comparado_em": "2026-12-24T21:14:34"
     },
     {
       "arquivo": "web-alimentos-adicionado-expanded.png",
@@ -43173,8 +43173,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "50db07707",
-      "comparado_em": "2026-12-24T19:28:50"
+      "sha": "e5b80cd1f",
+      "comparado_em": "2026-12-24T21:14:35"
     },
     {
       "arquivo": "web-alimentos-adicionado-large.png",
@@ -43196,8 +43196,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "50db07707",
-      "comparado_em": "2026-12-24T19:28:52"
+      "sha": "e5b80cd1f",
+      "comparado_em": "2026-12-24T21:14:37"
     },
     {
       "arquivo": "web-alimentos-adicionado-medium.png",
@@ -43219,8 +43219,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "50db07707",
-      "comparado_em": "2026-12-24T19:28:53"
+      "sha": "e5b80cd1f",
+      "comparado_em": "2026-12-24T21:14:38"
     },
     {
       "arquivo": "web-alimentos-alergenos-compact.png",
@@ -43334,8 +43334,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "3b638c1f4",
-      "comparado_em": "2026-12-24T17:23:47"
+      "sha": "e5b80cd1f",
+      "comparado_em": "2026-12-24T21:14:40"
     },
     {
       "arquivo": "web-alimentos-criar-composto-compact.png",
@@ -43357,8 +43357,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "cd9fb5cd2",
-      "comparado_em": "2026-12-24T19:07:03"
+      "sha": "e5b80cd1f",
+      "comparado_em": "2026-12-24T21:14:41"
     },
     {
       "arquivo": "web-alimentos-criar-composto-expanded.png",
@@ -43380,8 +43380,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "cd9fb5cd2",
-      "comparado_em": "2026-12-24T19:07:04"
+      "sha": "e5b80cd1f",
+      "comparado_em": "2026-12-24T21:14:42"
     },
     {
       "arquivo": "web-alimentos-criar-composto-large.png",
@@ -43403,8 +43403,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "cd9fb5cd2",
-      "comparado_em": "2026-12-24T19:07:06"
+      "sha": "e5b80cd1f",
+      "comparado_em": "2026-12-24T21:14:44"
     },
     {
       "arquivo": "web-alimentos-criar-composto-medium.png",
@@ -43426,8 +43426,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "cd9fb5cd2",
-      "comparado_em": "2026-12-24T19:07:07"
+      "sha": "e5b80cd1f",
+      "comparado_em": "2026-12-24T21:14:45"
     },
     {
       "arquivo": "web-alimentos-criar-erro-compact.png",
@@ -43449,8 +43449,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "3b638c1f4",
-      "comparado_em": "2026-12-24T17:23:54"
+      "sha": "e5b80cd1f",
+      "comparado_em": "2026-12-24T21:14:47"
     },
     {
       "arquivo": "web-alimentos-criar-erro-expanded.png",
@@ -43472,8 +43472,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "3b638c1f4",
-      "comparado_em": "2026-12-24T17:23:56"
+      "sha": "e5b80cd1f",
+      "comparado_em": "2026-12-24T21:14:48"
     },
     {
       "arquivo": "web-alimentos-criar-erro-large.png",
@@ -43489,14 +43489,14 @@
       "ssim": 0.9835,
       "layout": 1,
       "cor": 0.9985,
-      "conteudo": 0.3761,
-      "aderencia": 0.9914,
+      "conteudo": 0.3762,
+      "aderencia": 0.9915,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "3b638c1f4",
-      "comparado_em": "2026-12-24T17:23:57"
+      "sha": "e5b80cd1f",
+      "comparado_em": "2026-12-24T21:14:49"
     },
     {
       "arquivo": "web-alimentos-criar-erro-medium.png",
@@ -43509,7 +43509,7 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Alimentos/Alimentos.dc.html",
       "prototipo_img": "proto-Alimentos-criarErro-medium-light-web.png",
       "diff_img": "diff-web-alimentos-criar-erro-medium.png",
-      "ssim": 0.9781,
+      "ssim": 0.9782,
       "layout": 1,
       "cor": 0.9979,
       "conteudo": 0.6128,
@@ -43518,8 +43518,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "3b638c1f4",
-      "comparado_em": "2026-12-24T17:23:58"
+      "sha": "e5b80cd1f",
+      "comparado_em": "2026-12-24T21:14:51"
     },
     {
       "arquivo": "web-alimentos-criar-expanded.png",
@@ -43541,8 +43541,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "3b638c1f4",
-      "comparado_em": "2026-12-24T17:24:00"
+      "sha": "e5b80cd1f",
+      "comparado_em": "2026-12-24T21:14:52"
     },
     {
       "arquivo": "web-alimentos-criar-large.png",
@@ -43557,15 +43557,15 @@
       "diff_img": "diff-web-alimentos-criar-large.png",
       "ssim": 0.9832,
       "layout": 1,
-      "cor": 0.9984,
-      "conteudo": 0.3661,
+      "cor": 0.9985,
+      "conteudo": 0.3662,
       "aderencia": 0.9913,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "3b638c1f4",
-      "comparado_em": "2026-12-24T17:24:01"
+      "sha": "e5b80cd1f",
+      "comparado_em": "2026-12-24T21:14:54"
     },
     {
       "arquivo": "web-alimentos-criar-medium.png",
@@ -43587,8 +43587,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "3b638c1f4",
-      "comparado_em": "2026-12-24T17:24:02"
+      "sha": "e5b80cd1f",
+      "comparado_em": "2026-12-24T21:14:55"
     },
     {
       "arquivo": "web-alimentos-criar-porcao-compact.png",
@@ -43603,15 +43603,15 @@
       "diff_img": "diff-web-alimentos-criar-porcao-compact.png",
       "ssim": 0.9996,
       "layout": 1,
-      "cor": 0.9971,
+      "cor": 0.9972,
       "conteudo": 0.7017,
-      "aderencia": 0.9992,
+      "aderencia": 0.9993,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "3b638c1f4",
-      "comparado_em": "2026-12-24T17:24:04"
+      "sha": "e5b80cd1f",
+      "comparado_em": "2026-12-24T21:14:56"
     },
     {
       "arquivo": "web-alimentos-criar-porcao-expanded.png",
@@ -43633,8 +43633,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "3b638c1f4",
-      "comparado_em": "2026-12-24T17:24:05"
+      "sha": "e5b80cd1f",
+      "comparado_em": "2026-12-24T21:14:58"
     },
     {
       "arquivo": "web-alimentos-criar-porcao-large.png",
@@ -43656,8 +43656,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "3b638c1f4",
-      "comparado_em": "2026-12-24T17:24:07"
+      "sha": "e5b80cd1f",
+      "comparado_em": "2026-12-24T21:14:59"
     },
     {
       "arquivo": "web-alimentos-criar-porcao-medium.png",
@@ -43672,15 +43672,15 @@
       "diff_img": "diff-web-alimentos-criar-porcao-medium.png",
       "ssim": 0.9963,
       "layout": 1,
-      "cor": 0.9976,
-      "conteudo": 0.5215,
+      "cor": 0.9975,
+      "conteudo": 0.5217,
       "aderencia": 0.9977,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "3b638c1f4",
-      "comparado_em": "2026-12-24T17:24:08"
+      "sha": "e5b80cd1f",
+      "comparado_em": "2026-12-24T21:15:01"
     },
     {
       "arquivo": "web-alimentos-detalhe-base-compact.png",
@@ -43702,8 +43702,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "cd9fb5cd2",
-      "comparado_em": "2026-12-24T19:07:08"
+      "sha": "e5b80cd1f",
+      "comparado_em": "2026-12-24T21:15:02"
     },
     {
       "arquivo": "web-alimentos-detalhe-base-expanded.png",
@@ -43725,8 +43725,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "cd9fb5cd2",
-      "comparado_em": "2026-12-24T19:07:10"
+      "sha": "e5b80cd1f",
+      "comparado_em": "2026-12-24T21:15:03"
     },
     {
       "arquivo": "web-alimentos-detalhe-base-large.png",
@@ -43748,8 +43748,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "cd9fb5cd2",
-      "comparado_em": "2026-12-24T19:07:11"
+      "sha": "e5b80cd1f",
+      "comparado_em": "2026-12-24T21:15:05"
     },
     {
       "arquivo": "web-alimentos-detalhe-base-medium.png",
@@ -43771,8 +43771,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "cd9fb5cd2",
-      "comparado_em": "2026-12-24T19:07:13"
+      "sha": "e5b80cd1f",
+      "comparado_em": "2026-12-24T21:15:06"
     },
     {
       "arquivo": "web-alimentos-detalhe-dependente-compact.png",
@@ -43794,8 +43794,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "3b638c1f4",
-      "comparado_em": "2026-12-24T17:24:15"
+      "sha": "e5b80cd1f",
+      "comparado_em": "2026-12-24T21:15:08"
     },
     {
       "arquivo": "web-alimentos-detalhe-dependente-expanded.png",
@@ -43817,8 +43817,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "3b638c1f4",
-      "comparado_em": "2026-12-24T17:24:16"
+      "sha": "e5b80cd1f",
+      "comparado_em": "2026-12-24T21:15:09"
     },
     {
       "arquivo": "web-alimentos-detalhe-dependente-large.png",
@@ -43834,14 +43834,14 @@
       "ssim": 0.9999,
       "layout": 1,
       "cor": 0.9999,
-      "conteudo": 0.2471,
+      "conteudo": 0.2472,
       "aderencia": 0.9999,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "3b638c1f4",
-      "comparado_em": "2026-12-24T17:24:17"
+      "sha": "e5b80cd1f",
+      "comparado_em": "2026-12-24T21:15:10"
     },
     {
       "arquivo": "web-alimentos-detalhe-dependente-medium.png",
@@ -43856,15 +43856,15 @@
       "diff_img": "diff-web-alimentos-detalhe-dependente-medium.png",
       "ssim": 0.9998,
       "layout": 1,
-      "cor": 1,
+      "cor": 0.9999,
       "conteudo": 0.4113,
       "aderencia": 0.9999,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "3b638c1f4",
-      "comparado_em": "2026-12-24T17:24:19"
+      "sha": "e5b80cd1f",
+      "comparado_em": "2026-12-24T21:15:12"
     },
     {
       "arquivo": "web-alimentos-detalhe-familia-compact.png",
@@ -43886,8 +43886,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "cd9fb5cd2",
-      "comparado_em": "2026-12-24T19:07:14"
+      "sha": "e5b80cd1f",
+      "comparado_em": "2026-12-24T21:15:13"
     },
     {
       "arquivo": "web-alimentos-detalhe-familia-expanded.png",
@@ -43909,8 +43909,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "cd9fb5cd2",
-      "comparado_em": "2026-12-24T19:07:16"
+      "sha": "e5b80cd1f",
+      "comparado_em": "2026-12-24T21:15:14"
     },
     {
       "arquivo": "web-alimentos-detalhe-familia-large.png",
@@ -43932,8 +43932,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "cd9fb5cd2",
-      "comparado_em": "2026-12-24T19:07:17"
+      "sha": "e5b80cd1f",
+      "comparado_em": "2026-12-24T21:15:16"
     },
     {
       "arquivo": "web-alimentos-detalhe-familia-medium.png",
@@ -43955,8 +43955,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "cd9fb5cd2",
-      "comparado_em": "2026-12-24T19:07:18"
+      "sha": "e5b80cd1f",
+      "comparado_em": "2026-12-24T21:15:17"
     },
     {
       "arquivo": "web-alimentos-detalhe-sem-alergenos-compact.png",
@@ -44070,8 +44070,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "50db07707",
-      "comparado_em": "2026-12-24T19:29:27"
+      "sha": "e5b80cd1f",
+      "comparado_em": "2026-12-24T21:15:19"
     },
     {
       "arquivo": "web-alimentos-excluir-expanded.png",
@@ -44093,8 +44093,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "50db07707",
-      "comparado_em": "2026-12-24T19:29:28"
+      "sha": "e5b80cd1f",
+      "comparado_em": "2026-12-24T21:15:20"
     },
     {
       "arquivo": "web-alimentos-excluir-large.png",
@@ -44116,8 +44116,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "50db07707",
-      "comparado_em": "2026-12-24T19:29:30"
+      "sha": "e5b80cd1f",
+      "comparado_em": "2026-12-24T21:15:21"
     },
     {
       "arquivo": "web-alimentos-excluir-medium.png",
@@ -44139,8 +44139,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "50db07707",
-      "comparado_em": "2026-12-24T19:29:31"
+      "sha": "e5b80cd1f",
+      "comparado_em": "2026-12-24T21:15:23"
     },
     {
       "arquivo": "web-alimentos-lista-compact-escuro.png",
@@ -44185,8 +44185,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "50db07707",
-      "comparado_em": "2026-12-24T19:29:32"
+      "sha": "e5b80cd1f",
+      "comparado_em": "2026-12-24T21:15:24"
     },
     {
       "arquivo": "web-alimentos-lista-expanded-escuro.png",
@@ -44231,8 +44231,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "50db07707",
-      "comparado_em": "2026-12-24T19:29:34"
+      "sha": "e5b80cd1f",
+      "comparado_em": "2026-12-24T21:15:26"
     },
     {
       "arquivo": "web-alimentos-lista-large-escuro.png",
@@ -44277,8 +44277,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "50db07707",
-      "comparado_em": "2026-12-24T19:29:35"
+      "sha": "e5b80cd1f",
+      "comparado_em": "2026-12-24T21:15:27"
     },
     {
       "arquivo": "web-alimentos-lista-medium-escuro.png",
@@ -44323,8 +44323,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "50db07707",
-      "comparado_em": "2026-12-24T19:29:37"
+      "sha": "e5b80cd1f",
+      "comparado_em": "2026-12-24T21:15:29"
     },
     {
       "arquivo": "web-alimentos-medidas-compact.png",
@@ -44346,8 +44346,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "50db07707",
-      "comparado_em": "2026-12-24T19:29:38"
+      "sha": "e5b80cd1f",
+      "comparado_em": "2026-12-24T21:15:30"
     },
     {
       "arquivo": "web-alimentos-medidas-expanded.png",
@@ -44369,8 +44369,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "50db07707",
-      "comparado_em": "2026-12-24T19:29:39"
+      "sha": "e5b80cd1f",
+      "comparado_em": "2026-12-24T21:15:31"
     },
     {
       "arquivo": "web-alimentos-medidas-large.png",
@@ -44392,8 +44392,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "50db07707",
-      "comparado_em": "2026-12-24T19:29:41"
+      "sha": "e5b80cd1f",
+      "comparado_em": "2026-12-24T21:15:33"
     },
     {
       "arquivo": "web-alimentos-medidas-medium.png",
@@ -44415,8 +44415,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "50db07707",
-      "comparado_em": "2026-12-24T19:29:42"
+      "sha": "e5b80cd1f",
+      "comparado_em": "2026-12-24T21:15:34"
     },
     {
       "arquivo": "web-alimentos-refeicoes-compact.png",
@@ -44438,8 +44438,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "cd9fb5cd2",
-      "comparado_em": "2026-12-24T19:07:20"
+      "sha": "e5b80cd1f",
+      "comparado_em": "2026-12-24T21:15:36"
     },
     {
       "arquivo": "web-alimentos-refeicoes-expanded.png",
@@ -44461,8 +44461,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "cd9fb5cd2",
-      "comparado_em": "2026-12-24T19:07:21"
+      "sha": "e5b80cd1f",
+      "comparado_em": "2026-12-24T21:15:37"
     },
     {
       "arquivo": "web-alimentos-refeicoes-large.png",
@@ -44484,8 +44484,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "cd9fb5cd2",
-      "comparado_em": "2026-12-24T19:07:23"
+      "sha": "e5b80cd1f",
+      "comparado_em": "2026-12-24T21:15:39"
     },
     {
       "arquivo": "web-alimentos-refeicoes-medium.png",
@@ -44507,8 +44507,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "cd9fb5cd2",
-      "comparado_em": "2026-12-24T19:07:24"
+      "sha": "e5b80cd1f",
+      "comparado_em": "2026-12-24T21:15:40"
     },
     {
       "arquivo": "web-alimentos-vazio-familia-compact-escuro.png",
@@ -44553,8 +44553,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "50db07707",
-      "comparado_em": "2026-12-24T19:29:49"
+      "sha": "e5b80cd1f",
+      "comparado_em": "2026-12-24T21:15:41"
     },
     {
       "arquivo": "web-alimentos-vazio-familia-expanded-escuro.png",
@@ -44599,8 +44599,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "50db07707",
-      "comparado_em": "2026-12-24T19:29:50"
+      "sha": "e5b80cd1f",
+      "comparado_em": "2026-12-24T21:15:43"
     },
     {
       "arquivo": "web-alimentos-vazio-familia-large-escuro.png",
@@ -44645,8 +44645,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "50db07707",
-      "comparado_em": "2026-12-24T19:29:52"
+      "sha": "e5b80cd1f",
+      "comparado_em": "2026-12-24T21:15:44"
     },
     {
       "arquivo": "web-alimentos-vazio-familia-medium-escuro.png",
@@ -44691,8 +44691,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "50db07707",
-      "comparado_em": "2026-12-24T19:29:53"
+      "sha": "e5b80cd1f",
+      "comparado_em": "2026-12-24T21:15:46"
     },
     {
       "arquivo": "web-cardapio-aprovado-compact.png",
@@ -52000,17 +52000,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Receitas/Receitas.dc.html",
       "prototipo_img": "proto-Receitas-acoes-compact-light-web.png",
       "diff_img": "diff-web-receitas-acoes-compact.png",
-      "ssim": 0.9998,
+      "ssim": 0.9997,
       "layout": 1,
-      "cor": 0.9998,
-      "conteudo": 0.5025,
-      "aderencia": 0.9998,
+      "cor": 0.9991,
+      "conteudo": 0.5035,
+      "aderencia": 0.9997,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "122f080c4",
-      "comparado_em": "2026-12-20T13:48:47"
+      "sha": "6b71d180c",
+      "comparado_em": "2026-12-24T20:08:17"
     },
     {
       "arquivo": "web-receitas-acoes-expanded.png",
@@ -52025,15 +52025,15 @@
       "diff_img": "diff-web-receitas-acoes-expanded.png",
       "ssim": 0.9876,
       "layout": 1,
-      "cor": 0.9965,
-      "conteudo": 0.3576,
+      "cor": 0.9964,
+      "conteudo": 0.3586,
       "aderencia": 0.9931,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "122f080c4",
-      "comparado_em": "2026-12-20T13:48:48"
+      "sha": "6b71d180c",
+      "comparado_em": "2026-12-24T20:08:19"
     },
     {
       "arquivo": "web-receitas-acoes-large.png",
@@ -52046,17 +52046,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Receitas/Receitas.dc.html",
       "prototipo_img": "proto-Receitas-acoes-large-light-web.png",
       "diff_img": "diff-web-receitas-acoes-large.png",
-      "ssim": 0.9853,
+      "ssim": 0.9851,
       "layout": 1,
       "cor": 0.9958,
-      "conteudo": 0.296,
-      "aderencia": 0.9918,
+      "conteudo": 0.2976,
+      "aderencia": 0.9917,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "122f080c4",
-      "comparado_em": "2026-12-20T13:48:49"
+      "sha": "6b71d180c",
+      "comparado_em": "2026-12-24T20:08:20"
     },
     {
       "arquivo": "web-receitas-acoes-medium.png",
@@ -52072,14 +52072,14 @@
       "ssim": 0.9959,
       "layout": 1,
       "cor": 0.9981,
-      "conteudo": 0.3994,
+      "conteudo": 0.399,
       "aderencia": 0.9976,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "122f080c4",
-      "comparado_em": "2026-12-20T13:48:50"
+      "sha": "6b71d180c",
+      "comparado_em": "2026-12-24T20:08:22"
     },
     {
       "arquivo": "web-receitas-criar-compact.png",
@@ -52092,17 +52092,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Receitas/Receitas.dc.html",
       "prototipo_img": "proto-Receitas-criar-compact-light-web.png",
       "diff_img": "diff-web-receitas-criar-compact.png",
-      "ssim": 0.9689,
+      "ssim": 0.9682,
       "layout": 1,
-      "cor": 0.9892,
-      "conteudo": 0.6279,
-      "aderencia": 0.9823,
+      "cor": 0.9891,
+      "conteudo": 0.6281,
+      "aderencia": 0.9819,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "122f080c4",
-      "comparado_em": "2026-12-20T13:48:51"
+      "sha": "e5b80cd1f",
+      "comparado_em": "2026-12-24T21:15:47"
     },
     {
       "arquivo": "web-receitas-criar-expanded.png",
@@ -52115,17 +52115,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Receitas/Receitas.dc.html",
       "prototipo_img": "proto-Receitas-criar-expanded-light-web.png",
       "diff_img": "diff-web-receitas-criar-expanded.png",
-      "ssim": 0.979,
+      "ssim": 0.9787,
       "layout": 1,
-      "cor": 0.9946,
+      "cor": 0.9947,
       "conteudo": 0.3769,
-      "aderencia": 0.9884,
+      "aderencia": 0.9883,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "122f080c4",
-      "comparado_em": "2026-12-20T13:48:53"
+      "sha": "e5b80cd1f",
+      "comparado_em": "2026-12-24T21:15:48"
     },
     {
       "arquivo": "web-receitas-criar-large.png",
@@ -52138,17 +52138,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Receitas/Receitas.dc.html",
       "prototipo_img": "proto-Receitas-criar-large-light-web.png",
       "diff_img": "diff-web-receitas-criar-large.png",
-      "ssim": 0.981,
+      "ssim": 0.9806,
       "layout": 1,
-      "cor": 0.9955,
-      "conteudo": 0.2767,
-      "aderencia": 0.9896,
+      "cor": 0.9956,
+      "conteudo": 0.2769,
+      "aderencia": 0.9894,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "122f080c4",
-      "comparado_em": "2026-12-20T13:48:54"
+      "sha": "e5b80cd1f",
+      "comparado_em": "2026-12-24T21:15:50"
     },
     {
       "arquivo": "web-receitas-criar-medium.png",
@@ -52161,17 +52161,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Receitas/Receitas.dc.html",
       "prototipo_img": "proto-Receitas-criar-medium-light-web.png",
       "diff_img": "diff-web-receitas-criar-medium.png",
-      "ssim": 0.9745,
+      "ssim": 0.9741,
       "layout": 1,
-      "cor": 0.9937,
-      "conteudo": 0.4646,
-      "aderencia": 0.986,
+      "cor": 0.9938,
+      "conteudo": 0.4639,
+      "aderencia": 0.9858,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "122f080c4",
-      "comparado_em": "2026-12-20T13:48:55"
+      "sha": "e5b80cd1f",
+      "comparado_em": "2026-12-24T21:15:51"
     },
     {
       "arquivo": "web-receitas-detalhe-compact.png",
@@ -52184,17 +52184,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Receitas/Receitas.dc.html",
       "prototipo_img": "proto-Receitas-detalhe-compact-light-web.png",
       "diff_img": "diff-web-receitas-detalhe-compact.png",
-      "ssim": 0.967,
+      "ssim": 0.966,
       "layout": 1,
-      "cor": 0.9887,
-      "conteudo": 0.6436,
-      "aderencia": 0.9812,
+      "cor": 0.9891,
+      "conteudo": 0.6446,
+      "aderencia": 0.9808,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "122f080c4",
-      "comparado_em": "2026-12-20T13:48:56"
+      "sha": "e5b80cd1f",
+      "comparado_em": "2026-12-24T21:15:53"
     },
     {
       "arquivo": "web-receitas-detalhe-expanded.png",
@@ -52209,15 +52209,15 @@
       "diff_img": "diff-web-receitas-detalhe-expanded.png",
       "ssim": 0.9785,
       "layout": 1,
-      "cor": 0.9945,
-      "conteudo": 0.3788,
-      "aderencia": 0.9881,
+      "cor": 0.9949,
+      "conteudo": 0.3794,
+      "aderencia": 0.9882,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "122f080c4",
-      "comparado_em": "2026-12-20T13:48:57"
+      "sha": "e5b80cd1f",
+      "comparado_em": "2026-12-24T21:15:54"
     },
     {
       "arquivo": "web-receitas-detalhe-large.png",
@@ -52230,17 +52230,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Receitas/Receitas.dc.html",
       "prototipo_img": "proto-Receitas-detalhe-large-light-web.png",
       "diff_img": "diff-web-receitas-detalhe-large.png",
-      "ssim": 0.9819,
+      "ssim": 0.9818,
       "layout": 1,
-      "cor": 0.9959,
-      "conteudo": 0.3113,
+      "cor": 0.9962,
+      "conteudo": 0.3118,
       "aderencia": 0.9901,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "122f080c4",
-      "comparado_em": "2026-12-20T13:48:59"
+      "sha": "e5b80cd1f",
+      "comparado_em": "2026-12-24T21:15:56"
     },
     {
       "arquivo": "web-receitas-detalhe-medium.png",
@@ -52253,17 +52253,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Receitas/Receitas.dc.html",
       "prototipo_img": "proto-Receitas-detalhe-medium-light-web.png",
       "diff_img": "diff-web-receitas-detalhe-medium.png",
-      "ssim": 0.9709,
+      "ssim": 0.9704,
       "layout": 1,
-      "cor": 0.9937,
-      "conteudo": 0.467,
-      "aderencia": 0.9842,
+      "cor": 0.994,
+      "conteudo": 0.4681,
+      "aderencia": 0.984,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "122f080c4",
-      "comparado_em": "2026-12-20T13:49:00"
+      "sha": "e5b80cd1f",
+      "comparado_em": "2026-12-24T21:15:57"
     },
     {
       "arquivo": "web-receitas-editar-compact.png",
@@ -52276,17 +52276,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Receitas/Receitas.dc.html",
       "prototipo_img": "proto-Receitas-editar-compact-light-web.png",
       "diff_img": "diff-web-receitas-editar-compact.png",
-      "ssim": 0.9694,
+      "ssim": 0.9698,
       "layout": 1,
       "cor": 0.9893,
-      "conteudo": 0.6305,
-      "aderencia": 0.9825,
+      "conteudo": 0.6297,
+      "aderencia": 0.9827,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "122f080c4",
-      "comparado_em": "2026-12-20T13:49:01"
+      "sha": "e5b80cd1f",
+      "comparado_em": "2026-12-24T21:15:58"
     },
     {
       "arquivo": "web-receitas-editar-expanded.png",
@@ -52299,17 +52299,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Receitas/Receitas.dc.html",
       "prototipo_img": "proto-Receitas-editar-expanded-light-web.png",
       "diff_img": "diff-web-receitas-editar-expanded.png",
-      "ssim": 0.9803,
+      "ssim": 0.9807,
       "layout": 1,
       "cor": 0.9953,
-      "conteudo": 0.4117,
-      "aderencia": 0.9892,
+      "conteudo": 0.4123,
+      "aderencia": 0.9894,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "122f080c4",
-      "comparado_em": "2026-12-20T13:49:02"
+      "sha": "e5b80cd1f",
+      "comparado_em": "2026-12-24T21:16:00"
     },
     {
       "arquivo": "web-receitas-editar-large.png",
@@ -52322,17 +52322,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Receitas/Receitas.dc.html",
       "prototipo_img": "proto-Receitas-editar-large-light-web.png",
       "diff_img": "diff-web-receitas-editar-large.png",
-      "ssim": 0.9799,
+      "ssim": 0.9802,
       "layout": 1,
       "cor": 0.9965,
-      "conteudo": 0.3458,
-      "aderencia": 0.9892,
+      "conteudo": 0.3465,
+      "aderencia": 0.9894,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "122f080c4",
-      "comparado_em": "2026-12-20T13:49:03"
+      "sha": "e5b80cd1f",
+      "comparado_em": "2026-12-24T21:16:01"
     },
     {
       "arquivo": "web-receitas-editar-medium.png",
@@ -52347,15 +52347,15 @@
       "diff_img": "diff-web-receitas-editar-medium.png",
       "ssim": 0.9789,
       "layout": 1,
-      "cor": 0.994,
-      "conteudo": 0.5129,
-      "aderencia": 0.9882,
+      "cor": 0.9941,
+      "conteudo": 0.5126,
+      "aderencia": 0.9883,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "122f080c4",
-      "comparado_em": "2026-12-20T13:49:05"
+      "sha": "e5b80cd1f",
+      "comparado_em": "2026-12-24T21:16:02"
     },
     {
       "arquivo": "web-receitas-excluida-compact.png",
@@ -52372,13 +52372,13 @@
       "layout": 1,
       "cor": 0.9984,
       "conteudo": 0.6856,
-      "aderencia": 0.9902,
+      "aderencia": 0.9901,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "122f080c4",
-      "comparado_em": "2026-12-20T13:49:06"
+      "sha": "6b71d180c",
+      "comparado_em": "2026-12-24T20:08:24"
     },
     {
       "arquivo": "web-receitas-excluida-expanded.png",
@@ -52394,14 +52394,14 @@
       "ssim": 0.9961,
       "layout": 1,
       "cor": 0.999,
-      "conteudo": 0.3615,
+      "conteudo": 0.3619,
       "aderencia": 0.9979,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "122f080c4",
-      "comparado_em": "2026-12-20T13:49:07"
+      "sha": "6b71d180c",
+      "comparado_em": "2026-12-24T20:08:25"
     },
     {
       "arquivo": "web-receitas-excluida-large.png",
@@ -52414,17 +52414,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Receitas/Receitas.dc.html",
       "prototipo_img": "proto-Receitas-excluida-large-light-web.png",
       "diff_img": "diff-web-receitas-excluida-large.png",
-      "ssim": 0.9957,
+      "ssim": 0.9956,
       "layout": 1,
       "cor": 0.9991,
-      "conteudo": 0.2666,
-      "aderencia": 0.9977,
+      "conteudo": 0.2668,
+      "aderencia": 0.9976,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "122f080c4",
-      "comparado_em": "2026-12-20T13:49:08"
+      "sha": "6b71d180c",
+      "comparado_em": "2026-12-24T20:08:27"
     },
     {
       "arquivo": "web-receitas-excluida-medium.png",
@@ -52439,15 +52439,15 @@
       "diff_img": "diff-web-receitas-excluida-medium.png",
       "ssim": 0.9957,
       "layout": 1,
-      "cor": 0.9988,
-      "conteudo": 0.4617,
+      "cor": 0.9986,
+      "conteudo": 0.4623,
       "aderencia": 0.9976,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "122f080c4",
-      "comparado_em": "2026-12-20T13:49:09"
+      "sha": "6b71d180c",
+      "comparado_em": "2026-12-24T20:08:28"
     },
     {
       "arquivo": "web-receitas-excluir-compact.png",
@@ -52460,17 +52460,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Receitas/Receitas.dc.html",
       "prototipo_img": "proto-Receitas-excluir-compact-light-web.png",
       "diff_img": "diff-web-receitas-excluir-compact.png",
-      "ssim": 0.9745,
+      "ssim": 0.9738,
       "layout": 1,
-      "cor": 0.9885,
-      "conteudo": 0.6827,
-      "aderencia": 0.9849,
+      "cor": 0.9886,
+      "conteudo": 0.6833,
+      "aderencia": 0.9846,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "122f080c4",
-      "comparado_em": "2026-12-20T13:49:11"
+      "sha": "6b71d180c",
+      "comparado_em": "2026-12-24T20:08:30"
     },
     {
       "arquivo": "web-receitas-excluir-expanded.png",
@@ -52483,17 +52483,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Receitas/Receitas.dc.html",
       "prototipo_img": "proto-Receitas-excluir-expanded-light-web.png",
       "diff_img": "diff-web-receitas-excluir-expanded.png",
-      "ssim": 0.9828,
+      "ssim": 0.9826,
       "layout": 1,
       "cor": 0.9941,
-      "conteudo": 0.3924,
-      "aderencia": 0.9902,
+      "conteudo": 0.3938,
+      "aderencia": 0.9901,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "122f080c4",
-      "comparado_em": "2026-12-20T13:49:12"
+      "sha": "6b71d180c",
+      "comparado_em": "2026-12-24T20:08:32"
     },
     {
       "arquivo": "web-receitas-excluir-large.png",
@@ -52506,17 +52506,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Receitas/Receitas.dc.html",
       "prototipo_img": "proto-Receitas-excluir-large-light-web.png",
       "diff_img": "diff-web-receitas-excluir-large.png",
-      "ssim": 0.9862,
+      "ssim": 0.9858,
       "layout": 1,
-      "cor": 0.996,
-      "conteudo": 0.3125,
-      "aderencia": 0.9923,
+      "cor": 0.9959,
+      "conteudo": 0.314,
+      "aderencia": 0.9921,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "122f080c4",
-      "comparado_em": "2026-12-20T13:49:13"
+      "sha": "6b71d180c",
+      "comparado_em": "2026-12-24T20:08:34"
     },
     {
       "arquivo": "web-receitas-excluir-medium.png",
@@ -52529,17 +52529,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Receitas/Receitas.dc.html",
       "prototipo_img": "proto-Receitas-excluir-medium-light-web.png",
       "diff_img": "diff-web-receitas-excluir-medium.png",
-      "ssim": 0.98,
+      "ssim": 0.9795,
       "layout": 1,
-      "cor": 0.9944,
-      "conteudo": 0.5306,
-      "aderencia": 0.9889,
+      "cor": 0.9934,
+      "conteudo": 0.5304,
+      "aderencia": 0.9884,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "122f080c4",
-      "comparado_em": "2026-12-20T13:49:14"
+      "sha": "6b71d180c",
+      "comparado_em": "2026-12-24T20:08:35"
     },
     {
       "arquivo": "web-receitas-ingrediente-compact.png",
@@ -52552,17 +52552,26 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Receitas/Receitas.dc.html",
       "prototipo_img": "proto-Receitas-ingrediente-compact-light-web.png",
       "diff_img": "diff-web-receitas-ingrediente-compact.png",
-      "ssim": 0.9389,
-      "layout": 1,
-      "cor": 0.9805,
-      "conteudo": 0.3392,
-      "aderencia": 0.9655,
+      "ssim": 0.818,
+      "layout": 0.9213,
+      "cor": 0.9839,
+      "conteudo": 0.4208,
+      "aderencia": 0.8821,
       "deslocamento": 0,
-      "regioes": [],
+      "regioes": [
+        {
+          "tipo": "faltando",
+          "area": 0.0694,
+          "x": 0.062,
+          "y": 0.341,
+          "w": 0.903,
+          "h": 0.104
+        }
+      ],
       "limiar": 0.95,
-      "status": "ok",
-      "sha": "122f080c4",
-      "comparado_em": "2026-12-20T13:49:15"
+      "status": "abaixo",
+      "sha": "e5b80cd1f",
+      "comparado_em": "2026-12-24T21:16:04"
     },
     {
       "arquivo": "web-receitas-ingrediente-expanded.png",
@@ -52575,17 +52584,26 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Receitas/Receitas.dc.html",
       "prototipo_img": "proto-Receitas-ingrediente-expanded-light-web.png",
       "diff_img": "diff-web-receitas-ingrediente-expanded.png",
-      "ssim": 0.9653,
-      "layout": 1,
-      "cor": 0.9912,
-      "conteudo": 0.2169,
-      "aderencia": 0.9809,
+      "ssim": 0.8481,
+      "layout": 0.9286,
+      "cor": 0.9925,
+      "conteudo": 0.258,
+      "aderencia": 0.9012,
       "deslocamento": 0,
-      "regioes": [],
+      "regioes": [
+        {
+          "tipo": "faltando",
+          "area": 0.037,
+          "x": 0.172,
+          "y": 0.375,
+          "w": 0.711,
+          "h": 0.094
+        }
+      ],
       "limiar": 0.95,
-      "status": "ok",
-      "sha": "122f080c4",
-      "comparado_em": "2026-12-20T13:49:17"
+      "status": "abaixo",
+      "sha": "e5b80cd1f",
+      "comparado_em": "2026-12-24T21:16:05"
     },
     {
       "arquivo": "web-receitas-ingrediente-large.png",
@@ -52598,17 +52616,26 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Receitas/Receitas.dc.html",
       "prototipo_img": "proto-Receitas-ingrediente-large-light-web.png",
       "diff_img": "diff-web-receitas-ingrediente-large.png",
-      "ssim": 0.9717,
-      "layout": 1,
-      "cor": 0.9934,
-      "conteudo": 0.1798,
-      "aderencia": 0.9845,
+      "ssim": 0.8811,
+      "layout": 0.9452,
+      "cor": 0.9941,
+      "conteudo": 0.2049,
+      "aderencia": 0.923,
       "deslocamento": 0,
-      "regioes": [],
+      "regioes": [
+        {
+          "tipo": "faltando",
+          "area": 0.0224,
+          "x": 0.35,
+          "y": 0.32,
+          "w": 0.506,
+          "h": 0.08
+        }
+      ],
       "limiar": 0.95,
-      "status": "ok",
-      "sha": "122f080c4",
-      "comparado_em": "2026-12-20T13:49:18"
+      "status": "abaixo",
+      "sha": "e5b80cd1f",
+      "comparado_em": "2026-12-24T21:16:07"
     },
     {
       "arquivo": "web-receitas-ingrediente-medium.png",
@@ -52621,17 +52648,26 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Receitas/Receitas.dc.html",
       "prototipo_img": "proto-Receitas-ingrediente-medium-light-web.png",
       "diff_img": "diff-web-receitas-ingrediente-medium.png",
-      "ssim": 0.9574,
-      "layout": 1,
-      "cor": 0.9895,
-      "conteudo": 0.2681,
-      "aderencia": 0.9766,
+      "ssim": 0.843,
+      "layout": 0.9283,
+      "cor": 0.9905,
+      "conteudo": 0.3223,
+      "aderencia": 0.8981,
       "deslocamento": 0,
-      "regioes": [],
+      "regioes": [
+        {
+          "tipo": "faltando",
+          "area": 0.0474,
+          "x": 0.142,
+          "y": 0.342,
+          "w": 0.855,
+          "h": 0.086
+        }
+      ],
       "limiar": 0.95,
-      "status": "ok",
-      "sha": "122f080c4",
-      "comparado_em": "2026-12-20T13:49:19"
+      "status": "abaixo",
+      "sha": "e5b80cd1f",
+      "comparado_em": "2026-12-24T21:16:08"
     },
     {
       "arquivo": "web-receitas-lista-compact.png",
@@ -52644,7 +52680,7 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Receitas/Receitas.dc.html",
       "prototipo_img": "proto-Receitas-lista-compact-light-web.png",
       "diff_img": "diff-web-receitas-lista-compact.png",
-      "ssim": 0.5156,
+      "ssim": 0.5155,
       "layout": 0.9863,
       "cor": 0.9985,
       "conteudo": 0.8351,
@@ -52662,8 +52698,8 @@
       ],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "8d83d626",
-      "comparado_em": "2026-12-24T00:21:28"
+      "sha": "e5b80cd1f",
+      "comparado_em": "2026-12-24T21:16:10"
     },
     {
       "arquivo": "web-receitas-lista-expanded.png",
@@ -52685,8 +52721,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "8d83d626",
-      "comparado_em": "2026-12-24T00:21:30"
+      "sha": "e5b80cd1f",
+      "comparado_em": "2026-12-24T21:16:11"
     },
     {
       "arquivo": "web-receitas-lista-large.png",
@@ -52708,8 +52744,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "8d83d626",
-      "comparado_em": "2026-12-24T00:21:31"
+      "sha": "e5b80cd1f",
+      "comparado_em": "2026-12-24T21:16:12"
     },
     {
       "arquivo": "web-receitas-lista-medium.png",
@@ -52731,8 +52767,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "8d83d626",
-      "comparado_em": "2026-12-24T00:21:32"
+      "sha": "e5b80cd1f",
+      "comparado_em": "2026-12-24T21:16:14"
     },
     {
       "arquivo": "web-receitas-vazio-compact.png",
@@ -52747,15 +52783,15 @@
       "diff_img": "diff-web-receitas-vazio-compact.png",
       "ssim": 0.9909,
       "layout": 1,
-      "cor": 0.9979,
-      "conteudo": 0.4186,
+      "cor": 0.9978,
+      "conteudo": 0.4188,
       "aderencia": 0.995,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "122f080c4",
-      "comparado_em": "2026-12-20T13:49:25"
+      "sha": "e5b80cd1f",
+      "comparado_em": "2026-12-24T21:16:15"
     },
     {
       "arquivo": "web-receitas-vazio-expanded.png",
@@ -52768,17 +52804,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Receitas/Receitas.dc.html",
       "prototipo_img": "proto-Receitas-vazio-expanded-light-web.png",
       "diff_img": "diff-web-receitas-vazio-expanded.png",
-      "ssim": 0.994,
+      "ssim": 0.9939,
       "layout": 1,
-      "cor": 0.9984,
-      "conteudo": 0.2166,
+      "cor": 0.9985,
+      "conteudo": 0.2164,
       "aderencia": 0.9967,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "122f080c4",
-      "comparado_em": "2026-12-20T13:49:26"
+      "sha": "e5b80cd1f",
+      "comparado_em": "2026-12-24T21:16:17"
     },
     {
       "arquivo": "web-receitas-vazio-large.png",
@@ -52791,17 +52827,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Receitas/Receitas.dc.html",
       "prototipo_img": "proto-Receitas-vazio-large-light-web.png",
       "diff_img": "diff-web-receitas-vazio-large.png",
-      "ssim": 0.9938,
+      "ssim": 0.9937,
       "layout": 1,
-      "cor": 0.9987,
-      "conteudo": 0.1772,
+      "cor": 0.9988,
+      "conteudo": 0.1773,
       "aderencia": 0.9966,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "122f080c4",
-      "comparado_em": "2026-12-20T13:49:27"
+      "sha": "e5b80cd1f",
+      "comparado_em": "2026-12-24T21:16:18"
     },
     {
       "arquivo": "web-receitas-vazio-medium.png",
@@ -52816,15 +52852,15 @@
       "diff_img": "diff-web-receitas-vazio-medium.png",
       "ssim": 0.9928,
       "layout": 1,
-      "cor": 0.9979,
-      "conteudo": 0.2574,
+      "cor": 0.998,
+      "conteudo": 0.2572,
       "aderencia": 0.996,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "122f080c4",
-      "comparado_em": "2026-12-20T13:49:29"
+      "sha": "e5b80cd1f",
+      "comparado_em": "2026-12-24T21:16:19"
     },
     {
       "arquivo": "web-restricoes-alergias-compact.png",

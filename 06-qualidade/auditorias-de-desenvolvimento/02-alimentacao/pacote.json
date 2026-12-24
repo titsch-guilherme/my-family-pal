@@ -5435,6 +5435,33 @@
     {
       "item": "ROTEIRO",
       "classe": "mecanica",
+      "ref": "DIV-1656",
+      "em": "2026-12-24T20:12:33",
+      "sha": "6b71d180c",
+      "de": "4428e9e5ec93bb3f",
+      "para": "acfe22e128116878"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "mecanica",
+      "ref": "DIV-1656",
+      "em": "2026-12-24T20:19:52",
+      "sha": "6b71d180c",
+      "de": "acfe22e128116878",
+      "para": "ad71362d48c8f3a4"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "mecanica",
+      "ref": "DIV-1656",
+      "em": "2026-12-24T21:02:06",
+      "sha": "e5b80cd1f",
+      "de": "ad71362d48c8f3a4",
+      "para": "e63b9d77ac51c398"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "mecanica",
       "ref": "DIV-338",
       "em": "2026-12-24T21:31:45",
       "sha": "a9e29229f",
