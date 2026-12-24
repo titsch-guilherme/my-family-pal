@@ -7,7 +7,7 @@ rf: RF-BKO-MCP-006
 componente: web-admin-app
 deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/servidor-mcp/historias-de-usuario, 10-revisoes-de-requisitos/05-backoffice]
 afeta: [web-admin-app]
-base: 85eeb5136ca61c56
+base: 70240e7e123be0a1
 atualizado: 2026-12-24
 ---
 
@@ -99,7 +99,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Contrato | `codigo/contratos/backoffice/admin/commands/AdminExportAuditLog.v1.json` | `8efabb3c1ed7585d` |
 | Contrato | `codigo/contratos/family/admin/queries/AdminGetUserDataExport.v1.json` | `e8dc587e704c1cd3` |
 | Contrato | `codigo/contratos/nutrition/admin/commands/AdminSubmitCatalogBatch.v1.json` | `6e969458dc5dfc9e` |
-| Contrato | `codigo/contratos/nutrition/admin/queries/AdminGetCatalogBatch.v1.json` | `be8e6b1d19a2e414` |
+| Contrato | `codigo/contratos/nutrition/admin/queries/AdminGetCatalogBatch.v1.json` | `b29195bc9a8247ef` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -114,3 +114,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 |---|---|---|
 | 2026-12-23 | criada | gerada a partir do RF aprovado |
 | 2026-12-24 | base alterada | Contrato `codigo/contratos/backoffice/admin/commands/AdminExportAuditLog.v1.json` (2a72b1b6→8efabb3c) |
+| 2026-12-24 | base alterada | Contrato `codigo/contratos/nutrition/admin/queries/AdminGetCatalogBatch.v1.json` (be8e6b1d→b29195bc) |

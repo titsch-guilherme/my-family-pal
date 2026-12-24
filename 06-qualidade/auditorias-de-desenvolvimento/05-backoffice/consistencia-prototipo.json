@@ -1,8 +1,8 @@
 {
   "modulo": "05-backoffice",
-  "sha": "47cc0dd10",
-  "base": "d8d0cf245d68237f370104e343e1211d826b0698",
-  "gerado_em": "2026-12-24T15:38:24",
+  "sha": "4db93f70fb",
+  "base": "c7da274ab1ed0cf722bd13892337bc9612433602",
+  "gerado_em": "2026-12-24T20:20:13",
   "telas": {
     "Busca": {
       "hash": "9b8e191e457bf4fb",
@@ -39,7 +39,7 @@
       "mudou": {}
     },
     "Catalogo": {
-      "hash": "c155eff5900eaf29",
+      "hash": "19c81e12b20c6902",
       "por_tamanho": {
         "compact": {
           "nav": "rail",
@@ -51,26 +51,57 @@
         "medium": {
           "nav": "rail",
           "paineis": 1,
-          "grade": 1,
+          "grade": 2,
           "dock": "",
           "estados_diferentes": 0
         },
         "expanded": {
           "nav": "rail",
           "paineis": 1,
-          "grade": 1,
+          "grade": 2,
           "dock": "",
           "estados_diferentes": 0
         },
         "large": {
           "nav": "gaveta",
           "paineis": 2,
-          "grade": 1,
+          "grade": 2,
           "dock": "",
-          "estados_diferentes": 1
+          "estados_diferentes": 2
         }
       },
-      "mudou": {}
+      "mudou": {
+        "lista": [
+          "compact",
+          "medium",
+          "large",
+          "expanded"
+        ],
+        "editar": [
+          "expanded",
+          "compact",
+          "large",
+          "medium"
+        ],
+        "salvo": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "sugestoes": [
+          "compact",
+          "large",
+          "expanded",
+          "medium"
+        ],
+        "leitura": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ]
+      }
     },
     "Entrar": {
       "hash": "4aa8c8c0fc2ed122",
@@ -175,7 +206,7 @@
       "mudou": {}
     },
     "Lotes": {
-      "hash": "e4fb2642f5c04c0f",
+      "hash": "491098cdc60ae14e",
       "por_tamanho": {
         "compact": {
           "nav": "rail",
@@ -187,26 +218,63 @@
         "medium": {
           "nav": "rail",
           "paineis": 1,
-          "grade": 4,
+          "grade": 1,
           "dock": "",
           "estados_diferentes": 0
         },
         "expanded": {
           "nav": "rail",
           "paineis": 1,
-          "grade": 4,
+          "grade": 5,
           "dock": "",
           "estados_diferentes": 0
         },
         "large": {
           "nav": "gaveta",
           "paineis": 1,
-          "grade": 4,
+          "grade": 5,
           "dock": "",
           "estados_diferentes": 0
         }
       },
-      "mudou": {}
+      "mudou": {
+        "lista": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "enviar": [
+          "expanded",
+          "compact",
+          "large",
+          "medium"
+        ],
+        "previa": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "vencida": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "aplicado": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "desfazer": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ]
+      }
     },
     "Operadores": {
       "hash": "0fde62b8e6c4bebc",
@@ -276,20 +344,20 @@
       },
       "mudou": {
         "lista": [
+          "medium",
           "compact",
-          "large",
           "expanded",
-          "medium"
+          "large"
         ],
         "filtrada": [
+          "compact",
           "expanded",
           "large",
-          "medium",
-          "compact"
+          "medium"
         ],
         "exportar": [
-          "medium",
           "compact",
+          "medium",
           "expanded",
           "large"
         ]
@@ -327,29 +395,35 @@
           "estados_diferentes": 0
         }
       },
-      "mudou": {
-        "painel": [
-          "medium",
-          "compact",
-          "expanded",
-          "large"
-        ],
-        "config": [
-          "large",
-          "expanded",
-          "compact",
-          "medium"
-        ],
-        "impacto": [
-          "compact",
-          "expanded",
-          "medium",
-          "large"
-        ]
-      }
+      "mudou": {}
     }
   },
   "escopo": {
+    "Catalogo": {
+      "rfs": [
+        "RF-BKO-CATBASE-001",
+        "RF-BKO-CATBASE-005",
+        "RF-BKO-CATBASE-006",
+        "RF-BKO-CATBASE-008"
+      ],
+      "capacidades": [
+        "gestao-de-catalogo-base"
+      ],
+      "telas_sem_mudanca": []
+    },
+    "Lotes": {
+      "rfs": [
+        "RF-BKO-CATBASE-002",
+        "RF-BKO-CATBASE-003",
+        "RF-BKO-CATBASE-004",
+        "RF-BKO-CATBASE-007",
+        "RF-BKO-CATBASE-008"
+      ],
+      "capacidades": [
+        "gestao-de-catalogo-base"
+      ],
+      "telas_sem_mudanca": []
+    },
     "Trilha": {
       "rfs": [
         "RF-BKO-AUDIT-001",
@@ -360,29 +434,51 @@
         "trilha-de-auditoria"
       ],
       "telas_sem_mudanca": []
-    },
-    "UsoDoAssistente": {
-      "rfs": [
-        "RF-BKO-MCPMEM-003",
-        "RF-BKO-USOIA-001",
-        "RF-BKO-USOIA-002",
-        "RF-BKO-USOIA-004",
-        "RF-BKO-USOIA-005",
-        "RF-BKO-USOIA-006",
-        "RF-BKO-USOIA-007",
-        "RF-BKO-USOIA-008"
-      ],
-      "capacidades": [
-        "acesso-mcp-de-membros",
-        "uso-do-assistente"
-      ],
-      "telas_sem_mudanca": [
-        "FichaFamilia",
-        "FichaUsuario"
-      ]
     }
   },
   "achados": [
+    {
+      "checagem": "parcial",
+      "tela": "Catalogo",
+      "detalhe": "`mfp-badge` \"Ativo\": 2× → 3×, ou com outra forma em Catalogo: salvo@compact, salvo@expanded, salvo@large, salvo@medium; continua como era em Catalogo: desativar@compact, desativar@expanded, desativar@large, desativar@medium, editar@compact, editar@expanded (+10)",
+      "onde": [
+        "Catalogo:desativar@compact",
+        "Catalogo:desativar@expanded",
+        "Catalogo:desativar@large",
+        "Catalogo:desativar@medium",
+        "Catalogo:editar@compact",
+        "Catalogo:editar@expanded",
+        "Catalogo:editar@large",
+        "Catalogo:editar@medium",
+        "Catalogo:leitura@compact",
+        "Catalogo:leitura@expanded",
+        "Catalogo:leitura@large",
+        "Catalogo:leitura@medium"
+      ],
+      "ocorrencias": 16,
+      "bloqueia": false
+    },
+    {
+      "checagem": "parcial",
+      "tela": "Catalogo",
+      "detalhe": "`mfp-badge` \"Verificado\": saiu em Catalogo: salvo@compact, salvo@expanded, salvo@large, salvo@medium; continua como era em Catalogo: desativar@compact, desativar@expanded, desativar@large, desativar@medium, editar@compact, editar@expanded (+10)",
+      "onde": [
+        "Catalogo:desativar@compact",
+        "Catalogo:desativar@expanded",
+        "Catalogo:desativar@large",
+        "Catalogo:desativar@medium",
+        "Catalogo:editar@compact",
+        "Catalogo:editar@expanded",
+        "Catalogo:editar@large",
+        "Catalogo:editar@medium",
+        "Catalogo:leitura@compact",
+        "Catalogo:leitura@expanded",
+        "Catalogo:leitura@large",
+        "Catalogo:leitura@medium"
+      ],
+      "ocorrencias": 16,
+      "bloqueia": false
+    },
     {
       "checagem": "parcial",
       "tela": "Trilha",
@@ -419,59 +515,13 @@
     },
     {
       "checagem": "parcial",
-      "tela": "UsoDoAssistente",
-      "detalhe": "`mfp-button` \"Salvar\": saiu em UsoDoAssistente: impacto@compact, impacto@expanded, impacto@large, impacto@medium; continua como era em UsoDoAssistente: config@compact, config@expanded, config@large, config@medium, foraDaFaixa@compact, foraDaFaixa@expanded (+6)",
+      "tela": "Catalogo",
+      "detalhe": "`mfp-button` \"Enviar lote\": largura/posição/fonte (4, 16, 15) → (4, 8, 15) (vigésimos da tela, px) em Catalogo: editar@medium, lista@medium, salvo@medium; continua como era em Catalogo: recusar@medium, sugestoes@medium",
       "onde": [
-        "UsoDoAssistente:config@compact",
-        "UsoDoAssistente:config@expanded",
-        "UsoDoAssistente:config@large",
-        "UsoDoAssistente:config@medium",
-        "UsoDoAssistente:foraDaFaixa@compact",
-        "UsoDoAssistente:foraDaFaixa@expanded",
-        "UsoDoAssistente:foraDaFaixa@large",
-        "UsoDoAssistente:foraDaFaixa@medium",
-        "UsoDoAssistente:salvo@compact",
-        "UsoDoAssistente:salvo@expanded",
-        "UsoDoAssistente:salvo@large",
-        "UsoDoAssistente:salvo@medium"
+        "Catalogo:recusar@medium",
+        "Catalogo:sugestoes@medium"
       ],
-      "ocorrencias": 12,
-      "bloqueia": false
-    },
-    {
-      "checagem": "parcial",
-      "tela": "UsoDoAssistente",
-      "detalhe": "`mfp-button` \"Descartar\": largura/posição/fonte (2, 14, 15) → (2, 13, 15) (vigésimos da tela, px) em UsoDoAssistente: impacto@expanded; continua como era em UsoDoAssistente: config@expanded, foraDaFaixa@expanded, salvo@expanded",
-      "onde": [
-        "UsoDoAssistente:config@expanded",
-        "UsoDoAssistente:foraDaFaixa@expanded",
-        "UsoDoAssistente:salvo@expanded"
-      ],
-      "ocorrencias": 3,
-      "bloqueia": false
-    },
-    {
-      "checagem": "parcial",
-      "tela": "UsoDoAssistente",
-      "detalhe": "`mfp-button` \"Descartar\": largura/posição/fonte (3, 13, 15) → (3, 12, 15) (vigésimos da tela, px) em UsoDoAssistente: impacto@medium; continua como era em UsoDoAssistente: config@medium, foraDaFaixa@medium, salvo@medium",
-      "onde": [
-        "UsoDoAssistente:config@medium",
-        "UsoDoAssistente:foraDaFaixa@medium",
-        "UsoDoAssistente:salvo@medium"
-      ],
-      "ocorrencias": 3,
-      "bloqueia": false
-    },
-    {
-      "checagem": "parcial",
-      "tela": "UsoDoAssistente",
-      "detalhe": "`mfp-button` \"Descartar\": largura/posição/fonte (5, 7, 15) → (5, 12, 15) (vigésimos da tela, px) em UsoDoAssistente: impacto@compact; continua como era em UsoDoAssistente: config@compact, foraDaFaixa@compact, salvo@compact",
-      "onde": [
-        "UsoDoAssistente:config@compact",
-        "UsoDoAssistente:foraDaFaixa@compact",
-        "UsoDoAssistente:salvo@compact"
-      ],
-      "ocorrencias": 3,
+      "ocorrencias": 2,
       "bloqueia": false
     },
     {
@@ -490,10 +540,10 @@
   "aceitos": [],
   "resumo": {
     "telas": 9,
-    "celulas": 372,
-    "telas_mudadas": 2,
+    "celulas": 384,
+    "telas_mudadas": 3,
     "bloqueios": 0,
-    "conferir": 7,
+    "conferir": 6,
     "aceitos": 0
   }
 }

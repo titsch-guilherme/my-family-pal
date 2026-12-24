@@ -84,6 +84,20 @@ export interface RecipeSnapshot {
   readonly allergens: ReadonlyArray<string>;
   readonly notForDiets: ReadonlyArray<string>;
   readonly food?: PlannedFood;
+  /**
+   * What one serving takes of each ingredient, for the shopping list (RN-ALI-COMPRAS-004). Only in the menu, and absent
+   * in the menus from before the list.
+   */
+  readonly ingredientsPerServing?: ReadonlyArray<DishIngredient>;
+}
+
+export interface DishIngredient {
+  readonly foodId: string;
+  readonly name: string;
+  readonly unit: 'g' | 'mL';
+  /** Grams or milliliters in one serving. */
+  readonly amount: number;
+  readonly measure: { readonly measureId: string; readonly measureName: string; readonly baseAmount: number } | null;
 }
 
 export const QUANTITY_MAX = 9999;

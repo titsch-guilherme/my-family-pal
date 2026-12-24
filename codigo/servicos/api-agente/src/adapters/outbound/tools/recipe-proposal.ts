@@ -83,7 +83,7 @@ export const proposeRecipe: DescribeProposal = async (args, context, read) => {
     content: {
       kind: 'recipe',
       title: name,
-      subtitle: joined(portionLabel(servings, 'serving', locale), prepMinutes ? textOf('recipes.minutes', locale, { count: String(prepMinutes) }) : undefined, mealsLabel(meals, locale)),
+      subtitle: joined(portionLabel(servings, 'serving', context), prepMinutes ? textOf('recipes.minutes', locale, { count: String(prepMinutes) }) : undefined, mealsLabel(meals, locale)),
       items: [
         ...found.map(({ shown }) => ({ ...shown, title: shown.title.slice(0, MAX_TITLE) })),
         ...(steps.length > 0 ? [{ title: textOf('recipes.instructions', locale), lines: steps }] : []),

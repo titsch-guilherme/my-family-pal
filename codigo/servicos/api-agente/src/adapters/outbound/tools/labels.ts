@@ -1,6 +1,8 @@
 import { dayBefore } from '../../../domain/local-date.ts';
 import type { Locale } from '../../../domain/message-request.ts';
+import { shownFromSi, unitsOf, type UnitChoice } from '../../../domain/units.ts';
 import type { ToolContext } from '../../../ports/tools.ts';
+import type { MemberContext } from '../../../ports/member-context.ts';
 import { FOOD_KINDS, MEASURES, TEXTS, UNIVERSAL_PORTIONS } from './card-lines.generated.ts';
 
 export type TextKey = keyof typeof TEXTS;
@@ -46,10 +48,41 @@ export interface Measured {
 
 export const measureLabel = ({ measureId, performanceName }: Measured, locale: Locale): string => (measureId ? MEASURES[measureId]?.[locale] : undefined) ?? performanceName ?? measureId ?? '';
 
-/** In the unit of the catalog of measures: the one the services store. */
-export const amountLabel = (value: number, { measureId, unit }: Measured, locale: Locale): string => {
-  const symbol = (measureId ? MEASURES[measureId]?.unit : undefined) ?? unit ?? '';
-  return `${numberLabel(value, locale)}${symbol === '%' ? '' : ' '}${symbol}`.trim();
+/** Whose card it is: the units are of the person of the chat, also for the data of someone else (RN-IDF-MEMBRO-018). */
+export type Reader = { readonly member: Pick<MemberContext, 'units'>; readonly locale: Locale };
+
+/** The unit a measure of the catalog is shown in. */
+export const unitShown = (symbol: string, units: UnitChoice): string => (symbol === 'kg' ? units.bodyWeight : symbol === 'cm' ? units.bodyMeasures : symbol);
+
+export const rounded = (value: number): number => Math.round(value * 100) / 100;
+
+/** A value of the catalog of measures, as the screens show it in `unit`. */
+export const shownIn = (stored: number, unit: string): number => (unit === 'lb' || unit === 'in' ? shownFromSi(stored, unit) : rounded(stored));
+
+export const withUnit = (shown: number, unit: string, locale: Locale): string => `${numberLabel(shown, locale)}${unit === '%' ? '' : ' '}${unit}`.trim();
+
+/** The services store the unit of the catalog of measures. A performance keeps the unit the person wrote. */
+export const amountLabel = (stored: number, { measureId, unit }: Measured, { member, locale }: Reader): string => {
+  const inCatalog = measureId ? MEASURES[measureId]?.unit : undefined;
+  if (inCatalog === undefined) return withUnit(stored, unit ?? '', locale);
+  const symbol = unitShown(inCatalog, unitsOf(member.units, locale));
+  return withUnit(shownIn(stored, symbol), symbol, locale);
+};
+
+/** The load of a workout, stored in kg. */
+export const loadLabel = (loadKg: number, { member, locale }: Reader): string => {
+  const unit = unitsOf(member.units, locale).trainingLoad;
+  return withUnit(shownIn(loadKg, unit), unit, locale);
+};
+
+/** How a food is measured: by weight, or by volume. */
+export type FoodBase = 'g' | 'mL';
+
+/** An amount of a food, stored in g or mL. Its nutrients stay in g. */
+export const foodAmountLabel = (amount: number, base: FoodBase, { member, locale }: Reader): string => {
+  const inOunces = base === 'mL' ? 'fl oz' : 'oz';
+  const unit = unitsOf(member.units, locale).food === 'us' ? inOunces : base;
+  return withUnit(shownFromSi(amount, unit), unit, locale);
 };
 
 export type Meal = 'breakfast' | 'lunch' | 'afternoon_snack' | 'dinner' | 'late_snack';
@@ -64,7 +97,7 @@ const MEALS: Readonly<Record<Meal, TextKey>> = {
 
 export const mealLabel = (meal: Meal, locale: Locale): string => textOf(MEALS[meal], locale);
 
-const PLAIN_UNITS: Readonly<Record<string, string>> = { gram: 'g', milliliter: 'mL' };
+const PLAIN_UNITS: Readonly<Record<string, FoodBase>> = { gram: 'g', milliliter: 'mL' };
 
 /** Of the one-word names of the catalog; the others stay as they are. */
 const plural = (name: string, locale: Locale): string => {
@@ -75,14 +108,17 @@ const plural = (name: string, locale: Locale): string => {
   return name.endsWith('l') ? name.replace(/l$/, 'is') : `${name}s`;
 };
 
-/** "2 fatias", "200 g": the name of a measure is one of the catalog, or what the family wrote for its food. */
-export const portionLabel = (quantity: number, measureName: string, locale: Locale): string => {
+/** "2 fatias", "200 g", "7.1 oz": the name of a measure is one of the catalog, or what the family wrote for its food. */
+export const portionLabel = (quantity: number, measureName: string, reader: Reader): string => {
+  const { locale } = reader;
+  const plain = PLAIN_UNITS[measureName];
+  if (plain) return foodAmountLabel(quantity, plain, reader);
   const many = new Intl.PluralRules(locale).select(quantity) !== 'one';
   const nameOf = (): string => {
     if (measureName === 'serving') return textOf(many ? 'nutrition.servings' : 'nutrition.serving', locale);
     const kind = FOOD_KINDS[measureName]?.[locale].toLocaleLowerCase(locale);
     if (kind) return many ? plural(kind, locale) : kind;
-    return PLAIN_UNITS[measureName] ?? UNIVERSAL_PORTIONS[measureName]?.[locale].toLocaleLowerCase(locale) ?? measureName;
+    return UNIVERSAL_PORTIONS[measureName]?.[locale].toLocaleLowerCase(locale) ?? measureName;
   };
   return `${numberLabel(quantity, locale)} ${nameOf()}`;
 };

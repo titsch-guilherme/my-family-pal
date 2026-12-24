@@ -18,7 +18,7 @@ Requisito: [RF-BKO-AUDIT-002](../../../../01-requisitos-funcionais/05-backoffice
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
 | `servico-backoffice` | [servico-backoffice.md](servico-backoffice.md) | implementada | pronta |
-| `web-admin-app` | [web-admin-app.md](web-admin-app.md) | a fazer | pronta |
+| `web-admin-app` | [web-admin-app.md](web-admin-app.md) | implementada | pronta |
 
 ## Contratos (costura entre componentes)
 

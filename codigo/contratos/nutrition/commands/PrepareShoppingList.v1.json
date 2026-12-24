@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/nutrition/commands/PrepareShoppingList.v1.json",
+  "title": "PrepareShoppingList",
+  "description": "Cria a lista de compras da família no primeiro uso, com o que falta dos cardápios já aprovados da semana atual e das próximas. Com a lista já criada, não muda nada.",
+  "x-contract": {
+    "id": "CMD-PrepareShoppingList",
+    "service": "nutrition",
+    "route": "POST /api/nutrition/v1/commands/PrepareShoppingList",
+    "authorization": "qualquer membro da família com conta, inclusive o dependente (RN-ALI-COMPRAS-013)",
+    "events": [
+      "EVT-ShoppingListUpdated"
+    ],
+    "requirements": [
+      "RF-ALI-COMPRAS-001",
+      "RF-ALI-COMPRAS-002"
+    ]
+  },
+  "x-assistant": {
+    "exposed": false,
+    "tool": null,
+    "confirmation": "none",
+    "description": "Cria a lista de compras da família no primeiro uso, com o que falta dos cardápios já aprovados da semana atual e das próximas. Com a lista já criada, não muda nada."
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "familyId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    }
+  },
+  "required": [
+    "familyId"
+  ]
+}

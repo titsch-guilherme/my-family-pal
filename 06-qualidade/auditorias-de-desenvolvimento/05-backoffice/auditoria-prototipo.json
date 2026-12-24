@@ -1,7 +1,7 @@
 {
   "modulo": "05-backoffice",
-  "sha": "47cc0dd10",
-  "gerado_em": "2026-12-24T15:34:38",
+  "sha": "4db93f70fb",
+  "gerado_em": "2026-12-24T20:11:03",
   "tamanhos": [
     "compact",
     "medium",
@@ -33,20 +33,22 @@
     "Catalogo": {
       "prototipo": "05-design/telas/3-aprovado/backoffice/Catalogo/Catalogo.dc.html",
       "etapa": "3-aprovado",
-      "hash": "c155eff5900eaf29",
+      "hash": "19c81e12b20c6902",
       "estados": [
         "lista",
         "editar",
         "salvo",
+        "desativar",
         "sugestoes",
+        "recusar",
         "leitura"
       ],
-      "renderizacoes": 20,
+      "renderizacoes": 28,
       "achados": [],
       "aceitos": [],
       "textos_fora": [],
       "textos": {
-        "catalogo": 87,
+        "catalogo": 100,
         "dado": 7,
         "fora": 0
       },
@@ -149,23 +151,24 @@
     "Lotes": {
       "prototipo": "05-design/telas/3-aprovado/backoffice/Lotes/Lotes.dc.html",
       "etapa": "3-aprovado",
-      "hash": "e4fb2642f5c04c0f",
+      "hash": "491098cdc60ae14e",
       "estados": [
         "lista",
         "enviar",
         "validando",
+        "recusado",
         "previa",
         "vencida",
         "aplicando",
         "aplicado",
         "desfazer"
       ],
-      "renderizacoes": 32,
+      "renderizacoes": 36,
       "achados": [],
       "aceitos": [],
       "textos_fora": [],
       "textos": {
-        "catalogo": 78,
+        "catalogo": 94,
         "dado": 4,
         "fora": 0
       },
@@ -258,8 +261,8 @@
   },
   "resumo": {
     "telas": 9,
-    "estados": 93,
-    "renderizacoes": 372,
+    "estados": 96,
+    "renderizacoes": 384,
     "bloqueios": 0,
     "aceitos": 0,
     "por_checagem": {
@@ -270,7 +273,7 @@
       "estado": 0
     },
     "textos": {
-      "catalogo": 868,
+      "catalogo": 897,
       "dado": 62,
       "fora": 0
     }

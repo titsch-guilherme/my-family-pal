@@ -50,7 +50,8 @@ export class BackofficeStack extends Stack {
       corsPreflight: {
         allowOrigins: backoffice.logouts.map((url) => new URL(url).origin),
         allowMethods: [apigw.CorsHttpMethod.GET, apigw.CorsHttpMethod.POST, apigw.CorsHttpMethod.OPTIONS],
-        allowHeaders: ['authorization', 'content-type', 'idempotency-key', 'x-correlation-id', 'traceparent', 'x-mfp-admin-params'],
+        // `x-time-zone`: the operator's IANA zone, for the queries that depend on what "today" is (DEC-1410).
+        allowHeaders: ['authorization', 'content-type', 'idempotency-key', 'x-correlation-id', 'traceparent', 'x-time-zone', 'x-mfp-admin-params'],
         exposeHeaders: ['x-correlation-id', 'traceparent', 'retry-after'],
       },
     });

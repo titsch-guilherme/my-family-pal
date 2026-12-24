@@ -1,3 +1,7 @@
+---
+status: ativo
+resumo: "Revisão dos pedidos do backlog (78 itens, PR 116)"
+---
 # 2026-12-14 — Revisão dos pedidos do backlog
 
 - Prompt: [98-prompt/2026-12-14-002-revisao-dos-pedidos-do-backlog.md](../../98-prompt/2026-12-14-002-revisao-dos-pedidos-do-backlog.md).
