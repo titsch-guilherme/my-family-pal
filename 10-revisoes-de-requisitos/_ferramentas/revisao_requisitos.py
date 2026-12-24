@@ -99,6 +99,12 @@ def ler(p: str) -> str:
         return ""
 
 
+def registros(pasta: str) -> dict[str, str]:
+    """Registros de uma pasta com um arquivo por ID (DEC, DIV; DEC-1360), na ordem dos números: ID → texto."""
+    nomes = [n[:-3] for n in (os.listdir(os.path.join(R, pasta)) if os.path.isdir(os.path.join(R, pasta)) else []) if n.endswith(".md")]
+    return {n: ler(f"{pasta}/{n}.md") for n in sorted(nomes, key=lambda n: (len(n), n))}
+
+
 def existe(p: str) -> bool:
     return os.path.exists(os.path.join(R, p))
 
@@ -2832,15 +2838,15 @@ def cmd_rebasear(a) -> None:
 
 
 MECANICA_TIPOS = ("TELA", "FLUXO", "ART", "COMP")   # RF, capacidade e ADR nunca; pergunta só para registrar na linha a decisão já aprovada
-DECISOES_MD = "08-governanca/atas-e-decisoes/decisoes-de-implementacao.md"
-DIVERGENCIAS_MD = "08-governanca/backlog/divergencias.md"
+DECISOES_DIR = "08-governanca/atas-e-decisoes/decisoes"
+DIVERGENCIAS_DIR = "08-governanca/backlog/divergencias"
 
 
 def cmd_recarimbar(a) -> None:
     """Correção mecânica (DEC-053; AGENTS.md, seção 7, regra 21): o item aprovado foi alterado só para obedecer a algo
     já aprovado (RF, componente, catálogo, dados de exemplo), sem escolha nova. A aprovação continua valendo para o
     conteúdo novo, sem rodada: o histórico ganha uma entrada `aprovado` de classe `mecanica`, com a regra e as
-    divergências citadas, e a mudança entra em `correcoes-mecanicas.md`, que o responsável lê depois e pode desfazer.
+    divergências citadas, e a mudança entra em `correcoes-mecanicas/`, um arquivo por correção (DEC-1360), que o responsável lê depois e pode desfazer.
     """
     mod, inv, est, aud = preparar(a.modulo)
     alterados = {x["chave"]: x for x in aud["alterados_desde_decisao"] if x.get("invalida_aprovacao")}
@@ -2848,15 +2854,15 @@ def cmd_recarimbar(a) -> None:
     pedidos = [k.strip() for k in a.itens.split(",") if k.strip()]
     divs = [d.strip() for d in a.divergencias.split(",") if d.strip()]
     erros = []
-    decs = set(re.findall(r"^\|\s*(DEC-\d{3,})\s*\|", ler(DECISOES_MD), re.M))
+    decs = set(registros(DECISOES_DIR))
     citadas = set(re.findall(r"DEC-\d{3,}", a.regra))
     if not citadas:
         erros.append("--regra precisa citar a decisão que já decide o caso (ex.: 'DEC-003: vale o RF aprovado')")
-    erros += [f"{d} não está em {DECISOES_MD}" for d in sorted(citadas - decs)]
-    registradas = set(re.findall(r"^\|\s*(DIV-[A-Z0-9]+)\s*\|", ler(DIVERGENCIAS_MD), re.M))
+    erros += [f"{d} não está em {DECISOES_DIR}" for d in sorted(citadas - decs)]
+    registradas = set(registros(DIVERGENCIAS_DIR))
     if not divs:
-        erros.append("--divergencias é obrigatório: cadastre a divergência em " + DIVERGENCIAS_MD + " antes de corrigir")
-    erros += [f"{d} não está em {DIVERGENCIAS_MD}" for d in divs if d not in registradas]
+        erros.append("--divergencias é obrigatório: cadastre a divergência em " + DIVERGENCIAS_DIR + " antes de corrigir")
+    erros += [f"{d} não está em {DIVERGENCIAS_DIR}" for d in divs if d not in registradas]
     for k in pedidos:
         if k not in inv["itens"]:
             erros.append(f"{k}: não existe no módulo {mod}")
@@ -2897,16 +2903,9 @@ def cmd_recarimbar(a) -> None:
         return
     for m, e in ests.items():
         salvar_estado(m, e)
-    arq = f"{PASTA_REV}/{mod}/correcoes-mecanicas.md"
-    txt = ler(arq) or (
-        f"---\nid: REV-{inv['sigla']}-CORRECOES-MECANICAS\nstatus: registro\nderiva_de: [{DIVERGENCIAS_MD}, {DECISOES_MD}]\n"
-        f"afeta: [{PASTA_REV}/{mod}/estado.json]\natualizado: {hoje()}\n---\n\n# Correções mecânicas — {inv['titulo']}\n\n"
-        "Itens aprovados que mudaram só para obedecer a algo já aprovado, sem escolha nova (`AGENTS.md`, seção 7, regra 21). "
-        "A aprovação continuou valendo, sem rodada. O responsável lê esta lista depois e pode desfazer qualquer linha: "
-        "basta dizer qual, e o item volta para uma rodada (`revisao_requisitos.py reabrir`).\n\n"
-        "| Data | Item | Divergência | Regra que já decidia | O que mudou | Hash |\n|---|---|---|---|---|---|\n")
-    txt = re.sub(r"^atualizado: .*$", f"atualizado: {hoje()}", txt, count=1, flags=re.M)
-    escrever(arq, txt.rstrip("\n") + "\n" + "\n".join(linhas) + "\n")
+    corpo = "| Data | Item | Divergência | Regra que já decidia | O que mudou | Hash |\n|---|---|---|---|---|---|\n" + "\n".join(linhas) + "\n"
+    arq = f"{PASTA_REV}/{mod}/correcoes-mecanicas/{hoje()}-{hashlib.sha256(corpo.encode()).hexdigest()[:8]}.md"
+    escrever(arq, corpo)
     print(f"Registrado em {arq}. Inclua essas linhas no resumo ao responsável.")
     _, _, est2, aud2 = preparar(mod)
     atualizar_readme_modulo(mod, inv, est2, aud2)
@@ -2979,7 +2978,7 @@ def main() -> None:
     s.add_argument("--itens", required=True, help="chaves dos itens, ex.: TELA:Diario,ART:ART-TEXTOS")
     s.add_argument("--regra", required=True, help="a decisão que já decide o caso, ex.: 'DEC-003: vale o RF aprovado'")
     s.add_argument("--divergencias", required=True, help="DIV-NNN cadastradas, separadas por vírgula")
-    s.add_argument("--resumo", default="", help="o que mudou, em uma linha (vai para correcoes-mecanicas.md)")
+    s.add_argument("--resumo", default="", help="o que mudou, em uma linha (vai para correcoes-mecanicas/)")
     s.add_argument("--aplicar", action="store_true")
     s.set_defaults(f=cmd_recarimbar)
     s = sub.add_parser("consolidar", help="gera o relatório consolidado (só leitura) com todos os itens e o histórico de decisões")
