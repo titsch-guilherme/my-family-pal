@@ -53,6 +53,12 @@ sealed interface Load<out T> {
 
 private fun <T> Load<T>.value(): T? = (this as? Load.Ready)?.value
 
+private fun Load<HomeContext>.withoutFamily(): Boolean = value()?.let { it.familyId == null || it.memberId == null } ?: false
+
+/** Waits between reads of a context that has no family; after the last one, every [NO_FAMILY_LAST_WAIT_MS]. */
+private val NO_FAMILY_WAITS_MS = listOf(400L, 800L, 1_600L, 3_200L)
+private const val NO_FAMILY_LAST_WAIT_MS = 30_000L
+
 data class HomeUiState(
     val now: LocalDateTime,
     val context: Load<HomeContext> = Load.Loading,
@@ -79,6 +85,9 @@ data class HomeUiState(
 ) {
     /** The family is known, or it is known that the reading failed; without a family the Home is only passing by. */
     val answered: Boolean get() = context is Load.Failed || context.value()?.familyId != null
+
+    /** The context was read and has no family: [HomeViewModel.followFamily] reads it again. */
+    val withoutFamily: Boolean get() = context.withoutFamily()
 }
 
 /**
@@ -157,15 +166,33 @@ class HomeViewModel @Inject constructor(
         viewModelScope.launch { preferences.update(firstStepsDismissed = true) }
     }
 
-    private fun load(user: Boolean = false) {
+    /**
+     * Reads the context again while it has no family. The Home opens right after the family is created, when the context
+     * may still say "no family" for a moment (the projection catching up with CMD-CreateFamily): without reading it
+     * again, the Home would stay empty (DIV-1380, as DIV-1373 on the web). Runs while the Home is in front, so each
+     * opening starts from the first wait, and a read that fails counts too.
+     */
+    suspend fun followFamily() {
+        var reads = 0
+        while (data.value.context.withoutFamily()) {
+            delay(NO_FAMILY_WAITS_MS.getOrElse(reads++) { NO_FAMILY_LAST_WAIT_MS })
+            if (!data.value.context.withoutFamily()) return
+            load(quiet = true)
+            loadJob?.join()
+        }
+    }
+
+    /** [quiet]: a read nobody asked for, with no progress bar and no notice when it fails. */
+    private fun load(user: Boolean = false, quiet: Boolean = false) {
         loadJob?.cancel()
         val l = launched.value
         val at = clock.now()
         loadJob = viewModelScope.launch {
-            data.value = data.value.let { d -> if (d.context is Load.Ready) d.copy(refreshing = true) else d.copy(context = Load.Loading) }
+            data.value = data.value.let { d -> if (d.context is Load.Ready) d.copy(refreshing = !quiet) else d.copy(context = Load.Loading) }
             val context = gateway.myContext()
             val ctx = (context as? MfpResult.Success)?.value
             if (ctx == null) {
+                if (quiet) return@launch
                 val shown = data.value.context is Load.Ready
                 data.value = data.value.copy(
                     context = if (shown) data.value.context else Load.Failed,
@@ -205,7 +232,8 @@ class HomeViewModel @Inject constructor(
                     )
                 }
             }
-            val previous = data.value
+            // What a context without a family showed is no card's data: a card that fails now shows its error.
+            val previous = data.value.let { d -> if (d.context.withoutFamily()) Data(tick = d.tick) else d }
             val results = listOf(menus.await(), invites.await(), plan.await())
             val factsRead = facts.await()
             // A card that failed keeps what it showed (toLoad): the data is then no newer than before.

@@ -55,7 +55,10 @@ import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.repeatOnLifecycle
 import com.myfamilypal.core.designsystem.components.MfpAvatar
 import com.myfamilypal.core.designsystem.components.MfpAvatarSize
 import com.myfamilypal.core.designsystem.components.MfpBadge
@@ -143,6 +146,10 @@ fun HomeRoute(viewModel: HomeViewModel = hiltViewModel()) {
     DisposableEffect(state.answered) {
         MfpHomeAnswer.publish(state.answered)
         onDispose { MfpHomeAnswer.publish(false) }
+    }
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
+    LaunchedEffect(state.withoutFamily, lifecycle) {
+        if (state.withoutFamily) lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) { viewModel.followFamily() }
     }
     val navigator = LocalMfpNavigator.current
     var offlineMessage by remember { mutableStateOf(0) }
