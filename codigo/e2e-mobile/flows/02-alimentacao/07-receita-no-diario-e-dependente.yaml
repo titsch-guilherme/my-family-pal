@@ -537,7 +537,7 @@ onFlowComplete:
     timeout: 15000
 - tapOn: "Definir em gramas"
 - extendedWaitUntil:
-    visible: "Alterar meta"
+    visible: "Alterar a meta da Lia"
     timeout: 15000
 - runFlow:
     file: ../../subflows/preencher-numero.yaml
