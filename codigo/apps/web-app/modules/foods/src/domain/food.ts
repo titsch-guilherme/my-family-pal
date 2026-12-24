@@ -5,6 +5,23 @@ export type FoodState = 'solid' | 'liquid';
 export type FoodSource = 'base' | 'family';
 export type MeasureKind = 'serving' | 'unit' | 'slice' | 'piece' | 'small' | 'medium' | 'large' | 'custom';
 
+/** Meals of the menu, as the contracts name them. */
+export type MenuMealId = 'breakfast' | 'lunch' | 'afternoon_snack' | 'dinner' | 'late_snack';
+
+/** The meals as the family marks them on a food, the same groups of the recipes (RN-ALI-ALIMENTO-021, RN-ALI-RECEITA-002). */
+export const MENU_MEAL_GROUPS = [
+  { id: 'breakfast', meals: ['breakfast'] },
+  { id: 'lunchAndDinner', meals: ['lunch', 'dinner'] },
+  { id: 'snacks', meals: ['afternoon_snack', 'late_snack'] },
+] as const satisfies ReadonlyArray<{ readonly id: string; readonly meals: readonly MenuMealId[] }>;
+export type MenuMealGroup = (typeof MENU_MEAL_GROUPS)[number]['id'];
+
+/** Groups with a marked meal, in the order of the day. */
+export const markedGroups = (meals: readonly MenuMealId[] = []): MenuMealGroup[] => MENU_MEAL_GROUPS.filter((g) => g.meals.some((m) => meals.includes(m))).map((g) => g.id);
+
+/** Every meal of the groups, as CMD-SetFoodMenuMeals takes them. */
+export const mealsOfGroups = (groups: readonly MenuMealGroup[]): MenuMealId[] => MENU_MEAL_GROUPS.filter((g) => groups.includes(g.id)).flatMap((g) => [...g.meals]);
+
 export interface Macros {
   readonly kcal: number;
   readonly proteinG: number;
@@ -57,6 +74,8 @@ export interface FoodDetail {
   readonly notForDiets?: readonly string[];
   readonly verified: boolean;
   readonly barcode?: string | null;
+  /** Meals the family marked for the generated menu, on a base item too; none is "Não usado" (RN-ALI-ALIMENTO-021). */
+  readonly menuMeals?: readonly MenuMealId[];
   readonly createdBy?: string;
   readonly createdAt?: string;
 }

@@ -4,7 +4,7 @@ status: gerado
 rf: RF-IA-LIMITES-008
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/confirmacoes-e-limites]
 afeta: [api-agente]
-atualizado: 2026-12-23
+atualizado: 2026-12-24
 ---
 
 # RF-IA-LIMITES-008 — Auditoria das ações do assistente
