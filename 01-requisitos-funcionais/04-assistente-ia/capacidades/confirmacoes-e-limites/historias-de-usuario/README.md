@@ -3,7 +3,7 @@ id: HU-IA-LIMITES
 status: rascunho
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/confirmacoes-e-limites]
 afeta: [api-agente, app-android, app-ios, web-app, servico-identidade-familia, servico-alimentacao, servico-saude]
-atualizado: 2026-12-24
+atualizado: 2026-12-13
 ---
 
 # historias-de-usuario — confirmacoes-e-limites
@@ -551,7 +551,6 @@ Cenário: Tentar de novo é um pedido novo
   Quando o usuário toca em "Tentar de novo"
   Então um novo pedido é enviado
   E ele conta no limite de uso como qualquer outro
-  E toma na conversa o lugar da tentativa que falhou, se ela não fez nada; se fez algo, ela fica com os cartões
 
 Cenário: Sem repetição escondida
   Dado um pedido que terminou com falha
