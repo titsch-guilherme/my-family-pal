@@ -16,4 +16,6 @@ status: ativo
 - No web, a folha "Padrões de treino" é uma só, usada em Preferências (o próprio adulto) e no perfil do dependente (o responsável). O exercício novo usa os padrões do dono do treino, lidos na hora; se a leitura falha, a tela pede para tentar de novo, em vez de usar outro valor. Com cronômetro (`timerMode` do catálogo, ou distância e duração) entra com 1 × 20:00, e o alvo aparece em minutos.
 - O descanso aceita "1:30", "2" e "1,5" (minutos), como a folha de séries de Treinos, porque o teclado numérico do celular não tem dois-pontos.
 - O exercício adicionado durante a execução não mudou: segue o `RF-SAU-EXECUCAO-005` C03 (3 séries com os últimos valores).
-- **Falta:** a tabela `HealthReadScopes.kt` do Android precisa da linha `"GetTrainingDefaults" to listOf("trainingdefaults")`. Até o PR do Android trazê-la, o teste `Adr0078FimDoTreinoTest` que compara a tabela com o contrato falha. Faltam também o RF em Android e iOS e a jornada E2E do web, depois do deploy em dev.
+- **Ordem dos PRs:** a linha de `GetTrainingDefaults` na tabela de leitura do Android (`HealthReadScopes.kt`) vai no PR 506, que entra antes do PR 505: o `android-release` roda o teste que compara a tabela com o contrato. O PR do código não toca no Android, porque o portão cobraria dele o RF inteiro no Android.
+- **Testes do Android na nuvem:** a suíte `unit-jvm` roda no Linux com o SDK de `dl.google.com`, o JDK 25 do Ubuntu, `LC_ALL=C.UTF-8` e o espelho do Maven Central no Google.
+- **Falta:** o RF em Android e iOS e a jornada E2E do web, depois do deploy em dev.
