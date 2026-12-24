@@ -8348,7 +8348,8 @@
       "destinos": [
         "android:recipes",
         "ios:recipes",
-        "web:recipes"
+        "web:recipes",
+        "web:foods"
       ]
     },
     "recipes.instructions": {
@@ -8443,7 +8444,8 @@
       "destinos": [
         "android:recipes",
         "ios:recipes",
-        "web:recipes"
+        "web:recipes",
+        "web:foods"
       ]
     },
     "recipes.calculated": {
@@ -8479,7 +8481,8 @@
       "destinos": [
         "android:recipes",
         "ios:recipes",
-        "web:recipes"
+        "web:recipes",
+        "web:foods"
       ]
     },
     "recipes.editTitle": {
@@ -9308,6 +9311,112 @@
       ],
       "nota": "Refeições do alimento no cardápio (RF-ALI-ALIMENTO-019, RN-ALI-ALIMENTO-021; protótipo Alimentos, estados detalheBase, detalheFamilia e refeicoes). Android e iPhone entram no PR de cada plataforma."
     },
+    "foods.byIngredients": {
+      "en-US": "By ingredients",
+      "pt-BR": "Pelos ingredientes",
+      "destinos": [
+        "web:foods"
+      ],
+      "nota": "Alimento composto (RF-ALI-ALIMENTO-018, RN-ALI-ALIMENTO-020; protótipo Alimentos, estado criarComposto). Android e iPhone entram no PR de cada plataforma."
+    },
+    "foods.compositeServingHelp": {
+      "en-US": "The serving is the sum of the ingredients: {amount}.",
+      "pt-BR": "A porção é a soma dos ingredientes: {amount}.",
+      "parametros": [
+        "amount"
+      ],
+      "destinos": [
+        "web:foods"
+      ],
+      "nota": "Alimento composto (RF-ALI-ALIMENTO-018, RN-ALI-ALIMENTO-020; protótipo Alimentos, estado criarComposto). Android e iPhone entram no PR de cada plataforma."
+    },
+    "foods.compositeServing": {
+      "en-US": "{serving} ({amount})",
+      "pt-BR": "{serving} ({amount})",
+      "parametros": [
+        "serving",
+        "amount"
+      ],
+      "destinos": [
+        "web:foods"
+      ],
+      "nota": "Alimento composto (RF-ALI-ALIMENTO-018, RN-ALI-ALIMENTO-020; protótipo Alimentos, estado criarComposto). Android e iPhone entram no PR de cada plataforma."
+    },
+    "foods.macrosLine": {
+      "en-US": "Carbs {carbs} g · Protein {protein} g · Fat {fat} g",
+      "pt-BR": "Carboidrato {carbs} g · Proteína {protein} g · Gordura {fat} g",
+      "parametros": [
+        "carbs",
+        "protein",
+        "fat"
+      ],
+      "destinos": [
+        "web:foods"
+      ],
+      "nota": "Alimento composto (RF-ALI-ALIMENTO-018, RN-ALI-ALIMENTO-020; protótipo Alimentos, estado criarComposto). Android e iPhone entram no PR de cada plataforma."
+    },
+    "foods.removeIngredient": {
+      "en-US": "Remove {name}",
+      "pt-BR": "Tirar {name}",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "web:foods"
+      ],
+      "nota": "Alimento composto (RF-ALI-ALIMENTO-018, RN-ALI-ALIMENTO-020; protótipo Alimentos, estado criarComposto). Android e iPhone entram no PR de cada plataforma."
+    },
+    "foods.duplicateIngredient": {
+      "en-US": "This food is already one of the ingredients.",
+      "pt-BR": "Este alimento já está nos ingredientes.",
+      "destinos": [
+        "web:foods"
+      ],
+      "nota": "Alimento composto (RF-ALI-ALIMENTO-018, RN-ALI-ALIMENTO-020; protótipo Alimentos, estado criarComposto). Android e iPhone entram no PR de cada plataforma."
+    },
+    "foods.errorServingNameRequired": {
+      "en-US": "Enter the serving name.",
+      "pt-BR": "Informe o nome da porção.",
+      "destinos": [
+        "web:foods"
+      ],
+      "nota": "Alimento composto (RF-ALI-ALIMENTO-018, RN-ALI-ALIMENTO-020; protótipo Alimentos, estado criarComposto). Android e iPhone entram no PR de cada plataforma."
+    },
+    "foods.errorServingTooLarge": {
+      "en-US": "The ingredients can add up to at most 5 kg.",
+      "pt-BR": "Os ingredientes podem somar no máximo 5 kg.",
+      "destinos": [
+        "web:foods"
+      ],
+      "nota": "Alimento composto (RF-ALI-ALIMENTO-018, RN-ALI-ALIMENTO-020; protótipo Alimentos, estado criarComposto). Android e iPhone entram no PR de cada plataforma."
+    },
+    "foods.errorCompositeCycle": {
+      "en-US": "A food cannot be made of itself.",
+      "pt-BR": "Um alimento não pode ser feito dele mesmo.",
+      "destinos": [
+        "web:foods"
+      ],
+      "nota": "Alimento composto (RF-ALI-ALIMENTO-018, RN-ALI-ALIMENTO-020; protótipo Alimentos, estado criarComposto). Android e iPhone entram no PR de cada plataforma."
+    },
+    "foods.errorCompositeFood": {
+      "en-US": "The values and allergens of this food come from its ingredients.",
+      "pt-BR": "Os valores e os alérgenos deste alimento vêm dos ingredientes dele.",
+      "destinos": [
+        "web:foods"
+      ],
+      "nota": "Alimento composto (RF-ALI-ALIMENTO-018, RN-ALI-ALIMENTO-020; protótipo Alimentos, estado criarComposto). Android e iPhone entram no PR de cada plataforma."
+    },
+    "foods.errorInComposites": {
+      "en-US": "This food is an ingredient of {names}. Take it out before deleting.",
+      "pt-BR": "Este alimento é ingrediente de {names}. Tire-o de lá antes de excluir.",
+      "parametros": [
+        "names"
+      ],
+      "destinos": [
+        "web:foods"
+      ],
+      "nota": "Alimento composto (RF-ALI-ALIMENTO-018, RN-ALI-ALIMENTO-020; protótipo Alimentos, estado criarComposto). Android e iPhone entram no PR de cada plataforma."
+    },
     "foods.editFood": {
       "en-US": "Edit food",
       "pt-BR": "Editar alimento",
@@ -10077,7 +10186,8 @@
       "destinos": [
         "android:recipes",
         "ios:recipes",
-        "web:recipes"
+        "web:recipes",
+        "web:foods"
       ],
       "nota": "Receitas da família (módulo 02), implementação do web-app (DEC-103)."
     },
@@ -10102,7 +10212,8 @@
       "destinos": [
         "android:recipes",
         "ios:recipes",
-        "web:recipes"
+        "web:recipes",
+        "web:foods"
       ],
       "nota": "Receitas da família (módulo 02), implementação do web-app (DEC-103)."
     },
@@ -10112,7 +10223,8 @@
       "destinos": [
         "android:recipes",
         "ios:recipes",
-        "web:recipes"
+        "web:recipes",
+        "web:foods"
       ],
       "nota": "Receitas da família (módulo 02), implementação do web-app (DEC-103)."
     },
@@ -10155,7 +10267,8 @@
       "destinos": [
         "android:recipes",
         "ios:recipes",
-        "web:recipes"
+        "web:recipes",
+        "web:foods"
       ],
       "nota": "Receitas da família (módulo 02), implementação do web-app (DEC-103)."
     },
@@ -12567,8 +12680,8 @@
       ]
     },
     "assistant.workout.limit": {
-      "en-US": "Weight goes up to {max} kg. Nothing was logged.",
-      "pt-BR": "A carga vai até {max} kg. Nada foi registrado.",
+      "en-US": "Weight goes up to {max}. Nothing was logged.",
+      "pt-BR": "A carga vai até {max}. Nada foi registrado.",
       "destinos": [
         "android:assistant",
         "ios:assistant",
