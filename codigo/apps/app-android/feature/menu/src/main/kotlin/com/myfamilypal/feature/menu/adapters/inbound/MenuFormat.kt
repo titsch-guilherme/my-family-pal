@@ -86,7 +86,11 @@ internal object MenuFormat {
     }
 
     fun servingText(servings: Double) = num(servings)
-    fun servingUnit(res: Resources, servings: Double) = res.getString(if (servings == 1.0) R.string.nutrition_serving else R.string.nutrition_servings)
+    /** Singular by the language's plural rules, as the web's Intl.PluralRules: "1,5 porção" in pt-BR, "1.5 servings" in en-US (DIV-215). */
+    fun servingUnit(res: Resources, servings: Double) = res.getString(
+        if (android.icu.text.PluralRules.forLocale(java.util.Locale.getDefault()).select(servings) == android.icu.text.PluralRules.KEYWORD_ONE) R.string.nutrition_serving
+        else R.string.nutrition_servings,
+    )
 
     /** Share of the calories of protein, carbs and fat (the meal card's bar). */
     data class Shares(val protein: Int, val carbs: Int, val fat: Int)
