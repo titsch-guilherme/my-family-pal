@@ -20,7 +20,7 @@ SCREENS = DESIGN / "telas/3-aprovado"
 FLOWS = DESIGN / "fluxos/3-aprovado"
 PAGE = DESIGN / "fluxos/mapa-geral.html"
 IDF, ALI, SAU, LND, APP = "identidade-e-familia", "alimentacao", "saude-e-exercicios", "landing-page", "compartilhado"
-IA, BKO = "assistente-ia", "backoffice"
+IA, BKO, TAR = "assistente-ia", "backoffice", "tarefas-e-calendario"
 
 NODE_W, NODE_H, COL_W, ROW_H, PAD = 176, 54, 306, 80, 16
 
@@ -172,6 +172,59 @@ DIAGRAMS = [
     ], [
         ("plan", "set", "iniciar"), ("set", "rest", "registrar"), ("rest", "set", "próxima"), ("set", "swap", "…"),
         ("rest", "summary", "concluir"), ("summary", "saved", "salvar"), ("set", "plan", "voltar"),
+    ]),
+    ("Tarefas e calendário", "01. O dia da família", "Rotina não feita passa em branco; tarefa doméstica fica pendente até ser feita ou começar um novo ciclo.", [
+        S("board", 0, 1, "Tarefas", "hoje, por membro", f"{TAR}/QuadroTarefas"),
+        S("done", 1, 0, "Feita", "marcar com um toque", f"{TAR}/QuadroTarefas"),
+        S("party", 2, 0, "Comemoração", "tudo de hoje feito", f"{TAR}/QuadroTarefas"),
+        S("options", 1, 1, "Opções da tarefa", "pular, pegar para mim", f"{TAR}/QuadroTarefas"),
+        S("timer", 2, 1, "Cronômetro", "no fim, oferece marcar", f"{TAR}/Cronometro"),
+        S("habit", 2, 2, "Histórico do hábito", "mês e sequência", f"{TAR}/Habito"),
+        S("days", 1, 2, "Outro dia ou semana", "corrige os últimos 7 dias", f"{TAR}/QuadroTarefas"),
+    ], [
+        ("board", "done", "círculo"), ("done", "party", "última"), ("board", "options", "texto"), ("options", "timer", "iniciar"),
+        ("options", "habit", "rotina"), ("board", "days", "‹ ›"),
+    ]),
+    ("Tarefas e calendário", "02. Criar e mudar uma tarefa", "", [
+        S("board", 0, 1, "Tarefas", "adicionar ou editar", f"{TAR}/QuadroTarefas"),
+        S("form", 1, 0, "Rotina ou doméstica", "formulário", f"{TAR}/FormularioTarefa"),
+        S("box", 1, 1, "Caixa de tarefas", "modelos", f"{TAR}/CaixaTarefas"),
+        S("scope", 2, 0, "Alcance", "só esta ou as próximas", f"{TAR}/FormularioTarefa"),
+        S("remove", 1, 2, "Excluir", "só esta, próximas, tudo", f"{TAR}/QuadroTarefas"),
+        S("remind", 2, 1, "Ligar lembretes", "primeira tarefa com hora", f"{TAR}/Lembretes"),
+    ], [
+        ("board", "form", "adicionar"), ("board", "box", "da caixa"), ("box", "form", "escolher"), ("form", "scope", "editar"),
+        ("form", "remind", "salvar"), ("board", "remove", "excluir"),
+    ]),
+    ("Tarefas e calendário", "03. Estrelas e recompensas", "Sem ranking nem comparação entre membros.", [
+        S("board", 0, 0.5, "Tarefas", "menu …, aviso de pedido", f"{TAR}/QuadroTarefas"),
+        S("stars", 1, 0, "Estrelas", "saldo e histórico", f"{TAR}/Estrelas"),
+        S("rewards", 2, 0, "Recompensas", "resgatar", f"{TAR}/Recompensas"),
+        S("ask", 3, 0, "Pedir", "dependente com conta", f"{TAR}/Recompensas"),
+        S("decide", 2, 1, "Pedidos", "aceitar ou recusar", f"{TAR}/Recompensas"),
+    ], [
+        ("board", "stars", "Estrelas"), ("stars", "rewards", ""), ("rewards", "ask", ""), ("board", "decide", "ver pedido"), ("ask", "decide", ""),
+    ]),
+    ("Tarefas e calendário", "04. O calendário da família", "", [
+        S("month", 0, 1, "Calendário", "agenda, semana ou mês", f"{TAR}/Calendario"),
+        S("event", 1, 0, "Evento", "detalhe, excluir", f"{TAR}/Calendario"),
+        S("form", 2, 0, "Criar ou editar", "repetição, lembretes", f"{TAR}/FormularioEvento"),
+        S("filter", 1, 2, "Filtro e camadas", "membros, agendas", f"{TAR}/Calendario"),
+        S("task", 2, 2, "Tarefa da camada", "abre em Tarefas", f"{TAR}/QuadroTarefas"),
+    ], [
+        ("month", "event", "evento"), ("event", "form", "editar"), ("month", "form", "novo"), ("month", "filter", "filtro"), ("filter", "task", "tarefa"),
+    ]),
+    ("Tarefas e calendário", "05. Conectar agendas e receber lembretes", "Agendas de fora são só leitura. No web não há notificação nesta fase.", [
+        S("menu", 0, 1, "Calendário", "menu …, aviso de conexão", f"{TAR}/Calendario"),
+        S("list", 1, 0, "Agendas conectadas", "contas e links", f"{TAR}/AgendasConectadas"),
+        X("google", 2, 0, "Conta Google", "do sistema"),
+        S("choose", 3, 0, "Escolher agendas", "tudo ou só ocupado", f"{TAR}/AgendasConectadas"),
+        S("link", 2, 1, "Agenda por link", "iCloud, Outlook, outros", f"{TAR}/AgendasConectadas"),
+        S("remind", 1, 2, "Lembretes", "ligar e escolher", f"{TAR}/Lembretes"),
+        X("push", 2, 2, "Notificação", "abre o item"),
+    ], [
+        ("menu", "list", ""), ("list", "google", "Google"), ("google", "choose", "autorizou"), ("list", "link", "link"),
+        ("menu", "remind", ""), ("remind", "push", "na hora"),
     ]),
     ("Landing", "01. Visitante até o app", "Todas as URLs em inglês; pt-BR sob /pt-br/.", [
         S("home", 0, 1, "Landing", "/", f"{LND}/LandingInicio"),
@@ -398,7 +451,7 @@ def main():
         out = Path(sys.argv[sys.argv.index("--previews") + 1])
         for folder, group in (("FlowOverview", "Geral"), ("FlowIdentity", "Identidade"), ("FlowFood", "Alimentação"),
                               ("FlowHealth", "Saúde"), ("FlowAssistant", "Assistente"), ("FlowLanding", "Landing"),
-                              ("FlowBackoffice", "Backoffice")):
+                              ("FlowTasks", "Tarefas e calendário"), ("FlowBackoffice", "Backoffice")):
             target = out / folder
             target.mkdir(parents=True, exist_ok=True)
             (target / "preview.html").write_text(
