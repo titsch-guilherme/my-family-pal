@@ -47,10 +47,7 @@ onFlowComplete:
     timeout: 30000
 
 # A busca sem resultado leva ao exercício da família, com o nome já preenchido; ele volta marcado "Da família".
-- tapOn: "Novo treino"
-- extendedWaitUntil:
-    visible: "Buscar por nome"
-    timeout: 30000
+- runFlow: ../../subflows/abrir-novo-treino.yaml
 - tapOn: "Buscar por nome"
 - inputText: "Subida no caixote"
 - hideKeyboard
@@ -209,9 +206,9 @@ onFlowComplete:
     visible: ".*4 exercícios.*"
     timeout: 30000
 # A folha da troca ainda fecha quando o card aparece: o toque antes do fim da animação se perde e a tela fica na visão
-# geral. Espera a animação e toca no nome do treino.
+# geral. Espera a animação e toca no treino.
 - waitForAnimationToEnd
-- tapOn: "Novo treino"
+- tapOn: ".*4 exercícios.*"
 - extendedWaitUntil:
     visible: "Remada unilateral com halter"
     timeout: 20000
