@@ -6,6 +6,7 @@ data: 2026-12-23
 executado_por: Claude (MacBook Air)
 pedido: 98-prompt/2026-12-23-001-leitura-da-propria-escrita-nos-apps.md
 atualizado: 2026-12-24
+resumo: "Leitura da própria escrita no Android e no iPhone (DIV-373, 540, 552 e 1180)"
 ---
 
 # Leitura da própria escrita no Android e no iPhone
