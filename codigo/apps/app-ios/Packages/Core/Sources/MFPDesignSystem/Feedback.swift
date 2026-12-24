@@ -576,81 +576,102 @@ struct MfpSnackbarView: View {
     }
 }
 
-/// The window's frame in global coordinates, for views that place themselves against the whole window and not the pane
-/// they are in (the snackbar, DEC-751). Set by `mfpWindowSpace()` at the root; nil without it.
-private struct MfpWindowFrameKey: EnvironmentKey { static let defaultValue: CGRect? = nil }
 /// How far above the window's bottom edge the snackbar sits (`proto-snackbar { bottom: 84px }` in the food screens).
 /// nil keeps it where the screen anchors it. The snackbar never goes below that anchor, so a dock stays uncovered.
 private struct MfpSnackbarBottomKey: EnvironmentKey { static let defaultValue: CGFloat? = nil }
 
 extension EnvironmentValues {
-    public var mfpWindowFrame: CGRect? {
-        get { self[MfpWindowFrameKey.self] }
-        set { self[MfpWindowFrameKey.self] = newValue }
-    }
     public var mfpSnackbarBottom: CGFloat? {
         get { self[MfpSnackbarBottomKey.self] }
         set { self[MfpSnackbarBottomKey.self] = newValue }
     }
 }
 
-private struct MfpWindowSpace: ViewModifier {
-    @State private var frame: CGRect?
-    func body(content: Content) -> some View {
-        content
-            .environment(\.mfpWindowFrame, frame)
-            .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { frame = $0 }
-    }
-}
-
 /// Centers the snackbar in the window, as the prototypes' `proto-snackbar` (`left: 16px; right: 16px`), and lifts it to
-/// `mfpSnackbarBottom` above the window's bottom edge (DEC-751). It measures the screen the snackbar is drawn over, never
-/// the snackbar itself, so the offset it applies cannot feed back into what it measures.
+/// `mfpSnackbarBottom` above the window's bottom edge (DEC-751). It measures the window and the screen the snackbar is
+/// drawn over only while a message shows, and never the snackbar itself, so the offset it applies cannot feed back into
+/// what it measures. Nothing is measured at the app's root: that moved the fields away from the keyboard with large text
+/// and the phone turned (RF-APP-TELA-001 C05).
 private struct MfpSnackbarHost: Equatable {
     var frame: CGRect = .zero
     var safeBottom: CGFloat = 0
 }
 
-private struct MfpSnackbarPlacement: ViewModifier {
-    @Environment(\.mfpWindowFrame) private var window
-    @Environment(\.mfpSnackbarBottom) private var bottom
-    let center: MfpSnackbarCenter
-    let docks: MfpDocks?
-    @State private var host = MfpSnackbarHost()
-    func body(content: Content) -> some View {
-        content
-            .onGeometryChange(for: MfpSnackbarHost.self) {
-                MfpSnackbarHost(frame: $0.frame(in: .global), safeBottom: $0.safeAreaInsets.bottom)
-            } action: { host = $0 }
-            .overlay(alignment: .bottom) {
-                if let message = center.current {
-                    MfpSnackbarView(message: message, center: center)
-                        .padding(.bottom, docks?.height ?? 0)
-                        .offset(offset)
-                        .transition(.move(edge: .bottom).combined(with: .opacity))
-                        .id(message.id)
-                }
-            }
-    }
-    private var offset: CGSize {
-        guard let window, host.frame != .zero else { return .zero }
+/// The placement math of the snackbar (DEC-751), apart from the views so it can be tested.
+enum MfpSnackbarPlacement {
+    /// How far to move the snackbar so it sits in the window's center and, with `bottom`, that far above the window's
+    /// bottom edge (DEC-751). `window` and `host` are global frames; `host` is the screen the snackbar is drawn over,
+    /// whose bottom, less `safeBottom`, the `docks` and the 12 pt below the card, is where the card starts.
+    /// The result never moves the card down, so the docks stay uncovered.
+    static func offset(window: CGRect, host: CGRect, safeBottom: CGFloat, docks: CGFloat, bottom: CGFloat?) -> CGSize {
         // Both frames are global, so their difference holds wherever the window sits on the screen.
-        let dx = window.midX - host.frame.midX
+        let dx = window.midX - host.midX
         guard let bottom else { return CGSize(width: dx, height: 0) }
-        // Where the card's bottom edge sits before the lift: the screen's bottom, less its safe area, the docks and the 12 pt.
-        let cardBottom = host.frame.maxY - host.safeBottom - (docks?.height ?? 0) - MfpSpace.s3
+        let cardBottom = host.maxY - safeBottom - docks - MfpSpace.s3
         return CGSize(width: dx, height: min(0, (window.maxY - bottom) - cardBottom))
     }
 }
 
-extension View {
-    /// Marks the whole window, so the snackbar can center itself in it (DEC-751). Apply once, at the root.
-    public func mfpWindowSpace() -> some View { modifier(MfpWindowSpace()) }
+/// The snackbar over the whole screen it is drawn on: it measures that screen and reads the window, both only while it shows.
+private struct MfpSnackbarSlot: View {
+    @Environment(\.mfpSnackbarBottom) private var bottom
+    let message: MfpSnackbarMessage
+    let center: MfpSnackbarCenter
+    let docks: CGFloat
+    @State private var host = MfpSnackbarHost()
+    @State private var window: CGRect?
+    var body: some View {
+        Color.clear
+            .background { MfpWindowProbe { if window != $0 { window = $0 } } }
+            .onGeometryChange(for: MfpSnackbarHost.self) {
+                MfpSnackbarHost(frame: $0.frame(in: .global), safeBottom: $0.safeAreaInsets.bottom)
+            } action: { host = $0 }
+            .overlay(alignment: .bottom) {
+                MfpSnackbarView(message: message, center: center)
+                    .padding(.bottom, docks)
+                    .offset(offset)
+            }
+    }
+    private var offset: CGSize {
+        guard let frame = window, host.frame != .zero else { return .zero }
+        return MfpSnackbarPlacement.offset(window: frame, host: host.frame, safeBottom: host.safeBottom, docks: docks, bottom: bottom)
+    }
+}
 
+/// The bounds of the window the snackbar is in, which SwiftUI's global space is drawn against (DEC-751).
+#if canImport(UIKit)
+private struct MfpWindowProbe: UIViewRepresentable {
+    let report: (CGRect) -> Void
+    func makeUIView(context: Context) -> Probe { let v = Probe(); v.isUserInteractionEnabled = false; v.report = report; return v }
+    func updateUIView(_ view: Probe, context: Context) { view.report = report }
+    final class Probe: UIView {
+        var report: ((CGRect) -> Void)?
+        override func didMoveToWindow() { super.didMoveToWindow(); send() }
+        override func layoutSubviews() { super.layoutSubviews(); send() }
+        private func send() {
+            guard let bounds = window?.bounds else { return }
+            DispatchQueue.main.async { [report] in report?(bounds) }
+        }
+    }
+}
+#else
+private struct MfpWindowProbe: View {
+    let report: (CGRect) -> Void
+    var body: some View { Color.clear }
+}
+#endif
+
+extension View {
     /// Mostra a Snackbar de `center` acima da área segura inferior, com transição de baixo para cima.
     /// `above`: the action docks on screen, when they are drawn by the screens below this one (the app's own messages).
     public func mfpSnackbar(_ center: MfpSnackbarCenter, above docks: MfpDocks? = nil) -> some View {
-        modifier(MfpSnackbarPlacement(center: center, docks: docks))
+        overlay(alignment: .bottom) {
+            if let message = center.current {
+                MfpSnackbarSlot(message: message, center: center, docks: docks?.height ?? 0)
+                    .transition(.move(edge: .bottom).combined(with: .opacity))
+                    .id(message.id)
+            }
+        }
         .animation(.easeOut(duration: 0.2), value: center.current?.id)
     }
 }
