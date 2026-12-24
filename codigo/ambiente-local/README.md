@@ -100,6 +100,7 @@ pnpm local:up --profile hybrid-dev --api dev  # web-app local, login real e a AP
 | `servico-identidade-familia` command / query | `4110` / `4111` |
 | `servico-alimentacao` command / query | `4120` / `4121` |
 | `servico-saude` command / query | `4130` / `4131` |
+| `servico-tarefas-e-calendario` command / query | `4140` / `4141` |
 | `_template-servico` command / query | `4190` / `4191` (o padrão do template, `3000`/`3001`, colide com o shell do `web-app`) |
 | DynamoDB Local | `8000` |
 | ElasticMQ (API SQS / interface) | `9324` / `9325` |

@@ -86,6 +86,7 @@ const byStack: Record<string, Ack[]> = {
   ],
   'svc-saude': SERVICE_STACK,
   'svc-alimentacao': SERVICE_STACK,
+  'svc-tarefas-e-calendario': SERVICE_STACK,
   'svc-lista-de-espera': [...SERVICE_STACK, ...CDK_CUSTOM_RESOURCES],
   api: [
     {
@@ -112,6 +113,12 @@ const byStack: Record<string, Ack[]> = {
     {
       id: 'AwsSolutions-APIG4',
       reason: 'Only the two routes of the E2E test operators, behind their key and absent from prod (DEC-1205); the list is asserted in test/backoffice-api.test.ts.',
+    },
+  ],
+  'mcp-backoffice': [
+    {
+      id: 'AwsSolutions-APIG4',
+      reason: 'The MCP server checks the token itself: its 401 has to say where to sign in, which the authorizer cannot (ADR-0062); the metadata is public. The list is asserted in test/environment-stacks.test.ts.',
     },
   ],
   'backoffice-web': AMPLIFY_SITE.filter(({ id }) => !id.startsWith('AwsSolutions-SF')),
