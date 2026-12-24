@@ -31,6 +31,7 @@ Consolida **todas** as perguntas em aberto encontradas nas pastas `00` a `07` em
 | `APP-P-NN` | ID original no README de `01-requisitos-funcionais/00-compartilhado/README.md` (requisitos genéricos do app) |
 | `INI-P-NN` | ID original no README do módulo `01-requisitos-funcionais/07-inicio/README.md` |
 | `TAR-P-NN` | ID original no README do módulo `01-requisitos-funcionais/08-tarefas-e-calendario/README.md` |
+| `ONB-P-NN` | ID original no README do módulo `01-requisitos-funcionais/09-onboarding/README.md` |
 | `RNF-S/<atributo> #n` | `02-requisitos-nao-funcionais/01-sistema/<atributo>/README.md`, n-ésima pergunta |
 | `RNF-C/<componente> #n` | `02-requisitos-nao-funcionais/02-por-componente/<componente>/README.md` (ou `.../api-agente/seguranca-do-agente/`) |
 | `ARQ-S/<pasta> #n` | `03-arquitetura/01-sistema/<pasta>/` (README ou o arquivo indicado) |
