@@ -51,7 +51,7 @@ const itemMenu = async (page, item, action) => {
   await page.getByRole('dialog').getByRole('button', { name: action }).click();
 };
 
-const CHICKEN = 'Chicken, broiler or fryers, breast, skinless, boneless, meat only, cooked, grilled';
+const CHICKEN = 'Frango, peito, sem pele, sem osso, só a carne, grelhado';
 
 test('[RF-ALI-DIARIO-005][RF-ALI-DIARIO-006][RF-ALI-DIARIO-011][RF-ALI-DIARIO-016][RF-ALI-MACRO-002] 07 receita no diário e dependente', async ({ page, env, accounts }) => {
   test.setTimeout(480_000);
@@ -75,9 +75,9 @@ test('[RF-ALI-DIARIO-005][RF-ALI-DIARIO-006][RF-ALI-DIARIO-011][RF-ALI-DIARIO-01
   });
 
   await test.step('a família cadastra três receitas', async () => {
-    await newRecipe(page, { name: 'Banana amassada', category: 'Café da manhã', query: 'banana', food: 'Bananas, raw', grams: 240 });
-    await newRecipe(page, { name: 'Frango grelhado', category: 'Almoço e jantar', query: 'chicken breast', food: CHICKEN, grams: 300 });
-    await newRecipe(page, { name: 'Iogurte com aveia', category: 'Lanches', query: 'yogurt', food: 'Yogurt, plain, nonfat', grams: 300 });
+    await newRecipe(page, { name: 'Banana amassada', category: 'Café da manhã', query: 'banana', food: 'Bananas, cruas', grams: 240 });
+    await newRecipe(page, { name: 'Frango grelhado', category: 'Almoço e jantar', query: 'peito de frango grelhado', food: CHICKEN, grams: 300 });
+    await newRecipe(page, { name: 'Iogurte com aveia', category: 'Lanches', query: 'iogurte natural desnatado', food: 'Iogurte, natural, desnatado', grams: 300 });
   });
 
   await test.step('a receita aparece na busca com o selo Receita e 1 porção; o "+" a escolhe com 1 porção; o nome abre as porções (DIARIO-005 C02)', async () => {
