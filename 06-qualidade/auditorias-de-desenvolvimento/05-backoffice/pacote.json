@@ -94,7 +94,7 @@
     "TEXTO:opsAudit.last7": "6e06f0e78affa7a4",
     "TEXTO:opsAudit.operator": "1ed3e5f15421e574",
     "TEXTO:opsAudit.overline": "861f7461c0486275",
-    "TEXTO:opsAudit.period": "93bac5b30906e91b",
+    "TEXTO:opsAudit.period": "64220f45dacb1e5d",
     "TEXTO:opsAudit.target": "805eb7d8912fd9ee",
     "TEXTO:opsAudit.targetPlaceholder": "4d66f4fbffe59704",
     "TEXTO:opsAudit.today": "d54968a9ce006d67",
@@ -1187,6 +1187,15 @@
       "sha": "d4b0a2e84",
       "de": "",
       "para": "3acb76bec8bdf3d8"
+    },
+    {
+      "item": "TEXTO:opsAudit.period",
+      "classe": "mecanica",
+      "ref": "DIV-1207",
+      "em": "2026-12-24T13:07:08",
+      "sha": "321937f5",
+      "de": "93bac5b30906e91b",
+      "para": "64220f45dacb1e5d"
     }
   ]
 }
