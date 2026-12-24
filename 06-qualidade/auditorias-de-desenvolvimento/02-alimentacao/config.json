@@ -909,6 +909,25 @@
   "telas_por_plataforma": [],
   "adiamentos": [
     {
+      "rf": "RF-ALI-RECEITA-012",
+      "telas": [
+        "Receitas"
+      ],
+      "componentes": [
+        "servico-alimentacao"
+      ],
+      "casos": [
+        "C06"
+      ],
+      "verificacoes": [
+        "casos",
+        "criterios"
+      ],
+      "decisao": "DEC-1701",
+      "gatilho": "RF-ALI-RECEITA-010 na main",
+      "motivo": "Trazer uma receita do app para a família ainda não existe no serviço."
+    },
+    {
       "rf": "RF-ALI-MACRO-010",
       "telas": [
         "MetaNutricional"
