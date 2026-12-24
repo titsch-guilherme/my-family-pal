@@ -7,6 +7,7 @@ import type { CopyResult, LibraryGateway, PlanInput, WorkoutInput } from '../../
 import { searchExercises } from '@mfp/contracts/health/exercise-search.ts';
 import { rankSwaps } from '@mfp/contracts/health/exercise-swap.ts';
 import { catalogExercises, personalRecords, searchLibrary, sessionOneRepMax, sessionVolume, type Locale } from '../../domain/exercises.ts';
+import { compareInstants } from '../../domain/instant.ts';
 import { MAX_CYCLE_DAYS } from '../../domain/new-workout.ts';
 import { blankLoads, estimateMinutes, nextInCycle, nextInWeek, weekdayOf } from '../../domain/plan.ts';
 import { APP_TRAINING_DEFAULTS, type TrainingDefaults } from '../../domain/training-defaults.ts';
@@ -331,7 +332,7 @@ export function recordFakeSession(state: FakeLibraryState, session: Omit<DoneSes
 /** Position a session of `workoutId` advances: the next position of that workout after the last one done. */
 function lastPositionOf(plan: Plan, workoutId: string | null, sessions: ReadonlyArray<DoneSession>): number | null {
   if (!workoutId || !plan.cycle) return null;
-  const last = [...sessions].filter((s) => s.planPosition != null).sort((a, b) => b.performedAt.localeCompare(a.performedAt))[0]?.planPosition ?? -1;
+  const last = [...sessions].filter((s) => s.planPosition != null).sort((a, b) => compareInstants(b.performedAt, a.performedAt))[0]?.planPosition ?? -1;
   const n = plan.cycle.length;
   for (let k = 1; k <= n; k++) {
     const i = (last + k) % n;
@@ -372,7 +373,7 @@ export function createFakeLibraryGateway(state: FakeLibraryState, latencyMs = 0)
             ...(e.note ? { note: e.note } : {}),
           })),
       )
-      .sort((a, b) => b.performedAt.localeCompare(a.performedAt));
+      .sort((a, b) => compareInstants(b.performedAt, a.performedAt));
   };
   const toWorkout = (memberId: string, input: WorkoutInput, prev?: Workout): Workout => {
     const exercises = input.exercises.map((e) => {
@@ -494,7 +495,7 @@ export function createFakeLibraryGateway(state: FakeLibraryState, latencyMs = 0)
           name: w.name,
           exerciseCount: w.exercises.length,
           estimatedMinutes: w.estimatedMinutes,
-          lastSessionAt: past(memberId).filter((s) => s.workoutId === w.workoutId).map((s) => s.performedAt).sort().pop() ?? null,
+          lastSessionAt: past(memberId).filter((s) => s.workoutId === w.workoutId).map((s) => s.performedAt).sort(compareInstants).pop() ?? null,
           inActivePlan: inPlan.has(w.workoutId),
         }));
     },
@@ -607,7 +608,7 @@ export function createFakeLibraryGateway(state: FakeLibraryState, latencyMs = 0)
       const name = (wid: string) => state.workouts.get(wid)?.name ?? '';
       let next: PlanView['next'] = null;
       if (p.model === 'cycle' && p.cycle) {
-        const done = past(memberId).filter((s) => s.planPosition != null).sort((a, b) => b.performedAt.localeCompare(a.performedAt))[0];
+        const done = past(memberId).filter((s) => s.planPosition != null).sort((a, b) => compareInstants(b.performedAt, a.performedAt))[0];
         const n = nextInCycle(p.cycle, done?.planPosition ?? null);
         if (n) next = { position: n.position, workoutId: p.cycle[n.position]!.workoutId!, workoutName: name(p.cycle[n.position]!.workoutId!), restSuggestedBefore: n.restsBefore };
       } else if (p.days) {
@@ -669,7 +670,7 @@ export function createFakeLibraryGateway(state: FakeLibraryState, latencyMs = 0)
             name: w.name,
             exerciseCount: w.exercises.length,
             estimatedMinutes: w.estimatedMinutes,
-            lastSessionAt: past(memberId).filter((x) => x.workoutId === w.workoutId).map((x) => x.performedAt).sort().at(-1) ?? null,
+            lastSessionAt: past(memberId).filter((x) => x.workoutId === w.workoutId).map((x) => x.performedAt).sort(compareInstants).at(-1) ?? null,
           })),
       };
     },

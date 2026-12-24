@@ -3,7 +3,7 @@
 import { describe, expect, it } from 'vitest';
 import { GUILHERME, NOW } from '../src/adapters/outbound/fake-household.ts';
 import { createFakeSessionState, sessionsAt } from '../src/adapters/outbound/fake-session-gateway.ts';
-import { suggestLoad } from '../src/domain/load-suggestion.ts';
+import { lastNoteOf, suggestLoad } from '../src/domain/load-suggestion.ts';
 import { elapsedMs, pauseWorkout, restLeftMs, resumeWorkout, toggleRest } from '../src/domain/session-pause.ts';
 import { adjustRest, keepRest, restToKeep } from '../src/domain/session-rest.ts';
 import { addExerciseAfter, canLinkSuperset, hasChanges, linkSuperset, sessionChanges, skipExercise, suggestedLoad, summarize, supersetOf, unlinkSuperset, type ActiveSession } from '../src/domain/session.ts';
@@ -159,5 +159,17 @@ describe('Regras da execução do treino', () => {
     expect(suggest([12, 12, 12], [12, 12, 12])).toBeNull();
     expect(suggestLoad(sessionsAt(14, TARGET, TARGET, TARGET), [undefined, undefined], 'dumbbell_pair')).toBeNull();
     expect(suggestLoad(sessionsAt(0, TARGET, TARGET, TARGET), TARGET, 'bodyweight')).toBeNull();
+  });
+
+  it('[RF-SAU-EXECUCAO-012] a última sessão é a do instante mais recente, com qualquer fuso na data', () => {
+    // 23:30 at -05:00 is 04:30 UTC of the next day: later than 01:00 UTC, though its text comes before.
+    const at = (performedAt: string, loadKg: number, note: string) => ({ ...sessionsAt(loadKg, TARGET)[0]!, performedAt, note });
+    const history = [
+      at('2026-12-09T01:00:00Z', 14, 'antes'),
+      at('2026-12-08T23:30:00-05:00', 16, 'depois'),
+      at('2026-12-04T10:00:00Z', 14, 'primeira'),
+    ];
+    expect(suggestLoad(history, TARGET, 'dumbbell_pair')).toMatchObject({ kind: 'keep', currentKg: 16 });
+    expect(lastNoteOf(history)).toBe('depois');
   });
 });
