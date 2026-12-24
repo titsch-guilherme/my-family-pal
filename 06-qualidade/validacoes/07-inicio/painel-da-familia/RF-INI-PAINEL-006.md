@@ -52,6 +52,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 Andamento do objetivo em anel | and, ios, web |  |  |  |  |  |
 | C01 Andamento do objetivo em anel | web | unitário (Vitest) | `codigo/apps/web-app/modules/home/tests/painel-dominio.test.ts` | Local (Vitest) | E2 | passou |
 | C01 Andamento do objetivo em anel | web | mockado (Testing Library, gateway simulado) | `codigo/apps/web-app/modules/home/tests/painel-tela.test.tsx` | Local (Vitest) | E2 | passou |
+| C01 Andamento do objetivo em anel | web | unitário (Vitest) | `codigo/apps/web-app/modules/goals/tests/adr-0078-versoes.test.ts` | Local (Vitest) | E4 | passou |
 | C01 Andamento do objetivo em anel | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/07-inicio/02-painel-da-familia.spec.mjs` | dev | E3 | passou |
 | C01 Andamento do objetivo em anel | sau | unitário (Vitest, HTTP em memória) | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-ini-painel.test.ts` | Local (Vitest) | E1 | passou |
 | C02 Vários objetivos na família | and, ios, web |  |  |  |  |  |
@@ -72,6 +73,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E1 | 2026-12-23 | `2048e1d19` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#431; `servico-saude`: command-side 244 e query-side 115 testes |
 | E2 | 2026-12-23 | `04e9ebdfb` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#468; anexos em `06-qualidade/auditorias-de-desenvolvimento/07-inicio/_local/` |
 | E3 | 2026-12-24 | `61a15bdfd` | dev | passou | PR titsch-guilherme/my-family-pal#PRWEB2; jornada web 07/02 no app publicado (`457d83783`, com o deploy de `12901306e` em curso) |
+| E4 | 2026-12-24 | `920b28498` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#PRWEB2; web: goals 117 testes; o registro de medida anota as versões que o Início espera (DIV-379) |
 
 ## 3. RNF verificados junto
 

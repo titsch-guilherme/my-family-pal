@@ -21,7 +21,7 @@ Registros: 18 de 18 RFs; a revalidar: 16.
 | RF-APP-DADOS-003 | Sem conexão: a tela continua legível | automatizado ⚠ revalidar (3 artefato(s)) | 11/11 | E5 2026-12-17 `1833398` Local macOS: Vitest e Chromium: passou | [RF-APP-DADOS-003.md](dados-e-conexao/RF-APP-DADOS-003.md) |
 | RF-APP-DADOS-004 | Sem conexão: ações da família ficam indisponíveis | automatizado ⚠ revalidar (3 artefato(s)) | 15/15 | E6 2026-12-18 `268ec3a` Local macOS: Xcode, simulador de iPhone e swift test: passou | [RF-APP-DADOS-004.md](dados-e-conexao/RF-APP-DADOS-004.md) |
 | RF-APP-DADOS-005 | Preferências e trabalho em andamento sem conexão | em andamento ⚠ revalidar (3 artefato(s)) | 12/12 | E7 2026-12-18 `b0ec0bd` Local macOS: Xcode, simulador iPhone 18 Pro Max, swift test e Maestro: passou | [RF-APP-DADOS-005.md](dados-e-conexao/RF-APP-DADOS-005.md) |
-| RF-APP-DADOS-006 | Voltar de uma criação atualiza a tela de origem | em andamento ⚠ revalidar (3 artefato(s)) | 30/30 | E9 2026-12-24 `61a15bd` Local macOS: Vitest e Chromium: passou | [RF-APP-DADOS-006.md](dados-e-conexao/RF-APP-DADOS-006.md) |
+| RF-APP-DADOS-006 | Voltar de uma criação atualiza a tela de origem | em andamento ⚠ revalidar (3 artefato(s)) | 29/29 | E8 2026-12-17 `1833398` Local macOS: Vitest e Chromium: passou | [RF-APP-DADOS-006.md](dados-e-conexao/RF-APP-DADOS-006.md) |
 
 ### `navegacao-principal`
 

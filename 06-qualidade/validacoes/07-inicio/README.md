@@ -29,7 +29,7 @@ Registros: 27 de 27 RFs; a revalidar: 0.
 | RF-INI-PAINEL-003 | Widget Cardápio de hoje | em andamento | 8/11 | E2 2026-12-24 `61a15bd` dev: passou | [RF-INI-PAINEL-003.md](painel-da-familia/RF-INI-PAINEL-003.md) |
 | RF-INI-PAINEL-004 | Widget Treino de hoje | em andamento | 17/23 | E3 2026-12-24 `61a15bd` dev: passou | [RF-INI-PAINEL-004.md](painel-da-familia/RF-INI-PAINEL-004.md) |
 | RF-INI-PAINEL-005 | Widget Semana de treinos | em andamento | 7/10 | E2 2026-12-24 `61a15bd` dev: passou | [RF-INI-PAINEL-005.md](painel-da-familia/RF-INI-PAINEL-005.md) |
-| RF-INI-PAINEL-006 | Widget Objetivos | em andamento | 10/13 | E3 2026-12-24 `61a15bd` dev: passou | [RF-INI-PAINEL-006.md](painel-da-familia/RF-INI-PAINEL-006.md) |
+| RF-INI-PAINEL-006 | Widget Objetivos | em andamento | 11/14 | E4 2026-12-24 `920b284` Local (Vitest): passou | [RF-INI-PAINEL-006.md](painel-da-familia/RF-INI-PAINEL-006.md) |
 | RF-INI-PAINEL-007 | Dia completo de cada membro | em andamento | 19/25 | E3 2026-12-24 `61a15bd` dev: passou | [RF-INI-PAINEL-007.md](painel-da-familia/RF-INI-PAINEL-007.md) |
 | RF-INI-PAINEL-008 | Sequência de dias completos | em andamento | 34/42 | E5 2026-12-24 `61a15bd` dev: passou | [RF-INI-PAINEL-008.md](painel-da-familia/RF-INI-PAINEL-008.md) |
 | RF-INI-PAINEL-009 | Estados vazio, em andamento e feito | em andamento | 7/10 | E2 2026-12-24 `61a15bd` dev: passou | [RF-INI-PAINEL-009.md](painel-da-familia/RF-INI-PAINEL-009.md) |
