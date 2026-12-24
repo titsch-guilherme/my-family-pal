@@ -1234,6 +1234,694 @@
       "origem": "playwright"
     },
     {
+      "arquivo": "web-assistente-foto-anexada-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "foto-anexada",
+      "rfs": [
+        "RF-IA-CONVERSA-014",
+        "RF-IA-RECEITA-001"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-014:C01",
+        "RF-IA-RECEITA-001:C09"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Foto anexada, antes de enviar",
+      "roteiro": "assistente-foto-anexada",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13141)",
+      "sha": "86f50d0f2",
+      "capturado_em": "2026-12-24T11:51:47",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-foto-anexada-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "foto-anexada",
+      "rfs": [
+        "RF-IA-CONVERSA-014",
+        "RF-IA-RECEITA-001"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-014:C01",
+        "RF-IA-RECEITA-001:C09"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Foto anexada, antes de enviar",
+      "roteiro": "assistente-foto-anexada",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13141)",
+      "sha": "86f50d0f2",
+      "capturado_em": "2026-12-24T11:51:53",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-foto-anexada-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "foto-anexada",
+      "rfs": [
+        "RF-IA-CONVERSA-014",
+        "RF-IA-RECEITA-001"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-014:C01",
+        "RF-IA-RECEITA-001:C09"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Foto anexada, antes de enviar",
+      "roteiro": "assistente-foto-anexada",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13141)",
+      "sha": "86f50d0f2",
+      "capturado_em": "2026-12-24T11:51:57",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-foto-anexada-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "foto-anexada",
+      "rfs": [
+        "RF-IA-CONVERSA-014",
+        "RF-IA-RECEITA-001"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-014:C01",
+        "RF-IA-RECEITA-001:C09"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Foto anexada, antes de enviar",
+      "roteiro": "assistente-foto-anexada",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13141)",
+      "sha": "86f50d0f2",
+      "capturado_em": "2026-12-24T11:51:50",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-foto-embalagem-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "foto-embalagem",
+      "rfs": [
+        "RF-IA-CONVERSA-014"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-014:C05"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Foto de embalagem",
+      "roteiro": "assistente-foto-embalagem",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13141)",
+      "sha": "86f50d0f2",
+      "capturado_em": "2026-12-24T11:52:30",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-foto-embalagem-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "foto-embalagem",
+      "rfs": [
+        "RF-IA-CONVERSA-014"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-014:C05"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Foto de embalagem",
+      "roteiro": "assistente-foto-embalagem",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13141)",
+      "sha": "86f50d0f2",
+      "capturado_em": "2026-12-24T11:52:36",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-foto-embalagem-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "foto-embalagem",
+      "rfs": [
+        "RF-IA-CONVERSA-014"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-014:C05"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Foto de embalagem",
+      "roteiro": "assistente-foto-embalagem",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13141)",
+      "sha": "86f50d0f2",
+      "capturado_em": "2026-12-24T11:52:40",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-foto-embalagem-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "foto-embalagem",
+      "rfs": [
+        "RF-IA-CONVERSA-014"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-014:C05"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Foto de embalagem",
+      "roteiro": "assistente-foto-embalagem",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13141)",
+      "sha": "86f50d0f2",
+      "capturado_em": "2026-12-24T11:52:33",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-foto-equipamento-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "foto-equipamento",
+      "rfs": [
+        "RF-IA-CONVERSA-014"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-014:C06"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Foto de um aparelho da academia",
+      "roteiro": "assistente-foto-equipamento",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13141)",
+      "sha": "86f50d0f2",
+      "capturado_em": "2026-12-24T11:52:43",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-foto-equipamento-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "foto-equipamento",
+      "rfs": [
+        "RF-IA-CONVERSA-014"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-014:C06"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Foto de um aparelho da academia",
+      "roteiro": "assistente-foto-equipamento",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13141)",
+      "sha": "86f50d0f2",
+      "capturado_em": "2026-12-24T11:52:49",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-foto-equipamento-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "foto-equipamento",
+      "rfs": [
+        "RF-IA-CONVERSA-014"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-014:C06"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Foto de um aparelho da academia",
+      "roteiro": "assistente-foto-equipamento",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13141)",
+      "sha": "86f50d0f2",
+      "capturado_em": "2026-12-24T11:52:52",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-foto-equipamento-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "foto-equipamento",
+      "rfs": [
+        "RF-IA-CONVERSA-014"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-014:C06"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Foto de um aparelho da academia",
+      "roteiro": "assistente-foto-equipamento",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13141)",
+      "sha": "86f50d0f2",
+      "capturado_em": "2026-12-24T11:52:46",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-foto-historico-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "foto-ilegivel",
+      "rfs": [
+        "RF-IA-CONVERSA-014"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-014:C10"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Conversa com foto reaberta em outro aparelho: só a marca",
+      "roteiro": "assistente-foto-historico",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13141)",
+      "sha": "86f50d0f2",
+      "capturado_em": "2026-12-24T11:52:17",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-foto-historico-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "foto-ilegivel",
+      "rfs": [
+        "RF-IA-CONVERSA-014"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-014:C10"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Conversa com foto reaberta em outro aparelho: só a marca",
+      "roteiro": "assistente-foto-historico",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13141)",
+      "sha": "86f50d0f2",
+      "capturado_em": "2026-12-24T11:52:24",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-foto-historico-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "foto-ilegivel",
+      "rfs": [
+        "RF-IA-CONVERSA-014"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-014:C10"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Conversa com foto reaberta em outro aparelho: só a marca",
+      "roteiro": "assistente-foto-historico",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13141)",
+      "sha": "86f50d0f2",
+      "capturado_em": "2026-12-24T11:52:27",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-foto-historico-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "foto-ilegivel",
+      "rfs": [
+        "RF-IA-CONVERSA-014"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-014:C10"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Conversa com foto reaberta em outro aparelho: só a marca",
+      "roteiro": "assistente-foto-historico",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13141)",
+      "sha": "86f50d0f2",
+      "capturado_em": "2026-12-24T11:52:21",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-foto-ilegivel-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "foto-ilegivel",
+      "rfs": [
+        "RF-IA-RECEITA-001"
+      ],
+      "criterios": [
+        "RF-IA-RECEITA-001:C08"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Foto sem receita legível",
+      "roteiro": "assistente-foto-ilegivel",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13141)",
+      "sha": "86f50d0f2",
+      "capturado_em": "2026-12-24T11:51:22",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-foto-ilegivel-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "foto-ilegivel",
+      "rfs": [
+        "RF-IA-RECEITA-001"
+      ],
+      "criterios": [
+        "RF-IA-RECEITA-001:C08"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Foto sem receita legível",
+      "roteiro": "assistente-foto-ilegivel",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13141)",
+      "sha": "86f50d0f2",
+      "capturado_em": "2026-12-24T11:51:28",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-foto-ilegivel-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "foto-ilegivel",
+      "rfs": [
+        "RF-IA-RECEITA-001"
+      ],
+      "criterios": [
+        "RF-IA-RECEITA-001:C08"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Foto sem receita legível",
+      "roteiro": "assistente-foto-ilegivel",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13141)",
+      "sha": "86f50d0f2",
+      "capturado_em": "2026-12-24T11:51:31",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-foto-ilegivel-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "foto-ilegivel",
+      "rfs": [
+        "RF-IA-RECEITA-001"
+      ],
+      "criterios": [
+        "RF-IA-RECEITA-001:C08"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Foto sem receita legível",
+      "roteiro": "assistente-foto-ilegivel",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13141)",
+      "sha": "86f50d0f2",
+      "capturado_em": "2026-12-24T11:51:25",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-foto-prato-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "foto-prato",
+      "rfs": [
+        "RF-IA-CONVERSA-014"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-014:C02",
+        "RF-IA-CONVERSA-014:C03",
+        "RF-IA-CONVERSA-014:C04"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Foto do prato vira proposta de registro",
+      "roteiro": "assistente-foto-prato",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13141)",
+      "sha": "86f50d0f2",
+      "capturado_em": "2026-12-24T11:52:01",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-foto-prato-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "foto-prato",
+      "rfs": [
+        "RF-IA-CONVERSA-014"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-014:C02",
+        "RF-IA-CONVERSA-014:C03",
+        "RF-IA-CONVERSA-014:C04"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Foto do prato vira proposta de registro",
+      "roteiro": "assistente-foto-prato",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13141)",
+      "sha": "86f50d0f2",
+      "capturado_em": "2026-12-24T11:52:10",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-foto-prato-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "foto-prato",
+      "rfs": [
+        "RF-IA-CONVERSA-014"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-014:C02",
+        "RF-IA-CONVERSA-014:C03",
+        "RF-IA-CONVERSA-014:C04"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Foto do prato vira proposta de registro",
+      "roteiro": "assistente-foto-prato",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13141)",
+      "sha": "86f50d0f2",
+      "capturado_em": "2026-12-24T11:52:14",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-foto-prato-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "foto-prato",
+      "rfs": [
+        "RF-IA-CONVERSA-014"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-014:C02",
+        "RF-IA-CONVERSA-014:C03",
+        "RF-IA-CONVERSA-014:C04"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Foto do prato vira proposta de registro",
+      "roteiro": "assistente-foto-prato",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13141)",
+      "sha": "86f50d0f2",
+      "capturado_em": "2026-12-24T11:52:06",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-foto-recusada-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "foto-recusada",
+      "rfs": [
+        "RF-IA-RECEITA-001"
+      ],
+      "criterios": [
+        "RF-IA-RECEITA-001:C10"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Arquivo não aceito",
+      "roteiro": "assistente-foto-recusada",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13141)",
+      "sha": "86f50d0f2",
+      "capturado_em": "2026-12-24T11:51:34",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-foto-recusada-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "foto-recusada",
+      "rfs": [
+        "RF-IA-RECEITA-001"
+      ],
+      "criterios": [
+        "RF-IA-RECEITA-001:C10"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Arquivo não aceito",
+      "roteiro": "assistente-foto-recusada",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13141)",
+      "sha": "86f50d0f2",
+      "capturado_em": "2026-12-24T11:51:41",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-foto-recusada-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "foto-recusada",
+      "rfs": [
+        "RF-IA-RECEITA-001"
+      ],
+      "criterios": [
+        "RF-IA-RECEITA-001:C10"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Arquivo não aceito",
+      "roteiro": "assistente-foto-recusada",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13141)",
+      "sha": "86f50d0f2",
+      "capturado_em": "2026-12-24T11:51:44",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-foto-recusada-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "foto-recusada",
+      "rfs": [
+        "RF-IA-RECEITA-001"
+      ],
+      "criterios": [
+        "RF-IA-RECEITA-001:C10"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Arquivo não aceito",
+      "roteiro": "assistente-foto-recusada",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13141)",
+      "sha": "86f50d0f2",
+      "capturado_em": "2026-12-24T11:51:37",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-foto-saude-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "foto-saude",
+      "rfs": [
+        "RF-IA-CONVERSA-014"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-014:C07"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Foto de saúde: sem avaliação",
+      "roteiro": "assistente-foto-saude",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13141)",
+      "sha": "86f50d0f2",
+      "capturado_em": "2026-12-24T11:52:56",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-foto-saude-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "foto-saude",
+      "rfs": [
+        "RF-IA-CONVERSA-014"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-014:C07"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Foto de saúde: sem avaliação",
+      "roteiro": "assistente-foto-saude",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13141)",
+      "sha": "86f50d0f2",
+      "capturado_em": "2026-12-24T11:53:02",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-foto-saude-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "foto-saude",
+      "rfs": [
+        "RF-IA-CONVERSA-014"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-014:C07"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Foto de saúde: sem avaliação",
+      "roteiro": "assistente-foto-saude",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13141)",
+      "sha": "86f50d0f2",
+      "capturado_em": "2026-12-24T11:53:05",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-foto-saude-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "foto-saude",
+      "rfs": [
+        "RF-IA-CONVERSA-014"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-014:C07"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Foto de saúde: sem avaliação",
+      "roteiro": "assistente-foto-saude",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13141)",
+      "sha": "86f50d0f2",
+      "capturado_em": "2026-12-24T11:52:59",
+      "origem": "playwright"
+    },
+    {
       "arquivo": "web-assistente-indisponivel-compact.png",
       "tipo": "imagem",
       "plataforma": "web",
@@ -3203,6 +3891,350 @@
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30162)",
       "sha": "6ba3b0302",
       "capturado_em": "2026-12-24T11:14:53",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-receita-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "receita",
+      "rfs": [
+        "RF-IA-RECEITA-001"
+      ],
+      "criterios": [
+        "RF-IA-RECEITA-001:C03",
+        "RF-IA-RECEITA-001:C05",
+        "RF-IA-RECEITA-001:C06"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Proposta de receita com ingredientes a resolver",
+      "roteiro": "assistente-receita",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13141)",
+      "sha": "86f50d0f2",
+      "capturado_em": "2026-12-24T11:50:32",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-receita-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "receita",
+      "rfs": [
+        "RF-IA-RECEITA-001"
+      ],
+      "criterios": [
+        "RF-IA-RECEITA-001:C03",
+        "RF-IA-RECEITA-001:C05",
+        "RF-IA-RECEITA-001:C06"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Proposta de receita com ingredientes a resolver",
+      "roteiro": "assistente-receita",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13141)",
+      "sha": "86f50d0f2",
+      "capturado_em": "2026-12-24T11:50:40",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-receita-foto-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "receita-foto",
+      "rfs": [
+        "RF-IA-RECEITA-001"
+      ],
+      "criterios": [
+        "RF-IA-RECEITA-001:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Escolher a foto da receita",
+      "roteiro": "assistente-receita-foto",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13141)",
+      "sha": "86f50d0f2",
+      "capturado_em": "2026-12-24T11:50:18",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-receita-foto-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "receita-foto",
+      "rfs": [
+        "RF-IA-RECEITA-001"
+      ],
+      "criterios": [
+        "RF-IA-RECEITA-001:C02"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Escolher a foto da receita",
+      "roteiro": "assistente-receita-foto",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13141)",
+      "sha": "86f50d0f2",
+      "capturado_em": "2026-12-24T11:50:24",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-receita-foto-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "receita-foto",
+      "rfs": [
+        "RF-IA-RECEITA-001"
+      ],
+      "criterios": [
+        "RF-IA-RECEITA-001:C02"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Escolher a foto da receita",
+      "roteiro": "assistente-receita-foto",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13141)",
+      "sha": "86f50d0f2",
+      "capturado_em": "2026-12-24T11:50:27",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-receita-foto-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "receita-foto",
+      "rfs": [
+        "RF-IA-RECEITA-001"
+      ],
+      "criterios": [
+        "RF-IA-RECEITA-001:C02"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Escolher a foto da receita",
+      "roteiro": "assistente-receita-foto",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13141)",
+      "sha": "86f50d0f2",
+      "capturado_em": "2026-12-24T11:50:21",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-receita-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "receita",
+      "rfs": [
+        "RF-IA-RECEITA-001"
+      ],
+      "criterios": [
+        "RF-IA-RECEITA-001:C03",
+        "RF-IA-RECEITA-001:C05",
+        "RF-IA-RECEITA-001:C06"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Proposta de receita com ingredientes a resolver",
+      "roteiro": "assistente-receita",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13141)",
+      "sha": "86f50d0f2",
+      "capturado_em": "2026-12-24T11:50:44",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-receita-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "receita",
+      "rfs": [
+        "RF-IA-RECEITA-001"
+      ],
+      "criterios": [
+        "RF-IA-RECEITA-001:C03",
+        "RF-IA-RECEITA-001:C05",
+        "RF-IA-RECEITA-001:C06"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Proposta de receita com ingredientes a resolver",
+      "roteiro": "assistente-receita",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13141)",
+      "sha": "86f50d0f2",
+      "capturado_em": "2026-12-24T11:50:36",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-receita-pronta-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "receita-pronta",
+      "rfs": [
+        "RF-IA-RECEITA-001"
+      ],
+      "criterios": [
+        "RF-IA-RECEITA-001:C04"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Proposta de receita pronta para salvar",
+      "roteiro": "assistente-receita-pronta",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13141)",
+      "sha": "86f50d0f2",
+      "capturado_em": "2026-12-24T11:50:49",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-receita-pronta-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "receita-pronta",
+      "rfs": [
+        "RF-IA-RECEITA-001"
+      ],
+      "criterios": [
+        "RF-IA-RECEITA-001:C04"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Proposta de receita pronta para salvar",
+      "roteiro": "assistente-receita-pronta",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13141)",
+      "sha": "86f50d0f2",
+      "capturado_em": "2026-12-24T11:50:57",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-receita-pronta-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "receita-pronta",
+      "rfs": [
+        "RF-IA-RECEITA-001"
+      ],
+      "criterios": [
+        "RF-IA-RECEITA-001:C04"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Proposta de receita pronta para salvar",
+      "roteiro": "assistente-receita-pronta",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13141)",
+      "sha": "86f50d0f2",
+      "capturado_em": "2026-12-24T11:51:02",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-receita-pronta-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "receita-pronta",
+      "rfs": [
+        "RF-IA-RECEITA-001"
+      ],
+      "criterios": [
+        "RF-IA-RECEITA-001:C04"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Proposta de receita pronta para salvar",
+      "roteiro": "assistente-receita-pronta",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13141)",
+      "sha": "86f50d0f2",
+      "capturado_em": "2026-12-24T11:50:53",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-receita-salva-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "receita-salva",
+      "rfs": [
+        "RF-IA-RECEITA-001"
+      ],
+      "criterios": [
+        "RF-IA-RECEITA-001:C07"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Receita salva",
+      "roteiro": "assistente-receita-salva",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13141)",
+      "sha": "86f50d0f2",
+      "capturado_em": "2026-12-24T11:51:06",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-receita-salva-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "receita-salva",
+      "rfs": [
+        "RF-IA-RECEITA-001"
+      ],
+      "criterios": [
+        "RF-IA-RECEITA-001:C07"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Receita salva",
+      "roteiro": "assistente-receita-salva",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13141)",
+      "sha": "86f50d0f2",
+      "capturado_em": "2026-12-24T11:51:15",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-receita-salva-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "receita-salva",
+      "rfs": [
+        "RF-IA-RECEITA-001"
+      ],
+      "criterios": [
+        "RF-IA-RECEITA-001:C07"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Receita salva",
+      "roteiro": "assistente-receita-salva",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13141)",
+      "sha": "86f50d0f2",
+      "capturado_em": "2026-12-24T11:51:19",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-receita-salva-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "receita-salva",
+      "rfs": [
+        "RF-IA-RECEITA-001"
+      ],
+      "criterios": [
+        "RF-IA-RECEITA-001:C07"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Receita salva",
+      "roteiro": "assistente-receita-salva",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13141)",
+      "sha": "86f50d0f2",
+      "capturado_em": "2026-12-24T11:51:10",
       "origem": "playwright"
     },
     {
