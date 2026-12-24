@@ -8,6 +8,8 @@ import type { DependentsReader, MemberContextReader } from '../ports/member-cont
 const DEFAULT_PAGE_SIZE = 20;
 const CURSOR_FORMAT = /^[\w-]+$/;
 
+export type ListMyActions = ReturnType<typeof listMyActionsHandler>;
+
 export interface ListMyActionsDeps {
   readonly members: MemberContextReader;
   readonly dependents: DependentsReader;
