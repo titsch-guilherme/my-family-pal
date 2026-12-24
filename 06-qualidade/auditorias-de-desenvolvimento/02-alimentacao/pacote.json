@@ -355,7 +355,7 @@
     "TEXTO:targets.whoSees": "7852dc10e9c31ce3",
     "TEXTO:targets.whoSeesBody": "37e036ccdfcb84ee",
     "DADOS": "1f6483f6e29e58e5",
-    "ROTEIRO": "55fb99dd1b2b0e3b",
+    "ROTEIRO": "17ba5274a21f2385",
     "TEXTO:common.back": "9e6fd4d0027fdbd6",
     "TEXTO:common.cancel": "79493de11dd68b32",
     "TEXTO:common.close": "8a9606ddd30d406b",
@@ -622,7 +622,15 @@
     "TEXTO:foods.errorServingTooLarge": "9d627b55d7cafb07",
     "TEXTO:foods.errorCompositeCycle": "73aaac2096cbb76f",
     "TEXTO:foods.errorCompositeFood": "a8289726e0dc1447",
-    "TEXTO:foods.errorInComposites": "8b5043088ba11323"
+    "TEXTO:foods.errorInComposites": "8b5043088ba11323",
+    "TEXTO:targets.compositeFood": "ef3fa7ca753fdc2d",
+    "TEXTO:targets.dailyFoods": "be5c21bf4f48e327",
+    "TEXTO:targets.dailyFoodsCount": "1f7f9fa72e6268f6",
+    "TEXTO:targets.dailyFoodsNote": "bb45deb0930da4de",
+    "TEXTO:targets.dailyFoodsNoteOf": "3b53b7c67e836ff3",
+    "TEXTO:targets.dailyFoodsOne": "2a80c997673e514f",
+    "TEXTO:targets.errorTargetsRequired": "3f03ab715ea10507",
+    "TEXTO:targets.errorTooManyDailyFoods": "ab2bbed31bc0cbe4"
   },
   "mudancas": [
     {
@@ -5124,6 +5132,87 @@
       "sha": "3b638c1f4",
       "de": "7985345a4bca7505",
       "para": "19ceb207a072fdff"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "mecanica",
+      "ref": "DIV-1672",
+      "em": "2026-12-24T18:15:30",
+      "sha": "b605c2be7",
+      "de": "55fb99dd1b2b0e3b",
+      "para": "17ba5274a21f2385"
+    },
+    {
+      "item": "TEXTO:targets.compositeFood",
+      "classe": "mecanica",
+      "ref": "DIV-1672",
+      "em": "2026-12-24T18:15:31",
+      "sha": "b605c2be7",
+      "de": "",
+      "para": "ef3fa7ca753fdc2d"
+    },
+    {
+      "item": "TEXTO:targets.dailyFoods",
+      "classe": "mecanica",
+      "ref": "DIV-1672",
+      "em": "2026-12-24T18:15:33",
+      "sha": "b605c2be7",
+      "de": "",
+      "para": "be5c21bf4f48e327"
+    },
+    {
+      "item": "TEXTO:targets.dailyFoodsCount",
+      "classe": "mecanica",
+      "ref": "DIV-1672",
+      "em": "2026-12-24T18:15:34",
+      "sha": "b605c2be7",
+      "de": "",
+      "para": "1f7f9fa72e6268f6"
+    },
+    {
+      "item": "TEXTO:targets.dailyFoodsNote",
+      "classe": "mecanica",
+      "ref": "DIV-1672",
+      "em": "2026-12-24T18:15:35",
+      "sha": "b605c2be7",
+      "de": "",
+      "para": "bb45deb0930da4de"
+    },
+    {
+      "item": "TEXTO:targets.dailyFoodsNoteOf",
+      "classe": "mecanica",
+      "ref": "DIV-1672",
+      "em": "2026-12-24T18:15:37",
+      "sha": "b605c2be7",
+      "de": "",
+      "para": "3b53b7c67e836ff3"
+    },
+    {
+      "item": "TEXTO:targets.dailyFoodsOne",
+      "classe": "mecanica",
+      "ref": "DIV-1672",
+      "em": "2026-12-24T18:15:39",
+      "sha": "b605c2be7",
+      "de": "",
+      "para": "2a80c997673e514f"
+    },
+    {
+      "item": "TEXTO:targets.errorTargetsRequired",
+      "classe": "mecanica",
+      "ref": "DIV-1672",
+      "em": "2026-12-24T18:15:40",
+      "sha": "b605c2be7",
+      "de": "",
+      "para": "3f03ab715ea10507"
+    },
+    {
+      "item": "TEXTO:targets.errorTooManyDailyFoods",
+      "classe": "mecanica",
+      "ref": "DIV-1672",
+      "em": "2026-12-24T18:15:42",
+      "sha": "b605c2be7",
+      "de": "",
+      "para": "ab2bbed31bc0cbe4"
     }
   ]
 }
