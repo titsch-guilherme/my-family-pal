@@ -1,6 +1,6 @@
 {
   "modulo": "08-tarefas-e-calendario",
-  "atualizado": "2026-12-24T01:57:35",
+  "atualizado": "2026-12-24T01:58:08",
   "itens": {
     "PQ:TAR-P-01": {
       "tipo": "PQ",
@@ -3045,7 +3045,7 @@
   "auditorias": [
     {
       "data": "2026-12-24",
-      "gerado_em": "2026-12-24T01:57:35",
+      "gerado_em": "2026-12-24T01:58:07",
       "total_rf": 51,
       "prontos": 0,
       "percentual": 0.0,

@@ -94,8 +94,12 @@ export class CognitoOperatorDirectory implements OperatorDirectory {
 
   /** An administrator cannot delete the passkeys of someone else in Cognito, so the account is created again. */
   async resetFactors(operator: Operator): Promise<Operator> {
+    return this.reactivate(operator, operator);
+  }
+
+  async reactivate(operator: Operator, { name, roles }: Invitation): Promise<Operator> {
     await this.#client.send(new AdminDeleteUserCommand({ UserPoolId: this.#pool, Username: await this.#usernameOf(operator) }));
-    return this.#create(operator.email, operator.name, operator.roles, operator.operatorId);
+    return this.#create(operator.email, name, roles, operator.operatorId);
   }
 
   async signOutEverywhere(operator: Operator): Promise<void> {

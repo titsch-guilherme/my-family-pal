@@ -42,7 +42,11 @@ export class MemoryOperatorDirectory implements OperatorDirectory {
   }
 
   async resetFactors(operator: Operator): Promise<Operator> {
-    return this.#save({ ...operator, status: 'invited', totp: false, invitedAt: this.#clock.now() });
+    return this.reactivate(operator, operator);
+  }
+
+  async reactivate(operator: Operator, { name, roles }: Invitation): Promise<Operator> {
+    return this.#save({ ...operator, name, roles, status: 'invited', totp: false, invitedAt: this.#clock.now() });
   }
 
   async signOutEverywhere(operator: Operator): Promise<void> {

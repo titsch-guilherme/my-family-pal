@@ -72,13 +72,21 @@ export interface EnvConfig {
    */
   readonly webApp?: { readonly hiddenModules: readonly WebAppModule[] };
   /**
-   * The assistant (api-agente). Left out, the environment has none of its resources. The model comes with the guardrail
-   * and with the regions of its inference profile allowed in the organization; until then the assistant answers that it
-   * is unavailable.
+   * The assistant (api-agente). Left out, the environment has none of its resources. Without a model it answers that it is
+   * unavailable.
    */
   readonly assistant?: {
     /** Requests per second of the whole environment, before the quota per person of the service. */
     readonly throttle: { readonly rate: number; readonly burst: number };
+    /** Needs its regions allowed in the organization (DEC-1004) and one first call in the account (07-devops/operacao). */
+    readonly model?: {
+      /** Inference profile that stays in the United States (DEC-1001). */
+      readonly id: `us.${string}`;
+      /** US dollars per million tokens, for the monthly limit of a family. */
+      readonly prices: { readonly input: number; readonly output: number; readonly cacheRead: number; readonly cacheWrite: number };
+      /** Options that only this model knows, such as how much it reasons. */
+      readonly fields?: Readonly<Record<string, unknown>>;
+    };
   };
   /**
    * Apex zone of `mfp-shared` where prod writes its records (ADR-0003: prod lives on the apex) through the role

@@ -64,13 +64,13 @@ SIGLA_STATUS = {"a fazer": "AF", "em implementação": "EI", "implementada": "OK
 
 ABREV = {"and": "app-android", "ios": "app-ios", "web": "web-app", "admin": "web-admin-app",
          "land": "landing-page", "agente": "api-agente", "mcp-mem": "mcp-membros", "id-fam": "servico-identidade-familia",
-         "ali": "servico-alimentacao", "sau": "servico-saude",
+         "ali": "servico-alimentacao", "sau": "servico-saude", "bko": "servico-backoffice",
          "tar": "servico-tarefas-e-calendario", "notif": "servico-notificacoes"}
 SIGLA = {v: k for k, v in ABREV.items()}
 UI = {"app-android", "app-ios", "web-app", "web-admin-app", "landing-page"}
-SERVICOS = {"servico-identidade-familia", "servico-alimentacao", "servico-saude",
+SERVICOS = {"servico-identidade-familia", "servico-alimentacao", "servico-saude", "servico-backoffice",
             "servico-tarefas-e-calendario", "servico-notificacoes"}
-ORDEM_COMP = ["servico-identidade-familia", "servico-alimentacao", "servico-saude",
+ORDEM_COMP = ["servico-identidade-familia", "servico-alimentacao", "servico-saude", "servico-backoffice",
               "servico-tarefas-e-calendario", "servico-notificacoes", "api-agente", "mcp-membros",
               "app-android", "app-ios", "web-app", "landing-page", "web-admin-app"]
 # Componentes que só recebem specs dos RFs do próprio módulo (decisão do responsável em 2026-12-08)
@@ -79,7 +79,7 @@ CHAMA_CONTRATOS = ("api-agente", "mcp-membros")  # chamam os contratos dos servi
 PLATAFORMAS_DS_ALVO = ["app-android", "app-ios", "web-app"]
 USAM_UI_DO_WEB = ("landing-page", "web-admin-app")  # usam o mesmo @mfp/ui do web-app: a spec do componente é a do web-app
 
-SVC_PASTA = {"servico-identidade-familia": "family", "servico-alimentacao": "nutrition", "servico-saude": "health",
+SVC_PASTA = {"servico-identidade-familia": "family", "servico-alimentacao": "nutrition", "servico-saude": "health", "servico-backoffice": "backoffice",
              "servico-tarefas-e-calendario": "planner", "servico-notificacoes": "notifications"}
 
 # Onde mora cada componente no código e como se testa (ADR-0030 a 0036, 09-modulos-e-camadas)
