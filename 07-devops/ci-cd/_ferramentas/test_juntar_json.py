@@ -86,6 +86,22 @@ class MergeTest(unittest.TestCase):
         self.assertEqual(out["rodadas"], [{"rodada": "r20", "itens": 5}])
         self.assertEqual(disputed, ["rodadas[r20].itens"])
 
+    def test_a_round_generated_twice_counts_once_and_the_new_round_stays(self):
+        first = {"rodada": "r04", "gerada_em": "2026-12-10T01:47:05", "itens": 116, "aprovados": 1}
+        last = {**first, "gerada_em": "2026-12-10T01:47:13", "itens": 117}
+        new = {"rodada": "r05", "gerada_em": "2026-12-11T01:00:00", "itens": 118, "aprovados": 2}
+        for theirs in ([last], [first, last]):              # the base already cleaned, or not yet
+            other = {"rodada": "r06", "gerada_em": "2026-12-12T01:00:00", "itens": 119, "aprovados": 3}
+            out, disputed = self.merge({"rodadas": [first, last]}, {"rodadas": [first, last, new]}, {"rodadas": [*theirs, other]})
+            self.assertEqual(disputed, [])
+            self.assertEqual(sorted(r["rodada"] for r in out["rodadas"]), ["r04", "r05", "r06"])
+            self.assertIn(last, out["rodadas"])
+
+    def test_a_repeated_round_with_different_decisions_is_still_disputed(self):
+        rows = [{"rodada": "r04", "gerada_em": "1", "aprovados": 1}, {"rodada": "r04", "gerada_em": "2", "aprovados": 2}]
+        disputed = self.merge({"rodadas": []}, {"rodadas": rows}, {"rodadas": rows[:1]})[1]
+        self.assertEqual(disputed, ["rodadas: chave repetida"])
+
     def test_package_keeps_the_changes_of_both_sides_and_the_last_hash(self):
         def change(at, old, new):
             return {"item": "ROTEIRO", "em": at, "de": old, "para": new}
