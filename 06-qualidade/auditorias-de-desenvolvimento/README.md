@@ -33,6 +33,7 @@ O relatório que o portão gera é **a** evidência do PR (substitui capturas, v
 │   ├── consistencia_prototipo.py   compara a estrutura com a base: mudança parcial × escopo do RF e da capacidade
 │   ├── auditoria_dev.py            pronto [--carimbar] | pacote | pre-voo | testes | capturas | registrar-captura | importar-capturas | ligar | specs | auditar | gate [--fechamento] (só biblioteca padrão)
 │   ├── comparar-design.cjs         aderência de cada captura ao protótipo aprovado (Playwright)
+│   ├── servir-repositorio.cjs      servidor de arquivos dos protótipos, usado por auditar-prototipo e comparar-design
 │   ├── capturar-web.cjs            capturas do web-app com Playwright, pelo roteiro; recusa servidor que não é desta worktree
 │   └── capturar-dispositivo.sh     captura assistida (adb, simctl): só para o que ainda não tem teste
 └── 01-identidade-e-familia/        mesmo nome do módulo em 01-requisitos-funcionais

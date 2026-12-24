@@ -9,8 +9,8 @@ export const invalid = (reason: string): Refusal => ({ state: 'refused', status:
 /** A query of the family of the person, with their permissions. */
 export type Read = <T>(slug: 'family' | 'health' | 'nutrition', query: string, params?: Readonly<Record<string, string>>) => Promise<T>;
 
-/** Queries about whoever asks, in no family. */
-const OF_THE_ACCOUNT: ReadonlySet<string> = new Set(['GetMyPreferences']);
+/** Of the account, whatever its family: the contract takes no `familyId`. */
+const OF_THE_ACCOUNT = new Set(['GetMyPreferences']);
 
 /** What `build` makes of its reads, or the refusal of the first one that was refused. */
 export const reading = async <T extends object>(services: ServiceClient, { caller, member, conversationId, locale }: ToolContext, build: (read: Read) => Promise<T | Refusal> | T | Refusal): Promise<T | Refusal> => {
@@ -29,7 +29,8 @@ export const reading = async <T extends object>(services: ServiceClient, { calle
   }
 };
 
-export const isRefusal = (value: object): value is Refusal => 'state' in value;
+/** By its value: a food has a `state` too. */
+export const isRefusal = (value: object): value is Refusal => 'state' in value && (value.state === 'refused' || value.state === 'failed');
 
 export interface Member {
   readonly memberId: string;
