@@ -6654,6 +6654,26 @@
         "web:foods"
       ]
     },
+    "foods.sourceOff": {
+      "en-US": "Source: Open Food Facts (ODbL).",
+      "pt-BR": "Fonte: Open Food Facts (ODbL).",
+      "nota": "O nome Open Food Facts não se traduz (RF-ALI-ALIMENTO-020).",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "foods.sourceOffVerified": {
+      "en-US": "Source: Open Food Facts (ODbL), reviewed by our team.",
+      "pt-BR": "Fonte: Open Food Facts (ODbL), conferido pela equipe.",
+      "nota": "O nome Open Food Facts não se traduz (RF-ALI-ALIMENTO-020).",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
     "foods.sourceBase": {
       "en-US": "Source: USDA FoodData Central (public domain).",
       "pt-BR": "Fonte: USDA FoodData Central (domínio público).",

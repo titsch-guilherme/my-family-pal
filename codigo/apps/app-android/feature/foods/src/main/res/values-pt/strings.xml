@@ -129,6 +129,8 @@
     <string name="foods_empty_family_body">Busque no catálogo base ou cadastre um alimento com os valores do rótulo.</string>
     <string name="foods_liquid_hint">líquido, medido em mililitros</string>
     <string name="foods_source_base_verified">Fonte: catálogo base (USDA FoodData Central, domínio público), conferido pela equipe.</string>
+    <string name="foods_source_off">Fonte: Open Food Facts (ODbL).</string>
+    <string name="foods_source_off_verified">Fonte: Open Food Facts (ODbL), conferido pela equipe.</string>
     <string name="foods_source_base">Fonte: USDA FoodData Central (domínio público).</string>
     <string name="foods_base_read_only">Alimentos do catálogo base não podem ser alterados. Adicione à família para usar com as suas medidas e marcar alérgenos.</string>
     <string name="foods_add_to_family">Adicionar ao catálogo da família</string>

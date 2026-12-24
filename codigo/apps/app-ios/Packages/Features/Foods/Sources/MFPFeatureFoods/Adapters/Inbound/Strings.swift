@@ -130,6 +130,8 @@ enum T {
     static var foodsEmptyFamilyBody: String { pick("Busque no catálogo base ou cadastre um alimento com os valores do rótulo.", "Search the base catalog or create a food with the values on the label.") }
     static var foodsLiquidHint: String { pick("líquido, medido em mililitros", "liquid, measured in milliliters") }
     static var foodsSourceBaseVerified: String { pick("Fonte: catálogo base (USDA FoodData Central, domínio público), conferido pela equipe.", "Source: base catalog (USDA FoodData Central, public domain), reviewed by our team.") }
+    static var foodsSourceOff: String { pick("Fonte: Open Food Facts (ODbL).", "Source: Open Food Facts (ODbL).") }
+    static var foodsSourceOffVerified: String { pick("Fonte: Open Food Facts (ODbL), conferido pela equipe.", "Source: Open Food Facts (ODbL), reviewed by our team.") }
     static var foodsSourceBase: String { pick("Fonte: USDA FoodData Central (domínio público).", "Source: USDA FoodData Central (public domain).") }
     static var foodsBaseReadOnly: String { pick("Alimentos do catálogo base não podem ser alterados. Adicione à família para usar com as suas medidas e marcar alérgenos.", "Base catalog foods can't be changed. Add it to the family to use your own measures and mark allergens.") }
     static var foodsAddToFamily: String { pick("Adicionar ao catálogo da família", "Add to the family catalog") }
