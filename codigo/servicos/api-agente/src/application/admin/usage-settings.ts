@@ -94,6 +94,7 @@ const applyChange = async <TResult>(
     ([name, current]): SettingChange => ({
       ...last,
       ...(name === 'monthlyCap' ? { setting: 'monthlyCap', field: null } : { setting: 'requestLimit', field: name }),
+      familyId: null,
       previous: valueOf(before, name),
       current,
       channel,

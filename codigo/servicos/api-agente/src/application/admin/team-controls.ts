@@ -1,14 +1,15 @@
-import type { AuditTarget, Clock, Effect, Reason, Session, TwoStepCommand } from '@mfp/admin-kit/core';
+import type { AuditTarget, Clock, Effect, IdGenerator, Reason, Session, TwoStepCommand } from '@mfp/admin-kit/core';
 import { ConflictError, DomainError, ValidationError } from '@mfp/service-kit/errors';
 import { isExceptionInForce, isPauseInForce, type CapException, type Pause } from '../../domain/team-controls.ts';
 import type { ControlsStore } from '../../ports/admin/controls-store.ts';
-import type { SettingsStore } from '../../ports/admin/settings-store.ts';
+import type { SettingChange, SettingsStore } from '../../ports/admin/settings-store.ts';
 import { dollars } from './money.ts';
 
 export interface ControlsDeps {
   readonly controls: ControlsStore;
   readonly settings: Pick<SettingsStore, 'inForce'>;
   readonly clock: Clock;
+  readonly ids: IdGenerator;
 }
 
 const changedMeanwhile = (): ConflictError => new ConflictError('Outra pessoa mudou isto agora há pouco. Confira e tente de novo.', 'control_changed');
@@ -23,6 +24,19 @@ const refusePast = (inForce: boolean): void => {
 };
 
 const familyTarget = ({ familyId, familyName }: { readonly familyId: string; readonly familyName?: string | undefined }): AuditTarget => ({ type: 'family', id: familyId, ...(familyName ? { label: familyName } : {}) });
+
+/** The line of the change in the history of the settings (RN-BKO-USOIA-005). An exception that is over counts as none. */
+const entryOf = (previous: CapException | undefined, current: number | null, familyId: string, reason: Reason, { operator, channel }: Session, now: Date): SettingChange => ({
+  at: now.toISOString(),
+  by: operator.name,
+  setting: 'familyException',
+  field: null,
+  familyId,
+  previous: previous && isExceptionInForce(previous, now) ? previous.monthlyCapUsd : null,
+  current,
+  channel,
+  reason: reason.text,
+});
 
 /** The exceptions in force, for `QRY-AdminGetAssistantUsageSettings`. */
 export const exceptionsInForce = async ({ controls, clock }: { readonly controls: Pick<ControlsStore, 'exceptions'>; readonly clock: Clock }): Promise<readonly CapException[]> => {
@@ -40,7 +54,7 @@ export interface SetCapException {
 }
 
 /** CMD-AdminSetFamilyAssistantCapException (RF-BKO-USOIA-003). One per family: a new one takes the place of the other. */
-export const setCapException = ({ controls, settings, clock }: ControlsDeps) =>
+export const setCapException = ({ controls, settings, clock, ids }: ControlsDeps) =>
   ({
     async preview({ familyId, familyName, monthlyCapUsd, until }): Promise<Effect> {
       refusePast(isExceptionInForce({ until: until ?? null }, clock.now()));
@@ -54,7 +68,8 @@ export const setCapException = ({ controls, settings, clock }: ControlsDeps) =>
       const previous = await controls.exceptionOf(familyId);
       const exception: CapException = { familyId, familyName: familyName ?? previous?.familyName ?? familyId, monthlyCapUsd, until: until ?? null, ...decisionOf(reason, session, now) };
       const result = { exception };
-      if (!(await controls.setException(exception, { previous, idempotency: idempotency.recordFor({ result }) }))) throw changedMeanwhile();
+      const entry = entryOf(previous, monthlyCapUsd, familyId, reason, session, now);
+      if (!(await controls.setException(exception, { previous, idempotency: idempotency.recordFor({ result }), changeId: ids.next(), entry }))) throw changedMeanwhile();
       return {
         result,
         changes: [
@@ -71,7 +86,7 @@ export interface RemoveCapException {
 }
 
 /** CMD-AdminRemoveFamilyAssistantCapException: the default cap of the moment is worth again (RN-BKO-USOIA-006). */
-export const removeCapException = ({ controls, settings, clock }: ControlsDeps) => {
+export const removeCapException = ({ controls, settings, clock, ids }: ControlsDeps) => {
   const current = async (familyId: string): Promise<CapException> => {
     const exception = await controls.exceptionOf(familyId);
     if (!exception || !isExceptionInForce(exception, clock.now())) throw new DomainError('no_cap_exception', 'Esta família não tem exceção de teto.');
@@ -82,9 +97,10 @@ export const removeCapException = ({ controls, settings, clock }: ControlsDeps) 
       const [exception, { settings: inForce }] = await Promise.all([current(familyId), settings.inForce()]);
       return { effect: `O teto desta família volta de ${dollars(exception.monthlyCapUsd)} para o padrão, ${dollars(inForce.monthlyCapUsd)} por mês, a partir de agora.`, target: familyTarget(exception) };
     },
-    async execute({ familyId }, _session, { idempotency }) {
+    async execute({ familyId, reason }, session, { idempotency }) {
       const previous = await current(familyId);
-      if (!(await controls.removeException({ previous, idempotency: idempotency.recordFor({ result: null }) }))) throw changedMeanwhile();
+      const entry = entryOf(previous, null, familyId, reason, session, clock.now());
+      if (!(await controls.removeException({ previous, idempotency: idempotency.recordFor({ result: null }), changeId: ids.next(), entry }))) throw changedMeanwhile();
       return { result: null, changes: [{ field: 'monthlyCapUsd', before: previous.monthlyCapUsd, after: null }] };
     },
   } satisfies TwoStepCommand<RemoveCapException>;

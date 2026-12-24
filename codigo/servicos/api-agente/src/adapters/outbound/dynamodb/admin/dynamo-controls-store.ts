@@ -2,10 +2,10 @@ import { BatchWriteCommand, GetCommand, QueryCommand, TransactWriteCommand } fro
 import type { IdempotencyRecord } from '@mfp/service-kit';
 import { DuplicateRequestError } from '@mfp/service-kit/errors';
 import type { CapException, Pause } from '../../../../domain/team-controls.ts';
-import type { ControlChange, ControlsStore } from '../../../../ports/admin/controls-store.ts';
+import type { ControlChange, ControlsStore, ExceptionChange } from '../../../../ports/admin/controls-store.ts';
 import type { TeamControls, TeamControlsEraser, TeamControlsReader } from '../../../../ports/team-controls.ts';
 import type { DocumentClientLike } from '../document-client.ts';
-import { idempotencyPut } from './dynamo-settings-store.ts';
+import { changePut, idempotencyPut } from './dynamo-settings-store.ts';
 
 const EXCEPTIONS = 'SETTINGS#EXCEPTIONS';
 const PAUSES = 'SETTINGS#PAUSES';
@@ -48,12 +48,12 @@ export class DynamoControlsStore implements ControlsStore, TeamControlsReader, T
     return this.#get<CapException>(exceptionKey(familyId));
   }
 
-  setException(exception: CapException, change: ControlChange<CapException>): Promise<boolean> {
-    return this.#write(exceptionKey(exception.familyId), exception, change);
+  setException(exception: CapException, change: ExceptionChange): Promise<boolean> {
+    return this.#write(exceptionKey(exception.familyId), exception, change, [changePut(this.#tableName, change.changeId, change.entry)]);
   }
 
-  removeException(change: ControlChange<CapException> & { readonly previous: CapException }): Promise<boolean> {
-    return this.#write(exceptionKey(change.previous.familyId), undefined, change);
+  removeException(change: ExceptionChange & { readonly previous: CapException }): Promise<boolean> {
+    return this.#write(exceptionKey(change.previous.familyId), undefined, change, [changePut(this.#tableName, change.changeId, change.entry)]);
   }
 
   pauses(): Promise<readonly Pause[]> {
@@ -112,7 +112,12 @@ export class DynamoControlsStore implements ControlsStore, TeamControlsReader, T
   }
 
   /** Without `next`, the record is removed. */
-  async #write(key: Key, next: CapException | Pause | undefined, { previous, idempotency }: { readonly previous: { readonly setAt: string } | undefined; readonly idempotency: IdempotencyRecord }): Promise<boolean> {
+  async #write(
+    key: Key,
+    next: CapException | Pause | undefined,
+    { previous, idempotency }: { readonly previous: { readonly setAt: string } | undefined; readonly idempotency: IdempotencyRecord },
+    history: readonly ReturnType<typeof changePut>[] = [],
+  ): Promise<boolean> {
     const TableName = this.#tableName;
     const condition = previous
       ? { ConditionExpression: 'setAt = :setAt', ExpressionAttributeValues: { ':setAt': previous.setAt } }
@@ -120,7 +125,7 @@ export class DynamoControlsStore implements ControlsStore, TeamControlsReader, T
     try {
       await this.#client.send(
         new TransactWriteCommand({
-          TransactItems: [next ? { Put: { TableName, Item: { ...key, ...next }, ...condition } } : { Delete: { TableName, Key: key, ...condition } }, idempotencyPut(TableName, idempotency)],
+          TransactItems: [next ? { Put: { TableName, Item: { ...key, ...next }, ...condition } } : { Delete: { TableName, Key: key, ...condition } }, idempotencyPut(TableName, idempotency), ...history],
         }),
       );
       return true;

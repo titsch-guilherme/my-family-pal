@@ -224,7 +224,7 @@ describe('RF-BKO-USOIA-006 Histórico das mudanças de parâmetro e volta ao val
     await admin.change('rafa', LIMITS, { limits: { durationSeconds: 45 }, reason: { category: 'other', text: 'respostas longas' } });
     const { body } = await admin.query('bia', CHANGES);
     expect(adminContractErrors(CHANGES, body)).toEqual([]);
-    const by = { at: NOW.toISOString(), by: 'Rafa', channel: 'web' };
+    const by = { at: NOW.toISOString(), by: 'Rafa', channel: 'web', familyId: null };
     expect(body).toEqual({
       items: [
         { ...by, setting: 'requestLimit', field: 'durationSeconds', previous: 60, current: 45, reason: 'respostas longas' },

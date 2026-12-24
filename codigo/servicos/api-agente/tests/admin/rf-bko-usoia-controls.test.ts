@@ -65,6 +65,16 @@ describe('RF-BKO-USOIA-003 Definir uma exceção de teto para uma família', () 
     expect(await admin.preview('rafa', NO_EXCEPTION, { familyId: 'fam-1' })).toMatchObject({ body: { code: 'no_cap_exception' } });
   });
 
+  it('[RF-BKO-USOIA-006] C01 Histórico: the exceptions are in it too, set and removed (RN-BKO-USOIA-005)', async () => {
+    const { admin } = await world();
+    await admin.change('rafa', EXCEPTION, { ...FAMILY, monthlyCapUsd: 6 });
+    await admin.change('rafa', NO_EXCEPTION, { familyId: 'fam-1' });
+    const { body } = await admin.query('bia', 'AdminListAssistantSettingChanges');
+    expect(adminContractErrors('AdminListAssistantSettingChanges', body)).toEqual([]);
+    const line = { setting: 'familyException', familyId: 'fam-1', field: null, by: 'Rafa', channel: 'web', reason: REASON.text };
+    expect(body.items).toMatchObject([{ ...line, previous: 6, current: null }, { ...line, previous: null, current: 6 }]);
+  });
+
   it('[RF-BKO-USOIA-003] C04 Suporte não define exceção', async () => {
     const { admin } = await world();
     for (const name of [EXCEPTION, NO_EXCEPTION]) expect(await admin.preview('bia', name, { familyId: 'fam-1', ...(name === EXCEPTION ? { monthlyCapUsd: 6 } : {}) })).toMatchObject({ status: 403, body: { code: 'role_not_allowed' } });

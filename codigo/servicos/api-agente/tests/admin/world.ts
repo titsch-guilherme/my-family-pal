@@ -22,7 +22,7 @@ export interface Stores {
 
 const memoryStores = (): Stores => {
   const settings = new MemorySettingsStore();
-  return { settings, usage: new MemoryUsageRepository(), controls: new MemoryControlsStore(settings.answered) };
+  return { settings, usage: new MemoryUsageRepository(), controls: new MemoryControlsStore(settings) };
 };
 
 /** The management operations over the stores the chat uses, with Rafa (administrator), Bia (support) and Caio (curator). */

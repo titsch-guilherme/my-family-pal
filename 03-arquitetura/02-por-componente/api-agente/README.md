@@ -132,8 +132,8 @@ Sem cache de dados de domínio (sempre consulta os serviços). Estado: históric
 | Sinais de alerta | `PK=USAGE#SIGNALS`, `SK=<hora>#<userId>` | `ttl` de 30 dias. Um item por pedido com recusa de serviço, bloqueio do executor, corte ou teto estourado: só contagens, nomes e ids. Saem com a conta |
 | Teto e limites em vigor | `PK=SETTINGS`, `SK=USAGE` | Lido a cada pedido. `version` impede que uma mudança apague outra |
 | Exceção de teto | `PK=SETTINGS#EXCEPTIONS`, `SK=FAMILY#<familyId>` | Uma por família, lida a cada pedido. Vale até o fim da data final, em UTC |
-| Pausa | `PK=SETTINGS#PAUSES`, `SK=FAMILY#<familyId>` ou `USER#<userId>` | Uma por família ou pessoa, lida a cada pedido. O assistente volta no começo da data final, em UTC, que é o dia mostrado no app (`RF-IA-CONVERSA-018`) |
-| Histórico de teto e limites | `PK=SETTINGS#CHANGES`, `SK=<changeId>#<campo>` | Sem `ttl` |
+| Pausa | `PK=SETTINGS#PAUSES`, `SK=FAMILY#<familyId>` ou `USER#<userId>` | Uma por família ou pessoa, lida a cada pedido (DEC-1444, no lugar do AppConfig do ADR-0072 §2). O assistente volta no começo da data final, em UTC, que é o dia mostrado no app (`RF-IA-CONVERSA-018`) |
+| Histórico de teto, limites e exceções | `PK=SETTINGS#CHANGES`, `SK=<changeId>#<campo>` | Sem `ttl` |
 | Resposta de um command de gestão | `PK=IDEMPOTENCY#<operatorId>`, `SK=<chave>` | Com `ttl`; gravada na transação da mudança |
 
 Quando a conta é excluída (`EVT-UserAccountDeleted`), a reação `account-erasure` (fila com DLQ e Lambda própria) apaga tudo o que está em `USER#<userId>` e as mensagens das conversas (`RN-IDF-AUTH-010`, `RN-IA-CONVERSA-010`). O registro de ações é auditoria: fica até o `ttl` dele (`RN-IA-LIMITES-010`). O uso por família fica. Quando a família é excluída (`EVT-FamilyDeleted`), a mesma reação apaga a exceção e a pausa dela e o nome dela dos itens de uso, e o painel mostra o id (`DEC-1443`).

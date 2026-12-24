@@ -1,18 +1,26 @@
 import type { IdempotencyRecord } from '@mfp/service-kit';
 import type { CapException, Pause } from '../../../domain/team-controls.ts';
-import type { ControlChange, ControlsStore } from '../../../ports/admin/controls-store.ts';
+import type { ControlChange, ControlsStore, ExceptionChange } from '../../../ports/admin/controls-store.ts';
+import type { SettingChange } from '../../../ports/admin/settings-store.ts';
 import type { TeamControls, TeamControlsReader } from '../../../ports/team-controls.ts';
 
 const pauseKey = ({ scope, familyId, userId }: Pick<Pause, 'scope' | 'familyId' | 'userId'>): string => (scope === 'family' ? familyId : `user ${userId}`);
 
-/** Local runs and tests only (ADR-0067). `answered` keeps the answer of the command, as the transaction does in the table. */
+interface SameTable {
+  /** The answer of the command. */
+  readonly answered: (record: IdempotencyRecord) => void;
+  /** The history of the settings. */
+  readonly recorded: (changeId: string, change: SettingChange) => void;
+}
+
+/** Local runs and tests only (ADR-0067). `table` writes what the transaction writes in the table of the settings. */
 export class MemoryControlsStore implements ControlsStore, TeamControlsReader {
   readonly #exceptions = new Map<string, CapException>();
   readonly #pauses = new Map<string, Pause>();
-  readonly #answered: (record: IdempotencyRecord) => void;
+  readonly #table: SameTable;
 
-  constructor(answered: (record: IdempotencyRecord) => void = () => undefined) {
-    this.#answered = answered;
+  constructor(table: SameTable = { answered: () => undefined, recorded: () => undefined }) {
+    this.#table = table;
   }
 
   controlsOf(familyId: string, userId: string): Promise<TeamControls> {
@@ -28,12 +36,12 @@ export class MemoryControlsStore implements ControlsStore, TeamControlsReader {
     return Promise.resolve(this.#exceptions.get(familyId));
   }
 
-  setException(exception: CapException, change: ControlChange<CapException>): Promise<boolean> {
-    return this.#write(this.#exceptions, exception.familyId, exception, change);
+  setException(exception: CapException, change: ExceptionChange): Promise<boolean> {
+    return this.#recorded(change, this.#write(this.#exceptions, exception.familyId, exception, change));
   }
 
-  removeException(change: ControlChange<CapException> & { readonly previous: CapException }): Promise<boolean> {
-    return this.#write(this.#exceptions, change.previous.familyId, undefined, change);
+  removeException(change: ExceptionChange & { readonly previous: CapException }): Promise<boolean> {
+    return this.#recorded(change, this.#write(this.#exceptions, change.previous.familyId, undefined, change));
   }
 
   pauses(): Promise<readonly Pause[]> {
@@ -52,11 +60,16 @@ export class MemoryControlsStore implements ControlsStore, TeamControlsReader {
     return this.#write(this.#pauses, pauseKey(change.previous), undefined, change);
   }
 
+  async #recorded({ changeId, entry }: ExceptionChange, written: Promise<boolean>): Promise<boolean> {
+    if (await written) this.#table.recorded(changeId, entry);
+    return written;
+  }
+
   #write<T extends { readonly setAt: string }>(records: Map<string, T>, key: string, next: T | undefined, { previous, idempotency }: ControlChange<T>): Promise<boolean> {
     if (records.get(key)?.setAt !== previous?.setAt) return Promise.resolve(false);
     if (next) records.set(key, next);
     else records.delete(key);
-    this.#answered(idempotency);
+    this.#table.answered(idempotency);
     return Promise.resolve(true);
   }
 }

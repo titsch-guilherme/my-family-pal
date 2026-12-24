@@ -29,11 +29,11 @@ function Table({ caption, columns, children }: { readonly caption: string; reado
 }
 
 /** The person with their family under it, or the family. */
-function Who({ about, to, under }: { readonly about: Target; readonly to: string; readonly under?: string }) {
+function Who({ about, to, under, className = 'mfp-data-table__row-link' }: { readonly about: Target; readonly to: string; readonly under?: string; readonly className?: string }) {
   const second = about.userName === null ? under : about.familyName;
   return (
     <td>
-      <Link className="mfp-data-table__row-link" to={to}>
+      <Link className={className} to={to}>
         {about.userName ?? about.familyName}
       </Link>
       {second ? (
@@ -52,7 +52,11 @@ function Alerts({ alerts }: { readonly alerts: readonly Alert[] }) {
       {alerts.map((alert) => (
         <tr key={alert.id}>
           {/* The counts are of a person; an alert about the family has none to open. */}
-          <Who about={alert} to={alert.userId === null ? familyPath(alert.familyId) : `/assistant-monitoring/pauses/alerts/${encodeURIComponent(alert.id)}`} />
+          {alert.userId === null ? (
+            <Who about={alert} to={familyPath(alert.familyId)} />
+          ) : (
+            <Who about={alert} to={`/assistant-monitoring/pauses/alerts/${encodeURIComponent(alert.id)}`} className="mfp-button mfp-button--text mfp-button--sm" />
+          )}
           <td>{alertName(alert.kind)}</td>
           <td>{moment(alert.detectedAt)}</td>
           <td>
@@ -87,7 +91,7 @@ export function PausesTab() {
           </tr>
         ))}
       </Table>
-      <p className="mfp-text-caption mfp-text-secondary admin-usage__weekly">{t.opsUsage.reviewWeekly}</p>
+      <p className="mfp-text-caption mfp-text-secondary">{t.opsUsage.reviewWeekly}</p>
       <Table caption={t.opsUsage.pausesWithDate(whole(dated.length))} columns={[t.opsUsage.who, t.ops.until, t.ops.reason, t.opsUsage.since, t.ops.by]}>
         {dated.map((pause) => (
           <tr key={pauseKey(pause)}>
