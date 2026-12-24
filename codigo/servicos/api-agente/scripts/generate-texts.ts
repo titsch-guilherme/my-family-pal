@@ -89,6 +89,8 @@ const KEYS = [
   'goals.reactivate',
   'health.countSets',
   'health.countSetsOne',
+  'health.durationHours',
+  'health.durationHoursMinutes',
   'health.durationMinutes',
   'menu.adjustMeal',
   'menu.approveBody',
@@ -123,6 +125,7 @@ const KEYS = [
   'nutrition.servings',
   'nutrition.unmarkFavorite',
   'nutrition.valuesPer',
+  'opsAudit.last30',
   'pending.cancelBody',
   'pending.invite',
   'pending.renew',
@@ -194,7 +197,10 @@ const KEYS = [
   'workouts.removeFromPlanCycleBody',
   'workouts.removeFromPlanTitle',
   'workouts.removeFromPlanWeeklyBody',
+  'workouts.targetShort',
+  'workouts.targetShortWeight',
   'workouts.useThisPlan',
+  'workouts.weightRange',
 ];
 
 type Entry = Readonly<Record<'en-US' | 'pt-BR', string | readonly string[]>>;
