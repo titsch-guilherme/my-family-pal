@@ -94,6 +94,14 @@ describe('member data of the health module', () => {
     expect((await ask('marina', 'rafa')).values.goals).toEqual(hiddenFor('marina'));
   });
 
+  it('[RF-BKO-VISAO-005] C02 opens the data of a dependent only with a reveal of that dependent', async () => {
+    const { ask, reveal } = await setup();
+    await reveal('bia', 30, 'marina');
+    expect((await ask(THEO)).values.workouts).toEqual(hiddenFor(THEO));
+    await reveal('bia', 30, THEO);
+    expect((await ask(THEO)).values.workouts).not.toMatchObject({ hidden: true });
+  });
+
   it('[RF-BKO-VISAO-005] C03 shows nothing to who only reads, even with a reveal', async () => {
     const { ask, reveal } = await setup();
     await reveal('leo');

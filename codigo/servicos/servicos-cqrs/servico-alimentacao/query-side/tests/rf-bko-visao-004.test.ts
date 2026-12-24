@@ -109,6 +109,14 @@ describe('member data of the nutrition module', () => {
     expect((await ask(MEMBERS.marina, 'rafa')).values.macroTargets).toEqual(hiddenFor(MEMBERS.marina));
   });
 
+  it('[RF-BKO-VISAO-005] C02 opens the data of a dependent only with a reveal of that dependent', async () => {
+    const { ask, reveal } = await setup();
+    await reveal('bia', 30, MEMBERS.marina);
+    expect((await ask(MEMBERS.theo)).values.macroTargets).toEqual(hiddenFor(MEMBERS.theo));
+    await reveal('bia', 30, MEMBERS.theo);
+    expect((await ask(MEMBERS.theo)).values.macroTargets).not.toMatchObject({ hidden: true });
+  });
+
   it('[RF-BKO-VISAO-005] C03 shows nothing to who only reads, even with a reveal', async () => {
     const { ask, reveal } = await setup();
     await reveal('leo');
