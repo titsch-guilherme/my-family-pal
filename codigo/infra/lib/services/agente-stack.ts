@@ -79,8 +79,18 @@ export class AgenteStack extends Stack {
         resources: [props.table.tableArn, `${props.table.tableArn}/index/${BY_UPDATED_AT}`],
       }),
     );
-    // Puts there what the person sends, and takes it away: of what is in it, only the keys are read, to delete.
-    chat.addToRolePolicy(new iam.PolicyStatement({ actions: ['PutItem', 'DeleteItem', 'BatchWriteItem', 'Query'].map((action) => `dynamodb:${action}`), resources: [props.sharedTable.tableArn] }));
+    // Puts there what the person sends, and takes it away. What is in it cannot be read: only which copies there are, to delete.
+    const findCopies = new iam.PolicyStatement({
+      actions: ['dynamodb:Query'],
+      resources: [props.sharedTable.tableArn],
+      conditions: {
+        'ForAllValues:StringEquals': { 'dynamodb:Attributes': ['PK', 'SK', 'conversationId'] },
+        // The list above says nothing of a request that names no attribute, which gets all of them.
+        StringEquals: { 'dynamodb:Select': 'SPECIFIC_ATTRIBUTES' },
+      },
+    });
+    chat.addToRolePolicy(new iam.PolicyStatement({ actions: ['PutItem', 'DeleteItem', 'BatchWriteItem'].map((action) => `dynamodb:${action}`), resources: [props.sharedTable.tableArn] }));
+    chat.addToRolePolicy(findCopies);
     chat.addToRolePolicy(new iam.PolicyStatement({ actions: ['s3:PutObject', 's3:GetObject', 's3:DeleteObject'], resources: [props.photos.arnForObjects('photos/*')] }));
     // Without it, a photo that is not there is answered as one it may not read.
     chat.addToRolePolicy(new iam.PolicyStatement({ actions: ['s3:ListBucket'], resources: [props.photos.bucketArn] }));
@@ -109,7 +119,9 @@ export class AgenteStack extends Stack {
 
     // A deleted account takes its conversations along (RN-IDF-AUTH-010, RN-IA-CONVERSA-010).
     const erasure = fn('AccountErasure', agentDist('account-erasure'), 'index.handler', { TABLE_NAME: props.table.tableName, SHARED_TABLE_NAME: props.sharedTable.tableName, ...pseudonym.variables }, 30);
-    erasure.addToRolePolicy(new iam.PolicyStatement({ actions: ['dynamodb:Query', 'dynamodb:BatchWriteItem'], resources: [props.table.tableArn, props.sharedTable.tableArn] }));
+    erasure.addToRolePolicy(new iam.PolicyStatement({ actions: ['dynamodb:Query', 'dynamodb:BatchWriteItem'], resources: [props.table.tableArn] }));
+    erasure.addToRolePolicy(new iam.PolicyStatement({ actions: ['dynamodb:BatchWriteItem'], resources: [props.sharedTable.tableArn] }));
+    erasure.addToRolePolicy(findCopies);
     props.key.grantEncryptDecrypt(erasure);
     pseudonym.grantRead(erasure);
     accountErasure(this, prefix, erasure, { bus: props.bus, alarms: props.alarms, service: SERVICE });

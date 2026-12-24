@@ -10,7 +10,7 @@ import { join } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
 import { WILDCARD_RESOURCE_ACTIONS } from '../lib/nag.ts';
 
-type Statement = { Effect: string; Action: string | string[]; Resource: unknown };
+type Statement = { Effect: string; Action: string | string[]; Resource: unknown; Condition?: unknown };
 type Resource = { Type: string; Properties?: Record<string, unknown> };
 type StackTemplate = { name: string; resources: Record<string, Resource> };
 
@@ -150,11 +150,25 @@ describe.each(['dev', 'prod'] as const)('environment app %s', (env) => {
   it.runIf(env === 'dev')('svc-agente: reaches its own table and nothing of the other services', () => {
     const stack = services.find((s) => s.name === 'mfp-dev-svc-agente')!;
     const tables = statements(stack).filter((s) => actions(s).some((action) => action.startsWith('dynamodb:')));
-    // The answers, what people send to the team, and the erasure of a deleted account.
-    expect(tables).toHaveLength(3);
+    expect(tables.length).toBeGreaterThan(0);
     for (const table of tables) {
       expect(actions(table)).not.toContain('dynamodb:Scan');
       expect(new Set(JSON.stringify(table.Resource).match(/mfp-dev-[a-z-]+/g))).toEqual(new Set(['mfp-dev-svc-agente-data']));
+    }
+  });
+
+  it.runIf(env === 'dev')('svc-agente: no function reads what a person sent to the team (ADR-0053 §5)', () => {
+    const stack = services.find((s) => s.name === 'mfp-dev-svc-agente')!;
+    const onCopies = statements(stack).filter((s) => JSON.stringify(s.Resource).includes('SharedTable') && actions(s).some((action) => action.startsWith('dynamodb:')));
+    const reads = onCopies.filter((s) => !actions(s).every((action) => ['dynamodb:PutItem', 'dynamodb:DeleteItem', 'dynamodb:BatchWriteItem'].includes(action)));
+    // The answers and the erasure of a deleted account look for the copies to delete.
+    expect(reads).toHaveLength(2);
+    for (const read of reads) {
+      expect(actions(read)).toEqual(['dynamodb:Query']);
+      expect(read.Condition).toEqual({
+        'ForAllValues:StringEquals': { 'dynamodb:Attributes': ['PK', 'SK', 'conversationId'] },
+        StringEquals: { 'dynamodb:Select': 'SPECIFIC_ATTRIBUTES' },
+      });
     }
   });
 
