@@ -1,0 +1,7 @@
+{
+  "modulo": "09-onboarding",
+  "contrato": "family",
+  "data_de_referencia": "2026-12-08",
+  "observacao": "O módulo não consulta serviço nenhum (ADR-0091): as páginas vêm do artefato apresentacoes e o registro fica no aparelho. As novidades que o protótipo mostra são exemplos, não publicadas.",
+  "respostas": {}
+}

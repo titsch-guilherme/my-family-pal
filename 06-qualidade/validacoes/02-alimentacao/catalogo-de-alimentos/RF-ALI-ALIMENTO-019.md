@@ -31,7 +31,7 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Contrato | `codigo/contratos/nutrition/queries/GetFoodDiary.v1.json` | `f958d6b7b83b8491` | E1 |
 | Contrato | `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` | `02a8cf1e7fd041b5` | E4 |
 | Contrato | `codigo/contratos/nutrition/commands/SetFoodMenuMeals.v1.json` | `12a70637b792fabd` | E1 |
-| Tela | `alimentacao/Alimentos` | `41d26bc3186e6a83` | E2 |
+| Tela | `alimentacao/Alimentos` | `91b890bb4722a9e5` | E4 |
 | Componente | `ActionDock` | `d67f7589857e9fd0` | E1 |
 | Componente | `Badge` | `ee6d5a9ea892e214` | E1 |
 | Componente | `Banner` | `ccded58ba9b878c6` | E1 |
@@ -83,6 +83,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E1 | 2026-12-23 | `833e08b9` | Local (Vitest) | passou | branch `claude/project-thread-l8lig3` (PR do serviço e do contrato); command-side e query-side do `servico-alimentacao` |
 | E2 | 2026-12-23 | `7fdb5751` | Local (Vitest) | passou | branch `claude/project-thread-l8lig3` (PR do web); módulos `foods` e `menu` do web-app |
 | E3 | 2026-12-23 | `ee503107` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#465, depois de trazer a main; módulos `foods` e `menu` do web-app e capturas do web refeitas |
+| E4 | 2026-12-24 | `9dbdab46` | Local (Vitest) | passou | texto sem artigo (DEC-1187), capturas refeitas e jornada E2E web 02/12 contra dev (C01 a C03); módulos `foods` e `menu` do web-app |
 | E4 | 2026-12-24 | `82f57fef` | Local (Vitest) | passou | revisão do PR titsch-guilherme/my-family-pal#474; command-side e query-side do `servico-alimentacao`, módulos `foods` e `menu` do web-app |
 
 ## 3. RNF verificados junto
@@ -100,6 +101,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V2 | 2026-12-23 | só web: Tela `alimentacao/Alimentos` 10d63832→41d26bc3 | C01, C02, C03, C04, C05 | — | E2 |
 | V3 | 2026-12-23 | só web: Componente `Snackbar` 40edabe7→4043294f | C01, C02, C03, C04, C05 | — | E3 |
 | V4 | 2026-12-24 | Contrato `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` 8648b815→02a8cf1e | C01, C02, C03, C04, C05 | — | E4 |
+| V5 | 2026-12-24 | só web: Tela `alimentacao/Alimentos` 41d26bc3→91b890bb | C01, C02, C03, C04, C05 | — | E4 |
 
 ## 5. Critérios retirados
 
@@ -110,4 +112,4 @@ Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a últ
 
 ## 6. Desvios e observações
 
-Só o serviço e o contrato. Web, Android e iOS (capturas de C01 e C02 e E2E de C01, C02 e C03) entram nos PRs de cada plataforma.
+Serviço, contrato e web. Android e iOS (capturas de C01 e C02 e E2E de C01, C02 e C03) entram nos PRs de cada plataforma.

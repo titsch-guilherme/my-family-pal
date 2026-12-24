@@ -3,7 +3,7 @@ id: UA-SAU-EXERCICIO
 status: rascunho
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/exercicios, 01-requisitos-funcionais/04-assistente-ia]
 afeta: [api-agente]
-atualizado: 2026-12-09
+atualizado: 2026-12-24
 ---
 
 # uso-via-assistente — exercicios
@@ -15,7 +15,7 @@ Histórico e recordes são dado de **saúde** e, de dependente, também de **dep
 | Ferramenta | Tipo | O que faz | Quem pode usar | Confirmação | Requisitos |
 |---|---|---|---|---|---|
 | `search_exercises` | query | Busca na biblioteca (base e da família) por nome, grupo muscular e equipamento | qualquer membro da família | nenhuma | RF-SAU-EXERCICIO-001 |
-| `get_exercise` | query | Detalhe: músculos, equipamento, tipo de registro, passos | qualquer membro da família | nenhuma | RF-SAU-EXERCICIO-002 |
+| `get_exercise` | query | Detalhe: músculos, equipamento, tipo de registro (e modo de tempo), passos | qualquer membro da família | nenhuma | RF-SAU-EXERCICIO-002 |
 | `create_custom_exercise` | command | Cria exercício personalizado da família | adulto; dependente com conta | nenhuma | RF-SAU-EXERCICIO-003 |
 | `update_custom_exercise` | command | Altera exercício personalizado | adulto; dependente com conta (os que criou) | nenhuma | RF-SAU-EXERCICIO-004 |
 | `delete_custom_exercise` | command | Exclui exercício personalizado (sai dos treinos; histórico fica) | adulto; dependente com conta (os que criou) | simples | RF-SAU-EXERCICIO-004 |
@@ -30,7 +30,7 @@ Histórico e recordes são dado de **saúde** e, de dependente, também de **dep
 | "Que exercício de costas dá pra fazer só com halteres?" | `search_exercises(grupo=costas, equipamento=halteres)`; lista até 5 com o grupo primário. |
 | "Quanto eu peguei no supino da última vez?" | `get_exercise_history`; responde "60 kg × 10, 10 e 8 em 5/12; 1RM estimado de 80 kg". |
 | "Bati algum recorde essa semana?" | `list_personal_records` dos últimos 7 dias. |
-| "Cria o exercício 'subida no caixote com mochila', pernas" | Pergunta o tipo de registro se faltar; `create_custom_exercise`. |
+| "Cria o exercício 'subida no caixote com mochila', pernas" | Pergunta o tipo de registro se faltar (por tempo, se é contagem regressiva ou cronômetro); `create_custom_exercise`. |
 | "Qual o recorde do Theo na barra fixa?" | Responsável: `list_personal_records(member=Theo)`. Não responsável: explica. |
 
 ## Permissões e limites

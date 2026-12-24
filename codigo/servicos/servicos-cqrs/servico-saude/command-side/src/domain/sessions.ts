@@ -42,14 +42,15 @@ export interface SessionExerciseInput {
 }
 
 /** The values of a set follow the exercise's log type (RN-SAU-EXECUCAO-003, RN-SAU-EXERCICIO-002). */
+const followsLogType = (info: Pick<ExerciseInfo, 'logType'>, set: SessionSet): boolean =>
+  info.logType === 'duration'
+    ? set.durationSeconds !== undefined
+    : info.logType === 'distance_duration'
+      ? set.durationSeconds !== undefined || set.distanceMeters !== undefined
+      : set.reps !== undefined;
+
 const checkSetValues = (info: Pick<ExerciseInfo, 'logType'>, set: SessionSet, pointer: string): void => {
-  const ok =
-    info.logType === 'duration'
-      ? set.durationSeconds !== undefined
-      : info.logType === 'distance_duration'
-        ? set.durationSeconds !== undefined || set.distanceMeters !== undefined
-        : set.reps !== undefined;
-  if (!ok) throw invalid('set-values-required', 'Informe os valores da série conforme o tipo de registro do exercício.', pointer);
+  if (!followsLogType(info, set)) throw invalid('set-values-required', 'Informe os valores da série conforme o tipo de registro do exercício.', pointer);
 };
 
 const noteOf = (note: string | undefined, pointer: string): string | undefined => {
@@ -80,11 +81,14 @@ export const sessionExercises = (
 ): SessionExercise[] => {
   const exercises = input.map((e, i): SessionExercise => {
     const before = previous.find((p) => p.exerciseId === e.exerciseId);
-    const info: ExerciseInfo =
+    const today: ExerciseInfo =
       findExercise(work, e.exerciseId) ??
       (before
         ? { exerciseId: e.exerciseId, origin: 'family', customName: before.exerciseName ?? e.exerciseName ?? null, logType: before.logType, equipment: before.equipment, primaryMuscles: before.primaryMuscles, secondaryMuscles: before.secondaryMuscles, status: 'active', createdBy: null }
         : requireExercise(work, e.exerciseId, `/exercises/${i}/exerciseId`));
+    // The exercise may have changed its log type since the session (a review of the catalog, or the family editing its own
+    // exercise): what was done with the old one stays valid, under the type the session kept (RN-SAU-TREINO-006).
+    const info = before && !e.sets.filter(isDone).every((set) => followsLogType(today, set)) ? { ...today, logType: before.logType } : today;
     const indexes = new Set<number>();
     const sets = e.sets.map((set, j) => {
       if (indexes.has(set.setIndex)) throw invalid('duplicate-set-index', 'Série repetida.', `/exercises/${i}/sets/${j}/setIndex`);
