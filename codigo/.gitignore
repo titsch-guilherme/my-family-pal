@@ -16,3 +16,5 @@ apps/app-android/**/build/
 DerivedData/
 xcuserdata/
 *.xcuserstate
+# Module Federation (error diagnostics of a failed build)
+.mf/
