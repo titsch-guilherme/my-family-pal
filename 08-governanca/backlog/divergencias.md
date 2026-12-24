@@ -263,7 +263,7 @@ Achadas em 2026-12-18 pelas jornadas E2E do catálogo de alimentos (DIV-186 a 19
 
 ## Módulo 05 — backoffice
 
-(Faixa DIV-510 a DIV-519 da implementação do backoffice.)
+(Faixas DIV-510 a DIV-519 e DIV-1200 a DIV-1219 da implementação do backoffice.)
 
 | ID | Tipo | Ponta A | Ponta B | Achada em | Estado | Decisão | Correção |
 |---|---|---|---|---|---|---|---|
@@ -277,6 +277,7 @@ Achadas em 2026-12-18 pelas jornadas E2E do catálogo de alimentos (DIV-186 a 19
 | DIV-517 | tela x contrato | O protótipo `Operadores` diz "Será pedida a sua passkey" ao mudar o papel; `AdminChangeOperatorRoles` e o `RN-BKO-ACESSO-005` não pedem | O serviço segue o contrato e a regra | 2026-12-23, serviço de operadores | corrigida | DEC-1016 | Regra, contrato e serviço passam a pedir a passkey, também no convite |
 | DIV-518 | requisito x plataforma | `RN-BKO-ACESSO-009` bloqueia a conta por 15 minutos depois de cinco falhas, e o contrato tem a situação `locked` | O Cognito aplica o próprio bloqueio progressivo, sem prazo configurável, e não o informa pela API | 2026-12-23, serviço de operadores | corrigida | DEC-1017 | A regra adota o bloqueio progressivo do Cognito, e `locked` sai do contrato |
 | DIV-519 | requisito x contrato | Histórias e regras aprovadas do módulo 05 respondem `role_not_allowed` a um papel sem permissão; o catálogo administrativo e o serviço, `role_forbidden` | O painel e o MCP esperariam um código que a API não envia | 2026-12-24, revisão do PR 469 | corrigida | DEC-003 | Vale o requisito aprovado: catálogo e serviço passam a `role_not_allowed` |
+| DIV-1200 | requisito x plataforma | `RF-BKO-ACESSO-001` C02 e C03 pedem ao painel a mensagem "Use uma passkey com biometria ou PIN" e o botão "Usar outro método"; a tela `Entrar` não dá saída a quem está sem acesso | A passkey é lida na página de login gerenciado do Cognito, que não deixa o painel mostrar mensagem própria, e o protótipo já chama o outro método de "Usar código do aplicativo autenticador" | 2026-12-24, login web do painel | corrigida | DEC-1201 | C02 e C03 descrevem o que acontece no login gerenciado, C02 passa da camada mockada para o E2E, e o estado `semAcesso` ganha "Sair" |
 
 ## Módulos 01 e 03 — regras decididas na revisão do 02
 
