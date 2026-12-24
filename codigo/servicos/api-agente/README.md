@@ -21,22 +21,26 @@ Node 26.14.0, TypeScript 7.0.2 e **Fastify 5.12.8**, arquitetura hexagonal ([ADR
 
 | Contrato | Situação |
 |---|---|
-| `QRY-GetAssistantStart` | Pronto. Foto e sessão de treino entram com os RFs delas |
-| `CMD-SendMessage`, `CMD-StopResponse` | Prontos para texto e sugestões, com as consultas e as ações listadas abaixo. Foto, resposta por opções e modo treino entram com os RFs deles |
-| `CMD-ResolvePendingAction` | Pronto para confirmações, de uma ação ou de uma lista. Propostas entram com os RFs delas |
-| `CMD-UndoAssistantAction` | Pronto para o registro de progresso e o "comi o planejado", por 10 minutos. O que desfaz fica no registro da ação, com só o id do que foi criado, e o serviço dono decide com a permissão do momento |
+| `QRY-GetAssistantStart` | Pronto. A sessão de treino não vem daqui: o app a lê do serviço de saúde (DEC-1532) |
+| `CMD-SendMessage`, `CMD-StopResponse` | Prontos para texto, sugestões e foto, com as consultas e as ações listadas abaixo. Com `sessionContext`, responde em modo treino. Resposta por opções entra com o RF dela |
+| `CMD-ResolvePendingAction` | Pronto para confirmações, de uma ação ou de uma lista, e para as propostas de refeição, plano de treino e receita |
+| `CMD-UndoAssistantAction` | Pronto para o registro de progresso, o "comi o planejado" e a série registrada, por 10 minutos. O que desfaz fica no registro da ação, com só o id do que foi criado, e o serviço dono decide com a permissão do momento |
 | `QRY-ListConversations`, `QRY-GetConversation`, `CMD-DeleteConversation`, `CMD-DeleteAllConversations` | Prontos |
 | Demais contratos de `codigo/contratos/agent` | A fazer |
 
 Ações: `COMMANDS`, em `scripts/generate-tools.ts`, diz quais commands o assistente usa. Cada um tem o seu cartão em `adapters/outbound/tools`: `confirmations.ts` (o que muda, antes do toque) ou `results.ts` (o que mudou, quando o contrato não pede confirmação). Um command sem cartão impede o serviço de subir. Hoje há:
 
 - **Família**: nome, papéis, convites, dependentes, perfis e, das preferências, o idioma e as unidades (`family.ts`).
-- **Saúde**: progresso, avaliação corporal, objetivos, treinos, planos, exercícios próprios e o treino já feito. Criar ou editar um treino inteiro ainda não.
-- **Alimentação**: diário, metas, dieta e alergias, favoritos, cardápio da semana, alimentos da família e receitas. Registrar uma refeição livre, gerar o cardápio e criar uma receita ainda não: são propostas.
+- **Saúde**: progresso, avaliação corporal, objetivos, treinos, planos, exercícios próprios e o treino já feito. Um plano inteiro sai como proposta.
+- **Alimentação**: diário, metas, dieta e alergias, favoritos, cardápio da semana, alimentos da família e receitas. Gerar o cardápio da semana com pedidos. Uma refeição dita em palavras livres e uma receita por texto saem como propostas.
 
 Quem vê cada ferramenta sai da autorização do contrato: as só de administrador não vão para os outros adultos, e o dependente com conta recebe só as que o contrato abre para ele (`RN-IA-FERRAMENTAS-004`). É uma camada a mais: quem decide é o serviço dono.
 
 O que o cartão mostra vem sempre dos serviços, nunca do modelo. Para achar o registro que o modelo citou, a ferramenta pede dados que não vão no command (`LOOKUP_PARAMS`: de quem é, qual medida, qual dia). Sem `memberId`, a ação é da pessoa que conversa. O valor de saúde aparece só no cartão: o registro de ações guarda o `record` do cartão, sem ele (`RN-IA-LIMITES-015`).
+
+**Propostas** (ADR-0054): as ferramentas `propose_*` (`PROPOSALS`, em `scripts/generate-tools.ts`) só montam o cartão, com tudo o que será salvo. O toque em salvar, por até 30 minutos, manda os commands do serviço dono. Se um é recusado, os anteriores são desfeitos e o cartão continua lá para outro toque. Se um fica sem resposta, ele pode ter sido gravado: nada é desfeito, o cartão mostra o que ficou salvo e outro toque continua com as mesmas chaves, sem gravar duas vezes. Quando algo fica salvo sem o resto, o serviço escreve o log `proposal.not_undone`, que aciona um alarme.
+
+**Treino em andamento** (`workout-session.ts`, `RF-IA-TREINO-*`): começar, registrar uma série, desfazer, concluir e descartar. Onde a sessão vive decide o que sai (ADR-0065): no web, os commands do serviço de saúde; nos aparelhos, um `session_action` que o app aplica. O `sessionContext` do pedido diz qual sessão está na tela e em que revisão. Se ela mudou, nada é gravado e a resposta traz o aviso `assistant.workout.stale`. Cada pedido registra no máximo uma série. Os parâmetros que o modelo vê (`WORKOUT_PARAMS`) são próprios, porque os commands pedem ids que ele não conhece. O aviso de dor (`domain/pain.ts`) vem de uma lista de palavras, como o de emergência. O `sessionContext` nunca vai para o log.
 
 Ação que depende do aparelho sai como botão (`device_action`), e nada acontece sem o toque (`RF-IA-CONVERSA-010`). A ferramenta devolve o botão em `shown`, que vai para a conversa e não para o modelo. O de compartilhar leva só o id do convite: o app pede o link a `QRY-GetInviteShareLink` no toque, e o link nunca passa pelo modelo, pela conversa guardada ou pelo registro de ações. O de abrir o leitor (`lookup_food_by_barcode` sem o número) só sai nos apps Android e iOS. O app diz qual é no cabeçalho `X-Client-Platform` (`web`, `android` ou `ios`; sem ele, `web`), e é por ele também que o idioma não é gravado a partir do iPhone (ADR-0082 §4, `DEC-1550`).
 

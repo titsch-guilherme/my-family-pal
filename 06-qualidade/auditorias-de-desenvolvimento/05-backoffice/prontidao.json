@@ -1,14 +1,16 @@
 {
   "modulo": "05-backoffice",
-  "sha": "7133e3f57",
-  "data": "2026-12-24T12:55:32",
-  "pronto": true,
-  "bloqueios": 0,
+  "sha": "47cc0dd10",
+  "data": "2026-12-24T15:39:12",
+  "pronto": false,
+  "bloqueios": 3,
   "secoes": [
     {
       "chave": "requisitos",
       "titulo": "Requisitos aprovados e sem mudança depois",
-      "bloqueios": [],
+      "bloqueios": [
+        "1 item(ns) aprovados e alterados depois (nova rodada, ou `recarimbar` se a correção foi mecânica): ART-DADOS-EXEMPLO"
+      ],
       "avisos": [],
       "resumo": "63 de 63 RFs prontos"
     },
@@ -17,23 +19,22 @@
       "titulo": "Protótipos: auditoria do gabarito (controles nativos, tamanho zero, vazamento, classes, estados)",
       "bloqueios": [],
       "avisos": [],
-      "resumo": "352 renderizações em 9 telas"
+      "resumo": "372 renderizações em 9 telas"
     },
     {
       "chave": "consistencia",
       "titulo": "Protótipos: consistência entre tamanhos, estados e telas da capacidade",
       "bloqueios": [],
       "avisos": [
-        "FichaUsuario [parcial] `mfp-badge` \"Ativa\": saiu em FichaUsuario: confirmarBloqueio@compact, confirmarBloqueio@expanded, confirmarBloqueio@large, confirmarBloqueio@medium, encerrarSessoes@compact, encerrarSessoes@expanded (+26); continua como era em FichaFamilia: assistentePausado@compact, assistentePausado@expanded, assistentePausado@large, assistentePausado@medium, pausaPessoa@compact, pausaPessoa@expanded (+14)",
-        "FichaFamilia [parcial] `mfp-badge` \"Ativo\": 1× → 2×, ou com outra forma em FichaFamilia: bloquearFamilia@compact, bloquearFamilia@expanded, bloquearFamilia@large, bloquearFamilia@medium, cancelarConvite@compact, cancelarConvite@expanded (+46); continua como era em Busca: leitura@compact, leitura@expanded, leitura@large, leitura@medium, resultados@compact, resultados@expanded (+2)",
-        "FichaFamilia [parcial] `mfp-badge` \"Bloqueado\": 1× → 2×, ou com outra forma em FichaFamilia: bloqueada@compact, bloqueada@expanded, bloqueada@large, bloqueada@medium; continua como era em Busca: leitura@compact, leitura@expanded, leitura@large, leitura@medium, resultados@compact, resultados@expanded (+2)",
         "Trilha [parcial] `mfp-badge` \"web\": 3× → 1×, ou com outra forma em Trilha: filtrada@compact, filtrada@expanded, filtrada@large, filtrada@medium; continua como era em Trilha: proprias@compact, proprias@expanded, proprias@large, proprias@medium",
         "Trilha [parcial] `mfp-button` \"Revelou dados sensíveis\": saiu em Trilha: filtrada@compact, filtrada@expanded, filtrada@large, filtrada@medium; continua como era em Trilha: exportar@compact, exportar@expanded, exportar@large, exportar@medium, lista@compact, lista@expanded (+6)",
-        "Trilha [parcial] `mfp-button` \"Removeu membro\": largura/posição/fonte (2, 8, 14) → (1, 8, 14) (vigésimos da tela, px) em Trilha: filtrada@large; continua como era em Trilha: exportar@large, lista@large, proprias@large",
-        "FichaFamilia [parcial] `mfp-field` \"Motivo\": largura/posição/fonte (6, 13, 16) → (6, 12, 16) (vigésimos da tela, px) em FichaFamilia: remover@expanded; continua como era em FichaFamilia: bloquearFamilia@expanded",
-        "FichaUsuario [tamanho] mudou só em compact, medium (2 estado(s): liberarMcp, retirarMcp); expanded, large iguais à base"
+        "UsoDoAssistente [parcial] `mfp-button` \"Salvar\": saiu em UsoDoAssistente: impacto@compact, impacto@expanded, impacto@large, impacto@medium; continua como era em UsoDoAssistente: config@compact, config@expanded, config@large, config@medium, foraDaFaixa@compact, foraDaFaixa@expanded (+6)",
+        "UsoDoAssistente [parcial] `mfp-button` \"Descartar\": largura/posição/fonte (2, 14, 15) → (2, 13, 15) (vigésimos da tela, px) em UsoDoAssistente: impacto@expanded; continua como era em UsoDoAssistente: config@expanded, foraDaFaixa@expanded, salvo@expanded",
+        "UsoDoAssistente [parcial] `mfp-button` \"Descartar\": largura/posição/fonte (3, 13, 15) → (3, 12, 15) (vigésimos da tela, px) em UsoDoAssistente: impacto@medium; continua como era em UsoDoAssistente: config@medium, foraDaFaixa@medium, salvo@medium",
+        "UsoDoAssistente [parcial] `mfp-button` \"Descartar\": largura/posição/fonte (5, 7, 15) → (5, 12, 15) (vigésimos da tela, px) em UsoDoAssistente: impacto@compact; continua como era em UsoDoAssistente: config@compact, foraDaFaixa@compact, salvo@compact",
+        "Trilha [parcial] `mfp-button` \"Removeu membro\": largura/posição/fonte (2, 8, 14) → (1, 8, 14) (vigésimos da tela, px) em Trilha: filtrada@large; continua como era em Trilha: exportar@large, lista@large, proprias@large"
       ],
-      "resumo": "352 células em 9 telas"
+      "resumo": "372 células em 9 telas"
     },
     {
       "chave": "textos",
@@ -87,7 +88,10 @@
     {
       "chave": "divergencias",
       "titulo": "Nenhuma divergência aberta",
-      "bloqueios": [],
+      "bloqueios": [
+        "divergência DIV-1460 (aberta): `RF-BKO-MCP-005` C03 (\"com motivo e confirma\"), `RN-BKO-MCP-004` e DEC-181 pedem duas etap",
+        "divergência DIV-1461 (aberta): `RN-BKO-MCP-006` limita as listas a 100 itens por chamada, com cursor; `AdminListAssistant"
+      ],
       "avisos": [],
       "resumo": ""
     }

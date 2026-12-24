@@ -15,6 +15,7 @@ import { BackofficeIdentityStack } from '../lib/backoffice-identity-stack.ts';
 import { BackofficeWebStack, backofficeApiParameter, backofficeClientParameter } from '../lib/backoffice-web-stack.ts';
 import { BackofficeDataStack } from '../lib/services/backoffice-data-stack.ts';
 import { BackofficeStack } from '../lib/services/backoffice-stack.ts';
+import { McpBackofficeStack } from '../lib/services/mcp-backoffice-stack.ts';
 import { DataStack } from '../lib/data-stack.ts';
 import { DnsStack } from '../lib/dns-stack.ts';
 import { EdgeStack } from '../lib/edge-stack.ts';
@@ -33,6 +34,8 @@ import { IdentidadeFamiliaDataStack } from '../lib/services/identidade-familia-d
 import { IdentidadeFamiliaStack } from '../lib/services/identidade-familia-stack.ts';
 import { SaudeDataStack } from '../lib/services/saude-data-stack.ts';
 import { SaudeStack } from '../lib/services/saude-stack.ts';
+import { TarefasECalendarioDataStack } from '../lib/services/tarefas-e-calendario-data-stack.ts';
+import { TarefasECalendarioStack } from '../lib/services/tarefas-e-calendario-stack.ts';
 import { ListaDeEsperaDataStack } from '../lib/services/lista-de-espera-data-stack.ts';
 import { ListaDeEsperaStack } from '../lib/services/lista-de-espera-stack.ts';
 
@@ -95,11 +98,15 @@ if (config.backoffice) {
       key: data.key,
       userPool: operators.userPool,
       webClient: operators.webClient,
+      mcpClients: operators.mcpClients,
       controlTable: backofficeData.controlTable,
       auditTable: backofficeData.auditTable,
       exportBucket: backofficeData.exportBucket,
       version,
     }),
+  );
+  const mcp = stack('mcp-backoffice', 'service', 'mcp-backoffice', 'personal', (id) =>
+    new McpBackofficeStack(app, id, config, backoffice, { env, management: management.management, version }),
   );
   const web = stack('backoffice-web', 'edge', 'web-admin-app', 'public', (id) =>
     new BackofficeWebStack(app, id, config, backoffice, { env, domain: new URL(backoffice.origin).hostname, version }),
@@ -108,6 +115,8 @@ if (config.backoffice) {
   new ssm.StringParameter(management, 'ApiIdParameter', { parameterName: backofficeApiParameter(config.name), stringValue: management.api.apiId });
   new ssm.StringParameter(operators, 'WebClientIdParameter', { parameterName: backofficeClientParameter(config.name), stringValue: operators.webClient.userPoolClientId });
   web.addStackDependency(management);
+  // Its rules send `/mcp` to a route that has to exist.
+  web.addStackDependency(mcp);
   web.addStackDependency(operators);
 }
 const api = stack('api', 'api', 'platform', 'internal', (id) =>
@@ -179,6 +188,24 @@ stack('svc-alimentacao', 'service', 'servico-alimentacao', 'personal', (id) =>
     api: api.api,
     authorizer: api.authorizer,
     version,
+  }),
+);
+
+// Tasks and calendar service (module 08).
+const plannerData = stack('svc-tarefas-e-calendario-data', 'data', 'servico-tarefas-e-calendario', 'personal', (id) =>
+  new TarefasECalendarioDataStack(app, id, config, data.key, { env }),
+);
+stack('svc-tarefas-e-calendario', 'service', 'servico-tarefas-e-calendario', 'personal', (id) =>
+  new TarefasECalendarioStack(app, id, config, {
+    env,
+    key: data.key,
+    writeTable: plannerData.writeTable,
+    readTable: plannerData.readTable,
+    bus: messaging.bus,
+    api: api.api,
+    authorizer: api.authorizer,
+    version,
+    alarms: observability.alarms,
   }),
 );
 

@@ -12,6 +12,7 @@ import type * as s3 from 'aws-cdk-lib/aws-s3';
 import * as secretsmanager from 'aws-cdk-lib/aws-secretsmanager';
 import type { Construct } from 'constructs';
 import type { EnvConfig } from '../../envs/_schema.ts';
+import { mcpUrl } from '../backoffice-identity-stack.ts';
 import { serviceDist } from '../paths.ts';
 import { retainInProd } from '../removal.ts';
 import { pseudonymSecretAccess, serviceFunctions, serviceRoutes } from './cqrs-service.ts';
@@ -75,10 +76,11 @@ export class BackofficeStack extends Stack {
     stage.defaultRouteSettings = { throttlingBurstLimit: 50, throttlingRateLimit: 20 };
     const authorizer = new HttpJwtAuthorizer('Operators', props.userPool.userPoolProviderUrl, {
       authorizerName: 'operators',
-      jwtAudience: [props.webClient.userPoolClientId],
+      // A token of the web has no audience, and API Gateway then compares the app client; one of the MCP carries its address.
+      jwtAudience: [props.webClient.userPoolClientId, mcpUrl(backoffice)],
     });
-    const { key, userPool, webClient, controlTable, auditTable } = props;
-    this.management = { api, authorizer, key, userPool, webClient, controlTable, auditTable };
+    const { key, userPool, webClient, mcpClients, controlTable, auditTable } = props;
+    this.management = { api, authorizer, key, userPool, webClient, mcpClients, controlTable, auditTable };
 
     const pseudonym = pseudonymSecretAccess(this, config, props.key);
     const fn = serviceFunctions(this, prefix, config, {

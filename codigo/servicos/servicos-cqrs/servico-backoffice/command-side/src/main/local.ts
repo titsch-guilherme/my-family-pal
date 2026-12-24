@@ -1,5 +1,5 @@
 import type { Clock } from '@mfp/admin-kit/core';
-import { LOCAL_OPERATORS, LOCAL_WEB_CLIENT, headerClaims } from '@mfp/admin-kit/local';
+import { LOCAL_MCP_CLIENT, LOCAL_OPERATORS, LOCAL_WEB_CLIENT, headerClaims } from '@mfp/admin-kit/local';
 import { assertLocalEnv } from '@mfp/service-kit/local';
 import { MemoryAuditTrail, MemoryExportStore, MemoryOperatorDirectory, createMemoryControlStores } from '../adapters/outbound/memory/memory-backoffice.ts';
 import type { Config } from './config.ts';
@@ -13,7 +13,7 @@ export const createLocalAdapters = (clock: Clock = systemClock) => ({
   stores: createMemoryControlStores(),
   trail: new MemoryAuditTrail(),
   exports: new MemoryExportStore(clock),
-  channels: { [LOCAL_WEB_CLIENT]: 'web' as const },
+  channels: { [LOCAL_WEB_CLIENT]: 'web' as const, [LOCAL_MCP_CLIENT]: 'mcp' as const },
 });
 
 /** Local composition root (ADR-0067): `server.ts` and the tests. No Lambda entry point imports this file. */
