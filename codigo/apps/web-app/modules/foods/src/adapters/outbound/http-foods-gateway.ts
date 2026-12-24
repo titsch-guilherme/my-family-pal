@@ -70,6 +70,8 @@ export function createHttpFoodsGateway(client: HttpClient): FoodsGateway {
     getFood: (familyId, foodId, call) => get<FoodDetail>('nutrition', 'GetFood', { familyId, foodId, locale: uiLocale() }, call),
     lookupFoodByBarcode: (familyId, barcode, call) => get<{ foodId: string | null; canCreate: boolean }>('nutrition', 'LookupFoodByBarcode', { familyId, barcode }, call),
     createFood: (familyId, input) => send<{ foodId: string }>('CreateFood', { familyId, ...input }),
+    createCompositeFood: (familyId, input) => send<{ foodId: string }>('CreateCompositeFood', { familyId, ...input, locale: uiLocale() }),
+    updateCompositeFood: async (familyId, foodId, changes) => void (await send('UpdateCompositeFood', { familyId, foodId, ...changes, locale: uiLocale() })),
     addFoodToFamilyCatalog: (familyId, baseFoodId, defaultMeasure) =>
       send<{ foodId: string }>('AddFoodToFamilyCatalog', { familyId, baseFoodId, ...(defaultMeasure ? { defaultMeasure } : {}), locale: uiLocale() }),
     updateFood: async (familyId, foodId, changes) => void (await send('UpdateFood', { familyId, foodId, ...changes })),
