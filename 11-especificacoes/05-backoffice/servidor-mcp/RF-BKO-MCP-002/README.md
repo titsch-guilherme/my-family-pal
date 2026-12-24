@@ -4,7 +4,7 @@ status: gerado
 rf: RF-BKO-MCP-002
 deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/servidor-mcp]
 afeta: [web-admin-app]
-atualizado: 2026-12-23
+atualizado: 2026-12-24
 ---
 
 # RF-BKO-MCP-002 — Toda operação do backoffice é uma ferramenta

@@ -2,7 +2,7 @@
 import { isHttpError, query, type HttpClient } from '@mfp/web-networking';
 import type { AccountStatus } from '../../domain/account-search.ts';
 import type { ReasonKind } from '../../domain/reason.ts';
-import type { Block, Device, FamilyRecord, MemberRole, RecordDirectory, UserRecord } from '../../domain/records.ts';
+import type { Block, Device, FamilyRecord, LoginProvider, MemberRole, RecordDirectory, UserRecord } from '../../domain/records.ts';
 
 interface BlockDto {
   readonly since: string;
@@ -13,6 +13,7 @@ export interface UserDto {
   readonly userId: string;
   readonly name: string;
   readonly email: string;
+  readonly loginProviders: readonly LoginProvider[];
   readonly createdAt: string | null;
   readonly lastAccessAt: string | null;
   readonly status: AccountStatus;
@@ -50,6 +51,7 @@ export const userOf = (dto: UserDto): UserRecord => ({
   id: dto.userId,
   name: dto.name,
   email: dto.email,
+  loginProviders: dto.loginProviders,
   createdAt: dateOf(dto.createdAt),
   lastAccessAt: dateOf(dto.lastAccessAt),
   status: dto.status,

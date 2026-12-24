@@ -22354,7 +22354,8 @@
       "en-US": "E-mail and password",
       "pt-BR": "E-mail e senha",
       "destinos": [
-        "android:account"
+        "android:account",
+        "web:admin-users-families"
       ],
       "nota": "Conta com senha no lugar de \"Conta Google\" (ADR-0071)."
     },

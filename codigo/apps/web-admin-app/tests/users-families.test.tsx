@@ -117,7 +117,7 @@ const USER = {
   userId: 'usr_M4R1',
   name: 'Marina',
   email: 'marina@exemplo.com',
-  loginProvider: 'google',
+  loginProviders: ['google'],
   createdAt: AT,
   lastAccessAt: '2026-11-20T12:00:00Z',
   status: 'active',
@@ -250,6 +250,17 @@ describe('Ficha do usuário', () => {
     });
     expect(facts('Família')).toEqual({ Família: 'Família de Guilherme', Papel: 'Membro', 'Entrou em': '03/12/2026' });
     await expectAccessible();
+  });
+
+  it.each([
+    [['password'], 'E-mail e senha', ' · E-mail e senha'],
+    [['google', 'password'], 'Google · E-mail e senha', ' · conta Google'],
+    [[], '—', ''],
+  ])('[RF-BKO-VISAO-002] C01 tells how the person signs in: %j', async (loginProviders, login, ofAccount) => {
+    await openRecord('/families/users/usr_M4R1', { user: { loginProviders } });
+    await giveReason('Caso 4821');
+    expect(await screen.findByText(`marina@exemplo.com · usr_M4R1${ofAccount}`)).toBeTruthy();
+    expect(facts('Conta').Login).toBe(login);
   });
 
   it('[RF-BKO-VISAO-002] C02 uses the same reason for the family of the user', async () => {

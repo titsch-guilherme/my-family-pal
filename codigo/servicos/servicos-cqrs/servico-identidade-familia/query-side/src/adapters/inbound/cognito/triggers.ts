@@ -11,7 +11,7 @@
 //   command side reads) to the access token, from this service's own read model. Fail closed: an error fails the login.
 import { randomUUID } from 'node:crypto';
 import { isTestAccountEmail, TEST_ACCOUNT_EMAIL_DOMAIN } from '@mfp/contracts';
-import type { FamilyView, UserView } from '../../../domain/views.ts';
+import type { FamilyView, LoginProvider, UserView } from '../../../domain/views.ts';
 import type { AccessLog, ReadModelRepository } from '../../../ports/read-model.ts';
 import type { TimelineStore } from '../../../ports/timeline.ts';
 
@@ -129,6 +129,11 @@ const isPasswordOnly = (attributes: UserAttributes): boolean =>
 /** A user that only signs in with Google: no password exists for it, so no password gate applies. */
 const isGoogleOnly = (userName: string | undefined, attributes: UserAttributes): boolean =>
   attributes['cognito:user_status'] === 'EXTERNAL_PROVIDER' || googleSubject(userName) !== undefined;
+/** What the account can sign in with: a password user linked to Google has both (RN-IDF-SENHA-009). */
+const loginProvidersOf = (userName: string | undefined, attributes: UserAttributes): ReadonlyArray<LoginProvider> => {
+  if (isGoogleOnly(userName, attributes)) return ['google'];
+  return attributes.identities ? ['google', 'password'] : ['password'];
+};
 /** `Google_<subject>` is the user name Cognito gives a first Google sign-in. */
 const googleSubject = (userName: string | undefined): string | undefined =>
   userName?.startsWith('Google_') ? userName.slice('Google_'.length) : undefined;
@@ -167,6 +172,7 @@ const ASSISTANT_SCOPE = 'mfp-agent/chat';
 
 export interface PreTokenEvent {
   readonly triggerSource: string;
+  readonly userName?: string;
   readonly callerContext?: { readonly clientId?: string };
   readonly request: { readonly userAttributes: UserAttributes };
   response: {
@@ -241,6 +247,7 @@ export interface Access {
   readonly userId: string;
   readonly clientId: string;
   readonly signIn: boolean;
+  readonly loginProviders: ReadonlyArray<LoginProvider>;
 }
 
 /** Keeps the last use of each app and the sign-ins, for the backoffice (RF-BKO-VISAO-002, -006). Never fails or delays a sign-in. */
@@ -250,13 +257,13 @@ const RECORD_LIMIT_MS = 500;
 
 export const createAccessRecorder =
   (log: AccessLog, timeline: Pick<TimelineStore, 'put'>, now: () => Date, onError: (error: unknown) => void, limitMs = RECORD_LIMIT_MS): AccessRecorder =>
-  async ({ userId, clientId, signIn }) => {
+  async ({ userId, clientId, signIn, loginProviders }) => {
     const at = now().toISOString();
     let timer: ReturnType<typeof setTimeout> | undefined;
     try {
       await Promise.race([
         Promise.all([
-          log.recordAccess({ userId, clientId, lastUsedAt: at }),
+          log.recordAccess({ userId, clientId, lastUsedAt: at, loginProviders }),
           signIn ? timeline.put({ userId }, { id: randomUUID(), at, type: 'account', event: 'SignedIn', actorType: 'user', actorId: userId, clientId }) : undefined,
         ]),
         new Promise((_, reject) => {
@@ -291,7 +298,9 @@ export const createPreTokenHandler =
   const { memberships, guardianOf } = familyClaims(user, family);
   const clientId = event.callerContext?.clientId;
   // Only of a registered account: nothing would erase the record of one that does not exist.
-  if (user && clientId) await onAccess({ userId, clientId, signIn: event.triggerSource !== 'TokenGeneration_RefreshTokens' });
+  if (user && clientId) {
+    await onAccess({ userId, clientId, signIn: event.triggerSource !== 'TokenGeneration_RefreshTokens', loginProviders: loginProvidersOf(event.userName, attributes) });
+  }
   const claims: Record<string, string> = { 'mfp:uid': userId, 'mfp:memberships': memberships, 'mfp:guardian_of': guardianOf };
   // The command side reads the Google profile from the access token claims (RN-IDF-AUTH-003).
   for (const key of ['email', 'name', 'picture'] as const) {

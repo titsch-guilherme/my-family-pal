@@ -5,6 +5,9 @@ export const PT_BR = {
   foods: {
     loadMore: 'Carregar mais',
   },
+  profile: {
+    passwordAccount: 'E-mail e senha',
+  },
   ops: {
     search: 'Busca',
     path: 'Caminho',
@@ -387,6 +390,9 @@ export type Texts = typeof PT_BR;
 export const EN_US: Texts = {
   foods: {
     loadMore: 'Load more',
+  },
+  profile: {
+    passwordAccount: 'E-mail and password',
   },
   ops: {
     search: 'Search',

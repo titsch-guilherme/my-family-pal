@@ -103,8 +103,8 @@ describe('[RF-BKO-VISAO-006] timeline of the account and of the family', () => {
     await team('AdminBlockUser', 4, { target: { type: 'user', id: PEOPLE.marina.userId } });
     await team('AdminDeleteWorkout', 5);
     const record = createAccessRecorder({ recordAccess: async () => {} }, timeline, () => clock.now(), () => {});
-    await record({ userId: PEOPLE.marina.userId, clientId: 'client-a', signIn: true });
-    await record({ userId: PEOPLE.marina.userId, clientId: 'client-a', signIn: false });
+    await record({ userId: PEOPLE.marina.userId, clientId: 'client-a', signIn: true, loginProviders: ['google'] });
+    await record({ userId: PEOPLE.marina.userId, clientId: 'client-a', signIn: false, loginProviders: ['google'] });
     expect(await events({ familyId: ids.familyId, types: 'account' })).toEqual(['AdminBlockUser', 'InviteCreated', 'SignedIn']);
     expect(await events({ familyId: ids.familyId, types: 'team' })).toEqual(['AdminDeleteWorkout', 'AdminBlockUser']);
     expect(await events({ familyId: ids.familyId, types: 'health' })).toEqual(['WorkoutCreated']);

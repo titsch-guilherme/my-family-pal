@@ -124,11 +124,29 @@ describe('last access', () => {
     const handler = createPreTokenHandler(h.views, open, undefined, undefined, createAccessRecorder(h.views, new MemoryTimeline(), now, () => {}));
     await handler(token(PEOPLE.marina.userId));
     await handler(token('not-registered'));
-    expect([...h.views.accesses.values()]).toEqual([{ userId: PEOPLE.marina.userId, clientId: 'client-a', lastUsedAt: now().toISOString() }]);
+    expect([...h.views.accesses.values()]).toEqual([{ userId: PEOPLE.marina.userId, clientId: 'client-a', lastUsedAt: now().toISOString(), loginProviders: ['google', 'password'] }]);
     const { items } = await createAdminSearch(h.views)({ term: 'Família' });
     expect(items[0]?.lastAccessAt).toBe(now().toISOString());
     await h.views.deleteUser(PEOPLE.marina.userId);
     expect(h.views.accesses.size).toBe(0);
+  });
+
+  it('[RF-BKO-VISAO-002] C01 tells how the person signs in: Google, e-mail and password, or both once linked', async () => {
+    const { h, records } = await setup();
+    const { userId } = PEOPLE.marina;
+    const now = h.commands.clock.now;
+    const handler = createPreTokenHandler(h.views, open, undefined, async () => true, createAccessRecorder(h.views, new MemoryTimeline(), now, () => {}));
+    const providers = async () => (await records.getUser({ userId })).loginProviders;
+    expect(await providers()).toEqual([]);
+    const { identities: _, ...native } = token(userId).request.userAttributes;
+    for (const [attributes, expected] of [
+      [{ ...native, 'cognito:user_status': 'EXTERNAL_PROVIDER', identities: '[{"providerName":"Google"}]' }, ['google']],
+      [{ ...native, 'cognito:user_status': 'CONFIRMED' }, ['password']],
+      [{ ...native, 'cognito:user_status': 'CONFIRMED', identities: '[{"providerName":"Google"}]' }, ['google', 'password']],
+    ] as const) {
+      await handler({ ...token(userId), request: { userAttributes: attributes } });
+      expect(await providers()).toEqual(expected);
+    }
   });
 
   it('never fails or holds a sign-in', async () => {

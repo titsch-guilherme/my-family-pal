@@ -4,7 +4,7 @@ status: gerado
 rf: RF-BKO-USOIA-002
 deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/uso-do-assistente]
 afeta: [web-admin-app]
-atualizado: 2026-12-23
+atualizado: 2026-12-24
 ---
 
 # RF-BKO-USOIA-002 — Alterar o teto mensal padrão por família
