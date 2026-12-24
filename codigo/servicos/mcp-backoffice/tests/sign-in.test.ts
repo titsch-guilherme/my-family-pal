@@ -100,11 +100,11 @@ describe('sign-in of a client', () => {
 });
 
 describe('configuration', () => {
-  const vars = { SERVICE_ENV: 'dev', RESOURCE_URL: 'https://admin.example/mcp', API_BASE_URL: 'https://api.example', USER_POOL_ID: POOL, MCP_CLIENT_IDS: 'a, b' };
+  const vars = { SERVICE_ENV: 'dev', RESOURCE_URL: 'https://admin.example/mcp', API_BASE_URL: 'https://api.example', DASHBOARD_URL: 'https://admin.example', USER_POOL_ID: POOL, MCP_CLIENT_IDS: 'a, b' };
 
   it('needs every address and client outside local/test, over https', () => {
     expect(loadConfig(vars)).toMatchObject({ env: 'dev', clientIds: ['a', 'b'] });
-    for (const name of ['RESOURCE_URL', 'API_BASE_URL', 'USER_POOL_ID', 'MCP_CLIENT_IDS']) expect(() => loadConfig({ ...vars, [name]: undefined })).toThrow(name);
+    for (const name of ['RESOURCE_URL', 'API_BASE_URL', 'DASHBOARD_URL', 'USER_POOL_ID', 'MCP_CLIENT_IDS']) expect(() => loadConfig({ ...vars, [name]: undefined })).toThrow(name);
     expect(() => loadConfig({ ...vars, API_BASE_URL: 'http://api.example' })).toThrow('https');
     expect(() => loadConfig({ ...vars, MCP_CLIENT_IDS: ' , ' })).toThrow('MCP_CLIENT_IDS');
   });

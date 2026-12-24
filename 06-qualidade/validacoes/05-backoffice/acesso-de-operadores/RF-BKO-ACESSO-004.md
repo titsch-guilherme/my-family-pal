@@ -59,14 +59,15 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Excluir conta pede a passkey |  |  |  |  |  |  |
-| C02 Reautenticação recente |  |  |  |  |  |  |
-| C03 Ação reversível |  |  |  |  |  |  |
-| C04 Pelo MCP |  |  |  |  |  |  |
-| C04 Pelo MCP | bko | — | N/A — a confirmação no navegador é do `mcp-backoffice` e do painel; o serviço só recusa sem a passkey recente (C01) | — | — | — |
 | C01 Excluir conta pede a passkey | bko | unitário | `codigo/servicos/servicos-cqrs/servico-backoffice/command-side/tests/operators.test.ts` | Local (Vitest) | E1 | passou |
+| C01 Excluir conta pede a passkey | mcp | unitário | `codigo/servicos/mcp-backoffice/tests/domain.test.ts` | Local (Vitest) | E2 | passou |
 | C02 Reautenticação recente | bko | unitário | `codigo/servicos/servicos-cqrs/servico-backoffice/command-side/tests/operators.test.ts` | Local (Vitest) | E1 | passou |
+| C02 Reautenticação recente | mcp | — | N/A — quem decide se a passkey ainda vale é a API; o MCP só repassa a resposta (C01) | — | — | — |
 | C03 Ação reversível | bko | unitário | `codigo/servicos/servicos-cqrs/servico-backoffice/command-side/tests/operators.test.ts` | Local (Vitest) | E1 | passou |
+| C03 Ação reversível | mcp | — | N/A — quem decide se a passkey ainda vale é a API; o MCP só repassa a resposta (C01) | — | — | — |
+| C04 Pelo MCP | admin | mockado | `codigo/apps/web-admin-app/tests/approve-action.test.tsx` | Local (Vitest) | E2 | passou |
+| C04 Pelo MCP | bko | — | N/A — a confirmação no navegador é do `mcp-backoffice` e do painel; o serviço só recusa sem a passkey recente (C01) | — | — | — |
+| C04 Pelo MCP | mcp | mockado | `codigo/servicos/mcp-backoffice/tests/mcp.test.ts` | Local (Vitest) | E2 | passou |
 
 ## 2. Execuções
 
@@ -75,6 +76,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
 | E1 | 2026-12-24 | `dcda3a9c3` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#477; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
+| E2 | 2026-12-24 | `2ed236696` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#550; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
 
 ## 3. RNF verificados junto
 
@@ -97,4 +99,4 @@ Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a últ
 
 ## 6. Desvios e observações
 
-O serviço entra antes da tela, e só o lado dele está provado (linhas `bko`): `codigo/servicos/servicos-cqrs/servico-backoffice/command-side/tests/operators.test.ts` cobre o lado do serviço de C01, C02 e C03, com o pool em memória. Os critérios fecham com o `web-admin-app` e a jornada E2E contra dev.
+No painel, C01, C02 e C03 estão adiados até a ficha do usuário ter os botões de excluir e bloquear (`DEC-1467`). No serviço, eles estão provados com o pool em memória; falta a jornada E2E contra `dev`. O C04 é a página que aprova uma ação do MCP (`RF-BKO-MCP-004`).

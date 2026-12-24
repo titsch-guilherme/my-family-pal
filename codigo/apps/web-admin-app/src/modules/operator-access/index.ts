@@ -1,5 +1,6 @@
 // Public API of the module: only the app (src/app) imports from here. The app draws the access screens; the module, Operadores.
 export { useActivityLog, useOperatorAccess, useSessionWatch } from './adapters/inbound/ui/use-operator-access.ts';
+export { useActionRequest, useApproveAction } from './adapters/inbound/ui/use-action-request.ts';
 export { OperatorAccessProvider } from './di/operator-access-dependencies.tsx';
 export { roleNames } from './adapters/inbound/ui/texts.ts';
 export { hasAnyRole, type Operator, type OperatorRole } from './domain/operator.ts';
