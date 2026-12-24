@@ -113,7 +113,7 @@ O módulo 02 foi aprovado sem depender do assistente (revisão r02, 2026-12-12):
 | `duplicate_meal` | C | cardapio-semanal | adulto da família | — | condicional | — | RF-ALI-CARDAPIO-010 | `CMD-DuplicateMeal` |
 | `duplicate_weekly_menu` | C | cardapio-semanal | adulto da família | — | condicional | — | RF-ALI-CARDAPIO-012 | `CMD-DuplicateWeeklyMenu` |
 | `generate_weekly_menu` | C | cardapio-semanal | adulto da família | — | condicional | — | RF-ALI-CARDAPIO-002, RF-ALI-CARDAPIO-006, RF-ALI-CARDAPIO-009, RF-ALI-RESTRICAO-004, RF-ALI-ALIMENTO-019 | `CMD-GenerateWeeklyMenu` |
-| `update_menu_meal` | C | cardapio-semanal | adulto da família | — | condicional | — | RF-ALI-CARDAPIO-004, RF-ALI-CARDAPIO-010 | `CMD-UpdateMenuMeal` |
+| `update_menu_meal` | C | cardapio-semanal | adulto da família | — | condicional | — | RF-ALI-CARDAPIO-004, RF-ALI-CARDAPIO-010, RF-ALI-CARDAPIO-014 | `CMD-UpdateMenuMeal` |
 | `get_food` | Q | catalogo-de-alimentos | qualquer membro da família | — | nenhuma | — | RF-ALI-ALIMENTO-003, RF-ALI-ALIMENTO-010, RF-ALI-ALIMENTO-011, RF-ALI-ALIMENTO-013, RF-ALI-ALIMENTO-014, RF-ALI-ALIMENTO-015, RF-ALI-ALIMENTO-018, RF-ALI-ALIMENTO-019, RF-ALI-ALIMENTO-020 | `QRY-GetFood` |
 | `lookup_food_by_barcode` | Q | catalogo-de-alimentos | qualquer membro da família | — | nenhuma | abrir leitor | RF-ALI-ALIMENTO-002, RF-ALI-ALIMENTO-008, RF-ALI-DIARIO-004 | `QRY-LookupFoodByBarcode` |
 | `search_foods` | Q | catalogo-de-alimentos | qualquer membro da família | — | nenhuma | — | RF-ALI-ALIMENTO-001, RF-ALI-ALIMENTO-012, RF-ALI-ALIMENTO-015 | `QRY-SearchFoods` |

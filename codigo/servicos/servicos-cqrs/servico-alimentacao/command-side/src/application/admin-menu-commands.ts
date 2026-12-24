@@ -50,7 +50,7 @@ const describeMeal = ({ before, after }: Change<WeeklyMenu>, readOf: ReadOf, pla
   const inWords = () => {
     if (swapped) return `sai ${nameOf(old)} e entra ${nameOf(current)}`;
     const parts = [...(recopied ? [`${nameOf(current)} passa para a versão atual da receita`] : []), ...(resized ? [`mudam as porções de ${nameOf(current)}`] : []), ...(adjusted ? [`mudam as quantidades dos ingredientes flexíveis de ${nameOf(current)}`] : [])];
-    return parts.join(' e ') || `${nameOf(current)} fica como está`;
+    return new Intl.ListFormat('pt-BR').format(parts) || `${nameOf(current)} fica como está`;
   };
   return {
     effect: [
