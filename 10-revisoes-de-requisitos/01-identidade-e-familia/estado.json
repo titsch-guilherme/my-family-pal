@@ -1,6 +1,5 @@
 {
   "modulo": "01-identidade-e-familia",
-  "atualizado": "2026-12-22T21:03:08",
   "itens": {
     "MOD:01-identidade-e-familia": {
       "tipo": "MOD",
@@ -3185,6 +3184,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "40edabe787a2d1cc"
+        },
+        {
+          "rodada": "2026-12-08-r02",
+          "data": "2026-12-23",
+          "revisor": "Guilherme Titschkoski",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-1050: o aviso fica no centro da janela, na altura que cada protótipo pede",
+          "divergencias": [
+            "DIV-554"
+          ],
+          "hash": "4043294fb5739ed8",
+          "hash_anterior": "40edabe787a2d1cc",
+          "feedback": "correção mecânica (DEC-1050: o aviso fica no centro da janela, na altura que cada protótipo pede); DIV-554"
         }
       ],
       "decisao": "aprovado",
@@ -3192,7 +3205,7 @@
       "data": "2026-12-08",
       "revisor": "Guilherme Titschkoski",
       "feedback": "",
-      "hash": "40edabe787a2d1cc"
+      "hash": "4043294fb5739ed8"
     },
     "COMP:TabBar": {
       "tipo": "COMP",

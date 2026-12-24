@@ -40,6 +40,15 @@ export interface EnvConfig {
      */
     readonly loginPages: 'classic' | 'managed';
   };
+  /** Operators' pool of the backoffice (ADR-0060). Absent = the environment has no backoffice yet. */
+  readonly backoffice?: {
+    /** Cognito managed-login prefix; also the relying party of the passkeys. */
+    readonly cognitoPrefix: string;
+    readonly callbacks: readonly string[];
+    readonly logouts: readonly string[];
+    /** First platform administrator (personal data: from `MFP_BACKOFFICE_ADMIN_EMAIL_<ENV>`, never committed). Empty = none. */
+    readonly firstAdminEmail: string;
+  };
   readonly api: { readonly corsOrigins: readonly string[] };
   /** Transactional e-mail of the waitlist (ADR-0037 §2): SES domain identity with Easy DKIM and the sender. */
   readonly mail: {
@@ -62,6 +71,23 @@ export interface EnvConfig {
    * section (RN-APP-NAV-002), and its files are not published. Remove an id once its service is up in the environment.
    */
   readonly webApp?: { readonly hiddenModules: readonly WebAppModule[] };
+  /**
+   * The assistant (api-agente). Left out, the environment has none of its resources. Without a model it answers that it is
+   * unavailable.
+   */
+  readonly assistant?: {
+    /** Requests per second of the whole environment, before the quota per person of the service. */
+    readonly throttle: { readonly rate: number; readonly burst: number };
+    /** Needs its regions allowed in the organization (DEC-1004) and one first call in the account (07-devops/operacao). */
+    readonly model?: {
+      /** Inference profile that stays in the United States (DEC-1001). */
+      readonly id: `us.${string}`;
+      /** US dollars per million tokens, for the monthly limit of a family. */
+      readonly prices: { readonly input: number; readonly output: number; readonly cacheRead: number; readonly cacheWrite: number };
+      /** Options that only this model knows, such as how much it reasons. */
+      readonly fields?: Readonly<Record<string, unknown>>;
+    };
+  };
   /**
    * Apex zone of `mfp-shared` where prod writes its records (ADR-0003: prod lives on the apex) through the role
    * `mfp-dns-prod-writer`. The account id comes from `MFP_AWS_ACCOUNT_SHARED`.

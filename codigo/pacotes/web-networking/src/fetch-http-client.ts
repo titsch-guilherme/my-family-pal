@@ -1,5 +1,6 @@
 import { Headers as HeaderNames } from '@mfp/contracts';
-import type { AccessTokenSource, HttpClient, HttpRequest, HttpResponse, QueryParams, RequestIdGenerator } from './http-client.ts';
+import { eventsOf } from './event-stream.ts';
+import type { AccessTokenSource, HttpRequest, HttpResponse, QueryParams, RequestIdGenerator, StreamingHttpClient } from './http-client.ts';
 import { HttpError, isProblemDetails } from './http-error.ts';
 import { defaultRequestIds } from './ids.ts';
 
@@ -18,58 +19,100 @@ export interface FetchHttpClientOptions {
 
 const JSON_TYPES = ['application/json', 'application/problem+json'];
 
-export function createFetchHttpClient(options: FetchHttpClientOptions): HttpClient {
+export function createFetchHttpClient(options: FetchHttpClientOptions): StreamingHttpClient {
   const doFetch = options.fetch ?? ((input: RequestInfo | URL, init?: RequestInit) => globalThis.fetch(input, init));
   const ids = options.ids ?? defaultRequestIds;
   const timeoutMs = options.timeoutMs ?? 15_000;
   const base = options.baseUrl.replace(/\/+$/, '');
 
+  /** Sends the request and gives the answer once it is known to be a success; the body is still to be read. */
+  async function open(request: HttpRequest, accept: string, timeout: AbortSignal): Promise<{ readonly response: Response; readonly correlationId: string }> {
+    const correlationId = ids.correlationId();
+    const headers = new Headers(options.defaultHeaders);
+    for (const [name, value] of Object.entries(request.headers ?? {})) headers.set(name, value);
+    headers.set('accept', accept);
+    headers.set(HeaderNames.correlationId, correlationId);
+    headers.set(HeaderNames.traceparent, ids.traceparent());
+    if (request.idempotencyKey !== undefined) headers.set(HeaderNames.idempotencyKey, request.idempotencyKey);
+
+    if (request.authenticated !== false && options.session) {
+      const token = await options.session.getAccessToken();
+      if (token) headers.set(HeaderNames.authorization, `Bearer ${token}`);
+    }
+
+    let body: string | undefined;
+    if (request.body !== undefined) {
+      headers.set('content-type', 'application/json');
+      body = JSON.stringify(request.body);
+    }
+
+    const signal = request.signal ? AbortSignal.any([request.signal, timeout]) : timeout;
+    const init: RequestInit = { method: request.method, headers, signal, credentials: 'same-origin' };
+    if (body !== undefined) init.body = body;
+
+    let response: Response;
+    try {
+      response = await doFetch(buildUrl(base, request.path, request.query), init);
+    } catch (cause) {
+      throw connectionError(request, timeout, correlationId, cause);
+    }
+    if (!response.ok) {
+      const payload = await readBody(response, correlationId);
+      if (response.status === 401) options.onUnauthorized?.();
+      const problem = isProblemDetails(payload)
+        ? payload
+        : { type: 'about:blank', title: response.statusText || 'HTTP error', status: response.status };
+      throw new HttpError({ kind: 'http', status: response.status, problem, correlationId });
+    }
+    return { response, correlationId };
+  }
+
   return {
     async request<T>(request: HttpRequest): Promise<HttpResponse<T>> {
-      const correlationId = ids.correlationId();
-      const headers = new Headers(options.defaultHeaders);
-      for (const [name, value] of Object.entries(request.headers ?? {})) headers.set(name, value);
-      headers.set('accept', JSON_TYPES.join(', '));
-      headers.set(HeaderNames.correlationId, correlationId);
-      headers.set(HeaderNames.traceparent, ids.traceparent());
-      if (request.idempotencyKey !== undefined) headers.set(HeaderNames.idempotencyKey, request.idempotencyKey);
-
-      if (request.authenticated !== false && options.session) {
-        const token = await options.session.getAccessToken();
-        if (token) headers.set(HeaderNames.authorization, `Bearer ${token}`);
-      }
-
-      let body: string | undefined;
-      if (request.body !== undefined) {
-        headers.set('content-type', 'application/json');
-        body = JSON.stringify(request.body);
-      }
-
-      const timeout = AbortSignal.timeout(timeoutMs);
-      const signal = request.signal ? AbortSignal.any([request.signal, timeout]) : timeout;
-      const init: RequestInit = { method: request.method, headers, signal, credentials: 'same-origin' };
-      if (body !== undefined) init.body = body;
-
-      let response: Response;
-      try {
-        response = await doFetch(buildUrl(base, request.path, request.query), init);
-      } catch (cause) {
-        if (request.signal?.aborted) throw new HttpError({ kind: 'aborted', correlationId, cause });
-        if (timeout.aborted) throw new HttpError({ kind: 'timeout', correlationId, cause });
-        throw new HttpError({ kind: 'network', correlationId, cause });
-      }
-
+      const { response, correlationId } = await open(request, JSON_TYPES.join(', '), AbortSignal.timeout(timeoutMs));
       const payload = await readBody(response, correlationId);
-      if (!response.ok) {
-        if (response.status === 401) options.onUnauthorized?.();
-        const problem = isProblemDetails(payload)
-          ? payload
-          : { type: 'about:blank', title: response.statusText || 'HTTP error', status: response.status };
-        throw new HttpError({ kind: 'http', status: response.status, problem, correlationId });
-      }
       return { status: response.status, headers: response.headers, data: payload as T, correlationId };
     },
+
+    async *stream<T>(request: HttpRequest): AsyncGenerator<T, void, undefined> {
+      // The time runs between one event and the next: an answer may be long, a silence may not.
+      const silence = new AbortController();
+      let timer: ReturnType<typeof setTimeout> | undefined;
+      const wait = () => {
+        clearTimeout(timer);
+        timer = setTimeout(() => silence.abort(), timeoutMs);
+      };
+      wait();
+      try {
+        const { response, correlationId } = await open(request, ['text/event-stream', JSON_TYPES[1]].join(', '), silence.signal);
+        if (!response.body || !(response.headers.get('content-type') ?? '').includes('text/event-stream')) {
+          throw new HttpError({ kind: 'invalid-response', status: response.status, correlationId });
+        }
+        try {
+          for await (const data of eventsOf(response.body)) {
+            wait();
+            let event: T;
+            try {
+              event = JSON.parse(data) as T;
+            } catch (cause) {
+              throw new HttpError({ kind: 'invalid-response', status: response.status, correlationId, cause });
+            }
+            yield event;
+            wait();
+          }
+        } catch (cause) {
+          throw cause instanceof HttpError ? cause : connectionError(request, silence.signal, correlationId, cause);
+        }
+      } finally {
+        clearTimeout(timer);
+      }
+    },
   };
+}
+
+function connectionError(request: HttpRequest, timeout: AbortSignal, correlationId: string, cause: unknown): HttpError {
+  if (request.signal?.aborted) return new HttpError({ kind: 'aborted', correlationId, cause });
+  return new HttpError({ kind: timeout.aborted ? 'timeout' : 'network', correlationId, cause });
 }
 
 export function buildUrl(base: string, path: string, query?: QueryParams): string {

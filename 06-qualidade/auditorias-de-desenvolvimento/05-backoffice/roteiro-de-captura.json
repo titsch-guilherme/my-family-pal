@@ -217,7 +217,26 @@
         "web"
       ],
       "web": {
-        "rota": "sign-in?state=entrar",
+        "rota": "",
+        "passos": [
+          {
+            "sessao": {
+              "mfp.dev-session.signed-out": "1"
+            }
+          },
+          {
+            "ir": "auth/sign-in"
+          },
+          {
+            "preencher": {
+              "campo": "E-mail de trabalho",
+              "valor": "rafa@my-family-pal.com"
+            }
+          },
+          {
+            "desfocar": true
+          }
+        ],
         "tamanhos": [
           "expanded",
           "large"
@@ -355,7 +374,18 @@
         "web"
       ],
       "web": {
-        "rota": "sign-in?state=sessaoExpirada",
+        "rota": "",
+        "passos": [
+          {
+            "sessao": {
+              "mfp.dev-session.signed-out": "1",
+              "mfp.admin.session-notice": "idle"
+            }
+          },
+          {
+            "ir": "auth/sign-in"
+          }
+        ],
         "tamanhos": [
           "expanded",
           "large"
@@ -375,7 +405,17 @@
         "web"
       ],
       "web": {
-        "rota": "sign-in?state=semAcesso",
+        "rota": "",
+        "passos": [
+          {
+            "sessao": {
+              "mfp.fake.operator-access": "inactive"
+            }
+          },
+          {
+            "ir": "/"
+          }
+        ],
         "tamanhos": [
           "expanded",
           "large"

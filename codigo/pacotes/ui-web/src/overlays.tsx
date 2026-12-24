@@ -306,6 +306,8 @@ export interface SnackbarMessage {
   readonly action?: { readonly label: string; readonly onAction: () => void };
   /** Milliseconds; 0 keeps it until closed. Default 4000 (6000 with action). */
   readonly duration?: number;
+  /** Set when the message has its own height in the prototype, whatever screen it shows on (`data-message` on the host). */
+  readonly message?: 'navigation-order';
 }
 
 export interface SnackbarProps extends SnackbarMessage {
@@ -359,7 +361,7 @@ export function SnackbarProvider({ children, closeLabel }: { readonly children: 
   return (
     <SnackbarContext.Provider value={value}>
       {children}
-      <div className="mfp-snackbar-host">{current ? <Snackbar {...current} key={current.key} closable={current.tone === 'error'} onClose={() => setCurrent(null)} {...(closeLabel ? { closeLabel } : {})} /> : null}</div>
+      <div className="mfp-snackbar-host" data-message={current?.message}>{current ? <Snackbar {...current} key={current.key} closable={current.tone === 'error'} onClose={() => setCurrent(null)} {...(closeLabel ? { closeLabel } : {})} /> : null}</div>
     </SnackbarContext.Provider>
   );
 }

@@ -21,6 +21,13 @@ interface RecipeItem {
   readonly meals: RecipeOption['meals'];
   readonly perServing: { readonly kcal: number };
 }
+interface FoodDetail {
+  readonly foodId: string;
+  readonly name: string;
+  readonly allergens?: ReadonlyArray<string>;
+  readonly notForDiets?: ReadonlyArray<string>;
+  readonly menuMeals?: RecipeInfo['meals'];
+}
 interface RecipeDetail {
   readonly recipeId: string;
   readonly name: string;
@@ -73,6 +80,7 @@ export function createHttpMenuGateway(client: HttpClient): MenuGateway {
     approveMenu: async (familyId, menuId) => void (await send('ApproveWeeklyMenu', { familyId, menuId })),
     getSetupGuide: (familyId, call) => get<MenuGuide>('nutrition', 'GetMenuSetupGuide', { familyId }, call),
     dismissSetupGuide: async (familyId) => void (await send('DismissMenuSetupGuide', { familyId })),
+    dismissWarnings: async (familyId, menuId, warnings) => void (await send('DismissMenuWarnings', { familyId, menuId, warnings: [...warnings] })),
     duplicateMeal: async (familyId, menuId, from, to) => void (await send('DuplicateMeal', { familyId, menuId, from, to })),
     duplicateWeek: async (familyId, sourceWeekStart, targetWeekStart, replaceExisting) =>
       void (await send('DuplicateWeeklyMenu', { familyId, sourceWeekStart, targetWeekStart, replaceExisting })),
@@ -91,6 +99,10 @@ export function createHttpMenuGateway(client: HttpClient): MenuGateway {
       const allergenSources: Record<string, string[]> = {};
       for (const i of r.ingredients) for (const a of i.allergens ?? []) (allergenSources[a] ??= []).push(i.name);
       return { recipeId: r.recipeId, name: r.name, meals: r.meals, allergens: r.allergens, notForDiets: r.notForDiets, allergenSources };
+    },
+    async getFood(familyId, foodId, call) {
+      const f = await get<FoodDetail>('nutrition', 'GetFood', { familyId, foodId }, call);
+      return { recipeId: f.foodId, name: f.name, meals: f.menuMeals ?? [], allergens: f.allergens ?? [], notForDiets: f.notForDiets ?? [] };
     },
     // QRY-GetDietaryRestrictions answers only the lists; the member is the one asked (DIV-208: "de undefined").
     getRestrictions: async (familyId, memberId, call) => ({

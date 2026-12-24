@@ -3,7 +3,7 @@ id: RNF-PRIV
 status: aprovado
 deriva_de: [00-visao, 02-requisitos-nao-funcionais/README, 01-requisitos-funcionais/01-identidade-e-familia]
 afeta: [app-android, app-ios, web-app, web-admin-app, landing-page, api-agente, servicos-cqrs]
-atualizado: 2026-12-07
+atualizado: 2026-12-24
 aprovado_em: 2026-12-07   # revisão do responsável (iteração 07)
 ---
 # privacidade-e-conformidade
@@ -24,7 +24,7 @@ O produto trata dados pessoais de famílias, **dados de saúde** (peso, medidas,
 | RNF-PRIV-006 | Direito de correção e exclusão (inclui "Sair da família", "Excluir conta" no perfil do usuário e exclusão da família; PQ-030) | Prazo; escopo | Ao **excluir a conta, os dados do usuário dentro da família também são excluídos** (não só o acesso); "Sair da família" é etapa anterior e separada; exclusão efetivada em <= 30 dias nos sistemas ativos e <= 90 dias nos backups; anonimização apenas de dados que precisem ser mantidos por obrigação legal (a definir com o jurídico, adiado) | Teste de ponta a ponta de exclusão; checagem de backups | servicos-cqrs, api-agente | proposto |
 | RNF-PRIV-007 | Retenção definida por categoria | Política | Tabela de retenção: dados de saúde e de perfil enquanto a conta existir; logs de aplicação 30 dias; auditoria conforme obrigação legal (a definir); conversas do assistente: histórico por usuário, **visível só ao próprio usuário, que pode apagá-lo**, retido por 90 dias (PQ-039; validação jurídica da retenção em PQ-052, adiada) | Revisão; expiração por TTL | servicos-cqrs, api-agente | proposto |
 | RNF-PRIV-008 | Dados de saúde e conteúdo de chat não vão para telemetria, analytics nem dados de treinamento de modelos de terceiros | Fluxos de dados | 0 envios; provedor de LLM contratado sem retenção/treinamento com dados do cliente | Revisão de integrações; contrato do provedor | api-agente, observabilidade | proposto |
-| RNF-PRIV-009 | Residência e transferência internacional de dados | Localização | Região primária `us-east-1` (ADR-0002); inferência do LLM na região primária por enquanto (PQ-053); para usuários brasileiros, a transferência internacional para os EUA tem base legal (LGPD) documentada antes de atender o Brasil | ADR-0002; revisão jurídica (adiada) | infra | proposto |
+| RNF-PRIV-009 | Residência e transferência internacional de dados | Localização | Região primária `us-east-1` (ADR-0002); inferência do LLM só dentro dos Estados Unidos (`DEC-1001`, PQ-053); para usuários brasileiros, a transferência internacional para os EUA tem base legal (LGPD) documentada antes de atender o Brasil | ADR-0002; revisão jurídica (adiada) | infra | proposto |
 | RNF-PRIV-010 | Resposta a incidentes de segurança com dados pessoais | Prazo | Procedimento de incidente com triagem em <= 24 h e comunicação à ANPD e aos titulares em prazo razoável (referência de 3 dias úteis, a validar com jurídico) | Simulação anual | todos | proposto |
 | RNF-PRIV-011 | **Termos de uso e política de privacidade** (a definir, PQ-051), em linguagem simples, em en-US e pt-BR | Presença | Links na landing, nos apps e no fluxo de login; versão registrada; texto final pendente de definição pelo responsável e de validação jurídica (adiada) | Revisão por release | landing-page, apps, web | proposto |
 | RNF-PRIV-012 | Encarregado (DPO) e canal do titular | Contato | Canal publicado; responsável nomeado antes do lançamento público | Checklist de lançamento | governança | proposto |
@@ -33,6 +33,8 @@ O produto trata dados pessoais de famílias, **dados de saúde** (peso, medidas,
 | RNF-PRIV-015 | Aviso (disclaimer) ao marcar que o novo membro é menor de idade (PQ-051) | Presença | O aviso aparece sempre que o administrador marca o novo membro como dependente, antes de concluir; o aceite registra versão do texto, data e quem aceitou; texto final a definir | Teste funcional; revisão do texto | apps, web, servicos-cqrs | proposto |
 | RNF-PRIV-016 | Conformidade com COPPA e leis estaduais dos EUA para dados de dependentes e privacidade de saúde nos EUA | Checklist | Requisitos a derivar da COPPA/leis estaduais antes do lançamento nos EUA; **pendência: validação jurídica (PQ-050) e políticas infantis das lojas (PQ-054) adiadas** (`09-memoria-multi-sessao/decisoes-adiadas.md`); até lá, vale o desenho conservador de RNF-PRIV-001 a 004 | Checklist de lançamento (depende da validação) | todos | proposto |
 | RNF-PRIV-017 | Acesso entre adultos da mesma família (PQ-028/PQ-144) | Autorização | Adultos veem **e editam** todas as informações uns dos outros (inclusive medidas), sem fluxo de consentimento entre adultos; o acesso é restrito à própria família; toda edição por outro adulto registra autor (auditável) | Teste de autorização por papel; revisão de auditoria | servicos-cqrs, api-agente, apps, web | proposto |
+| RNF-PRIV-018 | Dados de agendas de fora com uso mínimo | Conteúdo guardado e tempo até apagar | Só agendas escolhidas; em "Só ocupado", nenhum texto gravado; convidados e anexos nunca gravados; eventos apagados em <= 24 h após desconectar; nenhum uso em telemetria, análise ou treino de modelo; uso conforme a política de dados de usuário do Google | Teste automatizado do que é gravado e do apagamento; revisão antes da verificação do Google | servicos-cqrs, api-agente | proposto |
+| RNF-PRIV-019 | Notificação com conteúdo mínimo | Texto na notificação, nos eventos e nos logs; validade do token do aparelho | Só título e hora, ou texto genérico se a pessoa escolher; título cifrado no barramento; nenhum título em log; token apagado ao sair da conta ou quando recusado | Teste de contrato e de redação de log; inspeção em aparelho | servicos-cqrs, app-android, app-ios | proposto |
 
 ## Cenários de qualidade
 
@@ -57,7 +59,7 @@ Todos. Em especial `servicos-cqrs` (dados), `api-agente` (conversas, LLM), `web-
 ## Perguntas em aberto
 
 - **Adiado:** validação jurídica (PQ-050: COPPA, leis estaduais dos EUA, LGPD, consentimento de dependentes, base legal para saúde) e políticas infantis das lojas (PQ-054); ver `09-memoria-multi-sessao/decisoes-adiadas.md`.
-- Região primária definida (`us-east-1`); provedor de LLM adiado (ADR-0024): haverá transferência internacional adicional? (PQ-053: inferência na região primária por enquanto.)
+- Região primária definida (`us-east-1`); provedor de LLM adiado (ADR-0024): haverá transferência internacional adicional? (PQ-053: inferência só dentro dos Estados Unidos, `DEC-1001`.)
 - Conteúdo dos termos de uso e da política de privacidade (PQ-051) e do aviso ao marcar dependente.
 - Retenção de auditoria (a arquitetura propõe 1 ano em `03-arquitetura/01-sistema/04-dados` e no ADR-0014) e confirmação do padrão de 90 dias para conversas proposto neste RNF; política exata (PQ-052).
 - Quem será o encarregado (DPO) e onde ele atua?

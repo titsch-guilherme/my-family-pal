@@ -149,7 +149,7 @@ test('[RF-ALI-DIARIO-005][RF-ALI-DIARIO-006][RF-ALI-DIARIO-011][RF-ALI-DIARIO-01
     await expect(main(page)).not.toContainText('· rascunho');
   });
 
-  await test.step('comi o planejado: o jantar ganha a receita com a porção do cardápio e a marca "do cardápio"; o lanche da noite, sem cardápio, não oferece (DIARIO-006 C01 e C03)', async () => {
+  await test.step('comi o planejado: a folha Registrar jantar traz a receita marcada com a porção do cardápio; registrar dá ao jantar a receita com a porção do cardápio e a marca "do cardápio"; o lanche da noite, sem cardápio, não oferece (DIARIO-006 C01 e C03)', async () => {
     await openDiary(page);
     const plan = /No cardápio:\s*Frango grelhado\s*· (\d+(,\d+)?) porç(ão|ões) · (\d+) kcal/;
     await expect(meal(page, 'Jantar')).toContainText(plan);
@@ -158,7 +158,12 @@ test('[RF-ALI-DIARIO-005][RF-ALI-DIARIO-006][RF-ALI-DIARIO-011][RF-ALI-DIARIO-01
     // The plural starts at 2: a fractional portion below it reads "porção", like the scenario's "1,25 porção".
     const noun = Number(portion.replace(',', '.')) < 2 ? 'porção' : 'porções';
     expect(word).toBe(noun.slice(4));
+    // "Comi o planejado" opens the sheet "Registrar jantar" with the item checked and the member's portion (DEC-526).
     await meal(page, 'Jantar').getByRole('button', { name: 'Comi o planejado' }).click();
+    const sheet = page.getByRole('dialog', { name: 'Registrar jantar' });
+    await expect(sheet.getByRole('checkbox', { name: /Frango grelhado/ })).toBeChecked();
+    await expect(sheet.getByLabel('Quantidade')).toHaveValue(portion);
+    await sheet.getByRole('button', { name: 'Registrar tudo' }).click();
     await expect(meal(page, 'Jantar').getByRole('button', { name: new RegExp(`^Frango grelhado, ${portion} ${noun} · do cardápio, ${kcal} kcal$`) })).toBeVisible();
     await expect(meal(page, 'Lanche da noite')).not.toContainText('No cardápio:');
     await expect(meal(page, 'Lanche da noite').getByRole('button', { name: 'Comi o planejado' })).toHaveCount(0);
@@ -203,6 +208,9 @@ test('[RF-ALI-DIARIO-005][RF-ALI-DIARIO-006][RF-ALI-DIARIO-011][RF-ALI-DIARIO-01
     await expect(main(page).getByRole('status').filter({ hasText: `Diário da ${DEPENDENT}.` })).toContainText('pode registrar o que ela comeu');
     await expect(meal(page, 'Almoço')).toContainText(/No cardápio:\s*Frango grelhado\s*· 1 porção · 113 kcal/);
     await meal(page, 'Almoço').getByRole('button', { name: 'Comi o planejado' }).click();
+    const sheet = page.getByRole('dialog', { name: 'Registrar almoço' });
+    await expect(sheet.getByLabel('Quantidade')).toHaveValue('1');
+    await sheet.getByRole('button', { name: 'Registrar tudo' }).click();
     const item = meal(page, 'Almoço').getByRole('button', { name: 'Frango grelhado, 1 porção · do cardápio, 113 kcal' });
     await expect(item).toBeVisible();
     await item.click();

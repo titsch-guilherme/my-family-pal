@@ -2,7 +2,7 @@
 // module's cache now and once more shortly after, because projections are eventually consistent).
 
 import { useSnackbar } from '@mfp/ui';
-import { isHttpError } from '@mfp/web-networking';
+import { isHttpError, retryThrottled } from '@mfp/web-networking';
 import { useQuery, useQueryClient, type Query, type QueryClient, type QueryKey } from '@tanstack/react-query';
 import { useCallback, useEffect, useState } from 'react';
 import { InvalidNameError } from '../../../application/family-use-cases.ts';
@@ -67,7 +67,7 @@ export function useMyContext(enabled = true) {
       setTimeout(() => void client.invalidateQueries({ queryKey: familyKeys.context }), EXPECTED_FAMILY_RETRY_MS);
       return client.getQueryData<MyContext>(familyKeys.context) ?? fresh;
     },
-    retry: false,
+    retry: retryThrottled,
     enabled,
     staleTime: FRESH,
   });
@@ -339,6 +339,11 @@ export interface ActionOptions<A extends unknown[], R = unknown> {
    * it at once, and the settle reads keep it until the read model has it (RN-APP-DADOS-008, RF-APP-DADOS-006).
    */
   readonly saved?: (client: QueryClient, result: R, ...args: A) => void;
+  /**
+   * The command ends the account, so nothing is read again: the reads would be refused, and waiting for them kept the
+   * person signed in, on the screens of an account that no longer exists (DIV-553).
+   */
+  readonly endsAccount?: boolean;
 }
 
 export function useAction<A extends unknown[], R>(
@@ -349,6 +354,7 @@ export function useAction<A extends unknown[], R>(
 ): Action<A, R> {
   const optimistic = options?.optimistic;
   const saved = options?.saved;
+  const endsAccount = options?.endsAccount ?? false;
   const { versionedCommands } = useFamilyUseCases();
   const client = useQueryClient();
   const snackbar = useSnackbar();
@@ -370,7 +376,7 @@ export function useAction<A extends unknown[], R>(
         onSuccess?.(result, client);
         if (optimistic) optimistic(client, ...args);
         if (saved) saved(client, result, ...args);
-        await settle(client, before, optimistic || saved ? shownBy(client) : null, versionedCommands() > versionedBefore);
+        if (!endsAccount) await settle(client, before, optimistic || saved ? shownBy(client) : null, versionedCommands() > versionedBefore);
         return { ok: true, value: result };
       } catch (caught) {
         setError(caught);
@@ -380,7 +386,7 @@ export function useAction<A extends unknown[], R>(
         setBusy(false);
       }
     },
-    [perform, onSuccess, optimistic, saved, client, snackbar, versionedCommands],
+    [perform, onSuccess, optimistic, saved, endsAccount, client, snackbar, versionedCommands],
   );
   return { run, busy, error, reset: () => setError(null) };
 }
