@@ -36,7 +36,9 @@ export function ViewCardView({ part }: { readonly part: ViewCardPart }) {
   const isDay = kind === 'day_summary';
   const energy = isDay ? stats.find(({ tone }) => tone === 'energy') : undefined;
   const path = link && pathOf(link);
-  const start = action?.kind === 'start_workout' && action.state === 'available' ? routes.workouts.session(action.entityId) : undefined;
+  const workoutId = action?.kind === 'start_workout' && action.state === 'available' ? action.entityId : undefined;
+  // The session is of whoever the card is about: without the member, it would be recorded for the person of the chat.
+  const start = workoutId && `${routes.workouts.session(workoutId)}${target ? `&member=${encodeURIComponent(target.memberId)}` : ''}`;
   return (
     <ViewCard
       kind={look}
