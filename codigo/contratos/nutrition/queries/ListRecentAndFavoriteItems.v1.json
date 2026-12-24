@@ -37,6 +37,14 @@
           "maxLength": 64,
           "description": "Membro-alvo (ULID)."
         },
+        "locale": {
+          "type": "string",
+          "enum": [
+            "pt-BR",
+            "en-US"
+          ],
+          "description": "Idioma do app (DEC-347): os favoritos do catálogo base vêm com o nome nele; os recentes, com o nome gravado no diário."
+        },
         "versions": {
           "type": "string",
           "maxLength": 4000,
