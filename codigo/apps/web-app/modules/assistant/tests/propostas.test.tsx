@@ -69,6 +69,13 @@ describe('RF-IA-REGISTRO-001 Registrar o que comeu', () => {
     expect(gateway.decisions).toEqual([['p1', 'confirm'], ['p1', 'confirm']]);
     expect(gateway.requests).toEqual([]);
   });
+  it('asks again, and saves nothing, when it is the answer that failed', async () => {
+    const [question, reply] = showing(lunch(), { type: 'notice', kind: 'error', messageKey: 'assistant.error.failed', retry: true }).messages;
+    const gateway = await open(new ScriptedGateway(), { conversationId: 'c1', messages: [question!, { ...reply!, state: 'failed' }] });
+    await click('Tentar de novo');
+    expect(gateway.decisions).toEqual([]);
+    expect(gateway.requests).toMatchObject([{ text: 'almocei arroz' }]);
+  });
   it('does not save while an item has to be solved, and says which', async () => {
     await open(new ScriptedGateway(), showing(lunch({ saveEnabled: false, items: [{ title: 'Sal', flag: 'no_quantity' }, { title: 'Banana', flag: 'default_measure' }] })));
     expect(button('Registrar').disabled).toBe(true);
