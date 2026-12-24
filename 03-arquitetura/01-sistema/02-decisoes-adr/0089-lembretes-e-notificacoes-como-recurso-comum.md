@@ -1,9 +1,10 @@
 ---
 id: ADR-0089
-status: proposto
+status: aprovado
 deriva_de: [98-prompt/2026-12-24-001-tarefas-e-calendario.md, 01-requisitos-funcionais/08-tarefas-e-calendario/capacidades/lembretes, ADR-0012, ADR-0019, ADR-0086, ADR-0087]
 afeta: [servico-notificacoes, servico-tarefas-e-calendario, app-android, app-ios, codigo/contratos, codigo/infra, 03-arquitetura/01-sistema/06-integracoes]
 atualizado: 2026-12-24
+aprovado_em: 2026-12-24   # revisão holística (08-tarefas-e-calendario)
 ---
 
 # ADR-0089 — Lembretes e notificações como recurso comum

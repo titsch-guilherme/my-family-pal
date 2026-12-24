@@ -8,7 +8,7 @@ atualizado: 2026-12-24
 
 # Rodada 2026-12-24-r01 — 08-tarefas-e-calendario
 
-Revisor: **—** · exportado em 2026-12-24T01:30:31.753Z · registrado em 2026-12-24T01:34:11
+Revisor: **—** · exportado em 2026-12-24T01:30:31.753Z · registrado em 2026-12-24T01:50:05
 
 Resultado: **3 aprovados**, **2 rejeitados (retrabalho)**, 106 sem decisão, de 111 itens.
 
@@ -26,4 +26,12 @@ Resultado: **3 aprovados**, **2 rejeitados (retrabalho)**, 106 sem decisão, de 
 | Pergunta em aberto | TAR-P-01 | A família vê um módulo só ou dois? O pedido junta tarefas e calendário | — |
 | ADR | ADR-0088 | Agendas externas somente leitura, por conta Google e por link | Adicione a referencia de  integração com o iCloud quando o login com ID da apple for revisto na adr que tratou disso |
 | ADR | ADR-0089 | Lembretes e notificações como recurso comum | A minha conta apple ainda nao está resolvida, adicione a parte de notificação na pendencia existente da conta apple |
+
+## Atenção
+
+Estes itens mudaram entre a geração da página e o registro; a decisão vale para a versão revisada e a próxima auditoria os marca como alterados:
+
+- PQ:TAR-P-01
+- PQ:TAR-P-04
+- PQ:TAR-P-16
 

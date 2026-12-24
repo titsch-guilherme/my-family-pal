@@ -215,8 +215,8 @@ Criados pelo agente devops-qualidade; a seção "CI e testes" de cada componente
 | [ADR-0085](0085-e2e-do-mcp-e-do-assistente-sem-o-app.md) | E2E do MCP para membros e do assistente, isolados do app: três suítes, como e quando executar. Complementa o ADR-0066 e ajusta o ADR-0053 | aprovado |
 | [ADR-0086](0086-servico-de-tarefas-e-calendario.md) | Serviço único para tarefas e calendário (`servico-tarefas-e-calendario`) | proposto |
 | [ADR-0087](0087-recorrencia-e-ocorrencias-calculadas-na-leitura.md) | Repetição e ocorrências calculadas na leitura, sem processo noturno | proposto |
-| [ADR-0088](0088-agendas-externas-somente-leitura.md) | Agendas externas somente leitura: conta Google e link iCalendar | proposto |
-| [ADR-0089](0089-lembretes-e-notificacoes-como-recurso-comum.md) | Lembretes e notificações como recurso comum (`servico-notificacoes`) | proposto |
+| [ADR-0088](0088-agendas-externas-somente-leitura.md) | Agendas externas somente leitura: conta Google e link iCalendar | aprovado |
+| [ADR-0089](0089-lembretes-e-notificacoes-como-recurso-comum.md) | Lembretes e notificações como recurso comum (`servico-notificacoes`) | aprovado |
 | [ADR-0090](0090-estrelas-como-extrato-e-habitos-na-leitura.md) | Estrelas como extrato e hábitos calculados na leitura | proposto |
 
 ## Relações importantes entre ADRs
@@ -250,7 +250,7 @@ Criados pelo agente devops-qualidade; a seção "CI e testes" de cada componente
 | Tema | Onde está a discussão |
 |---|---|
 | Base de alimentos e código de barras (direção decidida: catálogo dos EUA primeiro — USDA FoodData Central + Open Food Facts; TACO/TBCA secundária, PQ-147) | `03-arquitetura/01-sistema/06-integracoes` |
-| E-mail transacional para notificações (o push está proposto no ADR-0089) | `03-arquitetura/01-sistema/06-integracoes` |
+| E-mail transacional para notificações (o push está no ADR-0089) | `03-arquitetura/01-sistema/06-integracoes` |
 | Consentimento e retenção de dados sensíveis | `03-arquitetura/01-sistema/04-dados` (depende de RNF de privacidade) |
 | Segundo IdP (Sign in with Apple) por exigência da App Store; backlog de e-mail e senha + vinculação de contas (PQ-059) | `03-arquitetura/01-sistema/06-integracoes`, [ADR-0015 — Evolução decidida](0015-identidade-cognito-com-google-federado.md) |
 | Internacionalização (en-US e pt-BR) e unidades (armazenamento em SI, conversão na apresentação) (PQ-147) | `03-arquitetura/01-sistema/04-dados` §unidades e locale, `03-arquitetura/01-sistema/09-modulos-e-camadas` |

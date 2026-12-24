@@ -1,6 +1,6 @@
 {
   "modulo": "08-tarefas-e-calendario",
-  "atualizado": "2026-12-24T01:42:24",
+  "atualizado": "2026-12-24T01:50:16",
   "itens": {
     "PQ:TAR-P-01": {
       "tipo": "PQ",
@@ -113,11 +113,15 @@
       "rodada": "2026-12-24-r01",
       "gerada_em": "2026-12-24T01:09:22",
       "itens": 116,
-      "registrada_em": "2026-12-24T01:34:11",
+      "registrada_em": "2026-12-24T01:50:05",
       "revisor": "",
       "aprovados": 3,
       "rejeitados": 2,
-      "pendentes": 106
+      "pendentes": 106,
+      "propagado": {
+        "em": "2026-12-24T01:50:05",
+        "confirmado_por": "Guilherme, thread Escrever o módulo de tarefas e calendário da família, 2026-12-24 01:49 UTC"
+      }
     },
     {
       "rodada": "2026-12-24-r02",
@@ -135,11 +139,11 @@
   "auditorias": [
     {
       "data": "2026-12-24",
-      "gerado_em": "2026-12-24T01:41:57",
+      "gerado_em": "2026-12-24T01:50:16",
       "total_rf": 51,
       "prontos": 0,
       "percentual": 0.0,
-      "bloqueios": 56,
+      "bloqueios": 54,
       "arquivo": "2026-12-24-auditoria.html",
       "aprovados": {
         "MOD": 0,
@@ -148,7 +152,7 @@
         "CAP": 0,
         "ART": 1,
         "CT": 0,
-        "ADR": 4
+        "ADR": 6
       }
     }
   ]

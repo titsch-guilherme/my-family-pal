@@ -81,7 +81,7 @@ flowchart TD
 | Analytics | Eventos de produto | Consentimento e minimização; sem dados de saúde; cuidado com usuários dependentes (pergunta 4). Taxonomia de eventos alinhada com o GA4 da web (mesmo produto Google Analytics) |
 | Remote Config | Possível fornecedor de feature toggles mobile | Decisão em `03-arquitetura/01-sistema/08-observabilidade-e-feature-toggles` |
 | App Distribution | Builds `dev` para testadores | Alternativa: trilha interna do Play e TestFlight |
-| Cloud Messaging (FCM) | Push: lembretes (proposto, ADR-0089); convite aceito no futuro | Para iOS, FCM entrega via APNs; exige chave APNs |
+| Cloud Messaging (FCM) | Push: lembretes (ADR-0089); convite aceito no futuro | Para iOS, FCM entrega via APNs; exige chave APNs |
 | App Check | Opcional: atestar que a chamada vem do app genuíno (Play Integrity / App Attest) | Avaliar quando houver abuso; exige verificação no back-end |
 
 Um projeto Firebase por ambiente (`dev`, `prod`), configuração por build variant/scheme. Firebase **não** é usado para autenticação (Cognito é o único emissor) nem para dados de domínio.
@@ -136,7 +136,7 @@ A exclusão de conta é atendida por `CMD-DeleteUserAccount` (app) e por uma pá
 ## 7. Outras integrações (fora do MVP, para registro)
 
 - **E-mail transacional** (Amazon SES) e **SMS**: não necessários para convites; avaliar para notificações. O backlog de usuários com e-mail e senha (PQ-059) passa a exigir SES para os e-mails de verificação e recuperação de senha do Cognito (ver ADR-0015, evolução decidida).
-- **Calendários:** ver ADR-0088 (proposto).
+- **Calendários:** ver ADR-0088 (aprovado).
 - **Finanças etc.** (visão de longo prazo em `00-visao`): cada nova integração entra aqui com ADR.
 
 ## Perguntas em aberto

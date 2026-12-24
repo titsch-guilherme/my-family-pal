@@ -1,9 +1,10 @@
 ---
 id: ADR-0088
-status: proposto
+status: aprovado
 deriva_de: [98-prompt/2026-12-24-001-tarefas-e-calendario.md, 01-requisitos-funcionais/08-tarefas-e-calendario/capacidades/agendas-externas, ADR-0086, ADR-0015, ADR-0041]
 afeta: [servico-tarefas-e-calendario, app-android, app-ios, web-app, codigo/infra, 03-arquitetura/01-sistema/06-integracoes]
 atualizado: 2026-12-24
+aprovado_em: 2026-12-24   # revisão holística (08-tarefas-e-calendario)
 ---
 
 # ADR-0088 — Agendas externas somente leitura, por conta Google e por link

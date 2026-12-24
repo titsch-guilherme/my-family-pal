@@ -3,7 +3,7 @@
   "titulo": "08-tarefas-e-calendario",
   "sigla": "TAR",
   "data": "2026-12-24",
-  "gerado_em": "2026-12-24T01:41:57",
+  "gerado_em": "2026-12-24T01:50:16",
   "total_rf": 51,
   "prontos": 0,
   "percentual": 0.0,
@@ -73,8 +73,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0088 (proposto; aprovado na revisão, falta propagar)"
+          "status": "ok",
+          "detalhe": "ADR-0088"
         },
         {
           "grupo": "Arquitetura",
@@ -133,7 +133,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 6,
+      "falhas": 5,
       "avisos": 1,
       "pronto": false
     },
@@ -203,7 +203,7 @@
           "chave": "adr",
           "rotulo": "ADRs aprovados",
           "status": "falha",
-          "detalhe": "ADR-0088 (proposto; aprovado na revisão, falta propagar), ADR-0071 (alterado depois da aprovação)"
+          "detalhe": "ADR-0071 (alterado depois da aprovação)"
         },
         {
           "grupo": "Arquitetura",
@@ -331,8 +331,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0088 (proposto; aprovado na revisão, falta propagar)"
+          "status": "ok",
+          "detalhe": "ADR-0088"
         },
         {
           "grupo": "Arquitetura",
@@ -391,7 +391,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 6,
+      "falhas": 5,
       "avisos": 1,
       "pronto": false
     },
@@ -460,8 +460,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0088 (proposto; aprovado na revisão, falta propagar)"
+          "status": "ok",
+          "detalhe": "ADR-0088"
         },
         {
           "grupo": "Arquitetura",
@@ -520,7 +520,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 5,
+      "falhas": 4,
       "avisos": 1,
       "pronto": false
     },
@@ -589,8 +589,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0088 (proposto; aprovado na revisão, falta propagar)"
+          "status": "ok",
+          "detalhe": "ADR-0088"
         },
         {
           "grupo": "Arquitetura",
@@ -649,7 +649,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 5,
+      "falhas": 4,
       "avisos": 1,
       "pronto": false
     },
@@ -718,8 +718,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0088 (proposto; aprovado na revisão, falta propagar)"
+          "status": "ok",
+          "detalhe": "ADR-0088"
         },
         {
           "grupo": "Arquitetura",
@@ -778,7 +778,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 5,
+      "falhas": 4,
       "avisos": 1,
       "pronto": false
     },
@@ -3427,8 +3427,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0089 (proposto; aprovado na revisão, falta propagar)"
+          "status": "ok",
+          "detalhe": "ADR-0089"
         },
         {
           "grupo": "Arquitetura",
@@ -3487,7 +3487,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 6,
+      "falhas": 5,
       "avisos": 1,
       "pronto": false
     },
@@ -3557,7 +3557,7 @@
           "chave": "adr",
           "rotulo": "ADRs aprovados",
           "status": "falha",
-          "detalhe": "ADR-0089 (proposto; aprovado na revisão, falta propagar), ADR-0087 (proposto)"
+          "detalhe": "ADR-0087 (proposto)"
         },
         {
           "grupo": "Arquitetura",
@@ -3685,8 +3685,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0089 (proposto; aprovado na revisão, falta propagar), ADR-0088 (proposto; aprovado na revisão, falta propagar)"
+          "status": "ok",
+          "detalhe": "ADR-0089, ADR-0088"
         },
         {
           "grupo": "Arquitetura",
@@ -3745,7 +3745,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 5,
+      "falhas": 4,
       "avisos": 1,
       "pronto": false
     },
@@ -3814,8 +3814,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0089 (proposto; aprovado na revisão, falta propagar)"
+          "status": "ok",
+          "detalhe": "ADR-0089, ADR-0040"
         },
         {
           "grupo": "Arquitetura",
@@ -3874,7 +3874,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 6,
+      "falhas": 5,
       "avisos": 2,
       "pronto": false
     },
@@ -3943,8 +3943,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0089 (proposto; aprovado na revisão, falta propagar)"
+          "status": "ok",
+          "detalhe": "ADR-0089, ADR-0070"
         },
         {
           "grupo": "Arquitetura",
@@ -4003,7 +4003,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 6,
+      "falhas": 5,
       "avisos": 1,
       "pronto": false
     },
@@ -6968,23 +6968,6 @@
       "detalhes": []
     },
     {
-      "chave": "ADR:ADR-0088",
-      "tipo": "ADR",
-      "rotulo": "ADR-0088 — Agendas externas somente leitura, por conta Google e por link",
-      "situacao": "proposto; aprovado na revisão, falta propagar",
-      "rfs": [
-        "RF-TAR-AGENDA-001",
-        "RF-TAR-AGENDA-002",
-        "RF-TAR-AGENDA-003",
-        "RF-TAR-AGENDA-004",
-        "RF-TAR-AGENDA-005",
-        "RF-TAR-AGENDA-006",
-        "RF-TAR-LEMBRETE-003"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
       "chave": "TELA-AUSENTE:calendario-da-familia",
       "tipo": "TELA",
       "rotulo": "Telas da capacidade calendario-da-familia (não desenhadas)",
@@ -7184,21 +7167,6 @@
       "tipo": "CT",
       "rotulo": "Aprovação dos casos de teste da capacidade lembretes",
       "situacao": "não aprovados",
-      "rfs": [
-        "RF-TAR-LEMBRETE-001",
-        "RF-TAR-LEMBRETE-002",
-        "RF-TAR-LEMBRETE-003",
-        "RF-TAR-LEMBRETE-004",
-        "RF-TAR-LEMBRETE-005"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "ADR:ADR-0089",
-      "tipo": "ADR",
-      "rotulo": "ADR-0089 — Lembretes e notificações como recurso comum",
-      "situacao": "proposto; aprovado na revisão, falta propagar",
       "rfs": [
         "RF-TAR-LEMBRETE-001",
         "RF-TAR-LEMBRETE-002",
@@ -7672,8 +7640,8 @@
     },
     "ADR": {
       "total": 11,
-      "aprovado": 4,
-      "em_revisao": 7,
+      "aprovado": 6,
+      "em_revisao": 5,
       "rascunho": 0,
       "rejeitado": 0,
       "rev_aprovado": 6,
@@ -7684,9 +7652,9 @@
     "Requisito aprovado": 51,
     "Sem sugestão a confirmar": 21,
     "Casos de teste com camada": 51,
-    "ADRs aprovados": 49,
     "Schema em codigo/contratos": 51,
-    "Tela desenhada": 51
+    "Tela desenhada": 51,
+    "ADRs aprovados": 40
   },
   "pqs_abertas": [
     {
@@ -7870,7 +7838,7 @@
     "ADR:ADR-0040": "aprovado na rodada 2026-12-10-r04 de 03-saude-e-exercicios",
     "ADR:ADR-0042": "aprovado na rodada 2026-12-11-r04 de 00-compartilhado",
     "ADR:ADR-0070": "aprovado na rodada 2026-12-13-r07 de 07-inicio",
-    "ADR:ADR-0088": "aprovado na rodada 2026-12-24-r01; falta propagar o status",
-    "ADR:ADR-0089": "aprovado na rodada 2026-12-24-r01; falta propagar o status"
+    "ADR:ADR-0088": "aprovado na rodada 2026-12-24-r01",
+    "ADR:ADR-0089": "aprovado na rodada 2026-12-24-r01"
   }
 }
