@@ -1,22 +1,13 @@
 // What the two records share.
-import { Badge, Banner, Button, Dialog, EmptyState, Field, SelectField } from '@mfp/ui';
-import { Fragment, useId, useState, type FormEvent, type ReactNode } from 'react';
+import { Badge, Banner, Button, EmptyState } from '@mfp/ui';
+import { Fragment, type ReactNode } from 'react';
 import { Link } from 'react-router';
 import type { AccountStatus } from '../../../domain/account-search.ts';
-import { REASON_KINDS, REASON_TEXT_LIMIT, type Reason, type ReasonKind } from '../../../domain/reason.ts';
 import type { MemberRole } from '../../../domain/records.ts';
 import { FAMILIES_PATH } from './paths.ts';
+import { ReasonDialog } from './ReasonDialog.tsx';
 import { t } from './texts.ts';
 import type { OpenedRecord } from './use-record.ts';
-
-const REASON = {
-  support: 'reasonSupport',
-  privacy: 'reasonPrivacy',
-  abuse: 'reasonAbuse',
-  'data-correction': 'reasonDataCorrection',
-  other: 'reasonOther',
-} as const satisfies Record<ReasonKind, string>;
-export const reasonName = (kind: ReasonKind): string => t.ops[REASON[kind]];
 
 const ROLE = { admin: 'roleAdmin', member: 'roleMember', dependent: 'roleDependent' } as const satisfies Record<MemberRole, string>;
 export const roleName = (role: MemberRole): string => t.opsFamily[ROLE[role]];
@@ -58,59 +49,10 @@ export function Breadcrumb(props: { readonly current: string; readonly via?: { r
   );
 }
 
-function ReasonDialog(props: { readonly onGive: (reason: Reason) => void; readonly onClose: () => void }) {
-  const formId = useId();
-  const [kind, setKind] = useState<ReasonKind>('support');
-  const [typed, setTyped] = useState('');
-  const [submitted, setSubmitted] = useState(false);
-  const text = typed.trim();
-  const submit = (event: FormEvent) => {
-    event.preventDefault();
-    setSubmitted(true);
-    if (text) props.onGive({ kind, text });
-  };
-  return (
-    <Dialog
-      open
-      alert={false}
-      title={t.ops.openRecordTitle}
-      body={t.ops.openRecordBody}
-      onClose={props.onClose}
-      actions={
-        <>
-          <Button variant="text" onClick={props.onClose}>
-            {t.ops.cancel}
-          </Button>
-          <Button type="submit" form={formId}>
-            {t.ops.openRecord}
-          </Button>
-        </>
-      }
-    >
-      <form id={formId} noValidate className="admin-reason" onSubmit={submit}>
-        <SelectField
-          label={t.ops.reasonType}
-          options={REASON_KINDS.map((value) => ({ value, label: reasonName(value) }))}
-          value={kind}
-          onChange={(event) => setKind(event.target.value as ReasonKind)}
-        />
-        <Field
-          label={t.ops.reason}
-          maxLength={REASON_TEXT_LIMIT}
-          autoComplete="off"
-          value={typed}
-          onChange={(event) => setTyped(event.target.value)}
-          {...(submitted && !text ? { error: t.ops.reasonRequired } : {})}
-        />
-      </form>
-    </Dialog>
-  );
-}
-
 /** Asks for the reason when there is none, then draws the record once it arrives. */
 export function RecordFrame<T>(props: { readonly id: string; readonly record: OpenedRecord<T>; readonly onLeave: () => void; readonly children: (record: T) => ReactNode }) {
   const { reason, give, result } = props.record;
-  if (!reason) return <ReasonDialog onGive={give} onClose={props.onLeave} />;
+  if (!reason) return <ReasonDialog title={t.ops.openRecordTitle} body={t.ops.openRecordBody} confirm={t.ops.openRecord} onGive={give} onClose={props.onLeave} />;
   if (result.data) return props.children(result.data);
   if (result.data === null) {
     return (

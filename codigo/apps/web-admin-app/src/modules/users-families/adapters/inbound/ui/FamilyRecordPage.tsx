@@ -1,11 +1,13 @@
 import { Badge, Banner, Button, Card } from '@mfp/ui';
 import { useState } from 'react';
-import { Link, useLocation, useNavigate, useParams } from 'react-router';
+import { useLocation, useNavigate, useParams } from 'react-router';
 import { useUsersFamiliesHost } from '../../../di/users-families-host.tsx';
 import type { FamilyMember, FamilyRecord } from '../../../domain/records.ts';
 import { lastAccess, shortDate } from './dates.ts';
 import { FAMILIES_PATH, recordPath, type CameFromMember } from './paths.ts';
-import { BlockBanner, Breadcrumb, Facts, reasonName, RecordFrame, roleName, StatusBadge } from './record-parts.tsx';
+import { MemberCard } from './MemberCard.tsx';
+import { reasonName } from './ReasonDialog.tsx';
+import { BlockBanner, Breadcrumb, Facts, RecordFrame, roleName, StatusBadge } from './record-parts.tsx';
 import { t } from './texts.ts';
 import { useFamilyRecord } from './use-record.ts';
 import './users-families.css';
@@ -42,27 +44,6 @@ function MemberRow(props: { readonly member: FamilyMember; readonly family: Fami
       <td>{situation}</td>
       <td>{lastAccess(member.lastAccessAt, props.now)}</td>
     </tr>
-  );
-}
-
-/** What the operator can open of the chosen member. Their data in each module comes with RF-BKO-VISAO-004. */
-function MemberCard({ member }: { readonly member: FamilyMember }) {
-  const dependent = member.role === 'dependent';
-  return (
-    <Card>
-      <div className="admin-row admin-row--apart">
-        <h2 className="mfp-card__title">{t.opsFamily.memberData(member.name)}</h2>
-        {dependent ? <Badge tone="info">{t.opsFamily.dependentData}</Badge> : null}
-      </div>
-      {dependent && !member.account ? <p className="mfp-text-body-sm mfp-text-secondary">{t.opsFamily.dependentDataNote}</p> : null}
-      {member.account ? (
-        <div className="mfp-card__actions">
-          <Link className="mfp-button mfp-button--text" to={recordPath({ kind: 'user', id: member.account.userId })}>
-            {t.opsFamily.openUser}
-          </Link>
-        </div>
-      ) : null}
-    </Card>
   );
 }
 
@@ -112,7 +93,7 @@ function Record({ family }: { readonly family: FamilyRecord }) {
               </tbody>
             </table>
           </div>
-          {selected ? <MemberCard member={selected} /> : null}
+          {selected ? <MemberCard key={selected.id} familyId={family.id} member={selected} /> : null}
         </div>
         <div className="admin-record__column">
           <Card titleAs="h2" title={t.opsSearch.family}>
