@@ -229,7 +229,7 @@
     "TEXTO:common.loading": "6f9e9f57fbee5ad3",
     "TEXTO:nav.assistant": "47853929214006cd",
     "DADOS": "d7d4f58a351f4897",
-    "ROTEIRO": "bbd15c8eec9fa02f",
+    "ROTEIRO": "66234832dedb7acb",
     "TEXTO:assistant.mcp.accept": "4522dc515f3948e6",
     "TEXTO:assistant.mcp.acceptedOn": "5cfaf9449d819def",
     "TEXTO:assistant.mcp.address": "d4b05b7306057bb6",
@@ -335,7 +335,16 @@
     "TEXTO:workouts.newWorkout": "37b8e8d1af6cb392",
     "TEXTO:workouts.removeFromPlan": "fa34dcae934ec119",
     "TEXTO:workouts.removeFromPlanTitle": "27a929296fb34f5a",
-    "TEXTO:workouts.useThisPlan": "b31211e381d61575"
+    "TEXTO:workouts.useThisPlan": "b31211e381d61575",
+    "TEXTO:exercises.metric1rm": "289a0c26839c0828",
+    "TEXTO:exercises.metricHeaviest": "d9a1ddb8dc4df942",
+    "TEXTO:exercises.recordMostReps": "022240fc605675c7",
+    "TEXTO:exercises.recordVolume": "b096f0d39860f00d",
+    "TEXTO:health.durationMinutes": "fd17085aa0ffcb1a",
+    "TEXTO:health.unitLb": "917fb7fa80b16215",
+    "TEXTO:workouts.countExercises": "329ef4ccb79aa551",
+    "TEXTO:workouts.countExercisesOne": "3893c1aa21cb16e2",
+    "TEXTO:workouts.freeWorkout": "64fd3443f77a5320"
   },
   "mudancas": [
     {
@@ -1480,6 +1489,96 @@
       "sha": "588291b38",
       "de": "",
       "para": "b31211e381d61575"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "mecanica",
+      "ref": "DIV-1533",
+      "em": "2026-12-24T12:01:11",
+      "sha": "21a2ef60b",
+      "de": "bbd15c8eec9fa02f",
+      "para": "66234832dedb7acb"
+    },
+    {
+      "item": "TEXTO:exercises.metric1rm",
+      "classe": "mecanica",
+      "ref": "DIV-1533",
+      "em": "2026-12-24T12:01:12",
+      "sha": "21a2ef60b",
+      "de": "",
+      "para": "289a0c26839c0828"
+    },
+    {
+      "item": "TEXTO:exercises.metricHeaviest",
+      "classe": "mecanica",
+      "ref": "DIV-1533",
+      "em": "2026-12-24T12:01:13",
+      "sha": "21a2ef60b",
+      "de": "",
+      "para": "d9a1ddb8dc4df942"
+    },
+    {
+      "item": "TEXTO:exercises.recordMostReps",
+      "classe": "mecanica",
+      "ref": "DIV-1533",
+      "em": "2026-12-24T12:01:15",
+      "sha": "21a2ef60b",
+      "de": "",
+      "para": "022240fc605675c7"
+    },
+    {
+      "item": "TEXTO:exercises.recordVolume",
+      "classe": "mecanica",
+      "ref": "DIV-1533",
+      "em": "2026-12-24T12:01:17",
+      "sha": "21a2ef60b",
+      "de": "",
+      "para": "b096f0d39860f00d"
+    },
+    {
+      "item": "TEXTO:health.durationMinutes",
+      "classe": "mecanica",
+      "ref": "DIV-1533",
+      "em": "2026-12-24T12:01:19",
+      "sha": "21a2ef60b",
+      "de": "",
+      "para": "fd17085aa0ffcb1a"
+    },
+    {
+      "item": "TEXTO:health.unitLb",
+      "classe": "mecanica",
+      "ref": "DIV-1533",
+      "em": "2026-12-24T12:01:20",
+      "sha": "21a2ef60b",
+      "de": "",
+      "para": "917fb7fa80b16215"
+    },
+    {
+      "item": "TEXTO:workouts.countExercises",
+      "classe": "mecanica",
+      "ref": "DIV-1533",
+      "em": "2026-12-24T12:01:22",
+      "sha": "21a2ef60b",
+      "de": "",
+      "para": "329ef4ccb79aa551"
+    },
+    {
+      "item": "TEXTO:workouts.countExercisesOne",
+      "classe": "mecanica",
+      "ref": "DIV-1533",
+      "em": "2026-12-24T12:01:23",
+      "sha": "21a2ef60b",
+      "de": "",
+      "para": "3893c1aa21cb16e2"
+    },
+    {
+      "item": "TEXTO:workouts.freeWorkout",
+      "classe": "mecanica",
+      "ref": "DIV-1533",
+      "em": "2026-12-24T12:01:25",
+      "sha": "21a2ef60b",
+      "de": "",
+      "para": "64fd3443f77a5320"
     }
   ]
 }

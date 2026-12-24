@@ -58,22 +58,26 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 Sem conexão | agente | unitário | `codigo/servicos/api-agente/tests/conversations/workout.test.ts` | Local (Vitest) | E1 | passou |
 | C01 Sem conexão | and |  |  |  |  |  |
 | C01 Sem conexão | ios |  |  |  |  |  |
-| C01 Sem conexão | web |  |  |  |  |  |
+| C01 Sem conexão | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/treino.test.tsx` | Local (Vitest) | E2 | passou |
+| C01 Sem conexão | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (Chromium) | E2 | passou |
 | C02 Reabrir o app | sau | — | N/A — a história só pede teste nos apps | — | — | — |
 | C02 Reabrir o app | agente | — | N/A — a história só pede teste nos apps | — | — | — |
 | C02 Reabrir o app | and |  |  |  |  |  |
 | C02 Reabrir o app | ios |  |  |  |  |  |
-| C02 Reabrir o app | web |  |  |  |  |  |
+| C02 Reabrir o app | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/treino.test.tsx` | Local (Vitest) | E2 | passou |
+| C02 Reabrir o app | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (Chromium) | E2 | passou |
 | C03 Seis horas sem atividade | sau | unitário | `codigo/servicos/api-agente/tests/conversations/workout.test.ts` | Local (Vitest) | E1 | passou |
 | C03 Seis horas sem atividade | agente | unitário | `codigo/servicos/api-agente/tests/conversations/workout.test.ts` | Local (Vitest) | E1 | passou |
 | C03 Seis horas sem atividade | and |  |  |  |  |  |
 | C03 Seis horas sem atividade | ios |  |  |  |  |  |
-| C03 Seis horas sem atividade | web |  |  |  |  |  |
+| C03 Seis horas sem atividade | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/treino.test.tsx` | Local (Vitest) | E2 | passou |
+| C03 Seis horas sem atividade | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (Chromium) | E2 | passou |
 | C04 No web-app | sau | unitário | `codigo/servicos/api-agente/tests/conversations/workout.test.ts` | Local (Vitest) | E1 | passou |
 | C04 No web-app | agente | unitário | `codigo/servicos/api-agente/tests/conversations/workout.test.ts` | Local (Vitest) | E1 | passou |
 | C04 No web-app | and |  |  |  |  |  |
 | C04 No web-app | ios |  |  |  |  |  |
-| C04 No web-app | web |  |  |  |  |  |
+| C04 No web-app | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/treino.test.tsx` | Local (Vitest) | E2 | passou |
+| C04 No web-app | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (Chromium) | E2 | passou |
 
 ## 2. Execuções
 
@@ -82,6 +86,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
 | E1 | 2026-12-24 | `f6665a10` | Local Linux (nuvem): Vitest do `api-agente` com o `servico-saude` real em memória | passou | PR titsch-guilherme/my-family-pal#509 |
+| E2 | 2026-12-24 | `21a2ef60` | Local Linux (nuvem): Vitest (web-app: assistant 154, ui-web 126) e capturas no Chromium | passou | PR titsch-guilherme/my-family-pal#520; anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/` |
 
 ## 3. RNF verificados junto
 

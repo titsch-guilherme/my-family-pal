@@ -2381,14 +2381,21 @@
    "estado": "treino-serie",
    "rfs": [
     "RF-IA-TREINO-002",
-    "RF-IA-TREINO-003"
+    "RF-IA-TREINO-003",
+    "RF-IA-TREINO-006",
+    "RF-IA-TREINO-008"
    ],
    "criterios": [
     "RF-IA-TREINO-002:C01",
     "RF-IA-TREINO-002:C02",
     "RF-IA-TREINO-002:C03",
     "RF-IA-TREINO-003:C01",
-    "RF-IA-TREINO-003:C02"
+    "RF-IA-TREINO-003:C02",
+    "RF-IA-TREINO-002:C04",
+    "RF-IA-TREINO-002:C06",
+    "RF-IA-TREINO-006:C02",
+    "RF-IA-TREINO-006:C03",
+    "RF-IA-TREINO-008:C02"
    ],
    "descricao": "Modo treino: série a registrar",
    "plataformas": [
@@ -2500,6 +2507,17 @@
      "medium",
      "expanded",
      "large"
+    ],
+    "passos": [
+     {
+      "esperar": "Registrar série"
+     },
+     {
+      "topo": true
+     },
+     {
+      "pausa": 200
+     }
     ]
    },
    "como_chegar": "Aba Assistente, com a conversa gravada `treino-serie-desfeita` dos dados de exemplo (04-assistente-ia.json) e o retrato de sessão de treino correspondente (`sessoes_de_treino`): Modo treino: série desfeita"
@@ -2906,7 +2924,8 @@
     "RF-IA-TREINO-008"
    ],
    "criterios": [
-    "RF-IA-TREINO-008:C01"
+    "RF-IA-TREINO-008:C01",
+    "RF-IA-TREINO-008:C04"
    ],
    "descricao": "Modo treino sem conexão: o painel continua",
    "plataformas": [

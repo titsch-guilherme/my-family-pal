@@ -1,6 +1,6 @@
 ---
 id: ESP-RF-IA-TREINO-004-web-app
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-IA-TREINO-004

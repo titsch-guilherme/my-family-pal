@@ -64,12 +64,14 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C02 Ir para outro exercício | agente | — | N/A — a história só pede teste nos apps | — | — | — |
 | C02 Ir para outro exercício | and |  |  |  |  |  |
 | C02 Ir para outro exercício | ios |  |  |  |  |  |
-| C02 Ir para outro exercício | web |  |  |  |  |  |
+| C02 Ir para outro exercício | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/treino.test.tsx` | Local (Vitest) | E2 | passou |
+| C02 Ir para outro exercício | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (Chromium) | E2 | passou |
 | C03 Pular exercício | sau | — | N/A — a história só pede teste nos apps | — | — | — |
 | C03 Pular exercício | agente | — | N/A — a história só pede teste nos apps | — | — | — |
 | C03 Pular exercício | and |  |  |  |  |  |
 | C03 Pular exercício | ios |  |  |  |  |  |
-| C03 Pular exercício | web |  |  |  |  |  |
+| C03 Pular exercício | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/treino.test.tsx` | Local (Vitest) | E2 | passou |
+| C03 Pular exercício | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (Chromium) | E2 | passou |
 | C04 Trocar ou acrescentar exercício | sau | — | N/A — comportamento do modelo, observado em uso (ADR-0053) | — | — | — |
 | C04 Trocar ou acrescentar exercício | agente | — | N/A — comportamento do modelo, observado em uso (ADR-0053) | — | — | — |
 | C04 Trocar ou acrescentar exercício | and | — | N/A — comportamento do modelo, observado em uso (ADR-0053) | — | — | — |
@@ -83,6 +85,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
 | E1 | 2026-12-24 | `f6665a10` | Local Linux (nuvem): Vitest do `api-agente` com o `servico-saude` real em memória | passou | PR titsch-guilherme/my-family-pal#509 |
+| E2 | 2026-12-24 | `21a2ef60` | Local Linux (nuvem): Vitest (web-app: assistant 154, ui-web 126) e capturas no Chromium | passou | PR titsch-guilherme/my-family-pal#520; anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/` |
 
 ## 3. RNF verificados junto
 

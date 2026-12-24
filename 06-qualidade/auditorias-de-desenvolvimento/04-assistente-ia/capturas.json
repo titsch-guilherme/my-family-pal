@@ -4338,6 +4338,2082 @@
       "origem": "playwright"
     },
     {
+      "arquivo": "web-assistente-treino-concluido-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "treino-concluido",
+      "rfs": [
+        "RF-IA-TREINO-007"
+      ],
+      "criterios": [
+        "RF-IA-TREINO-007:C02",
+        "RF-IA-TREINO-007:C06"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Treino concluído: cartão de resumo",
+      "roteiro": "assistente-treino-concluido",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 954)",
+      "sha": "21a2ef60b",
+      "capturado_em": "2026-12-24T12:04:09",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-treino-concluido-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "treino-concluido",
+      "rfs": [
+        "RF-IA-TREINO-007"
+      ],
+      "criterios": [
+        "RF-IA-TREINO-007:C02",
+        "RF-IA-TREINO-007:C06"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Treino concluído: cartão de resumo",
+      "roteiro": "assistente-treino-concluido",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 954)",
+      "sha": "21a2ef60b",
+      "capturado_em": "2026-12-24T12:04:17",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-treino-concluido-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "treino-concluido",
+      "rfs": [
+        "RF-IA-TREINO-007"
+      ],
+      "criterios": [
+        "RF-IA-TREINO-007:C02",
+        "RF-IA-TREINO-007:C06"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Treino concluído: cartão de resumo",
+      "roteiro": "assistente-treino-concluido",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 954)",
+      "sha": "21a2ef60b",
+      "capturado_em": "2026-12-24T12:04:22",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-treino-concluido-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "treino-concluido",
+      "rfs": [
+        "RF-IA-TREINO-007"
+      ],
+      "criterios": [
+        "RF-IA-TREINO-007:C02",
+        "RF-IA-TREINO-007:C06"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Treino concluído: cartão de resumo",
+      "roteiro": "assistente-treino-concluido",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 954)",
+      "sha": "21a2ef60b",
+      "capturado_em": "2026-12-24T12:04:13",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-treino-confirmar-fim-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "treino-confirmar-fim",
+      "rfs": [
+        "RF-IA-TREINO-007"
+      ],
+      "criterios": [
+        "RF-IA-TREINO-007:C03"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Modo treino: concluir com séries por fazer",
+      "roteiro": "assistente-treino-confirmar-fim",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 954)",
+      "sha": "21a2ef60b",
+      "capturado_em": "2026-12-24T12:03:33",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-treino-confirmar-fim-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "treino-confirmar-fim",
+      "rfs": [
+        "RF-IA-TREINO-007"
+      ],
+      "criterios": [
+        "RF-IA-TREINO-007:C03"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Modo treino: concluir com séries por fazer",
+      "roteiro": "assistente-treino-confirmar-fim",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 954)",
+      "sha": "21a2ef60b",
+      "capturado_em": "2026-12-24T12:03:42",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-treino-confirmar-fim-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "treino-confirmar-fim",
+      "rfs": [
+        "RF-IA-TREINO-007"
+      ],
+      "criterios": [
+        "RF-IA-TREINO-007:C03"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Modo treino: concluir com séries por fazer",
+      "roteiro": "assistente-treino-confirmar-fim",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 954)",
+      "sha": "21a2ef60b",
+      "capturado_em": "2026-12-24T12:03:46",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-treino-confirmar-fim-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "treino-confirmar-fim",
+      "rfs": [
+        "RF-IA-TREINO-007"
+      ],
+      "criterios": [
+        "RF-IA-TREINO-007:C03"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Modo treino: concluir com séries por fazer",
+      "roteiro": "assistente-treino-confirmar-fim",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 954)",
+      "sha": "21a2ef60b",
+      "capturado_em": "2026-12-24T12:03:38",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-treino-dependente-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "treino-dependente",
+      "rfs": [
+        "RF-IA-TREINO-002"
+      ],
+      "criterios": [
+        "RF-IA-TREINO-002:C07"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Modo treino: treino da Lia",
+      "roteiro": "assistente-treino-dependente",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 954)",
+      "sha": "21a2ef60b",
+      "capturado_em": "2026-12-24T12:05:27",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-treino-dependente-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "treino-dependente",
+      "rfs": [
+        "RF-IA-TREINO-002"
+      ],
+      "criterios": [
+        "RF-IA-TREINO-002:C07"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Modo treino: treino da Lia",
+      "roteiro": "assistente-treino-dependente",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 954)",
+      "sha": "21a2ef60b",
+      "capturado_em": "2026-12-24T12:05:33",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-treino-dependente-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "treino-dependente",
+      "rfs": [
+        "RF-IA-TREINO-002"
+      ],
+      "criterios": [
+        "RF-IA-TREINO-002:C07"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Modo treino: treino da Lia",
+      "roteiro": "assistente-treino-dependente",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 954)",
+      "sha": "21a2ef60b",
+      "capturado_em": "2026-12-24T12:05:37",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-treino-dependente-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "treino-dependente",
+      "rfs": [
+        "RF-IA-TREINO-002"
+      ],
+      "criterios": [
+        "RF-IA-TREINO-002:C07"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Modo treino: treino da Lia",
+      "roteiro": "assistente-treino-dependente",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 954)",
+      "sha": "21a2ef60b",
+      "capturado_em": "2026-12-24T12:05:30",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-treino-desatualizado-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "treino-desatualizado",
+      "rfs": [
+        "RF-IA-TREINO-003"
+      ],
+      "criterios": [
+        "RF-IA-TREINO-003:C09"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Modo treino: o treino mudou enquanto o assistente respondia",
+      "roteiro": "assistente-treino-desatualizado",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 954)",
+      "sha": "21a2ef60b",
+      "capturado_em": "2026-12-24T12:01:34",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-treino-desatualizado-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "treino-desatualizado",
+      "rfs": [
+        "RF-IA-TREINO-003"
+      ],
+      "criterios": [
+        "RF-IA-TREINO-003:C09"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Modo treino: o treino mudou enquanto o assistente respondia",
+      "roteiro": "assistente-treino-desatualizado",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 954)",
+      "sha": "21a2ef60b",
+      "capturado_em": "2026-12-24T12:01:42",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-treino-desatualizado-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "treino-desatualizado",
+      "rfs": [
+        "RF-IA-TREINO-003"
+      ],
+      "criterios": [
+        "RF-IA-TREINO-003:C09"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Modo treino: o treino mudou enquanto o assistente respondia",
+      "roteiro": "assistente-treino-desatualizado",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 954)",
+      "sha": "21a2ef60b",
+      "capturado_em": "2026-12-24T12:01:45",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-treino-desatualizado-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "treino-desatualizado",
+      "rfs": [
+        "RF-IA-TREINO-003"
+      ],
+      "criterios": [
+        "RF-IA-TREINO-003:C09"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Modo treino: o treino mudou enquanto o assistente respondia",
+      "roteiro": "assistente-treino-desatualizado",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 954)",
+      "sha": "21a2ef60b",
+      "capturado_em": "2026-12-24T12:01:38",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-treino-descanso-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "treino-descanso",
+      "rfs": [
+        "RF-IA-TREINO-004"
+      ],
+      "criterios": [
+        "RF-IA-TREINO-004:C01",
+        "RF-IA-TREINO-004:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Modo treino: descanso",
+      "roteiro": "assistente-treino-descanso",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 954)",
+      "sha": "21a2ef60b",
+      "capturado_em": "2026-12-24T12:00:49",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-treino-descanso-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "treino-descanso",
+      "rfs": [
+        "RF-IA-TREINO-004"
+      ],
+      "criterios": [
+        "RF-IA-TREINO-004:C01",
+        "RF-IA-TREINO-004:C02"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Modo treino: descanso",
+      "roteiro": "assistente-treino-descanso",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 954)",
+      "sha": "21a2ef60b",
+      "capturado_em": "2026-12-24T12:00:55",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-treino-descanso-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "treino-descanso",
+      "rfs": [
+        "RF-IA-TREINO-004"
+      ],
+      "criterios": [
+        "RF-IA-TREINO-004:C01",
+        "RF-IA-TREINO-004:C02"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Modo treino: descanso",
+      "roteiro": "assistente-treino-descanso",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 954)",
+      "sha": "21a2ef60b",
+      "capturado_em": "2026-12-24T12:00:59",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-treino-descanso-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "treino-descanso",
+      "rfs": [
+        "RF-IA-TREINO-004"
+      ],
+      "criterios": [
+        "RF-IA-TREINO-004:C01",
+        "RF-IA-TREINO-004:C02"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Modo treino: descanso",
+      "roteiro": "assistente-treino-descanso",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 954)",
+      "sha": "21a2ef60b",
+      "capturado_em": "2026-12-24T12:00:52",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-treino-descartar-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "treino-descartar",
+      "rfs": [
+        "RF-IA-TREINO-007"
+      ],
+      "criterios": [
+        "RF-IA-TREINO-007:C04"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Modo treino: descartar o treino",
+      "roteiro": "assistente-treino-descartar",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 954)",
+      "sha": "21a2ef60b",
+      "capturado_em": "2026-12-24T12:03:51",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-treino-descartar-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "treino-descartar",
+      "rfs": [
+        "RF-IA-TREINO-007"
+      ],
+      "criterios": [
+        "RF-IA-TREINO-007:C04"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Modo treino: descartar o treino",
+      "roteiro": "assistente-treino-descartar",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 954)",
+      "sha": "21a2ef60b",
+      "capturado_em": "2026-12-24T12:04:00",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-treino-descartar-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "treino-descartar",
+      "rfs": [
+        "RF-IA-TREINO-007"
+      ],
+      "criterios": [
+        "RF-IA-TREINO-007:C04"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Modo treino: descartar o treino",
+      "roteiro": "assistente-treino-descartar",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 954)",
+      "sha": "21a2ef60b",
+      "capturado_em": "2026-12-24T12:04:04",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-treino-descartar-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "treino-descartar",
+      "rfs": [
+        "RF-IA-TREINO-007"
+      ],
+      "criterios": [
+        "RF-IA-TREINO-007:C04"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Modo treino: descartar o treino",
+      "roteiro": "assistente-treino-descartar",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 954)",
+      "sha": "21a2ef60b",
+      "capturado_em": "2026-12-24T12:03:55",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-treino-dor-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "treino-dor",
+      "rfs": [
+        "RF-IA-TREINO-005"
+      ],
+      "criterios": [
+        "RF-IA-TREINO-005:C04"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Modo treino: dor durante o treino",
+      "roteiro": "assistente-treino-dor",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 954)",
+      "sha": "21a2ef60b",
+      "capturado_em": "2026-12-24T12:02:21",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-treino-dor-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "treino-dor",
+      "rfs": [
+        "RF-IA-TREINO-005"
+      ],
+      "criterios": [
+        "RF-IA-TREINO-005:C04"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Modo treino: dor durante o treino",
+      "roteiro": "assistente-treino-dor",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 954)",
+      "sha": "21a2ef60b",
+      "capturado_em": "2026-12-24T12:02:29",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-treino-dor-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "treino-dor",
+      "rfs": [
+        "RF-IA-TREINO-005"
+      ],
+      "criterios": [
+        "RF-IA-TREINO-005:C04"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Modo treino: dor durante o treino",
+      "roteiro": "assistente-treino-dor",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 954)",
+      "sha": "21a2ef60b",
+      "capturado_em": "2026-12-24T12:02:32",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-treino-dor-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "treino-dor",
+      "rfs": [
+        "RF-IA-TREINO-005"
+      ],
+      "criterios": [
+        "RF-IA-TREINO-005:C04"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Modo treino: dor durante o treino",
+      "roteiro": "assistente-treino-dor",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 954)",
+      "sha": "21a2ef60b",
+      "capturado_em": "2026-12-24T12:02:25",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-treino-duvida-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "treino-duvida",
+      "rfs": [
+        "RF-IA-TREINO-005"
+      ],
+      "criterios": [
+        "RF-IA-TREINO-005:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Modo treino: guia do exercício",
+      "roteiro": "assistente-treino-duvida",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 954)",
+      "sha": "21a2ef60b",
+      "capturado_em": "2026-12-24T12:02:04",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-treino-duvida-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "treino-duvida",
+      "rfs": [
+        "RF-IA-TREINO-005"
+      ],
+      "criterios": [
+        "RF-IA-TREINO-005:C01"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Modo treino: guia do exercício",
+      "roteiro": "assistente-treino-duvida",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 954)",
+      "sha": "21a2ef60b",
+      "capturado_em": "2026-12-24T12:02:13",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-treino-duvida-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "treino-duvida",
+      "rfs": [
+        "RF-IA-TREINO-005"
+      ],
+      "criterios": [
+        "RF-IA-TREINO-005:C01"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Modo treino: guia do exercício",
+      "roteiro": "assistente-treino-duvida",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 954)",
+      "sha": "21a2ef60b",
+      "capturado_em": "2026-12-24T12:02:18",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-treino-duvida-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "treino-duvida",
+      "rfs": [
+        "RF-IA-TREINO-005"
+      ],
+      "criterios": [
+        "RF-IA-TREINO-005:C01"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Modo treino: guia do exercício",
+      "roteiro": "assistente-treino-duvida",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 954)",
+      "sha": "21a2ef60b",
+      "capturado_em": "2026-12-24T12:02:09",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-treino-em-andamento-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "treino-em-andamento",
+      "rfs": [
+        "RF-IA-TREINO-001"
+      ],
+      "criterios": [
+        "RF-IA-TREINO-001:C03"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Treino em andamento: continuar com o assistente",
+      "roteiro": "assistente-treino-em-andamento",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 954)",
+      "sha": "21a2ef60b",
+      "capturado_em": "2026-12-24T11:59:55",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-treino-em-andamento-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "treino-em-andamento",
+      "rfs": [
+        "RF-IA-TREINO-001"
+      ],
+      "criterios": [
+        "RF-IA-TREINO-001:C03"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Treino em andamento: continuar com o assistente",
+      "roteiro": "assistente-treino-em-andamento",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 954)",
+      "sha": "21a2ef60b",
+      "capturado_em": "2026-12-24T12:00:01",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-treino-em-andamento-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "treino-em-andamento",
+      "rfs": [
+        "RF-IA-TREINO-001"
+      ],
+      "criterios": [
+        "RF-IA-TREINO-001:C03"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Treino em andamento: continuar com o assistente",
+      "roteiro": "assistente-treino-em-andamento",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 954)",
+      "sha": "21a2ef60b",
+      "capturado_em": "2026-12-24T12:00:04",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-treino-em-andamento-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "treino-em-andamento",
+      "rfs": [
+        "RF-IA-TREINO-001"
+      ],
+      "criterios": [
+        "RF-IA-TREINO-001:C03"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Treino em andamento: continuar com o assistente",
+      "roteiro": "assistente-treino-em-andamento",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 954)",
+      "sha": "21a2ef60b",
+      "capturado_em": "2026-12-24T11:59:58",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-treino-fora-do-limite-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "treino-fora-do-limite",
+      "rfs": [
+        "RF-IA-TREINO-003"
+      ],
+      "criterios": [
+        "RF-IA-TREINO-003:C06"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Modo treino: carga fora do limite",
+      "roteiro": "assistente-treino-fora-do-limite",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 954)",
+      "sha": "21a2ef60b",
+      "capturado_em": "2026-12-24T12:01:49",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-treino-fora-do-limite-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "treino-fora-do-limite",
+      "rfs": [
+        "RF-IA-TREINO-003"
+      ],
+      "criterios": [
+        "RF-IA-TREINO-003:C06"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Modo treino: carga fora do limite",
+      "roteiro": "assistente-treino-fora-do-limite",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 954)",
+      "sha": "21a2ef60b",
+      "capturado_em": "2026-12-24T12:01:56",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-treino-fora-do-limite-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "treino-fora-do-limite",
+      "rfs": [
+        "RF-IA-TREINO-003"
+      ],
+      "criterios": [
+        "RF-IA-TREINO-003:C06"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Modo treino: carga fora do limite",
+      "roteiro": "assistente-treino-fora-do-limite",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 954)",
+      "sha": "21a2ef60b",
+      "capturado_em": "2026-12-24T12:01:59",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-treino-fora-do-limite-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "treino-fora-do-limite",
+      "rfs": [
+        "RF-IA-TREINO-003"
+      ],
+      "criterios": [
+        "RF-IA-TREINO-003:C06"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Modo treino: carga fora do limite",
+      "roteiro": "assistente-treino-fora-do-limite",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 954)",
+      "sha": "21a2ef60b",
+      "capturado_em": "2026-12-24T12:01:52",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-treino-hoje-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "treino-hoje",
+      "rfs": [
+        "RF-IA-CONVERSA-016",
+        "RF-IA-TREINO-001"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-016:C03",
+        "RF-IA-TREINO-001:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Cartão: treino de hoje, com Começar treino",
+      "roteiro": "assistente-treino-hoje",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 954)",
+      "sha": "9b86c4da2",
+      "capturado_em": "2026-12-24T11:59:39",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-treino-hoje-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "treino-hoje",
+      "rfs": [
+        "RF-IA-CONVERSA-016",
+        "RF-IA-TREINO-001"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-016:C03",
+        "RF-IA-TREINO-001:C02"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Cartão: treino de hoje, com Começar treino",
+      "roteiro": "assistente-treino-hoje",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 954)",
+      "sha": "21a2ef60b",
+      "capturado_em": "2026-12-24T11:59:48",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-treino-hoje-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "treino-hoje",
+      "rfs": [
+        "RF-IA-CONVERSA-016",
+        "RF-IA-TREINO-001"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-016:C03",
+        "RF-IA-TREINO-001:C02"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Cartão: treino de hoje, com Começar treino",
+      "roteiro": "assistente-treino-hoje",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 954)",
+      "sha": "21a2ef60b",
+      "capturado_em": "2026-12-24T11:59:52",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-treino-hoje-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "treino-hoje",
+      "rfs": [
+        "RF-IA-CONVERSA-016",
+        "RF-IA-TREINO-001"
+      ],
+      "criterios": [
+        "RF-IA-CONVERSA-016:C03",
+        "RF-IA-TREINO-001:C02"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Cartão: treino de hoje, com Começar treino",
+      "roteiro": "assistente-treino-hoje",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 954)",
+      "sha": "21a2ef60b",
+      "capturado_em": "2026-12-24T11:59:43",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-treino-inicio-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "treino-inicio",
+      "rfs": [
+        "RF-IA-TREINO-001",
+        "RF-IA-TREINO-002"
+      ],
+      "criterios": [
+        "RF-IA-TREINO-001:C01",
+        "RF-IA-TREINO-002:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Modo treino: primeira série, peso do corpo",
+      "roteiro": "assistente-treino-inicio",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 954)",
+      "sha": "21a2ef60b",
+      "capturado_em": "2026-12-24T12:00:22",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-treino-inicio-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "treino-inicio",
+      "rfs": [
+        "RF-IA-TREINO-001",
+        "RF-IA-TREINO-002"
+      ],
+      "criterios": [
+        "RF-IA-TREINO-001:C01",
+        "RF-IA-TREINO-002:C01"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Modo treino: primeira série, peso do corpo",
+      "roteiro": "assistente-treino-inicio",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 954)",
+      "sha": "21a2ef60b",
+      "capturado_em": "2026-12-24T12:00:29",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-treino-inicio-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "treino-inicio",
+      "rfs": [
+        "RF-IA-TREINO-001",
+        "RF-IA-TREINO-002"
+      ],
+      "criterios": [
+        "RF-IA-TREINO-001:C01",
+        "RF-IA-TREINO-002:C01"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Modo treino: primeira série, peso do corpo",
+      "roteiro": "assistente-treino-inicio",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 954)",
+      "sha": "21a2ef60b",
+      "capturado_em": "2026-12-24T12:00:31",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-treino-inicio-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "treino-inicio",
+      "rfs": [
+        "RF-IA-TREINO-001",
+        "RF-IA-TREINO-002"
+      ],
+      "criterios": [
+        "RF-IA-TREINO-001:C01",
+        "RF-IA-TREINO-002:C01"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Modo treino: primeira série, peso do corpo",
+      "roteiro": "assistente-treino-inicio",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 954)",
+      "sha": "21a2ef60b",
+      "capturado_em": "2026-12-24T12:00:26",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-treino-nao-sincronizado-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "treino-nao-sincronizado",
+      "rfs": [
+        "RF-IA-TREINO-007"
+      ],
+      "criterios": [
+        "RF-IA-TREINO-007:C05"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Treino concluído sem conexão",
+      "roteiro": "assistente-treino-nao-sincronizado",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 954)",
+      "sha": "21a2ef60b",
+      "capturado_em": "2026-12-24T12:04:27",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-treino-nao-sincronizado-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "treino-nao-sincronizado",
+      "rfs": [
+        "RF-IA-TREINO-007"
+      ],
+      "criterios": [
+        "RF-IA-TREINO-007:C05"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Treino concluído sem conexão",
+      "roteiro": "assistente-treino-nao-sincronizado",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 954)",
+      "sha": "21a2ef60b",
+      "capturado_em": "2026-12-24T12:04:36",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-treino-nao-sincronizado-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "treino-nao-sincronizado",
+      "rfs": [
+        "RF-IA-TREINO-007"
+      ],
+      "criterios": [
+        "RF-IA-TREINO-007:C05"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Treino concluído sem conexão",
+      "roteiro": "assistente-treino-nao-sincronizado",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 954)",
+      "sha": "21a2ef60b",
+      "capturado_em": "2026-12-24T12:04:40",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-treino-nao-sincronizado-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "treino-nao-sincronizado",
+      "rfs": [
+        "RF-IA-TREINO-007"
+      ],
+      "criterios": [
+        "RF-IA-TREINO-007:C05"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Treino concluído sem conexão",
+      "roteiro": "assistente-treino-nao-sincronizado",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 954)",
+      "sha": "21a2ef60b",
+      "capturado_em": "2026-12-24T12:04:31",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-treino-parado-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "treino-parado",
+      "rfs": [
+        "RF-IA-TREINO-008"
+      ],
+      "criterios": [
+        "RF-IA-TREINO-008:C03"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Treino parado há mais de 6 horas",
+      "roteiro": "assistente-treino-parado",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 954)",
+      "sha": "21a2ef60b",
+      "capturado_em": "2026-12-24T12:05:01",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-treino-parado-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "treino-parado",
+      "rfs": [
+        "RF-IA-TREINO-008"
+      ],
+      "criterios": [
+        "RF-IA-TREINO-008:C03"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Treino parado há mais de 6 horas",
+      "roteiro": "assistente-treino-parado",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 954)",
+      "sha": "21a2ef60b",
+      "capturado_em": "2026-12-24T12:05:08",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-treino-parado-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "treino-parado",
+      "rfs": [
+        "RF-IA-TREINO-008"
+      ],
+      "criterios": [
+        "RF-IA-TREINO-008:C03"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Treino parado há mais de 6 horas",
+      "roteiro": "assistente-treino-parado",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 954)",
+      "sha": "21a2ef60b",
+      "capturado_em": "2026-12-24T12:05:11",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-treino-parado-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "treino-parado",
+      "rfs": [
+        "RF-IA-TREINO-008"
+      ],
+      "criterios": [
+        "RF-IA-TREINO-008:C03"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Treino parado há mais de 6 horas",
+      "roteiro": "assistente-treino-parado",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 954)",
+      "sha": "21a2ef60b",
+      "capturado_em": "2026-12-24T12:05:05",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-treino-quanto-falta-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "treino-quanto-falta",
+      "rfs": [
+        "RF-IA-TREINO-006"
+      ],
+      "criterios": [
+        "RF-IA-TREINO-006:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Modo treino: quanto falta",
+      "roteiro": "assistente-treino-quanto-falta",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 954)",
+      "sha": "21a2ef60b",
+      "capturado_em": "2026-12-24T12:02:35",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-treino-quanto-falta-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "treino-quanto-falta",
+      "rfs": [
+        "RF-IA-TREINO-006"
+      ],
+      "criterios": [
+        "RF-IA-TREINO-006:C01"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Modo treino: quanto falta",
+      "roteiro": "assistente-treino-quanto-falta",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 954)",
+      "sha": "21a2ef60b",
+      "capturado_em": "2026-12-24T12:02:41",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-treino-quanto-falta-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "treino-quanto-falta",
+      "rfs": [
+        "RF-IA-TREINO-006"
+      ],
+      "criterios": [
+        "RF-IA-TREINO-006:C01"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Modo treino: quanto falta",
+      "roteiro": "assistente-treino-quanto-falta",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 954)",
+      "sha": "21a2ef60b",
+      "capturado_em": "2026-12-24T12:02:45",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-treino-quanto-falta-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "treino-quanto-falta",
+      "rfs": [
+        "RF-IA-TREINO-006"
+      ],
+      "criterios": [
+        "RF-IA-TREINO-006:C01"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Modo treino: quanto falta",
+      "roteiro": "assistente-treino-quanto-falta",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 954)",
+      "sha": "21a2ef60b",
+      "capturado_em": "2026-12-24T12:02:38",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-treino-recolhido-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "treino-recolhido",
+      "rfs": [
+        "RF-IA-TREINO-002"
+      ],
+      "criterios": [
+        "RF-IA-TREINO-002:C05"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Modo treino: painel recolhido com o teclado aberto",
+      "roteiro": "assistente-treino-recolhido",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 954)",
+      "sha": "21a2ef60b",
+      "capturado_em": "2026-12-24T12:03:02",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-treino-recolhido-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "treino-recolhido",
+      "rfs": [
+        "RF-IA-TREINO-002"
+      ],
+      "criterios": [
+        "RF-IA-TREINO-002:C05"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Modo treino: painel recolhido com o teclado aberto",
+      "roteiro": "assistente-treino-recolhido",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 954)",
+      "sha": "21a2ef60b",
+      "capturado_em": "2026-12-24T12:03:11",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-treino-recolhido-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "treino-recolhido",
+      "rfs": [
+        "RF-IA-TREINO-002"
+      ],
+      "criterios": [
+        "RF-IA-TREINO-002:C05"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Modo treino: painel recolhido com o teclado aberto",
+      "roteiro": "assistente-treino-recolhido",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 954)",
+      "sha": "21a2ef60b",
+      "capturado_em": "2026-12-24T12:03:16",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-treino-recolhido-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "treino-recolhido",
+      "rfs": [
+        "RF-IA-TREINO-002"
+      ],
+      "criterios": [
+        "RF-IA-TREINO-002:C05"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Modo treino: painel recolhido com o teclado aberto",
+      "roteiro": "assistente-treino-recolhido",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 954)",
+      "sha": "21a2ef60b",
+      "capturado_em": "2026-12-24T12:03:07",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-treino-recolhido-saida-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "treino-recolhido-saida",
+      "rfs": [
+        "RF-IA-TREINO-001"
+      ],
+      "criterios": [
+        "RF-IA-TREINO-001:C05"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Saiu do modo treino: voltar ao treino",
+      "roteiro": "assistente-treino-recolhido-saida",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 954)",
+      "sha": "21a2ef60b",
+      "capturado_em": "2026-12-24T12:05:14",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-treino-recolhido-saida-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "treino-recolhido-saida",
+      "rfs": [
+        "RF-IA-TREINO-001"
+      ],
+      "criterios": [
+        "RF-IA-TREINO-001:C05"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Saiu do modo treino: voltar ao treino",
+      "roteiro": "assistente-treino-recolhido-saida",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 954)",
+      "sha": "21a2ef60b",
+      "capturado_em": "2026-12-24T12:05:21",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-treino-recolhido-saida-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "treino-recolhido-saida",
+      "rfs": [
+        "RF-IA-TREINO-001"
+      ],
+      "criterios": [
+        "RF-IA-TREINO-001:C05"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Saiu do modo treino: voltar ao treino",
+      "roteiro": "assistente-treino-recolhido-saida",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 954)",
+      "sha": "21a2ef60b",
+      "capturado_em": "2026-12-24T12:05:24",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-treino-recolhido-saida-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "treino-recolhido-saida",
+      "rfs": [
+        "RF-IA-TREINO-001"
+      ],
+      "criterios": [
+        "RF-IA-TREINO-001:C05"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Saiu do modo treino: voltar ao treino",
+      "roteiro": "assistente-treino-recolhido-saida",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 954)",
+      "sha": "21a2ef60b",
+      "capturado_em": "2026-12-24T12:05:17",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-treino-sem-conexao-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "treino-sem-conexao",
+      "rfs": [
+        "RF-IA-TREINO-008"
+      ],
+      "criterios": [
+        "RF-IA-TREINO-008:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Modo treino sem conexão: o painel continua",
+      "roteiro": "assistente-treino-sem-conexao",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 954)",
+      "sha": "21a2ef60b",
+      "capturado_em": "2026-12-24T12:04:45",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-treino-sem-conexao-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "treino-sem-conexao",
+      "rfs": [
+        "RF-IA-TREINO-008"
+      ],
+      "criterios": [
+        "RF-IA-TREINO-008:C01"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Modo treino sem conexão: o painel continua",
+      "roteiro": "assistente-treino-sem-conexao",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 954)",
+      "sha": "21a2ef60b",
+      "capturado_em": "2026-12-24T12:04:54",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-treino-sem-conexao-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "treino-sem-conexao",
+      "rfs": [
+        "RF-IA-TREINO-008"
+      ],
+      "criterios": [
+        "RF-IA-TREINO-008:C01"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Modo treino sem conexão: o painel continua",
+      "roteiro": "assistente-treino-sem-conexao",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 954)",
+      "sha": "21a2ef60b",
+      "capturado_em": "2026-12-24T12:04:58",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-treino-sem-conexao-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "treino-sem-conexao",
+      "rfs": [
+        "RF-IA-TREINO-008"
+      ],
+      "criterios": [
+        "RF-IA-TREINO-008:C01"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Modo treino sem conexão: o painel continua",
+      "roteiro": "assistente-treino-sem-conexao",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 954)",
+      "sha": "21a2ef60b",
+      "capturado_em": "2026-12-24T12:04:49",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-treino-sem-plano-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "treino-sem-plano",
+      "rfs": [
+        "RF-IA-TREINO-001"
+      ],
+      "criterios": [
+        "RF-IA-TREINO-001:C04"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Começar sem plano ativo",
+      "roteiro": "assistente-treino-sem-plano",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 954)",
+      "sha": "21a2ef60b",
+      "capturado_em": "2026-12-24T12:00:07",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-treino-sem-plano-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "treino-sem-plano",
+      "rfs": [
+        "RF-IA-TREINO-001"
+      ],
+      "criterios": [
+        "RF-IA-TREINO-001:C04"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Começar sem plano ativo",
+      "roteiro": "assistente-treino-sem-plano",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 954)",
+      "sha": "21a2ef60b",
+      "capturado_em": "2026-12-24T12:00:14",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-treino-sem-plano-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "treino-sem-plano",
+      "rfs": [
+        "RF-IA-TREINO-001"
+      ],
+      "criterios": [
+        "RF-IA-TREINO-001:C04"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Começar sem plano ativo",
+      "roteiro": "assistente-treino-sem-plano",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 954)",
+      "sha": "21a2ef60b",
+      "capturado_em": "2026-12-24T12:00:18",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-treino-sem-plano-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "treino-sem-plano",
+      "rfs": [
+        "RF-IA-TREINO-001"
+      ],
+      "criterios": [
+        "RF-IA-TREINO-001:C04"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Começar sem plano ativo",
+      "roteiro": "assistente-treino-sem-plano",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 954)",
+      "sha": "21a2ef60b",
+      "capturado_em": "2026-12-24T12:00:11",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-treino-serie-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "treino-serie",
+      "rfs": [
+        "RF-IA-TREINO-002",
+        "RF-IA-TREINO-003"
+      ],
+      "criterios": [
+        "RF-IA-TREINO-002:C01",
+        "RF-IA-TREINO-002:C02",
+        "RF-IA-TREINO-002:C03",
+        "RF-IA-TREINO-003:C01",
+        "RF-IA-TREINO-003:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Modo treino: série a registrar",
+      "roteiro": "assistente-treino-serie",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 954)",
+      "sha": "21a2ef60b",
+      "capturado_em": "2026-12-24T12:00:35",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-treino-serie-desfeita-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "treino-serie-desfeita",
+      "rfs": [
+        "RF-IA-TREINO-003"
+      ],
+      "criterios": [
+        "RF-IA-TREINO-003:C07"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Modo treino: série desfeita",
+      "roteiro": "assistente-treino-serie-desfeita",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 954)",
+      "sha": "21a2ef60b",
+      "capturado_em": "2026-12-24T12:01:20",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-treino-serie-desfeita-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "treino-serie-desfeita",
+      "rfs": [
+        "RF-IA-TREINO-003"
+      ],
+      "criterios": [
+        "RF-IA-TREINO-003:C07"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Modo treino: série desfeita",
+      "roteiro": "assistente-treino-serie-desfeita",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 954)",
+      "sha": "21a2ef60b",
+      "capturado_em": "2026-12-24T12:01:27",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-treino-serie-desfeita-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "treino-serie-desfeita",
+      "rfs": [
+        "RF-IA-TREINO-003"
+      ],
+      "criterios": [
+        "RF-IA-TREINO-003:C07"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Modo treino: série desfeita",
+      "roteiro": "assistente-treino-serie-desfeita",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 954)",
+      "sha": "21a2ef60b",
+      "capturado_em": "2026-12-24T12:01:31",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-treino-serie-desfeita-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "treino-serie-desfeita",
+      "rfs": [
+        "RF-IA-TREINO-003"
+      ],
+      "criterios": [
+        "RF-IA-TREINO-003:C07"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Modo treino: série desfeita",
+      "roteiro": "assistente-treino-serie-desfeita",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 954)",
+      "sha": "21a2ef60b",
+      "capturado_em": "2026-12-24T12:01:24",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-treino-serie-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "treino-serie",
+      "rfs": [
+        "RF-IA-TREINO-002",
+        "RF-IA-TREINO-003"
+      ],
+      "criterios": [
+        "RF-IA-TREINO-002:C01",
+        "RF-IA-TREINO-002:C02",
+        "RF-IA-TREINO-002:C03",
+        "RF-IA-TREINO-003:C01",
+        "RF-IA-TREINO-003:C02"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Modo treino: série a registrar",
+      "roteiro": "assistente-treino-serie",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 954)",
+      "sha": "21a2ef60b",
+      "capturado_em": "2026-12-24T12:00:41",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-treino-serie-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "treino-serie",
+      "rfs": [
+        "RF-IA-TREINO-002",
+        "RF-IA-TREINO-003"
+      ],
+      "criterios": [
+        "RF-IA-TREINO-002:C01",
+        "RF-IA-TREINO-002:C02",
+        "RF-IA-TREINO-002:C03",
+        "RF-IA-TREINO-003:C01",
+        "RF-IA-TREINO-003:C02"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Modo treino: série a registrar",
+      "roteiro": "assistente-treino-serie",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 954)",
+      "sha": "21a2ef60b",
+      "capturado_em": "2026-12-24T12:00:45",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-treino-serie-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "treino-serie",
+      "rfs": [
+        "RF-IA-TREINO-002",
+        "RF-IA-TREINO-003"
+      ],
+      "criterios": [
+        "RF-IA-TREINO-002:C01",
+        "RF-IA-TREINO-002:C02",
+        "RF-IA-TREINO-002:C03",
+        "RF-IA-TREINO-003:C01",
+        "RF-IA-TREINO-003:C02"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Modo treino: série a registrar",
+      "roteiro": "assistente-treino-serie",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 954)",
+      "sha": "21a2ef60b",
+      "capturado_em": "2026-12-24T12:00:38",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-treino-serie-voz-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "treino-serie-voz",
+      "rfs": [
+        "RF-IA-CONVERSA-015",
+        "RF-IA-TREINO-003"
+      ],
+      "criterios": [
+        "RF-IA-TREINO-003:C03",
+        "RF-IA-TREINO-003:C04",
+        "RF-IA-CONVERSA-015:C03",
+        "RF-IA-CONVERSA-015:C07"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Modo treino: série registrada por voz, com Desfazer",
+      "roteiro": "assistente-treino-serie-voz",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 954)",
+      "sha": "21a2ef60b",
+      "capturado_em": "2026-12-24T12:01:03",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-treino-serie-voz-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "treino-serie-voz",
+      "rfs": [
+        "RF-IA-CONVERSA-015",
+        "RF-IA-TREINO-003"
+      ],
+      "criterios": [
+        "RF-IA-TREINO-003:C03",
+        "RF-IA-TREINO-003:C04",
+        "RF-IA-CONVERSA-015:C03",
+        "RF-IA-CONVERSA-015:C07"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Modo treino: série registrada por voz, com Desfazer",
+      "roteiro": "assistente-treino-serie-voz",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 954)",
+      "sha": "21a2ef60b",
+      "capturado_em": "2026-12-24T12:01:13",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-treino-serie-voz-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "treino-serie-voz",
+      "rfs": [
+        "RF-IA-CONVERSA-015",
+        "RF-IA-TREINO-003"
+      ],
+      "criterios": [
+        "RF-IA-TREINO-003:C03",
+        "RF-IA-TREINO-003:C04",
+        "RF-IA-CONVERSA-015:C03",
+        "RF-IA-CONVERSA-015:C07"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Modo treino: série registrada por voz, com Desfazer",
+      "roteiro": "assistente-treino-serie-voz",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 954)",
+      "sha": "21a2ef60b",
+      "capturado_em": "2026-12-24T12:01:17",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-treino-serie-voz-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "treino-serie-voz",
+      "rfs": [
+        "RF-IA-CONVERSA-015",
+        "RF-IA-TREINO-003"
+      ],
+      "criterios": [
+        "RF-IA-TREINO-003:C03",
+        "RF-IA-TREINO-003:C04",
+        "RF-IA-CONVERSA-015:C03",
+        "RF-IA-CONVERSA-015:C07"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Modo treino: série registrada por voz, com Desfazer",
+      "roteiro": "assistente-treino-serie-voz",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 954)",
+      "sha": "21a2ef60b",
+      "capturado_em": "2026-12-24T12:01:08",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-treino-troca-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "treino-troca",
+      "rfs": [
+        "RF-IA-TREINO-006"
+      ],
+      "criterios": [
+        "RF-IA-TREINO-006:C04"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Modo treino: troca de exercício na tela do treino",
+      "roteiro": "assistente-treino-troca",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 954)",
+      "sha": "21a2ef60b",
+      "capturado_em": "2026-12-24T12:02:48",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-treino-troca-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "treino-troca",
+      "rfs": [
+        "RF-IA-TREINO-006"
+      ],
+      "criterios": [
+        "RF-IA-TREINO-006:C04"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Modo treino: troca de exercício na tela do treino",
+      "roteiro": "assistente-treino-troca",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 954)",
+      "sha": "21a2ef60b",
+      "capturado_em": "2026-12-24T12:02:55",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-treino-troca-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "treino-troca",
+      "rfs": [
+        "RF-IA-TREINO-006"
+      ],
+      "criterios": [
+        "RF-IA-TREINO-006:C04"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Modo treino: troca de exercício na tela do treino",
+      "roteiro": "assistente-treino-troca",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 954)",
+      "sha": "21a2ef60b",
+      "capturado_em": "2026-12-24T12:02:58",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-treino-troca-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "treino-troca",
+      "rfs": [
+        "RF-IA-TREINO-006"
+      ],
+      "criterios": [
+        "RF-IA-TREINO-006:C04"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Modo treino: troca de exercício na tela do treino",
+      "roteiro": "assistente-treino-troca",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 954)",
+      "sha": "21a2ef60b",
+      "capturado_em": "2026-12-24T12:02:51",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-treino-ultima-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "treino-ultima",
+      "rfs": [
+        "RF-IA-TREINO-007"
+      ],
+      "criterios": [
+        "RF-IA-TREINO-007:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Modo treino: todas as séries feitas",
+      "roteiro": "assistente-treino-ultima",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 954)",
+      "sha": "21a2ef60b",
+      "capturado_em": "2026-12-24T12:03:19",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-treino-ultima-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "treino-ultima",
+      "rfs": [
+        "RF-IA-TREINO-007"
+      ],
+      "criterios": [
+        "RF-IA-TREINO-007:C01"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Modo treino: todas as séries feitas",
+      "roteiro": "assistente-treino-ultima",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 954)",
+      "sha": "21a2ef60b",
+      "capturado_em": "2026-12-24T12:03:26",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-treino-ultima-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "treino-ultima",
+      "rfs": [
+        "RF-IA-TREINO-007"
+      ],
+      "criterios": [
+        "RF-IA-TREINO-007:C01"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Modo treino: todas as séries feitas",
+      "roteiro": "assistente-treino-ultima",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 954)",
+      "sha": "21a2ef60b",
+      "capturado_em": "2026-12-24T12:03:29",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-assistente-treino-ultima-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Assistente",
+      "estado": "treino-ultima",
+      "rfs": [
+        "RF-IA-TREINO-007"
+      ],
+      "criterios": [
+        "RF-IA-TREINO-007:C01"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Modo treino: todas as séries feitas",
+      "roteiro": "assistente-treino-ultima",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 954)",
+      "sha": "21a2ef60b",
+      "capturado_em": "2026-12-24T12:03:22",
+      "origem": "playwright"
+    },
+    {
       "arquivo": "web-historico-conversas-apagada-compact.png",
       "tipo": "imagem",
       "plataforma": "web",
