@@ -98,6 +98,7 @@ import ViewInspector
         let matches = { (e: Exercise) in
             !Set(e.primary + e.secondary).isDisjoint(with: MuscleRegion.back.groups) && e.equipment.filterFamily == .dumbbellPair
         }
+        try tap(view, "Filtros")
         try tap(view, "Costas")
         await until { model.regions == [.back] }
         try tap(view, "Halteres")
@@ -106,11 +107,85 @@ import ViewInspector
         let shown = try texts(view)
         #expect(shown.contains("Pullover com halter"))
         #expect(!shown.contains("Remada curvada com barra"))
-        // The active chip comes off with a second touch.
-        try tap(view, "Halteres")
+        // The active filter is a chip that takes it off.
+        model.filtersOpen = false
+        try takeOff(view, "Tirar o filtro Halteres")
         await until { model.results.contains { !matches($0) } }
         #expect(model.equipment.isEmpty)
         #expect(try texts(view).contains("Remada curvada com barra"))
+    }
+
+    private func labels(_ view: LibraryView) throws -> [String] {
+        try view.inspect().findAll(ViewType.Button.self).compactMap { try? $0.accessibilityLabel().string() }
+    }
+
+    private func takeOff(_ view: LibraryView, _ label: String) throws {
+        try view.inspect().find(ViewType.Button.self, where: { (try? $0.accessibilityLabel().string()) == label }).tap()
+    }
+
+    @Test("[RF-SAU-EXERCICIO-001] C07 Filtros recolhidos na tela")
+    func foldedFilters() async throws {
+        let w = await World()
+        let model = LibraryModel(purpose: .browse, useCases: w.uc, flow: WorkoutsFlow(memberId: World.g))
+        await model.refresh()
+        let view = LibraryView(model: model, training: nil, onBack: {}, onOpen: { _ in }, onDone: {})
+        // Folded: no group nor equipment on the screen, only the button.
+        #expect(try !texts(view).contains("Costas"))
+        #expect(model.activeFilters == 0)
+        try tap(view, "Filtros")
+        #expect(model.filtersOpen)
+        try tap(view, "Costas")
+        try tap(view, "Halteres")
+        await until { model.activeFilters == 2 }
+        #expect(model.filtersOpen, "choosing does not close the sheet")
+        await model.refresh()
+        try tap(view, model.results.count == 1 ? "Ver 1 exercício" : "Ver \(model.results.count) exercícios")
+        #expect(!model.filtersOpen)
+        #expect(try texts(view).contains("2"))
+        #expect(try labels(view).filter { $0.hasPrefix("Tirar o filtro") } == ["Tirar o filtro Costas", "Tirar o filtro Halteres"])
+        try takeOff(view, "Tirar o filtro Costas")
+        await until { model.activeFilters == 1 }
+        try takeOff(view, "Tirar o filtro Halteres")
+        await until { model.activeFilters == 0 }
+        #expect(try labels(view).allSatisfy { !$0.hasPrefix("Tirar o filtro") })
+    }
+
+    @Test("[RF-SAU-EXERCICIO-001] C07 Limpar tira os filtros sem fechar a folha")
+    func clearFilters() async throws {
+        let w = await World()
+        let model = LibraryModel(purpose: .browse, useCases: w.uc, flow: WorkoutsFlow(memberId: World.g))
+        await model.toggle(region: .back)
+        await model.toggle(equipment: .dumbbellPair)
+        model.filtersOpen = true
+        let view = LibraryView(model: model, training: nil, onBack: {}, onOpen: { _ in }, onDone: {})
+        try tap(view, "Limpar")
+        await until { model.activeFilters == 0 }
+        #expect(model.filtersOpen && model.activeFilters == 0)
+    }
+
+    @Test("[RF-SAU-EXERCICIO-003] C04 Atalho na busca na tela")
+    func createShortcut() async throws {
+        let w = await World()
+        let model = LibraryModel(purpose: .browse, useCases: w.uc, flow: WorkoutsFlow(memberId: World.g))
+        model.query = "remada"
+        await model.refresh()
+        let view = LibraryView(model: model, training: nil, onBack: {}, onOpen: { _ in }, onDone: {})
+        #expect(try texts(view).contains("Não achou? Crie um exercício da família."))
+        try tap(view, "Criar exercício da família")
+        #expect(model.creating)
+        #expect(try view.inspect().findAll(ViewType.TextField.self).compactMap { try? $0.input() }.contains("remada"))
+    }
+
+    @Test("[RF-SAU-EXERCICIO-001] C07 Na troca o grupo já vem escolhido, sem o atalho de criar")
+    func swapHasNoShortcut() async throws {
+        let w = await World()
+        let items = await w.workout("w-pull1").items
+        let model = LibraryModel(purpose: .swap(position: 1, itemId: "w-pull1-1", exerciseId: "barbell-bent-over-row", inWorkout: items.map(\.exercise.id)),
+                                 useCases: w.uc, flow: WorkoutsFlow(memberId: World.g))
+        await model.refresh()
+        let view = LibraryView(model: model, training: nil, onBack: {}, onOpen: { _ in }, onDone: {})
+        #expect(try !texts(view).contains("Criar exercício da família"))
+        #expect(try labels(view).contains("Tirar o filtro Costas"))
     }
 
     @Test("[RF-SAU-EXERCICIO-001] C02 Dois filtros tocados em seguida: a lista é a dos filtros marcados")

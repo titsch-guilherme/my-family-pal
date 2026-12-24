@@ -275,6 +275,18 @@ import UIKit
         try await gravarBiblioteca("biblioteca-exercicios-filtro", m, t)
     }
 
+    @Test("[RF-SAU-EXERCICIO-001] C07 biblioteca-exercicios-filtros")
+    func bibliotecaFiltros() async throws {
+        let w = await World()
+        let (m, t) = await biblioteca(w, .addToDay(position: 2)) { m in
+            m.toggle("one-arm-dumbbell-row"); m.toggle("dumbbell-pullover")
+            await m.toggle(region: .back)
+            await m.toggle(equipment: .dumbbellPair)
+            m.filtersOpen = true
+        }
+        try await gravarBiblioteca("biblioteca-exercicios-filtros", m, t)
+    }
+
     @Test("[RF-SAU-TREINO-014] biblioteca-exercicios-trocar")
     func bibliotecaTrocar() async throws {
         let w = await World()

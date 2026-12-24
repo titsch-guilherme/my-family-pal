@@ -453,6 +453,9 @@ public final class LibraryModel {
     /// Escolhidos (na ordem do toque).
     public var selected: [String] = []
     public var creating = false
+    /// The "Filtros" sheet is open; each choice in it applies at once (RF-SAU-EXERCICIO-001 C07).
+    public var filtersOpen = false
+    public var activeFilters: Int { regions.count + equipment.count }
     public var actionError: WorkoutsError?
     private var initialized = false
     /// Number of the last load: typing or tapping two filters quickly leaves loads in flight, and an older one that
@@ -520,6 +523,12 @@ public final class LibraryModel {
 
     public func toggle(equipment e: Equipment) async {
         if equipment.contains(e) { equipment.remove(e) } else { equipment.insert(e) }
+        await refresh()
+    }
+
+    /// "Limpar": takes every filter off and keeps the sheet open.
+    public func clearFilters() async {
+        regions = []; equipment = []
         await refresh()
     }
 

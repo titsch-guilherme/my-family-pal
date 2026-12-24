@@ -12,6 +12,8 @@ public struct LibraryView: View {
     @State private var draft = Draft()
     /// Na troca (r09): a escolha marcada no rádio; sem toque, a primeira sugestão. "Trocar" no dock confirma.
     @State private var swapChoice: String?
+    /// Where the reader goes when an active filter is taken off.
+    @AccessibilityFocusState private var onFilters: Bool
     @Environment(\.horizontalSizeClass) private var sizeClass
 
     /// Rascunho do personalizado: até 3 músculos principais (RF-SAU-EXERCICIO-003); começa com Glúteos e Quadríceps, como
@@ -64,6 +66,7 @@ public struct LibraryView: View {
             .safeAreaInset(edge: .bottom, spacing: 0) { dock }
         }
         .background(MfpColor.bgApp)
+        .mfpSheet(isPresented: model.filtersOpen) { filtersSheet }
         .task { await model.refresh() }
     }
 
@@ -72,19 +75,7 @@ public struct LibraryView: View {
     @ViewBuilder private var list: some View {
         MfpSearchField(T.exercisesSearchLabel, text: $model.query, placeholder: T.exercisesSearchPlaceholder)
             .onChange(of: model.query) { Task { await model.refresh() } }
-        chips(label: T.exercisesFilterMuscleLabel) {
-            MfpChip(T.exercisesFilterAll, selected: model.regions.isEmpty) { Task { await model.toggle(region: nil) } }
-            ForEach(MuscleRegion.libraryFilters, id: \.self) { r in
-                MfpChip(Fmt.region(r), selected: model.regions.contains(r)) { Task { await model.toggle(region: r) } }
-            }
-        }
-        chips(label: T.exercisesFilterEquipmentLabel) {
-            ForEach(Equipment.libraryFilters, id: \.self) { e in
-                MfpChip(e == .dumbbellPair ? T.exercisesFilterDumbbells : MuscleNames.name(e), selected: model.equipment.contains(e)) {
-                    Task { await model.toggle(equipment: e) }
-                }
-            }
-        }
+        tools
         if let item = swapItem, model.query.isEmpty {
             overlineText(T.exercisesSameMuscles(Fmt.list(item.exercise.primary.map { MuscleNames.name($0).lowercased(with: Fmt.locale) })))
         } else if model.regions.isEmpty && model.equipment.isEmpty && !model.recent.isEmpty && !rows.isEmpty {
@@ -92,7 +83,7 @@ public struct LibraryView: View {
         }
         if rows.isEmpty && !model.query.isEmpty {
             HealthEmptyState(T.exercisesEmptyTitle, message: T.exercisesEmptyBody(model.query), glyph: HealthGlyph.search) {
-                MfpButton(T.exercisesCreateFamily) { draft = Draft(name: model.query); model.creating = true }
+                MfpButton(T.exercisesCreateFamily) { create() }
             }
         } else {
             VStack(spacing: 0) {
@@ -101,6 +92,88 @@ public struct LibraryView: View {
             .mfpDividedList()
             .accessibilityElement(children: .contain)
             .accessibilityLabel(T.exercisesTitle)
+        }
+    }
+
+    private func create() { draft = Draft(name: model.query); model.creating = true }
+
+    // MARK: Filtros
+
+    private func name(_ e: Equipment) -> String { e == .dumbbellPair ? T.exercisesFilterDumbbells : MuscleNames.name(e) }
+
+    /// .bl-tools: "Filtros" with how many are active, the shortcut that creates a family exercise (RF-SAU-EXERCICIO-003 C04)
+    /// with its hint and, below, only the filters chosen, each one a chip that takes it off (RF-SAU-EXERCICIO-001 C07).
+    @ViewBuilder private var tools: some View {
+        let count = model.activeFilters
+        // The empty search has its own button, and a swap only chooses among the exercises that exist.
+        let offersCreate = swapping == nil && !rows.isEmpty
+        VStack(alignment: .leading, spacing: MfpSpace.s1) {
+            ChipFlow(spacing: MfpSpace.s2) {
+                MfpButton(T.exercisesFilters, variant: .outline, size: .small, glyph: HealthGlyph.filters, fullWidth: false,
+                          count: count == 0 ? nil : ("\(count)", .saude)) { model.filtersOpen = true }
+                    .accessibilityLabel(count == 0 ? T.exercisesFilters : count == 1 ? T.exercisesFiltersActiveOne(count) : T.exercisesFiltersActive(count))
+                    .accessibilityFocused($onFilters)
+                if offersCreate {
+                    MfpButton(T.exercisesCreateFamily, variant: .text, size: .small, glyph: HealthGlyph.plus, fullWidth: false) { create() }
+                }
+            }
+            if offersCreate {
+                Text(T.exercisesCreateHint).font(MfpFont.sans(13, .footnote)).foregroundStyle(MfpColor.textSecondary)
+                    .mfpLineHeight(1.4, size: 13).fixedSize(horizontal: false, vertical: true)
+            }
+        }
+        if count > 0 {
+            chips(label: T.exercisesActiveFilters) {
+                ForEach(MuscleRegion.allCases.filter(model.regions.contains), id: \.self) { r in
+                    MfpRemovableChip(Fmt.region(r), removeLabel: T.exercisesRemoveFilter(Fmt.region(r))) {
+                        onFilters = true
+                        Task { await model.toggle(region: r) }
+                    }
+                }
+                ForEach(Equipment.libraryFilters.filter(model.equipment.contains), id: \.self) { e in
+                    MfpRemovableChip(name(e), removeLabel: T.exercisesRemoveFilter(name(e))) {
+                        onFilters = true
+                        Task { await model.toggle(equipment: e) }
+                    }
+                }
+            }
+        }
+    }
+
+    /// BibliotecaExercicios · filtros: the muscle groups and the equipment, applied as they are touched.
+    private var filtersSheet: some View {
+        MfpContainedSheet(T.exercisesFilters, closeLabel: T.commonClose, unsaved: false, onDismiss: { model.filtersOpen = false }) {
+            VStack(alignment: .leading, spacing: MfpSpace.s4) {
+                filterGroup(T.exercisesFilterMuscle, label: T.exercisesFilterMuscleLabel) {
+                    MfpChip(T.exercisesFilterAll, selected: model.regions.isEmpty) { Task { await model.toggle(region: nil) } }
+                    ForEach(MuscleRegion.libraryFilters, id: \.self) { r in
+                        MfpChip(Fmt.region(r), selected: model.regions.contains(r)) { Task { await model.toggle(region: r) } }
+                    }
+                }
+                filterGroup(T.exercisesEquipment, label: T.exercisesFilterEquipmentLabel) {
+                    ForEach(Equipment.libraryFilters, id: \.self) { e in
+                        MfpChip(name(e), selected: model.equipment.contains(e)) { Task { await model.toggle(equipment: e) } }
+                    }
+                }
+            }
+            .padding(.top, MfpSpace.s2)
+            .padding(.horizontal, MfpSpace.s5)
+        } actions: {
+            HStack(spacing: MfpSpace.s2) {
+                MfpButton(rows.count == 1 ? T.exercisesShowCountOne(rows.count) : T.exercisesShowCount(rows.count), large: true) { model.filtersOpen = false }
+                MfpButton(T.exercisesClearFilters, variant: .text, fullWidth: false) { Task { await model.clearFilters() } }
+            }
+            .padding(.top, MfpSpace.s4)
+            .padding(.horizontal, MfpSpace.s5)
+        }
+    }
+
+    private func filterGroup<Chips: View>(_ title: String, label: String, @ViewBuilder chips: () -> Chips) -> some View {
+        VStack(alignment: .leading, spacing: MfpSpace.s2) {
+            Text(title).font(MfpFont.label).foregroundStyle(MfpColor.textPrimary)
+            ChipFlow(spacing: MfpSpace.s2) { chips() }.padding(.bottom, 2)
+                .accessibilityElement(children: .contain)
+                .accessibilityLabel(label)
         }
     }
 
