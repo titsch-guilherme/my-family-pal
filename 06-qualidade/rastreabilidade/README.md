@@ -1,14 +1,14 @@
 ---
 id: QUAL-RASTREABILIDADE
 status: rascunho
-deriva_de: [01-requisitos-funcionais/00-compartilhado, 01-requisitos-funcionais/01-identidade-e-familia, 01-requisitos-funcionais/02-alimentacao, 01-requisitos-funcionais/03-saude-e-exercicios, 01-requisitos-funcionais/04-assistente-ia, 01-requisitos-funcionais/05-backoffice, 01-requisitos-funcionais/06-landing-page, 01-requisitos-funcionais/07-inicio, 01-requisitos-funcionais/08-tarefas-e-calendario, 02-requisitos-nao-funcionais, 03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-identidade-familia.md, 03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-lista-de-espera.md, 03-arquitetura/01-sistema/02-decisoes-adr, 05-design/telas/identidade-e-familia.md, 03-arquitetura/01-sistema/09-modulos-e-camadas, 03-arquitetura/01-sistema/02-decisoes-adr/0035-ambiente-local-completo.md, 03-arquitetura/01-sistema/02-decisoes-adr/0036-workflows-github-templates-de-pr-e-testes-locais.md, codigo]
+deriva_de: [01-requisitos-funcionais/00-compartilhado, 01-requisitos-funcionais/01-identidade-e-familia, 01-requisitos-funcionais/02-alimentacao, 01-requisitos-funcionais/03-saude-e-exercicios, 01-requisitos-funcionais/04-assistente-ia, 01-requisitos-funcionais/05-backoffice, 01-requisitos-funcionais/06-landing-page, 01-requisitos-funcionais/07-inicio, 01-requisitos-funcionais/08-tarefas-e-calendario, 01-requisitos-funcionais/09-onboarding, 02-requisitos-nao-funcionais, 03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-identidade-familia.md, 03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-lista-de-espera.md, 03-arquitetura/01-sistema/02-decisoes-adr, 05-design/telas/identidade-e-familia.md, 03-arquitetura/01-sistema/09-modulos-e-camadas, 03-arquitetura/01-sistema/02-decisoes-adr/0035-ambiente-local-completo.md, 03-arquitetura/01-sistema/02-decisoes-adr/0036-workflows-github-templates-de-pr-e-testes-locais.md, codigo]
 afeta: [06-qualidade/estrategia-de-testes, 06-qualidade/validacoes, 07-devops/ci-cd, .github]
 atualizado: 2026-12-24
 ---
 
 # Rastreabilidade
 
-Matriz que liga **requisito → quem o implementa → contrato → qualidade exigida → decisão → tela → teste**. Cobre os módulos `00-compartilhado`, `01-identidade-e-familia`, `04-assistente-ia`, `02-alimentacao`, `03-saude-e-exercicios`, `05-backoffice`, `06-landing-page`, `07-inicio` e `08-tarefas-e-calendario`. Os módulos 05, 06 e 07 ainda não têm catálogo de contratos: as linhas trazem placeholders `pendente (...)` e a ferramenta do assistente correspondente.
+Matriz que liga **requisito → quem o implementa → contrato → qualidade exigida → decisão → tela → teste**. Cobre os módulos `00-compartilhado`, `01-identidade-e-familia`, `04-assistente-ia`, `02-alimentacao`, `03-saude-e-exercicios`, `05-backoffice`, `06-landing-page`, `07-inicio`, `08-tarefas-e-calendario` e `09-onboarding`. Os módulos 05, 06 e 07 ainda não têm catálogo de contratos: as linhas trazem placeholders `pendente (...)` e a ferramenta do assistente correspondente.
 
 ## Como ler e manter
 
@@ -793,6 +793,38 @@ Requisitos aprovados em 2026-12-24, sem telas desenhadas. Contratos em [`catalog
 | RF-TAR-LEMBRETE-004 | Abrir o item pelo lembrete | and, ios, notif | QRY-GetTask, QRY-GetEvent | RNF-PRIV-019 | ADR-0089, ADR-0040 | a desenhar | NI |
 | RF-TAR-LEMBRETE-005 | Escolher quais lembretes receber | apps, notif | QRY-GetReminderPreferences, CMD-UpdateReminderPreferences | RNF-USAB-011 | ADR-0089, ADR-0070 | a desenhar | NI |
 
+### 1.9 Onboarding (`RF-ONB-*`)
+
+Requisitos propostos em 2026-12-24. Sem contratos: nada passa pelos serviços (ADR-0091).
+
+#### Apresentação dos módulos (`apresentacao-dos-modulos`)
+
+| RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
+|---|---|---|---|---|---|---|---|
+| RF-ONB-MODULOS-001 | Ver a apresentação na primeira abertura | apps | — | RNF-USAB-015, RNF-DESEMP-005 | ADR-0091 | ApresentacaoModulos `boasVindas`, `familia`, `alimentacao`, `saude`, `tarefas`, `assistente` | NI |
+| RF-ONB-MODULOS-002 | Avançar e voltar entre as páginas | apps | — | RNF-USAB-009 | ADR-0091 | ApresentacaoModulos `boasVindas`, `alimentacao`, `assistente` | NI |
+| RF-ONB-MODULOS-003 | Pular a apresentação | apps | — | RNF-USAB-015 | ADR-0091 | ApresentacaoModulos `boasVindas`, `assistente` | NI |
+| RF-ONB-MODULOS-004 | Ver a animação de cada módulo | apps | — | RNF-USAB-008, RNF-DESEMP-007 | ADR-0091 | ApresentacaoModulos `alimentacao`, `movimentoReduzido` | NI |
+| RF-ONB-MODULOS-005 | Usar em qualquer tela e com leitor de tela | apps | — | RNF-USAB-005, RNF-USAB-006, RNF-USAB-007 | ADR-0091 | ApresentacaoModulos `letraGrande` e `?size=` | NI |
+| RF-ONB-MODULOS-006 | Ver a apresentação de novo | apps | — | RNF-USAB-015 | ADR-0091 | ApresentacaoModulos `boasVindas` | NI |
+| RF-ONB-MODULOS-007 | Não interromper o que a pessoa foi fazer | apps | — | RNF-USAB-015 | ADR-0091 | n/p | NI |
+
+#### Novidades (`novidades`)
+
+| RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
+|---|---|---|---|---|---|---|---|
+| RF-ONB-NOVIDADE-001 | Ver só o módulo que mudou | apps | — | RNF-USAB-015 | ADR-0091 | ApresentacaoModulos `novidade`, `novidades` | NI |
+| RF-ONB-NOVIDADE-002 | Conhecer um módulo novo | apps | — | RNF-USAB-015 | ADR-0091 | ApresentacaoModulos `moduloNovo` | NI |
+| RF-ONB-NOVIDADE-003 | Juntar as novidades de quem ficou versões sem atualizar | apps | — | RNF-USAB-015 | ADR-0091 | ApresentacaoModulos `acumuladas` | NI |
+
+#### Registro no aparelho (`registro-no-aparelho`)
+
+| RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
+|---|---|---|---|---|---|---|---|
+| RF-ONB-REGISTRO-001 | Gravar no aparelho o que foi visto | apps | — | RNF-USAB-015 | ADR-0091 | n/p | NI |
+| RF-ONB-REGISTRO-002 | Ver de novo ao reinstalar ou entrar por outro canal | apps | — | RNF-USAB-015 | ADR-0091 | ApresentacaoModulos `boasVindas` | NI |
+| RF-ONB-REGISTRO-003 | Continuar de onde parou | apps | — | RNF-USAB-015 | ADR-0091 | ApresentacaoModulos `continuar` | NI |
+
 ## 2. RNF de sistema → forma de verificação → ferramenta/pipeline
 
 Fonte das metas: [`02-requisitos-nao-funcionais/01-sistema`](../../02-requisitos-nao-funcionais/01-sistema/README.md). Estágios do pipeline: **PR** (a cada pull request), **dev** (após deploy em `dev.my-family-pal.com`), **prod** (sintético/monitoramento contínuo), **agendado**, **release** (por versão de loja), **manual**. Ferramentas marcadas `(proposta)` ainda não foram decididas em ADR.
@@ -881,6 +913,7 @@ Fonte das metas: [`02-requisitos-nao-funcionais/01-sistema`](../../02-requisitos
 | RNF-SEG-016/017 | Credenciais cifradas; busca de link sem alcançar a rede interna | Teste de contrato, varredura de log, endereços proibidos | Vitest no PR; varredura agendada |
 | RNF-CUSTOS-012 | Custo por família dentro da estimativa | Medição por tag com carga simulada | Revisão mensal |
 | RNF-USAB-014 | Marcar em um toque, acessível | Teste de interface e de acessibilidade | Testes de componente; auditoria manual |
+| RNF-USAB-015 | Apresentação que se pula em um toque e não se repete | Teste de interface; conferência dos textos | Testes de componente; schema do artefato |
 
 RNF por componente (`02-por-componente/`) seguem as mesmas ferramentas por tipo de componente; ver [`estrategia-de-testes`](../estrategia-de-testes/README.md) e, para o assistente, [`avaliacao-do-assistente`](../avaliacao-do-assistente/README.md).
 

@@ -92,6 +92,12 @@ A etapa de cada componente é a pasta do link (`2-em-revisao/…`, `3-aprovado/�
 | [MacroSplit](3-aprovado/MacroSplit/README.md) | seção "Alimentação" do CSS | detalhe do alimento e da refeição | — |
 | [ScannerFrame](3-aprovado/ScannerFrame/README.md) | seção "Alimentação" do CSS | leitor de código de barras | — |
 
+### Onboarding
+
+| Componente | Classes principais | Origem | Situação |
+|---|---|---|---|
+| [ModuleScene](2-em-revisao/ModuleScene/README.md) | `mfp-module-scene` + `--still`; `__n`, `__a`, `__b`, `__c`, `__d1` a `__d4` | `RF-ONB-MODULOS-004` | em revisão |
+
 ### Backoffice
 
 | Componente | Classes principais | Origem | Situação |

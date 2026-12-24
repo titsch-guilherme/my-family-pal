@@ -94,7 +94,8 @@ myfamilypal/
 │   ├── 04-assistente-ia/          05-backoffice/
 │   ├── 06-landing-page/
 │   ├── 07-inicio/                 Início (primeira tela do app)
-│   └── 08-tarefas-e-calendario/   Tarefas, rotinas, estrelas, hábitos, calendário, agendas externas e lembretes
+│   ├── 08-tarefas-e-calendario/   Tarefas, rotinas, estrelas, hábitos, calendário, agendas externas e lembretes
+│   └── 09-onboarding/             Apresentação animada dos módulos e novidades depois de uma atualização
 ├── 02-requisitos-nao-funcionais/
 │   ├── _template-atributo/
 │   ├── 01-sistema/                um atributo de qualidade por pasta (compartilhado)
@@ -243,7 +244,7 @@ Quando a implementação revela algo que os níveis superiores não previam:
 
 Estados de pergunta consolidada: `aberta`, `encaminhada` (há resposta proposta em RNF/ADR aguardando aprovação) e `respondida` (decisão registrada em ata). Logs de `09-memoria-multi-sessao` têm estados próprios (`ativo`, `consolidado`, `compactado`), definidos no README da pasta.
 
-Siglas de módulo: `APP` (requisitos genéricos do app, `00-compartilhado`), `IDF` (identidade e família), `ALI` (alimentação), `SAU` (saúde e exercícios), `IA` (assistente), `BKO` (backoffice), `LND` (landing page), `INI` (Início), `TAR` (tarefas e calendário).
+Siglas de módulo: `APP` (requisitos genéricos do app, `00-compartilhado`), `IDF` (identidade e família), `ALI` (alimentação), `SAU` (saúde e exercícios), `IA` (assistente), `BKO` (backoffice), `LND` (landing page), `INI` (Início), `TAR` (tarefas e calendário), `ONB` (onboarding).
 
 ### Cabeçalho mínimo dos documentos (front matter)
 

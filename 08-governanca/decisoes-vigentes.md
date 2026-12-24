@@ -12,7 +12,7 @@ atualizado: 2026-12-24
 O texto completo de cada DEC está no [registro](atas-e-decisoes/decisoes-de-implementacao.md); as que deixaram de valer, no [arquivo](atas-e-decisoes/arquivo/decisoes-arquivadas.md).
 Decisões adiadas (ainda sem decisão) ficam em [`09-memoria-multi-sessao/decisoes-adiadas.md`](../09-memoria-multi-sessao/decisoes-adiadas.md) e perguntas em [`backlog/perguntas-em-aberto.md`](backlog/perguntas-em-aberto.md).
 
-## Decisões de implementação perenes (290)
+## Decisões de implementação perenes (293)
 
 | ID | Decisão | Onde vale |
 |---|---|---|
@@ -306,6 +306,9 @@ Decisões adiadas (ainda sem decisão) ficam em [`09-memoria-multi-sessao/deciso
 | DEC-1246 | O que depende da conta Apple espera por ela. | ADR-0071, ADR-0088, ADR-0089; `BL-IDF-AUTH-04`; EP-27 |
 | DEC-1247 | O módulo 08 inclui estrelas, recompensas, acompanhamento de hábito e cronômetro | `01-requisitos-funcionais/08-tarefas-e-calendario`; INI-P-14; ADR-0090 |
 | DEC-1248 | Rodada r03 do módulo 08 aprovada inteira: | `01-requisitos-funcionais/08-tarefas-e-calendario`; ADR-0071; ADR-0078; ADR-0086 a ADR-0090 |
+| DEC-1370 | O app ganha um módulo de onboarding: um fluxo com animações apresenta cada módulo na primeira instalação e volta quando uma atualização traz algo novo | `01-requisitos-funcionais/09-onboarding` |
+| DEC-1371 | O que foi visto fica gravado no aparelho. | `RF-ONB-REGISTRO-001`, `-002`; ADR-0091 |
+| DEC-1372 | Na atualização, só aparece o módulo que mudou no onboarding e que a pessoa ainda não viu | `RF-ONB-NOVIDADE-001`, `-002`; `RN-ONB-NOVIDADE-002` |
 
 ## Decisões de implementação temporárias abertas (70)
 
@@ -384,7 +387,7 @@ Saem para o arquivo quando o gatilho é atingido (`decisoes.py arquivar`).
 | DEC-1161 | as 15 provas do Diário no Android entrarem na main | O PR 467 entra na `main` também com 15 provas do Diário faltando no Android |
 | DEC-1153 | a validação nativa do RF-SAU-EXECUCAO-009 | Exceção à DEC-933 só para o PR 488 (sair da execução do treino no web). O PR entra na `main` com o portão de código e o passo `validacao.py… |
 
-## ADRs aprovados e propostos (85)
+## ADRs aprovados e propostos (86)
 
 ADRs são perenes: deixam de valer só pelo status (substituído ou rejeitado), no próprio arquivo.
 
@@ -475,3 +478,4 @@ ADRs são perenes: deixam de valer só pelo status (substituído ou rejeitado), 
 | [ADR-0088 — Agendas externas somente leitura, por conta Google e por link](../03-arquitetura/01-sistema/02-decisoes-adr/0088-agendas-externas-somente-leitura.md) | aprovado |
 | [ADR-0089 — Lembretes e notificações como recurso comum](../03-arquitetura/01-sistema/02-decisoes-adr/0089-lembretes-e-notificacoes-como-recurso-comum.md) | aprovado |
 | [ADR-0090 — Estrelas como extrato e hábitos calculados na leitura](../03-arquitetura/01-sistema/02-decisoes-adr/0090-estrelas-como-extrato-e-habitos-na-leitura.md) | aprovado |
+| [ADR-0091 — Apresentação empacotada no app, cenas nativas e registro no aparelho](../03-arquitetura/01-sistema/02-decisoes-adr/0091-apresentacao-empacotada-e-registro-no-aparelho.md) | proposto |

@@ -1,0 +1,423 @@
+{
+  "modulo": "09-onboarding",
+  "rodada": "2026-12-24-r01",
+  "gerado_em": "2026-12-24T04:01:56",
+  "itens": {
+    "MOD:09-onboarding": {
+      "tipo": "MOD",
+      "id": "MOD-ONB",
+      "titulo": "09-onboarding",
+      "hash": "562aad3483cc27c6",
+      "status_doc": "proposto",
+      "resolvido": ""
+    },
+    "PQ:ONB-P-01": {
+      "tipo": "PQ",
+      "id": "ONB-P-01",
+      "titulo": "Em que momento a apresentação aparece: antes de entrar na conta ou depois?",
+      "hash": "8280c30d1f30764b",
+      "status_doc": "a confirmar",
+      "resolvido": ""
+    },
+    "PQ:ONB-P-02": {
+      "tipo": "PQ",
+      "id": "ONB-P-02",
+      "titulo": "Quem toca em \"Pular\" viu a apresentação?",
+      "hash": "7e5c874827d832da",
+      "status_doc": "a confirmar",
+      "resolvido": ""
+    },
+    "PQ:ONB-P-03": {
+      "tipo": "PQ",
+      "id": "ONB-P-03",
+      "titulo": "O registro é do aparelho ou da pessoa? Num tablet da família, quem entrar depois não vê",
+      "hash": "90b29cd17749ff4b",
+      "status_doc": "a confirmar",
+      "resolvido": ""
+    },
+    "PQ:ONB-P-04": {
+      "tipo": "PQ",
+      "id": "ONB-P-04",
+      "titulo": "O que vê quem já usa o app no dia em que a apresentação for lançada?",
+      "hash": "266888613cecf7b2",
+      "status_doc": "a confirmar",
+      "resolvido": ""
+    },
+    "PQ:ONB-P-05": {
+      "tipo": "PQ",
+      "id": "ONB-P-05",
+      "titulo": "O que conta como alteração de um módulo?",
+      "hash": "8422430371ca7f8e",
+      "status_doc": "a confirmar",
+      "resolvido": ""
+    },
+    "PQ:ONB-P-06": {
+      "tipo": "PQ",
+      "id": "ONB-P-06",
+      "titulo": "E quem ficou várias versões sem atualizar?",
+      "hash": "2708527c616f7c1a",
+      "status_doc": "a confirmar",
+      "resolvido": ""
+    },
+    "PQ:ONB-P-07": {
+      "tipo": "PQ",
+      "id": "ONB-P-07",
+      "titulo": "Módulo que ainda não foi liberado aparece?",
+      "hash": "f2248d579c62b438",
+      "status_doc": "a confirmar",
+      "resolvido": ""
+    },
+    "PQ:ONB-P-08": {
+      "tipo": "PQ",
+      "id": "ONB-P-08",
+      "titulo": "Trocar de celular e restaurar o backup conta como instalação nova?",
+      "hash": "25887c5d8d2700eb",
+      "status_doc": "a confirmar",
+      "resolvido": ""
+    },
+    "PQ:ONB-P-09": {
+      "tipo": "PQ",
+      "id": "ONB-P-09",
+      "titulo": "Dá para ver a apresentação de novo quando quiser?",
+      "hash": "49dbed2b0541d2b6",
+      "status_doc": "a confirmar",
+      "resolvido": ""
+    },
+    "RF:RF-ONB-MODULOS-001": {
+      "tipo": "RF",
+      "id": "RF-ONB-MODULOS-001",
+      "titulo": "Ver a apresentação na primeira abertura",
+      "hash": "aab9ac270446fa41",
+      "status_doc": "proposto",
+      "resolvido": ""
+    },
+    "RF:RF-ONB-MODULOS-002": {
+      "tipo": "RF",
+      "id": "RF-ONB-MODULOS-002",
+      "titulo": "Avançar e voltar entre as páginas",
+      "hash": "e8553a24afe1505f",
+      "status_doc": "proposto",
+      "resolvido": ""
+    },
+    "RF:RF-ONB-MODULOS-003": {
+      "tipo": "RF",
+      "id": "RF-ONB-MODULOS-003",
+      "titulo": "Pular a apresentação",
+      "hash": "adca3d81c64db18c",
+      "status_doc": "proposto",
+      "resolvido": ""
+    },
+    "RF:RF-ONB-MODULOS-004": {
+      "tipo": "RF",
+      "id": "RF-ONB-MODULOS-004",
+      "titulo": "Ver a animação de cada módulo",
+      "hash": "127700dd2f5e7b81",
+      "status_doc": "proposto",
+      "resolvido": ""
+    },
+    "RF:RF-ONB-MODULOS-005": {
+      "tipo": "RF",
+      "id": "RF-ONB-MODULOS-005",
+      "titulo": "Usar em qualquer tela e com leitor de tela",
+      "hash": "b7f5871c4be9b0e5",
+      "status_doc": "proposto",
+      "resolvido": ""
+    },
+    "RF:RF-ONB-MODULOS-006": {
+      "tipo": "RF",
+      "id": "RF-ONB-MODULOS-006",
+      "titulo": "Ver a apresentação de novo",
+      "hash": "c45f63b631b3acd6",
+      "status_doc": "proposto",
+      "resolvido": ""
+    },
+    "RF:RF-ONB-MODULOS-007": {
+      "tipo": "RF",
+      "id": "RF-ONB-MODULOS-007",
+      "titulo": "Não interromper o que a pessoa foi fazer",
+      "hash": "6725b16817a51f44",
+      "status_doc": "proposto",
+      "resolvido": ""
+    },
+    "CAP:apresentacao-dos-modulos": {
+      "tipo": "CAP",
+      "id": "CAP-ONB-MODULOS",
+      "titulo": "apresentacao-dos-modulos",
+      "hash": "9ad35057b2d8ef6c",
+      "status_doc": "proposto",
+      "resolvido": ""
+    },
+    "RF:RF-ONB-NOVIDADE-001": {
+      "tipo": "RF",
+      "id": "RF-ONB-NOVIDADE-001",
+      "titulo": "Ver só o módulo que mudou",
+      "hash": "590cc591cf229c2f",
+      "status_doc": "proposto",
+      "resolvido": ""
+    },
+    "RF:RF-ONB-NOVIDADE-002": {
+      "tipo": "RF",
+      "id": "RF-ONB-NOVIDADE-002",
+      "titulo": "Conhecer um módulo novo",
+      "hash": "39a54fc28363a26b",
+      "status_doc": "proposto",
+      "resolvido": ""
+    },
+    "RF:RF-ONB-NOVIDADE-003": {
+      "tipo": "RF",
+      "id": "RF-ONB-NOVIDADE-003",
+      "titulo": "Juntar as novidades de quem ficou versões sem atualizar",
+      "hash": "e730f0070944bf36",
+      "status_doc": "proposto",
+      "resolvido": ""
+    },
+    "CAP:novidades": {
+      "tipo": "CAP",
+      "id": "CAP-ONB-NOVIDADE",
+      "titulo": "novidades",
+      "hash": "897e4495b6d066a9",
+      "status_doc": "proposto",
+      "resolvido": ""
+    },
+    "RF:RF-ONB-REGISTRO-001": {
+      "tipo": "RF",
+      "id": "RF-ONB-REGISTRO-001",
+      "titulo": "Gravar no aparelho o que foi visto",
+      "hash": "51d37c6176c2cbef",
+      "status_doc": "proposto",
+      "resolvido": ""
+    },
+    "RF:RF-ONB-REGISTRO-002": {
+      "tipo": "RF",
+      "id": "RF-ONB-REGISTRO-002",
+      "titulo": "Ver de novo ao reinstalar ou entrar por outro canal",
+      "hash": "999588065d3bddf8",
+      "status_doc": "proposto",
+      "resolvido": ""
+    },
+    "RF:RF-ONB-REGISTRO-003": {
+      "tipo": "RF",
+      "id": "RF-ONB-REGISTRO-003",
+      "titulo": "Continuar de onde parou",
+      "hash": "bc733dd1041a6ab3",
+      "status_doc": "proposto",
+      "resolvido": ""
+    },
+    "CAP:registro-no-aparelho": {
+      "tipo": "CAP",
+      "id": "CAP-ONB-REGISTRO",
+      "titulo": "registro-no-aparelho",
+      "hash": "8e11a177042706b0",
+      "status_doc": "proposto",
+      "resolvido": ""
+    },
+    "ART:apresentacoes": {
+      "tipo": "ART",
+      "id": "ART-APRESENTACOES",
+      "titulo": "Páginas da apresentação dos módulos",
+      "hash": "3c2bf3412dfd2036",
+      "status_doc": "proposto",
+      "resolvido": ""
+    },
+    "ART:catalogo-de-textos": {
+      "tipo": "ART",
+      "id": "ART-TEXTOS",
+      "titulo": "Catálogo de textos dos apps",
+      "hash": "0e24e2cc2e0842cf",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-22-r11 de 07-inicio"
+    },
+    "CT:RF-ONB-MODULOS-001": {
+      "tipo": "CT",
+      "id": "RF-ONB-MODULOS-001 · casos de teste",
+      "titulo": "Ver a apresentação na primeira abertura",
+      "hash": "40d67f62a3e0f40a",
+      "status_doc": "proposto",
+      "resolvido": ""
+    },
+    "CT:RF-ONB-MODULOS-002": {
+      "tipo": "CT",
+      "id": "RF-ONB-MODULOS-002 · casos de teste",
+      "titulo": "Avançar e voltar entre as páginas",
+      "hash": "307be6fc690a100b",
+      "status_doc": "proposto",
+      "resolvido": ""
+    },
+    "CT:RF-ONB-MODULOS-003": {
+      "tipo": "CT",
+      "id": "RF-ONB-MODULOS-003 · casos de teste",
+      "titulo": "Pular a apresentação",
+      "hash": "54fa34d17a4ebb74",
+      "status_doc": "proposto",
+      "resolvido": ""
+    },
+    "CT:RF-ONB-MODULOS-004": {
+      "tipo": "CT",
+      "id": "RF-ONB-MODULOS-004 · casos de teste",
+      "titulo": "Ver a animação de cada módulo",
+      "hash": "9f35c563e98846c3",
+      "status_doc": "proposto",
+      "resolvido": ""
+    },
+    "CT:RF-ONB-MODULOS-005": {
+      "tipo": "CT",
+      "id": "RF-ONB-MODULOS-005 · casos de teste",
+      "titulo": "Usar em qualquer tela e com leitor de tela",
+      "hash": "1b080a3cb33f6283",
+      "status_doc": "proposto",
+      "resolvido": ""
+    },
+    "CT:RF-ONB-MODULOS-006": {
+      "tipo": "CT",
+      "id": "RF-ONB-MODULOS-006 · casos de teste",
+      "titulo": "Ver a apresentação de novo",
+      "hash": "eb5c262af1746c8b",
+      "status_doc": "proposto",
+      "resolvido": ""
+    },
+    "CT:RF-ONB-MODULOS-007": {
+      "tipo": "CT",
+      "id": "RF-ONB-MODULOS-007 · casos de teste",
+      "titulo": "Não interromper o que a pessoa foi fazer",
+      "hash": "2b584ab8955418e8",
+      "status_doc": "proposto",
+      "resolvido": ""
+    },
+    "CT:RF-ONB-NOVIDADE-001": {
+      "tipo": "CT",
+      "id": "RF-ONB-NOVIDADE-001 · casos de teste",
+      "titulo": "Ver só o módulo que mudou",
+      "hash": "5b09b1786e09d3ac",
+      "status_doc": "proposto",
+      "resolvido": ""
+    },
+    "CT:RF-ONB-NOVIDADE-002": {
+      "tipo": "CT",
+      "id": "RF-ONB-NOVIDADE-002 · casos de teste",
+      "titulo": "Conhecer um módulo novo",
+      "hash": "09040b6abc0f5dc1",
+      "status_doc": "proposto",
+      "resolvido": ""
+    },
+    "CT:RF-ONB-NOVIDADE-003": {
+      "tipo": "CT",
+      "id": "RF-ONB-NOVIDADE-003 · casos de teste",
+      "titulo": "Juntar as novidades de quem ficou versões sem atualizar",
+      "hash": "2351923b75292986",
+      "status_doc": "proposto",
+      "resolvido": ""
+    },
+    "CT:RF-ONB-REGISTRO-001": {
+      "tipo": "CT",
+      "id": "RF-ONB-REGISTRO-001 · casos de teste",
+      "titulo": "Gravar no aparelho o que foi visto",
+      "hash": "348dca5ce84baa4f",
+      "status_doc": "proposto",
+      "resolvido": ""
+    },
+    "CT:RF-ONB-REGISTRO-002": {
+      "tipo": "CT",
+      "id": "RF-ONB-REGISTRO-002 · casos de teste",
+      "titulo": "Ver de novo ao reinstalar ou entrar por outro canal",
+      "hash": "f5ffc97903be4773",
+      "status_doc": "proposto",
+      "resolvido": ""
+    },
+    "CT:RF-ONB-REGISTRO-003": {
+      "tipo": "CT",
+      "id": "RF-ONB-REGISTRO-003 · casos de teste",
+      "titulo": "Continuar de onde parou",
+      "hash": "cce2d82cf833352c",
+      "status_doc": "proposto",
+      "resolvido": ""
+    },
+    "TELA:onboarding/ApresentacaoModulos": {
+      "tipo": "TELA",
+      "id": "onboarding/ApresentacaoModulos",
+      "titulo": "Apresentação dos módulos",
+      "hash": "9ed617d682a0c6f2",
+      "status_doc": "em revisão",
+      "resolvido": ""
+    },
+    "FLUXO:onboarding/01-apresentacao-e-novidades": {
+      "tipo": "FLUXO",
+      "id": "onboarding/01-apresentacao-e-novidades",
+      "titulo": "Fluxo 01. Apresentação e novidades",
+      "hash": "0c30644266ba7f03",
+      "status_doc": "em revisão",
+      "resolvido": ""
+    },
+    "COMP:Badge": {
+      "tipo": "COMP",
+      "id": "Badge",
+      "titulo": "Badge",
+      "hash": "ee6d5a9ea892e214",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02 de 06-landing-page"
+    },
+    "COMP:Button": {
+      "tipo": "COMP",
+      "id": "Button",
+      "titulo": "Button",
+      "hash": "14619664fcc3d575",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02 de 06-landing-page"
+    },
+    "COMP:IconButton": {
+      "tipo": "COMP",
+      "id": "IconButton",
+      "titulo": "IconButton",
+      "hash": "9f61e15a74322502",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02 de 06-landing-page"
+    },
+    "COMP:ModuleScene": {
+      "tipo": "COMP",
+      "id": "ModuleScene",
+      "titulo": "ModuleScene",
+      "hash": "f871ffe24ff578ee",
+      "status_doc": "em revisão",
+      "resolvido": ""
+    },
+    "COMP:ProgressBar": {
+      "tipo": "COMP",
+      "id": "ProgressBar",
+      "titulo": "ProgressBar (MacroBar e Spinner)",
+      "hash": "0eee6fe36a1ffd6d",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02 de 06-landing-page"
+    },
+    "ADR:ADR-0032": {
+      "tipo": "ADR",
+      "id": "ADR-0032",
+      "titulo": "Frontends web: React 19.3.1 em Node 26.14.0, arquitetura hexagonal; `web-app` em microfrontends com webpack 5 + Module Federation 2",
+      "hash": "07d4d751f4d7dd6c",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02 de 06-landing-page"
+    },
+    "ADR:ADR-0038": {
+      "tipo": "ADR",
+      "id": "ADR-0038",
+      "titulo": "Armazenamento local nos apps: o que fica no aparelho, onde e por quanto tempo",
+      "hash": "17364cbd56b44095",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-09-r02 de 03-saude-e-exercicios"
+    },
+    "ADR:ADR-0080": {
+      "tipo": "ADR",
+      "id": "ADR-0080",
+      "titulo": "Logo sem a letra, com versão clara e escura",
+      "hash": "81db952b83440d62",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-16-r14 de 00-compartilhado"
+    },
+    "ADR:ADR-0091": {
+      "tipo": "ADR",
+      "id": "ADR-0091",
+      "titulo": "Apresentação empacotada no app, cenas nativas e registro no aparelho",
+      "hash": "6c1173518da91f56",
+      "status_doc": "proposto",
+      "resolvido": ""
+    }
+  }
+}

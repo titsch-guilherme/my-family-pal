@@ -1,0 +1,2109 @@
+{
+  "modulo": "09-onboarding",
+  "titulo": "09-onboarding",
+  "sigla": "ONB",
+  "data": "2026-12-24",
+  "gerado_em": "2026-12-24T04:01:56",
+  "total_rf": 13,
+  "prontos": 0,
+  "percentual": 0.0,
+  "rfs": [
+    {
+      "id": "RF-ONB-MODULOS-001",
+      "titulo": "Ver a apresentação na primeira abertura",
+      "capacidade": "apresentacao-dos-modulos",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `proposto`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "falha",
+          "detalhe": "ONB-P-01"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "ok",
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "falha",
+          "detalhe": "a aprovar; cenários por camada: Unitário 2, Mockado 3, Screenshot 1, E2E 3"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-ONB-MODULOS-001, RN-ONB-MODULOS-003, RN-ONB-MODULOS-004"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "artefatos",
+          "rotulo": "Artefatos anexos aprovados",
+          "status": "na",
+          "detalhe": "O RF não tem artefato anexo."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "falha",
+          "detalhe": "ADR-0091 (proposto)"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "na",
+          "detalhe": "Sem contrato (fluxo só de cliente)."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-DESEMP-005, RNF-USAB-015"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "ok",
+          "detalhe": "ApresentacaoModulos"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "falha",
+          "detalhe": "ApresentacaoModulos (em revisão)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tamanhos",
+          "rotulo": "Layouts por tamanho de tela",
+          "status": "ok",
+          "detalhe": "celular, foldable, tablet e web declarados em todas as telas"
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "falha",
+          "detalhe": "ModuleScene (em revisão)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "Nenhum fluxo cita o RF."
+        }
+      ],
+      "falhas": 6,
+      "avisos": 1,
+      "pronto": false
+    },
+    {
+      "id": "RF-ONB-MODULOS-002",
+      "titulo": "Avançar e voltar entre as páginas",
+      "capacidade": "apresentacao-dos-modulos",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `proposto`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "ok",
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "falha",
+          "detalhe": "a aprovar; cenários por camada: Mockado 5, Screenshot 3, E2E 3"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-ONB-MODULOS-005"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "artefatos",
+          "rotulo": "Artefatos anexos aprovados",
+          "status": "na",
+          "detalhe": "O RF não tem artefato anexo."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "falha",
+          "detalhe": "ADR-0091 (proposto)"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "na",
+          "detalhe": "Sem contrato (fluxo só de cliente)."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-USAB-009"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "ok",
+          "detalhe": "ApresentacaoModulos"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "falha",
+          "detalhe": "ApresentacaoModulos (em revisão)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tamanhos",
+          "rotulo": "Layouts por tamanho de tela",
+          "status": "ok",
+          "detalhe": "celular, foldable, tablet e web declarados em todas as telas"
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "falha",
+          "detalhe": "ModuleScene (em revisão)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "Nenhum fluxo cita o RF."
+        }
+      ],
+      "falhas": 5,
+      "avisos": 1,
+      "pronto": false
+    },
+    {
+      "id": "RF-ONB-MODULOS-003",
+      "titulo": "Pular a apresentação",
+      "capacidade": "apresentacao-dos-modulos",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `proposto`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "falha",
+          "detalhe": "ONB-P-02"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "ok",
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "falha",
+          "detalhe": "a aprovar; cenários por camada: Unitário 1, Mockado 1, Screenshot 2, E2E 2"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-ONB-MODULOS-006"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "artefatos",
+          "rotulo": "Artefatos anexos aprovados",
+          "status": "na",
+          "detalhe": "O RF não tem artefato anexo."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "falha",
+          "detalhe": "ADR-0091 (proposto)"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "na",
+          "detalhe": "Sem contrato (fluxo só de cliente)."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-USAB-015"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "ok",
+          "detalhe": "ApresentacaoModulos"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "falha",
+          "detalhe": "ApresentacaoModulos (em revisão)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tamanhos",
+          "rotulo": "Layouts por tamanho de tela",
+          "status": "ok",
+          "detalhe": "celular, foldable, tablet e web declarados em todas as telas"
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "falha",
+          "detalhe": "ModuleScene (em revisão)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "Nenhum fluxo cita o RF."
+        }
+      ],
+      "falhas": 6,
+      "avisos": 1,
+      "pronto": false
+    },
+    {
+      "id": "RF-ONB-MODULOS-004",
+      "titulo": "Ver a animação de cada módulo",
+      "capacidade": "apresentacao-dos-modulos",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `proposto`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "ok",
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "falha",
+          "detalhe": "a aprovar; cenários por camada: Mockado 3, Screenshot 3"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-ONB-MODULOS-007"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "artefatos",
+          "rotulo": "Artefatos anexos aprovados",
+          "status": "na",
+          "detalhe": "O RF não tem artefato anexo."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "falha",
+          "detalhe": "ADR-0091 (proposto)"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "na",
+          "detalhe": "Sem contrato (fluxo só de cliente)."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-DESEMP-007, RNF-USAB-008"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "ok",
+          "detalhe": "ApresentacaoModulos"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "falha",
+          "detalhe": "ApresentacaoModulos (em revisão)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tamanhos",
+          "rotulo": "Layouts por tamanho de tela",
+          "status": "ok",
+          "detalhe": "celular, foldable, tablet e web declarados em todas as telas"
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "falha",
+          "detalhe": "ModuleScene (em revisão)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "Nenhum fluxo cita o RF."
+        }
+      ],
+      "falhas": 5,
+      "avisos": 1,
+      "pronto": false
+    },
+    {
+      "id": "RF-ONB-MODULOS-005",
+      "titulo": "Usar em qualquer tela e com leitor de tela",
+      "capacidade": "apresentacao-dos-modulos",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `proposto`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "ok",
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "falha",
+          "detalhe": "a aprovar; cenários por camada: Mockado 2, Screenshot 2, E2E 1"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-ONB-MODULOS-008"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "artefatos",
+          "rotulo": "Artefatos anexos aprovados",
+          "status": "na",
+          "detalhe": "O RF não tem artefato anexo."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "falha",
+          "detalhe": "ADR-0091 (proposto)"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "na",
+          "detalhe": "Sem contrato (fluxo só de cliente)."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-USAB-005, RNF-USAB-006, RNF-USAB-007"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "ok",
+          "detalhe": "ApresentacaoModulos"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "falha",
+          "detalhe": "ApresentacaoModulos (em revisão)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tamanhos",
+          "rotulo": "Layouts por tamanho de tela",
+          "status": "ok",
+          "detalhe": "celular, foldable, tablet e web declarados em todas as telas"
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "falha",
+          "detalhe": "ModuleScene (em revisão)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "Nenhum fluxo cita o RF."
+        }
+      ],
+      "falhas": 5,
+      "avisos": 1,
+      "pronto": false
+    },
+    {
+      "id": "RF-ONB-MODULOS-006",
+      "titulo": "Ver a apresentação de novo",
+      "capacidade": "apresentacao-dos-modulos",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `proposto`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "falha",
+          "detalhe": "ONB-P-09"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "ok",
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "falha",
+          "detalhe": "a aprovar; cenários por camada: Unitário 1, Mockado 1, E2E 1"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-ONB-MODULOS-009"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "artefatos",
+          "rotulo": "Artefatos anexos aprovados",
+          "status": "na",
+          "detalhe": "O RF não tem artefato anexo."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "falha",
+          "detalhe": "ADR-0091 (proposto)"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "na",
+          "detalhe": "Sem contrato (fluxo só de cliente)."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-USAB-015"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "ok",
+          "detalhe": "ApresentacaoModulos"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "falha",
+          "detalhe": "ApresentacaoModulos (em revisão)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tamanhos",
+          "rotulo": "Layouts por tamanho de tela",
+          "status": "ok",
+          "detalhe": "celular, foldable, tablet e web declarados em todas as telas"
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "falha",
+          "detalhe": "ModuleScene (em revisão)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "Nenhum fluxo cita o RF."
+        }
+      ],
+      "falhas": 6,
+      "avisos": 1,
+      "pronto": false
+    },
+    {
+      "id": "RF-ONB-MODULOS-007",
+      "titulo": "Não interromper o que a pessoa foi fazer",
+      "capacidade": "apresentacao-dos-modulos",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `proposto`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "ok",
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "falha",
+          "detalhe": "a aprovar; cenários por camada: Unitário 1, Mockado 2"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-ONB-MODULOS-002"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "artefatos",
+          "rotulo": "Artefatos anexos aprovados",
+          "status": "na",
+          "detalhe": "O RF não tem artefato anexo."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "falha",
+          "detalhe": "ADR-0091 (proposto)"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "na",
+          "detalhe": "Sem contrato (fluxo só de cliente)."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-USAB-015"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "ok",
+          "detalhe": "ApresentacaoModulos"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "falha",
+          "detalhe": "ApresentacaoModulos (em revisão)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tamanhos",
+          "rotulo": "Layouts por tamanho de tela",
+          "status": "ok",
+          "detalhe": "celular, foldable, tablet e web declarados em todas as telas"
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "falha",
+          "detalhe": "ModuleScene (em revisão)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "Nenhum fluxo cita o RF."
+        }
+      ],
+      "falhas": 5,
+      "avisos": 1,
+      "pronto": false
+    },
+    {
+      "id": "RF-ONB-NOVIDADE-001",
+      "titulo": "Ver só o módulo que mudou",
+      "capacidade": "novidades",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `proposto`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "ok",
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "falha",
+          "detalhe": "a aprovar; cenários por camada: Unitário 5, Mockado 1, Screenshot 2, E2E 1"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-ONB-NOVIDADE-001, RN-ONB-NOVIDADE-002, RN-ONB-NOVIDADE-003, RN-ONB-NOVIDADE-005"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "artefatos",
+          "rotulo": "Artefatos anexos aprovados",
+          "status": "na",
+          "detalhe": "O RF não tem artefato anexo."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "falha",
+          "detalhe": "ADR-0091 (proposto)"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "na",
+          "detalhe": "Sem contrato (fluxo só de cliente)."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-USAB-015"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "ok",
+          "detalhe": "ApresentacaoModulos"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "falha",
+          "detalhe": "ApresentacaoModulos (em revisão)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tamanhos",
+          "rotulo": "Layouts por tamanho de tela",
+          "status": "ok",
+          "detalhe": "celular, foldable, tablet e web declarados em todas as telas"
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "falha",
+          "detalhe": "ModuleScene (em revisão)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "Nenhum fluxo cita o RF."
+        }
+      ],
+      "falhas": 5,
+      "avisos": 1,
+      "pronto": false
+    },
+    {
+      "id": "RF-ONB-NOVIDADE-002",
+      "titulo": "Conhecer um módulo novo",
+      "capacidade": "novidades",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `proposto`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "falha",
+          "detalhe": "ONB-P-07"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "ok",
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "falha",
+          "detalhe": "a aprovar; cenários por camada: Unitário 3, Mockado 1, Screenshot 1"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-ONB-NOVIDADE-002"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "artefatos",
+          "rotulo": "Artefatos anexos aprovados",
+          "status": "na",
+          "detalhe": "O RF não tem artefato anexo."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "falha",
+          "detalhe": "ADR-0091 (proposto)"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "na",
+          "detalhe": "Sem contrato (fluxo só de cliente)."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-USAB-015"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "ok",
+          "detalhe": "ApresentacaoModulos"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "falha",
+          "detalhe": "ApresentacaoModulos (em revisão)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tamanhos",
+          "rotulo": "Layouts por tamanho de tela",
+          "status": "ok",
+          "detalhe": "celular, foldable, tablet e web declarados em todas as telas"
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "falha",
+          "detalhe": "ModuleScene (em revisão)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "Nenhum fluxo cita o RF."
+        }
+      ],
+      "falhas": 6,
+      "avisos": 1,
+      "pronto": false
+    },
+    {
+      "id": "RF-ONB-NOVIDADE-003",
+      "titulo": "Juntar as novidades de quem ficou versões sem atualizar",
+      "capacidade": "novidades",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `proposto`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "falha",
+          "detalhe": "ONB-P-06"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "ok",
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "falha",
+          "detalhe": "a aprovar; cenários por camada: Unitário 2, Screenshot 1"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-ONB-NOVIDADE-004"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "artefatos",
+          "rotulo": "Artefatos anexos aprovados",
+          "status": "na",
+          "detalhe": "O RF não tem artefato anexo."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "falha",
+          "detalhe": "ADR-0091 (proposto)"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "na",
+          "detalhe": "Sem contrato (fluxo só de cliente)."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-USAB-015"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "ok",
+          "detalhe": "ApresentacaoModulos"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "falha",
+          "detalhe": "ApresentacaoModulos (em revisão)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tamanhos",
+          "rotulo": "Layouts por tamanho de tela",
+          "status": "ok",
+          "detalhe": "celular, foldable, tablet e web declarados em todas as telas"
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "falha",
+          "detalhe": "ModuleScene (em revisão)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "Nenhum fluxo cita o RF."
+        }
+      ],
+      "falhas": 6,
+      "avisos": 1,
+      "pronto": false
+    },
+    {
+      "id": "RF-ONB-REGISTRO-001",
+      "titulo": "Gravar no aparelho o que foi visto",
+      "capacidade": "registro-no-aparelho",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `proposto`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "ok",
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "falha",
+          "detalhe": "a aprovar; cenários por camada: Unitário 4, Mockado 1, E2E 3"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-ONB-REGISTRO-001, RN-ONB-REGISTRO-002, RN-ONB-REGISTRO-003, RN-ONB-REGISTRO-007"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "artefatos",
+          "rotulo": "Artefatos anexos aprovados",
+          "status": "na",
+          "detalhe": "O RF não tem artefato anexo."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "falha",
+          "detalhe": "ADR-0091 (proposto)"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "na",
+          "detalhe": "Sem contrato (fluxo só de cliente)."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-USAB-015"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "ok",
+          "detalhe": "ApresentacaoModulos"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "falha",
+          "detalhe": "ApresentacaoModulos (em revisão)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tamanhos",
+          "rotulo": "Layouts por tamanho de tela",
+          "status": "ok",
+          "detalhe": "celular, foldable, tablet e web declarados em todas as telas"
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "falha",
+          "detalhe": "ModuleScene (em revisão)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "Nenhum fluxo cita o RF."
+        }
+      ],
+      "falhas": 5,
+      "avisos": 1,
+      "pronto": false
+    },
+    {
+      "id": "RF-ONB-REGISTRO-002",
+      "titulo": "Ver de novo ao reinstalar ou entrar por outro canal",
+      "capacidade": "registro-no-aparelho",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `proposto`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "ok",
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "falha",
+          "detalhe": "a aprovar; cenários por camada: Unitário 2, Mockado 2, E2E 3"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-ONB-REGISTRO-004, RN-ONB-REGISTRO-005"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "artefatos",
+          "rotulo": "Artefatos anexos aprovados",
+          "status": "na",
+          "detalhe": "O RF não tem artefato anexo."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "falha",
+          "detalhe": "ADR-0091 (proposto)"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "na",
+          "detalhe": "Sem contrato (fluxo só de cliente)."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-USAB-015"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "ok",
+          "detalhe": "ApresentacaoModulos"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "falha",
+          "detalhe": "ApresentacaoModulos (em revisão)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tamanhos",
+          "rotulo": "Layouts por tamanho de tela",
+          "status": "ok",
+          "detalhe": "celular, foldable, tablet e web declarados em todas as telas"
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "falha",
+          "detalhe": "ModuleScene (em revisão)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "Nenhum fluxo cita o RF."
+        }
+      ],
+      "falhas": 5,
+      "avisos": 1,
+      "pronto": false
+    },
+    {
+      "id": "RF-ONB-REGISTRO-003",
+      "titulo": "Continuar de onde parou",
+      "capacidade": "registro-no-aparelho",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `proposto`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "ok",
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "falha",
+          "detalhe": "a aprovar; cenários por camada: Unitário 2, Mockado 2, E2E 1"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-ONB-REGISTRO-002, RN-ONB-REGISTRO-006"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "artefatos",
+          "rotulo": "Artefatos anexos aprovados",
+          "status": "na",
+          "detalhe": "O RF não tem artefato anexo."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "falha",
+          "detalhe": "ADR-0091 (proposto)"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "na",
+          "detalhe": "Sem contrato (fluxo só de cliente)."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-USAB-015"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "ok",
+          "detalhe": "ApresentacaoModulos"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "falha",
+          "detalhe": "ApresentacaoModulos (em revisão)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tamanhos",
+          "rotulo": "Layouts por tamanho de tela",
+          "status": "ok",
+          "detalhe": "celular, foldable, tablet e web declarados em todas as telas"
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "falha",
+          "detalhe": "ModuleScene (em revisão)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "Nenhum fluxo cita o RF."
+        }
+      ],
+      "falhas": 5,
+      "avisos": 1,
+      "pronto": false
+    }
+  ],
+  "bloqueios": [
+    {
+      "chave": "ADR:ADR-0091",
+      "tipo": "ADR",
+      "rotulo": "ADR-0091 — Apresentação empacotada no app, cenas nativas e registro no aparelho",
+      "situacao": "proposto",
+      "rfs": [
+        "RF-ONB-MODULOS-001",
+        "RF-ONB-MODULOS-002",
+        "RF-ONB-MODULOS-003",
+        "RF-ONB-MODULOS-004",
+        "RF-ONB-MODULOS-005",
+        "RF-ONB-MODULOS-006",
+        "RF-ONB-MODULOS-007",
+        "RF-ONB-NOVIDADE-001",
+        "RF-ONB-NOVIDADE-002",
+        "RF-ONB-NOVIDADE-003",
+        "RF-ONB-REGISTRO-001",
+        "RF-ONB-REGISTRO-002",
+        "RF-ONB-REGISTRO-003"
+      ],
+      "ausente": false,
+      "detalhes": []
+    },
+    {
+      "chave": "COMP:ModuleScene",
+      "tipo": "COMP",
+      "rotulo": "Componente ModuleScene",
+      "situacao": "em revisão",
+      "rfs": [
+        "RF-ONB-MODULOS-001",
+        "RF-ONB-MODULOS-002",
+        "RF-ONB-MODULOS-003",
+        "RF-ONB-MODULOS-004",
+        "RF-ONB-MODULOS-005",
+        "RF-ONB-MODULOS-006",
+        "RF-ONB-MODULOS-007",
+        "RF-ONB-NOVIDADE-001",
+        "RF-ONB-NOVIDADE-002",
+        "RF-ONB-NOVIDADE-003",
+        "RF-ONB-REGISTRO-001",
+        "RF-ONB-REGISTRO-002",
+        "RF-ONB-REGISTRO-003"
+      ],
+      "ausente": false,
+      "detalhes": []
+    },
+    {
+      "chave": "TELA:onboarding/ApresentacaoModulos",
+      "tipo": "TELA",
+      "rotulo": "Tela ApresentacaoModulos",
+      "situacao": "em revisão",
+      "rfs": [
+        "RF-ONB-MODULOS-001",
+        "RF-ONB-MODULOS-002",
+        "RF-ONB-MODULOS-003",
+        "RF-ONB-MODULOS-004",
+        "RF-ONB-MODULOS-005",
+        "RF-ONB-MODULOS-006",
+        "RF-ONB-MODULOS-007",
+        "RF-ONB-NOVIDADE-001",
+        "RF-ONB-NOVIDADE-002",
+        "RF-ONB-NOVIDADE-003",
+        "RF-ONB-REGISTRO-001",
+        "RF-ONB-REGISTRO-002",
+        "RF-ONB-REGISTRO-003"
+      ],
+      "ausente": false,
+      "detalhes": []
+    },
+    {
+      "chave": "RFCAP:apresentacao-dos-modulos",
+      "tipo": "RF",
+      "rotulo": "Aprovação dos RFs da capacidade apresentacao-dos-modulos",
+      "situacao": "não aprovados",
+      "rfs": [
+        "RF-ONB-MODULOS-001",
+        "RF-ONB-MODULOS-002",
+        "RF-ONB-MODULOS-003",
+        "RF-ONB-MODULOS-004",
+        "RF-ONB-MODULOS-005",
+        "RF-ONB-MODULOS-006",
+        "RF-ONB-MODULOS-007"
+      ],
+      "ausente": false,
+      "detalhes": [
+        "MODULOS-001 `proposto`",
+        "MODULOS-002 `proposto`",
+        "MODULOS-003 `proposto`",
+        "MODULOS-004 `proposto`",
+        "MODULOS-005 `proposto`",
+        "MODULOS-006 `proposto`",
+        "MODULOS-007 `proposto`"
+      ]
+    },
+    {
+      "chave": "CTCAP:apresentacao-dos-modulos",
+      "tipo": "CT",
+      "rotulo": "Aprovação dos casos de teste da capacidade apresentacao-dos-modulos",
+      "situacao": "não aprovados",
+      "rfs": [
+        "RF-ONB-MODULOS-001",
+        "RF-ONB-MODULOS-002",
+        "RF-ONB-MODULOS-003",
+        "RF-ONB-MODULOS-004",
+        "RF-ONB-MODULOS-005",
+        "RF-ONB-MODULOS-006",
+        "RF-ONB-MODULOS-007"
+      ],
+      "ausente": false,
+      "detalhes": []
+    },
+    {
+      "chave": "RFCAP:novidades",
+      "tipo": "RF",
+      "rotulo": "Aprovação dos RFs da capacidade novidades",
+      "situacao": "não aprovados",
+      "rfs": [
+        "RF-ONB-NOVIDADE-001",
+        "RF-ONB-NOVIDADE-002",
+        "RF-ONB-NOVIDADE-003"
+      ],
+      "ausente": false,
+      "detalhes": [
+        "NOVIDADE-001 `proposto`",
+        "NOVIDADE-002 `proposto`",
+        "NOVIDADE-003 `proposto`"
+      ]
+    },
+    {
+      "chave": "RFCAP:registro-no-aparelho",
+      "tipo": "RF",
+      "rotulo": "Aprovação dos RFs da capacidade registro-no-aparelho",
+      "situacao": "não aprovados",
+      "rfs": [
+        "RF-ONB-REGISTRO-001",
+        "RF-ONB-REGISTRO-002",
+        "RF-ONB-REGISTRO-003"
+      ],
+      "ausente": false,
+      "detalhes": [
+        "REGISTRO-001 `proposto`",
+        "REGISTRO-002 `proposto`",
+        "REGISTRO-003 `proposto`"
+      ]
+    },
+    {
+      "chave": "CTCAP:novidades",
+      "tipo": "CT",
+      "rotulo": "Aprovação dos casos de teste da capacidade novidades",
+      "situacao": "não aprovados",
+      "rfs": [
+        "RF-ONB-NOVIDADE-001",
+        "RF-ONB-NOVIDADE-002",
+        "RF-ONB-NOVIDADE-003"
+      ],
+      "ausente": false,
+      "detalhes": []
+    },
+    {
+      "chave": "CTCAP:registro-no-aparelho",
+      "tipo": "CT",
+      "rotulo": "Aprovação dos casos de teste da capacidade registro-no-aparelho",
+      "situacao": "não aprovados",
+      "rfs": [
+        "RF-ONB-REGISTRO-001",
+        "RF-ONB-REGISTRO-002",
+        "RF-ONB-REGISTRO-003"
+      ],
+      "ausente": false,
+      "detalhes": []
+    },
+    {
+      "chave": "PQ:ONB-P-01",
+      "tipo": "PQ",
+      "rotulo": "ONB-P-01 — Em que momento a apresentação aparece: antes de entrar na conta ou depois?",
+      "situacao": "a confirmar",
+      "rfs": [
+        "RF-ONB-MODULOS-001"
+      ],
+      "ausente": false,
+      "detalhes": []
+    },
+    {
+      "chave": "PQ:ONB-P-02",
+      "tipo": "PQ",
+      "rotulo": "ONB-P-02 — Quem toca em \"Pular\" viu a apresentação?",
+      "situacao": "a confirmar",
+      "rfs": [
+        "RF-ONB-MODULOS-003"
+      ],
+      "ausente": false,
+      "detalhes": []
+    },
+    {
+      "chave": "PQ:ONB-P-03",
+      "tipo": "PQ",
+      "rotulo": "ONB-P-03 — O registro é do aparelho ou da pessoa? Num tablet da família, quem entrar depois não vê",
+      "situacao": "a confirmar",
+      "rfs": [
+        "RF-ONB-REGISTRO-001"
+      ],
+      "ausente": false
+    },
+    {
+      "chave": "PQ:ONB-P-04",
+      "tipo": "PQ",
+      "rotulo": "ONB-P-04 — O que vê quem já usa o app no dia em que a apresentação for lançada?",
+      "situacao": "a confirmar",
+      "rfs": [
+        "RF-ONB-NOVIDADE-001"
+      ],
+      "ausente": false
+    },
+    {
+      "chave": "PQ:ONB-P-05",
+      "tipo": "PQ",
+      "rotulo": "ONB-P-05 — O que conta como alteração de um módulo?",
+      "situacao": "a confirmar",
+      "rfs": [
+        "RF-ONB-NOVIDADE-001"
+      ],
+      "ausente": false
+    },
+    {
+      "chave": "PQ:ONB-P-06",
+      "tipo": "PQ",
+      "rotulo": "ONB-P-06 — E quem ficou várias versões sem atualizar?",
+      "situacao": "a confirmar",
+      "rfs": [
+        "RF-ONB-NOVIDADE-003"
+      ],
+      "ausente": false,
+      "detalhes": []
+    },
+    {
+      "chave": "PQ:ONB-P-07",
+      "tipo": "PQ",
+      "rotulo": "ONB-P-07 — Módulo que ainda não foi liberado aparece?",
+      "situacao": "a confirmar",
+      "rfs": [
+        "RF-ONB-NOVIDADE-002"
+      ],
+      "ausente": false,
+      "detalhes": []
+    },
+    {
+      "chave": "PQ:ONB-P-08",
+      "tipo": "PQ",
+      "rotulo": "ONB-P-08 — Trocar de celular e restaurar o backup conta como instalação nova?",
+      "situacao": "a confirmar",
+      "rfs": [
+        "RF-ONB-REGISTRO-002"
+      ],
+      "ausente": false
+    },
+    {
+      "chave": "PQ:ONB-P-09",
+      "tipo": "PQ",
+      "rotulo": "ONB-P-09 — Dá para ver a apresentação de novo quando quiser?",
+      "situacao": "a confirmar",
+      "rfs": [
+        "RF-ONB-MODULOS-006"
+      ],
+      "ausente": false,
+      "detalhes": []
+    }
+  ],
+  "por_tipo": {
+    "MOD": {
+      "total": 1,
+      "aprovado": 0,
+      "em_revisao": 1,
+      "rascunho": 0,
+      "rejeitado": 0,
+      "rev_aprovado": 0
+    },
+    "PQ": {
+      "total": 9,
+      "aprovado": 0,
+      "em_revisao": 9,
+      "rascunho": 0,
+      "rejeitado": 0,
+      "rev_aprovado": 0
+    },
+    "RF": {
+      "total": 13,
+      "aprovado": 0,
+      "em_revisao": 13,
+      "rascunho": 0,
+      "rejeitado": 0,
+      "rev_aprovado": 0
+    },
+    "CAP": {
+      "total": 3,
+      "aprovado": 0,
+      "em_revisao": 3,
+      "rascunho": 0,
+      "rejeitado": 0,
+      "rev_aprovado": 0
+    },
+    "ART": {
+      "total": 2,
+      "aprovado": 1,
+      "em_revisao": 1,
+      "rascunho": 0,
+      "rejeitado": 0,
+      "rev_aprovado": 1
+    },
+    "CT": {
+      "total": 13,
+      "aprovado": 0,
+      "em_revisao": 13,
+      "rascunho": 0,
+      "rejeitado": 0,
+      "rev_aprovado": 0
+    },
+    "TELA": {
+      "total": 1,
+      "aprovado": 0,
+      "em_revisao": 1,
+      "rascunho": 0,
+      "rejeitado": 0,
+      "rev_aprovado": 0
+    },
+    "FLUXO": {
+      "total": 1,
+      "aprovado": 0,
+      "em_revisao": 1,
+      "rascunho": 0,
+      "rejeitado": 0,
+      "rev_aprovado": 0
+    },
+    "COMP": {
+      "total": 5,
+      "aprovado": 4,
+      "em_revisao": 1,
+      "rascunho": 0,
+      "rejeitado": 0,
+      "rev_aprovado": 4
+    },
+    "ADR": {
+      "total": 4,
+      "aprovado": 3,
+      "em_revisao": 1,
+      "rascunho": 0,
+      "rejeitado": 0,
+      "rev_aprovado": 3
+    }
+  },
+  "falhas_por_check": {
+    "Requisito aprovado": 13,
+    "Sem sugestão a confirmar": 5,
+    "Casos de teste com camada": 13,
+    "ADRs aprovados": 13,
+    "Telas aprovadas": 13,
+    "Componentes aprovados": 13
+  },
+  "pqs_abertas": [
+    {
+      "id": "ONB-P-01",
+      "titulo": "Em que momento a apresentação aparece: antes de entrar na conta ou depois?",
+      "sugestao": "Depois de entrar e de ter uma família, por cima do Início. A tela de introdução aprovada continua com um único botão, quem chega por convite não encontra nada no meio do caminho, e o app já sabe quais módulos estão disponíveis"
+    },
+    {
+      "id": "ONB-P-02",
+      "titulo": "Quem toca em \"Pular\" viu a apresentação?",
+      "sugestao": "Sim. Tudo o que estava por ver fica gravado como visto, e só uma novidade futura aparece"
+    },
+    {
+      "id": "ONB-P-03",
+      "titulo": "O registro é do aparelho ou da pessoa? Num tablet da família, quem entrar depois não vê",
+      "sugestao": "Do aparelho, como no pedido. Quem quiser rever abre pelo \"Sobre o app\""
+    },
+    {
+      "id": "ONB-P-04",
+      "titulo": "O que vê quem já usa o app no dia em que a apresentação for lançada?",
+      "sugestao": "A apresentação inteira, uma vez. O aparelho ainda não tem registro, então nada foi visto"
+    },
+    {
+      "id": "ONB-P-05",
+      "titulo": "O que conta como alteração de um módulo?",
+      "sugestao": "Só uma funcionalidade nova que a pessoa consegue usar, marcada por quem a entrega. Correção, ajuste visual e troca de texto não reabrem a apresentação"
+    },
+    {
+      "id": "ONB-P-06",
+      "titulo": "E quem ficou várias versões sem atualizar?",
+      "sugestao": "Uma página por módulo, com as novidades que não viu, no máximo as três mais recentes"
+    },
+    {
+      "id": "ONB-P-07",
+      "titulo": "Módulo que ainda não foi liberado aparece?",
+      "sugestao": "Não. A página dele aparece quando ele for liberado naquele aparelho, como módulo novo. Hoje isso vale para Tarefas e calendário"
+    },
+    {
+      "id": "ONB-P-08",
+      "titulo": "Trocar de celular e restaurar o backup conta como instalação nova?",
+      "sugestao": "Sim. O registro fica fora do backup, e a pessoa vê de novo no aparelho novo"
+    },
+    {
+      "id": "ONB-P-09",
+      "titulo": "Dá para ver a apresentação de novo quando quiser?",
+      "sugestao": "Sim, por um item \"Conhecer o app\" na tela Sobre o app. Essa tela é do módulo 01 e já está aprovada, então o item entra nela numa rodada própria"
+    }
+  ],
+  "adiadas": [],
+  "avisos": [],
+  "revisao_adiada": false,
+  "alterados_desde_decisao": [],
+  "telas_a_atualizar": [],
+  "resolvidos": {
+    "ART:catalogo-de-textos": "aprovado na rodada 2026-12-22-r11 de 07-inicio",
+    "COMP:Badge": "aprovado na rodada 2026-12-08-r02 de 06-landing-page",
+    "COMP:Button": "aprovado na rodada 2026-12-08-r02 de 06-landing-page",
+    "COMP:IconButton": "aprovado na rodada 2026-12-08-r02 de 06-landing-page",
+    "COMP:ProgressBar": "aprovado na rodada 2026-12-08-r02 de 06-landing-page",
+    "ADR:ADR-0032": "aprovado na rodada 2026-12-08-r02 de 06-landing-page",
+    "ADR:ADR-0038": "aprovado na rodada 2026-12-09-r02 de 03-saude-e-exercicios",
+    "ADR:ADR-0080": "aprovado na rodada 2026-12-16-r14 de 00-compartilhado"
+  }
+}

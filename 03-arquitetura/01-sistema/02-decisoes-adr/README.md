@@ -218,6 +218,7 @@ Criados pelo agente devops-qualidade; a seção "CI e testes" de cada componente
 | [ADR-0088](0088-agendas-externas-somente-leitura.md) | Agendas externas somente leitura: conta Google e link iCalendar | aprovado |
 | [ADR-0089](0089-lembretes-e-notificacoes-como-recurso-comum.md) | Lembretes e notificações como recurso comum (`servico-notificacoes`) | aprovado |
 | [ADR-0090](0090-estrelas-como-extrato-e-habitos-na-leitura.md) | Estrelas como extrato e hábitos calculados na leitura | aprovado |
+| [ADR-0091](0091-apresentacao-empacotada-e-registro-no-aparelho.md) | Apresentação empacotada no app, cenas nativas e registro no aparelho | proposto |
 
 ## Relações importantes entre ADRs
 
@@ -242,6 +243,7 @@ Criados pelo agente devops-qualidade; a seção "CI e testes" de cada componente
 | ADR-0088 (agendas externas) | ADR-0015 (login separado da conexão), ADR-0041 (cifra com KMS), ADR-0084 (dados do Google fora do MCP de membros até TAR-P-12) |
 | ADR-0089 (lembretes) | ADR-0012 (Firebase), ADR-0019 (eventos), ADR-0070 (preferências), ADR-0087 (só a próxima ocorrência é agendada) |
 | ADR-0090 (estrelas e hábitos) | ADR-0086 (mesmo serviço e transação), ADR-0087 (ocorrências), ADR-0042, ADR-0089 (o fim do cronômetro é notificação local) |
+| ADR-0091 (apresentação dos módulos) | **Complementa** ADR-0038 (preferência do aparelho, com local próprio no iPhone); ADR-0080 (blocos da marca), ADR-0031 e ADR-0032 (módulos), ADR-0042 (sem conexão), ADR-0066 (E2E passa pela apresentação) |
 | ADR-0034 (monorepo JS/TS) | **Complementa** ADR-0016 (Node 26.14.0, workspace) e ADR-0030 (organização de `codigo/`); base de ADR-0032 e ADR-0033 |
 | Notas de implementação (iteração 06) | ADR-0023 (prévia do convite buscada no cliente por `QRY-GetInvitePreview`), ADR-0025 e ADR-0029 (gerador de tokens, fontes e ícones ainda não implementados), ADR-0026 (nomes dos módulos de design system), ADR-0031 (XcodeGen, `verifyArchitecture` em vez de Konsist, contornos do Hilt/`compileSdk`), ADR-0032 (`@mfp/web-runtime`, `./Module`, runtime MF do shell, checagem por Vitest), ADR-0033 (Ajv + JSON Schema, idempotência por usuário), ADR-0034 (`lint` = checagem de arquitetura) receberam notas datadas sem mudar a decisão principal |
 
@@ -258,6 +260,6 @@ Criados pelo agente devops-qualidade; a seção "CI e testes" de cada componente
 
 ## Como adicionar
 
-1. Pegue o próximo número livre (hoje **ADR-0091**; o ADR-0083 foi recusado, DEC-933, e não se reaproveita; o ADR-0045 segue reservado, e os números ADR-0058 e ADR-0059 estão em uso ou reservados por outras frentes ainda não mescladas).
+1. Pegue o próximo número livre (hoje **ADR-0092**; o ADR-0083 foi recusado, DEC-933, e não se reaproveita; o ADR-0045 segue reservado, e os números ADR-0058 e ADR-0059 estão em uso ou reservados por outras frentes ainda não mescladas).
 2. Crie `NNNN-titulo-em-kebab.md` com o template e `status: proposto`.
 3. Inclua a linha neste índice e, se mudar a lista de decisões, em `03-arquitetura/README.md`.

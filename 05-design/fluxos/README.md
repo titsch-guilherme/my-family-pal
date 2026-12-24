@@ -50,6 +50,7 @@ O `ci-docs` roda `navigation_map.py verificar` e falha quando uma tela da lista 
 | [01. Atender um pedido de suporte](3-aprovado/backoffice/01-atender-suporte/README.md) | Backoffice |
 | [02. Corrigir o catálogo em lote](3-aprovado/backoffice/02-lote-do-catalogo/README.md) | Backoffice |
 | [03. Calibrar o uso do assistente](3-aprovado/backoffice/03-calibrar-assistente/README.md) | Backoffice |
+| [01. Apresentação e novidades](2-em-revisao/onboarding/01-apresentacao-e-novidades/README.md) | Onboarding |
 | Objetivos e progresso (sem fluxo ainda; só o esboço do [protótipo inicial](../_arquivo/0-prototipo-inicial/README.md)) | Saúde |
 | Assistente (sem fluxo ainda; telas em [`../telas/assistente-ia.md`](../telas/assistente-ia.md)) | Assistente |
 

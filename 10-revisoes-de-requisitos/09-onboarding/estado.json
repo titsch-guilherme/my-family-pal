@@ -1,0 +1,36 @@
+{
+  "modulo": "09-onboarding",
+  "atualizado": "2026-12-24T04:01:57",
+  "itens": {},
+  "rodadas": [
+    {
+      "rodada": "2026-12-24-r01",
+      "gerada_em": "2026-12-24T04:01:56",
+      "itens": 52,
+      "registrada_em": null
+    }
+  ],
+  "auditorias": [
+    {
+      "data": "2026-12-24",
+      "gerado_em": "2026-12-24T04:01:56",
+      "total_rf": 13,
+      "prontos": 0,
+      "percentual": 0.0,
+      "bloqueios": 18,
+      "arquivo": "2026-12-24-auditoria.html",
+      "aprovados": {
+        "MOD": 0,
+        "PQ": 0,
+        "RF": 0,
+        "CAP": 0,
+        "ART": 1,
+        "CT": 0,
+        "TELA": 0,
+        "FLUXO": 0,
+        "COMP": 4,
+        "ADR": 3
+      }
+    }
+  ]
+}

@@ -634,6 +634,19 @@ Requisitos aprovados em 2026-12-24 (rodada r03; 51 RFs, ADR-0086 a ADR-0090). A 
 | Agendas externas | `CAP-TAR-AGENDA`; ADR-0088 | `prod`: verificação de escopos pelo Google |
 | Destinos Tarefas e Calendário na navegação e widget no Início | `RF-APP-NAV-001`; módulo 07 | rodadas dos módulos 00 e 07 |
 
+### EP-29 — Módulo 09: onboarding
+
+Requisitos, ADR-0091 e protótipo propostos em 2026-12-24, à espera da primeira rodada.
+
+| Item | Origem | Bloqueado por |
+|---|---|---|
+| Aprovar requisitos, ADR e protótipo | `09-onboarding` | rodada r01 |
+| Textos no catálogo, em pt-BR e en-US | artefato `apresentacoes` | aprovação |
+| Função que decide o que mostrar e registro no aparelho, com a mesma tabela de casos nas três plataformas | `CAP-ONB-REGISTRO`, `CAP-ONB-NOVIDADE` | aprovação |
+| Componente ModuleScene e fluxo: web, Android e iPhone | `CAP-ONB-MODULOS` | aprovação |
+| Jornadas do Maestro e do Playwright tocam em "Pular" ao chegar ao Início | ADR-0091, item 7 | entra no mesmo PR de cada plataforma |
+| Item "Conhecer o app" na tela Sobre o app | `RF-ONB-MODULOS-006`; `RF-IDF-SOBRE-002` | ONB-P-09 e rodada do módulo 01 |
+
 ## Perguntas em aberto
 
 Todas consolidadas em [`perguntas-em-aberto.md`](perguntas-em-aberto.md). As que mais travam épicos: região (EP-01), Diretriz 4.8 (EP-04), regras de convite e família (EP-05/06), Bedrock e orçamento (EP-09), LGPD (EP-12).

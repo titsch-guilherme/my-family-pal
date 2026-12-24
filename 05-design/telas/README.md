@@ -19,6 +19,7 @@ telas/
 ├── alimentacao.md               índice das telas de alimentação (rascunho)
 ├── backoffice.md                índice das telas do backoffice (aprovadas)
 ├── inicio.md                    índice das telas do Início (módulo 07)
+├── onboarding.md                índice das telas do onboarding (módulo 09, em revisão)
 ├── _compartilhado/              runtime dos protótipos (_runtime/) e moldura (proto.css); não é design
 ├── 1-rascunho/<modulo>/<Tela>/  em elaboração
 ├── 2-em-revisao/<modulo>/<Tela>/ prontas para a revisão do responsável
@@ -37,6 +38,7 @@ O front matter do `README.md` de cada tela lista os componentes usados (`compone
 | Alimentação (cardápio, diário, receitas, alimentos) | [`alimentacao.md`](alimentacao.md) | 7 telas, em `1-rascunho` (2026-12-12) |
 | Backoffice v1 (painel da equipe, `web-admin-app`) | [`backoffice.md`](backoffice.md) | 9 telas, aprovadas na r02 do 05 (2026-12-13) |
 | Início (módulo 07) | [`inicio.md`](inicio.md) | 1 tela (Inicio), desenhada em 2026-12-14 (`DEC-310`) |
+| Onboarding (módulo 09) | [`onboarding.md`](onboarding.md) | 1 tela (ApresentacaoModulos), em `2-em-revisao` (2026-12-24) |
 
 ## Como abrir
 

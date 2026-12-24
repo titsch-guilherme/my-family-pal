@@ -58,6 +58,7 @@ Um RF com registro em [`06-qualidade/validacoes`](../06-qualidade/validacoes/REA
 | [`06-landing-page`](06-landing-page/README.md) | Landing page comercial (`my-family-pal.com`, pública, sem login; módulo aprovado na r01 de 2026-12-08, `conteudo-legal` em retrabalho) | página inicial, recursos, conteúdo legal (privacidade, termos, exclusão de conta), consentimento de cookies, idioma e região, lista de espera (modo de lançamento da landing), página não encontrada | VIS-FASE-0 |
 | [`07-inicio`](07-inicio/README.md) | Início (primeira tela e primeiro destino; sigla `INI`) | primeiros passos da família nova, resumo do dia (aviso que pede ação, próxima refeição, próximo treino, atalho do assistente) | VIS-FASE-0 |
 | [`08-tarefas-e-calendario`](08-tarefas-e-calendario/README.md) | Tarefas e calendário da família (sigla `TAR`; aprovado em 2026-12-24) | quadro de tarefas, rotinas, tarefas domésticas, caixa de tarefas, estrelas e recompensas, hábitos e cronômetro, calendário da família, agendas externas, lembretes | VIS-FASE-3 |
+| [`09-onboarding`](09-onboarding/README.md) | Onboarding (sigla `ONB`; proposto em 2026-12-24) | apresentação animada dos módulos na primeira instalação, novidades depois de uma atualização, registro no aparelho do que foi visto | VIS-FASE-0 |
 
 ## Módulos futuros planejados
 
