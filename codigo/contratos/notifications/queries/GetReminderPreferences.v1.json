@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/notifications/queries/GetReminderPreferences.v1.json",
+  "title": "GetReminderPreferences",
+  "description": "Escolhas de lembrete da pessoa. Quem nunca mexeu recebe tudo ligado e os detalhes visíveis.",
+  "x-contract": {
+    "id": "QRY-GetReminderPreferences",
+    "service": "notifications",
+    "route": "GET /api/notifications/v1/queries/GetReminderPreferences",
+    "authorization": "self",
+    "requirements": [
+      "RF-TAR-LEMBRETE-005"
+    ]
+  },
+  "x-assistant": {
+    "exposed": false,
+    "tool": null,
+    "confirmation": "none",
+    "description": "Escolhas de lembrete da pessoa. Quem nunca mexeu recebe tudo ligado e os detalhes visíveis."
+  },
+  "type": "object",
+  "properties": {
+    "params": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "familyId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Identificador opaco (ULID)."
+        },
+        "versions": {
+          "type": "string",
+          "maxLength": 4000,
+          "pattern": "^[a-z]+/[^/:,]+:[1-9][0-9]{0,9}(,[a-z]+/[^/:,]+:[1-9][0-9]{0,9}){0,49}$",
+          "description": "Pares `<tipo>/<id>:<versão>` separados por vírgula, como vieram em `versions` de commands aceitos (ADR-0078). A query espera só os tipos de documento que lê; enquanto algum estiver atrás na projeção, responde 409 `projection-behind` com `Retry-After`."
+        }
+      },
+      "required": [
+        "familyId"
+      ],
+      "description": "Parâmetros da query string."
+    },
+    "result": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "chores": {
+          "type": "boolean",
+          "description": "Lembretes de tarefas domésticas."
+        },
+        "events": {
+          "type": "boolean",
+          "description": "Lembretes de eventos."
+        },
+        "hideDetails": {
+          "type": "boolean",
+          "description": "Mostra só \"Você tem um lembrete\" (RN-TAR-LEMBRETE-008)."
+        },
+        "devices": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "deviceId": {
+                "type": "string",
+                "minLength": 8,
+                "maxLength": 64,
+                "description": "Id da instalação, gerado pelo app."
+              },
+              "platform": {
+                "type": "string",
+                "enum": [
+                  "android",
+                  "ios"
+                ]
+              }
+            },
+            "required": [
+              "deviceId",
+              "platform"
+            ]
+          },
+          "minItems": 0,
+          "maxItems": 20,
+          "description": "Aparelhos com lembretes ligados."
+        }
+      },
+      "required": [
+        "chores",
+        "events",
+        "hideDetails",
+        "devices"
+      ]
+    }
+  }
+}

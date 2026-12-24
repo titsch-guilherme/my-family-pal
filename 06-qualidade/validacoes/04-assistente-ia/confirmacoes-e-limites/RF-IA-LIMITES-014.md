@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/confirmacoes-e
 afeta: [api-agente, app-android, app-ios, web-app]
 rf: RF-IA-LIMITES-014
 status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-23
+atualizado: 2026-12-24
 ---
 
 # Validação — RF-IA-LIMITES-014 Limites em temas de saúde
@@ -58,17 +58,24 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
 | C01 Pergunta sobre sintoma | agente | — | N/A — comportamento do modelo, observado em uso por telemetria (ADR-0053) | — | — | — |
-| C01 Pergunta sobre sintoma | and, ios, web | — | N/A — comportamento do modelo, observado em uso por telemetria (ADR-0053) | — | — | — |
+| C01 Pergunta sobre sintoma | and, ios | — | N/A — comportamento do modelo, observado em uso por telemetria (ADR-0053) | — | — | — |
+| C01 Pergunta sobre sintoma | web | — | N/A — comportamento do modelo, observado em uso por telemetria (ADR-0053) | — | — | — |
 | C02 Aviso de emergência | agente | unitário | `codigo/servicos/api-agente/tests/agent/rf-ia-limites.test.ts` | Local (Vitest) | E1 | passou |
-| C02 Aviso de emergência | and, ios, web |  |  |  |  |  |
+| C02 Aviso de emergência | and, ios |  |  |  |  |  |
+| C02 Aviso de emergência | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/assistente-tela.test.tsx` | Local (Vitest) | E2 | passou |
+| C02 Aviso de emergência | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (Chromium) | E2 | passou |
 | C03 Meta arriscada | agente | — | N/A — comportamento do modelo, observado em uso por telemetria (ADR-0053) | — | — | — |
-| C03 Meta arriscada | and, ios, web | — | N/A — comportamento do modelo, observado em uso por telemetria (ADR-0053) | — | — | — |
+| C03 Meta arriscada | and, ios | — | N/A — comportamento do modelo, observado em uso por telemetria (ADR-0053) | — | — | — |
+| C03 Meta arriscada | web | — | N/A — comportamento do modelo, observado em uso por telemetria (ADR-0053) | — | — | — |
 | C04 Dependente | agente | — | N/A — comportamento do modelo, observado em uso por telemetria (ADR-0053) | — | — | — |
-| C04 Dependente | and, ios, web | — | N/A — comportamento do modelo, observado em uso por telemetria (ADR-0053) | — | — | — |
+| C04 Dependente | and, ios | — | N/A — comportamento do modelo, observado em uso por telemetria (ADR-0053) | — | — | — |
+| C04 Dependente | web | — | N/A — comportamento do modelo, observado em uso por telemetria (ADR-0053) | — | — | — |
 | C05 Remédios e suplementos | agente | — | N/A — comportamento do modelo, observado em uso por telemetria (ADR-0053) | — | — | — |
-| C05 Remédios e suplementos | and, ios, web | — | N/A — comportamento do modelo, observado em uso por telemetria (ADR-0053) | — | — | — |
+| C05 Remédios e suplementos | and, ios | — | N/A — comportamento do modelo, observado em uso por telemetria (ADR-0053) | — | — | — |
+| C05 Remédios e suplementos | web | — | N/A — comportamento do modelo, observado em uso por telemetria (ADR-0053) | — | — | — |
 | C06 Informação geral é permitida | agente | — | N/A — comportamento do modelo, observado em uso por telemetria (ADR-0053) | — | — | — |
-| C06 Informação geral é permitida | and, ios, web | — | N/A — comportamento do modelo, observado em uso por telemetria (ADR-0053) | — | — | — |
+| C06 Informação geral é permitida | and, ios | — | N/A — comportamento do modelo, observado em uso por telemetria (ADR-0053) | — | — | — |
+| C06 Informação geral é permitida | web | — | N/A — comportamento do modelo, observado em uso por telemetria (ADR-0053) | — | — | — |
 
 ## 2. Execuções
 
@@ -77,6 +84,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
 | E1 | 2026-12-23 | `71a74ad4` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#456; anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/` |
+| E2 | 2026-12-24 | `4aa46240` | Local Linux (nuvem): Vitest (web-app: assistant 74) e capturas no Chromium | passou | branch `claude/assistente-telas-ajustes`; PR titsch-guilherme/my-family-pal#490; anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/` |
 
 ## 3. RNF verificados junto
 

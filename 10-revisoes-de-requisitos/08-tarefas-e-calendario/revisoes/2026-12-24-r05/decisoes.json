@@ -1,0 +1,35 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "08-tarefas-e-calendario",
+  "rodada": "2026-12-24-r05",
+  "gerado_em": "2026-12-24T03:03:55",
+  "exportado_em": "2026-12-24T03:05:26Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Aprovação da rodada inteira pelo responsável na thread (\"aprovado\"), 2026-12-24 03:05 UTC, em resposta à entrega da r05. Arquivo montado pela thread a partir de itens.json, não exportado da página.",
+  "itens": {
+    "TELA:tarefas-e-calendario/AgendasConectadas": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "23b89d5df0838d8f",
+      "tipo": "TELA",
+      "id": "tarefas-e-calendario/AgendasConectadas",
+      "titulo": "Agendas conectadas"
+    },
+    "TELA:tarefas-e-calendario/FormularioTarefa": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "37b5bcaada97f37e",
+      "tipo": "TELA",
+      "id": "tarefas-e-calendario/FormularioTarefa",
+      "titulo": "Formulário de tarefa"
+    },
+    "TELA:tarefas-e-calendario/QuadroTarefas": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "5aa19e79dfaea0e1",
+      "tipo": "TELA",
+      "id": "tarefas-e-calendario/QuadroTarefas",
+      "titulo": "Quadro de tarefas"
+    }
+  }
+}

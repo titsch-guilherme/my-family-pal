@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/planner/events/TaskOccurrenceReopened.v1.json",
+  "title": "TaskOccurrenceReopened",
+  "description": "Ocorrência desmarcada. Schema do campo `data` do envelope.",
+  "x-contract": {
+    "id": "EVT-TaskOccurrenceReopened",
+    "service": "planner",
+    "type": "mfp.planner.TaskOccurrenceReopened.v1",
+    "envelope": "CloudEvents 1.0 (03-arquitetura/01-sistema/03-cqrs-e-eventos, seção 4)",
+    "consumers": [
+      "projeções"
+    ],
+    "requirements": [
+      "RF-TAR-QUADRO-005"
+    ]
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "occurrenceKey": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200,
+      "description": "Chave opaca da ocorrência, como veio na leitura (ADR-0087)."
+    }
+  },
+  "required": [
+    "occurrenceKey"
+  ]
+}

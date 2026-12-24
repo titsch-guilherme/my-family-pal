@@ -12,6 +12,8 @@ const LABELS: Readonly<Record<ModuleId, () => string>> = {
   workouts: () => t.nav.workouts,
   goals: () => t.nav.goals,
   assistant: () => t.nav.assistant,
+  // Never named on screen: the tour that does not load simply does not open.
+  onboarding: () => t.nav.home,
 };
 
 export const moduleLabel = (id: ModuleId): string => LABELS[id]();
