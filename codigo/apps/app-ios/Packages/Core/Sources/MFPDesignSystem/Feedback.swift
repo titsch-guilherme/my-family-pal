@@ -634,11 +634,19 @@ private struct MfpSnackbarPlacement: ViewModifier {
     }
     private var offset: CGSize {
         guard let window, host.frame != .zero else { return .zero }
+        return MfpSnackbarPlacement.offset(window: window, host: host.frame, safeBottom: host.safeBottom,
+                                           docks: docks?.height ?? 0, bottom: bottom)
+    }
+
+    /// How far to move the snackbar so it sits in the window's center and, with `bottom`, that far above the window's
+    /// bottom edge (DEC-751). `window` and `host` are global frames; `host` is the screen the snackbar is drawn over,
+    /// whose bottom, less `safeBottom`, the `docks` and the 12 pt below the card, is where the card starts.
+    /// The result never moves the card down, so the docks stay uncovered.
+    static func offset(window: CGRect, host: CGRect, safeBottom: CGFloat, docks: CGFloat, bottom: CGFloat?) -> CGSize {
         // Both frames are global, so their difference holds wherever the window sits on the screen.
-        let dx = window.midX - host.frame.midX
+        let dx = window.midX - host.midX
         guard let bottom else { return CGSize(width: dx, height: 0) }
-        // Where the card's bottom edge sits before the lift: the screen's bottom, less its safe area, the docks and the 12 pt.
-        let cardBottom = host.frame.maxY - host.safeBottom - (docks?.height ?? 0) - MfpSpace.s3
+        let cardBottom = host.maxY - safeBottom - docks - MfpSpace.s3
         return CGSize(width: dx, height: min(0, (window.maxY - bottom) - cardBottom))
     }
 }
