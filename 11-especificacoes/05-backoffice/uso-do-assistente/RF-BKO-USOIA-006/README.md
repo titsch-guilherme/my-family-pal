@@ -4,7 +4,7 @@ status: gerado
 rf: RF-BKO-USOIA-006
 deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/uso-do-assistente]
 afeta: [web-admin-app]
-atualizado: 2026-12-23
+atualizado: 2026-12-24
 ---
 
 # RF-BKO-USOIA-006 — Histórico das mudanças de parâmetro e volta ao valor anterior

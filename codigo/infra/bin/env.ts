@@ -130,6 +130,8 @@ stack('svc-identidade-familia', 'service', 'servico-identidade-familia', 'person
     userPool: identity.userPool,
     webAppClient: identity.clients['web-app'],
     managedLoginDomain: identity.domainUrl,
+    devices: { android: identity.clients.android, ios: identity.clients.ios, web: identity.clients['web-app'] },
+    management: managementAccess,
   }),
 );
 const saudeData = stack('svc-saude-data', 'data', 'servico-saude', 'sensitive-health', (id) =>
@@ -146,6 +148,7 @@ stack('svc-saude', 'service', 'servico-saude', 'sensitive-health', (id) =>
     authorizer: api.authorizer,
     version,
     alarms: observability.alarms,
+    management: managementAccess,
   }),
 );
 

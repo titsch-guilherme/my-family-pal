@@ -226,3 +226,4 @@ O índice completo de DECs e ADRs está em [`08-governanca/decisoes-vigentes.md`
 | — | 2026-12-23 | "No cardápio" de um alimento e Fechar dos avisos do cardápio (módulo 02) | [log](logs/2026-12-23-no-cardapio-da-alimentacao.md) | ativo |
 | — | 2026-12-24 | Módulo de onboarding: requisitos, ADR-0091 e protótipo animado (módulo 09) | [log](logs/2026-12-24-modulo-de-onboarding.md) | ativo |
 | — | 2026-12-24 | API de gestão por módulo (módulo 05): receitas de uma família pelos operadores | [log](logs/2026-12-24-backoffice-api-de-gestao.md) | ativo |
+| — | 2026-12-24 | Busca e fichas do backoffice (módulo 05): consultas de gestão na identidade, último acesso e telas | [log](logs/2026-12-24-backoffice-busca-e-fichas.md) | ativo |

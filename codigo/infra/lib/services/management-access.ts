@@ -104,3 +104,17 @@ export const managementFunctions = (scope: Stack, fn: ServiceFunctionFactory, ma
   }
   managementRoutes(management, slug, { command, query });
 };
+
+/** The management queries of a service that only read its projections: `dist/admin-query` of its query side, with the routes. */
+export const managementQuery = (
+  scope: Stack,
+  fn: ServiceFunctionFactory,
+  management: ManagementAccess,
+  { service, slug, readTable, pseudonym }: { readonly service: string; readonly slug: string; readonly readTable: dynamodb.ITableV2; readonly pseudonym: PseudonymSecretAccess },
+): void => {
+  const query = fn('AdminQuery', serviceDist(service, 'query-side', 'admin-query'), 'index.handler', { TABLE_NAME: readTable.tableName, ...pseudonym.variables, ...managementVariables(scope, management) });
+  readTable.grantReadData(query);
+  pseudonym.grantRead(query);
+  grantManagement(query, 'query', management);
+  managementRoutes(management, slug, { query });
+};
