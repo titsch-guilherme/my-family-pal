@@ -7,7 +7,8 @@
 .admin-usage__facts { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 16px; margin: var(--mfp-space-2) 0 0; font: 400 14px/1.45 var(--mfp-font-sans); }
 .admin-usage__facts dt { color: var(--mfp-text-secondary); }
 .admin-usage__facts dd { margin: 0; }
-.admin-usage__facts--in-force { grid-template-columns: fit-content(50%) minmax(0, 1fr); margin-top: var(--mfp-space-3); }
+.admin-usage__facts--in-force { grid-template-columns: fit-content(50%) minmax(0, 1fr); }
+.admin-usage__facts--in-force, .admin-usage__about + .admin-usage__facts, .admin-usage__month + .admin-usage__facts { margin-top: var(--mfp-space-3); }
 .admin-usage__fact { display: contents; }
 .admin-usage__note { margin: var(--mfp-space-3) 0 0; }
 .admin-usage__filter { overflow-x: auto; }
