@@ -3,10 +3,11 @@ name: "[RF-ALI-DIARIO-001][RF-ALI-DIARIO-002][RF-ALI-DIARIO-003][RF-ALI-DIARIO-0
 tags:
   - 02-alimentacao
   - and
+  - ios
 onFlowComplete:
   - runScript: ../../scripts/limpeza.js
 ---
-# Jornada 03 — O diário alimentar (módulo 02, Android). Caixa preta contra dev (ADR-0066): uma conta de teste vazia, sem
+# Jornada 03 — O diário alimentar (módulo 02, Android e iPhone). Caixa preta contra dev (ADR-0066): uma conta de teste vazia, sem
 # meta, cria a família, anda pelos dias do diário, registra alimentos do catálogo base (USDA, em inglês) e calorias
 # rápidas, altera, move e remove itens, marca um favorito, copia uma refeição de ontem e lê os nutrientes do dia. Nada é
 # simulado. Porte da jornada web 02/03.
@@ -324,9 +325,10 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Descrição.*"
     timeout: 15000
-- tapOn:
-    text: "Descrição.*"
-    index: 1
+- runFlow:
+    file: ../../subflows/tocar-campo.yaml
+    env:
+      CAMPO: "Descrição.*"
 - inputText: "Café na padaria"
 - runFlow: ../../subflows/fechar-teclado.yaml
 - runFlow:
