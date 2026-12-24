@@ -61,6 +61,9 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 Excluir a repetição | tar | unitário | `codigo/servicos/servicos-cqrs/servico-tarefas-e-calendario/command-side/tests/rf-tar-quadro-editar.test.ts` | Local (Vitest) | E1 | passou |
 | C02 Excluir tudo | tar | unitário | `codigo/servicos/servicos-cqrs/servico-tarefas-e-calendario/command-side/tests/rf-tar-quadro-editar.test.ts` | Local (Vitest) | E1 | passou |
 | C03 Cancelar | tar | unitário | `codigo/servicos/servicos-cqrs/servico-tarefas-e-calendario/command-side/tests/rf-tar-quadro-editar.test.ts` | Local (Vitest) | E1 | passou |
+| C01 Excluir a repetição | web | mockado | `codigo/apps/web-app/modules/tasks/tests/rf-tar-quadro-008.test.tsx` | Local (Vitest) | E2 | passou |
+| C02 Excluir tudo | web | mockado | `codigo/apps/web-app/modules/tasks/tests/rf-tar-quadro-008.test.tsx` | Local (Vitest) | E2 | passou |
+| C03 Cancelar | web | mockado | `codigo/apps/web-app/modules/tasks/tests/rf-tar-quadro-008.test.tsx` | Local (Vitest) | E2 | passou |
 
 ## 2. Execuções
 
@@ -69,6 +72,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
 | E1 | 2026-12-24 | `dac6d258f` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#557; anexos em `06-qualidade/auditorias-de-desenvolvimento/08-tarefas-e-calendario/_local/` |
+| E2 | 2026-12-24 | `8a3ca8a311` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#PRNUM; anexos em `06-qualidade/auditorias-de-desenvolvimento/08-tarefas-e-calendario/_local/` |
 
 ## 3. RNF verificados junto
 
