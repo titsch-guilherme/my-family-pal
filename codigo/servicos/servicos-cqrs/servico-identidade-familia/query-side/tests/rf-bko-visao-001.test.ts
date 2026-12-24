@@ -85,6 +85,13 @@ describe('[RF-BKO-VISAO-001] search of accounts', () => {
     expect(seen).toEqual(users.map((u) => u.userId).reverse());
   });
 
+  it('C02 does not take the date of joining the family for the creation of an account projected before it existed', async () => {
+    const { h, search } = await setup();
+    const { createdAt: _createdAt, ...old } = h.views.users.get(PEOPLE.marina.userId) as UserView;
+    h.views.users.set(PEOPLE.marina.userId, old);
+    expect((await search({ term: 'marina@example.test' })).items).toMatchObject([{ id: PEOPLE.marina.userId, createdAt: null }]);
+  });
+
   it('filters by status', async () => {
     const blocked = person(1, { block: { since: '2026-12-01T00:00:00.000Z', by: 'OP-1', reasonCategory: 'abuse' } });
     const search = createAdminSearch({ listAccounts: async () => ({ families: [], users: [blocked, person(2)], accesses: [] }) });
