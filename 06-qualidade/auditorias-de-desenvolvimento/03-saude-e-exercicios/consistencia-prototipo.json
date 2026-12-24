@@ -1,8 +1,8 @@
 {
   "modulo": "03-saude-e-exercicios",
-  "sha": "c041d3d9d",
-  "base": "3c837c7cf2b81881a64d399fab4f79f6c7b3c847",
-  "gerado_em": "2026-12-24T19:53:44",
+  "sha": "631f16a72",
+  "base": "origin/main",
+  "gerado_em": "2026-12-24T20:46:11",
   "telas": {
     "AvaliacaoCorporal": {
       "hash": "4d0d00242650475b",
@@ -145,32 +145,7 @@
           "estados_diferentes": 0
         }
       },
-      "mudou": {
-        "treinoEmAndamento": [
-          "compact",
-          "medium",
-          "expanded",
-          "large"
-        ],
-        "treinoDescanso": [
-          "compact",
-          "medium",
-          "expanded",
-          "large"
-        ],
-        "treinoPausado": [
-          "compact",
-          "medium",
-          "large",
-          "expanded"
-        ],
-        "treinoDoTheo": [
-          "compact",
-          "medium",
-          "expanded",
-          "large"
-        ]
-      }
+      "mudou": {}
     },
     "Progresso": {
       "hash": "35fa431d143251b0",
@@ -207,7 +182,7 @@
       "mudou": {}
     },
     "ResumoTreino": {
-      "hash": "671a3264c88fb814",
+      "hash": "d51c2d68b8474ca1",
       "por_tamanho": {
         "compact": {
           "nav": "sem",
@@ -228,14 +203,14 @@
           "paineis": 2,
           "grade": 4,
           "dock": "fim",
-          "estados_diferentes": 1
+          "estados_diferentes": 2
         },
         "large": {
           "nav": "gaveta",
           "paineis": 2,
           "grade": 4,
           "dock": "fim",
-          "estados_diferentes": 1
+          "estados_diferentes": 2
         }
       },
       "mudou": {}
@@ -299,30 +274,7 @@
       ],
       "telas_sem_mudanca": [
         "BibliotecaExercicios",
-        "ResumoTreino",
-        "TreinosPlano"
-      ]
-    },
-    "Objetivos": {
-      "rfs": [
-        "RF-SAU-EXECUCAO-015",
-        "RF-SAU-OBJETIVO-001",
-        "RF-SAU-OBJETIVO-002",
-        "RF-SAU-OBJETIVO-004",
-        "RF-SAU-OBJETIVO-005",
-        "RF-SAU-OBJETIVO-006",
-        "RF-SAU-OBJETIVO-007",
-        "RF-SAU-PROGRESSO-009"
-      ],
-      "capacidades": [
-        "execucao-de-treino",
-        "objetivos",
-        "progresso"
-      ],
-      "telas_sem_mudanca": [
-        "AvaliacaoCorporal",
-        "BibliotecaExercicios",
-        "Progresso",
+        "Objetivos",
         "ResumoTreino",
         "TreinosPlano"
       ]
@@ -417,8 +369,8 @@
   "aceitos": [],
   "resumo": {
     "telas": 7,
-    "celulas": 528,
-    "telas_mudadas": 2,
+    "celulas": 544,
+    "telas_mudadas": 1,
     "bloqueios": 0,
     "conferir": 4,
     "aceitos": 0
