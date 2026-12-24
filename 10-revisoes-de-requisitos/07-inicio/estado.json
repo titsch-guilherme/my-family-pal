@@ -1,6 +1,6 @@
 {
   "modulo": "07-inicio",
-  "atualizado": "2026-12-24T01:16:27",
+  "atualizado": "2026-12-24T01:48:55",
   "itens": {
     "MOD:07-inicio": {
       "tipo": "MOD",
@@ -965,12 +965,26 @@
           "revisor": "Guilherme",
           "decisao": "aprovado",
           "classe": "mecanica",
+          "regra": "DEC-003: valem a regra (RN-ALI-CARDAPIO-015) e a tela aprovadas",
+          "divergencias": [
+            "DIV-1186"
+          ],
+          "hash": "9be5f238fc9064d7",
+          "hash_anterior": "0d890cc4b6c79b60",
+          "feedback": "correção mecânica (DEC-003: valem a regra (RN-ALI-CARDAPIO-015) e a tela aprovadas); DIV-1186"
+        },
+        {
+          "rodada": "2026-12-22-r11",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
           "regra": "DEC-003: o texto segue o requisito e o componente aprovados",
           "divergencias": [
             "DIV-502"
           ],
-          "hash": "991a40968eeb511b",
-          "hash_anterior": "0d890cc4b6c79b60",
+          "hash": "68573da81bd0b3ab",
+          "hash_anterior": "9be5f238fc9064d7",
           "feedback": "correção mecânica (DEC-003: o texto segue o requisito e o componente aprovados); DIV-502"
         }
       ],
@@ -979,7 +993,7 @@
       "data": "2026-12-23",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "991a40968eeb511b"
+      "hash": "68573da81bd0b3ab"
     },
     "CT:RF-INI-ATALHO-001": {
       "tipo": "CT",

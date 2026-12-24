@@ -3,7 +3,7 @@ id: CODIGO-SERVICOS-API-AGENTE
 status: proposto
 deriva_de: [04-componentes/api-agente, ADR-0030, ADR-0033, ADR-0007]
 afeta: [api-agente]
-atualizado: 2026-12-23
+atualizado: 2026-12-24
 ---
 
 # api-agente
@@ -58,7 +58,7 @@ pnpm --filter @mfp/api-agente dev                 # http://localhost:4000/agent/
 | `MODEL_ID` | Perfil de inferência `us.…`; outro valor impede o serviço de subir. Vazio: assistente indisponível |
 | `MODEL_PRICES` | US$ por milhão de tokens: entrada, saída, leitura e escrita de cache. Obrigatória com um modelo |
 | `MODEL_FIELDS` | JSON com opções próprias do modelo (quanto ele raciocina, por exemplo) |
-| `GUARDRAIL_ID`, `GUARDRAIL_VERSION` | Filtro de conteúdo. Obrigatório com um modelo fora do ambiente local |
+| `GUARDRAIL_ID`, `GUARDRAIL_VERSION` | Filtro de conteúdo: lê o pedido atual e a resposta, não o histórico. Obrigatório com um modelo fora do ambiente local |
 | `TURN_TOOL_CALLS`, `TURN_MODEL_CALLS`, `TURN_DURATION_MS`, `TURN_INPUT_TOKENS`, `TURN_OUTPUT_TOKENS` | Limites de um pedido (ADR-0063). Padrão: 8, 6, 60000, 40000, 1000 |
 | `REQUESTS_PER_MINUTE`, `REQUESTS_PER_DAY` | Cota por pessoa (`RNF-AGENTE-CUSTOS-002`). Padrão: 10, 200 |
 | `FAMILY_MONTHLY_USD` | Teto mensal da família (`RNF-CUSTOS-006`). Padrão: 3 |
