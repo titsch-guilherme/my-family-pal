@@ -7,8 +7,8 @@
 //   RF-SAU-TREINO-010   · C02 Exemplos de estrutura; C03 ciclo de <tamanho> dias (the outline, with 5 and 10 days; the
 //                         8 days of "A B C folga A B C folga" are in journey 10)
 //   RF-SAU-EXECUCAO-001 · C02 Iniciar outro treino
-//   RF-SAU-TREINO-007   · C02 Sessão com ajustes
-// The workouts that "Adicionar treino" creates only enter the cycle when chosen again (DIV-223); each is chosen here.
+//   RF-SAU-TREINO-007   · C02 Sessão com ajustes; C04 Registro rápido sem a execução; C05 Registro rápido de um dia
+//                         anterior
 import { expect, openSignIn, signInWithPassword, test, tick } from '../../support/journey.mjs';
 
 const nav = (page) => page.getByRole('navigation', { name: 'Navegação principal' });
@@ -16,10 +16,9 @@ const main = (page) => page.getByRole('main');
 const dialog = (page) => page.locator('[role="dialog"], [role="alertdialog"]');
 const search = (page) => page.getByRole('searchbox', { name: 'Buscar exercício' });
 const workouts = (page) => page.getByRole('list', { name: 'Treinos' }).getByRole('link');
-const others = (page) => page.getByRole('list', { name: 'Outros treinos' }).getByRole('link');
-const days = (page) => page.getByRole('list', { name: 'Dias do plano' }).getByRole('listitem');
+const days = (page) => page.getByRole('list', { name: 'Dias do plano de treino' }).getByRole('listitem');
 const dayExercises = (page) => page.getByRole('list', { name: 'Exercícios do dia' }).getByRole('listitem');
-const plan = (page) => page.getByRole('region', { name: 'Plano ativo' });
+const plan = (page) => page.getByRole('region', { name: 'Plano de treino ativo' });
 const title = (page, name) => page.getByRole('heading', { name, level: 1 });
 const SETTLED = { timeout: 20_000 };
 const WORKOUTS = [['Treino A', 'Agachamento livre'], ['Treino B', 'Supino reto com barra'], ['Treino C', 'Remada curvada com barra'], ['Treino D', 'Pullover com halter'], ['Treino E', 'Levantamento terra']];
@@ -43,10 +42,20 @@ const append = async (page, positions) => {
     if (position === 'Folga') await page.getByRole('button', { name: 'Adicionar folga' }).click();
     else {
       await page.getByRole('button', { name: 'Adicionar treino' }).click();
+      await dialog(page).getByRole('button', { name: 'Usar um treino que já existe' }).click();
       await dialog(page).getByRole('button', { name: new RegExp(`^${position} `) }).click();
     }
     await expect(days(page)).toHaveCount(count + 1, SETTLED);
   }
+};
+
+/** Opens "Registrar treino feito" from the actions of the workout at a position of the cycle. */
+const openLog = async (page, index, workout) => {
+  await days(page).nth(index).getByRole('link').click();
+  await expect(page.getByRole('region', { name: 'Detalhe do dia' }).getByRole('heading', { name: workout })).toBeVisible();
+  await page.getByRole('button', { name: 'Ações do treino' }).click();
+  await dialog(page).getByRole('button', { name: /^Registrar como feito/ }).click();
+  return page.getByRole('dialog', { name: 'Registrar treino feito' });
 };
 
 test('[RF-SAU-TREINO-010][RF-SAU-EXECUCAO-001][RF-SAU-TREINO-007] 11 ciclos e sessão fora de ordem', async ({ page, env, accounts }) => {
@@ -62,24 +71,28 @@ test('[RF-SAU-TREINO-010][RF-SAU-EXECUCAO-001][RF-SAU-TREINO-007] 11 ciclos e se
     await expect(page).toHaveURL(/\/home$/);
     await page.getByRole('region', { name: 'Consentimento de cookies' }).getByRole('button', { name: 'Recusar' }).click();
     await nav(page).getByRole('link', { name: 'Saúde', exact: true }).click();
-    await page.getByRole('link', { name: 'Novo treino' }).click();
+    await page.getByRole('button', { name: 'Novo treino' }).click();
+    await dialog(page).getByRole('button', { name: 'Escolher exercícios' }).click();
     await buildWorkout(page, ...WORKOUTS[0]);
     await expect(workouts(page).filter({ hasText: 'Treino A' })).toBeVisible(SETTLED);
-    await page.getByRole('button', { name: 'Criar plano' }).click();
+    await page.getByRole('button', { name: 'Criar plano de treino' }).click();
     await expect(dialog(page).getByRole('radio', { name: 'Por estrutura' })).toBeChecked();
     await dialog(page).getByRole('textbox', { name: 'Nome' }).fill('Cinco treinos');
     await dialog(page).getByRole('button', { name: 'Salvar' }).click();
     await expect(plan(page)).toContainText('próximo: Dia 1, Treino A', SETTLED);
     for (const [name, exercise] of WORKOUTS.slice(1)) {
       await page.getByRole('button', { name: 'Adicionar treino' }).click();
-      await dialog(page).getByRole('link', { name: 'Novo treino' }).click();
+      // It enters the end of the cycle by itself (TREINO-003 C06).
+      const count = await days(page).count();
+      await expect(dialog(page).getByText(`Entra no fim do plano de treino, como Dia ${count + 1}.`)).toBeVisible();
+      await dialog(page).getByRole('button', { name: 'Escolher exercícios' }).click();
       await buildWorkout(page, name, exercise);
-      await expect(others(page).filter({ hasText: name })).toBeVisible(SETTLED);
+      await nav(page).getByRole('link', { name: 'Treinos', exact: true }).click();
+      await expect(days(page)).toHaveCount(count + 1, SETTLED);
     }
   });
 
   await test.step('o ciclo "A B C D E": cinco posições, cinco treinos e nenhuma folga (TREINO-010 C02 e C03)', async () => {
-    await append(page, ['Treino B', 'Treino C', 'Treino D', 'Treino E']);
     await expect(plan(page)).toContainText('Por estrutura · Ciclo de 5 dias · 5 treinos, 0 folgas · próximo: Dia 1, Treino A');
     expect(await cycle(page)).toEqual(['Treino A', 'Treino B', 'Treino C', 'Treino D', 'Treino E']);
   });
@@ -128,5 +141,35 @@ test('[RF-SAU-TREINO-010][RF-SAU-EXECUCAO-001][RF-SAU-TREINO-007] 11 ciclos e se
     await last.getByRole('link', { name: 'Ver histórico' }).click();
     await expect(page.getByRole('list', { name: 'Sessões' }).getByRole('listitem')).toHaveCount(1);
     await expect(page.getByRole('list', { name: 'Sessões' }).getByRole('listitem').first()).toContainText('65 × 12');
+  });
+
+  await test.step('"Registrar como feito" no Dia 4: sem execução, o dia conta como feito hoje e o próximo pula a folga (TREINO-007 C04)', async () => {
+    await nav(page).getByRole('link', { name: 'Saúde', exact: true }).click();
+    await expect(plan(page)).toContainText('próximo: Dia 4, Treino D', SETTLED);
+    const log = await openLog(page, 3, 'Treino D');
+    await expect(log.getByText('Treino D · sem as séries. O Dia 4 conta como feito, e o próximo passa a ser o Dia 6.')).toBeVisible();
+    await expect(log.getByRole('button', { name: /^Data/ })).toContainText('Hoje');
+    await expect(log.getByLabel('Hora')).toHaveValue(/^\d{2}:\d{2}$/);
+    await expect(log.getByLabel('Duração')).toHaveValue(/^\d+$/);
+    await log.getByRole('button', { name: 'Registrar', exact: true }).click();
+    await expect(page.getByText('Treino D registrado hoje. O próximo é o Dia 6.')).toBeVisible();
+    await nav(page).getByRole('link', { name: 'Saúde', exact: true }).click();
+    await expect(plan(page)).toContainText('próximo: Dia 6, Treino A', SETTLED);
+    await expect(days(page).nth(3)).toContainText('hoje', SETTLED);
+  });
+
+  await test.step('o Dia 6 registrado para ontem às 18:00: o dia mostra "ontem" (TREINO-007 C05)', async () => {
+    const log = await openLog(page, 5, 'Treino A');
+    await log.getByRole('button', { name: /^Data/ }).click();
+    const calendar = page.getByRole('dialog', { name: 'Data' });
+    await expect(calendar.getByText('Até hoje e no máximo 30 dias atrás.')).toBeVisible();
+    await calendar.getByRole('button', { name: 'Ontem' }).click();
+    await calendar.getByRole('button', { name: /^Usar / }).click();
+    await log.getByLabel('Hora').fill('18:00');
+    await log.getByRole('button', { name: 'Registrar', exact: true }).click();
+    await expect(page.getByText('Treino A registrado ontem. O próximo é o Dia 7.')).toBeVisible();
+    await nav(page).getByRole('link', { name: 'Saúde', exact: true }).click();
+    await expect(plan(page)).toContainText('próximo: Dia 7, Treino B', SETTLED);
+    await expect(days(page).nth(5)).toContainText('ontem', SETTLED);
   });
 });
