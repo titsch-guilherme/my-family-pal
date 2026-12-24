@@ -100,7 +100,7 @@ Modelo, limites e cotas são configuração: [variáveis do serviço](../../../c
 
 **Modo treino** (`RF-IA-TREINO-*`, ADR-0065): com o `sessionContext`, o prompt ganha as instruções do treino e as ações valem para a sessão que está na tela. Sessão no serviço: o agente chama os commands de saúde. Sessão no aparelho: ele devolve um `session_action`, e quem grava é o app.
 
-As ações disponíveis estão na [situação do serviço](../../../codigo/servicos/api-agente/README.md#situação). Ainda não entram: foto, resposta por opções, cartões de consulta e o resumo do que passa das 20 últimas mensagens.
+As ações disponíveis estão na [situação do serviço](../../../codigo/servicos/api-agente/README.md#situação). Ainda não entram: cartões de consulta e o resumo do que passa das 20 últimas mensagens.
 
 ## Autenticação e autorização
 
@@ -130,6 +130,8 @@ Sem cache de dados de domínio (sempre consulta os serviços). Estado: históric
 | Leitura de dado de outro membro | As mesmas chaves, com `#LOOKUPS` | `ttl` de 365 dias. Nenhuma tela lista. A cópia imutável na conta de segurança (`RNF-OBS-007`) entra com a infraestrutura |
 | Uso por pessoa | `PK=USER#<userId>`, `SK=USAGE#<minuto ou dia em UTC>` | `ttl` de 2 dias. Contador de pedidos |
 | Custo por família | `PK=FAMILY#<familyId>`, `SK=USAGE#<AAAA-MM>` | `ttl` de 400 dias. Em milionésimos de dólar, no mês em UTC |
+
+A conversa que a pessoa envia à equipe ao avaliar fica em outra tabela, `mfp-<env>-agente-shared` (`PK=USER#<userId>`, `SK=SHARED#<messageId>`, `ttl` de 30 dias), para que quem a leia não alcance as outras conversas (ADR-0053, item 5). Ela também sai com a conversa e com a conta.
 
 Quando a conta é excluída (`EVT-UserAccountDeleted`), a reação `account-erasure` (fila com DLQ e Lambda própria) apaga tudo o que está em `USER#<userId>` e as mensagens das conversas (`RN-IDF-AUTH-010`, `RN-IA-CONVERSA-010`). O registro de ações é auditoria: fica até o `ttl` dele (`RN-IA-LIMITES-010`). O custo por família não identifica a pessoa.
 
