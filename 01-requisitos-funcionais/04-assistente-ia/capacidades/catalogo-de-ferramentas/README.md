@@ -68,13 +68,13 @@ Três capacidades do assistente produzem uma **proposta** que a pessoa revisa an
 |---|---|---|---|---|---|---|---|---|
 | `get_current_user_context` | Q | autenticacao-google | self | — | nenhuma | — | RF-IDF-AUTH-003, RF-IDF-AUTH-005, RF-IDF-AUTH-009, RF-IDF-FAMILIA-006, RF-IA-CONVERSA-003 | `QRY-GetMyContext` |
 | `get_member_profile` | Q | cadastro-de-membros | membro da família, conforme RN-IDF-MEMBRO-012 | sim | nenhuma | — | RF-IDF-MEMBRO-002, RF-IDF-MEMBRO-008 | `QRY-GetMemberProfile` |
-| `get_my_preferences` | Q | cadastro-de-membros | self | — | nenhuma | — | RF-INI-PASSOS-003, RF-INI-RESUMO-002, RF-INI-ATALHO-002, RF-INI-ATALHO-003, RF-APP-NAV-010, RF-IDF-MEMBRO-011, RF-IDF-MEMBRO-012 | `QRY-GetMyPreferences` |
+| `get_my_preferences` | Q | cadastro-de-membros | self | — | nenhuma | — | RF-INI-PASSOS-003, RF-INI-RESUMO-002, RF-INI-ATALHO-002, RF-INI-ATALHO-003, RF-INI-PAINEL-008, RF-APP-NAV-010, RF-IDF-MEMBRO-011, RF-IDF-MEMBRO-012 | `QRY-GetMyPreferences` |
 | `add_dependent_member` | C | cadastro-de-membros | adulto ativo (todo adulto ativo é guardian dos dependentes, RN-IDF-MEMBRO-004, DIV-015) | — | nenhuma | — | RF-IDF-MEMBRO-001 | `CMD-AddDependent` |
 | `convert_dependent_to_adult` | C | cadastro-de-membros | guardian do dependente; só com conta vinculada | sim | reforçada | — | RF-IDF-MEMBRO-007 | `CMD-ConvertDependentToAdult` |
 | `create_dependent_link_invite` | C | cadastro-de-membros | guardian do dependente | sim | nenhuma | compartilhar | RF-IDF-MEMBRO-004, RF-IDF-CONVITE-014 | `CMD-CreateAccountLinkInvite` |
 | `unlink_dependent_account` | C | cadastro-de-membros | guardian do dependente | sim | simples | — | RF-IDF-MEMBRO-006 | `CMD-UnlinkAccountFromMember` |
 | `update_member_name` | C | cadastro-de-membros | self; guardian (dependente); admin (pendente) | sim | nenhuma | — | RF-IDF-MEMBRO-003, RF-IDF-MEMBRO-009 | `CMD-UpdateMemberProfile` |
-| `update_my_preferences` | C | cadastro-de-membros | self | — | nenhuma | — | RF-INI-PASSOS-003, RF-INI-RESUMO-002, RF-INI-ATALHO-002, RF-INI-ATALHO-003, RF-APP-NAV-010, RF-IDF-MEMBRO-011, RF-IDF-MEMBRO-012 | `CMD-UpdateMyPreferences` |
+| `update_my_preferences` | C | cadastro-de-membros | self | — | nenhuma | — | RF-INI-PASSOS-003, RF-INI-RESUMO-002, RF-INI-ATALHO-002, RF-INI-ATALHO-003, RF-INI-PAINEL-008, RF-APP-NAV-010, RF-IDF-MEMBRO-011, RF-IDF-MEMBRO-012 | `CMD-UpdateMyPreferences` |
 | `list_pending_invites` | Q | convites | adulto ativo; o admin vê todos, o membro só os convites de vínculo dos dependentes (DIV-015) | — | nenhuma | — | RF-IDF-CONVITE-003 | `QRY-ListPendingInvites` |
 | `share_invite_again` | Q | convites | admin (join); guardian (link) | — | nenhuma | compartilhar | RF-IDF-CONVITE-006 | `QRY-GetInviteShareLink` |
 | `cancel_invite` | C | convites | admin (join); guardian (link) | — | simples | — | RF-IDF-CONVITE-007 | `CMD-RevokeInvite` |
@@ -100,13 +100,13 @@ O módulo 02 foi aprovado sem depender do assistente (revisão r02, 2026-12-12):
 <!-- gerado:ferramentas:nutrition -->
 | Ferramenta | Tipo | Capacidade | Quem pode usar | Alvo | Confirmação | Disp. | Requisitos | Contrato |
 |---|---|---|---|---|---|---|---|---|
-| `get_weekly_menu` | Q | cardapio-semanal | qualquer membro da família (metas de outros adultos visíveis a adultos; dependente com conta vê a própria cobertura) | — | nenhuma | — | RF-ALI-CARDAPIO-001, RF-ALI-CARDAPIO-003, RF-ALI-CARDAPIO-008, RF-ALI-CARDAPIO-011, RF-ALI-MACRO-007 | `QRY-GetWeeklyMenu` |
+| `get_weekly_menu` | Q | cardapio-semanal | qualquer membro da família (metas de outros adultos visíveis a adultos; dependente com conta vê a própria cobertura) | — | nenhuma | — | RF-ALI-CARDAPIO-001, RF-ALI-CARDAPIO-003, RF-ALI-CARDAPIO-008, RF-ALI-CARDAPIO-011, RF-ALI-MACRO-007, RF-ALI-ALIMENTO-019 | `QRY-GetWeeklyMenu` |
 | `approve_weekly_menu` | C | cardapio-semanal | adulto da família | — | simples | — | RF-ALI-CARDAPIO-005 | `CMD-ApproveWeeklyMenu` |
 | `duplicate_meal` | C | cardapio-semanal | adulto da família | — | condicional | — | RF-ALI-CARDAPIO-010 | `CMD-DuplicateMeal` |
 | `duplicate_weekly_menu` | C | cardapio-semanal | adulto da família | — | condicional | — | RF-ALI-CARDAPIO-012 | `CMD-DuplicateWeeklyMenu` |
-| `generate_weekly_menu` | C | cardapio-semanal | adulto da família | — | condicional | — | RF-ALI-CARDAPIO-002, RF-ALI-CARDAPIO-006, RF-ALI-CARDAPIO-009, RF-ALI-RESTRICAO-004 | `CMD-GenerateWeeklyMenu` |
+| `generate_weekly_menu` | C | cardapio-semanal | adulto da família | — | condicional | — | RF-ALI-CARDAPIO-002, RF-ALI-CARDAPIO-006, RF-ALI-CARDAPIO-009, RF-ALI-RESTRICAO-004, RF-ALI-ALIMENTO-019 | `CMD-GenerateWeeklyMenu` |
 | `update_menu_meal` | C | cardapio-semanal | adulto da família | — | condicional | — | RF-ALI-CARDAPIO-004, RF-ALI-CARDAPIO-010 | `CMD-UpdateMenuMeal` |
-| `get_food` | Q | catalogo-de-alimentos | qualquer membro da família | — | nenhuma | — | RF-ALI-ALIMENTO-003, RF-ALI-ALIMENTO-010, RF-ALI-ALIMENTO-011, RF-ALI-ALIMENTO-013, RF-ALI-ALIMENTO-014, RF-ALI-ALIMENTO-015 | `QRY-GetFood` |
+| `get_food` | Q | catalogo-de-alimentos | qualquer membro da família | — | nenhuma | — | RF-ALI-ALIMENTO-003, RF-ALI-ALIMENTO-010, RF-ALI-ALIMENTO-011, RF-ALI-ALIMENTO-013, RF-ALI-ALIMENTO-014, RF-ALI-ALIMENTO-015, RF-ALI-ALIMENTO-019 | `QRY-GetFood` |
 | `lookup_food_by_barcode` | Q | catalogo-de-alimentos | qualquer membro da família | — | nenhuma | abrir leitor | RF-ALI-ALIMENTO-002, RF-ALI-ALIMENTO-008, RF-ALI-DIARIO-004 | `QRY-LookupFoodByBarcode` |
 | `search_foods` | Q | catalogo-de-alimentos | qualquer membro da família | — | nenhuma | — | RF-ALI-ALIMENTO-001, RF-ALI-ALIMENTO-012, RF-ALI-ALIMENTO-015 | `QRY-SearchFoods` |
 | `add_food_measure` | C | catalogo-de-alimentos | adulto da família | — | nenhuma | — | RF-ALI-ALIMENTO-010 | `CMD-AddFoodMeasure` |
@@ -119,7 +119,7 @@ O módulo 02 foi aprovado sem depender do assistente (revisão r02, 2026-12-12):
 | `create_recipe` | C | catalogo-de-receitas | adulto da família | — | nenhuma | — | RF-ALI-RECEITA-003, RF-ALI-RECEITA-008 | `CMD-CreateRecipe` |
 | `delete_recipe` | C | catalogo-de-receitas | adulto da família | — | simples | — | RF-ALI-RECEITA-005 | `CMD-DeleteRecipe` |
 | `update_recipe` | C | catalogo-de-receitas | adulto da família | — | nenhuma | — | RF-ALI-RECEITA-004, RF-ALI-RECEITA-008 | `CMD-UpdateRecipe` |
-| `get_food_diary` | Q | diario-alimentar | self; outro adulto da família (sem delegação); guardian (dependente); dependent com conta (o próprio) | sim | nenhuma | — | RF-ALI-DIARIO-001, RF-ALI-DIARIO-002, RF-ALI-DIARIO-011, RF-ALI-DIARIO-012, RF-ALI-DIARIO-013, RF-ALI-DIARIO-014, RF-ALI-DIARIO-016 | `QRY-GetFoodDiary` |
+| `get_food_diary` | Q | diario-alimentar | self; outro adulto da família (sem delegação); guardian (dependente); dependent com conta (o próprio) | sim | nenhuma | — | RF-ALI-DIARIO-001, RF-ALI-DIARIO-002, RF-ALI-DIARIO-011, RF-ALI-DIARIO-012, RF-ALI-DIARIO-013, RF-ALI-DIARIO-014, RF-ALI-DIARIO-016, RF-ALI-ALIMENTO-019 | `QRY-GetFoodDiary` |
 | `copy_diary_meal` | C | diario-alimentar | self; outro adulto da família (sem delegação); guardian (dependente); dependent com conta (o próprio) | sim | nenhuma | — | RF-ALI-DIARIO-010 | `CMD-CopyDiaryMeal` |
 | `delete_diary_entry` | C | diario-alimentar | self; outro adulto da família (sem delegação); guardian (dependente); dependent com conta (o próprio) | — | simples | — | RF-ALI-DIARIO-008 | `CMD-DeleteDiaryEntry` |
 | `log_food` | C | diario-alimentar | self; outro adulto da família (sem delegação); guardian (dependente); dependent com conta (o próprio) | sim | nenhuma | — | RF-ALI-DIARIO-003, RF-ALI-DIARIO-004, RF-ALI-DIARIO-005, RF-ALI-DIARIO-007, RF-ALI-DIARIO-015, RF-ALI-DIARIO-017 | `CMD-LogFood` |

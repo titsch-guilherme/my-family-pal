@@ -31,6 +31,10 @@ export interface Message {
   readonly inputMode?: 'text' | 'voice';
   readonly rating?: 'helped' | 'not_helped';
   readonly parts: readonly MessagePart[];
+  /** Stored while a confirmed action goes out: past this time, whoever was executing it is gone. Never sent to the apps. */
+  readonly executingUntil?: string;
+  /** The content filter refused this answer or its request: the model must not read either again. Never sent to the apps. */
+  readonly filtered?: true;
 }
 
 export interface ConversationSummary {

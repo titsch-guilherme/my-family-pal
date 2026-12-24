@@ -218,4 +218,5 @@ O índice completo de DECs e ADRs está em [`08-governanca/decisoes-vigentes.md`
 | — | 2026-12-22 | Rodada r11 do 07: o painel do Início pronto para o código (regras que faltavam, duas consultas propostas, textos, dados de exemplo e roteiro de captura) | [log](logs/2026-12-22-rodada-r11-inicio-painel.md) | ativo |
 | — | 2026-12-23 | Código do módulo 04: base do `api-agente`, início e histórico de conversas | [log](logs/2026-12-23-modulo-do-assistente.md) | ativo |
 | — | 2026-12-23 | Tela de treinos no web: protótipo `TreinosPlano` alinhado ao requisito (REV-011) e os itens TRE e EXR da r31 | [log](logs/2026-12-23-tela-de-treinos-no-web.md) | ativo |
+| — | 2026-12-23 | "No cardápio" de um alimento e Fechar dos avisos do cardápio (módulo 02) | [log](logs/2026-12-23-no-cardapio-da-alimentacao.md) | ativo |
 | — | 2026-12-23 | Leitura da própria escrita no Android e no iPhone (DIV-373, 540, 552 e 1180) | [log](logs/2026-12-23-leitura-da-propria-escrita-nos-apps.md) | ativo |

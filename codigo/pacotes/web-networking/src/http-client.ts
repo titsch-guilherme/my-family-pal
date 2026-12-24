@@ -33,6 +33,16 @@ export interface HttpClient {
   request<T = unknown>(request: HttpRequest): Promise<HttpResponse<T>>;
 }
 
+/** Client that also reads an answer that arrives in parts (`text/event-stream`). Only the `agent` one has it (ADR-0056). */
+export interface StreamingHttpClient extends HttpClient {
+  /**
+   * The `data` of each event, parsed. Nothing is sent before the first `next()`. Fails with `HttpError`, before or after
+   * the first event; leaving the loop closes the connection. An answer that just ends is not an error here: whoever reads
+   * knows which event is the last one.
+   */
+  stream<T = unknown>(request: HttpRequest): AsyncIterable<T>;
+}
+
 /** Minimal session port the client needs. `SessionProvider` from `@mfp/web-auth` satisfies it. */
 export interface AccessTokenSource {
   getAccessToken(): Promise<string | null>;

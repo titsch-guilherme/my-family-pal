@@ -1,14 +1,14 @@
 ---
 id: ESP-DS-Snackbar-app-android
-status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 componente_ds: Snackbar
 componente: app-android
 deriva_de: [05-design/design-system/componentes/3-aprovado/Snackbar]
 afeta: [app-android]
-base: 742bc9c895be99fe
-atualizado: 2026-12-10
+base: 38e7b2a37b1199c8
+atualizado: 2026-12-24
 ---
 
 # Snackbar · app-android
@@ -51,14 +51,14 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Tipo | Artefato | Hash |
 |---|---|---|
-| Componente | `Snackbar` | `40edabe787a2d1cc` |
+| Componente | `Snackbar` | `4043294fb5739ed8` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
 
 <!-- manual:inicio -->
 `MfpSnackbarHost` em `MfpFeedback.kt`: superfície inversa, 12 dp, até 560 dp, ação em `action-inverse`; `MfpSnackbarVisuals(error = true)` mostra ícone de alerta e fechar, e a duração segue o README (curta sem ação, longa com ação, indefinida no erro com ação).
-Falta: posição no canto inferior esquerdo em `expanded`+ e teste de UI instrumentado.
+Posição (DEC-751): centro da janela, como o `proto-snackbar` dos protótipos; a altura vem da tela por `wideBottom`: a partir de 600 dp, 84 dp acima da borda de baixo na alimentação, no Início, nos Objetivos, no Progresso e, por analogia, no perfil do adulto, e 156 dp na Família (`Familia.dc.html`); o perfil do dependente fica a 24 dp (`snackbarBottom`); as outras telas ficam com a própria distância. Teste de posição na JVM: `MfpSnackbarHostTest`. Falta: teste de UI instrumentado.
 <!-- manual:fim -->
 
 ## Histórico
@@ -67,3 +67,4 @@ Falta: posição no canto inferior esquerdo em `expanded`+ e teste de UI instrum
 |---|---|---|
 | 2026-12-08 | criada | gerada a partir do componente do design system |
 | 2026-12-10 | status a fazer → em implementação |  |
+| 2026-12-24 | base alterada; status em implementação → a atualizar | Componente `Snackbar` (40edabe7→4043294f) |

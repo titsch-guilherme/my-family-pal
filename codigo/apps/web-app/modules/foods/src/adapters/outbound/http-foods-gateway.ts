@@ -75,6 +75,7 @@ export function createHttpFoodsGateway(client: HttpClient): FoodsGateway {
     addFoodMeasure: async (familyId, foodId, measure) => void (await send('AddFoodMeasure', { familyId, foodId, measure })),
     setFoodAllergens: async (familyId, foodId, allergens, notForDiets) =>
       void (await send('SetFoodAllergens', { familyId, foodId, allergens: [...allergens], notForDiets: [...notForDiets] })),
+    setFoodMenuMeals: async (familyId, foodId, meals) => void (await send('SetFoodMenuMeals', { familyId, foodId, meals: [...meals] })),
     getFoodDiary: (familyId, memberId, date, call) => get<FoodDiary>('nutrition', 'GetFoodDiary', { familyId, memberId, date }, call),
     listRecentAndFavoriteItems: (familyId, memberId, call) => get<RecentAndFavorites>('nutrition', 'ListRecentAndFavoriteItems', { familyId, memberId }, call),
     logFood: async (familyId, input) => {

@@ -56,7 +56,7 @@ const summaryOf = ({ conversationId, title, updatedAt, preview }: ConversationSu
   ...(preview ? { preview } : {}),
 });
 
-const messageOf = ({ messageId, role, createdAt, state, inputMode, rating, parts }: Message): Message => ({
+const messageOf = ({ messageId, role, createdAt, state, inputMode, rating, parts, executingUntil, filtered }: Message): Message => ({
   messageId,
   role,
   createdAt,
@@ -64,6 +64,8 @@ const messageOf = ({ messageId, role, createdAt, state, inputMode, rating, parts
   ...(inputMode ? { inputMode } : {}),
   ...(rating ? { rating } : {}),
   parts,
+  ...(executingUntil ? { executingUntil } : {}),
+  ...(filtered ? { filtered } : {}),
 });
 
 interface Cancelled {
@@ -162,17 +164,24 @@ export class DynamoConversationRepository implements ConversationRepository {
   }
 
   /**
-   * Messages first: if it stops halfway, the conversation is still listed and a new attempt finishes the job. Then once
-   * more, for an answer that was written in between; without the conversation, none is written anymore.
+   * What it holds first: if it stops halfway, the conversation is still listed and a new attempt finishes the job. Then
+   * once more, for an answer that was written in between; without the conversation, none is written anymore.
    */
   async delete(userId: string, conversationId: string): Promise<void> {
-    await this.#deleteKeys(await this.#keys(messagesKey(userId, conversationId), 'MSG#'));
+    await this.#deleteKeys(await this.#heldKeys(userId, conversationId));
     await this.#deleteKeys([{ PK: userKey(userId), SK: conversationKey(conversationId) }]);
-    await this.#deleteKeys(await this.#keys(messagesKey(userId, conversationId), 'MSG#'));
+    await this.#deleteKeys(await this.#heldKeys(userId, conversationId));
   }
 
   async deleteAll(userId: string): Promise<void> {
     for (const { SK } of await this.#keys(userKey(userId), 'CONV#')) await this.delete(userId, SK.slice('CONV#'.length));
+  }
+
+  /** The records of `DynamoActionLog` stay: they are the audit, with a retention of their own (RN-IA-LIMITES-010). */
+  async erase(userId: string): Promise<void> {
+    await this.deleteAll(userId);
+    // What was sent, the decided actions and the counters of `DynamoUsageRepository`, all in the partition of the person.
+    for (const prefix of ['SENT#', 'ACTION#', 'USAGE#']) await this.#deleteKeys(await this.#keys(userKey(userId), prefix));
   }
 
   async findSent(userId: string, clientMessageId: string): Promise<SentRequest | undefined> {
@@ -337,6 +346,15 @@ export class DynamoConversationRepository implements ConversationRepository {
 
   async #get<T>(Key: Key): Promise<T | undefined> {
     return ((await this.#client.send(new GetCommand({ TableName: this.#tableName, Key, ConsistentRead: true }))) as { Item?: T }).Item;
+  }
+
+  /** The messages, and the actions proposed in it: they carry names of people. Actions are few, for the `ttl` removes them. */
+  async #heldKeys(userId: string, conversationId: string): Promise<Key[]> {
+    const [messages, actions] = await Promise.all([
+      this.#keys(messagesKey(userId, conversationId), 'MSG#'),
+      this.#queryAll<Key & Pick<PendingAction, 'conversationId'>>(userKey(userId), 'ACTION#', 'PK, SK, conversationId'),
+    ]);
+    return [...messages, ...actions.filter((action) => action.conversationId === conversationId)];
   }
 
   #keys(PK: string, prefix: string): Promise<Key[]> {

@@ -5,12 +5,15 @@ import { join } from 'node:path';
 import { App, AspectPriority, Aspects, Tags, Validations } from 'aws-cdk-lib';
 import * as ssm from 'aws-cdk-lib/aws-ssm';
 import { AwsSolutionsChecks } from 'cdk-nag';
+import type { Construct } from 'constructs';
 import { NoLocalModeGuard } from '../aspects/no-local-mode-guard.ts';
 import { ObservabilityGuard } from '../aspects/observability-guard.ts';
 import { RequiredTags } from '../aspects/required-tags.ts';
 import { launchedWebAppModules, validate, type EnvConfig } from '../envs/_schema.ts';
 import { ApiStack } from '../lib/api-stack.ts';
 import { BackofficeIdentityStack } from '../lib/backoffice-identity-stack.ts';
+import { BackofficeDataStack } from '../lib/services/backoffice-data-stack.ts';
+import { BackofficeStack } from '../lib/services/backoffice-stack.ts';
 import { DataStack } from '../lib/data-stack.ts';
 import { DnsStack } from '../lib/dns-stack.ts';
 import { EdgeStack } from '../lib/edge-stack.ts';
@@ -21,6 +24,8 @@ import { acknowledgeNagFindings } from '../lib/nag.ts';
 import { MonitoringStack } from '../lib/monitoring-stack.ts';
 import { ObservabilityStack, rumMonitorParameter, type RumApp } from '../lib/observability-stack.ts';
 import { PreviewStack } from '../lib/preview-stack.ts';
+import { AgenteDataStack } from '../lib/services/agente-data-stack.ts';
+import { AgenteStack, agentApiParameter } from '../lib/services/agente-stack.ts';
 import { AlimentacaoDataStack } from '../lib/services/alimentacao-data-stack.ts';
 import { AlimentacaoStack } from '../lib/services/alimentacao-stack.ts';
 import { IdentidadeFamiliaDataStack } from '../lib/services/identidade-familia-data-stack.ts';
@@ -81,7 +86,19 @@ const identity = stack('identity', 'identity', 'platform', 'personal', (id) =>
 );
 if (config.backoffice) {
   const { backoffice } = config;
-  stack('backoffice-identity', 'identity', 'web-admin-app', 'personal', (id) => new BackofficeIdentityStack(app, id, config, backoffice, { env }));
+  const operators = stack('backoffice-identity', 'identity', 'web-admin-app', 'personal', (id) => new BackofficeIdentityStack(app, id, config, backoffice, { env }));
+  const backofficeData = stack('backoffice-data', 'data', 'servico-backoffice', 'personal', (id) => new BackofficeDataStack(app, id, config, data.key, { env }));
+  stack('backoffice-api', 'service', 'servico-backoffice', 'personal', (id) =>
+    new BackofficeStack(app, id, config, backoffice, {
+      env,
+      key: data.key,
+      userPool: operators.userPool,
+      webClient: operators.webClient,
+      controlTable: backofficeData.controlTable,
+      auditTable: backofficeData.auditTable,
+      version,
+    }),
+  );
 }
 const api = stack('api', 'api', 'platform', 'internal', (id) =>
   new ApiStack(app, id, config, { env, userPool: identity.userPool, clients: Object.values(identity.clients) }),
@@ -155,6 +172,30 @@ stack('svc-alimentacao', 'service', 'servico-alimentacao', 'personal', (id) =>
   }),
 );
 
+// Assistant (module 04), where the environment has it.
+const agent = config.assistant
+  ? { settings: config.assistant, data: stack('svc-agente-data', 'data', 'api-agente', 'sensitive-health', (id) => new AgenteDataStack(app, id, config, data.key, { env })) }
+  : undefined;
+const agentStack = agent
+  ? stack('svc-agente', 'service', 'api-agente', 'sensitive-health', (id) =>
+      new AgenteStack(app, id, config, {
+        env,
+        key: data.key,
+        table: agent.data.table,
+        userPool: identity.userPool,
+        clients: Object.values(identity.clients),
+        apiBaseUrl: api.api.apiEndpoint,
+        bus: messaging.bus,
+        alarms: observability.alarms,
+        version,
+        settings: agent.settings,
+      }),
+    )
+  : undefined;
+// Read at deploy time, like the values below: the preview stack has no cross-stack export of the assistant.
+const agentOrigin = (scope: Construct): string =>
+  `https://${ssm.StringParameter.valueForStringParameter(scope, agentApiParameter(config.name))}.execute-api.${config.region}.amazonaws.com`;
+
 // Values the stacks deployed by hand (preview) read at deploy time, so they need no cross-stack export that a
 // pipeline deploy without them would try to remove.
 new ssm.StringParameter(api, 'ApiIdParameter', { parameterName: `/mfp/${config.name}/api/id`, stringValue: api.api.apiId });
@@ -187,6 +228,7 @@ const stackRumIds: RumIds = {
 const runtimeConfig = (
   auth: { domain: string; clientId: string } = { domain: identity.domainUrl, clientId: identity.clients['web-app'].userPoolClientId },
   rum: RumIds = stackRumIds,
+  agentBaseUrl = '',
 ) => {
   const cognito = {
     mode: 'cognito',
@@ -207,6 +249,7 @@ const runtimeConfig = (
     landing: { ...base, telemetry: telemetry(rum, 'landing-page'), auth: cognito, remotes: {}, flags: {} },
     webApp: {
       ...base,
+      agentBaseUrl,
       telemetry: telemetry(rum, 'web-app'),
       auth: cognito,
       remotes: Object.fromEntries(remotes.map((id) => [id, `/app/remotes/${id}/mf-manifest.json`])),
@@ -225,12 +268,12 @@ if (flag('edge')) {
   );
 }
 
-const previewAuth = (scope: import('constructs').Construct) => ({
+const previewAuth = (scope: Construct) => ({
   domain: `https://${config.domain.cognitoPrefix}.auth.${config.region}.amazoncognito.com`,
   clientId: ssm.StringParameter.valueForStringParameter(scope, `/mfp/${config.name}/identity/web-app-client-id`),
 });
 
-const previewRum = (scope: import('constructs').Construct): RumIds => ({
+const previewRum = (scope: Construct): RumIds => ({
   'landing-page': ssm.StringParameter.valueForStringParameter(scope, rumMonitorParameter(config.name, 'landing-page')),
   // A preview without the web-app reads no parameter that nothing would use.
   'web-app': config.preview?.webApp ? ssm.StringParameter.valueForStringParameter(scope, rumMonitorParameter(config.name, 'web-app')) : '',
@@ -246,7 +289,8 @@ if (config.preview && (config.preview.inPipeline || flag('preview'))) {
       remotes,
       version,
       webApp: config.preview?.webApp ?? false,
-      runtimeConfig: (scope) => runtimeConfig(previewAuth(scope), previewRum(scope)),
+      runtimeConfig: (scope) => runtimeConfig(previewAuth(scope), previewRum(scope), agentStack ? agentOrigin(scope) : ''),
+      ...(agentStack ? { agentOrigin } : {}),
       // dev serves its own zone from Amplify (approved 2026-12-13); prod's zone is the apex of mfp-shared.
       ...(dns ? { domain: host } : config.apexZone ? { apexDomain: config.apexZone } : {}),
     }),
@@ -255,6 +299,7 @@ if (config.preview && (config.preview.inPipeline || flag('preview'))) {
   preview.addStackDependency(api);
   preview.addStackDependency(identity);
   preview.addStackDependency(observability);
+  if (agentStack) preview.addStackDependency(agentStack);
 }
 
 Tags.of(app).add('project', 'myfamilypal');

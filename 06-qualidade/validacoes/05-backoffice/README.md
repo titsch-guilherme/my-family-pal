@@ -3,14 +3,14 @@ id: VAL-MOD-BKO
 status: rascunho
 deriva_de: [01-requisitos-funcionais/05-backoffice, 06-qualidade/validacoes/README.md]
 afeta: [06-qualidade/rastreabilidade/README.md]
-atualizado: 2026-12-23
+atualizado: 2026-12-24
 ---
 
 # Validações — 05-backoffice
 
 Índice **gerado** por `validacao.py indice` (não edite à mão). Um registro por RF, na pasta da capacidade. Formato e processo: [`06-qualidade/validacoes`](../README.md).
 
-Registros: 1 de 62 RFs; a revalidar: 0.
+Registros: 6 de 62 RFs; a revalidar: 0.
 
 ### `acesso-de-operadores`
 
@@ -18,12 +18,12 @@ Registros: 1 de 62 RFs; a revalidar: 0.
 |---|---|---|---|---|---|
 | RF-BKO-ACESSO-001 | Entrar com passkey | em andamento | 0/4 | — | [RF-BKO-ACESSO-001.md](acesso-de-operadores/RF-BKO-ACESSO-001.md) |
 | RF-BKO-ACESSO-002 | Primeiro acesso: cadastrar passkey e método de reserva | não iniciado | — | — | — |
-| RF-BKO-ACESSO-003 | Um login para o frontend, a API e o MCP | não iniciado | — | — | — |
-| RF-BKO-ACESSO-004 | Reautenticar antes de ação irreversível | não iniciado | — | — | — |
-| RF-BKO-ACESSO-005 | Sessão com prazo e saída | não iniciado | — | — | — |
-| RF-BKO-ACESSO-006 | Gerir operadores | não iniciado | — | — | — |
+| RF-BKO-ACESSO-003 | Um login para o frontend, a API e o MCP | em andamento | 4/8 | E1 2026-12-24 `dcda3a9` Local (Vitest): passou | [RF-BKO-ACESSO-003.md](acesso-de-operadores/RF-BKO-ACESSO-003.md) |
+| RF-BKO-ACESSO-004 | Reautenticar antes de ação irreversível | em andamento | 4/8 | E1 2026-12-24 `dcda3a9` Local (Vitest): passou | [RF-BKO-ACESSO-004.md](acesso-de-operadores/RF-BKO-ACESSO-004.md) |
+| RF-BKO-ACESSO-005 | Sessão com prazo e saída | em andamento | 3/6 | E1 2026-12-24 `dcda3a9` Local (Vitest): passou | [RF-BKO-ACESSO-005.md](acesso-de-operadores/RF-BKO-ACESSO-005.md) |
+| RF-BKO-ACESSO-006 | Gerir operadores | em andamento | 5/10 | E1 2026-12-24 `dcda3a9` Local (Vitest): passou | [RF-BKO-ACESSO-006.md](acesso-de-operadores/RF-BKO-ACESSO-006.md) |
 | RF-BKO-ACESSO-007 | Papel limita o que aparece e o que executa | não iniciado | — | — | — |
-| RF-BKO-ACESSO-008 | Recuperar o acesso quando perde a passkey | não iniciado | — | — | — |
+| RF-BKO-ACESSO-008 | Recuperar o acesso quando perde a passkey | em andamento | 3/6 | E1 2026-12-24 `dcda3a9` Local (Vitest): passou | [RF-BKO-ACESSO-008.md](acesso-de-operadores/RF-BKO-ACESSO-008.md) |
 
 ### `acesso-mcp-de-membros`
 

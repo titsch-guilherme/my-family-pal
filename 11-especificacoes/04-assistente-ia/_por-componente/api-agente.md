@@ -2,7 +2,7 @@
 id: ESP-FILA-AGENTE-IA
 status: gerado
 afeta: [api-agente]
-atualizado: 2026-12-23
+atualizado: 2026-12-24
 ---
 
 # Fila de `api-agente` — 04-assistente-ia
@@ -37,13 +37,13 @@ Tudo o que `api-agente` precisa implementar neste módulo, na ordem sugerida. Pe
 | 20 | RF-IA-LIMITES-005 | Como a confirmação acontece | [spec](../confirmacoes-e-limites/RF-IA-LIMITES-005/api-agente.md) | em implementação | pronta | Implementar o módulo do assistente |
 | 21 | RF-IA-LIMITES-006 | Ações em nome de dependente só pelo responsável | [spec](../confirmacoes-e-limites/RF-IA-LIMITES-006/api-agente.md) | a fazer | pronta |  |
 | 22 | RF-IA-LIMITES-007 | Dados de outro adulto (sem restrição entre adultos) | [spec](../confirmacoes-e-limites/RF-IA-LIMITES-007/api-agente.md) | a fazer | pronta |  |
-| 23 | RF-IA-LIMITES-008 | Auditoria das ações do assistente | [spec](../confirmacoes-e-limites/RF-IA-LIMITES-008/api-agente.md) | a fazer | pronta |  |
+| 23 | RF-IA-LIMITES-008 | Auditoria das ações do assistente | [spec](../confirmacoes-e-limites/RF-IA-LIMITES-008/api-agente.md) | em implementação | pronta |  |
 | 24 | RF-IA-LIMITES-009 | Conteúdo não é instrução | [spec](../confirmacoes-e-limites/RF-IA-LIMITES-009/api-agente.md) | a fazer | pronta |  |
 | 25 | RF-IA-LIMITES-010 | Permissões atuais a cada pedido | [spec](../confirmacoes-e-limites/RF-IA-LIMITES-010/api-agente.md) | em implementação | pronta | Implementar o módulo do assistente |
 | 26 | RF-IA-LIMITES-011 | Pedidos em lote | [spec](../confirmacoes-e-limites/RF-IA-LIMITES-011/api-agente.md) | em implementação | pronta | Implementar o módulo do assistente |
 | 27 | RF-IA-LIMITES-012 | Não revelar o que o usuário não pode ver | [spec](../confirmacoes-e-limites/RF-IA-LIMITES-012/api-agente.md) | em implementação | pronta | Implementar o módulo do assistente |
-| 28 | RF-IA-LIMITES-013 | Tela "Ações do assistente" | [spec](../confirmacoes-e-limites/RF-IA-LIMITES-013/api-agente.md) | a fazer | pronta |  |
-| 29 | RF-IA-LIMITES-014 | Limites em temas de saúde | [spec](../confirmacoes-e-limites/RF-IA-LIMITES-014/api-agente.md) | a fazer | pronta |  |
+| 28 | RF-IA-LIMITES-013 | Tela "Ações do assistente" | [spec](../confirmacoes-e-limites/RF-IA-LIMITES-013/api-agente.md) | em implementação | pronta |  |
+| 29 | RF-IA-LIMITES-014 | Limites em temas de saúde | [spec](../confirmacoes-e-limites/RF-IA-LIMITES-014/api-agente.md) | em implementação | pronta |  |
 | 30 | RF-IA-LIMITES-015 | Limite de tentativas por pedido | [spec](../confirmacoes-e-limites/RF-IA-LIMITES-015/api-agente.md) | em implementação | pronta | Implementar o módulo do assistente |
 | 31 | RF-IA-CONVERSA-001 | Acesso ao assistente | [spec](../conversacao/RF-IA-CONVERSA-001/api-agente.md) | em implementação | pronta | Implementar o módulo do assistente |
 | 32 | RF-IA-CONVERSA-002 | Pedido em linguagem natural | [spec](../conversacao/RF-IA-CONVERSA-002/api-agente.md) | em implementação | pronta | Implementar o módulo do assistente |

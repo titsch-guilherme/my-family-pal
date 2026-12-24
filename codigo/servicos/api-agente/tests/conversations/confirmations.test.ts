@@ -163,6 +163,39 @@ describe('actions confirmed by touch, with the real services', () => {
     ]);
   });
 
+  it('[RF-IA-LIMITES-008] C01 Registro de command', async () => {
+    const world = await invited();
+    const { pendingActionId } = cardOf(await world.propose());
+    await world.touch(pendingActionId, 'confirm', guilherme);
+    // Marina is not an administrator: the service refuses.
+    world.model.add(call('rename_family', { name: 'Os Silva' }));
+    await world.touch(cardOf((await world.send('muda o nome da família', marina)).events).pendingActionId, 'confirm', marina);
+    expect(world.actions.all).toMatchObject([
+      { actionId: `${pendingActionId}-01`, tool: 'cancel_invite', summary: 'Cancelar o convite de Pedro', requestedBy: 'Guilherme Silva', familyId: world.family.familyId, confirmation: 'confirmed', outcome: 'done' },
+      { tool: 'rename_family', outcome: 'declined' },
+    ]);
+  });
+
+  it('[RF-IA-LIMITES-008] C02 Consultas a dados sensíveis', async () => {
+    const world = await invited();
+    const { liaId } = world.family;
+    world.model.add(call('get_dietary_restrictions', { memberId: liaId }), say('Nenhuma.'));
+    await world.send('a lia tem alguma restrição?', guilherme);
+    expect(world.actions.all).toMatchObject([{ kind: 'lookup', tool: 'get_dietary_restrictions', targetMemberId: liaId, requestedBy: 'Guilherme Silva' }]);
+    expect(world.actions.all[0]).not.toHaveProperty('summary');
+  });
+
+  it('[RF-IA-LIMITES-008] C03 Registro que não se apaga com a conversa', async () => {
+    const world = await invited();
+    const { liaId } = world.family;
+    world.model.add(call('update_member_name', { memberId: liaId, displayName: 'Lia Maria' }), say('Pronto.'));
+    const { events } = await world.send('a lia agora é lia maria', marina);
+    await world.post('DeleteConversation', { conversationId: conversationOf(events) }, marina);
+    expect((await world.actionsOf(marina)).items).toHaveLength(1);
+    // Guilherme is responsible for Lia too, by the real family service.
+    expect((await world.actionsOf(guilherme)).items).toMatchObject([{ tool: 'update_member_name', target: { memberId: liaId }, requestedBy: expect.any(String) as string }]);
+  });
+
   it('the other actions of the family go through the real service after the touch', async () => {
     const world = await invited();
     const { familyId, marinaId, liaId } = world.family;
