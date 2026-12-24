@@ -9,9 +9,6 @@ export const OUTPUT = new URL('../src/adapters/outbound/tools/catalog.generated.
 
 const SERVICES = ['family', 'health', 'nutrition'] as const;
 
-/** The result is a link the person shares by a button (RN-IA-CONVERSA-011): it never goes through the model. */
-const NOT_FOR_THE_MODEL = new Set(['GetInviteShareLink']);
-
 /**
  * Commands the assistant can use. Each one needs its card in `confirmations.ts` or `results.ts`, with approved texts of
  * the catalog: the others wait for theirs.
@@ -27,9 +24,11 @@ const COMMANDS = new Set([
   'ConvertDependentToAdult',
   'CopyDiaryMeal',
   'CopyWorkout',
+  'CreateAccountLinkInvite',
   'CreateCustomExercise',
   'CreateFood',
   'CreateGoal',
+  'CreateInvite',
   'DeleteCustomExercise',
   'DeleteDiaryEntry',
   'DeleteFood',
@@ -49,6 +48,7 @@ const COMMANDS = new Set([
   'RemoveMember',
   'RemoveWorkoutFromPlan',
   'RenameFamily',
+  'RenewInvite',
   'RevokeInvite',
   'SetDietaryRestrictions',
   'SetFavoriteItem',
@@ -61,6 +61,7 @@ const COMMANDS = new Set([
   'UpdateGoal',
   'UpdateMemberProfile',
   'UpdateMenuMeal',
+  'UpdateMyPreferences',
   'UpdateProgressEntry',
   'UpdateRecipe',
 ]);
@@ -96,6 +97,26 @@ const LOOKUP_PARAMS: Readonly<Record<string, Readonly<Record<string, object>>>> 
   RemoveWorkoutFromPlan: PLAN_LOOKUP,
   UpdateDiaryEntry: DIARY_LOOKUP,
   UpdateProgressEntry: PROGRESS_LOOKUP,
+};
+
+const oneOf = (values: readonly string[], description: string) => ({ type: 'string', enum: values, description });
+
+/**
+ * Parameters written for the model where the contract has another shape, or where leaving one out means something. The
+ * order of the navigation and the shortcuts of the home are only changed on the screen (UA-APP-NAV, UA-INI-ATALHO).
+ */
+const OWN_PARAMS: Readonly<Record<string, Readonly<Record<string, object>>>> = {
+  UpdateMyPreferences: {
+    language: oneOf(['en-US', 'pt-BR', 'system'], 'Language of the app. `system`: the one of the device. Only when the person asks to change the app, not just the language of the answer.'),
+    bodyWeight: oneOf(['kg', 'lb'], 'Body weight. Only the units the person named; for a whole system, the four of them in the same call.'),
+    bodyMeasures: oneOf(['cm', 'in'], 'Body measurements and height.'),
+    trainingLoad: oneOf(['kg', 'lb'], 'Load of the workouts.'),
+    food: oneOf(['metric', 'us'], 'Foods. `metric`: g and ml; `us`: oz and fl oz.'),
+  },
+};
+
+const OPTIONAL_PARAMS: Readonly<Record<string, Readonly<Record<string, string>>>> = {
+  LookupFoodByBarcode: { barcode: 'Number of the code. Leave out when the person wants to scan a package: the app offers its reader, where there is one.' },
 };
 
 /**
@@ -189,13 +210,15 @@ const toolsOf = (service: string, kind: 'query' | 'command', contract: Omit<Cont
   return tool.split(' | ').map((toolName) => {
     const fixedParams = FIXED_PARAMS[toolName];
     const lookup = LOOKUP_PARAMS[contract.title] ?? {};
+    const optional = OPTIONAL_PARAMS[contract.title] ?? {};
     const explicit = EXPLICIT_PARAMS[contract.title] ?? {};
     const newIdParam = NEW_ID_PARAMS[contract.title];
     const properties: Record<string, object> = {
-      ...Object.fromEntries(Object.entries(params.properties).filter(([name]) => !SYSTEM_PARAMS.has(name) && !HIDDEN_PARAMS.has(name) && !HIDDEN_OF[contract.title]?.includes(name) && name !== newIdParam && !(fixedParams && name in fixedParams)).map(([name, schema]) => [name, { ...schema, ...(service === 'nutrition' ? NARROWED[name] : {}), ...NARROWED_OF[contract.title]?.[name] }])),
+      ...Object.fromEntries(Object.entries(OWN_PARAMS[contract.title] ?? params.properties).filter(([name]) => !SYSTEM_PARAMS.has(name) && !HIDDEN_PARAMS.has(name) && !HIDDEN_OF[contract.title]?.includes(name) && name !== newIdParam && !(fixedParams && name in fixedParams)).map(([name, schema]) => [name, { ...schema, ...(service === 'nutrition' ? NARROWED[name] : {}), ...NARROWED_OF[contract.title]?.[name] }])),
       ...lookup,
       ...explicit,
     };
+    for (const [name, description] of Object.entries(optional)) properties[name] = { ...properties[name], description };
     // Who a command of the family is about is never a guess; everywhere else, it is the person of the chat (RN-IA-FERRAMENTAS-005).
     const defaultsToSelf = 'memberId' in properties && (kind === 'query' || service !== 'family');
     if (defaultsToSelf) properties.memberId = { ...properties.memberId, description: 'Target member. Leave out for the person of the chat.' };
@@ -217,7 +240,7 @@ const toolsOf = (service: string, kind: 'query' | 'command', contract: Omit<Cont
         type: 'object',
         additionalProperties: false,
         properties,
-        required: [...new Set([...(params.required ?? []), ...REQUIRED_LOOKUPS.filter((name) => name in lookup), ...Object.keys(explicit)])].filter((name) => name in properties && !(defaultsToSelf && name === 'memberId')),
+        required: [...new Set([...(params.required ?? []), ...REQUIRED_LOOKUPS.filter((name) => name in lookup), ...Object.keys(explicit)])].filter((name) => name in properties && !(name in optional) && !(defaultsToSelf && name === 'memberId')),
       },
     };
   });
@@ -241,7 +264,7 @@ const withoutCitations = (key: string, value: unknown): unknown =>
 export const generate = (): string => {
   const tools = SERVICES.flatMap((service) => [
     ...contractsIn<Contract>(`${service}/queries/`)
-      .filter((contract) => isReady(contract) && !NOT_FOR_THE_MODEL.has(contract.title))
+      .filter((contract) => isReady(contract))
       .flatMap((contract) => toolsOf(service, 'query', contract, contract.properties.params)),
     ...contractsIn<CommandContract>(`${service}/commands/`)
       .filter((contract) => isReady(contract) && COMMANDS.has(contract.title))

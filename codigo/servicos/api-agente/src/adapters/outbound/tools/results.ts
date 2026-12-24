@@ -4,6 +4,7 @@ import type { ActionStep, PendingCommand } from '../../../domain/pending-action.
 import type { ToolContext } from '../../../ports/tools.ts';
 import type { Args, TO_CONFIRM } from './confirmation-card.ts';
 import { diaryOf, findDiaryEntry, findProgressEntry, portionAfter, recordedMeasure } from './entries.ts';
+import { FAMILY_RESULTS } from './family.ts';
 import { addFoodMeasure, addFoodToFamily, createFood, setFoodAllergens, updateFood, updateRecipe } from './foods.ts';
 import { createGoal, updateGoal } from './goals.ts';
 import { MAX_VALUE, amountLabel, dateLabel, dayLabel, joined, mealLabel, measureLabel, numberLabel, portionLabel, textOf, type Meal, type Measured, type TextKey } from './labels.ts';
@@ -22,6 +23,10 @@ export interface DirectCommand {
   readonly target?: ActionStep['target'];
   /** Card shown after it is made. */
   readonly result: { readonly title: string; readonly meta?: string; readonly link: { readonly destination: string; readonly entityId?: string } };
+  /** The body of the command, when the tool takes other parameters than the contract. */
+  readonly body?: Readonly<Record<string, unknown>>;
+  /** What the card only has after the command, from its result, and the buttons that come after it. */
+  readonly completed?: (result: unknown) => { readonly meta?: string; readonly shown?: readonly MessagePart[] };
   /** Id of what was created, for the link of the card. */
   readonly createdId?: (result: unknown, aggregateId: string) => string;
   /** What the tool adds to the command. */
@@ -109,6 +114,7 @@ const updateDiaryEntry: DescribeDirect = async (args, context, read) => {
 
 /** By command. One without its entry cannot be offered: the catalog refuses to load. */
 export const RESULTS: Readonly<Record<string, DescribeDirect>> = {
+  ...FAMILY_RESULTS,
   AddDependent: ({ displayName }, { locale }) => ({
     title: 'family.addDependent',
     value: String(displayName),
