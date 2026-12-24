@@ -1,9 +1,9 @@
 {
   "modulo": "01-identidade-e-familia",
-  "sha": "bd0350d6c7",
-  "data": "2026-12-24T21:34:52",
+  "sha": "37b90b1236",
+  "data": "2026-12-24T23:37:41",
   "pronto": false,
-  "bloqueios": 25,
+  "bloqueios": 27,
   "secoes": [
     {
       "chave": "requisitos",
@@ -19,6 +19,7 @@
       "chave": "prototipo",
       "titulo": "Protótipos: auditoria do gabarito (controles nativos, tamanho zero, vazamento, classes, estados)",
       "bloqueios": [
+        "a auditoria do protótipo é anterior ao protótipo atual de: InicioDependente (rode de novo)",
         "Convite [estado] desenha o mesmo que `vazio`: o protótipo não trata esse estado? (1×, ex.: adulto@compact)",
         "CriarFamilia [estado] desenha o mesmo que `padrao`: o protótipo não trata esse estado? (1×, ex.: vazio@compact)",
         "FamiliaAdaptativa [estado] desenha o mesmo que `nenhum`: o protótipo não trata esse estado? (1×, ex.: &pane=detail@compact)",
@@ -31,7 +32,9 @@
     {
       "chave": "consistencia",
       "titulo": "Protótipos: consistência entre tamanhos, estados e telas da capacidade",
-      "bloqueios": [],
+      "bloqueios": [
+        "a consistência dos protótipos é anterior ao protótipo atual de: InicioDependente (rode de novo)"
+      ],
       "avisos": [
         "Login [parcial] `mfp-spinner`: largura/posição/fonte (0, 14, 16) → (1, 14, 16) (vigésimos da tela, px) em Login: carregando@expanded; continua como era em CriarFamilia: criando@expanded",
         "Login [tamanho] mudou só em expanded (1 estado(s): carregando); compact, medium, large iguais à base",
@@ -62,7 +65,7 @@
       "chave": "matriz",
       "titulo": "Matriz cenário → estado → item do roteiro",
       "bloqueios": [
-        "5 estado(s) de protótipo sem item no roteiro nem em `estados_sem_captura`, ex.: InicioDependente `inicio`, InicioDependente `salvo`, InicioDependente `familia`, InicioDependente `editarMeta`, InicioDependente `semPermissao`",
+        "2 estado(s) de protótipo sem item no roteiro nem em `estados_sem_captura`, ex.: InicioDependente `familia`, InicioDependente `semPermissao`",
         "RF-IDF-MEMBRO-011: sem item no roteiro para a tela InicioDependente em Android (acrescente o item, ou decida `telas_por_plataforma` / `adiamentos`)",
         "RF-IDF-MEMBRO-011: sem item no roteiro para a tela InicioDependente em iOS (acrescente o item, ou decida `telas_por_plataforma` / `adiamentos`)",
         "RF-IDF-MEMBRO-011: sem item no roteiro para a tela InicioDependente em Web (acrescente o item, ou decida `telas_por_plataforma` / `adiamentos`)",
