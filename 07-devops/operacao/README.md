@@ -16,7 +16,7 @@ Esqueleto de como o sistema é operado em produção. O **detalhamento de observ
 - Alertas e SLOs sugeridos: [`alertas-e-slos.md`](../../03-arquitetura/01-sistema/08-observabilidade-e-feature-toggles/alertas-e-slos.md).
 - Canal de alerta: SNS → e-mail/chat (definir destinatários).
 - Painéis: 3 dashboards por ambiente ([ADR-0011](../../03-arquitetura/01-sistema/02-decisoes-adr/0011-metricas-alertas-e-dashboards.md)).
-- Custo: AWS Budgets por conta de workload (`dev` US$ 20/mês, `prod` US$ 50/mês — PQ-068), criados na conta pagadora `mfp-management`, com alertas em 50%, 80% e 100% do real e 100% do previsto (RNF-CUSTOS-003/009); Cost Anomaly Detection (RNF-CUSTOS-004); dashboard de custos (1.1).
+- Custo: AWS Budgets por conta de workload (`dev` US$ 40/mês, `prod` US$ 50/mês — PQ-068), criados na conta pagadora `mfp-management`, com alertas em 50%, 80% e 100% do real e 100% do previsto (RNF-CUSTOS-003/009); Cost Anomaly Detection (RNF-CUSTOS-004); dashboard de custos (1.1).
 
 ### 1.1 Dashboard de custos
 
@@ -127,7 +127,7 @@ O `servico-tarefas-e-calendario` autoriza pela própria cópia da família, alim
 | Rotina | Frequência |
 |---|---|
 | Revisar alarmes disparados e o dashboard de custos (por conta, componente e LLM por família) | Semanal |
-| Revisão de custos contra o orçamento (`dev` US$ 20, `prod` US$ 50) e da lista de custos fixos aceitos (RNF-CUSTOS-010) | Mensal |
+| Revisão de custos contra o orçamento (`dev` US$ 40, `prod` US$ 50) e da lista de custos fixos aceitos (RNF-CUSTOS-010) | Mensal |
 | Revisar drift e achados do GuardDuty/Security Hub | Semanal |
 | Revisar feature flags vencidas | Mensal |
 | Atualizar dependências e CDK | Mensal |
