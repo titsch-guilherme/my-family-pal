@@ -12,7 +12,7 @@ atualizado: 2026-12-24
 O texto completo de cada DEC está no [registro](atas-e-decisoes/decisoes-de-implementacao.md); as que deixaram de valer, no [arquivo](atas-e-decisoes/arquivo/decisoes-arquivadas.md).
 Decisões adiadas (ainda sem decisão) ficam em [`09-memoria-multi-sessao/decisoes-adiadas.md`](../09-memoria-multi-sessao/decisoes-adiadas.md) e perguntas em [`backlog/perguntas-em-aberto.md`](backlog/perguntas-em-aberto.md).
 
-## Decisões de implementação perenes (291)
+## Decisões de implementação perenes (294)
 
 | ID | Decisão | Onde vale |
 |---|---|---|
@@ -307,6 +307,9 @@ Decisões adiadas (ainda sem decisão) ficam em [`09-memoria-multi-sessao/deciso
 | DEC-1248 | Rodada r03 do módulo 08 aprovada inteira: | `01-requisitos-funcionais/08-tarefas-e-calendario`; ADR-0071; ADR-0078; ADR-0086 a ADR-0090 |
 | DEC-1249 | O módulo 08 ganha todos os protótipos de uma vez. | `05-design/telas/2-em-revisao/tarefas-e-calendario`; `05-design/fluxos/2-em-revisao/tarefas-e-calendario`;… |
 | DEC-1250 | Protótipos do módulo 08 aprovados (r04): | `05-design/telas/3-aprovado/tarefas-e-calendario`; `05-design/fluxos/3-aprovado/tarefas-e-calendario`;… |
+| DEC-1251 | Ajustes do módulo 08 aprovados (r05): | QuadroTarefas, FormularioTarefa e AgendasConectadas em `05-design/telas/3-aprovado/tarefas-e-calendario`;… |
+| DEC-1252 | Os 11 RNFs do módulo 08 estão aprovados | `02-requisitos-nao-funcionais/01-sistema`; `01-requisitos-funcionais/08-tarefas-e-calendario` |
+| DEC-1253 | `CAP-TAR-AGENDA` e ADR-0088 reaprovados (r06): | `01-requisitos-funcionais/08-tarefas-e-calendario/capacidades/agendas-externas`; ADR-0088 |
 
 ## Decisões de implementação temporárias abertas (67)
 

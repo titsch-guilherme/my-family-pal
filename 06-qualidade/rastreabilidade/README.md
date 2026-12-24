@@ -695,7 +695,7 @@ Proposta da rodada r09 do 07 (INI-01 e INI-02). O painel lê duas consultas agre
 
 ### 1.8 Tarefas e calendário (`RF-TAR-*`)
 
-Requisitos aprovados em 2026-12-24 e telas aprovadas na r04 ([índice](../../05-design/telas/tarefas-e-calendario.md)). Contratos em [`catalogo-tarefas-e-calendario.md`](../../03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-tarefas-e-calendario.md), com schemas em `codigo/contratos/planner` e `codigo/contratos/notifications` (proposto).
+Requisitos aprovados em 2026-12-24 e telas aprovadas na r04 e na r05 ([índice](../../05-design/telas/tarefas-e-calendario.md)). Contratos em [`catalogo-tarefas-e-calendario.md`](../../03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-tarefas-e-calendario.md), com schemas em `codigo/contratos/planner` e `codigo/contratos/notifications` (proposto).
 
 #### Quadro de tarefas (`quadro-de-tarefas`)
 
@@ -706,7 +706,7 @@ Requisitos aprovados em 2026-12-24 e telas aprovadas na r04 ([índice](../../05-
 | RF-TAR-QUADRO-003 | Filtrar o quadro | apps | QRY-GetTaskBoard | RNF-USAB-011 | ADR-0042 | QuadroTarefas `filtro`, `filtrado` | NI |
 | RF-TAR-QUADRO-004 | Buscar uma tarefa | apps, tar | QRY-SearchTasks | RNF-DESEMP-001 | ADR-0087 | QuadroTarefas `busca`, `buscaVazia` | NI |
 | RF-TAR-QUADRO-005 | Marcar e desmarcar como feita | apps, tar | CMD-CompleteTaskOccurrence, CMD-ReopenTaskOccurrence, EVT-TaskOccurrenceCompleted, EVT-TaskOccurrenceReopened | RNF-USAB-014, RNF-CQRS-CONS-002, RNF-CQRS-DISP-001 | ADR-0087, ADR-0078, ADR-0042 | QuadroTarefas `marcada`, `acoesDia`, `marcarSemConexao` | NI |
-| RF-TAR-QUADRO-006 | Pular uma vez | apps, tar | CMD-SkipTaskOccurrence, CMD-UnskipTaskOccurrence, EVT-TaskOccurrenceSkipped, EVT-TaskOccurrenceUnskipped | RNF-USAB-011 | ADR-0087 | QuadroTarefas `acoes`, `acoesUnica`, `pulada` | NI |
+| RF-TAR-QUADRO-006 | Pular uma vez | apps, tar | CMD-SkipTaskOccurrence, CMD-UnskipTaskOccurrence, EVT-TaskOccurrenceSkipped, EVT-TaskOccurrenceUnskipped | RNF-USAB-011 | ADR-0087 | QuadroTarefas `acoes`, `acoesUnica`, `pulada`, `acoesPulada` | NI |
 | RF-TAR-QUADRO-007 | Editar uma tarefa | apps, tar | CMD-UpdateTask, QRY-GetTask, EVT-TaskUpdated | RNF-CQRS-DISP-001 | ADR-0087 | QuadroTarefas `acoes`; FormularioTarefa `editar`, `alcance`, `alcanceMembros`, `excluidaPorOutro` | NI |
 | RF-TAR-QUADRO-008 | Excluir uma tarefa | apps, tar | CMD-DeleteTask, EVT-TaskDeleted | RNF-USAB-011 | ADR-0087 | QuadroTarefas `acoes`, `excluir`, `excluirTudo`, `excluida` | NI |
 | RF-TAR-QUADRO-009 | O quadro do dependente com conta | apps, tar | QRY-GetTaskBoard, CMD-CompleteTaskOccurrence | RNF-PRIV-003, RNF-CQRS-SEG-001 | ADR-0015, ADR-0086 | QuadroTarefas `dependente`, `dependenteAcoes` | NI |
@@ -728,7 +728,7 @@ Requisitos aprovados em 2026-12-24 e telas aprovadas na r04 ([índice](../../05-
 | RF-TAR-CHORE-002 | Tarefa doméstica fica pendente até ser feita | apps, tar | QRY-GetTaskBoard, CMD-CompleteTaskOccurrence | RNF-I18N-011, RNF-USAB-008 | ADR-0087 | QuadroTarefas `hoje` | NI |
 | RF-TAR-CHORE-003 | O novo ciclo encerra a pendência anterior | apps, tar | QRY-GetTaskBoard | RNF-I18N-011 | ADR-0087 | QuadroTarefas `novoCiclo` | NI |
 | RF-TAR-CHORE-004 | Repetir a partir da conclusão | apps, tar | CMD-CreateChore, CMD-CompleteTaskOccurrence | RNF-I18N-011 | ADR-0087 | FormularioTarefa `repetirConclusao` | NI |
-| RF-TAR-CHORE-005 | Deixar livre para quem puder fazer | apps, tar | CMD-CreateChore, CMD-CompleteTaskOccurrence, CMD-ClaimTaskOccurrence, EVT-TaskOccurrenceClaimed | RNF-CQRS-CONS-002 | ADR-0087 | QuadroTarefas `livreFeita`, `quemFez`, `pega`, `jaPega`, `acoesLivre`; FormularioTarefa `livre` | NI |
+| RF-TAR-CHORE-005 | Deixar livre para quem puder fazer | apps, tar | CMD-CreateChore, CMD-CompleteTaskOccurrence, CMD-ClaimTaskOccurrence, EVT-TaskOccurrenceClaimed | RNF-CQRS-CONS-002 | ADR-0087 | QuadroTarefas `livreFeita`, `quemFez`, `pega`, `jaPega`, `acoesLivre`, `acoesPega`; FormularioTarefa `livre` | NI |
 | RF-TAR-CHORE-006 | Dar a tarefa a mais de um membro | apps, tar | CMD-CreateChore, CMD-CompleteTaskOccurrence | RNF-USAB-010 | ADR-0087 | FormularioTarefa `cadaUm` | NI |
 | RF-TAR-CHORE-007 | Revezar entre membros | apps, tar | CMD-CreateChore, QRY-GetTaskBoard | RNF-USAB-010 | ADR-0087 | FormularioTarefa `revezar` | NI |
 
@@ -776,12 +776,12 @@ Requisitos aprovados em 2026-12-24 e telas aprovadas na r04 ([índice](../../05-
 
 | RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
 |---|---|---|---|---|---|---|---|
-| RF-TAR-AGENDA-001 | Conectar uma conta do Google | apps, tar | CMD-StartCalendarConnection, CMD-FinishCalendarConnection, EVT-CalendarAccountConnected | RNF-SEG-016, RNF-PRIV-018 | ADR-0088 | AgendasConectadas `google`, `googleCancelado`, `escolher` | NI |
-| RF-TAR-AGENDA-002 | Assinar uma agenda por link | apps, tar | CMD-SubscribeCalendarLink, EVT-ExternalCalendarAdded | RNF-SEG-017, RNF-PRIV-018 | ADR-0088, ADR-0071 | AgendasConectadas `link`, `linkIcloud`, `linkOutlook`, `linkInvalido`, `linkRecusado` | NI |
-| RF-TAR-AGENDA-003 | Escolher agendas, donos e o que mostrar | apps, tar | CMD-UpdateExternalCalendar, QRY-ListCalendarConnections, EVT-ExternalCalendarUpdated | RNF-PRIV-018 | ADR-0088 | Calendario `ocupado`; AgendasConectadas `lista`, `agenda`, `outroAdulto` | NI |
+| RF-TAR-AGENDA-001 | Conectar uma conta do Google | apps, tar | CMD-StartCalendarConnection, CMD-FinishCalendarConnection, EVT-CalendarAccountConnected | RNF-SEG-021, RNF-PRIV-018 | ADR-0088 | AgendasConectadas `google`, `googleCancelado`, `escolher` | NI |
+| RF-TAR-AGENDA-002 | Assinar uma agenda por link | apps, tar | CMD-SubscribeCalendarLink, EVT-ExternalCalendarAdded | RNF-SEG-022, RNF-PRIV-018 | ADR-0088, ADR-0071 | AgendasConectadas `link`, `linkIcloud`, `linkOutlook`, `linkInvalido`, `linkRecusado` | NI |
+| RF-TAR-AGENDA-003 | Escolher agendas, donos e o que mostrar | apps, tar | CMD-UpdateExternalCalendar, QRY-ListCalendarConnections, EVT-ExternalCalendarUpdated | RNF-PRIV-018 | ADR-0088 | Calendario `ocupado`; AgendasConectadas `lista`, `agenda`, `agendaLink`, `outroAdulto` | NI |
 | RF-TAR-AGENDA-004 | Manter as agendas atualizadas | apps, tar | CMD-RefreshExternalCalendar, QRY-ListCalendarConnections, EVT-ExternalCalendarSynced | RNF-DISP-011, RNF-DISP-005 | ADR-0088 | Calendario `atualizado`; AgendasConectadas `lista` | NI |
 | RF-TAR-AGENDA-005 | Avisar e reconectar quando a conexão cai | apps, tar | QRY-ListCalendarConnections, CMD-StartCalendarConnection, CMD-FinishCalendarConnection, EVT-CalendarConnectionBroken, CMD-SubscribeCalendarLink | RNF-DISP-011 | ADR-0088 | Calendario `conexaoComProblema`; AgendasConectadas `problema`, `linkParado` | NI |
-| RF-TAR-AGENDA-006 | Desconectar uma agenda ou conta | apps, tar | CMD-DisconnectCalendarAccount, CMD-RemoveExternalCalendar, EVT-CalendarAccountDisconnected, EVT-ExternalCalendarRemoved | RNF-PRIV-018, RNF-PRIV-006 | ADR-0088 | AgendasConectadas `desconectar`, `tirarLink` | NI |
+| RF-TAR-AGENDA-006 | Desconectar uma agenda ou conta | apps, tar | CMD-DisconnectCalendarAccount, CMD-RemoveExternalCalendar, EVT-CalendarAccountDisconnected, EVT-ExternalCalendarRemoved | RNF-PRIV-018, RNF-PRIV-006 | ADR-0088 | AgendasConectadas `desconectar`, `agendaLink`, `tirarLink` | NI |
 
 #### Lembretes (`lembretes`)
 
@@ -878,7 +878,7 @@ Fonte das metas: [`02-requisitos-nao-funcionais/01-sistema`](../../02-requisitos
 | RNF-DISP-011 | Agendas de fora atualizadas e isoladas | Agenda de prova e provedor fora do ar | Integração em dev; Vitest no PR |
 | RNF-I18N-011 | Dia certo em qualquer fuso | Testes por exemplos e propriedades | Vitest no PR |
 | RNF-PRIV-018/019 | Conteúdo mínimo de agendas de fora e de notificações | Teste do que é gravado, apagado e enviado | Vitest no PR; inspeção em aparelho antes da loja |
-| RNF-SEG-016/017 | Credenciais cifradas; busca de link sem alcançar a rede interna | Teste de contrato, varredura de log, endereços proibidos | Vitest no PR; varredura agendada |
+| RNF-SEG-021/022 | Credenciais cifradas; busca de link sem alcançar a rede interna | Teste de contrato, varredura de log, endereços proibidos | Vitest no PR; varredura agendada |
 | RNF-CUSTOS-012 | Custo por família dentro da estimativa | Medição por tag com carga simulada | Revisão mensal |
 | RNF-USAB-014 | Marcar em um toque, acessível | Teste de interface e de acessibilidade | Testes de componente; auditoria manual |
 

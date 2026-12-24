@@ -136,7 +136,7 @@ describe('privacy', () => {
     }
   });
 
-  it('(RNF-SEG-016) the connections never bring the link or a token back', () => {
+  it('(RNF-SEG-021) the connections never bring the link or a token back', () => {
     const text = JSON.stringify(load('planner/queries/ListCalendarConnections').properties.result);
     expect(text).not.toMatch(/"(url|token|accessToken|refreshToken)"/);
   });
