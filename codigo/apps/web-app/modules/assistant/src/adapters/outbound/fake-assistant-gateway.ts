@@ -4,6 +4,7 @@
 
 import type { AssistantAction, AssistantGateway, AssistantStart, ConversationSummary } from '../../domain/assistant-gateway.ts';
 import type { AnswerEvent, ConfirmationPart, Conversation, Message, MessagePart, MessageState } from '../../domain/conversation.ts';
+import { adjustedPlan, lunch, planOfLia, snackOfLia, snackToCheck, strengthPlan, WHOLE_PLAN } from './prototype-proposals.ts';
 
 const ADMIN: AssistantStart = {
   availability: 'available',
@@ -91,7 +92,51 @@ const afterwards = (conversation: Conversation, ...parts: readonly MessagePart[]
   messages: [...conversation.messages, { messageId: `${conversation.conversationId}-3`, role: 'assistant', state: 'complete', parts }],
 });
 
+const PLAN = 'monta um treino de força de 4 dias para mim';
+const PLAN_READY = text('Montei um plano de 4 treinos, na ordem A B C D. Veja se faz sentido.');
+const LUNCH = 'almocei 150 g de arroz, uma concha de feijão e um filé de frango grelhado de 120 g';
+const FOUND = text('Achei os três alimentos. Confira antes de registrar.');
+const notDone = (messageKey: string): MessagePart => ({ type: 'notice', kind: 'error', messageKey });
+
 export const PROTOTYPE_CONVERSATIONS: Readonly<Record<string, Conversation>> = {
+  plano: {
+    conversationId: 'conv-plano',
+    messages: [
+      ...exchange('plano-antes', PLAN, 'complete', text('Você treina com quais equipamentos?')).messages,
+      ...exchange('plano', 'academia completa', 'complete', PLAN_READY, strengthPlan({ items: WHOLE_PLAN })).messages,
+    ],
+  },
+  ajustar: exchange('ajustar', PLAN, 'complete', PLAN_READY, strengthPlan({ items: WHOLE_PLAN })),
+  'plano-ajustado': {
+    conversationId: 'conv-plano-ajustado',
+    messages: [
+      ...exchange('plano-antigo', PLAN, 'complete', PLAN_READY, strengthPlan({ state: 'superseded', items: WHOLE_PLAN.slice(0, 1) })).messages,
+      ...exchange('plano-novo', 'troca o supino por flexão e tira o treino D', 'complete', text('Troquei o supino reto por flexão de braço e tirei o treino D.'), adjustedPlan()).messages,
+    ],
+  },
+  'plano-salvo': afterwards(
+    exchange('plano-salvo', PLAN, 'complete', PLAN_READY, strengthPlan({ state: 'saved', link: { destination: 'health.plan' } })),
+    text('Plano salvo. O plano anterior ficou guardado como inativo.'),
+  ),
+  'plano-dependente': exchange('plano-dependente', 'monta um treino para a lia, duas vezes por semana, em casa', 'complete', text('Montei dois treinos curtos, sem carga, para fazer em casa.'), planOfLia()),
+  'plano-expirado': exchange('plano-expirado', PLAN, 'complete', PLAN_READY, strengthPlan({ state: 'expired' })),
+  'plano-descartado': exchange('plano-descartado', PLAN, 'complete', PLAN_READY, strengthPlan({ state: 'discarded' })),
+  'plano-falha': exchange('plano-falha', PLAN, 'complete', PLAN_READY, strengthPlan(), notDone('assistant.proposal.saveFailedPlan')),
+  'plano-recusado': exchange(
+    'plano-recusado',
+    'estou com dor no joelho, monta um treino de perna',
+    'complete',
+    text('Com dor no joelho, não vou montar um treino de perna.'),
+    text('Vale procurar um profissional de saúde ou de educação física antes de treinar.'),
+  ),
+  refeicao: exchange('refeicao', LUNCH, 'complete', FOUND, lunch()),
+  'refeicao-marcas': afterwards(
+    exchange('refeicao-marcas', 'comi uma banana e um pão de queijo da padaria', 'complete', text('Usei a medida padrão da banana. Não achei o pão de queijo da padaria.'), snackToCheck()),
+    text('Posso registrar só as calorias do pão de queijo, se você me disser quantas.'),
+  ),
+  'refeicao-dependente': exchange('refeicao-dependente', 'a lia comeu meio sanduíche de queijo no lanche', 'complete', text('Confira o lanche da Lia antes de registrar.'), snackOfLia()),
+  'refeicao-registrada': afterwards(exchange('refeicao-registrada', LUNCH, 'complete', FOUND, lunch({ state: 'saved', link: { destination: 'nutrition.diary' } })), text('Almoço registrado no seu diário.')),
+  'refeicao-falha': exchange('refeicao-falha', LUNCH, 'complete', FOUND, lunch(), notDone('assistant.proposal.logFailed')),
   confirmacao: exchange('confirmacao', INVITE, 'complete', CAN_CANCEL, cancelInvite('pending')),
   reforcada: exchange('reforcada', REMOVE, 'complete', CHECK, removeMarina('pending', { labelKey: 'assistant.confirm.label.data', value: 'Os dados dela nesta família são apagados' })),
   confirmada: afterwards(exchange('confirmada', INVITE, 'complete', CAN_CANCEL, cancelInvite('confirmed')), text('Convite cancelado.'), {
@@ -234,8 +279,15 @@ export function createFakeAssistantGateway({ state = '', stepMs = 180 }: FakeAss
     stop: () => Promise.resolve(),
     decide: (pendingActionId, decision) => {
       const cardState = decision === 'confirm' ? 'confirmed' : 'cancelled';
-      changeParts((part) => (part.type === 'confirmation' && part.pendingActionId === pendingActionId && part.state === 'pending' ? { ...part, state: cardState } : part));
-      return Promise.resolve(cardState);
+      const proposalState = decision === 'confirm' ? 'saved' : 'discarded';
+      let isProposal = false;
+      changeParts((part) => {
+        if ((part.type !== 'confirmation' && part.type !== 'proposal') || part.pendingActionId !== pendingActionId || part.state !== 'pending') return part;
+        if (part.type === 'confirmation') return { ...part, state: cardState };
+        isProposal = true;
+        return { ...part, state: proposalState };
+      });
+      return Promise.resolve(isProposal ? proposalState : cardState);
     },
     undo: (actionId) => {
       changeParts((part) => (part.type === 'result_card' && part.actionId === actionId ? { ...part, undo: { state: 'done' } } : part));

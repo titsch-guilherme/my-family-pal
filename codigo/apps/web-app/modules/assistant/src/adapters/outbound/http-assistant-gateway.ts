@@ -7,20 +7,21 @@ import type { AnswerEvent, Conversation, Message, MessagePart, Resolution } from
 const PATH = '/agent/v1';
 /** Most items the contracts give at a time. Both lists cover 90 days, so the pages are few. */
 const PAGE = 50;
-const DRAWN: ReadonlySet<string> = new Set<MessagePart['type']>(['text', 'tool_status', 'result_card', 'notice', 'confirmation']);
+const DRAWN: ReadonlySet<string> = new Set<MessagePart['type']>(['text', 'tool_status', 'result_card', 'notice', 'confirmation', 'proposal']);
 
 const isDrawn = (part: MessagePart): boolean => DRAWN.has(part.type) || (part.type === 'device_action' && part.action === 'open_screen');
-/** How long a card can be confirmed (RF-IA-LIMITES-005). */
-const TIME_TO_CONFIRM_MS = 5 * 60_000;
+/** How long a change can be confirmed (RF-IA-LIMITES-005) and a proposal saved (RF-IA-PLANOS-001). */
+const TIME_TO_DECIDE_MS = { confirmation: 5 * 60_000, proposal: 30 * 60_000 } as const;
 
 /**
  * The service only gives as pending what can still be confirmed. When the clock of the device says the time is already over,
  * or is longer than the whole, that clock is wrong: the time is then counted from now. The service has the last word.
  */
 function onThisClock(part: MessagePart): MessagePart {
-  if (part.type !== 'confirmation' || part.state !== 'pending' || !part.expiresAt) return part;
+  if ((part.type !== 'confirmation' && part.type !== 'proposal') || part.state !== 'pending' || !part.expiresAt) return part;
+  const whole = TIME_TO_DECIDE_MS[part.type];
   const left = Date.parse(part.expiresAt) - Date.now();
-  return left > 0 && left <= TIME_TO_CONFIRM_MS ? part : { ...part, expiresAt: new Date(Date.now() + TIME_TO_CONFIRM_MS).toISOString() };
+  return left > 0 && left <= whole ? part : { ...part, expiresAt: new Date(Date.now() + whole).toISOString() };
 }
 
 const partOf = (part: MessagePart): MessagePart => (isDrawn(part) ? onThisClock(part) : { type: 'unknown' });

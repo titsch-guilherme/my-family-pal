@@ -60,6 +60,8 @@ export function AssistantPage() {
   const { talk, conversation } = useTalk(online);
   const session = useOptionalSession();
   const [text, setText] = useState(draft);
+  /** "Ajustar" was touched: the field asks what to change. */
+  const [adjusting, setAdjusting] = useState(false);
   const resumed = useLocation().state === FROM_CONVERSATIONS;
   const navigate = useNavigate();
   const field = useRef<HTMLTextAreaElement | null>(null);
@@ -143,6 +145,7 @@ export function AssistantPage() {
                 label={t.assistant.newConversation}
                 onClick={() => {
                   talk.restart();
+                  setAdjusting(false);
                   if (resumed) void navigate(routes.assistant.root(), { replace: true });
                   field.current?.focus();
                 }}
@@ -165,12 +168,13 @@ export function AssistantPage() {
             if (busy) return;
             ask(request);
             setText('');
+            setAdjusting(false);
           }}
           responding={answering}
           onStop={() => void talk.stop()}
           disabled={disabled}
           overLimit={length > MAX_MESSAGE_LENGTH ? t.assistant.counter(count(length)) : undefined}
-          labels={{ input: t.assistant.inputLabel, placeholder: t.assistant.inputLabel, send: t.assistant.send, stop: t.assistant.stop }}
+          labels={{ input: t.assistant.inputLabel, placeholder: adjusting ? t.assistant.proposal.adjustHint : t.assistant.inputLabel, send: t.assistant.send, stop: t.assistant.stop }}
           inputRef={field}
           {...(name ? { context: t.assistant.actingAs(name), actor: { name } } : {})}
           suggestions={
@@ -194,6 +198,14 @@ export function AssistantPage() {
           onRetry={busy || disabled ? undefined : retry}
           // A card already shown can still be decided when the limit or a pause begins: it calls no model.
           onDecide={answering || !online ? undefined : (pendingActionId, decision) => void talk.decide(pendingActionId, decision)}
+          onAdjust={
+            disabled
+              ? undefined
+              : () => {
+                  setAdjusting(true);
+                  field.current?.focus();
+                }
+          }
           onUndo={busy || !online ? undefined : (actionId) => void talk.undo(actionId)}
         />
       )}

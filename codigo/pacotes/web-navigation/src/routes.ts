@@ -68,6 +68,9 @@ export const routes = {
     workout: (workoutId: string) => `/workouts/${seg(workoutId)}`,
     /** New workout form (RF-SAU-TREINO-003); the Home's first step opens it (RN-INI-PASSOS-001). */
     create: () => '/workouts/new',
+    /** The library, and one exercise of it. */
+    exercises: () => '/workouts/exercises',
+    exercise: (exerciseId: string) => `/workouts/exercises/${seg(exerciseId)}`,
     /** The open session of whoever is using the app; with the workout, that one. */
     session: (workoutId?: string) => (workoutId ? `/workouts/session?workout=${seg(workoutId)}` : '/workouts/session'),
   },
@@ -75,6 +78,7 @@ export const routes = {
     root: (memberId?: string) => forMember('/goals', memberId),
     /** New goal form; the Home's guide opens it (RN-INI-PASSOS-004). */
     create: () => '/goals/new',
+    goal: (goalId: string) => `/goals/${seg(goalId)}`,
   },
   /** Medidas (seção de Saúde, módulo 03; montada pelo módulo `goals`). */
   measurements: {

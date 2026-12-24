@@ -4,10 +4,11 @@
 import { Badge, Banner, Button, Chat, ChatBubble, ChatResult, ChatStatus, ChatText } from '@mfp/ui';
 import { useLayoutEffect, useRef, type ReactNode } from 'react';
 import { Link } from 'react-router';
-import { textOf, type Conversation, type Decision, type Message, type NoticePart, type ResultCardPart } from '../../../domain/conversation.ts';
+import { textOf, unsavedProposal, type Conversation, type Decision, type Message, type NoticePart, type ResultCardPart } from '../../../domain/conversation.ts';
 import { ConfirmationCard } from './ConfirmationCard.tsx';
 import { Glyph } from './Glyph.tsx';
 import { noticeText, pathOf, statusText } from './labels.ts';
+import { ProposalView } from './ProposalView.tsx';
 import { t } from './texts.ts';
 
 const DOMAIN_ICON: Readonly<Record<ResultCardPart['domain'], string>> = {
@@ -113,11 +114,12 @@ function UserMessage({ message, onRetry }: { readonly message: Message; readonly
 }
 
 /** Text and result cards share a bubble; a notice or a status stands between bubbles. */
-function AssistantMessage({ message, conversation: { deciding, notUndone }, onRetry, onDecide, onUndo }: {
+function AssistantMessage({ message, conversation: { deciding, notUndone }, onRetry, onDecide, onAdjust, onUndo }: {
   readonly message: Message;
   readonly conversation: Conversation;
   readonly onRetry: (() => void) | undefined;
   readonly onDecide: ConversationViewProps['onDecide'];
+  readonly onAdjust: ConversationViewProps['onAdjust'];
   readonly onUndo: ConversationViewProps['onUndo'];
 }) {
   const blocks: ReactNode[] = [];
@@ -139,6 +141,12 @@ function AssistantMessage({ message, conversation: { deciding, notUndone }, onRe
     }
     inside = [];
   };
+  const unsaved = unsavedProposal(message);
+  /** What was not saved is saved again as it is on the card. An answer that failed is asked again. */
+  const retryOf = (notice: NoticePart) => {
+    if (unsaved && notice.kind === 'error' && notice.messageKey !== 'assistant.error.permission') return onDecide && (() => onDecide(unsaved.pendingActionId, 'confirm'));
+    return notice.retry && message.state === 'failed' ? onRetry : undefined;
+  };
   message.parts.forEach((part, index) => {
     switch (part.type) {
       case 'text':
@@ -154,8 +162,23 @@ function AssistantMessage({ message, conversation: { deciding, notUndone }, onRe
         break;
       case 'notice':
         close();
-        blocks.push(<Notice key={`notice-${index}`} part={part} onRetry={part.retry && message.state === 'failed' ? onRetry : undefined} />);
+        blocks.push(<Notice key={`notice-${index}`} part={part} onRetry={retryOf(part)} />);
         break;
+      case 'proposal': {
+        close();
+        const { pendingActionId } = part;
+        blocks.push(
+          <ProposalView
+            key={pendingActionId}
+            part={part}
+            deciding={deciding === pendingActionId}
+            onDecide={onDecide && ((decision) => onDecide(pendingActionId, decision))}
+            onAdjust={onAdjust}
+            onAskAgain={onRetry}
+          />,
+        );
+        break;
+      }
       case 'confirmation': {
         close();
         const { pendingActionId } = part;
@@ -194,10 +217,12 @@ export interface ConversationViewProps {
   /** Asks again what this message says, or answers. `undefined` while nothing can be sent. */
   readonly onRetry: ((message: Message) => void) | undefined;
   readonly onDecide: ((pendingActionId: string, decision: Decision) => void) | undefined;
+  /** Takes the person to the field, to say what to change in a proposal. */
+  readonly onAdjust: (() => void) | undefined;
   readonly onUndo: ((actionId: string) => void) | undefined;
 }
 
-export function ConversationView({ conversation, onRetry, onDecide, onUndo }: ConversationViewProps) {
+export function ConversationView({ conversation, onRetry, onDecide, onAdjust, onUndo }: ConversationViewProps) {
   return (
     <Chat label={t.nav.assistant}>
       {conversation.messages.map((message) => {
@@ -205,7 +230,7 @@ export function ConversationView({ conversation, onRetry, onDecide, onUndo }: Co
         return message.role === 'user' ? (
           <UserMessage key={message.messageId} message={message} onRetry={retry} />
         ) : (
-          <AssistantMessage key={message.messageId} message={message} conversation={conversation} onRetry={retry} onDecide={onDecide} onUndo={onUndo} />
+          <AssistantMessage key={message.messageId} message={message} conversation={conversation} onRetry={retry} onDecide={onDecide} onAdjust={onAdjust} onUndo={onUndo} />
         );
       })}
       {conversation.activity ? <ChatStatus>{statusText(conversation.activity)}</ChatStatus> : null}

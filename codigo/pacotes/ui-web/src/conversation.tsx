@@ -1,5 +1,5 @@
 // Components of the conversation with the assistant (module 04) over the `mfp-*` classes of mfp-components.css:
-// Chat, ChatBubble, ChatText, ChatStatus, ChatResult, ConfirmCard, Composer
+// Chat, ChatBubble, ChatText, ChatStatus, ChatResult, ConfirmCard, ProposalCard, Composer
 // (05-design/design-system/componentes/3-aprovado/<Name>/README.md; specs in 11-especificacoes/00-design-system/<Name>/web-app.md).
 // Texts always come from the caller (catalog or service); nothing here is hard-coded copy.
 
@@ -9,6 +9,8 @@ import { Avatar, IconButton, type AvatarTone } from './display.tsx';
 const cx = (...parts: ReadonlyArray<string | false | null | undefined>) => parts.filter(Boolean).join(' ');
 
 const SHIELD = 'M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6zM9 12l2 2 4-4';
+/** "faísca": what the assistant put together. */
+const SPARK = 'M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z';
 const TRASH = 'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13';
 const ARROW = 'M5 12h14M13 6l6 6-6 6';
 const STOP = 'M7 7h10v10H7z';
@@ -226,6 +228,87 @@ export function ConfirmCard({ header, title, details, changes, consequence, acto
         <span>{actor.text}</span>
       </div>
       <div className="mfp-confirm-card__actions">{actions}</div>
+    </section>
+  );
+}
+
+/* ----------------------------------------------------------------------------------------------- ProposalCard */
+
+export interface ProposalCardItem {
+  /** Workout, food or ingredient. */
+  readonly title: ReactNode;
+  /** "4 exercícios · 45 min", "1 unidade (86 g) · 79 kcal". */
+  readonly detail?: ReactNode;
+  /** Inner lines: the exercises of a workout. */
+  readonly lines?: readonly ReactNode[] | undefined;
+  /** Mark of the item, a `Badge` ("Medida padrão", "Não encontrado"). */
+  readonly badge?: ReactNode;
+  /** It has to be solved before the proposal is saved. */
+  readonly attention?: boolean | undefined;
+}
+
+export interface ProposalCardProps extends Omit<HTMLAttributes<HTMLElement>, 'title'> {
+  /** Overline: "Proposta de plano". */
+  readonly header: ReactNode;
+  readonly title: ReactNode;
+  readonly subtitle?: ReactNode;
+  /** For whom it is, only when it is not the person: the name draws the avatar, the text says it ("Para Lia"). */
+  readonly target?: { readonly name: string; readonly text: ReactNode; readonly tone?: AvatarTone };
+  /** All that will be saved: nothing is left behind a "see more". */
+  readonly items: readonly ProposalCardItem[];
+  readonly total?: { readonly label: ReactNode; readonly value: ReactNode };
+  readonly notice?: ReactNode;
+  readonly noticeEmphasis?: boolean | undefined;
+  /** Saved, discarded, replaced or expired: `actions` holds the outcome and no decision buttons. */
+  readonly resolved?: boolean;
+  /** Save, adjust and discard buttons, or the outcome when resolved. */
+  readonly actions: ReactNode;
+}
+
+export function ProposalCard({ header, title, subtitle, target, items, total, notice, noticeEmphasis, resolved, actions, className, ...rest }: ProposalCardProps) {
+  const titleId = useId();
+  return (
+    <section className={cx('mfp-proposal-card', resolved && 'mfp-proposal-card--resolved', className)} aria-labelledby={titleId} {...rest}>
+      <p className="mfp-proposal-card__header">
+        <Glyph d={SPARK} />
+        {header}
+      </p>
+      <div>
+        <h3 className="mfp-proposal-card__title" id={titleId}>
+          {title}
+        </h3>
+        {subtitle ? <p className="mfp-proposal-card__subtitle">{subtitle}</p> : null}
+      </div>
+      {target ? (
+        <p className="mfp-proposal-card__target">
+          <Avatar name={target.name} {...(target.tone ? { tone: target.tone } : {})} />
+          {target.text}
+        </p>
+      ) : null}
+      <ul className="mfp-proposal-card__items">
+        {items.map(({ title: name, detail, lines, badge, attention }, index) => (
+          <li key={index} className={cx('mfp-proposal-card__item', attention && 'mfp-proposal-card__item--attention')}>
+            <span className="mfp-proposal-card__item-title">{name}</span>
+            {badge}
+            {detail ? <span className="mfp-proposal-card__item-detail">{detail}</span> : null}
+            {lines?.length ? (
+              <ol className="mfp-proposal-card__lines">
+                {lines.map((line, position) => (
+                  <li key={position}>{line}</li>
+                ))}
+              </ol>
+            ) : null}
+          </li>
+        ))}
+      </ul>
+      {total ? (
+        <p className="mfp-proposal-card__total">
+          <span>{total.label}</span>
+          <span>{total.value}</span>
+        </p>
+      ) : null}
+      {notice ? <p className={cx('mfp-proposal-card__notice', noticeEmphasis && 'mfp-proposal-card__notice--emphasis')}>{notice}</p> : null}
+      <div className="mfp-proposal-card__actions">{actions}</div>
     </section>
   );
 }

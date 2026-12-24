@@ -21,7 +21,7 @@ function http(answer: { readonly data?: unknown; readonly events?: readonly unkn
 
 describe('HTTP gateway of the assistant', () => {
   it('sends the request with its own id as the idempotency key', async () => {
-    const { requests, gateway } = http({ events: [{ type: 'part.added', messageId: 'a', partIndex: 0, part: { type: 'proposal', kind: 'recipe' } }] });
+    const { requests, gateway } = http({ events: [{ type: 'part.added', messageId: 'a', partIndex: 0, part: { type: 'from_a_newer_service', kind: 'recipe' } }] });
     const events = [];
     for await (const event of gateway.send({ clientMessageId: 'q1', text: 'oi', locale: 'pt-BR', conversationId: 'c1' })) events.push(event);
     expect(requests).toEqual([

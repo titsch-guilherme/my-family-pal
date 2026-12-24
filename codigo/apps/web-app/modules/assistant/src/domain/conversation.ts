@@ -47,6 +47,30 @@ export interface ConfirmationPart {
   readonly state: 'pending' | 'confirmed' | 'cancelled' | 'expired' | 'superseded';
   readonly expiresAt?: string;
 }
+export interface ProposalItem {
+  readonly title: string;
+  readonly detail?: string;
+  readonly flag?: 'default_measure' | 'not_found' | 'no_quantity' | 'restriction';
+  readonly lines?: readonly string[];
+}
+/** Something the assistant put together, to be reviewed before it is saved (ADR-0054). It shows all that will be saved. */
+export interface ProposalPart {
+  readonly type: 'proposal';
+  readonly pendingActionId: string;
+  readonly kind: 'workout_plan' | 'meal_log' | 'recipe';
+  readonly title: string;
+  readonly subtitle?: string;
+  readonly target?: { readonly memberId: string; readonly displayName: string };
+  readonly items: readonly ProposalItem[];
+  readonly total?: string;
+  readonly noticeKey?: string;
+  readonly noticeEmphasis?: boolean;
+  /** False while an item has to be solved first (RN-IA-RECEITA-003). */
+  readonly saveEnabled: boolean;
+  readonly state: 'pending' | 'saved' | 'discarded' | 'expired' | 'superseded';
+  readonly expiresAt?: string;
+  readonly link?: CardLink;
+}
 /** Takes the person to the screen of something the assistant never does itself (RF-IA-LIMITES-004). */
 export interface OpenScreenPart {
   readonly type: 'device_action';
@@ -58,7 +82,7 @@ export interface OpenScreenPart {
 export interface UnknownPart {
   readonly type: 'unknown';
 }
-export type MessagePart = TextPart | ToolStatusPart | ResultCardPart | NoticePart | ConfirmationPart | OpenScreenPart | UnknownPart;
+export type MessagePart = TextPart | ToolStatusPart | ResultCardPart | NoticePart | ConfirmationPart | ProposalPart | OpenScreenPart | UnknownPart;
 
 export type MessageState = 'complete' | 'streaming' | 'interrupted' | 'failed' | 'not_sent';
 
@@ -106,25 +130,48 @@ const change = (conversation: Conversation, messageId: string, update: (message:
   messages: conversation.messages.map((message) => (message.messageId === messageId ? update(message) : message)),
 });
 
+type Card = ConfirmationPart | ProposalPart;
+const isPending = (part: MessagePart): part is Card => (part.type === 'confirmation' || part.type === 'proposal') && part.state === 'pending';
+const pendingCards = ({ messages }: Pick<Conversation, 'messages'>): readonly Card[] => messages.flatMap((message) => message.parts.filter(isPending));
+
+/** The proposal that was not saved, there for another touch: the notice of the same message says so (ADR-0054). */
+export const unsavedProposal = (message: Message): ProposalPart | undefined =>
+  message.parts.find((part): part is ProposalPart => part.type === 'proposal' && part.state === 'pending');
+
+/** What a card becomes, in the words of a proposal. */
+const AS_PROPOSAL = { confirmed: 'saved', cancelled: 'discarded', expired: 'expired', superseded: 'superseded' } as const;
+
 /** Closes the pending cards: the one with the id, or all of them. */
-const withCards = (conversation: Conversation, state: ConfirmationPart['state'], pendingActionId?: string): Conversation => ({
+const withCards = (conversation: Conversation, state: keyof typeof AS_PROPOSAL, pendingActionId?: string): Conversation => ({
   ...conversation,
   messages: conversation.messages.map((message) => ({
     ...message,
-    parts: message.parts.map((part) =>
-      part.type === 'confirmation' && part.state === 'pending' && (pendingActionId ?? part.pendingActionId) === part.pendingActionId ? { ...part, state } : part,
-    ),
+    parts: message.parts.map((part) => {
+      if (!isPending(part) || (pendingActionId ?? part.pendingActionId) !== part.pendingActionId) return part;
+      return part.type === 'proposal' ? { ...part, state: AS_PROPOSAL[state] } : { ...part, state };
+    }),
   })),
 });
 
 export type Decision = 'confirm' | 'reject';
 /** What the service made of a touch. `undefined`: no answer came back, and only reading again tells. */
-export type Resolution = 'confirmed' | 'cancelled' | 'expired' | 'failed' | undefined;
+export type Resolution = 'confirmed' | 'cancelled' | 'saved' | 'discarded' | 'expired' | 'failed' | undefined;
 
 export function decided({ deciding, ...conversation }: Conversation, resolution: Resolution): Conversation {
   const next = { ...conversation, outdated: true };
-  // One that failed was confirmed: what went wrong comes in the messages.
-  return resolution && deciding ? withCards(next, resolution === 'failed' ? 'confirmed' : resolution, deciding) : next;
+  switch (resolution) {
+    case undefined:
+      return next;
+    case 'saved':
+      return withCards(next, 'confirmed', deciding);
+    case 'discarded':
+      return withCards(next, 'cancelled', deciding);
+    case 'failed':
+      // A proposal waits for another touch (ADR-0054). A change was confirmed: what went wrong comes in the messages.
+      return pendingCards(conversation).some((card) => card.type === 'proposal' && card.pendingActionId === deciding) ? next : withCards(next, 'confirmed', deciding);
+    default:
+      return withCards(next, resolution, deciding);
+  }
 }
 
 /** What the service made of "Desfazer". `undefined`: no answer came back, and only reading again tells. */

@@ -5696,7 +5696,8 @@
         "web:recipes",
         "android:menu",
         "ios:menu",
-        "web:menu"
+        "web:menu",
+        "web:assistant"
       ]
     },
     "nutrition.you": {
@@ -6473,7 +6474,8 @@
         "web:foods",
         "android:recipes",
         "ios:recipes",
-        "web:recipes"
+        "web:recipes",
+        "web:assistant"
       ]
     },
     "foods.emptyFamilyTitle": {
@@ -6536,7 +6538,8 @@
       "destinos": [
         "android:foods",
         "ios:foods",
-        "web:foods"
+        "web:foods",
+        "web:assistant"
       ]
     },
     "foods.alreadyInFamily": {
@@ -6588,7 +6591,8 @@
       "destinos": [
         "android:foods",
         "ios:foods",
-        "web:foods"
+        "web:foods",
+        "web:assistant"
       ]
     },
     "foods.measures": {
@@ -6730,7 +6734,8 @@
       "destinos": [
         "android:foods",
         "ios:foods",
-        "web:foods"
+        "web:foods",
+        "web:assistant"
       ]
     },
     "foods.allergensHint": {
@@ -7015,7 +7020,8 @@
       "destinos": [
         "android:foods",
         "ios:foods",
-        "web:foods"
+        "web:foods",
+        "web:assistant"
       ]
     },
     "diary.previousDay": {
@@ -7231,7 +7237,8 @@
       "destinos": [
         "android:foods",
         "ios:foods",
-        "web:foods"
+        "web:foods",
+        "web:assistant"
       ]
     },
     "diary.loggedByAt": {
@@ -7472,7 +7479,8 @@
       "destinos": [
         "android:foods",
         "ios:foods",
-        "web:foods"
+        "web:foods",
+        "web:assistant"
       ]
     },
     "targets.title": {
@@ -7490,7 +7498,8 @@
       "destinos": [
         "android:foods",
         "ios:foods",
-        "web:foods"
+        "web:foods",
+        "web:assistant"
       ]
     },
     "targets.daily": {
@@ -7577,7 +7586,8 @@
       "destinos": [
         "android:foods",
         "ios:foods",
-        "web:foods"
+        "web:foods",
+        "web:assistant"
       ]
     },
     "targets.emptyTitle": {
@@ -7622,7 +7632,8 @@
       "destinos": [
         "android:foods",
         "ios:foods",
-        "web:foods"
+        "web:foods",
+        "web:assistant"
       ]
     },
     "targets.modeGrams": {
@@ -7976,7 +7987,8 @@
       "destinos": [
         "android:foods",
         "ios:foods",
-        "web:foods"
+        "web:foods",
+        "web:assistant"
       ]
     },
     "targets.removeBody": {
@@ -8234,7 +8246,8 @@
       "destinos": [
         "android:recipes",
         "ios:recipes",
-        "web:recipes"
+        "web:recipes",
+        "web:assistant"
       ]
     },
     "recipes.markFavorite": {
@@ -8333,7 +8346,8 @@
       "destinos": [
         "android:recipes",
         "ios:recipes",
-        "web:recipes"
+        "web:recipes",
+        "web:assistant"
       ]
     },
     "recipes.deleteBody": {
@@ -8523,7 +8537,8 @@
       "destinos": [
         "android:menu",
         "ios:menu",
-        "web:menu"
+        "web:menu",
+        "web:assistant"
       ]
     },
     "menu.repeatWeek": {
@@ -8532,7 +8547,8 @@
       "destinos": [
         "android:menu",
         "ios:menu",
-        "web:menu"
+        "web:menu",
+        "web:assistant"
       ]
     },
     "menu.generateBody": {
@@ -8667,7 +8683,8 @@
       "destinos": [
         "android:menu",
         "ios:menu",
-        "web:menu"
+        "web:menu",
+        "web:assistant"
       ]
     },
     "menu.proteinNotMetTitle": {
@@ -8721,7 +8738,8 @@
       "destinos": [
         "android:menu",
         "ios:menu",
-        "web:menu"
+        "web:menu",
+        "web:assistant"
       ]
     },
     "menu.approveBody": {
@@ -8751,7 +8769,8 @@
       "destinos": [
         "android:menu",
         "ios:menu",
-        "web:menu"
+        "web:menu",
+        "web:assistant"
       ]
     },
     "menu.servings": {
@@ -8787,7 +8806,8 @@
       "destinos": [
         "android:menu",
         "ios:menu",
-        "web:menu"
+        "web:menu",
+        "web:assistant"
       ]
     },
     "menu.leaveEmpty": {
@@ -9145,7 +9165,8 @@
       "destinos": [
         "android:foods",
         "ios:foods",
-        "web:foods"
+        "web:foods",
+        "web:assistant"
       ],
       "nota": "Catálogo de alimentos (módulo 02), implementação do web-app (DEC-071)."
     },
@@ -9584,7 +9605,8 @@
       "destinos": [
         "android:foods",
         "ios:foods",
-        "web:foods"
+        "web:foods",
+        "web:assistant"
       ],
       "nota": "Diário alimentar (módulo 02), implementação do web-app (DEC-102)."
     },
@@ -14153,7 +14175,8 @@
       "destinos": [
         "android:menu",
         "ios:menu",
-        "web:menu"
+        "web:menu",
+        "web:assistant"
       ],
       "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
     },
@@ -14173,7 +14196,8 @@
       "destinos": [
         "android:menu",
         "ios:menu",
-        "web:menu"
+        "web:menu",
+        "web:assistant"
       ],
       "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
     },
@@ -14760,7 +14784,8 @@
         "web:workouts",
         "android:goals",
         "ios:goals",
-        "web:goals"
+        "web:goals",
+        "web:assistant"
       ]
     },
     "common.undo": {
@@ -16047,7 +16072,8 @@
       "destinos": [
         "android:workouts",
         "ios:workouts",
-        "web:workouts"
+        "web:workouts",
+        "web:assistant"
       ]
     },
     "exercises.editTitle": {
@@ -16056,7 +16082,8 @@
       "destinos": [
         "android:workouts",
         "ios:workouts",
-        "web:workouts"
+        "web:workouts",
+        "web:assistant"
       ],
       "nota": "Exercício da família (RF-SAU-EXERCICIO-004)."
     },
@@ -16123,7 +16150,8 @@
       "destinos": [
         "android:workouts",
         "ios:workouts",
-        "web:workouts"
+        "web:workouts",
+        "web:assistant"
       ]
     },
     "exercises.deleteBody": {
@@ -16303,7 +16331,8 @@
       "destinos": [
         "android:workouts",
         "ios:workouts",
-        "web:workouts"
+        "web:workouts",
+        "web:assistant"
       ]
     },
     "workouts.workoutWord": {
@@ -16425,7 +16454,8 @@
       "destinos": [
         "android:workouts",
         "ios:workouts",
-        "web:workouts"
+        "web:workouts",
+        "web:assistant"
       ],
       "nota": "Editor de treino (RF-SAU-TREINO-003, -004)."
     },
@@ -16450,7 +16480,8 @@
       "en-US": "Active workout plan",
       "pt-BR": "Plano de treino ativo",
       "destinos": [
-        "web:workouts"
+        "web:workouts",
+        "web:assistant"
       ],
       "nota": "Web, TRE-12: \"Plano de treino\" por extenso, como no protótipo TreinosPlano da r31."
     },
@@ -17332,7 +17363,8 @@
       "destinos": [
         "android:workouts",
         "ios:workouts",
-        "web:workouts"
+        "web:workouts",
+        "web:assistant"
       ]
     },
     "workouts.copyBody": {
@@ -17388,7 +17420,8 @@
       "destinos": [
         "android:workouts",
         "ios:workouts",
-        "web:workouts"
+        "web:workouts",
+        "web:assistant"
       ]
     },
     "workouts.copied": {
@@ -17511,7 +17544,8 @@
       "en-US": "Create workout plan",
       "pt-BR": "Criar plano de treino",
       "destinos": [
-        "web:workouts"
+        "web:workouts",
+        "web:assistant"
       ],
       "nota": "Ação do estado sem plano (RF-SAU-TREINO-018 C02)."
     },
@@ -17527,7 +17561,8 @@
       "en-US": "Take out of the plan",
       "pt-BR": "Tirar do plano",
       "destinos": [
-        "web:workouts"
+        "web:workouts",
+        "web:assistant"
       ],
       "nota": "Ação do treino do dia; RF-SAU-TREINO-017 (r31, TreinosPlano `tirarDoPlano`)."
     },
@@ -17546,7 +17581,8 @@
         "name"
       ],
       "destinos": [
-        "web:workouts"
+        "web:workouts",
+        "web:assistant"
       ],
       "nota": "RF-SAU-TREINO-017 (r31, TreinosPlano `tirarDoPlano`)."
     },
@@ -17570,7 +17606,8 @@
       "en-US": "Log a finished workout",
       "pt-BR": "Registrar treino feito",
       "destinos": [
-        "web:workouts"
+        "web:workouts",
+        "web:assistant"
       ],
       "nota": "RF-SAU-TREINO-007 (r31, TreinosPlano `registrarFeito`)."
     },
@@ -17788,7 +17825,8 @@
       "en-US": "Archive",
       "pt-BR": "Arquivar",
       "destinos": [
-        "web:workouts"
+        "web:workouts",
+        "web:assistant"
       ],
       "nota": "Botão do plano ativo na tela de planos e da confirmação; RF-SAU-TREINO-018 (r31, TreinosPlano)."
     },
@@ -17799,7 +17837,8 @@
         "name"
       ],
       "destinos": [
-        "web:workouts"
+        "web:workouts",
+        "web:assistant"
       ],
       "nota": "RF-SAU-TREINO-018 C02."
     },
@@ -17904,7 +17943,8 @@
       "en-US": "Use this workout plan",
       "pt-BR": "Usar este plano de treino",
       "destinos": [
-        "web:workouts"
+        "web:workouts",
+        "web:assistant"
       ],
       "nota": "RF-SAU-TREINO-018 C03."
     },
@@ -19761,7 +19801,8 @@
       "destinos": [
         "android:goals",
         "ios:goals",
-        "web:goals"
+        "web:goals",
+        "web:assistant"
       ]
     },
     "goals.created": {
@@ -19782,7 +19823,8 @@
       "destinos": [
         "android:goals",
         "ios:goals",
-        "web:goals"
+        "web:goals",
+        "web:assistant"
       ]
     },
     "goals.actionEdit": {
@@ -19809,7 +19851,8 @@
       "destinos": [
         "android:goals",
         "ios:goals",
-        "web:goals"
+        "web:goals",
+        "web:assistant"
       ]
     },
     "goals.reactivate": {
@@ -19818,7 +19861,8 @@
       "destinos": [
         "android:goals",
         "ios:goals",
-        "web:goals"
+        "web:goals",
+        "web:assistant"
       ],
       "nota": "RF-SAU-OBJETIVO-005 C03: volta a Ativo um objetivo Concluído ou Arquivado."
     },
@@ -19872,7 +19916,8 @@
       "destinos": [
         "android:goals",
         "ios:goals",
-        "web:goals"
+        "web:goals",
+        "web:assistant"
       ]
     },
     "goals.deleteTitle": {
@@ -19884,7 +19929,8 @@
       "destinos": [
         "android:goals",
         "ios:goals",
-        "web:goals"
+        "web:goals",
+        "web:assistant"
       ]
     },
     "goals.deleteBody": {
@@ -20515,7 +20561,8 @@
       "destinos": [
         "android:goals",
         "ios:goals",
-        "web:goals"
+        "web:goals",
+        "web:assistant"
       ]
     },
     "progress.countsFor": {
@@ -21108,7 +21155,8 @@
       "destinos": [
         "android:goals",
         "ios:goals",
-        "web:goals"
+        "web:goals",
+        "web:assistant"
       ]
     },
     "assessment.confirmBody": {

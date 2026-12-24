@@ -2,6 +2,7 @@
 
 import { routes } from '@mfp/web-navigation';
 import type { CardLink, NoticePart } from '../../../domain/conversation.ts';
+import { EN_US, type Texts } from './texts.generated.ts';
 import { t } from './texts.ts';
 
 const locale = () => document.documentElement.lang || 'en-US';
@@ -43,68 +44,19 @@ export function statusText(key: string): string {
   }
 }
 
-/** Text of a confirmation by its key in the catalog, or `undefined` when this version does not have it. */
+/**
+ * Text of a card by its key in the catalog, or `undefined` when this version does not have it. The texts of the cards take one
+ * value at most: the name, the date or the period in the title.
+ */
 export function cardText(key: string, params: Readonly<Record<string, string>> = {}): string | undefined {
-  const name = params.name ?? '';
-  switch (key) {
-    case 'assistant.confirm.title.cancelInvite':
-      return t.assistant.confirm.title.cancelInvite(name);
-    case 'assistant.confirm.title.removeMember':
-      return t.assistant.confirm.title.removeMember(name);
-    case 'assistant.confirm.title.batch':
-      return t.assistant.confirm.title.batch(params.count ?? '');
-    case 'assistant.confirm.title.replaceMenu':
-      return t.assistant.confirm.title.replaceMenu;
-    case 'assistant.confirm.confirm':
-      return t.assistant.confirm.confirm;
-    case 'assistant.confirm.removeMember':
-      return t.assistant.confirm.removeMember(name);
-    case 'assistant.confirm.irreversible':
-      return t.assistant.confirm.irreversible;
-    case 'assistant.confirm.label.who':
-      return t.assistant.confirm.label.who;
-    case 'assistant.confirm.label.effect':
-      return t.assistant.confirm.label.effect;
-    case 'assistant.confirm.label.data':
-      return t.assistant.confirm.label.data;
-    case 'assistant.confirm.label.change':
-      return t.assistant.confirm.label.change;
-    // Titles of the dialogs of the screens that make the same change.
-    case 'adult.promoteTitle':
-      return t.adult.promoteTitle(name);
-    case 'adult.demoteTitle':
-      return t.adult.demoteTitle(name);
-    case 'adult.demoteSelfTitle':
-      return t.adult.demoteSelfTitle;
-    case 'adult.leaveTitle':
-      return t.adult.leaveTitle(params.family ?? '');
-    case 'adult.leave':
-      return t.adult.leave;
-    case 'adult.editName':
-      return t.adult.editName;
-    case 'family.rename':
-      return t.family.rename;
-    case 'family.addDependent':
-      return t.family.addDependent;
-    case 'dependent.unlinkTitle':
-      return t.dependent.unlinkTitle(name);
-    case 'dependent.convertTitle':
-      return t.dependent.convertTitle(name);
-    case 'dependent.convertConfirm':
-      return t.dependent.convertConfirm;
-    case 'dependent.removeTitle':
-      return t.dependent.removeTitle(name);
-    case 'dependent.removeConfirm':
-      return t.dependent.removeConfirm;
-    case 'nutrition.deleteNamed':
-      return t.nutrition.deleteNamed(name);
-    case 'progress.deleteTitle':
-      return t.progress.deleteTitle(params.date ?? '');
-    case 'workouts.deleteTitle':
-      return t.workouts.deleteTitle(name);
-    default:
-      return undefined;
+  const [group = '', ...steps] = key.split('.');
+  let found: unknown = Object.hasOwn(EN_US, group) ? t[group as keyof Texts] : undefined;
+  for (const step of steps) {
+    if (typeof found !== 'object' || found === null || !Object.hasOwn(found, step)) return undefined;
+    found = (found as Readonly<Record<string, unknown>>)[step];
   }
+  if (typeof found === 'string') return found;
+  return typeof found === 'function' ? (found as (value: string) => string)(Object.values(params)[0] ?? '') : undefined;
 }
 
 export interface NoticeText {
@@ -129,6 +81,14 @@ export function noticeText({ messageKey, params }: NoticePart): NoticeText {
       return { title: t.assistant.limit.title, ...(date ? { body: t.assistant.limit.body(longDay(date)) } : {}) };
     case 'assistant.paused.title':
       return { title: t.assistant.paused.title, body: date ? t.assistant.paused.bodyUntil(shortDay(date)) : t.assistant.paused.body };
+    case 'assistant.attempts.proposal':
+      return { title: t.assistant.attempts.proposal };
+    case 'assistant.menu.notApplied':
+      return { title: t.assistant.menu.notApplied(params?.detail ?? '') };
+    case 'assistant.proposal.logFailed':
+      return { title: t.assistant.proposal.logFailed };
+    case 'assistant.proposal.saveFailedPlan':
+      return { title: t.assistant.proposal.saveFailedPlan };
     case 'assistant.safety.emergency':
       return { title: t.assistant.safety.emergency };
     default:
@@ -149,12 +109,20 @@ export function pathOf({ destination, entityId }: CardLink): string | undefined 
       return routes.menu.root();
     case 'nutrition.diary':
       return routes.diary.root(entityId);
+    case 'nutrition.targets':
+      return routes.diary.targets(entityId);
+    case 'nutrition.food':
+      return entityId ? routes.foods.food(entityId) : routes.foods.root();
     case 'nutrition.recipe':
       return entityId ? routes.recipes.recipe(entityId) : routes.recipes.root();
     case 'health.workout':
       return entityId ? routes.workouts.workout(entityId) : routes.workouts.root();
     case 'health.plan':
-      return routes.workouts.root();
+      return routes.workouts.root(entityId);
+    case 'health.exercise':
+      return entityId ? routes.workouts.exercise(entityId) : routes.workouts.exercises();
+    case 'health.goal':
+      return entityId ? routes.goals.goal(entityId) : routes.goals.root();
     case 'health.progress':
       return entityId ? `${routes.measurements.root()}?member=${encodeURIComponent(entityId)}` : routes.measurements.root();
     default:
