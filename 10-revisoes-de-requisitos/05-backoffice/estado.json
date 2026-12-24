@@ -2007,14 +2007,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "4e2757084e685e56"
+        },
+        {
+          "rodada": "2026-12-24-r21",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "81f4dc70ff8a5fa2"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-24-r20",
+      "rodada": "2026-12-24-r21",
       "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "4e2757084e685e56",
+      "hash": "81f4dc70ff8a5fa2",
       "rfs_hash": {
         "RF-BKO-ACAO-002": "ba95e40c8354c8fa",
         "RF-BKO-ACAO-004": "63631d166e574876",
@@ -2026,7 +2034,8 @@
         "RF-BKO-USOIA-007": "a941c3b7ea9d83f1",
         "RF-BKO-VISAO-003": "1c7d9d93696563ab",
         "RF-BKO-VISAO-004": "f206f471e2e0e2ef",
-        "RF-BKO-VISAO-005": "ca4eb173315697df"
+        "RF-BKO-VISAO-005": "ca4eb173315697df",
+        "RF-BKO-VISAO-006": "8640619ef02f39ac"
       }
     },
     "TELA:backoffice/FichaUsuario": {
@@ -2071,14 +2080,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "14dd3083115a4fa2"
+        },
+        {
+          "rodada": "2026-12-24-r21",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "b81ded374c2d4230"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-24-r20",
+      "rodada": "2026-12-24-r21",
       "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "14dd3083115a4fa2",
+      "hash": "b81ded374c2d4230",
       "rfs_hash": {
         "RF-BKO-ACAO-001": "2a2fb34b3f4f2e78",
         "RF-BKO-ACAO-003": "5eb152c7916f08c4",
@@ -3904,14 +3921,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "3c37a190d4f6d36e"
+        },
+        {
+          "rodada": "2026-12-24-r21",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "091d19031f2e7b43"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-24-r20",
+      "rodada": "2026-12-24-r21",
       "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "3c37a190d4f6d36e"
+      "hash": "091d19031f2e7b43"
     },
     "CT:RF-BKO-MCPMEM-001": {
       "tipo": "CT",
@@ -4301,7 +4326,15 @@
       "rodada": "2026-12-24-r21",
       "gerada_em": "2026-12-24T12:08:56",
       "itens": 194,
-      "registrada_em": null
+      "registrada_em": "2026-12-24T12:10:56",
+      "revisor": "Guilherme",
+      "aprovados": 3,
+      "rejeitados": 0,
+      "pendentes": 0,
+      "propagado": {
+        "em": "2026-12-24T12:10:56",
+        "confirmado_por": "Guilherme, thread \"Implementar busca e fichas do backoffice\" (\"R21 aprovado\"), 2026-12-24 12:10 UTC"
+      }
     }
   ],
   "auditorias": [

@@ -12,3 +12,5 @@ status: ativo
 - **Revelar e dados do membro, nos serviços:** `AdminRevealSensitiveData` na identidade (dois passos, 30 minutos, evento `SensitiveDataRevealed`) e `AdminGetMemberData` na alimentação e na saúde, que guardam a cópia da revelação (DEC-1410, a revisar pelo responsável). As telas vêm nos PRs seguintes.
 - **Falta:** os PRs das telas e da linha do tempo e as jornadas E2E.
 - Faixa desta frente: 1400 a 1419 para DEC, DIV e PQ; rodadas r20 a r29.
+
+- 2026-12-24 12:10 UTC: r21 aprovada pelo Guilherme (3 itens: `FichaFamilia`, `FichaUsuario`, textos), registrada e propagada.
