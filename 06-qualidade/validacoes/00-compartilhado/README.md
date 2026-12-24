@@ -10,7 +10,7 @@ atualizado: 2026-12-24
 
 Índice **gerado** por `validacao.py indice` (não edite à mão). Um registro por RF, na pasta da capacidade. Formato e processo: [`06-qualidade/validacoes`](../README.md).
 
-Registros: 18 de 18 RFs; a revalidar: 16.
+Registros: 18 de 18 RFs; a revalidar: 15.
 
 ### `dados-e-conexao`
 
@@ -21,7 +21,7 @@ Registros: 18 de 18 RFs; a revalidar: 16.
 | RF-APP-DADOS-003 | Sem conexão: a tela continua legível | automatizado ⚠ revalidar (3 artefato(s)) | 11/11 | E5 2026-12-17 `1833398` Local macOS: Vitest e Chromium: passou | [RF-APP-DADOS-003.md](dados-e-conexao/RF-APP-DADOS-003.md) |
 | RF-APP-DADOS-004 | Sem conexão: ações da família ficam indisponíveis | automatizado ⚠ revalidar (3 artefato(s)) | 15/15 | E6 2026-12-18 `268ec3a` Local macOS: Xcode, simulador de iPhone e swift test: passou | [RF-APP-DADOS-004.md](dados-e-conexao/RF-APP-DADOS-004.md) |
 | RF-APP-DADOS-005 | Preferências e trabalho em andamento sem conexão | em andamento ⚠ revalidar (3 artefato(s)) | 12/12 | E7 2026-12-18 `b0ec0bd` Local macOS: Xcode, simulador iPhone 18 Pro Max, swift test e Maestro: passou | [RF-APP-DADOS-005.md](dados-e-conexao/RF-APP-DADOS-005.md) |
-| RF-APP-DADOS-006 | Voltar de uma criação atualiza a tela de origem | em andamento ⚠ revalidar (1 artefato(s)) | 34/34 | E9 2026-12-24 `6233d21` Local macOS: Gradle, swift test, Xcode; Maestro contra dev: passou | [RF-APP-DADOS-006.md](dados-e-conexao/RF-APP-DADOS-006.md) |
+| RF-APP-DADOS-006 | Voltar de uma criação atualiza a tela de origem | em andamento | 34/34 | E10 2026-12-24 `47a738e` Local macOS: Vitest: passou | [RF-APP-DADOS-006.md](dados-e-conexao/RF-APP-DADOS-006.md) |
 
 ### `navegacao-principal`
 

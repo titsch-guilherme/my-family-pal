@@ -58,7 +58,7 @@ Sem contrato: a navegação é só de cliente. Tela: componentes e telas de `05-
 | RF-APP-DADOS-003 | Sem conexão, a tela continua legível | apps | — | RNF-DISP-007 | ADR-0042 | n/p | AUT 11/11 ⚠ revalidar (3) ([registro](../validacoes/00-compartilhado/dados-e-conexao/RF-APP-DADOS-003.md)) |
 | RF-APP-DADOS-004 | Sem conexão, ações da família ficam indisponíveis | apps | — | RNF-DISP-007 | ADR-0042 | n/p | AUT 15/15 ⚠ revalidar (3) ([registro](../validacoes/00-compartilhado/dados-e-conexao/RF-APP-DADOS-004.md)) |
 | RF-APP-DADOS-005 | Preferências e trabalho em andamento entram na fila | apps | — | RNF-DISP-007 | ADR-0042, ADR-0038 | n/p | EA 12/12 ⚠ revalidar (3) ([registro](../validacoes/00-compartilhado/dados-e-conexao/RF-APP-DADOS-005.md)) |
-| RF-APP-DADOS-006 | Voltar de uma criação atualiza a tela de origem | apps | — | RNF-DISP-007 | ADR-0042 | Telas com dados dos módulos 01, 03 e 07 | EA 34/34 ⚠ revalidar (1) ([registro](../validacoes/00-compartilhado/dados-e-conexao/RF-APP-DADOS-006.md)) |
+| RF-APP-DADOS-006 | Voltar de uma criação atualiza a tela de origem | apps | — | RNF-DISP-007 | ADR-0042 | Telas com dados dos módulos 01, 03 e 07 | EA 34/34 ([registro](../validacoes/00-compartilhado/dados-e-conexao/RF-APP-DADOS-006.md)) |
 | RF-APP-TELA-001 | Teclado aberto: campo e ação principal visíveis | apps | — | RNF-USAB-013, RNF-USAB-005 | ADR-0026 | TecladoEFolhas | EA 18/20 ([registro](../validacoes/00-compartilhado/teclado-e-folhas/RF-APP-TELA-001.md)) |
 | RF-APP-TELA-002 | Folha que fecha ao arrastar e acompanha o teclado | apps | — | RNF-USAB-013, RNF-USAB-006 | ADR-0026 | TecladoEFolhas | EA 37/37 ([registro](../validacoes/00-compartilhado/teclado-e-folhas/RF-APP-TELA-002.md)) |
 
