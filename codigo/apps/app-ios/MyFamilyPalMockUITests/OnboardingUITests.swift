@@ -1,7 +1,7 @@
 import XCTest
 
 /// The module tour over the real Home of the Mock app (09-onboarding), mocked layer, with real touches and the device
-/// turned. `mfp.tour 1` starts from a device where nothing was seen.
+/// turned: RF-ONB-REGISTRO-003 C03. `mfp.tour 1` starts from a device where nothing was seen.
 @MainActor final class OnboardingUITests: XCTestCase {
     private var app: XCUIApplication!
 

@@ -60,7 +60,7 @@
       "nome": "snapshots",
       "pasta": "codigo/apps/app-ios",
       "requer": "xcrun",
-      "comando": "MFP_SNAPSHOT_PACKAGES=Onboarding scripts/snapshots.sh {saida_dir} {saida}",
+      "comando": "MFP_SNAPSHOT_PACKAGES='App Onboarding' scripts/snapshots.sh {saida_dir} {saida}",
       "capturas": {
         "pasta": "{saida_dir}",
         "plataforma": "ios",
