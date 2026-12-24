@@ -4,12 +4,14 @@
 import { Badge, Banner, Button, Chat, ChatBubble, ChatResult, ChatStatus, ChatText } from '@mfp/ui';
 import { useLayoutEffect, useRef, type ReactNode } from 'react';
 import { Link } from 'react-router';
-import { textOf, unsavedProposal, type Conversation, type Decision, type Message, type NoticePart, type ResultCardPart } from '../../../domain/conversation.ts';
+import { textOf, unsavedProposal, type Conversation, type Decision, type Message, type NoticePart, type ResultCardPart, type SessionActionPart } from '../../../domain/conversation.ts';
+import type { WorkoutSummary } from '../../../domain/workout.ts';
 import { ConfirmationCard } from './ConfirmationCard.tsx';
 import { Glyph } from './Glyph.tsx';
-import { noticeText, pathOf, statusText } from './labels.ts';
+import { cardText, count, noticeText, pathOf, statusText } from './labels.ts';
 import { ProposalView } from './ProposalView.tsx';
 import { t } from './texts.ts';
+import { useLoadUnit } from './use-coach.ts';
 
 const DOMAIN_ICON: Readonly<Record<ResultCardPart['domain'], string>> = {
   health: 'M3 12h4l2-6 4 12 2-6h6',
@@ -69,6 +71,41 @@ function ResultCard({ part, failed, onUndo }: {
       />
       {failed ? <p className="mfp-chat-bubble__text" role="alert">{t.assistant.error.failed}</p> : null}
     </>
+  );
+}
+
+/** What was done on the phone, told in the history. */
+function SessionAction({ part }: { readonly part: SessionActionPart }) {
+  if (part.state === 'stale') return <p className="mfp-chat-bubble__text">{t.assistant.workout.stale}</p>;
+  return (
+    <ChatResult
+      title={cardText(part.titleKey, part.titleParams) ?? t.assistant.workout.panel}
+      meta={part.meta}
+      tone="health"
+      icon={<Glyph d={DOMAIN_ICON.health} />}
+      actions={part.state === 'undone' ? <Badge>{t.assistant.card.undone}</Badge> : undefined}
+    />
+  );
+}
+
+/** The workout saved on the panel, with what the service counted (RF-IA-TREINO-007). */
+function WorkoutDone({ summary }: { readonly summary: WorkoutSummary }) {
+  const { pounds, shown } = useLoadUnit();
+  const { name, target, durationMinutes, volumeKg, setCount, recordCount } = summary;
+  const numbers = [
+    t.health.durationMinutes(durationMinutes),
+    ...(volumeKg > 0 ? [`${count(Math.round(shown(volumeKg)))} ${pounds ? t.health.unitLb : t.assistant.workout.kg}`] : []),
+    setCount === 1 ? t.health.countSetsOne(setCount) : t.health.countSets(setCount),
+    ...(recordCount > 0 ? [`${count(recordCount)} ${t.assistant.view.stat.records.toLocaleLowerCase()}`] : []),
+  ];
+  const workout = name ?? t.workouts.freeWorkout;
+  return (
+    <ChatResult
+      title={`${t.assistant.view.header.workoutSummary} · ${target ? `${workout} · ${target.displayName}` : workout}`}
+      meta={numbers.join(' · ')}
+      tone="health"
+      icon={<Glyph d={DOMAIN_ICON.health} />}
+    />
   );
 }
 
@@ -154,6 +191,12 @@ function AssistantMessage({ message, conversation: { deciding, notUndone }, onRe
         break;
       case 'result_card':
         inside.push(<ResultCard key={index} part={part} failed={notUndone === part.actionId} onUndo={onUndo && (() => onUndo(part.actionId))} />);
+        break;
+      case 'session_action':
+        inside.push(<SessionAction key={index} part={part} />);
+        break;
+      case 'workout_done':
+        inside.push(<WorkoutDone key={index} summary={part.summary} />);
         break;
       case 'tool_status':
         if (part.state !== 'running') break;

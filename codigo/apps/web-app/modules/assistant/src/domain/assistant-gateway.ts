@@ -1,4 +1,5 @@
 import type { AnswerEvent, Conversation, Decision, Resolution, UndoResult } from './conversation.ts';
+import type { SessionContext } from './workout.ts';
 
 export interface AssistantStart {
   readonly availability: 'available' | 'limit_reached' | 'paused' | 'unavailable';
@@ -38,6 +39,8 @@ export interface AssistantRequest {
   readonly text: string;
   readonly suggestionId?: string;
   readonly locale: 'pt-BR' | 'en-US';
+  /** What is on the workout panel, only in the workout mode (ADR-0065). */
+  readonly sessionContext?: SessionContext;
 }
 
 /** The person has no family, or was removed from it: the assistant is not for them (RF-IA-CONVERSA-001). */

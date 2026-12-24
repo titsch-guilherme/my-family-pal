@@ -89,6 +89,12 @@ export function noticeText({ messageKey, params }: NoticePart): NoticeText {
       return { title: t.assistant.proposal.logFailed };
     case 'assistant.proposal.saveFailedPlan':
       return { title: t.assistant.proposal.saveFailedPlan };
+    case 'assistant.workout.stale':
+      return { title: t.assistant.workout.stale };
+    case 'assistant.workout.limit':
+      return { title: t.assistant.workout.limit(params?.max ?? '') };
+    case 'assistant.workout.pain':
+      return { title: t.assistant.workout.pain };
     case 'assistant.safety.emergency':
       return { title: t.assistant.safety.emergency };
     default:

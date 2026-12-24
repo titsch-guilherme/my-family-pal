@@ -5,6 +5,7 @@
 import type { AssistantAction, AssistantGateway, AssistantStart, ConversationSummary } from '../../domain/assistant-gateway.ts';
 import type { AnswerEvent, ConfirmationPart, Conversation, Message, MessagePart, MessageState } from '../../domain/conversation.ts';
 import { adjustedPlan, lunch, planOfLia, snackOfLia, snackToCheck, strengthPlan, WHOLE_PLAN } from './prototype-proposals.ts';
+import { WORKOUT_CONVERSATIONS } from './prototype-workouts.ts';
 
 const ADMIN: AssistantStart = {
   availability: 'available',
@@ -99,6 +100,7 @@ const FOUND = text('Achei os três alimentos. Confira antes de registrar.');
 const notDone = (messageKey: string): MessagePart => ({ type: 'notice', kind: 'error', messageKey });
 
 export const PROTOTYPE_CONVERSATIONS: Readonly<Record<string, Conversation>> = {
+  ...WORKOUT_CONVERSATIONS,
   plano: {
     conversationId: 'conv-plano',
     messages: [

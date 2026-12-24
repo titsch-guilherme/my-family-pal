@@ -392,6 +392,12 @@ export const PT_BR = {
     replaceWeekTitle: (range: string) => `Substituir o cardápio de ${range}?`,
     replace: 'Substituir',
   },
+  health: {
+    unitLb: 'lb',
+    durationMinutes: (minutes: number) => `${minutes} min`,
+    countSets: (count: number) => `${count} séries`,
+    countSetsOne: (count: number) => `${count} série`,
+  },
   exercises: {
     createTitle: 'Novo exercício da família',
     editTitle: 'Editar exercício',
@@ -399,6 +405,7 @@ export const PT_BR = {
   },
   workouts: {
     newWorkout: 'Novo treino',
+    freeWorkout: 'Treino livre',
     editTitle: 'Editar treino',
     activeWorkoutPlan: 'Plano de treino ativo',
     copyTitle: (plan: string) => `Copiar “${plan}” para…`,
@@ -822,6 +829,12 @@ export const EN_US: Texts = {
     replaceWeekTitle: (range: string) => `Replace the menu of ${range}?`,
     replace: 'Replace',
   },
+  health: {
+    unitLb: 'lb',
+    durationMinutes: (minutes: number) => `${minutes} min`,
+    countSets: (count: number) => `${count} sets`,
+    countSetsOne: (count: number) => `${count} set`,
+  },
   exercises: {
     createTitle: 'New family exercise',
     editTitle: 'Edit exercise',
@@ -829,6 +842,7 @@ export const EN_US: Texts = {
   },
   workouts: {
     newWorkout: 'New workout',
+    freeWorkout: 'Empty workout',
     editTitle: 'Edit workout',
     activeWorkoutPlan: 'Active workout plan',
     copyTitle: (plan: string) => `Copy “${plan}” to…`,

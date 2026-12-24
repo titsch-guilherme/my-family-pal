@@ -3,21 +3,21 @@ id: CODIGO-WEB-APP-MODULE-ASSISTANT
 status: rascunho
 deriva_de: [03-arquitetura/02-por-componente/web-app, 03-arquitetura/01-sistema/09-modulos-e-camadas]
 afeta: [web-app]
-atualizado: 2026-12-23
+atualizado: 2026-12-24
 ---
 
 # `@mfp/web-app-assistant` — Assistente
 
 Remote Module Federation do web-app. Assistente da família (chat e confirmações). Origem: `01-requisitos-funcionais/04-assistente-ia/capacidades/*`.
 
-**Estado:** início e conversa em tempo real, cartões de confirmação, "Conversas" e "Ações do assistente". Ainda não têm tela: foto, ditado, "Desfazer", avaliação da resposta, propostas, cartões de escolha e de visualização e o modo treino. Um tipo de parte que esta versão não conhece fica fora da conversa: nunca aparece o dado cru.
+**Estado:** início e conversa em tempo real, cartões de confirmação, "Conversas", "Ações do assistente" e o modo treino (painel sobre o campo de mensagem). Ainda não têm tela: foto, ditado, "Desfazer", avaliação da resposta, propostas, cartões de escolha e de visualização. Um tipo de parte que esta versão não conhece fica fora da conversa: nunca aparece o dado cru.
 
 | Camada | Arquivo |
 |---|---|
-| domain | `src/domain/conversation.ts` (partes, estados e o que cada evento muda na conversa), porta `src/domain/assistant-gateway.ts` |
-| application | `src/application/talk.ts` (a conversa na tela: enviar, parar, decidir, reler, retomar) |
-| adapters/outbound | `src/adapters/outbound/http-assistant-gateway.ts` (`/agent/v1`, contratos em `codigo/contratos/agent`), `fake-assistant-gateway.ts` (só local, ADR-0067; `?state=` abre os estados do protótipo) |
-| adapters/inbound | `src/adapters/inbound/ui/`: `AssistantPage.tsx`, `ConversationView.tsx`, `ConfirmationCard.tsx`, `ConversationsPage.tsx`, `ActionsPage.tsx`; `labels.ts` traduz os ids do serviço em textos do catálogo |
+| domain | `src/domain/conversation.ts` (partes, estados e o que cada evento muda na conversa), porta `src/domain/assistant-gateway.ts`; `workout.ts` (regras da sessão de treino no painel) e a porta `workout-gateway.ts` |
+| application | `src/application/talk.ts` (a conversa na tela: enviar, parar, decidir, reler, retomar); `coach.ts` (o painel do treino: cada toque aparece na hora e vai ao serviço de saúde numa fila, sem passar pelo modelo) |
+| adapters/outbound | `src/adapters/outbound/http-assistant-gateway.ts` (`/agent/v1`, contratos em `codigo/contratos/agent`), `fake-assistant-gateway.ts` (só local, ADR-0067; `?state=` abre os estados do protótipo); `http-workout-gateway.ts` (a sessão de treino em `/health/v1`, a mesma da tela de execução), `fake-workout-gateway.ts` (só local) e `browser-workout-device.ts` (relógio, som, vibração e tela acesa) |
+| adapters/inbound | `src/adapters/inbound/ui/`: `AssistantPage.tsx`, `ConversationView.tsx`, `ConfirmationCard.tsx`, `WorkoutPanel.tsx`, `ConversationsPage.tsx`, `ActionsPage.tsx`; `labels.ts` traduz os ids do serviço em textos do catálogo |
 | di | `src/di/assistant-dependencies.tsx` (a conversa vive no cache de consultas: sair e voltar à tela não a perde), `local-adapters.local.ts` e o gêmeo `.release.ts` |
 | contrato do remote | `src/module.tsx` (exposto como `./Module`) |
 

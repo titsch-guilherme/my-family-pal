@@ -1,7 +1,7 @@
 // Assistente (approved prototype assistente-ia/Assistente): start and conversation. RF-IA-CONVERSA-001, -006, -008, -009, -011
 // to -013 and -018.
 
-import { Banner, BannerIcon, Chip, Composer, EmptyState, IconButton, iconButtonClass, Screen, TopBar, useOnlineStatus } from '@mfp/ui';
+import { Banner, BannerIcon, Button, Chip, Composer, EmptyState, IconButton, iconButtonClass, Screen, TopBar, useKeyboardOpen, useOnlineStatus } from '@mfp/ui';
 import { useOptionalSession } from '@mfp/web-auth/react';
 import { routes } from '@mfp/web-navigation';
 import { newIdempotencyKey } from '@mfp/web-networking';
@@ -15,7 +15,9 @@ import { Glyph, HISTORY, PLUS } from './Glyph.tsx';
 import { BackTo } from './inner-screen.tsx';
 import { count, longDay, shortDay, suggestionText } from './labels.ts';
 import { t } from './texts.ts';
+import { useCoach } from './use-coach.ts';
 import { isBlocked, useAssistantStart, useTalk } from './use-talk.ts';
+import { WorkoutPanel } from './WorkoutPanel.tsx';
 import './assistant.css';
 
 const SPARK = 'M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z';
@@ -58,6 +60,8 @@ export function AssistantPage() {
   const online = useOnlineStatus();
   const { data: start, error: startError, isFetching: checking, refetch } = useAssistantStart();
   const { talk, conversation } = useTalk(online);
+  const { coach, state: workout } = useCoach(conversation, online);
+  const typing = useKeyboardOpen();
   const session = useOptionalSession();
   const [text, setText] = useState(draft);
   /** "Ajustar" was touched: the field asks what to change. */
@@ -78,7 +82,10 @@ export function AssistantPage() {
 
   const ask = (request: string, options: { readonly clientMessageId?: string; readonly suggestionId?: string } = {}) => {
     const locale = document.documentElement.lang === 'pt-BR' ? 'pt-BR' : 'en-US';
-    void talk.ask({ clientMessageId: newIdempotencyKey(), text: request, locale, ...options });
+    const message = { clientMessageId: newIdempotencyKey(), text: request, locale, ...options } as const;
+    if (!workout.open) return void talk.ask(message);
+    // In the workout mode, the assistant knows what is on the panel (ADR-0065).
+    void coach.context(t.workouts.freeWorkout).then((sessionContext) => talk.ask({ ...message, ...(sessionContext ? { sessionContext } : {}) }));
   };
   const retry = (message: Message) => {
     const request = message.role === 'user' ? message : requestOf(conversation, message);
@@ -94,6 +101,9 @@ export function AssistantPage() {
   useEffect(() => {
     if (refusal) void refetch();
   }, [refusal, refetch]);
+
+  // Pain during the workout: the ways out are one touch away (RN-IA-TREINO-010).
+  const inPain = workout.open && last?.role === 'assistant' && last.parts.some((part) => part.type === 'notice' && part.messageKey === 'assistant.workout.pain');
 
   // A request just sent goes into view. The answer is followed only by who is reading its end, so the text never jumps.
   const messages = conversation.messages.length;
@@ -160,33 +170,44 @@ export function AssistantPage() {
         />
       }
       dock={
-        <Composer
-          className="ast-composer"
-          value={text}
-          onChange={setText}
-          onSend={(request) => {
-            if (busy) return;
-            ask(request);
-            setText('');
-            setAdjusting(false);
-          }}
-          responding={answering}
-          onStop={() => void talk.stop()}
-          disabled={disabled}
-          overLimit={length > MAX_MESSAGE_LENGTH ? t.assistant.counter(count(length)) : undefined}
-          labels={{ input: t.assistant.inputLabel, placeholder: adjusting ? t.assistant.proposal.adjustHint : t.assistant.inputLabel, send: t.assistant.send, stop: t.assistant.stop }}
-          inputRef={field}
-          {...(name ? { context: t.assistant.actingAs(name), actor: { name } } : {})}
-          suggestions={
-            suggestions.length > 0
-              ? suggestions.map(({ id, label }) => (
-                  <Chip key={id} suggestion mode="action" onClick={() => ask(label ?? '', { suggestionId: id })}>
-                    {label}
-                  </Chip>
-                ))
-              : undefined
-          }
-        />
+        <>
+          <WorkoutPanel
+            coach={coach}
+            state={workout}
+            online={online}
+            typing={typing}
+            onExpand={() => field.current?.blur()}
+            onAsk={busy || disabled || !online ? undefined : ask}
+            onDone={talk.workoutDone}
+          />
+          <Composer
+            className="ast-composer"
+            value={text}
+            onChange={setText}
+            onSend={(request) => {
+              if (busy) return;
+              ask(request);
+              setText('');
+              setAdjusting(false);
+            }}
+            responding={answering}
+            onStop={() => void talk.stop()}
+            disabled={disabled}
+            overLimit={length > MAX_MESSAGE_LENGTH ? t.assistant.counter(count(length)) : undefined}
+            labels={{ input: t.assistant.inputLabel, placeholder: adjusting ? t.assistant.proposal.adjustHint : t.assistant.inputLabel, send: t.assistant.send, stop: t.assistant.stop }}
+            inputRef={field}
+            {...(name ? { context: t.assistant.actingAs(name), actor: { name } } : {})}
+            suggestions={
+              suggestions.length > 0
+                ? suggestions.map(({ id, label }) => (
+                    <Chip key={id} suggestion mode="action" onClick={() => ask(label ?? '', { suggestionId: id })}>
+                      {label}
+                    </Chip>
+                  ))
+                : undefined
+            }
+          />
+        </>
       }
     >
       <StateBanner online={online} start={start} />
@@ -209,6 +230,16 @@ export function AssistantPage() {
           onUndo={busy || !online ? undefined : (actionId) => void talk.undo(actionId)}
         />
       )}
+      {inPain && !busy && online ? (
+        <div className="mfp-chat-actions">
+          <Button variant="outline" size="sm" onClick={() => void coach.skip()}>
+            {t.assistant.workout.skipExercise}
+          </Button>
+          <Button variant="outline" size="sm" disabled={disabled} onClick={() => ask(t.assistant.workout.finish)}>
+            {t.assistant.workout.finish}
+          </Button>
+        </div>
+      ) : null}
       <div ref={end} hidden />
     </Screen>
   );
