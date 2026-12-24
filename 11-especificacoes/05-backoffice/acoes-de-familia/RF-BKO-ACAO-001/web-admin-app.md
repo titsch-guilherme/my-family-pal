@@ -63,7 +63,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | FichaUsuario | compact | NavigationRail | 1 | — | — | o próprio |
 | FichaUsuario | medium | NavigationRail | 1 | 2 colunas | — | o próprio |
 | FichaUsuario | expanded | NavigationRail | 1 | 2 colunas | — | o próprio |
-| FichaUsuario | large | rail expandido (gaveta) (4 estado(s) diferem) | 2 (lado a lado) | 2 colunas | — | o próprio |
+| FichaUsuario | large | rail expandido (gaveta) (3 estado(s) diferem) | 2 (lado a lado) | 2 colunas | — | o próprio |
 
 - FichaUsuario: a medição é anterior ao protótipo atual (rode `auditoria_dev.py consistencia <modulo>` e gere a spec de novo).
 

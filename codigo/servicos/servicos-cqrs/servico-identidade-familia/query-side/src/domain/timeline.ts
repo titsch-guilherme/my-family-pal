@@ -56,7 +56,7 @@ const TYPE_OF = new Map(
 
 /** Preferences of a screen, of no use to support; the end of an account or family erases its timeline. */
 export const LEFT_OUT: readonly string[] = [
-  'FavoriteItemSet', 'FoodMenuMealsSet', 'MenuSetupGuideDismissed', 'MenuWarningsDismissed', 'FamilyDeleted', 'UserAccountDeleted',
+  'FavoriteItemSet', 'FoodMenuMealsSet', 'ShoppingListUpdated', 'MenuSetupGuideDismissed', 'MenuWarningsDismissed', 'FamilyDeleted', 'UserAccountDeleted',
 ];
 
 /** What the timeline reads of the event of a service. */
