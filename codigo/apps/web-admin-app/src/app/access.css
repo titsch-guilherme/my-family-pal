@@ -9,3 +9,4 @@
 .admin-access .mfp-button__icon { display: grid; place-items: center; }
 .admin-access__methods { margin: 0 0 var(--mfp-space-4); padding-left: var(--mfp-space-5); display: flex; flex-direction: column; gap: 6px; }
 .admin-access__note { margin: var(--mfp-space-3) 0; }
+.admin-access__lead:has(+ .admin-access__methods) { margin-bottom: var(--mfp-space-3); }
