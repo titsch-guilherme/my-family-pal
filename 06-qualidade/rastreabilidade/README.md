@@ -907,4 +907,3 @@ Validação combinada da integração: em `codigo/`, `pnpm install`, `pnpm -r ty
 - `CMD-DeleteUserAccount` e `EVT-UserAccountDeleted` seguem **pendentes de RF** (`IDF-P-13` / `RNF-PRIV-006`); não têm linha na matriz até o RF existir.
 - `servico-alimentacao`, `servico-saude` e a API administrativa do backoffice **não têm catálogo de contratos**: 76 linhas (`RF-ALI-*`, `RF-SAU-*`, `RF-BKO-*`) estão com `pendente (...)`. Ao escrever cada catálogo em `03-arquitetura/01-sistema/03-cqrs-e-eventos/`, substituir o placeholder pelos IDs `CMD-`/`QRY-`/`EVT-`.
 - RFs marcados `[sugestão ...]` dependem de resposta do responsável à pergunta citada (ex.: `RF-ALI-MACRO-006`/`ALI-P-19`, `RF-SAU-TREINO-009`/`SAU-P-02`, `RF-BKO-VISAO-004`/`BKO-P-14`); a linha existe para não perder rastreio, mas pode sair se a sugestão for recusada.
-- Nenhuma capacidade tem teste; a coluna fica `NI` até haver código em `codigo/`.

@@ -17,7 +17,7 @@ RF  →  critério de aceite (cada cenário Gherkin)  →  teste em codigo/  →
          história, cenários, regras de negócio, contratos, telas, componentes e fluxos
 ```
 
-O registro é a **casa** dessa ligação. Ele também registra **contra qual versão** de cada artefato a prova foi feita. Assim, quando um requisito, uma tela, um componente do design system ou um fluxo muda, a validação antiga não some nem continua valendo em silêncio: ela fica marcada para revisitar ([regras abaixo](#revisitar-a-validação-quando-algo-muda)). A [matriz de rastreabilidade](../rastreabilidade/README.md) mostra só o status e o link para ele, e o PR e o run da CI guardam a prova bruta.
+O registro é a **casa** dessa ligação. Ele também registra **contra qual versão** de cada artefato a prova foi feita. Assim, quando um requisito, uma tela, um componente do design system ou um fluxo muda, a validação antiga não some nem continua valendo em silêncio: ela fica marcada para revisitar ([regras abaixo](#revisitar-a-validação-quando-algo-muda)). O índice do módulo, gerado por `validacao.py indice`, reúne o status de cada RF e o link para o registro, e o PR e o run da CI guardam a prova bruta.
 
 ## Estrutura
 
@@ -80,18 +80,18 @@ Cenários do módulo 04 que dependem do modelo de linguagem **não têm linha de
 
 ## Status de teste
 
-Mesma escala da matriz ([`06-qualidade/README.md`](../README.md), regra 2), com a sigla que aparece na coluna "Teste":
+Mesma escala de [`06-qualidade/README.md`](../README.md), regra 2:
 
-| `status_teste` | Sigla | Quando |
-|---|---|---|
-| `não iniciado` | `NI` | Sem registro (padrão de todo RF) |
-| `em andamento` | `EA` | Registro criado, testes sendo escritos ou falhando |
-| `automatizado` | `AUT` | **Todos** os critérios com teste (ou `N/A — motivo`) e a última execução de cada um `passou` |
-| `verificado em dev` | `DEV` | `automatizado` + execução em `dev` (G2) passando |
-| `verificado em prod` | `PROD` | `verificado em dev` + fumaça/sintético em `prod` passando |
-| `regrediu` | `REG` | Uma execução posterior falhou. Volta ao status anterior quando passar de novo |
+| `status_teste` | Quando |
+|---|---|
+| `não iniciado` | Sem registro (padrão de todo RF) |
+| `em andamento` | Registro criado, testes sendo escritos ou falhando |
+| `automatizado` | **Todos** os critérios com teste (ou `N/A — motivo`) e a última execução de cada um `passou` |
+| `verificado em dev` | `automatizado` + execução em `dev` (G2) passando |
+| `verificado em prod` | `verificado em dev` + fumaça/sintético em `prod` passando |
+| `regrediu` | Uma execução posterior falhou. Volta ao status anterior quando passar de novo |
 
-O script recusa `automatizado` ou superior com critério sem teste, sem execução aprovada ou com a base ainda não fechada (`revalidar` da validação inicial). **⚠ revalidar (n)** não é um status: é uma marca que aparece na matriz e no índice quando algum artefato da base mudou. O status continua sendo o último que foi provado, mas o registro não passa no portão G3 até ser revalidado.
+O script recusa `automatizado` ou superior com critério sem teste, sem execução aprovada ou com a base ainda não fechada (`revalidar` da validação inicial). **⚠ revalidar (n)** não é um status: é uma marca que aparece no índice do módulo quando algum artefato da base mudou. O status continua sendo o último que foi provado, mas o registro não passa no portão G3 até ser revalidado.
 
 ## Processo: sempre que um requisito for implementado e validado
 
@@ -162,13 +162,13 @@ Uma validação vale para a **versão** dos artefatos que ela cobriu. O hash é 
 - Cada critério aponta uma execução que existe. Toda execução tem SHA e registro, e a local aponta o PR.
 - `status_teste` é coerente com a cobertura e com a base (`automatizado` ou acima exige base fechada).
 - Artefatos da base que mudaram, com os critérios afetados. É aviso por padrão e erro com `--estrito`, usado no G3 e no release.
-- Nenhum RF tem status `implementado` ou célula "Teste" diferente de `NI` na matriz sem registro.
+- Nenhum RF tem status `implementado` sem registro.
 
 `impacto` mostra o mesmo em Markdown, pronto para a descrição do PR. Sai com código 1 se houver erro, para poder entrar como passo do `ci-docs`. A decisão de ligar isso fica com o coordenador.
 
 ## Ligações
 
-- Estratégia (o que testar, onde roda, portões G1–G6): [`estrategia-de-testes`](../estrategia-de-testes/README.md). O portão **G3** exige os RFs da entrega fora de `NI`, ou seja, com registro.
+- Estratégia (o que testar, onde roda, portões G1–G6): [`estrategia-de-testes`](../estrategia-de-testes/README.md). O portão **G3** exige os RFs da entrega com registro.
 - Evidência no PR: [ADR-0036 §7](../../03-arquitetura/01-sistema/02-decisoes-adr/0036-workflows-github-templates-de-pr-e-testes-locais.md#7-evidências-no-pr) e os [templates de PR](../../.github/PULL_REQUEST_TEMPLATE/).
 - Prontidão antes de implementar: [`10-revisoes-de-requisitos`](../../10-revisoes-de-requisitos/README.md). O script reaproveita o coletor de lá para ler RFs e cenários.
 - Skill para agentes: [`/validar-requisito`](../../.claude/skills/validar-requisito/SKILL.md).
