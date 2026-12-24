@@ -2,7 +2,7 @@
 id: VAL-RF-SAU-TREINO-019
 status: rascunho
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/treinos/historias-de-usuario]
-afeta: [servico-saude, app-android, app-ios, web-app]
+afeta: [servico-saude, web-app]
 rf: RF-SAU-TREINO-019
 status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
 atualizado: 2026-12-24
@@ -39,14 +39,14 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Mudar os padrões | sau, and, ios, web |  |  |  |  |  |
-| C02 Exercício por tempo | sau, and, ios, web |  |  |  |  |  |
-| C03 Sem preferência | sau, and, ios, web |  |  |  |  |  |
-| C04 Padrões de quem monta para outro | sau, and, ios, web |  |  |  |  |  |
-| C05 Responsável define os do dependente | sau, and, ios, web |  |  |  |  |  |
-| C06 Valor fora do limite | sau, and, ios, web |  |  |  |  |  |
-| C07 Outro adulto não muda os padrões | sau, and, ios, web |  |  |  |  |  |
-| C08 Exercício com cronômetro (proposta, 2026-12-24) | sau, and, ios, web |  |  |  |  |  |
+| C01 Mudar os padrões | sau, web |  |  |  |  |  |
+| C02 Exercício por tempo | sau, web |  |  |  |  |  |
+| C03 Sem preferência | sau, web |  |  |  |  |  |
+| C04 Padrões de quem monta para outro | sau, web |  |  |  |  |  |
+| C05 Responsável define os do dependente | sau, web |  |  |  |  |  |
+| C06 Valor fora do limite | sau, web |  |  |  |  |  |
+| C07 Outro adulto não muda os padrões | sau, web |  |  |  |  |  |
+| C08 Exercício com cronômetro (proposta, 2026-12-24) | sau, web |  |  |  |  |  |
 
 ## 2. Execuções
 
