@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { ApiOperatorPasskeys } from '../src/adapters/outbound/http/api-operator-passkeys.ts';
 import { accepted, call, config, connect, fakeApi, fetchInto, preview, problem, REASON, samples, testApp, textOf, toolNamed, tools, type ApiHandler, type Mode } from './helpers.ts';
 
 const TARGET = { userId: 'marina', reason: REASON };
@@ -33,6 +34,30 @@ describe('roles', () => {
     const names = async (roles: Parameters<typeof connect>[1]) => (await (await connect(app, roles)).listTools()).tools.map(({ name }) => name);
     expect(await names({ roles: ['support', 'catalog-curator'] })).toContain('submit_catalog_batch');
     expect(await names({ roles: ['support'] })).not.toContain('submit_catalog_batch');
+  });
+});
+
+describe('operator without a passkey', () => {
+  const myOperator = (passkeys: number): ApiHandler => () => ({ body: { operator: { factors: { passkeys, totp: true } } } });
+  const asking = (api: ReturnType<typeof fakeApi>) => connect(testApp({ api: api.client, passkeys: new ApiOperatorPasskeys(api.client) }));
+
+  it('[RF-BKO-ACESSO-002] C01 Configuração obrigatória: no tool answers before the passkey exists', async () => {
+    let passkeys = 0;
+    const api = fakeApi({ AdminGetMyOperator: (request) => myOperator(passkeys)(request) });
+    const client = await asking(api);
+    const args = { familyId: 'f1', reason: REASON };
+    expect(textOf(await call(client, 'get_family', args))).toMatchObject({ code: 'reauth_required', message: expect.stringContaining('crie a passkey') });
+    expect(api.received.map(({ operation }) => operation)).toEqual(['AdminGetMyOperator']);
+
+    passkeys = 1;
+    for (let turn = 0; turn < 2; turn += 1) expect((await call(client, 'get_family', args)).isError).toBeFalsy();
+    expect(api.received.map(({ operation }) => operation)).toEqual(['AdminGetMyOperator', 'AdminGetMyOperator', 'AdminGetFamily', 'AdminGetFamily']);
+  });
+
+  it('does not run the tool when the API cannot tell', async () => {
+    const api = fakeApi({ AdminGetMyOperator: () => problem(503, 'x') });
+    expect(textOf(await call(await asking(api), 'get_family', { familyId: 'f1', reason: REASON }))).toMatchObject({ code: 'service_unavailable', nextStep: 'wait' });
+    expect(api.received).toHaveLength(1);
   });
 });
 

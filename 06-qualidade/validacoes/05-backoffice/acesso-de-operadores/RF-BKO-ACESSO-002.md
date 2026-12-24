@@ -42,8 +42,11 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
 | C01 Configuração obrigatória | bko | unitário | `codigo/servicos/servicos-cqrs/servico-backoffice/command-side/tests/operators.test.ts` | Local (Vitest) | E1 | passou |
+| C01 Configuração obrigatória | mcp | unitário | `codigo/servicos/mcp-backoffice/tests/mcp.test.ts` | Local (Vitest) | E1 | passou |
 | C01 Configuração obrigatória | admin | mockado | `codigo/apps/web-admin-app/tests/operator-access.test.tsx` | Local (Vitest) | E1 | passou |
+| C02 Desistir no meio | bko | — | N/A — quem recomeça a configuração é o login gerenciado; o serviço não guarda etapa | — | — | — |
 | C02 Desistir no meio | admin | mockado | `codigo/apps/web-admin-app/tests/operator-access.test.tsx` | Local (Vitest) | E1 | passou |
+| C03 Convite vencido | bko | — | N/A — o prazo do convite é do pool do Cognito; o serviço só reenvia o convite | — | — | — |
 | C03 Convite vencido | admin | mockado | `codigo/apps/web-admin-app/tests/operator-access.test.tsx` | Local (Vitest) | E1 | passou |
 | C01 Configuração obrigatória | admin | screenshot (Chromium, captura `bko-entrar-primeiro-acesso`) | `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/roteiro-de-captura.json` | Local (Chromium) | E1 | passou |
 | C03 Convite vencido | admin | screenshot (Chromium, captura `bko-entrar-recuperar`) | `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/roteiro-de-captura.json` | Local (Chromium) | E1 | passou |

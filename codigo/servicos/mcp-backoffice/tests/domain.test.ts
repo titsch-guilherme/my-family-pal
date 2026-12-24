@@ -12,7 +12,7 @@ const refusal = (status: number, code?: string, detail?: string, retryAfterSecon
 
 const operator = { id: 'bia', clientId: 'c', roles: ['support'] as const, accessToken: 't' };
 const callWith = (body: unknown, name: string, args: Record<string, unknown>) =>
-  createCallTool({ send: () => Promise.resolve({ status: 200, body, retryAfterSeconds: undefined }) }, new CallBudget(20))({
+  createCallTool({ send: () => Promise.resolve({ status: 200, body, retryAfterSeconds: undefined }) }, { has: async () => true }, new CallBudget(20))({
     tool: toolNamed(name),
     args,
     operator,

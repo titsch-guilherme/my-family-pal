@@ -47,6 +47,10 @@ export const rateLimited = (retryAfterSeconds: number, correlationId?: string): 
 export const passkeyRequired = (): ToolFailure =>
   new ToolFailure('reauth_required', 'Esta ação só é executada com a passkey do operador, e a aprovação pelo MCP ainda não está disponível. Nada mudou: peça ao operador que faça a ação no painel.', 'ask-operator');
 
+/** Until the first access is complete, no tool answers (RN-BKO-ACESSO-002). */
+export const passkeyMissing = (): ToolFailure =>
+  new ToolFailure('reauth_required', 'O operador ainda não tem uma passkey. Peça que ele entre no painel do backoffice e crie a passkey; depois disso, repita a chamada.', 'ask-operator');
+
 export const operationUnavailable = (): ToolFailure =>
   new ToolFailure('operation_unavailable', 'Esta operação ainda não está disponível neste ambiente. Avise o operador.', 'ask-operator');
 
@@ -70,7 +74,7 @@ export interface ApiProblem {
 const INVALID_CONFIRMATION = new Set(['confirmation_mismatch', 'confirmation_required', 'idempotency-key-reuse']);
 
 /** The service's code and message, unless the MCP has its own code for the case (table of RN-BKO-MCP). */
-export const failureOf = ({ status, body, retryAfterSeconds }: ApiProblem, operation: Operation, confirming: boolean): ToolFailure | SignInRequired => {
+export const failureOf = ({ status, body, retryAfterSeconds }: ApiProblem, operation: Pick<Operation, 'confirmation'>, confirming: boolean): ToolFailure | SignInRequired => {
   const { code, detail, correlationId, errors } = (body && typeof body === 'object' ? body : {}) as {
     readonly code?: string;
     readonly detail?: string;

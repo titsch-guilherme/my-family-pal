@@ -69,7 +69,7 @@ export const preview = (effect: string, confirmationId = 'conf-1') =>
 export const config = loadConfig({ SERVICE_ENV: 'test' });
 
 export const testApp = (parts: AppParts = {}): ServiceApp => {
-  const app = buildApp({ ...config, logLevel: 'info' }, { ...createLocalParts(config), logStream: { write: () => undefined }, ...parts });
+  const app = buildApp({ ...config, logLevel: 'info' }, { ...createLocalParts(config), passkeys: { has: async () => true }, logStream: { write: () => undefined }, ...parts });
   onTestFinished(() => app.close());
   return app;
 };
