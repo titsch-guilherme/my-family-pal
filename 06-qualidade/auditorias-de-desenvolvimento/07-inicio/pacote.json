@@ -183,7 +183,7 @@
     "TEXTO:profile.title": "b1f86900703e85d4",
     "TEXTO:workouts.nextWorkout": "64188c25d7bb935a",
     "DADOS": "8950072e30fd8f6f",
-    "ROTEIRO": "8f56e21d84f0cc50",
+    "ROTEIRO": "9c4ace332f2cae37",
     "TEXTO:diary.consumedOf": "0450ad0150ad6134",
     "TEXTO:diary.daySummary": "12d466ca1d841b33",
     "TEXTO:diary.macroOf": "dfa16c8d76220390",
@@ -354,6 +354,15 @@
       "sha": "14578863a",
       "de": "25680a7f520001d9",
       "para": "64188c25d7bb935a"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "mecanica",
+      "ref": "DIV-1341",
+      "em": "2026-12-24T11:45:28",
+      "sha": "8337f9af1",
+      "de": "8f56e21d84f0cc50",
+      "para": "9c4ace332f2cae37"
     }
   ]
 }

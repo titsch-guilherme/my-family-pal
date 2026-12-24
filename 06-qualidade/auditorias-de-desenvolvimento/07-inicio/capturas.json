@@ -3407,6 +3407,48 @@
       "origem": "playwright"
     },
     {
+      "arquivo": "web-painel-abrir-assistente-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "InicioPainel",
+      "estado": "andamento",
+      "rfs": [
+        "RF-INI-RESUMO-005"
+      ],
+      "criterios": [
+        "RF-INI-RESUMO-005:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "\"Peça algo ao assistente…\" abriu o Assistente, marcado na navegação e com o foco no campo de mensagem (a chegada é da tela Assistente, do módulo 04)",
+      "roteiro": "painel-abrir-assistente",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 11672)",
+      "sha": "8337f9af1",
+      "capturado_em": "2026-12-24T11:46:07",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-painel-abrir-assistente-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "InicioPainel",
+      "estado": "andamento",
+      "rfs": [
+        "RF-INI-RESUMO-005"
+      ],
+      "criterios": [
+        "RF-INI-RESUMO-005:C01"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "\"Peça algo ao assistente…\" abriu o Assistente, marcado na navegação e com o foco no campo de mensagem (a chegada é da tela Assistente, do módulo 04)",
+      "roteiro": "painel-abrir-assistente",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 11672)",
+      "sha": "8337f9af1",
+      "capturado_em": "2026-12-24T11:46:11",
+      "origem": "playwright"
+    },
+    {
       "arquivo": "web-painel-acao-sem-conexao-compact.png",
       "tipo": "imagem",
       "plataforma": "web",
