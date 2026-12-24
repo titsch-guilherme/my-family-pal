@@ -964,6 +964,9 @@
       "clicar": "Ajustar"
      },
      {
+      "desfocar": true
+     },
+     {
       "topo": true
      },
      {
