@@ -1,7 +1,7 @@
 import type { Clock } from '@mfp/admin-kit/core';
-import { LOCAL_OPERATORS, LOCAL_WEB_CLIENT, MemoryAuditWriter, headerClaims } from '@mfp/admin-kit/local';
+import { LOCAL_OPERATORS, LOCAL_WEB_CLIENT, headerClaims } from '@mfp/admin-kit/local';
 import { assertLocalEnv } from '@mfp/service-kit/local';
-import { MemoryOperatorDirectory, createMemoryControlStores } from '../adapters/outbound/memory/memory-backoffice.ts';
+import { MemoryAuditTrail, MemoryExportStore, MemoryOperatorDirectory, createMemoryControlStores } from '../adapters/outbound/memory/memory-backoffice.ts';
 import type { Config } from './config.ts';
 import { createContainer, type Container, type Overrides } from './container.ts';
 
@@ -11,7 +11,8 @@ export const createLocalAdapters = (clock: Clock = systemClock) => ({
   operators: new MemoryOperatorDirectory(LOCAL_OPERATORS, clock),
   passkeys: { count: () => Promise.resolve(1) },
   stores: createMemoryControlStores(),
-  trail: new MemoryAuditWriter(),
+  trail: new MemoryAuditTrail(),
+  exports: new MemoryExportStore(clock),
   channels: { [LOCAL_WEB_CLIENT]: 'web' as const },
 });
 

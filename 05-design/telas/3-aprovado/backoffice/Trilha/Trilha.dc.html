@@ -35,21 +35,21 @@
     <main class="bko-main">
       <sc-if value="{{narrow}}"><div class="mfp-banner mfp-banner--warning bko-narrow"><svg class="mfp-banner__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3 2 21h20zM12 10v4M12 17h.01"></path></svg><div class="mfp-banner__content"><p class="mfp-banner__title">Tela estreita</p><p class="mfp-banner__body">O backoffice foi feito para telas a partir de 1024 px. Abaixo disso as tabelas rolam na horizontal.</p></div></div></sc-if>
       <header class="bko-head"><div><p class="mfp-top-bar__overline">Auditoria de tudo que a equipe fez, pelo painel, pela API e pelo MCP</p><h1 class="mfp-text-h1">Trilha</h1></div>
-        <button type="button" class="mfp-button mfp-button--outline" onClick="{{toExp}}">Exportar</button></header>
+        <sc-if value="{{todos}}"><button type="button" class="mfp-button mfp-button--outline" onClick="{{toExp}}">Exportar</button></sc-if></header>
       <div class="bko-row" style="align-items:flex-end">
-        <div class="mfp-field" style="width:220px"><label class="mfp-field__label" for="t-op">Operador</label><select class="mfp-field__input" id="t-op"><option>Todos</option><option>Rafa</option><option>Bia</option><option>Caio</option></select></div>
+        <sc-if value="{{todos}}"><div class="mfp-field" style="width:220px"><label class="mfp-field__label" for="t-op">Operador</label><select class="mfp-field__input" id="t-op"><option>Todos</option><option>Rafa</option><option>Bia</option><option>Caio</option></select></div></sc-if>
         <div class="mfp-field" style="width:280px"><label class="mfp-field__label" for="t-al">Alvo</label><input class="mfp-field__input" id="t-al" value="{{alvo}}" placeholder="Família, usuário, item ou lote"></div>
         <div class="mfp-field" style="width:200px"><label class="mfp-field__label" for="t-pe">Período</label><select class="mfp-field__input" id="t-pe"><option>Últimos 7 dias</option><option>Hoje</option><option>Últimos 30 dias</option></select></div>
       </div>
-      <div class="bko-row" role="group" aria-label="Canal"><button type="button" class="mfp-chip" aria-pressed="true">Todos os canais</button><button type="button" class="mfp-chip" aria-pressed="false">web</button><button type="button" class="mfp-chip" aria-pressed="false">api</button><button type="button" class="mfp-chip" aria-pressed="false">mcp</button><button type="button" class="mfp-chip" aria-pressed="false">Só ações</button></div>
+      <div class="bko-row" role="group" aria-label="Canal"><button type="button" class="mfp-chip" aria-pressed="true">Todos os canais</button><button type="button" class="mfp-chip" aria-pressed="false">web</button><button type="button" class="mfp-chip" aria-pressed="false">API</button><button type="button" class="mfp-chip" aria-pressed="false">MCP</button><button type="button" class="mfp-chip" aria-pressed="false">Só ações</button></div>
       <div class="bko-grid">
         <div class="mfp-data-table__wrap"><table class="mfp-data-table mfp-data-table--compact">
           <caption>{{cap}}</caption>
           <thead><tr><th scope="col">Quando</th><th scope="col">Operador</th><th scope="col">Canal</th><th scope="col">O quê</th><th scope="col">Alvo</th><th scope="col">Motivo</th></tr></thead>
           <tbody><sc-for list="{{rows}}" as="r"><tr aria-selected="{{r.sel}}"><td>{{r.q}}</td><td>{{r.o}}</td><td><span class="mfp-badge">{{r.c}}</span></td><td><button type="button" class="mfp-button mfp-button--text mfp-button--sm" style="padding:0;text-align:start" onClick="{{r.pick}}">{{r.a}}</button></td><td>{{r.t}}</td><td>{{r.m}}</td></tr></sc-for></tbody>
         </table></div>
-        <section class="mfp-card"><h2 class="mfp-card__title">Remover Marina da família</h2>
-          <dl class="bko-facts" style="margin-top:8px"><dt>Quando</dt><dd>hoje, 11:14:03</dd><dt>Operador</dt><dd>Bia (Suporte), passkey confirmada</dd><dt>Canal</dt><dd>mcp · cliente Claude Code</dd><dt>Alvo</dt><dd>Família de Guilherme · usr_M4R1</dd><dt>Motivo</dt><dd>Pedido do administrador da família (caso 4830)</dd><dt>Antes</dt><dd>Membro</dd><dt>Depois</dt><dd>fora da família</dd><dt>Resultado</dt><dd>ok</dd><dt>Id</dt><dd>aud_01JF…9QX</dd></dl>
+        <section class="mfp-card"><h2 class="mfp-card__title">Removeu membro</h2>
+          <dl class="bko-facts" style="margin-top:8px"><dt>Quando</dt><dd>hoje, 11:14:03</dd><dt>Operador</dt><dd>Bia (Suporte), passkey confirmada</dd><dt>Canal</dt><dd>MCP · cliente Claude Code</dd><dt>Alvo</dt><dd>Família de Guilherme · fam_7Q2K</dd><dt>Motivo</dt><dd>Pedido do administrador da família (caso 4830)</dd><dt>Antes</dt><dd>member</dd><dt>Depois</dt><dd>—</dd><dt>Resultado</dt><dd>ok</dd><dt>Id</dt><dd>aud_01JF…9QX</dd></dl>
           <p class="mfp-text-caption mfp-text-secondary" style="margin-top:12px">A trilha não pode ser editada nem apagada por ninguém da equipe. Fica guardada por 2 anos.</p>
         </section>
       </div>
@@ -59,7 +59,7 @@
     <div class="bko-overlay"><div class="mfp-scrim"></div>
       <section class="mfp-dialog" role="dialog" aria-modal="true" aria-labelledby="tx-t">
         <h2 class="mfp-dialog__title" id="tx-t">Exportar a trilha</h2>
-        <p class="mfp-dialog__body">Gera um CSV com os 214 eventos do filtro atual (últimos 7 dias, todos os canais). A exportação também entra na trilha.</p>
+        <p class="mfp-dialog__body">Gera um CSV com os 6 eventos do filtro atual (Últimos 7 dias · Todos os canais). A exportação também entra na trilha.</p>
         <div class="mfp-field"><label class="mfp-field__label" for="tx-m">Motivo</label><input class="mfp-field__input" id="tx-m" value="Auditoria interna de dezembro"></div>
         <div class="mfp-dialog__actions"><button type="button" class="mfp-button mfp-button--text" onClick="{{toLista}}">Cancelar</button><button type="button" class="mfp-button mfp-button--primary" onClick="{{toLista}}">Exportar CSV</button></div>
       </section></div>
@@ -97,24 +97,24 @@ class Component extends DCLogic {
     const st = this.state || {};
     const B = window.mfpBko;
     const theme = st.theme || q.get('theme') || 'system';
-    const STATES = [["lista", "Eventos da semana"], ["filtrada", "Filtrada pela Família de Guilherme"], ["exportar", "Exportar com motivo"]];
+    const STATES = [["lista", "Eventos da semana"], ["filtrada", "Filtrada pela Família de Guilherme"], ["exportar", "Exportar com motivo"], ["proprias", "Suporte: só as próprias ações"]];
     const state = st.state || q.get('state') || STATES[0][0];
     const s = {}; STATES.forEach(([id]) => { s[id] = id === state; });
-    const papel = st.papel || q.get('papel') || 'admin';
+    const papel = st.papel || q.get('papel') || (s.proprias ? 'suporte' : 'admin');
     const set = (o) => this.setState(o);
     const go = (id) => () => this.setState({ state: id });
-    const papelEf = q.get('papel') || 'admin';
+    const papelEf = q.get('papel') || (s.proprias ? 'suporte' : 'admin');
     const all = [
-      ['hoje, 11:14', 'Bia', 'mcp', 'Removeu membro', 'Família de Guilherme', 'caso 4830', true, true],
+      ['hoje, 11:14', 'Bia', 'MCP', 'Removeu membro', 'Família de Guilherme', 'Pedido do administrador da família (caso 4830)', true, true],
       ['hoje, 11:02', 'Rafa', 'web', 'Bloqueou família', 'Família Souza', 'abuso', false, false],
       ['hoje, 10:42', 'Bia', 'web', 'Abriu a ficha', 'Família de Guilherme', 'caso 4821', true, false],
-      ['hoje, 10:41', 'Bia', 'web', 'Revelou dados sensíveis', 'Marina', 'caso 4821', true, false],
-      ['hoje, 10:31', 'Caio', 'api', 'Aplicou lote L-0043', 'Catálogo base · 1.198 itens', 'revisão TACO', false, false],
-      ['hoje, 09:40', 'Bia', 'web', 'Buscou "guilherme"', '—', 'caso 4821', true, false]
+      ['hoje, 10:41', 'Bia', 'web', 'Revelou dados sensíveis', 'Marina', 'caso 4821', false, false],
+      ['hoje, 10:31', 'Caio', 'web', 'Aplicou lote', 'Catálogo base', 'revisão TACO', false, false],
+      ['hoje, 09:40', 'Bia', 'web', 'Buscou contas', '—', '—', false, false]
     ];
-    const rows = all.filter((r) => !s.filtrada || r[6]).map(([q2, o, c, a, t, m, , sel]) => ({ q: q2, o, c, a, t, m, sel: String(sel), pick: () => {} }));
-    const v = { rows, nav: B.nav('trilha', papelEf), op: B.op(papelEf), alvo: s.filtrada ? 'Família de Guilherme' : '',
-      cap: s.filtrada ? '4 eventos da Família de Guilherme' : '214 eventos nos últimos 7 dias', toExp: go('exportar'), toLista: go('lista') };
+    const rows = all.filter((r) => (!s.filtrada || r[6]) && (!s.proprias || r[1] === 'Bia')).map(([q2, o, c, a, t, m, , sel]) => ({ q: q2, o, c, a, t, m, sel: String(sel), pick: () => {} }));
+    const v = { rows, nav: B.nav('trilha', papelEf), op: B.op(papelEf), alvo: s.filtrada ? 'Família de Guilherme' : '', todos: !s.proprias,
+      cap: s.filtrada ? '2 eventos: Família de Guilherme' : s.proprias ? '4 eventos nos últimos 7 dias' : '6 eventos nos últimos 7 dias', toExp: go('exportar'), toLista: go('lista') };
     return Object.assign({
       theme, themes: B.themes(this, theme), sizes: B.sizes(), nav: B.nav('trilha', papel), op: B.op(papel),
       state, s, states: STATES.map(([id, label]) => ({ id, label })), onState: (e) => this.setState({ state: e.target.value }),

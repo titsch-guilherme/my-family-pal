@@ -6,6 +6,8 @@ export interface Config {
   readonly store: 'memory' | 'dynamodb';
   /** Pool, tables and app clients of the operators; `undefined` with the memory store. */
   readonly operators: OperatorEnvironment | undefined;
+  /** Bucket of the exported files. */
+  readonly exportBucket: string | undefined;
   readonly port: number;
   readonly version: string;
   readonly logLevel: string | undefined;
@@ -32,10 +34,13 @@ export const loadConfig = (vars: Readonly<Record<string, string | undefined>>): 
   const store = vars.STORE ?? (local ? 'memory' : 'dynamodb');
   if (store !== 'memory' && store !== 'dynamodb') throw new Error(`Invalid STORE: ${store}`);
   if (store === 'memory' && !local) throw new Error(`STORE=memory is only allowed in local/test (env=${env}).`);
+  const operators = store === 'dynamodb' ? operatorEnvironment(vars) : undefined;
+  if (operators && !vars.EXPORT_BUCKET) throw new Error('EXPORT_BUCKET required with STORE=dynamodb.');
   return {
     env,
     store,
-    operators: store === 'dynamodb' ? operatorEnvironment(vars) : undefined,
+    operators,
+    exportBucket: vars.EXPORT_BUCKET,
     port: Number(vars.PORT ?? 3000),
     version: vars.SERVICE_VERSION ?? 'dev',
     logLevel: vars.LOG_LEVEL,

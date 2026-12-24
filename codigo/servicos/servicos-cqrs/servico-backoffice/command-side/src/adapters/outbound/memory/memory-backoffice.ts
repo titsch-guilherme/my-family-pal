@@ -1,9 +1,9 @@
 import { randomUUID } from 'node:crypto';
-import { isTestOperator, type Clock, type Operator, type OperatorRole } from '@mfp/admin-kit/core';
-import { MemoryConfirmationStore } from '@mfp/admin-kit/local';
+import { isTestOperator, type AuditRecord, type Clock, type Operator, type OperatorRole } from '@mfp/admin-kit/core';
+import { MemoryAuditWriter, MemoryConfirmationStore } from '@mfp/admin-kit/local';
 import { ConflictError } from '@mfp/service-kit/errors';
 import { InMemoryIdempotencyStore } from '@mfp/service-kit/local';
-import type { ControlStores, Invitation, OperatorActivity, NewTestOperator, OperatorDirectory, TestOperatorDirectory, TestOperatorEntry } from '../../../ports/backoffice.ts';
+import type { AuditTrail, ControlStores, ExportStore, Invitation, OperatorActivity, NewTestOperator, OperatorDirectory, TestOperatorDirectory, TestOperatorEntry } from '../../../ports/backoffice.ts';
 
 /** Operators in memory (local runs and tests). */
 export class MemoryOperatorDirectory implements OperatorDirectory, TestOperatorDirectory {
@@ -77,6 +77,27 @@ export class MemoryOperatorDirectory implements OperatorDirectory, TestOperatorD
   #save(operator: Operator): Operator {
     this.#operators.set(operator.operatorId, operator);
     return operator;
+  }
+}
+
+export class MemoryAuditTrail extends MemoryAuditWriter implements AuditTrail {
+  async *read({ from, to }: { readonly from: Date; readonly to: Date }): AsyncGenerator<AuditRecord> {
+    const key = ({ at, id }: AuditRecord) => `${at.toISOString()}#${id}`;
+    yield* this.records.filter(({ at }) => at >= from && at <= to).sort((a, b) => (key(a) < key(b) ? 1 : -1));
+  }
+}
+
+export class MemoryExportStore implements ExportStore {
+  readonly files: { readonly fileName: string; readonly content: string }[] = [];
+  readonly #clock: Clock;
+
+  constructor(clock: Clock) {
+    this.#clock = clock;
+  }
+
+  put(fileName: string, content: string): Promise<{ url: string; expiresAt: Date }> {
+    this.files.push({ fileName, content });
+    return Promise.resolve({ url: `data:text/csv;charset=utf-8,${encodeURIComponent(content)}`, expiresAt: new Date(this.#clock.now().getTime() + 5 * 60_000) });
   }
 }
 

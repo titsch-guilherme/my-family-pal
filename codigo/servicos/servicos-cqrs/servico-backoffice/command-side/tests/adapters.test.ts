@@ -1,8 +1,11 @@
-import type { Session } from '@mfp/admin-kit/core';
+import type { AuditRecord, Session } from '@mfp/admin-kit/core';
+import { S3Client } from '@aws-sdk/client-s3';
 import { describe, expect, it } from 'vitest';
 import { CognitoOperatorDirectory } from '../src/adapters/outbound/cognito/cognito-operator-directory.ts';
 import { CognitoPasskeyCounter } from '../src/adapters/outbound/cognito/cognito-passkey-counter.ts';
+import { DynamoAuditTrail } from '../src/adapters/outbound/dynamodb/dynamo-audit-trail.ts';
 import { createDynamoControlStores } from '../src/adapters/outbound/dynamodb/dynamo-control-stores.ts';
+import { S3ExportStore } from '../src/adapters/outbound/s3/s3-export-store.ts';
 import { deactivateOperator } from '../src/application/commands.ts';
 import { loadConfig } from '../src/main/config.ts';
 import { createContainer } from '../src/main/container.ts';
@@ -257,15 +260,85 @@ describe('control table', () => {
   });
 });
 
+describe('trail in DynamoDB', () => {
+  const DAY = 24 * 60 * 60_000;
+  type Item = Record<string, unknown> & { PK: string; SK: string };
+
+  /** Key condition, order and pages (two items each) of the `Query`, and the `Put` of the writer. */
+  const fakeTable = () => {
+    const items: Item[] = [];
+    const queries: Input[] = [];
+    const client = {
+      async send(command: unknown) {
+        const { constructor, input } = command as Command;
+        if (constructor.name === 'PutCommand') return void items.push(input.Item as Item);
+        expect(constructor.name).toBe('QueryCommand');
+        queries.push(input);
+        const { ':day': day, ':from': from, ':to': to } = input.ExpressionAttributeValues as Record<string, string>;
+        const after = (input.ExclusiveStartKey as Item | undefined)?.SK;
+        const found = items
+          .filter((i) => i.PK === day && i.SK >= (from as string) && i.SK <= (to as string) && (!after || i.SK < after))
+          .sort((a, b) => (a.SK < b.SK ? 1 : -1));
+        const page = found.slice(0, 2);
+        return { Items: page, ...(found.length > 2 ? { LastEvaluatedKey: { PK: day, SK: page[1]?.SK } } : {}) };
+      },
+    };
+    return { client, items, queries };
+  };
+  const record = (id: string, msAgo: number): AuditRecord => ({
+    id, at: new Date(START.getTime() - msAgo), operatorId: 'bia', roles: ['support'], channel: 'web', clientId: 'c', operation: 'AdminGetUser', result: 'done', correlationId: id,
+  });
+
+  it('RF-BKO-AUDIT-002 C01: reads what was written, newest first, across days and pages, both ends included', async () => {
+    const { client, queries } = fakeTable();
+    const trail = new DynamoAuditTrail(client, 'audit');
+    const written = [record('now', 0), record('b', 1000), record('a', 1000), record('e', 2000), record('old', 3 * DAY), record('older', 20 * DAY)];
+    for (const r of [...written].reverse()) await trail.append(r);
+    await trail.append(record('outside', 20 * DAY + 1));
+    const read: AuditRecord[] = [];
+    for await (const r of trail.read({ from: new Date(START.getTime() - 20 * DAY), to: START })) read.push(r);
+    expect(read).toEqual(written);
+    // One partition for each of the 21 days, and the second page of today.
+    expect(queries).toHaveLength(22);
+    expect(queries.every((q) => q.ScanIndexForward === false && q.TableName === 'audit')).toBe(true);
+  });
+
+  it('stops reading when the caller has enough', async () => {
+    const { client, queries } = fakeTable();
+    const trail = new DynamoAuditTrail(client, 'audit');
+    await trail.append(record('now', 0));
+    for await (const r of trail.read({ from: new Date(START.getTime() - 700 * DAY), to: START })) {
+      expect(r.id).toBe('now');
+      break;
+    }
+    expect(queries.length).toBeLessThanOrEqual(8);
+  });
+});
+
+describe('exported files in S3', () => {
+  it('RF-BKO-AUDIT-002 C03: keeps the file under audit/ and signs a link of five minutes', async () => {
+    const sent: Input[] = [];
+    const client = new S3Client({ region: 'us-east-1', credentials: { accessKeyId: 'test', secretAccessKey: 'test' } });
+    client.send = (async (command: unknown) => void sent.push((command as Command).input)) as unknown as typeof client.send;
+    const { url, expiresAt } = await new S3ExportStore('exports', { now: () => START }, client).put('trilha.csv', 'a,b');
+    expect(sent).toEqual([{ Bucket: 'exports', Key: expect.stringMatching(/^audit\/[0-9a-f-]{36}\/trilha\.csv$/), Body: 'a,b', ContentType: 'text/csv; charset=utf-8', ContentDisposition: 'attachment; filename="trilha.csv"' }]);
+    const link = new URL(url);
+    expect([link.protocol, link.pathname.endsWith(sent[0]?.Key as string), link.searchParams.get('X-Amz-Expires')]).toEqual(['https:', true, '300']);
+    expect(expiresAt).toEqual(new Date(START.getTime() + 5 * 60_000));
+  });
+});
+
 describe('configuration', () => {
   it('refuses memory outside local and an incomplete AWS environment', async () => {
     expect(() => loadConfig({ SERVICE_ENV: 'dev', STORE: 'memory' })).toThrow('only allowed in local/test');
     expect(() => loadConfig({ SERVICE_ENV: 'dev', OPERATOR_POOL_ID: 'p' })).toThrow('OPERATOR_CLIENTS, BACKOFFICE_CONTROL_TABLE, BACKOFFICE_AUDIT_TABLE');
+    const complete = { OPERATOR_POOL_ID: 'p', BACKOFFICE_CONTROL_TABLE: 'c', BACKOFFICE_AUDIT_TABLE: 'a', OPERATOR_CLIENTS: '{}' };
+    expect(() => loadConfig({ SERVICE_ENV: 'dev', ...complete })).toThrow('EXPORT_BUCKET');
     await expect(createContainer(testConfig)).rejects.toThrow('ADR-0067');
   });
 
   it('reads the channel of each client', () => {
-    const vars = { SERVICE_ENV: 'dev', OPERATOR_POOL_ID: 'p', BACKOFFICE_CONTROL_TABLE: 'c', BACKOFFICE_AUDIT_TABLE: 'a', OPERATOR_CLIENTS: '{"abc":"web"}' };
+    const vars = { SERVICE_ENV: 'dev', OPERATOR_POOL_ID: 'p', BACKOFFICE_CONTROL_TABLE: 'c', BACKOFFICE_AUDIT_TABLE: 'a', EXPORT_BUCKET: 'e', OPERATOR_CLIENTS: '{"abc":"web"}' };
     expect(loadConfig(vars)).toMatchObject({ store: 'dynamodb', operators: { userPoolId: 'p', channels: { abc: 'web' } } });
   });
 });

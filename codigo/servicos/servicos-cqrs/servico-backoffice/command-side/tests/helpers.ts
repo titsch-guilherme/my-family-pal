@@ -8,6 +8,7 @@ export const testConfig: Config = {
   env: 'test',
   store: 'memory',
   operators: undefined,
+  exportBucket: undefined,
   port: 0,
   version: 'test',
   logLevel: 'info',

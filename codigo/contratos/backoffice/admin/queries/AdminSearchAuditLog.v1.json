@@ -247,7 +247,8 @@
                 "type": "string",
                 "enum": [
                   "done",
-                  "refused"
+                  "refused",
+                  "failed"
                 ]
               },
               "errorCode": {
