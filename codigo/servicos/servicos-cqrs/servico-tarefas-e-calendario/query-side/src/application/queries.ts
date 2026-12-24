@@ -72,7 +72,6 @@ export interface SearchParams {
 
 export type TemplateView = Pick<TaskTemplate, 'type' | 'title' | 'icon' | 'description' | 'recurrence' | 'dayParts' | 'localTime' | 'version'> & { readonly templateId: string };
 
-const byTitle = new Intl.Collator('pt-BR', { sensitivity: 'base', numeric: true });
 
 /** The board goes 12 months back and forth (RN-TAR-QUADRO-005). */
 const REACH_MONTHS = 12;
@@ -145,12 +144,12 @@ export const createQueryHandlers = ({ read, clock }: QueryDeps) => {
       return searchTasks(read, directory, member, { text, today, nextToken });
     },
 
-    /** RF-TAR-MODELO-002: the task box, by title. Only adults see it (RN-TAR-MODELO-004). */
+    /** RF-TAR-MODELO-002: the task box, the newest first. Only adults see it (RN-TAR-MODELO-004). */
     listTaskTemplates: async ({ actor }: Caller, { familyId, versions }: { readonly familyId: string; readonly versions?: string }): Promise<{ readonly templates: ReadonlyArray<TemplateView> }> => {
       const { member } = await authorize(actor, familyId);
       assertAdult(member);
       await assertCaughtUp(read, familyId, versions);
-      const box = [...(await read.templates(familyId))].sort((a, b) => byTitle.compare(a.title, b.title) || (a.id < b.id ? -1 : 1));
+      const box = [...(await read.templates(familyId))].sort((a, b) => (a.createdAt === b.createdAt ? (a.id < b.id ? -1 : 1) : a.createdAt < b.createdAt ? 1 : -1));
       return {
         templates: box.map(({ id, type, title, icon, description, recurrence, dayParts, localTime, version }) => ({ templateId: id, type, title, icon, description, recurrence, dayParts, localTime, version })),
       };

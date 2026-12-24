@@ -4,17 +4,17 @@ import { DynamoReadModel } from '../src/adapters/outbound/dynamodb/dynamo-read-m
 import { chore, event, FAMILY, setup, template } from './helpers.ts';
 
 describe('RF-TAR-MODELO-002 Criar uma tarefa a partir da caixa', () => {
-  it('[RF-TAR-MODELO-002] C01 the templates by title, with what fills in the form', async () => {
+  it('[RF-TAR-MODELO-002] C01 the templates, the newest first, with what fills in the form', async () => {
     const t = await setup(
-      template('T1', { title: 'preparar a mala', icon: 'shopping', localTime: '20:00', recurrence: { mode: 'scheduled', frequency: 'weekly', interval: 1, weekdays: ['SU', 'MO'] } }),
-      template('T2', { title: 'Água das plantas' }),
-      template('T3', { title: 'Escovar os dentes', type: 'routine', dayParts: ['morning', 'evening'] }),
+      template('T1', { createdAt: '2026-12-03T10:00:00.000Z', title: 'preparar a mala', icon: 'shopping', localTime: '20:00', recurrence: { mode: 'scheduled', frequency: 'weekly', interval: 1, weekdays: ['SU', 'MO'] } }),
+      template('T2', { createdAt: '2026-12-01T10:00:00.000Z', title: 'Água das plantas' }),
+      template('T3', { createdAt: '2026-12-05T10:00:00.000Z', title: 'Escovar os dentes', type: 'routine', dayParts: ['morning', 'evening'] }),
       template('T4', { deleted: true, title: '' }),
       chore('S1'),
     );
     const { body } = await t.templates('jessica');
-    expect(body.templates.map((x) => x.title)).toEqual(['Água das plantas', 'Escovar os dentes', 'preparar a mala']);
-    expect(body.templates[2]).toEqual({ templateId: 'T1', type: 'chore', title: 'preparar a mala', icon: 'shopping', description: null, localTime: '20:00', recurrence: { mode: 'scheduled', frequency: 'weekly', interval: 1, weekdays: ['SU', 'MO'] }, dayParts: [], version: 1 });
+    expect(body.templates.map((x) => x.title)).toEqual(['Escovar os dentes', 'preparar a mala', 'Água das plantas']);
+    expect(body.templates[1]).toEqual({ templateId: 'T1', type: 'chore', title: 'preparar a mala', icon: 'shopping', description: null, localTime: '20:00', recurrence: { mode: 'scheduled', frequency: 'weekly', interval: 1, weekdays: ['SU', 'MO'] }, dayParts: [], version: 1 });
   });
 
   it('[RF-TAR-MODELO-002] C02 an empty box', async () => {
