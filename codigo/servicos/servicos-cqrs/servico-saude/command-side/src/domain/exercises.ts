@@ -1,6 +1,6 @@
 import { DomainError, ForbiddenError, NotFoundError } from '@mfp/service-kit/errors';
 import { baseExercise, type Equipment, type LogType, type MuscleGroup } from './catalogs.ts';
-import type { CustomExercise, DirectoryMember } from './model.ts';
+import type { CustomExercise, DirectoryMember, ExerciseVideo } from './model.ts';
 import type { Work } from './work.ts';
 
 /** What the rules need of an exercise of the library, base or custom (RN-SAU-EXERCICIO-001, -002). */
@@ -173,8 +173,45 @@ export const deleteCustomExercise = (work: Work, actor: DirectoryMember, exercis
     removedFrom.push(workout.id);
   }
   work.remove('EXERCISE', exerciseId);
+  work.remove('VIDEO', exerciseId);
   work.emit('CustomExerciseDeleted', { exerciseId, removedFromWorkoutIds: removedFrom }, null, exerciseId);
   return { exerciseId, removedFromWorkoutIds: removedFrom, removedFromWorkoutCount: removedFrom.length };
+};
+
+/**
+ * CMD-SetExerciseVideo (RF-SAU-EXERCICIO-007, RN-SAU-EXERCICIO-009): one YouTube link per exercise and family, for every
+ * member to see; only adults add, change or take it out (`url: null`). `normalize` answers the form kept, or `null` for a
+ * link that is not accepted (`@mfp/contracts/health/video-link`, given by the application layer).
+ */
+export const setExerciseVideo = (
+  work: Work,
+  actor: DirectoryMember,
+  exerciseId: string,
+  url: string | null,
+  normalize: (url: string) => string | null,
+): { exerciseId: string } => {
+  if (actor.kind === 'dependent') throw new ForbiddenError('Só um adulto muda o vídeo do exercício.', 'dependent-not-allowed');
+  if (!findExercise(work, exerciseId)) throw new NotFoundError('Exercício não encontrado.', 'exercise-not-found');
+  const link = url === null ? null : normalize(url);
+  if (url !== null && link === null) {
+    throw new DomainError('invalid-video-link', 'Use um link do YouTube.', 422, [{ pointer: '/url', detail: 'link não aceito' }]);
+  }
+  const current = work.get('VIDEO', exerciseId);
+  // The same link again, or nothing to take out: who added it and when stay.
+  if ((current?.video?.url ?? null) === link) return { exerciseId };
+  const doc: ExerciseVideo = {
+    kind: 'VIDEO',
+    id: exerciseId,
+    familyId: work.familyId,
+    memberId: null,
+    version: 0,
+    video: link === null ? null : { url: link, addedBy: actor.memberId, addedAt: work.now },
+    updatedBy: actor.memberId,
+    updatedAt: work.now,
+  };
+  work.put(doc);
+  work.emit('ExerciseVideoSet', { exerciseId }, null, exerciseId);
+  return { exerciseId };
 };
 
 /** A superset left with one exercise is no superset (RN-SAU-TREINO-013: 2 to 4). */
