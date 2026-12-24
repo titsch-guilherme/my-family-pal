@@ -1,3 +1,4 @@
+import { normalizeVideoLink } from '@mfp/contracts/health/video-link.ts';
 import { instantOf, localTime } from '../../../domain/local-date.ts';
 import type { Locale } from '../../../domain/message-request.ts';
 import type { ToolContext } from '../../../ports/tools.ts';
@@ -14,6 +15,7 @@ interface Exercise {
   readonly primaryMuscles: readonly string[];
   readonly equipment: string;
   readonly logType: string;
+  readonly video?: { readonly url: string } | null;
 }
 
 interface Workout {
@@ -67,6 +69,18 @@ export const updateCustomExercise: DescribeDirect = async ({ exerciseId, ...patc
   const meta = traitsOf(next, locale);
   const name = next.name === exercise.name ? next.name : `${exercise.name} → ${next.name}`;
   return { title: 'exercises.editTitle', value: joined(name, meta), result: { title: next.name, meta, link: { destination: 'health.exercise', entityId: exercise.exerciseId } } };
+};
+
+/** The link goes back as it was kept: the assistant neither opens nor sums up the video (RN-SAU-EXERCICIO-009). */
+export const setExerciseVideo: DescribeDirect = async ({ exerciseId, url }, { locale }, read) => {
+  const link = url === null ? null : normalizeVideoLink(String(url));
+  if (url !== null && link === null) return invalid('Only a link of a YouTube video is accepted: ask the person for one, and never look for one or make it up.');
+  const { name, video } = await read<Exercise>('health', 'GetExercise', { exerciseId: String(exerciseId) });
+  if (link === null && !video) return invalid('This exercise has no video of the family.');
+  if (link !== null && link === video?.url) return invalid('This is already the video of the exercise.');
+  const title = link === null ? 'exercises.removeVideo' : video ? 'exercises.changeVideo' : 'exercises.addVideo';
+  const meta = link === null ? textOf('exercises.removeVideo', locale) : joined(textOf('exercises.familyVideo', locale), link);
+  return { title, value: name, result: { title: name, meta, link: { destination: 'health.exercise', entityId: String(exerciseId) } } };
 };
 
 const workoutIdsOf = async (read: Read, memberId: string, nextToken?: string): Promise<string[]> => {

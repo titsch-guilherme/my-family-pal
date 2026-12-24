@@ -16,6 +16,7 @@ import {
   mealSummaries,
   sumMacros,
   type DiaryEntryRecord,
+  familyFavorites,
   type FavoriteRecord,
   type MemberTargetsRecord,
   type RestrictionsRecord,
@@ -159,7 +160,7 @@ export function createMemberQueries(views: ReadModel, base: BaseCatalogSource, c
         });
         if (recent.length === RECENT_MAX) break;
       }
-      const marked = (await views.listRecords<FavoriteRecord>(q.familyId, 'favorite', `${target.memberId}#`)).filter((f) => f.favorite).sort((a, b) => b.at.localeCompare(a.at));
+      const marked = familyFavorites(await views.listRecords<FavoriteRecord>(q.familyId, 'favorite', ''));
       const favorites = [];
       for (const f of marked) {
         if (f.itemKind === 'food') {

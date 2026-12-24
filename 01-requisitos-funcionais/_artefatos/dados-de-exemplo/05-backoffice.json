@@ -782,6 +782,7 @@
             "createdAt": "2026-12-02T18:00:00-03:00",
             "status": "active",
             "block": null,
+            "hasActiveAdmin": true,
             "members": [
               {
                 "memberId": "mbr_gui",
@@ -789,6 +790,7 @@
                 "kind": "adult",
                 "role": "admin",
                 "status": "active",
+                "accountStatus": "active",
                 "userId": "usr_GU1L",
                 "email": "guilherme@exemplo.com",
                 "guardians": [],
@@ -800,6 +802,7 @@
                 "kind": "adult",
                 "role": "member",
                 "status": "active",
+                "accountStatus": "active",
                 "userId": "usr_M4R1",
                 "email": "marina@exemplo.com",
                 "guardians": [],
@@ -811,6 +814,7 @@
                 "kind": "adult",
                 "role": "member",
                 "status": "pending",
+                "accountStatus": null,
                 "userId": null,
                 "email": null,
                 "guardians": [],
@@ -822,6 +826,7 @@
                 "kind": "adult",
                 "role": "member",
                 "status": "pending",
+                "accountStatus": null,
                 "userId": null,
                 "email": null,
                 "guardians": [],
@@ -833,6 +838,7 @@
                 "kind": "dependent",
                 "role": "dependent",
                 "status": "active",
+                "accountStatus": null,
                 "userId": null,
                 "email": null,
                 "guardians": [
@@ -883,6 +889,7 @@
               "by": "Rafa",
               "reasonCategory": "abuse"
             },
+            "hasActiveAdmin": true,
             "members": [
               {
                 "memberId": "mbr_gui",
@@ -890,6 +897,7 @@
                 "kind": "adult",
                 "role": "admin",
                 "status": "active",
+                "accountStatus": "active",
                 "userId": "usr_GU1L",
                 "email": "guilherme@exemplo.com",
                 "guardians": [],
@@ -901,6 +909,7 @@
                 "kind": "adult",
                 "role": "member",
                 "status": "active",
+                "accountStatus": "active",
                 "userId": "usr_M4R1",
                 "email": "marina@exemplo.com",
                 "guardians": [],
@@ -912,6 +921,7 @@
                 "kind": "adult",
                 "role": "member",
                 "status": "pending",
+                "accountStatus": null,
                 "userId": null,
                 "email": null,
                 "guardians": [],
@@ -923,6 +933,7 @@
                 "kind": "adult",
                 "role": "member",
                 "status": "pending",
+                "accountStatus": null,
                 "userId": null,
                 "email": null,
                 "guardians": [],
@@ -934,6 +945,7 @@
                 "kind": "dependent",
                 "role": "dependent",
                 "status": "active",
+                "accountStatus": null,
                 "userId": null,
                 "email": null,
                 "guardians": [
@@ -980,6 +992,7 @@
             "createdAt": "2026-12-02T18:00:00-03:00",
             "status": "active",
             "block": null,
+            "hasActiveAdmin": true,
             "members": [
               {
                 "memberId": "mbr_gui",
@@ -987,6 +1000,7 @@
                 "kind": "adult",
                 "role": "admin",
                 "status": "active",
+                "accountStatus": "active",
                 "userId": "usr_GU1L",
                 "email": "guilherme@exemplo.com",
                 "guardians": [],
@@ -998,6 +1012,7 @@
                 "kind": "adult",
                 "role": "admin",
                 "status": "active",
+                "accountStatus": "active",
                 "userId": "usr_M4R1",
                 "email": "marina@exemplo.com",
                 "guardians": [],
@@ -1009,6 +1024,7 @@
                 "kind": "adult",
                 "role": "member",
                 "status": "pending",
+                "accountStatus": null,
                 "userId": null,
                 "email": null,
                 "guardians": [],
@@ -1020,6 +1036,7 @@
                 "kind": "adult",
                 "role": "member",
                 "status": "pending",
+                "accountStatus": null,
                 "userId": null,
                 "email": null,
                 "guardians": [],
@@ -1031,6 +1048,7 @@
                 "kind": "dependent",
                 "role": "dependent",
                 "status": "active",
+                "accountStatus": null,
                 "userId": null,
                 "email": null,
                 "guardians": [
