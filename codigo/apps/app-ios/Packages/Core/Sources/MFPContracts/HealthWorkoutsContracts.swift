@@ -23,6 +23,7 @@ public enum HealthWorkoutsContracts {
     public static let copyWorkoutPath = c("CopyWorkout")
     public static let finishWorkoutSessionPath = c("FinishWorkoutSession")
     public static let discardWorkoutSessionPath = c("DiscardWorkoutSession")
+    public static let logWorkoutSessionPath = c("LogWorkoutSession")
 }
 
 /// Item de `QRY-SearchExercises`.
@@ -375,5 +376,19 @@ public struct FinishWorkoutSessionRequest: Codable, Equatable, Sendable {
         try c.encodeIfPresent(useTodayLoadsAsTargets, forKey: .useTodayLoadsAsTargets)
         try c.encodeIfPresent(saveAsNewWorkoutName, forKey: .saveAsNewWorkoutName); try c.encodeIfPresent(recordedBy, forKey: .recordedBy)
         try c.encodeIfPresent(pausedSeconds, forKey: .pausedSeconds)
+    }
+}
+
+/// Body of `CMD-LogWorkoutSession`: the quick log, without sets (RF-SAU-TREINO-007 C04).
+public struct LogWorkoutSessionRequest: Codable, Equatable, Sendable {
+    public let familyId: String
+    public let memberId: String
+    public let sessionId: String
+    public let workoutId: String
+    public let performedAt: String
+    public let durationMinutes: Int?
+    public init(familyId: String, memberId: String, sessionId: String, workoutId: String, performedAt: String, durationMinutes: Int?) {
+        self.familyId = familyId; self.memberId = memberId; self.sessionId = sessionId; self.workoutId = workoutId
+        self.performedAt = performedAt; self.durationMinutes = durationMinutes
     }
 }

@@ -492,9 +492,7 @@ struct DividedList<Item: Identifiable, Row: View>: View {
     }
 }
 
-/// Campo do DatePicker (`mfp-date-field__button`): rótulo 13/700 e o botão com a aparência do Field (48 pt, borda,
-/// 14 de respiro), a data curta do idioma em 16/1.4 com "Hoje"/"Ontem" em 700 na frente e o ícone de calendário de 20 pt
-/// em `text-secondary`, a 10 pt do texto. Tocar abre o calendário do sistema.
+/// `MfpDateField` com um dia do domínio; tocar abre o calendário do sistema abaixo do campo.
 struct DateFieldRow: View {
     let label: String
     var optional = false
@@ -508,49 +506,22 @@ struct DateFieldRow: View {
     var initial: Day?
     @State private var picking = false
 
-    private var value: AttributedString {
-        guard let d = day else { return AttributedString() }
-        let date = GFmt.fieldDate(d)
-        guard let relative = GFmt.relativeDay(d, today: today) else { return AttributedString(date) }
-        var text = AttributedString(T.healthJoinDot(relative, date))
-        if let r = text.range(of: relative) { text[r].font = MfpFont.sans(16, .body, .bold) }
-        return text
+    private var relative: String? { day.flatMap { GFmt.relativeDay($0, today: today) } }
+    private var text: String {
+        guard let day else { return "" }
+        let date = GFmt.fieldDate(day)
+        return relative.map { T.healthJoinDot($0, date) } ?? date
     }
 
     var body: some View {
+        let utc = TimeZone(identifier: "UTC")!
         VStack(alignment: .leading, spacing: 6) {
-            HStack(spacing: 4) {
-                Text(label).font(MfpFont.label).foregroundStyle(MfpColor.textPrimary)
-                if optional { Text(T.commonOptional).font(MfpFont.sans(13, .footnote)).foregroundStyle(MfpColor.textSecondary) }
-            }
-            HStack(spacing: 10) {
-                Text(value).font(MfpFont.body).foregroundStyle(MfpColor.textPrimary)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                if showsIcon {
-                    MfpStrokeIcon("M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zM16 3v4M8 3v4M3 10h18", size: 20, lineWidth: 2)
-                        .foregroundStyle(MfpColor.textSecondary)
-                }
-            }
-            .padding(.horizontal, 14)
-            .frame(minHeight: 48)
-            .background(MfpColor.bgSurface, in: .rect(cornerRadius: MfpRadius.md))
-            .overlay {
-                RoundedRectangle(cornerRadius: MfpRadius.md)
-                    .strokeBorder(error == nil ? MfpColor.borderControl : MfpColor.dangerFg, lineWidth: 1)  // o erro só muda a cor
-            }
-            .contentShape(.rect)
-            .onTapGesture { picking.toggle() }
-            .accessibilityElement(children: .combine)
-            .accessibilityLabel(label)
-            .accessibilityValue(String(value.characters))
-            .accessibilityAddTraits(.isButton)
+            MfpDateField(label, text: text, relative: relative, optionalLabel: optional ? T.commonOptional : nil, showsIcon: showsIcon, error: error,
+                         isOpen: $picking)
             if picking {
-                DatePicker("", selection: Binding(get: { (day ?? initial ?? today ?? Day(Date())).date }, set: { day = Day($0, timeZone: TimeZone(identifier: "UTC")!) }),
-                           in: Date.distantPast...(latest?.date ?? Date.distantFuture), displayedComponents: .date)
-                    .datePickerStyle(.graphical)
-                    .environment(\.timeZone, TimeZone(identifier: "UTC")!)
+                MfpCalendar(date: Binding(get: { (day ?? initial ?? today ?? Day(Date())).date }, set: { day = Day($0, timeZone: utc) }),
+                            in: Date.distantPast...(latest?.date ?? Date.distantFuture), timeZone: utc)
             }
-            if let error { MfpFieldMessage(error, error: true) }
         }
     }
 }

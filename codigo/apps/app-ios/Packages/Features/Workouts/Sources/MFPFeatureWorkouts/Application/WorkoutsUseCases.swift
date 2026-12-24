@@ -237,6 +237,16 @@ public struct WorkoutsUseCases: Sendable {
         return try await gateway.copyWorkout(w.id, to: target.id)
     }
 
+    /// "Registrar como feito" (RF-SAU-TREINO-007 C04, C05): the session without sets, up to now and at most 30 days back
+    /// in the calendar of this device.
+    public func logDone(_ w: Workout, sessionId: String, at: Date, minutes: Int?, member: HealthMember, viewer: Viewer, calendar: Calendar) async throws {
+        // Theo logs his own workouts, too (C03).
+        guard member.id == w.memberId, WorkoutAccess.canManage(member, viewer: viewer) else { throw WorkoutsError(.forbidden) }
+        guard at <= now, QuickLogRules.validDay(at, now: now, calendar: calendar),
+              minutes.map({ (1...QuickLogRules.maxMinutes).contains($0) }) ?? true else { throw WorkoutsError(.validation) }
+        try await gateway.logSession(QuickLog(sessionId: sessionId, memberId: w.memberId, workoutId: w.id, performedAt: at, durationMinutes: minutes))
+    }
+
     // MARK: Execução (RF-SAU-EXECUCAO-001 a -010)
 
     /// Sessão em andamento do membro guardada no aparelho (para "Continuar a sessão" ou retomar).

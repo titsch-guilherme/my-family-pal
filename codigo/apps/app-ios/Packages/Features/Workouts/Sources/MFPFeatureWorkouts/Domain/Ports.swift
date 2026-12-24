@@ -71,6 +71,8 @@ public protocol WorkoutsGateway: Sendable {
     /// do plano e o treino criado com "salvar como novo", como o serviço respondeu.
     @discardableResult func finishSession(_ s: WorkoutSession, options: SaveOptions) async throws -> SessionFinish
     func discardSession(id: String) async throws
+    /// A workout done without the guided session (RF-SAU-TREINO-007 C04); the plan moves on by itself.
+    func logSession(_ log: QuickLog) async throws
 }
 
 /// Resposta do FinishWorkoutSession: `nextWorkoutId` nulo sem plano ativo; `createdWorkoutId` só com "salvar como novo".

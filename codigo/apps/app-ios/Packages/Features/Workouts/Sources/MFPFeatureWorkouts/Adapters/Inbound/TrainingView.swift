@@ -623,7 +623,9 @@ public struct TrainingView: View {
     // MARK: Dock
 
     @ViewBuilder private var dock: some View {
-        if let d = data, !d.isEmpty, d.ongoing == nil, model.sheet == nil, let day = model.tab == .overview ? d.next : model.selectedDay, day.workout != nil {
+        if model.tab != .overview, model.sheet == nil, model.ongoingHere {
+            MfpActionDock { MfpButton(T.workoutsContinueWorkout, large: true) { Task { await model.resume() } } }
+        } else if let d = data, !d.isEmpty, d.ongoing == nil, model.sheet == nil, let day = model.tab == .overview ? d.next : model.selectedDay, day.workout != nil {
             MfpActionDock {
                 MfpButton(model.tab != .overview ? T.workoutsStartThis : weekly ? T.workoutsStart : T.workoutsStartDay(T.workoutsDayN(day.position + 1)),
                           large: true) { Task { await model.start() } }
@@ -636,7 +638,7 @@ public struct TrainingView: View {
     /// Só as folhas (ações, séries, trocar); conflito e cópia são diálogos próprios.
     private var openSheet: TrainingModel.Sheet? {
         switch model.sheet {
-        case .actions?, .sets?, .swap?, .workoutActions?, .copyFrom?: model.sheet
+        case .actions?, .sets?, .swap?, .workoutActions?, .logDone?, .copyFrom?: model.sheet
         default: nil
         }
     }
@@ -647,6 +649,7 @@ public struct TrainingView: View {
         case .sets(let id): if let item = model.item(id) { SetsSheet(item: item, model: model) }
         case .swap(let id, let list): if let item = model.item(id) { swapSheet(item, list) }
         case .workoutActions: if let w = model.selectedDay?.workout { workoutActionsSheet(w) }
+        case .logDone: LogDoneSheet(model: model)
         case .copyFrom(let sources): copyFromSheet(sources)
         default: EmptyView()
         }
@@ -671,6 +674,9 @@ public struct TrainingView: View {
     private func workoutActionsSheet(_ w: Workout) -> some View {
         MfpContainedSheet(w.name, closeLabel: T.commonClose, onDismiss: { model.sheet = nil }) {
             VStack(spacing: MfpSpace.s2) {
+                if !model.ongoingHere {
+                    HealthActionRow(glyph: HealthGlyph.done, title: T.workoutsLogDone, meta: T.workoutsLogDoneMeta) { model.openLogDone() }
+                }
                 // O protótipo (r09) desenha estas três linhas sem ícone.
                 HealthActionRow(glyph: HealthGlyph.edit, title: T.workoutsEditWorkout) { model.sheet = nil; model.flow.push(.editWorkout(w.id)) }
                 HealthActionRow(glyph: HealthGlyph.copy, title: T.workoutsCopyTo) { model.sheet = .copyWorkout }
@@ -811,6 +817,9 @@ public struct TrainingView: View {
         case .copied(let member): snackbar.show(MfpSnackbarMessage(T.workoutsCopied(member)))
         case .saved(let n, let name):
             if let n, let name { snackbar.show(MfpSnackbarMessage(T.summarySaved(T.workoutsDayWithName(n, name)))) }
+        case .logged(let name, let at, let next):
+            let when = Fmt.lastDone(at, now: model.useCases.now) ?? ""
+            snackbar.show(MfpSnackbarMessage(next.map { T.workoutsLoggedNext(name, when, T.workoutsDayN($0)) } ?? T.workoutsLogged(name, when)))
         case .setRemoved: return
         }
     }
@@ -933,6 +942,64 @@ struct SetsSheet: View {
             }
             .padding(.horizontal, MfpSpace.s5).padding(.top, MfpSpace.s3)
         }
+    }
+}
+
+/// TreinosPlano · registrarFeito: date and time of now and the estimate, to change (RF-SAU-TREINO-007 C04, C05).
+private struct LogDoneSheet: View {
+    let model: TrainingModel
+    @State private var picking = false
+
+    init(model: TrainingModel) { self.model = model }
+
+    var body: some View {
+        if let form = model.logDone {
+            MfpContainedSheet(T.workoutsLogDoneTitle, closeLabel: T.commonClose, busy: form.saving, unsaved: form.changed, onDismiss: { model.sheet = nil }) {
+                VStack(alignment: .leading, spacing: MfpSpace.s4) {
+                    Text(summary(form)).font(MfpFont.sans(14, .subheadline)).foregroundStyle(MfpColor.textSecondary)
+                        .mfpLineHeight(1.45, size: 14).fixedSize(horizontal: false, vertical: true)
+                    // .tp-when: 3fr and 2fr, 12 apart.
+                    RatioColumns(ratio: 1.5, spacing: MfpSpace.s3) {
+                        MfpDateField(T.workoutsLogDoneDate, text: relative(form).map { T.healthJoinDot($0, Fmt.fieldDate(form.day)) } ?? Fmt.fieldDate(form.day),
+                                     relative: relative(form), error: form.dayOk ? nil : T.workoutsLogDoneDateInvalid, isOpen: $picking)
+                        MfpField(T.workoutsLogDoneTime, text: field(\.time), error: form.tried && !form.timeOk ? T.workoutsLogDoneTimeInvalid : nil, maxLength: 5)
+                    }
+                    if picking {
+                        MfpCalendar(date: Binding(get: { form.day }, set: { model.logDone?.day = $0; picking = false }),
+                                    in: QuickLogRules.oldest(form.now, calendar: Fmt.calendar)...form.now, timeZone: Fmt.timeZone)
+                    }
+                    MfpField(T.summaryDuration, text: field(\.minutes), help: T.workoutsLogDoneDurationHelp,
+                             error: form.tried && !form.minutesOk ? T.workoutsLogDoneDurationInvalid(QuickLogRules.maxMinutes) : nil,
+                             kind: .integer, unit: T.healthUnitMinutes, maxLength: 3)
+                    // The snackbar of the screen stays behind the sheet, which is still open.
+                    if form.failed {
+                        Text(T.workoutsLogDoneFailed).font(MfpFont.sans(14, .subheadline)).foregroundStyle(MfpColor.dangerFg)
+                            .fixedSize(horizontal: false, vertical: true)
+                            .onAppear { AccessibilityNotification.Announcement(T.workoutsLogDoneFailed).post() }
+                    }
+                    MfpButton(T.workoutsLogDoneAction, busy: form.saving, large: true) { Task { await model.saveLogDone() } }
+                }
+                .padding(.horizontal, MfpSpace.s5).padding(.top, MfpSpace.s2)
+            }
+        }
+    }
+
+    private func field(_ key: WritableKeyPath<LogDoneForm, String>) -> Binding<String> {
+        Binding(get: { model.logDone?[keyPath: key] ?? "" }, set: { model.logDone?[keyPath: key] = $0 })
+    }
+
+    private func relative(_ form: LogDoneForm) -> String? {
+        let cal = Fmt.calendar
+        if cal.isDate(form.day, inSameDayAs: form.now) { return T.datePickerToday }
+        guard let yesterday = cal.date(byAdding: .day, value: -1, to: form.now) else { return nil }
+        return cal.isDate(form.day, inSameDayAs: yesterday) ? T.datePickerYesterday : nil
+    }
+
+    private func summary(_ form: LogDoneForm) -> String {
+        let plan = model.data?.plan
+        guard let done = PlanRules.positionDone(plan, workoutId: form.workout.id),
+              let next = PlanRules.next(plan?.cycle ?? [], lastDone: done)?.position else { return T.workoutsLogDoneBody(form.workout.name) }
+        return T.workoutsLogDoneBodyCycle(form.workout.name, T.workoutsDayN(done + 1), T.workoutsDayN(next + 1))
     }
 }
 

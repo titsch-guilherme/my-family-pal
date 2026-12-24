@@ -236,6 +236,24 @@ public actor FakeWorkoutsGateway: WorkoutsGateway {
 
     public func discardSession(id: String) async throws { try check(); discarded.append(id) }
 
+    /// Workouts logged without the guided session, and every try (RF-SAU-TREINO-007 C04).
+    public private(set) var quickLogs: [QuickLog] = []
+    public private(set) var quickLogTries: [QuickLog] = []
+
+    public func logSession(_ log: QuickLog) async throws {
+        quickLogTries.append(log)
+        try check()
+        guard var w = workoutsById[log.workoutId] else { throw WorkoutsError(.notFound) }
+        guard !quickLogs.contains(where: { $0.sessionId == log.sessionId }) else { return }
+        quickLogs.append(log)
+        w.lastSessionAt = max(w.lastSessionAt ?? log.performedAt, log.performedAt)
+        workoutsById[w.id] = w
+        if var p = plans[log.memberId], let done = PlanRules.positionDone(p, workoutId: w.id) {
+            p.lastDonePosition = done
+            plans[log.memberId] = p
+        }
+    }
+
     // MARK: Dados de exemplo
 
     static func base(_ id: String) -> Exercise { BaseExerciseCatalog.all.first { $0.id == id }! }

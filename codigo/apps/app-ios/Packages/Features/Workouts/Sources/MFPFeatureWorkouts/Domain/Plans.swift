@@ -91,6 +91,13 @@ public enum PlanRules {
         return nil
     }
 
+    /// The position a quick log of `workoutId` counts as done in a plan by structure (RN-SAU-TREINO-010): the first one with
+    /// the workout from the next of the plan on, the same the service picks. Nil when it is not in the cycle.
+    public static func positionDone(_ plan: WorkoutPlan?, workoutId: String) -> Int? {
+        guard let plan, plan.isCycle, let start = next(plan.cycle, lastDone: plan.lastDonePosition)?.position else { return nil }
+        return plan.cycle.indices.map { (start + $0) % plan.cycle.count }.first { plan.cycle[$0].workoutId == workoutId }
+    }
+
     /// Arrastar uma posição (RF-SAU-TREINO-010 C06): as posições são renumeradas; o histórico não muda.
     public static func move(_ cycle: [CycleSlot], from: Int, to: Int) -> [CycleSlot] {
         guard cycle.indices.contains(from), cycle.indices.contains(to) else { return cycle }

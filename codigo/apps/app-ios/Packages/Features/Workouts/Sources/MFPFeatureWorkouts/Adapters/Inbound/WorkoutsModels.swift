@@ -24,6 +24,42 @@ public enum WorkoutsFlash: Equatable, Sendable {
     case saved(nextDay: Int?, nextName: String?)
     /// Série removida na execução, com "Desfazer".
     case setRemoved
+    /// "Pernas 1 registrado hoje. O próximo é o Dia 5."; no `nextDay` outside a plan by structure.
+    case logged(name: String, at: Date, nextDay: Int?)
+}
+
+/// "Registrar treino feito" (RF-SAU-TREINO-007 C04, C05): date, time and minutes as typed. `tried` shows what is wrong after
+/// the first "Registrar"; `saving` while it is sent, and `failed` when the service did not take it.
+public struct LogDoneForm: Equatable, Sendable {
+    public let workout: Workout
+    public let sessionId: String
+    /// When the sheet opened, to the minute.
+    public let now: Date
+    public var day: Date
+    public var time: String
+    public var minutes: String
+    public var tried = false
+    public var saving = false
+    public var failed = false
+    private let start: [String]
+
+    init(workout: Workout, sessionId: String, now: Date) {
+        let cal = Fmt.calendar
+        let c = cal.dateComponents([.hour, .minute], from: now)
+        self.workout = workout; self.sessionId = sessionId
+        self.now = cal.dateInterval(of: .minute, for: now)?.start ?? now
+        day = self.now
+        time = String(format: "%02d:%02d", c.hour ?? 0, c.minute ?? 0)
+        minutes = String(workout.estimatedMinutes)
+        start = [time, minutes]
+    }
+
+    public var at: Date? { QuickLogRules.moment(day, time: time, calendar: Fmt.calendar) }
+    public var dayOk: Bool { QuickLogRules.validDay(day, now: now, calendar: Fmt.calendar) }
+    /// Only one of the two is shown as wrong: the time of a day already refused does not matter.
+    public var timeOk: Bool { at.map { !dayOk || $0 <= now } ?? false }
+    public var minutesOk: Bool { QuickLogRules.validMinutes(minutes) }
+    public var changed: Bool { !Fmt.calendar.isDate(day, inSameDayAs: now) || [time, minutes] != start }
 }
 
 /// Onde o usuário está dentro de Treinos.
@@ -108,6 +144,8 @@ public final class TrainingModel {
         case conflict(WorkoutSession, pending: Workout?)
         /// Ações do treino do dia: editar, copiar para…, excluir.
         case workoutActions
+        /// "Registrar treino feito" do treino do dia; o que foi digitado fica em `logDone`.
+        case logDone
         /// "Copiar para…" do treino do dia.
         case copyWorkout
         /// Confirmação de "Excluir treino".
@@ -130,6 +168,8 @@ public final class TrainingModel {
     public private(set) var offlineSession: WorkoutSession?
     public var tab: Tab = .overview { didSet { if case .day(let p) = tab { openedDay = p } } }
     public var sheet: Sheet?
+    /// What is typed in "Registrar treino feito"; it counts only while `sheet` is `.logDone`.
+    public var logDone: LogDoneForm?
     public private(set) var busy = false
     public var actionError: WorkoutsError?
     /// Para "Desfazer" a remoção.
@@ -218,6 +258,41 @@ public final class TrainingModel {
         switch tab {
         case .day(let p): return d.day(at: p)
         case .overview: return openedDay.flatMap { p in d.day(at: p).flatMap { $0.workout != nil ? $0 : nil } } ?? d.next
+        }
+    }
+
+    /// The guided session of the workout shown is open: it goes on from there, with no quick log (RF-SAU-TREINO-007 C06).
+    public var ongoingHere: Bool {
+        guard let id = selectedDay?.workout?.id else { return false }
+        return data?.ongoing?.workoutId == id
+    }
+
+    /// "Registrar como feito": the sheet starts with now and the estimate of the workout (RF-SAU-TREINO-007 C04).
+    public func openLogDone() {
+        guard let w = selectedDay?.workout, !ongoingHere else { return }
+        logDone = LogDoneForm(workout: w, sessionId: useCases.ids.uuid(), now: useCases.now)
+        sheet = .logDone
+    }
+
+    /// "Registrar": the day shows "feito hoje" and the plan moves on; refused, the sheet stays with what was typed.
+    public func saveLogDone() async {
+        guard sheet == .logDone, let d = data, var form = logDone, !form.saving else { return }
+        form.tried = true; form.failed = false
+        guard let at = form.at, form.dayOk, form.timeOk, form.minutesOk else { logDone = form; return }
+        form.saving = true
+        logDone = form
+        let next = PlanRules.positionDone(d.plan, workoutId: form.workout.id)
+            .flatMap { PlanRules.next(d.plan?.cycle ?? [], lastDone: $0)?.position }
+        do {
+            try await useCases.logDone(form.workout, sessionId: form.sessionId, at: at, minutes: Int(form.minutes.trimmingCharacters(in: .whitespaces)),
+                                       member: d.member, viewer: d.viewer, calendar: Fmt.calendar)
+            sheet = nil
+            logDone = nil
+            flow.flash = .logged(name: form.workout.name, at: at, nextDay: next.map { $0 + 1 })
+            await refresh()
+        } catch {
+            logDone?.saving = false
+            logDone?.failed = true
         }
     }
 

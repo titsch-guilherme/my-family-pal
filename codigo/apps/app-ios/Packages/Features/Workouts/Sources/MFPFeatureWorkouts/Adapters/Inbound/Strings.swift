@@ -243,6 +243,22 @@ enum T {
     static var workoutsDeleteWorkout: String { pick("Excluir treino", "Delete workout") }
     static func workoutsDeleteTitle(_ name: String) -> String { pick("Excluir “\(name)”?", "Delete “\(name)”?") }
     static var workoutsDeleteWorkoutBody: String { pick("Ele sai do plano. As sessões já registradas ficam.", "It leaves the plan. Sessions already logged stay.") }
+    static var workoutsLogDone: String { pick("Registrar como feito", "Log as done") }
+    static var workoutsLogDoneMeta: String { pick("Sem passar pela execução", "Without going through the session") }
+    static var workoutsLogDoneTitle: String { pick("Registrar treino feito", "Log a finished workout") }
+    static func workoutsLogDoneBody(_ name: String) -> String { pick("\(name) · sem as séries.", "\(name) · without the sets.") }
+    static func workoutsLogDoneBodyCycle(_ name: String, _ done: String, _ next: String) -> String { pick("\(name) · sem as séries. O \(done) conta como feito, e o próximo passa a ser o \(next).", "\(name) · without the sets. \(done) counts as done, and \(next) becomes the next one.") }
+    static var workoutsLogDoneDate: String { pick("Data", "Date") }
+    static var workoutsLogDoneTime: String { pick("Hora", "Time") }
+    static var workoutsLogDoneDateInvalid: String { pick("Informe uma data dos últimos 30 dias.", "Enter a date from the last 30 days.") }
+    static var workoutsLogDoneTimeInvalid: String { pick("Informe uma hora até agora.", "Enter a time up to now.") }
+    static var workoutsLogDoneDurationHelp: String { pick("A estimada do treino. Ajuste se foi diferente.", "The workout's estimate. Change it if it was different.") }
+    static func workoutsLogDoneDurationInvalid(_ max: Int) -> String { pick("Informe de 1 a \(max) minutos.", "Enter 1 to \(max) minutes.") }
+    static var workoutsLogDoneAction: String { pick("Registrar", "Log") }
+    static var workoutsLogDoneFailed: String { pick("Não foi possível registrar o treino. Tente de novo.", "Couldn't log the workout. Try again.") }
+    static func workoutsLogged(_ name: String, _ when: String) -> String { pick("\(name) registrado \(when).", "\(name) logged \(when).") }
+    static func workoutsLoggedNext(_ name: String, _ when: String, _ next: String) -> String { pick("\(name) registrado \(when). O próximo é o \(next).", "\(name) logged \(when). \(next) is next.") }
+    static var workoutsContinueWorkout: String { pick("Continuar treino", "Continue workout") }
     static var workoutsWorkoutActions: String { pick("Ações do treino", "Workout actions") }
     static func sessionMemberWorkout(_ name: String) -> String { pick("Treino do \(name)", "\(name)'s workout") }
     static var sessionLoggedByYou: String { pick("registrado por você", "logged by you") }
@@ -343,6 +359,8 @@ enum T {
     static func summarySaved(_ next: String) -> String { pick("Treino salvo. Próximo: \(next).", "Workout saved. Up next: \(next).") }
     static var summarySaveAsNew: String { pick("Salvar como treino novo", "Save as a new workout") }
     static var summarySaveAsNewHelp: String { pick("Entra na sua lista de treinos com os exercícios e as séries de hoje", "It's added to your workouts with today's exercises and sets") }
+    static var datePickerToday: String { pick("Hoje", "Today") }
+    static var datePickerYesterday: String { pick("Ontem", "Yesterday") }
     static var sessionPause: String { pick("Pausar", "Pause") }
     static var sessionResume: String { pick("Retomar", "Resume") }
     static var sessionPauseWorkout: String { pick("Pausar o treino", "Pause workout") }

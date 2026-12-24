@@ -381,4 +381,13 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
         let fid = try await familyId()
         try await command(HealthWorkoutsContracts.discardWorkoutSessionPath, ["familyId": fid, "sessionId": id])
     }
+
+    public func logSession(_ log: QuickLog) async throws {
+        let fid = try await familyId()
+        // The session id is the idempotency key: a second try does not log the workout twice.
+        try await command(HealthWorkoutsContracts.logWorkoutSessionPath,
+                          LogWorkoutSessionRequest(familyId: fid, memberId: log.memberId, sessionId: log.sessionId, workoutId: log.workoutId,
+                                                   performedAt: Self.iso(log.performedAt), durationMinutes: log.durationMinutes),
+                          idempotencyKey: log.sessionId)
+    }
 }
