@@ -6,6 +6,7 @@ data: 2026-12-08
 executado_por: Claude (Opus 5.5), com dois agentes em paralelo (requisitos e design)
 pedido: 98-prompt/2026-12-08-007-landing-page.md
 atualizado: 2026-12-08
+resumo: "Requisitos (módulo `06-landing-page`) e design em rascunho da landing page"
 ---
 
 # Iteração 17: requisitos e design da landing page
