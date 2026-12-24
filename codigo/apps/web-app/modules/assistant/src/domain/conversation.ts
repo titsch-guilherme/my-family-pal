@@ -23,8 +23,7 @@ export interface ResultCardPart {
   /** Whose data it is, when not the person's. */
   readonly target?: { readonly memberId: string; readonly displayName: string };
   readonly link?: CardLink;
-  /** Only a simple record has it, and for a while (RN-IA-CONVERSA-006). */
-  /** `until`: when it can no longer be undone (RN-IA-CONVERSA-006). */
+  /** Only a simple record has it, and only until `until` (RN-IA-CONVERSA-006). */
   readonly undo?: { readonly state: 'available' | 'done' | 'expired'; readonly until?: string };
 }
 export interface NoticePart {
