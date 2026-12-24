@@ -5459,6 +5459,20 @@
           "hash": "2b9f20fde362c1bb",
           "hash_anterior": "19cb035a1e1b78ed",
           "feedback": "correção mecânica (DEC-054: soma de conteúdos já aprovados na r17 e nos outros módulos, nenhum texto novo); DIV-1210"
+        },
+        {
+          "rodada": "2026-12-24-r50",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: correção mecânica, sem decisão nova; os textos vêm da DEC-1210 e da main",
+          "divergencias": [
+            "DIV-1210"
+          ],
+          "hash": "3cb9fb030f867901",
+          "hash_anterior": "ed55aaa25b244c8f",
+          "feedback": "correção mecânica (DEC-054: correção mecânica, sem decisão nova; os textos vêm da DEC-1210 e da main); DIV-1210"
         }
       ],
       "decisao": "aprovado",
@@ -5466,7 +5480,7 @@
       "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "ed55aaa25b244c8f"
+      "hash": "3cb9fb030f867901"
     },
     "CT:RF-BKO-MCPMEM-001": {
       "tipo": "CT",

@@ -1,14 +1,16 @@
 {
   "modulo": "05-backoffice",
-  "sha": "09b8ac1604",
-  "data": "2026-12-24T20:27:28",
+  "sha": "21ded6eac",
+  "data": "2026-12-24T23:37:44",
   "pronto": false,
-  "bloqueios": 15,
+  "bloqueios": 8,
   "secoes": [
     {
       "chave": "requisitos",
       "titulo": "Requisitos aprovados e sem mudança depois",
-      "bloqueios": [],
+      "bloqueios": [
+        "1 item(ns) aprovados e alterados depois (nova rodada, ou `recarimbar` se a correção foi mecânica): CAP-BKO-ACESSO"
+      ],
       "avisos": [],
       "resumo": "63 de 63 RFs prontos"
     },
@@ -24,9 +26,14 @@
       "titulo": "Protótipos: consistência entre tamanhos, estados e telas da capacidade",
       "bloqueios": [],
       "avisos": [
+        "FichaUsuario [parcial] `mfp-badge` \"Ativa\": saiu em FichaUsuario: confirmarBloqueio@compact, confirmarBloqueio@expanded, confirmarBloqueio@large, confirmarBloqueio@medium, encerrarSessoes@compact, encerrarSessoes@expanded (+26); continua como era em FichaFamilia: assistentePausado@compact, assistentePausado@expanded, assistentePausado@large, assistentePausado@medium, pausaPessoa@compact, pausaPessoa@expanded (+14)",
+        "FichaFamilia [parcial] `mfp-badge` \"Ativo\": 1× → 2×, ou com outra forma em FichaFamilia: bloquearFamilia@compact, bloquearFamilia@expanded, bloquearFamilia@large, bloquearFamilia@medium, cancelarConvite@compact, cancelarConvite@expanded (+46); continua como era em Busca: leitura@compact, leitura@expanded, leitura@large, leitura@medium, resultados@compact, resultados@expanded (+2)",
+        "Catalogo [parcial] `mfp-badge` \"Ativo\": 2× → 3×, ou com outra forma em Catalogo: salvo@compact, salvo@expanded, salvo@large, salvo@medium; continua como era em Catalogo: desativar@compact, desativar@expanded, desativar@large, desativar@medium, editar@compact, editar@expanded (+10)",
+        "FichaFamilia [parcial] `mfp-badge` \"Bloqueado\": 1× → 2×, ou com outra forma em FichaFamilia: bloqueada@compact, bloqueada@expanded, bloqueada@large, bloqueada@medium; continua como era em Busca: leitura@compact, leitura@expanded, leitura@large, leitura@medium, resultados@compact, resultados@expanded (+2)",
+        "Catalogo [parcial] `mfp-badge` \"Verificado\": saiu em Catalogo: salvo@compact, salvo@expanded, salvo@large, salvo@medium; continua como era em Catalogo: desativar@compact, desativar@expanded, desativar@large, desativar@medium, editar@compact, editar@expanded (+10)",
         "Trilha [parcial] `mfp-badge` \"web\": 3× → 1×, ou com outra forma em Trilha: filtrada@compact, filtrada@expanded, filtrada@large, filtrada@medium; continua como era em Trilha: proprias@compact, proprias@expanded, proprias@large, proprias@medium",
         "Trilha [parcial] `mfp-button` \"Revelou dados sensíveis\": saiu em Trilha: filtrada@compact, filtrada@expanded, filtrada@large, filtrada@medium; continua como era em Trilha: exportar@compact, exportar@expanded, exportar@large, exportar@medium, lista@compact, lista@expanded (+6)",
-        "Trilha [parcial] `mfp-button` \"Removeu membro\": largura/posição/fonte (2, 8, 14) → (1, 8, 14) (vigésimos da tela, px) em Trilha: filtrada@large; continua como era em Trilha: exportar@large, lista@large, proprias@large"
+        "UsoDoAssistente [parcial] `mfp-button` \"Salvar\": saiu em UsoDoAssistente: impacto@compact, impacto@expanded, impacto@large, impacto@medium; continua como era em UsoDoAssistente: config@compact, config@expanded, config@large, config@medium, foraDaFaixa@compact, foraDaFaixa@expanded (+6)"
       ],
       "resumo": "400 células em 9 telas"
     },
@@ -36,11 +43,11 @@
       "bloqueios": [],
       "avisos": [
         "RF-BKO-ACESSO-001: \"Entrar com Google\" não aparece em nenhum protótipo do módulo (telas do RF: Entrar)",
-        "RF-BKO-ACESSO-002: \"Convite vencido. Peça um novo ao administrador da plataforma\" não aparece em nenhum protótipo do módulo (telas do RF: Entrar)",
         "RF-BKO-ACESSO-003: \"Sair de todos os aparelhos e clientes\" não aparece em nenhum protótipo do módulo (telas do RF: Entrar)",
         "RF-BKO-ACESSO-006: \"É preciso manter um administrador da plataforma ativo\" não aparece em nenhum protótipo do módulo (telas do RF: Operadores)",
         "RF-BKO-ACESSO-007: \"Catálogo: lotes\" não aparece em nenhum protótipo do módulo (telas do RF: Busca, Operadores)",
-        "RF-BKO-ACESSO-008: \"Esqueci minha senha\" não aparece em nenhum protótipo do módulo (telas do RF: Entrar, Operadores)"
+        "RF-BKO-ACESSO-008: \"Esqueci minha senha\" não aparece em nenhum protótipo do módulo (telas do RF: Entrar, Operadores)",
+        "RF-BKO-ACAO-001: \"Usuária bloqueada\" não aparece em nenhum protótipo do módulo (telas do RF: FichaUsuario)"
       ],
       "resumo": ""
     },
@@ -62,20 +69,12 @@
       "chave": "dados",
       "titulo": "Dados de exemplo do módulo, válidos contra o contrato",
       "bloqueios": [
-        "AdminGetFamily[ficha].result: falta o campo obrigatório `hasActiveAdmin`",
-        "AdminGetFamily[ficha].result.members[0]: falta o campo obrigatório `accountStatus`",
-        "AdminGetFamily[ficha].result.members[1]: falta o campo obrigatório `accountStatus`",
-        "AdminGetFamily[ficha].result.members[2]: falta o campo obrigatório `accountStatus`",
-        "AdminGetFamily[ficha].result.members[3]: falta o campo obrigatório `accountStatus`",
-        "AdminGetFamily[ficha].result.members[4]: falta o campo obrigatório `accountStatus`",
-        "AdminGetFamily[bloqueada].result: falta o campo obrigatório `hasActiveAdmin`",
-        "AdminGetFamily[bloqueada].result.members[0]: falta o campo obrigatório `accountStatus`",
-        "AdminGetFamily[bloqueada].result.members[1]: falta o campo obrigatório `accountStatus`",
-        "AdminGetFamily[bloqueada].result.members[2]: falta o campo obrigatório `accountStatus`",
-        "AdminGetFamily[bloqueada].result.members[3]: falta o campo obrigatório `accountStatus`",
-        "AdminGetFamily[bloqueada].result.members[4]: falta o campo obrigatório `accountStatus`",
-        "AdminGetFamily[promovida].result: falta o campo obrigatório `hasActiveAdmin`",
-        "AdminGetFamily[promovida].result.members[0]: falta o campo obrigatório `accountStatus`"
+        "AdminGetCatalogBatch[previa].result.lines[0].errors[0].code: 'negative-value' não está entre os valores do contrato (negative, required, invalid, operation, state, not-found, repeated-row, duplicate-barcode…)",
+        "AdminGetCatalogBatch[previa].result.lines[1].errors[0].code: 'item-not-found' não está entre os valores do contrato (negative, required, invalid, operation, state, not-found, repeated-row, duplicate-barcode…)",
+        "AdminGetCatalogBatch[vencida].result.lines[0].errors[0].code: 'negative-value' não está entre os valores do contrato (negative, required, invalid, operation, state, not-found, repeated-row, duplicate-barcode…)",
+        "AdminGetCatalogBatch[vencida].result.lines[1].errors[0].code: 'item-not-found' não está entre os valores do contrato (negative, required, invalid, operation, state, not-found, repeated-row, duplicate-barcode…)",
+        "AdminGetCatalogBatch[aplicado].result.lines[0].errors[0].code: 'negative-value' não está entre os valores do contrato (negative, required, invalid, operation, state, not-found, repeated-row, duplicate-barcode…)",
+        "AdminGetCatalogBatch[aplicado].result.lines[1].errors[0].code: 'item-not-found' não está entre os valores do contrato (negative, required, invalid, operation, state, not-found, repeated-row, duplicate-barcode…)"
       ],
       "avisos": [],
       "resumo": "21 de 21 consultas com resposta de exemplo"
