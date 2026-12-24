@@ -8,7 +8,7 @@ import { useEffect, useState, type ChangeEvent } from 'react';
 import { Link } from 'react-router';
 import { useLibraryUseCases } from '../../../di/workouts-dependencies.tsx';
 import { copyTargets } from '../../../domain/members.ts';
-import { DEFAULT_REST_SECONDS, applyLoadToNext, editedMinutes, withLoad } from '../../../domain/plan.ts';
+import { applyLoadToNext, editedMinutes, withLoad } from '../../../domain/plan.ts';
 import type { ExerciseSummary, Household, Member, Muscle, SetTarget, Workout, WorkoutExercise } from '../../../domain/workouts.ts';
 import { CloseIcon, DownIcon, EditIcon, ExerciseArt, LinkIcon, SearchIcon, SwapIcon, TrashIcon, UpIcon, keys } from './library-common.tsx';
 import { clock, dot, duration, equipment, exerciseMeta, list, lowerFirst, muscle, num, parseClock, parseNumber, setValue, target } from './library-format.ts';
@@ -272,7 +272,6 @@ export function MusclesSheet(props: { readonly open: boolean; readonly primary: 
   );
 }
 
-export { DEFAULT_REST_SECONDS };
 
 /** Captions and accessible names of the muscle map ("Frente · Principal: costas · Auxiliar: tríceps"). */
 export function muscleMapLabels(primary: ReadonlyArray<Muscle>, secondary: ReadonlyArray<Muscle>) {

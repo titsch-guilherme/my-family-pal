@@ -271,3 +271,55 @@ Cenário: Sem autoatendimento
 | C02 Perdeu os dois métodos | — | admin | — | admin |
 | C03 Sem autoatendimento | — | admin | — | admin |
 
+### RF-BKO-ACESSO-009 — Operador de teste, só em dev
+
+**Como** teste automatizado, **quero** criar um operador antes de abrir o painel e apagá-lo no fim, **para** provar o login e a gestão da equipe no ambiente real, sem usar a conta de ninguém.
+
+- Origem: decisão do responsável (2026-12-24, `DEC-1205`), no modelo de `RF-IDF-TESTE-001` e `-004`. Regras: `RN-BKO-ACESSO-010`, `-011`.
+- Tela: nenhuma (só API).
+
+```gherkin
+Cenário: Criado pelo pré-voo
+  Dado que o ambiente é dev e a chamada traz a chave de teste válida
+  Quando o teste chama CreateTestOperator com nome, papéis e uma senha provisória
+  Então a resposta traz o e-mail gerado pelo servidor
+  E o operador faz o primeiro acesso como um convidado: troca a senha e cadastra os métodos
+
+Cenário: Chave ausente ou errada
+  Quando alguém chama CreateTestOperator ou DeleteTestOperator sem a chave ou com uma chave errada
+  Então a resposta é 401
+  E nada muda
+
+Cenário: Grupos separados
+  Dado que existem operadores reais e operadores de teste
+  Quando um administrador de teste abre a lista de operadores
+  Então vê só operadores de teste
+  E não consegue convidar, mudar nem desativar um operador real
+
+Cenário: Apagar no fim
+  Quando o teste chama DeleteTestOperator com o e-mail do operador de teste
+  Então a conta deixa de existir e as sessões dela terminam
+  E o e-mail de um operador real é recusado como inválido
+
+Cenário: Teto e limpeza
+  Dado que já existem 20 operadores de teste
+  Quando o teste chama CreateTestOperator
+  Então os que têm mais de 24 horas são apagados antes
+  E, se ainda houver 20, a resposta é 429
+
+Cenário: Não existe em prod
+  Dado que o ambiente é prod
+  Então as rotas de operador de teste não existem
+  E a infraestrutura recusa a configuração que tente ligá-las
+```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Criado pelo pré-voo | bko | bko | — | admin |
+| C02 Chave ausente ou errada | — | bko | — | — |
+| C03 Grupos separados | — | bko | — | admin |
+| C04 Apagar no fim | bko | bko | — | admin |
+| C05 Teto e limpeza | — | bko | — | — |
+| C06 Não existe em prod | bko, infra | — | — | — |

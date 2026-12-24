@@ -1,8 +1,8 @@
 {
   "modulo": "05-backoffice",
-  "sha": "0457e2e97",
+  "sha": "d83e8317c",
   "base": "c6bc0706f294aa4eb80c70bacd79ec9527a79bf3",
-  "gerado_em": "2026-12-23T19:13:48",
+  "gerado_em": "2026-12-24T11:19:10",
   "telas": {
     "Busca": {
       "hash": "9b8e191e457bf4fb",
@@ -73,7 +73,7 @@
       "mudou": {}
     },
     "Entrar": {
-      "hash": "51e61a8e578f94c6",
+      "hash": "4aa8c8c0fc2ed122",
       "por_tamanho": {
         "compact": {
           "nav": "sem",
@@ -104,7 +104,20 @@
           "estados_diferentes": 0
         }
       },
-      "mudou": {}
+      "mudou": {
+        "recuperar": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "semAcesso": [
+          "medium",
+          "compact",
+          "expanded",
+          "large"
+        ]
+      }
     },
     "FichaFamilia": {
       "hash": "844ffc4df0d57d5f",
@@ -146,8 +159,8 @@
           "large"
         ],
         "membro": [
-          "expanded",
           "compact",
+          "expanded",
           "large",
           "medium"
         ],
@@ -159,25 +172,25 @@
         ],
         "revelado": [
           "compact",
-          "expanded",
           "medium",
+          "expanded",
           "large"
         ],
         "dependente": [
-          "medium",
-          "compact",
-          "expanded",
-          "large"
-        ],
-        "bloquearFamilia": [
           "compact",
           "medium",
           "large",
           "expanded"
         ],
-        "bloqueada": [
-          "medium",
+        "bloquearFamilia": [
           "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "bloqueada": [
+          "compact",
+          "medium",
           "expanded",
           "large"
         ],
@@ -201,8 +214,8 @@
         ],
         "remover": [
           "compact",
-          "expanded",
           "medium",
+          "expanded",
           "large"
         ],
         "excecaoTeto": [
@@ -219,8 +232,8 @@
         ],
         "leitura": [
           "compact",
-          "expanded",
           "medium",
+          "expanded",
           "large"
         ]
       }
@@ -265,14 +278,14 @@
           "large"
         ],
         "confirmarBloqueio": [
-          "compact",
           "expanded",
+          "compact",
           "large",
           "medium"
         ],
         "bloqueado": [
-          "medium",
           "compact",
+          "medium",
           "expanded",
           "large"
         ],
@@ -325,6 +338,12 @@
           "medium",
           "expanded",
           "large"
+        ],
+        "mcpSuporte": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
         ]
       }
     },
@@ -368,7 +387,7 @@
       }
     },
     "Operadores": {
-      "hash": "0ea98ccaf1460b4c",
+      "hash": "0fde62b8e6c4bebc",
       "por_tamanho": {
         "compact": {
           "nav": "rail",
@@ -400,19 +419,35 @@
         }
       },
       "mudou": {
-        "mudarPapel": [
-          "compact",
-          "medium"
-        ],
-        "papelMudado": [
+        "lista": [
+          "medium",
           "compact",
           "expanded",
+          "large"
+        ],
+        "convidar": [
+          "expanded",
+          "compact",
           "medium",
+          "large"
+        ],
+        "mudarPapel": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "papelMudado": [
+          "medium",
+          "compact",
+          "expanded",
           "large"
         ],
         "desativar": [
           "compact",
-          "medium"
+          "medium",
+          "expanded",
+          "large"
         ],
         "desativado": [
           "compact",
@@ -492,8 +527,8 @@
         "painel": [
           "compact",
           "medium",
-          "large",
-          "expanded"
+          "expanded",
+          "large"
         ],
         "config": [
           "expanded",
@@ -526,8 +561,8 @@
           "large"
         ],
         "mcpVazio": [
-          "compact",
           "medium",
+          "compact",
           "expanded",
           "large"
         ]
@@ -535,6 +570,24 @@
     }
   },
   "escopo": {
+    "Entrar": {
+      "rfs": [
+        "RF-BKO-ACESSO-001",
+        "RF-BKO-ACESSO-002",
+        "RF-BKO-ACESSO-003",
+        "RF-BKO-ACESSO-004",
+        "RF-BKO-ACESSO-005",
+        "RF-BKO-ACESSO-008",
+        "RF-BKO-MCP-001"
+      ],
+      "capacidades": [
+        "acesso-de-operadores",
+        "servidor-mcp"
+      ],
+      "telas_sem_mudanca": [
+        "Busca"
+      ]
+    },
     "FichaFamilia": {
       "rfs": [
         "RF-BKO-ACAO-002",
@@ -578,8 +631,7 @@
         "visao-do-usuario-e-da-familia"
       ],
       "telas_sem_mudanca": [
-        "Busca",
-        "Entrar"
+        "Busca"
       ]
     },
     "Lotes": {
@@ -601,6 +653,7 @@
       "rfs": [
         "RF-BKO-ACESSO-006",
         "RF-BKO-ACESSO-007",
+        "RF-BKO-ACESSO-008",
         "RF-BKO-MCP-007"
       ],
       "capacidades": [
@@ -608,8 +661,7 @@
         "servidor-mcp"
       ],
       "telas_sem_mudanca": [
-        "Busca",
-        "Entrar"
+        "Busca"
       ]
     },
     "UsoDoAssistente": {
@@ -719,28 +771,15 @@
       ],
       "ocorrencias": 2,
       "bloqueia": false
-    },
-    {
-      "checagem": "tamanho",
-      "tela": "Operadores",
-      "detalhe": "mudou só em compact, medium (2 estado(s): mudarPapel, desativar); expanded, large iguais à base",
-      "onde": [
-        "Operadores:desativar@expanded",
-        "Operadores:desativar@large",
-        "Operadores:mudarPapel@expanded",
-        "Operadores:mudarPapel@large"
-      ],
-      "ocorrencias": 4,
-      "bloqueia": false
     }
   ],
   "aceitos": [],
   "resumo": {
     "telas": 9,
-    "celulas": 332,
-    "telas_mudadas": 5,
+    "celulas": 348,
+    "telas_mudadas": 6,
     "bloqueios": 0,
-    "conferir": 7,
+    "conferir": 6,
     "aceitos": 0
   }
 }
