@@ -7,7 +7,7 @@ import type { ChatRole } from '../../../domain/suggestions.ts';
 import type { AssistantTool, CommandSender, ToolCatalog, ToolContext, ToolOutcome } from '../../../ports/tools.ts';
 import { CATALOG_VERSION, TOOL_DEFINITIONS } from './catalog.generated.ts';
 import { CONFIRMATIONS, leaveFamily } from './confirmations.ts';
-import { textOf } from './labels.ts';
+import { MAX_VALUE, textOf } from './labels.ts';
 import { isRefusal, reading, type Refusal } from './reads.ts';
 import { RESULTS, resultCard } from './results.ts';
 import type { ServiceClient, ServiceOutcome } from './service-client.ts';
@@ -95,7 +95,7 @@ const direct = (definition: ToolDefinition, services: ServiceClient): Pick<Assis
     const command = await reading(services, context, (read) => describe(args, context, read));
     if (isRefusal(command)) return command;
     const { title, value, record, target } = command;
-    return { command, body: bodyOf(definition, context, args), step: { line: `${textOf(title, context.locale)}: ${value}`, ...(record ? { record } : {}), ...(target ? { target } : {}) } };
+    return { command, body: bodyOf(definition, context, args), step: { line: `${textOf(title, context.locale)}: ${value}`.slice(0, MAX_VALUE), ...(record ? { record } : {}), ...(target ? { target } : {}) } };
   };
   return {
     prepare: async (context, args) => {

@@ -3,6 +3,7 @@ import { card, cardOfSomeone, type Args, type Card, type Describe } from './conf
 import { findDiaryEntry, findProgressEntry } from './entries.ts';
 import { deleteGoal, recordBodyAssessment } from './goals.ts';
 import { amountLabel, dateLabel, dayLabel, joined, mealLabel, measureLabel, numberLabel, type TextKey } from './labels.ts';
+import { deleteMemberMacroTargets, setDietaryRestrictions } from './member-nutrition.ts';
 import { NOT_FOUND, findMember, invalid, isRefusal, targetOf, type Member, type Refusal } from './reads.ts';
 
 /** A card about one member of the family, who has to be in it now. */
@@ -138,6 +139,7 @@ export const CONFIRMATIONS: Readonly<Record<string, Describe>> = {
   DeleteDiaryEntry: deleteDiaryEntry,
   DeleteFood: deleteItem('GetFood', 'foodId', 'nutrition.deleteNamed', 'foods.deleteBody'),
   DeleteGoal: deleteGoal,
+  DeleteMemberMacroTargets: deleteMemberMacroTargets,
   DeleteProgressEntry: deleteProgressEntry,
   DeleteRecipe: deleteItem('GetRecipe', 'recipeId', 'nutrition.deleteNamed', 'recipes.deleteBodyPlain'),
   DeleteWorkout: deleteWorkout,
@@ -146,6 +148,7 @@ export const CONFIRMATIONS: Readonly<Record<string, Describe>> = {
   RemoveMember: removeMember,
   RenameFamily: renameFamily,
   RevokeInvite: cancelInvite,
+  SetDietaryRestrictions: setDietaryRestrictions,
   UnlinkAccountFromMember: unlinkAccount,
   UpdateMemberProfile: renameMember,
 };

@@ -20,10 +20,12 @@ const COMMANDS = new Set([
   'AddDependent',
   'ChangeMemberRole',
   'ConvertDependentToAdult',
+  'CopyDiaryMeal',
   'CreateGoal',
   'DeleteDiaryEntry',
   'DeleteFood',
   'DeleteGoal',
+  'DeleteMemberMacroTargets',
   'DeleteProgressEntry',
   'DeleteRecipe',
   'DeleteWorkout',
@@ -34,6 +36,9 @@ const COMMANDS = new Set([
   'RemoveMember',
   'RenameFamily',
   'RevokeInvite',
+  'SetDietaryRestrictions',
+  'SetFavoriteItem',
+  'SetMemberMacroTargets',
   'UnlinkAccountFromMember',
   'UpdateDiaryEntry',
   'UpdateGoal',
@@ -74,6 +79,19 @@ const HIDDEN_PARAMS = new Set(['replacement', 'estimateInputs']);
 /** Ids the client creates: the tool does it. */
 const NEW_ID_PARAMS: Readonly<Record<string, string>> = { RecordBodyAssessment: 'assessmentId' };
 
+const { diets, restrictions } = JSON.parse(
+  readFileSync(new URL('../../../../01-requisitos-funcionais/_artefatos/catalogo-de-restricoes-alimentares/catalogo-de-restricoes-alimentares.json', import.meta.url), 'utf8'),
+) as Readonly<Record<'diets' | 'restrictions', ReadonlyArray<{ readonly id: string }>>>;
+
+/** What the contract leaves to the clients, which have the catalogs. Every one of these is required. */
+const EXPLICIT_PARAMS: Readonly<Record<string, Readonly<Record<string, object>>>> = {
+  // The command replaces the set, and without a diet it removes the one there is.
+  SetDietaryRestrictions: {
+    diet: { enum: [...diets.map(({ id }) => id), null], description: 'The whole set is replaced: repeat the current diet when it does not change; null for none.' },
+    restrictions: { type: 'array', items: { enum: restrictions.map(({ id }) => id) }, uniqueItems: true, description: 'The whole set is replaced: look up the current ones and repeat those that stay.' },
+  },
+};
+
 /** The context comes from the system, never from the model (ADR-0052 §2); `versions` is a detail of the clients. */
 const SYSTEM_PARAMS = new Set(['familyId', 'locale', 'versions', 'minVersion']);
 
@@ -101,10 +119,12 @@ const toolsOf = (service: string, kind: 'query' | 'command', contract: Omit<Cont
   return tool.split(' | ').map((toolName) => {
     const fixedParams = FIXED_PARAMS[toolName];
     const lookup = LOOKUP_PARAMS[contract.title] ?? {};
+    const explicit = EXPLICIT_PARAMS[contract.title] ?? {};
     const newIdParam = NEW_ID_PARAMS[contract.title];
     const properties: Record<string, object> = {
       ...Object.fromEntries(Object.entries(params.properties).filter(([name]) => !SYSTEM_PARAMS.has(name) && !HIDDEN_PARAMS.has(name) && name !== newIdParam && !(fixedParams && name in fixedParams))),
       ...lookup,
+      ...explicit,
     };
     // Who a command of the family is about is never a guess; everywhere else, it is the person of the chat (RN-IA-FERRAMENTAS-005).
     const defaultsToSelf = 'memberId' in properties && (kind === 'query' || service !== 'family');
@@ -126,7 +146,7 @@ const toolsOf = (service: string, kind: 'query' | 'command', contract: Omit<Cont
         type: 'object',
         additionalProperties: false,
         properties,
-        required: [...(params.required ?? []), ...('entryDate' in lookup ? ['entryDate'] : [])].filter((name) => name in properties && !(defaultsToSelf && name === 'memberId')),
+        required: [...new Set([...(params.required ?? []), ...('entryDate' in lookup ? ['entryDate'] : []), ...Object.keys(explicit)])].filter((name) => name in properties && !(defaultsToSelf && name === 'memberId')),
       },
     };
   });

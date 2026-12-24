@@ -5,6 +5,7 @@ import type { ToolContext } from '../../../ports/tools.ts';
 import { diaryOf, findDiaryEntry, findProgressEntry, portionAfter, recordedMeasure } from './entries.ts';
 import { createGoal, updateGoal } from './goals.ts';
 import { amountLabel, dateLabel, dayLabel, joined, mealLabel, measureLabel, numberLabel, portionLabel, textOf, type Meal, type Measured, type TextKey } from './labels.ts';
+import { copyDiaryMeal, setFavoriteItem, setMemberMacroTargets } from './member-nutrition.ts';
 import { invalid, isRefusal, targetOf, type Read, type Refusal } from './reads.ts';
 
 /** What the person sees of a command that needs no confirmation, written by the system (RN-IA-CONVERSA-006). */
@@ -107,9 +108,12 @@ export const RESULTS: Readonly<Record<string, DescribeDirect>> = {
     value: String(displayName),
     result: { title: String(displayName), meta: textOf('badge.dependent', locale), link: { destination: 'family' } },
   }),
+  CopyDiaryMeal: copyDiaryMeal,
   CreateGoal: createGoal,
   LogPlannedMeal: logPlannedMeal,
   RecordProgress: recordProgress,
+  SetFavoriteItem: setFavoriteItem,
+  SetMemberMacroTargets: setMemberMacroTargets,
   UpdateDiaryEntry: updateDiaryEntry,
   UpdateGoal: updateGoal,
   UpdateMemberProfile: ({ memberId, displayName }) => ({
