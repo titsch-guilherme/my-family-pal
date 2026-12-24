@@ -152,6 +152,24 @@ describe.each(['dev', 'prod'] as const)('environment app %s', (env) => {
     }
   });
 
+  it.runIf(env === 'dev')('svc-agente: calls one model, through its US profile, always with the content filter', () => {
+    const stack = services.find((s) => s.name === 'mfp-dev-svc-agente')!;
+    const calls = statements(stack).filter((s) => actions(s).some((action) => action.startsWith('bedrock:')));
+    const text = JSON.stringify(calls);
+    expect(text).not.toContain('*');
+    expect(new Set(text.match(/bedrock:us-[a-z]+-\d/g))).toEqual(new Set(['bedrock:us-east-1', 'bedrock:us-east-2', 'bedrock:us-west-2']));
+    const direct = calls.filter((s) => JSON.stringify(s.Resource).includes('foundation-model'));
+    expect(direct).toMatchObject([{ Condition: { StringEquals: { 'bedrock:InferenceProfileArn': expect.stringContaining('inference-profile/us.anthropic.') } } }]);
+
+    const chat = ofType(stack, 'AWS::Lambda::Function').map(([, r]) => r.Properties as Record<string, any>).find((p) => p['FunctionName'] === 'mfp-dev-agente-chat')!;
+    expect(chat['Environment'].Variables).toMatchObject({ MODEL_ID: expect.stringMatching(/^us\./), GUARDRAIL_ID: expect.anything(), GUARDRAIL_VERSION: expect.anything() });
+    const [[, guardrail]] = ofType(stack, 'AWS::Bedrock::Guardrail') as [[string, Resource]];
+    const policy = guardrail.Properties?.['ContentPolicyConfig'] as { FiltersConfig: { Type: string }[]; ContentFiltersTierConfig: unknown };
+    expect(policy.FiltersConfig.map(({ Type }) => Type)).toContain('PROMPT_ATTACK');
+    // The only tier that reads Portuguese.
+    expect(policy.ContentFiltersTierConfig).toEqual({ TierName: 'STANDARD' });
+  });
+
   it.runIf(env === 'dev')('svc-agente: a deleted account, and no other event, reaches the erasure of the history', () => {
     const stack = services.find((s) => s.name === 'mfp-dev-svc-agente')!;
     const [[, rule], ...others] = ofType(stack, 'AWS::Events::Rule') as [[string, Resource]];
