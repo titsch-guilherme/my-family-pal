@@ -1,3 +1,7 @@
+---
+status: ativo
+resumo: "Code review dos PRs abertos (62, 64, 65, 66, 67, 68): 62, 64, 65 e 66 aprovados com correções nas branches; 67 e 68 ainda não; ordem de merge 62 → 65 → 64 → 66; proposta de CI que rode os testes de código ([ata](../08-governanca/atas-e-decisoes/2026-12-13-code-review-prs-abertos/README.md))"
+---
 # Iteração 40 · 2026-12-13 · Code review dos PRs abertos
 
 Prompt: `98-prompt/2026-12-13-003-code-review-prs-abertos.md`. Ata: `08-governanca/atas-e-decisoes/2026-12-13-code-review-prs-abertos/`.

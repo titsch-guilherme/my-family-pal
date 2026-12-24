@@ -6,6 +6,7 @@ data: 2026-12-13
 executado_por: agente (Claude Code, Mac do responsável, worktree design-system-notas)
 pedido: design system consolidado, notas e mapa de navegação ([prompt](../../98-prompt/2026-12-13-010-design-system-consolidado-e-mapa.md))
 atualizado: 2026-12-13
+resumo: "Design system consolidado, notas e mapa de navegação"
 ---
 
 # Iteração 52 — Design system consolidado e mapa de navegação

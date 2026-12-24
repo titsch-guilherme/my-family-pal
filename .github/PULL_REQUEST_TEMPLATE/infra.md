@@ -22,7 +22,7 @@
 **Regras da plataforma**
 - [ ] Ambiente é parâmetro: nada específico de ambiente fora de `envs/` (RNF-MANUT-002, RNF-ESCAL-007)
 - [ ] Região `us-east-1` (ADR-0002); nenhum recurso fora da região permitida pela SCP
-- [ ] Sem recurso de custo fixo fora da lista aceita (RNF-CUSTOS-002/010); tags obrigatórias (RNF-CUSTOS-005); Budgets e alertas mantidos (`dev` US$ 20, `prod` US$ 50 — RNF-CUSTOS-003/009)
+- [ ] Sem recurso de custo fixo fora da lista aceita (RNF-CUSTOS-002/010); tags obrigatórias (RNF-CUSTOS-005); Budgets e alertas mantidos (`dev` US$ 40, `prod` US$ 50 — RNF-CUSTOS-003/009)
 - [ ] Menor privilégio em IAM; criptografia em repouso; nada público por padrão (RNF-SEG-002/006)
 - [ ] Retenção de logs conforme RNF-CUSTOS-007
 

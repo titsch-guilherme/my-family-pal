@@ -16,7 +16,7 @@ internal object HealthReadScopes {
         "GetWorkoutPlan" to listOf("plan", "workout", "session", "exercise"),
         "ListWorkoutPlans" to listOf("plan", "workout", "session", "exercise"),
         "GetActiveWorkoutSession" to emptyList(),
-        "GetWorkoutSessionSummary" to listOf("session", "exercise"),
+        "GetWorkoutSessionSummary" to listOf("session", "exercise", "workout"),
         "ListGoals" to listOf("goal", "entry"),
         "GetGoal" to listOf("goal", "entry"),
         "GetProgressHistory" to listOf("goal", "entry", "assessment"),

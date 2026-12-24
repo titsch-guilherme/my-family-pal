@@ -2,10 +2,11 @@ import { GetCommand, QueryCommand } from '@aws-sdk/lib-dynamodb';
 import { originOf, type HistoryEntry, type ListedBaseFood, type ManagedBaseFood } from '../../../domain/base-catalog.ts';
 import type { ManagedBaseCatalog } from '../../../ports/base-catalog-management.ts';
 import type { DocumentClientLike } from './document-client.ts';
-import { BASE_PK, BaseChangeFeed, readBaseItems, type BaseFoodRow } from './dynamo-base-items.ts';
+import { BaseChangeFeed, readBaseItems, type BaseFoodRow } from './dynamo-base-items.ts';
+import { BASE_PK } from './dynamo-read-model.ts';
 
 /** Fields of `ListedBaseFood` in `data`: less than half of an item. */
-const LISTED = ['foodId', 'name', 'brand', 'barcode', 'state', 'category', 'per100', 'verified', 'active', 'source'];
+const LISTED = ['foodId', 'name', 'names', 'brand', 'barcode', 'state', 'category', 'per100', 'verified', 'active', 'source'];
 const HISTORY_PK = 'CATALOG#base-history';
 
 interface LoadMark {

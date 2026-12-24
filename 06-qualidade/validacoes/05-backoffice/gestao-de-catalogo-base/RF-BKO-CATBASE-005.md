@@ -51,7 +51,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|---|
 | C01 Corrigir | ali | unitário | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-bko-catbase-005.test.ts` | Local (Vitest) | E1 | passou |
 | C01 Corrigir | admin |  |  |  |  |  |
-| C02 Alimento já copiado pela família | ali, admin |  |  |  |  |  |
+| C02 Alimento já copiado pela família | ali | — | N/A — a função dos operadores só alcança as partições do catálogo base, conferido em `codigo/infra/test/environment-stacks.test.ts` (RN-BKO-CATBASE-001); o caso é da tela e da jornada E2E | — | — | N/A |
+| C02 Alimento já copiado pela família | admin |  |  |  |  |  |
 | C03 Selo cai ao editar valores | ali | unitário | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-bko-catbase-005.test.ts` | Local (Vitest) | E1 | passou |
 | C03 Selo cai ao editar valores | admin |  |  |  |  |  |
 
@@ -61,7 +62,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
-| E1 | 2026-12-24 | `af84cad00` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#PENDENTE; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
+| E1 | 2026-12-24 | `37852123a` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#PENDENTE; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
 
 ## 3. RNF verificados junto
 

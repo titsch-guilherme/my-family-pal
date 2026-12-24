@@ -18,7 +18,7 @@ import { serviceDist } from '../paths.ts';
 import { SERVICE } from './alimentacao-data-stack.ts';
 import { BATCH_WORKER_TIMEOUT, catalogBatches } from './catalog-batches.ts';
 import { eventSource, outboxRelay, projectorQueue, pseudonymSecretAccess, serviceAlarms, serviceFunctions, serviceRoutes, type ServiceFunctionFactory } from './cqrs-service.ts';
-import { grantManagement, managementRoutes, managementVariables, type ManagementAccess, type ManagementFunctions } from './management-access.ts';
+import { grantManagement, managementFunctions, managementRoutes, managementVariables, type ManagementAccess, type ManagementFunctions } from './management-access.ts';
 import type { AlarmTarget } from '../observability/alarms.ts';
 
 export interface AlimentacaoStackProps extends StackProps {
@@ -31,8 +31,8 @@ export interface AlimentacaoStackProps extends StackProps {
   readonly version: string;
   /** Alarm topic of the environment (`mfp-<env>-observability`). */
   readonly alarms: AlarmTarget;
-  /** Management API of the environment, where it has a backoffice. */
-  readonly management?: ManagementAccess;
+  /** Management API of the operators; an environment without the backoffice has none. */
+  readonly management?: ManagementAccess | undefined;
 }
 
 const SLUG = 'nutrition';
@@ -118,8 +118,12 @@ export class AlimentacaoStack extends Stack {
 
     // Routes (ADR-0018 paths), all behind the JWT authorizer.
     serviceRoutes({ api: props.api, authorizer: props.authorizer, slug: SLUG, command, query });
-
-    if (props.management) this.baseCatalogManagement(config, props.management, props, fn, pseudonym);
+    // The data of a family, for the operators (RF-BKO-API-004, ADR-0061).
+    // The same queries answer what a member has in this module (RF-BKO-VISAO-004).
+    if (props.management) {
+      managementFunctions(this, fn, props.management, { service: SERVICE, slug: SLUG, writeTable: props.writeTable, readTable: props.readTable, pseudonym });
+      this.baseCatalogManagement(config, props.management, props, fn, pseudonym);
+    }
   }
 
   /** The operators' functions (RF-BKO-CATBASE-*, ADR-0061): apart from the families' ones, with only the base catalog in reach. */

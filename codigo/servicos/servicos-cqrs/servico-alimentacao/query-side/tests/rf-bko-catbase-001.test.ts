@@ -37,6 +37,12 @@ describe('RF-BKO-CATBASE-001: consultar o catálogo base', () => {
     expect(idsOf(await api.query(SEARCH, {}, { term: '--' }))).toEqual([]);
   });
 
+  it('acha também pelo nome traduzido que as famílias veem', async () => {
+    const api = makeManagement([managedFood({ foodId: 'butter', name: 'Butter, salted', names: { 'pt-BR': 'Manteiga, com sal' } }), managedFood({ foodId: 'oil', name: 'Oil, olive' })]);
+    expect(idsOf(await api.query(SEARCH, {}, { term: 'manteiga' }))).toEqual(['butter']);
+    expect(idsOf(await api.query(SEARCH, {}, { term: 'butter' }))).toEqual(['butter']);
+  });
+
   it('C02: aplica os filtros juntos e mostra 50 por página, por nome', async () => {
     const api = makeManagement(FOODS);
     expect(idsOf(await api.query(SEARCH, { origin: 'open-food-facts', status: 'active', verified: 'false' }))).toEqual(['oats']);

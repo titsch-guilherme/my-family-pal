@@ -2,6 +2,7 @@
 id: LOG-2026-12-13-55
 status: registro
 atualizado: 2026-12-13
+resumo: "Teste E2E manual do módulo 01 no web-app de dev, em duas rodadas: 12 fluxos passaram, 4 parciais e 4 falharam; bugs B1 a B10 (correção pedida no [prompt 004](../98-prompt/2026-12-13-004-corrigir-bugs-teste-modulo-01.md)); log trazido para a main em 2026-12-16"
 ---
 
 # Teste E2E manual do módulo 01 no web-app de dev
