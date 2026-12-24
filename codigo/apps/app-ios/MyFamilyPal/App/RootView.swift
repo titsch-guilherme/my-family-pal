@@ -1,6 +1,7 @@
 import MFPDesignSystem
 import MFPFeatureFoods
 import MFPFeatureMenu
+import MFPFeatureOnboarding
 import MFPFeatureRecipes
 import MFPNavigation
 import SwiftUI
@@ -29,8 +30,16 @@ struct RootView: View {
             } else if let entry = router.entry {
                 entryView(entry).background(MfpColor.bgApp)
             } else {
-                shell
+                // Below the tour the app is not there for VoiceOver (RF-ONB-MODULOS-005 C01).
+                shell.accessibilityHidden(tourOpen).overlay { if tourOpen { dependencies.onboarding.makeTourView() } }
             }
+        }
+        // The module tour opens once the Home answers, with nothing over it and no workout in progress (ADR-0091 item 6).
+        .task(id: tourMayOpen) {
+            guard tourMayOpen else { return }
+            let training = await dependencies.workouts.hasOpenSession()
+            await dependencies.onboarding.model.onSituation(
+                OpeningSituation(atHome: true, free: true, workoutInProgress: training), launched: Set(router.available.map(\.rawValue)))
         }
         .task { await dependencies.launch() }
         // Units of the account, else of the app language, for the screens of every feature (RN-IDF-MEMBRO-018).
@@ -72,6 +81,15 @@ struct RootView: View {
         case .accountTerms: dependencies.account.makeTermsView(navigator: router)
         default: dependencies.family.makeCreateFamilyView(navigator: router)
         }
+    }
+
+    // MARK: - Apresentação dos módulos
+
+    private var atHome: Bool { router.launched && router.entry == nil && router.selectedTab == .home }
+    private var tourOpen: Bool { atHome && dependencies.onboarding.model.opening == .open }
+    private var tourMayOpen: Bool {
+        atHome && dependencies.homeModel.answered && !router.showingMore && !router.showingAccount
+            && !router.showingNavigationSettings && router.pendingInviteToken == nil
     }
 
     // MARK: - Navegação

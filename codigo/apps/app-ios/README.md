@@ -16,7 +16,7 @@ project.yml                 fonte do projeto Xcode (XcodeGen)
 MyFamilyPal/App/            @main, composition root (AppDependencies), AppRouter, RootView
 Packages/Core/             módulos técnicos: MFPDesignSystem, MFPNetworking, MFPNavigation, MFPAuth,
                             MFPContracts, MFPStorage, MFPTelemetry, MFPConfig, MFPCommon, MFPTesting
-Packages/Features/<Nome>/  Account, Family, Home, Foods, Recipes, Menu, Workouts, Goals, Assistant
+Packages/Features/<Nome>/  Account, Family, Home, Foods, Recipes, Menu, Workouts, Goals, Assistant, Onboarding
                             (target MFPFeature<Nome>: Domain / Application / Adapters/{Outbound,Inbound} / DI)
 scripts/verify.sh           regras de dependência + swift build/test de todos os pacotes
 scripts/generate-project.sh gera o .xcodeproj (MFP_DEVELOPMENT_TEAM=<id> liga project.personal-team.yml)

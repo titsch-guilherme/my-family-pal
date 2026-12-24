@@ -33,7 +33,7 @@ A área de desenho tem 320 × 280 unidades e cresce sem distorcer. Não há text
 | `tasks-calendar` | Página de calendário com três itens |
 | `assistant` | Conversa com o assistente digitando |
 
-Os números de cada cena ficam em [`scenes.json`](scenes.json), que é a fonte para as três plataformas. O trecho do CSS e os dados dos apps (`MfpModuleScenes.kt` no Android) são gerados: depois de mudar o arquivo, rode `python3 -I 05-design/_ferramentas/gerar_cenas.py gerar`.
+Os números de cada cena ficam em [`scenes.json`](scenes.json), que é a fonte para as três plataformas. O trecho do CSS e os dados dos apps (`MfpModuleScenes.kt` no Android, `ModuleScenes.swift` no iPhone) são gerados: depois de mudar o arquivo, rode `python3 -I 05-design/_ferramentas/gerar_cenas.py gerar`.
 
 ## Movimento
 
@@ -54,5 +54,5 @@ Decorativa: fica escondida do leitor de tela (`aria-hidden="true"`). O que ela m
 | Plataforma | Implementação |
 |---|---|
 | Android | `MfpModuleScene` (`core:designsystem`): `Canvas` em Compose com um `updateTransition` por cena, `tween` com o mesmo easing; lê `ANIMATOR_DURATION_SCALE` |
-| iOS | `RoundedRectangle` em `ZStack` no SwiftUI, com `withAnimation(.timingCurve)`; lê `accessibilityReduceMotion` |
+| iOS | `MfpModuleScene` (`MFPDesignSystem`): uma `Shape` animável por forma num `ZStack` do SwiftUI, com `.timingCurve` e o atraso de cada forma; lê `accessibilityReduceMotion` |
 | Web | `<svg>` com oito `<rect>` e as classes acima |

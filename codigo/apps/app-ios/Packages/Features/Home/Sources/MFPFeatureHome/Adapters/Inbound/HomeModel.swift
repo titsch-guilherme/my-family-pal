@@ -66,6 +66,13 @@ public final class HomeModel {
 
     public var isOnline: Bool { connectivity?.isOnline ?? true }
 
+    /// The family is known, or it is known that the reading failed; without a family the Home is only passing by. Only
+    /// then may the app put something over it (RN-ONB-MODULOS-001).
+    public var answered: Bool {
+        if case .failed = context { return true }
+        return context.value?.familyId != nil
+    }
+
     // MARK: - What the screen shows
 
     /// `nil` inside: no notices area.

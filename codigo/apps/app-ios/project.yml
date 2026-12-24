@@ -76,6 +76,7 @@ packages:
   Workouts: { path: Packages/Features/Workouts }
   Goals: { path: Packages/Features/Goals }
   Assistant: { path: Packages/Features/Assistant }
+  Onboarding: { path: Packages/Features/Onboarding }
   # Só nos testes do app Mock: telas montadas e tocadas com ViewInspector (camada mockado, DEC-291)
   ViewInspector: { url: https://github.com/nalexn/ViewInspector, exactVersion: 0.10.5 }
   # Firebase (ADR-0012, ADR-0057): só o target MyFamilyPal (Dev e Prod) liga; o Mock não fala com o Firebase.
@@ -141,6 +142,7 @@ targetTemplates:
       - { package: Workouts, product: MFPFeatureWorkouts }
       - { package: Goals, product: MFPFeatureGoals }
       - { package: Assistant, product: MFPFeatureAssistant }
+      - { package: Onboarding, product: MFPFeatureOnboarding }
       - { target: MyFamilyPalWidgets }
 
 targets:

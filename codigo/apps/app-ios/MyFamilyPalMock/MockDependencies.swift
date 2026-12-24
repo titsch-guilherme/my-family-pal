@@ -15,6 +15,7 @@ import MFPFeatureHome
 import MFPFeatureHomeFakes
 import MFPFeatureMenu
 import MFPFeatureMenuFakes
+import MFPFeatureOnboarding
 import MFPFeatureRecipes
 import MFPFeatureRecipesFakes
 import MFPFeatureWorkouts
@@ -36,6 +37,7 @@ extension AppDependencies {
                                available: MFPNavigation.Tab.defaultOrder,
                                launchLink: launchArgument("mfp.link").flatMap { URL(string: $0) },
                                offline: offline,
+                               onboarding: onboarding(launchArgument("mfp.tour")),
                                preferences: { _ in DeviceMemberPreferences(session: sessionProvider, offline: offline) }) { _, session, data in
             FeatureModules(
                 account: .fake(session: session, environment: environment, persona: persona),
@@ -51,6 +53,15 @@ extension AppDependencies {
         }
     }
 
+    /// `mfp.tour`: `0`, everything was seen; `1`, a device where nothing was; without it, the record of this device.
+    private static func onboarding(_ option: String?) -> OnboardingModule {
+        switch option {
+        case "0": OnboardingModule(store: EverythingSeen())
+        case "1": OnboardingModule(store: FileSeenStore(folder: .temporaryDirectory.appending(path: UUID().uuidString)))
+        default: OnboardingModule()
+        }
+    }
+
     /// Argumentos de lançamento dos testes E2E (Maestro, ADR-0044): `mfp.persona` (`admin`, `nova` ou `dependente`),
     /// `mfp.link` (link de convite), `mfp.offline` (`1`: sem conexão) e `mfp.slow` (segundos até registrar um alimento responder). Aceita `-chave valor`, `chave=valor` e `chave valor`.
     static func launchArgument(_ key: String, arguments: [String] = ProcessInfo.processInfo.arguments) -> String? {
@@ -61,6 +72,12 @@ extension AppDependencies {
         }
         return UserDefaults.standard.string(forKey: key)
     }
+}
+
+/// The module tour out of the way, for the tests of the other screens.
+private struct EverythingSeen: SeenStore {
+    func read() async -> Seen { Dictionary(uniqueKeysWithValues: TourDefinition.packaged.pages.map { ($0.id, $0.revision) }) }
+    func record(_ change: Seen) async {}
 }
 
 /// Member preferences of the Mock variant (ADR-0051): the "service" is this device's `UserDefaults`, one entry per

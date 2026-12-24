@@ -205,7 +205,7 @@ import XCTest
     private func launch(_ arguments: [String] = []) {
         app = XCUIApplication()
         app.launchArguments = ["-mfp.session.user", "dev-user", "-mfp.persona", "admin", "-mfp.offline", "0",
-                               "-AppleLanguages", "(pt-BR)", "-AppleLocale", "pt_BR"] + arguments
+                               "-mfp.tour", "0", "-AppleLanguages", "(pt-BR)", "-AppleLocale", "pt_BR"] + arguments
         app.launch()
     }
 

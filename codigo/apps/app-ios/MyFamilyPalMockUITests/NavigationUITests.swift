@@ -14,7 +14,7 @@ import XCTest
     private func launch(_ arguments: [String] = [], offline: Bool = false) {
         app = XCUIApplication()
         app.launchArguments = ["-mfp.session.user", "dev-user", "-mfp.persona", "admin", "-mfp.offline", offline ? "1" : "0",
-                               "-AppleLanguages", "(pt-BR)", "-AppleLocale", "pt_BR"] + arguments
+                               "-mfp.tour", "0", "-AppleLanguages", "(pt-BR)", "-AppleLocale", "pt_BR"] + arguments
         app.launch()
         XCTAssertTrue(navigation.waitForExistence(timeout: 15))
     }

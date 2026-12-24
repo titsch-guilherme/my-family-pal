@@ -32,6 +32,7 @@ import UIKit
         defaults.set(persona, forKey: "mfp.persona")
         defaults.set(offline ? "1" : "0", forKey: "mfp.offline")
         defaults.set("dev-user", forKey: "mfp.session.user")
+        defaults.set("0", forKey: "mfp.tour")
         DestinationBadges.shared.publish(.family, nil)
         let dependencies = AppDependencies.variant()
         if !keepCache { await dependencies.cache.removeAll() }

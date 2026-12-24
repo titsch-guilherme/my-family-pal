@@ -10,6 +10,7 @@ import MFPFeatureFoods
 import MFPFeatureGoals
 import MFPFeatureHome
 import MFPFeatureMenu
+import MFPFeatureOnboarding
 import MFPFeatureRecipes
 import MFPFeatureWorkouts
 import MFPNavigation
@@ -60,6 +61,8 @@ final class AppDependencies {
     let workouts: WorkoutsModule
     let goals: GoalsModule
     let assistant: AssistantModule
+    /// The module tour over the Home (09-onboarding, ADR-0091).
+    let onboarding: OnboardingModule
     /// The Home's state, kept while the app runs (the Home keeps its data between destinations).
     @ObservationIgnored private(set) lazy var homeModel: HomeModel = home.makeModel(preferences: router.preferences, connectivity: connectivity)
     /// Modules the Home reads and shows here: those of the destinations this variant has (ADR-0051, DEC-330).
@@ -78,6 +81,7 @@ final class AppDependencies {
     /// Maestro). `modules` recebe o cliente HTTP, a sessão e o ambiente de dados já montados.
     /// `preferences` gives where the member's preferences live (ADR-0070): the service in Dev and Prod, memory in Mock.
     init(config: AppConfig, session inner: any SessionProvider, available: [MFPNavigation.Tab], launchLink: URL? = nil, offline: Bool = false,
+         onboarding: OnboardingModule = OnboardingModule(),
          preferences: (_ client: APIClient) -> any PreferencesBackend,
          modules: (_ client: APIClient, _ session: any SessionProvider, _ data: FamilyDataEnvironment) -> FeatureModules) {
         // The order kept only on the device before ADR-0070 is left behind: the member's order now comes from the service.
@@ -99,6 +103,7 @@ final class AppDependencies {
         self.cache = cache
         self.router = router
         self.launchLink = launchLink
+        self.onboarding = onboarding
         let apiClient = APIClient(baseURL: config.baseURL, middlewares: .standard(session: session) { telemetry.setLastTraceId($0) })
         self.apiClient = apiClient
 

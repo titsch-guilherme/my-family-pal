@@ -304,17 +304,23 @@ public struct MfpListItemIcon: View {
 
 /// Barra de progresso: determinada (8 pt; 12 pt no grande) ou indeterminada, com rótulo sempre visível. Acima de
 /// 100 % a barra fica cheia e o texto diz o excedente. Com Reduzir Movimento, a indeterminada fica estática.
+/// `caption` é o texto visível quando ele não é o nome da barra ("3 de 6"), e `valueText`, o que o VoiceOver diz no lugar
+/// da porcentagem.
 public struct MfpProgressBar: View {
     let label: String
     let value: Double?
     let large: Bool
     let module: MfpModule?
     let showLabel: Bool
+    let caption: String?
+    let valueText: String?
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var phase: CGFloat = -0.4
 
-    public init(_ label: String, value: Double? = nil, large: Bool = false, module: MfpModule? = nil, showLabel: Bool = true) {
+    public init(_ label: String, value: Double? = nil, large: Bool = false, module: MfpModule? = nil, showLabel: Bool = true,
+                caption: String? = nil, valueText: String? = nil) {
         self.label = label; self.value = value; self.large = large; self.module = module; self.showLabel = showLabel
+        self.caption = caption; self.valueText = valueText
     }
 
     public var body: some View {
@@ -336,11 +342,15 @@ public struct MfpProgressBar: View {
                 .clipShape(.capsule)
             }
             .frame(height: height)
-            if showLabel { Text(label).font(MfpFont.meta).foregroundStyle(MfpColor.textSecondary) }
+            if let caption {
+                // `.mfp-progress-label`: 500 13/1.4, 6 pt below the bar.
+                Text(caption).font(MfpFont.sans(13, .footnote, .medium)).foregroundStyle(MfpColor.textSecondary)
+                    .padding(.top, 2).padding(.vertical, 13 * (1.4 - MfpFont.sansNaturalLineHeight) / 2)
+            } else if showLabel { Text(label).font(MfpFont.meta).foregroundStyle(MfpColor.textSecondary) }
         }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(label)
-        .accessibilityValue(value.map { "\(Int(($0 * 100).rounded())) %" } ?? "")
+        .accessibilityValue(valueText ?? value.map { "\(Int(($0 * 100).rounded())) %" } ?? "")
         .accessibilityAddTraits(value == nil ? .updatesFrequently : [])
     }
 }

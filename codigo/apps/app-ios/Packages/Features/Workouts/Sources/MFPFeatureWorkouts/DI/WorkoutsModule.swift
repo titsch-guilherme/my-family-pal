@@ -33,6 +33,9 @@ public final class WorkoutsModule: Sendable {
     /// Envia as sessões salvas sem rede (ao voltar para o app e na atualização em segundo plano).
     public func syncPending() async { await useCases.syncPending() }
 
+    /// A workout was left open on this device.
+    public func hasOpenSession() async -> Bool { await useCases.ongoingOnDevice() != nil }
+
     /// A pessoa saiu da conta: as sessões em andamento saem do aparelho com ela.
     public func signedOut() async { await useCases.signedOut() }
 
