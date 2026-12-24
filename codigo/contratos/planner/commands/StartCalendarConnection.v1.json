@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/planner/commands/StartCalendarConnection.v1.json",
+  "title": "StartCalendarConnection",
+  "description": "Começa a conexão com o Google, só leitura e separada do login. Devolve o endereço de autorização.",
+  "x-contract": {
+    "id": "CMD-StartCalendarConnection",
+    "service": "planner",
+    "route": "POST /api/planner/v1/commands/StartCalendarConnection",
+    "authorization": "adulto da família",
+    "events": [],
+    "requirements": [
+      "RF-TAR-AGENDA-001",
+      "RF-TAR-AGENDA-005"
+    ]
+  },
+  "x-assistant": {
+    "exposed": false,
+    "tool": null,
+    "confirmation": "none",
+    "description": "Começa a conexão com o Google, só leitura e separada do login. Devolve o endereço de autorização."
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "familyId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "provider": {
+      "const": "google"
+    },
+    "platform": {
+      "type": "string",
+      "enum": [
+        "web",
+        "android",
+        "ios"
+      ],
+      "description": "Para onde o Google devolve a pessoa."
+    },
+    "connectionId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Só ao reconectar; mantém as escolhas."
+    }
+  },
+  "required": [
+    "familyId",
+    "provider",
+    "platform"
+  ],
+  "x-result": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "authorizationUrl": {
+        "type": "string",
+        "format": "uri",
+        "maxLength": 2000,
+        "description": "Endereço do Google a abrir no navegador."
+      },
+      "state": {
+        "type": "string",
+        "minLength": 16,
+        "maxLength": 200,
+        "description": "Valor de uso único que volta com o código."
+      },
+      "expiresAt": {
+        "type": "string",
+        "format": "date-time",
+        "description": "Instante em UTC."
+      }
+    },
+    "required": [
+      "authorizationUrl",
+      "state",
+      "expiresAt"
+    ]
+  }
+}

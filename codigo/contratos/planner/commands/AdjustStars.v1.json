@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/planner/commands/AdjustStars.v1.json",
+  "title": "AdjustStars",
+  "description": "Dá ou tira estrelas de um membro, com motivo. É sempre uma linha nova no histórico.",
+  "x-contract": {
+    "id": "CMD-AdjustStars",
+    "service": "planner",
+    "route": "POST /api/planner/v1/commands/AdjustStars",
+    "authorization": "adulto da família",
+    "events": [
+      "EVT-StarsChanged"
+    ],
+    "aggregateId": "memberId",
+    "requirements": [
+      "RF-TAR-ESTRELA-006"
+    ]
+  },
+  "x-assistant": {
+    "exposed": true,
+    "tool": "adjust_stars",
+    "confirmation": "simple",
+    "description": "Dá ou tira estrelas de um membro, com motivo. É sempre uma linha nova no histórico."
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "familyId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "memberId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Membro da família (ULID)."
+    },
+    "amount": {
+      "type": "integer",
+      "minimum": -100,
+      "maximum": 100,
+      "not": {
+        "const": 0
+      },
+      "description": "De 1 a 100 para dar, de -100 a -1 para tirar."
+    },
+    "reason": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100,
+      "pattern": "^\\S(.*\\S)?$",
+      "description": "Motivo, 1 a 100 caracteres."
+    }
+  },
+  "required": [
+    "familyId",
+    "memberId",
+    "amount",
+    "reason"
+  ],
+  "x-result": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "balance": {
+        "type": "integer",
+        "minimum": -100000,
+        "maximum": 100000,
+        "description": "Saldo disponível, sem o reservado; pode ser negativo (RN-TAR-ESTRELA-004)."
+      }
+    },
+    "required": [
+      "balance"
+    ]
+  }
+}

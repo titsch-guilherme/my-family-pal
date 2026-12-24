@@ -188,7 +188,7 @@ Toda ferramenta com alvo usa, por padrão, o próprio usuário; adultos leem e a
 
 ## Catálogo — 08 Tarefas e calendário
 
-**Proposto em 2026-12-24**, escrito à mão até existirem os schemas em `codigo/contratos/planner`; depois passa a ser gerado como os outros. O módulo 08 foi aprovado em 2026-12-24; nada daqui entra no assistente antes de existirem os schemas.
+**Proposto em 2026-12-24**, com os schemas em [`codigo/contratos/planner`](../../../../codigo/contratos/planner/README.md). A tabela segue escrita à mão porque uma ferramenta daqui pode cobrir mais de um contrato (`complete_task` marca e desmarca), e o gerador ainda liga cada ferramenta a um só. Nada daqui entra no assistente antes do serviço.
 
 | Ferramenta | Tipo | Capacidade | Quem pode usar | Confirmação | Requisitos | Contrato |
 |---|---|---|---|---|---|---|

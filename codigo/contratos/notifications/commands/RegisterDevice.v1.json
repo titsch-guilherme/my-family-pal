@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/notifications/commands/RegisterDevice.v1.json",
+  "title": "RegisterDevice",
+  "description": "Liga os lembretes neste aparelho, ou renova o token dele.",
+  "x-contract": {
+    "id": "CMD-RegisterDevice",
+    "service": "notifications",
+    "route": "POST /api/notifications/v1/commands/RegisterDevice",
+    "authorization": "self",
+    "events": [
+      "EVT-DeviceRegistered"
+    ],
+    "aggregateId": "deviceId",
+    "requirements": [
+      "RF-TAR-LEMBRETE-001"
+    ]
+  },
+  "x-assistant": {
+    "exposed": false,
+    "tool": null,
+    "confirmation": "none",
+    "description": "Liga os lembretes neste aparelho, ou renova o token dele."
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "familyId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "deviceId": {
+      "type": "string",
+      "minLength": 8,
+      "maxLength": 64,
+      "description": "Id da instalação, gerado pelo app."
+    },
+    "platform": {
+      "type": "string",
+      "enum": [
+        "android",
+        "ios"
+      ]
+    },
+    "pushToken": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4096,
+      "description": "Token do FCM. Nunca vai para log nem evento."
+    },
+    "locale": {
+      "type": "string",
+      "enum": [
+        "pt-BR",
+        "en"
+      ]
+    }
+  },
+  "required": [
+    "familyId",
+    "deviceId",
+    "platform",
+    "pushToken",
+    "locale"
+  ]
+}
