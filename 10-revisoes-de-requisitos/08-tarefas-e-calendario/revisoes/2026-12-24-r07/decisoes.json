@@ -1,0 +1,19 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "08-tarefas-e-calendario",
+  "rodada": "2026-12-24-r07",
+  "gerado_em": "2026-12-24T03:51:58",
+  "exportado_em": "2026-12-24T03:51:45Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Reaprovação pelo cartão de decisão na thread (\"Sim, trocar para 'Pendentes'\"), 2026-12-24 03:51 UTC: só muda o nome do filtro no cenário (DEC-1255). Arquivo montado pela thread a partir de itens.json, não exportado da página.",
+  "itens": {
+    "RF:RF-TAR-ROTINA-002": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "cfc50b0fdf41e3e3",
+      "tipo": "RF",
+      "id": "RF-TAR-ROTINA-002",
+      "titulo": "Rotina não feita passa em branco"
+    }
+  }
+}
