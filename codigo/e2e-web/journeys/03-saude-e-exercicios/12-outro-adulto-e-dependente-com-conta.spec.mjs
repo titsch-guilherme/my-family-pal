@@ -2,7 +2,8 @@
 // the real dev environment (ADR-0066): Ana creates the family with the dependent Theo and invites Bruno; Bruno, an adult
 // without the admin role, makes his own workout and weight goal and a workout for Theo; Ana sees Bruno's workouts and
 // goals; Theo links his own account and finds his health limited to himself. Bruno also changes his training defaults,
-// which the exercises that he and Ana add to his workout follow. Nothing is mocked or intercepted.
+// which the exercises that he and Ana add to his workout follow; Theo logs his own workout, and Ana uses a copy of the
+// plan that Bruno put away. Nothing is mocked or intercepted.
 //
 // Covers (requirement · case), as the coverage matrix of the module records:
 //   RF-SAU-TREINO-001   · C03 Outro adulto
@@ -11,6 +12,8 @@
 //   RF-SAU-TREINO-003   · C04 Dependente com conta vinculada
 //   RF-SAU-OBJETIVO-002 · C05 Dependente com conta vinculada
 //   RF-SAU-TREINO-019   · C01 Mudar os padrões; C04 Padrões de quem monta para outro
+//   RF-SAU-TREINO-007   · C03 Dependente com conta vinculada
+//   RF-SAU-TREINO-018   · C04 Escolher o plano guardado de outra pessoa
 import { expect, openSignIn, signInWithPassword, test, tick } from '../../support/journey.mjs';
 
 const ADMIN = 'Ana Teste';
@@ -26,6 +29,8 @@ const whoseData = (page) => page.getByRole('group', { name: 'De quem são os dad
 const members = (page) => page.getByRole('link', { name: /Conta Google ·|Menor de idade|Convite/ });
 const title = (page, name) => page.getByRole('heading', { name, level: 1 });
 const tokenOf = (url) => new URL(url).pathname.split('/').pop();
+const activePlan = (page) => page.getByRole('region', { name: 'Plano de treino ativo' });
+const savedPlans = (page) => page.getByRole('list', { name: 'Planos guardados da família' }).getByRole('button');
 const SETTLED = { timeout: 20_000 };
 
 /** Shares an invite (of an adult, or of the link of a dependent) and returns its link from the share dialog. */
@@ -68,7 +73,7 @@ const addToWorkout = async (page, exercise) => {
   await page.getByRole('button', { name: /^Adicionar 1/ }).click();
 };
 
-test('[RF-SAU-TREINO-001][RF-SAU-OBJETIVO-001][RF-SAU-TREINO-008][RF-SAU-TREINO-003][RF-SAU-OBJETIVO-002][RF-SAU-TREINO-019] 12 outro adulto e dependente com conta', async ({ page, env, accounts, browser }) => {
+test('[RF-SAU-TREINO-001][RF-SAU-OBJETIVO-001][RF-SAU-TREINO-008][RF-SAU-TREINO-003][RF-SAU-OBJETIVO-002][RF-SAU-TREINO-019][RF-SAU-TREINO-007][RF-SAU-TREINO-018] 12 outro adulto e dependente com conta', async ({ page, env, accounts, browser }) => {
   test.setTimeout(600_000);
   const admin = await accounts.create(ADMIN);
   const adult = await accounts.create(ADULT);
@@ -209,6 +214,43 @@ test('[RF-SAU-TREINO-001][RF-SAU-OBJETIVO-001][RF-SAU-TREINO-008][RF-SAU-TREINO-
     await addToWorkout(page, 'Agachamento livre');
     await expect(dayExercise(page, 'Agachamento livre')).toContainText('4 × 10', SETTLED);
     await expect(dayExercise(page, 'Supino reto com barra')).toContainText('3 × 12');
+  });
+
+  await test.step('Theo registra como feito o treino que montou (TREINO-007 C03)', async () => {
+    await workouts(own).filter({ hasText: 'Treino que o Theo montou' }).click();
+    await own.getByRole('button', { name: 'Ações do treino' }).click();
+    await dialog(own).getByRole('button', { name: /^Registrar como feito/ }).click();
+    const sheet = own.getByRole('dialog', { name: 'Registrar treino feito' });
+    await expect(sheet.getByText('Treino que o Theo montou · sem as séries.')).toBeVisible();
+    await sheet.getByRole('button', { name: 'Registrar' }).click();
+    await expect(own.getByText(/^Treino que o Theo montou registrado /)).toBeVisible();
+    await expect(workouts(own).filter({ hasText: 'Treino que o Theo montou' })).toContainText('hoje', SETTLED);
+  });
+
+  await test.step('Bruno guarda o plano dele; Ana usa uma cópia, e o plano do Bruno continua guardado (TREINO-018 C04)', async () => {
+    await bruno.getByRole('button', { name: 'Criar plano de treino' }).click();
+    await dialog(bruno).getByRole('textbox', { name: 'Nome' }).fill('Plano do Bruno');
+    await dialog(bruno).getByRole('button', { name: 'Salvar' }).click();
+    await expect(activePlan(bruno)).toContainText('Plano do Bruno', SETTLED);
+    await bruno.getByRole('button', { name: 'Ações do plano de treino' }).click();
+    await dialog(bruno).getByRole('button', { name: /^Arquivar plano de treino/ }).click();
+    await bruno.getByRole('dialog', { name: 'Arquivar “Plano do Bruno”?' }).getByRole('button', { name: 'Arquivar' }).click();
+    await expect(bruno.getByText('Plano do Bruno foi guardado. Os treinos dele estão em Treinos livres.')).toBeVisible();
+
+    // With no workout of hers yet, Treinos offers only to make or copy one; the saved plans come with the first.
+    await whoseWorkouts(page).getByRole('link', { name: 'Você' }).click();
+    await buildWorkout(page, 'Treino da Ana', 'Flexão de braços');
+    await main(page).getByRole('link', { name: 'Escolher plano de treino' }).click();
+    await expect(title(page, 'Planos de treino')).toBeVisible();
+    await expect(savedPlans(page).filter({ hasText: 'Plano do Bruno' })).toContainText('Bruno · ', SETTLED);
+    await savedPlans(page).filter({ hasText: 'Plano do Bruno' }).click();
+    await expect(dialog(page).getByText(/^Você recebe uma cópia independente, sem o histórico de Bruno\./)).toBeVisible();
+    await dialog(page).getByRole('button', { name: 'Usar uma cópia' }).click();
+    await expect(activePlan(page)).toContainText('Plano do Bruno', SETTLED);
+    await expect(main(page).getByRole('link', { name: /Treino do Bruno/ }).first()).toBeVisible(SETTLED);
+    // Bruno's own is still among the saved ones, and he still follows no plan.
+    await whoseWorkouts(page).getByRole('link', { name: 'Bruno' }).click();
+    await expect(main(page).getByRole('link', { name: 'Escolher plano de treino' })).toBeVisible(SETTLED);
   });
 
   await brunoContext.close();
