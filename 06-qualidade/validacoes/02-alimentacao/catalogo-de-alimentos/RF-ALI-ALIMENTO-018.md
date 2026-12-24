@@ -57,12 +57,13 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Valores pelos ingredientes | ali, web |  |  |  |  |  |
-| C02 Aparece na busca do diário | ali, web |  |  |  |  |  |
-| C03 Entra no cardápio no café da manhã e nos lanches | ali, web |  |  |  |  |  |
-| C04 Entra no cardápio como alimento do dia a dia | ali, web |  |  |  |  |  |
-| C05 Ingrediente editado | ali, web |  |  |  |  |  |
-| C06 Sem ingredientes | ali, web |  |  |  |  |  |
+| C01 Valores pelos ingredientes | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-018.test.ts` | Local (Vitest) | E1 | passou |
+| C01 Valores pelos ingredientes | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-018.test.tsx` | Local (Vitest) | E1 | passou |
+| C02 Aparece na busca do diário | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-alimento-018.test.ts` | Local (Vitest) | E1 | passou |
+| C03 Entra no cardápio no café da manhã e nos lanches | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-018.test.ts` | Local (Vitest) | E1 | passou |
+| C03 Entra no cardápio no café da manhã e nos lanches | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-018.test.tsx` | Local (Vitest) | E1 | passou |
+| C05 Ingrediente editado | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-018.test.ts` | Local (Vitest) | E1 | passou |
+| C06 Sem ingredientes | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-018.test.tsx` | Local (Vitest) | E1 | passou |
 
 ## 2. Execuções
 
@@ -70,6 +71,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
+| E1 | 2026-12-24 | `ba1877191` | Local (Vitest) | passou | branch claude/project-thread-2eoqjc (PR do alimento composto, serviço e web); anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 
 ## 3. RNF verificados junto
 

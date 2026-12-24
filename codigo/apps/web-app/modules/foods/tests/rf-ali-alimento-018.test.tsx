@@ -45,6 +45,15 @@ describe('RF-ALI-ALIMENTO-018 Cadastrar alimento composto', () => {
     expect(await screen.findByText(/1 xícara.*210 g.*73 kcal/)).toBeTruthy();
   });
 
+  it('[RF-ALI-ALIMENTO-018] C02 Aparece na busca do diário', async () => {
+    const h = await renderFoods('/foods');
+    await h.gateway.createCompositeFood('f', { name: 'Café com leite', servingName: '1 xícara', ingredients: INGREDIENTS });
+    cleanup();
+    await renderFoods('/diary/add', { state: h.state });
+    fireEvent.change(await screen.findByLabelText('Buscar alimento ou receita'), { target: { value: 'café' } });
+    expect(await screen.findByText(/1 xícara.*210 g.*73 kcal/)).toBeTruthy();
+  });
+
   it('[RF-ALI-ALIMENTO-018] C03 Entra no cardápio no café da manhã e nos lanches', async () => {
     const h = await renderFoods('/foods/new');
     await formReady();

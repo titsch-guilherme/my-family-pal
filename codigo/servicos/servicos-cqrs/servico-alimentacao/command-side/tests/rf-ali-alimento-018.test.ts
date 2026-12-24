@@ -73,6 +73,13 @@ describe('RF-ALI-ALIMENTO-018 Cadastrar alimento composto', () => {
     expect(view(milk).version).toBe(2);
   });
 
+  it('[RF-ALI-ALIMENTO-018] C06 Sem ingredientes', async () => {
+    const { h, update } = await setup();
+    // The app keeps "Salvar" disabled; the contract refuses it too, on create and on edit.
+    expect((await h.send(PEOPLE.marina, 'CreateCompositeFood', { familyId: FAMILY, name: 'Vazio', servingName: '1 copo', ingredients: [] })).status).toBe(400);
+    expect((await update({ ingredients: [] })).status).toBe(400);
+  });
+
   it('[RN-ALI-ALIMENTO-020] muitos compostos são recalculados em mais de uma transação, na ordem', async () => {
     const { latte, view, kcalOf, composite, fixMilk } = await setup();
     let last = latte;
@@ -103,8 +110,6 @@ describe('RF-ALI-ALIMENTO-018 Cadastrar alimento composto', () => {
     expect(await code(send('UpdateFood', { foodId: latte, values: { kcal: 1, proteinG: 0, carbsG: 0, fatG: 0 } }))).toBe('composite-food');
     expect(await code(update({ name: 'Leite' }, milk))).toBe('not-composite-food');
     expect(await code(send('CreateCompositeFood', { name: 'Balde', servingName: '1 balde', ingredients: [{ ...ingredients[0], quantity: 5001 }] }))).toBe('serving-too-large');
-    // No ingredients: refused by the contract (the app keeps "Salvar" disabled).
-    expect((await send('CreateCompositeFood', { name: 'Vazio', servingName: '1 copo', ingredients: [] })).status).toBe(400);
     expect((await h.send(PEOPLE.lia, 'CreateCompositeFood', { familyId: FAMILY, name: 'Café', servingName: '1 xícara', ingredients })).status).toBe(403);
   });
 

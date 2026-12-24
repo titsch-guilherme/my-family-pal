@@ -69,7 +69,7 @@ export function createQueryHandlers(views: FoodReadModel & Pick<DirectoryStore, 
       return { items, nextCursor: next < total ? encodePageToken({ offset: next, search }) : null };
     },
 
-    /** QRY-GetFood (RF-ALI-ALIMENTO-003, -010, -011, -013, -014, -015, -018, -019). A deactivated base item stays readable (RN-ALI-ALIMENTO-001). */
+    /** QRY-GetFood (RF-ALI-ALIMENTO-003, -010, -011, -013, -014, -015, -019). A deactivated base item stays readable (RN-ALI-ALIMENTO-001). */
     getFood: async (q: FoodQuery): Promise<FoodDetail> => {
       await memberOf(views, q.actor, q.familyId);
       const [family, marked] = await Promise.all([

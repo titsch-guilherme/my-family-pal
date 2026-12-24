@@ -444,7 +444,7 @@
                     },
                     "minItems": 0,
                     "maxItems": 11,
-                    "description": "Alérgenos do alimento do ingrediente (catálogo de restrições), para o aviso que cita o ingrediente (RF-ALI-RESTRICAO-005 C02; DEC-103)."
+                    "description": "Alérgenos do alimento do ingrediente (catálogo de restrições)."
                   }
                 },
                 "required": [
