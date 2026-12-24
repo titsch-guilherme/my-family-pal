@@ -141,6 +141,16 @@ describe('RF-ALI-ALIMENTO-017 Gerar o catálogo inicial de alimentos e aplicá-l
     expect(store.items.get('usda-1')?.data['active']).toBe(true);
   });
 
+  it('[RF-ALI-ALIMENTO-017] C06 a carga não toma o código de barras que o backoffice deu a outro item', async () => {
+    const store = new MemoryLoadStore();
+    store.items.set('usda-1', { data: { foodId: 'usda-1', name: 'Suco', barcode: '7890000000017', active: true }, origin: 'backoffice', itemHash: itemHash({ x: 1 }) });
+    store.barcodes.set('7890000000017', 'usda-1');
+    const report = await applyBaseCatalog(store, '2026-12-14.1', [item('usda-1', 'Juice'), item('off-1', 'Juice box', { barcode: '7890000000017' }), item('off-2', 'Oats', { barcode: '7890000000024' })]);
+    expect(report).toMatchObject({ written: 1, conflicts: ['off-1', 'usda-1'] });
+    expect(store.items.has('off-1')).toBe(false);
+    expect([...store.barcodes]).toEqual([['7890000000017', 'usda-1'], ['7890000000024', 'off-2']]);
+  });
+
   it('[RF-ALI-ALIMENTO-017] o artefato versionado bate com o manifesto, e um arquivo alterado é recusado', () => {
     const dir = new URL('../../../../../ferramentas-de-carga/alimentos/artefato/', import.meta.url);
     const { version, items } = readBaseCatalogArtifact(dir.pathname);
