@@ -22,7 +22,7 @@ export interface FamilyDirectory {
   readonly members: ReadonlyArray<DirectoryMember>;
 }
 
-export type DocKind = 'EXERCISE' | 'WORKOUT' | 'PLAN' | 'SESSION' | 'GOAL' | 'ENTRY' | 'ASSESSMENT' | 'PROFILE' | 'TRAININGDEFAULTS' | 'PLANLOG' | 'ACTIVE';
+export type DocKind = 'EXERCISE' | 'WORKOUT' | 'PLAN' | 'SESSION' | 'GOAL' | 'ENTRY' | 'ASSESSMENT' | 'PROFILE' | 'TRAININGDEFAULTS' | 'PLANLOG' | 'ACTIVE' | 'VIDEO';
 
 interface DocBase<K extends DocKind> {
   readonly kind: K;
@@ -44,6 +44,17 @@ export interface CustomExercise extends DocBase<'EXERCISE'> {
   /** Member who created it (a dependent edits and deletes only his own). */
   readonly createdBy: string;
   readonly createdAt: string;
+  readonly updatedAt: string;
+}
+
+/**
+ * The family's execution video of an exercise, base or custom (RN-SAU-EXERCICIO-009); `id` is the exercise's. Taking the
+ * video out keeps the document with `video: null`: a removed one leaves a tombstone in the projection, and the family
+ * could not add a video to that exercise again.
+ */
+export interface ExerciseVideo extends DocBase<'VIDEO'> {
+  readonly video: { readonly url: string; readonly addedBy: string; readonly addedAt: string } | null;
+  readonly updatedBy: string;
   readonly updatedAt: string;
 }
 
@@ -297,7 +308,7 @@ export interface TrainingDefaults extends DocBase<'TRAININGDEFAULTS'> {
   readonly updatedAt: string;
 }
 
-export type AnyDoc = CustomExercise | Workout | Plan | Session | Goal | ProgressEntry | BodyAssessment | HealthProfile | TrainingDefaults | PlanLog | ActiveSessionMarker;
+export type AnyDoc = CustomExercise | Workout | Plan | Session | Goal | ProgressEntry | BodyAssessment | HealthProfile | TrainingDefaults | PlanLog | ActiveSessionMarker | ExerciseVideo;
 export interface DocMap {
   readonly EXERCISE: CustomExercise;
   readonly WORKOUT: Workout;
@@ -310,6 +321,7 @@ export interface DocMap {
   readonly TRAININGDEFAULTS: TrainingDefaults;
   readonly PLANLOG: PlanLog;
   readonly ACTIVE: ActiveSessionMarker;
+  readonly VIDEO: ExerciseVideo;
 }
 
 export interface DocKey {

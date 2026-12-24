@@ -71,6 +71,7 @@ describe('tools (ADR-0052 §3)', () => {
       'renew_invite',
       'revoke_admin_role',
       'set_dietary_restrictions',
+      'set_exercise_video',
       'set_favorite_item',
       'set_food_allergens',
       'set_member_macro_targets',

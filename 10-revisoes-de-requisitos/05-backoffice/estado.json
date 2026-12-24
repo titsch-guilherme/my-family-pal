@@ -2021,6 +2021,34 @@
           "hash": "1780f90a876e7051",
           "hash_anterior": "cfcb1d736d744ca9",
           "feedback": "correção mecânica (DEC-054: soma de conteúdos já aprovados); DIV-1532"
+        },
+        {
+          "rodada": "2026-12-24-r50",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: correção mecânica; os campos vêm da DEC-1403",
+          "divergencias": [
+            "DIV-1403"
+          ],
+          "hash": "42783bbbe5c9863a",
+          "hash_anterior": "cfcb1d736d744ca9",
+          "feedback": "correção mecânica (DEC-054: correção mecânica; os campos vêm da DEC-1403); DIV-1403"
+        },
+        {
+          "rodada": "2026-12-24-r50",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: correção mecânica; os campos vêm da DEC-1403",
+          "divergencias": [
+            "DIV-1403"
+          ],
+          "hash": "f0b47fa347cacf2a",
+          "hash_anterior": "1780f90a876e7051",
+          "feedback": "correção mecânica (DEC-054: correção mecânica; os campos vêm da DEC-1403); DIV-1403"
         }
       ],
       "decisao": "aprovado",
@@ -2028,7 +2056,7 @@
       "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "1780f90a876e7051"
+      "hash": "f0b47fa347cacf2a"
     },
     "ADR:ADR-0060": {
       "tipo": "ADR",
@@ -4975,6 +5003,34 @@
           "hash": "1b7579b2790f839c",
           "hash_anterior": "9a00f86fb17f1439",
           "feedback": "correção mecânica (DEC-054: o merge junta textos já aprovados, os do módulo 08 (DEC-1254) e os da main); DIV-1249"
+        },
+        {
+          "rodada": "2026-12-24-r50",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-810: os textos novos da r31 do 03 entram no catálogo nos PRs de código de cada capacidade",
+          "divergencias": [
+            "DIV-537"
+          ],
+          "hash": "b741de79a0f9e6c8",
+          "hash_anterior": "8c47db89eab8c56d",
+          "feedback": "correção mecânica (DEC-810: os textos novos da r31 do 03 entram no catálogo nos PRs de código de cada capacidade); DIV-537"
+        },
+        {
+          "rodada": "2026-12-24-r50",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: soma de conteúdos já aprovados",
+          "divergencias": [
+            "DIV-537"
+          ],
+          "hash": "b60a15f7363970b0",
+          "hash_anterior": "1b7579b2790f839c",
+          "feedback": "correção mecânica (DEC-054: soma de conteúdos já aprovados); DIV-537"
         }
       ],
       "decisao": "aprovado",
@@ -4982,7 +5038,7 @@
       "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "1b7579b2790f839c"
+      "hash": "b60a15f7363970b0"
     },
     "CT:RF-BKO-MCPMEM-001": {
       "tipo": "CT",

@@ -4489,6 +4489,48 @@
           "hash": "6ade4a9903e42869",
           "hash_anterior": "133cedd12110382c",
           "feedback": "correção mecânica (DEC-1254: textos do módulo 08 pré-aprovados pelo responsável); DIV-1249"
+        },
+        {
+          "rodada": "2026-12-24-r35",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: o merge junta textos já aprovados, os do vídeo da família e os da main",
+          "divergencias": [
+            "DIV-537"
+          ],
+          "hash": "be7ac39f5a308ba0",
+          "hash_anterior": "6e73ab169902ecd6",
+          "feedback": "correção mecânica (DEC-054: o merge junta textos já aprovados, os do vídeo da família e os da main); DIV-537"
+        },
+        {
+          "rodada": "2026-12-24-r35",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: o merge junta textos já aprovados, os do vídeo da família e os da main",
+          "divergencias": [
+            "DIV-537"
+          ],
+          "hash": "b36074935adc84b4",
+          "hash_anterior": "7d48879203f5a0bc",
+          "feedback": "correção mecânica (DEC-054: o merge junta textos já aprovados, os do vídeo da família e os da main); DIV-537"
+        },
+        {
+          "rodada": "2026-12-24-r35",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-810: os textos novos da r31 do 03 entram no catálogo nos PRs de código de cada capacidade",
+          "divergencias": [
+            "DIV-537"
+          ],
+          "hash": "b7ba716a788946d4",
+          "hash_anterior": "a066e4f393581d70",
+          "feedback": "correção mecânica (DEC-810: os textos novos da r31 do 03 entram no catálogo nos PRs de código de cada capacidade); DIV-537"
         }
       ]
     },
