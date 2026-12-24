@@ -45,6 +45,8 @@ import com.myfamilypal.core.contracts.TargetsDto
 import com.myfamilypal.core.contracts.UpdateDiaryEntryBody
 import com.myfamilypal.core.contracts.UpdateFoodBody
 import com.myfamilypal.core.networking.ApiClient
+import com.myfamilypal.core.networking.ReadYourWrites
+import com.myfamilypal.core.networking.ReadYourWrites.Companion.withMinVersion
 import com.myfamilypal.feature.foods.domain.BarcodeLookup
 import com.myfamilypal.feature.foods.domain.DiaryEntry
 import com.myfamilypal.feature.foods.domain.DietaryRestrictions
@@ -89,7 +91,7 @@ import javax.inject.Singleton
  * come from the identity service (QRY-GetMyContext), as the account module reads them.
  */
 @Singleton
-class HttpFoodsGateway @Inject constructor(private val api: ApiClient) : FoodsGateway {
+class HttpFoodsGateway @Inject constructor(private val api: ApiClient, private val versions: ReadYourWrites) : FoodsGateway {
 
     override suspend fun getContext(): MfpResult<FoodsContext?> {
         val me = when (val r = api.query<MyContextDto>(FamilyContracts.getMyContextPath)) {
@@ -99,7 +101,10 @@ class HttpFoodsGateway @Inject constructor(private val api: ApiClient) : FoodsGa
         val family = me.family ?: return MfpResult.Success(null)
         val dependent = family.kind == "dependent"
         // Names only decorate "cadastrado por" and the member chips; the screens work without them.
-        val members = (api.query<ListFamilyMembersResponse>(FamilyContracts.listFamilyMembersPath, mapOf("familyId" to family.familyId, "limit" to "100")) as? MfpResult.Success)?.value?.items.orEmpty()
+        val page = versions.read(family.familyId) { minVersion ->
+            api.query<ListFamilyMembersResponse>(FamilyContracts.listFamilyMembersPath, mapOf("familyId" to family.familyId, "limit" to "100").withMinVersion(minVersion))
+        }
+        val members = (page as? MfpResult.Success)?.value?.items.orEmpty()
         val active = members.filter { it.status == "active" && (!dependent || it.memberId == family.memberId) }
         return MfpResult.Success(
             FoodsContext(

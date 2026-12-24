@@ -268,6 +268,15 @@ class NavigationScreenshotTest(private val case: Case) {
                 recipeActions()
                 onNodeWithText("Editar").performTouchInput { down(center); repeat(9) { moveBy(Offset(0f, 33f)) } }
             },
+            Case(listOf("RF-APP-DADOS-006"), "dados-voltou-da-criacao") {
+                addMember()
+                onAllNodes(hasSetTextAction()).onFirst().performTextInput("Bia")
+                // The invite goes to the system's chooser, which the JVM only records, and the form gives way to Família.
+                tap("Compartilhar convite")
+                waitUntilDoesNotExist(hasText("Compartilhar convite"), WAIT)
+                see("Bia")
+                see("Convite pronto para Bia", substring = true)
+            },
             Case(listOf("RF-APP-DADOS-002"), "dados-atualizado") {
                 family()
                 onRoot().performTouchInput { swipeDown(startY = height * 0.35f, endY = height * 0.75f, durationMillis = 600) }

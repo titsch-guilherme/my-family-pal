@@ -23,6 +23,8 @@ import com.myfamilypal.core.contracts.RecipeRefBody
 import com.myfamilypal.core.contracts.SetFavoriteItemBody
 import com.myfamilypal.core.contracts.UpdateRecipeBody
 import com.myfamilypal.core.networking.ApiClient
+import com.myfamilypal.core.networking.ReadYourWrites
+import com.myfamilypal.core.networking.ReadYourWrites.Companion.withMinVersion
 import com.myfamilypal.feature.recipes.domain.FoodDetail
 import com.myfamilypal.feature.recipes.domain.FoodSummary
 import com.myfamilypal.feature.recipes.domain.Macros
@@ -43,7 +45,7 @@ import javax.inject.Singleton
  * and the user's name come from the identity service (QRY-GetMyContext, QRY-ListFamilyMembers).
  */
 @Singleton
-class HttpRecipesGateway @Inject constructor(private val api: ApiClient) : RecipesGateway {
+class HttpRecipesGateway @Inject constructor(private val api: ApiClient, private val versions: ReadYourWrites) : RecipesGateway {
 
     override suspend fun getContext(): MfpResult<RecipesContext?> {
         val me = when (val r = api.query<MyContextDto>(FamilyContracts.getMyContextPath)) {
@@ -52,7 +54,10 @@ class HttpRecipesGateway @Inject constructor(private val api: ApiClient) : Recip
         }
         val family = me.family ?: return MfpResult.Success(null)
         // The name only decorates the restriction warning.
-        val members = (api.query<ListFamilyMembersResponse>(FamilyContracts.listFamilyMembersPath, mapOf("familyId" to family.familyId, "limit" to "100")) as? MfpResult.Success)?.value?.items.orEmpty()
+        val page = versions.read(family.familyId) { minVersion ->
+            api.query<ListFamilyMembersResponse>(FamilyContracts.listFamilyMembersPath, mapOf("familyId" to family.familyId, "limit" to "100").withMinVersion(minVersion))
+        }
+        val members = (page as? MfpResult.Success)?.value?.items.orEmpty()
         return MfpResult.Success(
             RecipesContext(
                 familyId = family.familyId,

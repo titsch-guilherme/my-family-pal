@@ -317,9 +317,11 @@ public class FamilyActionModel {
     /// one could bring back the old projection and undo it).
     /// `confirmed`: what the screen shows once the read has the command's own effect. Without it any change ends the
     /// reloads, the late effect of an earlier command included.
+    /// `endsAccount`: the command ended the account, so nothing is read again: a slow answer would hold the person on
+    /// the screen of an account that no longer exists (DIV-553).
     func act<V: Sendable>(
         _ block: () async throws -> V, handle: (FamilyError) -> Bool = { _ in false }, optimistic: (() -> Void)? = nil,
-        confirmed: (@MainActor @Sendable (V) -> Bool)? = nil
+        confirmed: (@MainActor @Sendable (V) -> Bool)? = nil, endsAccount: Bool = false
     ) async -> V? {
         guard !busy, requireOnline() else { return nil }
         busy = true
@@ -328,6 +330,7 @@ public class FamilyActionModel {
         do {
             let versionedBefore = await useCases.gateway.versionedCommands()
             let value = try await block()
+            if endsAccount { return value }
             if await useCases.gateway.versionedCommands() > versionedBefore {
                 // ADR-0078: the command said which versions it wrote, and the gateway's reads wait for them. One read
                 // is exact, whatever else changed meanwhile; nothing is guessed by time.
@@ -565,7 +568,7 @@ public final class MemberModel: FamilyActionModel {
             guard error.code == FamilyError.reauthenticationRequired else { return false }
             needsReauth = true
             return true
-        }) != nil
+        }, endsAccount: true) != nil
         if ok { await session.signOut() }
     }
 
@@ -834,7 +837,7 @@ public final class InviteModel: FamilyActionModel {
     }
 
     override public func refresh() async {
-        guard let preview = try? await useCases.gateway.getInvitePreview(token) else { state = .networkError; return }
+        guard let preview = try? await useCases.invitePreview(token) else { state = .networkError; return }
         guard case let .valid(type, familyName, _, _) = preview else { state = .unavailable; return }
         guard await session.currentSession() != nil else { state = .signedOut(preview); return }
         let context: MyContext?

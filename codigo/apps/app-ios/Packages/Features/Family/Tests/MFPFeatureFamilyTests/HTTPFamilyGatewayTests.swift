@@ -133,12 +133,12 @@ import Testing
     }
 
     private func gateway(_ service: Service) -> HTTPFamilyGateway {
-        HTTPFamilyGateway(client: APIClient(baseURL: URL(string: "https://api.example.test")!, transport: service),
-                          wait: { duration in
-                              await service.wait(duration)
-                              // The projection reaches the version after the first wait.
-                              await service.project(7)
-                          })
+        HTTPFamilyGateway(client: APIClient(baseURL: URL(string: "https://api.example.test")!, transport: service,
+                                            written: ReadYourWrites(wait: { duration in
+                                                await service.wait(duration)
+                                                // The projection reaches the version after the first wait.
+                                                await service.project(7)
+                                            })))
     }
 
     @Test("[RNF-CQRS-CONS-001] ADR-0078: a família é lida com a versão que o renomear gravou, de novo depois de 1 s, e depois como antes")
@@ -157,8 +157,8 @@ import Testing
     @Test("[RNF-CQRS-CONS-001] ADR-0078: nunca prende a tela: depois de 1, 2, 4 e 8 s lê sem minVersion")
     func neverHoldsTheScreen() async throws {
         let service = Service(projected: 0)
-        let gateway = HTTPFamilyGateway(client: APIClient(baseURL: URL(string: "https://api.example.test")!, transport: service),
-                                        wait: { await service.wait($0) })
+        let gateway = HTTPFamilyGateway(client: APIClient(baseURL: URL(string: "https://api.example.test")!, transport: service,
+                                                          written: ReadYourWrites(wait: { await service.wait($0) })))
         try await gateway.renameFamily("f-1", name: "Casa Silva")
         #expect(try await gateway.getFamily("f-1").name == "Casa Silva")
         #expect(await service.minVersions == ["7", "7", "7", "7", "7", nil])
