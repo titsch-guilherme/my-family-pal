@@ -47,18 +47,18 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|---|
 | C01 Ação que muda dados da família | and | unidade | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/DataAndConnectionTest.kt` | Local (JVM, Gradle) | E9 | passou |
 | C01 Ação que muda dados da família | and | mockado (app mock inteiro na JVM: Robolectric + Compose, adaptadores em memória) | `codigo/apps/app-android/app/src/testMock/kotlin/com/myfamilypal/app/ui/MainFlowMockedTest.kt` | Local (JVM, Gradle) | E9 | passou |
-| C01 Ação que muda dados da família | ios | mockado (modelo da tela + gateway em memória e conexão simulada) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/DataAndConnectionTests.swift` | Local (swift test, macOS) | E7 | passou |
-| C01 Ação que muda dados da família | ios | mockado (app Mock, tela hospedada) | `codigo/apps/app-ios/MyFamilyPalMockTests/NavigationSnapshotTests.swift` | Local (Xcode, simulador de iPhone) | E7 | passou |
+| C01 Ação que muda dados da família | ios | mockado (modelo da tela + gateway em memória e conexão simulada) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/DataAndConnectionTests.swift` | Local (swift test, macOS) | E10 | passou |
+| C01 Ação que muda dados da família | ios | mockado (app Mock, tela hospedada) | `codigo/apps/app-ios/MyFamilyPalMockTests/NavigationSnapshotTests.swift` | Local (Xcode, simulador de iPhone) | E10 | passou |
 | C01 Ação que muda dados da família | web | mockado (React com adaptadores simulados) | `codigo/apps/web-app/modules/family/tests/rf-app-dados.test.tsx` | Local (Vitest) | E8 | passou |
 | C02 Nada é enfileirado | and | unidade | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/DataAndConnectionTest.kt` | Local (JVM, Gradle) | E9 | passou |
 | C02 Nada é enfileirado | and | mockado (app mock inteiro na JVM: Robolectric + Compose, adaptadores em memória) | `codigo/apps/app-android/app/src/testMock/kotlin/com/myfamilypal/app/ui/MainFlowMockedTest.kt` | Local (JVM, Gradle) | E9 | passou |
-| C02 Nada é enfileirado | ios | unidade | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/DataAndConnectionTests.swift` | Local (swift test, macOS) | E7 | passou |
-| C02 Nada é enfileirado | ios | mockado (modelo da tela + gateway em memória e conexão simulada) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/DataAndConnectionTests.swift` | Local (swift test, macOS) | E7 | passou |
+| C02 Nada é enfileirado | ios | unidade | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/DataAndConnectionTests.swift` | Local (swift test, macOS) | E10 | passou |
+| C02 Nada é enfileirado | ios | mockado (modelo da tela + gateway em memória e conexão simulada) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/DataAndConnectionTests.swift` | Local (swift test, macOS) | E10 | passou |
 | C02 Nada é enfileirado | web | unidade | `codigo/apps/web-app/modules/family/tests/rf-app-dados.test.tsx` | Local (Vitest) | E8 | passou |
 | C02 Nada é enfileirado | web | mockado (React com adaptadores simulados) | `codigo/apps/web-app/modules/family/tests/rf-app-dados.test.tsx` | Local (Vitest) | E8 | passou |
 | C03 A ação volta com a conexão | and | unidade | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/DataAndConnectionTest.kt` | Local (JVM, Gradle) | E9 | passou |
 | C03 A ação volta com a conexão | and | mockado (app mock inteiro na JVM: Robolectric + Compose, adaptadores em memória) | `codigo/apps/app-android/app/src/testMock/kotlin/com/myfamilypal/app/ui/MainFlowMockedTest.kt` | Local (JVM, Gradle) | E9 | passou |
-| C03 A ação volta com a conexão | ios | mockado (modelo da tela + gateway em memória e conexão simulada) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/DataAndConnectionTests.swift` | Local (swift test, macOS) | E7 | passou |
+| C03 A ação volta com a conexão | ios | mockado (modelo da tela + gateway em memória e conexão simulada) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/DataAndConnectionTests.swift` | Local (swift test, macOS) | E10 | passou |
 | C03 A ação volta com a conexão | web | mockado (React com adaptadores simulados) | `codigo/apps/web-app/modules/family/tests/rf-app-dados.test.tsx` | Local (Vitest) | E8 | passou |
 
 ## 2. Execuções
@@ -76,6 +76,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E7 | 2026-12-24 | `5284a3059` | Local macOS: swift test e Xcode, simulador de iPhone | passou | PR titsch-guilherme/my-family-pal#544; iPhone: família 233 testes, rodados em `43176b263`, cujo código do app é idêntico; tela hospedada `dados-acao-indisponivel` e `dados-sem-conexao`, com as capturas acima de 95% |
 | E8 | 2026-12-24 | `9081aea53` | Local (Linux, contêiner da nuvem): Vitest | passou | PR titsch-guilherme/my-family-pal#544; só a suíte que cita os critérios: web `rf-app-dados.test.tsx` 24 testes |
 | E9 | 2026-12-24 | `9ab5df1ed` | Local (JVM, Gradle), contêiner da nuvem | passou | PR titsch-guilherme/my-family-pal#544; o código do Android é o da `main`, sem mudança neste PR; só as suítes que citam os critérios: `DataAndConnectionTest` 18 e `MainFlowMockedTest` 11 testes |
+| E10 | 2026-12-24 | `b81f7090e` | Local macOS: swift test e Xcode, simulador de iPhone | passou | PR titsch-guilherme/my-family-pal#544; iPhone, com a `main`: família 234 testes; tela hospedada `dados-acao-indisponivel` e `dados-sem-conexao`, com as capturas acima de 95%; `swift test` rodado em `1a15c7a09`, cujo código do app é idêntico |
 
 ## 3. RNF verificados junto
 

@@ -5928,8 +5928,8 @@
       "descricao": "Lista da família vista por administrador: você primeiro, pendentes (válido e expirado) e dependente; no fim, o item \"Sobre o app\"",
       "roteiro": "familia-admin",
       "dados": "app com adaptadores simulados",
-      "sha": "ba90bf0a2",
-      "capturado_em": "2026-12-20T01:59:45",
+      "sha": "1a15c7a09",
+      "capturado_em": "2026-12-24T12:43:06",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -5955,8 +5955,8 @@
       "descricao": "Lista da família vista por administrador: você primeiro, pendentes (válido e expirado) e dependente; no fim, o item \"Sobre o app\"",
       "roteiro": "familia-admin",
       "dados": "app com adaptadores simulados",
-      "sha": "ba90bf0a2",
-      "capturado_em": "2026-12-20T01:59:45",
+      "sha": "1a15c7a09",
+      "capturado_em": "2026-12-24T12:43:06",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -6009,8 +6009,8 @@
       "descricao": "Lista da família vista por administrador: você primeiro, pendentes (válido e expirado) e dependente; no fim, o item \"Sobre o app\"",
       "roteiro": "familia-admin",
       "dados": "app com adaptadores simulados",
-      "sha": "ba90bf0a2",
-      "capturado_em": "2026-12-20T01:59:45",
+      "sha": "1a15c7a09",
+      "capturado_em": "2026-12-24T12:43:06",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -6036,8 +6036,8 @@
       "descricao": "Lista da família vista por administrador: você primeiro, pendentes (válido e expirado) e dependente; no fim, o item \"Sobre o app\"",
       "roteiro": "familia-admin",
       "dados": "app com adaptadores simulados",
-      "sha": "ba90bf0a2",
-      "capturado_em": "2026-12-20T01:59:45",
+      "sha": "1a15c7a09",
+      "capturado_em": "2026-12-24T12:43:07",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -6063,8 +6063,8 @@
       "descricao": "Lista da família vista por administrador: você primeiro, pendentes (válido e expirado) e dependente; no fim, o item \"Sobre o app\"",
       "roteiro": "familia-admin",
       "dados": "app com adaptadores simulados",
-      "sha": "ba90bf0a2",
-      "capturado_em": "2026-12-20T01:59:45",
+      "sha": "1a15c7a09",
+      "capturado_em": "2026-12-24T12:43:07",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -6090,8 +6090,8 @@
       "descricao": "Lista da família vista por administrador: você primeiro, pendentes (válido e expirado) e dependente; no fim, o item \"Sobre o app\"",
       "roteiro": "familia-admin",
       "dados": "app com adaptadores simulados",
-      "sha": "ba90bf0a2",
-      "capturado_em": "2026-12-20T01:59:45",
+      "sha": "1a15c7a09",
+      "capturado_em": "2026-12-24T12:43:07",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -6111,8 +6111,8 @@
       "descricao": "Família atualizando a lista: indicador de carregamento e o item \"Sobre o app\" visível no fim",
       "roteiro": "familia-carregando",
       "dados": "app com adaptadores simulados",
-      "sha": "ba90bf0a2",
-      "capturado_em": "2026-12-20T01:59:45",
+      "sha": "1a15c7a09",
+      "capturado_em": "2026-12-24T12:43:07",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -6132,8 +6132,8 @@
       "descricao": "Família atualizando a lista: indicador de carregamento e o item \"Sobre o app\" visível no fim",
       "roteiro": "familia-carregando",
       "dados": "app com adaptadores simulados",
-      "sha": "ba90bf0a2",
-      "capturado_em": "2026-12-20T01:59:46",
+      "sha": "1a15c7a09",
+      "capturado_em": "2026-12-24T12:43:07",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -6153,8 +6153,8 @@
       "descricao": "Família atualizando a lista: indicador de carregamento e o item \"Sobre o app\" visível no fim",
       "roteiro": "familia-carregando",
       "dados": "app com adaptadores simulados",
-      "sha": "ba90bf0a2",
-      "capturado_em": "2026-12-20T01:59:46",
+      "sha": "1a15c7a09",
+      "capturado_em": "2026-12-24T12:43:07",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -6174,8 +6174,8 @@
       "descricao": "Família atualizando a lista: indicador de carregamento e o item \"Sobre o app\" visível no fim",
       "roteiro": "familia-carregando",
       "dados": "app com adaptadores simulados",
-      "sha": "ba90bf0a2",
-      "capturado_em": "2026-12-20T01:59:46",
+      "sha": "1a15c7a09",
+      "capturado_em": "2026-12-24T12:43:07",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -6195,8 +6195,8 @@
       "descricao": "Diálogo para renomear a família",
       "roteiro": "familia-renomear",
       "dados": "app com adaptadores simulados",
-      "sha": "ba90bf0a2",
-      "capturado_em": "2026-12-20T01:59:46",
+      "sha": "1a15c7a09",
+      "capturado_em": "2026-12-24T12:43:07",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -6216,8 +6216,8 @@
       "descricao": "Diálogo para renomear a família",
       "roteiro": "familia-renomear",
       "dados": "app com adaptadores simulados",
-      "sha": "ba90bf0a2",
-      "capturado_em": "2026-12-20T01:59:46",
+      "sha": "1a15c7a09",
+      "capturado_em": "2026-12-24T12:43:08",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -6258,8 +6258,8 @@
       "descricao": "Diálogo para renomear a família",
       "roteiro": "familia-renomear",
       "dados": "app com adaptadores simulados",
-      "sha": "ba90bf0a2",
-      "capturado_em": "2026-12-20T01:59:46",
+      "sha": "1a15c7a09",
+      "capturado_em": "2026-12-24T12:43:08",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -6279,8 +6279,8 @@
       "descricao": "Diálogo para renomear a família",
       "roteiro": "familia-renomear",
       "dados": "app com adaptadores simulados",
-      "sha": "ba90bf0a2",
-      "capturado_em": "2026-12-20T01:59:46",
+      "sha": "1a15c7a09",
+      "capturado_em": "2026-12-24T12:43:08",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -6300,8 +6300,8 @@
       "descricao": "Diálogo para renomear a família",
       "roteiro": "familia-renomear",
       "dados": "app com adaptadores simulados",
-      "sha": "ba90bf0a2",
-      "capturado_em": "2026-12-20T01:59:46",
+      "sha": "1a15c7a09",
+      "capturado_em": "2026-12-24T12:43:08",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -6321,8 +6321,8 @@
       "descricao": "Diálogo para renomear a família",
       "roteiro": "familia-renomear",
       "dados": "app com adaptadores simulados",
-      "sha": "ba90bf0a2",
-      "capturado_em": "2026-12-20T01:59:46",
+      "sha": "1a15c7a09",
+      "capturado_em": "2026-12-24T12:43:08",
       "origem": "swift-snapshot-testing"
     },
     {
