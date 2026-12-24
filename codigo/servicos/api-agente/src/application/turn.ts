@@ -1,5 +1,5 @@
 import { AnswerText } from '../domain/answer-text.ts';
-import type { MessagePart } from '../domain/conversation.ts';
+import type { MessagePart, ViewCard } from '../domain/conversation.ts';
 import { entryOf, type ActionEntry } from '../domain/action-record.ts';
 import { MAX_CHANGES, MAX_DIRECT_CHANGES, UNDO_MS, type ActionDraft } from '../domain/pending-action.ts';
 import type { TurnLimit, TurnLimits } from '../domain/limits.ts';
@@ -17,6 +17,9 @@ const MAX_RESULT_CHARS = 20_000;
 
 /** Rough size of a token, for the calls that end without the count of the provider. */
 const CHARS_PER_TOKEN = 4;
+
+/** Cards of data in one answer. More than that is a comparison, which the text makes better. */
+const MAX_VIEWS = 3;
 
 export interface TurnInput {
   readonly messageId: string;
@@ -40,7 +43,7 @@ export interface TurnDeps {
 export interface TurnResult {
   readonly outcome: { readonly state: 'complete'; readonly drafts?: readonly ActionDraft[] } | { readonly state: 'interrupted' } | { readonly state: 'failed'; readonly notice: NoticePart; readonly filtered?: true };
   readonly parts: readonly MessagePart[];
-  /** What was changed without confirmation. */
+  /** What was changed without confirmation, and the data that answers the request. */
   readonly cards: readonly MessagePart[];
   readonly usage: TokenUsage;
   readonly modelCalls: number;
@@ -71,10 +74,16 @@ const PROBLEMS: Readonly<Record<Exclude<ToolOutcome['state'], 'ok' | 'done' | 'f
   not_found: 'Not found. Tell the person, or ask which one they mean.',
 };
 
-const answerOf = (callId: string, outcome: ToolOutcome): ToolAnswer => {
+const viewOf = (outcome: ToolOutcome | string): ViewCard | undefined => (typeof outcome !== 'string' && outcome.state === 'ok' ? outcome.shown?.find((part): part is ViewCard => part.type === 'view_card') : undefined);
+
+/** Tells the model what the person will see, so that the text does not say it again (RN-IA-CONVERSA-021). */
+const shownOf = ({ kind, title, subtitle, stats }: ViewCard): string =>
+  `"card":${JSON.stringify({ kind, title, subtitle, stats, message: 'The app shows this data in a card below your answer. Do not list it again: answer in one or two sentences with what the card does not say.' })}`;
+
+const answerOf = (callId: string, outcome: ToolOutcome, view?: ViewCard): ToolAnswer => {
   if (outcome.state === 'ok') {
     const data = JSON.stringify(outcome.result) ?? 'null';
-    const content = data.length > MAX_RESULT_CHARS ? JSON.stringify({ truncated: true, data: data.slice(0, MAX_RESULT_CHARS) }) : `{"data":${data}}`;
+    const content = data.length > MAX_RESULT_CHARS ? JSON.stringify({ truncated: true, data: data.slice(0, MAX_RESULT_CHARS) }) : `{"data":${data}${view ? `,${shownOf(view)}` : ''}}`;
     return { callId, failed: false, content };
   }
   if (outcome.state === 'done') return { callId, failed: false, content: '{"done":true,"message":"Made. The app shows a card with it."}' };
@@ -102,6 +111,8 @@ class ToolGate {
   #sent = 0;
   /** What was changed, in order. */
   readonly cards: MessagePart[] = [];
+  /** Data looked up for the answer. */
+  views: readonly ViewCard[] = [];
 
   constructor(tools: readonly AssistantTool[], context: ToolContext, messageId: string, log: TurnLog, records: ActionRecorder) {
     this.#messageId = messageId;
@@ -150,6 +161,7 @@ class ToolGate {
     for (const go of accepted) go();
 
     const outcomes = await Promise.all(pending);
+    const shown = this.#show(outcomes);
     return {
       // The same change twice in a round is one.
       drafts: [...new Set(outcomes)].flatMap((outcome) => (typeof outcome !== 'string' && outcome.state === 'to_confirm' ? [outcome.draft] : [])),
@@ -157,9 +169,26 @@ class ToolGate {
       unavailable: outcomes.some((outcome) => typeof outcome !== 'string' && outcome.state === 'failed'),
       answers: outcomes.map((outcome, index) => {
         const callId = (calls[index] as ToolCall).id;
-        return typeof outcome === 'string' ? { callId, failed: true, content: JSON.stringify({ error: 'not_executed', message: outcome }) } : answerOf(callId, outcome);
+        return typeof outcome === 'string' ? { callId, failed: true, content: JSON.stringify({ error: 'not_executed', message: outcome }) } : answerOf(callId, outcome, shown.get(outcome));
       }),
     };
+  }
+
+  /** The cards that this round adds to the answer. What was looked up before a change is no longer how things are. */
+  #show(outcomes: ReadonlyArray<ToolOutcome | string>): ReadonlyMap<ToolOutcome | string, ViewCard> {
+    if (outcomes.some((outcome) => typeof outcome !== 'string' && outcome.state === 'done')) {
+      this.views = [];
+      return new Map();
+    }
+    const found = new Map<ToolOutcome | string, ViewCard>();
+    for (const outcome of outcomes) {
+      const view = viewOf(outcome);
+      if (view) found.set(outcome, view);
+    }
+    const views = [...new Map([...this.views, ...found.values()].map((view) => [canonical(view), view])).values()];
+    if (views.length > MAX_VIEWS) return new Map();
+    this.views = views;
+    return found;
   }
 
   /** A change made right away. On record before it goes out: one that cannot be recorded is not made (RN-IA-LIMITES-010). */
@@ -338,7 +367,7 @@ export const runTurn = async (deps: TurnDeps, input: TurnInput): Promise<TurnRes
   /** The notice of failure says that nothing was changed: not true after a change. */
   const truthful = (outcome: TurnResult['outcome']): TurnResult['outcome'] =>
     outcome.state === 'failed' && outcome.notice === NOTICES.failed && gate.cards.length > 0 ? { ...outcome, notice: NOTICES.attempts } : outcome;
-  const finish = (outcome: TurnResult['outcome']): TurnResult => ({ outcome: truthful(outcome), parts: text.parts(), cards: gate.cards, usage, modelCalls, toolCalls });
+  const finish = (outcome: TurnResult['outcome']): TurnResult => ({ outcome: truthful(outcome), parts: text.parts(), cards: [...gate.cards, ...(outcome.state === 'complete' && !outcome.drafts ? gate.views : [])], usage, modelCalls, toolCalls });
   try {
     return finish(await converse());
   } catch (error) {

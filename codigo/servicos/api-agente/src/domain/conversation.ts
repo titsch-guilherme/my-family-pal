@@ -22,6 +22,15 @@ export interface MessagePart {
   readonly [field: string]: unknown;
 }
 
+/** Data of the services on a card (RF-IA-CONVERSA-016). The system writes it, never the model (RN-IA-CONVERSA-021). */
+export interface ViewCard extends MessagePart {
+  readonly type: 'view_card';
+  readonly kind: 'day_summary' | 'week_menu' | 'todays_workout' | 'exercise_guide' | 'workout_summary' | 'measure_trend';
+  readonly title: string;
+  readonly subtitle?: string;
+  readonly stats?: ReadonlyArray<{ readonly labelKey: string; readonly value: string; readonly goal?: string; readonly ratio?: number; readonly tone?: string }>;
+}
+
 export interface Message {
   readonly messageId: string;
   readonly role: 'user' | 'assistant';

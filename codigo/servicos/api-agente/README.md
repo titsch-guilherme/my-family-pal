@@ -32,6 +32,8 @@ Ações: `COMMANDS`, em `scripts/generate-tools.ts`, diz quais commands o assist
 
 O que o cartão mostra vem sempre dos serviços, nunca do modelo. Para achar o registro que o modelo citou, a ferramenta pede dados que não vão no command (`LOOKUP_PARAMS`: de quem é, qual medida, qual dia). Sem `memberId`, a ação é da pessoa que conversa. O valor de saúde aparece só no cartão: o registro de ações guarda o `record` do cartão, sem ele (`RN-IA-LIMITES-015`).
 
+Cartões de visualização (`RF-IA-CONVERSA-016`): `view-cards.ts` diz quais consultas têm cartão (dia alimentar, cardápio da semana, treino de hoje, guia do exercício e evolução de uma medida). O cartão nasce da resposta da consulta, nas unidades e no idioma da pessoa, e entra no fim da resposta. O modelo recebe o que o cartão mostra, para não repetir. Ficam só no texto: consulta sem cartão próprio, dado ausente, mais de três cartões num pedido e o que foi lido antes de uma alteração. "Treino concluído" entra com o modo treino, que é quem lê o resumo da sessão: basta uma linha a mais em `VIEWS`.
+
 Uma lista de alterações conta como uma chamada no limite de 8 do ADR-0063: ela vira um cartão só, e sem isso o lote de até 20 da `RN-IA-LIMITES-013` nunca caberia num pedido.
 
 Em `dev`, as pilhas `mfp-dev-svc-agente-data` e `mfp-dev-svc-agente` têm a tabela, a função e a API. Falta o modelo: até ele entrar, o assistente responde que está indisponível e o web-app não o mostra (`hiddenModules`). Em `prod` não há nada.

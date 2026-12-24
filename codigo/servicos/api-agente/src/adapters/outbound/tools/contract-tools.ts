@@ -10,6 +10,7 @@ import { textOf } from './labels.ts';
 import { isRefusal, reading, type Refusal } from './reads.ts';
 import { RESULTS, resultCard } from './results.ts';
 import type { ServiceClient, ServiceOutcome } from './service-client.ts';
+import { viewOf } from './view-cards.ts';
 
 /** One query or command exposed to the assistant (`x-assistant`), as written by `scripts/generate-tools.ts`. */
 export interface ToolDefinition {
@@ -62,7 +63,11 @@ const query =
   (definition: ToolDefinition, services: ServiceClient): AssistantTool['run'] =>
   async (context, args) => {
     const params = { ...targeted(definition, context, args), ...paramsFor(definition, context) };
-    return outcomeOf(await services.ask(context.caller, definition.service, definition.operation, { params, conversationId: context.conversationId }));
+    const { caller, conversationId, locale } = context;
+    const outcome = outcomeOf(await services.ask(caller, definition.service, definition.operation, { params, conversationId, locale }));
+    if (outcome.state !== 'ok') return outcome;
+    const view = await viewOf(services, context, { operation: definition.operation, params, result: outcome.result });
+    return { ...outcome, ...(view ? { shown: [view] } : {}) };
   };
 
 /** Never sends the command: describes it, for the person to decide with a touch (RN-IA-LIMITES-005). */
