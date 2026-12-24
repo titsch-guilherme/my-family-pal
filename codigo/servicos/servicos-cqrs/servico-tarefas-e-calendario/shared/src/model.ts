@@ -130,6 +130,8 @@ export interface TaskMark extends Doc {
   readonly claimedBy: string | null;
   /** Chain link this mark moved forward, to undo it. */
   readonly previousLink: ChainLink | null;
+  /** Stars this mark gave, to take back the same (RN-TAR-ESTRELA-004); absent when none. */
+  readonly starsEarned?: number;
   readonly updatedBy: string;
   readonly updatedAt: string;
 }
@@ -159,11 +161,68 @@ export interface TaskTemplate extends Doc {
   readonly updatedAt: string;
 }
 
+/** Stars of a member; the id is the member's. `total - reserved` is what can be used (ADR-0090). */
+export interface StarBalance extends Doc {
+  readonly kind: 'BALANCE';
+  /** Sum of the statement. */
+  readonly total: number;
+  /** Held by requests without an answer. */
+  readonly reserved: number;
+}
+
+export type StarKind = 'earned' | 'reversed' | 'redeemed' | 'adjusted';
+
+/** A line of the statement, never changed nor deleted. Id: `<memberId>~<id of its event>`, in the order of time. */
+export interface StarEntry extends Doc {
+  readonly kind: 'STAR';
+  readonly memberId: string;
+  readonly at: string;
+  readonly movement: StarKind;
+  readonly amount: number;
+  readonly label: string;
+  readonly actorMemberId: string;
+}
+
+export interface Reward extends Doc {
+  readonly kind: 'REWARD';
+  readonly title: string;
+  readonly icon: string | null;
+  readonly description: string | null;
+  readonly cost: number;
+  /** `null`: for everybody, also for whoever joins later. */
+  readonly memberIds: ReadonlyArray<string> | null;
+  /** Only the id, the version and what follows stay. */
+  readonly deleted: boolean;
+  /** Requests that were waiting when it was deleted. */
+  readonly cancelled: ReadonlyArray<{ readonly requestId: string; readonly memberId: string }>;
+  readonly createdBy: string;
+  readonly createdAt: string;
+  readonly updatedBy: string;
+  readonly updatedAt: string;
+}
+
+/** A dependent asked for a reward, with its title and cost at that moment. */
+export interface RewardRequest extends Doc {
+  readonly kind: 'REQUEST';
+  readonly rewardId: string;
+  readonly title: string;
+  readonly cost: number;
+  readonly memberId: string;
+  readonly requestedAt: string;
+  readonly status: 'waiting' | 'accepted' | 'declined' | 'cancelled';
+  readonly decidedBy: string | null;
+  readonly decidedAt: string | null;
+}
+
 export interface DocMap {
   readonly TASK: TaskSeries;
   readonly MARK: TaskMark;
   readonly DAYDONE: DayCompleted;
   readonly TEMPLATE: TaskTemplate;
+  readonly BALANCE: StarBalance;
+  readonly STAR: StarEntry;
+  readonly REWARD: Reward;
+  readonly REQUEST: RewardRequest;
 }
 export type DocKind = keyof DocMap;
 export type AnyDoc = DocMap[DocKind];

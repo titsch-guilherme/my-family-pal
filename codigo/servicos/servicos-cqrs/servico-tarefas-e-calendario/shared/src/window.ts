@@ -1,8 +1,15 @@
 import type { Window } from './board.ts';
-import type { FamilyDirectory, TaskMark, TaskSeries, TaskTemplate } from './model.ts';
+import type { FamilyDirectory, Reward, RewardRequest, StarBalance, StarEntry, TaskMark, TaskSeries, TaskTemplate } from './model.ts';
 import { occurrencesOf } from './occurrences.ts';
 
-/** What the board reads, from either table. */
+/** A page of the statement of a member, the newest first; `after` is the id of the last line seen. */
+export interface StatementPage {
+  readonly memberId: string;
+  readonly limit: number;
+  readonly after?: string;
+}
+
+/** What the service reads, from either table. */
 export interface TaskReader {
   /** Series that may still have an occurrence: finished chores stay out, or the board would grow with the history. */
   activeTasks(familyId: string): Promise<TaskSeries[]>;
@@ -12,6 +19,13 @@ export interface TaskReader {
   marks(familyId: string, keys: ReadonlyArray<string>): Promise<TaskMark[]>;
   /** The task box, without the deleted ones. */
   templates(familyId: string): Promise<TaskTemplate[]>;
+  /** Of the members who ever had stars. */
+  balances(familyId: string): Promise<StarBalance[]>;
+  statement(familyId: string, page: StatementPage): Promise<StarEntry[]>;
+  /** Without the deleted ones. */
+  rewards(familyId: string): Promise<Reward[]>;
+  /** Requests without an answer and the ones declined since a day (UTC). */
+  requests(familyId: string, declinedSince: string): Promise<RewardRequest[]>;
 }
 
 /**

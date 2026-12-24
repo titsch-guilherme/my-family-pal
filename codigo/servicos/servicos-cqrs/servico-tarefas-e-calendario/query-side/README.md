@@ -8,7 +8,7 @@ atualizado: 2026-12-24
 
 # query-side (`@mfp/servico-tarefas-e-calendario-query`)
 
-Lado de leitura: `GetTaskBoard`, `GetTask`, `SearchTasks` e `ListTaskTemplates`, de `codigo/contratos/planner/queries` (`main/lambda.ts`), e o projetor SQS (`main/projector-lambda.ts`).
+Lado de leitura: `GetTaskBoard`, `GetTask`, `SearchTasks`, `ListTaskTemplates`, `GetStars` e `ListRewards`, de `codigo/contratos/planner/queries` (`main/lambda.ts`), e o projetor SQS (`main/projector-lambda.ts`).
 
 ```
 src/
