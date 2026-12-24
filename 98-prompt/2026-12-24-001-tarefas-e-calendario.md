@@ -1,0 +1,7 @@
+# 2026-12-24 — Módulo de tarefas e calendário da família
+
+## Prompt 1
+
+Vamos adicionar um novo modulo e escrever os RN RNF e ADRs relacionadas para tratar de tarefas e calendário da familia, use como inspiração o app do skylight calendar. Use esses screenshots como referencia, na separação de tarefas de rotina, elas nao se acumulam e nao tem cobrança uma tarefa de rotina que nao foi feita simplesmente passa em branco e volta a ser cobrada na proxima repeticão. Uma tarefa tipo Chore fica com pendencia até ser terminada, ou um novo ciclo se iniciar
+
+Anexo: 16 capturas de tela do aplicativo de referência. Não estão no repositório, porque mostram contas e agendas reais.

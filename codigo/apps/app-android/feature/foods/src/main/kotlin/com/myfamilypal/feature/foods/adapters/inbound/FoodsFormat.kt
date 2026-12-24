@@ -7,6 +7,7 @@ import com.myfamilypal.feature.foods.domain.Measure
 import com.myfamilypal.feature.foods.domain.MenuMealGroup
 import com.myfamilypal.feature.foods.R
 import android.content.res.Resources
+import java.math.RoundingMode
 import java.text.NumberFormat
 import java.time.Instant
 import java.time.ZoneOffset
@@ -33,6 +34,7 @@ internal object FoodsFormat {
     fun num(value: Double, digits: Int = 1): String = NumberFormat.getNumberInstance(locale()).apply {
         maximumFractionDigits = digits
         minimumFractionDigits = 0
+        roundingMode = RoundingMode.HALF_UP // as the web-app and the service; Java's default goes to the even neighbor
     }.format(value)
 
     /** Grams on a list or legend: whole grams from 1 g, one decimal below ("25 g", "0,3 g"). */

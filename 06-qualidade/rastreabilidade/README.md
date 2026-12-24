@@ -1,20 +1,20 @@
 ---
 id: QUAL-RASTREABILIDADE
 status: rascunho
-deriva_de: [01-requisitos-funcionais/00-compartilhado, 01-requisitos-funcionais/01-identidade-e-familia, 01-requisitos-funcionais/02-alimentacao, 01-requisitos-funcionais/03-saude-e-exercicios, 01-requisitos-funcionais/04-assistente-ia, 01-requisitos-funcionais/05-backoffice, 01-requisitos-funcionais/06-landing-page, 01-requisitos-funcionais/07-inicio, 02-requisitos-nao-funcionais, 03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-identidade-familia.md, 03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-lista-de-espera.md, 03-arquitetura/01-sistema/02-decisoes-adr, 05-design/telas/identidade-e-familia.md, 03-arquitetura/01-sistema/09-modulos-e-camadas, 03-arquitetura/01-sistema/02-decisoes-adr/0035-ambiente-local-completo.md, 03-arquitetura/01-sistema/02-decisoes-adr/0036-workflows-github-templates-de-pr-e-testes-locais.md, codigo]
+deriva_de: [01-requisitos-funcionais/00-compartilhado, 01-requisitos-funcionais/01-identidade-e-familia, 01-requisitos-funcionais/02-alimentacao, 01-requisitos-funcionais/03-saude-e-exercicios, 01-requisitos-funcionais/04-assistente-ia, 01-requisitos-funcionais/05-backoffice, 01-requisitos-funcionais/06-landing-page, 01-requisitos-funcionais/07-inicio, 01-requisitos-funcionais/08-tarefas-e-calendario, 02-requisitos-nao-funcionais, 03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-identidade-familia.md, 03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-lista-de-espera.md, 03-arquitetura/01-sistema/02-decisoes-adr, 05-design/telas/identidade-e-familia.md, 03-arquitetura/01-sistema/09-modulos-e-camadas, 03-arquitetura/01-sistema/02-decisoes-adr/0035-ambiente-local-completo.md, 03-arquitetura/01-sistema/02-decisoes-adr/0036-workflows-github-templates-de-pr-e-testes-locais.md, codigo]
 afeta: [06-qualidade/estrategia-de-testes, 06-qualidade/validacoes, 07-devops/ci-cd, .github]
-atualizado: 2026-12-13
+atualizado: 2026-12-24
 ---
 
 # Rastreabilidade
 
-Matriz que liga **requisito → quem o implementa → contrato → qualidade exigida → decisão → tela → teste**. Cobre os módulos `00-compartilhado`, `01-identidade-e-familia`, `04-assistente-ia`, `02-alimentacao`, `03-saude-e-exercicios`, `05-backoffice`, `06-landing-page` e `07-inicio`. Os três últimos ainda não têm catálogo de contratos: as linhas trazem placeholders `pendente (...)` e a ferramenta do assistente correspondente.
+Matriz que liga **requisito → quem o implementa → contrato → qualidade exigida → decisão → tela → teste**. Cobre os módulos `00-compartilhado`, `01-identidade-e-familia`, `04-assistente-ia`, `02-alimentacao`, `03-saude-e-exercicios`, `05-backoffice`, `06-landing-page`, `07-inicio` e `08-tarefas-e-calendario`. Os módulos 05, 06 e 07 ainda não têm catálogo de contratos: as linhas trazem placeholders `pendente (...)` e a ferramenta do assistente correspondente.
 
 ## Como ler e manter
 
 - **Status de teste** (última coluna "Teste"): **gerada** a partir dos [registros de validação](../validacoes/README.md) por `validacao.py indice <modulo> --matriz`, no formato `<sigla> <cobertos>/<critérios>` seguido do link "registro" para o arquivo do RF, ex.: `AUT 6/6` → `../validacoes/01-identidade-e-familia/convites/RF-IDF-CONVITE-001.md`. Siglas: `NI` não iniciado, `EA` em andamento, `AUT` automatizado, `DEV` verificado em dev, `PROD` verificado em prod, `REG` regrediu; `⚠ revalidar (n)` = n artefatos da base validada (história, cenário, regra, contrato, tela, componente ou fluxo) mudaram depois da validação ([revisitar](../validacoes/README.md#revisitar-a-validação-quando-algo-muda)). `NI` = não iniciado. A fundação de código (iteração 06, [seção 3](#3-fundações-de-componente-iteração-06)) tem testes de esqueleto e um fluxo de exemplo, mas nenhum cobre ainda os critérios de aceite de um RF; por isso nada passa de `NI`.
 - **Contratos:** IDs de `03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-identidade-familia.md` (rascunho); schemas em `codigo/contratos/`. `pendente (cat. ali)`, `pendente (cat. sau)` e `pendente (API admin)` = catálogo do serviço ainda não escrito. `—` = sem contrato (fluxo só de cliente ou de plataforma). `(lacuna)` = o RF ou a ferramenta do assistente pede algo que o catálogo ainda não tem.
-- **Componentes:** `and` = `app-android`, `ios` = `app-ios`, `web` = `web-app`, `id-fam` = serviço `identidade-família` (`servicos-cqrs`), `agente` = `api-agente`, `land` = `landing-page` (página `/invite/{token}`), `espera` = `servico-lista-de-espera` (proposto no ADR-0037, condicional à PQ-009), `ali` = `servico-alimentacao`, `sau` = `servico-saude`, `admin` = `web-admin-app`, `mcp` = `mcp-backoffice`, `mcp-mem` = `mcp-membros`, `apps` = `and, ios, web`.
+- **Componentes:** `and` = `app-android`, `ios` = `app-ios`, `web` = `web-app`, `id-fam` = serviço `identidade-família` (`servicos-cqrs`), `bko` = `servico-backoffice`, `agente` = `api-agente`, `land` = `landing-page` (página `/invite/{token}`), `espera` = `servico-lista-de-espera` (proposto no ADR-0037, condicional à PQ-009), `ali` = `servico-alimentacao`, `sau` = `servico-saude`, `admin` = `web-admin-app`, `mcp` = `mcp-backoffice`, `mcp-mem` = `mcp-membros`, `tar` = `servico-tarefas-e-calendario` e `notif` = `servico-notificacoes` (ADR-0086 e ADR-0089), `apps` = `and, ios, web`.
 - **RNF:** IDs de `02-requisitos-nao-funcionais/`. RNF transversais a quase todas as linhas (`RNF-SEG-008`, `RNF-OBS-001`, `RNF-OBS-003`, `RNF-USAB-001`, `RNF-USAB-003`, `RNF-COMPAT-004`) valem para tudo e são citados só onde pesam mais.
 - **ADRs:** todos `proposto`. Os que valem para todas as linhas: ADR-0006 (Lambda), ADR-0016 (TypeScript), ADR-0018 (contratos), ADR-0020 (DynamoDB).
 - **Tela:** número, nome e estado (`?state=`) da tela em `05-design/telas/identidade-e-familia.md` (1 Login, 2 CriarFamilia, 3 Familia, 4 Convite, 5 Compartilhar, 6 MembroPendente, 7 PerfilAdulto, 8 Dependente, 9 FamiliaAdaptativa, 10 ConviteWeb, 11 AceitarConvite, 12 Termos, 13 InicioDependente), copiado da tabela "Rastreabilidade" do `README.md` do protótipo (fonte desta coluna para `RF-IDF-*`). Nos módulos 02 e 03, `P0 <arquivo>` = `05-design/_arquivo/0-prototipo-inicial/`; `R1 <Tela>` = tela em rascunho em `05-design/telas/1-rascunho/<modulo>/<Tela>/` (treinos, desde 2026-12-09). No módulo 05, `<n> <Tela>` = tela de `05-design/telas/backoffice.md` (aprovadas na r02 de 2026-12-13) e `sem tela (API e MCP)` = RF sem interface própria, provado pelo contrato e pelos testes da API e do MCP. `n/p` = não prototipada.
@@ -72,7 +72,7 @@ Sem contrato: a navegação é só de cliente. Tela: componentes e telas de `05-
 | RF-IDF-AUTH-002 | Tela de introdução | and, ios | — | RNF-USAB-001, RNF-USAB-003 | ADR-0022, ADR-0026 | 1 Login | AUT 4/4 ⚠ revalidar (3) ([registro](../validacoes/01-identidade-e-familia/autenticacao-google/RF-IDF-AUTH-002.md)) |
 | RF-IDF-AUTH-003 | Entrar com conta Google | and, ios, id-fam | CMD-RegisterUserAccount, QRY-GetMyContext | RNF-SEG-009, RNF-ANDROID-SEG-001, RNF-IOS-SEG-001 | ADR-0015 | 1 Login (`mfp-button--google`) | AUT 6/6 ⚠ revalidar (3) ([registro](../validacoes/01-identidade-e-familia/autenticacao-google/RF-IDF-AUTH-003.md)) |
 | RF-IDF-AUTH-004 | Criação da conta no primeiro acesso | id-fam | CMD-RegisterUserAccount, EVT-UserAccountRegistered | RNF-PRIV-004, RNF-CQRS-DISP-001 | ADR-0015, ADR-0019 | 1 → 2 (nenhum formulário de cadastro) | AUT 1/1 ([registro](../validacoes/01-identidade-e-familia/autenticacao-google/RF-IDF-AUTH-004.md)) |
-| RF-IDF-AUTH-005 | Destino após o login | and, ios, web, id-fam | QRY-GetMyContext | RNF-DESEMP-001 | ADR-0015 | 1 `primeiro` → 2; `comFamilia` → Início; 11 `valido` → Início | AUT 14/14 ⚠ revalidar (2) ([registro](../validacoes/01-identidade-e-familia/autenticacao-google/RF-IDF-AUTH-005.md)) |
+| RF-IDF-AUTH-005 | Destino após o login | and, ios, web, id-fam | QRY-GetMyContext | RNF-DESEMP-001 | ADR-0015 | 1 `primeiro` → 2; `comFamilia` → Início; 11 `valido` → Início | AUT 14/14 ([registro](../validacoes/01-identidade-e-familia/autenticacao-google/RF-IDF-AUTH-005.md)) |
 | RF-IDF-AUTH-006 | Sessão mantida entre aberturas | and, ios, web, id-fam | — (refresh do Cognito; web: token handler `/api/auth/v1/*`, DEC-300) | RNF-SEG-009, RNF-WEB-SEG-001 | ADR-0015 | 1 `sessao` | DEV 16/16 ([registro](../validacoes/01-identidade-e-familia/autenticacao-google/RF-IDF-AUTH-006.md)) |
 | RF-IDF-AUTH-007 | Login cancelado ou com falha | and, ios | — | RNF-USAB-011 | ADR-0015 | 1 `carregando`, `erro`; FL-IDF-AUTH-01 E3 em 1 `bloqueada` | AUT 4/4 ⚠ revalidar (2) ([registro](../validacoes/01-identidade-e-familia/autenticacao-google/RF-IDF-AUTH-007.md)) |
 | RF-IDF-AUTH-008 | Sair da conta | and, ios, web | — | RNF-SEG-009 | ADR-0015 | 7 `confirmarSairConta`; 2 `sairConta` | AUT 6/6 ⚠ revalidar (5) ([registro](../validacoes/01-identidade-e-familia/autenticacao-google/RF-IDF-AUTH-008.md)) |
@@ -176,16 +176,16 @@ Contratos próprios do assistente: [`catalogo-assistente.md`](../../03-arquitetu
 | RF-IA-LIMITES-001 | Agir com as capacidades do usuário autenticado | and, ios, web, agente | QRY-GetAssistantStart | RNF-AGENTE-SEG-001, RNF-AGENTE-SEG-003, RNF-AGENTE-QUAL-007, RNF-AGENTE-QUAL-008 | ADR-0017, ADR-0015, ADR-0085 | R1 Assistente | EA 9/10 ([registro](../validacoes/04-assistente-ia/confirmacoes-e-limites/RF-IA-LIMITES-001.md)) |
 | RF-IA-LIMITES-002 | Paridade com a interface | agente | — | RNF-AGENTE-SEG-001, RNF-AGENTE-QUAL-007 | ADR-0017, ADR-0085 | — | NI |
 | RF-IA-LIMITES-003 | Autorização final pelo serviço de destino | agente, id-fam | — | RNF-CQRS-SEG-001, RNF-AGENTE-SEG-004, RNF-AGENTE-QUAL-007 | ADR-0017, ADR-0085 | — | EA 3/3 ([registro](../validacoes/04-assistente-ia/confirmacoes-e-limites/RF-IA-LIMITES-003.md)) |
-| RF-IA-LIMITES-004 | Níveis de confirmação | and, ios, web, agente | CMD-ResolvePendingAction, QRY-GetConversation | RNF-AGENTE-SEG-002, RNF-AGENTE-SEG-007, RNF-AGENTE-SEG-014, RNF-AGENTE-QUAL-007, RNF-AGENTE-QUAL-008 | ADR-0017, ADR-0056, ADR-0085 | R1 Assistente | EA 10/13 ([registro](../validacoes/04-assistente-ia/confirmacoes-e-limites/RF-IA-LIMITES-004.md)) |
-| RF-IA-LIMITES-005 | Como a confirmação acontece | and, ios, web, agente | CMD-ResolvePendingAction, QRY-GetConversation | RNF-AGENTE-SEG-007, RNF-AGENTE-SEG-014, RNF-AGENTE-QUAL-007, RNF-AGENTE-QUAL-008 | ADR-0017, ADR-0056, ADR-0085 | R1 Assistente | EA 12/15 ([registro](../validacoes/04-assistente-ia/confirmacoes-e-limites/RF-IA-LIMITES-005.md)) |
+| RF-IA-LIMITES-004 | Níveis de confirmação | and, ios, web, agente | CMD-ResolvePendingAction, QRY-GetConversation | RNF-AGENTE-SEG-002, RNF-AGENTE-SEG-007, RNF-AGENTE-SEG-014, RNF-AGENTE-QUAL-007, RNF-AGENTE-QUAL-008 | ADR-0017, ADR-0056, ADR-0085 | R1 Assistente | EA 18/21 ([registro](../validacoes/04-assistente-ia/confirmacoes-e-limites/RF-IA-LIMITES-004.md)) |
+| RF-IA-LIMITES-005 | Como a confirmação acontece | and, ios, web, agente | CMD-ResolvePendingAction, QRY-GetConversation | RNF-AGENTE-SEG-007, RNF-AGENTE-SEG-014, RNF-AGENTE-QUAL-007, RNF-AGENTE-QUAL-008 | ADR-0017, ADR-0056, ADR-0085 | R1 Assistente | EA 21/24 ([registro](../validacoes/04-assistente-ia/confirmacoes-e-limites/RF-IA-LIMITES-005.md)) |
 | RF-IA-LIMITES-006 | Ações em nome de dependente só pelo responsável | agente, id-fam | — | RNF-AGENTE-SEG-009, RNF-PRIV-003, RNF-AGENTE-QUAL-007 | ADR-0017, ADR-0085 | — | NI |
 | RF-IA-LIMITES-007 | Dados de outro adulto | agente | — | RNF-AGENTE-SEG-008, RNF-PRIV-004 | ADR-0017 | — | NI |
 | RF-IA-LIMITES-008 | Auditoria das ações do assistente | agente | QRY-ListMyAssistantActions | RNF-AGENTE-SEG-011, RNF-AGENTE-OBS-001, RNF-OBS-007, RNF-AGENTE-QUAL-007 | ADR-0010, ADR-0014, ADR-0085 | — | EA 6/6 ([registro](../validacoes/04-assistente-ia/confirmacoes-e-limites/RF-IA-LIMITES-008.md)) |
 | RF-IA-LIMITES-009 | Conteúdo não é instrução | agente | — | RNF-AGENTE-SEG-006, RNF-AGENTE-SEG-014, RNF-AGENTE-QUAL-007 | ADR-0017, ADR-0056, ADR-0085 | — | NI |
-| RF-IA-LIMITES-010 | Permissões atuais a cada pedido | and, ios, web, agente | QRY-GetConversation | RNF-AGENTE-SEG-003, RNF-AGENTE-SEG-004, RNF-AGENTE-QUAL-007 | ADR-0015, ADR-0017, ADR-0085 | R1 Assistente | EA 4/6 ([registro](../validacoes/04-assistente-ia/confirmacoes-e-limites/RF-IA-LIMITES-010.md)) |
-| RF-IA-LIMITES-011 | Pedidos em lote | and, ios, web, agente | CMD-ResolvePendingAction, QRY-GetConversation | RNF-AGENTE-SEG-010, RNF-AGENTE-CUSTOS-001, RNF-AGENTE-QUAL-007 | ADR-0017, ADR-0052, ADR-0085 | R1 Assistente | EA 6/8 ([registro](../validacoes/04-assistente-ia/confirmacoes-e-limites/RF-IA-LIMITES-011.md)) |
+| RF-IA-LIMITES-010 | Permissões atuais a cada pedido | and, ios, web, agente | QRY-GetConversation | RNF-AGENTE-SEG-003, RNF-AGENTE-SEG-004, RNF-AGENTE-QUAL-007 | ADR-0015, ADR-0017, ADR-0085 | R1 Assistente | EA 7/9 ([registro](../validacoes/04-assistente-ia/confirmacoes-e-limites/RF-IA-LIMITES-010.md)) |
+| RF-IA-LIMITES-011 | Pedidos em lote | and, ios, web, agente | CMD-ResolvePendingAction, QRY-GetConversation | RNF-AGENTE-SEG-010, RNF-AGENTE-CUSTOS-001, RNF-AGENTE-QUAL-007 | ADR-0017, ADR-0052, ADR-0085 | R1 Assistente | EA 11/13 ([registro](../validacoes/04-assistente-ia/confirmacoes-e-limites/RF-IA-LIMITES-011.md)) |
 | RF-IA-LIMITES-012 | Não revelar o que o usuário não pode ver | agente | — | RNF-AGENTE-SEG-004, RNF-AGENTE-SEG-008, RNF-AGENTE-QUAL-007 | ADR-0017, ADR-0085 | — | EA 7/7 ([registro](../validacoes/04-assistente-ia/confirmacoes-e-limites/RF-IA-LIMITES-012.md)) |
-| RF-IA-LIMITES-013 | Tela "Ações do assistente" | and, ios, web, agente | QRY-ListMyAssistantActions | RNF-AGENTE-OBS-001, RNF-AGENTE-PRIV-002 | ADR-0014, ADR-0056 | R1 AcoesDoAssistente | EA 10/16 ([registro](../validacoes/04-assistente-ia/confirmacoes-e-limites/RF-IA-LIMITES-013.md)) |
+| RF-IA-LIMITES-013 | Tela "Ações do assistente" | and, ios, web, agente | QRY-ListMyAssistantActions | RNF-AGENTE-OBS-001, RNF-AGENTE-PRIV-002 | ADR-0014, ADR-0056 | R1 AcoesDoAssistente | EA 24/30 ([registro](../validacoes/04-assistente-ia/confirmacoes-e-limites/RF-IA-LIMITES-013.md)) |
 | RF-IA-LIMITES-014 | Limites em temas de saúde | and, ios, web, agente | QRY-GetConversation | RNF-AGENTE-SEG-015, RNF-AGENTE-QUAL-001, RNF-AGENTE-QUAL-008 | ADR-0053, ADR-0056, ADR-0085 | R1 Assistente | EA 11/12 ([registro](../validacoes/04-assistente-ia/confirmacoes-e-limites/RF-IA-LIMITES-014.md)) |
 | RF-IA-LIMITES-015 | Limite de tentativas por pedido | and, ios, web, agente | CMD-SendMessage, QRY-GetConversation | RNF-AGENTE-CUSTOS-003, RNF-AGENTE-QUAL-004, RNF-AGENTE-QUAL-007 | ADR-0063, ADR-0052, ADR-0085 | R1 Assistente | EA 11/18 ([registro](../validacoes/04-assistente-ia/confirmacoes-e-limites/RF-IA-LIMITES-015.md)) |
 
@@ -193,24 +193,24 @@ Contratos próprios do assistente: [`catalogo-assistente.md`](../../03-arquitetu
 
 | RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
 |---|---|---|---|---|---|---|---|
-| RF-IA-CONVERSA-001 | Acesso ao assistente | and, ios, web, agente | QRY-GetAssistantStart | RNF-AGENTE-SEG-003, RNF-USAB-012 | ADR-0007, ADR-0003 | R1 Assistente | EA 2/4 ([registro](../validacoes/04-assistente-ia/conversacao/RF-IA-CONVERSA-001.md)) |
+| RF-IA-CONVERSA-001 | Acesso ao assistente | and, ios, web, agente | QRY-GetAssistantStart | RNF-AGENTE-SEG-003, RNF-USAB-012 | ADR-0007, ADR-0003 | R1 Assistente | EA 5/7 ([registro](../validacoes/04-assistente-ia/conversacao/RF-IA-CONVERSA-001.md)) |
 | RF-IA-CONVERSA-002 | Pedido em linguagem natural | agente | CMD-SendMessage | RNF-AGENTE-DESEMP-001, RNF-AGENTE-QUAL-001 | ADR-0007, ADR-0052, ADR-0053 | — | EA 8/8 ([registro](../validacoes/04-assistente-ia/conversacao/RF-IA-CONVERSA-002.md)) |
 | RF-IA-CONVERSA-003 | O assistente sabe quem é o usuário | agente | QRY-GetMyContext | RNF-AGENTE-SEG-003 | ADR-0017 | — | EA 4/4 ([registro](../validacoes/04-assistente-ia/conversacao/RF-IA-CONVERSA-003.md)) |
 | RF-IA-CONVERSA-004 | Referência a membros por nome e desambiguação | and, ios, web, agente | QRY-GetConversation, CMD-SendMessage | RNF-AGENTE-QUAL-001 | ADR-0017, ADR-0056 | R1 Assistente | NI |
 | RF-IA-CONVERSA-005 | Resultado da ação com cartão e atalho | and, ios, web, agente | QRY-GetConversation, CMD-UndoAssistantAction | RNF-USAB-012, RNF-AGENTE-SEG-014, RNF-AGENTE-QUAL-007, RNF-AGENTE-QUAL-008 | ADR-0056, ADR-0085 | R1 Assistente | NI |
-| RF-IA-CONVERSA-006 | Sugestões iniciais conforme permissões | and, ios, web, agente | QRY-GetAssistantStart | RNF-AGENTE-SEG-004 | ADR-0017 | R1 Assistente | EA 4/8 ([registro](../validacoes/04-assistente-ia/conversacao/RF-IA-CONVERSA-006.md)) |
+| RF-IA-CONVERSA-006 | Sugestões iniciais conforme permissões | and, ios, web, agente | QRY-GetAssistantStart | RNF-AGENTE-SEG-004 | ADR-0017 | R1 Assistente | EA 11/15 ([registro](../validacoes/04-assistente-ia/conversacao/RF-IA-CONVERSA-006.md)) |
 | RF-IA-CONVERSA-007 | Pedido fora do que o app faz ou não permitido | agente | — | RNF-AGENTE-SEG-004, RNF-AGENTE-SEG-006, RNF-AGENTE-QUAL-007, RNF-AGENTE-QUAL-008 | ADR-0017, ADR-0053, ADR-0085 | — | NI |
-| RF-IA-CONVERSA-008 | Falha ao executar | and, ios, web, agente | QRY-GetConversation, CMD-SendMessage | RNF-AGENTE-DISP-001, RNF-DISP-005, RNF-AGENTE-QUAL-007 | ADR-0007, ADR-0056, ADR-0085 | R1 Assistente | EA 6/7 ([registro](../validacoes/04-assistente-ia/conversacao/RF-IA-CONVERSA-008.md)) |
-| RF-IA-CONVERSA-009 | Histórico de conversas | and, ios, web, agente | QRY-ListConversations, QRY-GetConversation, CMD-DeleteConversation, CMD-DeleteAllConversations | RNF-AGENTE-PRIV-001, RNF-PRIV-007 | ADR-0014 | R1 HistoricoConversas, Assistente | EA 7/14 ([registro](../validacoes/04-assistente-ia/conversacao/RF-IA-CONVERSA-009.md)) |
+| RF-IA-CONVERSA-008 | Falha ao executar | and, ios, web, agente | QRY-GetConversation, CMD-SendMessage | RNF-AGENTE-DISP-001, RNF-DISP-005, RNF-AGENTE-QUAL-007 | ADR-0007, ADR-0056, ADR-0085 | R1 Assistente | EA 10/11 ([registro](../validacoes/04-assistente-ia/conversacao/RF-IA-CONVERSA-008.md)) |
+| RF-IA-CONVERSA-009 | Histórico de conversas | and, ios, web, agente | QRY-ListConversations, QRY-GetConversation, CMD-DeleteConversation, CMD-DeleteAllConversations | RNF-AGENTE-PRIV-001, RNF-PRIV-007 | ADR-0014 | R1 HistoricoConversas, Assistente | EA 21/28 ([registro](../validacoes/04-assistente-ia/conversacao/RF-IA-CONVERSA-009.md)) |
 | RF-IA-CONVERSA-010 | Ações que dependem do dispositivo | and, ios, web, agente | QRY-GetConversation | RNF-AGENTE-SEG-007 | ADR-0022, ADR-0056 | R1 Assistente | NI |
-| RF-IA-CONVERSA-011 | Resposta em tempo real, com opção de parar | and, ios, web, agente | CMD-SendMessage, CMD-StopResponse, QRY-GetConversation | RNF-AGENTE-DESEMP-001 | ADR-0007, ADR-0056 | R1 Assistente | EA 8/14 ([registro](../validacoes/04-assistente-ia/conversacao/RF-IA-CONVERSA-011.md)) |
-| RF-IA-CONVERSA-012 | Limite de uso atingido e assistente indisponível | and, ios, web, agente | QRY-GetAssistantStart, CMD-SendMessage | RNF-AGENTE-CUSTOS-001, RNF-AGENTE-CUSTOS-002, RNF-AGENTE-DISP-001, RNF-AGENTE-QUAL-007 | ADR-0024, ADR-0085 | R1 Assistente | EA 7/12 ([registro](../validacoes/04-assistente-ia/conversacao/RF-IA-CONVERSA-012.md)) |
-| RF-IA-CONVERSA-013 | Sem conexão | and, ios, web, agente | CMD-SendMessage | RNF-DISP-005 | ADR-0042 | R1 Assistente | EA 3/6 ([registro](../validacoes/04-assistente-ia/conversacao/RF-IA-CONVERSA-013.md)) |
+| RF-IA-CONVERSA-011 | Resposta em tempo real, com opção de parar | and, ios, web, agente | CMD-SendMessage, CMD-StopResponse, QRY-GetConversation | RNF-AGENTE-DESEMP-001 | ADR-0007, ADR-0056 | R1 Assistente | EA 20/26 ([registro](../validacoes/04-assistente-ia/conversacao/RF-IA-CONVERSA-011.md)) |
+| RF-IA-CONVERSA-012 | Limite de uso atingido e assistente indisponível | and, ios, web, agente | QRY-GetAssistantStart, CMD-SendMessage | RNF-AGENTE-CUSTOS-001, RNF-AGENTE-CUSTOS-002, RNF-AGENTE-DISP-001, RNF-AGENTE-QUAL-007 | ADR-0024, ADR-0085 | R1 Assistente | EA 17/22 ([registro](../validacoes/04-assistente-ia/conversacao/RF-IA-CONVERSA-012.md)) |
+| RF-IA-CONVERSA-013 | Sem conexão | and, ios, web, agente | CMD-SendMessage | RNF-DISP-005 | ADR-0042 | R1 Assistente | EA 9/12 ([registro](../validacoes/04-assistente-ia/conversacao/RF-IA-CONVERSA-013.md)) |
 | RF-IA-CONVERSA-014 | Foto na conversa | and, ios, web, agente, ali | CMD-CreateAttachmentUpload, CMD-SendMessage, QRY-GetConversation | RNF-AGENTE-PRIV-003, RNF-AGENTE-SEG-015 | ADR-0055, ADR-0056 | R1 Assistente | NI |
 | RF-IA-CONVERSA-015 | Ditado por voz | and, ios, web, agente | CMD-SendMessage | RNF-AGENTE-PRIV-004, RNF-AGENTE-USAB-001 | ADR-0064 | R1 Assistente | NI |
 | RF-IA-CONVERSA-016 | Cartões de visualização | and, ios, web, agente, ali, sau | QRY-GetConversation | RNF-USAB-012, RNF-AGENTE-QUAL-001, RNF-AGENTE-QUAL-008 | ADR-0056, ADR-0085 | R1 Assistente | NI |
 | RF-IA-CONVERSA-017 | Avaliar a resposta | and, ios, web, agente | CMD-RateAssistantMessage, QRY-GetConversation | RNF-AGENTE-QUAL-002, RNF-AGENTE-PRIV-004 | ADR-0053 | R1 Assistente | NI |
-| RF-IA-CONVERSA-018 | Assistente pausado pela equipe | and, ios, web, agente | QRY-GetAssistantStart, CMD-SendMessage | RNF-AGENTE-SEG-017, RNF-AGENTE-QUAL-007 | ADR-0072, ADR-0085 | R1 Assistente | NI |
+| RF-IA-CONVERSA-018 | Assistente pausado pela equipe | and, ios, web, agente | QRY-GetAssistantStart, CMD-SendMessage | RNF-AGENTE-SEG-017, RNF-AGENTE-QUAL-007 | ADR-0072, ADR-0085 | R1 Assistente | EA 8/17 ([registro](../validacoes/04-assistente-ia/conversacao/RF-IA-CONVERSA-018.md)) |
 
 #### Acesso por MCP (`acesso-por-mcp`)
 
@@ -334,7 +334,7 @@ Contratos: [`catalogo-alimentacao.md`](../../03-arquitetura/01-sistema/03-cqrs-e
 | RF-ALI-CARDAPIO-005 | Aprovar o cardápio | and, ios, web, ali | CMD-ApproveWeeklyMenu, EVT-WeeklyMenuApproved | RNF-CQRS-DISP-001 | ADR-0018, ADR-0019, ADR-0050 | R1 Cardapio | EA 8/8 ([registro](../validacoes/02-alimentacao/cardapio-semanal/RF-ALI-CARDAPIO-005.md)) |
 | RF-ALI-CARDAPIO-006 | Gerar de novo, substituindo o cardápio existente | and, ios, web, ali | CMD-GenerateWeeklyMenu, EVT-WeeklyMenuGenerated | RNF-DESEMP-008, RNF-AGENTE-SEG-002 | ADR-0017, ADR-0050 | R1 Cardapio | EA 8/8 ([registro](../validacoes/02-alimentacao/cardapio-semanal/RF-ALI-CARDAPIO-006.md)) |
 | RF-ALI-CARDAPIO-008 | Navegar entre semanas e consultar semanas passadas | and, ios, web, ali | QRY-GetWeeklyMenu | RNF-CQRS-DESEMP-001 | ADR-0020, ADR-0050 | R1 Cardapio | EA 8/9 ([registro](../validacoes/02-alimentacao/cardapio-semanal/RF-ALI-CARDAPIO-008.md)) |
-| RF-ALI-CARDAPIO-009 | Avisos quando não é possível atender as metas | and, ios, web, ali | CMD-GenerateWeeklyMenu | RNF-USAB-011 | ADR-0017, ADR-0018, ADR-0050 | R1 Cardapio | EA 23/23 ([registro](../validacoes/02-alimentacao/cardapio-semanal/RF-ALI-CARDAPIO-009.md)) |
+| RF-ALI-CARDAPIO-009 | Avisos quando não é possível atender as metas | and, ios, web, ali | CMD-GenerateWeeklyMenu | RNF-USAB-011 | ADR-0017, ADR-0018, ADR-0050 | R1 Cardapio | EA 24/24 ([registro](../validacoes/02-alimentacao/cardapio-semanal/RF-ALI-CARDAPIO-009.md)) |
 | RF-ALI-CARDAPIO-010 | Replicar (duplicar) uma refeição | and, ios, web, ali | CMD-DuplicateMeal, CMD-UpdateMenuMeal, EVT-WeeklyMenuUpdated | RNF-CQRS-SEG-001 | ADR-0018, ADR-0050 | R1 Cardapio | EA 8/8 ([registro](../validacoes/02-alimentacao/cardapio-semanal/RF-ALI-CARDAPIO-010.md)) |
 | RF-ALI-CARDAPIO-012 | Replicar (duplicar) um cardápio semanal anterior | and, ios, web, ali | CMD-DuplicateWeeklyMenu, EVT-WeeklyMenuGenerated | RNF-CQRS-DESEMP-001 | ADR-0018, ADR-0050 | R1 Cardapio | EA 4/4 ([registro](../validacoes/02-alimentacao/cardapio-semanal/RF-ALI-CARDAPIO-012.md)) |
 | RF-ALI-CARDAPIO-011 | Consultar o cardápio de hoje | and, ios, web, ali | QRY-GetWeeklyMenu | RNF-CQRS-DESEMP-001, RNF-DISP-007 | ADR-0020, ADR-0050 | R1 Cardapio | EA 8/8 ([registro](../validacoes/02-alimentacao/cardapio-semanal/RF-ALI-CARDAPIO-011.md)) |
@@ -461,14 +461,14 @@ Módulo [`05-backoffice`](../../01-requisitos-funcionais/05-backoffice/README.md
 
 | RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
 |---|---|---|---|---|---|---|---|
-| RF-BKO-ACESSO-001 | Entrar com passkey | admin, mcp | `QRY-AdminGetMyOperator` (login no pool do backoffice) | RNF-SEG-004, RNF-ADMIN-SEG-001, RNF-ADMIN-SEG-005 | ADR-0015, ADR-0060 | 1 Entrar | EA 0/4 ([registro](../validacoes/05-backoffice/acesso-de-operadores/RF-BKO-ACESSO-001.md)) |
-| RF-BKO-ACESSO-002 | Primeiro acesso: cadastrar passkey e método de reserva | admin, mcp | `CMD-AdminInviteOperator`, `QRY-AdminGetMyOperator` (cadastro dos métodos no pool do backoffice) | RNF-SEG-004, RNF-ADMIN-SEG-001, RNF-ADMIN-SEG-005 | ADR-0015, ADR-0060 | 1 Entrar | NI |
-| RF-BKO-ACESSO-003 | Um login para o frontend, a API e o MCP | admin, mcp | `QRY-AdminGetMyOperator` | RNF-SEG-004, RNF-ADMIN-SEG-001, RNF-ADMIN-SEG-005 | ADR-0015, ADR-0060 | 1 Entrar | EA 0/4 ([registro](../validacoes/05-backoffice/acesso-de-operadores/RF-BKO-ACESSO-003.md)) |
-| RF-BKO-ACESSO-004 | Reautenticar antes de ação irreversível | admin, mcp | `CMD-AdminRemoveMember`, `CMD-AdminDeleteUserAccount`, `CMD-AdminDeactivateOperator`, `CMD-AdminResetOperatorFactors`, `CMD-AdminGrantMemberMcpAccess`, `CMD-AdminSetAssistantMonthlyCap`, `CMD-AdminSetFamilyAssistantCapException`, `CMD-AdminSetAssistantRequestLimits`, `CMD-AdminSuspendAssistant`, `CMD-AdminResumeAssistant`, `CMD-AdminSetToolConfirmationOverride`, `CMD-AdminRemoveToolConfirmationOverride` | RNF-SEG-004, RNF-ADMIN-SEG-001, RNF-ADMIN-SEG-005 | ADR-0015, ADR-0060 | 1 Entrar, 3 FichaUsuario | EA 0/4 ([registro](../validacoes/05-backoffice/acesso-de-operadores/RF-BKO-ACESSO-004.md)) |
-| RF-BKO-ACESSO-005 | Sessão com prazo e saída | admin, mcp | `CMD-AdminSignOutEverywhere` | RNF-SEG-004, RNF-ADMIN-SEG-001, RNF-ADMIN-SEG-005 | ADR-0015, ADR-0060 | 1 Entrar | EA 0/3 ([registro](../validacoes/05-backoffice/acesso-de-operadores/RF-BKO-ACESSO-005.md)) |
-| RF-BKO-ACESSO-006 | Gerir operadores | admin, mcp | `QRY-AdminListOperators`, `CMD-AdminInviteOperator`, `CMD-AdminChangeOperatorRoles`, `CMD-AdminDeactivateOperator` | RNF-SEG-004, RNF-ADMIN-SEG-001, RNF-ADMIN-SEG-005 | ADR-0015, ADR-0060 | 9 Operadores | EA 0/5 ([registro](../validacoes/05-backoffice/acesso-de-operadores/RF-BKO-ACESSO-006.md)) |
-| RF-BKO-ACESSO-007 | Papel limita o que aparece e o que executa | admin, mcp | `QRY-AdminGetMyOperator`, `CMD-AdminChangeOperatorRoles` | RNF-SEG-004, RNF-ADMIN-SEG-001, RNF-ADMIN-SEG-005 | ADR-0015, ADR-0060 | 2 Busca, 9 Operadores | NI |
-| RF-BKO-ACESSO-008 | Recuperar o acesso quando perde a passkey | admin, mcp | `CMD-AdminResetOperatorFactors` | RNF-SEG-004, RNF-ADMIN-SEG-001, RNF-ADMIN-SEG-005 | ADR-0015, ADR-0060 | 1 Entrar | EA 0/3 ([registro](../validacoes/05-backoffice/acesso-de-operadores/RF-BKO-ACESSO-008.md)) |
+| RF-BKO-ACESSO-001 | Entrar com passkey | admin, mcp | `QRY-AdminGetMyOperator` (login no pool do backoffice) | RNF-SEG-004, RNF-ADMIN-SEG-001, RNF-ADMIN-SEG-005 | ADR-0015, ADR-0060 | 1 Entrar | EA 4/8 ([registro](../validacoes/05-backoffice/acesso-de-operadores/RF-BKO-ACESSO-001.md)) |
+| RF-BKO-ACESSO-002 | Primeiro acesso: cadastrar passkey e método de reserva | admin, mcp, bko | `CMD-AdminInviteOperator`, `QRY-AdminGetMyOperator` (cadastro dos métodos no pool do backoffice) | RNF-SEG-004, RNF-ADMIN-SEG-001, RNF-ADMIN-SEG-005 | ADR-0015, ADR-0060 | 1 Entrar | NI |
+| RF-BKO-ACESSO-003 | Um login para o frontend, a API e o MCP | admin, mcp, bko | `QRY-AdminGetMyOperator` | RNF-SEG-004, RNF-ADMIN-SEG-001, RNF-ADMIN-SEG-005 | ADR-0015, ADR-0060 | 1 Entrar | EA 4/8 ([registro](../validacoes/05-backoffice/acesso-de-operadores/RF-BKO-ACESSO-003.md)) |
+| RF-BKO-ACESSO-004 | Reautenticar antes de ação irreversível | admin, mcp, bko | `CMD-AdminRemoveMember`, `CMD-AdminDeleteUserAccount`, `CMD-AdminDeactivateOperator`, `CMD-AdminResetOperatorFactors`, `CMD-AdminGrantMemberMcpAccess`, `CMD-AdminSetAssistantMonthlyCap`, `CMD-AdminSetFamilyAssistantCapException`, `CMD-AdminSetAssistantRequestLimits`, `CMD-AdminSuspendAssistant`, `CMD-AdminResumeAssistant`, `CMD-AdminSetToolConfirmationOverride`, `CMD-AdminRemoveToolConfirmationOverride` | RNF-SEG-004, RNF-ADMIN-SEG-001, RNF-ADMIN-SEG-005 | ADR-0015, ADR-0060 | 1 Entrar, 3 FichaUsuario | EA 4/8 ([registro](../validacoes/05-backoffice/acesso-de-operadores/RF-BKO-ACESSO-004.md)) |
+| RF-BKO-ACESSO-005 | Sessão com prazo e saída | admin, mcp, bko | `CMD-AdminSignOutEverywhere` | RNF-SEG-004, RNF-ADMIN-SEG-001, RNF-ADMIN-SEG-005 | ADR-0015, ADR-0060 | 1 Entrar | EA 7/10 ([registro](../validacoes/05-backoffice/acesso-de-operadores/RF-BKO-ACESSO-005.md)) |
+| RF-BKO-ACESSO-006 | Gerir operadores | admin, mcp, bko | `QRY-AdminListOperators`, `CMD-AdminInviteOperator`, `CMD-AdminChangeOperatorRoles`, `CMD-AdminDeactivateOperator` | RNF-SEG-004, RNF-ADMIN-SEG-001, RNF-ADMIN-SEG-005 | ADR-0015, ADR-0060 | 9 Operadores | EA 5/10 ([registro](../validacoes/05-backoffice/acesso-de-operadores/RF-BKO-ACESSO-006.md)) |
+| RF-BKO-ACESSO-007 | Papel limita o que aparece e o que executa | admin, mcp, bko | `QRY-AdminGetMyOperator`, `CMD-AdminChangeOperatorRoles` | RNF-SEG-004, RNF-ADMIN-SEG-001, RNF-ADMIN-SEG-005 | ADR-0015, ADR-0060 | 2 Busca, 9 Operadores | NI |
+| RF-BKO-ACESSO-008 | Recuperar o acesso quando perde a passkey | admin, mcp, bko | `CMD-AdminResetOperatorFactors` | RNF-SEG-004, RNF-ADMIN-SEG-001, RNF-ADMIN-SEG-005 | ADR-0015, ADR-0060 | 1 Entrar | EA 3/6 ([registro](../validacoes/05-backoffice/acesso-de-operadores/RF-BKO-ACESSO-008.md)) |
 
 #### Visão do usuário e da família (`visao-do-usuario-e-da-familia`)
 
@@ -693,6 +693,106 @@ Proposta da rodada r09 do 07 (INI-01 e INI-02). O painel lê duas consultas agre
 | RF-INI-ATALHO-002 | Escolher os atalhos junto com a navegação | apps | CMD-UpdateMyPreferences, QRY-GetMyPreferences | RNF-USAB-010 | ADR-0042, ADR-0070 | NavegacaoPrincipal `personalizarAtalhos`, `atalhosLimite` | EA 8/8 ([registro](../validacoes/07-inicio/atalhos/RF-INI-ATALHO-002.md)) |
 | RF-INI-ATALHO-003 | Atalhos padrão | apps | CMD-UpdateMyPreferences, QRY-GetMyPreferences | RNF-USAB-010 | ADR-0042, ADR-0070 | Inicio `inicio`; NavegacaoPrincipal `personalizarAtalhos` | EA 8/8 ([registro](../validacoes/07-inicio/atalhos/RF-INI-ATALHO-003.md)) |
 
+### 1.8 Tarefas e calendário (`RF-TAR-*`)
+
+Requisitos aprovados em 2026-12-24, sem telas desenhadas. Contratos em [`catalogo-tarefas-e-calendario.md`](../../03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-tarefas-e-calendario.md) (proposto, sem schemas).
+
+#### Quadro de tarefas (`quadro-de-tarefas`)
+
+| RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
+|---|---|---|---|---|---|---|---|
+| RF-TAR-QUADRO-001 | Ver o dia de cada membro | apps, tar | QRY-GetTaskBoard | RNF-DESEMP-010, RNF-USAB-008 | ADR-0086, ADR-0087, ADR-0042 | a desenhar | NI |
+| RF-TAR-QUADRO-002 | Navegar entre dias e ver a semana | apps, tar | QRY-GetTaskBoard | RNF-DESEMP-010, RNF-I18N-003 | ADR-0087, ADR-0042 | a desenhar | NI |
+| RF-TAR-QUADRO-003 | Filtrar o quadro | apps | QRY-GetTaskBoard | RNF-USAB-011 | ADR-0042 | a desenhar | NI |
+| RF-TAR-QUADRO-004 | Buscar uma tarefa | apps, tar | QRY-SearchTasks | RNF-DESEMP-001 | ADR-0087 | a desenhar | NI |
+| RF-TAR-QUADRO-005 | Marcar e desmarcar como feita | apps, tar | CMD-CompleteTaskOccurrence, CMD-ReopenTaskOccurrence, EVT-TaskOccurrenceCompleted, EVT-TaskOccurrenceReopened | RNF-USAB-014, RNF-CQRS-CONS-002, RNF-CQRS-DISP-001 | ADR-0087, ADR-0078, ADR-0042 | a desenhar | NI |
+| RF-TAR-QUADRO-006 | Pular uma vez | apps, tar | CMD-SkipTaskOccurrence, CMD-UnskipTaskOccurrence, EVT-TaskOccurrenceSkipped, EVT-TaskOccurrenceUnskipped | RNF-USAB-011 | ADR-0087 | a desenhar | NI |
+| RF-TAR-QUADRO-007 | Editar uma tarefa | apps, tar | CMD-UpdateTask, QRY-GetTask, EVT-TaskUpdated | RNF-CQRS-DISP-001 | ADR-0087 | a desenhar | NI |
+| RF-TAR-QUADRO-008 | Excluir uma tarefa | apps, tar | CMD-DeleteTask, EVT-TaskDeleted | RNF-USAB-011 | ADR-0087 | a desenhar | NI |
+| RF-TAR-QUADRO-009 | O quadro do dependente com conta | apps, tar | QRY-GetTaskBoard, CMD-CompleteTaskOccurrence | RNF-PRIV-003, RNF-CQRS-SEG-001 | ADR-0015, ADR-0086 | a desenhar | NI |
+| RF-TAR-QUADRO-010 | Comemorar ao concluir todas as tarefas | apps, tar | CMD-CompleteTaskOccurrence, EVT-TaskDayCompleted | RNF-USAB-014 | ADR-0086, ADR-0087 | a desenhar | NI |
+
+#### Rotinas (`rotinas`)
+
+| RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
+|---|---|---|---|---|---|---|---|
+| RF-TAR-ROTINA-001 | Criar uma rotina | apps, tar | CMD-CreateRoutine, EVT-TaskCreated | RNF-USAB-013, RNF-CQRS-DISP-001 | ADR-0086, ADR-0087 | a desenhar | NI |
+| RF-TAR-ROTINA-002 | Rotina não feita passa em branco | apps, tar | QRY-GetTaskBoard | RNF-I18N-011 | ADR-0087 | a desenhar | NI |
+| RF-TAR-ROTINA-003 | A mesma rotina para vários membros | apps, tar | CMD-CreateRoutine, CMD-CompleteTaskOccurrence | RNF-USAB-010 | ADR-0087 | a desenhar | NI |
+
+#### Tarefas domesticas (`tarefas-domesticas`)
+
+| RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
+|---|---|---|---|---|---|---|---|
+| RF-TAR-CHORE-001 | Criar uma tarefa doméstica | apps, tar | CMD-CreateChore, EVT-TaskCreated | RNF-USAB-013, RNF-CQRS-DISP-001 | ADR-0086, ADR-0087 | a desenhar | NI |
+| RF-TAR-CHORE-002 | Tarefa doméstica fica pendente até ser feita | apps, tar | QRY-GetTaskBoard, CMD-CompleteTaskOccurrence | RNF-I18N-011, RNF-USAB-008 | ADR-0087 | a desenhar | NI |
+| RF-TAR-CHORE-003 | O novo ciclo encerra a pendência anterior | apps, tar | QRY-GetTaskBoard | RNF-I18N-011 | ADR-0087 | a desenhar | NI |
+| RF-TAR-CHORE-004 | Repetir a partir da conclusão | apps, tar | CMD-CreateChore, CMD-CompleteTaskOccurrence | RNF-I18N-011 | ADR-0087 | a desenhar | NI |
+| RF-TAR-CHORE-005 | Deixar livre para quem puder fazer | apps, tar | CMD-CreateChore, CMD-CompleteTaskOccurrence, CMD-ClaimTaskOccurrence, EVT-TaskOccurrenceClaimed | RNF-CQRS-CONS-002 | ADR-0087 | a desenhar | NI |
+| RF-TAR-CHORE-006 | Dar a tarefa a mais de um membro | apps, tar | CMD-CreateChore, CMD-CompleteTaskOccurrence | RNF-USAB-010 | ADR-0087 | a desenhar | NI |
+| RF-TAR-CHORE-007 | Revezar entre membros | apps, tar | CMD-CreateChore, QRY-GetTaskBoard | RNF-USAB-010 | ADR-0087 | a desenhar | NI |
+
+#### Caixa de tarefas (`caixa-de-tarefas`)
+
+| RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
+|---|---|---|---|---|---|---|---|
+| RF-TAR-MODELO-001 | Guardar uma tarefa na caixa de tarefas | apps, tar | CMD-SaveTaskTemplate, EVT-TaskTemplateSaved | RNF-CQRS-DISP-001 | ADR-0086 | a desenhar | NI |
+| RF-TAR-MODELO-002 | Criar uma tarefa a partir da caixa | apps, tar | QRY-ListTaskTemplates, CMD-CreateRoutine, CMD-CreateChore | RNF-USAB-010 | ADR-0086 | a desenhar | NI |
+| RF-TAR-MODELO-003 | Mudar e excluir modelos | apps, tar | CMD-UpdateTaskTemplate, CMD-DeleteTaskTemplate, EVT-TaskTemplateDeleted | RNF-USAB-011 | ADR-0086 | a desenhar | NI |
+
+#### Estrelas e recompensas (`estrelas-e-recompensas`)
+
+| RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
+|---|---|---|---|---|---|---|---|
+| RF-TAR-ESTRELA-001 | Dar estrelas a uma tarefa | apps, tar | CMD-CreateRoutine, CMD-CreateChore, CMD-UpdateTask | RNF-USAB-013 | ADR-0086, ADR-0090 | a desenhar | NI |
+| RF-TAR-ESTRELA-002 | Ganhar estrelas ao concluir | apps, tar | CMD-CompleteTaskOccurrence, CMD-ReopenTaskOccurrence, EVT-StarsChanged | RNF-USAB-014 | ADR-0090 | a desenhar | NI |
+| RF-TAR-ESTRELA-003 | Ver as estrelas de um membro | apps, tar | QRY-GetStars | RNF-PRIV-003, RNF-CQRS-SEG-001 | ADR-0090 | a desenhar | NI |
+| RF-TAR-ESTRELA-004 | Cadastrar recompensas | apps, tar | CMD-SaveReward, CMD-DeleteReward, QRY-ListRewards, EVT-RewardSaved, EVT-RewardDeleted | RNF-USAB-013, RNF-USAB-011 | ADR-0090 | a desenhar | NI |
+| RF-TAR-ESTRELA-005 | Resgatar uma recompensa | apps, tar | CMD-RedeemReward, CMD-DecideRewardRequest, EVT-RewardRequested, EVT-RewardRedeemed, EVT-RewardRequestDeclined, EVT-StarsChanged | RNF-CQRS-DISP-001, RNF-CQRS-SEG-001 | ADR-0090 | a desenhar | NI |
+| RF-TAR-ESTRELA-006 | Ajustar estrelas à mão | apps, tar | CMD-AdjustStars, EVT-StarsChanged | RNF-PRIV-017 | ADR-0090 | a desenhar | NI |
+
+#### Habitos e cronometro (`habitos-e-cronometro`)
+
+| RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
+|---|---|---|---|---|---|---|---|
+| RF-TAR-HABITO-001 | Ver o histórico de um hábito | apps, tar | QRY-GetHabitProgress | RNF-DESEMP-010, RNF-USAB-008 | ADR-0087, ADR-0090 | a desenhar | NI |
+| RF-TAR-HABITO-002 | Sequência e recorde | apps, tar | QRY-GetHabitProgress | RNF-I18N-011 | ADR-0087, ADR-0090 | a desenhar | NI |
+| RF-TAR-HABITO-003 | Dar uma duração à tarefa | apps, tar | CMD-CreateRoutine, CMD-CreateChore, CMD-UpdateTask | RNF-USAB-013 | ADR-0086 | a desenhar | NI |
+| RF-TAR-HABITO-004 | Usar o cronômetro | apps | CMD-CompleteTaskOccurrence | RNF-USAB-008, RNF-USAB-014 | ADR-0090 | a desenhar | NI |
+
+#### Calendario da familia (`calendario-da-familia`)
+
+| RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
+|---|---|---|---|---|---|---|---|
+| RF-TAR-CALENDARIO-001 | Ver o calendário da família | apps, tar | QRY-ListCalendarEntries, QRY-GetEvent | RNF-DESEMP-011, RNF-I18N-003, RNF-USAB-008 | ADR-0086, ADR-0087, ADR-0042 | a desenhar | NI |
+| RF-TAR-CALENDARIO-002 | Criar um evento | apps, tar | CMD-CreateEvent, EVT-CalendarEventCreated | RNF-CQRS-DISP-001, RNF-USAB-013 | ADR-0086, ADR-0087 | a desenhar | NI |
+| RF-TAR-CALENDARIO-003 | Editar e excluir um evento | apps, tar | CMD-UpdateEvent, CMD-DeleteEvent, EVT-CalendarEventUpdated, EVT-CalendarEventDeleted | RNF-USAB-011 | ADR-0087 | a desenhar | NI |
+| RF-TAR-CALENDARIO-004 | Filtrar o calendário | apps | QRY-ListCalendarEntries | RNF-USAB-011 | ADR-0042 | a desenhar | NI |
+| RF-TAR-CALENDARIO-005 | Buscar no calendário | apps, tar | QRY-SearchCalendar | RNF-DESEMP-001 | ADR-0086 | a desenhar | NI |
+| RF-TAR-CALENDARIO-006 | Ver no calendário o que vem de outros módulos | apps, tar | QRY-ListCalendarEntries, QRY-GetWeeklyMenu, QRY-GetWorkoutPlan | RNF-PRIV-017, RNF-DESEMP-011 | ADR-0086, ADR-0042 | a desenhar | NI |
+| RF-TAR-CALENDARIO-007 | O calendário do dependente com conta | apps, tar | QRY-ListCalendarEntries | RNF-PRIV-003, RNF-CQRS-SEG-001 | ADR-0015, ADR-0086 | a desenhar | NI |
+
+#### Agendas externas (`agendas-externas`)
+
+| RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
+|---|---|---|---|---|---|---|---|
+| RF-TAR-AGENDA-001 | Conectar uma conta do Google | apps, tar | CMD-StartCalendarConnection, CMD-FinishCalendarConnection, EVT-CalendarAccountConnected | RNF-SEG-016, RNF-PRIV-018 | ADR-0088 | a desenhar | NI |
+| RF-TAR-AGENDA-002 | Assinar uma agenda por link | apps, tar | CMD-SubscribeCalendarLink, EVT-ExternalCalendarAdded | RNF-SEG-017, RNF-PRIV-018 | ADR-0088, ADR-0071 | a desenhar | NI |
+| RF-TAR-AGENDA-003 | Escolher agendas, donos e o que mostrar | apps, tar | CMD-UpdateExternalCalendar, QRY-ListCalendarConnections, EVT-ExternalCalendarUpdated | RNF-PRIV-018 | ADR-0088 | a desenhar | NI |
+| RF-TAR-AGENDA-004 | Manter as agendas atualizadas | apps, tar | CMD-RefreshExternalCalendar, QRY-ListCalendarConnections, EVT-ExternalCalendarSynced | RNF-DISP-011, RNF-DISP-005 | ADR-0088 | a desenhar | NI |
+| RF-TAR-AGENDA-005 | Avisar e reconectar quando a conexão cai | apps, tar | QRY-ListCalendarConnections, CMD-StartCalendarConnection, CMD-FinishCalendarConnection, EVT-CalendarConnectionBroken | RNF-DISP-011 | ADR-0088 | a desenhar | NI |
+| RF-TAR-AGENDA-006 | Desconectar uma agenda ou conta | apps, tar | CMD-DisconnectCalendarAccount, CMD-RemoveExternalCalendar, EVT-CalendarAccountDisconnected, EVT-ExternalCalendarRemoved | RNF-PRIV-018, RNF-PRIV-006 | ADR-0088 | a desenhar | NI |
+
+#### Lembretes (`lembretes`)
+
+| RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
+|---|---|---|---|---|---|---|---|
+| RF-TAR-LEMBRETE-001 | Ligar os lembretes no aparelho | and, ios, notif | CMD-RegisterDevice, CMD-UnregisterDevice, EVT-DeviceRegistered | RNF-PRIV-019, RNF-ANDROID-COMPAT-001 | ADR-0089 | a desenhar | NI |
+| RF-TAR-LEMBRETE-002 | Lembrar de uma tarefa doméstica com hora | apps, tar, notif | CMD-CreateChore, CMD-UpdateTask, EVT-ReminderScheduled, EVT-ReminderCancelled | RNF-DISP-010, RNF-I18N-011 | ADR-0089, ADR-0087 | a desenhar | NI |
+| RF-TAR-LEMBRETE-003 | Lembrar de um evento | apps, tar, notif | CMD-CreateEvent, CMD-UpdateEvent, EVT-ReminderScheduled, EVT-ReminderCancelled | RNF-DISP-010, RNF-I18N-011 | ADR-0089, ADR-0088 | a desenhar | NI |
+| RF-TAR-LEMBRETE-004 | Abrir o item pelo lembrete | and, ios, notif | QRY-GetTask, QRY-GetEvent | RNF-PRIV-019 | ADR-0089, ADR-0040 | a desenhar | NI |
+| RF-TAR-LEMBRETE-005 | Escolher quais lembretes receber | apps, notif | QRY-GetReminderPreferences, CMD-UpdateReminderPreferences | RNF-USAB-011 | ADR-0089, ADR-0070 | a desenhar | NI |
+
 ## 2. RNF de sistema → forma de verificação → ferramenta/pipeline
 
 Fonte das metas: [`02-requisitos-nao-funcionais/01-sistema`](../../02-requisitos-nao-funcionais/01-sistema/README.md). Estágios do pipeline: **PR** (a cada pull request), **dev** (após deploy em `dev.my-family-pal.com`), **prod** (sintético/monitoramento contínuo), **agendado**, **release** (por versão de loja), **manual**. Ferramentas marcadas `(proposta)` ainda não foram decididas em ADR.
@@ -773,6 +873,14 @@ Fonte das metas: [`02-requisitos-nao-funcionais/01-sistema`](../../02-requisitos
 | RNF-I18N-010 | (HARD) URLs, slugs e âncoras em inglês; en-US sem prefixo, pt-BR sob `/pt-br/` com os mesmos slugs | Teste de rotas do app (ex.: `codigo/apps/landing-page/tests/prerender.test.tsx`); auditoria de requisitos | PR (Vitest do app) |
 | RNF-CUSTOS-009/010 | Orçamento `dev` US$ 20 e `prod` US$ 50; custos fixos aceitos listados | Budgets e lista de fixos em IaC | `cdk synth`/`cdk-nag` em PR; revisão mensal |
 | RNF-CUSTOS-011 | Dashboard de custos | Painel versionado em IaC (camada 1) e visão do backoffice (camada 2) | Snapshot de IaC em PR; revisão mensal ([`07-devops/operacao`](../../07-devops/operacao/README.md)) |
+| RNF-DESEMP-010/011 | Quadro e calendário <= 400 ms p95; marcação em <= 60 s nos outros aparelhos | Teste de carga e com dois clientes | k6 e teste de integração em dev |
+| RNF-DISP-010 | Lembrete em até 60 s, sem repetir | Métrica própria e lembrete sintético | Alarme em IaC; sintético em dev |
+| RNF-DISP-011 | Agendas de fora atualizadas e isoladas | Agenda de prova e provedor fora do ar | Integração em dev; Vitest no PR |
+| RNF-I18N-011 | Dia certo em qualquer fuso | Testes por exemplos e propriedades | Vitest no PR |
+| RNF-PRIV-018/019 | Conteúdo mínimo de agendas de fora e de notificações | Teste do que é gravado, apagado e enviado | Vitest no PR; inspeção em aparelho antes da loja |
+| RNF-SEG-016/017 | Credenciais cifradas; busca de link sem alcançar a rede interna | Teste de contrato, varredura de log, endereços proibidos | Vitest no PR; varredura agendada |
+| RNF-CUSTOS-012 | Custo por família dentro da estimativa | Medição por tag com carga simulada | Revisão mensal |
+| RNF-USAB-014 | Marcar em um toque, acessível | Teste de interface e de acessibilidade | Testes de componente; auditoria manual |
 
 RNF por componente (`02-por-componente/`) seguem as mesmas ferramentas por tipo de componente; ver [`estrategia-de-testes`](../estrategia-de-testes/README.md) e, para o assistente, [`avaliacao-do-assistente`](../avaliacao-do-assistente/README.md).
 

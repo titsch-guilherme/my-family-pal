@@ -305,7 +305,7 @@
     <string name="foods_menu_meals">Usar ao gerar o cardápio</string>
     <string name="foods_menu_meals_none">Não usado</string>
     <string name="foods_menu_meals_title">Usar no cardápio</string>
-    <string name="foods_menu_meals_hint">O cardápio pode sugerir o %1$s nas refeições marcadas, na medida padrão. Sem nenhuma marcada, ele só entra pelo diário.</string>
+    <string name="foods_menu_meals_hint">O cardápio pode sugerir %1$s nas refeições marcadas, na medida padrão. Sem nenhuma marcada, ele só entra pelo diário.</string>
     <string name="foods_menu_meals_saved">Refeições do cardápio salvas.</string>
     <string name="foods_edit_food">Editar alimento</string>
     <string name="foods_diet_badge_vegan">Vegano</string>

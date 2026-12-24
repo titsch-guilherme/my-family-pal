@@ -22,7 +22,7 @@ class RfAliAlimento019Test : FoodsScreenTest() {
         assertEquals(MfpRoute.FoodMenuMeals(cheeseBread), s.world.navigator.routes.last())
         s.menuMeals(cheeseBread)
         s.exists("Usar no cardápio")
-        s.exists("O cardápio pode sugerir o Pão de queijo da vó nas refeições marcadas", substring = true)
+        s.exists("O cardápio pode sugerir Pão de queijo da vó nas refeições marcadas", substring = true)
         s.click("Café da manhã")
         s.click("Lanches")
         s.click("Salvar")

@@ -17,6 +17,7 @@ import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.performScrollTo
 import com.myfamilypal.core.designsystem.theme.MfpTheme
+import com.myfamilypal.core.navigation.CreatedFood
 import com.myfamilypal.core.navigation.LocalMfpNavigator
 import com.myfamilypal.core.navigation.MfpNavigator
 import com.myfamilypal.core.navigation.MfpRoute
@@ -115,6 +116,7 @@ class FoodsWorld(persona: FakePersona = FakePersona.Adult, service: (FoodsGatewa
     var now = FAKE_DIARY_NOW
     val diary = DiaryUseCases(answers) { now }
     val changes = FoodsChanges()
+    val createdFood = CreatedFood()
     val navigator = RecordingNavigator()
     val reader = FakeBarcodeReader()
 
@@ -143,7 +145,8 @@ class FoodsScreens(
 
     fun list() = FoodsListViewModel(world.useCases, world.changes).also { vm -> show { FoodsRoute(vm) } }
     fun detail(id: String) = FoodDetailViewModel(world.diary, world.useCases, world.changes).also { vm -> show { FoodDetailRoute(id, vm) } }
-    fun form(id: String? = null, barcode: String? = null) = FoodFormViewModel(world.useCases, world.changes).also { vm -> show { FoodFormRoute(id, vm, barcode) } }
+    fun form(id: String? = null, barcode: String? = null, forRecipe: Boolean = false) =
+        FoodFormViewModel(world.useCases, world.changes, world.createdFood).also { vm -> show { FoodFormRoute(id, vm, barcode, forRecipe) } }
     fun measures(id: String) = FamilyFoodViewModel(world.useCases, world.changes).also { vm -> show { FoodMeasuresRoute(id, vm) } }
     fun allergens(id: String) = FamilyFoodViewModel(world.useCases, world.changes).also { vm -> show { FoodAllergensRoute(id, vm) } }
     fun menuMeals(id: String) = FamilyFoodViewModel(world.useCases, world.changes).also { vm -> show { FoodMenuMealsRoute(id, vm) } }

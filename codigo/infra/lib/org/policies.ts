@@ -31,6 +31,12 @@ export const GLOBAL_ACTIONS = [
   'user-subscriptions:*', 'waf:*', 'wafv2:*', 'waf-regional:*', 'wellarchitected:*',
 ];
 
+/**
+ * Text filter of Amazon Bedrock Guardrails. Its cross-Region profile also spreads the requests, and its requests do not
+ * carry the profile the way the ones of a model do.
+ */
+const TEXT_FILTER = 'bedrock:ApplyGuardrail';
+
 const statement = (sid: string, body: Record<string, unknown>) => ({ Sid: sid, Effect: 'Deny', ...body });
 const doc = (...statements: Record<string, unknown>[]) => ({ Version: '2012-10-17', Statement: statements });
 
@@ -63,12 +69,22 @@ export const guardrailPolicies = (config: OrgConfig): GuardrailPolicy[] => [
   {
     key: 'region-allowlist',
     type: 'SERVICE_CONTROL_POLICY',
-    description: `Only ${config.guardrails.allowedRegions.join(', ')} (ADR-0002); global services are exempt.`,
+    description: `Only ${config.guardrails.allowedRegions.join(', ')} (ADR-0002); global services and calls to a model through a US profile are exempt.`,
     content: doc(
+      // The key of the profile only exists in the check of each destination region of a call made in an allowed one, so
+      // nobody starts a call in another region (DEC-1004).
       statement('DenyOtherRegions', {
-        NotAction: GLOBAL_ACTIONS,
+        NotAction: [...GLOBAL_ACTIONS, TEXT_FILTER],
         Resource: '*',
-        Condition: { StringNotEquals: { 'aws:RequestedRegion': [...config.guardrails.allowedRegions] } },
+        Condition: {
+          StringNotEquals: { 'aws:RequestedRegion': [...config.guardrails.allowedRegions] },
+          ArnNotLike: { 'bedrock:InferenceProfileArn': config.guardrails.allowedRegions.map((region) => `arn:aws:bedrock:${region}:*:inference-profile/us.*`) },
+        },
+      }),
+      statement('DenyModelsElsewhere', {
+        Action: ['bedrock:InvokeModel*', TEXT_FILTER],
+        Resource: '*',
+        Condition: { StringNotEquals: { 'aws:RequestedRegion': [...config.guardrails.modelRegions] } },
       }),
     ),
   },

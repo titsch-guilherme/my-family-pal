@@ -263,8 +263,10 @@ internal fun PickerField(label: String, value: String, options: List<Pair<String
         MfpField(label = label, value = shown, onValueChange = {}, readOnly = true, trailing = {
             androidx.compose.material3.Icon(MfpIcons.ChevronRight, contentDescription = null, tint = MfpTheme.colors.textSecondary)
         })
-        // Covers the field so a tap opens the options (the field itself is read-only).
-        Box(Modifier.matchParentSize().clickable(interactionSource = null, indication = null, role = Role.DropdownList) { if (onOpen != null) onOpen() else open = true })
+        // Covers the field so a tap opens the options (the field itself is read-only); it hides the field from the
+        // screen reader, so it says the name and the value itself.
+        Box(Modifier.matchParentSize().clickable(interactionSource = null, indication = null, role = Role.DropdownList) { if (onOpen != null) onOpen() else open = true }
+            .semantics { contentDescription = if (shown.isEmpty()) label else "$label: $shown" })
     }
     if (open) {
         MfpSheet(onDismiss = { open = false }, title = label, closeLabel = stringResource(R.string.common_close)) {

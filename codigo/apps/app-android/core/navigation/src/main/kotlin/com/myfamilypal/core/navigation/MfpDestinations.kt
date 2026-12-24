@@ -46,7 +46,7 @@ enum class MfpDestination {
         /** Destino dono de uma rota; `null` nos fluxos de entrada e no convite. Perfil, conta e preferências ficam em Família (APP-P-06). */
         fun of(route: NavKey?): MfpDestination? = when (route) {
             MfpRoute.Home -> Home
-            MfpRoute.Menu, is MfpRoute.MenuMeal, MfpRoute.MenuToday, is MfpRoute.Recipes, is MfpRoute.RecipeDetail, MfpRoute.RecipeCreate, is MfpRoute.RecipeEdit, MfpRoute.Foods, MfpRoute.FoodCreate, is MfpRoute.FoodCreateWithCode, is MfpRoute.FoodDetail, is MfpRoute.FoodEdit, is MfpRoute.FoodMeasures, is MfpRoute.FoodAllergens, is MfpRoute.FoodMenuMeals,
+            MfpRoute.Menu, is MfpRoute.MenuMeal, MfpRoute.MenuToday, is MfpRoute.Recipes, is MfpRoute.RecipeDetail, MfpRoute.RecipeCreate, is MfpRoute.RecipeEdit, MfpRoute.Foods, MfpRoute.FoodCreate, MfpRoute.FoodCreateForRecipe, is MfpRoute.FoodCreateWithCode, is MfpRoute.FoodDetail, is MfpRoute.FoodEdit, is MfpRoute.FoodMeasures, is MfpRoute.FoodAllergens, is MfpRoute.FoodMenuMeals,
             is MfpRoute.Diary, is MfpRoute.DiaryAdd, is MfpRoute.DiaryMeal, is MfpRoute.DiaryNutrients, is MfpRoute.MacroTargets, is MfpRoute.MacroTargetsEdit,
             is MfpRoute.MacroTargetsHistory, is MfpRoute.Restrictions, is MfpRoute.RestrictionsDiet, is MfpRoute.RestrictionsAllergies -> Nutrition
             MfpRoute.Workouts, MfpRoute.Goals, MfpRoute.Measurements, is MfpRoute.ExerciseLibrary, is MfpRoute.ExerciseDetail,

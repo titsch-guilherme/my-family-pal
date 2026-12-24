@@ -1,5 +1,6 @@
 package com.myfamilypal.feature.foods.di
 
+import com.myfamilypal.core.navigation.CreatedFood
 import com.myfamilypal.core.navigation.MfpRoute
 import com.myfamilypal.core.navigation.NavEntryInstaller
 import com.myfamilypal.feature.foods.adapters.inbound.FoodAllergensRoute
@@ -41,6 +42,10 @@ object FoodsModule {
 
     @Provides
     @Singleton
+    fun provideCreatedFood() = CreatedFood()
+
+    @Provides
+    @Singleton
     fun provideDiaryUseCases(gateway: FoodsGateway, clock: FoodsClock) = DiaryUseCases(gateway, clock)
 
     @Provides
@@ -49,6 +54,7 @@ object FoodsModule {
         scope.entry<MfpRoute.Foods> { FoodsRoute() }
         scope.entry<MfpRoute.FoodDetail> { FoodDetailRoute(it.foodId) }
         scope.entry<MfpRoute.FoodCreate> { FoodFormRoute(null) }
+        scope.entry<MfpRoute.FoodCreateForRecipe> { FoodFormRoute(null, forRecipe = true) }
         scope.entry<MfpRoute.FoodCreateWithCode> { FoodFormRoute(null, barcode = it.barcode) }
         scope.entry<MfpRoute.FoodEdit> { FoodFormRoute(it.foodId) }
         scope.entry<MfpRoute.FoodMeasures> { FoodMeasuresRoute(it.foodId) }

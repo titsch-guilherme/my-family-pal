@@ -722,6 +722,7 @@
         "android:goals",
         "ios:goals",
         "web:goals",
+        "web:assistant",
         "ios:foods",
         "ios:menu"
       ],
@@ -1739,7 +1740,8 @@
       "destinos": [
         "android:family",
         "ios:family",
-        "web:family"
+        "web:family",
+        "web:assistant"
       ]
     },
     "family.renameTitle": {
@@ -2763,7 +2765,8 @@
       "destinos": [
         "android:family",
         "ios:family",
-        "web:family"
+        "web:family",
+        "web:assistant"
       ]
     },
     "adult.editNameHelp": {
@@ -2817,7 +2820,8 @@
       "destinos": [
         "android:family",
         "ios:family",
-        "web:family"
+        "web:family",
+        "web:assistant"
       ]
     },
     "adult.deleteAccount": {
@@ -2838,7 +2842,8 @@
       "destinos": [
         "android:family",
         "ios:family",
-        "web:family"
+        "web:family",
+        "web:assistant"
       ]
     },
     "adult.promoteBody": {
@@ -2862,7 +2867,8 @@
       "destinos": [
         "android:family",
         "ios:family",
-        "web:family"
+        "web:family",
+        "web:assistant"
       ]
     },
     "adult.demoteBody": {
@@ -2892,7 +2898,8 @@
       "destinos": [
         "android:family",
         "ios:family",
-        "web:family"
+        "web:family",
+        "web:assistant"
       ]
     },
     "adult.demoteSelfBody": {
@@ -2954,7 +2961,8 @@
       "destinos": [
         "android:family",
         "ios:family",
-        "web:family"
+        "web:family",
+        "web:assistant"
       ]
     },
     "adult.leaveItems": {
@@ -3804,7 +3812,8 @@
       "destinos": [
         "android:family",
         "ios:family",
-        "web:family"
+        "web:family",
+        "web:assistant"
       ]
     },
     "dependent.unlinkBody": {
@@ -3828,7 +3837,8 @@
       "destinos": [
         "android:family",
         "ios:family",
-        "web:family"
+        "web:family",
+        "web:assistant"
       ]
     },
     "dependent.convertItems": {
@@ -3857,7 +3867,8 @@
       "destinos": [
         "android:family",
         "ios:family",
-        "web:family"
+        "web:family",
+        "web:assistant"
       ]
     },
     "dependent.removeTitle": {
@@ -3869,7 +3880,8 @@
       "destinos": [
         "android:family",
         "ios:family",
-        "web:family"
+        "web:family",
+        "web:assistant"
       ]
     },
     "dependent.removeItems": {
@@ -3898,7 +3910,8 @@
       "destinos": [
         "android:family",
         "ios:family",
-        "web:family"
+        "web:family",
+        "web:assistant"
       ]
     },
     "dependent.removed": {
@@ -5465,7 +5478,8 @@
         "web:recipes",
         "android:menu",
         "ios:menu",
-        "web:menu"
+        "web:menu",
+        "web:assistant"
       ]
     },
     "nutrition.undo": {
@@ -8941,7 +8955,7 @@
     },
     "foods.menuMealsHint": {
       "en-US": "The menu can suggest {name} in the marked meals, in the default measure. With none marked, it only goes in through the diary.",
-      "pt-BR": "O cardápio pode sugerir o {name} nas refeições marcadas, na medida padrão. Sem nenhuma marcada, ele só entra pelo diário.",
+      "pt-BR": "O cardápio pode sugerir {name} nas refeições marcadas, na medida padrão. Sem nenhuma marcada, ele só entra pelo diário.",
       "parametros": [
         "name"
       ],
@@ -10003,6 +10017,22 @@
       "destinos": [
         "android:assistant",
         "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.said.you": {
+      "en-US": "You said",
+      "pt-BR": "Você disse",
+      "nota": "Só para leitor de tela: quem disse a mensagem (ChatBubble, Acessibilidade).",
+      "destinos": [
+        "web:assistant"
+      ]
+    },
+    "assistant.said.assistant": {
+      "en-US": "Assistant said",
+      "pt-BR": "Assistente disse",
+      "nota": "Só para leitor de tela: quem disse a mensagem (ChatBubble, Acessibilidade).",
+      "destinos": [
         "web:assistant"
       ]
     },
@@ -14481,6 +14511,41 @@
       ],
       "nota": "Alimento no cardápio: uma porção é a medida padrão dele (\"1 xícara por porção · 90 kcal\"; RF-ALI-ALIMENTO-019 C03). Android e iPhone entram no PR de cada plataforma."
     },
+    "menu.closeWarning": {
+      "en-US": "Close warning",
+      "pt-BR": "Fechar aviso",
+      "destinos": [
+        "web:menu"
+      ],
+      "nota": "Avisos do cardápio que se fecham e se empilham (RF-ALI-CARDAPIO-009, RN-ALI-CARDAPIO-015, componente BannerStack). Android e iPhone entram no PR de cada plataforma."
+    },
+    "menu.moreWarnings": {
+      "en-US": "{count} more warnings",
+      "pt-BR": "Mais {count} avisos",
+      "parametros": [
+        "count"
+      ],
+      "destinos": [
+        "web:menu"
+      ],
+      "nota": "Avisos do cardápio que se fecham e se empilham (RF-ALI-CARDAPIO-009, RN-ALI-CARDAPIO-015, componente BannerStack). Android e iPhone entram no PR de cada plataforma."
+    },
+    "menu.oneMoreWarning": {
+      "en-US": "1 more warning",
+      "pt-BR": "Mais 1 aviso",
+      "destinos": [
+        "web:menu"
+      ],
+      "nota": "Avisos do cardápio que se fecham e se empilham (RF-ALI-CARDAPIO-009, RN-ALI-CARDAPIO-015, componente BannerStack). Android e iPhone entram no PR de cada plataforma."
+    },
+    "menu.fewerWarnings": {
+      "en-US": "Show less",
+      "pt-BR": "Mostrar menos",
+      "destinos": [
+        "web:menu"
+      ],
+      "nota": "Avisos do cardápio que se fecham e se empilham (RF-ALI-CARDAPIO-009, RN-ALI-CARDAPIO-015, componente BannerStack). Android e iPhone entram no PR de cada plataforma."
+    },
     "menu.servingChip": {
       "en-US": "{name}, {count} {unit}",
       "pt-BR": "{name}, {count} {unit}",
@@ -14658,7 +14723,8 @@
       "destinos": [
         "android:family",
         "ios:family",
-        "web:family"
+        "web:family",
+        "web:assistant"
       ]
     },
     "family.metaMemberGuardian": {
@@ -17201,7 +17267,8 @@
       "destinos": [
         "android:workouts",
         "ios:workouts",
-        "web:workouts"
+        "web:workouts",
+        "web:assistant"
       ],
       "nota": "Título da confirmação simples de excluir treino (RF-SAU-TREINO-005); o corpo é workouts.deleteWorkoutBody."
     },

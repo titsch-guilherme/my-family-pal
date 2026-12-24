@@ -9,6 +9,7 @@ import com.myfamilypal.feature.menu.domain.Macros
 import com.myfamilypal.feature.menu.domain.Meal
 import com.myfamilypal.feature.menu.domain.Member
 import com.myfamilypal.feature.menu.domain.MenuWarning
+import java.math.RoundingMode
 import java.text.NumberFormat
 import java.time.LocalDate
 import java.time.format.TextStyle
@@ -27,6 +28,7 @@ internal object MenuFormat {
     fun num(value: Double, digits: Int = 2): String = NumberFormat.getNumberInstance(locale()).apply {
         maximumFractionDigits = digits
         minimumFractionDigits = 0
+        roundingMode = RoundingMode.HALF_UP // as the web-app and the service; Java's default goes to the even neighbor
     }.format(value)
 
     fun kcal(value: Double) = num(value.roundToInt().toDouble(), 0)
