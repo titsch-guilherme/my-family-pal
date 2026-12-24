@@ -1,4 +1,4 @@
-// What the assistant does with the progress of module 03: the cases its requirements ask of the agent.
+// What the assistant does with the progress of module 03, with a fake service.
 import { beforeEach, describe, expect, it } from 'vitest';
 import { cardOf, makeChat, type Service } from '../chat.ts';
 import { ScriptedModel, call, say } from '../scripted-model.ts';
@@ -30,20 +30,20 @@ beforeEach(async () => {
 const where = { entryId: 'entry-7', measureId: 'body-weight', entryDate: '2026-12-07' };
 
 describe('progress, by the assistant', () => {
-  it('[RF-SAU-PROGRESSO-001] C01 Registro válido', async () => {
+  it('records an entry', async () => {
     model.add(call('record_progress', { measureId: 'body-weight', value: 82.4, date: TODAY }), say('Registrei.'));
     expect(cardOf((await chat.send('pesei 82,4 hoje')).events)).toMatchObject({ title: 'Peso', meta: '82,4 kg · Hoje' });
     expect(chat.commands()).toEqual([['RecordProgress', { familyId: 'fam-1', memberId: 'guilherme', measureId: 'body-weight', value: 82.4, date: TODAY }]]);
   });
 
-  it('[RF-SAU-PROGRESSO-003] C01 Correção', async () => {
+  it('corrects an entry', async () => {
     model.add(call('update_progress_entry', { ...where, value: 82.4 }), say('Corrigi.'));
     expect(cardOf((await chat.send('ontem era 82,4')).events)).toMatchObject({ title: 'Peso', meta: '82,4 kg · Ontem' });
     // What says where the entry is stays out of the command.
     expect(chat.commands()).toEqual([['UpdateProgressEntry', { familyId: 'fam-1', entryId: 'entry-7', value: 82.4 }]]);
   });
 
-  it('[RF-SAU-PROGRESSO-004] C01 Exclusão confirmada', async () => {
+  it('deletes an entry only after the touch', async () => {
     model.add(call('delete_progress_entry', where));
     const { pendingActionId } = cardOf((await chat.send('apaga o peso de ontem')).events);
     expect(chat.commands()).toEqual([]);
@@ -51,14 +51,14 @@ describe('progress, by the assistant', () => {
     expect(chat.commands()).toEqual([['DeleteProgressEntry', { familyId: 'fam-1', entryId: 'entry-7' }]]);
   });
 
-  it('[RF-SAU-PROGRESSO-005] C01 Registro só no histórico', async () => {
+  it('records a measure without a goal', async () => {
     model.add(call('record_progress', { measureId: 'circumference-neck', value: 38 }), say('Registrei.'));
     expect(cardOf((await chat.send('meu pescoço mede 38')).events)).toMatchObject({ title: 'Pescoço', meta: '38 cm · Hoje' });
     // No goal is needed, and none is made.
     expect(chat.commands().map(([query]) => query)).toEqual(['RecordProgress']);
   });
 
-  it('[RF-SAU-PROGRESSO-006] C01 Responsável registra', async () => {
+  it('records for a dependent, as who asked', async () => {
     model.add(call('record_progress', { memberId: 'lia', measureId: 'body-weight', value: 28 }), say('Registrei.'));
     expect(cardOf((await chat.send('a lia pesou 28')).events)).toMatchObject({ meta: '28 kg · Hoje', target: { displayName: 'Lia' } });
     expect(chat.commands()).toMatchObject([['RecordProgress', { memberId: 'lia', value: 28 }]]);

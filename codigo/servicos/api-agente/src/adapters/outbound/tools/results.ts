@@ -45,7 +45,7 @@ const recordProgress: DescribeDirect = async (args, context, read) => {
     record: recordedMeasure(measured, context),
     ...whose,
     result,
-    // A dependent records, but does not delete (RF-SAU-PROGRESSO-004).
+    // A dependent records, but does not delete.
     ...(context.member.role === 'dependent'
       ? {}
       : { undo: (made) => ({ service: 'health', name: 'DeleteProgressEntry', body: { familyId: context.member.familyId, entryId: (made as { entryId: string }).entryId } }) }),
