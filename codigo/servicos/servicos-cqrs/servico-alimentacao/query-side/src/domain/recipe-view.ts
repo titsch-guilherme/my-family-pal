@@ -24,6 +24,7 @@ export interface RecipeRecord {
     readonly values: Macros;
     readonly nutrients: Readonly<Record<string, number>>;
     readonly allergens?: ReadonlyArray<string>;
+    readonly flexible?: boolean;
   }>;
   readonly perServing: Macros;
   readonly nutrientsPerServing: Readonly<Record<string, number>>;
@@ -58,7 +59,7 @@ export const recipeDetail = (r: RecipeRecord) => ({
   name: r.name,
   servings: r.servings,
   meals: [...r.meals],
-  ingredients: ingredientLines(r.ingredients),
+  ingredients: ingredientLines(r.ingredients).map((line, n) => ({ ...line, flexible: r.ingredients[n]!.flexible ?? false })),
   perServing: r.perServing,
   nutrientsPerServing: r.nutrientsPerServing,
   partialNutrients: [...r.partialNutrients],

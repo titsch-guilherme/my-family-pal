@@ -7,8 +7,8 @@ rf: RF-IA-LIMITES-015
 componente: api-agente
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/confirmacoes-e-limites/historias-de-usuario, 10-revisoes-de-requisitos/04-assistente-ia]
 afeta: [api-agente]
-base: 18c35d68634adf1c
-atualizado: 2026-12-23
+base: 1dcd409d1a631c35
+atualizado: 2026-12-24
 ---
 
 # RF-IA-LIMITES-015 · api-agente — Limite de tentativas por pedido
@@ -98,8 +98,8 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Sem repetição escondida` | `51cf466ec3351e11` |
 | Cenário | `Tentar de novo é um pedido novo` | `dc81b514f365b5f3` |
 | RN | `RN-IA-LIMITES-018` | `0a351f6f3391fd71` |
-| Contrato | `codigo/contratos/agent/commands/SendMessage.v1.json` | `e8af92d60ec628d3` |
-| Contrato | `codigo/contratos/agent/queries/GetConversation.v1.json` | `6081e6d66b13e00f` |
+| Contrato | `codigo/contratos/agent/commands/SendMessage.v1.json` | `669d94faef930cf4` |
+| Contrato | `codigo/contratos/agent/queries/GetConversation.v1.json` | `7a7d205e10a6f4ef` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -115,3 +115,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-13 | criada | gerada a partir do RF aprovado |
 | 2026-12-14 | base alterada | Contrato `codigo/contratos/agent/commands/SendMessage.v1.json` (2a13c608→e8af92d6); Contrato `codigo/contratos/agent/queries/GetConversation.v1.json` (70963a04→6081e6d6) |
 | 2026-12-23 | status a fazer → em implementação | Implementar o módulo do assistente |
+| 2026-12-24 | base alterada; status em implementação → a atualizar | Contrato `codigo/contratos/agent/commands/SendMessage.v1.json` (e8af92d6→669d94fa); Contrato `codigo/contratos/agent/queries/GetConversation.v1.json` (6081e6d6→7a7d205e) |
+| 2026-12-24 | status a atualizar → em implementação |  |

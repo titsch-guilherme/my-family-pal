@@ -4580,6 +4580,20 @@
           "revisor": "Guilherme",
           "decisao": "aprovado",
           "classe": "mecanica",
+          "regra": "DEC-054: vale o RF aprovado; só o destino dos textos mudou",
+          "divergencias": [
+            "DIV-1533"
+          ],
+          "hash": "0ec40a8f51285dab",
+          "hash_anterior": "16a93c026bce439b",
+          "feedback": "correção mecânica (DEC-054: vale o RF aprovado; só o destino dos textos mudou); DIV-1533"
+        },
+        {
+          "rodada": "2026-12-24-r35",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
           "regra": "DEC-054: correção mecânica sem mudança de conteúdo aprovado",
           "divergencias": [
             "DIV-1210"

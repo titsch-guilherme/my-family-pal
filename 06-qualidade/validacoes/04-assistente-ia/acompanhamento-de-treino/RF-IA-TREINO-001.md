@@ -68,12 +68,14 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C02 Treino de hoje com botão | agente | — | N/A — a história só pede teste nos apps | — | — | — |
 | C02 Treino de hoje com botão | and |  |  |  |  |  |
 | C02 Treino de hoje com botão | ios |  |  |  |  |  |
-| C02 Treino de hoje com botão | web |  |  |  |  |  |
+| C02 Treino de hoje com botão | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/treino.test.tsx` | Local (Vitest) | E2 | passou |
+| C02 Treino de hoje com botão | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (Chromium) | E2 | passou |
 | C03 Sessão já em andamento | sau | — | N/A — a história só pede teste nos apps | — | — | — |
 | C03 Sessão já em andamento | agente | — | N/A — a história só pede teste nos apps | — | — | — |
 | C03 Sessão já em andamento | and |  |  |  |  |  |
 | C03 Sessão já em andamento | ios |  |  |  |  |  |
-| C03 Sessão já em andamento | web |  |  |  |  |  |
+| C03 Sessão já em andamento | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/treino.test.tsx` | Local (Vitest) | E2 | passou |
+| C03 Sessão já em andamento | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (Chromium) | E2 | passou |
 | C04 Sem plano ativo | sau | — | N/A — comportamento do modelo, observado em uso (ADR-0053) | — | — | — |
 | C04 Sem plano ativo | agente | — | N/A — comportamento do modelo, observado em uso (ADR-0053) | — | — | — |
 | C04 Sem plano ativo | and | — | N/A — comportamento do modelo, observado em uso (ADR-0053) | — | — | — |
@@ -83,7 +85,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C05 Sair do modo | agente | — | N/A — a história só pede teste nos apps | — | — | — |
 | C05 Sair do modo | and |  |  |  |  |  |
 | C05 Sair do modo | ios |  |  |  |  |  |
-| C05 Sair do modo | web |  |  |  |  |  |
+| C05 Sair do modo | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/treino.test.tsx` | Local (Vitest) | E2 | passou |
+| C05 Sair do modo | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (Chromium) | E2 | passou |
 | C06 Só a pedido | sau | — | N/A — comportamento do modelo, observado em uso (ADR-0053) | — | — | — |
 | C06 Só a pedido | agente | — | N/A — comportamento do modelo, observado em uso (ADR-0053) | — | — | — |
 | C06 Só a pedido | and | — | N/A — comportamento do modelo, observado em uso (ADR-0053) | — | — | — |
@@ -97,6 +100,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
 | E1 | 2026-12-24 | `f6665a10` | Local Linux (nuvem): Vitest do `api-agente` com o `servico-saude` real em memória | passou | PR titsch-guilherme/my-family-pal#509 |
+| E2 | 2026-12-24 | `c1aa1aaa` | Local Linux (nuvem): Vitest (web-app: assistant 156, ui-web 126) e capturas no Chromium | passou | PR titsch-guilherme/my-family-pal#520; anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/` |
 
 ## 3. RNF verificados junto
 
