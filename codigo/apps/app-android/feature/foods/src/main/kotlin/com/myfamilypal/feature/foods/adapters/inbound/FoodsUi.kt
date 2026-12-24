@@ -218,13 +218,14 @@ internal fun noticeText(context: android.content.Context, notice: FoodsNotice): 
     FoodsNotice.Deleted -> context.getString(R.string.foods_deleted)
     FoodsNotice.MeasureAdded -> context.getString(R.string.foods_measure_added)
     FoodsNotice.AllergensSaved -> context.getString(R.string.foods_allergens_saved)
+    FoodsNotice.MenuMealsSaved -> context.getString(R.string.foods_menu_meals_saved)
     FoodsNotice.ItemRemoved -> context.getString(R.string.diary_item_removed)
     FoodsNotice.EntryRestored -> context.getString(R.string.diary_entry_restored)
     is FoodsNotice.PlannedLogged -> context.getString(
         R.string.diary_planned_logged,
         DiaryFormat.mealName(context.resources, notice.meal),
         notice.recipeName,
-        DiaryFormat.plannedPortion(context.resources, notice.portion),
+        DiaryFormat.plannedPortion(context.resources, notice.portion, notice.serving),
     )
     FoodsNotice.TargetsSaved -> context.getString(R.string.targets_saved)
     FoodsNotice.TargetsRemoved -> context.getString(R.string.targets_removed)
