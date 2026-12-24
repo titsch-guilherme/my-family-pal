@@ -10,13 +10,9 @@ import { MINUTE, REASON, makeSide } from './helpers.ts';
 
 interface Family { readonly familyId: string }
 
-/** Every command with a reason takes two steps today; this one stands for a contract that takes one. */
+/** No contract in one step asks for a reason today, so this one is a real contract without its second step. */
 const { dryRun: _dryRun, confirmationId: _confirmationId, ...oneStepProperties } = AdminRevealSensitiveData.properties;
-const oneStep = {
-  ...AdminRevealSensitiveData,
-  'x-admin': { ...AdminRevealSensitiveData['x-admin'], confirmation: 'none' },
-  properties: oneStepProperties,
-};
+const ONE_STEP = { ...AdminRevealSensitiveData, properties: oneStepProperties, 'x-admin': { ...AdminRevealSensitiveData['x-admin'], confirmation: 'none' } };
 
 const makeCommands = () => {
   const side = makeSide('command');
@@ -36,7 +32,7 @@ const makeCommands = () => {
   const subject = ({ familyId }: Family) => ({ target: { type: 'family' as const, id: familyId }, familyId });
   side.admin.command(AdminBlockFamily, act('block'), subject);
   side.admin.command(AdminRemoveMember, act('remove'), subject);
-  side.admin.command(oneStep, reveal, subject);
+  side.admin.command(ONE_STEP, reveal, subject);
   /** Both steps, as the frontend does them. */
   const confirm = async (as: string, name: string, body: object) => {
     const preview = await side.command(as, name, { ...body, dryRun: true });
