@@ -29,7 +29,7 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Contrato | `codigo/contratos/health/queries/ListPersonalRecords.v1.json` | `d93e8e249e338abd` | E3 |
 | Contrato | `codigo/contratos/health/commands/UpdateWorkoutSession.v1.json` | `ed5380d6d5534519` | E3 |
 | Tela | `saude-e-exercicios/BibliotecaExercicios` | `74642d7f8267e7ab` | E3 |
-| Tela | `saude-e-exercicios/ResumoTreino` | `caf2074fbc05d718` | E3 |
+| Tela | `saude-e-exercicios/ResumoTreino` | `3cdc9d509be9fcc2` | E3 |
 | Componente | `ActionDock` | `d67f7589857e9fd0` | E3 |
 | Componente | `Badge` | `ee6d5a9ea892e214` | E2 |
 | Componente | `Banner` | `ccded58ba9b878c6` | E2 |
@@ -56,15 +56,15 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Recorde na sessão | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-exercicios.test.ts` | Local (Vitest) | E13 | passou |
+| C01 Recorde na sessão | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-exercicios.test.ts` | Local (Vitest) | E14 | passou |
 | C01 Recorde na sessão | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauExercicio006Test.kt` | Local (JVM, Gradle) | E12 | passou |
-| C01 Recorde na sessão | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-exercicio-006.test.tsx` | Local (Vitest) | E13 | passou |
-| C02 Lista de recordes | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-exercicios.test.ts` | Local (Vitest) | E13 | passou |
+| C01 Recorde na sessão | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-exercicio-006.test.tsx` | Local (Vitest) | E14 | passou |
+| C02 Lista de recordes | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-exercicios.test.ts` | Local (Vitest) | E14 | passou |
 | C02 Lista de recordes | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauExercicio006Test.kt` | Local (JVM, Gradle) | E12 | passou |
-| C02 Lista de recordes | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-exercicio-006.test.tsx` | Local (Vitest) | E13 | passou |
-| C03 Primeira vez não é recorde | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-exercicios.test.ts` | Local (Vitest) | E13 | passou |
+| C02 Lista de recordes | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-exercicio-006.test.tsx` | Local (Vitest) | E14 | passou |
+| C03 Primeira vez não é recorde | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-exercicios.test.ts` | Local (Vitest) | E14 | passou |
 | C03 Primeira vez não é recorde | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauExercicio006Test.kt` | Local (JVM, Gradle) | E12 | passou |
-| C03 Primeira vez não é recorde | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-exercicio-006.test.tsx` | Local (Vitest) | E13 | passou |
+| C03 Primeira vez não é recorde | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-exercicio-006.test.tsx` | Local (Vitest) | E14 | passou |
 | C01 Recorde na sessão | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExercicio006Tests.swift` | Local (swift test, macOS) | E3 | passou |
 | C02 Lista de recordes | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExercicio006Tests.swift` | Local (swift test, macOS) | E3 | passou |
 | C03 Primeira vez não é recorde | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExercicio006Tests.swift` | Local (swift test, macOS) | E3 | passou |
@@ -73,6 +73,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C03 Primeira vez não é recorde | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/ExerciseScreenTest.kt` | Local (JVM, Gradle) | E12 | passou |
 | C03 Primeira vez não é recorde | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionHistoryScreenTest.kt` | Local (JVM, Gradle) | E12 | passou |
 | C03 Primeira vez não é recorde | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/capturas/sessao/SessionScreenshotTest.kt` | Local (JVM, Gradle) | E12 | passou |
+| C01 Recorde na sessão | agente | unidade | `codigo/servicos/api-agente/tests/conversations/workout.test.ts` | Local (Vitest) | E14 | passou |
 
 ## 2. Execuções
 
@@ -93,6 +94,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E11 | 2026-12-17 | `5124bd9be` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#282 |
 | E12 | 2026-12-17 | `b78968cee` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#282 |
 | E13 | 2026-12-24 | `5ec42e8bb` | Local Linux (nuvem): Vitest (serviço: command-side 259, query-side 119; web-app: workouts 335, goals 116, ui-web 115), teclado e capturas no Chromium | passou | PR my-family-pal#516 |
+| E14 | 2026-12-24 | `e78e94d5b` | Local Linux (nuvem): Vitest (serviço: command-side 279, query-side 148; web-app: workouts 380, goals 119, ui-web 133; api-agente 606), teclado e 73 capturas no Chromium (as capturas em `f4604019a`, sem mudança no web depois) | passou | PR my-family-pal#516 |
 
 ## 3. RNF verificados junto
 
@@ -115,6 +117,9 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V8 | 2026-12-24 | só sau, web: Contrato `codigo/contratos/health/queries/ListPersonalRecords.v1.json` 8e39c5b8→d93e8e24; Contrato `codigo/contratos/health/commands/UpdateWorkoutSession.v1.json` c45b4434→ed5380d6; Tela `saude-e-exercicios/BibliotecaExercicios` 6186bb39→74642d7f; Tela `saude-e-exercicios/ResumoTreino` 2da0fd57→caf2074f; Componente `ActionDock` falta em ios; Componente `Card` b0220584→45548f54; Componente `Chip` e8dd6477→7b4bc821; Componente `NavigationRail` falta em ios; Componente `Sheet` falta em ios; Componente `Snackbar` 40edabe7→4043294f; Componente `StepProgress` falta em ios | C01, C02, C03 | — | E13 |
 | V9 | 2026-12-24 | só and: Contrato `codigo/contratos/health/queries/ListPersonalRecords.v1.json` falta em and, ios; Contrato `codigo/contratos/health/commands/UpdateWorkoutSession.v1.json` falta em and, ios; Tela `saude-e-exercicios/BibliotecaExercicios` falta em and, ios; Tela `saude-e-exercicios/ResumoTreino` falta em and, ios; Componente `ActionDock` falta em ios; Componente `Card` falta em and, ios; Componente `Chip` falta em and, ios; Componente `NavigationRail` falta em ios; Componente `Sheet` falta em ios; Componente `Snackbar` falta em and, ios; Componente `StepProgress` falta em ios | — | C01: o cenário não mudou, e o código deste app também não, o contrato só ganha um campo opcional e um máximo maior, e o relógio da série entra com o PR da plataforma; C02: o cenário não mudou, e o código deste app também não, o contrato só ganha um campo opcional e um máximo maior, e o relógio da série entra com o PR da plataforma; C03: o cenário não mudou, e o código deste app também não, o contrato só ganha um campo opcional e um máximo maior, e o relógio da série entra com o PR da plataforma | E12 |
 | V10 | 2026-12-24 | só ios: Contrato `codigo/contratos/health/queries/ListPersonalRecords.v1.json` falta em ios; Contrato `codigo/contratos/health/commands/UpdateWorkoutSession.v1.json` falta em ios; Tela `saude-e-exercicios/BibliotecaExercicios` falta em ios; Tela `saude-e-exercicios/ResumoTreino` falta em ios; Componente `ActionDock` falta em ios; Componente `Card` falta em ios; Componente `Chip` falta em ios; Componente `NavigationRail` falta em ios; Componente `Sheet` falta em ios; Componente `Snackbar` falta em ios; Componente `StepProgress` falta em ios | — | C01: o cenário não mudou, e o código deste app também não, o contrato só ganha um campo opcional e um máximo maior, e o relógio da série entra com o PR da plataforma; C02: o cenário não mudou, e o código deste app também não, o contrato só ganha um campo opcional e um máximo maior, e o relógio da série entra com o PR da plataforma; C03: o cenário não mudou, e o código deste app também não, o contrato só ganha um campo opcional e um máximo maior, e o relógio da série entra com o PR da plataforma | E3 |
+| V11 | 2026-12-24 | só agente, sau, web: Tela `saude-e-exercicios/ResumoTreino` caf2074f→3cdc9d50 | C01, C02, C03 | — | E14 |
+| V12 | 2026-12-24 | só and: Tela `saude-e-exercicios/ResumoTreino` falta em and, ios | — | C01: o cenário não mudou, e o código deste app também não, o ResumoTreino só ganhou os estados do treino já salvo (RF-SAU-EXECUCAO-017) e as correções para o que os apps já fazem (DEC-1020); C02: o cenário não mudou, e o código deste app também não, o ResumoTreino só ganhou os estados do treino já salvo (RF-SAU-EXECUCAO-017) e as correções para o que os apps já fazem (DEC-1020); C03: o cenário não mudou, e o código deste app também não, o ResumoTreino só ganhou os estados do treino já salvo (RF-SAU-EXECUCAO-017) e as correções para o que os apps já fazem (DEC-1020) | E12 |
+| V13 | 2026-12-24 | só ios: Tela `saude-e-exercicios/ResumoTreino` falta em ios | — | C01: o cenário não mudou, e o código deste app também não, o ResumoTreino só ganhou os estados do treino já salvo (RF-SAU-EXECUCAO-017) e as correções para o que os apps já fazem (DEC-1020); C02: o cenário não mudou, e o código deste app também não, o ResumoTreino só ganhou os estados do treino já salvo (RF-SAU-EXECUCAO-017) e as correções para o que os apps já fazem (DEC-1020); C03: o cenário não mudou, e o código deste app também não, o ResumoTreino só ganhou os estados do treino já salvo (RF-SAU-EXECUCAO-017) e as correções para o que os apps já fazem (DEC-1020) | E3 |
 
 ## 5. Critérios retirados
 

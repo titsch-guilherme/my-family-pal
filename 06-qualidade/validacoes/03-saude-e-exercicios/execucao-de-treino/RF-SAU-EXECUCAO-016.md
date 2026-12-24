@@ -34,10 +34,10 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Cenário | `App fechado durante a contagem` | `b814e649f0bed49f` | E1 |
 | Cenário | `Leitor de tela` | `1c937066d61e7ffb` | E1 |
 | RN | `RN-SAU-EXECUCAO-017` | `a497252437f7464b` | E1 |
-| Contrato | `codigo/contratos/health/queries/GetExercise.v1.json` | `13623855f3ae3627` | E1 |
+| Contrato | `codigo/contratos/health/queries/GetExercise.v1.json` | `2a82bee5fd2ea246` | E2 |
 | Contrato | `codigo/contratos/health/commands/LogWorkoutSet.v1.json` | `5af23863735792b7` | E1 |
 | Contrato | `codigo/contratos/health/commands/UpdateWorkoutSessionDraft.v1.json` | `dd2b310f53b78514` | E1 |
-| Tela | `saude-e-exercicios/ExecucaoTreino` | `ab4aadcddc9dd541` | E1 |
+| Tela | `saude-e-exercicios/ExecucaoTreino` | `ba7ab227d7143ba1` | E2 |
 | Componente | `Banner` | `ccded58ba9b878c6` | E1 |
 | Componente | `Button` | `14619664fcc3d575` | E1 |
 | Componente | `Chip` | `7b4bc821aeb40fc0` | E1 |
@@ -59,46 +59,46 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
 | C01 Iniciar a contagem regressiva | sau | — | N/A — acontece no aparelho; a tabela de casos de teste não pede o serviço | — | — | — |
-| C01 Iniciar a contagem regressiva | web | unitário (domínio, sem tela) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-016-regras.test.ts` | Local (Vitest) | E1 | passou |
-| C01 Iniciar a contagem regressiva | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-016.test.tsx` | Local (Vitest) | E1 | passou |
-| C01 Iniciar a contagem regressiva | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (Chromium) | E1 | passou |
-| C02 Contagem chega ao fim | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao-contrato.test.ts` | Local (Vitest) | E1 | passou |
-| C02 Contagem chega ao fim | web | unitário (domínio, sem tela) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-016-regras.test.ts` | Local (Vitest) | E1 | passou |
-| C02 Contagem chega ao fim | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-016.test.tsx` | Local (Vitest) | E1 | passou |
-| C02 Contagem chega ao fim | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (Chromium) | E1 | passou |
-| C03 Parar antes do fim | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao-contrato.test.ts` | Local (Vitest) | E1 | passou |
-| C03 Parar antes do fim | web | unitário (domínio, sem tela) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-016-regras.test.ts` | Local (Vitest) | E1 | passou |
-| C03 Parar antes do fim | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-016.test.tsx` | Local (Vitest) | E1 | passou |
+| C01 Iniciar a contagem regressiva | web | unitário (domínio, sem tela) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-016-regras.test.ts` | Local (Vitest) | E2 | passou |
+| C01 Iniciar a contagem regressiva | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-016.test.tsx` | Local (Vitest) | E2 | passou |
+| C01 Iniciar a contagem regressiva | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (Chromium) | E2 | passou |
+| C02 Contagem chega ao fim | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao-contrato.test.ts` | Local (Vitest) | E2 | passou |
+| C02 Contagem chega ao fim | web | unitário (domínio, sem tela) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-016-regras.test.ts` | Local (Vitest) | E2 | passou |
+| C02 Contagem chega ao fim | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-016.test.tsx` | Local (Vitest) | E2 | passou |
+| C02 Contagem chega ao fim | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (Chromium) | E2 | passou |
+| C03 Parar antes do fim | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao-contrato.test.ts` | Local (Vitest) | E2 | passou |
+| C03 Parar antes do fim | web | unitário (domínio, sem tela) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-016-regras.test.ts` | Local (Vitest) | E2 | passou |
+| C03 Parar antes do fim | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-016.test.tsx` | Local (Vitest) | E2 | passou |
 | C04 Um lado de cada vez | sau | — | N/A — acontece no aparelho; a tabela de casos de teste não pede o serviço | — | — | — |
-| C04 Um lado de cada vez | web | unitário (domínio, sem tela) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-016-regras.test.ts` | Local (Vitest) | E1 | passou |
-| C04 Um lado de cada vez | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-016.test.tsx` | Local (Vitest) | E1 | passou |
-| C04 Um lado de cada vez | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (Chromium) | E1 | passou |
-| C05 Registrar com o cronômetro | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao-contrato.test.ts` | Local (Vitest) | E1 | passou |
-| C05 Registrar com o cronômetro | web | unitário (domínio, sem tela) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-016-regras.test.ts` | Local (Vitest) | E1 | passou |
-| C05 Registrar com o cronômetro | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-016.test.tsx` | Local (Vitest) | E1 | passou |
-| C05 Registrar com o cronômetro | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (Chromium) | E1 | passou |
+| C04 Um lado de cada vez | web | unitário (domínio, sem tela) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-016-regras.test.ts` | Local (Vitest) | E2 | passou |
+| C04 Um lado de cada vez | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-016.test.tsx` | Local (Vitest) | E2 | passou |
+| C04 Um lado de cada vez | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (Chromium) | E2 | passou |
+| C05 Registrar com o cronômetro | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao-contrato.test.ts` | Local (Vitest) | E2 | passou |
+| C05 Registrar com o cronômetro | web | unitário (domínio, sem tela) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-016-regras.test.ts` | Local (Vitest) | E2 | passou |
+| C05 Registrar com o cronômetro | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-016.test.tsx` | Local (Vitest) | E2 | passou |
+| C05 Registrar com o cronômetro | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (Chromium) | E2 | passou |
 | C06 Cronômetro passa do alvo | sau | — | N/A — acontece no aparelho; a tabela de casos de teste não pede o serviço | — | — | — |
-| C06 Cronômetro passa do alvo | web | unitário (domínio, sem tela) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-016-regras.test.ts` | Local (Vitest) | E1 | passou |
-| C06 Cronômetro passa do alvo | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-016.test.tsx` | Local (Vitest) | E1 | passou |
-| C06 Cronômetro passa do alvo | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (Chromium) | E1 | passou |
+| C06 Cronômetro passa do alvo | web | unitário (domínio, sem tela) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-016-regras.test.ts` | Local (Vitest) | E2 | passou |
+| C06 Cronômetro passa do alvo | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-016.test.tsx` | Local (Vitest) | E2 | passou |
+| C06 Cronômetro passa do alvo | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (Chromium) | E2 | passou |
 | C07 Pausar o relógio da série | sau | — | N/A — acontece no aparelho; a tabela de casos de teste não pede o serviço | — | — | — |
-| C07 Pausar o relógio da série | web | unitário (domínio, sem tela) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-016-regras.test.ts` | Local (Vitest) | E1 | passou |
-| C07 Pausar o relógio da série | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-016.test.tsx` | Local (Vitest) | E1 | passou |
-| C07 Pausar o relógio da série | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (Chromium) | E1 | passou |
+| C07 Pausar o relógio da série | web | unitário (domínio, sem tela) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-016-regras.test.ts` | Local (Vitest) | E2 | passou |
+| C07 Pausar o relógio da série | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-016.test.tsx` | Local (Vitest) | E2 | passou |
+| C07 Pausar o relógio da série | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (Chromium) | E2 | passou |
 | C08 Cancelar sem registrar | sau | — | N/A — acontece no aparelho; a tabela de casos de teste não pede o serviço | — | — | — |
-| C08 Cancelar sem registrar | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-016.test.tsx` | Local (Vitest) | E1 | passou |
-| C09 Digitar o tempo | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao-contrato.test.ts` | Local (Vitest) | E1 | passou |
-| C09 Digitar o tempo | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-016.test.tsx` | Local (Vitest) | E1 | passou |
-| C09 Digitar o tempo | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (Chromium) | E1 | passou |
+| C08 Cancelar sem registrar | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-016.test.tsx` | Local (Vitest) | E2 | passou |
+| C09 Digitar o tempo | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao-contrato.test.ts` | Local (Vitest) | E2 | passou |
+| C09 Digitar o tempo | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-016.test.tsx` | Local (Vitest) | E2 | passou |
+| C09 Digitar o tempo | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (Chromium) | E2 | passou |
 | C10 Um relógio de série por vez | sau | — | N/A — acontece no aparelho; a tabela de casos de teste não pede o serviço | — | — | — |
-| C10 Um relógio de série por vez | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-016.test.tsx` | Local (Vitest) | E1 | passou |
+| C10 Um relógio de série por vez | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-016.test.tsx` | Local (Vitest) | E2 | passou |
 | C11 Fora do app | sau | — | N/A — acontece no aparelho; a tabela de casos de teste não pede o serviço | — | — | — |
 | C11 Fora do app | web | — | N/A — aviso fora do app só no Android e no iOS; a tabela de casos de teste não pede o web | — | — | — |
 | C12 App fechado durante a contagem | sau | — | N/A — acontece no aparelho; a tabela de casos de teste não pede o serviço | — | — | — |
-| C12 App fechado durante a contagem | web | unitário (domínio, sem tela) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-016-regras.test.ts` | Local (Vitest) | E1 | passou |
-| C12 App fechado durante a contagem | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-016.test.tsx` | Local (Vitest) | E1 | passou |
+| C12 App fechado durante a contagem | web | unitário (domínio, sem tela) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-016-regras.test.ts` | Local (Vitest) | E2 | passou |
+| C12 App fechado durante a contagem | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-016.test.tsx` | Local (Vitest) | E2 | passou |
 | C13 Leitor de tela | sau | — | N/A — acontece no aparelho; a tabela de casos de teste não pede o serviço | — | — | — |
-| C13 Leitor de tela | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-016.test.tsx` | Local (Vitest) | E1 | passou |
+| C13 Leitor de tela | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-016.test.tsx` | Local (Vitest) | E2 | passou |
 
 ## 2. Execuções
 
@@ -107,6 +107,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
 | E1 | 2026-12-24 | `5ec42e8bb` | Local Linux (nuvem): Vitest (serviço: command-side 259, query-side 119; web-app: workouts 335, goals 116, ui-web 115), teclado e capturas no Chromium | passou | PR my-family-pal#516 |
+| E2 | 2026-12-24 | `e78e94d5b` | Local Linux (nuvem): Vitest (serviço: command-side 279, query-side 148; web-app: workouts 380, goals 119, ui-web 133; api-agente 606), teclado e 73 capturas no Chromium (as capturas em `f4604019a`, sem mudança no web depois) | passou | PR my-family-pal#516 |
 
 ## 3. RNF verificados junto
 
@@ -120,6 +121,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | Rodada | Data | Artefatos alterados | Critérios reexecutados | Sem impacto (motivo) | Execução |
 |---|---|---|---|---|---|
 | V1 | 2026-12-24 | validação inicial | C01, C02, C03, C04, C05, C06, C07, C08, C09, C10, C11, C12, C13 | — | E1 |
+| V2 | 2026-12-24 | só sau, web: Contrato `codigo/contratos/health/queries/GetExercise.v1.json` 13623855→2a82bee5; Tela `saude-e-exercicios/ExecucaoTreino` ab4aadcd→ba7ab227 | C01, C02, C03, C04, C05, C06, C07, C08, C09, C10, C11, C12, C13 | — | E2 |
 
 ## 5. Critérios retirados
 
