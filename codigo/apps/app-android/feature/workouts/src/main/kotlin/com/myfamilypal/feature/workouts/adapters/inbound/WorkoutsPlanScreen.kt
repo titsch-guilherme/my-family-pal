@@ -127,7 +127,7 @@ fun WorkoutsRoute(viewModel: WorkoutsPlanViewModel = hiltViewModel()) {
         viewModel.notice.collect { n ->
             when (n) {
                 is PlanNotice.Removed -> {
-                    val where = n.dayNumber?.let { res.getString(R.string.workouts_day_n, it) } ?: n.workoutName
+                    val where = n.dayNumber?.let { res.getString(R.string.workouts_day_n, it.toString()) } ?: n.workoutName
                     val r = snackbar.showSnackbar(MfpSnackbarVisuals(res.getString(R.string.workouts_removed, n.name, where), actionLabel = res.getString(R.string.common_undo)))
                     if (r == SnackbarResult.ActionPerformed) viewModel.undoRemove()
                 }

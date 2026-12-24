@@ -17,7 +17,7 @@ Requisito: [RF-BKO-MCP-006](../../../../01-requisitos-funcionais/05-backoffice/c
 
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
-| `mcp-backoffice` | [mcp-backoffice.md](mcp-backoffice.md) | a fazer | pronta |
+| `mcp-backoffice` | [mcp-backoffice.md](mcp-backoffice.md) | em implementação | pronta |
 | `web-admin-app` | [web-admin-app.md](web-admin-app.md) | a fazer | pronta |
 
 ## Contratos (costura entre componentes)

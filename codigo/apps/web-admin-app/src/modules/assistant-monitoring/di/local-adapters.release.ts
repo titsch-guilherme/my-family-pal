@@ -1,5 +1,10 @@
-// Release twin of `local-adapters.local.ts` (ADR-0067): what the production build of the assistant-monitoring module gets instead of
-// the fake. Same exports, no simulated code.
-import type { AssistantAuditGateway } from '../domain/assistant-activity.ts';
+// Release twin of `local-adapters.local.ts` (ADR-0067): the published builds only talk to the management API.
+import type { AssistantSettings } from '../domain/settings.ts';
+import type { UsageReport } from '../domain/usage.ts';
 
-export const localGateway: (() => AssistantAuditGateway) | undefined = undefined;
+export interface LocalAdapters {
+  usage(): UsageReport;
+  settings(): AssistantSettings;
+}
+
+export const useLocalAdapters = (): LocalAdapters | undefined => undefined;
