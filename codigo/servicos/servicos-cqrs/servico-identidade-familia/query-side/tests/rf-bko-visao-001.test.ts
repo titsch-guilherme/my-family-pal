@@ -24,7 +24,7 @@ const person = (n: number, over: Partial<UserView> = {}): UserView => ({
 });
 
 describe('[RF-BKO-VISAO-001] search of accounts', () => {
-  it('finds a person by the whole e-mail, with the family and the role', async () => {
+  it('C01 finds a person by the whole e-mail, with the family and the role', async () => {
     const { ids, search } = await setup();
     const { items } = await search({ term: ' Guilherme@Example.test ' });
     expect(items).toEqual([
@@ -44,7 +44,7 @@ describe('[RF-BKO-VISAO-001] search of accounts', () => {
     expect((await search({ term: 'guilherme@example' })).items).toEqual([]);
   });
 
-  it('finds people and families by part of the name, ignoring case and accents', async () => {
+  it('C02 finds people and families by part of the name, ignoring case and accents', async () => {
     const { search } = await setup();
     const { items } = await search({ term: 'GUILHÉRME' });
     expect(items.map((i) => i.kind).sort()).toEqual(['family', 'user']);
@@ -53,7 +53,7 @@ describe('[RF-BKO-VISAO-001] search of accounts', () => {
     expect((await search({ term: 'guilherme', kind: 'family' })).items).toHaveLength(1);
   });
 
-  it('finds by user, family and member id', async () => {
+  it('C03 finds by user, family and member id', async () => {
     const { ids, search } = await setup();
     expect((await search({ term: ids.familyId })).items).toMatchObject([{ kind: 'family', id: ids.familyId }]);
     expect((await search({ term: PEOPLE.marina.userId })).items).toMatchObject([{ kind: 'user', id: PEOPLE.marina.userId }]);
@@ -66,7 +66,7 @@ describe('[RF-BKO-VISAO-001] search of accounts', () => {
     await expect(search({ term: 'ana', cursor: 'nope' })).rejects.toMatchObject({ status: 400 });
   });
 
-  it('pages by 20, most recent first, and the cursor never carries the term', async () => {
+  it('C02 pages by 20, most recent first, and the cursor never carries the term', async () => {
     const users = Array.from({ length: 45 }, (_, n) => person(n));
     const search = createAdminSearch({ listAccounts: async () => ({ families: [], users, accesses: [] }) });
     const seen: string[] = [];
@@ -88,7 +88,7 @@ describe('[RF-BKO-VISAO-001] search of accounts', () => {
     expect((await search({ term: 'ana', status: 'active' })).items).toMatchObject([{ id: 'U-002' }]);
   });
 
-  it('answers in the shape of the contract', async () => {
+  it('C01 answers in the shape of the contract', async () => {
     const { search } = await setup();
     const validate = new Ajv2020({ strict: false, validateFormats: false }).compile(contract.properties.result);
     expect(validate(await search({ term: 'guilherme' })), JSON.stringify(validate.errors)).toBe(true);
