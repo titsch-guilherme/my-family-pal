@@ -55,7 +55,7 @@ export const listRecipes = async (store: WriteStore, familyId: string): Promise<
  * Foods of the ingredients: the family's copy, else the base item. A base item deactivated later stays valid in the
  * recipes that already use it (RN-ALI-RECEITA-005); a new ingredient must be active.
  */
-const loadFoods = async (deps: RecipeDeps, familyId: string, inputs: ReadonlyArray<IngredientInput>, existing: ReadonlySet<string>) => {
+export const loadFoods = async (deps: Pick<RecipeDeps, 'store' | 'baseCatalog'>, familyId: string, inputs: ReadonlyArray<IngredientInput>, existing: ReadonlySet<string>) => {
   const foods = new Map<string, IngredientFood>();
   for (const { foodId } of inputs) {
     const family = await deps.store.get<FamilyFood>(familyId, 'food', foodId);

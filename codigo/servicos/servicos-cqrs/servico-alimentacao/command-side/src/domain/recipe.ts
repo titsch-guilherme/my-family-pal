@@ -220,15 +220,18 @@ export function updateRecipe(recipe: Recipe, changes: RecipeChanges, foods: Read
 
 /** RN-ALI-RECEITA-005: a food of the family changed; the recipes that use it are recomputed. */
 export function recomputeWithFood(recipe: Recipe, food: IngredientFood, others: ReadonlyMap<string, IngredientFood>, now: Date): Recipe {
-  const foods = new Map(others);
-  foods.set(food.foodId, food);
+  return recomputeWithFoods(recipe, new Map([...others, [food.foodId, food]]), now);
+}
+
+/** `foods` holds the food of every ingredient, as it is now. */
+export function recomputeWithFoods(recipe: Recipe, foods: ReadonlyMap<string, IngredientFood>, now: Date): Recipe {
   // A measure the food no longer has keeps the amount it stood for, in grams or milliliters.
-  const measures = new Set(foodBasis(food).measures.map((m) => m.measureId));
-  const ingredients = recipe.ingredients.map(({ foodId, measureId, quantity, baseAmount, baseUnit }) =>
-    foodId === food.foodId && !measures.has(measureId)
+  const ingredients = recipe.ingredients.map(({ foodId, measureId, quantity, baseAmount, baseUnit }) => {
+    const food = foods.get(foodId);
+    return food && !foodBasis(food).measures.some((m) => m.measureId === measureId)
       ? { foodId, measureId: baseUnit === 'mL' ? 'milliliter' : 'gram', quantity: baseAmount }
-      : { foodId, measureId, quantity },
-  );
+      : { foodId, measureId, quantity };
+  });
   return updateRecipe(recipe, { ingredients }, foods, now, true);
 }
 
