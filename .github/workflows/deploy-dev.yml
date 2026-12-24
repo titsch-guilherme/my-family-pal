@@ -1,7 +1,7 @@
 # Deploy to dev after a merge in main (07-devops/ci-cd §4, ADR-0009). Synthesizes the cloud assembly once per SHA,
 # for dev and, when envs/prod.ts exists, for prod (promoted later by deploy-prod.yml without a new synth), then deploys
 # dev through `_cdk-deploy.yml`. Nothing is synthesized before the service, assistant, web and landing suites pass on the
-# same SHA (ci-servicos, ci-api-agente, ci-web-app, ci-web-admin-app, ci-landing-page, called here; code review cr01, TRV-011), and a smoke test of dev runs
+# same SHA (ci-servicos, ci-api-agente, ci-mcp-backoffice, ci-web-app, ci-web-admin-app, ci-landing-page, called here; code review cr01, TRV-011), and a smoke test of dev runs
 # after the deploy. The rest of G2 (E2E, assistant evaluation) joins when those suites run in CI.
 # Runs only once the CI roles exist (repository variable MFP_CI_AWS_READY=true).
 name: deploy-dev
@@ -13,6 +13,7 @@ on:
       - codigo/infra/**
       - codigo/servicos/servicos-cqrs/**
       - codigo/servicos/api-agente/**
+      - codigo/servicos/mcp-backoffice/**
       - codigo/pacotes/**
       - codigo/contratos/**
       # The stopgap Amplify origins serve the web apps built in the synth (mfp-dev-preview, mfp-prod-preview,
@@ -25,6 +26,7 @@ on:
       - .github/workflows/_cdk-deploy.yml
       - .github/workflows/ci-servicos.yml
       - .github/workflows/ci-api-agente.yml
+      - .github/workflows/ci-mcp-backoffice.yml
       - .github/workflows/ci-web-app.yml
       - .github/workflows/ci-web-admin-app.yml
       - .github/workflows/ci-landing-page.yml
@@ -51,6 +53,11 @@ jobs:
     if: vars.MFP_CI_AWS_READY == 'true' && github.ref == 'refs/heads/main'
     uses: ./.github/workflows/ci-api-agente.yml
 
+  ci-mcp-backoffice:
+    name: ci-mcp-backoffice
+    if: vars.MFP_CI_AWS_READY == 'true' && github.ref == 'refs/heads/main'
+    uses: ./.github/workflows/ci-mcp-backoffice.yml
+
   ci-web-app:
     name: ci-web-app
     if: vars.MFP_CI_AWS_READY == 'true' && github.ref == 'refs/heads/main'
@@ -68,7 +75,7 @@ jobs:
 
   synth:
     name: synth
-    needs: [ci-servicos, ci-api-agente, ci-web-app, ci-web-admin-app, ci-landing-page]
+    needs: [ci-servicos, ci-api-agente, ci-mcp-backoffice, ci-web-app, ci-web-admin-app, ci-landing-page]
     # Only main: a manual run from another branch would deploy unreviewed code to dev and leave a prod assembly that
     # deploy-prod would accept.
     if: vars.MFP_CI_AWS_READY == 'true' && github.ref == 'refs/heads/main'

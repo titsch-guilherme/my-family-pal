@@ -25,6 +25,8 @@ class AndroidApplicationConventionPlugin : Plugin<Project> {
             testOptions.unitTests.isReturnDefaultValues = true
         }
 
+        declareRepositoryTestInputs()
+
         dependencies {
             add("testImplementation", libs.lib("junit"))
             add("testImplementation", libs.lib("kotlin-test"))

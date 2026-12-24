@@ -362,7 +362,7 @@ class SessionUseCases(
 
     // ActiveSessionProbe: the plan screen asks whether the member has a session open (TreinosPlano · emAndamento).
     override suspend fun active(memberId: String): ActiveSessionInfo? = drafts.get(memberId)?.let { s ->
-        ActiveSessionInfo(s.id, s.memberId, s.workoutName, s.exercises.count { it.finished }, s.exercises.size, LocalTime.ofInstant(s.startedAt, clock.zone ?: ZoneId.systemDefault()))
+        ActiveSessionInfo(s.id, s.memberId, s.workoutName, s.exercises.count { it.finished }, s.exercises.size, s.startedAt.atZone(clock.zone ?: ZoneId.systemDefault()).toLocalTime())
     }
 
 }

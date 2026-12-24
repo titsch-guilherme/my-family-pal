@@ -15,7 +15,7 @@ export function FamilyFoodScreen(props: { readonly title: string; readonly base?
   const context = useFoodsContext();
   const food = useFood(context.data, foodId);
   const back = routes.foods.food(foodId);
-  if (context.isPending || food.isPending) return <Screen centered topBar={<FoodBar title={props.title} back={back} />}><Loading /></Screen>;
+  if (context.isPending || food.isPending) return <Screen centered topBar={<FoodBar title={props.title} back={back} />}><Loading shape="item" /></Screen>;
   if (!context.data || !food.data || (food.data.source !== 'family' && !props.base) || !context.data.canEdit) {
     return (
       <Screen centered topBar={<FoodBar title={props.title} back={back} />}>
