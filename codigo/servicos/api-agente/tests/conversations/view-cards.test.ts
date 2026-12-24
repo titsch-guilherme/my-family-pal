@@ -259,6 +259,16 @@ describe('cards of data, with the real services', () => {
     expect(world.lastAnswers()[0]?.content).not.toContain('"card"');
   });
 
+  it('shows only the proposal when a request that looked something up ends in one', async () => {
+    const world = await makeWorld(new ScriptedModel());
+    const { guilhermeId } = world.family;
+    await eat(world, guilhermeId, 'breakfast', 'Pão', 300);
+    const { foodId } = await world.onScreen<{ foodId: string }>(PEOPLE.guilherme, 'nutrition', 'CreateFood', { name: 'Arroz', state: 'solid', basis: { kind: 'per100' }, values: { kcal: 130, proteinG: 2.5, carbsG: 28, fatG: 0.2 } });
+    world.model.add(call('get_food_diary', { memberId: guilhermeId, date: TODAY }), call('propose_meal_log', { meal: 'lunch', items: [{ kind: 'food', foodId, measureId: 'gram', quantity: 150 }] }));
+    const { events } = await world.send('almocei arroz', guilherme);
+    expect(cardsOf(events)).toMatchObject([{ type: 'proposal', kind: 'meal_log', state: 'pending' }]);
+  });
+
   it('tells the model about the card when the data is too long for it', async () => {
     const world = await makeWorld(new ScriptedModel());
     const { guilhermeId } = world.family;
