@@ -497,6 +497,8 @@ a.mfp-widget:hover, button.mfp-widget:hover { background-image: linear-gradient(
 .mfp-widget__value { margin: 0; font: 600 28px/1.1 var(--mfp-font-display); color: var(--mfp-text-primary); }
 /* On the narrowest phones a long word ("workouts") does not fit the square at 28 px. */
 @container (max-width: 350px) { .mfp-widget--square .mfp-widget__value { font-size: 22px; } }
+/* The first widths with 4 columns make the square as narrow as there (138 px from 600 px of area). */
+@container (min-width: 600px) and (max-width: 699px) { .mfp-widget--square .mfp-widget__value { font-size: 22px; } }
 .mfp-widget__label { margin: 0; font: 500 15px/1.35 var(--mfp-font-sans); color: var(--mfp-text-primary); }
 .mfp-widget__meta { margin: 0; font: 400 13px/1.4 var(--mfp-font-sans); color: var(--mfp-text-secondary); }
 .mfp-widget__foot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: var(--mfp-space-2); }
