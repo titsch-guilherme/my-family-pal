@@ -75,14 +75,15 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 Descrição com medidas | web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C02 Nada registrado sem o toque | and |  |  |  |  |  |
 | C02 Nada registrado sem o toque | ios |  |  |  |  |  |
-| C02 Nada registrado sem o toque | web |  |  |  |  |  |
+| C02 Nada registrado sem o toque | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/propostas.test.tsx` | Local (Vitest) | E2 | passou |
 | C02 Nada registrado sem o toque | agente | mockado | `codigo/servicos/api-agente/tests/conversations/meal-proposal.test.ts` | Local (Vitest) | E1 | passou |
 | C03 Registrar | agente | unitário | `codigo/servicos/api-agente/tests/agent/rf-ia-propostas.test.ts` | Local (Vitest) | E1 | passou |
 | C03 Registrar | agente | mockado | `codigo/servicos/api-agente/tests/conversations/meal-proposal.test.ts` | Local (Vitest) | E1 | passou |
 | C03 Registrar | ali |  |  |  |  |  |
 | C03 Registrar | and |  |  |  |  |  |
 | C03 Registrar | ios |  |  |  |  |  |
-| C03 Registrar | web |  |  |  |  |  |
+| C03 Registrar | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/propostas.test.tsx` | Local (Vitest) | E2 | passou |
+| C03 Registrar | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (Chromium) | E2 | passou |
 | C04 Valores vêm do catálogo | agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C04 Valores vêm do catálogo | web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C05 Quantidade não dita | agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
@@ -112,6 +113,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
 | E1 | 2026-12-24 | `3e390c12` | Local Linux (nuvem): Vitest (api-agente: 396) | passou | PR titsch-guilherme/my-family-pal#524; anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/` |
+| E2 | 2026-12-24 | `ae3d6624` | Local Linux (nuvem): Vitest (web-app: assistant 100, ui-web 120) e capturas no Chromium | passou | PR titsch-guilherme/my-family-pal#515; anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/` |
 
 ## 3. RNF verificados junto
 
