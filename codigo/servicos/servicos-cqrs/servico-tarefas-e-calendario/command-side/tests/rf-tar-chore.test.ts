@@ -221,6 +221,35 @@ describe('RF-TAR-CHORE-004 Repetir a partir da conclusão', () => {
     expect((await t.act('guilherme', 'Reopen', key)).body.code).toBe('next-occurrence-handled');
   });
 
+  it('undoing two in a row leaves only the first one open (RN-TAR-CHORE-010, -011)', async () => {
+    const t = await setup();
+    await t.chore('guilherme', { title: 'Encher a jarra de água', date: WED, recurrence: after(null) });
+    const openKey = async () => (await t.day()).of('guilherme').find((o) => o.state === 'todo')?.occurrenceKey as string;
+    const first = await openKey();
+    await t.mark('guilherme', first);
+    const second = await openKey();
+    await t.mark('guilherme', second);
+    await t.act('guilherme', 'Reopen', second);
+    await t.act('guilherme', 'Reopen', first);
+    expect((await t.day()).of('guilherme').map((o) => o.occurrenceKey)).toEqual([first]);
+    expect((await t.mark('guilherme', second)).status).toBe(404);
+  });
+
+  it('undoing one gives back the next one somebody had taken, with an event for each mark that changed', async () => {
+    const t = await setup();
+    await t.chore('guilherme', { title: 'Encher a jarra de água', assignment: { kind: 'open' }, date: WED, recurrence: after(null) });
+    const first = (await t.day()).open[0]?.occurrenceKey as string;
+    await t.mark('guilherme', first);
+    const second = (await t.day()).open.find((o) => o.state === 'todo')?.occurrenceKey as string;
+    await t.act('jessica', 'Claim', second);
+    const reply = await t.act('guilherme', 'Reopen', first);
+    const day = await t.day();
+    expect([day.open.map((o) => o.occurrenceKey), day.list('jessica')]).toEqual([[first], []]);
+    // The client waits for every version of the answer, so the projector has to hear about each mark (ADR-0078).
+    expect(reply.body.versions?.map((v) => v.aggregateId)).toContain(`mark/${second}`);
+    expect(t.events('TaskOccurrenceClaimed').at(-1)?.data).toEqual({ occurrenceKey: second, memberId: null });
+  });
+
   it('skipping counts from the day it was skipped (RN-TAR-CHORE-011)', async () => {
     const t = await setup();
     await t.chore('guilherme', { title: 'Regar', date: MON, recurrence: after({ unit: 'day', interval: 2 }) });

@@ -62,7 +62,11 @@ const goBack = (work: Work, window: Window, o: Occurrence, previous: TaskMark['p
   if (current?.n !== previous.n + 1) throw new ConflictError('A próxima vez já foi feita ou pulada.', 'next-occurrence-handled');
   // A next one somebody had taken goes back to everyone: its key will be used again.
   const next = window.marks.get(occurrenceKey({ seriesId: series.id, date: current.date, link: current.n, memberId: chain.slot === OPEN ? null : o.memberId, dayPart: null }));
-  if (next?.claimedBy) work.put({ ...next, claimedBy: null, updatedBy: work.actor.memberId, updatedAt: work.now });
+  if (next?.claimedBy) {
+    work.put({ ...next, claimedBy: null, updatedBy: work.actor.memberId, updatedAt: work.now });
+    // The projector only copies the marks an event names.
+    work.emit('TaskOccurrenceClaimed', { occurrenceKey: next.id, memberId: null }, series.id);
+  }
   work.put({ ...series, chain: { ...series.chain, [chain.slot]: previous } });
 };
 

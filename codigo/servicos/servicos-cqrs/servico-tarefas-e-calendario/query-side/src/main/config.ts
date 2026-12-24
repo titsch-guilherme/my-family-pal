@@ -4,9 +4,9 @@ export interface Config {
   /** `local` | `test` | `dev` | `prod` (environment is a parameter). */
   readonly env: string;
   readonly store: StoreKind;
-  /** Table `mfp-<env>-servico-saude-read` (injected by the IaC). */
+  /** Table `mfp-<env>-servico-tarefas-e-calendario-read` (injected by the IaC). */
   readonly tableName: string | undefined;
-  /** Command side's table `mfp-<env>-servico-saude-write`, read by the projector and the active session (`WRITE_TABLE_NAME`). */
+  /** Command side's table `mfp-<env>-servico-tarefas-e-calendario-write`, read by the projector (`WRITE_TABLE_NAME`). */
   readonly writeTableName: string | undefined;
   readonly port: number;
   readonly version: string;
