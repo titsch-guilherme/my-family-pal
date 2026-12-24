@@ -6,12 +6,13 @@ import AdminSubmitCatalogBatch from '@mfp/contracts/nutrition/admin/commands/Adm
 import { ConflictError } from '@mfp/service-kit/errors';
 import { describe, expect, it } from 'vitest';
 import type { AdminCommand, TwoStepCommand } from '../src/core.ts';
+import { LOCAL_MCP_CLIENT } from '../src/local/index.ts';
 import { MINUTE, REASON, makeSide } from './helpers.ts';
 
 interface Family { readonly familyId: string }
 
-const makeCommands = () => {
-  const side = makeSide('command');
+const makeCommands = (clientId?: string) => {
+  const side = makeSide('command', undefined, clientId);
   const done: string[] = [];
   const act = (name: string): TwoStepCommand<Family, { blocked: boolean }> => ({
     preview: async ({ familyId }) => ({ effect: 'A família perde o acesso.', target: { type: 'family', id: familyId, label: 'Família Souza' } }),
@@ -86,6 +87,15 @@ describe('a command with two steps', () => {
       expect((await api.confirm('rafa', 'AdminBlockFamily', body)).statusCode).toBe(200);
     },
   );
+
+  it('never takes the sign-in of the MCP for the approval of an action (DEC-1460)', async () => {
+    const api = makeCommands(LOCAL_MCP_CLIENT);
+    const remove = { ...body, memberId: 'm-1' };
+    expect((await api.command('rafa', 'AdminRemoveMember', { ...remove, dryRun: true })).json().result.recentPasskeyRequired).toBe(true);
+    expect((await api.confirm('rafa', 'AdminRemoveMember', remove)).json().code).toBe('reauth_required');
+    expect(api.trail.records.at(-1)).toMatchObject({ result: 'refused', channel: 'mcp', code: 'reauth_required' });
+    expect((await api.confirm('rafa', 'AdminBlockFamily', body)).statusCode).toBe(200);
+  });
 
   it('records a refusal of the service and a failure', async () => {
     const api = makeCommands();

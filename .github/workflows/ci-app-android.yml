@@ -58,8 +58,8 @@ jobs:
           java-version: '25'
       - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
       # --continue: one failing module does not hide the failures of the others.
-      # --no-build-cache: tests read the contracts and catalogs from the repository, and Gradle does not know them as
-      # inputs. With the cache, a change only there would restore the old result and pass without running the tests.
+      # --no-build-cache: tests read contracts and catalogs from the repository. declareRepositoryTestInputs (build-logic)
+      # lists them as inputs; this covers a file a new test reads from outside that list, which would bring an old result.
       - name: JVM tests, architecture rules and debug build
         run: >-
           ./gradlew --continue --no-build-cache

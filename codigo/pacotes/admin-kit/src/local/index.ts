@@ -7,6 +7,8 @@ import type { AuditRecord, AuditWriter, Confirmation, ConfirmationStore, Operato
 /** Header (JSON) with the claims of the access token in local runs and tests. */
 export const DEV_CLAIMS_HEADER = 'x-dev-operator-claims';
 export const LOCAL_WEB_CLIENT = 'local-web-admin-app';
+/** Client of the local `mcp-backoffice`. */
+export const LOCAL_MCP_CLIENT = 'local-mcp';
 
 export const headerClaims: ClaimsSource = (request) => {
   const raw = request.headers[DEV_CLAIMS_HEADER];
@@ -18,9 +20,9 @@ export const headerClaims: ClaimsSource = (request) => {
   }
 };
 
-/** Value of the header for an operator who signed in at `signedInAt`, by default with a passkey. */
-export const devClaims = (operatorId: string, signedInAt: Date, amr = '[swk]'): string =>
-  JSON.stringify({ sub: operatorId, client_id: LOCAL_WEB_CLIENT, token_use: 'access', auth_time: String(Math.floor(signedInAt.getTime() / 1000)), amr });
+/** Value of the header for an operator who signed in at `signedInAt`, by default in the dashboard and with a passkey. */
+export const devClaims = (operatorId: string, signedInAt: Date, clientId = LOCAL_WEB_CLIENT, amr = '[swk]'): string =>
+  JSON.stringify({ sub: operatorId, client_id: clientId, token_use: 'access', auth_time: String(Math.floor(signedInAt.getTime() / 1000)), amr });
 
 const operator = (operatorId: string, name: string, roles: Operator['roles']): Operator => ({
   operatorId,

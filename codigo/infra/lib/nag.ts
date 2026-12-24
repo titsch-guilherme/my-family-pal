@@ -117,6 +117,12 @@ const byStack: Record<string, Ack[]> = {
   'backoffice-data': [
     { id: 'AwsSolutions-S1', reason: 'The bucket only holds, for a day, files the commands made: each export is already in the audit trail (RN-BKO-AUDIT-001).' },
   ],
+  'mcp-backoffice': [
+    {
+      id: 'AwsSolutions-APIG4',
+      reason: 'The MCP server checks the token itself: its 401 has to say where to sign in, which the authorizer cannot (ADR-0062); the metadata is public. The list is asserted in test/environment-stacks.test.ts.',
+    },
+  ],
   'backoffice-web': AMPLIFY_SITE.filter(({ id }) => !id.startsWith('AwsSolutions-SF')),
 };
 
