@@ -61,6 +61,8 @@ export interface ActivityStore {
   get(operatorId: string): Promise<OperatorActivity | undefined>;
   /** Without `passkeys`, what was counted before stays. */
   note(operatorId: string, activity: { readonly lastAccessAt: Date; readonly passkeys?: number }): Promise<void>;
+  /** The account was created again, without the passkeys counted before. The last access stays. */
+  forgetPasskeys(operatorId: string): Promise<void>;
 }
 
 /** Serializes the commands that could, together, remove the last platform administrator. */

@@ -37,6 +37,22 @@ export const createDynamoControlStores = (client: AwsClientLike, table: string, 
           }),
         );
       },
+      async forgetPasskeys(operatorId) {
+        try {
+          await client.send(
+            new UpdateCommand({
+              TableName: table,
+              Key: { PK: `ACTIVITY#${operatorId}` },
+              UpdateExpression: 'SET passkeys = :none',
+              // Who never opened a session has nothing noted, and an item without the last access would be broken.
+              ConditionExpression: 'attribute_exists(PK)',
+              ExpressionAttributeValues: { ':none': 0 },
+            }),
+          );
+        } catch (error) {
+          if (!conditionFailed(error)) throw error;
+        }
+      },
     },
     confirmations: new DynamoConfirmationStore(client, table),
     adminLock: {

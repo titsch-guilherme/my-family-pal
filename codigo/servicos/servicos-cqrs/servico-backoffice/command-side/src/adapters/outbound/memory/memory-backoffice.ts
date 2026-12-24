@@ -108,6 +108,10 @@ export const createMemoryControlStores = (): ControlStores => {
     activity: {
       get: (operatorId) => Promise.resolve(activity.get(operatorId)),
       note: async (operatorId, value) => void activity.set(operatorId, { passkeys: 0, ...activity.get(operatorId), ...value }),
+      async forgetPasskeys(operatorId) {
+        const noted = activity.get(operatorId);
+        if (noted) activity.set(operatorId, { ...noted, passkeys: 0 });
+      },
     },
     confirmations: new MemoryConfirmationStore(),
     adminLock: {

@@ -149,6 +149,21 @@ describe('session', () => {
     expect((await mine({ claims })).operator.factors.passkeys).toBe(1);
   });
 
+  it.each([
+    ['AdminResetOperatorFactors', { operatorId: 'bia', reason: REASON }],
+    ['AdminInviteOperator', { ...invitation, email: 'bia@my-family-pal.com', name: 'Bia' }],
+  ])('[RF-BKO-ACESSO-002] C01 forgets the passkeys of the account replaced by %s: the AI client waits for a new one (DEC-1210)', async (command, body) => {
+    const api = await makeApi();
+    await api.query('bia', 'AdminGetMyOperator');
+    if (command === 'AdminInviteOperator') await api.confirm('rafa', 'AdminDeactivateOperator', { operatorId: 'bia', reason: REASON });
+    expect((await api.confirm('rafa', command, body)).statusCode).toBe(200);
+    // First access with the password and the code, skipping the passkey, and straight to the AI client.
+    const invited = await api.operator('bia');
+    api.operators.ofAccount = async () => ({ ...invited, status: 'active', totp: true });
+    const { operator } = (await api.query('bia', 'AdminGetMyOperator', { claims: { client_id: LOCAL_MCP_CLIENT, amr: '[pwd otp mfa]' } })).json();
+    expect(operator).toMatchObject({ status: 'active', factors: { passkeys: 0 } });
+  });
+
   it('RF-BKO-ACESSO-005 C02 asks for a new sign-in after 8 hours', async () => {
     const api = await makeApi();
     expect((await api.query('bia', 'AdminGetMyOperator', { signedInAgo: 8 * HOUR - 1000 })).statusCode).toBe(200);
