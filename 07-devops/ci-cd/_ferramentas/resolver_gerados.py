@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Resolves, in the middle of a merge, the conflicts that DEC-1360 causes once in a branch from before it.
+"""Resolves, in the middle of a merge, the conflicts that DEC-1360 causes in a branch from before it.
 
     git merge --no-edit origin/main            # stops with conflicts
     python3 -I 07-devops/ci-cd/_ferramentas/resolver_gerados.py
@@ -7,6 +7,8 @@
 - Generated index (deleted in the base, changed in the branch): leaves git; gerar_indices.py generates it.
 - JSON of the audits and estado.json: the date at the top of the file no longer exists.
 - Traceability matrix: the "Teste" column no longer exists.
+- Decisions, divergences, questions and mechanical corrections: what the branch wrote in the old tables goes to one file
+  per record. An id that the base already uses with another text stays as CONFLICT: take another number.
 
 Each side is rewritten without the date or the column and merged again as text. What still conflicts is a real change on
 both sides and stays marked, for /merge-seguro. Files that did not conflict get the same cleanup, because a clean merge
@@ -14,6 +16,7 @@ may bring the column back in a new row. Only the standard library.
 """
 from __future__ import annotations
 
+import hashlib
 import re
 import subprocess
 import sys
@@ -21,7 +24,9 @@ import tempfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))  # -I leaves the script folder out of the path
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "08-governanca/_ferramentas"))
 import gerar_indices  # noqa: E402
+import registros  # noqa: E402
 
 MATRIX = "06-qualidade/rastreabilidade/README.md"
 JSONS = [
@@ -73,23 +78,99 @@ def names(root: Path, *args: str) -> list[str]:
 def merge_again(root: Path, path: str) -> bool:
     """Merges the three cleaned sides. True when nothing is left to resolve."""
     clean = cleaner(path)
+    return merge_texts(root, path, *(clean(git(root, "show", f":{stage}:{path}")) for stage in (2, 1, 3)))
+
+
+def merge_texts(root: Path, path: str, ours: str, base: str, theirs: str) -> bool:
     with tempfile.TemporaryDirectory() as tmp:
         files = []
-        for stage, label in ((2, "ours"), (1, "base"), (3, "theirs")):
+        for label, text in (("ours", ours), ("base", base), ("theirs", theirs)):
             f = Path(tmp, label)
-            f.write_text(clean(git(root, "show", f":{stage}:{path}")), encoding="utf-8")
+            f.write_text(text, encoding="utf-8")
             files.append(str(f))
         r = subprocess.run(["git", "merge-file", "-p", "-L", "HEAD", "-L", "base", "-L", "MERGE_HEAD", *files],
                            capture_output=True, text=True, encoding="utf-8", cwd=root)
     if r.returncode < 0 or r.returncode > 127:
         raise RuntimeError(f"git merge-file {path}: {r.stderr.strip()}")
+    (root / path).parent.mkdir(parents=True, exist_ok=True)
     (root / path).write_text(r.stdout, encoding="utf-8")
     return r.returncode == 0
 
 
+def sides(root: Path) -> tuple[str, str, str] | None:
+    """(ours, base, theirs) of the merge in progress, or of the one that HEAD just committed."""
+    theirs = git(root, "rev-parse", "-q", "--verify", "MERGE_HEAD", check=False).strip()
+    ours = "HEAD"
+    if not theirs:
+        theirs = git(root, "rev-parse", "-q", "--verify", "HEAD^2", check=False).strip()
+        ours = "HEAD^1"
+    if not theirs:
+        return None
+    return ours, git(root, "merge-base", ours, theirs).split()[0], theirs
+
+
+def merge_records(root: Path, ours: str, base: str, theirs: str) -> list[str]:
+    """Moves what the branch wrote in the old tables to the files of the records. Returns the conflicts."""
+    left = []
+
+    def show(rev: str, path: str) -> str:
+        return git(root, "show", f"{rev}:{path}", check=False)
+
+    def settle(path: str, clean: bool) -> None:
+        print(f"{'resolved ' if clean else 'CONFLICT '}   {path}")
+        if clean:
+            git(root, "add", "-A", "--", path)
+        else:
+            left.append(path)
+
+    for kind, reg in registros.REGISTERS.items():
+        text, mine = registros.split(kind, show(ours, reg.master))
+        now = (root / reg.master).read_text(encoding="utf-8") if (root / reg.master).exists() else ""
+        pending = names(root, "diff", "--name-only", "--diff-filter=U", "-z", "--", reg.master)
+        if not mine or not (pending or registros.split(kind, now)[1]):   # nothing to move, or moved in an earlier run
+            continue
+        before_text, before = registros.split(kind, show(base, reg.master))
+        settle(reg.master, merge_texts(root, reg.master, text, before_text, show(theirs, reg.master)))
+        for path in sorted(p for p in mine.keys() | before.keys() if mine.get(p) != before.get(p)):
+            new, old, other = mine.get(path, ""), before.get(path, ""), show(theirs, path)
+            if new:
+                clean = not other or new == other
+                if clean:
+                    (root / path).parent.mkdir(parents=True, exist_ok=True)
+                    (root / path).write_text(new, encoding="utf-8")
+                else:
+                    clean = merge_texts(root, path, new, old, other)
+            else:                       # the branch archived the decision
+                clean = other in ("", old)
+                if clean:
+                    (root / path).unlink(missing_ok=True)
+            settle(path, clean)
+    for path in names(root, "ls-tree", "-r", "-z", "--name-only", ours, "--", "10-revisoes-de-requisitos"):
+        if not re.fullmatch(r"10-revisoes-de-requisitos/[^/]+/correcoes-mecanicas\.md", path):
+            continue
+        folder = path[:-3]
+        known = set(show(base, path).splitlines())
+        rows = [r for r in show(ours, path).splitlines() if re.match(r"\| \d{4}-", r) and r not in known]
+        history = show(theirs, f"{folder}/README.md")
+        if not history and not show(theirs, registros.REGISTERS["DEC"].folder):
+            continue                    # the base still uses the old file
+        if rows:
+            body = "| Data | Item | Divergência | Regra que já decidia | O que mudou | Hash |\n|---|---|---|---|---|---|\n" + "\n".join(rows) + "\n"
+            new = f"{folder}/{rows[0][2:12]}-{hashlib.sha256(body.encode()).hexdigest()[:8]}.md"
+            (root / folder).mkdir(parents=True, exist_ok=True)
+            (root / new).write_text(body, encoding="utf-8")
+            settle(new, True)
+        git(root, "rm", "-q", "--cached", "--force", "--ignore-unmatch", "--", path)
+        (root / path).unlink(missing_ok=True)
+        if history:
+            git(root, "checkout", theirs, "--", f"{folder}/README.md")
+    return left
+
+
 def resolve(root: Path) -> list[str]:
     """Returns the files that still need a person."""
-    left = []
+    commits = sides(root)
+    left = merge_records(root, *commits) if commits else []
     for f in gerar_indices.tracked(root):
         git(root, "rm", "-q", "--cached", "--force", "--", f)
         (root / f).unlink(missing_ok=True)
