@@ -1,10 +1,18 @@
-import type { ToolContext } from '../../../ports/tools.ts';
+import type { ToolContext, ToolOutcome } from '../../../ports/tools.ts';
 import type { ServiceClient, ServiceOutcome } from './service-client.ts';
 
 export type Refusal = Exclude<ServiceOutcome, { state: 'ok' }> & { readonly reason?: string };
 
 export const NOT_FOUND: Refusal = { state: 'refused', status: 404 };
 export const invalid = (reason: string): Refusal => ({ state: 'refused', status: 422, reason });
+
+export const outcomeOf = (answer: ServiceOutcome | Refusal): ToolOutcome => {
+  if (answer.state === 'ok') return { state: 'ok', result: answer.body };
+  if (answer.state === 'failed') return { state: 'failed' };
+  if (answer.status === 401 || answer.status === 403) return { state: 'denied' };
+  if (answer.status === 404) return { state: 'not_found' };
+  return { state: 'rejected', ...('reason' in answer && answer.reason ? { reason: answer.reason } : {}) };
+};
 
 /** A query of the family of the person, with their permissions. */
 export type Read = <T>(slug: 'family' | 'health' | 'nutrition', query: string, params?: Readonly<Record<string, string>>) => Promise<T>;
@@ -13,10 +21,10 @@ export type Read = <T>(slug: 'family' | 'health' | 'nutrition', query: string, p
 const OF_THE_ACCOUNT = new Set(['GetMyPreferences']);
 
 /** What `build` makes of its reads, or the refusal of the first one that was refused. */
-export const reading = async <T extends object>(services: ServiceClient, { caller, member, conversationId, locale }: ToolContext, build: (read: Read) => Promise<T | Refusal> | T | Refusal): Promise<T | Refusal> => {
+export const reading = async <T extends object>(services: ServiceClient, { caller, member, conversationId, locale }: Pick<ToolContext, 'caller' | 'member' | 'conversationId'> & Partial<Pick<ToolContext, 'locale'>>, build: (read: Read) => Promise<T | Refusal> | T | Refusal): Promise<T | Refusal> => {
   let refusal: Refusal | undefined;
   const read: Read = async <R>(...[slug, query, params = {}]: Parameters<Read>) => {
-    const answer = await services.ask(caller, slug, query, { params: { ...(OF_THE_ACCOUNT.has(query) ? {} : { familyId: member.familyId }), ...params }, conversationId, locale });
+    const answer = await services.ask(caller, slug, query, { params: { ...(OF_THE_ACCOUNT.has(query) ? {} : { familyId: member.familyId }), ...params }, conversationId, ...(locale ? { locale } : {}) });
     if (answer.state === 'ok') return answer.body as R;
     refusal = answer;
     throw new Error(`${query} gave no answer.`);

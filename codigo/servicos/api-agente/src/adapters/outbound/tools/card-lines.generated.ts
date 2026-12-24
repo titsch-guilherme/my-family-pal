@@ -136,6 +136,62 @@ export const TEXTS = {
       "Convidar alguém"
     ]
   },
+  "assistant.workout.confirm.discard": {
+    "en-US": [
+      "Discard this workout?"
+    ],
+    "pt-BR": [
+      "Descartar este treino?"
+    ]
+  },
+  "assistant.workout.confirm.discardEffect": {
+    "en-US": [
+      "Nothing from this session is saved."
+    ],
+    "pt-BR": [
+      "Nada desta sessão fica salvo."
+    ]
+  },
+  "assistant.workout.confirm.finish": {
+    "en-US": [
+      "Finish the workout with sets left?"
+    ],
+    "pt-BR": [
+      "Concluir o treino com séries por fazer?"
+    ]
+  },
+  "assistant.workout.finish": {
+    "en-US": [
+      "Finish workout"
+    ],
+    "pt-BR": [
+      "Concluir treino"
+    ]
+  },
+  "assistant.workout.kg": {
+    "en-US": [
+      "kg"
+    ],
+    "pt-BR": [
+      "kg"
+    ]
+  },
+  "assistant.workout.repsUnit": {
+    "en-US": [
+      "reps"
+    ],
+    "pt-BR": [
+      "reps"
+    ]
+  },
+  "assistant.workout.setLogged": {
+    "en-US": [
+      "Set {n} logged"
+    ],
+    "pt-BR": [
+      "Série {n} registrada"
+    ]
+  },
   "badge.dependent": {
     "en-US": [
       "Dependent"
@@ -310,6 +366,38 @@ export const TEXTS = {
     ],
     "pt-BR": [
       "Editar exercício"
+    ]
+  },
+  "exercises.metric1rm": {
+    "en-US": [
+      "Estimated 1RM"
+    ],
+    "pt-BR": [
+      "1RM estimado"
+    ]
+  },
+  "exercises.metricHeaviest": {
+    "en-US": [
+      "Heaviest weight"
+    ],
+    "pt-BR": [
+      "Maior carga"
+    ]
+  },
+  "exercises.recordMostReps": {
+    "en-US": [
+      "Most reps"
+    ],
+    "pt-BR": [
+      "Mais repetições"
+    ]
+  },
+  "exercises.recordVolume": {
+    "en-US": [
+      "Highest volume"
+    ],
+    "pt-BR": [
+      "Maior volume"
     ]
   },
   "family.addDependent": {
@@ -510,6 +598,22 @@ export const TEXTS = {
     ],
     "pt-BR": [
       "Reativar"
+    ]
+  },
+  "health.countSets": {
+    "en-US": [
+      "{count} sets"
+    ],
+    "pt-BR": [
+      "{count} séries"
+    ]
+  },
+  "health.countSetsOne": {
+    "en-US": [
+      "{count} set"
+    ],
+    "pt-BR": [
+      "{count} série"
     ]
   },
   "health.durationHours": {
@@ -992,6 +1096,22 @@ export const TEXTS = {
       "Dieta e alergias"
     ]
   },
+  "session.seconds": {
+    "en-US": [
+      "{seconds} s"
+    ],
+    "pt-BR": [
+      "{seconds} s"
+    ]
+  },
+  "session.startWorkout": {
+    "en-US": [
+      "Start workout"
+    ],
+    "pt-BR": [
+      "Iniciar treino"
+    ]
+  },
   "targets.editTitle": {
     "en-US": [
       "Change target"
@@ -1112,6 +1232,22 @@ export const TEXTS = {
       "Copiar “{plan}” para…"
     ]
   },
+  "workouts.countExercises": {
+    "en-US": [
+      "{count} exercises"
+    ],
+    "pt-BR": [
+      "{count} exercícios"
+    ]
+  },
+  "workouts.countExercisesOne": {
+    "en-US": [
+      "{count} exercise"
+    ],
+    "pt-BR": [
+      "{count} exercício"
+    ]
+  },
   "workouts.countRests": {
     "en-US": [
       "{count} rest days"
@@ -1182,6 +1318,14 @@ export const TEXTS = {
     ],
     "pt-BR": [
       "Ele sai do plano. As sessões já registradas ficam."
+    ]
+  },
+  "workouts.freeWorkout": {
+    "en-US": [
+      "Empty workout"
+    ],
+    "pt-BR": [
+      "Treino livre"
     ]
   },
   "workouts.logDoneTitle": {
