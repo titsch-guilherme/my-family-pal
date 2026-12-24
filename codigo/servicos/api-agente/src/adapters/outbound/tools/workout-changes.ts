@@ -54,7 +54,7 @@ export const createWorkout: DescribeDirect = async (args, context, read) => {
   if (isRefusal(whose)) return whose;
   if (isRefusal(known)) return known;
   if (isRefusal(placed)) return placed;
-  const lines = workout.exercises.map((exercise) => lineOf(exercise, known.get(exercise.exerciseId) as LibraryExercise, locale));
+  const lines = workout.exercises.map((exercise) => lineOf(exercise, known.get(exercise.exerciseId) as LibraryExercise, context));
   const meta = joined(placed.place, minutesOf(workout.estimatedMinutes, context), lines.join('; '));
   return {
     title: 'workouts.newWorkout',
@@ -87,8 +87,8 @@ export const updateWorkout: DescribeDirect = async (args, context, read) => {
   if (isRefusal(known)) return known;
   const whose = await targetOf(read, context, current.memberId);
   if (isRefusal(whose)) return whose;
-  const before = current.exercises.map((exercise) => lineOf(exercise, { name: exercise.exerciseName, logType: exercise.logType }, locale));
-  const after = workout.exercises.map((exercise) => lineOf(exercise, known.get(exercise.exerciseId) as LibraryExercise, locale));
+  const before = current.exercises.map((exercise) => lineOf(exercise, { name: exercise.exerciseName, logType: exercise.logType }, context));
+  const after = workout.exercises.map((exercise) => lineOf(exercise, known.get(exercise.exerciseId) as LibraryExercise, context));
   const changes = changesOf(before, after);
   const isReordered = changes.length === 0 && before.join('\n') !== after.join('\n');
   const minutes = workout.estimatedMinutes && workout.estimatedMinutes !== current.estimatedMinutes ? minutesOf(workout.estimatedMinutes, context) : undefined;

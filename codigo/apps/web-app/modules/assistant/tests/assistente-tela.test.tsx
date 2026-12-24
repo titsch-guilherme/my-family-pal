@@ -24,7 +24,7 @@ describe('RF-IA-CONVERSA-001 Acesso ao assistente', () => {
 
 describe('RF-INI-RESUMO-005 Atalho para o assistente', () => {
   it('[RF-INI-RESUMO-005] C01 Abrir o assistente pelo Início: com o foco no campo, sem enviar nada', async () => {
-    const gateway = await open(undefined, undefined, undefined, TO_ASSISTANT_FIELD);
+    const gateway = await open(undefined, undefined, undefined, undefined, TO_ASSISTANT_FIELD);
     expect(document.activeElement).toBe(field());
     expect(gateway.requests).toEqual([]);
   });

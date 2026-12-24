@@ -64,9 +64,9 @@ describe('mfp-org-identity and mfp-org-billing', () => {
     t.hasResourceProperties('AWS::SSO::PermissionSet', { Name: 'BreakGlass', SessionDuration: 'PT1H' });
     t.resourceCountIs('AWS::SSO::Assignment', config.identityCenter.assignments.length);
   });
-  it('keeps the budgets of dev (US$ 20) and prod (US$ 50) with the four alerts', () => {
+  it('keeps the budgets of dev (US$ 40) and prod (US$ 50) with the four alerts', () => {
     const t = template((app) => new BillingStack(app, 'b', config, { env }));
-    for (const [name, amount] of [['mfp-dev-mensal', 20], ['mfp-prod-mensal', 50]] as const) {
+    for (const [name, amount] of [['mfp-dev-mensal', 40], ['mfp-prod-mensal', 50]] as const) {
       t.hasResourceProperties('AWS::Budgets::Budget', {
         Budget: Match.objectLike({ BudgetName: name, BudgetLimit: { Amount: amount, Unit: 'USD' } }),
         NotificationsWithSubscribers: Match.arrayWith([Match.objectLike({ Notification: Match.objectLike({ NotificationType: 'FORECASTED', Threshold: 100 }) })]),

@@ -192,7 +192,7 @@ export const sendMessageHandler = (deps: SendMessageDeps) => {
             instructions: INSTRUCTIONS,
             context: contextFor({ member, locale: request.locale, timeZone: caller.timeZone, now: startedAt, workout: request.sessionContext }),
             history: toModel(history, await lastProposal(userId, history), photo),
-            tools: assistant.tools.offeredTo(member.role),
+            tools: assistant.tools.offeredTo(member.role, deps.photos !== undefined),
             toolContext: { caller, member, locale: request.locale, conversationId, now: startedAt, today: localDate(startedAt, caller.timeZone), ...(request.sessionContext ? { workout: request.sessionContext } : {}) },
             stopped: watcher.stopped,
           },

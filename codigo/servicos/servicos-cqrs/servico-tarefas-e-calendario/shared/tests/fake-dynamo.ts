@@ -76,13 +76,13 @@ export class FakeDynamo implements DocumentClientLike {
         const failure = this.failNextWrite;
         this.failNextWrite = undefined;
         if (failure) throw failure;
-        const writes = (input.TransactItems as Array<{ Put?: Write; Delete?: Write }>).map((w) => (w.Put ?? w.Delete) as Write);
+        const writes = (input.TransactItems as Array<{ Put?: Write; Delete?: Write; ConditionCheck?: Write }>).map((w) => (w.Put ?? w.Delete ?? w.ConditionCheck) as Write);
         if (new Set(writes.map((w) => id(w.Item ?? w.Key))).size !== writes.length) throw new Error('Transaction request cannot include multiple operations on one item');
         const reasons = writes.map((w) => (this.#allowed(w) ? { Code: 'None' } : { Code: 'ConditionalCheckFailed' }));
         if (reasons.some((r) => r.Code !== 'None')) throw Object.assign(new Error('canceled'), { name: 'TransactionCanceledException', CancellationReasons: reasons });
         for (const w of writes) {
           if (w.Item) this.table(w.TableName).set(id(w.Item), w.Item);
-          else this.table(w.TableName).delete(id(w.Key));
+          else if (!w.ConditionExpression) this.table(w.TableName).delete(id(w.Key));
         }
         return {};
       }
