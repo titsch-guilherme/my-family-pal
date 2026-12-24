@@ -10,6 +10,7 @@ import { createGoal, updateGoal } from './goals.ts';
 import { amountLabel, dateLabel, dayLabel, fitted, joined, mealLabel, measureLabel, numberLabel, portionLabel, textOf, type Meal, type Measured, type TextKey } from './labels.ts';
 import { duplicateMeal, duplicateWeeklyMenu, updateMenuMeal } from './menu.ts';
 import { generateWeeklyMenu } from './menu-generation.ts';
+import { setTrainingDefaults } from './training-defaults.ts';
 import { createWorkout, setWorkoutPlan, updateWorkout } from './workout-changes.ts';
 import { copyDiaryMeal, setFavoriteItem, setMemberMacroTargets } from './member-nutrition.ts';
 import { invalid, isRefusal, targetOf, type Read, type Refusal } from './reads.ts';
@@ -142,6 +143,7 @@ export const RESULTS: Readonly<Record<string, DescribeDirect>> = {
   SetFavoriteItem: setFavoriteItem,
   SetFoodAllergens: setFoodAllergens,
   SetMemberMacroTargets: setMemberMacroTargets,
+  SetTrainingDefaults: setTrainingDefaults,
   UpdateCustomExercise: updateCustomExercise,
   UpdateDiaryEntry: updateDiaryEntry,
   UpdateFood: updateFood,

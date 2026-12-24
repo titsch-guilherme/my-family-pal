@@ -1,6 +1,9 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { OUTPUT, generate } from '../../scripts/generate-tools.ts';
 import { TOOL_DEFINITIONS } from '../../src/adapters/outbound/tools/catalog.generated.ts';
+import { createToolCatalog } from '../../src/adapters/outbound/tools/contract-tools.ts';
+import { ServiceClient } from '../../src/adapters/outbound/tools/service-client.ts';
 import type { MemberContext } from '../../src/ports/member-context.ts';
 import { conversationOf, makeChat } from '../chat.ts';
 import { GUILHERME } from '../helpers.ts';
@@ -17,28 +20,100 @@ const setup = async (first: MemberContext) => {
   return { ...chat, person, offered: () => model.requests.at(-1)?.tools.map(({ name }) => name) ?? [] };
 };
 
-describe('where each tool comes from', () => {
-  it('every one is a published command or query of its service', () => {
+interface Contract {
+  readonly title: string;
+  readonly 'x-assistant'?: { readonly exposed: boolean; readonly tool?: string; readonly confirmation?: string; readonly description?: string };
+  readonly 'x-contract': { readonly status?: string; readonly authorization: string; readonly requirements: readonly string[] };
+}
+
+/** The tools of the agent itself: the first two only show buttons, and the last one is its own published query (RN-IA-FERRAMENTAS-003). */
+const OWN = ['ask_to_choose', 'pick_photo', 'list_my_assistant_actions'];
+const SERVICES = [...new Set(TOOL_DEFINITIONS.map(({ service }) => service))];
+/** What the services of the family publish for the assistant. */
+const exposed = SERVICES.flatMap((service) =>
+  ['queries', 'commands'].flatMap((folder) =>
+    readdirSync(new URL(`${service}/${folder}/`, CONTRACTS)).map((file) => JSON.parse(readFileSync(new URL(`${service}/${folder}/${file}`, CONTRACTS), 'utf8')) as Contract),
+  ),
+).filter((contract) => contract['x-assistant']?.exposed && contract['x-contract'].status !== 'proposed');
+const catalog = createToolCatalog(new ServiceClient('https://api.example.com'), () => Promise.resolve({ items: [] }));
+
+describe('the catalog of tools', () => {
+  it('[RF-IA-FERRAMENTAS-001] C01 Funcionalidade nova sem ferramenta', () => {
+    const covered = new Set(TOOL_DEFINITIONS.map(({ operation }) => operation));
+    const missing = exposed.map(({ title }) => title).filter((title) => !covered.has(title));
+    // The shopping list has its tools on the way: nothing else is left out.
+    expect(missing.filter((title) => !/^(AddShoppingItems|ClearCheckedShoppingItems|RemoveShoppingItem|SetShoppingItemsChecked|UpdateShoppingItem)$/.test(title))).toEqual([]);
+  });
+
+  it('[RF-IA-FERRAMENTAS-002] C01 Ficha completa', () => {
+    for (const contract of exposed) {
+      const { tool = '', confirmation, description } = contract['x-assistant'] ?? { exposed: false };
+      for (const name of tool.split(' | ')) expect(name, contract.title).toMatch(/^[a-z]+(_[a-z]+)+$/);
+      expect(['none', 'simple', 'reinforced', 'conditional'], contract.title).toContain(confirmation);
+      expect(description, contract.title).toBeTruthy();
+      expect(contract['x-contract'].authorization, contract.title).toBeTruthy();
+      expect(contract['x-contract'].requirements.length, contract.title).toBeGreaterThan(0);
+    }
+    const offered = catalog.offeredTo('admin', true);
+    expect(new Set(offered.map(({ name }) => name)).size).toBe(offered.length);
+    for (const { name, description } of offered) {
+      expect(name).toMatch(/^[a-z]+(_[a-z]+)+$/);
+      expect(description, name).toBeTruthy();
+    }
+  });
+
+  it('[RF-IA-FERRAMENTAS-002] C02 Ficha vem do contrato', () => {
+    const contracts = new Map(exposed.map((contract) => [contract.title, contract]));
+    for (const { name, kind, operation, confirmation = 'none' } of TOOL_DEFINITIONS) {
+      if (kind === 'proposal') continue;
+      const card = contracts.get(operation)?.['x-assistant'];
+      expect(card?.tool?.split(' | '), name).toContain(name);
+      expect(confirmation, name).toBe(card?.confirmation);
+    }
+    // With the description: written by the script, never by hand.
+    expect(readFileSync(OUTPUT, 'utf8')).toBe(generate());
+  });
+
+  it('[RF-IA-FERRAMENTAS-003] C01 Sem atalho de dados', () => {
     const published = (service: string, folder: string) =>
       readdirSync(new URL(`${service}/${folder}/`, CONTRACTS)).map((file) => (JSON.parse(readFileSync(new URL(`${service}/${folder}/${file}`, CONTRACTS), 'utf8')) as { title: string }).title);
     for (const { name, service, kind, operation } of TOOL_DEFINITIONS) {
       expect(published(service, kind === 'query' ? 'queries' : 'commands'), name).toContain(operation);
     }
+    const generated = new Set(TOOL_DEFINITIONS.map(({ name }) => name));
+    expect(catalog.offeredTo('admin', true).map(({ name }) => name).filter((name) => !generated.has(name)).toSorted()).toEqual(OWN.toSorted());
+    expect(published('agent', 'queries')).toContain('ListMyAssistantActions');
+  });
+
+  it('[RF-IA-FERRAMENTAS-003] C02 Ferramenta de proposta não grava', () => {
+    const proposals = TOOL_DEFINITIONS.filter(({ kind }) => kind === 'proposal');
+    expect(proposals.map(({ name }) => name)).toEqual(['propose_meal_log', 'propose_recipe', 'propose_workout_plan']);
+    for (const { name } of proposals) expect(catalog.offeredTo('admin').find((tool) => tool.name === name), name).toMatchObject({ change: 'proposal' });
+    // No way to make it by itself: only the touch sends the commands.
+    for (const { name } of proposals) expect(catalog.offeredTo('admin').find((tool) => tool.name === name)?.prepare, name).toBeUndefined();
   });
 });
 
 describe('the tools of each role (RN-IA-FERRAMENTAS-004)', () => {
-  it('a dependent with an account gets only what the contracts open to them', async () => {
+  it('[RF-IA-FERRAMENTAS-004] C01 Membro não vê ferramentas de administrador', async () => {
+    const chat = await setup(MARINA);
+    await chat.send('oi');
+    const offered = chat.offered();
+    for (const name of ['create_invite', 'rename_family', 'promote_member_to_admin', 'revoke_admin_role']) expect(offered, name).not.toContain(name);
+    expect(offered).toEqual(expect.arrayContaining(['add_dependent_member', 'remove_member', 'cancel_invite']));
+  });
+
+  it('[RF-IA-FERRAMENTAS-004] C02 Dependente com conta', async () => {
     const chat = await setup(LIA);
     await chat.send('oi');
     const offered = chat.offered();
-    expect(offered).toEqual(expect.arrayContaining(['record_progress', 'create_goal', 'log_planned_meal', 'list_family_members']));
-    for (const name of ['remove_member', 'rename_family', 'promote_member_to_admin', 'add_dependent_member', 'delete_progress_entry', 'approve_weekly_menu', 'create_food', 'delete_goal', 'delete_custom_exercise']) {
+    expect(offered).toEqual(expect.arrayContaining(['record_progress', 'create_goal', 'log_planned_meal', 'list_family_members', 'list_my_assistant_actions']));
+    for (const name of ['remove_member', 'rename_family', 'promote_member_to_admin', 'add_dependent_member', 'delete_progress_entry', 'approve_weekly_menu', 'create_food', 'delete_goal', 'delete_custom_exercise', 'set_training_defaults']) {
       expect(offered, name).not.toContain(name);
     }
   });
 
-  it('whoever becomes an administrator gets theirs in the next request', async () => {
+  it('[RF-IA-FERRAMENTAS-004] C03 Mudança de papel durante a conversa', async () => {
     const chat = await setup(MARINA);
     const { events } = await chat.send('oi');
     expect(chat.offered()).not.toContain('rename_family');
