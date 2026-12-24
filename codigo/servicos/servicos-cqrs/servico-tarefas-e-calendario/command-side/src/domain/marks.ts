@@ -74,7 +74,10 @@ const goBack = (work: Work, window: Window, o: Occurrence, previous: TaskMark['p
 export const settle = (work: Work, window: Window, series: TaskSeries): void => {
   if (series.recurrence) return;
   const { marks } = work.window(window);
-  const finished = occurrencesOf(series, window.directory, window.today, window.today, window.today).every((o) => marks.get(o.key)?.completion);
+  const all = occurrencesOf(series, window.directory, window.today, window.today, window.today);
+  // Two members who mark theirs at the same moment: the second one has to see the first to know that nothing is left.
+  for (const o of all) work.relyOn('MARK', o.key);
+  const finished = all.every((o) => marks.get(o.key)?.completion);
   if (finished !== series.finished) work.put({ ...series, finished });
 };
 

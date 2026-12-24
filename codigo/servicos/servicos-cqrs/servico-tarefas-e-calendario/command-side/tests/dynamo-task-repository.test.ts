@@ -111,12 +111,21 @@ describe('DynamoDB adapters of the command side', () => {
     expect((await t.send('CompleteTaskOccurrence', input, 'guilherme-1')).body).toEqual(second.body);
   });
 
+  it('two members who mark theirs at the same moment: the task leaves the active ones', async () => {
+    const t = await setup();
+    const { body } = await t.send('CreateChore', { title: 'A', assignment: { kind: 'members', memberIds: ['guilherme', 'jessica'] }, date: WED });
+    const mark = (memberId: string) => t.send('CompleteTaskOccurrence', { occurrenceKey: `${body.result.seriesId}~${WED}~${memberId}`, date: WED, today: WED });
+    t.db.beforeNextWrite = () => mark('jessica');
+    expect((await mark('guilherme')).body.result).toMatchObject({ alreadyDone: false });
+    expect(await t.repo.activeTasks(FAMILY)).toEqual([]);
+  });
+
   it('maps a canceled transaction to a repeated request or a concurrent change, and nothing else', async () => {
     const { db, repo } = await setup();
     const commit = () =>
       repo.commit({
         familyId: FAMILY,
-        change: { puts: [], events: [] },
+        change: { puts: [], unchanged: [], events: [] },
         meta: { correlationId: 'c', traceparent: 't', causationId: 'k', actorType: 'user' },
         idempotency: { scope: 'U', key: 'k', operation: 'X', fingerprint: 'f', status: 200, body: {}, createdAt: '', expiresAt: Number.MAX_SAFE_INTEGER },
       });
