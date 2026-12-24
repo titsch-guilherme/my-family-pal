@@ -14346,6 +14346,7 @@
       "pt-BR": "Feito. ",
       "destinos": [
         "android:menu",
+        "android:home",
         "ios:menu",
         "web:menu",
         "web:home"

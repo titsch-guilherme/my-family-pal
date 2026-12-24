@@ -191,6 +191,7 @@
 
     <string name="menu_range_same_month">%1$s a %2$s de %3$s</string>
     <string name="menu_range_two_months">%1$s de %2$s a %3$s de %4$s</string>
+    <string name="menu_guide_done_step">Feito. </string>
 
     <string name="workouts_next_workout">Próximo treino · %1$s</string>
 </resources>
