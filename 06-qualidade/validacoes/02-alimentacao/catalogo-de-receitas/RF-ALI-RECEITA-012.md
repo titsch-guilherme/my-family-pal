@@ -58,12 +58,17 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Marcar como flexível | ali, and, ios, web |  |  |  |  |  |
-| C02 Ingrediente novo vem fixo | ali, and, ios, web |  |  |  |  |  |
-| C03 Desmarcar | ali, and, ios, web |  |  |  |  |  |
-| C04 Ingrediente sem calorias | ali, and, ios, web |  |  |  |  |  |
-| C05 Cardápio que já existe | ali, and, ios, web |  |  |  |  |  |
+| C01 Marcar como flexível | and, ios, web |  |  |  |  |  |
+| C02 Ingrediente novo vem fixo | and, ios, web |  |  |  |  |  |
+| C03 Desmarcar | and, ios, web |  |  |  |  |  |
+| C04 Ingrediente sem calorias | and, ios, web |  |  |  |  |  |
+| C05 Cardápio que já existe | and, ios, web |  |  |  |  |  |
 | C06 Receita trazida do app | ali, and, ios, web |  |  |  |  |  |
+| C01 Marcar como flexível | ali | unitário (Vitest) | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-receita-012.test.ts` | Local (Vitest) | E1 | passou |
+| C02 Ingrediente novo vem fixo | ali | unitário (Vitest) | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-receita-012.test.ts` | Local (Vitest) | E1 | passou |
+| C03 Desmarcar | ali | unitário (Vitest) | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-receita-012.test.ts` | Local (Vitest) | E1 | passou |
+| C04 Ingrediente sem calorias | ali | unitário (Vitest) | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-receita-012.test.ts` | Local (Vitest) | E1 | passou |
+| C05 Cardápio que já existe | ali | unitário (Vitest) | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-receita-012.test.ts` | Local (Vitest) | E1 | passou |
 
 ## 2. Execuções
 
@@ -71,6 +76,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
+| E1 | 2026-12-24 | `255f2bf6a` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#614; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 
 ## 3. RNF verificados junto
 
