@@ -15,6 +15,11 @@ export const actingMember = (directory: FamilyDirectory | undefined, userId: str
   return member;
 };
 
+/** For an operator, who belongs to no family: only that there is one. */
+export function assertFamilyExists(directory: FamilyDirectory | undefined): asserts directory {
+  if (!directory) throw new NotFoundError('Family not found.', 'family-not-found');
+}
+
 /** An active member of the family; 404 for an unknown or removed member. */
 export const familyMember = (directory: FamilyDirectory, memberId: string): DirectoryMember => {
   const member = directory.members.find((m) => m.memberId === memberId);

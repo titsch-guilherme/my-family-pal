@@ -6,6 +6,7 @@ data: 2026-12-09
 executado_por: Claude (Opus 5.5)
 pedido: "O projeto não tem nenhuma licença! Ele está aberto no Github, faça um ajuste na main para definir a licença"
 atualizado: 2026-12-09
+resumo: "Licença proprietária (todos os direitos reservados) no repositório público"
 ---
 
 # Iteração 20: licença do repositório

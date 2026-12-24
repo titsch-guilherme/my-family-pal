@@ -40,22 +40,30 @@
       <sc-if value="{{s.lista}}">
         <div class="mfp-data-table__wrap"><table class="mfp-data-table">
           <caption>Lotes dos últimos 30 dias</caption>
-          <thead><tr><th scope="col">Lote</th><th scope="col">Operação</th><th scope="col" class="mfp-data-table__num">Linhas</th><th scope="col">Enviado por</th><th scope="col">Situação</th><th scope="col">Desfazer até</th></tr></thead>
+          <thead><tr><th scope="col">Lote</th><th scope="col">Operação</th><th scope="col" class="mfp-data-table__num">Linhas</th><th scope="col">Enviado por</th><th scope="col">Canal</th><th scope="col">Situação</th><th scope="col">Desfazer até</th></tr></thead>
           <tbody>
-            <tr><td><button type="button" class="mfp-button mfp-button--text mfp-button--sm" style="padding:0" onClick="{{toAplicado}}">L-0043</button><br><span class="mfp-data-table__muted">nutrientes-taco-dez.csv</span></td><td>Corrigir nutrientes</td><td class="mfp-data-table__num">1.200</td><td>Caio · hoje, 10:05</td><td><span class="mfp-badge mfp-badge--success">Aplicado (1.198)</span></td><td>12/01/2027</td></tr>
-            <tr><td><button type="button" class="mfp-button mfp-button--text mfp-button--sm" style="padding:0" onClick="{{toPrevia}}">L-0044</button><br><span class="mfp-data-table__muted">verificar-cereais.jsonl</span></td><td>Verificar itens</td><td class="mfp-data-table__num">86</td><td>Caio · hoje, 11:20</td><td><span class="mfp-badge mfp-badge--info">Prévia pronta</span></td><td>—</td></tr>
-            <tr><td>L-0042</td><td>Desativar itens</td><td class="mfp-data-table__num">40</td><td>Rafa · 10/12</td><td><span class="mfp-badge">Desfeito</span></td><td>—</td></tr>
+            <tr><td><button type="button" class="mfp-button mfp-button--text mfp-button--sm" style="padding:0" onClick="{{toAplicado}}">L-0043</button><br><span class="mfp-data-table__muted">nutrientes-taco-dez.csv</span></td><td>Corrigir nutrientes</td><td class="mfp-data-table__num">1.200</td><td>Caio · hoje, 10:05</td><td>web</td><td><span class="mfp-badge mfp-badge--success">Aplicado (1.198)</span></td><td>12/01/2027</td></tr>
+            <tr><td><button type="button" class="mfp-button mfp-button--text mfp-button--sm" style="padding:0" onClick="{{toPrevia}}">L-0044</button><br><span class="mfp-data-table__muted">verificar-cereais.jsonl</span></td><td>Verificar itens</td><td class="mfp-data-table__num">86</td><td>Caio · hoje, 11:20</td><td>API</td><td><span class="mfp-badge mfp-badge--info">Prévia pronta</span></td><td>—</td></tr>
+            <tr><td>L-0042</td><td>Desativar itens</td><td class="mfp-data-table__num">40</td><td>Rafa · 10/12, 15:00</td><td>MCP</td><td><span class="mfp-badge">Desfeito</span></td><td>—</td></tr>
           </tbody></table></div>
       </sc-if>
 
       <sc-if value="{{s.enviar}}">
         <section class="mfp-card" style="max-width:760px"><h2 class="mfp-card__title">Novo lote</h2>
           <div class="bko-col" style="margin-top:12px">
-            <div class="mfp-field"><label class="mfp-field__label" for="op">Operação</label><select class="mfp-field__input" id="op"><option>Corrigir nutrientes e porções</option><option>Criar itens</option><option>Verificar itens (selo)</option><option>Desativar ou reativar itens</option></select></div>
-            <label class="mfp-card mfp-card--filled" style="display:grid;place-items:center;gap:8px;padding:32px;border:2px dashed var(--mfp-border-control);text-align:center;cursor:pointer"><b>Solte o arquivo aqui ou escolha</b><span class="mfp-text-body-sm mfp-text-secondary">CSV ou JSON Lines, até 10.000 linhas. <a href="#modelo">Baixar o modelo da operação</a></span><input type="file" accept=".csv,.jsonl" style="display:none"></label>
+            <div class="mfp-field"><label class="mfp-field__label" for="op">Modelo do arquivo</label><select class="mfp-field__input" id="op"><option>Corrigir nutrientes e porções</option><option>Criar itens</option><option>Verificar itens (selo)</option><option>Desativar ou reativar itens</option></select><p class="mfp-field__help">Cada linha do arquivo diz a operação dela. <a href="#modelo">Baixar este modelo</a></p></div>
+            <label class="mfp-card mfp-card--filled" style="display:grid;place-items:center;gap:8px;padding:32px;border:2px dashed var(--mfp-border-control);text-align:center;cursor:pointer"><b>Solte o arquivo aqui ou escolha</b><span class="mfp-text-body-sm mfp-text-secondary">CSV ou JSON Lines, até 10.000 linhas.</span><input type="file" accept=".csv,.jsonl" style="display:none"></label>
             <div class="mfp-field"><label class="mfp-field__label" for="mt">Motivo</label><input class="mfp-field__input" id="mt" value="Revisão de dezembro pela tabela TACO"></div>
             <div class="bko-row" style="justify-content:flex-end"><button type="button" class="mfp-button mfp-button--text" onClick="{{toLista}}">Cancelar</button><button type="button" class="mfp-button mfp-button--primary" onClick="{{toValidando}}">Enviar e gerar prévia</button></div>
           </div>
+        </section>
+      </sc-if>
+
+      <sc-if value="{{s.recusado}}">
+        <section class="bko-col" style="max-width:760px">
+          <div><h2 class="mfp-text-h2">L-0045 · Arquivo recusado</h2><p class="mfp-text-body-sm mfp-text-secondary">catalogo-completo.csv · enviado por Caio · hoje, 11:40</p></div>
+          <div class="mfp-banner mfp-banner--danger"><svg class="mfp-banner__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3 2 21h20zM12 10v4M12 17h.01"></path></svg><div class="mfp-banner__content"><p class="mfp-banner__title">O arquivo não segue o modelo: falta a coluna barcode.</p><p class="mfp-banner__body">Nada mudou no catálogo. Corrija o arquivo e envie de novo.</p></div></div>
+          <div class="bko-row"><button type="button" class="mfp-button mfp-button--text" onClick="{{toLista}}">Voltar aos lotes</button><button type="button" class="mfp-button mfp-button--primary" onClick="{{toEnviar}}">Enviar outro arquivo</button></div>
         </section>
       </sc-if>
 
@@ -71,22 +79,22 @@
         <section class="bko-col">
           <div class="bko-row" style="justify-content:space-between">
             <div><h2 class="mfp-text-h2">L-0043 · Corrigir nutrientes</h2><p class="mfp-text-body-sm mfp-text-secondary">nutrientes-taco-dez.csv · enviado por Caio · {{prevLinha}}</p></div>
-            <sc-if value="{{s.previa}}"><div class="bko-row"><button type="button" class="mfp-button mfp-button--text" onClick="{{toLista}}">Descartar</button><button type="button" class="mfp-button mfp-button--primary" onClick="{{toAplicando}}">Aplicar 1.198 linhas válidas</button></div></sc-if>
+            <sc-if value="{{s.previa}}"><div class="bko-row"><button type="button" class="mfp-button mfp-button--text" onClick="{{toLista}}">Voltar aos lotes</button><button type="button" class="mfp-button mfp-button--primary" onClick="{{toAplicando}}">Aplicar 1.198 linhas válidas</button></div></sc-if>
             <sc-if value="{{aplicadoAny}}"><div class="mfp-inline-confirm mfp-inline-confirm--danger mfp-inline-confirm--end">
               <button type="button" class="mfp-button mfp-button--outline" aria-expanded="{{undoOpen}}" onClick="{{toDesfazer}}">Desfazer lote</button>
               <sc-if value="{{s.desfazer}}"><section class="mfp-inline-confirm__panel" role="dialog" aria-label="Desfazer o lote L-0043?">
                 <p class="mfp-inline-confirm__title">Desfazer o lote L-0043?</p>
-                <p class="mfp-inline-confirm__body">Gera um lote inverso que devolve os 1.198 itens à versão anterior. 6 itens mudaram depois do lote e ficam de fora; eles aparecem na prévia do lote inverso.</p>
+                <p class="mfp-inline-confirm__body">Gera um lote inverso que devolve os itens à versão anterior e desativa os que o lote criou. O que mudou depois do lote fica de fora e aparece na prévia do lote inverso.</p>
                 <div class="mfp-field"><label class="mfp-field__label">Motivo</label><input class="mfp-field__input" value="Valores de sódio vieram em mg, não em g"></div>
                 <div class="mfp-inline-confirm__actions"><button type="button" class="mfp-button mfp-button--text" onClick="{{toAplicado}}">Cancelar</button><button type="button" class="mfp-button mfp-button--danger" onClick="{{toAplicado}}">Gerar lote inverso</button></div>
               </section></sc-if>
             </div></sc-if>
           </div>
           <sc-if value="{{s.vencida}}"><div class="mfp-banner mfp-banner--warning"><svg class="mfp-banner__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3 2 21h20zM12 10v4M12 17h.01"></path></svg><div class="mfp-banner__content"><p class="mfp-banner__title">A prévia venceu</p><p class="mfp-banner__body">Prévias valem 24 horas, porque o catálogo pode ter mudado. Gere a prévia de novo com o mesmo arquivo.</p></div><button type="button" class="mfp-button mfp-button--text" onClick="{{toValidando}}">Gerar de novo</button></div></sc-if>
-          <dl class="mfp-stat-group" style="grid-template-columns:repeat(4,minmax(0,1fr))">
-            <div class="mfp-stat"><dt>Linhas</dt><dd>1.200</dd></div><div class="mfp-stat"><dt>{{st1}}</dt><dd>1.198</dd></div><div class="mfp-stat"><dt>Com erro</dt><dd>2</dd></div><div class="mfp-stat"><dt>Famílias afetadas</dt><dd>3.410</dd></div>
+          <dl class="mfp-stat-group" style="grid-template-columns:repeat(5,minmax(0,1fr))">
+            <div class="mfp-stat"><dt>Linhas</dt><dd>1.200</dd></div><div class="mfp-stat"><dt>{{stN}}</dt><dd>0</dd></div><div class="mfp-stat"><dt>{{stA}}</dt><dd>1.198</dd></div><div class="mfp-stat"><dt>Sem mudança</dt><dd>0</dd></div><div class="mfp-stat"><dt>Com erro</dt><dd>2</dd></div>
           </dl>
-          <div class="bko-row" role="group" aria-label="Filtrar linhas"><button type="button" class="mfp-chip" aria-pressed="false">Todas</button><button type="button" class="mfp-chip" aria-pressed="true">Com erro (2)</button><button type="button" class="mfp-chip" aria-pressed="false">Alteradas</button></div>
+          <div class="bko-row" role="group" aria-label="Filtrar linhas"><button type="button" class="mfp-chip" aria-pressed="true">Todas</button><button type="button" class="mfp-chip" aria-pressed="false">Com erro (2)</button><button type="button" class="mfp-chip" aria-pressed="false">Alteradas</button></div>
           <div class="mfp-data-table__wrap"><table class="mfp-data-table mfp-data-table--compact">
             <thead><tr><th scope="col" class="mfp-data-table__num">Linha</th><th scope="col">Item</th><th scope="col">Campo</th><th scope="col">Antes</th><th scope="col">Depois</th><th scope="col">Resultado</th></tr></thead>
             <tbody>
@@ -94,6 +102,7 @@
               <tr><td class="mfp-data-table__num">918</td><td>ali_99999</td><td>—</td><td>—</td><td>—</td><td><span class="mfp-badge mfp-badge--danger">Erro: item não existe</span></td></tr>
               <tr><td class="mfp-data-table__num">2</td><td>Arroz branco cozido</td><td>Proteína (g/100 g)</td><td class="mfp-data-table__diff-old">2,5</td><td class="mfp-data-table__diff-new">2,7</td><td><span class="mfp-badge mfp-badge--success">{{okTxt}}</span></td></tr>
             </tbody></table></div>
+          <div class="mfp-data-table__footer"><span>Página 1 de 12 · 100 por página</span><div class="bko-row"><button type="button" class="mfp-button mfp-button--text mfp-button--sm" disabled>Página anterior</button><button type="button" class="mfp-button mfp-button--text mfp-button--sm">Próxima página</button></div></div>
           <div class="mfp-data-table__footer"><span>Linhas com erro não são aplicadas; corrija o arquivo e envie de novo, se quiser.</span><a href="#relatorio">Baixar relatório completo</a></div>
         </section>
       </sc-if>
@@ -133,7 +142,7 @@ class Component extends DCLogic {
     const st = this.state || {};
     const B = window.mfpBko;
     const theme = st.theme || q.get('theme') || 'system';
-    const STATES = [["lista", "Lista de lotes"], ["enviar", "Enviar lote"], ["validando", "Validando (prévia em andamento)"], ["previa", "Prévia pronta"], ["vencida", "Prévia vencida"], ["aplicando", "Aplicando"], ["aplicado", "Aplicado"], ["desfazer", "Desfazer lote: confirmação"]];
+    const STATES = [["lista", "Lista de lotes"], ["enviar", "Enviar lote"], ["validando", "Validando (prévia em andamento)"], ["recusado", "Arquivo recusado"], ["previa", "Prévia pronta"], ["vencida", "Prévia vencida"], ["aplicando", "Aplicando"], ["aplicado", "Aplicado"], ["desfazer", "Desfazer lote: confirmação"]];
     const state = st.state || q.get('state') || STATES[0][0];
     const s = {}; STATES.forEach(([id]) => { s[id] = id === state; });
     const papel = st.papel || q.get('papel') || 'admin';
@@ -145,7 +154,7 @@ class Component extends DCLogic {
       proc: s.aplicando ? { titulo: 'Aplicando o lote L-0043', pct: '64%', n: 64, feito: '767 de 1.198 itens' } : { titulo: 'Gerando a prévia do lote L-0043', pct: '35%', n: 35, feito: '420 de 1.200 linhas conferidas' },
       temPrevia: s.previa || s.vencida || s.aplicado || s.desfazer, aplicadoAny: s.aplicado || s.desfazer, undoOpen: String(!!s.desfazer),
       prevLinha: (s.aplicado || s.desfazer) ? 'aplicado hoje, 10:31' : (s.vencida ? 'prévia de ontem, 09:10 (vencida)' : 'prévia válida até amanhã, 10:05'),
-      st1: (s.aplicado || s.desfazer) ? 'Aplicadas' : 'Válidas', okTxt: (s.aplicado || s.desfazer) ? 'Aplicada' : 'Válida',
+      stN: (s.aplicado || s.desfazer) ? 'Criadas' : 'Novas', stA: (s.aplicado || s.desfazer) ? 'Atualizadas' : 'Atualizações', okTxt: (s.aplicado || s.desfazer) ? 'Aplicada' : 'Válida',
       toEnviar: go('enviar'), toLista: go('lista'), toValidando: go('validando'), toPrevia: go('previa'), toAplicando: go('aplicando'), toAplicado: go('aplicado'), toDesfazer: go('desfazer') };
     return Object.assign({
       theme, themes: B.themes(this, theme), sizes: B.sizes(), nav: B.nav('lotes', papel), op: B.op(papel),
