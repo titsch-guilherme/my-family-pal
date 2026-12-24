@@ -9,13 +9,17 @@ import { toolsFrom } from '../src/domain/tool.ts';
 import { call, connect, contracts, fakeApi, samples, testApp, tools } from './helpers.ts';
 
 const operations = tools.flatMap((tool) => Object.values(tool.operations));
+const DASHBOARD_ONLY = ['backoffice/AdminApproveActionRequest', 'backoffice/AdminGetActionRequest'];
 const readContract = (path: string) => JSON.parse(readFileSync(new URL(`../../../contratos/${path}`, import.meta.url), 'utf8')) as AdminContract;
 
 describe('parity with the management API', () => {
   it('[RF-BKO-MCP-002] C01 has one tool for each administrative operation of the contracts folder', () => {
-    const inFolder = contractPaths().map((path) => `${path.split('/')[0]}/${readContract(path).title}`);
+    const all = contractPaths().map((path) => ({ id: `${path.split('/')[0]}/${readContract(path).title}`, tool: readContract(path)['x-mcp'].tool }));
+    const inFolder = all.filter(({ tool }) => tool !== null).map(({ id }) => id);
     expect(inFolder.length).toBeGreaterThan(80);
     expect(operations.map(({ id }) => id).toSorted()).toEqual(inFolder.toSorted());
+    // An AI client may not approve its own request (RN-BKO-MCP-002): no other operation is left out.
+    expect(all.filter(({ tool }) => tool === null).map(({ id }) => id).toSorted()).toEqual(DASHBOARD_ONLY);
   });
 
   it('[RF-BKO-MCP-002] C02 fails when the generated list is behind the contracts (pnpm generate:tools)', () => {
@@ -28,7 +32,7 @@ describe('parity with the management API', () => {
   });
 
   it('[RF-BKO-MCP-002] C01 takes the parameters of the contract, and never lets the model choose the step', () => {
-    for (const contract of contracts) {
+    for (const contract of contracts.filter((c) => c['x-mcp'].tool !== null)) {
       const tool = tools.find(({ operations: own }) => Object.values(own).some(({ id }) => id === `${contract['x-contract'].service}/${contract.title}`));
       const source = (contract['x-contract'].route.startsWith('GET') ? contract.properties.params?.properties : contract.properties) as Record<string, unknown>;
       const names = Object.keys(source).filter((name) => name !== 'dryRun');
@@ -97,6 +101,6 @@ describe('parity with the management API', () => {
     const implemented = implementedOperations();
     expect(implemented).toContain('backoffice/AdminGetMyOperator');
     const available = toolsFrom(contracts, (id) => implemented.includes(id));
-    expect(available.flatMap((tool) => Object.values(tool.operations).map(({ id }) => id)).toSorted()).toEqual(implemented);
+    expect(available.flatMap((tool) => Object.values(tool.operations).map(({ id }) => id)).toSorted()).toEqual(implemented.filter((id) => !DASHBOARD_ONLY.includes(id)));
   });
 });
