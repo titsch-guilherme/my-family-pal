@@ -23,6 +23,7 @@ export const toCloudEvent = (event: DomainEvent, meta: EventMetadata): CloudEven
   correlationid: meta.correlationId,
   causationid: meta.causationId,
   actortype: meta.actorType,
+  ...(meta.actorId ? { actorid: meta.actorId } : {}),
   traceparent: meta.traceparent,
   data: event.data,
 });

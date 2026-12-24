@@ -4,6 +4,7 @@ import { Ajv2020 } from 'ajv/dist/2020.js';
 import { describe, expect, it } from 'vitest';
 import { createAccessRecorder, createPreTokenHandler } from '../src/adapters/inbound/cognito/triggers.ts';
 import { DynamoReadModel } from '../src/adapters/outbound/dynamodb/dynamo-read-model.ts';
+import { MemoryTimeline } from '../src/adapters/outbound/memory/memory-timeline.ts';
 import { createAdminRecords } from '../src/application/admin-records.ts';
 import { createAdminSearch } from '../src/application/admin-search.ts';
 import type { UserView } from '../src/domain/views.ts';
@@ -120,7 +121,7 @@ describe('last access', () => {
   it('is kept on every token of a registered account, shown in the search and erased with the account', async () => {
     const { h } = await setup();
     const now = h.commands.clock.now;
-    const handler = createPreTokenHandler(h.views, open, undefined, undefined, createAccessRecorder(h.views, now, () => {}));
+    const handler = createPreTokenHandler(h.views, open, undefined, undefined, createAccessRecorder(h.views, new MemoryTimeline(), now, () => {}));
     await handler(token(PEOPLE.marina.userId));
     await handler(token('not-registered'));
     expect([...h.views.accesses.values()]).toEqual([{ userId: PEOPLE.marina.userId, clientId: 'client-a', lastUsedAt: now().toISOString(), loginProviders: ['google', 'password'] }]);
@@ -134,7 +135,7 @@ describe('last access', () => {
     const { h, records } = await setup();
     const { userId } = PEOPLE.marina;
     const now = h.commands.clock.now;
-    const handler = createPreTokenHandler(h.views, open, undefined, async () => true, createAccessRecorder(h.views, now, () => {}));
+    const handler = createPreTokenHandler(h.views, open, undefined, async () => true, createAccessRecorder(h.views, new MemoryTimeline(), now, () => {}));
     const providers = async () => (await records.getUser({ userId })).loginProviders;
     expect(await providers()).toEqual([]);
     const { identities: _, ...native } = token(userId).request.userAttributes;
@@ -152,7 +153,7 @@ describe('last access', () => {
     const { h } = await setup();
     const errors: unknown[] = [];
     for (const recordAccess of [() => Promise.reject(new Error('throttled')), () => new Promise<void>(() => {})]) {
-      const recorder = createAccessRecorder({ recordAccess }, () => new Date(), (error) => errors.push(error), 5);
+      const recorder = createAccessRecorder({ recordAccess }, new MemoryTimeline(), () => new Date(), (error) => errors.push(error), 5);
       const { response } = await createPreTokenHandler(h.views, open, undefined, undefined, recorder)(token(PEOPLE.marina.userId));
       expect(response).toHaveProperty('claimsAndScopeOverrideDetails');
     }

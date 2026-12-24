@@ -7,6 +7,7 @@ import type * as kms from 'aws-cdk-lib/aws-kms';
 import * as s3 from 'aws-cdk-lib/aws-s3';
 import type { Construct } from 'constructs';
 import type { EnvConfig } from '../../envs/_schema.ts';
+import { AUDIT_ABOUT_INDEX } from './management-access.ts';
 
 export class BackofficeDataStack extends Stack {
   readonly controlTable: dynamodb.TableV2;
@@ -29,6 +30,10 @@ export class BackofficeDataStack extends Stack {
       ...common,
       tableName: `mfp-${config.name}-backoffice-audit`,
       sortKey: { name: 'SK', type: dynamodb.AttributeType.STRING },
+      // What was done to one family or account, for its timeline (RF-BKO-VISAO-006).
+      globalSecondaryIndexes: [
+        { indexName: AUDIT_ABOUT_INDEX, partitionKey: { name: 'about', type: dynamodb.AttributeType.STRING }, sortKey: { name: 'SK', type: dynamodb.AttributeType.STRING } },
+      ],
     });
     // The files are copies of the trail, made again at any time: none is kept, in any environment.
     this.exportBucket = new s3.Bucket(this, 'Exports', {

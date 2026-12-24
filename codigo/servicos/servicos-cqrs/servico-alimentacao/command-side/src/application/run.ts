@@ -116,11 +116,12 @@ export async function run(deps: RunDeps, envelope: CommandEnvelope, decide: () =
           traceparent: envelope.traceparent,
           causationId: envelope.idempotency.key,
           actorType: envelope.actor.type,
+          actorId: envelope.actor.userId,
         },
         idempotency: envelope.idempotency.recordFor(output),
       });
       if (plan.followUp) {
-        const meta = { correlationId: envelope.correlationId, traceparent: envelope.traceparent, causationId: envelope.idempotency.key, actorType: envelope.actor.type };
+        const meta = { correlationId: envelope.correlationId, traceparent: envelope.traceparent, causationId: envelope.idempotency.key, actorType: envelope.actor.type, actorId: envelope.actor.userId };
         await plan.followUp((next) => deps.store.commit({ puts: next.puts, deletes: [], events: next.events, meta }));
       }
       return output;

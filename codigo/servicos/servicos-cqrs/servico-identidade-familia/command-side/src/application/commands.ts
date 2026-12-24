@@ -81,6 +81,7 @@ const run = async <R>(deps: CommandDeps, envelope: CommandEnvelope, plan: Plan<R
           traceparent: envelope.traceparent,
           causationId: envelope.idempotency.key,
           actorType: actor.type,
+          actorId: actor.userId,
         },
         idempotency: envelope.idempotency.recordFor(plan.stored ? plan.stored(output) : output),
       });
