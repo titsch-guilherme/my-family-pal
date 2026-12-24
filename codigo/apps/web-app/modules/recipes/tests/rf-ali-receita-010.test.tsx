@@ -117,7 +117,7 @@ describe('RF-ALI-RECEITA-010 Ver as receitas do app e adicionar à família', ()
 
   it('[RF-ALI-RECEITA-010] C03 o serviço recebe o idioma do app, para os nomes da cópia', async () => {
     const sent: HttpRequest[] = [];
-    const http: HttpClient = { request: async <T,>(r: HttpRequest) => (sent.push(r), (r.method === 'POST' ? { result: { recipeId: 'R1' } } : { items: [], nextCursor: null }) as T) };
+    const http: HttpClient = { request: async (r: HttpRequest) => (sent.push(r), ({ data: r.method === 'POST' ? { result: { recipeId: 'R1' } } : { items: [], nextCursor: null } }) as never) };
     const gateway = createHttpRecipesGateway(http);
     await gateway.searchAppRecipes('F1', { text: 'arroz' });
     await gateway.getAppRecipe('F1', 'receita-x');
