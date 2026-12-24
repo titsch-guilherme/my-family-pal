@@ -2,6 +2,9 @@ package com.myfamilypal.feature.foods.adapters.inbound
 
 import com.myfamilypal.core.common.nutrition.NutritionNames
 import com.myfamilypal.core.common.nutrition.nameOf
+import com.myfamilypal.core.navigation.UnitChoice
+import com.myfamilypal.core.navigation.UnitConversion
+import com.myfamilypal.core.navigation.UnitsInUse
 import com.myfamilypal.feature.foods.domain.FoodDetail
 import com.myfamilypal.feature.foods.domain.Measure
 import com.myfamilypal.feature.foods.domain.MenuMealGroup
@@ -44,7 +47,52 @@ internal object FoodsFormat {
 
     fun unit(liquid: Boolean) = if (liquid) "mL" else "g"
 
-    fun amount(value: Double, unit: String) = "${num(value, 2)} $unit"
+    /** An amount with its unit; g and mL in the unit of the preferences: "250 g", or "8,8 oz" in US (RN-ALI-ALIMENTO-011). */
+    fun amount(value: Double, unit: String) = if (unit == "g" || unit == "mL") foodAmount(value, unit == "mL") else "${num(value, 2)} $unit"
+
+    /** The basis of the nutrient values, always 100 g or 100 mL: the nutrients keep the unit of the label. */
+    fun basis(liquid: Boolean) = "${num(100.0, 0)} ${unit(liquid)}"
+
+    // Food amounts in the unit of the preferences (RN-ALI-ALIMENTO-011, RN-IDF-MEMBRO-018/-019): the service keeps grams
+    // and millilitres; the screen converts on the way out and on the way in, as the web's `food-units.ts`. Nutrients (g,
+    // mg, kcal) and the values per 100 g or 100 mL keep their units.
+
+    /** True when the account (or the app language) uses oz and fl oz. */
+    fun us(): Boolean = UnitsInUse.current.food == UnitChoice.Food.Us
+
+    private fun shownUnit(liquid: Boolean) = if (liquid) UnitConversion.Shown.FlOz else UnitConversion.Shown.Oz
+
+    /** "g", "mL", "oz" or "fl oz" (the symbols of `nutrition.unitOz` and `nutrition.unitFlOz`). */
+    fun foodUnit(liquid: Boolean) = if (!us()) unit(liquid) else if (liquid) "fl oz" else "oz"
+
+    /** An amount kept in g or mL as the screen shows it: one decimal in oz and fl oz (DEC-647), two in g and mL. */
+    fun shownFood(si: Double, liquid: Boolean): Double = if (us()) UnitConversion.shown(si, shownUnit(liquid)) else si
+
+    /** An amount typed on the screen, as kept in g or mL. */
+    fun storedFood(typed: Double, liquid: Boolean): Double = if (us()) UnitConversion.toSi(typed, shownUnit(liquid)) else typed
+
+    /** The form with the label serving typed in oz or fl oz turned into g or mL, as the service keeps it. */
+    fun storedServing(form: com.myfamilypal.feature.foods.domain.FoodForm): com.myfamilypal.feature.foods.domain.FoodForm {
+        if (!us() || !form.perServing) return form
+        val typed = com.myfamilypal.feature.foods.domain.FoodRules.parseDecimal(form.servingAmount)?.takeIf { !it.isNaN() && it > 0 } ?: return form
+        return form.copy(servingAmount = storedFood(typed, form.liquid).toString())
+    }
+
+    /** "200 mL" or "6,8 fl oz". */
+    fun foodAmount(si: Double, liquid: Boolean) = "${num(shownFood(si, liquid), 2)} ${foodUnit(liquid)}"
+
+    /** The measures that are a plain amount: `gram` and `milliliter`; the liquid flag of the one given, else null. */
+    fun plainMeasureLiquid(measureId: String?): Boolean? = when (measureId) {
+        "gram" -> false
+        "milliliter" -> true
+        else -> null
+    }
+
+    /** The quantity of a measure as typed on the screen: in oz or fl oz for the plain measures in US, else as kept. */
+    fun typedQuantity(stored: Double, measureId: String?) = plainMeasureLiquid(measureId)?.let { shownFood(stored, it) } ?: stored
+
+    /** The quantity typed for a measure, as kept: back to g or mL for the plain measures. */
+    fun storedQuantity(typed: Double, measureId: String?) = plainMeasureLiquid(measureId)?.let { storedFood(typed, it) } ?: typed
 
     fun categoryName(id: String?) = NutritionNames.categories.nameOf(id, locale())
     fun allergenName(id: String) = NutritionNames.allergens.nameOf(id, locale())

@@ -60,11 +60,12 @@ internal fun EditEntrySheet(
     onClose: () -> Unit,
 ) {
     val res = LocalContext.current.resources
-    var quantity by remember(entry.entryId) { mutableStateOf(FoodsFormat.num(entry.quantity ?: 1.0, 2)) }
+    // Grams and millilitres are typed in oz and fl oz in US and kept in g and mL (RN-ALI-ALIMENTO-011).
+    var quantity by remember(entry.entryId) { mutableStateOf(FoodsFormat.num(FoodsFormat.typedQuantity(entry.quantity ?: 1.0, entry.measureId), 2)) }
     var measureId by remember(entry.entryId) { mutableStateOf(entry.measureId.orEmpty()) }
     var meal by remember(entry.entryId) { mutableStateOf(entry.meal) }
     val hasQuantity = entry.kind != EntryKind.Quick
-    val q = DiaryFormat.parseQuantity(quantity)
+    val q = DiaryFormat.parseQuantity(quantity)?.let { FoodsFormat.storedQuantity(it, measureId.ifEmpty { entry.measureId }) }
     val foodOfEntry = food?.takeIf { entry.kind == EntryKind.Food && it.foodId == entry.sourceId }
     val measures = foodOfEntry?.let(DiaryFormat::recordableMeasures).orEmpty()
     val measure = measures.firstOrNull { it.measureId == measureId }

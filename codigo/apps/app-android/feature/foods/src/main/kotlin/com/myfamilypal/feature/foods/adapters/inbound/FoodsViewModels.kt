@@ -340,7 +340,8 @@ class FoodDetailViewModel @Inject constructor(private val diary: DiaryUseCases, 
 class FoodFormViewModel @Inject constructor(useCases: FoodsUseCases, changes: FoodsChanges, private val createdFood: CreatedFood) : FoodsBaseViewModel(useCases, changes) {
     data class Content(val context: FoodsContext, val foodId: String?, val initial: FoodForm, val form: FoodForm, val submitted: Boolean = false) {
         val editing get() = foodId != null
-        val validation get() = form.validate()
+        // The label serving typed in oz or fl oz is kept in g or mL (RN-ALI-ALIMENTO-011).
+        val validation get() = FoodsFormat.storedServing(form).validate()
         val shownErrors get() = if (submitted) validation.errors else emptyMap()
     }
 
@@ -388,9 +389,10 @@ class FoodFormViewModel @Inject constructor(useCases: FoodsUseCases, changes: Fo
     fun save(): FormField? {
         val c = (state.value as? Load.Ready)?.value ?: return null
         _state.value = Load.Ready(c.copy(submitted = true))
-        val validation = c.form.validate()
+        val stored = FoodsFormat.storedServing(c.form)
+        val validation = stored.validate()
         if (validation.input == null) return validation.errors.keys.firstOrNull()
-        run({ useCases.save(c.context, c.form, c.foodId) }) { id ->
+        run({ useCases.save(c.context, stored, c.foodId) }) { id ->
             val code = barcode
             if (forRecipe) createdFood.give(id)
             changes.changed(if (code != null && c.foodId == null && c.form.barcode.trim() == code) FoodsNotice.CreatedWithCode(code) else FoodsNotice.Saved)
@@ -437,9 +439,11 @@ class FamilyFoodViewModel @Inject constructor(useCases: FoodsUseCases, changes: 
     }
 
     /** Adds the measure and stays on the screen with the new line (the snackbar confirms). */
+    /** [amount] as typed: in oz or fl oz in US, kept in g or mL (RN-ALI-ALIMENTO-011). */
     fun addMeasure(kind: String, amount: Double, name: String, onDone: () -> Unit) {
         val c = (state.value as? Load.Ready)?.value ?: return
-        run({ useCases.addMeasure(c.context, c.food.foodId, kind, amount, name) }) {
+        val stored = FoodsFormat.storedFood(amount, c.food.liquid)
+        run({ useCases.addMeasure(c.context, c.food.foodId, kind, stored, name) }) {
             onDone()
             changes.changed()
             emit(FoodsEffect.Snackbar(FoodsNotice.MeasureAdded))

@@ -129,7 +129,7 @@ fun FoodMeasuresRoute(foodId: String, viewModel: FamilyFoodViewModel = hiltViewM
                         equals,
                         { equals = it },
                         Modifier.focusRequester(amountFocus),
-                        unit = unit,
+                        unit = FoodsFormat.foodUnit(food.liquid),
                         kind = MfpFieldKind.Decimal,
                         error = if (submitted && amountInvalid) stringResource(R.string.foods_error_positive) else null,
                     )

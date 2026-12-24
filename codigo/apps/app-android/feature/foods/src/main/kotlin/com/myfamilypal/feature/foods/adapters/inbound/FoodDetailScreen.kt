@@ -228,7 +228,7 @@ private fun ColumnScope.DetailBody(c: FoodDetailViewModel.Content, error: Action
         else -> stringResource(R.string.foods_source_base)
     }
     Panel {
-        PanelHeading(stringResource(R.string.nutrition_facts_per, FoodsFormat.amount(100.0, FoodsFormat.unit(f.liquid))))
+        PanelHeading(stringResource(R.string.nutrition_facts_per, FoodsFormat.basis(f.liquid)))
         MfpNutritionFacts(factsRows(f), note = note)
     }
 }

@@ -3,6 +3,9 @@ package com.myfamilypal.feature.recipes.adapters.inbound
 import android.content.res.Resources
 import com.myfamilypal.core.common.nutrition.NutritionNames
 import com.myfamilypal.core.common.nutrition.nameOf
+import com.myfamilypal.core.navigation.UnitChoice
+import com.myfamilypal.core.navigation.UnitConversion
+import com.myfamilypal.core.navigation.UnitsInUse
 import com.myfamilypal.feature.recipes.R
 import com.myfamilypal.feature.recipes.domain.FoodDetail
 import com.myfamilypal.feature.recipes.domain.Meal
@@ -35,6 +38,39 @@ internal object RecipesFormat {
     fun percent(value: Int): String = NumberFormat.getPercentInstance(locale()).format(value / 100.0)
     fun lower(text: String) = text.lowercase(locale())
     fun unit(liquid: Boolean) = if (liquid) "mL" else "g"
+
+    // Food amounts in the unit of the preferences (RN-ALI-ALIMENTO-011, RN-IDF-MEMBRO-018/-019), as the foods feature:
+    // the service keeps grams and millilitres; the screen converts on the way out and on the way in.
+
+    fun us(): Boolean = UnitsInUse.current.food == UnitChoice.Food.Us
+
+    private fun shownUnit(liquid: Boolean) = if (liquid) UnitConversion.Shown.FlOz else UnitConversion.Shown.Oz
+
+    /** "g", "mL", "oz" or "fl oz". */
+    fun foodUnit(liquid: Boolean) = if (!us()) unit(liquid) else if (liquid) "fl oz" else "oz"
+
+    /** A food amount kept in g or mL, as shown: "185 g", or "6,5 oz" in US (one decimal, DEC-647). */
+    fun foodAmount(si: Double, liquid: Boolean, digits: Int = 1): String =
+        if (us()) "${num(UnitConversion.shown(si, shownUnit(liquid)), 1)} ${foodUnit(liquid)}" else "${num(si, digits)} ${unit(liquid)}"
+
+    /** `gram` and `milliliter`: the measures that are a plain amount, with whether it is a volume; else null. */
+    fun plainMeasureLiquid(measureId: String?): Boolean? = when (measureId) {
+        "gram" -> false
+        "milliliter" -> true
+        else -> null
+    }
+
+    /** The quantity of a measure as typed: in oz or fl oz for the plain measures in US, else as kept. */
+    fun typedQuantity(stored: Double, measureId: String?): Double {
+        val liquid = plainMeasureLiquid(measureId) ?: return stored
+        return if (us()) UnitConversion.shown(stored, shownUnit(liquid)) else stored
+    }
+
+    /** The quantity typed for a measure, as kept: back to g or mL for the plain measures. */
+    fun storedQuantity(typed: Double, measureId: String?): Double {
+        val liquid = plainMeasureLiquid(measureId) ?: return typed
+        return if (us()) UnitConversion.toSi(typed, shownUnit(liquid)) else typed
+    }
 
     fun allergenName(id: String) = NutritionNames.allergens.nameOf(id, locale())
     fun restrictionName(id: String) = NutritionNames.restrictions.firstOrNull { it.id == id }?.name(locale()) ?: id
@@ -84,8 +120,7 @@ internal object RecipesFormat {
     fun measureLabel(measureName: String?, quantity: Double): String {
         if (measureName.isNullOrEmpty()) return ""
         val universal = NutritionNames.universalMeasures.firstOrNull { it.id == measureName }
-        if (universal?.id == "gram") return "g"
-        if (universal?.id == "milliliter") return "mL"
+        plainMeasureLiquid(universal?.id)?.let { return foodUnit(it) }
         val kind = NutritionNames.measureKinds.firstOrNull { it.id == measureName }
         val name = universal?.let { lower(it.name(locale())) } ?: kind?.let { lower(it.name(locale())) } ?: measureName
         if (quantity < 2) return name
@@ -96,18 +131,22 @@ internal object RecipesFormat {
 
     /** "500 g", "1 xícara · 185 g". */
     fun ingredientMeta(i: RecipeIngredient): String {
-        val unit = measureLabel(i.measureName, i.quantity)
-        val main = "${num(i.quantity, 2)} $unit".trim()
-        if (unit == "g" || unit == "mL" || i.baseAmount == null) return main
-        return "$main · ${num(i.baseAmount, 1)} ${unit(i.liquid)}"
+        plainMeasureLiquid(i.measureName)?.let { return foodAmount(i.quantity, it, 2) }
+        val main = "${num(i.quantity, 2)} ${measureLabel(i.measureName, i.quantity)}".trim()
+        if (i.baseAmount == null) return main
+        return "$main · ${foodAmount(i.baseAmount, i.liquid)}"
     }
 
     /** "mililitros", "xícara (240 mL)", "garrafa (200 mL)". */
-    fun measureOption(m: Measure, liquid: Boolean): String {
+    fun measureOption(res: Resources, m: Measure, liquid: Boolean): String {
         val universal = NutritionNames.universalMeasures.firstOrNull { it.id == m.measureId }
-        if (m.measureId == "gram" || m.measureId == "milliliter") return lower(universal!!.name(locale()))
+        if (m.measureId == "gram" || m.measureId == "milliliter") {
+            // "onças" or "onças fluidas" in US: what is typed is in oz or fl oz.
+            if (us()) return res.getString(if (m.measureId == "milliliter") R.string.nutrition_fluid_ounces else R.string.nutrition_ounces)
+            return lower(universal!!.name(locale()))
+        }
         val name = universal?.let { lower(it.name(locale())) } ?: m.name ?: lower(NutritionNames.measureKinds.nameOf(m.kind, locale()))
-        return "$name (${num(m.baseAmount, 2)} ${unit(liquid)})"
+        return "$name (${foodAmount(m.baseAmount, liquid, 2)})"
     }
 
     /** Measures of a food for an ingredient: grams or milliliters, its own, then the other universal ones (RF-ALI-RECEITA-008 C02). */

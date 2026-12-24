@@ -101,6 +101,7 @@ private fun FormBody(c: FoodFormViewModel.Content, error: ActionError?, focus: M
     val errors = c.shownErrors
     val barcodeTaken = error?.code == "barcode-in-family"
     val unit = FoodsFormat.unit(form.liquid)
+    val shownUnit = FoodsFormat.foodUnit(form.liquid)
     val optional = stringResource(R.string.nutrition_optional)
     fun Modifier.at(field: FormField) = this.focusRequester(focus.getValue(field))
 
@@ -149,7 +150,7 @@ private fun FormBody(c: FoodFormViewModel.Content, error: ActionError?, focus: M
         basis()
         MacroPair(
             {
-                MacroField(stringResource(R.string.foods_label_serving), unit, form.servingAmount, errors[FormField.ServingAmount], Modifier.at(FormField.ServingAmount)) { v ->
+                MacroField(stringResource(R.string.foods_label_serving), shownUnit, form.servingAmount, errors[FormField.ServingAmount], Modifier.at(FormField.ServingAmount)) { v ->
                     onEdit { it.copy(servingAmount = v) }
                 }
             },
@@ -218,7 +219,7 @@ private fun MacroPair(first: @Composable () -> Unit, second: (@Composable () -> 
 /** "O app guarda por 100 g (217 kcal) e cria a medida “fatia = 30 g”." while the serving values are valid. */
 @Composable
 private fun storedPreview(form: FoodForm, unit: String): String? {
-    val serving = FoodRules.parseDecimal(form.servingAmount)?.takeIf { !it.isNaN() && it > 0 } ?: return null
+    val serving = FoodRules.parseDecimal(form.servingAmount)?.takeIf { !it.isNaN() && it > 0 }?.let { FoodsFormat.storedFood(it, form.liquid) } ?: return null
     val carbs = FoodRules.parseDecimal(form.carbsG)?.takeUnless { it.isNaN() } ?: return null
     val protein = FoodRules.parseDecimal(form.proteinG)?.takeUnless { it.isNaN() } ?: return null
     val fat = FoodRules.parseDecimal(form.fatG)?.takeUnless { it.isNaN() } ?: return null

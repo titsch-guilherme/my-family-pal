@@ -220,7 +220,7 @@ private fun IngredientSearch(s: RecipeFormViewModel.State, snackbar: SnackbarHos
                     r.value.forEach { f ->
                         MfpFoodItem(
                             name = f.name,
-                            meta = stringResource(R.string.recipes_food_line, sourceName(f.family), "${RecipesFormat.num(f.baseAmount, 0)} ${RecipesFormat.unit(f.liquid)}", RecipesFormat.kcal(f.perDefault.kcal)),
+                            meta = stringResource(R.string.recipes_food_line, sourceName(f.family), RecipesFormat.foodAmount(f.baseAmount, f.liquid, 0), RecipesFormat.kcal(f.perDefault.kcal)),
                             macros = foodMacros(f.perDefault),
                             badges = if (f.verified) listOf(MfpFoodBadgeKind.Verified to verified) else emptyList(),
                             onClick = { vm.chooseFood(f.foodId) },
@@ -246,13 +246,18 @@ private fun IngredientQuantity(s: RecipeFormViewModel.State, step: Step.Quantity
 
 @Composable
 private fun QuantityForm(title: String, food: FoodDetail, editing: RecipeIngredient?, duplicate: Boolean, snackbar: SnackbarHostState, vm: RecipeFormViewModel) {
+    val res = LocalContext.current.resources
     val measures = remember(food) { RecipesFormat.ingredientMeasures(food) }
     val preferred = editing?.measureId ?: food.defaultMeasureId ?: if (food.liquid) "milliliter" else "gram"
     var measureId by remember(food) { mutableStateOf(if (measures.any { it.measureId == preferred }) preferred else measures.first().measureId) }
-    var quantity by remember(food) { mutableStateOf(editing?.let { RecipesFormat.num(it.quantity, 2) }.orEmpty()) }
+    // Grams and millilitres are typed in oz and fl oz in US, and kept in g and mL (RN-ALI-ALIMENTO-011).
+    val initialText = remember(food) { editing?.let { RecipesFormat.num(RecipesFormat.typedQuantity(it.quantity, it.measureId), 2) }.orEmpty() }
+    var quantity by remember(food) { mutableStateOf(initialText) }
     var tried by remember(food) { mutableStateOf(false) }
     val measure = measures.first { it.measureId == measureId }
-    val q = RecipeRules.parseQuantity(quantity)
+    val typed = RecipeRules.parseQuantity(quantity)
+    // Unchanged, the kept quantity goes back as it was (no rounding through oz).
+    val q = typed?.let { if (editing != null && quantity == initialText && measureId == editing.measureId) editing.quantity else RecipesFormat.storedQuantity(it, measureId) }
     val computed = q?.let { RecipeRules.ingredientValues(food, measure, it) }
     val unit = RecipesFormat.unit(food.liquid)
     val verified = stringResource(R.string.foods_verified)
@@ -283,7 +288,7 @@ private fun QuantityForm(title: String, food: FoodDetail, editing: RecipeIngredi
     ) {
         MfpFoodItem(
             name = food.name,
-            meta = stringResource(R.string.recipes_food_line, sourceName(food.family), "100 $unit", RecipesFormat.kcal(food.per100.kcal)),
+            meta = stringResource(R.string.recipes_food_line, sourceName(food.family), "${RecipesFormat.num(100.0, 0)} $unit", RecipesFormat.kcal(food.per100.kcal)),
             macros = foodMacros(food.per100),
             badges = if (food.verified) listOf(MfpFoodBadgeKind.Verified to verified) else emptyList(),
         )
@@ -294,14 +299,14 @@ private fun QuantityForm(title: String, food: FoodDetail, editing: RecipeIngredi
                 label = stringResource(R.string.add_food_how_much), value = quantity, onValueChange = { quantity = it }, Modifier.width(120.dp),
                 kind = MfpFieldKind.Decimal, error = if (tried && q == null) stringResource(R.string.add_food_quantity_invalid) else null,
             )
-            PickerField(stringResource(R.string.nutrition_measure), measureId, measures.map { it.measureId to RecipesFormat.measureOption(it, food.liquid) }, { measureId = it }, Modifier.weight(1f))
+            PickerField(stringResource(R.string.nutrition_measure), measureId, measures.map { it.measureId to RecipesFormat.measureOption(res, it, food.liquid) }, { measureId = it }, Modifier.weight(1f))
         }
         if (computed != null) {
             val v = computed.second
             Note(
                 stringResource(
                     R.string.recipes_ingredient_values,
-                    "${RecipesFormat.num(computed.first, 1)} $unit", RecipesFormat.kcal(v.kcal), RecipesFormat.num(v.carbsG, 0), RecipesFormat.num(v.proteinG, 0), RecipesFormat.num(v.fatG, 0),
+                    RecipesFormat.foodAmount(computed.first, food.liquid), RecipesFormat.kcal(v.kcal), RecipesFormat.num(v.carbsG, 0), RecipesFormat.num(v.proteinG, 0), RecipesFormat.num(v.fatG, 0),
                 ),
             )
         }

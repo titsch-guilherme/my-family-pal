@@ -309,7 +309,7 @@ internal fun RecipeDetailScreen(
             Note(
                 stringResource(
                     R.string.recipes_ingredient_per_serving,
-                    base?.let { "${RecipesFormat.num(it, 1)} ${RecipesFormat.unit(i.liquid)}" } ?: RecipesFormat.ingredientMeta(i),
+                    base?.let { RecipesFormat.foodAmount(it, i.liquid) } ?: RecipesFormat.ingredientMeta(i),
                     RecipesFormat.kcal(values.kcal),
                     RecipesFormat.num(values.carbsG, 1),
                     RecipesFormat.num(values.proteinG, 1),
