@@ -18,6 +18,8 @@ const NOT_FOR_THE_MODEL = new Set(['GetInviteShareLink']);
  */
 const COMMANDS = new Set([
   'AddDependent',
+  'AddFoodMeasure',
+  'AddFoodToFamilyCatalog',
   'ApproveWeeklyMenu',
   'ArchiveWorkoutPlan',
   'ChangeMemberRole',
@@ -26,6 +28,7 @@ const COMMANDS = new Set([
   'CopyDiaryMeal',
   'CopyWorkout',
   'CreateCustomExercise',
+  'CreateFood',
   'CreateGoal',
   'DeleteCustomExercise',
   'DeleteDiaryEntry',
@@ -49,14 +52,17 @@ const COMMANDS = new Set([
   'RevokeInvite',
   'SetDietaryRestrictions',
   'SetFavoriteItem',
+  'SetFoodAllergens',
   'SetMemberMacroTargets',
   'UnlinkAccountFromMember',
   'UpdateCustomExercise',
   'UpdateDiaryEntry',
+  'UpdateFood',
   'UpdateGoal',
   'UpdateMemberProfile',
   'UpdateMenuMeal',
   'UpdateProgressEntry',
+  'UpdateRecipe',
 ]);
 
 /** Contracts that name two tools for one command, and what each of them decides. */
@@ -101,8 +107,11 @@ const LOOKUP_PARAMS: Readonly<Record<string, Readonly<Record<string, object>>>> 
  */
 const HIDDEN_PARAMS = new Set(['replacement', 'estimateInputs', 'leftoverOf', 'replaceExisting', 'performedAt']);
 
-/** Hidden only of one command: a workout done is logged without its sets, as on the screen. */
-const HIDDEN_OF: Readonly<Record<string, readonly string[]>> = { LogWorkoutSession: ['exercises'] };
+/**
+ * Hidden only of one command: a workout done is logged without its sets, as on the screen; and the measures of a food are
+ * replaced as a whole, which would lose the ones that recipes use (`AddFoodMeasure` adds one).
+ */
+const HIDDEN_OF: Readonly<Record<string, readonly string[]>> = { LogWorkoutSession: ['exercises'], UpdateFood: ['measures'] };
 
 /** Of the ones that only find what the command is about. */
 const REQUIRED_LOOKUPS = ['date', 'entryDate', 'sourceMemberId', 'weekStart'];
@@ -110,9 +119,34 @@ const REQUIRED_LOOKUPS = ['date', 'entryDate', 'sourceMemberId', 'weekStart'];
 /** Ids the client creates: the tool does it. */
 const NEW_ID_PARAMS: Readonly<Record<string, string>> = { LogWorkoutSession: 'sessionId', RecordBodyAssessment: 'assessmentId' };
 
-const { diets, restrictions } = JSON.parse(
-  readFileSync(new URL('../../../../01-requisitos-funcionais/_artefatos/catalogo-de-restricoes-alimentares/catalogo-de-restricoes-alimentares.json', import.meta.url), 'utf8'),
-) as Readonly<Record<'diets' | 'restrictions', ReadonlyArray<{ readonly id: string }>>>;
+type Ids = ReadonlyArray<{ readonly id: string }>;
+const artifact = <T>(name: string): T => JSON.parse(readFileSync(new URL(`../../../../01-requisitos-funcionais/_artefatos/${name}/${name}.json`, import.meta.url), 'utf8')) as T;
+const idsOf = (items: Ids): string[] => items.map(({ id }) => id);
+
+const { allergens, diets, restrictions } = artifact<Readonly<Record<'allergens' | 'diets' | 'restrictions', Ids>>>('catalogo-de-restricoes-alimentares');
+const { categories } = artifact<{ readonly categories: Ids }>('catalogo-de-categorias-de-alimentos');
+const { nutrients } = artifact<{ readonly nutrients: ReadonlyArray<{ readonly id: string; readonly unit: string; readonly core: boolean }> }>('catalogo-de-nutrientes');
+
+const FOOD_VALUES = 'As the person or the label says: never estimated (RN-IA-REGISTRO-001).';
+
+/** Said better than in the contract, with the ids of the catalogs that it only mentions. */
+const NARROWED: Readonly<Record<string, object>> = {
+  allergens: { items: { enum: idsOf(allergens) }, uniqueItems: true, description: 'Allergens it contains: the whole set is replaced. Only what the person or the label says.' },
+  category: { enum: idsOf(categories) },
+  notForDiets: { items: { enum: idsOf(diets) }, uniqueItems: true, description: 'Diets it does not fit: the whole set is replaced.' },
+  nutrients: {
+    propertyNames: undefined,
+    maxProperties: undefined,
+    additionalProperties: false,
+    properties: Object.fromEntries(nutrients.filter(({ core }) => !core).map(({ id, unit }) => [id, { type: 'number', minimum: 0, maximum: 100000, multipleOf: 0.01, description: unit }])),
+    description: FOOD_VALUES,
+  },
+};
+const NARROWED_OF: Readonly<Record<string, Readonly<Record<string, object>>>> = {
+  CreateFood: { values: { description: `Calories and macros, in the basis given. ${FOOD_VALUES}` } },
+  UpdateFood: { values: { description: `Calories and macros per 100 g or mL. ${FOOD_VALUES}` } },
+  UpdateRecipe: { ingredients: { description: 'The whole list is replaced: look up the recipe and repeat the ones that stay. Only foods of the catalogs.' } },
+};
 
 /** What the contract leaves to the clients, which have the catalogs. Every one of these is required. */
 const EXPLICIT_PARAMS: Readonly<Record<string, Readonly<Record<string, object>>>> = {
@@ -120,8 +154,8 @@ const EXPLICIT_PARAMS: Readonly<Record<string, Readonly<Record<string, object>>>
   LogWorkoutSession: { workoutId: { type: 'string', minLength: 1, maxLength: 64, description: 'Workout that was done.' } },
   // The command replaces the set, and without a diet it removes the one there is.
   SetDietaryRestrictions: {
-    diet: { enum: [...diets.map(({ id }) => id), null], description: 'The whole set is replaced: repeat the current diet when it does not change; null for none.' },
-    restrictions: { type: 'array', items: { enum: restrictions.map(({ id }) => id) }, uniqueItems: true, description: 'The whole set is replaced: look up the current ones and repeat those that stay.' },
+    diet: { enum: [...idsOf(diets), null], description: 'The whole set is replaced: repeat the current diet when it does not change; null for none.' },
+    restrictions: { type: 'array', items: { enum: idsOf(restrictions) }, uniqueItems: true, description: 'The whole set is replaced: look up the current ones and repeat those that stay.' },
   },
 };
 
@@ -155,7 +189,7 @@ const toolsOf = (service: string, kind: 'query' | 'command', contract: Omit<Cont
     const explicit = EXPLICIT_PARAMS[contract.title] ?? {};
     const newIdParam = NEW_ID_PARAMS[contract.title];
     const properties: Record<string, object> = {
-      ...Object.fromEntries(Object.entries(params.properties).filter(([name]) => !SYSTEM_PARAMS.has(name) && !HIDDEN_PARAMS.has(name) && !HIDDEN_OF[contract.title]?.includes(name) && name !== newIdParam && !(fixedParams && name in fixedParams))),
+      ...Object.fromEntries(Object.entries(params.properties).filter(([name]) => !SYSTEM_PARAMS.has(name) && !HIDDEN_PARAMS.has(name) && !HIDDEN_OF[contract.title]?.includes(name) && name !== newIdParam && !(fixedParams && name in fixedParams)).map(([name, schema]) => [name, { ...schema, ...(service === 'nutrition' ? NARROWED[name] : {}), ...NARROWED_OF[contract.title]?.[name] }])),
       ...lookup,
       ...explicit,
     };

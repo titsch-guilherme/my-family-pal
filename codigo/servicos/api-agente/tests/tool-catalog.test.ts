@@ -20,6 +20,8 @@ describe('tools (ADR-0052 §3)', () => {
     const names = offeredTo('admin').map(({ name }) => name);
     expect(names.filter((name) => !/^(get|list|search|lookup|calculate)_/.test(name))).toEqual([
       'add_dependent_member',
+      'add_food_measure',
+      'add_food_to_family_catalog',
       'approve_weekly_menu',
       'archive_workout_plan',
       'cancel_invite',
@@ -28,6 +30,7 @@ describe('tools (ADR-0052 §3)', () => {
       'copy_diary_meal',
       'copy_workout',
       'create_custom_exercise',
+      'create_food',
       'create_goal',
       'delete_custom_exercise',
       'delete_diary_entry',
@@ -52,14 +55,17 @@ describe('tools (ADR-0052 §3)', () => {
       'revoke_admin_role',
       'set_dietary_restrictions',
       'set_favorite_item',
+      'set_food_allergens',
       'set_member_macro_targets',
       'unlink_dependent_account',
       'update_custom_exercise',
       'update_diary_entry',
+      'update_food',
       'update_goal',
       'update_member_name',
       'update_menu_meal',
       'update_progress_entry',
+      'update_recipe',
     ]);
     expect(names).not.toContain('get_invite_share_link');
     expect(offeredTo('dependent').length).toBeLessThan(names.length);

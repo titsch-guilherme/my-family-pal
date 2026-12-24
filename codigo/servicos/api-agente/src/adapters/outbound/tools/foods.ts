@@ -1,0 +1,178 @@
+import type { Locale } from '../../../domain/message-request.ts';
+import type { ToolContext } from '../../../ports/tools.ts';
+import { FOOD_KINDS, FOOD_TRAITS, NUTRIENTS } from './card-lines.generated.ts';
+import type { Args } from './confirmation-card.ts';
+import { measureNameOf } from './entries.ts';
+import { joined, mealLabel, numberLabel, portionLabel, textOf, type Meal } from './labels.ts';
+import { invalid, isRefusal, type Read, type Refusal } from './reads.ts';
+import type { DescribeDirect, DirectCommand } from './results.ts';
+
+interface Values {
+  readonly kcal: number;
+  readonly proteinG: number;
+  readonly carbsG: number;
+  readonly fatG: number;
+}
+
+interface Measure {
+  readonly kind: string;
+  readonly name?: string;
+  readonly baseAmount: number;
+}
+
+type State = 'solid' | 'liquid';
+type Nutrients = Readonly<Record<string, number>>;
+
+interface Food {
+  readonly foodId: string;
+  readonly source: 'base' | 'family';
+  readonly name: string;
+  readonly brand: string | null;
+  readonly state: State;
+  readonly category: string | null;
+  readonly per100: Values;
+  readonly nutrientsPer100?: Nutrients;
+  readonly allergens: readonly string[];
+  readonly notForDiets?: readonly string[];
+}
+
+const traitOf = (kind: keyof typeof FOOD_TRAITS, id: string, locale: Locale): string => FOOD_TRAITS[kind][id]?.[locale] ?? id;
+
+const amountOf = (amount: number, state: State, locale: Locale): string => `${numberLabel(amount, locale)} ${state === 'liquid' ? 'mL' : 'g'}`;
+
+const valuesOf = ({ kcal, proteinG, carbsG, fatG }: Values, locale: Locale): string =>
+  joined(`${numberLabel(kcal, locale)} kcal`, textOf('recipes.macroLine', locale, { protein: numberLabel(proteinG, locale), carbs: numberLabel(carbsG, locale), fat: numberLabel(fatG, locale) }));
+
+const nutrientsOf = (nutrients: Nutrients | undefined, locale: Locale): string =>
+  joined(...Object.entries(nutrients ?? {}).map(([id, value]) => `${NUTRIENTS[id]?.[locale] ?? id} ${numberLabel(value, locale)} ${NUTRIENTS[id]?.unit ?? ''}`.trim()));
+
+const measureOf = ({ kind, name, baseAmount }: Measure, state: State, locale: Locale): string =>
+  textOf('foods.measureEquals', locale, { measure: name ?? FOOD_KINDS[kind]?.[locale] ?? kind, amount: amountOf(baseAmount, state, locale) });
+
+/** What the person has to check: the values, in the basis they were given, and what it contains. */
+export const createFood: DescribeDirect = (args, { locale }) => {
+  const food = args as unknown as Pick<Food, 'name' | 'brand' | 'state' | 'allergens'> & {
+    readonly basis: { readonly kind: string; readonly servingAmount?: number };
+    readonly values: Values;
+    readonly nutrients?: Nutrients;
+    readonly measures?: readonly Measure[];
+  };
+  const isServing = food.basis.kind === 'perServing';
+  if (isServing && !food.basis.servingAmount) return invalid('How much the serving of the label has is needed (servingAmount).');
+  const per = textOf('nutrition.valuesPer', locale, { amount: amountOf(isServing ? Number(food.basis.servingAmount) : 100, food.state, locale) });
+  const contains = food.allergens?.length ? food.allergens.map((id) => textOf('nutrition.contains', locale, { allergen: traitOf('allergens', id, locale) })) : [textOf('nutrition.allergensMissing', locale)];
+  const measures = food.measures?.map((measure) => measureOf(measure, food.state, locale)) ?? [];
+  const meta = joined(food.brand ?? undefined, `${per}: ${valuesOf(food.values, locale)}`, ...contains, nutrientsOf(food.nutrients, locale), ...measures);
+  return { title: 'foods.createFood', value: joined(food.name, meta), result: { title: food.name, meta, link: { destination: 'nutrition.food' } }, createdId: (made) => (made as { foodId: string }).foodId };
+};
+
+const familyFood = async (read: Read, foodId: unknown): Promise<Food | Refusal> => {
+  const food = await read<Food>('nutrition', 'GetFood', { foodId: String(foodId) });
+  return food.source === 'family' ? food : invalid('It is a food of the base catalog, which nobody changes: add it to the family first, and then change that copy.');
+};
+
+const changed = (title: DirectCommand['title'], food: Pick<Food, 'foodId' | 'name'>, changes: readonly string[]): DirectCommand | Refusal => {
+  if (changes.length === 0) return invalid('Nothing changes: it is already like this.');
+  const meta = joined(...changes);
+  return { title, value: joined(food.name, meta), result: { title: food.name, meta, link: { destination: 'nutrition.food', entityId: food.foodId } } };
+};
+
+const arrow = (before: string | null | undefined, after: string): string => (before ? `${before} → ${after}` : after);
+
+export const updateFood: DescribeDirect = async (args, { locale }, read) => {
+  const food = await familyFood(read, args.foodId);
+  if (isRefusal(food)) return food;
+  const { name = food.name, brand = food.brand, category = food.category, values, nutrients } = args as Partial<Pick<Food, 'name' | 'brand' | 'category'>> & { readonly values?: Values; readonly nutrients?: Nutrients };
+  const now = nutrientsOf(nutrients, locale);
+  const per = textOf('nutrition.valuesPer', locale, { amount: amountOf(100, food.state, locale) });
+  const change = changed('foods.editFood', { foodId: food.foodId, name }, [
+    ...(name === food.name ? [] : [arrow(food.name, name)]),
+    ...(brand === food.brand ? [] : [arrow(food.brand, brand ?? '–')]),
+    ...(category === food.category || !category ? [] : [arrow(food.category && traitOf('categories', food.category, locale), traitOf('categories', category, locale))]),
+    ...(values && valuesOf(values, locale) !== valuesOf(food.per100, locale) ? [`${per}: ${valuesOf(values, locale)}`] : []),
+    ...(now && Object.entries(nutrients ?? {}).some(([id, value]) => food.nutrientsPer100?.[id] !== value) ? [now] : []),
+  ]);
+  // The command replaces all of the nutrients: the ones that were not said stay.
+  return isRefusal(change) || !nutrients ? change : { ...change, added: { nutrients: { ...food.nutrientsPer100, ...nutrients } } };
+};
+
+export const addFoodMeasure: DescribeDirect = async (args, { locale }, read) => {
+  const measure = args.measure as Measure;
+  if (measure.kind === 'custom' && !measure.name) return invalid('A custom measure needs a name.');
+  const food = await familyFood(read, args.foodId);
+  return isRefusal(food) ? food : changed('foods.addMeasure', food, [measureOf(measure, food.state, locale)]);
+};
+
+export const addFoodToFamily: DescribeDirect = async ({ baseFoodId, defaultMeasure }, { locale }, read) => {
+  const food = await read<Food>('nutrition', 'GetFood', { foodId: String(baseFoodId) });
+  if (food.source === 'family') return invalid('It is already a food of the family.');
+  const per = textOf('nutrition.valuesPer', locale, { amount: amountOf(100, food.state, locale) });
+  const meta = joined(food.brand ?? undefined, `${per}: ${valuesOf(food.per100, locale)}`, defaultMeasure ? measureOf(defaultMeasure as Measure, food.state, locale) : undefined);
+  return { title: 'foods.addToFamily', value: joined(food.name, meta), result: { title: food.name, meta, link: { destination: 'nutrition.food' } }, createdId: (made) => (made as { foodId: string }).foodId };
+};
+
+/** The warnings of restrictions use these marks: the card says each one that comes in or goes out. */
+export const setFoodAllergens: DescribeDirect = async (args, { locale }, read) => {
+  const food = await familyFood(read, args.foodId);
+  if (isRefusal(food)) return food;
+  const next = args.allergens as readonly string[];
+  const nameOf = (id: string): string => traitOf('allergens', id, locale);
+  const excluded = args.notForDiets as readonly string[] | undefined;
+  const fits = (notFor: readonly string[] = []): string[] => Object.keys(FOOD_TRAITS.diets).filter((id) => !notFor.includes(id));
+  const diets = fits(excluded).map((id) => traitOf('diets', id, locale));
+  return changed('foods.allergensAndDiets', food, [
+    ...next.filter((id) => !food.allergens.includes(id)).map((id) => `+ ${nameOf(id)}`),
+    ...food.allergens.filter((id) => !next.includes(id)).map((id) => `− ${nameOf(id)}`),
+    ...(excluded && fits(excluded).join() !== fits(food.notForDiets).join() ? [`${textOf('foods.fitsDiets', locale)}: ${diets.join(', ') || '–'}`] : []),
+  ]);
+};
+
+interface Ingredient {
+  readonly foodId: string;
+  readonly measureId: string;
+  readonly quantity: number;
+}
+
+interface Recipe {
+  readonly name: string;
+  readonly servings: number;
+  readonly meals: readonly Meal[];
+  readonly ingredients: ReadonlyArray<Ingredient & { readonly name: string; readonly measureName: string }>;
+  readonly instructions?: string | null;
+  readonly prepMinutes?: number | null;
+}
+
+/** What comes in, what goes out and what has another amount. Names and measures come from the catalogs. */
+const ingredientChanges = async (read: Read, before: Recipe['ingredients'], after: readonly Ingredient[], locale: Locale): Promise<string[] | Refusal> => {
+  const lines: string[] = [];
+  for (const ingredient of after) {
+    const known = before.find(({ foodId }) => foodId === ingredient.foodId);
+    if (known?.measureId === ingredient.measureId && known.quantity === ingredient.quantity) continue;
+    const measure = known?.measureId === ingredient.measureId ? { name: known.measureName } : await measureNameOf(read, { sourceId: ingredient.foodId }, ingredient.measureId);
+    if (isRefusal(measure)) return measure;
+    const name = known?.name ?? (await read<Food>('nutrition', 'GetFood', { foodId: ingredient.foodId })).name;
+    const portion = portionLabel(ingredient.quantity, measure.name, locale);
+    lines.push(known ? `${name} ${portionLabel(known.quantity, known.measureName, locale)} → ${portion}` : `+ ${name} ${portion}`);
+  }
+  return [...lines, ...before.filter(({ foodId }) => !after.some((each) => each.foodId === foodId)).map(({ name }) => `− ${name}`)];
+};
+
+export const updateRecipe: DescribeDirect = async (args: Args, { locale }: ToolContext, read) => {
+  const recipe = await read<Recipe>('nutrition', 'GetRecipe', { recipeId: String(args.recipeId) });
+  const { name, servings, meals, ingredients, instructions, prepMinutes } = args as Partial<Omit<Recipe, 'ingredients'>> & { readonly ingredients?: readonly Ingredient[] };
+  const ingredientLines = ingredients ? await ingredientChanges(read, recipe.ingredients, ingredients, locale) : [];
+  if (isRefusal(ingredientLines)) return ingredientLines;
+  const mealsOf = (list: readonly Meal[]): string => list.map((meal) => mealLabel(meal, locale)).join(', ');
+  const changes = [
+    ...(name && name !== recipe.name ? [arrow(recipe.name, name)] : []),
+    ...(servings && servings !== recipe.servings ? [`${numberLabel(recipe.servings, locale)} → ${portionLabel(servings, 'serving', locale)}`] : []),
+    ...(prepMinutes && prepMinutes !== recipe.prepMinutes ? [textOf('recipes.minutes', locale, { count: String(prepMinutes) })] : []),
+    ...(meals && (meals.length !== recipe.meals.length || meals.some((meal) => !recipe.meals.includes(meal))) ? [mealsOf(meals)] : []),
+    ...ingredientLines,
+    ...(instructions !== undefined && instructions !== recipe.instructions ? [textOf('recipes.instructions', locale)] : []),
+  ];
+  if (changes.length === 0) return invalid('Nothing changes: it is already like this.');
+  const meta = joined(...changes);
+  const title = name ?? recipe.name;
+  return { title: 'recipes.editTitle', value: joined(title, meta), result: { title, meta, link: { destination: 'nutrition.recipe', entityId: String(args.recipeId) } } };
+};

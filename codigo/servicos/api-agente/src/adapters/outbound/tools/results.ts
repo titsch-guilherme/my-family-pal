@@ -4,6 +4,7 @@ import type { ActionStep, PendingCommand } from '../../../domain/pending-action.
 import type { ToolContext } from '../../../ports/tools.ts';
 import type { Args, TO_CONFIRM } from './confirmation-card.ts';
 import { diaryOf, findDiaryEntry, findProgressEntry, portionAfter, recordedMeasure } from './entries.ts';
+import { addFoodMeasure, addFoodToFamily, createFood, setFoodAllergens, updateFood, updateRecipe } from './foods.ts';
 import { createGoal, updateGoal } from './goals.ts';
 import { MAX_VALUE, amountLabel, dateLabel, dayLabel, joined, mealLabel, measureLabel, numberLabel, portionLabel, textOf, type Meal, type Measured, type TextKey } from './labels.ts';
 import { duplicateMeal, duplicateWeeklyMenu, updateMenuMeal } from './menu.ts';
@@ -113,8 +114,11 @@ export const RESULTS: Readonly<Record<string, DescribeDirect>> = {
     value: String(displayName),
     result: { title: String(displayName), meta: textOf('badge.dependent', locale), link: { destination: 'family' } },
   }),
+  AddFoodMeasure: addFoodMeasure,
+  AddFoodToFamilyCatalog: addFoodToFamily,
   CopyDiaryMeal: copyDiaryMeal,
   CreateCustomExercise: createCustomExercise,
+  CreateFood: createFood,
   CreateGoal: createGoal,
   DuplicateMeal: duplicateMeal,
   DuplicateWeeklyMenu: duplicateWeeklyMenu,
@@ -122,9 +126,11 @@ export const RESULTS: Readonly<Record<string, DescribeDirect>> = {
   LogWorkoutSession: logWorkoutSession,
   RecordProgress: recordProgress,
   SetFavoriteItem: setFavoriteItem,
+  SetFoodAllergens: setFoodAllergens,
   SetMemberMacroTargets: setMemberMacroTargets,
   UpdateCustomExercise: updateCustomExercise,
   UpdateDiaryEntry: updateDiaryEntry,
+  UpdateFood: updateFood,
   UpdateGoal: updateGoal,
   UpdateMemberProfile: ({ memberId, displayName }) => ({
     title: 'adult.editName',
@@ -134,6 +140,7 @@ export const RESULTS: Readonly<Record<string, DescribeDirect>> = {
   }),
   UpdateMenuMeal: updateMenuMeal,
   UpdateProgressEntry: updateProgressEntry,
+  UpdateRecipe: updateRecipe,
 };
 
 /** `target` only for data of someone: in the family, the title already says who it is. */
