@@ -1,13 +1,13 @@
 ---
 id: ESP-RF-BKO-MCP-007-web-admin-app
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-BKO-MCP-007
 componente: web-admin-app
 deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/servidor-mcp/historias-de-usuario, 10-revisoes-de-requisitos/05-backoffice]
 afeta: [web-admin-app]
-base: 4d06b8f18366570c
+base: 8602c542fe11fc1c
 atualizado: 2026-12-24
 ---
 
@@ -24,9 +24,9 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-13-r01 (2026-12-13) |
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-24-r51 (2026-12-24) |
 | Auditoria de prontidão do RF | ✅ | sem falhas |
-| Telas em `3-aprovado` | ✅ | Operadores |
+| Telas em `3-aprovado` | ✅ | MinhaConta, Operadores |
 | Componentes do design system em `3-aprovado` | ✅ | 11 componentes |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 3 publicados |
 
@@ -53,6 +53,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 
 | Tela | Estados (`?state=`) | Tamanhos (`?size=`) | Protótipo | Etapa |
 |---|---|---|---|---|
+| [MinhaConta](../../../../05-design/telas/3-aprovado/backoffice/MinhaConta/README.md) | `lista`, `soEste`, `desconectar`, `desconectado`, `sairDeTodos` | compact, medium, expanded, large | [MinhaConta.dc.html](../../../../05-design/telas/3-aprovado/backoffice/MinhaConta/MinhaConta.dc.html) | 3-aprovado |
 | [Operadores](../../../../05-design/telas/3-aprovado/backoffice/Operadores/README.md) | `lista`, `convidar`, `convidado`, `mudarPapel`, `papelMudado`, `desativar`, `desativado`, `redefinir`, `redefinido`, `clientes`, `semPermissao` | compact, medium, expanded, large | [Operadores.dc.html](../../../../05-design/telas/3-aprovado/backoffice/Operadores/Operadores.dc.html) | 3-aprovado |
 
 **Estrutura por tamanho** (medida no protótipo aprovado, no estado mais comum de cada tamanho; "Protótipo que vale" vem do `design_por_tamanho` do roteiro de captura. Abra o protótipo com `?size=` para ver o desenho):
@@ -63,6 +64,8 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | Operadores | medium | NavigationRail | 1 | — | — | o próprio |
 | Operadores | expanded | NavigationRail | 1 | — | — | o próprio |
 | Operadores | large | rail expandido (gaveta) | 1 | — | — | o próprio |
+
+- MinhaConta: sem medição por tamanho (rode `auditoria_dev.py consistencia <modulo>`).
 
 **Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
 
@@ -84,6 +87,15 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 
 | Tela | Bloco do protótipo | Variantes usadas | No código | Existe |
 |---|---|---|---|---|
+| MinhaConta | `mfp-badge` | `success`, `warning` | `Badge` | ✓ |
+| MinhaConta | `mfp-banner` | `warning` | `Banner` | ✓ |
+| MinhaConta | `mfp-button` | `danger`, `outline`, `sm`, `text` | `Button` | ✓ |
+| MinhaConta | `mfp-data-table` | — | `DataTable` | falta |
+| MinhaConta | `mfp-dialog` | — | `Dialog` | ✓ |
+| MinhaConta | `mfp-nav-rail` | `expanded` | `NavigationRail` | ✓ |
+| MinhaConta | `mfp-segmented` | — | `Segmented` | falta |
+| MinhaConta | `mfp-snackbar` | — | `Snackbar` | ✓ |
+| MinhaConta | `mfp-top-bar` | — | `TopBar` | ✓ |
 | Operadores | `mfp-badge` | `success`, `warning` | `Badge` | ✓ |
 | Operadores | `mfp-banner` | `warning` | `Banner` | ✓ |
 | Operadores | `mfp-button` | `danger`, `outline`, `primary`, `sm`, `text` | `Button` | ✓ |
@@ -122,6 +134,7 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 - **DEC-1462** (2026-12-24): **O primeiro PR do servidor MCP do backoffice entra com dois casos adiados.** `RF-BKO-MCP-004` C03 (irreversível pede a passkey) espera a página de aprovação por ação (DEC-1460), que é desta mesma frente; `RF-BKO-MCP-005` C03 (revelar dado sensível) espera o command da API em duas etapas (DIV-1460), da thread de bus…
 - **DEC-1463** (2026-12-24): **O escopo do token do MCP do backoffice é `<endereço do MCP>/use`, e não `admin-api/mcp`.** Precisa os itens 2 e 3 do ADR-0062 (a API de gestão passa a aceitar esse mesmo token), pelo mesmo motivo da DEC-947: os clientes do Claude mandam o endereço do MCP como destino, e o Cognito só grava o destino no token quando…
 - **DEC-1464** (2026-12-24): **A aprovação de uma ação do MCP fica na própria confirmação da API de gestão, e exige passkey usada depois do pedido.** A prévia de uma ação que pede passkey guarda, por 5 minutos, o cliente, o alvo, o efeito e o motivo; `AdminApproveActionRequest` marca essa confirmação, e só ela, como aprovada. Um login anterior… _(vigente (a revisar pelo responsável))_
+- **DEC-1465** (2026-12-24): **Desconectar um cliente é recusar, na API de gestão, todo token daquele login.** O Cognito só revoga uma renovação para quem tem o token dela, e o servidor não o tem. A API anota cada conexão pelo identificador do login que o Cognito põe em todo token (`origin_jti`), com o cliente, o início e o último uso, e recusa…
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
 
@@ -129,7 +142,7 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 
 | Regra | Texto |
 |---|---|
-| `RN-BKO-MCP-007` | **Clientes conectados:** cada conexão de cliente MCP fica registrada (cliente, aparelho, data, último uso) e pode ser revogada pelo próprio operador ou por um administrador da plataforma; desativar o operador revoga todas. |
+| `RN-BKO-MCP-007` | **Clientes conectados:** cada login de um operador num cliente (o painel, a API ou um cliente MCP) fica registrado como uma conexão, com o cliente, a data e o último uso. O aparelho não aparece, porque nem o login nem os clientes o informam. O próprio operador ou um administrador da plataforma pode desconectá-la, e a API de gestão recusa a chamada seguinte dela (DEC-1465). Desativar o operador corta todas. |
 
 Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/05-backoffice/capacidades/servidor-mcp/regras-de-negocio/README.md).
 
@@ -161,13 +174,14 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Tipo | Artefato | Hash |
 |---|---|---|
 | RF | `RF-BKO-MCP-007` | `2193bcdd91e08529` |
-| Cenário | `Desconectar` | `e3b23d3da9efa163` |
+| Cenário | `Desconectar` | `786d13c7686f8753` |
 | Cenário | `Desconectar de outro operador` | `28ca9dc39cfb6885` |
-| Cenário | `Lista de clientes` | `2b820981684ce990` |
-| RN | `RN-BKO-MCP-007` | `2bd2245b28a32c7a` |
+| Cenário | `Lista de clientes` | `f68783f6bf14fa10` |
+| RN | `RN-BKO-MCP-007` | `ecd2cbae69df3c42` |
 | Contrato | `codigo/contratos/backoffice/admin/commands/AdminDeactivateOperator.v1.json` | `b8f15275bbbf6ed0` |
 | Contrato | `codigo/contratos/backoffice/admin/commands/AdminRevokeConnectedClient.v1.json` | `d090203a90734ab6` |
-| Contrato | `codigo/contratos/backoffice/admin/queries/AdminListConnectedClients.v1.json` | `dbe70ef348e4ad3e` |
+| Contrato | `codigo/contratos/backoffice/admin/queries/AdminListConnectedClients.v1.json` | `460ee2468ed7cbae` |
+| Tela | `backoffice/MinhaConta` | `271d5a871d7e6978` |
 | Tela | `backoffice/Operadores` | `6bb4d88ee2f47abd` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
@@ -196,3 +210,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-23 | base alterada | Tela `backoffice/Operadores` (a4ef80a1→67f51870) |
 | 2026-12-24 | base alterada | Componente `Snackbar` (40edabe7→4043294f) |
 | 2026-12-24 | base alterada | Componente `Checkbox` (novo); Componente `InlineConfirm` (removido); Tela `backoffice/Operadores` (67f51870→6bb4d88e) |
+| 2026-12-24 | base alterada | Cenário `Desconectar` (e3b23d3d→786d13c7); Cenário `Lista de clientes` (2b820981→f68783f6); Contrato `codigo/contratos/backoffice/admin/queries/AdminListConnectedClients.v1.json` (dbe70ef3→460ee246); RN `RN-BKO-MCP-007` (2bd2245b→ecd2cbae); Tela `backoffice/MinhaConta` (novo) |

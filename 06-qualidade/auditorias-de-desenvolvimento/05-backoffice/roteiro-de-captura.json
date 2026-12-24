@@ -2341,7 +2341,7 @@
         "web"
       ],
       "web": {
-        "rota": "account?state=lista",
+        "rota": "account",
         "tamanhos": [
           "expanded",
           "large"
@@ -2363,7 +2363,17 @@
         "web"
       ],
       "web": {
-        "rota": "account?state=soEste",
+        "rota": "",
+        "passos": [
+          {
+            "sessao": {
+              "mfp.fake.connected-clients": "only-this"
+            }
+          },
+          {
+            "ir": "account"
+          }
+        ],
         "tamanhos": [
           "expanded",
           "large"
@@ -2385,7 +2395,15 @@
         "web"
       ],
       "web": {
-        "rota": "account?state=desconectar",
+        "rota": "account",
+        "passos": [
+          {
+            "clicar": "Desconectar: Claude Code"
+          },
+          {
+            "topo": "tudo"
+          }
+        ],
         "tamanhos": [
           "expanded",
           "large"
@@ -2407,7 +2425,25 @@
         "web"
       ],
       "web": {
-        "rota": "account?state=desconectado",
+        "rota": "account",
+        "passos": [
+          {
+            "clicar": "Desconectar: Claude Code"
+          },
+          {
+            "clicar": {
+              "texto": "Desconectar",
+              "ultimo": true,
+              "exato": true
+            }
+          },
+          {
+            "topo": "tudo"
+          },
+          {
+            "esperar": "foi desconectado"
+          }
+        ],
         "tamanhos": [
           "expanded",
           "large"
@@ -2429,7 +2465,15 @@
         "web"
       ],
       "web": {
-        "rota": "account?state=sairDeTodos",
+        "rota": "account",
+        "passos": [
+          {
+            "clicar": "Sair de todos os aparelhos e clientes"
+          },
+          {
+            "topo": "tudo"
+          }
+        ],
         "tamanhos": [
           "expanded",
           "large"

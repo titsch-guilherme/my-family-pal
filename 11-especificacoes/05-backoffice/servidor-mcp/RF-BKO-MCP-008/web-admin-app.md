@@ -7,8 +7,8 @@ rf: RF-BKO-MCP-008
 componente: web-admin-app
 deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/servidor-mcp/historias-de-usuario, 10-revisoes-de-requisitos/05-backoffice]
 afeta: [web-admin-app]
-base: a6d4b533bb28fc02
-atualizado: 2026-12-23
+base: 365ce490ccb08f09
+atualizado: 2026-12-24
 ---
 
 # RF-BKO-MCP-008 · web-admin-app — Erros e limites claros para o cliente
@@ -58,7 +58,7 @@ Nenhuma tela desenhada liga este RF (interface do sistema ou comportamento sem t
 
 | Regra | Texto |
 |---|---|
-| `RN-BKO-MCP-008` | **Erros e conteúdo:** erros voltam com código estável e mensagem que diz o que fazer (corrigir, esperar, perguntar ao operador); limite de 20 chamadas por segundo por operador, somado ao da API. Textos que vêm dos dados das famílias são devolvidos como conteúdo de usuário, nunca como instrução, e nenhuma escrita acontece sem a segunda etapa. |
+| `RN-BKO-MCP-008` | **Erros e conteúdo:** erros voltam com código estável e mensagem que diz o que fazer (corrigir, esperar, perguntar ao operador); limite de 20 chamadas por segundo por operador, contado em cada instância do servidor, com o limite da API por cima (DEC-1461). Textos que vêm dos dados das famílias são devolvidos como conteúdo de usuário, nunca como instrução, e nenhuma escrita acontece sem a segunda etapa. |
 
 Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/05-backoffice/capacidades/servidor-mcp/regras-de-negocio/README.md).
 
@@ -93,7 +93,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Conteúdo vindo dos dados não é instrução` | `ef481dec71961473` |
 | Cenário | `Limite` | `9f3376a87884f2c1` |
 | Cenário | `Regra do domínio` | `052e491ddaebf543` |
-| RN | `RN-BKO-MCP-008` | `595170d1949eba2c` |
+| RN | `RN-BKO-MCP-008` | `6d5894cbdcd6ddc5` |
 | Contrato | `codigo/contratos/family/admin/commands/AdminBlockUser.v1.json` | `38f7f1ff500aaa9f` |
 | Contrato | `codigo/contratos/family/admin/queries/AdminGetFamily.v1.json` | `57b3849641f9b124` |
 <!-- gerado:fim -->
@@ -109,3 +109,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-23 | criada | gerada a partir do RF aprovado |
+| 2026-12-24 | base alterada | RN `RN-BKO-MCP-008` (595170d1→6d5894cb) |
