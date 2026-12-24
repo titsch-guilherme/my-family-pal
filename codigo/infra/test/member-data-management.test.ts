@@ -60,7 +60,8 @@ describe('management queries of the nutrition and health services', () => {
 
   it.each(['health'])('reads the projections of %s behind the sign-in of the operators, and writes nothing there', (slug) => {
     const routes = Object.values(management.findResources('AWS::ApiGatewayV2::Route')).map((r) => r['Properties']);
-    expect(routes.filter((r) => r.RouteKey.includes(`/${slug}/v1/queries/`)).map((r) => [r.RouteKey, r.AuthorizationType])).toEqual([[`GET /api/${slug}/v1/queries/{name}`, 'JWT']]);
+    // Only the generic route: the exact ones belong to other functions, as the base catalog's (nutrition-management.test.ts).
+    expect(routes.filter((r) => r.RouteKey.includes(`/${slug}/v1/queries/{`)).map((r) => [r.RouteKey, r.AuthorizationType])).toEqual([[`GET /api/${slug}/v1/queries/{name}`, 'JWT']]);
     expect(adminFunctions(of(slug)).filter((id) => id.startsWith('AdminQuery'))).toHaveLength(1);
     const onTables = Object.entries(of(slug).findResources('AWS::IAM::Policy'))
       .filter(([id]) => id.startsWith('AdminQuery'))

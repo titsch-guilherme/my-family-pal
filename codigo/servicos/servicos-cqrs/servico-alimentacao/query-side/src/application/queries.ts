@@ -3,7 +3,7 @@ import { DomainError, NotFoundError } from '@mfp/service-kit/errors';
 import { memberOf, type ReadPolicy } from '../domain/access.ts';
 import { MIN_SEARCH_LENGTH, foodDetail, matches, normalize, searchItem, searchText, type FoodDetail, type Locale, type SearchItem } from '../domain/food-view.ts';
 import type { BaseCatalogSource, DirectoryStore, FoodReadModel, RecordMirror } from '../ports/read-model.ts';
-import { decodePageToken, encodePageToken } from './page-token.ts';
+import { cursorOffset, encodePageToken } from './page-token.ts';
 
 export const PAGE_SIZE = 25;
 
@@ -34,15 +34,6 @@ export interface BarcodeQuery {
 export interface SearchFoodsResult {
   readonly items: SearchItem[];
   readonly nextCursor: string | null;
-}
-
-function cursorOffset(cursor: string, search: string): number {
-  const token = decodePageToken(cursor);
-  const offset = token?.offset;
-  if (typeof offset !== 'number' || !Number.isInteger(offset) || offset < 0 || token?.search !== search) {
-    throw new DomainError('invalid-cursor', 'The cursor does not belong to this search.', 400);
-  }
-  return offset;
 }
 
 export function createQueryHandlers(views: FoodReadModel & Pick<DirectoryStore, 'getDirectory'> & Pick<RecordMirror, 'getRecord'>, base: BaseCatalogSource, mayRead: ReadPolicy = memberOf) {

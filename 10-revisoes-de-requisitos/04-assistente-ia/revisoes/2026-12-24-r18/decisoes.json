@@ -1,0 +1,35 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "04-assistente-ia",
+  "rodada": "2026-12-24-r18",
+  "gerado_em": "2026-12-24T14:20:58",
+  "exportado_em": "2026-12-24T14:50:24Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Aprovado pelo Guilherme no chat do projeto em 2026-12-24 14:50 UTC (\"2. ok\", resposta ao item do aviso de carga máxima na unidade da pessoa, DIV-1530 e DIV-1532). Antes, às 14:19 UTC, o coordenador tinha aprovado pela delegação dele. O aviso diz 999 kg, como a RN-SAU-TREINO-003.",
+  "itens": {
+    "ART:catalogo-de-textos": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "a81790cffb7a5cf3",
+      "tipo": "ART",
+      "id": "ART-TEXTOS",
+      "titulo": "Catálogo de textos dos apps"
+    },
+    "ART:dados-de-exemplo": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "8fe2034987155d17",
+      "tipo": "ART",
+      "id": "ART-DADOS-EXEMPLO",
+      "titulo": "Dados de exemplo canônicos"
+    },
+    "TELA:assistente-ia/Assistente": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "bd27333b3b974af2",
+      "tipo": "TELA",
+      "id": "assistente-ia/Assistente",
+      "titulo": "Assistente"
+    }
+  }
+}
