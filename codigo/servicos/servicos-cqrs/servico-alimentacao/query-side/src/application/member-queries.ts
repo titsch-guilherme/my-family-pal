@@ -4,8 +4,8 @@
 // himself (RN-ALI-DIARIO-008, RN-ALI-MACRO-003).
 
 import type { Actor } from '@mfp/service-kit';
-import { DomainError, ForbiddenError } from '@mfp/service-kit/errors';
-import { actingMember, assertMemberAccess } from '../domain/access.ts';
+import { DomainError } from '@mfp/service-kit/errors';
+import { memberReads, type MemberReadPolicy } from '../domain/access.ts';
 import { addDays, isDate } from '../domain/dates.ts';
 import { localDateOf } from '../domain/local-date.ts';
 import {
@@ -21,6 +21,7 @@ import {
   type RestrictionsRecord,
   type TargetsVersionRecord,
 } from '../domain/diary-view.ts';
+import { authorOf } from '../domain/team.ts';
 import { defaultMeasureOf, type FamilyFoodView, type FoodValues } from '../domain/food-view.ts';
 import type { BaseCatalogSource, ReadModel } from '../ports/read-model.ts';
 import { dishKind, mondayOf, type MenuRecord } from './menu-queries.ts';
@@ -53,13 +54,8 @@ export const RECENT_MAX = 20;
 const round1 = (n: number) => Math.round(n * 10) / 10;
 const round2 = (n: number) => Math.round(n * 100) / 100;
 
-export function createMemberQueries(views: ReadModel, base: BaseCatalogSource, clock: Clock) {
-  const access = async (q: MemberQuery) => {
-    if (q.actor.type !== 'user' && q.actor.type !== 'assistant') throw new ForbiddenError('Only a family member can do this.', 'user-required');
-    const stored = await views.getDirectory(q.familyId);
-    const actor = actingMember(stored?.directory, q.actor.userId);
-    return assertMemberAccess(stored!.directory, actor, q.memberId);
-  };
+export function createMemberQueries(views: ReadModel, base: BaseCatalogSource, clock: Clock, mayRead: MemberReadPolicy = memberReads) {
+  const access = (q: MemberQuery) => mayRead(views, q.actor, q.familyId, q.memberId);
 
   const dayEntries = (familyId: string, memberId: string, date: string) =>
     views.listRecords<DiaryEntryRecord>(familyId, 'entry', `${memberId}#${date}#`).then((list) => [...list].sort(byRecordedAt));
@@ -183,7 +179,7 @@ export function createMemberQueries(views: ReadModel, base: BaseCatalogSource, c
         .filter((v): v is TargetsVersionRecord & { targets: NonNullable<TargetsVersionRecord['targets']> } => v.targets !== null)
         .sort((a, b) => b.changedAt.localeCompare(a.changedAt))
         .slice(0, 100)
-        .map((v) => ({ targets: v.targets, changedBy: v.changedBy, changedAt: v.changedAt }));
+        .map((v) => ({ targets: v.targets, changedBy: authorOf(v.changedBy), changedAt: v.changedAt }));
       return { ...result, history };
     },
 

@@ -6,6 +6,7 @@ import { resolveSecretVariables } from '@mfp/service-kit/secrets';
 import { createDocumentClient } from '../adapters/outbound/dynamodb/document-client.ts';
 import { DynamoDirectory } from '../adapters/outbound/dynamodb/dynamo-directory.ts';
 import { DynamoIdempotencyStore } from '../adapters/outbound/dynamodb/dynamo-idempotency-store.ts';
+import { DynamoReveals } from '../adapters/outbound/dynamodb/dynamo-reveals.ts';
 import { DynamoBaseCatalog, DynamoWriteStore } from '../adapters/outbound/dynamodb/dynamo-write-store.ts';
 import { buildAdminApp } from './admin-app.ts';
 import { loadConfig } from './config.ts';
@@ -21,6 +22,7 @@ const app = buildAdminApp({
   store: new DynamoWriteStore(client, config.tableName),
   baseCatalog: new DynamoBaseCatalog(client, config.tableName),
   directory: new DynamoDirectory(client, config.readTableName),
+  reveals: new DynamoReveals(client, config.readTableName),
   idempotencyStore: new DynamoIdempotencyStore(client, config.tableName),
   admin: {
     ...awsAdminOptions(operatorEnvironment(variables)),

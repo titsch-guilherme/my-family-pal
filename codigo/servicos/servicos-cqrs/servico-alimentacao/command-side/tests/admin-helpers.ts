@@ -1,5 +1,6 @@
 import { DEV_CLAIMS_HEADER, LOCAL_WEB_CLIENT, MemoryAuditWriter, MemoryConfirmationStore, devClaims, headerClaims, localOperatorAccounts } from '@mfp/admin-kit/local';
 import { InMemoryIdempotencyStore } from '@mfp/service-kit/local';
+import { MemoryReveals } from '../src/adapters/outbound/memory/memory-reveals.ts';
 import { MemoryBaseCatalog } from '../src/adapters/outbound/memory/memory-write-store.ts';
 import { buildAdminApp } from '../src/main/admin-app.ts';
 import { seedBaseFoods } from '../src/main/local.ts';
@@ -12,6 +13,7 @@ export const makeAdminHarness = async () => {
   const family = await makeHarness();
   const trail = new MemoryAuditWriter();
   const logs: string[] = [];
+  const reveals = new MemoryReveals();
   let seq = 0;
   const app = buildAdminApp(
     {
@@ -19,6 +21,7 @@ export const makeAdminHarness = async () => {
       store: family.store,
       baseCatalog: new MemoryBaseCatalog(seedBaseFoods()),
       directory: family.directory,
+      reveals,
       idempotencyStore: new InMemoryIdempotencyStore(),
       admin: {
         claims: headerClaims,
@@ -44,5 +47,5 @@ export const makeAdminHarness = async () => {
     const done = await admin(as, name, { reason: REASON, ...body, confirmationId: first.body.result.confirmationId });
     return { ...done, effect: first.body.result.effect as string };
   };
-  return { ...family, admin, preview, confirm, trail, logs };
+  return { ...family, admin, preview, confirm, trail, logs, reveals };
 };
