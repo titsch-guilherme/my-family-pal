@@ -112,6 +112,8 @@ data class DiaryEntryDto(
     val warnings: List<String>? = null,
     val baseAmount: Double? = null,
     val baseUnit: String? = null,
+    /** Logged by "Comi o planejado", also a swapped item of kind food or recipe (RN-ALI-DIARIO-007, -020). */
+    val fromMenu: Boolean? = null,
 )
 
 @Serializable data class PercentDto(val carbs: Int, val protein: Int, val fat: Int)
@@ -172,7 +174,22 @@ data class QuickItemDto(
 @Serializable data class EntryIdsResult(val entryIds: List<String> = emptyList(), val warnings: List<String> = emptyList())
 @Serializable data class UpdateDiaryEntryBody(val familyId: String, val entryId: String, val meal: String? = null, val measureId: String? = null, val quantity: Double? = null)
 @Serializable data class DiaryEntryRefBody(val familyId: String, val entryId: String)
-@Serializable data class LogPlannedMealBody(val familyId: String, val memberId: String, val date: String, val meal: String)
+/**
+ * [servings]: 0.25 to 3 servings of the planned item; absent keeps the member's portion. [replacement]: "Trocar"
+ * (RN-ALI-DIARIO-020), the food or recipe eaten in place of the planned one; not with [servings].
+ */
+@Serializable
+data class LogPlannedMealBody(
+    val familyId: String,
+    val memberId: String,
+    val date: String,
+    val meal: String,
+    val servings: Double? = null,
+    val replacement: PlannedReplacementDto? = null,
+)
+
+/** `kind` `food` (with [foodId] and [measureId]) or `recipe` (with [recipeId]); [quantity] in the measure or in servings. */
+@Serializable data class PlannedReplacementDto(val kind: String, val foodId: String? = null, val recipeId: String? = null, val measureId: String? = null, val quantity: Double)
 @Serializable data class CopyDiaryMealBody(val familyId: String, val memberId: String, val fromDate: String, val fromMeal: String, val toDate: String, val toMeal: String)
 @Serializable data class SetFavoriteItemBody(val familyId: String, val memberId: String, val itemKind: String, val itemId: String, val favorite: Boolean)
 

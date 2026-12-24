@@ -12,11 +12,14 @@ import com.myfamilypal.feature.foods.domain.FoodsContext
 import com.myfamilypal.feature.foods.domain.ItemKind
 import com.myfamilypal.feature.foods.domain.Meal
 import com.myfamilypal.feature.foods.domain.PlannedMeal
+import com.myfamilypal.feature.foods.domain.PlannedReplacement
 import dagger.hilt.android.lifecycle.HiltViewModel
 import java.time.LocalDate
 import java.time.LocalDateTime
 import javax.inject.Inject
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.async
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -24,6 +27,12 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 
 // Screen state of the diary (prototype Diario): one member and one day, the item actions and copying a meal.
+
+/** One checked item of "Registrar <refeição>": [servings] of the planned item, or [replacement]; [name] and [amount] for the Snackbar. */
+data class PlannedPick(val servings: Double?, val replacement: PlannedReplacement?, val name: String, val amount: String)
+
+/** The text typed in "Trocar" and its results (null while under 2 characters). */
+data class SwapSearch(val text: String, val result: Load<AddFoodViewModel.Search>?)
 
 /** A day that has the meal to copy (RF-ALI-DIARIO-010). */
 data class CopySource(val date: LocalDate, val entries: List<DiaryEntry>)
@@ -138,18 +147,86 @@ class DiaryViewModel @Inject constructor(private val diary: DiaryUseCases, useCa
         refresh(quiet = true)
     }
 
-    /** RF-ALI-DIARIO-006: "Comi o planejado" logs the menu's recipe with the member's portion; the Snackbar undoes it. */
+    private val _planning = MutableStateFlow<Meal?>(null)
+
+    /** The meal whose sheet "Registrar <refeição>" is open (RF-ALI-DIARIO-006, DEC-526). */
+    val planning: StateFlow<Meal?> = _planning.asStateFlow()
+    private val _swapSearch = MutableStateFlow<SwapSearch?>(null)
+
+    /** The search of "Trocar" in that sheet: family recipes first, then foods (RN-ALI-DIARIO-020). */
+    val swapSearch: StateFlow<SwapSearch?> = _swapSearch.asStateFlow()
+    private var swapJob: Job? = null
+
+    /** RF-ALI-DIARIO-006: "Comi o planejado" opens the sheet with each planned item checked, at the member's portion. */
     fun atePlanned(plan: PlannedMeal) {
+        clearError()
+        _swapSearch.value = null
+        _planning.value = plan.meal
+    }
+
+    fun closePlanned() {
+        _planning.value = null
+        _swapSearch.value = null
+    }
+
+    /** "Registrar tudo": one entry per checked item, each "do cardápio"; the Snackbar undoes them all. */
+    fun logPlanned(meal: Meal, picks: List<PlannedPick>) {
         val day = current() ?: return
-        run({ diary.logPlanned(day.context, day.memberId, day.date, plan.meal) }) { result ->
+        if (picks.isEmpty()) return
+        run<List<String>>({
+            val ids = mutableListOf<String>()
+            for (p in picks) {
+                when (val r = diary.logPlanned(day.context, day.memberId, day.date, meal, p.servings, p.replacement)) {
+                    is MfpResult.Success -> ids += r.value.entryIds
+                    is MfpResult.Failure -> {
+                        if (ids.isNotEmpty()) changed()
+                        return@run r
+                    }
+                }
+            }
+            MfpResult.Success(ids.toList())
+        }) { ids ->
+            closePlanned()
             changed()
-            val entryId = result.entryIds.firstOrNull()
-            emit(
-                FoodsEffect.Undoable(FoodsNotice.PlannedLogged(plan.meal, plan.recipeName, plan.portion, plan.serving)) {
-                    if (entryId != null) run({ diary.remove(day.context, entryId) }) { changed() }
-                },
-            )
+            val only = picks.singleOrNull()
+            val notice = if (only != null) FoodsNotice.PlannedLogged(meal, only.name, 0.0, amount = only.amount) else FoodsNotice.Logged(picks.size, null, meal)
+            emit(FoodsEffect.Undoable(notice) { run({ removeAll(day, ids) }) { changed() } })
         }
+    }
+
+    private suspend fun removeAll(day: Day, ids: List<String>): MfpResult<Unit> {
+        for (id in ids) (diary.remove(day.context, id) as? MfpResult.Failure)?.let { return it }
+        return MfpResult.Success(Unit)
+    }
+
+    /** The search of "Trocar", after 300 ms (2 characters or more), as "Adicionar alimento" (RF-ALI-DIARIO-005). */
+    fun searchSwap(text: String) {
+        val day = current() ?: return
+        val needle = FoodsUseCases.searchText(text)
+        _swapSearch.value = SwapSearch(text, if (needle.isEmpty()) null else _swapSearch.value?.result ?: Load.Loading)
+        swapJob?.cancel()
+        if (needle.isEmpty()) return
+        swapJob = viewModelScope.launch {
+            delay(300)
+            val foods = useCases.search(day.context, text, null)
+            val recipes = diary.gateway.searchRecipes(day.context.familyId, needle)
+            val result = when (foods) {
+                is MfpResult.Failure -> Load.Failed(foods.error)
+                is MfpResult.Success -> Load.Ready(AddFoodViewModel.Search(foods.value.items, (recipes as? MfpResult.Success)?.value.orEmpty()))
+            }
+            if (_swapSearch.value?.text == text) _swapSearch.value = SwapSearch(text, result)
+        }
+    }
+
+    fun clearSwapSearch() {
+        swapJob?.cancel()
+        _swapSearch.value = null
+    }
+
+    /** A food picked in "Trocar": its detail, for the measures and the calories of each (RN-ALI-DIARIO-020). */
+    fun swapFood(foodId: String, then: (FoodDetail) -> Unit) {
+        val day = current() ?: return
+        run({ useCases.food(day.context, foodId) }) { then(it) }
     }
 
     /** RF-ALI-DIARIO-008 C03: removes the entry; "Desfazer" logs it again from its source. */

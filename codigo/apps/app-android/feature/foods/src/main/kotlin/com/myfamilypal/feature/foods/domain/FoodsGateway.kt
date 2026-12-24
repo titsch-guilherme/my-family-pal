@@ -33,8 +33,11 @@ interface FoodsGateway {
     suspend fun updateDiaryEntry(familyId: String, entryId: String, meal: Meal? = null, measureId: String? = null, quantity: Double? = null): MfpResult<Unit>
     suspend fun deleteDiaryEntry(familyId: String, entryId: String): MfpResult<Unit>
 
-    /** "Comi o planejado": the meal of the approved menu with the member's serving (RF-ALI-DIARIO-006, DEC-104 item 11). */
-    suspend fun logPlannedMeal(familyId: String, memberId: String, date: LocalDate, meal: Meal): MfpResult<LogResult>
+    /**
+     * "Comi o planejado": the meal of the approved menu with the member's serving (RF-ALI-DIARIO-006, DEC-104 item 11), or
+     * [servings] of it, or [replacement] in its place (RN-ALI-DIARIO-007, -020).
+     */
+    suspend fun logPlannedMeal(familyId: String, memberId: String, date: LocalDate, meal: Meal, servings: Double? = null, replacement: PlannedReplacement? = null): MfpResult<LogResult>
     suspend fun copyDiaryMeal(familyId: String, memberId: String, fromDate: LocalDate, fromMeal: Meal, toDate: LocalDate, toMeal: Meal): MfpResult<LogResult>
 
     /** Family recipes in the search of "Adicionar alimento" (RF-ALI-DIARIO-005 C02). */

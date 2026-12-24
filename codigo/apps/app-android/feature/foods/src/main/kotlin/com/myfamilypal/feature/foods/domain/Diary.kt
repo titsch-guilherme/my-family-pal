@@ -57,6 +57,8 @@ data class DiaryEntry(
     val warnings: List<String> = emptyList(),
     val baseAmount: Double? = null,
     val liquid: Boolean = false,
+    /** Logged by "Comi o planejado", also a swapped item (RN-ALI-DIARIO-007, -020): "do cardápio". */
+    val fromMenu: Boolean = false,
 )
 
 data class PercentSplit(val carbs: Int, val protein: Int, val fat: Int)
@@ -131,6 +133,12 @@ data class MemberTargets(val targets: Targets?, val staleSuggestion: Boolean, va
 data class DietaryRestrictions(val diet: String?, val restrictions: List<String>, val excludedAllergens: List<String>)
 
 /** One item of CMD-LogFood. */
+/** "Trocar" (RN-ALI-DIARIO-020): what the member ate in place of the planned item, still tied to the menu's meal. */
+sealed interface PlannedReplacement {
+    data class Food(val foodId: String, val measureId: String, val quantity: Double) : PlannedReplacement
+    data class Recipe(val recipeId: String, val servings: Double) : PlannedReplacement
+}
+
 sealed interface LogItem {
     data class Food(val foodId: String, val measureId: String? = null, val quantity: Double? = null) : LogItem
     data class Recipe(val recipeId: String, val quantity: Double) : LogItem

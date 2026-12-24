@@ -171,6 +171,14 @@
     <string name="diary_copy_from_other_day">Copiar de outro dia</string>
     <string name="diary_from_menu">do cardápio</string>
     <string name="diary_on_the_menu">No cardápio</string>
+    <string name="diary_planned_sheet_title">Registrar %1$s</string>
+    <string name="diary_log_all">Registrar tudo</string>
+    <string name="diary_from_menu_item">Do cardápio · %1$s kcal</string>
+    <string name="diary_instead_of">No lugar de %1$s · %2$s kcal</string>
+    <string name="diary_servings_invalid">Informe de 0,25 a 3 porções, de 0,25 em 0,25.</string>
+    <string name="diary_swap">Trocar</string>
+    <string name="diary_swap_for">Trocar %1$s</string>
+    <string name="diary_swap_suggested">Quantidade sugerida para manter as calorias. Você pode mudar.</string>
     <string name="diary_ate_planned">Comi o planejado</string>
     <string name="diary_previous_day">Dia anterior</string>
     <string name="diary_next_day">Próximo dia</string>

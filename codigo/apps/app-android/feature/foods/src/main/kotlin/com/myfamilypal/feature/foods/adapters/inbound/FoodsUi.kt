@@ -78,6 +78,7 @@ internal object FoodIcons {
     val Barcode: ImageVector by lazy { mfpStrokeIcon("FoodBarcode", "M3 7V4h3M18 4h3v3M21 17v3h-3M6 20H3v-3M7 8v8M10 8v8M13 8v8M16 8v8") }
     val Flash: ImageVector by lazy { mfpStrokeIcon("FoodFlash", "M13 3L5 14h6l-1 7 8-11h-6z") }
     val Keypad: ImageVector by lazy { mfpStrokeIcon("FoodKeypad", "M3 7h18v10H3zM7 11h.01M11 11h.01M15 11h.01M7 14h10") }
+    val Swap: ImageVector by lazy { mfpStrokeIcon("FoodSwap", "M7 4L3 8l4 4M3 8h14M17 12l4 4-4 4M21 16H7") }
     val Trash: ImageVector by lazy { mfpStrokeIcon("FoodTrash", "M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3") }
     private const val HEART = "M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"
     val Heart: ImageVector by lazy { mfpStrokeIcon("FoodHeart", HEART) }
@@ -225,7 +226,7 @@ internal fun noticeText(context: android.content.Context, notice: FoodsNotice): 
         R.string.diary_planned_logged,
         DiaryFormat.mealName(context.resources, notice.meal),
         notice.recipeName,
-        DiaryFormat.plannedPortion(context.resources, notice.portion, notice.serving),
+        notice.amount ?: DiaryFormat.plannedPortion(context.resources, notice.portion, notice.serving),
     )
     FoodsNotice.TargetsSaved -> context.getString(R.string.targets_saved)
     FoodsNotice.TargetsRemoved -> context.getString(R.string.targets_removed)

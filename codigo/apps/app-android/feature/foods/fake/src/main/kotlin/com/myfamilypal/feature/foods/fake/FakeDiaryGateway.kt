@@ -25,6 +25,7 @@ import com.myfamilypal.feature.foods.domain.Measure
 import com.myfamilypal.feature.foods.domain.MemberTargets
 import com.myfamilypal.feature.foods.domain.NewMeasure
 import com.myfamilypal.feature.foods.domain.PlannedMeal
+import com.myfamilypal.feature.foods.domain.PlannedReplacement
 import com.myfamilypal.feature.foods.domain.QuickItem
 import com.myfamilypal.feature.foods.domain.RecentAndFavorites
 import com.myfamilypal.feature.foods.domain.RecipeHit
@@ -258,12 +259,21 @@ internal class FakeDiaryGateway(private val state: FakeFoodsState) : FoodsGatewa
         LogResult(created.map { it.entry.entryId }, created.flatMap { warningsOf(it.entry, memberId) }.distinct())
     }
 
-    override suspend fun logPlannedMeal(familyId: String, memberId: String, date: LocalDate, meal: Meal): MfpResult<LogResult> = guard {
+    override suspend fun logPlannedMeal(familyId: String, memberId: String, date: LocalDate, meal: Meal, servings: Double?, replacement: PlannedReplacement?): MfpResult<LogResult> = guard {
         val me = access(memberId)
         assertNotFuture(date)
         val plan = d.planned[memberId]?.get(date)?.firstOrNull { it.meal == meal } ?: throw Refused("planned-meal-not-found")
-        val per = d.recipes.firstOrNull { it.recipeId == plan.recipeId }?.perServing ?: Macros(plan.kcal / plan.portion, 0.0, 0.0, 0.0)
-        val entry = DiaryEntry(id(), meal, EntryKind.Planned, plan.recipeName, scale(per, plan.portion), me.memberId, recordedAt(), plan.recipeId, plan.portion, "serving")
+        // RN-ALI-DIARIO-020: the planned item takes 0.25 to 3 servings in steps of 0.25; a swap any valid quantity.
+        if (servings != null && (replacement != null || servings < 0.25 || servings > 3 || servings * 4 != Math.rint(servings * 4))) throw Refused("invalid-servings")
+        val entry = when (replacement) {
+            is PlannedReplacement.Food -> foodEntry(LogItem.Food(replacement.foodId, replacement.measureId, replacement.quantity), memberId, date, meal, me.memberId).entry
+            is PlannedReplacement.Recipe -> foodEntry(LogItem.Recipe(replacement.recipeId, replacement.servings), memberId, date, meal, me.memberId).entry
+            null -> {
+                val portion = servings ?: plan.portion
+                val per = d.recipes.firstOrNull { it.recipeId == plan.recipeId }?.perServing ?: Macros(plan.kcal / plan.portion, 0.0, 0.0, 0.0)
+                DiaryEntry(id(), meal, EntryKind.Planned, plan.recipeName, scale(per, portion), me.memberId, recordedAt(), plan.recipeId, portion, "serving")
+            }
+        }.copy(fromMenu = true)
         d.entries = d.entries + FakeEntry(memberId, date, entry)
         LogResult(listOf(entry.entryId))
     }

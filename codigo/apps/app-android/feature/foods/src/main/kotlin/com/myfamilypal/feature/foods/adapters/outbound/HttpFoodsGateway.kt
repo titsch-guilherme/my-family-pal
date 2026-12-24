@@ -26,6 +26,7 @@ import com.myfamilypal.core.contracts.ListFamilyMembersResponse
 import com.myfamilypal.core.contracts.LogFoodBody
 import com.myfamilypal.core.contracts.LogItemDto
 import com.myfamilypal.core.contracts.LogPlannedMealBody
+import com.myfamilypal.core.contracts.PlannedReplacementDto
 import com.myfamilypal.core.contracts.MacrosDto
 import com.myfamilypal.core.contracts.MemberRefNutritionBody
 import com.myfamilypal.core.contracts.MemberTargetsDto
@@ -74,6 +75,7 @@ import com.myfamilypal.feature.foods.domain.MemberTargets
 import com.myfamilypal.feature.foods.domain.NewMeasure
 import com.myfamilypal.feature.foods.domain.PercentSplit
 import com.myfamilypal.feature.foods.domain.PlannedMeal
+import com.myfamilypal.feature.foods.domain.PlannedReplacement
 import com.myfamilypal.feature.foods.domain.QuickItem
 import com.myfamilypal.feature.foods.domain.RecentAndFavorites
 import com.myfamilypal.feature.foods.domain.RecipeHit
@@ -182,8 +184,19 @@ class HttpFoodsGateway @Inject constructor(private val api: ApiClient) : FoodsGa
     override suspend fun deleteDiaryEntry(familyId: String, entryId: String) =
         api.command<DiaryEntryRefBody, CommandAck>(N.deleteDiaryEntry, DiaryEntryRefBody(familyId, entryId)).map { }
 
-    override suspend fun logPlannedMeal(familyId: String, memberId: String, date: LocalDate, meal: Meal) =
-        api.command<LogPlannedMealBody, CommandResult<EntryIdsResult>>(N.logPlannedMeal, LogPlannedMealBody(familyId, memberId, date.toString(), meal.wire)).map { LogResult(it.result.entryIds) }
+    override suspend fun logPlannedMeal(familyId: String, memberId: String, date: LocalDate, meal: Meal, servings: Double?, replacement: PlannedReplacement?) =
+        api.command<LogPlannedMealBody, CommandResult<EntryIdsResult>>(
+            N.logPlannedMeal,
+            LogPlannedMealBody(
+                familyId, memberId, date.toString(), meal.wire,
+                servings = servings.takeIf { replacement == null },
+                replacement = when (replacement) {
+                    is PlannedReplacement.Food -> PlannedReplacementDto("food", foodId = replacement.foodId, measureId = replacement.measureId, quantity = replacement.quantity)
+                    is PlannedReplacement.Recipe -> PlannedReplacementDto("recipe", recipeId = replacement.recipeId, quantity = replacement.servings)
+                    null -> null
+                },
+            ),
+        ).map { LogResult(it.result.entryIds) }
 
     override suspend fun copyDiaryMeal(familyId: String, memberId: String, fromDate: LocalDate, fromMeal: Meal, toDate: LocalDate, toMeal: Meal) =
         api.command<CopyDiaryMealBody, CommandResult<EntryIdsResult>>(N.copyDiaryMeal, CopyDiaryMealBody(familyId, memberId, fromDate.toString(), fromMeal.wire, toDate.toString(), toMeal.wire)).map { LogResult(it.result.entryIds) }
@@ -290,6 +303,7 @@ private fun DiaryEntryDto.toDomain() = DiaryEntry(
     warnings = warnings.orEmpty(),
     baseAmount = baseAmount,
     liquid = baseUnit == "mL",
+    fromMenu = fromMenu == true,
 )
 
 private fun FoodDiaryDto.toDomain() = FoodDiary(

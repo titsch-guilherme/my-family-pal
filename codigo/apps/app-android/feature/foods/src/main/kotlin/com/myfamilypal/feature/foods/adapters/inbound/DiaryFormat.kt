@@ -105,7 +105,7 @@ internal object DiaryFormat {
         val q = e.quantity ?: 1.0
         val unit = measureLabel(res, e.measureName, q)
         val parts = mutableListOf("${FoodsFormat.num(q, 2)} $unit".trim())
-        if (e.kind == EntryKind.Planned) {
+        if (e.kind == EntryKind.Planned || e.fromMenu) {
             parts += res.getString(R.string.diary_from_menu)
         } else if (e.baseAmount != null && unit != "g" && unit != "mL") {
             parts += "${FoodsFormat.num(e.baseAmount, 0)} ${FoodsFormat.unit(e.liquid)}"

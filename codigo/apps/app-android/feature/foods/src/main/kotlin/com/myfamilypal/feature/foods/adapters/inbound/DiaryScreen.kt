@@ -73,6 +73,8 @@ fun DiaryRoute(memberId: String? = null, date: String? = null, viewModel: DiaryV
     val error by viewModel.error.collectAsStateWithLifecycle()
     val copySources by viewModel.copySources.collectAsStateWithLifecycle()
     val editFood by viewModel.editFood.collectAsStateWithLifecycle()
+    val planning by viewModel.planning.collectAsStateWithLifecycle()
+    val swapSearch by viewModel.swapSearch.collectAsStateWithLifecycle()
     val snackbar = remember { SnackbarHostState() }
     CollectEffects(viewModel.effects, snackbar)
     ShowNotice(viewModel::takeNotice, snackbar)
@@ -83,6 +85,8 @@ fun DiaryRoute(memberId: String? = null, date: String? = null, viewModel: DiaryV
         snackbar = snackbar,
         copySources = copySources,
         editFood = editFood,
+        planning = planning,
+        swapSearch = swapSearch,
         actions = DiaryActions(
             go = viewModel::go,
             retry = viewModel::retry,
@@ -94,6 +98,11 @@ fun DiaryRoute(memberId: String? = null, date: String? = null, viewModel: DiaryV
             loadCopySources = viewModel::loadCopySources,
             copy = viewModel::copy,
             clearError = viewModel::clearError,
+            logPlanned = viewModel::logPlanned,
+            closePlanned = viewModel::closePlanned,
+            searchSwap = viewModel::searchSwap,
+            clearSwapSearch = viewModel::clearSwapSearch,
+            swapFood = viewModel::swapFood,
         ),
     )
 }
@@ -110,6 +119,11 @@ internal class DiaryActions(
     val loadCopySources: (Meal) -> Unit,
     val copy: (LocalDate, Meal, Meal, () -> Unit) -> Unit,
     val clearError: () -> Unit,
+    val logPlanned: (Meal, List<PlannedPick>) -> Unit = { _, _ -> },
+    val closePlanned: () -> Unit = {},
+    val searchSwap: (String) -> Unit = {},
+    val clearSwapSearch: () -> Unit = {},
+    val swapFood: (String, (com.myfamilypal.feature.foods.domain.FoodDetail) -> Unit) -> Unit = { _, _ -> },
 )
 
 @Composable
@@ -121,6 +135,8 @@ internal fun DiaryScreen(
     copySources: Load<List<CopySource>>,
     editFood: com.myfamilypal.feature.foods.domain.FoodDetail?,
     actions: DiaryActions,
+    planning: Meal? = null,
+    swapSearch: SwapSearch? = null,
 ) {
     val navigator = LocalMfpNavigator.current
     val res = LocalContext.current.resources
@@ -242,6 +258,26 @@ internal fun DiaryScreen(
     }
 
     editing?.let { entry -> EditEntrySheet(entry, editFood, busy, error, onSave = actions.saveEdit, onClose = { editing = null }) }
+
+    // RF-ALI-DIARIO-006: "Registrar <refeição>", item by item (DEC-526).
+    val plans = planning?.let { m -> diary?.plannedMeals.orEmpty().filter { it.meal == m } }.orEmpty()
+    if (planning != null && plans.isNotEmpty()) {
+        PlannedMealSheet(
+            meal = planning,
+            plans = plans,
+            search = swapSearch,
+            busy = busy,
+            error = error,
+            onSearch = actions.searchSwap,
+            onClearSearch = actions.clearSwapSearch,
+            onFood = actions.swapFood,
+            onLog = actions.logPlanned,
+            onClose = {
+                actions.closePlanned()
+                actions.clearError()
+            },
+        )
+    }
 
     copyTo?.let { meal ->
         if (diary != null) {
@@ -419,7 +455,7 @@ private fun MealBlock(
         entries.map { e -> MfpMealLogItem(e.entryId, e.name, "${DiaryFormat.kcal(e.values.kcal)} kcal", DiaryFormat.entryMeta(res, e).ifEmpty { null }) { onOpen(e) } }
     }
     // RF-ALI-DIARIO-006: a meal of the menu not logged from it yet offers "Comi o planejado" (prototype Diario, `hoje`).
-    val plan = planned.firstOrNull()?.takeIf { !day.future && day.canLog && entries.none { it.kind == EntryKind.Planned } }
+    val plan = planned.firstOrNull()?.takeIf { !day.future && day.canLog && entries.none { it.kind == EntryKind.Planned || it.fromMenu } }
     val onTheMenu = stringResource(R.string.diary_on_the_menu)
     MfpMealLog(
         name = DiaryFormat.mealName(res, meal),
