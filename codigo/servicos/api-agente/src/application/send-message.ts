@@ -1,7 +1,7 @@
 import { setTimeout as sleep } from 'node:timers/promises';
 import { ConflictError, ForbiddenError, NotFoundError, ValidationError } from '@mfp/service-kit/errors';
 import { AnswerText } from '../domain/answer-text.ts';
-import { previewOf, retentionCutoff, titleOf, type Message, type MessagePart } from '../domain/conversation.ts';
+import { attemptToReplace, previewOf, retentionCutoff, titleOf, type Message, type MessagePart } from '../domain/conversation.ts';
 import { costOf, monthOf, type ModelPrices, type TurnLimits } from '../domain/limits.ts';
 import { CONFIRMATION_MS, PROPOSAL_MS, confirmationCard, currentCards, proposalCard, summaryOf, type PendingAction } from '../domain/pending-action.ts';
 import { EMERGENCY_NOTICE, citesEmergency } from '../domain/emergency.ts';
@@ -258,18 +258,20 @@ export const sendMessageHandler = (deps: SendMessageDeps) => {
     if (sent) return resent(caller.userId, sent, now);
     const text = written ?? '';
     const userMessageId = newId(now.getTime());
-    const messageId = newId(now.getTime() + 1);
+    const newMessageId = newId(now.getTime() + 1);
     // Before any refusal: from here on the photo is out of the store, whatever happens to the request (RN-IA-CONVERSA-018).
     const taken: TakenPhoto | undefined = attachmentId ? await deps.photos?.take(caller.userId, attachmentId) : undefined;
     const photo = taken?.bytes && photoOf(taken.bytes);
     const current = await availability.read(caller.userId, member);
     const safety = safetyNotice(text, request);
     const refusal = refusalNotice(current);
-    if (refusal) return refused(messageId, safety, refusal, current.state);
-    if (!deps.assistant) return refused(messageId, safety, NOTICES.unavailable, 'unavailable');
-    if (!(await usage.takeRequest(caller.userId, now, quota))) return refused(messageId, safety, NOTICES.rate, 'rate');
-    if (taken && !photo) return refused(messageId, safety, NOTICES.photo, 'photo');
+    if (refusal) return refused(newMessageId, safety, refusal, current.state);
+    if (!deps.assistant) return refused(newMessageId, safety, NOTICES.unavailable, 'unavailable');
+    if (!(await usage.takeRequest(caller.userId, now, quota))) return refused(newMessageId, safety, NOTICES.rate, 'rate');
+    if (taken && !photo) return refused(newMessageId, safety, NOTICES.photo, 'photo');
 
+    const failed = request.conversationId && !taken ? attemptToReplace((await conversations.find(caller.userId, request.conversationId, 2))?.messages ?? [], text) : undefined;
+    const messageId = failed?.answer.messageId ?? newMessageId;
     const createdAt = now.toISOString();
     const conversationId = request.conversationId ?? newId(now.getTime());
     const message: Message = { messageId, role: 'assistant', createdAt, state: 'streaming', parts: [] };
@@ -278,7 +280,7 @@ export const sendMessageHandler = (deps: SendMessageDeps) => {
       ...(request.conversationId ? {} : { title: titleOf(text) || PHOTO_SENT[request.locale] }),
       clientMessageId: request.clientMessageId,
       messages: [
-        { messageId: userMessageId, role: 'user', createdAt, state: 'complete', inputMode: request.inputMode ?? 'text', parts: [...(taken ? [{ type: 'attachment' as const, kind: 'image', state: taken.discarded ? 'discarded' : 'sent' }] : []), ...(text ? [{ type: 'text' as const, text }] : [])] },
+        { messageId: failed?.request.messageId ?? userMessageId, role: 'user', createdAt, state: 'complete', inputMode: request.inputMode ?? 'text', parts: [...(taken ? [{ type: 'attachment' as const, kind: 'image', state: taken.discarded ? 'discarded' : 'sent' }] : []), ...(text ? [{ type: 'text' as const, text }] : [])] },
         message,
       ],
       now: createdAt,

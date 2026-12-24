@@ -28,6 +28,16 @@ describe('conversation', () => {
     expect(failed.messages[1]?.refuses).toBeUndefined();
   });
 
+  it('puts the same request in the place of an attempt that did nothing, and only then', () => {
+    const failed = apply(question, STARTED, delta(0, 'Vou'), { type: 'message.failed', messageId: 'a1', notice: RATE });
+    const ids = (conversation: Conversation) => conversation.messages.map((message) => message.messageId);
+    expect(ids(asked(failed, 'q2', 'oi'))).toEqual(['q2']);
+    expect(ids(asked(failed, 'q2', 'e amanhã?'))).toEqual(['q1', 'a1', 'q2']);
+    const card: AnswerEvent = { type: 'part.added', messageId: 'a1', partIndex: 0, part: { type: 'result_card', actionId: 'x', domain: 'health', title: 'Peso' } };
+    const partly = apply(question, STARTED, card, { type: 'message.failed', messageId: 'a1', notice: RATE });
+    expect(ids(asked(partly, 'q2', 'oi'))).toEqual(['q1', 'a1', 'q2']);
+  });
+
   it('shows a refusal that comes without a start, and replaces it when the request is sent again', () => {
     const refused = apply(question, { type: 'message.failed', messageId: 'x', notice: RATE });
     expect(refused.messages[1]).toMatchObject({ state: 'failed', parts: [RATE], refuses: 'q1' });

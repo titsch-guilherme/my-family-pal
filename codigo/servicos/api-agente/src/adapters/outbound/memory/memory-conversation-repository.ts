@@ -68,7 +68,7 @@ export class MemoryConversationRepository implements ConversationRepository {
     this.#sent.set(sentKey, { conversationId, messageId });
     this.#active.set(conversationId, { messageId, until: turn.busyUntil, stop: false });
     const { pendingActionId: _replaced, ...kept } = current ?? {};
-    this.put(userId, { ...kept, conversationId, title: title ?? current?.title ?? '', updatedAt: now, messages: [...(current?.messages ?? []), ...messages] });
+    this.put(userId, { ...kept, conversationId, title: title ?? current?.title ?? '', updatedAt: now, messages: [...(current?.messages ?? []).filter((each) => !messages.some((message) => message.messageId === each.messageId)), ...messages] });
     return Promise.resolve({ state: 'started' });
   }
 

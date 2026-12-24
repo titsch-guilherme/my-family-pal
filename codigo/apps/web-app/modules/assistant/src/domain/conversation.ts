@@ -119,12 +119,19 @@ export function decided({ deciding, ...conversation }: Conversation, resolution:
   return resolution && deciding ? withCards(next, resolution === 'failed' ? 'confirmed' : resolution, deciding) : next;
 }
 
+/** The same asked again after an attempt that did nothing: the service puts the new one in its place, and so does the screen. */
+const withoutFailedAttempt = (messages: readonly Message[], text: string): readonly Message[] => {
+  const [request, answer] = messages.slice(-2);
+  const failed = request?.role === 'user' && answer?.state === 'failed' && !answer.refuses && answer.parts.every((part) => part.type === 'text' || part.type === 'notice');
+  return failed && request.parts.every((part) => part.type === 'text') && textOf(request) === text ? messages.slice(0, -2) : messages;
+};
+
 /** The request shows right away, before the service answers. Sending again puts it at the end instead of repeating it. */
 export function asked(conversation: Conversation, clientMessageId: string, text: string): Conversation {
   const message: Message = { messageId: clientMessageId, role: 'user', state: 'complete', parts: [{ type: 'text', text }] };
   // Another request takes the place of a change still to be confirmed.
   const others = withCards(conversation, 'superseded').messages.filter((other) => other.messageId !== clientMessageId && other.refuses !== clientMessageId);
-  return { ...conversation, messages: [...others, message], activity: THINKING };
+  return { ...conversation, messages: [...withoutFailedAttempt(others, text), message], activity: THINKING };
 }
 
 /** The service never got the request: nothing was done (RN-IA-CONVERSA-017). */

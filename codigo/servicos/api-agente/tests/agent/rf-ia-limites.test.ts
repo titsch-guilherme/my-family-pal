@@ -100,8 +100,30 @@ describe('RF-IA-LIMITES-015 Limite de tentativas por pedido', () => {
     expect(first.events.at(-1)).toMatchObject({ type: 'message.failed' });
     const conversationId = conversationOf(first.events);
     expect((await chat.send({ conversationId, text: 'oi' })).events.at(-1)).toMatchObject({ state: 'complete' });
-    expect((await chat.read(conversationId)).messages).toHaveLength(4);
-    expect(chat.model.requests).toHaveLength(2);
+    // Nothing had been done: the new attempt takes the place of the failed one, also for the model.
+    expect((await chat.read(conversationId)).messages).toMatchObject([{ role: 'user', parts: [{ text: 'oi' }] }, { state: 'complete', parts: [{ text: 'Agora foi.' }] }]);
+    expect(chat.model.requests.map(({ messages }) => messages)).toMatchObject([[{ text: 'oi' }], [{ text: 'oi' }]]);
+  });
+
+  it('only the last attempt, of the same request, is replaced', async () => {
+    const chat = await makeChat(new ScriptedModel({ stop: 'invalid' }, { stop: 'invalid' }, say('Pronto.'), say('De novo.')));
+    const conversationId = conversationOf((await chat.send('oi')).events);
+    await chat.send({ conversationId, text: 'e amanhã?' });
+    await chat.send({ conversationId, text: 'oi' });
+    // An answer that came is never replaced.
+    await chat.send({ conversationId, text: 'oi' });
+    expect((await chat.read(conversationId)).messages.filter(({ role }: { role: string }) => role === 'user')).toHaveLength(4);
+  });
+
+  it('each attempt counts in the limit of requests, and one refused by it replaces nothing', async () => {
+    const chat = await makeChat(new ScriptedModel(...Array.from({ length: 10 }, () => ({ stop: 'invalid' as const }))));
+    const conversationId = conversationOf((await chat.send('oi')).events);
+    for (let i = 1; i < 10; i += 1) await chat.send({ conversationId, text: 'oi' });
+    const refused = await chat.send({ conversationId, text: 'oi' });
+    expect(refused.events).toMatchObject([{ type: 'message.failed', notice: { messageKey: 'assistant.error.rate' } }]);
+    const { messages } = await chat.read(conversationId);
+    expect(messages).toMatchObject([{ role: 'user' }, { state: 'failed' }]);
+    expect(refused.events[0]).not.toMatchObject({ messageId: messages[1].messageId });
   });
 
   it.each([

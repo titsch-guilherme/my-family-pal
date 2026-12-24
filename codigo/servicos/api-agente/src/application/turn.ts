@@ -109,7 +109,6 @@ const SUCCESSES: ReadonlyArray<ToolOutcome['state']> = ['ok', 'done', 'to_confir
 class ToolGate {
   readonly #tools: ReadonlyMap<string, AssistantTool>;
   readonly #context: ToolContext;
-  readonly #messageId: string;
   readonly #log: TurnLog;
   readonly #records: ActionRecorder;
   readonly #answered = new Map<string, Promise<ToolOutcome>>();
@@ -121,12 +120,10 @@ class ToolGate {
   readonly #proposed = new Set<string>();
   /** Changes asked for so far, with or without confirmation (RN-IA-LIMITES-013). */
   #changes = 0;
-  #sent = 0;
   /** What was changed, and why something was not, in order, with the buttons to go on from there. */
   readonly cards: MessagePart[] = [];
 
-  constructor(tools: readonly AssistantTool[], context: ToolContext, messageId: string, log: TurnLog, records: ActionRecorder) {
-    this.#messageId = messageId;
+  constructor(tools: readonly AssistantTool[], context: ToolContext, log: TurnLog, records: ActionRecorder) {
     this.#tools = new Map(tools.map((tool) => [tool.name, tool]));
     this.#context = context;
     this.#log = log;
@@ -193,11 +190,11 @@ class ToolGate {
   }
 
   /** A change made right away. On record before it goes out: one that cannot be recorded is not made (RN-IA-LIMITES-010). */
-  async #change(tool: AssistantTool, { line, record, target, make }: PreparedChange, key: string): Promise<ToolOutcome> {
+  async #change(tool: AssistantTool, { line, record, target, make }: PreparedChange): Promise<ToolOutcome> {
     const actionId = this.#records.newId();
     const entry = entryOf({ tool: tool.name, line, ...(record ? { record } : {}), ...(target ? { target } : {}) });
     if (!(await this.#record(actionId, entry))) return { state: 'failed' };
-    const outcome = await make(key);
+    const outcome = await make(`agent-${actionId}`);
     const undo = outcome.state === 'done' && outcome.undo ? { command: outcome.undo, until: new Date(this.#records.now().getTime() + UNDO_MS).toISOString() } : undefined;
     // Already made, or refused: without the outcome on record, it stays there as one that went out.
     const recorded = await this.#record(actionId, { ...entry, outcome: recordedOutcome(outcome.state), ...(undo ? { undo } : {}) });
@@ -236,11 +233,9 @@ class ToolGate {
 
   async #execute(tool: AssistantTool, args: Readonly<Record<string, unknown>>, callKey: string): Promise<ToolOutcome> {
     const startedAt = Date.now();
-    this.#sent += 1;
-    const key = `agent-${this.#messageId}-${this.#sent}`;
     const isAlone = this.#changes <= MAX_DIRECT_CHANGES;
     const answer = await (tool.prepare && isAlone ? tool.prepare(this.#context, args) : tool.run(this.#context, args));
-    const outcome = 'make' in answer ? await this.#change(tool, answer, key) : await this.#asked(tool, args, answer);
+    const outcome = 'make' in answer ? await this.#change(tool, answer) : await this.#asked(tool, args, answer);
     if (outcome.state === 'ok') this.cards.push(...(outcome.shown ?? []));
     if ('notices' in outcome && outcome.notices) this.cards.push(...outcome.notices);
     if (outcome.state === 'to_confirm' || outcome.state === 'proposed') this.#proposed.add(callKey);
@@ -261,7 +256,7 @@ export const runTurn = async (deps: TurnDeps, input: TurnInput): Promise<TurnRes
   const { messageId, stopped } = input;
   const deadline = AbortSignal.timeout(limits.durationMs);
   const signal = AbortSignal.any([stopped, deadline]);
-  const gate = new ToolGate(input.tools, input.toolContext, messageId, log, deps.records);
+  const gate = new ToolGate(input.tools, input.toolContext, log, deps.records);
   const changing = new Set(input.tools.filter(({ change }) => change).map(({ name }) => name));
   const text = new AnswerText();
   const messages: ModelMessage[] = [...input.history];

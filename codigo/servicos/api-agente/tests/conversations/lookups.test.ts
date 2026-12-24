@@ -126,6 +126,6 @@ describe('conversations with the real services', () => {
     world.down.clear();
     const second = await world.send({ conversationId: conversationOf(first.events), text: 'receitas com frango' }, guilherme);
     expect(textOf(second.events)).toBe('Uma receita.');
-    expect((await world.read(conversationOf(first.events), guilherme)).messages).toHaveLength(4);
+    expect((await world.read(conversationOf(first.events), guilherme)).messages).toMatchObject([{ role: 'user' }, { state: 'complete' }]);
   });
 });

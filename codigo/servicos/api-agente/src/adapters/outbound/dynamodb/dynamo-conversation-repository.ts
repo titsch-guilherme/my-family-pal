@@ -225,7 +225,10 @@ export class DynamoConversationRepository implements ConversationRepository {
               },
             },
             takeConversation,
-            ...turn.messages.map((message) => ({ Put: { TableName: this.#tableName, Item: this.#messageItem(userId, conversationId, message) } })),
+            ...turn.messages.map((message) => ({ Put: { TableName: this.#tableName, Item: this.#messageItem(userId, conversationId, message) } })).map(({ Put }, index) => ({
+              // In the place of a failed attempt, and never over an answer that came meanwhile.
+              Put: index === 0 ? Put : { ...Put, ConditionExpression: 'attribute_not_exists(PK) OR #state = :failed', ExpressionAttributeNames: { '#state': 'state' }, ExpressionAttributeValues: { ':failed': 'failed' } },
+            })),
           ],
         }),
       );
