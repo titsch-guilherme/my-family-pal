@@ -70,7 +70,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
-| E1 | 2026-12-24 | `413b4274c` | Local Linux (nuvem): Vitest (api-agente, 326 testes) | passou | branch `claude/assistente-familia`; o PR abre depois do 494 |
+| E1 | 2026-12-24 | `413b4274c` | Local Linux (nuvem): Vitest (api-agente, 326 testes) | passou | PR do serviço, branch `claude/assistente-familia` |
 
 ## 3. RNF verificados junto
 
