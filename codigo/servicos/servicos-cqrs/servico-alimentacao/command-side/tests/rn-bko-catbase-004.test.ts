@@ -1,11 +1,12 @@
 import { createWorker } from '@mfp/service-kit';
 import { describe, expect, it } from 'vitest';
 import { createBaseFoodRecipesHandler } from '../src/adapters/inbound/sqs/base-food-recipes-handler.ts';
-import { DynamoRecipeUsage } from '../src/adapters/outbound/dynamodb/dynamo-recipe-usage.ts';
+import { DynamoBaseFoodUsage } from '../src/adapters/outbound/dynamodb/dynamo-base-food-usage.ts';
 import { MemoryBaseCatalog, MemoryWriteStore } from '../src/adapters/outbound/memory/memory-write-store.ts';
 import { recomputeBaseFoodRecipes } from '../src/application/base-food-recipes.ts';
+import { newCompositeFood, type CompositeFood } from '../src/domain/composite.ts';
 import type { BaseFood } from '../src/domain/food.ts';
-import { newRecipe, type Recipe } from '../src/domain/recipe.ts';
+import { newRecipe, type IngredientFood, type Recipe } from '../src/domain/recipe.ts';
 import { seedBaseFoods } from '../src/main/local.ts';
 import { ConcurrentUpdateError } from '../src/ports/write-store.ts';
 import { FAMILY, NOW, OTHER_FAMILY } from './helpers.ts';
@@ -14,26 +15,34 @@ const [yogurt, other] = seedBaseFoods() as [BaseFood, BaseFood];
 
 const setUp = (corrected: Partial<BaseFood>) => {
   const store = new MemoryWriteStore();
-  const add = (familyId: string, recipeId: string, food: BaseFood) => {
+  const add = (familyId: string, recipeId: string, food: IngredientFood) => {
     const recipe = newRecipe({
       recipeId, familyId, createdBy: 'M', now: NOW, foods: new Map([[food.foodId, food]]),
       fields: { name: recipeId, servings: 2, meals: ['breakfast'], ingredients: [{ foodId: food.foodId, measureId: food.defaultMeasureId ?? 'gram', quantity: 1 }] },
     });
     store.records.set(`${familyId}#recipe#${recipeId}`, { familyId, kind: 'recipe', id: recipeId, version: 1, data: recipe });
   };
+  const addComposite = (foodId: string, made: IngredientFood) => {
+    const food = newCompositeFood({ foodId, familyId: FAMILY, name: foodId, servingName: '1 pote', ingredients: [{ foodId: made.foodId, measureId: 'gram', quantity: 100 }], foods: new Map([[made.foodId, made]]), createdBy: 'M', now: NOW, nextId: () => `m-${foodId}` });
+    store.records.set(`${FAMILY}#food#${foodId}`, { familyId: FAMILY, kind: 'food', id: foodId, version: 1, data: food });
+    return food;
+  };
+  const composite = (id: string) => store.records.get(`${FAMILY}#food#${id}`) as { version: number; data: CompositeFood };
   const recipes = () => [...store.records.values()].filter(({ kind }) => kind === 'recipe') as { id: string; version: number; familyId: string; data: Recipe }[];
   const run = recomputeBaseFoodRecipes({
     store,
     baseCatalog: new MemoryBaseCatalog<BaseFood>([{ ...yogurt, ...corrected }, other]),
     usage: {
-      async *recipesWith(ids) {
-        for (const { familyId, id, data } of recipes()) if (data.ingredients.some(({ foodId }) => ids.has(foodId))) yield { familyId, recipeId: id };
-      },
+      familiesUsing: async (ids) =>
+        new Set([...store.records.values()].flatMap(({ familyId, data }) => {
+          const { ingredients = [], composition } = data as Partial<Recipe & CompositeFood>;
+          return [...ingredients, ...(composition?.ingredients ?? [])].some(({ foodId }) => ids.has(foodId)) ? [familyId] : [];
+        })),
     },
     clock: { now: () => NOW },
     ids: { next: () => `E${Math.random()}` },
   });
-  return { store, add, run, recipe: (id: string) => recipes().find((found) => found.id === id)! };
+  return { store, add, addComposite, composite, run, recipe: (id: string) => recipes().find((found) => found.id === id)! };
 };
 const meta = { correlationId: 'c', traceparent: '00-0af7651916cd43dd8448eb211c80319c-b7ad6b7169203331-01', causationId: 'E1' };
 
@@ -50,6 +59,20 @@ describe('RN-BKO-CATBASE-004: receitas que usam um item corrigido', () => {
     expect(recipe('r2').version).toBe(2);
     expect(recipe('r3').version).toBe(1);
     expect(store.outbox.map(({ type, actortype }) => [type, actortype])).toEqual(Array(2).fill(['mfp.nutrition.RecipeUpdated.v1', 'system']));
+    expect(await run(new Set([yogurt.foodId]), meta)).toBe(0);
+  });
+
+  it('recalcula primeiro os alimentos compostos, um a partir do outro, e as receitas feitas com eles', async () => {
+    const { add, addComposite, composite, run, recipe, store } = setUp({ per100: { ...yogurt.per100, proteinG: yogurt.per100.proteinG + 2 } });
+    // The outer one comes first in the store: the order is of what each is made with.
+    const inner = addComposite('z-dentro', yogurt);
+    const outer = addComposite('a-fora', inner);
+    add(FAMILY, 'r1', outer);
+    const before = recipe('r1').data.perServing.proteinG;
+    expect(await run(new Set([yogurt.foodId]), meta)).toBe(3);
+    for (const id of ['z-dentro', 'a-fora']) expect(composite(id)).toMatchObject({ version: 2, data: { per100: { proteinG: yogurt.per100.proteinG + 2 } } });
+    expect(recipe('r1').data.perServing.proteinG).toBeGreaterThan(before);
+    expect(store.outbox.map(({ type }) => type.split('.')[2])).toEqual(['FoodUpdated', 'FoodUpdated', 'RecipeUpdated']);
     expect(await run(new Set([yogurt.foodId]), meta)).toBe(0);
   });
 
@@ -100,11 +123,12 @@ describe('RN-BKO-CATBASE-004: receitas que usam um item corrigido', () => {
     await expect(createBaseFoodRecipesHandler(() => Promise.reject(new Error('x')), worker)(event)).rejects.toThrow('x');
   });
 
-  it('acha as receitas em todas as páginas da tabela', async () => {
-    const row = (id: string, foodId: string) => ({ familyId: FAMILY, id, data: { ingredients: [{ foodId }] } });
-    const pages = [{ Items: [row('r1', 'a'), row('r2', 'b')], LastEvaluatedKey: { PK: 'x' } }, { Items: [row('r3', 'a')] }];
-    const found: string[] = [];
-    for await (const { recipeId } of new DynamoRecipeUsage({ send: async () => pages.shift() }, 't').recipesWith(new Set(['a']))) found.push(recipeId);
-    expect(found).toEqual(['r1', 'r3']);
+  it('acha as famílias em todas as páginas da tabela, pela receita ou pelo alimento composto', async () => {
+    const made = [{ foodId: 'a' }];
+    const pages = [
+      { Items: [{ familyId: 'f1', data: { ingredients: made } }, { familyId: 'f2', data: { ingredients: [{ foodId: 'b' }] } }], LastEvaluatedKey: { PK: 'x' } },
+      { Items: [{ familyId: 'f3', data: { composition: { ingredients: made } } }, { familyId: 'f1', data: { ingredients: made } }] },
+    ];
+    expect([...(await new DynamoBaseFoodUsage({ send: async () => pages.shift() }, 't').familiesUsing(new Set(['a'])))]).toEqual(['f1', 'f3']);
   });
 });

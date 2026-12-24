@@ -1,5 +1,5 @@
 import type { DietaryRestrictions, FoodDiary, LogItem, Meal, MemberTargets, PlannedReplacement, RecentAndFavorites, RecipeHit, Suggestion, SuggestionHealthWrites, SuggestionParams, TargetsInput } from './diary.ts';
-import type { FoodDetail, FoodInput, FoodPage, FoodsContext, Macros, MeasureKind, MenuMealId } from './food.ts';
+import type { CompositeFoodInput, FoodDetail, FoodInput, FoodPage, FoodsContext, Macros, MeasureKind, MenuMealId } from './food.ts';
 
 export interface NewMeasure {
   readonly measureId?: string;
@@ -21,6 +21,9 @@ export interface FoodsGateway {
   /** QRY-LookupFoodByBarcode: the family's or the base's food with the code; `canCreate` when nobody has it (DEC-741). */
   lookupFoodByBarcode(familyId: string, barcode: string, call?: Call): Promise<{ readonly foodId: string | null; readonly canCreate: boolean }>;
   createFood(familyId: string, input: FoodInput): Promise<{ foodId: string }>;
+  /** CMD-CreateCompositeFood, CMD-UpdateCompositeFood: a food made of others (RF-ALI-ALIMENTO-018). */
+  createCompositeFood(familyId: string, input: CompositeFoodInput): Promise<{ foodId: string }>;
+  updateCompositeFood(familyId: string, foodId: string, changes: Omit<CompositeFoodInput, 'menuMeals'>): Promise<void>;
   /** `defaultMeasure`: the portion picked on the detail (RF-ALI-ALIMENTO-004 C01); absent keeps the base item's. */
   addFoodToFamilyCatalog(familyId: string, baseFoodId: string, defaultMeasure?: NewMeasure): Promise<{ foodId: string }>;
   updateFood(familyId: string, foodId: string, changes: { readonly name?: string; readonly category?: string; readonly values?: Macros; readonly nutrients?: Readonly<Record<string, number>> }): Promise<void>;

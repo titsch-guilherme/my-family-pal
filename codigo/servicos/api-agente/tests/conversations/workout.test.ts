@@ -242,10 +242,16 @@ describe('logging a set', () => {
     expect(sentTo('LogWorkoutSet')).toBe(1);
   });
 
+  it('says the limit in the unit of the person', async () => {
+    await world.onScreen(PEOPLE.guilherme, 'family', 'UpdateMyPreferences', { familyId: undefined, units: { value: { bodyWeight: 'lb', bodyMeasures: 'in', trainingLoad: 'lb', food: 'us' }, updatedAt: '2026-12-08T12:00:00.000Z' } });
+    model.add(call('log_workout_set', { reps: 10, loadKg: 1088.62 }), say('Confira a carga.'));
+    expect(partsOf((await say1('fiz 10 com 2.400', panel())).events)).toEqual([{ type: 'notice', kind: 'error', messageKey: 'assistant.workout.limit', params: { max: '2.202,4 lb' } }]);
+  });
+
   it('says the limit of the app, and logs nothing', async () => {
     model.add(call('log_workout_set', { reps: 10, loadKg: 1200 }), say('Confira a carga.'));
     const { events } = await say1('fiz 10 com 1.200 quilos', panel());
-    expect(partsOf(events)).toEqual([{ type: 'notice', kind: 'error', messageKey: 'assistant.workout.limit', params: { max: '999' } }]);
+    expect(partsOf(events)).toEqual([{ type: 'notice', kind: 'error', messageKey: 'assistant.workout.limit', params: { max: '999 kg' } }]);
     expect(sentTo('LogWorkoutSet')).toBe(0);
   });
 
