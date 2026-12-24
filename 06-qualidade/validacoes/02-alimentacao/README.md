@@ -10,7 +10,7 @@ atualizado: 2026-12-23
 
 Índice **gerado** por `validacao.py indice` (não edite à mão). Um registro por RF, na pasta da capacidade. Formato e processo: [`06-qualidade/validacoes`](../README.md).
 
-Registros: 73 de 79 RFs; a revalidar: 0.
+Registros: 73 de 79 RFs; a revalidar: 1.
 
 ### `cardapio-semanal`
 
@@ -34,7 +34,7 @@ Registros: 73 de 79 RFs; a revalidar: 0.
 
 | RF | Título | Status de teste | Critérios cobertos | Última execução | Registro |
 |---|---|---|---|---|---|
-| RF-ALI-ALIMENTO-001 | Buscar alimento por nome | em andamento | 12/13 | E2 2026-12-13 `f9f47d5` Local (JVM, Gradle): passou | [RF-ALI-ALIMENTO-001.md](catalogo-de-alimentos/RF-ALI-ALIMENTO-001.md) |
+| RF-ALI-ALIMENTO-001 | Buscar alimento por nome | em andamento | 13/14 | E3 2026-12-23 `76c443b` Local (Vitest): passou | [RF-ALI-ALIMENTO-001.md](catalogo-de-alimentos/RF-ALI-ALIMENTO-001.md) |
 | RF-ALI-ALIMENTO-002 | Buscar alimento por código de barras | em andamento | 16/16 | E3 2026-12-18 `7f3eb48` Local (Vitest): passou | [RF-ALI-ALIMENTO-002.md](catalogo-de-alimentos/RF-ALI-ALIMENTO-002.md) |
 | RF-ALI-ALIMENTO-003 | Ver detalhes do alimento | em andamento | 8/8 | E2 2026-12-13 `f9f47d5` Local (JVM, Gradle): passou | [RF-ALI-ALIMENTO-003.md](catalogo-de-alimentos/RF-ALI-ALIMENTO-003.md) |
 | RF-ALI-ALIMENTO-004 | Adicionar alimento do catálogo base ao catálogo da família | em andamento | 12/12 | E2 2026-12-13 `f9f47d5` Local (JVM, Gradle): passou | [RF-ALI-ALIMENTO-004.md](catalogo-de-alimentos/RF-ALI-ALIMENTO-004.md) |
@@ -52,7 +52,7 @@ Registros: 73 de 79 RFs; a revalidar: 0.
 | RF-ALI-ALIMENTO-016 | Cadastrar alimento com os valores de uma porção do rótulo | em andamento | 12/12 | E2 2026-12-13 `f9f47d5` Local (JVM, Gradle): passou | [RF-ALI-ALIMENTO-016.md](catalogo-de-alimentos/RF-ALI-ALIMENTO-016.md) |
 | RF-ALI-ALIMENTO-017 | Gerar o catálogo inicial de alimentos e aplicá-lo no deploy | em andamento | 7/7 | E5 2026-12-15 `7264bfb` prod: passou | [RF-ALI-ALIMENTO-017.md](catalogo-de-alimentos/RF-ALI-ALIMENTO-017.md) |
 | RF-ALI-ALIMENTO-018 | Cadastrar alimento composto | não iniciado | — | — | — |
-| RF-ALI-ALIMENTO-019 | Refeições em que o alimento entra no cardápio | em andamento | 8/8 | E1 2026-12-23 `833e08b` Local (Vitest): passou | [RF-ALI-ALIMENTO-019.md](catalogo-de-alimentos/RF-ALI-ALIMENTO-019.md) |
+| RF-ALI-ALIMENTO-019 | Refeições em que o alimento entra no cardápio | em andamento ⚠ revalidar (1 artefato(s)) | 8/8 | E1 2026-12-23 `833e08b` Local (Vitest): passou | [RF-ALI-ALIMENTO-019.md](catalogo-de-alimentos/RF-ALI-ALIMENTO-019.md) |
 
 ### `catalogo-de-receitas`
 
