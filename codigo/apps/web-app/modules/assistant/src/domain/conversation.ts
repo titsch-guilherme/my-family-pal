@@ -278,6 +278,22 @@ function put(parts: readonly MessagePart[], index: number, part: MessagePart): M
   return next;
 }
 
+/**
+ * Once the request is answered, a proposal it replaced without an adjustment has expired instead (RN-IA-PLANOS-006): the
+ * service says the same when it is read again.
+ */
+const withoutAdjustment = (conversation: Conversation): Conversation => ({
+  ...conversation,
+  messages: conversation.messages.map((message, index) => ({
+    ...message,
+    parts: message.parts.map((part) => {
+      if (part.type !== 'proposal' || part.state !== 'superseded') return part;
+      const isAdjusted = conversation.messages.slice(index + 1).some(({ parts }) => parts.some((later) => later.type === 'proposal' && later.kind === part.kind));
+      return isAdjusted ? part : { ...part, state: 'expired' as const };
+    }),
+  })),
+});
+
 /** What a refusal answers: the last request. */
 const refusing = ({ messages }: Conversation): Pick<Message, 'refuses'> => {
   const request = messages.findLast((message) => message.role === 'user');
@@ -313,11 +329,11 @@ export function received(conversation: Conversation, event: AnswerEvent): Conver
       return { ...conversation, messages: [...conversation.messages, { messageId, role: 'assistant', state: 'streaming', parts: put([], partIndex, part), ...refusing(conversation) }] };
     }
     case 'message.completed':
-      return withoutActivity(change(conversation, event.messageId, (message) => ({ ...message, state: event.state })));
+      return withoutAdjustment(withoutActivity(change(conversation, event.messageId, (message) => ({ ...message, state: event.state }))));
     case 'message.failed': {
       const { messageId, notice } = event;
       if (conversation.messages.some((message) => message.messageId === messageId)) {
-        return withoutActivity(change(conversation, messageId, (message) => ({ ...message, state: 'failed', parts: [...message.parts, notice] })));
+        return withoutAdjustment(withoutActivity(change(conversation, messageId, (message) => ({ ...message, state: 'failed', parts: [...message.parts, notice] }))));
       }
       // Refused before it began (limit, pause, too many requests): the notice is the whole answer.
       const refusal: Message = { messageId, role: 'assistant', state: 'failed', parts: [notice], ...refusing(conversation) };
