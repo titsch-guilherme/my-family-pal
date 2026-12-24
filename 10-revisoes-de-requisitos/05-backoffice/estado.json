@@ -1885,6 +1885,21 @@
           "hash": "efd3757c3cfd779c",
           "hash_anterior": "e6f552f56ada1cb7",
           "feedback": "correção mecânica (DEC-054: soma de conteúdos já aprovados); DIV-1463"
+        },
+        {
+          "rodada": "2026-12-24-r50",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: soma de conteúdos já aprovados (r50 do 05 e r22 do 02, DEC-1220)",
+          "divergencias": [
+            "DIV-1463",
+            "DIV-1221"
+          ],
+          "hash": "420a3ab3571822cb",
+          "hash_anterior": "efd3757c3cfd779c",
+          "feedback": "correção mecânica (DEC-054: soma de conteúdos já aprovados (r50 do 05 e r22 do 02, DEC-1220)); DIV-1463, DIV-1221"
         }
       ],
       "decisao": "aprovado",
@@ -1892,7 +1907,7 @@
       "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "efd3757c3cfd779c"
+      "hash": "420a3ab3571822cb"
     },
     "ADR:ADR-0060": {
       "tipo": "ADR",
@@ -4159,6 +4174,21 @@
           "hash": "b5b031d71f86a87e",
           "hash_anterior": "c2b664ba08145ef1",
           "feedback": "correção mecânica (DEC-054: soma de conteúdos já aprovados); DIV-1463"
+        },
+        {
+          "rodada": "2026-12-24-r50",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: soma de conteúdos já aprovados (r50 do 05 e r22 do 02, DEC-1220)",
+          "divergencias": [
+            "DIV-1463",
+            "DIV-1221"
+          ],
+          "hash": "acc95cb504c7f657",
+          "hash_anterior": "b5b031d71f86a87e",
+          "feedback": "correção mecânica (DEC-054: soma de conteúdos já aprovados (r50 do 05 e r22 do 02, DEC-1220)); DIV-1463, DIV-1221"
         }
       ],
       "decisao": "aprovado",
@@ -4166,7 +4196,7 @@
       "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "b5b031d71f86a87e"
+      "hash": "acc95cb504c7f657"
     },
     "CT:RF-BKO-MCPMEM-001": {
       "tipo": "CT",

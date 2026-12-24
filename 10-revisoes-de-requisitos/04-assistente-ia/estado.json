@@ -314,6 +314,34 @@
           "hash": "b04b50f08251fca8",
           "hash_anterior": "4ba71dd833daec1e",
           "feedback": "correção mecânica (DEC-054: correção mecânica; os dados aprovados na r16 (DEC-1524) somados aos do módulo 08 que já estavam na main (DEC-1250, DEC-1251)); DIV-1244"
+        },
+        {
+          "rodada": "2026-12-23-r13",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-1220: textos e exemplo da lista de compras que a r22 já aprovou",
+          "divergencias": [
+            "DIV-1221"
+          ],
+          "hash": "c0afb21a8c1e5354",
+          "hash_anterior": "db936a4ecb43c0e9",
+          "feedback": "correção mecânica (DEC-1220: textos e exemplo da lista de compras que a r22 já aprovou); DIV-1221"
+        },
+        {
+          "rodada": "2026-12-23-r13",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-1220: textos e exemplo da lista de compras que a r22 já aprovou",
+          "divergencias": [
+            "DIV-1221"
+          ],
+          "hash": "f5c9a0016f6411c6",
+          "hash_anterior": "bad4f1ba5554c5ab",
+          "feedback": "correção mecânica (DEC-1220: textos e exemplo da lista de compras que a r22 já aprovou); DIV-1221"
         }
       ],
       "decisao": "aprovado",
