@@ -69,6 +69,16 @@ export const emptyForm = (type: TaskForm['type'], today: string, me: string): Ta
   dayParts: type === 'routine' ? ['morning'] : [],
 });
 
+/** Another date. In a new task the weekday follows it while nobody chose others; the day of the month always does. */
+export const withDate = (form: TaskForm, date: string, editing: boolean): Partial<TaskForm> => {
+  const follows = !editing && form.date !== '' && date !== '' && form.weekdays.length === 1 && form.weekdays[0] === weekdayOf(form.date);
+  return { date, monthDay: null, ...(follows ? { weekdays: [weekdayOf(date)] } : {}), ...(date === '' ? { time: '' } : {}) };
+};
+
+/** One that repeats has a date (RN-TAR-CHORE-004), and turns only exist in one that repeats. */
+export const withRepetition = (form: TaskForm, repeats: boolean, today: string, editing: boolean): Partial<TaskForm> =>
+  repeats ? { repeats, ...(form.date ? {} : withDate(form, today, editing)) } : { repeats, rotates: false };
+
 const localTime = (iso: string): string => {
   const at = new Date(iso);
   return `${String(at.getHours()).padStart(2, '0')}:${String(at.getMinutes()).padStart(2, '0')}`;

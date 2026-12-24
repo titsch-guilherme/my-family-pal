@@ -3,7 +3,7 @@
 import { Avatar, Checkbox, Chip, DateField, Field, IconButton, ListItem, ListItemIcon, SegmentedControl, type DateFieldProps } from '@mfp/ui';
 import { useState, type ReactNode } from 'react';
 import { toggled } from '../../../domain/filter.ts';
-import { DAY_PARTS, DESCRIPTION_MAX, firstDates, maxInterval, nextAfterDone, recurrenceOf, STARS_MAX, TITLE_MAX, weekdayOf, type FormField, type TaskForm } from '../../../domain/task-form.ts';
+import { DAY_PARTS, DESCRIPTION_MAX, firstDates, maxInterval, nextAfterDone, recurrenceOf, STARS_MAX, TITLE_MAX, withDate, withRepetition, type FormField, type TaskForm } from '../../../domain/task-form.ts';
 import { WEEKDAYS, type DelayUnit } from '../../../domain/task.ts';
 import type { BoardContext } from '../../../domain/board.ts';
 import { capital, dayText, fullDate, listText, partText, recurrenceText, weekdayName } from './format.ts';
@@ -188,12 +188,6 @@ function Every({ form, errors, onChange }: FieldsProps) {
   );
 }
 
-/** In a new task the weekday follows the date while nobody chose others; the day of the month always does. */
-const withDate = ({ form, editing }: Pick<FieldsProps, 'form' | 'editing'>, date: string): Partial<TaskForm> => {
-  const follows = !editing && form.date !== '' && date !== '' && form.weekdays.length === 1 && form.weekdays[0] === weekdayOf(form.date);
-  return { date, monthDay: null, ...(follows ? { weekdays: [weekdayOf(date)] } : {}), ...(date === '' ? { time: '' } : {}) };
-};
-
 function EndsOn({ today, form, errors, onChange }: FieldsProps) {
   return (
     <TaskDate
@@ -235,7 +229,7 @@ function RoutineWhen(props: FieldsProps) {
     <Block title={t.ops.when}>
       <Every {...props} />
       <PartsOfDay {...props} />
-      <TaskDate label={t.taskForm.startsOn} value={form.date} today={today} onChange={(date) => date && onChange(withDate(props, date))} />
+      <TaskDate label={t.taskForm.startsOn} value={form.date} today={today} onChange={(date) => date && onChange(withDate(form, date, props.editing))} />
       <EndsOn {...props} />
       <p className="tk-note">{t.taskForm.routineHint}</p>
       {form.memberIds.length > 1 && parts.length > 0 ? (
@@ -290,7 +284,7 @@ function ChoreWhen(props: FieldsProps) {
           emptyText={t.tasks.noDate}
           value={form.date}
           today={today}
-          onChange={(date) => onChange(withDate(props, date))}
+          onChange={(date) => onChange(withDate(form, date, props.editing))}
         />
         {form.date ? <Hour {...props} /> : null}
       </div>
@@ -301,8 +295,7 @@ function ChoreWhen(props: FieldsProps) {
       <Checkbox
         label={t.planner.repeat}
         checked={form.repeats}
-        // One that repeats has a date (RN-TAR-CHORE-004), and turns only exist in one that repeats.
-        onChange={(e) => onChange(e.target.checked ? { repeats: true, ...(form.date ? {} : withDate(props, today)) } : { repeats: false, rotates: false })}
+        onChange={(e) => onChange(withRepetition(form, e.target.checked, today, props.editing))}
       />
       {form.repeats && form.date ? <ChoreRepetition {...props} /> : null}
     </Block>

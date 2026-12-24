@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { changesOf, changesRepetition, choreOf, emptyForm, firstDates, formOf, nextAfterDone, validate, type TaskForm } from '../src/domain/task-form.ts';
+import { changesOf, changesRepetition, choreOf, emptyForm, firstDates, formOf, nextAfterDone, validate, withRepetition, type TaskForm } from '../src/domain/task-form.ts';
 import type { TaskDetail } from '../src/domain/task.ts';
 
 const chore = (changes: Partial<TaskForm> = {}): TaskForm => ({ ...emptyForm('chore', '2026-12-08', 'g'), title: 'X', repeats: true, ...changes });
@@ -21,6 +21,13 @@ describe('RF-TAR-CHORE-001 the first dates of a repetition, which only explain t
   it('after it is done, the next one counts from the day it was done', () => {
     expect(nextAfterDone(chore({ afterDone: true, unit: 'month', interval: 3 }), '2026-11-30')).toBe('2027-02-28');
     expect(nextAfterDone(chore({ afterDone: true, rightAway: true }), '2026-12-08')).toBeNull();
+  });
+
+  it('[RF-TAR-CHORE-001] C06 one that repeats has a date: today, or the one already chosen', () => {
+    const undated = chore({ repeats: false, date: '' });
+    expect(withRepetition(undated, true, '2026-12-08', false)).toMatchObject({ repeats: true, date: '2026-12-08' });
+    expect(withRepetition({ ...undated, date: '2026-12-10' }, true, '2026-12-08', false)).toEqual({ repeats: true });
+    expect(withRepetition(chore({ rotates: true }), false, '2026-12-08', false)).toEqual({ repeats: false, rotates: false });
   });
 });
 

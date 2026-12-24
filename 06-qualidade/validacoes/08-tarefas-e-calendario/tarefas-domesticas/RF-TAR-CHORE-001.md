@@ -67,6 +67,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C04 Toda semana | web | mockado | `codigo/apps/web-app/modules/tasks/tests/rf-tar-chore-001.test.tsx` | Local (Vitest) | E2 | passou |
 | C05 Campos obrigatórios | web | mockado | `codigo/apps/web-app/modules/tasks/tests/rf-tar-chore-001.test.tsx` | Local (Vitest) | E2 | passou |
 | C06 Repetição exige data | web | mockado | `codigo/apps/web-app/modules/tasks/tests/rf-tar-chore-001.test.tsx` | Local (Vitest) | E2 | passou |
+| C06 Repetição exige data | web | unitário | `codigo/apps/web-app/modules/tasks/tests/task-form.test.ts` | Local (Vitest) | E2 | passou |
 
 ## 2. Execuções
 
