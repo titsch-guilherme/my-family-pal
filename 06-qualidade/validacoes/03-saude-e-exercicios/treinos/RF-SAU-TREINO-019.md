@@ -2,7 +2,7 @@
 id: VAL-RF-SAU-TREINO-019
 status: rascunho
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/treinos/historias-de-usuario]
-afeta: [servico-saude, web-app]
+afeta: [servico-saude, web-app, app-ios]
 rf: RF-SAU-TREINO-019
 status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
 atualizado: 2026-12-24
@@ -65,6 +65,22 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 Mudar os padrões | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/01-identidade-e-familia/roteiro-de-captura.json` | Local (Chromium) | E1 | passou |
 | C05 Responsável define os do dependente | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/01-identidade-e-familia/roteiro-de-captura.json` | Local (Chromium) | E1 | passou |
 | C06 Valor fora do limite | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/01-identidade-e-familia/roteiro-de-captura.json` | Local (Chromium) | E1 | passou |
+| C01 Mudar os padrões | ios | unitário (regras do treino, sem tela) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino019Tests.swift` | Local (swift test, macOS) | E2 | passou |
+| C02 Exercício por tempo | ios | unitário (regras do treino, sem tela) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino019Tests.swift` | Local (swift test, macOS) | E2 | passou |
+| C08 Exercício com cronômetro (proposta, 2026-12-24) | ios | unitário (regras do treino, sem tela) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino019Tests.swift` | Local (swift test, macOS) | E2 | passou |
+| C01 Mudar os padrões | ios | mockado (LibraryModel + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino019Tests.swift` | Local (swift test, macOS) | E2 | passou |
+| C02 Exercício por tempo | ios | mockado (LibraryModel + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino019Tests.swift` | Local (swift test, macOS) | E2 | passou |
+| C03 Sem preferência | ios | mockado (LibraryModel + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino019Tests.swift` | Local (swift test, macOS) | E2 | passou |
+| C04 Padrões de quem monta para outro | ios | mockado (LibraryModel + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino019Tests.swift` | Local (swift test, macOS) | E2 | passou |
+| C05 Responsável define os do dependente | ios | mockado (LibraryModel + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino019Tests.swift` | Local (swift test, macOS) | E2 | passou |
+| C08 Exercício com cronômetro (proposta, 2026-12-24) | ios | mockado (LibraryModel + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino019Tests.swift` | Local (swift test, macOS) | E2 | passou |
+| C01 Mudar os padrões | ios | mockado (TrainingDefaultsModel + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/RfSauTreino019Tests.swift` | Local (swift test, macOS) | E2 | passou |
+| C05 Responsável define os do dependente | ios | mockado (TrainingDefaultsModel + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/RfSauTreino019Tests.swift` | Local (swift test, macOS) | E2 | passou |
+| C06 Valor fora do limite | ios | mockado (TrainingDefaultsModel + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/RfSauTreino019Tests.swift` | Local (swift test, macOS) | E2 | passou |
+| C07 Outro adulto não muda os padrões | ios | mockado (TrainingDefaultsModel + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/RfSauTreino019Tests.swift` | Local (swift test, macOS) | E2 | passou |
+| C01 Mudar os padrões | ios | screenshot (swift-snapshot-testing) | `06-qualidade/auditorias-de-desenvolvimento/01-identidade-e-familia/roteiro-de-captura.json` | Local (simulador de iPhone) | E2 | passou |
+| C05 Responsável define os do dependente | ios | screenshot (swift-snapshot-testing) | `06-qualidade/auditorias-de-desenvolvimento/01-identidade-e-familia/roteiro-de-captura.json` | Local (simulador de iPhone) | E2 | passou |
+| C06 Valor fora do limite | ios | screenshot (swift-snapshot-testing) | `06-qualidade/auditorias-de-desenvolvimento/01-identidade-e-familia/roteiro-de-captura.json` | Local (simulador de iPhone) | E2 | passou |
 
 ## 2. Execuções
 
@@ -73,6 +89,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
 | E1 | 2026-12-24 | `a07f63165` | Local (Vitest; capturas no Chromium) | passou | [PR 505](https://github.com/titsch-guilherme/my-family-pal/pull/505); command-side 258, query-side 122, workouts 306, family 198, teclado 16; capturas das folhas de 99,8% a 100% |
+| E2 | 2026-12-24 | `dbccb5e13` | Local (swift test, macOS; capturas no simulador) | passou | SEM-PR; Family 242, Workouts 262, Goals 104, capturas 129 do 01 e 92 do 03; telas novas de 98,0% a 99,4% |
 
 ## 3. RNF verificados junto
 

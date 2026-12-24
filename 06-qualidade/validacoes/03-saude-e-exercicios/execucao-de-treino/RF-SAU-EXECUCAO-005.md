@@ -127,6 +127,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E20 | 2026-12-20 | `553ad3d64` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#384 |
 | E21 | 2026-12-23 | `8e6e2b2d5` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#384 |
 | E22 | 2026-12-23 | `51b781613` | Local (swift test, macOS) | passou | PR titsch-guilherme/my-family-pal#384 |
+| E23 | 2026-12-24 | `dbccb5e13` | Local (swift test, macOS) | passou | SEM-PR; Workouts 262; PR dos padrões de série no iPhone, em que o exercício adicionado na hora continua com os valores de sempre |
 
 ## 3. RNF verificados junto
 
