@@ -12,6 +12,8 @@ public actor ReadYourWrites {
     public static let delays: [Duration] = [.seconds(1), .seconds(2), .seconds(4), .seconds(8)]
 
     private var written: [String: Int] = [:]
+    /// The aggregates of `written` in the order last written: `readMany` takes the newest writes.
+    private var order: [String] = []
     /// The highest version ever written, never forgotten: when it moves while a read travels, that answer is old, even if
     /// another read has already waited for the new version and forgotten it.
     private var latest: [String: Int] = [:]
@@ -27,6 +29,8 @@ public actor ReadYourWrites {
         guard let versions, !versions.isEmpty else { return false }
         for v in versions where v.version > (written[v.aggregateId] ?? 0) {
             written[v.aggregateId] = v.version
+            order.removeAll { $0 == v.aggregateId }
+            order.append(v.aggregateId)
             latest[v.aggregateId] = max(v.version, latest[v.aggregateId] ?? 0)
         }
         return true
@@ -60,9 +64,43 @@ public actor ReadYourWrites {
         return try await read(nil)
     }
 
+    /// Most pairs one read carries (the contracts cap `versions` at 50 pairs).
+    public static let maxVersionsPerRead = 50
+
+    /// `versions` of a query: `<aggregateId>:<version>` pairs separated by commas (DEC-900).
+    public static func versionsParam(_ versions: [AggregateVersion]) -> String {
+        versions.map { "\($0.aggregateId):\($0.version)" }.joined(separator: ",")
+    }
+
+    /// The same for a read of many documents (a list), for services whose aggregate is the document (health and
+    /// nutrition, DEC-900): the versions this run wrote of the aggregates `select` takes (at most `maxVersionsPerRead`, the
+    /// newest writes) go in the read, and are forgotten on the first read that answers or when the waits run out. With
+    /// none, one plain read (an empty list).
+    public func readMany<T: Sendable>(_ select: @Sendable (String) -> Bool, _ read: @Sendable ([AggregateVersion]) async throws -> T) async throws -> T {
+        let pending = Array(order.filter { select($0) }.compactMap { id in written[id].map { AggregateVersion(aggregateId: id, version: $0) } }
+            .suffix(Self.maxVersionsPerRead))
+        if pending.isEmpty { return try await read([]) }
+        for delay in [Duration.zero] + Self.delays {
+            if delay > .zero { try await wait(delay) }
+            do {
+                let answer = try await read(pending)
+                for v in pending { forget(v.aggregateId, v.version) }
+                return answer
+            } catch let error as APIError where Self.isProjectionBehind(error) {
+                continue
+            }
+        }
+        // Never hold the screen: after the last wait, whatever the projection has (ADR-0078 §5).
+        for v in pending { forget(v.aggregateId, v.version) }
+        return try await read([])
+    }
+
     private func forget(_ aggregateId: String, _ version: Int?) {
         // A command that wrote a newer version meanwhile keeps its own wait.
-        if let version, written[aggregateId] == version { written[aggregateId] = nil }
+        if let version, written[aggregateId] == version {
+            written[aggregateId] = nil
+            order.removeAll { $0 == aggregateId }
+        }
     }
 
     public static func isProjectionBehind(_ error: APIError) -> Bool {

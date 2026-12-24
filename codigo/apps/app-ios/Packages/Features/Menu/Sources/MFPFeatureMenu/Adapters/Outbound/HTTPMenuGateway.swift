@@ -35,11 +35,25 @@ public actor HTTPMenuGateway: MenuGateway {
         }
     }
 
-    /// A query of `aggregateId`, when it has one, waits for the version this run wrote of it (ADR-0078).
+    /// A query of `aggregateId`, when it has one, waits for the version this run wrote of it (ADR-0078). A query of nutrition
+    /// waits for the documents of the kinds it reads that a command of this run wrote (DEC-900): the week just generated
+    /// shows on the read after "Gerar", not the empty week the projection still has.
     private func query<T: Decodable & Sendable>(_ path: String, _ params: [String: String], of aggregateId: String? = nil) async throws -> T {
-        try await mapped {
-            try await client.written.read(aggregateId) { [client] minVersion in
-                try await client.send(.query(path, queryItems: params.withMinVersion(minVersion).sorted { $0.key < $1.key }.map { URLQueryItem(name: $0.key, value: $0.value) }))
+        let client = client
+        let items: @Sendable ([String: String]) -> [URLQueryItem] = { $0.sorted { $0.key < $1.key }.map { URLQueryItem(name: $0.key, value: $0.value) } }
+        if aggregateId == nil, path.contains("/nutrition/") {
+            let kinds = NutritionReadScopes.kinds(of: String(path.split(separator: "/").last ?? ""))
+            return try await mapped {
+                try await client.written.readMany({ id in kinds.contains { id.hasPrefix("\($0)/") } }) { pending in
+                    var all = params
+                    if !pending.isEmpty { all["versions"] = ReadYourWrites.versionsParam(pending) }
+                    return try await client.send(.query(path, queryItems: items(all)))
+                }
+            }
+        }
+        return try await mapped {
+            try await client.written.read(aggregateId) { minVersion in
+                try await client.send(.query(path, queryItems: items(params.withMinVersion(minVersion))))
             }
         }
     }
@@ -47,8 +61,14 @@ public actor HTTPMenuGateway: MenuGateway {
     @discardableResult
     private func command<B: Encodable>(_ path: String, _ body: B) async throws -> Data {
         let data = try encoder.encode(body)
-        return try await mapped { try await client.sendRaw(.command(path, body: data, idempotencyKey: UUID().uuidString.lowercased())) }
+        let reply = try await mapped { try await client.sendRaw(.command(path, body: data, idempotencyKey: UUID().uuidString.lowercased())) }
+        // The versions it wrote, for the reads that follow (ADR-0078).
+        if let written = try? JSONDecoder().decode(WrittenVersions.self, from: reply) { await client.written.record(written.versions) }
+        return reply
     }
+
+    /// What a command reply says about the documents it wrote.
+    private struct WrittenVersions: Decodable { let versions: [AggregateVersion]? }
 
     // MARK: Context
 

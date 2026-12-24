@@ -57,6 +57,31 @@ import javax.inject.Singleton
 @Singleton
 class HttpMenuGateway @Inject constructor(private val api: ApiClient, private val versions: ReadYourWrites) : MenuGateway {
 
+    /**
+     * A read of nutrition waits for the documents of the kinds it reads that a command of this run wrote (ADR-0078,
+     * DEC-900): the week just generated shows on the read after "Gerar", not the empty week the projection still has.
+     */
+    private suspend inline fun <reified T> read(path: String, params: Map<String, String>): MfpResult<T> {
+        val kinds = NutritionReadScopes.kindsOf(path.substringAfterLast('/'))
+        return versions.readMany({ id -> kinds.any { id.startsWith("$it/") } }) { pending ->
+            api.query<T>(path, if (pending.isEmpty()) params else params + ("versions" to ReadYourWrites.versionsParam(pending)))
+        }
+    }
+
+    /** A command of nutrition: the versions it answers are kept for the next reads (ADR-0078). */
+    private suspend inline fun <reified B : Any, reified R> send(path: String, body: B): MfpResult<R> =
+        api.command<B, R>(path, body).also { r ->
+            if (r is MfpResult.Success) {
+                versions.record(
+                    when (val v = r.value) {
+                        is CommandAck -> v.versions
+                        is CommandResult<*> -> v.versions
+                        else -> emptyList()
+                    },
+                )
+            }
+        }
+
     override suspend fun getContext(): MfpResult<MenuContext?> {
         val me = when (val r = api.query<MyContextDto>(FamilyContracts.getMyContextPath)) {
             is MfpResult.Success -> r.value
@@ -75,27 +100,27 @@ class HttpMenuGateway @Inject constructor(private val api: ApiClient, private va
     }
 
     override suspend fun getWeeklyMenu(familyId: String, weekStart: LocalDate) =
-        api.query<WeeklyMenuResponse>(N.getWeeklyMenu, mapOf("familyId" to familyId, "weekStart" to weekStart.toString())).map { it.menu?.toDomain() }
+        read<WeeklyMenuResponse>(N.getWeeklyMenu, mapOf("familyId" to familyId, "weekStart" to weekStart.toString())).map { it.menu?.toDomain() }
 
     override suspend fun generateMenu(familyId: String, weekStart: LocalDate, replaceExisting: Boolean, includeLateSnack: Boolean) =
-        api.command<GenerateWeeklyMenuBody, CommandResult<GenerateWeeklyMenuResult>>(
+        send<GenerateWeeklyMenuBody, CommandResult<GenerateWeeklyMenuResult>>(
             N.generateWeeklyMenu,
             GenerateWeeklyMenuBody(familyId, weekStart.toString(), replaceExisting, GenerateMenuOptionsDto(includeLateSnack)),
         ).map { it.result.warnings }
 
     override suspend fun updateMeal(familyId: String, menuId: String, slot: Slot, recipeId: String?, servings: List<ServingChange>): MfpResult<Unit> {
         val body = UpdateMenuMealBody(familyId, menuId, slot.date.toString(), slot.meal.wire, recipeId, servings.map { ServingChangeDto(it.memberId, it.servings) }.ifEmpty { null })
-        return api.command<UpdateMenuMealBody, CommandAck>(N.updateMenuMeal, body).map { }
+        return send<UpdateMenuMealBody, CommandAck>(N.updateMenuMeal, body).map { }
     }
 
     override suspend fun approveMenu(familyId: String, menuId: String) =
-        api.command<ApproveWeeklyMenuBody, CommandAck>(N.approveWeeklyMenu, ApproveWeeklyMenuBody(familyId, menuId)).map { }
+        send<ApproveWeeklyMenuBody, CommandAck>(N.approveWeeklyMenu, ApproveWeeklyMenuBody(familyId, menuId)).map { }
 
     override suspend fun duplicateMeal(familyId: String, menuId: String, from: Slot, to: List<Slot>) =
-        api.command<DuplicateMealBody, CommandAck>(N.duplicateMeal, DuplicateMealBody(familyId, menuId, from.dto(), to.map { it.dto() })).map { }
+        send<DuplicateMealBody, CommandAck>(N.duplicateMeal, DuplicateMealBody(familyId, menuId, from.dto(), to.map { it.dto() })).map { }
 
     override suspend fun duplicateWeek(familyId: String, sourceWeekStart: LocalDate, targetWeekStart: LocalDate, replaceExisting: Boolean) =
-        api.command<DuplicateWeeklyMenuBody, CommandAck>(
+        send<DuplicateWeeklyMenuBody, CommandAck>(
             N.duplicateWeeklyMenu,
             DuplicateWeeklyMenuBody(familyId, sourceWeekStart.toString(), targetWeekStart.toString(), replaceExisting),
         ).map { }
@@ -105,7 +130,7 @@ class HttpMenuGateway @Inject constructor(private val api: ApiClient, private va
         var cursor: String? = null
         do {
             val params = buildMap { put("familyId", familyId); cursor?.let { put("cursor", it) } }
-            val page = when (val r = api.query<RecipePageDto>(N.searchRecipes, params)) {
+            val page = when (val r = read<RecipePageDto>(N.searchRecipes, params)) {
                 is MfpResult.Success -> r.value
                 is MfpResult.Failure -> return r
             }
@@ -116,24 +141,24 @@ class HttpMenuGateway @Inject constructor(private val api: ApiClient, private va
     }
 
     override suspend fun getRecipe(familyId: String, recipeId: String) =
-        api.query<RecipeDetailDto>(N.getRecipe, mapOf("familyId" to familyId, "recipeId" to recipeId)).map { r ->
+        read<RecipeDetailDto>(N.getRecipe, mapOf("familyId" to familyId, "recipeId" to recipeId)).map { r ->
             val sources = mutableMapOf<String, MutableList<String>>()
             r.ingredients.forEach { i -> i.allergens.orEmpty().forEach { a -> sources.getOrPut(a) { mutableListOf() } += i.name } }
             RecipeInfo(r.recipeId, r.name, meals(r.meals), r.allergens.orEmpty(), r.notForDiets.orEmpty(), sources)
         }
 
     override suspend fun getRestrictions(familyId: String, memberId: String) =
-        api.query<DietaryRestrictionsDto>(N.getDietaryRestrictions, mapOf("familyId" to familyId, "memberId" to memberId)).map<DietaryRestrictionsDto, MemberRestrictions?> {
+        read<DietaryRestrictionsDto>(N.getDietaryRestrictions, mapOf("familyId" to familyId, "memberId" to memberId)).map<DietaryRestrictionsDto, MemberRestrictions?> {
             MemberRestrictions(memberId, it.diet, it.restrictions, it.excludedAllergens)
         }
 
     override suspend fun getSetupGuide(familyId: String) =
-        api.query<MenuSetupGuideDto>(N.getMenuSetupGuide, mapOf("familyId" to familyId)).map { g ->
+        read<MenuSetupGuideDto>(N.getMenuSetupGuide, mapOf("familyId" to familyId)).map { g ->
             MenuGuide(g.visible, g.steps.mapNotNull { s -> MenuGuideStep.Kind.of(s.step)?.let { MenuGuideStep(it, s.done, s.count, s.required, s.memberId) } })
         }
 
     override suspend fun dismissSetupGuide(familyId: String) =
-        api.command<DismissMenuSetupGuideBody, CommandAck>(N.dismissMenuSetupGuide, DismissMenuSetupGuideBody(familyId)).map { }
+        send<DismissMenuSetupGuideBody, CommandAck>(N.dismissMenuSetupGuide, DismissMenuSetupGuideBody(familyId)).map { }
 }
 
 private fun meals(list: List<String>?) = list.orEmpty().mapNotNull { Meal.of(it) }

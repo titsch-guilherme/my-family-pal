@@ -20,4 +20,6 @@ dependencies {
     testImplementation(libs.roborazzi.compose)
     // In-memory adapters of the tests and captures (ADR-0051).
     testImplementation(project(":feature:menu:fake"))
+    // The HTTP gateway against a mock engine (ADR-0078).
+    testImplementation(libs.ktor.client.mock)
 }
