@@ -38,7 +38,7 @@ Todos os ambientes AWS ficam numa **região única, `us-east-1`** (PQ-067, [ADR-
 
 Orçamentos: AWS Budgets criados na conta pagadora `mfp-management`, **um por conta de workload**, com alertas em 50%, 80% e 100% do valor real e em 100% do previsto, por e-mail ao responsável (RNF-CUSTOS-003/009; [`contas-e-isolamento.md`](../../03-arquitetura/01-sistema/07-infraestrutura/contas-e-isolamento.md)). Acompanhamento no dashboard de custos ([`operacao`](../operacao/README.md#11-dashboard-de-custos)). Os dois orçamentos de hoje, `mfp-dev-mensal` e `mfp-prod-mensal`, foram criados pelo console em 2026-12-12 (DEC-023), cada um filtrado pela conta vinculada. Na mesma data, a assinatura padrão do Cost Anomaly Detection (`Default-Services-Subscription`, resumo diário por e-mail) passou a alertar a partir de US$ 5 de impacto (RNF-CUSTOS-004).
 
-Estado em `dev` (2026-12-10): orçamento `mfp-dev-monthly` (US$ 20/mês, custo) criado na própria conta de `dev`, com alertas por e-mail ao responsável em **80% e 100% do valor real**, por escolha do responsável. Só alerta: não há ação automática de bloqueio (a AWS não tem teto rígido; uma *Budget Action* com SCP, aplicada pela conta de gerenciamento, só impediria criar recursos novos). O e-mail fica fora do repositório.
+Estado em `dev` (2026-12-10): orçamento `mfp-dev-monthly` (US$ 40/mês desde 2026-12-24, `DEC-1653`; custo) criado na própria conta de `dev`, com alertas por e-mail ao responsável em **80% e 100% do valor real**, por escolha do responsável. Só alerta: não há ação automática de bloqueio (a AWS não tem teto rígido; uma *Budget Action* com SCP, aplicada pela conta de gerenciamento, só impediria criar recursos novos). O e-mail fica fora do repositório.
 
 ### 1.1 Recursos provisionados (identificadores)
 

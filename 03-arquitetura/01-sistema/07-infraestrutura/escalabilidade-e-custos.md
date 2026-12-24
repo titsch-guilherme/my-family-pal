@@ -111,7 +111,7 @@ O responsável aceitou os custos fixos **inevitáveis** (PQ-069). Lista dos que 
 
 | Conta | Orçamento | Fixo/ocioso estimado | Folga para uso variável |
 |---|---|---|---|
-| `mfp-dev` | US$ 40 | ~US$ 2-8 | ~US$ 12-18 (testes manuais, LLM em desenvolvimento, deploys) |
+| `mfp-dev` | US$ 40 | ~US$ 2-8 | ~US$ 32-38 (runners próprios da CI, `DEC-1652`, testes manuais, LLM em desenvolvimento, deploys) |
 | `mfp-prod` | US$ 50 | ~US$ 10-20 (com a observabilidade reduzida de [`08-observabilidade` §4.3](../08-observabilidade-e-feature-toggles/README.md#43-custo-total-estimado-cenário-de-referência)) | ~US$ 30-40, dominada por tokens de LLM: na meta de US$ 1/família/mês (RNF-CUSTOS-006), cabe algo como **25-40 famílias ativas** |
 
 Consequências: (1) o orçamento de prod serve à fase de piloto; antes do lançamento público, ou quando houver ~25 famílias ativas, o orçamento precisa ser revisto (pergunta nova no relatório da iteração 07); (2) a estimativa anterior de observabilidade em prod (US$ 25-45) não cabia em US$ 50 e foi reduzida; (3) as contas `mfp-management`, `mfp-security` e `mfp-shared` não têm orçamento definido por PQ-068 — proposta: um Budget único de US$ 10/mês para as três (custo esperado ~US$ 2-6).

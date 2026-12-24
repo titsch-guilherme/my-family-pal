@@ -97,7 +97,7 @@ Sem estimativas e sem datas. A coluna "Depende de" indica ordem lógica; "Bloque
 | Orçamentos (Budgets), detecção de anomalia e tags de custo por conta | RNF-CUSTOS-003/004/005 |
 | Registrar domínio/zona Route 53 `my-family-pal.com` na conta `mfp-shared` e delegar `dev.` | ADR-0003 |
 
-Região primária (`us-east-1`) e orçamento (dev US$ 20, prod US$ 50) decididos em 2026-12-07. Bloqueado por: Control Tower sim/não, e-mails raiz, acesso a `prod` (ver PQ de infraestrutura na seção 6 do registro).
+Região primária (`us-east-1`) e orçamento (dev US$ 40 desde a `DEC-1653`, prod US$ 50) decididos em 2026-12-07. Bloqueado por: Control Tower sim/não, e-mails raiz, acesso a `prod` (ver PQ de infraestrutura na seção 6 do registro).
 
 ### EP-02 — Infraestrutura como código e pipeline
 
