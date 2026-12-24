@@ -42,8 +42,8 @@ export interface AgenteStackProps extends StackProps {
 
 /** Scope the pre token generation trigger adds to the tokens of the apps (ADR-0015). */
 const SCOPE = 'mfp-agent/chat';
-/** A request takes up to 60 s (ADR-0063); the rest is for the start of the function and for storing the end. */
-const TIMEOUT_SECONDS = 90;
+/** The team may let a request take up to 120 s (RN-BKO-USOIA-007); the rest is for the start of the function and for storing the end. */
+const TIMEOUT_SECONDS = 150;
 
 const WRITE = ['PutItem', 'UpdateItem', 'DeleteItem', 'BatchWriteItem'].map((action) => `dynamodb:${action}`);
 
