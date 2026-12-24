@@ -176,7 +176,11 @@ class FoodsScreenshotTest(private val v: Variante<FoodsScreens>) {
             // RF-ALI-MACRO-010 and -012 adjourned (DEC-070): the target screen, as on the web and iOS.
             adicionar("RF-ALI-MACRO-003", "meta-nutricional-sugerida") { targets() },
             adicionar("RF-ALI-MACRO-003", "meta-nutricional-antiga") { targets() },
-            adicionar("RF-ALI-MACRO-002", "meta-nutricional-dependente") { targets(member = "lia") },
+            // The dependent's target in grams, as the prototype draws it (MetaNutricional `dependente`): 30 g of protein.
+            adicionar("RF-ALI-MACRO-002", "meta-nutricional-dependente") {
+                targetsEdit(member = "lia")
+                type("Proteína", "30")
+            },
             adicionar("RF-ALI-MACRO-003", "meta-nutricional-outro-adulto") { targets(member = "marina") },
             adicionar("RF-ALI-MACRO-008", "meta-nutricional-historico") { targetsHistory() },
             adicionar("RF-ALI-MACRO-005", "meta-nutricional-remover") {
