@@ -1,6 +1,6 @@
 {
   "modulo": "07-inicio",
-  "atualizado": "2026-12-23T21:28:52",
+  "atualizado": "2026-12-24T01:06:23",
   "itens": {
     "MOD:07-inicio": {
       "tipo": "MOD",
@@ -930,6 +930,48 @@
           "hash": "fd9e1d08c7bf4e7f",
           "hash_anterior": "1ebc4632f3c3592a",
           "feedback": "correção mecânica (DEC-810: os textos novos da r31 do 03 entram no catálogo nos PRs de código de cada capacidade); DIV-538"
+        },
+        {
+          "rodada": "2026-12-22-r11",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-003: valem o RF aprovado (ALIMENTO-019) e os textos da tela aprovada",
+          "divergencias": [
+            "DIV-1185"
+          ],
+          "hash": "59aef99c3d129363",
+          "hash_anterior": "fd9e1d08c7bf4e7f",
+          "feedback": "correção mecânica (DEC-003: valem o RF aprovado (ALIMENTO-019) e os textos da tela aprovada); DIV-1185"
+        },
+        {
+          "rodada": "2026-12-22-r11",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-319 (INI-P-25, r11 do 07): o painel substitui a tela Inicio no web; nenhum texto mudou, só os destinos, e saíram dois textos sem uso",
+          "divergencias": [
+            "DIV-375"
+          ],
+          "hash": "0d890cc4b6c79b60",
+          "hash_anterior": "59aef99c3d129363",
+          "feedback": "correção mecânica (DEC-319 (INI-P-25, r11 do 07): o painel substitui a tela Inicio no web; nenhum texto mudou, só os destinos, e saíram dois textos sem uso); DIV-375"
+        },
+        {
+          "rodada": "2026-12-22-r11",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-003: valem a regra (RN-ALI-CARDAPIO-015) e a tela aprovadas",
+          "divergencias": [
+            "DIV-1186"
+          ],
+          "hash": "9be5f238fc9064d7",
+          "hash_anterior": "0d890cc4b6c79b60",
+          "feedback": "correção mecânica (DEC-003: valem a regra (RN-ALI-CARDAPIO-015) e a tela aprovadas); DIV-1186"
         }
       ],
       "decisao": "aprovado",
@@ -937,7 +979,7 @@
       "data": "2026-12-23",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "fd9e1d08c7bf4e7f"
+      "hash": "9be5f238fc9064d7"
     },
     "CT:RF-INI-ATALHO-001": {
       "tipo": "CT",

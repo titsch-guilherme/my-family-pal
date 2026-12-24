@@ -4473,21 +4473,6 @@
         "android:home"
       ]
     },
-    "home.skeletonBody": {
-      "en-US": "The family's daily dashboard. (skeleton)",
-      "pt-BR": "Painel do dia da família. (esqueleto)",
-      "destinos": [
-        "web:home"
-      ],
-      "nota": "Tela esqueleto do web-app; sai quando a tela real for implementada."
-    },
-    "home.empty": {
-      "en-US": "Nothing planned for today",
-      "pt-BR": "Nada planejado para hoje",
-      "destinos": [
-        "web:home"
-      ]
-    },
     "home.placeholderBody": {
       "en-US": "The family's daily dashboard.",
       "pt-BR": "Painel do dia da família.",
@@ -5152,7 +5137,8 @@
         "web:recipes",
         "android:menu",
         "ios:menu",
-        "web:menu"
+        "web:menu",
+        "web:home"
       ]
     },
     "nutrition.protein": {
@@ -5167,7 +5153,8 @@
         "web:recipes",
         "android:menu",
         "ios:menu",
-        "web:menu"
+        "web:menu",
+        "web:home"
       ]
     },
     "nutrition.fat": {
@@ -5182,7 +5169,8 @@
         "web:recipes",
         "android:menu",
         "ios:menu",
-        "web:menu"
+        "web:menu",
+        "web:home"
       ]
     },
     "nutrition.saturated": {
@@ -6647,7 +6635,8 @@
       "destinos": [
         "android:foods",
         "ios:foods",
-        "web:foods"
+        "web:foods",
+        "web:home"
       ]
     },
     "diary.target": {
@@ -6665,7 +6654,8 @@
       "destinos": [
         "android:foods",
         "ios:foods",
-        "web:foods"
+        "web:foods",
+        "web:home"
       ]
     },
     "diary.adjustTarget": {
@@ -7956,7 +7946,8 @@
       "destinos": [
         "android:recipes",
         "ios:recipes",
-        "web:recipes"
+        "web:recipes",
+        "web:foods"
       ]
     },
     "recipes.snacks": {
@@ -7965,7 +7956,8 @@
       "destinos": [
         "android:recipes",
         "ios:recipes",
-        "web:recipes"
+        "web:recipes",
+        "web:foods"
       ]
     },
     "recipes.favorites": {
@@ -8918,6 +8910,49 @@
       ],
       "nota": "Catálogo de alimentos (módulo 02), implementação do web-app (DEC-071)."
     },
+    "foods.menuMeals": {
+      "en-US": "Use when generating the menu",
+      "pt-BR": "Usar ao gerar o cardápio",
+      "destinos": [
+        "web:foods"
+      ],
+      "nota": "Refeições do alimento no cardápio (RF-ALI-ALIMENTO-019, RN-ALI-ALIMENTO-021; protótipo Alimentos, estados detalheBase, detalheFamilia e refeicoes). Android e iPhone entram no PR de cada plataforma."
+    },
+    "foods.menuMealsNone": {
+      "en-US": "Not used",
+      "pt-BR": "Não usado",
+      "destinos": [
+        "web:foods"
+      ],
+      "nota": "Refeições do alimento no cardápio (RF-ALI-ALIMENTO-019, RN-ALI-ALIMENTO-021; protótipo Alimentos, estados detalheBase, detalheFamilia e refeicoes). Android e iPhone entram no PR de cada plataforma."
+    },
+    "foods.menuMealsTitle": {
+      "en-US": "Use on the menu",
+      "pt-BR": "Usar no cardápio",
+      "destinos": [
+        "web:foods"
+      ],
+      "nota": "Refeições do alimento no cardápio (RF-ALI-ALIMENTO-019, RN-ALI-ALIMENTO-021; protótipo Alimentos, estados detalheBase, detalheFamilia e refeicoes). Android e iPhone entram no PR de cada plataforma."
+    },
+    "foods.menuMealsHint": {
+      "en-US": "The menu can suggest {name} in the marked meals, in the default measure. With none marked, it only goes in through the diary.",
+      "pt-BR": "O cardápio pode sugerir o {name} nas refeições marcadas, na medida padrão. Sem nenhuma marcada, ele só entra pelo diário.",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "web:foods"
+      ],
+      "nota": "Refeições do alimento no cardápio (RF-ALI-ALIMENTO-019, RN-ALI-ALIMENTO-021; protótipo Alimentos, estados detalheBase, detalheFamilia e refeicoes). Android e iPhone entram no PR de cada plataforma."
+    },
+    "foods.menuMealsSaved": {
+      "en-US": "Menu meals saved.",
+      "pt-BR": "Refeições do cardápio salvas.",
+      "destinos": [
+        "web:foods"
+      ],
+      "nota": "Refeições do alimento no cardápio (RF-ALI-ALIMENTO-019, RN-ALI-ALIMENTO-021; protótipo Alimentos, estados detalheBase, detalheFamilia e refeicoes). Android e iPhone entram no PR de cada plataforma."
+    },
     "foods.editFood": {
       "en-US": "Edit food",
       "pt-BR": "Editar alimento",
@@ -9452,7 +9487,8 @@
       "destinos": [
         "android:foods",
         "ios:foods",
-        "web:foods"
+        "web:foods",
+        "web:home"
       ],
       "nota": "Diário alimentar (módulo 02): nome acessível da barra de cada macro no resumo (DEC-102)."
     },
@@ -12259,8 +12295,7 @@
       "pt-BR": "Cadastrar a primeira receita",
       "destinos": [
         "android:home",
-        "ios:home",
-        "web:home"
+        "ios:home"
       ]
     },
     "home.stepFirstWorkout": {
@@ -12385,8 +12420,7 @@
       "nota": "{meal} é o nome da refeição (nutrition.*), sem horário.",
       "destinos": [
         "android:home",
-        "ios:home",
-        "web:home"
+        "ios:home"
       ]
     },
     "home.mealLoadError": {
@@ -12403,8 +12437,7 @@
       "pt-BR": "Não foi possível carregar o treino",
       "destinos": [
         "android:home",
-        "ios:home",
-        "web:home"
+        "ios:home"
       ]
     },
     "home.noticesLoadError": {
@@ -12421,8 +12454,7 @@
       "pt-BR": "Não foi possível carregar os primeiros passos",
       "destinos": [
         "android:home",
-        "ios:home",
-        "web:home"
+        "ios:home"
       ]
     },
     "home.shortcutsTitle": {
@@ -13624,7 +13656,6 @@
         "web:recipes",
         "android:recipes",
         "ios:recipes",
-        "web:home",
         "android:home",
         "ios:home"
       ],
@@ -13646,7 +13677,6 @@
         "web:recipes",
         "android:recipes",
         "ios:recipes",
-        "web:home",
         "android:home",
         "ios:home"
       ],
@@ -14110,7 +14140,8 @@
       "destinos": [
         "android:menu",
         "ios:menu",
-        "web:menu"
+        "web:menu",
+        "web:home"
       ],
       "nota": "Guia de primeiro uso do cardápio (RF-ALI-CARDAPIO-013, RN-ALI-CARDAPIO-014; protótipo Cardapio, estado guia)."
     },
@@ -14429,6 +14460,53 @@
         "web:menu"
       ],
       "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
+    },
+    "menu.foodPerServing": {
+      "en-US": "{portion} per serving · {kcal} kcal",
+      "pt-BR": "{portion} por porção · {kcal} kcal",
+      "parametros": [
+        "portion",
+        "kcal"
+      ],
+      "destinos": [
+        "web:menu"
+      ],
+      "nota": "Alimento no cardápio: uma porção é a medida padrão dele (\"1 xícara por porção · 90 kcal\"; RF-ALI-ALIMENTO-019 C03). Android e iPhone entram no PR de cada plataforma."
+    },
+    "menu.closeWarning": {
+      "en-US": "Close warning",
+      "pt-BR": "Fechar aviso",
+      "destinos": [
+        "web:menu"
+      ],
+      "nota": "Avisos do cardápio que se fecham e se empilham (RF-ALI-CARDAPIO-009, RN-ALI-CARDAPIO-015, componente BannerStack). Android e iPhone entram no PR de cada plataforma."
+    },
+    "menu.moreWarnings": {
+      "en-US": "{count} more warnings",
+      "pt-BR": "Mais {count} avisos",
+      "parametros": [
+        "count"
+      ],
+      "destinos": [
+        "web:menu"
+      ],
+      "nota": "Avisos do cardápio que se fecham e se empilham (RF-ALI-CARDAPIO-009, RN-ALI-CARDAPIO-015, componente BannerStack). Android e iPhone entram no PR de cada plataforma."
+    },
+    "menu.oneMoreWarning": {
+      "en-US": "1 more warning",
+      "pt-BR": "Mais 1 aviso",
+      "destinos": [
+        "web:menu"
+      ],
+      "nota": "Avisos do cardápio que se fecham e se empilham (RF-ALI-CARDAPIO-009, RN-ALI-CARDAPIO-015, componente BannerStack). Android e iPhone entram no PR de cada plataforma."
+    },
+    "menu.fewerWarnings": {
+      "en-US": "Show less",
+      "pt-BR": "Mostrar menos",
+      "destinos": [
+        "web:menu"
+      ],
+      "nota": "Avisos do cardápio que se fecham e se empilham (RF-ALI-CARDAPIO-009, RN-ALI-CARDAPIO-015, componente BannerStack). Android e iPhone entram no PR de cada plataforma."
     },
     "menu.servingChip": {
       "en-US": "{name}, {count} {unit}",
@@ -16557,8 +16635,7 @@
         "ios:workouts",
         "web:workouts",
         "android:home",
-        "ios:home",
-        "web:home"
+        "ios:home"
       ],
       "nota": "Plano por dia da semana (RF-SAU-TREINO-006). when: ex. workouts.tomorrowAt."
     },

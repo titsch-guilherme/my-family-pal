@@ -16,6 +16,7 @@
       "RF-INI-RESUMO-002",
       "RF-INI-ATALHO-002",
       "RF-INI-ATALHO-003",
+      "RF-INI-PAINEL-008",
       "RF-APP-NAV-010"
     ]
   },
@@ -40,7 +41,8 @@
           "firstStepsDismissed",
           "dismissedNotices",
           "language",
-          "units"
+          "units",
+          "homeBestStreak"
         ]
       }
     }
