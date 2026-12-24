@@ -8,13 +8,25 @@ on:
   pull_request:
   push:
     branches: [main]
+    # The list of the `Paths` step, which decides on pull requests: change both together.
+    paths:
+      - codigo/contratos/**
+      - codigo/package.json
+      - codigo/pnpm-workspace.yaml
+      - codigo/pnpm-lock.yaml
+      - codigo/tsconfig.base.json
+      - codigo/.nvmrc
+      - .github/workflows/ci-contratos.yml
+      - .github/actions/node-setup/**
 
 permissions:
   contents: read
 
 concurrency:
+  # A pull request keeps only its latest run. On main one run goes on and one waits: a newer merge takes the place of the
+  # waiting one and holds its changes too. The one going on is not cancelled, or frequent merges would never let one end.
   group: ci-contratos-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   # One job: a separate one to read the paths and another to report would each wait for a runner of their own (DEC-1691).
