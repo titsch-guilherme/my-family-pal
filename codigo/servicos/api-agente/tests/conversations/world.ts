@@ -1,6 +1,9 @@
 // The real services, in memory (ADR-0085 §3): the family is created by commands of the identity service, and every
 // query of the agent is answered by the published code of the service that owns the data.
+import { seedBaseFoods as seedCommandFoods } from '../../../servicos-cqrs/servico-alimentacao/command-side/src/main/local.ts';
 import { MEMBERS, makeHarness as makeNutritionCommands } from '../../../servicos-cqrs/servico-alimentacao/command-side/tests/helpers.ts';
+import { MemoryBaseCatalog } from '../../../servicos-cqrs/servico-alimentacao/query-side/src/adapters/outbound/memory/memory-read-model.ts';
+import { seedBaseFoods } from '../../../servicos-cqrs/servico-alimentacao/query-side/src/main/local.ts';
 import { exampleDirectory, makeHarness as makeNutrition } from '../../../servicos-cqrs/servico-alimentacao/query-side/tests/helpers.ts';
 import { recipe, seedRecipes } from '../../../servicos-cqrs/servico-alimentacao/query-side/tests/recipe-helpers.ts';
 import { PEOPLE, makeHarness as makeIdentity } from '../../../servicos-cqrs/servico-identidade-familia/query-side/tests/helpers.ts';
@@ -18,6 +21,10 @@ import type { ScriptedModel } from '../scripted-model.ts';
 
 export { PEOPLE };
 
+/** An item of the base catalog as the load writes it: the name of the USDA, and the translation beside it. */
+export const EGG = { foodId: 'usda-171287', name: 'Egg, whole, raw, fresh', names: { 'pt-BR': 'Ovo, inteiro, cru, fresco' }, active: true };
+const withEgg = <T extends object>(foods: readonly T[]): T[] => [...foods, { ...(foods[0] as T), ...EGG }];
+
 export interface Reached {
   readonly query: string;
   readonly status: number;
@@ -32,7 +39,7 @@ export const makeWorld = async (model: ScriptedModel) => {
   await identity.commands.ok(PEOPLE.lia, 'AcceptInvite', { inviteToken: identity.commands.tokenOf(link.url) });
   await identity.sync();
 
-  const nutrition = await makeNutrition();
+  const nutrition = await makeNutrition([], new MemoryBaseCatalog(withEgg(seedBaseFoods())));
   const names: Readonly<Record<string, string>> = { [MEMBERS.guilherme]: family.guilhermeId, [MEMBERS.marina]: family.marinaId, [MEMBERS.lia]: family.liaId };
   const directory = {
     familyId: family.familyId,
@@ -42,7 +49,7 @@ export const makeWorld = async (model: ScriptedModel) => {
     }),
   };
   await nutrition.views.putDirectory(directory, undefined);
-  const nutritionCommands = await makeNutritionCommands();
+  const nutritionCommands = await makeNutritionCommands(withEgg(seedCommandFoods()));
   nutritionCommands.directory.families.set(family.familyId, directory);
   const health = await makeHealth();
   await health.read.putDirectory(directory, undefined);
