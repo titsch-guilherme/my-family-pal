@@ -795,7 +795,7 @@ Requisitos aprovados em 2026-12-24; telas em revisão ([índice](../../05-design
 
 ### 1.9 Onboarding (`RF-ONB-*`)
 
-Requisitos propostos em 2026-12-24. Sem contratos: nada passa pelos serviços (ADR-0091).
+Requisitos aprovados em 2026-12-24 (r01, DEC-1373). Sem contratos: nada passa pelos serviços (ADR-0091).
 
 #### Apresentação dos módulos (`apresentacao-dos-modulos`)
 

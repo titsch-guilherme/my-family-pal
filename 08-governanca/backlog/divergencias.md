@@ -336,6 +336,7 @@ Achadas em 2026-12-18 pela jornada E2E do Início do adulto contra o web-app de 
 | ID | Tipo | Ponta A | Ponta B | Achada em | Estado | Decisão | Correção |
 |---|---|---|---|---|---|---|---|
 | DIV-1370 | catálogo de textos x requisito aprovado | Regras do módulo 09, artefato `apresentacoes` e tela ApresentacaoModulos, aprovados na r01 | O catálogo não tinha o grupo `onboarding` | 2026-12-24, pacote de desenvolvimento do módulo 09 | corrigida | sem decisão (mecânico: textos aprovados na DEC-1373); os quatro textos em en-US que a rodada não tinha estão na DEC-1374 | 30 textos novos e três destinos no catálogo; nenhum texto de outro módulo mudou; `recarimbar` do ART-TEXTOS no módulo 09 |
+| DIV-1371 | artefato alterado depois de aprovado | `ART-DADOS-EXEMPLO`, aprovado no 00, no 01 e no 04 | O artefato é de todos os módulos. O PR 496 acrescentou `09-onboarding.json`, sem nenhuma resposta, porque o módulo não consulta serviço; nenhum dado de outro módulo mudou. Sem o novo carimbo, `reabrir` devolvia o artefato para `proposto` no 00 e no 01 | 2026-12-24, revisão do PR 496 | corrigida | sem decisão (mecânico: DEC-054; precedente DIV-370) | `recarimbar` do ART-DADOS-EXEMPLO no módulo 00, que vale para todos |
 
 ## Histórico: módulo 01
 
