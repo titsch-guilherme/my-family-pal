@@ -4446,23 +4446,23 @@
     },
     {
       "data": "2026-12-24",
-      "gerado_em": "2026-12-24T01:35:51",
-      "total_rf": 62,
-      "prontos": 62,
+      "gerado_em": "2026-12-24T14:11:15",
+      "total_rf": 63,
+      "prontos": 63,
       "percentual": 100.0,
       "bloqueios": 0,
       "arquivo": "2026-12-24-auditoria.html",
       "aprovados": {
         "MOD": 1,
         "PQ": 13,
-        "RF": 62,
+        "RF": 63,
         "CAP": 9,
-        "ART": 2,
-        "CT": 62,
-        "TELA": 9,
+        "ART": 0,
+        "CT": 63,
+        "TELA": 10,
         "FLUXO": 3,
-        "COMP": 16,
-        "ADR": 13
+        "COMP": 17,
+        "ADR": 14
       }
     }
   ]
