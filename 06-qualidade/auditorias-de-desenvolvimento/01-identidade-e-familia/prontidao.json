@@ -1,7 +1,7 @@
 {
   "modulo": "01-identidade-e-familia",
-  "sha": "624c0d96f4",
-  "data": "2026-12-24T21:33:55",
+  "sha": "bd0350d6c7",
+  "data": "2026-12-24T21:34:52",
   "pronto": false,
   "bloqueios": 25,
   "secoes": [
@@ -62,22 +62,22 @@
       "chave": "matriz",
       "titulo": "Matriz cenário → estado → item do roteiro",
       "bloqueios": [
-        "86 estado(s) de protótipo sem item no roteiro nem em `estados_sem_captura`, ex.: AceitarConvite `carregando`, AceitarConvite `validoComSenha`, AceitarConvite `outraFamilia`, AceitarConvite `trocarConfirmar`, AceitarConvite `trocarUnicoAdulto`, AceitarConvite `saidaBloqueada`, AceitarConvite `vinculo`, AceitarConvite `vinculoContaEmFamilia`, AceitarConvite `erroRede`, CodigoEmail `padrao`, CodigoEmail `confirmando`, CodigoEmail `senhaNaoConfere`, CodigoEmail `codigoVencido`, CodigoEmail `limite`, CodigoEmail `novaSenhaComum`, CodigoEmail `salvandoSenha`, Compartilhar `webCopiado`, Compartilhar `webErroCopiar`, Convite `adulto`, Convite `enviando`, Convite `erroAdulto`, Convite `erroMenor`, Convite `membro`, CriarConta `vazio`, CriarConta `criando`, CriarConta `senhaIgualEmail`, CriarConta `senhaComum`, CriarConta `limite`, CriarConta `erroRede`, CriarConta `devRestrito`, CriarFamilia `vazio`, CriarFamilia `criando`, CriarFamilia `erro`, CriarFamilia `removido`, CriarFamilia `sairConta`, Dependente `criado`, Dependente `vinculoPendente`, Dependente `vinculada`, Dependente `confirmarCancelarVinculo`, Dependente `confirmarDesvincular`, Dependente `confirmarConverter`, Dependente `confirmarRemover`, Dependente `editarNome`, EsqueciSenha `enviando`, EsqueciSenha `emailInvalido`, EsqueciSenha `limite`, EsqueciSenha `erroRede`, EsqueciSenha `aposConfirmar`, Familia `membro`, Familia `aposCompartilhar`, FamiliaAdaptativa `guilherme`, FamiliaAdaptativa `&pane=detail`, InicioDependente `inicio`, InicioDependente `salvo`, InicioDependente `familia`, InicioDependente `editarMeta`, InicioDependente `semPermissao`, Login `comFamilia`, Login `carregando`, Login `erro`, Login `sessao`, Login `devRestrito`, LoginComSenha `preenchido`, LoginComSenha `vazio`, LoginComSenha `entrando`, LoginComSenha `naoConfirmada`, LoginComSenha `senhaCriada`, LoginComSenha `devRestrito`, LoginComSenha `convite`, PerfilAdulto `adminVeAdmin`, PerfilAdulto `proprioAdmin`, PerfilAdulto `proprioUnicoAdulto`, PerfilAdulto `proprioMembro`, PerfilAdulto `confirmarRebaixar`, PerfilAdulto `confirmarSair`, PerfilAdulto `sairBloqueado`, PerfilAdulto `confirmarSairUnico`, PerfilAdulto `confirmarExcluirContaUnico`, PerfilAdulto `editarNome`, Termos `novaVersao`, Termos `recusou`, TrocarSenha `salvando`, TrocarSenha `senhaCurta`, TrocarSenha `senhaComum`, TrocarSenha `limite`, TrocarSenha `trocada`",
+        "5 estado(s) de protótipo sem item no roteiro nem em `estados_sem_captura`, ex.: InicioDependente `inicio`, InicioDependente `salvo`, InicioDependente `familia`, InicioDependente `editarMeta`, InicioDependente `semPermissao`",
         "RF-IDF-MEMBRO-011: sem item no roteiro para a tela InicioDependente em Android (acrescente o item, ou decida `telas_por_plataforma` / `adiamentos`)",
         "RF-IDF-MEMBRO-011: sem item no roteiro para a tela InicioDependente em iOS (acrescente o item, ou decida `telas_por_plataforma` / `adiamentos`)",
         "RF-IDF-MEMBRO-011: sem item no roteiro para a tela InicioDependente em Web (acrescente o item, ou decida `telas_por_plataforma` / `adiamentos`)",
-        "RF-IDF-MEMBRO-011: sem item no roteiro para a tela PerfilAdulto em Android (acrescente o item, ou decida `telas_por_plataforma` / `adiamentos`)",
-        "RF-IDF-MEMBRO-011: sem item no roteiro para a tela PerfilAdulto em iOS (acrescente o item, ou decida `telas_por_plataforma` / `adiamentos`)",
-        "RF-IDF-MEMBRO-011: sem item no roteiro para a tela PerfilAdulto em Web (acrescente o item, ou decida `telas_por_plataforma` / `adiamentos`)",
-        "RF-IDF-MEMBRO-012: sem item no roteiro para a tela PerfilAdulto em Android (acrescente o item, ou decida `telas_por_plataforma` / `adiamentos`)",
-        "RF-IDF-MEMBRO-012: sem item no roteiro para a tela PerfilAdulto em iOS (acrescente o item, ou decida `telas_por_plataforma` / `adiamentos`)",
+        "RF-IDF-SENHA-002: sem item no roteiro para a tela LoginComSenha em Android (acrescente o item, ou decida `telas_por_plataforma` / `adiamentos`)",
+        "RF-IDF-SENHA-002: sem item no roteiro para a tela LoginComSenha em iOS (acrescente o item, ou decida `telas_por_plataforma` / `adiamentos`)",
+        "RF-IDF-SENHA-002: sem item no roteiro para a tela LoginComSenha em Web (acrescente o item, ou decida `telas_por_plataforma` / `adiamentos`)",
+        "RF-IDF-SENHA-003: sem item no roteiro para a tela AceitarConvite em Android (acrescente o item, ou decida `telas_por_plataforma` / `adiamentos`)",
+        "RF-IDF-SENHA-003: sem item no roteiro para a tela AceitarConvite em iOS (acrescente o item, ou decida `telas_por_plataforma` / `adiamentos`)",
         "RF-IDF-SENHA-001: a história cita a tela `Login`, mas o README da tela não lista o RF em \"Requisitos\"",
         "RF-IDF-SENHA-003: a história cita a tela `Login`, mas o README da tela não lista o RF em \"Requisitos\"",
         "RF-IDF-SENHA-004: a história cita a tela `Login`, mas o README da tela não lista o RF em \"Requisitos\"",
         "RF-IDF-SENHA-006: a história cita a tela `Login`, mas o README da tela não lista o RF em \"Requisitos\"",
         "RF-IDF-SENHA-009: a história cita a tela `Login`, mas o README da tela não lista o RF em \"Requisitos\"",
         "RF-IDF-TESTE-002: a história cita a tela `Login`, mas o README da tela não lista o RF em \"Requisitos\"",
-        "… e mais 22 tela(s) × plataforma sem item no roteiro"
+        "… e mais 16 tela(s) × plataforma sem item no roteiro"
       ],
       "avisos": [
         "RF-IDF-AUTH-012: cita regras ou requisitos de BKO (telas: ContaBloqueada); se a tela só fecha com esse módulo, registre um adiamento",

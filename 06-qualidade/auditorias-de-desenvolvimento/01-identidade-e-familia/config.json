@@ -873,5 +873,178 @@
       ],
       "motivo": "A tabela de casos de teste aprovada do RF não pede captura destes cenários: a prova é o teste na camada declarada."
     }
+  ],
+  "estados_sem_captura": [
+    {
+      "tela": "AceitarConvite",
+      "estados": [
+        "carregando",
+        "validoComSenha",
+        "outraFamilia",
+        "trocarConfirmar",
+        "trocarUnicoAdulto",
+        "saidaBloqueada",
+        "vinculo",
+        "vinculoContaEmFamilia",
+        "erroRede"
+      ],
+      "motivo": "Nenhum cenário da tabela de casos de teste aprovada pede captura destes estados: a prova é o teste na camada declarada. O desenho deles segue conferido pela auditoria do protótipo (DEC-1661, a revisar)."
+    },
+    {
+      "tela": "CodigoEmail",
+      "estados": [
+        "padrao",
+        "confirmando",
+        "senhaNaoConfere",
+        "codigoVencido",
+        "limite",
+        "novaSenhaComum",
+        "salvandoSenha"
+      ],
+      "motivo": "Nenhum cenário da tabela de casos de teste aprovada pede captura destes estados: a prova é o teste na camada declarada. O desenho deles segue conferido pela auditoria do protótipo (DEC-1661, a revisar)."
+    },
+    {
+      "tela": "Compartilhar",
+      "estados": [
+        "webCopiado",
+        "webErroCopiar"
+      ],
+      "motivo": "Nenhum cenário da tabela de casos de teste aprovada pede captura destes estados: a prova é o teste na camada declarada. O desenho deles segue conferido pela auditoria do protótipo (DEC-1661, a revisar)."
+    },
+    {
+      "tela": "Convite",
+      "estados": [
+        "adulto",
+        "enviando",
+        "erroAdulto",
+        "erroMenor",
+        "membro"
+      ],
+      "motivo": "Nenhum cenário da tabela de casos de teste aprovada pede captura destes estados: a prova é o teste na camada declarada. O desenho deles segue conferido pela auditoria do protótipo (DEC-1661, a revisar)."
+    },
+    {
+      "tela": "CriarConta",
+      "estados": [
+        "vazio",
+        "criando",
+        "senhaIgualEmail",
+        "senhaComum",
+        "limite",
+        "erroRede",
+        "devRestrito"
+      ],
+      "motivo": "Nenhum cenário da tabela de casos de teste aprovada pede captura destes estados: a prova é o teste na camada declarada. O desenho deles segue conferido pela auditoria do protótipo (DEC-1661, a revisar)."
+    },
+    {
+      "tela": "CriarFamilia",
+      "estados": [
+        "vazio",
+        "criando",
+        "erro",
+        "removido",
+        "sairConta"
+      ],
+      "motivo": "Nenhum cenário da tabela de casos de teste aprovada pede captura destes estados: a prova é o teste na camada declarada. O desenho deles segue conferido pela auditoria do protótipo (DEC-1661, a revisar)."
+    },
+    {
+      "tela": "Dependente",
+      "estados": [
+        "criado",
+        "vinculoPendente",
+        "vinculada",
+        "confirmarCancelarVinculo",
+        "confirmarDesvincular",
+        "confirmarConverter",
+        "confirmarRemover",
+        "editarNome"
+      ],
+      "motivo": "Nenhum cenário da tabela de casos de teste aprovada pede captura destes estados: a prova é o teste na camada declarada. O desenho deles segue conferido pela auditoria do protótipo (DEC-1661, a revisar)."
+    },
+    {
+      "tela": "EsqueciSenha",
+      "estados": [
+        "enviando",
+        "emailInvalido",
+        "limite",
+        "erroRede",
+        "aposConfirmar"
+      ],
+      "motivo": "Nenhum cenário da tabela de casos de teste aprovada pede captura destes estados: a prova é o teste na camada declarada. O desenho deles segue conferido pela auditoria do protótipo (DEC-1661, a revisar)."
+    },
+    {
+      "tela": "Familia",
+      "estados": [
+        "membro",
+        "aposCompartilhar"
+      ],
+      "motivo": "Nenhum cenário da tabela de casos de teste aprovada pede captura destes estados: a prova é o teste na camada declarada. O desenho deles segue conferido pela auditoria do protótipo (DEC-1661, a revisar)."
+    },
+    {
+      "tela": "FamiliaAdaptativa",
+      "estados": [
+        "guilherme",
+        "&pane=detail"
+      ],
+      "motivo": "Nenhum cenário da tabela de casos de teste aprovada pede captura destes estados: a prova é o teste na camada declarada. O desenho deles segue conferido pela auditoria do protótipo (DEC-1661, a revisar)."
+    },
+    {
+      "tela": "Login",
+      "estados": [
+        "comFamilia",
+        "carregando",
+        "erro",
+        "sessao",
+        "devRestrito"
+      ],
+      "motivo": "Nenhum cenário da tabela de casos de teste aprovada pede captura destes estados: a prova é o teste na camada declarada. O desenho deles segue conferido pela auditoria do protótipo (DEC-1661, a revisar)."
+    },
+    {
+      "tela": "LoginComSenha",
+      "estados": [
+        "preenchido",
+        "vazio",
+        "entrando",
+        "naoConfirmada",
+        "senhaCriada",
+        "devRestrito",
+        "convite"
+      ],
+      "motivo": "Nenhum cenário da tabela de casos de teste aprovada pede captura destes estados: a prova é o teste na camada declarada. O desenho deles segue conferido pela auditoria do protótipo (DEC-1661, a revisar)."
+    },
+    {
+      "tela": "PerfilAdulto",
+      "estados": [
+        "adminVeAdmin",
+        "proprioAdmin",
+        "proprioUnicoAdulto",
+        "proprioMembro",
+        "confirmarRebaixar",
+        "confirmarSair",
+        "sairBloqueado",
+        "confirmarSairUnico",
+        "confirmarExcluirContaUnico",
+        "editarNome"
+      ],
+      "motivo": "Nenhum cenário da tabela de casos de teste aprovada pede captura destes estados: a prova é o teste na camada declarada. O desenho deles segue conferido pela auditoria do protótipo (DEC-1661, a revisar)."
+    },
+    {
+      "tela": "Termos",
+      "estados": [
+        "novaVersao",
+        "recusou"
+      ],
+      "motivo": "Nenhum cenário da tabela de casos de teste aprovada pede captura destes estados: a prova é o teste na camada declarada. O desenho deles segue conferido pela auditoria do protótipo (DEC-1661, a revisar)."
+    },
+    {
+      "tela": "TrocarSenha",
+      "estados": [
+        "salvando",
+        "senhaCurta",
+        "senhaComum",
+        "limite",
+        "trocada"
+      ],
+      "motivo": "Nenhum cenário da tabela de casos de teste aprovada pede captura destes estados: a prova é o teste na camada declarada. O desenho deles segue conferido pela auditoria do protótipo (DEC-1661, a revisar)."
+    }
   ]
 }
