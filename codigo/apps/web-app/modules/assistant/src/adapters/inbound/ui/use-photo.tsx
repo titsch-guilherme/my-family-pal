@@ -19,6 +19,8 @@ export interface PhotoOfTheMessage {
   readonly problem: string | undefined;
   readonly pick: () => void;
   readonly clear: () => void;
+  /** Another request was made: why the last photo did not come is no longer of now. */
+  readonly dismissProblem: () => void;
   /** Over the field: what goes with the message. */
   readonly attachment: ReactNode;
   /** The ways to choose a photo: nothing to see until `pick`. */
@@ -83,6 +85,7 @@ export function usePhoto({ onChange }: { readonly onChange: () => void }): Photo
     problem,
     pick: () => (opensCamera() ? setChoosing(true) : open(gallery)),
     clear,
+    dismissProblem: () => setProblem(undefined),
     attachment: photo ? (
       <div className="ast-attach">
         <PhotoThumb photo={photo} className="ast-thumb ast-thumb--sm" />

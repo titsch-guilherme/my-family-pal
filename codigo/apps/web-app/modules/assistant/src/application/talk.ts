@@ -31,6 +31,8 @@ export function createTalk(gateway: AssistantGateway, initial: Conversation = EM
   let live: AbortController | undefined;
   /** Stopped before the service said which answer it is: heard only until then, to stop it there too. */
   let stopping: AbortController | undefined;
+  /** The request whose photo is still going up: the service has not heard of it. */
+  let uploading: string | undefined;
   /** One at a time, in the order of the touches: the last one is what counts. */
   let rating: Promise<void> = Promise.resolve();
   /** By answer: the ratings still on their way, and the last one the service took. */
@@ -43,6 +45,7 @@ export function createTalk(gateway: AssistantGateway, initial: Conversation = EM
   const hangUp = () => {
     live?.abort();
     live = undefined;
+    uploading = undefined;
   };
 
   return {
@@ -58,10 +61,11 @@ export function createTalk(gateway: AssistantGateway, initial: Conversation = EM
       live = mine;
       const { conversationId } = conversation;
       set(asked(conversation, request));
+      uploading = request.photo && request.clientMessageId;
       let answered = false;
       let failure: unknown;
       try {
-        for await (const event of gateway.send({ ...request, ...(conversationId ? { conversationId } : {}) }, { signal: mine.signal })) {
+        for await (const event of gateway.send({ ...request, ...(conversationId ? { conversationId } : {}) }, { signal: mine.signal, onUploaded: () => (uploading = undefined) })) {
           if (stopping === mine && event.type === 'message.started') {
             stopping = undefined;
             // Nothing else was asked meanwhile: what the service did in a new conversation can then be read.
@@ -79,6 +83,7 @@ export function createTalk(gateway: AssistantGateway, initial: Conversation = EM
       }
       if (live !== mine) return;
       live = undefined;
+      uploading = undefined;
       // With no event at all, the request can be sent again: the service answers the same id only once.
       if (!answered) {
         const unsent = notSent(conversation, request.clientMessageId);
@@ -92,6 +97,13 @@ export function createTalk(gateway: AssistantGateway, initial: Conversation = EM
     async stop() {
       const answer = answerInProgress(conversation);
       const { conversationId } = conversation;
+      // Only the photo was on its way: nothing was asked, and the message stays to be sent again.
+      if (uploading) {
+        const unsent = notSent(conversation, uploading);
+        hangUp();
+        set(unsent);
+        return;
+      }
       if (answer) hangUp();
       else {
         stopping = live;

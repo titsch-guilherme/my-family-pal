@@ -276,13 +276,21 @@ export function cut(conversation: Conversation): Conversation {
   return withoutActivity({ ...conversation, messages, outdated: true });
 }
 
-/** The service has no photo to give, and its own ids: the ones still here go back to the last requests that had one, in order. */
+/**
+ * The service has no photo to give, and its own ids for the requests: the photos still here go back by the answer that
+ * follows them. An answer cut before it had an id can only be the last one, and one this screen did not know.
+ */
 function withPhotos(stored: readonly Message[], shown: readonly Message[]): readonly Message[] {
-  const photos = shown.filter(hasPhoto).map((message) => message.photo);
-  return stored.toReversed().map((message) => {
-    const photo = hasPhoto(message) ? photos.pop() : undefined;
+  const known = new Set(shown.map((message) => message.messageId));
+  const photos = new Map(shown.flatMap(({ photo }, index) => (photo && shown[index + 1] ? [[shown[index + 1]!.messageId, photo] as const] : [])));
+  const asking = shown.findLast((message) => message.role === 'user');
+  const cutPhoto = asking && photos.get(cutId(asking.messageId));
+  return stored.map((message, index) => {
+    const answer = stored[index + 1];
+    if (!hasPhoto(message) || !answer) return message;
+    const photo = photos.get(answer.messageId) ?? (index + 2 === stored.length && !known.has(answer.messageId) ? cutPhoto : undefined);
     return photo ? { ...message, photo } : message;
-  }).toReversed();
+  });
 }
 
 /**

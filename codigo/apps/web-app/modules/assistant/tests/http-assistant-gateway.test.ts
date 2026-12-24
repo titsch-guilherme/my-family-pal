@@ -1,6 +1,6 @@
 // The gateway against the contracts of codigo/contratos/agent.
 import { HttpError, type HttpRequest, type StreamingHttpClient } from '@mfp/web-networking';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { createHttpAssistantGateway } from '../src/adapters/outbound/http-assistant-gateway.ts';
 import { ConversationGoneError, NotInFamilyError } from '../src/domain/assistant-gateway.ts';
 
@@ -71,6 +71,14 @@ describe('HTTP gateway of the assistant', () => {
     status = 403;
     await expect(sending()).rejects.toThrow('403');
     expect(requests).toHaveLength(3);
+    // Stopped as the photo gets there: the service hears nothing.
+    status = 200;
+    const live = new AbortController();
+    const stopped = createHttpAssistantGateway(client, () => (live.abort(), Promise.resolve(new Response(null, { status }))));
+    const onUploaded = vi.fn();
+    await expect(stopped.send({ clientMessageId: 'q2', text: '', photo, locale: 'pt-BR' }, { signal: live.signal, onUploaded })[Symbol.asyncIterator]().next()).rejects.toThrow();
+    expect(onUploaded).not.toHaveBeenCalled();
+    expect(requests.filter(({ path }) => path.endsWith('SendMessage'))).toHaveLength(1);
   });
 
   it('reads a conversation and stops an answer', async () => {

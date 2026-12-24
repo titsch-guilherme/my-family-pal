@@ -70,7 +70,14 @@ export interface AssistantGateway {
   deleteConversation(conversationId: string): Promise<void>;
   deleteAllConversations(): Promise<void>;
   /** The answer as it arrives. Fails when the request is not accepted or the connection falls, with `ConversationGoneError` as above. */
-  send(request: AssistantRequest, options?: { readonly signal?: AbortSignal }): AsyncIterable<AnswerEvent>;
+  send(
+    request: AssistantRequest,
+    options?: {
+      readonly signal?: AbortSignal;
+      /** The photo is up and the request goes out: until here the service has heard nothing, and nothing after an abort. */
+      readonly onUploaded?: () => void;
+    },
+  ): AsyncIterable<AnswerEvent>;
   /** The touch on a confirmation card. Safe to repeat: the service carries out an action only once. */
   decide(pendingActionId: string, decision: Decision): Promise<Resolution>;
   /** The touch on "Desfazer" (RF-IA-CONVERSA-005). Safe to repeat. Fails when no answer came back. */

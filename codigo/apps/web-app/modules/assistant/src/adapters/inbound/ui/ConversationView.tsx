@@ -277,8 +277,8 @@ function AssistantMessage({ message, conversation: { deciding, notUndone }, onCh
 
 export interface ConversationViewProps {
   readonly conversation: Conversation;
-  /** Asks again what this message says, or answers. `undefined` while nothing can be sent. */
-  readonly onRetry: ((message: Message) => void) | undefined;
+  /** What asks again what a message says, or answers: `undefined` when there is nothing to ask. `undefined` while nothing can be sent. */
+  readonly onRetry: ((message: Message) => (() => void) | undefined) | undefined;
   readonly onChoose: ((choice: Choice, label: string) => void) | undefined;
   /** `undefined` where no photo can be sent. */
   readonly onPickPhoto: (() => void) | undefined;
@@ -296,7 +296,7 @@ export function ConversationView({ conversation, onChoose, onPickPhoto, photoPro
   return (
     <Chat label={t.nav.assistant}>
       {conversation.messages.map((message) => {
-        const retry = onRetry && (() => onRetry(message));
+        const retry = onRetry?.(message);
         return message.role === 'user' ? (
           <UserMessage key={message.messageId} message={message} onRetry={retry} />
         ) : (
