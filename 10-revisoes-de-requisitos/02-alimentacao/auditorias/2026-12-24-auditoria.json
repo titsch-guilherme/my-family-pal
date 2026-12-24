@@ -3,10 +3,10 @@
   "titulo": "02-alimentacao",
   "sigla": "ALI",
   "data": "2026-12-24",
-  "gerado_em": "2026-12-24T02:34:12",
+  "gerado_em": "2026-12-24T17:01:32",
   "total_rf": 86,
-  "prontos": 83,
-  "percentual": 96.5,
+  "prontos": 84,
+  "percentual": 97.7,
   "rfs": [
     {
       "id": "RF-ALI-CARDAPIO-001",
@@ -3950,14 +3950,14 @@
           "grupo": "Arquitetura",
           "chave": "contratos",
           "rotulo": "Contratos no catálogo",
-          "status": "falha",
-          "detalhe": "pendente (cat. ali)"
+          "status": "ok",
+          "detalhe": "CMD-CreateCompositeFood, CMD-UpdateCompositeFood, QRY-GetFood"
         },
         {
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -4003,9 +4003,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 2,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-ALI-ALIMENTO-019",
@@ -11110,7 +11110,6 @@
       "rotulo": "Contratos CQRS no catálogo (`03-arquitetura/01-sistema/03-cqrs-e-eventos`)",
       "situacao": "pendente / lacuna",
       "rfs": [
-        "RF-ALI-ALIMENTO-018",
         "RF-ALI-RECEITA-010",
         "RF-ALI-MACRO-013"
       ],
@@ -11156,11 +11155,12 @@
     },
     "ART": {
       "total": 7,
-      "aprovado": 7,
-      "em_revisao": 0,
+      "aprovado": 6,
+      "em_revisao": 1,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 7
+      "rev_aprovado": 6,
+      "invalidado": 1
     },
     "CT": {
       "total": 86,
@@ -11204,7 +11204,7 @@
     }
   },
   "falhas_por_check": {
-    "Contratos no catálogo": 3
+    "Contratos no catálogo": 2
   },
   "pqs_abertas": [],
   "adiadas": [
@@ -11277,6 +11277,15 @@
       "decisao": "rejeitado",
       "rodada": "2026-12-12-r01",
       "invalida_aprovacao": false
+    },
+    {
+      "chave": "ART:catalogo-de-textos",
+      "tipo": "ART",
+      "id": "ART-TEXTOS",
+      "titulo": "Catálogo de textos dos apps",
+      "decisao": "aprovado",
+      "rodada": "2026-12-24-r40",
+      "invalida_aprovacao": true
     }
   ],
   "telas_a_atualizar": [
@@ -11457,7 +11466,6 @@
     "ART:catalogo-de-nutrientes": "aprovado na rodada 2026-12-12-r02",
     "ART:catalogo-de-objetivos-nutricionais": "aprovado na rodada 2026-12-12-r02",
     "ART:catalogo-de-restricoes-alimentares": "aprovado na rodada 2026-12-12-r02",
-    "ART:catalogo-de-textos": "aprovado na rodada 2026-12-22-r11 de 07-inicio",
     "CT:RF-ALI-CARDAPIO-001": "aprovado na rodada 2026-12-14-r12",
     "CT:RF-ALI-CARDAPIO-002": "aprovado na rodada 2026-12-14-r12",
     "CT:RF-ALI-CARDAPIO-003": "aprovado na rodada 2026-12-14-r12",

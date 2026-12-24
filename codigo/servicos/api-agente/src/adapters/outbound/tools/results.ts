@@ -14,6 +14,7 @@ import { setTrainingDefaults } from './training-defaults.ts';
 import { createWorkout, setWorkoutPlan, updateWorkout } from './workout-changes.ts';
 import { copyDiaryMeal, setFavoriteItem, setMemberMacroTargets } from './member-nutrition.ts';
 import { invalid, isRefusal, targetOf, type Read, type Refusal } from './reads.ts';
+import { addShoppingItems, setShoppingItemsChecked, updateShoppingItem } from './shopping.ts';
 import { createCustomExercise, logWorkoutSession, updateCustomExercise } from './workouts.ts';
 
 /** What the person sees of a command that needs no confirmation, written by the system (RN-IA-CONVERSA-006). */
@@ -128,6 +129,7 @@ export const RESULTS: Readonly<Record<string, DescribeDirect>> = {
     result: { title: String(displayName), meta: textOf('badge.dependent', locale), link: { destination: 'family' } },
   }),
   AddFoodMeasure: addFoodMeasure,
+  AddShoppingItems: addShoppingItems,
   CreateWorkout: createWorkout,
   SetWorkoutPlan: setWorkoutPlan,
   UpdateWorkout: updateWorkout,
@@ -145,6 +147,7 @@ export const RESULTS: Readonly<Record<string, DescribeDirect>> = {
   SetFavoriteItem: setFavoriteItem,
   SetFoodAllergens: setFoodAllergens,
   SetMemberMacroTargets: setMemberMacroTargets,
+  SetShoppingItemsChecked: setShoppingItemsChecked,
   SetTrainingDefaults: setTrainingDefaults,
   UpdateCustomExercise: updateCustomExercise,
   UpdateDiaryEntry: updateDiaryEntry,
@@ -159,6 +162,7 @@ export const RESULTS: Readonly<Record<string, DescribeDirect>> = {
   UpdateMenuMeal: updateMenuMeal,
   UpdateProgressEntry: updateProgressEntry,
   UpdateRecipe: updateRecipe,
+  UpdateShoppingItem: updateShoppingItem,
 };
 
 /** Which requests of the command the service could not meet: it says `constraint:<index>:<reason>` for each one. */

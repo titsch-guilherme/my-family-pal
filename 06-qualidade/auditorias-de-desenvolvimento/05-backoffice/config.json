@@ -117,22 +117,6 @@
    "motivo": "Sem o serviço, mudar o teto no painel ainda não chega ao app da família."
   },
   {
-   "rf": "RF-BKO-MCP-005",
-   "componentes": [
-    "mcp-backoffice"
-   ],
-   "casos": [
-    "C03"
-   ],
-   "verificacoes": [
-    "casos",
-    "criterios"
-   ],
-   "decisao": "DEC-1462",
-   "gatilho": "contrato de AdminRevealSensitiveData em duas etapas (DIV-1460)",
-   "motivo": "O command ainda não existe na API, e o contrato dele não pede confirmação. Até lá a ferramenta não aparece fora do ambiente local."
-  },
-  {
    "rf": "RF-BKO-ACESSO-004",
    "componentes": [
     "web-admin-app"
