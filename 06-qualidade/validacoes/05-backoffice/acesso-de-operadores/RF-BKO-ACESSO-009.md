@@ -43,6 +43,15 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C04 Apagar no fim | bko, infra, admin |  |  |  |  |  |
 | C05 Teto e limpeza | bko, infra, admin |  |  |  |  |  |
 | C06 Não existe em prod | bko, infra, admin |  |  |  |  |  |
+| C01 Criado pelo pré-voo | bko | unitário | `codigo/servicos/servicos-cqrs/servico-backoffice/command-side/tests/adapters.test.ts` | Local (Vitest) | E1 | passou |
+| C02 Chave ausente ou errada | bko | mockado | `codigo/servicos/servicos-cqrs/servico-backoffice/command-side/tests/test-operators.test.ts` | Local (Vitest) | E1 | passou |
+| C03 Grupos separados | bko | mockado | `codigo/servicos/servicos-cqrs/servico-backoffice/command-side/tests/test-operators.test.ts` | Local (Vitest) | E1 | passou |
+| C04 Apagar no fim | bko | unitário | `codigo/servicos/servicos-cqrs/servico-backoffice/command-side/tests/adapters.test.ts` | Local (Vitest) | E1 | passou |
+| C05 Teto e limpeza | bko | mockado | `codigo/servicos/servicos-cqrs/servico-backoffice/command-side/tests/test-operators.test.ts` | Local (Vitest) | E1 | passou |
+| C06 Não existe em prod | bko | unitário | `codigo/servicos/servicos-cqrs/servico-backoffice/command-side/tests/test-operators.test.ts` | Local (Vitest) | E1 | passou |
+| C01 Criado pelo pré-voo | bko | mockado | `codigo/servicos/servicos-cqrs/servico-backoffice/command-side/tests/test-operators.test.ts` | Local (Vitest) | E1 | passou |
+| C04 Apagar no fim | bko | mockado | `codigo/servicos/servicos-cqrs/servico-backoffice/command-side/tests/test-operators.test.ts` | Local (Vitest) | E1 | passou |
+| C06 Não existe em prod | infra | unitário | `codigo/infra/test/backoffice-api.test.ts` | Local (Vitest) | E1 | passou |
 
 ## 2. Execuções
 
@@ -50,6 +59,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
+| E1 | 2026-12-24 | `441c0e517` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#NNN; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
 
 ## 3. RNF verificados junto
 
