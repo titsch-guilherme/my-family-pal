@@ -3,7 +3,7 @@ id: VAL-MOD-SAU
 status: rascunho
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios, 06-qualidade/validacoes/README.md]
 afeta: [06-qualidade/rastreabilidade/README.md]
-atualizado: 2026-12-24
+atualizado: 2026-12-23
 ---
 
 # Validações — 03-saude-e-exercicios

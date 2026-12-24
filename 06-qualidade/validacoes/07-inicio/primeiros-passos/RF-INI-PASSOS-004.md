@@ -71,6 +71,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C03 Guia de Saúde | ali | — | N/A — passos de Saúde, do `servico-saude` | — | — | — |
 | C04 Cada passo leva à tela certa | and, ios, web |  |  |  |  |  |
 | C04 Cada passo leva à tela certa | web | mockado (Testing Library, gateway simulado) | `codigo/apps/web-app/modules/home/tests/painel-tela.test.tsx` | Local (Vitest) | E3 | passou |
+| C04 Cada passo leva à tela certa | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/07-inicio/01-inicio-do-adulto.spec.mjs` | dev | E4 | passou |
 | C04 Cada passo leva à tela certa | sau | — | N/A — navegação no app | — | — | — |
 | C04 Cada passo leva à tela certa | ali | — | N/A — acontece no app | — | — | — |
 | C05 Módulo pronto sai do guia | and, ios, web |  |  |  |  |  |
@@ -92,6 +93,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E1 | 2026-12-23 | `2048e1d19` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#431; `servico-saude`: command-side 244 e query-side 115 testes |
 | E2 | 2026-12-23 | `0fdeec02c` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#442; `servico-alimentacao`: query-side 175 testes |
 | E3 | 2026-12-23 | `04e9ebdfb` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#468; anexos em `06-qualidade/auditorias-de-desenvolvimento/07-inicio/_local/` |
+| E4 | 2026-12-24 | `61a15bdfd` | dev | passou | PR titsch-guilherme/my-family-pal#PRWEB2; jornada web 07/01 no app publicado (`457d83783`, com o deploy de `12901306e` em curso) |
 
 ## 3. RNF verificados junto
 

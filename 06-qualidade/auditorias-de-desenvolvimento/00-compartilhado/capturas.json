@@ -2290,9 +2290,9 @@
       "tema": "claro",
       "descricao": "Sem conexão, tocar em \"Adicionar membro\": Snackbar e nada enfileirado",
       "roteiro": "dados-acao-indisponivel",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 1365)",
-      "sha": "62b80d1c6",
-      "capturado_em": "2026-12-23T23:18:58",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 37120)",
+      "sha": "61a15bdfd",
+      "capturado_em": "2026-12-23T21:04:52",
       "origem": "playwright"
     },
     {
@@ -2332,9 +2332,9 @@
       "tema": "claro",
       "descricao": "Fim de puxar para atualizar: a lista fica no mesmo lugar",
       "roteiro": "dados-atualizado",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 89231)",
-      "sha": "98bf07f14",
-      "capturado_em": "2026-12-20T02:08:20",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 37120)",
+      "sha": "61a15bdfd",
+      "capturado_em": "2026-12-23T21:04:19",
       "origem": "playwright"
     },
     {
@@ -2374,9 +2374,9 @@
       "tema": "claro",
       "descricao": "Atualizando com conexão: só o indicador no topo, sem texto",
       "roteiro": "dados-atualizando",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 89231)",
-      "sha": "98bf07f14",
-      "capturado_em": "2026-12-20T02:08:34",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 37120)",
+      "sha": "61a15bdfd",
+      "capturado_em": "2026-12-23T21:04:38",
       "origem": "playwright"
     },
     {
@@ -2416,9 +2416,9 @@
       "tema": "claro",
       "descricao": "Janela larga: o botão \"Atualizar\" na TopBar",
       "roteiro": "dados-botao-atualizar",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 89231)",
-      "sha": "98bf07f14",
-      "capturado_em": "2026-12-20T02:08:36",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 37120)",
+      "sha": "61a15bdfd",
+      "capturado_em": "2026-12-23T21:04:42",
       "origem": "playwright"
     },
     {
@@ -2458,9 +2458,9 @@
       "tema": "claro",
       "descricao": "Família abre com o que está guardado, sem aviso de dado antigo",
       "roteiro": "dados-guardado",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 89231)",
-      "sha": "98bf07f14",
-      "capturado_em": "2026-12-20T02:08:11",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 37120)",
+      "sha": "61a15bdfd",
+      "capturado_em": "2026-12-23T21:04:07",
       "origem": "playwright"
     },
     {
@@ -2500,9 +2500,9 @@
       "tema": "claro",
       "descricao": "Família abre com o que está guardado, sem aviso de dado antigo",
       "roteiro": "dados-guardado",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 89231)",
-      "sha": "98bf07f14",
-      "capturado_em": "2026-12-20T02:08:13",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 37120)",
+      "sha": "61a15bdfd",
+      "capturado_em": "2026-12-23T21:04:11",
       "origem": "playwright"
     },
     {
@@ -2544,9 +2544,9 @@
       "tema": "claro",
       "descricao": "Primeira vez no aparelho: o esqueleto da lista de membros; a captura sai com \"reduzir movimento\" ligado, para o brilho não mudar a imagem",
       "roteiro": "dados-primeira-vez",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 89231)",
-      "sha": "98bf07f14",
-      "capturado_em": "2026-12-20T02:08:24",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 37120)",
+      "sha": "61a15bdfd",
+      "capturado_em": "2026-12-23T21:04:26",
       "origem": "playwright"
     },
     {
@@ -2588,9 +2588,9 @@
       "tema": "claro",
       "descricao": "Primeira vez no aparelho: o esqueleto da lista de membros; a captura sai com \"reduzir movimento\" ligado, para o brilho não mudar a imagem",
       "roteiro": "dados-primeira-vez",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 89231)",
-      "sha": "98bf07f14",
-      "capturado_em": "2026-12-20T02:08:29",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 37120)",
+      "sha": "61a15bdfd",
+      "capturado_em": "2026-12-23T21:04:32",
       "origem": "playwright"
     },
     {
@@ -2630,9 +2630,9 @@
       "tema": "claro",
       "descricao": "Puxar sem conexão: Snackbar com a hora dos dados",
       "roteiro": "dados-puxar-sem-conexao",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 1365)",
-      "sha": "62b80d1c6",
-      "capturado_em": "2026-12-23T23:18:54",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 37120)",
+      "sha": "61a15bdfd",
+      "capturado_em": "2026-12-23T21:04:47",
       "origem": "playwright"
     },
     {
@@ -2676,9 +2676,9 @@
       "tema": "claro",
       "descricao": "Sem conexão: banner com a hora dos dados e \"Adicionar membro\" indisponível",
       "roteiro": "dados-sem-conexao",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 89231)",
-      "sha": "98bf07f14",
-      "capturado_em": "2026-12-20T02:08:17",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 37120)",
+      "sha": "61a15bdfd",
+      "capturado_em": "2026-12-23T21:04:15",
       "origem": "playwright"
     },
     {
@@ -2718,9 +2718,9 @@
       "tema": "claro",
       "descricao": "De volta de \"Adicionar membro\": a Bia já está na lista, no lugar dela",
       "roteiro": "dados-voltou-da-criacao",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 1365)",
-      "sha": "62b80d1c6",
-      "capturado_em": "2026-12-23T23:19:04",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 37120)",
+      "sha": "61a15bdfd",
+      "capturado_em": "2026-12-23T21:04:58",
       "origem": "playwright"
     },
     {
@@ -3138,9 +3138,9 @@
       "tema": "claro",
       "descricao": "Ordem salva: a confirmação é a mesma com e sem conexão",
       "roteiro": "nav-ordem-salva",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 2179)",
-      "sha": "1f055eabc",
-      "capturado_em": "2026-12-23T23:32:57",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 37120)",
+      "sha": "61a15bdfd",
+      "capturado_em": "2026-12-23T21:05:04",
       "origem": "playwright"
     },
     {
@@ -3612,5 +3612,5 @@
       "origem": "playwright"
     }
   ],
-  "atualizado": "2026-12-23T23:32:57"
+  "atualizado": "2026-12-23T21:05:04"
 }

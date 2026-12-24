@@ -52,6 +52,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 Resumo do dia no topo | and, ios, web |  |  |  |  |  |
 | C01 Resumo do dia no topo | web | unitário (Vitest) | `codigo/apps/web-app/modules/home/tests/painel-dominio.test.ts` | Local (Vitest) | E2 | passou |
 | C01 Resumo do dia no topo | web | mockado (Testing Library, gateway simulado) | `codigo/apps/web-app/modules/home/tests/painel-tela.test.tsx` | Local (Vitest) | E2 | passou |
+| C01 Resumo do dia no topo | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/07-inicio/02-painel-da-familia.spec.mjs` | dev | E3 | passou |
 | C01 Resumo do dia no topo | ali | unitário (Vitest, HTTP em memória) | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ini-painel.test.ts` | Local (Vitest) | E1 | passou |
 | C02 Acima da meta | and, ios, web |  |  |  |  |  |
 | C02 Acima da meta | web | unitário (Vitest) | `codigo/apps/web-app/modules/home/tests/painel-dominio.test.ts` | Local (Vitest) | E2 | passou |
@@ -67,6 +68,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C04 Sem meta | ali | unitário (Vitest, HTTP em memória) | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ini-painel.test.ts` | Local (Vitest) | E1 | passou |
 | C05 Tocar abre o diário | and, ios, web |  |  |  |  |  |
 | C05 Tocar abre o diário | web | mockado (Testing Library, gateway simulado) | `codigo/apps/web-app/modules/home/tests/painel-tela.test.tsx` | Local (Vitest) | E2 | passou |
+| C05 Tocar abre o diário | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/07-inicio/02-painel-da-familia.spec.mjs` | dev | E3 | passou |
 | C05 Tocar abre o diário | ali | — | N/A — acontece no app | — | — | — |
 
 ## 2. Execuções
@@ -77,6 +79,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|
 | E1 | 2026-12-23 | `0fdeec02c` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#442; `servico-alimentacao`: query-side 175 testes |
 | E2 | 2026-12-23 | `04e9ebdfb` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#468; anexos em `06-qualidade/auditorias-de-desenvolvimento/07-inicio/_local/` |
+| E3 | 2026-12-24 | `61a15bdfd` | dev | passou | PR titsch-guilherme/my-family-pal#PRWEB2; jornada web 07/02 no app publicado (`457d83783`, com o deploy de `12901306e` em curso) |
 
 ## 3. RNF verificados junto
 

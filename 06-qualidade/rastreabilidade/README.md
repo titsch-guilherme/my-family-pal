@@ -58,7 +58,7 @@ Sem contrato: a navegação é só de cliente. Tela: componentes e telas de `05-
 | RF-APP-DADOS-003 | Sem conexão, a tela continua legível | apps | — | RNF-DISP-007 | ADR-0042 | n/p | AUT 11/11 ⚠ revalidar (3) ([registro](../validacoes/00-compartilhado/dados-e-conexao/RF-APP-DADOS-003.md)) |
 | RF-APP-DADOS-004 | Sem conexão, ações da família ficam indisponíveis | apps | — | RNF-DISP-007 | ADR-0042 | n/p | AUT 15/15 ⚠ revalidar (3) ([registro](../validacoes/00-compartilhado/dados-e-conexao/RF-APP-DADOS-004.md)) |
 | RF-APP-DADOS-005 | Preferências e trabalho em andamento entram na fila | apps | — | RNF-DISP-007 | ADR-0042, ADR-0038 | n/p | EA 12/12 ⚠ revalidar (3) ([registro](../validacoes/00-compartilhado/dados-e-conexao/RF-APP-DADOS-005.md)) |
-| RF-APP-DADOS-006 | Voltar de uma criação atualiza a tela de origem | apps | — | RNF-DISP-007 | ADR-0042 | Telas com dados dos módulos 01, 03 e 07 | EA 29/29 ⚠ revalidar (3) ([registro](../validacoes/00-compartilhado/dados-e-conexao/RF-APP-DADOS-006.md)) |
+| RF-APP-DADOS-006 | Voltar de uma criação atualiza a tela de origem | apps | — | RNF-DISP-007 | ADR-0042 | Telas com dados dos módulos 01, 03 e 07 | EA 30/30 ⚠ revalidar (3) ([registro](../validacoes/00-compartilhado/dados-e-conexao/RF-APP-DADOS-006.md)) |
 | RF-APP-TELA-001 | Teclado aberto: campo e ação principal visíveis | apps | — | RNF-USAB-013, RNF-USAB-005 | ADR-0026 | TecladoEFolhas | EA 18/20 ([registro](../validacoes/00-compartilhado/teclado-e-folhas/RF-APP-TELA-001.md)) |
 | RF-APP-TELA-002 | Folha que fecha ao arrastar e acompanha o teclado | apps | — | RNF-USAB-013, RNF-USAB-006 | ADR-0026 | TecladoEFolhas | EA 37/37 ([registro](../validacoes/00-compartilhado/teclado-e-folhas/RF-APP-TELA-002.md)) |
 
@@ -650,8 +650,8 @@ O Início não tem contrato próprio: cada cartão usa as consultas do módulo d
 |---|---|---|---|---|---|---|---|
 | RF-INI-PASSOS-001 | Sugerir os primeiros passos | apps | QRY-GetMyContext, QRY-ListFamilyMembers, QRY-SearchRecipes, QRY-ListWorkouts, QRY-ListConversations | RNF-USAB-010 | ADR-0042 | Inicio `inicio`, `familiaNova` | EA 10/10 ([registro](../validacoes/07-inicio/primeiros-passos/RF-INI-PASSOS-001.md)) |
 | RF-INI-PASSOS-002 | Passo feito some da lista | apps | QRY-ListFamilyMembers, QRY-SearchRecipes, QRY-ListWorkouts, QRY-ListConversations | RNF-USAB-010 | ADR-0042 | Inicio `passoFeito` | EA 10/10 ([registro](../validacoes/07-inicio/primeiros-passos/RF-INI-PASSOS-002.md)) |
-| RF-INI-PASSOS-003 | Dispensar os primeiros passos | apps | CMD-UpdateMyPreferences, QRY-GetMyPreferences | RNF-USAB-010 | ADR-0042, ADR-0070 | Inicio `familiaNova` | EA 7/7 ([registro](../validacoes/07-inicio/primeiros-passos/RF-INI-PASSOS-003.md)) |
-| RF-INI-PASSOS-004 | Guia por módulo no Início | apps | QRY-ListFamilyMembers, QRY-ListConversations, QRY-GetHomeNutritionSummary, QRY-GetHomeHealthSummary | RNF-USAB-010 | ADR-0042 | InicioPainel `vazio`, `guiaAlimentacao`, `guiaSaude` | EA 22/28 ([registro](../validacoes/07-inicio/primeiros-passos/RF-INI-PASSOS-004.md)) |
+| RF-INI-PASSOS-003 | Dispensar os primeiros passos | apps | CMD-UpdateMyPreferences, QRY-GetMyPreferences | RNF-USAB-010 | ADR-0042, ADR-0070 | Inicio `familiaNova` | EA 9/9 ([registro](../validacoes/07-inicio/primeiros-passos/RF-INI-PASSOS-003.md)) |
+| RF-INI-PASSOS-004 | Guia por módulo no Início | apps | QRY-ListFamilyMembers, QRY-ListConversations, QRY-GetHomeNutritionSummary, QRY-GetHomeHealthSummary | RNF-USAB-010 | ADR-0042 | InicioPainel `vazio`, `guiaAlimentacao`, `guiaSaude` | EA 23/29 ([registro](../validacoes/07-inicio/primeiros-passos/RF-INI-PASSOS-004.md)) |
 
 #### Painel da família (`painel-da-familia`)
 
@@ -659,29 +659,29 @@ Proposta da rodada r09 do 07 (INI-01 e INI-02). O painel lê duas consultas agre
 
 | RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
 |---|---|---|---|---|---|---|---|
-| RF-INI-PAINEL-001 | Painel em três formatos | apps | — | RNF-USAB-010 | ADR-0042 | InicioPainel `andamento` (`?size=`) | EA 5/9 ([registro](../validacoes/07-inicio/painel-da-familia/RF-INI-PAINEL-001.md)) |
-| RF-INI-PAINEL-002 | Diário da família | apps | QRY-GetHomeNutritionSummary, QRY-ListFamilyMembers | RNF-USAB-010 | ADR-0042 | InicioPainel `vazio`, `andamento`, `feito` | EA 9/13 ([registro](../validacoes/07-inicio/painel-da-familia/RF-INI-PAINEL-002.md)) |
-| RF-INI-PAINEL-003 | Cardápio de hoje | apps | QRY-GetWeeklyMenu | RNF-USAB-010 | ADR-0042 | InicioPainel `vazio`, `andamento` | EA 6/9 ([registro](../validacoes/07-inicio/painel-da-familia/RF-INI-PAINEL-003.md)) |
-| RF-INI-PAINEL-004 | Treino de hoje | apps | QRY-GetHomeHealthSummary, QRY-GetActiveWorkoutSession, QRY-ListFamilyMembers | RNF-USAB-010 | ADR-0042 | InicioPainel `andamento`, `treinoEmAndamento`, `feito` | EA 15/21 ([registro](../validacoes/07-inicio/painel-da-familia/RF-INI-PAINEL-004.md)) |
-| RF-INI-PAINEL-005 | Semana de treinos | apps | QRY-GetHomeHealthSummary, QRY-ListFamilyMembers | RNF-USAB-010 | ADR-0042 | InicioPainel `andamento`, `guiaSaude` | EA 5/8 ([registro](../validacoes/07-inicio/painel-da-familia/RF-INI-PAINEL-005.md)) |
-| RF-INI-PAINEL-006 | Objetivos | apps | QRY-GetHomeHealthSummary, QRY-ListFamilyMembers | RNF-USAB-010 | ADR-0042 | InicioPainel `vazio`, `andamento` | EA 9/12 ([registro](../validacoes/07-inicio/painel-da-familia/RF-INI-PAINEL-006.md)) |
-| RF-INI-PAINEL-007 | Dia completo | apps | QRY-GetHomeNutritionSummary, QRY-GetHomeHealthSummary | RNF-USAB-010 | ADR-0042 | InicioPainel `andamento`, `feito`, `erroSaude` | EA 18/24 ([registro](../validacoes/07-inicio/painel-da-familia/RF-INI-PAINEL-007.md)) |
-| RF-INI-PAINEL-008 | Sequência | apps | QRY-GetHomeNutritionSummary, QRY-GetHomeHealthSummary, QRY-GetMyPreferences, CMD-UpdateMyPreferences | RNF-USAB-010 | ADR-0042 | InicioPainel `andamento`, `feito`, `sequenciaZerada`, `erroSaude` | EA 33/41 ([registro](../validacoes/07-inicio/painel-da-familia/RF-INI-PAINEL-008.md)) |
-| RF-INI-PAINEL-009 | Estados vazio, em andamento e feito | apps | — | RNF-USAB-010 | ADR-0042 | InicioPainel `vazio`, `andamento`, `feito` | EA 6/9 ([registro](../validacoes/07-inicio/painel-da-familia/RF-INI-PAINEL-009.md)) |
-| RF-INI-PAINEL-010 | Todos os membros visíveis | apps | QRY-ListFamilyMembers | RNF-USAB-010 | ADR-0042 | InicioPainel `andamento` | EA 11/14 ([registro](../validacoes/07-inicio/painel-da-familia/RF-INI-PAINEL-010.md)) |
-| RF-INI-PAINEL-011 | Resumo do dia de quem está usando | apps | QRY-GetHomeNutritionSummary | RNF-USAB-010 | ADR-0042 | InicioPainel `andamento`, `acimaDaMeta` | EA 14/19 ([registro](../validacoes/07-inicio/painel-da-familia/RF-INI-PAINEL-011.md)) |
-| RF-INI-PAINEL-012 | Widget Cardápio da semana | apps | QRY-GetWeeklyMenu, QRY-GetHomeNutritionSummary | RNF-USAB-010 | ADR-0042 | InicioPainel `vazio`, `andamento` | EA 14/19 ([registro](../validacoes/07-inicio/painel-da-familia/RF-INI-PAINEL-012.md)) |
+| RF-INI-PAINEL-001 | Painel em três formatos | apps | — | RNF-USAB-010 | ADR-0042 | InicioPainel `andamento` (`?size=`) | EA 6/10 ([registro](../validacoes/07-inicio/painel-da-familia/RF-INI-PAINEL-001.md)) |
+| RF-INI-PAINEL-002 | Diário da família | apps | QRY-GetHomeNutritionSummary, QRY-ListFamilyMembers | RNF-USAB-010 | ADR-0042 | InicioPainel `vazio`, `andamento`, `feito` | EA 11/15 ([registro](../validacoes/07-inicio/painel-da-familia/RF-INI-PAINEL-002.md)) |
+| RF-INI-PAINEL-003 | Cardápio de hoje | apps | QRY-GetWeeklyMenu | RNF-USAB-010 | ADR-0042 | InicioPainel `vazio`, `andamento` | EA 8/11 ([registro](../validacoes/07-inicio/painel-da-familia/RF-INI-PAINEL-003.md)) |
+| RF-INI-PAINEL-004 | Treino de hoje | apps | QRY-GetHomeHealthSummary, QRY-GetActiveWorkoutSession, QRY-ListFamilyMembers | RNF-USAB-010 | ADR-0042 | InicioPainel `andamento`, `treinoEmAndamento`, `feito` | EA 17/23 ([registro](../validacoes/07-inicio/painel-da-familia/RF-INI-PAINEL-004.md)) |
+| RF-INI-PAINEL-005 | Semana de treinos | apps | QRY-GetHomeHealthSummary, QRY-ListFamilyMembers | RNF-USAB-010 | ADR-0042 | InicioPainel `andamento`, `guiaSaude` | EA 7/10 ([registro](../validacoes/07-inicio/painel-da-familia/RF-INI-PAINEL-005.md)) |
+| RF-INI-PAINEL-006 | Objetivos | apps | QRY-GetHomeHealthSummary, QRY-ListFamilyMembers | RNF-USAB-010 | ADR-0042 | InicioPainel `vazio`, `andamento` | EA 10/13 ([registro](../validacoes/07-inicio/painel-da-familia/RF-INI-PAINEL-006.md)) |
+| RF-INI-PAINEL-007 | Dia completo | apps | QRY-GetHomeNutritionSummary, QRY-GetHomeHealthSummary | RNF-USAB-010 | ADR-0042 | InicioPainel `andamento`, `feito`, `erroSaude` | EA 19/25 ([registro](../validacoes/07-inicio/painel-da-familia/RF-INI-PAINEL-007.md)) |
+| RF-INI-PAINEL-008 | Sequência | apps | QRY-GetHomeNutritionSummary, QRY-GetHomeHealthSummary, QRY-GetMyPreferences, CMD-UpdateMyPreferences | RNF-USAB-010 | ADR-0042 | InicioPainel `andamento`, `feito`, `sequenciaZerada`, `erroSaude` | EA 34/42 ([registro](../validacoes/07-inicio/painel-da-familia/RF-INI-PAINEL-008.md)) |
+| RF-INI-PAINEL-009 | Estados vazio, em andamento e feito | apps | — | RNF-USAB-010 | ADR-0042 | InicioPainel `vazio`, `andamento`, `feito` | EA 7/10 ([registro](../validacoes/07-inicio/painel-da-familia/RF-INI-PAINEL-009.md)) |
+| RF-INI-PAINEL-010 | Todos os membros visíveis | apps | QRY-ListFamilyMembers | RNF-USAB-010 | ADR-0042 | InicioPainel `andamento` | EA 12/15 ([registro](../validacoes/07-inicio/painel-da-familia/RF-INI-PAINEL-010.md)) |
+| RF-INI-PAINEL-011 | Resumo do dia de quem está usando | apps | QRY-GetHomeNutritionSummary | RNF-USAB-010 | ADR-0042 | InicioPainel `andamento`, `acimaDaMeta` | EA 16/21 ([registro](../validacoes/07-inicio/painel-da-familia/RF-INI-PAINEL-011.md)) |
+| RF-INI-PAINEL-012 | Widget Cardápio da semana | apps | QRY-GetWeeklyMenu, QRY-GetHomeNutritionSummary | RNF-USAB-010 | ADR-0042 | InicioPainel `vazio`, `andamento` | EA 16/21 ([registro](../validacoes/07-inicio/painel-da-familia/RF-INI-PAINEL-012.md)) |
 
 #### Resumo do dia (`resumo-do-dia`)
 
 | RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
 |---|---|---|---|---|---|---|---|
-| RF-INI-RESUMO-001 | Saudação com o nome e a data | apps | QRY-GetMyContext | RNF-I18N-010 | ADR-0042, ADR-0015 | Inicio `inicio` | EA 32/32 ([registro](../validacoes/07-inicio/resumo-do-dia/RF-INI-RESUMO-001.md)) |
-| RF-INI-RESUMO-002 | Pilha de avisos que pedem ação | apps | QRY-ListPendingInvites, QRY-GetWeeklyMenu, CMD-UpdateMyPreferences, QRY-GetMyPreferences | RNF-USAB-011 | ADR-0042, ADR-0070 | Inicio `inicio`, `avisoDispensado`, `nadaPendente` | EA 29/29 ([registro](../validacoes/07-inicio/resumo-do-dia/RF-INI-RESUMO-002.md)) |
+| RF-INI-RESUMO-001 | Saudação com o nome e a data | apps | QRY-GetMyContext | RNF-I18N-010 | ADR-0042, ADR-0015 | Inicio `inicio` | EA 34/34 ([registro](../validacoes/07-inicio/resumo-do-dia/RF-INI-RESUMO-001.md)) |
+| RF-INI-RESUMO-002 | Pilha de avisos que pedem ação | apps | QRY-ListPendingInvites, QRY-GetWeeklyMenu, CMD-UpdateMyPreferences, QRY-GetMyPreferences | RNF-USAB-011 | ADR-0042, ADR-0070 | Inicio `inicio`, `avisoDispensado`, `nadaPendente` | EA 31/31 ([registro](../validacoes/07-inicio/resumo-do-dia/RF-INI-RESUMO-002.md)) |
 | RF-INI-RESUMO-003 | Próxima refeição da família | apps | QRY-GetWeeklyMenu | RNF-DESEMP-001 | ADR-0042 | Inicio `inicio`, `lancheDaNoite` | EA 27/27 ([registro](../validacoes/07-inicio/resumo-do-dia/RF-INI-RESUMO-003.md)) |
 | RF-INI-RESUMO-004 | Próximo treino de quem está usando | apps | QRY-GetWorkoutPlan | RNF-DESEMP-001 | ADR-0042 | Inicio `inicio`, `erroTreino` | EA 11/11 ([registro](../validacoes/07-inicio/resumo-do-dia/RF-INI-RESUMO-004.md)) |
 | RF-INI-RESUMO-005 | Atalho para o assistente | apps | — | RNF-USAB-012 | n/a (decidido em 2026-12-11, _ligacoes-adr r01) | Inicio `inicio` | EA 3/3 ([registro](../validacoes/07-inicio/resumo-do-dia/RF-INI-RESUMO-005.md)) |
-| RF-INI-RESUMO-006 | Sem módulos "em breve" no app | apps | — | — | n/a (decidido em 2026-12-11, _ligacoes-adr r01) | Inicio `inicio` | EA 5/5 ([registro](../validacoes/07-inicio/resumo-do-dia/RF-INI-RESUMO-006.md)) |
+| RF-INI-RESUMO-006 | Sem módulos "em breve" no app | apps | — | — | n/a (decidido em 2026-12-11, _ligacoes-adr r01) | Inicio `inicio` | EA 6/6 ([registro](../validacoes/07-inicio/resumo-do-dia/RF-INI-RESUMO-006.md)) |
 | RF-INI-RESUMO-007 | Carregamento, erro e sem conexão | apps | — | RNF-USAB-011, RNF-DISP-007 | ADR-0042 | Inicio `carregando`, `erroTreino`, `semConexao`, `acaoSemConexao` | EA 13/13 ([registro](../validacoes/07-inicio/resumo-do-dia/RF-INI-RESUMO-007.md)) |
 | RF-INI-RESUMO-008 | Layout por tamanho de tela | apps | — | RNF-USAB-007, RNF-COMPAT-004 | ADR-0028 | Inicio `inicio` (`?size=`) | EA 4/4 ([registro](../validacoes/07-inicio/resumo-do-dia/RF-INI-RESUMO-008.md)) |
 
@@ -689,9 +689,9 @@ Proposta da rodada r09 do 07 (INI-01 e INI-02). O painel lê duas consultas agre
 
 | RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
 |---|---|---|---|---|---|---|---|
-| RF-INI-ATALHO-001 | Atalhos no Início | apps | QRY-GetMyPreferences | RNF-USAB-010 | ADR-0042, ADR-0070 | Inicio `comAtalhos` | EA 9/9 ([registro](../validacoes/07-inicio/atalhos/RF-INI-ATALHO-001.md)) |
+| RF-INI-ATALHO-001 | Atalhos no Início | apps | QRY-GetMyPreferences | RNF-USAB-010 | ADR-0042, ADR-0070 | Inicio `comAtalhos` | EA 10/10 ([registro](../validacoes/07-inicio/atalhos/RF-INI-ATALHO-001.md)) |
 | RF-INI-ATALHO-002 | Escolher os atalhos junto com a navegação | apps | CMD-UpdateMyPreferences, QRY-GetMyPreferences | RNF-USAB-010 | ADR-0042, ADR-0070 | NavegacaoPrincipal `personalizarAtalhos`, `atalhosLimite` | EA 8/8 ([registro](../validacoes/07-inicio/atalhos/RF-INI-ATALHO-002.md)) |
-| RF-INI-ATALHO-003 | Atalhos padrão | apps | CMD-UpdateMyPreferences, QRY-GetMyPreferences | RNF-USAB-010 | ADR-0042, ADR-0070 | Inicio `inicio`; NavegacaoPrincipal `personalizarAtalhos` | EA 8/8 ([registro](../validacoes/07-inicio/atalhos/RF-INI-ATALHO-003.md)) |
+| RF-INI-ATALHO-003 | Atalhos padrão | apps | CMD-UpdateMyPreferences, QRY-GetMyPreferences | RNF-USAB-010 | ADR-0042, ADR-0070 | Inicio `inicio`; NavegacaoPrincipal `personalizarAtalhos` | EA 9/9 ([registro](../validacoes/07-inicio/atalhos/RF-INI-ATALHO-003.md)) |
 
 ## 2. RNF de sistema → forma de verificação → ferramenta/pipeline
 
