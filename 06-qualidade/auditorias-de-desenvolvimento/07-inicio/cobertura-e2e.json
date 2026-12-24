@@ -1094,8 +1094,8 @@
       "cenario": "C01",
       "titulo": "Abrir o assistente pelo Início",
       "plataforma": "web",
-      "situacao": "coberto",
-      "jornada": "01-inicio-do-adulto"
+      "situacao": "a-cobrir",
+      "nota": "O campo do Início abre o Assistente, mas o foco não vai para o campo de mensagem (DIV-1651)."
     },
     {
       "rf": "RF-INI-RESUMO-006",

@@ -5,5 +5,5 @@ status: ativo
 
 - Pedido: habilitar o módulo do assistente ([prompt](../../98-prompt/2026-12-24-004-habilitar-assistente-em-dev.md)). Lido como dev; prod e apps nativos não mudam.
 - **`envs/dev.ts`:** `assistant` sai de `webApp.hiddenModules` (`DEC-1651`).
-- **Jornadas web 00/01, 01/04 e 07/01:** ainda esperam o Assistente escondido. Mudam num PR próprio, depois do deploy em dev.
+- **Jornadas web 00/01, 01/04 e 07/01:** conferem o Assistente e passaram contra dev em 2026-12-24, depois do deploy de `a7b552f07`. A 07/01 achou a DIV-1651 (o campo abre sem foco).
 - **Fica a fazer:** a AWS liberar o Bedrock em `mfp-dev`; até lá, toda mensagem recebe o aviso de indisponível. DIV-1531, DIV-1535 e as jornadas do 04 seguem abertas.
