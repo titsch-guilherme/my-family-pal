@@ -10,7 +10,7 @@ atualizado: 2026-12-24
 
 Índice **gerado** por `validacao.py indice` (não edite à mão). Um registro por RF, na pasta da capacidade. Formato e processo: [`06-qualidade/validacoes`](../README.md).
 
-Registros: 73 de 79 RFs; a revalidar: 1.
+Registros: 73 de 79 RFs; a revalidar: 0.
 
 ### `cardapio-semanal`
 
@@ -52,7 +52,7 @@ Registros: 73 de 79 RFs; a revalidar: 1.
 | RF-ALI-ALIMENTO-016 | Cadastrar alimento com os valores de uma porção do rótulo | em andamento | 12/12 | E2 2026-12-13 `f9f47d5` Local (JVM, Gradle): passou | [RF-ALI-ALIMENTO-016.md](catalogo-de-alimentos/RF-ALI-ALIMENTO-016.md) |
 | RF-ALI-ALIMENTO-017 | Gerar o catálogo inicial de alimentos e aplicá-lo no deploy | em andamento | 7/7 | E5 2026-12-15 `7264bfb` prod: passou | [RF-ALI-ALIMENTO-017.md](catalogo-de-alimentos/RF-ALI-ALIMENTO-017.md) |
 | RF-ALI-ALIMENTO-018 | Cadastrar alimento composto | não iniciado | — | — | — |
-| RF-ALI-ALIMENTO-019 | Refeições em que o alimento entra no cardápio | em andamento ⚠ revalidar (1 artefato(s)) | 14/14 | E3 2026-12-23 `ee50310` Local (Vitest): passou | [RF-ALI-ALIMENTO-019.md](catalogo-de-alimentos/RF-ALI-ALIMENTO-019.md) |
+| RF-ALI-ALIMENTO-019 | Refeições em que o alimento entra no cardápio | em andamento | 14/14 | E4 2026-12-24 `82f57fe` Local (Vitest): passou | [RF-ALI-ALIMENTO-019.md](catalogo-de-alimentos/RF-ALI-ALIMENTO-019.md) |
 
 ### `catalogo-de-receitas`
 
