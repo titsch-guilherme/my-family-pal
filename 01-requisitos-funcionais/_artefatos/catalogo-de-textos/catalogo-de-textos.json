@@ -30725,6 +30725,30 @@
         "web:tasks"
       ]
     },
+    "taskBox.everyYear": {
+      "en-US": "every year",
+      "pt-BR": "todo ano",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "taskBox.everyNYears": {
+      "en-US": "every {n} years",
+      "pt-BR": "a cada {n} anos",
+      "parametros": [
+        "n:number"
+      ],
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "taskBox.full": {
+      "en-US": "The box already has 100 templates. Delete one to save another.",
+      "pt-BR": "A caixa já tem 100 modelos. Exclua um para guardar outro.",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
     "taskBox.optionsOf": {
       "en-US": "Options for {title}",
       "pt-BR": "Opções de {title}",
