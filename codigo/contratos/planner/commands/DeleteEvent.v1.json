@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/planner/commands/DeleteEvent.v1.json",
+  "title": "DeleteEvent",
+  "description": "Exclui um evento da família: só este, este e os próximos ou todos.",
+  "x-contract": {
+    "id": "CMD-DeleteEvent",
+    "service": "planner",
+    "route": "POST /api/planner/v1/commands/DeleteEvent",
+    "authorization": "adulto da família",
+    "events": [
+      "EVT-CalendarEventDeleted",
+      "EVT-ReminderCancelled"
+    ],
+    "aggregateId": "eventId",
+    "requirements": [
+      "RF-TAR-CALENDARIO-003"
+    ]
+  },
+  "x-assistant": {
+    "exposed": true,
+    "tool": "delete_event",
+    "confirmation": "simple",
+    "description": "Exclui um evento da família: só este, este e os próximos ou todos."
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "familyId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "eventId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "occurrenceDate": {
+      "type": "string",
+      "format": "date",
+      "description": "Data original da ocorrência."
+    },
+    "scope": {
+      "type": "string",
+      "enum": [
+        "this",
+        "thisAndFollowing",
+        "all"
+      ],
+      "description": "Só este, este e os próximos ou todos. Evento que não se repete usa `all`."
+    }
+  },
+  "required": [
+    "familyId",
+    "eventId",
+    "scope"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "scope": {
+            "enum": [
+              "this",
+              "thisAndFollowing"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "occurrenceDate"
+        ]
+      }
+    }
+  ]
+}

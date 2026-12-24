@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/planner/events/TaskOccurrenceSkipped.v1.json",
+  "title": "TaskOccurrenceSkipped",
+  "description": "Ocorrência pulada. Schema do campo `data` do envelope.",
+  "x-contract": {
+    "id": "EVT-TaskOccurrenceSkipped",
+    "service": "planner",
+    "type": "mfp.planner.TaskOccurrenceSkipped.v1",
+    "envelope": "CloudEvents 1.0 (03-arquitetura/01-sistema/03-cqrs-e-eventos, seção 4)",
+    "consumers": [
+      "projeções"
+    ],
+    "requirements": [
+      "RF-TAR-QUADRO-006"
+    ]
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "occurrenceKey": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200,
+      "description": "Chave opaca da ocorrência, como veio na leitura (ADR-0087)."
+    }
+  },
+  "required": [
+    "occurrenceKey"
+  ]
+}

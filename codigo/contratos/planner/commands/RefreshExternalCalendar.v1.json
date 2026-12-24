@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/planner/commands/RefreshExternalCalendar.v1.json",
+  "title": "RefreshExternalCalendar",
+  "description": "Pede a atualização das agendas conectadas, no máximo uma vez por minuto. Responde `accepted`: a atualização chega depois.",
+  "x-contract": {
+    "id": "CMD-RefreshExternalCalendar",
+    "service": "planner",
+    "route": "POST /api/planner/v1/commands/RefreshExternalCalendar",
+    "authorization": "adulto da família",
+    "events": [
+      "EVT-ExternalCalendarSynced"
+    ],
+    "requirements": [
+      "RF-TAR-AGENDA-004"
+    ]
+  },
+  "x-assistant": {
+    "exposed": false,
+    "tool": null,
+    "confirmation": "none",
+    "description": "Pede a atualização das agendas conectadas, no máximo uma vez por minuto. Responde `accepted`: a atualização chega depois."
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "familyId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "calendarId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Sem o campo, todas as da família."
+    }
+  },
+  "required": [
+    "familyId"
+  ]
+}

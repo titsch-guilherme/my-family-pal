@@ -176,7 +176,7 @@ Dependentes: a LGPD (art. 14) exige tratamento no melhor interesse da criança/a
 | Eventos no outbox | 90 dias | TTL DynamoDB |
 | Arquivo de eventos (EventBridge Archive) | 30 dias | Retenção do archive |
 | Conversas do assistente | 90 dias (padrão proposto em `RNF-PRIV-007`), ou menos se o usuário apagar | TTL + exclusão sob demanda |
-| Marcações de tarefas (proposto, TAR-P-17) | 12 meses; séries e eventos até serem excluídos | TTL DynamoDB |
+| Marcações de tarefas (TAR-P-17) | 12 meses; séries e eventos até serem excluídos | TTL DynamoDB |
 | Eventos de agendas conectadas (proposto) | Janela de 1 mês atrás a 12 à frente; apagados em até 24 h após desconectar (`RNF-PRIV-018`) | Sincronização e exclusão sob demanda |
 | Registros de envio de lembrete (proposto) | 30 dias | TTL DynamoDB |
 | Auditoria do assistente e de admin | 1 ano (proposta, como no ADR-0014; o `RNF-PRIV-007` ainda diz "conforme obrigação legal, a definir" — pergunta PQ-052) (sem conteúdo sensível, só metadados) | TTL; cópia em `mfp-security` se exigido |

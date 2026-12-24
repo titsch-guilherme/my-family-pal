@@ -3,7 +3,7 @@ id: ARQ-CATALOGO-SAUDE
 status: proposto
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios, 01-requisitos-funcionais/04-assistente-ia/capacidades/catalogo-de-ferramentas, 01-requisitos-funcionais/_artefatos/catalogo-de-exercicios, 01-requisitos-funcionais/_artefatos/catalogo-de-medidas, 05-design/telas/saude-e-exercicios.md, 03-arquitetura/01-sistema/03-cqrs-e-eventos, ADR-0038, ADR-0039, ADR-0040]
 afeta: [servico-saude, api-agente, web-app, app-android, app-ios]
-atualizado: 2026-12-13
+atualizado: 2026-12-23
 ---
 
 # Catálogo — `servico-saude`
@@ -49,6 +49,7 @@ Schemas executáveis (JSON Schema 2020-12): [`codigo/contratos/health/`](../../.
 | `CMD-ArchiveWorkoutPlan` | self; outro adulto da família (RN-SAU-TREINO-002, sem delegação); guardian (dependente); dependent com conta (o próprio) | `planId` | `EVT-WorkoutPlanArchived` | `archive_workout_plan` | simples | RF-SAU-TREINO-018 |
 | `CMD-ChooseWorkoutPlan` | self; outro adulto da família (RN-SAU-TREINO-002, sem delegação); guardian (dependente); dependent com conta (o próprio); o plano de outro membro também exige poder ver esse membro (RN-SAU-TREINO-016) | `memberId`, `planId` | `EVT-WorkoutPlanSet` ou `EVT-WorkoutCopied`, `EVT-WorkoutCreated` | `choose_workout_plan` | simples | RF-SAU-TREINO-018 |
 | `CMD-DeleteWorkoutPlan` | self; outro adulto da família (RN-SAU-TREINO-002, sem delegação); guardian (dependente); dependent com conta (o próprio) | `planId` (só plano guardado; ativo → 409 `plan-active`) | `EVT-WorkoutPlanDeleted` | `delete_workout_plan` | simples | RF-SAU-TREINO-018 |
+| `CMD-SetTrainingDefaults` | self; guardian (dependente, com ou sem conta). Outro adulto e o dependente com conta só leem (RN-SAU-TREINO-019) | `memberId`, `sets`, `reps`, `durationSeconds`, `restSeconds` (os quatro, sempre juntos) | `EVT-TrainingDefaultsSet` | `set_training_defaults` | nenhuma | RF-SAU-TREINO-019 |
 | `CMD-LogWorkoutSession` | self; outro adulto da família (RN-SAU-TREINO-002, sem delegação); guardian (dependente); dependent com conta (o próprio) | `memberId`, `sessionId`, `workoutId`, `performedAt`, `durationMinutes?`, `exercises?`, `note?` | `EVT-WorkoutSessionCompleted` | `log_workout_session` | nenhuma | RF-SAU-TREINO-007 |
 | `CMD-UpdateWorkoutSession` | self; outro adulto da família; guardian (dependente). Dependente com conta corrige as próprias | `sessionId`, `performedAt?`, `durationMinutes?`, `exercises?`, `note?` | `EVT-WorkoutSessionUpdated` | não exposto | nenhuma | RF-SAU-TREINO-007, RF-SAU-EXERCICIO-006 |
 | `CMD-DeleteWorkoutSession` | self; outro adulto da família; guardian (dependente). Dependente não exclui sessões salvas (RN-SAU-EXECUCAO-011) | `sessionId` | `EVT-WorkoutSessionDeleted` | não exposto | simples | RF-SAU-TREINO-007, RF-SAU-EXERCICIO-006 |
@@ -79,6 +80,7 @@ Schemas executáveis (JSON Schema 2020-12): [`codigo/contratos/health/`](../../.
 | `QRY-GetWorkout` | self; outro adulto da família (RN-SAU-TREINO-002, sem delegação); guardian (dependente); dependent com conta (o próprio) | Treino com exercícios, séries, alvos, descansos e supersets. | `get_workout` | RF-SAU-TREINO-002, RF-SAU-TREINO-011, RF-SAU-TREINO-015 |
 | `QRY-GetWorkoutPlan` | self; outro adulto da família (RN-SAU-TREINO-002, sem delegação); guardian (dependente); dependent com conta (o próprio) | Plano ativo do membro, com o próximo treino; e os planos inativos. | `get_workout_plan` | RF-SAU-TREINO-006, RF-SAU-TREINO-010 |
 | `QRY-ListWorkoutPlans` | self; outro adulto da família (RN-SAU-TREINO-002, sem delegação); guardian (dependente); dependent com conta (o próprio); os planos guardados listados são só os dos membros que quem pergunta pode ver | Plano ativo do membro, planos guardados da família (dono e resumo: dias, treinos, folgas) e treinos livres do membro. | `list_workout_plans` | RF-SAU-TREINO-018 |
+| `QRY-GetTrainingDefaults` | self; outro adulto da família (RN-SAU-TREINO-002, sem delegação); guardian (dependente); dependent com conta (o próprio) | Padrões de série do membro: `sets`, `reps`, `durationSeconds`, `restSeconds` e `updatedAt` (`null` quando valem os do app: 3 × 12, 60 s e 90 s de descanso). | `get_training_defaults` | RF-SAU-TREINO-019 |
 | `QRY-SearchExercises` | qualquer membro da família | Busca na biblioteca (base e personalizados da família) por nome e sinônimos, com filtros. | `search_exercises` | RF-SAU-EXERCICIO-001, RF-SAU-TREINO-014 |
 | `QRY-GetExercise` | qualquer membro da família | Exercício com músculos, equipamento, tipo de registro e passos. | `get_exercise` | RF-SAU-EXERCICIO-002 |
 | `QRY-GetExerciseHistory` | self; outro adulto da família (RN-SAU-TREINO-002, sem delegação); guardian (dependente); dependent com conta (o próprio) | Sessões do exercício para o membro, com 1RM estimado e volume; inclui a nota da última vez. | `get_exercise_history` | RF-SAU-EXERCICIO-005, RF-SAU-EXECUCAO-009 |
@@ -102,6 +104,7 @@ Schemas executáveis (JSON Schema 2020-12): [`codigo/contratos/health/`](../../.
 | `EVT-WorkoutPlanSet` | Plano criado, alterado ou reativado (passa a ser o ativo). | `planId`, `memberId`, `model`, `deactivatedPlanId` | projeções |
 | `EVT-WorkoutPlanArchived` | Plano ativo guardado; os treinos dele ficam livres. | `planId`, `memberId` | projeções |
 | `EVT-WorkoutPlanDeleted` | Plano guardado excluído; os treinos dele ficam livres. | `planId`, `memberId` | projeções |
+| `EVT-TrainingDefaultsSet` | Padrões de série do membro alterados. | `memberId`, `updatedBy` | projeções |
 | `EVT-WorkoutCopied` | Treino ou plano copiado para outro membro. | `scope`, `sourceId`, `sourceMemberId`, `targetMemberId`, `createdIds` | projeções |
 | `EVT-WorkoutSessionCompleted` | Sessão salva (registro rápido ou execução guiada); faz o plano avançar e atualiza histórico e recordes. | `sessionId`, `memberId`, `workoutId`, `mode`, `performedAt`, `durationMinutes`, `setCount`, `recordedBy` | projeções (histórico, recordes, próximo treino) |
 | `EVT-WorkoutSessionUpdated` | Sessão salva corrigida. | `sessionId`, `memberId` | projeções (recordes recalculados) |

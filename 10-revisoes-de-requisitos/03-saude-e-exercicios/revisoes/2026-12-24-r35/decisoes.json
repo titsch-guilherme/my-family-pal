@@ -1,0 +1,165 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "03-saude-e-exercicios",
+  "rodada": "2026-12-24-r35",
+  "gerado_em": "2026-12-24T02:41:19",
+  "exportado_em": "2026-12-24T02:47:34Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Aprovação dada por escrito na thread do projeto em 2026-12-24 02:47 UTC (\"aprovado\"), sem exportação da página; arquivo montado pelo agente com os hashes da rodada.",
+  "itens": {
+    "MOD:03-saude-e-exercicios": {
+      "tipo": "MOD",
+      "id": "MOD-SAU",
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "803bcc1b7832d9b4"
+    },
+    "PQ:SAU-P-32": {
+      "tipo": "PQ",
+      "id": "SAU-P-32",
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "5805db8a3e7745e5"
+    },
+    "PQ:SAU-P-33": {
+      "tipo": "PQ",
+      "id": "SAU-P-33",
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "c2b38dc4c6523a62"
+    },
+    "PQ:SAU-P-34": {
+      "tipo": "PQ",
+      "id": "SAU-P-34",
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "331c3276a734c9c2"
+    },
+    "PQ:SAU-P-35": {
+      "tipo": "PQ",
+      "id": "SAU-P-35",
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "3a98dcaf84c81f8d"
+    },
+    "PQ:SAU-P-36": {
+      "tipo": "PQ",
+      "id": "SAU-P-36",
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "22b11e17f2c3c759"
+    },
+    "RF:RF-SAU-EXECUCAO-016": {
+      "tipo": "RF",
+      "id": "RF-SAU-EXECUCAO-016",
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "31c35843dd57fca0"
+    },
+    "CAP:execucao-de-treino": {
+      "tipo": "CAP",
+      "id": "CAP-SAU-EXECUCAO",
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "e9236cb7d9b7b641"
+    },
+    "RF:RF-SAU-EXERCICIO-002": {
+      "tipo": "RF",
+      "id": "RF-SAU-EXERCICIO-002",
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "a0828110329d5c99"
+    },
+    "RF:RF-SAU-EXERCICIO-003": {
+      "tipo": "RF",
+      "id": "RF-SAU-EXERCICIO-003",
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "79070c32a631fb4f"
+    },
+    "CAP:exercicios": {
+      "tipo": "CAP",
+      "id": "CAP-SAU-EXERCICIO",
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "6b6ab75174be76c6"
+    },
+    "RF:RF-SAU-TREINO-019": {
+      "tipo": "RF",
+      "id": "RF-SAU-TREINO-019",
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "66f8ee65bd121eb7"
+    },
+    "CAP:treinos": {
+      "tipo": "CAP",
+      "id": "CAP-SAU-TREINO",
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "b5b7f98fec8e7f4f"
+    },
+    "ART:catalogo-de-exercicios": {
+      "tipo": "ART",
+      "id": "ART-EXERCICIOS",
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "2fd4024d9ca8bd82"
+    },
+    "ART:catalogo-de-textos": {
+      "tipo": "ART",
+      "id": "ART-TEXTOS",
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "a114786942afec5e"
+    },
+    "CT:RF-SAU-EXECUCAO-016": {
+      "tipo": "CT",
+      "id": "RF-SAU-EXECUCAO-016 · casos de teste",
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "c5e54936d75d0484"
+    },
+    "CT:RF-SAU-EXERCICIO-002": {
+      "tipo": "CT",
+      "id": "RF-SAU-EXERCICIO-002 · casos de teste",
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "de7996e44910ae99"
+    },
+    "CT:RF-SAU-EXERCICIO-003": {
+      "tipo": "CT",
+      "id": "RF-SAU-EXERCICIO-003 · casos de teste",
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "76321c771b53f1b8"
+    },
+    "CT:RF-SAU-TREINO-019": {
+      "tipo": "CT",
+      "id": "RF-SAU-TREINO-019 · casos de teste",
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "7ad9835fcd9a4ab3"
+    },
+    "TELA:saude-e-exercicios/BibliotecaExercicios": {
+      "tipo": "TELA",
+      "id": "saude-e-exercicios/BibliotecaExercicios",
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "6ad25502223cb33e"
+    },
+    "TELA:saude-e-exercicios/ExecucaoTreino": {
+      "tipo": "TELA",
+      "id": "saude-e-exercicios/ExecucaoTreino",
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "940c530cc8097638"
+    },
+    "COMP:SetTimer": {
+      "tipo": "COMP",
+      "id": "SetTimer",
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "38c121f9bd4982bc"
+    }
+  }
+}

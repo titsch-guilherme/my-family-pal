@@ -180,7 +180,7 @@ Verificação: testes de contrato no CI comparam o schema novo com o publicado e
 | `servico-alimentacao` (slug `nutrition`) | [`catalogo-alimentacao.md`](catalogo-alimentacao.md) | **Proposto** (2026-12-12): 23 commands, 11 queries e 16 eventos para cardápio, receitas, alimentos, metas, diário e restrições; schemas em `codigo/contratos/nutrition`. Os RFs do módulo 02 seguem em rascunho |
 | API de gestão do backoffice (todos os serviços, mais o slug `backoffice`) | [`catalogo-administrativo.md`](catalogo-administrativo.md) | **Proposto** (2026-12-13): 45 commands, 34 queries e 8 eventos `Admin*` para os 57 RFs do módulo 05 (aprovado), schemas e tabelas gerados por `codigo/contratos/_ferramentas/admin_contracts.py` |
 | `servico-saude` | [`catalogo-saude-exercicios.md`](catalogo-saude-exercicios.md) | **Proposto** (2026-12-10): 24 commands, 12 queries e 21 eventos para os 47 RFs do módulo 03 (aprovado), com schemas em `codigo/contratos/health/`. Eventos de progresso sem valores de medidas no payload (por referência) |
-| `servico-tarefas-e-calendario` (slug `planner`) e `servico-notificacoes` (slug `notifications`) | [`catalogo-tarefas-e-calendario.md`](catalogo-tarefas-e-calendario.md) | **Proposto** (2026-12-24): 30 commands, 12 queries e 30 eventos para os 51 RFs do módulo 08; sem schemas até a aprovação dos requisitos |
+| `servico-tarefas-e-calendario` (slug `planner`) e `servico-notificacoes` (slug `notifications`) | [`catalogo-tarefas-e-calendario.md`](catalogo-tarefas-e-calendario.md) | **Proposto** (2026-12-24): 30 commands, 12 queries e 30 eventos para os 51 RFs do módulo 08; requisitos aprovados em 2026-12-24 e schemas em `codigo/contratos/planner` e `codigo/contratos/notifications` |
 
 ## Perguntas em aberto
 
