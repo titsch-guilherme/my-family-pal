@@ -1,0 +1,431 @@
+import { AnswerText } from '../domain/answer-text.ts';
+import type { ChoiceOption } from '../domain/choice.ts';
+import type { MessagePart, ViewCard } from '../domain/conversation.ts';
+import { entryOf, type ActionEntry } from '../domain/action-record.ts';
+import { MAX_CHANGES, MAX_DIRECT_CHANGES, UNDO_MS, type ActionDraft, type ProposalDraft } from '../domain/pending-action.ts';
+import type { TurnLimit, TurnLimits } from '../domain/limits.ts';
+import { NOTICES, type NoticePart } from '../domain/notices.ts';
+import type { Emit } from '../domain/stream-event.ts';
+import { ModelError, type LanguageModel, type ModelEvent, type ModelMessage, type ModelRequest, type TokenUsage, type ToolAnswer, type ToolCall } from '../ports/language-model.ts';
+import type { AssistantTool, PreparedChange, ToolContext, ToolOutcome } from '../ports/tools.ts';
+import type { TurnLog } from '../ports/turn-log.ts';
+import { recordedOutcome, type ActionRecorder } from './action-recorder.ts';
+
+const MODEL_ATTEMPTS = 2;
+
+/** Times the model can correct a proposal that did not pass (ADR-0054 §2). */
+const PROPOSAL_CORRECTIONS = 2;
+
+/** Longest result of a tool handed to the model: a few thousand tokens. */
+const MAX_RESULT_CHARS = 20_000;
+
+/** Rough size of a photo in tokens, for the same calls. */
+const PHOTO_TOKENS = 1_600;
+
+/** Rough size of a token, for the calls that end without the count of the provider. */
+const CHARS_PER_TOKEN = 4;
+
+/** Cards of data in one answer. More than that is a comparison, which the text makes better. */
+const MAX_VIEWS = 3;
+
+export interface TurnInput {
+  readonly messageId: string;
+  readonly instructions: string;
+  readonly context: string;
+  readonly history: readonly ModelMessage[];
+  readonly tools: readonly AssistantTool[];
+  readonly toolContext: ToolContext;
+  /** Aborted when the person touches "Parar". */
+  readonly stopped: AbortSignal;
+}
+
+export interface TurnDeps {
+  readonly model: LanguageModel;
+  readonly limits: TurnLimits;
+  readonly emit: Emit;
+  readonly log: TurnLog;
+  readonly records: ActionRecorder;
+}
+
+export interface TurnResult {
+  readonly outcome: { readonly state: 'complete'; readonly drafts?: readonly ActionDraft[]; readonly proposal?: ProposalDraft; readonly choice?: readonly ChoiceOption[] } | { readonly state: 'interrupted' } | { readonly state: 'failed'; readonly notice: NoticePart; readonly filtered?: true };
+  readonly parts: readonly MessagePart[];
+  /** What was changed without confirmation, the buttons to go on from there and the data that answers the request. */
+  readonly cards: readonly MessagePart[];
+  /** Something was changed, with a card or without one. */
+  readonly changed: boolean;
+  readonly usage: TokenUsage;
+  readonly modelCalls: number;
+  readonly toolCalls: number;
+}
+
+/** Ends the request from wherever it is. */
+class TurnEnd extends Error {
+  readonly outcome: TurnResult['outcome'];
+
+  constructor(outcome: TurnResult['outcome']) {
+    super('turn ended');
+    this.outcome = outcome;
+  }
+}
+
+const estimatedInput = (request: ModelRequest): number => {
+  const text = JSON.stringify(request, (key, value: unknown) => (key === 'photo' ? undefined : value));
+  const photos = request.messages.filter((message) => message.role === 'user' && message.photo).length;
+  return Math.ceil(text.length / CHARS_PER_TOKEN) + photos * PHOTO_TOKENS;
+};
+
+const failed = (notice: NoticePart): TurnEnd => new TurnEnd({ state: 'failed', notice });
+
+/** Same arguments in another order are the same call. */
+const canonical = (value: unknown): string =>
+  JSON.stringify(value, (_key, inner: unknown) =>
+    inner && typeof inner === 'object' && !Array.isArray(inner) ? Object.fromEntries(Object.entries(inner).toSorted(([a], [b]) => (a < b ? -1 : 1))) : inner,
+  ) ?? '';
+
+const PROBLEMS: Readonly<Record<Exclude<ToolOutcome['state'], 'ok' | 'done' | 'failed' | 'to_confirm' | 'proposed' | 'to_choose'>, string>> = {
+  denied: 'The person has no permission for this. Tell them; do not try another way.',
+  rejected: 'The service refused these values. Explain, or ask for what is missing.',
+  not_found: 'Not found. Tell the person, or ask which one they mean.',
+};
+
+const viewOf = (outcome: ToolOutcome | string): ViewCard | undefined => (typeof outcome !== 'string' && outcome.state === 'ok' ? outcome.shown?.find((part): part is ViewCard => part.type === 'view_card') : undefined);
+
+/** Tells the model what the person will see, so that the text does not say it again (RN-IA-CONVERSA-021). */
+const shownOf = ({ kind, title, subtitle, stats }: ViewCard): string =>
+  `"card":${JSON.stringify({ kind, title, subtitle, stats, message: 'The app shows this data in a card below your answer. Do not list it again: answer in one or two sentences with what the card does not say.' })}`;
+
+const answerOf = (callId: string, outcome: ToolOutcome, view?: ViewCard): ToolAnswer => {
+  if (outcome.state === 'ok') {
+    const data = JSON.stringify(outcome.result) ?? 'null';
+    const lookedUp = data.length > MAX_RESULT_CHARS ? `"truncated":true,"data":${JSON.stringify(data.slice(0, MAX_RESULT_CHARS))}` : `"data":${data}`;
+    const content = `{${lookedUp}${view ? `,${shownOf(view)}` : ''}}`;
+    return { callId, failed: false, content };
+  }
+  if (outcome.state === 'done') {
+    const { notices = [], shown, card, data } = outcome;
+    const button = shown ? ' The card has a button: nothing was sent, only the touch of the person shares it.' : '';
+    const made = card ? `Made. The app shows a card with it.${button}` : 'Made. The app shows no card: tell the person.';
+    const message = notices.length > 0 ? 'Made, except for what could not be met. The app shows a card with it and says what was left out: do not say that it was applied.' : made;
+    return { callId, failed: false, content: JSON.stringify({ done: true, message, ...(data === undefined ? {} : { data }), ...(notices.length > 0 ? { notMet: notices.map(({ params }) => params) } : {}) }) };
+  }
+  // Only when something else in the round failed: otherwise the card ends the request, for the person to decide.
+  if (outcome.state === 'to_confirm') return { callId, failed: true, content: JSON.stringify({ error: 'not_executed', message: 'No card yet, because another call failed. Solve that one with the person, or propose the others again together.' }) };
+  if (outcome.state === 'proposed') return { callId, failed: true, content: JSON.stringify({ error: 'not_executed', message: 'No card: a proposal goes alone, one at a time. Solve what failed, or propose only one now and leave the rest for after the person decides.' }) };
+  if (outcome.state === 'to_choose') return { callId, failed: true, content: JSON.stringify({ error: 'not_executed', message: 'No buttons yet: write the question in the same step, and use no other tool that changes something or asks.' }) };
+  const problem = outcome.state === 'failed' ? 'The service did not answer.' : [outcome.reason, PROBLEMS[outcome.state]].filter(Boolean).join(' ');
+  return { callId, failed: true, content: JSON.stringify({ error: outcome.state, message: problem }) };
+};
+
+const SUCCESSES: ReadonlyArray<ToolOutcome['state']> = ['ok', 'done', 'to_confirm', 'proposed', 'to_choose'];
+
+/** What one request already did: decides, for each call the model proposes, whether it goes out (ADR-0063 §3). */
+class ToolGate {
+  readonly #tools: ReadonlyMap<string, AssistantTool>;
+  readonly #context: ToolContext;
+  readonly #log: TurnLog;
+  readonly #records: ActionRecorder;
+  readonly #answered = new Map<string, Promise<ToolOutcome>>();
+  readonly #closed = new Set<string>();
+  #repeats = 0;
+  #invalidRounds = 0;
+  #badProposals = 0;
+  /** Shown by a tool but not executed: asking for them again is what the model was told to do. */
+  readonly #proposed = new Set<string>();
+  /** Changes asked for so far, with or without confirmation (RN-IA-LIMITES-013). */
+  #changes = 0;
+  /** Something was already made: starting a workout leaves no card. */
+  changed = false;
+  /** What was changed, and why something was not, in order, with the buttons to go on from there. */
+  readonly cards: MessagePart[] = [];
+  /** Data looked up for the answer. */
+  views: readonly ViewCard[] = [];
+  readonly #lookedUp = new Set<ToolOutcome | string>();
+  /** Answered before a change. A repeated call gets the same answer again (ADR-0063 §3), which has no card anymore. */
+  #outdated: ReadonlySet<ToolOutcome | string> = new Set();
+
+  constructor(tools: readonly AssistantTool[], context: ToolContext, log: TurnLog, records: ActionRecorder) {
+    this.#tools = new Map(tools.map((tool) => [tool.name, tool]));
+    this.#context = context;
+    this.#log = log;
+    this.#records = records;
+  }
+
+  /** Answers to one round of calls, in order, or the limit that ends the request. Queries of a round run together. */
+  async run(calls: readonly ToolCall[]): Promise<{ readonly answers: readonly ToolAnswer[]; readonly unavailable: boolean; readonly broken: boolean; readonly drafts: readonly ActionDraft[]; readonly proposals: readonly ProposalDraft[]; readonly choices: ReadonlyArray<readonly ChoiceOption[]> } | { readonly cut: TurnLimit; readonly tool: string }> {
+    const pending: Array<Promise<ToolOutcome> | string> = [];
+    let invalid: string | undefined;
+    // The whole round is decided before anything goes out: a round that ends the request calls no service.
+    const accepted: Array<() => void> = [];
+    for (const call of calls) {
+      const tool = this.#tools.get(call.name);
+      const key = `${call.name} ${canonical(call.input)}`;
+      const problems = tool ? tool.validate(call.input) : ['This tool does not exist.'];
+      const previous = this.#answered.get(key);
+      if (!tool || problems.length > 0) {
+        this.#log.record('tool.blocked', { tool: tool?.name ?? 'unknown', reason: tool ? 'invalid_args' : 'not_offered' });
+        if (tool?.change === 'proposal') this.#badProposals += 1;
+        else invalid = tool?.name ?? 'unknown';
+        pending.push(`Not executed. ${problems.join(' ')}`);
+      } else if (previous) {
+        this.#log.record('tool.blocked', { tool: tool.name, reason: 'repeated' });
+        // A change proposed again was not executed before: it goes in the card of this round.
+        if (tool.change !== 'confirmed' && !this.#proposed.has(key)) this.#repeats += 1;
+        if (this.#repeats > 1) return { cut: 'repeatedCall', tool: tool.name };
+        pending.push(previous);
+      } else if (this.#closed.has(tool.name)) {
+        this.#log.record('tool.blocked', { tool: tool.name, reason: 'refused_before' });
+        pending.push('Not executed. This tool was already refused in this request.');
+      } else {
+        const { promise, resolve } = Promise.withResolvers<ToolOutcome>();
+        this.#answered.set(key, promise);
+        if (tool.change) this.#changes += 1;
+        accepted.push(() => resolve(this.#execute(tool, call.input as Record<string, unknown>, key)));
+        pending.push(promise);
+      }
+    }
+    if (this.#badProposals > PROPOSAL_CORRECTIONS) return this.#cutProposal(calls);
+    if (invalid) {
+      this.#invalidRounds += 1;
+      if (this.#invalidRounds > 1) return { cut: 'invalidCall', tool: invalid };
+    }
+    for (const go of accepted) go();
+
+    const outcomes = await Promise.all(pending);
+    if (this.#badProposals > PROPOSAL_CORRECTIONS) return this.#cutProposal(calls);
+    const shown = this.#show(outcomes);
+    return {
+      // The same change twice in a round is one.
+      drafts: [...new Set(outcomes)].flatMap((outcome) => (typeof outcome !== 'string' && outcome.state === 'to_confirm' ? [outcome.draft] : [])),
+      proposals: [...new Set(outcomes)].flatMap((outcome) => (typeof outcome !== 'string' && outcome.state === 'proposed' ? [outcome.proposal] : [])),
+      choices: [...new Set(outcomes)].flatMap((outcome) => (typeof outcome !== 'string' && outcome.state === 'to_choose' ? [outcome.options] : [])),
+      broken: outcomes.some((outcome) => typeof outcome === 'string' || !SUCCESSES.includes(outcome.state)),
+      unavailable: outcomes.some((outcome) => typeof outcome !== 'string' && outcome.state === 'failed'),
+      answers: outcomes.map((outcome, index) => {
+        const callId = (calls[index] as ToolCall).id;
+        return typeof outcome === 'string' ? { callId, failed: true, content: JSON.stringify({ error: 'not_executed', message: outcome }) } : answerOf(callId, outcome, shown.get(outcome));
+      }),
+    };
+  }
+
+  /** The cards that this round adds to the answer. What was looked up before a change is no longer how things are. */
+  #show(outcomes: ReadonlyArray<ToolOutcome | string>): ReadonlyMap<ToolOutcome | string, ViewCard> {
+    for (const outcome of outcomes) this.#lookedUp.add(outcome);
+    if (outcomes.some((outcome) => typeof outcome !== 'string' && outcome.state === 'done' && !this.#outdated.has(outcome))) {
+      this.views = [];
+      this.#outdated = new Set(this.#lookedUp);
+      return new Map();
+    }
+    const found = new Map<ToolOutcome | string, ViewCard>();
+    for (const outcome of outcomes) {
+      const view = viewOf(outcome);
+      if (view && !this.#outdated.has(outcome)) found.set(outcome, view);
+    }
+    const views = [...new Map([...this.views, ...found.values()].map((view) => [canonical(view), view])).values()];
+    if (views.length > MAX_VIEWS) return new Map();
+    this.views = views;
+    return found;
+  }
+
+  #cutProposal(calls: readonly ToolCall[]): { readonly cut: TurnLimit; readonly tool: string } {
+    return { cut: 'proposalCorrections', tool: calls.find(({ name }) => this.#tools.get(name)?.change === 'proposal')?.name ?? 'unknown' };
+  }
+
+  /** A change made right away. On record before it goes out: one that cannot be recorded is not made (RN-IA-LIMITES-010). */
+  async #change(tool: AssistantTool, { line, record, target, make }: PreparedChange): Promise<ToolOutcome> {
+    const actionId = this.#records.newId();
+    const entry = entryOf({ tool: tool.name, line, ...(record ? { record } : {}), ...(target ? { target } : {}) });
+    if (!(await this.#record(actionId, entry))) return { state: 'failed' };
+    const outcome = await make(`agent-${actionId}`);
+    if (outcome.state === 'done') this.changed = true;
+    const undo = outcome.state === 'done' && outcome.undo ? { command: outcome.undo, until: new Date(this.#records.now().getTime() + UNDO_MS).toISOString() } : undefined;
+    // Already made, or refused: without the outcome on record, it stays there as one that went out.
+    const recorded = await this.#record(actionId, { ...entry, outcome: recordedOutcome(outcome.state), ...(undo ? { undo } : {}) });
+    if (outcome.state === 'done' && outcome.card) this.cards.push(outcome.card.type === 'result_card' ? { ...outcome.card, actionId, ...(undo && recorded ? { undo: { state: 'available', until: undo.until } } : {}) } : outcome.card);
+    if (outcome.state === 'done') this.cards.push(...(outcome.shown ?? []));
+    return outcome;
+  }
+
+  /** A query, or a change to be confirmed. On record: data of someone else, and a change refused before its card. */
+  async #asked(tool: AssistantTool, args: Readonly<Record<string, unknown>>, outcome: ToolOutcome): Promise<ToolOutcome> {
+    if (outcome.state === 'to_confirm' || outcome.state === 'proposed') return outcome;
+    // It goes back to the model to be corrected: nobody tried to change anything yet.
+    if (tool.change === 'proposal' && outcome.state !== 'denied') return outcome;
+    const memberId = args.memberId ?? (outcome.state === 'ok' ? (outcome.result as { memberId?: unknown } | null)?.memberId : undefined);
+    const ofSomeoneElse = typeof memberId === 'string' && memberId !== this.#context.member.memberId;
+    if (!tool.change && !ofSomeoneElse) return outcome;
+    const recorded = await this.#record(this.#records.newId(), {
+      kind: tool.change ? 'change' : 'lookup',
+      tool: tool.name,
+      confirmation: 'none',
+      ...(ofSomeoneElse ? { targetMemberId: memberId } : {}),
+      outcome: recordedOutcome(outcome.state),
+    });
+    return recorded || outcome.state !== 'ok' ? outcome : { state: 'failed' };
+  }
+
+  async #record(actionId: string, entry: ActionEntry): Promise<boolean> {
+    try {
+      await this.#records.write(actionId, entry);
+      return true;
+    } catch (error) {
+      this.#log.error(error);
+      return false;
+    }
+  }
+
+  async #execute(tool: AssistantTool, args: Readonly<Record<string, unknown>>, callKey: string): Promise<ToolOutcome> {
+    const startedAt = Date.now();
+    const isAlone = this.#changes <= MAX_DIRECT_CHANGES;
+    const answer = await (tool.prepare && isAlone ? tool.prepare(this.#context, args) : tool.run(this.#context, args));
+    const outcome = 'make' in answer ? await this.#change(tool, answer) : await this.#asked(tool, args, answer);
+    if (outcome.state === 'ok') this.cards.push(...(outcome.shown ?? []).filter(({ type }) => type !== 'view_card'));
+    if (outcome.state === 'to_confirm' || outcome.state === 'proposed' || outcome.state === 'to_choose') this.#proposed.add(callKey);
+    if ('notices' in outcome && outcome.notices) this.cards.push(...outcome.notices);
+    const canCorrect = tool.change === 'proposal' && (outcome.state === 'rejected' || outcome.state === 'not_found');
+    if (canCorrect) this.#badProposals += 1;
+    else if (!SUCCESSES.includes(outcome.state)) this.#closed.add(tool.name);
+    this.#log.record('tool.finished', { tool: tool.name, outcome: outcome.state, duration_ms: Date.now() - startedAt });
+    return outcome;
+  }
+}
+
+/**
+ * The loop of the agent (ADR-0052): the model proposes, the gate decides and executes, until there is an answer or a
+ * limit of ADR-0063 ends the request. It never throws: whatever happens becomes an outcome the person can read.
+ */
+export const runTurn = async (deps: TurnDeps, input: TurnInput): Promise<TurnResult> => {
+  const { model, limits, emit, log } = deps;
+  const { messageId, stopped } = input;
+  const deadline = AbortSignal.timeout(limits.durationMs);
+  const signal = AbortSignal.any([stopped, deadline]);
+  const gate = new ToolGate(input.tools, input.toolContext, log, deps.records);
+  const changing = new Set(input.tools.filter(({ change }) => change).map(({ name }) => name));
+  const text = new AnswerText();
+  const messages: ModelMessage[] = [...input.history];
+  const usage = { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 };
+  let modelCalls = 0;
+  let toolCalls = 0;
+
+  const cut = (limit: TurnLimit, tool?: string): TurnEnd => {
+    log.record('turn.limited', { limit, ...(tool ? { tool } : {}), model_calls: modelCalls, tool_calls: toolCalls });
+    return failed(limit === 'proposalCorrections' ? NOTICES.proposalAttempts : NOTICES.attempts);
+  };
+
+  const checkSignals = (): void => {
+    if (stopped.aborted) throw new TurnEnd({ state: 'interrupted' });
+    if (deadline.aborted) throw cut('durationMs');
+  };
+
+  /** One answer of the model. The second attempt only happens while the person has not seen any text of the first. */
+  const ask = async (): Promise<Extract<ModelEvent, { type: 'end' }>> => {
+    const request: ModelRequest = {
+      instructions: input.instructions,
+      context: input.context,
+      tools: input.tools.map(({ name, description, inputSchema }) => ({ name, description, inputSchema })),
+      messages,
+      maxOutputTokens: limits.outputTokensPerCall,
+    };
+    for (let attempt = 1; ; attempt += 1) {
+      checkSignals();
+      if (modelCalls >= limits.modelCalls) throw cut('modelCalls');
+      modelCalls += 1;
+      let received = 0;
+      try {
+        for await (const event of model.stream(request, signal)) {
+          if (event.type === 'end') {
+            usage.input += event.usage.input;
+            usage.output += event.usage.output;
+            usage.cacheRead += event.usage.cacheRead;
+            usage.cacheWrite += event.usage.cacheWrite;
+            checkSignals();
+            return event;
+          }
+          // Counted below, like any call cut halfway.
+          if (stopped.aborted) throw new ModelError(false);
+          received += event.delta.length;
+          for (const delta of text.add(event.delta)) emit({ type: 'text.delta', messageId, ...delta });
+        }
+        throw new ModelError(true);
+      } catch (error) {
+        if (error instanceof TurnEnd) throw error;
+        // Stopping or failing halfway still costs, so it still counts.
+        if (signal.aborted || received > 0) {
+          usage.input += estimatedInput(request);
+          usage.output += Math.ceil(received / CHARS_PER_TOKEN);
+        }
+        checkSignals();
+        if (!(error instanceof ModelError)) throw error;
+        if (error.temporary && received === 0 && attempt < MODEL_ATTEMPTS) continue;
+        log.record('turn.failed', { reason: 'model_unavailable', temporary: error.temporary, error_type: error.cause instanceof Error ? error.cause.name : 'none' });
+        throw failed(NOTICES.unavailable);
+      }
+    }
+  };
+
+  /** What waits for the person, when the round proposed something and nothing in it failed. */
+  const useTools = async (calls: readonly ToolCall[]): Promise<{ readonly drafts: readonly ActionDraft[] } | { readonly proposal: ProposalDraft } | { readonly choice: readonly ChoiceOption[] } | undefined> => {
+    // A list of changes counts as one call: it becomes one card, or has at most 5 that need none.
+    const isBatch = calls.length <= MAX_CHANGES && calls.every(({ name }) => changing.has(name));
+    const counted = isBatch ? 1 : calls.length;
+    if (toolCalls + counted > limits.toolCalls) throw cut('toolCalls');
+    if (modelCalls >= limits.modelCalls) throw cut('modelCalls');
+    if (usage.input + usage.cacheWrite >= limits.inputTokens) throw cut('inputTokens');
+    toolCalls += counted;
+    emit({ type: 'tool.started', messageId, statusKey: 'assistant.status.reading' });
+    const round = await gate.run(calls);
+    const drafts = 'cut' in round ? [] : round.drafts;
+    const [proposal, another] = 'cut' in round ? [] : round.proposals;
+    const [choice, second] = 'cut' in round ? [] : round.choices;
+    const isWhole = !('cut' in round) && !round.broken;
+    const toConfirm = isWhole && drafts.length > 0 && drafts.length <= MAX_CHANGES && !proposal ? { drafts } : undefined;
+    const toReview = isWhole && proposal && !another && drafts.length === 0 ? { proposal } : toConfirm;
+    // Buttons without a question say nothing, and only one thing waits for the person at a time.
+    const waiting = choice ? (isWhole && !second && !proposal && drafts.length === 0 && !text.isEmpty ? { choice } : undefined) : toReview;
+    const wrong = 'cut' in round || (!waiting && round.answers.some((answer) => answer.failed));
+    emit({ type: 'tool.finished', messageId, state: wrong ? 'failed' : 'done' });
+    if ('cut' in round) throw cut(round.cut, round.tool);
+    checkSignals();
+    if (round.unavailable) {
+      log.record('turn.failed', { reason: 'service_unavailable' });
+      throw failed(NOTICES.failed);
+    }
+    if (!waiting) messages.push({ role: 'tools', answers: round.answers });
+    return waiting;
+  };
+
+  const converse = async (): Promise<TurnResult['outcome']> => {
+    for (;;) {
+      const answer = await ask();
+      text.close();
+      const calls = answer.blocks.filter((block) => block.type === 'tool_call');
+      if (answer.stop === 'tools' && calls.length > 0) {
+        messages.push({ role: 'assistant', blocks: answer.blocks });
+        const waiting = await useTools(calls);
+        // The card says it all: asking the model for more would only cost.
+        if (waiting) return { state: 'complete', ...waiting };
+      } else if (answer.stop === 'end' && !text.isEmpty) {
+        return { state: 'complete' };
+      } else if (answer.stop === 'max_tokens') {
+        throw cut('outputTokensPerCall');
+      } else {
+        const isFiltered = answer.stop === 'filtered';
+        log.record('turn.failed', { reason: isFiltered ? 'filtered' : 'no_answer' });
+        throw isFiltered ? new TurnEnd({ state: 'failed', notice: NOTICES.failed, filtered: true }) : failed(NOTICES.failed);
+      }
+    }
+  };
+
+  /** The notice of failure says that nothing was changed: not true after a change. */
+  const truthful = (outcome: TurnResult['outcome']): TurnResult['outcome'] =>
+    outcome.state === 'failed' && outcome.notice === NOTICES.failed && gate.changed ? { ...outcome, notice: NOTICES.attempts } : outcome;
+  const finish = (outcome: TurnResult['outcome']): TurnResult => ({ outcome: truthful(outcome), parts: text.parts(), cards: [...gate.cards, ...(outcome.state === 'complete' && !outcome.drafts && !outcome.proposal && !outcome.choice ? gate.views : [])], changed: gate.changed, usage, modelCalls, toolCalls });
+  try {
+    return finish(await converse());
+  } catch (error) {
+    if (error instanceof TurnEnd) return finish(error.outcome);
+    log.error(error);
+    log.record('turn.failed', { reason: 'unexpected' });
+    return finish({ state: 'failed', notice: NOTICES.failed });
+  }
+};

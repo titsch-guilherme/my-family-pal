@@ -3,7 +3,7 @@ id: VIS-GLOSSARIO
 status: aprovado
 deriva_de: [00-visao/README.md, 00-visao/proposta-de-valor/README.md, 05-design/telas/identidade-e-familia.md]
 afeta: [01-requisitos-funcionais, 02-requisitos-nao-funcionais, 03-arquitetura, 05-design, 04-componentes]
-atualizado: 2026-12-09
+atualizado: 2026-12-24
 aprovado_em: 2026-12-07   # revisão do responsável (iteração 07)
 ---
 
@@ -93,11 +93,12 @@ Como ler:
 
 | Termo | Definição | Exemplo / observação | Evitar |
 |---|---|---|---|
-| **Calendário da família** (`FamilyCalendar`) | Visão única no tempo de tudo o que a família tem marcado, incluindo o que vem de outros módulos (treinos, doses de medicação, sessões de estudo, vencimentos). | Se agendas externas entram no calendário está em aberto (`VIS-PQ-05`). | Agenda (como nome do módulo) |
+| **Calendário da família** (`FamilyCalendar`) | Visão única no tempo de tudo o que a família tem marcado, incluindo o que vem de outros módulos (treinos, doses de medicação, sessões de estudo, vencimentos). | Agendas de fora entram, só para leitura (decidido em 2026-12-24, TAR-P-10). | Agenda (como nome do módulo) |
 | **Evento** (`Event`) | Compromisso com data e hora no calendário, ligado a um ou mais membros. | "Consulta pediátrica da Maya, terça 10h." | Compromisso, reunião |
-| **Tarefa** (`Task`) | Algo pontual a ser feito, com um membro responsável e, opcionalmente, prazo. | "Renovar o passaporte da Maya até março." | To-do, pendência |
-| **Lembrete** (`Reminder`) | Aviso em um momento definido para um ou mais membros. Pode existir sozinho ou estar ligado a evento, tarefa, tarefa doméstica, dose de medicação ou vencimento. | Se é um módulo próprio ou um recurso comum a todos os módulos está em aberto. | Alarme, notificação (que é o meio, não o conceito) |
-| **Tarefa doméstica** / **Chore** (`Chore`) | Atividade recorrente da casa atribuída a membros, com frequência e, opcionalmente, rodízio entre eles. Na interface em português: "tarefa doméstica"; nos documentos, "chore" é aceito entre parênteses. | "Tirar o lixo: segundas e quintas, rodízio entre Guilherme e Jessica." | Afazer, obrigação |
+| **Tarefa** (`Task`) | Algo a fazer, com um ou mais membros responsáveis. Nome comum aos dois tipos, **rotina** e **tarefa doméstica** (módulo 08, aprovado em 2026-12-24). | "Renovar o passaporte da Maya até março." | To-do, pendência |
+| **Rotina** (`Routine`) | Hábito que se repete numa parte do dia. Não acumula nem gera cobrança: a que não foi feita passa em branco e volta na próxima repetição (`DEC-1241`). | "Fio dental, toda noite." | Hábito, tarefa recorrente |
+| **Lembrete** (`Reminder`) | Aviso em um momento definido para um ou mais membros. Pode existir sozinho ou estar ligado a evento, tarefa, tarefa doméstica, dose de medicação ou vencimento. | É um recurso comum a todos os módulos, não um módulo próprio (decidido em 2026-12-24, TAR-P-13). Rotinas não têm lembrete. | Alarme, notificação (que é o meio, não o conceito) |
+| **Tarefa doméstica** / **Chore** (`Chore`) | Atividade da casa atribuída a membros, com frequência e, opcionalmente, rodízio entre eles. Fica pendente até ser feita ou até um novo ciclo começar (`DEC-1242`). Pode também ser de uma vez só ou ficar **livre**, para quem puder fazer. Na interface em português: "tarefa doméstica"; nos documentos, "chore" é aceito entre parênteses. | "Tirar o lixo: segundas e quintas, rodízio entre Guilherme e Jessica." | Afazer, obrigação |
 | **Rodízio** | Distribuição alternada de uma tarefa doméstica entre membros. | | Escala |
 | **Medicação** (`Medication`) | Remédio ou suplemento usado por um membro, com dose e horários. **Dado sensível.** O produto organiza e lembra; não prescreve. | "Vitamina D, 1 gota ao dia, Maya." | Remédio (como termo do sistema), tratamento |
 | **Tomada** (`DoseIntake`) | Registro de que uma dose de medicação foi tomada (ou pulada) em um horário. | | Check, administração |

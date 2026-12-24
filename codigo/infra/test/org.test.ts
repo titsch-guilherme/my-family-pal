@@ -34,6 +34,9 @@ describe('organization config', () => {
   it('refuses another region', () => {
     expect(() => validateOrg({ ...config, guardrails: { ...config.guardrails, allowedRegions: ['sa-east-1'] } })).toThrow(/ADR/);
   });
+  it('refuses a model outside the United States (DEC-1001)', () => {
+    expect(() => validateOrg({ ...config, guardrails: { ...config.guardrails, modelRegions: ['us-east-1', 'eu-west-1'] } })).toThrow(/DEC-1001/);
+  });
 });
 
 describe('mfp-org-structure', () => {
@@ -61,9 +64,9 @@ describe('mfp-org-identity and mfp-org-billing', () => {
     t.hasResourceProperties('AWS::SSO::PermissionSet', { Name: 'BreakGlass', SessionDuration: 'PT1H' });
     t.resourceCountIs('AWS::SSO::Assignment', config.identityCenter.assignments.length);
   });
-  it('keeps the budgets of dev (US$ 20) and prod (US$ 50) with the four alerts', () => {
+  it('keeps the budgets of dev (US$ 40) and prod (US$ 50) with the four alerts', () => {
     const t = template((app) => new BillingStack(app, 'b', config, { env }));
-    for (const [name, amount] of [['mfp-dev-mensal', 20], ['mfp-prod-mensal', 50]] as const) {
+    for (const [name, amount] of [['mfp-dev-mensal', 40], ['mfp-prod-mensal', 50]] as const) {
       t.hasResourceProperties('AWS::Budgets::Budget', {
         Budget: Match.objectLike({ BudgetName: name, BudgetLimit: { Amount: amount, Unit: 'USD' } }),
         NotificationsWithSubscribers: Match.arrayWith([Match.objectLike({ Notification: Match.objectLike({ NotificationType: 'FORECASTED', Threshold: 100 }) })]),
@@ -90,9 +93,26 @@ describe('guardrails', () => {
     expect(policyTargets(c, 'deny-leave-organization')).toEqual([c.rootId]);
     expect(policyTargets(c, 'protect-kms-keys')).toEqual([c.ouIds.prod]);
   });
-  it('only allows us-east-1', () => {
+  it('only allows us-east-1, and the calls to a model that a US profile spreads from there (DEC-1004)', () => {
     const region = guardrailPolicies(config).find((p) => p.key === 'region-allowlist')!;
-    expect(JSON.stringify(region.content)).toContain('"aws:RequestedRegion":["us-east-1"]');
+    const [others, models, ...rest] = region.content['Statement'] as Record<string, any>[];
+    expect(rest).toEqual([]);
+    expect(others).toMatchObject({
+      Effect: 'Deny',
+      Resource: '*',
+      Condition: {
+        StringNotEquals: { 'aws:RequestedRegion': ['us-east-1'] },
+        ArnNotLike: { 'bedrock:InferenceProfileArn': ['arn:aws:bedrock:us-east-1:*:inference-profile/us.*'] },
+      },
+    });
+    expect(others!['NotAction'].filter((action: string) => action.startsWith('bedrock'))).toEqual(['bedrock:ApplyGuardrail']);
+    expect(models).toEqual({
+      Sid: 'DenyModelsElsewhere',
+      Effect: 'Deny',
+      Action: ['bedrock:InvokeModel*', 'bedrock:ApplyGuardrail'],
+      Resource: '*',
+      Condition: { StringNotEquals: { 'aws:RequestedRegion': ['us-east-1', 'us-east-2', 'us-west-2'] } },
+    });
   });
 });
 

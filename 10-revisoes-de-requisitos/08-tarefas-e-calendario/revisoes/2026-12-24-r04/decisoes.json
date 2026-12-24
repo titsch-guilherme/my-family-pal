@@ -1,0 +1,163 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "08-tarefas-e-calendario",
+  "rodada": "2026-12-24-r04",
+  "gerado_em": "2026-12-24T02:20:48",
+  "exportado_em": "2026-12-24T02:37:42Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Aprovação da rodada inteira pelo responsável na thread (\"prototipos aprovados\"), 2026-12-24 02:37 UTC, em resposta à entrega da r04. Arquivo montado pela thread a partir de itens.json, não exportado da página.",
+  "itens": {
+    "TELA:tarefas-e-calendario/AgendasConectadas": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "57335820e43423d9",
+      "tipo": "TELA",
+      "id": "tarefas-e-calendario/AgendasConectadas",
+      "titulo": "Agendas conectadas"
+    },
+    "TELA:tarefas-e-calendario/CaixaTarefas": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "097320195edc709c",
+      "tipo": "TELA",
+      "id": "tarefas-e-calendario/CaixaTarefas",
+      "titulo": "Caixa de tarefas"
+    },
+    "TELA:tarefas-e-calendario/Calendario": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "517a222bdef8a82b",
+      "tipo": "TELA",
+      "id": "tarefas-e-calendario/Calendario",
+      "titulo": "Calendário da família"
+    },
+    "TELA:tarefas-e-calendario/Cronometro": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "61de50cda3883296",
+      "tipo": "TELA",
+      "id": "tarefas-e-calendario/Cronometro",
+      "titulo": "Cronômetro da tarefa"
+    },
+    "TELA:tarefas-e-calendario/Estrelas": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "bbd18ba58955230e",
+      "tipo": "TELA",
+      "id": "tarefas-e-calendario/Estrelas",
+      "titulo": "Estrelas de um membro"
+    },
+    "TELA:tarefas-e-calendario/FormularioEvento": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "dd403e1557b98131",
+      "tipo": "TELA",
+      "id": "tarefas-e-calendario/FormularioEvento",
+      "titulo": "Formulário de evento"
+    },
+    "TELA:tarefas-e-calendario/FormularioTarefa": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "fc88c0fdbf1c2af1",
+      "tipo": "TELA",
+      "id": "tarefas-e-calendario/FormularioTarefa",
+      "titulo": "Formulário de tarefa"
+    },
+    "TELA:tarefas-e-calendario/Habito": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "7ac959257ce34288",
+      "tipo": "TELA",
+      "id": "tarefas-e-calendario/Habito",
+      "titulo": "Histórico de um hábito"
+    },
+    "TELA:tarefas-e-calendario/Lembretes": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "3f1f8bdfaca61e60",
+      "tipo": "TELA",
+      "id": "tarefas-e-calendario/Lembretes",
+      "titulo": "Lembretes"
+    },
+    "TELA:tarefas-e-calendario/QuadroTarefas": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "1a89d4348d003d28",
+      "tipo": "TELA",
+      "id": "tarefas-e-calendario/QuadroTarefas",
+      "titulo": "Quadro de tarefas"
+    },
+    "TELA:tarefas-e-calendario/Recompensas": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "681dd6300e5bd0ff",
+      "tipo": "TELA",
+      "id": "tarefas-e-calendario/Recompensas",
+      "titulo": "Recompensas"
+    },
+    "FLUXO:tarefas-e-calendario/01-o-dia-da-familia": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "87af574067d84c40",
+      "tipo": "FLUXO",
+      "id": "tarefas-e-calendario/01-o-dia-da-familia",
+      "titulo": "Fluxo 01. O dia da família"
+    },
+    "FLUXO:tarefas-e-calendario/02-criar-e-mudar-uma-tarefa": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "1dcc69e16e5aa84b",
+      "tipo": "FLUXO",
+      "id": "tarefas-e-calendario/02-criar-e-mudar-uma-tarefa",
+      "titulo": "Fluxo 02. Criar e mudar uma tarefa"
+    },
+    "FLUXO:tarefas-e-calendario/03-estrelas-e-recompensas": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "0af69cc23f09249c",
+      "tipo": "FLUXO",
+      "id": "tarefas-e-calendario/03-estrelas-e-recompensas",
+      "titulo": "Fluxo 03. Estrelas e recompensas"
+    },
+    "FLUXO:tarefas-e-calendario/04-o-calendario": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "a10a98544359bd15",
+      "tipo": "FLUXO",
+      "id": "tarefas-e-calendario/04-o-calendario",
+      "titulo": "Fluxo 04. O calendário da família"
+    },
+    "FLUXO:tarefas-e-calendario/05-agendas-e-lembretes": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "68d1102df9e77f1f",
+      "tipo": "FLUXO",
+      "id": "tarefas-e-calendario/05-agendas-e-lembretes",
+      "titulo": "Fluxo 05. Conectar agendas e receber lembretes"
+    },
+    "COMP:EventItem": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "1608666d773edfda",
+      "tipo": "COMP",
+      "id": "EventItem",
+      "titulo": "EventItem"
+    },
+    "COMP:MonthGrid": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "f3a281d3f86371c1",
+      "tipo": "COMP",
+      "id": "MonthGrid",
+      "titulo": "MonthGrid"
+    },
+    "COMP:TaskItem": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "4817865f02440578",
+      "tipo": "COMP",
+      "id": "TaskItem",
+      "titulo": "TaskItem"
+    }
+  }
+}

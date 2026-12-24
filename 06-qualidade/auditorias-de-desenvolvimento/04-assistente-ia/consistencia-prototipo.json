@@ -1,8 +1,8 @@
 {
   "modulo": "04-assistente-ia",
-  "sha": "958e0627",
-  "base": "958e0627a0f79ad95a1bcd08d4f6f69024db095c",
-  "gerado_em": "2026-12-23T19:04:20",
+  "sha": "13b3ae331",
+  "base": "origin/main",
+  "gerado_em": "2026-12-24T12:52:11",
   "telas": {
     "AcoesDoAssistente": {
       "hash": "7a5e94a36e5bbb96",
@@ -39,7 +39,7 @@
       "mudou": {}
     },
     "Assistente": {
-      "hash": "76b3f56292c1f1cf",
+      "hash": "d1d49c22e9f5b604",
       "por_tamanho": {
         "compact": {
           "nav": "barra",
@@ -71,22 +71,16 @@
         }
       },
       "mudou": {
-        "inicio": [
-          "compact",
+        "microfone-negado": [
           "medium",
-          "expanded",
-          "large"
-        ],
-        "treino-em-andamento": [
           "compact",
-          "medium",
           "expanded",
           "large"
         ]
       }
     },
     "ConexaoMcp": {
-      "hash": "671895500404b013",
+      "hash": "1c5cb5f06d829b4f",
       "por_tamanho": {
         "compact": {
           "nav": "sem",
@@ -120,10 +114,10 @@
       "mudou": {}
     },
     "HistoricoConversas": {
-      "hash": "98373f9e239a0d53",
+      "hash": "ed5f22dd877be14e",
       "por_tamanho": {
         "compact": {
-          "nav": "barra",
+          "nav": "sem",
           "paineis": 1,
           "grade": 1,
           "dock": "",
@@ -208,32 +202,14 @@
       ]
     }
   },
-  "achados": [
-    {
-      "checagem": "parcial",
-      "tela": "Assistente",
-      "detalhe": "`mfp-chip` \"Registrar meu peso\": saiu em Assistente: inicio@compact, inicio@expanded, inicio@large, inicio@medium, treino-em-andamento@compact, treino-em-andamento@expanded (+2); continua como era em Assistente: inicio-dependente@compact, inicio-dependente@expanded, inicio-dependente@large, inicio-dependente@medium, inicio-membro@compact, inicio-membro@expanded (+2)",
-      "onde": [
-        "Assistente:inicio-dependente@compact",
-        "Assistente:inicio-dependente@expanded",
-        "Assistente:inicio-dependente@large",
-        "Assistente:inicio-dependente@medium",
-        "Assistente:inicio-membro@compact",
-        "Assistente:inicio-membro@expanded",
-        "Assistente:inicio-membro@large",
-        "Assistente:inicio-membro@medium"
-      ],
-      "ocorrencias": 8,
-      "bloqueia": false
-    }
-  ],
+  "achados": [],
   "aceitos": [],
   "resumo": {
     "telas": 4,
-    "celulas": 468,
+    "celulas": 476,
     "telas_mudadas": 1,
     "bloqueios": 0,
-    "conferir": 1,
+    "conferir": 0,
     "aceitos": 0
   }
 }

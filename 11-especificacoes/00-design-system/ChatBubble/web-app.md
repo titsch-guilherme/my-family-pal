@@ -1,6 +1,6 @@
 ---
 id: ESP-DS-ChatBubble-web-app
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 componente_ds: ChatBubble
@@ -8,7 +8,7 @@ componente: web-app
 deriva_de: [05-design/design-system/componentes/3-aprovado/ChatBubble]
 afeta: [web-app]
 base: 1e3b6a09187604c9
-atualizado: 2026-12-08
+atualizado: 2026-12-23
 ---
 
 # ChatBubble · web-app
@@ -57,7 +57,9 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 ## Notas de implementação
 
 <!-- manual:inicio -->
-Escreva aqui decisões locais, desvios, links de PR e o que o próximo implementador precisa saber. Esta seção não é reescrita.
+- `codigo/pacotes/ui-web/src/conversation.tsx` (o arquivo sugerido, `components.tsx`, já é grande): `Chat`, `ChatBubble`, `ChatText`, `ChatStatus` e `ChatResult`.
+- Do texto do modelo só saem parágrafos, listas simples e negrito. Link, HTML e o resto do Markdown aparecem como caracteres, porque as instruções do assistente (ADR-0056) não permitem links; o README do componente ainda cita links.
+- A linha de status usa os três pontos (`mfp-typing`) do protótipo aprovado da tela `Assistente`, não o Spinner do README do componente.
 <!-- manual:fim -->
 
 ## Histórico
@@ -65,3 +67,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-08 | criada | gerada a partir do componente do design system |
+| 2026-12-23 | status a fazer → implementada |  |

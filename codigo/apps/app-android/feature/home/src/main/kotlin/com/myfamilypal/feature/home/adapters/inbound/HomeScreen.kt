@@ -334,7 +334,7 @@ fun HomeScreen(state: HomeUiState, shortcuts: List<ShortcutOption>, actions: Hom
             Box(Modifier.fillMaxWidth().padding(horizontal = side).height(4.dp).testTag(HomeTags.PROGRESS)) {
                 if (state.refreshing) MfpProgressBar(stringResource(R.string.data_refreshing), Modifier.fillMaxWidth())
             }
-            MfpSnackbarHost(snackbars, Modifier.align(Alignment.BottomCenter).padding(bottom = 16.dp))
+            MfpSnackbarHost(snackbars, Modifier.align(Alignment.BottomCenter).padding(bottom = 16.dp), wideBottom = 84.dp)
         }
     }
     }

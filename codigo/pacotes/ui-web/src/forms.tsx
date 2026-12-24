@@ -1,6 +1,6 @@
 // Field, Checkbox and Banner over the `mfp-*` classes (05-design/design-system/componentes/3-aprovado/).
 
-import { useId, type InputHTMLAttributes, type ReactNode, type Ref, type SelectHTMLAttributes } from 'react';
+import { useEffect, useId, useRef, useState, type InputHTMLAttributes, type ReactNode, type Ref, type SelectHTMLAttributes } from 'react';
 
 /** The info-circle the approved prototypes draw before a field error. */
 function ErrorIcon() {
@@ -155,6 +155,10 @@ export interface BannerProps {
    */
   readonly icon?: ReactNode;
   readonly className?: string;
+  /** Shows the close button (attention banners that can be dismissed); needs `closeLabel`. */
+  readonly onClose?: (() => void) | undefined;
+  /** Accessible name of the close button ("Fechar aviso"). */
+  readonly closeLabel?: string | undefined;
 }
 
 const BANNER_ICON: Readonly<Record<BannerTone, string>> = {
@@ -174,7 +178,7 @@ export function BannerIcon({ path, circle = true }: { readonly path: string; rea
   );
 }
 
-export function Banner({ tone = 'info', title, children, actions, role = 'status', icon, className }: BannerProps) {
+export function Banner({ tone = 'info', title, children, actions, role = 'status', icon, className, onClose, closeLabel }: BannerProps) {
   return (
     <section className={cx('mfp-banner', `mfp-banner--${tone}`, className)} role={role}>
       {icon ?? <BannerIcon path={BANNER_ICON[tone]} />}
@@ -183,6 +187,80 @@ export function Banner({ tone = 'info', title, children, actions, role = 'status
         {children ? <div className="mfp-banner__body">{children}</div> : null}
         {actions ? <div className="mfp-banner__actions">{actions}</div> : null}
       </div>
+      {onClose ? (
+        <button type="button" className="mfp-icon-button mfp-banner__close" aria-label={closeLabel} onClick={onClose}>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12" />
+          </svg>
+        </button>
+      ) : null}
     </section>
+  );
+}
+
+export interface BannerStackItem extends Omit<BannerProps, 'tone' | 'onClose' | 'closeLabel' | 'role'> {
+  readonly key: string;
+}
+
+export interface BannerStackProps {
+  /** Attention banners, the most important first; the stack has only the `warning` tone. */
+  readonly items: readonly BannerStackItem[];
+  readonly closeLabel: string;
+  /** "Mais 2 avisos": how many are hidden. */
+  readonly moreLabel: (hidden: number) => string;
+  readonly lessLabel: string;
+  readonly onClose: (key: string) => void;
+  /** The last banner was closed: takes the focus to the title of the section (Acessibilidade do BannerStack). */
+  readonly onEmptied?: (() => void) | undefined;
+}
+
+/**
+ * Two or more attention banners as one (BannerStack, RN-ALI-CARDAPIO-015): the first one, layers for the hidden ones and
+ * "Mais N avisos"; open, all of them. It starts collapsed every time it is shown; a single banner is a common Banner.
+ */
+export function BannerStack({ items, closeLabel, moreLabel, lessLabel, onClose, onEmptied }: BannerStackProps) {
+  const id = useId();
+  const root = useRef<HTMLDivElement>(null);
+  const [open, setOpen] = useState(false);
+  /** Position of the banner just closed: the focus goes to the one that took its place. */
+  const closed = useRef<number | null>(null);
+  const keys = items.map((i) => i.key).join('|');
+  useEffect(() => {
+    if (closed.current === null) return;
+    const at = closed.current;
+    closed.current = null;
+    const buttons = root.current?.querySelectorAll<HTMLButtonElement>('.mfp-banner__close') ?? [];
+    if (buttons.length > 0) buttons[Math.min(at, buttons.length - 1)]!.focus();
+    else onEmptied?.();
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- runs when the banners change
+  }, [keys]);
+  const stacked = items.length > 1;
+  const shown = stacked && !open ? items.slice(0, 1) : items;
+  const hidden = items.length - 1;
+  if (items.length === 0) return null;
+  return (
+    <div ref={root} id={id} className={cx('mfp-banner-stack', stacked && (open ? 'mfp-banner-stack--expanded' : 'mfp-banner-stack--collapsed'))}>
+      {shown.map(({ key, ...banner }, i) => (
+        <Banner
+          key={key}
+          {...banner}
+          tone="warning"
+          closeLabel={closeLabel}
+          onClose={() => {
+            closed.current = i;
+            onClose(key);
+          }}
+        />
+      ))}
+      {stacked && !open ? Array.from({ length: Math.min(hidden, 2) }, (_, i) => <span key={i} className="mfp-banner-stack__peek" aria-hidden="true" />) : null}
+      {stacked ? (
+        <button type="button" className="mfp-button mfp-button--text mfp-button--sm mfp-banner-stack__toggle" aria-expanded={open} aria-controls={id} onClick={() => setOpen(!open)}>
+          {open ? lessLabel : moreLabel(hidden)}
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d={open ? 'm6 15 6-6 6 6' : 'm6 9 6 6 6-6'} />
+          </svg>
+        </button>
+      ) : null}
+    </div>
   );
 }

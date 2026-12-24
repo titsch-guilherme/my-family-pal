@@ -1,0 +1,88 @@
+import type { AnswerEvent, Choice, Conversation, Decision, Feedback, Resolution, UndoResult } from './conversation.ts';
+
+export interface AssistantStart {
+  readonly availability: 'available' | 'limit_reached' | 'paused' | 'unavailable';
+  readonly limitResetsOn?: string;
+  readonly pausedUntil?: string;
+  readonly actingAs: { readonly memberId: string; readonly displayName: string };
+  /** Ids of the suggestions the role allows, in the order to show them (RN-IA-CONVERSA-007). */
+  readonly suggestions: readonly string[];
+  /** Whether this person can send photos in this environment (RN-IA-CONVERSA-018). */
+  readonly photoInput: boolean;
+}
+
+export interface ConversationSummary {
+  readonly conversationId: string;
+  readonly title: string;
+  /** Instant of the last message. */
+  readonly updatedAt: string;
+}
+
+/** Something the assistant did, tried or was refused on behalf of the person, or about one of their dependents. */
+export interface AssistantAction {
+  readonly actionId: string;
+  readonly occurredAt: string;
+  /** Built by the service, without health values (RF-IA-LIMITES-013). */
+  readonly summary: string;
+  readonly outcome: 'done' | 'declined' | 'failed' | 'cancelled';
+  readonly confirmation: 'none' | 'confirmed' | 'proposal';
+  /** Whom it was about, when not the person. */
+  readonly target?: { readonly displayName: string };
+  /** Who asked, when not the person. */
+  readonly requestedBy?: string;
+  readonly undone?: boolean;
+}
+
+export interface AssistantRequest {
+  readonly conversationId?: string;
+  /** Same id when sending again: the service answers the same request once. */
+  readonly clientMessageId: string;
+  /** Empty only with a photo. */
+  readonly text: string;
+  /** Already reduced on the device, without metadata. Sent each time the request is: the service deletes it once read. */
+  readonly photo?: Blob;
+  readonly suggestionId?: string;
+  /** The touch on a button: `text` is what it says, and only shows on the screen. */
+  readonly choice?: Choice;
+  readonly locale: 'pt-BR' | 'en-US';
+}
+
+/** The person has no family, or was removed from it: the assistant is not for them (RF-IA-CONVERSA-001). */
+export class NotInFamilyError extends Error {
+  override readonly name = 'NotInFamilyError';
+}
+
+/** The person deleted the conversation, here or on another device, or its 90 days are over (RF-IA-CONVERSA-009). */
+export class ConversationGoneError extends Error {
+  override readonly name = 'ConversationGoneError';
+}
+
+/** Outbound port of the assistant: the api-agente service. */
+export interface AssistantGateway {
+  /** Fails with `NotInFamilyError` for who is in no family. */
+  start(options?: { readonly signal?: AbortSignal }): Promise<AssistantStart>;
+  /** Fails with `ConversationGoneError` when the service no longer keeps it. */
+  conversation(conversationId: string, options?: { readonly signal?: AbortSignal }): Promise<Conversation>;
+  /** Every conversation of the person, newest first (RF-IA-CONVERSA-009). */
+  conversations(options?: { readonly signal?: AbortSignal }): Promise<readonly ConversationSummary[]>;
+  /** What the assistant did in the last 90 days, newest first (RF-IA-LIMITES-013). */
+  actions(options?: { readonly signal?: AbortSignal }): Promise<readonly AssistantAction[]>;
+  deleteConversation(conversationId: string): Promise<void>;
+  deleteAllConversations(): Promise<void>;
+  /** The answer as it arrives. Fails when the request is not accepted or the connection falls, with `ConversationGoneError` as above. */
+  send(
+    request: AssistantRequest,
+    options?: {
+      readonly signal?: AbortSignal;
+      /** The photo is up and the request goes out: until here the service has heard nothing, and nothing after an abort. */
+      readonly onUploaded?: () => void;
+    },
+  ): AsyncIterable<AnswerEvent>;
+  /** The touch on a confirmation card. Safe to repeat: the service carries out an action only once. */
+  decide(pendingActionId: string, decision: Decision): Promise<Resolution>;
+  /** The touch on "Desfazer" (RF-IA-CONVERSA-005). Safe to repeat. Fails when no answer came back. */
+  undo(actionId: string): Promise<UndoResult>;
+  /** What the person says of an answer (RF-IA-CONVERSA-017). The last one counts. */
+  rate(conversationId: string, messageId: string, feedback: Feedback): Promise<void>;
+  stop(conversationId: string, messageId: string): Promise<void>;
+}

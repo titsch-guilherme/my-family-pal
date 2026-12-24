@@ -56,7 +56,7 @@ describe('RF-IA-CONVERSA-009 Histórico de conversas', () => {
 
   it('[RF-IA-CONVERSA-009] C03 Retomar uma conversa', async () => {
     const { app, conversations } = await makeApp();
-    const base = { pendingActionId: 'pa-1', state: 'pending', expiresAt: '2026-12-08T14:00:00.000Z' };
+    const base = { pendingActionId: 'pa-1', state: 'pending', expiresAt: '2026-12-08T13:06:00.000Z' };
     const parts: MessagePart[] = [
       { type: 'text', text: 'Posso cancelar. Confirme no cartão.' },
       { ...base, type: 'confirmation', level: 'simple', titleKey: 'k', details: [], confirmLabelKey: 'k', actor: 'Guilherme' },

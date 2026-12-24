@@ -1,0 +1,144 @@
+import {
+  actingMember,
+  addDays,
+  addMonths,
+  assertDate,
+  assertToday,
+  boardOf,
+  detailsOf,
+  holderOf,
+  loadWindow,
+  occurrenceOf,
+  parseKey,
+  showOn,
+  type BoardDay,
+  type DirectoryMember,
+  type FamilyDirectory,
+  type OccurrenceView,
+  type TaskSeries,
+} from '@mfp/servico-tarefas-e-calendario-shared';
+import type { Actor } from '@mfp/service-kit';
+import { DomainError, ForbiddenError, NotFoundError } from '@mfp/service-kit/errors';
+import type { Clock, ReadModelRepository } from '../ports/read-model.ts';
+import { assertCaughtUp } from './read-your-writes.ts';
+import { maySee, searchTasks, type FoundTasks } from './search.ts';
+
+export interface QueryDeps {
+  readonly read: ReadModelRepository;
+  readonly clock: Clock;
+}
+
+export interface Caller {
+  readonly actor: Actor;
+}
+
+export interface TaskBoardParams {
+  readonly familyId: string;
+  readonly from: string;
+  readonly days: number;
+  readonly today: string;
+  readonly versions?: string;
+}
+
+export interface TaskBoard {
+  readonly days: ReadonlyArray<BoardDay>;
+  /** Reward requests without an answer; `null` for a dependent (RN-TAR-ESTRELA-012). */
+  readonly openRewardRequests: number | null;
+}
+
+export interface TaskParams {
+  readonly familyId: string;
+  readonly seriesId: string;
+  readonly occurrenceKey?: string;
+  readonly today: string;
+  readonly minVersion?: number;
+  readonly versions?: string;
+}
+
+export type TaskDetails = Pick<
+  TaskSeries,
+  'type' | 'title' | 'icon' | 'description' | 'assignment' | 'date' | 'time' | 'dayParts' | 'recurrence' | 'reminder' | 'stars' | 'durationMinutes' | 'createdBy' | 'updatedBy' | 'updatedAt' | 'version'
+> & { readonly seriesId: string; readonly occurrence: OccurrenceView | null; readonly canEdit: boolean };
+
+export interface SearchParams {
+  readonly familyId: string;
+  readonly text: string;
+  readonly today: string;
+  readonly nextToken?: string;
+  readonly versions?: string;
+}
+
+/** The board goes 12 months back and forth (RN-TAR-QUADRO-005). */
+const REACH_MONTHS = 12;
+
+/** Whoever an edit "for one member only" took out is no longer in the task. */
+const assignmentOf = ({ assignment, memberEnds }: TaskSeries): TaskSeries['assignment'] =>
+  assignment.kind === 'members' ? { ...assignment, memberIds: assignment.memberIds.filter((id) => !memberEnds[id]) } : assignment;
+
+/** Use cases of the query side (one per contract in `codigo/contratos/planner/queries`). */
+export const createQueryHandlers = ({ read, clock }: QueryDeps) => {
+  /** The member who asks, on the service's own family projection, before anything else is read. */
+  const authorize = async (actor: Actor, familyId: string, today: string): Promise<{ readonly directory: FamilyDirectory; readonly member: DirectoryMember }> => {
+    if (actor.type !== 'user' && actor.type !== 'assistant') throw new ForbiddenError('Operação permitida só a membros da família.', 'user-required');
+    const stored = await read.getDirectory(familyId);
+    const member = actingMember(stored?.directory, actor.userId);
+    assertToday(today, clock.now());
+    return { directory: (stored as NonNullable<typeof stored>).directory, member };
+  };
+
+  return {
+    /** RF-TAR-QUADRO-001, -002, -009. */
+    getTaskBoard: async ({ actor }: Caller, { familyId, from, days, today, versions }: TaskBoardParams): Promise<TaskBoard> => {
+      const { directory, member } = await authorize(actor, familyId, today);
+      assertDate(from, '/from');
+      const to = addDays(from, days - 1);
+      if (from < addMonths(today, -REACH_MONTHS) || to > addMonths(today, REACH_MONTHS)) {
+        throw new DomainError('period-out-of-range', 'O quadro vai até 12 meses para trás e para a frente.', 422, [{ pointer: '/from', detail: 'more than 12 months from today' }]);
+      }
+      await assertCaughtUp(read, familyId, versions);
+      const window = await loadWindow(read, directory, { from, to, today });
+      // The rewards part is not there yet: no request can be waiting.
+      return { days: boardOf(window, member), openRewardRequests: member.kind === 'dependent' ? null : 0 };
+    },
+
+    /** RF-TAR-QUADRO-007: the fields to see and edit and, with a key, how that occurrence is. */
+    getTask: async ({ actor }: Caller, { familyId, seriesId, occurrenceKey, today, minVersion, versions }: TaskParams): Promise<TaskDetails> => {
+      const { directory, member } = await authorize(actor, familyId, today);
+      await assertCaughtUp(read, familyId, [minVersion ? `task/${seriesId}:${minVersion}` : '', versions].filter(Boolean).join(','));
+      const series = await read.get(familyId, 'TASK', seriesId);
+      if (!series || series.deleted) throw new NotFoundError('Esta tarefa não existe mais.', 'task-not-found');
+      const day = (occurrenceKey && parseKey(occurrenceKey)?.date) || today;
+      const window = occurrenceKey ? await loadWindow(read, directory, { from: day, to: day, today }, [occurrenceKey]) : undefined;
+      const o = occurrenceKey ? occurrenceOf(series, directory, occurrenceKey, window?.marks.get(occurrenceKey)) : undefined;
+      // Theirs only this time, or from before they left the series, is theirs too.
+      const own = o && holderOf(o, window?.marks.get(o.key)) === member.memberId;
+      if (!own && !maySee(series, member)) throw new ForbiddenError('O dependente só vê as próprias tarefas e as livres.', 'dependent-own-tasks-only');
+      const { type, date, time, dayParts, recurrence, createdBy, updatedBy, updatedAt, version } = series;
+      return {
+        seriesId,
+        type,
+        ...(o ? detailsOf(o) : detailsOf({ series, change: null })),
+        assignment: assignmentOf(series),
+        date,
+        time,
+        dayParts,
+        recurrence,
+        occurrence: o && window ? showOn(o, day, window, member) : null,
+        createdBy,
+        updatedBy,
+        updatedAt,
+        canEdit: member.kind === 'adult',
+        version,
+      };
+    },
+
+    /** RF-TAR-QUADRO-004. */
+    searchTasks: async ({ actor }: Caller, { familyId, text, today, nextToken, versions }: SearchParams): Promise<FoundTasks> => {
+      const { directory, member } = await authorize(actor, familyId, today);
+      await assertCaughtUp(read, familyId, versions);
+      return searchTasks(read, directory, member, { text, today, nextToken });
+    },
+  };
+};
+
+export type QueryHandlers = ReturnType<typeof createQueryHandlers>;

@@ -4,8 +4,8 @@
 // No account is needed: the landing is public. Nothing is mocked or intercepted; requests are only watched.
 //
 // Covers (requirement · case), as the coverage matrix of the module records:
-//   RF-LND-COOKIES-001 · C01 Primeira visita; C03 Visita com escolha já feita
-//   RF-LND-COOKIES-002 · C01 Opções do aviso; C02 Recusar
+//   RF-LND-COOKIES-001 · C01 Primeira visita; C02 Aviso não bloqueia a página; C03 Visita com escolha já feita
+//   RF-LND-COOKIES-002 · C01 Opções do aviso; C02 Recusar; C04 Fechar sem escolher
 //   RF-LND-COOKIES-003 · C01 Antes da escolha
 //   RF-LND-COOKIES-004 · C01 Abrir as preferências
 //   RF-LND-COOKIES-005 · C01 Escolha lembrada; C03 Mesma escolha no web-app
@@ -33,12 +33,11 @@
 //                        dependente; C05 Sem acesso à conta Google
 //   RF-LND-IDIOMA-004  · C03 Endereços que não têm idioma
 //   RF-LND-IDIOMA-005  · C01 Usar no navegador em pt-BR
-//   RF-LND-INEXISTENTE-001 · C02 Idioma do 404; C03 Não indexar
+//   RF-LND-INEXISTENTE-001 · C01 Endereço inexistente; C02 Idioma do 404; C03 Não indexar
 //   RF-LND-INEXISTENTE-002 · C01 Link de convite; C02 Endereço do app
 // What the published landing does not do as the scenario says stays out of this list and goes to the coverage matrix
 // as still to cover, with the divergence reported (the header shortcut "Como funciona", the order of the features page,
-// the status code of the 404, the notice over the hero button at 1280×720, the sections whose text is short of the
-// scenario).
+// the sections whose text is short of the scenario).
 import { consentCookie, expect, test, watchAnalytics } from '../../support/site.mjs';
 
 const consentNotice = (page) => page.getByRole('region', { name: 'Consentimento de cookies' });
@@ -82,6 +81,8 @@ test('[RF-LND-COOKIES-001][RF-LND-COOKIES-002][RF-LND-COOKIES-003][RF-LND-COOKIE
     const [a, r] = [await box(accept), await box(refuse)];
     expect(Math.abs(a.height - r.height)).toBeLessThanOrEqual(1);
     expect(Math.abs(a.y - r.y)).toBeLessThanOrEqual(1);
+    const look = (button) => button.evaluate((el) => [getComputedStyle(el).backgroundColor, getComputedStyle(el).color, getComputedStyle(el).borderColor]);
+    expect(await look(accept)).toEqual(await look(refuse));
     await notice.getByRole('button', { name: 'Personalizar' }).click();
     await expect(preferences(page)).toBeVisible();
     await expect(preferences(page)).toContainText('nenhuma escolha ainda');
@@ -96,6 +97,30 @@ test('[RF-LND-COOKIES-001][RF-LND-COOKIES-002][RF-LND-COOKIES-003][RF-LND-COOKIE
     await header(page).getByRole('link', { name: 'Perguntas' }).click();
     await expect(page).toHaveURL(/\/pt-br\/#faq$/);
     await expect(section(page, 'Perguntas frequentes')).toBeInViewport();
+    await expect(consentNotice(page)).toBeVisible();
+  });
+
+  await test.step('o aviso não cobre a chamada principal do hero: canto direito no computador, topo da página no celular (COOKIES-001 C02)', async () => {
+    for (const viewport of [{ width: 1280, height: 720 }, { width: 390, height: 664 }]) {
+      await page.setViewportSize(viewport);
+      await page.goto(url('/pt-br/'));
+      const [notice, form] = [await box(consentNotice(page)), await box(heroForm(page))];
+      const apart = notice.x + notice.width <= form.x || form.x + form.width <= notice.x || notice.y + notice.height <= form.y || form.y + form.height <= notice.y;
+      expect(apart, `${viewport.width}×${viewport.height}`).toBe(true);
+    }
+    // In the page flow on the phone: above the header, which it pushes down.
+    const [notice, top] = [await box(consentNotice(page)), await box(header(page))];
+    expect(notice.y + notice.height).toBeLessThanOrEqual(top.y);
+    await page.setViewportSize({ width: 1280, height: 720 });
+  });
+
+  await test.step('sair sem escolher vale como recusa: nada é medido e o aviso volta na página seguinte (COOKIES-002 C04)', async () => {
+    // The approved notice has no close button (DIV-542): the visitor leaves it unanswered.
+    await page.goto(url('/pt-br/features/'));
+    await expect(consentNotice(page)).toBeVisible();
+    expect(await consentCookie(context)).toBeNull();
+    expect(analytics).toEqual([]);
+    await page.goto(url('/pt-br/'));
     await expect(consentNotice(page)).toBeVisible();
   });
 
@@ -268,6 +293,8 @@ test('[RF-LND-COOKIES-001][RF-LND-COOKIES-002][RF-LND-COOKIES-003][RF-LND-COOKIE
   });
 
   await test.step('tela pequena: os atalhos vão para um menu que abre e fecha pelo teclado, com Entrar e o idioma ao alcance (INICIO-001 C06)', async () => {
+    // The header is pre-rendered: the menu button is visible before the page script that opens it has run.
+    await page.waitForLoadState('load');
     await page.setViewportSize({ width: 375, height: 800 });
     const menu = header(page).getByRole('button', { name: 'Abrir menu' });
     await expect(menu).toBeVisible();
@@ -354,8 +381,11 @@ test('[RF-LND-COOKIES-001][RF-LND-COOKIES-002][RF-LND-COOKIES-003][RF-LND-COOKIE
     await expect(page.getByText('Tem um convite? Abra o link recebido.')).toBeVisible();
   });
 
-  await test.step('404 em pt-BR com cabeçalho, rodapé, caminhos de volta e fora dos buscadores (INEXISTENTE-001 C02 e C03)', async () => {
-    await page.goto(url('/pt-br/page-that-does-not-exist'));
+  await test.step('404 em pt-BR: código 404 no próprio endereço, cabeçalho, rodapé, caminhos de volta e fora dos buscadores (INEXISTENTE-001 C01 a C03)', async () => {
+    const response = await page.goto(url('/pt-br/page-that-does-not-exist'));
+    // Not a redirect to a page that answers 200 (DIV-175); the host only adds the final slash.
+    expect(response.status()).toBe(404);
+    await expect(page).toHaveURL(/\/pt-br\/page-that-does-not-exist\/?$/);
     await expect(page.locator('html')).toHaveAttribute('lang', 'pt-BR');
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Esta página não está aqui.');
     await expect(page.getByRole('link', { name: 'Ir para o início' })).toHaveAttribute('href', '/pt-br/');
@@ -369,10 +399,23 @@ test('[RF-LND-COOKIES-001][RF-LND-COOKIES-002][RF-LND-COOKIES-003][RF-LND-COOKIE
     expect(sitemap).not.toMatch(/\/404\b/);
   });
 
+  await test.step('endereços publicados sem a barra final continuam abrindo (RNF-LANDING-COMPAT-001)', async () => {
+    for (const path of ['/pt-br', '/pt-br/features', '/pt-br/terms', '/pt-br/privacy', '/pt-br/delete-account']) {
+      const response = await page.goto(url(path));
+      expect(response.status(), path).toBe(200);
+      await expect(page).toHaveURL(url(`${path}/`));
+    }
+  });
+
   await test.step('endereços reservados: o convite abre a página de convite sem prefixo de idioma, e /app/ responde pelo web-app (INEXISTENTE-002 C01 e C02, IDIOMA-004 C03)', async () => {
     await page.goto(url('/invite/abc123'));
     await expect(page).toHaveURL(url('/invite/abc123'));
     await expect(page.getByRole('heading', { name: 'Este convite não está mais disponível' })).toBeVisible();
+    // Longer than the old check and shorter than a real token: unavailable, not a connection error (DIV-183).
+    for (const path of ['/invite/nao-existe-e2e-01', '/app/invite/nao-existe-e2e-01']) {
+      await page.goto(url(path));
+      await expect(page.getByRole('heading', { name: 'Este convite não está mais disponível' })).toBeVisible();
+    }
     await expect(page.getByRole('heading', { name: 'Esta página não está aqui.' })).toHaveCount(0);
 
     await page.goto(url('/app/anything-e2e'));

@@ -4,7 +4,7 @@ status: gerado
 rf: RF-IA-REGISTRO-001
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/registro-alimentar]
 afeta: [servico-alimentacao, api-agente, app-android, app-ios, web-app]
-atualizado: 2026-12-23
+atualizado: 2026-12-24
 ---
 
 # RF-IA-REGISTRO-001 — Registrar uma refeição a partir de uma descrição livre
@@ -18,7 +18,7 @@ Requisito: [RF-IA-REGISTRO-001](../../../../01-requisitos-funcionais/04-assisten
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
 | `servico-alimentacao` | [servico-alimentacao.md](servico-alimentacao.md) | a fazer | pronta |
-| `api-agente` | [api-agente.md](api-agente.md) | a fazer | pronta |
+| `api-agente` | [api-agente.md](api-agente.md) | em implementação | pronta |
 | `app-android` | [app-android.md](app-android.md) | a fazer | pronta |
 | `app-ios` | [app-ios.md](app-ios.md) | a fazer | pronta |
 | `web-app` | [web-app.md](web-app.md) | a fazer | pronta |

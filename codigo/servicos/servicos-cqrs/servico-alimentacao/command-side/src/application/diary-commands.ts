@@ -12,6 +12,7 @@ import {
   dayPrefix,
   entryKey,
   foodEntry,
+  plannedEntry,
   quickEntry,
   recipeEntry,
   restrictionWarnings,
@@ -21,7 +22,7 @@ import {
   type RecipeSnapshot,
 } from '../domain/diary.ts';
 import { event, type DomainEvent } from '../domain/events.ts';
-import type { BaseFood, FamilyFood, Macros } from '../domain/food.ts';
+import { named, type BaseFood, type FamilyFood, type Locale, type Macros } from '../domain/food.ts';
 import { favoriteKey, type MemberRestrictions } from '../domain/member-data.ts';
 import { memberServing, mondayOf, type WeeklyMenu } from '../domain/menu.ts';
 import type { BaseCatalog, Delete, Put, StoredRecord } from '../ports/write-store.ts';
@@ -47,6 +48,8 @@ export interface LogFoodBody {
   readonly date: string;
   readonly meal: string;
   readonly items: ReadonlyArray<LogItem>;
+  /** Language of the app (DEC-347): entries of base items keep the name in it. */
+  readonly locale?: Locale;
 }
 
 export interface UpdateDiaryEntryBody {
@@ -71,6 +74,8 @@ export interface LogPlannedMealBody {
     readonly measureId?: string;
     readonly quantity: number;
   };
+  /** Language of the app (DEC-347): a food in place of the planned one keeps its name in it. */
+  readonly locale?: Locale;
 }
 
 export interface EntryRef {
@@ -153,7 +158,7 @@ export function diaryCommands(deps: DiaryDeps) {
           if (item.kind === 'food') {
             const food = item.foodId ? await loadFood(body.familyId, item.foodId) : undefined;
             if (!food) throw new NotFoundError('Food not found in the catalog.', 'food-not-found');
-            entries.push(foodEntry(ctx, food, item));
+            entries.push(foodEntry(ctx, named(food, body.locale), item));
           } else if (item.kind === 'recipe') {
             if (!item.recipeId) throw new NotFoundError('Recipe not found in the family.', 'recipe-not-found');
             entries.push(recipeEntry(ctx, await loadRecipe(body.familyId, item.recipeId), item.quantity));
@@ -230,7 +235,7 @@ export function diaryCommands(deps: DiaryDeps) {
 
     /**
      * CMD-LogPlannedMeal (RF-ALI-DIARIO-006, RN-ALI-DIARIO-007): the meal of the menu becomes an entry of the member,
-     * with the recipe copied in the menu and his serving there (1 when he has no target), marked "from the menu". With a
+     * with the dish copied in the menu and his serving there (1 when he has no target), marked "from the menu". With a
      * `replacement` (RN-ALI-DIARIO-020) the entry is that food or recipe, still linked to the menu meal.
      */
     logPlannedMeal: (env: CommandEnvelope, body: LogPlannedMealBody): Promise<CommandOutput> =>
@@ -248,12 +253,12 @@ export function diaryCommands(deps: DiaryDeps) {
         if (swap?.kind === 'food') {
           const food = swap.foodId ? await loadFood(body.familyId, swap.foodId) : undefined;
           if (!food) throw new NotFoundError('Food not found in the catalog.', 'food-not-found');
-          entry = { ...foodEntry(ctx, food, swap), menuRef };
+          entry = { ...foodEntry(ctx, named(food, body.locale), swap), menuRef };
         } else if (swap?.kind === 'recipe') {
           if (!swap.recipeId) throw new NotFoundError('Recipe not found in the family.', 'recipe-not-found');
           entry = recipeEntry(ctx, await loadRecipe(body.familyId, swap.recipeId), swap.quantity, menuRef);
         } else {
-          entry = recipeEntry(ctx, planned.recipe, body.servings ?? memberServing(planned, target.memberId), menuRef);
+          entry = plannedEntry(ctx, planned.recipe, body.servings ?? memberServing(planned, target.memberId), menuRef);
         }
         return {
           puts: putEntry(entry, 0),

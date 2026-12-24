@@ -25,7 +25,7 @@ atualizado: 2026-12-13
 - Requisitos: RF-BKO-USOIA-005, RF-BKO-USOIA-002, RF-BKO-USOIA-006.
 
 **Caminho feliz**
-1. "Rafa" abre "Consumo" e compara o custo médio por família ativa com a meta.
-2. Abre "Parâmetros", altera o teto e lê a prévia (quantas famílias voltam ou param).
+1. "Rafa" abre "Visão do mês" e compara o custo médio por família ativa com a meta.
+2. Abre "Teto e limites", altera o teto e lê a prévia (quantas famílias voltam ou param).
 3. Confirma com a passkey; o valor vale em até 1 minuto.
 4. Se o resultado for ruim, volta ao valor anterior pelo histórico.

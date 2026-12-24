@@ -208,6 +208,20 @@ enum T {
     static var preferencesUnitsTrainingLoad: String { pick("Carga dos treinos", "Training load") }
     static var preferencesUnitsFood: String { pick("Alimentos", "Food") }
     static var preferencesUnitsFixedNote: String { pick("Energia fica sempre em kcal, e dobras cutâneas, em mm.", "Energy is always in kcal, and skinfolds in mm.") }
+    static var preferencesTraining: String { pick("Padrões de treino", "Workout defaults") }
+    static func preferencesTrainingMeta(_ sets: Int, _ reps: Int, _ seconds: Int, _ rest: String) -> String { pick("\(sets) × \(reps) · \(sets) × \(seconds) s por tempo · descanso \(rest)", "\(sets) × \(reps) · \(sets) × \(seconds) s timed · \(rest) rest") }
+    static var preferencesTrainingBody: String { pick("Valem para os exercícios que entrarem nos seus treinos daqui em diante. Os que já estão nos treinos não mudam.", "They apply to exercises added to your workouts from now on. Exercises already in your workouts don't change.") }
+    static func preferencesTrainingBodyDependent(_ name: String) -> String { pick("Valem para os exercícios que entrarem nos treinos de \(name) daqui em diante. Os que já estão nos treinos não mudam.", "They apply to exercises added to \(name)'s workouts from now on. Exercises already in the workouts don't change.") }
+    static var preferencesTrainingSets: String { pick("Séries", "Sets") }
+    static var preferencesTrainingReps: String { pick("Repetições", "Reps") }
+    static var preferencesTrainingSeconds: String { pick("Tempo por série", "Time per set") }
+    static var preferencesTrainingRest: String { pick("Descanso entre séries", "Rest between sets") }
+    static var preferencesTrainingUnitSeconds: String { pick("s", "s") }
+    static var preferencesTrainingUnitMinutes: String { pick("min", "min") }
+    static var preferencesTrainingSetsInvalid: String { pick("Use de 1 a 20 séries.", "Enter 1 to 20 sets.") }
+    static var preferencesTrainingRepsInvalid: String { pick("Use de 1 a 200 repetições.", "Enter 1 to 200 reps.") }
+    static var preferencesTrainingSecondsInvalid: String { pick("Use de 5 a 7.200 segundos.", "Enter 5 to 7,200 seconds.") }
+    static var preferencesTrainingRestInvalid: String { pick("Use de 0:00 a 10:00.", "Enter 0:00 to 10:00.") }
     static var dependentMeta: String { pick("Menor de idade · gerenciado por você", "Minor · managed by you") }
     static var dependentMetaOther: String { pick("Menor de idade", "Minor") }
     static var dependentControlTitle: String { pick("Você controla tudo", "You're in control") }

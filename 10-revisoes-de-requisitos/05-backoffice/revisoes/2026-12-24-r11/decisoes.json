@@ -1,0 +1,35 @@
+{
+ "formato": "mfp-revisao/1",
+ "modulo": "05-backoffice",
+ "rodada": "2026-12-24-r11",
+ "gerado_em": "2026-12-24T01:22:20",
+ "exportado_em": "2026-12-24T01:35:18Z",
+ "revisor": "Guilherme",
+ "comentario_geral": "Aprovado no cartão da r11, na thread \"Implementar o módulo do backoffice\", em 2026-12-24 01:35 UTC (\"Aprovar a r11\").",
+ "itens": {
+  "RF:RF-BKO-ACESSO-001": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "81f0d902de270db9",
+   "tipo": "RF",
+   "id": "RF-BKO-ACESSO-001",
+   "titulo": "Entrar com passkey"
+  },
+  "CT:RF-BKO-ACESSO-001": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "cef31a0bed04cf81",
+   "tipo": "CT",
+   "id": "RF-BKO-ACESSO-001 · casos de teste",
+   "titulo": "Entrar com passkey"
+  },
+  "TELA:backoffice/Entrar": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "de6084d409294df7",
+   "tipo": "TELA",
+   "id": "backoffice/Entrar",
+   "titulo": "1. Entrar no backoffice"
+  }
+ }
+}

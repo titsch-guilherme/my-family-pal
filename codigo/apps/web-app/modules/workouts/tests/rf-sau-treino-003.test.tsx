@@ -5,6 +5,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { MARINA, THEO } from '../src/adapters/outbound/fake-household.ts';
 import { copyTargets } from '../src/domain/members.ts';
 import { firstRestDay, nextLetter } from '../src/domain/new-workout.ts';
+import type { Plan } from '../src/domain/workouts.ts';
 import { button, renderWorkouts } from './harness.tsx';
 
 afterEach(cleanup);
@@ -207,6 +208,23 @@ describe('RF-SAU-TREINO-003', () => {
     await waitFor(() => expect(newWorkouts(fake, 'Treino D')).toHaveLength(1));
     expect(plan(fake, 'p-marina').days!.find((d) => d.weekday === 'wed')).toMatchObject({ workoutId: newWorkouts(fake, 'Treino D')[0]!.workoutId, time: '18:00' });
     expect(fake.state.library.workouts.has('w-marina-b')).toBe(true);
+  });
+
+  it.each([
+    ['C06', 'end', 'o ciclo encheu', <P extends Plan>(p: P): P => ({ ...p, cycle: Array.from({ length: 28 }, () => p.cycle![0]!) })],
+    ['C07', 'tue', 'o plano ativo virou por estrutura', <P extends Plan>(p: P): P => p],
+  ])('[RF-SAU-TREINO-003] %s lugar recusado pelo serviço (%s: %s): avisa e guarda como treino livre', async (_case, place, _why, change) => {
+    // The plan was changed on another device after the place was chosen (review of PR 432, finding 3).
+    const fake = await renderWorkouts(`/workouts/new?ex=barbell-bench-press&name=Bra%C3%A7os&place=${place}`, { protoStates: false });
+    await screen.findByText('Supino reto com barra');
+    fake.state.library.plans = fake.state.library.plans.map((p) => (p.planId === 'p-ppl' ? change(p) : p));
+    const before = plan(fake, 'p-ppl').cycle;
+    fireEvent.click(await button('Salvar'));
+    expect(await screen.findByText('O plano de treino mudou e o lugar escolhido não existe mais. Salve de novo para guardar como treino livre.')).toBeTruthy();
+    expect(newWorkouts(fake, 'Braços')).toHaveLength(0);
+    fireEvent.click(await button('Salvar'));
+    await waitFor(() => expect(newWorkouts(fake, 'Braços')).toHaveLength(1));
+    expect(plan(fake, 'p-ppl').cycle).toEqual(before);
   });
 
   it('[RF-SAU-TREINO-003] C08 Treino livre', async () => {

@@ -17,11 +17,14 @@ import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.performScrollTo
 import com.myfamilypal.core.designsystem.theme.MfpTheme
+import com.myfamilypal.core.navigation.CreatedFood
 import com.myfamilypal.core.navigation.LocalMfpNavigator
 import com.myfamilypal.core.navigation.MfpNavigator
 import com.myfamilypal.core.navigation.MfpRoute
+import com.myfamilypal.core.networking.FixedConnectivity
 import com.myfamilypal.feature.foods.adapters.inbound.FamilyFoodViewModel
 import com.myfamilypal.feature.foods.adapters.inbound.FoodAllergensRoute
+import com.myfamilypal.feature.foods.adapters.inbound.FoodMenuMealsRoute
 import com.myfamilypal.feature.foods.adapters.inbound.FoodDetailRoute
 import com.myfamilypal.feature.foods.adapters.inbound.FoodDetailViewModel
 import com.myfamilypal.feature.foods.adapters.inbound.FoodFormRoute
@@ -114,8 +117,12 @@ class FoodsWorld(persona: FakePersona = FakePersona.Adult, service: (FoodsGatewa
     var now = FAKE_DIARY_NOW
     val diary = DiaryUseCases(answers) { now }
     val changes = FoodsChanges()
+    val createdFood = CreatedFood()
     val navigator = RecordingNavigator()
     val reader = FakeBarcodeReader()
+
+    /** The connection of the diary (RN-ALI-DIARIO-019); `set(false)` drops it. */
+    val connectivity = FixedConnectivity()
 
     fun food(id: String) = state.family.firstOrNull { it.foodId == id }
 }
@@ -142,14 +149,16 @@ class FoodsScreens(
 
     fun list() = FoodsListViewModel(world.useCases, world.changes).also { vm -> show { FoodsRoute(vm) } }
     fun detail(id: String) = FoodDetailViewModel(world.diary, world.useCases, world.changes).also { vm -> show { FoodDetailRoute(id, vm) } }
-    fun form(id: String? = null, barcode: String? = null) = FoodFormViewModel(world.useCases, world.changes).also { vm -> show { FoodFormRoute(id, vm, barcode) } }
+    fun form(id: String? = null, barcode: String? = null, forRecipe: Boolean = false) =
+        FoodFormViewModel(world.useCases, world.changes, world.createdFood).also { vm -> show { FoodFormRoute(id, vm, barcode, forRecipe) } }
     fun measures(id: String) = FamilyFoodViewModel(world.useCases, world.changes).also { vm -> show { FoodMeasuresRoute(id, vm) } }
     fun allergens(id: String) = FamilyFoodViewModel(world.useCases, world.changes).also { vm -> show { FoodAllergensRoute(id, vm) } }
-    fun diary(member: String? = null, date: String? = null) = DiaryViewModel(world.diary, world.useCases, world.changes).also { vm -> show { DiaryRoute(member, date, vm) } }
+    fun menuMeals(id: String) = FamilyFoodViewModel(world.useCases, world.changes).also { vm -> show { FoodMenuMealsRoute(id, vm) } }
+    fun diary(member: String? = null, date: String? = null) = DiaryViewModel(world.diary, world.useCases, world.changes, world.connectivity).also { vm -> show { DiaryRoute(member, date, vm) } }
     fun meal(meal: String, member: String = "guilherme", date: String = "2026-12-12") =
-        DiaryViewModel(world.diary, world.useCases, world.changes).also { vm -> show { MealDetailRoute(member, date, meal, vm) } }
+        DiaryViewModel(world.diary, world.useCases, world.changes, world.connectivity).also { vm -> show { MealDetailRoute(member, date, meal, vm) } }
     fun nutrients(member: String = "guilherme", date: String = "2026-12-12") =
-        DiaryViewModel(world.diary, world.useCases, world.changes).also { vm -> show { NutrientsRoute(member, date, vm) } }
+        DiaryViewModel(world.diary, world.useCases, world.changes, world.connectivity).also { vm -> show { NutrientsRoute(member, date, vm) } }
     private fun targetsVm() = TargetsViewModel(world.diary, world.useCases, world.changes)
     private fun restrictionsVm() = RestrictionsViewModel(world.diary, world.useCases, world.changes)
     fun targets(member: String = "guilherme") = targetsVm().also { vm -> show { TargetsRoute(member, vm) } }

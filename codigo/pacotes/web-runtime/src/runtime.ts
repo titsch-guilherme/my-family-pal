@@ -1,7 +1,7 @@
 import { QueryClient } from '@tanstack/react-query';
 import { createCognitoSessionProvider, type SessionProvider } from '@mfp/web-auth';
 import type { RuntimeConfig } from '@mfp/web-config';
-import { createFetchHttpClient, retryRead, type HttpClient } from '@mfp/web-networking';
+import { createFetchHttpClient, retryRead, type HttpClient, type StreamingHttpClient } from '@mfp/web-networking';
 import { createConsoleTelemetry, noopTelemetry, type Telemetry } from '@mfp/web-telemetry';
 import { createRumTelemetryFromConfig, type RumClientFactory } from '@mfp/web-telemetry/rum';
 import { localDevSession } from './dev-session.local.ts';
@@ -10,7 +10,7 @@ import { localDevSession } from './dev-session.local.ts';
 export interface WebRuntime {
   readonly config: RuntimeConfig;
   readonly session: SessionProvider;
-  readonly http: { readonly api: HttpClient; readonly agent: HttpClient };
+  readonly http: { readonly api: HttpClient; readonly agent: StreamingHttpClient };
   readonly telemetry: Telemetry;
   readonly queryClient: QueryClient;
 }

@@ -1,4 +1,5 @@
 import type { FamilyDirectory } from '../../../domain/members.ts';
+import type { Reveal } from '../../../domain/reveal.ts';
 import type { MemberHealth } from '../../../domain/member-health.ts';
 import { DirectoryConflictError, type MirroredKind, type MirroredRecord } from '../../../ports/read-model.ts';
 
@@ -64,6 +65,17 @@ export class MemoryMirror {
 
   async deleteDirectory(familyId: string) {
     this.directories.delete(familyId);
+  }
+
+  readonly reveals = new Map<string, Reveal>();
+
+  async putReveal(reveal: Reveal) {
+    const k = `${reveal.familyId}|${reveal.memberId}|${reveal.operatorId}`;
+    if ((this.reveals.get(k)?.revealedUntil ?? '') < reveal.revealedUntil) this.reveals.set(k, reveal);
+  }
+
+  async getReveal(familyId: string, memberId: string, operatorId: string) {
+    return this.reveals.get(`${familyId}|${memberId}|${operatorId}`);
   }
 
   readonly healths = new Map<string, { health: MemberHealth; version: number }>();

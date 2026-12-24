@@ -135,6 +135,7 @@ private fun ProgressScreen(vm: ProgressViewModel, s: HealthSnapshot, snackbar: S
         else -> stringResource(R.string.nav_health)
     }
     HealthFrame(
+        wideBottom = 84.dp,
         title = goal?.title ?: metricLabel(metric),
         snackbar = snackbar,
         overline = overline,

@@ -9,7 +9,7 @@ import { rankSwaps } from '@mfp/contracts/health/exercise-swap.ts';
 import type { Call } from '../../domain/household-gateway.ts';
 import { catalogExercises, sharedPrimaryMuscles } from '../../domain/exercises.ts';
 import type { LibraryGateway } from '../../domain/library-gateway.ts';
-import type { ActiveSession, FinishOptions, FinishResult, SessionExercise, SessionSet } from '../../domain/session.ts';
+import { sessionChanges, summarize, type ActiveSession, type FinishOptions, type FinishResult, type SavedSession, type SessionExercise, type SessionSet, type WorkoutTake } from '../../domain/session.ts';
 import type { ExerciseChoice, SessionGateway } from '../../domain/session-gateway.ts';
 import { estimatedOneRepMax, type ExerciseHistoryItem, type Workout } from '../../domain/workouts.ts';
 import { GUILHERME, NOW, THEO } from './fake-household.ts';
@@ -218,6 +218,22 @@ function theoInProgress(): ActiveSession {
   };
 }
 
+/** States of the main screens with a workout in progress (Objetivos, RF-SAU-EXECUCAO-015). */
+export const SESSION_BAR_STATES: ReadonlyArray<string> = ['treinoEmAndamento', 'treinoDescanso', 'treinoPausado', 'treinoDoTheo'];
+
+/** "Puxar 1 · 12:04 · Exercício 3 de 7", resting for 45 s more or paused; or Theo's, 8:30 in, at the second exercise. */
+function onSessionBar(variant: string): ActiveSession {
+  const ago = (min: number, s: number) => at(NOW - (min * 60 + s) * 1000);
+  if (variant === 'treinoDoTheo') return { ...theoInProgress(), startedAt: ago(8, 30), current: 1 };
+  return {
+    ...pullInProgress(variant),
+    startedAt: ago(12, 4),
+    current: 2,
+    rest: variant === 'treinoDescanso' ? { endsAt: NOW + 45_000, totalSeconds: 60, exercise: 2 } : null,
+    pausedAt: variant === 'treinoPausado' ? at(NOW) : null,
+  };
+}
+
 const pending = (e: SessionExercise): SessionExercise => ({ ...e, sets: e.sets.map(({ completedAt: _c, ...v }) => v) });
 
 /**
@@ -281,6 +297,24 @@ export function freeToSummarize(): ActiveSession {
   };
 }
 
+/** The saved workouts of ResumoTreino `jaSalvo*`, as the assistant opens them (RF-SAU-EXECUCAO-017). */
+export function savedSession(variant: string): SavedSession {
+  const free = variant === 'jaSalvoLivre';
+  const session = free ? freeToSummarize() : pullToSummarize(variant);
+  // Already taken: the workout has today's exercise, so it is no longer a swap.
+  const taken = variant === 'jaSalvoAtualizado';
+  const exercises = taken ? session.exercises.map(({ swappedFrom: _s, ...e }) => e) : session.exercises;
+  return {
+    sessionId: `s-${variant}`,
+    memberId: session.memberId,
+    workoutName: session.workoutName,
+    performedAt: at(NOW),
+    summary: summarize({ ...session, exercises }, NOW),
+    changes: free || taken ? null : { ...sessionChanges(session), loadsDiffer: true },
+    canSaveAsWorkout: free,
+  };
+}
+
 /** The empty free workout ExecucaoTreino `livre` starts with. */
 const freeEmpty = (): ActiveSession => ({
   sessionId: 's-livre',
@@ -311,7 +345,10 @@ function seed(variant: string | null, summary: boolean): Map<string, ActiveSessi
   if (!variant) return map;
   if (variant === 'livre') map.set(GUILHERME, summary ? freeToSummarize() : freeEmpty());
   else if (SUMMARY_STATES.includes(variant)) map.set(GUILHERME, pullToSummarize(variant));
-  else if (variant === 'dependente') map.set(THEO, theoInProgress());
+  else if (SESSION_BAR_STATES.includes(variant)) {
+    const s = onSessionBar(variant);
+    map.set(s.memberId, s);
+  } else if (variant === 'dependente') map.set(THEO, theoInProgress());
   else if (!['segundoPlano', 'naoIniciado'].includes(variant)) map.set(GUILHERME, pullInProgress(variant));
   return map;
 }
@@ -333,6 +370,11 @@ export interface FakeSessionState {
   drafts: ActiveSession[];
   finished: Array<{ readonly session: ActiveSession; readonly options: FinishOptions }>;
   discarded: string[];
+  /** Saved sessions by id, and what was taken from each to its workout. */
+  saved: Map<string, SavedSession>;
+  taken: Array<{ readonly sessionId: string; readonly take: WorkoutTake }>;
+  /** Sessions whose workout changed after them: taking them is refused. */
+  changedLater: Set<string>;
   /** Sessions of an exercise, newest first, when a scenario needs its own (RF-SAU-EXECUCAO-012). */
   history: Map<string, ReadonlyArray<ExerciseHistoryItem>>;
   /** No network: finishing keeps the session on the device as "Não sincronizada". */
@@ -362,6 +404,9 @@ export const createFakeSessionState = (variant: string | null = null, summary = 
   drafts: [],
   finished: [],
   discarded: [],
+  saved: new Map(variant?.startsWith('jaSalvo') ? [[`s-${variant}`, savedSession(variant)]] : []),
+  taken: [],
+  changedLater: new Set(),
   history: new Map(variant && variant !== 'historico' ? [['dumbbell-pullover', variant === 'primeiraVez' ? [] : variant === 'sugestaoCarga' ? sessionsAt(14, [12, 12, 12], [12, 12, 12], [13, 12, 12]) : noted(sessionsAt(14, [12, 12, 12, 10], [12, 12, 12]))]] : []),
   offline: variant === 'semRede',
 });
@@ -464,6 +509,25 @@ export function createFakeSessionGateway(state: FakeSessionState, library: Libra
       await sleep(latencyMs);
       state.discarded.push(session.sessionId);
       state.sessions.delete(session.memberId);
+    },
+    async getSavedSession(sessionId) {
+      await sleep(latencyMs);
+      const saved = state.saved.get(sessionId);
+      if (!saved) throw Object.assign(new Error('session-not-found'), { status: 404 });
+      return saved;
+    },
+    async takeToWorkout(sessionId, take) {
+      await sleep(latencyMs);
+      if (state.changedLater.has(sessionId)) return 'changed';
+      state.taken.push({ sessionId, take });
+      const saved = state.saved.get(sessionId)!;
+      if (take.saveAsNewWorkoutName)
+        await library.createWorkout(saved.memberId, {
+          name: take.saveAsNewWorkoutName,
+          exercises: saved.summary.exercises.map((e) => ({ exerciseId: e.exerciseId, sets: e.sets.map(({ completedAt: _c, ...v }) => v), restSeconds: e.restSeconds })),
+        });
+      state.saved.set(sessionId, { ...saved, changes: null, canSaveAsWorkout: false });
+      return 'updated';
     },
     async exerciseHistory(_memberId, exerciseId, _call?: Call): Promise<ReadonlyArray<ExerciseHistoryItem>> {
       await sleep(latencyMs);

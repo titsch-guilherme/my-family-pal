@@ -21,7 +21,7 @@
     ],
     "reason": "required",
     "confirmation": "two-step",
-    "recentPasskey": false,
+    "recentPasskey": true,
     "sensitive": false,
     "requiresActiveReveal": false,
     "audit": true

@@ -7,7 +7,7 @@ import { actingMember, assertAccess } from '../domain/access.ts';
 import type { Equipment, Locale, MuscleGroup } from '../domain/catalogs.ts';
 import { datesOf, sessionsOn, todayWorkout, trainingDay, type MemberTraining } from '../domain/home.ts';
 import { addDays, daysBetween, localNow } from '../domain/local-date.ts';
-import { statusChangedAtOf, type CustomExercise, type DocKind, type DirectoryMember, type FamilyDirectory, type ProgressEntry, type Session, type SessionExercise, type Workout } from '../domain/model.ts';
+import { APP_TRAINING_DEFAULTS, statusChangedAtOf, type CustomExercise, type DocKind, type DirectoryMember, type FamilyDirectory, type ProgressEntry, type Session, type SessionExercise, type Workout } from '../domain/model.ts';
 import {
   assessmentSummary,
   byAssessmentRecency,
@@ -30,6 +30,7 @@ import {
   sessionVolume,
   type PersonalRecord,
 } from '../domain/views.ts';
+import { workoutChanges, type NameOf, type WorkoutChanges } from '../domain/workout-changes.ts';
 import type { Clock, ReadModelRepository, WriteModelSource } from '../ports/read-model.ts';
 import { decodePageToken, encodePageToken } from './page-token.ts';
 import { assertCaughtUp, type ReadScope } from './read-your-writes.ts';
@@ -98,6 +99,19 @@ const sessionExerciseView = (e: SessionExercise) => ({
   ...(e.note ? { note: e.note } : {}),
   ...(e.skipped ? { skipped: true } : {}),
 });
+
+/**
+ * What the summary of a saved session can still take to the workout (RN-SAU-EXECUCAO-018). Nothing when the workout
+ * changed after the session, so that an older session never undoes a newer edit, nor when it was already taken.
+ */
+const takeable = (session: Session, workout: Workout | undefined, nameOf: NameOf): { workoutChanges?: WorkoutChanges; canSaveAsWorkout?: true } => {
+  if (session.mode !== 'guided') return {};
+  if (session.workoutId === null) return session.savedAsWorkoutId ? {} : { canSaveAsWorkout: true };
+  if (session.takenToWorkoutAt) return {};
+  if (!workout || workout.updatedAt > (session.finishedAt ?? session.performedAt)) return {};
+  const changes = workoutChanges(session, workout, nameOf);
+  return changes ? { workoutChanges: changes } : {};
+};
 
 const recordView = (r: PersonalRecord, locale: Locale, customs: ReadonlyArray<CustomExercise>, sessions: ReadonlyArray<Session>) => {
   const snapshot = sessions.find((s) => s.id === r.sessionId)?.exercises.find((e) => e.exerciseId === r.exerciseId)?.exerciseName;
@@ -368,7 +382,7 @@ const handlersOf = (deps: QueryDeps) => {
         read.list(familyId, 'PLAN'),
         read.list(familyId, 'PLANLOG'),
         read.list(familyId, 'WORKOUT'),
-        read.list(familyId, 'SESSION'),
+        read.listSessionHeaders(familyId),
         read.list(familyId, 'GOAL'),
         read.list(familyId, 'ENTRY'),
         read.list(familyId, 'ASSESSMENT'),
@@ -463,6 +477,7 @@ const handlersOf = (deps: QueryDeps) => {
       await reader(deps, actor, q.familyId, session.memberId);
       const sessions = await completed(q.familyId, session.memberId);
       const customs = await read.list(q.familyId, 'EXERCISE', null);
+      const workout = session.workoutId === null ? undefined : await read.get(q.familyId, 'WORKOUT', session.workoutId);
       const worked = session.exercises.filter((e) => e.sets.some((s) => s.completedAt !== undefined));
       const primary = [...new Set(worked.flatMap((e) => e.primaryMuscles))];
       const secondary = [...new Set(worked.flatMap((e) => e.secondaryMuscles))].filter((m) => !primary.includes(m));
@@ -479,6 +494,7 @@ const handlersOf = (deps: QueryDeps) => {
         records: recordEvents(sessions).filter((r) => r.sessionId === session.id).map((r) => recordView(r, locale, customs, sessions)),
         exercises: session.exercises.map(sessionExerciseView),
         ...(session.note ? { note: session.note } : {}),
+        ...takeable(session, workout, (id, snapshot) => exerciseName(id, locale, customs, snapshot)),
       };
     },
 
@@ -620,6 +636,14 @@ const handlersOf = (deps: QueryDeps) => {
         restingEnergyKcal: profile?.restingEnergyKcal ?? null,
         updatedAt: profile?.updatedAt ?? null,
       };
+    },
+
+    // --- padrões de série --------------------------------------------------------------------------------------
+    /** What a new exercise gets in the member's workouts (RN-SAU-TREINO-019): theirs, or the app's when never set. */
+    getTrainingDefaults: async ({ actor }: Caller, q: { familyId: string; memberId: string }) => {
+      await reader(deps, actor, q.familyId, q.memberId);
+      const { sets, reps, durationSeconds, restSeconds, updatedAt } = (await read.get(q.familyId, 'TRAININGDEFAULTS', q.memberId)) ?? { ...APP_TRAINING_DEFAULTS, updatedAt: null };
+      return { sets, reps, durationSeconds, restSeconds, updatedAt };
     },
   };
 };

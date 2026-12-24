@@ -16,7 +16,7 @@
 ## Definition of Done
 
 **Código e arquitetura**
-- [ ] `./gradlew assembleMockDebug assembleDevDebug testMockDebugUnitTest testDevDebugUnitTest verifyArchitecture lintDevDebug` verde localmente; `ci-app-android` verde
+- [ ] `./gradlew assembleMockDebug assembleDevDebug testDebugUnitTest testDevDebugUnitTest testMockDebugUnitTest testProdDebugUnitTest :core:common:test :core:config:test :core:contracts:test lintDebug :app:lintDevDebug verifyArchitecture` verde localmente; `ci-app-android` verde
 - [ ] Domínio novo segue a receita de `09-modulos-e-camadas` §6 (nenhum `:feature:*` depende de outro; `domain`/`application` sem Android/Compose/Ktor/Hilt)
 - [ ] Dependência ou versão nova: exata no `gradle/libs.versions.toml` e registrada em `09-modulos-e-camadas` §7
 - [ ] Testes de unidade (domínio, casos de uso, ViewModel) e, quando há UI, testes do Compose na JVM (Robolectric/Roborazzi)
@@ -34,7 +34,7 @@
 - [ ] Componentes do design system (`:core:designsystem`) e tokens de `05-design`
 
 **Rastreabilidade, documentação e segurança**
-- [ ] Registro de validação de cada RF/RNF coberto em `06-qualidade/validacoes/` (critério → teste → execução com SHA → este PR/run), índice e matriz regerados com `validacao.py indice <modulo> --matriz`, `validacao.py verificar` sem erro — ou N/A
+- [ ] Registro de validação de cada RF/RNF coberto em `06-qualidade/validacoes/` (critério → teste → execução com SHA → este PR/run), `validacao.py verificar` sem erro — ou N/A
 - [ ] Mudou história, cenário, regra, contrato, tela, componente ou fluxo de RF já validado? Saída de `validacao.py impacto` colada abaixo e critérios afetados revalidados (`validacao.py revalidar`) — ou N/A
 - [ ] Capacidade nova ou alterada tem "uso via assistente" preenchido (AGENTS.md, invariante 5) — ou N/A
 - [ ] Documentação afetada atualizada (`04-componentes/app-android`, `03-arquitetura/02-por-componente/app-android`), com front matter e `atualizado`

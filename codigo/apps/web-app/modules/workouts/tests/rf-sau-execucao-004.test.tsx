@@ -37,7 +37,8 @@ describe('RF-SAU-EXECUCAO-004 Timer de descanso', () => {
     await heading('Pullover com halter');
     fake.state.household.now = NOW + 60_000;
     expect(await screen.findByText('Descanso acabou')).toBeTruthy();
-    expect(fake.device.notices).toEqual(['Descanso acabou: série 2 de Pullover com halter']);
+    // The notice goes out in an effect, which can run after the text is on the screen.
+    await waitFor(() => expect(fake.device.notices).toEqual(['Descanso acabou: série 2 de Pullover com halter']));
   });
 
   it('[RF-SAU-EXECUCAO-004] C04 Treino visível fora do app (apps mobile)', async () => {

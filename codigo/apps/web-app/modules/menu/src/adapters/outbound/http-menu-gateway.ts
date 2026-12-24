@@ -1,10 +1,12 @@
 // HTTP adapter of MenuGateway: servico-alimentacao (slug nutrition) over @mfp/web-networking; the user's family,
 // role and the members come from the identity service (QRY-GetMyContext, QRY-ListFamilyMembers).
 
-import { command, isHttpError, query, readYourWritesOf, type HttpClient } from '@mfp/web-networking';
+import { nutritionReadScope } from '@mfp/contracts/nutrition/read-scopes.ts';
+import { command, isHttpError, query, readYourWritesOf, versionsParam, type HttpClient } from '@mfp/web-networking';
 import { withTimeZone } from './nutrition-http-client.ts';
 import type { Member, MemberRestrictions, MenuContext, MenuGuide, RecipeInfo, RecipeOption, WeeklyMenu } from '../../domain/menu.ts';
 import { MenuError, type Call, type MenuGateway } from '../../domain/menu-gateway.ts';
+import type { ShoppingList } from '../../domain/shopping.ts';
 
 interface MyContext {
   readonly family: { readonly familyId: string; readonly memberId: string; readonly kind: string; readonly role: string | null } | null;
@@ -21,6 +23,13 @@ interface RecipeItem {
   readonly meals: RecipeOption['meals'];
   readonly perServing: { readonly kcal: number };
 }
+interface FoodDetail {
+  readonly foodId: string;
+  readonly name: string;
+  readonly allergens?: ReadonlyArray<string>;
+  readonly notForDiets?: ReadonlyArray<string>;
+  readonly menuMeals?: RecipeInfo['meals'];
+}
 interface RecipeDetail {
   readonly recipeId: string;
   readonly name: string;
@@ -35,7 +44,20 @@ export function createHttpMenuGateway(client: HttpClient): MenuGateway {
   /** What this session wrote, shared with every module of the same API client: the Home waits for it (ADR-0078, DEC-900). */
   const versions = readYourWritesOf(client);
   const signal = (call?: Call) => (call?.signal ? { signal: call.signal } : {});
-  const get = <T>(service: 'nutrition' | 'family', name: string, params: Record<string, string>, call?: Call) => query<T>(http, { service, name, params, ...signal(call) });
+  const plain = <T>(service: 'nutrition' | 'family', name: string, params: Record<string, string>, call?: Call) => query<T>(http, { service, name, params, ...signal(call) });
+  /**
+   * A read of nutrition waits for the documents of the kinds it reads that this session wrote (ADR-0078, DEC-900): the
+   * week just generated shows on the read after "Gerar", not the empty week the projection still has.
+   */
+  const get = <T>(service: 'nutrition' | 'family', name: string, params: Record<string, string>, call?: Call): Promise<T> => {
+    if (service !== 'nutrition') return plain<T>(service, name, params, call);
+    const kinds: ReadonlyArray<string> = nutritionReadScope(name).kinds;
+    return versions.readMany(
+      (aggregateId) => kinds.some((kind) => aggregateId.startsWith(`${kind}/`)),
+      (pending) => plain<T>(service, name, pending.length > 0 ? { ...params, versions: versionsParam(pending) } : params, call),
+      call?.signal,
+    );
+  };
   const send = async <T = Record<string, unknown>>(name: string, body: object): Promise<T> => {
     try {
       const accepted = await command<T>(http, { service: 'nutrition', name, body });
@@ -73,6 +95,17 @@ export function createHttpMenuGateway(client: HttpClient): MenuGateway {
     approveMenu: async (familyId, menuId) => void (await send('ApproveWeeklyMenu', { familyId, menuId })),
     getSetupGuide: (familyId, call) => get<MenuGuide>('nutrition', 'GetMenuSetupGuide', { familyId }, call),
     dismissSetupGuide: async (familyId) => void (await send('DismissMenuSetupGuide', { familyId })),
+    // Waits for what this session wrote: an item just checked never comes back unchecked, and "Ver lista" already shows
+    // the menu approved a moment before (ADR-0078).
+    getShoppingList: (familyId, call) => get<ShoppingList>('nutrition', 'GetShoppingList', { familyId }, call),
+    prepareShoppingList: async (familyId) => void (await send('PrepareShoppingList', { familyId })),
+    addShoppingItems: async (familyId, texts) => (await send<{ itemIds: string[] }>('AddShoppingItems', { familyId, texts })).itemIds,
+    updateShoppingItem: async (familyId, itemId, change) => void (await send('UpdateShoppingItem', { familyId, itemId, ...change })),
+    setShoppingItemsChecked: async (familyId, itemIds, checked) => void (await send('SetShoppingItemsChecked', { familyId, itemIds, checked })),
+    removeShoppingItem: async (familyId, itemId) => void (await send('RemoveShoppingItem', { familyId, itemId })),
+    clearCheckedShoppingItems: async (familyId) => (await send<{ itemIds: string[] }>('ClearCheckedShoppingItems', { familyId })).itemIds,
+    restoreShoppingItems: async (familyId, itemIds) => void (await send('RestoreShoppingItems', { familyId, itemIds })),
+    dismissWarnings: async (familyId, menuId, warnings) => void (await send('DismissMenuWarnings', { familyId, menuId, warnings: [...warnings] })),
     duplicateMeal: async (familyId, menuId, from, to) => void (await send('DuplicateMeal', { familyId, menuId, from, to })),
     duplicateWeek: async (familyId, sourceWeekStart, targetWeekStart, replaceExisting) =>
       void (await send('DuplicateWeeklyMenu', { familyId, sourceWeekStart, targetWeekStart, replaceExisting })),
@@ -91,6 +124,10 @@ export function createHttpMenuGateway(client: HttpClient): MenuGateway {
       const allergenSources: Record<string, string[]> = {};
       for (const i of r.ingredients) for (const a of i.allergens ?? []) (allergenSources[a] ??= []).push(i.name);
       return { recipeId: r.recipeId, name: r.name, meals: r.meals, allergens: r.allergens, notForDiets: r.notForDiets, allergenSources };
+    },
+    async getFood(familyId, foodId, call) {
+      const f = await get<FoodDetail>('nutrition', 'GetFood', { familyId, foodId }, call);
+      return { recipeId: f.foodId, name: f.name, meals: f.menuMeals ?? [], allergens: f.allergens ?? [], notForDiets: f.notForDiets ?? [] };
     },
     // QRY-GetDietaryRestrictions answers only the lists; the member is the one asked (DIV-208: "de undefined").
     getRestrictions: async (familyId, memberId, call) => ({

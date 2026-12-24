@@ -1,29 +1,42 @@
+// Module composition: the management API of the assistant (or the local fakes with `dev.fakeAdapters`).
+import { useHttpClient } from '@mfp/web-networking/react';
 import { createContext, useContext, useMemo, type ReactNode } from 'react';
-import { createGetAssistantActivity, type GetAssistantActivity } from '../application/get-assistant-activity.ts';
-import type { AssistantAuditGateway } from '../domain/assistant-activity.ts';
-import { localGateway } from './local-adapters.local.ts';
+import { createHttpAssistantSettings } from '../adapters/outbound/http-assistant-settings.ts';
+import { createHttpUsageReport } from '../adapters/outbound/http-usage-report.ts';
+import { createTabPendingChangeStore } from '../adapters/outbound/tab-pending-change-store.ts';
+import { createChangeSettings, type ChangeSettings } from '../application/change-settings.ts';
+import type { AssistantSettings } from '../domain/settings.ts';
+import type { UsageReport } from '../domain/usage.ts';
+import { useLocalAdapters } from './local-adapters.local.ts';
 
-/** No HTTP adapter yet: outside the local build the page shows its error state, never fictitious numbers (ADR-0067). */
-const UNAVAILABLE: AssistantAuditGateway = { getActivitySummary: () => Promise.reject(new Error('not available yet')) };
-
-export interface AssistantMonitoringUseCases {
-  readonly getAssistantActivity: GetAssistantActivity;
+export interface AssistantMonitoringDependencies {
+  readonly usage: UsageReport;
+  readonly settings: AssistantSettings;
+  readonly changeSettings: ChangeSettings;
+  /** Suporte and Leitura only consult (RF-BKO-USOIA-001 C02); the API refuses their changes anyway. */
+  readonly canChange: boolean;
 }
 
-const Context = createContext<AssistantMonitoringUseCases | null>(null);
+const Context = createContext<AssistantMonitoringDependencies | null>(null);
 
-/** No HTTP adapter yet: the fake in the local build, unavailable in dev and prod. `gateway` allows injecting another one in tests. */
-export function AssistantMonitoringDependenciesProvider(props: { readonly gateway?: AssistantAuditGateway; readonly children?: ReactNode }) {
-  const { gateway } = props;
-  const useCases = useMemo<AssistantMonitoringUseCases>(
-    () => ({ getAssistantActivity: createGetAssistantActivity({ gateway: gateway ?? localGateway?.() ?? UNAVAILABLE }) }),
-    [gateway],
-  );
-  return <Context.Provider value={useCases}>{props.children}</Context.Provider>;
+export function AssistantMonitoringDependenciesProvider(props: { readonly canChange: boolean; readonly children?: ReactNode }) {
+  const { canChange, children } = props;
+  const http = useHttpClient('api');
+  const local = useLocalAdapters();
+  const adapters = useMemo(() => {
+    const settings = local ? local.settings() : createHttpAssistantSettings(http);
+    return {
+      usage: local ? local.usage() : createHttpUsageReport(http),
+      settings,
+      changeSettings: createChangeSettings({ settings, pending: createTabPendingChangeStore(), now: () => Date.now() }),
+    };
+  }, [local, http]);
+  const value = useMemo(() => ({ ...adapters, canChange }), [adapters, canChange]);
+  return <Context.Provider value={value}>{children}</Context.Provider>;
 }
 
-export function useAssistantMonitoringUseCases(): AssistantMonitoringUseCases {
+export function useAssistantMonitoring(): AssistantMonitoringDependencies {
   const value = useContext(Context);
-  if (!value) throw new Error('AssistantMonitoringDependenciesProvider ausente');
+  if (!value) throw new Error('AssistantMonitoringDependenciesProvider missing');
   return value;
 }

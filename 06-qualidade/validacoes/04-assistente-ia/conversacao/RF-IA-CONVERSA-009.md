@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/conversacao/hi
 afeta: [api-agente, app-android, app-ios, web-app]
 rf: RF-IA-CONVERSA-009
 status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-23
+atualizado: 2026-12-24
 ---
 
 # Validação — RF-IA-CONVERSA-009 Histórico de conversas
@@ -65,19 +65,33 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
 | C01 Lista de conversas | agente | unitário | `codigo/servicos/api-agente/tests/tools/rf-ia-conversa-009.test.ts` | Local (Vitest) | E1 | passou |
-| C01 Lista de conversas | and, ios, web |  |  |  |  |  |
+| C01 Lista de conversas | and, ios |  |  |  |  |  |
+| C01 Lista de conversas | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/conversas-e-confirmacao.test.tsx` | Local (Vitest) | E2 | passou |
+| C01 Lista de conversas | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (Chromium) | E2 | passou |
 | C02 Histórico privado | agente | unitário | `codigo/servicos/api-agente/tests/tools/rf-ia-conversa-009.test.ts` | Local (Vitest) | E1 | passou |
-| C02 Histórico privado | and, ios, web |  |  |  |  |  |
+| C02 Histórico privado | and, ios |  |  |  |  |  |
+| C02 Histórico privado | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/conversas-e-confirmacao.test.tsx` | Local (Vitest) | E2 | passou |
+| C02 Histórico privado | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (Chromium) | E2 | passou |
 | C03 Retomar uma conversa | agente | unitário | `codigo/servicos/api-agente/tests/tools/rf-ia-conversa-009.test.ts` | Local (Vitest) | E1 | passou |
-| C03 Retomar uma conversa | and, ios, web |  |  |  |  |  |
+| C03 Retomar uma conversa | and, ios |  |  |  |  |  |
+| C03 Retomar uma conversa | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/conversas-e-confirmacao.test.tsx` | Local (Vitest) | E2 | passou |
+| C03 Retomar uma conversa | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (Chromium) | E2 | passou |
 | C04 Nova conversa | agente | — | N/A — começar uma conversa vazia é estado da tela; o serviço só cria a conversa no primeiro pedido | — | — | — |
-| C04 Nova conversa | and, ios, web |  |  |  |  |  |
+| C04 Nova conversa | and, ios |  |  |  |  |  |
+| C04 Nova conversa | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/conversas-e-confirmacao.test.tsx` | Local (Vitest) | E2 | passou |
+| C04 Nova conversa | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (Chromium) | E2 | passou |
 | C05 Apagar uma conversa | agente | unitário | `codigo/servicos/api-agente/tests/tools/rf-ia-conversa-009.test.ts` | Local (Vitest) | E1 | passou |
-| C05 Apagar uma conversa | and, ios, web |  |  |  |  |  |
+| C05 Apagar uma conversa | and, ios |  |  |  |  |  |
+| C05 Apagar uma conversa | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/conversas-e-confirmacao.test.tsx` | Local (Vitest) | E2 | passou |
+| C05 Apagar uma conversa | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (Chromium) | E2 | passou |
 | C06 Apagar todas as conversas | agente | unitário | `codigo/servicos/api-agente/tests/tools/rf-ia-conversa-009.test.ts` | Local (Vitest) | E1 | passou |
-| C06 Apagar todas as conversas | and, ios, web |  |  |  |  |  |
+| C06 Apagar todas as conversas | and, ios |  |  |  |  |  |
+| C06 Apagar todas as conversas | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/conversas-e-confirmacao.test.tsx` | Local (Vitest) | E2 | passou |
+| C06 Apagar todas as conversas | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (Chromium) | E2 | passou |
 | C07 Retenção | agente | unitário | `codigo/servicos/api-agente/tests/tools/rf-ia-conversa-009.test.ts` | Local (Vitest) | E1 | passou |
-| C07 Retenção | and, ios, web |  |  |  |  |  |
+| C07 Retenção | and, ios |  |  |  |  |  |
+| C07 Retenção | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/conversas-e-confirmacao.test.tsx` | Local (Vitest) | E2 | passou |
+| C07 Retenção | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (Chromium) | E2 | passou |
 
 ## 2. Execuções
 
@@ -86,6 +100,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
 | E1 | 2026-12-23 | `7a37778b` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#415; anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/` |
+| E2 | 2026-12-24 | `88ec04b5` | Local Linux (nuvem): Vitest (web-app: assistant 65) e capturas no Chromium | passou | branch `claude/assistente-telas`; PR titsch-guilherme/my-family-pal#478; anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/` |
 
 ## 3. RNF verificados junto
 

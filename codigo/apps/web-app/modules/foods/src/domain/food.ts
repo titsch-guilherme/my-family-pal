@@ -5,6 +5,23 @@ export type FoodState = 'solid' | 'liquid';
 export type FoodSource = 'base' | 'family';
 export type MeasureKind = 'serving' | 'unit' | 'slice' | 'piece' | 'small' | 'medium' | 'large' | 'custom';
 
+/** Meals of the menu, as the contracts name them. */
+export type MenuMealId = 'breakfast' | 'lunch' | 'afternoon_snack' | 'dinner' | 'late_snack';
+
+/** The meals as the family marks them on a food, the same groups of the recipes (RN-ALI-ALIMENTO-021, RN-ALI-RECEITA-002). */
+export const MENU_MEAL_GROUPS = [
+  { id: 'breakfast', meals: ['breakfast'] },
+  { id: 'lunchAndDinner', meals: ['lunch', 'dinner'] },
+  { id: 'snacks', meals: ['afternoon_snack', 'late_snack'] },
+] as const satisfies ReadonlyArray<{ readonly id: string; readonly meals: readonly MenuMealId[] }>;
+export type MenuMealGroup = (typeof MENU_MEAL_GROUPS)[number]['id'];
+
+/** Groups with a marked meal, in the order of the day. */
+export const markedGroups = (meals: readonly MenuMealId[] = []): MenuMealGroup[] => MENU_MEAL_GROUPS.filter((g) => g.meals.some((m) => meals.includes(m))).map((g) => g.id);
+
+/** Every meal of the groups, as CMD-SetFoodMenuMeals takes them. */
+export const mealsOfGroups = (groups: readonly MenuMealGroup[]): MenuMealId[] => MENU_MEAL_GROUPS.filter((g) => groups.includes(g.id)).flatMap((g) => [...g.meals]);
+
 export interface Macros {
   readonly kcal: number;
   readonly proteinG: number;
@@ -39,6 +56,35 @@ export interface FoodPage {
   readonly nextCursor: string | null;
 }
 
+/** Ingredient of a composite food: a food in one of its measures, with its values. */
+export interface FoodIngredient {
+  readonly foodId: string;
+  readonly measureId: string;
+  readonly name: string;
+  readonly measureName: string;
+  readonly quantity: number;
+  readonly values: Macros;
+  readonly baseAmount: number;
+  readonly baseUnit: 'g' | 'mL';
+}
+
+/** What a composite food is made of (RN-ALI-ALIMENTO-020). */
+export interface Composition {
+  readonly servingName: string;
+  readonly servingAmount: number;
+  readonly ingredients: readonly FoodIngredient[];
+  readonly partialNutrients: readonly string[];
+}
+
+/** Body of CMD-CreateCompositeFood; an edit does not send `menuMeals`, which have their own screen. */
+export interface CompositeFoodInput {
+  readonly name: string;
+  readonly category?: string;
+  readonly servingName: string;
+  readonly ingredients: ReadonlyArray<Pick<FoodIngredient, 'foodId' | 'measureId' | 'quantity'>>;
+  readonly menuMeals?: readonly MenuMealId[];
+}
+
 /** Result of QRY-GetFood. */
 export interface FoodDetail {
   readonly foodId: string;
@@ -57,8 +103,12 @@ export interface FoodDetail {
   readonly notForDiets?: readonly string[];
   readonly verified: boolean;
   readonly barcode?: string | null;
+  /** Meals the family marked for the generated menu, on a base item too; none is "Não usado" (RN-ALI-ALIMENTO-021). */
+  readonly menuMeals?: readonly MenuMealId[];
   readonly createdBy?: string;
   readonly createdAt?: string;
+  /** Only in a composite food (RF-ALI-ALIMENTO-018). */
+  readonly composition?: Composition;
 }
 
 /** Who is using the catalog (from the identity service): adults edit, dependents only read (RF-ALI-ALIMENTO-003 C02). */
@@ -130,10 +180,22 @@ export const scaleMacros = (per100: Macros, amount: number): Macros => ({
 /** RN-ALI-ALIMENTO-018: values of a label serving become values per 100. */
 export const servingToPer100 = (values: Macros, serving: number): Macros => scaleMacros(values, (100 * 100) / serving);
 
+/** RN-ALI-ALIMENTO-020: the serving of a composite food is the sum of its ingredients, milliliters as grams. */
+export function servingOf(ingredients: ReadonlyArray<Pick<FoodIngredient, 'values' | 'baseAmount'>>): { readonly amount: number; readonly values: Macros } {
+  const sum = (of: (i: Pick<FoodIngredient, 'values' | 'baseAmount'>) => number) => ingredients.reduce((total, i) => total + of(i), 0);
+  return {
+    amount: round2(sum((i) => i.baseAmount)),
+    values: { kcal: round1(sum((i) => i.values.kcal)), proteinG: round1(sum((i) => i.values.proteinG)), carbsG: round1(sum((i) => i.values.carbsG)), fatG: round1(sum((i) => i.values.fatG)) },
+  };
+}
+
 export const defaultMeasureOf = (food: Pick<FoodDetail, 'measures' | 'defaultMeasureId'>): Measure | undefined =>
   (food.defaultMeasureId ? food.measures.find((m) => m.measureId === food.defaultMeasureId) : undefined) ?? food.measures[0];
 
 /* ------------------------------------------------------------------------------------------ form rules */
+
+/** A name as the service keeps it: no spaces around, one between words. */
+export const cleanName = (text: string) => text.trim().replace(/\s+/g, ' ');
 
 export type FieldError = 'required' | 'name' | 'positive' | 'macrosOver100' | 'barcode';
 export type FormErrors = Partial<Record<'name' | 'kcal' | 'proteinG' | 'carbsG' | 'fatG' | 'servingAmount' | 'barcode', FieldError>>;
@@ -191,7 +253,7 @@ export function macrosPer100Over100(macros: readonly number[], amount: number): 
 /** Validates the form (RF-ALI-ALIMENTO-005 C02/C03, -016) and builds the CMD-CreateFood body when valid. */
 export function validateFoodForm(form: FoodForm): { errors: FormErrors; input?: FoodInput } {
   const errors: FormErrors = {};
-  const name = form.name.trim().replace(/\s+/g, ' ');
+  const name = cleanName(form.name);
   if (name.length === 0 || name.length > 80) errors.name = 'name';
   const macro = (key: 'carbsG' | 'proteinG' | 'fatG') => {
     const v = parseDecimal(form[key]);

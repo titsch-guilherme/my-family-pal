@@ -1,12 +1,15 @@
 // The family's weekly menu (capability cardapio-semanal, RN-ALI-CARDAPIO-001 to -013). One menu per family and week
-// (Monday to Sunday), Draft or Approved; each meal holds one recipe, copied when it entered the menu
-// (RN-ALI-RECEITA-006), and the servings of each member. Pure rules: no I/O.
+// (Monday to Sunday), Draft or Approved; each meal holds one dish, a recipe or a food the family marked for that meal
+// (RN-ALI-ALIMENTO-021), copied when it entered the menu (RN-ALI-RECEITA-006), and the servings of each member. Pure
+// rules: no I/O.
 
 import { DomainError } from '@mfp/service-kit/errors';
 import { addDays, isDate } from './dates.ts';
-import { restrictionWarnings, type Meal, type RecipeSnapshot } from './diary.ts';
+import { MEALS, computeFromBasis, foodSnapshot, restrictionWarnings, type DishIngredient, type Meal, type PlannedFood, type RecipeSnapshot } from './diary.ts';
+import type { FamilyFood, FoodValues } from './food.ts';
 import type { Targets } from './member-data.ts';
-import type { Recipe } from './recipe.ts';
+import type { Ingredient, Recipe } from './recipe.ts';
+import { buyingMeasure } from './shopping.ts';
 
 export const PLANNED_MEALS: ReadonlyArray<Meal> = ['breakfast', 'lunch', 'afternoon_snack', 'dinner'];
 export const LATE_SNACK: Meal = 'late_snack';
@@ -35,6 +38,11 @@ export interface MemberServing {
   readonly servings: number;
   /** Set by hand (RF-ALI-CARDAPIO-004 C02): kept when the meal is recomputed, dropped when the menu is regenerated. */
   readonly manual: boolean;
+  /**
+   * Amount of each flexible ingredient the menu adjusted for the member, in g or mL (RN-ALI-CARDAPIO-017). The
+   * generation does not fill it yet; the shopping list already counts by it.
+   */
+  readonly ingredientAmounts?: Readonly<Record<string, number>>;
 }
 
 export interface MenuMeal {
@@ -125,16 +133,91 @@ export const effectiveKcal = (t: Targets | null): number | null => {
   return 4 * t.proteinG + 4 * t.carbsG + 9 * t.fatG;
 };
 
-/** RN-ALI-RECEITA-007: a recipe with at least one ingredient and one serving, in the meals it applies to. */
-export const eligible = (recipe: Recipe, meal: Meal): boolean => recipe.ingredients.length > 0 && recipe.servings >= 1 && recipe.meals.includes(meal);
+/** What the generation chooses from: a recipe, or a marked food as a recipe of one serving (RN-ALI-ALIMENTO-021). */
+export type Dish = Pick<Recipe, 'recipeId' | 'name' | 'servings' | 'meals' | 'prepMinutes' | 'perServing' | 'nutrientsPerServing' | 'allergens' | 'notForDiets'> & {
+  readonly ingredients: ReadonlyArray<Ingredient | { readonly foodId: string }>;
+  readonly food?: PlannedFood;
+  /** What one serving takes of each food to buy, when the dish has composite foods (`withOpenComposites`). */
+  readonly toBuy?: ReadonlyArray<DishIngredient>;
+};
 
-export const snapshotOf = (r: Recipe): RecipeSnapshot => ({
+/** Warnings a member dismissed on one version of a menu: they come back when it changes (RN-ALI-CARDAPIO-015). */
+export interface DismissedMenuWarnings {
+  readonly memberId: string;
+  readonly weekStart: string;
+  readonly menuId: string;
+  readonly menuVersion: number;
+  readonly warnings: ReadonlyArray<string>;
+  readonly dismissedAt: string;
+}
+
+/** Everyone sees every warning, except a dependent, who sees only his own coverage (PQ-028). */
+export const seesWarning = (member: { readonly memberId: string; readonly kind: 'adult' | 'dependent' }, code: string): boolean =>
+  member.kind === 'adult' || !code.startsWith('coverage:') || code.startsWith(`coverage:${member.memberId}:`);
+
+/** Meals the family marked on a food (RF-ALI-ALIMENTO-019); an empty list is the default, "Não usado". */
+export interface FoodMenuMeals {
+  readonly foodId: string;
+  readonly meals: ReadonlyArray<Meal>;
+  readonly updatedBy: string;
+  readonly updatedAt: string;
+}
+
+/** The marked meals in the order of the day, without repetition. */
+export const menuMealsOf = (meals: ReadonlyArray<Meal>): Meal[] => MEALS.filter((m) => meals.includes(m));
+
+/** RN-ALI-ALIMENTO-021: one serving in the default measure, in the marked meals. No preparation time is known. */
+export const dishOfFood = (food: FoodValues & { readonly foodId: string }, meals: ReadonlyArray<Meal>): Dish => ({
+  ...foodSnapshot(food),
+  servings: 1,
+  meals,
+  prepMinutes: null,
+  ingredients: [{ foodId: food.foodId }],
+});
+
+/** RN-ALI-RECEITA-007: a recipe with at least one ingredient and one serving, in the meals it applies to. */
+export const eligible = (recipe: Dish, meal: Meal): boolean => recipe.ingredients.length > 0 && recipe.servings >= 1 && recipe.meals.includes(meal);
+
+/** What one serving of the recipe takes of each ingredient (RN-ALI-COMPRAS-004). */
+export const ingredientsPerServing = (r: Pick<Dish, 'servings' | 'ingredients'>): DishIngredient[] =>
+  r.ingredients.flatMap((i) => {
+    if (!('baseAmount' in i)) return [];
+    const measure = buyingMeasure({ measureId: i.measureId, measureName: i.measureName, baseAmount: i.baseAmount / i.quantity });
+    return [{ foodId: i.foodId, name: i.name, unit: i.baseUnit, amount: i.baseAmount / r.servings, measure }];
+  });
+
+/** A composite food gives its own ingredients, in proportion, down to the foods that are not made of others. */
+const openComposites = (ingredients: ReadonlyArray<DishIngredient>, foods: ReadonlyMap<string, FamilyFood>): DishIngredient[] =>
+  ingredients.flatMap((ingredient) => {
+    const food = foods.get(ingredient.foodId);
+    if (!food?.composition) return [ingredient];
+    const { servingMeasureId, ingredients: inside } = food.composition;
+    const share = ingredient.amount / food.measures.find((m) => m.measureId === servingMeasureId)!.baseAmount;
+    return openComposites(
+      ingredientsPerServing({ servings: 1, ingredients: inside }).map((i) => ({ ...i, amount: i.amount * share })),
+      foods,
+    );
+  });
+
+/** The dish with the foods to buy of its composite foods (RN-ALI-COMPRAS-004, DEC-1221 g). `foods` are the family's. */
+export function withOpenComposites(dish: Dish, foods: ReadonlyMap<string, FamilyFood>): Dish {
+  if (!dish.ingredients.some((i) => foods.get(i.foodId)?.composition)) return dish;
+  const { food } = dish;
+  const own: DishIngredient[] = food
+    ? [{ foodId: dish.recipeId, name: dish.name, unit: food.basis.unit, amount: computeFromBasis(food.basis, food.measureId, food.quantity).baseAmount as number, measure: null }]
+    : ingredientsPerServing(dish);
+  return { ...dish, toBuy: openComposites(own, foods) };
+}
+
+export const snapshotOf = (r: Dish): RecipeSnapshot => ({
   recipeId: r.recipeId,
   name: r.name,
   perServing: r.perServing,
   nutrientsPerServing: r.nutrientsPerServing,
   allergens: r.allergens,
   notForDiets: r.notForDiets,
+  ...(r.food ? { food: r.food } : {}),
+  ...(r.food && !r.toBuy ? {} : { ingredientsPerServing: r.toBuy ?? ingredientsPerServing(r) }),
 });
 
 /**
@@ -238,11 +321,14 @@ export const WEEKDAYS: ReadonlyArray<Weekday> = ['monday', 'tuesday', 'wednesday
  */
 export const constraintWarning = (index: number, reason: string) => `constraint:${index}:${reason}`;
 
+/** Foods of a dish, with what its composite foods are made of. */
+export const foodIdsOf = (dish: Dish): string[] => [...dish.ingredients, ...(dish.toBuy ?? [])].map((i) => i.foodId);
+
 /** Indexes of the requests of this day that the recipe breaks (exclusions and preparation time). */
-const breaks = (recipe: Recipe, weekday: Weekday, constraints: ReadonlyArray<MenuConstraint>, categoryOf: (foodId: string) => string | null): number[] =>
+const breaks = (recipe: Dish, weekday: Weekday, constraints: ReadonlyArray<MenuConstraint>, categoryOf: (foodId: string) => string | null): number[] =>
   constraints.flatMap((c, i) => {
-    if (c.type === 'exclude_food') return recipe.ingredients.some((g) => g.foodId === c.foodId) ? [i] : [];
-    if (c.type === 'exclude_category') return recipe.ingredients.some((g) => categoryOf(g.foodId) === c.categoryId) ? [i] : [];
+    if (c.type === 'exclude_food') return foodIdsOf(recipe).includes(c.foodId) ? [i] : [];
+    if (c.type === 'exclude_category') return foodIdsOf(recipe).some((id) => categoryOf(id) === c.categoryId) ? [i] : [];
     // A recipe without a preparation time is not refused: nothing says it is over the limit.
     if (c.type === 'max_prep_minutes' && (!c.weekdays || c.weekdays.includes(weekday)))
       return recipe.prepMinutes !== null && recipe.prepMinutes > c.minutes ? [i] : [];
@@ -250,14 +336,15 @@ const breaks = (recipe: Recipe, weekday: Weekday, constraints: ReadonlyArray<Men
   });
 
 /**
- * RN-ALI-CARDAPIO-003, -006, -007: fills each planned meal of each day with an eligible recipe. Order: the meals of the
+ * RN-ALI-CARDAPIO-003, -006, -007: fills each planned meal of each day with an eligible dish, a recipe or a marked food
+ * ("recipe" below stands for both). Order: the meals of the
  * day, Monday first; for each slot the recipe used the fewest times so far, then the one whose calories per serving are
  * closest to the meal's share of the family's average target, then by name. A recipe goes in at most twice a week;
  * beyond that only when the meal has no other recipe, with a warning. A meal without eligible recipes stays empty.
  */
 export function planMeals(input: {
   readonly weekStart: string;
-  readonly recipes: ReadonlyArray<Recipe>;
+  readonly recipes: ReadonlyArray<Dish>;
   readonly members: ReadonlyArray<MenuMember>;
   readonly includeLateSnack: boolean;
   readonly constraints?: ReadonlyArray<MenuConstraint> | undefined;
@@ -282,10 +369,10 @@ export function planMeals(input: {
     if (!unmet.has(i)) unmet.set(i, reason);
   };
   // Pins first (RN-IA-CARDAPIO-001): the recipe asked for that day and meal, if everyone can eat it.
-  const pins = new Map<string, Recipe>();
+  const pins = new Map<string, Dish>();
   constraints.forEach((c, i) => {
     if (c.type !== 'pin_recipe') return;
-    const recipe = input.recipes.find((r) => r.recipeId === c.recipeId);
+    const recipe = input.recipes.find((r) => !r.food && r.recipeId === c.recipeId);
     const key = `${WEEKDAYS.indexOf(c.weekday)}|${c.meal}`;
     if (!recipe) return miss(i, 'recipe-not-found');
     if (recipe.ingredients.length === 0 || recipe.servings < 1 || !slots.includes(c.meal)) return miss(i, 'recipe-not-eligible');
@@ -331,7 +418,7 @@ export function planMeals(input: {
       const pool = fresh.length > 0 ? fresh : allowed;
       if (fresh.length === 0) warnings.add('repeated-recipes');
       const goal = (avgKcal * shares[meal]) / 100;
-      const score = (r: Recipe) => [(uses.get(r.recipeId) ?? 0) + (usedToday.has(r.recipeId) ? 0.5 : 0), Math.abs(r.perServing.kcal - goal)] as const;
+      const score = (r: Dish) => [(uses.get(r.recipeId) ?? 0) + (usedToday.has(r.recipeId) ? 0.5 : 0), Math.abs(r.perServing.kcal - goal)] as const;
       const chosen = pool.reduce((best, r) => {
         const [u, d] = score(r);
         const [bu, bd] = score(best);
@@ -355,7 +442,7 @@ export function newMenu(input: {
   readonly familyId: string;
   readonly menuId: string;
   readonly weekStart: string;
-  readonly recipes: ReadonlyArray<Recipe>;
+  readonly recipes: ReadonlyArray<Dish>;
   readonly members: ReadonlyArray<MenuMember>;
   readonly includeLateSnack: boolean;
   readonly createdBy: string;
@@ -364,7 +451,7 @@ export function newMenu(input: {
   readonly constraints?: ReadonlyArray<MenuConstraint> | undefined;
   readonly categoryOf?: ((foodId: string) => string | null) | undefined;
 }): WeeklyMenu {
-  if (!input.recipes.some((r) => r.ingredients.length > 0 && r.servings >= 1)) fail('no-recipes', 'The family has no recipe to plan with.');
+  if (!input.recipes.some((r) => r.ingredients.length > 0 && r.servings >= 1)) fail('no-recipes', 'The family has no recipe or marked food to plan with.');
   const { meals, warnings } = planMeals(input);
   const at = input.now.toISOString();
   return withCoverage(

@@ -21,9 +21,9 @@ import {
   type RestrictionsRecord,
   type TargetsVersionRecord,
 } from '../domain/diary-view.ts';
-import { defaultMeasureOf, type FamilyFoodView, type FoodValues } from '../domain/food-view.ts';
+import { defaultMeasureOf, nameIn, type FamilyFoodView, type FoodValues, type Locale } from '../domain/food-view.ts';
 import type { BaseCatalogSource, ReadModel } from '../ports/read-model.ts';
-import { mondayOf, type MenuRecord } from './menu-queries.ts';
+import { dishKind, mondayOf, type MenuRecord } from './menu-queries.ts';
 import { staleness } from './suggested-queries.ts';
 
 export interface MemberQuery {
@@ -36,6 +36,11 @@ export interface MemberQuery {
 
 export interface DiaryQuery extends MemberQuery {
   readonly date: string;
+}
+
+export interface ItemsQuery extends MemberQuery {
+  /** Language of the app (DEC-347): favorites of the base catalog are named in it. */
+  readonly locale?: Locale | undefined;
 }
 
 export interface TargetsQuery extends MemberQuery {
@@ -68,12 +73,12 @@ export function createMemberQueries(views: ReadModel, base: BaseCatalogSource, c
     (await views.getFamilyFood(familyId, foodId)) ?? (await base.get(foodId));
 
   /** Values of one default measure of a food (the favorites list line), as the search shows it. */
-  const foodLine = (f: FoodValues | FamilyFoodView) => {
+  const foodLine = (f: FoodValues | FamilyFoodView, locale: Locale | undefined) => {
     const measure = defaultMeasureOf(f);
     const amount = measure?.baseAmount ?? 100;
     const k = amount / 100;
     return {
-      name: f.name,
+      name: nameIn(f, locale),
       values: { kcal: round1(f.per100.kcal * k), proteinG: round1(f.per100.proteinG * k), carbsG: round1(f.per100.carbsG * k), fatG: round1(f.per100.fatG * k) },
       verified: f.verified,
       lastQuantity: 1,
@@ -105,7 +110,7 @@ export function createMemberQueries(views: ReadModel, base: BaseCatalogSource, c
       // The late-night snack follows the family's menu settings (RN-ALI-CARDAPIO-003); without a menu it is off.
       const withLateSnack = menu?.includeLateSnack ?? false;
       const planned = (menu?.meals ?? []).filter((m) => m.date === q.date).map((m) => ({ m, portion: m.servings.find((s) => s.memberId === target.memberId)?.servings ?? 1 }));
-      const plannedMeals = planned.map(({ m, portion }) => ({ meal: m.meal, recipeId: m.recipe.recipeId, recipeName: m.recipe.name, portion, kcal: round1(portion * m.recipe.perServing.kcal) }));
+      const plannedMeals = planned.map(({ m, portion }) => ({ meal: m.meal, recipeId: m.recipe.recipeId, recipeName: m.recipe.name, ...dishKind(m.recipe), portion, kcal: round1(portion * m.recipe.perServing.kcal) }));
       // On a future day the totals are the estimate of following the menu (RN-ALI-DIARIO-005).
       const totals = future
         ? sumMacros(planned.map(({ m, portion }) => ({ values: { kcal: portion * m.recipe.perServing.kcal, proteinG: portion * m.recipe.perServing.proteinG, carbsG: portion * m.recipe.perServing.carbsG, fatG: portion * m.recipe.perServing.fatG } })))
@@ -125,7 +130,7 @@ export function createMemberQueries(views: ReadModel, base: BaseCatalogSource, c
     },
 
     /** QRY-ListRecentAndFavoriteItems (RF-ALI-DIARIO-009, RN-ALI-DIARIO-009). */
-    listRecentAndFavoriteItems: async (q: MemberQuery) => {
+    listRecentAndFavoriteItems: async (q: ItemsQuery) => {
       const target = await access(q);
       const today = localDateOf(clock.now(), q.timeZone);
       const days = Array.from({ length: RECENT_DAYS + 1 }, (_, i) => addDays(today, -i));
@@ -159,7 +164,7 @@ export function createMemberQueries(views: ReadModel, base: BaseCatalogSource, c
       for (const f of marked) {
         if (f.itemKind === 'food') {
           const current = await food(q.familyId, f.itemId);
-          if (current) favorites.push({ itemKind: 'food' as const, itemId: f.itemId, ...foodLine(current) });
+          if (current) favorites.push({ itemKind: 'food' as const, itemId: f.itemId, ...foodLine(current, q.locale) });
         } else {
           const recipe = await views.getRecord<{ name: string; perServing: DiaryEntryRecord['values'] }>(q.familyId, 'recipe', f.itemId);
           if (recipe) favorites.push({ itemKind: 'recipe' as const, itemId: f.itemId, name: recipe.name, values: recipe.perServing, lastQuantity: 1, measureName: 'serving' });

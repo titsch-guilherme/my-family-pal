@@ -3930,7 +3930,7 @@
          "kind": "error",
          "messageKey": "assistant.workout.limit",
          "params": {
-          "max": "1.000"
+          "max": "999 kg"
          }
         }
        ]
@@ -4566,6 +4566,47 @@
     }
    },
    {
+    "caso": "foto-embalagem-web",
+    "params": {
+     "conversationId": "conv-foto-embalagem-web"
+    },
+    "result": {
+     "conversationId": "conv-foto-embalagem-web",
+     "title": "Alimento por foto",
+     "messages": [
+      {
+       "messageId": "msg-2056w",
+       "role": "user",
+       "createdAt": "2026-12-08T12:00:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "attachment",
+         "kind": "image",
+         "state": "discarded"
+        },
+        {
+         "type": "text",
+         "text": "que alimento é esse?"
+        }
+       ]
+      },
+      {
+       "messageId": "msg-2057w",
+       "role": "assistant",
+       "createdAt": "2026-12-08T12:01:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "text",
+         "text": "Parece ser Iogurte natural integral. Para confirmar, busque o alimento pelo nome."
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
     "caso": "foto-saude",
     "params": {
      "conversationId": "conv-foto-saude"
@@ -5021,7 +5062,7 @@
   ]
  },
  "rascunhos": {
-  "longa": "…e no sábado quero repetir o almoço de quinta, com a mesma quantidade para todo mundo aqui de casa.",
+  "longa": "Quero montar o cardápio da semana. Quero montar o cardápio da semana. Quero montar o cardápio da semana. Quero montar o cardápio da semana. Quero montar o cardápio da semana. Quero montar o cardápio da semana. Quero montar o cardápio da semana. Quero montar o cardápio da semana. Quero montar o cardápio da semana. Quero montar o cardápio da semana. Quero montar o cardápio da semana. Quero montar o cardápio da semana. Quero montar o cardápio da semana. Quero montar o cardápio da semana. Quero montar o cardápio da semana. Quero montar o cardápio da semana. Quero montar o cardápio da semana. Quero montar o cardápio da semana. Quero montar o cardápio da semana. Quero montar o cardápio da semana. Quero montar o cardápio da semana. Quero montar o cardápio da semana. Quero montar o cardápio da semana. Quero montar o cardápio da semana. Quero montar o cardápio da semana. Quero montar o cardápio da semana. Quero montar o cardápio da semana. Quero montar o cardápio da semana. Quero montar o cardápio da semana. Quero montar o cardápio da semana. Quero montar o cardápio da semana. Quero montar o cardápio da semana. Quero montar o cardápio da semana. Quero montar o cardápio da semana. Quero montar o cardápio da semana. Quero montar o cardápio da semana. Quero montar o cardápio da semana. Quero montar o cardápio da semana. Quero montar o cardápio da semana. Quero montar o cardápio da semana. Quero montar o cardápio da semana. Quero montar o cardápio da semana. Quero montar o cardápio da semana. Quero montar o cardápio da semana. Quero montar o cardápio da semana. Quero montar o cardápio da semana. Quero montar o cardápio da semana. Quero montar o cardápio da semana. Quero montar o cardápio da semana. Quero montar o cardápio da semana. Quero montar o cardápio da semana. Quero montar o cardápio da semana. Quero montar o cardápio da semana. Quero montar o cardápio da semana. Quero montar o cardápio da semana. Quero montar o cardápio da semana. Quero montar o cardápio da semana. Quero montar o cardápio da semana. Quero monta…e no sábado quero repetir o almoço de quinta, com a mesma quantidade para todo mundo aqui de casa.",
   "ditado": "quanta proteína comi hoje",
   "foto": "registra meu almoço"
  },

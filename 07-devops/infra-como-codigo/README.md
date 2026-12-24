@@ -3,13 +3,13 @@ id: DEVOPS-IAC
 status: aprovado
 deriva_de: [03-arquitetura/01-sistema/02-decisoes-adr/0008-iac-aws-cdk-typescript.md, 03-arquitetura/01-sistema/02-decisoes-adr/0001-estrategia-multi-conta-aws.md, 03-arquitetura/01-sistema/02-decisoes-adr/0002-regiao-aws-primaria.md, 03-arquitetura/01-sistema/02-decisoes-adr/0015-identidade-cognito-com-google-federado.md, 03-arquitetura/01-sistema/02-decisoes-adr/0035-ambiente-local-completo.md, 03-arquitetura/01-sistema/07-infraestrutura, 02-requisitos-nao-funcionais/01-sistema/custos]
 afeta: [codigo/infra, codigo/ambiente-local, 07-devops/ci-cd, 07-devops/ambientes]
-atualizado: 2026-12-12
+atualizado: 2026-12-24
 aprovado_em: 2026-12-07   # revisão do responsável (iteração 07)
 ---
 
 # Infraestrutura como código
 
-Como a infraestrutura descrita em [`03-arquitetura/01-sistema/07-infraestrutura`](../../03-arquitetura/01-sistema/07-infraestrutura/README.md) é provisionada. Ferramenta: **AWS CDK v2 em TypeScript** ([ADR-0008](../../03-arquitetura/01-sistema/02-decisoes-adr/0008-iac-aws-cdk-typescript.md); confirmada pelo responsável, PQ-106). Região única: **`us-east-1`** ([ADR-0002](../../03-arquitetura/01-sistema/02-decisoes-adr/0002-regiao-aws-primaria.md), PQ-067). Orçamentos: **`dev` US$ 20/mês, `prod` US$ 50/mês** (PQ-068, RNF-CUSTOS-009). Código em [`codigo/infra`](../../codigo/infra/README.md).
+Como a infraestrutura descrita em [`03-arquitetura/01-sistema/07-infraestrutura`](../../03-arquitetura/01-sistema/07-infraestrutura/README.md) é provisionada. Ferramenta: **AWS CDK v2 em TypeScript** ([ADR-0008](../../03-arquitetura/01-sistema/02-decisoes-adr/0008-iac-aws-cdk-typescript.md); confirmada pelo responsável, PQ-106). Região única: **`us-east-1`** ([ADR-0002](../../03-arquitetura/01-sistema/02-decisoes-adr/0002-regiao-aws-primaria.md), PQ-067). Orçamentos: **`dev` US$ 40/mês, `prod` US$ 50/mês** (PQ-068, RNF-CUSTOS-009). Código em [`codigo/infra`](../../codigo/infra/README.md).
 
 ## 1. Princípios
 
@@ -34,7 +34,7 @@ codigo/infra/
 │   ├── dev.ts
 │   └── prod.ts                 (test.ts, performance-test.ts quando existirem)
 ├── lib/
-│   ├── org/                    OUs, contas, SCP (inclui region-allowlist: só us-east-1), RCP, tag policy, Identity Center,
+│   ├── org/                    OUs, contas, SCP (inclui region-allowlist: só us-east-1, com a exceção do modelo, DEC-1004), RCP, tag policy, Identity Center,
 │   │                           administradores delegados, AWS Budgets por conta e Cost Anomaly Detection (na mfp-management)
 │   ├── baseline/               StackSet aplicado a toda conta nova: provedor OIDC, roles mfp-ci-*, bootstrap CDK, S3 Block Public Access
 │   ├── security/               bucket de log archive, CloudTrail organizacional, GuardDuty, Security Hub, Config
@@ -203,4 +203,4 @@ Se esses recursos crescerem, avaliar OpenTofu só para eles (novo ADR).
 
 1. E-mails raiz das contas AWS (um alias por conta) e quem os recebe.
 2. Transferir o registro do domínio para o Route 53 Domains?
-3. ~~Valores iniciais de orçamento por ambiente.~~ Respondida (PQ-068): `dev` US$ 20/mês, `prod` US$ 50/mês.
+3. ~~Valores iniciais de orçamento por ambiente.~~ Respondida (PQ-068): `dev` US$ 40/mês, `prod` US$ 50/mês.

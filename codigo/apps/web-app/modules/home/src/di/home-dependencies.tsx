@@ -3,7 +3,9 @@
 
 import { useHttpClient } from '@mfp/web-networking/react';
 import { createContext, useContext, useMemo, type ReactNode } from 'react';
+import { browserCelebrationStore } from '../adapters/outbound/browser-celebration-store.ts';
 import { createHttpHomeGateway } from '../adapters/outbound/http-home-gateway.ts';
+import type { CelebrationStore } from '../domain/celebration-store.ts';
 import type { HomeGateway } from '../domain/home-gateway.ts';
 import { useLocalAdapters } from './local-adapters.local.ts';
 
@@ -11,6 +13,7 @@ interface HomeDependencies {
   readonly gateway: HomeGateway;
   /** Device clock (the local build's fake runs the prototype's clock). */
   readonly clock: () => Date;
+  readonly celebrations: CelebrationStore;
 }
 
 const systemClock = () => new Date();
@@ -24,6 +27,7 @@ export function HomeDependenciesProvider(props: { readonly gateway?: HomeGateway
   const value = useMemo(
     () => ({
       gateway: gateway ?? (fakes ? fakes.gateway() : createHttpHomeGateway(http)),
+      celebrations: browserCelebrationStore,
       clock: clock ?? (gateway ? systemClock : fakes?.clock ?? systemClock),
     }),
     [gateway, clock, fakes, http],
@@ -39,3 +43,4 @@ function useHomeDependencies(): HomeDependencies {
 
 export const useHomeGateway = (): HomeGateway => useHomeDependencies().gateway;
 export const useHomeClock = (): (() => Date) => useHomeDependencies().clock;
+export const useCelebrationStore = (): CelebrationStore => useHomeDependencies().celebrations;

@@ -109,6 +109,11 @@ fun MemberRoute(memberId: String, viewModel: MemberViewModel = hiltViewModel()) 
         large = wide,
         back = !wide,
         side = if (wide) ({ FamilyListPane(content!!.data, selected = memberId) }) else null,
+        // A profile on its own (below 840 dp, or your own profile) has no TabBar: the snackbar sits 24 up, as the
+        // Snackbar spec asks of an internal screen and the web does (Dependente `criado`, `about.css`; review of PR 462).
+        // Beside the family list (840 dp and up) the adult's profile keeps it 84 up (DEC-751).
+        wideBottom = if (wide && content?.member?.kind == MemberKind.Adult) 84.dp else null,
+        snackbarBottom = if (!wide) 24.dp else 0.dp,
         // The family's rename pencil stays in the TopBar of the list-detail, over any profile (FamiliaAdaptativa).
         actions = if (wide && content!!.data.viewer.isAdmin) ({
             OfflineGuard(online, viewModel::requireOnline) { enabled ->

@@ -1,0 +1,63 @@
+{
+  "modulo": "09-onboarding",
+  "sha": "3f4bc2c72",
+  "gerado_em": "2026-12-24T13:23:50",
+  "tamanhos": [
+    "compact",
+    "medium",
+    "expanded",
+    "large"
+  ],
+  "telas": {
+    "ApresentacaoModulos": {
+      "prototipo": "05-design/telas/3-aprovado/onboarding/ApresentacaoModulos/ApresentacaoModulos.dc.html",
+      "etapa": "3-aprovado",
+      "hash": "e1625a24d64931ca",
+      "estados": [
+        "boasVindas",
+        "familia",
+        "alimentacao",
+        "saude",
+        "tarefas",
+        "assistente",
+        "continuar",
+        "novidade",
+        "novidades",
+        "acumuladas",
+        "moduloNovo",
+        "movimentoReduzido",
+        "letraGrande",
+        "celularPequeno"
+      ],
+      "renderizacoes": 56,
+      "achados": [],
+      "aceitos": [],
+      "textos_fora": [],
+      "textos": {
+        "catalogo": 32,
+        "dado": 1,
+        "fora": 0
+      },
+      "bloqueios": 0
+    }
+  },
+  "resumo": {
+    "telas": 1,
+    "estados": 14,
+    "renderizacoes": 56,
+    "bloqueios": 0,
+    "aceitos": 0,
+    "por_checagem": {
+      "nativo": 0,
+      "tamanho": 0,
+      "vazamento": 0,
+      "classe": 0,
+      "estado": 0
+    },
+    "textos": {
+      "catalogo": 32,
+      "dado": 1,
+      "fora": 0
+    }
+  }
+}

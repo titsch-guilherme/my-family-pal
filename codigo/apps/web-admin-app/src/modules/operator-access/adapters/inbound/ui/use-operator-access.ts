@@ -1,0 +1,61 @@
+import { useSession } from '@mfp/web-auth/react';
+import { useQuery } from '@tanstack/react-query';
+import { useEffect, useRef } from 'react';
+import { createSessionWatch } from '../../../application/watch-session.ts';
+import { useOperatorAccessDependencies } from '../../../di/operator-access-dependencies.tsx';
+import type { SessionEnd } from '../../../domain/session-policy.ts';
+
+/** The signed-in operator. Refetched on window focus, so a change of role or a deactivation shows without a new sign-in. */
+export function useOperatorAccess() {
+  const { directory } = useOperatorAccessDependencies();
+  const { session } = useSession();
+  return useQuery({
+    queryKey: ['operator-access', session?.user.subject],
+    queryFn: ({ signal }) => directory.current({ signal }),
+    enabled: session !== null,
+  });
+}
+
+/** Marks the start of a use (sign-in), so an old record of activity does not end the new session. */
+export function useActivityLog() {
+  return useOperatorAccessDependencies().activity;
+}
+
+const CHECK_EVERY_MS = 15_000;
+const USE_EVENTS = ['pointerdown', 'keydown', 'wheel'] as const;
+
+export type OnSessionEnd = (reason: SessionEnd, where: { readonly elsewhere: boolean }) => void;
+
+/** Calls `onEnd` once when the session is over (RN-BKO-ACESSO-004): idle, at its limit, or ended by another tab. */
+export function useSessionWatch(expiresAt: Date | undefined, onEnd: OnSessionEnd): void {
+  const { activity } = useOperatorAccessDependencies();
+  const latestOnEnd = useRef(onEnd);
+  latestOnEnd.current = onEnd;
+  const limit = expiresAt?.getTime();
+
+  useEffect(() => {
+    if (limit === undefined) return;
+    const watch = createSessionWatch({ log: activity, now: () => Date.now(), expiresAt: limit });
+    const stop = () => {
+      clearInterval(timer);
+      stopListening();
+      document.removeEventListener('visibilitychange', onCheck);
+      for (const event of USE_EVENTS) document.removeEventListener(event, onUse, true);
+    };
+    const settle = (end: SessionEnd | null, elsewhere = false) => {
+      if (!end) return;
+      stop();
+      latestOnEnd.current(end, { elsewhere });
+    };
+    const onCheck = () => settle(watch.check());
+    const onUse = () => settle(watch.touch());
+    const timer = setInterval(onCheck, CHECK_EVERY_MS);
+    // Timers of a hidden tab run late: without this, a quick new sign-in elsewhere would keep the old session here.
+    const stopListening = activity.onEndedElsewhere((reason) => settle(reason, true));
+    // Timers stop while the computer sleeps: check again as soon as the tab is back.
+    document.addEventListener('visibilitychange', onCheck);
+    for (const event of USE_EVENTS) document.addEventListener(event, onUse, { capture: true, passive: true });
+    onCheck();
+    return stop;
+  }, [activity, limit]);
+}

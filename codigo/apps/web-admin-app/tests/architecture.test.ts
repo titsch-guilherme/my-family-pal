@@ -12,7 +12,7 @@ describe('web-admin-app dependency rules (real code)', () => {
   });
 
   it('the backoffice modules are those of the canonical catalog', () => {
-    expect(listModuleDirs(APP_DIR)).toEqual(['assistant-monitoring', 'catalog', 'users-families']);
+    expect(listModuleDirs(APP_DIR)).toEqual(['assistant-monitoring', 'catalog', 'operator-access', 'users-families']);
   });
 });
 

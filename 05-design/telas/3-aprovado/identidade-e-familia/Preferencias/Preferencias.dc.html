@@ -50,6 +50,10 @@
         <li><button type="button" class="mfp-list-item" onClick="{{openLanguage}}"><span class="mfp-list-item__content"><span class="mfp-list-item__title">Idioma</span><span class="mfp-list-item__meta">{{languageMeta}}</span></span><span class="mfp-list-item__trailing"><sc-if value="{{languageExternal}}"><svg class="mfp-list-item__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg></sc-if><sc-if value="{{languageInApp}}"><svg class="mfp-list-item__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></sc-if></span></button></li>
         <li><button type="button" class="mfp-list-item" onClick="{{openUnits}}"><span class="mfp-list-item__content"><span class="mfp-list-item__title">Unidades</span><span class="mfp-list-item__meta">{{unitsMeta}}</span></span><span class="mfp-list-item__trailing"><svg class="mfp-list-item__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></span></button></li>
         <li><a class="mfp-list-item" href="#personalizar-navegacao"><span class="mfp-list-item__content"><span class="mfp-list-item__title">Personalizar navegação</span><span class="mfp-list-item__meta">Ordem das abas e atalhos do Início</span></span><span class="mfp-list-item__trailing"><svg class="mfp-list-item__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></span></a></li>
+        <sc-if value="{{hasTrainingItem}}">
+        <!-- Padrões de série do membro (RF-SAU-TREINO-019); o dependente não vê: quem muda é o responsável, no perfil dele -->
+        <li><button type="button" class="mfp-list-item" onClick="{{openTraining}}"><span class="mfp-list-item__content"><span class="mfp-list-item__title">Padrões de treino</span><span class="mfp-list-item__meta">{{trainingMeta}}</span></span><span class="mfp-list-item__trailing"><svg class="mfp-list-item__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></span></button></li>
+        </sc-if>
       </ul>
       <sc-if value="{{isDependent}}">
         <!-- Dependente com conta vinculada (IDF-P-28): só as próprias preferências; nada de família aqui -->
@@ -57,6 +61,27 @@
       </sc-if>
     </main>
 
+    <sc-if value="{{hasTraining}}">
+      <!-- Folha "Padrões de treino" (RF-SAU-TREINO-019; RN-SAU-TREINO-019). Os quatro valores são salvos juntos -->
+      <div class="proto-overlay">
+        <div class="mfp-scrim mfp-scrim--contained" onClick="{{closeTraining}}"></div>
+        <section class="mfp-sheet mfp-sheet--contained" aria-labelledby="tr-t">
+          <span class="mfp-sheet__handle" aria-hidden="true"></span>
+          <div class="mfp-sheet__header"><h2 class="mfp-sheet__title" id="tr-t">Padrões de treino</h2><button type="button" class="mfp-icon-button" aria-label="Fechar" onClick="{{closeTraining}}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button></div>
+          <p class="mfp-sheet__body">{{trainingBody}}</p>
+          <div class="mfp-field-row" style="grid-template-columns:1fr 1fr">
+            <sc-for list="{{trainingFields}}" as="f">
+              <div class="{{f.cls}}">
+                <label class="mfp-field__label" for="{{f.id}}">{{f.label}}</label>
+                <div class="mfp-field__control"><input class="mfp-field__input" id="{{f.id}}" type="text" inputmode="numeric" value="{{f.value}}" aria-invalid="{{f.invalid}}" aria-describedby="{{f.errId}}" onChange="{{f.onChange}}"><sc-if value="{{f.unit}}"><span class="mfp-field__unit">{{f.unit}}</span></sc-if></div>
+                <sc-if value="{{f.error}}"><p class="mfp-field__error" id="{{f.errId}}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7.5v5M12 16v.5"></path></svg>{{f.error}}</p></sc-if>
+              </div>
+            </sc-for>
+          </div>
+          <button type="button" class="mfp-button mfp-button--primary mfp-button--block" onClick="{{saveTraining}}">Salvar</button>
+        </section>
+      </div>
+    </sc-if>
     <sc-if value="{{hasSheet}}">
       <!-- Folhas de Idioma e Unidades (RF-IDF-MEMBRO-011 C02/C05, RF-IDF-MEMBRO-012 C02/C03). A escolha vale na hora, sem botão de salvar -->
       <div class="proto-overlay">
@@ -129,9 +154,11 @@ class Component extends DCLogic {
       ['dependente', 'Dependente com conta vinculada (IDF-P-28)'],
       ['idioma', 'Folha: idioma do app (Android e web)'],
       ['unidades', 'Folha: unidades, modo simples'],
-      ['unidadesGranular', 'Folha: unidades, personalizar por tipo de medida']
+      ['unidadesGranular', 'Folha: unidades, personalizar por tipo de medida'],
+      ['treinos', 'Folha: padrões de treino (RF-SAU-TREINO-019)'],
+      ['treinosErro', 'Folha: padrões de treino, valor fora do limite']
     ];
-    const baseFor = { idioma: 'adulto', unidades: 'adulto', unidadesGranular: 'adulto' };
+    const baseFor = { idioma: 'adulto', unidades: 'adulto', unidadesGranular: 'adulto', treinos: 'adulto', treinosErro: 'adulto' };
     const baseState = baseFor[state] ? (st.base || baseFor[state]) : state;
     const isDependent = baseState === 'dependente';
     const iphone = baseState === 'iphone';
@@ -163,12 +190,25 @@ class Component extends DCLogic {
         ] }
     };
     SH.unidadesGranular = SH.unidades;
+    // Padrões de série do membro (RF-SAU-TREINO-019): limites da RN-SAU-TREINO-019
+    const secs = (v) => { const m = /^(\d{1,2}):([0-5]\d)$/.exec(v.trim()); return m ? Number(m[1]) * 60 + Number(m[2]) : NaN; };
+    const int = (v) => (/^\d+$/.test(v.trim()) ? Number(v) : NaN);
+    const TF = [
+      ['sets', 'Séries', '', int, 1, 20, 'Use de 1 a 20 séries.'],
+      ['reps', 'Repetições', '', int, 1, 200, 'Use de 1 a 200 repetições.'],
+      ['hold', 'Tempo por série', 's', int, 5, 7200, 'Use de 5 a 7.200 segundos.'],
+      ['rest', 'Descanso entre séries', 'min', secs, 0, 600, 'Use de 0:00 a 10:00.']
+    ];
+    const training = st.training || (state === 'treinos' || state === 'treinosErro' ? { sets: '4', reps: '10', hold: '45', rest: '2:00' } : { sets: '3', reps: '12', hold: '60', rest: '1:30' });
+    const draft = st.draft || (state === 'treinosErro' ? { sets: '25', reps: '10', hold: '45', rest: '2:00' } : training);
+    const checked = state === 'treinosErro';
+    const trainingOk = TF.every(([id, , , parse, min, max]) => { const n = parse(draft[id]); return n >= min && n <= max; });
     const sh = SH[state] || null;
     const groups = GROUPS.map(([id, label, opts], i) => ({ id: 'g-' + id, label, options: opts.map((u) => ({ label: u, checked: String(units[i] === u), pick: () => { const n = units.slice(); n[i] = u; this.setState({ units: n, granular: true }); } })) }));
     return {
       theme, themes, size, sizes, tabs, state, tbc: '',
       states: defs.map(([id, label]) => ({ id, label })),
-      onState: (e) => this.setState({ state: e.target.value, base: undefined, units: undefined, granular: undefined }),
+      onState: (e) => this.setState({ state: e.target.value, base: undefined, units: undefined, granular: undefined, training: undefined, draft: undefined }),
       backHref: isDependent ? keep('../InicioDependente/InicioDependente.dc.html?state=familia') : keep('../PerfilAdulto/PerfilAdulto.dc.html?state=proprioAdmin'),
       isDependent,
       languageMeta: iphone ? 'Português (Brasil) · abre os Ajustes do iPhone' : langLabel,
@@ -176,6 +216,19 @@ class Component extends DCLogic {
       openLanguage: iphone ? () => {} : go('idioma'),
       unitsMeta: unitsLabel,
       openUnits: go(unitSys ? 'unidades' : 'unidadesGranular'),
+      hasTrainingItem: !isDependent,
+      trainingMeta: training.sets + ' × ' + training.reps + ' · ' + training.sets + ' × ' + training.hold + ' s por tempo · descanso ' + training.rest,
+      openTraining: () => this.setState({ state: 'treinos', base: baseState, training, draft: undefined }),
+      hasTraining: state === 'treinos' || state === 'treinosErro',
+      trainingBody: 'Valem para os exercícios que entrarem nos seus treinos daqui em diante. Os que já estão nos treinos não mudam.',
+      trainingFields: TF.map(([id, label, unit, parse, min, max, msg]) => {
+        const n = parse(draft[id]); const bad = checked && !(n >= min && n <= max);
+        return { id: 'tr-' + id, errId: 'tr-' + id + '-e', label, unit, value: draft[id], invalid: String(bad), error: bad ? msg : '',
+          cls: 'mfp-field' + (unit ? ' mfp-field--unit' : '') + (bad ? ' mfp-field--error' : ''),
+          onChange: (e) => this.setState({ draft: { ...draft, [id]: e.target.value } }) };
+      }),
+      closeTraining: () => this.setState({ state: baseState, base: undefined, draft: undefined, training }),
+      saveTraining: () => this.setState(trainingOk ? { state: baseState, base: undefined, training: draft, draft: undefined } : { state: 'treinosErro', base: baseState, draft }),
       hasSheet: !!sh, sheetTitle: sh ? sh.title : '', sheetBody: sh ? sh.body : '', sheetOptions: sh ? sh.options : [],
       sheetGranular: !!(sh && granular), groups,
       closeSheet: () => this.setState({ state: baseState, base: undefined, granular: undefined })

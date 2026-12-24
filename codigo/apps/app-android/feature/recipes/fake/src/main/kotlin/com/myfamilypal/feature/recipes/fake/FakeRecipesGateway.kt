@@ -26,6 +26,9 @@ class FakeRecipesState(persona: FakeRecipesPersona = FakeRecipesPersona.Adult) {
         else RecipesContext(FAMILY, "guilherme", "Guilherme", canEdit = true)
     var recipes: List<RecipeDetail> = if (persona == FakeRecipesPersona.EmptyFamily) emptyList() else FAKE_RECIPES
     var foods: List<FoodDetail> = FAKE_RECIPE_FOODS
+
+    /** How many reads of a recipe still miss it, as while the projection is behind a command. */
+    var recipeReadsBehind = 0
     val favorites: MutableMap<String, List<String>> = mutableMapOf()
     var restrictions: Map<String, MemberRestrictions> = mapOf(
         "guilherme" to restrictionsOf(null, listOf("lactose-intolerance")),
@@ -87,6 +90,10 @@ class FakeRecipesGateway(val state: FakeRecipesState = FakeRecipesState()) : Rec
     }
 
     override suspend fun getRecipe(familyId: String, recipeId: String) = run {
+        if (state.recipeReadsBehind > 0) {
+            state.recipeReadsBehind--
+            fail("recipe-not-found")
+        }
         find(recipeId).copy(menuWeeks = if (recipeId == FakeRecipesState.MENU_RECIPE) listOf("2026-12-07") else emptyList())
     }
 
