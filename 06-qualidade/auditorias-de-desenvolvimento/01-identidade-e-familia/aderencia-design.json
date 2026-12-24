@@ -9446,15 +9446,15 @@
       "diff_img": "diff-web-preferencias-compact.png",
       "ssim": 0.9998,
       "layout": 1,
-      "cor": 0.9999,
-      "conteudo": 0.2995,
+      "cor": 0.9998,
+      "conteudo": 0.3016,
       "aderencia": 0.9999,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "a89e48e29",
-      "comparado_em": "2026-12-24T20:42:30"
+      "sha": "d0988d419",
+      "comparado_em": "2026-12-24T21:24:23"
     },
     {
       "arquivo": "web-preferencias-dependente-compact.png",
@@ -9516,14 +9516,14 @@
       "ssim": 0.9953,
       "layout": 1,
       "cor": 0.9977,
-      "conteudo": 0.1429,
+      "conteudo": 0.1432,
       "aderencia": 0.9972,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "a89e48e29",
-      "comparado_em": "2026-12-24T20:42:31"
+      "sha": "d0988d419",
+      "comparado_em": "2026-12-24T21:24:25"
     },
     {
       "arquivo": "web-preferencias-treinos-compact.png",

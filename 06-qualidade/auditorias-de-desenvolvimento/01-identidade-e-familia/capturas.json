@@ -11155,9 +11155,9 @@
       "tema": "claro",
       "descricao": "Preferências do adulto: idioma, unidades e personalizar navegação",
       "roteiro": "preferencias",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 42068)",
-      "sha": "a89e48e29",
-      "capturado_em": "2026-12-24T15:41:47",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 14693)",
+      "sha": "d0988d419",
+      "capturado_em": "2026-12-24T21:24:18",
       "origem": "playwright"
     },
     {
@@ -11223,9 +11223,9 @@
       "tema": "claro",
       "descricao": "Preferências do adulto: idioma, unidades e personalizar navegação",
       "roteiro": "preferencias",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 42068)",
-      "sha": "a89e48e29",
-      "capturado_em": "2026-12-24T15:41:50",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 14693)",
+      "sha": "d0988d419",
+      "capturado_em": "2026-12-24T21:24:21",
       "origem": "playwright"
     },
     {
