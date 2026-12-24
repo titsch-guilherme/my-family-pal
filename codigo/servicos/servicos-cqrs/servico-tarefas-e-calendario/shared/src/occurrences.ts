@@ -161,6 +161,8 @@ export const occurrencesOf = (series: TaskSeries, directory: FamilyDirectory, fr
   return [...wanted.values()].flatMap((cycle) => occurrencesIn(series, directory, cycles, cycle));
 };
 
+const isHandled = (mark: TaskMark | undefined): boolean => Boolean(mark?.completion ?? mark?.skip);
+
 /** The occurrence a key names, or `undefined` when the series has no such one. */
 export const occurrenceOf = (series: TaskSeries, directory: FamilyDirectory, key: string, mark?: TaskMark): Occurrence | undefined => {
   const cycles = cyclesOf(series);
@@ -172,8 +174,9 @@ export const occurrenceOf = (series: TaskSeries, directory: FamilyDirectory, key
     return occurrencesIn(series, directory, cycles, cycle).find((o) => o.key === key);
   }
   const open = standing(series, directory).find((o) => o.key === key);
-  if (open || !mark || !series.chain || parts.date === null || parts.link === undefined) return open;
-  // A link of the chain that was already done or skipped: only its mark still knows it.
+  if (open || !isHandled(mark) || !series.chain || parts.date === null || parts.link === undefined) return open;
+  // A link of the chain that was already done or skipped: only its mark still knows it. A mark that was undone does not
+  // bring back a link the chain left behind.
   const slot = parts.memberId === null ? OPEN : (series.assignment.kind === ROTATION ? ROTATION : parts.memberId);
   return linked(series, slot, { n: parts.link, date: parts.date }, parts.memberId);
 };
@@ -206,8 +209,6 @@ export const timeOf = (o: Occurrence): string | null => {
 };
 
 export type Marks = ReadonlyMap<string, TaskMark>;
-
-const isHandled = (mark: TaskMark | undefined): boolean => Boolean(mark?.completion ?? mark?.skip);
 
 /**
  * Whether a mark on `date` is possible (RN-TAR-QUADRO-011, RN-TAR-CHORE-010, RN-TAR-ROTINA-006): today or one of the last
