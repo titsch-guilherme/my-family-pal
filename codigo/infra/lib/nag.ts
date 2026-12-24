@@ -137,8 +137,8 @@ const byConstruct: Record<string, Record<string, Ack[]>> = {
       {
         id: 'AwsSolutions-IAM5',
         reason: 'Puts and reads the exported files, whose names are random, under audit/* of their bucket; the actions are asserted in test/backoffice-api.test.ts.',
-        },
-      ],
+      },
+    ],
   },
   'svc-agente': {
     Chat: [

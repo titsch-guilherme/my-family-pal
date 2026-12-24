@@ -1,16 +1,14 @@
 {
   "modulo": "05-backoffice",
-  "sha": "2fe77658c",
-  "data": "2026-12-24T12:01:27",
-  "pronto": false,
-  "bloqueios": 1,
+  "sha": "7133e3f57",
+  "data": "2026-12-24T12:55:32",
+  "pronto": true,
+  "bloqueios": 0,
   "secoes": [
     {
       "chave": "requisitos",
       "titulo": "Requisitos aprovados e sem mudança depois",
-      "bloqueios": [
-        "1 item(ns) aprovados e alterados depois (nova rodada, ou `recarimbar` se a correção foi mecânica): ART-TEXTOS"
-      ],
+      "bloqueios": [],
       "avisos": [],
       "resumo": "63 de 63 RFs prontos"
     },
