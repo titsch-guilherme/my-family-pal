@@ -1,7 +1,7 @@
 {
   "modulo": "04-assistente-ia",
-  "rodada": "2026-12-24-r15",
-  "gerado_em": "2026-12-24T12:22:21",
+  "rodada": "2026-12-24-r16",
+  "gerado_em": "2026-12-24T12:26:14",
   "itens": {
     "MOD:04-assistente-ia": {
       "tipo": "MOD",
@@ -1359,7 +1359,7 @@
       "tipo": "TELA",
       "id": "assistente-ia/Assistente",
       "titulo": "Assistente",
-      "hash": "434f71750922ed0c",
+      "hash": "b50a2bbbc8e7cff8",
       "status_doc": "aprovado",
       "resolvido": ""
     },
