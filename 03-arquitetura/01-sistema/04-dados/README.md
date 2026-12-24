@@ -74,6 +74,25 @@ Papéis (`role`) e regras de autorização: [`03-arquitetura/01-sistema/05-segur
 | `Goal` | Objetivo (ex.: peso, medida) de um membro |
 | `ProgressEntry` | Registro de progresso (peso, medidas) — **dado de saúde** |
 
+### Tarefas e calendário (`servico-tarefas-e-calendario`) — nível alto, proposto (ADR-0086 a ADR-0088)
+
+| Entidade | Descrição |
+|---|---|
+| `TaskSeries` | Rotina ou tarefa doméstica: título, repetição, membros, revezamento ou livre |
+| `TaskOccurrenceRecord` | O que alguém fez numa ocorrência: feita, pulada, pega ou mudada. Sem ação, não há registro |
+| `TaskTemplate` | Modelo da caixa de tarefas |
+| `CalendarEvent` | Evento da família, com repetição e exceções |
+| `CalendarConnection` / `ExternalCalendar` / `ExternalEvent` | Conta ou link conectado (segredo cifrado), agenda escolhida e cópia mínima dos eventos |
+| Projeção `FamilyMembersView` | Cópia mínima de membros e do fuso da família |
+
+### Notificações (`servico-notificacoes`) — nível alto, proposto (ADR-0089)
+
+| Entidade | Descrição |
+|---|---|
+| `Device` | Aparelho da pessoa e o token de envio, cifrado |
+| `ReminderPreferences` | Tipos de lembrete e "Esconder detalhes" |
+| `ReminderDelivery` | Registro de envio por lembrete e aparelho, para não repetir |
+
 ### Assistente (`api-agente`) — dados próprios
 
 | Entidade | Descrição |
@@ -93,6 +112,8 @@ O `api-agente` **não** guarda cópia de dados de domínio; consulta os serviço
 | Alimentos, receitas, metas de macros, cardápio | `servico-alimentacao` | Clientes, `api-agente` | Queries |
 | Catálogo base de alimentos | `servico-alimentacao` (curadoria pelo backoffice) | Clientes, `api-agente` | Queries |
 | Treinos, objetivos, progresso | `servico-saude` | Clientes, `api-agente` | Queries |
+| Tarefas, eventos, agendas conectadas (proposto) | `servico-tarefas-e-calendario` | Clientes, `api-agente` | Queries |
+| Aparelhos, preferências de lembrete, envios (proposto) | `servico-notificacoes` | Clientes | Queries |
 | Conversas, ações pendentes, auditoria do agente | `api-agente` | Usuário (próprias conversas); backoffice (monitoramento, ver pergunta 3) | API do agente |
 | Usuários do backoffice | Cognito (User Pool do backoffice) | — | — |
 | Logs, métricas, traces | Plataforma (`03-arquitetura/01-sistema/08-observabilidade-e-feature-toggles`) | Equipe | CloudWatch |
@@ -153,6 +174,9 @@ Dependentes: a LGPD (art. 14) exige tratamento no melhor interesse da criança/a
 | Eventos no outbox | 90 dias | TTL DynamoDB |
 | Arquivo de eventos (EventBridge Archive) | 30 dias | Retenção do archive |
 | Conversas do assistente | 90 dias (padrão proposto em `RNF-PRIV-007`), ou menos se o usuário apagar | TTL + exclusão sob demanda |
+| Marcações de tarefas (proposto, TAR-P-17) | 12 meses; séries e eventos até serem excluídos | TTL DynamoDB |
+| Eventos de agendas conectadas (proposto) | Janela de 1 mês atrás a 12 à frente; apagados em até 24 h após desconectar (`RNF-PRIV-018`) | Sincronização e exclusão sob demanda |
+| Registros de envio de lembrete (proposto) | 30 dias | TTL DynamoDB |
 | Auditoria do assistente e de admin | 1 ano (proposta, como no ADR-0014; o `RNF-PRIV-007` ainda diz "conforme obrigação legal, a definir" — pergunta PQ-052) (sem conteúdo sensível, só metadados) | TTL; cópia em `mfp-security` se exigido |
 | Backups PITR | 35 dias (janela máxima do PITR) | Exclusões propagam ao sair da janela — informar na política de privacidade |
 | Logs de aplicação | 30 dias (prod), 14 dias (dev), conforme `RNF-CUSTOS-007` e ADR-0014 | Retenção dos log groups (ver `03-arquitetura/01-sistema/08-observabilidade-e-feature-toggles`) |

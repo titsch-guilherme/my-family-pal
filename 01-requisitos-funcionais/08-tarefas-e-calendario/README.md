@@ -1,0 +1,109 @@
+---
+id: MOD-TAR
+status: proposto
+deriva_de: [98-prompt/2026-12-24-001-tarefas-e-calendario.md, DEC-1240, DEC-1241, DEC-1242, 00-visao/proposta-de-valor, 00-visao/roadmap, 00-visao/personas-e-jornadas]
+afeta: [app-android, app-ios, web-app, servico-tarefas-e-calendario, servico-notificacoes, api-agente]
+atualizado: 2026-12-24
+---
+
+# 08-tarefas-e-calendario
+
+## Visão do módulo
+
+O módulo reúne o que a família precisa fazer e onde precisa estar. Separa dois tipos de tarefa que se comportam de forma diferente: a **rotina**, um hábito que não acumula nem cobra, e a **tarefa doméstica**, que fica pendente até ser feita ou até começar um novo ciclo. O **calendário** junta os compromissos da casa com as agendas que cada adulto já usa. O resultado esperado é que a organização da casa saia da cabeça de uma pessoa e fique à vista de todos (`VIS-PRI-07`, `VIS-FASE-3`).
+
+O pedido do responsável (2026-12-24) usou como referência de comportamento um aplicativo de calendário familiar. Daqui saem só as ideias de uso; nome, marca e visual não são copiados.
+
+## Escopo
+
+| Entra | Não entra (nesta fase) |
+|---|---|
+| Quadro de tarefas por membro, em dia e semana, com progresso | Estrelas, recompensas, pontos e ranking [sugestão TAR-P-16] |
+| Rotinas e tarefas domésticas, com repetição, revezamento e tarefas livres | Acompanhamento de hábito, sequência de dias, cronômetro [sugestão TAR-P-16] |
+| Caixa de tarefas com modelos | Listas de compras, fotos, recados |
+| Eventos da família em agenda, semana e mês | Escrever na agenda de fora; conectar iCloud e Outlook por conta [sugestão TAR-P-10] |
+| Agenda do Google por conexão e outras por link, só leitura | Notificação no web e por e-mail [sugestão TAR-P-13] |
+| Lembretes no celular e no tablet | Widget de tarefas no Início e na tela inicial do sistema (rodada do módulo 07) |
+
+## Atores
+
+| Ator | Quem é | O que faz neste módulo |
+|---|---|---|
+| Membro adulto | Administrador ou membro comum da família | Cria, edita e marca tarefas e eventos de todos; conecta as próprias agendas |
+| Dependente com conta vinculada | Ex.: adolescente com conta própria | Vê e marca as próprias tarefas e as livres; vê os próprios eventos e os da família toda |
+| Dependente sem conta | Ex.: criança pequena | Tem tarefas e eventos no próprio nome; um adulto marca por ele |
+
+## Capacidades
+
+| Capacidade | Resumo | Requisitos |
+|---|---|---|
+| [quadro-de-tarefas](capacidades/quadro-de-tarefas/README.md) | O dia e a semana de cada membro, com progresso; marcar, pular, editar, excluir, filtrar e buscar | `RF-TAR-QUADRO-001` a `-009` |
+| [rotinas](capacidades/rotinas/README.md) | Hábitos por parte do dia, que não acumulam nem geram cobrança | `RF-TAR-ROTINA-001` a `-003` |
+| [tarefas-domesticas](capacidades/tarefas-domesticas/README.md) | O que precisa ser feito, com pendência até ser feito ou até o novo ciclo; livre, para vários ou em revezamento | `RF-TAR-CHORE-001` a `-007` |
+| [caixa-de-tarefas](capacidades/caixa-de-tarefas/README.md) | Modelos de tarefas para criar de novo em poucos toques | `RF-TAR-MODELO-001` a `-003` |
+| [calendario-da-familia](capacidades/calendario-da-familia/README.md) | Eventos da família em agenda, semana e mês, com camadas de outros módulos | `RF-TAR-CALENDARIO-001` a `-007` |
+| [agendas-externas](capacidades/agendas-externas/README.md) | Google e links de agenda, só leitura, com escolha do que a família vê | `RF-TAR-AGENDA-001` a `-006` |
+| [lembretes](capacidades/lembretes/README.md) | Notificações de tarefas domésticas com hora e de eventos | `RF-TAR-LEMBRETE-001` a `-005` |
+
+## Estados e termos do módulo
+
+| Termo | Significado |
+|---|---|
+| Tarefa (`Task`) | Nome comum aos dois tipos: rotina e tarefa doméstica |
+| Rotina (`Routine`) | Hábito que se repete numa parte do dia. Não feita, passa em branco (`DEC-1241`) |
+| Tarefa doméstica (`Chore`) | O que precisa ser feito, uma vez ou com repetição. Fica pendente até ser feita ou até o novo ciclo (`DEC-1242`) |
+| Livre | Tarefa doméstica sem dono: quem puder faz |
+| Ocorrência | Uma tarefa num dia (e, na rotina, numa parte do dia), para um membro |
+| Ciclo | Período entre uma data da repetição e a seguinte |
+| Pendente | Ocorrência de tarefa doméstica que passou do dia e continua aberta |
+| Caixa de tarefas | Modelos guardados pela família |
+| Agenda conectada | Agenda de fora que o app lê, por conta ou por link |
+| Camada | Itens de outro módulo mostrados no calendário |
+
+O que muda entre os dois tipos:
+
+| | Rotina | Tarefa doméstica |
+|---|---|---|
+| Quando | Partes do dia | Data e hora, ou sem data |
+| Não foi feita | Passa em branco | Fica pendente |
+| Próxima repetição | Volta por fazer, sem acumular | Encerra a pendência anterior e volta por fazer |
+| Lembrete | Nunca | Na hora marcada |
+| Sem dono | Não | Pode ser livre |
+| No calendário | Nunca | Como camada, se tiver data |
+
+## Dependências
+
+- `01-identidade-e-familia`: membros, papéis e dependentes. **Falta** o fuso da família (TAR-P-04).
+- `00-compartilhado`: navegação com os destinos novos (`RF-APP-NAV-001`, `RF-APP-NAV-010`) e atualização de dados (`RF-APP-DADOS-001` a `-005`).
+- `02-alimentacao` e `03-saude-e-exercicios`: camadas do calendário.
+- `04-assistente-ia`: ferramentas novas no [catálogo](../04-assistente-ia/capacidades/catalogo-de-ferramentas/README.md).
+- `07-inicio`: um widget de tarefas de hoje, em rodada própria.
+- ADRs propostos: [ADR-0086](../../03-arquitetura/01-sistema/02-decisoes-adr/0086-servico-de-tarefas-e-calendario.md) (serviço), [ADR-0087](../../03-arquitetura/01-sistema/02-decisoes-adr/0087-recorrencia-e-ocorrencias-calculadas-na-leitura.md) (recorrência), [ADR-0088](../../03-arquitetura/01-sistema/02-decisoes-adr/0088-agendas-externas-somente-leitura.md) (agendas de fora), [ADR-0089](../../03-arquitetura/01-sistema/02-decisoes-adr/0089-lembretes-e-notificacoes-como-recurso-comum.md) (lembretes).
+- Design: nenhuma tela desenhada ainda.
+
+## Dados sensíveis
+
+Eventos podem revelar consultas, escola e trabalho, e tarefas de dependentes são dados de crianças. Valem [`privacidade-e-conformidade`](../../02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade/README.md), em especial `RNF-PRIV-003`, `RNF-PRIV-018` (agendas de fora) e `RNF-PRIV-019` (notificações). Títulos, notas e links nunca vão para logs, métricas ou eventos de domínio.
+
+## Perguntas em aberto
+
+| # | Pergunta | Sugestão registrada | Afeta |
+|---|---|---|---|
+| TAR-P-01 | A família vê um módulo só ou dois? O pedido junta tarefas e calendário | Um módulo, com dois destinos na navegação: **Tarefas** e **Calendário**, no fim da ordem atual. O item "Mais" (`RF-APP-NAV-010`) já resolve quando não couberem | todo o módulo; `RF-APP-NAV-001`; PQ-1240 |
+| TAR-P-02 | Uma rotina pode ser de mais de uma parte do dia? | Sim. Cada parte tem a própria marcação ("Colocar ração" de manhã e à noite) | `RF-TAR-ROTINA-001`, `RN-TAR-ROTINA-003`; PQ-1241 |
+| TAR-P-03 | Dá para corrigir a marcação de um dia passado? | Sim, dos últimos 7 dias, abrindo o dia. A rotina corrigida conta naquele dia e não mexe em hoje | `RF-TAR-QUADRO-005`, `RN-TAR-QUADRO-011`; PQ-1242 |
+| TAR-P-04 | Em que fuso o dia vira para a família? Hoje a família não tem fuso guardado no app | No **fuso da família**, preenchido pelo aparelho de quem a criou e editável por um administrador. Pede um requisito novo no módulo 01 | `RN-TAR-QUADRO-004`, `RN-TAR-CHORE-009`; módulo 01; PQ-1243 |
+| TAR-P-05 | Uma tarefa doméstica dada a vários membros é uma só ou uma para cada? | Uma para cada. Para "qualquer um faz", existe a tarefa livre | `RF-TAR-CHORE-006`, `RN-TAR-CHORE-014`; PQ-1244 |
+| TAR-P-06 | O revezamento entre membros entra já na primeira versão? | Sim. Já estava previsto no roadmap e sustenta "quem organiza não carrega tudo sozinho". A vez passa mesmo sem fazer | `RF-TAR-CHORE-007`, `RN-TAR-CHORE-015`; PQ-1245 |
+| TAR-P-07 | Como a pendência aparece sem virar cobrança? | No topo do grupo, com "Desde seg., 21 de dez.", em tom neutro, contando no progresso de hoje e sem aviso repetido | `RF-TAR-CHORE-002`, `RN-TAR-CHORE-006`, `RN-TAR-CHORE-007`, `RN-TAR-QUADRO-003`; PQ-1246 |
+| TAR-P-08 | Dá para fazer uma tarefa antes da data? | Sim, só a próxima. Ela não reaparece no dia previsto | `RN-TAR-CHORE-010`; PQ-1247 |
+| TAR-P-09 | O que o dependente com conta pode fazer? | Ver o próprio grupo, as livres e os eventos dele e da família toda; marcar as próprias e as livres. Não cria, edita, pula nem exclui | `RF-TAR-QUADRO-009`, `RF-TAR-CALENDARIO-007`, `RN-TAR-MODELO-004`; PQ-1248 |
+| TAR-P-10 | Quais agendas de fora entram, e em que sentido? | Google por conexão e as demais (iCloud, Outlook, escola, time, feriados) por link, **só leitura**. Escrever de volta e conectar iCloud ou Outlook por conta ficam para depois | `CAP-TAR-AGENDA`; VIS-PQ-05; ADR-0088; PQ-1249 |
+| TAR-P-11 | O que a família vê de uma agenda conectada? | Quem conectou escolhe agenda por agenda: "Tudo" ou "Só ocupado". Tudo começa desligado, e só quem conectou muda | `RF-TAR-AGENDA-003`, `RN-TAR-AGENDA-006` a `-008`; PQ-1250 |
+| TAR-P-12 | O assistente pode ler eventos das agendas conectadas? | Sim, para responder a quem pergunta, com o detalhe escolhido. No acesso por MCP eles ficam de fora até conferir as regras de uso de dados do Google com terceiros | `uso-via-assistente` de `CAP-TAR-CALENDARIO`; `RNF-PRIV-018`; PQ-1251 |
+| TAR-P-13 | Lembrete é um módulo ou um recurso comum? | Um recurso comum, com serviço próprio de notificações que os outros módulos podem usar depois (medicação, treino). Só celular e tablet nesta fase, sem web | `CAP-TAR-LEMBRETE`; VIS-PQ-16; ADR-0089; PQ-1252 |
+| TAR-P-14 | O título aparece na tela bloqueada? | Sim, só o título e a hora, com a opção "Esconder detalhes nos lembretes" | `RN-TAR-LEMBRETE-008`, `RNF-PRIV-019`; PQ-1253 |
+| TAR-P-15 | O calendário mostra refeições, treinos e tarefas domésticas? | Sim, como camadas que a pessoa liga, desligadas no começo. Rotinas não entram | `RF-TAR-CALENDARIO-006`, `RN-TAR-CALENDARIO-010`; PQ-1254 |
+| TAR-P-16 | Entram estrelas, recompensas, acompanhamento de hábito e cronômetro, vistos na referência? | Não nesta fase. Estrelas e ranking contrariam a decisão INI-P-14 (sem pontos nem comparação entre membros) | escopo do módulo; PQ-1255 |
+| TAR-P-17 | Por quanto tempo guardar o histórico de tarefas e eventos? | 12 meses de marcações; tarefas e eventos ficam até serem excluídos | `RN-TAR-QUADRO-005`; `RNF-PRIV-006`; PQ-1256 |
+| TAR-P-18 | O que acontece com as tarefas de quem sai da família? | As rotinas dele terminam; as tarefas domésticas só dele viram livres; ele sai dos revezamentos; os eventos ficam, sem ele. O histórico dele é apagado junto com os dados | `RN-TAR-CHORE-015`; `RF-IDF-MEMBRO-*`; PQ-1257 |

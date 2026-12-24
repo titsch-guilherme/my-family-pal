@@ -618,6 +618,21 @@ Origem: [ADR-0057](../../03-arquitetura/01-sistema/02-decisoes-adr/0057-distribu
 | R8 (minify) no release Android, com regras e envio do mapping ao Crashlytics | — |
 | `last_trace_id` como chave do Crashlytics e Performance Monitoring (ADR-0012) | — |
 
+### EP-28 — Módulo 08: tarefas e calendário
+
+Requisitos propostos em 2026-12-24 (40 RFs, ADR-0086 a ADR-0089). Nada começa antes da aprovação da r01 e do design das telas.
+
+| Item | Origem | Bloqueado por |
+|---|---|---|
+| Fuso da família: guardar, editar e publicar em evento (módulo 01) | TAR-P-04; `Family.timeZone` do modelo de dados | PQ-1243 |
+| Protótipos das telas de Tarefas, Calendário, Agendas conectadas e Lembretes | `08-tarefas-e-calendario` | aprovação dos requisitos |
+| Schemas em `codigo/contratos/planner` e `codigo/contratos/notifications` | `catalogo-tarefas-e-calendario.md` | aprovação dos requisitos |
+| Quadro, rotinas, tarefas domésticas e caixa de tarefas (primeira entrega) | `CAP-TAR-QUADRO`, `-ROTINA`, `-CHORE`, `-MODELO` | fuso da família; ADR-0086; ADR-0087 |
+| Calendário da família | `CAP-TAR-CALENDARIO` | primeira entrega |
+| Lembretes e `servico-notificacoes` | `CAP-TAR-LEMBRETE`; ADR-0089 | iPhone: chave APNs e conta Apple (EP-27) |
+| Agendas externas | `CAP-TAR-AGENDA`; ADR-0088 | `prod`: verificação de escopos pelo Google |
+| Destinos Tarefas e Calendário na navegação e widget no Início | `RF-APP-NAV-001`; módulo 07 | rodadas dos módulos 00 e 07 |
+
 ## Perguntas em aberto
 
 Todas consolidadas em [`perguntas-em-aberto.md`](perguntas-em-aberto.md). As que mais travam épicos: região (EP-01), Diretriz 4.8 (EP-04), regras de convite e família (EP-05/06), Bedrock e orçamento (EP-09), LGPD (EP-12).
