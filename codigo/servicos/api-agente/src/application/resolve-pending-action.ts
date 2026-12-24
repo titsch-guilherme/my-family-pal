@@ -141,13 +141,13 @@ export const resolvePendingActionHandler = ({ members, conversations, commands, 
     return { state: 'failed' };
   };
 
-  /** The touch came after another one: the answer is what already happened. */
   const isShownExpired = async (userId: string, { conversationId, pendingActionId }: PendingAction): Promise<boolean> => {
     const found = await conversations.find(userId, conversationId);
     const parts = found ? currentCards(found, clock.now()).flatMap((message) => message.parts) : [];
     return parts.some((part) => part.pendingActionId === pendingActionId && part.state === 'expired');
   };
 
+  /** The touch came after another one: the answer is what already happened. */
   const alreadyDecided = async (caller: Caller, action: PendingAction, decision: 'confirm' | 'reject', alert: Alert): Promise<Resolution> => {
     switch (action.state) {
       // Another request came after it: the touch is told what the conversation shows.
