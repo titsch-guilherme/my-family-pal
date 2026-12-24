@@ -144,6 +144,16 @@ class NavigationScreenshotTest(private val case: Case) {
             see("Adicionar membro")
         }
 
+        /** Família with the data already read, and then the network drops. */
+        private fun App.familyOffline() {
+            family()
+            // As in airplane mode: the system tells the app each network is lost.
+            val manager = manager()
+            network(validated = false)
+            shadowOf(manager).networkCallbacks.forEach { it.onLost(manager.activeNetwork!!) }
+            see("Sem conexão", substring = true)
+        }
+
         private fun App.addMember() {
             family()
             tap("Adicionar membro")
@@ -213,12 +223,12 @@ class NavigationScreenshotTest(private val case: Case) {
                 family()
             },
             Case(listOf("RF-APP-DADOS-003", "RF-APP-DADOS-004"), "dados-sem-conexao") {
-                family()
-                // The network drops, as in airplane mode: the system tells the app each network is lost.
-                val manager = manager()
-                network(validated = false)
-                shadowOf(manager).networkCallbacks.forEach { it.onLost(manager.activeNetwork!!) }
-                see("Sem conexão", substring = true)
+                familyOffline()
+            },
+            Case(listOf("RF-APP-DADOS-004"), "dados-acao-indisponivel") {
+                familyOffline()
+                tap("Adicionar membro")
+                see("Sem conexão. Tente quando estiver online")
             },
             Case(listOf("RF-APP-NAV-006"), "nav-selo") {
                 family()
