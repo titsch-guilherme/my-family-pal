@@ -1,11 +1,11 @@
 {
   "modulo": "09-onboarding",
-  "sha": "f7c891ce3",
-  "base": "",
-  "gerado_em": "2026-12-24T04:19:16",
+  "sha": "3f4bc2c72",
+  "base": "32d961040d1dfe6af10833dea0734bcf81829f49",
+  "gerado_em": "2026-12-24T13:23:49",
   "telas": {
     "ApresentacaoModulos": {
-      "hash": "d5f32b9660a9c1fd",
+      "hash": "e1625a24d64931ca",
       "por_tamanho": {
         "compact": {
           "nav": "sem",
@@ -36,18 +36,107 @@
           "estados_diferentes": 0
         }
       },
-      "mudou": {}
+      "mudou": {
+        "boasVindas": [
+          "compact"
+        ],
+        "familia": [
+          "compact"
+        ],
+        "alimentacao": [
+          "compact"
+        ],
+        "saude": [
+          "compact"
+        ],
+        "tarefas": [
+          "compact"
+        ],
+        "assistente": [
+          "compact"
+        ],
+        "continuar": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "novidade": [
+          "compact"
+        ],
+        "novidades": [
+          "compact"
+        ],
+        "acumuladas": [
+          "compact"
+        ],
+        "moduloNovo": [
+          "compact"
+        ],
+        "movimentoReduzido": [
+          "compact"
+        ],
+        "letraGrande": [
+          "compact"
+        ]
+      }
     }
   },
-  "escopo": {},
-  "achados": [],
+  "escopo": {
+    "ApresentacaoModulos": {
+      "rfs": [
+        "RF-ONB-MODULOS-001",
+        "RF-ONB-MODULOS-002",
+        "RF-ONB-MODULOS-003",
+        "RF-ONB-MODULOS-004",
+        "RF-ONB-MODULOS-005",
+        "RF-ONB-MODULOS-006",
+        "RF-ONB-MODULOS-007",
+        "RF-ONB-NOVIDADE-001",
+        "RF-ONB-NOVIDADE-002",
+        "RF-ONB-NOVIDADE-003",
+        "RF-ONB-REGISTRO-001",
+        "RF-ONB-REGISTRO-002",
+        "RF-ONB-REGISTRO-003"
+      ],
+      "capacidades": [
+        "apresentacao-dos-modulos",
+        "novidades",
+        "registro-no-aparelho"
+      ],
+      "telas_sem_mudanca": []
+    }
+  },
+  "achados": [
+    {
+      "checagem": "tamanho",
+      "tela": "ApresentacaoModulos",
+      "detalhe": "mudou só em compact (12 estado(s): boasVindas, familia, alimentacao, saude, tarefas, assistente…); medium, expanded, large iguais à base",
+      "onde": [
+        "ApresentacaoModulos:acumuladas@expanded",
+        "ApresentacaoModulos:acumuladas@large",
+        "ApresentacaoModulos:acumuladas@medium",
+        "ApresentacaoModulos:alimentacao@expanded",
+        "ApresentacaoModulos:alimentacao@large",
+        "ApresentacaoModulos:alimentacao@medium",
+        "ApresentacaoModulos:assistente@expanded",
+        "ApresentacaoModulos:assistente@large",
+        "ApresentacaoModulos:assistente@medium",
+        "ApresentacaoModulos:boasVindas@expanded",
+        "ApresentacaoModulos:boasVindas@large",
+        "ApresentacaoModulos:boasVindas@medium"
+      ],
+      "ocorrencias": 36,
+      "bloqueia": false
+    }
+  ],
   "aceitos": [],
   "resumo": {
     "telas": 1,
-    "celulas": 52,
-    "telas_mudadas": 0,
+    "celulas": 56,
+    "telas_mudadas": 1,
     "bloqueios": 0,
-    "conferir": 0,
+    "conferir": 1,
     "aceitos": 0
   }
 }
