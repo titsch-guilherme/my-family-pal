@@ -1219,8 +1219,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "72031b5d31",
-      "comparado_em": "2026-12-24T18:25:39"
+      "sha": "ad9b1d2541",
+      "comparado_em": "2026-12-24T18:43:44"
     },
     {
       "arquivo": "web-assistente-erro-expanded.png",
@@ -1242,8 +1242,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "72031b5d31",
-      "comparado_em": "2026-12-24T18:25:40"
+      "sha": "ad9b1d2541",
+      "comparado_em": "2026-12-24T18:43:46"
     },
     {
       "arquivo": "web-assistente-erro-large.png",
@@ -1265,8 +1265,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "72031b5d31",
-      "comparado_em": "2026-12-24T18:25:42"
+      "sha": "ad9b1d2541",
+      "comparado_em": "2026-12-24T18:43:47"
     },
     {
       "arquivo": "web-assistente-erro-medium.png",
@@ -1288,8 +1288,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "72031b5d31",
-      "comparado_em": "2026-12-24T18:25:43"
+      "sha": "ad9b1d2541",
+      "comparado_em": "2026-12-24T18:43:49"
     },
     {
       "arquivo": "web-assistente-escolha-compact.png",
@@ -1495,8 +1495,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "72031b5d31",
-      "comparado_em": "2026-12-24T18:25:57"
+      "sha": "ad9b1d2541",
+      "comparado_em": "2026-12-24T18:43:50"
     },
     {
       "arquivo": "web-assistente-falha-parcial-expanded.png",
@@ -1518,8 +1518,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "72031b5d31",
-      "comparado_em": "2026-12-24T18:25:58"
+      "sha": "ad9b1d2541",
+      "comparado_em": "2026-12-24T18:43:52"
     },
     {
       "arquivo": "web-assistente-falha-parcial-large.png",
@@ -1541,8 +1541,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "72031b5d31",
-      "comparado_em": "2026-12-24T18:26:00"
+      "sha": "ad9b1d2541",
+      "comparado_em": "2026-12-24T18:43:54"
     },
     {
       "arquivo": "web-assistente-falha-parcial-medium.png",
@@ -1564,8 +1564,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "72031b5d31",
-      "comparado_em": "2026-12-24T18:26:01"
+      "sha": "ad9b1d2541",
+      "comparado_em": "2026-12-24T18:43:55"
     },
     {
       "arquivo": "web-assistente-foto-anexada-compact.png",

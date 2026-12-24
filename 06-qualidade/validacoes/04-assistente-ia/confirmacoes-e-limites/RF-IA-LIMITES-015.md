@@ -61,31 +61,31 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 Erro temporário | agente | unitário | `codigo/servicos/api-agente/tests/agent/rf-ia-limites.test.ts` | Local (Vitest) | E1 | passou |
 | C01 Erro temporário | agente | mockado | `codigo/servicos/api-agente/tests/conversations/lookups.test.ts` | Local (Vitest) | E1 | passou |
 | C01 Erro temporário | and, ios |  |  |  |  |  |
-| C01 Erro temporário | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/cardapio-e-tentativas.test.tsx` | Local (Vitest) | E2 | passou |
-| C01 Erro temporário | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (Chromium) | E2 | passou |
+| C01 Erro temporário | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/cardapio-e-tentativas.test.tsx` | Local (Vitest) | E3 | passou |
+| C01 Erro temporário | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (Chromium) | E3 | passou |
 | C02 Erro que não muda repetindo | agente | unitário | `codigo/servicos/api-agente/tests/agent/rf-ia-limites.test.ts` | Local (Vitest) | E1 | passou |
 | C02 Erro que não muda repetindo | agente | mockado | `codigo/servicos/api-agente/tests/conversations/lookups.test.ts` | Local (Vitest) | E1 | passou |
 | C02 Erro que não muda repetindo | and, ios |  |  |  |  |  |
-| C02 Erro que não muda repetindo | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/cardapio-e-tentativas.test.tsx` | Local (Vitest) | E2 | passou |
+| C02 Erro que não muda repetindo | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/cardapio-e-tentativas.test.tsx` | Local (Vitest) | E3 | passou |
 | C03 A mesma ação duas vezes | agente | — | N/A — a tabela de casos prova este cenário nas telas | — | — | — |
 | C03 A mesma ação duas vezes | and, ios |  |  |  |  |  |
-| C03 A mesma ação duas vezes | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/cardapio-e-tentativas.test.tsx` | Local (Vitest) | E2 | passou |
+| C03 A mesma ação duas vezes | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/cardapio-e-tentativas.test.tsx` | Local (Vitest) | E3 | passou |
 | C04 Limite de passos atingido | agente | unitário | `codigo/servicos/api-agente/tests/agent/rf-ia-limites.test.ts` | Local (Vitest) | E1 | passou |
 | C04 Limite de passos atingido | agente | mockado | `codigo/servicos/api-agente/tests/conversations/lookups.test.ts` | Local (Vitest) | E1 | passou |
 | C04 Limite de passos atingido | and, ios |  |  |  |  |  |
-| C04 Limite de passos atingido | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/cardapio-e-tentativas.test.tsx` | Local (Vitest) | E2 | passou |
-| C04 Limite de passos atingido | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (Chromium) | E2 | passou |
+| C04 Limite de passos atingido | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/cardapio-e-tentativas.test.tsx` | Local (Vitest) | E3 | passou |
+| C04 Limite de passos atingido | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (Chromium) | E3 | passou |
 | C05 Proposta que não fecha | agente | — | N/A — a tabela de casos prova este cenário nas telas | — | — | — |
 | C05 Proposta que não fecha | and, ios |  |  |  |  |  |
-| C05 Proposta que não fecha | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/cardapio-e-tentativas.test.tsx` | Local (Vitest) | E2 | passou |
-| C05 Proposta que não fecha | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (Chromium) | E2 | passou |
-| C06 Tentar de novo é um pedido novo | agente | unitário | `codigo/servicos/api-agente/tests/agent/rf-ia-limites.test.ts` | Local (Vitest) | E1 | passou |
-| C06 Tentar de novo é um pedido novo | agente | mockado | `codigo/servicos/api-agente/tests/conversations/lookups.test.ts` | Local (Vitest) | E1 | passou |
+| C05 Proposta que não fecha | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/cardapio-e-tentativas.test.tsx` | Local (Vitest) | E3 | passou |
+| C05 Proposta que não fecha | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (Chromium) | E3 | passou |
+| C06 Tentar de novo é um pedido novo | agente | unitário | `codigo/servicos/api-agente/tests/agent/rf-ia-limites.test.ts` | Local (Vitest) | E2 | passou |
+| C06 Tentar de novo é um pedido novo | agente | mockado | `codigo/servicos/api-agente/tests/conversations/lookups.test.ts` | Local (Vitest) | E2 | passou |
 | C06 Tentar de novo é um pedido novo | and, ios |  |  |  |  |  |
-| C06 Tentar de novo é um pedido novo | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/cardapio-e-tentativas.test.tsx` | Local (Vitest) | E2 | passou |
+| C06 Tentar de novo é um pedido novo | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/cardapio-e-tentativas.test.tsx` | Local (Vitest) | E3 | passou |
 | C07 Sem repetição escondida | agente | — | N/A — a tabela de casos prova este cenário nas telas | — | — | — |
 | C07 Sem repetição escondida | and, ios |  |  |  |  |  |
-| C07 Sem repetição escondida | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/cardapio-e-tentativas.test.tsx` | Local (Vitest) | E2 | passou |
+| C07 Sem repetição escondida | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/cardapio-e-tentativas.test.tsx` | Local (Vitest) | E3 | passou |
 
 ## 2. Execuções
 
@@ -94,7 +94,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
 | E1 | 2026-12-23 | `77b7a0dc` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#428; anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/` |
-| E2 | 2026-12-24 | `72031b5d` | Local Linux (nuvem): Vitest (web-app: assistant 134) e capturas no Chromium | passou | PR titsch-guilherme/my-family-pal#587; anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/` |
+| E2 | 2026-12-24 | `72c1bdf62` | Local (Vitest: api-agente 484) | passou | PR titsch-guilherme/my-family-pal#559; anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/` |
+| E3 | 2026-12-24 | `72031b5d` | Local Linux (nuvem): Vitest (web-app: assistant 134) e capturas no Chromium | passou | PR titsch-guilherme/my-family-pal#587; anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/` |
 
 ## 3. RNF verificados junto
 
