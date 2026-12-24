@@ -59,6 +59,8 @@ export const isRetained = (updatedAt: string, now: Date): boolean => updatedAt >
 
 /** Most messages `QRY-GetConversation` returns: the newest ones. */
 export const MAX_MESSAGES = 200;
+/** Most parts of a message in the same contract. */
+export const MAX_PARTS = 40;
 
 const TITLE_LENGTH = 60;
 const PREVIEW_LENGTH = 120;

@@ -1,5 +1,5 @@
 import { ConflictError, ForbiddenError } from '@mfp/service-kit/errors';
-import type { Message, MessagePart } from '../domain/conversation.ts';
+import { MAX_PARTS, type Message, type MessagePart } from '../domain/conversation.ts';
 import { NOTICES, notSaved } from '../domain/notices.ts';
 import { executingUntil, isExpired, withCard, type ActionStep, type PendingAction } from '../domain/pending-action.ts';
 import { actionIdOf, entryOf, type ActionEntry } from '../domain/action-record.ts';
@@ -49,6 +49,12 @@ const unfinished = (action: PendingAction, shown: Shown, failure: ToolOutcome['s
   ];
 };
 
+/** What was done always shows. In the longest lists the last buttons do not fit: those go on from the screen of the member. */
+const thatFit = (before: number, parts: readonly MessagePart[]): MessagePart[] => {
+  let over = before + parts.length - MAX_PARTS;
+  return parts.toReversed().filter(({ type }) => type !== 'device_action' || over-- <= 0).toReversed();
+};
+
 /** CMD-ResolvePendingAction: a touch on the card, the only way an action is confirmed (RF-IA-LIMITES-005). */
 export const resolvePendingActionHandler = ({ members, conversations, commands, clock, actions }: ResolvePendingActionDeps) => {
   const recorder = recorderFor({ actions, clock });
@@ -90,7 +96,7 @@ export const resolvePendingActionHandler = ({ members, conversations, commands, 
     // Before the action is closed: when this fails, a later touch goes on, and completes the record with the same keys.
     await Promise.all(entries.map((entry, index) => record(actionIdOf(pendingActionId, index), entry)));
     const outcome = failure ? unfinished(action, shown, failure) : toGoOn(action, shown);
-    await conversations.finishAction(caller.userId, { ...action, state: failure ? 'failed' : 'done' }, { ...message, parts: [...message.parts, ...outcome] });
+    await conversations.finishAction(caller.userId, { ...action, state: failure ? 'failed' : 'done' }, { ...message, parts: [...message.parts, ...thatFit(message.parts.length, outcome)] });
     return { state: failure ? 'failed' : 'confirmed' };
   };
 
