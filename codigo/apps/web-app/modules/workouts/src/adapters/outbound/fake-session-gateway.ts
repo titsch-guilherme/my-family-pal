@@ -437,6 +437,9 @@ export function createFakeSessionGateway(state: FakeSessionState, library: Libra
       await sleep(latencyMs);
       return state.sessions.get(memberId) ?? null;
     },
+    getSessionProgress(memberId, call) {
+      return this.getActiveSession(memberId, call);
+    },
     async previewSession(memberId, workoutId) {
       await sleep(latencyMs);
       return copyOf(memberId, workoutId, `preview-${workoutId}`, 0);

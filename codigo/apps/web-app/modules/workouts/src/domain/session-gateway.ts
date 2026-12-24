@@ -3,7 +3,7 @@
 // QRY-GetExerciseHistory, QRY-SearchExercises for swaps and additions). Pure (R2).
 
 import type { Call } from './household-gateway.ts';
-import type { ActiveSession, FinishOptions, FinishResult, SessionExercise, SessionSet } from './session.ts';
+import type { ActiveSession, FinishOptions, FinishResult, SessionExercise, SessionProgress, SessionSet } from './session.ts';
 import type { ExerciseHistoryItem } from './workouts.ts';
 
 /** An exercise the person can swap in or add, with the values of its last session. */
@@ -17,6 +17,8 @@ export interface SessionGateway {
   versionedCommands?(): number;
   /** The member's session in progress, or null (RF-SAU-EXECUCAO-001, -009). */
   getActiveSession(memberId: string, call?: Call): Promise<ActiveSession | null>;
+  /** The same session for a screen that only points to it: one read, with nothing about each exercise. */
+  getSessionProgress(memberId: string, call?: Call): Promise<SessionProgress | null>;
   /** The workout as a session not started (RF-SAU-EXECUCAO-001 C05): nothing is saved. */
   previewSession(memberId: string, workoutId: string, call?: Call): Promise<ActiveSession>;
   /** Starts from a workout (a copy of it) or empty (`workoutId` null: treino livre). */
@@ -26,7 +28,7 @@ export interface SessionGateway {
   /** Saves the draft after a change (CMD-UpdateWorkoutSessionDraft) and the device state (exercise, rest). */
   saveDraft(session: ActiveSession): Promise<ActiveSession>;
   finishSession(session: ActiveSession, options: FinishOptions): Promise<FinishResult>;
-  discardSession(session: ActiveSession): Promise<void>;
+  discardSession(session: Pick<ActiveSession, 'sessionId' | 'memberId'>): Promise<void>;
   /** Sessions of the exercise, newest first (the history sheet, RF-SAU-EXERCICIO-005). */
   exerciseHistory(memberId: string, exerciseId: string, call?: Call): Promise<ReadonlyArray<ExerciseHistoryItem>>;
   /** Exercises to swap in (same muscles first) or to add (`exerciseId` null), filtered by `text`. */
