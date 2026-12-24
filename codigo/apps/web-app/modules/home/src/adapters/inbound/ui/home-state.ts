@@ -155,6 +155,15 @@ export function useHomeData(now: Date, launchedHere: HomeLaunched) {
           false,
         );
 
+  const trainingNow =
+    context.data === undefined
+      ? null
+      : !familyId || !launched.workouts || health.isLoadingError
+        ? false
+        : health.data
+          ? health.data.members.some((m) => m.memberId === memberId && m.today.state === 'in_progress')
+          : null;
+
   const queries = { context, members, menus, nutrition, health, invites, conversations, earlier } as const;
   return {
     queries,
@@ -167,6 +176,8 @@ export function useHomeData(now: Date, launchedHere: HomeLaunched) {
     notices,
     guide,
     dayHealth,
+    /** The person's own workout in progress; `null` while the health summary is not read. */
+    trainingNow,
     streak,
     bestStreak: prefs.preferences.homeBestStreak?.value,
   } as const;

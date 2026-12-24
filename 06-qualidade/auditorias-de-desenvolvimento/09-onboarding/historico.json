@@ -1,0 +1,13 @@
+[
+  {
+    "data": "2026-12-24",
+    "sha": "8110daac1",
+    "completos": 0,
+    "adiados": 0,
+    "total": 13,
+    "cenarios_ok": 0,
+    "cenarios": 48,
+    "capturas": 26,
+    "relatorio": "2026-12-24-auditoria-dev.html"
+  }
+]

@@ -1,0 +1,26 @@
+{
+  "bundler": {
+    "name": "webpack"
+  },
+  "mfConfig": {
+    "name": "mfp_onboarding",
+    "exposes": {
+      "./Module": "./src/module.tsx"
+    }
+  },
+  "latestErrorEvent": {
+    "code": "BUILD-001",
+    "message": "Failed to find expose module. #BUILD-001\nargs: {\"exposeModules\":[{\"name\":\"./Module\",\"module\":null,\"request\":\"./src/module.tsx\"}],\"FEDERATION_WEBPACK_PATH\":\"/home/user/my-family-pal/codigo/node_modules/.pnpm/webpack@5.113.0_@swc+core@1.16.30_clean-css@5.3.3_esbuild@0.28.2_html-minifier-terser@6_c2993af95498b7dcebaff6f2fc247daf/node_modules/webpack/lib/index.js\"}\nView the docs to see how to solve: https://module-federation.io/guide/troubleshooting/build#build-001",
+    "args": {
+      "exposeModules": [
+        {
+          "name": "./Module",
+          "module": null,
+          "request": "./src/module.tsx"
+        }
+      ],
+      "FEDERATION_WEBPACK_PATH": "/home/user/my-family-pal/codigo/node_modules/.pnpm/webpack@5.113.0_@swc+core@1.16.30_clean-css@5.3.3_esbuild@0.28.2_html-minifier-terser@6_c2993af95498b7dcebaff6f2fc247daf/node_modules/webpack/lib/index.js"
+    },
+    "timestamp": 1798087468681
+  }
+}

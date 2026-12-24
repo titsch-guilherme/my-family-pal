@@ -23,7 +23,7 @@ import {
   WidgetGrid,
   widgetRowClass,
 } from '@mfp/ui';
-import { routes, updateMemberPreferences, type ShortcutOption } from '@mfp/web-navigation';
+import { publishWorkoutInProgress, routes, updateMemberPreferences, type ShortcutOption } from '@mfp/web-navigation';
 import { useMainNavigation } from '@mfp/web-navigation/react';
 import type { UseQueryResult } from '@tanstack/react-query';
 import { Fragment, useCallback, useEffect, useMemo, useState, type MouseEvent, type ReactNode } from 'react';
@@ -211,6 +211,10 @@ export function HomePage() {
   const data = useHomeData(now, launchedHere);
   const { launched } = data;
   const online = useOnlineStatus();
+  // The module tour does not open over a workout in progress (RN-ONB-MODULOS-002): said once the summary is read, or
+  // once it is known that it will not come.
+  const { trainingNow } = data;
+  useEffect(() => publishWorkoutInProgress(trainingNow), [trainingNow]);
   const snackbar = useSnackbar();
   // "Atualizar" shows from medium (the prototype's TopBar); on the phone it stays for screen readers and the keyboard.
   const wide = useWindowSizeClass() !== 'compact';

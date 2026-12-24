@@ -1,0 +1,75 @@
+---
+id: VAL-RF-ONB-REGISTRO-002
+status: rascunho
+deriva_de: [01-requisitos-funcionais/09-onboarding/capacidades/registro-no-aparelho/historias-de-usuario]
+afeta: [web-app]
+rf: RF-ONB-REGISTRO-002
+status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
+atualizado: 2026-12-24
+---
+
+# Validação — RF-ONB-REGISTRO-002 Ver de novo ao reinstalar ou entrar por outro canal
+
+Requisito: [RF-ONB-REGISTRO-002](../../../../01-requisitos-funcionais/09-onboarding/capacidades/registro-no-aparelho/historias-de-usuario/README.md#rf-onb-registro-002--ver-de-novo-ao-reinstalar-ou-entrar-por-outro-canal) · capacidade `registro-no-aparelho` · matriz: [RF-ONB-REGISTRO-002](../../../rastreabilidade/README.md).
+Formato e regras: [`06-qualidade/validacoes`](../../README.md).
+
+## 0. Base validada
+
+Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que esta validação cobre e a execução que o validou. `—` = ainda não validado. Se um artefato muda, o registro fica **a revalidar** (ver [Revisitar após mudança](../../README.md#revisitar-a-validação-quando-algo-muda)).
+
+| Tipo | Artefato | Hash | Validado por |
+|---|---|---|---|
+| RF | `RF-ONB-REGISTRO-002` | `641ee697a09e088c` | — |
+| Cenário | `Reinstalar` | `81cd779e5195e859` | — |
+| Cenário | `Outro canal` | `28639e0639af1ed1` | — |
+| Cenário | `Celular novo com backup restaurado` | `7d34e7112f503ab8` | — |
+| Cenário | `Dados do navegador apagados` | `3050f28efd38b3eb` | — |
+| RN | `RN-ONB-REGISTRO-004` | `910753185f4d0fee` | — |
+| RN | `RN-ONB-REGISTRO-005` | `504e60d80dc2be75` | — |
+| Tela | `onboarding/ApresentacaoModulos` | `9ed617d682a0c6f2` | — |
+| Componente | `Badge` | `ee6d5a9ea892e214` | — |
+| Componente | `Button` | `14619664fcc3d575` | — |
+| Componente | `IconButton` | `9f61e15a74322502` | — |
+| Componente | `ModuleScene` | `f871ffe24ff578ee` | — |
+| Componente | `ProgressBar` | `0eee6fe36a1ffd6d` | — |
+
+## 1. Critérios de aceite → testes
+
+Um critério por cenário Gherkin da história, com o título exato. `Teste` = caminho em `codigo/` (o teste cita o `RF-ONB-REGISTRO-002` no nome ou na anotação) ou `N/A — motivo`. `Execução` e `Resultado` = a execução mais recente que cobre o critério.
+
+| Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
+|---|---|---|---|---|---|---|
+| C01 Reinstalar | web |  |  |  |  |  |
+| C02 Outro canal | web |  |  |  |  |  |
+| C03 Celular novo com backup restaurado | web |  |  |  |  |  |
+| C04 Dados do navegador apagados | web |  |  |  |  |  |
+
+## 2. Execuções
+
+`Onde`: `CI <workflow>`, `Local <dispositivo/perfil>`, `dev` ou `prod`. `Registro e evidência`: link do run da CI ou do PR com os anexos (ADR-0036 §7). Execuções antigas ficam; a nova entra embaixo.
+
+| Execução | Data | SHA | Onde | Resultado | Registro e evidência |
+|---|---|---|---|---|---|
+
+## 3. RNF verificados junto
+
+| RNF | Como foi verificado | Execução | Resultado |
+|---|---|---|---|
+
+## 4. Revalidações
+
+Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação inicial).
+
+| Rodada | Data | Artefatos alterados | Critérios reexecutados | Sem impacto (motivo) | Execução |
+|---|---|---|---|---|---|
+
+## 5. Critérios retirados
+
+Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a última prova.
+
+| Critério retirado | Retirado em | Rodada | Última execução | Resultado |
+|---|---|---|---|---|
+
+## 6. Desvios e observações
+
+Nenhum.

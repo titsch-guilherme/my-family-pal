@@ -1,0 +1,630 @@
+{
+  "modulo": "09-onboarding",
+  "capturas": [
+    {
+      "arquivo": "web-apresentacao-acumuladas-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ApresentacaoModulos",
+      "estado": "acumuladas",
+      "rfs": [
+        "RF-ONB-NOVIDADE-003"
+      ],
+      "criterios": [
+        "RF-ONB-NOVIDADE-003:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Duas novidades do mesmo módulo na mesma página",
+      "roteiro": "apresentacao-acumuladas",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30365)",
+      "sha": "8110daac1",
+      "capturado_em": "2026-12-24T04:36:39",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-apresentacao-acumuladas-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ApresentacaoModulos",
+      "estado": "acumuladas",
+      "rfs": [
+        "RF-ONB-NOVIDADE-003"
+      ],
+      "criterios": [
+        "RF-ONB-NOVIDADE-003:C01"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Duas novidades do mesmo módulo na mesma página",
+      "roteiro": "apresentacao-acumuladas",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30365)",
+      "sha": "8110daac1",
+      "capturado_em": "2026-12-24T04:36:42",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-apresentacao-alimentacao-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ApresentacaoModulos",
+      "estado": "alimentacao",
+      "rfs": [
+        "RF-ONB-MODULOS-004"
+      ],
+      "criterios": [
+        "RF-ONB-MODULOS-004:C01",
+        "RF-ONB-MODULOS-004:C04"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Alimentação",
+      "roteiro": "apresentacao-alimentacao",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30365)",
+      "sha": "8110daac1",
+      "capturado_em": "2026-12-24T04:35:44",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-apresentacao-alimentacao-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ApresentacaoModulos",
+      "estado": "alimentacao",
+      "rfs": [
+        "RF-ONB-MODULOS-004"
+      ],
+      "criterios": [
+        "RF-ONB-MODULOS-004:C01",
+        "RF-ONB-MODULOS-004:C04"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Alimentação",
+      "roteiro": "apresentacao-alimentacao",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30365)",
+      "sha": "8110daac1",
+      "capturado_em": "2026-12-24T04:35:48",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-apresentacao-assistente-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ApresentacaoModulos",
+      "estado": "assistente",
+      "rfs": [
+        "RF-ONB-MODULOS-002",
+        "RF-ONB-MODULOS-003",
+        "RF-ONB-REGISTRO-001"
+      ],
+      "criterios": [
+        "RF-ONB-MODULOS-002:C04",
+        "RF-ONB-MODULOS-003:C03",
+        "RF-ONB-REGISTRO-001:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Última página: sem \"Pular\", com \"Começar\"",
+      "roteiro": "apresentacao-assistente",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30365)",
+      "sha": "8110daac1",
+      "capturado_em": "2026-12-24T04:36:05",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-apresentacao-assistente-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ApresentacaoModulos",
+      "estado": "assistente",
+      "rfs": [
+        "RF-ONB-MODULOS-002",
+        "RF-ONB-MODULOS-003",
+        "RF-ONB-REGISTRO-001"
+      ],
+      "criterios": [
+        "RF-ONB-MODULOS-002:C04",
+        "RF-ONB-MODULOS-003:C03",
+        "RF-ONB-REGISTRO-001:C01"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Última página: sem \"Pular\", com \"Começar\"",
+      "roteiro": "apresentacao-assistente",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30365)",
+      "sha": "8110daac1",
+      "capturado_em": "2026-12-24T04:36:12",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-apresentacao-assistente-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ApresentacaoModulos",
+      "estado": "assistente",
+      "rfs": [
+        "RF-ONB-MODULOS-002",
+        "RF-ONB-MODULOS-003",
+        "RF-ONB-REGISTRO-001"
+      ],
+      "criterios": [
+        "RF-ONB-MODULOS-002:C04",
+        "RF-ONB-MODULOS-003:C03",
+        "RF-ONB-REGISTRO-001:C01"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Última página: sem \"Pular\", com \"Começar\"",
+      "roteiro": "apresentacao-assistente",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30365)",
+      "sha": "8110daac1",
+      "capturado_em": "2026-12-24T04:36:15",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-apresentacao-assistente-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ApresentacaoModulos",
+      "estado": "assistente",
+      "rfs": [
+        "RF-ONB-MODULOS-002",
+        "RF-ONB-MODULOS-003",
+        "RF-ONB-REGISTRO-001"
+      ],
+      "criterios": [
+        "RF-ONB-MODULOS-002:C04",
+        "RF-ONB-MODULOS-003:C03",
+        "RF-ONB-REGISTRO-001:C01"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Última página: sem \"Pular\", com \"Começar\"",
+      "roteiro": "apresentacao-assistente",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30365)",
+      "sha": "8110daac1",
+      "capturado_em": "2026-12-24T04:36:08",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-apresentacao-boas-vindas-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ApresentacaoModulos",
+      "estado": "boasVindas",
+      "rfs": [
+        "RF-ONB-MODULOS-001",
+        "RF-ONB-MODULOS-002",
+        "RF-ONB-MODULOS-003",
+        "RF-ONB-MODULOS-005",
+        "RF-ONB-MODULOS-007",
+        "RF-ONB-REGISTRO-002"
+      ],
+      "criterios": [
+        "RF-ONB-MODULOS-001:C01",
+        "RF-ONB-MODULOS-001:C02",
+        "RF-ONB-MODULOS-002:C03",
+        "RF-ONB-MODULOS-003:C01",
+        "RF-ONB-MODULOS-005:C03",
+        "RF-ONB-MODULOS-007:C01",
+        "RF-ONB-REGISTRO-002:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Boas-vindas, \"1 de 6\", com \"Pular\" e sem \"Voltar\"",
+      "roteiro": "apresentacao-boas-vindas",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30365)",
+      "sha": "8110daac1",
+      "capturado_em": "2026-12-24T04:35:27",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-apresentacao-boas-vindas-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ApresentacaoModulos",
+      "estado": "boasVindas",
+      "rfs": [
+        "RF-ONB-MODULOS-001",
+        "RF-ONB-MODULOS-002",
+        "RF-ONB-MODULOS-003",
+        "RF-ONB-MODULOS-005",
+        "RF-ONB-MODULOS-007",
+        "RF-ONB-REGISTRO-002"
+      ],
+      "criterios": [
+        "RF-ONB-MODULOS-001:C01",
+        "RF-ONB-MODULOS-001:C02",
+        "RF-ONB-MODULOS-002:C03",
+        "RF-ONB-MODULOS-003:C01",
+        "RF-ONB-MODULOS-005:C03",
+        "RF-ONB-MODULOS-007:C01",
+        "RF-ONB-REGISTRO-002:C02"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Boas-vindas, \"1 de 6\", com \"Pular\" e sem \"Voltar\"",
+      "roteiro": "apresentacao-boas-vindas",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30365)",
+      "sha": "8110daac1",
+      "capturado_em": "2026-12-24T04:35:32",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-apresentacao-boas-vindas-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ApresentacaoModulos",
+      "estado": "boasVindas",
+      "rfs": [
+        "RF-ONB-MODULOS-001",
+        "RF-ONB-MODULOS-002",
+        "RF-ONB-MODULOS-003",
+        "RF-ONB-MODULOS-005",
+        "RF-ONB-MODULOS-007",
+        "RF-ONB-REGISTRO-002"
+      ],
+      "criterios": [
+        "RF-ONB-MODULOS-001:C01",
+        "RF-ONB-MODULOS-001:C02",
+        "RF-ONB-MODULOS-002:C03",
+        "RF-ONB-MODULOS-003:C01",
+        "RF-ONB-MODULOS-005:C03",
+        "RF-ONB-MODULOS-007:C01",
+        "RF-ONB-REGISTRO-002:C02"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Boas-vindas, \"1 de 6\", com \"Pular\" e sem \"Voltar\"",
+      "roteiro": "apresentacao-boas-vindas",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30365)",
+      "sha": "8110daac1",
+      "capturado_em": "2026-12-24T04:35:34",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-apresentacao-boas-vindas-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ApresentacaoModulos",
+      "estado": "boasVindas",
+      "rfs": [
+        "RF-ONB-MODULOS-001",
+        "RF-ONB-MODULOS-002",
+        "RF-ONB-MODULOS-003",
+        "RF-ONB-MODULOS-005",
+        "RF-ONB-MODULOS-007",
+        "RF-ONB-REGISTRO-002"
+      ],
+      "criterios": [
+        "RF-ONB-MODULOS-001:C01",
+        "RF-ONB-MODULOS-001:C02",
+        "RF-ONB-MODULOS-002:C03",
+        "RF-ONB-MODULOS-003:C01",
+        "RF-ONB-MODULOS-005:C03",
+        "RF-ONB-MODULOS-007:C01",
+        "RF-ONB-REGISTRO-002:C02"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Boas-vindas, \"1 de 6\", com \"Pular\" e sem \"Voltar\"",
+      "roteiro": "apresentacao-boas-vindas",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30365)",
+      "sha": "8110daac1",
+      "capturado_em": "2026-12-24T04:35:29",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-apresentacao-continuar-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ApresentacaoModulos",
+      "estado": "continuar",
+      "rfs": [
+        "RF-ONB-REGISTRO-003"
+      ],
+      "criterios": [
+        "RF-ONB-REGISTRO-003:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Fechou depois de Alimentação e volta em Saúde, \"1 de 3\"",
+      "roteiro": "apresentacao-continuar",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30365)",
+      "sha": "8110daac1",
+      "capturado_em": "2026-12-24T04:36:18",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-apresentacao-familia-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ApresentacaoModulos",
+      "estado": "familia",
+      "rfs": [
+        "RF-ONB-MODULOS-002",
+        "RF-ONB-MODULOS-004"
+      ],
+      "criterios": [
+        "RF-ONB-MODULOS-002:C01",
+        "RF-ONB-MODULOS-002:C02",
+        "RF-ONB-MODULOS-004:C01",
+        "RF-ONB-MODULOS-004:C04"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Família, com \"Voltar\" e \"Pular\"",
+      "roteiro": "apresentacao-familia",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30365)",
+      "sha": "8110daac1",
+      "capturado_em": "2026-12-24T04:35:37",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-apresentacao-familia-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ApresentacaoModulos",
+      "estado": "familia",
+      "rfs": [
+        "RF-ONB-MODULOS-002",
+        "RF-ONB-MODULOS-004"
+      ],
+      "criterios": [
+        "RF-ONB-MODULOS-002:C01",
+        "RF-ONB-MODULOS-002:C02",
+        "RF-ONB-MODULOS-004:C01",
+        "RF-ONB-MODULOS-004:C04"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Família, com \"Voltar\" e \"Pular\"",
+      "roteiro": "apresentacao-familia",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30365)",
+      "sha": "8110daac1",
+      "capturado_em": "2026-12-24T04:35:41",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-apresentacao-modulo-novo-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ApresentacaoModulos",
+      "estado": "moduloNovo",
+      "rfs": [
+        "RF-ONB-NOVIDADE-002"
+      ],
+      "criterios": [
+        "RF-ONB-NOVIDADE-002:C01",
+        "RF-ONB-NOVIDADE-002:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Módulo novo com a etiqueta \"Novo\"",
+      "roteiro": "apresentacao-modulo-novo",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30365)",
+      "sha": "8110daac1",
+      "capturado_em": "2026-12-24T04:36:46",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-apresentacao-movimento-reduzido-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ApresentacaoModulos",
+      "estado": "movimentoReduzido",
+      "rfs": [
+        "RF-ONB-MODULOS-004"
+      ],
+      "criterios": [
+        "RF-ONB-MODULOS-004:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Movimento reduzido: a cena aparece pronta",
+      "roteiro": "apresentacao-movimento-reduzido",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30365)",
+      "sha": "8110daac1",
+      "capturado_em": "2026-12-24T04:36:48",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-apresentacao-novidade-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ApresentacaoModulos",
+      "estado": "novidade",
+      "rfs": [
+        "RF-ONB-NOVIDADE-001"
+      ],
+      "criterios": [
+        "RF-ONB-NOVIDADE-001:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Uma novidade em Alimentação, sem progresso, com \"Entendi\"",
+      "roteiro": "apresentacao-novidade",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30365)",
+      "sha": "8110daac1",
+      "capturado_em": "2026-12-24T04:36:22",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-apresentacao-novidade-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ApresentacaoModulos",
+      "estado": "novidade",
+      "rfs": [
+        "RF-ONB-NOVIDADE-001"
+      ],
+      "criterios": [
+        "RF-ONB-NOVIDADE-001:C01"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Uma novidade em Alimentação, sem progresso, com \"Entendi\"",
+      "roteiro": "apresentacao-novidade",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30365)",
+      "sha": "8110daac1",
+      "capturado_em": "2026-12-24T04:36:29",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-apresentacao-novidade-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ApresentacaoModulos",
+      "estado": "novidade",
+      "rfs": [
+        "RF-ONB-NOVIDADE-001"
+      ],
+      "criterios": [
+        "RF-ONB-NOVIDADE-001:C01"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Uma novidade em Alimentação, sem progresso, com \"Entendi\"",
+      "roteiro": "apresentacao-novidade",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30365)",
+      "sha": "8110daac1",
+      "capturado_em": "2026-12-24T04:36:32",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-apresentacao-novidade-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ApresentacaoModulos",
+      "estado": "novidade",
+      "rfs": [
+        "RF-ONB-NOVIDADE-001"
+      ],
+      "criterios": [
+        "RF-ONB-NOVIDADE-001:C01"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Uma novidade em Alimentação, sem progresso, com \"Entendi\"",
+      "roteiro": "apresentacao-novidade",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30365)",
+      "sha": "8110daac1",
+      "capturado_em": "2026-12-24T04:36:25",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-apresentacao-novidades-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ApresentacaoModulos",
+      "estado": "novidades",
+      "rfs": [
+        "RF-ONB-NOVIDADE-001"
+      ],
+      "criterios": [
+        "RF-ONB-NOVIDADE-001:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Dois módulos com novidade, \"1 de 2\"",
+      "roteiro": "apresentacao-novidades",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30365)",
+      "sha": "8110daac1",
+      "capturado_em": "2026-12-24T04:36:35",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-apresentacao-saude-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ApresentacaoModulos",
+      "estado": "saude",
+      "rfs": [
+        "RF-ONB-MODULOS-004"
+      ],
+      "criterios": [
+        "RF-ONB-MODULOS-004:C01",
+        "RF-ONB-MODULOS-004:C04"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Saúde",
+      "roteiro": "apresentacao-saude",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30365)",
+      "sha": "8110daac1",
+      "capturado_em": "2026-12-24T04:35:51",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-apresentacao-saude-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ApresentacaoModulos",
+      "estado": "saude",
+      "rfs": [
+        "RF-ONB-MODULOS-004"
+      ],
+      "criterios": [
+        "RF-ONB-MODULOS-004:C01",
+        "RF-ONB-MODULOS-004:C04"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Saúde",
+      "roteiro": "apresentacao-saude",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30365)",
+      "sha": "8110daac1",
+      "capturado_em": "2026-12-24T04:35:54",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-apresentacao-tarefas-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ApresentacaoModulos",
+      "estado": "tarefas",
+      "rfs": [
+        "RF-ONB-MODULOS-001",
+        "RF-ONB-MODULOS-004"
+      ],
+      "criterios": [
+        "RF-ONB-MODULOS-001:C04",
+        "RF-ONB-MODULOS-004:C01",
+        "RF-ONB-MODULOS-004:C04"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Tarefas e calendário, só quando o módulo 08 estiver liberado",
+      "roteiro": "apresentacao-tarefas",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30365)",
+      "sha": "8110daac1",
+      "capturado_em": "2026-12-24T04:35:58",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-apresentacao-tarefas-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ApresentacaoModulos",
+      "estado": "tarefas",
+      "rfs": [
+        "RF-ONB-MODULOS-001",
+        "RF-ONB-MODULOS-004"
+      ],
+      "criterios": [
+        "RF-ONB-MODULOS-001:C04",
+        "RF-ONB-MODULOS-004:C01",
+        "RF-ONB-MODULOS-004:C04"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Tarefas e calendário, só quando o módulo 08 estiver liberado",
+      "roteiro": "apresentacao-tarefas",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30365)",
+      "sha": "8110daac1",
+      "capturado_em": "2026-12-24T04:36:01",
+      "origem": "playwright"
+    }
+  ]
+}

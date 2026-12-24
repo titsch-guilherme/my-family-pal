@@ -1,0 +1,74 @@
+---
+id: VAL-RF-ONB-MODULOS-005
+status: rascunho
+deriva_de: [01-requisitos-funcionais/09-onboarding/capacidades/apresentacao-dos-modulos/historias-de-usuario]
+afeta: [web-app]
+rf: RF-ONB-MODULOS-005
+status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
+atualizado: 2026-12-24
+---
+
+# Validação — RF-ONB-MODULOS-005 Usar em qualquer tela e com leitor de tela
+
+Requisito: [RF-ONB-MODULOS-005](../../../../01-requisitos-funcionais/09-onboarding/capacidades/apresentacao-dos-modulos/historias-de-usuario/README.md#rf-onb-modulos-005--usar-em-qualquer-tela-e-com-leitor-de-tela) · capacidade `apresentacao-dos-modulos` · matriz: [RF-ONB-MODULOS-005](../../../rastreabilidade/README.md).
+Formato e regras: [`06-qualidade/validacoes`](../../README.md).
+
+## 0. Base validada
+
+Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que esta validação cobre e a execução que o validou. `—` = ainda não validado. Se um artefato muda, o registro fica **a revalidar** (ver [Revisitar após mudança](../../README.md#revisitar-a-validação-quando-algo-muda)).
+
+| Tipo | Artefato | Hash | Validado por |
+|---|---|---|---|
+| RF | `RF-ONB-MODULOS-005` | `759af6bd2b3d3bf0` | — |
+| Cenário | `Leitor de tela` | `b49eb20a18ebe546` | — |
+| Cenário | `Letra grande` | `5257cc3b7bb35137` | — |
+| Cenário | `Tela larga` | `572324028a5dc6a0` | — |
+| Cenário | `Teclado no navegador` | `6449794c5a55b79a` | — |
+| RN | `RN-ONB-MODULOS-008` | `263c2223a5bd9513` | — |
+| Tela | `onboarding/ApresentacaoModulos` | `9ed617d682a0c6f2` | — |
+| Componente | `Badge` | `ee6d5a9ea892e214` | — |
+| Componente | `Button` | `14619664fcc3d575` | — |
+| Componente | `IconButton` | `9f61e15a74322502` | — |
+| Componente | `ModuleScene` | `f871ffe24ff578ee` | — |
+| Componente | `ProgressBar` | `0eee6fe36a1ffd6d` | — |
+
+## 1. Critérios de aceite → testes
+
+Um critério por cenário Gherkin da história, com o título exato. `Teste` = caminho em `codigo/` (o teste cita o `RF-ONB-MODULOS-005` no nome ou na anotação) ou `N/A — motivo`. `Execução` e `Resultado` = a execução mais recente que cobre o critério.
+
+| Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
+|---|---|---|---|---|---|---|
+| C01 Leitor de tela | web |  |  |  |  |  |
+| C02 Letra grande | web |  |  |  |  |  |
+| C03 Tela larga | web |  |  |  |  |  |
+| C04 Teclado no navegador | web |  |  |  |  |  |
+
+## 2. Execuções
+
+`Onde`: `CI <workflow>`, `Local <dispositivo/perfil>`, `dev` ou `prod`. `Registro e evidência`: link do run da CI ou do PR com os anexos (ADR-0036 §7). Execuções antigas ficam; a nova entra embaixo.
+
+| Execução | Data | SHA | Onde | Resultado | Registro e evidência |
+|---|---|---|---|---|---|
+
+## 3. RNF verificados junto
+
+| RNF | Como foi verificado | Execução | Resultado |
+|---|---|---|---|
+
+## 4. Revalidações
+
+Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação inicial).
+
+| Rodada | Data | Artefatos alterados | Critérios reexecutados | Sem impacto (motivo) | Execução |
+|---|---|---|---|---|---|
+
+## 5. Critérios retirados
+
+Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a última prova.
+
+| Critério retirado | Retirado em | Rodada | Última execução | Resultado |
+|---|---|---|---|---|
+
+## 6. Desvios e observações
+
+Nenhum.
