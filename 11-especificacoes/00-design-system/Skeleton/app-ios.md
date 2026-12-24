@@ -44,8 +44,8 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 ## 3. Quem depende
 
-- **Telas:** DadosEConexao.
-- **RFs:** RF-APP-DADOS-001, RF-APP-DADOS-002, RF-APP-DADOS-003, RF-APP-DADOS-004, RF-APP-DADOS-006. As specs de tela desses RFs em `app-ios` esperam este componente pronto (ou fazem um stub local temporário, registrado nas notas).
+- **Telas:** DadosEConexao, InicioDependente.
+- **RFs:** RF-APP-DADOS-001, RF-APP-DADOS-002, RF-APP-DADOS-003, RF-APP-DADOS-004, RF-APP-DADOS-006, RF-IDF-MEMBRO-005, RF-IDF-MEMBRO-011, RF-IDF-SOBRE-001. As specs de tela desses RFs em `app-ios` esperam este componente pronto (ou fazem um stub local temporário, registrado nas notas).
 
 ## 4. Verificação
 

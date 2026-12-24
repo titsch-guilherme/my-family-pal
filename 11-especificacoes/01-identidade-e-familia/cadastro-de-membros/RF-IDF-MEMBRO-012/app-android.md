@@ -7,8 +7,8 @@ rf: RF-IDF-MEMBRO-012
 componente: app-android
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/cadastro-de-membros/historias-de-usuario, 10-revisoes-de-requisitos/01-identidade-e-familia]
 afeta: [app-android]
-base: 629dca32f804a047
-atualizado: 2026-12-19
+base: 030b0c9f1a03baff
+atualizado: 2026-12-23
 ---
 
 # RF-IDF-MEMBRO-012 · app-android — Unidades de medida do usuário (modos simples e granular)
@@ -144,6 +144,7 @@ Variante no código: parâmetro `variant`/`size` do composable (enum na ficha do
 - **DEC-720** (2026-12-18): (Faixa DEC-720 a DEC-729 da thread do aviso a quem é removido.) **A recusa do serviço por falta de permissão continua com o erro genérico nos três apps.** Quando uma ação volta com 403 (por exemplo, a pessoa deixou de ser administradora com a tela aberta), o app mostra o mesmo texto de erro de hoje; não há texto pró…
 - **DEC-721** (2026-12-18): **A mensagem do convite traz o nome da família.** O texto `share.message` do catálogo passa a ser "{inviter} convidou você para a família {family} no My Family Pal. Toque para entrar: {link}" (en-US: "{inviter} invited you to join {family} on My Family Pal. Tap to join: {link}"), como pede o RF-IDF-CONVITE-002 C01.…
 - **DEC-743** (2026-12-18): **Meta sugerida agora, num PR próprio (gatilho da DEC-070 cumprido).** O `servico-saude` já publica peso, objetivo e perfil de saúde, então o adiamento do item 2 da DEC-070 acaba: `RF-ALI-MACRO-010` e `-012` entram em PRs próprios, lendo peso e objetivo da Saúde, e a tela de ver a meta no web chega a 95% com a linha…
+- **DEC-751** (2026-12-23): **Aviso (snackbar) do Android na posição dos protótipos nas janelas largas.** O aviso fica no centro da janela inteira, contando o trilho e a gaveta, como o `proto-snackbar` dos protótipos aprovados (`left: 16px; right: 16px`, centralizado), e não no centro do painel do conteúdo. A altura é a que cada protótipo pede…
 - **DEC-761** (2026-12-18): **As telas do 01 aprovadas na r27 e na r28 valem nos protótipos de outros módulos que as repetem.** São três pontos. "Personalizar navegação" fica dentro de Preferências (protótipo `Preferencias`, IDF-P-25), e não no fim do próprio perfil. O perfil de outro adulto leva as ações destrutivas para a zona de perigo (`Pe…
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
@@ -200,8 +201,8 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-IDF-MEMBRO-017` | `dfe5db9bc64db617` |
 | RN | `RN-IDF-MEMBRO-018` | `73b1eb3e62d71374` |
 | RN | `RN-IDF-MEMBRO-019` | `6c0915f9aadde042` |
-| Contrato | `codigo/contratos/family/commands/UpdateMyPreferences.v1.json` | `0064ea24c3086f5b` |
-| Contrato | `codigo/contratos/family/queries/GetMyPreferences.v1.json` | `630002507b628ee0` |
+| Contrato | `codigo/contratos/family/commands/UpdateMyPreferences.v1.json` | `65b2d559c5fcb304` |
+| Contrato | `codigo/contratos/family/queries/GetMyPreferences.v1.json` | `96b2264f25616812` |
 | Tela | `identidade-e-familia/PerfilAdulto` | `b56b3a4305d54ac9` |
 | Tela | `identidade-e-familia/Preferencias` | `13acab7c0159a51c` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
@@ -233,3 +234,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-18 | base alterada | Contrato `codigo/contratos/family/commands/UpdateMyPreferences.v1.json` (90f17324→0064ea24); Contrato `codigo/contratos/family/queries/GetMyPreferences.v1.json` (8326bd9e→9ec3e07a) |
 | 2026-12-19 | base alterada | Cenário `Mudar a unidade não muda o valor guardado` (950cab37→160798b7); RN `RN-IDF-MEMBRO-019` (4acaa53a→6c0915f9) |
 | 2026-12-19 | base alterada | Contrato `codigo/contratos/family/queries/GetMyPreferences.v1.json` (9ec3e07a→63000250) |
+| 2026-12-23 | base alterada | Contrato `codigo/contratos/family/commands/UpdateMyPreferences.v1.json` (0064ea24→65b2d559); Contrato `codigo/contratos/family/queries/GetMyPreferences.v1.json` (63000250→96b2264f) |

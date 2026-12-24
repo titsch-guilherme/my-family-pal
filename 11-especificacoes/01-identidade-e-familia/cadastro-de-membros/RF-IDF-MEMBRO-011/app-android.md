@@ -7,8 +7,8 @@ rf: RF-IDF-MEMBRO-011
 componente: app-android
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/cadastro-de-membros/historias-de-usuario, 10-revisoes-de-requisitos/01-identidade-e-familia]
 afeta: [app-android]
-base: 94e1cab0fa56233a
-atualizado: 2026-12-19
+base: e5839b4d38e11883
+atualizado: 2026-12-23
 ---
 
 # RF-IDF-MEMBRO-011 · app-android — Idioma do app escolhido pelo usuário
@@ -27,7 +27,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 | RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-17-r28 (2026-12-18) |
 | Auditoria de prontidão do RF | ✅ | sem falhas |
 | Telas em `3-aprovado` | ✅ | InicioDependente, PerfilAdulto, Preferencias |
-| Componentes do design system em `3-aprovado` | ✅ | 17 componentes |
+| Componentes do design system em `3-aprovado` | ✅ | 16 componentes |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 2 publicados |
 | Perguntas em aberto ligadas ao RF | ✅ | todas decididas: IDF-P-26, IDF-P-28, IDF-P-29 |
 
@@ -53,7 +53,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 
 | Tela | Estados (`?state=`) | Tamanhos (`?size=`) | Protótipo | Etapa |
 |---|---|---|---|---|
-| [InicioDependente](../../../../05-design/telas/3-aprovado/identidade-e-familia/InicioDependente/README.md) | `inicio`, `salvo`, `familia`, `editarMeta`, `semPermissao` | compact, medium, expanded, large | [InicioDependente.dc.html](../../../../05-design/telas/3-aprovado/identidade-e-familia/InicioDependente/InicioDependente.dc.html) | 3-aprovado |
+| [InicioDependente](../../../../05-design/telas/3-aprovado/identidade-e-familia/InicioDependente/README.md) | `inicio`, `vazio`, `carregando`, `erro`, `familia`, `semPermissao` | compact, medium, expanded, large | [InicioDependente.dc.html](../../../../05-design/telas/3-aprovado/identidade-e-familia/InicioDependente/InicioDependente.dc.html) | 3-aprovado |
 | [PerfilAdulto](../../../../05-design/telas/3-aprovado/identidade-e-familia/PerfilAdulto/README.md) | `adminVeMembro`, `adminVeAdmin`, `membroVeOutro`, `proprioAdmin`, `proprioUltimoAdmin`, `proprioUnicoAdulto`, `proprioMembro`, `semFamilia`, `proprioComSenha`, `confirmarPromover`, `confirmarRebaixar`, `confirmarRemover`, `confirmarSair`, `sairBloqueado`, `confirmarSairUnico`, `confirmarSairConta`, `confirmarSairContaUltimoAdmin`, `confirmarExcluirConta`, `confirmarExcluirContaUnico`, `confirmarExcluirContaUltimoAdmin`, `proprioUltimoAdmin`, `editarNome` | compact, medium, expanded, large | [PerfilAdulto.dc.html](../../../../05-design/telas/3-aprovado/identidade-e-familia/PerfilAdulto/PerfilAdulto.dc.html) | 3-aprovado |
 | [Preferencias](../../../../05-design/telas/3-aprovado/identidade-e-familia/Preferencias/README.md) | `adulto`, `iphone`, `dependente`, `idioma`, `unidades`, `unidadesGranular` | compact, medium, expanded, large | [Preferencias.dc.html](../../../../05-design/telas/3-aprovado/identidade-e-familia/Preferencias/Preferencias.dc.html) | 3-aprovado |
 
@@ -78,7 +78,6 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 
 | Componente | Spec na plataforma | Etapa do design |
 |---|---|---|
-| ActionDock | [ActionDock/app-android.md](../../../00-design-system/ActionDock/app-android.md) | 3-aprovado |
 | Avatar | [Avatar/app-android.md](../../../00-design-system/Avatar/app-android.md) | 3-aprovado |
 | Badge | [Badge/app-android.md](../../../00-design-system/Badge/app-android.md) | 3-aprovado |
 | Banner | [Banner/app-android.md](../../../00-design-system/Banner/app-android.md) | 3-aprovado |
@@ -92,7 +91,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | NavigationRail | [NavigationRail/app-android.md](../../../00-design-system/NavigationRail/app-android.md) | 3-aprovado |
 | SegmentedControl | [SegmentedControl/app-android.md](../../../00-design-system/SegmentedControl/app-android.md) | 3-aprovado |
 | Sheet | [Sheet/app-android.md](../../../00-design-system/Sheet/app-android.md) | 3-aprovado |
-| Snackbar | [Snackbar/app-android.md](../../../00-design-system/Snackbar/app-android.md) | 3-aprovado |
+| Skeleton | [Skeleton/app-android.md](../../../00-design-system/Skeleton/app-android.md) | 3-aprovado |
 | TabBar | [TabBar/app-android.md](../../../00-design-system/TabBar/app-android.md) | 3-aprovado |
 | TopBar | [TopBar/app-android.md](../../../00-design-system/TopBar/app-android.md) | 3-aprovado |
 
@@ -100,18 +99,15 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 
 | Tela | Bloco do protótipo | Variantes usadas | No código | Existe |
 |---|---|---|---|---|
-| InicioDependente | `mfp-action-dock` | — | `MfpActionDock` | ✓ |
 | InicioDependente | `mfp-avatar` | `sm`, `tone-1`, `tone-2`, `tone-4` | `MfpAvatar` | ✓ |
 | InicioDependente | `mfp-badge` | `info` | `MfpBadge` | ✓ |
-| InicioDependente | `mfp-banner` | `info` | `MfpBanner` | ✓ |
-| InicioDependente | `mfp-button` | `lg`, `outline`, `primary`, `sm` | `MfpButton` | ✓ |
+| InicioDependente | `mfp-button` | `outline`, `sm`, `text` | `MfpButton` | ✓ |
 | InicioDependente | `mfp-card` | — | `MfpCard` | ✓ |
 | InicioDependente | `mfp-empty-state` | — | `MfpEmptyState` | ✓ |
-| InicioDependente | `mfp-field` | `unit` | `MfpField` | ✓ |
 | InicioDependente | `mfp-icon-button` | `outline` | `MfpIconButton` | ✓ |
 | InicioDependente | `mfp-list-item` | `compact` | `MfpListItem` | ✓ |
 | InicioDependente | `mfp-nav-rail` | `expanded` | `MfpNavigationSuite` | ✓ |
-| InicioDependente | `mfp-snackbar` | — | `MfpSnackbar` | ✓ |
+| InicioDependente | `mfp-skeleton` | — | `MfpSkeleton` | ✓ |
 | InicioDependente | `mfp-tab-bar` | — | `MfpTabBar` | ✓ |
 | InicioDependente | `mfp-top-bar` | `large` | `MfpTopBar` | ✓ |
 | PerfilAdulto | `mfp-avatar` | `lg`, `tone-` | `MfpAvatar` | ✓ |
@@ -180,6 +176,7 @@ Variante no código: parâmetro `variant`/`size` do composable (enum na ficha do
 - **DEC-720** (2026-12-18): (Faixa DEC-720 a DEC-729 da thread do aviso a quem é removido.) **A recusa do serviço por falta de permissão continua com o erro genérico nos três apps.** Quando uma ação volta com 403 (por exemplo, a pessoa deixou de ser administradora com a tela aberta), o app mostra o mesmo texto de erro de hoje; não há texto pró…
 - **DEC-721** (2026-12-18): **A mensagem do convite traz o nome da família.** O texto `share.message` do catálogo passa a ser "{inviter} convidou você para a família {family} no My Family Pal. Toque para entrar: {link}" (en-US: "{inviter} invited you to join {family} on My Family Pal. Tap to join: {link}"), como pede o RF-IDF-CONVITE-002 C01.…
 - **DEC-743** (2026-12-18): **Meta sugerida agora, num PR próprio (gatilho da DEC-070 cumprido).** O `servico-saude` já publica peso, objetivo e perfil de saúde, então o adiamento do item 2 da DEC-070 acaba: `RF-ALI-MACRO-010` e `-012` entram em PRs próprios, lendo peso e objetivo da Saúde, e a tela de ver a meta no web chega a 95% com a linha…
+- **DEC-751** (2026-12-23): **Aviso (snackbar) do Android na posição dos protótipos nas janelas largas.** O aviso fica no centro da janela inteira, contando o trilho e a gaveta, como o `proto-snackbar` dos protótipos aprovados (`left: 16px; right: 16px`, centralizado), e não no centro do painel do conteúdo. A altura é a que cada protótipo pede…
 - **DEC-761** (2026-12-18): **As telas do 01 aprovadas na r27 e na r28 valem nos protótipos de outros módulos que as repetem.** São três pontos. "Personalizar navegação" fica dentro de Preferências (protótipo `Preferencias`, IDF-P-25), e não no fim do próprio perfil. O perfil de outro adulto leva as ações destrutivas para a zona de perigo (`Pe…
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
@@ -236,12 +233,11 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Voltar ao idioma do sistema` | `e437db25d22eaf34` |
 | RN | `RN-IDF-MEMBRO-015` | `2db7758faccaba07` |
 | RN | `RN-IDF-MEMBRO-016` | `497c86e35228a8f0` |
-| Contrato | `codigo/contratos/family/commands/UpdateMyPreferences.v1.json` | `0064ea24c3086f5b` |
-| Contrato | `codigo/contratos/family/queries/GetMyPreferences.v1.json` | `630002507b628ee0` |
-| Tela | `identidade-e-familia/InicioDependente` | `6a35252022f46420` |
+| Contrato | `codigo/contratos/family/commands/UpdateMyPreferences.v1.json` | `65b2d559c5fcb304` |
+| Contrato | `codigo/contratos/family/queries/GetMyPreferences.v1.json` | `96b2264f25616812` |
+| Tela | `identidade-e-familia/InicioDependente` | `fcd3d32468175919` |
 | Tela | `identidade-e-familia/PerfilAdulto` | `b56b3a4305d54ac9` |
 | Tela | `identidade-e-familia/Preferencias` | `13acab7c0159a51c` |
-| Componente | `ActionDock` | `d67f7589857e9fd0` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
@@ -255,7 +251,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Componente | `NavigationRail` | `6018bfc482d1154d` |
 | Componente | `SegmentedControl` | `7abe6fd2d73d2460` |
 | Componente | `Sheet` | `3bc0c698c67722db` |
-| Componente | `Snackbar` | `40edabe787a2d1cc` |
+| Componente | `Skeleton` | `8c231d77db883013` |
 | Componente | `TabBar` | `09a5d97222cbf08e` |
 | Componente | `TopBar` | `b587f4f3dccd38b7` |
 <!-- gerado:fim -->
@@ -273,3 +269,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-17 | criada | gerada a partir do RF aprovado |
 | 2026-12-18 | base alterada | Contrato `codigo/contratos/family/commands/UpdateMyPreferences.v1.json` (90f17324→0064ea24); Contrato `codigo/contratos/family/queries/GetMyPreferences.v1.json` (8326bd9e→9ec3e07a) |
 | 2026-12-19 | base alterada | Contrato `codigo/contratos/family/queries/GetMyPreferences.v1.json` (9ec3e07a→63000250) |
+| 2026-12-23 | base alterada | Componente `ActionDock` (removido); Componente `Skeleton` (novo); Componente `Snackbar` (removido); Contrato `codigo/contratos/family/commands/UpdateMyPreferences.v1.json` (0064ea24→65b2d559); Contrato `codigo/contratos/family/queries/GetMyPreferences.v1.json` (63000250→96b2264f); Tela `identidade-e-familia/InicioDependente` (6a352520→fcd3d324) |

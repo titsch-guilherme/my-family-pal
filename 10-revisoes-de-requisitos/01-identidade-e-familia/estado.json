@@ -1,6 +1,6 @@
 {
   "modulo": "01-identidade-e-familia",
-  "atualizado": "2026-12-23T21:43:30",
+  "atualizado": "2026-12-23T21:46:27",
   "itens": {
     "MOD:01-identidade-e-familia": {
       "tipo": "MOD",
@@ -4194,14 +4194,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "6a35252022f46420"
+        },
+        {
+          "rodada": "2026-12-23-r31",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "fcd3d32468175919"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-17-r28",
-      "data": "2026-12-18",
+      "rodada": "2026-12-23-r31",
+      "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "6a35252022f46420",
+      "hash": "fcd3d32468175919",
       "rfs_hash": {
         "RF-IDF-MEMBRO-005": "00366a0ecdf9eaef",
         "RF-IDF-MEMBRO-011": "ae7d8fdff7de9219",
@@ -4428,14 +4436,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "df91c34250636c3a"
+        },
+        {
+          "rodada": "2026-12-23-r31",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "08233890a751c2a7"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-17-r28",
-      "data": "2026-12-18",
+      "rodada": "2026-12-23-r31",
+      "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "df91c34250636c3a"
+      "hash": "08233890a751c2a7"
     },
     "ADR:ADR-0043": {
       "tipo": "ADR",
@@ -5506,14 +5522,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "c571eb8c379f6b14"
+        },
+        {
+          "rodada": "2026-12-23-r31",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "524cba22dac7032f"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-17-casos-do-iphone",
-      "data": "2026-12-17",
+      "rodada": "2026-12-23-r31",
+      "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "c571eb8c379f6b14"
+      "hash": "524cba22dac7032f"
     },
     "CT:RF-IDF-MEMBRO-006": {
       "tipo": "CT",
@@ -7800,6 +7824,90 @@
         "RF-IDF-MEMBRO-011": "ae7d8fdff7de9219",
         "RF-IDF-MEMBRO-012": "bf122086d3acd992"
       }
+    },
+    "PQ:IDF-P-33": {
+      "tipo": "PQ",
+      "id": "IDF-P-33",
+      "titulo": "O Início do dependente com conta vinculada existe também no web? O requisito previa só Android e iPhone, e o protótipo aprovado já cita o web (PQ-1340)",
+      "historico": [
+        {
+          "rodada": "2026-12-23-r31",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "5181310fe56e4ff3"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-23-r31",
+      "data": "2026-12-24",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "5181310fe56e4ff3"
+    },
+    "PQ:IDF-P-34": {
+      "tipo": "PQ",
+      "id": "IDF-P-34",
+      "titulo": "\"Ajustar metas\" abre um formulário próprio, com três campos, ou a tela Meta nutricional do módulo 02, que é posterior ao protótipo e já serve ao próprio dependente? (PQ-1341)",
+      "historico": [
+        {
+          "rodada": "2026-12-23-r31",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "a7d5484fae7631f2"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-23-r31",
+      "data": "2026-12-24",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "a7d5484fae7631f2"
+    },
+    "PQ:IDF-P-35": {
+      "tipo": "PQ",
+      "id": "IDF-P-35",
+      "titulo": "O Início do dependente mostra o próximo treino, como a tela antiga do web mostrava? (PQ-1342)",
+      "historico": [
+        {
+          "rodada": "2026-12-23-r31",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "6878455d5535cde0"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-23-r31",
+      "data": "2026-12-24",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "6878455d5535cde0"
+    },
+    "PQ:IDF-P-36": {
+      "tipo": "PQ",
+      "id": "IDF-P-36",
+      "titulo": "O que cada cartão mostra sem dados, carregando ou com erro? O protótipo não desenhava esses estados (PQ-1343)",
+      "historico": [
+        {
+          "rodada": "2026-12-23-r31",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "8040e456043c0654"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-23-r31",
+      "data": "2026-12-24",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "8040e456043c0654"
     }
   },
   "rodadas": [
@@ -8113,7 +8221,15 @@
       "rodada": "2026-12-23-r31",
       "gerada_em": "2026-12-23T21:43:13",
       "itens": 242,
-      "registrada_em": null
+      "registrada_em": "2026-12-23T21:46:09",
+      "revisor": "Guilherme",
+      "aprovados": 7,
+      "rejeitados": 0,
+      "pendentes": 0,
+      "propagado": {
+        "em": "2026-12-23T21:46:09",
+        "confirmado_por": "Guilherme, thread do módulo 07 no projeto, 2026-12-24 02:45 UTC (\"aprovado\")"
+      }
     }
   ],
   "auditorias": [
@@ -8257,6 +8373,27 @@
         "TELA": 20,
         "FLUXO": 4,
         "COMP": 19,
+        "ADR": 22
+      }
+    },
+    {
+      "data": "2026-12-23",
+      "gerado_em": "2026-12-23T21:46:27",
+      "total_rf": 65,
+      "prontos": 62,
+      "percentual": 95.4,
+      "bloqueios": 1,
+      "arquivo": "2026-12-23-auditoria.html",
+      "aprovados": {
+        "MOD": 1,
+        "PQ": 36,
+        "RF": 65,
+        "CAP": 7,
+        "ART": 2,
+        "CT": 65,
+        "TELA": 19,
+        "FLUXO": 4,
+        "COMP": 20,
         "ADR": 22
       }
     }

@@ -7,8 +7,8 @@ rf: RF-IDF-SOBRE-001
 componente: app-android
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/sobre-o-app/historias-de-usuario, 10-revisoes-de-requisitos/01-identidade-e-familia]
 afeta: [app-android]
-base: aedd4b4b986c0893
-atualizado: 2026-12-17
+base: 1df3111ed31beb13
+atualizado: 2026-12-23
 ---
 
 # RF-IDF-SOBRE-001 · app-android — Link "Sobre o app" na tela Família
@@ -27,7 +27,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 | RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-13-r13 (2026-12-13) |
 | Auditoria de prontidão do RF | ✅ | sem falhas |
 | Telas em `3-aprovado` | ✅ | Familia, FamiliaAdaptativa, InicioDependente, SobreApp |
-| Componentes do design system em `3-aprovado` | ✅ | 17 componentes |
+| Componentes do design system em `3-aprovado` | ✅ | 18 componentes |
 
 **Pronta.**
 
@@ -48,7 +48,7 @@ Sem contrato próprio. Matriz: —.
 |---|---|---|---|---|
 | [Familia](../../../../05-design/telas/3-aprovado/identidade-e-familia/Familia/README.md) | `admin`, `membro`, `carregando`, `aposCompartilhar`, `renomear` | compact, medium, expanded, large | [Familia.dc.html](../../../../05-design/telas/3-aprovado/identidade-e-familia/Familia/Familia.dc.html) | 3-aprovado |
 | [FamiliaAdaptativa](../../../../05-design/telas/3-aprovado/identidade-e-familia/FamiliaAdaptativa/README.md) | `nenhum`, `guilherme`, `marina`, `pedro`, `ana`, `lia`, `renomear` | compact, medium, expanded, large | [FamiliaAdaptativa.dc.html](../../../../05-design/telas/3-aprovado/identidade-e-familia/FamiliaAdaptativa/FamiliaAdaptativa.dc.html) | 3-aprovado |
-| [InicioDependente](../../../../05-design/telas/3-aprovado/identidade-e-familia/InicioDependente/README.md) | `inicio`, `salvo`, `familia`, `editarMeta`, `semPermissao` | compact, medium, expanded, large | [InicioDependente.dc.html](../../../../05-design/telas/3-aprovado/identidade-e-familia/InicioDependente/InicioDependente.dc.html) | 3-aprovado |
+| [InicioDependente](../../../../05-design/telas/3-aprovado/identidade-e-familia/InicioDependente/README.md) | `inicio`, `vazio`, `carregando`, `erro`, `familia`, `semPermissao` | compact, medium, expanded, large | [InicioDependente.dc.html](../../../../05-design/telas/3-aprovado/identidade-e-familia/InicioDependente/InicioDependente.dc.html) | 3-aprovado |
 | [SobreApp](../../../../05-design/telas/3-aprovado/identidade-e-familia/SobreApp/README.md) | `inicio`, `faq`, `faqAberta`, `licencas`, `licencaDetalhe`, `semConexao` | compact, medium, expanded, large | [SobreApp.dc.html](../../../../05-design/telas/3-aprovado/identidade-e-familia/SobreApp/SobreApp.dc.html) | 3-aprovado |
 
 **Estrutura por tamanho** (medida no protótipo aprovado, no estado mais comum de cada tamanho; "Protótipo que vale" vem do `design_por_tamanho` do roteiro de captura. Abra o protótipo com `?size=` para ver o desenho):
@@ -93,6 +93,7 @@ Sem contrato próprio. Matriz: —.
 | NavigationRail | [NavigationRail/app-android.md](../../../00-design-system/NavigationRail/app-android.md) | 3-aprovado |
 | ProgressBar | [ProgressBar/app-android.md](../../../00-design-system/ProgressBar/app-android.md) | 3-aprovado |
 | Sheet | [Sheet/app-android.md](../../../00-design-system/Sheet/app-android.md) | 3-aprovado |
+| Skeleton | [Skeleton/app-android.md](../../../00-design-system/Skeleton/app-android.md) | 3-aprovado |
 | Snackbar | [Snackbar/app-android.md](../../../00-design-system/Snackbar/app-android.md) | 3-aprovado |
 | TabBar | [TabBar/app-android.md](../../../00-design-system/TabBar/app-android.md) | 3-aprovado |
 | TopBar | [TopBar/app-android.md](../../../00-design-system/TopBar/app-android.md) | 3-aprovado |
@@ -130,18 +131,15 @@ Sem contrato próprio. Matriz: —.
 | FamiliaAdaptativa | `mfp-segmented` | — | `MfpSegmented` | ✓ |
 | FamiliaAdaptativa | `mfp-tab-bar` | — | `MfpTabBar` | ✓ |
 | FamiliaAdaptativa | `mfp-top-bar` | `large` | `MfpTopBar` | ✓ |
-| InicioDependente | `mfp-action-dock` | — | `MfpActionDock` | ✓ |
 | InicioDependente | `mfp-avatar` | `sm`, `tone-1`, `tone-2`, `tone-4` | `MfpAvatar` | ✓ |
 | InicioDependente | `mfp-badge` | `info` | `MfpBadge` | ✓ |
-| InicioDependente | `mfp-banner` | `info` | `MfpBanner` | ✓ |
-| InicioDependente | `mfp-button` | `lg`, `outline`, `primary`, `sm` | `MfpButton` | ✓ |
+| InicioDependente | `mfp-button` | `outline`, `sm`, `text` | `MfpButton` | ✓ |
 | InicioDependente | `mfp-card` | — | `MfpCard` | ✓ |
 | InicioDependente | `mfp-empty-state` | — | `MfpEmptyState` | ✓ |
-| InicioDependente | `mfp-field` | `unit` | `MfpField` | ✓ |
 | InicioDependente | `mfp-icon-button` | `outline` | `MfpIconButton` | ✓ |
 | InicioDependente | `mfp-list-item` | `compact` | `MfpListItem` | ✓ |
 | InicioDependente | `mfp-nav-rail` | `expanded` | `MfpNavigationSuite` | ✓ |
-| InicioDependente | `mfp-snackbar` | — | `MfpSnackbar` | ✓ |
+| InicioDependente | `mfp-skeleton` | — | `MfpSkeleton` | ✓ |
 | InicioDependente | `mfp-tab-bar` | — | `MfpTabBar` | ✓ |
 | InicioDependente | `mfp-top-bar` | `large` | `MfpTopBar` | ✓ |
 | SobreApp | `mfp-accordion` | — | `MfpAccordion` | ✓ |
@@ -218,6 +216,7 @@ Variante no código: parâmetro `variant`/`size` do composable (enum na ficha do
 - **DEC-720** (2026-12-18): (Faixa DEC-720 a DEC-729 da thread do aviso a quem é removido.) **A recusa do serviço por falta de permissão continua com o erro genérico nos três apps.** Quando uma ação volta com 403 (por exemplo, a pessoa deixou de ser administradora com a tela aberta), o app mostra o mesmo texto de erro de hoje; não há texto pró…
 - **DEC-721** (2026-12-18): **A mensagem do convite traz o nome da família.** O texto `share.message` do catálogo passa a ser "{inviter} convidou você para a família {family} no My Family Pal. Toque para entrar: {link}" (en-US: "{inviter} invited you to join {family} on My Family Pal. Tap to join: {link}"), como pede o RF-IDF-CONVITE-002 C01.…
 - **DEC-743** (2026-12-18): **Meta sugerida agora, num PR próprio (gatilho da DEC-070 cumprido).** O `servico-saude` já publica peso, objetivo e perfil de saúde, então o adiamento do item 2 da DEC-070 acaba: `RF-ALI-MACRO-010` e `-012` entram em PRs próprios, lendo peso e objetivo da Saúde, e a tela de ver a meta no web chega a 95% com a linha…
+- **DEC-751** (2026-12-23): **Aviso (snackbar) do Android na posição dos protótipos nas janelas largas.** O aviso fica no centro da janela inteira, contando o trilho e a gaveta, como o `proto-snackbar` dos protótipos aprovados (`left: 16px; right: 16px`, centralizado), e não no centro do painel do conteúdo. A altura é a que cada protótipo pede…
 - **DEC-761** (2026-12-18): **As telas do 01 aprovadas na r27 e na r28 valem nos protótipos de outros módulos que as repetem.** São três pontos. "Personalizar navegação" fica dentro de Preferências (protótipo `Preferencias`, IDF-P-25), e não no fim do próprio perfil. O perfil de outro adulto leva as ações destrutivas para a zona de perigo (`Pe…
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
@@ -266,7 +265,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-IDF-SOBRE-001` | `e46a8a568b8c1cd8` |
 | Tela | `identidade-e-familia/Familia` | `c992c05b7a94ade2` |
 | Tela | `identidade-e-familia/FamiliaAdaptativa` | `0ebde563f3e3291b` |
-| Tela | `identidade-e-familia/InicioDependente` | `6a35252022f46420` |
+| Tela | `identidade-e-familia/InicioDependente` | `fcd3d32468175919` |
 | Tela | `identidade-e-familia/SobreApp` | `65fa328c165cfe67` |
 | Componente | `Accordion` | `ceea928c8d42482f` |
 | Componente | `ActionDock` | `d67f7589857e9fd0` |
@@ -282,7 +281,8 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Componente | `NavigationRail` | `6018bfc482d1154d` |
 | Componente | `ProgressBar` | `0eee6fe36a1ffd6d` |
 | Componente | `Sheet` | `3bc0c698c67722db` |
-| Componente | `Snackbar` | `40edabe787a2d1cc` |
+| Componente | `Skeleton` | `8c231d77db883013` |
+| Componente | `Snackbar` | `4043294fb5739ed8` |
 | Componente | `TabBar` | `09a5d97222cbf08e` |
 | Componente | `TopBar` | `b587f4f3dccd38b7` |
 <!-- gerado:fim -->
@@ -303,3 +303,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-16 | base alterada | Componente `ActionDock` (8b6041c4→d67f7589); Componente `Sheet` (d93df143→3bc0c698) |
 | 2026-12-17 | base alterada | Componente `NavigationRail` (4feab192→6018bfc4) |
 | 2026-12-17 | base alterada | Componente `Card` (b0220584→45548f54); Tela `identidade-e-familia/FamiliaAdaptativa` (f29d7d81→0ebde563); Tela `identidade-e-familia/InicioDependente` (775ed4c2→6a352520) |
+| 2026-12-23 | base alterada | Componente `Skeleton` (novo); Componente `Snackbar` (40edabe7→4043294f); Tela `identidade-e-familia/InicioDependente` (6a352520→fcd3d324) |

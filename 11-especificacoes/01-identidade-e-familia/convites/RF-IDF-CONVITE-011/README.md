@@ -4,7 +4,7 @@ status: gerado
 rf: RF-IDF-CONVITE-011
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/convites]
 afeta: [app-android, app-ios, web-app, landing-page]
-atualizado: 2026-12-20
+atualizado: 2026-12-23
 ---
 
 # RF-IDF-CONVITE-011 — Convite indisponível (expirado, usado, cancelado ou inexistente)

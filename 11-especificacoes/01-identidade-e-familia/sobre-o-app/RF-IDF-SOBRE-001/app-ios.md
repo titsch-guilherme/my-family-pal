@@ -7,8 +7,8 @@ rf: RF-IDF-SOBRE-001
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/sobre-o-app/historias-de-usuario, 10-revisoes-de-requisitos/01-identidade-e-familia]
 afeta: [app-ios]
-base: aedd4b4b986c0893
-atualizado: 2026-12-17
+base: 1df3111ed31beb13
+atualizado: 2026-12-23
 ---
 
 # RF-IDF-SOBRE-001 · app-ios — Link "Sobre o app" na tela Família
@@ -27,7 +27,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 | RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-13-r13 (2026-12-13) |
 | Auditoria de prontidão do RF | ✅ | sem falhas |
 | Telas em `3-aprovado` | ✅ | Familia, FamiliaAdaptativa, InicioDependente, SobreApp |
-| Componentes do design system em `3-aprovado` | ✅ | 17 componentes |
+| Componentes do design system em `3-aprovado` | ✅ | 18 componentes |
 
 **Pronta.**
 
@@ -48,7 +48,7 @@ Sem contrato próprio. Matriz: —.
 |---|---|---|---|---|
 | [Familia](../../../../05-design/telas/3-aprovado/identidade-e-familia/Familia/README.md) | `admin`, `membro`, `carregando`, `aposCompartilhar`, `renomear` | compact, medium, expanded, large | [Familia.dc.html](../../../../05-design/telas/3-aprovado/identidade-e-familia/Familia/Familia.dc.html) | 3-aprovado |
 | [FamiliaAdaptativa](../../../../05-design/telas/3-aprovado/identidade-e-familia/FamiliaAdaptativa/README.md) | `nenhum`, `guilherme`, `marina`, `pedro`, `ana`, `lia`, `renomear` | compact, medium, expanded, large | [FamiliaAdaptativa.dc.html](../../../../05-design/telas/3-aprovado/identidade-e-familia/FamiliaAdaptativa/FamiliaAdaptativa.dc.html) | 3-aprovado |
-| [InicioDependente](../../../../05-design/telas/3-aprovado/identidade-e-familia/InicioDependente/README.md) | `inicio`, `salvo`, `familia`, `editarMeta`, `semPermissao` | compact, medium, expanded, large | [InicioDependente.dc.html](../../../../05-design/telas/3-aprovado/identidade-e-familia/InicioDependente/InicioDependente.dc.html) | 3-aprovado |
+| [InicioDependente](../../../../05-design/telas/3-aprovado/identidade-e-familia/InicioDependente/README.md) | `inicio`, `vazio`, `carregando`, `erro`, `familia`, `semPermissao` | compact, medium, expanded, large | [InicioDependente.dc.html](../../../../05-design/telas/3-aprovado/identidade-e-familia/InicioDependente/InicioDependente.dc.html) | 3-aprovado |
 | [SobreApp](../../../../05-design/telas/3-aprovado/identidade-e-familia/SobreApp/README.md) | `inicio`, `faq`, `faqAberta`, `licencas`, `licencaDetalhe`, `semConexao` | compact, medium, expanded, large | [SobreApp.dc.html](../../../../05-design/telas/3-aprovado/identidade-e-familia/SobreApp/SobreApp.dc.html) | 3-aprovado |
 
 **Estrutura por tamanho** (medida no protótipo aprovado, no estado mais comum de cada tamanho; "Protótipo que vale" vem do `design_por_tamanho` do roteiro de captura. Abra o protótipo com `?size=` para ver o desenho):
@@ -93,6 +93,7 @@ Sem contrato próprio. Matriz: —.
 | NavigationRail | [NavigationRail/app-ios.md](../../../00-design-system/NavigationRail/app-ios.md) | 3-aprovado |
 | ProgressBar | [ProgressBar/app-ios.md](../../../00-design-system/ProgressBar/app-ios.md) | 3-aprovado |
 | Sheet | [Sheet/app-ios.md](../../../00-design-system/Sheet/app-ios.md) | 3-aprovado |
+| Skeleton | [Skeleton/app-ios.md](../../../00-design-system/Skeleton/app-ios.md) | 3-aprovado |
 | Snackbar | [Snackbar/app-ios.md](../../../00-design-system/Snackbar/app-ios.md) | 3-aprovado |
 | TabBar | [TabBar/app-ios.md](../../../00-design-system/TabBar/app-ios.md) | 3-aprovado |
 | TopBar | [TopBar/app-ios.md](../../../00-design-system/TopBar/app-ios.md) | 3-aprovado |
@@ -130,18 +131,15 @@ Sem contrato próprio. Matriz: —.
 | FamiliaAdaptativa | `mfp-segmented` | — | `MfpSegmented` | falta |
 | FamiliaAdaptativa | `mfp-tab-bar` | — | `MfpTabBar (DEC-001)` | ✓ |
 | FamiliaAdaptativa | `mfp-top-bar` | `large` | `MfpTopBar (DEC-001: do design system, não a barra do sistema)` | ✓ |
-| InicioDependente | `mfp-action-dock` | — | `MfpActionDock` | ✓ |
 | InicioDependente | `mfp-avatar` | `sm`, `tone-1`, `tone-2`, `tone-4` | `MfpAvatar` | ✓ |
 | InicioDependente | `mfp-badge` | `info` | `MfpBadge` | ✓ |
-| InicioDependente | `mfp-banner` | `info` | `MfpBanner` | ✓ |
-| InicioDependente | `mfp-button` | `lg`, `outline`, `primary`, `sm` | `MfpButton` | ✓ |
+| InicioDependente | `mfp-button` | `outline`, `sm`, `text` | `MfpButton` | ✓ |
 | InicioDependente | `mfp-card` | — | `MfpCard` | ✓ |
 | InicioDependente | `mfp-empty-state` | — | `MfpEmptyState` | ✓ |
-| InicioDependente | `mfp-field` | `unit` | `MfpField` | ✓ |
 | InicioDependente | `mfp-icon-button` | `outline` | `MfpIconButton` | ✓ |
 | InicioDependente | `mfp-list-item` | `compact` | `MfpListItem` | ✓ |
 | InicioDependente | `mfp-nav-rail` | `expanded` | `MfpNavRail` | ✓ |
-| InicioDependente | `mfp-snackbar` | — | `MfpSnackbar` | falta |
+| InicioDependente | `mfp-skeleton` | — | `MfpSkeleton` | ✓ |
 | InicioDependente | `mfp-tab-bar` | — | `MfpTabBar (DEC-001)` | ✓ |
 | InicioDependente | `mfp-top-bar` | `large` | `MfpTopBar (DEC-001: do design system, não a barra do sistema)` | ✓ |
 | SobreApp | `mfp-accordion` | — | `MfpAccordion` | ✓ |
@@ -260,7 +258,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-IDF-SOBRE-001` | `e46a8a568b8c1cd8` |
 | Tela | `identidade-e-familia/Familia` | `c992c05b7a94ade2` |
 | Tela | `identidade-e-familia/FamiliaAdaptativa` | `0ebde563f3e3291b` |
-| Tela | `identidade-e-familia/InicioDependente` | `6a35252022f46420` |
+| Tela | `identidade-e-familia/InicioDependente` | `fcd3d32468175919` |
 | Tela | `identidade-e-familia/SobreApp` | `65fa328c165cfe67` |
 | Componente | `Accordion` | `ceea928c8d42482f` |
 | Componente | `ActionDock` | `d67f7589857e9fd0` |
@@ -276,7 +274,8 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Componente | `NavigationRail` | `6018bfc482d1154d` |
 | Componente | `ProgressBar` | `0eee6fe36a1ffd6d` |
 | Componente | `Sheet` | `3bc0c698c67722db` |
-| Componente | `Snackbar` | `40edabe787a2d1cc` |
+| Componente | `Skeleton` | `8c231d77db883013` |
+| Componente | `Snackbar` | `4043294fb5739ed8` |
 | Componente | `TabBar` | `09a5d97222cbf08e` |
 | Componente | `TopBar` | `b587f4f3dccd38b7` |
 <!-- gerado:fim -->
@@ -297,3 +296,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-16 | base alterada | Componente `ActionDock` (8b6041c4→d67f7589); Componente `Sheet` (d93df143→3bc0c698) |
 | 2026-12-17 | base alterada | Componente `NavigationRail` (4feab192→6018bfc4) |
 | 2026-12-17 | base alterada | Componente `Card` (b0220584→45548f54); Tela `identidade-e-familia/FamiliaAdaptativa` (f29d7d81→0ebde563); Tela `identidade-e-familia/InicioDependente` (775ed4c2→6a352520) |
+| 2026-12-23 | base alterada | Componente `Skeleton` (novo); Componente `Snackbar` (40edabe7→4043294f); Tela `identidade-e-familia/InicioDependente` (6a352520→fcd3d324) |

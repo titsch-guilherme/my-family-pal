@@ -7,8 +7,8 @@ rf: RF-IDF-SOBRE-006
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/sobre-o-app/historias-de-usuario, 10-revisoes-de-requisitos/01-identidade-e-familia]
 afeta: [app-ios]
-base: 8b8c202d425919db
-atualizado: 2026-12-17
+base: 51598f1c1a849d49
+atualizado: 2026-12-23
 ---
 
 # RF-IDF-SOBRE-006 · app-ios — Perguntas frequentes sobre as funcionalidades
@@ -174,7 +174,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Componente | `IconButton` | `9f61e15a74322502` |
 | Componente | `ListItem` | `e28783b7588ad6d2` |
 | Componente | `NavigationRail` | `6018bfc482d1154d` |
-| Componente | `Snackbar` | `40edabe787a2d1cc` |
+| Componente | `Snackbar` | `4043294fb5739ed8` |
 | Componente | `TopBar` | `b587f4f3dccd38b7` |
 <!-- gerado:fim -->
 
@@ -192,3 +192,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-13 | base alterada | Componente `TabBar` (removido); Tela `identidade-e-familia/SobreApp` (e9acc76e→65fa328c) |
 | 2026-12-17 | base alterada | Componente `NavigationRail` (4feab192→6018bfc4) |
 | 2026-12-17 | base alterada | Componente `Card` (b0220584→45548f54) |
+| 2026-12-23 | base alterada | Componente `Snackbar` (40edabe7→4043294f) |

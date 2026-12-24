@@ -2,7 +2,7 @@
 id: ESP-FILA-AND-IDF
 status: gerado
 afeta: [app-android]
-atualizado: 2026-12-20
+atualizado: 2026-12-23
 ---
 
 # Fila de `app-android` — 01-identidade-e-familia
@@ -33,7 +33,8 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 | ProgressBar | [ProgressBar/app-android.md](../../00-design-system/ProgressBar/app-android.md) | em implementação | pronta |
 | SegmentedControl | [SegmentedControl/app-android.md](../../00-design-system/SegmentedControl/app-android.md) | a fazer | pronta |
 | Sheet | [Sheet/app-android.md](../../00-design-system/Sheet/app-android.md) | a atualizar | pronta |
-| Snackbar | [Snackbar/app-android.md](../../00-design-system/Snackbar/app-android.md) | em implementação | pronta |
+| Skeleton | [Skeleton/app-android.md](../../00-design-system/Skeleton/app-android.md) | a fazer | pronta |
+| Snackbar | [Snackbar/app-android.md](../../00-design-system/Snackbar/app-android.md) | a atualizar | pronta |
 | TabBar | [TabBar/app-android.md](../../00-design-system/TabBar/app-android.md) | em implementação | pronta |
 | TopBar | [TopBar/app-android.md](../../00-design-system/TopBar/app-android.md) | em implementação | pronta |
 

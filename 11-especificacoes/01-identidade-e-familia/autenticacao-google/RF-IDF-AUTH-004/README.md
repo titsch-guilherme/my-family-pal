@@ -4,7 +4,7 @@ status: gerado
 rf: RF-IDF-AUTH-004
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/autenticacao-google]
 afeta: [servico-identidade-familia]
-atualizado: 2026-12-20
+atualizado: 2026-12-23
 ---
 
 # RF-IDF-AUTH-004 — Criação da conta no primeiro acesso

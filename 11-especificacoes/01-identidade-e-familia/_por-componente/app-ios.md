@@ -2,7 +2,7 @@
 id: ESP-FILA-IOS-IDF
 status: gerado
 afeta: [app-ios]
-atualizado: 2026-12-20
+atualizado: 2026-12-23
 ---
 
 # Fila de `app-ios` — 01-identidade-e-familia
@@ -33,7 +33,8 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 | ProgressBar | [ProgressBar/app-ios.md](../../00-design-system/ProgressBar/app-ios.md) | em implementação | pronta |
 | SegmentedControl | [SegmentedControl/app-ios.md](../../00-design-system/SegmentedControl/app-ios.md) | a fazer | pronta |
 | Sheet | [Sheet/app-ios.md](../../00-design-system/Sheet/app-ios.md) | a atualizar | pronta |
-| Snackbar | [Snackbar/app-ios.md](../../00-design-system/Snackbar/app-ios.md) | em implementação | pronta |
+| Skeleton | [Skeleton/app-ios.md](../../00-design-system/Skeleton/app-ios.md) | a fazer | pronta |
+| Snackbar | [Snackbar/app-ios.md](../../00-design-system/Snackbar/app-ios.md) | a atualizar | pronta |
 | TabBar | [TabBar/app-ios.md](../../00-design-system/TabBar/app-ios.md) | em implementação | pronta |
 | TopBar | [TopBar/app-ios.md](../../00-design-system/TopBar/app-ios.md) | em implementação | pronta |
 

@@ -4,7 +4,7 @@ status: gerado
 rf: RF-IDF-SOBRE-001
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/sobre-o-app]
 afeta: [app-android, app-ios, web-app]
-atualizado: 2026-12-20
+atualizado: 2026-12-23
 ---
 
 # RF-IDF-SOBRE-001 — Link "Sobre o app" na tela Família
@@ -31,4 +31,4 @@ Sem contrato: os componentes (`app-android`, `app-ios`, `web-app`) são independ
 
 ## Design
 
-[Familia](../../../../05-design/telas/3-aprovado/identidade-e-familia/Familia/README.md), [FamiliaAdaptativa](../../../../05-design/telas/3-aprovado/identidade-e-familia/FamiliaAdaptativa/README.md), [InicioDependente](../../../../05-design/telas/3-aprovado/identidade-e-familia/InicioDependente/README.md), [SobreApp](../../../../05-design/telas/3-aprovado/identidade-e-familia/SobreApp/README.md) · componentes do design system: Accordion, ActionDock, Avatar, Badge, Banner, Button, Card, EmptyState, Field, IconButton, ListItem, NavigationRail, ProgressBar, Sheet, Snackbar, TabBar, TopBar
+[Familia](../../../../05-design/telas/3-aprovado/identidade-e-familia/Familia/README.md), [FamiliaAdaptativa](../../../../05-design/telas/3-aprovado/identidade-e-familia/FamiliaAdaptativa/README.md), [InicioDependente](../../../../05-design/telas/3-aprovado/identidade-e-familia/InicioDependente/README.md), [SobreApp](../../../../05-design/telas/3-aprovado/identidade-e-familia/SobreApp/README.md) · componentes do design system: Accordion, ActionDock, Avatar, Badge, Banner, Button, Card, EmptyState, Field, IconButton, ListItem, NavigationRail, ProgressBar, Sheet, Skeleton, Snackbar, TabBar, TopBar

@@ -6,8 +6,7 @@ componentes: [Button, IconButton, Badge, Avatar, ListItem, Card, EmptyState, Ske
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia, 05-design/telas/identidade-e-familia.md]
 afeta: [app-android, app-ios, web-app]
 atualizado: 2026-12-24
-aprovado_em: 2026-12-08
-reaprovar: "2026-12-24 (IDF-P-33 a P-36): a tela vale também no web; \"Ajustar metas\" abre a Meta nutricional e saem os estados editarMeta e salvo; entram o próximo treino, a gordura e os estados vazio, carregando e erro."
+aprovado_em: 2026-12-24
 ---
 
 # 13. Início do dependente com conta vinculada

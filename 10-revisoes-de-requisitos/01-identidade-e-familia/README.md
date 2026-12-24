@@ -16,16 +16,16 @@ Registro das auditorias de prontidão e das rodadas de revisão holística do m�
 
 <!-- gerado:inicio -->
 
-_Seção gerada por `revisao_requisitos.py` em 2026-12-23T21:43:30. Não edite à mão._
+_Seção gerada por `revisao_requisitos.py` em 2026-12-23T21:46:27. Não edite à mão._
 
 ## Prontidão atual (2026-12-23)
 
-**62 de 65 RFs prontos para desenvolvimento (95.4%)**; 6 artefatos bloqueando.
+**62 de 65 RFs prontos para desenvolvimento (95.4%)**; 1 artefatos bloqueando.
 
 | Tipo | Total | Aprovados | Rejeitados na revisão |
 |---|---|---|---|
 | Requisito | 65 | 65 | 0 |
-| Pergunta em aberto | 36 | 32 | 0 |
+| Pergunta em aberto | 36 | 36 | 0 |
 | ADR | 22 | 22 | 0 |
 | Componente | 20 | 20 | 0 |
 | Tela | 20 | 19 | 0 |
@@ -34,16 +34,12 @@ _Seção gerada por `revisao_requisitos.py` em 2026-12-23T21:43:30. Não edite �
 Principais bloqueios:
 
 - Tela InicioDependente — alterada depois da aprovação (3 RF)
-- IDF-P-33 — O Início do dependente com conta vinculada existe também no web? O requisito previa só And — a confirmar (1 RF)
-- IDF-P-34 — "Ajustar metas" abre um formulário próprio, com três campos, ou a tela Meta nutricional do — a confirmar (1 RF)
-- IDF-P-35 — O Início do dependente mostra o próximo treino, como a tela antiga do web mostrava? (PQ-13 — a confirmar (1 RF)
-- IDF-P-36 — O que cada cartão mostra sem dados, carregando ou com erro? O protótipo não desenhava esse — a confirmar (1 RF)
-- Casos de teste de RF-IDF-MEMBRO-005 — alterados depois da aprovação (1 RF)
 
 ## Auditorias
 
 | Data | RFs prontos | % | Bloqueios | Relatório |
 |---|---|---|---|---|
+| 2026-12-23 | 62 / 65 | 95.4% | 1 | [2026-12-23-auditoria.html](auditorias/2026-12-23-auditoria.html) |
 | 2026-12-22 | 65 / 65 | 100.0% | 0 | [2026-12-22-auditoria.html](auditorias/2026-12-22-auditoria.html) |
 | 2026-12-19 | 65 / 65 | 100.0% | 0 | [2026-12-19-auditoria.html](auditorias/2026-12-19-auditoria.html) |
 | 2026-12-17 | 65 / 65 | 100.0% | 0 | [2026-12-17-auditoria.html](auditorias/2026-12-17-auditoria.html) |
@@ -56,7 +52,7 @@ Principais bloqueios:
 
 | Rodada | Gerada | Registrada | Revisor | Aprovados | Rejeitados | Pendentes |
 |---|---|---|---|---|---|---|
-| [2026-12-23-r31](revisoes/2026-12-23-r31/) | 2026-12-23 | — | — | — | — | — |
+| [2026-12-23-r31](revisoes/2026-12-23-r31/) | 2026-12-23 | 2026-12-23 | Guilherme | 7 | 0 | 0 |
 | [2026-12-19-r30](revisoes/2026-12-19-r30/) | 2026-12-19 | 2026-12-19 | Guilherme | 1 | 0 | 1 |
 | [2026-12-19-r29](revisoes/2026-12-19-r29/) | 2026-12-19 | 2026-12-19 | Guilherme | 1 | 0 | 1 |
 | [2026-12-17-r28](revisoes/2026-12-17-r28/) | 2026-12-17 | 2026-12-17 | Guilherme | 17 | 0 | 0 |

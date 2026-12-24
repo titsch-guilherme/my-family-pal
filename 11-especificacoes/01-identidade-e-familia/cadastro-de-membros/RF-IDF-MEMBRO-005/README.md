@@ -3,8 +3,8 @@ id: ESP-RF-IDF-MEMBRO-005
 status: gerado
 rf: RF-IDF-MEMBRO-005
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/cadastro-de-membros]
-afeta: [servico-identidade-familia, app-android, app-ios]
-atualizado: 2026-12-20
+afeta: [servico-identidade-familia, app-android, app-ios, web-app]
+atualizado: 2026-12-23
 ---
 
 # RF-IDF-MEMBRO-005 — Uso do app pelo dependente com conta vinculada
@@ -20,6 +20,7 @@ Requisito: [RF-IDF-MEMBRO-005](../../../../01-requisitos-funcionais/01-identidad
 | `servico-identidade-familia` | [servico-identidade-familia.md](servico-identidade-familia.md) | implementada | pronta |
 | `app-android` | [app-android.md](app-android.md) | a atualizar | pronta |
 | `app-ios` | [app-ios.md](app-ios.md) | a atualizar | pronta |
+| `web-app` | [web-app.md](web-app.md) | a fazer | pronta |
 
 ## Contratos (costura entre componentes)
 
@@ -27,8 +28,8 @@ autorização `dependent` em todos os contratos
 
 ## Ordem e paralelismo
 
-Sem contrato: os componentes (`servico-identidade-familia`, `app-android`, `app-ios`) são independentes entre si.
+Sem contrato: os componentes (`servico-identidade-familia`, `app-android`, `app-ios`, `web-app`) são independentes entre si.
 
 ## Design
 
-[InicioDependente](../../../../05-design/telas/3-aprovado/identidade-e-familia/InicioDependente/README.md) · componentes do design system: ActionDock, Avatar, Badge, Banner, Button, Card, EmptyState, Field, IconButton, ListItem, NavigationRail, Snackbar, TabBar, TopBar
+[InicioDependente](../../../../05-design/telas/3-aprovado/identidade-e-familia/InicioDependente/README.md) · componentes do design system: Avatar, Badge, Button, Card, EmptyState, IconButton, ListItem, NavigationRail, Skeleton, TabBar, TopBar

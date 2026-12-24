@@ -4,7 +4,7 @@ status: gerado
 rf: RF-IDF-MEMBRO-011
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/cadastro-de-membros]
 afeta: [servico-identidade-familia, app-android, app-ios, web-app]
-atualizado: 2026-12-20
+atualizado: 2026-12-23
 ---
 
 # RF-IDF-MEMBRO-011 — Idioma do app escolhido pelo usuário
@@ -34,4 +34,4 @@ Requisito: [RF-IDF-MEMBRO-011](../../../../01-requisitos-funcionais/01-identidad
 
 ## Design
 
-[InicioDependente](../../../../05-design/telas/3-aprovado/identidade-e-familia/InicioDependente/README.md), [PerfilAdulto](../../../../05-design/telas/3-aprovado/identidade-e-familia/PerfilAdulto/README.md), [Preferencias](../../../../05-design/telas/3-aprovado/identidade-e-familia/Preferencias/README.md) · componentes do design system: ActionDock, Avatar, Badge, Banner, Button, Card, Checkbox, EmptyState, Field, IconButton, ListItem, NavigationRail, SegmentedControl, Sheet, Snackbar, TabBar, TopBar
+[InicioDependente](../../../../05-design/telas/3-aprovado/identidade-e-familia/InicioDependente/README.md), [PerfilAdulto](../../../../05-design/telas/3-aprovado/identidade-e-familia/PerfilAdulto/README.md), [Preferencias](../../../../05-design/telas/3-aprovado/identidade-e-familia/Preferencias/README.md) · componentes do design system: Avatar, Badge, Banner, Button, Card, Checkbox, EmptyState, Field, IconButton, ListItem, NavigationRail, SegmentedControl, Sheet, Skeleton, TabBar, TopBar
