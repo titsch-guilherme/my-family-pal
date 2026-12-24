@@ -31534,9 +31534,9 @@
       "tema": "claro",
       "descricao": "Refeições em que o alimento entra no cardápio",
       "roteiro": "alimentos-refeicoes",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 1295)",
-      "sha": "ee503107b",
-      "capturado_em": "2026-12-23T23:59:55",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 4453)",
+      "sha": "4a41a27ba",
+      "capturado_em": "2026-12-24T01:38:02",
       "origem": "playwright"
     },
     {
@@ -31555,9 +31555,9 @@
       "tema": "claro",
       "descricao": "Refeições em que o alimento entra no cardápio",
       "roteiro": "alimentos-refeicoes",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 1295)",
-      "sha": "ee503107b",
-      "capturado_em": "2026-12-24T00:00:00",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 4453)",
+      "sha": "4a41a27ba",
+      "capturado_em": "2026-12-24T01:38:08",
       "origem": "playwright"
     },
     {
@@ -31576,9 +31576,9 @@
       "tema": "claro",
       "descricao": "Refeições em que o alimento entra no cardápio",
       "roteiro": "alimentos-refeicoes",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 1295)",
-      "sha": "ee503107b",
-      "capturado_em": "2026-12-24T00:00:03",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 4453)",
+      "sha": "4a41a27ba",
+      "capturado_em": "2026-12-24T01:38:10",
       "origem": "playwright"
     },
     {
@@ -31597,9 +31597,9 @@
       "tema": "claro",
       "descricao": "Refeições em que o alimento entra no cardápio",
       "roteiro": "alimentos-refeicoes",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 1295)",
-      "sha": "ee503107b",
-      "capturado_em": "2026-12-23T23:59:58",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 4453)",
+      "sha": "4a41a27ba",
+      "capturado_em": "2026-12-24T01:38:05",
       "origem": "playwright"
     },
     {
@@ -39167,5 +39167,5 @@
       "origem": "playwright"
     }
   ],
-  "atualizado": "2026-12-24T01:20:53"
+  "atualizado": "2026-12-24T01:38:10"
 }

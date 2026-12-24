@@ -2,7 +2,7 @@
   "modulo": "02-alimentacao",
   "limiar": 0.95,
   "metodo": "imagens com desfoque leve; só regiões com conteúdo (fundo liso igual nas duas é ignorado); nota = 0,5 × estrutura (SSIM da luminância, alinhamento vertical) + 0,3 × layout (cobertura das áreas com conteúdo) + 0,2 × cor (histogramas RGB); divergência localizada = bloco ≥ 2% da tela com componente a mais, faltando ou fundo de outro tom",
-  "atualizado": "2026-12-24T01:20:59",
+  "atualizado": "2026-12-24T01:38:17",
   "comparacoes": [
     {
       "arquivo": "and-adicionar-alimento-aviso-compact-escuro-nativo.png",
@@ -43406,17 +43406,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Alimentos/Alimentos.dc.html",
       "prototipo_img": "proto-Alimentos-refeicoes-compact-light-web.png",
       "diff_img": "diff-web-alimentos-refeicoes-compact.png",
-      "ssim": 0.999,
+      "ssim": 0.9991,
       "layout": 1,
-      "cor": 0.993,
-      "conteudo": 0.3116,
+      "cor": 0.9931,
+      "conteudo": 0.3153,
       "aderencia": 0.9981,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "ee503107b",
-      "comparado_em": "2026-12-24T00:01:37"
+      "sha": "4a41a27ba",
+      "comparado_em": "2026-12-24T01:38:13"
     },
     {
       "arquivo": "web-alimentos-refeicoes-expanded.png",
@@ -43432,14 +43432,14 @@
       "ssim": 0.9925,
       "layout": 1,
       "cor": 0.9948,
-      "conteudo": 0.1857,
+      "conteudo": 0.186,
       "aderencia": 0.9952,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "ee503107b",
-      "comparado_em": "2026-12-24T00:01:38"
+      "sha": "4a41a27ba",
+      "comparado_em": "2026-12-24T01:38:14"
     },
     {
       "arquivo": "web-alimentos-refeicoes-large.png",
@@ -43455,14 +43455,14 @@
       "ssim": 0.9926,
       "layout": 1,
       "cor": 0.9961,
-      "conteudo": 0.1581,
+      "conteudo": 0.1582,
       "aderencia": 0.9955,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "ee503107b",
-      "comparado_em": "2026-12-24T00:01:40"
+      "sha": "4a41a27ba",
+      "comparado_em": "2026-12-24T01:38:15"
     },
     {
       "arquivo": "web-alimentos-refeicoes-medium.png",
@@ -43477,15 +43477,15 @@
       "diff_img": "diff-web-alimentos-refeicoes-medium.png",
       "ssim": 0.9915,
       "layout": 1,
-      "cor": 0.9937,
-      "conteudo": 0.231,
+      "cor": 0.9936,
+      "conteudo": 0.2297,
       "aderencia": 0.9945,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "ee503107b",
-      "comparado_em": "2026-12-24T00:01:41"
+      "sha": "4a41a27ba",
+      "comparado_em": "2026-12-24T01:38:17"
     },
     {
       "arquivo": "web-alimentos-vazio-familia-compact-escuro.png",

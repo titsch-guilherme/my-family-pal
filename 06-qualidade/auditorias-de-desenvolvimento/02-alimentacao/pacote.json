@@ -4,7 +4,7 @@
   "sha": "2cf150e1",
   "itens": {
     "TELA:AdicionarAlimento": "4ce5f7249a118321",
-    "TELA:Alimentos": "cac2a6052f7035ce",
+    "TELA:Alimentos": "70ae8866c55df257",
     "TELA:Cardapio": "8facc8686c78b1fd",
     "TELA:Diario": "04b9e991ec94c159",
     "TELA:MetaNutricional": "439d4fec58239aa7",
@@ -576,7 +576,7 @@
     "TEXTO:health.unitKg": "6da4caeeba2d29bb",
     "TEXTO:health.unitLb": "1e0342ffd354f59b",
     "TEXTO:foods.menuMeals": "800d61dcf71bf423",
-    "TEXTO:foods.menuMealsHint": "e30f8748bd3dfabe",
+    "TEXTO:foods.menuMealsHint": "82118875911b9cc5",
     "TEXTO:foods.menuMealsNone": "d96e8648ef4ba6cb",
     "TEXTO:foods.menuMealsSaved": "b904abbeb667dfaf",
     "TEXTO:foods.menuMealsTitle": "2c661a0296f4a409",
@@ -4096,6 +4096,24 @@
       "sha": "b866b2312",
       "de": "",
       "para": "ee021d25eda5124d"
+    },
+    {
+      "item": "TELA:Alimentos",
+      "classe": "decisao",
+      "ref": "DEC-1187",
+      "em": "2026-12-24T01:37:57",
+      "sha": "4a41a27ba",
+      "de": "cac2a6052f7035ce",
+      "para": "70ae8866c55df257"
+    },
+    {
+      "item": "TEXTO:foods.menuMealsHint",
+      "classe": "decisao",
+      "ref": "DEC-1187",
+      "em": "2026-12-24T01:37:59",
+      "sha": "4a41a27ba",
+      "de": "e30f8748bd3dfabe",
+      "para": "82118875911b9cc5"
     }
   ]
 }
