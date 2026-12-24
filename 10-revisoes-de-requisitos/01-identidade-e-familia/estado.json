@@ -7846,6 +7846,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "6c7f89bbcd96bd05"
+        },
+        {
+          "rodada": "2026-12-23-r32",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-1021: cinco itens, na ordem aprovada pelo Guilherme",
+          "divergencias": [
+            "DIV-526"
+          ],
+          "hash": "6bdab0738a8efbc5",
+          "hash_anterior": "6c7f89bbcd96bd05",
+          "feedback": "correção mecânica (DEC-1021: cinco itens, na ordem aprovada pelo Guilherme); DIV-526"
         }
       ],
       "decisao": "aprovado",
@@ -7853,10 +7867,13 @@
       "data": "2026-12-23",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "6c7f89bbcd96bd05",
+      "hash": "6bdab0738a8efbc5",
       "rfs_hash": {
+        "RF-APP-NAV-010": null,
         "RF-IDF-MEMBRO-011": "ae7d8fdff7de9219",
-        "RF-IDF-MEMBRO-012": "c01cb4a24f9ea60d"
+        "RF-IDF-MEMBRO-012": "c01cb4a24f9ea60d",
+        "RF-SAU-EXECUCAO-014": null,
+        "RF-SAU-TREINO-019": null
       }
     }
   },

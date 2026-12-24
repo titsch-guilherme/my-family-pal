@@ -1,8 +1,8 @@
 {
   "modulo": "00-compartilhado",
-  "sha": "9c0c4367b",
-  "base": "2ade6a2721e99ee50dc9a2c451991aacacd14ff2",
-  "gerado_em": "2026-12-23T20:55:30",
+  "sha": "e0f470816",
+  "base": "ca25166818d6929f14627789c8b983414b07bc74",
+  "gerado_em": "2026-12-24T16:14:53",
   "telas": {
     "DadosEConexao": {
       "hash": "025b2951c1eb445e",
@@ -39,7 +39,7 @@
       "mudou": {}
     },
     "NavegacaoPrincipal": {
-      "hash": "6797d7cc43ef7dcc",
+      "hash": "0c1053d92ff36da2",
       "por_tamanho": {
         "compact": {
           "nav": "barra",
@@ -74,8 +74,8 @@
         "perfilPreferencias": [
           "compact",
           "medium",
-          "large",
-          "expanded"
+          "expanded",
+          "large"
         ]
       }
     },
