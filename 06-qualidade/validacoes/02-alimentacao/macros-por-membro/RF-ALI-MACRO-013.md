@@ -72,6 +72,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
 | E1 | 2026-12-24 | `40dc14450` | Local (Vitest) | passou | branch claude/project-thread-2eoqjc (PR dos alimentos do dia a dia, serviço e web); anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
+| E2 | 2026-12-24 | `da1ada50c` | Local (Vitest) | passou | branch `claude/project-thread-2eoqjc` (PR dos alimentos do dia a dia): protótipo da r23; módulo `foods` do web-app; linha nas metas de outro adulto e na sugerida antiga (DEC-1674); capturas do web refeitas |
 
 ## 3. RNF verificados junto
 

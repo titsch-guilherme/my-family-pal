@@ -95,6 +95,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E7 | 2026-12-24 | `c5397588` | Local (JVM, Gradle) | passou | revisão do PR titsch-guilherme/my-family-pal#480, na nuvem; módulos `feature:foods` e `feature:menu`, junto com a main |
 | E8 | 2026-12-24 | `d1408914` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#480, com a main do PR 489 e o texto sem artigo (DEC-1187); suíte JVM inteira do Android na nuvem, 2274 testes, e capturas refeitas |
 | E9 | 2026-12-24 | `3b638c1f` | Local (Vitest) | passou | branch `claude/project-thread-2eoqjc` (PR do alimento composto): o `QRY-GetFood` ganhou a composição; command-side e query-side do `servico-alimentacao`, módulos `foods` e `menu` do web-app, capturas do web refeitas |
+| E10 | 2026-12-24 | `da1ada50c` | Local (Vitest) | passou | branch `claude/project-thread-2eoqjc` (PR dos alimentos do dia a dia): protótipo da r23; módulos `foods` e `menu` do web-app; opções de "Como informar os valores" em duas linhas (DEC-1675); capturas do web refeitas |
 
 ## 3. RNF verificados junto
 
