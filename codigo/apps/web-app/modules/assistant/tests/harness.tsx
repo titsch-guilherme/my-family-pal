@@ -99,7 +99,7 @@ const StartOfTheApp = () => (
   </>
 );
 
-export async function open(gateway = new ScriptedGateway(), conversation?: Conversation, path = '/assistant') {
+export async function open(gateway = new ScriptedGateway(), conversation?: Conversation, path = '/assistant', state?: unknown) {
   const runtime = createWebRuntime(parseRuntimeConfig({ environment: 'local', auth: { mode: 'dev' }, flags: {} }), {
     app: 'web-app',
     origin: 'http://localhost',
@@ -107,7 +107,7 @@ export async function open(gateway = new ScriptedGateway(), conversation?: Conve
   });
   render(
     <WebRuntimeProvider runtime={runtime}>
-      <MemoryRouter initialEntries={[path]}>
+      <MemoryRouter initialEntries={[{ pathname: path, state }]}>
         <SnackbarProvider>
           <AssistantDependenciesProvider gateway={gateway} {...(conversation ? { conversation } : {})}>
             <Routes>
