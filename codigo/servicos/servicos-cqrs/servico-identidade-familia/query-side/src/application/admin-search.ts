@@ -53,11 +53,6 @@ export const adminFamilyRole = (member: MemberView): 'admin' | 'member' | 'pendi
 
 export const statusOf = (view: { readonly block?: unknown }): 'active' | 'blocked' => (view.block ? 'blocked' : 'active');
 
-const found = (createdAt: string, item: Omit<AdminSearchItem, 'createdAt'>): Found => ({
-  createdAt,
-  item: { ...item, createdAt: createdAt || null },
-});
-
 /** The latest use among some accounts, `null` when there is none. */
 export const lastAccess = (accesses: ReadonlyArray<AccessView>) => {
   const latest = new Map<string, string>();
@@ -72,18 +67,26 @@ export const lastAccess = (accesses: ReadonlyArray<AccessView>) => {
 };
 type LastAccess = ReturnType<typeof lastAccess>;
 
-const familyFound = (family: FamilyView, accesses: LastAccess): Found =>
-  found(family.createdAt ?? earliest(family.members), {
-    kind: 'family',
-    id: family.familyId,
-    name: family.name,
-    memberCount: family.members.length,
-    status: statusOf(family),
-    lastAccessAt: accesses.of(family.members.map((m) => m.userId)),
-  });
+const familyFound = (family: FamilyView, accesses: LastAccess): Found => {
+  const createdAt = family.createdAt ?? earliest(family.members);
+  return {
+    createdAt,
+    item: {
+      kind: 'family',
+      id: family.familyId,
+      name: family.name,
+      memberCount: family.members.length,
+      createdAt: createdAt || null,
+      status: statusOf(family),
+      lastAccessAt: accesses.of(family.members.map((m) => m.userId)),
+    },
+  };
+};
 
-const userFound = (user: UserView, family: FamilyView | undefined, member: MemberView | undefined, accesses: LastAccess): Found =>
-  found(user.createdAt ?? member?.createdAt ?? '', {
+const userFound = (user: UserView, family: FamilyView | undefined, member: MemberView | undefined, accesses: LastAccess): Found => ({
+  // Only the order may guess: joining a family is not when the account was created, and the record says `null` too.
+  createdAt: user.createdAt ?? member?.createdAt ?? '',
+  item: {
     kind: 'user',
     id: user.userId,
     // The name the person sees in the app, as in GetMyContext.
@@ -92,9 +95,11 @@ const userFound = (user: UserView, family: FamilyView | undefined, member: Membe
     familyId: family && member ? family.familyId : null,
     familyName: family && member ? family.name : null,
     familyRole: member ? adminFamilyRole(member) : null,
+    createdAt: user.createdAt ?? null,
     status: statusOf(user),
     lastAccessAt: accesses.of([user.userId]),
-  });
+  },
+});
 
 /** Most recent first; kind and id break ties, so the order is total and the cursor never skips or repeats. */
 const compare = (a: Position, b: Position): number =>
