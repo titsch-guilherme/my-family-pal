@@ -70,6 +70,11 @@ describe('management queries of the nutrition and health services', () => {
     expect(onTables.flatMap((s) => s.Action).filter((action) => /Put|Update|Delete|BatchWrite/.test(action))).toEqual([]);
   });
 
+  it('lets the browser send the time zone of the operator, which says what "today" is (DEC-1410)', () => {
+    const [api] = Object.values(management.findResources('AWS::ApiGatewayV2::Api'));
+    expect(api?.['Properties'].CorsConfiguration.AllowHeaders).toEqual(expect.arrayContaining(['x-time-zone', 'x-mfp-admin-params']));
+  });
+
   it('lets a reveal leave the projections of the health service by itself', () => {
     const tables = Object.values(healthData.findResources('AWS::DynamoDB::GlobalTable')).map((t) => t['Properties']);
     expect(tables.find((t) => t.TableName.endsWith('-read'))?.TimeToLiveSpecification).toEqual({ AttributeName: 'expiresAt', Enabled: true });
