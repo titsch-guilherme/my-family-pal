@@ -1,7 +1,7 @@
 {
   "modulo": "08-tarefas-e-calendario",
-  "carimbado_em": "2026-12-24T04:14:16",
-  "sha": "d35d7efaf",
+  "carimbado_em": "2026-12-24T11:02:13",
+  "sha": "646229b66",
   "itens": {
     "TELA:AgendasConectadas": "615b329bcd08e528",
     "TELA:CaixaTarefas": "fab39ee69fcb8e59",
@@ -614,7 +614,7 @@
     "TEXTO:timer.running": "36e374dc4f952a5f",
     "TEXTO:timer.start": "627b2fdb7fcbd636",
     "TEXTO:timer.title": "2880e26e7b4e7ab0",
-    "DADOS": "004ca31bc7133546",
+    "DADOS": "3f59bc117c9365db",
     "ROTEIRO": "de7329b153bc58ab"
   },
   "mudancas": []
