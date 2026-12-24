@@ -50,7 +50,7 @@ enum class MfpDestination {
             is MfpRoute.Diary, is MfpRoute.DiaryAdd, is MfpRoute.DiaryMeal, is MfpRoute.DiaryNutrients, is MfpRoute.MacroTargets, is MfpRoute.MacroTargetsEdit,
             is MfpRoute.MacroTargetsHistory, is MfpRoute.Restrictions, is MfpRoute.RestrictionsDiet, is MfpRoute.RestrictionsAllergies -> Nutrition
             MfpRoute.Workouts, MfpRoute.Goals, MfpRoute.Measurements, is MfpRoute.ExerciseLibrary, is MfpRoute.ExerciseDetail,
-            is MfpRoute.ExerciseHistory, is MfpRoute.ExerciseCreate, is MfpRoute.WorkoutEdit, is MfpRoute.WorkoutSession, is MfpRoute.WorkoutSummary,
+            is MfpRoute.ExerciseHistory, is MfpRoute.ExerciseCreate, is MfpRoute.WorkoutPlans, is MfpRoute.WorkoutEdit, is MfpRoute.WorkoutSession, is MfpRoute.WorkoutSummary,
             is MfpRoute.MemberGoals, is MfpRoute.GoalDetail, is MfpRoute.MeasureDetail, is MfpRoute.BodyAssessment -> Health
             MfpRoute.Assistant -> Assistant
             MfpRoute.Family, MfpRoute.FamilyAdd, is MfpRoute.FamilyMember, MfpRoute.Account, MfpRoute.NavigationSettings, MfpRoute.FamilyPreferences,

@@ -123,6 +123,10 @@ internal fun clock(seconds: Int): String = "${seconds / 60}:${"%02d".format(seco
 @Composable
 internal fun longDate(date: LocalDate): String = formatDate(date, "dMMMM")
 
+/** "2 de nov." (a day in a line of text). */
+@Composable
+internal fun mediumDate(date: LocalDate): String = formatDate(date, "dMMM")
+
 /** "2/12" (chart labels and records). */
 @Composable
 internal fun shortDate(date: LocalDate): String {
@@ -254,6 +258,7 @@ internal object WorkoutGlyphs {
     val Down: ImageVector by lazy { mfpStrokeIcon("Down", "M12 5v14M6 13l6 6 6-6") }
     val Trash: ImageVector by lazy { mfpStrokeIcon("Trash", "M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3") }
     val Copy: ImageVector by lazy { mfpStrokeIcon("Copy", "M8 8h11v11H8zM5 16V5h11") }
+    val Archive: ImageVector by lazy { mfpStrokeIcon("Archive", "M4 5h16v4H4zM6 9v10h12V9M10 13h4") }
     val Clock: ImageVector by lazy { mfpStrokeIcon("Clock", "M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0") }
     val Info: ImageVector by lazy { mfpStrokeIcon("InfoCircle", "M12 11v5M12 8v.5M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0") }
 }

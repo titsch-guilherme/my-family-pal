@@ -26,6 +26,8 @@ import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import com.myfamilypal.core.designsystem.components.MfpSnackbarVisuals
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.Composable
@@ -133,11 +135,15 @@ fun ExerciseLibraryRoute(route: MfpRoute.ExerciseLibrary, viewModel: ExerciseLib
     val ui = (state as? Load.Ready)?.value
     val swap = ui?.mode == LibraryMode.Swap
     val title = stringResource(if (swap) R.string.exercises_swap_title else R.string.exercises_title)
-    val overline = if (swap && ui?.swapping != null && ui.workout != null) stringResource(R.string.health_join_dot, ui.swapping.name, ui.workout.name) else stringResource(R.string.health_overline_workouts)
+    val overline = if (swap && ui?.swapping != null && ui.workout != null) stringResource(R.string.health_join_dot, ui.swapping.name, ui.workout.name) else ui?.newName ?: stringResource(R.string.health_overline_workouts)
+    val snackbar = remember { SnackbarHostState() }
+    val failure = ui?.failure?.let { stringResource(if (it == SaveFailure.Place) R.string.workouts_place_refused else R.string.workouts_save_failed) }
+    LaunchedEffect(failure) { if (failure != null) snackbar.showSnackbar(MfpSnackbarVisuals(failure)) }
     HealthFrame(
         title = title,
         overline = overline,
-        snackbar = null,
+        snackbar = snackbar,
+        snackbarAboveDock = true,
         dock = if (ui != null && ui.mode == LibraryMode.Pick && ui.selected.isNotEmpty()) ({
             val count = ui.selected.size
             val text = if (ui.dayNumber != null) stringResource(R.string.exercises_add_count_to_day, count, stringResource(R.string.workouts_day_n, ui.dayNumber)) else stringResource(R.string.exercises_add_count, count)

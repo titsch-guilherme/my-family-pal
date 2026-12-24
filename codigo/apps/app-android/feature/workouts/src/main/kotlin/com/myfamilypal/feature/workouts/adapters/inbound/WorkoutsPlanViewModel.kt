@@ -3,16 +3,21 @@ package com.myfamilypal.feature.workouts.adapters.inbound
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.myfamilypal.core.common.MfpResult
+import com.myfamilypal.core.common.code
 import com.myfamilypal.core.navigation.MfpDestinationMember
 import com.myfamilypal.core.navigation.MfpRoute
 import com.myfamilypal.feature.workouts.application.CopySource
 import com.myfamilypal.feature.workouts.application.ExerciseUseCases
+import com.myfamilypal.feature.workouts.application.PlanReturn
 import com.myfamilypal.feature.workouts.application.WorkoutUseCases
 import com.myfamilypal.feature.workouts.application.WorkoutsOverview
 import com.myfamilypal.feature.workouts.domain.ActiveSessionInfo
 import com.myfamilypal.feature.workouts.domain.CopyScope
 import com.myfamilypal.feature.workouts.domain.Exercise
 import com.myfamilypal.feature.workouts.domain.ExerciseVocabulary
+import com.myfamilypal.feature.workouts.domain.NewWorkouts
+import com.myfamilypal.feature.workouts.domain.PlanModel
+import com.myfamilypal.feature.workouts.domain.PlanPlacement
 import com.myfamilypal.feature.workouts.domain.Plans
 import com.myfamilypal.feature.workouts.domain.SetTarget
 import com.myfamilypal.feature.workouts.domain.Workout
@@ -46,21 +51,53 @@ sealed interface PlanOverlay {
     /** "Ações do treino": edit, copy or delete the workout of the day (RF-SAU-TREINO-004/-005/-016). */
     data class WorkoutActions(val workoutId: String) : PlanOverlay
     data class DeleteWorkout(val workoutId: String) : PlanOverlay
-    /** "Criar plano": its name and model (RF-SAU-TREINO-006/-010). */
+    /**
+     * "Novo treino": the name, then the place in the plan. [model] is the plan's (null without one); [cycleDays], how many
+     * days it has; [existing], whether a workout the member already has can go in instead.
+     */
+    data class NewWorkout(
+        val name: String,
+        val suggested: String,
+        val model: PlanModel?,
+        val cycleDays: Int = 0,
+        val weekday: DayOfWeek? = null,
+        val free: Boolean = false,
+        val tried: Boolean = false,
+        val newPlan: NewPlan? = null,
+        val existing: Boolean = false,
+    ) : PlanOverlay {
+        val full: Boolean get() = model == PlanModel.Cycle && cycleDays >= Plans.CYCLE_MAX
+        val placement: PlanPlacement? get() = when {
+            model == null || free || full -> null
+            weekday != null -> PlanPlacement.Weekday(weekday)
+            else -> PlanPlacement.CycleEnd
+        }
+    }
+    /** "Usar um treino que já existe", in a plan by structure. */
+    data object AddToPlan : PlanOverlay
+    data class RemoveFromPlan(val position: Int) : PlanOverlay
+    data object PlanNeedsWorkout : PlanOverlay
+    data object ArchivePlan : PlanOverlay
+    /** "Criar plano de treino": its name and model (RF-SAU-TREINO-006/-010). */
     data class CreatePlan(val name: String = "", val weekly: Boolean = false) : PlanOverlay
     /** "Copiar de alguém da família": the plans of the other adults (RF-SAU-TREINO-016). */
     data class CopyFrom(val sources: List<CopySource>) : PlanOverlay
-    /** "Por dia da semana": the workout (null is a rest) and the time of each weekday, as typed (RF-SAU-TREINO-006 C01, -010 C08). */
-    data class Weekly(val workouts: Map<DayOfWeek, String?>, val times: Map<DayOfWeek, String>) : PlanOverlay {
+    /** "Por dia da semana": the workout (null is a rest) and the time of each weekday, as typed (RF-SAU-TREINO-006 C01, -010 C08); [newPlan] is the name of a plan being created. */
+    data class Weekly(val workouts: Map<DayOfWeek, String?>, val times: Map<DayOfWeek, String>, val newPlan: String? = null) : PlanOverlay {
         val valid: Boolean get() = workouts.values.any { it != null } && workouts.keys.all { workouts[it] == null || times[it].isNullOrBlank() || WorkoutsPlanViewModel.parseTime(times[it].orEmpty()) != null }
     }
     data class Conflict(val session: ActiveSessionInfo, val workoutId: String) : PlanOverlay
 }
 
-/** Snackbars of the screen: what was removed (with undo), where the plan was copied or a new order that was not saved. */
+/** A plan being created: "Criar plano de treino" of a member without workouts asks for the first one. */
+data class NewPlan(val name: String, val weekly: Boolean)
+
+/** Snackbars of the screen: what was removed (with undo), what left the plan, where it was copied or what was not saved. */
 sealed interface PlanNotice {
     data class Removed(val name: String, val dayNumber: Int?, val workoutName: String) : PlanNotice
     data class Copied(val targetName: String) : PlanNotice
+    data class RemovedFromPlan(val name: String) : PlanNotice
+    data class Archived(val planName: String) : PlanNotice
     data object NotSaved : PlanNotice
 }
 
@@ -72,12 +109,14 @@ data class PlanUi(
     /** Position of the day shown in the detail (the next one by default). */
     val dayPosition: Int? = overview.nextPosition,
     val overlay: PlanOverlay? = null,
-    /** A workout outside the plan opened from "Outros treinos" (DEC-192); wins over [dayPosition]. */
+    /** A workout outside the plan opened from "Treinos livres" (DEC-192); wins over [dayPosition]. */
     val workoutId: String? = null,
 ) {
     val day: Workout? get() = workoutId?.let { id -> overview.workouts.firstOrNull { it.id == id } }
         ?: dayPosition?.let { overview.days.getOrNull(it)?.workout }
     val dayNumber: Int? get() = if (workoutId != null) null else dayPosition?.plus(1)
+    /** Where the workout on screen is in the plan, to take it out (RF-SAU-TREINO-017); null for a free workout. */
+    val planPosition: Int? get() = dayPosition?.takeIf { workoutId == null && overview.days.getOrNull(it)?.workout != null }
     /** The overview read again: the detail tab follows the next workout, unless the person chose or opened a day. */
     fun with(read: WorkoutsOverview): PlanUi = copy(overview = read, dayPosition = if (followsNext) read.nextPosition else dayPosition)
     val followsNext: Boolean get() = !dayTab && workoutId == null && dayPosition == overview.nextPosition
@@ -104,6 +143,11 @@ class WorkoutsPlanViewModel @Inject constructor(private val workouts: WorkoutUse
         viewModelScope.launch {
             refresh(keepView = false)
             val member = ui?.overview?.member?.id ?: return@launch
+            when (val back = workouts.takeReturnToPlan(member)) {
+                null -> Unit
+                is PlanReturn.Archived -> notices.send(PlanNotice.Archived(back.planName))
+                is PlanReturn.Open -> openWorkout(back.workoutId)
+            }
             workouts.takeChangedFromLibrary(member)?.let { showUpdated(it) }
         }
     }
@@ -188,19 +232,112 @@ class WorkoutsPlanViewModel @Inject constructor(private val workouts: WorkoutUse
         }
     }
 
-    // -------------------------------------------------------------------------------------------- new plan (empty state)
+    // -------------------------------------------------------------------------------------------- new workout and new plan
+
+    /**
+     * "Novo treino" (RF-SAU-TREINO-003 C05 to C09): the name comes first, suggested with the next free letter after [word]
+     * ("Treino D"), then the place in the plan. With [newPlan] it is the first workout of a plan being created.
+     */
+    fun openNewWorkout(word: String, newPlan: NewPlan? = null) = edit { s ->
+        val o = s.overview
+        val name = NewWorkouts.nextLetter(o.workouts.map { it.name }, word)?.let { "$word $it" }.orEmpty()
+        val weekly = if (newPlan != null) newPlan.weekly else o.plan?.model == PlanModel.Weekly
+        s.copy(
+            overlay = PlanOverlay.NewWorkout(
+                name = name,
+                suggested = name,
+                model = if (newPlan == null && o.plan == null) null else if (weekly) PlanModel.Weekly else PlanModel.Cycle,
+                cycleDays = if (newPlan == null) o.plan?.cycle?.size ?: 0 else 0,
+                weekday = if (weekly) NewWorkouts.firstRestDay(o.plan?.weekly.orEmpty(), o.today.dayOfWeek) else null,
+                newPlan = newPlan,
+                existing = newPlan == null && o.plan != null && o.workouts.isNotEmpty(),
+            ),
+        )
+    }
+
+    private fun editNewWorkout(change: (PlanOverlay.NewWorkout) -> PlanOverlay.NewWorkout) = edit { s -> (s.overlay as? PlanOverlay.NewWorkout)?.let { s.copy(overlay = change(it)) } ?: s }
+    fun setNewWorkoutName(text: String) = editNewWorkout { it.copy(name = text) }
+    fun setNewWorkoutDay(day: DayOfWeek) = editNewWorkout { it.copy(weekday = day) }
+    fun setNewWorkoutFree(free: Boolean) = editNewWorkout { it.copy(free = free) }
+
+    /** "Escolher exercícios": the workout is made only with the first exercise, in the library. */
+    fun chooseExercises() {
+        val s = ui ?: return
+        val o = s.overlay as? PlanOverlay.NewWorkout ?: return
+        if (!NewWorkouts.validName(o.name)) return editNewWorkout { it.copy(tried = true) }
+        edit { it.copy(overlay = null) }
+        effects.trySend(HealthEffect.Navigate(MfpRoute.ExerciseLibrary(mode = "pick", memberId = s.overview.member.id, newName = o.name.trim(), placement = o.placement?.key, planName = o.newPlan?.name)))
+    }
+
+    /** "Usar um treino que já existe": the week to fill, or the workouts to put at the end of the cycle. */
+    fun useExisting() = if (ui?.overview?.plan?.model == PlanModel.Weekly) openWeekly() else edit { it.copy(overlay = PlanOverlay.AddToPlan) }
+
+    fun addToPlan(workoutId: String) = command { workouts.addToCycle(it.overview.member.id, workoutId) }
 
     fun openCreatePlan() = edit { it.copy(overlay = PlanOverlay.CreatePlan()) }
     fun setPlanName(text: String) = edit { s -> (s.overlay as? PlanOverlay.CreatePlan)?.let { s.copy(overlay = it.copy(name = text)) } ?: s }
     fun setPlanWeekly(weekly: Boolean) = edit { s -> (s.overlay as? PlanOverlay.CreatePlan)?.let { s.copy(overlay = it.copy(weekly = weekly)) } ?: s }
 
-    /** "Salvar": the plan gets its first workout from the library (RF-SAU-TREINO-003/-010). */
-    fun savePlan() {
+    /**
+     * "Salvar" of "Criar plano de treino" (RF-SAU-TREINO-010 C09). A plan needs a workout: without any, the first one is
+     * made now and the plan is saved with it. With workouts, the cycle takes them all and the week asks the day of each one.
+     */
+    fun savePlan(word: String) {
         val s = ui ?: return
         val o = s.overlay as? PlanOverlay.CreatePlan ?: return
-        if (o.name.isBlank()) return
+        if (!NewWorkouts.validName(o.name)) return
+        val name = o.name.trim()
+        when {
+            s.overview.workouts.isEmpty() -> openNewWorkout(word, NewPlan(name, o.weekly))
+            o.weekly -> edit { it.copy(overlay = PlanOverlay.Weekly(DayOfWeek.entries.associateWith { null }, emptyMap(), newPlan = name)) }
+            else -> command { workouts.planWithAll(it.overview.member.id, name) }
+        }
+    }
+
+    // -------------------------------------------------------------------------------------------- out of the plan (RF-SAU-TREINO-017), archive (-018)
+
+    fun askRemoveFromPlan() = edit { s -> s.planPosition?.let { s.copy(overlay = PlanOverlay.RemoveFromPlan(it)) } ?: s }
+
+    fun removeFromPlan() {
+        val s = ui ?: return
+        val position = (s.overlay as? PlanOverlay.RemoveFromPlan)?.position ?: return
+        val name = s.overview.days.getOrNull(position)?.workout?.name ?: return
         edit { it.copy(overlay = null) }
-        effects.trySend(HealthEffect.Navigate(MfpRoute.ExerciseLibrary(mode = MODE_PLAN, memberId = s.overview.member.id, planName = o.name.trim(), planWeekly = o.weekly)))
+        viewModelScope.launch {
+            when (val r = workouts.removeFromPlan(s.overview.member.id, position)) {
+                is MfpResult.Success -> {
+                    refresh(keepView = false)
+                    notices.send(PlanNotice.RemovedFromPlan(name))
+                }
+                // The plan keeps at least one workout: the way to stop following it is to archive it (C03).
+                is MfpResult.Failure ->
+                    if (r.error.code == WorkoutUseCases.PLAN_NEEDS_A_WORKOUT) edit { it.copy(overlay = PlanOverlay.PlanNeedsWorkout) } else notices.send(PlanNotice.NotSaved)
+            }
+        }
+    }
+
+    fun askArchive() = edit { it.copy(overlay = PlanOverlay.ArchivePlan) }
+
+    fun archivePlan() {
+        val plan = ui?.overview?.plan ?: return
+        command(PlanNotice.Archived(plan.name)) { workouts.archivePlan(plan.id) }
+    }
+
+    fun openPlans() {
+        val s = ui ?: return
+        edit { it.copy(overlay = null) }
+        effects.trySend(HealthEffect.Navigate(MfpRoute.WorkoutPlans(s.overview.member.id)))
+    }
+
+    /** Closes what is open, sends a command that changes the plan and shows the overview again, with [notice] when it worked. */
+    private fun command(notice: PlanNotice? = null, block: suspend (PlanUi) -> MfpResult<*>) {
+        val s = ui ?: return
+        edit { it.copy(overlay = null) }
+        viewModelScope.launch {
+            if (block(s) is MfpResult.Failure) return@launch notices.send(PlanNotice.NotSaved)
+            refresh(keepView = false)
+            if (notice != null) notices.send(notice)
+        }
     }
 
     fun openCopyFrom() {
@@ -394,7 +531,7 @@ class WorkoutsPlanViewModel @Inject constructor(private val workouts: WorkoutUse
         val o = s.overlay as? PlanOverlay.Weekly ?: return
         if (!o.valid) return
         val times = o.times.mapNotNull { (d, t) -> parseTime(t)?.let { d to it } }.toMap()
-        changePlan { workouts.planByWeekday(s.overview.member.id, o.workouts, times) }
+        changePlan { workouts.planByWeekday(s.overview.member.id, o.workouts, times, o.newPlan) }
     }
 
     /** "Por estrutura", from a weekly plan. */
@@ -413,9 +550,6 @@ class WorkoutsPlanViewModel @Inject constructor(private val workouts: WorkoutUse
     }
 
     fun library() { ui?.let { effects.trySend(HealthEffect.Navigate(MfpRoute.ExerciseLibrary(memberId = it.overview.member.id))) } }
-
-    /** Empty state: "Novo treino" and "Criar plano" pick the exercises of the first workout in the library. */
-    fun newWorkout(asPlan: Boolean) { ui?.let { effects.trySend(HealthEffect.Navigate(MfpRoute.ExerciseLibrary(mode = if (asPlan) MODE_PLAN else "pick", memberId = it.overview.member.id))) } }
 
     fun freeWorkout() { ui?.let { effects.trySend(HealthEffect.Navigate(MfpRoute.WorkoutSession(memberId = it.overview.member.id, free = true))) } }
 

@@ -44,7 +44,7 @@ import com.myfamilypal.core.designsystem.theme.MfpTheme
 // Button (05-design/design-system/componentes/3-aprovado/Button).
 
 /** Variantes do Button aprovado. `Google` é só para "Continuar com Google" e segue a marca do Google. */
-enum class MfpButtonStyle { Primary, Secondary, Outline, Text, Danger, Google }
+enum class MfpButtonStyle { Primary, Secondary, Outline, Text, Danger, Google, /** A text button that deletes: the Text variant in danger-fg. */ DangerText }
 
 /** Alturas: `Small` 40 dp (só listas e cartões densos; o alvo de toque continua 48 dp), padrão 48 dp, `Large` 54 dp. */
 enum class MfpButtonSize(internal val height: Dp, internal val labelSize: Int, internal val paddingX: Dp) { Small(40.dp, 14, 16.dp), Medium(48.dp, 15, 22.dp), Large(54.dp, 16, 26.dp) }
@@ -73,6 +73,7 @@ fun MfpButton(
 ) {
     val c = MfpTheme.colors
     val disabled = !enabled
+    val textOnly = style == MfpButtonStyle.Text || style == MfpButtonStyle.DangerText
     val content: @Composable () -> Unit = {
         Row(horizontalArrangement = Arrangement.spacedBy(if (style == MfpButtonStyle.Google) 12.dp else 8.dp), verticalAlignment = Alignment.CenterVertically) {
             when {
@@ -93,9 +94,9 @@ fun MfpButton(
     val action = { if (!busy) onClick() }
     // Side padding of mfp-button: 22 (md), 26 (lg), 16 (sm and the text variant), plus the 1.5 dp border that every
     // mfp-button reserves (transparent when not drawn; CSS border-box). A Compose border takes no room.
-    val padding = PaddingValues(horizontal = (if (style == MfpButtonStyle.Text) 16.dp else size.paddingX) + 1.5.dp)
+    val padding = PaddingValues(horizontal = (if (textOnly) 16.dp else size.paddingX) + 1.5.dp)
     val disabledColors: @Composable (ButtonColors) -> ButtonColors = { it.copy(disabledContainerColor = c.bgSubtle, disabledContentColor = c.textDisabled) }
-    val dashed = if (disabled && style != MfpButtonStyle.Text) Modifier.dashedPill(c.borderStrong) else Modifier
+    val dashed = if (disabled && !textOnly) Modifier.dashedPill(c.borderStrong) else Modifier
     when (style) {
         MfpButtonStyle.Primary -> Button(
             action, m.then(dashed), enabled, shape = MfpButtonShape, contentPadding = padding,
@@ -120,9 +121,9 @@ fun MfpButton(
                 ),
             ),
         ) { content() }
-        MfpButtonStyle.Text -> TextButton(
+        MfpButtonStyle.Text, MfpButtonStyle.DangerText -> TextButton(
             action, m, enabled, shape = MfpButtonShape, contentPadding = padding,
-            colors = ButtonDefaults.textButtonColors(contentColor = if (onBrand) c.textOnBrand else c.actionSecondaryFg, disabledContentColor = c.textDisabled),
+            colors = ButtonDefaults.textButtonColors(contentColor = if (style == MfpButtonStyle.DangerText) c.dangerFg else if (onBrand) c.textOnBrand else c.actionSecondaryFg, disabledContentColor = c.textDisabled),
         ) { content() }
     }
 }

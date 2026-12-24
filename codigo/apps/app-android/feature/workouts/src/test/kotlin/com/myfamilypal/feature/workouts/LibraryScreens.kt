@@ -37,6 +37,8 @@ import com.myfamilypal.feature.workouts.adapters.inbound.ExerciseLibraryRoute
 import com.myfamilypal.feature.workouts.adapters.inbound.ExerciseLibraryViewModel
 import com.myfamilypal.feature.workouts.adapters.inbound.WorkoutEditRoute
 import com.myfamilypal.feature.workouts.adapters.inbound.WorkoutEditViewModel
+import com.myfamilypal.feature.workouts.adapters.inbound.WorkoutPlansRoute
+import com.myfamilypal.feature.workouts.adapters.inbound.WorkoutPlansViewModel
 import com.myfamilypal.feature.workouts.adapters.inbound.WorkoutsPlanViewModel
 import com.myfamilypal.feature.workouts.adapters.inbound.WorkoutsRoute
 import com.myfamilypal.feature.workouts.fake.FakeHealthStore
@@ -87,6 +89,7 @@ class LibraryScreens(private val compose: ComposeContentTestRule, val world: Hea
         is MfpRoute.ExerciseHistory -> ExerciseHistoryViewModel(world.exercises).let { vm -> show { ExerciseHistoryRoute(route, vm) } }
         is MfpRoute.ExerciseCreate -> ExerciseCreateViewModel(world.exercises, world.workouts).let { vm -> show { ExerciseCreateRoute(route, vm) } }
         is MfpRoute.WorkoutEdit -> WorkoutEditViewModel(world.workouts).let { vm -> show { WorkoutEditRoute(route, vm) } }
+        is MfpRoute.WorkoutPlans -> WorkoutPlansViewModel(world.workouts).let { vm -> show { WorkoutPlansRoute(route, vm) } }
         else -> error("$route is not a screen of this harness")
     }
 

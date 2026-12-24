@@ -87,6 +87,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.unit.Dp
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.text.input.TextFieldValue
+import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -381,6 +383,8 @@ fun MfpField(
      * field (surface and control border), not as the dimmed read-only one.
      */
     select: Boolean = false,
+    /** A suggested value: it starts selected, so that typing replaces it (the web selects it on focus). */
+    selectAll: Boolean = false,
 ) {
     val c = MfpTheme.colors
     val dimmed = readOnly && !select
@@ -407,9 +411,20 @@ fun MfpField(
         val shape = RoundedCornerShape(12.dp)
         val textColor = if (enabled) c.textPrimary else c.textDisabled
         // mfp-field__input: 48 dp (Material's OutlinedTextField has a 56 dp minimum), padding 0 14, 1.5 dp border, 16/1.4.
+        // The text and its selection, as the String overload of BasicTextField keeps them, to start with it selected.
+        var edited by remember { mutableStateOf(TextFieldValue(value, if (selectAll) TextRange(0, value.length) else TextRange.Zero)) }
+        val shown = edited.copy(text = value)
+        SideEffect { if (shown.selection != edited.selection || shown.composition != edited.composition) edited = shown }
+        var last by remember(value) { mutableStateOf(value) }
         BasicTextField(
-            value = value,
-            onValueChange = { next -> onValueChange(if (maxLength != null) next.take(maxLength) else next) },
+            value = shown,
+            onValueChange = { next ->
+                edited = next
+                if (next.text != last) {
+                    last = next.text
+                    onValueChange(if (maxLength != null) next.text.take(maxLength) else next.text)
+                }
+            },
             modifier = Modifier.fillMaxWidth().heightIn(min = if (singleLine) 48.dp else 96.dp).semantics {
                 // The label sits above the field, so the field carries it (and the unit) as its accessible name.
                 contentDescription = if (unit != null) "$label, $unit" else label

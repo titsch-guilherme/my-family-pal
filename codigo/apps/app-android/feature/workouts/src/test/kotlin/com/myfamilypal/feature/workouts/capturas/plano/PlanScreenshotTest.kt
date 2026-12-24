@@ -28,7 +28,11 @@ import com.myfamilypal.feature.workouts.adapters.inbound.ExerciseHistoryRoute
 import com.myfamilypal.feature.workouts.adapters.inbound.ExerciseHistoryViewModel
 import com.myfamilypal.feature.workouts.adapters.inbound.ExerciseLibraryRoute
 import com.myfamilypal.feature.workouts.adapters.inbound.ExerciseLibraryViewModel
+import com.myfamilypal.feature.workouts.adapters.inbound.Load
 import com.myfamilypal.feature.workouts.adapters.inbound.MuscleChip
+import com.myfamilypal.feature.workouts.adapters.inbound.PlansUi
+import com.myfamilypal.feature.workouts.adapters.inbound.WorkoutPlansRoute
+import com.myfamilypal.feature.workouts.adapters.inbound.WorkoutPlansViewModel
 import com.myfamilypal.feature.workouts.adapters.inbound.WorkoutsPlanViewModel
 import com.myfamilypal.feature.workouts.adapters.inbound.WorkoutEditRoute
 import com.myfamilypal.feature.workouts.adapters.inbound.WorkoutEditViewModel
@@ -41,7 +45,9 @@ import com.myfamilypal.feature.workouts.fake.FakeHealthStore.Companion.LEG_PRESS
 import com.myfamilypal.feature.workouts.fake.FakeHealthStore.Companion.MARINA
 import com.myfamilypal.feature.workouts.fake.FakeHealthStore.Companion.PULL1
 import com.myfamilypal.feature.workouts.fake.FakeHealthStore.Companion.PULLOVER
+import com.myfamilypal.feature.workouts.fake.FakeHealthStore.Companion.STRENGTH_PLAN
 import com.myfamilypal.feature.workouts.fake.FakeHealthStore.Companion.THEO
+import com.myfamilypal.feature.workouts.fake.FakeHealthStore.Companion.WHOLE_BODY_PLAN
 import com.myfamilypal.feature.workouts.domain.ExerciseSession
 import com.myfamilypal.feature.workouts.domain.LoggedSet
 import java.time.LocalDate
@@ -220,6 +226,16 @@ class PlanScreenshotTest(private val v: PlanVariant) {
             w.store.plans.remove(GUILHERME)
         }
 
+        /** Guilherme without an active plan: Empurrar 1 and the others are free (semPlano). */
+        private fun archived(w: HealthWorld) = w.store.archive(GUILHERME)
+
+        private fun plans(act: WorkoutPlansViewModel.(PlansUi) -> Unit = {}): (HealthWorld) -> PlanScreen = { w ->
+            val vm = WorkoutPlansViewModel(w.workouts)
+            PlanScreen({ WorkoutPlansRoute(MfpRoute.WorkoutPlans(GUILHERME), vm) }, { vm.act((vm.state.value as Load.Ready).value) })
+        }
+
+        private fun saved(w: HealthWorld) { w.store.seedSavedPlans() }
+
         private val all = PlanSize.entries
 
         val cases = listOf(
@@ -297,6 +313,18 @@ class PlanScreenshotTest(private val v: PlanVariant) {
             PlanCase(listOf("RF-SAU-TREINO-006"), "treinos-plano-plano-semanal", plan(MARINA) { focusDay(2) }, destination = true),
             PlanCase(listOf("RF-SAU-TREINO-006", "RF-SAU-TREINO-010"), "treinos-plano-criar-plano", plan { openCreatePlan(); setPlanName("Empurrar, puxar e pernas") }, destination = true, prepare = ::emptyPlan),
             PlanCase(listOf("RF-SAU-TREINO-016"), "treinos-plano-copiar-de", plan { openCopyFrom() }, destination = true, prepare = ::emptyPlan),
+            // TreinosPlano: new workout, out of the plan and the plans of the family (RF-SAU-TREINO-003, -017, -018).
+            PlanCase(listOf("RF-SAU-TREINO-003"), "treinos-plano-novo-treino", plan { openNewWorkout("Treino") }, destination = true),
+            PlanCase(listOf("RF-SAU-TREINO-003"), "treinos-plano-novo-treino-semanal", plan(MARINA) { openNewWorkout("Treino") }, destination = true),
+            PlanCase(listOf("RF-SAU-TREINO-003"), "treinos-plano-novo-treino-sem-plano", plan { openNewWorkout("Treino") }, destination = true, prepare = ::archived),
+            PlanCase(listOf("RF-SAU-TREINO-017"), "treinos-plano-tirar-do-plano", plan { openDay(2); askRemoveFromPlan() }, destination = true),
+            PlanCase(listOf("RF-SAU-TREINO-018", "RF-SAU-TREINO-016"), "treinos-plano-acoes-plano", plan { openPlanMenu() }, destination = true),
+            PlanCase(listOf("RF-SAU-TREINO-018"), "treinos-plano-sem-plano", plan(), destination = true, prepare = ::archived),
+            PlanCase(listOf("RF-SAU-TREINO-018"), "treinos-plano-planos", plans(), prepare = ::saved, sizes = listOf(PlanSize.compact, PlanSize.expanded)),
+            PlanCase(listOf("RF-SAU-TREINO-018"), "treinos-plano-arquivar-plano", plans { askArchive() }, prepare = ::saved),
+            PlanCase(listOf("RF-SAU-TREINO-018"), "treinos-plano-escolher-plano", plans { ui -> open(ui.shelf.saved.first { it.id == STRENGTH_PLAN }) }, prepare = ::saved),
+            PlanCase(listOf("RF-SAU-TREINO-018"), "treinos-plano-escolher-plano-outro", plans { ui -> open(ui.shelf.saved.first { it.id == WHOLE_BODY_PLAN }) }, prepare = ::saved),
+            PlanCase(listOf("RF-SAU-TREINO-018"), "treinos-plano-excluir-plano", plans { ui -> open(ui.shelf.saved.first { it.id == STRENGTH_PLAN }); askDelete() }, prepare = ::saved),
         )
 
         @JvmStatic

@@ -15,9 +15,12 @@ import com.myfamilypal.feature.workouts.domain.CopyScope
 import com.myfamilypal.feature.workouts.domain.Equipment
 import com.myfamilypal.feature.workouts.domain.ExerciseCatalog
 import com.myfamilypal.feature.workouts.domain.ExerciseDraft
+import com.myfamilypal.feature.workouts.domain.FreeWorkout
 import com.myfamilypal.feature.workouts.domain.HealthAccess
 import com.myfamilypal.feature.workouts.domain.LogType
 import com.myfamilypal.feature.workouts.domain.PlanModel
+import com.myfamilypal.feature.workouts.domain.PlanPlacement
+import com.myfamilypal.feature.workouts.domain.PlanSlot
 import com.myfamilypal.feature.workouts.domain.SetTarget
 import com.myfamilypal.feature.workouts.domain.Workout
 import com.myfamilypal.feature.workouts.domain.WorkoutExercise
@@ -113,6 +116,9 @@ class HttpHealthStoreTest {
             name == "GetExercise" -> respond("""{"exerciseId":"fam-1","origin":"family","name":"Remada no banco","primaryMuscles":["back"],"secondaryMuscles":["biceps"],"equipment":"dumbbell_single","logType":"weight_reps","status":"active","createdBy":"m-gui"}""", HttpStatusCode.OK, json)
             name == "ListWorkouts" -> respond(if (q["memberId"] == "m-mar") """{"items":[{"workoutId":"w-1","name":"Pull 1","exerciseCount":1,"estimatedMinutes":40,"lastSessionAt":"2026-12-05T18:00:00Z","inActivePlan":true}],"nextToken":null}""" else """{"items":[],"nextToken":null}""", HttpStatusCode.OK, json)
             name == "GetWorkout" && q["workoutId"] == "w-1" -> respond(workout, HttpStatusCode.OK, json)
+            name == "ListWorkoutPlans" -> respond("""{"active":null,"saved":[{"planId":"p-9","memberId":"m-gui","name":"Corpo todo","model":"weekly","days":7,"workouts":1,"rests":6,
+                "updatedAt":"2026-11-02T01:00:00Z","positions":[{"weekday":"mon","workoutId":"w-5","workoutName":"Corpo todo A","exerciseCount":6},{"weekday":"tue","workoutId":null}]}],
+                "freeWorkouts":[{"workoutId":"w-1","name":"Pull 1","exerciseCount":1,"estimatedMinutes":40,"lastSessionAt":null}]}""", HttpStatusCode.OK, json)
             name == "GetWorkoutPlan" -> respond(plan, HttpStatusCode.OK, json)
             name == "GetExerciseHistory" -> respond("""{"items":[{"sessionId":"s-1","performedAt":"2026-12-06T01:30:00Z","sets":[{"setIndex":1,"reps":6},{"setIndex":0,"reps":8}],"estimatedOneRepMaxKg":null,"volumeKg":0}],"nextToken":null}""", HttpStatusCode.OK, json)
             else -> respond("""{"title":"Not found","status":404}""", HttpStatusCode.NotFound, headersOf(HttpHeaders.ContentType, "application/problem+json"))
@@ -188,6 +194,51 @@ class HttpHealthStoreTest {
         assertValid("CopyWorkout")
         r.copy(CopyScope.Plan, "p-1", "m-gui").ok()
         assertValid("CopyWorkout")
+    }
+
+    @Test
+    fun `(RF-SAU-TREINO-003) C06 C07 the new workout takes its place in the plan, or none`() = runTest {
+        val r = store.workoutRepository
+        val workout = Workout("device-2", "m-mar", "Treino D", listOf(item("push-up")))
+        fun placement() = command("CreateWorkout").body!!.jsonObject["placement"]?.toString()
+        assertEquals("agg-1", r.create(workout, PlanPlacement.CycleEnd).ok().id)
+        assertValid("CreateWorkout")
+        assertEquals("""{"cycle":"end"}""", placement())
+        assertEquals("device-2", command("CreateWorkout").request.headers[MfpHeaders.IDEMPOTENCY_KEY])
+        r.create(workout, PlanPlacement.Weekday(DayOfWeek.TUESDAY)).ok()
+        assertValid("CreateWorkout")
+        assertEquals("""{"weekday":"tue"}""", placement())
+        r.create(workout, null).ok()
+        assertValid("CreateWorkout")
+        assertNull(placement(), "a free workout")
+    }
+
+    @Test
+    fun `(RF-SAU-TREINO-017) (RF-SAU-TREINO-018) the plan commands follow their contracts`() = runTest {
+        val r = store.workoutRepository
+        r.removeFromPlan(r.activePlan("m-mar").ok()!!, 0).ok()
+        assertValid("RemoveWorkoutFromPlan")
+        assertEquals(JsonPrimitive(0), command("RemoveWorkoutFromPlan").body!!.jsonObject["position"])
+        r.removeFromPlan(WorkoutPlan("p-2", "m-mar", "Semana", PlanModel.Weekly, weekly = mapOf(DayOfWeek.MONDAY to "w-1", DayOfWeek.WEDNESDAY to "w-2")), 2).ok()
+        assertValid("RemoveWorkoutFromPlan")
+        assertEquals(JsonPrimitive("wed"), command("RemoveWorkoutFromPlan").body!!.jsonObject["weekday"])
+        r.archivePlan("p-1").ok()
+        assertValid("ArchiveWorkoutPlan")
+        r.choosePlan("m-mar", "p-1").ok()
+        assertValid("ChooseWorkoutPlan")
+        r.deletePlan("p-1").ok()
+        assertValid("DeleteWorkoutPlan")
+    }
+
+    @Test
+    fun `(RF-SAU-TREINO-018) C01 the plans of the family are read with their days`() = runTest {
+        val shelf = store.workoutRepository.shelf("m-mar").ok()
+        assertNull(shelf.active)
+        val saved = shelf.saved.single()
+        assertEquals(PlanModel.Weekly, saved.model)
+        assertEquals(LocalDate.of(2026, 11, 1), saved.updatedOn, "the day in the member's time zone")
+        assertEquals(listOf(PlanSlot(DayOfWeek.MONDAY, "Corpo todo A", 6), PlanSlot(DayOfWeek.TUESDAY, null)), saved.slots)
+        assertEquals(listOf(FreeWorkout("w-1", "Pull 1", 1, 40, null)), shelf.free)
     }
 
     @Test
