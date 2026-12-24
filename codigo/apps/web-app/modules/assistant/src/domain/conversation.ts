@@ -71,6 +71,33 @@ export interface ProposalPart {
   readonly expiresAt?: string;
   readonly link?: CardLink;
 }
+export interface ViewStat {
+  readonly labelKey: string;
+  readonly value: string;
+  readonly goal?: string;
+  /** How much of the goal, up to 2. */
+  readonly ratio?: number;
+  readonly tone?: 'energy' | 'protein' | 'carbs' | 'fat' | 'neutral' | 'record';
+}
+/** The data of a query, as it was when it was asked (RF-IA-CONVERSA-016). The model writes nothing on it. */
+export interface ViewCardPart {
+  readonly type: 'view_card';
+  readonly kind: 'day_summary' | 'week_menu' | 'todays_workout' | 'exercise_guide' | 'workout_summary' | 'measure_trend';
+  readonly title: string;
+  readonly subtitle?: string;
+  /** Whose data it is, when not the person's. */
+  readonly target?: { readonly memberId: string; readonly displayName: string };
+  readonly stats?: readonly ViewStat[];
+  readonly rows?: ReadonlyArray<{ readonly title: string; readonly detail?: string; readonly trailing?: string; readonly state?: 'done' | 'pending' | 'skipped' | 'record' }>;
+  readonly steps?: readonly string[];
+  readonly tags?: readonly string[];
+  readonly series?: ReadonlyArray<{ readonly date: string; readonly value: number }>;
+  readonly syncState?: 'synced' | 'not_synced';
+  /** What to say when there is no data. */
+  readonly emptyKey?: string;
+  readonly link?: CardLink;
+  readonly action?: { readonly kind: 'start_workout' | 'open_workout_mode'; readonly labelKey: string; readonly entityId?: string; readonly state: 'available' | 'used' };
+}
 /** Buttons of a question about which member or item (RF-IA-CONVERSA-004). */
 export interface ChoicePart {
   readonly type: 'choice';
@@ -105,7 +132,7 @@ export interface OpenScreenPart {
 export interface UnknownPart {
   readonly type: 'unknown';
 }
-export type MessagePart = TextPart | ToolStatusPart | ResultCardPart | NoticePart | ConfirmationPart | ProposalPart | ChoicePart | AttachmentPart | PickPhotoPart | OpenScreenPart | UnknownPart;
+export type MessagePart = TextPart | ToolStatusPart | ResultCardPart | NoticePart | ConfirmationPart | ProposalPart | ChoicePart | AttachmentPart | PickPhotoPart | OpenScreenPart | ViewCardPart | UnknownPart;
 
 export type Rating = 'helped' | 'not_helped';
 export type RatingReason = 'not_understood' | 'wrong_information' | 'unrequested_action' | 'other';
@@ -245,13 +272,23 @@ export const canBeRated = ({ role, state, parts }: Message): boolean =>
 const PHOTO: AttachmentPart = { type: 'attachment', kind: 'image', state: 'sent' };
 export const hasPhoto = (message: Message): boolean => message.parts.some((part) => part.type === 'attachment');
 
+/**
+ * The same asked again after an attempt that did nothing: the service puts the new one in its place, and so does the screen.
+ * After some attempts something may have been done with no card: then the service says so, with the id of its answer.
+ */
+const withoutFailedAttempt = (messages: readonly Message[], text: string): readonly Message[] => {
+  const [request, answer] = messages.slice(-2);
+  const failed = request?.role === 'user' && answer?.state === 'failed' && !answer.refuses && answer.parts.every((part) => part.type === 'text' || (part.type === 'notice' && part.kind !== 'attempts'));
+  return failed && request.parts.every((part) => part.type === 'text') && textOf(request) === text ? messages.slice(0, -2) : messages;
+};
+
 /** The request shows right away, before the service answers. Sending again puts it at the end instead of repeating it. */
 export function asked(conversation: Conversation, { clientMessageId, text, choice, photo }: { readonly clientMessageId: string; readonly text: string; readonly choice?: Choice; readonly photo?: Blob }): Conversation {
   const parts: MessagePart[] = [...(photo ? [PHOTO] : []), ...(text ? [{ type: 'text' as const, text }] : [])];
   const message: Message = { messageId: clientMessageId, role: 'user', state: 'complete', parts, ...(choice ? { choice } : {}), ...(photo ? { photo } : {}) };
   // Another request takes the place of a change still to be confirmed.
   const others = withCards(choice ? chosen(conversation, choice) : conversation, 'superseded').messages.filter((other) => other.messageId !== clientMessageId && other.refuses !== clientMessageId);
-  return { ...conversation, messages: [...others, message], activity: THINKING };
+  return { ...conversation, messages: [...(photo ? others : withoutFailedAttempt(others, text)), message], activity: THINKING };
 }
 
 /** The service never got the request: nothing was done (RN-IA-CONVERSA-017). */
@@ -322,7 +359,10 @@ export function received(conversation: Conversation, event: AnswerEvent): Conver
   switch (event.type) {
     case 'message.started': {
       // The same request sent twice gets the same answer from the start: it takes the place of what was there.
-      const messages = conversation.messages.filter((message) => message.messageId !== event.messageId);
+      const replaced = conversation.messages.find((message) => message.messageId === event.messageId);
+      const before = replaced && requestOf(conversation, replaced);
+      const isAskedAgain = before !== undefined && before !== conversation.messages.findLast((message) => message.role === 'user');
+      const messages = conversation.messages.filter((message) => message !== replaced && !(isAskedAgain && message === before));
       const answer: Message = { messageId: event.messageId, role: 'assistant', state: 'streaming', parts: [] };
       return { ...conversation, conversationId: event.conversationId, messages: [...messages, answer] };
     }
