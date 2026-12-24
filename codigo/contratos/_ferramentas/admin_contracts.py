@@ -395,10 +395,10 @@ CONFIRM_OVERRIDE = {
     "AdminApplyCatalogBatch": "batch-preview",
 }
 EVENT_CONSUMERS = {
-    "UserBlocked": ["servico-alimentacao", "servico-saude"],
-    "UserUnblocked": ["servico-alimentacao", "servico-saude"],
-    "FamilyBlocked": ["servico-alimentacao", "servico-saude"],
-    "FamilyUnblocked": ["servico-alimentacao", "servico-saude"],
+    "UserBlocked": ["servico-alimentacao", "servico-saude", "servico-tarefas-e-calendario"],
+    "UserUnblocked": ["servico-alimentacao", "servico-saude", "servico-tarefas-e-calendario"],
+    "FamilyBlocked": ["servico-alimentacao", "servico-saude", "servico-tarefas-e-calendario"],
+    "FamilyUnblocked": ["servico-alimentacao", "servico-saude", "servico-tarefas-e-calendario"],
     "UserSessionsEnded": ["projeções"],
     "SensitiveDataRevealed": ["servico-alimentacao", "servico-saude"],
     "MemberMcpAccessGranted": ["projeções"],

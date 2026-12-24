@@ -10,7 +10,8 @@
     "envelope": "CloudEvents 1.0 (03-arquitetura/01-sistema/03-cqrs-e-eventos, seção 4), com `actor.type = operator`",
     "consumers": [
       "servico-alimentacao",
-      "servico-saude"
+      "servico-saude",
+      "servico-tarefas-e-calendario"
     ],
     "requirements": [
       "RF-BKO-ACAO-001"
