@@ -73,7 +73,7 @@ Registros: 21 de 60 RFs; a revalidar: 0.
 | RF-IA-LIMITES-011 | Pedidos em lote | em andamento | 11/13 | E2 2026-12-24 `88ec04b` Local Linux (nuvem): Vitest (web-app: assistant 65) e capturas no Chromium: passou | [RF-IA-LIMITES-011.md](confirmacoes-e-limites/RF-IA-LIMITES-011.md) |
 | RF-IA-LIMITES-012 | Não revelar o que o usuário não pode ver | em andamento | 7/7 | E1 2026-12-23 `77b7a0d` Local (Vitest): passou | [RF-IA-LIMITES-012.md](confirmacoes-e-limites/RF-IA-LIMITES-012.md) |
 | RF-IA-LIMITES-013 | Tela "Ações do assistente" | em andamento | 24/30 | E2 2026-12-24 `88ec04b` Local Linux (nuvem): Vitest (web-app: assistant 65) e capturas no Chromium: passou | [RF-IA-LIMITES-013.md](confirmacoes-e-limites/RF-IA-LIMITES-013.md) |
-| RF-IA-LIMITES-014 | Limites em temas de saúde | em andamento | 11/12 | E1 2026-12-23 `71a74ad` Local (Vitest): passou | [RF-IA-LIMITES-014.md](confirmacoes-e-limites/RF-IA-LIMITES-014.md) |
+| RF-IA-LIMITES-014 | Limites em temas de saúde | em andamento | 18/19 | E2 2026-12-24 `4aa4624` Local Linux (nuvem): Vitest (web-app: assistant 74) e capturas no Chromium: passou | [RF-IA-LIMITES-014.md](confirmacoes-e-limites/RF-IA-LIMITES-014.md) |
 | RF-IA-LIMITES-015 | Limite de tentativas por pedido | em andamento | 11/18 | E1 2026-12-23 `77b7a0d` Local (Vitest): passou | [RF-IA-LIMITES-015.md](confirmacoes-e-limites/RF-IA-LIMITES-015.md) |
 
 ### `conversacao`
