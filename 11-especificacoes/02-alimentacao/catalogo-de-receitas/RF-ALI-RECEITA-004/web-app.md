@@ -7,7 +7,7 @@ rf: RF-ALI-RECEITA-004
 componente: web-app
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-receitas/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [web-app]
-base: e72683cc106710e7
+base: 907d1dfc42074705
 atualizado: 2026-12-24
 ---
 
@@ -207,6 +207,7 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 - **DEC-1341** (2026-12-24): **O PR 484 recebe a `main` com o portão bloqueado só pela jornada web 07/02, e a revisão dele julga a falha como a da `DIV-379` (a revisar pelo Guilherme).** Em `4338e1da1` o portão deu BLOQUEADO (1): a jornada falhou duas vezes contra dev, publicado em `32d961040`, no passo do objetivo da Marina (esperava 60%, o In…
 - **DEC-1375** (2026-12-24): **O registro guarda só os módulos vistos, também quando a primeira apresentação é interrompida.** A `RN-ONB-REGISTRO-001` e a `RN-ONB-NOVIDADE-002` valem como aprovadas. O registro não distingue quem parou no meio de quem recebeu um módulo novo, então, ao reabrir, os módulos que faltaram aparecem com a etiqueta "Nov…
 - **DEC-1410** (2026-12-24): **Cada módulo decide sozinho se o dado sensível está revelado.** Alimentação e saúde guardam uma cópia da revelação, por membro e operador, que expira junto com os 30 minutos; sem ela, a consulta nem lê o dado. A tela só consulta a saúde depois da revelação e tenta de novo por até 15 segundos enquanto a cópia chega.… _(vigente, a revisar pelo responsável)_
+- **DEC-1464** (2026-12-24): **A aprovação de uma ação do MCP fica na própria confirmação da API de gestão, e exige passkey usada depois do pedido.** A prévia de uma ação que pede passkey guarda, por 5 minutos, o cliente, o alvo, o efeito e o motivo; `AdminApproveActionRequest` marca essa confirmação, e só ela, como aprovada. Um login anterior…
 - **DEC-1520** (2026-12-24): **Foto HEIC é convertida para JPEG no aparelho.** O modelo no Bedrock lê JPEG e PNG, e não HEIC (pergunta em aberto do ADR-0055). O app já redesenha toda foto para reduzi-la a 2.048 px e tirar os metadados, e grava o resultado em JPEG. O contrato continua listando `image/heic`, mas o serviço recusa o pedido de envio…
 - **DEC-1522** (2026-12-24): **No web, a escolha entre "Tirar foto" e "Escolher da galeria" aparece no celular e no tablet; no computador, o botão abre direto a escolha de arquivo.** O navegador do computador não abre a câmera por essa via: os dois itens fariam a mesma coisa. O teste é o tipo de ponteiro (`pointer: coarse`)
 
@@ -254,7 +255,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-ALI-RECEITA-001` | `8cb1187259ac99f1` |
 | RN | `RN-ALI-RECEITA-005` | `85c05d7c9268bee6` |
 | RN | `RN-ALI-RECEITA-006` | `c1e45dd9f577e6ab` |
-| Contrato | `codigo/contratos/nutrition/commands/UpdateRecipe.v1.json` | `786d9afbebbc955c` |
+| Contrato | `codigo/contratos/nutrition/commands/UpdateRecipe.v1.json` | `7d2140c22bb5038a` |
 | Contrato | `codigo/contratos/nutrition/events/RecipeUpdated.v1.json` | `a3664b4cb3945fda` |
 | Tela | `alimentacao/Receitas` | `8a15d005f4e57c3e` |
 | Componente | `ActionDock` | `d67f7589857e9fd0` |
@@ -301,3 +302,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-22 | base alterada | Componente `Chip` (e8dd6477→7b4bc821); Tela `alimentacao/Receitas` (4d024142→8a15d005) |
 | 2026-12-23 | base alterada | Contrato `codigo/contratos/nutrition/commands/UpdateRecipe.v1.json` (95ef1fbc→786d9afb) |
 | 2026-12-24 | base alterada | Componente `Snackbar` (40edabe7→4043294f) |
+| 2026-12-24 | base alterada | Contrato `codigo/contratos/nutrition/commands/UpdateRecipe.v1.json` (786d9afb→7d2140c2) |

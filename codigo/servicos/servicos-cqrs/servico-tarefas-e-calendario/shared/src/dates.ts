@@ -78,6 +78,9 @@ const wallClock = (instant: number, timeZone: string): number => {
 /** The local date of an instant in a time zone. */
 export const localDateOf = (instant: string, timeZone: string): string => dateOf(wallClock(Date.parse(instant), timeZone));
 
+/** What the clock shows at an instant in a time zone, `HH:MM`. */
+export const localTimeOf = (instant: string, timeZone: string): string => new Date(wallClock(Date.parse(instant), timeZone)).toISOString().slice(11, 16);
+
 const iso = (ms: number): string => new Date(ms).toISOString().replace('.000Z', 'Z');
 
 /**
