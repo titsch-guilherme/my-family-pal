@@ -128,7 +128,7 @@ describe('a menu made from what was asked, with the real services', () => {
   const noticesOf = (events: Awaited<ReturnType<World['send']>>['events']) =>
     events.flatMap((event) => (event.type === 'part.added' && event.part.type === 'notice' ? [event.part] : []));
 
-  it('in a week without one it is made right away, and the card says what was applied', async () => {
+  it('[RF-IA-CARDAPIO-001] C04 Cartão do cardápio', async () => {
     const { world, soup } = await setup();
     const options = { constraints: [{ type: 'pin_recipe', recipeId: soup, weekday: 'friday', meal: 'dinner' }, { type: 'max_prep_minutes', minutes: 30, weekdays: ['monday', 'tuesday'] }] };
     const card = await ask(world, 'generate_weekly_menu', { weekStart: NEXT_WEEK, options }, true);
