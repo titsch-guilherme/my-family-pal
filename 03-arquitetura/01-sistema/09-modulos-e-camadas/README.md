@@ -31,7 +31,7 @@ Compartilhados dentro de cada plataforma; **não conhecem nenhum domínio**.
 | Testing | `:core:testing` | `MFPTesting` | (Vitest + utilitários locais) | Fakes das portas `core`, regras de teste de coroutines/concorrência |
 | Runtime (composição) | — (`:app`) | — (target do app) | `@mfp/web-runtime` | Só web: cria sessão, clientes HTTP (`api`, `agent`), telemetria e `QueryClient` a partir do `config.json` e monta os providers React na ordem certa (`startWebApp`). Usado pelo shell, pelos remotes standalone e pelo `web-admin-app`; a `landing-page` não usa (sem sessão) |
 
-Back-end: o equivalente técnico é o `@mfp/service-kit` (`codigo/pacotes/service-kit`): factory do app Fastify, contexto de correlação e de autenticação, idempotência, erros RFC 9457 e logger (ADR-0033). Os serviços também usam `@mfp/contracts`.
+Back-end: o equivalente técnico é o `@mfp/service-kit` (`codigo/pacotes/service-kit`): factory do app Fastify, contexto de correlação e de autenticação, idempotência, erros RFC 9457 e logger (ADR-0033). Os serviços também usam `@mfp/contracts`. As operações de gestão (`Admin*`, ADR-0061) usam ainda o [`@mfp/admin-kit`](../../../codigo/pacotes/admin-kit/README.md).
 
 ## 2. Módulos de domínio (`feature`)
 

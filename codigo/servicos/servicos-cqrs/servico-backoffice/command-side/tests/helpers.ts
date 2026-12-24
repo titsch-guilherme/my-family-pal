@@ -1,19 +1,18 @@
-import type { Operator } from '../src/domain/operator.ts';
+import type { Operator } from '@mfp/admin-kit/core';
+import { DEV_CLAIMS_HEADER, LOCAL_WEB_CLIENT } from '@mfp/admin-kit/local';
 import { buildApp } from '../src/main/app.ts';
 import type { Config } from '../src/main/config.ts';
-import { DEV_CLAIMS_HEADER, LOCAL_WEB_CLIENT, createLocalAdapters, createLocalContainer } from '../src/main/local.ts';
+import { createLocalAdapters, createLocalContainer } from '../src/main/local.ts';
 
 export const testConfig: Config = {
   env: 'test',
   store: 'memory',
-  userPoolId: undefined,
-  controlTable: undefined,
-  auditTable: undefined,
-  channels: {},
+  operators: undefined,
   port: 0,
   version: 'test',
   logLevel: 'info',
   pseudonymSecret: 'test-secret',
+  testOperatorKey: 'k'.repeat(48),
 };
 
 export const START = new Date('2026-12-23T12:00:00.000Z');
@@ -46,6 +45,8 @@ export const makeApi = async () => {
     if (preview.statusCode !== 200) return preview;
     return command(as, name, { ...body, confirmationId: preview.json().result.confirmationId }, options);
   };
+  const test = (name: string, body: object, given: string | undefined = testConfig.testOperatorKey) =>
+    commands.inject({ method: 'POST', url: `/api/backoffice/v1/commands/${name}`, payload: body, headers: given ? { 'x-mfp-test-key': given } : {} });
   const operator = async (id: string) => (await adapters.operators.find(id)) as Operator;
-  return { ...adapters, clock, logs, commands, queries, command, query, confirm, operator };
+  return { ...adapters, clock, logs, commands, queries, command, query, confirm, test, operator };
 };

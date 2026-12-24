@@ -3,7 +3,7 @@ id: CODIGO-SERVICOS-SERVICOS-CQRS-SERVICO-BACKOFFICE-COMMAND-SIDE
 status: em implementação
 deriva_de: [04-componentes/servicos-cqrs/servico-backoffice, ADR-0060, ADR-0061, ADR-0069]
 afeta: [servico-backoffice]
-atualizado: 2026-12-23
+atualizado: 2026-12-24
 ---
 
 # command-side (`@mfp/servico-backoffice-command`)
@@ -15,23 +15,24 @@ atualizado: 2026-12-23
 
 ```
 src/
-├── domain/operator.ts         operador, papéis, convite de 72 horas, último administrador
-├── application/session.ts     operador do token, 8 horas de sessão, papel, login recente
+├── domain/operator.ts         convite de 72 horas, último administrador, teto dos operadores de teste
 ├── application/commands.ts    prévia e execução de cada command
 ├── application/queries.ts     quem sou eu, lista de operadores
-├── ports/backoffice.ts        pool, tabela de controle, trilha
-├── adapters/inbound/http      política lida do contrato, sessão, duas etapas, trilha
+├── ports/backoffice.ts        pool e tabela de controle
+├── adapters/inbound/http      liga cada contrato ao caso de uso
 ├── adapters/outbound/cognito  pool dos operadores
-├── adapters/outbound/dynamodb tabelas `-control` e `-audit`
+├── adapters/outbound/dynamodb tabela `-control`
 └── main/                      config, container, duas Lambdas e servidor local
 ```
+
+Sessão, papel, motivo, duas etapas e trilha são do [`@mfp/admin-kit`](../../../../pacotes/admin-kit/README.md).
 
 ## Configuração (variáveis do IaC)
 
 | Variável | Uso |
 |---|---|
-| `USER_POOL_ID` | pool dos operadores |
-| `CONTROL_TABLE`, `AUDIT_TABLE` | tabelas |
+| `OPERATOR_POOL_ID` | pool dos operadores |
+| `BACKOFFICE_CONTROL_TABLE`, `BACKOFFICE_AUDIT_TABLE` | tabelas |
 | `OPERATOR_CLIENTS` | JSON com o canal de cada app client; cliente fora da lista não entra |
 | `SERVICE_ENV`, `STORE`, `PSEUDONYM_SECRET`, `SERVICE_VERSION`, `LOG_LEVEL`, `PORT` | como nos outros serviços |
 

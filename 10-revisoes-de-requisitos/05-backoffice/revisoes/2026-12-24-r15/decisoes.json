@@ -1,0 +1,27 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "05-backoffice",
+  "rodada": "2026-12-24-r15",
+  "gerado_em": "2026-12-24T10:54:28",
+  "exportado_em": "2026-12-24T10:56:40Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Aprovado no cartão da r15, na thread \"Implementar o módulo do backoffice\", em 2026-12-24 10:56 UTC (\"Aprovar a r15\").",
+  "itens": {
+    "RF:RF-BKO-ACESSO-009": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "46158e7f195a0508",
+      "tipo": "RF",
+      "id": "RF-BKO-ACESSO-009",
+      "titulo": "Operador de teste, só em dev"
+    },
+    "CAP:acesso-de-operadores": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "cd850fba6d515f38",
+      "tipo": "CAP",
+      "id": "CAP-BKO-ACESSO",
+      "titulo": "acesso-de-operadores"
+    }
+  }
+}

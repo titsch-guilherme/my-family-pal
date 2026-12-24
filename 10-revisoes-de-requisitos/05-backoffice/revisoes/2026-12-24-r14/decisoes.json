@@ -1,0 +1,43 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "05-backoffice",
+  "rodada": "2026-12-24-r14",
+  "gerado_em": "2026-12-24T10:47:07",
+  "exportado_em": "2026-12-24T10:47:46Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Aprovado no cartão da r14, na thread \"Implementar o módulo do backoffice\", em 2026-12-24 10:47 UTC (\"Aprovar a r14\").",
+  "itens": {
+    "RF:RF-BKO-ACESSO-009": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "8ed8b7e0f81bbd46",
+      "tipo": "RF",
+      "id": "RF-BKO-ACESSO-009",
+      "titulo": "Operador de teste, só em dev"
+    },
+    "CT:RF-BKO-ACESSO-009": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "43feedff652da16f",
+      "tipo": "CT",
+      "id": "RF-BKO-ACESSO-009 · casos de teste",
+      "titulo": "Operador de teste, só em dev"
+    },
+    "CAP:acesso-de-operadores": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "84e4f0aae28da8c5",
+      "tipo": "CAP",
+      "id": "CAP-BKO-ACESSO",
+      "titulo": "acesso-de-operadores"
+    },
+    "ART:catalogo-de-textos": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "5fbab986cfe2078a",
+      "tipo": "ART",
+      "id": "ART-TEXTOS",
+      "titulo": "Catálogo de textos dos apps"
+    }
+  }
+}

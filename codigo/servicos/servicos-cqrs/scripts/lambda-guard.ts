@@ -13,7 +13,7 @@ export const LOCAL_ONLY_SOURCES: readonly RegExp[] = [
   /\/src\/main\/server\.ts$/,
   /sample-family/,
   /\/seed\//,
-  /service-kit\/src\/local\//,
+  /(service|admin)-kit\/src\/local\//,
   /\/fake[^/]*\.ts$/i,
 ];
 
@@ -26,7 +26,7 @@ export const assertNoLocalCode = <T extends WithMetafile>(result: T): T => {
   if (offending.length > 0) {
     throw new Error(
       `Lambda bundle would carry local-only code (ADR-0067):\n  ${offending.join('\n  ')}\n` +
-        'Import in-memory adapters, sample data and @mfp/service-kit/local only from src/main/local.ts.',
+        'Import in-memory adapters, sample data and the `local` subpath of the kits only from src/main/local.ts.',
     );
   }
   return result;

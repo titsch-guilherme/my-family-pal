@@ -1388,6 +1388,37 @@ importers:
         specifier: 5.1.2
         version: 5.1.2(@types/node@26.6.11)(jsdom@31.0.1(@noble/hashes@1.8.0))(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.4.2)(terser@5.51.4))
 
+  pacotes/admin-kit:
+    dependencies:
+      '@aws-sdk/client-cognito-identity-provider':
+        specifier: 3.1185.0
+        version: 3.1185.0
+      '@aws-sdk/client-dynamodb':
+        specifier: 3.1185.0
+        version: 3.1185.0
+      '@aws-sdk/lib-dynamodb':
+        specifier: 3.1185.0
+        version: 3.1185.0(@aws-sdk/client-dynamodb@3.1185.0)
+      '@mfp/service-kit':
+        specifier: workspace:*
+        version: link:../service-kit
+      fastify:
+        specifier: 5.12.8
+        version: 5.12.8
+    devDependencies:
+      '@mfp/contracts':
+        specifier: workspace:*
+        version: link:../../contratos
+      '@types/node':
+        specifier: 26.6.11
+        version: 26.6.11
+      typescript:
+        specifier: 7.0.2
+        version: 7.0.2
+      vitest:
+        specifier: 5.1.2
+        version: 5.1.2(@types/node@26.6.11)(jsdom@31.0.1(@noble/hashes@1.8.0))(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.4.2)(terser@5.51.4))
+
   pacotes/service-kit:
     dependencies:
       '@aws-sdk/client-appconfigdata':
@@ -1840,6 +1871,9 @@ importers:
       '@fastify/aws-lambda':
         specifier: 6.4.2
         version: 6.4.2
+      '@mfp/admin-kit':
+        specifier: workspace:*
+        version: link:../../../../pacotes/admin-kit
       '@mfp/contracts':
         specifier: workspace:*
         version: link:../../../../contratos
@@ -5165,10 +5199,10 @@ snapshots:
 
   '@aws-sdk/client-cognito-identity-provider@3.1185.0':
     dependencies:
-      '@aws-sdk/core': 3.981.3
+      '@aws-sdk/core': 3.982.2
       '@aws-sdk/credential-provider-node': 3.972.101
       '@aws-sdk/types': 3.975.2
-      '@smithy/core': 3.42.0
+      '@smithy/core': 3.43.3
       '@smithy/fetch-http-handler': 5.8.1
       '@smithy/node-http-handler': 4.14.2
       '@smithy/types': 4.21.0
@@ -5383,9 +5417,9 @@ snapshots:
   '@aws-sdk/lib-dynamodb@3.1185.0(@aws-sdk/client-dynamodb@3.1185.0)':
     dependencies:
       '@aws-sdk/client-dynamodb': 3.1185.0
-      '@aws-sdk/core': 3.981.3
+      '@aws-sdk/core': 3.982.2
       '@aws-sdk/util-dynamodb': 3.996.9(@aws-sdk/client-dynamodb@3.1185.0)
-      '@smithy/core': 3.42.0
+      '@smithy/core': 3.43.3
       '@smithy/types': 4.21.0
       tslib: 2.9.1
 
