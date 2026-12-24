@@ -4,14 +4,17 @@
 // still picks fake (memory profile) or HTTP (full profile).
 import { useFlag } from '@mfp/web-config/react';
 import { createFakeAssistantGateway, PROTOTYPE_CONVERSATIONS, PROTOTYPE_DRAFTS, prototypePhoto } from '../adapters/outbound/fake-assistant-gateway.ts';
+import { createFakeDictation } from '../adapters/outbound/fake-dictation.ts';
 import type { AssistantGateway } from '../domain/assistant-gateway.ts';
 import type { Conversation } from '../domain/conversation.ts';
+import type { Dictation } from '../domain/dictation.ts';
 
 export interface LocalAdapters {
   readonly gateway: () => AssistantGateway;
   /** Recorded conversation of the prototype state (`?state=`), or `undefined` to start empty. */
   readonly conversation: () => Conversation | undefined;
   readonly draft: () => string;
+  readonly dictation: () => Dictation;
   /** Photo already chosen for the next message. */
   readonly draftPhoto: () => Blob | undefined;
 }
@@ -30,6 +33,7 @@ const adapters: LocalAdapters = {
   gateway: () => (fake ??= createFakeAssistantGateway({ state: askedState() })),
   conversation: () => PROTOTYPE_CONVERSATIONS[askedState()],
   draft: () => PROTOTYPE_DRAFTS[askedState()] ?? '',
+  dictation: () => createFakeDictation(askedState()),
   draftPhoto: () => (askedState() === 'foto-anexada' ? prototypePhoto(56, 44, '#5b5f58') : undefined),
 };
 

@@ -41,6 +41,8 @@ export interface AssistantRequest {
   readonly text: string;
   /** Already reduced on the device, without metadata. Sent each time the request is: the service deletes it once read. */
   readonly photo?: Blob;
+  /** The text came from the dictation, reviewed by the person. No audio is ever sent (ADR-0064). */
+  readonly dictated?: boolean;
   readonly suggestionId?: string;
   /** The touch on a button: `text` is what it says, and only shows on the screen. */
   readonly choice?: Choice;

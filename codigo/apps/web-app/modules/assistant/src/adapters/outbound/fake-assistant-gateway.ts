@@ -10,7 +10,7 @@ const ADMIN: AssistantStart = {
   availability: 'available',
   actingAs: { memberId: 'guilherme', displayName: 'Guilherme' },
   suggestions: ['weeklyMenu', 'logMeal', 'createWorkout', 'invite'],
-  photoInput: false,
+  photoInput: true,
 };
 
 const STARTS: Readonly<Record<string, AssistantStart>> = {
@@ -21,8 +21,6 @@ const STARTS: Readonly<Record<string, AssistantStart>> = {
   'pausado-sem-data': { ...ADMIN, availability: 'paused', suggestions: [] },
 };
 
-/** States drawn with the photo button. The other ones have it with the dictation, in the same change of the captures. */
-const takesPhotos = (state: string): boolean => state === '' || state.startsWith('foto-') || state === 'receita-foto';
 /** The prototype draws a symbol where the photo of the person goes. */
 export const prototypePhoto = (width: number, height: number, color: string): Blob =>
   new Blob(
@@ -311,7 +309,7 @@ export function createFakeAssistantGateway({ state = '', stepMs = 180 }: FakeAss
   };
 
   return {
-    start: () => Promise.resolve({ ...(STARTS[state] ?? ADMIN), photoInput: takesPhotos(state) }),
+    start: () => Promise.resolve({ ...(STARTS[state] ?? ADMIN), photoInput: state !== 'inicio-dependente' }),
     conversation: (conversationId) => Promise.resolve(stored.get(conversationId) ?? { conversationId, messages: [] }),
     actions: () => Promise.resolve(prototypeActions(state)),
     stop: () => Promise.resolve(),

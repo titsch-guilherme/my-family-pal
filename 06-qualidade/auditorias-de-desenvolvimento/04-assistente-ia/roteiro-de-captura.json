@@ -2054,6 +2054,14 @@
    ],
    "web": {
     "rota": "assistant",
+    "passos": [
+     {
+      "clicar": "Ditar"
+     },
+     {
+      "pausa": 500
+     }
+    ],
     "tamanhos": [
      "compact",
      "medium",
@@ -2081,6 +2089,14 @@
    ],
    "web": {
     "rota": "assistant",
+    "passos": [
+     {
+      "clicar": "Ditar"
+     },
+     {
+      "pausa": 500
+     }
+    ],
     "tamanhos": [
      "compact",
      "medium",

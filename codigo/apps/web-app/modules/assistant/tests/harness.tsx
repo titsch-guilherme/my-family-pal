@@ -12,6 +12,7 @@ import { ConversationsPage } from '../src/adapters/inbound/ui/ConversationsPage.
 import { AssistantDependenciesProvider } from '../src/di/assistant-dependencies.tsx';
 import type { AssistantAction, AssistantGateway, AssistantRequest, AssistantStart, ConversationSummary } from '../src/domain/assistant-gateway.ts';
 import type { AnswerEvent, Conversation, Decision, Feedback, NoticePart, Resolution, UndoResult } from '../src/domain/conversation.ts';
+import type { Dictation } from '../src/domain/dictation.ts';
 import type { ReducePhoto } from '../src/domain/photo.ts';
 
 document.documentElement.lang = 'pt-BR';
@@ -101,7 +102,7 @@ const StartOfTheApp = () => (
   </>
 );
 
-export async function open(gateway = new ScriptedGateway(), conversation?: Conversation, path = '/assistant', reducePhoto?: ReducePhoto) {
+export async function open(gateway = new ScriptedGateway(), conversation?: Conversation, path = '/assistant', reducePhoto?: ReducePhoto, dictation?: Dictation) {
   const runtime = createWebRuntime(parseRuntimeConfig({ environment: 'local', auth: { mode: 'dev' }, flags: {} }), {
     app: 'web-app',
     origin: 'http://localhost',
@@ -111,7 +112,7 @@ export async function open(gateway = new ScriptedGateway(), conversation?: Conve
     <WebRuntimeProvider runtime={runtime}>
       <MemoryRouter initialEntries={[path]}>
         <SnackbarProvider>
-          <AssistantDependenciesProvider gateway={gateway} {...(conversation ? { conversation } : {})} {...(reducePhoto ? { reducePhoto } : {})}>
+          <AssistantDependenciesProvider gateway={gateway} {...(conversation ? { conversation } : {})} {...(reducePhoto ? { reducePhoto } : {})} {...(dictation ? { dictation } : {})}>
             <Routes>
               <Route path="/assistant" element={<AssistantPage />} />
               <Route path="/assistant/conversations" element={<ConversationsPage />} />

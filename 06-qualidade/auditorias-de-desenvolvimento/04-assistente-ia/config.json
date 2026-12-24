@@ -348,9 +348,6 @@
   }
  ],
  "estados_sem_captura": [],
- "prototipo_opcoes": {
-  "web": {"Assistente": {"campo": "texto"}}
- },
  "excecoes_aderencia": [],
  "telas_por_plataforma": [],
  "rfs_sem_observacao": [

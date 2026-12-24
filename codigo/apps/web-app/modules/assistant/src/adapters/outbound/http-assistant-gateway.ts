@@ -128,12 +128,12 @@ export function createHttpAssistantGateway(http: StreamingHttpClient, upload: ty
       }
     },
 
-    async *send({ text, photo, ...request }, options) {
+    async *send({ text, photo, dictated, ...request }, options) {
       const attachmentId = photo && (await sendPhoto(photo, options?.signal));
       const events = http.stream<AnswerEvent>({
         method: 'POST',
         path: `${PATH}/commands/SendMessage`,
-        body: { ...request, ...(request.choice || !text ? {} : { text }), ...(attachmentId ? { attachmentId } : {}), inputMode: 'text' },
+        body: { ...request, ...(request.choice || !text ? {} : { text }), ...(attachmentId ? { attachmentId } : {}), inputMode: dictated ? 'voice' : 'text' },
         idempotencyKey: request.clientMessageId,
         ...options,
       });
