@@ -19,11 +19,11 @@ class MemoryLoadStore implements BaseCatalogLoadStore {
     return this.version;
   }
   async listStored(): Promise<StoredBaseItem[]> {
-    return [...this.items.entries()].map(([foodId, i]) => ({ foodId, itemHash: i.itemHash, origin: i.origin, active: i.data['active'] !== false, barcode: (i.data['barcode'] as string | null) ?? null }));
+    return [...this.items.entries()].map(([itemId, i]) => ({ itemId, itemHash: i.itemHash, origin: i.origin, active: i.data['active'] !== false, barcode: (i.data['barcode'] as string | null) ?? null }));
   }
-  async put(item: ArtifactItem, hash: string) {
-    if (this.items.get(item.foodId)?.origin === 'backoffice') return 'backoffice' as const;
-    this.items.set(item.foodId, { data: { ...item }, origin: 'carga', itemHash: hash });
+  async put(foodId: string, item: Readonly<Record<string, unknown>>, hash: string) {
+    if (this.items.get(foodId)?.origin === 'backoffice') return 'backoffice' as const;
+    this.items.set(foodId, { data: { ...item }, origin: 'carga', itemHash: hash });
     this.writes++;
     return 'written' as const;
   }
