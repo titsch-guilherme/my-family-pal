@@ -351,7 +351,12 @@
  "prototipo_opcoes": {
   "web": {"Assistente": {"campo": "texto", "sessao": "servico"}}
  },
- "excecoes_aderencia": [],
+ "excecoes_aderencia": [
+  {"arquivo": "web-assistente-treino-recolhido-compact.png", "tela": "Assistente", "estado": "treino-recolhido", "tamanho": "compact", "tema": "claro", "decisao": "DEC-1534", "prototipo_hash": "0a0f8ffab8a78b63", "aderencia": 0.9095, "regioes": [], "regra": "botões de foto e de ditado que o web ainda não tem (temporária)"},
+  {"arquivo": "web-assistente-treino-recolhido-expanded.png", "tela": "Assistente", "estado": "treino-recolhido", "tamanho": "expanded", "tema": "claro", "decisao": "DEC-1534", "prototipo_hash": "0a0f8ffab8a78b63", "aderencia": 0.9204, "regioes": [], "regra": "botões de foto e de ditado que o web ainda não tem (temporária)"},
+  {"arquivo": "web-assistente-treino-recolhido-large.png", "tela": "Assistente", "estado": "treino-recolhido", "tamanho": "large", "tema": "claro", "decisao": "DEC-1534", "prototipo_hash": "0a0f8ffab8a78b63", "aderencia": 0.9317, "regioes": [], "regra": "botões de foto e de ditado que o web ainda não tem (temporária)"},
+  {"arquivo": "web-assistente-treino-recolhido-medium.png", "tela": "Assistente", "estado": "treino-recolhido", "tamanho": "medium", "tema": "claro", "decisao": "DEC-1534", "prototipo_hash": "0a0f8ffab8a78b63", "aderencia": 0.9182, "regioes": [], "regra": "botões de foto e de ditado que o web ainda não tem (temporária)"}
+ ],
  "telas_por_plataforma": [],
  "rfs_sem_observacao": [
   {
