@@ -15,6 +15,11 @@ export const actingMember = (directory: FamilyDirectory | undefined, userId: str
   return member;
 };
 
+/** For an operator, who belongs to no family: only that there is one. */
+export function assertFamilyExists(directory: FamilyDirectory | undefined): asserts directory {
+  if (!directory) throw new NotFoundError('Family not found.', 'family-not-found');
+}
+
 /** An active member of the family; 404 for an unknown or removed member. */
 export const familyMember = (directory: FamilyDirectory, memberId: string): DirectoryMember => {
   const member = directory.members.find((m) => m.memberId === memberId);
@@ -36,12 +41,22 @@ export const assertMemberAccess = (directory: FamilyDirectory, actor: DirectoryM
   return target;
 };
 
+interface Directories {
+  getDirectory(familyId: string): Promise<{ directory: FamilyDirectory } | undefined>;
+}
+
+/** Whether who asks may read what a family shares; throws when not. */
+export type ReadPolicy = (directories: Directories, actor: { readonly type: string; readonly userId: string }, familyId: string) => Promise<unknown>;
+
+/** The operators' mirrors: the management API already checked the role and the reason (ADR-0061 item 2). */
+export const teamMayRead: ReadPolicy = async (directories, _actor, familyId) => assertFamilyExists((await directories.getDirectory(familyId))?.directory);
+
 /**
  * The member acting on the family, decided on the directory the projector keeps (DEC-070 item 5), not on the token: a
  * removed member or one who became a dependent changes at once (cr01 ALI-011, DEC-338).
  */
 export async function memberOf(
-  directories: { getDirectory(familyId: string): Promise<{ directory: FamilyDirectory } | undefined> },
+  directories: Directories,
   actor: { readonly type: string; readonly userId: string },
   familyId: string,
 ): Promise<DirectoryMember> {

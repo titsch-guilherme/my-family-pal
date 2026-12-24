@@ -6440,16 +6440,6 @@
     },
     {
       "rodada": "2026-12-10-r04",
-      "gerada_em": "2026-12-10T01:47:05",
-      "itens": 116,
-      "registrada_em": "2026-12-10T01:55:51",
-      "revisor": "Guilherme",
-      "aprovados": 1,
-      "rejeitados": 0,
-      "pendentes": 0
-    },
-    {
-      "rodada": "2026-12-10-r04",
       "gerada_em": "2026-12-10T01:47:13",
       "itens": 117,
       "registrada_em": "2026-12-10T01:55:51",
@@ -6465,16 +6455,6 @@
       "registrada_em": "2026-12-10T11:46:54",
       "revisor": "Guilherme",
       "aprovados": 4,
-      "rejeitados": 0,
-      "pendentes": 0
-    },
-    {
-      "rodada": "2026-12-10-r06",
-      "gerada_em": "2026-12-10T11:51:40",
-      "itens": 122,
-      "registrada_em": "2026-12-10T12:21:12",
-      "revisor": "Guilherme",
-      "aprovados": 2,
       "rejeitados": 0,
       "pendentes": 0
     },
