@@ -70,6 +70,11 @@ DEFS = {
 }
 DEFS["baseFood"]["properties"]["origin"] = DEFS["baseOrigin"]
 DEFS["baseFoodChanges"]["minProperties"] = 1
+# Names of the loaded sources go past the 80 characters of a family food; an operator's correction keeps the 80.
+DEFS["baseFood"]["properties"]["name"] = {"type": "string", "minLength": 1, "maxLength": 200}
+# `null` takes the brand or the barcode off the item.
+for _field in ("brand", "barcode"):
+    DEFS["baseFoodChanges"]["properties"][_field] = {"oneOf": [_FOOD_FIELDS[_field], {"type": "null"}]}
 DEFS["batchLine"] = _o({"op": {"type": "string", "enum": ["create", "update", "deactivate", "reactivate", "verify"]},
                         "baseFoodId": _ID, "barcode": DEFS["barcode"], "origin": DEFS["baseOrigin"], "fields": DEFS["baseFoodChanges"]}, ["op"])
 DEFS["capException"] = _o({"familyId": _ID, "familyName": {"type": "string", "maxLength": 120}, "monthlyCapUsd": DEFS["usd"],
@@ -238,7 +243,7 @@ for kind, n, rfs in [("Q", "ListWorkouts", []), ("Q", "GetWorkout", []), ("Q", "
        cls="read" if kind == "Q" else ("destructive" if n.startswith("Delete") else "write"), tool="admin_" + __import__("re").sub(r"(?<!^)([A-Z])", r"_\1", n).lower(), rfs=["RF-BKO-API-009"])
 
 # ------------------------------------------------------------- nutrition base catalog
-BASEFOOD_SUM = obj({"baseFoodId": ID, "name": s(120), "brand": nullable(s(80)), "barcode": nullable(d("barcode")), "category": s(40), "origin": d("baseOrigin"), "status": enum("active", "inactive"), "verified": BOOL, "energyKcalPer100": {"type": "number", "minimum": 0}, "state": enum("solid", "liquid"), "version": {"type": "integer", "minimum": 1}, "usedByFamilies": INT0}, ["baseFoodId", "name", "category", "origin", "status", "verified", "state", "version"])
+BASEFOOD_SUM = obj({"baseFoodId": ID, "name": s(200), "brand": nullable(s(80)), "barcode": nullable(d("barcode")), "category": s(40), "origin": d("baseOrigin"), "status": enum("active", "inactive"), "verified": BOOL, "energyKcalPer100": {"type": "number", "minimum": 0}, "state": enum("solid", "liquid"), "version": {"type": "integer", "minimum": 1}}, ["baseFoodId", "name", "category", "origin", "status", "verified", "state", "version"])
 op(kind="Q", svc="nutrition", name="AdminSearchBaseFoods", desc="Busca no catálogo base por nome, marca, código de barras ou id, com filtros de estado, selo e origem.", roles=R_ALL, reason=False, cls="read", tool="search_base_catalog",
    params=obj({"term": s(120, 2), "status": enum("active", "inactive", "any"), "verified": BOOL, "origin": d("baseOrigin"), "category": s(40), "cursor": d("cursor"), "limit": {"type": "integer", "minimum": 1, "maximum": 100}}, []),
    result=obj({"items": arr(BASEFOOD_SUM, 100), "total": INT0, "nextCursor": nullable(d("cursor"))}), rfs=["RF-BKO-CATBASE-001"])
@@ -255,7 +260,7 @@ op(kind="C", svc="nutrition", name="AdminUpdateBaseFood", desc="Corrige um item 
 BATCH_STATE = enum("uploading", "validating", "preview-ready", "preview-expired", "applying", "applied", "failed", "discarded")
 BATCH_OP = enum("create", "update", "deactivate", "reactivate", "verify")
 BATCH = obj({"batchId": ID, "kind": enum("change", "undo", "suggestions"), "operations": dict(arr(BATCH_OP, 5), uniqueItems=True), "reason": nullable(s(200)), "fileName": nullable(s(200)), "submittedBy": s(120), "submittedAt": DT, "channel": d("channel"), "state": BATCH_STATE,
-             "progress": obj({"done": INT0, "total": INT0}), "counts": obj({"lines": INT0, "valid": INT0, "invalid": INT0, "created": INT0, "updated": INT0, "unchanged": INT0, "applied": INT0, "skipped": INT0, "familiesAffected": INT0}, ["lines", "valid", "invalid"]),
+             "progress": obj({"done": INT0, "total": INT0}), "counts": obj({"lines": INT0, "valid": INT0, "invalid": INT0, "created": INT0, "updated": INT0, "unchanged": INT0, "applied": INT0, "skipped": INT0}, ["lines", "valid", "invalid"]),
              "failure": nullable(obj({"code": enum("too-many-lines", "file-too-large", "missing-column", "unknown-column", "unreadable-file", "internal"), "field": nullable(s(60))})),
              "previewExpiresAt": nullable(DT), "undoUntil": nullable(DT), "undoOf": nullable(ID), "undoneBy": nullable(ID), "report": nullable(d("download"))},
             ["batchId", "kind", "submittedBy", "submittedAt", "channel", "state", "progress", "counts"])
@@ -269,7 +274,7 @@ op(kind="Q", svc="nutrition", name="AdminListCatalogBatches", desc="Lotes dos ú
    params=obj({"state": BATCH_STATE, "cursor": d("cursor")}, []), result=obj({"items": arr(BATCH, 100), "nextCursor": nullable(d("cursor"))}), rfs=["RF-BKO-CATBASE-003", "RF-BKO-CATBASE-008"])
 op(kind="Q", svc="nutrition", name="AdminGetCatalogBatch", desc="Estado, andamento, contagens e as linhas da prévia ou do resultado (antes e depois, erros), com filtro; o relatório completo é um arquivo para baixar.", roles=R_CAL, reason=False, cls="read", tool="get_catalog_batch",
    params=obj({"batchId": ID, "lines": enum("none", "all", "invalid", "changed"), "cursor": d("cursor")}, ["batchId"]),
-   result=obj({"batch": BATCH, "lines": arr(obj({"line": {"type": "integer", "minimum": 1}, "baseFoodId": nullable(ID), "barcode": nullable(d("barcode")), "name": nullable(s(120)), "op": nullable(BATCH_OP), "result": enum("valid", "unchanged", "invalid", "applied", "skipped", "rejected"), "errors": arr(obj({"code": s(60), "field": nullable(s(60))}), 20), "changes": arr(d("fieldChange"), 50)}, ["line", "result", "errors", "changes"]), 100), "nextCursor": nullable(d("cursor"))}),
+   result=obj({"batch": BATCH, "lines": arr(obj({"line": {"type": "integer", "minimum": 1}, "baseFoodId": nullable(ID), "barcode": nullable(d("barcode")), "name": nullable(s(200)), "op": nullable(BATCH_OP), "result": enum("valid", "unchanged", "invalid", "applied", "skipped", "rejected"), "errors": arr(obj({"code": s(60), "field": nullable(s(60))}), 20), "changes": arr(d("fieldChange"), 50)}, ["line", "result", "errors", "changes"]), 100), "nextCursor": nullable(d("cursor"))}),
    rfs=["RF-BKO-CATBASE-002", "RF-BKO-CATBASE-003", "RF-BKO-CATBASE-008", "RF-BKO-MCP-006"])
 op(kind="C", svc="nutrition", name="AdminApplyCatalogBatch", desc="Aplica as linhas válidas de uma prévia dentro do prazo; item alterado depois da prévia é rejeitado. Aplicar de novo não repete nada.", roles=R_CA, reason=True, cls="no-undo", tool="apply_catalog_batch",
    body=obj({"batchId": ID}), result=obj({"batchId": ID, "state": enum("applying")}), events=["EVT-BaseFoodChanged", "EVT-CatalogBatchApplied"], rfs=["RF-BKO-CATBASE-003", "RF-BKO-CATBASE-004"])
@@ -368,13 +373,13 @@ op(kind="Q", svc="backoffice", name="AdminListConnectedClients", desc="Conexões
 op(kind="C", svc="backoffice", name="AdminRevokeConnectedClient", desc="Revoga uma conexão de cliente (os próprios; de qualquer operador, para o administrador da plataforma).", roles=R_ALL, reason=False, cls="no-undo", tool="revoke_connected_client",
    body=obj({"connectionId": ID}), events=[], rfs=["RF-BKO-MCP-007"])
 AUDIT = obj({"auditId": ID, "at": DT, "operatorId": ID, "operatorName": s(120), "roles": role_list(), "channel": d("channel"), "client": s(80), "operation": s(80), "target": obj({"type": enum("user", "family", "member", "baseFood", "batch", "operator", "client", "setting", "audit", "none"), "id": nullable(ID), "label": nullable(s(120))}),
-             "reason": nullable(d("reason")), "outcome": enum("done", "refused"), "errorCode": nullable(s(60)), "correlationId": s(80), "recentPasskey": BOOL, "changes": arr(d("fieldChange"), 50)},
+             "reason": nullable(d("reason")), "outcome": enum("done", "refused", "failed"), "errorCode": nullable(s(60)), "correlationId": s(80), "recentPasskey": BOOL, "changes": arr(d("fieldChange"), 50)},
             ["auditId", "at", "operatorId", "operatorName", "roles", "channel", "client", "operation", "target", "reason", "outcome", "errorCode", "correlationId"])
 op(kind="Q", svc="backoffice", name="AdminSearchAuditLog", desc="Consulta a trilha por operador, alvo, operação, canal e período; Suporte e Curador veem só as próprias ações. A consulta também é registrada.", roles=R_ALL, reason=False, cls="read", tool="search_audit_log",
    params=obj({"operatorId": ID, "targetId": ID, "operation": s(80), "channel": d("channel"), "onlyActions": BOOL, "from": DT, "to": DT, "cursor": d("cursor")}, []),
    result=obj({"items": arr(AUDIT, 100), "nextCursor": nullable(d("cursor"))}), rfs=["RF-BKO-AUDIT-002", "RF-BKO-AUDIT-001"])
 op(kind="C", svc="backoffice", name="AdminExportAuditLog", desc="Gera um CSV com os eventos do filtro, para baixar; a exportação também entra na trilha.", roles=R_A, reason=True, cls="no-undo", tool="export_audit_log",
-   body=obj({"filter": obj({"operatorId": ID, "targetId": ID, "operation": s(80), "channel": d("channel"), "from": DT, "to": DT}, ["from", "to"])}), result=obj({"events": INT0, "download": d("download")}), events=[], rfs=["RF-BKO-AUDIT-002", "RF-BKO-MCP-006"])
+   body=obj({"filter": obj({"operatorId": ID, "targetId": ID, "operation": s(80), "channel": d("channel"), "onlyActions": BOOL, "from": DT, "to": DT}, ["from", "to"])}), result=obj({"events": INT0, "download": d("download")}), events=[], rfs=["RF-BKO-AUDIT-002", "RF-BKO-MCP-006"])
 
 # ---------------------------------------------------------------------------------------- engine
 CLASSES = {

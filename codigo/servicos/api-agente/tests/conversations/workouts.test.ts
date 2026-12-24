@@ -81,6 +81,23 @@ describe('exercises of the family, with the real services', () => {
     expect(await refused(world, 'update_custom_exercise', { exerciseId })).toContain('Nothing to change');
   });
 
+  it('[RF-SAU-EXERCICIO-007] C01 Adicionar o vídeo, trocar e tirar, em qualquer exercício e só com um link do YouTube', async () => {
+    const world = await setup();
+    const exerciseId = 'barbell-bench-press';
+    const added = await ask(world, 'set_exercise_video', { exerciseId, url: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ&si=quem-mandou' }, true);
+    expect(added).toMatchObject({ domain: 'health', meta: 'Vídeo da família · https://youtu.be/dQw4w9WgXcQ', link: { destination: 'health.exercise', entityId: exerciseId } });
+    expect(docsOf(world, 'VIDEO')).toMatchObject([{ video: { url: 'https://youtu.be/dQw4w9WgXcQ' } }]);
+    expect(await refused(world, 'set_exercise_video', { exerciseId, url: 'https://youtu.be/dQw4w9WgXcQ' })).toContain('already the video');
+    expect(await refused(world, 'set_exercise_video', { exerciseId, url: 'https://vimeo.com/123' })).toContain('Only a link of a YouTube video');
+    await ask(world, 'set_exercise_video', { exerciseId, url: 'https://youtu.be/aaaaaaaaaaa' }, true);
+    expect(await ask(world, 'set_exercise_video', { exerciseId, url: null }, true)).toMatchObject({ meta: 'Tirar vídeo' });
+    expect(docsOf(world, 'VIDEO')).toMatchObject([{ video: null }]);
+    expect(await refused(world, 'set_exercise_video', { exerciseId, url: null })).toContain('no video of the family');
+    // The record of actions says what was done and to which exercise, without the link.
+    expect(summariesOf(world).flatMap((line) => line?.split(':')[0] ?? [])).toEqual(['Adicionar vídeo', 'Trocar vídeo', 'Tirar vídeo']);
+    expect(summariesOf(world).join()).not.toContain('youtu');
+  });
+
   it('are deleted after a touch, saying from how many workouts, of anyone', async () => {
     const world = await setup();
     await world.onScreen(PEOPLE.guilherme, 'health', 'CreateCustomExercise', PRESS);
