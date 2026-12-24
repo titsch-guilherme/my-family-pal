@@ -43294,8 +43294,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "3b638c1f4",
-      "comparado_em": "2026-12-24T17:23:49"
+      "sha": "6fafc81a6",
+      "comparado_em": "2026-12-24T18:01:08"
     },
     {
       "arquivo": "web-alimentos-criar-composto-expanded.png",
@@ -43312,13 +43312,13 @@
       "layout": 1,
       "cor": 0.9975,
       "conteudo": 0.4698,
-      "aderencia": 0.9936,
+      "aderencia": 0.9935,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "3b638c1f4",
-      "comparado_em": "2026-12-24T17:23:50"
+      "sha": "6fafc81a6",
+      "comparado_em": "2026-12-24T18:01:09"
     },
     {
       "arquivo": "web-alimentos-criar-composto-large.png",
@@ -43340,8 +43340,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "3b638c1f4",
-      "comparado_em": "2026-12-24T17:23:52"
+      "sha": "6fafc81a6",
+      "comparado_em": "2026-12-24T18:01:11"
     },
     {
       "arquivo": "web-alimentos-criar-composto-medium.png",
@@ -43363,8 +43363,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "3b638c1f4",
-      "comparado_em": "2026-12-24T17:23:53"
+      "sha": "6fafc81a6",
+      "comparado_em": "2026-12-24T18:01:12"
     },
     {
       "arquivo": "web-alimentos-criar-erro-compact.png",
@@ -50909,15 +50909,15 @@
       "diff_img": "diff-web-meta-nutricional-antiga-compact.png",
       "ssim": 0.9995,
       "layout": 1,
-      "cor": 1,
-      "conteudo": 0.6393,
+      "cor": 0.9999,
+      "conteudo": 0.6397,
       "aderencia": 0.9997,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "9344db5a6",
-      "comparado_em": "2026-12-20T14:02:08"
+      "sha": "40dc14450",
+      "comparado_em": "2026-12-24T18:04:09"
     },
     {
       "arquivo": "web-meta-nutricional-antiga-expanded.png",
@@ -50930,17 +50930,26 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/MetaNutricional/MetaNutricional.dc.html",
       "prototipo_img": "proto-MetaNutricional-antiga-expanded-light-web.png",
       "diff_img": "diff-web-meta-nutricional-antiga-expanded.png",
-      "ssim": 0.9964,
-      "layout": 1,
-      "cor": 0.9991,
-      "conteudo": 0.3891,
-      "aderencia": 0.998,
+      "ssim": 0.9208,
+      "layout": 0.9784,
+      "cor": 0.9992,
+      "conteudo": 0.4295,
+      "aderencia": 0.9537,
       "deslocamento": 0,
-      "regioes": [],
+      "regioes": [
+        {
+          "tipo": "a mais",
+          "area": 0.0297,
+          "x": 0.484,
+          "y": 0.875,
+          "w": 0.414,
+          "h": 0.083
+        }
+      ],
       "limiar": 0.95,
-      "status": "ok",
-      "sha": "9344db5a6",
-      "comparado_em": "2026-12-20T14:02:09"
+      "status": "abaixo",
+      "sha": "40dc14450",
+      "comparado_em": "2026-12-24T18:04:10"
     },
     {
       "arquivo": "web-meta-nutricional-antiga-large.png",
@@ -50953,17 +50962,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/MetaNutricional/MetaNutricional.dc.html",
       "prototipo_img": "proto-MetaNutricional-antiga-large-light-web.png",
       "diff_img": "diff-web-meta-nutricional-antiga-large.png",
-      "ssim": 0.9711,
-      "layout": 0.9922,
+      "ssim": 0.9085,
+      "layout": 0.974,
       "cor": 0.9985,
-      "conteudo": 0.28,
-      "aderencia": 0.9829,
+      "conteudo": 0.3047,
+      "aderencia": 0.9461,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
-      "status": "ok",
-      "sha": "9344db5a6",
-      "comparado_em": "2026-12-20T14:02:10"
+      "status": "abaixo",
+      "sha": "40dc14450",
+      "comparado_em": "2026-12-24T18:04:11"
     },
     {
       "arquivo": "web-meta-nutricional-antiga-medium.png",
@@ -50976,17 +50985,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/MetaNutricional/MetaNutricional.dc.html",
       "prototipo_img": "proto-MetaNutricional-antiga-medium-light-web.png",
       "diff_img": "diff-web-meta-nutricional-antiga-medium.png",
-      "ssim": 0.9961,
+      "ssim": 0.9741,
       "layout": 1,
-      "cor": 0.9991,
-      "conteudo": 0.5193,
-      "aderencia": 0.9979,
+      "cor": 0.999,
+      "conteudo": 0.5195,
+      "aderencia": 0.9869,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "9344db5a6",
-      "comparado_em": "2026-12-20T14:02:12"
+      "sha": "40dc14450",
+      "comparado_em": "2026-12-24T18:04:13"
     },
     {
       "arquivo": "web-meta-nutricional-dependente-compact.png",
@@ -51001,15 +51010,15 @@
       "diff_img": "diff-web-meta-nutricional-dependente-compact.png",
       "ssim": 0.9995,
       "layout": 1,
-      "cor": 0.9965,
-      "conteudo": 0.5929,
+      "cor": 0.9966,
+      "conteudo": 0.5921,
       "aderencia": 0.9991,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "9344db5a6",
-      "comparado_em": "2026-12-20T14:02:13"
+      "sha": "40dc14450",
+      "comparado_em": "2026-12-24T18:04:14"
     },
     {
       "arquivo": "web-meta-nutricional-dependente-expanded.png",
@@ -51022,17 +51031,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/MetaNutricional/MetaNutricional.dc.html",
       "prototipo_img": "proto-MetaNutricional-dependente-expanded-light-web.png",
       "diff_img": "diff-web-meta-nutricional-dependente-expanded.png",
-      "ssim": 0.9956,
+      "ssim": 0.9957,
       "layout": 1,
-      "cor": 0.9971,
+      "cor": 0.9972,
       "conteudo": 0.3215,
-      "aderencia": 0.9972,
+      "aderencia": 0.9973,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "9344db5a6",
-      "comparado_em": "2026-12-20T14:02:14"
+      "sha": "40dc14450",
+      "comparado_em": "2026-12-24T18:04:15"
     },
     {
       "arquivo": "web-meta-nutricional-dependente-large.png",
@@ -51045,17 +51054,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/MetaNutricional/MetaNutricional.dc.html",
       "prototipo_img": "proto-MetaNutricional-dependente-large-light-web.png",
       "diff_img": "diff-web-meta-nutricional-dependente-large.png",
-      "ssim": 0.9663,
+      "ssim": 0.9665,
       "layout": 0.9909,
-      "cor": 0.9968,
-      "conteudo": 0.2407,
-      "aderencia": 0.9798,
+      "cor": 0.9967,
+      "conteudo": 0.2409,
+      "aderencia": 0.9799,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "9344db5a6",
-      "comparado_em": "2026-12-20T14:02:15"
+      "sha": "40dc14450",
+      "comparado_em": "2026-12-24T18:04:17"
     },
     {
       "arquivo": "web-meta-nutricional-dependente-medium.png",
@@ -51068,17 +51077,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/MetaNutricional/MetaNutricional.dc.html",
       "prototipo_img": "proto-MetaNutricional-dependente-medium-light-web.png",
       "diff_img": "diff-web-meta-nutricional-dependente-medium.png",
-      "ssim": 0.995,
+      "ssim": 0.9952,
       "layout": 1,
-      "cor": 0.9968,
-      "conteudo": 0.404,
-      "aderencia": 0.9968,
+      "cor": 0.9969,
+      "conteudo": 0.4042,
+      "aderencia": 0.997,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "9344db5a6",
-      "comparado_em": "2026-12-20T14:02:16"
+      "sha": "40dc14450",
+      "comparado_em": "2026-12-24T18:04:18"
     },
     {
       "arquivo": "web-meta-nutricional-dependente-propria-compact.png",
@@ -51091,17 +51100,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/MetaNutricional/MetaNutricional.dc.html",
       "prototipo_img": "proto-MetaNutricional-gramas-compact-light-web.png",
       "diff_img": "diff-web-meta-nutricional-dependente-propria-compact.png",
-      "ssim": 0.9996,
+      "ssim": 0.9995,
       "layout": 1,
-      "cor": 0.9959,
-      "conteudo": 0.4894,
+      "cor": 0.996,
+      "conteudo": 0.4892,
       "aderencia": 0.999,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "9344db5a6",
-      "comparado_em": "2026-12-20T14:02:18"
+      "sha": "40dc14450",
+      "comparado_em": "2026-12-24T18:04:19"
     },
     {
       "arquivo": "web-meta-nutricional-dependente-propria-expanded.png",
@@ -51116,15 +51125,15 @@
       "diff_img": "diff-web-meta-nutricional-dependente-propria-expanded.png",
       "ssim": 0.9996,
       "layout": 1,
-      "cor": 0.9977,
+      "cor": 0.9978,
       "conteudo": 0.2649,
       "aderencia": 0.9994,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "9344db5a6",
-      "comparado_em": "2026-12-20T14:02:19"
+      "sha": "40dc14450",
+      "comparado_em": "2026-12-24T18:04:21"
     },
     {
       "arquivo": "web-meta-nutricional-dependente-propria-large.png",
@@ -51137,17 +51146,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/MetaNutricional/MetaNutricional.dc.html",
       "prototipo_img": "proto-MetaNutricional-gramas-large-light-web.png",
       "diff_img": "diff-web-meta-nutricional-dependente-propria-large.png",
-      "ssim": 0.966,
+      "ssim": 0.9661,
       "layout": 0.9894,
-      "cor": 0.9972,
-      "conteudo": 0.206,
+      "cor": 0.9971,
+      "conteudo": 0.2062,
       "aderencia": 0.9793,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "9344db5a6",
-      "comparado_em": "2026-12-20T14:02:20"
+      "sha": "40dc14450",
+      "comparado_em": "2026-12-24T18:04:22"
     },
     {
       "arquivo": "web-meta-nutricional-dependente-propria-medium.png",
@@ -51160,17 +51169,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/MetaNutricional/MetaNutricional.dc.html",
       "prototipo_img": "proto-MetaNutricional-gramas-medium-light-web.png",
       "diff_img": "diff-web-meta-nutricional-dependente-propria-medium.png",
-      "ssim": 0.9995,
+      "ssim": 0.9996,
       "layout": 1,
-      "cor": 0.9974,
-      "conteudo": 0.3275,
-      "aderencia": 0.9992,
+      "cor": 0.9975,
+      "conteudo": 0.3273,
+      "aderencia": 0.9993,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "9344db5a6",
-      "comparado_em": "2026-12-20T14:02:21"
+      "sha": "40dc14450",
+      "comparado_em": "2026-12-24T18:04:24"
     },
     {
       "arquivo": "web-meta-nutricional-dia-a-dia-compact.png",
@@ -51192,8 +51201,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "d9b52c2e9",
-      "comparado_em": "2026-12-24T17:58:40"
+      "sha": "40dc14450",
+      "comparado_em": "2026-12-24T18:04:25"
     },
     {
       "arquivo": "web-meta-nutricional-dia-a-dia-expanded.png",
@@ -51215,8 +51224,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "d9b52c2e9",
-      "comparado_em": "2026-12-24T17:58:41"
+      "sha": "40dc14450",
+      "comparado_em": "2026-12-24T18:04:26"
     },
     {
       "arquivo": "web-meta-nutricional-dia-a-dia-large.png",
@@ -51238,8 +51247,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "d9b52c2e9",
-      "comparado_em": "2026-12-24T17:58:42"
+      "sha": "40dc14450",
+      "comparado_em": "2026-12-24T18:04:28"
     },
     {
       "arquivo": "web-meta-nutricional-dia-a-dia-medium.png",
@@ -51261,8 +51270,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "d9b52c2e9",
-      "comparado_em": "2026-12-24T17:58:43"
+      "sha": "40dc14450",
+      "comparado_em": "2026-12-24T18:04:29"
     },
     {
       "arquivo": "web-meta-nutricional-gramas-compact.png",
@@ -51277,15 +51286,15 @@
       "diff_img": "diff-web-meta-nutricional-gramas-compact.png",
       "ssim": 0.9987,
       "layout": 1,
-      "cor": 0.9959,
-      "conteudo": 0.4896,
-      "aderencia": 0.9985,
+      "cor": 0.996,
+      "conteudo": 0.4894,
+      "aderencia": 0.9986,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "9344db5a6",
-      "comparado_em": "2026-12-20T14:02:21"
+      "sha": "6fafc81a6",
+      "comparado_em": "2026-12-24T18:01:18"
     },
     {
       "arquivo": "web-meta-nutricional-gramas-expanded.png",
@@ -51300,15 +51309,15 @@
       "diff_img": "diff-web-meta-nutricional-gramas-expanded.png",
       "ssim": 0.9942,
       "layout": 1,
-      "cor": 0.9965,
+      "cor": 0.9966,
       "conteudo": 0.2652,
       "aderencia": 0.9964,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "9344db5a6",
-      "comparado_em": "2026-12-20T14:02:21"
+      "sha": "6fafc81a6",
+      "comparado_em": "2026-12-24T18:01:20"
     },
     {
       "arquivo": "web-meta-nutricional-gramas-large.png",
@@ -51321,17 +51330,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/MetaNutricional/MetaNutricional.dc.html",
       "prototipo_img": "proto-MetaNutricional-gramas-large-light-web.png",
       "diff_img": "diff-web-meta-nutricional-gramas-large.png",
-      "ssim": 0.9604,
+      "ssim": 0.9605,
       "layout": 0.9894,
       "cor": 0.9962,
-      "conteudo": 0.2066,
-      "aderencia": 0.9762,
+      "conteudo": 0.2067,
+      "aderencia": 0.9763,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "9344db5a6",
-      "comparado_em": "2026-12-20T14:02:21"
+      "sha": "6fafc81a6",
+      "comparado_em": "2026-12-24T18:01:21"
     },
     {
       "arquivo": "web-meta-nutricional-gramas-medium.png",
@@ -51344,17 +51353,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/MetaNutricional/MetaNutricional.dc.html",
       "prototipo_img": "proto-MetaNutricional-gramas-medium-light-web.png",
       "diff_img": "diff-web-meta-nutricional-gramas-medium.png",
-      "ssim": 0.9925,
+      "ssim": 0.9926,
       "layout": 1,
-      "cor": 0.9961,
-      "conteudo": 0.328,
+      "cor": 0.9962,
+      "conteudo": 0.3283,
       "aderencia": 0.9955,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "9344db5a6",
-      "comparado_em": "2026-12-20T14:02:21"
+      "sha": "6fafc81a6",
+      "comparado_em": "2026-12-24T18:01:22"
     },
     {
       "arquivo": "web-meta-nutricional-historico-compact.png",
@@ -51367,17 +51376,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/MetaNutricional/MetaNutricional.dc.html",
       "prototipo_img": "proto-MetaNutricional-historico-compact-light-web.png",
       "diff_img": "diff-web-meta-nutricional-historico-compact.png",
-      "ssim": 0.92,
+      "ssim": 0.9185,
       "layout": 0.9947,
       "cor": 0.9999,
-      "conteudo": 0.2555,
-      "aderencia": 0.9584,
+      "conteudo": 0.2543,
+      "aderencia": 0.9576,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "9344db5a6",
-      "comparado_em": "2026-12-20T14:02:22"
+      "sha": "40dc14450",
+      "comparado_em": "2026-12-24T18:04:31"
     },
     {
       "arquivo": "web-meta-nutricional-historico-expanded.png",
@@ -51390,17 +51399,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/MetaNutricional/MetaNutricional.dc.html",
       "prototipo_img": "proto-MetaNutricional-historico-expanded-light-web.png",
       "diff_img": "diff-web-meta-nutricional-historico-expanded.png",
-      "ssim": 0.9531,
+      "ssim": 0.9524,
       "layout": 0.9973,
-      "cor": 0.9985,
-      "conteudo": 0.2042,
-      "aderencia": 0.9755,
+      "cor": 0.9986,
+      "conteudo": 0.2036,
+      "aderencia": 0.9751,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "9344db5a6",
-      "comparado_em": "2026-12-20T14:02:24"
+      "sha": "40dc14450",
+      "comparado_em": "2026-12-24T18:04:32"
     },
     {
       "arquivo": "web-meta-nutricional-historico-large.png",
@@ -51413,17 +51422,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/MetaNutricional/MetaNutricional.dc.html",
       "prototipo_img": "proto-MetaNutricional-historico-large-light-web.png",
       "diff_img": "diff-web-meta-nutricional-historico-large.png",
-      "ssim": 0.9222,
+      "ssim": 0.9218,
       "layout": 0.9845,
       "cor": 0.9976,
-      "conteudo": 0.1678,
-      "aderencia": 0.956,
+      "conteudo": 0.1676,
+      "aderencia": 0.9558,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "9344db5a6",
-      "comparado_em": "2026-12-20T14:02:25"
+      "sha": "40dc14450",
+      "comparado_em": "2026-12-24T18:04:33"
     },
     {
       "arquivo": "web-meta-nutricional-historico-medium.png",
@@ -51436,17 +51445,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/MetaNutricional/MetaNutricional.dc.html",
       "prototipo_img": "proto-MetaNutricional-historico-medium-light-web.png",
       "diff_img": "diff-web-meta-nutricional-historico-medium.png",
-      "ssim": 0.9425,
+      "ssim": 0.9414,
       "layout": 0.9967,
       "cor": 0.998,
-      "conteudo": 0.2294,
-      "aderencia": 0.9699,
+      "conteudo": 0.2287,
+      "aderencia": 0.9693,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "9344db5a6",
-      "comparado_em": "2026-12-20T14:02:26"
+      "sha": "40dc14450",
+      "comparado_em": "2026-12-24T18:04:35"
     },
     {
       "arquivo": "web-meta-nutricional-outro-adulto-compact.png",
@@ -51459,26 +51468,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/MetaNutricional/MetaNutricional.dc.html",
       "prototipo_img": "proto-MetaNutricional-outroAdulto-compact-light-web.png",
       "diff_img": "diff-web-meta-nutricional-outro-adulto-compact.png",
-      "ssim": 0.9277,
-      "layout": 0.9602,
-      "cor": 0.9952,
-      "conteudo": 0.5552,
-      "aderencia": 0.951,
+      "ssim": 0.9994,
+      "layout": 1,
+      "cor": 0.9945,
+      "conteudo": 0.4724,
+      "aderencia": 0.9986,
       "deslocamento": 0,
-      "regioes": [
-        {
-          "tipo": "a mais",
-          "area": 0.0608,
-          "x": 0.062,
-          "y": 0.559,
-          "w": 0.923,
-          "h": 0.076
-        }
-      ],
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "d9b52c2e9",
-      "comparado_em": "2026-12-24T17:58:45"
+      "status": "ok",
+      "sha": "40dc14450",
+      "comparado_em": "2026-12-24T18:04:36"
     },
     {
       "arquivo": "web-meta-nutricional-outro-adulto-expanded.png",
@@ -51491,26 +51491,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/MetaNutricional/MetaNutricional.dc.html",
       "prototipo_img": "proto-MetaNutricional-outroAdulto-expanded-light-web.png",
       "diff_img": "diff-web-meta-nutricional-outro-adulto-expanded.png",
-      "ssim": 0.9255,
-      "layout": 0.9565,
-      "cor": 0.9966,
-      "conteudo": 0.3353,
-      "aderencia": 0.949,
+      "ssim": 0.9947,
+      "layout": 1,
+      "cor": 0.9959,
+      "conteudo": 0.2678,
+      "aderencia": 0.9965,
       "deslocamento": 0,
-      "regioes": [
-        {
-          "tipo": "a mais",
-          "area": 0.0525,
-          "x": 0.18,
-          "y": 0.563,
-          "w": 0.719,
-          "h": 0.083
-        }
-      ],
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "d9b52c2e9",
-      "comparado_em": "2026-12-24T17:58:46"
+      "status": "ok",
+      "sha": "40dc14450",
+      "comparado_em": "2026-12-24T18:04:37"
     },
     {
       "arquivo": "web-meta-nutricional-outro-adulto-large.png",
@@ -51523,26 +51514,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/MetaNutricional/MetaNutricional.dc.html",
       "prototipo_img": "proto-MetaNutricional-outroAdulto-large-light-web.png",
       "diff_img": "diff-web-meta-nutricional-outro-adulto-large.png",
-      "ssim": 0.9101,
-      "layout": 0.9548,
-      "cor": 0.9962,
-      "conteudo": 0.2492,
-      "aderencia": 0.9408,
+      "ssim": 0.9612,
+      "layout": 0.9895,
+      "cor": 0.9956,
+      "conteudo": 0.2083,
+      "aderencia": 0.9766,
       "deslocamento": 0,
-      "regioes": [
-        {
-          "tipo": "a mais",
-          "area": 0.0319,
-          "x": 0.356,
-          "y": 0.48,
-          "w": 0.511,
-          "h": 0.071
-        }
-      ],
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "d9b52c2e9",
-      "comparado_em": "2026-12-24T17:58:47"
+      "status": "ok",
+      "sha": "40dc14450",
+      "comparado_em": "2026-12-24T18:04:39"
     },
     {
       "arquivo": "web-meta-nutricional-outro-adulto-medium.png",
@@ -51555,26 +51537,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/MetaNutricional/MetaNutricional.dc.html",
       "prototipo_img": "proto-MetaNutricional-outroAdulto-medium-light-web.png",
       "diff_img": "diff-web-meta-nutricional-outro-adulto-medium.png",
-      "ssim": 0.9249,
-      "layout": 0.9488,
-      "cor": 0.9961,
-      "conteudo": 0.407,
-      "aderencia": 0.9463,
+      "ssim": 0.994,
+      "layout": 1,
+      "cor": 0.9953,
+      "conteudo": 0.3284,
+      "aderencia": 0.996,
       "deslocamento": 0,
-      "regioes": [
-        {
-          "tipo": "a mais",
-          "area": 0.0634,
-          "x": 0.142,
-          "y": 0.532,
-          "w": 0.831,
-          "h": 0.086
-        }
-      ],
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "d9b52c2e9",
-      "comparado_em": "2026-12-24T17:58:49"
+      "status": "ok",
+      "sha": "40dc14450",
+      "comparado_em": "2026-12-24T18:04:40"
     },
     {
       "arquivo": "web-meta-nutricional-percentual-compact.png",
@@ -51589,15 +51562,15 @@
       "diff_img": "diff-web-meta-nutricional-percentual-compact.png",
       "ssim": 0.999,
       "layout": 1,
-      "cor": 0.9969,
-      "conteudo": 0.6813,
+      "cor": 0.9971,
+      "conteudo": 0.6809,
       "aderencia": 0.9989,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "9344db5a6",
-      "comparado_em": "2026-12-20T14:02:32"
+      "sha": "6fafc81a6",
+      "comparado_em": "2026-12-24T18:01:29"
     },
     {
       "arquivo": "web-meta-nutricional-percentual-expanded.png",
@@ -51613,14 +51586,14 @@
       "ssim": 0.9959,
       "layout": 1,
       "cor": 0.9974,
-      "conteudo": 0.3745,
-      "aderencia": 0.9975,
+      "conteudo": 0.3746,
+      "aderencia": 0.9974,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "9344db5a6",
-      "comparado_em": "2026-12-20T14:02:33"
+      "sha": "6fafc81a6",
+      "comparado_em": "2026-12-24T18:01:30"
     },
     {
       "arquivo": "web-meta-nutricional-percentual-large.png",
@@ -51633,17 +51606,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/MetaNutricional/MetaNutricional.dc.html",
       "prototipo_img": "proto-MetaNutricional-percentual-large-light-web.png",
       "diff_img": "diff-web-meta-nutricional-percentual-large.png",
-      "ssim": 0.97,
+      "ssim": 0.9701,
       "layout": 0.992,
-      "cor": 0.9971,
-      "conteudo": 0.2729,
-      "aderencia": 0.982,
+      "cor": 0.997,
+      "conteudo": 0.2731,
+      "aderencia": 0.9821,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "9344db5a6",
-      "comparado_em": "2026-12-20T14:02:34"
+      "sha": "6fafc81a6",
+      "comparado_em": "2026-12-24T18:01:32"
     },
     {
       "arquivo": "web-meta-nutricional-percentual-medium.png",
@@ -51658,15 +51631,15 @@
       "diff_img": "diff-web-meta-nutricional-percentual-medium.png",
       "ssim": 0.9955,
       "layout": 1,
-      "cor": 0.9971,
-      "conteudo": 0.4844,
+      "cor": 0.9972,
+      "conteudo": 0.4839,
       "aderencia": 0.9972,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "9344db5a6",
-      "comparado_em": "2026-12-20T14:02:35"
+      "sha": "6fafc81a6",
+      "comparado_em": "2026-12-24T18:01:33"
     },
     {
       "arquivo": "web-meta-nutricional-remover-compact.png",
@@ -51679,17 +51652,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/MetaNutricional/MetaNutricional.dc.html",
       "prototipo_img": "proto-MetaNutricional-remover-compact-light-web.png",
       "diff_img": "diff-web-meta-nutricional-remover-compact.png",
-      "ssim": 0.8869,
-      "layout": 0.9857,
-      "cor": 0.9623,
-      "conteudo": 0.6401,
-      "aderencia": 0.9316,
+      "ssim": 0.9258,
+      "layout": 0.9928,
+      "cor": 0.9805,
+      "conteudo": 0.6387,
+      "aderencia": 0.9568,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "9344db5a6",
-      "comparado_em": "2026-12-20T14:02:37"
+      "status": "ok",
+      "sha": "40dc14450",
+      "comparado_em": "2026-12-24T18:08:16"
     },
     {
       "arquivo": "web-meta-nutricional-remover-expanded.png",
@@ -51702,17 +51675,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/MetaNutricional/MetaNutricional.dc.html",
       "prototipo_img": "proto-MetaNutricional-remover-expanded-light-web.png",
       "diff_img": "diff-web-meta-nutricional-remover-expanded.png",
-      "ssim": 0.9504,
-      "layout": 0.9866,
-      "cor": 0.988,
-      "conteudo": 0.315,
-      "aderencia": 0.9688,
+      "ssim": 0.9704,
+      "layout": 0.9981,
+      "cor": 0.9963,
+      "conteudo": 0.3155,
+      "aderencia": 0.9839,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "9344db5a6",
-      "comparado_em": "2026-12-20T14:02:38"
+      "sha": "40dc14450",
+      "comparado_em": "2026-12-24T18:08:18"
     },
     {
       "arquivo": "web-meta-nutricional-remover-large.png",
@@ -51725,17 +51698,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/MetaNutricional/MetaNutricional.dc.html",
       "prototipo_img": "proto-MetaNutricional-remover-large-light-web.png",
       "diff_img": "diff-web-meta-nutricional-remover-large.png",
-      "ssim": 0.9498,
-      "layout": 0.9919,
-      "cor": 0.9692,
-      "conteudo": 0.2526,
-      "aderencia": 0.9663,
+      "ssim": 0.9627,
+      "layout": 0.9941,
+      "cor": 0.9669,
+      "conteudo": 0.2528,
+      "aderencia": 0.973,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "9344db5a6",
-      "comparado_em": "2026-12-20T14:02:39"
+      "sha": "40dc14450",
+      "comparado_em": "2026-12-24T18:08:19"
     },
     {
       "arquivo": "web-meta-nutricional-remover-medium.png",
@@ -51748,17 +51721,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/MetaNutricional/MetaNutricional.dc.html",
       "prototipo_img": "proto-MetaNutricional-remover-medium-light-web.png",
       "diff_img": "diff-web-meta-nutricional-remover-medium.png",
-      "ssim": 0.924,
-      "layout": 0.9952,
-      "cor": 0.9855,
-      "conteudo": 0.4508,
-      "aderencia": 0.9577,
+      "ssim": 0.9706,
+      "layout": 0.998,
+      "cor": 0.9979,
+      "conteudo": 0.4449,
+      "aderencia": 0.9843,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "9344db5a6",
-      "comparado_em": "2026-12-20T14:02:40"
+      "sha": "40dc14450",
+      "comparado_em": "2026-12-24T18:08:21"
     },
     {
       "arquivo": "web-meta-nutricional-sem-compact.png",
@@ -51773,15 +51746,15 @@
       "diff_img": "diff-web-meta-nutricional-sem-compact.png",
       "ssim": 0.9997,
       "layout": 1,
-      "cor": 0.9997,
+      "cor": 0.9999,
       "conteudo": 0.35,
       "aderencia": 0.9998,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "9344db5a6",
-      "comparado_em": "2026-12-20T14:02:41"
+      "sha": "6fafc81a6",
+      "comparado_em": "2026-12-24T18:01:34"
     },
     {
       "arquivo": "web-meta-nutricional-sem-expanded.png",
@@ -51796,15 +51769,15 @@
       "diff_img": "diff-web-meta-nutricional-sem-expanded.png",
       "ssim": 0.9932,
       "layout": 1,
-      "cor": 0.9983,
-      "conteudo": 0.1973,
+      "cor": 0.9984,
+      "conteudo": 0.1971,
       "aderencia": 0.9963,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "9344db5a6",
-      "comparado_em": "2026-12-20T14:02:43"
+      "sha": "6fafc81a6",
+      "comparado_em": "2026-12-24T18:01:36"
     },
     {
       "arquivo": "web-meta-nutricional-sem-large.png",
@@ -51817,17 +51790,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/MetaNutricional/MetaNutricional.dc.html",
       "prototipo_img": "proto-MetaNutricional-sem-large-light-web.png",
       "diff_img": "diff-web-meta-nutricional-sem-large.png",
-      "ssim": 0.9508,
+      "ssim": 0.9509,
       "layout": 0.9865,
-      "cor": 0.9974,
+      "cor": 0.9973,
       "conteudo": 0.1637,
-      "aderencia": 0.9708,
+      "aderencia": 0.9709,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "9344db5a6",
-      "comparado_em": "2026-12-20T14:02:44"
+      "sha": "6fafc81a6",
+      "comparado_em": "2026-12-24T18:01:37"
     },
     {
       "arquivo": "web-meta-nutricional-sem-medium.png",
@@ -51842,15 +51815,15 @@
       "diff_img": "diff-web-meta-nutricional-sem-medium.png",
       "ssim": 0.9926,
       "layout": 1,
-      "cor": 0.9981,
+      "cor": 0.998,
       "conteudo": 0.255,
       "aderencia": 0.9959,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "9344db5a6",
-      "comparado_em": "2026-12-20T14:02:45"
+      "sha": "6fafc81a6",
+      "comparado_em": "2026-12-24T18:01:38"
     },
     {
       "arquivo": "web-meta-nutricional-sugerida-compact.png",
@@ -51865,15 +51838,15 @@
       "diff_img": "diff-web-meta-nutricional-sugerida-compact.png",
       "ssim": 0.9978,
       "layout": 1,
-      "cor": 0.9962,
+      "cor": 0.996,
       "conteudo": 0.7797,
       "aderencia": 0.9981,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "9344db5a6",
-      "comparado_em": "2026-12-20T14:02:46"
+      "sha": "40dc14450",
+      "comparado_em": "2026-12-24T18:04:47"
     },
     {
       "arquivo": "web-meta-nutricional-sugerida-expanded.png",
@@ -51886,17 +51859,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/MetaNutricional/MetaNutricional.dc.html",
       "prototipo_img": "proto-MetaNutricional-sugerida-expanded-light-web.png",
       "diff_img": "diff-web-meta-nutricional-sugerida-expanded.png",
-      "ssim": 0.9957,
+      "ssim": 0.9956,
       "layout": 1,
       "cor": 0.9973,
-      "conteudo": 0.485,
+      "conteudo": 0.4864,
       "aderencia": 0.9973,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "9344db5a6",
-      "comparado_em": "2026-12-20T14:02:47"
+      "sha": "40dc14450",
+      "comparado_em": "2026-12-24T18:04:48"
     },
     {
       "arquivo": "web-meta-nutricional-sugerida-large.png",
@@ -51909,17 +51882,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/MetaNutricional/MetaNutricional.dc.html",
       "prototipo_img": "proto-MetaNutricional-sugerida-large-light-web.png",
       "diff_img": "diff-web-meta-nutricional-sugerida-large.png",
-      "ssim": 0.9624,
+      "ssim": 0.9622,
       "layout": 0.9945,
-      "cor": 0.9974,
-      "conteudo": 0.3989,
-      "aderencia": 0.979,
+      "cor": 0.9972,
+      "conteudo": 0.3987,
+      "aderencia": 0.9789,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "9344db5a6",
-      "comparado_em": "2026-12-20T14:02:48"
+      "sha": "40dc14450",
+      "comparado_em": "2026-12-24T18:04:50"
     },
     {
       "arquivo": "web-meta-nutricional-sugerida-medium.png",
@@ -51932,17 +51905,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/MetaNutricional/MetaNutricional.dc.html",
       "prototipo_img": "proto-MetaNutricional-sugerida-medium-light-web.png",
       "diff_img": "diff-web-meta-nutricional-sugerida-medium.png",
-      "ssim": 0.9744,
+      "ssim": 0.9743,
       "layout": 1,
       "cor": 0.9972,
-      "conteudo": 0.6392,
+      "conteudo": 0.639,
       "aderencia": 0.9866,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "9344db5a6",
-      "comparado_em": "2026-12-20T14:02:50"
+      "sha": "40dc14450",
+      "comparado_em": "2026-12-24T18:04:51"
     },
     {
       "arquivo": "web-meta-nutricional-ver-compact.png",
@@ -51964,8 +51937,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "d9b52c2e9",
-      "comparado_em": "2026-12-24T17:58:50"
+      "sha": "6fafc81a6",
+      "comparado_em": "2026-12-24T18:01:45"
     },
     {
       "arquivo": "web-meta-nutricional-ver-expanded.png",
@@ -51987,8 +51960,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "d9b52c2e9",
-      "comparado_em": "2026-12-24T17:58:51"
+      "sha": "6fafc81a6",
+      "comparado_em": "2026-12-24T18:01:46"
     },
     {
       "arquivo": "web-meta-nutricional-ver-large.png",
@@ -52010,8 +51983,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "d9b52c2e9",
-      "comparado_em": "2026-12-24T17:58:53"
+      "sha": "6fafc81a6",
+      "comparado_em": "2026-12-24T18:01:48"
     },
     {
       "arquivo": "web-meta-nutricional-ver-medium.png",
@@ -52033,8 +52006,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "d9b52c2e9",
-      "comparado_em": "2026-12-24T17:58:54"
+      "sha": "6fafc81a6",
+      "comparado_em": "2026-12-24T18:01:49"
     },
     {
       "arquivo": "web-receitas-acoes-compact.png",

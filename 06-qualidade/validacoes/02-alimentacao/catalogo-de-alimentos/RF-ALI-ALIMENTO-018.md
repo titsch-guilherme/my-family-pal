@@ -62,7 +62,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C02 Aparece na busca do diário | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-alimento-018.test.ts` | Local (Vitest) | E1 | passou |
 | C03 Entra no cardápio no café da manhã e nos lanches | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-018.test.ts` | Local (Vitest) | E1 | passou |
 | C03 Entra no cardápio no café da manhã e nos lanches | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-018.test.tsx` | Local (Vitest) | E1 | passou |
-| C04 Entra no cardápio como alimento do dia a dia | ali, web |  |  |  |  |  |
+| C04 Entra no cardápio como alimento do dia a dia | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-018.test.ts` | Local (Vitest) | E3 | passou |
+| C04 Entra no cardápio como alimento do dia a dia | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-018.test.tsx` | Local (Vitest) | E3 | passou |
 | C05 Ingrediente editado | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-018.test.ts` | Local (Vitest) | E1 | passou |
 | C06 Sem ingredientes | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-018.test.tsx` | Local (Vitest) | E1 | passou |
 | C02 Aparece na busca do diário | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-018.test.tsx` | Local (Vitest) | E2 | passou |
@@ -77,6 +78,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|
 | E1 | 2026-12-24 | `ba1877191` | Local (Vitest) | passou | branch claude/project-thread-2eoqjc (PR do alimento composto, serviço e web); anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 | E2 | 2026-12-24 | `3b638c1f4` | Local (Vitest) | passou | branch claude/project-thread-2eoqjc (PR do alimento composto, serviço e web); anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
+| E3 | 2026-12-24 | `40dc14450` | Local (Vitest) | passou | branch claude/project-thread-2eoqjc (PR dos alimentos do dia a dia, serviço e web); anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 
 ## 3. RNF verificados junto
 
@@ -100,4 +102,4 @@ Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a últ
 
 ## 6. Desvios e observações
 
-Serviço, contratos e web. O C04 (alimentos do dia a dia) espera o `RF-ALI-MACRO-013` (DEC-1671). Escolhas de desenho na DEC-1670. Android e iOS entram nos PRs de cada plataforma; a jornada E2E do web, depois do deploy em dev (DEC-673).
+Serviço, contratos e web. O C04 (alimentos do dia a dia) entrou com o `RF-ALI-MACRO-013` (DEC-1671, encerrada). Escolhas de desenho na DEC-1670. Android e iOS entram nos PRs de cada plataforma; a jornada E2E do web, depois do deploy em dev (DEC-673).

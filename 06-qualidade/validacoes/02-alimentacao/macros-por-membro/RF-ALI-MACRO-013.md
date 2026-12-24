@@ -1,0 +1,98 @@
+---
+id: VAL-RF-ALI-MACRO-013
+status: rascunho
+deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/macros-por-membro/historias-de-usuario]
+afeta: []
+rf: RF-ALI-MACRO-013
+status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
+atualizado: 2026-12-24
+---
+
+# Validação — RF-ALI-MACRO-013 Alimentos do dia a dia, descontados da meta no cardápio
+
+Requisito: [RF-ALI-MACRO-013](../../../../01-requisitos-funcionais/02-alimentacao/capacidades/macros-por-membro/historias-de-usuario/README.md#rf-ali-macro-013--alimentos-do-dia-a-dia-descontados-da-meta-no-cardápio) · capacidade `macros-por-membro` · matriz: [RF-ALI-MACRO-013](../../../rastreabilidade/README.md).
+Formato e regras: [`06-qualidade/validacoes`](../../README.md).
+
+## 0. Base validada
+
+Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que esta validação cobre e a execução que o validou. `—` = ainda não validado. Se um artefato muda, o registro fica **a revalidar** (ver [Revisitar após mudança](../../README.md#revisitar-a-validação-quando-algo-muda)).
+
+| Tipo | Artefato | Hash | Validado por |
+|---|---|---|---|
+| RF | `RF-ALI-MACRO-013` | `fac98c7cbbbd82e7` | E1 |
+| Cenário | `Marcar um alimento do dia a dia` | `5e120257897b7e70` | E1 |
+| Cenário | `O cardápio desconta da meta` | `97eeee3993bc5da4` | E1 |
+| Cenário | `Membro sem meta` | `df02706a8bf83b93` | E1 |
+| Cenário | `Tirar um alimento` | `ec61796a94d2b46f` | E1 |
+| RN | `RN-ALI-MACRO-017` | `1d6330e1f998bad1` | E1 |
+| Contrato | `codigo/contratos/nutrition/commands/ApproveWeeklyMenu.v1.json` | `5dd29ca38f080cbc` | E1 |
+| Contrato | `codigo/contratos/nutrition/events/DailyFoodSet.v1.json` | `9bd5580a0b257c24` | E1 |
+| Contrato | `codigo/contratos/nutrition/commands/GenerateWeeklyMenu.v1.json` | `ef9f23e8cffd8809` | E1 |
+| Contrato | `codigo/contratos/nutrition/queries/GetMemberMacroTargets.v1.json` | `05ea85b3ae71f519` | E1 |
+| Contrato | `codigo/contratos/nutrition/commands/SetDailyFood.v1.json` | `733470abd7f8741e` | E1 |
+| Contrato | `codigo/contratos/nutrition/commands/UpdateMenuMeal.v1.json` | `ea8f890840e3caf9` | E1 |
+| Tela | `alimentacao/MetaNutricional` | `f803fac3208f455d` | E1 |
+| Componente | `ActionDock` | `d67f7589857e9fd0` | E1 |
+| Componente | `Avatar` | `6401c9f0d21fa338` | E1 |
+| Componente | `Banner` | `ccded58ba9b878c6` | E1 |
+| Componente | `Button` | `14619664fcc3d575` | E1 |
+| Componente | `Checkbox` | `ea5728feccf3b51b` | E1 |
+| Componente | `Chip` | `7b4bc821aeb40fc0` | E1 |
+| Componente | `EmptyState` | `e81b481a75b072a7` | E1 |
+| Componente | `Field` | `d52ff7b13a7cc200` | E1 |
+| Componente | `IconButton` | `9f61e15a74322502` | E1 |
+| Componente | `ListItem` | `e28783b7588ad6d2` | E1 |
+| Componente | `MacroSplit` | `86205948271f3231` | E1 |
+| Componente | `NavigationRail` | `6018bfc482d1154d` | E1 |
+| Componente | `SegmentedControl` | `7abe6fd2d73d2460` | E1 |
+| Componente | `TabBar` | `09a5d97222cbf08e` | E1 |
+| Componente | `TopBar` | `b587f4f3dccd38b7` | E1 |
+
+## 1. Critérios de aceite → testes
+
+Um critério por cenário Gherkin da história, com o título exato. `Teste` = caminho em `codigo/` (o teste cita o `RF-ALI-MACRO-013` no nome ou na anotação) ou `N/A — motivo`. `Execução` e `Resultado` = a execução mais recente que cobre o critério.
+
+| Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
+|---|---|---|---|---|---|---|
+| C01 Marcar um alimento do dia a dia | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-macro-013.test.ts` | Local (Vitest) | E1 | passou |
+| C01 Marcar um alimento do dia a dia | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-macro-013.test.ts` | Local (Vitest) | E1 | passou |
+| C01 Marcar um alimento do dia a dia | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-macro-013.test.tsx` | Local (Vitest) | E1 | passou |
+| C02 O cardápio desconta da meta | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-macro-013.test.ts` | Local (Vitest) | E1 | passou |
+| C02 O cardápio desconta da meta | web | N/A | N/A — quem calcula as porções e a cobertura é o serviço; o web só mostra o que ele devolve | — | — | — |
+| C03 Membro sem meta | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-macro-013.test.ts` | Local (Vitest) | E1 | passou |
+| C03 Membro sem meta | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-macro-013.test.tsx` | Local (Vitest) | E1 | passou |
+| C04 Tirar um alimento | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-macro-013.test.ts` | Local (Vitest) | E1 | passou |
+| C04 Tirar um alimento | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-macro-013.test.ts` | Local (Vitest) | E1 | passou |
+| C04 Tirar um alimento | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-macro-013.test.tsx` | Local (Vitest) | E1 | passou |
+
+## 2. Execuções
+
+`Onde`: `CI <workflow>`, `Local <dispositivo/perfil>`, `dev` ou `prod`. `Registro e evidência`: link do run da CI ou do PR com os anexos (ADR-0036 §7). Execuções antigas ficam; a nova entra embaixo.
+
+| Execução | Data | SHA | Onde | Resultado | Registro e evidência |
+|---|---|---|---|---|---|
+| E1 | 2026-12-24 | `40dc14450` | Local (Vitest) | passou | branch claude/project-thread-2eoqjc (PR dos alimentos do dia a dia, serviço e web); anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
+
+## 3. RNF verificados junto
+
+| RNF | Como foi verificado | Execução | Resultado |
+|---|---|---|---|
+
+## 4. Revalidações
+
+Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação inicial).
+
+| Rodada | Data | Artefatos alterados | Critérios reexecutados | Sem impacto (motivo) | Execução |
+|---|---|---|---|---|---|
+| V1 | 2026-12-24 | validação inicial | C01, C02, C03, C04 | — | E1 |
+
+## 5. Critérios retirados
+
+Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a última prova.
+
+| Critério retirado | Retirado em | Rodada | Última execução | Resultado |
+|---|---|---|---|---|
+
+## 6. Desvios e observações
+
+Serviço, contratos e web. Escolhas de desenho na DEC-1673. A meta de outro adulto não mostra a linha, como no protótipo (DIV-1673). Android e iOS entram nos PRs de cada plataforma; a jornada E2E do web, depois do deploy em dev (DEC-673).

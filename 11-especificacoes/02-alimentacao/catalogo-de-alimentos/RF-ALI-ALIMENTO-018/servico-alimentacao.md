@@ -1,6 +1,6 @@
 ---
 id: ESP-RF-ALI-ALIMENTO-018-servico-alimentacao
-status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: Fazer os itens da alimentação da lista
 rf: RF-ALI-ALIMENTO-018
@@ -106,3 +106,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-24 | base alterada | Contrato `codigo/contratos/nutrition/commands/CreateCompositeFood.v1.json` (novo); Contrato `codigo/contratos/nutrition/commands/UpdateCompositeFood.v1.json` (novo); Contrato `codigo/contratos/nutrition/queries/GetFood.v1.json` (novo) |
 | 2026-12-24 | status a fazer → em implementação | Fazer os itens da alimentação da lista |
 | 2026-12-24 | base alterada; status em implementação → a atualizar | Contrato `codigo/contratos/nutrition/queries/GetFood.v1.json` (03cf7f9e→2a65da75) |
+| 2026-12-24 | status a atualizar → implementada |  |
