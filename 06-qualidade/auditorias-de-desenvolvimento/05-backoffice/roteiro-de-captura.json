@@ -259,7 +259,17 @@
         "web"
       ],
       "web": {
-        "rota": "sign-in?state=primeiroAcesso",
+        "rota": "",
+        "passos": [
+          {
+            "sessao": {
+              "mfp.fake.operator-access": "no-passkey"
+            }
+          },
+          {
+            "ir": "/"
+          }
+        ],
         "tamanhos": [
           "expanded",
           "large"

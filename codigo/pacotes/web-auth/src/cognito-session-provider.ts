@@ -60,6 +60,7 @@ interface PendingLogin {
   readonly verifier: string;
   readonly state: string;
   readonly returnTo: string;
+  readonly addPasskey?: true;
 }
 
 interface TokenResponse {
@@ -203,6 +204,26 @@ export function createCognitoSessionProvider(options: CognitoSessionProviderOpti
     }
   };
 
+  const signIn = async (signInOptions?: SignInOptions): Promise<void> => {
+    const pkce = await createPkcePair();
+    const pending: PendingLogin = { verifier: pkce.verifier, state: generateState(), returnTo: signInOptions?.returnTo ?? '/', ...(signInOptions?.addPasskey ? { addPasskey: true } : {}) };
+    storage.setItem(PENDING_KEY, JSON.stringify(pending));
+    navigate(
+      buildAuthorizeUrl({
+        authority: options.domain,
+        clientId: options.clientId,
+        redirectUri: options.redirectUri,
+        scopes: options.scopes,
+        state: pending.state,
+        codeChallenge: pkce.challenge,
+        ...(options.identityProvider ? { identityProvider: options.identityProvider } : {}),
+        ...(signInOptions?.reauthenticate ? { prompt: 'login' as const } : {}),
+        ...(signInOptions?.loginHint ? { loginHint: signInOptions.loginHint } : {}),
+        ...(signInOptions?.addPasskey ? { addPasskey: true } : {}),
+      }),
+    );
+  };
+
   return {
     getSnapshot: store.getSnapshot,
     subscribe: store.subscribe,
@@ -227,25 +248,7 @@ export function createCognitoSessionProvider(options: CognitoSessionProviderOpti
       return refreshing;
     },
 
-    async signIn(signInOptions?: SignInOptions) {
-      const pkce = await createPkcePair();
-      const pending: PendingLogin = { verifier: pkce.verifier, state: generateState(), returnTo: signInOptions?.returnTo ?? '/' };
-      storage.setItem(PENDING_KEY, JSON.stringify(pending));
-      navigate(
-        buildAuthorizeUrl({
-          authority: options.domain,
-          clientId: options.clientId,
-          redirectUri: options.redirectUri,
-          scopes: options.scopes,
-          state: pending.state,
-          codeChallenge: pkce.challenge,
-          ...(options.identityProvider ? { identityProvider: options.identityProvider } : {}),
-          ...(signInOptions?.reauthenticate ? { prompt: 'login' as const } : {}),
-          ...(signInOptions?.loginHint ? { loginHint: signInOptions.loginHint } : {}),
-          ...(signInOptions?.addPasskey ? { addPasskey: true } : {}),
-        }),
-      );
-    },
+    signIn,
 
     async handleRedirectCallback(url: string) {
       const params = new URL(url).searchParams;
@@ -253,6 +256,16 @@ export function createCognitoSessionProvider(options: CognitoSessionProviderOpti
       storage.removeItem(PENDING_KEY);
       const pending = raw ? (JSON.parse(raw) as PendingLogin) : null;
       if (params.get('error')) throw new AuthError('idp-error', `Login recusado: ${params.get('error')}`);
+      // Who already had a session at Cognito registers the passkey and comes back without a code. Without the cookie of
+      // the handler the tokens were lost on the way: the live session at Cognito gives new ones, with nothing to type.
+      if (pending?.addPasskey && !params.has('code')) {
+        if (!(await refresh())) {
+          await signIn({ returnTo: pending.returnTo });
+          // The page is leaving: what waits for the callback must not move it somewhere else.
+          return new Promise(() => {});
+        }
+        return { returnTo: pending.returnTo };
+      }
       if (!pending || params.get('state') !== pending.state) throw new AuthError('state-mismatch', 'invalid state in the callback');
       const code = params.get('code');
       if (!code) throw new AuthError('missing-code', 'callback without code');
