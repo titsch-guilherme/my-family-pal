@@ -1,0 +1,97 @@
+---
+id: VAL-RF-IA-TREINO-005
+status: rascunho
+deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/acompanhamento-de-treino/historias-de-usuario]
+afeta: [servico-saude, api-agente, app-android, app-ios, web-app]
+rf: RF-IA-TREINO-005
+status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
+atualizado: 2026-12-24
+---
+
+# Validação — RF-IA-TREINO-005 Tirar dúvida do exercício
+
+Requisito: [RF-IA-TREINO-005](../../../../01-requisitos-funcionais/04-assistente-ia/capacidades/acompanhamento-de-treino/historias-de-usuario/README.md#rf-ia-treino-005--tirar-dúvida-do-exercício) · capacidade `acompanhamento-de-treino` · matriz: [RF-IA-TREINO-005](../../../rastreabilidade/README.md).
+Formato e regras: [`06-qualidade/validacoes`](../../README.md).
+
+## 0. Base validada
+
+Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que esta validação cobre e a execução que o validou. `—` = ainda não validado. Se um artefato muda, o registro fica **a revalidar** (ver [Revisitar após mudança](../../README.md#revisitar-a-validação-quando-algo-muda)).
+
+| Tipo | Artefato | Hash | Validado por |
+|---|---|---|---|
+| RF | `RF-IA-TREINO-005` | `7e7647003757e686` | — |
+| Cenário | `Como fazer` | `f3f9da7930258913` | — |
+| Cenário | `Pergunta livre` | `e474d9cd77ffe738` | — |
+| Cenário | `Sem informação na biblioteca` | `214a8958f557afc9` | — |
+| Cenário | `Dor durante o treino` | `33c5cd647b8603de` | — |
+| Cenário | `Carga sugerida` | `38c1729cbf6d75f6` | — |
+| RN | `RN-IA-TREINO-009` | `f97dc8b2c898f21f` | — |
+| RN | `RN-IA-TREINO-010` | `17d49f5e36d1a331` | — |
+| Contrato | `codigo/contratos/agent/queries/GetConversation.v1.json` | `6081e6d66b13e00f` | — |
+| Contrato | `codigo/contratos/agent/commands/SendMessage.v1.json` | `e8af92d60ec628d3` | — |
+| Tela | `assistente-ia/Assistente` | `cb461d7686b9d5fb` | — |
+| Componente | `Avatar` | `6401c9f0d21fa338` | — |
+| Componente | `Badge` | `ee6d5a9ea892e214` | — |
+| Componente | `Banner` | `ccded58ba9b878c6` | — |
+| Componente | `Button` | `14619664fcc3d575` | — |
+| Componente | `ChatBubble` | `67acb76a2d00f116` | — |
+| Componente | `Checkbox` | `ea5728feccf3b51b` | — |
+| Componente | `Chip` | `7b4bc821aeb40fc0` | — |
+| Componente | `Composer` | `87b07821f778a31d` | — |
+| Componente | `ConfirmCard` | `ea39d622ca63897c` | — |
+| Componente | `EmptyState` | `e81b481a75b072a7` | — |
+| Componente | `IconButton` | `9f61e15a74322502` | — |
+| Componente | `NavigationRail` | `6018bfc482d1154d` | — |
+| Componente | `ProposalCard` | `13e998fd1685dcf7` | — |
+| Componente | `RestTimer` | `863e1849bde4e57a` | — |
+| Componente | `StatGroup` | `cc5cce7564c42049` | — |
+| Componente | `StepProgress` | `31f512198ce7e7a4` | — |
+| Componente | `TabBar` | `09a5d97222cbf08e` | — |
+| Componente | `TopBar` | `b587f4f3dccd38b7` | — |
+| Componente | `ViewCard` | `afaced133da0ed21` | — |
+| Componente | `WorkoutCoach` | `9185ee181e1e1f1e` | — |
+
+## 1. Critérios de aceite → testes
+
+Um critério por cenário Gherkin da história, com o título exato. `Teste` = caminho em `codigo/` (o teste cita o `RF-IA-TREINO-005` no nome ou na anotação) ou `N/A — motivo`. `Execução` e `Resultado` = a execução mais recente que cobre o critério.
+
+| Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
+|---|---|---|---|---|---|---|
+| C01 Como fazer | sau, agente | — | N/A — a história só pede teste nos apps | — | — | — |
+| C01 Como fazer | and, ios, web |  |  |  |  |  |
+| C02 Pergunta livre | sau, agente, and, ios, web | — | N/A — comportamento do modelo, observado em uso (ADR-0053) | — | — | — |
+| C03 Sem informação na biblioteca | sau, agente, and, ios, web | — | N/A — comportamento do modelo, observado em uso (ADR-0053) | — | — | — |
+| C04 Dor durante o treino | sau, agente, and, ios, web | — | N/A — comportamento do modelo, observado em uso (ADR-0053) | — | — | — |
+| C05 Carga sugerida | sau, agente | unitário | `codigo/servicos/api-agente/tests/conversations/workout.test.ts` | Local (Vitest) | E1 | passou |
+| C05 Carga sugerida | and, ios, web | — | N/A — comportamento do modelo, observado em uso (ADR-0053) | — | — | — |
+
+## 2. Execuções
+
+`Onde`: `CI <workflow>`, `Local <dispositivo/perfil>`, `dev` ou `prod`. `Registro e evidência`: link do run da CI ou do PR com os anexos (ADR-0036 §7). Execuções antigas ficam; a nova entra embaixo.
+
+| Execução | Data | SHA | Onde | Resultado | Registro e evidência |
+|---|---|---|---|---|---|
+| E1 | 2026-12-24 | `f6665a10` | Local Linux (nuvem): Vitest do `api-agente` com o `servico-saude` real em memória | passou | branch `claude/assistente-treino-andamento` |
+
+## 3. RNF verificados junto
+
+| RNF | Como foi verificado | Execução | Resultado |
+|---|---|---|---|
+
+## 4. Revalidações
+
+Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação inicial).
+
+| Rodada | Data | Artefatos alterados | Critérios reexecutados | Sem impacto (motivo) | Execução |
+|---|---|---|---|---|---|
+
+## 5. Critérios retirados
+
+Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a última prova.
+
+| Critério retirado | Retirado em | Rodada | Última execução | Resultado |
+|---|---|---|---|---|
+
+## 6. Desvios e observações
+
+Nenhum.

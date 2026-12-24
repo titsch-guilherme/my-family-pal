@@ -21,16 +21,18 @@ Node 26.14.0, TypeScript 7.0.2 e **Fastify 5.12.8**, arquitetura hexagonal ([ADR
 
 | Contrato | Situação |
 |---|---|
-| `QRY-GetAssistantStart` | Pronto. Foto e sessão de treino entram com os RFs delas |
-| `CMD-SendMessage`, `CMD-StopResponse` | Prontos para texto e sugestões, com as consultas e as ações listadas abaixo. Foto, resposta por opções e modo treino entram com os RFs deles |
+| `QRY-GetAssistantStart` | Pronto. Foto entra com o RF dela. A sessão de treino não vem daqui: o app a lê do serviço de saúde (DEC-1532) |
+| `CMD-SendMessage`, `CMD-StopResponse` | Prontos para texto e sugestões, com as consultas e as ações listadas abaixo. Com `sessionContext`, responde em modo treino. Foto e resposta por opções entram com os RFs delas |
 | `CMD-ResolvePendingAction` | Pronto para confirmações, de uma ação ou de uma lista. Propostas entram com os RFs delas |
-| `CMD-UndoAssistantAction` | Pronto para o registro de progresso e o "comi o planejado", por 10 minutos. O que desfaz fica no registro da ação, com só o id do que foi criado, e o serviço dono decide com a permissão do momento |
+| `CMD-UndoAssistantAction` | Pronto para o registro de progresso, o "comi o planejado" e a série registrada, por 10 minutos. O que desfaz fica no registro da ação, com só o id do que foi criado, e o serviço dono decide com a permissão do momento |
 | `QRY-ListConversations`, `QRY-GetConversation`, `CMD-DeleteConversation`, `CMD-DeleteAllConversations` | Prontos |
 | Demais contratos de `codigo/contratos/agent` | A fazer |
 
 Ações: `COMMANDS`, em `scripts/generate-tools.ts`, diz quais commands o assistente usa. Cada um tem o seu cartão em `adapters/outbound/tools`: `confirmations.ts` (o que muda, antes do toque) ou `results.ts` (o que mudou, quando o contrato não pede confirmação). Um command sem cartão impede o serviço de subir. Hoje há as ações da família, a exclusão de alimento, receita e treino, os registros de progresso (criar, corrigir e excluir) e, no diário, "comi o planejado", alterar e excluir; as outras entram com os RFs dos módulos delas.
 
 O que o cartão mostra vem sempre dos serviços, nunca do modelo. Para achar o registro que o modelo citou, a ferramenta pede dados que não vão no command (`LOOKUP_PARAMS`: de quem é, qual medida, qual dia). Sem `memberId`, a ação é da pessoa que conversa. O valor de saúde aparece só no cartão: o registro de ações guarda o `record` do cartão, sem ele (`RN-IA-LIMITES-015`).
+
+**Treino em andamento** (`workout-session.ts`, `RF-IA-TREINO-*`): começar, registrar uma série, desfazer, concluir e descartar. Onde a sessão vive decide o que sai (ADR-0065): no web, os commands do serviço de saúde; nos aparelhos, um `session_action` que o app aplica. O `sessionContext` do pedido diz qual sessão está na tela e em que revisão. Se ela mudou, nada é gravado e a resposta traz o aviso `assistant.workout.stale`. Cada pedido registra no máximo uma série. Os parâmetros que o modelo vê (`WORKOUT_PARAMS`) são próprios, porque os commands pedem ids que ele não conhece. O aviso de dor (`domain/pain.ts`) vem de uma lista de palavras, como o de emergência. O `sessionContext` nunca vai para o log.
 
 Uma lista de alterações conta como uma chamada no limite de 8 do ADR-0063: ela vira um cartão só, e sem isso o lote de até 20 da `RN-IA-LIMITES-013` nunca caberia num pedido.
 

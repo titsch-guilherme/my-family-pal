@@ -1,6 +1,6 @@
 ---
 id: ESP-RF-IA-TREINO-005-api-agente
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-IA-TREINO-005
@@ -8,7 +8,7 @@ componente: api-agente
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/acompanhamento-de-treino/historias-de-usuario, 10-revisoes-de-requisitos/04-assistente-ia]
 afeta: [api-agente]
 base: b2276d6554e3ede5
-atualizado: 2026-12-14
+atualizado: 2026-12-24
 ---
 
 # RF-IA-TREINO-005 · api-agente — Tirar dúvida do exercício
@@ -116,3 +116,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 |---|---|---|
 | 2026-12-13 | criada | gerada a partir do RF aprovado |
 | 2026-12-14 | base alterada | Contrato `codigo/contratos/agent/commands/SendMessage.v1.json` (2a13c608→e8af92d6); Contrato `codigo/contratos/agent/queries/GetConversation.v1.json` (70963a04→6081e6d6) |
+| 2026-12-24 | status a fazer → em implementação |  |
