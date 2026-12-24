@@ -1,8 +1,8 @@
 {
   "modulo": "02-alimentacao",
   "titulo": "02-alimentacao",
-  "gerado_em": "2026-12-24T18:43:15",
-  "sha": "adfc19b2e",
+  "gerado_em": "2026-12-24T18:47:09",
+  "sha": "b2734f5e7",
   "rfs": [
     {
       "id": "RF-ALI-ALIMENTO-001",
@@ -10767,16 +10767,12 @@
           "evidencia": "branch `claude/project-thread-2eoqjc` (PR dos alimentos do dia a dia): protótipo da r23; módulo `foods` do web-app; opções de \"Como informar os valores\" em duas linhas (DEC-1675); capturas do web refeitas"
         }
       ],
-      "a_revalidar": [
-        "web-app"
-      ],
+      "a_revalidar": null,
       "base_adiada": {},
       "adiamentos": [],
       "criterios_adiados": {},
       "erros_registro": [],
-      "avisos_registro": [
-        "a revalidar: Tela `alimentacao/Alimentos` 91b890bb→cab9c0f0 → critérios C01, C02, C03, C04, C05, C06"
-      ],
+      "avisos_registro": [],
       "testes": {
         "servico-alimentacao": [
           {
@@ -11029,7 +11025,7 @@
               "nivel": "unidade",
               "teste": "`codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-018.test.tsx`",
               "onde": "Local (Vitest)",
-              "execucao": "E1",
+              "execucao": "E4",
               "resultado": "passou"
             }
           ],
@@ -11064,7 +11060,7 @@
               "nivel": "unidade",
               "teste": "`codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-018.test.tsx`",
               "onde": "Local (Vitest)",
-              "execucao": "E2",
+              "execucao": "E4",
               "resultado": "passou"
             }
           ],
@@ -11094,7 +11090,7 @@
               "nivel": "unidade",
               "teste": "`codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-018.test.tsx`",
               "onde": "Local (Vitest)",
-              "execucao": "E1",
+              "execucao": "E4",
               "resultado": "passou"
             }
           ],
@@ -11129,7 +11125,7 @@
               "nivel": "unidade",
               "teste": "`codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-018.test.tsx`",
               "onde": "Local (Vitest)",
-              "execucao": "E3",
+              "execucao": "E4",
               "resultado": "passou"
             }
           ],
@@ -11180,7 +11176,7 @@
               "nivel": "unidade",
               "teste": "`codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-018.test.tsx`",
               "onde": "Local (Vitest)",
-              "execucao": "E1",
+              "execucao": "E4",
               "resultado": "passou"
             },
             {
@@ -11217,8 +11213,8 @@
         {
           "chave": "registro",
           "rotulo": "Registro de validação consistente (`validacao.py verificar`)",
-          "status": "aviso",
-          "detalhe": "a revalidar: Tela `alimentacao/Alimentos` 91b890bb→cab9c0f0 → critérios C01, C02, C03, C04, C05, C06"
+          "status": "ok",
+          "detalhe": "sem erros"
         },
         {
           "chave": "criterios",
@@ -11235,8 +11231,8 @@
         {
           "chave": "base",
           "rotulo": "Base validada fechada e sem mudança depois (sem ⚠ revalidar)",
-          "status": "falha",
-          "detalhe": "a revalidar: Tela `alimentacao/Alimentos` 91b890bb→cab9c0f0"
+          "status": "ok",
+          "detalhe": "fechada"
         },
         {
           "chave": "execucao",
@@ -11814,17 +11810,12 @@
           "evidencia": "branch `claude/project-thread-2eoqjc` (PR dos alimentos do dia a dia): protótipo da r23; módulos `foods` e `menu` do web-app; opções de \"Como informar os valores\" em duas linhas (DEC-1675); capturas do web refeitas"
         }
       ],
-      "a_revalidar": [
-        "app-android",
-        "web-app"
-      ],
+      "a_revalidar": null,
       "base_adiada": {},
       "adiamentos": [],
       "criterios_adiados": {},
       "erros_registro": [],
-      "avisos_registro": [
-        "a revalidar: Tela `alimentacao/Alimentos` 91b890bb→cab9c0f0 → critérios C01, C02, C03, C04, C05"
-      ],
+      "avisos_registro": [],
       "testes": {
         "servico-alimentacao": [
           {
@@ -12212,7 +12203,7 @@
               "nivel": "unidade",
               "teste": "`codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-019.test.tsx`",
               "onde": "Local (Vitest)",
-              "execucao": "E9",
+              "execucao": "E10",
               "resultado": "passou"
             },
             {
@@ -12284,7 +12275,7 @@
               "nivel": "unidade",
               "teste": "`codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-019.test.tsx`",
               "onde": "Local (Vitest)",
-              "execucao": "E9",
+              "execucao": "E10",
               "resultado": "passou"
             },
             {
@@ -12344,7 +12335,7 @@
               "nivel": "unidade",
               "teste": "`codigo/apps/web-app/modules/menu/tests/rf-ali-alimento-019.test.tsx`",
               "onde": "Local (Vitest)",
-              "execucao": "E9",
+              "execucao": "E10",
               "resultado": "passou"
             },
             {
@@ -12353,7 +12344,7 @@
               "nivel": "unidade",
               "teste": "`codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-019.test.tsx`",
               "onde": "Local (Vitest)",
-              "execucao": "E9",
+              "execucao": "E10",
               "resultado": "passou"
             },
             {
@@ -12438,7 +12429,7 @@
               "nivel": "unidade",
               "teste": "`codigo/apps/web-app/modules/menu/tests/rf-ali-alimento-019.test.tsx`",
               "onde": "Local (Vitest)",
-              "execucao": "E9",
+              "execucao": "E10",
               "resultado": "passou"
             },
             {
@@ -12474,8 +12465,8 @@
         {
           "chave": "registro",
           "rotulo": "Registro de validação consistente (`validacao.py verificar`)",
-          "status": "aviso",
-          "detalhe": "a revalidar: Tela `alimentacao/Alimentos` 91b890bb→cab9c0f0 → critérios C01, C02, C03, C04, C05"
+          "status": "ok",
+          "detalhe": "sem erros"
         },
         {
           "chave": "criterios",
@@ -12492,8 +12483,8 @@
         {
           "chave": "base",
           "rotulo": "Base validada fechada e sem mudança depois (sem ⚠ revalidar)",
-          "status": "falha",
-          "detalhe": "a revalidar: Tela `alimentacao/Alimentos` 91b890bb→cab9c0f0"
+          "status": "ok",
+          "detalhe": "fechada"
         },
         {
           "chave": "execucao",
@@ -25419,16 +25410,12 @@
           "evidencia": "branch `claude/project-thread-2eoqjc` (PR dos alimentos do dia a dia): protótipo da r23; módulo `foods` do web-app; linha nas metas de outro adulto e na sugerida antiga (DEC-1674); capturas do web refeitas"
         }
       ],
-      "a_revalidar": [
-        "web-app"
-      ],
+      "a_revalidar": null,
       "base_adiada": {},
       "adiamentos": [],
       "criterios_adiados": {},
       "erros_registro": [],
-      "avisos_registro": [
-        "a revalidar: Tela `alimentacao/MetaNutricional` f803fac3→8159be00 → critérios C01, C02, C03, C04"
-      ],
+      "avisos_registro": [],
       "testes": {
         "servico-alimentacao": [
           {
@@ -25644,7 +25631,7 @@
               "nivel": "unidade",
               "teste": "`codigo/apps/web-app/modules/foods/tests/rf-ali-macro-013.test.tsx`",
               "onde": "Local (Vitest)",
-              "execucao": "E1",
+              "execucao": "E2",
               "resultado": "passou"
             }
           ],
@@ -25709,7 +25696,7 @@
               "nivel": "unidade",
               "teste": "`codigo/apps/web-app/modules/foods/tests/rf-ali-macro-013.test.tsx`",
               "onde": "Local (Vitest)",
-              "execucao": "E1",
+              "execucao": "E2",
               "resultado": "passou"
             }
           ],
@@ -25748,7 +25735,7 @@
               "nivel": "unidade",
               "teste": "`codigo/apps/web-app/modules/foods/tests/rf-ali-macro-013.test.tsx`",
               "onde": "Local (Vitest)",
-              "execucao": "E1",
+              "execucao": "E2",
               "resultado": "passou"
             }
           ],
@@ -25776,8 +25763,8 @@
         {
           "chave": "registro",
           "rotulo": "Registro de validação consistente (`validacao.py verificar`)",
-          "status": "aviso",
-          "detalhe": "a revalidar: Tela `alimentacao/MetaNutricional` f803fac3→8159be00 → critérios C01, C02, C03, C04"
+          "status": "ok",
+          "detalhe": "sem erros"
         },
         {
           "chave": "criterios",
@@ -25794,8 +25781,8 @@
         {
           "chave": "base",
           "rotulo": "Base validada fechada e sem mudança depois (sem ⚠ revalidar)",
-          "status": "falha",
-          "detalhe": "a revalidar: Tela `alimentacao/MetaNutricional` f803fac3→8159be00"
+          "status": "ok",
+          "detalhe": "fechada"
         },
         {
           "chave": "execucao",
@@ -57616,8 +57603,8 @@
       },
       "registro": {
         "rotulo": "Registro de validação consistente (`validacao.py verificar`)",
-        "ok": 79,
-        "aviso": 3,
+        "ok": 82,
+        "aviso": 0,
         "falha": 4,
         "na": 0,
         "adiado": 0
@@ -57640,9 +57627,9 @@
       },
       "base": {
         "rotulo": "Base validada fechada e sem mudança depois (sem ⚠ revalidar)",
-        "ok": 7,
+        "ok": 10,
         "aviso": 72,
-        "falha": 3,
+        "falha": 0,
         "na": 4,
         "adiado": 0
       },
@@ -152117,7 +152104,7 @@
       "id": "02/catalogo-de-alimentos",
       "completos": 0,
       "total": 19,
-      "faltam": 1459
+      "faltam": 1453
     },
     {
       "id": "02/catalogo-de-receitas",
@@ -152129,7 +152116,7 @@
       "id": "02/macros-por-membro",
       "completos": 0,
       "total": 13,
-      "faltam": 545
+      "faltam": 542
     },
     {
       "id": "02/preferencias-e-restricoes",

@@ -17,41 +17,41 @@ Formato e regras: [`06-qualidade/validacoes`](../../README.md).
 
 Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que esta validação cobre e a execução que o validou. `—` = ainda não validado. Se um artefato muda, o registro fica **a revalidar** (ver [Revisitar após mudança](../../README.md#revisitar-a-validação-quando-algo-muda)).
 
-| Tipo | Artefato | Hash | Validado por | Falta revalidar |
-|---|---|---|---|---|
-| RF | `RF-ALI-ALIMENTO-019` | `7a39304f3999c02c` | E1 | — |
-| Cenário | `Marcar as refeições de um alimento da família` | `775885051b3d0ba2` | E1 | — |
-| Cenário | `Marcar um alimento do catálogo base` | `d5f1fddf65fbbe87` | E1 | — |
-| Cenário | `O cardápio usa o alimento nas refeições marcadas` | `77713d42fcb41164` | E1 | — |
-| Cenário | `Alimento sem refeição marcada` | `146cd15397e2252b` | E1 | — |
-| Cenário | `Alimento com restrição de um membro` | `cc4871622a09ce8a` | E1 | — |
-| Contrato | `codigo/contratos/nutrition/events/FoodMenuMealsSet.v1.json` | `4cf71f34ab8b6466` | E1 | — |
-| Contrato | `codigo/contratos/nutrition/commands/GenerateWeeklyMenu.v1.json` | `ef9f23e8cffd8809` | E1 | — |
-| Contrato | `codigo/contratos/nutrition/queries/GetFood.v1.json` | `2a65da7501bfdfc5` | E9 | — |
-| Contrato | `codigo/contratos/nutrition/queries/GetFoodDiary.v1.json` | `f958d6b7b83b8491` | E1 | — |
-| Contrato | `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` | `02a8cf1e7fd041b5` | E4 | — |
-| Contrato | `codigo/contratos/nutrition/commands/SetFoodMenuMeals.v1.json` | `12a70637b792fabd` | E1 | — |
-| Tela | `alimentacao/Alimentos` | `cab9c0f0cf3031b3` | E10 | and |
-| Componente | `ActionDock` | `d67f7589857e9fd0` | E1 | — |
-| Componente | `Badge` | `ee6d5a9ea892e214` | E1 | — |
-| Componente | `Banner` | `ccded58ba9b878c6` | E1 | — |
-| Componente | `Button` | `14619664fcc3d575` | E1 | — |
-| Componente | `Checkbox` | `ea5728feccf3b51b` | E1 | — |
-| Componente | `Chip` | `7b4bc821aeb40fc0` | E1 | — |
-| Componente | `EmptyState` | `e81b481a75b072a7` | E1 | — |
-| Componente | `Fab` | `721c3d9673ee8979` | E1 | — |
-| Componente | `Field` | `d52ff7b13a7cc200` | E1 | — |
-| Componente | `FoodItem` | `5f00a26c7b5ea326` | E1 | — |
-| Componente | `IconButton` | `9f61e15a74322502` | E1 | — |
-| Componente | `ListItem` | `e28783b7588ad6d2` | E1 | — |
-| Componente | `MacroSplit` | `86205948271f3231` | E1 | — |
-| Componente | `NavigationRail` | `6018bfc482d1154d` | E1 | — |
-| Componente | `NutritionFacts` | `6f65d6a0fe9b0872` | E1 | — |
-| Componente | `SegmentedControl` | `7abe6fd2d73d2460` | E1 | — |
-| Componente | `Sheet` | `3bc0c698c67722db` | E1 | — |
-| Componente | `Snackbar` | `4043294fb5739ed8` | E3 | — |
-| Componente | `TabBar` | `09a5d97222cbf08e` | E1 | — |
-| Componente | `TopBar` | `b587f4f3dccd38b7` | E1 | — |
+| Tipo | Artefato | Hash | Validado por |
+|---|---|---|---|
+| RF | `RF-ALI-ALIMENTO-019` | `7a39304f3999c02c` | E1 |
+| Cenário | `Marcar as refeições de um alimento da família` | `775885051b3d0ba2` | E1 |
+| Cenário | `Marcar um alimento do catálogo base` | `d5f1fddf65fbbe87` | E1 |
+| Cenário | `O cardápio usa o alimento nas refeições marcadas` | `77713d42fcb41164` | E1 |
+| Cenário | `Alimento sem refeição marcada` | `146cd15397e2252b` | E1 |
+| Cenário | `Alimento com restrição de um membro` | `cc4871622a09ce8a` | E1 |
+| Contrato | `codigo/contratos/nutrition/events/FoodMenuMealsSet.v1.json` | `4cf71f34ab8b6466` | E1 |
+| Contrato | `codigo/contratos/nutrition/commands/GenerateWeeklyMenu.v1.json` | `ef9f23e8cffd8809` | E1 |
+| Contrato | `codigo/contratos/nutrition/queries/GetFood.v1.json` | `2a65da7501bfdfc5` | E9 |
+| Contrato | `codigo/contratos/nutrition/queries/GetFoodDiary.v1.json` | `f958d6b7b83b8491` | E1 |
+| Contrato | `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` | `02a8cf1e7fd041b5` | E4 |
+| Contrato | `codigo/contratos/nutrition/commands/SetFoodMenuMeals.v1.json` | `12a70637b792fabd` | E1 |
+| Tela | `alimentacao/Alimentos` | `cab9c0f0cf3031b3` | E8 |
+| Componente | `ActionDock` | `d67f7589857e9fd0` | E1 |
+| Componente | `Badge` | `ee6d5a9ea892e214` | E1 |
+| Componente | `Banner` | `ccded58ba9b878c6` | E1 |
+| Componente | `Button` | `14619664fcc3d575` | E1 |
+| Componente | `Checkbox` | `ea5728feccf3b51b` | E1 |
+| Componente | `Chip` | `7b4bc821aeb40fc0` | E1 |
+| Componente | `EmptyState` | `e81b481a75b072a7` | E1 |
+| Componente | `Fab` | `721c3d9673ee8979` | E1 |
+| Componente | `Field` | `d52ff7b13a7cc200` | E1 |
+| Componente | `FoodItem` | `5f00a26c7b5ea326` | E1 |
+| Componente | `IconButton` | `9f61e15a74322502` | E1 |
+| Componente | `ListItem` | `e28783b7588ad6d2` | E1 |
+| Componente | `MacroSplit` | `86205948271f3231` | E1 |
+| Componente | `NavigationRail` | `6018bfc482d1154d` | E1 |
+| Componente | `NutritionFacts` | `6f65d6a0fe9b0872` | E1 |
+| Componente | `SegmentedControl` | `7abe6fd2d73d2460` | E1 |
+| Componente | `Sheet` | `3bc0c698c67722db` | E1 |
+| Componente | `Snackbar` | `4043294fb5739ed8` | E3 |
+| Componente | `TabBar` | `09a5d97222cbf08e` | E1 |
+| Componente | `TopBar` | `b587f4f3dccd38b7` | E1 |
 
 ## 1. Critérios de aceite → testes
 
@@ -116,6 +116,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V6 | 2026-12-24 | só ali, web: Contrato `codigo/contratos/nutrition/queries/GetFood.v1.json` 17c9e4ec→2a65da75 | C01, C02, C03, C04, C05 | — | E9 |
 | V7 | 2026-12-24 | só and: Contrato `codigo/contratos/nutrition/queries/GetFood.v1.json` falta em and | — | C01: o QRY-GetFood ganhou só o campo opcional composition, que o Android ainda não lê (o leitor ignora campos desconhecidos); C02: o QRY-GetFood ganhou só o campo opcional composition, que o Android ainda não lê (o leitor ignora campos desconhecidos); C03: o QRY-GetFood ganhou só o campo opcional composition, que o Android ainda não lê (o leitor ignora campos desconhecidos); C04: o QRY-GetFood ganhou só o campo opcional composition, que o Android ainda não lê (o leitor ignora campos desconhecidos); C05: o QRY-GetFood ganhou só o campo opcional composition, que o Android ainda não lê (o leitor ignora campos desconhecidos) | E9 |
 | V8 | 2026-12-24 | só web: Tela `alimentacao/Alimentos` 91b890bb→cab9c0f0 | C01, C02, C03, C04, C05 | — | E10 |
+| V9 | 2026-12-24 | só and: Tela `alimentacao/Alimentos` falta em and | — | C01: a tela mudou só na quebra de linha de "Como informar os valores", no cadastro (DEC-1675), marcar refeições não passa por ela; C02: a tela mudou só na quebra de linha de "Como informar os valores", no cadastro (DEC-1675), marcar refeições não passa por ela; C03: a tela mudou só na quebra de linha de "Como informar os valores", no cadastro (DEC-1675), marcar refeições não passa por ela; C04: a tela mudou só na quebra de linha de "Como informar os valores", no cadastro (DEC-1675), marcar refeições não passa por ela; C05: a tela mudou só na quebra de linha de "Como informar os valores", no cadastro (DEC-1675), marcar refeições não passa por ela | E8 |
 
 ## 5. Critérios retirados
 
