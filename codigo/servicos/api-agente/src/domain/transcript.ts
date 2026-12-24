@@ -16,6 +16,11 @@ const cardText = (part: MessagePart, interrupted: boolean): string | undefined =
       const changes = (details as ReadonlyArray<{ labelKey: string; value: string }>).filter(({ labelKey }) => labelKey === 'assistant.confirm.label.change').map(({ value }) => value);
       return JSON.stringify({ action: titleKey, ...(titleParams as object | undefined), ...(changes.length > 0 ? { changes } : {}), state: interrupted && state === 'confirmed' ? 'unknown' : state });
     }
+    // Whole: an adjustment is another proposal, made from this one.
+    case 'proposal': {
+      const { kind, title, subtitle, target, items, state } = part;
+      return JSON.stringify({ proposal: kind, title, ...(subtitle ? { subtitle } : {}), ...(target ? { for: (target as { displayName: string }).displayName } : {}), items, state: interrupted && state === 'saved' ? 'unknown' : state });
+    }
     case 'result_card':
       return JSON.stringify({ done: part.title, ...(part.meta ? { what: part.meta } : {}), ...((part.undo as { state: string } | undefined)?.state === 'done' ? { undone: true } : {}) });
     case 'notice':

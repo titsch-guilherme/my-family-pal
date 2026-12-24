@@ -127,7 +127,7 @@ const { allergens, diets, restrictions } = artifact<Readonly<Record<'allergens' 
 const { categories } = artifact<{ readonly categories: Ids }>('catalogo-de-categorias-de-alimentos');
 const { nutrients } = artifact<{ readonly nutrients: ReadonlyArray<{ readonly id: string; readonly unit: string; readonly core: boolean }> }>('catalogo-de-nutrientes');
 
-const FOOD_VALUES = 'As the person or the label says: never estimated (RN-IA-REGISTRO-001).';
+const FOOD_VALUES = 'As the person or the label says: never estimated.';
 
 /** Said better than in the contract, with the ids of the catalogs that it only mentions. */
 const NARROWED: Readonly<Record<string, object>> = {
@@ -156,6 +156,45 @@ const EXPLICIT_PARAMS: Readonly<Record<string, Readonly<Record<string, object>>>
   SetDietaryRestrictions: {
     diet: { enum: [...idsOf(diets), null], description: 'The whole set is replaced: repeat the current diet when it does not change; null for none.' },
     restrictions: { type: 'array', items: { enum: idsOf(restrictions) }, uniqueItems: true, description: 'The whole set is replaced: look up the current ones and repeat those that stay.' },
+  },
+};
+
+/** What the model writes of a proposal: the command, without what the system finds or calculates (ADR-0054 §1). */
+const PROPOSALS: Readonly<Record<string, { readonly tool: string; readonly description: string; readonly params: (params: Schema) => Schema }>> = {
+  LogFood: {
+    tool: 'propose_meal_log',
+    description:
+      'Shows a card with a meal the person says they ate, for them to review and log. The app calculates the calories and macros. Search each item first, family before base; use one that matches or ask which one. For "I ate what was planned", use log_planned_meal. To adjust a proposal, call it again with the whole meal.',
+    params: ({ properties: { memberId = {}, date = {}, meal = {}, items = {} } }) => {
+      const { kind: _kind, quickName, quick, foodId, recipeId, measureId, quantity } = (items.items as Schema).properties;
+      const { required: _all, ...macros } = quick as Readonly<Record<string, unknown>>;
+      const { kcal: _kcal, ...others } = (quick as unknown as Schema).properties;
+      return {
+        properties: {
+          memberId,
+          date: { ...date, description: 'Local day, today or before. Leave out for today.' },
+          meal: { ...meal, description: 'Leave out when the person does not say it and it was today.' },
+          items: {
+            ...items,
+            items: {
+              type: 'object',
+              additionalProperties: false,
+              properties: {
+                kind: { enum: ['food', 'recipe', 'quick', 'not_found'], description: 'quick: only calories, when the person says how many. not_found: no match in the catalogs; tell the person they can give its calories or leave it out.' },
+                foodId,
+                recipeId,
+                measureId: { ...measureId, description: 'gram or milliliter, or a measure that get_food lists. Leave out for the default measure.' },
+                quantity: { ...quantity, maximum: 9999, description: 'How many of the measure, or servings of a recipe. Leave out when the person does not say an amount.' },
+                name: { ...quickName, description: 'Only of quick and not_found: what the person called it.' },
+                quick: { ...macros, required: ['kcal'], properties: { kcal: { type: 'integer', minimum: 1, maximum: 5000 }, ...others }, description: FOOD_VALUES },
+              },
+              required: ['kind'],
+            },
+          },
+        },
+        required: ['items'],
+      };
+    },
   },
 };
 
@@ -219,6 +258,22 @@ const toolsOf = (service: string, kind: 'query' | 'command', contract: Omit<Cont
   });
 };
 
+const proposalOf = (service: string, contract: CommandContract) => {
+  const { tool, description, params } = PROPOSALS[contract.title] as (typeof PROPOSALS)[string];
+  const { properties, required = [] } = params(contract);
+  return {
+    name: tool,
+    service,
+    kind: 'proposal',
+    operation: contract.title,
+    description,
+    adultsOnly: adultsOnly(contract['x-contract'].authorization),
+    systemParams: ['familyId'],
+    defaultsToSelf: true,
+    inputSchema: { type: 'object', additionalProperties: false, properties: { ...properties, memberId: { ...properties.memberId, description: 'Target member. Leave out for the person of the chat.' } }, required },
+  };
+};
+
 const contractsIn = <T>(folder: string): T[] =>
   readdirSync(new URL(folder, CONTRACTS))
     .filter((file) => file.endsWith('.json'))
@@ -232,6 +287,9 @@ export const generate = (): string => {
     ...contractsIn<CommandContract>(`${service}/commands/`)
       .filter((contract) => contract['x-assistant']?.exposed && COMMANDS.has(contract.title))
       .flatMap((contract) => toolsOf(service, 'command', contract, contract)),
+    ...contractsIn<CommandContract>(`${service}/commands/`)
+      .filter((contract) => contract.title in PROPOSALS)
+      .map((contract) => proposalOf(service, contract)),
   ]).toSorted((a, b) => (a.name < b.name ? -1 : 1));
   const body = JSON.stringify(tools, null, 2);
   const version = createHash('sha256').update(body).digest('hex').slice(0, 12);

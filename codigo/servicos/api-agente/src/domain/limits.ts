@@ -26,7 +26,7 @@ export const TURN_LIMIT_RANGES: Readonly<Record<keyof TurnLimits, readonly [min:
 };
 
 /** Why a request was cut: the `limit` field of the `turn.limited` event. */
-export type TurnLimit = keyof TurnLimits | 'repeatedCall' | 'invalidCall';
+export type TurnLimit = keyof TurnLimits | 'repeatedCall' | 'invalidCall' | 'proposalCorrections';
 
 /** US dollars per million tokens, which is the same number in millionths of a dollar per token. */
 export interface ModelPrices {

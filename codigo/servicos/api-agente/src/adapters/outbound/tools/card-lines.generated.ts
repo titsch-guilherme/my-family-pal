@@ -24,6 +24,14 @@ export const TEXTS = {
       "Você continua na família como Membro. Só um administrador pode devolver o papel a você."
     ]
   },
+  "addFood.quickCalories": {
+    "en-US": [
+      "Quick calories"
+    ],
+    "pt-BR": [
+      "Calorias rápidas"
+    ]
+  },
   "adult.demoteSelfTitle": {
     "en-US": [
       "Stop being an admin?"
@@ -760,6 +768,22 @@ export const TEXTS = {
       "Modo de preparo"
     ]
   },
+  "progress.today": {
+    "en-US": [
+      "Today, {date}"
+    ],
+    "pt-BR": [
+      "Hoje, {date}"
+    ]
+  },
+  "recipes.logToDiary": {
+    "en-US": [
+      "Log to diary"
+    ],
+    "pt-BR": [
+      "Registrar no diário"
+    ]
+  },
   "recipes.macroLine": {
     "en-US": [
       "P {protein} g · C {carbs} g · F {fat} g"
@@ -1270,36 +1294,52 @@ export const FOOD_KINDS: Readonly<Record<string, { readonly 'en-US': string; rea
   }
 };
 
-export const UNIVERSAL_PORTIONS: Readonly<Record<string, { readonly 'en-US': string; readonly 'pt-BR': string }>> = {
+export const UNIVERSAL_PORTIONS: Readonly<Record<string, { readonly unit: string; readonly baseAmount: number; readonly 'en-US': string; readonly 'pt-BR': string }>> = {
   "gram": {
+    "unit": "g",
+    "baseAmount": 1,
     "en-US": "Grams",
     "pt-BR": "Gramas"
   },
   "milliliter": {
+    "unit": "mL",
+    "baseAmount": 1,
     "en-US": "Milliliters",
     "pt-BR": "Mililitros"
   },
   "ounce": {
+    "unit": "g",
+    "baseAmount": 28.3495,
     "en-US": "Ounce",
     "pt-BR": "Onça"
   },
   "pound": {
+    "unit": "g",
+    "baseAmount": 453.592,
     "en-US": "Pound",
     "pt-BR": "Libra"
   },
   "teaspoon": {
+    "unit": "mL",
+    "baseAmount": 5,
     "en-US": "Teaspoon",
     "pt-BR": "Colher de chá"
   },
   "tablespoon": {
+    "unit": "mL",
+    "baseAmount": 15,
     "en-US": "Tablespoon",
     "pt-BR": "Colher de sopa"
   },
   "fluid-ounce": {
+    "unit": "mL",
+    "baseAmount": 29.5735,
     "en-US": "Fluid ounce",
     "pt-BR": "Onça fluida"
   },
   "cup": {
+    "unit": "mL",
+    "baseAmount": 240,
     "en-US": "Cup",
     "pt-BR": "Xícara"
   }

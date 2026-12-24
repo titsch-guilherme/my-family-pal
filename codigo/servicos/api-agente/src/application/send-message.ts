@@ -3,7 +3,7 @@ import { ConflictError, ForbiddenError, NotFoundError, ValidationError } from '@
 import { AnswerText } from '../domain/answer-text.ts';
 import { previewOf, retentionCutoff, titleOf, type Message, type MessagePart } from '../domain/conversation.ts';
 import { costOf, monthOf, type ModelPrices, type TurnLimits } from '../domain/limits.ts';
-import { CONFIRMATION_MS, confirmationCard, currentCards, summaryOf, type PendingAction } from '../domain/pending-action.ts';
+import { CONFIRMATION_MS, PROPOSAL_MS, confirmationCard, currentCards, proposalCard, summaryOf, type PendingAction } from '../domain/pending-action.ts';
 import { EMERGENCY_NOTICE, citesEmergency } from '../domain/emergency.ts';
 import { localDate } from '../domain/local-date.ts';
 import { requestText, type MessageRequest } from '../domain/message-request.ts';
@@ -120,13 +120,19 @@ export const sendMessageHandler = (deps: SendMessageDeps) => {
 
   /** The action waiting for the touch, and its card as the last part of the answer. */
   const pendingFrom = ({ member, conversationId, message }: Started, { outcome }: TurnResult): { action: PendingAction; card: MessagePart } | undefined => {
-    if (outcome.state !== 'complete' || !outcome.drafts) return undefined;
-    const { drafts } = outcome;
+    if (outcome.state !== 'complete') return undefined;
+    const { drafts = [], proposal } = outcome;
+    if (drafts.length === 0 && !proposal) return undefined;
     const now = clock.now().getTime();
     const pendingActionId = newId(now);
-    const expiresAt = new Date(now + CONFIRMATION_MS).toISOString();
+    const expiresAt = new Date(now + (proposal ? PROPOSAL_MS : CONFIRMATION_MS)).toISOString();
+    const waiting = { pendingActionId, conversationId, messageId: message.messageId, familyId: member.familyId, actor: { memberId: member.memberId, displayName: member.displayName, role: member.role }, expiresAt, state: 'pending' } as const;
+    if (proposal) {
+      const { step, content, link } = proposal;
+      return { action: { ...waiting, steps: [step], proposal: { kind: content.kind, saveEnabled: content.saveEnabled, link } }, card: proposalCard(pendingActionId, content, expiresAt) };
+    }
     return {
-      action: { pendingActionId, conversationId, messageId: message.messageId, familyId: member.familyId, actor: { memberId: member.memberId, displayName: member.displayName, role: member.role }, steps: drafts.map(({ step }) => step), expiresAt, state: 'pending' },
+      action: { ...waiting, steps: drafts.map(({ step }) => step) },
       card: confirmationCard(pendingActionId, summaryOf(drafts), member.displayName, expiresAt),
     };
   };

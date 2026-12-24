@@ -1,5 +1,5 @@
 import type { MessagePart } from '../domain/conversation.ts';
-import type { ActionDraft, ActionStep, PendingCommand } from '../domain/pending-action.ts';
+import type { ActionDraft, ActionStep, PendingCommand, ProposalDraft } from '../domain/pending-action.ts';
 import type { Locale } from '../domain/message-request.ts';
 import type { ChatRole } from '../domain/suggestions.ts';
 import type { Caller } from './caller.ts';
@@ -13,6 +13,8 @@ export type ToolOutcome =
   | { readonly state: 'done'; readonly card: MessagePart; readonly undo?: PendingCommand }
   /** Nothing was changed: the action waits for the touch of the person. */
   | { readonly state: 'to_confirm'; readonly draft: ActionDraft }
+  /** Nothing was changed: the person reviews it on a card, and saves it or asks for another. */
+  | { readonly state: 'proposed'; readonly proposal: ProposalDraft }
   /** `reason`: why, for the model to explain. */
   | { readonly state: 'denied' | 'rejected' | 'not_found' | 'failed'; readonly reason?: string };
 
@@ -34,8 +36,8 @@ export interface PreparedChange extends Pick<ActionStep, 'line' | 'record' | 'ta
 }
 
 export interface AssistantTool extends ToolSpec {
-  /** `confirmed`: `run` only proposes the change. `direct`: `prepare` makes it, and `run` proposes it, for when it is part of a long list. */
-  readonly change?: 'confirmed' | 'direct';
+  /** `confirmed`: `run` only proposes the change. `proposal`: the same, with content the assistant put together. `direct`: `prepare` makes it, and `run` proposes it, for when it is part of a long list. */
+  readonly change?: 'confirmed' | 'direct' | 'proposal';
   /** Only of a `direct` change. An outcome instead: it cannot be made. */
   prepare?(context: ToolContext, args: Readonly<Record<string, unknown>>): Promise<PreparedChange | ToolOutcome>;
   /** Problems of the arguments against the contract; empty when they conform. */

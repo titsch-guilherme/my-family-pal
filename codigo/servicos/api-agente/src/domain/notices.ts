@@ -7,9 +7,11 @@ export type NoticePart = MessagePart & { readonly type: 'notice'; readonly kind:
 export const NOTICES = {
   failed: { type: 'notice', kind: 'error', messageKey: 'assistant.error.failed', retry: true },
   attempts: { type: 'notice', kind: 'attempts', messageKey: 'assistant.attempts.title', retry: true },
+  proposalAttempts: { type: 'notice', kind: 'attempts', messageKey: 'assistant.attempts.proposal', retry: true },
   permission: { type: 'notice', kind: 'error', messageKey: 'assistant.error.permission' },
   unavailable: { type: 'notice', kind: 'unavailable', messageKey: 'assistant.unavailable.title', retry: true },
   rate: { type: 'notice', kind: 'limit', messageKey: 'assistant.error.rate' },
+  mealNotLogged: { type: 'notice', kind: 'error', messageKey: 'assistant.proposal.logFailed' },
 } as const satisfies Record<string, NoticePart>;
 
 /** One change of a confirmed list that was not made. */

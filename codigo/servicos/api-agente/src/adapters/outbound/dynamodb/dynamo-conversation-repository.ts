@@ -285,8 +285,8 @@ export class DynamoConversationRepository implements ConversationRepository {
     ]);
   }
 
-  async finishAction(userId: string, action: PendingAction, answer: Message): Promise<void> {
-    await this.#writeIf([
+  async finishAction(userId: string, action: PendingAction, answer: Message, updatedAt?: string): Promise<void> {
+    const outcome: NonNullable<TransactWriteCommandInput['TransactItems']> = [
       {
         Put: {
           TableName: this.#tableName,
@@ -298,7 +298,21 @@ export class DynamoConversationRepository implements ConversationRepository {
       },
       // A conversation deleted meanwhile must not get its message back.
       { Put: { TableName: this.#tableName, Item: this.#messageItem(userId, action.conversationId, answer), ConditionExpression: 'attribute_exists(PK)' } },
-    ]);
+    ];
+    if (action.state === 'pending' && updatedAt) {
+      const waitAgain = {
+        Update: {
+          TableName: this.#tableName,
+          Key: { PK: userKey(userId), SK: conversationKey(action.conversationId) },
+          UpdateExpression: 'SET pendingActionId = :action',
+          ConditionExpression: 'updatedAt = :seen',
+          ExpressionAttributeValues: { ':action': action.pendingActionId, ':seen': updatedAt },
+        },
+      };
+      if (await this.#writeIf([...outcome, waitAgain])) return;
+    }
+    // Without the wait, the card shows that another request replaced it.
+    await this.#writeIf(outcome);
   }
 
   /** Only that card: the rest of the message may be changing with the outcome of another action. */

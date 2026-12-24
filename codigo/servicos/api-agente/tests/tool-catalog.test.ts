@@ -47,6 +47,7 @@ describe('tools (ADR-0052 §3)', () => {
       'log_planned_meal',
       'log_workout_session',
       'promote_member_to_admin',
+      'propose_meal_log',
       'record_body_assessment',
       'record_progress',
       'remove_member',

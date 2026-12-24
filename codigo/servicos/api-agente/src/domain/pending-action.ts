@@ -4,6 +4,9 @@ import type { Conversation, Message, MessagePart } from './conversation.ts';
 /** How long a confirmation waits for the touch (RN-IA-LIMITES-007). */
 export const CONFIRMATION_MS = 5 * 60_000;
 
+/** How long a proposal waits (RN-IA-PLANOS-006). */
+export const PROPOSAL_MS = 30 * 60_000;
+
 /** One command of a service, exactly as it goes out after the touch. */
 export interface PendingCommand {
   readonly service: string;
@@ -47,6 +50,33 @@ export interface ActionDraft {
   readonly summary: ConfirmationSummary;
 }
 
+/** Something the assistant put together, for the person to review before it is saved (ADR-0054). Written by the system. */
+export interface ProposalContent {
+  readonly kind: 'workout_plan' | 'meal_log' | 'recipe';
+  readonly title: string;
+  readonly subtitle?: string;
+  readonly target?: ConfirmationSummary['target'];
+  readonly items: ReadonlyArray<{ readonly title: string; readonly detail?: string; readonly flag?: 'default_measure' | 'not_found' | 'no_quantity' | 'restriction'; readonly lines?: readonly string[] }>;
+  readonly total?: string;
+  readonly noticeKey?: string;
+  readonly noticeEmphasis?: boolean;
+  /** `false`: something in it has to be solved first, and a touch saves nothing. */
+  readonly saveEnabled: boolean;
+}
+
+export interface ProposalDraft {
+  /** The exact command of the card. */
+  readonly step: ActionStep;
+  readonly content: ProposalContent;
+  /** Where it is, once saved. */
+  readonly link: SavedLink;
+}
+
+export interface SavedLink {
+  readonly destination: string;
+  readonly entityId?: string;
+}
+
 /** One change has its own card. Several become a list, with the highest level among them (RF-IA-LIMITES-011). */
 export const summaryOf = (drafts: readonly ActionDraft[]): ConfirmationSummary => {
   const [first] = drafts;
@@ -75,6 +105,8 @@ export interface PendingAction {
   /** `confirmed`: the person touched the button and the command is going out; `done` and `failed`: it has an outcome. */
   readonly state: 'pending' | 'cancelled' | 'confirmed' | 'done' | 'failed';
   readonly confirmedAt?: string;
+  /** Only of a proposal. */
+  readonly proposal?: Pick<ProposalContent, 'kind' | 'saveEnabled'> & { readonly link: SavedLink };
 }
 
 export const confirmationCard = (pendingActionId: string, summary: ConfirmationSummary, actor: string, expiresAt: string): MessagePart => ({
@@ -82,6 +114,14 @@ export const confirmationCard = (pendingActionId: string, summary: ConfirmationS
   pendingActionId,
   ...summary,
   actor,
+  state: 'pending',
+  expiresAt,
+});
+
+export const proposalCard = (pendingActionId: string, content: ProposalContent, expiresAt: string): MessagePart => ({
+  type: 'proposal',
+  pendingActionId,
+  ...content,
   state: 'pending',
   expiresAt,
 });
@@ -121,7 +161,7 @@ export const currentCards = ({ messages, pendingActionId }: Pick<Conversation, '
 };
 
 /** The message with the card of this action in another state, and whatever is added after it. */
-export const withCard = (message: Message, pendingActionId: string, state: 'confirmed' | 'cancelled'): Message => ({
+export const withCard = (message: Message, pendingActionId: string, changes: { readonly state: string; readonly link?: SavedLink }): Message => ({
   ...message,
-  parts: message.parts.map((part) => (part.type === 'confirmation' && part.pendingActionId === pendingActionId ? { ...part, state } : part)),
+  parts: message.parts.map((part) => ((part.type === 'confirmation' || part.type === 'proposal') && part.pendingActionId === pendingActionId ? { ...part, ...changes } : part)),
 });

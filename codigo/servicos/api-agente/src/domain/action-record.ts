@@ -23,7 +23,7 @@ export interface ActionRecord {
   readonly targetName?: string;
   /** The change in one line, written by the system. Without it, the action was refused before anyone could say what it was. */
   readonly summary?: string;
-  readonly confirmation: 'none' | 'confirmed';
+  readonly confirmation: 'none' | 'confirmed' | 'proposal';
   readonly level?: ConfirmationSummary['level'];
   readonly confirmedAt?: string;
   /** Missing while it goes out: if it stays so, nobody knows whether it was made. */

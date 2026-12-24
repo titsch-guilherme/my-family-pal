@@ -8,6 +8,7 @@ import type { AssistantTool, CommandSender, ToolCatalog, ToolContext, ToolOutcom
 import { CATALOG_VERSION, TOOL_DEFINITIONS } from './catalog.generated.ts';
 import { CONFIRMATIONS, leaveFamily } from './confirmations.ts';
 import { MAX_VALUE, textOf } from './labels.ts';
+import { PROPOSALS } from './meal-proposal.ts';
 import { isRefusal, reading, type Refusal } from './reads.ts';
 import { RESULTS, resultCard } from './results.ts';
 import type { ServiceClient, ServiceOutcome } from './service-client.ts';
@@ -16,7 +17,8 @@ import type { ServiceClient, ServiceOutcome } from './service-client.ts';
 export interface ToolDefinition {
   readonly name: string;
   readonly service: ServiceSlug;
-  readonly kind: 'query' | 'command';
+  /** `proposal`: only shows what the command would save, for the person to review (ADR-0054). */
+  readonly kind: 'query' | 'command' | 'proposal';
   readonly operation: string;
   readonly description: string;
   /** Level of the contract; `conditional`: its card decides. A command without it is made right away. */
@@ -129,8 +131,24 @@ const direct = (definition: ToolDefinition, services: ServiceClient): Pick<Assis
   };
 };
 
+/** Checked with the services before the person sees it; the touch saves exactly what is on the card (ADR-0054). */
+const proposed = (definition: ToolDefinition, services: ServiceClient): AssistantTool['run'] => {
+  const { name, service, operation } = definition;
+  const describe = PROPOSALS[operation];
+  if (!describe) throw new Error(`${operation} has no proposal card.`);
+  return async (context, given) => {
+    const found = await reading(services, context, (read) => describe(targeted(definition, context, given), context, read));
+    if (isRefusal(found)) return outcomeOf(found);
+    const { content, body, line, link } = found;
+    const { target } = content;
+    const command = { service, name: operation, body: { ...body, ...paramsFor(definition, context) } };
+    return { state: 'proposed', proposal: { step: { tool: name, command, line, level: 'simple', ...(target ? { target } : {}) }, content, link } };
+  };
+};
+
 const behaviorOf = (definition: ToolDefinition, services: ServiceClient): Pick<AssistantTool, 'run' | 'prepare' | 'change'> => {
   if (definition.kind === 'query') return { run: query(definition, services) };
+  if (definition.kind === 'proposal') return { change: 'proposal', run: proposed(definition, services) };
   // `conditional` with a result card: what is there decides whether it needs the touch.
   const mayBeDirect = definition.confirmation === 'conditional' && definition.operation in RESULTS;
   return definition.confirmation && !mayBeDirect ? { change: 'confirmed', run: proposal(definition, services) } : { change: 'direct', ...direct(definition, services) };
