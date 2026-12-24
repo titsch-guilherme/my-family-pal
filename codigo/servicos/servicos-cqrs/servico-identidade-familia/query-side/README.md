@@ -8,19 +8,22 @@ atualizado: 2026-12-08
 
 # query-side (`@mfp/servico-identidade-familia-query`)
 
-Lado de leitura do serviço: as queries de [`codigo/contratos/family/queries`](../../../../contratos/family/README.md) e o projetor. Duas funções Lambda com roles IAM próprias: `query-api` (`main/lambda.ts`, HTTP API; só a tabela `-read`) e `projector` (`main/projector-lambda.ts`, SQS; escreve na `-read` e **lê** a `-write`).
+Lado de leitura do serviço: as queries de [`codigo/contratos/family/queries`](../../../../contratos/family/README.md) e o projetor. Três funções Lambda com roles IAM próprias: `query-api` (`main/lambda.ts`, HTTP API; só a tabela `-read`) e `projector` (`main/projector-lambda.ts`, SQS; escreve na `-read` e **lê** a `-write`) e `admin-query` (`main/admin-lambda.ts`, na API do backoffice; só lê a `-read`).
 
 ```
 src/
 ├── domain/                  views.ts: FamilyView, UserView, InvitePreviewView; quem é responsável; estado do convite
 ├── application/             queries.ts (GetMyContext, GetFamily, ListFamilyMembers, GetMemberProfile,
-│                            ListPendingInvites, GetInvitePreview), projector.ts, page-token.ts
+│                            ListPendingInvites, GetInvitePreview), projector.ts, page-token.ts,
+│                            admin-search.ts e admin-records.ts (busca e fichas do backoffice)
 ├── ports/                   read-model.ts: ReadModelRepository (-read) e WriteModelSource (-write, só leitura)
 ├── adapters/
-│   ├── inbound/http/        routes.ts (schemas dos contratos; GetInvitePreview é a única rota pública)
+│   ├── inbound/http/        routes.ts (schemas dos contratos; GetInvitePreview é a única rota pública);
+│   │                        admin-routes.ts (consultas de gestão)
 │   ├── inbound/sqs/         projector-handler.ts: SQS -> CloudEvent -> projetor; ReportBatchItemFailures
 │   └── outbound/            dynamodb/ (dynamo-read-model.ts, dynamo-write-model-source.ts), memory/
-└── main/                    config.ts, container.ts, app.ts, lambda.ts, projector-lambda.ts, server.ts
+└── main/                    config.ts, container.ts, app.ts, lambda.ts, projector-lambda.ts, server.ts,
+                             admin-app.ts e admin-lambda.ts (app dos operadores)
 ```
 
 ## Projeção
@@ -31,6 +34,7 @@ Os eventos são magros (ids e enums, sem nomes). Para cada evento `mfp.family.*`
 |---|---|---|
 | `FAMILY#<familyId>` | `VIEW` | família com membros, convites (sem token) e `version` |
 | `USER#<userId>` | `VIEW` | conta e família atual |
+| `USER#<userId>` | `ACCESS#<clientId>` | último uso do app em cada cliente, gravado pelo gatilho do Cognito; some com a conta |
 | `PREVIEW#<hash do token>` | `VIEW` | prévia pública do convite, só enquanto aberto |
 
 ## Regras
@@ -41,6 +45,10 @@ Os eventos são magros (ids e enums, sem nomes). Para cada evento `mfp.family.*`
 - `GetInvitePreview` não exige login e responde **igual** para token expirado, usado, cancelado ou inexistente (`RN-IDF-CONVITE-015`); `cache-control: no-store`. O limite de taxa é do WAF.
 - `ListFamilyMembers`: o próprio usuário primeiro, cursor opaco ligado à família.
 - `GetInviteShareLink` decifra o token guardado pelo lado command (ADR-0041): `TOKEN_CIPHER=local` (AES-GCM, só local/test) ou `kms` com `INVITE_TOKEN_KMS_KEY_ID` (AWS; o papel do query side precisa de `kms:Decrypt` na chave).
+
+## Consultas do backoffice
+
+`AdminSearchAccounts`, `AdminGetUser` e `AdminGetFamily` (RF-BKO-VISAO, contratos em `family/admin`) respondem na API de gestão, com o login dos operadores e outra função (ADR-0061). O [`@mfp/admin-kit`](../../../../pacotes/admin-kit/README.md) confere sessão, papel e motivo e escreve a trilha; o termo da busca e o motivo vêm no cabeçalho `x-mfp-admin-params` e nunca entram em log. A busca percorre a tabela inteira (`Scan`), o que serve enquanto há poucas contas. `APP_CLIENTS` diz o tipo de aparelho de cada app client (`android`, `ios`, `web`). Ambiente sem backoffice não tem a função.
 
 ## Configuração e testes
 

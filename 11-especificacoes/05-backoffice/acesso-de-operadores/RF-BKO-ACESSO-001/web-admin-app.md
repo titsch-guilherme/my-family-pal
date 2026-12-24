@@ -58,12 +58,10 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 
 | Tela | Tamanho | Navegação | Painéis | Grade de cartões | ActionDock | Protótipo que vale |
 |---|---|---|---|---|---|---|
-| Entrar | compact | sem navegação | 1 | — | — | o próprio |
-| Entrar | medium | sem navegação | 1 | — | — | o próprio |
-| Entrar | expanded | sem navegação | 1 | — | — | o próprio |
-| Entrar | large | sem navegação | 1 | — | — | o próprio |
-
-- Entrar: a medição é anterior ao protótipo atual (rode `auditoria_dev.py consistencia <modulo>` e gere a spec de novo).
+| Entrar | compact | sem navegação | 1 | 2 colunas | — | o próprio |
+| Entrar | medium | sem navegação | 1 | 2 colunas | — | o próprio |
+| Entrar | expanded | sem navegação | 1 | 2 colunas | — | o próprio |
+| Entrar | large | sem navegação | 1 | 2 colunas | — | o próprio |
 
 **Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
 
