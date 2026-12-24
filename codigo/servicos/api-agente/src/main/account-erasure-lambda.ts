@@ -7,9 +7,9 @@ import { DynamoConversationRepository } from '../adapters/outbound/dynamodb/dyna
 import { DynamoUsageRepository } from '../adapters/outbound/dynamodb/dynamo-usage-repository.ts';
 import { createAccountErasure } from '../application/erase-account.ts';
 
-// Lambda of the account erasure: SQS (rule `mfp.family.UserAccountDeleted.*`) -> table of the assistant.
+// Lambda of the account erasure: SQS (rule `mfp.family.UserAccountDeleted.*`) -> tables of the assistant.
 const vars = await resolveSecretVariables(process.env);
-if (!vars.TABLE_NAME) throw new Error('TABLE_NAME is required by the account erasure.');
+if (!vars.TABLE_NAME || !vars.SHARED_TABLE_NAME) throw new Error('TABLE_NAME and SHARED_TABLE_NAME are required by the account erasure.');
 const env = vars.SERVICE_ENV ?? 'local';
 if (env === 'prod' && !vars.PSEUDONYM_SECRET) throw new Error('PSEUDONYM_SECRET is required in prod.');
 
@@ -24,4 +24,4 @@ const worker = createWorker({
 });
 
 const client = createDocumentClient();
-export const handler = createAccountErasureHandler(createAccountErasure(new DynamoConversationRepository(client, vars.TABLE_NAME), new DynamoUsageRepository(client, vars.TABLE_NAME), new DynamoControlsStore(client, vars.TABLE_NAME)), worker);
+export const handler = createAccountErasureHandler(createAccountErasure(new DynamoConversationRepository(client, vars.TABLE_NAME, vars.SHARED_TABLE_NAME), new DynamoUsageRepository(client, vars.TABLE_NAME), new DynamoControlsStore(client, vars.TABLE_NAME)), worker);

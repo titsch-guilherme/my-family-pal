@@ -157,6 +157,8 @@ const KEYS = [
   'restrictions.explain',
   'restrictions.noDiet',
   'restrictions.title',
+  'role.admin',
+  'role.member',
   'session.seconds',
   'session.startWorkout',
   'targets.editTitle',

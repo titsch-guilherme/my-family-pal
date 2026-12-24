@@ -31,7 +31,7 @@ describe('AgentCore contract (ADR-0007)', () => {
 
 describe('model configuration', () => {
   const model = { MODEL_ID: 'us.anthropic.claude-haiku-5-5', MODEL_PRICES: '1,5,0.1,1.25', GUARDRAIL_ID: 'g', GUARDRAIL_VERSION: '1', AWS_REGION: 'us-east-1' };
-  const aws = { SERVICE_ENV: 'dev', TABLE_NAME: 't', API_BASE_URL: 'https://api.example.com', COGNITO_USER_POOL_ID: 'p', COGNITO_CLIENT_IDS: 'web', ...model };
+  const aws = { SERVICE_ENV: 'dev', TABLE_NAME: 't', SHARED_TABLE_NAME: 's', API_BASE_URL: 'https://api.example.com', COGNITO_USER_POOL_ID: 'p', COGNITO_CLIENT_IDS: 'web', ...model };
 
   it('without a model, the assistant answers nobody', async () => {
     const { app } = await makeApp();
@@ -103,6 +103,7 @@ describe('configuration', () => {
   const aws = {
     SERVICE_ENV: 'dev',
     TABLE_NAME: 'mfp-dev-agente',
+    SHARED_TABLE_NAME: 'mfp-dev-agente-shared',
     API_BASE_URL: 'https://api.example.com',
     COGNITO_USER_POOL_ID: 'us-east-1_abc',
     COGNITO_CLIENT_IDS: 'web, android',
@@ -119,6 +120,7 @@ describe('configuration', () => {
   it.each([
     ['memory store', { STORE: 'memory' }],
     ['no table', { TABLE_NAME: undefined }],
+    ['no table for what is sent to the team', { SHARED_TABLE_NAME: undefined }],
     ['no API origin', { API_BASE_URL: undefined }],
     ['API without TLS', { API_BASE_URL: 'http://api.example.com' }],
     ['no user pool', { COGNITO_USER_POOL_ID: undefined }],

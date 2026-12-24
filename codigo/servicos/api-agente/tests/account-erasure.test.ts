@@ -16,6 +16,7 @@ const own = (user: string): Item[] => [
   { PK: `USER#${user}`, SK: 'SENT#1' },
   { PK: `USER#${user}`, SK: 'ACTION#1', conversationId: 'a' },
   { PK: `USER#${user}`, SK: 'ACTION#2', conversationId: 'gone' },
+  { PK: `USER#${user}`, SK: 'SHARED#1', conversationId: 'gone' },
   { PK: `USER#${user}`, SK: 'USAGE#2026-12-23' },
   { PK: `USER#${user}#CONV#a`, SK: 'MSG#1' },
   { PK: `USER#${user}#CONV#old`, SK: 'MSG#1' },
@@ -27,7 +28,7 @@ const sqs = (...events: object[]) => ({ Records: events.map((detail, i) => ({ me
 
 const setup = () => {
   const table = new FakeTable([...own('g'), audit, ...own('m')]);
-  return { table, handler: createAccountErasureHandler(createAccountErasure(new DynamoConversationRepository(table, 'agente'), new DynamoUsageRepository(table, 'agente'), new DynamoControlsStore(table, 'agente')), worker) };
+  return { table, handler: createAccountErasureHandler(createAccountErasure(new DynamoConversationRepository(table, 'agente', 'agente-shared'), new DynamoUsageRepository(table, 'agente'), new DynamoControlsStore(table, 'agente')), worker) };
 };
 
 describe('a deleted account takes its history of the assistant along (RN-IDF-AUTH-010, RN-IA-CONVERSA-010)', () => {
