@@ -121,7 +121,7 @@ import Testing
         func ownConversations() async throws -> Int? { try await inner.ownConversations() }
     }
 
-    private static let noFamily = HomeContext(displayName: "Guilherme", familyId: nil, memberId: nil, isAdmin: false)
+    private nonisolated static let noFamily = HomeContext(displayName: "Guilherme", familyId: nil, memberId: nil, isAdmin: false)
 
     private func lateHome(_ late: Late, state: String = "familiaNova", limit: Int = 10,
                           answer: @escaping @Sendable (Int) throws -> HomeContext?) async -> HomeModel {
