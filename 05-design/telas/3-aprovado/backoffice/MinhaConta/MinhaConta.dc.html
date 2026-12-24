@@ -109,7 +109,7 @@ class Component extends DCLogic {
     const v = { temCode: !s.soEste && !s.desconectado, temOutros: !s.soEste,
       snack: s.desconectado ? 'Claude Code foi desconectado.' : '',
       toLista: go('lista'), toDesconectar: go('desconectar'), toDesconectado: go('desconectado'), toSair: go('sairDeTodos'),
-      toSaiu: () => { window.location.href = '../../../3-aprovado/backoffice/Entrar/Entrar.dc.html'; } };
+      toSaiu: () => { window.location.href = '../Entrar/Entrar.dc.html'; } };
     return Object.assign({
       theme, themes: B.themes(this, theme), sizes: B.sizes(), nav: B.nav('conta', papel), op: B.op(papel),
       state, s, states: STATES.map(([id, label]) => ({ id, label })), onState: (e) => this.setState({ state: e.target.value }),

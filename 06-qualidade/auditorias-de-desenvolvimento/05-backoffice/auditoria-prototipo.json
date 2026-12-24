@@ -254,7 +254,7 @@
       "bloqueios": 0
     },
     "MinhaConta": {
-      "prototipo": "05-design/telas/2-em-revisao/backoffice/MinhaConta/MinhaConta.dc.html",
+      "prototipo": "05-design/telas/3-aprovado/backoffice/MinhaConta/MinhaConta.dc.html",
       "etapa": "2-em-revisao",
       "hash": "bde086c0884701f5",
       "estados": [

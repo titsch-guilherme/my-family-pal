@@ -1,18 +1,19 @@
 ---
 id: TELA-BKO-MINHA-CONTA
-status: em revisão
+status: aprovado
 modulo: backoffice
 componentes: [Button, DataTable, Badge, Sheet, Snackbar, NavigationRail, Avatar]
 deriva_de: [01-requisitos-funcionais/05-backoffice, 05-design/telas/backoffice.md]
 afeta: [web-admin-app]
 atualizado: 2026-12-24
+aprovado_em: 2026-12-24
 ---
 
 # 10. Minha conta
 
 Protótipo: [`MinhaConta.dc.html`](MinhaConta.dc.html) (abrir por um servidor local, ver [como abrir](../../../README.md#como-abrir)).
 
-Onde o login do operador está aberto: o painel, a API e os clientes MCP, com a saída de um ou de todos. Qualquer papel abre a tela, pelo próprio nome no rodapé da navegação, que é o link em todas as telas do painel. Cada um vê só as próprias conexões; as da equipe ficam em [Operadores](../../../3-aprovado/backoffice/Operadores/README.md).
+Onde o login do operador está aberto: o painel, a API e os clientes MCP, com a saída de um ou de todos. Qualquer papel abre a tela, pelo próprio nome no rodapé da navegação, que é o link em todas as telas do painel. Cada um vê só as próprias conexões; as da equipe ficam em [Operadores](../Operadores/README.md).
 
 | | |
 |---|---|
