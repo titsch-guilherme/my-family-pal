@@ -218,6 +218,21 @@ describe('recent passkey (RN-BKO-ACESSO-005)', () => {
     expect(calls.slice(1).map((c) => c.body)).toEqual([{ operatorId: 'op_bia', reason: { category: 'other', text: 'Saiu' }, confirmationId: 'conf-0001' }]);
   });
 
+  it('says that nothing changed when the sign-in took longer than the confirmation lasts', async () => {
+    const { answer, calls } = api({ passkeyAsked: true });
+    await open('/operators', answer, away().session);
+    await deactivateBia();
+    await waitFor(() => expect(sessionStorage.length).toBe(1));
+    cleanup();
+    const [key] = Object.keys(sessionStorage);
+    sessionStorage.setItem(key!, JSON.stringify({ ...JSON.parse(sessionStorage.getItem(key!)!), expiresAt: new Date(Date.now() - 1000).toISOString() }));
+
+    await open('/operators?confirmed=conf-0001', answer);
+    expect(await message('Não deu certo. Nada mudou. Tente de novo.')).toBeTruthy();
+    expect(calls).toHaveLength(1);
+    expect((await row('Bia')).textContent).toContain('Ativo');
+  });
+
   it('the action the operator gave up on does not run later', async () => {
     const { answer, calls } = api({ passkeyAsked: true });
     await open('/operators', answer, away().session);
