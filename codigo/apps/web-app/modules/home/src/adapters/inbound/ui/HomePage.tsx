@@ -195,7 +195,7 @@ function Panel({ data, launched, now, onGenerate }: { readonly data: HomeData; r
 export function HomePage() {
   const now = useNow();
   const navigation = useMainNavigation();
-  const launched = useMemo((): HomeLaunched => {
+  const launchedHere = useMemo((): HomeLaunched => {
     const ids = navigation?.launched;
     const sections = navigation?.sections;
     const on = (destination: string, section: string) => (!ids || ids.includes(destination as never)) && (!sections || sections.includes(`${destination}/${section}`));
@@ -208,7 +208,8 @@ export function HomePage() {
       goals: on('health', 'goals'),
     };
   }, [navigation?.launched, navigation?.sections]);
-  const data = useHomeData(now, launched);
+  const data = useHomeData(now, launchedHere);
+  const { launched } = data;
   const online = useOnlineStatus();
   const snackbar = useSnackbar();
   // "Atualizar" shows from medium (the prototype's TopBar); on the phone it stays for screen readers and the keyboard.

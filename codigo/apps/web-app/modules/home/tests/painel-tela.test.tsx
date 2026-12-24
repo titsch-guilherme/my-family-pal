@@ -271,6 +271,25 @@ describe('RF-INI-PAINEL-010 Quem aparece', () => {
   });
 });
 
+describe('RF-INI-PAINEL-010 A dependent with an account', () => {
+  it('[RF-INI-PAINEL-010] the panel is for adults: a dependent sees no widget of the summaries, no error, and they are not asked', async () => {
+    const adult = createFakeHomeGateway(0);
+    const refused = vi.fn(async () => Promise.reject(new Error('403 adult-required')));
+    await renderHome({
+      gateway: {
+        myContext: async () => ({ userId: 'U-LIA', displayName: 'Guilherme', family: { ...(await adult.myContext()).family!, kind: 'dependent' as const, role: null } }),
+        nutritionSummary: refused,
+        healthSummary: refused,
+      },
+    });
+    expect(await screen.findByRole('link', { name: /^Cardápio de hoje/ })).toBeTruthy();
+    expect(screen.queryByRole('alert')).toBeNull();
+    expect(screen.queryByText('Diário da família')).toBeNull();
+    expect(screen.queryByText('Treino de hoje')).toBeNull();
+    expect(refused).not.toHaveBeenCalled();
+  });
+});
+
 describe('RF-INI-PAINEL-011 Resumo do dia de quem está usando', () => {
   it('[RF-INI-PAINEL-011] C01 Resumo do dia no topo, C03 só os dados de quem está usando e C05 tocar abre o diário', async () => {
     await renderHome();
