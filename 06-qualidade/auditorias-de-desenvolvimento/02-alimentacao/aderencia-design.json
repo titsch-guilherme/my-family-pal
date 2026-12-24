@@ -41425,8 +41425,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "e5b80cd1f",
-      "comparado_em": "2026-12-24T21:13:38"
+      "sha": "92b0e0949",
+      "comparado_em": "2026-12-24T22:40:06"
     },
     {
       "arquivo": "web-adicionar-alimento-busca-expanded-escuro.png",
@@ -41471,8 +41471,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "e5b80cd1f",
-      "comparado_em": "2026-12-24T21:13:40"
+      "sha": "92b0e0949",
+      "comparado_em": "2026-12-24T22:40:08"
     },
     {
       "arquivo": "web-adicionar-alimento-busca-large-escuro.png",
@@ -41517,8 +41517,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "e5b80cd1f",
-      "comparado_em": "2026-12-24T21:13:41"
+      "sha": "92b0e0949",
+      "comparado_em": "2026-12-24T22:40:09"
     },
     {
       "arquivo": "web-adicionar-alimento-busca-medium-escuro.png",
@@ -41563,8 +41563,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "e5b80cd1f",
-      "comparado_em": "2026-12-24T21:13:43"
+      "sha": "92b0e0949",
+      "comparado_em": "2026-12-24T22:40:11"
     },
     {
       "arquivo": "web-adicionar-alimento-cadastrar-compact.png",
@@ -43150,8 +43150,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "e5b80cd1f",
-      "comparado_em": "2026-12-24T21:14:34"
+      "sha": "92b0e0949",
+      "comparado_em": "2026-12-24T22:40:12"
     },
     {
       "arquivo": "web-alimentos-adicionado-expanded.png",
@@ -43173,8 +43173,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "e5b80cd1f",
-      "comparado_em": "2026-12-24T21:14:35"
+      "sha": "92b0e0949",
+      "comparado_em": "2026-12-24T22:40:13"
     },
     {
       "arquivo": "web-alimentos-adicionado-large.png",
@@ -43196,8 +43196,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "e5b80cd1f",
-      "comparado_em": "2026-12-24T21:14:37"
+      "sha": "92b0e0949",
+      "comparado_em": "2026-12-24T22:40:15"
     },
     {
       "arquivo": "web-alimentos-adicionado-medium.png",
@@ -43219,8 +43219,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "e5b80cd1f",
-      "comparado_em": "2026-12-24T21:14:38"
+      "sha": "92b0e0949",
+      "comparado_em": "2026-12-24T22:40:16"
     },
     {
       "arquivo": "web-alimentos-alergenos-compact.png",

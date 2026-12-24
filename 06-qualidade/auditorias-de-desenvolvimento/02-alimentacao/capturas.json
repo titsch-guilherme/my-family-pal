@@ -16644,6 +16644,174 @@
       "origem": "swift-snapshot-testing"
     },
     {
+      "arquivo": "ios-adicionar-alimento-favoritos-familia-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "AdicionarAlimento",
+      "estado": "favoritos",
+      "rfs": [
+        "RF-ALI-DIARIO-009"
+      ],
+      "criterios": [
+        "C03"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Favoritos da família no diário da Marina",
+      "roteiro": "adicionar-alimento-favoritos-familia",
+      "dados": "app com adaptadores simulados",
+      "sha": "50db07707",
+      "capturado_em": "2026-12-24T15:00:27",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-adicionar-alimento-favoritos-familia-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "AdicionarAlimento",
+      "estado": "favoritos",
+      "rfs": [
+        "RF-ALI-DIARIO-009"
+      ],
+      "criterios": [
+        "C03"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Favoritos da família no diário da Marina",
+      "roteiro": "adicionar-alimento-favoritos-familia",
+      "dados": "app com adaptadores simulados",
+      "sha": "50db07707",
+      "capturado_em": "2026-12-24T15:00:27",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-adicionar-alimento-favoritos-familia-expanded-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "AdicionarAlimento",
+      "estado": "favoritos",
+      "rfs": [
+        "RF-ALI-DIARIO-009"
+      ],
+      "criterios": [
+        "C03"
+      ],
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "descricao": "Favoritos da família no diário da Marina",
+      "roteiro": "adicionar-alimento-favoritos-familia",
+      "dados": "app com adaptadores simulados",
+      "sha": "50db07707",
+      "capturado_em": "2026-12-24T15:00:27",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-adicionar-alimento-favoritos-familia-expanded-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "AdicionarAlimento",
+      "estado": "favoritos",
+      "rfs": [
+        "RF-ALI-DIARIO-009"
+      ],
+      "criterios": [
+        "C03"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Favoritos da família no diário da Marina",
+      "roteiro": "adicionar-alimento-favoritos-familia",
+      "dados": "app com adaptadores simulados",
+      "sha": "50db07707",
+      "capturado_em": "2026-12-24T15:00:28",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-adicionar-alimento-favoritos-familia-large-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "AdicionarAlimento",
+      "estado": "favoritos",
+      "rfs": [
+        "RF-ALI-DIARIO-009"
+      ],
+      "criterios": [
+        "C03"
+      ],
+      "tamanho": "large",
+      "tema": "escuro",
+      "descricao": "Favoritos da família no diário da Marina",
+      "roteiro": "adicionar-alimento-favoritos-familia",
+      "dados": "app com adaptadores simulados",
+      "sha": "50db07707",
+      "capturado_em": "2026-12-24T15:00:28",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-adicionar-alimento-favoritos-familia-large-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "AdicionarAlimento",
+      "estado": "favoritos",
+      "rfs": [
+        "RF-ALI-DIARIO-009"
+      ],
+      "criterios": [
+        "C03"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Favoritos da família no diário da Marina",
+      "roteiro": "adicionar-alimento-favoritos-familia",
+      "dados": "app com adaptadores simulados",
+      "sha": "50db07707",
+      "capturado_em": "2026-12-24T15:00:28",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-adicionar-alimento-favoritos-familia-medium-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "AdicionarAlimento",
+      "estado": "favoritos",
+      "rfs": [
+        "RF-ALI-DIARIO-009"
+      ],
+      "criterios": [
+        "C03"
+      ],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "Favoritos da família no diário da Marina",
+      "roteiro": "adicionar-alimento-favoritos-familia",
+      "dados": "app com adaptadores simulados",
+      "sha": "50db07707",
+      "capturado_em": "2026-12-24T15:00:28",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-adicionar-alimento-favoritos-familia-medium-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "AdicionarAlimento",
+      "estado": "favoritos",
+      "rfs": [
+        "RF-ALI-DIARIO-009"
+      ],
+      "criterios": [
+        "C03"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Favoritos da família no diário da Marina",
+      "roteiro": "adicionar-alimento-favoritos-familia",
+      "dados": "app com adaptadores simulados",
+      "sha": "50db07707",
+      "capturado_em": "2026-12-24T15:00:28",
+      "origem": "swift-snapshot-testing"
+    },
+    {
       "arquivo": "ios-adicionar-alimento-favoritos-large-escuro-nativo.png",
       "tipo": "imagem",
       "plataforma": "ios",
@@ -30462,9 +30630,9 @@
       "tema": "claro",
       "descricao": "Busca com recentes e consumo do dia",
       "roteiro": "adicionar-alimento-busca",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 9516)",
-      "sha": "e5b80cd1f",
-      "capturado_em": "2026-12-24T21:02:35",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 5398)",
+      "sha": "92b0e0949",
+      "capturado_em": "2026-12-24T22:39:21",
       "origem": "playwright"
     },
     {
@@ -30518,9 +30686,9 @@
       "tema": "claro",
       "descricao": "Busca com recentes e consumo do dia",
       "roteiro": "adicionar-alimento-busca",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 9516)",
-      "sha": "e5b80cd1f",
-      "capturado_em": "2026-12-24T21:02:43",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 5398)",
+      "sha": "92b0e0949",
+      "capturado_em": "2026-12-24T22:39:27",
       "origem": "playwright"
     },
     {
@@ -30574,9 +30742,9 @@
       "tema": "claro",
       "descricao": "Busca com recentes e consumo do dia",
       "roteiro": "adicionar-alimento-busca",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 9516)",
-      "sha": "e5b80cd1f",
-      "capturado_em": "2026-12-24T21:02:47",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 5398)",
+      "sha": "92b0e0949",
+      "capturado_em": "2026-12-24T22:39:31",
       "origem": "playwright"
     },
     {
@@ -30630,9 +30798,9 @@
       "tema": "claro",
       "descricao": "Busca com recentes e consumo do dia",
       "roteiro": "adicionar-alimento-busca",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 9516)",
-      "sha": "e5b80cd1f",
-      "capturado_em": "2026-12-24T21:02:39",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 5398)",
+      "sha": "92b0e0949",
+      "capturado_em": "2026-12-24T22:39:24",
       "origem": "playwright"
     },
     {
@@ -32312,9 +32480,9 @@
       "tema": "claro",
       "descricao": "Adicionado à família",
       "roteiro": "alimentos-adicionado",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 9516)",
-      "sha": "e5b80cd1f",
-      "capturado_em": "2026-12-24T21:06:20",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 5398)",
+      "sha": "92b0e0949",
+      "capturado_em": "2026-12-24T22:39:35",
       "origem": "playwright"
     },
     {
@@ -32333,9 +32501,9 @@
       "tema": "claro",
       "descricao": "Adicionado à família",
       "roteiro": "alimentos-adicionado",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 9516)",
-      "sha": "e5b80cd1f",
-      "capturado_em": "2026-12-24T21:06:28",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 5398)",
+      "sha": "92b0e0949",
+      "capturado_em": "2026-12-24T22:39:43",
       "origem": "playwright"
     },
     {
@@ -32354,9 +32522,9 @@
       "tema": "claro",
       "descricao": "Adicionado à família",
       "roteiro": "alimentos-adicionado",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 9516)",
-      "sha": "e5b80cd1f",
-      "capturado_em": "2026-12-24T21:06:32",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 5398)",
+      "sha": "92b0e0949",
+      "capturado_em": "2026-12-24T22:39:47",
       "origem": "playwright"
     },
     {
@@ -32375,9 +32543,9 @@
       "tema": "claro",
       "descricao": "Adicionado à família",
       "roteiro": "alimentos-adicionado",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 9516)",
-      "sha": "e5b80cd1f",
-      "capturado_em": "2026-12-24T21:06:24",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 5398)",
+      "sha": "92b0e0949",
+      "capturado_em": "2026-12-24T22:39:39",
       "origem": "playwright"
     },
     {
@@ -33432,9 +33600,9 @@
       "tema": "claro",
       "descricao": "Já está no catálogo da família: a ação some e o aviso aparece",
       "roteiro": "alimentos-ja-na-familia",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 9516)",
-      "sha": "e5b80cd1f",
-      "capturado_em": "2026-12-24T21:06:37",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 5398)",
+      "sha": "92b0e0949",
+      "capturado_em": "2026-12-24T22:39:51",
       "origem": "playwright"
     },
     {
@@ -33453,9 +33621,9 @@
       "tema": "claro",
       "descricao": "Já está no catálogo da família: a ação some e o aviso aparece",
       "roteiro": "alimentos-ja-na-familia",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 9516)",
-      "sha": "e5b80cd1f",
-      "capturado_em": "2026-12-24T21:06:47",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 5398)",
+      "sha": "92b0e0949",
+      "capturado_em": "2026-12-24T22:40:00",
       "origem": "playwright"
     },
     {
@@ -33474,9 +33642,9 @@
       "tema": "claro",
       "descricao": "Já está no catálogo da família: a ação some e o aviso aparece",
       "roteiro": "alimentos-ja-na-familia",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 9516)",
-      "sha": "e5b80cd1f",
-      "capturado_em": "2026-12-24T21:06:51",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 5398)",
+      "sha": "92b0e0949",
+      "capturado_em": "2026-12-24T22:40:04",
       "origem": "playwright"
     },
     {
@@ -33495,9 +33663,9 @@
       "tema": "claro",
       "descricao": "Já está no catálogo da família: a ação some e o aviso aparece",
       "roteiro": "alimentos-ja-na-familia",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 9516)",
-      "sha": "e5b80cd1f",
-      "capturado_em": "2026-12-24T21:06:42",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 5398)",
+      "sha": "92b0e0949",
+      "capturado_em": "2026-12-24T22:39:56",
       "origem": "playwright"
     },
     {
@@ -42307,174 +42475,6 @@
       "sha": "8d83d626",
       "capturado_em": "2026-12-24T00:18:32",
       "origem": "playwright"
-    },
-    {
-      "arquivo": "ios-adicionar-alimento-favoritos-familia-compact-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "ios",
-      "tela": "AdicionarAlimento",
-      "estado": "favoritos",
-      "rfs": [
-        "RF-ALI-DIARIO-009"
-      ],
-      "criterios": [
-        "C03"
-      ],
-      "tamanho": "compact",
-      "tema": "escuro",
-      "descricao": "Favoritos da família no diário da Marina",
-      "roteiro": "adicionar-alimento-favoritos-familia",
-      "dados": "app com adaptadores simulados",
-      "sha": "50db07707",
-      "capturado_em": "2026-12-24T15:00:27",
-      "origem": "swift-snapshot-testing"
-    },
-    {
-      "arquivo": "ios-adicionar-alimento-favoritos-familia-compact-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "ios",
-      "tela": "AdicionarAlimento",
-      "estado": "favoritos",
-      "rfs": [
-        "RF-ALI-DIARIO-009"
-      ],
-      "criterios": [
-        "C03"
-      ],
-      "tamanho": "compact",
-      "tema": "claro",
-      "descricao": "Favoritos da família no diário da Marina",
-      "roteiro": "adicionar-alimento-favoritos-familia",
-      "dados": "app com adaptadores simulados",
-      "sha": "50db07707",
-      "capturado_em": "2026-12-24T15:00:27",
-      "origem": "swift-snapshot-testing"
-    },
-    {
-      "arquivo": "ios-adicionar-alimento-favoritos-familia-expanded-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "ios",
-      "tela": "AdicionarAlimento",
-      "estado": "favoritos",
-      "rfs": [
-        "RF-ALI-DIARIO-009"
-      ],
-      "criterios": [
-        "C03"
-      ],
-      "tamanho": "expanded",
-      "tema": "escuro",
-      "descricao": "Favoritos da família no diário da Marina",
-      "roteiro": "adicionar-alimento-favoritos-familia",
-      "dados": "app com adaptadores simulados",
-      "sha": "50db07707",
-      "capturado_em": "2026-12-24T15:00:27",
-      "origem": "swift-snapshot-testing"
-    },
-    {
-      "arquivo": "ios-adicionar-alimento-favoritos-familia-expanded-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "ios",
-      "tela": "AdicionarAlimento",
-      "estado": "favoritos",
-      "rfs": [
-        "RF-ALI-DIARIO-009"
-      ],
-      "criterios": [
-        "C03"
-      ],
-      "tamanho": "expanded",
-      "tema": "claro",
-      "descricao": "Favoritos da família no diário da Marina",
-      "roteiro": "adicionar-alimento-favoritos-familia",
-      "dados": "app com adaptadores simulados",
-      "sha": "50db07707",
-      "capturado_em": "2026-12-24T15:00:28",
-      "origem": "swift-snapshot-testing"
-    },
-    {
-      "arquivo": "ios-adicionar-alimento-favoritos-familia-large-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "ios",
-      "tela": "AdicionarAlimento",
-      "estado": "favoritos",
-      "rfs": [
-        "RF-ALI-DIARIO-009"
-      ],
-      "criterios": [
-        "C03"
-      ],
-      "tamanho": "large",
-      "tema": "escuro",
-      "descricao": "Favoritos da família no diário da Marina",
-      "roteiro": "adicionar-alimento-favoritos-familia",
-      "dados": "app com adaptadores simulados",
-      "sha": "50db07707",
-      "capturado_em": "2026-12-24T15:00:28",
-      "origem": "swift-snapshot-testing"
-    },
-    {
-      "arquivo": "ios-adicionar-alimento-favoritos-familia-large-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "ios",
-      "tela": "AdicionarAlimento",
-      "estado": "favoritos",
-      "rfs": [
-        "RF-ALI-DIARIO-009"
-      ],
-      "criterios": [
-        "C03"
-      ],
-      "tamanho": "large",
-      "tema": "claro",
-      "descricao": "Favoritos da família no diário da Marina",
-      "roteiro": "adicionar-alimento-favoritos-familia",
-      "dados": "app com adaptadores simulados",
-      "sha": "50db07707",
-      "capturado_em": "2026-12-24T15:00:28",
-      "origem": "swift-snapshot-testing"
-    },
-    {
-      "arquivo": "ios-adicionar-alimento-favoritos-familia-medium-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "ios",
-      "tela": "AdicionarAlimento",
-      "estado": "favoritos",
-      "rfs": [
-        "RF-ALI-DIARIO-009"
-      ],
-      "criterios": [
-        "C03"
-      ],
-      "tamanho": "medium",
-      "tema": "escuro",
-      "descricao": "Favoritos da família no diário da Marina",
-      "roteiro": "adicionar-alimento-favoritos-familia",
-      "dados": "app com adaptadores simulados",
-      "sha": "50db07707",
-      "capturado_em": "2026-12-24T15:00:28",
-      "origem": "swift-snapshot-testing"
-    },
-    {
-      "arquivo": "ios-adicionar-alimento-favoritos-familia-medium-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "ios",
-      "tela": "AdicionarAlimento",
-      "estado": "favoritos",
-      "rfs": [
-        "RF-ALI-DIARIO-009"
-      ],
-      "criterios": [
-        "C03"
-      ],
-      "tamanho": "medium",
-      "tema": "claro",
-      "descricao": "Favoritos da família no diário da Marina",
-      "roteiro": "adicionar-alimento-favoritos-familia",
-      "dados": "app com adaptadores simulados",
-      "sha": "50db07707",
-      "capturado_em": "2026-12-24T15:00:28",
-      "origem": "swift-snapshot-testing"
     }
   ]
 }
