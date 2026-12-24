@@ -1,4 +1,4 @@
-// RN-BKO-CATBASE-004: a corrected item of the base catalog changes the recipes that use it, in every family. The copies the
+// RF-BKO-CATBASE-005, RN-BKO-CATBASE-004: a corrected item of the base catalog changes the recipes that use it, in every family. The copies the
 // families made (RN-ALI-ALIMENTO-003) and the menus (RN-ALI-RECEITA-006) stay as they are.
 import { recomputeWithFoods, type Recipe } from '../domain/recipe.ts';
 import { stable } from '../domain/stable-json.ts';
