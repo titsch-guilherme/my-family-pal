@@ -1,7 +1,9 @@
 import { EmptyState, ThemeProvider } from '@mfp/ui';
 import { featureModuleRouteObjects } from '@mfp/web-navigation/react';
+import type { ReactNode } from 'react';
 import { BrowserRouter, Navigate, useRoutes, type RouteObject } from 'react-router';
-import { OperatorAccessProvider } from '../modules/operator-access/index.ts';
+import { hasAnyRole, OperatorAccessProvider } from '../modules/operator-access/index.ts';
+import { UsersFamiliesHostProvider } from '../modules/users-families/index.ts';
 import { ADMIN_MODULES, adminNavEntries, type AdminModuleRegistration } from './admin-modules.ts';
 import { AdminLayout } from './AdminLayout.tsx';
 import { OperatorGate, RequireRole, useOperator } from './OperatorGate.tsx';
@@ -17,6 +19,12 @@ function HomeRedirect(props: { readonly modules: readonly AdminModuleRegistratio
 // Its own component, so the texts follow the language at render time.
 const NotFound = () => <EmptyState title={t.ops.notFoundTitle} body={t.ops.notFoundBody} />;
 
+/** What the modules need from the app and from one another. */
+function ModuleHosts(props: { readonly children?: ReactNode }) {
+  const readOnly = !hasAnyRole(useOperator(), ['platform-admin', 'support']);
+  return <UsersFamiliesHostProvider readOnly={readOnly}>{props.children}</UsersFamiliesHostProvider>;
+}
+
 /** App routes: login/callback + protected layout with the routes composed from each module. */
 export function createAdminRoutes(modules: readonly AdminModuleRegistration[] = ADMIN_MODULES): RouteObject[] {
   return [
@@ -26,7 +34,9 @@ export function createAdminRoutes(modules: readonly AdminModuleRegistration[] = 
       element: (
         <RequireSession>
           <OperatorGate>
-            <AdminLayout modules={modules} />
+            <ModuleHosts>
+              <AdminLayout modules={modules} />
+            </ModuleHosts>
           </OperatorGate>
         </RequireSession>
       ),

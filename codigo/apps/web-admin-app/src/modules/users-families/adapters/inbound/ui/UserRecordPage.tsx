@@ -1,0 +1,88 @@
+import { Avatar, Card } from '@mfp/ui';
+import { Link, useNavigate, useParams } from 'react-router';
+import type { Device, UserRecord } from '../../../domain/records.ts';
+import { lastAccess, shortDate } from './dates.ts';
+import { FAMILIES_PATH, recordPath } from './paths.ts';
+import { BlockBanner, Breadcrumb, Facts, reasonName, RecordFrame, roleName, StatusBadge } from './record-parts.tsx';
+import { t } from './texts.ts';
+import { useUserRecord } from './use-record.ts';
+import './users-families.css';
+
+const deviceName = (device: Device): string => ({ android: t.opsUser.channelAndroid, ios: t.opsUser.channelIos, web: t.ops.channelWeb })[device];
+
+/** "Português (Brasil)", in the language of the dashboard. */
+const languageName = (locale: string | null): string => {
+  if (!locale) return '—';
+  const shown = document.documentElement.lang || 'pt-BR';
+  const name = new Intl.DisplayNames(shown, { type: 'language' }).of(locale) ?? locale;
+  return name.charAt(0).toLocaleUpperCase(shown) + name.slice(1);
+};
+
+function Record({ user }: { readonly user: UserRecord }) {
+  const now = new Date();
+  const [latest] = user.sessions;
+  const { family, block } = user;
+  const familyPath = family ? recordPath({ kind: 'family', id: family.id }) : '';
+  const devices = [...new Set(user.sessions.map((s) => deviceName(s.device)))].join(', ');
+  return (
+    <>
+      <Breadcrumb current={user.name} via={family ? { to: familyPath, name: family.name } : null} />
+      <header className="admin-head">
+        <div className="admin-record__title">
+          <Avatar name={user.name} size="lg" />
+          <div>
+            <p className="mfp-top-bar__overline">{t.opsSearch.user}</p>
+            <h1 className="mfp-text-h1">{user.name}</h1>
+            <p className="mfp-text-body-sm mfp-text-secondary">
+              {user.email} · {user.id} · {t.opsUser.accountGoogle}
+            </p>
+          </div>
+          <StatusBadge status={user.status} of="user" />
+        </div>
+      </header>
+      {block ? (
+        <BlockBanner title={t.opsUser.blockedSince(lastAccess(block.since, now), block.by)}>{t.opsUser.blockedReason(reasonName(block.reason), user.name)}</BlockBanner>
+      ) : null}
+      <div className="admin-record">
+        <div className="admin-record__column">
+          <Card titleAs="h2" title={t.opsUser.account}>
+            <Facts
+              items={[
+                [t.opsSearch.name, user.name],
+                [t.opsUser.email, user.email],
+                [t.opsUser.login, 'Google'],
+                [t.opsUser.language, languageName(user.locale)],
+                [t.opsUser.units, user.units === 'metric' ? t.opsUser.unitsMetric : t.opsUser.unitsImperial],
+                [t.opsUser.createdOn, user.createdAt ? shortDate(user.createdAt) : '—'],
+                [t.ops.lastAccess, [lastAccess(user.lastAccessAt, now), ...(latest ? [deviceName(latest.device)] : [])].join(' · ')],
+                [t.opsUser.activeSessions, user.sessions.length ? `${user.sessions.length} (${devices})` : '0'],
+              ]}
+            />
+          </Card>
+          {family ? (
+            <Card titleAs="h2" title={t.opsSearch.family}>
+              <Facts
+                items={[
+                  [t.opsSearch.family, <Link key="family" to={familyPath}>{family.name}</Link>],
+                  [t.opsUser.role, roleName(family.role)],
+                  [t.opsUser.joinedOn, shortDate(family.joinedAt)],
+                ]}
+              />
+            </Card>
+          ) : null}
+        </div>
+      </div>
+    </>
+  );
+}
+
+/** RF-BKO-VISAO-002. The actions come with RF-BKO-ACAO, and the access to the MCP with RF-BKO-ACMCP. */
+export function UserRecordPage() {
+  const { userId = '' } = useParams();
+  const navigate = useNavigate();
+  return (
+    <RecordFrame key={userId} id={userId} record={useUserRecord(userId)} onLeave={() => void navigate(FAMILIES_PATH)}>
+      {(user) => <Record user={user} />}
+    </RecordFrame>
+  );
+}

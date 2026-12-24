@@ -1,37 +1,37 @@
-// Module composition: picks the adapter (HTTP, or the local fake with the `dev.fakeAdapters` flag, ADR-0067) and creates
-// the use cases.
-
+// Module composition: the management API, or the local fake with `dev.fakeAdapters` (ADR-0067).
 import { useHttpClient } from '@mfp/web-networking/react';
 import { createContext, useContext, useMemo, type ReactNode } from 'react';
-import { createHttpFamilyDirectory } from '../adapters/outbound/http-family-directory.ts';
-import { createSearchFamilies, type SearchFamilies } from '../application/search-families.ts';
-import type { FamilyDirectory } from '../domain/family-directory.ts';
-import { useLocalDirectory } from './local-adapters.local.ts';
+import { createHttpAccountDirectory } from '../adapters/outbound/http-account-directory.ts';
+import { createHttpRecordDirectory } from '../adapters/outbound/http-record-directory.ts';
+import type { AccountDirectory } from '../domain/account-search.ts';
+import { createReasonBook, type ReasonBook } from '../domain/reason.ts';
+import type { RecordDirectory } from '../domain/records.ts';
+import { useLocalAdapters } from './local-adapters.local.ts';
 
-export interface UsersFamiliesUseCases {
-  readonly searchFamilies: SearchFamilies;
+export interface UsersFamiliesDependencies {
+  readonly accounts: AccountDirectory;
+  readonly records: RecordDirectory;
+  readonly reasons: ReasonBook;
 }
 
-const Context = createContext<UsersFamiliesUseCases | null>(null);
+const Context = createContext<UsersFamiliesDependencies | null>(null);
 
-export function createUsersFamiliesUseCases(directory: FamilyDirectory): UsersFamiliesUseCases {
-  return { searchFamilies: createSearchFamilies({ directory }) };
-}
-
-/** `directory` allows injecting a fake in tests. */
-export function UsersFamiliesDependenciesProvider(props: { readonly directory?: FamilyDirectory; readonly children?: ReactNode }) {
+export function UsersFamiliesDependenciesProvider(props: { readonly children?: ReactNode }) {
   const http = useHttpClient('api');
-  const localDirectory = useLocalDirectory();
-  const { directory } = props;
-  const useCases = useMemo(
-    () => createUsersFamiliesUseCases(directory ?? (localDirectory ? localDirectory() : createHttpFamilyDirectory(http))),
-    [directory, localDirectory, http],
+  const local = useLocalAdapters();
+  const value = useMemo(
+    () => ({
+      accounts: local ? local.accounts() : createHttpAccountDirectory(http),
+      records: local ? local.records() : createHttpRecordDirectory(http),
+      reasons: createReasonBook(() => Date.now()),
+    }),
+    [local, http],
   );
-  return <Context.Provider value={useCases}>{props.children}</Context.Provider>;
+  return <Context.Provider value={value}>{props.children}</Context.Provider>;
 }
 
-export function useUsersFamiliesUseCases(): UsersFamiliesUseCases {
+export function useUsersFamiliesDependencies(): UsersFamiliesDependencies {
   const value = useContext(Context);
-  if (!value) throw new Error('UsersFamiliesDependenciesProvider ausente');
+  if (!value) throw new Error('UsersFamiliesDependenciesProvider missing');
   return value;
 }
