@@ -92,8 +92,7 @@ describe('two steps', () => {
 
   it('leaves without a second step only what changes nothing on its own, or has the preview of the batch', () => {
     const oneStep = tools.filter((tool) => !tool.annotations.readOnlyHint && Object.values(tool.operations).every(({ confirmation }) => confirmation !== 'two-step')).map(({ name }) => name);
-    // `reveal_sensitive_data` leaves this list when its contract takes two steps (DIV-1460).
-    expect(oneStep.filter((name) => name !== 'reveal_sensitive_data')).toEqual(['apply_catalog_batch', 'create_catalog_batch_upload', 'submit_catalog_batch', 'undo_catalog_batch']);
+    expect(oneStep).toEqual(['apply_catalog_batch', 'create_catalog_batch_upload', 'submit_catalog_batch', 'undo_catalog_batch']);
   });
 
   it('[RF-BKO-MCP-004] C03 [RF-BKO-ACESSO-004] C04 gives the link of the page where the operator approves, and acts once it is approved', async () => {
@@ -140,6 +139,28 @@ describe('reason and hidden data', () => {
     const api = fakeApi({ AdminListGoals: () => ({ body: hidden }) });
     const result = await call(await connect(testApp({ api: api.client })), 'admin_list_goals', { familyId: 'f1', memberId: 'marina', reason: REASON });
     expect(result.structuredContent).toMatchObject({ kind: 'result', data: hidden });
+  });
+
+  it('[RF-BKO-MCP-005] C03 reveals the data of a member only after the confirmation, for everyone who reads as the operator', async () => {
+    const expiresAt = '2026-12-24T12:30:00.000Z';
+    let revealed = false;
+    const api = fakeApi({
+      AdminRevealSensitiveData: ({ body }) => {
+        if (body?.dryRun) return preview('Revelar os dados de saúde de Marina por 30 minutos');
+        revealed = true;
+        return accepted({ expiresAt });
+      },
+      AdminListGoals: () => ({ body: revealed ? { items: [{ goalId: 'g1' }] } : { hidden: true } }),
+    });
+    const client = await connect(testApp({ api: api.client }));
+    const args = { familyId: 'f1', memberId: 'marina', reason: REASON };
+    const goals = async () => (await call(client, 'admin_list_goals', args)).structuredContent;
+
+    expect(textOf(await call(client, 'reveal_sensitive_data', { familyId: 'f1', memberId: 'marina' }))).toMatchObject({ code: 'reason_required' });
+    expect((await call(client, 'reveal_sensitive_data', args)).structuredContent).toMatchObject({ kind: 'preview', data: { confirmationId: 'conf-1' } });
+    expect(await goals()).toMatchObject({ data: { hidden: true } });
+    expect((await call(client, 'reveal_sensitive_data', { ...args, confirmationId: 'conf-1' })).structuredContent).toMatchObject({ kind: 'result', data: { expiresAt } });
+    expect(await goals()).toMatchObject({ data: { items: [{ goalId: 'g1' }] } });
   });
 
   it('asks for the module of `get_member_data`, and sends it as the service that answers', async () => {
