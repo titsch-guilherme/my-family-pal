@@ -1,7 +1,7 @@
 {
   "modulo": "05-backoffice",
-  "sha": "d83e8317c",
-  "gerado_em": "2026-12-24T11:10:09",
+  "sha": "3f8f1d1f9",
+  "gerado_em": "2026-12-24T12:57:58",
   "tamanhos": [
     "compact",
     "medium",
@@ -140,8 +140,8 @@
       "aceitos": [],
       "textos_fora": [],
       "textos": {
-        "catalogo": 118,
-        "dado": 13,
+        "catalogo": 119,
+        "dado": 12,
         "fora": 0
       },
       "bloqueios": 0
@@ -222,11 +222,16 @@
     "UsoDoAssistente": {
       "prototipo": "05-design/telas/3-aprovado/backoffice/UsoDoAssistente/UsoDoAssistente.dc.html",
       "etapa": "3-aprovado",
-      "hash": "6cc450ff4631238c",
+      "hash": "4892b37f44466918",
       "estados": [
         "painel",
         "config",
         "impacto",
+        "impactoSobe",
+        "impactoLimite",
+        "foraDaFaixa",
+        "salvo",
+        "configLeitura",
         "familias",
         "mcp",
         "mcpHistorico",
@@ -238,13 +243,13 @@
         "confirmacaoExigida",
         "retirarExigencia"
       ],
-      "renderizacoes": 52,
+      "renderizacoes": 72,
       "achados": [],
       "aceitos": [],
       "textos_fora": [],
       "textos": {
-        "catalogo": 166,
-        "dado": 9,
+        "catalogo": 193,
+        "dado": 10,
         "fora": 0
       },
       "bloqueios": 0
@@ -252,8 +257,8 @@
   },
   "resumo": {
     "telas": 9,
-    "estados": 87,
-    "renderizacoes": 348,
+    "estados": 92,
+    "renderizacoes": 368,
     "bloqueios": 0,
     "aceitos": 0,
     "por_checagem": {
@@ -264,7 +269,7 @@
       "estado": 0
     },
     "textos": {
-      "catalogo": 840,
+      "catalogo": 868,
       "dado": 62,
       "fora": 0
     }

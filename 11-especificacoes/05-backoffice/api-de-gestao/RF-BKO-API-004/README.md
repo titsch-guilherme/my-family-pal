@@ -4,7 +4,7 @@ status: gerado
 rf: RF-BKO-API-004
 deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/api-de-gestao]
 afeta: [servico-identidade-familia, servico-alimentacao, servico-saude, web-admin-app]
-atualizado: 2026-12-23
+atualizado: 2026-12-24
 ---
 
 # RF-BKO-API-004 — Gerir as receitas de uma família pela API
