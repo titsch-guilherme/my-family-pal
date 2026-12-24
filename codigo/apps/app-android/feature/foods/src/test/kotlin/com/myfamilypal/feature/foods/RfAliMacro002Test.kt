@@ -17,6 +17,8 @@ class RfAliMacro002Test : FoodsScreenTest() {
         s.type("Proteína", "30")
         s.click("Salvar")
         assertEquals(30.0, s.storedTargets("lia")!!.proteinG)
+        s.targets(member = "lia")
+        s.exists("Última alteração:", substring = true)
     }
 
     @Test
@@ -24,5 +26,9 @@ class RfAliMacro002Test : FoodsScreenTest() {
         s.targets(member = "lia")
         s.exists("Meta da Lia. Todo adulto da família é responsável por ela", substring = true)
         s.exists("Definir em gramas")
+        // DIV-1722: the approved screen of another adult has no "last change" line; the history has it.
+        s.targets(member = "marina")
+        s.exists("Meta da Marina.", substring = true)
+        assertEquals(0, s.count("Última alteração:", substring = true))
     }
 }
