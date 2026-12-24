@@ -20,6 +20,7 @@ contratos/
 │   └── events/             <Evento>.v<major>.json (envelope CloudEvents 1.0)
 ├── <servico>/admin/        contratos Admin<Nome> da API de gestão do backoffice (ADR-0061), gerados por _ferramentas/admin_contracts.py
 ├── backoffice/admin/       operadores, clientes conectados e trilha de auditoria do backoffice
+├── backoffice/commands/    operadores de teste do E2E, só em dev (DEC-1205); não são gerados
 ├── agent/                  commands, queries e fluxo de eventos do próprio api-agente (conversa, cartões, histórico, ações)
 └── flags/flags.yaml        catálogo de feature flags (ADR-0013)
 ```

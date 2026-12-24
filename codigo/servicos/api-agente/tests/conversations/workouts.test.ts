@@ -1,0 +1,188 @@
+import { describe, expect, it } from 'vitest';
+import { instantOf } from '../../src/domain/local-date.ts';
+import { streamErrors } from '../contract.ts';
+import { cardOf } from '../chat.ts';
+import { ScriptedModel, call, say } from '../scripted-model.ts';
+import { PEOPLE, makeWorld } from './world.ts';
+
+const guilherme = PEOPLE.guilherme.userId;
+const TODAY = '2026-12-08';
+
+type World = Awaited<ReturnType<typeof makeWorld>>;
+interface Doc {
+  readonly kind: string;
+  readonly id: string;
+  readonly name?: string;
+  readonly memberId?: string | null;
+  readonly active?: boolean;
+  readonly cycle?: ReadonlyArray<{ readonly workoutId: string | null }>;
+  readonly days?: ReadonlyArray<{ readonly weekday: string; readonly workoutId: string | null }>;
+  readonly exercises?: ReadonlyArray<{ readonly exerciseId: string; readonly sets: ReadonlyArray<{ readonly loadKg?: number }> }>;
+  readonly performedAt?: string;
+  readonly durationMinutes?: number;
+}
+
+const docsOf = ({ healthCommands }: World, kind: string) => ([...healthCommands.repo.docs.values()] as unknown as Doc[]).filter((doc) => doc.kind === kind);
+const activeOf = (world: World, memberId: string) => docsOf(world, 'PLAN').find((plan) => plan.memberId === memberId && plan.active);
+const summariesOf = ({ actions }: World) => actions.all.map(({ summary }) => summary);
+
+const makeWorkout = async (world: World, who: keyof typeof PEOPLE, memberId: string, name: string, exerciseIds = ['barbell-bench-press']) => {
+  await world.onScreen(PEOPLE[who], 'health', 'CreateWorkout', {
+    memberId,
+    name,
+    estimatedMinutes: 50,
+    exercises: exerciseIds.map((exerciseId) => ({ exerciseId, sets: [{ reps: 10, ...(exerciseId === 'push-up' ? {} : { loadKg: 40 }) }], restSeconds: 90 })),
+  });
+  return docsOf(world, 'WORKOUT').at(-1)?.id ?? '';
+};
+
+const makePlan = async (world: World, who: keyof typeof PEOPLE, memberId: string, name: string, model: 'cycle' | 'weekly' = 'cycle') => {
+  const [first, second] = [await makeWorkout(world, who, memberId, 'Peito'), await makeWorkout(world, who, memberId, 'Pernas')];
+  const plan =
+    model === 'cycle'
+      ? { name, model, cycle: [first, null, second].map((workoutId) => ({ workoutId })) }
+      : { name, model, days: ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'].map((weekday) => ({ weekday, workoutId: weekday === 'mon' ? first : weekday === 'thu' ? second : null })) };
+  await world.onScreen(PEOPLE[who], 'health', 'SetWorkoutPlan', { memberId, plan });
+  return { planId: activeOf(world, memberId)?.id ?? '', first, second };
+};
+
+const ask = async (world: World, tool: string, args: object, isDirect: boolean) => {
+  world.wait(1000);
+  world.model.add(call(tool, args), ...(isDirect ? [say('Pronto.')] : []));
+  const { events } = await world.send('pedido', guilherme);
+  expect(events.flatMap(streamErrors)).toEqual([]);
+  const card = cardOf(events);
+  expect(card.type).toBe(isDirect ? 'result_card' : 'confirmation');
+  return card;
+};
+const confirm = async (world: World, tool: string, args: object) => {
+  const card = await ask(world, tool, args, false);
+  expect(await world.touch(card.pendingActionId, 'confirm', guilherme)).toBe('confirmed');
+  return card;
+};
+const refused = async (world: World, tool: string, args: object) => {
+  world.model.add(call(tool, args), say('Não deu.'));
+  await world.send('pedido', guilherme);
+  return world.lastAnswers()[0]?.content;
+};
+const setup = () => makeWorld(new ScriptedModel());
+
+describe('exercises of the family, with the real services', () => {
+  const PRESS = { name: 'Supino da garagem', primaryMuscles: ['chest'], secondaryMuscles: ['triceps'], equipment: 'barbell', logType: 'weight_reps' };
+
+  it('are created and changed right away, with what they became', async () => {
+    const world = await setup();
+    const created = await ask(world, 'create_custom_exercise', PRESS, true);
+    const exerciseId = docsOf(world, 'EXERCISE')[0]?.id;
+    expect(created).toMatchObject({ domain: 'health', title: 'Supino da garagem', meta: 'Peito · Barra · Carga e repetições', link: { destination: 'health.exercise', entityId: exerciseId } });
+    expect(await ask(world, 'update_custom_exercise', { exerciseId, name: 'Supino', equipment: 'machine' }, true)).toMatchObject({ title: 'Supino', meta: 'Peito · Máquina · Carga e repetições' });
+    expect(summariesOf(world).at(-1)).toBe('Editar exercício: Supino da garagem → Supino · Peito · Máquina · Carga e repetições');
+    expect(await refused(world, 'update_custom_exercise', { exerciseId: 'barbell-bench-press', name: 'Outro' })).toContain('exercise of the library');
+    expect(await refused(world, 'update_custom_exercise', { exerciseId })).toContain('Nothing to change');
+  });
+
+  it('are deleted after a touch, saying from how many workouts, of anyone', async () => {
+    const world = await setup();
+    await world.onScreen(PEOPLE.guilherme, 'health', 'CreateCustomExercise', PRESS);
+    const exerciseId = docsOf(world, 'EXERCISE')[0]?.id ?? '';
+    expect((await ask(world, 'delete_custom_exercise', { exerciseId }, false)).details).toMatchObject([{ value: 'Ele não está em nenhum treino.' }]);
+    await makeWorkout(world, 'marina', world.family.marinaId, 'Peito', [exerciseId, 'push-up']);
+    const alone = await makeWorkout(world, 'guilherme', world.family.guilhermeId, 'Só ele', [exerciseId]);
+    expect(await refused(world, 'delete_custom_exercise', { exerciseId })).toContain('Só ele');
+    await world.onScreen(PEOPLE.guilherme, 'health', 'DeleteWorkout', { workoutId: alone });
+    const card = await confirm(world, 'delete_custom_exercise', { exerciseId });
+    expect(card).toMatchObject({ titleKey: 'exercises.deleteTitle', titleParams: { name: 'Supino da garagem' }, consequenceKey: 'assistant.confirm.irreversible', details: [{ value: 'Ele sai de 1 treino. As sessões já registradas ficam.' }] });
+    expect(docsOf(world, 'EXERCISE')).toEqual([]);
+  });
+});
+
+describe('the workout plan, with the real services', () => {
+  it('loses a day of the cycle after a touch', async () => {
+    const world = await setup();
+    const { planId } = await makePlan(world, 'guilherme', world.family.guilhermeId, 'ABC');
+    expect(await refused(world, 'remove_workout_from_plan', { planId, position: 1 })).toContain('no workout in that day');
+    const card = await confirm(world, 'remove_workout_from_plan', { planId, position: 2 });
+    expect(card).toMatchObject({ titleKey: 'workouts.removeFromPlanTitle', titleParams: { name: 'Pernas' }, details: [{ value: 'ABC · Dia 3' }, { value: expect.stringContaining('O ciclo fica com 2 dias') }] });
+    expect(activeOf(world, world.family.guilhermeId)?.cycle).toHaveLength(2);
+    expect(await refused(world, 'remove_workout_from_plan', { planId, position: 0 })).toContain('only workout of the plan');
+  });
+
+  it('of the week, of someone else, says whose it is', async () => {
+    const world = await setup();
+    const { marinaId } = world.family;
+    const { planId } = await makePlan(world, 'marina', marinaId, 'Semana', 'weekly');
+    expect(await refused(world, 'remove_workout_from_plan', { planId, weekday: 'thu' })).toContain('not the active workout plan');
+    const card = await confirm(world, 'remove_workout_from_plan', { planId, memberId: marinaId, weekday: 'thu' });
+    expect(card).toMatchObject({ target: { memberId: marinaId }, details: [{ value: 'Marina' }, { value: 'Semana · quinta-feira' }, { value: expect.stringContaining('passa a ser folga') }] });
+    expect(activeOf(world, marinaId)?.days?.find(({ weekday }) => weekday === 'thu')?.workoutId).toBeNull();
+  });
+
+  it('is archived, chosen again and deleted, each after a touch', async () => {
+    const world = await setup();
+    const { guilhermeId } = world.family;
+    const { planId } = await makePlan(world, 'guilherme', guilhermeId, 'ABC');
+    expect(await refused(world, 'delete_workout_plan', { planId })).toContain('archived first');
+    expect(await confirm(world, 'archive_workout_plan', { planId })).toMatchObject({ titleParams: { name: 'ABC' }, confirmLabelKey: 'workouts.archive', details: [{ value: expect.stringContaining('Os 2 treinos continuam') }] });
+    expect(activeOf(world, guilhermeId)).toBeUndefined();
+    expect(await confirm(world, 'choose_workout_plan', { planId })).toMatchObject({ titleKey: 'workouts.useThisPlan', details: [{ value: 'ABC · Ciclo de 3 dias · 2 treinos, 1 folga' }, { value: expect.stringContaining('com o histórico') }] });
+    expect(activeOf(world, guilhermeId)?.id).toBe(planId);
+    expect(await refused(world, 'choose_workout_plan', { planId })).toContain('already follows');
+    await confirm(world, 'archive_workout_plan', { planId });
+    expect(await confirm(world, 'delete_workout_plan', { planId })).toMatchObject({ titleKey: 'workouts.deleteTitle', consequenceKey: 'assistant.confirm.irreversible' });
+    expect(docsOf(world, 'PLAN')).toEqual([]);
+    expect(docsOf(world, 'WORKOUT')).toHaveLength(2);
+  });
+
+  it('of someone else becomes a copy', async () => {
+    const world = await setup();
+    const { marinaId, guilhermeId } = world.family;
+    const { planId } = await makePlan(world, 'marina', marinaId, 'Semana', 'weekly');
+    await world.onScreen(PEOPLE.marina, 'health', 'ArchiveWorkoutPlan', { planId });
+    const card = await confirm(world, 'choose_workout_plan', { planId });
+    expect((card.details as unknown[])[1]).toMatchObject({ value: expect.stringContaining('sem o histórico de Marina') });
+    expect(activeOf(world, guilhermeId)).toMatchObject({ name: 'Semana' });
+    expect(activeOf(world, guilhermeId)?.id).not.toBe(planId);
+  });
+});
+
+describe('workouts, with the real services', () => {
+  it('a plan or a workout is copied after a touch, saying what the other person loses', async () => {
+    const world = await setup();
+    const { marinaId, guilhermeId } = world.family;
+    const { planId, first } = await makePlan(world, 'guilherme', guilhermeId, 'ABC');
+    const copy = { scope: 'plan', sourceId: planId, sourceMemberId: guilhermeId, targetMemberId: marinaId };
+    expect((await confirm(world, 'copy_workout', copy)).details).toMatchObject([{ value: 'Marina' }, { value: expect.stringContaining('A cópia é independente') }]);
+    expect(activeOf(world, marinaId)?.name).toBe('ABC');
+    const again = await ask(world, 'copy_workout', copy, false);
+    expect(again).toMatchObject({ titleParams: { plan: 'ABC' }, confirmLabelKey: 'workouts.copy', target: { memberId: marinaId } });
+    expect((again.details as unknown[])[0]).toMatchObject({ value: 'Marina · substitui o plano ativo, que fica guardado' });
+    const one = await confirm(world, 'copy_workout', { ...copy, scope: 'workout', sourceId: first });
+    expect((one.details as unknown[])[0]).toMatchObject({ value: 'Marina' });
+    expect(docsOf(world, 'WORKOUT').filter(({ memberId }) => memberId === marinaId)).toHaveLength(3);
+    expect(await refused(world, 'copy_workout', { ...copy, sourceMemberId: marinaId })).toContain('no such workout plan');
+  });
+
+  it('one that was done is logged right away, now or at the time that was said', async () => {
+    const world = await setup();
+    const { guilhermeId, marinaId } = world.family;
+    const { first, second } = await makePlan(world, 'guilherme', guilhermeId, 'ABC');
+    const card = await ask(world, 'log_workout_session', { workoutId: first, date: TODAY }, true);
+    expect(card).toMatchObject({ domain: 'health', title: 'Peito', meta: 'Hoje · 10:30 · 50 min', link: { destination: 'health.workout', entityId: first } });
+    expect(card).not.toHaveProperty('undoUntil');
+    expect(await ask(world, 'log_workout_session', { workoutId: second, date: '2026-12-07', time: '07:05', durationMinutes: 35 }, true)).toMatchObject({ meta: 'Ontem · 07:05 · 35 min' });
+    expect(docsOf(world, 'SESSION').map(({ performedAt, durationMinutes }) => [performedAt?.slice(0, 16), durationMinutes])).toEqual([
+      ['2026-12-08T13:30', 50],
+      ['2026-12-07T10:05', 35],
+    ]);
+    expect(summariesOf(world).at(-1)).toBe('Registrar treino feito: Pernas · 7 de dezembro');
+    expect(await refused(world, 'log_workout_session', { workoutId: first, date: TODAY, time: '23:00' })).toContain('not happened yet');
+    expect(await refused(world, 'log_workout_session', { workoutId: first, date: TODAY, memberId: marinaId })).toContain('someone else');
+  });
+
+  it('the time of the day is of where the person is, also around a change of clock', () => {
+    expect(instantOf('2026-12-07', '07:05', 'America/Sao_Paulo').toISOString()).toBe('2026-12-07T10:05:00.000Z');
+    expect(instantOf('2026-11-01', '00:30', 'America/New_York').toISOString()).toBe('2026-11-01T04:30:00.000Z');
+    expect(instantOf('2026-11-01', '03:30', 'America/New_York').toISOString()).toBe('2026-11-01T08:30:00.000Z');
+    expect(instantOf('2026-03-08', '03:30', 'America/New_York').toISOString()).toBe('2026-03-08T07:30:00.000Z');
+  });
+});
