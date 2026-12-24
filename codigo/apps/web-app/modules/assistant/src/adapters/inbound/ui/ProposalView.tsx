@@ -1,5 +1,5 @@
-// Something the assistant put together, to be reviewed before it is saved (RF-IA-PLANOS-001, RF-IA-REGISTRO-001,
-// RF-IA-RECEITA-001). Everything on it comes from the service.
+// Something the assistant put together, to be reviewed before it is saved (RF-IA-PLANOS-001, RF-IA-REGISTRO-001): a
+// workout plan, a meal, a menu or a recipe. Everything on it comes from the service.
 
 import { Badge, Button, ProposalCard, type ProposalCardItem } from '@mfp/ui';
 import { useState, type ReactNode } from 'react';

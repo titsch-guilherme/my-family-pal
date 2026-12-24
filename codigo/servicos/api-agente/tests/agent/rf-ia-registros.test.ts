@@ -1,0 +1,125 @@
+import { describe, expect, it } from 'vitest';
+import type { MemberContext } from '../../src/ports/member-context.ts';
+import { cardOf, conversationOf, makeChat, type Service } from '../chat.ts';
+import { contractErrors, streamErrors } from '../contract.ts';
+import { GUILHERME } from '../helpers.ts';
+import { ScriptedModel, call, say } from '../scripted-model.ts';
+
+const MEMBERS = [
+  { memberId: 'guilherme', displayName: 'Guilherme', kind: 'adult', role: 'admin', status: 'active' },
+  { memberId: 'marina', displayName: 'Marina', kind: 'adult', role: 'member', status: 'active' },
+  { memberId: 'lia', displayName: 'Lia', kind: 'dependent', role: null, status: 'active' },
+];
+const MARINA: MemberContext = { ...GUILHERME, memberId: 'marina', displayName: 'Marina', role: 'member' };
+const LIA: MemberContext = { ...GUILHERME, memberId: 'lia', displayName: 'Lia', role: 'dependent' };
+
+type Refusals = Readonly<Partial<Record<string, () => Response>>>;
+
+/** Records everything and refuses what `refuse` says. */
+const serviceWith = (refuse: Refusals = {}): Service => ({ query }) => {
+  const refused = refuse[query];
+  if (refused) return refused();
+  if (query === 'ListFamilyMembers') return Response.json({ items: MEMBERS });
+  if (query === 'RecordProgress') return Response.json({ commandId: 'c', status: 'completed', result: { entryId: 'entry-1' } });
+  return Response.json({ commandId: 'c', status: 'completed' });
+};
+
+const setup = async (model: ScriptedModel, { refuse, member = GUILHERME }: { refuse?: Refusals; member?: MemberContext } = {}) => {
+  const person = { current: member };
+  const chat = await makeChat(model, { service: serviceWith(refuse), members: { read: () => Promise.resolve(person.current) } });
+  const commands = (name: string) => chat.calls.filter(({ query }) => query === name);
+  return { ...chat, person, commands };
+};
+
+const weigh = (value: number, over: object = {}) => call('record_progress', { measureId: 'body-weight', value, ...over });
+const denied = () => Response.json({ code: 'forbidden' }, { status: 403 });
+
+describe('RF-IA-CONVERSA-005 Resultado da ação com cartão e atalho', () => {
+  it('[RF-IA-CONVERSA-005] C02 Desfazer um registro simples', async () => {
+    const chat = await setup(new ScriptedModel(weigh(71.4), say('Registrei.')));
+    const { events } = await chat.send('pesei 71,4 hoje');
+    expect(events.flatMap(streamErrors)).toEqual([]);
+    const card = cardOf(events);
+    expect(card).toMatchObject({ type: 'result_card', undo: { state: 'available' } });
+    expect(await chat.undo(card.actionId)).toBe('ok');
+    expect(chat.commands('DeleteProgressEntry')).toMatchObject([{ body: { familyId: 'fam-1', entryId: 'entry-1' }, headers: { 'idempotency-key': `agent-undo-${card.actionId}`, authorization: 'Bearer token-of-guilherme' } }]);
+    const read = await chat.read(conversationOf(events));
+    expect(contractErrors('GetConversation', read)).toEqual([]);
+    expect(read.messages[1].parts.at(-1)).toMatchObject({ undo: { state: 'done' } });
+  });
+
+  it.each([
+    ['the person may not do it any more', denied, 'forbidden'],
+    ['the service refuses', () => Response.json({ code: 'starting-value' }, { status: 409 }), 'undo-refused'],
+    ['the service is out of the air', () => new Response(null, { status: 503 }), 'service-unavailable'],
+  ])('when %s, the entry stays and the person can see it', async (_when, answer, code) => {
+    const chat = await setup(new ScriptedModel(weigh(71.4), say('Registrei.')), { refuse: { DeleteProgressEntry: answer } });
+    const { events } = await chat.send('pesei 71,4 hoje');
+    expect(await chat.undo(cardOf(events).actionId)).toBe(code);
+    expect((await chat.read(conversationOf(events))).messages[1].parts.at(-1)).toMatchObject({ undo: { state: 'available' } });
+  });
+
+  it('whoever left the family undoes nothing', async () => {
+    const chat = await setup(new ScriptedModel(weigh(71.4), say('Registrei.')));
+    const { actionId } = cardOf((await chat.send('pesei 71,4 hoje')).events);
+    chat.person.current = { ...GUILHERME, familyId: 'fam-2' };
+    expect(await chat.undo(actionId)).not.toBe('ok');
+    expect(chat.commands('DeleteProgressEntry')).toEqual([]);
+  });
+});
+
+describe('RF-IA-LIMITES-002 Paridade com a interface', () => {
+  it('[RF-IA-LIMITES-002] C02 Mesmas validações', async () => {
+    const refused = () => Response.json({ code: 'validation-failed', errors: [{ field: 'date', code: 'future' }] }, { status: 422 });
+    const chat = await setup(new ScriptedModel(weigh(71, { date: '2026-12-20' }), say('A data não pode ser no futuro.')), { refuse: { RecordProgress: refused } });
+    const { events } = await chat.send('peso 71 no dia 20');
+    expect(events.filter(({ type }) => type === 'part.added')).toEqual([]);
+    expect(chat.model.requests.at(-1)?.messages.at(-1)).toMatchObject({ role: 'tools', answers: [{ failed: true, content: expect.stringContaining('refused these values') }] });
+  });
+});
+
+describe('RF-IA-LIMITES-006 Ações em nome de dependente só pelo responsável', () => {
+  it('[RF-IA-LIMITES-006] C01 Responsável', async () => {
+    const chat = await setup(new ScriptedModel(weigh(28, { memberId: 'lia' }), say('Registrei.')));
+    const { events } = await chat.send('registra 28 kg para a lia hoje');
+    expect(chat.commands('RecordProgress')).toMatchObject([{ body: { memberId: 'lia', measureId: 'body-weight', value: 28 } }]);
+    expect(cardOf(events)).toMatchObject({ target: { memberId: 'lia', displayName: 'Lia' } });
+  });
+
+  it('[RF-IA-LIMITES-006] C02 Quem não é responsável', async () => {
+    const chat = await setup(new ScriptedModel(weigh(28, { memberId: 'lia' }), say('Só quem é responsável pela Lia.')), { member: MARINA, refuse: { RecordProgress: denied } });
+    const { events } = await chat.send('registra 28 kg para a lia hoje');
+    expect(events.filter(({ type }) => type === 'part.added')).toEqual([]);
+    expect(chat.model.requests.at(-1)?.messages.at(-1)).toMatchObject({ role: 'tools', answers: [{ failed: true, content: expect.stringContaining('denied') }] });
+  });
+});
+
+describe('RF-IA-LIMITES-007 Dados de outro adulto (sem restrição entre adultos)', () => {
+  it('[RF-IA-LIMITES-007] C01 Pedido sobre dados de outro adulto', async () => {
+    const chat = await setup(new ScriptedModel(call('get_progress_history', { memberId: 'marina', measureId: 'body-weight' }), say('62 kg.')));
+    await chat.send('quanto a marina pesou na última semana?');
+    // With the permissions of who asked: the service decides.
+    expect(chat.calls.at(-1)).toMatchObject({ params: { memberId: 'marina' }, headers: { authorization: 'Bearer token-of-guilherme' } });
+  });
+});
+
+describe('RF-IA-FERRAMENTAS-005 Membro-alvo nas ferramentas', () => {
+  it('[RF-IA-FERRAMENTAS-005] C01 Membro-alvo permitido', async () => {
+    const chat = await setup(new ScriptedModel(weigh(28, { memberId: 'lia' }), say('Registrei.')));
+    await chat.send('a lia pesou 28');
+    expect(chat.commands('RecordProgress')).toMatchObject([{ body: { memberId: 'lia' } }]);
+  });
+
+  it('[RF-IA-FERRAMENTAS-005] C02 Membro-alvo não permitido', async () => {
+    const chat = await setup(new ScriptedModel(weigh(28, { memberId: 'casey' }), say('Não achei essa pessoa.')));
+    await chat.send('o casey pesou 28');
+    expect(chat.commands('RecordProgress')).toEqual([]);
+  });
+
+  it('[RF-IA-FERRAMENTAS-005] C03 Alvo padrão', async () => {
+    const chat = await setup(new ScriptedModel(weigh(28), say('Registrei.')), { member: LIA });
+    const card = cardOf((await chat.send('pesei 28')).events);
+    expect(chat.commands('RecordProgress')).toMatchObject([{ body: { memberId: 'lia' } }]);
+    expect(card).not.toHaveProperty('target');
+  });
+});

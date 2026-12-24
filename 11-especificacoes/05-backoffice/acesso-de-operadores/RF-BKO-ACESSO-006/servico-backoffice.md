@@ -1,13 +1,13 @@
 ---
 id: ESP-RF-BKO-ACESSO-006-servico-backoffice
-status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-BKO-ACESSO-006
 componente: servico-backoffice
 deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/acesso-de-operadores/historias-de-usuario, 10-revisoes-de-requisitos/05-backoffice]
 afeta: [servico-backoffice]
-base: b1de648f671cdf79
+base: 9985d1aefec4bf14
 atualizado: 2026-12-24
 ---
 
@@ -24,7 +24,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-13-r01 (2026-12-13) |
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-24-r12 (2026-12-24) |
 | Auditoria de prontidão do RF | ✅ | sem falhas |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 4 publicados |
 | Perguntas em aberto ligadas ao RF | ✅ | todas decididas: BKO-P-18 |
@@ -76,7 +76,7 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 - **Níveis:** unidade (domínio e handlers) e integração (Fastify `inject`, adaptadores) em `tests/` de cada lado; contrato (payload validado pelo JSON Schema). Onde roda: CI ci-servicos-cqrs ([estratégia de testes](../../../../06-qualidade/estrategia-de-testes/README.md)).
 - **Camadas:** a coluna Camada vem da tabela **Casos de teste** do RF, aprovada na revisão. Cada caso precisa de um teste nessa camada (no registro, a coluna `Nível` começa pelo nome da camada), e a auditoria de desenvolvimento confere.
 - **Verificar antes do PR:** `pnpm typecheck && pnpm test && pnpm build` em `command-side` e `query-side` ([comandos de verificação](../../../../07-devops/README.md#comandos-de-verificação-o-mesmo-que-o-ci-roda)).
-- **Registro de validação:** [RF-BKO-ACESSO-006.md](../../../../06-qualidade/validacoes/05-backoffice/acesso-de-operadores/RF-BKO-ACESSO-006.md). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-BKO-ACESSO-006 --componentes bko,admin`. Cada componente preenche as próprias linhas (`Componente` = `bko`), acrescenta a execução e, no fim, `revalidar` e `indice 05-backoffice --matriz` (`/validar-requisito`).
+- **Registro de validação:** [RF-BKO-ACESSO-006.md](../../../../06-qualidade/validacoes/05-backoffice/acesso-de-operadores/RF-BKO-ACESSO-006.md). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-BKO-ACESSO-006 --componentes bko,admin`. Cada componente preenche as próprias linhas (`Componente` = `bko`), acrescenta a execução e, no fim, `revalidar` (`/validar-requisito`).
 - **Definition of Done:** [template de PR do componente](../../../../.github/PULL_REQUEST_TEMPLATE/servicos-cqrs.md); marque esta spec como `implementada` com `especificacao.py status`.
 
 ## 7. Base desta spec
@@ -88,7 +88,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RF | `RF-BKO-ACESSO-006` | `1bb27c2b571c074f` |
 | Cenário | `Convidar operador` | `7f9f7f4fe01a3e43` |
 | Cenário | `Desativar operador` | `f892ecce49873931` |
-| Cenário | `Mudar papel` | `089c7c3cc12e60f6` |
+| Cenário | `Mudar papel` | `14d1230de9e227c7` |
 | Cenário | `Sem permissão` | `94dd8404a85b9a8e` |
 | Cenário | `Último administrador` | `dd890a764c9399cc` |
 | RN | `RN-BKO-ACESSO-006` | `138e8227f643a5f4` |
@@ -112,3 +112,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-24 | criada | gerada a partir do RF aprovado |
 | 2026-12-24 | base alterada | Contrato `codigo/contratos/backoffice/admin/commands/AdminInviteOperator.v1.json` (ca72f64e→919b5239) |
 | 2026-12-24 | status a fazer → em implementação |  |
+| 2026-12-24 | base alterada; status em implementação → a atualizar | Cenário `Mudar papel` (089c7c3c→14d1230d) |

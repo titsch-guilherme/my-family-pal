@@ -1,8 +1,8 @@
 ---
 id: ESP-RF-ONB-REGISTRO-002-web-app
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
-responsavel: 
+responsavel: thread do onboarding
 rf: RF-ONB-REGISTRO-002
 componente: web-app
 deriva_de: [01-requisitos-funcionais/09-onboarding/capacidades/registro-no-aparelho/historias-de-usuario, 10-revisoes-de-requisitos/09-onboarding]
@@ -75,7 +75,7 @@ Sem contrato próprio. Matriz: —.
 | ApresentacaoModulos | `mfp-badge` | `success` | `Badge` | ✓ |
 | ApresentacaoModulos | `mfp-button` | `block`, `lg`, `primary`, `text` | `Button` | ✓ |
 | ApresentacaoModulos | `mfp-icon-button` | — | `IconButton` | ✓ |
-| ApresentacaoModulos | `mfp-module-scene` | `still` | `ModuleScene` | falta |
+| ApresentacaoModulos | `mfp-module-scene` | `still` | `ModuleScene` | ✓ |
 | ApresentacaoModulos | `mfp-progress` | — | `ProgressBar` | ✓ |
 | ApresentacaoModulos | `mfp-progress-label` | — | `ProgressLabel` | falta |
 
@@ -156,6 +156,7 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 - **DEC-932** (2026-12-20): **O PR 396 entra com o portão bloqueado só pela jornada 12 do 03 no web.** O PR corrige o que a jornada acusa depois do aceite do convite (a tela relê o contexto da conta antes de ir ao Início), e o E2E roda contra o que está publicado, então a jornada só passa depois do merge e do deploy-dev. A exceção vale só para…
 - **DEC-1373** (2026-12-24): **Rodada r01 do módulo 09 aprovada inteira:** 13 RFs com os casos de teste, 3 capacidades, o artefato `apresentacoes`, ADR-0091, as sugestões ONB-P-01 a ONB-P-09, a tela ApresentacaoModulos, o componente ModuleScene e o fluxo 01. Com a auditoria de requisitos passando, a implementação pode começar
 - **DEC-1374** (2026-12-24): **Textos do onboarding que a rodada não tinha em en-US:** "Get to know the app" (Conheça o app), "Tour progress" (Progresso da apresentação), "What changed here" (O que mudou por aqui) e "New in {module}" também quando há várias novidades. O nome do módulo é o da navegação, então Alimentação é "Food" em en-US
+- **DEC-1375** (2026-12-24): **O registro guarda só os módulos vistos, também quando a primeira apresentação é interrompida.** A `RN-ONB-REGISTRO-001` e a `RN-ONB-NOVIDADE-002` valem como aprovadas. O registro não distingue quem parou no meio de quem recebeu um módulo novo, então, ao reabrir, os módulos que faltaram aparecem com a etiqueta "Nov…
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
 
@@ -187,7 +188,7 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 - **Níveis:** unidade e componente (Vitest + Testing Library) em `tests/`. Onde roda: CI ci-web-app ([estratégia de testes](../../../../06-qualidade/estrategia-de-testes/README.md)).
 - **Camadas:** a coluna Camada vem da tabela **Casos de teste** do RF, aprovada na revisão. Cada caso precisa de um teste nessa camada (no registro, a coluna `Nível` começa pelo nome da camada), e a auditoria de desenvolvimento confere.
 - **Verificar antes do PR:** `pnpm --filter "./apps/web-app/**" run "/^(typecheck|test|lint)$/"` (em `codigo/`) ([comandos de verificação](../../../../07-devops/README.md#comandos-de-verificação-o-mesmo-que-o-ci-roda)).
-- **Registro de validação:** `06-qualidade/validacoes/09-onboarding/registro-no-aparelho/RF-ONB-REGISTRO-002.md` (ainda não criado). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-ONB-REGISTRO-002 --componentes and,ios,web`. Cada componente preenche as próprias linhas (`Componente` = `web`), acrescenta a execução e, no fim, `revalidar` (`/validar-requisito`).
+- **Registro de validação:** [RF-ONB-REGISTRO-002.md](../../../../06-qualidade/validacoes/09-onboarding/registro-no-aparelho/RF-ONB-REGISTRO-002.md). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-ONB-REGISTRO-002 --componentes and,ios,web`. Cada componente preenche as próprias linhas (`Componente` = `web`), acrescenta a execução e, no fim, `revalidar` (`/validar-requisito`).
 - **Definition of Done:** [template de PR do componente](../../../../.github/PULL_REQUEST_TEMPLATE/web-app.md); marque esta spec como `implementada` com `especificacao.py status`.
 
 ## 8. Base desta spec
@@ -222,3 +223,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-24 | criada | gerada a partir do RF aprovado |
+| 2026-12-24 | status a fazer → em implementação | thread do onboarding |

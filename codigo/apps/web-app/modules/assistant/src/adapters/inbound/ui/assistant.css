@@ -1,6 +1,7 @@
 /* Assistente (approved prototype assistente-ia/Assistente). */
 .ast-greeting { margin-block: auto; }
 .ast-open { align-self: flex-start; text-decoration: none; }
+.ast-choices { display: flex; flex-wrap: wrap; gap: var(--mfp-space-2); align-self: flex-start; max-width: 88%; }
 .ast-actions-end { align-self: flex-end; margin-top: 0; }
 .mfp-pane > .ast-composer { flex: none; }
 /* Same centered column as the bar and the body from medium up. */

@@ -3,6 +3,7 @@ import DeleteConversation from '@mfp/contracts/agent/commands/DeleteConversation
 import ResolvePendingAction from '@mfp/contracts/agent/commands/ResolvePendingAction.v1.json' with { type: 'json' };
 import SendMessage from '@mfp/contracts/agent/commands/SendMessage.v1.json' with { type: 'json' };
 import StopResponse from '@mfp/contracts/agent/commands/StopResponse.v1.json' with { type: 'json' };
+import UndoAssistantAction from '@mfp/contracts/agent/commands/UndoAssistantAction.v1.json' with { type: 'json' };
 import GetAssistantStart from '@mfp/contracts/agent/queries/GetAssistantStart.v1.json' with { type: 'json' };
 import GetConversation from '@mfp/contracts/agent/queries/GetConversation.v1.json' with { type: 'json' };
 import ListConversations from '@mfp/contracts/agent/queries/ListConversations.v1.json' with { type: 'json' };
@@ -61,13 +62,14 @@ const command = (contract: CommandContract, run: Run): Operation => ({
   run,
 });
 
-export const operationsOf = ({ getAssistantStart, conversations, listMyActions, resolvePendingAction, sendMessage }: Handlers): readonly Operation[] => [
+export const operationsOf = ({ getAssistantStart, conversations, listMyActions, resolvePendingAction, sendMessage, undoAction }: Handlers): readonly Operation[] => [
   query(GetAssistantStart, getAssistantStart),
   query(ListConversations, conversations.list),
   query(GetConversation, conversations.get),
   query(ListMyAssistantActions, listMyActions),
   { name: SendMessage.title, kind: 'stream', inputSchema: bodySchema(SendMessage), open: sendMessage },
   command(ResolvePendingAction, resolvePendingAction),
+  command(UndoAssistantAction, undoAction),
   command(StopResponse, conversations.stop),
   command(DeleteConversation, conversations.delete),
   command(DeleteAllConversations, conversations.deleteAll),

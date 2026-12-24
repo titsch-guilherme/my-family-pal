@@ -1,4 +1,4 @@
-import type { AnswerEvent, Conversation, Decision, Resolution, UndoResult } from './conversation.ts';
+import type { AnswerEvent, Choice, Conversation, Decision, Feedback, Resolution, UndoResult } from './conversation.ts';
 import type { SessionContext } from './workout.ts';
 
 export interface AssistantStart {
@@ -38,6 +38,8 @@ export interface AssistantRequest {
   readonly clientMessageId: string;
   readonly text: string;
   readonly suggestionId?: string;
+  /** The touch on a button: `text` is what it says, and only shows on the screen. */
+  readonly choice?: Choice;
   readonly locale: 'pt-BR' | 'en-US';
   /** What is on the workout panel, only in the workout mode (ADR-0065). */
   readonly sessionContext?: SessionContext;
@@ -71,5 +73,7 @@ export interface AssistantGateway {
   decide(pendingActionId: string, decision: Decision): Promise<Resolution>;
   /** The touch on "Desfazer" (RF-IA-CONVERSA-005). Safe to repeat. Fails when no answer came back. */
   undo(actionId: string): Promise<UndoResult>;
+  /** What the person says of an answer (RF-IA-CONVERSA-017). The last one counts. */
+  rate(conversationId: string, messageId: string, feedback: Feedback): Promise<void>;
   stop(conversationId: string, messageId: string): Promise<void>;
 }

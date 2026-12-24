@@ -36,6 +36,19 @@ describe('HTTP gateway of the assistant', () => {
     expect(events).toEqual([{ type: 'part.added', messageId: 'a', partIndex: 0, part: { type: 'unknown' } }]);
   });
 
+  it('sends the touch on a button without a text of its own, and the rating with only what was said', async () => {
+    const { requests, gateway } = http({});
+    const choice = { choiceId: 'ch', optionId: 'food-1' };
+    for await (const _ of gateway.send({ clientMessageId: 'q1', text: 'Iogurte grego', choice, locale: 'pt-BR', conversationId: 'c1' }));
+    await gateway.rate('c1', 'a1', { rating: 'not_helped', reason: 'other', shareConversation: false });
+    await gateway.rate('c1', 'a1', {});
+    expect(requests.map(({ body }) => body)).toEqual([
+      { clientMessageId: 'q1', choice, locale: 'pt-BR', conversationId: 'c1', inputMode: 'text' },
+      { conversationId: 'c1', messageId: 'a1', rating: 'not_helped', reason: 'other', shareConversation: false },
+      { conversationId: 'c1', messageId: 'a1' },
+    ]);
+  });
+
   it('reads a conversation and stops an answer', async () => {
     const { requests, gateway } = http({ data: { conversationId: 'c1', title: 'x', messages: [{ messageId: 'm', role: 'user', state: 'complete', createdAt: 'x', parts: [{ type: 'attachment' }] }] } });
     expect(await gateway.conversation('c1')).toEqual({ conversationId: 'c1', messages: [{ messageId: 'm', role: 'user', state: 'complete', parts: [{ type: 'unknown' }] }] });

@@ -1,7 +1,7 @@
 // Remote registry: loads each module once, validates the contract, isolates failures (one remote down
 // does not bring down the shell) and exposes an immutable snapshot to the UI (useSyncExternalStore).
 
-import { MODULE_IDS, type ModuleId } from '@mfp/web-navigation';
+import { MODULE_IDS, ON_DEMAND_MODULES, type ModuleId } from '@mfp/web-navigation';
 import { assertFeatureModule, type FeatureModule } from '@mfp/web-navigation/react';
 import { noopTelemetry, type Telemetry } from '@mfp/web-telemetry';
 
@@ -26,7 +26,7 @@ export interface RemoteRegistry {
   load(id: ModuleId): Promise<FeatureModule>;
   /** New attempt after a failure ("Tentar de novo" button). */
   retry(id: ModuleId): Promise<FeatureModule>;
-  /** Loads all the configured ones in parallel, without throwing (so the navigation knows the navItems). */
+  /** Loads the configured ones in parallel, except the on-demand ones, without throwing (so the navigation knows the navItems). */
   preloadAll(): Promise<void>;
 }
 
@@ -132,7 +132,7 @@ export function createRemoteRegistry(options: RemoteRegistryOptions): RemoteRegi
       return load(id);
     },
     async preloadAll() {
-      await Promise.allSettled(options.configured.filter((id): id is ModuleId => id in states).map((id) => load(id)));
+      await Promise.allSettled(options.configured.filter((id): id is ModuleId => id in states).filter((id) => !ON_DEMAND_MODULES.includes(id)).map((id) => load(id)));
     },
   };
 }

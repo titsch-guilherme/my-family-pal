@@ -16,6 +16,7 @@ export type WriteAction = (actionId: string, entry: ActionEntry) => Promise<void
 
 export interface ActionRecorder {
   readonly newId: () => string;
+  readonly now: () => Date;
   readonly write: WriteAction;
 }
 

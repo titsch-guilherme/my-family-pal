@@ -27,6 +27,11 @@ const check = (name, ok, detail) => {
 const open = async (route, { width = 390, height = 844, scale = 1 } = {}) => {
   const context = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: scale, locale: 'pt-BR', hasTouch: true, isMobile: true });
   const page = await context.newPage();
+  // The module tour (09-onboarding) would open over the Home of a clean browser.
+  await page.addInitScript(() => {
+    const seen = Object.fromEntries(['family', 'nutrition', 'health', 'tasks-calendar', 'assistant'].map((id) => [id, 9999]));
+    localStorage.setItem('mfp.onboarding.seen', JSON.stringify({ version: 1, seen }));
+  });
   await page.addInitScript(() => {
     let keyboard = 0;
     const viewport = Object.assign(new EventTarget(), { offsetTop: 0, scale: 1 });
