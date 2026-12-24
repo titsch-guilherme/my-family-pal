@@ -2,7 +2,7 @@
 id: VAL-RF-IA-CARDAPIO-001
 status: rascunho
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/cardapio-por-pedido/historias-de-usuario]
-afeta: [web-app]
+afeta: [api-agente, web-app]
 rf: RF-IA-CARDAPIO-001
 status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
 atualizado: 2026-12-24
@@ -64,15 +64,25 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
+| C01 Excluir um ingrediente ou uma categoria | agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C01 Excluir um ingrediente ou uma categoria | web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C02 Fixar uma receita | agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C02 Fixar uma receita | web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C03 Limitar o tempo de preparo | agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C03 Limitar o tempo de preparo | web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
-| C04 Cartão do cardápio | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/cardapio-e-tentativas.test.tsx` | Local (Vitest) | E1 | passou |
-| C04 Cartão do cardápio | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (Chromium) | E1 | passou |
+| C04 Cartão do cardápio | agente | unitário | `codigo/servicos/api-agente/tests/conversations/menu.test.ts` | Local (Vitest) | E2 | passou |
+| C04 Cartão do cardápio | agente | mockado | `codigo/servicos/api-agente/tests/conversations/menu.test.ts` | Local (Vitest) | E2 | passou |
+| C04 Cartão do cardápio | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/cardapio-e-tentativas.test.tsx` | Local (Vitest) | E2 | passou |
+| C04 Cartão do cardápio | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (Chromium) | E2 | passou |
+| C05 Pedido que não pode ser atendido | agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C05 Pedido que não pode ser atendido | web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C06 Receita pedida não existe | agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C06 Receita pedida não existe | web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C07 Pedido que o app não sabe aplicar | agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C07 Pedido que o app não sabe aplicar | web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C08 Substituir um cardápio existente | agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C08 Substituir um cardápio existente | web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C09 Restrições permanentes continuam valendo | agente | unitário | `codigo/servicos/api-agente/tests/conversations/menu.test.ts` | Local (Vitest) | E2 | passou |
 | C09 Restrições permanentes continuam valendo | web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 
 ## 2. Execuções
@@ -82,6 +92,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
 | E1 | 2026-12-24 | `72031b5d` | Local Linux (nuvem): Vitest (web-app: assistant 134) e capturas no Chromium | passou | PR titsch-guilherme/my-family-pal#587; anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/` |
+| E2 | 2026-12-24 | `e5a3872d1` | Local Linux (nuvem): Vitest (api-agente 560; web-app: assistant 150) e capturas no Chromium | passou | PR titsch-guilherme/my-family-pal#617; anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/` |
 
 ## 3. RNF verificados junto
 

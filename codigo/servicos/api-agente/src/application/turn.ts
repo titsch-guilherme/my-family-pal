@@ -11,11 +11,6 @@ import type { AssistantTool, PreparedChange, ToolContext, ToolOutcome } from '..
 import type { TurnLog } from '../ports/turn-log.ts';
 import { recordedOutcome, type ActionRecorder } from './action-recorder.ts';
 
-const MODEL_ATTEMPTS = 2;
-
-/** Times the model can correct a proposal that did not pass (ADR-0054 §2). */
-const PROPOSAL_CORRECTIONS = 2;
-
 /** Longest result of a tool handed to the model: a few thousand tokens. */
 const MAX_RESULT_CHARS = 20_000;
 
@@ -125,6 +120,8 @@ class ToolGate {
   readonly #context: ToolContext;
   readonly #log: TurnLog;
   readonly #records: ActionRecorder;
+  /** Times the model can correct a proposal that did not pass (ADR-0054 §2). */
+  readonly #corrections: number;
   readonly #answered = new Map<string, Promise<ToolOutcome>>();
   readonly #closed = new Set<string>();
   #repeats = 0;
@@ -144,11 +141,12 @@ class ToolGate {
   readonly #lookedUp = new Set<string>();
   readonly #made = new Set<ToolOutcome | string>();
 
-  constructor(tools: readonly AssistantTool[], context: ToolContext, log: TurnLog, records: ActionRecorder) {
+  constructor(tools: readonly AssistantTool[], context: ToolContext, log: TurnLog, records: ActionRecorder, corrections: number) {
     this.#tools = new Map(tools.map((tool) => [tool.name, tool]));
     this.#context = context;
     this.#log = log;
     this.#records = records;
+    this.#corrections = corrections;
   }
 
   /** Answers to one round of calls, in order, or the limit that ends the request. Queries of a round run together. */
@@ -185,7 +183,7 @@ class ToolGate {
         pending.push(promise);
       }
     }
-    if (this.#badProposals > PROPOSAL_CORRECTIONS) return this.#cutProposal(calls);
+    if (this.#badProposals > this.#corrections) return this.#cutProposal(calls);
     if (invalid) {
       this.#invalidRounds += 1;
       if (this.#invalidRounds > 1) return { cut: 'invalidCall', tool: invalid };
@@ -193,7 +191,7 @@ class ToolGate {
     for (const go of accepted) go();
 
     const outcomes = await Promise.all(pending);
-    if (this.#badProposals > PROPOSAL_CORRECTIONS) return this.#cutProposal(calls);
+    if (this.#badProposals > this.#corrections) return this.#cutProposal(calls);
     const shown = this.#show(outcomes);
     return {
       // The same change twice in a round is one.
@@ -305,7 +303,7 @@ export const runTurn = async (deps: TurnDeps, input: TurnInput): Promise<TurnRes
   const { messageId, stopped } = input;
   const deadline = AbortSignal.timeout(limits.durationMs);
   const signal = AbortSignal.any([stopped, deadline]);
-  const gate = new ToolGate(input.tools, input.toolContext, log, deps.records);
+  const gate = new ToolGate(input.tools, input.toolContext, log, deps.records, limits.corrections);
   const changing = new Set(input.tools.filter(({ change }) => change).map(({ name }) => name));
   const text = new AnswerText();
   const messages: ModelMessage[] = [...input.history];
@@ -362,7 +360,7 @@ export const runTurn = async (deps: TurnDeps, input: TurnInput): Promise<TurnRes
         }
         checkSignals();
         if (!(error instanceof ModelError)) throw error;
-        if (error.temporary && received === 0 && attempt < MODEL_ATTEMPTS) continue;
+        if (error.temporary && received === 0 && attempt <= limits.transientRetries) continue;
         log.record('turn.failed', { reason: 'model_unavailable', temporary: error.temporary, error_type: error.cause instanceof Error ? error.cause.name : 'none' });
         throw failed(NOTICES.unavailable);
       }

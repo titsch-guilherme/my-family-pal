@@ -2,6 +2,7 @@
 // role and the members come from the identity service (QRY-GetMyContext, QRY-ListFamilyMembers).
 
 import { nutritionReadScope } from '@mfp/contracts/nutrition/read-scopes.ts';
+import { uiLocale } from '@mfp/web-navigation';
 import { command, isHttpError, query, readYourWritesOf, versionsParam, type HttpClient } from '@mfp/web-networking';
 import { withTimeZone } from './nutrition-http-client.ts';
 import type { Member, MemberRestrictions, MenuContext, MenuGuide, RecipeInfo, RecipeOption, WeeklyMenu } from '../../domain/menu.ts';
@@ -90,7 +91,7 @@ export function createHttpMenuGateway(client: HttpClient): MenuGateway {
     },
     getWeeklyMenu: async (familyId, weekStart, call) => (await get<{ menu: WeeklyMenu | null }>('nutrition', 'GetWeeklyMenu', { familyId, weekStart }, call)).menu,
     generateMenu: (familyId, weekStart, options) =>
-      send<{ menuId: string; warnings: string[] }>('GenerateWeeklyMenu', { familyId, weekStart, replaceExisting: options.replaceExisting, options: { includeLateSnack: options.includeLateSnack } }),
+      send<{ menuId: string; warnings: string[] }>('GenerateWeeklyMenu', { familyId, weekStart, replaceExisting: options.replaceExisting, options: { includeLateSnack: options.includeLateSnack }, locale: uiLocale() }),
     updateMeal: async (familyId, menuId, input) => void (await send('UpdateMenuMeal', { familyId, menuId, ...input })),
     approveMenu: async (familyId, menuId) => void (await send('ApproveWeeklyMenu', { familyId, menuId })),
     getSetupGuide: (familyId, call) => get<MenuGuide>('nutrition', 'GetMenuSetupGuide', { familyId }, call),

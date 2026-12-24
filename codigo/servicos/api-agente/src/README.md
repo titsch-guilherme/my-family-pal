@@ -16,4 +16,4 @@ Código do `api-agente`: hexagonal, em torno de um servidor Fastify (porta 8080,
 | `ports/` | LLM, ferramentas (cliente dos contratos CQRS), conversas/memória, auditoria, validação de token |
 | `adapters/inbound/` | `http/` (Fastify: `/invocations`, `/ping`, streaming), `lambda/` (API Gateway REST, resposta em stream) |
 | `adapters/outbound/` | `llm/` (Bedrock Converse + Guardrails), `tools/` (HTTP para `/api/<servico>/v1/...` com o token do usuário; lista de hosts permitidos; `catalog.generated.ts` vem de `pnpm generate:tools` e `card-lines.generated.ts` de `pnpm generate:texts`), DynamoDB `mfp-<env>-agente`, `auth/` (JWKS do Cognito) |
-| `main/` | composition root (`container.ts`), `lambda.ts` e `runtime.ts` (entradas na AWS: Lambda e container), `server.ts` e `local.ts` (só local) |
+| `main/` | composition root (`container.ts`), as entradas de gestão do backoffice (`admin-*.ts`, com pastas `admin/` nas outras camadas), `lambda.ts` e `runtime.ts` (entradas na AWS: Lambda e container), `server.ts` e `local.ts` (só local) |
