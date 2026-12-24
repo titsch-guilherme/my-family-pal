@@ -913,8 +913,8 @@
       "descricao": "Sem conexão, tocar em \"Adicionar membro\": Snackbar e nada enfileirado",
       "roteiro": "dados-acao-indisponivel",
       "dados": "app com adaptadores simulados",
-      "sha": "9c0c4367b",
-      "capturado_em": "2026-12-23T21:34:03",
+      "sha": "7004fdcb6",
+      "capturado_em": "2026-12-24T18:35:52",
       "origem": "xctest-render"
     },
     {
@@ -934,8 +934,8 @@
       "descricao": "Sem conexão, tocar em \"Adicionar membro\": Snackbar e nada enfileirado",
       "roteiro": "dados-acao-indisponivel",
       "dados": "app com adaptadores simulados",
-      "sha": "9c0c4367b",
-      "capturado_em": "2026-12-23T21:34:03",
+      "sha": "7004fdcb6",
+      "capturado_em": "2026-12-24T18:35:52",
       "origem": "xctest-render"
     },
     {
@@ -955,8 +955,8 @@
       "descricao": "Fim de puxar para atualizar: a lista fica no mesmo lugar",
       "roteiro": "dados-atualizado",
       "dados": "app com adaptadores simulados",
-      "sha": "9c0c4367b",
-      "capturado_em": "2026-12-23T21:34:03",
+      "sha": "7004fdcb6",
+      "capturado_em": "2026-12-24T18:35:52",
       "origem": "xctest-render"
     },
     {
@@ -976,8 +976,8 @@
       "descricao": "Fim de puxar para atualizar: a lista fica no mesmo lugar",
       "roteiro": "dados-atualizado",
       "dados": "app com adaptadores simulados",
-      "sha": "9c0c4367b",
-      "capturado_em": "2026-12-23T21:34:03",
+      "sha": "7004fdcb6",
+      "capturado_em": "2026-12-24T18:35:52",
       "origem": "xctest-render"
     },
     {
@@ -1016,8 +1016,8 @@
       "descricao": "Família abre com o que está guardado, sem aviso de dado antigo",
       "roteiro": "dados-guardado",
       "dados": "app com adaptadores simulados",
-      "sha": "9c0c4367b",
-      "capturado_em": "2026-12-23T21:34:03",
+      "sha": "7004fdcb6",
+      "capturado_em": "2026-12-24T18:35:52",
       "origem": "xctest-render"
     },
     {
@@ -1037,8 +1037,8 @@
       "descricao": "Família abre com o que está guardado, sem aviso de dado antigo",
       "roteiro": "dados-guardado",
       "dados": "app com adaptadores simulados",
-      "sha": "9c0c4367b",
-      "capturado_em": "2026-12-23T21:34:03",
+      "sha": "7004fdcb6",
+      "capturado_em": "2026-12-24T18:35:52",
       "origem": "xctest-render"
     },
     {
@@ -1079,8 +1079,8 @@
       "descricao": "Sem conexão: banner com a hora dos dados e \"Adicionar membro\" indisponível",
       "roteiro": "dados-sem-conexao",
       "dados": "app com adaptadores simulados",
-      "sha": "9c0c4367b",
-      "capturado_em": "2026-12-23T21:34:03",
+      "sha": "7004fdcb6",
+      "capturado_em": "2026-12-24T18:35:52",
       "origem": "xctest-render"
     },
     {
@@ -1102,8 +1102,8 @@
       "descricao": "Sem conexão: banner com a hora dos dados e \"Adicionar membro\" indisponível",
       "roteiro": "dados-sem-conexao",
       "dados": "app com adaptadores simulados",
-      "sha": "9c0c4367b",
-      "capturado_em": "2026-12-23T21:34:03",
+      "sha": "7004fdcb6",
+      "capturado_em": "2026-12-24T18:35:52",
       "origem": "xctest-render"
     },
     {
@@ -1153,8 +1153,8 @@
       "descricao": "Barra inferior no celular: cinco destinos na ordem padrão, Família ativa",
       "roteiro": "nav-barra",
       "dados": "app com adaptadores simulados",
-      "sha": "9c0c4367b",
-      "capturado_em": "2026-12-23T21:34:03",
+      "sha": "7004fdcb6",
+      "capturado_em": "2026-12-24T18:35:52",
       "origem": "xctest-render"
     },
     {
@@ -1184,8 +1184,8 @@
       "descricao": "Barra inferior no celular: cinco destinos na ordem padrão, Família ativa",
       "roteiro": "nav-barra",
       "dados": "app com adaptadores simulados",
-      "sha": "9c0c4367b",
-      "capturado_em": "2026-12-23T21:34:04",
+      "sha": "7004fdcb6",
+      "capturado_em": "2026-12-24T18:35:53",
       "origem": "xctest-render"
     },
     {
@@ -1227,8 +1227,8 @@
       "descricao": "A Lia, com a conta vinculada de dependente: os mesmos cinco destinos e Família sem ações",
       "roteiro": "nav-dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "9c0c4367b",
-      "capturado_em": "2026-12-23T21:34:04",
+      "sha": "7004fdcb6",
+      "capturado_em": "2026-12-24T18:35:53",
       "origem": "xctest-render"
     },
     {
@@ -1249,8 +1249,8 @@
       "descricao": "A Lia, com a conta vinculada de dependente: os mesmos cinco destinos e Família sem ações",
       "roteiro": "nav-dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "9c0c4367b",
-      "capturado_em": "2026-12-23T21:34:04",
+      "sha": "7004fdcb6",
+      "capturado_em": "2026-12-24T18:35:53",
       "origem": "xctest-render"
     },
     {
@@ -1292,8 +1292,8 @@
       "descricao": "Tela de entrada (convite recebido) sem barra, rail nem gaveta",
       "roteiro": "nav-entrada",
       "dados": "app com adaptadores simulados",
-      "sha": "9c0c4367b",
-      "capturado_em": "2026-12-23T21:34:04",
+      "sha": "7004fdcb6",
+      "capturado_em": "2026-12-24T18:35:53",
       "origem": "xctest-render"
     },
     {
@@ -1313,8 +1313,8 @@
       "descricao": "Tela de entrada (convite recebido) sem barra, rail nem gaveta",
       "roteiro": "nav-entrada",
       "dados": "app com adaptadores simulados",
-      "sha": "9c0c4367b",
-      "capturado_em": "2026-12-23T21:34:04",
+      "sha": "7004fdcb6",
+      "capturado_em": "2026-12-24T18:35:53",
       "origem": "xctest-render"
     },
     {
@@ -1338,8 +1338,8 @@
       "descricao": "Gaveta em tela larga",
       "roteiro": "nav-gaveta",
       "dados": "app com adaptadores simulados",
-      "sha": "9c0c4367b",
-      "capturado_em": "2026-12-23T21:34:04",
+      "sha": "7004fdcb6",
+      "capturado_em": "2026-12-24T18:35:53",
       "origem": "xctest-render"
     },
     {
@@ -1363,8 +1363,8 @@
       "descricao": "Gaveta em tela larga",
       "roteiro": "nav-gaveta",
       "dados": "app com adaptadores simulados",
-      "sha": "9c0c4367b",
-      "capturado_em": "2026-12-23T21:34:04",
+      "sha": "7004fdcb6",
+      "capturado_em": "2026-12-24T18:35:53",
       "origem": "xctest-render"
     },
     {
@@ -1409,8 +1409,8 @@
       "descricao": "Gaveta em tela larga",
       "roteiro": "nav-gaveta",
       "dados": "app com adaptadores simulados",
-      "sha": "9c0c4367b",
-      "capturado_em": "2026-12-23T21:34:04",
+      "sha": "7004fdcb6",
+      "capturado_em": "2026-12-24T18:35:53",
       "origem": "xctest-render"
     },
     {
@@ -1434,8 +1434,8 @@
       "descricao": "Gaveta em tela larga",
       "roteiro": "nav-gaveta",
       "dados": "app com adaptadores simulados",
-      "sha": "9c0c4367b",
-      "capturado_em": "2026-12-23T21:34:04",
+      "sha": "7004fdcb6",
+      "capturado_em": "2026-12-24T18:35:53",
       "origem": "xctest-render"
     },
     {
@@ -1476,8 +1476,8 @@
       "descricao": "Saúde aberta a partir de \"Mais\": \"Mais\" fica ativo na barra (teste com sete destinos; o app tem cinco)",
       "roteiro": "nav-mais-atual",
       "dados": "app com adaptadores simulados",
-      "sha": "9c0c4367b",
-      "capturado_em": "2026-12-23T21:34:04",
+      "sha": "7004fdcb6",
+      "capturado_em": "2026-12-24T18:35:53",
       "origem": "xctest-render"
     },
     {
@@ -1497,8 +1497,8 @@
       "descricao": "Saúde aberta a partir de \"Mais\": \"Mais\" fica ativo na barra (teste com sete destinos; o app tem cinco)",
       "roteiro": "nav-mais-atual",
       "dados": "app com adaptadores simulados",
-      "sha": "9c0c4367b",
-      "capturado_em": "2026-12-23T21:34:04",
+      "sha": "7004fdcb6",
+      "capturado_em": "2026-12-24T18:35:53",
       "origem": "xctest-render"
     },
     {
@@ -1518,8 +1518,8 @@
       "descricao": "Entrada \"Personalizar navegação\" nas Preferências do próprio perfil (r27 do 01, IDF-P-25)",
       "roteiro": "nav-mais-personalizar",
       "dados": "app com adaptadores simulados",
-      "sha": "9c0c4367b",
-      "capturado_em": "2026-12-23T21:34:04",
+      "sha": "7004fdcb6",
+      "capturado_em": "2026-12-24T18:35:53",
       "origem": "xctest-render"
     },
     {
@@ -1539,8 +1539,8 @@
       "descricao": "Entrada \"Personalizar navegação\" nas Preferências do próprio perfil (r27 do 01, IDF-P-25)",
       "roteiro": "nav-mais-personalizar",
       "dados": "app com adaptadores simulados",
-      "sha": "9c0c4367b",
-      "capturado_em": "2026-12-23T21:34:04",
+      "sha": "7004fdcb6",
+      "capturado_em": "2026-12-24T18:35:53",
       "origem": "xctest-render"
     },
     {
@@ -1581,8 +1581,8 @@
       "descricao": "Ordem salva: a confirmação é a mesma com e sem conexão",
       "roteiro": "nav-ordem-salva",
       "dados": "app com adaptadores simulados",
-      "sha": "9c0c4367b",
-      "capturado_em": "2026-12-23T21:34:04",
+      "sha": "7004fdcb6",
+      "capturado_em": "2026-12-24T18:35:53",
       "origem": "xctest-render"
     },
     {
@@ -1604,8 +1604,8 @@
       "descricao": "Ordem salva: a confirmação é a mesma com e sem conexão",
       "roteiro": "nav-ordem-salva",
       "dados": "app com adaptadores simulados",
-      "sha": "9c0c4367b",
-      "capturado_em": "2026-12-23T21:34:04",
+      "sha": "7004fdcb6",
+      "capturado_em": "2026-12-24T18:35:53",
       "origem": "xctest-render"
     },
     {
@@ -1626,8 +1626,8 @@
       "descricao": "Personalizar a ordem dos destinos (Início fixo, restaurar padrão)",
       "roteiro": "nav-personalizar",
       "dados": "app com adaptadores simulados",
-      "sha": "9c0c4367b",
-      "capturado_em": "2026-12-23T21:34:04",
+      "sha": "7004fdcb6",
+      "capturado_em": "2026-12-24T18:35:53",
       "origem": "xctest-render"
     },
     {
@@ -1648,8 +1648,8 @@
       "descricao": "Personalizar a ordem dos destinos (Início fixo, restaurar padrão)",
       "roteiro": "nav-personalizar",
       "dados": "app com adaptadores simulados",
-      "sha": "9c0c4367b",
-      "capturado_em": "2026-12-23T21:34:04",
+      "sha": "7004fdcb6",
+      "capturado_em": "2026-12-24T18:35:53",
       "origem": "xctest-render"
     },
     {
@@ -1693,8 +1693,8 @@
       "descricao": "Rail na largura média (foldable, tablet em retrato)",
       "roteiro": "nav-rail",
       "dados": "app com adaptadores simulados",
-      "sha": "9c0c4367b",
-      "capturado_em": "2026-12-23T21:34:04",
+      "sha": "7004fdcb6",
+      "capturado_em": "2026-12-24T18:35:53",
       "origem": "xctest-render"
     },
     {
@@ -1719,8 +1719,8 @@
       "descricao": "Rail na largura média (foldable, tablet em retrato)",
       "roteiro": "nav-rail",
       "dados": "app com adaptadores simulados",
-      "sha": "9c0c4367b",
-      "capturado_em": "2026-12-23T21:34:04",
+      "sha": "7004fdcb6",
+      "capturado_em": "2026-12-24T18:35:53",
       "origem": "xctest-render"
     },
     {
@@ -1761,8 +1761,8 @@
       "descricao": "Alimentação com as seções Cardápio, Diário, Receitas e Alimentos",
       "roteiro": "nav-secoes-alimentacao",
       "dados": "app com adaptadores simulados",
-      "sha": "9c0c4367b",
-      "capturado_em": "2026-12-23T21:34:04",
+      "sha": "7004fdcb6",
+      "capturado_em": "2026-12-24T18:35:53",
       "origem": "xctest-render"
     },
     {
@@ -1782,8 +1782,8 @@
       "descricao": "Alimentação com as seções Cardápio, Diário, Receitas e Alimentos",
       "roteiro": "nav-secoes-alimentacao",
       "dados": "app com adaptadores simulados",
-      "sha": "9c0c4367b",
-      "capturado_em": "2026-12-23T21:34:04",
+      "sha": "7004fdcb6",
+      "capturado_em": "2026-12-24T18:35:54",
       "origem": "xctest-render"
     },
     {
@@ -1803,8 +1803,8 @@
       "descricao": "Saúde com as seções Treinos, Objetivos e Medidas no topo",
       "roteiro": "nav-secoes",
       "dados": "app com adaptadores simulados",
-      "sha": "9c0c4367b",
-      "capturado_em": "2026-12-23T21:34:04",
+      "sha": "7004fdcb6",
+      "capturado_em": "2026-12-24T18:35:54",
       "origem": "xctest-render"
     },
     {
@@ -1824,8 +1824,8 @@
       "descricao": "Saúde com as seções Treinos, Objetivos e Medidas no topo",
       "roteiro": "nav-secoes",
       "dados": "app com adaptadores simulados",
-      "sha": "9c0c4367b",
-      "capturado_em": "2026-12-23T21:34:04",
+      "sha": "7004fdcb6",
+      "capturado_em": "2026-12-24T18:35:54",
       "origem": "xctest-render"
     },
     {
@@ -1864,8 +1864,8 @@
       "descricao": "Seções de Saúde listadas na gaveta",
       "roteiro": "nav-secoes-gaveta",
       "dados": "app com adaptadores simulados",
-      "sha": "9c0c4367b",
-      "capturado_em": "2026-12-23T21:34:04",
+      "sha": "7004fdcb6",
+      "capturado_em": "2026-12-24T18:35:54",
       "origem": "xctest-render"
     },
     {
@@ -1885,8 +1885,8 @@
       "descricao": "Seções de Saúde listadas na gaveta",
       "roteiro": "nav-secoes-gaveta",
       "dados": "app com adaptadores simulados",
-      "sha": "9c0c4367b",
-      "capturado_em": "2026-12-23T21:34:04",
+      "sha": "7004fdcb6",
+      "capturado_em": "2026-12-24T18:35:54",
       "origem": "xctest-render"
     },
     {
@@ -1906,8 +1906,8 @@
       "descricao": "Selo \"1\" em Família pelo convite expirado da Ana, anunciado como \"Família, 1 convite falhou\"",
       "roteiro": "nav-selo",
       "dados": "app com adaptadores simulados",
-      "sha": "9c0c4367b",
-      "capturado_em": "2026-12-23T21:34:04",
+      "sha": "7004fdcb6",
+      "capturado_em": "2026-12-24T18:35:54",
       "origem": "xctest-render"
     },
     {
@@ -1927,8 +1927,8 @@
       "descricao": "Selo \"1\" em Família pelo convite expirado da Ana, anunciado como \"Família, 1 convite falhou\"",
       "roteiro": "nav-selo",
       "dados": "app com adaptadores simulados",
-      "sha": "9c0c4367b",
-      "capturado_em": "2026-12-23T21:34:04",
+      "sha": "7004fdcb6",
+      "capturado_em": "2026-12-24T18:35:54",
       "origem": "xctest-render"
     },
     {
@@ -1969,8 +1969,8 @@
       "descricao": "Tela interna no celular: sem a barra de navegação",
       "roteiro": "nav-tela-interna",
       "dados": "app com adaptadores simulados",
-      "sha": "9c0c4367b",
-      "capturado_em": "2026-12-23T21:34:04",
+      "sha": "7004fdcb6",
+      "capturado_em": "2026-12-24T18:35:54",
       "origem": "xctest-render"
     },
     {
@@ -1990,8 +1990,8 @@
       "descricao": "Tela interna no celular: sem a barra de navegação",
       "roteiro": "nav-tela-interna",
       "dados": "app com adaptadores simulados",
-      "sha": "9c0c4367b",
-      "capturado_em": "2026-12-23T21:34:04",
+      "sha": "7004fdcb6",
+      "capturado_em": "2026-12-24T18:35:54",
       "origem": "xctest-render"
     },
     {
@@ -2030,8 +2030,8 @@
       "descricao": "Tela interna em janela larga: o rail ou a gaveta continuam",
       "roteiro": "nav-tela-interna-larga",
       "dados": "app com adaptadores simulados",
-      "sha": "9c0c4367b",
-      "capturado_em": "2026-12-23T21:34:04",
+      "sha": "7004fdcb6",
+      "capturado_em": "2026-12-24T18:35:54",
       "origem": "xctest-render"
     },
     {
@@ -2051,8 +2051,8 @@
       "descricao": "Tela interna em janela larga: o rail ou a gaveta continuam",
       "roteiro": "nav-tela-interna-larga",
       "dados": "app com adaptadores simulados",
-      "sha": "9c0c4367b",
-      "capturado_em": "2026-12-23T21:34:04",
+      "sha": "7004fdcb6",
+      "capturado_em": "2026-12-24T18:35:54",
       "origem": "xctest-render"
     },
     {
@@ -2072,8 +2072,8 @@
       "descricao": "Folha acompanhando o dedo",
       "roteiro": "tela-folha-arrastando",
       "dados": "app com adaptadores simulados",
-      "sha": "9c0c4367b",
-      "capturado_em": "2026-12-23T21:34:04",
+      "sha": "7004fdcb6",
+      "capturado_em": "2026-12-24T18:35:54",
       "origem": "xctest-render"
     },
     {
@@ -2091,8 +2091,8 @@
       "descricao": "Folha de ações da receita aberta",
       "roteiro": "tela-folha",
       "dados": "app com adaptadores simulados",
-      "sha": "9c0c4367b",
-      "capturado_em": "2026-12-23T21:34:04",
+      "sha": "7004fdcb6",
+      "capturado_em": "2026-12-24T18:35:54",
       "origem": "xctest-render"
     },
     {
@@ -2110,8 +2110,8 @@
       "descricao": "Folha de ações da receita aberta",
       "roteiro": "tela-folha",
       "dados": "app com adaptadores simulados",
-      "sha": "9c0c4367b",
-      "capturado_em": "2026-12-23T21:34:05",
+      "sha": "7004fdcb6",
+      "capturado_em": "2026-12-24T18:35:54",
       "origem": "xctest-render"
     },
     {
@@ -2129,8 +2129,8 @@
       "descricao": "Folha de ações da receita aberta",
       "roteiro": "tela-folha",
       "dados": "app com adaptadores simulados",
-      "sha": "9c0c4367b",
-      "capturado_em": "2026-12-23T21:34:05",
+      "sha": "7004fdcb6",
+      "capturado_em": "2026-12-24T18:35:54",
       "origem": "xctest-render"
     },
     {
@@ -2148,8 +2148,8 @@
       "descricao": "Folha de ações da receita aberta",
       "roteiro": "tela-folha",
       "dados": "app com adaptadores simulados",
-      "sha": "9c0c4367b",
-      "capturado_em": "2026-12-23T21:34:05",
+      "sha": "7004fdcb6",
+      "capturado_em": "2026-12-24T18:35:54",
       "origem": "xctest-render"
     },
     {
@@ -2169,8 +2169,8 @@
       "descricao": "Folha com campo acima do teclado",
       "roteiro": "tela-folha-teclado",
       "dados": "app com adaptadores simulados",
-      "sha": "9c0c4367b",
-      "capturado_em": "2026-12-23T21:34:05",
+      "sha": "7004fdcb6",
+      "capturado_em": "2026-12-24T18:35:54",
       "origem": "xctest-render"
     },
     {
@@ -2188,8 +2188,8 @@
       "descricao": "Formulário sem teclado: ação principal no rodapé",
       "roteiro": "tela-formulario",
       "dados": "app com adaptadores simulados",
-      "sha": "9c0c4367b",
-      "capturado_em": "2026-12-23T21:34:05",
+      "sha": "7004fdcb6",
+      "capturado_em": "2026-12-24T18:35:54",
       "origem": "xctest-render"
     },
     {
@@ -2207,8 +2207,8 @@
       "descricao": "Formulário sem teclado: ação principal no rodapé",
       "roteiro": "tela-formulario",
       "dados": "app com adaptadores simulados",
-      "sha": "9c0c4367b",
-      "capturado_em": "2026-12-23T21:34:05",
+      "sha": "7004fdcb6",
+      "capturado_em": "2026-12-24T18:35:54",
       "origem": "xctest-render"
     },
     {
@@ -2228,8 +2228,8 @@
       "descricao": "Teclado aberto: ação encostada nele e campo inteiro",
       "roteiro": "tela-formulario-teclado",
       "dados": "app com adaptadores simulados",
-      "sha": "9c0c4367b",
-      "capturado_em": "2026-12-23T21:34:05",
+      "sha": "7004fdcb6",
+      "capturado_em": "2026-12-24T18:35:54",
       "origem": "xctest-render"
     },
     {
@@ -2249,8 +2249,8 @@
       "descricao": "Barra com \"Próximo\" sobre o teclado numérico do iPhone (DEC-632)",
       "roteiro": "tela-treino-teclado-iphone",
       "dados": "app com adaptadores simulados",
-      "sha": "9c0c4367b",
-      "capturado_em": "2026-12-23T21:34:05",
+      "sha": "7004fdcb6",
+      "capturado_em": "2026-12-24T18:35:55",
       "origem": "xctest-render"
     },
     {
