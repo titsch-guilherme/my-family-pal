@@ -55,8 +55,10 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 Exceção com prazo | admin | mockado | `codigo/apps/web-admin-app/tests/assistant-family-card.test.tsx` | Local (Vitest) | E1 | passou |
 | C01 Exceção com prazo | admin | screenshot (Chromium, captura `bko-ficha-familia-excecao-teto`) | `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/roteiro-de-captura.json` | Local (Chromium) | E1 | passou |
 | C01 Exceção com prazo | agente | unitário | `codigo/servicos/api-agente/tests/admin/rf-bko-usoia-controls.test.ts` | Local (Vitest) | E1 | passou |
+| C01 Exceção com prazo | mcp | unitário | `codigo/servicos/mcp-backoffice/tests/assistant-usage.test.ts` | Local (Vitest) | E2 | passou |
 | C02 Fim da exceção | admin | mockado | `codigo/apps/web-admin-app/tests/assistant-family-card.test.tsx` | Local (Vitest) | E1 | passou |
 | C02 Fim da exceção | agente | unitário | `codigo/servicos/api-agente/tests/admin/rf-bko-usoia-controls.test.ts` | Local (Vitest) | E1 | passou |
+| C02 Fim da exceção | mcp | unitário | `codigo/servicos/mcp-backoffice/tests/assistant-usage.test.ts` | Local (Vitest) | E2 | passou |
 | C03 Remover antes do prazo | admin | mockado | `codigo/apps/web-admin-app/tests/assistant-family-card.test.tsx` | Local (Vitest) | E1 | passou |
 | C03 Remover antes do prazo | admin | screenshot (Chromium, captura `bko-ficha-familia-remover-excecao`) | `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/roteiro-de-captura.json` | Local (Chromium) | E1 | passou |
 | C03 Remover antes do prazo | agente | unitário | `codigo/servicos/api-agente/tests/admin/rf-bko-usoia-controls.test.ts` | Local (Vitest) | E1 | passou |
@@ -71,6 +73,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
 | E1 | 2026-12-24 | `8ca4aa726` | Local (Vitest e Chromium) | passou | PR titsch-guilherme/my-family-pal#PR_E1 |
+| E2 | 2026-12-24 | `c953d9521` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#PR_E1 |
 
 ## 3. RNF verificados junto
 

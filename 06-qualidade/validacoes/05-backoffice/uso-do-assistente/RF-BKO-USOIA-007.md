@@ -56,13 +56,17 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 Pausar uma família com prazo | admin | mockado | `codigo/apps/web-admin-app/tests/assistant-family-card.test.tsx` | Local (Vitest) | E1 | passou |
 | C01 Pausar uma família com prazo | admin | screenshot (Chromium, captura `bko-ficha-familia-pausar-assistente`) | `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/roteiro-de-captura.json` | Local (Chromium) | E1 | passou |
 | C01 Pausar uma família com prazo | agente | unitário | `codigo/servicos/api-agente/tests/admin/rf-bko-usoia-controls.test.ts` | Local (Vitest) | E1 | passou |
+| C01 Pausar uma família com prazo | mcp | unitário | `codigo/servicos/mcp-backoffice/tests/assistant-usage.test.ts` | Local (Vitest) | E2 | passou |
 | C02 Pausar só uma pessoa | admin | mockado | `codigo/apps/web-admin-app/tests/assistant-family-card.test.tsx` | Local (Vitest) | E1 | passou |
 | C02 Pausar só uma pessoa | admin | screenshot (Chromium, captura `bko-ficha-familia-pausa-pessoa`) | `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/roteiro-de-captura.json` | Local (Chromium) | E1 | passou |
 | C02 Pausar só uma pessoa | agente | unitário | `codigo/servicos/api-agente/tests/admin/rf-bko-usoia-controls.test.ts` | Local (Vitest) | E1 | passou |
+| C02 Pausar só uma pessoa | mcp | unitário | `codigo/servicos/mcp-backoffice/tests/assistant-usage.test.ts` | Local (Vitest) | E2 | passou |
 | C03 Retomar antes do prazo | admin | mockado | `codigo/apps/web-admin-app/tests/assistant-family-card.test.tsx` | Local (Vitest) | E1 | passou |
 | C03 Retomar antes do prazo | admin | screenshot (Chromium, captura `bko-ficha-familia-retomar-assistente`) | `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/roteiro-de-captura.json` | Local (Chromium) | E1 | passou |
 | C03 Retomar antes do prazo | agente | unitário | `codigo/servicos/api-agente/tests/admin/rf-bko-usoia-controls.test.ts` | Local (Vitest) | E1 | passou |
+| C03 Retomar antes do prazo | mcp | unitário | `codigo/servicos/mcp-backoffice/tests/assistant-usage.test.ts` | Local (Vitest) | E2 | passou |
 | C04 Fim do prazo | agente | unitário | `codigo/servicos/api-agente/tests/admin/rf-bko-usoia-controls.test.ts` | Local (Vitest) | E1 | passou |
+| C04 Fim do prazo | admin | — | N/A — a pausa acaba no serviço, na data final; o painel só deixa de recebê-la | — | — | — |
 | C05 Vindo de um alerta | admin | mockado | `codigo/apps/web-admin-app/tests/assistant-usage.test.tsx` | Local (Vitest) | E1 | passou |
 | C05 Vindo de um alerta | admin | screenshot (Chromium, captura `bko-uso-do-assistente-alerta`) | `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/roteiro-de-captura.json` | Local (Chromium) | E1 | passou |
 | C06 Suporte não pausa | admin | mockado | `codigo/apps/web-admin-app/tests/assistant-family-card.test.tsx` | Local (Vitest) | E1 | passou |
@@ -76,6 +80,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
 | E1 | 2026-12-24 | `8ca4aa726` | Local (Vitest e Chromium) | passou | PR titsch-guilherme/my-family-pal#PR_E1 |
+| E2 | 2026-12-24 | `c953d9521` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#PR_E1 |
 
 ## 3. RNF verificados junto
 

@@ -52,12 +52,15 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 Na ficha da família | admin | mockado | `codigo/apps/web-admin-app/tests/assistant-family-card.test.tsx` | Local (Vitest) | E3 | passou |
 | C01 Na ficha da família | admin | screenshot (Chromium, captura `bko-ficha-familia-ficha`) | `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/roteiro-de-captura.json` | Local (Chromium) | E3 | passou |
 | C01 Na ficha da família | agente | unitário | `codigo/servicos/api-agente/tests/admin/rf-bko-usoia.test.ts` | Local (Vitest) | E2 | passou |
+| C01 Na ficha da família | mcp | unitário | `codigo/servicos/mcp-backoffice/tests/assistant-usage.test.ts` | Local (Vitest) | E4 | passou |
 | C02 Famílias perto do teto | admin | mockado | `codigo/apps/web-admin-app/tests/assistant-usage.test.tsx` | Local (Vitest) | E1 | passou |
 | C02 Famílias perto do teto | admin | screenshot (Chromium, captura `bko-uso-do-assistente-painel`) | `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/roteiro-de-captura.json` | Local (Chromium) | E1 | passou |
 | C02 Famílias perto do teto | agente | unitário | `codigo/servicos/api-agente/tests/admin/rf-bko-usoia.test.ts` | Local (Vitest) | E2 | passou |
+| C02 Famílias perto do teto | mcp | unitário | `codigo/servicos/mcp-backoffice/tests/assistant-usage.test.ts` | Local (Vitest) | E4 | passou |
 | C03 Sem conteúdo de conversa | admin | mockado | `codigo/apps/web-admin-app/tests/assistant-usage.test.tsx` | Local (Vitest) | E1 | passou |
 | C03 Sem conteúdo de conversa | admin | screenshot (Chromium, captura `bko-uso-do-assistente-painel`) | `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/roteiro-de-captura.json` | Local (Chromium) | E1 | passou |
 | C03 Sem conteúdo de conversa | agente | unitário | `codigo/servicos/api-agente/tests/admin/rf-bko-usoia.test.ts` | Local (Vitest) | E2 | passou |
+| C03 Sem conteúdo de conversa | mcp | unitário | `codigo/servicos/mcp-backoffice/tests/assistant-usage.test.ts` | Local (Vitest) | E4 | passou |
 
 ## 2. Execuções
 
@@ -68,6 +71,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E1 | 2026-12-24 | `d4caee5e3` | Local (Vitest e Chromium) | passou | PR titsch-guilherme/my-family-pal#517; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
 | E2 | 2026-12-24 | `c44985021` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#585 |
 | E3 | 2026-12-24 | `8ca4aa726` | Local (Vitest e Chromium) | passou | PR titsch-guilherme/my-family-pal#PR_E1 |
+| E4 | 2026-12-24 | `c953d9521` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#PR_E1 |
 
 ## 3. RNF verificados junto
 
