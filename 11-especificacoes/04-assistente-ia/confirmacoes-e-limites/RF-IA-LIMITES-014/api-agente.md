@@ -7,8 +7,8 @@ rf: RF-IA-LIMITES-014
 componente: api-agente
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/confirmacoes-e-limites/historias-de-usuario, 10-revisoes-de-requisitos/04-assistente-ia]
 afeta: [api-agente]
-base: ae93642d80cce53e
-atualizado: 2026-12-23
+base: 345002f35b185aad
+atualizado: 2026-12-24
 ---
 
 # RF-IA-LIMITES-014 · api-agente — Limites em temas de saúde
@@ -97,7 +97,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Remédios e suplementos` | `c4781b47aa038e16` |
 | RN | `RN-IA-LIMITES-016` | `becaf85c125a9f7d` |
 | RN | `RN-IA-LIMITES-017` | `2f16391fae102a08` |
-| Contrato | `codigo/contratos/agent/queries/GetConversation.v1.json` | `6081e6d66b13e00f` |
+| Contrato | `codigo/contratos/agent/queries/GetConversation.v1.json` | `7a7d205e10a6f4ef` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -116,3 +116,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-13 | base alterada | RF `RF-IA-LIMITES-014` (848d9b02→c3140869) |
 | 2026-12-14 | base alterada | Contrato `codigo/contratos/agent/queries/GetConversation.v1.json` (70963a04→6081e6d6) |
 | 2026-12-23 | status a fazer → em implementação |  |
+| 2026-12-24 | base alterada; status em implementação → a atualizar | Contrato `codigo/contratos/agent/queries/GetConversation.v1.json` (6081e6d6→7a7d205e) |
+| 2026-12-24 | status a atualizar → em implementação |  |

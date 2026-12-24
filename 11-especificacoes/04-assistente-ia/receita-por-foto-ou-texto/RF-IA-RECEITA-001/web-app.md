@@ -7,7 +7,7 @@ rf: RF-IA-RECEITA-001
 componente: web-app
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/receita-por-foto-ou-texto/historias-de-usuario, 10-revisoes-de-requisitos/04-assistente-ia]
 afeta: [web-app]
-base: 0547d3659f4ebedb
+base: 0f7840d92f3958cf
 atualizado: 2026-12-24
 ---
 
@@ -221,6 +221,7 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 - **DEC-1522** (2026-12-24): **No web, a escolha entre "Tirar foto" e "Escolher da galeria" aparece no celular e no tablet; no computador, o botão abre direto a escolha de arquivo.** O navegador do computador não abre a câmera por essa via: os dois itens fariam a mesma coisa. O teste é o tipo de ponteiro (`pointer: coarse`)
 - **DEC-1524** (2026-12-24): O protótipo `Assistente` ganha a versão do web-app onde ela difere dos apps, antes de a tela entrar na `main`. Para a foto de embalagem, `foto-embalagem-web`: sem "Abrir leitor", com a sugestão de buscar o alimento pelo nome (`RF-IA-CONVERSA-010` C03, ADR-0048). A thread levou à mesma rodada (r16) o caso igual do di…
 - **DEC-1534** (2026-12-24): **Duas telas do treino no web, abaixo de 95% por motivos diferentes.** (1) `treino-sem-conexao`: sem exceção; o protótipo ganha a versão do web, com "Registrar série" desligado e "Sem conexão. Não consigo registrar agora." no lugar de "Como fazer" e "Pular" (`RN-IA-TREINO-014`), e volta para o responsável na rodada…
+- **DEC-1536** (2026-12-24): **O aviso de carga máxima do assistente diz 999 kg, na unidade de cada pessoa:** "A carga vai até 999 kg" ou "2.202,4 lb". O texto deixa de escrever a unidade, que vai no parâmetro; contratos, dados de exemplo e protótipo do 04 passam de 1.000 para 999 kg
 - **DEC-1651** (2026-12-24): **Assistente visível no web-app de dev, antes de o modelo responder.** A pedido do responsável. `assistant` sai de `webApp.hiddenModules` de dev: aparecem o destino Assistente, o campo e o passo dele no Início e o grupo dele nas perguntas frequentes. O Bedrock segue bloqueado pela AWS na conta `mfp-dev`; até a AWS l…
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
@@ -297,9 +298,9 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-IA-RECEITA-007` | `03eed049f53cdf12` |
 | Contrato | `codigo/contratos/agent/commands/CreateAttachmentUpload.v1.json` | `53b24ea1ffeb9ff6` |
 | Contrato | `codigo/contratos/agent/commands/ResolvePendingAction.v1.json` | `774efa688466f33a` |
-| Contrato | `codigo/contratos/agent/queries/GetConversation.v1.json` | `6081e6d66b13e00f` |
+| Contrato | `codigo/contratos/agent/queries/GetConversation.v1.json` | `7a7d205e10a6f4ef` |
 | Contrato | `codigo/contratos/nutrition/commands/CreateRecipe.v1.json` | `75b812f8f64a3f74` |
-| Tela | `assistente-ia/Assistente` | `d9702e49fdf39657` |
+| Tela | `assistente-ia/Assistente` | `532708e7e2673885` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
@@ -346,3 +347,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-24 | base alterada | Tela `assistente-ia/Assistente` (4291e92c→cb461d76) |
 | 2026-12-24 | status a fazer → em implementação | Enviar foto e ditar ao assistente |
 | 2026-12-24 | base alterada; status em implementação → a atualizar | Contrato `codigo/contratos/nutrition/commands/CreateRecipe.v1.json` (14214927→75b812f8); Tela `assistente-ia/Assistente` (cb461d76→d9702e49) |
+| 2026-12-24 | base alterada | Contrato `codigo/contratos/agent/queries/GetConversation.v1.json` (6081e6d6→7a7d205e); Tela `assistente-ia/Assistente` (d9702e49→532708e7) |

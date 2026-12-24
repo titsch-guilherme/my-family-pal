@@ -198,7 +198,7 @@
     "TEXTO:assistant.workout.increase": "74ef8bd3d8fc22fc",
     "TEXTO:assistant.workout.kg": "61781857e3794b8b",
     "TEXTO:assistant.workout.leaveMode": "88b37e5679149063",
-    "TEXTO:assistant.workout.limit": "187abe83043e8314",
+    "TEXTO:assistant.workout.limit": "a898e296fdc42676",
     "TEXTO:assistant.workout.logSet": "89eece0d4b0c19da",
     "TEXTO:assistant.workout.logShort": "ea8a1bdb79140d07",
     "TEXTO:assistant.workout.next": "76cae4f23b77251e",
@@ -228,7 +228,7 @@
     "TEXTO:common.loadErrorRetry": "9fb430cbcb517a1d",
     "TEXTO:common.loading": "87cdea50552fc986",
     "TEXTO:nav.assistant": "47853929214006cd",
-    "DADOS": "637f3100cb5dd49d",
+    "DADOS": "659acb76737d72cd",
     "ROTEIRO": "a0081e2546eadf42",
     "TEXTO:assistant.mcp.accept": "4522dc515f3948e6",
     "TEXTO:assistant.mcp.acceptedOn": "5cfaf9449d819def",
@@ -345,6 +345,7 @@
     "TEXTO:workouts.countExercises": "329ef4ccb79aa551",
     "TEXTO:workouts.countExercisesOne": "3893c1aa21cb16e2",
     "TEXTO:workouts.freeWorkout": "64fd3443f77a5320",
+    "TEXTO:shopping.clear": "f4db59d0a218f031",
     "TEXTO:assistant.view.people": "b23157557bc1951c",
     "TEXTO:assistant.view.peopleOne": "24b5ed68f6c52975"
   },
@@ -1781,6 +1782,33 @@
       "para": "c2d0a86d8bfb24a1"
     },
     {
+      "item": "DADOS",
+      "classe": "decisao",
+      "ref": "DEC-1536",
+      "em": "2026-12-24T16:50:13",
+      "sha": "3f9b6881a",
+      "de": "637f3100cb5dd49d",
+      "para": "659acb76737d72cd"
+    },
+    {
+      "item": "TELA:Assistente",
+      "classe": "decisao",
+      "ref": "DEC-1536",
+      "em": "2026-12-24T16:50:15",
+      "sha": "3f9b6881a",
+      "de": "d1d49c22e9f5b604",
+      "para": "1ffb5c2dbd3d6647"
+    },
+    {
+      "item": "TEXTO:assistant.workout.limit",
+      "classe": "decisao",
+      "ref": "DEC-1536",
+      "em": "2026-12-24T16:50:17",
+      "sha": "3f9b6881a",
+      "de": "187abe83043e8314",
+      "para": "a898e296fdc42676"
+    },
+    {
       "item": "TEXTO:assistant.view.people",
       "classe": "mecanica",
       "ref": "DIV-1542",
@@ -1806,6 +1834,33 @@
       "sha": "4755fa7b6",
       "de": "c2d0a86d8bfb24a1",
       "para": "39671fd5785d55cc"
+    },
+    {
+      "item": "TEXTO:shopping.clear",
+      "classe": "mecanica",
+      "ref": "DIV-505",
+      "em": "2026-12-24T18:35:48",
+      "sha": "a36022be1c",
+      "de": "",
+      "para": "f4db59d0a218f031"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "mecanica",
+      "ref": "DIV-504",
+      "em": "2026-12-24T18:35:52",
+      "sha": "a36022be1c",
+      "de": "4e88f311428532c5",
+      "para": "186a94143f0bc536"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "mecanica",
+      "ref": "DIV-504",
+      "em": "2026-12-24T20:06:35",
+      "sha": "72a9495414",
+      "de": "186a94143f0bc536",
+      "para": "8786abad23427deb"
     },
     {
       "item": "ROTEIRO",

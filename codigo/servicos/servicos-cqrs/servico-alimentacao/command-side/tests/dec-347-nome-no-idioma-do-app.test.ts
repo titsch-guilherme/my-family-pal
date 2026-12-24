@@ -93,4 +93,18 @@ describe('DEC-347 nome do item do catálogo base no idioma do app', () => {
     const en = await h.ok<{ foodId: string }>(PEOPLE.marina, 'AddFoodToFamilyCatalog', { familyId: FAMILY, baseFoodId: ARROZ });
     expect(h.food(en.foodId)).toMatchObject({ name: 'Rice, white, cooked' });
   });
+
+  it('[RF-ALI-ALIMENTO-018] composto: ingredientes no idioma de quem cadastra; recalcular e editar sem locale mantêm os nomes', async () => {
+    const h = await makeHarness(translated());
+    const { foodId: milk } = await h.ok<{ foodId: string }>(PEOPLE.marina, 'CreateFood', { familyId: FAMILY, name: 'Leite', state: 'liquid', basis: { kind: 'per100' }, values: { kcal: 62, proteinG: 3, carbsG: 5, fatG: 3 } });
+    const ingredients = [{ foodId: ARROZ, measureId: 'gram', quantity: 100 }, { foodId: milk, measureId: 'milliliter', quantity: 200 }];
+    const { foodId } = await h.ok<{ foodId: string }>(PEOPLE.marina, 'CreateCompositeFood', { familyId: FAMILY, name: 'Arroz-doce', servingName: '1 tigela', ingredients, locale: 'pt-BR' });
+    const names = () => (h.food(foodId) as { composition: { ingredients: { name: string }[] } }).composition.ingredients.map((i) => i.name);
+    expect(names()).toEqual(['Arroz branco cozido', 'Leite']);
+    await h.ok(PEOPLE.marina, 'UpdateFood', { familyId: FAMILY, foodId: milk, values: { kcal: 40, proteinG: 3, carbsG: 5, fatG: 1 } });
+    await h.ok(PEOPLE.marina, 'UpdateCompositeFood', { familyId: FAMILY, foodId, ingredients: [{ ...ingredients[0], quantity: 120 }, ingredients[1]] });
+    expect(names()).toEqual(['Arroz branco cozido', 'Leite']);
+    await h.ok(PEOPLE.marina, 'UpdateCompositeFood', { familyId: FAMILY, foodId, ingredients, locale: 'en-US' });
+    expect(names()).toEqual(['Rice, white, cooked', 'Leite']);
+  });
 });

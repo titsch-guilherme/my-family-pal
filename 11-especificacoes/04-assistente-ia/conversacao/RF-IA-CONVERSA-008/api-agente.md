@@ -7,7 +7,7 @@ rf: RF-IA-CONVERSA-008
 componente: api-agente
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/conversacao/historias-de-usuario, 10-revisoes-de-requisitos/04-assistente-ia]
 afeta: [api-agente]
-base: 546718683dc55a75
+base: 3d7c40080ed61df5
 atualizado: 2026-12-24
 ---
 
@@ -89,8 +89,8 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `O assistente não afirma o que não aconteceu` | `e9e488ccb82f01d1` |
 | Cenário | `Pedido com várias ações e falha parcial` | `dbee64b0ea7be87d` |
 | RN | `RN-IA-CONVERSA-009` | `e2b8b1339163c0b7` |
-| Contrato | `codigo/contratos/agent/commands/SendMessage.v1.json` | `e8af92d60ec628d3` |
-| Contrato | `codigo/contratos/agent/queries/GetConversation.v1.json` | `6081e6d66b13e00f` |
+| Contrato | `codigo/contratos/agent/commands/SendMessage.v1.json` | `669d94faef930cf4` |
+| Contrato | `codigo/contratos/agent/queries/GetConversation.v1.json` | `7a7d205e10a6f4ef` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -109,3 +109,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-14 | base alterada | Contrato `codigo/contratos/agent/commands/SendMessage.v1.json` (2a13c608→e8af92d6); Contrato `codigo/contratos/agent/queries/GetConversation.v1.json` (70963a04→6081e6d6) |
 | 2026-12-23 | status a fazer → em implementação | Implementar o módulo do assistente |
 | 2026-12-24 | base alterada; status em implementação → a atualizar | RN `RN-IA-CONVERSA-009` (f4541b50→e2b8b133) |
+| 2026-12-24 | base alterada | Contrato `codigo/contratos/agent/commands/SendMessage.v1.json` (e8af92d6→669d94fa); Contrato `codigo/contratos/agent/queries/GetConversation.v1.json` (6081e6d6→7a7d205e) |

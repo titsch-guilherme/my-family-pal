@@ -350,7 +350,7 @@ export const PT_BR = {
       allDone: 'Todas as séries feitas',
       expand: 'Mostrar o painel do treino',
       bodyweight: 'Peso do corpo',
-      limit: (max: string) => `A carga vai até ${max} kg. Nada foi registrado.`,
+      limit: (max: string) => `A carga vai até ${max}. Nada foi registrado.`,
       undone: 'Desfeita',
     },
     inputShort: 'Mensagem',
@@ -393,6 +393,9 @@ export const PT_BR = {
     repeatOtherDays: 'Repetir em outros dias',
     replaceWeekTitle: (range: string) => `Substituir o cardápio de ${range}?`,
     replace: 'Substituir',
+  },
+  shopping: {
+    clear: 'Limpar comprados',
   },
   health: {
     unitLb: 'lb',
@@ -793,7 +796,7 @@ export const EN_US: Texts = {
       allDone: 'All sets done',
       expand: 'Show the workout panel',
       bodyweight: 'Bodyweight',
-      limit: (max: string) => `Weight goes up to ${max} kg. Nothing was logged.`,
+      limit: (max: string) => `Weight goes up to ${max}. Nothing was logged.`,
       undone: 'Undone',
     },
     inputShort: 'Message',
@@ -836,6 +839,9 @@ export const EN_US: Texts = {
     repeatOtherDays: 'Repeat on other days',
     replaceWeekTitle: (range: string) => `Replace the menu of ${range}?`,
     replace: 'Replace',
+  },
+  shopping: {
+    clear: 'Clear bought',
   },
   health: {
     unitLb: 'lb',

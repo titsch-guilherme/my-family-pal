@@ -121,9 +121,12 @@ export function FoodDetailPage() {
           <li>
             <ListItem as="button" leading={<MeasureIcon />} title={t.foods.measures} onClick={() => void navigate(foodPaths.measures(f.foodId))} />
           </li>
-          <li>
-            <ListItem as="button" leading={<LeafIcon />} title={t.foods.allergensAndDiets} onClick={() => void navigate(foodPaths.allergens(f.foodId))} />
-          </li>
+          {/* The allergens and diets of a composite food come from its ingredients (RN-ALI-ALIMENTO-020). */}
+          {f.composition ? null : (
+            <li>
+              <ListItem as="button" leading={<LeafIcon />} title={t.foods.allergensAndDiets} onClick={() => void navigate(foodPaths.allergens(f.foodId))} />
+            </li>
+          )}
           <li>
             <ListItem
               as="button"

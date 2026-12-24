@@ -115,6 +115,8 @@ const PLAN = 'monta um treino de força de 4 dias para mim';
 const PLAN_READY = text('Montei um plano de 4 treinos, na ordem A B C D. Veja se faz sentido.');
 const LUNCH = 'almocei 150 g de arroz, uma concha de feijão e um filé de frango grelhado de 120 g';
 const FOUND = text('Achei os três alimentos. Confira antes de registrar.');
+const weekMenu = (actionId: string, title: string, meta: string) =>
+  ({ type: 'result_card', actionId, domain: 'nutrition', title, meta, link: { destination: 'nutrition.menu', entityId: '2026-12-14' } }) as const satisfies MessagePart;
 const notDone = (messageKey: string): MessagePart => ({ type: 'notice', kind: 'error', messageKey });
 
 const SENT_PHOTO: MessagePart = { type: 'attachment', kind: 'image', state: 'discarded' };
@@ -122,8 +124,8 @@ const asSent = (conversation: Conversation, more: Partial<Message> = {}): Conver
   ...conversation,
   messages: conversation.messages.map((message) => (message.role === 'user' ? { ...message, ...more, parts: [SENT_PHOTO, ...message.parts] } : message)),
 });
-const withPhoto = (id: string, request: string, ...parts: readonly MessagePart[]): Conversation =>
-  asSent(exchange(id, request, 'complete', ...parts), { photo: prototypePhoto(112, 84, '#ffffff') });
+const photographed = (conversation: Conversation): Conversation => asSent(conversation, { photo: prototypePhoto(112, 84, '#ffffff') });
+const withPhoto = (id: string, request: string, ...parts: readonly MessagePart[]): Conversation => photographed(exchange(id, request, 'complete', ...parts));
 const RECIPE = 'quero criar uma receita por foto';
 const THIS_RECIPE = 'cria essa receita';
 const TO_SOLVE = text('Li a receita. Dois ingredientes precisam da sua atenção antes de salvar.');
@@ -169,6 +171,41 @@ export const PROTOTYPE_CONVERSATIONS: Readonly<Record<string, Conversation>> = {
   'refeicao-dependente': exchange('refeicao-dependente', 'a lia comeu meio sanduíche de queijo no lanche', 'complete', text('Confira o lanche da Lia antes de registrar.'), snackOfLia()),
   'refeicao-registrada': afterwards(exchange('refeicao-registrada', LUNCH, 'complete', FOUND, lunch({ state: 'saved', link: { destination: 'nutrition.diary' } })), text('Almoço registrado no seu diário.')),
   'refeicao-falha': exchange('refeicao-falha', LUNCH, 'complete', FOUND, lunch(), notDone('assistant.proposal.logFailed')),
+  cardapio: exchange(
+    'cardapio',
+    'monta o cardápio da semana que vem sem peixe',
+    'complete',
+    text('Gerei o cardápio de 14 a 20 de dezembro, sem receitas com peixe.'),
+    weekMenu('act-044', 'Cardápio de 14 a 20 dez', 'Rascunho · Pedido aplicado: sem peixes'),
+  ),
+  'cardapio-avisos': exchange(
+    'cardapio-avisos',
+    'monta o cardápio da semana que vem sem peixe e só com receitas de até 15 minutos',
+    'complete',
+    text('Gerei o cardápio, mas um pedido não coube em todos os dias.'),
+    weekMenu('act-045', 'Cardápio de 14 a 20 dez', 'Rascunho · Pedido aplicado: sem peixes'),
+    { type: 'notice', kind: 'error', messageKey: 'assistant.menu.notApplied', params: { detail: 'Jantar de terça e de quinta: nenhuma receita de até 15 minutos' } },
+  ),
+  'cardapio-recusado': exchange(
+    'cardapio-recusado',
+    'monta o cardápio com um jantar mais leve na quarta',
+    'complete',
+    text('Não tenho como aplicar um pedido de jantar mais leve.'),
+    text('Posso tirar um ingrediente, fixar uma receita num dia ou limitar o tempo de preparo.'),
+  ),
+  'limite-tentativas': exchange(
+    'limite-tentativas',
+    'monta o cardápio, a lista de compras e registra o almoço de todo mundo',
+    'failed',
+    weekMenu('act-062', 'Cardápio de 14 a 20 de dezembro', 'Rascunho'),
+    { type: 'notice', kind: 'attempts', messageKey: 'assistant.attempts.title', retry: true },
+  ),
+  'proposta-nao-fechou': photographed(exchange('proposta-nao-fechou', 'monta um treino com os aparelhos da foto', 'failed', {
+    type: 'notice',
+    kind: 'attempts',
+    messageKey: 'assistant.attempts.proposal',
+    retry: true,
+  })),
   'cartao-dia': exchange('cartao-dia', 'como está meu dia?', 'complete', text('Aqui está o seu dia até agora.'), day()),
   'cartao-dia-vazio': exchange('cartao-dia-vazio', 'como está meu dia?', 'complete', text('Você ainda não registrou nada hoje.'), emptyDay()),
   'cartao-dia-dependente': exchange('cartao-dia-dependente', 'como está o dia da lia?', 'complete', text('Este é o dia da Lia até agora.'), dayOfLia()),

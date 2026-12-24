@@ -7,8 +7,8 @@ rf: RF-IA-CONVERSA-002
 componente: api-agente
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/conversacao/historias-de-usuario, 10-revisoes-de-requisitos/04-assistente-ia]
 afeta: [api-agente]
-base: 1048e8220ed29b6e
-atualizado: 2026-12-23
+base: b0f82e1ecea0be04
+atualizado: 2026-12-24
 ---
 
 # RF-IA-CONVERSA-002 · api-agente — Pedido em linguagem natural
@@ -93,7 +93,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Pergunta sem ação` | `a428e366d33615c0` |
 | RN | `RN-IA-CONVERSA-002` | `b2664860bd7f3514` |
 | RN | `RN-IA-CONVERSA-003` | `9c1872167c2bf2dd` |
-| Contrato | `codigo/contratos/agent/commands/SendMessage.v1.json` | `e8af92d60ec628d3` |
+| Contrato | `codigo/contratos/agent/commands/SendMessage.v1.json` | `669d94faef930cf4` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -111,3 +111,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-13 | base alterada | Contrato `codigo/contratos/agent/commands/SendMessage.v1.json` (93f190a9→2a13c608); RF `RF-IA-CONVERSA-002` (e845fcdb→d9ed55a2) |
 | 2026-12-14 | base alterada | Contrato `codigo/contratos/agent/commands/SendMessage.v1.json` (2a13c608→e8af92d6) |
 | 2026-12-23 | status a fazer → em implementação | Implementar o módulo do assistente |
+| 2026-12-24 | base alterada; status em implementação → a atualizar | Contrato `codigo/contratos/agent/commands/SendMessage.v1.json` (e8af92d6→669d94fa) |
+| 2026-12-24 | status a atualizar → em implementação |  |
