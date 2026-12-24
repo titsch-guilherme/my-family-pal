@@ -1,4 +1,4 @@
-# Relatório da carga alimentos-base 2026-12-24.2
+# Relatório da carga alimentos-base 2026-12-24.3
 
 Gerado por `codigo/ferramentas-de-carga/alimentos/gerar.ts` (ADR-0074). 8157 itens, 60 descartados.
 

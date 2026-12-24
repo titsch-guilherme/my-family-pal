@@ -20,7 +20,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { parseArgs } from 'node:util';
 import { gunzipSync, gzipSync } from 'node:zlib';
-import { type BaseFood, type Discard, isDiscard, mapFood } from './mapeamento.ts';
+import { type BaseFood, type Discard, isDiscard, mapFood, tidy } from './mapeamento.ts';
 
 export const SOURCES = [
   {
@@ -83,7 +83,7 @@ function fromArtifact(out: string): BaseFood[] {
     .filter((l) => l.trim() !== '')
     .map((l) => {
       const { names: _n, translation: _t, ...item } = JSON.parse(l) as TranslatedFood;
-      return item as BaseFood;
+      return tidy(item as BaseFood);
     });
 }
 
@@ -111,7 +111,7 @@ if (import.meta.main) {
     for (const f of foods) {
       const r = mapFood(f as never, s.id);
       if (isDiscard(r)) discards.push({ ...r, source: s.id });
-      else sourced.push(r);
+      else sourced.push(tidy(r));
     }
   }
   const items = withPortugueseNames(sourced, here);
