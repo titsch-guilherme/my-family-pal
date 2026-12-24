@@ -143,7 +143,11 @@
     ]
    },
    "como_chegar": "Diário da Marina, Adicionar, aba Favoritos: o que Guilherme marcou aparece",
-   "so_evidencia": "O protótipo mostra a aba Favoritos no diário de Guilherme; esta captura prova que a lista é da família (DEC-1563)"
+   "so_evidencia": [
+    "web",
+    "and",
+    "ios"
+   ]
   },
   {
    "id": "adicionar-alimento-escolhidos",
