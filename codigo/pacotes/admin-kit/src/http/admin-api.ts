@@ -118,12 +118,10 @@ export const createAdminApi = (app: ServiceApp, options: AdminApiOptions): Admin
           const work = async (): Promise<CommandOutput<unknown>> => {
             assertReason(operation, body);
             if (dryRun) return { result: await preview(body, session, fingerprint) };
-            const output = await execute(body, session, fingerprint, { ctx, idempotency }, () => auditor.record(request, operation, 'requested', details));
+            const { changes, ...output } = await execute(body, session, fingerprint, { ctx, idempotency }, () => auditor.record(request, operation, 'requested', details));
             // The change is made and its `requested` record exists: losing this one must not tell the operator it failed.
-            const { result } = output;
-            const changes = result === undefined ? undefined : command.changes?.(result);
             await auditor
-              .record(request, operation, 'done', { reason, ...subjectOf(body, result), changes })
+              .record(request, operation, 'done', { reason, ...subjectOf(body, output.result), changes })
               .catch((error: unknown) => request.log.error({ error_type: error instanceof Error ? error.name : 'unknown' }, 'audit outcome not recorded'));
             return output;
           };
