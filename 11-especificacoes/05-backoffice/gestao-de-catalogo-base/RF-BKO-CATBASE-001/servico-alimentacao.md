@@ -7,8 +7,8 @@ rf: RF-BKO-CATBASE-001
 componente: servico-alimentacao
 deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/gestao-de-catalogo-base/historias-de-usuario, 10-revisoes-de-requisitos/05-backoffice]
 afeta: [servico-alimentacao]
-base: 8589a2d9cd898c92
-atualizado: 2026-12-23
+base: d6bba3add6824d13
+atualizado: 2026-12-24
 ---
 
 # RF-BKO-CATBASE-001 · servico-alimentacao — Consultar o catálogo base
@@ -26,7 +26,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 |---|---|---|
 | RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-13-r01 (2026-12-13) |
 | Auditoria de prontidão do RF | ✅ | sem falhas |
-| Schemas dos contratos em `codigo/contratos` | ✅ | 2 publicados |
+| Schemas dos contratos em `codigo/contratos` | ✅ | 3 publicados |
 
 **Pronta.**
 
@@ -42,6 +42,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 | Contrato | Papel neste componente | Schema | Catálogo |
 |---|---|---|---|
 | `QRY-AdminSearchBaseFoods` | responde no `query-side` (projeção) | [AdminSearchBaseFoods.v1.json](../../../../codigo/contratos/nutrition/admin/queries/AdminSearchBaseFoods.v1.json) | [catálogo](../../../../03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-administrativo.md) |
+| `CMD-AdminExportBaseFoods` | trata no `command-side` (handler + agregado + outbox) | [AdminExportBaseFoods.v1.json](../../../../codigo/contratos/nutrition/admin/commands/AdminExportBaseFoods.v1.json) | [catálogo](../../../../03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-administrativo.md) |
 | `QRY-AdminGetBaseFood` | responde no `query-side` (projeção) | [AdminGetBaseFood.v1.json](../../../../codigo/contratos/nutrition/admin/queries/AdminGetBaseFood.v1.json) | [catálogo](../../../../03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-administrativo.md) |
 
 ## 4. Regras de negócio
@@ -61,9 +62,9 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 
 | Critério | Sugestão | Camada (casos de teste do RF) | Teste esperado |
 |---|---|---|---|
-| C01 Busca por código de barras | provável N/A | Mockado | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-bko-catbase-001.test.ts` |
-| C02 Filtros | provável N/A | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-bko-catbase-001.test.ts` |
-| C03 Exportar o resultado | provável N/A | Mockado | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-bko-catbase-001.test.ts` |
+| C01 Busca por código de barras | provável N/A | Mockado | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-bko-catbase-001.test.ts` |
+| C02 Filtros | provável N/A | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-bko-catbase-001.test.ts` |
+| C03 Exportar o resultado | provável N/A | Mockado | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-bko-catbase-001.test.ts` |
 
 "Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-BKO-CATBASE-001] <título do cenário>`, para `grep -r RF-BKO-CATBASE-001 codigo/` achar todos.
 
@@ -84,7 +85,8 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Exportar o resultado` | `16e0cc105aef7fee` |
 | Cenário | `Filtros` | `bb7bb90c687457eb` |
 | RN | `RN-BKO-CATBASE-005` | `c84b18443b024894` |
-| Contrato | `codigo/contratos/nutrition/admin/queries/AdminGetBaseFood.v1.json` | `3d9eb74d88ef72f7` |
+| Contrato | `codigo/contratos/nutrition/admin/commands/AdminExportBaseFoods.v1.json` | `9ed95384e277c2f5` |
+| Contrato | `codigo/contratos/nutrition/admin/queries/AdminGetBaseFood.v1.json` | `aa6676aa93516f87` |
 | Contrato | `codigo/contratos/nutrition/admin/queries/AdminSearchBaseFoods.v1.json` | `13a84a7ca2d8b1aa` |
 <!-- gerado:fim -->
 
@@ -99,3 +101,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-23 | criada | gerada a partir do RF aprovado |
+| 2026-12-24 | base alterada | Contrato `codigo/contratos/nutrition/admin/commands/AdminExportBaseFoods.v1.json` (novo); Contrato `codigo/contratos/nutrition/admin/queries/AdminGetBaseFood.v1.json` (3d9eb74d→aa6676aa) |

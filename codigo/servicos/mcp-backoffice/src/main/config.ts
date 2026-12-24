@@ -5,6 +5,8 @@ export interface Config {
   readonly resourceUrl: string;
   /** Origin of the management API: the only host that receives the operator's token. */
   readonly apiBaseUrl: string;
+  /** Origin of the dashboard, where the operator approves an action with the passkey. */
+  readonly dashboardUrl: string;
   /** Operators' pool of the environment (`mfp-<env>-backoffice`). */
   readonly userPoolId: string;
   /** App clients registered for MCP (`mcp-*`). */
@@ -20,6 +22,7 @@ export const isLocal = (env: string): boolean => env === 'local' || env === 'tes
 const LOCAL_DEFAULTS = {
   RESOURCE_URL: 'http://localhost:4020/mcp',
   API_BASE_URL: 'http://127.0.0.1:4000',
+  DASHBOARD_URL: 'http://localhost:3200',
   USER_POOL_ID: 'us-east-1_local',
   MCP_CLIENT_IDS: 'local-mcp',
 } as const;
@@ -39,6 +42,7 @@ export const loadConfig = (vars: Readonly<Record<string, string | undefined>>): 
     env,
     resourceUrl: read('RESOURCE_URL'),
     apiBaseUrl: read('API_BASE_URL'),
+    dashboardUrl: read('DASHBOARD_URL'),
     userPoolId: read('USER_POOL_ID'),
     clientIds,
     port: Number(vars.PORT ?? 4020),
