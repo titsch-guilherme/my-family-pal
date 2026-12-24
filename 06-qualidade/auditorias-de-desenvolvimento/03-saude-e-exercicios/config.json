@@ -3,6 +3,12 @@
   "aderencia_minima": 0.95,
   "suites": [
     {
+      "componente": "api-agente",
+      "nome": "unit",
+      "pasta": "codigo/servicos/api-agente",
+      "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit={saida}"
+    },
+    {
       "componente": "servico-saude",
       "nome": "command-side",
       "pasta": "codigo/servicos/servicos-cqrs/servico-saude/command-side",
