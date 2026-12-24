@@ -1,0 +1,56 @@
+import { describe, expect, it } from 'vitest';
+import { changesOf, changesRepetition, choreOf, emptyForm, firstDates, formOf, nextAfterDone, validate, type TaskForm } from '../src/domain/task-form.ts';
+import type { TaskDetail } from '../src/domain/task.ts';
+
+const chore = (changes: Partial<TaskForm> = {}): TaskForm => ({ ...emptyForm('chore', '2026-12-08', 'g'), title: 'X', repeats: true, ...changes });
+
+describe('RF-TAR-CHORE-001 the first dates of a repetition, which only explain the form', () => {
+  it.each([
+    ['every 2 weeks, from the week of the start', chore({ interval: 2, weekdays: ['MO', 'WE'] }), ['2026-12-09', '2026-12-21', '2026-12-23']],
+    ['a week starts on Monday: its Sunday is the last day', chore({ interval: 2, weekdays: ['SU'] }), ['2026-12-13', '2026-12-27', '2027-01-10']],
+    ['every 3 days, up to the end', chore({ unit: 'day', interval: 3, until: '2026-12-12' }), ['2026-12-08', '2026-12-11']],
+    ['a short month uses its last day, and the next one goes back to the 31st', chore({ unit: 'month', date: '2027-01-31' }), ['2027-01-31', '2027-02-28', '2027-03-31']],
+    ['29 February', chore({ unit: 'year', date: '2028-02-29' }), ['2028-02-29', '2029-02-28', '2030-02-28']],
+  ])('%s', (_, form, dates) => expect(firstDates(form, 3)).toEqual(dates));
+
+  it('an end before the first one is pointed out, and no weekday finds no date', () => {
+    expect(validate(chore({ weekdays: ['MO'], until: '2026-12-13' }))).toEqual(['until']);
+    expect(firstDates(chore({ weekdays: [] }), 2)).toEqual([]);
+  });
+
+  it('after it is done, the next one counts from the day it was done', () => {
+    expect(nextAfterDone(chore({ afterDone: true, unit: 'month', interval: 3 }), '2026-11-30')).toBe('2027-02-28');
+    expect(nextAfterDone(chore({ afterDone: true, rightAway: true }), '2026-12-08')).toBeNull();
+  });
+});
+
+describe('RF-TAR-QUADRO-007 only what changed is sent', () => {
+  const task: TaskDetail = {
+    seriesId: 's', type: 'chore', title: 'Aluguel', icon: null, description: 'Pix', assignment: { kind: 'members', memberIds: ['g', 'm'] }, date: '2026-01-31', time: null, dayParts: [],
+    recurrence: { mode: 'scheduled', frequency: 'monthly', interval: 1, monthDay: 31 }, reminder: false, stars: 0, durationMinutes: null,
+    occurrence: { state: 'todo', date: '2027-02-28', time: null, memberId: 'g' }, updatedBy: 'm', version: 2,
+  };
+  const before = formOf(task, '2027-02-20');
+
+  it('opening and saving changes nothing, also on the last day of a short month', () => {
+    expect(changesOf(before, { ...before, memberIds: ['m', 'g'], title: ' Aluguel ' }, 'thisAndFollowing', 'UTC')).toEqual({});
+  });
+  it('an emptied field is cleared', () => {
+    expect(changesOf(before, { ...before, description: '' }, 'this', 'UTC')).toEqual({ description: null });
+  });
+  it('another day: only this one, or the repetition follows it', () => {
+    const after = { ...before, date: '2027-02-25', monthDay: null };
+    expect(changesRepetition(before, after)).toBe(false);
+    expect(changesOf(before, after, 'this', 'UTC')).toEqual({ date: '2027-02-25' });
+    expect(changesOf(before, after, 'thisAndFollowing', 'UTC')).toEqual({ date: '2027-02-25', recurrence: { mode: 'scheduled', frequency: 'monthly', interval: 1, monthDay: 25 } });
+  });
+  it('the zone goes with the hour of a repetition', () => {
+    expect(changesOf(before, { ...before, time: '09:00' }, 'thisAndFollowing', 'America/Sao_Paulo')).toEqual({
+      time: new Date(2027, 1, 28, 9).toISOString(),
+      recurrence: { mode: 'scheduled', frequency: 'monthly', interval: 1, monthDay: 31, timeZone: 'America/Sao_Paulo' },
+    });
+  });
+  it('without a date there is no hour, and one that does not repeat has no rule', () => {
+    expect(choreOf(chore({ repeats: false, date: '', time: '09:00' }), 'UTC')).toEqual({ title: 'X', assignment: { kind: 'members', memberIds: ['g'] } });
+  });
+});

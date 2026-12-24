@@ -56,10 +56,16 @@ describe('HTTP gateway of the tasks', () => {
     expect(JSON.stringify(sent[1])).toContain('p2');
   });
 
-  it('a task that does not exist any more is a refusal the screen explains', async () => {
-    const http: HttpClient = { request: async () => Promise.reject(new HttpError({ kind: 'http', status: 404, correlationId: 'c', method: 'GET', path: '/', problem: { code: 'task-not-found' } } as never)) };
-    const refused = await createHttpTasksGateway(http).getTask({ familyId: 'f1', seriesId: 's', today: '2026-12-08' }).catch((e: unknown) => e);
+  it.each([
+    ['task-not-found', 404, 'gone'],
+    ['version-conflict', 409, 'changed'],
+    ['date-outside-cycle', 422, 'dateOutsideCycle'],
+    ['too-many-tasks', 422, 'tooMany'],
+  ] as const)('%s is a refusal the form explains', async (code, status, reason) => {
+    const http: HttpClient = { request: async () => Promise.reject(new HttpError({ kind: 'http', status, correlationId: 'c', method: 'POST', path: '/', problem: { code } } as never)) };
+    const gateway = createHttpTasksGateway(http);
+    const refused = await gateway.deleteTask({ familyId: 'f1', seriesId: 's', occurrenceKey: 's:1', scope: 'all', today: '2026-12-08' }).catch((e: unknown) => e);
     expect(refused).toBeInstanceOf(TaskRefusedError);
-    expect((refused as TaskRefusedError).reason).toBe('gone');
+    expect((refused as TaskRefusedError).reason).toBe(reason);
   });
 });

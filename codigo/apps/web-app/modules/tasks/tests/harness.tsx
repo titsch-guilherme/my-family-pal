@@ -126,3 +126,23 @@ export const openTask = async (region: HTMLElement, title: string) => {
 };
 export const options = (sheet: HTMLElement) => [...sheet.querySelectorAll('.mfp-list-item__title')].map((e) => e.textContent);
 export const option = (sheet: HTMLElement, title: string) => within(sheet).getByText(title, { selector: '.mfp-list-item__title' }).closest('button')!;
+
+const byLabel = (label: string) => screen.getByLabelText(new RegExp(`^${label}`)) as HTMLInputElement;
+export const type = (label: string, value: string) => fireEvent.change(byLabel(label), { target: { value } });
+export const press = (name: string | RegExp) => fireEvent.click(screen.getByRole('button', { name }));
+export const tick = (name: RegExp) => fireEvent.click(screen.getByRole('checkbox', { name }));
+export const isPressed = (name: string) => screen.getByRole('button', { name }).getAttribute('aria-pressed') === 'true';
+/** Opens the calendar of a date field and picks a day of a month at most a year away. */
+export const pickDate = (label: string, day: string) => {
+  fireEvent.click(byLabel(label));
+  for (let i = 0; i < 12 && !document.querySelector(`[data-date="${day}"]`); i++) press('Próximo mês');
+  fireEvent.click(document.querySelector(`[data-date="${day}"]`)!);
+};
+/** The two routes of the form, once it is filled in. */
+export const renderNew = async (kind: 'routine' | 'chore', options?: HarnessOptions) => {
+  const harness = await renderTasks(`/tasks/new?type=${kind}`, options);
+  await screen.findByRole('heading', { name: kind === 'routine' ? 'Nova rotina' : 'Nova tarefa doméstica' });
+  await screen.findByLabelText(/^Título|^Nome/);
+  return harness;
+};
+export const dialog = (name: string | RegExp) => screen.findByRole('alertdialog', { name });
