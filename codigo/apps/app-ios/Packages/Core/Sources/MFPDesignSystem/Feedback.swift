@@ -611,7 +611,7 @@ private struct MfpSnackbarHost: Equatable {
     var safeBottom: CGFloat = 0
 }
 
-private struct MfpSnackbarPlacement: ViewModifier {
+struct MfpSnackbarPlacement: ViewModifier {
     @Environment(\.mfpWindowFrame) private var window
     @Environment(\.mfpSnackbarBottom) private var bottom
     let center: MfpSnackbarCenter
