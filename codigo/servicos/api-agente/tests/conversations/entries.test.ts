@@ -276,4 +276,27 @@ describe('entries of the diary, with the real services', () => {
     const card = cardOf((await world.send('muda tudo', guilherme)).events);
     expect((card.details as Array<{ value: string }>)[1]?.value).toBe('Alterar registro: Pão · 20 g · Almoço · Hoje');
   });
+
+  it('the measure the entry already has is not looked up again: a recipe has servings, and a food may be gone', async () => {
+    const world = await makeWorld(new ScriptedModel());
+    const { guilhermeId } = world.family;
+    const food = { state: 'solid', basis: { kind: 'per100' }, values: { kcal: 100, proteinG: 7.5, carbsG: 12.5, fatG: 2.2 } };
+    const { foodId } = await world.onScreen<{ foodId: string }>(PEOPLE.guilherme, 'nutrition', 'CreateFood', { name: 'Base', ...food });
+    const { recipeId } = await world.onScreen<{ recipeId: string }>(PEOPLE.guilherme, 'nutrition', 'CreateRecipe', { name: 'Sopa', servings: 1, meals: ['lunch'], ingredients: [{ foodId, measureId: 'gram', quantity: 400 }] });
+    const bread = await world.onScreen<{ foodId: string }>(PEOPLE.guilherme, 'nutrition', 'CreateFood', { name: 'Pão', ...food, measures: [{ kind: 'slice', baseAmount: 50 }] });
+    const stored = await world.nutritionCommands.store.list<{ name: string; measures: ReadonlyArray<{ measureId: string }> }>(world.family.familyId, 'food');
+    const slice = stored.find(({ data }) => data.name === 'Pão')?.data.measures[0]?.measureId;
+    const { entryIds } = await world.onScreen<{ entryIds: string[] }>(PEOPLE.guilherme, 'nutrition', 'LogFood', {
+      memberId: guilhermeId,
+      date: TODAY,
+      meal: 'lunch',
+      items: [{ kind: 'recipe', recipeId, quantity: 1 }, { kind: 'food', foodId: bread.foodId, measureId: slice, quantity: 1 }],
+    });
+    await world.onScreen(PEOPLE.guilherme, 'nutrition', 'DeleteFood', { foodId: bread.foodId });
+    for (const [entryId, measureId, title, portion] of [[entryIds[0], 'serving', 'Sopa', '2 porções'], [entryIds[1], slice, 'Pão', '2 fatias']] as const) {
+      world.wait(1000);
+      world.model.add(call('update_diary_entry', { entryId, entryDate: TODAY, measureId, quantity: 2 }), say('Mudei.'));
+      expect(cardOf((await world.send('foram duas', guilherme)).events)).toMatchObject({ title, meta: `${portion} · Almoço · Hoje` });
+    }
+  });
 });
