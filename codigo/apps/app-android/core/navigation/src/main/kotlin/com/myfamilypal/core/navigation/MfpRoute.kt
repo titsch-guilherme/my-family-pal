@@ -96,6 +96,8 @@ sealed interface MfpRoute : NavKey {
 
     /** Receitas da família (módulo 02): detalhe, criação e edição. */
     @Serializable data class RecipeDetail(val recipeId: String) : MfpRoute
+    /** A recipe of the app, to add to the family (RF-ALI-RECEITA-010). */
+    @Serializable data class AppRecipeDetail(val baseRecipeId: String) : MfpRoute
     @Serializable data object RecipeCreate : MfpRoute
     @Serializable data class RecipeEdit(val recipeId: String) : MfpRoute
     @Serializable data object Menu : MfpRoute

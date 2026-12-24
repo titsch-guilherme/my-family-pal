@@ -45,6 +45,11 @@ class RecipesScreenshotTest(private val v: Variante<RecipesScreens>) {
         val casos: List<Caso<RecipesScreens>> = listOf(
             caso("RF-ALI-RECEITA-001", "receitas-lista", abas = true) { list() },
             caso("RF-ALI-RECEITA-001", "receitas-vazio", abas = true) { list() },
+            caso("RF-ALI-RECEITA-010", "receitas-do-app", abas = true) {
+                list()
+                click("Do app")
+            },
+            caso("RF-ALI-RECEITA-010", "receitas-do-app-detalhe") { appRecipe() },
             caso("RF-ALI-RECEITA-002", "receitas-detalhe") { detail() },
             caso("RF-ALI-RECEITA-002", "receitas-detalhe-dependente") {
                 detail()

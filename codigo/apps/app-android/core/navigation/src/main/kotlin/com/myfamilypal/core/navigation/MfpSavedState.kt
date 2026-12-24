@@ -52,6 +52,7 @@ val mfpNavKeys = SerializersModule {
         subclass(MfpRoute.RestrictionsAllergies::class)
         subclass(MfpRoute.Recipes::class)
         subclass(MfpRoute.RecipeDetail::class)
+        subclass(MfpRoute.AppRecipeDetail::class)
         subclass(MfpRoute.RecipeCreate::class)
         subclass(MfpRoute.RecipeEdit::class)
         subclass(MfpRoute.Menu::class)
