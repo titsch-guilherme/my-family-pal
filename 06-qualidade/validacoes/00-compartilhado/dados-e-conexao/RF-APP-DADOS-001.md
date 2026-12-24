@@ -17,31 +17,31 @@ Formato e regras: [`06-qualidade/validacoes`](../../README.md).
 
 Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que esta validação cobre e a execução que o validou. `—` = ainda não validado. Se um artefato muda, o registro fica **a revalidar** (ver [Revisitar após mudança](../../README.md#revisitar-a-validação-quando-algo-muda)).
 
-| Tipo | Artefato | Hash | Validado por | Falta revalidar |
-|---|---|---|---|---|
-| RF | `RF-APP-DADOS-001` | `09e1c5cfac94c8a0` | E3 | — |
-| Cenário | `Abrir com o que está guardado` | `cc8139db5424ad86` | E1 | — |
-| Cenário | `Primeira vez no aparelho` | `4a249b71b46a019a` | E3 | — |
-| Cenário | `Primeira vez com movimento reduzido` | `ba1ff0088b745f69` | E3 | — |
-| Cenário | `Carga rápida não pisca` | `a05590a583541f88` | E3 | — |
-| Cenário | `Navegador` | `ac0053ed22ef10bb` | E1 | — |
-| RN | `RN-APP-DADOS-001` | `6e5e995beb3f6350` | E1 | — |
-| RN | `RN-APP-DADOS-002` | `a60f50837ce2ae90` | E1 | — |
-| RN | `RN-APP-DADOS-007` | `41b7043c50e595a9` | E7 | — |
-| Tela | `compartilhado/DadosEConexao` | `b1fbc59349abd50b` | E14 | and |
-| Componente | `ActionDock` | `d67f7589857e9fd0` | E7 | — |
-| Componente | `Avatar` | `6401c9f0d21fa338` | E1 | — |
-| Componente | `Badge` | `ee6d5a9ea892e214` | E1 | — |
-| Componente | `Banner` | `ccded58ba9b878c6` | E1 | — |
-| Componente | `Button` | `14619664fcc3d575` | E1 | — |
-| Componente | `IconButton` | `9f61e15a74322502` | E1 | — |
-| Componente | `ListItem` | `e28783b7588ad6d2` | E1 | — |
-| Componente | `NavigationRail` | `6018bfc482d1154d` | E14 | and |
-| Componente | `ProgressBar` | `0eee6fe36a1ffd6d` | E1 | — |
-| Componente | `Skeleton` | `8c231d77db883013` | E7 | — |
-| Componente | `Snackbar` | `4043294fb5739ed8` | E14 | and, web |
-| Componente | `TabBar` | `09a5d97222cbf08e` | E1 | — |
-| Componente | `TopBar` | `b587f4f3dccd38b7` | E1 | — |
+| Tipo | Artefato | Hash | Validado por |
+|---|---|---|---|
+| RF | `RF-APP-DADOS-001` | `09e1c5cfac94c8a0` | E3 |
+| Cenário | `Abrir com o que está guardado` | `cc8139db5424ad86` | E1 |
+| Cenário | `Primeira vez no aparelho` | `4a249b71b46a019a` | E3 |
+| Cenário | `Primeira vez com movimento reduzido` | `ba1ff0088b745f69` | E3 |
+| Cenário | `Carga rápida não pisca` | `a05590a583541f88` | E3 |
+| Cenário | `Navegador` | `ac0053ed22ef10bb` | E1 |
+| RN | `RN-APP-DADOS-001` | `6e5e995beb3f6350` | E1 |
+| RN | `RN-APP-DADOS-002` | `a60f50837ce2ae90` | E1 |
+| RN | `RN-APP-DADOS-007` | `41b7043c50e595a9` | E7 |
+| Tela | `compartilhado/DadosEConexao` | `b1fbc59349abd50b` | E15 |
+| Componente | `ActionDock` | `d67f7589857e9fd0` | E7 |
+| Componente | `Avatar` | `6401c9f0d21fa338` | E1 |
+| Componente | `Badge` | `ee6d5a9ea892e214` | E1 |
+| Componente | `Banner` | `ccded58ba9b878c6` | E1 |
+| Componente | `Button` | `14619664fcc3d575` | E1 |
+| Componente | `IconButton` | `9f61e15a74322502` | E1 |
+| Componente | `ListItem` | `e28783b7588ad6d2` | E1 |
+| Componente | `NavigationRail` | `6018bfc482d1154d` | E15 |
+| Componente | `ProgressBar` | `0eee6fe36a1ffd6d` | E1 |
+| Componente | `Skeleton` | `8c231d77db883013` | E7 |
+| Componente | `Snackbar` | `4043294fb5739ed8` | E15 |
+| Componente | `TabBar` | `09a5d97222cbf08e` | E1 |
+| Componente | `TopBar` | `b587f4f3dccd38b7` | E1 |
 
 ## 1. Critérios de aceite → testes
 
@@ -49,14 +49,14 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Abrir com o que está guardado | and | unidade | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/DataAndConnectionTest.kt` | Local (JVM, Gradle) | E7 | passou |
-| C01 Abrir com o que está guardado | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/DataAndConnectionTest.kt` | Local (JVM, Gradle) | E7 | passou |
+| C01 Abrir com o que está guardado | and | unidade | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/DataAndConnectionTest.kt` | Local (JVM, Gradle) | E15 | passou |
+| C01 Abrir com o que está guardado | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/DataAndConnectionTest.kt` | Local (JVM, Gradle) | E15 | passou |
 | C01 Abrir com o que está guardado | ios | unidade | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/DataAndConnectionTests.swift` | Local (swift test, macOS) | E14 | passou |
 | C01 Abrir com o que está guardado | ios | mockado (SwiftUI + ViewInspector + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/RfAppDadosSkeletonAnd006Tests.swift` | Local (swift test, macOS) | E14 | passou |
-| C01 Abrir com o que está guardado | web | unitário (Vitest) | `codigo/apps/web-app/modules/family/tests/rf-app-dados.test.tsx` | Local (Vitest) | E9 | passou |
-| C01 Abrir com o que está guardado | web | mockado (React + gateway em memória) | `codigo/apps/web-app/modules/family/tests/rf-app-dados.test.tsx` | Local (Vitest) | E9 | passou |
-| C02 Primeira vez no aparelho | and | unidade | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/DataAndConnectionTest.kt` | Local (JVM, Gradle) | E7 | passou |
-| C02 Primeira vez no aparelho | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/DataAndConnectionTest.kt` | Local (JVM, Gradle) | E7 | passou |
+| C01 Abrir com o que está guardado | web | unitário (Vitest) | `codigo/apps/web-app/modules/family/tests/rf-app-dados.test.tsx` | Local (Vitest) | E10 | passou |
+| C01 Abrir com o que está guardado | web | mockado (React + gateway em memória) | `codigo/apps/web-app/modules/family/tests/rf-app-dados.test.tsx` | Local (Vitest) | E10 | passou |
+| C02 Primeira vez no aparelho | and | unidade | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/DataAndConnectionTest.kt` | Local (JVM, Gradle) | E15 | passou |
+| C02 Primeira vez no aparelho | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/DataAndConnectionTest.kt` | Local (JVM, Gradle) | E15 | passou |
 | C02 Primeira vez no aparelho | ios | unidade | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/DataAndConnectionTests.swift` | Local (swift test, macOS) | E14 | passou |
 | C02 Primeira vez no aparelho | ios | unidade | `codigo/apps/app-ios/Packages/Core/Tests/MFPDesignSystemTests/SkeletonTests.swift` | Local (swift test, macOS) | E14 | passou |
 | C02 Primeira vez no aparelho | ios | mockado (SwiftUI + ViewInspector + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/RfAppDadosSkeletonAnd006Tests.swift` | Local (swift test, macOS) | E14 | passou |
@@ -64,24 +64,30 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C02 Primeira vez no aparelho | ios | mockado (SwiftUI + ViewInspector + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAppDados001Tests.swift` | Local (swift test, macOS) | E14 | passou |
 | C02 Primeira vez no aparelho | ios | mockado (SwiftUI + ViewInspector + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAppDados001Tests.swift` | Local (swift test, macOS) | E14 | passou |
 | C02 Primeira vez no aparelho | ios | mockado (SwiftUI + ViewInspector + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Recipes/Tests/MFPFeatureRecipesTests/RfAppDados001Tests.swift` | Local (swift test, macOS) | E14 | passou |
-| C02 Primeira vez no aparelho | web | mockado (React + gateway em memória) | `codigo/apps/web-app/modules/family/tests/rf-app-dados.test.tsx` | Local (Vitest) | E9 | passou |
-| C02 Primeira vez no aparelho | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/00-compartilhado/roteiro-de-captura.json` | Local (Chromium) | E9 | passou |
-| C03 Primeira vez com movimento reduzido | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/DataAndConnectionTest.kt` | Local (JVM, Gradle) | E7 | passou |
+| C02 Primeira vez no aparelho | web | mockado (React + gateway em memória) | `codigo/apps/web-app/modules/family/tests/rf-app-dados.test.tsx` | Local (Vitest) | E10 | passou |
+| C02 Primeira vez no aparelho | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/00-compartilhado/roteiro-de-captura.json` | Local (Chromium) | E10 | passou |
+| C02 Primeira vez no aparelho | web | mockado (React + gateway em memória) | `codigo/apps/web-app/modules/foods/tests/rf-app-dados-001.test.tsx` | Local (Vitest) | E10 | passou |
+| C02 Primeira vez no aparelho | web | mockado (React + gateway em memória) | `codigo/apps/web-app/modules/menu/tests/rf-app-dados-001.test.tsx` | Local (Vitest) | E10 | passou |
+| C02 Primeira vez no aparelho | web | mockado (React + gateway em memória) | `codigo/apps/web-app/modules/recipes/tests/rf-app-dados-001.test.tsx` | Local (Vitest) | E10 | passou |
+| C03 Primeira vez com movimento reduzido | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/DataAndConnectionTest.kt` | Local (JVM, Gradle) | E15 | passou |
 | C03 Primeira vez com movimento reduzido | ios | mockado (SwiftUI + ViewInspector + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/RfAppDadosSkeletonAnd006Tests.swift` | Local (swift test, macOS) | E14 | passou |
 | C03 Primeira vez com movimento reduzido | ios | unidade | `codigo/apps/app-ios/Packages/Core/Tests/MFPDesignSystemTests/SkeletonTests.swift` | Local (swift test, macOS) | E14 | passou |
 | C03 Primeira vez com movimento reduzido | ios | screenshot (simulador de iPhone) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilySnapshotTests.swift` | Local (Xcode, simulador de iPhone) | E14 | passou |
 | C03 Primeira vez com movimento reduzido | ios | mockado (SwiftUI + ViewInspector + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAppDados001Tests.swift` | Local (swift test, macOS) | E14 | passou |
 | C03 Primeira vez com movimento reduzido | ios | mockado (SwiftUI + ViewInspector + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Recipes/Tests/MFPFeatureRecipesTests/RfAppDados001Tests.swift` | Local (swift test, macOS) | E14 | passou |
-| C03 Primeira vez com movimento reduzido | web | mockado (React + gateway em memória) | `codigo/apps/web-app/modules/family/tests/rf-app-dados.test.tsx` | Local (Vitest) | E9 | passou |
-| C03 Primeira vez com movimento reduzido | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/00-compartilhado/roteiro-de-captura.json` | Local (Chromium) | E9 | passou |
-| C04 Carga rápida não pisca | and | unidade | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/DataAndConnectionTest.kt` | Local (JVM, Gradle) | E7 | passou |
+| C03 Primeira vez com movimento reduzido | web | mockado (React + gateway em memória) | `codigo/apps/web-app/modules/family/tests/rf-app-dados.test.tsx` | Local (Vitest) | E10 | passou |
+| C03 Primeira vez com movimento reduzido | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/00-compartilhado/roteiro-de-captura.json` | Local (Chromium) | E10 | passou |
+| C04 Carga rápida não pisca | and | unidade | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/DataAndConnectionTest.kt` | Local (JVM, Gradle) | E15 | passou |
 | C04 Carga rápida não pisca | ios | unidade | `codigo/apps/app-ios/Packages/Core/Tests/MFPDesignSystemTests/SkeletonTests.swift` | Local (swift test, macOS) | E14 | passou |
-| C04 Carga rápida não pisca | web | unitário (Vitest) | `codigo/pacotes/ui-web/tests/skeleton.test.tsx` | Local (Vitest) | E9 | passou |
-| C04 Carga rápida não pisca | web | unitário (tela, Vitest) | `codigo/apps/web-app/modules/family/tests/rf-app-dados.test.tsx` | Local (Vitest) | E9 | passou |
-| C05 Navegador | and | unidade | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/DataAndConnectionTest.kt` | Local (JVM, Gradle) | E7 | passou |
+| C04 Carga rápida não pisca | web | unitário (Vitest) | `codigo/pacotes/ui-web/tests/skeleton.test.tsx` | Local (Vitest) | E10 | passou |
+| C04 Carga rápida não pisca | web | unitário (tela, Vitest) | `codigo/apps/web-app/modules/family/tests/rf-app-dados.test.tsx` | Local (Vitest) | E10 | passou |
+| C04 Carga rápida não pisca | web | unitário (tela, Vitest) | `codigo/apps/web-app/modules/foods/tests/rf-app-dados-001.test.tsx` | Local (Vitest) | E10 | passou |
+| C04 Carga rápida não pisca | web | unitário (tela, Vitest) | `codigo/apps/web-app/modules/menu/tests/rf-app-dados-001.test.tsx` | Local (Vitest) | E10 | passou |
+| C04 Carga rápida não pisca | web | unitário (tela, Vitest) | `codigo/apps/web-app/modules/recipes/tests/rf-app-dados-001.test.tsx` | Local (Vitest) | E10 | passou |
+| C05 Navegador | and | unidade | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/DataAndConnectionTest.kt` | Local (JVM, Gradle) | E15 | passou |
 | C05 Navegador | ios | unidade | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/DataAndConnectionTests.swift` | Local (swift test, macOS) | E14 | passou |
-| C05 Navegador | web | unitário (Vitest) | `codigo/apps/web-app/modules/family/tests/rf-app-dados.test.tsx` | Local (Vitest) | E9 | passou |
-| C05 Navegador | web | mockado (React + gateway em memória) | `codigo/apps/web-app/modules/family/tests/rf-app-dados.test.tsx` | Local (Vitest) | E9 | passou |
+| C05 Navegador | web | unitário (Vitest) | `codigo/apps/web-app/modules/family/tests/rf-app-dados.test.tsx` | Local (Vitest) | E10 | passou |
+| C05 Navegador | web | mockado (React + gateway em memória) | `codigo/apps/web-app/modules/family/tests/rf-app-dados.test.tsx` | Local (Vitest) | E10 | passou |
 
 ## 2. Execuções
 
@@ -98,7 +104,9 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E7 | 2026-12-17 | `b802ca6c` | Local macOS: Vitest e Chromium, Gradle JVM (Android) e swift test (iOS) | passou | PR titsch-guilherme/my-family-pal#256; web 620 testes, Android 581, iOS 359 (86 + 168 + 92 + 13 de captura); nenhuma falha |
 | E8 | 2026-12-17 | `3b5b1945` | Local macOS: Vitest e Chromium | passou | PR titsch-guilherme/my-family-pal#256; web: family 157 e ui-web 77 testes; captura `dados-primeira-vez`, com movimento reduzido |
 | E9 | 2026-12-17 | `1833398ad` | Local macOS: Vitest e Chromium | passou | PR titsch-guilherme/my-family-pal#256; web: shell 80, família 158, metas 104, alimentos 129, treinos 164, receitas 31, ui-web 84 e navegação 44 testes; `check-keyboard.mjs` com 16 conferências; 28 capturas comparadas, todas acima de 95% |
+| E10 | 2026-12-24 | `93f60180d` | Local (Linux, contêiner da nuvem): Vitest e Chromium | passou | PR titsch-guilherme/my-family-pal#525; web: shell 147, família 189, alimentos 193, cardápio 63, receitas 44, metas 116, treinos 306, ui-web 117 e navegação 60 testes; 12 capturas comparadas, todas acima de 95% |
 | E14 | 2026-12-24 | `5284a3059` | Local macOS: swift test e Xcode, simulador de iPhone | passou | PR titsch-guilherme/my-family-pal#544; iPhone: core 114, família 233, alimentos 134, cardápio 38 e receitas 28 testes, rodados em `43176b263`, cujo código do app é idêntico; captura `dados-primeira-vez`, com movimento reduzido, 96,8% no claro e 98,9% no escuro; jornadas 00/01 e 01/03 no simulador |
+| E15 | 2026-12-24 | `36b8c0c96` | Local (JVM, Gradle), contêiner da nuvem | passou | PR titsch-guilherme/my-family-pal#544; só a suíte que cita os critérios: Android `DataAndConnectionTest` 18 testes, no código do PR 528 |
 
 ## 3. RNF verificados junto
 
@@ -117,6 +125,8 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V4 | 2026-12-16 | RN `RN-APP-DADOS-007` 04628a49→41b7043c; Tela `compartilhado/DadosEConexao` 814a2beb→6ebdc280; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Skeleton` c8647067→8c231d77 | C01, C02, C03, C04, C05 | — | E7 |
 | V5 | 2026-12-17 | só web: Tela `compartilhado/DadosEConexao` 6ebdc280→b1fbc593; Componente `NavigationRail` 4feab192→6018bfc4 | C01, C02, C03, C04, C05 | — | E9 |
 | V6 | 2026-12-24 | só ios: Tela `compartilhado/DadosEConexao` falta em and, ios; Componente `NavigationRail` falta em and, ios; Componente `Snackbar` 40edabe7→4043294f | C01, C02, C03, C04, C05 | — | E14 |
+| V7 | 2026-12-24 | só web: Tela `compartilhado/DadosEConexao` falta em and; Componente `NavigationRail` falta em and; Componente `Snackbar` falta em and, web | C01, C02, C03, C04, C05 | — | E10 |
+| V8 | 2026-12-24 | só and: Tela `compartilhado/DadosEConexao` falta em and; Componente `NavigationRail` falta em and; Componente `Snackbar` falta em and | C01, C02, C03, C04, C05 | — | E15 |
 
 ## 5. Critérios retirados
 
