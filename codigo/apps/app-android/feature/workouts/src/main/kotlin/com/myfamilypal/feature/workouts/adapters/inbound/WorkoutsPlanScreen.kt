@@ -137,9 +137,9 @@ fun WorkoutsRoute(viewModel: WorkoutsPlanViewModel = hiltViewModel()) {
                     val at = when {
                         days <= 0 -> res.getString(R.string.workouts_last_done_today)
                         days == 1 -> res.getString(R.string.workouts_last_done_yesterday)
-                        else -> res.getString(R.string.workouts_last_done_days_ago, days)
+                        else -> res.getString(R.string.workouts_last_done_days_ago, days.toString())
                     }
-                    val text = if (n.nextDay != null) res.getString(R.string.workouts_logged_next, n.name, at, res.getString(R.string.workouts_day_n, n.nextDay)) else res.getString(R.string.workouts_logged, n.name, at)
+                    val text = if (n.nextDay != null) res.getString(R.string.workouts_logged_next, n.name, at, res.getString(R.string.workouts_day_n, n.nextDay.toString())) else res.getString(R.string.workouts_logged, n.name, at)
                     snackbar.showSnackbar(MfpSnackbarVisuals(text))
                 }
                 is PlanNotice.Copied -> snackbar.showSnackbar(MfpSnackbarVisuals(res.getString(R.string.workouts_copied, n.targetName)))
