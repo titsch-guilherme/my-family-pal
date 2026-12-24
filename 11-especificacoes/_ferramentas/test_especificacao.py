@@ -65,5 +65,40 @@ class ComponentesTest(unittest.TestCase):
         self.assertEqual(esp.siglas_sem_spec({"rfs": rfs}), {"mcp": 2})
 
 
+class TelaDeOutroModuloTest(unittest.TestCase):
+    """A requirement drawn only on another module's screen used to get a ready spec saying there was no screen (PR 443)."""
+
+    @classmethod
+    def setUpClass(cls):
+        esp.R = esp.raiz()
+        esp.carregar_modulos()
+        cls.ctx = esp.contexto("07-inicio")
+        cls.rfs = {r["id"]: r for r in cls.ctx["rfs"]}
+
+    def test_the_screen_of_the_owner_module_is_the_screen_of_the_spec(self):
+        r = self.rfs["RF-INI-ATALHO-002"]
+        self.assertEqual([t["id"] for t in r["telas"]], ["compartilhado/NavegacaoPrincipal"])
+        self.assertEqual(r["telas"][0]["modulo"], "00-compartilhado")
+        self.assertIn("Button", r["ds"])
+        _, txt, _ = esp.gerar_spec(self.ctx, r, "web-app")
+        self.assertNotIn("Nenhuma tela desenhada", txt)
+        self.assertNotIn("RF sem tela desenhada", txt)
+        self.assertIn("NavegacaoPrincipal.dc.html", txt)
+        self.assertIn("Tela de outro módulo (`00-compartilhado`)", txt)
+
+    def test_a_change_in_that_screen_makes_the_spec_old(self):
+        base = esp.base_da_spec("RF-INI-ATALHO-002", "web-app", self.rfs["RF-INI-ATALHO-002"]["base_rf"], [])
+        self.assertIn(("Tela", "compartilhado/NavegacaoPrincipal"), base)
+        self.assertIn(("Componente", "Button"), base)
+
+    def test_with_an_own_screen_the_others_are_only_a_reference(self):
+        r = self.rfs["RF-INI-ATALHO-003"]
+        self.assertEqual([t["id"] for t in r["telas"]], ["inicio/Inicio"])
+        self.assertEqual([t["id"] for t in r["outras_telas"]], ["compartilhado/NavegacaoPrincipal"])
+        self.assertNotIn(("Tela", "compartilhado/NavegacaoPrincipal"), r["base_rf"])
+        _, txt, _ = esp.gerar_spec(self.ctx, r, "web-app")
+        self.assertIn("**Telas de outros módulos que citam este RF**", txt)
+
+
 if __name__ == "__main__":
     unittest.main()

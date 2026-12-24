@@ -3697,14 +3697,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "0ebde563f3e3291b"
+        },
+        {
+          "rodada": "2026-12-23-r32",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "e75006b08aa89a2d"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-17-r28",
-      "data": "2026-12-18",
+      "rodada": "2026-12-23-r32",
+      "data": "2026-12-23",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "0ebde563f3e3291b",
+      "hash": "e75006b08aa89a2d",
       "rfs_hash": {
         "RF-IDF-FAMILIA-002": "a52c7f3a95255203",
         "RF-IDF-SOBRE-001": "1251bf011d860e52"
@@ -4134,14 +4142,33 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "b95613b41e591c9c"
+        },
+        {
+          "rodada": "2026-12-23-r32",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "5f5d500e766ab616"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-08-r02",
-      "data": "2026-12-08",
-      "revisor": "Guilherme Titschkoski",
+      "rodada": "2026-12-23-r32",
+      "data": "2026-12-23",
+      "revisor": "Guilherme",
       "feedback": "",
-      "hash": "b95613b41e591c9c"
+      "hash": "5f5d500e766ab616",
+      "rfs_hash": {
+        "RF-IDF-CONVITE-014": "2d3affcc89ac0d87",
+        "RF-IDF-FAMILIA-007": "1cd8dd722e264637",
+        "RF-IDF-MEMBRO-001": "83bf1b1d3dc9ea48",
+        "RF-IDF-MEMBRO-002": "c8501626f1def4e9",
+        "RF-IDF-MEMBRO-003": "d09b0f3f8c71ccbb",
+        "RF-IDF-MEMBRO-004": "29326104c78e8a25",
+        "RF-IDF-MEMBRO-006": "598ccdf43462b1cb",
+        "RF-IDF-MEMBRO-007": "1198f131cb5bb909",
+        "RF-IDF-MEMBRO-009": "ab379d2b12269178"
+      }
     },
     "TELA:identidade-e-familia/InicioDependente": {
       "tipo": "TELA",
@@ -4427,14 +4454,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "df91c34250636c3a"
+        },
+        {
+          "rodada": "2026-12-23-r32",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "ab27610d2cc9cea0"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-17-r28",
-      "data": "2026-12-18",
+      "rodada": "2026-12-23-r32",
+      "data": "2026-12-23",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "df91c34250636c3a"
+      "hash": "ab27610d2cc9cea0"
     },
     "ADR:ADR-0043": {
       "tipo": "ADR",
@@ -7787,17 +7822,25 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "13acab7c0159a51c"
+        },
+        {
+          "rodada": "2026-12-23-r32",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "6c7f89bbcd96bd05"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-17-r28",
-      "data": "2026-12-18",
+      "rodada": "2026-12-23-r32",
+      "data": "2026-12-23",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "13acab7c0159a51c",
+      "hash": "6c7f89bbcd96bd05",
       "rfs_hash": {
         "RF-IDF-MEMBRO-011": "ae7d8fdff7de9219",
-        "RF-IDF-MEMBRO-012": "bf122086d3acd992"
+        "RF-IDF-MEMBRO-012": "c01cb4a24f9ea60d"
       }
     }
   },
@@ -8107,6 +8150,20 @@
         "em": "2026-12-19T08:04:19",
         "confirmado_por": "Guilherme, thread do módulo 03 (cmsg_01BhvHafZXCXoX3zaoHyXggyTCqTUxiLovH7z5zy1xSSN1), 2026-12-19 12:25 UTC: Sim, aprovado, pode alterar"
       }
+    },
+    {
+      "rodada": "2026-12-23-r32",
+      "gerada_em": "2026-12-23T20:48:34",
+      "itens": 237,
+      "registrada_em": "2026-12-23T20:54:50",
+      "revisor": "Guilherme",
+      "aprovados": 4,
+      "rejeitados": 0,
+      "pendentes": 0,
+      "propagado": {
+        "em": "2026-12-23T20:54:50",
+        "confirmado_por": "Guilherme, na thread \"Definir os padrões de série do treino\", 2026-12-23 20:53 UTC (\"ambos aprovados\")"
+      }
     }
   ],
   "auditorias": [
@@ -8246,6 +8303,27 @@
         "RF": 65,
         "CAP": 7,
         "ART": 2,
+        "CT": 65,
+        "TELA": 20,
+        "FLUXO": 4,
+        "COMP": 19,
+        "ADR": 22
+      }
+    },
+    {
+      "data": "2026-12-24",
+      "gerado_em": "2026-12-24T09:25:43",
+      "total_rf": 65,
+      "prontos": 65,
+      "percentual": 100.0,
+      "bloqueios": 0,
+      "arquivo": "2026-12-24-auditoria.html",
+      "aprovados": {
+        "MOD": 1,
+        "PQ": 32,
+        "RF": 65,
+        "CAP": 7,
+        "ART": 1,
         "CT": 65,
         "TELA": 20,
         "FLUXO": 4,
