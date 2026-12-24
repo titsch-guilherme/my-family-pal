@@ -9067,9 +9067,9 @@
       "tema": "claro",
       "descricao": "Sua conta está bloqueada",
       "roteiro": "conta-bloqueada",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6334)",
-      "sha": "bea342b74d",
-      "capturado_em": "2026-12-24T21:22:38",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30080)",
+      "sha": "ef7db7981d",
+      "capturado_em": "2026-12-24T22:36:48",
       "origem": "playwright"
     },
     {
@@ -9088,9 +9088,9 @@
       "tema": "claro",
       "descricao": "Endereço do suporte copiado",
       "roteiro": "conta-bloqueada-copiado",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6334)",
-      "sha": "bea342b74d",
-      "capturado_em": "2026-12-24T21:22:51",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30080)",
+      "sha": "ef7db7981d",
+      "capturado_em": "2026-12-24T22:37:00",
       "origem": "playwright"
     },
     {
@@ -9109,9 +9109,9 @@
       "tema": "claro",
       "descricao": "Endereço do suporte copiado",
       "roteiro": "conta-bloqueada-copiado",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6334)",
-      "sha": "bea342b74d",
-      "capturado_em": "2026-12-24T21:22:54",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30080)",
+      "sha": "ef7db7981d",
+      "capturado_em": "2026-12-24T22:37:04",
       "origem": "playwright"
     },
     {
@@ -9130,9 +9130,9 @@
       "tema": "claro",
       "descricao": "Sua conta está bloqueada",
       "roteiro": "conta-bloqueada",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6334)",
-      "sha": "bea342b74d",
-      "capturado_em": "2026-12-24T21:22:44",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30080)",
+      "sha": "ef7db7981d",
+      "capturado_em": "2026-12-24T22:36:54",
       "origem": "playwright"
     },
     {
@@ -9151,9 +9151,9 @@
       "tema": "claro",
       "descricao": "Sua conta está bloqueada",
       "roteiro": "conta-bloqueada",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6334)",
-      "sha": "bea342b74d",
-      "capturado_em": "2026-12-24T21:22:47",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30080)",
+      "sha": "ef7db7981d",
+      "capturado_em": "2026-12-24T22:36:57",
       "origem": "playwright"
     },
     {
@@ -9172,9 +9172,9 @@
       "tema": "claro",
       "descricao": "Sua conta está bloqueada",
       "roteiro": "conta-bloqueada",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6334)",
-      "sha": "bea342b74d",
-      "capturado_em": "2026-12-24T21:22:41",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30080)",
+      "sha": "ef7db7981d",
+      "capturado_em": "2026-12-24T22:36:51",
       "origem": "playwright"
     },
     {
@@ -9698,9 +9698,9 @@
       "tema": "claro",
       "descricao": "Criar sua família (quem entra sem convite), com o nome sugerido",
       "roteiro": "criar-familia",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6334)",
-      "sha": "7567bf194c",
-      "capturado_em": "2026-12-24T21:26:00",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30080)",
+      "sha": "ef7db7981d",
+      "capturado_em": "2026-12-24T22:37:07",
       "origem": "playwright"
     },
     {
@@ -9748,9 +9748,9 @@
       "tema": "claro",
       "descricao": "Criar sua família (quem entra sem convite), com o nome sugerido",
       "roteiro": "criar-familia",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6334)",
-      "sha": "7567bf194c",
-      "capturado_em": "2026-12-24T21:26:03",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30080)",
+      "sha": "ef7db7981d",
+      "capturado_em": "2026-12-24T22:37:10",
       "origem": "playwright"
     },
     {
@@ -10293,9 +10293,9 @@
       "tema": "claro",
       "descricao": "Introdução e Entrar com Google",
       "roteiro": "login",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6334)",
-      "sha": "7567bf194c",
-      "capturado_em": "2026-12-24T21:25:48",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30080)",
+      "sha": "ef7db7981d",
+      "capturado_em": "2026-12-24T22:36:37",
       "origem": "playwright"
     },
     {
@@ -10351,9 +10351,9 @@
       "tema": "claro",
       "descricao": "Introdução e Entrar com Google",
       "roteiro": "login",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6334)",
-      "sha": "7567bf194c",
-      "capturado_em": "2026-12-24T21:25:56",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30080)",
+      "sha": "ef7db7981d",
+      "capturado_em": "2026-12-24T22:36:45",
       "origem": "playwright"
     },
     {
@@ -10653,9 +10653,9 @@
       "tema": "claro",
       "descricao": "Confirmação de excluir conta no próprio perfil, com outro administrador na família (base proprioAdmin do protótipo: Marina vira administradora antes)",
       "roteiro": "excluir-conta",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6334)",
-      "sha": "7567bf194c",
-      "capturado_em": "2026-12-24T21:25:33",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30080)",
+      "sha": "ef7db7981d",
+      "capturado_em": "2026-12-24T22:36:20",
       "origem": "playwright"
     },
     {
@@ -10839,9 +10839,9 @@
       "tema": "claro",
       "descricao": "Seu perfil: Sair da conta e Excluir conta",
       "roteiro": "perfil-proprio",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6334)",
-      "sha": "7567bf194c",
-      "capturado_em": "2026-12-24T21:25:22",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30080)",
+      "sha": "ef7db7981d",
+      "capturado_em": "2026-12-24T22:36:09",
       "origem": "playwright"
     },
     {
@@ -10890,9 +10890,9 @@
       "tema": "claro",
       "descricao": "Seu perfil: Sair da conta e Excluir conta",
       "roteiro": "perfil-proprio",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6334)",
-      "sha": "7567bf194c",
-      "capturado_em": "2026-12-24T21:25:25",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30080)",
+      "sha": "ef7db7981d",
+      "capturado_em": "2026-12-24T22:36:13",
       "origem": "playwright"
     },
     {
@@ -11058,9 +11058,9 @@
       "tema": "claro",
       "descricao": "Confirmação de sair da conta no próprio perfil, com outro administrador na família (base proprioAdmin do protótipo: Marina vira administradora antes); no Android e no iOS, o seed do app (Guilherme é o único administrador): estado confirmarSairContaUltimoAdmin",
       "roteiro": "sair-conta",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6334)",
-      "sha": "7567bf194c",
-      "capturado_em": "2026-12-24T21:25:40",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30080)",
+      "sha": "ef7db7981d",
+      "capturado_em": "2026-12-24T22:36:28",
       "origem": "playwright"
     },
     {
@@ -11925,9 +11925,9 @@
       "tema": "claro",
       "descricao": "Aceite dos Termos de Uso e da Política de Privacidade no primeiro acesso",
       "roteiro": "termos",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6334)",
-      "sha": "7567bf194c",
-      "capturado_em": "2026-12-24T21:25:16",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30080)",
+      "sha": "ef7db7981d",
+      "capturado_em": "2026-12-24T22:36:03",
       "origem": "playwright"
     },
     {
@@ -11967,9 +11967,9 @@
       "tema": "claro",
       "descricao": "Aceite dos Termos de Uso e da Política de Privacidade no primeiro acesso",
       "roteiro": "termos",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6334)",
-      "sha": "7567bf194c",
-      "capturado_em": "2026-12-24T21:25:19",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30080)",
+      "sha": "ef7db7981d",
+      "capturado_em": "2026-12-24T22:36:06",
       "origem": "playwright"
     }
   ]
