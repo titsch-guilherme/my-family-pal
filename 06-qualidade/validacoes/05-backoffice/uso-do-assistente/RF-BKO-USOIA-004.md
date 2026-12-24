@@ -59,6 +59,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C03 Erro de permissão continua sem repetição | admin | mockado | `codigo/apps/web-admin-app/tests/assistant-usage.test.tsx` | Local (Vitest) | E1 | passou |
 | C03 Erro de permissão continua sem repetição | admin | screenshot (Chromium, captura `bko-uso-do-assistente-config`) | `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/roteiro-de-captura.json` | Local (Chromium) | E1 | passou |
 | C03 Erro de permissão continua sem repetição | agente | unitário | `codigo/servicos/api-agente/tests/admin/rf-bko-usoia.test.ts` | Local (Vitest) | E2 | passou |
+| C03 Erro de permissão continua sem repetição | mcp | unitário | `codigo/servicos/mcp-backoffice/tests/assistant-usage.test.ts` | Local (Vitest) | E3 | passou |
 
 ## 2. Execuções
 

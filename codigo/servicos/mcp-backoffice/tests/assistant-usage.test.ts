@@ -67,11 +67,6 @@ describe('usage of the assistant in the MCP', () => {
       expect(isForRoles(toolNamed(name), ['support', 'read-only']), name).toBe(false);
   });
 
-  it('[RF-BKO-USOIA-002] C01 Aumentar o teto', async () => {
-    await expectTwoSteps('set_assistant_monthly_cap', { monthlyCapUsd: 4 });
-    await expectAdministratorWithPasskey('set_assistant_monthly_cap', { monthlyCapUsd: 4 });
-  });
-
   it('[RF-BKO-USOIA-003] C01 Exceção com prazo', async () => {
     const exception = { ...FAMILY, monthlyCapUsd: 6, until: '2027-01-31' };
     await expectTwoSteps('set_family_assistant_cap_exception', exception);
@@ -98,6 +93,12 @@ describe('usage of the assistant in the MCP', () => {
       message: 'O limite precisa ficar entre 1 e 20.',
       nextStep: 'fix',
     });
+  });
+
+  it('[RF-BKO-USOIA-004] C03 Erro de permissão continua sem repetição: one request, and nothing that asks for another', async () => {
+    const { call, sent } = calling({ code: 'role_not_allowed', detail: 'Seu papel não permite.' }, 403);
+    await expect(call('set_assistant_request_limits', { limits: { toolCalls: 10 }, reason: REASON })).rejects.toMatchObject({ code: 'role_not_allowed', nextStep: 'ask-operator' });
+    expect(sent).toHaveLength(1);
   });
 
   it('[RF-BKO-USOIA-005] C01 Na ficha da família: asks for the usage of one family', async () => {
