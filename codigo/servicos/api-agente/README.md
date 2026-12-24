@@ -62,6 +62,7 @@ pnpm --filter @mfp/api-agente dev                 # http://localhost:4000/agent/
 |---|---|
 | `SERVICE_ENV`, `SERVICE_VERSION`, `LOG_LEVEL`, `PSEUDONYM_SECRET`, `PORT` (8080) | Como nos serviços |
 | `TABLE_NAME` | Tabela `mfp-<env>-agente` |
+| `SHARED_TABLE_NAME` | Tabela `mfp-<env>-agente-shared`: a conversa que a pessoa envia à equipe ao avaliar, por 30 dias (ADR-0053, item 5) |
 | `API_BASE_URL` | Origem dos serviços: único endereço que recebe o token do usuário |
 | `COGNITO_USER_POOL_ID`, `COGNITO_CLIENT_IDS` (separados por vírgula) | Validação do token de acesso |
 | `REQUIRED_SCOPE` | `mfp-agent/chat` na AWS. Vazia, o escopo não é cobrado |
