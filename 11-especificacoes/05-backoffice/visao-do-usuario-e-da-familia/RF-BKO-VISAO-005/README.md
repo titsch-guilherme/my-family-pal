@@ -17,10 +17,10 @@ Requisito: [RF-BKO-VISAO-005](../../../../01-requisitos-funcionais/05-backoffice
 
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
-| `servico-identidade-familia` | [servico-identidade-familia.md](servico-identidade-familia.md) | em implementação | pronta |
-| `servico-alimentacao` | [servico-alimentacao.md](servico-alimentacao.md) | em implementação | pronta |
-| `servico-saude` | [servico-saude.md](servico-saude.md) | em implementação | pronta |
-| `web-admin-app` | [web-admin-app.md](web-admin-app.md) | a fazer | pronta |
+| `servico-identidade-familia` | [servico-identidade-familia.md](servico-identidade-familia.md) | em implementação | bloqueada |
+| `servico-alimentacao` | [servico-alimentacao.md](servico-alimentacao.md) | em implementação | bloqueada |
+| `servico-saude` | [servico-saude.md](servico-saude.md) | em implementação | bloqueada |
+| `web-admin-app` | [web-admin-app.md](web-admin-app.md) | a fazer | bloqueada |
 
 ## Contratos (costura entre componentes)
 
