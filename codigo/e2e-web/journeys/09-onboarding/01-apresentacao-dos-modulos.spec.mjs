@@ -30,6 +30,14 @@ const shows = (page, title) => expect(tour(page).getByRole('heading', { level: 1
 const nav = (page) => page.getByRole('navigation', { name: 'Navegação principal', includeHidden: true });
 const home = (page, name) => page.getByRole('heading', { level: 1, name: new RegExp(`, ${name}$`) });
 
+/** On a small phone, the whole text is between the top bar and the progress, without scrolling (DEC-1376). */
+const textFits = async (page, title) => {
+  const heading = tour(page).getByRole('heading', { level: 1, name: title });
+  const [text, progress] = await Promise.all([heading.locator('xpath=following-sibling::p').boundingBox(), tour(page).getByRole('progressbar').boundingBox()]);
+  expect((await heading.boundingBox()).y).toBeGreaterThan(0);
+  expect(text.y + text.height).toBeLessThanOrEqual(progress.y);
+};
+
 /** The Home is there for a while and the tour does not come up over it. */
 const staysClosed = async (page, name) => {
   await expect(home(page, name)).toBeVisible();
@@ -92,14 +100,18 @@ test('[RF-ONB-MODULOS-001][RF-ONB-MODULOS-002][RF-ONB-MODULOS-003][RF-ONB-MODULO
     await shows(page, WELCOME);
   });
 
-  await test.step('uma página por módulo disponível, na ordem, e Começar fecha a apresentação sobre o Início (MODULOS-001 C01, MODULOS-002 C04)', async () => {
+  await test.step('num celular de 360 × 560, uma página por módulo disponível, na ordem, com o texto inteiro à vista, e Começar fecha a apresentação sobre o Início (MODULOS-001 C01, MODULOS-002 C04)', async () => {
+    const desktop = page.viewportSize();
+    await page.setViewportSize({ width: 360, height: 560 });
     for (const [index, title] of pages.entries()) {
       await shows(page, title);
       await expect(tour(page).getByText(`${index + 1} de ${pages.length}`, { exact: true })).toBeVisible();
+      await textFits(page, title);
       if (index < pages.length - 1) await action(page, 'Continuar').click();
     }
     await expect(action(page, 'Pular')).toHaveCount(0);
     await action(page, 'Começar').click();
+    await page.setViewportSize(desktop);
     await expect(tour(page)).toHaveCount(0);
     await expect(home(page, 'Nina')).toBeVisible();
   });
