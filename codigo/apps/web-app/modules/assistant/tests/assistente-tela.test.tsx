@@ -1,5 +1,6 @@
 // @vitest-environment jsdom
 // Mocked cases of the Assistente screen (04-assistente-ia, conversacao) in the web-app.
+import { TO_ASSISTANT_FIELD } from '@mfp/web-navigation';
 import { act, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { NotInFamilyError } from '../src/domain/assistant-gateway.ts';
@@ -18,6 +19,18 @@ describe('RF-IA-CONVERSA-001 Acesso ao assistente', () => {
     await open(new ScriptedGateway(new NotInFamilyError()));
     await act(() => vi.advanceTimersByTimeAsync(8_000));
     expect(screen.getByText('Entrada do app')).toBeTruthy();
+  });
+});
+
+describe('RF-INI-RESUMO-005 Atalho para o assistente', () => {
+  it('[RF-INI-RESUMO-005] C01 Abrir o assistente pelo Início: com o foco no campo, sem enviar nada', async () => {
+    const gateway = await open(undefined, undefined, undefined, undefined, TO_ASSISTANT_FIELD);
+    expect(document.activeElement).toBe(field());
+    expect(gateway.requests).toEqual([]);
+  });
+  it('[RF-INI-RESUMO-005] pela navegação, o foco não vai para o campo', async () => {
+    await open();
+    expect(document.activeElement).not.toBe(field());
   });
 });
 
