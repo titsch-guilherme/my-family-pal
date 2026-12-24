@@ -111,7 +111,7 @@ class ModuleTourScreenshotTest(private val v: Variant) {
             Case(listOf("RF-ONB-MODULOS-004"), "apresentacao-saude", start = 3),
             Case(listOf("RF-ONB-MODULOS-001", "RF-ONB-MODULOS-004"), "apresentacao-tarefas", start = 4),
             Case(listOf("RF-ONB-MODULOS-002", "RF-ONB-MODULOS-003", "RF-ONB-REGISTRO-001"), "apresentacao-assistente", start = 5, sizes = Size.entries),
-            Case(listOf("RF-ONB-REGISTRO-003"), "apresentacao-continuar", modules = tour.drop(3)),
+            Case(listOf("RF-ONB-REGISTRO-003"), "apresentacao-continuar", modules = tour.drop(3).map { TourPage.Module(it.page, isNew = true) }),
             Case(listOf("RF-ONB-NOVIDADE-001"), "apresentacao-novidade", sizes = Size.entries, news = listOf(news(MfpScene.Nutrition, "Novidade em Alimentação", shopping))),
             Case(
                 listOf("RF-ONB-NOVIDADE-001"),

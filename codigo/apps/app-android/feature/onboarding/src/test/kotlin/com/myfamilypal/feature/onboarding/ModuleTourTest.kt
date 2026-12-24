@@ -23,7 +23,9 @@ import androidx.compose.foundation.text.BasicText
 import com.myfamilypal.core.designsystem.components.MfpScene
 import com.myfamilypal.core.designsystem.theme.MfpTheme
 import com.myfamilypal.core.navigation.AvailableDestinations
+import androidx.compose.ui.unit.dp
 import com.myfamilypal.feature.onboarding.adapters.inbound.ModuleTour
+import com.myfamilypal.feature.onboarding.adapters.inbound.TourLayout
 import com.myfamilypal.feature.onboarding.adapters.inbound.OnboardingOverlay
 import com.myfamilypal.feature.onboarding.adapters.inbound.OnboardingViewModel
 import com.myfamilypal.feature.onboarding.adapters.inbound.PageText
@@ -258,6 +260,20 @@ class ModuleTourTest {
         compose.onNodeWithText("Continuar").performClick()
         compose.mainClock.advanceTimeBy(100)
         sees(NUTRITION)
+    }
+
+    @Test
+    fun `(RF-ONB-MODULOS-005) C02 Letra grande ou janela baixa - the scene gives its height to the text (DEC-1376)`() {
+        val phone = TourLayout(390.dp, 844.dp)
+        val tablet = TourLayout(768.dp, 1024.dp)
+        // Room to spare: 40% of the area on a phone, up to 240; 380 from 600 dp of width.
+        assertEquals(200f, phone.artHeight(500.dp, 150.dp).value, 0.01f)
+        assertEquals(240f, phone.artHeight(700.dp, 150.dp).value, 0.01f)
+        assertEquals(380f, tablet.artHeight(800.dp, 150.dp).value, 0.01f)
+        // The text fits exactly in what is left, and the scene is never under 96.
+        assertEquals(130f, phone.artHeight(400.dp, 250.dp).value, 0.01f)
+        assertEquals(222f, tablet.artHeight(500.dp, 250.dp).value, 0.01f)
+        assertEquals(96f, phone.artHeight(400.dp, 900.dp).value, 0.01f)
     }
 
     @Test
