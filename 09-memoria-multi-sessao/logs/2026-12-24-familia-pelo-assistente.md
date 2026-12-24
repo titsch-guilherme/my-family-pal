@@ -7,6 +7,6 @@ status: ativo
 - Serviço: `create_invite`, `renew_invite`, `create_account_link_invite` e `update_my_preferences`. O convite vem com o cartão e o botão "Compartilhar convite", sem o link, que só é buscado no toque. O leitor de código só é oferecido no Android e no iPhone.
 - Decisões a revisar: DEC-1550 (o app diz a plataforma no cabeçalho `X-Client-Platform`), DEC-1551 (só idioma e unidades por enquanto) e DEC-1552 (o assistente não substitui um convite de vínculo ainda válido).
 - Fica para os apps nativos, no Mac: enviar o cabeçalho, abrir a folha de compartilhamento e o leitor, e devolver o alimento lido como cartão. O atalho para os Ajustes do iPhone espera um destino no contrato.
-- Fica para a próxima rodada do 04: um membro sem o papel de administrador ainda recebe a ferramenta de convite, e quem recusa é o serviço (RF-IA-FERRAMENTAS-004).
+- Com as ferramentas por papel (PR 512), `create_invite` só é oferecida a quem administra a família.
 - Teste com o modelo real: espera a AWS liberar o acesso.
 - Faixa desta frente: DEC, DIV e PQ 1550 a 1559. Usadas: DEC-1550 a 1552.

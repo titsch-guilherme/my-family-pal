@@ -31,7 +31,7 @@ Compartilhados dentro de cada plataforma; **não conhecem nenhum domínio**.
 | Testing | `:core:testing` | `MFPTesting` | (Vitest + utilitários locais) | Fakes das portas `core`, regras de teste de coroutines/concorrência |
 | Runtime (composição) | — (`:app`) | — (target do app) | `@mfp/web-runtime` | Só web: cria sessão, clientes HTTP (`api`, `agent`), telemetria e `QueryClient` a partir do `config.json` e monta os providers React na ordem certa (`startWebApp`). Usado pelo shell, pelos remotes standalone e pelo `web-admin-app`; a `landing-page` não usa (sem sessão) |
 
-Back-end: o equivalente técnico é o `@mfp/service-kit` (`codigo/pacotes/service-kit`): factory do app Fastify, contexto de correlação e de autenticação, idempotência, erros RFC 9457 e logger (ADR-0033). Os serviços também usam `@mfp/contracts`.
+Back-end: o equivalente técnico é o `@mfp/service-kit` (`codigo/pacotes/service-kit`): factory do app Fastify, contexto de correlação e de autenticação, idempotência, erros RFC 9457 e logger (ADR-0033). Os serviços também usam `@mfp/contracts`. As operações de gestão (`Admin*`, ADR-0061) usam ainda o [`@mfp/admin-kit`](../../../codigo/pacotes/admin-kit/README.md).
 
 ## 2. Módulos de domínio (`feature`)
 
@@ -48,6 +48,7 @@ Back-end: o equivalente técnico é o `@mfp/service-kit` (`codigo/pacotes/servic
 | `workouts` | Exercícios / treinos | `:feature:workouts` | `MFPFeatureWorkouts` | `modules/workouts` (`@mfp/web-app-workouts`) |
 | `goals` | Objetivos e progresso | `:feature:goals` | `MFPFeatureGoals` | `modules/goals` (`@mfp/web-app-goals`) |
 | `assistant` | Assistente (chat, confirmações) | `:feature:assistant` | `MFPFeatureAssistant` | `modules/assistant` (`@mfp/web-app-assistant`) |
+| `onboarding` | Apresentação dos módulos, por cima do Início | `:feature:onboarding` (a fazer) | `MFPFeatureOnboarding` (a fazer) | `modules/onboarding` (`@mfp/web-app-onboarding`), com as regras em `@mfp/web-onboarding` |
 
 Composição: `:app` (Android), target do app (iOS) e shell `@mfp/web-app-shell` (`codigo/apps/web-app/shell`). Só eles conhecem todos os módulos.
 
@@ -130,6 +131,7 @@ Por que testes Vitest e não ESLint/dependency-cruiser nos projetos JS/TS: o Typ
 | `workouts` | [`treinos`](../../../01-requisitos-funcionais/03-saude-e-exercicios/capacidades/treinos/README.md) (`RF-SAU-TREINO-*`) | `servico-saude` | `/api/health` | A publicar |
 | `goals` | [`objetivos`](../../../01-requisitos-funcionais/03-saude-e-exercicios/capacidades/objetivos/README.md) (`RF-SAU-OBJETIVO-*`), [`progresso`](../../../01-requisitos-funcionais/03-saude-e-exercicios/capacidades/progresso/README.md) (`RF-SAU-PROGRESSO-*`) | `servico-saude` | `/api/health` | A publicar |
 | `assistant` | [`conversacao`](../../../01-requisitos-funcionais/04-assistente-ia/capacidades/conversacao/README.md), [`confirmacoes-e-limites`](../../../01-requisitos-funcionais/04-assistente-ia/capacidades/confirmacoes-e-limites/README.md), [`catalogo-de-ferramentas`](../../../01-requisitos-funcionais/04-assistente-ia/capacidades/catalogo-de-ferramentas/README.md) (`RF-IA-*`) | `api-agente` | `/agent` | Contrato do agente (`02-por-componente/api-agente`); `QRY-ListMyAssistantActions` em `/api/family` |
+| `onboarding` | [`09-onboarding`](../../../01-requisitos-funcionais/09-onboarding/README.md) (`RF-ONB-*`) | nenhum: o conteúdo vai no app e o registro fica no aparelho ([ADR-0091](../02-decisoes-adr/0091-apresentacao-empacotada-e-registro-no-aparelho.md)) | — | — |
 | `operator-access` (admin) | [`acesso-de-operadores`](../../../01-requisitos-funcionais/05-backoffice/capacidades/acesso-de-operadores/README.md) (`RF-BKO-ACESSO-*`) | Cognito do backoffice (ADR-0060) e API de gestão | `admin.my-family-pal.com/api` | A publicar (API de gestão, ADR-0061) |
 | `users-families` (admin) | [`visao-do-usuario-e-da-familia`](../../../01-requisitos-funcionais/05-backoffice/capacidades/visao-do-usuario-e-da-familia/README.md) (`RF-BKO-VISAO-*`), [`acoes-de-familia`](../../../01-requisitos-funcionais/05-backoffice/capacidades/acoes-de-familia/README.md) (`RF-BKO-ACAO-*`), [`api-de-gestao`](../../../01-requisitos-funcionais/05-backoffice/capacidades/api-de-gestao/README.md) (`RF-BKO-API-*`) | `servico-identidade-familia`, `servico-alimentacao`, `servico-saude` (espelho administrativo) | `admin.my-family-pal.com/api` | A publicar (API de gestão, ADR-0061) |
 | `catalog` (admin) | [`gestao-de-catalogo-base`](../../../01-requisitos-funcionais/05-backoffice/capacidades/gestao-de-catalogo-base/README.md) (`RF-BKO-CATBASE-*`) | `servico-alimentacao` (rotas administrativas) | `admin.my-family-pal.com/api` | A publicar (lotes, ADR-0061) |
@@ -220,7 +222,7 @@ Versões exatas em uso na fundação (2026-12-07; política de atualização em 
 | Node | 26.14.0 no CI; produção `nodejs26.x` (patch gerenciado pela AWS) ou imagem de container com 26.14.0 (ADR-0033 §8) | `codigo/.nvmrc`, IaC |
 | Fastify | 5.12.8 | `package.json` + lockfile |
 | `@fastify/aws-lambda` | 6.4.2 | idem |
-| AWS SDK v3 (`client-dynamodb`, `lib-dynamodb`; `client-bedrock-runtime` só no `api-agente`) | 3.1185.0 | idem |
+| AWS SDK v3 (`client-dynamodb`, `lib-dynamodb`; `client-bedrock-runtime`, `client-s3` e `s3-request-presigner` só no `api-agente`) | 3.1185.0 | idem |
 | esbuild (bundle por função) | 0.28.2 | idem |
 | `aws-jwt-verify` (só `api-agente`: validação do token do Cognito) | 5.2.1 | idem |
 | `ajv` / `ajv-formats` (só `api-agente`: argumentos das ferramentas contra os contratos) | 8.20.0 / 3.0.1 | idem |
