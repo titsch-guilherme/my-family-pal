@@ -77,7 +77,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
 | E1 | 2026-12-23 | `0fdeec02c` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#442; `servico-alimentacao`: query-side 175 testes |
-| E2 | 2026-12-23 | `aa854a85b` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#PRWEB1; anexos em `06-qualidade/auditorias-de-desenvolvimento/07-inicio/_local/` |
+| E2 | 2026-12-23 | `04e9ebdfb` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#PRWEB1; anexos em `06-qualidade/auditorias-de-desenvolvimento/07-inicio/_local/` |
 
 ## 3. RNF verificados junto
 
