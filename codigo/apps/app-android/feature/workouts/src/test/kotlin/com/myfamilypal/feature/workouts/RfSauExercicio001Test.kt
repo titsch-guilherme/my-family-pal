@@ -23,6 +23,7 @@ import kotlinx.coroutines.test.runTest
 import org.junit.Rule
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertIs
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
@@ -97,6 +98,27 @@ class RfSauExercicio001Test {
         vm.create()
         val effect = assertIs<HealthEffect.Navigate>(vm.effect.first())
         assertEquals(MfpRoute.ExerciseCreate(name = "Pular no trampolim"), effect.route, "the name is filled in")
+    }
+
+    @Test
+    fun `(RF-SAU-EXERCICIO-001) C07 Filtros recolhidos`() = runTest(main.dispatcher) {
+        val vm = library(HealthWorld())
+        advanceUntilIdle()
+        assertFalse(ui(vm).filtersOpen, "the filters start folded")
+        assertEquals(0, ui(vm).activeFilters)
+        vm.openFilters()
+        vm.selectMuscle(MuscleChip.Back)
+        vm.toggleEquipment(EquipmentChip.Dumbbells)
+        assertTrue(ui(vm).filtersOpen, "choosing does not close the sheet")
+        assertEquals(2, ui(vm).activeFilters)
+        // A second touch on the group goes back to "Todos".
+        vm.selectMuscle(MuscleChip.Back)
+        assertEquals(MuscleChip.All, ui(vm).muscle)
+        vm.clearFilters()
+        assertEquals(0, ui(vm).activeFilters)
+        assertTrue(ui(vm).filtersOpen, "\"Limpar\" keeps the sheet open")
+        vm.closeFilters()
+        assertFalse(ui(vm).filtersOpen)
     }
 
     @Test

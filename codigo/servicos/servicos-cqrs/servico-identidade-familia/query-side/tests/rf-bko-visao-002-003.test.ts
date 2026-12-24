@@ -93,6 +93,12 @@ describe('family record', () => {
     });
   });
 
+  it('[RF-BKO-VISAO-004] C02 leaves the health data to the services that keep it', async () => {
+    const { ids, records } = await setup();
+    const family = await records.getFamily({ familyId: ids.familyId });
+    expect(JSON.stringify([family, await records.getUser({ userId: PEOPLE.marina.userId })])).not.toMatch(/birthDate|sex|weight|height|target|restriction|goal/i);
+  });
+
   it('[RF-BKO-VISAO-003] C03 tells when the only admin is blocked', async () => {
     const { ids, records, block } = await setup();
     block(PEOPLE.guilherme.userId);

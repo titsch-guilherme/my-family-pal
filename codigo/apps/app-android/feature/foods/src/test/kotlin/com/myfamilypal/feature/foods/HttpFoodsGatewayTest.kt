@@ -16,6 +16,7 @@ import io.ktor.client.engine.mock.toByteArray
 import io.ktor.http.HttpHeaders
 import io.ktor.http.HttpStatusCode
 import io.ktor.http.headersOf
+import java.util.Locale
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertIs
@@ -42,5 +43,26 @@ class HttpFoodsGatewayTest {
         assertIs<MfpResult.Success<String>>(result)
         val values = Json.parseToJsonElement(sent).jsonObject.getValue("values").jsonObject
         assertEquals(mapOf("kcal" to 110.0, "proteinG" to 23.0, "carbsG" to 0.0, "fatG" to 2.0), values.mapValues { it.value.jsonPrimitive.double })
+    }
+
+    /** QRY-ListRecentAndFavoriteItems names the favorites of the base catalog in the app's language (DEC-347). */
+    @Test
+    fun `(RF-ALI-DIARIO-009) favoritos vão com o idioma do app (DEC-347)`() = runTest {
+        var locale: String? = null
+        val engine = MockEngine { request ->
+            locale = request.url.parameters["locale"]
+            respond("""{"recent":[],"favorites":[]}""", HttpStatusCode.OK, headersOf(HttpHeaders.ContentType, "application/json"))
+        }
+        val api = ApiClient(MfpHttpClient.create(AppConfig(Environment.Dev, "https://dev.my-family-pal.com", "test", debug = true), FakeSessionProvider(), engine, timeZone = { "America/Sao_Paulo" }))
+        val before = Locale.getDefault()
+        try {
+            for ((device, sent) in listOf("pt-BR" to "pt-BR", "en-US" to "en-US")) {
+                Locale.setDefault(Locale.forLanguageTag(device))
+                HttpFoodsGateway(api, ReadYourWrites()).listRecentAndFavoriteItems("FAM-1", "MEM-1")
+                assertEquals(sent, locale)
+            }
+        } finally {
+            Locale.setDefault(before)
+        }
     }
 }

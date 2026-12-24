@@ -1,5 +1,6 @@
 ---
 status: ativo
+resumo: "Cartões de visualização do assistente, serviço e web (RF-IA-CONVERSA-016)"
 ---
 # 2026-12-24: cartões de visualização do assistente (RF-IA-CONVERSA-016)
 
