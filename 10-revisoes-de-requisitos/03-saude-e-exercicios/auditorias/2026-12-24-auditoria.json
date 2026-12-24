@@ -3,10 +3,10 @@
   "titulo": "03-saude-e-exercicios",
   "sigla": "SAU",
   "data": "2026-12-24",
-  "gerado_em": "2026-12-24T15:36:29",
+  "gerado_em": "2026-12-24T16:28:09",
   "total_rf": 58,
-  "prontos": 54,
-  "percentual": 93.1,
+  "prontos": 55,
+  "percentual": 94.8,
   "rfs": [
     {
       "id": "RF-SAU-EXECUCAO-001",
@@ -1743,36 +1743,36 @@
           "grupo": "Arquitetura",
           "chave": "matriz",
           "rotulo": "Linha na matriz de rastreabilidade",
-          "status": "falha",
-          "detalhe": "06-qualidade/rastreabilidade/README.md"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "na",
-          "detalhe": ""
+          "status": "ok",
+          "detalhe": "ADR-0028"
         },
         {
           "grupo": "Arquitetura",
           "chave": "contratos",
           "rotulo": "Contratos no catálogo",
-          "status": "na",
-          "detalhe": ""
+          "status": "ok",
+          "detalhe": "QRY-GetActiveWorkoutSession"
         },
         {
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
           "grupo": "Arquitetura",
           "chave": "rnf",
           "rotulo": "RNF citados existem",
-          "status": "na",
-          "detalhe": ""
+          "status": "ok",
+          "detalhe": "RNF-USAB-001"
         },
         {
           "grupo": "Design",
@@ -1810,9 +1810,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 3,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-SAU-EXECUCAO-016",
@@ -7504,17 +7504,6 @@
       "detalhes": []
     },
     {
-      "chave": "MATRIZ:RF-SAU-EXECUCAO-015",
-      "tipo": "MATRIZ",
-      "rotulo": "RF-SAU-EXECUCAO-015: linha na matriz de rastreabilidade",
-      "situacao": "ausente",
-      "rfs": [
-        "RF-SAU-EXECUCAO-015"
-      ],
-      "ausente": true,
-      "detalhes": []
-    },
-    {
       "chave": "MATRIZ:RF-SAU-EXERCICIO-007",
       "tipo": "MATRIZ",
       "rotulo": "RF-SAU-EXERCICIO-007: linha na matriz de rastreabilidade",
@@ -7612,8 +7601,8 @@
       "rev_aprovado": 27
     },
     "ADR": {
-      "total": 12,
-      "aprovado": 12,
+      "total": 13,
+      "aprovado": 13,
       "em_revisao": 0,
       "rascunho": 0,
       "rejeitado": 0,
@@ -7621,7 +7610,7 @@
     }
   },
   "falhas_por_check": {
-    "Linha na matriz de rastreabilidade": 4
+    "Linha na matriz de rastreabilidade": 3
   },
   "pqs_abertas": [],
   "adiadas": [
@@ -7919,6 +7908,7 @@
     "ADR:ADR-0018": "aprovado na rodada 2026-12-09-r01",
     "ADR:ADR-0019": "aprovado na rodada 2026-12-08-r02 de 01-identidade-e-familia",
     "ADR:ADR-0020": "aprovado na rodada 2026-12-08-r02 de 01-identidade-e-familia",
+    "ADR:ADR-0028": "aprovado (status `aprovado` no documento)",
     "ADR:ADR-0038": "aprovado na rodada 2026-12-09-r02",
     "ADR:ADR-0039": "aprovado na rodada 2026-12-16-r23",
     "ADR:ADR-0040": "aprovado na rodada 2026-12-10-r04",

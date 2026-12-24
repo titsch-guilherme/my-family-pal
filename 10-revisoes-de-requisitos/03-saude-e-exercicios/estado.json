@@ -6974,11 +6974,11 @@
     },
     {
       "data": "2026-12-24",
-      "gerado_em": "2026-12-24T15:36:29",
+      "gerado_em": "2026-12-24T16:28:09",
       "total_rf": 58,
-      "prontos": 54,
-      "percentual": 93.1,
-      "bloqueios": 4,
+      "prontos": 55,
+      "percentual": 94.8,
+      "bloqueios": 3,
       "arquivo": "2026-12-24-auditoria.html",
       "aprovados": {
         "MOD": 1,
@@ -6990,7 +6990,7 @@
         "TELA": 7,
         "FLUXO": 2,
         "COMP": 27,
-        "ADR": 12
+        "ADR": 13
       }
     }
   ]
