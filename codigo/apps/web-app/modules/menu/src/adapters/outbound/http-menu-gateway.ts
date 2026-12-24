@@ -1,10 +1,11 @@
 // HTTP adapter of MenuGateway: servico-alimentacao (slug nutrition) over @mfp/web-networking; the user's family,
 // role and the members come from the identity service (QRY-GetMyContext, QRY-ListFamilyMembers).
 
-import { command, isHttpError, query, readYourWritesOf, type HttpClient } from '@mfp/web-networking';
+import { command, isHttpError, query, readYourWritesOf, versionsParam, type HttpClient } from '@mfp/web-networking';
 import { withTimeZone } from './nutrition-http-client.ts';
 import type { Member, MemberRestrictions, MenuContext, MenuGuide, RecipeInfo, RecipeOption, WeeklyMenu } from '../../domain/menu.ts';
 import { MenuError, type Call, type MenuGateway } from '../../domain/menu-gateway.ts';
+import type { ShoppingList } from '../../domain/shopping.ts';
 
 interface MyContext {
   readonly family: { readonly familyId: string; readonly memberId: string; readonly kind: string; readonly role: string | null } | null;
@@ -80,6 +81,21 @@ export function createHttpMenuGateway(client: HttpClient): MenuGateway {
     approveMenu: async (familyId, menuId) => void (await send('ApproveWeeklyMenu', { familyId, menuId })),
     getSetupGuide: (familyId, call) => get<MenuGuide>('nutrition', 'GetMenuSetupGuide', { familyId }, call),
     dismissSetupGuide: async (familyId) => void (await send('DismissMenuSetupGuide', { familyId })),
+    // Waits for what this session wrote: an item just checked never comes back unchecked, and "Ver lista" already shows
+    // the menu approved a moment before (ADR-0078).
+    getShoppingList: (familyId, call) =>
+      versions.readMany(
+        (aggregateId) => /^(shopping|menu)\//.test(aggregateId),
+        (pending) => get<ShoppingList>('nutrition', 'GetShoppingList', { familyId, ...(pending.length > 0 ? { versions: versionsParam(pending) } : {}) }, call),
+        call?.signal,
+      ),
+    prepareShoppingList: async (familyId) => void (await send('PrepareShoppingList', { familyId })),
+    addShoppingItems: async (familyId, texts) => (await send<{ itemIds: string[] }>('AddShoppingItems', { familyId, texts })).itemIds,
+    updateShoppingItem: async (familyId, itemId, change) => void (await send('UpdateShoppingItem', { familyId, itemId, ...change })),
+    setShoppingItemsChecked: async (familyId, itemIds, checked) => void (await send('SetShoppingItemsChecked', { familyId, itemIds, checked })),
+    removeShoppingItem: async (familyId, itemId) => void (await send('RemoveShoppingItem', { familyId, itemId })),
+    clearCheckedShoppingItems: async (familyId) => (await send<{ itemIds: string[] }>('ClearCheckedShoppingItems', { familyId })).itemIds,
+    restoreShoppingItems: async (familyId, itemIds) => void (await send('RestoreShoppingItems', { familyId, itemIds })),
     dismissWarnings: async (familyId, menuId, warnings) => void (await send('DismissMenuWarnings', { familyId, menuId, warnings: [...warnings] })),
     duplicateMeal: async (familyId, menuId, from, to) => void (await send('DuplicateMeal', { familyId, menuId, from, to })),
     duplicateWeek: async (familyId, sourceWeekStart, targetWeekStart, replaceExisting) =>

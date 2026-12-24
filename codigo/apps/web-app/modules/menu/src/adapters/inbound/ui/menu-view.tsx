@@ -10,7 +10,7 @@ import { MoreIcon } from './icons.tsx';
 import { t } from './texts.ts';
 
 /** The units chosen by whoever uses the app: a food in grams shows in ounces in US (RN-ALI-ALIMENTO-011). */
-const unitsChoice = () => getMemberPreferences().preferences.units?.value ?? null;
+export const unitsChoice = () => getMemberPreferences().preferences.units?.value ?? null;
 
 /** Avatar tones in the family's order, as the prototype (G tone 1, M tone 2, L tone 4). */
 const TONES: readonly AvatarTone[] = [1, 2, 4, 3];

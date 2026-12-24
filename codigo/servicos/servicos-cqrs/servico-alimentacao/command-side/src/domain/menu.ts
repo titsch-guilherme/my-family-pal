@@ -40,7 +40,7 @@ export interface MemberServing {
   readonly manual: boolean;
   /**
    * Amount of each flexible ingredient the menu adjusted for the member, in g or mL (RN-ALI-CARDAPIO-017). The
-   * generation does not fill it yet (RF-ALI-CARDAPIO-014); the shopping list already counts by it.
+   * generation does not fill it yet; the shopping list already counts by it.
    */
   readonly ingredientAmounts?: Readonly<Record<string, number>>;
 }

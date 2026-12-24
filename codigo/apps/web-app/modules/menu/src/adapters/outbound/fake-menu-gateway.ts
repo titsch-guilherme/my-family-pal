@@ -5,6 +5,7 @@
 
 import { addDays, mondayOf, weekDays, type Coverage, type FoodServing, type Meal, type MemberRestrictions, type MenuContext, type MenuGuide, type MenuMeal, type RecipeInfo, type RecipeOption, type WeeklyMenu } from '../../domain/menu.ts';
 import { MenuError, type MenuGateway, type Slot } from '../../domain/menu-gateway.ts';
+import { MAX_TO_BUY, withAdded, withChecked, withMoved, withText, without, type ShoppingItem, type ShoppingList } from '../../domain/shopping.ts';
 
 /** `firstMenu`: a family that never had a menu, as in the prototype's `guia` (RF-ALI-CARDAPIO-013). */
 export type FakePersona = 'adult' | 'dependent' | 'emptyFamily' | 'firstMenu';
@@ -139,6 +140,36 @@ function planWeek(recipes: ReadonlyArray<FakeRecipe>, days: ReadonlyArray<string
   return { meals, warnings: [...warnings] };
 }
 
+const written = (itemId: string, text: string, checkedAt?: string): ShoppingItem => ({ itemId, kind: 'written', text, ...(checkedAt ? { checkedAt } : {}) });
+const fromMenu = (foodId: string, name: string, value: number, unit: 'g' | 'mL' = 'g', measure?: { quantity: number; measureId: string; measureName: string }): ShoppingItem => ({
+  itemId: foodId,
+  kind: 'menu',
+  food: { foodId, name },
+  amount: { value, unit, ...(measure ? { measure } : {}) },
+});
+
+/** Two written items and what the menu of 14 to 20 December asks for: 7 servings of the curry (dados-de-exemplo). */
+export const FAKE_SHOPPING: ShoppingList = {
+  ready: true,
+  toBuy: [
+    written('parmesao', 'Parmesão'),
+    written('papel-toalha', 'Papel-toalha'),
+    fromMenu('cebola', 'Cebola', 262.5, 'g', { quantity: 1.75, measureId: 'medida-grande', measureName: 'large' }),
+    fromMenu('arroz-branco-cru', 'Arroz branco cru', 323.75),
+    fromMenu('creme-de-leite', 'Creme de leite', 350),
+    fromMenu('peito-de-frango', 'Peito de frango', 875),
+    fromMenu('azeite', 'Azeite', 23.33),
+    fromMenu('curry-em-po', 'Curry em pó', 14),
+    fromMenu('leite-de-coco', 'Leite de coco', 350, 'mL'),
+  ],
+  checked: [
+    written('ovos', 'Ovos', '2026-12-12T15:00:00.000Z'),
+    written('limao', 'Limão', '2026-12-12T14:00:00.000Z'),
+    written('extrato-de-baunilha', 'Extrato de baunilha', '2026-12-12T13:00:00.000Z'),
+    written('tortilha', 'Tortilha', '2026-12-12T12:00:00.000Z'),
+  ],
+};
+
 export interface FakeMenuState {
   readonly persona: FakePersona;
   menus: Record<string, WeeklyMenu>;
@@ -151,6 +182,9 @@ export interface FakeMenuState {
   recipes: ReadonlyArray<FakeRecipe>;
   /** Foods marked for the menu, each with its default measure. */
   foods: ReadonlyArray<FakeRecipe>;
+  shopping: ShoppingList;
+  /** The lists before a removal or a clearing, for "Desfazer". */
+  shoppingBefore: ShoppingList | null;
   seq: number;
 }
 
@@ -176,6 +210,8 @@ export function createFakeMenuState(persona: FakePersona = 'adult'): FakeMenuSta
           '2026-11-30': week('2026-11-30', 'cardapio-2026-11-30'),
           '2026-12-07': week('2026-12-07', 'cardapio-2026-12-07'),
         },
+    shopping: empty || first ? { ready: true, toBuy: [], checked: [] } : FAKE_SHOPPING,
+    shoppingBefore: null,
     seq: 0,
   };
 }
@@ -200,6 +236,9 @@ export function createFakeMenuGateway(state: FakeMenuState = createFakeMenuState
     delete state.dismissedWarnings[menu.weekStart];
   };
   const recover = (menu: WeeklyMenu, meals: MenuMeal[]): WeeklyMenu => ({ ...menu, meals: [...meals].sort((a, b) => a.date.localeCompare(b.date) || order(a.meal) - order(b.meal)) });
+  const shoppingItem = (itemId: string) => {
+    if (![...state.shopping.toBuy, ...state.shopping.checked].some((i) => i.itemId === itemId)) throw new MenuError('shopping-item-not-found');
+  };
   const order = (m: Meal) => ['breakfast', 'lunch', 'afternoon_snack', 'dinner', 'late_snack'].indexOf(m);
   const same = (a: Slot, b: Slot) => a.date === b.date && a.meal === b.meal;
 
@@ -353,6 +392,48 @@ export function createFakeMenuGateway(state: FakeMenuState = createFakeMenuState
       await wait(latency);
       adult();
       state.guideDismissed = [...state.guideDismissed, 'guilherme'];
+    },
+    async getShoppingList() {
+      await wait(latency);
+      return structuredClone(state.shopping);
+    },
+    async prepareShoppingList() {
+      await wait(latency);
+      state.shopping = { ...state.shopping, ready: true };
+    },
+    async addShoppingItems(_familyId, texts) {
+      await wait(latency);
+      if (state.shopping.toBuy.length + texts.length > MAX_TO_BUY) throw new MenuError('shopping-list-full');
+      const items = texts.map((text) => written(`item-${++state.seq}`, text));
+      state.shopping = withAdded(state.shopping, items);
+      return items.map((i) => i.itemId);
+    },
+    async updateShoppingItem(_familyId, itemId, { text, beforeItemId }) {
+      await wait(latency);
+      shoppingItem(itemId);
+      if (text !== undefined) state.shopping = withText(state.shopping, itemId, text);
+      if (beforeItemId !== undefined) state.shopping = withMoved(state.shopping, itemId, beforeItemId);
+    },
+    async setShoppingItemsChecked(_familyId, itemIds, checked) {
+      await wait(latency);
+      itemIds.forEach(shoppingItem);
+      for (const id of itemIds) state.shopping = withChecked(state.shopping, id, checked, `${today}T16:10:00.000Z`);
+    },
+    async removeShoppingItem(_familyId, itemId) {
+      await wait(latency);
+      shoppingItem(itemId);
+      state.shoppingBefore = state.shopping;
+      state.shopping = without(state.shopping, itemId);
+    },
+    async clearCheckedShoppingItems() {
+      await wait(latency);
+      state.shoppingBefore = state.shopping;
+      state.shopping = { ...state.shopping, checked: [] };
+      return state.shoppingBefore.checked.map((i) => i.itemId);
+    },
+    async restoreShoppingItems() {
+      await wait(latency);
+      state.shopping = state.shoppingBefore ?? state.shopping;
     },
   };
 }

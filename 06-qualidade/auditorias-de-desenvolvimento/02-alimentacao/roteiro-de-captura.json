@@ -2266,7 +2266,18 @@
     "ios"
    ],
    "web": {
-    "rota": "menu/shopping?persona=semConexao",
+    "rota": "menu/shopping",
+    "passos": [
+     {
+      "esperar": "Papel-toalha"
+     },
+     {
+      "offline": true
+     },
+     {
+      "pausa": 300
+     }
+    ],
     "tamanhos": [
      "compact",
      "medium",

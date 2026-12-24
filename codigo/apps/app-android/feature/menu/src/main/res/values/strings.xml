@@ -190,30 +190,4 @@
     <string name="menu_week_line">%1$s · %2$s</string>
     <string name="menu_serving_chip">%1$s, %2$s %3$s</string>
     <string name="menu_week_of">Week of %1$s</string>
-
-    <string name="shopping_title">Shopping list</string>
-    <string name="shopping_view_list">View list</string>
-    <string name="shopping_view_menu">View menu</string>
-    <string name="shopping_to_buy">To buy</string>
-    <string name="shopping_checked">Bought</string>
-    <string name="shopping_checked_one">1 bought</string>
-    <string name="shopping_checked_many">%1$s bought</string>
-    <string name="shopping_add">Add item</string>
-    <string name="shopping_new_item">New item</string>
-    <string name="shopping_new_item_placeholder">Write an item</string>
-    <string name="shopping_item">Item</string>
-    <string name="shopping_remove">Remove</string>
-    <string name="shopping_removed">%1$s removed.</string>
-    <string name="shopping_clear">Clear bought</string>
-    <string name="shopping_cleared_one">1 bought item deleted.</string>
-    <string name="shopping_cleared_many">%1$s bought items deleted.</string>
-    <string name="shopping_move">Move %1$s</string>
-    <string name="shopping_move_up">Move up</string>
-    <string name="shopping_move_down">Move down</string>
-    <string name="shopping_empty_title">Nothing to buy</string>
-    <string name="shopping_empty_body">Approve the week\'s menu and the ingredients show up here, or write an item.</string>
-    <string name="shopping_full">The list has reached 300 items. Check or remove one to add another.</string>
-    <string name="shopping_offline">Offline, showing data from %1$s. Connect to change the list.</string>
-    <string name="shopping_loading">Loading</string>
-    <string name="shopping_gone">This item is no longer on the list.</string>
 </resources>
