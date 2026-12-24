@@ -4639,6 +4639,20 @@
           "hash": "2232da3513531fe9",
           "hash_anterior": "8c47db89eab8c56d",
           "feedback": "correção mecânica (DEC-054: só o destino do texto muda, para o iPhone usar o texto já aprovado); DIV-1583"
+        },
+        {
+          "rodada": "2026-12-24-r50",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: só o destino do texto muda, para o iPhone usar o texto já aprovado",
+          "divergencias": [
+            "DIV-1583"
+          ],
+          "hash": "7ec532b9105949a8",
+          "hash_anterior": "13878ae6fc7522c4",
+          "feedback": "correção mecânica (DEC-054: só o destino do texto muda, para o iPhone usar o texto já aprovado); DIV-1583"
         }
       ],
       "decisao": "aprovado",
@@ -4646,7 +4660,7 @@
       "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "13878ae6fc7522c4"
+      "hash": "7ec532b9105949a8"
     },
     "CT:RF-BKO-MCPMEM-001": {
       "tipo": "CT",
