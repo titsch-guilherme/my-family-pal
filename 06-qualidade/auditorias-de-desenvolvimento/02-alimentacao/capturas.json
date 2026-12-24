@@ -31290,9 +31290,97 @@
       "tema": "claro",
       "descricao": "Cadastrar alimento por 100 g ou 100 mL",
       "roteiro": "alimentos-criar",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 15590)",
-      "sha": "8d83d626",
-      "capturado_em": "2026-12-24T00:15:03",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 9830)",
+      "sha": "fef26294c",
+      "capturado_em": "2026-12-24T17:11:42",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-alimentos-criar-composto-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Alimentos",
+      "estado": "criarComposto",
+      "rfs": [
+        "RF-ALI-ALIMENTO-018"
+      ],
+      "criterios": [
+        "C01",
+        "C03"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Cadastrar alimento composto pelos ingredientes",
+      "roteiro": "alimentos-criar-composto",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 9830)",
+      "sha": "fef26294c",
+      "capturado_em": "2026-12-24T17:13:03",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-alimentos-criar-composto-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Alimentos",
+      "estado": "criarComposto",
+      "rfs": [
+        "RF-ALI-ALIMENTO-018"
+      ],
+      "criterios": [
+        "C01",
+        "C03"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Cadastrar alimento composto pelos ingredientes",
+      "roteiro": "alimentos-criar-composto",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 9830)",
+      "sha": "fef26294c",
+      "capturado_em": "2026-12-24T17:13:25",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-alimentos-criar-composto-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Alimentos",
+      "estado": "criarComposto",
+      "rfs": [
+        "RF-ALI-ALIMENTO-018"
+      ],
+      "criterios": [
+        "C01",
+        "C03"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Cadastrar alimento composto pelos ingredientes",
+      "roteiro": "alimentos-criar-composto",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 9830)",
+      "sha": "fef26294c",
+      "capturado_em": "2026-12-24T17:13:36",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-alimentos-criar-composto-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Alimentos",
+      "estado": "criarComposto",
+      "rfs": [
+        "RF-ALI-ALIMENTO-018"
+      ],
+      "criterios": [
+        "C01",
+        "C03"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Cadastrar alimento composto pelos ingredientes",
+      "roteiro": "alimentos-criar-composto",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 9830)",
+      "sha": "fef26294c",
+      "capturado_em": "2026-12-24T17:13:14",
       "origem": "playwright"
     },
     {
@@ -31311,9 +31399,9 @@
       "tema": "claro",
       "descricao": "Cadastro com dado obrigatório em branco",
       "roteiro": "alimentos-criar-erro",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 15590)",
-      "sha": "8d83d626",
-      "capturado_em": "2026-12-24T00:15:24",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 9830)",
+      "sha": "fef26294c",
+      "capturado_em": "2026-12-24T17:12:05",
       "origem": "playwright"
     },
     {
@@ -31332,9 +31420,9 @@
       "tema": "claro",
       "descricao": "Cadastro com dado obrigatório em branco",
       "roteiro": "alimentos-criar-erro",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 15590)",
-      "sha": "8d83d626",
-      "capturado_em": "2026-12-24T00:15:35",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 9830)",
+      "sha": "fef26294c",
+      "capturado_em": "2026-12-24T17:12:17",
       "origem": "playwright"
     },
     {
@@ -31353,9 +31441,9 @@
       "tema": "claro",
       "descricao": "Cadastro com dado obrigatório em branco",
       "roteiro": "alimentos-criar-erro",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 15590)",
-      "sha": "8d83d626",
-      "capturado_em": "2026-12-24T00:15:40",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 9830)",
+      "sha": "fef26294c",
+      "capturado_em": "2026-12-24T17:12:23",
       "origem": "playwright"
     },
     {
@@ -31374,9 +31462,9 @@
       "tema": "claro",
       "descricao": "Cadastro com dado obrigatório em branco",
       "roteiro": "alimentos-criar-erro",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 15590)",
-      "sha": "8d83d626",
-      "capturado_em": "2026-12-24T00:15:30",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 9830)",
+      "sha": "fef26294c",
+      "capturado_em": "2026-12-24T17:12:11",
       "origem": "playwright"
     },
     {
@@ -31401,9 +31489,9 @@
       "tema": "claro",
       "descricao": "Cadastrar alimento por 100 g ou 100 mL",
       "roteiro": "alimentos-criar",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 15590)",
-      "sha": "8d83d626",
-      "capturado_em": "2026-12-24T00:15:14",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 9830)",
+      "sha": "fef26294c",
+      "capturado_em": "2026-12-24T17:11:53",
       "origem": "playwright"
     },
     {
@@ -31428,9 +31516,9 @@
       "tema": "claro",
       "descricao": "Cadastrar alimento por 100 g ou 100 mL",
       "roteiro": "alimentos-criar",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 15590)",
-      "sha": "8d83d626",
-      "capturado_em": "2026-12-24T00:15:19",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 9830)",
+      "sha": "fef26294c",
+      "capturado_em": "2026-12-24T17:11:59",
       "origem": "playwright"
     },
     {
@@ -31455,9 +31543,9 @@
       "tema": "claro",
       "descricao": "Cadastrar alimento por 100 g ou 100 mL",
       "roteiro": "alimentos-criar",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 15590)",
-      "sha": "8d83d626",
-      "capturado_em": "2026-12-24T00:15:08",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 9830)",
+      "sha": "fef26294c",
+      "capturado_em": "2026-12-24T17:11:48",
       "origem": "playwright"
     },
     {
@@ -31477,9 +31565,9 @@
       "tema": "claro",
       "descricao": "Cadastrar com a porção do rótulo",
       "roteiro": "alimentos-criar-porcao",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 15590)",
-      "sha": "8d83d626",
-      "capturado_em": "2026-12-24T00:15:47",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 9830)",
+      "sha": "fef26294c",
+      "capturado_em": "2026-12-24T17:14:26",
       "origem": "playwright"
     },
     {
@@ -31499,9 +31587,9 @@
       "tema": "claro",
       "descricao": "Cadastrar com a porção do rótulo",
       "roteiro": "alimentos-criar-porcao",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 15590)",
-      "sha": "8d83d626",
-      "capturado_em": "2026-12-24T00:16:00",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 9830)",
+      "sha": "fef26294c",
+      "capturado_em": "2026-12-24T17:14:41",
       "origem": "playwright"
     },
     {
@@ -31521,9 +31609,9 @@
       "tema": "claro",
       "descricao": "Cadastrar com a porção do rótulo",
       "roteiro": "alimentos-criar-porcao",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 15590)",
-      "sha": "8d83d626",
-      "capturado_em": "2026-12-24T00:16:06",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 9830)",
+      "sha": "fef26294c",
+      "capturado_em": "2026-12-24T17:14:48",
       "origem": "playwright"
     },
     {
@@ -31543,9 +31631,9 @@
       "tema": "claro",
       "descricao": "Cadastrar com a porção do rótulo",
       "roteiro": "alimentos-criar-porcao",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 15590)",
-      "sha": "8d83d626",
-      "capturado_em": "2026-12-24T00:15:53",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 9830)",
+      "sha": "fef26294c",
+      "capturado_em": "2026-12-24T17:14:33",
       "origem": "playwright"
     },
     {
