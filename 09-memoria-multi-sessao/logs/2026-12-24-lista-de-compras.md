@@ -32,3 +32,4 @@ status: ativo
 - As capturas do Cardápio foram refeitas por causa do ícone novo. As que já estavam abaixo de 95% antes deste PR continuam abaixo, na mesma nota.
 - Nas capturas de adicionar e editar a moldura mantém o foco (`comFoco`): sair do campo salva e o fecha.
 - Falta: jornada E2E do Android depois do merge em dev (DEC-673) e o iPhone, em PR próprio.
+- Exceção para as 6 capturas `and-cardapio-aprovado-*` (72% a 78%): Guilherme, 21:13 UTC, "sim pode seguir assim" (DEC-1222, DIV-1222). Esta thread leva o `BannerStack` ao Android num PR próprio, logo depois do PR 601.
