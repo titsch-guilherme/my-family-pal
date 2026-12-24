@@ -26,8 +26,8 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Cenário | `Alimento sem refeição marcada` | `146cd15397e2252b` | E1 |
 | Cenário | `Alimento com restrição de um membro` | `cc4871622a09ce8a` | E1 |
 | Contrato | `codigo/contratos/nutrition/events/FoodMenuMealsSet.v1.json` | `4cf71f34ab8b6466` | E1 |
-| Contrato | `codigo/contratos/nutrition/commands/GenerateWeeklyMenu.v1.json` | `3a8813e230071cd8` | E10 |
-| Contrato | `codigo/contratos/nutrition/queries/GetFood.v1.json` | `2c750c902fe862a8` | E10 |
+| Contrato | `codigo/contratos/nutrition/commands/GenerateWeeklyMenu.v1.json` | `ef9f23e8cffd8809` | E1 |
+| Contrato | `codigo/contratos/nutrition/queries/GetFood.v1.json` | `73d0541bfa63d56f` | E8 |
 | Contrato | `codigo/contratos/nutrition/queries/GetFoodDiary.v1.json` | `f958d6b7b83b8491` | E1 |
 | Contrato | `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` | `02a8cf1e7fd041b5` | E4 |
 | Contrato | `codigo/contratos/nutrition/commands/SetFoodMenuMeals.v1.json` | `12a70637b792fabd` | E1 |
@@ -59,26 +59,26 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Marcar as refeições de um alimento da família | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-019.test.ts` | Local (Vitest) | E9 | passou |
-| C01 Marcar as refeições de um alimento da família | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-alimento-019.test.ts` | Local (Vitest) | E9 | passou |
-| C01 Marcar as refeições de um alimento da família | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-019.test.tsx` | Local (Vitest) | E9 | passou |
-| C02 Marcar um alimento do catálogo base | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-019.test.ts` | Local (Vitest) | E9 | passou |
-| C02 Marcar um alimento do catálogo base | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-alimento-019.test.ts` | Local (Vitest) | E9 | passou |
-| C02 Marcar um alimento do catálogo base | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-019.test.tsx` | Local (Vitest) | E9 | passou |
-| C03 O cardápio usa o alimento nas refeições marcadas | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-019.test.ts` | Local (Vitest) | E9 | passou |
-| C03 O cardápio usa o alimento nas refeições marcadas | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-alimento-019.test.ts` | Local (Vitest) | E9 | passou |
-| C03 O cardápio usa o alimento nas refeições marcadas | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-alimento-019.test.tsx` | Local (Vitest) | E9 | passou |
-| C03 O cardápio usa o alimento nas refeições marcadas | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-019.test.tsx` | Local (Vitest) | E9 | passou |
-| C04 Alimento sem refeição marcada | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-019.test.ts` | Local (Vitest) | E9 | passou |
+| C01 Marcar as refeições de um alimento da família | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-019.test.ts` | Local (Vitest) | E10 | passou |
+| C01 Marcar as refeições de um alimento da família | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-alimento-019.test.ts` | Local (Vitest) | E10 | passou |
+| C01 Marcar as refeições de um alimento da família | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-019.test.tsx` | Local (Vitest) | E10 | passou |
+| C02 Marcar um alimento do catálogo base | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-019.test.ts` | Local (Vitest) | E10 | passou |
+| C02 Marcar um alimento do catálogo base | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-alimento-019.test.ts` | Local (Vitest) | E10 | passou |
+| C02 Marcar um alimento do catálogo base | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-019.test.tsx` | Local (Vitest) | E10 | passou |
+| C03 O cardápio usa o alimento nas refeições marcadas | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-019.test.ts` | Local (Vitest) | E10 | passou |
+| C03 O cardápio usa o alimento nas refeições marcadas | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-alimento-019.test.ts` | Local (Vitest) | E10 | passou |
+| C03 O cardápio usa o alimento nas refeições marcadas | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-alimento-019.test.tsx` | Local (Vitest) | E10 | passou |
+| C03 O cardápio usa o alimento nas refeições marcadas | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-019.test.tsx` | Local (Vitest) | E10 | passou |
+| C04 Alimento sem refeição marcada | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-019.test.ts` | Local (Vitest) | E10 | passou |
 | C04 Alimento sem refeição marcada | web | N/A | N/A — quem decide o que entra no cardápio é o gerador do serviço; o web só mostra o cardápio pronto | — | — | — |
-| C05 Alimento com restrição de um membro | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-019.test.ts` | Local (Vitest) | E9 | passou |
-| C05 Alimento com restrição de um membro | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-alimento-019.test.tsx` | Local (Vitest) | E9 | passou |
+| C05 Alimento com restrição de um membro | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-019.test.ts` | Local (Vitest) | E10 | passou |
+| C05 Alimento com restrição de um membro | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-alimento-019.test.tsx` | Local (Vitest) | E10 | passou |
 | C04 Alimento sem refeição marcada | and | N/A | N/A — quem decide o que entra no cardápio é o gerador do serviço; o Android só mostra o cardápio pronto | — | — | — |
-| C05 Alimento com restrição de um membro | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliAlimento019MenuTest.kt` | Local (JVM, Gradle) | E10 | passou |
-| C01 Marcar as refeições de um alimento da família | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliAlimento019Test.kt` | Local (JVM, Gradle) | E10 | passou |
-| C02 Marcar um alimento do catálogo base | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliAlimento019Test.kt` | Local (JVM, Gradle) | E10 | passou |
-| C03 O cardápio usa o alimento nas refeições marcadas | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliAlimento019MenuTest.kt` | Local (JVM, Gradle) | E10 | passou |
-| C03 O cardápio usa o alimento nas refeições marcadas | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliAlimento019Test.kt` | Local (JVM, Gradle) | E10 | passou |
+| C05 Alimento com restrição de um membro | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliAlimento019MenuTest.kt` | Local (JVM, Gradle) | E8 | passou |
+| C01 Marcar as refeições de um alimento da família | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliAlimento019Test.kt` | Local (JVM, Gradle) | E8 | passou |
+| C02 Marcar um alimento do catálogo base | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliAlimento019Test.kt` | Local (JVM, Gradle) | E8 | passou |
+| C03 O cardápio usa o alimento nas refeições marcadas | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliAlimento019MenuTest.kt` | Local (JVM, Gradle) | E8 | passou |
+| C03 O cardápio usa o alimento nas refeições marcadas | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliAlimento019Test.kt` | Local (JVM, Gradle) | E8 | passou |
 
 ## 2. Execuções
 
@@ -94,8 +94,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E6 | 2026-12-23 | `7b3eb92b` | Local (JVM, Gradle) | passou | branch `claude/no-cardapio-android-u09xzi` (PR do Android); módulos `feature:foods` e `feature:menu` |
 | E7 | 2026-12-24 | `c5397588` | Local (JVM, Gradle) | passou | revisão do PR titsch-guilherme/my-family-pal#480, na nuvem; módulos `feature:foods` e `feature:menu`, junto com a main |
 | E8 | 2026-12-24 | `d1408914` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#480, com a main do PR 489 e o texto sem artigo (DEC-1187); suíte JVM inteira do Android na nuvem, 2274 testes, e capturas refeitas |
-| E9 | 2026-12-24 | `9f3b8a2a` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#610: nome no idioma do app no cardápio gerado (DEC-1565); command-side e query-side do `servico-alimentacao`, módulos `foods` e `menu` do web-app |
-| E10 | 2026-12-24 | `6464213e` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#610, na nuvem; os testes do RF nos módulos `feature:foods` e `feature:menu`. O contrato só ganhou um campo opcional, que o Android ainda não manda |
+| E9 | 2026-12-24 | `3b638c1f` | Local (Vitest) | passou | branch `claude/project-thread-2eoqjc` (PR do alimento composto): o `QRY-GetFood` ganhou a composição; command-side e query-side do `servico-alimentacao`, módulos `foods` e `menu` do web-app, capturas do web refeitas |
+| E10 | 2026-12-24 | `cd9fb5cd2` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#580, com a main do PR 315 (nomes no idioma do app, DEC-347); command-side e query-side do `servico-alimentacao`, módulos `foods` e `menu` do web-app, capturas do web refeitas |
 
 ## 3. RNF verificados junto
 
@@ -113,8 +113,10 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V3 | 2026-12-23 | só web: Componente `Snackbar` 40edabe7→4043294f | C01, C02, C03, C04, C05 | — | E3 |
 | V4 | 2026-12-24 | Contrato `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` 8648b815→02a8cf1e | C01, C02, C03, C04, C05 | — | E4 |
 | V5 | 2026-12-24 | só web: Tela `alimentacao/Alimentos` 41d26bc3→91b890bb | C01, C02, C03, C04, C05 | — | E5 |
-| V6 | 2026-12-24 | só ali, web: Contrato `codigo/contratos/nutrition/commands/GenerateWeeklyMenu.v1.json` ef9f23e8→3a8813e2; Contrato `codigo/contratos/nutrition/queries/GetFood.v1.json` 17c9e4ec→2c750c90 | C01, C02, C03, C04, C05 | — | E9 |
-| V7 | 2026-12-24 | só and: Contrato `codigo/contratos/nutrition/commands/GenerateWeeklyMenu.v1.json` falta em and; Contrato `codigo/contratos/nutrition/queries/GetFood.v1.json` falta em and | C01, C02, C03, C05 | C04: N/A no Android | E10 |
+| V6 | 2026-12-24 | só ali, web: Contrato `codigo/contratos/nutrition/queries/GetFood.v1.json` 17c9e4ec→2a65da75 | C01, C02, C03, C04, C05 | — | E9 |
+| V7 | 2026-12-24 | só and: Contrato `codigo/contratos/nutrition/queries/GetFood.v1.json` falta em and | — | C01: o QRY-GetFood ganhou só o campo opcional composition, que o Android ainda não lê (o leitor ignora campos desconhecidos); C02: o QRY-GetFood ganhou só o campo opcional composition, que o Android ainda não lê (o leitor ignora campos desconhecidos); C03: o QRY-GetFood ganhou só o campo opcional composition, que o Android ainda não lê (o leitor ignora campos desconhecidos); C04: o QRY-GetFood ganhou só o campo opcional composition, que o Android ainda não lê (o leitor ignora campos desconhecidos); C05: o QRY-GetFood ganhou só o campo opcional composition, que o Android ainda não lê (o leitor ignora campos desconhecidos) | E9 |
+| V8 | 2026-12-24 | só ali, web: Contrato `codigo/contratos/nutrition/queries/GetFood.v1.json` 2a65da75→73d0541b | C01, C02, C03, C04, C05 | — | E10 |
+| V9 | 2026-12-24 | só and: Contrato `codigo/contratos/nutrition/queries/GetFood.v1.json` falta em and | — | C01: o QRY-GetFood só ganhou o nome no idioma do app e campos opcionais, e o Android já foi testado com eles no PR 315; C02: o QRY-GetFood só ganhou o nome no idioma do app e campos opcionais, e o Android já foi testado com eles no PR 315; C03: o QRY-GetFood só ganhou o nome no idioma do app e campos opcionais, e o Android já foi testado com eles no PR 315; C04: o QRY-GetFood só ganhou o nome no idioma do app e campos opcionais, e o Android já foi testado com eles no PR 315; C05: o QRY-GetFood só ganhou o nome no idioma do app e campos opcionais, e o Android já foi testado com eles no PR 315 | E8 |
 
 ## 5. Critérios retirados
 
