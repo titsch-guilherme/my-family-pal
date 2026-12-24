@@ -3,7 +3,7 @@ id: RNF-SEG
 status: aprovado
 deriva_de: [00-visao, 02-requisitos-nao-funcionais/README, 03-arquitetura/01-sistema/05-seguranca-e-autenticacao]
 afeta: [app-android, app-ios, web-app, web-admin-app, landing-page, api-agente, servicos-cqrs]
-atualizado: 2026-12-07
+atualizado: 2026-12-24
 aprovado_em: 2026-12-07   # revisão do responsável (iteração 07)
 ---
 # seguranca
@@ -36,6 +36,8 @@ Autenticação, autorização, isolamento, proteção de dados e segredos. Ident
 | RNF-SEG-019 | Entrada por senha só atrás do toggle e contas de teste só em `dev` (ADR-0066, ADR-0071; `RF-IDF-TESTE-003`, `RF-IDF-SENHA-009`) | Caminhos de entrada por senha com o toggle desligado; API de contas de teste fora de `dev` | Todos os ambientes: 100% dos cadastros, logins por senha, pedidos de código e renovações de conta só com senha recusados com `auth.password-sign-in.enabled` desligado ou ilegível; login com Google inalterado. `prod`: toggles começam desligados, 0 rotas `CreateTestAccount`/`DeleteTestAccount`, `synth` falha se `testAccounts` for ligado, 0 usuários do domínio `e2e.my-family-pal.test`. `dev`: cadastro só para a lista de convidados. Chave de teste e senhas fora do repositório e dos logs | Teste de snapshot/asserção da IaC por ambiente; testes dos gatilhos do Cognito e dos handlers (toggle ligado, desligado, ilegível, `prod`); varredura de segredos no CI | servico-identidade-familia, infra, app-android, app-ios, web-app | proposto |
 | RNF-SEG-020 | Senha e tentativas (ADR-0071; `RF-IDF-SENHA-004` a `-007`) | Política de senha, bloqueio e sessões | Senha de 10 a 64 caracteres, sem regra de composição, recusada se igual ao e-mail ou na lista de senhas comuns (NIST SP 800-63B); senha nunca em log, telemetria ou resposta; bloqueio do Cognito depois de 5 falhas seguidas, até 15 min; no máximo 5 códigos por e-mail por hora; códigos de 6 dígitos com validade de 24 h (confirmação) e 1 h (nova senha); trocar ou redefinir a senha encerra as outras sessões em até 15 min (validade do access token; o refresh token é revogado na hora); conta não confirmada apagada em 7 dias | Testes do serviço (regras de senha, limite de códigos, encerramento de sessões); asserção da IaC (política do pool, validade dos códigos); teste em dev do bloqueio do Cognito; varredura de logs por senha | servico-identidade-familia, infra, app-android, app-ios, web-app | proposto |
 | RNF-SEG-015 | Backoffice com acesso restrito | Exposição | Subdomínio dedicado, pool Cognito separado, papéis de admin; sem acesso de usuários finais; acesso por IP/VPN opcional | Teste de autorização | web-admin-app | proposto |
+| RNF-SEG-016 | Credenciais de agendas de fora protegidas | Onde os tokens e links aparecem; escopo pedido | Cifrados com chave KMS própria; 0 ocorrência em resposta, log ou evento; só escopos de leitura; revogados ao desconectar | Teste de contrato; varredura de log; revisão de IAM | servicos-cqrs, infra | proposto |
+| RNF-SEG-017 | Busca de link não alcança a rede interna | Destinos e limites aceitos | Só HTTPS na porta 443 e IP público, conferido também em redirecionamentos; <= 3 redirecionamentos, 10 s, 5 MB e 5.000 eventos | Teste automatizado com endereços internos, redirecionamento e arquivo grande | servicos-cqrs | proposto |
 
 ## Cenários de qualidade
 

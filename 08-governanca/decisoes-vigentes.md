@@ -12,7 +12,7 @@ atualizado: 2026-12-24
 O texto completo de cada DEC está no [registro](atas-e-decisoes/decisoes-de-implementacao.md); as que deixaram de valer, no [arquivo](atas-e-decisoes/arquivo/decisoes-arquivadas.md).
 Decisões adiadas (ainda sem decisão) ficam em [`09-memoria-multi-sessao/decisoes-adiadas.md`](../09-memoria-multi-sessao/decisoes-adiadas.md) e perguntas em [`backlog/perguntas-em-aberto.md`](backlog/perguntas-em-aberto.md).
 
-## Decisões de implementação perenes (280)
+## Decisões de implementação perenes (289)
 
 | ID | Decisão | Onde vale |
 |---|---|---|
@@ -296,6 +296,15 @@ Decisões adiadas (ainda sem decisão) ficam em [`09-memoria-multi-sessao/deciso
 | DEC-1041 | O aviso de cookies fica no canto direito também nas páginas com a ação principal à direita. | DEC-1040; RF-LND-COOKIES-001; `Landing404`, `LandingExcluirConta`, `LandingListaDeEspera`, `ConviteWeb`;… |
 | DEC-1185 | A marcação "No cardápio" é um registro da família à parte do alimento | `CMD-SetFoodMenuMeals`, `QRY-GetFood`, `QRY-GetWeeklyMenu`, `QRY-GetFoodDiary`; RF-ALI-ALIMENTO-019; RN-ALI-ALIMENTO-021 |
 | DEC-1186 | O "Fechar" de um aviso do cardápio vale para uma versão do cardápio | `CMD-DismissMenuWarnings`, `QRY-GetWeeklyMenu`; RF-ALI-CARDAPIO-009; RN-ALI-CARDAPIO-015 |
+| DEC-1240 | O produto ganha um módulo de tarefas e calendário da família, com requisitos, RNFs e ADRs próprios. Um aplicativo de calendário familiar serve de inspiração de comportamento;… | `01-requisitos-funcionais/08-tarefas-e-calendario` |
+| DEC-1241 | Rotina não acumula e não tem cobrança. | `RN-TAR-ROTINA-004`, `-005`; `RF-TAR-ROTINA-002`; ADR-0087 |
+| DEC-1242 | Tarefa doméstica (chore) fica pendente até ser terminada ou até um novo ciclo começar | `RN-TAR-CHORE-005`, `-008`, `-009`; `RF-TAR-CHORE-002`, `-003`; ADR-0087 |
+| DEC-1243 | Tarefas e calendário são um módulo só, com dois destinos na navegação | `01-requisitos-funcionais/08-tarefas-e-calendario`; `RF-APP-NAV-001` |
+| DEC-1244 | Horários em UTC e "hoje" definido pelo cliente. | `RN-TAR-QUADRO-002`, `-004`; `RN-TAR-CHORE-009`; `RN-TAR-CALENDARIO-003`; `RN-INI-RESUMO-003`; ADR-0087; RNF-I18N-011 |
+| DEC-1245 | Concluir todas as tarefas do dia gera um evento e uma animação de comemoração | `RF-TAR-QUADRO-010`, `RN-TAR-QUADRO-018` |
+| DEC-1246 | O que depende da conta Apple espera por ela. | ADR-0071, ADR-0088, ADR-0089; `BL-IDF-AUTH-04`; EP-27 |
+| DEC-1247 | O módulo 08 inclui estrelas, recompensas, acompanhamento de hábito e cronômetro | `01-requisitos-funcionais/08-tarefas-e-calendario`; INI-P-14; ADR-0090 |
+| DEC-1248 | Rodada r03 do módulo 08 aprovada inteira: | `01-requisitos-funcionais/08-tarefas-e-calendario`; ADR-0071; ADR-0078; ADR-0086 a ADR-0090 |
 
 ## Decisões de implementação temporárias abertas (67)
 
@@ -371,7 +380,7 @@ Saem para o arquivo quando o gatilho é atingido (`decisoes.py arquivar`).
 | DEC-1014 | `RF-BKO-AUDIT-003` | A trilha do backoffice começa numa tabela da conta do ambiente |
 | DEC-1019 | o código dos RFs citados entrar com as provas | Exceção do portão de código só para o PR 437 (pacote do módulo 05). |
 
-## ADRs aprovados e propostos (80)
+## ADRs aprovados e propostos (85)
 
 ADRs são perenes: deixam de valer só pelo status (substituído ou rejeitado), no próprio arquivo.
 
@@ -457,3 +466,8 @@ ADRs são perenes: deixam de valer só pelo status (substituído ou rejeitado), 
 | [ADR-0082 — Idioma e unidades nas preferências do membro](../03-arquitetura/01-sistema/02-decisoes-adr/0082-idioma-e-unidades-nas-preferencias-do-membro.md) | aprovado |
 | [ADR-0084 — Servidor MCP para membros: componente próprio, acesso liberado membro a membro e token derivado](../03-arquitetura/01-sistema/02-decisoes-adr/0084-servidor-mcp-para-membros.md) | aprovado |
 | [ADR-0085 — E2E do MCP para membros e do assistente, isolados do app](../03-arquitetura/01-sistema/02-decisoes-adr/0085-e2e-do-mcp-e-do-assistente-sem-o-app.md) | aprovado |
+| [ADR-0086 — Serviço único para tarefas e calendário](../03-arquitetura/01-sistema/02-decisoes-adr/0086-servico-de-tarefas-e-calendario.md) | aprovado |
+| [ADR-0087 — Repetição e ocorrências calculadas na leitura](../03-arquitetura/01-sistema/02-decisoes-adr/0087-recorrencia-e-ocorrencias-calculadas-na-leitura.md) | aprovado |
+| [ADR-0088 — Agendas externas somente leitura, por conta Google e por link](../03-arquitetura/01-sistema/02-decisoes-adr/0088-agendas-externas-somente-leitura.md) | aprovado |
+| [ADR-0089 — Lembretes e notificações como recurso comum](../03-arquitetura/01-sistema/02-decisoes-adr/0089-lembretes-e-notificacoes-como-recurso-comum.md) | aprovado |
+| [ADR-0090 — Estrelas como extrato e hábitos calculados na leitura](../03-arquitetura/01-sistema/02-decisoes-adr/0090-estrelas-como-extrato-e-habitos-na-leitura.md) | aprovado |

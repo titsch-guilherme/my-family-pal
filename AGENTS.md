@@ -93,7 +93,8 @@ myfamilypal/
 │   ├── 01-identidade-e-familia/   02-alimentacao/   03-saude-e-exercicios/
 │   ├── 04-assistente-ia/          05-backoffice/
 │   ├── 06-landing-page/
-│   └── 07-inicio/                 Início (primeira tela do app)
+│   ├── 07-inicio/                 Início (primeira tela do app)
+│   └── 08-tarefas-e-calendario/   Tarefas, rotinas, estrelas, hábitos, calendário, agendas externas e lembretes
 ├── 02-requisitos-nao-funcionais/
 │   ├── _template-atributo/
 │   ├── 01-sistema/                um atributo de qualidade por pasta (compartilhado)
@@ -131,7 +132,7 @@ myfamilypal/
 
 Design system no código: `@mfp/ui` (web), `:core:designsystem` (Android) e target `MFPDesignSystem` de `Packages/Core` (iOS); tokens vêm de `05-design/design-system/tokens/tokens.json`.
 
-Componentes: `app-android`, `app-ios`, `web-app`, `web-admin-app`, `landing-page`, `api-agente`, `mcp-backoffice` (servidor MCP do backoffice, ADR-0062), `mcp-membros` (servidor MCP para membros liberados, ADR-0084) e `servicos-cqrs` (`servico-identidade-familia`, `servico-alimentacao`, `servico-saude`, `servico-lista-de-espera`). O mesmo nome é usado em `02/02-por-componente`, `03/02-por-componente`, `04-componentes` e `codigo/`.
+Componentes: `app-android`, `app-ios`, `web-app`, `web-admin-app`, `landing-page`, `api-agente`, `mcp-backoffice` (servidor MCP do backoffice, ADR-0062), `mcp-membros` (servidor MCP para membros liberados, ADR-0084) e `servicos-cqrs` (`servico-identidade-familia`, `servico-alimentacao`, `servico-saude`, `servico-lista-de-espera`; propostos nos ADR-0086 e ADR-0089: `servico-tarefas-e-calendario` e `servico-notificacoes`). O mesmo nome é usado em `02/02-por-componente`, `03/02-por-componente`, `04-componentes` e `codigo/`.
 
 `99-temp/` é rascunho local, ignorado pelo git. Nada lá é fonte de verdade.
 
@@ -242,7 +243,7 @@ Quando a implementação revela algo que os níveis superiores não previam:
 
 Estados de pergunta consolidada: `aberta`, `encaminhada` (há resposta proposta em RNF/ADR aguardando aprovação) e `respondida` (decisão registrada em ata). Logs de `09-memoria-multi-sessao` têm estados próprios (`ativo`, `consolidado`, `compactado`), definidos no README da pasta.
 
-Siglas de módulo: `APP` (requisitos genéricos do app, `00-compartilhado`), `IDF` (identidade e família), `ALI` (alimentação), `SAU` (saúde e exercícios), `IA` (assistente), `BKO` (backoffice), `LND` (landing page), `INI` (Início).
+Siglas de módulo: `APP` (requisitos genéricos do app, `00-compartilhado`), `IDF` (identidade e família), `ALI` (alimentação), `SAU` (saúde e exercícios), `IA` (assistente), `BKO` (backoffice), `LND` (landing page), `INI` (Início), `TAR` (tarefas e calendário).
 
 ### Cabeçalho mínimo dos documentos (front matter)
 
