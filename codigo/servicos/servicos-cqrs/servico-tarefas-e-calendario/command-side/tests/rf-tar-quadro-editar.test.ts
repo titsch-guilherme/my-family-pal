@@ -418,6 +418,23 @@ describe('what the review of PR 557 left for later', () => {
     expect((await t.mark('guilherme', next)).status).toBe(200);
   });
 
+  it('[RF-TAR-CHORE-003] an occurrence that is gone holds nothing: deleted after the cut, alone or with its series', async () => {
+    for (const scope of ['this', 'all']) {
+      const { t, pending, next } = await cut();
+      expect((await t.mark('guilherme', next)).status).toBe(422);
+      expect((await t.remove('jessica', t.id, scope, scope === 'this' ? pending : undefined)).status).toBe(200);
+      expect((await t.day('2026-12-28')).of('guilherme')).toMatchObject([{ occurrenceKey: next, canChange: true }]);
+      expect((await t.mark('guilherme', next)).status).toBe(200);
+    }
+  });
+
+  it('[RF-TAR-CHORE-003] nor one that an earlier cut handed to a third series', async () => {
+    const { t, pending, next } = await cut();
+    const { newSeriesId } = (await t.update('jessica', t.id, { title: 'Papel' }, { occurrenceKey: pending })).body.result;
+    expect((await t.mark('guilherme', `${newSeriesId}~2026-12-21~guilherme`)).status).toBe(200);
+    expect((await t.mark('guilherme', next)).status).toBe(200);
+  });
+
   it('[RF-TAR-CHORE-003] a turn of a rotation and an open chore wait too; someone new has nothing to wait for', async () => {
     for (const assignment of [{ kind: 'rotation', memberIds: ['guilherme', 'jessica'] }, { kind: 'open' }]) {
       const t = await setup();

@@ -274,6 +274,15 @@
         </sc-if>
       </main>
 
+      <!-- RF-SAU-EXECUCAO-015: cartão do treino em andamento (SessionBar), acima da navegação -->
+      <sc-if value="{{today.resume}}">
+        <a class="mfp-session-bar" href="{{sessionHref}}" aria-label="Treino em andamento: Puxar 1, 12 minutos, exercício 3 de 7. Continuar">
+          <span class="mfp-session-bar__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 8v8M17.5 8v8M3.5 10v4M20.5 10v4M6.5 12h11"></path></svg></span>
+          <span class="mfp-session-bar__text"><span class="mfp-session-bar__title">Puxar 1</span><span class="mfp-session-bar__meta"><span class="mfp-session-bar__time">12:04</span> · Exercício 3 de 7</span></span>
+          <span class="mfp-button mfp-button--primary mfp-button--sm mfp-session-bar__action" aria-hidden="true">Continuar</span>
+        </a>
+      </sc-if>
+
       <nav class="mfp-tab-bar" aria-label="Navegação principal">
         <sc-for list="{{tabs}}" as="t" hint-placeholder-count="5">
           <a class="mfp-tab-bar__item" href="{{t.href}}" aria-current="{{t.current}}" data-module="{{t.module}}">
@@ -565,6 +574,7 @@ class Component extends DCLogic {
       diaryHref: food + 'Diario/Diario.dc.html',
       menuHref: food + 'Cardapio/Cardapio.dc.html',
       workoutHref: health + 'TreinosPlano/TreinosPlano.dc.html',
+      sessionHref: health + 'ExecucaoTreino/ExecucaoTreino.dc.html?state=serie',
       historyHref: health + 'TreinosPlano/TreinosPlano.dc.html',
       goalsHref: health + 'Objetivos/Objetivos.dc.html',
       assistantHref: base + 'assistente-ia/Assistente/Assistente.dc.html'

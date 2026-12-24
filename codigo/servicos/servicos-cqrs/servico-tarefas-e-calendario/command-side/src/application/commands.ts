@@ -144,7 +144,8 @@ export const createCommandHandlers = (deps: CommandDeps) => {
           repo.balances(familyId),
           ...directory.members.filter((m) => m.status === 'active').map((m) => repo.get(familyId, 'DAYDONE', `${today}~${m.memberId}`)),
         ]);
-        const read: Window = series && !series.deleted ? { ...board, tasks: new Map([...board.tasks, [series.id, series]]) } : board;
+        // The board has only the active ones, and there it already dropped the links to occurrences that are gone.
+        const read: Window = series && !series.deleted ? { ...board, tasks: new Map([[series.id, series], ...board.tasks]) } : board;
         return { docs: [...read.tasks.values(), ...read.marks.values(), ...balances, ...days.filter((d) => d !== undefined)], read };
       },
       (work, window) => ({ aggregateId: seriesId, result: apply(work, window) }),

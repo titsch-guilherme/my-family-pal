@@ -60,6 +60,16 @@ export interface Exercise extends ExerciseSummary {
   readonly illustration?: string | null;
   readonly status: 'active' | 'inactive';
   readonly createdBy?: string | null;
+  /** The family's video of the exercise; null or absent without one (RF-SAU-EXERCICIO-007). */
+  readonly video?: ExerciseVideo | null;
+}
+
+/** A YouTube link the family keeps in an exercise, the library's or its own (RN-SAU-EXERCICIO-009). */
+export interface ExerciseVideo {
+  readonly url: string;
+  /** Member who added or changed it. */
+  readonly addedBy: string;
+  readonly addedAt: string;
 }
 
 export interface ExerciseSearch {

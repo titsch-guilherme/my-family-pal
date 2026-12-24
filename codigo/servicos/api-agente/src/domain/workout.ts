@@ -26,4 +26,5 @@ export const MAX_LOAD_KG = 999;
 /** The workout changed between the request and the answer: nothing is applied (RN-IA-TREINO-007). */
 export const STALE_WORKOUT = { type: 'notice', kind: 'stale', messageKey: 'assistant.workout.stale' } as const satisfies NoticePart;
 
+/** `max` goes with the unit of the person. */
 export const loadLimit = (max: string): NoticePart => ({ type: 'notice', kind: 'error', messageKey: 'assistant.workout.limit', params: { max } });
