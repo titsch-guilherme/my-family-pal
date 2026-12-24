@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SetTimer — My Family Pal</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:wght@600&display=swap">
+<link rel="stylesheet" href="../../../tokens/tokens.css">
+<link rel="stylesheet" href="../../mfp-components.css">
+<style>
+/* Moldura da prévia (não faz parte do componente) */
+body { margin: 0; background: var(--mfp-color-neutro-300); font-family: var(--mfp-font-sans); }
+.pv-head { padding: 16px 24px; background: var(--mfp-color-neutro-900); color: var(--mfp-color-neutro-50); }
+.pv-head h1 { margin: 0; font: 600 22px/1.2 var(--mfp-font-display); }
+.pv-head p { margin: 4px 0 0; font: 400 14px/1.4 var(--mfp-font-sans); color: var(--mfp-color-neutro-300); }
+.pv { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); }
+.pv-theme { padding: 24px; background: var(--mfp-bg-app); color: var(--mfp-text-primary); }
+.pv-theme > h2 { margin: 0 0 16px; font: 700 12px/1.3 var(--mfp-font-sans); letter-spacing: .06em; text-transform: uppercase; color: var(--mfp-text-secondary); }
+.pv-group { margin: 0 0 24px; max-width: 420px; }
+.pv-group > h3 { margin: 0 0 10px; font: 500 13px/1.3 var(--mfp-font-sans); color: var(--mfp-text-secondary); }
+</style>
+</head>
+<body>
+<header class="pv-head">
+  <h1>SetTimer</h1>
+  <p>Relógio da série por tempo: contagem regressiva ou cronômetro.</p>
+</header>
+<main class="pv">
+  <section class="pv-theme mfp-app" data-theme="light" aria-label="Tema claro">
+    <h2>Tema claro</h2>
+    <div class="pv-group"><h3>Preparo da contagem regressiva</h3>
+<section class="mfp-set-timer mfp-set-timer--prep" role="timer" aria-live="off" aria-label="Prepare-se" style="--mfp-set-timer-value:0"><p class="mfp-set-timer__label">Prepare-se</p><p class="mfp-set-timer__time">4</p><p class="mfp-set-timer__meta">Prancha · 30 s</p><div class="mfp-set-timer__track" aria-hidden="true"><div class="mfp-set-timer__fill"></div></div><div class="mfp-set-timer__actions"><button type="button" class="mfp-set-timer__action mfp-set-timer__action--quiet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg>Cancelar</button></div></section>
+    </div>
+    <div class="pv-group"><h3>Contagem regressiva</h3>
+<section class="mfp-set-timer" role="timer" aria-live="off" aria-label="Série 1 de 3" style="--mfp-set-timer-value:.6"><p class="mfp-set-timer__label">Série 1 de 3</p><p class="mfp-set-timer__time">0:18</p><p class="mfp-set-timer__meta">Alvo: 30 s</p><div class="mfp-set-timer__track" aria-hidden="true"><div class="mfp-set-timer__fill"></div></div><div class="mfp-set-timer__actions"><button type="button" class="mfp-set-timer__action"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5v14M15 5v14"></path></svg>Pausar</button><button type="button" class="mfp-set-timer__action mfp-set-timer__action--quiet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg>Cancelar</button></div></section>
+    </div>
+    <div class="pv-group"><h3>Em pausa</h3>
+<section class="mfp-set-timer mfp-set-timer--paused" role="timer" aria-live="off" aria-label="Série em pausa" style="--mfp-set-timer-value:.6"><p class="mfp-set-timer__label">Série em pausa</p><p class="mfp-set-timer__time">0:18</p><p class="mfp-set-timer__meta">Alvo: 30 s</p><div class="mfp-set-timer__track" aria-hidden="true"><div class="mfp-set-timer__fill"></div></div><div class="mfp-set-timer__actions"><button type="button" class="mfp-set-timer__action"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l11 7-11 7z"></path></svg>Retomar</button><button type="button" class="mfp-set-timer__action mfp-set-timer__action--quiet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg>Cancelar</button></div></section>
+    </div>
+    <div class="pv-group"><h3>Por lado: troca</h3>
+<section class="mfp-set-timer mfp-set-timer--prep" role="timer" aria-live="off" aria-label="Troque de lado" style="--mfp-set-timer-value:0"><p class="mfp-set-timer__label">Troque de lado</p><p class="mfp-set-timer__time">4</p><p class="mfp-set-timer__meta">Prancha lateral · 2º lado · 30 s</p><div class="mfp-set-timer__track" aria-hidden="true"><div class="mfp-set-timer__fill"></div></div><div class="mfp-set-timer__actions"><button type="button" class="mfp-set-timer__action mfp-set-timer__action--quiet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg>Cancelar</button></div></section>
+    </div>
+    <div class="pv-group"><h3>Cronômetro</h3>
+<section class="mfp-set-timer" role="timer" aria-live="off" aria-label="Série 1 de 1" style="--mfp-set-timer-value:.638"><p class="mfp-set-timer__label">Série 1 de 1</p><p class="mfp-set-timer__time">12:46</p><p class="mfp-set-timer__meta">Alvo: 20:00</p><div class="mfp-set-timer__track" aria-hidden="true"><div class="mfp-set-timer__fill"></div></div><div class="mfp-set-timer__actions"><button type="button" class="mfp-set-timer__action"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5v14M15 5v14"></path></svg>Pausar</button><button type="button" class="mfp-set-timer__action mfp-set-timer__action--quiet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg>Cancelar</button></div></section>
+    </div>
+    <div class="pv-group"><h3>Cronômetro depois do alvo</h3>
+<section class="mfp-set-timer mfp-set-timer--target" role="timer" aria-live="off" aria-label="Série 1 de 1" style="--mfp-set-timer-value:1"><p class="mfp-set-timer__label">Série 1 de 1</p><p class="mfp-set-timer__time">23:41</p><p class="mfp-set-timer__meta">Alvo de 20:00 alcançado</p><div class="mfp-set-timer__track" aria-hidden="true"><div class="mfp-set-timer__fill"></div></div><div class="mfp-set-timer__actions"><button type="button" class="mfp-set-timer__action"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5v14M15 5v14"></path></svg>Pausar</button><button type="button" class="mfp-set-timer__action mfp-set-timer__action--quiet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg>Cancelar</button></div></section>
+    </div>
+  </section>
+  <section class="pv-theme mfp-app" data-theme="dark" aria-label="Tema escuro">
+    <h2>Tema escuro</h2>
+    <div class="pv-group"><h3>Preparo da contagem regressiva</h3>
+<section class="mfp-set-timer mfp-set-timer--prep" role="timer" aria-live="off" aria-label="Prepare-se" style="--mfp-set-timer-value:0"><p class="mfp-set-timer__label">Prepare-se</p><p class="mfp-set-timer__time">4</p><p class="mfp-set-timer__meta">Prancha · 30 s</p><div class="mfp-set-timer__track" aria-hidden="true"><div class="mfp-set-timer__fill"></div></div><div class="mfp-set-timer__actions"><button type="button" class="mfp-set-timer__action mfp-set-timer__action--quiet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg>Cancelar</button></div></section>
+    </div>
+    <div class="pv-group"><h3>Contagem regressiva</h3>
+<section class="mfp-set-timer" role="timer" aria-live="off" aria-label="Série 1 de 3" style="--mfp-set-timer-value:.6"><p class="mfp-set-timer__label">Série 1 de 3</p><p class="mfp-set-timer__time">0:18</p><p class="mfp-set-timer__meta">Alvo: 30 s</p><div class="mfp-set-timer__track" aria-hidden="true"><div class="mfp-set-timer__fill"></div></div><div class="mfp-set-timer__actions"><button type="button" class="mfp-set-timer__action"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5v14M15 5v14"></path></svg>Pausar</button><button type="button" class="mfp-set-timer__action mfp-set-timer__action--quiet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg>Cancelar</button></div></section>
+    </div>
+    <div class="pv-group"><h3>Em pausa</h3>
+<section class="mfp-set-timer mfp-set-timer--paused" role="timer" aria-live="off" aria-label="Série em pausa" style="--mfp-set-timer-value:.6"><p class="mfp-set-timer__label">Série em pausa</p><p class="mfp-set-timer__time">0:18</p><p class="mfp-set-timer__meta">Alvo: 30 s</p><div class="mfp-set-timer__track" aria-hidden="true"><div class="mfp-set-timer__fill"></div></div><div class="mfp-set-timer__actions"><button type="button" class="mfp-set-timer__action"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l11 7-11 7z"></path></svg>Retomar</button><button type="button" class="mfp-set-timer__action mfp-set-timer__action--quiet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg>Cancelar</button></div></section>
+    </div>
+    <div class="pv-group"><h3>Por lado: troca</h3>
+<section class="mfp-set-timer mfp-set-timer--prep" role="timer" aria-live="off" aria-label="Troque de lado" style="--mfp-set-timer-value:0"><p class="mfp-set-timer__label">Troque de lado</p><p class="mfp-set-timer__time">4</p><p class="mfp-set-timer__meta">Prancha lateral · 2º lado · 30 s</p><div class="mfp-set-timer__track" aria-hidden="true"><div class="mfp-set-timer__fill"></div></div><div class="mfp-set-timer__actions"><button type="button" class="mfp-set-timer__action mfp-set-timer__action--quiet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg>Cancelar</button></div></section>
+    </div>
+    <div class="pv-group"><h3>Cronômetro</h3>
+<section class="mfp-set-timer" role="timer" aria-live="off" aria-label="Série 1 de 1" style="--mfp-set-timer-value:.638"><p class="mfp-set-timer__label">Série 1 de 1</p><p class="mfp-set-timer__time">12:46</p><p class="mfp-set-timer__meta">Alvo: 20:00</p><div class="mfp-set-timer__track" aria-hidden="true"><div class="mfp-set-timer__fill"></div></div><div class="mfp-set-timer__actions"><button type="button" class="mfp-set-timer__action"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5v14M15 5v14"></path></svg>Pausar</button><button type="button" class="mfp-set-timer__action mfp-set-timer__action--quiet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg>Cancelar</button></div></section>
+    </div>
+    <div class="pv-group"><h3>Cronômetro depois do alvo</h3>
+<section class="mfp-set-timer mfp-set-timer--target" role="timer" aria-live="off" aria-label="Série 1 de 1" style="--mfp-set-timer-value:1"><p class="mfp-set-timer__label">Série 1 de 1</p><p class="mfp-set-timer__time">23:41</p><p class="mfp-set-timer__meta">Alvo de 20:00 alcançado</p><div class="mfp-set-timer__track" aria-hidden="true"><div class="mfp-set-timer__fill"></div></div><div class="mfp-set-timer__actions"><button type="button" class="mfp-set-timer__action"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5v14M15 5v14"></path></svg>Pausar</button><button type="button" class="mfp-set-timer__action mfp-set-timer__action--quiet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg>Cancelar</button></div></section>
+    </div>
+  </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- GERADO por 01-requisitos-funcionais/_artefatos/_ferramentas/catalogo_de_textos.py a partir de 01-requisitos-funcionais/_artefatos/catalogo-de-textos/catalogo-de-textos.json (en-US). Não edite à mão. -->
+<resources>
+    <string name="onboarding_dialog_label">Get to know the app</string>
+    <string name="onboarding_continue">Continue</string>
+    <string name="onboarding_start">Get started</string>
+    <string name="onboarding_skip">Skip</string>
+    <string name="onboarding_back">Back</string>
+    <string name="onboarding_got_it">Got it</string>
+    <string name="onboarding_progress">%1$s of %2$s</string>
+    <string name="onboarding_progress_label">Tour progress</string>
+    <string name="onboarding_progress_value">Page %1$s of %2$s</string>
+    <string name="onboarding_news_in">New in %1$s</string>
+    <string name="onboarding_many_news_in">New in %1$s</string>
+    <string name="onboarding_news_title">What changed here</string>
+    <string name="onboarding_new_badge">New</string>
+    <string name="onboarding_welcome_title">Your whole home in one place</string>
+    <string name="onboarding_welcome_body">Take a minute to see what the app does for your family.</string>
+    <string name="onboarding_family_name">Family</string>
+    <string name="onboarding_family_title">Everyone has a place</string>
+    <string name="onboarding_family_body">Adults sign in with their own account. Kids have a profile that the adults look after.</string>
+    <string name="onboarding_nutrition_name">Food</string>
+    <string name="onboarding_nutrition_title">Dinner is already sorted</string>
+    <string name="onboarding_nutrition_body">Plan the week\'s menu with your own recipes and log what each person ate.</string>
+    <string name="onboarding_health_name">Health</string>
+    <string name="onboarding_health_title">Train without losing count</string>
+    <string name="onboarding_health_body">Follow your workout set by set and watch your goals move forward.</string>
+    <string name="onboarding_tasks_calendar_name">Tasks and calendar</string>
+    <string name="onboarding_tasks_calendar_title">The week, where everyone can see it</string>
+    <string name="onboarding_tasks_calendar_body">Routines, chores and events live together, so nobody has to remember it all alone.</string>
+    <string name="onboarding_assistant_name">Assistant</string>
+    <string name="onboarding_assistant_title">Just ask</string>
+    <string name="onboarding_assistant_body">Say what you need in your own words. The assistant does it, and checks with you before important changes.</string>
+</resources>
