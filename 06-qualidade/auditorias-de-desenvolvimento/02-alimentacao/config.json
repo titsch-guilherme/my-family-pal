@@ -918,6 +918,674 @@
       "prototipo_hash": "4ce5f7249a118321",
       "aderencia": 0.9247,
       "regioes": []
+    },
+    {
+      "arquivo": "ios-alimentos-criar-compact-escuro-nativo.png",
+      "decisao": "DEC-752",
+      "tela": "Alimentos",
+      "estado": "criar",
+      "tamanho": "compact",
+      "tema": "escuro",
+      "prototipo_hash": "e036798145932847",
+      "aderencia": 0.9036,
+      "regioes": []
+    },
+    {
+      "arquivo": "ios-alimentos-criar-compact-nativo.png",
+      "decisao": "DEC-752",
+      "tela": "Alimentos",
+      "estado": "criar",
+      "tamanho": "compact",
+      "tema": "claro",
+      "prototipo_hash": "e036798145932847",
+      "aderencia": 0.9076,
+      "regioes": []
+    },
+    {
+      "arquivo": "ios-alimentos-criar-erro-compact-escuro-nativo.png",
+      "decisao": "DEC-752",
+      "tela": "Alimentos",
+      "estado": "criarErro",
+      "tamanho": "compact",
+      "tema": "escuro",
+      "prototipo_hash": "e036798145932847",
+      "aderencia": 0.8982,
+      "regioes": []
+    },
+    {
+      "arquivo": "ios-alimentos-criar-erro-compact-nativo.png",
+      "decisao": "DEC-752",
+      "tela": "Alimentos",
+      "estado": "criarErro",
+      "tamanho": "compact",
+      "tema": "claro",
+      "prototipo_hash": "e036798145932847",
+      "aderencia": 0.9019,
+      "regioes": []
+    },
+    {
+      "arquivo": "ios-alimentos-criar-erro-large-escuro-nativo.png",
+      "decisao": "DEC-752",
+      "tela": "Alimentos",
+      "estado": "criarErro",
+      "tamanho": "large",
+      "tema": "escuro",
+      "prototipo_hash": "e036798145932847",
+      "aderencia": 0.9469,
+      "regioes": []
+    },
+    {
+      "arquivo": "ios-alimentos-criar-erro-large-nativo.png",
+      "decisao": "DEC-752",
+      "tela": "Alimentos",
+      "estado": "criarErro",
+      "tamanho": "large",
+      "tema": "claro",
+      "prototipo_hash": "e036798145932847",
+      "aderencia": 0.9386,
+      "regioes": []
+    },
+    {
+      "arquivo": "ios-alimentos-criar-erro-medium-escuro-nativo.png",
+      "decisao": "DEC-752",
+      "tela": "Alimentos",
+      "estado": "criarErro",
+      "tamanho": "medium",
+      "tema": "escuro",
+      "prototipo_hash": "e036798145932847",
+      "aderencia": 0.9201,
+      "regioes": [
+        {
+          "tipo": "tom diferente",
+          "area": 0.0225,
+          "x": 0.463,
+          "y": 0.817,
+          "w": 0.487,
+          "h": 0.067
+        }
+      ]
+    },
+    {
+      "arquivo": "ios-alimentos-criar-erro-medium-nativo.png",
+      "decisao": "DEC-752",
+      "tela": "Alimentos",
+      "estado": "criarErro",
+      "tamanho": "medium",
+      "tema": "claro",
+      "prototipo_hash": "e036798145932847",
+      "aderencia": 0.9339,
+      "regioes": [
+        {
+          "tipo": "a mais",
+          "area": 0.0226,
+          "x": 0.57,
+          "y": 0.808,
+          "w": 0.427,
+          "h": 0.076
+        }
+      ]
+    },
+    {
+      "arquivo": "ios-alimentos-criar-large-escuro-nativo.png",
+      "decisao": "DEC-752",
+      "tela": "Alimentos",
+      "estado": "criar",
+      "tamanho": "large",
+      "tema": "escuro",
+      "prototipo_hash": "e036798145932847",
+      "aderencia": 0.9478,
+      "regioes": []
+    },
+    {
+      "arquivo": "ios-alimentos-criar-large-nativo.png",
+      "decisao": "DEC-752",
+      "tela": "Alimentos",
+      "estado": "criar",
+      "tamanho": "large",
+      "tema": "claro",
+      "prototipo_hash": "e036798145932847",
+      "aderencia": 0.9447,
+      "regioes": []
+    },
+    {
+      "arquivo": "ios-alimentos-criar-medium-escuro-nativo.png",
+      "decisao": "DEC-752",
+      "tela": "Alimentos",
+      "estado": "criar",
+      "tamanho": "medium",
+      "tema": "escuro",
+      "prototipo_hash": "e036798145932847",
+      "aderencia": 0.9273,
+      "regioes": [
+        {
+          "tipo": "tom diferente",
+          "area": 0.0278,
+          "x": 0.261,
+          "y": 0.789,
+          "w": 0.688,
+          "h": 0.076
+        }
+      ]
+    },
+    {
+      "arquivo": "ios-alimentos-criar-medium-nativo.png",
+      "decisao": "DEC-752",
+      "tela": "Alimentos",
+      "estado": "criar",
+      "tamanho": "medium",
+      "tema": "claro",
+      "prototipo_hash": "e036798145932847",
+      "aderencia": 0.932,
+      "regioes": [
+        {
+          "tipo": "a mais",
+          "area": 0.0226,
+          "x": 0.57,
+          "y": 0.779,
+          "w": 0.427,
+          "h": 0.076
+        }
+      ]
+    },
+    {
+      "arquivo": "ios-alimentos-detalhe-base-compact-escuro-nativo.png",
+      "decisao": "DEC-752",
+      "tela": "Alimentos",
+      "estado": "detalheBase",
+      "tamanho": "compact",
+      "tema": "escuro",
+      "prototipo_hash": "e036798145932847",
+      "aderencia": 0.9215,
+      "regioes": []
+    },
+    {
+      "arquivo": "ios-alimentos-detalhe-base-compact-nativo.png",
+      "decisao": "DEC-752",
+      "tela": "Alimentos",
+      "estado": "detalheBase",
+      "tamanho": "compact",
+      "tema": "claro",
+      "prototipo_hash": "e036798145932847",
+      "aderencia": 0.9178,
+      "regioes": []
+    },
+    {
+      "arquivo": "ios-alimentos-detalhe-base-expanded-nativo.png",
+      "decisao": "DEC-752",
+      "tela": "Alimentos",
+      "estado": "detalheBase",
+      "tamanho": "expanded",
+      "tema": "claro",
+      "prototipo_hash": "e036798145932847",
+      "aderencia": 0.948,
+      "regioes": []
+    },
+    {
+      "arquivo": "ios-alimentos-detalhe-base-large-escuro-nativo.png",
+      "decisao": "DEC-752",
+      "tela": "Alimentos",
+      "estado": "detalheBase",
+      "tamanho": "large",
+      "tema": "escuro",
+      "prototipo_hash": "e036798145932847",
+      "aderencia": 0.9325,
+      "regioes": []
+    },
+    {
+      "arquivo": "ios-alimentos-detalhe-base-large-nativo.png",
+      "decisao": "DEC-752",
+      "tela": "Alimentos",
+      "estado": "detalheBase",
+      "tamanho": "large",
+      "tema": "claro",
+      "prototipo_hash": "e036798145932847",
+      "aderencia": 0.9249,
+      "regioes": []
+    },
+    {
+      "arquivo": "ios-alimentos-detalhe-base-medium-escuro-nativo.png",
+      "decisao": "DEC-752",
+      "tela": "Alimentos",
+      "estado": "detalheBase",
+      "tamanho": "medium",
+      "tema": "escuro",
+      "prototipo_hash": "e036798145932847",
+      "aderencia": 0.9259,
+      "regioes": []
+    },
+    {
+      "arquivo": "ios-alimentos-detalhe-base-medium-nativo.png",
+      "decisao": "DEC-752",
+      "tela": "Alimentos",
+      "estado": "detalheBase",
+      "tamanho": "medium",
+      "tema": "claro",
+      "prototipo_hash": "e036798145932847",
+      "aderencia": 0.9226,
+      "regioes": []
+    },
+    {
+      "arquivo": "ios-alimentos-detalhe-familia-compact-escuro-nativo.png",
+      "decisao": "DEC-752",
+      "tela": "Alimentos",
+      "estado": "detalheFamilia",
+      "tamanho": "compact",
+      "tema": "escuro",
+      "prototipo_hash": "e036798145932847",
+      "aderencia": 0.8163,
+      "regioes": [
+        {
+          "tipo": "tom diferente",
+          "area": 0.1313,
+          "x": 0.082,
+          "y": 0.768,
+          "w": 0.882,
+          "h": 0.209
+        },
+        {
+          "tipo": "faltando",
+          "area": 0.0217,
+          "x": 0.308,
+          "y": 0.692,
+          "w": 0.472,
+          "h": 0.085
+        }
+      ]
+    },
+    {
+      "arquivo": "ios-alimentos-detalhe-familia-compact-nativo.png",
+      "decisao": "DEC-752",
+      "tela": "Alimentos",
+      "estado": "detalheFamilia",
+      "tamanho": "compact",
+      "tema": "claro",
+      "prototipo_hash": "e036798145932847",
+      "aderencia": 0.8002,
+      "regioes": [
+        {
+          "tipo": "faltando",
+          "area": 0.1604,
+          "x": 0.062,
+          "y": 0.768,
+          "w": 0.923,
+          "h": 0.218
+        },
+        {
+          "tipo": "faltando",
+          "area": 0.0213,
+          "x": 0.308,
+          "y": 0.692,
+          "w": 0.472,
+          "h": 0.085
+        }
+      ]
+    },
+    {
+      "arquivo": "ios-alimentos-detalhe-familia-expanded-escuro-nativo.png",
+      "decisao": "DEC-752",
+      "tela": "Alimentos",
+      "estado": "detalheFamilia",
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "prototipo_hash": "e036798145932847",
+      "aderencia": 0.8576,
+      "regioes": [
+        {
+          "tipo": "tom diferente",
+          "area": 0.1098,
+          "x": 0.172,
+          "y": 0.781,
+          "w": 0.734,
+          "h": 0.198
+        }
+      ]
+    },
+    {
+      "arquivo": "ios-alimentos-detalhe-familia-expanded-nativo.png",
+      "decisao": "DEC-752",
+      "tela": "Alimentos",
+      "estado": "detalheFamilia",
+      "tamanho": "expanded",
+      "tema": "claro",
+      "prototipo_hash": "e036798145932847",
+      "aderencia": 0.8417,
+      "regioes": [
+        {
+          "tipo": "tom diferente",
+          "area": 0.1262,
+          "x": 0.18,
+          "y": 0.781,
+          "w": 0.719,
+          "h": 0.219
+        }
+      ]
+    },
+    {
+      "arquivo": "ios-alimentos-detalhe-familia-large-escuro-nativo.png",
+      "decisao": "DEC-752",
+      "tela": "Alimentos",
+      "estado": "detalheFamilia",
+      "tamanho": "large",
+      "tema": "escuro",
+      "prototipo_hash": "e036798145932847",
+      "aderencia": 0.8661,
+      "regioes": [
+        {
+          "tipo": "tom diferente",
+          "area": 0.093,
+          "x": 0.35,
+          "y": 0.667,
+          "w": 0.522,
+          "h": 0.213
+        }
+      ]
+    },
+    {
+      "arquivo": "ios-alimentos-detalhe-familia-large-nativo.png",
+      "decisao": "DEC-752",
+      "tela": "Alimentos",
+      "estado": "detalheFamilia",
+      "tamanho": "large",
+      "tema": "claro",
+      "prototipo_hash": "e036798145932847",
+      "aderencia": 0.8579,
+      "regioes": [
+        {
+          "tipo": "tom diferente",
+          "area": 0.0906,
+          "x": 0.356,
+          "y": 0.667,
+          "w": 0.511,
+          "h": 0.204
+        }
+      ]
+    },
+    {
+      "arquivo": "ios-alimentos-detalhe-familia-medium-escuro-nativo.png",
+      "decisao": "DEC-752",
+      "tela": "Alimentos",
+      "estado": "detalheFamilia",
+      "tamanho": "medium",
+      "tema": "escuro",
+      "prototipo_hash": "e036798145932847",
+      "aderencia": 0.8372,
+      "regioes": [
+        {
+          "tipo": "tom diferente",
+          "area": 0.1519,
+          "x": 0.154,
+          "y": 0.713,
+          "w": 0.807,
+          "h": 0.228
+        }
+      ]
+    },
+    {
+      "arquivo": "ios-alimentos-detalhe-familia-medium-nativo.png",
+      "decisao": "DEC-752",
+      "tela": "Alimentos",
+      "estado": "detalheFamilia",
+      "tamanho": "medium",
+      "tema": "claro",
+      "prototipo_hash": "e036798145932847",
+      "aderencia": 0.8202,
+      "regioes": [
+        {
+          "tipo": "tom diferente",
+          "area": 0.139,
+          "x": 0.142,
+          "y": 0.713,
+          "w": 0.831,
+          "h": 0.219
+        },
+        {
+          "tipo": "faltando",
+          "area": 0.0284,
+          "x": 0.309,
+          "y": 0.608,
+          "w": 0.546,
+          "h": 0.095
+        }
+      ]
+    },
+    {
+      "arquivo": "ios-meta-nutricional-remover-compact-escuro-nativo.png",
+      "decisao": "DEC-752",
+      "tela": "MetaNutricional",
+      "estado": "remover",
+      "tamanho": "compact",
+      "tema": "escuro",
+      "prototipo_hash": "439d4fec58239aa7",
+      "aderencia": 0.9173,
+      "regioes": []
+    },
+    {
+      "arquivo": "ios-meta-nutricional-remover-compact-nativo.png",
+      "decisao": "DEC-752",
+      "tela": "MetaNutricional",
+      "estado": "remover",
+      "tamanho": "compact",
+      "tema": "claro",
+      "prototipo_hash": "439d4fec58239aa7",
+      "aderencia": 0.8858,
+      "regioes": []
+    },
+    {
+      "arquivo": "ios-meta-nutricional-remover-expanded-escuro-nativo.png",
+      "decisao": "DEC-752",
+      "tela": "MetaNutricional",
+      "estado": "remover",
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "prototipo_hash": "439d4fec58239aa7",
+      "aderencia": 0.9473,
+      "regioes": []
+    },
+    {
+      "arquivo": "ios-meta-nutricional-remover-expanded-nativo.png",
+      "decisao": "DEC-752",
+      "tela": "MetaNutricional",
+      "estado": "remover",
+      "tamanho": "expanded",
+      "tema": "claro",
+      "prototipo_hash": "439d4fec58239aa7",
+      "aderencia": 0.933,
+      "regioes": []
+    },
+    {
+      "arquivo": "ios-meta-nutricional-remover-large-escuro-nativo.png",
+      "decisao": "DEC-752",
+      "tela": "MetaNutricional",
+      "estado": "remover",
+      "tamanho": "large",
+      "tema": "escuro",
+      "prototipo_hash": "439d4fec58239aa7",
+      "aderencia": 0.9422,
+      "regioes": []
+    },
+    {
+      "arquivo": "ios-meta-nutricional-remover-large-nativo.png",
+      "decisao": "DEC-752",
+      "tela": "MetaNutricional",
+      "estado": "remover",
+      "tamanho": "large",
+      "tema": "claro",
+      "prototipo_hash": "439d4fec58239aa7",
+      "aderencia": 0.916,
+      "regioes": []
+    },
+    {
+      "arquivo": "ios-meta-nutricional-remover-medium-escuro-nativo.png",
+      "decisao": "DEC-752",
+      "tela": "MetaNutricional",
+      "estado": "remover",
+      "tamanho": "medium",
+      "tema": "escuro",
+      "prototipo_hash": "439d4fec58239aa7",
+      "aderencia": 0.9388,
+      "regioes": []
+    },
+    {
+      "arquivo": "ios-meta-nutricional-remover-medium-nativo.png",
+      "decisao": "DEC-752",
+      "tela": "MetaNutricional",
+      "estado": "remover",
+      "tamanho": "medium",
+      "tema": "claro",
+      "prototipo_hash": "439d4fec58239aa7",
+      "aderencia": 0.9214,
+      "regioes": []
+    },
+    {
+      "arquivo": "ios-meta-nutricional-ver-compact-escuro-nativo.png",
+      "decisao": "DEC-752",
+      "tela": "MetaNutricional",
+      "estado": "ver",
+      "tamanho": "compact",
+      "tema": "escuro",
+      "prototipo_hash": "439d4fec58239aa7",
+      "aderencia": 0.9095,
+      "regioes": [
+        {
+          "tipo": "tom diferente",
+          "area": 0.0219,
+          "x": 0.062,
+          "y": 0.934,
+          "w": 0.882,
+          "h": 0.047
+        }
+      ]
+    },
+    {
+      "arquivo": "ios-meta-nutricional-ver-compact-nativo.png",
+      "decisao": "DEC-752",
+      "tela": "MetaNutricional",
+      "estado": "ver",
+      "tamanho": "compact",
+      "tema": "claro",
+      "prototipo_hash": "439d4fec58239aa7",
+      "aderencia": 0.8897,
+      "regioes": [
+        {
+          "tipo": "faltando",
+          "area": 0.0268,
+          "x": 0.062,
+          "y": 0.962,
+          "w": 0.923,
+          "h": 0.038
+        }
+      ]
+    },
+    {
+      "arquivo": "ios-meta-nutricional-ver-expanded-escuro-nativo.png",
+      "decisao": "DEC-752",
+      "tela": "MetaNutricional",
+      "estado": "ver",
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "prototipo_hash": "439d4fec58239aa7",
+      "aderencia": 0.8777,
+      "regioes": [
+        {
+          "tipo": "tom diferente",
+          "area": 0.0458,
+          "x": 0.477,
+          "y": 0.667,
+          "w": 0.43,
+          "h": 0.135
+        }
+      ]
+    },
+    {
+      "arquivo": "ios-meta-nutricional-ver-expanded-nativo.png",
+      "decisao": "DEC-752",
+      "tela": "MetaNutricional",
+      "estado": "ver",
+      "tamanho": "expanded",
+      "tema": "claro",
+      "prototipo_hash": "439d4fec58239aa7",
+      "aderencia": 0.849,
+      "regioes": [
+        {
+          "tipo": "faltando",
+          "area": 0.0331,
+          "x": 0.484,
+          "y": 0.703,
+          "w": 0.414,
+          "h": 0.094
+        }
+      ]
+    },
+    {
+      "arquivo": "ios-meta-nutricional-ver-large-escuro-nativo.png",
+      "decisao": "DEC-752",
+      "tela": "MetaNutricional",
+      "estado": "ver",
+      "tamanho": "large",
+      "tema": "escuro",
+      "prototipo_hash": "439d4fec58239aa7",
+      "aderencia": 0.8869,
+      "regioes": [
+        {
+          "tipo": "tom diferente",
+          "area": 0.0278,
+          "x": 0.567,
+          "y": 0.569,
+          "w": 0.306,
+          "h": 0.116
+        }
+      ]
+    },
+    {
+      "arquivo": "ios-meta-nutricional-ver-large-nativo.png",
+      "decisao": "DEC-752",
+      "tela": "MetaNutricional",
+      "estado": "ver",
+      "tamanho": "large",
+      "tema": "claro",
+      "prototipo_hash": "439d4fec58239aa7",
+      "aderencia": 0.8554,
+      "regioes": []
+    },
+    {
+      "arquivo": "ios-meta-nutricional-ver-medium-escuro-nativo.png",
+      "decisao": "DEC-752",
+      "tela": "MetaNutricional",
+      "estado": "ver",
+      "tamanho": "medium",
+      "tema": "escuro",
+      "prototipo_hash": "439d4fec58239aa7",
+      "aderencia": 0.9145,
+      "regioes": [
+        {
+          "tipo": "tom diferente",
+          "area": 0.035,
+          "x": 0.166,
+          "y": 0.917,
+          "w": 0.795,
+          "h": 0.067
+        }
+      ]
+    },
+    {
+      "arquivo": "ios-meta-nutricional-ver-medium-nativo.png",
+      "decisao": "DEC-752",
+      "tela": "MetaNutricional",
+      "estado": "ver",
+      "tamanho": "medium",
+      "tema": "claro",
+      "prototipo_hash": "439d4fec58239aa7",
+      "aderencia": 0.8958,
+      "regioes": [
+        {
+          "tipo": "tom diferente",
+          "area": 0.0322,
+          "x": 0.142,
+          "y": 0.945,
+          "w": 0.831,
+          "h": 0.048
+        }
+      ]
     }
   ],
   "telas_por_plataforma": [],
