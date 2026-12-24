@@ -1,8 +1,8 @@
 {
   "modulo": "02-alimentacao",
   "titulo": "02-alimentacao",
-  "gerado_em": "2026-12-24T17:31:19",
-  "sha": "2b3d1898e",
+  "gerado_em": "2026-12-24T17:32:43",
+  "sha": "50ec99f66",
   "rfs": [
     {
       "id": "RF-ALI-ALIMENTO-001",
@@ -11764,16 +11764,12 @@
           "evidencia": "branch `claude/project-thread-2eoqjc` (PR do alimento composto): o `QRY-GetFood` ganhou a composição; command-side e query-side do `servico-alimentacao`, módulos `foods` e `menu` do web-app, capturas do web refeitas"
         }
       ],
-      "a_revalidar": [
-        "app-android"
-      ],
+      "a_revalidar": null,
       "base_adiada": {},
       "adiamentos": [],
       "criterios_adiados": {},
       "erros_registro": [],
-      "avisos_registro": [
-        "a revalidar: Contrato `codigo/contratos/nutrition/queries/GetFood.v1.json` falta em and → critérios C01, C02, C03, C04, C05"
-      ],
+      "avisos_registro": [],
       "testes": {
         "servico-alimentacao": [
           {
@@ -12423,8 +12419,8 @@
         {
           "chave": "registro",
           "rotulo": "Registro de validação consistente (`validacao.py verificar`)",
-          "status": "aviso",
-          "detalhe": "a revalidar: Contrato `codigo/contratos/nutrition/queries/GetFood.v1.json` falta em and → critérios C01, C02, C03, C04, C05"
+          "status": "ok",
+          "detalhe": "sem erros"
         },
         {
           "chave": "criterios",
@@ -12441,8 +12437,8 @@
         {
           "chave": "base",
           "rotulo": "Base validada fechada e sem mudança depois (sem ⚠ revalidar)",
-          "status": "falha",
-          "detalhe": "a revalidar: Contrato `codigo/contratos/nutrition/queries/GetFood.v1.json` falta em and"
+          "status": "ok",
+          "detalhe": "fechada"
         },
         {
           "chave": "execucao",
@@ -57241,8 +57237,8 @@
       },
       "registro": {
         "rotulo": "Registro de validação consistente (`validacao.py verificar`)",
-        "ok": 80,
-        "aviso": 1,
+        "ok": 81,
+        "aviso": 0,
         "falha": 5,
         "na": 0,
         "adiado": 0
@@ -57265,9 +57261,9 @@
       },
       "base": {
         "rotulo": "Base validada fechada e sem mudança depois (sem ⚠ revalidar)",
-        "ok": 8,
+        "ok": 9,
         "aviso": 72,
-        "falha": 1,
+        "falha": 0,
         "na": 5,
         "adiado": 0
       },
@@ -151584,7 +151580,7 @@
       "id": "02/catalogo-de-alimentos",
       "completos": 0,
       "total": 19,
-      "faltam": 1446
+      "faltam": 1443
     },
     {
       "id": "02/catalogo-de-receitas",
