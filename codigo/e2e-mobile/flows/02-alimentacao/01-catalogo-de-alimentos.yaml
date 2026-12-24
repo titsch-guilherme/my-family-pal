@@ -191,13 +191,13 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Catálogo base"
     timeout: 15000
+- runFlow: ../../subflows/fechar-teclado.yaml
 - assertVisible:
     text: "Iogurte, natural, desnatado"
     below: "Da família.*"
 - assertVisible:
     text: "Iogurte, grego, natural, desnatado"
     below: "Catálogo base"
-- runFlow: ../../subflows/fechar-teclado.yaml
 - takeScreenshot: and-e2e-02-01-familia-antes-do-base
 
 # Sem sódio informado, o detalhe não mostra sódio; e uma medida nova aparece no alimento (ALIMENTO-013 C02,
