@@ -18,6 +18,8 @@
 .admin-timeline > * { max-width: 100%; margin-block: 0; }
 .admin-timeline > .mfp-field, .admin-timeline > .mfp-data-table__wrap { width: 100%; }
 .admin-timeline__list { display: flex; flex-direction: column; gap: var(--mfp-space-2); padding-left: 18px; }
+.admin-member__note { margin: 4px 0 12px; }
+.admin-hidden { display: inline-flex; align-items: center; gap: 6px; padding: 2px 8px; border-radius: var(--mfp-radius-sm); background: var(--mfp-bg-subtle); color: var(--mfp-text-secondary); font: 500 13px/1.4 var(--mfp-font-sans); }
 @media (max-width: 1199px) {
   .admin-record { grid-template-columns: minmax(0, 1fr); }
 }

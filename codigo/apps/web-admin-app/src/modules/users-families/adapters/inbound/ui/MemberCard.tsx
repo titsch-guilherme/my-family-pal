@@ -4,14 +4,16 @@ import { Link } from 'react-router';
 import { useUsersFamiliesDependencies } from '../../../di/users-families-dependencies.tsx';
 import { useUsersFamiliesHost } from '../../../di/users-families-host.tsx';
 import type { FamilyMember } from '../../../domain/records.ts';
+import type { Reason } from '../../../domain/reason.ts';
 import { clockTime } from './dates.ts';
+import { MemberDataTable } from './MemberDataTable.tsx';
 import { recordPath } from './paths.ts';
 import { ReasonDialog } from './ReasonDialog.tsx';
 import { t } from './texts.ts';
 import { useReveal } from './use-reveal.ts';
 
-/** The chosen member, and the reveal of their sensitive data (RF-BKO-VISAO-005). The data come with RF-BKO-VISAO-004. */
-export function MemberCard({ familyId, member }: { readonly familyId: string; readonly member: FamilyMember }) {
+/** The chosen member: what they have in each module (RF-BKO-VISAO-004), and the reveal of their sensitive data (-005). */
+export function MemberCard({ familyId, member, reason }: { readonly familyId: string; readonly member: FamilyMember; readonly reason: Reason }) {
   const { readOnly } = useUsersFamiliesHost();
   const { reasons } = useUsersFamiliesDependencies();
   const { until, reveal, busy, failed, reset, hide } = useReveal({ familyId, memberId: member.id });
@@ -27,7 +29,12 @@ export function MemberCard({ familyId, member }: { readonly familyId: string; re
         <h2 className="mfp-card__title">{t.opsFamily.memberData(member.name)}</h2>
         {dependent ? <Badge tone="info">{t.opsFamily.dependentData}</Badge> : null}
       </div>
-      {dependent && !member.account ? <p className="mfp-text-body-sm mfp-text-secondary">{t.opsFamily.dependentDataNote}</p> : null}
+      {member.pending ? null : (
+        <>
+          {!dependent || !member.account ? <p className="mfp-text-body-sm mfp-text-secondary admin-member__note">{dependent ? t.opsFamily.dependentDataNote : t.opsFamily.memberDataNote}</p> : null}
+          <MemberDataTable target={{ familyId, memberId: member.id }} reason={reason} until={until} />
+        </>
+      )}
       <div className="mfp-card__actions">
         {/* An invited person has no data yet. */}
         {readOnly || member.pending ? null : until ? (

@@ -109,7 +109,7 @@
             <div class="mfp-data-table__wrap"><table class="mfp-data-table mfp-data-table--compact">
               <thead><tr><th scope="col">Módulo</th><th scope="col">Dado</th><th scope="col">Valor</th></tr></thead>
               <tbody>
-                <sc-for list="{{dados}}" as="d"><tr><td>{{d.mod}}</td><td>{{d.k}}</td><td><sc-if value="{{d.oculto}}"><span class="bko-hidden"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 3l18 18M10.6 6.1A9.7 9.7 0 0 1 12 6c5 0 9 6 9 6a17 17 0 0 1-3.2 3.7M6.6 6.6C4.3 8.1 3 12 3 12s4 6 9 6c1.6 0 3-.4 4.3-1.1"></path></svg> Oculto</span></sc-if><sc-if value="{{d.visivel}}">{{d.v}}</sc-if></td></tr></sc-for>
+                <sc-for list="{{dados}}" as="d"><tr><td>{{d.mod}}</td><td>{{d.k}}</td><td><sc-if value="{{d.oculto}}"><span class="bko-hidden"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 3l18 18M10.6 6.1A9.7 9.7 0 0 1 12 6c5 0 9 6 9 6a17 17 0 0 1-3.2 3.7M6.6 6.6C4.3 8.1 3 12 3 12s4 6 9 6c1.6 0 3-.4 4.3-1.1"></path></svg> Dado de saúde escondido</span></sc-if><sc-if value="{{d.visivel}}">{{d.v}}</sc-if></td></tr></sc-for>
               </tbody>
             </table></div>
             <div class="mfp-card__actions">
@@ -255,14 +255,21 @@ class Component extends DCLogic {
     const selId = lia ? 'lia' : 'marina';
     const members = M.map(([id, nome, sub, p, sit, badge, ultimo]) => ({ nome, sub, papel: p, sit, badge, ultimo, acao: '', sel: String(id === selId), pick: go(id === 'lia' ? 'dependente' : 'membro') }));
     const rev = s.revelado;
-    const D = lia ? [
-      ['Alimentação', 'Cardápio da semana', '7 de 7 dias montados', false], ['Alimentação', 'Restrições', 'Sem lactose', true], ['Alimentação', 'Meta diária de energia', '1.600 kcal', true],
-      ['Saúde', 'Treinos', 'Natação · 2 por semana', true], ['Saúde', 'Objetivo', 'Sem objetivo', true]
-    ] : [
-      ['Alimentação', 'Cardápio da semana', '6 de 7 dias montados', false], ['Alimentação', 'Receitas da família', '14 receitas', false], ['Alimentação', 'Meta diária de proteína', '110 g', true],
-      ['Alimentação', 'Restrições', 'Nenhuma', true], ['Alimentação', 'Diário de hoje', '3 registros · 1.240 kcal', true],
-      ['Saúde', 'Plano de treino', 'Força A/B · 3 por semana', true], ['Saúde', 'Objetivo', 'Correr 10 km até março', true], ['Saúde', 'Última medida', '64,2 kg em 10/12', true]
+    const familia = [
+      ['Alimentação', 'Cardápio da semana', '6 de 7 dias montados · Aprovado', false], ['Alimentação', 'Cardápios anteriores', '2', false],
+      ['Alimentação', 'Receitas da família', '14 receitas', false], ['Alimentação', 'Alimentos próprios', '9', false]
     ];
+    const D = familia.concat(lia ? [
+      ['Alimentação', 'Meta diária de energia', '1.600 kcal', true], ['Alimentação', 'Meta diária de proteína', 'Sem meta', true],
+      ['Alimentação', 'Restrições', 'Intolerância à lactose', true], ['Alimentação', 'Diário de hoje', '2 registros · 620 kcal', true],
+      ['Saúde', 'Plano de treino', 'Natação · 2 por semana', true], ['Saúde', 'Treinos', '1', true], ['Saúde', 'Treinos feitos em 30 dias', '8 · mais recente em 11/12/2026', true],
+      ['Saúde', 'Objetivo', 'Sem objetivo', true], ['Saúde', 'Última medida', '—', true], ['Saúde', 'Avaliações corporais', '0', true]
+    ] : [
+      ['Alimentação', 'Meta diária de energia', '1.800 kcal', true], ['Alimentação', 'Meta diária de proteína', '110 g', true],
+      ['Alimentação', 'Restrições', 'Nenhuma', true], ['Alimentação', 'Diário de hoje', '3 registros · 1.240 kcal', true],
+      ['Saúde', 'Plano de treino', 'Força A/B · 3 por semana', true], ['Saúde', 'Treinos', '2', true], ['Saúde', 'Treinos feitos em 30 dias', '9 · mais recente em 12/12/2026', true],
+      ['Saúde', 'Objetivo', 'Correr 10 km até março', true], ['Saúde', 'Última medida', 'Peso: 64,2 kg em 10/12/2026', true], ['Saúde', 'Avaliações corporais', '1 · mais recente em 10/12/2026', true]
+    ]);
     const dados = D.map(([mod, k, val, sens]) => ({ mod, k, v: val, oculto: sens && !rev, visivel: !sens || rev }));
     const comExc = s.comExcecao;
     const tipo = st.tipo || 'tudo';

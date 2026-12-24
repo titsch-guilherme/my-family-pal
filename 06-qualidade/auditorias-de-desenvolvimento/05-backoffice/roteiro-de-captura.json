@@ -561,8 +561,6 @@
         ".mfp-nav-rail__item[href*=\"Trilha\"]",
         ".bko-head > .bko-row",
         ".bko-col:first-child > .bko-row",
-        ".bko-col:first-child > .mfp-card > .mfp-data-table__wrap",
-        ".bko-col:first-child > .mfp-card > .mfp-text-body-sm",
         ".bko-col:nth-child(2) > .mfp-card:nth-child(2)"
       ]
     },
@@ -635,8 +633,6 @@
         ".mfp-nav-rail__item[href*=\"Trilha\"]",
         ".bko-head > .bko-row",
         ".bko-col:first-child > .bko-row",
-        ".bko-col:first-child > .mfp-card > .mfp-data-table__wrap",
-        ".bko-col:first-child > .mfp-card > .mfp-text-body-sm",
         ".bko-col:nth-child(2) > .mfp-card:nth-child(2)"
       ]
     },
@@ -659,12 +655,57 @@
         "web"
       ],
       "web": {
-        "rota": "families/fam_7Q2K?state=membro",
+        "rota": "families/users/usr_M4R1",
+        "fuso": "America/Sao_Paulo",
+        "passos": [
+          {
+            "preencher": {
+              "campo": "Motivo",
+              "valor": "Caso 4821"
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Abrir ficha",
+              "ultimo": true,
+              "exato": true
+            }
+          },
+          {
+            "esperar": "Sessões ativas"
+          },
+          {
+            "clicar": {
+              "texto": "Família de Guilherme",
+              "ultimo": true,
+              "exato": true
+            }
+          },
+          {
+            "esperar": "Membros (5)"
+          },
+          {
+            "esperar": "Alimentos próprios"
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "topo": "tudo"
+          }
+        ],
         "tamanhos": [
           "expanded",
           "large"
         ]
-      }
+      },
+      "prototipo_ocultar": [
+        ".mfp-nav-rail__item[href*=\"Lotes\"]",
+        ".mfp-nav-rail__item[href*=\"Trilha\"]",
+        ".bko-head > .bko-row",
+        ".bko-col:first-child > .bko-row",
+        ".bko-col:nth-child(2) > .mfp-card:nth-child(2)"
+      ]
     },
     {
       "id": "bko-ficha-familia-revelar",
@@ -737,8 +778,6 @@
         ".mfp-nav-rail__item[href*=\"Trilha\"]",
         ".bko-head > .bko-row",
         ".bko-col:first-child > .bko-row",
-        ".bko-col:first-child > .mfp-card > .mfp-data-table__wrap",
-        ".bko-col:first-child > .mfp-card > .mfp-text-body-sm",
         ".bko-col:nth-child(2) > .mfp-card:nth-child(2)"
       ]
     },
@@ -755,12 +794,74 @@
         "web"
       ],
       "web": {
-        "rota": "families/fam_7Q2K?state=revelado",
+        "rota": "families/users/usr_M4R1",
+        "fuso": "America/Sao_Paulo",
+        "passos": [
+          {
+            "preencher": {
+              "campo": "Motivo",
+              "valor": "Caso 4821"
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Abrir ficha",
+              "ultimo": true,
+              "exato": true
+            }
+          },
+          {
+            "esperar": "Sessões ativas"
+          },
+          {
+            "clicar": {
+              "texto": "Família de Guilherme",
+              "ultimo": true,
+              "exato": true
+            }
+          },
+          {
+            "esperar": "Membros (5)"
+          },
+          {
+            "clicar": {
+              "texto": "Revelar dados sensíveis",
+              "ultimo": true,
+              "exato": true
+            }
+          },
+          {
+            "esperar": "Revelar por 30 min"
+          },
+          {
+            "clicar": {
+              "texto": "Revelar por 30 min",
+              "ultimo": true,
+              "exato": true
+            }
+          },
+          {
+            "esperar": "Peso: 64,2 kg em 10/12/2026"
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "topo": "tudo"
+          }
+        ],
         "tamanhos": [
           "expanded",
           "large"
         ]
-      }
+      },
+      "prototipo_ocultar": [
+        ".mfp-nav-rail__item[href*=\"Lotes\"]",
+        ".mfp-nav-rail__item[href*=\"Trilha\"]",
+        ".bko-head > .bko-row",
+        ".bko-col:first-child > .bko-row",
+        ".bko-col:nth-child(2) > .mfp-card:nth-child(2)"
+      ]
     },
     {
       "id": "bko-ficha-familia-dependente",
@@ -779,12 +880,67 @@
         "web"
       ],
       "web": {
-        "rota": "families/fam_7Q2K?state=dependente",
+        "rota": "families/users/usr_M4R1",
+        "fuso": "America/Sao_Paulo",
+        "passos": [
+          {
+            "preencher": {
+              "campo": "Motivo",
+              "valor": "Caso 4821"
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Abrir ficha",
+              "ultimo": true,
+              "exato": true
+            }
+          },
+          {
+            "esperar": "Sessões ativas"
+          },
+          {
+            "clicar": {
+              "texto": "Família de Guilherme",
+              "ultimo": true,
+              "exato": true
+            }
+          },
+          {
+            "esperar": "Membros (5)"
+          },
+          {
+            "clicar": {
+              "texto": "Lia",
+              "ultimo": true,
+              "exato": true
+            }
+          },
+          {
+            "esperar": "Dados de Lia"
+          },
+          {
+            "esperar": "Alimentos próprios"
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "topo": "tudo"
+          }
+        ],
         "tamanhos": [
           "expanded",
           "large"
         ]
-      }
+      },
+      "prototipo_ocultar": [
+        ".mfp-nav-rail__item[href*=\"Lotes\"]",
+        ".mfp-nav-rail__item[href*=\"Trilha\"]",
+        ".bko-head > .bko-row",
+        ".bko-col:first-child > .bko-row",
+        ".bko-col:nth-child(2) > .mfp-card:nth-child(2)"
+      ]
     },
     {
       "id": "bko-ficha-familia-bloquear-familia",

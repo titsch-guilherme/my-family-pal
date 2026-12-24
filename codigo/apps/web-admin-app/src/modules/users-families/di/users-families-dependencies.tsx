@@ -2,10 +2,12 @@
 import { useHttpClient } from '@mfp/web-networking/react';
 import { createContext, useContext, useMemo, type ReactNode } from 'react';
 import { createHttpAccountDirectory } from '../adapters/outbound/http-account-directory.ts';
+import { createHttpMemberData } from '../adapters/outbound/http-member-data.ts';
 import { createHttpRecordDirectory } from '../adapters/outbound/http-record-directory.ts';
 import { createHttpSensitiveData } from '../adapters/outbound/http-sensitive-data.ts';
 import { createHttpTimeline } from '../adapters/outbound/http-timeline.ts';
 import type { AccountDirectory } from '../domain/account-search.ts';
+import type { MemberData } from '../domain/member-data.ts';
 import { createReasonBook, type ReasonBook } from '../domain/reason.ts';
 import type { RecordDirectory } from '../domain/records.ts';
 import { createRevealBook, type RevealBook, type SensitiveData } from '../domain/reveal.ts';
@@ -19,6 +21,7 @@ export interface UsersFamiliesDependencies {
   readonly sensitiveData: SensitiveData;
   readonly reveals: RevealBook;
   readonly timeline: Timeline;
+  readonly memberData: MemberData;
 }
 
 const Context = createContext<UsersFamiliesDependencies | null>(null);
@@ -34,6 +37,7 @@ export function UsersFamiliesDependenciesProvider(props: { readonly children?: R
       sensitiveData: local ? local.sensitiveData() : createHttpSensitiveData(http),
       reveals: createRevealBook(() => Date.now()),
       timeline: local ? local.timeline() : createHttpTimeline(http),
+      memberData: local ? local.memberData() : createHttpMemberData(http),
     }),
     [local, http],
   );

@@ -43,7 +43,7 @@ async function openSearch(answer: (search: Search) => unknown, roles: Parameters
 
 const page = (items: readonly unknown[], nextCursor: string | null = null) => ({ items, nextCursor });
 const search = (term: string) => userEvent.type(screen.getByRole('searchbox'), `${term}{Enter}`);
-const rows = async () => within(await screen.findByRole('table')).getAllByRole('row').slice(1).map((row) => within(row).getAllByRole('cell').map((cell) => cell.textContent));
+const rows = async (name?: RegExp) => within(await screen.findByRole('table', name ? { name } : {})).getAllByRole('row').slice(1).map((row) => within(row).getAllByRole('cell').map((cell) => cell.textContent));
 
 beforeEach(() => void (document.documentElement.lang = 'pt-BR'));
 afterEach(cleanup);
@@ -165,8 +165,35 @@ const FAMILY_RECORD = {
   ],
 };
 
+const hidden = { hidden: true, reveal: { command: 'CMD-AdminRevealSensitiveData', memberId: 'mar' } };
+const items = (values: Record<string, unknown>) => Object.entries(values).map(([key, value]) => ({ key, value }));
+const FAMILY_DATA = { weeklyMenu: { weekStart: '2026-12-21', status: 'approved', plannedDays: 6, days: 7, previousWeeks: 2 }, recipes: { count: 14 }, familyFoods: { count: 9 } };
+/** What each service answers before the reveal, and after it. */
+const memberData = (service: string, open = false) =>
+  service === 'nutrition'
+    ? {
+        module: 'nutrition',
+        items: items({
+          ...FAMILY_DATA,
+          macroTargets: open ? { kcal: 1800, proteinG: null, carbsG: 200, fatG: 60 } : hidden,
+          dietaryRestrictions: open ? { diet: 'vegetarian', restrictions: ['lactose-intolerance'], excludedAllergens: ['milk', 'egg'] } : hidden,
+          foodDiaryToday: open ? { date: '2026-12-24', entries: 3, kcal: 1240 } : hidden,
+        }),
+      }
+    : {
+        module: 'health',
+        items: items({
+          workoutPlan: open ? { name: 'Força A/B', model: 'weekly', workouts: 3 } : hidden,
+          workouts: open ? { count: 2 } : hidden,
+          recentSessions: open ? { days: 30, count: 9, lastDate: '2026-12-12' } : hidden,
+          goals: open ? [{ title: null, measureId: 'body-weight', performanceName: null, targetValue: 60, unit: 'kg', percentComplete: 10 }] : hidden,
+          lastProgress: open ? { measureId: 'body-weight', performanceName: null, value: 64.2, unit: 'kg', date: '2026-12-10' } : hidden,
+          bodyAssessments: open ? { count: 1, lastDate: '2026-12-10' } : hidden,
+        }),
+      };
+
 /** Opens a record; `records` lists what was asked to the API, with the reason. */
-async function openRecord(path: string, over: { readonly user?: object; readonly family?: object; readonly roles?: Parameters<typeof operator>[0]; readonly command?: (init?: RequestInit) => Response; readonly timeline?: (params: URLSearchParams) => object | Response } = {}) {
+async function openRecord(path: string, over: { readonly user?: object; readonly family?: object; readonly roles?: Parameters<typeof operator>[0]; readonly command?: (init?: RequestInit) => Response; readonly timeline?: (params: URLSearchParams) => object | Response; readonly data?: (service: string, reason: unknown) => object | Response } = {}) {
   const records: { readonly name: string; readonly id: string | null; readonly reason: unknown }[] = [];
   const { requests } = await open(path, (address, init) => {
     const url = new URL(address, 'http://localhost');
@@ -174,6 +201,11 @@ async function openRecord(path: string, over: { readonly user?: object; readonly
     if (over.command && name === 'AdminRevealSensitiveData') return over.command(init);
     if (name === 'AdminGetFamilyTimeline') {
       const answer = over.timeline?.(url.searchParams) ?? page([]);
+      return answer instanceof Response ? answer : Response.json(answer);
+    }
+    if (name === 'AdminGetMemberData') {
+      const service = url.pathname.split('/')[2] ?? '';
+      const answer = over.data?.(service, decode(new Headers(init?.headers).get('x-mfp-admin-params')).reason) ?? memberData(service);
       return answer instanceof Response ? answer : Response.json(answer);
     }
     if (name !== 'AdminGetUser' && name !== 'AdminGetFamily') return operator(over.roles ?? ['support']);
@@ -269,7 +301,7 @@ describe('Ficha da família', () => {
     await giveReason();
     await screen.findByRole('heading', { level: 1, name: 'Família de Guilherme' });
     expect(screen.getByText('Família · fam_7Q2K · criada em 02/12/2026')).toBeTruthy();
-    expect(await rows()).toEqual([
+    expect(await rows(/Membros/)).toEqual([
       ['Guilhermeguilherme@exemplo.com', 'Administrador', 'Ativo', '—'],
       ['Marinamarina@exemplo.com', 'Membro', 'Ativo', '—'],
       ['Pedroconvite enviado em 12/12/2026', 'Convidado', 'Pendente', '—'],
@@ -311,7 +343,7 @@ describe('Ficha da família', () => {
     await openRecord('/families/fam_7Q2K', { family: { hasActiveAdmin: false, members: [member('gui', 'Guilherme', { role: 'admin', accountStatus: 'blocked' })] } });
     await giveReason();
     expect(await screen.findByText('Família sem administrador ativo')).toBeTruthy();
-    expect((await rows())[0]).toEqual(['Guilhermeguilherme@exemplo.com', 'Administrador', 'Bloqueado', '—']);
+    expect((await rows(/Membros/))[0]).toEqual(['Guilhermeguilherme@exemplo.com', 'Administrador', 'Bloqueado', '—']);
   });
 
   it('shows a blocked family, and what the operator who only reads may do', async () => {
@@ -322,14 +354,91 @@ describe('Ficha da família', () => {
   });
 });
 
+/** The data of the chosen member: value of each row, by module and name. */
+const dataOf = (name: string) => {
+  const card = within(screen.getByRole('heading', { level: 2, name: `Dados de ${name}` }).closest('section')!);
+  const cells = card.getAllByRole('row').slice(1).map((row) => within(row).getAllByRole('cell').map((cell) => cell.textContent));
+  return Object.fromEntries(cells.map(([module, label, value]) => [`${module}: ${label}`, value]));
+};
+const HIDDEN = 'Dado de saúde escondido';
+
+describe('Dados do membro', () => {
+  const openMarina = async (over: Parameters<typeof openRecord>[1] = {}) => {
+    const opened = await openRecord('/families/fam_7Q2K', over);
+    await giveReason();
+    await userEvent.click(await screen.findByRole('button', { name: 'Marina' }));
+    return opened;
+  };
+
+  it('[RF-BKO-VISAO-004] C01 shows the menu of the week with its state, the recipes and the foods of the family', async () => {
+    const reasons: unknown[] = [];
+    const { requests } = await openMarina({ data: (service, reason) => (reasons.push(reason), memberData(service)) });
+    await waitFor(() =>
+      expect(dataOf('Marina')).toMatchObject({
+        'Alimentação: Cardápio da semana': '6 de 7 dias montados · Aprovado',
+        'Alimentação: Cardápios anteriores': '2',
+        'Alimentação: Receitas da família': '14 receitas',
+        'Alimentação: Alimentos próprios': '9',
+      }),
+    );
+    expect(reasons.at(-1)).toEqual({ category: 'support', text: 'caso 4821' });
+    expect(requests.join(' ')).not.toContain('4821');
+    await expectAccessible();
+  });
+
+  it('[RF-BKO-VISAO-004] C01 says when there is no menu, and tells a draft from an approved one', async () => {
+    const answer = (menu: object) => () => ({ items: items({ ...FAMILY_DATA, weeklyMenu: { ...FAMILY_DATA.weeklyMenu, ...menu }, recipes: { count: 1 } }) });
+    await openMarina({ data: answer({ status: 'draft', plannedDays: 2 }) });
+    await waitFor(() => expect(dataOf('Marina')).toMatchObject({ 'Alimentação: Cardápio da semana': '2 de 7 dias montados · Rascunho', 'Alimentação: Receitas da família': '1 receita' }));
+    cleanup();
+    await openMarina({ data: answer({ status: null }) });
+    await waitFor(() => expect(dataOf('Marina')['Alimentação: Cardápio da semana']).toBe('Sem cardápio nesta semana'));
+  });
+
+  it('[RF-BKO-VISAO-004] C02 hides the targets, the restrictions and the diary, with the button to reveal them', async () => {
+    await openMarina();
+    const data = dataOf('Marina');
+    for (const name of ['Meta diária de energia', 'Meta diária de proteína', 'Restrições', 'Diário de hoje']) expect(data[`Alimentação: ${name}`]).toBe(HIDDEN);
+    expect(screen.getByRole('button', { name: 'Revelar dados sensíveis' })).toBeTruthy();
+  });
+
+  it('[RF-BKO-VISAO-004] C03 hides the plan, the goals and the progress, and asks the health service for nothing', async () => {
+    const { requests } = await openMarina();
+    const data = dataOf('Marina');
+    for (const name of ['Plano de treino', 'Objetivo', 'Última medida', 'Avaliações corporais']) expect(data[`Saúde: ${name}`]).toBe(HIDDEN);
+    expect(requests.filter((r) => r.includes('/health/'))).toEqual([]);
+  });
+
+  it('[RF-BKO-VISAO-004] C04 has no field to change anything', async () => {
+    await openMarina();
+    const card = within(screen.getByRole('heading', { level: 2, name: 'Dados de Marina' }).closest('section')!);
+    for (const role of ['textbox', 'combobox', 'checkbox', 'spinbutton']) expect(card.queryAllByRole(role)).toEqual([]);
+  });
+
+  it('[RF-BKO-VISAO-004] C05 shows no conversation with the assistant', async () => {
+    await openMarina();
+    expect(Object.keys(dataOf('Marina')).join(' ')).not.toMatch(/conversa|assistente|mensage/i);
+  });
+
+  it('offers to try again when a service fails', async () => {
+    let failing = true;
+    await openMarina({ data: (service) => (failing ? problem(400, 'any') : memberData(service)) });
+    const alert = (await screen.findAllByRole('alert')).at(-1)!;
+    failing = false;
+    await userEvent.click(within(alert).getByRole('button', { name: 'Tentar de novo' }));
+    await waitFor(() => expect(dataOf('Marina')['Alimentação: Alimentos próprios']).toBe('9'));
+  });
+});
+
 describe('Revelar dados sensíveis', () => {
   const button = () => screen.queryByRole('button', { name: 'Revelar dados sensíveis' });
 
   /** Opens the record with a member chosen; `answer` is what the API says to each command. */
-  async function openMember(name: string, answer: (body: Record<string, unknown>) => Response, roles?: Parameters<typeof operator>[0]) {
+  async function openMember(name: string, answer: (body: Record<string, unknown>) => Response, roles?: Parameters<typeof operator>[0], data?: (service: string) => object) {
     const commands: { readonly body: Record<string, unknown>; readonly key: string | null }[] = [];
     await openRecord('/families/fam_7Q2K', {
       ...(roles ? { roles } : {}),
+      ...(data ? { data } : {}),
       command: (init) => {
         const body = JSON.parse(String(init?.body)) as Record<string, unknown>;
         commands.push({ body, key: new Headers(init?.headers).get('idempotency-key') });
@@ -362,6 +471,43 @@ describe('Revelar dados sensíveis', () => {
     expect(commands[1]?.key).toBe('conf-1');
     await userEvent.click(screen.getByRole('button', { name: 'Esconder agora' }));
     expect(button()).toBeTruthy();
+  });
+
+  it('[RF-BKO-VISAO-005] C01 shows the data as soon as each service knows of the reveal', async () => {
+    const reads: Record<string, number> = {};
+    // The first answer after the reveal is still hidden: the event has not arrived.
+    let revealedAt = Infinity;
+    const data = (service: string) => {
+      if (Date.now() < revealedAt) return memberData(service);
+      reads[service] = (reads[service] ?? 0) + 1;
+      return memberData(service, reads[service] > 1);
+    };
+    await openMember(
+      'Marina',
+      (body) => {
+        if (!body.dryRun) revealedAt = Date.now();
+        return granted(Date.now() + 30 * 60_000)(body);
+      },
+      undefined,
+      data,
+    );
+    await reveal();
+    expect(await screen.findByText('Buscando os dados revelados…')).toBeTruthy();
+    await waitFor(() => expect(screen.queryByText('Buscando os dados revelados…')).toBeNull(), { timeout: 4_000 });
+    expect(dataOf('Marina')).toMatchObject({
+      'Alimentação: Meta diária de energia': '1.800 kcal',
+      'Alimentação: Meta diária de proteína': 'Sem meta',
+      'Alimentação: Restrições': 'Vegetariana, Intolerância à lactose, Ovo',
+      'Alimentação: Diário de hoje': '3 registros · 1.240 kcal',
+      'Saúde: Plano de treino': 'Força A/B · 3 por semana',
+      'Saúde: Treinos': '2',
+      'Saúde: Treinos feitos em 30 dias': '9 · mais recente em 12/12/2026',
+      'Saúde: Objetivo': 'Peso: 60 kg',
+      'Saúde: Última medida': 'Peso: 64,2 kg em 10/12/2026',
+      'Saúde: Avaliações corporais': '1 · mais recente em 10/12/2026',
+    });
+    await userEvent.click(screen.getByRole('button', { name: 'Esconder agora' }));
+    expect(dataOf('Marina')['Saúde: Objetivo']).toBe(HIDDEN);
   });
 
   it('[RF-BKO-VISAO-005] C02 asks for the reason and says that the data are of a dependent', async () => {

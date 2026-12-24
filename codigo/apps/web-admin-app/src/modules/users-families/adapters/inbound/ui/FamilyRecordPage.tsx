@@ -95,7 +95,7 @@ function Record({ family, reason }: { readonly family: FamilyRecord; readonly re
               </tbody>
             </table>
           </div>
-          {selected ? <MemberCard key={selected.id} familyId={family.id} member={selected} /> : null}
+          {selected ? <MemberCard key={selected.id} familyId={family.id} member={selected} reason={reason} /> : null}
         </div>
         <div className="admin-record__column">
           <Card titleAs="h2" title={t.opsSearch.family}>
@@ -113,8 +113,9 @@ function Record({ family, reason }: { readonly family: FamilyRecord; readonly re
           </Card>
           {assistantCard?.({
             familyId: family.id,
-            name: family.name,
-            members: members.map((m) => ({ memberId: m.id, name: m.name, userId: m.account?.userId ?? null, dependent: m.role === 'dependent' })),
+            familyName: family.name,
+            reason: { category: reason.kind, text: reason.text },
+            members: members.map((m) => ({ memberId: m.id, displayName: m.name, userId: m.account?.userId ?? null, kind: m.role === 'dependent' ? ('dependent' as const) : ('adult' as const) })),
           })}
           <Card titleAs="h2" title={t.opsFamily.timeline}>
             <TimelineList owner={{ familyId: family.id }} reason={reason} nameOf={(id) => members.find((m) => m.id === id)?.name} />
