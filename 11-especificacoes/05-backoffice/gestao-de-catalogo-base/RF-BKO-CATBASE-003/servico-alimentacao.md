@@ -7,7 +7,7 @@ rf: RF-BKO-CATBASE-003
 componente: servico-alimentacao
 deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/gestao-de-catalogo-base/historias-de-usuario, 10-revisoes-de-requisitos/05-backoffice]
 afeta: [servico-alimentacao]
-base: 502d9fa755ba212e
+base: b0c526d572a2061e
 atualizado: 2026-12-24
 ---
 
@@ -92,8 +92,8 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-BKO-CATBASE-006` | `dfe8a861a32f7106` |
 | RN | `RN-BKO-CATBASE-008` | `66c869de93df35f9` |
 | Contrato | `codigo/contratos/nutrition/admin/commands/AdminApplyCatalogBatch.v1.json` | `8416fb086688a9ef` |
-| Contrato | `codigo/contratos/nutrition/admin/queries/AdminGetCatalogBatch.v1.json` | `b29195bc9a8247ef` |
-| Contrato | `codigo/contratos/nutrition/admin/queries/AdminListCatalogBatches.v1.json` | `3f6ac48be7563191` |
+| Contrato | `codigo/contratos/nutrition/admin/queries/AdminGetCatalogBatch.v1.json` | `b18c4d70286e0880` |
+| Contrato | `codigo/contratos/nutrition/admin/queries/AdminListCatalogBatches.v1.json` | `d605a1e46ad0ba4b` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -108,3 +108,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 |---|---|---|
 | 2026-12-23 | criada | gerada a partir do RF aprovado |
 | 2026-12-24 | base alterada | Contrato `codigo/contratos/nutrition/admin/queries/AdminGetCatalogBatch.v1.json` (be8e6b1d→b29195bc); Contrato `codigo/contratos/nutrition/admin/queries/AdminListCatalogBatches.v1.json` (539ff11a→3f6ac48b) |
+| 2026-12-24 | base alterada | Contrato `codigo/contratos/nutrition/admin/queries/AdminGetCatalogBatch.v1.json` (b29195bc→b18c4d70); Contrato `codigo/contratos/nutrition/admin/queries/AdminListCatalogBatches.v1.json` (3f6ac48b→d605a1e4) |

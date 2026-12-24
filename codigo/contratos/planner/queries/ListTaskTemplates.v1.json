@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://my-family-pal.com/contracts/planner/queries/ListTaskTemplates.v1.json",
   "title": "ListTaskTemplates",
-  "description": "Modelos da caixa de tarefas, em ordem alfabética.",
+  "description": "Modelos da caixa de tarefas, do mais novo para o mais antigo.",
   "x-contract": {
     "id": "QRY-ListTaskTemplates",
     "service": "planner",
@@ -16,7 +16,7 @@
     "exposed": true,
     "tool": "list_task_templates",
     "confirmation": "none",
-    "description": "Modelos da caixa de tarefas, em ordem alfabética."
+    "description": "Modelos da caixa de tarefas, do mais novo para o mais antigo."
   },
   "type": "object",
   "properties": {

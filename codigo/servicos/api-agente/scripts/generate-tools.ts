@@ -59,6 +59,7 @@ const COMMANDS = new Set([
   'RenewInvite',
   'RevokeInvite',
   'SetDietaryRestrictions',
+  'SetExerciseVideo',
   'SetFavoriteItem',
   'SetFoodAllergens',
   'SetMemberMacroTargets',
@@ -434,7 +435,7 @@ const proposalOf = (service: string, contract: CommandContract) => {
     operation: contract.title,
     description,
     adultsOnly: adultsOnly(contract['x-contract'].authorization),
-    systemParams: ['familyId'],
+    systemParams: Object.keys(contract.properties).filter((name) => name === 'familyId' || name === 'locale'),
     ...(isOfSomeone ? { defaultsToSelf: true } : {}),
     inputSchema: { type: 'object', additionalProperties: false, properties: { ...properties, ...(isOfSomeone ? { memberId: { ...properties.memberId, description: 'Target member. Leave out for the person of the chat.' } } : {}) }, required },
   };

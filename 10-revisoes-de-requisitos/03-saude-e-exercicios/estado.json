@@ -995,7 +995,7 @@
       "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "ab4aadcddc9dd541",
+      "hash": "ba7ab227d7143ba1",
       "rfs_hash": {
         "RF-APP-NAV-007": null,
         "RF-SAU-EXECUCAO-001": "61a8b4ba9670e32f",
@@ -1129,6 +1129,22 @@
           "feedback": "correção mecânica (DEC-054: as duas mudanças já foram aprovadas, na r28 (unidades) e na correção DIV-235 (DEC-646); o merge só as junta); DIV-345"
         },
         {
+          "rodada": "2026-12-19-r28",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-1020: o responsável aprovou os três pontos com o antes e depois em 2026-12-23",
+          "divergencias": [
+            "DIV-521",
+            "DIV-522",
+            "DIV-523"
+          ],
+          "hash": "9cfb3dd50d43c3d8",
+          "hash_anterior": "287139c174acd9d6",
+          "feedback": "correção mecânica (DEC-1020: o responsável aprovou os três pontos com o antes e depois em 2026-12-23); DIV-521, DIV-522, DIV-523"
+        },
+        {
           "rodada": "2026-12-24-r35",
           "data": "2026-12-24",
           "revisor": "Guilherme",
@@ -1149,6 +1165,20 @@
           "hash": "ab4aadcddc9dd541",
           "hash_anterior": "940c530cc8097638",
           "feedback": "correção mecânica (DEC-054: vale a decisão do responsável já registrada (DEC-1320 a DEC-1325)); DIV-1320"
+        },
+        {
+          "rodada": "2026-12-24-r35",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: o merge junta mudanças já aprovadas, a correção da DIV-523 e a r35 do 03",
+          "divergencias": [
+            "DIV-523"
+          ],
+          "hash": "ba7ab227d7143ba1",
+          "hash_anterior": "ab4aadcddc9dd541",
+          "feedback": "correção mecânica (DEC-054: o merge junta mudanças já aprovadas, a correção da DIV-523 e a r35 do 03); DIV-523"
         }
       ]
     },
@@ -1222,12 +1252,43 @@
           "hash": "caf2074fbc05d718"
         },
         {
+          "rodada": "2026-12-19-r28",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-1020: o responsável aprovou os três pontos com o antes e depois em 2026-12-23",
+          "divergencias": [
+            "DIV-521",
+            "DIV-522",
+            "DIV-523"
+          ],
+          "hash": "e75713c9686d8384",
+          "hash_anterior": "caf2074fbc05d718",
+          "feedback": "correção mecânica (DEC-1020: o responsável aprovou os três pontos com o antes e depois em 2026-12-23); DIV-521, DIV-522, DIV-523"
+        },
+        {
           "rodada": "2026-12-24-r36",
           "data": "2026-12-24",
           "revisor": "Guilherme",
           "decisao": "aprovado",
           "feedback": "",
           "hash": "17ff394d07a8379a"
+        },
+        {
+          "rodada": "2026-12-24-r36",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: o merge junta mudanças já aprovadas, a DEC-1020 (DIV-521 e DIV-522) e a r36 do 03",
+          "divergencias": [
+            "DIV-521",
+            "DIV-522"
+          ],
+          "hash": "3cdc9d509be9fcc2",
+          "hash_anterior": "17ff394d07a8379a",
+          "feedback": "correção mecânica (DEC-054: o merge junta mudanças já aprovadas, a DEC-1020 (DIV-521 e DIV-522) e a r36 do 03); DIV-521, DIV-522"
         }
       ],
       "decisao": "aprovado",
@@ -1235,8 +1296,9 @@
       "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "17ff394d07a8379a",
+      "hash": "3cdc9d509be9fcc2",
       "rfs_hash": {
+        "RF-APP-NAV-007": null,
         "RF-SAU-EXECUCAO-007": "568d5bba3356e03d",
         "RF-SAU-EXECUCAO-008": "8bbd6bd8957ef621",
         "RF-SAU-EXECUCAO-009": "0633e34cc9a1627b",
@@ -4399,6 +4461,76 @@
           "hash": "839c51d96968c563",
           "hash_anterior": "80f676d0e4793890",
           "feedback": "correção mecânica (DEC-003: vale o RF aprovado); DIV-1420"
+        },
+        {
+          "rodada": "2026-12-24-r35",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-1254: textos do módulo 08 pré-aprovados pelo responsável",
+          "divergencias": [
+            "DIV-1249"
+          ],
+          "hash": "133cedd12110382c",
+          "hash_anterior": "80f676d0e4793890",
+          "feedback": "correção mecânica (DEC-1254: textos do módulo 08 pré-aprovados pelo responsável); DIV-1249"
+        },
+        {
+          "rodada": "2026-12-24-r35",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-1254: textos do módulo 08 pré-aprovados pelo responsável",
+          "divergencias": [
+            "DIV-1249"
+          ],
+          "hash": "6ade4a9903e42869",
+          "hash_anterior": "133cedd12110382c",
+          "feedback": "correção mecânica (DEC-1254: textos do módulo 08 pré-aprovados pelo responsável); DIV-1249"
+        },
+        {
+          "rodada": "2026-12-24-r35",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: o merge junta textos já aprovados, os do vídeo da família e os da main",
+          "divergencias": [
+            "DIV-537"
+          ],
+          "hash": "be7ac39f5a308ba0",
+          "hash_anterior": "6e73ab169902ecd6",
+          "feedback": "correção mecânica (DEC-054: o merge junta textos já aprovados, os do vídeo da família e os da main); DIV-537"
+        },
+        {
+          "rodada": "2026-12-24-r35",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: o merge junta textos já aprovados, os do vídeo da família e os da main",
+          "divergencias": [
+            "DIV-537"
+          ],
+          "hash": "b36074935adc84b4",
+          "hash_anterior": "7d48879203f5a0bc",
+          "feedback": "correção mecânica (DEC-054: o merge junta textos já aprovados, os do vídeo da família e os da main); DIV-537"
+        },
+        {
+          "rodada": "2026-12-24-r35",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-810: os textos novos da r31 do 03 entram no catálogo nos PRs de código de cada capacidade",
+          "divergencias": [
+            "DIV-537"
+          ],
+          "hash": "b7ba716a788946d4",
+          "hash_anterior": "a066e4f393581d70",
+          "feedback": "correção mecânica (DEC-810: os textos novos da r31 do 03 entram no catálogo nos PRs de código de cada capacidade); DIV-537"
         },
         {
           "rodada": "2026-12-24-r35",
