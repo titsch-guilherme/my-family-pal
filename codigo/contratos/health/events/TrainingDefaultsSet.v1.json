@@ -5,7 +5,6 @@
   "description": "Padrões de série do membro alterados. Schema do campo `data` do envelope.",
   "x-contract": {
     "id": "EVT-TrainingDefaultsSet",
-    "status": "proposed",
     "service": "health",
     "type": "mfp.health.TrainingDefaultsSet.v1",
     "envelope": "CloudEvents 1.0 (03-arquitetura/01-sistema/03-cqrs-e-eventos, seção 4)",
