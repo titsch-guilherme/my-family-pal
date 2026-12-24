@@ -39,20 +39,32 @@ test('[RF-ALI-CARDAPIO-013][RF-ALI-ALIMENTO-001] 11 família nova abre Alimenta�
   await test.step('Cardápio abre com o guia do primeiro cardápio, sem "Não foi possível carregar"', async () => {
     await dest(page, 'Cardápio').click();
     await expect(page).toHaveURL(/\/menu$/);
-    await expect(page.getByRole('region', { name: 'Prepare o primeiro cardápio' })).toBeVisible();
+    const guide = page.getByRole('region', { name: 'Prepare o primeiro cardápio' });
+    await expect(guide).toBeVisible();
+    // The four steps with their counts: a new family has one adult without a target and no recipes.
+    await expect(guide).toContainText('0 de 4 passos feitos');
+    const steps = guide.getByRole('listitem');
+    await expect(steps).toHaveCount(4);
+    await expect(steps.nth(0)).toContainText(/Meta de cada adulto.*0 de 1 adultos/s);
+    await expect(steps.nth(1)).toContainText(/Receitas de café da manhã.*0 de 2 receitas/s);
+    await expect(steps.nth(2)).toContainText(/Receitas de almoço e jantar.*0 de 3 receitas/s);
+    await expect(steps.nth(3)).toContainText(/Receitas de lanche.*0 de 2 receitas/s);
     await expect(loadError(page)).toHaveCount(0);
   });
 
-  await test.step('Alimentos abre com o catálogo base e busca nele', async () => {
+  await test.step('Alimentos abre vazio, sem "Não foi possível carregar", e a busca encontra o catálogo base', async () => {
     const searches = [];
     page.on('request', (r) => {
       if (r.url().includes('/queries/SearchFoods')) searches.push(new URL(r.url()).searchParams.get('familyId'));
     });
     await dest(page, 'Alimentos').click();
-    await expect(page.getByText('Catálogo base')).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'A família ainda não cadastrou alimentos' })).toBeVisible();
     await expect(loadError(page)).toHaveCount(0);
     await page.getByRole('searchbox', { name: 'Buscar alimento' }).fill('banana');
-    await expect(page.getByText('Catálogo base')).toBeVisible();
+    // Exact: the empty state above also says "catálogo base" in its text, before any search.
+    await expect(page.getByText('Catálogo base', { exact: true })).toBeVisible();
+    await expect(page.getByRole('main').getByRole('link', { name: /banana/i }).first()).toHaveAttribute('href', /\/foods\/usda-/);
+    await expect(loadError(page)).toHaveCount(0);
     expect(searches.length).toBeGreaterThan(0);
     expect(searches.every((familyId) => !!familyId)).toBe(true);
   });
