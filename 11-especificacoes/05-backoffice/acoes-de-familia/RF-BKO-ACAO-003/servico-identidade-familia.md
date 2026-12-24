@@ -1,6 +1,6 @@
 ---
 id: ESP-RF-BKO-ACAO-003-servico-identidade-familia
-status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: Implementar as ações de família no backoffice
 rf: RF-BKO-ACAO-003
@@ -92,3 +92,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-23 | criada | gerada a partir do RF aprovado |
 | 2026-12-24 | status a fazer → em implementação | Implementar as ações de família no backoffice |
 | 2026-12-24 | base alterada; status em implementação → a atualizar | Contrato `codigo/contratos/family/admin/commands/AdminEndUserSessions.v1.json` (16633e14→0275a15e) |
+| 2026-12-24 | status a atualizar → em implementação | Implementar as ações de família no backoffice |
