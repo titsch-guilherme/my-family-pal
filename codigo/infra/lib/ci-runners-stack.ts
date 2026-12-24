@@ -19,6 +19,14 @@ import { retainInProd } from './removal.ts';
 const IMAGE = '/aws/service/canonical/ubuntu/server/24.04/stable/current/amd64/hvm/ebs-gp3/ami-id';
 
 export class CiRunnersStack extends Stack {
+  /**
+   * Fixed here and not in the Vpc, which would still look the zones of the account up: the synth of the CI and of
+   * deploy-dev has no AWS credentials.
+   */
+  override get availabilityZones(): string[] {
+    return ['a', 'b', 'd'].map((zone) => `${this.region}${zone}`);
+  }
+
   constructor(scope: Construct, id: string, config: EnvConfig, runners: NonNullable<EnvConfig['ciRunners']>, props: StackProps) {
     super(scope, id, props);
     const name = `mfp-${config.name}-ci-runner`;
@@ -26,7 +34,7 @@ export class CiRunnersStack extends Stack {
     // Public subnets with no NAT gateway, which would cost more than the machines. Three zones give spot more room.
     const vpc = new ec2.Vpc(this, 'Network', {
       ipAddresses: ec2.IpAddresses.cidr('10.90.0.0/24'),
-      availabilityZones: ['a', 'b', 'd'].map((zone) => `${this.region}${zone}`),
+      maxAzs: 3,
       natGateways: 0,
       subnetConfiguration: [{ name: 'runners', subnetType: ec2.SubnetType.PUBLIC, cidrMask: 26 }],
       restrictDefaultSecurityGroup: false,

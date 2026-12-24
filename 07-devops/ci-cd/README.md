@@ -163,7 +163,7 @@ O GitHub roda no máximo 20 jobs ao mesmo tempo no repositório. Em 2026-12-24 h
 | Máquina | EC2 spot de 8 vCPUs (sob demanda se faltar spot), Ubuntu 24.04. Roda **um** job e é apagada: nenhum job vê o que outro deixou |
 | O que roda nela | Só o `verify` do `ci-app-android.yml`, que não usa segredo |
 | Ligar e desligar | Variável do repositório `MFP_ANDROID_RUNNER` com o valor `mfp-ci`. Sem a variável, o job volta aos runners do GitHub. Runbook em [`operacao` §3.4](../operacao/README.md#34-ligar-trocar-o-token-ou-desligar-os-runners-próprios) |
-| Custo | US$ 0,16 a 0,27 por hora de máquina no spot de 2026-12-24, cerca de US$ 0,03 por job, dentro do orçamento de `dev` |
+| Custo | US$ 0,16 a 0,27 por hora de máquina no spot de 2026-12-24, US$ 0,03 a 0,06 por job de 12 min (com o boot). As duas máquinas ocupadas sem parar custam US$ 8 a 13 por dia, acima do orçamento de `dev` (US$ 20 por mês), e nada no código limita o gasto: ligar nos picos de fila e acompanhar o custo |
 
 **O repositório é público, e um job roda o código do PR.** Por isso: PR de fork vai sempre para os runners do GitHub, e a máquina recusa, antes do primeiro passo, um job de fork que peça o rótulo dela; a rede é separada e não aceita conexão de fora; a máquina não tem role da AWS; o usuário do job não tem `sudo` nem lê os metadados da instância. Workflow com segredo ou com OIDC não vai para esses runners sem uma decisão nova.
 

@@ -77,7 +77,8 @@ describe('boot script', () => {
 
 describe('stack', () => {
   const config: EnvConfig = { ...dev, account: '111111111111' };
-  const template = Template.fromStack(new CiRunnersStack(new App(), 'mfp-dev-ci-runners', config, dev.ciRunners!, { env: { account: config.account, region: config.region } }));
+  const app = new App();
+  const template = Template.fromStack(new CiRunnersStack(app, 'mfp-dev-ci-runners', config, dev.ciRunners!, { env: { account: config.account, region: config.region } }));
   const statements = Object.values(template.findResources('AWS::IAM::Policy')).flatMap(
     (policy) => policy['Properties'].PolicyDocument.Statement as { Action: string | string[]; Condition?: object }[],
   );
@@ -85,6 +86,12 @@ describe('stack', () => {
   it('keeps at most two machines and one launch at a time', () => {
     template.hasResourceProperties('AWS::Lambda::Function', { Environment: { Variables: { MAX_RUNNERS: '2' } } });
     template.hasResourceProperties('AWS::Events::Rule', { ScheduleExpression: 'rate(1 minute)' });
+  });
+
+  it('needs no lookup in the account, because the CI synthesizes without credentials', () => {
+    expect(app.synth().manifest.missing ?? []).toEqual([]);
+    const zones = Object.values(template.findResources('AWS::EC2::Subnet')).map((subnet) => subnet['Properties'].AvailabilityZone);
+    expect(zones).toEqual(['us-east-1a', 'us-east-1b', 'us-east-1d']);
   });
 
   it('lets nothing in, and out only to the web', () => {
