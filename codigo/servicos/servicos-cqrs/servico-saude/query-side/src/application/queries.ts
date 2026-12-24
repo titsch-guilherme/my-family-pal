@@ -7,7 +7,7 @@ import { actingMember, assertAccess } from '../domain/access.ts';
 import type { Equipment, Locale, MuscleGroup } from '../domain/catalogs.ts';
 import { datesOf, sessionsOn, todayWorkout, trainingDay, type MemberTraining } from '../domain/home.ts';
 import { addDays, daysBetween, localNow } from '../domain/local-date.ts';
-import { statusChangedAtOf, type CustomExercise, type DocKind, type DirectoryMember, type FamilyDirectory, type ProgressEntry, type Session, type SessionExercise, type Workout } from '../domain/model.ts';
+import { APP_TRAINING_DEFAULTS, statusChangedAtOf, type CustomExercise, type DocKind, type DirectoryMember, type FamilyDirectory, type ProgressEntry, type Session, type SessionExercise, type Workout } from '../domain/model.ts';
 import {
   assessmentSummary,
   byAssessmentRecency,
@@ -620,6 +620,14 @@ const handlersOf = (deps: QueryDeps) => {
         restingEnergyKcal: profile?.restingEnergyKcal ?? null,
         updatedAt: profile?.updatedAt ?? null,
       };
+    },
+
+    // --- padrões de série --------------------------------------------------------------------------------------
+    /** What a new exercise gets in the member's workouts (RN-SAU-TREINO-019): theirs, or the app's when never set. */
+    getTrainingDefaults: async ({ actor }: Caller, q: { familyId: string; memberId: string }) => {
+      await reader(deps, actor, q.familyId, q.memberId);
+      const { sets, reps, durationSeconds, restSeconds, updatedAt } = (await read.get(q.familyId, 'TRAININGDEFAULTS', q.memberId)) ?? { ...APP_TRAINING_DEFAULTS, updatedAt: null };
+      return { sets, reps, durationSeconds, restSeconds, updatedAt };
     },
   };
 };

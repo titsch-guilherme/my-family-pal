@@ -5,7 +5,6 @@
   "description": "Padrões de série do membro. Sem preferência salva, devolve os do app: 3 séries de 12 repetições, 60 s por tempo e 90 s de descanso (RN-SAU-TREINO-015, DEC-645).",
   "x-contract": {
     "id": "QRY-GetTrainingDefaults",
-    "status": "proposed",
     "service": "health",
     "route": "GET /api/health/v1/queries/GetTrainingDefaults",
     "authorization": "self; outro adulto da família (RN-SAU-TREINO-002, sem delegação); guardian (dependente); dependent com conta (o próprio)",

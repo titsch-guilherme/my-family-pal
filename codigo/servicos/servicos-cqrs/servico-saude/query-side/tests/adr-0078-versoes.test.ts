@@ -5,7 +5,7 @@
 import { describe, expect, it } from 'vitest';
 import { READ_SCOPES } from '../src/application/queries.ts';
 import type { DocKind } from '../src/domain/model.ts';
-import { FAMILY, PEOPLE, assessment, customExercise, entry, goal, healthProfile, makeHarness, plan, session, sessionExercise, sets, workout } from './helpers.ts';
+import { FAMILY, PEOPLE, assessment, customExercise, entry, goal, healthProfile, makeHarness, plan, session, sessionExercise, sets, trainingDefaults, workout } from './helpers.ts';
 
 const DONE = '2026-12-07T10:00:00.000Z';
 
@@ -79,6 +79,7 @@ describe('ADR-0078 minVersion e versions nas consultas da saúde (DEC-900)', () 
       assessment('A1', 'guilherme', '2026-12-07', ['E1']),
       goal('G1', 'guilherme'),
       healthProfile('guilherme'),
+      trainingDefaults('guilherme'),
     );
     const read: DocKind[] = [];
     const { get, list } = h.read;
@@ -100,6 +101,7 @@ describe('ADR-0078 minVersion e versions nas consultas da saúde (DEC-900)', () 
       getProgressHistory: { memberId: 'guilherme', measureId: 'body-weight' },
       listBodyAssessments: { memberId: 'guilherme' },
       getHealthProfile: { memberId: 'guilherme' },
+      getTrainingDefaults: { memberId: 'guilherme' },
       getHomeHealthSummary: { date: '2026-12-08', from: '2026-12-07' },
     };
     for (const [name, scope] of Object.entries(READ_SCOPES) as Array<[keyof typeof READ_SCOPES, (typeof READ_SCOPES)[keyof typeof READ_SCOPES]]>) {

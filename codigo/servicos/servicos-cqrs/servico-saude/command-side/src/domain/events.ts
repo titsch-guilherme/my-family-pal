@@ -116,6 +116,7 @@ export interface EventDataMap {
     readonly activityLevel: string | null;
     readonly restingEnergyKcal: number | null;
   };
+  readonly TrainingDefaultsSet: { readonly memberId: string; readonly updatedBy: string };
 }
 
 export type EventName = keyof EventDataMap;

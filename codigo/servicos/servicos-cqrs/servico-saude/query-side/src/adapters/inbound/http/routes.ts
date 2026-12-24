@@ -6,6 +6,7 @@ import GetGoal from '@mfp/contracts/health/queries/GetGoal.v1.json' with { type:
 import GetHealthProfile from '@mfp/contracts/health/queries/GetHealthProfile.v1.json' with { type: 'json' };
 import GetHomeHealthSummary from '@mfp/contracts/health/queries/GetHomeHealthSummary.v1.json' with { type: 'json' };
 import GetProgressHistory from '@mfp/contracts/health/queries/GetProgressHistory.v1.json' with { type: 'json' };
+import GetTrainingDefaults from '@mfp/contracts/health/queries/GetTrainingDefaults.v1.json' with { type: 'json' };
 import GetWorkout from '@mfp/contracts/health/queries/GetWorkout.v1.json' with { type: 'json' };
 import GetWorkoutPlan from '@mfp/contracts/health/queries/GetWorkoutPlan.v1.json' with { type: 'json' };
 import GetWorkoutSessionSummary from '@mfp/contracts/health/queries/GetWorkoutSessionSummary.v1.json' with { type: 'json' };
@@ -49,6 +50,7 @@ export const registerQueryRoutes = (app: ServiceApp, handlers: QueryHandlers): v
     ['GetProgressHistory', GetProgressHistory, handlers.getProgressHistory],
     ['ListBodyAssessments', ListBodyAssessments, handlers.listBodyAssessments],
     ['GetHealthProfile', GetHealthProfile, handlers.getHealthProfile],
+    ['GetTrainingDefaults', GetTrainingDefaults, handlers.getTrainingDefaults],
     ['GetHomeHealthSummary', GetHomeHealthSummary, handlers.getHomeHealthSummary],
   ];
   for (const [name, contract, handle] of routes) {

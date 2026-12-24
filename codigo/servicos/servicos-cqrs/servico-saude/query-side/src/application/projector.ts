@@ -55,6 +55,8 @@ const touched = (name: string, data: Data): { refs: Ref[]; memberKinds: DocKind[
       return { refs: ids('ENTRY', str(data, 'entryId')), memberKinds: ['ASSESSMENT'] };
     case 'HealthProfileUpdated':
       return { refs: ids('PROFILE', str(data, 'memberId')), memberKinds: [] };
+    case 'TrainingDefaultsSet':
+      return { refs: ids('TRAININGDEFAULTS', str(data, 'memberId')), memberKinds: [] };
     case 'BodyAssessmentRecorded':
     case 'BodyAssessmentDeleted':
       return {
