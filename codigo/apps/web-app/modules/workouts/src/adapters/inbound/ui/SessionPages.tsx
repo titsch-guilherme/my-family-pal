@@ -323,7 +323,7 @@ function ActiveSessionView({ household, member, session, setSession, open, onSta
   const proto = useProtoState();
   const navigate = useNavigate();
   const snackbar = useSnackbar();
-  const { latest, show, run, settled } = useSessionChanges(member.memberId, session, setSession);
+  const { latest, show, run, keep, settled } = useSessionChanges(member.memberId, session, setSession);
   const [overlay, setOverlay] = useState<Overlay>(() => initialOverlay(proto));
   const [drafts, setDrafts] = useState<Record<string, string>>({});
   const [editing, setEditing] = useState<number | null>(null);
@@ -509,7 +509,7 @@ function ActiveSessionView({ household, member, session, setSession, open, onSta
   const mode = ex ? timerModeOf(ex) : null;
   const { reading, announcement } = useSetClock({ session, started, now: uc.now, device, onFinished: (timer, seconds, at) => doLog(timer.exercise, timer.set, { durationSeconds: seconds }, at) });
   const timing = reading?.timer.exercise === index ? reading : null;
-  const changeClock = (edit: (s: ActiveSession) => ActiveSession) => void run(edit, latest.current.pausedAt ? uc.change : uc.keep);
+  const changeClock = (edit: (s: ActiveSession) => ActiveSession) => void (latest.current.pausedAt ? change(edit) : keep(edit));
   const startClock = () => {
     const other = otherTimer(latest.current, index);
     if (other) {

@@ -130,6 +130,27 @@ describe('RF-SAU-EXECUCAO-016 Marcar a série por tempo com cronômetro ou conta
     await timer('Prancha, Série 1 de 3, 0:17');
   });
 
+  it('[RF-SAU-EXECUCAO-016] C08 a série que o serviço recusou vai com o relógio iniciado depois dela', async () => {
+    let refuse = () => {};
+    const fake = await open('/workouts/session?state=contagem', {
+      edit: (f) => {
+        const s = sessionOf(f);
+        f.state.session.sessions.set(s.memberId, { ...s, exercises: s.exercises.map((e) => ({ ...e, restSeconds: 0 })) });
+        const session = f.session as { -readonly [K in keyof typeof f.session]: (typeof f.session)[K] };
+        session.logSet = () => new Promise((_, reject) => (refuse = () => reject(new TypeError('offline'))));
+      },
+    });
+    await heading('Prancha');
+    type('Tempo da série 1', '45');
+    await click('Registrar série 1');
+    await click('Iniciar contagem');
+    await timer('Prancha, Prepare-se, 5');
+    refuse();
+    // Only a draft reaches the service; the clock alone would stay on the device.
+    await waitFor(() => expect(fake.state.session.drafts.at(-1)?.exercises[PLANK]!.sets[0]).toMatchObject({ durationSeconds: 45, completedAt: expect.any(String) }));
+    await timer('Prancha, Prepare-se, 5');
+  });
+
   it('[RF-SAU-EXECUCAO-016] C08 Cancelar sem registrar', async () => {
     const fake = await open('/workouts/session?state=contagemCorrendo');
     await timer('Prancha, Série 1 de 3, 0:18');

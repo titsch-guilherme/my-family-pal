@@ -72,6 +72,8 @@ export function useSessionChanges(memberId: string, session: ActiveSession, setS
   const confirmed = useRef(session);
   const count = useRef(0);
   const failed = useRef(0);
+  /** A change the service refused is still on the screen, for the next one to bring. */
+  const unsent = useRef(false);
   const [sending, setSending] = useState(false);
   const show = (s: ActiveSession) => {
     latest.current = s;
@@ -86,9 +88,11 @@ export function useSessionChanges(memberId: string, session: ActiveSession, setS
       try {
         const saved = await save({ ...shown, revision: confirmed.current.revision });
         confirmed.current = saved;
+        unsent.current = false;
         if (!uc.hasEnded(shown)) show({ ...latest.current, revision: saved.revision });
       } catch {
         failed.current = n;
+        unsent.current = n !== count.current;
         if (uc.hasEnded(shown)) return;
         if (n === count.current) show(confirmed.current);
         snackbar({ text: t.common.loadError, tone: 'error' });
@@ -97,6 +101,11 @@ export function useSessionChanges(memberId: string, session: ActiveSession, setS
       }
     });
   };
+  /**
+   * A change of the device state alone (the clock of a set) does not go to the service, unless a change before it did not
+   * get there: then it goes as a draft and brings that one, or the screen would show as done a set the service never got.
+   */
+  const keep = (edit: (s: ActiveSession) => ActiveSession): Promise<void> => run(edit, (s) => (unsent.current ? uc.change(s) : uc.keep(s)));
   /** Waits for the changes made so far: false when another one came meanwhile or the last one did not get there. */
   const settled = async (): Promise<boolean> => {
     const n = count.current;
@@ -104,7 +113,7 @@ export function useSessionChanges(memberId: string, session: ActiveSession, setS
     await uc.inOrder(memberId, async () => undefined);
     return n === count.current && (failed.current === before || failed.current !== n);
   };
-  return { latest, show, run, settled, sending };
+  return { latest, show, run, keep, settled, sending };
 }
 
 /** The viewer leads the session of a dependent they are responsible for (RF-SAU-EXECUCAO-010). */
