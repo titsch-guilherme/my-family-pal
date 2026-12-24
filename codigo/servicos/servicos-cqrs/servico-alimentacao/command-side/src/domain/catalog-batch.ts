@@ -252,8 +252,23 @@ const invalidLine = (line: number, input: Partial<BatchLine>, errors: ReadonlyAr
   changes: [],
 });
 
-/** A line that does not have the shape of the contract. */
-export const malformedLine = (line: number, content: Partial<BatchLine>, errors: ReadonlyArray<LineError>): PreviewedLine => invalidLine(line, content, errors);
+const OPERATIONS: ReadonlyArray<unknown> = ['create', 'update', 'deactivate', 'reactivate', 'verify'] satisfies BatchOperation[];
+const textOf = (value: unknown, shape: RegExp): string | null => (typeof value === 'string' && shape.test(value) ? value : null);
+
+/** A line that does not have the shape of the contract: of what it brought, only what the contract of the preview can show. */
+export const malformedLine = (line: number, content: unknown, errors: ReadonlyArray<LineError>): PreviewedLine => {
+  const { op, baseFoodId, barcode, fields } = (content ?? {}) as Readonly<Record<string, unknown>>;
+  return {
+    line,
+    op: OPERATIONS.includes(op) ? (op as BatchOperation) : null,
+    baseFoodId: textOf(baseFoodId, /^.{1,64}$/s),
+    barcode: textOf(barcode, /^\d{8,14}$/),
+    name: textOf((fields as { readonly name?: unknown } | null | undefined)?.name, /^.{1,200}$/s),
+    result: 'invalid',
+    errors,
+    changes: [],
+  };
+};
 
 const revisionOf = (line: BatchLine, stored: StoredBaseItem, nextId: () => string): ItemRevision | undefined => {
   switch (line.op) {

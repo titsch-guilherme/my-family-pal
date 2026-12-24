@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://my-family-pal.com/contracts/nutrition/queries/ListRecentAndFavoriteItems.v1.json",
   "title": "ListRecentAndFavoriteItems",
-  "description": "Recentes (até 20, últimos 30 dias, com a última quantidade) e favoritos do membro, para a busca do diário.",
+  "description": "Recentes do membro (até 20, últimos 30 dias, com a última quantidade) e favoritos da família, para a busca do diário.",
   "x-contract": {
     "id": "QRY-ListRecentAndFavoriteItems",
     "service": "nutrition",
@@ -17,7 +17,7 @@
     "exposed": false,
     "tool": null,
     "confirmation": "none",
-    "description": "Recentes (até 20, últimos 30 dias, com a última quantidade) e favoritos do membro, para a busca do diário."
+    "description": "Recentes do membro (até 20, últimos 30 dias, com a última quantidade) e favoritos da família, para a busca do diário."
   },
   "type": "object",
   "properties": {

@@ -1,6 +1,7 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { SLICE } from '../src/application/catalog-batch-worker.ts';
 import { UNDO_TTL_MS } from '../src/domain/catalog-batch.ts';
+import { ConcurrentUpdateError } from '../src/ports/write-store.ts';
 import { JUICE, REASON, YOGURT, makeManagement } from './management-helpers.ts';
 
 const NEW_ITEM = { op: 'create', origin: 'team', barcode: '7890000000017', fields: { name: 'Tofu firme', state: 'solid', values: { kcal: 76, proteinG: 8, carbsG: 1.9, fatG: 4.8 } } };
@@ -131,6 +132,20 @@ describe('RF-BKO-CATBASE-002: enviar um lote e ver a prévia', () => {
     expect(duplicate).toMatchObject({ result: 'invalid', errors: [{ code: 'duplicate-barcode', field: 'barcode' }] });
   });
 
+  it('numera as linhas como a planilha, também depois de uma linha em branco', async () => {
+    const { upload, linesOf } = makeBatches();
+    const lines = await linesOf(await upload(csv('op,baseFoodId', `verify,${YOGURT}`, '', ',', `verify,${JUICE}`, '')));
+    expect(lines.map(({ line }) => line)).toEqual([2, 5]);
+  });
+
+  it('uma linha fora do contrato é relatada sem levar adiante o que ela trouxe de errado', async () => {
+    const { upload, linesOf, batches } = makeBatches();
+    const lines = [{ op: 'apagar', baseFoodId: { a: 1 }, barcode: 789, fields: { name: 12 } }, { op: 'update', baseFoodId: YOGURT, fields: null }, 'texto'];
+    const batchId = await upload(new TextEncoder().encode(lines.map((line) => JSON.stringify(line)).join('\n')), 'application/x-ndjson');
+    expect(batches.batches.get(batchId)).toMatchObject({ state: 'preview-ready', operations: ['update'], counts: { invalid: 3 } });
+    expect((await linesOf(batchId)).map(({ op, baseFoodId, barcode, name }) => [op, baseFoodId, barcode, name])).toEqual([[null, null, null, null], ['update', YOGURT, null, null], [null, null, null, null]]);
+  });
+
   it('só curador e administrador enviam, com motivo e com uma origem das linhas; o envio precisa ter chegado', async () => {
     const { command, trail } = makeBatches();
     const lines = [{ op: 'verify', baseFoodId: YOGURT }];
@@ -201,6 +216,19 @@ describe('RF-BKO-CATBASE-003: aplicar o lote e acompanhar', () => {
     await drain();
     expect(batches.batches.get(batchId)).toMatchObject({ state: 'applied', counts: { applied: SLICE + 5, skipped: 0 } });
     expect(catalog.history).toHaveLength(SLICE + 5);
+  });
+
+  it('um item que segue em disputa faz a fila tentar a fatia de novo, em vez de parar o lote', async () => {
+    const { submit, command, queue, worker, drain, batches, catalog } = makeBatches();
+    const batchId = await submit([{ op: 'deactivate', baseFoodId: YOGURT }]);
+    await command('caio', 'AdminApplyCatalogBatch', { batchId, reason: REASON });
+    const step = queue.steps.shift()!;
+    const write = vi.spyOn(catalog, 'write').mockRejectedValue(new ConcurrentUpdateError());
+    await expect(worker.run(step)).rejects.toThrow('in dispute');
+    write.mockRestore();
+    await worker.run(step);
+    await drain();
+    expect(batches.batches.get(batchId)).toMatchObject({ state: 'applied', counts: { applied: 1 } });
   });
 
   it('uma prévia que o serviço não consegue gerar aparece como recusada, não parada', async () => {

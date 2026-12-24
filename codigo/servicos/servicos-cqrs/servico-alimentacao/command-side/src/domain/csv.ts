@@ -1,6 +1,6 @@
 // CSV as spreadsheets write it (RFC 4180): quoted cells, `,` or `;` between them, with or without a BOM.
 
-/** @throws SyntaxError when a quoted cell is not closed. */
+/** Every row is there, the blank ones too, so a row keeps the number the spreadsheet shows. @throws SyntaxError when a quoted cell is not closed. */
 export function parseCsv(text: string): { readonly rows: string[][]; readonly delimiter: ',' | ';' } {
   const source = text.replace(/^\uFEFF/, '');
   const header = source.slice(0, /\r?\n/.exec(source)?.index);
@@ -15,8 +15,7 @@ export function parseCsv(text: string): { readonly rows: string[][]; readonly de
   };
   const endRow = () => {
     endCell();
-    // A blank line is not a row.
-    if (row.some((value) => value !== '')) rows.push(row);
+    rows.push(row);
     row = [];
   };
   for (let i = 0; i < source.length; i += 1) {

@@ -1424,14 +1424,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "25a9de562c8002b2"
+        },
+        {
+          "rodada": "2026-12-24-r16",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "722b7c1eb4c53434"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r01",
-      "data": "2026-12-13",
+      "rodada": "2026-12-24-r16",
+      "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "25a9de562c8002b2"
+      "hash": "722b7c1eb4c53434"
     },
     "RF:RF-BKO-USOIA-001": {
       "tipo": "RF",
@@ -2021,6 +2029,34 @@
           "hash": "1780f90a876e7051",
           "hash_anterior": "cfcb1d736d744ca9",
           "feedback": "correção mecânica (DEC-054: soma de conteúdos já aprovados); DIV-1532"
+        },
+        {
+          "rodada": "2026-12-24-r50",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: correção mecânica; os campos vêm da DEC-1403",
+          "divergencias": [
+            "DIV-1403"
+          ],
+          "hash": "42783bbbe5c9863a",
+          "hash_anterior": "cfcb1d736d744ca9",
+          "feedback": "correção mecânica (DEC-054: correção mecânica; os campos vêm da DEC-1403); DIV-1403"
+        },
+        {
+          "rodada": "2026-12-24-r50",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: correção mecânica; os campos vêm da DEC-1403",
+          "divergencias": [
+            "DIV-1403"
+          ],
+          "hash": "f0b47fa347cacf2a",
+          "hash_anterior": "1780f90a876e7051",
+          "feedback": "correção mecânica (DEC-054: correção mecânica; os campos vêm da DEC-1403); DIV-1403"
         }
       ],
       "decisao": "aprovado",
@@ -2028,7 +2064,7 @@
       "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "1780f90a876e7051"
+      "hash": "f0b47fa347cacf2a"
     },
     "ADR:ADR-0060": {
       "tipo": "ADR",
@@ -2424,14 +2460,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "2627b8d9ac1f6748"
+        },
+        {
+          "rodada": "2026-12-24-r16",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "126142d777f65deb"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r02",
-      "data": "2026-12-13",
+      "rodada": "2026-12-24-r16",
+      "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "2627b8d9ac1f6748",
+      "hash": "126142d777f65deb",
       "rfs_hash": {
         "RF-BKO-AUDIT-001": "a5bad85a6ce93253",
         "RF-BKO-AUDIT-002": "93faa268c589074a",
@@ -3660,14 +3704,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "7e023ce446936f63"
+        },
+        {
+          "rodada": "2026-12-24-r16",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "2d3143a7d8678b86"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r03",
-      "data": "2026-12-14",
+      "rodada": "2026-12-24-r16",
+      "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "7e023ce446936f63"
+      "hash": "2d3143a7d8678b86"
     },
     "CT:RF-BKO-AUDIT-003": {
       "tipo": "CT",
@@ -4975,6 +5027,168 @@
           "hash": "1b7579b2790f839c",
           "hash_anterior": "9a00f86fb17f1439",
           "feedback": "correção mecânica (DEC-054: o merge junta textos já aprovados, os do módulo 08 (DEC-1254) e os da main); DIV-1249"
+        },
+        {
+          "rodada": "2026-12-24-r50",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-810: os textos novos da r31 do 03 entram no catálogo nos PRs de código de cada capacidade",
+          "divergencias": [
+            "DIV-537"
+          ],
+          "hash": "b741de79a0f9e6c8",
+          "hash_anterior": "8c47db89eab8c56d",
+          "feedback": "correção mecânica (DEC-810: os textos novos da r31 do 03 entram no catálogo nos PRs de código de cada capacidade); DIV-537"
+        },
+        {
+          "rodada": "2026-12-24-r50",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: soma de conteúdos já aprovados",
+          "divergencias": [
+            "DIV-537"
+          ],
+          "hash": "b60a15f7363970b0",
+          "hash_anterior": "1b7579b2790f839c",
+          "feedback": "correção mecânica (DEC-054: soma de conteúdos já aprovados); DIV-537"
+        },
+        {
+          "rodada": "2026-12-24-r16",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "0a5eb25e04a20236"
+        },
+        {
+          "rodada": "2026-12-24-r40",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: correção mecânica sem mudança de conteúdo aprovado",
+          "divergencias": [
+            "DIV-1207"
+          ],
+          "hash": "0a95dfc19d97d891",
+          "hash_anterior": "ec6f8a0cb61075f7",
+          "feedback": "correção mecânica (DEC-054: correção mecânica sem mudança de conteúdo aprovado); DIV-1207"
+        },
+        {
+          "rodada": "2026-12-24-r40",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: correção mecânica sem mudança de conteúdo aprovado",
+          "divergencias": [
+            "DIV-1207"
+          ],
+          "hash": "98e13450132a6401",
+          "hash_anterior": "751d7439cf26e064",
+          "feedback": "correção mecânica (DEC-054: correção mecânica sem mudança de conteúdo aprovado); DIV-1207"
+        },
+        {
+          "rodada": "2026-12-24-r50",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: correção mecânica sem mudança de conteúdo aprovado",
+          "divergencias": [
+            "DIV-1207"
+          ],
+          "hash": "25b51c8b490edcee",
+          "hash_anterior": "ed6fb1056cd7735c",
+          "feedback": "correção mecânica (DEC-054: correção mecânica sem mudança de conteúdo aprovado); DIV-1207"
+        },
+        {
+          "rodada": "2026-12-24-r50",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: correção mecânica sem mudança de conteúdo aprovado",
+          "divergencias": [
+            "DIV-1207"
+          ],
+          "hash": "dd642710dc48937b",
+          "hash_anterior": "d6171d269a68a464",
+          "feedback": "correção mecânica (DEC-054: correção mecânica sem mudança de conteúdo aprovado); DIV-1207"
+        },
+        {
+          "rodada": "2026-12-24-r50",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: correção mecânica sem mudança de conteúdo aprovado",
+          "divergencias": [
+            "DIV-1207"
+          ],
+          "hash": "d787800479fc1a1a",
+          "hash_anterior": "1b7579b2790f839c",
+          "feedback": "correção mecânica (DEC-054: correção mecânica sem mudança de conteúdo aprovado); DIV-1207"
+        },
+        {
+          "rodada": "2026-12-24-r50",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: correção mecânica sem mudança de conteúdo aprovado",
+          "divergencias": [
+            "DIV-1207"
+          ],
+          "hash": "19cb035a1e1b78ed",
+          "hash_anterior": "b60a15f7363970b0",
+          "feedback": "correção mecânica (DEC-054: correção mecânica sem mudança de conteúdo aprovado); DIV-1207"
+        },
+        {
+          "rodada": "2026-12-24-r50",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: o merge junta duas versões aprovadas sem sobreposição",
+          "divergencias": [
+            "DIV-1344"
+          ],
+          "hash": "39437103125608fd",
+          "hash_anterior": "9a00f86fb17f1439",
+          "feedback": "correção mecânica (DEC-054: o merge junta duas versões aprovadas sem sobreposição); DIV-1344"
+        },
+        {
+          "rodada": "2026-12-24-r50",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: o merge junta duas versões aprovadas sem sobreposição",
+          "divergencias": [
+            "DIV-1344"
+          ],
+          "hash": "e7822b4ce04d9967",
+          "hash_anterior": "1b7579b2790f839c",
+          "feedback": "correção mecânica (DEC-054: o merge junta duas versões aprovadas sem sobreposição); DIV-1344"
+        },
+        {
+          "rodada": "2026-12-24-r50",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: o merge junta duas versões aprovadas sem sobreposição",
+          "divergencias": [
+            "DIV-1344"
+          ],
+          "hash": "f4b992bfadb3f997",
+          "hash_anterior": "19cb035a1e1b78ed",
+          "feedback": "correção mecânica (DEC-054: o merge junta duas versões aprovadas sem sobreposição); DIV-1344"
         }
       ],
       "decisao": "aprovado",
@@ -4982,7 +5196,7 @@
       "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "1b7579b2790f839c"
+      "hash": "f4b992bfadb3f997"
     },
     "CT:RF-BKO-MCPMEM-001": {
       "tipo": "CT",
@@ -5120,34 +5334,6 @@
     }
   },
   "rodadas": [
-    {
-      "rodada": "2026-12-13-r01",
-      "gerada_em": "2026-12-13T07:56:22",
-      "itens": 82,
-      "registrada_em": "2026-12-13T13:16:03",
-      "revisor": "Guilherme",
-      "aprovados": 82,
-      "rejeitados": 0,
-      "pendentes": 0,
-      "propagado": {
-        "em": "2026-12-13T13:16:03",
-        "confirmado_por": "Guilherme, mensagem 'aprovado' na thread do projeto (cmsg_01BhvHafZXCXoX3zaoHyXggySDEyfDrTwkKZ5gL1PnTezH), 2026-12-13 18:15 UTC"
-      }
-    },
-    {
-      "rodada": "2026-12-13-r01",
-      "gerada_em": "2026-12-13T07:56:35",
-      "itens": 81,
-      "registrada_em": "2026-12-13T13:16:03",
-      "revisor": "Guilherme",
-      "aprovados": 82,
-      "rejeitados": 0,
-      "pendentes": 0,
-      "propagado": {
-        "em": "2026-12-13T13:16:03",
-        "confirmado_por": "Guilherme, mensagem 'aprovado' na thread do projeto (cmsg_01BhvHafZXCXoX3zaoHyXggySDEyfDrTwkKZ5gL1PnTezH), 2026-12-13 18:15 UTC"
-      }
-    },
     {
       "rodada": "2026-12-13-r01",
       "gerada_em": "2026-12-13T09:03:25",
@@ -5352,6 +5538,20 @@
       "propagado": {
         "em": "2026-12-24T10:57:33",
         "confirmado_por": "Guilherme, thread Implementar o módulo do backoffice, 2026-12-24 10:56 UTC"
+      }
+    },
+    {
+      "rodada": "2026-12-24-r16",
+      "gerada_em": "2026-12-24T11:35:23",
+      "itens": 194,
+      "registrada_em": "2026-12-24T11:40:53",
+      "revisor": "Guilherme",
+      "aprovados": 4,
+      "rejeitados": 0,
+      "pendentes": 0,
+      "propagado": {
+        "em": "2026-12-24T11:40:53",
+        "confirmado_por": "Guilherme, thread Implementar o módulo do backoffice, 2026-12-24 11:36 UTC"
       }
     },
     {

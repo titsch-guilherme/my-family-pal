@@ -68,7 +68,7 @@ export const catalogBatchWorker = ({ batches, files, queue, clock, ids, catalog,
     const slice = file.lines.slice(from, from + SLICE).map(({ line, content }, i) => ({ index: from + i, line, content, shaped: shape(content) }));
     const view = await readCatalog(slice.flatMap(({ shaped }) => ('line' in shaped ? [shaped.line] : [])));
     const preview = ({ index, line, content, shaped }: (typeof slice)[number]): PreviewedLine => {
-      if ('errors' in shaped) return malformedLine(line, typeof content === 'object' && content !== null ? content : {}, shaped.errors);
+      if ('errors' in shaped) return malformedLine(line, content, shaped.errors);
       return repeated.has(index) ? malformedLine(line, shaped.line, [{ code: 'repeated-row', field: null }]) : previewLine(line, shaped.line, view, nextId);
     };
     return { total: file.lines.length, lines: slice.map((item) => ({ index: item.index, line: preview(item) })) };
@@ -135,7 +135,9 @@ export const catalogBatchWorker = ({ batches, files, queue, clock, ids, catalog,
           line: { batchId, index, settled: { ...line, result: 'applied', version, plan: undefined } },
         });
       } catch (error) {
-        if (!(error instanceof ConcurrentUpdateError) || attempt >= 3) throw error;
+        if (!(error instanceof ConcurrentUpdateError)) throw error;
+        // Not a `ConcurrentUpdateError` from here on: `run` reads it as a slice another message did, and the batch would stop.
+        if (attempt >= 3) throw new Error('An item of the batch is still in dispute.', { cause: error });
       }
     }
   };
