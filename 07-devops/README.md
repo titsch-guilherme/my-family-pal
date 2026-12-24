@@ -43,6 +43,7 @@ Jobs por caminho em `codigo/**` ([ADR-0030](../03-arquitetura/01-sistema/02-deci
 | `codigo/apps/web-admin-app/**`, `codigo/apps/landing-page/**` | Tipos, testes, checagem de arquitetura (`lint`), build Vite (a landing pré-renderiza) | Deploy do app |
 | `codigo/servicos/servicos-cqrs/<servico>/**` | Testes (Vitest + `fastify.inject()`; adaptadores contra DynamoDB Local), contrato, bundle das funções `command-side`/`query-side` (`ci-servicos`) | `_template-servico` também roda (sem deploy) (ADR-0033) |
 | `codigo/servicos/api-agente/**` | Testes com LLM `mock`, contrato, imagem de container (`ci-api-agente`) | Avaliação do assistente com o modelo real no G2 em `dev` |
+| `codigo/servicos/mcp-backoffice/**` | Paridade com os contratos, cliente MCP oficial com a API de gestão simulada, pacote do Lambda (`ci-mcp-backoffice`) | Cliente de IA real em `dev` (manual) |
 | `codigo/apps/app-android/**` | Gradle: build, testes unitários, `verifyArchitecture`, Android Lint (`ci-app-android`) | Runner Linux, sem emulador; instrumentados locais com evidência no PR |
 | `codigo/apps/app-ios/**` | Regras de dependência, lint, pacotes compatíveis com Linux (`ci-app-ios`) | Sem Mac na CI; `scripts/verify.sh` completo, geração do projeto, `xcodebuild` e simulador são locais com evidência no PR |
 | `codigo/infra/**` | `cdk synth`/`cdk-nag`/`cdk diff` (`ci-infra`) | Ver [`infra-como-codigo`](infra-como-codigo/README.md) |

@@ -1,5 +1,5 @@
 {
- "descricao": "Suítes que provam o módulo 05 (backoffice). Mesmo formato do config.json do módulo 01. `web.base` é o Vite do web-admin-app no ambiente local (porta 3200). O painel não tem layout próprio para telas estreitas, por isso o roteiro só captura `expanded` e `large`. As suítes do servidor MCP e da api-agente entram com o código delas.",
+ "descricao": "Suítes que provam o módulo 05 (backoffice). Mesmo formato do config.json do módulo 01. `web.base` é o Vite do web-admin-app no ambiente local (porta 3200). O painel não tem layout próprio para telas estreitas, por isso o roteiro só captura `expanded` e `large`. A suíte da api-agente entra com o código dela.",
  "aderencia_minima": 0.95,
  "contrato": "backoffice",
  "web": {
@@ -15,6 +15,12 @@
  ],
  "dados_de_exemplo": "01-requisitos-funcionais/_artefatos/dados-de-exemplo/05-backoffice.json",
  "suites": [
+  {
+   "componente": "mcp-backoffice",
+   "nome": "mcp-backoffice",
+   "pasta": "codigo/servicos/mcp-backoffice",
+   "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit={saida}"
+  },
   {
    "componente": "web-admin-app",
    "nome": "web-admin-app",

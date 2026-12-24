@@ -63,7 +63,7 @@ STATUS_ATIVOS = ("em implementação", "implementada")
 SIGLA_STATUS = {"a fazer": "AF", "em implementação": "EI", "implementada": "OK", "a atualizar": "AT", "obsoleta": "OB"}
 
 ABREV = {"and": "app-android", "ios": "app-ios", "web": "web-app", "admin": "web-admin-app",
-         "land": "landing-page", "agente": "api-agente", "mcp-mem": "mcp-membros", "id-fam": "servico-identidade-familia",
+         "land": "landing-page", "agente": "api-agente", "mcp-mem": "mcp-membros", "mcp": "mcp-backoffice", "id-fam": "servico-identidade-familia",
          "ali": "servico-alimentacao", "sau": "servico-saude", "bko": "servico-backoffice",
          "tar": "servico-tarefas-e-calendario", "notif": "servico-notificacoes"}
 SIGLA = {v: k for k, v in ABREV.items()}
@@ -71,11 +71,14 @@ UI = {"app-android", "app-ios", "web-app", "web-admin-app", "landing-page"}
 SERVICOS = {"servico-identidade-familia", "servico-alimentacao", "servico-saude", "servico-backoffice",
             "servico-tarefas-e-calendario", "servico-notificacoes"}
 ORDEM_COMP = ["servico-identidade-familia", "servico-alimentacao", "servico-saude", "servico-backoffice",
-              "servico-tarefas-e-calendario", "servico-notificacoes", "api-agente", "mcp-membros",
+              "servico-tarefas-e-calendario", "servico-notificacoes", "api-agente", "mcp-membros", "mcp-backoffice",
               "app-android", "app-ios", "web-app", "landing-page", "web-admin-app"]
 # Componentes que só recebem specs dos RFs do próprio módulo (decisão do responsável em 2026-12-08)
 MODULO_DEDICADO = {"api-agente": "04-assistente-ia", "mcp-membros": "04-assistente-ia"}
-CHAMA_CONTRATOS = ("api-agente", "mcp-membros")  # chamam os contratos dos serviços; não os tratam
+# Todo RF do backoffice cita o servidor MCP, porque as ferramentas saem dos contratos (ADR-0062 §2): só os RFs do próprio
+# servidor têm o que implementar nele.
+PREFIXO_DEDICADO = {"mcp-backoffice": "RF-BKO-MCP-"}
+CHAMA_CONTRATOS = ("api-agente", "mcp-membros", "mcp-backoffice")  # chamam os contratos dos serviços; não os tratam
 PLATAFORMAS_DS_ALVO = ["app-android", "app-ios", "web-app"]
 USAM_UI_DO_WEB = ("landing-page", "web-admin-app")  # usam o mesmo @mfp/ui do web-app: a spec do componente é a do web-app
 
@@ -182,6 +185,16 @@ PLAT = {
         "niveis": "unidade (liberação, confirmação, limites) e servidor com os serviços simulados (token, erros, paridade das ferramentas geradas)",
         "verificar": "`pnpm --filter <pacote do mcp-membros> run \"/^(typecheck|test|lint)$/\"` (a criar com o código)",
         "onde": "CI (a criar com o código) · dev (cliente de IA real, manual)",
+        "pr": ".github/pull_request_template.md",
+    },
+    "mcp-backoffice": {
+        "raiz": "codigo/servicos/mcp-backoffice",
+        "modulo": "src",
+        "camadas": "src/{{domain,application,ports,adapters/inbound,adapters/outbound,generated,main}}",
+        "teste": "tests/{arquivo}.test.ts",
+        "niveis": "unidade (ferramentas geradas, erros, limite) e servidor com o cliente MCP oficial e a API de gestão simulada (token, papéis, duas etapas, paridade)",
+        "verificar": "`pnpm --filter @mfp/mcp-backoffice run \"/^(typecheck|test|build)$/\"` (em `codigo/`)",
+        "onde": "CI ci-mcp-backoffice · dev (cliente de IA real, manual)",
         "pr": ".github/pull_request_template.md",
     },
 }
@@ -298,7 +311,7 @@ def ferramentas_assistente(mod: str, cap: str) -> list[dict]:
     return out
 
 
-def componentes_do_rf(linha: dict, mod: str) -> list[str]:
+def componentes_do_rf(linha: dict, mod: str, rid: str) -> list[str]:
     abrevs = [x.strip() for x in re.split(r"[,;]", linha.get("componentes", "")) if x.strip()]
     comps = []
     for a in abrevs:
@@ -308,7 +321,7 @@ def componentes_do_rf(linha: dict, mod: str) -> list[str]:
             comps.append(ABREV[a])
     # Componente com requisitos próprios só ganha spec a partir do módulo dele
     # (a api-agente tem cronograma próprio, guiado pelos RF-IA-*, e não acompanha a interface).
-    comps = [c for c in comps if MODULO_DEDICADO.get(c, mod) == mod]
+    comps = [c for c in comps if MODULO_DEDICADO.get(c, mod) == mod and rid.startswith(PREFIXO_DEDICADO.get(c, ""))]
     return sorted(set(comps), key=lambda c: ORDEM_COMP.index(c) if c in ORDEM_COMP else 99)
 
 
@@ -411,7 +424,7 @@ def contexto(mod: str) -> dict:
         ctx["rfs"].append({
             "id": rid, "rf": rf, "cap": cap, "linha": linha, "tools": tools, "telas": telas, "outras_telas": outras_telas, "fluxos": fluxos,
             "ds": ds, "pqs": pqs, "sit": sit, "aud": pronto.get(rid, {}),
-            "comps": componentes_do_rf(linha, mod), "contratos": contratos_do_rf(linha),
+            "comps": componentes_do_rf(linha, mod, rid), "contratos": contratos_do_rf(linha),
             "rnfs": rnfs_do_rf(linha), "adrs": adrs_do_rf(linha, telas),
             "base_rf": {**val.base_atual(rid), **base_das_telas(telas)}, "modulo_cliente": modulo_cliente(cfg, rid, cap),
         })
@@ -577,6 +590,8 @@ def nivel_e_teste(comp: str, r: dict, svc_lado: str) -> tuple[str, str]:
         return "unidade + avaliação", f"codigo/servicos/api-agente/tests/tools/{arquivo}.test.ts"
     if comp == "mcp-membros":
         return "unidade + servidor simulado", f"codigo/servicos/mcp-membros/tests/{arquivo}.test.ts"
+    if comp == "mcp-backoffice":
+        return "unidade + servidor simulado", "codigo/servicos/mcp-backoffice/tests/"
     return "", ""
 
 
@@ -623,6 +638,10 @@ def secao_onde(comp: str, r: dict, saida: str, ctx: dict) -> str:
         out.append(f"- **Componente:** `codigo/servicos/mcp-membros/` ({'código existente' if existe else 'a criar com o primeiro RF do MCP'}); rota `/mcp`.")
         out.append(f"- **Ferramentas:** geradas dos contratos com `x-assistant.exposed`, as mesmas do {link(CATALOGO_IA, saida, 'catálogo de ferramentas')}. Cada chamada confere antes a liberação e o aceite, e fala com os serviços só com o token derivado (ADR-0084).")
         out.append(f"- **Arquitetura e ficha:** {link('03-arquitetura/02-por-componente/mcp-membros/README.md', saida, '03-arquitetura/02-por-componente/mcp-membros')} · {link('04-componentes/mcp-membros/README.md', saida, '04-componentes/mcp-membros')}.")
+    elif comp == "mcp-backoffice":
+        out.append("- **Componente:** `codigo/servicos/mcp-backoffice/`; rota `/mcp`.")
+        out.append(f"- **Ferramentas:** uma por contrato de `codigo/contratos/*/admin`, geradas (`pnpm generate:tools`). A regra é da API de gestão: o servidor repassa o token do operador e não decide papel, motivo nem confirmação ({link('03-arquitetura/01-sistema/02-decisoes-adr/0062-servidor-mcp-do-backoffice.md', saida, 'ADR-0062')}).")
+        out.append(f"- **Arquitetura e ficha:** {link('03-arquitetura/02-por-componente/mcp-backoffice/README.md', saida, '03-arquitetura/02-por-componente/mcp-backoffice')} · {link('04-componentes/mcp-backoffice/README.md', saida, '04-componentes/mcp-backoffice')}.")
     return "\n".join(out)
 
 

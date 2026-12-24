@@ -3,7 +3,7 @@ id: ARQ-COMP-MCP-BACKOFFICE
 status: proposto
 deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/servidor-mcp, ADR-0060, ADR-0061, ADR-0062, ADR-0033]
 afeta: [mcp-backoffice]
-atualizado: 2026-12-13
+atualizado: 2026-12-24
 ---
 
 # Arquitetura — `mcp-backoffice`
@@ -14,8 +14,8 @@ Servidor MCP do backoffice: expõe todas as operações da API de gestão como f
 |---|---|
 | Endereço | `https://admin.my-family-pal.com/mcp` (dev: `admin.dev.my-family-pal.com/mcp`), mesma distribuição CloudFront do backoffice |
 | Stack | Node 26.14.0 + Fastify 5.12.8 num Lambda (ADR-0006, ADR-0033), transporte Streamable HTTP do MCP, sem estado entre requisições |
-| Estado | Tabela DynamoDB `mcp-confirmations` (prévias e ids de confirmação, TTL 5 min) e registro de clientes conectados |
-| Código | `codigo/servicos/mcp-backoffice` (a criar) |
+| Estado | Nenhum. A prévia e o id de confirmação são da API de gestão, que já os cobra em todos os canais (DEC-181, DEC-1461). O registro de clientes conectados entra com o `RF-BKO-MCP-007` |
+| Código | [`codigo/servicos/mcp-backoffice`](../../../codigo/servicos/mcp-backoffice/README.md) |
 | Isolamento | Não é o `api-agente` (invariante 4); não chama modelo de linguagem; sem acesso direto a tabelas de serviços |
 
 ## Fluxo de uma chamada
@@ -42,15 +42,16 @@ sequenceDiagram
 
 ## Camadas (hexagonal, como os serviços)
 
-- `domain`: ferramenta, prévia, confirmação (regras de validade e vínculo com parâmetros).
-- `application`: listar ferramentas por papel, executar ferramenta (leitura direta; escrita em duas etapas), revogar cliente.
+- `domain`: ferramenta derivada do contrato, resposta (prévia ou resultado), erros e limite de chamadas.
+- `application`: executar ferramenta (leitura direta; escrita em duas etapas). A etapa sai do servidor, nunca do modelo: sem `confirmationId`, a chamada vai como prévia.
 - `adapters/inbound`: rotas MCP (`POST /mcp`, `GET /.well-known/oauth-protected-resource/mcp`), validação JWT do pool do backoffice.
-- `adapters/outbound`: cliente HTTP da API de gestão (repassa o token do operador), repositório DynamoDB.
-- `generated/`: ferramentas geradas dos schemas `codigo/contratos/*/admin` (não editar à mão) + teste de paridade.
+- `adapters/outbound`: validação do token no pool do backoffice e cliente HTTP da API de gestão (repassa o token do operador).
+- `generated/`: lista gerada dos contratos `codigo/contratos/*/admin`, de onde saem as ferramentas (não editar à mão) + teste de paridade.
 
 ## Segurança
 
-- Valida emissor, assinatura, validade, `client_id` (app clients `mcp-*`) e escopo; recusa o resto (RNF-MCPBKO-SEG-001).
+- Valida emissor, assinatura, validade, audiência (o endereço do servidor, RFC 8707), `client_id` (app clients `mcp-*`) e escopo; recusa o resto (RNF-MCPBKO-SEG-001).
+- A passkey libera uma ação de cada vez, nunca o login do cliente (DEC-1460). Até a página de aprovação existir, o servidor recusa a execução das ações que pedem passkey.
 - O token do operador é repassado só para a API de gestão no mesmo domínio; nunca para terceiros.
 - Nenhum papel de IAM com acesso a dados de famílias (RNF-MCPBKO-SEG-003).
 

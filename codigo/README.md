@@ -26,7 +26,8 @@ codigo/
 ├── contratos/              @mfp/contracts (núcleo comum em TS; schemas JSON por serviço a publicar)
 ├── servicos/
 │   ├── servicos-cqrs/      _template-servico/, scripts/new-service.ts, servico-<nome>/ (a gerar)
-│   └── api-agente/         ainda sem código
+│   ├── api-agente/         ainda sem código
+│   └── mcp-backoffice/     servidor MCP do backoffice (ADR-0062)
 ├── infra/                  AWS CDK (ainda sem código; fora do workspace por enquanto)
 ├── ambiente-local/         ambiente local completo (só documentação por enquanto; ADR-0035)
 ├── e2e-mobile/             fluxos Maestro ponta a ponta dos apps Android e iOS (ADR-0044)
@@ -38,7 +39,7 @@ codigo/
 | `apps/` | Os cinco clientes | [`apps/README.md`](apps/README.md) |
 | `pacotes/` | Bibliotecas compartilhadas entre componentes (não implantáveis) | [`pacotes/README.md`](pacotes/README.md) |
 | `contratos/` | Tipos e schemas de commands, queries e eventos; catálogo de flags em `contratos/flags/flags.yaml` (ADR-0013, a criar) | [`contratos/README.md`](contratos/README.md) |
-| `servicos/` | `servicos-cqrs` (um serviço por domínio, gerado do template) e `api-agente` | [`servicos/README.md`](servicos/README.md) |
+| `servicos/` | `servicos-cqrs` (um serviço por domínio, gerado do template), `api-agente` e `mcp-backoffice` | [`servicos/README.md`](servicos/README.md) |
 | `infra/` | Infraestrutura como código (região primária `us-east-1`) | [`infra/README.md`](infra/README.md) |
 | `ambiente-local/` | Como subir todo o sistema localmente para mudanças transversais sem depender do `dev` ([ADR-0035](../03-arquitetura/01-sistema/02-decisoes-adr/0035-ambiente-local-completo.md)) | [`ambiente-local/README.md`](ambiente-local/README.md) |
 | `e2e-mobile/` | Fluxos [Maestro](https://docs.maestro.dev/) que percorrem os apps de verdade (variante `dev`, adaptadores simulados) e geram capturas e vídeos da auditoria de desenvolvimento ([ADR-0044](../03-arquitetura/01-sistema/02-decisoes-adr/0044-gate-de-auditoria-e-evidencias-moveis-automatizadas.md)) | [`e2e-mobile/README.md`](e2e-mobile/README.md) |

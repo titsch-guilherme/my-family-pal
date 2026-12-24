@@ -1,0 +1,34 @@
+{
+  "name": "@mfp/mcp-backoffice",
+  "version": "0.0.0",
+  "private": true,
+  "license": "UNLICENSED",
+  "type": "module",
+  "description": "Servidor MCP do backoffice: as operações da API de gestão como ferramentas, com o login do operador (ADR-0062).",
+  "scripts": {
+    "dev": "node --watch src/main/server.ts",
+    "start": "node src/main/server.ts",
+    "build": "node scripts/build.ts",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "generate:tools": "node scripts/generate-tools.ts"
+  },
+  "dependencies": {
+    "@fastify/aws-lambda": "6.4.2",
+    "@mfp/contracts": "workspace:*",
+    "@mfp/service-kit": "workspace:*",
+    "@modelcontextprotocol/server": "2.6.0",
+    "aws-jwt-verify": "5.2.1",
+    "fastify": "5.12.8"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "2.6.0",
+    "@types/aws-lambda": "8.10.164",
+    "@types/node": "26.6.11",
+    "ajv": "8.20.0",
+    "ajv-formats": "3.0.1",
+    "esbuild": "0.28.2",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
+  }
+}
