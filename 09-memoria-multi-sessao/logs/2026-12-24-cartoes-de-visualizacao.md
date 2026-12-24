@@ -8,3 +8,4 @@ status: ativo
 - Serviço: o cartão nasce da resposta da consulta (`view-cards.ts`), sai pelo campo `shown` do `ToolOutcome`, e o pedido (`turn.ts`) decide quais entram na resposta (DEC-1540).
 - "Treino concluído" não entra aqui: a consulta do resumo da sessão não é exposta ao assistente. O construtor dela entra com o modo treino, em `VIEWS`.
 - Pendente: teste com o modelo real (bloqueio da conta na AWS), jornadas E2E, Android e iOS.
+- Depois da revisão do PR 511, um PR com as três pendências dela: a consulta repetida depois de uma alteração traz o dado novo (DEC-1541); o cartão do cardápio diz o número de pessoas (DIV-1542); e a jornada E2E `04-assistente-ia/02-cartoes-de-visualizacao` cobre C05, C06 e C07 no web. A jornada nunca rodou: espera o modelo real. A matriz `cobertura-e2e.json` do módulo 04 está na branch da jornada 01 (`claude/assistente-e2e`), e é lá que os três casos passam a `coberto`.

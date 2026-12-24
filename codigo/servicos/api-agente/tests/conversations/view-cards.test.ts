@@ -122,7 +122,7 @@ describe('cards of data, with the real services', () => {
     }
     await world.onScreen(PEOPLE.marina, 'nutrition', 'GenerateWeeklyMenu', { weekStart: '2026-12-07' });
     const card = await shown(world, 'get_weekly_menu', { weekStart: '2026-12-07' });
-    expect(card).toMatchObject({ kind: 'week_menu', title: '7 a 13 de dezembro', subtitle: 'Café da manhã, almoço, lanche da tarde e jantar · Rascunho', link: { destination: 'nutrition.menu' } });
+    expect(card).toMatchObject({ kind: 'week_menu', title: '7 a 13 de dezembro', subtitle: 'Café da manhã, almoço, lanche da tarde e jantar · 3 pessoas · Rascunho', link: { destination: 'nutrition.menu' } });
     const rows = card?.rows as ReadonlyArray<{ title: string; detail: string }>;
     expect(rows.map(({ title }) => title)).toEqual(['Seg 7', 'Ter 8', 'Qua 9', 'Qui 10', 'Sex 11', 'Sáb 12', 'Dom 13']);
     expect(rows[0]?.detail).toMatch(/^Omelete · (Sopa|Peixe) · Iogurte/);
@@ -248,15 +248,18 @@ describe('cards of data, with the real services', () => {
     expect(cardsOf((await world.send('pesei 80', guilherme)).events)).toMatchObject([{ type: 'result_card' }]);
   });
 
-  it('shows no card of a lookup repeated after a change, whose answer is the one from before', async () => {
+  it('asks the service again for what was looked up before a change, for the card and for the model', async () => {
     const world = await makeWorld(new ScriptedModel());
     const { guilhermeId } = world.family;
     await weigh(world, guilhermeId, 84, '2026-12-01');
     const lookup = call('get_progress_history', { memberId: guilhermeId, measureId: 'body-weight' });
     world.model.add(lookup, call('record_progress', { measureId: 'body-weight', value: 80 }), lookup, say('Registrei.'));
     const { events } = await world.send('pesei 80, como estou?', guilherme);
-    expect(cardsOf(events)).toMatchObject([{ type: 'result_card', meta: '80 kg · Hoje' }]);
-    expect(world.lastAnswers()[0]?.content).not.toContain('"card"');
+    expect(cardsOf(events)).toMatchObject([
+      { type: 'result_card', meta: '80 kg · Hoje' },
+      { type: 'view_card', stats: [{ value: '80 kg' }, { value: '−4 kg' }] },
+    ]);
+    expect(world.lastAnswers()[0]?.content).toContain('"value":80');
   });
 
   it('shows only the proposal when a request that looked something up ends in one', async () => {
