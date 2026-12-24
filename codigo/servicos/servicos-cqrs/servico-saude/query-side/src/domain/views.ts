@@ -113,7 +113,8 @@ export const search = (all: ReadonlyArray<LibraryExercise>, input: SearchInput, 
   const byUse = (a: LibraryExercise, b: LibraryExercise): number => {
     const ua = input.lastUsed.get(a.exerciseId);
     const ub = input.lastUsed.get(b.exerciseId);
-    if (ua && ub && ua !== ub) return ua < ub ? 1 : -1;
+    const order = ua && ub ? compareInstants(ub, ua) : 0;
+    if (order !== 0) return order;
     if (ua && !ub) return -1;
     if (!ua && ub) return 1;
     return a.name.localeCompare(b.name, locale);

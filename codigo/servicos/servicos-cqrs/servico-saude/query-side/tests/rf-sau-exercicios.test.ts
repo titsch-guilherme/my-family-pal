@@ -58,6 +58,15 @@ describe('RF-SAU-EXERCICIO-001 Buscar exercícios', () => {
     const exact = await search(h, { text: 'barra fixa', memberId: 'guilherme' });
     expect(exact[0]?.exerciseId).toBe('pull-up');
   });
+
+  it('[RF-SAU-EXERCICIO-001] C05 Escolher vários para o treino: o usado por último vem antes, mesmo com outro fuso', async () => {
+    const h = await makeHarness();
+    // 22:00 in Sao Paulo is 01:00 of the next day in UTC: after the one of 23:00Z.
+    const [first, last] = ['2026-12-05T23:00:00Z', '2026-12-05T22:00:00-03:00'] as const;
+    await h.save(session('S-FIRST', 'guilherme', first, [sessionExercise('lat-pulldown', sets(first, [50, 10]))]), session('S-LAST', 'guilherme', last, [sessionExercise('push-up', sets(last, [10, 10]))]));
+    const items = await search(h, { memberId: 'guilherme' });
+    expect(items.slice(0, 2).map((i) => i.exerciseId)).toEqual(['push-up', 'lat-pulldown']);
+  });
 });
 
 describe('RF-SAU-EXERCICIO-001 Erro de digitação', () => {
