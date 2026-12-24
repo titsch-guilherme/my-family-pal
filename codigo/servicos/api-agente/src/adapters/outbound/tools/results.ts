@@ -1,20 +1,101 @@
 import type { ServiceSlug } from '@mfp/contracts';
 import type { MessagePart } from '../../../domain/conversation.ts';
-import type { ActionStep } from '../../../domain/pending-action.ts';
+import type { ActionStep, PendingCommand } from '../../../domain/pending-action.ts';
 import type { ToolContext } from '../../../ports/tools.ts';
-import { textOf, type TextKey } from './confirmations.ts';
+import { diaryOf, findDiaryEntry, findProgressEntry, portionAfter, recordedMeasure } from './entries.ts';
+import { amountLabel, dateLabel, dayLabel, joined, mealLabel, measureLabel, numberLabel, portionLabel, textOf, type Meal, type Measured, type TextKey } from './labels.ts';
+import { invalid, isRefusal, targetOf, type Read, type Refusal } from './reads.ts';
 
 /** What the person sees of a command that needs no confirmation, written by the system (RN-IA-CONVERSA-006). */
 export interface DirectCommand {
-  /** For a list that has to be confirmed, and for the record of actions: `value` never is a health value (RN-IA-LIMITES-015). */
+  /** For a list that has to be confirmed. */
   readonly title: TextKey;
   readonly value: string;
+  /** Line for the record of actions, when `value` has a health value (RN-IA-LIMITES-015) or a day as of today. */
+  readonly record?: string;
   readonly target?: ActionStep['target'];
   /** Card shown after it is made. */
-  readonly result: { readonly title: string; readonly meta?: string; readonly link: { readonly destination: string } };
+  readonly result: { readonly title: string; readonly meta?: string; readonly link: { readonly destination: string; readonly entityId?: string } };
+  /** Only of a simple record: the command that deletes what was created, from the result of the one that created it. */
+  readonly undo?: (result: unknown) => PendingCommand;
 }
 
-type DescribeDirect = (args: Readonly<Record<string, unknown>>, context: ToolContext) => DirectCommand;
+/** Limit of the contract for the title of a card. */
+const MAX_TITLE = 120;
+
+export type DescribeDirect = (args: Readonly<Record<string, unknown>>, context: ToolContext, read: Read) => DirectCommand | Refusal | Promise<DirectCommand | Refusal>;
+
+const progressCard = (memberId: string, measured: Measured, value: number, date: string, context: ToolContext): DirectCommand['result'] => ({
+  title: measureLabel(measured, context.locale),
+  meta: joined(amountLabel(value, measured, context.locale), dateLabel(date, context)),
+  link: { destination: 'health.progress', entityId: memberId },
+});
+
+const lineOf = ({ title, meta }: DirectCommand['result']): string => joined(title, meta);
+
+const recordProgress: DescribeDirect = async (args, context, read) => {
+  const memberId = String(args.memberId);
+  const whose = await targetOf(read, context, memberId);
+  if (isRefusal(whose)) return whose;
+  const measured = args as Measured;
+  const result = progressCard(memberId, measured, Number(args.value), String(args.date ?? context.today), context);
+  return {
+    title: 'progress.recordAnyMeasure',
+    value: lineOf(result),
+    record: recordedMeasure(measured, context),
+    ...whose,
+    result,
+    // A dependent records, but does not delete.
+    ...(context.member.role === 'dependent'
+      ? {}
+      : { undo: (made) => ({ service: 'health', name: 'DeleteProgressEntry', body: { familyId: context.member.familyId, entryId: (made as { entryId: string }).entryId } }) }),
+  };
+};
+
+const updateProgressEntry: DescribeDirect = async (args, context, read) => {
+  const memberId = String(args.memberId);
+  const [whose, entry] = await Promise.all([targetOf(read, context, memberId), findProgressEntry(read, args)]);
+  if (isRefusal(whose)) return whose;
+  if (isRefusal(entry)) return entry;
+  const result = progressCard(memberId, entry, Number(args.value ?? entry.value), String(args.date ?? entry.date), context);
+  return { title: 'diary.editEntry', value: lineOf(result), record: `${textOf('diary.editEntry', context.locale)}: ${result.title}`, ...whose, result };
+};
+
+const logPlannedMeal: DescribeDirect = async (args, context, read) => {
+  const { locale, member } = context;
+  const memberId = String(args.memberId);
+  const [whose, { plannedMeals = [] }] = await Promise.all([targetOf(read, context, memberId), diaryOf(read, memberId, args.date)]);
+  if (isRefusal(whose)) return whose;
+  const planned = plannedMeals.find(({ meal }) => meal === args.meal);
+  if (!planned) return invalid('The menu has nothing planned for this meal of that day.');
+  const servings = Number(args.servings ?? planned.portion);
+  const date = String(args.date);
+  const meal = mealLabel(planned.meal, locale);
+  const when = joined(meal, dateLabel(date, context));
+  return {
+    title: 'diary.atePlanned',
+    value: joined(planned.recipeName, when),
+    record: `${textOf('diary.atePlanned', locale)}: ${joined(planned.recipeName, meal, dayLabel(date, context))}`,
+    ...whose,
+    result: { title: planned.recipeName, meta: joined(when, portionLabel(servings, 'serving', locale), `${numberLabel(Math.round((planned.kcal * servings) / planned.portion), locale)} kcal`), link: { destination: 'nutrition.diary', entityId: memberId } },
+    undo: (made) => ({ service: 'nutrition', name: 'DeleteDiaryEntry', body: { familyId: member.familyId, entryId: (made as { entryIds: [string] }).entryIds[0] } }),
+  };
+};
+
+const updateDiaryEntry: DescribeDirect = async (args, context, read) => {
+  const memberId = String(args.memberId);
+  const [whose, entry] = await Promise.all([targetOf(read, context, memberId), findDiaryEntry(read, args)]);
+  if (isRefusal(whose)) return whose;
+  if (isRefusal(entry)) return entry;
+  const change = await portionAfter(read, entry, args, context);
+  if (isRefusal(change)) return change;
+  const date = String(args.entryDate);
+  const meal = mealLabel((args.meal as Meal | undefined) ?? entry.meal, context.locale);
+  const meta = joined(change.portion, meal, dateLabel(date, context));
+  const result = { title: entry.name, meta, link: { destination: 'nutrition.diary', entityId: memberId } };
+  const record = `${textOf('diary.editEntry', context.locale)}: ${joined(entry.name, meal, dayLabel(date, context))}`;
+  return { title: 'diary.editEntry', value: lineOf(result), record, ...whose, result };
+};
 
 /** By command. One without its entry cannot be offered: the catalog refuses to load. */
 export const RESULTS: Readonly<Record<string, DescribeDirect>> = {
@@ -23,12 +104,23 @@ export const RESULTS: Readonly<Record<string, DescribeDirect>> = {
     value: String(displayName),
     result: { title: String(displayName), meta: textOf('badge.dependent', locale), link: { destination: 'family' } },
   }),
+  LogPlannedMeal: logPlannedMeal,
+  RecordProgress: recordProgress,
+  UpdateDiaryEntry: updateDiaryEntry,
   UpdateMemberProfile: ({ memberId, displayName }) => ({
     title: 'adult.editName',
     value: String(displayName),
     target: { memberId: String(memberId), displayName: String(displayName) },
     result: { title: String(displayName), link: { destination: 'family' } },
   }),
+  UpdateProgressEntry: updateProgressEntry,
 };
 
-export const resultCard = (domain: ServiceSlug, result: DirectCommand['result']): MessagePart => ({ type: 'result_card', domain, ...result });
+/** `target` only for data of someone: in the family, the title already says who it is. */
+export const resultCard = (domain: ServiceSlug, { result, target }: DirectCommand): MessagePart => ({
+  type: 'result_card',
+  domain,
+  ...result,
+  title: result.title.slice(0, MAX_TITLE),
+  ...(target && domain !== 'family' ? { target } : {}),
+});

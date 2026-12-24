@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/planner/commands/DecideRewardRequest.v1.json",
+  "title": "DecideRewardRequest",
+  "description": "Aceita ou recusa o pedido de um dependente. Recusar devolve as estrelas reservadas.",
+  "x-contract": {
+    "id": "CMD-DecideRewardRequest",
+    "service": "planner",
+    "route": "POST /api/planner/v1/commands/DecideRewardRequest",
+    "authorization": "adulto da família",
+    "events": [
+      "EVT-RewardRedeemed",
+      "EVT-StarsChanged",
+      "EVT-RewardRequestDeclined"
+    ],
+    "aggregateId": "requestId",
+    "requirements": [
+      "RF-TAR-ESTRELA-005"
+    ]
+  },
+  "x-assistant": {
+    "exposed": false,
+    "tool": null,
+    "confirmation": "none",
+    "description": "Aceita ou recusa o pedido de um dependente. Recusar devolve as estrelas reservadas."
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "familyId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "requestId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "decision": {
+      "type": "string",
+      "enum": [
+        "accept",
+        "decline"
+      ]
+    }
+  },
+  "required": [
+    "familyId",
+    "requestId",
+    "decision"
+  ]
+}

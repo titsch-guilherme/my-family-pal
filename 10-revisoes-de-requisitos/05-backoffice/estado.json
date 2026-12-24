@@ -1779,14 +1779,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "28f70454ab3afdb9"
+        },
+        {
+          "rodada": "2026-12-24-r30",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "949a73f583a24f95"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-22-r07",
-      "data": "2026-12-22",
+      "rodada": "2026-12-24-r30",
+      "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "28f70454ab3afdb9"
+      "hash": "949a73f583a24f95"
     },
     "ADR:ADR-0060": {
       "tipo": "ADR",
@@ -1888,14 +1896,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "28daadc36e4b91de"
+        },
+        {
+          "rodada": "2026-12-24-r30",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "002b982165b48090"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r02",
-      "data": "2026-12-13",
+      "rodada": "2026-12-24-r30",
+      "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "28daadc36e4b91de",
+      "hash": "002b982165b48090",
       "rfs_hash": {
         "RF-BKO-CATBASE-001": "ff00f281c394f69f",
         "RF-BKO-CATBASE-005": "d4020f4568e2fd9a",
@@ -2072,14 +2088,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "1642f2bb8fd4ab5a"
+        },
+        {
+          "rodada": "2026-12-24-r30",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "e1c189787c351640"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r02",
-      "data": "2026-12-13",
+      "rodada": "2026-12-24-r30",
+      "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "1642f2bb8fd4ab5a",
+      "hash": "e1c189787c351640",
       "rfs_hash": {
         "RF-BKO-CATBASE-002": "198cb25a1349020b",
         "RF-BKO-CATBASE-003": "dc55e612a3e8ddbd",
@@ -2298,14 +2322,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "3dedb889ee867698"
+        },
+        {
+          "rodada": "2026-12-24-r30",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "37b4080fe8225c20"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r02",
-      "data": "2026-12-13",
+      "rodada": "2026-12-24-r30",
+      "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "3dedb889ee867698",
+      "hash": "37b4080fe8225c20",
       "rfs_hash": {
         "RF-BKO-CATBASE-001": "ff00f281c394f69f",
         "RF-BKO-CATBASE-002": "198cb25a1349020b",
@@ -3856,14 +3888,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "b0e8a6211dc3fc14"
+        },
+        {
+          "rodada": "2026-12-24-r30",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "cb090c7b23ac22bf"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-24-r12",
+      "rodada": "2026-12-24-r30",
       "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "b0e8a6211dc3fc14"
+      "hash": "cb090c7b23ac22bf"
     },
     "CT:RF-BKO-MCPMEM-001": {
       "tipo": "CT",
@@ -4161,7 +4201,15 @@
       "rodada": "2026-12-24-r30",
       "gerada_em": "2026-12-24T11:17:00",
       "itens": 191,
-      "registrada_em": null
+      "registrada_em": "2026-12-24T11:23:03",
+      "revisor": "Guilherme",
+      "aprovados": 5,
+      "rejeitados": 0,
+      "pendentes": 0,
+      "propagado": {
+        "em": "2026-12-24T11:23:03",
+        "confirmado_por": "Guilherme, cartão da r30, 2026-12-24 11:21 UTC"
+      }
     }
   ],
   "auditorias": [
