@@ -667,8 +667,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "d4b0a2e84",
-      "comparado_em": "2026-12-24T11:46:32"
+      "sha": "177ae304",
+      "comparado_em": "2026-12-24T13:05:47"
     },
     {
       "arquivo": "web-bko-trilha-exportar-large.png",
@@ -690,8 +690,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "d4b0a2e84",
-      "comparado_em": "2026-12-24T11:46:34"
+      "sha": "177ae304",
+      "comparado_em": "2026-12-24T13:05:49"
     },
     {
       "arquivo": "web-bko-trilha-filtrada-expanded.png",
@@ -713,8 +713,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "d4b0a2e84",
-      "comparado_em": "2026-12-24T11:46:36"
+      "sha": "177ae304",
+      "comparado_em": "2026-12-24T13:05:51"
     },
     {
       "arquivo": "web-bko-trilha-filtrada-large.png",
@@ -736,8 +736,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "d4b0a2e84",
-      "comparado_em": "2026-12-24T11:46:38"
+      "sha": "177ae304",
+      "comparado_em": "2026-12-24T13:05:53"
     },
     {
       "arquivo": "web-bko-trilha-lista-expanded.png",
@@ -759,8 +759,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "d4b0a2e84",
-      "comparado_em": "2026-12-24T11:46:39"
+      "sha": "177ae304",
+      "comparado_em": "2026-12-24T13:05:55"
     },
     {
       "arquivo": "web-bko-trilha-lista-large.png",
@@ -782,8 +782,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "d4b0a2e84",
-      "comparado_em": "2026-12-24T11:46:41"
+      "sha": "177ae304",
+      "comparado_em": "2026-12-24T13:05:57"
     },
     {
       "arquivo": "web-bko-trilha-proprias-expanded.png",
@@ -805,8 +805,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "d4b0a2e84",
-      "comparado_em": "2026-12-24T11:46:43"
+      "sha": "177ae304",
+      "comparado_em": "2026-12-24T13:05:59"
     },
     {
       "arquivo": "web-bko-trilha-proprias-large.png",
@@ -828,8 +828,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "d4b0a2e84",
-      "comparado_em": "2026-12-24T11:46:45"
+      "sha": "177ae304",
+      "comparado_em": "2026-12-24T13:06:01"
     }
   ]
 }

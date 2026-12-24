@@ -597,9 +597,9 @@
       "tema": "claro",
       "descricao": "Exportar com motivo",
       "roteiro": "bko-trilha-exportar",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 14006)",
-      "sha": "d4b0a2e84",
-      "capturado_em": "2026-12-24T11:45:24",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 24813)",
+      "sha": "177ae304",
+      "capturado_em": "2026-12-24T13:05:34",
       "origem": "playwright"
     },
     {
@@ -618,9 +618,9 @@
       "tema": "claro",
       "descricao": "Exportar com motivo",
       "roteiro": "bko-trilha-exportar",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 14006)",
-      "sha": "d4b0a2e84",
-      "capturado_em": "2026-12-24T11:45:28",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 24813)",
+      "sha": "177ae304",
+      "capturado_em": "2026-12-24T13:05:37",
       "origem": "playwright"
     },
     {
@@ -639,9 +639,9 @@
       "tema": "claro",
       "descricao": "Filtrada pela Família de Guilherme",
       "roteiro": "bko-trilha-filtrada",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 14006)",
-      "sha": "d4b0a2e84",
-      "capturado_em": "2026-12-24T11:45:18",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 24813)",
+      "sha": "177ae304",
+      "capturado_em": "2026-12-24T13:05:27",
       "origem": "playwright"
     },
     {
@@ -660,9 +660,9 @@
       "tema": "claro",
       "descricao": "Filtrada pela Família de Guilherme",
       "roteiro": "bko-trilha-filtrada",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 14006)",
-      "sha": "d4b0a2e84",
-      "capturado_em": "2026-12-24T11:45:21",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 24813)",
+      "sha": "177ae304",
+      "capturado_em": "2026-12-24T13:05:30",
       "origem": "playwright"
     },
     {
@@ -684,9 +684,9 @@
       "tema": "claro",
       "descricao": "Eventos da semana",
       "roteiro": "bko-trilha-lista",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 14006)",
-      "sha": "d4b0a2e84",
-      "capturado_em": "2026-12-24T11:45:12",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 24813)",
+      "sha": "177ae304",
+      "capturado_em": "2026-12-24T13:05:22",
       "origem": "playwright"
     },
     {
@@ -708,9 +708,9 @@
       "tema": "claro",
       "descricao": "Eventos da semana",
       "roteiro": "bko-trilha-lista",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 14006)",
-      "sha": "d4b0a2e84",
-      "capturado_em": "2026-12-24T11:45:15",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 24813)",
+      "sha": "177ae304",
+      "capturado_em": "2026-12-24T13:05:24",
       "origem": "playwright"
     },
     {
@@ -729,9 +729,9 @@
       "tema": "claro",
       "descricao": "Suporte vê só as próprias ações",
       "roteiro": "bko-trilha-proprias",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 14006)",
-      "sha": "d4b0a2e84",
-      "capturado_em": "2026-12-24T11:45:31",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 24813)",
+      "sha": "177ae304",
+      "capturado_em": "2026-12-24T13:05:41",
       "origem": "playwright"
     },
     {
@@ -750,9 +750,9 @@
       "tema": "claro",
       "descricao": "Suporte vê só as próprias ações",
       "roteiro": "bko-trilha-proprias",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 14006)",
-      "sha": "d4b0a2e84",
-      "capturado_em": "2026-12-24T11:45:35",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 24813)",
+      "sha": "177ae304",
+      "capturado_em": "2026-12-24T13:05:44",
       "origem": "playwright"
     }
   ]
