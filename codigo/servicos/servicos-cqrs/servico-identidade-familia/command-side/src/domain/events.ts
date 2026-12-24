@@ -14,6 +14,11 @@ export interface EventDataMap {
   readonly UserTermsAccepted: { readonly userId: string; readonly termsVersion: string };
   readonly UserAccountDeleted: { readonly userId: string };
   readonly UserPreferencesUpdated: { readonly userId: string; readonly changedFields: ReadonlyArray<PreferenceField> };
+  readonly UserBlocked: { readonly userId: string };
+  readonly UserUnblocked: { readonly userId: string };
+  readonly UserSessionsEnded: { readonly userId: string };
+  readonly FamilyBlocked: { readonly familyId: string };
+  readonly FamilyUnblocked: { readonly familyId: string };
   readonly FamilyCreated: { readonly familyId: string; readonly name: string; readonly createdBy: string };
   readonly FamilyRenamed: { readonly familyId: string; readonly name: string };
   readonly FamilyDeleted: { readonly familyId: string };

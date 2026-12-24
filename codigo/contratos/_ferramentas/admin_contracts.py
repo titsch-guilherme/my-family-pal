@@ -173,7 +173,7 @@ op(kind="C", svc="family", name="AdminBlockFamily", desc="Bloqueia a família: o
 op(kind="C", svc="family", name="AdminUnblockFamily", desc="Desbloqueia a família (também é o Desfazer do bloqueio).", roles=R_SA, reason=True, cls="reversible", tool="unblock_family",
    body=obj(dict(FAMILY_TARGET)), events=["EVT-FamilyUnblocked"], rfs=["RF-BKO-ACAO-002", "RF-BKO-ACAO-009", "RF-BKO-API-006"])
 op(kind="C", svc="family", name="AdminEndUserSessions", desc="Encerra todas as sessões do usuário (o usuário entra de novo).", roles=R_SA, reason=True, cls="no-undo", tool="end_user_sessions",
-   body=obj({"userId": ID}), result=obj({"endedSessions": INT0}), events=[], rfs=["RF-BKO-ACAO-003", "RF-BKO-API-006"])
+   body=obj({"userId": ID}), result=obj({"endedSessions": INT0}), events=["EVT-UserSessionsEnded"], rfs=["RF-BKO-ACAO-003", "RF-BKO-API-006"])
 op(kind="C", svc="family", name="AdminExportUserData", desc="Pedido do titular: gera o arquivo legível por máquina com os dados do usuário em todos os serviços, disponível por 7 dias só para quem o gerou.", roles=R_A, reason=True, cls="no-undo", tool="export_user_data",
    body=obj({"userId": ID, "privacyRequest": d("privacyRequest")}), result=obj({"exportId": ID, "status": enum("preparing")}), events=["EVT-UserDataExportRequested"], rfs=["RF-BKO-ACAO-007", "RF-BKO-API-006"])
 op(kind="Q", svc="family", name="AdminGetUserDataExport", desc="Estado da exportação e o link de download (só para quem a gerou, por 7 dias).", roles=R_A, reason=True, cls="read", tool="get_user_data_export",
@@ -207,6 +207,7 @@ for n, dsc, data, rfs in [
     ("MemberMcpAccessRevoked", "MCP retirado de um membro, por um operador ou pelo sistema (saída, remoção, exclusão ou bloqueio da conta; nesse caso `actor.type = system`).", dict(MEMBER_TARGET, userId=ID, cause=enum("operator", "member-left", "member-removed", "account-deleted", "user-blocked")), ["RF-BKO-MCPMEM-002"]),
     ("UserBlocked", "Usuário bloqueado por um operador: os serviços recusam o token dele e o app mostra a conta bloqueada.", {"userId": ID}, ["RF-BKO-ACAO-001"]),
     ("UserUnblocked", "Usuário desbloqueado.", {"userId": ID}, ["RF-BKO-ACAO-001"]),
+    ("UserSessionsEnded", "Um operador encerrou as sessões do usuário: a ficha deixa de mostrar as que estavam abertas.", {"userId": ID}, ["RF-BKO-ACAO-003"]),
     ("FamilyBlocked", "Família bloqueada por um operador.", {"familyId": ID}, ["RF-BKO-ACAO-002"]),
     ("FamilyUnblocked", "Família desbloqueada.", {"familyId": ID}, ["RF-BKO-ACAO-002"]),
     ("SensitiveDataRevealed", "Revelação de dados sensíveis de um membro para um operador, com a validade; os outros serviços guardam a cópia até vencer (ADR-0061 item 4).", {"familyId": ID, "memberId": ID, "operatorId": ID, "revealedUntil": DT}, ["RF-BKO-VISAO-005"]),
@@ -370,13 +371,13 @@ op(kind="Q", svc="backoffice", name="AdminListConnectedClients", desc="Conexões
 op(kind="C", svc="backoffice", name="AdminRevokeConnectedClient", desc="Revoga uma conexão de cliente (os próprios; de qualquer operador, para o administrador da plataforma).", roles=R_ALL, reason=False, cls="no-undo", tool="revoke_connected_client",
    body=obj({"connectionId": ID}), events=[], rfs=["RF-BKO-MCP-007"])
 AUDIT = obj({"auditId": ID, "at": DT, "operatorId": ID, "operatorName": s(120), "roles": role_list(), "channel": d("channel"), "client": s(80), "operation": s(80), "target": obj({"type": enum("user", "family", "member", "baseFood", "batch", "operator", "client", "setting", "audit", "none"), "id": nullable(ID), "label": nullable(s(120))}),
-             "reason": nullable(d("reason")), "outcome": enum("done", "refused"), "errorCode": nullable(s(60)), "correlationId": s(80), "recentPasskey": BOOL, "changes": arr(d("fieldChange"), 50)},
+             "reason": nullable(d("reason")), "outcome": enum("done", "refused", "failed"), "errorCode": nullable(s(60)), "correlationId": s(80), "recentPasskey": BOOL, "changes": arr(d("fieldChange"), 50)},
             ["auditId", "at", "operatorId", "operatorName", "roles", "channel", "client", "operation", "target", "reason", "outcome", "errorCode", "correlationId"])
 op(kind="Q", svc="backoffice", name="AdminSearchAuditLog", desc="Consulta a trilha por operador, alvo, operação, canal e período; Suporte e Curador veem só as próprias ações. A consulta também é registrada.", roles=R_ALL, reason=False, cls="read", tool="search_audit_log",
    params=obj({"operatorId": ID, "targetId": ID, "operation": s(80), "channel": d("channel"), "onlyActions": BOOL, "from": DT, "to": DT, "cursor": d("cursor")}, []),
    result=obj({"items": arr(AUDIT, 100), "nextCursor": nullable(d("cursor"))}), rfs=["RF-BKO-AUDIT-002", "RF-BKO-AUDIT-001"])
 op(kind="C", svc="backoffice", name="AdminExportAuditLog", desc="Gera um CSV com os eventos do filtro, para baixar; a exportação também entra na trilha.", roles=R_A, reason=True, cls="no-undo", tool="export_audit_log",
-   body=obj({"filter": obj({"operatorId": ID, "targetId": ID, "operation": s(80), "channel": d("channel"), "from": DT, "to": DT}, ["from", "to"])}), result=obj({"events": INT0, "download": d("download")}), events=[], rfs=["RF-BKO-AUDIT-002", "RF-BKO-MCP-006"])
+   body=obj({"filter": obj({"operatorId": ID, "targetId": ID, "operation": s(80), "channel": d("channel"), "onlyActions": BOOL, "from": DT, "to": DT}, ["from", "to"])}), result=obj({"events": INT0, "download": d("download")}), events=[], rfs=["RF-BKO-AUDIT-002", "RF-BKO-MCP-006"])
 
 # ---------------------------------------------------------------------------------------- engine
 CLASSES = {
@@ -401,6 +402,7 @@ EVENT_CONSUMERS = {
     "UserUnblocked": ["servico-alimentacao", "servico-saude", "api-agente"],
     "FamilyBlocked": ["servico-alimentacao", "servico-saude", "api-agente"],
     "FamilyUnblocked": ["servico-alimentacao", "servico-saude", "api-agente"],
+    "UserSessionsEnded": ["projeções"],
     "SensitiveDataRevealed": ["servico-alimentacao", "servico-saude"],
     "MemberMcpAccessGranted": ["projeções"],
     "MemberMcpAccessRevoked": ["projeções"],
