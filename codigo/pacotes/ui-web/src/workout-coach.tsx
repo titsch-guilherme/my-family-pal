@@ -24,7 +24,7 @@ const HOLD_MS = 400;
 const REPEAT_MS = 120;
 
 /** A touch is one step; holding it repeats. */
-function StepButton({ label, icon, onStep, disabled }: { readonly label: string; readonly icon: string; readonly onStep: () => void; readonly disabled: boolean | undefined }) {
+function StepButton({ label, icon, onStep }: { readonly label: string; readonly icon: string; readonly onStep: () => void }) {
   const step = useRef(onStep);
   step.current = onStep;
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
@@ -47,7 +47,6 @@ function StepButton({ label, icon, onStep, disabled }: { readonly label: string;
       type="button"
       className="mfp-workout-coach__step"
       aria-label={label}
-      disabled={disabled}
       onPointerDown={hold}
       onPointerUp={stop}
       onPointerLeave={stop}
@@ -149,8 +148,8 @@ export function WorkoutCoach({ variant, label, workout, progress, target, leaveL
                   <strong>{value.value}</strong>
                   <span>{value.unit}</span>
                 </p>
-                <StepButton label={value.decreaseLabel} icon={MINUS} disabled={primary?.disabled} onStep={() => value.onStep(-1)} />
-                <StepButton label={value.increaseLabel} icon={PLUS} disabled={primary?.disabled} onStep={() => value.onStep(1)} />
+                <StepButton label={value.decreaseLabel} icon={MINUS} onStep={() => value.onStep(-1)} />
+                <StepButton label={value.increaseLabel} icon={PLUS} onStep={() => value.onStep(1)} />
               </div>
             ),
           )}

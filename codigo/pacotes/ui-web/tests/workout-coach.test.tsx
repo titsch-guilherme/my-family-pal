@@ -42,10 +42,13 @@ describe('WorkoutCoach', () => {
     expect(onStep).toHaveBeenCalledTimes(5);
   });
 
-  it('says why nothing can be logged, with the steps off', () => {
-    render(panel({ values: [weight(() => {})], warning: 'Sem conexão.', primary: { label: 'Registrar série', onPress: () => {}, disabled: true } }));
+  it('says why nothing can be logged, and still lets the values change', () => {
+    const onStep = vi.fn();
+    render(panel({ values: [weight(onStep)], warning: 'Sem conexão.', primary: { label: 'Registrar série', onPress: () => {}, disabled: true } }));
     expect(screen.getByRole('status').textContent).toBe('Sem conexão.');
-    for (const name of ['Registrar série', 'Aumentar carga', 'Diminuir carga']) expect(screen.getByRole<HTMLButtonElement>('button', { name }).disabled).toBe(true);
+    expect(screen.getByRole<HTMLButtonElement>('button', { name: 'Registrar série' }).disabled).toBe(true);
+    fireEvent.click(screen.getByRole('button', { name: 'Aumentar carga' }));
+    expect(onStep).toHaveBeenCalledWith(1);
   });
 
   it('is one line with the keyboard open, and a strip outside the mode', () => {
