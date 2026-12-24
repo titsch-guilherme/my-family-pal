@@ -6,13 +6,12 @@ import { recipe, seedRecipes } from '../../../servicos-cqrs/servico-alimentacao/
 import { PEOPLE, makeHarness as makeIdentity } from '../../../servicos-cqrs/servico-identidade-familia/query-side/tests/helpers.ts';
 import { makeHarness as makeHealthCommands } from '../../../servicos-cqrs/servico-saude/command-side/tests/helpers.ts';
 import { makeHarness as makeHealth } from '../../../servicos-cqrs/servico-saude/query-side/tests/helpers.ts';
-import { createToolCatalog } from '../../src/adapters/outbound/tools/contract-tools.ts';
 import { HttpMemberContextReader } from '../../src/adapters/outbound/tools/http-member-context-reader.ts';
 import { ServiceClient } from '../../src/adapters/outbound/tools/service-client.ts';
 import type { FamilyFoodView } from '../../../servicos-cqrs/servico-alimentacao/query-side/src/domain/food-view.ts';
 import type { MirroredRecord } from '../../../servicos-cqrs/servico-alimentacao/query-side/src/ports/read-model.ts';
 import type { AnyDoc } from '../../../servicos-cqrs/servico-saude/query-side/src/domain/model.ts';
-import { PRICES, makeChat } from '../chat.ts';
+import { makeChat } from '../chat.ts';
 import { NOW } from '../helpers.ts';
 import type { ScriptedModel } from '../scripted-model.ts';
 
@@ -118,13 +117,20 @@ export const makeWorld = async (model: ScriptedModel) => {
   };
   let onScreenKey = 0;
 
+  /** What Guilherme reads on the screens. */
+  const onScreenQuery = async (slug: 'health', name: string, params: Readonly<Record<string, string>>): Promise<unknown> => {
+    const caller = { userId: PEOPLE.guilherme.userId, downstreamToken: () => `token-of-${PEOPLE.guilherme.userId}`, timeZone: 'America/Sao_Paulo', platform: 'web' as const, correlationId: 'screen', traceparent: '' };
+    const answer = await services.ask(caller, slug, name, { params: { familyId: family.familyId, ...params }, conversationId: 'none' });
+    if (answer.state !== 'ok') throw new Error(`${name}: ${JSON.stringify(answer)}`);
+    return answer.body;
+  };
+
   let now = NOW.getTime();
   healthCommands.clock.current = new Date(now);
   const chat = await makeChat(model, {
     services,
     clock: { now: () => new Date(now) },
     members: new HttpMemberContextReader(services),
-    assistant: { model, prices: PRICES, tools: createToolCatalog(services) },
   });
 
   /** What the model received from its last calls. */
@@ -140,5 +146,5 @@ export const makeWorld = async (model: ScriptedModel) => {
     healthCommands.clock.current = new Date(now);
   };
 
-  return { ...chat, wait, identity, family, other, reached, down, lost, refusing, lookups, lastAnswers, onScreen, health, healthCommands, nutritionCommands };
+  return { ...chat, wait, identity, family, other, reached, down, lost, refusing, lookups, lastAnswers, onScreen, onScreenQuery, health, healthCommands, nutritionCommands };
 };
