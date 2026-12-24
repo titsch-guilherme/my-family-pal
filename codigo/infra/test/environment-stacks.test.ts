@@ -84,7 +84,8 @@ const PUBLIC_ROUTES = {
 
 /** Functions allowed to write the write table of their service (policy id prefix in the service stack). */
 // BaseCatalogLoad: the base food catalog load applied at deploy, partition CATALOG#base only (ADR-0074 item 3).
-const WRITE_TABLE_WRITERS = ['Command', 'TestAccountPurge', 'InviteExpiry', 'Notifications', 'BaseCatalogLoad'];
+// ManagementCommand: the operators' commands on the base catalog, with no access to a family's partition (ADR-0061).
+const WRITE_TABLE_WRITERS = ['Command', 'TestAccountPurge', 'InviteExpiry', 'Notifications', 'BaseCatalogLoad', 'ManagementCommand'];
 const WRITE_ACTIONS = ['dynamodb:PutItem', 'dynamodb:UpdateItem', 'dynamodb:DeleteItem', 'dynamodb:BatchWriteItem'];
 
 describe.each(['dev', 'prod'] as const)('environment app %s', (env) => {
@@ -197,6 +198,20 @@ describe.each(['dev', 'prod'] as const)('environment app %s', (env) => {
       expect(writers.filter((id) => !WRITE_TABLE_WRITERS.some((w) => id.startsWith(`${w}ServiceRole`)))).toEqual([]);
     },
   );
+
+  it('RN-BKO-CATBASE-001: the operators reach only the base catalog of the nutrition tables, where there is a backoffice', () => {
+    const tables = statements(services.find((s) => s.name === `mfp-${env}-svc-alimentacao`)!).filter((s) => s.id.startsWith('Management') && /WriteTable|ReadTable/.test(JSON.stringify(s.Resource)));
+    const reach = tables.map((s) => [s.id.replace(/ServiceRole.*/, ''), actions(s), s.Condition]);
+    const partitions = (...keys: string[]) => ({ 'ForAllValues:StringLike': { 'dynamodb:LeadingKeys': keys.length === 1 ? keys[0] : keys } });
+    expect(reach).toEqual(
+      env === 'dev'
+        ? [
+            ['ManagementCommand', ['dynamodb:GetItem', 'dynamodb:PutItem', 'dynamodb:DeleteItem'], partitions('CATALOG#*', 'IDEMP#*')],
+            ['ManagementQuery', ['dynamodb:GetItem', 'dynamodb:BatchGetItem', 'dynamodb:Query'], partitions('CATALOG#*')],
+          ]
+        : [],
+    );
+  });
 
   it.each(['svc-alimentacao', 'svc-identidade-familia', 'svc-lista-de-espera', 'svc-saude'])(
     '%s: every queue is a DLQ or has one, every queue requires TLS and the outbox Pipe has a DLQ',

@@ -13,6 +13,9 @@ export interface ManagedBaseFood extends BaseFoodView {
   readonly loadedAt: string | undefined;
 }
 
+/** What the search and its filters use of an item. */
+export type ListedBaseFood = Omit<ManagedBaseFood, 'nutrientsPer100' | 'measures' | 'defaultMeasureId' | 'allergens' | 'notForDiets'>;
+
 /** The load names the dataset (`usda-foundation`); the backoffice, the origin itself. */
 export const originOf = (source: string | undefined): BaseOrigin => {
   if (source?.startsWith('usda')) return 'usda';
@@ -41,14 +44,14 @@ export interface BaseFoodFilter {
 /** A UPC-A is read with or without the zero that makes it an EAN-13. */
 const withoutZeros = (barcode: string): string => barcode.replace(/^0+/, '');
 
-const found = (food: ManagedBaseFood, term: string, words: ReadonlyArray<string>): boolean => {
+const found = (food: ListedBaseFood, term: string, words: ReadonlyArray<string>): boolean => {
   if (food.foodId === term || (food.barcode !== null && withoutZeros(food.barcode) === withoutZeros(term))) return true;
   const text = searchText(`${food.name} ${food.brand ?? ''}`);
   return words.length > 0 && words.every((word) => text.includes(word));
 };
 
 /** The items that meet every filter, by name. */
-export const filterBaseFoods = (foods: ReadonlyArray<ManagedBaseFood>, { term, status = 'any', verified, origin, category }: BaseFoodFilter): ManagedBaseFood[] => {
+export const filterBaseFoods = (foods: ReadonlyArray<ListedBaseFood>, { term, status = 'any', verified, origin, category }: BaseFoodFilter): ListedBaseFood[] => {
   const typed = term?.trim();
   const words = searchText(typed ?? '').split(' ').filter((word) => word !== '');
   return foods
@@ -65,7 +68,7 @@ export const filterBaseFoods = (foods: ReadonlyArray<ManagedBaseFood>, { term, s
     .map(({ food }) => food);
 };
 
-export const categoryOf = ({ category }: BaseFoodView): string => category ?? 'other';
+export const categoryOf = ({ category }: Pick<BaseFoodView, 'category'>): string => category ?? 'other';
 
 const rounded = (value: number, decimals: number): number => Number(value.toFixed(decimals));
 
@@ -83,9 +86,9 @@ export interface BaseFoodSummary {
   readonly version: number;
 }
 
-const statusOf = ({ active }: BaseFoodView): BaseFoodSummary['status'] => (active ? 'active' : 'inactive');
+const statusOf = ({ active }: Pick<BaseFoodView, 'active'>): BaseFoodSummary['status'] => (active ? 'active' : 'inactive');
 
-export const summaryOf = (food: ManagedBaseFood): BaseFoodSummary => ({
+export const summaryOf = (food: ListedBaseFood): BaseFoodSummary => ({
   baseFoodId: food.foodId,
   name: food.name,
   brand: food.brand,

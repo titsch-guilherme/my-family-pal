@@ -1,9 +1,11 @@
 import { GetCommand, QueryCommand } from '@aws-sdk/lib-dynamodb';
-import { originOf, type HistoryEntry, type ManagedBaseFood } from '../../../domain/base-catalog.ts';
+import { originOf, type HistoryEntry, type ListedBaseFood, type ManagedBaseFood } from '../../../domain/base-catalog.ts';
 import type { ManagedBaseCatalog } from '../../../ports/base-catalog-management.ts';
 import type { DocumentClientLike } from './document-client.ts';
 import { BASE_PK, BaseChangeFeed, readBaseItems, type BaseFoodRow } from './dynamo-base-items.ts';
 
+/** Fields of `ListedBaseFood` in `data`: less than half of an item. */
+const LISTED = ['foodId', 'name', 'brand', 'barcode', 'state', 'category', 'per100', 'verified', 'active', 'source'];
 const HISTORY_PK = 'CATALOG#base-history';
 
 interface LoadMark {
@@ -18,7 +20,7 @@ interface LoadMark {
 export class DynamoManagedBaseCatalog implements ManagedBaseCatalog {
   readonly #client: DocumentClientLike;
   readonly #table: string;
-  #foods = new Map<string, ManagedBaseFood>();
+  #foods = new Map<string, ListedBaseFood>();
   #changes: BaseChangeFeed;
   /** Load the instance has read; a new one may have written any item. */
   #load: LoadMark | undefined;
@@ -30,7 +32,7 @@ export class DynamoManagedBaseCatalog implements ManagedBaseCatalog {
     this.#changes = new BaseChangeFeed(client, writeTableName);
   }
 
-  async list(): Promise<ReadonlyArray<ManagedBaseFood>> {
+  async list(): Promise<ReadonlyArray<ListedBaseFood>> {
     const load = await this.#loadMark();
     if (!this.#read || load?.version !== this.#load?.version) await this.#readAll(load);
     await this.#changes.follow(async (ids) => {
@@ -63,7 +65,7 @@ export class DynamoManagedBaseCatalog implements ManagedBaseCatalog {
   }
 
   async #readAll(load: LoadMark | undefined): Promise<void> {
-    const foods = new Map<string, ManagedBaseFood>();
+    const foods = new Map<string, ListedBaseFood>();
     let start: Record<string, unknown> | undefined;
     do {
       const page = (await this.#client.send(
@@ -71,6 +73,8 @@ export class DynamoManagedBaseCatalog implements ManagedBaseCatalog {
           TableName: this.#table,
           KeyConditionExpression: 'PK = :pk AND begins_with(SK, :food)',
           ExpressionAttributeValues: { ':pk': BASE_PK, ':food': 'FOOD#' },
+          ProjectionExpression: ['version', 'loadVersion', 'loadedAt', 'updatedAt', ...LISTED.map((field) => `data.${field}`)].map((path) => path.replaceAll(/\w+/g, '#$&')).join(', '),
+          ExpressionAttributeNames: Object.fromEntries(['data', 'version', 'loadVersion', 'loadedAt', 'updatedAt', ...LISTED].map((name) => [`#${name}`, name])),
           ExclusiveStartKey: start,
         }),
       )) as { Items?: BaseFoodRow[]; LastEvaluatedKey?: Record<string, unknown> };

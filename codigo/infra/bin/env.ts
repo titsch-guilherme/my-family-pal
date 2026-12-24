@@ -29,6 +29,7 @@ import { AgenteDataStack } from '../lib/services/agente-data-stack.ts';
 import { AgenteStack, agentApiParameter } from '../lib/services/agente-stack.ts';
 import { AlimentacaoDataStack } from '../lib/services/alimentacao-data-stack.ts';
 import { AlimentacaoStack } from '../lib/services/alimentacao-stack.ts';
+import type { ManagementAccess } from '../lib/services/management-access.ts';
 import { IdentidadeFamiliaDataStack } from '../lib/services/identidade-familia-data-stack.ts';
 import { IdentidadeFamiliaStack } from '../lib/services/identidade-familia-stack.ts';
 import { SaudeDataStack } from '../lib/services/saude-data-stack.ts';
@@ -85,11 +86,12 @@ const flags = stack('flags', 'service', 'platform', 'internal', (id) => new Flag
 const identity = stack('identity', 'identity', 'platform', 'personal', (id) =>
   new IdentityStack(app, id, config, { env, key: data.key, readTable: svcData.readTable, writeTable: svcData.writeTable, flags }),
 );
+let management: ManagementAccess | undefined;
 if (config.backoffice) {
   const { backoffice } = config;
   const operators = stack('backoffice-identity', 'identity', 'web-admin-app', 'personal', (id) => new BackofficeIdentityStack(app, id, config, backoffice, { env }));
   const backofficeData = stack('backoffice-data', 'data', 'servico-backoffice', 'personal', (id) => new BackofficeDataStack(app, id, config, data.key, { env }));
-  const management = stack('backoffice-api', 'service', 'servico-backoffice', 'personal', (id) =>
+  const backofficeApi = stack('backoffice-api', 'service', 'servico-backoffice', 'personal', (id) =>
     new BackofficeStack(app, id, config, backoffice, {
       env,
       key: data.key,
@@ -104,9 +106,10 @@ if (config.backoffice) {
     new BackofficeWebStack(app, id, config, backoffice, { env, domain: new URL(backoffice.origin).hostname, version }),
   );
   // Order only, no export: it reads both ids from SSM at deploy.
-  new ssm.StringParameter(management, 'ApiIdParameter', { parameterName: backofficeApiParameter(config.name), stringValue: management.api.apiId });
+  new ssm.StringParameter(backofficeApi, 'ApiIdParameter', { parameterName: backofficeApiParameter(config.name), stringValue: backofficeApi.api.apiId });
   new ssm.StringParameter(operators, 'WebClientIdParameter', { parameterName: backofficeClientParameter(config.name), stringValue: operators.webClient.userPoolClientId });
-  web.addStackDependency(management);
+  web.addStackDependency(backofficeApi);
+  management = backofficeApi.management;
   web.addStackDependency(operators);
 }
 const api = stack('api', 'api', 'platform', 'internal', (id) =>
@@ -178,6 +181,7 @@ stack('svc-alimentacao', 'service', 'servico-alimentacao', 'personal', (id) =>
     api: api.api,
     authorizer: api.authorizer,
     version,
+    ...(management ? { management } : {}),
   }),
 );
 

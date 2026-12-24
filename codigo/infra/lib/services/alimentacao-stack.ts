@@ -9,12 +9,15 @@ import type { HttpJwtAuthorizer } from 'aws-cdk-lib/aws-apigatewayv2-authorizers
 import type * as dynamodb from 'aws-cdk-lib/aws-dynamodb';
 import * as events from 'aws-cdk-lib/aws-events';
 import * as targets from 'aws-cdk-lib/aws-events-targets';
+import * as iam from 'aws-cdk-lib/aws-iam';
 import type * as kms from 'aws-cdk-lib/aws-kms';
+import type * as lambda from 'aws-cdk-lib/aws-lambda';
 import type { Construct } from 'constructs';
 import type { EnvConfig } from '../../envs/_schema.ts';
 import { serviceDist } from '../paths.ts';
 import { SERVICE } from './alimentacao-data-stack.ts';
-import { eventSource, outboxRelay, projectorQueue, pseudonymSecretAccess, serviceAlarms, serviceFunctions, serviceRoutes } from './cqrs-service.ts';
+import { eventSource, outboxRelay, projectorQueue, pseudonymSecretAccess, serviceAlarms, serviceFunctions, serviceRoutes, type ServiceFunctionFactory } from './cqrs-service.ts';
+import { grantManagement, managementRoutes, managementVariables, type ManagementAccess } from './management-access.ts';
 import type { AlarmTarget } from '../observability/alarms.ts';
 
 export interface AlimentacaoStackProps extends StackProps {
@@ -27,6 +30,8 @@ export interface AlimentacaoStackProps extends StackProps {
   readonly version: string;
   /** Alarm topic of the environment (`mfp-<env>-observability`). */
   readonly alarms: AlarmTarget;
+  /** Management API of the environment, where it has a backoffice. */
+  readonly management?: ManagementAccess;
 }
 
 const SLUG = 'nutrition';
@@ -107,5 +112,35 @@ export class AlimentacaoStack extends Stack {
 
     // Routes (ADR-0018 paths), all behind the JWT authorizer.
     serviceRoutes({ api: props.api, authorizer: props.authorizer, slug: SLUG, command, query });
+
+    if (props.management) this.baseCatalogManagement(props.management, props.writeTable, fn, pseudonym);
+  }
+
+  /** The operators' functions (RF-BKO-CATBASE-*, ADR-0061): apart from the families' ones, with only the base catalog in reach. */
+  private baseCatalogManagement(
+    management: ManagementAccess,
+    writeTable: dynamodb.ITableV2,
+    fn: ServiceFunctionFactory,
+    pseudonym: ReturnType<typeof pseudonymSecretAccess>,
+  ): void {
+    const variables = { ...managementVariables(this, management), ...pseudonym.variables };
+    const command = fn('ManagementCommand', serviceDist(SERVICE, 'command-side', 'management'), 'index.handler', { TABLE_NAME: writeTable.tableName, ...variables });
+    const query = fn('ManagementQuery', serviceDist(SERVICE, 'query-side', 'management'), 'index.handler', { TABLE_NAME: writeTable.tableName, WRITE_TABLE_NAME: writeTable.tableName, ...variables }, 20);
+    for (const [side, handler] of [['command', command], ['query', query]] as const) {
+      grantManagement(handler, side, management);
+      pseudonym.grantRead(handler);
+    }
+    // Operators sign in to another pool: whatever goes wrong here, no family's partition is in reach.
+    const allow = (handler: lambda.Function, actions: string[], partitions: string[]) =>
+      handler.addToRolePolicy(
+        new iam.PolicyStatement({
+          actions: actions.map((action) => `dynamodb:${action}`),
+          resources: [writeTable.tableArn],
+          conditions: { 'ForAllValues:StringLike': { 'dynamodb:LeadingKeys': partitions } },
+        }),
+      );
+    allow(command, ['GetItem', 'PutItem', 'DeleteItem'], ['CATALOG#*', 'IDEMP#*']);
+    allow(query, ['GetItem', 'BatchGetItem', 'Query'], ['CATALOG#*']);
+    managementRoutes(management, SLUG, { command, query });
   }
 }
