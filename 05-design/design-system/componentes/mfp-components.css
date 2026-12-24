@@ -495,6 +495,8 @@ a.mfp-widget:hover, button.mfp-widget:hover { background-image: linear-gradient(
 .mfp-widget--familia { --_icon-bg: var(--mfp-accent-bg, var(--mfp-color-rose-100)); --_icon-fg: var(--mfp-color-rose-600); --_ring: var(--mfp-color-rose-400); }
 .mfp-widget__title { margin: 0; font: 700 11px/1.25 var(--mfp-font-sans); letter-spacing: .05em; text-transform: uppercase; color: var(--mfp-text-secondary); overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
 .mfp-widget__value { margin: 0; font: 600 28px/1.1 var(--mfp-font-display); color: var(--mfp-text-primary); }
+/* On the narrowest phones a long word ("workouts") does not fit the square at 28 px. */
+@container (max-width: 350px) { .mfp-widget--square .mfp-widget__value { font-size: 22px; } }
 .mfp-widget__label { margin: 0; font: 500 15px/1.35 var(--mfp-font-sans); color: var(--mfp-text-primary); }
 .mfp-widget__meta { margin: 0; font: 400 13px/1.4 var(--mfp-font-sans); color: var(--mfp-text-secondary); }
 .mfp-widget__foot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: var(--mfp-space-2); }

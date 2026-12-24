@@ -35,7 +35,7 @@ retangular (2x1)                          quadrado (1x1)        circular (1x1)
 | Formato | Classe | Células | Usado em |
 |---|---|---|---|
 | Retangular | `mfp-widget--rect` | 2 colunas, 1 linha | Diário da família, Cardápio de hoje, Treino de hoje, Cardápio da semana |
-| Quadrado | `mfp-widget--square` | 1 coluna, proporção 1:1; cresce na altura quando o conteúdo não cabe (texto longo, tela de 320 px, fonte grande), sem cortar | Semana de treinos |
+| Quadrado | `mfp-widget--square` | 1 coluna, proporção 1:1; cresce na altura quando o conteúdo não cabe (texto longo, tela de 320 px, fonte grande), sem cortar; valor em 22 px quando a área tem até 350 px | Semana de treinos |
 | Circular | `mfp-widget--circle` | 1 coluna, proporção 1:1, conteúdo no anel | Dia completo, Sequência, Objetivos |
 
 Grade (`mfp-widget-area` > `mfp-widget-grid`, por container query na largura da área): 2 colunas abaixo de 600 px, 4 de 600 a 899 px e 6 de 900 px em diante; o circular tem no máximo 220 px (`RN-INI-PAINEL-001`). `grid-auto-flow: dense` deixa dois quadrados ou dois circulares lado a lado no celular.
