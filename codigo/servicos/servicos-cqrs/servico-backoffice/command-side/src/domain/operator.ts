@@ -1,8 +1,7 @@
 import { DomainError } from '@mfp/service-kit/errors';
 
 export type OperatorRole = 'platform-admin' | 'support' | 'catalog-curator' | 'read-only';
-/** `locked` exists in the contract, but Cognito does not tell when it holds back an account after failed sign-ins. */
-export type OperatorStatus = 'invited' | 'active' | 'deactivated' | 'locked';
+export type OperatorStatus = 'invited' | 'active' | 'deactivated';
 
 /** An invitation is good for 72 hours (RN-BKO-ACESSO-006); the pool's temporary password has the same validity. */
 export const INVITE_TTL_MS = 72 * 60 * 60_000;

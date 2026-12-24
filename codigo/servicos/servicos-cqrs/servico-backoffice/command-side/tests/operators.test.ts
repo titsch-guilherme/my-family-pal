@@ -24,6 +24,20 @@ describe('managing operators (RF-BKO-ACESSO-006)', () => {
     expect([taken.statusCode, taken.json().code]).toEqual([409, 'operator_already_exists']);
   });
 
+  it('brings a deactivated operator back with a new invitation, as the same operator (DEC-1018)', async () => {
+    const api = await makeApi();
+    await api.query('bia', 'AdminGetMyOperator');
+    await api.confirm('rafa', 'AdminDeactivateOperator', { operatorId: 'bia', reason: REASON });
+    const body = { ...invitation, email: 'Bia@my-family-pal.com', name: 'Bia', roles: ['read-only'] };
+    expect((await api.command('rafa', 'AdminInviteOperator', { ...body, dryRun: true })).json().result.target).toEqual({ type: 'operator', id: 'bia', label: 'Bia' });
+    expect((await api.confirm('rafa', 'AdminInviteOperator', body)).json().result.operatorId).toBe('bia');
+    expect(await api.operator('bia')).toMatchObject({ status: 'invited', roles: ['read-only'] });
+    // The trail tells who came back, and the list no longer shows the passkey of the account that was replaced.
+    expect(api.trail.records.at(-1)).toMatchObject({ operation: 'AdminInviteOperator', result: 'done', target: { type: 'operator', id: 'bia' } });
+    const listed = (await api.query('rafa', 'AdminListOperators', { search: '?status=invited' })).json().items;
+    expect(listed).toMatchObject([{ operatorId: 'bia', factors: { passkeys: 0, totp: false }, lastAccessAt: START.toISOString() }]);
+  });
+
   it('C02 changes the role, and the open session has it on the next call', async () => {
     const api = await makeApi();
     expect((await api.query('bia', 'AdminListOperators')).statusCode).toBe(403);
@@ -72,10 +86,10 @@ describe('managing operators (RF-BKO-ACESSO-006)', () => {
     const api = await makeApi();
     for (const as of ['bia', 'caio']) {
       const answers = [await api.query(as, 'AdminListOperators'), await api.command(as, 'AdminInviteOperator', { ...invitation, dryRun: true })];
-      expect(answers.map((a) => [a.statusCode, a.json().code])).toEqual([[403, 'role_forbidden'], [403, 'role_forbidden']]);
+      expect(answers.map((a) => [a.statusCode, a.json().code])).toEqual([[403, 'role_not_allowed'], [403, 'role_not_allowed']]);
     }
     expect(api.trail.records).toHaveLength(4);
-    expect(api.trail.records[0]).toMatchObject({ operatorId: 'bia', roles: ['support'], operation: 'AdminListOperators', result: 'refused', code: 'role_forbidden' });
+    expect(api.trail.records[0]).toMatchObject({ operatorId: 'bia', roles: ['support'], operation: 'AdminListOperators', result: 'refused', code: 'role_not_allowed' });
   });
 
   it('lists the operators in the shape of the contract, by status and by page', async () => {
@@ -99,8 +113,8 @@ describe('managing operators (RF-BKO-ACESSO-006)', () => {
   });
 });
 
-describe('session (RF-BKO-ACESSO-003, -005, -007)', () => {
-  it('tells the operator of the token, the channel and the ends of the session', async () => {
+describe('session', () => {
+  it('RF-BKO-ACESSO-003 tells the operator of the token, the channel and the ends of the session', async () => {
     const api = await makeApi();
     const answer = (await api.query('caio', 'AdminGetMyOperator', { signedInAgo: 2 * MINUTE })).json();
     expect(answer).toMatchObject({
@@ -147,9 +161,19 @@ describe('two steps, recent sign-in and reason (RF-BKO-ACESSO-004, DEC-181)', ()
     expect((await api.command('rafa', 'AdminDeactivateOperator', body, { signedInAgo: 3 * MINUTE })).statusCode).toBe(200);
   });
 
-  it('C03 does not ask for it in a reversible action', async () => {
+  it.each([
+    ['AdminInviteOperator', { email: 'dani@my-family-pal.com', name: 'Dani', roles: ['support'], reason: REASON }],
+    ['AdminChangeOperatorRoles', { operatorId: 'bia', roles: ['platform-admin'], reason: REASON }],
+  ])('asks for it when the action gives access to the backoffice: %s (RN-BKO-ACESSO-005)', async (command, params) => {
     const api = await makeApi();
-    expect((await api.confirm('rafa', 'AdminChangeOperatorRoles', { operatorId: 'bia', roles: ['read-only'], reason: REASON }, { signedInAgo: 40 * MINUTE })).statusCode).toBe(200);
+    const old = await api.confirm('rafa', command, params, { signedInAgo: 40 * MINUTE });
+    expect([old.statusCode, old.json().code]).toEqual([401, 'reauth_required']);
+    expect((await api.confirm('rafa', command, params, { signedInAgo: 3 * MINUTE })).statusCode).toBeLessThan(300);
+  });
+
+  it('C03 does not ask for it in the other actions', async () => {
+    const api = await makeApi();
+    expect((await api.confirm('bia', 'AdminSignOutEverywhere', {}, { signedInAgo: 40 * MINUTE })).statusCode).toBe(200);
   });
 
   it('changes nothing in the preview nor without the confirmation', async () => {

@@ -100,9 +100,11 @@ export const registerCommandRoutes = (app: ServiceApp, { handlers, confirmations
           else if (!dryRun) await auditor.record(request, operation, 'failed', details, 'internal-error');
           throw error;
         }
+        // An invitation only knows its operator now; the trail is searched by target, also when it brings one back (DEC-1018).
+        const targetId = body.operatorId ?? (result as { readonly operatorId?: string } | undefined)?.operatorId;
         // The change is made and its `requested` record exists: losing this one must not tell the operator it failed.
         await auditor
-          .record(request, operation, 'done', details)
+          .record(request, operation, 'done', { ...details, targetId })
           .catch((error: unknown) => request.log.error({ error_type: error instanceof Error ? error.name : 'unknown' }, 'audit outcome not recorded'));
         return { result };
       },
