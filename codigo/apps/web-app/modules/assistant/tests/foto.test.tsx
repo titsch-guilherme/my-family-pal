@@ -1,9 +1,9 @@
 // @vitest-environment jsdom
 // RF-IA-CONVERSA-014 and the photo of RF-IA-RECEITA-001 on the screen, over a scripted gateway.
-import { act, fireEvent, screen, within } from '@testing-library/react';
+import { act, cleanup, fireEvent, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { reducePhoto } from '../src/adapters/outbound/canvas-photo-reducer.ts';
-import type { Conversation } from '../src/domain/conversation.ts';
+import { cutId, readAgain, type Conversation, type Message } from '../src/domain/conversation.ts';
 import { fitted, isAcceptedPhoto, type ReducePhoto } from '../src/domain/photo.ts';
 import { button, DONE, field, open, says, ScriptedGateway, send, setOnline, START, STARTED, write } from './harness.tsx';
 
@@ -111,6 +111,48 @@ describe('RF-IA-CONVERSA-014 Foto na conversa', () => {
     expect(thumbs()).toHaveLength(1);
   });
 
+  it('"Parar" while the photo goes up sends nothing, and the message stays to be sent again', async () => {
+    const gateway = await opened();
+    await choose();
+    await send('registra meu almoço');
+    await gateway.say(STARTED, says('Pronto.'), DONE, 'end');
+    let goUp = () => {};
+    gateway.uploads = new Promise((resolve) => (goUp = resolve));
+    await choose();
+    await send('e o jantar');
+    fireEvent.click(button('Parar'));
+    await act(async () => goUp());
+    expect(gateway.requests).toHaveLength(1);
+    expect(gateway.reads).toBe(0);
+    expect(screen.getByText('Não enviada')).toBeTruthy();
+    expect(thumbs()).toHaveLength(2);
+    await act(async () => void fireEvent.click(button('Tentar de novo')));
+    expect(gateway.requests[1]).toMatchObject({ text: 'e o jantar', photo: REDUCED });
+  });
+
+  it('each photo goes back to its own request', () => {
+    const [first, second] = [new Blob(['1']), new Blob(['2'])];
+    const asks = (messageId: string, photo?: Blob): Message => ({ messageId, role: 'user', state: 'complete', parts: [{ type: 'attachment', kind: 'image', state: 'discarded' }], ...(photo ? { photo } : {}) });
+    const answers = (messageId: string): Message => ({ messageId, role: 'assistant', state: 'complete', parts: [] });
+    const photosOf = (shown: readonly Message[], stored: readonly Message[]) => readAgain({ messages: shown }, { messages: stored }).messages.map(({ photo }) => photo);
+    // The second one was stopped before the service said which answer it was.
+    const shown = [asks('q1', first), answers('a1'), asks('q2', second), answers(cutId('q2'))];
+    expect(photosOf(shown, [asks('s1'), answers('a1'), asks('s2'), answers('a2')])).toEqual([first, undefined, second, undefined]);
+    // It never got there.
+    expect(photosOf(shown, [asks('s1'), answers('a1')])).toEqual([first, undefined]);
+    expect(photosOf([answers('a0'), ...shown.slice(2)], [asks('s0'), answers('a0')])).toEqual([undefined, undefined]);
+  });
+
+  it('there is nothing to try again when the photo was sent from another device, alone', async () => {
+    const failed: Message = { messageId: 'a1', role: 'assistant', state: 'failed', parts: [{ type: 'notice', kind: 'error', messageKey: 'assistant.error.failed', retry: true }] };
+    const alone: Message = { messageId: 'q', role: 'user', state: 'complete', parts: [{ type: 'attachment', kind: 'image', state: 'discarded' }] };
+    await opened({ conversationId: 'c1', messages: [alone, failed] });
+    expect(screen.queryByRole('button', { name: 'Tentar de novo' })).toBeNull();
+    cleanup();
+    await opened({ conversationId: 'c1', messages: [{ ...alone, parts: [...alone.parts, { type: 'text', text: 'registra' }] }, failed] });
+    expect(button('Tentar de novo')).toBeTruthy();
+  });
+
   it('[RF-IA-CONVERSA-014] C10 Histórico', async () => {
     await opened({ conversationId: 'c1', messages: [{ messageId: 'q', role: 'user', state: 'complete', parts: [{ type: 'attachment', kind: 'image', state: 'discarded' }, { type: 'text', text: 'registra meu almoço' }] }] });
     expect(screen.getByText('Foto enviada')).toBeTruthy();
@@ -172,6 +214,9 @@ describe('RF-IA-RECEITA-001 Criar uma receita a partir de foto ou de texto', () 
     await choose(file('image/jpeg', 10 * 1024 * 1024 + 1));
     expect(screen.getByRole('alert').textContent).toBe('Envie uma foto de até 10 MB.');
     expect(reduce).not.toHaveBeenCalled();
+    // Another request leaves the refusal behind.
+    await act(async () => void fireEvent.click(button('Montar o cardápio da semana')));
+    expect(screen.queryByRole('alert')).toBeNull();
     // The right type, but it does not open.
     await choose();
     expect(screen.getByRole('alert').textContent).toBe('Não consegui ler a foto. Tente outra, com mais luz.');

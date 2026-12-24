@@ -3811,7 +3811,7 @@
       "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "1c8a08bd802ad9ed",
+      "hash": "16a93c026bce439b",
       "historico": [
         {
           "rodada": "2026-12-12-r09",
@@ -4016,6 +4016,20 @@
           "revisor": "Guilherme",
           "decisao": "aprovado",
           "classe": "mecanica",
+          "regra": "DEC-003: o texto segue o requisito e a tela aprovados",
+          "divergencias": [
+            "DIV-1185"
+          ],
+          "hash": "a066e4f393581d70",
+          "hash_anterior": "7d48879203f5a0bc",
+          "feedback": "correção mecânica (DEC-003: o texto segue o requisito e a tela aprovados); DIV-1185"
+        },
+        {
+          "rodada": "2026-12-24-r35",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
           "regra": "DEC-054: vale o RF aprovado; só o destino dos textos mudou",
           "divergencias": [
             "DIV-504"
@@ -4023,6 +4037,20 @@
           "hash": "1c8a08bd802ad9ed",
           "hash_anterior": "7d48879203f5a0bc",
           "feedback": "correção mecânica (DEC-054: vale o RF aprovado; só o destino dos textos mudou); DIV-504"
+        },
+        {
+          "rodada": "2026-12-24-r35",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: soma de conteúdos já aprovados",
+          "divergencias": [
+            "DIV-504"
+          ],
+          "hash": "16a93c026bce439b",
+          "hash_anterior": "a066e4f393581d70",
+          "feedback": "correção mecânica (DEC-054: soma de conteúdos já aprovados); DIV-504"
         }
       ]
     },

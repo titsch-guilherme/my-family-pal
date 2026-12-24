@@ -90,17 +90,18 @@ export function AssistantPage() {
 
   const ask = (request: string, options: { readonly clientMessageId?: string; readonly suggestionId?: string; readonly choice?: Choice; readonly photo?: Blob; readonly dictated?: boolean } = {}) => {
     const locale = document.documentElement.lang === 'pt-BR' ? 'pt-BR' : 'en-US';
+    photo.dismissProblem();
     void talk.ask({ clientMessageId: newIdempotencyKey(), text: request, locale, ...options });
   };
-  const retry = (message: Message) => {
+  /** `undefined`: there is nothing to ask again. */
+  const retryOf = (message: Message): (() => void) | undefined => {
     const request = message.role === 'user' ? message : requestOf(conversation, message);
-    if (!request) return;
+    // A photo sent from another device is not here, nor on the service.
+    if (!request || (!textOf(request) && !request.photo)) return undefined;
     // The service never took it, or refused it before it began: the same request. Otherwise its answer already exists.
     const same = request.state === 'not_sent' || message.refuses !== undefined;
     const again = { ...(request.photo ? { photo: request.photo } : {}), ...(request.dictated ? { dictated: true } : {}) };
-    // The photo is gone, here and on the service, and nothing was written: there is nothing to ask again.
-    if (!textOf(request) && !request.photo) return;
-    ask(textOf(request), same ? { ...again, clientMessageId: request.messageId, ...(request.choice ? { choice: request.choice } : {}) } : again);
+    return () => ask(textOf(request), same ? { ...again, clientMessageId: request.messageId, ...(request.choice ? { choice: request.choice } : {}) } : again);
   };
 
   // The limit, a pause or the end of the person's time in the family may have come in the middle of the conversation.
@@ -253,7 +254,7 @@ export function AssistantPage() {
           onPickPhoto={takesPhotos && !disabled ? photo.pick : undefined}
           photoProblem={photo.problem}
           onRate={online ? (messageId, feedback) => void talk.rate(messageId, feedback) : undefined}
-          onRetry={busy || disabled ? undefined : retry}
+          onRetry={busy || disabled ? undefined : retryOf}
           // A card already shown can still be decided when the limit or a pause begins: it calls no model.
           onDecide={answering || !online ? undefined : (pendingActionId, decision) => void talk.decide(pendingActionId, decision)}
           onAdjust={

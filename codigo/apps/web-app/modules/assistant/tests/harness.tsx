@@ -77,7 +77,12 @@ export class ScriptedGateway implements AssistantGateway {
     this.stopped.push(messageId);
     return Promise.resolve();
   };
-  async *send(request: AssistantRequest): AsyncGenerator<AnswerEvent> {
+  /** Holds the photos on their way up until the test lets them go. */
+  uploads: Promise<void> | undefined;
+  async *send(request: AssistantRequest, { signal, onUploaded }: { readonly signal?: AbortSignal; readonly onUploaded?: () => void } = {}): AsyncGenerator<AnswerEvent> {
+    if (request.photo) await this.uploads;
+    signal?.throwIfAborted();
+    onUploaded?.();
     this.requests.push(request);
     for (;;) {
       const next = this.#queue.shift();

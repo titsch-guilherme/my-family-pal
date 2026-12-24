@@ -100,6 +100,21 @@ describe('talk', () => {
     expect(talk.current()).toMatchObject({ notRated: 'a', messages: [{ rating: 'helped' }] });
   });
 
+  it('keeps the last rating when only the one before it does not arrive', async () => {
+    const first = Promise.withResolvers<void>();
+    let calls = 0;
+    const rate = () => (calls++ === 0 ? first.promise : Promise.resolve());
+    const answered: Conversation = { conversationId: 'c1', messages: [{ messageId: 'a', role: 'assistant', state: 'complete', parts: [{ type: 'text', text: 'Oi.' }] }] };
+    const talk = createTalk(gatewayWith(async function* () {}, { rate }), answered);
+    void talk.rate('a', { rating: 'helped' });
+    const second = talk.rate('a', { rating: 'not_helped' });
+    first.reject(new Error('offline'));
+    await second;
+    expect(calls).toBe(2);
+    expect(talk.current()).toMatchObject({ messages: [{ rating: 'not_helped' }] });
+    expect(talk.current().notRated).toBeUndefined();
+  });
+
   it('keeps the conversation of the first answer in the next request', async () => {
     const send = vi.fn(async function* (): AsyncGenerator<AnswerEvent> {
       yield STARTED;

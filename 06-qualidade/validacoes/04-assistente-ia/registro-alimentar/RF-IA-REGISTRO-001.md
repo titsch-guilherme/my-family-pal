@@ -71,19 +71,38 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Descrição com medidas |  |  |  |  |  |  |
-| C02 Nada registrado sem o toque |  |  |  |  |  |  |
-| C03 Registrar |  |  |  |  |  |  |
-| C04 Valores vêm do catálogo |  |  |  |  |  |  |
-| C05 Quantidade não dita |  |  |  |  |  |  |
-| C06 Alimento não encontrado |  |  |  |  |  |  |
-| C07 Ambiguidade |  |  |  |  |  |  |
-| C08 Comi o planejado |  |  |  |  |  |  |
-| C09 Para o dependente |  |  |  |  |  |  |
-| C10 Aviso de restrição |  |  |  |  |  |  |
-| C11 Dia futuro |  |  |  |  |  |  |
-| C12 Dependente com conta |  |  |  |  |  |  |
-| C13 Tudo ou nada |  |  |  |  |  |  |
+| C01 Descrição com medidas | agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C01 Descrição com medidas | web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C02 Nada registrado sem o toque | and |  |  |  |  |  |
+| C02 Nada registrado sem o toque | ios |  |  |  |  |  |
+| C02 Nada registrado sem o toque | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/propostas.test.tsx` | Local (Vitest) | E1 | passou |
+| C02 Nada registrado sem o toque | agente |  |  |  |  |  |
+| C03 Registrar | agente |  |  |  |  |  |
+| C03 Registrar | ali |  |  |  |  |  |
+| C03 Registrar | and |  |  |  |  |  |
+| C03 Registrar | ios |  |  |  |  |  |
+| C03 Registrar | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/propostas.test.tsx` | Local (Vitest) | E1 | passou |
+| C03 Registrar | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (Chromium) | E1 | passou |
+| C04 Valores vêm do catálogo | agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C04 Valores vêm do catálogo | web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C05 Quantidade não dita | agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C05 Quantidade não dita | web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C06 Alimento não encontrado | agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C06 Alimento não encontrado | web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C07 Ambiguidade | agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C07 Ambiguidade | web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C08 Comi o planejado | agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C08 Comi o planejado | web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C09 Para o dependente | agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C09 Para o dependente | web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C10 Aviso de restrição | agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C10 Aviso de restrição | web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C11 Dia futuro | agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C11 Dia futuro | web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C12 Dependente com conta | agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C12 Dependente com conta | web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C13 Tudo ou nada | agente |  |  |  |  |  |
+| C13 Tudo ou nada | web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 
 ## 2. Execuções
 
@@ -91,6 +110,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
+| E1 | 2026-12-24 | `ae3d6624` | Local Linux (nuvem): Vitest (web-app: assistant 100, ui-web 120) e capturas no Chromium | passou | PR titsch-guilherme/my-family-pal#515; anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/` |
 
 ## 3. RNF verificados junto
 
