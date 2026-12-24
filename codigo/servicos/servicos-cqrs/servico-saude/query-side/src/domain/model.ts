@@ -202,6 +202,10 @@ export interface Session extends DocBase<'SESSION'> {
   readonly createdAt: string;
 }
 
+/** What the Home counts a session by (`GetHomeHealthSummary`): everything but the exercises and sets, most of its size. */
+export const SESSION_HEADER = ['id', 'memberId', 'status', 'workoutId', 'workoutName', 'performedAt', 'createdAt', 'planId', 'planPosition'] as const;
+export type SessionHeader = Pick<Session, (typeof SESSION_HEADER)[number]>;
+
 export type GoalType = 'body_weight' | 'body_measure' | 'performance';
 export type GoalStatus = 'active' | 'completed' | 'archived';
 

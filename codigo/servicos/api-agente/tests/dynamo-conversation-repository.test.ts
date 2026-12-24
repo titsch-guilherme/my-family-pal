@@ -142,8 +142,8 @@ describe('one request of a conversation', () => {
     await repository.requestStop('g', 'b', 'm1-2');
     expect(await repository.stopRequested('g', 'b', 'm1-2')).toBe(true);
     table.conflicts = 2;
-    await repository.finishTurn('g', 'b', answer('m1-2', 'interrupted'), { updatedAt: at(1) });
-    expect((await repository.find('g', 'b'))?.messages.at(-1)).toMatchObject({ messageId: 'm1-2', state: 'interrupted' });
+    await repository.finishTurn('g', 'b', { ...answer('m1-2', 'interrupted'), filtered: true }, { updatedAt: at(1) });
+    expect((await repository.find('g', 'b'))?.messages.at(-1)).toMatchObject({ messageId: 'm1-2', state: 'interrupted', filtered: true });
   });
 
   it('a first request sent twice at once is being answered, and not missing', async () => {
@@ -165,6 +165,44 @@ describe('one request of a conversation', () => {
     expect(await repository.stopRequested('g', 'b', 'm1-2')).toBe(true);
     await repository.finishTurn('g', 'b', answer('m1-2', 'complete'), { updatedAt: at(1) });
     expect(table.items.filter((item) => item.PK === 'USER#g#CONV#b')).toEqual([]);
+  });
+
+  it('waits for one touch: decided once, with one outcome, and cleared by another request', async () => {
+    const { table, repository } = setup();
+    const action = { pendingActionId: 'p1', conversationId: 'b', messageId: 'm1-2', familyId: 'f', actor: { memberId: 'guilherme', displayName: 'Guilherme', role: 'admin' }, steps: [{ tool: 't', command: { service: 's', name: 'C', body: {} }, line: 'l', level: 'simple' }], expiresAt: at(5), state: 'pending' } as const;
+    await repository.startTurn('g', turn('b', 1, 0));
+    await repository.finishTurn('g', 'b', answer('m1-2', 'complete'), { updatedAt: at(1), pendingAction: action });
+    expect((await repository.find('g', 'b'))?.pendingActionId).toBe('p1');
+    expect(await repository.findAction('g', 'p1')).toEqual(action);
+    expect(await repository.findAction('m', 'p1')).toBeUndefined();
+
+    const confirmed = { ...action, state: 'confirmed' } as const;
+    expect(await repository.decideAction('g', confirmed, answer('m1-2', 'complete'))).toBe(true);
+    expect(await repository.decideAction('g', { ...action, state: 'cancelled' }, answer('m1-2', 'complete'))).toBe(false);
+    await repository.finishAction('g', { ...action, state: 'done' }, answer('m1-2', 'complete'));
+    await repository.finishAction('g', { ...action, state: 'failed' }, answer('m1-2', 'complete'));
+    expect(await repository.findAction('g', 'p1')).toMatchObject({ state: 'done' });
+
+    await repository.startTurn('g', turn('b', 2, 2));
+    await repository.finishTurn('g', 'b', answer('m2-2', 'complete'), { updatedAt: at(2), pendingAction: { ...action, pendingActionId: 'p2', messageId: 'm2-2' } });
+    await repository.startTurn('g', turn('b', 3, 3));
+    expect((await repository.find('g', 'b'))?.pendingActionId).toBeUndefined();
+    expect(await repository.decideAction('g', { ...confirmed, pendingActionId: 'p2', messageId: 'm2-2' }, answer('m2-2', 'complete'))).toBe(false);
+
+    // Deleted while the command was going out: the message does not come back.
+    await repository.delete('g', 'b');
+    await repository.finishAction('g', { ...confirmed, pendingActionId: 'p2' }, answer('m2-2', 'complete'));
+    expect(table.items.filter((item) => item.PK === 'USER#g#CONV#b')).toEqual([]);
+    // Nor do the actions of it, which carry names of people. Those of other conversations stay.
+    expect(await repository.findAction('g', 'p2')).toBeUndefined();
+  });
+
+  it('deletes the actions of the conversation and keeps those of the others', async () => {
+    const { table, repository } = setup();
+    const stored = (id: string, conversationId: string, PK = 'USER#g') => ({ PK, SK: `ACTION#${id}`, pendingActionId: id, conversationId });
+    table.items.push(stored('p-b', 'b'), stored('p-a', 'a'), stored('p-m', 'b', 'USER#m'));
+    await repository.delete('g', 'b');
+    expect(table.items.filter((item) => item.SK.startsWith('ACTION#')).map((item) => item.SK)).toEqual(['ACTION#p-a', 'ACTION#p-m']);
   });
 
   it('counts requests and cost', async () => {

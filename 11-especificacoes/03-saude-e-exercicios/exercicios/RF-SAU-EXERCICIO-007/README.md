@@ -4,7 +4,7 @@ status: gerado
 rf: RF-SAU-EXERCICIO-007
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/exercicios]
 afeta: [servico-saude, app-android, app-ios, web-app]
-atualizado: 2026-12-23
+atualizado: 2026-12-24
 ---
 
 # RF-SAU-EXERCICIO-007 — Vídeo de execução do exercício (link do YouTube da família)
@@ -20,7 +20,7 @@ Requisito: [RF-SAU-EXERCICIO-007](../../../../01-requisitos-funcionais/03-saude-
 | `servico-saude` | [servico-saude.md](servico-saude.md) | implementada | pronta |
 | `app-android` | [app-android.md](app-android.md) | a fazer | pronta |
 | `app-ios` | [app-ios.md](app-ios.md) | a fazer | pronta |
-| `web-app` | [web-app.md](web-app.md) | em implementação | pronta |
+| `web-app` | [web-app.md](web-app.md) | a atualizar | pronta |
 
 ## Contratos (costura entre componentes)
 

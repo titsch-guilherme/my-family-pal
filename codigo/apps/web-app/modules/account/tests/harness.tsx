@@ -6,6 +6,7 @@ import { render } from '@testing-library/react';
 import { MemoryRouter, Route, Routes, useLocation } from 'react-router';
 import { createFakeAccountGateway, createFakeAccountState, type FakeAccountState } from '../src/adapters/outbound/fake-account-gateway.ts';
 import { AccountDependenciesProvider } from '../src/di/account-dependencies.tsx';
+import type { AccountGateway } from '../src/domain/account-gateway.ts';
 import accountModule from '../src/module.tsx';
 
 // These scenarios are written against the pt-BR texts; rf-*-en-us tests cover en-US, the primary language.
@@ -20,13 +21,13 @@ function Where() {
   );
 }
 
-export async function renderAccount(path: string, state: FakeAccountState = createFakeAccountState()) {
+export async function renderAccount(path: string, state: FakeAccountState = createFakeAccountState(), gateway: Partial<AccountGateway> = {}) {
   const config = parseRuntimeConfig({ environment: 'local', auth: { mode: 'dev' }, flags: {} });
   const runtime = createWebRuntime(config, { app: 'web-app', origin: 'http://localhost', fetch: async () => Response.json({}) });
   await runtime.session.initialize();
   render(
     <WebRuntimeProvider runtime={runtime}>
-      <AccountDependenciesProvider gateway={createFakeAccountGateway(state)}>
+      <AccountDependenciesProvider gateway={{ ...createFakeAccountGateway(state), ...gateway }}>
         <MemoryRouter initialEntries={[path]}>
           <Routes>
             <Route path="/home" element={<Where />} />

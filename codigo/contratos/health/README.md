@@ -14,7 +14,7 @@ JSON Schema (draft 2020-12) dos commands, queries e eventos do `servico-saude` (
 - **Queries** (`queries/<Nome>.v1.json`): `params` (query string) e `result` (corpo da resposta).
 - **Eventos** (`events/<Nome>.v1.json`): schema do campo `data` do envelope CloudEvents 1.0 (`type` = `mfp.health.<Nome>.v1`), sem valores de medidas, cargas nem notas.
 - **Transporte:** toda chamada a `/api/health` (commands e queries) leva o cabeçalho `X-Time-Zone` com o fuso IANA do aparelho (ex.: `America/Sao_Paulo`). O serviço calcula nesse fuso o "hoje" (AAAA-MM-DD) das checagens de data futura, do registro inicial do objetivo e do prazo, o dia da semana e a hora local do `PlanDay.time` (próximo treino). Sem o cabeçalho, vale `America/Sao_Paulo`; fuso inválido responde 400 com `code` `invalid-time-zone` (DEC-120).
-- Validação: os 71 schemas compilam no Ajv 2020 (`ajv/dist/2020` + `ajv-formats`), o mesmo validador do `@mfp/service-kit`.
+- Validação: os 74 schemas compilam no Ajv 2020 (`ajv/dist/2020` + `ajv-formats`), o mesmo validador do `@mfp/service-kit`.
 
 | Contrato | O que faz | Ferramenta do assistente | Requisitos |
 |---|---|---|---|
@@ -30,6 +30,8 @@ JSON Schema (draft 2020-12) dos commands, queries e eventos do `servico-saude` (
 | [`CMD-ArchiveWorkoutPlan`](commands/ArchiveWorkoutPlan.v1.json) | Guarda o plano ativo; os treinos dele ficam livres. | archive_workout_plan | RF-SAU-TREINO-018 |
 | [`CMD-ChooseWorkoutPlan`](commands/ChooseWorkoutPlan.v1.json) | Escolhe um plano guardado como o ativo: o próprio volta; o de outro membro vira cópia independente. | choose_workout_plan | RF-SAU-TREINO-018 |
 | [`CMD-DeleteWorkoutPlan`](commands/DeleteWorkoutPlan.v1.json) | Exclui um plano guardado; os treinos dele ficam livres. | delete_workout_plan | RF-SAU-TREINO-018 |
+| [`QRY-GetTrainingDefaults`](queries/GetTrainingDefaults.v1.json) | Padrões de série do membro (séries, repetições, tempo e descanso de um exercício novo); sem preferência, os do app. | get_training_defaults | RF-SAU-TREINO-019 |
+| [`CMD-SetTrainingDefaults`](commands/SetTrainingDefaults.v1.json) | Define os quatro padrões de série do membro; não muda os exercícios que já estão nos treinos. | set_training_defaults | RF-SAU-TREINO-019 |
 | [`CMD-LogWorkoutSession`](commands/LogWorkoutSession.v1.json) | Registro rápido de uma sessão feita (sem execução guiada); séries opcionais. | log_workout_session | RF-SAU-TREINO-007 |
 | [`CMD-UpdateWorkoutSession`](commands/UpdateWorkoutSession.v1.json) | Corrige uma sessão salva (data, duração, séries, notas); recalcula recordes. | não exposto | RF-SAU-TREINO-007, RF-SAU-EXERCICIO-006 |
 | [`CMD-DeleteWorkoutSession`](commands/DeleteWorkoutSession.v1.json) | Exclui uma sessão salva; recalcula recordes. | não exposto | RF-SAU-TREINO-007, RF-SAU-EXERCICIO-006 |
@@ -40,6 +42,7 @@ JSON Schema (draft 2020-12) dos commands, queries e eventos do `servico-saude` (
 | [`EVT-WorkoutPlanSet`](events/WorkoutPlanSet.v1.json) | Plano criado, alterado ou reativado (passa a ser o ativo). | não exposto | RF-SAU-TREINO-006, RF-SAU-TREINO-010 |
 | [`EVT-WorkoutPlanArchived`](events/WorkoutPlanArchived.v1.json) | Plano ativo guardado; os treinos dele ficam livres. | não exposto | RF-SAU-TREINO-018 |
 | [`EVT-WorkoutPlanDeleted`](events/WorkoutPlanDeleted.v1.json) | Plano guardado excluído; os treinos dele ficam livres. | não exposto | RF-SAU-TREINO-018 |
+| [`EVT-TrainingDefaultsSet`](events/TrainingDefaultsSet.v1.json) | Padrões de série do membro alterados. | não exposto | RF-SAU-TREINO-019 |
 | [`EVT-WorkoutCopied`](events/WorkoutCopied.v1.json) | Treino ou plano copiado para outro membro. | não exposto | RF-SAU-TREINO-016 |
 | [`EVT-WorkoutSessionCompleted`](events/WorkoutSessionCompleted.v1.json) | Sessão salva (registro rápido ou execução guiada); faz o plano avançar e atualiza histórico e recordes. | não exposto | RF-SAU-TREINO-007, RF-SAU-EXECUCAO-007, RF-SAU-EXECUCAO-008 |
 | [`EVT-WorkoutSessionUpdated`](events/WorkoutSessionUpdated.v1.json) | Sessão salva corrigida. | não exposto | RF-SAU-TREINO-007 |

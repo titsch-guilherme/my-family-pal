@@ -135,9 +135,12 @@
 .bl-form .mfp-chip .mfp-chip__check, .bl-form .mfp-chip[aria-pressed='true'] .mfp-chip__check { display: none; }
 /* The swap sheet rows draw a smaller art (44 px), as the prototype. */
 .tp-ex__art--sm { width: 44px; height: 44px; margin-block: 2px; }
-/* TreinosPlano: a snackbar sits above the dock and the TabBar (prototype tp-snack--dock). */
+/* TreinosPlano: 24 px above the TabBar, or above the bottom from 840 px (prototype tp-snack--tabbar). */
+body:has(.tp-screen) .mfp-snackbar-host { bottom: calc(var(--mfp-size-tabbar) + var(--mfp-space-6)); }
+@media (min-width: 840px) { body:has(.tp-screen) .mfp-snackbar-host { bottom: var(--mfp-space-6); } }
+/* With the dock, the snackbar sits above it and the TabBar, which ends at 600 px (prototype tp-snack--dock). */
 body:has(.tp-screen .mfp-action-dock) .mfp-snackbar-host { bottom: 164px; }
-@media (min-width: 840px) { body:has(.tp-screen .mfp-action-dock) .mfp-snackbar-host { bottom: 104px; } }
+@media (min-width: 600px) { body:has(.tp-screen .mfp-action-dock) .mfp-snackbar-host { bottom: 104px; } }
 .mfp-plan-copy-dest { display: flex; flex-direction: column; gap: var(--mfp-space-2); }
 .tp-ss--lifted { border: 1.5px dashed var(--mfp-action-primary-bg); border-radius: var(--mfp-radius-md); background: var(--mfp-bg-surface); box-shadow: var(--mfp-shadow-raised); }
 

@@ -1,0 +1,53 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "03-saude-e-exercicios",
+  "rodada": "2026-12-23-r34",
+  "gerado_em": "2026-12-23T20:48:17",
+  "exportado_em": "2026-12-23T20:53:00Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Aprovação dada por escrito na thread do projeto em 2026-12-23 20:53 UTC (\"ambos aprovados\"), sem exportação da página; arquivo montado pelo agente com os hashes da rodada.",
+  "itens": {
+    "PQ:SAU-P-30": {
+      "tipo": "PQ",
+      "id": "SAU-P-30",
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "72f587022a06e655"
+    },
+    "PQ:SAU-P-31": {
+      "tipo": "PQ",
+      "id": "SAU-P-31",
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "b58a04c0af70bc92"
+    },
+    "RF:RF-SAU-TREINO-019": {
+      "tipo": "RF",
+      "id": "RF-SAU-TREINO-019",
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "10a5fb41ce32d0b3"
+    },
+    "CAP:treinos": {
+      "tipo": "CAP",
+      "id": "CAP-SAU-TREINO",
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "4e6fc09e38c259c7"
+    },
+    "ART:catalogo-de-textos": {
+      "tipo": "ART",
+      "id": "ART-TEXTOS",
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "ab27610d2cc9cea0"
+    },
+    "CT:RF-SAU-TREINO-019": {
+      "tipo": "CT",
+      "id": "RF-SAU-TREINO-019 · casos de teste",
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "3c8cb3c68255ea2d"
+    }
+  }
+}

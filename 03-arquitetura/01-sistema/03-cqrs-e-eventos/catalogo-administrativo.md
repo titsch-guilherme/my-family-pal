@@ -3,7 +3,7 @@ id: ARQ-CATALOGO-ADMINISTRATIVO
 status: proposto
 deriva_de: [01-requisitos-funcionais/05-backoffice, 03-arquitetura/01-sistema/02-decisoes-adr/0060-identidade-dos-operadores-sso-passkey-e-mfa.md, 03-arquitetura/01-sistema/02-decisoes-adr/0061-api-de-gestao-contrato-unico-espelho-administrativo-e-lotes.md, 03-arquitetura/01-sistema/02-decisoes-adr/0062-servidor-mcp-do-backoffice.md]
 afeta: [web-admin-app, mcp-backoffice, servico-identidade-familia, servico-alimentacao, servico-saude, api-agente, codigo/contratos]
-atualizado: 2026-12-14
+atualizado: 2026-12-23
 ---
 
 # Catálogo administrativo (API de gestão do backoffice)
@@ -44,7 +44,8 @@ Schemas executáveis (JSON Schema 2020-12): `codigo/contratos/<serviço>/admin/{
 | 400 | `sensitive_param_in_url` | `term` ou `reason` na query string em vez do cabeçalho `X-Mfp-Admin-Params` |
 | 400 | `confirmation_required` | Command de duas etapas executado sem `confirmationId`, em qualquer canal |
 | 401 | `reauth_required` | Ação com passkey sem passkey nos últimos 5 minutos |
-| 403 | `role_forbidden` | Papel do operador não permite a operação |
+| 403 | `operator_inactive` | Sessão válida de quem não é operador ativo (convite pendente ou conta desativada) |
+| 403 | `role_not_allowed` | Papel do operador não permite a operação |
 | 403 | `sensitive_not_revealed` | Alteração de dado sensível sem revelação ativa |
 | 409 | `confirmation_mismatch` | `confirmationId` vencido, já usado ou de outros parâmetros |
 | 409 | `batch_preview_expired` | Aplicar uma prévia de lote com mais de 24 horas |
@@ -233,8 +234,8 @@ Schemas: [`codigo/contratos/backoffice/admin/`](../../../codigo/contratos/backof
 
 | ID | Papéis | Entrada principal | Eventos | Confirmação | Ferramenta MCP | Requisitos |
 |---|---|---|---|---|---|---|
-| `CMD-AdminInviteOperator` | Admin da plataforma | `email`, `name`, `roles` | — | duas etapas | `invite_operator` | RF-BKO-ACESSO-006, RF-BKO-ACESSO-002 |
-| `CMD-AdminChangeOperatorRoles` | Admin da plataforma | `operatorId`, `roles` | — | duas etapas | `change_operator_roles` | RF-BKO-ACESSO-006, RF-BKO-ACESSO-007 |
+| `CMD-AdminInviteOperator` | Admin da plataforma | `email`, `name`, `roles` | — | duas etapas + passkey | `invite_operator` | RF-BKO-ACESSO-006, RF-BKO-ACESSO-002 |
+| `CMD-AdminChangeOperatorRoles` | Admin da plataforma | `operatorId`, `roles` | — | duas etapas + passkey | `change_operator_roles` | RF-BKO-ACESSO-006, RF-BKO-ACESSO-007 |
 | `CMD-AdminDeactivateOperator` | Admin da plataforma | `operatorId` | — | duas etapas + passkey | `deactivate_operator` | RF-BKO-ACESSO-006, RF-BKO-ACESSO-004, RF-BKO-MCP-007 |
 | `CMD-AdminResetOperatorFactors` | Admin da plataforma | `operatorId` | — | duas etapas + passkey | `reset_operator_factors` | RF-BKO-ACESSO-008, RF-BKO-ACESSO-004 |
 | `CMD-AdminSignOutEverywhere` | Admin da plataforma, Suporte, Curador, Leitura | — | — | duas etapas | `sign_out_everywhere` | RF-BKO-ACESSO-005 |

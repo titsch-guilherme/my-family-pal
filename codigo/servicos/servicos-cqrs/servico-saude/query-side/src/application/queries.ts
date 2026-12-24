@@ -369,7 +369,7 @@ const handlersOf = (deps: QueryDeps) => {
         read.list(familyId, 'PLAN'),
         read.list(familyId, 'PLANLOG'),
         read.list(familyId, 'WORKOUT'),
-        read.list(familyId, 'SESSION'),
+        read.listSessionHeaders(familyId),
         read.list(familyId, 'GOAL'),
         read.list(familyId, 'ENTRY'),
         read.list(familyId, 'ASSESSMENT'),

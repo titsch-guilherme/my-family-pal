@@ -112,7 +112,7 @@ class FaltaDaDecisaoTest(unittest.TestCase):
         self.assertIn("arquivada em 2026-12-14 (módulo 00 fechado (informado))", texto)
 
     def test_unknown_decision_points_to_the_register(self):
-        self.assertEqual(self.falta("DEC-902"), f"DEC-902 não está em {ad.DECISOES_MD}")
+        self.assertEqual(self.falta("DEC-902"), f"DEC-902 não está em {ad.DECISOES_DIR}")
 
     def test_archived_decision_still_blocks(self):
         cfg = {"adiamentos": [{"rf": RF_A, "verificacoes": ["criterios"], "decisao": "DEC-901", "gatilho": "x"}]}

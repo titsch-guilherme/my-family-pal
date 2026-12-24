@@ -4,6 +4,7 @@ import { cleanup, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 import { GUILHERME } from '../src/adapters/outbound/fake-household.ts';
 import { doneSetCount } from '../src/domain/session.ts';
+import { goBack } from './harness.tsx';
 import { click, heading, open, sessionOf } from './session-helpers.ts';
 
 afterEach(cleanup);
@@ -79,5 +80,42 @@ describe('RF-SAU-EXECUCAO-009 Retomar sessão interrompida', () => {
     expect(await screen.findByText('Treino em andamento')).toBeTruthy();
     await click('Continuar', 'link');
     expect(await screen.findByRole('link', { name: 'Sair da execução (o treino continua em andamento)' })).toBeTruthy();
+  });
+
+  it('[RF-SAU-EXECUCAO-009] C01 sair no instante em que a execução aparece: a lista fica na tela', async () => {
+    // The screen still had the asked workout in the address and took it out after the exit, which reopened the session.
+    await open('/workouts');
+    let left = 0;
+    const appeared = new MutationObserver(() => {
+      const exit = screen.queryByRole('link', { name: 'Sair da execução (o treino continua em andamento)' });
+      if (exit && left === 0) {
+        left += 1;
+        exit.click();
+      }
+    });
+    appeared.observe(document.body, { childList: true, subtree: true });
+    await click(/^Iniciar treino · Dia/);
+    await waitFor(() => expect(left).toBe(1));
+    appeared.disconnect();
+    expect(await heading('Treinos')).toBeTruthy();
+    expect(await screen.findByText('Treino em andamento')).toBeTruthy();
+  });
+
+  it('[RF-SAU-EXECUCAO-009] C01 voltar enquanto o treino ainda começa: a resposta do serviço não reabre a execução', async () => {
+    let release: (() => void) | null = null;
+    const fake = await open('/workouts', {
+      edit: (f) => {
+        const startSession = f.session.startSession.bind(f.session);
+        f.session.startSession = (...args) => new Promise((done, failed) => (release = () => void startSession(...args).then(done, failed)));
+      },
+    });
+    await click(/^Iniciar treino · Dia/);
+    await waitFor(() => expect(release).not.toBeNull());
+    goBack();
+    await heading('Treinos');
+    release!();
+    await waitFor(() => expect(sessionOf(fake)).toBeTruthy());
+    await new Promise((r) => setTimeout(r, 200));
+    expect(screen.getByRole('heading', { level: 1, name: 'Treinos' })).toBeTruthy();
   });
 });

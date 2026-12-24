@@ -1,4 +1,4 @@
-import type { AnyDoc, DocKind, DocMap, FamilyDirectory } from '../domain/model.ts';
+import type { AnyDoc, DocKind, DocMap, FamilyDirectory, SessionHeader } from '../domain/model.ts';
 
 /** Family projection with its own version (optimistic writes by concurrent projector runs). */
 export interface StoredDirectory {
@@ -16,6 +16,8 @@ export type DocProgress = { readonly version: number } | 'removed' | undefined;
 export interface ReadModelRepository {
   get<K extends DocKind>(familyId: string, kind: K, id: string): Promise<DocMap[K] | undefined>;
   list<K extends DocKind>(familyId: string, kind: K, memberId?: string | null): Promise<DocMap[K][]>;
+  /** Every session of the family without its exercises: the history grows without end and the Home reads all of it. */
+  listSessionHeaders(familyId: string): Promise<SessionHeader[]>;
   /**
    * How far the projection got with one document (ADR-0078): its version, `removed` when it left a tombstone, or
    * `undefined` when the projection has not seen it yet.

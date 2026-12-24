@@ -31,6 +31,10 @@ export interface Message {
   readonly inputMode?: 'text' | 'voice';
   readonly rating?: 'helped' | 'not_helped';
   readonly parts: readonly MessagePart[];
+  /** Stored while a confirmed action goes out: past this time, whoever was executing it is gone. Never sent to the apps. */
+  readonly executingUntil?: string;
+  /** The content filter refused this answer or its request: the model must not read either again. Never sent to the apps. */
+  readonly filtered?: true;
 }
 
 export interface ConversationSummary {
@@ -42,6 +46,8 @@ export interface ConversationSummary {
 }
 
 export interface Conversation extends ConversationSummary {
+  /** The action waiting for a touch, when there is one: another request, a touch or a deletion clears it. */
+  readonly pendingActionId?: string;
   /** Oldest first. */
   readonly messages: readonly Message[];
 }
@@ -50,13 +56,6 @@ export interface Conversation extends ConversationSummary {
 export const retentionCutoff = (now: Date): string => new Date(now.getTime() - RETENTION_DAYS * DAY_MS).toISOString();
 
 export const isRetained = (updatedAt: string, now: Date): boolean => updatedAt > retentionCutoff(now);
-
-const closePart = (part: MessagePart): MessagePart =>
-  (part.type === 'confirmation' || part.type === 'proposal') && part.state === 'pending' ? { ...part, state: 'expired' } : part;
-
-/** A reopened conversation shows its pending confirmations and proposals as closed (RN-IA-CONVERSA-012). */
-export const closePendingCards = (messages: readonly Message[]): Message[] =>
-  messages.map((message) => ({ ...message, parts: message.parts.map(closePart) }));
 
 /** Most messages `QRY-GetConversation` returns: the newest ones. */
 export const MAX_MESSAGES = 200;

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- GERADO por 01-requisitos-funcionais/_artefatos/_ferramentas/catalogo_de_textos.py a partir de 01-requisitos-funcionais/_artefatos/catalogo-de-textos/catalogo-de-textos.json (pt-BR). Não edite à mão. -->
+<resources>
+    <string name="onboarding_dialog_label">Conheça o app</string>
+    <string name="onboarding_continue">Continuar</string>
+    <string name="onboarding_start">Começar</string>
+    <string name="onboarding_skip">Pular</string>
+    <string name="onboarding_back">Voltar</string>
+    <string name="onboarding_got_it">Entendi</string>
+    <string name="onboarding_progress">%1$s de %2$s</string>
+    <string name="onboarding_progress_label">Progresso da apresentação</string>
+    <string name="onboarding_progress_value">Página %1$s de %2$s</string>
+    <string name="onboarding_news_in">Novidade em %1$s</string>
+    <string name="onboarding_many_news_in">Novidades em %1$s</string>
+    <string name="onboarding_news_title">O que mudou por aqui</string>
+    <string name="onboarding_new_badge">Novo</string>
+    <string name="onboarding_welcome_title">A casa inteira num lugar só</string>
+    <string name="onboarding_welcome_body">Conheça em um minuto o que o app faz pela sua família.</string>
+    <string name="onboarding_family_name">Família</string>
+    <string name="onboarding_family_title">Cada um tem o seu lugar</string>
+    <string name="onboarding_family_body">Adultos entram com a própria conta. As crianças têm um perfil cuidado pelos adultos.</string>
+    <string name="onboarding_nutrition_name">Alimentação</string>
+    <string name="onboarding_nutrition_title">O jantar já está resolvido</string>
+    <string name="onboarding_nutrition_body">Monte o cardápio da semana com as receitas da casa e registre o que cada um comeu.</string>
+    <string name="onboarding_health_name">Saúde</string>
+    <string name="onboarding_health_title">Treine sem perder a conta</string>
+    <string name="onboarding_health_body">Siga o treino série por série e veja seus objetivos avançarem.</string>
+    <string name="onboarding_tasks_calendar_name">Tarefas e calendário</string>
+    <string name="onboarding_tasks_calendar_title">A semana à vista de todos</string>
+    <string name="onboarding_tasks_calendar_body">Rotinas, tarefas da casa e compromissos ficam juntos, e ninguém precisa lembrar de tudo sozinho.</string>
+    <string name="onboarding_assistant_name">Assistente</string>
+    <string name="onboarding_assistant_title">É só pedir</string>
+    <string name="onboarding_assistant_body">Escreva o que precisa, do seu jeito. O assistente faz e confirma antes das mudanças importantes.</string>
+</resources>

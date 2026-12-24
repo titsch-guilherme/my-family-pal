@@ -1,0 +1,105 @@
+---
+id: VAL-RF-INI-PAINEL-012
+status: rascunho
+deriva_de: [01-requisitos-funcionais/07-inicio/capacidades/painel-da-familia/historias-de-usuario]
+afeta: [app-android, app-ios, web-app, servico-alimentacao]
+rf: RF-INI-PAINEL-012
+status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
+atualizado: 2026-12-23
+---
+
+# Validação — RF-INI-PAINEL-012 Widget Cardápio da semana
+
+Requisito: [RF-INI-PAINEL-012](../../../../01-requisitos-funcionais/07-inicio/capacidades/painel-da-familia/historias-de-usuario/README.md#rf-ini-painel-012--widget-cardápio-da-semana) · capacidade `painel-da-familia` · matriz: [RF-INI-PAINEL-012](../../../rastreabilidade/README.md).
+Formato e regras: [`06-qualidade/validacoes`](../../README.md).
+
+## 0. Base validada
+
+Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que esta validação cobre e a execução que o validou. `—` = ainda não validado. Se um artefato muda, o registro fica **a revalidar** (ver [Revisitar após mudança](../../README.md#revisitar-a-validação-quando-algo-muda)).
+
+| Tipo | Artefato | Hash | Validado por |
+|---|---|---|---|
+| RF | `RF-INI-PAINEL-012` | `edaca42cdfafefe2` | — |
+| Cenário | `Semana do cardápio` | `7cf257d43c7c7e39` | — |
+| Cenário | `Próximo dia` | `42631202312d77c8` | — |
+| Cenário | `Cardápio em rascunho` | `72ef81ed31c08e19` | — |
+| Cenário | `Semana sem cardápio` | `904ac2886a398f48` | — |
+| Cenário | `Tocar abre o cardápio da semana` | `15821ded259202fe` | — |
+| RN | `RN-INI-PAINEL-014` | `b57071f6dc8c340e` | — |
+| Contrato | `codigo/contratos/nutrition/queries/GetHomeNutritionSummary.v1.json` | `3a5de4e8274fc274` | — |
+| Contrato | `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` | `5f0b5fcb5c075860` | — |
+| Tela | `inicio/InicioPainel` | `8e4e20738f0c5071` | — |
+| Componente | `Avatar` | `6401c9f0d21fa338` | — |
+| Componente | `Badge` | `ee6d5a9ea892e214` | — |
+| Componente | `Banner` | `ccded58ba9b878c6` | — |
+| Componente | `Button` | `14619664fcc3d575` | — |
+| Componente | `Card` | `45548f5420e11dbb` | — |
+| Componente | `Composer` | `87b07821f778a31d` | — |
+| Componente | `EnergySummaryCompact` | `b9fbf30b430c0ebe` | — |
+| Componente | `IconButton` | `9f61e15a74322502` | — |
+| Componente | `NavigationRail` | `6018bfc482d1154d` | — |
+| Componente | `SegmentedControl` | `7abe6fd2d73d2460` | — |
+| Componente | `SetupGuide` | `90d8ae17502a4a3c` | — |
+| Componente | `TabBar` | `09a5d97222cbf08e` | — |
+| Componente | `TopBar` | `b587f4f3dccd38b7` | — |
+| Componente | `Widget` | `322dbe14ab5ce256` | — |
+
+## 1. Critérios de aceite → testes
+
+Um critério por cenário Gherkin da história, com o título exato. `Teste` = caminho em `codigo/` (o teste cita o `RF-INI-PAINEL-012` no nome ou na anotação) ou `N/A — motivo`. `Execução` e `Resultado` = a execução mais recente que cobre o critério.
+
+| Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
+|---|---|---|---|---|---|---|
+| C01 Semana do cardápio | and, ios, web |  |  |  |  |  |
+| C01 Semana do cardápio | web | unitário (Vitest) | `codigo/apps/web-app/modules/home/tests/painel-dominio.test.ts` | Local (Vitest) | E2 | passou |
+| C01 Semana do cardápio | web | unitário (Vitest) | `codigo/apps/web-app/modules/home/tests/textos-do-painel.test.ts` | Local (Vitest) | E2 | passou |
+| C01 Semana do cardápio | web | mockado (Testing Library, gateway simulado) | `codigo/apps/web-app/modules/home/tests/painel-tela.test.tsx` | Local (Vitest) | E2 | passou |
+| C01 Semana do cardápio | ali | unitário (Vitest, HTTP em memória) | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ini-painel.test.ts` | Local (Vitest) | E1 | passou |
+| C02 Próximo dia | and, ios, web |  |  |  |  |  |
+| C02 Próximo dia | web | unitário (Vitest) | `codigo/apps/web-app/modules/home/tests/painel-dominio.test.ts` | Local (Vitest) | E2 | passou |
+| C02 Próximo dia | web | mockado (Testing Library, gateway simulado) | `codigo/apps/web-app/modules/home/tests/painel-tela.test.tsx` | Local (Vitest) | E2 | passou |
+| C02 Próximo dia | ali | — | N/A — vem de `GetWeeklyMenu` | — | — | — |
+| C03 Cardápio em rascunho | and, ios, web |  |  |  |  |  |
+| C03 Cardápio em rascunho | web | mockado (Testing Library, gateway simulado) | `codigo/apps/web-app/modules/home/tests/painel-tela.test.tsx` | Local (Vitest) | E2 | passou |
+| C03 Cardápio em rascunho | ali | — | N/A — vem de `GetWeeklyMenu` | — | — | — |
+| C04 Semana sem cardápio | and, ios, web |  |  |  |  |  |
+| C04 Semana sem cardápio | web | unitário (Vitest) | `codigo/apps/web-app/modules/home/tests/painel-dominio.test.ts` | Local (Vitest) | E2 | passou |
+| C04 Semana sem cardápio | web | mockado (Testing Library, gateway simulado) | `codigo/apps/web-app/modules/home/tests/painel-tela.test.tsx` | Local (Vitest) | E2 | passou |
+| C04 Semana sem cardápio | ali | — | N/A — vem de `GetWeeklyMenu` | — | — | — |
+| C05 Tocar abre o cardápio da semana | and, ios, web |  |  |  |  |  |
+| C05 Tocar abre o cardápio da semana | web | mockado (Testing Library, gateway simulado) | `codigo/apps/web-app/modules/home/tests/painel-tela.test.tsx` | Local (Vitest) | E2 | passou |
+| C05 Tocar abre o cardápio da semana | ali | — | N/A — acontece no app | — | — | — |
+
+## 2. Execuções
+
+`Onde`: `CI <workflow>`, `Local <dispositivo/perfil>`, `dev` ou `prod`. `Registro e evidência`: link do run da CI ou do PR com os anexos (ADR-0036 §7). Execuções antigas ficam; a nova entra embaixo.
+
+| Execução | Data | SHA | Onde | Resultado | Registro e evidência |
+|---|---|---|---|---|---|
+| E1 | 2026-12-23 | `0fdeec02c` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#442; `servico-alimentacao`: query-side 175 testes |
+| E2 | 2026-12-23 | `04e9ebdfb` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#468; anexos em `06-qualidade/auditorias-de-desenvolvimento/07-inicio/_local/` |
+
+## 3. RNF verificados junto
+
+| RNF | Como foi verificado | Execução | Resultado |
+|---|---|---|---|
+
+## 4. Revalidações
+
+Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação inicial).
+
+| Rodada | Data | Artefatos alterados | Critérios reexecutados | Sem impacto (motivo) | Execução |
+|---|---|---|---|---|---|
+
+## 5. Critérios retirados
+
+Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a última prova.
+
+| Critério retirado | Retirado em | Rodada | Última execução | Resultado |
+|---|---|---|---|---|
+
+## 6. Desvios e observações
+
+Só a parte do `servico-alimentacao` (consulta `GetHomeNutritionSummary`). O painel no Android, no iPhone e no web ainda não foi construído, e as linhas dele ficam sem prova.
+
+No web, só as regras têm teste unitário, com a leitura das consultas; a tela do painel vem no PR seguinte, e as linhas dela (mockado, captura e E2E) ficam sem prova.
