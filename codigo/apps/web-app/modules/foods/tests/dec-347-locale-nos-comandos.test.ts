@@ -37,4 +37,13 @@ describe('locale nos comandos que gravam o nome do alimento (DEC-347)', () => {
     expect(bodyOf(sent, 'LogPlannedMeal')).toMatchObject({ locale: 'pt-BR' });
     expect(JSON.stringify(sent.find((r) => r.path.includes('ListRecentAndFavoriteItems')))).toContain('pt-BR');
   });
+
+  it('[RF-ALI-ALIMENTO-018] o alimento composto leva o idioma da interface', async () => {
+    document.documentElement.lang = 'pt-BR';
+    const { sent, gateway } = capture();
+    await gateway.createCompositeFood('F1', { name: 'Café com leite', servingName: '1 xícara', ingredients: [] } as never);
+    await gateway.updateCompositeFood('F1', 'C1', { name: 'Café com leite' } as never);
+    expect(bodyOf(sent, 'CreateCompositeFood')).toMatchObject({ locale: 'pt-BR' });
+    expect(bodyOf(sent, 'UpdateCompositeFood')).toMatchObject({ locale: 'pt-BR' });
+  });
 });
