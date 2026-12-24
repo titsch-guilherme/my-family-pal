@@ -1,10 +1,13 @@
 import { Ajv2020, type ValidateFunction } from 'ajv/dist/2020.js';
 import addFormats from 'ajv-formats';
 import type { ServiceSlug } from '@mfp/contracts';
+import { localDate } from '../../../domain/local-date.ts';
 import type { ChatRole } from '../../../domain/suggestions.ts';
 import type { AssistantTool, CommandSender, ToolCatalog, ToolContext, ToolOutcome } from '../../../ports/tools.ts';
 import { CATALOG_VERSION, TOOL_DEFINITIONS } from './catalog.generated.ts';
-import { CONFIRMATIONS, leaveFamily, textOf, type Refusal } from './confirmations.ts';
+import { CONFIRMATIONS, leaveFamily } from './confirmations.ts';
+import { textOf } from './labels.ts';
+import { isRefusal, reading, type Refusal } from './reads.ts';
 import { RESULTS, resultCard } from './results.ts';
 import type { ServiceClient, ServiceOutcome } from './service-client.ts';
 
@@ -22,6 +25,10 @@ export interface ToolDefinition {
   readonly systemParams: readonly string[];
   /** Parameters that the tool itself decides: one command can be two tools. */
   readonly fixedParams?: Readonly<Record<string, string>>;
+  /** The person of the chat is the target when the model says nobody (RN-IA-FERRAMENTAS-005). */
+  readonly defaultsToSelf?: boolean;
+  /** Parameters that only find what the command is about, for its card: the command does not have them. */
+  readonly lookupParams?: readonly string[];
   readonly inputSchema: { readonly type: string; readonly additionalProperties: boolean; readonly properties: object; readonly required: readonly string[] };
 }
 
@@ -43,54 +50,76 @@ const paramsFor = ({ systemParams }: ToolDefinition, { member, locale }: ToolCon
   ...(systemParams.includes('locale') ? { locale } : {}),
 });
 
-const query = (definition: ToolDefinition, services: ServiceClient): AssistantTool['run'] => {
-  const defaultsToSelf = 'memberId' in definition.inputSchema.properties;
-  return async (context, args) => {
-    const params = { ...(defaultsToSelf ? { memberId: context.member.memberId } : {}), ...args, ...paramsFor(definition, context) };
+const targeted = ({ defaultsToSelf }: ToolDefinition, { member }: ToolContext, args: Readonly<Record<string, unknown>>) => ({ ...(defaultsToSelf ? { memberId: member.memberId } : {}), ...args });
+
+/** The command as the contract has it, from the arguments of the tool. */
+const bodyOf = (definition: ToolDefinition, context: ToolContext, args: Readonly<Record<string, unknown>>) => ({
+  ...Object.fromEntries(Object.entries(args).filter(([name]) => !definition.lookupParams?.includes(name))),
+  ...paramsFor(definition, context),
+});
+
+const query =
+  (definition: ToolDefinition, services: ServiceClient): AssistantTool['run'] =>
+  async (context, args) => {
+    const params = { ...targeted(definition, context, args), ...paramsFor(definition, context) };
     return outcomeOf(await services.ask(context.caller, definition.service, definition.operation, { params, conversationId: context.conversationId }));
   };
-};
 
 /** Never sends the command: describes it, for the person to decide with a touch (RN-IA-LIMITES-005). */
-const proposal = (definition: ToolDefinition, services: ServiceClient): NonNullable<AssistantTool['propose']> => {
+const proposal = (definition: ToolDefinition, services: ServiceClient): AssistantTool['run'] => {
   const { name, service, operation, confirmation: level = 'simple' } = definition;
   const describe = CONFIRMATIONS[operation];
   if (!describe) throw new Error(`${operation} has no confirmation card.`);
   return async (context, args) => {
-    const chosen = { ...args, ...definition.fixedParams };
+    const chosen = { ...targeted(definition, context, args), ...definition.fixedParams };
     const described = await describe(services, context, chosen);
     if (!('summary' in described)) return outcomeOf(described);
-    const body = { ...chosen, ...paramsFor(definition, context) };
+    const body = bodyOf(definition, context, chosen);
     return { state: 'to_confirm', draft: { step: { tool: name, command: { service, name: operation, body }, line: described.line, level, ...(described.summary.target ? { target: described.summary.target } : {}) }, summary: { level, ...described.summary } } };
   };
 };
 
 /** Made right away, with a card of what changed (RN-IA-LIMITES-005, level "none"). */
-const direct = (definition: ToolDefinition, services: ServiceClient): Pick<AssistantTool, 'run' | 'propose' | 'describe'> => {
+const direct = (definition: ToolDefinition, services: ServiceClient): Pick<AssistantTool, 'run' | 'prepare'> => {
   const { name, service, operation } = definition;
   const describe = RESULTS[operation];
   if (!describe) throw new Error(`${operation} has no result card.`);
-  const stepOf = (context: ToolContext, args: Readonly<Record<string, unknown>>) => {
-    const { title, value, target } = describe(args, context);
-    return { line: `${textOf(title, context.locale)}: ${value}`, ...(target ? { target } : {}) };
+  const described = async (context: ToolContext, given: Readonly<Record<string, unknown>>) => {
+    const args = targeted(definition, context, given);
+    const command = await reading(services, context, (read) => describe(args, context, read));
+    if (isRefusal(command)) return command;
+    const { title, value, record, target } = command;
+    return { command, body: bodyOf(definition, context, args), step: { line: `${textOf(title, context.locale)}: ${value}`, ...(record ? { record } : {}), ...(target ? { target } : {}) } };
   };
   return {
-    describe: stepOf,
-    run: async (context, args, idempotencyKey) => {
-      const { caller, conversationId } = context;
-      const outcome = outcomeOf(await services.send(caller, service, operation, { body: { ...args, ...paramsFor(definition, context) }, conversationId, idempotencyKey }));
-      return outcome.state === 'ok' ? { state: 'done', card: resultCard(service, describe(args, context).result) } : outcome;
+    prepare: async (context, args) => {
+      const found = await described(context, args);
+      if (isRefusal(found)) return outcomeOf(found);
+      const { command, body, step } = found;
+      return {
+        ...step,
+        make: async (idempotencyKey) => {
+          const { caller, conversationId } = context;
+          const outcome = outcomeOf(await services.send(caller, service, operation, { body, conversationId, idempotencyKey }));
+          if (outcome.state !== 'ok') return outcome;
+          const undo = command.undo?.((outcome.result as { result: unknown }).result);
+          return { state: 'done', card: resultCard(service, command), ...(undo ? { undo } : {}) };
+        },
+      };
     },
-    propose: CONFIRMATIONS[operation] ? proposal(definition, services) : (context, args) => {
-      const { title, value } = describe(args, context);
-      const body = { ...args, ...paramsFor(definition, context) };
-      const summary = { level: 'simple', titleKey: title, details: [{ labelKey: 'assistant.confirm.label.change', value }], confirmLabelKey: 'assistant.confirm.confirm' } as const;
-      return Promise.resolve({ state: 'to_confirm', draft: { step: { tool: name, command: { service, name: operation, body }, level: 'simple', ...stepOf(context, args) }, summary } });
-    },
+    run: CONFIRMATIONS[operation]
+      ? proposal(definition, services)
+      : async (context, args) => {
+          const found = await described(context, args);
+          if (isRefusal(found)) return outcomeOf(found);
+          const { command, body, step } = found;
+          const summary = { level: 'simple', titleKey: command.title, details: [{ labelKey: 'assistant.confirm.label.change', value: command.value }], confirmLabelKey: 'assistant.confirm.confirm' } as const;
+          return { state: 'to_confirm', draft: { step: { tool: name, command: { service, name: operation, body }, level: 'simple', ...step }, summary } };
+        },
   };
 };
 
-const behaviorOf = (definition: ToolDefinition, services: ServiceClient): Pick<AssistantTool, 'run' | 'propose' | 'describe' | 'change'> => {
+const behaviorOf = (definition: ToolDefinition, services: ServiceClient): Pick<AssistantTool, 'run' | 'prepare' | 'change'> => {
   if (definition.kind === 'query') return { run: query(definition, services) };
   return definition.confirmation ? { change: 'confirmed', run: proposal(definition, services) } : { change: 'direct', ...direct(definition, services) };
 };
@@ -111,7 +140,7 @@ export const createCommandSender = (services: ServiceClient): CommandSender => (
   send: async ({ service, name, body }, { caller, member, conversationId, idempotencyKey }) => {
     // The same command deletes the family when nobody else is left, which the card did not say (RN-IA-LIMITES-006).
     if (name === 'LeaveFamily') {
-      const now = await leaveFamily(services, { caller, member, locale: 'en-US', conversationId }, body);
+      const now = await leaveFamily(services, { caller, member, locale: 'en-US', conversationId, today: localDate(new Date(), caller.timeZone) }, body);
       if (!('summary' in now)) return outcomeOf(now);
     }
     return outcomeOf(await services.send(caller, service as ServiceSlug, name, { body, conversationId, idempotencyKey }));

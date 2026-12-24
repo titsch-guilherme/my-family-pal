@@ -1,12 +1,12 @@
 import type { ConfirmationSummary } from '../../../domain/pending-action.ts';
 import type { Locale } from '../../../domain/message-request.ts';
 import type { ToolContext } from '../../../ports/tools.ts';
-import type { ServiceOutcome, ServiceClient } from './service-client.ts';
-import { TEXTS } from './card-lines.generated.ts';
+import { findDiaryEntry, findProgressEntry } from './entries.ts';
+import { MAX_VALUE, amountLabel, dateLabel, joined, mealLabel, measureLabel, numberLabel, textOf, type Params, type TextKey } from './labels.ts';
+import { NOT_FOUND, findMember, invalid, isRefusal, reading, targetOf, type Member, type Read, type Refusal } from './reads.ts';
+import type { ServiceClient } from './service-client.ts';
 
 type Args = Readonly<Record<string, unknown>>;
-type Params = Readonly<Record<string, string>>;
-export type TextKey = keyof typeof TEXTS;
 type Detail = 'who' | 'effect' | 'data' | 'change';
 
 /** What a confirmation says, by keys of the text catalog. */
@@ -14,15 +14,13 @@ interface Card {
   readonly title: TextKey;
   readonly params?: Params;
   /** A key can have several lines: `item` picks one. */
-  readonly details: ReadonlyArray<readonly [label: Detail, content: { readonly text: TextKey; readonly item?: number } | string]>;
+  readonly details: ReadonlyArray<readonly [label: Detail, content: { readonly text: TextKey; readonly item?: number; readonly params?: Params } | string]>;
   readonly confirm?: string;
   readonly irreversible?: boolean;
   readonly target?: ConfirmationSummary['target'];
   /** What the title alone does not say, for the line of a list. */
   readonly note?: string;
 }
-
-export type Refusal = Exclude<ServiceOutcome, { state: 'ok' }> & { readonly reason?: string };
 
 export interface Described {
   readonly summary: Omit<ConfirmationSummary, 'level'>;
@@ -33,24 +31,13 @@ export interface Described {
 /** What the card says about an action, read from the services: the model only chose the ids. */
 export type Describe = (services: ServiceClient, context: ToolContext, args: Args) => Promise<Described | Refusal>;
 
-const NOT_FOUND: Refusal = { state: 'refused', status: 404 };
-const invalid = (reason: string): Refusal => ({ state: 'refused', status: 422, reason });
-
-/** Limit of the contract for the value of a line. */
-const MAX_VALUE = 200;
-
-export const textOf = (key: TextKey, locale: Locale, params: Params = {}, item = 0): string => {
-  const lines: readonly string[] = TEXTS[key][locale];
-  return (lines[item] ?? '').replace(/\{(\w+)\}/g, (whole, name: string) => params[name] ?? whole).slice(0, MAX_VALUE);
-};
-
 const cardOf = ({ title, params, details, confirm, irreversible, target, note }: Card, locale: Locale): Described => ({
   summary: {
     titleKey: title,
     ...(params ? { titleParams: params } : {}),
     details: details.map(([label, content]) => ({
       labelKey: `assistant.confirm.label.${label}`,
-      value: typeof content === 'string' ? content.slice(0, MAX_VALUE) : textOf(content.text, locale, params, content.item),
+      value: typeof content === 'string' ? content.slice(0, MAX_VALUE) : textOf(content.text, locale, content.params ?? params, content.item),
     })),
     ...(irreversible ? { consequenceKey: 'assistant.confirm.irreversible' } : {}),
     confirmLabelKey: confirm ?? 'assistant.confirm.confirm',
@@ -61,43 +48,17 @@ const cardOf = ({ title, params, details, confirm, irreversible, target, note }:
 });
 
 const card =
-  (build: (read: <T>(slug: 'family' | 'health' | 'nutrition', query: string, params?: Params) => Promise<T>, args: Args, context: ToolContext) => Promise<Card | Refusal>): Describe =>
+  (build: (read: Read, args: Args, context: ToolContext) => Promise<Card | Refusal>): Describe =>
   async (services, context, args) => {
-    let refusal: Refusal | undefined;
-    const { caller, member, conversationId } = context;
-    try {
-      const built = await build(
-        async <T>(slug: 'family' | 'health' | 'nutrition', query: string, params: Params = {}) => {
-          const answer = await services.ask(caller, slug, query, { params: { familyId: member.familyId, ...params }, conversationId });
-          if (answer.state === 'ok') return answer.body as T;
-          refusal = answer;
-          throw new Error(`${query} gave no answer.`);
-        },
-        args,
-        context,
-      );
-      return 'state' in built ? built : cardOf(built, context.locale);
-    } catch (error) {
-      if (refusal) return refusal;
-      throw error;
-    }
+    const built = await reading(services, context, (read) => build(read, args, context));
+    return isRefusal(built) ? built : cardOf(built, context.locale);
   };
-
-interface Member {
-  readonly memberId: string;
-  readonly displayName: string;
-  readonly kind: 'adult' | 'dependent';
-  readonly role: 'admin' | 'member' | null;
-  readonly status: 'pending' | 'active' | 'removed';
-  readonly hasLinkedAccount?: boolean;
-}
 
 /** A card about one member of the family, who has to be in it now. */
 const memberCard = (build: (member: Member, args: Args, context: ToolContext) => Card | Refusal): Describe =>
   card(async (read, args, context) => {
-    const { items } = await read<{ items: readonly Member[] }>('family', 'ListFamilyMembers');
-    const member = items.find((each) => each.memberId === args.memberId && each.status !== 'removed');
-    return member ? build(member, args, context) : NOT_FOUND;
+    const member = await findMember(read, args.memberId);
+    return isRefusal(member) ? member : build(member, args, context);
   });
 
 const about = ({ memberId, displayName }: Member) => ({ params: { name: displayName }, target: { memberId, displayName } });
@@ -184,16 +145,15 @@ export const leaveFamily = card(async (read, _args, { member }) => {
   };
 });
 
-/** A workout belongs to a member: the card says whose it is when it is not of the person of the chat. */
+/** The card says whose it is when it is not of the person of the chat. */
+const cardOfSomeone = ({ target }: { readonly target?: Card['target'] }, ...details: Card['details']): Pick<Card, 'details' | 'target' | 'note'> =>
+  target ? { details: [['who', target.displayName], ...details], target, note: target.displayName } : { details };
+
 const deleteWorkout = card(async (read, { workoutId }, context) => {
   const { name, memberId } = await read<{ name: string; memberId: string }>('health', 'GetWorkout', { workoutId: String(workoutId) });
-  const effect = ['effect', { text: 'workouts.deleteWorkoutBody' }] as const;
-  if (memberId === context.member.memberId) return { title: 'workouts.deleteTitle', params: { name }, details: [effect] };
-  const { items } = await read<{ items: readonly Member[] }>('family', 'ListFamilyMembers');
-  const owner = items.find((each) => each.memberId === memberId && each.status !== 'removed');
-  if (!owner) return NOT_FOUND;
-  const { displayName } = owner;
-  return { title: 'workouts.deleteTitle', params: { name }, details: [['who', displayName], effect], target: { memberId, displayName }, note: displayName };
+  const whose = await targetOf(read, context, memberId);
+  if (isRefusal(whose)) return whose;
+  return { title: 'workouts.deleteTitle', params: { name }, ...cardOfSomeone(whose, ['effect', { text: 'workouts.deleteWorkoutBody' }]) };
 });
 
 const deleteItem = (query: string, id: string, title: TextKey, effect: TextKey): Describe =>
@@ -202,11 +162,33 @@ const deleteItem = (query: string, id: string, title: TextKey, effect: TextKey):
     return { title, params: { name: name.slice(0, 120) }, details: [['effect', { text: effect }]] };
   });
 
+const deleteProgressEntry = card(async (read, args, context) => {
+  const { locale } = context;
+  const [whose, entry] = await Promise.all([targetOf(read, context, String(args.memberId)), findProgressEntry(read, args)]);
+  if (isRefusal(whose)) return whose;
+  if (isRefusal(entry)) return entry;
+  if (entry.isGoalInitial) return invalid('It is the starting value of a goal: it can be corrected, and only goes away with the goal.');
+  const { note, ...shown } = cardOfSomeone(whose, ['data', measureLabel(entry, locale)], ['effect', { text: 'progress.deleteBody', params: { value: amountLabel(entry.value, entry, locale) } }]);
+  return { title: 'progress.deleteTitle', params: { date: dateLabel(entry.date, context) }, ...shown, note: joined(measureLabel(entry, locale), note) };
+});
+
+const deleteDiaryEntry = card(async (read, args, context) => {
+  const { locale } = context;
+  const [whose, entry] = await Promise.all([targetOf(read, context, String(args.memberId)), findDiaryEntry(read, args)]);
+  if (isRefusal(whose)) return whose;
+  if (isRefusal(entry)) return entry;
+  const when = joined(mealLabel(entry.meal, locale), dateLabel(String(args.entryDate), context));
+  const { note, ...shown } = cardOfSomeone(whose, ['data', joined(when, `${numberLabel(entry.values.kcal, locale)} kcal`)]);
+  return { title: 'nutrition.deleteNamed', params: { name: entry.name }, ...shown, note: joined(when, note) };
+});
+
 /** By command. One that needs confirmation cannot be offered without its entry: the catalog refuses to load. */
 export const CONFIRMATIONS: Readonly<Record<string, Describe>> = {
   ChangeMemberRole: changeRole,
   ConvertDependentToAdult: convertToAdult,
+  DeleteDiaryEntry: deleteDiaryEntry,
   DeleteFood: deleteItem('GetFood', 'foodId', 'nutrition.deleteNamed', 'foods.deleteBody'),
+  DeleteProgressEntry: deleteProgressEntry,
   DeleteRecipe: deleteItem('GetRecipe', 'recipeId', 'nutrition.deleteNamed', 'recipes.deleteBodyPlain'),
   DeleteWorkout: deleteWorkout,
   LeaveFamily: leaveFamily,
