@@ -3965,6 +3965,20 @@
           "hash": "5d01784c9dc2cdd6",
           "hash_anterior": "b52b7813fca6ad0b",
           "feedback": "correção mecânica (DEC-054: soma de conteúdos já aprovados); DIV-1463"
+        },
+        {
+          "rodada": "2026-12-24-r50",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: soma de conteúdos já aprovados",
+          "divergencias": [
+            "DIV-1463"
+          ],
+          "hash": "01455037cb4662a8",
+          "hash_anterior": "5d01784c9dc2cdd6",
+          "feedback": "correção mecânica (DEC-054: soma de conteúdos já aprovados); DIV-1463"
         }
       ],
       "decisao": "aprovado",
@@ -3972,7 +3986,7 @@
       "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "5d01784c9dc2cdd6"
+      "hash": "01455037cb4662a8"
     },
     "CT:RF-BKO-MCPMEM-001": {
       "tipo": "CT",
