@@ -265,6 +265,24 @@ import Testing
         #expect(await w.alerts.ended == 1, "a Live Activity sai junto")
     }
 
+    @Test("[RF-SAU-EXECUCAO-008] C06 Voltar depois de salvar: nem a execução nem o resumo reabrem")
+    func nothingToGoBackTo() async throws {
+        let w = await World()
+        let (model, flow, _) = try await opened(w)
+        model.logCurrentSet()
+        model.finish()
+        #expect(flow.screen == .summary)
+        #expect(await SummaryModel(useCases: w.uc, flow: flow).save())
+        #expect(flow.stack.isEmpty, "the session and the summary leave the back stack")
+        flow.pop()
+        #expect(flow.screen == .plan && flow.session == nil)
+        // The app opens again: there is nothing on the phone nor in the service to resume.
+        let training = TrainingModel(useCases: w.uc, flow: WorkoutsFlow())
+        await training.refresh()
+        #expect(training.offlineSession == nil)
+        #expect(await w.uc.ongoing(memberId: World.g) == nil)
+    }
+
     @Test("[RF-SAU-EXECUCAO-008] C01 Salvar recusado pelo serviço avisa e mantém a sessão")
     func refusedSaveKeepsSession() async throws {
         let w = await World()
