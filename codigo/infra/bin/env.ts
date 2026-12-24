@@ -97,6 +97,7 @@ if (config.backoffice) {
       webClient: operators.webClient,
       controlTable: backofficeData.controlTable,
       auditTable: backofficeData.auditTable,
+      exportBucket: backofficeData.exportBucket,
       version,
     }),
   );

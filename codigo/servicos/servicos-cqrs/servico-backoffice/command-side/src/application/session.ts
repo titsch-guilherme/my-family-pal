@@ -2,6 +2,18 @@ import { DomainError, ForbiddenError, UnauthorizedError } from '@mfp/service-kit
 import type { Operator, OperatorRole } from '../domain/operator.ts';
 import type { Channel, Clock, OperatorReader } from '../ports/backoffice.ts';
 
+/** The trail tells who tried, when the account is still known. */
+export class InactiveOperatorError extends ForbiddenError {
+  readonly operator: Operator | undefined;
+  readonly channel: Channel;
+
+  constructor(operator: Operator | undefined, channel: Channel) {
+    super('Esta conta não está ativa no backoffice.', 'operator_inactive');
+    this.operator = operator;
+    this.channel = channel;
+  }
+}
+
 /** RN-BKO-ACESSO-004: no channel keeps a session for longer than 8 hours after the sign-in. */
 export const SESSION_TTL_MS = 8 * 60 * 60_000;
 /** RN-BKO-ACESSO-005: an action that is irreversible or gives access asks for a sign-in of the last 5 minutes. */
@@ -41,7 +53,7 @@ export const openSession =
     if (!channel || expiresAt <= clock.now()) throw new UnauthorizedError();
     const operator = await operators.ofAccount(claims.subject);
     // 403, not 401: signing in again does not help, and the dashboard then says so.
-    if (operator?.status !== 'active') throw new ForbiddenError('Esta conta não está ativa no backoffice.', 'operator_inactive');
+    if (operator?.status !== 'active') throw new InactiveOperatorError(operator, channel);
     return { operator, clientId: claims.clientId, channel, expiresAt, recentUntil: new Date(claims.authTime.getTime() + RECENT_SIGN_IN_MS) };
   };
 

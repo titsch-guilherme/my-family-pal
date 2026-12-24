@@ -1,6 +1,6 @@
 import { ConflictError, NotFoundError } from '@mfp/service-kit/errors';
 import { assertAdminRemains, inviteExpiresAt, type Operator, type OperatorRole } from '../domain/operator.ts';
-import type { AdminLock, OperatorDirectory, OperatorReader } from '../ports/backoffice.ts';
+import type { AdminLock, AuditChange, AuditTarget, OperatorDirectory, OperatorReader } from '../ports/backoffice.ts';
 import type { Session } from './session.ts';
 import { assertSameGroup, teamOf } from './team.ts';
 
@@ -12,13 +12,15 @@ export interface CommandDeps {
 /** What the operator reads before confirming (first step of the two-step commands). */
 export interface Effect {
   readonly effect: string;
-  readonly target: { readonly type: 'operator'; readonly id: string; readonly label?: string };
+  readonly target: AuditTarget & { readonly label?: string };
 }
 
 /** A command that can say what it would do (`preview`) and do it (`execute`); both check the same rules. */
-export interface TwoStepCommand<TBody> {
+export interface TwoStepCommand<TBody, TResult = unknown> {
   preview(body: TBody, session: Session): Promise<Effect>;
-  execute(body: TBody, session: Session): Promise<unknown>;
+  execute(body: TBody, session: Session): Promise<TResult>;
+  /** What the trail keeps of the change made. */
+  changes?(result: TResult): ReadonlyArray<AuditChange>;
 }
 
 const ROLE_NAMES: Readonly<Record<OperatorRole, string>> = {
@@ -83,7 +85,12 @@ export interface ChangeOperatorRoles {
   readonly roles: ReadonlyArray<OperatorRole>;
 }
 
-export const changeOperatorRoles = ({ operators, adminLock }: CommandDeps): TwoStepCommand<ChangeOperatorRoles> => {
+interface RolesChanged {
+  readonly previous: ReadonlyArray<OperatorRole>;
+  readonly current: ReadonlyArray<OperatorRole>;
+}
+
+export const changeOperatorRoles = ({ operators, adminLock }: CommandDeps): TwoStepCommand<ChangeOperatorRoles, RolesChanged> => {
   const check = async ({ operatorId, roles }: ChangeOperatorRoles, session: Session): Promise<Operator> => {
     const team = teamOf(operators, session);
     const operator = notDeactivated(await existing(team, operatorId));
@@ -101,6 +108,7 @@ export const changeOperatorRoles = ({ operators, adminLock }: CommandDeps): TwoS
         await operators.setRoles(operator, body.roles);
         return { previous: operator.roles, current: body.roles };
       }),
+    changes: ({ previous, current }) => [{ field: 'roles', before: previous, after: current }],
   };
 };
 

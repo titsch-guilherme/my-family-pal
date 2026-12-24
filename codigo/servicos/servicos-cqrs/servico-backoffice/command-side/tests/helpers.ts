@@ -9,6 +9,7 @@ export const testConfig: Config = {
   userPoolId: undefined,
   controlTable: undefined,
   auditTable: undefined,
+  exportBucket: undefined,
   channels: {},
   port: 0,
   version: 'test',

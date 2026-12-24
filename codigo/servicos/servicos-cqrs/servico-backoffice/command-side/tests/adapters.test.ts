@@ -277,12 +277,12 @@ describe('audit table', () => {
 describe('configuration', () => {
   it('refuses memory outside local and an incomplete AWS environment', async () => {
     expect(() => loadConfig({ SERVICE_ENV: 'dev', STORE: 'memory' })).toThrow('only allowed in local/test');
-    expect(() => loadConfig({ SERVICE_ENV: 'dev', USER_POOL_ID: 'p' })).toThrow('CONTROL_TABLE, AUDIT_TABLE, OPERATOR_CLIENTS');
+    expect(() => loadConfig({ SERVICE_ENV: 'dev', USER_POOL_ID: 'p' })).toThrow('CONTROL_TABLE, AUDIT_TABLE, EXPORT_BUCKET, OPERATOR_CLIENTS');
     await expect(createContainer(testConfig)).rejects.toThrow('ADR-0067');
   });
 
   it('reads the channel of each client', () => {
-    const vars = { SERVICE_ENV: 'dev', USER_POOL_ID: 'p', CONTROL_TABLE: 'c', AUDIT_TABLE: 'a', OPERATOR_CLIENTS: '{"abc":"web"}' };
+    const vars = { SERVICE_ENV: 'dev', USER_POOL_ID: 'p', CONTROL_TABLE: 'c', AUDIT_TABLE: 'a', EXPORT_BUCKET: 'e', OPERATOR_CLIENTS: '{"abc":"web"}' };
     expect(loadConfig(vars)).toMatchObject({ store: 'dynamodb', channels: { abc: 'web' } });
   });
 });

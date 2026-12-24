@@ -1,6 +1,6 @@
 import { assertLocalEnv } from '@mfp/service-kit/local';
 import type { ClaimsSource } from '../adapters/inbound/http/session-hook.ts';
-import { MemoryAuditTrail, MemoryOperatorDirectory, createMemoryControlStores } from '../adapters/outbound/memory/memory-backoffice.ts';
+import { MemoryAuditTrail, MemoryExportStore, MemoryOperatorDirectory, createMemoryControlStores } from '../adapters/outbound/memory/memory-backoffice.ts';
 import type { Operator } from '../domain/operator.ts';
 import type { Clock } from '../ports/backoffice.ts';
 import type { Config } from './config.ts';
@@ -44,6 +44,7 @@ export const createLocalAdapters = (clock: Clock = systemClock) => ({
   passkeys: { count: () => Promise.resolve(1) },
   stores: createMemoryControlStores(),
   trail: new MemoryAuditTrail(),
+  exports: new MemoryExportStore(clock),
 });
 
 /** Local composition root (ADR-0067): `server.ts` and the tests. No Lambda entry point imports this file. */

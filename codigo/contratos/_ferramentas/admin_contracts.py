@@ -354,7 +354,7 @@ op(kind="Q", svc="backoffice", name="AdminSearchAuditLog", desc="Consulta a tril
    params=obj({"operatorId": ID, "targetId": ID, "operation": s(80), "channel": d("channel"), "onlyActions": BOOL, "from": DT, "to": DT, "cursor": d("cursor")}, []),
    result=obj({"items": arr(AUDIT, 100), "nextCursor": nullable(d("cursor"))}), rfs=["RF-BKO-AUDIT-002", "RF-BKO-AUDIT-001"])
 op(kind="C", svc="backoffice", name="AdminExportAuditLog", desc="Gera um CSV com os eventos do filtro, para baixar; a exportação também entra na trilha.", roles=R_A, reason=True, cls="no-undo", tool="export_audit_log",
-   body=obj({"filter": obj({"operatorId": ID, "targetId": ID, "operation": s(80), "channel": d("channel"), "from": DT, "to": DT}, ["from", "to"])}), result=obj({"events": INT0, "download": d("download")}), events=[], rfs=["RF-BKO-AUDIT-002", "RF-BKO-MCP-006"])
+   body=obj({"filter": obj({"operatorId": ID, "targetId": ID, "operation": s(80), "channel": d("channel"), "onlyActions": BOOL, "from": DT, "to": DT}, ["from", "to"])}), result=obj({"events": INT0, "download": d("download")}), events=[], rfs=["RF-BKO-AUDIT-002", "RF-BKO-MCP-006"])
 
 # ---------------------------------------------------------------------------------------- engine
 CLASSES = {

@@ -76,7 +76,7 @@ describe('test operators (RF-BKO-ACESSO-009)', () => {
   });
 
   it('C06 Não existe em prod: the configuration is refused, and without it there is no route', async () => {
-    const vars = { USER_POOL_ID: 'p', CONTROL_TABLE: 'c', AUDIT_TABLE: 'a', OPERATOR_CLIENTS: '{}', TEST_OPERATORS: 'enabled', TEST_OPERATOR_KEY: 'k'.repeat(48) };
+    const vars = { USER_POOL_ID: 'p', CONTROL_TABLE: 'c', AUDIT_TABLE: 'a', EXPORT_BUCKET: 'e', OPERATOR_CLIENTS: '{}', TEST_OPERATORS: 'enabled', TEST_OPERATOR_KEY: 'k'.repeat(48) };
     expect(() => loadConfig({ ...vars, SERVICE_ENV: 'prod' })).toThrow('refused in prod');
     expect(loadConfig({ ...vars, SERVICE_ENV: 'dev' }).testOperatorKey).toHaveLength(48);
     expect(() => loadConfig({ ...vars, SERVICE_ENV: 'dev', TEST_OPERATOR_KEY: 'short' })).toThrow('at least 32');

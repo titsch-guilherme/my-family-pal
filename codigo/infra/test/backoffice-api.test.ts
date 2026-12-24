@@ -1,5 +1,5 @@
 // The management API of the backoffice (ADR-0061, ADR-0069): apart from the families' API, behind the operators' pool, with a
-// trail no function can read or rewrite. Needs the service bundles, as the environment synth does.
+// trail no function can rewrite. Needs the service bundles, as the environment synth does.
 import { App } from 'aws-cdk-lib';
 import { Match, Template } from 'aws-cdk-lib/assertions';
 import { describe, expect, it } from 'vitest';
@@ -19,7 +19,7 @@ const synth = (overrides: Partial<EnvConfig> = {}) => {
   const { userPool, webClient } = new BackofficeIdentityStack(app, 'identity', config, config.backoffice, { env });
   const tables = new BackofficeDataStack(app, 'tables', config, key, { env });
   const api = new BackofficeStack(app, 'api', config, config.backoffice, {
-    env, key, userPool, webClient, controlTable: tables.controlTable, auditTable: tables.auditTable, version: 'test',
+    env, key, userPool, webClient, controlTable: tables.controlTable, auditTable: tables.auditTable, exportBucket: tables.exportBucket, version: 'test',
   });
   return { api: Template.fromStack(api), tables: Template.fromStack(tables) };
 };
@@ -69,8 +69,18 @@ describe('management API of the backoffice', () => {
     expect(allowed('Command', 'cognito-idp:')).toHaveLength(9);
   });
 
-  it('lets the functions only add to the trail', () => {
-    for (const role of ['Command', 'Query'] as const) expect(tableActions(role, 'AuditTable'), role).toEqual(['dynamodb:PutItem']);
+  it('lets the functions only add to the trail and read it (RN-BKO-AUDIT-004)', () => {
+    for (const role of ['Command', 'Query'] as const) expect(tableActions(role, 'AuditTable'), role).toEqual(['dynamodb:PutItem', 'dynamodb:Query']);
+  });
+
+  it('RF-BKO-AUDIT-002: the exported files are private, last a day, and only the commands reach them', () => {
+    tables.hasResourceProperties('AWS::S3::Bucket', {
+      BucketName: 'mfp-dev-backoffice-exports-111111111111',
+      PublicAccessBlockConfiguration: { BlockPublicAcls: true, BlockPublicPolicy: true, IgnorePublicAcls: true, RestrictPublicBuckets: true },
+      LifecycleConfiguration: { Rules: [Match.objectLike({ ExpirationInDays: 1, Status: 'Enabled' })] },
+    });
+    expect(allowed('Command', 's3:')).toEqual(['s3:GetObject', 's3:PutObject']);
+    expect(allowed('Query', 's3:')).toEqual([]);
   });
 
   it('encrypts both tables and expires their items', () => {

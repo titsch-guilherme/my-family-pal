@@ -2,7 +2,7 @@ import { randomUUID } from 'node:crypto';
 import { ConflictError } from '@mfp/service-kit/errors';
 import { InMemoryIdempotencyStore } from '@mfp/service-kit/local';
 import { isTestOperator, type Operator, type OperatorRole } from '../../../domain/operator.ts';
-import type { AuditRecord, AuditTrail, Clock, Confirmation, ControlStores, Invitation, OperatorActivity, NewTestOperator, OperatorDirectory, TestOperatorDirectory, TestOperatorEntry } from '../../../ports/backoffice.ts';
+import type { AuditRecord, AuditTrail, Clock, Confirmation, ControlStores, ExportStore, Invitation, OperatorActivity, NewTestOperator, OperatorDirectory, TestOperatorDirectory, TestOperatorEntry } from '../../../ports/backoffice.ts';
 
 /** Operators in memory (local runs and tests). */
 export class MemoryOperatorDirectory implements OperatorDirectory, TestOperatorDirectory {
@@ -85,6 +85,25 @@ export class MemoryAuditTrail implements AuditTrail {
   append(record: AuditRecord): Promise<void> {
     this.records.push(record);
     return Promise.resolve();
+  }
+
+  async *read({ from, to }: { readonly from: Date; readonly to: Date }): AsyncGenerator<AuditRecord> {
+    const key = ({ at, id }: AuditRecord) => `${at.toISOString()}#${id}`;
+    yield* this.records.filter(({ at }) => at >= from && at <= to).sort((a, b) => (key(a) < key(b) ? 1 : -1));
+  }
+}
+
+export class MemoryExportStore implements ExportStore {
+  readonly files: { readonly fileName: string; readonly content: string }[] = [];
+  readonly #clock: Clock;
+
+  constructor(clock: Clock) {
+    this.#clock = clock;
+  }
+
+  put(fileName: string, content: string): Promise<{ url: string; expiresAt: Date }> {
+    this.files.push({ fileName, content });
+    return Promise.resolve({ url: `data:text/csv;charset=utf-8,${encodeURIComponent(content)}`, expiresAt: new Date(this.#clock.now().getTime() + 5 * 60_000) });
   }
 }
 

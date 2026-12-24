@@ -93,6 +93,17 @@ export interface AdminLock {
 
 export type Channel = 'web' | 'api' | 'mcp';
 
+export interface AuditTarget {
+  readonly type: 'operator' | 'audit';
+  readonly id: string;
+}
+
+export interface AuditChange {
+  readonly field: string;
+  readonly before?: unknown;
+  readonly after?: unknown;
+}
+
 /** Fields of RN-BKO-AUDIT-002. Never the values of health data. */
 export interface AuditRecord {
   readonly id: string;
@@ -102,17 +113,29 @@ export interface AuditRecord {
   readonly channel: Channel | undefined;
   readonly clientId: string;
   readonly operation: string;
-  readonly target?: { readonly type: 'operator'; readonly id: string };
+  readonly target?: AuditTarget;
   readonly reason?: { readonly category: string; readonly text: string };
   /** `requested` is written before a command takes effect, so nothing changes without a record. */
   readonly result: 'requested' | 'done' | 'refused' | 'failed';
   readonly code?: string;
   readonly correlationId: string;
+  /** The operation asks for a recent sign-in, and the operator had it. */
+  readonly recentPasskey?: boolean;
+  readonly changes?: ReadonlyArray<AuditChange>;
+  /** Of a test operator, whom the real ones do not see (RN-BKO-ACESSO-011). Kept because the account is deleted. */
+  readonly test?: true;
 }
 
-/** Append-only. */
+/** Append-only: a record is added and read, never changed. */
 export interface AuditTrail {
   append(record: AuditRecord): Promise<void>;
+  /** Newest first, both ends included. */
+  read(range: { readonly from: Date; readonly to: Date }): AsyncIterable<AuditRecord>;
+}
+
+/** Keeps a file for a short while and gives a link to download it. */
+export interface ExportStore {
+  put(fileName: string, content: string): Promise<{ readonly url: string; readonly expiresAt: Date }>;
 }
 
 export interface ControlStores {

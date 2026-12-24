@@ -8,6 +8,8 @@ export interface Config {
   readonly userPoolId: string | undefined;
   readonly controlTable: string | undefined;
   readonly auditTable: string | undefined;
+  /** Bucket of the exported files. */
+  readonly exportBucket: string | undefined;
   /** Channel of each app client of the pool (`OPERATOR_CLIENTS`, JSON). */
   readonly channels: Readonly<Record<string, Channel>>;
   readonly port: number;
@@ -37,7 +39,7 @@ export const loadConfig = (vars: Readonly<Record<string, string | undefined>>): 
   if (store !== 'memory' && store !== 'dynamodb') throw new Error(`Invalid STORE: ${store}`);
   if (store === 'memory' && !local) throw new Error(`STORE=memory is only allowed in local/test (env=${env}).`);
   if (store === 'dynamodb') {
-    const missing = ['USER_POOL_ID', 'CONTROL_TABLE', 'AUDIT_TABLE', 'OPERATOR_CLIENTS'].filter((name) => !vars[name]);
+    const missing = ['USER_POOL_ID', 'CONTROL_TABLE', 'AUDIT_TABLE', 'EXPORT_BUCKET', 'OPERATOR_CLIENTS'].filter((name) => !vars[name]);
     if (missing.length > 0) throw new Error(`${missing.join(', ')} required with STORE=dynamodb.`);
   }
   return {
@@ -46,6 +48,7 @@ export const loadConfig = (vars: Readonly<Record<string, string | undefined>>): 
     userPoolId: vars.USER_POOL_ID,
     controlTable: vars.CONTROL_TABLE,
     auditTable: vars.AUDIT_TABLE,
+    exportBucket: vars.EXPORT_BUCKET,
     channels: JSON.parse(vars.OPERATOR_CLIENTS ?? '{}') as Record<string, Channel>,
     port: Number(vars.PORT ?? 3000),
     version: vars.SERVICE_VERSION ?? 'dev',

@@ -1,7 +1,7 @@
 import { buildActor, commandRoutePath, queryRoutePath, type ServiceApp } from '@mfp/service-kit';
 import { DomainError, UnauthorizedError } from '@mfp/service-kit/errors';
 import type { FastifyRequest } from 'fastify';
-import { assertRole, type Session, type TokenClaims } from '../../../application/session.ts';
+import { InactiveOperatorError, assertRole, type Session, type TokenClaims } from '../../../application/session.ts';
 import { API_MAJOR, SERVICE_SLUG } from '../../../service-info.ts';
 import type { Auditor } from './auditor.ts';
 import type { Operation } from './operations.ts';
@@ -59,7 +59,7 @@ export const installOperatorSession = (app: ServiceApp, { side, operations, clai
       request.log = request.log.child({ actor_hash: app.mfp.pseudonymize(session.operator.operatorId), channel: session.channel });
       assertRole(session, operation.roles);
     } catch (error) {
-      if (error instanceof DomainError) await auditor.refused(request, operation, error.code, { token });
+      if (error instanceof DomainError) await auditor.refused(request, operation, error.code, { token, ...(error instanceof InactiveOperatorError ? { operator: error.operator, channel: error.channel } : {}) });
       throw error;
     }
   });

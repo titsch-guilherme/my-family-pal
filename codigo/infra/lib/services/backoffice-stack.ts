@@ -10,6 +10,7 @@ import * as iam from 'aws-cdk-lib/aws-iam';
 import type * as kms from 'aws-cdk-lib/aws-kms';
 import type * as lambda from 'aws-cdk-lib/aws-lambda';
 import * as logs from 'aws-cdk-lib/aws-logs';
+import type * as s3 from 'aws-cdk-lib/aws-s3';
 import * as secretsmanager from 'aws-cdk-lib/aws-secretsmanager';
 import type { Construct } from 'constructs';
 import type { EnvConfig } from '../../envs/_schema.ts';
@@ -24,9 +25,12 @@ export interface BackofficeStackProps extends StackProps {
   readonly webClient: cognito.IUserPoolClient;
   readonly controlTable: dynamodb.ITableV2;
   readonly auditTable: dynamodb.ITableV2;
+  readonly exportBucket: s3.IBucket;
   readonly version: string;
 }
 
+/** Seconds. A search or an export of a long period reads one partition per day; the API gives up at 30. */
+const TIMEOUT = 25;
 const READ_POOL = ['cognito-idp:AdminGetUser', 'cognito-idp:AdminListGroupsForUser', 'cognito-idp:ListUsers'];
 const CHANGE_POOL = [
   'cognito-idp:AdminCreateUser',
@@ -87,6 +91,7 @@ export class BackofficeStack extends Stack {
       USER_POOL_ID: props.userPool.userPoolId,
       CONTROL_TABLE: props.controlTable.tableName,
       AUDIT_TABLE: props.auditTable.tableName,
+      EXPORT_BUCKET: props.exportBucket.bucketName,
       OPERATOR_CLIENTS: this.toJsonString({ [props.webClient.userPoolClientId]: 'web' }),
       ...pseudonym.variables,
     });
@@ -94,9 +99,9 @@ export class BackofficeStack extends Stack {
     // key as the test accounts of the app, by name: the function reads the value at the cold start.
     const testOperators = config.auth.testAccounts && config.name !== 'prod';
     const testKeyName = testAccountKeySecretName(config.name);
-    const command = fn('Command', serviceDist('backoffice', 'command-side', 'commands'), 'index.handler', testOperators ? { TEST_OPERATORS: 'enabled', TEST_OPERATOR_KEY_ID: testKeyName } : {});
+    const command = fn('Command', serviceDist('backoffice', 'command-side', 'commands'), 'index.handler', testOperators ? { TEST_OPERATORS: 'enabled', TEST_OPERATOR_KEY_ID: testKeyName } : {}, TIMEOUT);
     if (testOperators) secretsmanager.Secret.fromSecretNameV2(this, 'TestAccountKey', testKeyName).grantRead(command);
-    const query = fn('Query', serviceDist('backoffice', 'command-side', 'queries'), 'index.handler', {});
+    const query = fn('Query', serviceDist('backoffice', 'command-side', 'queries'), 'index.handler', {}, TIMEOUT);
 
     const onPool = (target: lambda.Function, actions: string[]) =>
       target.addToRolePolicy(new iam.PolicyStatement({ actions, resources: [props.userPool.userPoolArn] }));
@@ -105,10 +110,13 @@ export class BackofficeStack extends Stack {
     for (const target of [command, query]) {
       pseudonym.grantRead(target);
       props.controlTable.grant(target, 'dynamodb:GetItem', 'dynamodb:PutItem', ...(target === command ? ['dynamodb:DeleteItem'] : []));
-      // The trail is append-only: no function may read, change or delete a record.
-      props.auditTable.grant(target, 'dynamodb:PutItem');
+      // The trail is append-only: no function may change or delete a record.
+      props.auditTable.grant(target, 'dynamodb:PutItem', 'dynamodb:Query');
       props.key.grantEncryptDecrypt(target);
     }
+
+    // Writes the exported file and signs the link that reads it.
+    command.addToRolePolicy(new iam.PolicyStatement({ actions: ['s3:PutObject', 's3:GetObject'], resources: [props.exportBucket.arnForObjects('audit/*')] }));
 
     const { commands } = serviceRoutes({ api, authorizer, slug: 'backoffice', command, query });
     if (testOperators) {
