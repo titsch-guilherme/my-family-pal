@@ -497,9 +497,13 @@ def compositor(inicio: dict, modo: str = "livre", sugestoes: bool = False, dica:
     if sugestoes and inicio["suggestions"]:
         sug = ('<div class="mfp-composer__suggestions">' + "".join(
             f'<button class="mfp-chip mfp-chip--suggestion" type="button">{t("assistant.suggestion." + s)}</button>' for s in inicio["suggestions"]) + "</div>")
-    rot = t(dica) if dica else t("assistant.inputShort" if inicio.get("photoInput") else "assistant.inputLabel")
+    # Foto e ditado saem do campo na opção "Só texto" do protótipo: é a tela da plataforma que ainda não os tem.
+    opcional = not anexo and modo != "ditando" and not treino
+    so_se = (lambda html: f'<sc-if value="{{{{comAnexos}}}}">{html}</sc-if>' if html else "") if opcional else (lambda html: html)
+    curta = "{{dicaDoCampo}}" if opcional else t("assistant.inputShort")
+    rot = t(dica) if dica else (curta if inicio.get("photoInput") else t("assistant.inputLabel"))
     parado = modo in ("bloqueado", "longa")
-    campo = f'<textarea class="mfp-composer__input" rows="1" placeholder="{rot}" aria-label="{t("assistant.inputLabel")}"{" disabled" if modo == "bloqueado" else ""}>{e(rascunho)}</textarea>'
+    campo = f'<textarea class="mfp-composer__input" rows="1" placeholder="{rot}" aria-label="{t("assistant.inputLabel")}"{" disabled" if modo == "bloqueado" else ""}{" data-cheio" if modo == "longa" else ""}>{e(rascunho)}</textarea>'
     if modo == "respondendo":
         botao = f'<button class="mfp-icon-button mfp-icon-button--filled" type="button" aria-label="{t("assistant.stop")}">{svg(I["stop"])}</button>'
     else:
@@ -521,7 +525,7 @@ def compositor(inicio: dict, modo: str = "livre", sugestoes: bool = False, dica:
                  f'<button class="mfp-icon-button" type="button" aria-label="{t("assistant.photo.remove")}">{svg(I["close"])}</button></div>') if anexo else ""
     if treino and modo == "livre":
         campo = campo.replace(f'placeholder="{rot}"', f'placeholder="{t("assistant.workout.voiceHint")}"')
-    return (f'<div class="mfp-composer proto-center">{sug}{miniatura}<div class="mfp-composer__bar">{foto}{campo}{mic}{botao}</div>{conta}'
+    return (f'<div class="mfp-composer proto-center">{sug}{miniatura}<div class="mfp-composer__bar">{so_se(foto)}{campo}{so_se(mic)}{botao}</div>{conta}'
             f'<p class="mfp-composer__context">{avatar(nome)}{t("assistant.actingAs", name=nome)}</p></div>')
 
 
@@ -548,6 +552,11 @@ ESTILO = """
 .mfp-empty-state { margin-block: auto; }
 """
 
+# Só as telas internas com aviso: a Snackbar fica a 24 px de baixo, porque não há TabBar, e no centro da janela em
+# qualquer largura, como em `proto.css` (README da Snackbar, DEC-1050).
+ESTILO_AVISO = """.proto-snackbar { bottom: var(--mfp-space-6); }
+"""
+
 # Só a tela Assistente: anexo, ditado e rodapé com o painel do treino (as outras duas telas não mudam).
 ESTILO_ASSISTENTE = """.sx-thumb--sm { width: 56px; height: 44px; margin: 0; background: var(--mfp-bg-subtle); color: var(--mfp-text-secondary); }
 .sx-attach { display: flex; align-items: center; gap: var(--mfp-space-2); padding-inline: var(--mfp-space-2); }
@@ -557,6 +566,8 @@ ESTILO_ASSISTENTE = """.sx-thumb--sm { width: 56px; height: 44px; margin: 0; bac
 @keyframes sx-pulse { 50% { box-shadow: 0 0 0 8px color-mix(in srgb, var(--mfp-action-primary-bg) 22%, transparent); } }
 @media (prefers-reduced-motion: reduce) { .sx-listening { animation: none; } }
 .sx-foot { flex: none; display: flex; flex-direction: column; }
+/* O campo cresce com o texto até a altura máxima do Composer, e depois rola. */
+.mfp-composer__input[data-cheio] { height: 144px; }
 .mfp-composer__input:placeholder-shown { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 """
 
@@ -647,7 +658,7 @@ CABECA = """<!doctype html>
         <sc-for list="{{sizes}}" as="z"><button type="button" class="mfp-segmented__item" aria-pressed="{{z.pressed}}" onClick="{{z.pick}}">{{z.label}}</button></sc-for>
       </div>
     </div>
-  </div>
+@@OPCOES@@  </div>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1020}}'>
@@ -664,7 +675,7 @@ class Component extends DCLogic {
     const sizes = [['compact', 'Celular'], ['medium', 'Foldable'], ['expanded', 'Tablet'], ['large', 'Web']].map(([id, label]) => ({
       id, label, pressed: String(id === size), pick: () => this.setState({ size: id })
     }));
-    const keep = (href) => href + (href.indexOf('?') < 0 ? '?' : '&') + 'size=' + size + '&theme=' + theme;
+@@CAMPO@@    const keep = (href) => href + (href.indexOf('?') < 0 ? '?' : '&') + 'size=' + size + '&theme=' + theme;
     const ids = CFG.states.map((s) => s.id);
     let state = st.state || q.get('state') || CFG.states[0].id;
     if (ids.indexOf(state) < 0) state = CFG.states[0].id;
@@ -686,7 +697,7 @@ class Component extends DCLogic {
     ].map((t) => ({ ...t, current: t.id === 'ai' ? 'page' : 'false' }));
     const L = (pair) => pair ? link(pair[0] || CFG.name, pair[1]) : '';
     return {
-      ...vals, theme, themes, size, sizes, state, tabs,
+      ...vals, theme, themes, size, sizes, state, tabs,@@VALORES_CAMPO@@
       states: CFG.states.map((s) => ({ id: s.id, label: s.label })),
       onState: (e) => this.setState({ state: e.target.value }),
       title: S.title || CFG.title, backHref: L(S.back), showTabs: S.tabs !== false,
@@ -700,6 +711,26 @@ class Component extends DCLogic {
 """
 
 
+# Só a tela Assistente: a plataforma que ainda não tem foto e ditado mostra o campo sem os dois botões (?campo=texto).
+OPCAO_CAMPO = """    <div class="proto-dock__row">
+      <span class="proto-dock__label">Campo</span>
+      <div class="mfp-segmented" role="group" aria-label="Campo de mensagem">
+        <sc-for list="{{campos}}" as="c"><button type="button" class="mfp-segmented__item" aria-pressed="{{c.pressed}}" onClick="{{c.pick}}">{{c.label}}</button></sc-for>
+      </div>
+    </div>
+"""
+
+
+def logica_do_campo() -> str:
+    return f"""    const campo = st.campo || q.get('campo') || 'completo';
+    const campos = [['completo', 'Foto e ditado'], ['texto', 'Só texto']].map(([id, label]) => ({{
+      id, label, pressed: String(id === campo), pick: () => this.setState({{ campo: id }})
+    }}));
+    const comAnexos = campo !== 'texto';
+    const dicaDoCampo = comAnexos ? '{t("assistant.inputShort")}' : '{t("assistant.inputLabel")}';
+"""
+
+
 def chave(estado: str) -> str:
     return "".join(c for c in estado if c.isalnum())
 
@@ -709,7 +740,7 @@ def L(tela: str, estado: str) -> str:
 
 
 def montar(nome: str, titulo: str, estados: list[dict], blocos: dict[str, str], rodapes: dict[str, str], acoes: str, links: list[list[str]],
-           sobrepostos: str = "", overlays: list[str] | None = None, tbc: str = "", estilo: str = "") -> str:
+           sobrepostos: str = "", overlays: list[str] | None = None, tbc: str = "", estilo: str = "", campo: bool = False) -> str:
     def liga(html_: str) -> str:
         # Tela ligada que está noutra etapa: o caminho entre pastas troca a etapa também.
         fora = {x: f"../../../{etapa(x)}/assistente-ia/{x}/{x}.dc.html" for x in {a for a, _ in links} | {"Assistente"} if etapa(x) != etapa(nome)}
@@ -722,7 +753,9 @@ def montar(nome: str, titulo: str, estados: list[dict], blocos: dict[str, str], 
     r = "\n".join(f'      <sc-if value="{{{{b_{chave(s["id"])}}}}}">{rodapes[s["id"]]}</sc-if>' for s in estados if rodapes.get(s["id"]))
     cfg = {"name": nome, "title": titulo, "tbc": tbc, "links": links, "overlays": overlays or [], "states": estados}
     return liga(CABECA.replace("@@TITULO@@", e(titulo)).replace("@@ESTILO@@", ESTILO + estilo).replace("@@ACOES@@", acoes).replace("@@BLOCOS@@", b)
-            .replace("@@RODAPE@@", r).replace("@@SOBREPOSTOS@@", sobrepostos).replace("@@CFG@@", json.dumps(cfg, ensure_ascii=False)))
+            .replace("@@RODAPE@@", r).replace("@@SOBREPOSTOS@@", sobrepostos)
+            .replace("@@OPCOES@@", OPCAO_CAMPO if campo else "").replace("@@CAMPO@@", logica_do_campo() if campo else "")
+            .replace("@@VALORES_CAMPO@@", " campos, comAnexos, dicaDoCampo," if campo else "").replace("@@CFG@@", json.dumps(cfg, ensure_ascii=False)))
 
 
 def botao_icone(rotulo: str, icone: str, href: str) -> str:
@@ -861,7 +894,7 @@ def tela_assistente() -> str:
             s["back"] = x["back"]
         estados.append(s)
     acoes = botao_icone(t("assistant.newConversation"), "plus", L("Assistente", "inicio")) + botao_icone(t("assistant.history.title"), "history", L("HistoricoConversas", "lista"))
-    return montar("Assistente", "Assistente", estados, blocos, rodapes, acoes, [["Assistente", "inicio"], ["HistoricoConversas", "lista"]], estilo=ESTILO_ASSISTENTE)
+    return montar("Assistente", "Assistente", estados, blocos, rodapes, acoes, [["Assistente", "inicio"], ["HistoricoConversas", "lista"]], estilo=ESTILO_ASSISTENTE, campo=True)
 
 
 def quando(iso: str) -> str:
@@ -900,13 +933,13 @@ def tela_historico() -> str:
                 f'<span class="mfp-list-item__content"><span class="mfp-list-item__title">{t("assistant.actions.title")}</span></span><span class="mfp-list-item__chevron">{svg(I["chevron"])}</span></a></li>{conectar}</ul></div>')
 
     estados = [
-        {"id": "lista", "label": "Conversas guardadas (RF-IA-CONVERSA-009)", "back": ["Assistente", "inicio"]},
-        {"id": "apagar", "label": "Apagar uma conversa (RF-IA-CONVERSA-009)", "back": ["Assistente", "inicio"], "overlay": "apagar"},
-        {"id": "apagada", "label": "Conversa apagada (RF-IA-CONVERSA-009)", "back": ["Assistente", "inicio"], "snack": TEXTOS["assistant.history.deleted"]["pt-BR"]},
-        {"id": "apagar-tudo", "label": "Apagar todas as conversas (RF-IA-CONVERSA-009)", "back": ["Assistente", "inicio"], "overlay": "tudo"},
-        {"id": "vazia", "label": "Nenhuma conversa guardada (RF-IA-CONVERSA-009)", "back": ["Assistente", "inicio"]},
-        {"id": "comMcp", "label": "Pessoa liberada para o MCP: entrada Conectar outra IA (RF-IA-MCP-002)", "back": ["Assistente", "inicio"]},
-        {"id": "vaziaComMcp", "label": "Pessoa liberada, nenhuma conversa guardada (RF-IA-MCP-002)", "back": ["Assistente", "inicio"]},
+        {"id": "lista", "label": "Conversas guardadas (RF-IA-CONVERSA-009)", "back": ["Assistente", "inicio"], "tabs": False},
+        {"id": "apagar", "label": "Apagar uma conversa (RF-IA-CONVERSA-009)", "back": ["Assistente", "inicio"], "tabs": False, "overlay": "apagar"},
+        {"id": "apagada", "label": "Conversa apagada (RF-IA-CONVERSA-009)", "back": ["Assistente", "inicio"], "tabs": False, "snack": TEXTOS["assistant.history.deleted"]["pt-BR"]},
+        {"id": "apagar-tudo", "label": "Apagar todas as conversas (RF-IA-CONVERSA-009)", "back": ["Assistente", "inicio"], "tabs": False, "overlay": "tudo"},
+        {"id": "vazia", "label": "Nenhuma conversa guardada (RF-IA-CONVERSA-009)", "back": ["Assistente", "inicio"], "tabs": False},
+        {"id": "comMcp", "label": "Pessoa liberada para o MCP: entrada Conectar outra IA (RF-IA-MCP-002)", "back": ["Assistente", "inicio"], "tabs": False},
+        {"id": "vaziaComMcp", "label": "Pessoa liberada, nenhuma conversa guardada (RF-IA-MCP-002)", "back": ["Assistente", "inicio"], "tabs": False},
     ]
     cheia = lista("lista")
     menos_uma = cheia.replace(cheia[cheia.index('<li class="sx-row">'):cheia.index("</li>") + 5], "", 1)
@@ -924,7 +957,7 @@ def tela_historico() -> str:
     acoes = botao_icone(t("assistant.newConversation"), "plus", L("Assistente", "inicio"))
     links = [["Assistente", "inicio"], ["Assistente", "retomada"], ["HistoricoConversas", "lista"], ["HistoricoConversas", "apagar"], ["HistoricoConversas", "apagada"],
              ["HistoricoConversas", "apagar-tudo"], ["HistoricoConversas", "vazia"], ["AcoesDoAssistente", "lista"], ["ConexaoMcp", "conectado"]]
-    return montar("HistoricoConversas", TEXTOS["assistant.history.title"]["pt-BR"], estados, blocos, {}, acoes, links, sobre, ["apagar", "tudo"])
+    return montar("HistoricoConversas", TEXTOS["assistant.history.title"]["pt-BR"], estados, blocos, {}, acoes, links, sobre, ["apagar", "tudo"], estilo=ESTILO_AVISO)
 
 
 def tela_acoes() -> str:
@@ -1034,7 +1067,7 @@ def tela_mcp() -> str:
     sobre = (dialogo("desconectar", t("assistant.mcp.disconnectTitle", client=nome), t("assistant.mcp.disconnectBody"), t("assistant.mcp.disconnect"), "desconectado") + "\n"
              + dialogo("retirar", t("assistant.mcp.withdrawTitle"), t("assistant.mcp.withdrawBody"), t("assistant.mcp.withdrawConfirm"), "aceiteRetirado"))
     links = [["ConexaoMcp", s["id"]] for s in estados] + [["HistoricoConversas", "comMcp"], ["HistoricoConversas", "lista"]]
-    return montar("ConexaoMcp", TEXTOS["assistant.mcp.title"]["pt-BR"], estados, blocos, rodapes, "", links, sobre, ["desconectar", "retirar"], estilo=ESTILO_MCP)
+    return montar("ConexaoMcp", TEXTOS["assistant.mcp.title"]["pt-BR"], estados, blocos, rodapes, "", links, sobre, ["desconectar", "retirar"], estilo=ESTILO_MCP + ESTILO_AVISO)
 
 
 

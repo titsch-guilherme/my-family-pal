@@ -5,16 +5,18 @@ import { CfnOutput, Duration, Stack, type StackProps } from 'aws-cdk-lib';
 import * as apigateway from 'aws-cdk-lib/aws-apigateway';
 import type * as cognito from 'aws-cdk-lib/aws-cognito';
 import type * as dynamodb from 'aws-cdk-lib/aws-dynamodb';
+import type * as events from 'aws-cdk-lib/aws-events';
 import * as iam from 'aws-cdk-lib/aws-iam';
 import type * as kms from 'aws-cdk-lib/aws-kms';
 import * as logs from 'aws-cdk-lib/aws-logs';
 import * as ssm from 'aws-cdk-lib/aws-ssm';
 import type { Construct } from 'constructs';
 import type { EnvConfig } from '../../envs/_schema.ts';
+import type { AlarmTarget } from '../observability/alarms.ts';
 import { agentDist } from '../paths.ts';
 import { retainInProd } from '../removal.ts';
 import { BY_UPDATED_AT, SERVICE } from './agente-data-stack.ts';
-import { pseudonymSecretAccess, serviceFunctions } from './cqrs-service.ts';
+import { accountErasure, pseudonymSecretAccess, serviceFunctions } from './cqrs-service.ts';
 
 export interface AgenteStackProps extends StackProps {
   readonly key: kms.IKey;
@@ -23,6 +25,8 @@ export interface AgenteStackProps extends StackProps {
   readonly clients: readonly cognito.IUserPoolClient[];
   /** Origin of the CQRS services, the only one that gets the person's token. */
   readonly apiBaseUrl: string;
+  readonly bus: events.IEventBus;
+  readonly alarms: AlarmTarget;
   readonly version: string;
   readonly throttle: NonNullable<EnvConfig['assistant']>['throttle'];
 }
@@ -39,12 +43,14 @@ export class AgenteStack extends Stack {
   constructor(scope: Construct, id: string, config: EnvConfig, props: AgenteStackProps) {
     super(scope, id, props);
     const pseudonym = pseudonymSecretAccess(this, config, props.key);
-    const chat = serviceFunctions(this, `mfp-${config.name}-${SERVICE}`, config, {
+    const prefix = `mfp-${config.name}-${SERVICE}`;
+    const fn = serviceFunctions(this, prefix, config, {
       SERVICE_ENV: config.name,
       SERVICE_VERSION: props.version,
       STORE: 'dynamodb',
       NODE_OPTIONS: '--enable-source-maps',
-    })(
+    });
+    const chat = fn(
       'Chat',
       agentDist(),
       'index.handler',
@@ -67,6 +73,13 @@ export class AgenteStack extends Stack {
     );
     props.key.grantEncryptDecrypt(chat);
     pseudonym.grantRead(chat);
+
+    // A deleted account takes its conversations along (RN-IDF-AUTH-010, RN-IA-CONVERSA-010).
+    const erasure = fn('AccountErasure', agentDist('account-erasure'), 'index.handler', { TABLE_NAME: props.table.tableName, ...pseudonym.variables }, 30);
+    erasure.addToRolePolicy(new iam.PolicyStatement({ actions: ['dynamodb:Query', 'dynamodb:BatchWriteItem'], resources: [props.table.tableArn] }));
+    props.key.grantEncryptDecrypt(erasure);
+    pseudonym.grantRead(erasure);
+    accountErasure(this, prefix, erasure, { bus: props.bus, alarms: props.alarms, service: SERVICE });
 
     const accessLogs = new logs.LogGroup(this, 'AccessLogs', {
       logGroupName: `/mfp/${config.name}/agent/access`,

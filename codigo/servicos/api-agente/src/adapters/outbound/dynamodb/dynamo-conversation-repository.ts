@@ -176,6 +176,13 @@ export class DynamoConversationRepository implements ConversationRepository {
     for (const { SK } of await this.#keys(userKey(userId), 'CONV#')) await this.delete(userId, SK.slice('CONV#'.length));
   }
 
+  /** The records of `DynamoActionLog` stay: they are the audit, with a retention of their own (RN-IA-LIMITES-010). */
+  async erase(userId: string): Promise<void> {
+    await this.deleteAll(userId);
+    // What was sent, the decided actions and the counters of `DynamoUsageRepository`, all in the partition of the person.
+    for (const prefix of ['SENT#', 'ACTION#', 'USAGE#']) await this.#deleteKeys(await this.#keys(userKey(userId), prefix));
+  }
+
   async findSent(userId: string, clientMessageId: string): Promise<SentRequest | undefined> {
     const sent = await this.#get<SentRequest>({ PK: userKey(userId), SK: sentKey(clientMessageId) });
     return sent && { conversationId: sent.conversationId, messageId: sent.messageId };

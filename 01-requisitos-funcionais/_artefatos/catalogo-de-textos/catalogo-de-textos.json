@@ -7946,7 +7946,8 @@
       "destinos": [
         "android:recipes",
         "ios:recipes",
-        "web:recipes"
+        "web:recipes",
+        "web:foods"
       ]
     },
     "recipes.snacks": {
@@ -7955,7 +7956,8 @@
       "destinos": [
         "android:recipes",
         "ios:recipes",
-        "web:recipes"
+        "web:recipes",
+        "web:foods"
       ]
     },
     "recipes.favorites": {
@@ -8907,6 +8909,49 @@
         "web:foods"
       ],
       "nota": "Catálogo de alimentos (módulo 02), implementação do web-app (DEC-071)."
+    },
+    "foods.menuMeals": {
+      "en-US": "Use when generating the menu",
+      "pt-BR": "Usar ao gerar o cardápio",
+      "destinos": [
+        "web:foods"
+      ],
+      "nota": "Refeições do alimento no cardápio (RF-ALI-ALIMENTO-019, RN-ALI-ALIMENTO-021; protótipo Alimentos, estados detalheBase, detalheFamilia e refeicoes). Android e iPhone entram no PR de cada plataforma."
+    },
+    "foods.menuMealsNone": {
+      "en-US": "Not used",
+      "pt-BR": "Não usado",
+      "destinos": [
+        "web:foods"
+      ],
+      "nota": "Refeições do alimento no cardápio (RF-ALI-ALIMENTO-019, RN-ALI-ALIMENTO-021; protótipo Alimentos, estados detalheBase, detalheFamilia e refeicoes). Android e iPhone entram no PR de cada plataforma."
+    },
+    "foods.menuMealsTitle": {
+      "en-US": "Use on the menu",
+      "pt-BR": "Usar no cardápio",
+      "destinos": [
+        "web:foods"
+      ],
+      "nota": "Refeições do alimento no cardápio (RF-ALI-ALIMENTO-019, RN-ALI-ALIMENTO-021; protótipo Alimentos, estados detalheBase, detalheFamilia e refeicoes). Android e iPhone entram no PR de cada plataforma."
+    },
+    "foods.menuMealsHint": {
+      "en-US": "The menu can suggest {name} in the marked meals, in the default measure. With none marked, it only goes in through the diary.",
+      "pt-BR": "O cardápio pode sugerir o {name} nas refeições marcadas, na medida padrão. Sem nenhuma marcada, ele só entra pelo diário.",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "web:foods"
+      ],
+      "nota": "Refeições do alimento no cardápio (RF-ALI-ALIMENTO-019, RN-ALI-ALIMENTO-021; protótipo Alimentos, estados detalheBase, detalheFamilia e refeicoes). Android e iPhone entram no PR de cada plataforma."
+    },
+    "foods.menuMealsSaved": {
+      "en-US": "Menu meals saved.",
+      "pt-BR": "Refeições do cardápio salvas.",
+      "destinos": [
+        "web:foods"
+      ],
+      "nota": "Refeições do alimento no cardápio (RF-ALI-ALIMENTO-019, RN-ALI-ALIMENTO-021; protótipo Alimentos, estados detalheBase, detalheFamilia e refeicoes). Android e iPhone entram no PR de cada plataforma."
     },
     "foods.editFood": {
       "en-US": "Edit food",
@@ -14415,6 +14460,18 @@
         "web:menu"
       ],
       "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
+    },
+    "menu.foodPerServing": {
+      "en-US": "{portion} per serving · {kcal} kcal",
+      "pt-BR": "{portion} por porção · {kcal} kcal",
+      "parametros": [
+        "portion",
+        "kcal"
+      ],
+      "destinos": [
+        "web:menu"
+      ],
+      "nota": "Alimento no cardápio: uma porção é a medida padrão dele (\"1 xícara por porção · 90 kcal\"; RF-ALI-ALIMENTO-019 C03). Android e iPhone entram no PR de cada plataforma."
     },
     "menu.servingChip": {
       "en-US": "{name}, {count} {unit}",

@@ -2,7 +2,7 @@
 id: ESP-FILA-AGENTE-IA
 status: gerado
 afeta: [api-agente]
-atualizado: 2026-12-23
+atualizado: 2026-12-24
 ---
 
 # Fila de `api-agente` — 04-assistente-ia
