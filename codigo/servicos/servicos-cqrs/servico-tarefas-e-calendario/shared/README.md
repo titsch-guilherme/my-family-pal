@@ -1,0 +1,33 @@
+---
+id: CODIGO-SERVICOS-SERVICOS-CQRS-SERVICO-TAREFAS-E-CALENDARIO-SHARED
+status: proposto
+deriva_de: [01-requisitos-funcionais/08-tarefas-e-calendario, ADR-0020, ADR-0033]
+afeta: [servico-tarefas-e-calendario]
+atualizado: 2026-12-24
+---
+
+# shared (`@mfp/servico-tarefas-e-calendario-shared`)
+
+Domínio comum aos dois lados do serviço. Não é publicado nem tem função Lambda: entra no bundle de cada lado.
+
+| Arquivo | O que faz |
+|---|---|
+| `model.ts`, `keys.ts` | A série (`TASK`), a marca de uma ocorrência (`MARK`), o dia concluído (`DAYDONE`) e a chave da ocorrência (`série~data~membro ou open~parte do dia`) |
+| `recurrence.ts` | Ciclos de uma repetição, por aritmética: abrir o quadro de um ano à frente não percorre os dias do caminho |
+| `occurrences.ts` | Ocorrências de uma série num dia, revezamento, repetição a partir da conclusão e em que dias cada ocorrência aparece |
+| `board.ts`, `window.ts` | O quadro de um período visto por um membro, e o que é preciso ler para montá-lo |
+| `access.ts`, `directory.ts` | Quem pode o quê, e a projeção da família a partir de `mfp.family.*` |
+| `layout.ts` | Chaves dos itens nas tabelas `-write` e `-read` |
+| `dynamodb/`, `memory/` | Leitura das tarefas em cada armazenamento. São adaptadores: o teste de arquitetura proíbe importá-los no domínio e nos casos de uso |
+
+## Itens (`PK=FAMILY#<familyId>`)
+
+| `SK` | Conteúdo |
+|---|---|
+| `TASK#<id>` | A série |
+| `OPEN#<id>` | Cópia da série que ainda pode aparecer. Sai quando a tarefa única é feita, para o quadro não ler o histórico |
+| `MARK#<data>#<chave>` | A marca, no dia original da ocorrência |
+| `SHOWN#<data>#<chave>` | A mesma marca, no dia em que ela aparece no quadro (só se for outro dia) |
+| `DAYDONE#<data>~<membro>` | O evento de dia concluído já saiu para este membro neste dia |
+
+Uma ocorrência não é gravada: só existe item quando alguém marca, pula ou pega a tarefa. Uma rotina que passou em branco não gera item nenhum.

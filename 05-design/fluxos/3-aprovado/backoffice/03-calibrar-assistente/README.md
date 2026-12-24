@@ -5,7 +5,7 @@ modulo: backoffice
 telas: [backoffice/UsoDoAssistente, backoffice/FichaFamilia]
 deriva_de: [01-requisitos-funcionais/05-backoffice, 05-design/telas/backoffice.md]
 afeta: [web-admin-app]
-atualizado: 2026-12-13
+atualizado: 2026-12-24
 aprovado_em: 2026-12-13
 ---
 
@@ -14,14 +14,16 @@ aprovado_em: 2026-12-13
 | | |
 |---|---|
 | Módulo | Backoffice |
-| Telas | [UsoDoAssistente](../../../../telas/3-aprovado/backoffice/UsoDoAssistente/README.md) (`painel`, `config`, `impacto`, `familias`), [FichaFamilia](../../../../telas/3-aprovado/backoffice/FichaFamilia/README.md) (`excecaoTeto`, `comExcecao`) |
+| Telas | [UsoDoAssistente](../../../../telas/3-aprovado/backoffice/UsoDoAssistente/README.md) (`painel`, `config`, `impacto`, `impactoSobe`, `impactoLimite`, `salvo`, `familias`), [FichaFamilia](../../../../telas/3-aprovado/backoffice/FichaFamilia/README.md) (`excecaoTeto`, `comExcecao`) |
 | Requisitos | RF-BKO-USOIA-001 a -006 |
 
 ```
 Rafa (Administrador da plataforma) revê o custo do mês
  > Uso do assistente  [`painel`] custo do mês, média por família contra a meta de USD 1,00, faixas de uso, cortes por limite
      ├─ "Teto e limites" [`config`] teto padrão (USD 0,50 a 20,00) e os seis limites por pedido
-     │     └─ baixa o teto ──▶ [`impacto`] quantas famílias ficam sem o assistente agora ──▶ Salvar (passkey)
+     │     ├─ Salvar ──▶ prévia: [`impacto`] famílias que ficam sem o assistente · [`impactoSobe`] que voltam · [`impactoLimite`] cortes em 7 dias
+     │     │     └─ Confirmar (passkey) ──▶ [`salvo`]
+     │     └─ Histórico: "Voltar a {valor}" preenche o campo ──▶ mesmo caminho
      └─ "Por família" [`familias`] exceções ativas ──▶ família
  > Família de Guilherme  [FichaFamilia] "Definir exceção de teto" ──▶ [`excecaoTeto`] valor, até, motivo (passkey) ──▶ [`comExcecao`]
 ```

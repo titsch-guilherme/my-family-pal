@@ -169,6 +169,11 @@
             ],
             "description": "Categoria do motivo (RN-BKO-VISAO-002): atendimento, privacidade, abuso, correção de dados, outro."
           },
+          "reasonText": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
           "setBy": {
             "type": "string",
             "maxLength": 120
@@ -183,6 +188,8 @@
           "familyName",
           "monthlyCapUsd",
           "until",
+          "reasonCategory",
+          "reasonText",
           "setBy",
           "setAt"
         ]

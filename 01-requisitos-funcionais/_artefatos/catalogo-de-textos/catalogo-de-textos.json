@@ -1320,7 +1320,10 @@
         "module"
       ],
       "destinos": [
-        "web:shell"
+        "web:shell",
+        "web:foods",
+        "web:menu",
+        "web:recipes"
       ],
       "nota": "module é o nome do módulo (nav.*)."
     },
@@ -5819,7 +5822,8 @@
         "web:recipes",
         "android:menu",
         "ios:menu",
-        "web:menu"
+        "web:menu",
+        "web:assistant"
       ]
     },
     "nutrition.you": {
@@ -6604,7 +6608,8 @@
         "web:foods",
         "android:recipes",
         "ios:recipes",
-        "web:recipes"
+        "web:recipes",
+        "web:assistant"
       ]
     },
     "foods.emptyFamilyTitle": {
@@ -6667,7 +6672,8 @@
       "destinos": [
         "android:foods",
         "ios:foods",
-        "web:foods"
+        "web:foods",
+        "web:assistant"
       ]
     },
     "foods.alreadyInFamily": {
@@ -6719,7 +6725,8 @@
       "destinos": [
         "android:foods",
         "ios:foods",
-        "web:foods"
+        "web:foods",
+        "web:assistant"
       ]
     },
     "foods.measures": {
@@ -6861,7 +6868,8 @@
       "destinos": [
         "android:foods",
         "ios:foods",
-        "web:foods"
+        "web:foods",
+        "web:assistant"
       ]
     },
     "foods.allergensHint": {
@@ -7146,7 +7154,8 @@
       "destinos": [
         "android:foods",
         "ios:foods",
-        "web:foods"
+        "web:foods",
+        "web:assistant"
       ]
     },
     "diary.previousDay": {
@@ -7362,7 +7371,8 @@
       "destinos": [
         "android:foods",
         "ios:foods",
-        "web:foods"
+        "web:foods",
+        "web:assistant"
       ]
     },
     "diary.loggedByAt": {
@@ -7603,7 +7613,8 @@
       "destinos": [
         "android:foods",
         "ios:foods",
-        "web:foods"
+        "web:foods",
+        "web:assistant"
       ]
     },
     "targets.title": {
@@ -7621,7 +7632,8 @@
       "destinos": [
         "android:foods",
         "ios:foods",
-        "web:foods"
+        "web:foods",
+        "web:assistant"
       ]
     },
     "targets.daily": {
@@ -7708,7 +7720,8 @@
       "destinos": [
         "android:foods",
         "ios:foods",
-        "web:foods"
+        "web:foods",
+        "web:assistant"
       ]
     },
     "targets.emptyTitle": {
@@ -7753,7 +7766,8 @@
       "destinos": [
         "android:foods",
         "ios:foods",
-        "web:foods"
+        "web:foods",
+        "web:assistant"
       ]
     },
     "targets.modeGrams": {
@@ -8107,7 +8121,8 @@
       "destinos": [
         "android:foods",
         "ios:foods",
-        "web:foods"
+        "web:foods",
+        "web:assistant"
       ]
     },
     "targets.removeBody": {
@@ -8367,7 +8382,8 @@
       "destinos": [
         "android:recipes",
         "ios:recipes",
-        "web:recipes"
+        "web:recipes",
+        "web:assistant"
       ]
     },
     "recipes.markFavorite": {
@@ -8466,7 +8482,8 @@
       "destinos": [
         "android:recipes",
         "ios:recipes",
-        "web:recipes"
+        "web:recipes",
+        "web:assistant"
       ]
     },
     "recipes.deleteBody": {
@@ -8658,7 +8675,8 @@
       "destinos": [
         "android:menu",
         "ios:menu",
-        "web:menu"
+        "web:menu",
+        "web:assistant"
       ]
     },
     "menu.repeatWeek": {
@@ -8667,7 +8685,8 @@
       "destinos": [
         "android:menu",
         "ios:menu",
-        "web:menu"
+        "web:menu",
+        "web:assistant"
       ]
     },
     "menu.generateBody": {
@@ -8802,7 +8821,8 @@
       "destinos": [
         "android:menu",
         "ios:menu",
-        "web:menu"
+        "web:menu",
+        "web:assistant"
       ]
     },
     "menu.proteinNotMetTitle": {
@@ -8856,7 +8876,8 @@
       "destinos": [
         "android:menu",
         "ios:menu",
-        "web:menu"
+        "web:menu",
+        "web:assistant"
       ]
     },
     "menu.approveBody": {
@@ -8886,7 +8907,8 @@
       "destinos": [
         "android:menu",
         "ios:menu",
-        "web:menu"
+        "web:menu",
+        "web:assistant"
       ]
     },
     "menu.servings": {
@@ -8922,7 +8944,8 @@
       "destinos": [
         "android:menu",
         "ios:menu",
-        "web:menu"
+        "web:menu",
+        "web:assistant"
       ]
     },
     "menu.leaveEmpty": {
@@ -9285,7 +9308,8 @@
       "destinos": [
         "android:foods",
         "ios:foods",
-        "web:foods"
+        "web:foods",
+        "web:assistant"
       ],
       "nota": "Catálogo de alimentos (módulo 02), implementação do web-app (DEC-071)."
     },
@@ -9725,7 +9749,8 @@
       "destinos": [
         "android:foods",
         "ios:foods",
-        "web:foods"
+        "web:foods",
+        "web:assistant"
       ],
       "nota": "Diário alimentar (módulo 02), implementação do web-app (DEC-102)."
     },
@@ -14302,7 +14327,8 @@
       "destinos": [
         "android:menu",
         "ios:menu",
-        "web:menu"
+        "web:menu",
+        "web:assistant"
       ],
       "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
     },
@@ -14322,7 +14348,8 @@
       "destinos": [
         "android:menu",
         "ios:menu",
-        "web:menu"
+        "web:menu",
+        "web:assistant"
       ],
       "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
     },
@@ -14912,7 +14939,8 @@
         "ios:goals",
         "web:goals",
         "web:tasks",
-        "web:calendar"
+        "web:calendar",
+        "web:assistant"
       ]
     },
     "common.undo": {
@@ -16215,7 +16243,8 @@
       "destinos": [
         "android:workouts",
         "ios:workouts",
-        "web:workouts"
+        "web:workouts",
+        "web:assistant"
       ]
     },
     "exercises.editTitle": {
@@ -16224,7 +16253,8 @@
       "destinos": [
         "android:workouts",
         "ios:workouts",
-        "web:workouts"
+        "web:workouts",
+        "web:assistant"
       ],
       "nota": "Exercício da família (RF-SAU-EXERCICIO-004)."
     },
@@ -16291,7 +16321,8 @@
       "destinos": [
         "android:workouts",
         "ios:workouts",
-        "web:workouts"
+        "web:workouts",
+        "web:assistant"
       ]
     },
     "exercises.deleteBody": {
@@ -16471,7 +16502,8 @@
       "destinos": [
         "android:workouts",
         "ios:workouts",
-        "web:workouts"
+        "web:workouts",
+        "web:assistant"
       ]
     },
     "workouts.workoutWord": {
@@ -16593,7 +16625,8 @@
       "destinos": [
         "android:workouts",
         "ios:workouts",
-        "web:workouts"
+        "web:workouts",
+        "web:assistant"
       ],
       "nota": "Editor de treino (RF-SAU-TREINO-003, -004)."
     },
@@ -16618,7 +16651,8 @@
       "en-US": "Active workout plan",
       "pt-BR": "Plano de treino ativo",
       "destinos": [
-        "web:workouts"
+        "web:workouts",
+        "web:assistant"
       ],
       "nota": "Web, TRE-12: \"Plano de treino\" por extenso, como no protótipo TreinosPlano da r31."
     },
@@ -17501,7 +17535,8 @@
       "destinos": [
         "android:workouts",
         "ios:workouts",
-        "web:workouts"
+        "web:workouts",
+        "web:assistant"
       ]
     },
     "workouts.copyBody": {
@@ -17557,7 +17592,8 @@
       "destinos": [
         "android:workouts",
         "ios:workouts",
-        "web:workouts"
+        "web:workouts",
+        "web:assistant"
       ]
     },
     "workouts.copied": {
@@ -17680,7 +17716,8 @@
       "en-US": "Create workout plan",
       "pt-BR": "Criar plano de treino",
       "destinos": [
-        "web:workouts"
+        "web:workouts",
+        "web:assistant"
       ],
       "nota": "Ação do estado sem plano (RF-SAU-TREINO-018 C02)."
     },
@@ -17696,7 +17733,8 @@
       "en-US": "Take out of the plan",
       "pt-BR": "Tirar do plano",
       "destinos": [
-        "web:workouts"
+        "web:workouts",
+        "web:assistant"
       ],
       "nota": "Ação do treino do dia; RF-SAU-TREINO-017 (r31, TreinosPlano `tirarDoPlano`)."
     },
@@ -17715,7 +17753,8 @@
         "name"
       ],
       "destinos": [
-        "web:workouts"
+        "web:workouts",
+        "web:assistant"
       ],
       "nota": "RF-SAU-TREINO-017 (r31, TreinosPlano `tirarDoPlano`)."
     },
@@ -17739,7 +17778,8 @@
       "en-US": "Log a finished workout",
       "pt-BR": "Registrar treino feito",
       "destinos": [
-        "web:workouts"
+        "web:workouts",
+        "web:assistant"
       ],
       "nota": "RF-SAU-TREINO-007 (r31, TreinosPlano `registrarFeito`)."
     },
@@ -17957,7 +17997,8 @@
       "en-US": "Archive",
       "pt-BR": "Arquivar",
       "destinos": [
-        "web:workouts"
+        "web:workouts",
+        "web:assistant"
       ],
       "nota": "Botão do plano ativo na tela de planos e da confirmação; RF-SAU-TREINO-018 (r31, TreinosPlano)."
     },
@@ -17968,7 +18009,8 @@
         "name"
       ],
       "destinos": [
-        "web:workouts"
+        "web:workouts",
+        "web:assistant"
       ],
       "nota": "RF-SAU-TREINO-018 C02."
     },
@@ -18073,7 +18115,8 @@
       "en-US": "Use this workout plan",
       "pt-BR": "Usar este plano de treino",
       "destinos": [
-        "web:workouts"
+        "web:workouts",
+        "web:assistant"
       ],
       "nota": "RF-SAU-TREINO-018 C03."
     },
@@ -19933,7 +19976,8 @@
       "destinos": [
         "android:goals",
         "ios:goals",
-        "web:goals"
+        "web:goals",
+        "web:assistant"
       ]
     },
     "goals.created": {
@@ -19954,7 +19998,8 @@
       "destinos": [
         "android:goals",
         "ios:goals",
-        "web:goals"
+        "web:goals",
+        "web:assistant"
       ]
     },
     "goals.actionEdit": {
@@ -19981,7 +20026,8 @@
       "destinos": [
         "android:goals",
         "ios:goals",
-        "web:goals"
+        "web:goals",
+        "web:assistant"
       ]
     },
     "goals.reactivate": {
@@ -19990,7 +20036,8 @@
       "destinos": [
         "android:goals",
         "ios:goals",
-        "web:goals"
+        "web:goals",
+        "web:assistant"
       ],
       "nota": "RF-SAU-OBJETIVO-005 C03: volta a Ativo um objetivo Concluído ou Arquivado."
     },
@@ -20044,7 +20091,8 @@
       "destinos": [
         "android:goals",
         "ios:goals",
-        "web:goals"
+        "web:goals",
+        "web:assistant"
       ]
     },
     "goals.deleteTitle": {
@@ -20056,7 +20104,8 @@
       "destinos": [
         "android:goals",
         "ios:goals",
-        "web:goals"
+        "web:goals",
+        "web:assistant"
       ]
     },
     "goals.deleteBody": {
@@ -20687,7 +20736,8 @@
       "destinos": [
         "android:goals",
         "ios:goals",
-        "web:goals"
+        "web:goals",
+        "web:assistant"
       ]
     },
     "progress.countsFor": {
@@ -20819,7 +20869,8 @@
       "destinos": [
         "android:goals",
         "ios:goals",
-        "web:goals"
+        "web:goals",
+        "web:assistant"
       ]
     },
     "progress.deleteBody": {
@@ -21279,7 +21330,8 @@
       "destinos": [
         "android:goals",
         "ios:goals",
-        "web:goals"
+        "web:goals",
+        "web:assistant"
       ]
     },
     "assessment.confirmBody": {
@@ -23998,7 +24050,8 @@
       "destinos": [
         "web:admin-shell",
         "web:admin-users-families",
-        "web:admin-operators"
+        "web:admin-operators",
+        "web:admin-assistant"
       ]
     },
     "ops.save": {
@@ -27084,8 +27137,8 @@
       ]
     },
     "opsUsage.corrections": {
-      "en-US": "Corrections",
-      "pt-BR": "Correções",
+      "en-US": "Proposal corrections",
+      "pt-BR": "Correções de proposta",
       "destinos": [
         "web:admin-assistant"
       ]
@@ -27651,6 +27704,226 @@
       "destinos": [
         "web:admin-assistant",
         "web:admin-users-families"
+      ]
+    },
+    "opsUsage.filterLabel": {
+      "en-US": "Filter families",
+      "pt-BR": "Filtrar as famílias",
+      "destinos": [
+        "web:admin-assistant"
+      ]
+    },
+    "opsUsage.filterAll": {
+      "en-US": "All",
+      "pt-BR": "Todas",
+      "destinos": [
+        "web:admin-assistant"
+      ]
+    },
+    "opsUsage.filterAbove80": {
+      "en-US": "Above 80%",
+      "pt-BR": "Acima de 80%",
+      "destinos": [
+        "web:admin-assistant"
+      ]
+    },
+    "opsUsage.filterAtCap": {
+      "en-US": "At the cap",
+      "pt-BR": "No limite",
+      "destinos": [
+        "web:admin-assistant"
+      ]
+    },
+    "opsUsage.noFamilies": {
+      "en-US": "No families in this range.",
+      "pt-BR": "Nenhuma família nesta faixa.",
+      "destinos": [
+        "web:admin-assistant"
+      ]
+    },
+    "opsUsage.loadMore": {
+      "en-US": "Show more",
+      "pt-BR": "Mostrar mais",
+      "destinos": [
+        "web:admin-assistant"
+      ]
+    },
+    "opsUsage.capOutOfRange": {
+      "en-US": "The cap must be between USD 0.50 and USD 20.00",
+      "pt-BR": "O teto precisa ficar entre USD 0,50 e USD 20,00",
+      "destinos": [
+        "web:admin-assistant"
+      ]
+    },
+    "opsUsage.initialValue": {
+      "en-US": "initial value",
+      "pt-BR": "valor inicial",
+      "destinos": [
+        "web:admin-assistant"
+      ]
+    },
+    "opsUsage.changedBy": {
+      "en-US": "{name}, {date}",
+      "pt-BR": "{name}, {date}",
+      "parametros": [
+        "name",
+        "date"
+      ],
+      "destinos": [
+        "web:admin-assistant"
+      ]
+    },
+    "opsUsage.capRange": {
+      "en-US": "between 0.50 and 20.00",
+      "pt-BR": "entre 0,50 e 20,00",
+      "destinos": [
+        "web:admin-assistant"
+      ]
+    },
+    "opsUsage.exceptionCount": {
+      "en-US": "Families with a cap exception: {count}",
+      "pt-BR": "Famílias com exceção de teto: {count}",
+      "parametros": [
+        "count"
+      ],
+      "destinos": [
+        "web:admin-assistant"
+      ]
+    },
+    "opsUsage.familiesOne": {
+      "en-US": "1 family",
+      "pt-BR": "1 família",
+      "destinos": [
+        "web:admin-assistant"
+      ]
+    },
+    "opsUsage.impactTitleOne": {
+      "en-US": "With USD {value}, 1 family loses the assistant now",
+      "pt-BR": "Com USD {value}, 1 família fica sem o assistente agora",
+      "parametros": [
+        "value"
+      ],
+      "destinos": [
+        "web:admin-assistant"
+      ]
+    },
+    "opsUsage.returnTitle": {
+      "en-US": "With USD {value}, {count} families get the assistant back now",
+      "pt-BR": "Com USD {value}, {count} famílias voltam a ter o assistente agora",
+      "parametros": [
+        "value",
+        "count"
+      ],
+      "destinos": [
+        "web:admin-assistant"
+      ]
+    },
+    "opsUsage.returnTitleOne": {
+      "en-US": "With USD {value}, 1 family gets the assistant back now",
+      "pt-BR": "Com USD {value}, 1 família volta a ter o assistente agora",
+      "parametros": [
+        "value"
+      ],
+      "destinos": [
+        "web:admin-assistant"
+      ]
+    },
+    "opsUsage.noImpactTitle": {
+      "en-US": "With USD {value}, no family is affected now",
+      "pt-BR": "Com USD {value}, nenhuma família muda de situação agora",
+      "parametros": [
+        "value"
+      ],
+      "destinos": [
+        "web:admin-assistant"
+      ]
+    },
+    "opsUsage.estimate": {
+      "en-US": "The estimated cost for the month goes from USD {before} to USD {after}.",
+      "pt-BR": "A estimativa do custo do mês vai de USD {before} para USD {after}.",
+      "parametros": [
+        "before",
+        "after"
+      ],
+      "destinos": [
+        "web:admin-assistant"
+      ]
+    },
+    "opsUsage.limitChange": {
+      "en-US": "{limit}: from {before} to {after}",
+      "pt-BR": "{limit}: de {before} para {after}",
+      "parametros": [
+        "limit",
+        "before",
+        "after"
+      ],
+      "destinos": [
+        "web:admin-assistant"
+      ]
+    },
+    "opsUsage.limitCuts": {
+      "en-US": "Requests that stopped at this limit in the last 7 days: {count}",
+      "pt-BR": "Pedidos que pararam neste limite nos últimos 7 dias: {count}",
+      "parametros": [
+        "count"
+      ],
+      "destinos": [
+        "web:admin-assistant"
+      ]
+    },
+    "opsUsage.nothingChanged": {
+      "en-US": "No value changed.",
+      "pt-BR": "Nenhum valor mudou.",
+      "destinos": [
+        "web:admin-assistant"
+      ]
+    },
+    "opsUsage.saved": {
+      "en-US": "Change saved. It takes effect within 1 minute.",
+      "pt-BR": "Mudança salva. Vale em até 1 minuto.",
+      "destinos": [
+        "web:admin-assistant"
+      ]
+    },
+    "opsUsage.savedInPart": {
+      "en-US": "The cap changed, but the limits did not. Try again.",
+      "pt-BR": "O teto mudou, mas os limites não. Tente de novo.",
+      "destinos": [
+        "web:admin-assistant"
+      ]
+    },
+    "opsUsage.outcomeUnknown": {
+      "en-US": "We do not know if the change was made. Check the values before trying again.",
+      "pt-BR": "Não sabemos se a mudança foi feita. Confira os valores antes de tentar de novo.",
+      "destinos": [
+        "web:admin-assistant"
+      ]
+    },
+    "opsUsage.defaultCap": {
+      "en-US": "Default cap",
+      "pt-BR": "Teto padrão",
+      "destinos": [
+        "web:admin-assistant"
+      ]
+    },
+    "opsUsage.exceptionOf": {
+      "en-US": "Cap exception ({family})",
+      "pt-BR": "Exceção de teto ({family})",
+      "parametros": [
+        "family"
+      ],
+      "destinos": [
+        "web:admin-assistant"
+      ]
+    },
+    "opsUsage.revertTo": {
+      "en-US": "Go back to {value}",
+      "pt-BR": "Voltar a {value}",
+      "parametros": [
+        "value"
+      ],
+      "destinos": [
+        "web:admin-assistant"
       ]
     },
     "opsAudit.overline": {

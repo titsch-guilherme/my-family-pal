@@ -7,20 +7,21 @@ import type { AnswerEvent, Conversation, Message, MessagePart, Resolution } from
 const PATH = '/agent/v1';
 /** Most items the contracts give at a time. Both lists cover 90 days, so the pages are few. */
 const PAGE = 50;
-const DRAWN: ReadonlySet<string> = new Set<MessagePart['type']>(['text', 'tool_status', 'result_card', 'notice', 'confirmation']);
+const DRAWN: ReadonlySet<string> = new Set<MessagePart['type']>(['text', 'tool_status', 'result_card', 'notice', 'confirmation', 'proposal', 'choice']);
 
 const isDrawn = (part: MessagePart): boolean => DRAWN.has(part.type) || (part.type === 'device_action' && part.action === 'open_screen');
-/** How long a card can be confirmed (RF-IA-LIMITES-005). */
-const TIME_TO_CONFIRM_MS = 5 * 60_000;
+/** How long a change can be confirmed (RF-IA-LIMITES-005) and a proposal saved (RF-IA-PLANOS-001). */
+const TIME_TO_DECIDE_MS = { confirmation: 5 * 60_000, proposal: 30 * 60_000 } as const;
 
 /**
  * The service only gives as pending what can still be confirmed. When the clock of the device says the time is already over,
  * or is longer than the whole, that clock is wrong: the time is then counted from now. The service has the last word.
  */
 function onThisClock(part: MessagePart): MessagePart {
-  if (part.type !== 'confirmation' || part.state !== 'pending' || !part.expiresAt) return part;
+  if ((part.type !== 'confirmation' && part.type !== 'proposal') || part.state !== 'pending' || !part.expiresAt) return part;
+  const whole = TIME_TO_DECIDE_MS[part.type];
   const left = Date.parse(part.expiresAt) - Date.now();
-  return left > 0 && left <= TIME_TO_CONFIRM_MS ? part : { ...part, expiresAt: new Date(Date.now() + TIME_TO_CONFIRM_MS).toISOString() };
+  return left > 0 && left <= whole ? part : { ...part, expiresAt: new Date(Date.now() + whole).toISOString() };
 }
 
 const partOf = (part: MessagePart): MessagePart => (isDrawn(part) ? onThisClock(part) : { type: 'unknown' });
@@ -30,7 +31,7 @@ const isProblem = (error: unknown, code: string): boolean => isHttpError(error) 
 const readable = (error: unknown): unknown => (isProblem(error, 'conversation-not-found') ? new ConversationGoneError() : error);
 
 export function createHttpAssistantGateway(http: StreamingHttpClient): AssistantGateway {
-  const command = async <T = unknown>(name: string, body: Readonly<Record<string, string>>): Promise<T> => {
+  const command = async <T = unknown>(name: string, body: Readonly<Record<string, string | boolean>>): Promise<T> => {
     const { data } = await http.request<T>({ method: 'POST', path: `${PATH}/commands/${name}`, body, idempotencyKey: newIdempotencyKey() });
     return data;
   };
@@ -74,7 +75,7 @@ export function createHttpAssistantGateway(http: StreamingHttpClient): Assistant
         });
       return {
         conversationId: data.conversationId,
-        messages: data.messages.map(({ messageId, role, state, parts }) => ({ messageId, role, state, parts: parts.map(partOf) })),
+        messages: data.messages.map(({ messageId, role, state, parts, rating }) => ({ messageId, role, state, parts: parts.map(partOf), ...(rating ? { rating } : {}) })),
       } satisfies Conversation;
     },
 
@@ -92,15 +93,28 @@ export function createHttpAssistantGateway(http: StreamingHttpClient): Assistant
     async stop(conversationId, messageId) {
       await command('StopResponse', { conversationId, messageId });
     },
+    async rate(conversationId, messageId, feedback) {
+      await command('RateAssistantMessage', { conversationId, messageId, ...feedback });
+    },
     async decide(pendingActionId, decision) {
       return (await command<{ readonly state: Resolution }>('ResolvePendingAction', { pendingActionId, decision })).state;
     },
 
-    async *send(request, options) {
+    async undo(actionId) {
+      try {
+        await command('UndoAssistantAction', { actionId });
+        return 'done';
+      } catch (error) {
+        if (!isHttpError(error) || !error.problem) throw error;
+        return isProblem(error, 'undo-expired') || isProblem(error, 'action-not-found') ? 'expired' : 'refused';
+      }
+    },
+
+    async *send({ text, ...request }, options) {
       const events = http.stream<AnswerEvent>({
         method: 'POST',
         path: `${PATH}/commands/SendMessage`,
-        body: { ...request, inputMode: 'text' },
+        body: { ...request, ...(request.choice ? {} : { text }), inputMode: 'text' },
         idempotencyKey: request.clientMessageId,
         ...options,
       });
