@@ -79,7 +79,7 @@ export const createContainer = async (config: Config, overrides: Overrides = {})
   const services = overrides.services ?? new ServiceClient(config.apiBaseUrl);
   const assistant = overrides.assistant ?? (await bedrockAssistant(config, services));
   const clock = overrides.clock ?? systemClock;
-  const commands = createCommandSender(services);
+  const commands = createCommandSender(services, clock);
   const family = new HttpMemberContextReader(services);
   const members = overrides.members ?? family;
   const availability =

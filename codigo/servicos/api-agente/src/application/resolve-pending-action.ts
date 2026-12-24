@@ -58,23 +58,25 @@ export const resolvePendingActionHandler = ({ members, conversations, commands, 
     let failure: ToolOutcome['state'] | undefined;
     const record = recorder({ caller, member, conversationId });
     const entries: ActionEntry[] = [];
+    const cards: MessagePart[] = [];
     for (const [index, step] of steps.entries()) {
       const { command } = step;
       const entry: ActionEntry = { ...entryOf(step), confirmation: 'confirmed', ...(action.confirmedAt ? { confirmedAt: action.confirmedAt } : {}) };
       // On record before it goes out. When that fails, it is like an execution that stopped halfway: a later touch goes on.
       await record(actionIdOf(pendingActionId, index), entry);
-      const { state } = await commands.send(command, { caller, member, conversationId, idempotencyKey: keyOf(index) });
-      entries.push({ ...entry, outcome: recordedOutcome(state) });
+      const outcome = await commands.send(command, { caller, member, conversationId, idempotencyKey: keyOf(index) });
+      entries.push({ ...entry, outcome: recordedOutcome(outcome.state) });
       // What was made stays, and nothing after the first failure goes out (RN-IA-LIMITES-013).
-      if (state !== 'ok') {
-        failure = state;
+      if (outcome.state !== 'ok') {
+        failure = outcome.state;
         break;
       }
+      if (outcome.card) cards.push(outcome.card);
       made += 1;
     }
     // Before the action is closed: when this fails, a later touch goes on, and completes the record with the same keys.
     await Promise.all(entries.map((entry, index) => record(actionIdOf(pendingActionId, index), entry)));
-    const outcome = failure ? unfinished(action, made, failure) : [];
+    const outcome = [...cards, ...(failure ? unfinished(action, made, failure) : [])];
     await conversations.finishAction(caller.userId, { ...action, state: failure ? 'failed' : 'done' }, { ...message, parts: [...message.parts, ...outcome] });
     return { state: failure ? 'failed' : 'confirmed' };
   };

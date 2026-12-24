@@ -77,7 +77,10 @@ const answerOf = (callId: string, outcome: ToolOutcome): ToolAnswer => {
     const content = data.length > MAX_RESULT_CHARS ? JSON.stringify({ truncated: true, data: data.slice(0, MAX_RESULT_CHARS) }) : `{"data":${data}}`;
     return { callId, failed: false, content };
   }
-  if (outcome.state === 'done') return { callId, failed: false, content: '{"done":true,"message":"Made. The app shows a card with it."}' };
+  if (outcome.state === 'done') {
+    const message = outcome.card ? 'Made. The app shows a card with it.' : 'Made. The app shows no card: tell the person.';
+    return { callId, failed: false, content: JSON.stringify({ done: true, message, ...(outcome.data === undefined ? {} : { data: outcome.data }) }) };
+  }
   // Only when something else in the round failed: otherwise the card ends the request, for the person to decide.
   if (outcome.state === 'to_confirm') return { callId, failed: true, content: JSON.stringify({ error: 'not_executed', message: 'No card yet, because another call failed. Solve that one with the person, or propose the others again together.' }) };
   const problem = outcome.state === 'failed' ? 'The service did not answer.' : [outcome.reason, PROBLEMS[outcome.state]].filter(Boolean).join(' ');
@@ -100,7 +103,7 @@ class ToolGate {
   /** Changes asked for so far, with or without confirmation (RN-IA-LIMITES-013). */
   #changes = 0;
   #sent = 0;
-  /** What was changed, in order. */
+  /** What was changed, and why something was not, in order. */
   readonly cards: MessagePart[] = [];
 
   constructor(tools: readonly AssistantTool[], context: ToolContext, messageId: string, log: TurnLog, records: ActionRecorder) {
@@ -171,7 +174,7 @@ class ToolGate {
     const undo = outcome.state === 'done' && outcome.undo ? { command: outcome.undo, until: new Date(this.#records.now().getTime() + UNDO_MS).toISOString() } : undefined;
     // Already made, or refused: without the outcome on record, it stays there as one that went out.
     const recorded = await this.#record(actionId, { ...entry, outcome: recordedOutcome(outcome.state), ...(undo ? { undo } : {}) });
-    if (outcome.state === 'done') this.cards.push({ ...outcome.card, actionId, ...(undo && recorded ? { undo: { state: 'available', until: undo.until } } : {}) });
+    if (outcome.state === 'done' && outcome.card) this.cards.push(outcome.card.type === 'result_card' ? { ...outcome.card, actionId, ...(undo && recorded ? { undo: { state: 'available', until: undo.until } } : {}) } : outcome.card);
     return outcome;
   }
 
@@ -209,6 +212,7 @@ class ToolGate {
     const answer = await (tool.prepare && isAlone ? tool.prepare(this.#context, args) : tool.run(this.#context, args));
     const outcome = 'make' in answer ? await this.#change(tool, answer, key) : await this.#asked(tool, args, answer);
     if (outcome.state === 'to_confirm') this.#proposed.add(callKey);
+    if ('notices' in outcome && outcome.notices) this.cards.push(...outcome.notices);
     if (!['ok', 'done', 'to_confirm'].includes(outcome.state)) this.#closed.add(tool.name);
     this.#log.record('tool.finished', { tool: tool.name, outcome: outcome.state, duration_ms: Date.now() - startedAt });
     return outcome;
@@ -337,7 +341,7 @@ export const runTurn = async (deps: TurnDeps, input: TurnInput): Promise<TurnRes
 
   /** The notice of failure says that nothing was changed: not true after a change. */
   const truthful = (outcome: TurnResult['outcome']): TurnResult['outcome'] =>
-    outcome.state === 'failed' && outcome.notice === NOTICES.failed && gate.cards.length > 0 ? { ...outcome, notice: NOTICES.attempts } : outcome;
+    outcome.state === 'failed' && outcome.notice === NOTICES.failed && gate.cards.some(({ type }) => type !== 'notice') ? { ...outcome, notice: NOTICES.attempts } : outcome;
   const finish = (outcome: TurnResult['outcome']): TurnResult => ({ outcome: truthful(outcome), parts: text.parts(), cards: gate.cards, usage, modelCalls, toolCalls });
   try {
     return finish(await converse());

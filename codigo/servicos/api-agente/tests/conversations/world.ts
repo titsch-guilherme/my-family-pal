@@ -129,5 +129,5 @@ export const makeWorld = async (model: ScriptedModel) => {
     now += ms;
   };
 
-  return { ...chat, wait, identity, family, other, reached, down, lookups, lastAnswers, onScreen, healthCommands, nutritionCommands };
+  return { ...chat, wait, identity, family, other, reached, down, lookups, lastAnswers, onScreen, health, healthCommands, nutritionCommands };
 };
