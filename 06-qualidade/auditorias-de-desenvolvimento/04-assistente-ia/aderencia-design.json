@@ -1403,8 +1403,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "cff7a14177",
-      "comparado_em": "2026-12-24T22:07:42"
+      "sha": "034ad3e67",
+      "comparado_em": "2026-12-24T23:28:00"
     },
     {
       "arquivo": "web-assistente-confirmacao-expanded.png",
@@ -1426,8 +1426,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "cff7a14177",
-      "comparado_em": "2026-12-24T22:07:43"
+      "sha": "034ad3e67",
+      "comparado_em": "2026-12-24T23:28:01"
     },
     {
       "arquivo": "web-assistente-confirmacao-large.png",
@@ -1449,8 +1449,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "cff7a14177",
-      "comparado_em": "2026-12-24T22:07:45"
+      "sha": "034ad3e67",
+      "comparado_em": "2026-12-24T23:28:02"
     },
     {
       "arquivo": "web-assistente-confirmacao-medium.png",
@@ -1472,8 +1472,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "cff7a14177",
-      "comparado_em": "2026-12-24T22:07:46"
+      "sha": "034ad3e67",
+      "comparado_em": "2026-12-24T23:28:04"
     },
     {
       "arquivo": "web-assistente-confirmada-compact.png",
@@ -1587,8 +1587,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "cff7a14177",
-      "comparado_em": "2026-12-24T22:07:48"
+      "sha": "034ad3e67",
+      "comparado_em": "2026-12-24T23:28:05"
     },
     {
       "arquivo": "web-assistente-convite-expanded.png",
@@ -1610,8 +1610,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "cff7a14177",
-      "comparado_em": "2026-12-24T22:07:49"
+      "sha": "034ad3e67",
+      "comparado_em": "2026-12-24T23:28:06"
     },
     {
       "arquivo": "web-assistente-convite-large.png",
@@ -1633,8 +1633,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "cff7a14177",
-      "comparado_em": "2026-12-24T22:07:50"
+      "sha": "034ad3e67",
+      "comparado_em": "2026-12-24T23:28:08"
     },
     {
       "arquivo": "web-assistente-convite-medium.png",
@@ -1656,8 +1656,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "cff7a14177",
-      "comparado_em": "2026-12-24T22:07:52"
+      "sha": "034ad3e67",
+      "comparado_em": "2026-12-24T23:28:09"
     },
     {
       "arquivo": "web-assistente-desfeito-compact.png",
@@ -5911,8 +5911,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "cff7a14177",
-      "comparado_em": "2026-12-24T22:07:53"
+      "sha": "034ad3e67",
+      "comparado_em": "2026-12-24T23:28:10"
     },
     {
       "arquivo": "web-assistente-reforcada-expanded.png",
@@ -5934,8 +5934,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "cff7a14177",
-      "comparado_em": "2026-12-24T22:07:54"
+      "sha": "034ad3e67",
+      "comparado_em": "2026-12-24T23:28:12"
     },
     {
       "arquivo": "web-assistente-reforcada-large.png",
@@ -5957,8 +5957,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "cff7a14177",
-      "comparado_em": "2026-12-24T22:07:56"
+      "sha": "034ad3e67",
+      "comparado_em": "2026-12-24T23:28:13"
     },
     {
       "arquivo": "web-assistente-reforcada-medium.png",
@@ -5980,8 +5980,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "cff7a14177",
-      "comparado_em": "2026-12-24T22:07:57"
+      "sha": "034ad3e67",
+      "comparado_em": "2026-12-24T23:28:14"
     },
     {
       "arquivo": "web-assistente-respondendo-compact.png",
@@ -6095,8 +6095,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "cff7a14177",
-      "comparado_em": "2026-12-24T22:07:59"
+      "sha": "034ad3e67",
+      "comparado_em": "2026-12-24T23:28:16"
     },
     {
       "arquivo": "web-assistente-resultado-expanded.png",
@@ -6118,8 +6118,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "cff7a14177",
-      "comparado_em": "2026-12-24T22:08:00"
+      "sha": "034ad3e67",
+      "comparado_em": "2026-12-24T23:28:17"
     },
     {
       "arquivo": "web-assistente-resultado-large.png",
@@ -6141,8 +6141,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "cff7a14177",
-      "comparado_em": "2026-12-24T22:08:01"
+      "sha": "034ad3e67",
+      "comparado_em": "2026-12-24T23:28:18"
     },
     {
       "arquivo": "web-assistente-resultado-medium.png",
@@ -6164,8 +6164,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "cff7a14177",
-      "comparado_em": "2026-12-24T22:08:03"
+      "sha": "034ad3e67",
+      "comparado_em": "2026-12-24T23:28:20"
     },
     {
       "arquivo": "web-assistente-retomada-compact.png",
@@ -6555,8 +6555,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "cff7a14177",
-      "comparado_em": "2026-12-24T22:08:04"
+      "sha": "034ad3e67",
+      "comparado_em": "2026-12-24T23:28:21"
     },
     {
       "arquivo": "web-assistente-so-na-tela-expanded.png",
@@ -6578,8 +6578,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "cff7a14177",
-      "comparado_em": "2026-12-24T22:08:05"
+      "sha": "034ad3e67",
+      "comparado_em": "2026-12-24T23:28:22"
     },
     {
       "arquivo": "web-assistente-so-na-tela-large.png",
@@ -6601,8 +6601,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "cff7a14177",
-      "comparado_em": "2026-12-24T22:08:07"
+      "sha": "034ad3e67",
+      "comparado_em": "2026-12-24T23:28:24"
     },
     {
       "arquivo": "web-assistente-so-na-tela-medium.png",
@@ -6624,8 +6624,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "cff7a14177",
-      "comparado_em": "2026-12-24T22:08:08"
+      "sha": "034ad3e67",
+      "comparado_em": "2026-12-24T23:28:25"
     },
     {
       "arquivo": "web-assistente-treino-concluido-compact.png",
