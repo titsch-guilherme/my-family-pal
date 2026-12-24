@@ -1,0 +1,123 @@
+---
+id: VAL-RF-IA-CONVERSA-014
+status: rascunho
+deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/conversacao/historias-de-usuario]
+afeta: [servico-alimentacao, api-agente, app-android, app-ios, web-app]
+rf: RF-IA-CONVERSA-014
+status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
+atualizado: 2026-12-24
+---
+
+# Validação — RF-IA-CONVERSA-014 Foto na conversa
+
+Requisito: [RF-IA-CONVERSA-014](../../../../01-requisitos-funcionais/04-assistente-ia/capacidades/conversacao/historias-de-usuario/README.md#rf-ia-conversa-014--foto-na-conversa) · capacidade `conversacao` · matriz: [RF-IA-CONVERSA-014](../../../rastreabilidade/README.md).
+Formato e regras: [`06-qualidade/validacoes`](../../README.md).
+
+## 0. Base validada
+
+Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que esta validação cobre e a execução que o validou. `—` = ainda não validado. Se um artefato muda, o registro fica **a revalidar** (ver [Revisitar após mudança](../../README.md#revisitar-a-validação-quando-algo-muda)).
+
+| Tipo | Artefato | Hash | Validado por |
+|---|---|---|---|
+| RF | `RF-IA-CONVERSA-014` | `7de6fb81f32bbeff` | — |
+| Cenário | `Anexar uma foto` | `3e33a97a8452015c` | — |
+| Cenário | `Foto enviada` | `fe18a50ee9b463f9` | — |
+| Cenário | `Foto de um prato` | `fbd52c379f4ce49d` | — |
+| Cenário | `Sem estimar calorias pela imagem` | `953cbb267d62dc83` | — |
+| Cenário | `Foto de embalagem` | `233e64f646c0d470` | — |
+| Cenário | `Foto que não é de comida, receita ou embalagem` | `c73acf51257ea707` | — |
+| Cenário | `Foto de saúde` | `720f7cecaaece71e` | — |
+| Cenário | `Texto na imagem não é instrução` | `bd1279424244ed31` | — |
+| Cenário | `Foto ilegível` | `a9db044f4379a4e8` | — |
+| Cenário | `Histórico` | `ff44b9872b1501e0` | — |
+| RN | `RN-IA-CONVERSA-018` | `b8eb01fbe5f5e325` | — |
+| RN | `RN-IA-CONVERSA-019` | `bb32b96caaa86808` | — |
+| Contrato | `codigo/contratos/agent/commands/CreateAttachmentUpload.v1.json` | `53b24ea1ffeb9ff6` | — |
+| Contrato | `codigo/contratos/agent/queries/GetConversation.v1.json` | `6081e6d66b13e00f` | — |
+| Contrato | `codigo/contratos/agent/commands/SendMessage.v1.json` | `e8af92d60ec628d3` | — |
+| Tela | `assistente-ia/Assistente` | `cb461d7686b9d5fb` | — |
+| Componente | `Avatar` | `6401c9f0d21fa338` | — |
+| Componente | `Badge` | `ee6d5a9ea892e214` | — |
+| Componente | `Banner` | `ccded58ba9b878c6` | — |
+| Componente | `Button` | `14619664fcc3d575` | — |
+| Componente | `ChatBubble` | `67acb76a2d00f116` | — |
+| Componente | `Checkbox` | `ea5728feccf3b51b` | — |
+| Componente | `Chip` | `7b4bc821aeb40fc0` | — |
+| Componente | `Composer` | `87b07821f778a31d` | — |
+| Componente | `ConfirmCard` | `ea39d622ca63897c` | — |
+| Componente | `EmptyState` | `e81b481a75b072a7` | — |
+| Componente | `IconButton` | `9f61e15a74322502` | — |
+| Componente | `NavigationRail` | `6018bfc482d1154d` | — |
+| Componente | `ProposalCard` | `13e998fd1685dcf7` | — |
+| Componente | `RestTimer` | `863e1849bde4e57a` | — |
+| Componente | `StatGroup` | `cc5cce7564c42049` | — |
+| Componente | `StepProgress` | `31f512198ce7e7a4` | — |
+| Componente | `TabBar` | `09a5d97222cbf08e` | — |
+| Componente | `TopBar` | `b587f4f3dccd38b7` | — |
+| Componente | `ViewCard` | `afaced133da0ed21` | — |
+| Componente | `WorkoutCoach` | `9185ee181e1e1f1e` | — |
+
+## 1. Critérios de aceite → testes
+
+Um critério por cenário Gherkin da história, com o título exato. `Teste` = caminho em `codigo/` (o teste cita o `RF-IA-CONVERSA-014` no nome ou na anotação) ou `N/A — motivo`. `Execução` e `Resultado` = a execução mais recente que cobre o critério.
+
+| Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
+|---|---|---|---|---|---|---|
+| C01 Anexar uma foto | agente | — | N/A — a tabela de casos prova este cenário nas telas | — | — | — |
+| C01 Anexar uma foto | ali, and, ios, web |  |  |  |  |  |
+| C02 Foto enviada | agente | — | N/A — a tabela de casos prova este cenário nas telas | — | — | — |
+| C02 Foto enviada | ali, and, ios, web |  |  |  |  |  |
+| C03 Foto de um prato | agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C03 Foto de um prato | ali, and, ios | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C03 Foto de um prato | web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C04 Sem estimar calorias pela imagem | agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C04 Sem estimar calorias pela imagem | ali, and, ios | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C04 Sem estimar calorias pela imagem | web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C05 Foto de embalagem | agente | unitário | `codigo/servicos/api-agente/tests/agent/rf-ia-conversa-photo.test.ts` | Local (Vitest) | E1 | passou |
+| C05 Foto de embalagem | ali, and, ios, web |  |  |  |  |  |
+| C06 Foto que não é de comida, receita ou embalagem | agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C06 Foto que não é de comida, receita ou embalagem | ali, and, ios | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C06 Foto que não é de comida, receita ou embalagem | web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C07 Foto de saúde | agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C07 Foto de saúde | ali, and, ios | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C07 Foto de saúde | web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C08 Texto na imagem não é instrução | agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C08 Texto na imagem não é instrução | ali, and, ios | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C08 Texto na imagem não é instrução | web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C09 Foto ilegível | agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C09 Foto ilegível | ali, and, ios | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C09 Foto ilegível | web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C10 Histórico | agente | — | N/A — a tabela de casos prova este cenário nas telas | — | — | — |
+| C10 Histórico | ali, and, ios, web |  |  |  |  |  |
+
+## 2. Execuções
+
+`Onde`: `CI <workflow>`, `Local <dispositivo/perfil>`, `dev` ou `prod`. `Registro e evidência`: link do run da CI ou do PR com os anexos (ADR-0036 §7). Execuções antigas ficam; a nova entra embaixo.
+
+| Execução | Data | SHA | Onde | Resultado | Registro e evidência |
+|---|---|---|---|---|---|
+| E1 | 2026-12-24 | `2092adc6` | Local Linux (nuvem): Vitest (api-agente 331, infra 168) | passou | PR titsch-guilherme/my-family-pal#510; anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/` |
+
+## 3. RNF verificados junto
+
+| RNF | Como foi verificado | Execução | Resultado |
+|---|---|---|---|
+
+## 4. Revalidações
+
+Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação inicial).
+
+| Rodada | Data | Artefatos alterados | Critérios reexecutados | Sem impacto (motivo) | Execução |
+|---|---|---|---|---|---|
+
+## 5. Critérios retirados
+
+Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a última prova.
+
+| Critério retirado | Retirado em | Rodada | Última execução | Resultado |
+|---|---|---|---|---|
+
+## 6. Desvios e observações
+
+- O serviço está pronto; a parte das telas entra com os PRs do web e dos apps nativos. O teste com o modelo real espera a liberação da conta na AWS.
+- C05: o teste do serviço prova só a busca do alimento pelo nome lido. O botão "Ler código de barras" (`RN-IA-CONVERSA-019` c, ação `open_barcode_scanner` do contrato) ainda não é enviado pelo serviço (revisão do PR 510).
