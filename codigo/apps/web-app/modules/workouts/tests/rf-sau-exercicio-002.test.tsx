@@ -26,4 +26,12 @@ describe('RF-SAU-EXERCICIO-002', () => {
     expect(await screen.findByText('Histórico · você')).toBeTruthy();
     expect(screen.getByRole('heading', { name: 'Recordes' })).toBeTruthy();
   });
+
+  it('[RF-SAU-EXERCICIO-002] C03 Como o tempo é contado (proposta, 2026-12-24)', async () => {
+    await renderWorkouts('/workouts/exercises/plank');
+    expect(await screen.findByText('Tempo com contagem regressiva')).toBeTruthy();
+    cleanup();
+    await renderWorkouts('/workouts/exercises/running');
+    expect(await screen.findByText('Distância e tempo (cronômetro)')).toBeTruthy();
+  });
 });

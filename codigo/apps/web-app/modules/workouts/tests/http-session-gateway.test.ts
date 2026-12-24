@@ -5,7 +5,7 @@ import type { HttpClient, HttpRequest } from '@mfp/web-networking';
 import GetExerciseHistory from '@mfp/contracts/health/queries/GetExerciseHistory.v1.json' with { type: 'json' };
 import { Ajv2020 } from 'ajv/dist/2020.js';
 import addFormats from 'ajv-formats';
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { createHttpHousehold } from '../src/adapters/outbound/http-household.ts';
 import { createHttpSessionGateway } from '../src/adapters/outbound/http-session-gateway.ts';
 import { deviceTimeZone, localToday } from '../src/adapters/outbound/local-date.ts';
@@ -179,5 +179,23 @@ describe('HTTP session gateway follows the health contract', () => {
 
   it('B3 the household today is the local date at 22:30, not the UTC date', () => {
     expect(localToday(new Date(2026, 11, 8, 22, 30))).toBe('2026-12-08');
+  });
+});
+
+describe('Relógio da série guardado no aparelho (RF-SAU-EXECUCAO-016)', () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  it('[RF-SAU-EXECUCAO-016] C12 App fechado durante a contagem: o relógio volta ao reabrir, sem passar pelo serviço', async () => {
+    const kept = new Map<string, string>();
+    vi.stubGlobal('localStorage', { getItem: (k: string) => kept.get(k) ?? null, setItem: (k: string, v: string) => void kept.set(k, v), removeItem: (k: string) => void kept.delete(k) });
+    const timer = { exercise: 0, set: 0, mode: 'stopwatch' as const, targetSeconds: 1200, phase: 'run' as const, startedAt: 1_000 };
+    const { http, calls } = fakeHttp({ ...context, ListPersonalRecords: { items: [] }, GetActiveWorkoutSession: { session: wire } });
+    await createHttpSessionGateway(http, createHttpHousehold(http)).keepOnDevice({ ...session, timer });
+    expect(calls).toEqual([]);
+    // Another page: a new gateway reads the session from the service and the clock from the device.
+    const reopened = createHttpSessionGateway(http, createHttpHousehold(http));
+    expect((await reopened.getActiveSession('m-1'))?.timer).toEqual(timer);
+    await reopened.keepOnDevice({ ...session, timer: null });
+    expect((await reopened.getActiveSession('m-1'))?.timer).toBeNull();
   });
 });

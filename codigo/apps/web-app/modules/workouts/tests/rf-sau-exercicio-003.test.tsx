@@ -86,4 +86,27 @@ describe('RF-SAU-EXERCICIO-003', () => {
     fireEvent.click(await button('Salvar e adicionar'));
     expect(((await screen.findByRole('textbox', { name: 'Nome do treino' })) as HTMLInputElement).value).toBe('Treino A');
   });
+
+  it('[RF-SAU-EXERCICIO-003] C05 Exercício por tempo (proposta, 2026-12-24)', async () => {
+    const fake = await renderWorkouts('/workouts/exercises/new?add=w-legs-1&day=3', { variant: 'criar' });
+    fireEvent.change(await name(), { target: { value: 'Cadeirinha na parede' } });
+    const how = screen.getByRole('combobox', { name: 'Como registrar' });
+    expect(within(how).getAllByRole('option').map((o) => o.textContent).filter(Boolean)).toEqual(['Carga e repetições', 'Só repetições', 'Tempo com contagem regressiva', 'Tempo com cronômetro', 'Distância e tempo (cronômetro)']);
+    fireEvent.change(how, { target: { value: 'stopwatch' } });
+    expect(screen.getByText('O tempo é o resultado: conta para cima até você parar, como a corrida.')).toBeTruthy();
+    fireEvent.change(how, { target: { value: 'countdown' } });
+    expect(screen.getByText('O tempo é a meta: conta para baixo e avisa no fim, como a prancha.')).toBeTruthy();
+    fireEvent.click(await button('Salvar e adicionar'));
+    await waitFor(() => {
+      const created = fake.state.library.family.find((e) => e.name === 'Cadeirinha na parede');
+      expect(created).toMatchObject({ logType: 'duration', timerMode: 'countdown' });
+      // In the workout, its sets count down from the target (RF-SAU-EXECUCAO-016).
+      expect(fake.state.library.workouts.get('w-legs-1')!.exercises.at(-1)).toMatchObject({ exerciseId: created!.exerciseId, timerMode: 'countdown', sets: [{ durationSeconds: 60 }, { durationSeconds: 60 }, { durationSeconds: 60 }] });
+    });
+    // Editing opens with the way it is counted now.
+    const id = fake.state.library.family.find((e) => e.name === 'Cadeirinha na parede')!.exerciseId;
+    cleanup();
+    await renderWorkouts(`/workouts/exercises/new?edit=${id}`, { fake });
+    await waitFor(() => expect(screen.getByRole<HTMLSelectElement>('combobox', { name: 'Como registrar' }).value).toBe('countdown'));
+  });
 });
