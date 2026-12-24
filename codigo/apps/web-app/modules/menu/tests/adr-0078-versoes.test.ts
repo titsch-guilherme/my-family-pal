@@ -45,11 +45,11 @@ function service(behindFor = 0) {
   return { http, queriesOf };
 }
 
-describe('[RF-APP-DADOS-006] ADR-0078 nas leituras do módulo menu no web', () => {
+describe('[RNF-CQRS-CONS-001] ADR-0078 nas leituras do módulo menu no web', () => {
   beforeEach(() => void vi.useFakeTimers());
   afterEach(() => void vi.useRealTimers());
 
-  it('[RF-APP-DADOS-006] a leitura da semana depois de Gerar leva a versão gravada e repete enquanto a projeção está atrás', async () => {
+  it('[RNF-CQRS-CONS-001] a leitura da semana depois de Gerar leva a versão gravada e repete enquanto a projeção está atrás', async () => {
     const { http, queriesOf } = service(1);
     const gateway = createHttpMenuGateway(http);
     await gateway.generateMenu('f-1', '2026-12-21', { replaceExisting: false, includeLateSnack: false });
@@ -62,7 +62,7 @@ describe('[RF-APP-DADOS-006] ADR-0078 nas leituras do módulo menu no web', () =
     expect(queriesOf('GetWeeklyMenu').at(-1)).toBeUndefined();
   });
 
-  it('[RF-APP-DADOS-006] uma leitura que não lê o cardápio não leva a versão da semana', async () => {
+  it('[RNF-CQRS-CONS-001] uma leitura que não lê o cardápio não leva a versão da semana', async () => {
     const { http, queriesOf } = service();
     const gateway = createHttpMenuGateway(http);
     await gateway.generateMenu('f-1', '2026-12-21', { replaceExisting: false, includeLateSnack: false });
