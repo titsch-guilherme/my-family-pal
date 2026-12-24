@@ -1,7 +1,8 @@
-import { createAdminApi, type AdminApiOptions } from '@mfp/admin-kit';
+import { createAdminApi, type AdminApiOptions, type Reveals } from '@mfp/admin-kit';
 import { createServiceApp, type IdempotencyStore, type ServiceApp } from '@mfp/service-kit';
 import { registerAdminCommands } from '../adapters/inbound/http/admin-routes.ts';
 import { adminFoodCommands } from '../application/admin-food-commands.ts';
+import { adminMemberCommands } from '../application/admin-member-commands.ts';
 import { adminMenuCommands } from '../application/admin-menu-commands.ts';
 import { adminRecipeCommands } from '../application/admin-recipe-commands.ts';
 import type { RecipeDeps } from '../application/recipe-commands.ts';
@@ -11,12 +12,13 @@ import type { Config } from './config.ts';
 
 export interface AdminContainer extends Pick<RecipeDeps, 'store' | 'baseCatalog' | 'directory'> {
   readonly config: Pick<Config, 'env' | 'version' | 'logLevel' | 'pseudonymSecret'>;
+  readonly reveals: Reveals;
   readonly idempotencyStore: IdempotencyStore;
   readonly admin: Omit<AdminApiOptions, 'slug' | 'major'>;
 }
 
 /** App of the operators, apart from the families' one: another sign-in, another function (ADR-0061). */
-export const buildAdminApp = ({ config, idempotencyStore, admin, ...stores }: AdminContainer, extras: AppExtras = {}): ServiceApp => {
+export const buildAdminApp = ({ config, idempotencyStore, admin, reveals, ...stores }: AdminContainer, extras: AppExtras = {}): ServiceApp => {
   const app = createServiceApp({
     service: `${SERVICE_NAME}-admin-command`,
     side: 'command',
@@ -29,6 +31,11 @@ export const buildAdminApp = ({ config, idempotencyStore, admin, ...stores }: Ad
     ...(extras.logStream ? { logStream: extras.logStream } : {}),
   });
   const deps: RecipeDeps = { ...stores, clock: admin.clock, ids: admin.ids };
-  registerAdminCommands(createAdminApi(app, { slug: SERVICE_SLUG, major: API_MAJOR, ...admin }), { ...adminRecipeCommands(deps), ...adminMenuCommands(deps), ...adminFoodCommands(deps) });
+  registerAdminCommands(createAdminApi(app, { slug: SERVICE_SLUG, major: API_MAJOR, ...admin }), {
+    ...adminRecipeCommands(deps),
+    ...adminMenuCommands(deps),
+    ...adminFoodCommands(deps),
+    ...adminMemberCommands({ ...deps, reveals }),
+  });
   return app;
 };

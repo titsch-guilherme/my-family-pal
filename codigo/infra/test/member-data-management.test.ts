@@ -1,5 +1,5 @@
-// What a member has in each module, for the operators (RF-BKO-VISAO-004, ADR-0061): one more function in the nutrition and in
-// the health service, that only reads the projections. Needs the service bundles, as the environment synth does.
+// What a member has in each module, for the operators (RF-BKO-VISAO-004, ADR-0061). In the health service it is one more function,
+// that only reads the projections; in nutrition the management functions answer it (nutrition-management.test.ts). Needs the service bundles, as the environment synth does.
 import { App, type Stack } from 'aws-cdk-lib';
 import { Template } from 'aws-cdk-lib/assertions';
 import { describe, expect, it } from 'vitest';
@@ -57,7 +57,7 @@ const adminFunctions = (template: Template) => Object.keys(template.findResource
 describe('management queries of the nutrition and health services', () => {
   const { of, management, healthData } = synth(true);
 
-  it.each(['nutrition', 'health'])('reads the projections of %s behind the sign-in of the operators, and writes nothing there', (slug) => {
+  it.each(['health'])('reads the projections of %s behind the sign-in of the operators, and writes nothing there', (slug) => {
     const routes = Object.values(management.findResources('AWS::ApiGatewayV2::Route')).map((r) => r['Properties']);
     expect(routes.filter((r) => r.RouteKey.includes(`/${slug}/v1/queries/`)).map((r) => [r.RouteKey, r.AuthorizationType])).toEqual([[`GET /api/${slug}/v1/queries/{name}`, 'JWT']]);
     expect(adminFunctions(of(slug)).filter((id) => id.startsWith('AdminQuery'))).toHaveLength(1);

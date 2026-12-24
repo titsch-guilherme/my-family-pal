@@ -15,7 +15,7 @@ Alimentos, receitas, macros e cardápio (módulo 02).
 |---|---|
 | Parte de | [servicos-cqrs](../README.md) |
 | Rota | `/api/nutrition/v1/commands/<Command>` e `/api/nutrition/v1/queries/<Query>` (prod: `https://my-family-pal.com/api/nutrition/...`; dev: `https://dev.my-family-pal.com/api/nutrition/...`), conforme ADR-0018 |
-| Gestão | `Admin<Nome>` na API do backoffice, em funções próprias (`AdminCommand`, `AdminQuery`), com o caso de uso do app e o autor "Equipe My Family Pal" (ADR-0061, DEC-1500). Hoje: receitas e cardápio |
+| Gestão | `Admin<Nome>` na API do backoffice, em funções próprias (`AdminCommand`, `AdminQuery`), com o caso de uso do app e o autor "Equipe My Family Pal" (ADR-0061, DEC-1500). Hoje: receitas, cardápio, alimentos, metas, restrições e diário (só leitura) |
 | RF | `01-requisitos-funcionais/02-alimentacao`; gestão: `RF-BKO-API-003` e `-004` |
 | Código | `codigo/servicos/servicos-cqrs/servico-alimentacao` (a criar a partir de `_template-servico`) |
 | Contratos | `03-arquitetura/01-sistema/03-cqrs-e-eventos` e `codigo/contratos/` |

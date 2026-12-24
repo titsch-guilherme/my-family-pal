@@ -2,5 +2,6 @@
 export * from './command.ts';
 export * from './operator.ts';
 export * from './ports.ts';
+export * from './reveal.ts';
 export * from './same-value.ts';
 export * from './session.ts';
