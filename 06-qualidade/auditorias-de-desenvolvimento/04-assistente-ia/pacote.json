@@ -224,9 +224,9 @@
     "TEXTO:assistant.workout.voiceHint": "853b8d4b7a32f9f8",
     "TEXTO:assistant.workout.webOffline": "d0d6a2a3d0eb456f",
     "TEXTO:assistant.workout.weight": "a22978bd208e1d16",
-    "TEXTO:common.loadError": "4234c89779254a0d",
+    "TEXTO:common.loadError": "f13bfc3045725d23",
     "TEXTO:common.loadErrorRetry": "9fb430cbcb517a1d",
-    "TEXTO:common.loading": "6f9e9f57fbee5ad3",
+    "TEXTO:common.loading": "87cdea50552fc986",
     "TEXTO:nav.assistant": "47853929214006cd",
     "DADOS": "d7d4f58a351f4897",
     "ROTEIRO": "bbd15c8eec9fa02f",
@@ -277,7 +277,7 @@
     "TEXTO:adult.promoteTitle": "4cb03cd0413f5e25",
     "TEXTO:assistant.said.assistant": "bb02bc91e3cbdcb5",
     "TEXTO:assistant.said.you": "3a4afaf3ca52c56c",
-    "TEXTO:common.back": "732229cf95500718",
+    "TEXTO:common.back": "9e6fd4d0027fdbd6",
     "TEXTO:dependent.convertConfirm": "19d4aeb291505f5a",
     "TEXTO:dependent.convertTitle": "a981063acd0276b6",
     "TEXTO:dependent.removeConfirm": "21f6332d2afdde8a",
@@ -288,7 +288,7 @@
     "TEXTO:nutrition.deleteNamed": "d57eacf4e154b05f",
     "TEXTO:workouts.deleteTitle": "cac76c03af1e7998",
     "TEXTO:assessment.confirmTitle": "2d25d70d43adf16e",
-    "TEXTO:common.delete": "d926a6334732c322",
+    "TEXTO:common.delete": "f242364e2c1098e8",
     "TEXTO:diary.atePlanned": "9dcbb1e6c40d251a",
     "TEXTO:diary.copyMealFromOtherDay": "8aabe8087531d313",
     "TEXTO:diary.editEntry": "5fce26bae02cb473",
@@ -1480,6 +1480,42 @@
       "sha": "588291b38",
       "de": "",
       "para": "b31211e381d61575"
+    },
+    {
+      "item": "TEXTO:common.back",
+      "classe": "mecanica",
+      "ref": "DIV-1242",
+      "em": "2026-12-24T14:12:03",
+      "sha": "a0346cd1",
+      "de": "732229cf95500718",
+      "para": "9e6fd4d0027fdbd6"
+    },
+    {
+      "item": "TEXTO:common.delete",
+      "classe": "mecanica",
+      "ref": "DIV-1242",
+      "em": "2026-12-24T14:12:05",
+      "sha": "a0346cd1",
+      "de": "d926a6334732c322",
+      "para": "f242364e2c1098e8"
+    },
+    {
+      "item": "TEXTO:common.loadError",
+      "classe": "mecanica",
+      "ref": "DIV-1242",
+      "em": "2026-12-24T14:12:07",
+      "sha": "a0346cd1",
+      "de": "4234c89779254a0d",
+      "para": "f13bfc3045725d23"
+    },
+    {
+      "item": "TEXTO:common.loading",
+      "classe": "mecanica",
+      "ref": "DIV-1242",
+      "em": "2026-12-24T14:12:08",
+      "sha": "a0346cd1",
+      "de": "6f9e9f57fbee5ad3",
+      "para": "87cdea50552fc986"
     }
   ]
 }
