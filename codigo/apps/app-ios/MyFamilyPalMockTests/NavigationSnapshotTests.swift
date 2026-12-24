@@ -57,9 +57,6 @@ import UIKit
             .tint(MfpTint.color)
             .environment(\.locale, Locale(identifier: "pt_BR"))
             .environment(\.mfpDialogHost, host)
-            // What the touch opens is drawn at once: the image caught the notice halfway through its fade. `disablesAnimations`
-            // is what stops the `.animation(_:value:)` of the notice.
-            .transaction { [pressed = label != nil] in if pressed { $0.animation = nil; $0.disablesAnimations = true } }
         let controller = UIHostingController(rootView: root)
         controller.traitOverrides.horizontalSizeClass = size == .compact ? .compact : .regular
         controller.traitOverrides.verticalSizeClass = .regular
@@ -226,13 +223,16 @@ import UIKit
     /// Without a connection, touching "Adicionar membro": the notice, and nothing kept to send later.
     @Test("[RF-APP-DADOS-004] C01 dados-acao-indisponivel")
     func dadosAcaoIndisponivel() async throws {
-        let online = await app()
-        try await capture("dados-acao-indisponivel") { RootView(dependencies: online, router: online.router) } after: { online.router.select(.family) }
-        let offline = await app(offline: true, keepCache: true)
-        try await capture("dados-acao-indisponivel") { RootView(dependencies: offline, router: offline.router) } after: {
-            offline.router.select(.family)
-        } press: { $0 == "Adicionar membro" }
-        #expect(offline.router.familyPath.isEmpty, "the form does not open")
+        // An app for each theme: the notice lives 4 s from the first touch, so in a shared app it was leaving in the second image.
+        for style in [UIUserInterfaceStyle.light, .dark] {
+            let online = await app()
+            try await capture("dados-acao-indisponivel", .compact, style, { RootView(dependencies: online, router: online.router) },
+                              after: { online.router.select(.family) }, press: nil)
+            let offline = await app(offline: true, keepCache: true)
+            try await capture("dados-acao-indisponivel", .compact, style, { RootView(dependencies: offline, router: offline.router) },
+                              after: { offline.router.select(.family) }, press: { $0 == "Adicionar membro" })
+            #expect(offline.router.familyPath.isEmpty, "the form does not open")
+        }
     }
 
     /// The opening screen before an account: no bar, rail or drawer (only on the web is it a received invite).
