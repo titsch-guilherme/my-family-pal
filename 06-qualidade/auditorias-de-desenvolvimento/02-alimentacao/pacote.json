@@ -317,7 +317,7 @@
     "TEXTO:targets.dependentNoSuggestion": "85bd521f989fdf46",
     "TEXTO:targets.editTitle": "7f2f85c0ef6a87b3",
     "TEXTO:targets.emptyBody": "ff5416c8db125a60",
-    "TEXTO:targets.emptyTitle": "726fc527f665870a",
+    "TEXTO:targets.emptyTitle": "602d53d407d81edc",
     "TEXTO:targets.enterResting": "c16a6f9ddde4b539",
     "TEXTO:targets.enterRestingHint": "62cdec11d6235156",
     "TEXTO:targets.estimate": "8d227f112da9ea1a",
@@ -510,7 +510,7 @@
     "TEXTO:targets.gramsInvalid": "be71559e8c165ffe",
     "TEXTO:targets.healthNotice": "251cf3412f7fa041",
     "TEXTO:targets.kcalInvalid": "a760aa14b5188f1d",
-    "TEXTO:targets.lastChange": "c08c06cdf9f41188",
+    "TEXTO:targets.lastChange": "8405dd2e87facde4",
     "TEXTO:targets.macroRequired": "1970eca46da796df",
     "TEXTO:targets.removed": "7a3bc24744139be4",
     "TEXTO:targets.removedEntry": "cf414d5de05443c9",
@@ -4114,6 +4114,24 @@
       "sha": "fb3a15363",
       "de": "3d6dbf8c8bd104cd",
       "para": "d57eacf4e154b05f"
+    },
+    {
+      "item": "TEXTO:targets.emptyTitle",
+      "classe": "decisao",
+      "ref": "DEC-1340",
+      "em": "2026-12-23T21:57:26",
+      "sha": "f8f3a4cbe",
+      "de": "726fc527f665870a",
+      "para": "602d53d407d81edc"
+    },
+    {
+      "item": "TEXTO:targets.lastChange",
+      "classe": "decisao",
+      "ref": "DEC-1340",
+      "em": "2026-12-23T21:57:30",
+      "sha": "f8f3a4cbe",
+      "de": "c08c06cdf9f41188",
+      "para": "8405dd2e87facde4"
     }
   ]
 }

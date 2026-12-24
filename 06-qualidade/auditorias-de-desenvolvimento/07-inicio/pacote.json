@@ -181,7 +181,7 @@
     "TEXTO:nutrition.today": "996fb6d7e06ca450",
     "TEXTO:nutrition.tomorrow": "9c84bcc18c9ce314",
     "TEXTO:profile.title": "b1f86900703e85d4",
-    "TEXTO:workouts.nextWorkout": "64188c25d7bb935a",
+    "TEXTO:workouts.nextWorkout": "25680a7f520001d9",
     "DADOS": "8950072e30fd8f6f",
     "ROTEIRO": "8f56e21d84f0cc50",
     "TEXTO:diary.consumedOf": "0450ad0150ad6134",
@@ -190,7 +190,19 @@
     "TEXTO:menu.guide.doneStep": "d2590ff7d874bfae",
     "TEXTO:nutrition.carbs": "79a32a4bbc06017c",
     "TEXTO:nutrition.fat": "3018ff07469907de",
-    "TEXTO:nutrition.protein": "7fc2e4926ec23384"
+    "TEXTO:nutrition.protein": "7fc2e4926ec23384",
+    "TEXTO:create.hello": "c21cd1f9164a8efd",
+    "TEXTO:home.menuTodayLoadError": "62014ee403f558e2",
+    "TEXTO:home.ownCanAdjust": "b866d7572bb64489",
+    "TEXTO:home.ownGoal": "5ae77d1dd45925c1",
+    "TEXTO:home.ownGoals": "912233e53bb9b0c2",
+    "TEXTO:home.ownPlan": "ce77186e021ffc01",
+    "TEXTO:home.ownTargets": "424480d7b4672ac7",
+    "TEXTO:home.ownTargetsAdjust": "025f34f4ab90df13",
+    "TEXTO:home.ownTargetsLoadError": "2ca96e545e49d5a6",
+    "TEXTO:home.ownTargetsSet": "ebe509399ce8bb7a",
+    "TEXTO:targets.emptyTitle": "602d53d407d81edc",
+    "TEXTO:targets.lastChange": "8405dd2e87facde4"
   },
   "mudancas": [
     {
@@ -354,6 +366,123 @@
       "sha": "14578863a",
       "de": "25680a7f520001d9",
       "para": "64188c25d7bb935a"
+    },
+    {
+      "item": "TEXTO:create.hello",
+      "classe": "decisao",
+      "ref": "DEC-1340",
+      "em": "2026-12-23T21:57:36",
+      "sha": "f8f3a4cbe",
+      "de": "",
+      "para": "c21cd1f9164a8efd"
+    },
+    {
+      "item": "TEXTO:home.menuTodayLoadError",
+      "classe": "decisao",
+      "ref": "DEC-1340",
+      "em": "2026-12-23T21:57:39",
+      "sha": "f8f3a4cbe",
+      "de": "",
+      "para": "62014ee403f558e2"
+    },
+    {
+      "item": "TEXTO:home.ownCanAdjust",
+      "classe": "decisao",
+      "ref": "DEC-1340",
+      "em": "2026-12-23T21:57:42",
+      "sha": "f8f3a4cbe",
+      "de": "",
+      "para": "b866d7572bb64489"
+    },
+    {
+      "item": "TEXTO:home.ownGoal",
+      "classe": "decisao",
+      "ref": "DEC-1340",
+      "em": "2026-12-23T21:57:44",
+      "sha": "f8f3a4cbe",
+      "de": "",
+      "para": "5ae77d1dd45925c1"
+    },
+    {
+      "item": "TEXTO:home.ownGoals",
+      "classe": "decisao",
+      "ref": "DEC-1340",
+      "em": "2026-12-23T21:57:48",
+      "sha": "f8f3a4cbe",
+      "de": "",
+      "para": "912233e53bb9b0c2"
+    },
+    {
+      "item": "TEXTO:home.ownPlan",
+      "classe": "decisao",
+      "ref": "DEC-1340",
+      "em": "2026-12-23T21:57:51",
+      "sha": "f8f3a4cbe",
+      "de": "",
+      "para": "ce77186e021ffc01"
+    },
+    {
+      "item": "TEXTO:home.ownTargets",
+      "classe": "decisao",
+      "ref": "DEC-1340",
+      "em": "2026-12-23T21:57:54",
+      "sha": "f8f3a4cbe",
+      "de": "",
+      "para": "424480d7b4672ac7"
+    },
+    {
+      "item": "TEXTO:home.ownTargetsAdjust",
+      "classe": "decisao",
+      "ref": "DEC-1340",
+      "em": "2026-12-23T21:57:56",
+      "sha": "f8f3a4cbe",
+      "de": "",
+      "para": "025f34f4ab90df13"
+    },
+    {
+      "item": "TEXTO:home.ownTargetsLoadError",
+      "classe": "decisao",
+      "ref": "DEC-1340",
+      "em": "2026-12-23T21:57:58",
+      "sha": "f8f3a4cbe",
+      "de": "",
+      "para": "2ca96e545e49d5a6"
+    },
+    {
+      "item": "TEXTO:home.ownTargetsSet",
+      "classe": "decisao",
+      "ref": "DEC-1340",
+      "em": "2026-12-23T21:58:00",
+      "sha": "f8f3a4cbe",
+      "de": "",
+      "para": "ebe509399ce8bb7a"
+    },
+    {
+      "item": "TEXTO:targets.emptyTitle",
+      "classe": "decisao",
+      "ref": "DEC-1340",
+      "em": "2026-12-23T21:58:02",
+      "sha": "f8f3a4cbe",
+      "de": "",
+      "para": "602d53d407d81edc"
+    },
+    {
+      "item": "TEXTO:targets.lastChange",
+      "classe": "decisao",
+      "ref": "DEC-1340",
+      "em": "2026-12-23T21:58:04",
+      "sha": "f8f3a4cbe",
+      "de": "",
+      "para": "8405dd2e87facde4"
+    },
+    {
+      "item": "TEXTO:workouts.nextWorkout",
+      "classe": "decisao",
+      "ref": "DEC-1340",
+      "em": "2026-12-23T21:58:06",
+      "sha": "f8f3a4cbe",
+      "de": "64188c25d7bb935a",
+      "para": "25680a7f520001d9"
     }
   ]
 }

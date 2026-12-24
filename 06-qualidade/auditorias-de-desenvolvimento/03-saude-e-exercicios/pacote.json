@@ -566,7 +566,7 @@
     "TEXTO:workouts.newWorkout": "f971e42d313ac3e9",
     "TEXTO:workouts.next": "d8d7ef6f32232653",
     "TEXTO:workouts.nextRef": "0ca968b1bb7565db",
-    "TEXTO:workouts.nextWorkout": "64188c25d7bb935a",
+    "TEXTO:workouts.nextWorkout": "25680a7f520001d9",
     "TEXTO:workouts.ongoingMeta": "28546c2c8f100c8d",
     "TEXTO:workouts.ongoingTitle": "384abd1405282b4e",
     "TEXTO:workouts.otherWorkouts": "417744fb92a9f713",
@@ -2199,6 +2199,15 @@
       "sha": "341a64c8a",
       "de": "f3dc5fa23ea25373",
       "para": "cac76c03af1e7998"
+    },
+    {
+      "item": "TEXTO:workouts.nextWorkout",
+      "classe": "decisao",
+      "ref": "DEC-1340",
+      "em": "2026-12-23T21:57:33",
+      "sha": "f8f3a4cbe",
+      "de": "64188c25d7bb935a",
+      "para": "25680a7f520001d9"
     }
   ]
 }
