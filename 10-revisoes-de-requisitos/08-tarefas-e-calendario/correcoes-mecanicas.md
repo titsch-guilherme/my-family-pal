@@ -32,5 +32,5 @@ Itens aprovados que mudaram só para obedecer a algo já aprovado, sem escolha n
 | 2026-12-24 | Tela tarefas-e-calendario/FormularioTarefa | DIV-1242 | DEC-1254: textos pré-aprovados, nome do membro sem artigo | Só texto: nome do membro sem artigo nem pronome | `37b5bcaa` → `d990e1df` |
 | 2026-12-24 | Tela tarefas-e-calendario/Lembretes | DIV-1242 | DEC-1254: textos pré-aprovados, nome do membro sem artigo | Só texto: nome do membro sem artigo nem pronome | `83b0c431` → `b203b4a5` |
 | 2026-12-24 | Tela tarefas-e-calendario/Recompensas | DIV-1242 | DEC-1254: textos pré-aprovados, nome do membro sem artigo | Só texto: nome do membro sem artigo nem pronome | `adad2201` → `f1749b92` |
-| 2026-12-24 | Artefato ART-TEXTOS | DIV-1242 | DEC-1254: textos do módulo 08 pré-aprovados pelo responsável | 562 textos do módulo 08 em pt-BR e en-US | `68573da8` → `7bdaae49` |
 | 2026-12-24 | Tela tarefas-e-calendario/QuadroTarefas | DIV-1243 | DEC-1255: o filtro se chama Pendentes, como a tela já mostra | A tela não mudou; só o cenário do RF passou a usar o nome dela | `5aa19e79` → `5aa19e79` |
+| 2026-12-24 | Artefato ART-TEXTOS | DIV-1242 | DEC-1254: textos do módulo 08 pré-aprovados pelo responsável | 562 textos do módulo 08 em pt-BR e en-US | `0e24e2cc` → `a1c2de77` |

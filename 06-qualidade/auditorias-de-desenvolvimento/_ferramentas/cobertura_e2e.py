@@ -32,7 +32,6 @@ import argparse
 import json
 import re
 import sys
-from datetime import date
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parents[3]
@@ -211,7 +210,8 @@ def cmd_gerar(a: argparse.Namespace) -> int:
             linhas.append(linha)
     # Linhas de cenários que sumiram ficam no fim, para o `verificar` apontar e alguém decidir.
     linhas.extend(existentes.values())
-    dados.update({"modulo": modulo, "atualizado": date.today().isoformat(), "plataformas": list(PLATAFORMAS), "motivos": list(MOTIVOS), "linhas": linhas})
+    dados.pop("atualizado", None)   # a branch from before DEC-1360 may still carry the date
+    dados.update({"modulo": modulo, "plataformas": list(PLATAFORMAS), "motivos": list(MOTIVOS), "linhas": linhas})
     caminho(modulo).write_text(json.dumps(dados, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"{caminho(modulo).relative_to(RAIZ)}: {len(linhas)} linha(s), {novas} nova(s), {len(existentes)} órfã(s)")
     return 0

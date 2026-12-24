@@ -9065,7 +9065,7 @@
     },
     "foods.menuMealsHint": {
       "en-US": "The menu can suggest {name} in the marked meals, in the default measure. With none marked, it only goes in through the diary.",
-      "pt-BR": "O cardápio pode sugerir o {name} nas refeições marcadas, na medida padrão. Sem nenhuma marcada, ele só entra pelo diário.",
+      "pt-BR": "O cardápio pode sugerir {name} nas refeições marcadas, na medida padrão. Sem nenhuma marcada, ele só entra pelo diário.",
       "parametros": [
         "name"
       ],
