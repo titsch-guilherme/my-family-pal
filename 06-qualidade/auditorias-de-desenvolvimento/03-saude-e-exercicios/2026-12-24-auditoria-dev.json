@@ -1,8 +1,8 @@
 {
   "modulo": "03-saude-e-exercicios",
   "titulo": "03-saude-e-exercicios",
-  "gerado_em": "2026-12-24T11:44:16",
-  "sha": "7fe6a700e",
+  "gerado_em": "2026-12-24T11:46:38",
+  "sha": "5a99ba2b2",
   "rfs": [
     {
       "id": "RF-SAU-EXERCICIO-001",
@@ -40721,17 +40721,12 @@
           "evidencia": "[PR 441](https://github.com/titsch-guilherme/my-family-pal/pull/441), com a main de 2026-12-24"
         }
       ],
-      "a_revalidar": [
-        "app-android",
-        "app-ios"
-      ],
+      "a_revalidar": null,
       "base_adiada": {},
       "adiamentos": [],
       "criterios_adiados": {},
       "erros_registro": [],
-      "avisos_registro": [
-        "a revalidar: Componente `Snackbar` falta em and, ios → critérios C01, C02, C03, C04, C05, C06, C07"
-      ],
+      "avisos_registro": [],
       "testes": {
         "web-app": [
           {
@@ -41213,8 +41208,8 @@
         {
           "chave": "registro",
           "rotulo": "Registro de validação consistente (`validacao.py verificar`)",
-          "status": "aviso",
-          "detalhe": "a revalidar: Componente `Snackbar` falta em and, ios → critérios C01, C02, C03, C04, C05, C06, C07"
+          "status": "ok",
+          "detalhe": "sem erros"
         },
         {
           "chave": "criterios",
@@ -41231,8 +41226,8 @@
         {
           "chave": "base",
           "rotulo": "Base validada fechada e sem mudança depois (sem ⚠ revalidar)",
-          "status": "falha",
-          "detalhe": "a revalidar: Componente `Snackbar` falta em and, ios"
+          "status": "ok",
+          "detalhe": "fechada"
         },
         {
           "chave": "execucao",
@@ -58377,8 +58372,8 @@
       },
       "registro": {
         "rotulo": "Registro de validação consistente (`validacao.py verificar`)",
-        "ok": 5,
-        "aviso": 49,
+        "ok": 6,
+        "aviso": 48,
         "falha": 3,
         "na": 0,
         "adiado": 0
@@ -58401,9 +58396,9 @@
       },
       "base": {
         "rotulo": "Base validada fechada e sem mudança depois (sem ⚠ revalidar)",
-        "ok": 1,
+        "ok": 2,
         "aviso": 4,
-        "falha": 49,
+        "falha": 48,
         "na": 3,
         "adiado": 0
       },
@@ -113971,7 +113966,7 @@
       "id": "03/execucao-de-treino",
       "completos": 0,
       "total": 15,
-      "faltam": 532
+      "faltam": 529
     },
     {
       "id": "03/objetivos",
