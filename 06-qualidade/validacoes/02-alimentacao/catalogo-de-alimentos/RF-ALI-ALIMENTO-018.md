@@ -83,7 +83,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E1 | 2026-12-24 | `ba1877191` | Local (Vitest) | passou | branch claude/project-thread-2eoqjc (PR do alimento composto, serviço e web); anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 | E2 | 2026-12-24 | `3b638c1f4` | Local (Vitest) | passou | branch claude/project-thread-2eoqjc (PR do alimento composto, serviço e web); anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 | E3 | 2026-12-24 | `cd9fb5cd2` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#580, com a main do PR 315 (nomes no idioma do app, DEC-347); command-side e query-side do `servico-alimentacao`, módulos `foods` e `menu` do web-app, capturas do web refeitas |
-| E4 | 2026-12-24 | `9c96bdc51` | Local (JVM, Gradle) | passou | branch claude/project-thread-zo1pqw (PR do alimento composto no Android); anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
+| E4 | 2026-12-24 | `48f5b146e` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#620; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 
 ## 3. RNF verificados junto
 
