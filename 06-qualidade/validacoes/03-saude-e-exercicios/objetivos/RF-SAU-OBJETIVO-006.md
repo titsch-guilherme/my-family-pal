@@ -82,6 +82,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E12 | 2026-12-17 | `ee0a1db28` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#317 (testes de tela de Objetivos e Medidas) |
 | E13 | 2026-12-18 | `d47c12ac3` | Local macOS: JVM (Gradle) e Vitest/Chromium | passou | PR titsch-guilherme/my-family-pal#317: app-android unit-jvm 743, web-app goals 104, workouts 248, ui-web 88 |
 | E14 | 2026-12-18 | `7f6c61bf0` | Local macOS: JVM (Gradle) e Vitest | passou | PR titsch-guilherme/my-family-pal#317: depois da main com o Card novo; app-android unit-jvm 743, web-app goals 104, ui-web 88 |
+| E15 | 2026-12-24 | `da4070798` | Nuvem (Linux): Vitest e Chromium | passou | DIV-1630: web-app goals 118, workouts 317, ui-web 117, teclado 16; capturas web da tela refeitas, ≥ 99,7% |
 
 ## 3. RNF verificados junto
 

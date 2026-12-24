@@ -93,6 +93,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E14 | 2026-12-18 | `7f6c61bf0` | Local macOS: JVM (Gradle) e Vitest | passou | PR titsch-guilherme/my-family-pal#317: depois da main com o Card novo; app-android unit-jvm 743, web-app goals 104, ui-web 88 |
 | E15 | 2026-12-18 | `dad62189b` | Local macOS: xcodebuild (simulador) e Maestro contra dev | passou | PR titsch-guilherme/my-family-pal#322: DIV-212 e DIV-213 (iPhone), depois da main com os PRs 317 e 318; app-ios goals 96, snapshots 86, maestro 3, core 88, workouts 171; jornadas 03 do iPhone 3/3 contra dev (valor atual do objetivo lido do último registro) do iPhone contra dev |
 | E16 | 2026-12-18 | `da9ac7a82` | Local macOS: xcodebuild e swift test (simulador), Maestro contra dev, Vitest | passou | PR titsch-guilherme/my-family-pal#322: depois da main com o `GoalUpdated` novo; app-ios goals 99, snapshots 86, maestro 3, e2e 3 contra dev (C01 com "Agora não", C03 de volta a Ativos); web-app goals 105, ui-web 90 |
+| E17 | 2026-12-24 | `da4070798` | Nuvem (Linux): Vitest e Chromium | passou | DIV-1630: web-app goals 118, workouts 317, ui-web 117, teclado 16; capturas web da tela refeitas, ≥ 99,7% |
 
 ## 3. RNF verificados junto
 
