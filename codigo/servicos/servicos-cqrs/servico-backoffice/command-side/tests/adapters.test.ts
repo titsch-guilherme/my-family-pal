@@ -124,6 +124,11 @@ describe('operators in Cognito', () => {
     expect(await directory.ofAccount('sub-2')).toMatchObject(expected);
     await directory.resetFactors((await directory.find('sub-1'))!);
     expect(await directory.find('sub-3')).toMatchObject(expected);
+    // Back from a deactivation: same id, with the name and the roles of the new invitation.
+    const back = (await directory.find('sub-1'))!;
+    await directory.deactivate(back);
+    await directory.reactivate(back, { email: bia.email, name: 'Beatriz', roles: ['support'] });
+    expect(await directory.find('sub-1')).toMatchObject({ ...expected, name: 'Beatriz', roles: ['support'] });
   });
 
   it('lists every page, without the accounts that have no role, and names the first administrator by the e-mail', async () => {

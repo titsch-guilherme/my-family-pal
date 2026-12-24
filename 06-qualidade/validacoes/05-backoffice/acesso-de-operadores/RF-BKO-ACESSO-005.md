@@ -40,8 +40,11 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
 | C01 Ociosidade |  |  |  |  |  |  |
+| C01 Ociosidade | bko | — | N/A — o prazo de 30 minutos sem uso é do painel | — | — | — |
 | C02 Prazo máximo |  |  |  |  |  |  |
 | C03 Sair |  |  |  |  |  |  |
+| C03 Sair | bko | — | N/A — "Sair" encerra a sessão no painel e no Cognito | — | — | — |
+| C02 Prazo máximo | bko | unitário | `codigo/servicos/servicos-cqrs/servico-backoffice/command-side/tests/operators.test.ts` | Local (Vitest) | E1 | passou |
 
 ## 2. Execuções
 
@@ -49,6 +52,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
+| E1 | 2026-12-24 | `dcda3a9c3` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#477; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
 
 ## 3. RNF verificados junto
 
@@ -71,4 +75,4 @@ Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a últ
 
 ## 6. Desvios e observações
 
-Nenhum critério está provado ainda. O serviço entra antes da tela: `codigo/servicos/servicos-cqrs/servico-backoffice/command-side/tests/operators.test.ts` cobre o lado do serviço de C02 (prazo máximo), com o pool em memória. Os critérios fecham com o `web-admin-app` e a jornada E2E contra dev.
+O serviço entra antes da tela, e só o lado dele está provado (linhas `bko`): `codigo/servicos/servicos-cqrs/servico-backoffice/command-side/tests/operators.test.ts` cobre o lado do serviço de C02 (prazo máximo), com o pool em memória. Os critérios fecham com o `web-admin-app` e a jornada E2E contra dev.

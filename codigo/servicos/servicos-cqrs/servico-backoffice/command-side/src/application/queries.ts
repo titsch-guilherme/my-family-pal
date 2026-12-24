@@ -18,7 +18,8 @@ const view = (operator: Operator, activity: OperatorActivity | undefined) => ({
   email: operator.email,
   roles: operator.roles,
   status: operator.status,
-  factors: { passkeys: activity?.passkeys ?? 0, totp: operator.totp },
+  // Whoever has an invitation pending registers the factors from zero: what was noted is from the account it replaced.
+  factors: { passkeys: operator.status === 'invited' ? 0 : (activity?.passkeys ?? 0), totp: operator.totp },
   lastAccessAt: activity?.lastAccessAt.toISOString() ?? null,
   invitedAt: operator.invitedAt?.toISOString() ?? null,
   inviteExpiresAt: operator.invitedAt ? inviteExpiresAt(operator.invitedAt).toISOString() : null,
