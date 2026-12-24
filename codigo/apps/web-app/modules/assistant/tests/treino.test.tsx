@@ -2,7 +2,7 @@
 // The workout conducted by the assistant (RF-IA-TREINO-001 to -008): the panel over a health service with one session.
 import { act, fireEvent, screen, within } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { workoutOfToday } from '../src/adapters/outbound/prototype-views.ts';
+import { guide, workoutOfToday } from '../src/adapters/outbound/prototype-views.ts';
 import type { Workout } from '../src/domain/workout.ts';
 import { button, DONE, FakeDevice, field, open, PULL, says, ScriptedGateway, ScriptedWorkouts, send, setOnline, STARTED } from './harness.tsx';
 
@@ -262,6 +262,12 @@ describe('doubts and other exercises', () => {
     const { gateway } = await train();
     await touch('Como fazer');
     expect(gateway.requests[0]).toMatchObject({ text: 'Como fazer: Puxada na polia', sessionContext: { exerciseId: 'puxada' } });
+    await gateway.say(STARTED, says('Veja o passo a passo.'), { type: 'part.added', messageId: 'a1', partIndex: 1, part: guide() }, DONE, 'end');
+    const card = screen.getByRole('region', { name: 'Puxada na polia' });
+    for (const text of ['Guia do exercício', 'Dorsal', 'Polia alta', 'Como fazer']) expect(within(card).getByText(text)).toBeTruthy();
+    expect(within(card).getAllByRole('listitem')).toHaveLength(3);
+    expect(within(card).getByRole('link', { name: 'Abrir exercício' })).toBeTruthy();
+    expect(panel()).toBeTruthy();
   });
 
   it('tells to stop when the person is in pain, with the panel at hand', async () => {

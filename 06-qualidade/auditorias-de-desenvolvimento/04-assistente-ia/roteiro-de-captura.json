@@ -2331,12 +2331,17 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=treino-sem-plano",
     "tamanhos": [
      "compact",
      "medium",
      "expanded",
      "large"
+    ],
+    "passos": [
+     {
+      "esperar": "Treino livre"
+     }
     ]
    },
    "como_chegar": "Aba Assistente, com a conversa gravada `treino-sem-plano` dos dados de exemplo (04-assistente-ia.json) e o retrato de sessão de treino correspondente (`sessoes_de_treino`): Começar sem plano ativo"
@@ -2570,12 +2575,23 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=treino-duvida",
     "tamanhos": [
      "compact",
      "medium",
      "expanded",
      "large"
+    ],
+    "passos": [
+     {
+      "esperar": "Abrir exercício"
+     },
+     {
+      "topo": true
+     },
+     {
+      "pausa": 200
+     }
     ]
    },
    "como_chegar": "Aba Assistente, com a conversa gravada `treino-duvida` dos dados de exemplo (04-assistente-ia.json) e o retrato de sessão de treino correspondente (`sessoes_de_treino`): Modo treino: guia do exercício"
@@ -2820,12 +2836,23 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=treino-concluido",
     "tamanhos": [
      "compact",
      "medium",
      "expanded",
      "large"
+    ],
+    "passos": [
+     {
+      "esperar": "Abrir resumo"
+     },
+     {
+      "topo": true
+     },
+     {
+      "pausa": 200
+     }
     ]
    },
    "como_chegar": "Aba Assistente, com a conversa gravada `treino-concluido` dos dados de exemplo (04-assistente-ia.json) e o retrato de sessão de treino correspondente (`sessoes_de_treino`): Treino concluído: cartão de resumo"
@@ -2847,12 +2874,26 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=treino-nao-sincronizado",
     "tamanhos": [
      "compact",
      "medium",
      "expanded",
      "large"
+    ],
+    "passos": [
+     {
+      "esperar": "Abrir resumo"
+     },
+     {
+      "offline": true
+     },
+     {
+      "topo": true
+     },
+     {
+      "pausa": 300
+     }
     ]
    },
    "como_chegar": "Aba Assistente, com a conversa gravada `treino-nao-sincronizado` dos dados de exemplo (04-assistente-ia.json) e o retrato de sessão de treino correspondente (`sessoes_de_treino`): Treino concluído sem conexão"

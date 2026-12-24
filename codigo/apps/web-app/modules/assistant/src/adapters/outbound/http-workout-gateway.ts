@@ -4,7 +4,7 @@
 import type { CommandAccepted } from '@mfp/contracts';
 import { healthReadScope } from '@mfp/contracts/health/read-scopes.ts';
 import { uiLocale } from '@mfp/web-navigation';
-import { command, isHttpError, query, readYourWritesOf, versionsParam, type HttpClient } from '@mfp/web-networking';
+import { command, query, readYourWritesOf, versionsParam, type HttpClient } from '@mfp/web-networking';
 import type { LogType, Rest, Workout, WorkoutExercise, WorkoutSet, WorkoutSummary } from '../../domain/workout.ts';
 import type { WorkoutGateway } from '../../domain/workout-gateway.ts';
 
@@ -90,8 +90,6 @@ const wireExercises = ({ exercises }: Workout) =>
     ...(skipped ? { skipped } : {}),
   }));
 
-const isStaleDraft = (error: unknown): boolean => isHttpError(error) && error.problem?.code === 'stale-draft';
-
 export function createHttpWorkoutGateway(client: HttpClient): WorkoutGateway {
   // Every call to the health service says the time zone of the device (DEC-120).
   const http: HttpClient = {
@@ -169,15 +167,21 @@ export function createHttpWorkoutGateway(client: HttpClient): WorkoutGateway {
   return {
     async active(call) {
       const me = await familyOf();
+      let unread: unknown;
       const [mine, theirs] = await Promise.all([
         sessionOf(me.memberId, call),
         dependents(me.familyId, call)
           .then((members) => Promise.all(members.map(async (target) => ({ target, session: await sessionOf(target.memberId, call) }))))
-          .catch(() => []),
+          .catch((error: unknown) => {
+            unread = error;
+            return [];
+          }),
       ]);
       const [found] = [{ target: undefined, session: mine }, ...theirs]
         .flatMap(({ target, session }) => (session ? [{ target, session }] : []))
         .sort((one, other) => Date.parse(other.session.lastActivityAt) - Date.parse(one.session.lastActivityAt));
+      // Not "no workout": the one of a dependent may be there, and its panel must not close.
+      if (!found && unread) throw unread;
       if (!found) return null;
       const { session, target } = found;
       const exercises = await Promise.all(session.exercises.map(exerciseOf));
@@ -216,18 +220,17 @@ export function createHttpWorkoutGateway(client: HttpClient): WorkoutGateway {
     },
 
     async save(workout) {
-      const draft = async (revision: number): Promise<Workout> => {
-        await send('UpdateWorkoutSessionDraft', {
-          sessionId: workout.sessionId,
-          revision,
-          exercises: wireExercises(workout),
-          ...(workout.note ? { note: workout.note } : {}),
-          pausedSeconds: workout.pausedSeconds,
-          pausedAt: workout.pausedAt,
-        });
-        return { ...workout, revision };
-      };
-      return draft(workout.revision + 1);
+      // Refused when the session changed elsewhere (`stale-draft`): never sent again over what is there.
+      const revision = workout.revision + 1;
+      await send('UpdateWorkoutSessionDraft', {
+        sessionId: workout.sessionId,
+        revision,
+        exercises: wireExercises(workout),
+        ...(workout.note ? { note: workout.note } : {}),
+        pausedSeconds: workout.pausedSeconds,
+        pausedAt: workout.pausedAt,
+      });
+      return { ...workout, revision };
     },
 
     remember({ sessionId, revision, current, rest }) {

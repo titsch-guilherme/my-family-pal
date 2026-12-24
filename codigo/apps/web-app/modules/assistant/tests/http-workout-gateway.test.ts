@@ -19,7 +19,7 @@ const session = (memberId: string, lastActivityAt: string) => ({
   ],
 });
 
-function service(sessions: Readonly<Record<string, object | undefined>>) {
+function service(sessions: Readonly<Record<string, object | undefined>>, failing: readonly string[] = []) {
   const commands: { name: string; body: Record<string, unknown> }[] = [];
   const reads: string[] = [];
   const answers: Readonly<Record<string, (params: Record<string, unknown>) => unknown>> = {
@@ -43,6 +43,7 @@ function service(sessions: Readonly<Record<string, object | undefined>>) {
       const name = request.path.split('/').at(-1) ?? '';
       if (request.method === 'POST') commands.push({ name, body: request.body as Record<string, unknown> });
       else reads.push(`${name} ${String((request.query as Record<string, unknown> | undefined)?.memberId ?? '')}`.trim());
+      if (failing.includes(name)) return Promise.reject(new TypeError('offline'));
       const answer = answers[name];
       if (!answer) throw new Error(`unexpected ${name}`);
       return Promise.resolve({ status: 200, data: answer((request.query ?? {}) as Record<string, unknown>) });
@@ -65,6 +66,13 @@ describe('HTTP gateway of the workout', () => {
     const { gateway, reads } = service({ guilherme: session('guilherme', '2026-12-08T09:00:00.000Z'), lia: session('lia', '2026-12-08T12:20:00.000Z') });
     expect((await gateway.active())?.target).toEqual({ memberId: 'lia', displayName: 'Lia' });
     expect(reads.filter((read) => read.startsWith('GetActiveWorkoutSession')).sort()).toEqual(['GetActiveWorkoutSession guilherme', 'GetActiveWorkoutSession lia']);
+  });
+
+  it('fails, instead of answering nothing, when the dependents cannot be read', async () => {
+    const { gateway } = service({ lia: session('lia', '2026-12-08T12:20:00.000Z') }, ['ListFamilyMembers']);
+    await expect(gateway.active()).rejects.toThrow();
+    const own = service({ guilherme: session('guilherme', '2026-12-08T12:20:00.000Z') }, ['ListFamilyMembers']);
+    expect((await own.gateway.active())?.memberId).toBe('guilherme');
   });
 
   it('answers nothing without a session', async () => {
