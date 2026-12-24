@@ -35,7 +35,11 @@ class FoodsScreenshotTest(private val v: Variante<FoodsScreens>) {
 
     @Test
     fun captura() {
-        val persona = if (v.caso.id == "alimentos-vazio-familia") FakePersona.EmptyFamily else FakePersona.Adult
+        val persona = when (v.caso.id) {
+            "alimentos-vazio-familia" -> FakePersona.EmptyFamily
+            "alimentos-detalhe-dependente" -> FakePersona.Dependent
+            else -> FakePersona.Adult
+        }
         val s = FoodsScreens(compose, FoodsWorld(persona), Moldura.de(v))
         v.caso.roteiro(s)
         Moldura.gravar(compose, v)
@@ -208,6 +212,7 @@ class FoodsScreenshotTest(private val v: Variante<FoodsScreens>) {
                 detail(ARROZ)
             },
             alimentos("RF-ALI-ALIMENTO-003", "alimentos-detalhe-familia") { detail(PAO_DE_QUEIJO) },
+            alimentos("RF-ALI-ALIMENTO-003", "alimentos-detalhe-dependente") { detail(PAO_DE_QUEIJO) },
             alimentos("RF-ALI-ALIMENTO-006", "alimentos-acoes") {
                 detail(PAO_DE_QUEIJO)
                 tap("Mais ações")
@@ -219,6 +224,14 @@ class FoodsScreenshotTest(private val v: Variante<FoodsScreens>) {
                 type("Carboidrato, g", "52")
                 type("Proteína, g", "5")
                 type("Gordura, g", "12")
+            },
+            alimentos("RF-ALI-ALIMENTO-005", "alimentos-criar-erro") {
+                form()
+                type("Nome", "Bolo de fubá da tia")
+                type("Calorias, kcal", "340")
+                type("Carboidrato, g", "52")
+                type("Gordura, g", "12")
+                click("Salvar")
             },
             alimentos("RF-ALI-ALIMENTO-016", "alimentos-criar-porcao") {
                 form()

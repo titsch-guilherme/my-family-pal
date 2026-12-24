@@ -142,14 +142,13 @@ test('[RF-ALI-MACRO-010][RF-ALI-MACRO-012] 08 meta sugerida', async ({ page, env
 
   await test.step('o peso mudou: com 70 kg registrados, a meta continua a mesma', async () => {
     await recordWeight(page, 70);
-    // The new weight reaches the nutrition service through the event bus: the notice is read when the screen opens,
-    // so reopen it until the weight has arrived instead of failing on the first read (review of PR 470).
+    // "A tela de metas avisa que a meta sugerida usou o peso de 72 kg" (MACRO-012 C01). The weight reaches nutrition by
+    // an event of the health service, so the screen is opened again until it is there.
     await expect(async () => {
       await openTargets(page);
       await expect(target(page)).toContainText('1.800kcal');
-      // "A tela de metas avisa que a meta sugerida usou o peso de 72 kg" (MACRO-012 C01).
       await expect(main(page)).toContainText(/Sua meta sugerida usou o peso de .+ \(72 kg\)\. Hoje o registro é 70 kg\. Quer recalcular\?/, { timeout: 5_000 });
-    }).toPass({ timeout: 60_000 });
+    }).toPass({ timeout: 90_000 });
   });
 });
 

@@ -506,7 +506,7 @@ def registrar(mod: str, origem: str, campos: dict, nome: str | None = None) -> s
         "origem": campos.get("origem") or "manual",
     })
     man["capturas"].sort(key=lambda c: (c["plataforma"], c["tela"], c["arquivo"]))
-    man["atualizado"] = agora()
+    man.pop("atualizado", None)   # a branch from before DEC-1360 may still carry the date
     gravar_json(f"{pasta_mod(mod)}/capturas.json", man)
     return nome
 
@@ -3273,7 +3273,7 @@ def cmd_ligar(a) -> None:
             txt = val.acrescentar_linhas(txt, r"2\. Execuções", novas_exec)
         rr.escrever(caminho, txt)
         print(f"  escrito: {caminho} (+{len(linhas)} linha(s)" + (f", +{len(novas_exec)} execução(ões)" if novas_exec else "") + ")")
-    print(f"\nConfira com `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py verificar {mod}` e regere o índice (`indice {mod} --matriz`).")
+    print(f"\nConfira com `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py verificar {mod}`.")
 
 
 def cmd_specs(a) -> None:

@@ -33,6 +33,20 @@ class RfAliAlimento005Test : FoodsScreenTest() {
     }
 
     @Test
+    fun `(RF-ALI-ALIMENTO-005) C01 Cadastro válido - aberto por uma receita, o alimento salvo volta para ela (RF-ALI-RECEITA-003 C05)`() {
+        listOf(false, true).forEach { forRecipe ->
+            s.form(forRecipe = forRecipe)
+            s.fill(compose, "Nome", "Fubá $forRecipe")
+            s.fill(compose, "Carboidrato, g", "75")
+            s.fill(compose, "Proteína, g", "10")
+            s.fill(compose, "Gordura, g", "1")
+            s.click("Salvar")
+            val food = s.world.state.family.first { it.name == "Fubá $forRecipe" }
+            assertEquals(food.foodId.takeIf { forRecipe }, s.world.createdFood.foodId.value)
+        }
+    }
+
+    @Test
     fun `(RF-ALI-ALIMENTO-005) C02 Dados obrigatórios ausentes`() {
         s.form()
         s.click("Salvar")
