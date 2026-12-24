@@ -1,6 +1,6 @@
 ---
 id: ESP-RF-ALI-ALIMENTO-019-app-android
-status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: bloqueada   # gerado
 responsavel: Claude (thread do 02 no Android)
 rf: RF-ALI-ALIMENTO-019
@@ -8,7 +8,7 @@ componente: app-android
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-alimentos/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [app-android]
 base: 35589cf852f0ec39
-atualizado: 2026-12-23
+atualizado: 2026-12-24
 ---
 
 # RF-ALI-ALIMENTO-019 · app-android — Refeições em que o alimento entra no cardápio
@@ -260,3 +260,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 |---|---|---|
 | 2026-12-23 | criada | gerada a partir do RF aprovado |
 | 2026-12-23 | status a fazer → em implementação | Claude (thread do 02 no Android) |
+| 2026-12-24 | status em implementação → a fazer |  |

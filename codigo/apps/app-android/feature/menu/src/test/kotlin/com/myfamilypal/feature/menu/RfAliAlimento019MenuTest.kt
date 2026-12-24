@@ -39,4 +39,11 @@ class RfAliAlimento019MenuTest : MenuScreenTest() {
         s.exists("Pão de queijo da vó")
         s.exists("1 xícara por porção · 90 kcal")
     }
+
+    @Test
+    fun `(RF-ALI-ALIMENTO-019) C05 O aviso de restrição de um alimento é o mesmo de uma receita`() {
+        val s = screens(withFoodBreakfast())
+        s.meal(DAY, Meal.Breakfast)
+        s.exists("leite: atenção à intolerância à lactose de Guilherme", substring = true)
+    }
 }
