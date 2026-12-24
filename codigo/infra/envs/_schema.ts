@@ -42,6 +42,8 @@ export interface EnvConfig {
   };
   /** Operators' pool of the backoffice (ADR-0060). Absent = the environment has no backoffice yet. */
   readonly backoffice?: {
+    /** Address of the dashboard. */
+    readonly origin: string;
     /** Cognito managed-login prefix; also the relying party of the passkeys. */
     readonly cognitoPrefix: string;
     readonly callbacks: readonly string[];

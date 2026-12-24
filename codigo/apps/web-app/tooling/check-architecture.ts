@@ -11,7 +11,7 @@
 //  R6 technical packages (`pacotes/web-*`, `pacotes/ui-web`) do not import domain modules;
 //  R7 a remote's package.json does not depend on another `@mfp/web-app-*`; the shell's does not depend on any.
 
-import { readdirSync, readFileSync, statSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import path from 'node:path';
 
 const CONTRACT_DATA = /^@mfp\/contracts\/.+\.json$/;
@@ -145,9 +145,13 @@ export function collectSources(webAppDir: string, pacotesDir: string): SourceFil
   return files;
 }
 
+/**
+ * A folder is a module once it has a package.json. The text catalog writes `texts.generated.ts` of a module when its
+ * requirements are closed, before the module's code exists.
+ */
 export function listModuleDirs(webAppDir: string): string[] {
   const modulesDir = path.join(webAppDir, 'modules');
-  return readdirSync(modulesDir).filter((d) => statSync(path.join(modulesDir, d)).isDirectory()).sort();
+  return readdirSync(modulesDir).filter((d) => existsSync(path.join(modulesDir, d, 'package.json'))).sort();
 }
 
 export function collectManifests(webAppDir: string) {

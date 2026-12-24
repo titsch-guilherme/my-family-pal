@@ -29,12 +29,12 @@ END = re.compile(r"^>{7}( |$)")
 # take the base version and regenerate. The indexes are not here: they are not versioned (DEC-1360, gerar_indices.py).
 GENERATED = [
     ("10-revisoes-de-requisitos/*/estado.json",
-     "take the base version, then re-run `revisao_requisitos.py registrar <modulo> <decisoes.json>` for each round the branch registered (no --propagar)"),
+     "python3 -I 07-devops/ci-cd/_ferramentas/resolver_gerados.py (merges it record by record)"),
     ("10-revisoes-de-requisitos/*/auditorias/*", "python3 -I 10-revisoes-de-requisitos/_ferramentas/revisao_requisitos.py auditar <modulo>"),
-    ("06-qualidade/auditorias-de-desenvolvimento/*/aderencia-design.json", "node 06-qualidade/auditorias-de-desenvolvimento/_ferramentas/comparar-design.cjs <modulo>"),
-    ("06-qualidade/auditorias-de-desenvolvimento/*/capturas.json", "python3 -I 06-qualidade/auditorias-de-desenvolvimento/_ferramentas/auditoria_dev.py importar-capturas <modulo>"),
+    ("06-qualidade/auditorias-de-desenvolvimento/*/aderencia-design.json", "python3 -I 07-devops/ci-cd/_ferramentas/resolver_gerados.py (merges it record by record)"),
+    ("06-qualidade/auditorias-de-desenvolvimento/*/capturas.json", "python3 -I 07-devops/ci-cd/_ferramentas/resolver_gerados.py (merges it record by record)"),
     ("06-qualidade/auditorias-de-desenvolvimento/*/*.html", "python3 -I 06-qualidade/auditorias-de-desenvolvimento/_ferramentas/auditoria_dev.py auditar <modulo>"),
-    ("06-qualidade/auditorias-de-desenvolvimento/*/historico.json", "python3 -I 06-qualidade/auditorias-de-desenvolvimento/_ferramentas/auditoria_dev.py auditar <modulo>"),
+    ("06-qualidade/auditorias-de-desenvolvimento/*/historico.json", "python3 -I 07-devops/ci-cd/_ferramentas/resolver_gerados.py (merges it record by record)"),
     ("*texts.generated.*", "python3 -I 01-requisitos-funcionais/_artefatos/_ferramentas/catalogo_de_textos.py gerar && ... verificar"),
     ("codigo/apps/app-android/*/res/values*/strings*.xml", "python3 -I 01-requisitos-funcionais/_artefatos/_ferramentas/catalogo_de_textos.py gerar"),
     ("codigo/apps/app-ios/*/Localizable.xcstrings", "python3 -I 01-requisitos-funcionais/_artefatos/_ferramentas/catalogo_de_textos.py gerar"),
