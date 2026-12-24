@@ -1,0 +1,18 @@
+/* Trilha (prototype backoffice/Trilha). */
+.admin-audit__filters { display: flex; align-items: flex-end; gap: var(--mfp-space-2); flex-wrap: wrap; }
+.admin-audit__operator { width: 220px; }
+.admin-audit__target { width: 280px; }
+.admin-audit__period { width: 200px; }
+.admin-audit__chips { display: flex; align-items: center; gap: var(--mfp-space-2); flex-wrap: wrap; }
+.admin-audit__grid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr); gap: var(--mfp-space-5); align-items: start; }
+.admin-audit__list { display: flex; flex-direction: column; align-items: flex-start; gap: var(--mfp-space-4); min-width: 0; }
+.admin-audit__list .mfp-data-table__wrap { width: 100%; }
+.admin-audit__event { padding: 0; text-align: start; }
+.admin-audit__facts { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 16px; margin: var(--mfp-space-2) 0 0; font: 400 14px/1.45 var(--mfp-font-sans); }
+.admin-audit__facts dt { color: var(--mfp-text-secondary); }
+.admin-audit__facts dd { margin: 0; overflow-wrap: anywhere; }
+.admin-audit__note { margin-top: var(--mfp-space-3); }
+.admin-audit__form { display: flex; flex-direction: column; gap: var(--mfp-space-4); }
+@media (max-width: 1199px) {
+  .admin-audit__grid { grid-template-columns: minmax(0, 1fr); }
+}
