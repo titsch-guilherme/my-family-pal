@@ -2,7 +2,7 @@
 // module's cache now and once more shortly after, because projections are eventually consistent).
 
 import { useSnackbar } from '@mfp/ui';
-import { isHttpError } from '@mfp/web-networking';
+import { isHttpError, retryThrottled } from '@mfp/web-networking';
 import { useQuery, useQueryClient, type Query, type QueryClient, type QueryKey } from '@tanstack/react-query';
 import { useCallback, useEffect, useState } from 'react';
 import { InvalidNameError } from '../../../application/family-use-cases.ts';
@@ -67,7 +67,7 @@ export function useMyContext(enabled = true) {
       setTimeout(() => void client.invalidateQueries({ queryKey: familyKeys.context }), EXPECTED_FAMILY_RETRY_MS);
       return client.getQueryData<MyContext>(familyKeys.context) ?? fresh;
     },
-    retry: false,
+    retry: retryThrottled,
     enabled,
     staleTime: FRESH,
   });
