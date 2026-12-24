@@ -131,6 +131,9 @@ export function asked(conversation: Conversation, clientMessageId: string, text:
 export const notSent = (conversation: Conversation, clientMessageId: string): Conversation =>
   withoutActivity(change(conversation, clientMessageId, (message) => ({ ...message, state: 'not_sent' })));
 
+/** The service no longer keeps the conversation: only what was never sent stays, to be sent again in a new one. */
+export const gone = (conversation: Conversation): Conversation => ({ messages: conversation.messages.filter((message) => message.state === 'not_sent') });
+
 /** Id of the mark left by an answer cut before it began. */
 export const cutId = (clientMessageId: string): string => `${clientMessageId}:cut`;
 
