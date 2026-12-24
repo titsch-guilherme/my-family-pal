@@ -109,7 +109,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
 | E1 | 2026-12-24 | `bd72e0db` | Local Linux (nuvem): Vitest (api-agente, servico-alimentacao e servico-saude) | passou | PR titsch-guilherme/my-family-pal#511; anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/` |
-| E2 | 2026-12-24 | `ec372411` | Local Linux (nuvem): Vitest (web-app: assistant 111, ui-web 122) e capturas no Chromium | passou | PR titsch-guilherme/my-family-pal#PRNUM; anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/` |
+| E2 | 2026-12-24 | `ec372411` | Local Linux (nuvem): Vitest (web-app: assistant 111, ui-web 122) e capturas no Chromium | passou | PR titsch-guilherme/my-family-pal#563; anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/` |
 
 ## 3. RNF verificados junto
 
