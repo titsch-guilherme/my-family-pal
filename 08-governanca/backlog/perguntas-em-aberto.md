@@ -69,7 +69,7 @@ Seguem de perto: PQ-204 (excluir conta do único administrador; nova, Alta), PQ-
 | PQ-002 | Metas numéricas dos critérios de sucesso de cada fase | VIS-PQ-02 (README, roadmap) | VIS-FASE-0 | Média |
 | PQ-003 <a id="pq-003"></a> | **[respondida em parte — Landing: não fala de preço, plano, teste ou gratuidade até o modelo de negócio ser decidido (LND-P-05). Decidido em 2026-12-08 pelo responsável na revisão r01 do módulo 06. Segue aberto: o modelo de negócio.]** Modelo de negócio (gratuito, assinatura por família, módulos pagos) e, em consequência, teto de custo de LLM por família. A landing não mostra preço nem gratuidade até a decisão (`RN-LND-INICIO-009`). | VIS-PQ-03; RNF-S/custos #2; RNF-C/api-agente #4; LND-P-05 | VIS-FASE-0 | Média |
 | PQ-004 <a id="pq-004"></a> | **[respondida em parte — Landing: en-US é o idioma padrão e primário (pt-BR secundário); nome "My Family Pal" e logotipo não são traduzidos (LND-P-12). Decidido em 2026-12-08 pelo responsável na revisão r01 do módulo 06. Segue aberto: próximo idioma (PQ-202).]** Idiomas e países da primeira fase; próximo idioma previsto; idioma da landing; nome "My Family Pal" em outros mercados | VIS-PQ-04; IA-P-09; RNF-S/internacionalizacao #1; ARQ-C/landing-page #3; DES/marca #3; LND-P-02, LND-P-12 | VIS-FASE-0 | Média |
-| PQ-005 | O hub **traz** dados de fora (agendas, bancos, escola) ou **substitui** as fontes com registro manual/assistido? Para agendas, há proposta em PQ-1249 | VIS-PQ-05 | VIS-FASE-3 | Baixa |
+| PQ-005 | O hub **traz** dados de fora (agendas, bancos, escola) ou **substitui** as fontes com registro manual/assistido? Para agendas, decidido em 2026-12-24 (PQ-1249): traz, só para leitura. Bancos e escola seguem em aberto | VIS-PQ-05 | VIS-FASE-3 | Baixa |
 | PQ-006 | As quatro personas cobrem o público inicial? Faltam avós, cuidadores, pais separados? | VIS-PQ-17 | VIS-FASE-0 | Baixa |
 | PQ-007 | Ordem dos módulos depois da fase 2 (organização da casa primeiro é hipótese) | VIS-PQ-09 (README, roadmap) | VIS-FASE-3 | Baixa |
 | PQ-008 | As fases 1 e 2 podem ser lançadas juntas ou precisam ser sequenciais? | VIS-PQ-21 | VIS-FASE-1 | Baixa |
@@ -82,7 +82,7 @@ Seguem de perto: PQ-204 (excluir conta do único administrador; nova, Alta), PQ-
 | PQ-011 | Escopo de finanças: só orçamento e acompanhamento ou também contas a pagar com integração bancária? | VIS-PQ-11 (e VIS-PQ-05) | VIS-FASE-6 | Baixa |
 | PQ-012 | Medicação: só horários e registro de tomadas ou também receitas médicas e estoque? | VIS-PQ-12 | VIS-FASE-4 | Baixa |
 | PQ-013 | Plano de estudo: filhos em idade escolar, adultos ou ambos? | VIS-PQ-13 | VIS-FASE-5 | Baixa |
-| PQ-014 | Lembrete é módulo próprio ou recurso comum a todos os módulos? Proposta em PQ-1252 | VIS-PQ-16 | VIS-FASE-3 | Baixa |
+| PQ-014 | **[respondida — Recurso comum, com serviço próprio de notificações (PQ-1252, TAR-P-13, DEC-1248). Decidido em 2026-12-24 pelo responsável.]** Lembrete é módulo próprio ou recurso comum a todos os módulos? | VIS-PQ-16 | VIS-FASE-3 | Baixa |
 | PQ-015 | Novos módulos (calendário, tarefas, finanças) viram novos serviços ou cabem nos existentes? (proposta: um serviço por módulo de `01`) | ARQ-C/servicos-cqrs #1 | VIS-FASE-3 | Baixa |
 | PQ-016 | Nome do papel na interface: "Administrador" ou outro ("Organizador")? | VIS-PQ-15 | VIS-FASE-0 | Baixa |
 | PQ-017 | Volume-alvo em 12 e 24 meses (famílias, usuários ativos) | RNF-S/escalabilidade #1 | VIS-FASE-0 | Média |

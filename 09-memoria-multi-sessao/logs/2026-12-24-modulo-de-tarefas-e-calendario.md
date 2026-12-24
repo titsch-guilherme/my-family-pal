@@ -14,5 +14,7 @@ status: ativo
 - As ferramentas de auditoria, specs e validação passaram a conhecer as abreviações `tar` (`servico-tarefas-e-calendario`) e `notif` (`servico-notificacoes`).
 - As capturas de referência não entraram no repositório: mostram contas e agendas reais.
 - **Protótipos (DEC-1249):** 11 telas com 174 estados, 3 componentes e 5 fluxos em `2-em-revisao`, gerados por `05-design/_ferramentas/gerar_prototipos_tarefas.py`. A auditoria do protótipo passou sem bloqueio nos quatro tamanhos; os textos ainda não estão no catálogo. Índice em [`telas/tarefas-e-calendario.md`](../../05-design/telas/tarefas-e-calendario.md). Rodada r04 para o responsável.
+- **Pendências da revisão da PR 476:** glossário, roadmap, PQ-005, PQ-014, índices e catálogo atualizados com o que a r03 decidiu. O README do módulo e os ADR-0086 a ADR-0090 ficaram com "proposto" no corpo de propósito: trocar o texto invalida a aprovação (conferido com `reabrir`). O README muda na próxima rodada que o reabrir.
+- **A decidir nos schemas:** se desmarcar ou desfazer o pulo antes da hora reagenda o lembrete (`RN-TAR-LEMBRETE-005`).
 - **Falta:** aprovação dos protótipos; textos no catálogo; schemas; destinos na navegação (00) e widget no Início (07).
 - Faixa desta thread: 1240 a 1259 para DEC, DIV e PQ.
