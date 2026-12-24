@@ -7,7 +7,7 @@ rf: RF-TAR-MODELO-002
 componente: app-android
 deriva_de: [01-requisitos-funcionais/08-tarefas-e-calendario/capacidades/caixa-de-tarefas/historias-de-usuario, 10-revisoes-de-requisitos/08-tarefas-e-calendario]
 afeta: [app-android]
-base: 4cb4491725afe0f3
+base: 980608d6c6bc0c56
 atualizado: 2026-12-24
 ---
 
@@ -415,7 +415,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-TAR-MODELO-003` | `022d1e46c2ca798a` |
 | Contrato | `codigo/contratos/planner/commands/CreateChore.v1.json` | `fe64695f38cfbdfe` |
 | Contrato | `codigo/contratos/planner/commands/CreateRoutine.v1.json` | `34046f14258c223a` |
-| Contrato | `codigo/contratos/planner/queries/ListTaskTemplates.v1.json` | `96a05ca7d14a85fc` |
+| Contrato | `codigo/contratos/planner/queries/ListTaskTemplates.v1.json` | `9ff583dbcf6cc878` |
 | Tela | `tarefas-e-calendario/CaixaTarefas` | `c34cd9342513e640` |
 | Tela | `tarefas-e-calendario/FormularioTarefa` | `d990e1dfafaff174` |
 | Componente | `ActionDock` | `d67f7589857e9fd0` |
@@ -447,3 +447,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-24 | criada | gerada a partir do RF aprovado |
+| 2026-12-24 | base alterada | Contrato `codigo/contratos/planner/queries/ListTaskTemplates.v1.json` (96a05ca7→9ff583db) |

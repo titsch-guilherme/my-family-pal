@@ -7,7 +7,7 @@ rf: RF-TAR-MODELO-002
 componente: servico-tarefas-e-calendario
 deriva_de: [01-requisitos-funcionais/08-tarefas-e-calendario/capacidades/caixa-de-tarefas/historias-de-usuario, 10-revisoes-de-requisitos/08-tarefas-e-calendario]
 afeta: [servico-tarefas-e-calendario]
-base: 35cbb58e5328c2f1
+base: 0871547824e09b68
 atualizado: 2026-12-24
 ---
 
@@ -87,7 +87,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-TAR-MODELO-003` | `022d1e46c2ca798a` |
 | Contrato | `codigo/contratos/planner/commands/CreateChore.v1.json` | `fe64695f38cfbdfe` |
 | Contrato | `codigo/contratos/planner/commands/CreateRoutine.v1.json` | `34046f14258c223a` |
-| Contrato | `codigo/contratos/planner/queries/ListTaskTemplates.v1.json` | `96a05ca7d14a85fc` |
+| Contrato | `codigo/contratos/planner/queries/ListTaskTemplates.v1.json` | `9ff583dbcf6cc878` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -102,3 +102,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 |---|---|---|
 | 2026-12-24 | criada | gerada a partir do RF aprovado |
 | 2026-12-24 | status a fazer → em implementação | Escrever o módulo de tarefas e calendário da família |
+| 2026-12-24 | base alterada; status em implementação → a atualizar | Contrato `codigo/contratos/planner/queries/ListTaskTemplates.v1.json` (96a05ca7→9ff583db) |
