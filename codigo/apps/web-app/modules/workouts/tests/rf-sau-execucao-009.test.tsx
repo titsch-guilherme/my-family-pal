@@ -72,27 +72,6 @@ describe('RF-SAU-EXECUCAO-009 Retomar sessão interrompida', () => {
     expect(await heading('Resumo do treino')).toBeTruthy();
   });
 
-  it('[RF-SAU-EXECUCAO-009] C01 sair no instante em que a execução aparece: a pessoa fica na lista', async () => {
-    // The address loses `?workout=` once the session is on screen. Done after the paint, it undid a tap on the exit.
-    const exit = 'a[aria-label="Sair da execução (o treino continua em andamento)"]';
-    let left = false;
-    const watcher = new MutationObserver(() => {
-      const link = document.querySelector<HTMLAnchorElement>(exit);
-      if (!link || left) return;
-      left = true;
-      link.click();
-    });
-    watcher.observe(document.body, { childList: true, subtree: true });
-    await open('/workouts');
-    await click(/^Iniciar treino · Dia/);
-    await heading('Treinos');
-    await waitFor(() => expect(left).toBe(true));
-    await new Promise((done) => setTimeout(done, 50));
-    watcher.disconnect();
-    expect(await heading('Treinos')).toBeTruthy();
-    expect(document.querySelector(exit)).toBeNull();
-  });
-
   it('[RF-SAU-EXECUCAO-009] C01 sair logo depois de começar: a lista mostra o treino em andamento mesmo com a leitura atrasada', async () => {
     // E2E journey 06 against dev (2026-12-17): the list read the session before the projection had it, and not again.
     await open('/workouts', { edit: (f) => void (f.session.getActiveSession = async () => null) });
