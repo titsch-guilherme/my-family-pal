@@ -508,6 +508,13 @@ onFlowComplete:
     file: ../../subflows/ir-para-refeicao-do-diario.yaml
     env:
       REFEICAO: "Café da manhã"
+# O registro novo entra na lista e empurra os botões: o toque espera por ele.
+- extendedWaitUntil:
+    visible:
+      text: "Yogurt, plain, nonfat.*"
+      below: "Café da manhã"
+    timeout: 15000
+- waitForAnimationToEnd
 - tapOn:
     text: "Copiar de outro dia"
     below: "Café da manhã"

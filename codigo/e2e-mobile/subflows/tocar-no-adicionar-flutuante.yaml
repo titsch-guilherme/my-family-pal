@@ -1,19 +1,7 @@
 appId: ${APP_ID}
 name: "tocar no botão flutuante Adicionar do diário"
 ---
-# Cada refeição também tem um Adicionar. No Android o flutuante é o último da tela; no iPhone, o que fica à direita de
-# "Copiar de outro dia".
-- runFlow:
-    when:
-      platform: Android
-    commands:
-      - tapOn:
-          text: "Adicionar"
-          index: -1
-- runFlow:
-    when:
-      platform: iOS
-    commands:
-      - tapOn:
-          text: "Adicionar"
-          rightOf: "Copiar de outro dia"
+# Cada refeição também tem um Adicionar, sempre à esquerda de "Copiar de outro dia"; o flutuante fica à direita.
+- tapOn:
+    text: "Adicionar"
+    rightOf: "Copiar de outro dia"
