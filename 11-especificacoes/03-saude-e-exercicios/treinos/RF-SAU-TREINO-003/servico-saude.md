@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-SAU-TREINO-003-servico-saude
-status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-SAU-TREINO-003
 componente: servico-saude
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/treinos/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [servico-saude]
-base: 8f2d817e2bd1d116
-atualizado: 2026-12-23
+base: 5e69b5d73ef76551
+atualizado: 2026-12-24
 ---
 
 # RF-SAU-TREINO-003 · servico-saude — Criar treino
@@ -50,7 +50,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 | Regra | Texto |
 |---|---|
 | `RN-SAU-TREINO-001` | Um **treino** pertence a **um membro**. Tem nome (1 a 60 caracteres, obrigatório; ex.: "Treino A — Peito e tríceps"), duração estimada em minutos (opcional, 1 a 300) e uma lista ordenada de exercícios (1 a 50). |
-| `RN-SAU-TREINO-003` | Um **exercício do treino** aponta para um exercício da **biblioteca** (base ou personalizado da família, `RN-SAU-EXERCICIO-001`) e tem séries (1 a 20), cada uma com alvo de **repetições (1 a 200) ou duração** (em segundos, 1 a 7200), conforme o tipo de registro do exercício (`RN-SAU-EXERCICIO-002`), e carga opcional em kg como valor interno (0 a 999, uma casa decimal), exibida na unidade configurada no app (PQ-147). Em exercício de par de halteres, a carga é **por halter** (`SAU-P-19`). Revisto em 2026-12-09: o nome livre deu lugar à biblioteca; quem não acha o exercício cria um personalizado em um passo. |
+| `RN-SAU-TREINO-003` | Um **exercício do treino** aponta para um exercício da **biblioteca** (base ou personalizado da família, `RN-SAU-EXERCICIO-001`) e tem séries (1 a 20), cada uma com alvo de **repetições (1 a 200) ou duração** (em segundos, 1 a 21600, ou seja, 6 h; até 2026-12-24 eram 7200), conforme o tipo de registro do exercício (`RN-SAU-EXERCICIO-002`), e carga opcional em kg como valor interno (0 a 999, uma casa decimal), exibida na unidade configurada no app (PQ-147). Em exercício de par de halteres, a carga é **por halter** (`SAU-P-19`). Revisto em 2026-12-09: o nome livre deu lugar à biblioteca; quem não acha o exercício cria um personalizado em um passo. |
 | `RN-SAU-TREINO-004` | Um treino precisa de ao menos um exercício para ser salvo. Nomes de treino podem repetir. |
 | `RN-SAU-TREINO-017` | **Treino novo entra no plano de treino** (decidido em 2026-12-15, TRE-06 e TRE-07): a folha "Novo treino" pede o nome antes dos exercícios (padrão: a próxima letra livre, "Treino D") e, com plano ativo, o lugar no plano. No plano por estrutura, o treino entra no fim do ciclo; no semanal, no dia escolhido na folha (padrão: o primeiro dia de folga a partir de hoje; um dia com treino troca o treino daquele dia, e o anterior vira livre). Marcar "Treino livre" deixa o treino fora do plano. Sem plano ativo, o treino é livre. O mesmo fluxo vale para "Novo treino", "Adicionar treino" no plano e a criação do plano de treino. O treino só é gravado com o primeiro exercício (`RN-SAU-TREINO-004`). |
 
@@ -81,7 +81,7 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 - **Níveis:** unidade (domínio e handlers) e integração (Fastify `inject`, adaptadores) em `tests/` de cada lado; contrato (payload validado pelo JSON Schema). Onde roda: CI ci-servicos-cqrs ([estratégia de testes](../../../../06-qualidade/estrategia-de-testes/README.md)).
 - **Camadas:** a coluna Camada vem da tabela **Casos de teste** do RF, aprovada na revisão. Cada caso precisa de um teste nessa camada (no registro, a coluna `Nível` começa pelo nome da camada), e a auditoria de desenvolvimento confere.
 - **Verificar antes do PR:** `pnpm typecheck && pnpm test && pnpm build` em `command-side` e `query-side` ([comandos de verificação](../../../../07-devops/README.md#comandos-de-verificação-o-mesmo-que-o-ci-roda)).
-- **Registro de validação:** [RF-SAU-TREINO-003.md](../../../../06-qualidade/validacoes/03-saude-e-exercicios/treinos/RF-SAU-TREINO-003.md). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-SAU-TREINO-003 --componentes sau,and,ios,web`. Cada componente preenche as próprias linhas (`Componente` = `sau`), acrescenta a execução e, no fim, `revalidar` e `indice 03-saude-e-exercicios --matriz` (`/validar-requisito`).
+- **Registro de validação:** [RF-SAU-TREINO-003.md](../../../../06-qualidade/validacoes/03-saude-e-exercicios/treinos/RF-SAU-TREINO-003.md). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-SAU-TREINO-003 --componentes sau,and,ios,web`. Cada componente preenche as próprias linhas (`Componente` = `sau`), acrescenta a execução e, no fim, `revalidar` (`/validar-requisito`).
 - **Definition of Done:** [template de PR do componente](../../../../.github/PULL_REQUEST_TEMPLATE/servicos-cqrs.md); marque esta spec como `implementada` com `especificacao.py status`.
 
 ## 7. Base desta spec
@@ -101,7 +101,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Treino sem exercícios` | `ddccb995137a7e29` |
 | Cenário | `Treino válido` | `06bf199185f64b8a` |
 | RN | `RN-SAU-TREINO-001` | `e685180e084c1b63` |
-| RN | `RN-SAU-TREINO-003` | `10c61064eee30d13` |
+| RN | `RN-SAU-TREINO-003` | `46570656b9876072` |
 | RN | `RN-SAU-TREINO-004` | `3ad99b820b294a25` |
 | RN | `RN-SAU-TREINO-017` | `dd109eaf1382e1d0` |
 | Contrato | `codigo/contratos/health/commands/CreateWorkout.v1.json` | `9394534f59a8ff8b` |
@@ -124,3 +124,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-16 | base alterada; status implementada → a atualizar | Contrato `codigo/contratos/health/commands/CreateWorkout.v1.json` (defd01bc→041a970c) |
 | 2026-12-19 | base alterada | Cenário `Dia da semana no plano semanal` (novo); Cenário `Entra no plano por padrão (decidido em 2026-12-15, TRE-06)` (novo); Cenário `Nome antes dos exercícios (pedido de 2026-12-15, TRE-07)` (novo); Cenário `Sem plano de treino ativo` (novo); Cenário `Treino livre` (novo); RF `RF-SAU-TREINO-003` (47d618f0→83b870e3); RN `RN-SAU-TREINO-017` (novo) |
 | 2026-12-23 | base alterada; status implementada → a atualizar | Contrato `codigo/contratos/health/commands/CreateWorkout.v1.json` (041a970c→9394534f) |
+| 2026-12-24 | base alterada; status implementada → a atualizar | RN `RN-SAU-TREINO-003` (10c61064→46570656) |

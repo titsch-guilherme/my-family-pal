@@ -7,6 +7,7 @@ export type {
   QueryParams,
   QueryParamValue,
   RequestIdGenerator,
+  StreamingHttpClient,
 } from './http-client.ts';
 export { createFetchHttpClient, buildUrl, type FetchHttpClientOptions } from './fetch-http-client.ts';
 export { HttpError, isHttpError, isProblemDetails, type HttpErrorKind, type HttpErrorInit } from './http-error.ts';
