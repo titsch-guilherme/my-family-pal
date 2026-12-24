@@ -67,7 +67,7 @@ const setup = async () => {
 const hiddenFor = (memberId: string) => ({ hidden: true, reveal: { command: 'CMD-AdminRevealSensitiveData', memberId } });
 
 describe('member data of the nutrition module', () => {
-  it('[RF-BKO-VISAO-004] C01 shows the menu of the week with its state, the recipes and the foods of the family', async () => {
+  it('[RF-BKO-VISAO-004] [RF-BKO-API-002] C01 shows the menu of the week with its state, the recipes and the foods of the family', async () => {
     const { ask, trail } = await setup();
     const { status, body, values } = await ask();
     expect(status).toBe(200);
@@ -80,7 +80,7 @@ describe('member data of the nutrition module', () => {
     expect(trail.records).toMatchObject([{ operation: 'AdminGetMemberData', target: { type: 'member', id: MEMBERS.marina }, familyId: FAMILY, reason: REASON, result: 'done' }]);
   });
 
-  it('[RF-BKO-VISAO-004] C02 hides the targets, the restrictions and the diary, and says how to reveal them', async () => {
+  it('[RF-BKO-VISAO-004] [RF-BKO-API-002] C02 C03 hides the targets, the restrictions and the diary, and says how to reveal them', async () => {
     const { ask, logs } = await setup();
     const { body, values } = await ask();
     for (const key of ['macroTargets', 'dietaryRestrictions', 'foodDiaryToday']) expect(values[key]).toEqual(hiddenFor(MEMBERS.marina));
@@ -94,7 +94,7 @@ describe('member data of the nutrition module', () => {
     expect(JSON.stringify((await ask()).body)).not.toMatch(/conversation|assistant|message/i);
   });
 
-  it('[RF-BKO-VISAO-005] C01 opens the data of that member to that operator only', async () => {
+  it('[RF-BKO-VISAO-005] [RF-BKO-API-002] C01 C04 opens the data of that member to that operator only', async () => {
     const { ask, reveal } = await setup();
     expect(await reveal('bia')).toBe('applied');
     const { values, body } = await ask();

@@ -79,7 +79,7 @@ describe('member data of the health module', () => {
     expect(JSON.stringify((await ask()).body)).not.toMatch(/conversation|assistant|message/i);
   });
 
-  it('[RF-BKO-VISAO-005] C01 opens the data of that member to that operator only', async () => {
+  it('[RF-BKO-VISAO-005] [RF-BKO-API-002] C01 opens the data of that member to that operator only', async () => {
     const { ask, reveal } = await setup();
     expect(await reveal('bia')).toBe('applied');
     expect((await ask()).values).toEqual({
