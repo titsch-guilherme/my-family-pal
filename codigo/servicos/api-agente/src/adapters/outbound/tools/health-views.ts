@@ -128,9 +128,9 @@ export const exerciseGuide: BuildView<Exercise> = ({ result }, { locale }) => {
 
 const TREND_DAYS = 30;
 
-const shownUnit = (unit: string, isPerformance: boolean, units: Units): string => {
-  if (unit === 'kg') return isPerformance ? units.trainingLoad : units.bodyWeight;
-  return unit === 'cm' && !isPerformance ? units.bodyMeasures : unit;
+const shownUnit = (unit: string, units: Units): string => {
+  if (unit === 'kg') return units.bodyWeight;
+  return unit === 'cm' ? units.bodyMeasures : unit;
 };
 
 /** "−1,6 kg", "+0,4 kg", "0 kg". */
@@ -144,15 +144,16 @@ export const measureTrend: BuildView<Progress> = async ({ result, params }, cont
   if ((from && from > since) || (to && to < today)) return undefined;
   const entries = result.items.filter(({ date }) => date <= today).toSorted((a, b) => a.date.localeCompare(b.date) || a.createdAt.localeCompare(b.createdAt));
   const last = entries.at(-1);
-  if (!last || new Set(entries.map(({ measureId, performanceName }) => measureId ?? performanceName)).size > 1) return undefined;
+  if (!last || new Set(entries.map(({ measureId, performanceName, unit }) => measureId ?? `${performanceName} ${unit}`)).size > 1) return undefined;
 
-  const units = await unitsOf(read, locale);
-  const unit = shownUnit(last.measureId ? (MEASURES[last.measureId]?.unit ?? last.unit) : last.unit, !last.measureId, units);
+  // The unit of a performance is free text, even "lb": what was written stays (RN-SAU-PROGRESSO-012).
+  const unit = last.measureId ? shownUnit(MEASURES[last.measureId]?.unit ?? last.unit, await unitsOf(read, locale)) : last.unit;
+  const amount = (value: number): number => (last.measureId ? shownIn(value, unit) : rounded(value));
   // The last one of each day.
   const series = [...new Map(entries.filter(({ date }) => date >= since).map(({ date, value }) => [date, { date, value }])).values()];
   const [first] = series;
   const hasTrend = first !== undefined && series.length > 1;
-  const latest = shownIn(last.value, unit);
+  const latest = amount(last.value);
   const memberId = String(params.memberId);
   const card: ViewCard = {
     type: 'view_card',
@@ -162,7 +163,7 @@ export const measureTrend: BuildView<Progress> = async ({ result, params }, cont
     stats: [
       { labelKey: 'assistant.view.stat.latest', value: withUnit(latest, unit, locale) },
       // Of the values as they are shown, so that the numbers add up.
-      ...(hasTrend ? [{ labelKey: 'assistant.view.stat.change', value: changeLabel(rounded(latest - shownIn(first.value, unit)), unit, locale) }] : []),
+      ...(hasTrend ? [{ labelKey: 'assistant.view.stat.change', value: changeLabel(rounded(latest - amount(first.value)), unit, locale) }] : []),
     ],
     ...(hasTrend ? { series } : {}),
     link: { destination: 'health.progress', entityId: memberId },

@@ -201,6 +201,19 @@ describe('cards of data, with the real services', () => {
     expect(await shown(world, 'get_progress_history', { ...args, to: '2026-11-30' })).toBeUndefined();
   });
 
+  it('keeps the unit that was written for a performance', async () => {
+    const world = await makeWorld(new ScriptedModel());
+    const { guilhermeId } = world.family;
+    for (const [performanceName, unit] of [['Supino', 'kg'], ['Bench', 'lb']] as const) {
+      for (const [value, date] of [[80, '2026-12-01'], [100, TODAY]] as const) await world.onScreen(PEOPLE.guilherme, 'health', 'RecordProgress', { memberId: guilhermeId, performanceName, unit, value, date });
+      const card = await shown(world, 'get_progress_history', { memberId: guilhermeId, performanceName }, { locale: 'en-US' });
+      expect(card).toMatchObject({ title: performanceName, stats: [{ value: `100 ${unit}` }, { value: `+20 ${unit}` }] });
+    }
+    // The same name in two units is not one series.
+    await world.onScreen(PEOPLE.guilherme, 'health', 'RecordProgress', { memberId: guilhermeId, performanceName: 'Bench', unit: 'kg', value: 50, date: TODAY });
+    expect(await shown(world, 'get_progress_history', { memberId: guilhermeId, performanceName: 'Bench' })).toBeUndefined();
+  });
+
   it('answers in text what has no card, and when the card could not be read', async () => {
     const world = await makeWorld(new ScriptedModel());
     const { guilhermeId } = world.family;
