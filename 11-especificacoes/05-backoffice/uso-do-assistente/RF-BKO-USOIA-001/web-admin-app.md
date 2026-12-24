@@ -7,7 +7,7 @@ rf: RF-BKO-USOIA-001
 componente: web-admin-app
 deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/uso-do-assistente/historias-de-usuario, 10-revisoes-de-requisitos/05-backoffice]
 afeta: [web-admin-app]
-base: 585087cdd7cd2c66
+base: a88d7bca3ac480bb
 atualizado: 2026-12-24
 ---
 
@@ -167,7 +167,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Tela de parâmetros` | `93989c26773a5c3c` |
 | RN | `RN-BKO-USOIA-001` | `b36b5a34cf4063fd` |
 | Contrato | `codigo/contratos/agent/admin/queries/AdminGetAssistantUsageSettings.v1.json` | `b0b803ca5d7ad8b6` |
-| Tela | `backoffice/UsoDoAssistente` | `f7a03c02ce994bed` |
+| Tela | `backoffice/UsoDoAssistente` | `278cf7be323029c7` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
@@ -197,3 +197,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-24 | status a fazer → implementada |  |
 | 2026-12-24 | status implementada → em implementação |  |
 | 2026-12-24 | base alterada; status em implementação → a atualizar | Contrato `codigo/contratos/agent/admin/queries/AdminGetAssistantUsageSettings.v1.json` (a8b3f039→b0b803ca); Fluxo `backoffice/03-calibrar-assistente` (63e21bbd→ae4d284c); Tela `backoffice/UsoDoAssistente` (d5494f47→f7a03c02) |
+| 2026-12-24 | base alterada | Tela `backoffice/UsoDoAssistente` (f7a03c02→278cf7be) |

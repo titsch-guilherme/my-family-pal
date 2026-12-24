@@ -7,7 +7,7 @@ rf: RF-BKO-MCPMEM-003
 componente: web-admin-app
 deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/acesso-mcp-de-membros/historias-de-usuario, 10-revisoes-de-requisitos/05-backoffice]
 afeta: [web-admin-app]
-base: 57cf3669cdb8e296
+base: f2bfafaabf05ed02
 atualizado: 2026-12-24
 ---
 
@@ -170,7 +170,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-BKO-MCPMEM-002` | `6484b3c81c2ec67b` |
 | RN | `RN-BKO-MCPMEM-005` | `c82a874f6f2a3b18` |
 | Contrato | `codigo/contratos/family/admin/queries/AdminListMemberMcpAccess.v1.json` | `62f8dcd93b9f9bbc` |
-| Tela | `backoffice/UsoDoAssistente` | `f7a03c02ce994bed` |
+| Tela | `backoffice/UsoDoAssistente` | `278cf7be323029c7` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
@@ -196,3 +196,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 |---|---|---|
 | 2026-12-23 | criada | gerada a partir do RF aprovado |
 | 2026-12-24 | base alterada | Tela `backoffice/UsoDoAssistente` (d5494f47→f7a03c02) |
+| 2026-12-24 | base alterada | Tela `backoffice/UsoDoAssistente` (f7a03c02→278cf7be) |
