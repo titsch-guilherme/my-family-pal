@@ -17,44 +17,44 @@ Formato e regras: [`06-qualidade/validacoes`](../../README.md).
 
 Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que esta validação cobre e a execução que o validou. `—` = ainda não validado. Se um artefato muda, o registro fica **a revalidar** (ver [Revisitar após mudança](../../README.md#revisitar-a-validação-quando-algo-muda)).
 
-| Tipo | Artefato | Hash | Validado por | Falta revalidar |
-|---|---|---|---|---|
-| RF | `RF-SAU-EXECUCAO-007` | `85c4fae4b1c66f0e` | E2 | — |
-| Cenário | `Resumo` | `9b56a52b92e8b242` | E17 | — |
-| Cenário | `Recordes em destaque` | `f3cdc0b02f1cf2f9` | E2 | — |
-| Cenário | `Séries não feitas` | `75be57b1a2ea8e07` | E17 | — |
-| Cenário | `Volume com halteres` | `4675e39aa8505b2a` | E2 | — |
-| Cenário | `Ir ao resumo e voltar` | `748cc12581f7577b` | E17 | — |
-| Cenário | `Corrigir uma série no resumo` | `902c0c3544ca7f96` | E17 | — |
-| RN | `RN-SAU-EXECUCAO-007` | `0e2a457d6dae9b1e` | E2 | — |
-| RN | `RN-SAU-EXECUCAO-008` | `03684589299e1f45` | E17 | — |
-| Contrato | `codigo/contratos/health/commands/FinishWorkoutSession.v1.json` | `79375315d1e0410d` | E20 | and, ios |
-| Contrato | `codigo/contratos/health/queries/GetWorkoutSessionSummary.v1.json` | `e5541856b7bddb11` | E20 | and, ios |
-| Contrato | `codigo/contratos/health/queries/ListPersonalRecords.v1.json` | `d93e8e249e338abd` | E18 | — |
-| Contrato | `codigo/contratos/health/events/WorkoutSessionCompleted.v1.json` | `c84a0edbc907edb6` | E2 | — |
-| Tela | `saude-e-exercicios/ExecucaoTreino` | `ab4aadcddc9dd541` | E20 | and, ios |
-| Tela | `saude-e-exercicios/ResumoTreino` | `caf2074fbc05d718` | E18 | — |
-| Componente | `ActionDock` | `d67f7589857e9fd0` | E14 | — |
-| Componente | `Banner` | `ccded58ba9b878c6` | E2 | — |
-| Componente | `Button` | `14619664fcc3d575` | E2 | — |
-| Componente | `Card` | `45548f5420e11dbb` | E18 | — |
-| Componente | `Checkbox` | `ea5728feccf3b51b` | E2 | — |
-| Componente | `Chip` | `7b4bc821aeb40fc0` | E18 | — |
-| Componente | `EmptyState` | `e81b481a75b072a7` | E14 | — |
-| Componente | `Field` | `d52ff7b13a7cc200` | E2 | — |
-| Componente | `IconButton` | `9f61e15a74322502` | E2 | — |
-| Componente | `ListItem` | `e28783b7588ad6d2` | E14 | — |
-| Componente | `MuscleMap` | `e811b723aa42df93` | E2 | — |
-| Componente | `NavigationRail` | `6018bfc482d1154d` | E14 | — |
-| Componente | `RestTimer` | `863e1849bde4e57a` | E14 | — |
-| Componente | `SetRow` | `7ca14cadeb36cf5c` | E14 | — |
-| Componente | `SetTimer` | `d827be00628b4d1f` | E20 | and, ios |
-| Componente | `Sheet` | `3bc0c698c67722db` | E14 | — |
-| Componente | `Snackbar` | `4043294fb5739ed8` | E20 | and, ios |
-| Componente | `StatGroup` | `cc5cce7564c42049` | E2 | — |
-| Componente | `StepProgress` | `31f512198ce7e7a4` | E14 | — |
-| Componente | `TopBar` | `b587f4f3dccd38b7` | E2 | — |
-| Fluxo | `saude-e-exercicios/02-fazer-treino-guiado` | `7c5fc2e98682dd63` | E14 | — |
+| Tipo | Artefato | Hash | Validado por |
+|---|---|---|---|
+| RF | `RF-SAU-EXECUCAO-007` | `85c4fae4b1c66f0e` | E2 |
+| Cenário | `Resumo` | `9b56a52b92e8b242` | E17 |
+| Cenário | `Recordes em destaque` | `f3cdc0b02f1cf2f9` | E2 |
+| Cenário | `Séries não feitas` | `75be57b1a2ea8e07` | E17 |
+| Cenário | `Volume com halteres` | `4675e39aa8505b2a` | E2 |
+| Cenário | `Ir ao resumo e voltar` | `748cc12581f7577b` | E17 |
+| Cenário | `Corrigir uma série no resumo` | `902c0c3544ca7f96` | E17 |
+| RN | `RN-SAU-EXECUCAO-007` | `0e2a457d6dae9b1e` | E2 |
+| RN | `RN-SAU-EXECUCAO-008` | `03684589299e1f45` | E17 |
+| Contrato | `codigo/contratos/health/commands/FinishWorkoutSession.v1.json` | `79375315d1e0410d` | E19 |
+| Contrato | `codigo/contratos/health/queries/GetWorkoutSessionSummary.v1.json` | `e5541856b7bddb11` | E19 |
+| Contrato | `codigo/contratos/health/queries/ListPersonalRecords.v1.json` | `d93e8e249e338abd` | E18 |
+| Contrato | `codigo/contratos/health/events/WorkoutSessionCompleted.v1.json` | `c84a0edbc907edb6` | E2 |
+| Tela | `saude-e-exercicios/ExecucaoTreino` | `ab4aadcddc9dd541` | E19 |
+| Tela | `saude-e-exercicios/ResumoTreino` | `caf2074fbc05d718` | E18 |
+| Componente | `ActionDock` | `d67f7589857e9fd0` | E14 |
+| Componente | `Banner` | `ccded58ba9b878c6` | E2 |
+| Componente | `Button` | `14619664fcc3d575` | E2 |
+| Componente | `Card` | `45548f5420e11dbb` | E18 |
+| Componente | `Checkbox` | `ea5728feccf3b51b` | E2 |
+| Componente | `Chip` | `7b4bc821aeb40fc0` | E18 |
+| Componente | `EmptyState` | `e81b481a75b072a7` | E14 |
+| Componente | `Field` | `d52ff7b13a7cc200` | E2 |
+| Componente | `IconButton` | `9f61e15a74322502` | E2 |
+| Componente | `ListItem` | `e28783b7588ad6d2` | E14 |
+| Componente | `MuscleMap` | `e811b723aa42df93` | E2 |
+| Componente | `NavigationRail` | `6018bfc482d1154d` | E14 |
+| Componente | `RestTimer` | `863e1849bde4e57a` | E14 |
+| Componente | `SetRow` | `7ca14cadeb36cf5c` | E14 |
+| Componente | `SetTimer` | `d827be00628b4d1f` | E19 |
+| Componente | `Sheet` | `3bc0c698c67722db` | E14 |
+| Componente | `Snackbar` | `4043294fb5739ed8` | E19 |
+| Componente | `StatGroup` | `cc5cce7564c42049` | E2 |
+| Componente | `StepProgress` | `31f512198ce7e7a4` | E14 |
+| Componente | `TopBar` | `b587f4f3dccd38b7` | E2 |
+| Fluxo | `saude-e-exercicios/02-fazer-treino-guiado` | `7c5fc2e98682dd63` | E14 |
 
 ## 1. Critérios de aceite → testes
 
@@ -148,6 +148,8 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V9 | 2026-12-20 | só ios: Contrato `codigo/contratos/health/queries/GetWorkoutSessionSummary.v1.json` falta em and, ios; Contrato `codigo/contratos/health/queries/ListPersonalRecords.v1.json` falta em and, ios; Tela `saude-e-exercicios/ExecucaoTreino` falta em and, ios; Tela `saude-e-exercicios/ResumoTreino` falta em and, ios; Componente `Card` falta em and; Componente `Chip` falta em and, ios | C01, C02, C03, C04, C05 | C06: corrigir série no resumo do iPhone adiado para o PR do resumo (DEC-655) | E15 |
 | V10 | 2026-12-23 | só and: Contrato `codigo/contratos/health/queries/GetWorkoutSessionSummary.v1.json` falta em and; Contrato `codigo/contratos/health/queries/ListPersonalRecords.v1.json` falta em and; Tela `saude-e-exercicios/ExecucaoTreino` falta em and; Tela `saude-e-exercicios/ResumoTreino` falta em and; Componente `Card` falta em and; Componente `Chip` falta em and | C01, C02, C03, C04, C05, C06 | — | E18 |
 | V11 | 2026-12-24 | só sau, web: Contrato `codigo/contratos/health/commands/FinishWorkoutSession.v1.json` 66b64dc0→79375315; Contrato `codigo/contratos/health/queries/GetWorkoutSessionSummary.v1.json` bcb39113→e5541856; Tela `saude-e-exercicios/ExecucaoTreino` 287139c1→ab4aadcd; Componente `SetTimer` novo; Componente `Snackbar` 40edabe7→4043294f | C01, C02, C03, C04, C05, C06 | — | E20 |
+| V12 | 2026-12-24 | só and: Contrato `codigo/contratos/health/commands/FinishWorkoutSession.v1.json` falta em and, ios; Contrato `codigo/contratos/health/queries/GetWorkoutSessionSummary.v1.json` falta em and, ios; Tela `saude-e-exercicios/ExecucaoTreino` falta em and, ios; Componente `SetTimer` falta em and, ios; Componente `Snackbar` falta em and, ios | — | C01: o cenário não mudou, e o código deste app também não, o contrato só ganha um campo opcional e um máximo maior, e o relógio da série entra com o PR da plataforma; C02: o cenário não mudou, e o código deste app também não, o contrato só ganha um campo opcional e um máximo maior, e o relógio da série entra com o PR da plataforma; C03: o cenário não mudou, e o código deste app também não, o contrato só ganha um campo opcional e um máximo maior, e o relógio da série entra com o PR da plataforma; C04: o cenário não mudou, e o código deste app também não, o contrato só ganha um campo opcional e um máximo maior, e o relógio da série entra com o PR da plataforma; C05: o cenário não mudou, e o código deste app também não, o contrato só ganha um campo opcional e um máximo maior, e o relógio da série entra com o PR da plataforma; C06: o cenário não mudou, e o código deste app também não, o contrato só ganha um campo opcional e um máximo maior, e o relógio da série entra com o PR da plataforma | E18 |
+| V13 | 2026-12-24 | só ios: Contrato `codigo/contratos/health/commands/FinishWorkoutSession.v1.json` falta em ios; Contrato `codigo/contratos/health/queries/GetWorkoutSessionSummary.v1.json` falta em ios; Tela `saude-e-exercicios/ExecucaoTreino` falta em ios; Componente `SetTimer` falta em ios; Componente `Snackbar` falta em ios | — | C01: o cenário não mudou, e o código deste app também não, o contrato só ganha um campo opcional e um máximo maior, e o relógio da série entra com o PR da plataforma; C02: o cenário não mudou, e o código deste app também não, o contrato só ganha um campo opcional e um máximo maior, e o relógio da série entra com o PR da plataforma; C03: o cenário não mudou, e o código deste app também não, o contrato só ganha um campo opcional e um máximo maior, e o relógio da série entra com o PR da plataforma; C04: o cenário não mudou, e o código deste app também não, o contrato só ganha um campo opcional e um máximo maior, e o relógio da série entra com o PR da plataforma; C05: o cenário não mudou, e o código deste app também não, o contrato só ganha um campo opcional e um máximo maior, e o relógio da série entra com o PR da plataforma; C06: o cenário não mudou, e o código deste app também não, o contrato só ganha um campo opcional e um máximo maior, e o relógio da série entra com o PR da plataforma | E19 |
 
 ## 5. Critérios retirados
 

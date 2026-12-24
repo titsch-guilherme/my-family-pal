@@ -17,34 +17,34 @@ Formato e regras: [`06-qualidade/validacoes`](../../README.md).
 
 Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que esta validação cobre e a execução que o validou. `—` = ainda não validado. Se um artefato muda, o registro fica **a revalidar** (ver [Revisitar após mudança](../../README.md#revisitar-a-validação-quando-algo-muda)).
 
-| Tipo | Artefato | Hash | Validado por | Falta revalidar |
-|---|---|---|---|---|
-| RF | `RF-SAU-EXERCICIO-002` | `0c0136a57d87b05f` | E13 | and, ios |
-| Cenário | `Detalhe de um exercício base` | `0530697ad14ed288` | E2 | — |
-| Cenário | `Atalho para o histórico` | `8702600e53e8ef90` | E2 | — |
-| Cenário | `Como o tempo é contado (proposta, 2026-12-24)` | `efeb151cc1b58cf2` | E13 | and, ios |
-| RN | `RN-SAU-EXERCICIO-001` | `ff14aa9fd5757a97` | E2 | — |
-| RN | `RN-SAU-EXERCICIO-002` | `9395e459b6e348e3` | E13 | and, ios |
-| RN | `RN-SAU-EXERCICIO-010` | `5bde15160549fcab` | E13 | and, ios |
-| Contrato | `codigo/contratos/health/queries/GetExercise.v1.json` | `13623855f3ae3627` | E13 | and, ios |
-| Tela | `saude-e-exercicios/BibliotecaExercicios` | `74642d7f8267e7ab` | E13 | and, ios |
-| Componente | `ActionDock` | `d67f7589857e9fd0` | E12 | — |
-| Componente | `Badge` | `ee6d5a9ea892e214` | E2 | — |
-| Componente | `Banner` | `ccded58ba9b878c6` | E2 | — |
-| Componente | `Button` | `14619664fcc3d575` | E2 | — |
-| Componente | `Card` | `45548f5420e11dbb` | E12 | — |
-| Componente | `Checkbox` | `ea5728feccf3b51b` | E12 | — |
-| Componente | `Chip` | `7b4bc821aeb40fc0` | E13 | and, ios |
-| Componente | `EmptyState` | `e81b481a75b072a7` | E2 | — |
-| Componente | `Field` | `d52ff7b13a7cc200` | E2 | — |
-| Componente | `IconButton` | `9f61e15a74322502` | E2 | — |
-| Componente | `ListItem` | `e28783b7588ad6d2` | E2 | — |
-| Componente | `MuscleMap` | `e811b723aa42df93` | E2 | — |
-| Componente | `NavigationRail` | `6018bfc482d1154d` | E12 | — |
-| Componente | `SegmentedControl` | `7abe6fd2d73d2460` | E2 | — |
-| Componente | `Sheet` | `3bc0c698c67722db` | E13 | and, ios |
-| Componente | `TopBar` | `b587f4f3dccd38b7` | E2 | — |
-| Fluxo | `saude-e-exercicios/01-montar-plano` | `4255142c4160cce7` | E2 | — |
+| Tipo | Artefato | Hash | Validado por |
+|---|---|---|---|
+| RF | `RF-SAU-EXERCICIO-002` | `0c0136a57d87b05f` | E12 |
+| Cenário | `Detalhe de um exercício base` | `0530697ad14ed288` | E2 |
+| Cenário | `Atalho para o histórico` | `8702600e53e8ef90` | E2 |
+| Cenário | `Como o tempo é contado (proposta, 2026-12-24)` | `efeb151cc1b58cf2` | E12 |
+| RN | `RN-SAU-EXERCICIO-001` | `ff14aa9fd5757a97` | E2 |
+| RN | `RN-SAU-EXERCICIO-002` | `9395e459b6e348e3` | E12 |
+| RN | `RN-SAU-EXERCICIO-010` | `5bde15160549fcab` | E12 |
+| Contrato | `codigo/contratos/health/queries/GetExercise.v1.json` | `13623855f3ae3627` | E12 |
+| Tela | `saude-e-exercicios/BibliotecaExercicios` | `74642d7f8267e7ab` | E12 |
+| Componente | `ActionDock` | `d67f7589857e9fd0` | E12 |
+| Componente | `Badge` | `ee6d5a9ea892e214` | E2 |
+| Componente | `Banner` | `ccded58ba9b878c6` | E2 |
+| Componente | `Button` | `14619664fcc3d575` | E2 |
+| Componente | `Card` | `45548f5420e11dbb` | E12 |
+| Componente | `Checkbox` | `ea5728feccf3b51b` | E12 |
+| Componente | `Chip` | `7b4bc821aeb40fc0` | E12 |
+| Componente | `EmptyState` | `e81b481a75b072a7` | E2 |
+| Componente | `Field` | `d52ff7b13a7cc200` | E2 |
+| Componente | `IconButton` | `9f61e15a74322502` | E2 |
+| Componente | `ListItem` | `e28783b7588ad6d2` | E2 |
+| Componente | `MuscleMap` | `e811b723aa42df93` | E2 |
+| Componente | `NavigationRail` | `6018bfc482d1154d` | E12 |
+| Componente | `SegmentedControl` | `7abe6fd2d73d2460` | E2 |
+| Componente | `Sheet` | `3bc0c698c67722db` | E12 |
+| Componente | `TopBar` | `b587f4f3dccd38b7` | E2 |
+| Fluxo | `saude-e-exercicios/01-montar-plano` | `4255142c4160cce7` | E2 |
 
 ## 1. Critérios de aceite → testes
 
@@ -110,6 +110,8 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V8 | 2026-12-17 | só and: Tela `saude-e-exercicios/BibliotecaExercicios` falta em and, ios; Componente `ActionDock` falta em and, ios; Componente `Checkbox` falta em and, ios; Componente `NavigationRail` falta em and, ios | C01, C02 | — | E10 |
 | V9 | 2026-12-18 | só and, ios, sau, web: RN `RN-SAU-EXERCICIO-002` a800938f→c626d49c; Tela `saude-e-exercicios/BibliotecaExercicios` 6186bb39→e447aa18; Componente `ActionDock` falta em ios; Componente `Card` b0220584→45548f54; Componente `Checkbox` falta em ios; Componente `NavigationRail` falta em ios | C01, C02 | — | E12 |
 | V10 | 2026-12-24 | só sau, web: RF `RF-SAU-EXERCICIO-002` 3cf121e3→0c0136a5; Cenário `Como o tempo é contado (proposta, 2026-12-24)` novo; RN `RN-SAU-EXERCICIO-002` c626d49c→9395e459; RN `RN-SAU-EXERCICIO-010` novo; Contrato `codigo/contratos/health/queries/GetExercise.v1.json` 62013224→13623855; Tela `saude-e-exercicios/BibliotecaExercicios` e447aa18→74642d7f; Componente `Chip` e8dd6477→7b4bc821; Componente `Sheet` novo | C01, C02, C03 | — | E13 |
+| V11 | 2026-12-24 | só and: RF `RF-SAU-EXERCICIO-002` falta em and, ios; Cenário `Como o tempo é contado (proposta, 2026-12-24)` falta em and, ios; RN `RN-SAU-EXERCICIO-002` falta em and, ios; RN `RN-SAU-EXERCICIO-010` falta em and, ios; Contrato `codigo/contratos/health/queries/GetExercise.v1.json` falta em and, ios; Tela `saude-e-exercicios/BibliotecaExercicios` falta em and, ios; Componente `Chip` falta em and, ios; Componente `Sheet` falta em and, ios | — | C01: o cenário não mudou, e o código deste app também não, o contrato só ganha um campo opcional e um máximo maior, e o relógio da série entra com o PR da plataforma; C02: o cenário não mudou, e o código deste app também não, o contrato só ganha um campo opcional e um máximo maior, e o relógio da série entra com o PR da plataforma; C03: cenário novo da r35 ainda sem código neste app, entra com o PR da plataforma | E12 |
+| V12 | 2026-12-24 | só ios: RF `RF-SAU-EXERCICIO-002` falta em ios; Cenário `Como o tempo é contado (proposta, 2026-12-24)` falta em ios; RN `RN-SAU-EXERCICIO-002` falta em ios; RN `RN-SAU-EXERCICIO-010` falta em ios; Contrato `codigo/contratos/health/queries/GetExercise.v1.json` falta em ios; Tela `saude-e-exercicios/BibliotecaExercicios` falta em ios; Componente `Chip` falta em ios; Componente `Sheet` falta em ios | — | C01: o cenário não mudou, e o código deste app também não, o contrato só ganha um campo opcional e um máximo maior, e o relógio da série entra com o PR da plataforma; C02: o cenário não mudou, e o código deste app também não, o contrato só ganha um campo opcional e um máximo maior, e o relógio da série entra com o PR da plataforma; C03: cenário novo da r35 ainda sem código neste app, entra com o PR da plataforma | E12 |
 
 ## 5. Critérios retirados
 
