@@ -68,7 +68,8 @@ final class AppDependencies {
                      recipes: router.available.contains(.nutrition), workouts: router.available.contains(.health))
     }
     @ObservationIgnored private let preferencesBackend: any PreferencesBackend
-    @ObservationIgnored private let connectivity: any ConnectivityMonitor
+    /// The connection, for the screens that go read only offline (Home, Família, Diário).
+    @ObservationIgnored private(set) var connectivity: any ConnectivityMonitor
     /// Link aberto ao iniciar (só a variante Mock, nos testes E2E): no simulador o link universal de convite abre no
     /// Safari, porque o domínio do ambiente não é verificado (ADR-0044).
     private let launchLink: URL?
@@ -115,7 +116,6 @@ final class AppDependencies {
         family = built.family
         home = built.home
         foods = built.foods
-        built.foods.use(connectivity: connectivity)
         recipes = built.recipes
         menu = built.menu
         workouts = built.workouts

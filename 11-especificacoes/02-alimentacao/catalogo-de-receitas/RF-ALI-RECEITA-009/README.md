@@ -4,7 +4,7 @@ status: gerado
 rf: RF-ALI-RECEITA-009
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-receitas]
 afeta: [servico-alimentacao, app-android, app-ios, web-app]
-atualizado: 2026-12-22
+atualizado: 2026-12-24
 ---
 
 # RF-ALI-RECEITA-009 — Valores por ingrediente e nutrientes por porção

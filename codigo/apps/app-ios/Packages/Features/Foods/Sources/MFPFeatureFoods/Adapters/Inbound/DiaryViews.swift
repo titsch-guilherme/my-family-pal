@@ -42,7 +42,7 @@ struct DiaryDayView: View {
         // Prototype Diario `marina` and `lia`: another member's diary names them in the overline, as the web.
         let other = model.day.flatMap { d in d.isSelf ? nil : d.member?.displayName }
         FoodsPage(title: T.navDiary, overline: other.map { "\(T.navNutrition) · \($0)" }, large: true, onMore: day == nil || day?.future == true ? nil : { moreOpen = true }, sectionNav: sectionNav,
-                  fab: day?.canLog == true && day?.diary.value != nil && model.changes.online ? (T.nutritionAdd, { addOpen = true }) : nil,
+                  fab: day?.canLog == true && day?.diary.value != nil && model.isOnline ? (T.nutritionAdd, { addOpen = true }) : nil,
                   snackbar: snackbar) {
             switch model.state {
             case .loading: FoodsLoading(shape: .diary)
@@ -60,6 +60,7 @@ struct DiaryDayView: View {
     }
 
     private func copy(_ meal: Meal) {
+        guard model.canChange() else { return }
         copyTo = meal
         Task { await model.loadCopySources(meal) }
     }
@@ -128,6 +129,7 @@ struct DiaryDayView: View {
                 TapRow(title: entry.kind == .quick || entry.sourceId == nil ? T.diaryEditEntry : T.diaryEditEntryHint,
                        meta: T.diaryEntryLoggedBy(DiaryFmt.mealName(entry.meal), who, DiaryFmt.timeOf(entry.recordedAt))) {
                     itemOpen = nil
+                    guard model.canChange() else { return }
                     Task { await model.startEdit(entry) }
                     onNavigate(.editEntry(entry.entryId))
                 }
@@ -237,7 +239,7 @@ private struct DiaryDayContent: View {
     var body: some View {
         MemberChips(context: day.context, memberId: day.memberId) { m in Task { await model.go(memberId: m) } }
         // Prototype Diario `semConexao`: the stored day, read only, under the member chips (the web's offline banner).
-        if !model.changes.online { MfpBanner(T.diaryOfflineBanner, tone: .warning, glyph: MfpGlyph.wifiOff) }
+        if !model.isOnline { MfpBanner(T.diaryOfflineBanner, tone: .warning, glyph: MfpGlyph.wifiOff) }
         if !day.isSelf, let member = day.member {
             MfpBanner(member.dependent ? T.diaryDependentBanner(member.displayName) : T.diaryOtherAdultBanner(member.displayName))
         }
@@ -392,7 +394,7 @@ private struct MealBlock: View {
             }
         } actions: {
             HStack(spacing: 4) {
-                MfpButton(T.nutritionAdd, variant: .text, size: .small, glyph: MfpGlyph.add, fullWidth: false) { onNavigate(.add(meal: meal)) }
+                MfpButton(T.nutritionAdd, variant: .text, size: .small, glyph: MfpGlyph.add, fullWidth: false) { if model.canChange() { onNavigate(.add(meal: meal)) } }
                 MfpButton(T.diaryCopyFromOtherDay, variant: .text, size: .small, glyph: FoodGlyph.copy, fullWidth: false) { onCopy(meal) }
             }
         }
@@ -747,7 +749,7 @@ struct MealDetailView: View {
                         ForEach(partialNotes(sums), id: \.self) { FactsNote($0) }
                     }
                     if day.canLog {
-                        MfpButton(T.diaryAddToMeal, variant: .secondary) { onNavigate(.add(meal: meal)) }
+                        MfpButton(T.diaryAddToMeal, variant: .secondary) { if model.canChange() { onNavigate(.add(meal: meal)) } }
                     }
                 }
             }

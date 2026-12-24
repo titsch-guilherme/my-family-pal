@@ -3681,6 +3681,20 @@
           "hash": "ef6feba960dd9924",
           "hash_anterior": "3e59e6f383644cc0",
           "feedback": "correção mecânica (DEC-054: as duas mudanças já foram aprovadas, na r28 (unidades) e na r31 (Treinos); o merge só as junta); DIV-345"
+        },
+        {
+          "rodada": "2026-12-19-r28",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: vale o componente SessionBar aprovado na r31 (cartão acima da ActionDock)",
+          "divergencias": [
+            "DIV-539"
+          ],
+          "hash": "d41b5bf0cb2d1786",
+          "hash_anterior": "ef6feba960dd9924",
+          "feedback": "correção mecânica (DEC-054: vale o componente SessionBar aprovado na r31 (cartão acima da ActionDock)); DIV-539"
         }
       ],
       "decisao": "aprovado",
@@ -3688,7 +3702,7 @@
       "data": "2026-12-19",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "ef6feba960dd9924",
+      "hash": "d41b5bf0cb2d1786",
       "rfs_hash": {
         "RF-APP-NAV-007": null,
         "RF-SAU-EXECUCAO-015": "aaf8f35bc5159e07",
@@ -3811,7 +3825,7 @@
       "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "7d48879203f5a0bc",
+      "hash": "8aeba47d1a616036",
       "historico": [
         {
           "rodada": "2026-12-12-r09",
@@ -4009,6 +4023,329 @@
           "hash": "7d48879203f5a0bc",
           "hash_anterior": "6e73ab169902ecd6",
           "feedback": "correção mecânica (DEC-054: soma de conteúdos já aprovados); DIV-1203"
+        },
+        {
+          "rodada": "2026-12-24-r35",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-003: o texto segue o requisito e a tela aprovados",
+          "divergencias": [
+            "DIV-1185"
+          ],
+          "hash": "a066e4f393581d70",
+          "hash_anterior": "7d48879203f5a0bc",
+          "feedback": "correção mecânica (DEC-003: o texto segue o requisito e a tela aprovados); DIV-1185"
+        },
+        {
+          "rodada": "2026-12-24-r35",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-1254: textos do módulo 08 pré-aprovados, somados aos textos do onboarding já aprovados",
+          "divergencias": [
+            "DIV-1242"
+          ],
+          "hash": "3413293dcf190e12",
+          "hash_anterior": "7d48879203f5a0bc",
+          "feedback": "correção mecânica (DEC-1254: textos do módulo 08 pré-aprovados, somados aos textos do onboarding já aprovados); DIV-1242"
+        },
+        {
+          "rodada": "2026-12-24-r35",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: só destinos novos em textos já aprovados",
+          "divergencias": [
+            "DIV-1242"
+          ],
+          "hash": "b450d8df5bdd2eb1",
+          "hash_anterior": "3413293dcf190e12",
+          "feedback": "correção mecânica (DEC-054: só destinos novos em textos já aprovados); DIV-1242"
+        },
+        {
+          "rodada": "2026-12-24-r35",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: soma de conteúdos já aprovados",
+          "divergencias": [
+            "DIV-1242",
+            "DIV-1185"
+          ],
+          "hash": "918ae3d6678eb6f3",
+          "hash_anterior": "a066e4f393581d70",
+          "feedback": "correção mecânica (DEC-054: soma de conteúdos já aprovados); DIV-1242, DIV-1185"
+        },
+        {
+          "rodada": "2026-12-24-r35",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-1254: textos do módulo 08 pré-aprovados pelo responsável",
+          "divergencias": [
+            "DIV-1248"
+          ],
+          "hash": "80f676d0e4793890",
+          "hash_anterior": "918ae3d6678eb6f3",
+          "feedback": "correção mecânica (DEC-1254: textos do módulo 08 pré-aprovados pelo responsável); DIV-1248"
+        },
+        {
+          "rodada": "2026-12-24-r35",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: um texto já aprovado ganhou destinos do web, como pede a RN-APP-DADOS-007; nenhum texto mudou",
+          "divergencias": [
+            "DIV-1600"
+          ],
+          "hash": "e73f6ce11041f6d0",
+          "hash_anterior": "a066e4f393581d70",
+          "feedback": "correção mecânica (DEC-054: um texto já aprovado ganhou destinos do web, como pede a RN-APP-DADOS-007; nenhum texto mudou); DIV-1600"
+        },
+        {
+          "rodada": "2026-12-24-r35",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: um texto já aprovado ganhou destinos do web, como pede a RN-APP-DADOS-007; nenhum texto mudou",
+          "divergencias": [
+            "DIV-1600"
+          ],
+          "hash": "406feaf3dd46fa97",
+          "hash_anterior": "80f676d0e4793890",
+          "feedback": "correção mecânica (DEC-054: um texto já aprovado ganhou destinos do web, como pede a RN-APP-DADOS-007; nenhum texto mudou); DIV-1600"
+        },
+        {
+          "rodada": "2026-12-24-r35",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: vale o RF aprovado; só o destino dos textos mudou",
+          "divergencias": [
+            "DIV-504"
+          ],
+          "hash": "1c8a08bd802ad9ed",
+          "hash_anterior": "7d48879203f5a0bc",
+          "feedback": "correção mecânica (DEC-054: vale o RF aprovado; só o destino dos textos mudou); DIV-504"
+        },
+        {
+          "rodada": "2026-12-24-r35",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: soma de conteúdos já aprovados",
+          "divergencias": [
+            "DIV-504"
+          ],
+          "hash": "16a93c026bce439b",
+          "hash_anterior": "a066e4f393581d70",
+          "feedback": "correção mecânica (DEC-054: soma de conteúdos já aprovados); DIV-504"
+        },
+        {
+          "rodada": "2026-12-24-r35",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: soma de conteúdos já aprovados",
+          "divergencias": [
+            "DIV-504"
+          ],
+          "hash": "ca1e3cfe74327a74",
+          "hash_anterior": "80f676d0e4793890",
+          "feedback": "correção mecânica (DEC-054: soma de conteúdos já aprovados); DIV-504"
+        },
+        {
+          "rodada": "2026-12-24-r35",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: soma de conteúdos já aprovados",
+          "divergencias": [
+            "DIV-504"
+          ],
+          "hash": "8aeba47d1a616036",
+          "hash_anterior": "406feaf3dd46fa97",
+          "feedback": "correção mecânica (DEC-054: soma de conteúdos já aprovados); DIV-504"
+        },
+        {
+          "rodada": "2026-12-24-r35",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-810: os textos novos da r31 do 03 entram no catálogo nos PRs de código de cada capacidade",
+          "divergencias": [
+            "DIV-539"
+          ],
+          "hash": "f3c261f6f350a522",
+          "hash_anterior": "7d48879203f5a0bc",
+          "feedback": "correção mecânica (DEC-810: os textos novos da r31 do 03 entram no catálogo nos PRs de código de cada capacidade); DIV-539"
+        },
+        {
+          "rodada": "2026-12-24-r35",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-810: os textos novos da r31 do 03 entram no catálogo nos PRs de código de cada capacidade",
+          "divergencias": [
+            "DIV-539"
+          ],
+          "hash": "c7f1e4345a541023",
+          "hash_anterior": "a066e4f393581d70",
+          "feedback": "correção mecânica (DEC-810: os textos novos da r31 do 03 entram no catálogo nos PRs de código de cada capacidade); DIV-539"
+        },
+        {
+          "rodada": "2026-12-24-r35",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-810: os textos novos da r31 do 03 entram no catálogo nos PRs de código de cada capacidade",
+          "divergencias": [
+            "DIV-539"
+          ],
+          "hash": "4ff709ab52fdc8a8",
+          "hash_anterior": "80f676d0e4793890",
+          "feedback": "correção mecânica (DEC-810: os textos novos da r31 do 03 entram no catálogo nos PRs de código de cada capacidade); DIV-539"
+        },
+        {
+          "rodada": "2026-12-24-r35",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: o merge junta textos já aprovados, os da r22 do 02 e os da main",
+          "divergencias": [
+            "DIV-1220"
+          ],
+          "hash": "e41bafd030c07adc",
+          "hash_anterior": "6e73ab169902ecd6",
+          "feedback": "correção mecânica (DEC-054: o merge junta textos já aprovados, os da r22 do 02 e os da main); DIV-1220"
+        },
+        {
+          "rodada": "2026-12-24-r35",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: o merge junta textos já aprovados, os da r22 do 02 e os da main",
+          "divergencias": [
+            "DIV-1220"
+          ],
+          "hash": "bf7f46feceacfe6c",
+          "hash_anterior": "7d48879203f5a0bc",
+          "feedback": "correção mecânica (DEC-054: o merge junta textos já aprovados, os da r22 do 02 e os da main); DIV-1220"
+        },
+        {
+          "rodada": "2026-12-24-r35",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-1220: textos e exemplo da lista de compras que a r22 já aprovou",
+          "divergencias": [
+            "DIV-1221"
+          ],
+          "hash": "609e8770195292d4",
+          "hash_anterior": "a066e4f393581d70",
+          "feedback": "correção mecânica (DEC-1220: textos e exemplo da lista de compras que a r22 já aprovou); DIV-1221"
+        },
+        {
+          "rodada": "2026-12-24-r35",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-1220: textos e exemplo da lista de compras que a r22 já aprovou",
+          "divergencias": [
+            "DIV-1221"
+          ],
+          "hash": "50a51667c236d869",
+          "hash_anterior": "80f676d0e4793890",
+          "feedback": "correção mecânica (DEC-1220: textos e exemplo da lista de compras que a r22 já aprovou); DIV-1221"
+        },
+        {
+          "rodada": "2026-12-24-r35",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: correção mecânica; a regra aprovada RN-ALI-DIARIO-019 já pede o aviso sem conexão no diário",
+          "divergencias": [
+            "DIV-337"
+          ],
+          "hash": "3779e1c53c6252a2",
+          "hash_anterior": "a066e4f393581d70",
+          "feedback": "correção mecânica (DEC-054: correção mecânica; a regra aprovada RN-ALI-DIARIO-019 já pede o aviso sem conexão no diário); DIV-337"
+        },
+        {
+          "rodada": "2026-12-24-r35",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-003: vale o RF aprovado",
+          "divergencias": [
+            "DIV-1420"
+          ],
+          "hash": "cb090c7b23ac22bf",
+          "hash_anterior": "7d48879203f5a0bc",
+          "feedback": "correção mecânica (DEC-003: vale o RF aprovado); DIV-1420"
+        },
+        {
+          "rodada": "2026-12-24-r35",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-003: vale o RF aprovado",
+          "divergencias": [
+            "DIV-1420"
+          ],
+          "hash": "d888991761a396e9",
+          "hash_anterior": "a066e4f393581d70",
+          "feedback": "correção mecânica (DEC-003: vale o RF aprovado); DIV-1420"
+        },
+        {
+          "rodada": "2026-12-24-r35",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-003: vale o RF aprovado",
+          "divergencias": [
+            "DIV-1420"
+          ],
+          "hash": "406f9b73557ade3e",
+          "hash_anterior": "918ae3d6678eb6f3",
+          "feedback": "correção mecânica (DEC-003: vale o RF aprovado); DIV-1420"
+        },
+        {
+          "rodada": "2026-12-24-r35",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-003: vale o RF aprovado",
+          "divergencias": [
+            "DIV-1420"
+          ],
+          "hash": "839c51d96968c563",
+          "hash_anterior": "80f676d0e4793890",
+          "feedback": "correção mecânica (DEC-003: vale o RF aprovado); DIV-1420"
         }
       ]
     },
@@ -6145,16 +6482,6 @@
     },
     {
       "rodada": "2026-12-10-r04",
-      "gerada_em": "2026-12-10T01:47:05",
-      "itens": 116,
-      "registrada_em": "2026-12-10T01:55:51",
-      "revisor": "Guilherme",
-      "aprovados": 1,
-      "rejeitados": 0,
-      "pendentes": 0
-    },
-    {
-      "rodada": "2026-12-10-r04",
       "gerada_em": "2026-12-10T01:47:13",
       "itens": 117,
       "registrada_em": "2026-12-10T01:55:51",
@@ -6170,16 +6497,6 @@
       "registrada_em": "2026-12-10T11:46:54",
       "revisor": "Guilherme",
       "aprovados": 4,
-      "rejeitados": 0,
-      "pendentes": 0
-    },
-    {
-      "rodada": "2026-12-10-r06",
-      "gerada_em": "2026-12-10T11:51:40",
-      "itens": 122,
-      "registrada_em": "2026-12-10T12:21:12",
-      "revisor": "Guilherme",
-      "aprovados": 2,
       "rejeitados": 0,
       "pendentes": 0
     },

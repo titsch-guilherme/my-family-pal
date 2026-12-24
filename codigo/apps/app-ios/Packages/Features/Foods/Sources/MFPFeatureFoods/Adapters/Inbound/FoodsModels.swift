@@ -32,6 +32,8 @@ public enum FoodsNotice: Equatable, Sendable {
     case restrictionsSaved
     /// "Pão italiano registrado no café da manhã." or "2 itens registrados no café da manhã."
     case logged(count: Int, name: String?, meal: Meal)
+    /// A change tapped offline (RN-ALI-DIARIO-019): "Sem conexão. Tente quando estiver online"; nothing is queued.
+    case offline
 }
 
 /// A refused command: the problem+json `code` (or `network`) and what the refusal names.
@@ -86,10 +88,6 @@ public final class FoodsChanges {
     public var date: DiaryDay?
     /// "Ajustar" of a suggested target: "Alterar meta" opens with it instead of the target in force (RF-ALI-MACRO-010).
     public var draftTargets: Targets?
-    /// Is there a connection now? Without one the diary shows the stored day with "Sem conexão" and no logging
-    /// (RF-ALI-DIARIO-003, -008; RN-APP-DADOS); nil (previews, tests) counts as online.
-    public var connectivity: (any ConnectivityMonitor)?
-    public var online: Bool { connectivity?.isOnline ?? true }
     nonisolated public init() {}
 
     public func changed(_ notice: FoodsNotice? = nil) {
@@ -285,6 +283,10 @@ public final class FoodDetailModel: FoodsCommandModel {
         /// A family food with nothing marked: "Alérgenos não informados" (RF-ALI-RESTRICAO-005 C03, DEC-115).
         public var allergensMissing: Bool { family && food.allergens.isEmpty && food.notForDiets.isEmpty }
         public var canEdit: Bool { context.canEdit }
+        /// "Adicionar ao catálogo da família": a base item, for whoever edits, not yet copied (RF-ALI-ALIMENTO-003 C02, -004 C02).
+        public var offersAddToFamily: Bool { !family && canEdit && !alreadyInFamily }
+        /// "Mais ações": a family food, for whoever edits (RF-ALI-ALIMENTO-003 C02).
+        public var offersMoreActions: Bool { family && canEdit }
         /// Measure the calorie panel shows: the default for a family food, the one picked for a base item.
         public var shownMeasure: Measure? {
             family ? food.defaultMeasure : choiceMeasure(chosen ?? food.defaultMeasure?.measureId ?? grams100) ?? food.defaultMeasure

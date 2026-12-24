@@ -27,7 +27,7 @@ const removal = card({
   consequenceKey: 'assistant.confirm.irreversible',
   confirmLabelKey: 'assistant.confirm.removeMember',
 });
-const withCard = (part: ConfirmationPart, ...after: readonly MessagePart[]): Conversation => ({
+const withCard = (part: MessagePart, ...after: readonly MessagePart[]): Conversation => ({
   conversationId: 'c1',
   messages: [
     { messageId: 'q', role: 'user', state: 'complete', parts: [{ type: 'text', text: 'cancela o convite do pedro' }] },
@@ -108,6 +108,66 @@ describe('RF-IA-CONVERSA-009 Histórico de conversas', () => {
     await click('Apagar tudo');
     expect(await screen.findByText('Não consegui concluir. Nada foi alterado.')).toBeTruthy();
     expect(screen.getByText('Convite do Pedro')).toBeTruthy();
+  });
+});
+
+describe('RF-IA-CONVERSA-005 Resultado da ação com cartão e atalho', () => {
+  const weight = (over: object = {}) =>
+    ({ type: 'result_card', actionId: 'act-1', domain: 'health', title: 'Peso', meta: '62 kg · Hoje', target: { memberId: 'marina', displayName: 'Marina' }, link: { destination: 'health.progress', entityId: 'marina' }, undo: { state: 'available' }, ...over }) as const;
+
+  it('[RF-IA-CONVERSA-005] C02 Desfazer um registro simples: de quem é, "Abrir" nos dados dela, e "Desfeito" depois do toque', async () => {
+    const gateway = await open(new ScriptedGateway(), withCard(weight()));
+    expect(screen.getByText('Peso · Marina')).toBeTruthy();
+    expect(screen.getByRole('link', { name: 'Abrir' }).getAttribute('href')).toBe('/measurements?member=marina');
+    await click('Desfazer');
+    expect(gateway.undone).toEqual(['act-1']);
+    expect(document.activeElement).toBe(screen.getByText('Desfeito').parentElement);
+    expect(screen.queryByRole('button', { name: 'Desfazer' })).toBeNull();
+    expect(screen.queryByRole('link', { name: 'Abrir' })).toBeNull();
+  });
+
+  it('sends one touch at a time, and nothing else meanwhile', async () => {
+    const answer = Promise.withResolvers<'done'>();
+    const gateway = new ScriptedGateway();
+    gateway.undoResult = answer.promise;
+    await open(gateway, withCard(weight()));
+    await click('Desfazer');
+    expect((button('Desfazer') as HTMLButtonElement).disabled).toBe(true);
+    await click('Desfazer');
+    expect(gateway.undone).toHaveLength(1);
+    await act(async () => answer.resolve('done'));
+    expect(screen.getByText('Desfeito')).toBeTruthy();
+  });
+
+  it('says when it was not undone, and lets the person try again', async () => {
+    const gateway = new ScriptedGateway();
+    gateway.undoResult = Promise.resolve('refused');
+    await open(gateway, withCard(weight()));
+    await click('Desfazer');
+    expect(screen.getByRole('alert').textContent).toBe('Não consegui concluir. Nada foi alterado.');
+    gateway.undoResult = Promise.resolve('done');
+    await click('Desfazer');
+    expect(screen.queryByRole('alert')).toBeNull();
+    expect(screen.getByText('Desfeito')).toBeTruthy();
+  });
+
+  it('takes the button away when the time is over', async () => {
+    const gateway = new ScriptedGateway();
+    gateway.undoResult = Promise.resolve('expired');
+    await open(gateway, withCard(weight()));
+    await click('Desfazer');
+    expect(screen.queryByRole('button', { name: 'Desfazer' })).toBeNull();
+    expect(screen.queryByText('Desfeito')).toBeNull();
+    expect(screen.getByRole('link', { name: 'Abrir' })).toBeTruthy();
+  });
+
+  it('reads the conversation again when no answer comes back', async () => {
+    const gateway = new ScriptedGateway();
+    gateway.undo = () => Promise.reject(new Error('offline'));
+    gateway.stored = withCard(weight({ undo: { state: 'done' } }));
+    await open(gateway, withCard(weight()));
+    await click('Desfazer');
+    expect(await screen.findByText('Desfeito')).toBeTruthy();
   });
 });
 

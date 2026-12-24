@@ -428,9 +428,83 @@
         "C02"
       ],
       "motivo": "Variação visível que o protótipo aprovado não desenha como estado próprio; reaproveita os componentes do estado capturado e fica provada por teste de componente. Se a implementação web mostrar diferença relevante, vira divergência e estado novo (regra 21)."
+    },
+    {
+      "rf": "RF-ALI-COMPRAS-001",
+      "criterios": [
+        "C02",
+        "C04",
+        "C06"
+      ],
+      "motivo": "Regra do serviço: a tela é a do estado `lista`, com outros itens ou quantidades; provado por teste de unidade do serviço, sem captura própria."
+    },
+    {
+      "rf": "RF-ALI-COMPRAS-002",
+      "criterios": [
+        "C02",
+        "C03",
+        "C04",
+        "C05",
+        "C06"
+      ],
+      "motivo": "Regra do serviço: a tela é a do estado `lista`, com outros itens ou quantidades; provado por teste de unidade do serviço e, na unidade configurada (C06), do app, sem captura própria."
+    },
+    {
+      "rf": "RF-ALI-COMPRAS-003",
+      "criterios": [
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C05",
+        "C06"
+      ],
+      "motivo": "Regra do serviço: a tela é a do estado `lista`, com outros itens ou quantidades; provado por teste de unidade do serviço, sem captura própria."
+    },
+    {
+      "rf": "RF-ALI-COMPRAS-004",
+      "criterios": [
+        "C02",
+        "C04",
+        "C06"
+      ],
+      "motivo": "Validação de campo ou regra do serviço: a tela é a do estado `lista` ou `adicionar`; provado por teste de unidade e de componente, sem captura própria."
+    },
+    {
+      "rf": "RF-ALI-COMPRAS-005",
+      "criterios": [
+        "C01",
+        "C03",
+        "C04"
+      ],
+      "motivo": "Regra do serviço: a tela é a do estado `lista`, com outros itens ou quantidades; provado por teste de unidade do serviço, sem captura própria."
+    },
+    {
+      "rf": "RF-ALI-COMPRAS-006",
+      "criterios": [
+        "C01"
+      ],
+      "motivo": "Gesto de arrastar: o resultado é o estado `lista` em outra ordem; provado por teste de unidade e pelo E2E."
+    },
+    {
+      "rf": "RF-ALI-COMPRAS-007",
+      "criterios": [
+        "C02",
+        "C03"
+      ],
+      "motivo": "Regra do serviço: a tela é a do estado `lista`, com outros itens ou quantidades; provado por teste de unidade do serviço, sem captura própria."
     }
   ],
-  "estados_sem_captura": [],
+  "estados_sem_captura": [
+    {
+      "tela": "ListaDeCompras",
+      "estados": [
+        "arrastar",
+        "carregando"
+      ],
+      "motivo": "`arrastar` só existe com o dedo ou o mouse no meio do gesto, e `carregando` só dura a espera da resposta: a tabela de casos não pede captura de nenhum dos dois."
+    }
+  ],
   "excecoes_aderencia": [
     {
       "arquivo": "web-cardapio-vazio-large.png",

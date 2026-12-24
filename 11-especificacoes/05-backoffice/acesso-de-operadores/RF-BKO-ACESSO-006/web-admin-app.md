@@ -7,7 +7,7 @@ rf: RF-BKO-ACESSO-006
 componente: web-admin-app
 deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/acesso-de-operadores/historias-de-usuario, 10-revisoes-de-requisitos/05-backoffice]
 afeta: [web-admin-app]
-base: 79236b4d1cb7fe05
+base: 00f713c1b94b8430
 atualizado: 2026-12-24
 ---
 
@@ -66,8 +66,6 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | Operadores | expanded | NavigationRail | 1 | — | — | o próprio |
 | Operadores | large | rail expandido (gaveta) | 1 | — | — | o próprio |
 
-- Operadores: a medição é anterior ao protótipo atual (rode `auditoria_dev.py consistencia <modulo>` e gere a spec de novo).
-
 **Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
 
 | Componente | Spec na plataforma | Etapa do design |
@@ -122,6 +120,10 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 - **DEC-1202** (2026-12-24): **A tela Operadores pede tudo o que o serviço exige e confirma num diálogo.** O convite pede nome, e-mail, um ou mais papéis, tipo de motivo e motivo. Mudar papel, desativar e redefinir os métodos (`RF-BKO-ACESSO-008` C02, que não tinha tela) abrem no mesmo diálogo, em toda linha, porque o painel preso ao botão fica…
 - **DEC-1203** (2026-12-24): **O painel mostra só o que o papel e a situação do operador permitem.** Quem abre o endereço de `Operadores` sem ser Administrador da plataforma vê "Seu papel não permite esta ação.". A linha de quem está desativado não tem ações; para voltar, a pessoa é convidada de novo (DEC-1018). O Suporte vê "Catálogo", só para…
 - **DEC-1204** (2026-12-24): **A aderência da tela Operadores é medida sem as partes do protótipo que ainda não foram construídas.** Lotes, Trilha e a aba "Clientes MCP e API" ficam em `prototipo_ocultar` no roteiro de captura do módulo 05. Sem isso, 6 das 20 capturas ficam entre 94,3% e 94,7%, sem divergência localizada. Cada seletor sai quand…
+- **DEC-1410** (2026-12-24): **Cada módulo decide sozinho se o dado sensível está revelado.** Alimentação e saúde guardam uma cópia da revelação, por membro e operador, que expira junto com os 30 minutos; sem ela, a consulta nem lê o dado. A tela só consulta a saúde depois da revelação e tenta de novo por até 15 segundos enquanto a cópia chega.… _(vigente, a revisar pelo responsável)_
+- **DEC-1461** (2026-12-24): **O `mcp-backoffice` não guarda estado: a prévia e a confirmação são as da API de gestão.** A API já cria, guarda e gasta o `confirmationId` em todos os canais (DEC-181), então a tabela `mcp-confirmations` do ADR-0062 §1 não é criada. O servidor decide só a etapa: sem `confirmationId`, a chamada vai sempre como prév…
+- **DEC-1462** (2026-12-24): **O primeiro PR do servidor MCP do backoffice entra com dois casos adiados.** `RF-BKO-MCP-004` C03 (irreversível pede a passkey) espera a página de aprovação por ação (DEC-1460), que é desta mesma frente; `RF-BKO-MCP-005` C03 (revelar dado sensível) espera o command da API em duas etapas (DIV-1460), da thread de bus…
+- **DEC-1463** (2026-12-24): **O escopo do token do MCP do backoffice é `<endereço do MCP>/use`, e não `admin-api/mcp`.** Precisa os itens 2 e 3 do ADR-0062 (a API de gestão passa a aceitar esse mesmo token), pelo mesmo motivo da DEC-947: os clientes do Claude mandam o endereço do MCP como destino, e o Cognito só grava o destino no token quando…
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
 
@@ -131,6 +133,7 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 |---|---|
 | `RN-BKO-ACESSO-006` | **Sem cadastro aberto:** operador só existe por convite do administrador da plataforma (e-mail, papel inicial, validade de 72 horas). O e-mail do operador é do domínio da equipe (`@my-family-pal.com`). Os primeiros administradores de cada ambiente são criados pela infraestrutura (IaC). |
 | `RN-BKO-ACESSO-007` | **Papéis:** Administrador da plataforma, Suporte, Curador de catálogo e Leitura (matriz no README do módulo); um operador pode ter mais de um. O papel vale nos três canais e é **reverificado pela API em toda chamada**: esconder no frontend ou no MCP é conveniência, não proteção. Sempre há ao menos um administrador da plataforma ativo. |
+| `RN-BKO-ACESSO-011` | **Separação:** operador de teste só vê, convida e muda operadores de teste, e operador real só vê, convida e muda operadores reais. A regra do último administrador conta cada grupo em separado. Fora isso, o operador de teste segue as mesmas regras de login, papel, prazo e trilha. |
 
 Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/05-backoffice/capacidades/acesso-de-operadores/regras-de-negocio/README.md).
 
@@ -171,6 +174,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Último administrador` | `dd890a764c9399cc` |
 | RN | `RN-BKO-ACESSO-006` | `138e8227f643a5f4` |
 | RN | `RN-BKO-ACESSO-007` | `2c720306100b940d` |
+| RN | `RN-BKO-ACESSO-011` | `70c3902d1d618dac` |
 | Contrato | `codigo/contratos/backoffice/admin/commands/AdminChangeOperatorRoles.v1.json` | `d6fd3080a07c4bf8` |
 | Contrato | `codigo/contratos/backoffice/admin/commands/AdminDeactivateOperator.v1.json` | `b8f15275bbbf6ed0` |
 | Contrato | `codigo/contratos/backoffice/admin/commands/AdminInviteOperator.v1.json` | `919b5239d8c26b53` |
@@ -204,3 +208,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-24 | base alterada | Componente `Snackbar` (40edabe7→4043294f); Contrato `codigo/contratos/backoffice/admin/commands/AdminChangeOperatorRoles.v1.json` (aa12e5e5→d6fd3080); Contrato `codigo/contratos/backoffice/admin/commands/AdminInviteOperator.v1.json` (f28dc640→ca72f64e); Contrato `codigo/contratos/backoffice/admin/queries/AdminListOperators.v1.json` (c94ac2e2→9de82bb9) |
 | 2026-12-24 | base alterada | Contrato `codigo/contratos/backoffice/admin/commands/AdminInviteOperator.v1.json` (ca72f64e→919b5239) |
 | 2026-12-24 | base alterada | Cenário `Mudar papel` (089c7c3c→14d1230d); Componente `Checkbox` (novo); Componente `InlineConfirm` (removido); Tela `backoffice/Operadores` (67f51870→6bb4d88e) |
+| 2026-12-24 | base alterada | RN `RN-BKO-ACESSO-011` (novo) |

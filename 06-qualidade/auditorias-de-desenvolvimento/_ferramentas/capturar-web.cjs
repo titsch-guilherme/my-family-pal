@@ -13,7 +13,7 @@
 // `web.pagina_inteira` (captura a página inteira, não só a primeira tela: páginas longas como a landing).
 // No roteiro, por item: `web.cookies` = "recusar" (padrão: fecha o aviso), "aceitar" ou "manter" (o aviso é o estado
 // capturado); `web.flags` = flags somadas ao /config.json só nesta captura; `web.userAgent` = navegador simulado (ex.: celular Android, para a página que muda por aparelho); `web.idioma` = idioma do navegador (padrão pt-BR; ex.: en-US, ou pt-BR numa página en-US para a sugestão de idioma).
-// Passos: clicar, preencher, marcar, esperar, tecla, pausa, topo, desfocar, ir; `capturar` marca onde a imagem é tirada num fluxo com vídeo.
+// Passos: clicar, preencher, marcar, esperar, ausente, tecla, pausa, topo, desfocar, ir; `capturar` marca onde a imagem é tirada num fluxo com vídeo.
 // Precisa do pacote `playwright` resolvível (global, NODE_PATH ou `pnpm dlx`). Dados sempre sintéticos.
 //
 // Prova de origem: antes de capturar, o script confere que o servidor em `localhost` roda a partir DESTA worktree
@@ -120,12 +120,18 @@ const puxar = (alvo) => alvo.evaluate(async (el) => {
 async function passo(page, p, base) {
   if (p.clicar) return (await localizar(page, p.clicar)).click();
   // Campo de busca (`type="search"`) tem o papel searchbox.
-  if (p.preencher) return page.getByRole('textbox', { name: p.preencher.campo, exact: true }).or(page.getByRole('searchbox', { name: p.preencher.campo, exact: true })).first().fill(p.preencher.valor);
+  if (p.preencher) return page.getByRole('textbox', { name: p.preencher.campo, exact: true }).or(page.getByRole('searchbox', { name: p.preencher.campo, exact: true })).or(page.locator('input[list]').and(page.getByRole('combobox', { name: p.preencher.campo, exact: true }))).first().fill(p.preencher.valor);
   if (p.marcar) {
     const cb = page.getByRole('checkbox', { name: p.marcar }).or(page.getByRole('switch', { name: p.marcar })).first();
     return cb.check({ force: true }).catch(() => page.getByText(p.marcar, { exact: true }).first().click());
   }
   if (p.esperar) return page.getByText(p.esperar).first().waitFor({ timeout: 8000 });
+  // `{"ausente": "Nome"}`: falha a captura se houver um controle ou texto com esse nome (a ação que o cenário não oferece).
+  if (p.ausente) {
+    const n = (await page.getByRole('button', { name: p.ausente, exact: true }).count()) + (await page.getByText(p.ausente, { exact: true }).count());
+    if (n) throw new Error(`"${p.ausente}" não devia estar na tela`);
+    return undefined;
+  }
   if (p.tecla) return page.keyboard.press(p.tecla);
   if (p.pausa) return page.waitForTimeout(p.pausa);
   // `{"topo": true}`: volta ao topo a página e cada área rolada (um clique pode ter rolado a tela para alcançar o alvo).

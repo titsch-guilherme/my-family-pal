@@ -27,10 +27,12 @@ describe('dashboard of the backoffice', () => {
     expect(backoffice.logouts).toContain(`${backoffice.origin}/`);
   });
 
-  it('sends /api to the management API, and every route of the app to its page', () => {
+  it('sends /api and the MCP to the management API, and every route of the app to its page', () => {
     expect(rules.map((r) => r.Source)[0]).toBe('/api/<*>');
     expect(JSON.stringify(rules[0]!.Target)).toContain('execute-api');
-    const route = new RegExp(rules[1]!.Source.slice(2, -2));
+    expect(rules.slice(1, 3).map((r) => r.Source)).toEqual(['/mcp', '/.well-known/oauth-protected-resource/mcp']);
+    expect(rules).toHaveLength(4);
+    const route = new RegExp(rules[3]!.Source.slice(2, -2));
     expect(['/', '/families', '/auth/sign-in'].every((path) => route.test(path))).toBe(true);
     // A chunk that is gone answers 404, not the page.
     expect(['/assets/index-abc.js', '/config.json'].some((path) => route.test(path))).toBe(false);

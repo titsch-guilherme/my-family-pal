@@ -58,6 +58,15 @@ import UIKit
 
     // MARK: Diário
 
+    /// RN-ALI-DIARIO-019: offline the day stays readable, with the notice and without the add button.
+    @Test("[RF-ALI-DIARIO-003] diario-sem-conexao")
+    func diarioSemConexao() async throws {
+        let m = await FoodsWorld().diary()
+        m.connectivity = FixedConnectivity(online: false)
+        #expect(!m.isOnline && !m.canChange())
+        try await dia("diario-sem-conexao", m)
+    }
+
     @Test("[RF-ALI-DIARIO-001] diario-hoje")
     func diarioHoje() async throws { try await dia("diario-hoje", await FoodsWorld().diary()) }
 
@@ -149,15 +158,6 @@ import UIKit
 
     @Test("[RF-ALI-DIARIO-002] diario-futuro-sem-cardapio")
     func diarioFuturoSemCardapio() async throws { try await dia("diario-futuro-sem-cardapio", await FoodsWorld().diary(date: DiaryDay(2026, 12, 14))) }
-
-    @Test("[RF-ALI-DIARIO-008] diario-sem-conexao")
-    func diarioSemConexao() async throws {
-        let w = FoodsWorld()
-        let m = await w.diary()
-        w.changes.connectivity = FixedConnectivity(online: false)
-        defer { w.changes.connectivity = nil }
-        try await dia("diario-sem-conexao", m)
-    }
 
     @Test("[RF-ALI-DIARIO-014] diario-acima")
     func diarioAcima() async throws { try await dia("diario-acima", await FoodsWorld(edit: { $0.aboveTarget() }).diary(member: "marina")) }
@@ -455,6 +455,30 @@ import UIKit
         // "Adicionar ao catálogo da família" goes back to the list, where the food now shows (prototype `adicionado`).
         #expect(await m.addToFamily())
         try await lista("alimentos-adicionado", w, notice: w.changes.take())
+    }
+
+    /// RF-ALI-ALIMENTO-004 C02: the family already copied the item; the add is refused and the action goes away.
+    @Test("[RF-ALI-ALIMENTO-004] alimentos-ja-na-familia")
+    func alimentosJaNaFamilia() async throws {
+        let w = FoodsWorld(edit: { s in
+            var copy = s.base.first { $0.foodId == "alimento-arroz-branco-cozido" }!
+            copy.foodId = "copia-arroz"; copy.fromBaseFoodId = "alimento-arroz-branco-cozido"
+            s.family.append(copy)
+        })
+        let m = await w.detail(arroz)
+        #expect(!(await m.addToFamily()))
+        let c = try #require(m.content)
+        #expect(c.alreadyInFamily && !c.offersAddToFamily)
+        try await detalhe("alimentos-ja-na-familia", m)
+    }
+
+    /// RF-ALI-ALIMENTO-003 C02: Lia (dependent with a linked account) reads the base item, with no action.
+    @Test("[RF-ALI-ALIMENTO-003] alimentos-detalhe-dependente")
+    func alimentosDetalheDependente() async throws {
+        let m = await FoodsWorld(persona: .dependent).detail(arroz)
+        let c = try #require(m.content)
+        #expect(!c.offersAddToFamily && !c.offersMoreActions)
+        try await detalhe("alimentos-detalhe-dependente", m)
     }
 
     @Test("[RF-ALI-ALIMENTO-003] alimentos-detalhe-familia")

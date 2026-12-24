@@ -1,21 +1,43 @@
 import type { FeatureModule } from '@mfp/web-navigation/react';
-import { Outlet } from 'react-router';
-import { AssistantMonitoringPage } from './adapters/inbound/ui/AssistantMonitoringPage.tsx';
+import { useOutletContext } from 'react-router';
+import { AssistantUsagePage } from './adapters/inbound/ui/AssistantUsagePage.tsx';
+import { ExceptionsTab } from './adapters/inbound/ui/ExceptionsTab.tsx';
+import { LimitsTab } from './adapters/inbound/ui/LimitsTab.tsx';
+import { MonthTab } from './adapters/inbound/ui/MonthTab.tsx';
 import { AssistantMonitoringDependenciesProvider } from './di/assistant-monitoring-dependencies.tsx';
 
 export const ASSISTANT_MONITORING_ID = 'assistant-monitoring';
 export const ASSISTANT_MONITORING_MOUNT = 'assistant-monitoring';
 
-const layout = (
-  <AssistantMonitoringDependenciesProvider>
-    <Outlet />
-  </AssistantMonitoringDependenciesProvider>
-);
+/** The app gives its routes the signed-in operator. */
+interface SignedIn {
+  readonly roles: readonly string[];
+}
 
+function Layout() {
+  const operator = useOutletContext<SignedIn | undefined>();
+  return (
+    <AssistantMonitoringDependenciesProvider canChange={operator?.roles.includes('platform-admin') ?? false}>
+      <AssistantUsagePage />
+    </AssistantMonitoringDependenciesProvider>
+  );
+}
+
+/** The tabs of the MCP, the pauses and the confirmations come with their own requirements. */
 export const assistantMonitoringModule: FeatureModule<typeof ASSISTANT_MONITORING_ID> = {
   id: ASSISTANT_MONITORING_ID,
-  title: 'Monitoramento do assistente',
-  routes: [{ path: ASSISTANT_MONITORING_MOUNT, element: layout, children: [{ index: true, element: <AssistantMonitoringPage /> }] }],
+  title: 'Uso do assistente',
+  routes: [
+    {
+      path: ASSISTANT_MONITORING_MOUNT,
+      element: <Layout />,
+      children: [
+        { index: true, element: <MonthTab /> },
+        { path: 'limits', element: <LimitsTab /> },
+        { path: 'exceptions', element: <ExceptionsTab /> },
+      ],
+    },
+  ],
   navItems: [],
 };
 

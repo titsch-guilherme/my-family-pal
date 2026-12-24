@@ -6,6 +6,7 @@ data: 2026-12-13
 executado_por: agente (Claude Code, Mac do responsável, worktree wonderful-mccarthy-27d8f9)
 pedido: thread "Projeto para criar app de gestão familiar" ("sim siga com ele", sobre o catálogo de contratos da API de gestão)
 atualizado: 2026-12-13
+resumo: "Catálogo de contratos da API de gestão do backoffice: 45 commands, 34 queries e 8 eventos `Admin*` com schemas gerados por `admin_contracts.py`, coluna Contratos do 05 preenchida, auditoria do 05 com 57/57 RFs prontos (DEC-180)"
 ---
 
 # Iteração 50 — Catálogo de contratos da API de gestão do backoffice

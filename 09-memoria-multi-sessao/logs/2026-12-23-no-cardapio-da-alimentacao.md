@@ -1,5 +1,6 @@
 ---
 status: ativo
+resumo: "\"No cardápio\" de um alimento e Fechar dos avisos do cardápio (módulo 02)"
 ---
 # 2026-12-23: "No cardápio" e Fechar dos avisos (módulo 02)
 

@@ -279,7 +279,7 @@ def expandir_ids(texto: str) -> set[str]:
 
 CAMADAS = ["unitário", "mockado", "screenshot", "e2e"]
 ROTULO_CAMADA = {"unitário": "Unitário", "mockado": "Mockado", "screenshot": "Screenshot", "e2e": "E2E"}
-COMPONENTES_ABREV = {"and", "ios", "web", "admin", "land", "agente", "mcp", "mcp-mem", "id-fam", "ali", "sau", "tar", "notif", "espera", "infra"}
+COMPONENTES_ABREV = {"and", "ios", "web", "admin", "land", "agente", "mcp", "mcp-mem", "id-fam", "ali", "sau", "bko", "tar", "notif", "espera", "infra"}
 UI_ABREV = {"and", "ios", "web", "admin", "land"}
 E2E_SEM_TELA = {"mcp-mem"}   # E2E por um cliente do protocolo, sem app (ADR-0085)
 MARCA_CASOS = re.compile(r"^\*\*Casos de teste\*\*.*$", re.M)
@@ -2460,7 +2460,9 @@ def cmd_revisar(a) -> None:
                       "resolvido": v.get("resolvido", "")}
                   for k, v in inv["itens"].items()}
     escrever(f"{pasta}/itens.json", json.dumps({"modulo": mod, "rodada": rodada, "gerado_em": inv["gerado_em"], "itens": itens_snap}, ensure_ascii=False, indent=2) + "\n")
-    est.setdefault("rodadas", []).append({"rodada": rodada, "gerada_em": inv["gerado_em"], "itens": len(itens_snap), "registrada_em": None})
+    # Página gerada de novo antes da decisão (pasta apagada e o comando repetido): a rodada entra uma vez só.
+    est["rodadas"] = [r for r in est.get("rodadas", []) if r["rodada"] != rodada or r.get("registrada_em")]
+    est["rodadas"].append({"rodada": rodada, "gerada_em": inv["gerado_em"], "itens": len(itens_snap), "registrada_em": None})
     salvar_estado(mod, est)
     atualizar_readme_modulo(mod, inv, est, aud)
     cont: dict[str, int] = {}

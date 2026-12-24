@@ -71,6 +71,10 @@ export const makeWorld = async (model: ScriptedModel) => {
   const reached: Reached[] = [];
   /** Queries and commands that are out of the air. */
   const down = new Set<string>();
+  /** The ones that are made, and whose answer never arrives. */
+  const lost = new Set<string>();
+  /** The ones the service says no to. */
+  const refusing = new Set<string>();
 
   const serviceOf = (pathname: string, isCommand: boolean) => {
     if (pathname.startsWith('/api/health/')) return isCommand ? healthCommands : health;
@@ -87,6 +91,10 @@ export const makeWorld = async (model: ScriptedModel) => {
       reached.push({ query, status: 503 });
       return new Response(null, { status: 503 });
     }
+    if (refusing.has(query)) {
+      reached.push({ query, status: 422 });
+      return new Response(null, { status: 422 });
+    }
     const isCommand = init.method === 'POST';
     const { app } = serviceOf(pathname, isCommand);
     const response = await app.inject({
@@ -96,12 +104,13 @@ export const makeWorld = async (model: ScriptedModel) => {
     });
     reached.push({ query, status: response.statusCode });
     if (isCommand) await sync();
+    if (lost.has(query)) return new Response(null, { status: 502 });
     return new Response(response.body, { status: response.statusCode });
   });
 
   /** What someone does on the screens. */
   const onScreen = async <T>(person: { readonly userId: string }, slug: string, name: string, body: object): Promise<T> => {
-    const caller = { userId: person.userId, downstreamToken: () => `token-of-${person.userId}`, timeZone: 'America/Sao_Paulo', correlationId: 'screen', traceparent: '' };
+    const caller = { userId: person.userId, downstreamToken: () => `token-of-${person.userId}`, timeZone: 'America/Sao_Paulo', platform: 'web' as const, correlationId: 'screen', traceparent: '' };
     onScreenKey += 1;
     const answer = await services.send(caller, slug as 'health', name, { body: { familyId: family.familyId, ...body }, conversationId: 'none', idempotencyKey: `on-screen-${String(onScreenKey).padStart(8, '0')}` });
     if (answer.state !== 'ok') throw new Error(`${name}: ${JSON.stringify(answer)}`);
@@ -110,6 +119,7 @@ export const makeWorld = async (model: ScriptedModel) => {
   let onScreenKey = 0;
 
   let now = NOW.getTime();
+  healthCommands.clock.current = new Date(now);
   const chat = await makeChat(model, {
     services,
     clock: { now: () => new Date(now) },
@@ -122,12 +132,13 @@ export const makeWorld = async (model: ScriptedModel) => {
     const last = model.requests.at(-1)?.messages.at(-1);
     return last?.role === 'tools' ? last.answers : [];
   };
-  /** Queries made for the model: not the one that says who is asking. */
-  const lookups = () => reached.filter(({ query }) => query !== 'GetMyContext');
+  /** Queries made for the model: not the ones that say who is asking, and in which units. */
+  const lookups = () => reached.filter(({ query }) => query !== 'GetMyContext' && query !== 'GetMyPreferences');
 
   const wait = (ms: number) => {
     now += ms;
+    healthCommands.clock.current = new Date(now);
   };
 
-  return { ...chat, wait, identity, family, other, reached, down, lookups, lastAnswers, onScreen, healthCommands, nutritionCommands };
+  return { ...chat, wait, identity, family, other, reached, down, lost, refusing, lookups, lastAnswers, onScreen, health, healthCommands, nutritionCommands };
 };
