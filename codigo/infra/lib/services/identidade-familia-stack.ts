@@ -211,16 +211,36 @@ export class IdentidadeFamiliaStack extends Stack {
 
     if (props.management) {
       // Search and records of the backoffice (RF-BKO-VISAO, ADR-0061): only reads the projections, and writes the trail.
+      const appClients = this.toJsonString(Object.fromEntries(Object.entries(props.devices).map(([device, client]) => [client.userPoolClientId, device])));
       const adminQuery = fn('AdminQuery', serviceDist(SERVICE, 'query-side', 'admin-query'), 'index.handler', {
         TABLE_NAME: props.readTable.tableName,
-        APP_CLIENTS: this.toJsonString(Object.fromEntries(Object.entries(props.devices).map(([device, client]) => [client.userPoolClientId, device]))),
+        APP_CLIENTS: appClients,
         ...pseudonym.variables,
         ...managementVariables(this, props.management),
       });
       props.readTable.grantReadData(adminQuery);
       pseudonym.grantRead(adminQuery);
       grantManagement(adminQuery, 'query', props.management);
-      managementRoutes(props.management, SLUG, { query: adminQuery });
+
+      // Actions of the operators (RF-BKO-ACAO): the state goes with its event in one transaction, and blocking or ending the
+      // sessions signs the account out of the user pool of the families.
+      const adminCommand = fn('AdminCommand', serviceDist(SERVICE, 'command-side', 'admin-command'), 'index.handler', {
+        TABLE_NAME: props.writeTable.tableName,
+        READ_TABLE_NAME: props.readTable.tableName,
+        USER_POOL_ID: props.userPool.userPoolId,
+        APP_CLIENTS: appClients,
+        ...pseudonym.variables,
+        ...managementVariables(this, props.management),
+      });
+      props.writeTable.grant(adminCommand, 'dynamodb:GetItem', 'dynamodb:Query', 'dynamodb:PutItem');
+      // Only counts the sessions it ends.
+      props.readTable.grant(adminCommand, 'dynamodb:Query');
+      adminCommand.addToRolePolicy(
+        new iam.PolicyStatement({ actions: ['cognito-idp:ListUsers', 'cognito-idp:AdminUserGlobalSignOut'], resources: [props.userPool.userPoolArn] }),
+      );
+      pseudonym.grantRead(adminCommand);
+      grantManagement(adminCommand, 'command', props.management);
+      managementRoutes(props.management, SLUG, { command: adminCommand, query: adminQuery });
     }
 
     // Token handler of the web-app (PQ-062, DEC-300): refresh token in an HttpOnly cookie under `/api/auth`, so a

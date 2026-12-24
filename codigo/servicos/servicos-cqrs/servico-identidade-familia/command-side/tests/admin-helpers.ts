@@ -1,0 +1,58 @@
+import { DEV_CLAIMS_HEADER, LOCAL_WEB_CLIENT, MemoryAuditWriter, MemoryConfirmationStore, devClaims, headerClaims, localOperatorAccounts } from '@mfp/admin-kit/local';
+import { Headers } from '@mfp/contracts';
+import { InMemoryIdempotencyStore } from '@mfp/service-kit/local';
+import { buildAdminApp } from '../src/main/admin-app.ts';
+import { commandUrl, testConfig, type Harness } from './helpers.ts';
+
+export const REASON = { category: 'abuse', text: 'Caso 4821' };
+
+/** The commands of the operators over the same state as the families' app, with a user pool that records the sign-outs. */
+export const makeAdmin = (h: Harness) => {
+  const trail = new MemoryAuditWriter();
+  const logs: string[] = [];
+  const signedOut: string[] = [];
+  const accesses = new Map<string, string[]>();
+  const pool = { failing: false };
+  let seq = 0;
+  const app = buildAdminApp(
+    {
+      config: { ...testConfig, logLevel: 'info' },
+      repo: h.repo,
+      sessions: {
+        async endSessions(userId) {
+          if (pool.failing) throw new Error('throttled');
+          signedOut.push(userId);
+        },
+      },
+      accesses: { listAccesses: async (userId) => (accesses.get(userId) ?? []).map((lastUsedAt) => ({ lastUsedAt })) },
+      idempotencyStore: new InMemoryIdempotencyStore(),
+      admin: {
+        claims: headerClaims,
+        operators: localOperatorAccounts,
+        channels: { [LOCAL_WEB_CLIENT]: 'web' },
+        confirmations: new MemoryConfirmationStore(),
+        trail,
+        clock: h.clock,
+        ids: { next: () => `01ADMIN${String(++seq).padStart(6, '0')}` },
+      },
+    },
+    { logStream: { write: (line) => void logs.push(line) } },
+  );
+  const send = async (name: string, body: object, { as = 'bia', key = `admin-key-${++seq}` } = {}) => {
+    const answer = await app.inject({
+      method: 'POST',
+      url: commandUrl(name),
+      headers: { [DEV_CLAIMS_HEADER]: devClaims(as, h.clock.now()), [Headers.idempotencyKey]: key },
+      payload: body,
+    });
+    return { status: answer.statusCode, body: answer.json() };
+  };
+  /** Both steps: the preview and its confirmation. */
+  const act = async (name: string, target: object, options: { as?: string; key?: string } = {}) => {
+    const body = { ...target, reason: REASON };
+    const preview = await send(name, { ...body, dryRun: true }, options.as ? { as: options.as } : {});
+    const confirmation = { ...body, confirmationId: preview.body.result?.confirmationId ?? 'none' };
+    return { preview, confirmation, done: preview.status === 200 ? await send(name, confirmation, options) : preview };
+  };
+  return { trail, logs, signedOut, accesses, pool, send, act };
+};

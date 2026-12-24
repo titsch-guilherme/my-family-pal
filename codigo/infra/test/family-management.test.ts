@@ -45,26 +45,46 @@ const synth = (withBackoffice: boolean): { service: Template; management: Templa
   return { service: Template.fromStack(service), management: Template.fromStack(backoffice) };
 };
 
-const adminFunctions = (template: Template) =>
-  Object.entries(template.findResources('AWS::Lambda::Function')).filter(([id]) => id.startsWith('AdminQuery')).map(([, fn]) => fn['Properties']);
+const adminFunctions = (template: Template, name = 'Admin') =>
+  Object.entries(template.findResources('AWS::Lambda::Function')).filter(([id]) => id.startsWith(name)).map(([, fn]) => fn['Properties']);
 
-describe('management queries of the identity service', () => {
+interface Statement {
+  readonly Action: string | string[];
+  readonly Resource: unknown;
+}
+/** What the role of a function may do. */
+const statementsOf = (template: Template, name: string): Statement[] =>
+  Object.entries(template.findResources('AWS::IAM::Policy'))
+    .filter(([id]) => id.startsWith(name))
+    .flatMap(([, policy]) => policy['Properties'].PolicyDocument.Statement as Statement[]);
+const actionsOn = (template: Template, name: string, resource: string): string[] =>
+  statementsOf(template, name).filter((s) => JSON.stringify(s.Resource).includes(resource)).flatMap((s) => s.Action);
+
+describe('management operations of the identity service', () => {
   const { service: template, management } = synth(true);
 
   it('serves them on the API of the operators, behind their sign-in', () => {
     const routes = Object.values(management.findResources('AWS::ApiGatewayV2::Route')).map((r) => r['Properties']);
-    expect(routes.filter((r) => r.RouteKey.includes('/family/')).map((r) => [r.RouteKey, r.AuthorizationType])).toEqual([['GET /api/family/v1/queries/{name}', 'JWT']]);
+    expect(routes.filter((r) => r.RouteKey.includes('/family/')).map((r) => [r.RouteKey, r.AuthorizationType])).toEqual([
+      ['POST /api/family/v1/commands/{name}', 'JWT'],
+      ['GET /api/family/v1/queries/{name}', 'JWT'],
+    ]);
   });
 
   it('reads the projections and never writes them', () => {
-    const [fn] = adminFunctions(template);
+    const [fn] = adminFunctions(template, 'AdminQuery');
     expect(Object.keys(fn.Environment.Variables)).toEqual(expect.arrayContaining(['TABLE_NAME', 'APP_CLIENTS', 'OPERATOR_POOL_ID', 'BACKOFFICE_AUDIT_TABLE']));
-    const statements = Object.entries(template.findResources('AWS::IAM::Policy'))
-      .filter(([id]) => id.startsWith('AdminQuery'))
-      .flatMap(([, policy]) => policy['Properties'].PolicyDocument.Statement as { Action: string | string[]; Resource: unknown }[]);
-    const onProjections = statements.filter((s) => JSON.stringify(s.Resource).includes('svc-data')).flatMap((s) => s.Action);
+    const onProjections = actionsOn(template, 'AdminQuery', 'svc-data');
     expect(onProjections).toEqual(expect.arrayContaining(['dynamodb:GetItem', 'dynamodb:Query', 'dynamodb:Scan']));
     expect(onProjections.filter((action) => /Put|Update|Delete|Write/.test(action))).toEqual([]);
+  });
+
+  it('[RF-BKO-ACAO-001] the actions write the state, only count the sessions and sign out of the pool of the families', () => {
+    const [fn] = adminFunctions(template, 'AdminCommand');
+    expect(Object.keys(fn.Environment.Variables)).toEqual(expect.arrayContaining(['TABLE_NAME', 'READ_TABLE_NAME', 'USER_POOL_ID', 'APP_CLIENTS', 'BACKOFFICE_CONTROL_TABLE']));
+    expect(actionsOn(template, 'AdminCommand', 'WriteTable').sort()).toEqual(['dynamodb:GetItem', 'dynamodb:PutItem', 'dynamodb:Query']);
+    expect(actionsOn(template, 'AdminCommand', 'ReadTable')).toEqual(['dynamodb:Query']);
+    expect(actionsOn(template, 'AdminCommand', 'identity').filter((a) => a.startsWith('cognito-idp:')).sort()).toEqual(['cognito-idp:AdminUserGlobalSignOut', 'cognito-idp:ListUsers']);
   });
 
   it('has no function where the environment has no backoffice', () => {

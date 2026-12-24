@@ -538,7 +538,7 @@ export const acceptInvite = (d: Draft, userId: string, inviteId: string | undefi
   const user = d.requireUser(userId);
   const family = d.family;
   const invite = family?.invites.find((i) => i.inviteId === inviteId);
-  if (!family || !invite) throw unavailable();
+  if (!family || !invite || family.block) throw unavailable();
   const target = family.members.find((m) => m.memberId === invite.targetMemberId);
 
   if (invite.status === 'accepted') {

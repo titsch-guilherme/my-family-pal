@@ -14,6 +14,8 @@ const functions = {
   'unconfirmed-purge': 'src/main/unconfirmed-purge-lambda.ts',
   // Expires the open invites past their validity, on a schedule (CMD-ExpireInvite, cr01 IDF-007).
   'invite-expiry': 'src/main/invite-expiry-lambda.ts',
+  // Commands of the operators, on the API of the backoffice (ADR-0061).
+  'admin-command': 'src/main/admin-lambda.ts',
 } as const;
 
 // CJS dependencies (pino, fastify...) use require/__dirname inside the ESM bundle.

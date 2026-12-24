@@ -46,6 +46,10 @@ Os eventos são magros (ids e enums, sem nomes). Para cada evento `mfp.family.*`
 - `ListFamilyMembers`: o próprio usuário primeiro, cursor opaco ligado à família.
 - `GetInviteShareLink` decifra o token guardado pelo lado command (ADR-0041): `TOKEN_CIPHER=local` (AES-GCM, só local/test) ou `kms` com `INVITE_TOKEN_KMS_KEY_ID` (AWS; o papel do query side precisa de `kms:Decrypt` na chave).
 
+## Bloqueio (`RN-BKO-ACAO-003`)
+
+Conta bloqueada, ou de família bloqueada, tem as consultas recusadas com `403 account-blocked`, e o gatilho de token do Cognito recusa o login e a renovação (`AccountBlockedError`). A prévia dos convites sai da projeção enquanto a família está bloqueada e volta no desbloqueio.
+
 ## Consultas do backoffice
 
 `AdminSearchAccounts`, `AdminGetUser` e `AdminGetFamily` (RF-BKO-VISAO, contratos em `family/admin`) respondem na API de gestão, com o login dos operadores e outra função (ADR-0061). O [`@mfp/admin-kit`](../../../../pacotes/admin-kit/README.md) confere sessão, papel e motivo e escreve a trilha; o termo da busca e o motivo vêm no cabeçalho `x-mfp-admin-params` e nunca entram em log. A busca percorre a tabela inteira (`Scan`), o que serve enquanto há poucas contas. `APP_CLIENTS` diz o tipo de aparelho de cada app client (`android`, `ios`, `web`). Ambiente sem backoffice não tem a função.
