@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 // Search and records of users and families (RF-BKO-VISAO) with a simulated management API.
-import { cleanup, screen, within } from '@testing-library/react';
+import { cleanup, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { createReasonBook } from '../src/modules/users-families/domain/reason.ts';
@@ -166,11 +166,12 @@ const FAMILY_RECORD = {
 };
 
 /** Opens a record; `records` lists what was asked to the API, with the reason. */
-async function openRecord(path: string, over: { readonly user?: object; readonly family?: object; readonly roles?: Parameters<typeof operator>[0] } = {}) {
+async function openRecord(path: string, over: { readonly user?: object; readonly family?: object; readonly roles?: Parameters<typeof operator>[0]; readonly command?: (init?: RequestInit) => Response } = {}) {
   const records: { readonly name: string; readonly id: string | null; readonly reason: unknown }[] = [];
   const { requests } = await open(path, (address, init) => {
     const url = new URL(address, 'http://localhost');
     const name = url.pathname.split('/').at(-1) ?? '';
+    if (over.command && name === 'AdminRevealSensitiveData') return over.command(init);
     if (name !== 'AdminGetUser' && name !== 'AdminGetFamily') return operator(over.roles ?? ['support']);
     const id = url.searchParams.get(name === 'AdminGetUser' ? 'userId' : 'familyId');
     records.push({ name, id, reason: decode(new Headers(init?.headers).get('x-mfp-admin-params')).reason });
@@ -314,5 +315,85 @@ describe('Ficha da família', () => {
     await giveReason();
     expect(await screen.findByText('Família bloqueada 01/12/2026, por Rafa')).toBeTruthy();
     expect(screen.getByText('Papel Leitura: sem ações e sem revelar dados sensíveis.')).toBeTruthy();
+  });
+});
+
+describe('Revelar dados sensíveis', () => {
+  const button = () => screen.queryByRole('button', { name: 'Revelar dados sensíveis' });
+
+  /** Opens the record with a member chosen; `answer` is what the API says to each command. */
+  async function openMember(name: string, answer: (body: Record<string, unknown>) => Response, roles?: Parameters<typeof operator>[0]) {
+    const commands: { readonly body: Record<string, unknown>; readonly key: string | null }[] = [];
+    await openRecord('/families/fam_7Q2K', {
+      ...(roles ? { roles } : {}),
+      command: (init) => {
+        const body = JSON.parse(String(init?.body)) as Record<string, unknown>;
+        commands.push({ body, key: new Headers(init?.headers).get('idempotency-key') });
+        return answer(body);
+      },
+    });
+    await giveReason('meta errada');
+    await userEvent.click(await screen.findByRole('button', { name }));
+    return commands;
+  }
+  const completed = (result: object) => Response.json({ status: 'completed', result });
+  const granted = (until: number) => (body: Record<string, unknown>) =>
+    completed(body.dryRun ? { confirmationId: 'conf-1', expiresAt: '2026-12-24T12:05:00Z', recentPasskeyRequired: false } : { revealedUntil: new Date(until).toISOString() });
+  const reveal = async () => {
+    await userEvent.click(button()!);
+    await userEvent.click(screen.getByRole('button', { name: 'Revelar por 30 min' }));
+  };
+
+  it('[RF-BKO-VISAO-005] C01 reveals with the reason already given, shows until when, and hides again', async () => {
+    const until = Date.now() + 30 * 60_000;
+    const commands = await openMember('Marina', granted(until));
+    await userEvent.click(button()!);
+    expect(screen.getByRole('dialog', { name: 'Revelar dados sensíveis de Marina?' })).toBeTruthy();
+    await expectAccessible();
+    await userEvent.click(screen.getByRole('button', { name: 'Revelar por 30 min' }));
+    const time = new Date(until).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+    expect(await screen.findByText(`Visível até ${time} (30 min)`)).toBeTruthy();
+    const body = { familyId: 'fam_7Q2K', memberId: 'mar', reason: { category: 'support', text: 'meta errada' } };
+    expect(commands.map((c) => c.body)).toEqual([{ ...body, dryRun: true }, { ...body, confirmationId: 'conf-1' }]);
+    expect(commands[1]?.key).toBe('conf-1');
+    await userEvent.click(screen.getByRole('button', { name: 'Esconder agora' }));
+    expect(button()).toBeTruthy();
+  });
+
+  it('[RF-BKO-VISAO-005] C02 asks for the reason and says that the data are of a dependent', async () => {
+    const commands = await openMember('Lia', granted(Date.now() + 30 * 60_000));
+    await userEvent.click(button()!);
+    expect(screen.getByText(/a marca "dado de dependente"/)).toBeTruthy();
+    await userEvent.clear(screen.getByLabelText('Motivo'));
+    await userEvent.click(screen.getByRole('button', { name: 'Revelar por 30 min' }));
+    expect(screen.getByText('Informe o motivo.')).toBeTruthy();
+    expect(commands).toEqual([]);
+  });
+
+  it('[RF-BKO-VISAO-005] C03 offers nothing to who only reads', async () => {
+    await openMember('Marina', granted(0), ['read-only']);
+    expect(await screen.findByRole('heading', { name: 'Dados de Marina' })).toBeTruthy();
+    expect(button()).toBeNull();
+  });
+
+  it('[RF-BKO-VISAO-005] C04 hides the data when the time is over', async () => {
+    await openMember('Marina', granted(Date.now() + 400));
+    await reveal();
+    expect(await screen.findByText(/Visível até/)).toBeTruthy();
+    await waitFor(() => expect(button()).toBeTruthy(), { timeout: 2_000 });
+    expect(screen.queryByText(/Visível até/)).toBeNull();
+  });
+
+  it('keeps the dialog open, with the reason, when the reveal fails', async () => {
+    await openMember('Marina', () => problem(500, 'internal-error'));
+    await reveal();
+    expect(await screen.findByText('Não deu certo. Nada mudou. Tente de novo.')).toBeTruthy();
+    expect((screen.getByLabelText('Motivo') as HTMLInputElement).value).toBe('meta errada');
+  });
+
+  it('has nothing to reveal of who has not joined yet', async () => {
+    await openMember('Pedro', granted(0));
+    expect(await screen.findByRole('heading', { name: 'Dados de Pedro' })).toBeTruthy();
+    expect(button()).toBeNull();
   });
 });
