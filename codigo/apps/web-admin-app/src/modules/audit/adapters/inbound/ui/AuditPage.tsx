@@ -29,6 +29,13 @@ function useSeen(events: readonly AuditEvent[]) {
   return seen;
 }
 
+/** What the target field offers for each one: its name, with the identifier when others have the same name. */
+const targetTexts = (targets: ReadonlyMap<string, string>): ReadonlyMap<string, string> => {
+  const count = new Map<string, number>();
+  for (const label of targets.values()) count.set(label.toLowerCase(), (count.get(label.toLowerCase()) ?? 0) + 1);
+  return new Map([...targets].map(([id, label]) => [id, count.get(label.toLowerCase()) === 1 ? label : `${label} · ${id}`]));
+};
+
 function EventTable(props: { readonly caption: string; readonly events: readonly AuditEvent[]; readonly selected: string | undefined; readonly onSelect: (id: string) => void }) {
   return (
     <div className="mfp-data-table__wrap">
@@ -84,17 +91,23 @@ export function AuditPage() {
   const events = useMemo(() => trail.data?.pages.flatMap((page) => page.events) ?? [], [trail.data]);
   const seen = useSeen(events);
   const operators = new Map([...(team.data ?? []).map(({ id, name }) => [id, name] as const), ...seen.operators]);
+  const targets = targetTexts(seen.targets);
   const current = events.find((event) => event.id === selected) ?? events[0];
 
   /** An empty choice leaves the filter. */
   const change = (over: { readonly [K in keyof AuditFilter]?: AuditFilter[K] | undefined }) =>
     setFilter((before) => Object.fromEntries(Object.entries({ ...before, ...over }).filter(([, value]) => value)) as unknown as AuditFilter);
-  const idOf = (text: string) => [...seen.targets].find(([, label]) => label.toLowerCase() === text.trim().toLowerCase())?.[0];
+  const idOf = (text: string) => {
+    const wanted = text.trim().toLowerCase();
+    // A name already chosen stays chosen when another one like it shows up later.
+    if (filter.targetId && seen.targets.get(filter.targetId)?.toLowerCase() === wanted) return filter.targetId;
+    return [...targets].find(([, offered]) => offered.toLowerCase() === wanted)?.[0];
+  };
   const applyTarget = (text: string) => change({ targetId: idOf(text) ?? text.trim() });
 
   const count = `${events.length}${trail.hasNextPage ? '+' : ''}`;
   const { period, channel, targetId } = filter;
-  const targetLabel = targetId ? (seen.targets.get(targetId) ?? targetId) : undefined;
+  const targetLabel = targetId ? (targets.get(targetId) ?? targetId) : undefined;
   const scope = [
     targetLabel,
     filter.operatorId ? operators.get(filter.operatorId) : undefined,
@@ -156,8 +169,8 @@ export function AuditPage() {
             onBlur={() => applyTarget(target)}
           />
           <datalist id={targetsId}>
-            {[...seen.targets].map(([id, label]) => (
-              <option key={id} value={label} />
+            {[...targets].map(([id, offered]) => (
+              <option key={id} value={offered} />
             ))}
           </datalist>
         </form>

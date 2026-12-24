@@ -22,6 +22,8 @@ export class DynamoAuditTrail extends DynamoAuditWriter implements AuditTrail {
   }
 
   async *read({ from, to }: { readonly from: Date; readonly to: Date }): AsyncGenerator<AuditRecord> {
+    // DynamoDB refuses a range that ends before it starts.
+    if (from > to) return;
     const days: string[] = [];
     for (let at = Date.parse(dayOf(to)); at >= Date.parse(dayOf(from)); at -= DAY_MS) days.push(dayOf(new Date(at)));
     for (let i = 0; i < days.length; i += DAYS_AT_ONCE) {

@@ -275,6 +275,8 @@ describe('trail in DynamoDB', () => {
         expect(constructor.name).toBe('QueryCommand');
         queries.push(input);
         const { ':day': day, ':from': from, ':to': to } = input.ExpressionAttributeValues as Record<string, string>;
+        // As DynamoDB does.
+        if ((from as string) > (to as string)) throw new Error('ValidationException: The BETWEEN operator requires upper bound to be greater than or equal to lower bound');
         const after = (input.ExclusiveStartKey as Item | undefined)?.SK;
         const found = items
           .filter((i) => i.PK === day && i.SK >= (from as string) && i.SK <= (to as string) && (!after || i.SK < after))
@@ -301,6 +303,14 @@ describe('trail in DynamoDB', () => {
     // One partition for each of the 21 days, and the second page of today.
     expect(queries).toHaveLength(22);
     expect(queries.every((q) => q.ScanIndexForward === false && q.TableName === 'audit')).toBe(true);
+  });
+
+  it('finds nothing in a period that ends before it starts, also within the same day', async () => {
+    const { client, queries } = fakeTable();
+    const read: AuditRecord[] = [];
+    for await (const r of new DynamoAuditTrail(client, 'audit').read({ from: START, to: new Date(START.getTime() - 60_000) })) read.push(r);
+    expect(read).toEqual([]);
+    expect(queries).toEqual([]);
   });
 
   it('stops reading when the caller has enough', async () => {

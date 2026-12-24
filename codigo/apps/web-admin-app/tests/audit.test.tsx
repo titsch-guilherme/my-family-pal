@@ -91,6 +91,20 @@ describe('the audit trail', () => {
     await table('2 eventos nos últimos 7 dias');
   });
 
+  it('[RF-BKO-AUDIT-002] C01 Filtros: tells apart two targets with the same name', async () => {
+    const [one, two] = ['usr_1', 'usr_2'].map((id) => event({ target: { type: 'user', id, label: 'Marina' } }));
+    const search = (params: URLSearchParams) => Response.json({ items: [one, two].filter((e) => !params.get('targetId') || e!.target.id === params.get('targetId')), nextCursor: null });
+    const { answer, searches } = api(['platform-admin'], { search });
+    await open('/audit', answer);
+    await table('2 eventos nos últimos 7 dias');
+    const field = screen.getByRole('combobox', { name: 'Alvo' });
+    const offered = [...document.querySelectorAll('datalist option')].map((o) => (o as HTMLOptionElement).value);
+    expect(offered).toEqual(['Marina · usr_1', 'Marina · usr_2']);
+    await userEvent.type(field, 'Marina · usr_2{Enter}');
+    await table('1 eventos: Marina · usr_2');
+    expect(searches.at(-1)).toMatchObject({ targetId: 'usr_2' });
+  });
+
   it('shows everything the trail keeps of the chosen event', async () => {
     await open('/audit', api(['platform-admin']).answer);
     await table('2 eventos nos últimos 7 dias');
