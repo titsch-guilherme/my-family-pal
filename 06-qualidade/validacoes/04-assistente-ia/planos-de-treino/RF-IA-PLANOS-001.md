@@ -74,16 +74,23 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
 | C01 Pedido com o que falta perguntado | agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C01 Pedido com o que falta perguntado | web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C02 Cartão de proposta | agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C02 Cartão de proposta | web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C03 Só exercícios da biblioteca | agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C03 Só exercícios da biblioteca | web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C04 Ajustar por conversa | agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C04 Ajustar por conversa | web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C05 Ajustar pelo botão | and |  |  |  |  |  |
 | C05 Ajustar pelo botão | ios |  |  |  |  |  |
 | C05 Ajustar pelo botão | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/propostas.test.tsx` | Local (Vitest) | E1 | passou |
 | C05 Ajustar pelo botão | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (Chromium) | E1 | passou |
 | C06 Salvar | agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C06 Salvar | web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C07 Tudo ou nada | agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C07 Tudo ou nada | web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C08 Descartar | agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C08 Descartar | web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C09 Proposta expira | agente |  |  |  |  |  |
 | C09 Proposta expira | sau |  |  |  |  |  |
 | C09 Proposta expira | and |  |  |  |  |  |
@@ -91,10 +98,15 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C09 Proposta expira | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/propostas.test.tsx` | Local (Vitest) | E1 | passou |
 | C09 Proposta expira | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (Chromium) | E1 | passou |
 | C10 Cargas | agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C10 Cargas | web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C11 Dor ou lesão | agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C11 Dor ou lesão | web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C12 Para o dependente | agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C12 Para o dependente | web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C13 Sem permissão | agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C13 Sem permissão | web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C14 Só a pedido | agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C14 Só a pedido | web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 
 ## 2. Execuções
 

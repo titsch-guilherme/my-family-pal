@@ -54,7 +54,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
 | C01 Cartão de resultado | agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
-| C01 Cartão de resultado | and, ios, web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C01 Cartão de resultado | and, ios | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C01 Cartão de resultado | web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C02 Desfazer um registro simples | agente | unitário | `codigo/servicos/api-agente/tests/agent/rf-ia-registros.test.ts` | Local (Vitest) | E1 | passou |
 | C02 Desfazer um registro simples | agente | mockado | `codigo/servicos/api-agente/tests/conversations/entries.test.ts` | Local (Vitest) | E1 | passou |
 | C02 Desfazer um registro simples | and, ios |  |  |  |  |  |

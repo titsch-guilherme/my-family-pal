@@ -56,13 +56,16 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
 | C01 Nome único | agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C01 Nome único | web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C02 Nome ambíguo | agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C02 Nome ambíguo | web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C03 Escolha por botão | agente |  |  |  |  |  |
 | C03 Escolha por botão | and |  |  |  |  |  |
 | C03 Escolha por botão | ios |  |  |  |  |  |
 | C03 Escolha por botão | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/escolha-e-avaliacao.test.tsx` | Local (Vitest) | E1 | passou |
 | C03 Escolha por botão | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (Chromium) | E1 | passou |
 | C04 Nome inexistente | agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C04 Nome inexistente | web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 
 ## 2. Execuções
 

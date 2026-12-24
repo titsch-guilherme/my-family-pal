@@ -72,6 +72,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
 | C01 Descrição com medidas | agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C01 Descrição com medidas | web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C02 Nada registrado sem o toque | and |  |  |  |  |  |
 | C02 Nada registrado sem o toque | ios |  |  |  |  |  |
 | C02 Nada registrado sem o toque | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/propostas.test.tsx` | Local (Vitest) | E1 | passou |
@@ -83,15 +84,25 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C03 Registrar | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/propostas.test.tsx` | Local (Vitest) | E1 | passou |
 | C03 Registrar | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (Chromium) | E1 | passou |
 | C04 Valores vêm do catálogo | agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C04 Valores vêm do catálogo | web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C05 Quantidade não dita | agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C05 Quantidade não dita | web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C06 Alimento não encontrado | agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C06 Alimento não encontrado | web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C07 Ambiguidade | agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C07 Ambiguidade | web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C08 Comi o planejado | agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C08 Comi o planejado | web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C09 Para o dependente | agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C09 Para o dependente | web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C10 Aviso de restrição | agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C10 Aviso de restrição | web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C11 Dia futuro | agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C11 Dia futuro | web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C12 Dependente com conta | agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C12 Dependente com conta | web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C13 Tudo ou nada | agente |  |  |  |  |  |
+| C13 Tudo ou nada | web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 
 ## 2. Execuções
 
