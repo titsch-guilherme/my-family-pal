@@ -26,7 +26,8 @@ export const reading = async <T extends object>(services: ServiceClient, { calle
   }
 };
 
-export const isRefusal = (value: object): value is Refusal => 'state' in value;
+/** By its value: a food has a `state` too. */
+export const isRefusal = (value: object): value is Refusal => 'state' in value && (value.state === 'refused' || value.state === 'failed');
 
 export interface Member {
   readonly memberId: string;

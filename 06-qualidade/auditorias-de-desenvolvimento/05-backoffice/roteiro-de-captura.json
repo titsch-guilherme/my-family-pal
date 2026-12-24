@@ -72,9 +72,12 @@
       "tela": "Busca",
       "estado": "leitura",
       "rfs": [
-        "RF-BKO-VISAO-001"
+        "RF-BKO-VISAO-001",
+        "RF-BKO-ACESSO-007"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-BKO-ACESSO-007:C01"
+      ],
       "descricao": "Papel Leitura",
       "plataformas": [
         "web"

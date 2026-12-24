@@ -94,7 +94,7 @@
     "TEXTO:opsAudit.last7": "6e06f0e78affa7a4",
     "TEXTO:opsAudit.operator": "1ed3e5f15421e574",
     "TEXTO:opsAudit.overline": "861f7461c0486275",
-    "TEXTO:opsAudit.period": "93bac5b30906e91b",
+    "TEXTO:opsAudit.period": "64220f45dacb1e5d",
     "TEXTO:opsAudit.target": "805eb7d8912fd9ee",
     "TEXTO:opsAudit.targetPlaceholder": "4d66f4fbffe59704",
     "TEXTO:opsAudit.today": "d54968a9ce006d67",
@@ -587,7 +587,7 @@
     "TEXTO:opsUser.unblockedDone": "95da7d5ccab76ecd",
     "TEXTO:opsUser.who": "f4db6382af0e9d10",
     "DADOS": "70d56485186fd86b",
-    "ROTEIRO": "420a95de574ba06b",
+    "ROTEIRO": "cb8042fd5749bcc0",
     "TEXTO:ops.checkingSession": "d9724679517030de",
     "TEXTO:ops.finishingSignIn": "23201bdc45c4b663",
     "TEXTO:ops.notFoundBody": "26027df98bb3b0b8",
@@ -880,6 +880,15 @@
       "para": "680f177a2e65e402"
     },
     {
+      "item": "ROTEIRO",
+      "classe": "mecanica",
+      "ref": "DIV-1206",
+      "em": "2026-12-24T11:22:32",
+      "sha": "22b4412d5",
+      "de": "680f177a2e65e402",
+      "para": "42b19fb01e05ae04"
+    },
+    {
       "item": "DADOS",
       "classe": "decisao",
       "ref": "DEC-1440",
@@ -1157,6 +1166,24 @@
       "sha": "6c33dff0b",
       "de": "",
       "para": "2dec92f182eb3e89"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "mecanica",
+      "ref": "DIV-1445",
+      "em": "2026-12-24T13:01:11",
+      "sha": "3f8f1d1f9",
+      "de": "420a95de574ba06b",
+      "para": "cb8042fd5749bcc0"
+    },
+    {
+      "item": "TEXTO:opsAudit.period",
+      "classe": "mecanica",
+      "ref": "DIV-1445",
+      "em": "2026-12-24T13:01:12",
+      "sha": "3f8f1d1f9",
+      "de": "93bac5b30906e91b",
+      "para": "64220f45dacb1e5d"
     }
   ]
 }

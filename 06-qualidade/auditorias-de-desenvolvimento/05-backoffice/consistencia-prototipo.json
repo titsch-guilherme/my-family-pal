@@ -1,8 +1,8 @@
 {
   "modulo": "05-backoffice",
-  "sha": "b77bcd8d",
-  "base": "b77bcd8d9ca2916d227777349a9094cc18701855",
-  "gerado_em": "2026-12-24T11:15:26",
+  "sha": "3f8f1d1f9",
+  "base": "2ef794e534423f6221b7724b7f6d29daea015fe9",
+  "gerado_em": "2026-12-24T13:00:48",
   "telas": {
     "Busca": {
       "hash": "9b8e191e457bf4fb",
@@ -277,7 +277,7 @@
       "mudou": {}
     },
     "UsoDoAssistente": {
-      "hash": "6fb87d84c84e04cd",
+      "hash": "4892b37f44466918",
       "por_tamanho": {
         "compact": {
           "nav": "rail",
@@ -312,14 +312,14 @@
         "painel": [
           "medium",
           "compact",
-          "expanded",
-          "large"
+          "large",
+          "expanded"
         ],
         "config": [
           "compact",
+          "medium",
           "expanded",
-          "large",
-          "medium"
+          "large"
         ],
         "impacto": [
           "compact",

@@ -1,5 +1,5 @@
 // Port of the family module: queries and commands of servico-identidade-familia (contracts in
-// codigo/contratos/family). Implemented by the HTTP adapter and by the in-memory fake.
+// codigo/contratos/family), and the training defaults of a member, of servico-saude (codigo/contratos/health). Implemented by the HTTP adapter and by the in-memory fake.
 
 import type {
   FamilySummary,
@@ -12,6 +12,7 @@ import type {
   MyContext,
   PendingInvite,
 } from './family.ts';
+import type { TrainingDefaults } from './training-defaults.ts';
 
 export interface Call {
   readonly signal?: AbortSignal | undefined;
@@ -27,6 +28,10 @@ export interface FamilyGateway {
   getInvitePreview(token: string, call?: Call): Promise<InvitePreview>;
   /** Same link and validity of an open invite, to share it again (QRY-GetInviteShareLink, RF-IDF-CONVITE-006, ADR-0041). */
   getInviteShareLink(familyId: string, inviteId: string, call?: Call): Promise<InviteShareLink>;
+
+  /** Health service (QRY-GetTrainingDefaults, CMD-SetTrainingDefaults; RF-SAU-TREINO-019): the four values go together. */
+  getTrainingDefaults(familyId: string, memberId: string, call?: Call): Promise<TrainingDefaults>;
+  setTrainingDefaults(familyId: string, memberId: string, defaults: TrainingDefaults): Promise<void>;
 
   createFamily(name: string): Promise<{ readonly familyId: string; readonly memberId: string }>;
   renameFamily(familyId: string, name: string): Promise<void>;

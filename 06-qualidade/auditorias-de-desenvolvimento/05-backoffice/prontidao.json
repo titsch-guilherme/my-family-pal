@@ -1,16 +1,18 @@
 {
   "modulo": "05-backoffice",
-  "sha": "cb15e30c8",
-  "data": "2026-12-24T11:24:14",
+  "sha": "3f8f1d1f9",
+  "data": "2026-12-24T13:01:19",
   "pronto": false,
-  "bloqueios": 3,
+  "bloqueios": 1,
   "secoes": [
     {
       "chave": "requisitos",
       "titulo": "Requisitos aprovados e sem mudança depois",
-      "bloqueios": [],
+      "bloqueios": [
+        "1 item(ns) aprovados e alterados depois (nova rodada, ou `recarimbar` se a correção foi mecânica): ART-DADOS-EXEMPLO"
+      ],
       "avisos": [],
-      "resumo": "62 de 62 RFs prontos"
+      "resumo": "63 de 63 RFs prontos"
     },
     {
       "chave": "prototipo",
@@ -48,11 +50,7 @@
     {
       "chave": "matriz",
       "titulo": "Matriz cenário → estado → item do roteiro",
-      "bloqueios": [
-        "1 de 166 cenários sem estado declarado no roteiro (`criterios`) nem em `cenarios_sem_estado`, ex.: RF-BKO-ACESSO-008 C01 \"Entrar com o método de reserva e trocar a passkey\"",
-        "1 estado(s) de protótipo sem item no roteiro nem em `estados_sem_captura`, ex.: Entrar `codigoReserva`",
-        "RF-BKO-ACESSO-007: sem item no roteiro para a tela Busca em Web (acrescente o item, ou decida `telas_por_plataforma` / `adiamentos`)"
-      ],
+      "bloqueios": [],
       "avisos": [
         "RF-BKO-ACAO-004: cita regras ou requisitos de IDF (telas: FichaFamilia); se a tela só fecha com esse módulo, registre um adiamento",
         "RF-BKO-ACAO-005: cita regras ou requisitos de IDF (telas: FichaFamilia); se a tela só fecha com esse módulo, registre um adiamento",
@@ -61,7 +59,7 @@
         "RF-BKO-CATBASE-005: cita regras ou requisitos de ALI (telas: Catalogo); se a tela só fecha com esse módulo, registre um adiamento",
         "RF-BKO-CATBASE-006: cita regras ou requisitos de ALI (telas: Catalogo); se a tela só fecha com esse módulo, registre um adiamento"
       ],
-      "resumo": "165 de 166 cenários ligados a um estado"
+      "resumo": "166 de 166 cenários ligados a um estado"
     },
     {
       "chave": "dados",
