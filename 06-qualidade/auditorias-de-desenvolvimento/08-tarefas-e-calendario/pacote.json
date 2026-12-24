@@ -192,10 +192,10 @@
     "TEXTO:datePicker.noteNoFuture": "bbc22285bc857e82",
     "TEXTO:datePicker.previousMonth": "2465ba6c511ccda5",
     "TEXTO:datePicker.previousYear": "665095d3e6365658",
-    "TEXTO:datePicker.today": "5135880ec6e363a0",
+    "TEXTO:datePicker.today": "3e64b88107ff745c",
     "TEXTO:datePicker.typeDate": "c23efea9e82bd518",
     "TEXTO:datePicker.use": "fea5a9a419233f2b",
-    "TEXTO:datePicker.yesterday": "8dedd5a4b1d19530",
+    "TEXTO:datePicker.yesterday": "ccc019d857a03bb8",
     "TEXTO:eventForm.atStart": "70b2bf25d766f9ae",
     "TEXTO:eventForm.dayBeforeAt": "7b640fd13e7c2f79",
     "TEXTO:eventForm.edit": "d3f194b9cf90fe5a",
@@ -624,5 +624,24 @@
     "DADOS": "3f59bc117c9365db",
     "ROTEIRO": "de7329b153bc58ab"
   },
-  "mudancas": []
+  "mudancas": [
+    {
+      "item": "TEXTO:datePicker.today",
+      "classe": "mecanica",
+      "ref": "DIV-1582",
+      "em": "2026-12-24T10:46:32",
+      "sha": "eaf8477c8",
+      "de": "5135880ec6e363a0",
+      "para": "3e64b88107ff745c"
+    },
+    {
+      "item": "TEXTO:datePicker.yesterday",
+      "classe": "mecanica",
+      "ref": "DIV-1582",
+      "em": "2026-12-24T10:46:33",
+      "sha": "eaf8477c8",
+      "de": "8dedd5a4b1d19530",
+      "para": "ccc019d857a03bb8"
+    }
+  ]
 }
