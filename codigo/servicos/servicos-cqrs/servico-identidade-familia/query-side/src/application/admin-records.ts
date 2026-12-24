@@ -50,7 +50,7 @@ export const createAdminRecords = (directory: AccountDirectory, clock: Clock, de
       sessions: accesses
         .flatMap(({ clientId, lastUsedAt }) => {
           const device = devices[clientId];
-          return device && lastUsedAt >= signedInSince ? [{ device, lastUsedAt }] : [];
+          return device && lastUsedAt >= signedInSince && lastUsedAt > (user.sessionsEndedAt ?? '') ? [{ device, lastUsedAt }] : [];
         })
         .sort((a, b) => b.lastUsedAt.localeCompare(a.lastUsedAt)),
       openPrivacyRequests: [],

@@ -23469,6 +23469,29 @@
       "comparado_em": "2026-12-20T04:54:07"
     },
     {
+      "arquivo": "web-biblioteca-exercicios-adicionar-video-compact.png",
+      "plataforma": "web",
+      "roteiro": "biblioteca-exercicios-adicionar-video",
+      "tela": "BibliotecaExercicios",
+      "estado": "adicionarVideo",
+      "tamanho": "compact",
+      "tema": "claro",
+      "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/BibliotecaExercicios/BibliotecaExercicios.dc.html",
+      "prototipo_img": "proto-BibliotecaExercicios-adicionarVideo-compact-light-web.png",
+      "diff_img": "diff-web-biblioteca-exercicios-adicionar-video-compact.png",
+      "ssim": 0.9982,
+      "layout": 1,
+      "cor": 0.9973,
+      "conteudo": 0.5471,
+      "aderencia": 0.9985,
+      "deslocamento": 0,
+      "regioes": [],
+      "limiar": 0.95,
+      "status": "ok",
+      "sha": "2a74748049",
+      "comparado_em": "2026-12-24T20:45:26"
+    },
+    {
       "arquivo": "web-biblioteca-exercicios-criar-compact-escuro.png",
       "plataforma": "web",
       "roteiro": "biblioteca-exercicios-criar",
@@ -23511,8 +23534,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "262fb67e9",
-      "comparado_em": "2026-12-23T19:47:36"
+      "sha": "2a74748049",
+      "comparado_em": "2026-12-24T20:45:27"
     },
     {
       "arquivo": "web-biblioteca-exercicios-detalhe-compact-escuro.png",
@@ -23548,34 +23571,40 @@
       "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/BibliotecaExercicios/BibliotecaExercicios.dc.html",
       "prototipo_img": "proto-BibliotecaExercicios-detalhe-compact-light-web.png",
       "diff_img": "diff-web-biblioteca-exercicios-detalhe-compact.png",
-      "ssim": 0.4465,
-      "layout": 0.9564,
-      "cor": 0.9924,
-      "conteudo": 0.7379,
-      "aderencia": 0.7087,
+      "ssim": 0.9975,
+      "layout": 1,
+      "cor": 0.9946,
+      "conteudo": 0.6103,
+      "aderencia": 0.9977,
       "deslocamento": 0,
-      "regioes": [
-        {
-          "tipo": "tom diferente",
-          "area": 0.0303,
-          "x": 0.472,
-          "y": 0.322,
-          "w": 0.513,
-          "h": 0.161
-        },
-        {
-          "tipo": "faltando",
-          "area": 0.0203,
-          "x": 0.41,
-          "y": 0.682,
-          "w": 0.492,
-          "h": 0.057
-        }
-      ],
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "262fb67e9",
-      "comparado_em": "2026-12-23T19:47:37"
+      "status": "ok",
+      "sha": "2a74748049",
+      "comparado_em": "2026-12-24T20:45:28"
+    },
+    {
+      "arquivo": "web-biblioteca-exercicios-detalhe-video-compact.png",
+      "plataforma": "web",
+      "roteiro": "biblioteca-exercicios-detalhe-video",
+      "tela": "BibliotecaExercicios",
+      "estado": "detalheVideo",
+      "tamanho": "compact",
+      "tema": "claro",
+      "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/BibliotecaExercicios/BibliotecaExercicios.dc.html",
+      "prototipo_img": "proto-BibliotecaExercicios-detalheVideo-compact-light-web.png",
+      "diff_img": "diff-web-biblioteca-exercicios-detalhe-video-compact.png",
+      "ssim": 0.9976,
+      "layout": 1,
+      "cor": 0.9946,
+      "conteudo": 0.6201,
+      "aderencia": 0.9977,
+      "deslocamento": 0,
+      "regioes": [],
+      "limiar": 0.95,
+      "status": "ok",
+      "sha": "2a74748049",
+      "comparado_em": "2026-12-24T20:45:29"
     },
     {
       "arquivo": "web-biblioteca-exercicios-filtro-compact-escuro.png",
@@ -23620,8 +23649,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "262fb67e9",
-      "comparado_em": "2026-12-23T19:47:38"
+      "sha": "2a74748049",
+      "comparado_em": "2026-12-24T20:45:31"
     },
     {
       "arquivo": "web-biblioteca-exercicios-filtros-compact.png",
@@ -23643,8 +23672,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "262fb67e9",
-      "comparado_em": "2026-12-23T19:47:40"
+      "sha": "2a74748049",
+      "comparado_em": "2026-12-24T20:45:32"
     },
     {
       "arquivo": "web-biblioteca-exercicios-historico-compact-escuro.png",
@@ -23689,8 +23718,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "262fb67e9",
-      "comparado_em": "2026-12-23T19:47:41"
+      "sha": "2a74748049",
+      "comparado_em": "2026-12-24T20:45:33"
     },
     {
       "arquivo": "web-biblioteca-exercicios-historico-membro-compact-escuro.png",
@@ -23735,8 +23764,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "262fb67e9",
-      "comparado_em": "2026-12-23T19:47:42"
+      "sha": "2a74748049",
+      "comparado_em": "2026-12-24T20:45:35"
     },
     {
       "arquivo": "web-biblioteca-exercicios-ingles-compact-escuro.png",
@@ -23781,8 +23810,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "262fb67e9",
-      "comparado_em": "2026-12-23T19:47:44"
+      "sha": "2a74748049",
+      "comparado_em": "2026-12-24T20:45:36"
     },
     {
       "arquivo": "web-biblioteca-exercicios-lista-compact-escuro.png",
@@ -23827,8 +23856,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "463103d43",
-      "comparado_em": "2026-12-23T20:24:12"
+      "sha": "2a74748049",
+      "comparado_em": "2026-12-24T20:45:37"
     },
     {
       "arquivo": "web-biblioteca-exercicios-lista-expanded-escuro.png",
@@ -23873,8 +23902,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "463103d43",
-      "comparado_em": "2026-12-23T20:24:13"
+      "sha": "2a74748049",
+      "comparado_em": "2026-12-24T20:45:39"
     },
     {
       "arquivo": "web-biblioteca-exercicios-lista-large-escuro.png",
@@ -23919,8 +23948,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "463103d43",
-      "comparado_em": "2026-12-23T20:24:15"
+      "sha": "2a74748049",
+      "comparado_em": "2026-12-24T20:45:40"
     },
     {
       "arquivo": "web-biblioteca-exercicios-lista-medium-escuro.png",
@@ -23965,8 +23994,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "463103d43",
-      "comparado_em": "2026-12-23T20:24:16"
+      "sha": "2a74748049",
+      "comparado_em": "2026-12-24T20:45:41"
     },
     {
       "arquivo": "web-biblioteca-exercicios-trocar-compact-escuro.png",
@@ -24057,8 +24086,31 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "262fb67e9",
-      "comparado_em": "2026-12-23T19:47:52"
+      "sha": "2a74748049",
+      "comparado_em": "2026-12-24T20:45:43"
+    },
+    {
+      "arquivo": "web-biblioteca-exercicios-video-invalido-compact.png",
+      "plataforma": "web",
+      "roteiro": "biblioteca-exercicios-video-invalido",
+      "tela": "BibliotecaExercicios",
+      "estado": "videoInvalido",
+      "tamanho": "compact",
+      "tema": "claro",
+      "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/BibliotecaExercicios/BibliotecaExercicios.dc.html",
+      "prototipo_img": "proto-BibliotecaExercicios-videoInvalido-compact-light-web.png",
+      "diff_img": "diff-web-biblioteca-exercicios-video-invalido-compact.png",
+      "ssim": 0.9982,
+      "layout": 1,
+      "cor": 0.9973,
+      "conteudo": 0.5471,
+      "aderencia": 0.9985,
+      "deslocamento": 0,
+      "regioes": [],
+      "limiar": 0.95,
+      "status": "ok",
+      "sha": "2a74748049",
+      "comparado_em": "2026-12-24T20:45:44"
     },
     {
       "arquivo": "web-execucao-treino-adicionar-na-hora-compact-escuro.png",
@@ -24241,8 +24293,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "2eed81d2f",
-      "comparado_em": "2026-12-24T16:31:46"
+      "sha": "2a74748049",
+      "comparado_em": "2026-12-24T20:45:45"
     },
     {
       "arquivo": "web-execucao-treino-descanso-fim-compact-escuro.png",
@@ -24379,8 +24431,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "262fb67e9",
-      "comparado_em": "2026-12-23T19:47:55"
+      "sha": "2a74748049",
+      "comparado_em": "2026-12-24T20:45:47"
     },
     {
       "arquivo": "web-execucao-treino-livre-compact-escuro.png",
@@ -24701,8 +24753,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "262fb67e9",
-      "comparado_em": "2026-12-23T19:47:56"
+      "sha": "2a74748049",
+      "comparado_em": "2026-12-24T20:45:48"
     },
     {
       "arquivo": "web-execucao-treino-retomar-compact-escuro.png",
@@ -27369,8 +27421,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "2eed81d2f",
-      "comparado_em": "2026-12-24T16:32:35"
+      "sha": "2a74748049",
+      "comparado_em": "2026-12-24T20:45:49"
     },
     {
       "arquivo": "web-resumo-treino-resumo-expanded-escuro.png",
@@ -27415,8 +27467,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "2eed81d2f",
-      "comparado_em": "2026-12-24T16:32:37"
+      "sha": "2a74748049",
+      "comparado_em": "2026-12-24T20:45:51"
     },
     {
       "arquivo": "web-resumo-treino-resumo-large-escuro.png",
@@ -27461,8 +27513,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "2eed81d2f",
-      "comparado_em": "2026-12-24T16:32:38"
+      "sha": "2a74748049",
+      "comparado_em": "2026-12-24T20:45:52"
     },
     {
       "arquivo": "web-resumo-treino-resumo-medium-escuro.png",
@@ -27507,8 +27559,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "2eed81d2f",
-      "comparado_em": "2026-12-24T16:32:39"
+      "sha": "2a74748049",
+      "comparado_em": "2026-12-24T20:45:53"
     },
     {
       "arquivo": "web-resumo-treino-salvo-compact-escuro.png",

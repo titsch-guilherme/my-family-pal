@@ -11,6 +11,8 @@ export interface EventDataMap {
   readonly TaskOccurrenceSkipped: { readonly occurrenceKey: string };
   readonly TaskOccurrenceUnskipped: { readonly occurrenceKey: string };
   readonly TaskOccurrenceClaimed: { readonly occurrenceKey: string; readonly memberId: string | null };
+  readonly TaskTemplateSaved: { readonly templateId: string };
+  readonly TaskTemplateDeleted: { readonly templateId: string };
   readonly TaskDayCompleted: { readonly memberId: string; readonly date: string };
 }
 

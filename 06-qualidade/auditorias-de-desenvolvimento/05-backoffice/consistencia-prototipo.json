@@ -1,8 +1,8 @@
 {
   "modulo": "05-backoffice",
-  "sha": "d8d0e98d6",
-  "base": "origin/main",
-  "gerado_em": "2026-12-24T19:09:54",
+  "sha": "09b8ac1604",
+  "base": "31c97d97cde588839865d13114466077b6aa8b78",
+  "gerado_em": "2026-12-24T20:26:25",
   "telas": {
     "Busca": {
       "hash": "9b8e191e457bf4fb",
@@ -243,7 +243,7 @@
       "mudou": {}
     },
     "Trilha": {
-      "hash": "0e004162b2b8a7f1",
+      "hash": "8b066feaa9960b2b",
       "por_tamanho": {
         "compact": {
           "nav": "rail",
@@ -274,7 +274,26 @@
           "estados_diferentes": 0
         }
       },
-      "mudou": {}
+      "mudou": {
+        "lista": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "filtrada": [
+          "expanded",
+          "large",
+          "compact",
+          "medium"
+        ],
+        "exportar": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ]
+      }
     },
     "UsoDoAssistente": {
       "hash": "4892b37f44466918",
@@ -311,15 +330,74 @@
       "mudou": {}
     }
   },
-  "escopo": {},
-  "achados": [],
+  "escopo": {
+    "Trilha": {
+      "rfs": [
+        "RF-BKO-AUDIT-001",
+        "RF-BKO-AUDIT-002",
+        "RF-BKO-AUDIT-003"
+      ],
+      "capacidades": [
+        "trilha-de-auditoria"
+      ],
+      "telas_sem_mudanca": []
+    }
+  },
+  "achados": [
+    {
+      "checagem": "parcial",
+      "tela": "Trilha",
+      "detalhe": "`mfp-badge` \"web\": 3× → 1×, ou com outra forma em Trilha: filtrada@compact, filtrada@expanded, filtrada@large, filtrada@medium; continua como era em Trilha: proprias@compact, proprias@expanded, proprias@large, proprias@medium",
+      "onde": [
+        "Trilha:proprias@compact",
+        "Trilha:proprias@expanded",
+        "Trilha:proprias@large",
+        "Trilha:proprias@medium"
+      ],
+      "ocorrencias": 4,
+      "bloqueia": false
+    },
+    {
+      "checagem": "parcial",
+      "tela": "Trilha",
+      "detalhe": "`mfp-button` \"Revelou dados sensíveis\": saiu em Trilha: filtrada@compact, filtrada@expanded, filtrada@large, filtrada@medium; continua como era em Trilha: exportar@compact, exportar@expanded, exportar@large, exportar@medium, lista@compact, lista@expanded (+6)",
+      "onde": [
+        "Trilha:exportar@compact",
+        "Trilha:exportar@expanded",
+        "Trilha:exportar@large",
+        "Trilha:exportar@medium",
+        "Trilha:lista@compact",
+        "Trilha:lista@expanded",
+        "Trilha:lista@large",
+        "Trilha:lista@medium",
+        "Trilha:proprias@compact",
+        "Trilha:proprias@expanded",
+        "Trilha:proprias@large",
+        "Trilha:proprias@medium"
+      ],
+      "ocorrencias": 12,
+      "bloqueia": false
+    },
+    {
+      "checagem": "parcial",
+      "tela": "Trilha",
+      "detalhe": "`mfp-button` \"Removeu membro\": largura/posição/fonte (2, 8, 14) → (1, 8, 14) (vigésimos da tela, px) em Trilha: filtrada@large; continua como era em Trilha: exportar@large, lista@large, proprias@large",
+      "onde": [
+        "Trilha:exportar@large",
+        "Trilha:lista@large",
+        "Trilha:proprias@large"
+      ],
+      "ocorrencias": 3,
+      "bloqueia": false
+    }
+  ],
   "aceitos": [],
   "resumo": {
     "telas": 9,
-    "celulas": 396,
-    "telas_mudadas": 0,
+    "celulas": 400,
+    "telas_mudadas": 1,
     "bloqueios": 0,
-    "conferir": 0,
+    "conferir": 3,
     "aceitos": 0
   }
 }

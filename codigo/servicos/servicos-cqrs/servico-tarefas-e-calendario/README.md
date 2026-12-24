@@ -8,7 +8,7 @@ atualizado: 2026-12-24
 
 # servico-tarefas-e-calendario
 
-Código do serviço do módulo `08-tarefas-e-calendario`. Já tem rotinas, tarefas domésticas, o quadro do dia, a edição, a exclusão e a busca. Criado com `node scripts/new-service.ts servico-tarefas-e-calendario planner`. Rotas: `/api/planner/v1/commands/<Command>` e `/api/planner/v1/queries/<Query>`.
+Código do serviço do módulo `08-tarefas-e-calendario`. Já tem rotinas, tarefas domésticas, o quadro do dia, a edição, a exclusão, a busca e a caixa de tarefas (modelos). Criado com `node scripts/new-service.ts servico-tarefas-e-calendario planner`. Rotas: `/api/planner/v1/commands/<Command>` e `/api/planner/v1/queries/<Query>`.
 
 | Pasta | Pacote | O que é |
 |---|---|---|
@@ -18,6 +18,6 @@ Código do serviço do módulo `08-tarefas-e-calendario`. Já tem rotinas, taref
 
 Os dois lados calculam as mesmas ocorrências: o command para saber se a marca é permitida, a query para montar o quadro. Por isso o domínio fica em `shared` e não é copiado.
 
-**Ainda não tem:** saldo de estrelas, modelos, lembretes, calendário, hábitos e cronômetro. Cada um entra com a sua capacidade. Enquanto isso, `saveAsTemplate` é recusado (`templates-unavailable`), e `openRewardRequests` é `0`. "Excluir tudo" apaga o conteúdo da série na hora; as marcas dela, que só têm ids e datas, deixam de aparecer e ainda precisam de uma limpeza em segundo plano.
+**Ainda não tem:** saldo de estrelas, lembretes, calendário, hábitos e cronômetro. Cada um entra com a sua capacidade. Enquanto isso, `openRewardRequests` é `0`. Com a caixa cheia (100 modelos), `saveAsTemplate` cria a tarefa e a resposta vem sem `templateId`. "Excluir tudo" apaga o conteúdo da série na hora; as marcas dela, que só têm ids e datas, deixam de aparecer e ainda precisam de uma limpeza em segundo plano.
 
 Testes por cenário: `pnpm --filter "@mfp/servico-tarefas-e-calendario-*" run "/^(typecheck|test)$/"` (a partir de `codigo/`). No ambiente local, portas `4140` e `4141`. Estrutura e regras gerais: [`_template-servico`](../_template-servico/README.md). Ficha: [`04-componentes/servicos-cqrs/servico-tarefas-e-calendario`](../../../../04-componentes/servicos-cqrs/servico-tarefas-e-calendario/README.md).

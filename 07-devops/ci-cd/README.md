@@ -44,7 +44,7 @@ flowchart LR
 | `ci-web-app.yml` | `codigo/apps/web-app/**`, `codigo/pacotes/web-*/**`, `codigo/pacotes/ui-web/**`, `codigo/contratos/**`, base | Linux | Shell + **um job por remote** alterado (matriz); seção 3.1 |
 | `ci-web-admin-app.yml` | `codigo/apps/web-admin-app/**` + pacotes web, contratos, base | Linux | Seção 3.1 |
 | `ci-landing-page.yml` | `codigo/apps/landing-page/**` + pacotes web, base | Linux | Seção 3.1 |
-| `ci-app-android.yml` | `codigo/apps/app-android/**`, `codigo/contratos/**`, `01-requisitos-funcionais/_artefatos/**` | Linux | Seção 3.4 (sem emulador) |
+| `ci-app-android.yml` | `codigo/apps/app-android/**`, `codigo/contratos/**`, `01-requisitos-funcionais/_artefatos/**` (na `main`, a mesma lista em `on.push.paths`) | Linux | Seção 3.4 (sem emulador). Na `main`, uma execução roda e só a mais nova espera |
 | `ci-app-ios.yml` | `codigo/apps/app-ios/**` | Linux | Seção 3.4 (sem Mac) |
 | `ci-servicos.yml` | `codigo/servicos/servicos-cqrs/**`, `codigo/pacotes/service-kit/**`, `codigo/contratos/**`, base | Linux + DynamoDB Local | Matriz serviço × lado; seção 3.2 |
 | `ci-api-agente.yml` | `codigo/servicos/api-agente/**`, `service-kit`, contratos, base | Linux | Seção 3.3 |
@@ -159,11 +159,11 @@ O GitHub roda no máximo 20 jobs ao mesmo tempo no repositório. Em 2026-12-24 h
 
 | Item | Como é |
 |---|---|
-| Quando liga | Uma função olha a fila a cada minuto e liga uma máquina por job à espera, até **2 ao mesmo tempo**. Fila vazia, nenhuma máquina |
+| Quando liga | Uma função olha a fila a cada minuto e liga uma máquina por job à espera, até **6 ao mesmo tempo** (`DEC-1690`). Fila vazia, nenhuma máquina. Com 2, em 2026-12-24, 15 jobs chegaram a esperar mais de 1 hora |
 | Máquina | EC2 spot de 8 vCPUs (sob demanda se faltar spot), Ubuntu 24.04. Roda **um** job e é apagada: nenhum job vê o que outro deixou |
-| O que roda nela | Só o `verify` do `ci-app-android.yml`, que não usa segredo |
+| O que roda nela | Só o `verify` do `ci-app-android.yml` nos PRs do próprio repositório, que não usa segredo. Na `main` ele roda nos runners do GitHub |
 | Ligar e desligar | Variável do repositório `MFP_ANDROID_RUNNER` com o valor `mfp-ci`. Sem a variável, o job volta aos runners do GitHub. Runbook em [`operacao` §3.4](../operacao/README.md#34-ligar-trocar-o-token-ou-desligar-os-runners-próprios) |
-| Custo | US$ 0,16 a 0,27 por hora de máquina no spot de 2026-12-24, US$ 0,03 a 0,06 por job de 12 min (com o boot). Ficam sempre ligados, com o orçamento de `dev` em US$ 40 por mês (`DEC-1653`). O orçamento só avisa: as duas máquinas ocupadas sem parar custam US$ 8 a 13 por dia, e nada no código limita o gasto. No ritmo de 2026-12-24 (de 60 a 100 `verify` por dia, a cerca de US$ 0,05 cada), são US$ 3 a 5 por dia, e um mês inteiro assim passa dos US$ 40. Passou do previsto, desligar pela variável |
+| Custo | US$ 0,16 a 0,27 por hora de máquina no spot de 2026-12-24, US$ 0,03 a 0,06 por job de 12 min (com o boot). Ficam sempre ligados, com o orçamento de `dev` em US$ 40 por mês (`DEC-1653`). O orçamento só avisa: seis máquinas ocupadas sem parar custam US$ 24 a 38 por dia, e nada no código limita o gasto. O gasto segue o número de jobs, não o de máquinas: no ritmo de 2026-12-24, só os PRs custam de US$ 4 a 5 por dia (estimativa), e um mês inteiro assim passa dos US$ 40. Passou do previsto, desligar pela variável |
 
 **O repositório é público, e um job roda o código do PR.** Por isso: PR de fork vai sempre para os runners do GitHub, e a máquina recusa, antes do primeiro passo, um job de fork que peça o rótulo dela; a rede é separada e não aceita conexão de fora; a máquina não tem role da AWS; o usuário do job não tem `sudo` nem lê os metadados da instância. Workflow com segredo ou com OIDC não vai para esses runners sem uma decisão nova.
 
