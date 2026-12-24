@@ -260,3 +260,4 @@ export {
   type WidgetLook,
   type WidgetMemberRingProps,
 } from './widget.tsx';
+export { WorkoutCoach, WorkoutCoachCollapsed, WorkoutCoachStrip, type CoachValue, type WorkoutCoachProps } from './workout-coach.tsx';
