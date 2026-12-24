@@ -19,43 +19,43 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 
 | Tipo | Artefato | Hash | Validado por |
 |---|---|---|---|
-| RF | `RF-ALI-ALIMENTO-020` | `ec4c882b4c26ee21` | — |
-| Cenário | `Fonte do produto no detalhe` | `f3ec0f08e496e48a` | — |
-| Cenário | `A cópia da família mantém a fonte` | `25b81b1e17946595` | — |
-| Cenário | `Alérgenos que a fonte não informa` | `159dc5ec05c78470` | — |
-| Cenário | `Alimento genérico antes do produto de marca` | `2c0c4ba5d71e3fc1` | — |
-| Cenário | `Mesmo código nas duas fontes` | `c21a826d415e156f` | — |
-| Cenário | `Nome do produto em português` | `9ba1418ccc23d37f` | — |
-| Cenário | `Produto com dados ruins fica fora` | `6881726b4a30b351` | — |
-| RN | `RN-ALI-ALIMENTO-022` | `9a1fa3c24c4ededb` | — |
-| Contrato | `codigo/contratos/nutrition/commands/AddFoodToFamilyCatalog.v1.json` | `c0a34c6246897d96` | — |
-| Contrato | `codigo/contratos/nutrition/queries/GetFood.v1.json` | `486cb941530372d7` | — |
-| Contrato | `codigo/contratos/nutrition/queries/LookupFoodByBarcode.v1.json` | `986eab8274f2b607` | — |
-| Contrato | `codigo/contratos/nutrition/queries/SearchFoods.v1.json` | `a656e74fefed95c9` | — |
-| Tela | `alimentacao/AdicionarAlimento` | `abb8ffcd6f04b711` | — |
-| Tela | `alimentacao/Alimentos` | `b02ff1dfa0b29eab` | — |
-| Componente | `ActionDock` | `d67f7589857e9fd0` | — |
-| Componente | `Badge` | `ee6d5a9ea892e214` | — |
-| Componente | `Banner` | `ccded58ba9b878c6` | — |
-| Componente | `Button` | `14619664fcc3d575` | — |
-| Componente | `Checkbox` | `ea5728feccf3b51b` | — |
-| Componente | `Chip` | `7b4bc821aeb40fc0` | — |
-| Componente | `EmptyState` | `e81b481a75b072a7` | — |
-| Componente | `EnergySummaryCompact` | `b9fbf30b430c0ebe` | — |
-| Componente | `Fab` | `721c3d9673ee8979` | — |
-| Componente | `Field` | `d52ff7b13a7cc200` | — |
-| Componente | `FoodItem` | `5f00a26c7b5ea326` | — |
-| Componente | `IconButton` | `9f61e15a74322502` | — |
-| Componente | `ListItem` | `e28783b7588ad6d2` | — |
-| Componente | `MacroSplit` | `86205948271f3231` | — |
-| Componente | `NavigationRail` | `6018bfc482d1154d` | — |
-| Componente | `NutritionFacts` | `6f65d6a0fe9b0872` | — |
-| Componente | `ScannerFrame` | `b9f5c2dcf93fe1d5` | — |
-| Componente | `SegmentedControl` | `7abe6fd2d73d2460` | — |
-| Componente | `Sheet` | `3bc0c698c67722db` | — |
-| Componente | `Snackbar` | `4043294fb5739ed8` | — |
-| Componente | `TabBar` | `09a5d97222cbf08e` | — |
-| Componente | `TopBar` | `b587f4f3dccd38b7` | — |
+| RF | `RF-ALI-ALIMENTO-020` | `ec4c882b4c26ee21` | E1 |
+| Cenário | `Fonte do produto no detalhe` | `f3ec0f08e496e48a` | E1 |
+| Cenário | `A cópia da família mantém a fonte` | `25b81b1e17946595` | E1 |
+| Cenário | `Alérgenos que a fonte não informa` | `159dc5ec05c78470` | E1 |
+| Cenário | `Alimento genérico antes do produto de marca` | `2c0c4ba5d71e3fc1` | E1 |
+| Cenário | `Mesmo código nas duas fontes` | `c21a826d415e156f` | E1 |
+| Cenário | `Nome do produto em português` | `9ba1418ccc23d37f` | E1 |
+| Cenário | `Produto com dados ruins fica fora` | `6881726b4a30b351` | E1 |
+| RN | `RN-ALI-ALIMENTO-022` | `9a1fa3c24c4ededb` | E1 |
+| Contrato | `codigo/contratos/nutrition/commands/AddFoodToFamilyCatalog.v1.json` | `c0a34c6246897d96` | E1 |
+| Contrato | `codigo/contratos/nutrition/queries/GetFood.v1.json` | `486cb941530372d7` | E1 |
+| Contrato | `codigo/contratos/nutrition/queries/LookupFoodByBarcode.v1.json` | `986eab8274f2b607` | E1 |
+| Contrato | `codigo/contratos/nutrition/queries/SearchFoods.v1.json` | `a656e74fefed95c9` | E1 |
+| Tela | `alimentacao/AdicionarAlimento` | `abb8ffcd6f04b711` | E1 |
+| Tela | `alimentacao/Alimentos` | `b02ff1dfa0b29eab` | E1 |
+| Componente | `ActionDock` | `d67f7589857e9fd0` | E1 |
+| Componente | `Badge` | `ee6d5a9ea892e214` | E1 |
+| Componente | `Banner` | `ccded58ba9b878c6` | E1 |
+| Componente | `Button` | `14619664fcc3d575` | E1 |
+| Componente | `Checkbox` | `ea5728feccf3b51b` | E1 |
+| Componente | `Chip` | `7b4bc821aeb40fc0` | E1 |
+| Componente | `EmptyState` | `e81b481a75b072a7` | E1 |
+| Componente | `EnergySummaryCompact` | `b9fbf30b430c0ebe` | E1 |
+| Componente | `Fab` | `721c3d9673ee8979` | E1 |
+| Componente | `Field` | `d52ff7b13a7cc200` | E1 |
+| Componente | `FoodItem` | `5f00a26c7b5ea326` | E1 |
+| Componente | `IconButton` | `9f61e15a74322502` | E1 |
+| Componente | `ListItem` | `e28783b7588ad6d2` | E1 |
+| Componente | `MacroSplit` | `86205948271f3231` | E1 |
+| Componente | `NavigationRail` | `6018bfc482d1154d` | E1 |
+| Componente | `NutritionFacts` | `6f65d6a0fe9b0872` | E1 |
+| Componente | `ScannerFrame` | `b9f5c2dcf93fe1d5` | E1 |
+| Componente | `SegmentedControl` | `7abe6fd2d73d2460` | E1 |
+| Componente | `Sheet` | `3bc0c698c67722db` | E1 |
+| Componente | `Snackbar` | `4043294fb5739ed8` | E1 |
+| Componente | `TabBar` | `09a5d97222cbf08e` | E1 |
+| Componente | `TopBar` | `b587f4f3dccd38b7` | E1 |
 
 ## 1. Critérios de aceite → testes
 
@@ -84,7 +84,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
-| E1 | 2026-12-24 | `c068d0050` | Local (Vitest) | passou | PR da carga e do serviço; suítes inteiras do `servico-alimentacao`: 265 testes no command-side e 271 no query-side |
+| E1 | 2026-12-24 | `1aa29d300` | Local (Vitest) | passou | PR da carga e do serviço; suítes inteiras do `servico-alimentacao`: 265 testes no command-side e 272 no query-side |
 
 ## 3. RNF verificados junto
 
@@ -97,6 +97,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 
 | Rodada | Data | Artefatos alterados | Critérios reexecutados | Sem impacto (motivo) | Execução |
 |---|---|---|---|---|---|
+| V1 | 2026-12-24 | validação inicial | C01, C02, C03, C04, C05, C06, C07 | — | E1 |
 
 ## 5. Critérios retirados
 
