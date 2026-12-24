@@ -2,7 +2,8 @@ import { setTimeout as sleep } from 'node:timers/promises';
 import { ConflictError, ForbiddenError, NotFoundError, ValidationError } from '@mfp/service-kit/errors';
 import { AnswerText } from '../domain/answer-text.ts';
 import { previewOf, retentionCutoff, titleOf, type Message, type MessagePart } from '../domain/conversation.ts';
-import { costOf, requestCutOf, type ModelPrices, type RequestCut, type TurnLimit, type TurnLimits } from '../domain/limits.ts';
+import type { Signal, SignalCounts } from '../domain/alerts.ts';
+import { costOf, type ModelPrices, type TurnLimits } from '../domain/limits.ts';
 import { CONFIRMATION_MS, confirmationCard, currentCards, summaryOf, type PendingAction } from '../domain/pending-action.ts';
 import { EMERGENCY_NOTICE, citesEmergency } from '../domain/emergency.ts';
 import { localDate } from '../domain/local-date.ts';
@@ -21,6 +22,7 @@ import type { TurnLog } from '../ports/turn-log.ts';
 import type { RequestQuota, UsageRepository } from '../ports/usage-repository.ts';
 import { recorderFor } from './action-recorder.ts';
 import { INSTRUCTIONS, PROMPT_VERSION, contextFor } from './prompt.ts';
+import { watchRequest } from './request-watch.ts';
 import { runTurn, type TurnResult } from './turn.ts';
 
 /** Time for the tools already started to finish after the deadline of the request. */
@@ -61,20 +63,8 @@ const refused =
     return Promise.resolve();
   };
 
-/** Also learns which limit stopped the request, for the counts the team reads. */
-const watchingCuts = (log: TurnLog): { readonly log: TurnLog; readonly cut: () => RequestCut | undefined } => {
-  let cut: RequestCut | undefined;
-  return {
-    cut: () => cut,
-    log: {
-      record: (event, fields) => {
-        if (event === 'turn.limited') cut = requestCutOf(fields.limit as TurnLimit);
-        log.record(event, fields);
-      },
-      error: (error) => log.error(error),
-    },
-  };
-};
+const NO_SIGNALS: SignalCounts = { serviceRefusals: 0, executorBlocks: 0, limitedRequests: 0 };
+const signalOf = ({ userId }: Caller, { familyId, familyName, displayName }: MemberContext, at: Date, counts: SignalCounts): Signal => ({ at: at.toISOString(), familyId, familyName, userId, userName: displayName, ...counts });
 
 const isNotice = (part: MessagePart): part is NoticePart => part.type === 'notice';
 
@@ -163,7 +153,7 @@ export const sendMessageHandler = (deps: SendMessageDeps) => {
     (started: Started): Answer =>
     async (emit, log) => {
       const { caller, member, request, assistant, limits, conversationId, message, text } = started;
-      const watched = watchingCuts(log);
+      const watched = watchRequest(log);
       const { messageId } = message;
       const { userId } = caller;
       const startedAt = clock.now();
@@ -191,6 +181,8 @@ export const sendMessageHandler = (deps: SendMessageDeps) => {
         const finished = messageFrom(message, result, cards);
         const [microUsd, cut] = [costOf(result.usage, assistant.prices), watched.cut()];
         if (microUsd > 0 || cut) await usage.addFamilyUse(member, startedAt, { microUsd, cut }).catch(log.error);
+        const signals = watched.signals();
+        if (signals) await usage.addSignal(signalOf(caller, member, startedAt, signals)).catch(log.error);
         const preview = previewOf(finished);
         await conversations.finishTurn(userId, conversationId, finished, { updatedAt: clock.now().toISOString(), ...(preview ? { preview } : {}), ...(pending ? { pendingAction: pending.action } : {}) });
         // Only now: a card the person sees is one they can touch.
@@ -251,6 +243,7 @@ export const sendMessageHandler = (deps: SendMessageDeps) => {
       return async (emit, log) => {
         await answered(emit, log);
         await usage.addFamilyUse(member, now, { microUsd: 0, cut: 'monthlyCap' }).catch(log.error);
+        await usage.addSignal({ ...signalOf(caller, member, now, NO_SIGNALS), overCap: true }).catch(log.error);
       };
     }
     if (!deps.assistant) return refused(messageId, text, NOTICES.unavailable, 'unavailable');

@@ -6,6 +6,7 @@ import AdminSetFamilyAssistantCapException from '@mfp/contracts/agent/admin/comm
 import AdminSuspendAssistant from '@mfp/contracts/agent/admin/commands/AdminSuspendAssistant.v1.json' with { type: 'json' };
 import AdminGetAssistantUsage from '@mfp/contracts/agent/admin/queries/AdminGetAssistantUsage.v1.json' with { type: 'json' };
 import AdminGetAssistantUsageSettings from '@mfp/contracts/agent/admin/queries/AdminGetAssistantUsageSettings.v1.json' with { type: 'json' };
+import AdminListAssistantControls from '@mfp/contracts/agent/admin/queries/AdminListAssistantControls.v1.json' with { type: 'json' };
 import AdminListAssistantSettingChanges from '@mfp/contracts/agent/admin/queries/AdminListAssistantSettingChanges.v1.json' with { type: 'json' };
 
 const ajv = new Ajv2020({ strict: false, allErrors: true });
@@ -18,6 +19,7 @@ const validators = {
   AdminSuspendAssistant: ajv.compile(AdminSuspendAssistant['x-result']),
   AdminGetAssistantUsage: ajv.compile(AdminGetAssistantUsage.properties.result),
   AdminGetAssistantUsageSettings: ajv.compile(AdminGetAssistantUsageSettings.properties.result),
+  AdminListAssistantControls: ajv.compile(AdminListAssistantControls.properties.result),
   AdminListAssistantSettingChanges: ajv.compile(AdminListAssistantSettingChanges.properties.result),
 };
 

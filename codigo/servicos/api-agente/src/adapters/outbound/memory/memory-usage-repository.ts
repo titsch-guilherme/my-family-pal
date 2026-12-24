@@ -1,3 +1,4 @@
+import type { Signal } from '../../../domain/alerts.ts';
 import { monthOf } from '../../../domain/limits.ts';
 import { addCuts, type CutCounts, type FamilyMonth } from '../../../domain/usage-report.ts';
 import type { UsageLedger } from '../../../ports/admin/usage-ledger.ts';
@@ -8,6 +9,7 @@ export class MemoryUsageRepository implements UsageRepository, UsageLedger {
   readonly #requests = new Map<string, number>();
   readonly #months = new Map<string, FamilyMonth & { readonly month: string }>();
   readonly #days = new Map<string, CutCounts>();
+  #signals: readonly Signal[] = [];
 
   takeRequest(userId: string, now: Date, quota: RequestQuota): Promise<boolean> {
     const minute = `${userId} ${now.toISOString().slice(0, 16)}`;
@@ -30,6 +32,20 @@ export class MemoryUsageRepository implements UsageRepository, UsageLedger {
     this.#months.set(`${familyId} ${month}`, { month, familyId, familyName, microUsd: (before?.microUsd ?? 0) + microUsd, cuts: addCuts([before?.cuts ?? {}, cuts]) });
     this.#days.set(day, addCuts([this.#days.get(day) ?? {}, cuts]));
     return Promise.resolve();
+  }
+
+  addSignal(signal: Signal): Promise<void> {
+    this.#signals = [...this.#signals, signal];
+    return Promise.resolve();
+  }
+
+  forgetSignals(userId: string): Promise<void> {
+    this.#signals = this.#signals.filter((signal) => signal.userId !== userId);
+    return Promise.resolve();
+  }
+
+  signalsSince(at: string): Promise<readonly Signal[]> {
+    return Promise.resolve(this.#signals.filter((signal) => signal.at >= at));
   }
 
   forgetFamilyName(familyId: string): Promise<void> {

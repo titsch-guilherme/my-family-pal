@@ -2,6 +2,7 @@ import { createWorker } from '@mfp/service-kit';
 import { resolveSecretVariables } from '@mfp/service-kit/secrets';
 import { createAccountErasureHandler } from '../adapters/inbound/sqs/account-erasure-handler.ts';
 import { createDocumentClient } from '../adapters/outbound/dynamodb/document-client.ts';
+import { DynamoControlsStore } from '../adapters/outbound/dynamodb/admin/dynamo-controls-store.ts';
 import { DynamoConversationRepository } from '../adapters/outbound/dynamodb/dynamo-conversation-repository.ts';
 import { DynamoUsageRepository } from '../adapters/outbound/dynamodb/dynamo-usage-repository.ts';
 import { createAccountErasure } from '../application/erase-account.ts';
@@ -23,4 +24,4 @@ const worker = createWorker({
 });
 
 const client = createDocumentClient();
-export const handler = createAccountErasureHandler(createAccountErasure(new DynamoConversationRepository(client, vars.TABLE_NAME), new DynamoUsageRepository(client, vars.TABLE_NAME)), worker);
+export const handler = createAccountErasureHandler(createAccountErasure(new DynamoConversationRepository(client, vars.TABLE_NAME), new DynamoUsageRepository(client, vars.TABLE_NAME), new DynamoControlsStore(client, vars.TABLE_NAME)), worker);

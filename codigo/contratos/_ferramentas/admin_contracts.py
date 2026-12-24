@@ -288,8 +288,9 @@ op(kind="C", svc="agent", name="AdminSetAssistantMonthlyCap", desc="Altera o tet
    body=obj({"monthlyCapUsd": d("usd")}), result=obj({"previous": d("usd"), "current": d("usd"), "familiesOverCap": INT0}),
    preview_counts={"familiesLosing": "Famílias que ficam sem o assistente agora.", "familiesReturning": "Famílias que voltam a ter o assistente agora.",
                    "estimatedCostBeforeUsd": "Estimativa do custo do mês com o teto de hoje, em dólares inteiros.", "estimatedCostAfterUsd": "A mesma estimativa com o teto novo."}, events=[], rfs=["RF-BKO-USOIA-002"])
+LABEL = {"type": "string", "minLength": 1, "maxLength": 120, "description": "Nome que as listas do painel e a trilha mostram. Sem ele, mostram o id."}
 op(kind="C", svc="agent", name="AdminSetFamilyAssistantCapException", desc="Define ou troca a exceção de teto de uma família (valor, data final opcional); uma por família.", roles=R_A, reason=True, cls="config", tool="set_family_assistant_cap_exception",
-   body=obj({"familyId": ID, "monthlyCapUsd": d("usd"), "until": DATE}, ["familyId", "monthlyCapUsd"]), result=obj({"exception": d("capException")}), events=[], rfs=["RF-BKO-USOIA-003"])
+   body=obj({"familyId": ID, "familyName": LABEL, "monthlyCapUsd": d("usd"), "until": DATE}, ["familyId", "monthlyCapUsd"]), result=obj({"exception": d("capException")}), events=[], rfs=["RF-BKO-USOIA-003"])
 op(kind="C", svc="agent", name="AdminRemoveFamilyAssistantCapException", desc="Remove a exceção de teto de uma família; passa a valer o teto padrão.", roles=R_A, reason=True, cls="reversible", tool="remove_family_assistant_cap_exception",
    body=obj({"familyId": ID}), events=[], rfs=["RF-BKO-USOIA-003"])
 op(kind="C", svc="agent", name="AdminSetAssistantRequestLimits", desc="Altera os limites por pedido do agente (ADR-0063 §7); campos omitidos ficam como estão.", roles=R_A, reason=True, cls="config", tool="set_assistant_request_limits",
@@ -315,15 +316,17 @@ PAUSE = obj({"scope": enum("user", "family"), "userId": nullable(ID), "userName"
 ALERT = obj({"kind": enum("service-refusals", "executor-blocks", "third-party-content", "limited-requests", "early-monthly-cap"), "userId": nullable(ID), "userName": nullable(s(120)), "familyId": ID, "familyName": s(120),
              "detectedAt": DT, "counts": obj({"serviceRefusals": INT0, "executorBlocks": INT0, "limitedRequests": INT0})},
             ["kind", "userId", "userName", "familyId", "familyName", "detectedAt", "counts"])
+# What raises each alert (ADR-0072 §4). For `early-monthly-cap`, the threshold is the day of the month.
+ALERT_RULE = obj({"kind": enum("service-refusals", "executor-blocks", "third-party-content", "limited-requests", "early-monthly-cap"), "threshold": {"type": "integer", "minimum": 1}, "window": enum("ten-minutes", "day", "month")})
 OVERRIDE = obj({"tool": s(80), "contractLevel": enum("none", "simple", "reinforced", "conditional"), "level": CONF_LEVEL, "until": nullable(DATE), "setBy": s(120), "setAt": DT,
                 "confirmedShare30d": nullable({"type": "number", "minimum": 0, "maximum": 1}), "cards30d": INT0},
                ["tool", "contractLevel", "level", "until", "setBy", "setAt"])
 op(kind="Q", svc="agent", name="AdminListAssistantControls", desc="Pausas do assistente, alertas de segurança (só contagens, SIN-IA-17) e confirmações a mais em vigor (ADR-0072), com a proporção de cartões confirmados em 30 dias por ferramenta (SIN-IA-03).", roles=R_SAL, reason=False, cls="read", tool="list_assistant_controls",
    params=obj({"familyId": ID, "cursor": d("cursor")}, []),
-   result=obj({"pauses": arr(PAUSE, 1000), "alerts": arr(ALERT, 200), "confirmationOverrides": arr(OVERRIDE, 200), "tools": arr(obj({"tool": s(80), "contractLevel": enum("none", "simple", "reinforced", "conditional"), "cards30d": INT0, "confirmedShare30d": nullable({"type": "number", "minimum": 0, "maximum": 1}), "flaggedForReview": BOOL}, ["tool", "contractLevel", "cards30d", "confirmedShare30d", "flaggedForReview"]), 200), "nextCursor": nullable(d("cursor"))}),
+   result=obj({"pauses": arr(PAUSE, 1000), "alerts": arr(ALERT, 200), "alertRules": arr(ALERT_RULE, 10), "confirmationOverrides": arr(OVERRIDE, 200), "tools": arr(obj({"tool": s(80), "contractLevel": enum("none", "simple", "reinforced", "conditional"), "cards30d": INT0, "confirmedShare30d": nullable({"type": "number", "minimum": 0, "maximum": 1}), "flaggedForReview": BOOL}, ["tool", "contractLevel", "cards30d", "confirmedShare30d", "flaggedForReview"]), 200), "nextCursor": nullable(d("cursor"))}),
    rfs=["RF-BKO-USOIA-007", "RF-BKO-USOIA-008"])
 op(kind="C", svc="agent", name="AdminSuspendAssistant", desc="Pausa o assistente de uma pessoa ou de uma família inteira, com motivo e data final opcional; vale em até 1 minuto (ADR-0072 §2).", roles=R_A, reason=True, cls="config", tool="suspend_assistant",
-   body=obj({"scope": enum("user", "family"), "familyId": ID, "userId": ID, "until": DATE}, ["scope", "familyId"]), result=obj({"pause": PAUSE}), events=[], rfs=["RF-BKO-USOIA-007"])
+   body=obj({"scope": enum("user", "family"), "familyId": ID, "familyName": LABEL, "userId": ID, "userName": LABEL, "until": DATE}, ["scope", "familyId"]), result=obj({"pause": PAUSE}), events=[], rfs=["RF-BKO-USOIA-007"])
 op(kind="C", svc="agent", name="AdminResumeAssistant", desc="Retira a pausa do assistente de uma pessoa ou família antes do prazo.", roles=R_A, reason=True, cls="config", tool="resume_assistant",
    body=obj({"scope": enum("user", "family"), "familyId": ID, "userId": ID}, ["scope", "familyId"]), events=[], rfs=["RF-BKO-USOIA-007"])
 op(kind="C", svc="agent", name="AdminSetToolConfirmationOverride", desc="Exige confirmação a mais numa ferramenta do assistente, só acima do nível do contrato (ADR-0072 §3); valor menor é recusado.", roles=R_A, reason=True, cls="config", tool="set_tool_confirmation_override",

@@ -2498,6 +2498,28 @@
                 }
               }
             ],
+            "alertRules": [
+              {
+                "kind": "service-refusals",
+                "threshold": 5,
+                "window": "ten-minutes"
+              },
+              {
+                "kind": "executor-blocks",
+                "threshold": 3,
+                "window": "ten-minutes"
+              },
+              {
+                "kind": "limited-requests",
+                "threshold": 3,
+                "window": "day"
+              },
+              {
+                "kind": "early-monthly-cap",
+                "threshold": 10,
+                "window": "month"
+              }
+            ],
             "confirmationOverrides": [],
             "tools": [
               {
@@ -2552,6 +2574,28 @@
           "result": {
             "pauses": [],
             "alerts": [],
+            "alertRules": [
+              {
+                "kind": "service-refusals",
+                "threshold": 5,
+                "window": "ten-minutes"
+              },
+              {
+                "kind": "executor-blocks",
+                "threshold": 3,
+                "window": "ten-minutes"
+              },
+              {
+                "kind": "limited-requests",
+                "threshold": 3,
+                "window": "day"
+              },
+              {
+                "kind": "early-monthly-cap",
+                "threshold": 10,
+                "window": "month"
+              }
+            ],
             "confirmationOverrides": [],
             "tools": [
               {
@@ -2606,6 +2650,28 @@
           "result": {
             "pauses": [],
             "alerts": [],
+            "alertRules": [
+              {
+                "kind": "service-refusals",
+                "threshold": 5,
+                "window": "ten-minutes"
+              },
+              {
+                "kind": "executor-blocks",
+                "threshold": 3,
+                "window": "ten-minutes"
+              },
+              {
+                "kind": "limited-requests",
+                "threshold": 3,
+                "window": "day"
+              },
+              {
+                "kind": "early-monthly-cap",
+                "threshold": 10,
+                "window": "month"
+              }
+            ],
             "confirmationOverrides": [
               {
                 "tool": "log_food",
@@ -2686,6 +2752,28 @@
               }
             ],
             "alerts": [],
+            "alertRules": [
+              {
+                "kind": "service-refusals",
+                "threshold": 5,
+                "window": "ten-minutes"
+              },
+              {
+                "kind": "executor-blocks",
+                "threshold": 3,
+                "window": "ten-minutes"
+              },
+              {
+                "kind": "limited-requests",
+                "threshold": 3,
+                "window": "day"
+              },
+              {
+                "kind": "early-monthly-cap",
+                "threshold": 10,
+                "window": "month"
+              }
+            ],
             "confirmationOverrides": [],
             "tools": [
               {
@@ -2755,6 +2843,28 @@
               }
             ],
             "alerts": [],
+            "alertRules": [
+              {
+                "kind": "service-refusals",
+                "threshold": 5,
+                "window": "ten-minutes"
+              },
+              {
+                "kind": "executor-blocks",
+                "threshold": 3,
+                "window": "ten-minutes"
+              },
+              {
+                "kind": "limited-requests",
+                "threshold": 3,
+                "window": "day"
+              },
+              {
+                "kind": "early-monthly-cap",
+                "threshold": 10,
+                "window": "month"
+              }
+            ],
             "confirmationOverrides": [],
             "tools": [
               {

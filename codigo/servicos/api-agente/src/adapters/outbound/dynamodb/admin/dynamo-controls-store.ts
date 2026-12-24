@@ -1,9 +1,9 @@
-import { GetCommand, QueryCommand, TransactWriteCommand } from '@aws-sdk/lib-dynamodb';
+import { BatchWriteCommand, GetCommand, QueryCommand, TransactWriteCommand } from '@aws-sdk/lib-dynamodb';
 import type { IdempotencyRecord } from '@mfp/service-kit';
 import { DuplicateRequestError } from '@mfp/service-kit/errors';
 import type { CapException, Pause } from '../../../../domain/team-controls.ts';
 import type { ControlChange, ControlsStore } from '../../../../ports/admin/controls-store.ts';
-import type { TeamControls, TeamControlsReader } from '../../../../ports/team-controls.ts';
+import type { TeamControls, TeamControlsEraser, TeamControlsReader } from '../../../../ports/team-controls.ts';
 import type { DocumentClientLike } from '../document-client.ts';
 import { idempotencyPut } from './dynamo-settings-store.ts';
 
@@ -22,7 +22,7 @@ const withoutKey = <T>({ PK: _pk, SK: _sk, ...record }: T & Key): T => record as
  * - exceptions to the cap: `PK=SETTINGS#EXCEPTIONS`, `SK=FAMILY#<familyId>`;
  * - pauses: `PK=SETTINGS#PAUSES`, `SK=FAMILY#<familyId>` or `USER#<userId>`.
  */
-export class DynamoControlsStore implements ControlsStore, TeamControlsReader {
+export class DynamoControlsStore implements ControlsStore, TeamControlsReader, TeamControlsEraser {
   readonly #client: DocumentClientLike;
   readonly #tableName: string;
 
@@ -70,6 +70,21 @@ export class DynamoControlsStore implements ControlsStore, TeamControlsReader {
 
   removePause(change: ControlChange<Pause> & { readonly previous: Pause }): Promise<boolean> {
     return this.#write(pauseKey(change.previous), undefined, change);
+  }
+
+  forgetUser(userId: string): Promise<void> {
+    return this.#erase([{ PK: PAUSES, SK: `USER#${userId}` }]);
+  }
+
+  /** The pauses of its people stay: they are of the person, who may be in another family. */
+  forgetFamily(familyId: string): Promise<void> {
+    return this.#erase([exceptionKey(familyId), { PK: PAUSES, SK: `FAMILY#${familyId}` }]);
+  }
+
+  async #erase(keys: readonly Key[]): Promise<void> {
+    const requests = keys.map((key) => ({ DeleteRequest: { Key: key } }));
+    const { UnprocessedItems } = (await this.#client.send(new BatchWriteCommand({ RequestItems: { [this.#tableName]: requests } }))) as { UnprocessedItems?: Record<string, unknown[]> };
+    if ((UnprocessedItems?.[this.#tableName]?.length ?? 0) > 0) throw new Error('Controls left to erase.');
   }
 
   async #get<T>(key: Key): Promise<T | undefined> {

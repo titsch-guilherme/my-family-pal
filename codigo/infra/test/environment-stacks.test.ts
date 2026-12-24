@@ -186,7 +186,7 @@ describe.each(['dev', 'prod'] as const)('environment app %s', (env) => {
     const operators = onTable.filter(({ id }) => id.startsWith('Admin'));
     for (const statement of operators) {
       if (JSON.stringify(statement.Resource).includes('/index/')) expect(JSON.stringify(statement.Resource)).toContain('/index/byMonth');
-      else expect(keys(statement)).toMatch(/^\{"ForAllValues:StringLike":\{"dynamodb:LeadingKeys":\["SETTINGS\*"(,"USAGE#CUTS")?(,"IDEMPOTENCY#\*")?\]\}\}$/);
+      else expect(keys(statement)).toMatch(/^\{"ForAllValues:StringLike":\{"dynamodb:LeadingKeys":\["SETTINGS\*"(,"USAGE#CUTS","USAGE#SIGNALS")?(,"IDEMPOTENCY#\*")?\]\}\}$/);
     }
     const writers = operators.filter((s) => actions(s).some((a) => a !== 'dynamodb:GetItem' && a !== 'dynamodb:Query'));
     expect(writers.map(({ id }) => id)).toEqual([expect.stringMatching(/^AdminCommand/)]);

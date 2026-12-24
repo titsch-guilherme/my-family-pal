@@ -7,7 +7,9 @@ import AdminSetFamilyAssistantCapException from '@mfp/contracts/agent/admin/comm
 import AdminSuspendAssistant from '@mfp/contracts/agent/admin/commands/AdminSuspendAssistant.v1.json' with { type: 'json' };
 import AdminGetAssistantUsage from '@mfp/contracts/agent/admin/queries/AdminGetAssistantUsage.v1.json' with { type: 'json' };
 import AdminGetAssistantUsageSettings from '@mfp/contracts/agent/admin/queries/AdminGetAssistantUsageSettings.v1.json' with { type: 'json' };
+import AdminListAssistantControls from '@mfp/contracts/agent/admin/queries/AdminListAssistantControls.v1.json' with { type: 'json' };
 import AdminListAssistantSettingChanges from '@mfp/contracts/agent/admin/queries/AdminListAssistantSettingChanges.v1.json' with { type: 'json' };
+import type { listControls } from '../../../../application/admin/controls-report.ts';
 import type { removeCapException, resumeAssistant, setCapException, suspendAssistant } from '../../../../application/admin/team-controls.ts';
 import type { getUsage, GetUsage } from '../../../../application/admin/usage-report.ts';
 import type { getUsageSettings, listSettingChanges, setMonthlyCap, setRequestLimits } from '../../../../application/admin/usage-settings.ts';
@@ -25,8 +27,10 @@ export interface AdminQueries {
   readonly getUsage: ReturnType<typeof getUsage>;
   readonly getUsageSettings: ReturnType<typeof getUsageSettings>;
   readonly listSettingChanges: ReturnType<typeof listSettingChanges>;
+  readonly listControls: ReturnType<typeof listControls>;
 }
 
+const ofFamily = ({ familyId }: Pick<GetUsage, 'familyId'>): AuditSubject => (familyId ? { target: { type: 'family', id: familyId }, familyId } : {});
 const setting = (id: string) => (): AuditSubject => ({ target: { type: 'setting', id } });
 
 type Subject = { readonly familyId: string; readonly familyName?: string; readonly scope?: string; readonly userId?: string; readonly userName?: string };
@@ -48,7 +52,8 @@ export const registerAdminCommands = (admin: AdminApi, commands: AdminCommands):
 
 export const registerAdminQueries = (admin: AdminApi, queries: AdminQueries): void => {
   // Seeing the use of one family is on record like opening its page (RN-BKO-USOIA-008).
-  admin.query(AdminGetAssistantUsage, queries.getUsage, ({ familyId }: GetUsage) => (familyId ? { target: { type: 'family', id: familyId }, familyId } : {}));
+  admin.query(AdminGetAssistantUsage, queries.getUsage, ofFamily);
+  admin.query(AdminListAssistantControls, queries.listControls, ofFamily);
   admin.query(AdminGetAssistantUsageSettings, queries.getUsageSettings);
   admin.query(AdminListAssistantSettingChanges, queries.listSettingChanges);
 };

@@ -1,6 +1,7 @@
 import { createWorker } from '@mfp/service-kit';
 import { describe, expect, it } from 'vitest';
 import { createAccountErasureHandler } from '../src/adapters/inbound/sqs/account-erasure-handler.ts';
+import { DynamoControlsStore } from '../src/adapters/outbound/dynamodb/admin/dynamo-controls-store.ts';
 import { DynamoConversationRepository } from '../src/adapters/outbound/dynamodb/dynamo-conversation-repository.ts';
 import { DynamoUsageRepository } from '../src/adapters/outbound/dynamodb/dynamo-usage-repository.ts';
 import { createAccountErasure } from '../src/application/erase-account.ts';
@@ -26,7 +27,7 @@ const sqs = (...events: object[]) => ({ Records: events.map((detail, i) => ({ me
 
 const setup = () => {
   const table = new FakeTable([...own('g'), audit, ...own('m')]);
-  return { table, handler: createAccountErasureHandler(createAccountErasure(new DynamoConversationRepository(table, 'agente'), new DynamoUsageRepository(table, 'agente')), worker) };
+  return { table, handler: createAccountErasureHandler(createAccountErasure(new DynamoConversationRepository(table, 'agente'), new DynamoUsageRepository(table, 'agente'), new DynamoControlsStore(table, 'agente')), worker) };
 };
 
 describe('a deleted account takes its history of the assistant along (RN-IDF-AUTH-010, RN-IA-CONVERSA-010)', () => {
@@ -46,6 +47,16 @@ describe('a deleted account takes its history of the assistant along (RN-IDF-AUT
     table.failMessagesDelete = false;
     expect(await handler(sqs(events[1]!))).toEqual({ batchItemFailures: [] });
     expect(table.items).toEqual([audit, ...own('m')]);
+  });
+
+  it('what the team set and counted about them goes too, and what is of someone else stays', async () => {
+    const { table, handler } = setup();
+    const pause = (SK: string) => ({ PK: 'SETTINGS#PAUSES', SK });
+    const signal = (userId: string) => ({ PK: 'USAGE#SIGNALS', SK: `2026-12-23T10:00:00.000Z#${userId}`, userId });
+    const exception = (family: string) => ({ PK: 'SETTINGS#EXCEPTIONS', SK: `FAMILY#${family}` });
+    table.items = [pause('USER#g'), pause('USER#m'), pause('FAMILY#f'), pause('FAMILY#other'), signal('g'), signal('m'), exception('f'), exception('other')];
+    await handler(sqs(event('mfp.family.UserAccountDeleted.v1'), event('mfp.family.FamilyDeleted.v1', { familyId: 'f' })));
+    expect(table.items).toEqual([pause('USER#m'), pause('FAMILY#other'), signal('m'), exception('other')]);
   });
 
   it('a deleted family keeps its costs for the totals of the team, without its name', async () => {

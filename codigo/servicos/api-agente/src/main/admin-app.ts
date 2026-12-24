@@ -1,6 +1,7 @@
 import { createAdminApi, type AdminApiOptions } from '@mfp/admin-kit';
 import { createServiceApp, type IdempotencyStore, type ServiceApp } from '@mfp/service-kit';
 import { registerAdminCommands, registerAdminQueries } from '../adapters/inbound/http/admin/routes.ts';
+import { listControls } from '../application/admin/controls-report.ts';
 import { removeCapException, resumeAssistant, setCapException, suspendAssistant } from '../application/admin/team-controls.ts';
 import { getUsage } from '../application/admin/usage-report.ts';
 import { getUsageSettings, listSettingChanges, setMonthlyCap, setRequestLimits } from '../application/admin/usage-settings.ts';
@@ -44,6 +45,6 @@ export const buildAdminApp = (container: AdminContainer, side: 'command' | 'quer
       suspend: suspendAssistant(deps),
       resume: resumeAssistant(deps),
     });
-  else registerAdminQueries(admin, { getUsage: getUsage(deps), getUsageSettings: getUsageSettings(deps), listSettingChanges: listSettingChanges(deps) });
+  else registerAdminQueries(admin, { getUsage: getUsage(deps), getUsageSettings: getUsageSettings(deps), listSettingChanges: listSettingChanges(deps), listControls: listControls(deps) });
   return app;
 };
