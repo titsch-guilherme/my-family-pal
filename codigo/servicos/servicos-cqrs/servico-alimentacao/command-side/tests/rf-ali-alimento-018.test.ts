@@ -113,6 +113,13 @@ describe('RF-ALI-ALIMENTO-018 Cadastrar alimento composto', () => {
     expect((await h.send(PEOPLE.lia, 'CreateCompositeFood', { familyId: FAMILY, name: 'Café', servingName: '1 xícara', ingredients })).status).toBe(403);
   });
 
+  it('[RN-ALI-ALIMENTO-020] ingredientes que somam 0 g são recusados', async () => {
+    const { h } = await setup();
+    const { foodId } = await h.ok<{ foodId: string }>(PEOPLE.marina, 'CreateFood', food('Sal', 'solid', [0, 0, 0, 0], { measures: [{ measureId: 'pitada', kind: 'custom', name: 'pitada', baseAmount: 0.3 }] }));
+    const body = { familyId: FAMILY, name: 'Nada', servingName: '1 pitada', ingredients: [{ foodId, measureId: 'pitada', quantity: 0.01 }] };
+    expect((await h.send(PEOPLE.marina, 'CreateCompositeFood', body)).body.code).toBe('invalid-quantity');
+  });
+
   it('[RN-ALI-ALIMENTO-020] ingrediente de um composto não pode ser excluído', async () => {
     const { h, milk, latte } = await setup();
     const remove = (foodId: string) => h.send(PEOPLE.marina, 'DeleteFood', { familyId: FAMILY, foodId });
