@@ -1,6 +1,7 @@
 // RF-BKO-CATBASE-005, RN-BKO-CATBASE-004: a corrected item of the base catalog changes what the families make with it: their
 // composite foods (RN-ALI-ALIMENTO-020), then the recipes. The copies they made (RN-ALI-ALIMENTO-003) and the menus
 // (RN-ALI-RECEITA-006) stay as they are.
+import { DomainError } from '@mfp/service-kit/errors';
 import { compositesUsing, isComposite, recomputeComposite } from '../domain/composite.ts';
 import type { DomainEvent } from '../domain/events.ts';
 import type { FamilyFood } from '../domain/food.ts';
@@ -28,7 +29,10 @@ const same = <T extends { readonly version: number; readonly updatedAt: string }
   return content(a) === content(b);
 };
 
-/** Answers how many composite foods and recipes changed. Running it again changes nothing. */
+/**
+ * Answers how many composite foods and recipes changed. Running it again changes nothing. A record that cannot be computed
+ * (an ingredient that is in no catalog anymore) fails the delivery only after the others are done.
+ */
 export const recomputeBaseFoodRecipes =
   (deps: BaseFoodRecipesDeps) =>
   async (foodIds: ReadonlySet<string>, meta: Omit<EventMetadata, 'actorType'>): Promise<number> => {
@@ -51,15 +55,20 @@ export const recomputeBaseFoodRecipes =
       return same(recipe, stored.data) ? undefined : { put: putRecipe(recipe, stored.version), event: recipeEvent('RecipeUpdated', { eventId: ids.next(), familyId, recipeId, now }) };
     };
 
+    let broken: DomainError | undefined;
     /** Each record goes in its own commit and is read again when a person changed it meanwhile. */
     const apply = async (read: () => Promise<Change | undefined>): Promise<number> => {
       for (let attempt = 1; ; attempt += 1) {
-        const change = await read();
-        if (!change) return 0;
         try {
+          const change = await read();
+          if (!change) return 0;
           await store.commit({ puts: [change.put], deletes: [], events: [change.event], meta: { ...meta, actorType: 'system' } });
           return 1;
         } catch (error) {
+          if (error instanceof DomainError) {
+            broken ??= error;
+            return 0;
+          }
           if (!(error instanceof ConcurrentUpdateError) || attempt >= MAX_ATTEMPTS) throw error;
         }
       }
@@ -76,5 +85,6 @@ export const recomputeBaseFoodRecipes =
         if (uses.some((foodId) => usesFood(data, foodId))) changed += await apply(() => recipeChange(familyId, id));
       }
     }
+    if (broken) throw broken;
     return changed;
   };
