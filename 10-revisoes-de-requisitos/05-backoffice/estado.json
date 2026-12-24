@@ -4212,6 +4212,20 @@
           "hash": "0f1dee4feb9dce0e",
           "hash_anterior": "1686cca5be09a642",
           "feedback": "correção mecânica (DEC-054: soma de conteúdos já aprovados); DIV-1420"
+        },
+        {
+          "rodada": "2026-12-24-r40",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: o RF-SAU-EXECUCAO-015 aprovado vale para o Android",
+          "divergencias": [
+            "DIV-1657"
+          ],
+          "hash": "e6c3d68078d4be77",
+          "hash_anterior": "0f1dee4feb9dce0e",
+          "feedback": "correção mecânica (DEC-054: o RF-SAU-EXECUCAO-015 aprovado vale para o Android); DIV-1657"
         }
       ],
       "decisao": "aprovado",
@@ -4219,7 +4233,7 @@
       "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "0f1dee4feb9dce0e"
+      "hash": "e6c3d68078d4be77"
     },
     "CT:RF-BKO-MCPMEM-001": {
       "tipo": "CT",

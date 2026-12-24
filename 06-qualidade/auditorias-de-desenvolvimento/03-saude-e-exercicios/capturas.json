@@ -2853,6 +2853,136 @@
       "origem": "roborazzi"
     },
     {
+      "arquivo": "and-objetivos-treino-descanso-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Objetivos",
+      "estado": "treinoDescanso",
+      "rfs": [
+        "RF-SAU-EXECUCAO-015"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-015:C03"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Cartão Continuar com o descanso correndo",
+      "roteiro": "objetivos-treino-descanso",
+      "dados": "app com adaptadores simulados",
+      "sha": "0fbc87c76",
+      "capturado_em": "2026-12-24T20:31:12",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-objetivos-treino-descanso-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Objetivos",
+      "estado": "treinoDescanso",
+      "rfs": [
+        "RF-SAU-EXECUCAO-015"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-015:C03"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Cartão Continuar com o descanso correndo",
+      "roteiro": "objetivos-treino-descanso",
+      "dados": "app com adaptadores simulados",
+      "sha": "0fbc87c76",
+      "capturado_em": "2026-12-24T20:31:12",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-objetivos-treino-em-andamento-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Objetivos",
+      "estado": "treinoEmAndamento",
+      "rfs": [
+        "RF-SAU-EXECUCAO-015"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-015:C01",
+        "RF-SAU-EXECUCAO-015:C05"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Cartão Continuar do treino em andamento, acima da navegação",
+      "roteiro": "objetivos-treino-em-andamento",
+      "dados": "app com adaptadores simulados",
+      "sha": "0fbc87c76",
+      "capturado_em": "2026-12-24T20:31:12",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-objetivos-treino-em-andamento-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Objetivos",
+      "estado": "treinoEmAndamento",
+      "rfs": [
+        "RF-SAU-EXECUCAO-015"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-015:C01",
+        "RF-SAU-EXECUCAO-015:C05"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Cartão Continuar do treino em andamento, acima da navegação",
+      "roteiro": "objetivos-treino-em-andamento",
+      "dados": "app com adaptadores simulados",
+      "sha": "0fbc87c76",
+      "capturado_em": "2026-12-24T20:31:12",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-objetivos-treino-em-andamento-expanded-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Objetivos",
+      "estado": "treinoEmAndamento",
+      "rfs": [
+        "RF-SAU-EXECUCAO-015"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-015:C01",
+        "RF-SAU-EXECUCAO-015:C05"
+      ],
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "descricao": "Cartão Continuar do treino em andamento, acima da navegação",
+      "roteiro": "objetivos-treino-em-andamento",
+      "dados": "app com adaptadores simulados",
+      "sha": "0fbc87c76",
+      "capturado_em": "2026-12-24T20:31:12",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-objetivos-treino-em-andamento-expanded-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Objetivos",
+      "estado": "treinoEmAndamento",
+      "rfs": [
+        "RF-SAU-EXECUCAO-015"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-015:C01",
+        "RF-SAU-EXECUCAO-015:C05"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Cartão Continuar do treino em andamento, acima da navegação",
+      "roteiro": "objetivos-treino-em-andamento",
+      "dados": "app com adaptadores simulados",
+      "sha": "0fbc87c76",
+      "capturado_em": "2026-12-24T20:31:12",
+      "origem": "roborazzi"
+    },
+    {
       "arquivo": "and-objetivos-vazio-compact-escuro-nativo.png",
       "tipo": "imagem",
       "plataforma": "and",
