@@ -48,8 +48,10 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|---|
 | C01 Bloquear a família | id-fam, admin |  |  |  |  |  |
 | C02 Desbloquear a família | id-fam, admin |  |  |  |  |  |
-| C01 Bloquear a família | id-fam | unitário | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-bko-acao-002.test.ts` `codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-bko-acao.test.ts` | Local (Vitest) | E1 | passou |
-| C02 Desbloquear a família | id-fam | unitário | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-bko-acao-002.test.ts` `codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-bko-acao.test.ts` | Local (Vitest) | E1 | passou |
+| C01 Bloquear a família | id-fam | unitário | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-bko-acao-002.test.ts` | Local (Vitest) | E1 | passou |
+| C01 Bloquear a família | id-fam | unitário | `codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-bko-acao.test.ts` | Local (Vitest) | E1 | passou |
+| C02 Desbloquear a família | id-fam | unitário | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-bko-acao-002.test.ts` | Local (Vitest) | E1 | passou |
+| C02 Desbloquear a família | id-fam | unitário | `codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-bko-acao.test.ts` | Local (Vitest) | E1 | passou |
 
 ## 2. Execuções
 

@@ -52,8 +52,10 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C03 Desbloquear | id-fam, admin |  |  |  |  |  |
 | C04 Dados preservados | id-fam, admin |  |  |  |  |  |
 | C01 Bloquear com um clique | id-fam | unitário | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-bko-acao-001.test.ts` | Local (Vitest) | E1 | passou |
-| C02 O que a usuária vê | id-fam | unitário | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-bko-acao-001.test.ts` `codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-bko-acao.test.ts` | Local (Vitest) | E1 | passou |
-| C03 Desbloquear | id-fam | unitário | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-bko-acao-001.test.ts` `codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-bko-acao.test.ts` | Local (Vitest) | E1 | passou |
+| C02 O que a usuária vê | id-fam | unitário | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-bko-acao-001.test.ts` | Local (Vitest) | E1 | passou |
+| C02 O que a usuária vê | id-fam | unitário | `codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-bko-acao.test.ts` | Local (Vitest) | E1 | passou |
+| C03 Desbloquear | id-fam | unitário | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-bko-acao-001.test.ts` | Local (Vitest) | E1 | passou |
+| C03 Desbloquear | id-fam | unitário | `codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-bko-acao.test.ts` | Local (Vitest) | E1 | passou |
 | C04 Dados preservados | id-fam | unitário | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-bko-acao-001.test.ts` | Local (Vitest) | E1 | passou |
 
 ## 2. Execuções

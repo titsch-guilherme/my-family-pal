@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-BKO-API-006-servico-identidade-familia
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
-responsavel: 
+responsavel: Implementar as ações de família no backoffice
 rf: RF-BKO-API-006
 componente: servico-identidade-familia
 deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/api-de-gestao/historias-de-usuario, 10-revisoes-de-requisitos/05-backoffice]
 afeta: [servico-identidade-familia]
 base: 81baaf983552b350
-atualizado: 2026-12-23
+atualizado: 2026-12-24
 ---
 
 # RF-BKO-API-006 · servico-identidade-familia — Executar as ações de família pela API
@@ -115,3 +115,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-23 | criada | gerada a partir do RF aprovado |
+| 2026-12-24 | status a fazer → em implementação | Implementar as ações de família no backoffice |

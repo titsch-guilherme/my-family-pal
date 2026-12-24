@@ -45,7 +45,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|---|
 | C01 Encerrar sessões | id-fam, admin |  |  |  |  |  |
 | C02 Sem desfazer | id-fam, admin |  |  |  |  |  |
-| C01 Encerrar sessões | id-fam | unitário | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-bko-acao-003.test.ts` `codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-bko-acao.test.ts` | Local (Vitest) | E1 | passou |
+| C01 Encerrar sessões | id-fam | unitário | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-bko-acao-003.test.ts` | Local (Vitest) | E1 | passou |
+| C01 Encerrar sessões | id-fam | unitário | `codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-bko-acao.test.ts` | Local (Vitest) | E1 | passou |
 | C02 Sem desfazer | id-fam | unitário | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-bko-acao-003.test.ts` | Local (Vitest) | E1 | passou |
 
 ## 2. Execuções
