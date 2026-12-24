@@ -15,7 +15,10 @@ afterAll(() => outdirs.forEach((dir) => rmSync(dir, { recursive: true, force: tr
 
 // Module 02 (foods, recipes, menu) is shown in dev (DEC-336) and in prod (DEC-344), the three together.
 // The Assistant is shown in dev (DEC-1651) and stays out of prod until the api-agente is deployed there (cr01, AST-002).
-const HIDDEN_IN_PROD = ['assistant'];
+// Tasks (module 08) is hidden in both until all its screens and its service are there.
+const HIDDEN_IN_PROD = ['assistant', 'tasks'];
+const HIDDEN_IN_DEV = ['tasks'];
+const shownInDev = () => WEB_APP_MODULES.filter((id) => !HIDDEN_IN_DEV.includes(id));
 
 const synthPreview = (env: 'dev' | 'prod'): string => {
   const outdir = mkdtempSync(join(tmpdir(), `mfp-web-modules-${env}-`));
@@ -76,10 +79,10 @@ describe('web-app modules per environment', () => {
     expect(ids).toEqual([...WEB_APP_MODULES]);
   });
 
-  it('hides only the Assistant in prod, and nothing in dev', () => {
+  it('hides the Assistant in prod, and module 08 in both', () => {
     expect(launchedWebAppModules(prod).filter((id) => HIDDEN_IN_PROD.includes(id))).toEqual([]);
     expect(launchedWebAppModules(prod)).toEqual(['account', 'family', 'home', 'foods', 'recipes', 'menu', 'workouts', 'goals', 'onboarding']);
-    expect(launchedWebAppModules(dev)).toEqual([...WEB_APP_MODULES]);
+    expect(launchedWebAppModules(dev)).toEqual(shownInDev());
   });
 
   it('refuses unknown ids and hiding the modules the shell needs', () => {
@@ -123,9 +126,9 @@ describe('web-app modules per environment', () => {
     }
   });
 
-  it('publishes in dev every module, the Assistant included (DEC-1651)', () => {
+  it('publishes in dev the Assistant (DEC-1651) and every module whose service is there', () => {
     const outdir = synthPreview('dev');
-    expect(publishedRemotes(previewTemplate(outdir, 'dev'))).toEqual([...WEB_APP_MODULES]);
-    expect(webAppConfigRemotes(outdir)).toEqual([...WEB_APP_MODULES]);
+    expect(publishedRemotes(previewTemplate(outdir, 'dev'))).toEqual(shownInDev());
+    expect(webAppConfigRemotes(outdir)).toEqual(shownInDev());
   });
 });

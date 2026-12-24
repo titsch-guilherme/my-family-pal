@@ -171,22 +171,6 @@
    "decisao": "DEC-1427",
    "gatilho": "exportação do catálogo base (4º PR do serviço)",
    "motivo": "A exportação usa o formato e o bucket dos lotes, que vêm nos PRs seguintes da mesma frente."
-  },
-  {
-   "rf": "RF-BKO-CATBASE-008",
-   "componentes": [
-    "servico-alimentacao"
-   ],
-   "casos": [
-    "C02"
-   ],
-   "verificacoes": [
-    "casos",
-    "criterios"
-   ],
-   "decisao": "DEC-1427",
-   "gatilho": "lotes do catálogo base (2º PR do serviço)",
-   "motivo": "A lista de lotes entra com os lotes."
   }
  ],
  "nativos": [
