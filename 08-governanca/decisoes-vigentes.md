@@ -12,7 +12,7 @@ atualizado: 2026-12-24
 O texto completo de cada DEC está no [registro](atas-e-decisoes/decisoes-de-implementacao.md); as que deixaram de valer, no [arquivo](atas-e-decisoes/arquivo/decisoes-arquivadas.md).
 Decisões adiadas (ainda sem decisão) ficam em [`09-memoria-multi-sessao/decisoes-adiadas.md`](../09-memoria-multi-sessao/decisoes-adiadas.md) e perguntas em [`backlog/perguntas-em-aberto.md`](backlog/perguntas-em-aberto.md).
 
-## Decisões de implementação perenes (280)
+## Decisões de implementação perenes (282)
 
 | ID | Decisão | Onde vale |
 |---|---|---|
@@ -294,10 +294,12 @@ Decisões adiadas (ainda sem decisão) ficam em [`09-memoria-multi-sessao/deciso
 | DEC-1201 | O painel leva o operador ao login gerenciado e não repete as mensagens dele. | `RF-BKO-ACESSO-001`; tela `backoffice/Entrar`; `web-admin-app` |
 | DEC-1040 | O aviso de cookies da landing não cobre a chamada principal. No computador (janela a partir de 840 px), vai para o canto inferior direito, sobre a ilustração. No celular e em… | DIV-176; RF-LND-COOKIES-001 C02; `ConsentBanner`; telas da landing com o estado `consentimento`; fluxo… |
 | DEC-1041 | O aviso de cookies fica no canto direito também nas páginas com a ação principal à direita. | DEC-1040; RF-LND-COOKIES-001; `Landing404`, `LandingExcluirConta`, `LandingListaDeEspera`, `ConviteWeb`;… |
+| DEC-1150 | Os padrões de série ficam no serviço de saúde, por membro. Não vão para as preferências da conta (ADR-0070, ADR-0082), que só a própria pessoa lê e que o dependente sem conta não… | Rodada r34 do 03; SAU-P-30, PQ-1150; RF-SAU-TREINO-019, RN-SAU-TREINO-019; `CMD-SetTrainingDefaults`,… |
+| DEC-1151 | O responsável muda os padrões do dependente no perfil dele | Rodadas r34 do 03 e r32 do 01; SAU-P-31, PQ-1151; telas Dependente, FamiliaAdaptativa e Preferencias |
 | DEC-1185 | A marcação "No cardápio" é um registro da família à parte do alimento | `CMD-SetFoodMenuMeals`, `QRY-GetFood`, `QRY-GetWeeklyMenu`, `QRY-GetFoodDiary`; RF-ALI-ALIMENTO-019; RN-ALI-ALIMENTO-021 |
 | DEC-1186 | O "Fechar" de um aviso do cardápio vale para uma versão do cardápio | `CMD-DismissMenuWarnings`, `QRY-GetWeeklyMenu`; RF-ALI-CARDAPIO-009; RN-ALI-CARDAPIO-015 |
 
-## Decisões de implementação temporárias abertas (67)
+## Decisões de implementação temporárias abertas (68)
 
 Saem para o arquivo quando o gatilho é atingido (`decisoes.py arquivar`).
 
@@ -370,6 +372,7 @@ Saem para o arquivo quando o gatilho é atingido (`decisoes.py arquivar`).
 | DEC-1012 | o domínio próprio `auth.admin` | O pool dos operadores começa só em dev e com o domínio de prefixo do Cognito |
 | DEC-1014 | `RF-BKO-AUDIT-003` | A trilha do backoffice começa numa tabela da conta do ambiente |
 | DEC-1019 | o código dos RFs citados entrar com as provas | Exceção do portão de código só para o PR 437 (pacote do módulo 05). |
+| DEC-1152 | o código do RF-SAU-TREINO-019 entrar com as provas | Exceção do portão de código só para o PR 443 (padrões de série do treino). |
 
 ## ADRs aprovados e propostos (80)
 

@@ -134,7 +134,7 @@ describe('RF-IA-LIMITES-008 Auditoria das ações do assistente', () => {
     await chat.send('quanto a marina pesa?');
     expect(chat.actions.all).toHaveLength(1);
     expect(chat.actions.all[0]).toMatchObject({ kind: 'lookup', tool: 'get_progress_history', targetMemberId: 'marina', requestedBy: 'Guilherme', outcome: 'done' });
-    // With the decimals: the ids are random and may carry a 71.
+    // With the decimals: the random ids of the record can have "71" in them.
     expect(JSON.stringify(chat.actions.all)).not.toMatch(/71[.,]4/);
     // Not an action: the screen does not list it.
     expect((await chat.actionsOf()).items).toEqual([]);

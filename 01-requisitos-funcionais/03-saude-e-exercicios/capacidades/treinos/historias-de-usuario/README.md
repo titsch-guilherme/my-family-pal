@@ -628,16 +628,17 @@ Cenário: Dependente
 
 **Como** membro adulto, **quero** definir quantas séries, repetições e quanto descanso um exercício novo recebe, **para** não ajustar cada exercício que adiciono.
 
-- Origem: pedido de 2026-12-15 (primeira rodada de feedbacks, TRE-13; decidido: a preferência é por membro). Regras: `RN-SAU-TREINO-015`, `-019`. Tela: Preferências do membro (módulo 01, ADR-0070).
+- Origem: pedido de 2026-12-15 (primeira rodada de feedbacks, TRE-13; decidido: a preferência é por membro). Regras: `RN-SAU-TREINO-015`, `-019`. Telas (módulo 01): Preferências, item "Padrões de treino", para os próprios; perfil do dependente, item "Padrões de treino", para os dele (decidido em 2026-12-23, SAU-P-31).
 
 ```gherkin
 Cenário: Mudar os padrões
-  Quando "Guilherme" muda em Preferências > Treinos os padrões para 4 séries de 10 repetições e 2:00 de descanso
+  Dado que "Guilherme" abriu "Seu perfil > Preferências > Padrões de treino"
+  Quando ele salva 4 séries, 10 repetições e 2:00 de descanso
   Então o próximo exercício que ele adiciona a um treino entra com "4 × 10" e descanso de 2:00
   E os exercícios que já estão nos treinos não mudam
 
 Cenário: Exercício por tempo
-  Dado que o padrão de tempo do Guilherme é 45 s
+  Dado que os padrões do Guilherme são 4 séries e 45 s nos exercícios por tempo
   Quando ele adiciona "Prancha"
   Então ela entra com "4 × 45 s"
 
@@ -650,16 +651,32 @@ Cenário: Padrões de quem monta para outro
   Então os exercícios novos usam os padrões da Marina
 
 Cenário: Responsável define os do dependente
-  Dado que o Guilherme é responsável pelo Theo
-  Então ele pode mudar os padrões do Theo, nas Preferências do Theo
+  Dado que o Guilherme é responsável pelo Theo, que não tem conta
+  Quando ele abre o perfil do Theo, toca em "Padrões de treino" e salva 2 séries
+  Então os exercícios novos dos treinos do Theo entram com 2 séries
+  E os padrões do Guilherme não mudam
+
+Cenário: Valor fora do limite
+  Dado que o Guilherme abriu "Padrões de treino"
+  Quando ele digita 25 séries e toca em "Salvar"
+  Então o campo mostra "Use de 1 a 20 séries."
+  E nenhum padrão muda
+
+Cenário: Outro adulto não muda os padrões
+  Dado que a Marina é adulta
+  Quando o Guilherme abre o perfil dela
+  Então não há "Padrões de treino"
+  E o serviço recusa a mudança dos padrões da Marina pedida por ele
 ```
 
 **Casos de teste**
 
 | Caso de teste | Unitário | Mockado | Screenshot | E2E |
 |---|---|---|---|---|
-| C01 Mudar os padrões | idf, sau | and, ios, web | and, ios, web | and, ios, web |
-| C02 Exercício por tempo | — | and, ios, web | — | — |
-| C03 Sem preferência | idf | and, ios, web | — | — |
+| C01 Mudar os padrões | sau, and, ios, web | and, ios, web | and, ios, web | and, ios, web |
+| C02 Exercício por tempo | and, ios, web | and, ios, web | — | and, ios, web |
+| C03 Sem preferência | sau | and, ios, web | — | and, ios, web |
 | C04 Padrões de quem monta para outro | — | and, ios, web | — | and, ios, web |
-| C05 Responsável define os do dependente | idf | and, ios, web | — | — |
+| C05 Responsável define os do dependente | sau | and, ios, web | and, ios, web | and, ios, web |
+| C06 Valor fora do limite | sau | and, ios, web | and, ios, web | and, ios, web |
+| C07 Outro adulto não muda os padrões | sau | and, ios, web | — | and, ios, web |
