@@ -1,5 +1,6 @@
 ---
 status: ativo
+resumo: "Tela de treinos no web: protótipo `TreinosPlano` alinhado ao requisito (REV-011) e os itens TRE e EXR da r31"
 ---
 # 2026-12-23: Tela de treinos no web (módulo 03)
 

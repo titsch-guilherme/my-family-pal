@@ -1,5 +1,6 @@
 ---
 status: ativo
+resumo: "Convites, vínculo do dependente, idioma e unidades pelo assistente (`RF-IA-CONVERSA-010`): serviço; o web entra num PR à parte"
 ---
 # 2026-12-24: convites, membros e preferências pelo assistente
 
