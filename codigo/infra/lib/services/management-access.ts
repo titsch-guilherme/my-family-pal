@@ -42,7 +42,7 @@ export const managementVariables = (scope: Stack, { userPool, webClient, mcpClie
 /** `side`: only the commands take two steps, so only they write, read and spend confirmations. */
 export const grantManagement = (fn: lambda.Function, side: 'command' | 'query', { key, userPool, controlTable, auditTable }: ManagementResources): void => {
   fn.addToRolePolicy(new iam.PolicyStatement({ actions: ['cognito-idp:AdminGetUser', 'cognito-idp:AdminListGroupsForUser'], resources: [userPool.userPoolArn] }));
-  // The trail is append-only: no function may read, change or delete a record.
+  // The trail is append-only: no function may change or delete a record, and only servico-backoffice reads it.
   // Only on the table: `grant` would add its indexes, which nobody writes.
   fn.addToRolePolicy(new iam.PolicyStatement({ actions: ['dynamodb:PutItem'], resources: [auditTable.tableArn] }));
   if (side === 'command') controlTable.grant(fn, 'dynamodb:GetItem', 'dynamodb:PutItem', 'dynamodb:DeleteItem');

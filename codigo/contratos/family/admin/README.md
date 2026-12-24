@@ -30,6 +30,7 @@ JSON Schema (draft 2020-12) dos contratos administrativos `Admin<Nome>` de `serv
 | [`EVT-MemberMcpAccessRevoked`](events/MemberMcpAccessRevoked.v1.json) | MCP retirado de um membro, por um operador ou pelo sistema (saída, remoção, exclusão ou bloqueio da conta; nesse caso `actor.type = system`). | — | RF-BKO-MCPMEM-002 |
 | [`EVT-UserBlocked`](events/UserBlocked.v1.json) | Usuário bloqueado por um operador: os serviços recusam o token dele e o app mostra a conta bloqueada. | — | RF-BKO-ACAO-001 |
 | [`EVT-UserUnblocked`](events/UserUnblocked.v1.json) | Usuário desbloqueado. | — | RF-BKO-ACAO-001 |
+| [`EVT-UserSessionsEnded`](events/UserSessionsEnded.v1.json) | Um operador encerrou as sessões do usuário: a ficha deixa de mostrar as que estavam abertas. | — | RF-BKO-ACAO-003 |
 | [`EVT-FamilyBlocked`](events/FamilyBlocked.v1.json) | Família bloqueada por um operador. | — | RF-BKO-ACAO-002 |
 | [`EVT-FamilyUnblocked`](events/FamilyUnblocked.v1.json) | Família desbloqueada. | — | RF-BKO-ACAO-002 |
 | [`EVT-SensitiveDataRevealed`](events/SensitiveDataRevealed.v1.json) | Revelação de dados sensíveis de um membro para um operador, com a validade; os outros serviços guardam a cópia até vencer (ADR-0061 item 4). | — | RF-BKO-VISAO-005 |

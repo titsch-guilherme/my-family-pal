@@ -87,8 +87,9 @@ const PUBLIC_ROUTES = {
 
 /** Functions allowed to write the write table of their service (policy id prefix in the service stack). */
 // BaseCatalogLoad: the base food catalog load applied at deploy, partition CATALOG#base only (ADR-0074 item 3).
+// ManagementCommand: the operators' commands on the base catalog, with no access to a family's partition (ADR-0061).
 // AdminCommand: the commands of the backoffice, one function per service that has them (ADR-0061).
-const WRITE_TABLE_WRITERS = ['Command', 'AdminCommand', 'TestAccountPurge', 'InviteExpiry', 'Notifications', 'BaseCatalogLoad'];
+const WRITE_TABLE_WRITERS = ['Command', 'AdminCommand', 'TestAccountPurge', 'InviteExpiry', 'Notifications', 'BaseCatalogLoad', 'ManagementCommand'];
 const WRITE_ACTIONS = ['dynamodb:PutItem', 'dynamodb:UpdateItem', 'dynamodb:DeleteItem', 'dynamodb:BatchWriteItem'];
 
 describe.each(['dev', 'prod'] as const)('environment app %s', (env) => {
@@ -272,6 +273,29 @@ describe.each(['dev', 'prod'] as const)('environment app %s', (env) => {
       expect(writers.filter((id) => !WRITE_TABLE_WRITERS.some((w) => id.startsWith(`${w}ServiceRole`)))).toEqual([]);
     },
   );
+
+  it('RN-BKO-CATBASE-001: the operators reach only the base catalog of the nutrition tables, where there is a backoffice', () => {
+    const tables = statements(services.find((s) => s.name === `mfp-${env}-svc-alimentacao`)!).filter((s) => s.id.startsWith('Management') && /WriteTable|ReadTable/.test(JSON.stringify(s.Resource)));
+    const reach = tables.map((s) => [s.id.replace(/ServiceRole.*/, ''), actions(s), s.Condition]);
+    const partitions = (...keys: string[]) => ({ 'ForAllValues:StringLike': { 'dynamodb:LeadingKeys': keys } });
+    expect(reach).toEqual(
+      env === 'dev'
+        ? [
+            ['ManagementCommand', ['dynamodb:GetItem', 'dynamodb:PutItem', 'dynamodb:DeleteItem'], partitions('CATALOG#*', 'IDEMP#*')],
+            ['ManagementQuery', ['dynamodb:GetItem', 'dynamodb:BatchGetItem', 'dynamodb:Query'], partitions('CATALOG#*')],
+          ]
+        : [],
+    );
+  });
+
+  it.runIf(env === 'dev')('ADR-0061: every operation of the base catalog has its own route on the management API', () => {
+    const served = (side: string) =>
+      [...readFileSync(new URL(`../../servicos/servicos-cqrs/servico-alimentacao/${side}/src/adapters/inbound/http/management-routes.ts`, import.meta.url), 'utf8').matchAll(/admin\.(?:command|query)\((\w+)/g)].map(([, name]) => name);
+    const routes = stacks.flatMap((stack) => ofType(stack, 'AWS::ApiGatewayV2::Route')).map(([, r]) => String(r.Properties?.['RouteKey']));
+    const expected = [...served('command-side').map((name) => `POST /api/nutrition/v1/commands/${name}`), ...served('query-side').map((name) => `GET /api/nutrition/v1/queries/${name}`)];
+    expect(expected.length).toBeGreaterThan(0);
+    expect(routes.filter((key) => key.includes('/Admin') && key.includes('/nutrition/')).sort()).toEqual(expected.sort());
+  });
 
   it.each(['svc-alimentacao', 'svc-identidade-familia', 'svc-lista-de-espera', 'svc-saude', 'svc-tarefas-e-calendario'])(
     '%s: every queue is a DLQ or has one, every queue requires TLS and the outbox Pipe has a DLQ',
