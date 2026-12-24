@@ -1,5 +1,4 @@
-// Units of whoever uses the app in the food scenarios (RF-ALI-ALIMENTO-011, RN-ALI-ALIMENTO-011): the preferences store
-// answers with them, as the workouts scenarios do.
+// Units of whoever uses the app (RF-ALI-COMPRAS-002 C06): the preferences store answers with them, as in the other modules.
 import { IMPERIAL_UNITS, configureMemberPreferences, refreshMemberPreferences, type UnitChoice } from '@mfp/web-navigation';
 
 export async function useUnits(units: UnitChoice = IMPERIAL_UNITS): Promise<void> {

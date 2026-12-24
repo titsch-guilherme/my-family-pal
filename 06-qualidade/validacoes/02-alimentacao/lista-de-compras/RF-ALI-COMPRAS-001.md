@@ -85,6 +85,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C05 Sem conexão | ios | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
 | C05 Sem conexão | web | mockado | `codigo/apps/web-app/modules/menu/tests/rf-ali-compras-001.test.tsx` | Local (Vitest) | E2 | passou |
 | C06 Quem não é da família | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-compras-001.test.ts` | Local (Vitest) | E1 | passou |
+| C06 Quem não é da família | ali | mockado (HTTP + leitura em memória) | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-compras-001.test.ts` | Local (Vitest) | E1 | passou |
 | C06 Quem não é da família | and | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
 | C06 Quem não é da família | ios | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
 | C06 Quem não é da família | web | N/A | N/A — regra do serviço, provada em `ali`; no web entra na jornada E2E depois do merge em dev (DEC-673) | — | — | — |
