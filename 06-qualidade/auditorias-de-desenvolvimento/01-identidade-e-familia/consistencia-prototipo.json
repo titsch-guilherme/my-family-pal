@@ -1,8 +1,8 @@
 {
   "modulo": "01-identidade-e-familia",
-  "sha": "c46cb7c56",
-  "base": "dc734148768a24baf57b78617e7ecadea7023cdc",
-  "gerado_em": "2026-12-19T11:03:13",
+  "sha": "7d749b804",
+  "base": "ca25166818d6929f14627789c8b983414b07bc74",
+  "gerado_em": "2026-12-24T16:03:20",
   "telas": {
     "AceitarConvite": {
       "hash": "2afdb0cd774a4d9c",
@@ -243,7 +243,7 @@
       "mudou": {}
     },
     "Dependente": {
-      "hash": "d54e82b53c7cd05c",
+      "hash": "07a2769fb91d2788",
       "por_tamanho": {
         "compact": {
           "nav": "sem",
@@ -349,7 +349,7 @@
       "mudou": {}
     },
     "FamiliaAdaptativa": {
-      "hash": "45123e298fbe04ce",
+      "hash": "fa766047a0ca5341",
       "por_tamanho": {
         "compact": {
           "nav": "barra",
@@ -557,7 +557,7 @@
       "mudou": {}
     },
     "Preferencias": {
-      "hash": "76014561401008d1",
+      "hash": "aba89e33aac1370d",
       "por_tamanho": {
         "compact": {
           "nav": "sem",
@@ -589,17 +589,17 @@
         }
       },
       "mudou": {
-        "adulto": [
-          "large",
-          "compact",
-          "expanded",
-          "medium"
-        ],
         "iphone": [
           "compact",
           "medium",
           "expanded",
           "large"
+        ],
+        "adulto": [
+          "compact",
+          "medium",
+          "large",
+          "expanded"
         ],
         "dependente": [
           "compact",
@@ -614,16 +614,28 @@
           "large"
         ],
         "unidades": [
-          "compact",
           "medium",
           "expanded",
-          "large"
+          "large",
+          "compact"
         ],
         "unidadesGranular": [
           "medium",
           "compact",
-          "large",
-          "expanded"
+          "expanded",
+          "large"
+        ],
+        "treinos": [
+          "medium",
+          "compact",
+          "expanded",
+          "large"
+        ],
+        "treinosErro": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
         ]
       }
     },
@@ -786,7 +798,7 @@
   "aceitos": [],
   "resumo": {
     "telas": 20,
-    "celulas": 628,
+    "celulas": 640,
     "telas_mudadas": 1,
     "bloqueios": 0,
     "conferir": 3,
