@@ -3811,7 +3811,7 @@
       "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "16a93c026bce439b",
+      "hash": "ca1e3cfe74327a74",
       "historico": [
         {
           "rodada": "2026-12-12-r09",
@@ -4030,6 +4030,63 @@
           "revisor": "Guilherme",
           "decisao": "aprovado",
           "classe": "mecanica",
+          "regra": "DEC-1254: textos do módulo 08 pré-aprovados, somados aos textos do onboarding já aprovados",
+          "divergencias": [
+            "DIV-1242"
+          ],
+          "hash": "3413293dcf190e12",
+          "hash_anterior": "7d48879203f5a0bc",
+          "feedback": "correção mecânica (DEC-1254: textos do módulo 08 pré-aprovados, somados aos textos do onboarding já aprovados); DIV-1242"
+        },
+        {
+          "rodada": "2026-12-24-r35",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: só destinos novos em textos já aprovados",
+          "divergencias": [
+            "DIV-1242"
+          ],
+          "hash": "b450d8df5bdd2eb1",
+          "hash_anterior": "3413293dcf190e12",
+          "feedback": "correção mecânica (DEC-054: só destinos novos em textos já aprovados); DIV-1242"
+        },
+        {
+          "rodada": "2026-12-24-r35",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: soma de conteúdos já aprovados",
+          "divergencias": [
+            "DIV-1242",
+            "DIV-1185"
+          ],
+          "hash": "918ae3d6678eb6f3",
+          "hash_anterior": "a066e4f393581d70",
+          "feedback": "correção mecânica (DEC-054: soma de conteúdos já aprovados); DIV-1242, DIV-1185"
+        },
+        {
+          "rodada": "2026-12-24-r35",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-1254: textos do módulo 08 pré-aprovados pelo responsável",
+          "divergencias": [
+            "DIV-1248"
+          ],
+          "hash": "80f676d0e4793890",
+          "hash_anterior": "918ae3d6678eb6f3",
+          "feedback": "correção mecânica (DEC-1254: textos do módulo 08 pré-aprovados pelo responsável); DIV-1248"
+        },
+        {
+          "rodada": "2026-12-24-r35",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
           "regra": "DEC-054: vale o RF aprovado; só o destino dos textos mudou",
           "divergencias": [
             "DIV-504"
@@ -4050,6 +4107,20 @@
           ],
           "hash": "16a93c026bce439b",
           "hash_anterior": "a066e4f393581d70",
+          "feedback": "correção mecânica (DEC-054: soma de conteúdos já aprovados); DIV-504"
+        },
+        {
+          "rodada": "2026-12-24-r35",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: soma de conteúdos já aprovados",
+          "divergencias": [
+            "DIV-504"
+          ],
+          "hash": "ca1e3cfe74327a74",
+          "hash_anterior": "80f676d0e4793890",
           "feedback": "correção mecânica (DEC-054: soma de conteúdos já aprovados); DIV-504"
         }
       ]

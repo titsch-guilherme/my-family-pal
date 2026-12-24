@@ -9,6 +9,7 @@ import {
   type ReasoningContentBlock,
   type Tool,
 } from '@aws-sdk/client-bedrock-runtime';
+import type { Photo } from '../../../domain/photo.ts';
 import {
   ModelError,
   type LanguageModel,
@@ -70,10 +71,17 @@ const contentOf = (block: ModelBlock): ContentBlock => {
   }
 };
 
+/** Before the text, where the model reads an image best. */
+const photoContent = (photo: Photo | undefined, isFiltered: boolean): ContentBlock[] => {
+  if (!photo) return [];
+  const image = { format: photo.format, source: { bytes: photo.bytes } };
+  return [isFiltered ? { guardContent: { image } } : { image }];
+};
+
 const messageOf = (message: ModelMessage, isFiltered: boolean): Message => {
   switch (message.role) {
     case 'user':
-      return { role: 'user', content: [isFiltered ? { guardContent: { text: { text: message.text } } } : { text: message.text }] };
+      return { role: 'user', content: [...photoContent(message.photo, isFiltered), isFiltered ? { guardContent: { text: { text: message.text } } } : { text: message.text }] };
     case 'assistant':
       return { role: 'assistant', content: message.blocks.map(contentOf) };
     case 'tools':

@@ -112,6 +112,16 @@ def ajustar_js(js: str) -> str:
     return re.sub(r"\b(?:window\.)?location\.search\b", "(window.__MFP_Q!=null?window.__MFP_Q:location.search)", js)
 
 
+def proteger_tabelas(html: str) -> str:
+    """Tabelas e listas de opções do `<x-dc>` com os nomes que o runtime do protótipo usa (`sc-raw-*`).
+
+    O navegador tira de dentro da tabela um `<sc-for>` que está no `<tbody>`. Aberto por http, o protótipo relê a
+    própria página e desfaz isso; por `srcdoc` ele não tem o que reler, e a tabela sairia com uma linha vazia.
+    """
+    nomes = r"(</?)(table|thead|tbody|tfoot|tr|td|th|caption|select)(?=[\s>])"
+    return re.sub(r"<x-dc\b.*</x-dc>", lambda m: re.sub(nomes, r"\1sc-raw-\2", m.group(0), flags=re.I), html, flags=re.S)
+
+
 # Injetado no início de cada protótipo embutido (%(q)s = parâmetros da URL)
 ROTEIRO_PROTO = r"""<script>window.__MFP_Q=%(q)s;window.__resources=window.__resources||{};
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href')||'';
@@ -250,7 +260,7 @@ class Pacote:
         txt = re.sub(r"""(["'])(\.{1,2}/[^"'?#\s]+\.(?:svg|png|jpe?g|webp|gif|json|woff2?))\1""", ref, txt)
         # imagem na mesma pasta da página, sem `./` (só em `src=`, para não confundir com textos e chaves de script)
         txt = re.sub(r"""(?<=\ssrc=)(["'])([\w-][^"'?#\s:]*\.(?:svg|png|jpe?g|webp|gif))\1""", ref, txt)
-        txt = ajustar_js(txt)
+        txt = proteger_tabelas(ajustar_js(txt))
         m = re.search(r"<head[^>]*>", txt)
         txt = txt[:m.end()] + "<!--MFP_HEAD-->" + txt[m.end():] if m else "<!--MFP_HEAD-->" + txt
         self.protos[p] = self.texto("proto:" + p, "text/html", txt)

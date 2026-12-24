@@ -112,6 +112,15 @@
         "param": "memberId"
       }
     },
+    "GetTrainingDefaults": {
+      "kinds": [
+        "trainingdefaults"
+      ],
+      "item": {
+        "kind": "trainingdefaults",
+        "param": "memberId"
+      }
+    },
     "GetHomeHealthSummary": {
       "kinds": [
         "plan",

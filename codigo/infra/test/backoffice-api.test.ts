@@ -1,6 +1,6 @@
 // The management API of the backoffice (ADR-0061, ADR-0069): apart from the families' API, behind the operators' pool, with a
 // trail no function can read or rewrite. Needs the service bundles, as the environment synth does.
-import { App } from 'aws-cdk-lib';
+import { App, Stack } from 'aws-cdk-lib';
 import { Match, Template } from 'aws-cdk-lib/assertions';
 import { describe, expect, it } from 'vitest';
 import type { EnvConfig } from '../envs/_schema.ts';
@@ -9,9 +9,12 @@ import { BackofficeIdentityStack } from '../lib/backoffice-identity-stack.ts';
 import { DataStack } from '../lib/data-stack.ts';
 import { BackofficeDataStack } from '../lib/services/backoffice-data-stack.ts';
 import { BackofficeStack } from '../lib/services/backoffice-stack.ts';
+import { serviceFunctions } from '../lib/services/cqrs-service.ts';
+import { grantManagement, managementRoutes, managementVariables } from '../lib/services/management-access.ts';
+import { serviceDist } from '../lib/paths.ts';
 
-const synth = () => {
-  const config: EnvConfig = { ...dev, account: '111111111111' };
+const synth = (overrides: Partial<EnvConfig> = {}, withService = false) => {
+  const config: EnvConfig = { ...dev, account: '111111111111', ...overrides };
   if (!config.backoffice) throw new Error('dev has a backoffice.');
   const env = { account: config.account, region: config.region };
   const app = new App();
@@ -21,7 +24,15 @@ const synth = () => {
   const api = new BackofficeStack(app, 'api', config, config.backoffice, {
     env, key, userPool, webClient, controlTable: tables.controlTable, auditTable: tables.auditTable, version: 'test',
   });
-  return { api: Template.fromStack(api), tables: Template.fromStack(tables) };
+  // Another service with operations of its own on the same API, as the front of each module adds them.
+  const service = new Stack(app, 'service', { env });
+  const fn = serviceFunctions(service, 'mfp-dev-x', config, managementVariables(service, api.management));
+  const code = serviceDist('backoffice', 'command-side', 'queries');
+  const [command, query] = [fn('AdminCommand', code, 'index.handler', {}), fn('AdminQuery', code, 'index.handler', {})];
+  grantManagement(command, 'command', api.management);
+  grantManagement(query, 'query', api.management);
+  if (withService) managementRoutes(api.management, 'family', { command, query });
+  return { api: Template.fromStack(api), tables: Template.fromStack(tables), service: Template.fromStack(service) };
 };
 
 describe('management API of the backoffice', () => {
@@ -42,11 +53,26 @@ describe('management API of the backoffice', () => {
       .flatMap((s) => s.Action)
       .sort();
 
-  it('puts every route behind the authorizer of the operators', () => {
+  it('puts every route behind the authorizer of the operators, except the two of the test operators', () => {
     const routes = Object.values(api.findResources('AWS::ApiGatewayV2::Route')).map((r) => r['Properties']);
-    expect(routes.map((r) => r.RouteKey).sort()).toEqual(['GET /api/backoffice/v1/queries/{name}', 'POST /api/backoffice/v1/commands/{name}']);
-    expect(routes.every((r) => r.AuthorizationType === 'JWT')).toBe(true);
+    const keys = (type: string) => routes.filter((r) => r.AuthorizationType === type).map((r) => r.RouteKey).sort();
+    expect(routes).toHaveLength(4);
+    expect(keys('JWT')).toEqual(['GET /api/backoffice/v1/queries/{name}', 'POST /api/backoffice/v1/commands/{name}']);
+    expect(keys('NONE')).toEqual(['POST /api/backoffice/v1/commands/CreateTestOperator', 'POST /api/backoffice/v1/commands/DeleteTestOperator']);
     api.hasResourceProperties('AWS::ApiGatewayV2::Api', { Name: 'mfp-dev-backoffice-api', CorsConfiguration: Match.objectLike({ AllowOrigins: ['https://admin.dev.my-family-pal.com', 'http://localhost:3200'] }) });
+  });
+
+  it('RF-BKO-ACESSO-009 C02: only the commands read the test key, by the name of its secret', () => {
+    expect(allowed('Command', 'secretsmanager:')).toContain('secretsmanager:GetSecretValue');
+    const withKey = Object.entries(api.findResources('AWS::Lambda::Function')).filter(([, f]) => f['Properties'].Environment?.Variables?.TEST_OPERATORS === 'enabled');
+    expect(withKey.map(([id]) => id.replace(/[0-9A-F]{8}$/, ''))).toEqual(['Command']);
+    expect(withKey[0]?.[1]['Properties'].Environment.Variables.TEST_OPERATOR_KEY_ID).toBe('mfp/dev/identity/test-account-key');
+    expect(JSON.stringify(api.findResources('AWS::IAM::Policy', {}))).toContain('mfp/dev/identity/test-account-key-??????');
+  });
+
+  it('RF-BKO-ACESSO-009 C06 Não existe em prod: no route, no variable and no access to the key, even with the flag on', () => {
+    const prod = JSON.stringify(synth({ name: 'prod' }).api.toJSON());
+    for (const trace of ['TestOperator', 'TEST_OPERATOR', 'test-account-key']) expect(prod).not.toContain(trace);
   });
 
   it('lets only the commands change the pool', () => {
@@ -56,6 +82,28 @@ describe('management API of the backoffice', () => {
 
   it('lets the functions only add to the trail', () => {
     for (const role of ['Command', 'Query'] as const) expect(tableActions(role, 'AuditTable'), role).toEqual(['dynamodb:PutItem']);
+  });
+
+  it('lets another service serve its operations: the authorizer of the operators, and least access', () => {
+    const { api: shared, service } = synth({}, true);
+    const routes = Object.values(shared.findResources('AWS::ApiGatewayV2::Route')).map((r) => r['Properties']).filter((r) => r.RouteKey.includes('/api/family/'));
+    expect(routes.map((r) => [r.RouteKey, r.AuthorizationType]).sort()).toEqual([
+      ['GET /api/family/v1/queries/{name}', 'JWT'],
+      ['POST /api/family/v1/commands/{name}', 'JWT'],
+    ]);
+    const actions = (role: string): string[] =>
+      Object.entries(service.findResources('AWS::IAM::Policy'))
+        .filter(([id]) => id.startsWith(role))
+        .flatMap(([, policy]) => policy['Properties'].PolicyDocument.Statement as { Action: string | string[] }[])
+        .flatMap((s) => s.Action)
+        .filter((action) => /^(cognito-idp|dynamodb):/.test(action))
+        .sort();
+    const read = ['cognito-idp:AdminGetUser', 'cognito-idp:AdminListGroupsForUser'];
+    expect(actions('AdminQuery')).toEqual([...read, 'dynamodb:PutItem']);
+    expect(actions('AdminCommand')).toEqual([...read, 'dynamodb:DeleteItem', 'dynamodb:PutItem', 'dynamodb:PutItem']);
+    service.hasResourceProperties('AWS::Lambda::Function', {
+      Environment: { Variables: Match.objectLike({ OPERATOR_POOL_ID: Match.anyValue(), OPERATOR_CLIENTS: Match.anyValue(), BACKOFFICE_CONTROL_TABLE: Match.anyValue(), BACKOFFICE_AUDIT_TABLE: Match.anyValue() }) },
+    });
   });
 
   it('encrypts both tables and expires their items', () => {
