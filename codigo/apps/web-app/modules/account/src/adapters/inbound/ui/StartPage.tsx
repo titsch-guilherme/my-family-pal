@@ -2,6 +2,7 @@
 // "Criar sua família" (account without family) or to the start of the app.
 import { BrandLogo, Button, EmptyState, EntryScreen, ProgressBar } from '@mfp/ui';
 import { routes } from '@mfp/web-navigation';
+import { retryThrottled } from '@mfp/web-networking';
 import { useQuery } from '@tanstack/react-query';
 import { Navigate } from 'react-router';
 import { useAccountUseCases } from '../../../di/account-dependencies.tsx';
@@ -11,7 +12,7 @@ const TARGET = { terms: routes.account.terms(), 'create-family': routes.family.c
 
 export function StartPage() {
   const useCases = useAccountUseCases();
-  const start = useQuery({ queryKey: ['account', 'start'], queryFn: ({ signal }) => useCases.start({ signal }), retry: false, gcTime: 0 });
+  const start = useQuery({ queryKey: ['account', 'start'], queryFn: ({ signal }) => useCases.start({ signal }), retry: retryThrottled, gcTime: 0 });
   if (start.isPending) {
     return (
       <EntryScreen top={<BrandLogo />}>

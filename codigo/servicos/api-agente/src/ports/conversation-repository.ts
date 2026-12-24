@@ -49,6 +49,8 @@ export interface ConversationRepository {
   /** Removes the conversation and its messages; does nothing when it does not exist. */
   delete(userId: string, conversationId: string): Promise<void>;
   deleteAll(userId: string): Promise<void>;
+  /** The account was deleted: everything kept under the person goes, not only the history (RN-IA-CONVERSA-010). Safe to repeat. */
+  erase(userId: string): Promise<void>;
   /** Where the answer to this `clientMessageId` is, when it was already received. */
   findSent(userId: string, clientMessageId: string): Promise<SentRequest | undefined>;
   /** All or nothing: takes the conversation (one request at a time, RN-IA-CONVERSA-013) and writes both messages. */

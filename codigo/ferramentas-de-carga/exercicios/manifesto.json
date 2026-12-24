@@ -1,6 +1,6 @@
 {
   "catalogo": "ART-EXERCICIOS",
-  "versao": "2026-12-19",
+  "versao": "2026-12-24",
   "fonte": {
     "repo": "https://github.com/yuhonas/free-exercise-db",
     "commit": "1970b4a8326c2e2f65d289aca7f9b7420fddf48e",
@@ -15,5 +15,7 @@
   "inativos": 10,
   "novosDoCsv": 527,
   "porLado": 484,
-  "sha256": "42ad9a49cca35a1e9646a5d3023f8acf8ddb13aaa1ee2a1393a190b838b1ea21"
+  "contagemRegressiva": 187,
+  "cronometro": 33,
+  "sha256": "f44fbb05f0871419e44adc15af84695ac6190db95bb0d9766042b46e32e18f1f"
 }

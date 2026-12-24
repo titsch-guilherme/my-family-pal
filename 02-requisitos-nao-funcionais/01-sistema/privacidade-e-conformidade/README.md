@@ -3,7 +3,7 @@ id: RNF-PRIV
 status: aprovado
 deriva_de: [00-visao, 02-requisitos-nao-funcionais/README, 01-requisitos-funcionais/01-identidade-e-familia]
 afeta: [app-android, app-ios, web-app, web-admin-app, landing-page, api-agente, servicos-cqrs]
-atualizado: 2026-12-07
+atualizado: 2026-12-24
 aprovado_em: 2026-12-07   # revisão do responsável (iteração 07)
 ---
 # privacidade-e-conformidade
@@ -33,6 +33,8 @@ O produto trata dados pessoais de famílias, **dados de saúde** (peso, medidas,
 | RNF-PRIV-015 | Aviso (disclaimer) ao marcar que o novo membro é menor de idade (PQ-051) | Presença | O aviso aparece sempre que o administrador marca o novo membro como dependente, antes de concluir; o aceite registra versão do texto, data e quem aceitou; texto final a definir | Teste funcional; revisão do texto | apps, web, servicos-cqrs | proposto |
 | RNF-PRIV-016 | Conformidade com COPPA e leis estaduais dos EUA para dados de dependentes e privacidade de saúde nos EUA | Checklist | Requisitos a derivar da COPPA/leis estaduais antes do lançamento nos EUA; **pendência: validação jurídica (PQ-050) e políticas infantis das lojas (PQ-054) adiadas** (`09-memoria-multi-sessao/decisoes-adiadas.md`); até lá, vale o desenho conservador de RNF-PRIV-001 a 004 | Checklist de lançamento (depende da validação) | todos | proposto |
 | RNF-PRIV-017 | Acesso entre adultos da mesma família (PQ-028/PQ-144) | Autorização | Adultos veem **e editam** todas as informações uns dos outros (inclusive medidas), sem fluxo de consentimento entre adultos; o acesso é restrito à própria família; toda edição por outro adulto registra autor (auditável) | Teste de autorização por papel; revisão de auditoria | servicos-cqrs, api-agente, apps, web | proposto |
+| RNF-PRIV-018 | Dados de agendas de fora com uso mínimo | Conteúdo guardado e tempo até apagar | Só agendas escolhidas; em "Só ocupado", nenhum texto gravado; convidados e anexos nunca gravados; eventos apagados em <= 24 h após desconectar; nenhum uso em telemetria, análise ou treino de modelo; uso conforme a política de dados de usuário do Google | Teste automatizado do que é gravado e do apagamento; revisão antes da verificação do Google | servicos-cqrs, api-agente | proposto |
+| RNF-PRIV-019 | Notificação com conteúdo mínimo | Texto na notificação, nos eventos e nos logs; validade do token do aparelho | Só título e hora, ou texto genérico se a pessoa escolher; título cifrado no barramento; nenhum título em log; token apagado ao sair da conta ou quando recusado | Teste de contrato e de redação de log; inspeção em aparelho | servicos-cqrs, app-android, app-ios | proposto |
 
 ## Cenários de qualidade
 

@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/conversacao/hi
 afeta: [api-agente, app-android, app-ios, web-app]
 rf: RF-IA-CONVERSA-011
 status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-23
+atualizado: 2026-12-24
 ---
 
 # Validação — RF-IA-CONVERSA-011 Resposta em tempo real, com opção de parar
@@ -61,19 +61,31 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
 | C01 Pensando | agente | — | N/A — a tabela de casos prova este cenário nas telas | — | — | — |
-| C01 Pensando | and, ios, web |  |  |  |  |  |
+| C01 Pensando | and, ios |  |  |  |  |  |
+| C01 Pensando | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/assistente-tela.test.tsx` | Local (Vitest) | E2 | passou |
+| C01 Pensando | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (Chromium) | E2 | passou |
 | C02 Consultando e salvando | agente | unitário | `codigo/servicos/api-agente/tests/agent/rf-ia-conversa.test.ts` | Local (Vitest) | E1 | passou |
-| C02 Consultando e salvando | and, ios, web |  |  |  |  |  |
+| C02 Consultando e salvando | and, ios |  |  |  |  |  |
+| C02 Consultando e salvando | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/assistente-tela.test.tsx` | Local (Vitest) | E2 | passou |
+| C02 Consultando e salvando | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (Chromium) | E2 | passou |
 | C03 Texto chegando | agente | — | N/A — a tabela de casos prova este cenário nas telas | — | — | — |
-| C03 Texto chegando | and, ios, web |  |  |  |  |  |
+| C03 Texto chegando | and, ios |  |  |  |  |  |
+| C03 Texto chegando | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/assistente-tela.test.tsx` | Local (Vitest) | E2 | passou |
+| C03 Texto chegando | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (Chromium) | E2 | passou |
 | C04 Parar a resposta | agente | — | N/A — a tabela de casos prova este cenário nas telas | — | — | — |
-| C04 Parar a resposta | and, ios, web |  |  |  |  |  |
+| C04 Parar a resposta | and, ios |  |  |  |  |  |
+| C04 Parar a resposta | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/assistente-tela.test.tsx` | Local (Vitest) | E2 | passou |
+| C04 Parar a resposta | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (Chromium) | E2 | passou |
 | C05 Parar não desfaz o que já foi feito | agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
-| C05 Parar não desfaz o que já foi feito | and, ios, web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C05 Parar não desfaz o que já foi feito | and, ios | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C05 Parar não desfaz o que já foi feito | web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C06 Um pedido de cada vez | agente | — | N/A — a tabela de casos prova este cenário nas telas | — | — | — |
-| C06 Um pedido de cada vez | and, ios, web |  |  |  |  |  |
+| C06 Um pedido de cada vez | and, ios |  |  |  |  |  |
+| C06 Um pedido de cada vez | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/assistente-tela.test.tsx` | Local (Vitest) | E2 | passou |
 | C07 Leitor de tela | agente | — | N/A — a tabela de casos prova este cenário nas telas | — | — | — |
-| C07 Leitor de tela | and, ios, web |  |  |  |  |  |
+| C07 Leitor de tela | and, ios |  |  |  |  |  |
+| C07 Leitor de tela | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/assistente-tela.test.tsx` | Local (Vitest) | E2 | passou |
+| C07 Leitor de tela | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (Chromium) | E2 | passou |
 
 ## 2. Execuções
 
@@ -82,6 +94,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
 | E1 | 2026-12-23 | `77b7a0dc` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#428; anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/` |
+| E2 | 2026-12-24 | `88ec04b5` | Local Linux (nuvem): Vitest (web-app: assistant 65) e capturas no Chromium | passou | branch `claude/assistente-telas`; PR titsch-guilherme/my-family-pal#478; anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/` |
 
 ## 3. RNF verificados junto
 
