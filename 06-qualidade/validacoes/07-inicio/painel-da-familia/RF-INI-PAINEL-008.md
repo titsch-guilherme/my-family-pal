@@ -76,6 +76,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C07 O recorde é o maior entre os aparelhos | and, ios, web |  |  |  |  |  |
 | C07 O recorde é o maior entre os aparelhos | sau | — | N/A — o recorde fica nas preferências da conta, no `servico-identidade-familia` | — | — | — |
 | C07 O recorde é o maior entre os aparelhos | ali | — | N/A — o recorde fica no `servico-identidade-familia` | — | — | — |
+| C07 O recorde é o maior entre os aparelhos | id-fam | unitário (Vitest, HTTP em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-ini-painel-008.test.ts` | Local (Vitest) | E3 | passou |
 | C08 Falha não quebra a sequência | and, ios, web |  |  |  |  |  |
 | C08 Falha não quebra a sequência | sau | — | N/A — falha de leitura; o estado é do app | — | — | — |
 | C08 Falha não quebra a sequência | ali | — | N/A — acontece no app | — | — | — |
@@ -88,6 +89,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|
 | E1 | 2026-12-23 | `2048e1d19` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#431; `servico-saude`: command-side 244 e query-side 115 testes |
 | E2 | 2026-12-23 | `0fdeec02c` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#442; `servico-alimentacao`: query-side 175 testes |
+| E3 | 2026-12-23 | `ad0e90ba5` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#457; `servico-identidade-familia`: command-side 184 e query-side 103 testes |
 
 ## 3. RNF verificados junto
 
@@ -110,4 +112,4 @@ Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a últ
 
 ## 6. Desvios e observações
 
-Só as partes do `servico-saude` (`GetHomeHealthSummary`) e do `servico-alimentacao` (`GetHomeNutritionSummary`). O painel no Android, no iPhone e no web ainda não foi construído, e as linhas dele ficam sem prova.
+Só as partes do `servico-saude` (`GetHomeHealthSummary`), do `servico-alimentacao` (`GetHomeNutritionSummary`) e do `servico-identidade-familia` (o recorde, nas preferências da conta). O painel no Android, no iPhone e no web ainda não foi construído, e as linhas dele ficam sem prova.
