@@ -122,11 +122,14 @@ onFlowComplete:
       NOME: "Pasta de amendoim"
       CATEGORIA: "Lanches"
       BUSCA: "peanut butter"
-      ALIMENTO: "Peanut butter, smooth style, with salt"
+      ALIMENTO: "Peanut butter, smooth style, with salt.*"
       GRAMAS: "64"
-- extendedWaitUntil:
-    visible: "Pasta de amendoim"
-    timeout: 20000
+- scrollUntilVisible:
+    element: "Pasta de amendoim"
+    direction: DOWN
+- scrollUntilVisible:
+    element: "Seções de alimentação"
+    direction: UP
 
 # Ninguém tem meta: gera com 1 porção, avisa que não há cobertura e leva às metas; poucas receitas repetem e avisam
 # (CARDAPIO-009 C02 e C03, CARDAPIO-003 C03).
