@@ -18,6 +18,8 @@ import UIKit
 final class PreferencesModel {
     private(set) var dependent = false
     private(set) var hasFamily = true
+    /// The adult's own training defaults (RF-SAU-TREINO-019); nil for the dependent, whose guardian changes them, and without a family.
+    private(set) var training: TrainingDefaultsModel?
     private let useCases: FamilyUseCases?
     private let env: FamilyDataEnvironment?
 
@@ -29,18 +31,24 @@ final class PreferencesModel {
         guard let useCases else { return }
         guard let data = try? await useCases.loadFamily() else { return }
         apply(data)
+        await training?.load()
     }
 
     private func apply(_ data: FamilyData?) {
         hasFamily = data != nil
         dependent = data?.viewer.isDependent ?? false
+        guard let viewer = data?.viewer, !viewer.isDependent else { training = nil; return }
+        if training?.memberId != viewer.memberId || training?.familyId != viewer.familyId {
+            training = TrainingDefaultsModel(useCases: useCases, familyId: viewer.familyId, memberId: viewer.memberId)
+        }
     }
 
     /// Fixed state, for the capture tests.
-    static func fixed(dependent: Bool = false, hasFamily: Bool = true) -> PreferencesModel {
+    static func fixed(dependent: Bool = false, hasFamily: Bool = true, training: TrainingDefaultsModel? = nil) -> PreferencesModel {
         let model = PreferencesModel(useCases: nil, env: nil)
         model.dependent = dependent
         model.hasFamily = hasFamily
+        model.training = training
         return model
     }
 }
@@ -76,6 +84,7 @@ struct PreferencesView: View {
     var onBack: (() -> Void)? = nil
     /// Units sheet open (capture tests can open it already open).
     @State var unitsOpen = false
+    @State var trainingOpen = false
     @Environment(\.openURL) private var openURL
 
     private var units: UnitChoice {
@@ -109,6 +118,13 @@ struct PreferencesView: View {
                     }
                     .buttonStyle(.plain)
                 }
+                if let training = model.training {
+                    MfpListDivider()
+                    Button { training.open(); trainingOpen = true } label: {
+                        MfpListItem(T.preferencesTraining, meta: training.meta, divided: true, chevron: true)
+                    }
+                    .buttonStyle(.plain)
+                }
             }
             .mfpDividedList()
             .accessibilityElement(children: .contain)
@@ -122,6 +138,9 @@ struct PreferencesView: View {
         .task { await model.load() }
         .mfpSheet(isPresented: unitsOpen) {
             UnitsSheet(units: units, onPick: { preferences.update(units: .set($0)) }, onClose: { unitsOpen = false })
+        }
+        .mfpSheet(item: trainingOpen ? model.training : nil) { training in
+            TrainingDefaultsSheet(model: training, onClose: { trainingOpen = false })
         }
     }
 

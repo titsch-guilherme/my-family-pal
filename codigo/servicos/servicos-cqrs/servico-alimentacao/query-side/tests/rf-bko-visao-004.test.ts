@@ -7,6 +7,7 @@ import { Ajv2020 } from 'ajv/dist/2020.js';
 import { describe, expect, it } from 'vitest';
 import { addDays } from '../src/domain/dates.ts';
 import { DynamoReadModel } from '../src/adapters/outbound/dynamodb/dynamo-read-model.ts';
+import { MemoryBaseCatalog } from '../src/adapters/outbound/memory/memory-read-model.ts';
 import { buildAdminApp } from '../src/main/admin-app.ts';
 import type { CloudEvent } from '@mfp/contracts';
 import type { MirroredKind } from '../src/ports/read-model.ts';
@@ -29,6 +30,7 @@ const setup = async () => {
     {
       config: { ...testConfig, logLevel: 'info' },
       views: h.views,
+      baseCatalog: new MemoryBaseCatalog([]),
       admin: { claims: headerClaims, operators, channels: { [LOCAL_WEB_CLIENT]: 'web' }, confirmations: new MemoryConfirmationStore(), trail, clock, ids: { next: () => ulid() } },
     },
     { logStream: { write: (line) => void logs.push(line) } },

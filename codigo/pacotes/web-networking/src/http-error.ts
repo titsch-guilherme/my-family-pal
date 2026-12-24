@@ -37,6 +37,11 @@ export class HttpError extends Error {
     return this.status !== undefined && this.status >= 400 && this.status < 500 && this.status !== 408 && this.status !== 429;
   }
 
+  /** The account, or its family, is blocked (RN-IDF-AUTH-013). Any other 403 is about the action asked for. */
+  get isAccountBlocked(): boolean {
+    return this.status === 403 && this.problem?.code === 'account-blocked';
+  }
+
   get isUnauthorized(): boolean {
     return this.status === 401;
   }
