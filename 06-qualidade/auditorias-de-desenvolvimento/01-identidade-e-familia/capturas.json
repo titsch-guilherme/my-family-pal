@@ -9052,6 +9052,132 @@
       "origem": "playwright"
     },
     {
+      "arquivo": "web-conta-bloqueada-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ContaBloqueada",
+      "estado": "padrao",
+      "rfs": [
+        "RF-IDF-AUTH-012"
+      ],
+      "criterios": [
+        "RF-IDF-AUTH-012:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Sua conta está bloqueada",
+      "roteiro": "conta-bloqueada",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 16138)",
+      "sha": "df7aa76b7",
+      "capturado_em": "2026-12-24T17:35:09",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-conta-bloqueada-copiado-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ContaBloqueada",
+      "estado": "copiado",
+      "rfs": [
+        "RF-IDF-AUTH-012"
+      ],
+      "criterios": [
+        "RF-IDF-AUTH-012:C04"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Endereço do suporte copiado",
+      "roteiro": "conta-bloqueada-copiado",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 16138)",
+      "sha": "df7aa76b7",
+      "capturado_em": "2026-12-24T17:35:21",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-conta-bloqueada-copiado-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ContaBloqueada",
+      "estado": "copiado",
+      "rfs": [
+        "RF-IDF-AUTH-012"
+      ],
+      "criterios": [
+        "RF-IDF-AUTH-012:C04"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Endereço do suporte copiado",
+      "roteiro": "conta-bloqueada-copiado",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 16138)",
+      "sha": "df7aa76b7",
+      "capturado_em": "2026-12-24T17:35:25",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-conta-bloqueada-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ContaBloqueada",
+      "estado": "padrao",
+      "rfs": [
+        "RF-IDF-AUTH-012"
+      ],
+      "criterios": [
+        "RF-IDF-AUTH-012:C01"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Sua conta está bloqueada",
+      "roteiro": "conta-bloqueada",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 16138)",
+      "sha": "df7aa76b7",
+      "capturado_em": "2026-12-24T17:35:15",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-conta-bloqueada-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ContaBloqueada",
+      "estado": "padrao",
+      "rfs": [
+        "RF-IDF-AUTH-012"
+      ],
+      "criterios": [
+        "RF-IDF-AUTH-012:C01"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Sua conta está bloqueada",
+      "roteiro": "conta-bloqueada",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 16138)",
+      "sha": "df7aa76b7",
+      "capturado_em": "2026-12-24T17:35:18",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-conta-bloqueada-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ContaBloqueada",
+      "estado": "padrao",
+      "rfs": [
+        "RF-IDF-AUTH-012"
+      ],
+      "criterios": [
+        "RF-IDF-AUTH-012:C01"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Sua conta está bloqueada",
+      "roteiro": "conta-bloqueada",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 16138)",
+      "sha": "df7aa76b7",
+      "capturado_em": "2026-12-24T17:35:12",
+      "origem": "playwright"
+    },
+    {
       "arquivo": "web-adicionar-dependente-compact-escuro.png",
       "tipo": "imagem",
       "plataforma": "web",

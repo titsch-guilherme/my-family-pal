@@ -1171,6 +1171,63 @@
       ]
     },
     {
+      "id": "conta-bloqueada",
+      "tela": "ContaBloqueada",
+      "estado": "padrao",
+      "rfs": [
+        "RF-IDF-AUTH-012"
+      ],
+      "descricao": "Sua conta está bloqueada",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "como_chegar": "Build com dados simulados: receber a recusa por conta bloqueada",
+      "web": {
+        "rota": "home?session=blocked",
+        "tamanhos": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ]
+      },
+      "criterios": [
+        "RF-IDF-AUTH-012:C01"
+      ]
+    },
+    {
+      "id": "conta-bloqueada-copiado",
+      "tela": "ContaBloqueada",
+      "estado": "copiado",
+      "rfs": [
+        "RF-IDF-AUTH-012"
+      ],
+      "descricao": "Endereço do suporte copiado",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "como_chegar": "Na tela de conta bloqueada, tocar em copiar o endereço",
+      "web": {
+        "rota": "home?session=blocked",
+        "passos": [
+          {
+            "clicar": "Copiar endereço de e-mail"
+          }
+        ],
+        "tamanhos": [
+          "compact",
+          "large"
+        ]
+      },
+      "criterios": [
+        "RF-IDF-AUTH-012:C04"
+      ]
+    },
+    {
       "id": "criar-familia",
       "tela": "CriarFamilia",
       "estado": "padrao",
