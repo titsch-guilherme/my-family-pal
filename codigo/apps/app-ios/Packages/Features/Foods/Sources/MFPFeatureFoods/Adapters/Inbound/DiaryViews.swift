@@ -176,7 +176,7 @@ private struct DiaryDayContent: View {
         case .ready(let d):
             if day.future && !d.plannedMeals.isEmpty { MfpBanner(T.diaryPlannedBanner) }
             if day.future && d.plannedMeals.isEmpty {
-                MfpBanner(T.diaryNoMenuForDay) {
+                MfpBanner(T.diaryNoMenuForDay, onDismiss: nil) {
                     if navigator?.allows(.menu) != false {
                         MfpButton(T.diaryViewMenu, variant: .text, size: .small, fullWidth: false) { navigator?.go(to: .menu) }
                     }

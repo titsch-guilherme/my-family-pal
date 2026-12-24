@@ -43,7 +43,8 @@
       "cenario": "C02",
       "titulo": "Semana sem cardápio",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "06-cardapio-da-semana"
     },
     {
       "rf": "RF-ALI-CARDAPIO-001",
@@ -65,7 +66,8 @@
       "cenario": "C01",
       "titulo": "Geração",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "06-cardapio-da-semana"
     },
     {
       "rf": "RF-ALI-CARDAPIO-002",
@@ -108,7 +110,8 @@
       "cenario": "C03",
       "titulo": "Sem receitas",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "06-cardapio-da-semana"
     },
     {
       "rf": "RF-ALI-CARDAPIO-002",
@@ -172,7 +175,8 @@
       "cenario": "C03",
       "titulo": "Membro sem meta",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "06-cardapio-da-semana"
     },
     {
       "rf": "RF-ALI-CARDAPIO-003",
@@ -194,7 +198,8 @@
       "cenario": "C01",
       "titulo": "Trocar a receita",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "06-cardapio-da-semana"
     },
     {
       "rf": "RF-ALI-CARDAPIO-004",
@@ -216,7 +221,8 @@
       "cenario": "C02",
       "titulo": "Ajustar porção manualmente",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "06-cardapio-da-semana"
     },
     {
       "rf": "RF-ALI-CARDAPIO-004",
@@ -238,7 +244,8 @@
       "cenario": "C03",
       "titulo": "Receita de categoria incompatível",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "06-cardapio-da-semana"
     },
     {
       "rf": "RF-ALI-CARDAPIO-004",
@@ -303,7 +310,8 @@
       "cenario": "C01",
       "titulo": "Substituição com confirmação",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "06-cardapio-da-semana"
     },
     {
       "rf": "RF-ALI-CARDAPIO-006",
@@ -325,7 +333,8 @@
       "cenario": "C02",
       "titulo": "Cancelar",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "06-cardapio-da-semana"
     },
     {
       "rf": "RF-ALI-CARDAPIO-006",
@@ -347,7 +356,8 @@
       "cenario": "C01",
       "titulo": "Navegação",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "06-cardapio-da-semana"
     },
     {
       "rf": "RF-ALI-CARDAPIO-008",
@@ -404,7 +414,8 @@
       "cenario": "C01",
       "titulo": "Cobertura baixa",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "06-cardapio-da-semana"
     },
     {
       "rf": "RF-ALI-CARDAPIO-009",
@@ -426,7 +437,8 @@
       "cenario": "C02",
       "titulo": "Ninguém tem meta",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "06-cardapio-da-semana"
     },
     {
       "rf": "RF-ALI-CARDAPIO-009",
@@ -448,7 +460,8 @@
       "cenario": "C03",
       "titulo": "Poucas receitas",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "06-cardapio-da-semana"
     },
     {
       "rf": "RF-ALI-CARDAPIO-009",
@@ -575,7 +588,8 @@
       "cenario": "C01",
       "titulo": "Replicar a semana passada",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "06-cardapio-da-semana"
     },
     {
       "rf": "RF-ALI-CARDAPIO-012",
@@ -744,7 +758,8 @@
       "cenario": "C06",
       "titulo": "Dispensar o guia",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "06-cardapio-da-semana"
     },
     {
       "rf": "RF-ALI-CARDAPIO-013",
@@ -4677,7 +4692,8 @@
       "cenario": "C01",
       "titulo": "Receita com alérgeno fica de fora",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "06-cardapio-da-semana"
     },
     {
       "rf": "RF-ALI-RESTRICAO-004",
@@ -4699,7 +4715,8 @@
       "cenario": "C02",
       "titulo": "Dieta de um membro",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "06-cardapio-da-semana"
     },
     {
       "rf": "RF-ALI-RESTRICAO-004",
@@ -4721,7 +4738,8 @@
       "cenario": "C03",
       "titulo": "Poucas receitas compatíveis",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "06-cardapio-da-semana"
     },
     {
       "rf": "RF-ALI-RESTRICAO-004",
@@ -4743,7 +4761,8 @@
       "cenario": "C04",
       "titulo": "Troca manual de receita",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "06-cardapio-da-semana"
     },
     {
       "rf": "RF-ALI-RESTRICAO-004",

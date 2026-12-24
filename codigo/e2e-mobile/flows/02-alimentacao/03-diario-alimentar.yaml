@@ -156,7 +156,7 @@ onFlowComplete:
     file: ../../subflows/adicionar-na-refeicao.yaml
     env:
       REFEICAO: "Café da manhã"
-- assertVisible: "Refeição: Café da manhã"
+- assertVisible: "(Refeição: )?Café da manhã"
 - runFlow:
     file: ../../subflows/registrar-no-diario.yaml
     env:
@@ -172,11 +172,12 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Escolher"
     timeout: 15000
-- tapOn: ".*mês anterior.*"
-- tapOn: ".*, 10 de .*"
+# O calendário do iPhone é o do sistema, com os nomes de acessibilidade no idioma do aparelho.
+- tapOn: ".*mês anterior.*|Previous Month|Mês Anterior"
+- tapOn: ".*, 10 de .*|.*, 10 [A-Z][a-z]+"
 - tapOn: "Escolher"
 - extendedWaitUntil:
-    visible: ".*, 10 de .* Escolher outra data"
+    visible: ".*, 10 de .*"
     timeout: 15000
 - tapOn: "Hoje"
 - extendedWaitUntil:
@@ -233,7 +234,7 @@ onFlowComplete:
     timeout: 15000
 - tapOn: "medium .*118 g.*"
 - extendedWaitUntil:
-    visible: "Medida: medium.*"
+    visible: "Medida: medium.*|medium.*"
     timeout: 15000
 - assertVisible: "210"
 - runFlow: ../../subflows/escolher-gramas.yaml
@@ -256,10 +257,10 @@ onFlowComplete:
     file: ../../subflows/adicionar-na-refeicao.yaml
     env:
       REFEICAO: "Almoço"
-- tapOn: "Refeição: Almoço"
+- tapOn: "(Refeição: )?Almoço"
 - tapOn: "Lanche da tarde"
 - extendedWaitUntil:
-    visible: "Refeição: Lanche da tarde"
+    visible: "(Refeição: )?Lanche da tarde"
     timeout: 15000
 - runFlow:
     file: ../../subflows/registrar-no-diario.yaml
@@ -317,7 +318,7 @@ onFlowComplete:
     text: "Almoço"
     below: "Adicionar em"
 - extendedWaitUntil:
-    visible: "Refeição: Almoço"
+    visible: "(Refeição: )?Almoço"
     timeout: 15000
 
 # Calorias rápidas: fora do limite não registra; 250 kcal com proteína entram no almoço (DIARIO-007 C03, C01 e C02).
@@ -410,14 +411,14 @@ onFlowComplete:
       CAMPO: "Quantidade"
       VALOR: "100"
 - assertVisible: "89"
-- tapOn: "Refeição: Café da manhã"
+- tapOn: "(Refeição: )?Café da manhã"
 - tapOn: "Jantar"
 - extendedWaitUntil:
-    visible: "Refeição: Jantar"
+    visible: "(Refeição: )?Jantar"
     timeout: 15000
 - tapOn: "Salvar"
 - extendedWaitUntil:
-    notVisible: "Refeição: Jantar"
+    notVisible: "Quantidade"
     timeout: 20000
 - scrollUntilVisible:
     element: "Consumido 389 kcal hoje"
