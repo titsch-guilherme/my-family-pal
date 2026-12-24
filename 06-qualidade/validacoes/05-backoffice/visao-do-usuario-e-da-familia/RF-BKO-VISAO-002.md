@@ -50,6 +50,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C02 Motivo pedido uma vez por atendimento | id-fam, ali, sau, admin |  |  |  |  |  |
 | C03 Papel sem acesso | id-fam, ali, sau, admin |  |  |  |  |  |
 | C01 Ficha | id-fam | unitário | `codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-bko-visao-002-003.test.ts` | Local (Vitest) | E1 | passou |
+| C03 Papel sem acesso | id-fam | unitário | `codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-bko-api-002.test.ts` | Local (Vitest) | E2 | passou |
+| C02 Motivo pedido uma vez por atendimento | id-fam | N/A | N/A — o serviço recebe o motivo em cada chamada; quem o guarda por 30 minutos é o painel (`admin`) | — | — | N/A |
 
 ## 2. Execuções
 
@@ -57,7 +59,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
-| E1 | 2026-12-24 | `94ea1335a` | Local (Vitest) | passou | PR do serviço da busca e das fichas; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/`; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
+| E1 | 2026-12-24 | `94ea1335a` | Local (Vitest) | passou | PR do serviço da busca e das fichas; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
+| E2 | 2026-12-24 | `a7d74a89d` | Local (Vitest) | passou | PR do serviço da busca e das fichas; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
 
 ## 3. RNF verificados junto
 
