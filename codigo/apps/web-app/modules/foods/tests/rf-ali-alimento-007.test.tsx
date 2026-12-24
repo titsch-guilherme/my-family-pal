@@ -45,7 +45,9 @@ describe('RF-ALI-ALIMENTO-007 Excluir alimento próprio', () => {
     await click('Excluir');
     await screen.findByRole('alertdialog');
     await click(/^Excluir$/);
-    expect(await screen.findByText('Este alimento está nas receitas “Café colonial de domingo”. Tire-o delas antes de excluir.')).toBeTruthy();
+    const refusal = await screen.findByText('Este alimento está nas receitas “Café colonial de domingo”. Tire-o delas antes de excluir.');
+    // `mfp-field__error` is hidden by the design system outside a field in error, and the refusal is in a dialog.
+    expect(refusal.style.display).toBe('flex');
     expect(family(h.state, 'Pão de queijo da vó')).toBeTruthy();
   });
 });
