@@ -344,11 +344,6 @@
     <string name="summary_discard_title">Discard this workout?</string>
     <string name="summary_discard_body">Nothing you logged today will be saved, and your plan stays on %1$s.</string>
     <string name="summary_saved">Workout saved. Up next: %1$s.</string>
-    <string name="summary_bring_to_workout">Take to the workout</string>
-    <string name="summary_update_action">Update workout</string>
-    <string name="summary_save_new_action">Save new workout</string>
-    <string name="summary_workout_updated">Workout updated.</string>
-    <string name="summary_workout_changed">The workout changed after this session. Nothing was updated.</string>
     <string name="summary_saved_plain">Workout saved.</string>
     <string name="summary_save_as_new">Save as a new workout</string>
     <string name="summary_save_as_new_help">It\'s added to your workouts with today\'s exercises and sets</string>

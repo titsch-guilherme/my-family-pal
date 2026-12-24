@@ -341,11 +341,6 @@ enum T {
     static var summaryDiscardTitle: String { pick("Descartar este treino?", "Discard this workout?") }
     static func summaryDiscardBody(_ day: String) -> String { pick("Nada do que você registrou hoje será guardado, e o plano continua no \(day).", "Nothing you logged today will be saved, and your plan stays on \(day).") }
     static func summarySaved(_ next: String) -> String { pick("Treino salvo. Próximo: \(next).", "Workout saved. Up next: \(next).") }
-    static var summaryBringToWorkout: String { pick("Levar para o treino", "Take to the workout") }
-    static var summaryUpdateAction: String { pick("Atualizar treino", "Update workout") }
-    static var summarySaveNewAction: String { pick("Salvar treino novo", "Save new workout") }
-    static var summaryWorkoutUpdated: String { pick("Treino atualizado.", "Workout updated.") }
-    static var summaryWorkoutChanged: String { pick("O treino mudou depois desta sessão. Nada foi atualizado.", "The workout changed after this session. Nothing was updated.") }
     static var summarySaveAsNew: String { pick("Salvar como treino novo", "Save as a new workout") }
     static var summarySaveAsNewHelp: String { pick("Entra na sua lista de treinos com os exercícios e as séries de hoje", "It's added to your workouts with today's exercises and sets") }
     static var sessionPause: String { pick("Pausar", "Pause") }

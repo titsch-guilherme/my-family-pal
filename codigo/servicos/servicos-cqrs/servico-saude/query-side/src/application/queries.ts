@@ -107,6 +107,7 @@ const sessionExerciseView = (e: SessionExercise) => ({
 const takeable = (session: Session, workout: Workout | undefined, nameOf: NameOf): { workoutChanges?: WorkoutChanges; canSaveAsWorkout?: true } => {
   if (session.mode !== 'guided') return {};
   if (session.workoutId === null) return session.savedAsWorkoutId ? {} : { canSaveAsWorkout: true };
+  if (session.takenToWorkoutAt) return {};
   if (!workout || workout.updatedAt > (session.finishedAt ?? session.performedAt)) return {};
   const changes = workoutChanges(session, workout, nameOf);
   return changes ? { workoutChanges: changes } : {};

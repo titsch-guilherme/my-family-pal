@@ -62,6 +62,11 @@ describe('RF-SAU-EXECUCAO-017 Atualizar o treino pelo resumo de um treino já sa
     expect(await changesOf([...SAME, { ...sessionExercise(PULL_UP, []), skipped: true }])).toBeUndefined();
   });
 
+  it('[RF-SAU-EXECUCAO-017] C02 Levar as mudanças para o treino: depois de atualizar, nada a oferecer', async () => {
+    // The projection has the session and not yet the workout.
+    expect(await changesOf([SAME[0]!, sessionExercise(ONE_ARM, done(20))], { session: { takenToWorkoutAt: LATER } })).toBeUndefined();
+  });
+
   it('[RF-SAU-EXECUCAO-017] C06 O treino mudou depois', async () => {
     const swapped = [SAME[0]!, sessionExercise(ONE_ARM, done(20))];
     expect(await changesOf(swapped, { workout: { updatedAt: LATER } })).toBeUndefined();

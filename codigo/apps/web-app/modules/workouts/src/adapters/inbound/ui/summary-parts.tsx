@@ -1,5 +1,5 @@
 // Parts of ResumoTreino shared by the summary before saving and by the one of a workout already saved: the numbers, the
-// muscle map, each exercise with its sets and what "Atualizar o treino" would take (RF-SAU-EXECUCAO-007, -017).
+// muscle map, each exercise with its sets and what "Atualizar o treino" would take (RF-SAU-EXECUCAO-017).
 
 import { Button, Card, Field, MuscleLegend, MuscleMap, StatGroup } from '@mfp/ui';
 import { uiLocale } from '@mfp/web-navigation';
@@ -62,8 +62,8 @@ export function MusclesCard({ summary }: { readonly summary: SessionSummary }) {
 
 /**
  * One exercise of the summary: its sets (load × reps), the "Recorde" mark and the estimated 1RM per set. Tapping a set
- * opens its fields under the table (RF-SAU-EXECUCAO-007 C06); without `onCorrect` the sets are only for reading.
- * `typed`: the prototype's corrigir state.
+ * opens its fields under the table; without `onCorrect` the sets are only for reading. `typed`: the prototype's corrigir
+ * state.
  */
 export function ExerciseSets({ exercise, onCorrect, typed }: { readonly exercise: SessionExercise; readonly onCorrect?: (set: number, values: SessionSet) => void; readonly typed?: { readonly set: number; readonly load: string } }) {
   const [editing, setEditing] = useState<number | null>(typed?.set ?? null);
