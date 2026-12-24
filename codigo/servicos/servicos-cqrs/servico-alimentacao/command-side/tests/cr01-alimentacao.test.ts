@@ -87,7 +87,7 @@ describe('cr01 ALI-004: saving a food with no change', () => {
     expect(h.food(foodId)).toMatchObject({ verified: false, version: (before.version as number) + 1 });
   });
 
-  it('keeps the seal when the stored food comes back with its keys in another order (DynamoDB)', async () => {
+  it('[RF-ALI-ALIMENTO-015] C02 Alimento da família - salvar os mesmos valores mantém o selo, com as chaves guardadas em outra ordem', async () => {
     const h = await makeHarness();
     const { foodId } = await h.ok<{ foodId: string }>(PEOPLE.guilherme, 'AddFoodToFamilyCatalog', { familyId: FAMILY, baseFoodId: ARROZ });
     const stored = h.food(foodId)! as unknown as FamilyFood;
