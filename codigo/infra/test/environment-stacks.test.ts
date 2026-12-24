@@ -74,6 +74,9 @@ const PUBLIC_ROUTES = {
     'POST /api/waitlist/v1/unsubscribe',
   ],
   dev: [
+    // The MCP server checks the token itself: its 401 says where to sign in (ADR-0062).
+    'ANY /mcp',
+    'GET /.well-known/oauth-protected-resource/mcp',
     'POST /api/auth/v1/session',
     'POST /api/backoffice/v1/commands/CreateTestOperator',
     'POST /api/backoffice/v1/commands/DeleteTestOperator',
@@ -99,6 +102,7 @@ describe.each(['dev', 'prod'] as const)('environment app %s', (env) => {
       'svc-identidade-familia',
       'svc-lista-de-espera',
       'svc-saude',
+      'svc-tarefas-e-calendario',
     ]);
   });
 
@@ -218,7 +222,7 @@ describe.each(['dev', 'prod'] as const)('environment app %s', (env) => {
     expect(JSON.stringify(amplify.Properties?.['CustomHeaders'])).toMatch(/connect-src[^;]*dataplane[^;]*mfpdevagentapiid[^;]*mfp-dev-agente-photos-444444444444\.s3\.us-east-1/i);
   });
 
-  it.each(['svc-alimentacao', 'svc-identidade-familia', 'svc-lista-de-espera', 'svc-saude'])(
+  it.each(['svc-alimentacao', 'svc-identidade-familia', 'svc-lista-de-espera', 'svc-saude', 'svc-tarefas-e-calendario'])(
     '%s: only the functions that own the writes can write the write table',
     (service) => {
       const stack = services.find((s) => s.name === `mfp-${env}-${service}`)!;
@@ -231,7 +235,7 @@ describe.each(['dev', 'prod'] as const)('environment app %s', (env) => {
     },
   );
 
-  it.each(['svc-alimentacao', 'svc-identidade-familia', 'svc-lista-de-espera', 'svc-saude'])(
+  it.each(['svc-alimentacao', 'svc-identidade-familia', 'svc-lista-de-espera', 'svc-saude', 'svc-tarefas-e-calendario'])(
     '%s: every queue is a DLQ or has one, every queue requires TLS and the outbox Pipe has a DLQ',
     (service) => {
       const stack = services.find((s) => s.name === `mfp-${env}-${service}`)!;

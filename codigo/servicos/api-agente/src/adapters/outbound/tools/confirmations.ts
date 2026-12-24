@@ -125,7 +125,7 @@ const deleteProgressEntry = card(async (read, args, context) => {
   if (isRefusal(whose)) return whose;
   if (isRefusal(entry)) return entry;
   if (entry.isGoalInitial) return invalid('It is the starting value of a goal: it can be corrected, and only goes away with the goal.');
-  const { note, ...shown } = cardOfSomeone(whose, ['data', measureLabel(entry, locale)], ['effect', { text: 'progress.deleteBody', params: { value: amountLabel(entry.value, entry, locale) } }]);
+  const { note, ...shown } = cardOfSomeone(whose, ['data', measureLabel(entry, locale)], ['effect', { text: 'progress.deleteBody', params: { value: amountLabel(entry.value, entry, context) } }]);
   return { title: 'progress.deleteTitle', params: { date: dateLabel(entry.date, context) }, recorded: { params: { date: dayLabel(entry.date, context) } }, ...shown, note: joined(measureLabel(entry, locale), note) };
 });
 

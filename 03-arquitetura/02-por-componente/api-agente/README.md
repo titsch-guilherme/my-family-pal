@@ -38,7 +38,7 @@ Estrutura por responsabilidade (as pastas abaixo se distribuem nas camadas da ta
 codigo/servicos/api-agente/src/
 ├── http/          servidor (/invocations, /ping); roteia ações lógicas; streaming
 ├── auth/          validação do JWT do Cognito (JWKS, iss, token_use, client_id, exp, escopo mfp-agent/chat)
-├── context/       contexto da requisição: uid, família ativa, papel (claims) + QRY-GetMyContext
+├── context/       contexto da requisição: uid, família ativa, papel (claims) + QRY-GetMyContext, unidades da conta (QRY-GetMyPreferences)
 ├── tools/         registro de ferramentas gerado de codigo/contratos (x-assistant.*)
 ├── policy/        filtro de ferramentas por escopo/papel, regras de confirmação (nível efetivo = máximo entre contrato e `agent-controls`), pausa por pessoa/família, marcação de conteúdo de terceiros
 ├── executor/      execução determinística: valida schema, fixa contexto, chama /api com o token do usuário
@@ -104,7 +104,7 @@ Modelo, limites e cotas são configuração: [variáveis do serviço](../../../c
 
 **Modo treino** (`RF-IA-TREINO-*`, ADR-0065): com o `sessionContext`, o prompt ganha as instruções do treino e as ações valem para a sessão que está na tela. Sessão no serviço: o agente chama os commands de saúde. Sessão no aparelho: ele devolve um `session_action`, e quem grava é o app.
 
-As ações disponíveis estão na [situação do serviço](../../../codigo/servicos/api-agente/README.md#situação). Ainda não entram: cartões de consulta.
+As ações disponíveis estão na [situação do serviço](../../../codigo/servicos/api-agente/README.md#situação).
 
 ## Autenticação e autorização
 

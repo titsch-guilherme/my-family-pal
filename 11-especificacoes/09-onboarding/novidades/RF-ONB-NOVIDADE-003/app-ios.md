@@ -7,7 +7,7 @@ rf: RF-ONB-NOVIDADE-003
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/09-onboarding/capacidades/novidades/historias-de-usuario, 10-revisoes-de-requisitos/09-onboarding]
 afeta: [app-ios]
-base: 26c5e7d1a55cc555
+base: 17a13b0d9d629ce4
 atualizado: 2026-12-24
 ---
 
@@ -47,7 +47,7 @@ Sem contrato próprio. Matriz: —.
 
 | Tela | Estados (`?state=`) | Tamanhos (`?size=`) | Protótipo | Etapa |
 |---|---|---|---|---|
-| [ApresentacaoModulos](../../../../05-design/telas/3-aprovado/onboarding/ApresentacaoModulos/README.md) | `boasVindas`, `familia`, `alimentacao`, `saude`, `tarefas`, `assistente`, `continuar`, `novidade`, `novidades`, `acumuladas`, `moduloNovo`, `movimentoReduzido`, `letraGrande` | compact, medium, expanded, large | [ApresentacaoModulos.dc.html](../../../../05-design/telas/3-aprovado/onboarding/ApresentacaoModulos/ApresentacaoModulos.dc.html) | 3-aprovado |
+| [ApresentacaoModulos](../../../../05-design/telas/3-aprovado/onboarding/ApresentacaoModulos/README.md) | `boasVindas`, `familia`, `alimentacao`, `saude`, `tarefas`, `assistente`, `continuar`, `novidade`, `novidades`, `acumuladas`, `moduloNovo`, `movimentoReduzido`, `letraGrande`, `celularPequeno` | compact, medium, expanded, large | [ApresentacaoModulos.dc.html](../../../../05-design/telas/3-aprovado/onboarding/ApresentacaoModulos/ApresentacaoModulos.dc.html) | 3-aprovado |
 
 **Estrutura por tamanho** (medida no protótipo aprovado, no estado mais comum de cada tamanho; "Protótipo que vale" vem do `design_por_tamanho` do roteiro de captura. Abra o protótipo com `?size=` para ver o desenho):
 
@@ -85,8 +85,8 @@ Variante no código: parâmetro do inicializador (enum `Variant`/`Size` na ficha
 
 - ApresentacaoModulos: `.onb`: min-height 0
 - ApresentacaoModulos: `.onb__bar`: min-height 64px · padding 12px 12px 4px
-- ApresentacaoModulos: `.onb__main`: min-height 0 · gap 28px · padding 8px 24px 16px
-- ApresentacaoModulos: `.onb__art`: height 340px · padding 24px · border-radius 28px
+- ApresentacaoModulos: `.onb__main`: min-height 0 · gap 20px · padding 8px 24px 16px
+- ApresentacaoModulos: `.onb__art`: min-height 96px · padding 16px · border-radius 28px
 - ApresentacaoModulos: `.onb__art svg`: width 100% · height 100% · min-height 0 · max-width 420px
 - ApresentacaoModulos: `.onb__text`: gap 12px
 - ApresentacaoModulos: `.onb__kicker`: gap 8px · min-height 22px · font 700 14px/1.3 "DM Sans" · margin 0
@@ -96,9 +96,9 @@ Variante no código: parâmetro do inicializador (enum `Variant`/`Size` na ficha
 - ApresentacaoModulos: `.onb--large-text .mfp-text-display`: font-size 60px
 - ApresentacaoModulos: `.onb--large-text .mfp-text-body`: font-size 30px
 - ApresentacaoModulos: `.onb--large-text .onb__kicker`: font-size 26px
-- ApresentacaoModulos: `.onb--large-text .onb__art`: height 200px
 - ApresentacaoModulos: `.onb__main, .onb__foot` (min-width: 600px): width 100% · max-width 560px · margin-inline auto
-- ApresentacaoModulos: `.onb__art` (min-width: 600px): height 380px
+- ApresentacaoModulos: `.onb__main` (min-width: 600px): gap 28px
+- ApresentacaoModulos: `.onb__art` (min-width: 600px): padding 24px
 - ApresentacaoModulos: `.onb__art` (min-width: 840px): height auto · margin 24px 0 24px 24px
 - ApresentacaoModulos: `.onb__art svg` (min-width: 840px): max-width 520px
 - ApresentacaoModulos: `.onb__text` (min-width: 840px): max-height 100% · padding 16px 48px · max-width 520px
@@ -124,6 +124,7 @@ Variante no código: parâmetro do inicializador (enum `Variant`/`Size` na ficha
 - **DEC-569** (2026-12-17): **Três respostas do responsável sobre testes e divergências da execução de treino.** (1) Três casos deixam de pedir captura e seguem com o teste mockado, porque não têm desenho próprio: registrar pela tecla de envio (RF-SAU-EXECUCAO-002 C04), fim do descanso em segundo plano (RF-SAU-EXECUCAO-004 C03) e movimento red…
 - **DEC-1373** (2026-12-24): **Rodada r01 do módulo 09 aprovada inteira:** 13 RFs com os casos de teste, 3 capacidades, o artefato `apresentacoes`, ADR-0091, as sugestões ONB-P-01 a ONB-P-09, a tela ApresentacaoModulos, o componente ModuleScene e o fluxo 01. Com a auditoria de requisitos passando, a implementação pode começar
 - **DEC-1374** (2026-12-24): **Textos do onboarding que a rodada não tinha em en-US:** "Get to know the app" (Conheça o app), "Tour progress" (Progresso da apresentação), "What changed here" (O que mudou por aqui) e "New in {module}" também quando há várias novidades. O nome do módulo é o da navegação, então Alimentação é "Food" em en-US
+- **DEC-1376** (2026-12-24): **No celular, a cena da apresentação ocupa menos espaço, para o texto inteiro aparecer sem rolar.** Pedido do responsável. Regra: 40% da área entre a barra do topo e o rodapé, até 240; se o texto não couber, a cena encolhe até 96, e só depois disso a área rola. A partir de 600 de largura, a altura de 380 continua e…
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
 
@@ -165,7 +166,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Duas novidades no mesmo módulo` | `ac261713e2db2475` |
 | Cenário | `Muitas novidades` | `546dd42d49dadb50` |
 | RN | `RN-ONB-NOVIDADE-004` | `e1a9271ed9231454` |
-| Tela | `onboarding/ApresentacaoModulos` | `9ed617d682a0c6f2` |
+| Tela | `onboarding/ApresentacaoModulos` | `cdb5e776290c6575` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
 | Componente | `Button` | `14619664fcc3d575` |
 | Componente | `IconButton` | `9f61e15a74322502` |
@@ -184,3 +185,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-24 | criada | gerada a partir do RF aprovado |
+| 2026-12-24 | base alterada | Tela `onboarding/ApresentacaoModulos` (9ed617d6→cdb5e776) |
