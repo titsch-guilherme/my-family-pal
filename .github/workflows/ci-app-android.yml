@@ -1,0 +1,96 @@
+# Android app checks (ADR-0036, 07-devops/ci-cd section 3.4). Linux runner, no emulator, no secret.
+# JVM tests of every module, the architecture rules and the debug build. testDevDebugUnitTest exists only in :app; the
+# :core:* and :feature:* modules have no flavors and answer to testDebugUnitTest, or to test when they are plain JVM.
+name: ci-app-android
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  # On main the group is the commit, so a later merge never cancels the run of an earlier one.
+  group: ci-app-android-${{ github.event_name == 'pull_request' && github.ref || github.sha }}
+  cancel-in-progress: true
+
+jobs:
+  changes:
+    name: changes
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      android: ${{ steps.filter.outputs.android }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      # Besides the app, the paths its tests read: the contracts and the catalogs of the requirements.
+      - id: filter
+        name: Paths
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          if [ "${{ github.event_name }}" != "pull_request" ]; then echo "android=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          changed=$(git diff --name-only "$BASE" HEAD)
+          if echo "$changed" | grep -qE '^(codigo/apps/app-android/|codigo/contratos/|01-requisitos-funcionais/_artefatos/|\.github/workflows/ci-app-android\.yml$)'; then
+            echo "android=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "android=false" >> "$GITHUB_OUTPUT"
+          fi
+
+  verify:
+    name: verify
+    needs: [changes]
+    if: needs.changes.outputs.android == 'true'
+    # Our own runners (07-devops/ci-cd section 5.2) while the repository variable has their label; without it, GitHub's.
+    # Pull requests of forks always run on GitHub's.
+    runs-on: >-
+      ${{ (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
+      && vars.MFP_ANDROID_RUNNER || 'ubuntu-latest' }}
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: codigo/apps/app-android
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '25'
+      - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
+      # --continue: one failing module does not hide the failures of the others.
+      # --no-build-cache: tests read contracts and catalogs from the repository. declareRepositoryTestInputs (build-logic)
+      # lists them as inputs; this covers a file a new test reads from outside that list, which would bring an old result.
+      - name: JVM tests, architecture rules and debug build
+        run: >-
+          ./gradlew --continue --no-build-cache
+          testDebugUnitTest testDevDebugUnitTest testMockDebugUnitTest testProdDebugUnitTest
+          :core:common:test :core:config:test :core:contracts:test
+          verifyArchitecture :app:assembleDevDebug
+      # A module whose tests no task above runs would pass unnoticed: this fails when one left no result.
+      - name: Every module with tests ran them
+        if: always()
+        run: scripts/check-tests-ran.sh
+      - name: Test reports
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: android-test-reports-${{ github.run_id }}-${{ github.run_attempt }}
+          path: codigo/apps/app-android/**/build/reports/tests/
+          if-no-files-found: ignore
+          retention-days: 7
+
+  resultado:
+    name: resultado
+    if: always()
+    needs: [changes, verify]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Report
+        run: |
+          echo "changes: ${{ needs.changes.result }}, verify: ${{ needs.verify.result }}"
+          test "${{ needs.changes.result }}" = "success"
+          case "${{ needs.verify.result }}" in success|skipped) ;; *) exit 1 ;; esac

@@ -36,7 +36,7 @@ const synth = (withBackoffice: boolean) => {
   const operators = new BackofficeIdentityStack(app, 'operators', config, config.backoffice, { env });
   const tables = new BackofficeDataStack(app, 'tables', config, key, { env });
   const backoffice = new BackofficeStack(app, 'management', config, config.backoffice, {
-    env, key, userPool: operators.userPool, webClient: operators.webClient, controlTable: tables.controlTable, auditTable: tables.auditTable, version: 'test',
+    env, key, userPool: operators.userPool, webClient: operators.webClient, mcpClients: operators.mcpClients, controlTable: tables.controlTable, auditTable: tables.auditTable, version: 'test',
   });
   const common = { env, key, bus, api, authorizer, version: 'test', alarms, management: withBackoffice ? backoffice.management : undefined };
   const nutritionData = new AlimentacaoDataStack(app, 'nutrition-data', config, key, { env });

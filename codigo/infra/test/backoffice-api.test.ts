@@ -9,6 +9,7 @@ import { BackofficeIdentityStack } from '../lib/backoffice-identity-stack.ts';
 import { DataStack } from '../lib/data-stack.ts';
 import { BackofficeDataStack } from '../lib/services/backoffice-data-stack.ts';
 import { BackofficeStack } from '../lib/services/backoffice-stack.ts';
+import { McpBackofficeStack } from '../lib/services/mcp-backoffice-stack.ts';
 import { serviceFunctions } from '../lib/services/cqrs-service.ts';
 import { grantManagement, managementRoutes, managementVariables } from '../lib/services/management-access.ts';
 import { serviceDist } from '../lib/paths.ts';
@@ -19,11 +20,12 @@ const synth = (overrides: Partial<EnvConfig> = {}, withService = false) => {
   const env = { account: config.account, region: config.region };
   const app = new App();
   const { key } = new DataStack(app, 'data', config, { env });
-  const { userPool, webClient } = new BackofficeIdentityStack(app, 'identity', config, config.backoffice, { env });
+  const { userPool, webClient, mcpClients } = new BackofficeIdentityStack(app, 'identity', config, config.backoffice, { env });
   const tables = new BackofficeDataStack(app, 'tables', config, key, { env });
   const api = new BackofficeStack(app, 'api', config, config.backoffice, {
-    env, key, userPool, webClient, controlTable: tables.controlTable, auditTable: tables.auditTable, version: 'test',
+    env, key, userPool, webClient, mcpClients, controlTable: tables.controlTable, auditTable: tables.auditTable, version: 'test',
   });
+  const mcp = new McpBackofficeStack(app, 'mcp', config, config.backoffice, { env, management: api.management, version: 'test' });
   // Another service with operations of its own on the same API, as the front of each module adds them.
   const service = new Stack(app, 'service', { env });
   const fn = serviceFunctions(service, 'mfp-dev-x', config, managementVariables(service, api.management));
@@ -32,11 +34,11 @@ const synth = (overrides: Partial<EnvConfig> = {}, withService = false) => {
   grantManagement(command, 'command', api.management);
   grantManagement(query, 'query', api.management);
   if (withService) managementRoutes(api.management, 'family', { command, query });
-  return { api: Template.fromStack(api), tables: Template.fromStack(tables), service: Template.fromStack(service) };
+  return { api: Template.fromStack(api), tables: Template.fromStack(tables), service: Template.fromStack(service), mcp: Template.fromStack(mcp) };
 };
 
 describe('management API of the backoffice', () => {
-  const { api, tables } = synth();
+  const { api, tables, mcp } = synth();
   const allowed = (role: 'Command' | 'Query', service: string): string[] =>
     Object.entries(api.findResources('AWS::IAM::Policy'))
       .filter(([id]) => id.startsWith(role))
@@ -73,6 +75,29 @@ describe('management API of the backoffice', () => {
   it('RF-BKO-ACESSO-009 C06 Não existe em prod: no route, no variable and no access to the key, even with the flag on', () => {
     const prod = JSON.stringify(synth({ name: 'prod' }).api.toJSON());
     for (const trace of ['TestOperator', 'TEST_OPERATOR', 'test-account-key']) expect(prod).not.toContain(trace);
+  });
+
+  it('takes the tokens of the dashboard, by its app client, and of the MCP, by the address they were asked for', () => {
+    const [authorizer] = Object.values(api.findResources('AWS::ApiGatewayV2::Authorizer'));
+    const audience = authorizer!['Properties'].JwtConfiguration.Audience as unknown[];
+    expect(audience).toHaveLength(2);
+    expect(audience).toContain('https://admin.dev.my-family-pal.com/mcp');
+    // The channel of the trail comes from the app client.
+    const [fn] = Object.values(api.findResources('AWS::Lambda::Function'));
+    const clients = JSON.stringify(fn!['Properties'].Environment.Variables.OPERATOR_CLIENTS);
+    expect([...clients.matchAll(/:\\*"(web|mcp)\\*"/g)].map(([, channel]) => channel).sort()).toEqual(['mcp', 'mcp', 'web']);
+  });
+
+  it('serves the MCP with a function that checks the token itself and reaches no data', () => {
+    const routes = Object.values(mcp.findResources('AWS::ApiGatewayV2::Route')).map((r) => [r['Properties'].RouteKey, r['Properties'].AuthorizationType ?? 'NONE']);
+    expect(routes.sort()).toEqual([['ANY /mcp', 'NONE'], ['GET /.well-known/oauth-protected-resource/mcp', 'NONE']]);
+    mcp.hasResourceProperties('AWS::Lambda::Function', {
+      Environment: { Variables: Match.objectLike({ RESOURCE_URL: 'https://admin.dev.my-family-pal.com/mcp', API_BASE_URL: Match.anyValue(), USER_POOL_ID: Match.anyValue(), MCP_CLIENT_IDS: Match.anyValue() }) },
+    });
+    const actions = Object.values(mcp.findResources('AWS::IAM::Policy'))
+      .flatMap((policy) => policy['Properties'].PolicyDocument.Statement as { Action: string | string[] }[])
+      .flatMap((s) => s.Action);
+    expect(actions.filter((action) => !/^(xray|secretsmanager|kms):/.test(action))).toEqual([]);
   });
 
   it('lets only the commands change the pool', () => {

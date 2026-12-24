@@ -1,7 +1,7 @@
 {
   "modulo": "05-backoffice",
-  "sha": "3dbf5d7f5",
-  "gerado_em": "2026-12-24T11:33:45",
+  "sha": "3f8f1d1f9",
+  "gerado_em": "2026-12-24T12:57:58",
   "tamanhos": [
     "compact",
     "medium",
@@ -80,11 +80,9 @@
     "FichaFamilia": {
       "prototipo": "05-design/telas/3-aprovado/backoffice/FichaFamilia/FichaFamilia.dc.html",
       "etapa": "3-aprovado",
-      "hash": "1a146ea54d55e77a",
+      "hash": "844ffc4df0d57d5f",
       "estados": [
         "ficha",
-        "motivo",
-        "semAdministrador",
         "membro",
         "revelar",
         "revelado",
@@ -104,12 +102,12 @@
         "retomarAssistente",
         "pausaSuporte"
       ],
-      "renderizacoes": 84,
+      "renderizacoes": 76,
       "achados": [],
       "aceitos": [],
       "textos_fora": [],
       "textos": {
-        "catalogo": 154,
+        "catalogo": 153,
         "dado": 10,
         "fora": 0
       },
@@ -118,10 +116,9 @@
     "FichaUsuario": {
       "prototipo": "05-design/telas/3-aprovado/backoffice/FichaUsuario/FichaUsuario.dc.html",
       "etapa": "3-aprovado",
-      "hash": "fd40ed3c977efed5",
+      "hash": "84bc558a04100204",
       "estados": [
         "ficha",
-        "motivo",
         "confirmarBloqueio",
         "bloqueado",
         "confirmarDesbloqueio",
@@ -138,13 +135,13 @@
         "mcpDependente",
         "mcpSuporte"
       ],
-      "renderizacoes": 68,
+      "renderizacoes": 64,
       "achados": [],
       "aceitos": [],
       "textos_fora": [],
       "textos": {
-        "catalogo": 121,
-        "dado": 13,
+        "catalogo": 119,
+        "dado": 12,
         "fora": 0
       },
       "bloqueios": 0
@@ -225,11 +222,16 @@
     "UsoDoAssistente": {
       "prototipo": "05-design/telas/3-aprovado/backoffice/UsoDoAssistente/UsoDoAssistente.dc.html",
       "etapa": "3-aprovado",
-      "hash": "6cc450ff4631238c",
+      "hash": "4892b37f44466918",
       "estados": [
         "painel",
         "config",
         "impacto",
+        "impactoSobe",
+        "impactoLimite",
+        "foraDaFaixa",
+        "salvo",
+        "configLeitura",
         "familias",
         "mcp",
         "mcpHistorico",
@@ -241,13 +243,13 @@
         "confirmacaoExigida",
         "retirarExigencia"
       ],
-      "renderizacoes": 52,
+      "renderizacoes": 72,
       "achados": [],
       "aceitos": [],
       "textos_fora": [],
       "textos": {
-        "catalogo": 166,
-        "dado": 9,
+        "catalogo": 193,
+        "dado": 10,
         "fora": 0
       },
       "bloqueios": 0
@@ -255,8 +257,8 @@
   },
   "resumo": {
     "telas": 9,
-    "estados": 90,
-    "renderizacoes": 360,
+    "estados": 92,
+    "renderizacoes": 368,
     "bloqueios": 0,
     "aceitos": 0,
     "por_checagem": {
@@ -267,7 +269,7 @@
       "estado": 0
     },
     "textos": {
-      "catalogo": 844,
+      "catalogo": 868,
       "dado": 62,
       "fora": 0
     }

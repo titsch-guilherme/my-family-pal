@@ -6,6 +6,7 @@ import * as goals from '../domain/goals.ts';
 import type { Locale } from '../domain/catalogs.ts';
 import type { AnyDoc, DirectoryMember, DocKey, DocKind, FamilyDirectory, Session, SessionExercise, SessionSet } from '../domain/model.ts';
 import * as profiles from '../domain/profile.ts';
+import { setTrainingDefaults, type TrainingDefaultsInput } from '../domain/training-defaults.ts';
 import * as sessions from '../domain/sessions.ts';
 import { finishSummary } from '../domain/summary.ts';
 import { versionsOf } from '../domain/versions.ts';
@@ -570,6 +571,16 @@ export const createCommandHandlers = (deps: CommandDeps) => {
         familyId: body.familyId,
         load: async (r) => [await r.get(body.familyId, 'PROFILE', body.memberId)],
         apply: (work, dir, actor) => profiles.updateHealthProfile(work, dir, actor, body),
+        aggregateId: (r) => r.memberId,
+        result: none,
+      }),
+
+    // --- padrões de série --------------------------------------------------------------------------------------
+    setTrainingDefaults: (env: CommandEnvelope, body: Fam & TrainingDefaultsInput) =>
+      run(deps, env, {
+        familyId: body.familyId,
+        load: async (r) => [await r.get(body.familyId, 'TRAININGDEFAULTS', body.memberId)],
+        apply: (work, dir, actor) => setTrainingDefaults(work, dir, actor, body),
         aggregateId: (r) => r.memberId,
         result: none,
       }),
