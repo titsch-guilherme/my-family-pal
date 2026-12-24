@@ -15,12 +15,25 @@ import { API_MAJOR, SERVICE_SLUG } from '../../../service-info.ts';
 type Contract = Readonly<Record<string, unknown>>;
 
 /**
+ * `oneOf: [text, null]` as one type with two names. The route validator coerces types, and would read `null` also as the
+ * empty text: both sides of a `oneOf` match, and clearing a description would be refused.
+ */
+const nullableText = (node: unknown): unknown => {
+  if (Array.isArray(node)) return node.map(nullableText);
+  if (typeof node !== 'object' || node === null) return node;
+  const { oneOf, ...rest } = node as { readonly oneOf?: ReadonlyArray<{ readonly type?: unknown }> };
+  const [text, none] = oneOf ?? [];
+  if (oneOf?.length === 2 && text?.type === 'string' && none?.type === 'null') return { ...rest, ...text, type: ['string', 'null'] };
+  return Object.fromEntries(Object.entries(node).map(([key, value]) => [key, nullableText(value)]));
+};
+
+/**
  * Body schema of a route from the published contract (ADR-0018), without the identification keywords and the
  * documentation extensions. `dependentRequired` (draft 2020-12) is checked by the domain: the route validator is draft-07.
  */
 const routeSchema = (contract: Contract): JsonSchema => {
   const { $schema: _schema, $id: _id, 'x-contract': _contract, 'x-result': _result, dependentRequired: _dependent, ...schema } = contract;
-  return schema;
+  return nullableText(schema) as JsonSchema;
 };
 
 type Handler = (envelope: CommandEnvelope, body: never) => Promise<CommandOutput>;
