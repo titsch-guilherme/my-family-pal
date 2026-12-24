@@ -187,10 +187,14 @@ describe('RF-TAR-CHORE-004 Repetir a partir da conclusão', () => {
     await t.chore('guilherme', { title: 'Encher a jarra de água', assignment: { kind: 'open' }, date: WED, recurrence: after(null) });
     await t.mark('jessica', (await t.day()).open[0]?.occurrenceKey as string);
     const day = await t.day();
-    expect(day.open).toMatchObject([{ title: 'Encher a jarra de água', state: 'todo', date: WED }]);
-    expect(day.list('jessica')).toEqual(['Encher a jarra de água: done']);
-    await t.mark('jessica', day.open[0]?.occurrenceKey as string);
-    expect((await t.day()).progress('jessica')).toEqual({ done: 2, total: 2 });
+    // The done one stays with the open ones, saying who did it, and does not count in their progress.
+    expect(day.open.map((o) => [o.title, o.state, o.completion?.countsFor ?? null]).sort()).toEqual([
+      ['Encher a jarra de água', 'done', 'jessica'],
+      ['Encher a jarra de água', 'todo', null],
+    ]);
+    expect(day.progress('jessica')).toEqual({ done: 0, total: 0 });
+    await t.mark('jessica', day.open.find((o) => o.state === 'todo')?.occurrenceKey as string);
+    expect((await t.day()).open.map((o) => o.state).sort()).toEqual(['done', 'done', 'todo']);
   });
 
   it('[RF-TAR-CHORE-004] C03 Enquanto não é feita', async () => {
@@ -247,9 +251,10 @@ describe('RF-TAR-CHORE-005 Deixar livre para quem puder fazer', () => {
     const reply = await t.mark('guilherme', t.key);
     expect(reply.body.result.occurrence.completion).toMatchObject({ countsFor: 'guilherme', markedBy: 'guilherme' });
     const swapped = await t.mark('guilherme', t.key, { completedBy: 'maya' });
-    expect(swapped.body.result).toMatchObject({ alreadyDone: false, occurrence: { memberId: 'maya', completion: { countsFor: 'maya', markedBy: 'guilherme' } } });
+    expect(swapped.body.result).toMatchObject({ alreadyDone: false, occurrence: { memberId: null, completion: { countsFor: 'maya', markedBy: 'guilherme' } } });
     const day = await t.day();
-    expect([day.of('guilherme').length, day.list('maya')]).toEqual([0, ['Regar as plantas: done']]);
+    // Approved prototype QuadroTarefas, `livreFeita`: it stays in "Livres".
+    expect([day.list('maya'), day.open.map((o) => `${o.title}: ${o.state}`)]).toEqual([[], ['Regar as plantas: done']]);
     expect((await t.mark('theo', t.key)).status).toBe(403);
   });
 

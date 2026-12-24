@@ -62,9 +62,16 @@ export interface Window {
   readonly marks: Marks;
 }
 
-/** Whose group it is in: who did it, who took it, or its owner. */
+/** Whose it is now: who did it, who took it, or its owner. */
 export const holderOf = (o: Occurrence, mark: TaskMark | undefined): string | null =>
   mark?.completion?.countsFor ?? mark?.claimedBy ?? o.memberId;
+
+/**
+ * The group it is shown in: an open chore done without being taken stays with the open ones, saying who did it; only
+ * taking it moves it to a member's group (RN-TAR-CHORE-012, -013).
+ */
+export const groupOf = (o: Occurrence, mark: TaskMark | undefined): string | null =>
+  o.memberId === null && !mark?.claimedBy ? null : holderOf(o, mark);
 
 /** An adult changes anyone's; a dependent with an account, their own and the open ones (RN-TAR-QUADRO-012, -013). */
 export const mayMark = (actor: DirectoryMember, o: Occurrence, mark: TaskMark | undefined): boolean => {
@@ -92,8 +99,8 @@ export const viewOf = (o: Occurrence, state: OccurrenceState, day: string, windo
     originalDate: o.date,
     time: timeOf(o),
     dayPart: o.dayPart,
-    memberId: holderOf(o, mark),
-    open: series.assignment.kind === 'open',
+    memberId: groupOf(o, mark),
+    open: o.memberId === null,
     recurring: series.recurrence !== null,
     stars: series.stars,
     durationMinutes: series.durationMinutes,
@@ -154,12 +161,12 @@ export const boardOf = (window: Window, actor: DirectoryMember): BoardDay[] => {
       const view = viewOf(o, state, day, window, actor);
       groups.set(view.memberId, [...(groups.get(view.memberId) ?? []), view]);
     }
-    const groupOf = (memberId: string | null) => (groups.get(memberId) ?? []).sort(inOrder(day));
+    const viewsOf = (memberId: string | null) => (groups.get(memberId) ?? []).sort(inOrder(day));
     days.push({
       date: day,
-      open: groupOf(null),
+      open: viewsOf(null),
       members: members.map(({ memberId }) => {
-        const views = groupOf(memberId);
+        const views = viewsOf(memberId);
         return { memberId, progress: progressOf(views), occurrences: views };
       }),
     });
@@ -167,11 +174,11 @@ export const boardOf = (window: Window, actor: DirectoryMember): BoardDay[] => {
   return days;
 };
 
-/** The member did everything of today, with at least one done (RN-TAR-QUADRO-018). Open chores nobody took do not count. */
+/** The member did everything of today, with at least one done (RN-TAR-QUADRO-018). Open chores do not count, unless taken. */
 export const isDayCompleted = (window: Window, memberId: string): boolean => {
   const states = occurrencesIn(window).flatMap((o) => {
     const mark = window.marks.get(o.key);
-    const state = holderOf(o, mark) === memberId ? stateOn(o, mark, window.today, window.today) : undefined;
+    const state = groupOf(o, mark) === memberId ? stateOn(o, mark, window.today, window.today) : undefined;
     return state ? [{ state }] : [];
   });
   const { done, total } = progressOf(states);
