@@ -4,7 +4,7 @@ status: gerado
 rf: RF-BKO-MCP-007
 deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/servidor-mcp]
 afeta: [web-admin-app]
-atualizado: 2026-12-23
+atualizado: 2026-12-24
 ---
 
 # RF-BKO-MCP-007 — Ver e desconectar clientes MCP
@@ -30,4 +30,4 @@ Requisito: [RF-BKO-MCP-007](../../../../01-requisitos-funcionais/05-backoffice/c
 
 ## Design
 
-[Operadores](../../../../05-design/telas/3-aprovado/backoffice/Operadores/README.md) · componentes do design system: Avatar, Badge, Button, Card, DataTable, Field, InlineConfirm, NavigationRail, SegmentedControl, Sheet, Snackbar
+[Operadores](../../../../05-design/telas/3-aprovado/backoffice/Operadores/README.md) · componentes do design system: Avatar, Badge, Button, Card, Checkbox, DataTable, Field, NavigationRail, SegmentedControl, Sheet, Snackbar

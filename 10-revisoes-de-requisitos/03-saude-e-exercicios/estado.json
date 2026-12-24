@@ -3811,7 +3811,7 @@
       "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "be7ac39f5a308ba0",
+      "hash": "b36074935adc84b4",
       "historico": [
         {
           "rodada": "2026-12-12-r09",
@@ -4002,12 +4002,40 @@
           "revisor": "Guilherme",
           "decisao": "aprovado",
           "classe": "mecanica",
+          "regra": "DEC-054: soma de conteúdos já aprovados",
+          "divergencias": [
+            "DIV-1203"
+          ],
+          "hash": "7d48879203f5a0bc",
+          "hash_anterior": "6e73ab169902ecd6",
+          "feedback": "correção mecânica (DEC-054: soma de conteúdos já aprovados); DIV-1203"
+        },
+        {
+          "rodada": "2026-12-24-r35",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
           "regra": "DEC-054: o merge junta textos já aprovados, os do vídeo da família e os da main",
           "divergencias": [
             "DIV-537"
           ],
           "hash": "be7ac39f5a308ba0",
           "hash_anterior": "6e73ab169902ecd6",
+          "feedback": "correção mecânica (DEC-054: o merge junta textos já aprovados, os do vídeo da família e os da main); DIV-537"
+        },
+        {
+          "rodada": "2026-12-24-r35",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: o merge junta textos já aprovados, os do vídeo da família e os da main",
+          "divergencias": [
+            "DIV-537"
+          ],
+          "hash": "b36074935adc84b4",
+          "hash_anterior": "7d48879203f5a0bc",
           "feedback": "correção mecânica (DEC-054: o merge junta textos já aprovados, os do vídeo da família e os da main); DIV-537"
         }
       ]

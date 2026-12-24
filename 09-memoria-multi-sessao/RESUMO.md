@@ -221,6 +221,7 @@ O índice completo de DECs e ADRs está em [`08-governanca/decisoes-vigentes.md`
 | — | 2026-12-22 | Rodada r11 do 07: o painel do Início pronto para o código (regras que faltavam, duas consultas propostas, textos, dados de exemplo e roteiro de captura) | [log](logs/2026-12-22-rodada-r11-inicio-painel.md) | ativo |
 | — | 2026-12-23 | Código do módulo 04: base do `api-agente`, início e histórico de conversas | [log](logs/2026-12-23-modulo-do-assistente.md) | ativo |
 | — | 2026-12-23 | Tela de treinos no web: protótipo `TreinosPlano` alinhado ao requisito (REV-011) e os itens TRE e EXR da r31 | [log](logs/2026-12-23-tela-de-treinos-no-web.md) | ativo |
+| — | 2026-12-23 | Sobras da base: logotipo de quatro blocos no 06 (r05) e ordem da navegação pelo assistente no 00 (r18), aprovadas em 2026-12-23; carga em prod registrada; E2E do ADR-0078 da família no web passou contra dev e achou a DIV-551 (PR 449) | [log](logs/2026-12-23-sobras-da-base.md) | ativo |
 | — | 2026-12-23 | Padrões de série do membro (TRE-13): rodadas r34 do 03 e r32 do 01 aprovadas, contratos propostos e specs prontas; falta o código | [log](logs/2026-12-23-padroes-de-serie-do-treino.md) | ativo |
 | — | 2026-12-23 | "No cardápio" de um alimento e Fechar dos avisos do cardápio (módulo 02) | [log](logs/2026-12-23-no-cardapio-da-alimentacao.md) | ativo |
 | — | 2026-12-24 | Módulo de onboarding: requisitos, ADR-0091 e protótipo animado (módulo 09) | [log](logs/2026-12-24-modulo-de-onboarding.md) | ativo |
