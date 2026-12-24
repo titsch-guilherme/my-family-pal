@@ -2,6 +2,7 @@ import { authorizerClaims, type AuditWriter, type Channel, type ClaimsSource, ty
 import { ulid } from '@mfp/service-kit';
 import { approveActionRequest, getActionRequest } from '../application/action-requests.ts';
 import { changeOperatorRoles, deactivateOperator, inviteOperator, resetOperatorFactors, signOutEverywhere } from '../application/commands.ts';
+import { listConnectedClients, revokeConnectedClient } from '../application/connected-clients.ts';
 import { getMyOperator, listOperators } from '../application/queries.ts';
 import { createTestOperatorHandlers, type TestOperatorHandlers } from '../application/test-operators.ts';
 import type { CommandHandlers } from '../adapters/inbound/http/command-routes.ts';
@@ -64,8 +65,10 @@ export const createContainer = async (config: Config, overrides: Overrides = {})
   const { operators, passkeys, stores, trail, channels } = overrides.adapters ?? (await awsAdapters(config));
   const clock = overrides.clock ?? { now: () => new Date() };
   const ids = overrides.ids ?? { next: () => ulid() };
-  const commandDeps = { operators, adminLock: stores.adminLock };
-  const actionDeps = { confirmations: stores.confirmations, clientNames: config.clientNames, clock };
+  const { connections } = stores;
+  const commandDeps = { operators, connections, clock, adminLock: stores.adminLock };
+  const clientDeps = { operators, connections, clients: config.mcpClients, clock };
+  const actionDeps = { confirmations: stores.confirmations, clients: config.mcpClients, clock };
   const queryDeps = { operators, passkeys, activity: stores.activity, clock };
   return {
     config,
@@ -83,8 +86,14 @@ export const createContainer = async (config: Config, overrides: Overrides = {})
       deactivate: deactivateOperator(commandDeps),
       resetFactors: resetOperatorFactors(commandDeps),
       signOut: signOutEverywhere(commandDeps),
+      revokeClient: revokeConnectedClient(clientDeps),
     },
-    queries: { getActionRequest: getActionRequest(actionDeps), getMyOperator: getMyOperator(queryDeps), listOperators: listOperators(queryDeps) },
+    queries: {
+      getActionRequest: getActionRequest(actionDeps),
+      getMyOperator: getMyOperator(queryDeps),
+      listConnectedClients: listConnectedClients(clientDeps),
+      listOperators: listOperators(queryDeps),
+    },
     testOperators: createTestOperatorHandlers({ directory: operators, clock, ids }),
   };
 };

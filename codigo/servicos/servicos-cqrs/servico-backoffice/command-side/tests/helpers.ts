@@ -13,7 +13,7 @@ export const testConfig: Config = {
   logLevel: 'info',
   pseudonymSecret: 'test-secret',
   testOperatorKey: 'k'.repeat(48),
-  clientNames: { [LOCAL_MCP_CLIENT]: 'Claude Code' },
+  mcpClients: { [LOCAL_MCP_CLIENT]: { name: 'Claude Code', redirect: 'http://localhost:8765/callback' } },
 };
 
 export const START = new Date('2026-12-23T12:00:00.000Z');
@@ -33,7 +33,7 @@ export const makeApi = async () => {
 
   const headers = (as: string, signedInAgo = 0, claims: Record<string, unknown> = {}) => ({
     [DEV_CLAIMS_HEADER]: JSON.stringify({
-      sub: as, client_id: LOCAL_WEB_CLIENT, token_use: 'access', auth_time: String((clock.now().getTime() - signedInAgo) / 1000), ...claims,
+      sub: as, client_id: LOCAL_WEB_CLIENT, token_use: 'access', origin_jti: `${as}-web`, auth_time: String((clock.now().getTime() - signedInAgo) / 1000), ...claims,
     }),
   });
   const command = (as: string, name: string, body: object, { signedInAgo = 0, idempotencyKey = `test-key-${++key}`, claims = {} }: { signedInAgo?: number; idempotencyKey?: string; claims?: Record<string, unknown> } = {}) =>

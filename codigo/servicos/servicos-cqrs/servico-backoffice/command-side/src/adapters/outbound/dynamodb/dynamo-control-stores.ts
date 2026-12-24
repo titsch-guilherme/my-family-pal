@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import { DeleteCommand, GetCommand, PutCommand, type GetCommandOutput } from '@aws-sdk/lib-dynamodb';
-import { DynamoConfirmationStore, type AwsClientLike } from '@mfp/admin-kit/aws';
+import { DynamoConfirmationStore, DynamoConnectionStore, type AwsClientLike } from '@mfp/admin-kit/aws';
 import type { IdempotencyRecord } from '@mfp/service-kit';
 import { ConflictError } from '@mfp/service-kit/errors';
 import type { ControlStores } from '../../../ports/backoffice.ts';
@@ -32,6 +32,7 @@ export const createDynamoControlStores = (client: AwsClientLike, table: string, 
       },
     },
     confirmations: new DynamoConfirmationStore(client, table),
+    connections: new DynamoConnectionStore(client, table),
     adminLock: {
       async run(work) {
         const key = { PK: 'LOCK#admins' };

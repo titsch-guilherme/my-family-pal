@@ -3,10 +3,12 @@ import AdminChangeOperatorRoles from '@mfp/contracts/backoffice/admin/commands/A
 import AdminDeactivateOperator from '@mfp/contracts/backoffice/admin/commands/AdminDeactivateOperator.v1.json' with { type: 'json' };
 import AdminInviteOperator from '@mfp/contracts/backoffice/admin/commands/AdminInviteOperator.v1.json' with { type: 'json' };
 import AdminResetOperatorFactors from '@mfp/contracts/backoffice/admin/commands/AdminResetOperatorFactors.v1.json' with { type: 'json' };
+import AdminRevokeConnectedClient from '@mfp/contracts/backoffice/admin/commands/AdminRevokeConnectedClient.v1.json' with { type: 'json' };
 import AdminSignOutEverywhere from '@mfp/contracts/backoffice/admin/commands/AdminSignOutEverywhere.v1.json' with { type: 'json' };
 import type { AdminApi, AuditSubject } from '@mfp/admin-kit';
 import type { approveActionRequest } from '../../../application/action-requests.ts';
 import type { changeOperatorRoles, deactivateOperator, inviteOperator, resetOperatorFactors, signOutEverywhere } from '../../../application/commands.ts';
+import type { revokeConnectedClient } from '../../../application/connected-clients.ts';
 
 export interface CommandHandlers {
   readonly approveActionRequest: ReturnType<typeof approveActionRequest>;
@@ -15,6 +17,7 @@ export interface CommandHandlers {
   readonly deactivate: ReturnType<typeof deactivateOperator>;
   readonly resetFactors: ReturnType<typeof resetOperatorFactors>;
   readonly signOut: ReturnType<typeof signOutEverywhere>;
+  readonly revokeClient: ReturnType<typeof revokeConnectedClient>;
 }
 
 const operator = (operatorId: string): AuditSubject => ({ target: { type: 'operator', id: operatorId } });
@@ -27,5 +30,6 @@ export const registerCommandRoutes = (admin: AdminApi, handlers: CommandHandlers
   admin.command(AdminDeactivateOperator, handlers.deactivate, named);
   admin.command(AdminResetOperatorFactors, handlers.resetFactors, named);
   admin.command(AdminSignOutEverywhere, handlers.signOut);
+  admin.command(AdminRevokeConnectedClient, handlers.revokeClient, ({ connectionId }) => ({ target: { type: 'client', id: connectionId } }));
   admin.command(AdminApproveActionRequest, handlers.approveActionRequest);
 };

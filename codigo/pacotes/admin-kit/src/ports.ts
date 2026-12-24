@@ -50,6 +50,25 @@ export interface ConfirmationStore {
 
 export type Channel = 'web' | 'api' | 'mcp';
 
+/** One sign-in of an operator with a client (RN-BKO-MCP-007). Every token renewed from it belongs to the same connection. */
+export interface Connection {
+  readonly id: string;
+  readonly operatorId: string;
+  readonly clientId: string;
+  readonly channel: Channel;
+  readonly connectedAt: Date;
+  readonly lastUsedAt: Date;
+}
+
+export interface ConnectionStore {
+  /** Notes the use of a connection, new or known; `false` when it was revoked. */
+  use(connection: Connection): Promise<boolean>;
+  /** The connections of an operator whose session may still be open. */
+  list(operatorId: string, now: Date): Promise<ReadonlyArray<Connection>>;
+  /** From now on `use` refuses it; `false` when the operator has no such connection. */
+  revoke(operatorId: string, id: string): Promise<boolean>;
+}
+
 export interface Reason {
   readonly category: string;
   readonly text: string;

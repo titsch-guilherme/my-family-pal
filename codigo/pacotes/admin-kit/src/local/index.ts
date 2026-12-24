@@ -2,7 +2,8 @@
 // import it. The build of the services fails if it reaches a Lambda bundle.
 import type { ClaimsSource } from '../http/session-hook.ts';
 import type { Operator } from '../operator.ts';
-import type { AuditRecord, AuditWriter, Confirmation, ConfirmationStore, OperatorAccounts } from '../ports.ts';
+import type { AuditRecord, AuditWriter, Confirmation, ConfirmationStore, Connection, ConnectionStore, OperatorAccounts } from '../ports.ts';
+import { sessionIsOpen } from '../session.ts';
 
 /** Header (JSON) with the claims of the access token in local runs and tests. */
 export const DEV_CLAIMS_HEADER = 'x-dev-operator-claims';
@@ -22,7 +23,7 @@ export const headerClaims: ClaimsSource = (request) => {
 
 /** Value of the header for an operator who signed in at `signedInAt`. */
 export const devClaims = (operatorId: string, signedInAt: Date, clientId = LOCAL_WEB_CLIENT): string =>
-  JSON.stringify({ sub: operatorId, client_id: clientId, token_use: 'access', auth_time: String(Math.floor(signedInAt.getTime() / 1000)) });
+  JSON.stringify({ sub: operatorId, client_id: clientId, token_use: 'access', auth_time: String(Math.floor(signedInAt.getTime() / 1000)), origin_jti: `${operatorId}-${clientId}` });
 
 const operator = (operatorId: string, name: string, roles: Operator['roles']): Operator => ({
   operatorId,
@@ -77,5 +78,26 @@ export class MemoryConfirmationStore implements ConfirmationStore {
     const saved = await this.find(id, operatorId, now);
     const valid = saved?.fingerprint === fingerprint && (!approved || saved.approval?.approved === true);
     return valid && this.#confirmations.delete(id);
+  }
+}
+
+export class MemoryConnectionStore implements ConnectionStore {
+  readonly #connections = new Map<string, Connection>();
+  readonly #revoked = new Set<string>();
+
+  async use(connection: Connection): Promise<boolean> {
+    if (this.#revoked.has(connection.id)) return false;
+    this.#connections.set(connection.id, connection);
+    return true;
+  }
+
+  async list(operatorId: string, now: Date): Promise<ReadonlyArray<Connection>> {
+    return [...this.#connections.values()].filter((c) => c.operatorId === operatorId && sessionIsOpen(c.connectedAt, now));
+  }
+
+  async revoke(operatorId: string, id: string): Promise<boolean> {
+    if (this.#connections.get(id)?.operatorId !== operatorId) return false;
+    this.#revoked.add(id);
+    return this.#connections.delete(id);
   }
 }

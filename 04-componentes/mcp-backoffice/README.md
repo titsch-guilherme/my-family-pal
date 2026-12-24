@@ -38,4 +38,4 @@ Servidor MCP do backoffice: expõe cada operação da API de gestão como ferram
 | Conferir em `dev` o login de um cliente real, até a chamada de uma ferramenta | `RF-BKO-MCP-001` |
 | Página de aprovação com a passkey para uma ação (DEC-1460); até lá, a API e o servidor recusam essas ações no canal `mcp` | `RF-BKO-MCP-004` C03 |
 | `reveal_sensitive_data` em duas etapas (DIV-1460) | `RF-BKO-MCP-005` C03 |
-| Lista de clientes conectados e desconexão | `RF-BKO-MCP-007` |
+| Tela dos clientes conectados e aba "Clientes MCP e API" (a API já lista e desconecta) | `RF-BKO-MCP-007` |

@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import { isTestOperator, type Clock, type Operator, type OperatorRole } from '@mfp/admin-kit/core';
-import { MemoryConfirmationStore } from '@mfp/admin-kit/local';
+import { MemoryConfirmationStore, MemoryConnectionStore } from '@mfp/admin-kit/local';
 import { ConflictError } from '@mfp/service-kit/errors';
 import { InMemoryIdempotencyStore } from '@mfp/service-kit/local';
 import type { ControlStores, Invitation, OperatorActivity, NewTestOperator, OperatorDirectory, TestOperatorDirectory, TestOperatorEntry } from '../../../ports/backoffice.ts';
@@ -89,6 +89,7 @@ export const createMemoryControlStores = (): ControlStores => {
       put: async (operatorId, value) => void activity.set(operatorId, value),
     },
     confirmations: new MemoryConfirmationStore(),
+    connections: new MemoryConnectionStore(),
     adminLock: {
       run(work) {
         const result = queue.then(work);

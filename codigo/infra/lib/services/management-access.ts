@@ -37,11 +37,12 @@ export const managementVariables = (scope: Stack, { userPool, webClient, mcpClie
   BACKOFFICE_AUDIT_TABLE: auditTable.tableName,
 });
 
-/** `side`: only the commands take two steps, so only they write, read and spend confirmations. */
+/** `side`: only the commands take two steps, so only they write, read and spend confirmations. Every call notes its connection. */
 export const grantManagement = (fn: lambda.Function, side: 'command' | 'query', { key, userPool, controlTable, auditTable }: ManagementResources): void => {
   fn.addToRolePolicy(new iam.PolicyStatement({ actions: ['cognito-idp:AdminGetUser', 'cognito-idp:AdminListGroupsForUser'], resources: [userPool.userPoolArn] }));
   // The trail is append-only: no function may read, change or delete a record.
   auditTable.grant(fn, 'dynamodb:PutItem');
+  controlTable.grant(fn, 'dynamodb:UpdateItem');
   if (side === 'command') controlTable.grant(fn, 'dynamodb:GetItem', 'dynamodb:PutItem', 'dynamodb:DeleteItem');
   key.grantEncryptDecrypt(fn);
 };

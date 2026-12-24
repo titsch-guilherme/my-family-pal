@@ -100,11 +100,9 @@ describe('management API of the backoffice', () => {
     expect(actions.filter((action) => !/^(xray|secretsmanager|kms):/.test(action))).toEqual([]);
   });
 
-  it('RF-BKO-MCP-004 C03 lets only the commands approve an action, and tells the operator which client asked', () => {
-    expect(tableActions('Command', 'ControlTable')).toContain('dynamodb:UpdateItem');
-    expect(tableActions('Query', 'ControlTable')).toEqual(['dynamodb:GetItem', 'dynamodb:PutItem']);
+  it('RF-BKO-MCP-004 C03 tells the operator which client asked', () => {
     const [fn] = Object.values(api.findResources('AWS::Lambda::Function'));
-    const names = JSON.stringify(fn!['Properties'].Environment.Variables.MCP_CLIENT_NAMES);
+    const names = JSON.stringify(fn!['Properties'].Environment.Variables.MCP_CLIENTS);
     expect([...names.matchAll(/:\\*"(Claude[^"\\]*)\\*"/g)].map(([, name]) => name).sort()).toEqual(['Claude', 'Claude Code']);
   });
 
@@ -132,8 +130,8 @@ describe('management API of the backoffice', () => {
         .filter((action) => /^(cognito-idp|dynamodb):/.test(action))
         .sort();
     const read = ['cognito-idp:AdminGetUser', 'cognito-idp:AdminListGroupsForUser'];
-    expect(actions('AdminQuery')).toEqual([...read, 'dynamodb:PutItem']);
-    expect(actions('AdminCommand')).toEqual([...read, 'dynamodb:DeleteItem', 'dynamodb:GetItem', 'dynamodb:PutItem', 'dynamodb:PutItem']);
+    expect(actions('AdminQuery')).toEqual([...read, 'dynamodb:PutItem', 'dynamodb:UpdateItem']);
+    expect(actions('AdminCommand')).toEqual([...read, 'dynamodb:DeleteItem', 'dynamodb:GetItem', 'dynamodb:PutItem', 'dynamodb:PutItem', 'dynamodb:UpdateItem']);
     service.hasResourceProperties('AWS::Lambda::Function', {
       Environment: { Variables: Match.objectLike({ OPERATOR_POOL_ID: Match.anyValue(), OPERATOR_CLIENTS: Match.anyValue(), BACKOFFICE_CONTROL_TABLE: Match.anyValue(), BACKOFFICE_AUDIT_TABLE: Match.anyValue() }) },
     });

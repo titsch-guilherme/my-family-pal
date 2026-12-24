@@ -1,4 +1,4 @@
-import type { ConfirmationStore, Operator, OperatorAccounts, OperatorRole } from '@mfp/admin-kit/core';
+import type { ConfirmationStore, ConnectionStore, Operator, OperatorAccounts, OperatorRole } from '@mfp/admin-kit/core';
 import type { IdempotencyStore } from '@mfp/service-kit';
 
 /** What only reads the operators' pool. */
@@ -46,6 +46,13 @@ export interface TestOperatorDirectory {
   deleteTest(email: string): Promise<boolean>;
 }
 
+/** An MCP client registered in the operators' pool. */
+export interface RegisteredClient {
+  readonly name: string;
+  /** Where the sign-in returns to. */
+  readonly redirect: string;
+}
+
 /** Passkeys of the holder of an access token: Cognito only tells them to the operator, not to an administrator. */
 export interface PasskeyCounter {
   count(accessToken: string): Promise<number>;
@@ -70,6 +77,7 @@ export interface AdminLock {
 export interface ControlStores {
   readonly activity: ActivityStore;
   readonly confirmations: ConfirmationStore;
+  readonly connections: ConnectionStore;
   readonly adminLock: AdminLock;
   readonly idempotency: IdempotencyStore;
 }
