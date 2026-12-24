@@ -74,6 +74,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C03 Marcar para outra pessoa | web | mockado | `codigo/apps/web-app/modules/tasks/tests/rf-tar-quadro-005.test.tsx` | Local (Vitest) | E2 | passou |
 | C04 Dois aparelhos ao mesmo tempo | web | mockado | `codigo/apps/web-app/modules/tasks/tests/rf-tar-quadro-005.test.tsx` | Local (Vitest) | E2 | passou |
 | C05 Sem conexão | web | unitário | `codigo/apps/web-app/modules/tasks/tests/rf-tar-quadro-005.test.tsx` | Local (Vitest) | E2 | passou |
+| C05 Sem conexão | web | mockado (tela com gateway em memória, jsdom) | `codigo/apps/web-app/modules/tasks/tests/rf-tar-quadro-005.test.tsx` | Local (Vitest) | E2 | passou |
 | C06 Corrigir um dia passado | web | mockado | `codigo/apps/web-app/modules/tasks/tests/rf-tar-quadro-005.test.tsx` | Local (Vitest) | E2 | passou |
 
 ## 2. Execuções

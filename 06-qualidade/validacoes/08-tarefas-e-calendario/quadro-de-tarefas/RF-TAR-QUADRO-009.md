@@ -63,6 +63,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 Marcar as próprias | web | mockado | `codigo/apps/web-app/modules/tasks/tests/rf-tar-quadro-009.test.tsx` | Local (Vitest) | E2 | passou |
 | C02 Pegar uma tarefa livre | web | mockado | `codigo/apps/web-app/modules/tasks/tests/rf-tar-quadro-009.test.tsx` | Local (Vitest) | E2 | passou |
 | C03 Sem criar nem mudar | web | mockado | `codigo/apps/web-app/modules/tasks/tests/rf-tar-quadro-009.test.tsx` | Local (Vitest) | E2 | passou |
+| C04 Pedido direto ao serviço | web | — | N/A — o cenário é um pedido direto ao serviço, sem tela; provado no servico-tarefas-e-calendario | — | — | — |
 
 ## 2. Execuções
 

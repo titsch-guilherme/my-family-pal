@@ -72,7 +72,9 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C03 Escolher um membro no celular | web | unitário | `codigo/apps/web-app/modules/tasks/tests/rf-tar-quadro-001.test.tsx` | Local (Vitest) | E2 | passou |
 | C04 Mostrar só uma parte do dia | web | unitário | `codigo/apps/web-app/modules/tasks/tests/rf-tar-quadro-001.test.tsx` | Local (Vitest) | E2 | passou |
 | C05 Quadro aberto na virada do dia | web | unitário | `codigo/apps/web-app/modules/tasks/tests/rf-tar-quadro-001.test.tsx` | Local (Vitest) | E2 | passou |
+| C05 Quadro aberto na virada do dia | web | mockado (tela com gateway em memória, jsdom) | `codigo/apps/web-app/modules/tasks/tests/rf-tar-quadro-001.test.tsx` | Local (Vitest) | E2 | passou |
 | C06 Mudança feita em outro aparelho | web | unitário | `codigo/apps/web-app/modules/tasks/tests/rf-tar-quadro-001.test.tsx` | Local (Vitest) | E2 | passou |
+| C06 Mudança feita em outro aparelho | web | mockado (tela com gateway em memória, jsdom) | `codigo/apps/web-app/modules/tasks/tests/rf-tar-quadro-001.test.tsx` | Local (Vitest) | E2 | passou |
 | C07 Família sem tarefas | web | unitário | `codigo/apps/web-app/modules/tasks/tests/rf-tar-quadro-001.test.tsx` | Local (Vitest) | E2 | passou |
 
 ## 2. Execuções

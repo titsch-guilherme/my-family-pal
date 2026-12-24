@@ -95,7 +95,7 @@ describe('RF-TAR-QUADRO-001 Ver o dia de cada membro', () => {
     await waitFor(() => expect(calls.getBoard).toHaveBeenCalledTimes(2));
   });
 
-  it('[RF-TAR-LEMBRETE-004] C02 a link to a task that no longer exists says so and shows the board', async () => {
+  it('a link to a task that no longer exists says so and shows the board', async () => {
     const { location } = await renderTasks('/tasks?task=s-old:2026-12-08:guilherme');
     expect(await screen.findByText('Esta tarefa não existe mais.')).toBeTruthy();
     expect(await group('Guilherme')).toBeTruthy();

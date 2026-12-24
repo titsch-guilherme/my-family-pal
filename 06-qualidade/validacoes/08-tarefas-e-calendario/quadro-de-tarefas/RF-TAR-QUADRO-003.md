@@ -59,6 +59,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 Esconder concluídas | web | unitário | `codigo/apps/web-app/modules/tasks/tests/rf-tar-quadro-003.test.tsx` | Local (Vitest) | E1 | passou |
 | C02 Esconder um membro | web | unitário | `codigo/apps/web-app/modules/tasks/tests/rf-tar-quadro-003.test.tsx` | Local (Vitest) | E1 | passou |
 | C03 Filtro mantido | web | unitário | `codigo/apps/web-app/modules/tasks/tests/rf-tar-quadro-003.test.tsx` | Local (Vitest) | E1 | passou |
+| C03 Filtro mantido | web | mockado (tela com gateway em memória, jsdom) | `codigo/apps/web-app/modules/tasks/tests/rf-tar-quadro-003.test.tsx` | Local (Vitest) | E1 | passou |
 
 ## 2. Execuções
 
