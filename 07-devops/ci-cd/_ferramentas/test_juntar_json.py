@@ -62,6 +62,19 @@ class MergeTest(unittest.TestCase):
         self.assertEqual(out["itens"]["RF:A"]["decisao"], "rejeitado")
         self.assertEqual(len(disputed), 1)
 
+    def test_different_decisions_are_disputed_whatever_the_day(self):
+        a, yes, gone = approval("2026-12-01", "h1"), approval("2026-12-02", "h2"), approval("2026-12-03", "h3", "invalidado")
+        for ours, theirs in ((yes, gone), (gone, yes)):
+            out, disputed = self.merge({"itens": {"RF:A": item(a)}}, {"itens": {"RF:A": item(a, ours)}}, {"itens": {"RF:A": item(a, theirs)}})
+            self.assertEqual(out["itens"]["RF:A"], {**item(a, theirs), "historico": [a, yes, gone]})
+            self.assertEqual(len(disputed), 1)
+
+    def test_two_rounds_of_the_same_day_are_disputed(self):
+        a, b, c = approval("2026-12-01", "h1"), approval("2026-12-02", "h2"), approval("2026-12-02", "h3", rodada="2026-12-02-r02")
+        out, disputed = self.merge({"itens": {"RF:A": item(a)}}, {"itens": {"RF:A": item(a, b)}}, {"itens": {"RF:A": item(a, c)}})
+        self.assertEqual(out["itens"]["RF:A"]["hash"], "h3")
+        self.assertEqual(len(disputed), 1)
+
     def test_item_removed_on_one_side_and_changed_on_the_other_is_disputed(self):
         a, b = approval("2026-12-01", "h1"), approval("2026-12-02", "h2")
         out, disputed = self.merge({"itens": {"RF:A": item(a)}}, {"itens": {}}, {"itens": {"RF:A": item(a, b)}})

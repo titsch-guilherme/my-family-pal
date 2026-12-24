@@ -5,7 +5,8 @@ Git merges them as text, so two branches that captured different screens conflic
 
 - changed on one side only: that side;
 - the same capture or comparison on both sides: the newest one. The comparison follows the side of its capture;
-- the same review item on both sides: the two histories, in date order, and the newest decision on top;
+- the same review item on both sides: the two histories, in date order, and the newest approval on top. Different decisions,
+  or two rounds of the same day, are disputed;
 - anything else that both sides changed: disputed. The value of the base stays and the caller reports it.
 
 An approval never covers the merged content by itself: the hash on top is the one that was approved, and the tools compare
@@ -137,9 +138,12 @@ class Merge:
         elif top[2] == top[0]:
             chosen = ours
         else:
-            if ours.get("decisao") != theirs.get("decisao") and ours.get("data", "") == theirs.get("data", ""):
-                self.disputed.append(f"itens.{key}: {ours.get('decisao')} na branch e {theirs.get('decisao')} na base, no mesmo dia")
             chosen = ours if ours.get("data", "") > theirs.get("data", "") else theirs
+            if ours.get("decisao") != theirs.get("decisao"):    # the newest may be an `invalidado` that did not know the approval
+                self.disputed.append(f"itens.{key}: {ours.get('decisao')} na branch e {theirs.get('decisao')} na base")
+                chosen = theirs
+            elif ours.get("data") == theirs.get("data") and ours.get("rodada") != theirs.get("rodada"):
+                self.disputed.append(f"itens.{key}: {ours.get('rodada')} na branch e {theirs.get('rodada')} na base, no mesmo dia")
         return {k: history if k == "historico" else v for k, v in {**chosen, "historico": history}.items()}
 
     # ---- pacote.json
