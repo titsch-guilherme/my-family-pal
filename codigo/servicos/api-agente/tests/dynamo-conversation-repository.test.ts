@@ -258,8 +258,9 @@ describe('one request of a conversation', () => {
     expect([await usage.takeRequest('g', nextMinute, quota), await usage.takeRequest('g', nextMinute, quota)]).toEqual([true, false]);
 
     expect(await usage.familyCost('f', '2026-12')).toBe(0);
-    await usage.addFamilyCost('f', '2026-12', 100);
-    await usage.addFamilyCost('f', '2026-12', 50);
+    const family = { familyId: 'f', familyName: 'F' };
+    await usage.addFamilyUse(family, now, { microUsd: 100 });
+    await usage.addFamilyUse(family, now, { microUsd: 50 });
     expect(await usage.familyCost('f', '2026-12')).toBe(150);
     expect(await usage.familyCost('f', '2027-01')).toBe(0);
   });
