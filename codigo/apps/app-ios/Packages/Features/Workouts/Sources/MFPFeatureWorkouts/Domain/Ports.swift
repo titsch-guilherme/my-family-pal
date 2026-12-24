@@ -60,10 +60,25 @@ public protocol WorkoutsGateway: Sendable {
     func workouts(memberId: String) async throws -> [Workout]
     /// Cria ou altera; devolve o id do treino (o do serviço, quando cria: DEC-050).
     @discardableResult func saveWorkout(_ w: Workout) async throws -> String
+    /// A new workout in its `placement` of the active plan; without one, or without an active plan, it is free
+    /// (RN-SAU-TREINO-017). Returns the service's id.
+    @discardableResult func createWorkout(_ w: Workout, placement: PlanPlacement?) async throws -> String
     func deleteWorkout(id: String) async throws
     func plan(memberId: String) async throws -> WorkoutPlan?
     /// Devolve o id do plano que o serviço guardou (DEC-050).
     @discardableResult func savePlan(_ p: WorkoutPlan) async throws -> String
+    /// A new plan, which becomes the active one; the one active before goes to the saved ones.
+    @discardableResult func createPlan(_ p: WorkoutPlan) async throws -> String
+    /// Takes the workout of a day out of the active plan: the position of the cycle, or the weekday from Monday (RF-SAU-TREINO-017).
+    func removeFromPlan(_ p: WorkoutPlan, position: Int) async throws
+    /// The active plan, the family's saved plans and the free workouts of the member (RF-SAU-TREINO-018).
+    func plans(memberId: String) async throws -> PlanShelf
+    /// The active plan goes to the saved ones.
+    func archivePlan(id: String) async throws
+    /// A saved plan becomes the member's active one: their own as it was, someone else's as an independent copy.
+    func choosePlan(id: String, memberId: String) async throws
+    /// Deletes a saved plan; its workouts stay.
+    func deletePlan(id: String) async throws
     @discardableResult func copyPlan(_ planId: String, to memberId: String) async throws -> WorkoutCopy
     @discardableResult func copyWorkout(_ workoutId: String, to memberId: String) async throws -> WorkoutCopy
     // Sessões

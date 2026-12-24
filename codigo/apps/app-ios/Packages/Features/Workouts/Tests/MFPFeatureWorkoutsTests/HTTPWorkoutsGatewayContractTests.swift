@@ -42,6 +42,11 @@ import Testing
             "/UpdateWorkout": #"{"commandId":"c","status":"completed","aggregateId":"w-1"}"#,
             "/DeleteWorkout": #"{"commandId":"c","status":"completed"}"#,
             "/SetWorkoutPlan": #"{"commandId":"c","status":"completed","aggregateId":"p-1"}"#,
+            "/ListWorkoutPlans": #"{"active":null,"saved":[],"freeWorkouts":[]}"#,
+            "/RemoveWorkoutFromPlan": #"{"commandId":"c","status":"completed"}"#,
+            "/ArchiveWorkoutPlan": #"{"commandId":"c","status":"completed"}"#,
+            "/ChooseWorkoutPlan": #"{"commandId":"c","status":"completed","aggregateId":"p-1"}"#,
+            "/DeleteWorkoutPlan": #"{"commandId":"c","status":"completed"}"#,
             "/CopyWorkout": #"{"commandId":"c","status":"completed","aggregateId":"w-2","result":{"workoutIds":["w-2"],"planId":null}}"#,
             "/FinishWorkoutSession": #"{"commandId":"c","status":"completed","aggregateId":"s-1","result":{"nextWorkoutId":null,"createdWorkoutId":null}}"#,
             "/DiscardWorkoutSession": #"{"commandId":"c","status":"completed"}"#,
@@ -69,6 +74,14 @@ import Testing
         _ = try await gw.savePlan(cycle)
         _ = try await gw.savePlan(WorkoutPlan(id: "p-2", memberId: World.g, name: "Semana",
                                               model: .weekly(PlanRules.weekly([.mon: workout.id], times: [.mon: "18:00"]))))
+        _ = try await gw.createPlan(cycle)
+        _ = try await gw.createWorkout(workout, placement: .cycleEnd)
+        _ = try await gw.createWorkout(workout, placement: .weekday(.tue))
+        try await gw.removeFromPlan(cycle, position: 2)
+        try await gw.removeFromPlan(WorkoutPlan(id: "p-2", memberId: World.g, name: "Semana", model: .weekly([:])), position: 0)
+        try await gw.archivePlan(id: cycle.id)
+        try await gw.choosePlan(id: cycle.id, memberId: World.g)
+        try await gw.deletePlan(id: cycle.id)
         _ = try await gw.copyPlan(cycle.id, to: World.m)
         _ = try await gw.copyWorkout(workout.id, to: World.m)
         var session = try await w.start(workout.id)
@@ -104,7 +117,21 @@ import Testing
             checked.insert(name)
         }
         #expect(checked == ["CreateCustomExercise", "UpdateCustomExercise", "DeleteCustomExercise", "CreateWorkout", "UpdateWorkout",
-                            "DeleteWorkout", "SetWorkoutPlan", "CopyWorkout", "FinishWorkoutSession", "DiscardWorkoutSession"])
+                            "DeleteWorkout", "SetWorkoutPlan", "CopyWorkout", "FinishWorkoutSession", "DiscardWorkoutSession",
+                            "RemoveWorkoutFromPlan", "ArchiveWorkoutPlan", "ChooseWorkoutPlan", "DeleteWorkoutPlan"])
+    }
+
+    @Test("[RF-SAU-TREINO-018] C01 ListWorkoutPlans: active, saved and free workouts")
+    func plansAreRead() async throws {
+        var routes = Self.routes()
+        let week = #"{"planId":"p-2","memberId":"m-marina1","name":"Corpo todo","model":"weekly","days":7,"workouts":1,"rests":6,"updatedAt":"2026-09-20T12:00:00Z","positions":[{"weekday":"mon","workoutId":"w-1","workoutName":"A","exerciseCount":6},{"weekday":"tue","workoutId":null}]}"#
+        routes["/ListWorkoutPlans"] = #"{"active":null,"saved":[\#(week)],"freeWorkouts":[{"workoutId":"w-2","name":"B","exerciseCount":5,"estimatedMinutes":20,"lastSessionAt":null}]}"#
+        let (gw, _) = gateway(routes)
+        let shelf = try await gw.plans(memberId: World.g)
+        #expect(shelf.active == nil)
+        #expect(shelf.saved.first?.weekly == true && shelf.saved.first?.memberId == "m-marina1")
+        #expect(shelf.saved.first?.slots == [PlanSlot(weekday: .mon, workoutName: "A", exerciseCount: 6), PlanSlot(weekday: .tue, workoutName: nil)])
+        #expect(shelf.free == [FreeWorkout(id: "w-2", name: "B", exerciseCount: 5, minutes: 20, lastSessionAt: nil)])
     }
 
     @Test("B3 B4 every health call of the workouts gateway carries X-Time-Zone; family calls don't")

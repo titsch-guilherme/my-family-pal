@@ -24,6 +24,12 @@ public enum WorkoutsFlash: Equatable, Sendable {
     case saved(nextDay: Int?, nextName: String?)
     /// Série removida na execução, com "Desfazer".
     case setRemoved
+    /// "Pernas 1 saiu do plano e está em Treinos livres."
+    case removedFromPlan(workout: String)
+    /// "Empurrar, puxar e pernas foi guardado. …"
+    case archived(plan: String)
+    /// A change of the plan that the service did not take.
+    case notSaved
 }
 
 /// Onde o usuário está dentro de Treinos.
@@ -36,6 +42,81 @@ public enum WorkoutsScreen: Equatable, Sendable {
     case summary
     /// "Editar treino" do treino `id` (RF-SAU-TREINO-004).
     case editWorkout(String)
+    /// "Planos de treino" (RF-SAU-TREINO-018).
+    case plans
+}
+
+/// A plan being created without any workout: its first workout is made before it is saved (RF-SAU-TREINO-010 C09).
+public struct NewPlan: Equatable, Sendable {
+    public let name: String
+    public let weekly: Bool
+    public init(name: String, weekly: Bool) { self.name = name; self.weekly = weekly }
+}
+
+/// A new workout waiting for its exercises: the name and the place chosen in "Novo treino" (RF-SAU-TREINO-003).
+public struct NewWorkoutDraft: Equatable, Sendable {
+    public let name: String
+    /// `nil`: a free workout.
+    public let placement: PlanPlacement?
+    /// Name of the plan it is the first workout of.
+    public let newPlan: String?
+    public init(name: String, placement: PlanPlacement? = nil, newPlan: String? = nil) {
+        self.name = name; self.placement = placement; self.newPlan = newPlan
+    }
+}
+
+/// What is typed in the "Novo treino" sheet (TreinosPlano · novoTreino, novoTreinoSemanal and novoTreinoSemPlano).
+public struct NewWorkoutForm: Equatable, Sendable {
+    public enum Place: Equatable, Sendable { case none, cycle(days: Int), week }
+    public var name: String
+    public let suggested: String
+    /// How the active plan (or the one being created) is organized.
+    public let place: Place
+    public var weekday: Weekday
+    /// "Treino livre": out of the plan.
+    public var free = false
+    public let newPlan: NewPlan?
+    /// "Usar um treino que já existe" is offered.
+    public let existing: Bool
+    /// "Escolher exercícios" was tapped with a name that is not valid.
+    public var tried = false
+
+    public var full: Bool { if case .cycle(let days) = place { days >= PlanRules.maxPositions } else { false } }
+    public var valid: Bool { NewWorkouts.validName(name) }
+    public var draft: NewWorkoutDraft {
+        let placement: PlanPlacement? = switch place {
+        case .none: nil
+        case .cycle: free || full ? nil : .cycleEnd
+        case .week: free ? nil : .weekday(weekday)
+        }
+        return NewWorkoutDraft(name: name.trimmingCharacters(in: .whitespacesAndNewlines), placement: placement, newPlan: newPlan?.name)
+    }
+}
+
+/// What is chosen in "Por dia da semana": the workout and the time of each day (RF-SAU-TREINO-006 C01, -010 C08).
+public struct WeekForm: Equatable, Sendable {
+    public var workouts: [Weekday: String] = [:]
+    public var times: [Weekday: String] = [:]
+    /// Name of the plan being created; `nil` changes the active one.
+    public let newPlan: String?
+    public init(newPlan: String) { self.newPlan = newPlan }
+    public init(plan: WorkoutPlan) {
+        newPlan = nil
+        let week = PlanRules.week(of: plan)
+        workouts = week.compactMapValues(\.workoutId)
+        times = week.compactMapValues { $0.workoutId == nil ? nil : $0.time }
+    }
+
+    private func typedTime(_ day: Weekday) -> String { (times[day] ?? "").trimmingCharacters(in: .whitespaces) }
+    /// At least one workout, and each time is empty or a time of the day.
+    public var valid: Bool {
+        !workouts.isEmpty && workouts.keys.allSatisfy { typedTime($0).isEmpty || PlanRules.time(typedTime($0)) != nil }
+    }
+    public var model: PlanModel {
+        .weekly(PlanRules.weekly(workouts, times: Dictionary(uniqueKeysWithValues: workouts.keys.compactMap { d in
+            PlanRules.time(typedTime(d)).map { (d, $0) }
+        })))
+    }
 }
 
 /// Para que a biblioteca foi aberta.
@@ -47,8 +128,8 @@ public enum LibraryPurpose: Equatable, Sendable {
     /// Trocar o exercício `itemId` do dia `position` por outro (mesmos músculos primeiro, RF-SAU-TREINO-014).
     /// `inWorkout`: exercícios que o treino já tem (não entram nas sugestões, RN-SAU-TREINO-014).
     case swap(position: Int, itemId: String, exerciseId: String, inWorkout: [String] = [])
-    /// "Novo treino" com os treinos vazios: os escolhidos viram um treino novo ("Adicionar 2", RF-SAU-TREINO-003).
-    case newWorkout
+    /// "Novo treino": os escolhidos viram um treino novo, no lugar escolhido ("Adicionar 2", RF-SAU-TREINO-003).
+    case newWorkout(NewWorkoutDraft)
     /// Navegar.
     case browse
 }
@@ -112,8 +193,22 @@ public final class TrainingModel {
         case copyWorkout
         /// Confirmação de "Excluir treino".
         case deleteWorkout
-        /// "Criar plano": nome e modelo.
+        /// "Criar plano de treino": nome e modelo.
         case createPlan
+        /// "Novo treino": name and place (`newWorkout`).
+        case newWorkout
+        /// "Usar um treino que já existe": the workouts to put at the end of the cycle.
+        case addToPlan
+        /// "Ações do plano de treino".
+        case planActions
+        /// "Por dia da semana" (`week`).
+        case week
+        /// Confirmation of "Tirar do plano" for a day.
+        case removeFromPlan(position: Int)
+        /// The last workout of the plan does not leave it (RF-SAU-TREINO-017 C03).
+        case planNeedsWorkout
+        /// Confirmation of "Arquivar plano de treino".
+        case archivePlan
         /// "Copiar de alguém da família": os planos dos outros.
         case copyFrom([PlanSource])
     }
@@ -130,6 +225,10 @@ public final class TrainingModel {
     public private(set) var offlineSession: WorkoutSession?
     public var tab: Tab = .overview { didSet { if case .day(let p) = tab { openedDay = p } } }
     public var sheet: Sheet?
+    /// The form of `Sheet.newWorkout`.
+    public var newWorkout: NewWorkoutForm?
+    /// The form of `Sheet.week`.
+    public var week: WeekForm?
     public private(set) var busy = false
     public var actionError: WorkoutsError?
     /// Para "Desfazer" a remoção.
@@ -228,6 +327,39 @@ public final class TrainingModel {
         busy = true; actionError = nil
         defer { busy = false }
         do { try await block(); await refresh(); return true } catch { actionError = asWorkoutsError(error); return false }
+    }
+
+    /// Reads again until `done` says the reading side of the service caught up with a command (DIV-219).
+    func settle(until done: (TrainingOverview) -> Bool) async {
+        for wait in [0, 300, 700, 1_000, 2_000, 3_000, 3_000] {
+            if wait > 0 { try? await Task.sleep(for: .milliseconds(wait)) }
+            await refresh()
+            if let d = data, done(d) { return }
+        }
+    }
+
+    /// Reads until the plan is no longer `before`, and goes back to the overview: the days may have moved.
+    func planChanged(from before: WorkoutPlan?, member: String) async {
+        await settle { $0.member.id != member || $0.plan != before }
+        openedDay = nil
+        tab = .overview
+    }
+
+    /// A command that changes the active plan: closes what is open and says when it was not saved.
+    @discardableResult
+    private func changePlan(_ block: (TrainingOverview) async throws -> Void) async -> Bool {
+        guard let d = data, !busy else { return false }
+        sheet = nil
+        busy = true; actionError = nil
+        defer { busy = false }
+        do { try await block(d) } catch {
+            let e = asWorkoutsError(error)
+            actionError = e
+            if e.code == WorkoutsUseCases.planNeedsAWorkout { sheet = .planNeedsWorkout } else { flow.flash = .notSaved }
+            return false
+        }
+        await planChanged(from: d.plan, member: d.member.id)
+        return true
     }
 
     private func update(_ change: (inout Workout) -> Void) async -> Bool {
@@ -362,15 +494,116 @@ public final class TrainingModel {
         return ok
     }
 
-    /// "Criar plano" (RF-SAU-TREINO-006): por estrutura (começa vazio) ou por dia da semana.
+    /// "Criar plano de treino" (RF-SAU-TREINO-006, -010 C09). A plan needs a workout: without any, the first one is made
+    /// now and the plan is saved with it. With workouts, the cycle takes them all and the week asks the day of each one.
     public func createPlan(name: String, weekly: Bool) async {
-        guard let d = data else { return }
+        guard let d = data, NewWorkouts.validName(name) else { return }
         let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !trimmed.isEmpty else { return }
+        if d.workouts.isEmpty { return openNewWorkout(newPlan: NewPlan(name: trimmed, weekly: weekly)) }
+        if weekly {
+            week = WeekForm(newPlan: trimmed)
+            sheet = .week
+            return
+        }
+        await changePlan {
+            let cycle = $0.workouts.prefix(PlanRules.maxPositions).map { CycleSlot.workout($0.id) }
+            try await useCases.createPlan(name: trimmed, model: .cycle(cycle), member: $0.member, viewer: $0.viewer)
+        }
+    }
+
+    // MARK: Novo treino (RF-SAU-TREINO-003 C05 a C09)
+
+    public func openNewWorkout(newPlan: NewPlan? = nil) {
+        guard let d = data else { return }
+        let suggested = NewWorkouts.nextLetter(d.workouts.map(\.name), word: T.workoutsWorkoutWord).map { "\(T.workoutsWorkoutWord) \($0)" } ?? ""
+        let place: NewWorkoutForm.Place = if let newPlan { newPlan.weekly ? .week : .cycle(days: 0) } else {
+            switch d.plan?.model { case nil: .none; case .weekly?: .week; case .cycle(let slots)?: .cycle(days: slots.count) }
+        }
+        let busyDays = newPlan == nil ? d.plan.map(PlanRules.week(of:)) ?? [:] : [:]
+        let today = Weekday(calendarWeekday: Fmt.calendar.component(.weekday, from: useCases.now))
+        newWorkout = NewWorkoutForm(name: suggested, suggested: suggested, place: place, weekday: NewWorkouts.firstRestDay(busyDays, today: today),
+                                    newPlan: newPlan, existing: newPlan == nil && d.plan != nil && !d.workouts.isEmpty)
+        sheet = .newWorkout
+    }
+
+    /// "Escolher exercícios": the draft to take to the library; `nil` while the name is not valid.
+    public func chooseExercises() -> NewWorkoutDraft? {
+        guard let form = newWorkout else { return nil }
+        guard form.valid else { newWorkout?.tried = true; return nil }
         sheet = nil
-        let plan = WorkoutPlan(id: useCases.ids.uuid(), memberId: d.member.id, name: trimmed, model: weekly ? .weekly([:]) : .cycle([]),
-                               createdBy: d.member.id == d.viewer.memberId ? nil : d.viewer.memberId)
-        _ = await act { try await useCases.savePlan(plan, member: d.member, viewer: d.viewer) }
+        return form.draft
+    }
+
+    /// "Usar um treino que já existe": the week to fill, or the workouts to put at the end of the cycle.
+    public func useExisting() {
+        if case .weekly? = data?.plan?.model { openWeek() } else { sheet = .addToPlan }
+    }
+
+    public func addToPlan(_ workoutId: String) async { await append(.workout(workoutId)) }
+    /// "Adicionar folga" no fim do ciclo.
+    public func addRest() async { await append(.rest) }
+    private func append(_ slot: CycleSlot) async {
+        await changePlan { d in
+            guard let plan = d.plan else { return }
+            try await useCases.append(slot, to: plan, member: d.member, viewer: d.viewer)
+        }
+    }
+
+    // MARK: Modelo do plano (RF-SAU-TREINO-006 C01, -010 C08)
+
+    public func openWeek() {
+        guard let plan = data?.plan else { return }
+        week = WeekForm(plan: plan)
+        sheet = .week
+    }
+
+    public func saveWeek() async {
+        guard let form = week, form.valid else { return }
+        if form.newPlan == nil, data?.plan?.model == form.model { sheet = nil; return }
+        await changePlan { d in
+            if let name = form.newPlan {
+                try await useCases.createPlan(name: name, model: form.model, member: d.member, viewer: d.viewer)
+            } else if var plan = d.plan {
+                plan.model = form.model
+                plan.lastDonePosition = nil
+                try await useCases.savePlan(plan, member: d.member, viewer: d.viewer)
+            }
+        }
+    }
+
+    /// "Por estrutura", from a weekly plan.
+    public func useStructure() async {
+        await changePlan { d in
+            guard let plan = d.plan else { return }
+            try await useCases.savePlan(PlanRules.byStructure(plan), member: d.member, viewer: d.viewer)
+        }
+    }
+
+    // MARK: Tirar do plano e arquivar (RF-SAU-TREINO-017, -018)
+
+    public func askRemoveFromPlan() {
+        guard let plan = data?.plan, let day = selectedDay, !day.loose, day.workout != nil else { return }
+        sheet = PlanRules.removingDay(day.position, from: plan) == nil ? .planNeedsWorkout : .removeFromPlan(position: day.position)
+    }
+
+    public func removeFromPlan(position: Int) async {
+        guard let name = data?.day(at: position)?.workout?.name else { return }
+        let ok = await changePlan { d in
+            guard let plan = d.plan else { return }
+            try await useCases.removeFromPlan(plan, position: position, member: d.member, viewer: d.viewer)
+        }
+        if ok { flow.flash = .removedFromPlan(workout: name) }
+    }
+
+    public func archivePlan() async {
+        guard let plan = data?.plan else { return }
+        if await changePlan({ _ in try await useCases.gateway.archivePlan(id: plan.id) }) { flow.flash = .archived(plan: plan.name) }
+    }
+
+    /// Opens the detail of a workout, in the plan or free.
+    public func open(workoutId: String) {
+        guard let d = data, let day = (d.days + d.looseDays).first(where: { $0.workout?.id == workoutId }) else { return }
+        tab = .day(day.position)
     }
 
     /// "Copiar de alguém da família": os planos dos outros membros visíveis.
@@ -384,9 +617,7 @@ public final class TrainingModel {
     }
 
     public func copy(from source: PlanSource) async {
-        guard let d = data else { return }
-        sheet = nil
-        _ = await act { try await useCases.copyPlan(source.plan, to: d.member, viewer: d.viewer, members: d.members) }
+        await changePlan { d in try await useCases.copyPlan(source.plan, to: d.member, viewer: d.viewer, members: d.members) }
     }
 
     /// "Iniciar treino": o próximo (overview) ou o dia aberto. Havendo sessão em andamento, pergunta.
@@ -454,6 +685,15 @@ public final class LibraryModel {
     public var selected: [String] = []
     public var creating = false
     public var actionError: WorkoutsError?
+    /// Why the new workout was not created.
+    public enum CreateFailure: Equatable, Sendable {
+        case notSaved
+        /// The plan changed and the chosen place is gone: saving again keeps it as a free workout (RN-SAU-TREINO-017).
+        case placeRefused
+    }
+    public private(set) var createFailure: CreateFailure?
+    public private(set) var savingWorkout = false
+    private var dropsPlace = false
     private var initialized = false
     /// Number of the last load: typing or tapping two filters quickly leaves loads in flight, and an older one that
     /// finishes last must not replace the list of the current search and filters.
@@ -549,25 +789,32 @@ public final class LibraryModel {
         } catch { actionError = asWorkoutsError(error); return false }
     }
 
-    /// "Adicionar N" de Novo treino: os escolhidos viram o treino "Novo treino" do membro (RF-SAU-TREINO-003, DIV-211).
-    /// O lado de leitura do serviço atrasa o comando: relê os treinos por alguns segundos até o novo aparecer, para os
+    /// "Adicionar N" de Novo treino: os escolhidos viram o treino do membro, com o nome e o lugar escolhidos antes
+    /// (RF-SAU-TREINO-003, DIV-211). O lado de leitura do serviço atrasa o comando: relê os treinos por alguns segundos até o novo aparecer, para os
     /// Treinos voltarem com ele (passivo de E2E contra dev, 2026-12-18).
     public func createWorkout(in training: TrainingModel) async -> Bool {
-        guard case .newWorkout = purpose, let d = training.data else { return false }
+        guard case .newWorkout(let draft) = purpose, let d = training.data, !savingWorkout else { return false }
+        savingWorkout = true
+        createFailure = nil
+        defer { savingWorkout = false }
         let picked = await selectedExercises
         let ids = useCases.ids
         do {
-            let w = try await useCases.createWorkout(name: T.workoutsNewWorkout,
-                                                     items: WorkoutRules.append(picked, to: []) { _ in ids.uuid() },
-                                                     for: d.member, viewer: d.viewer)
+            let place = dropsPlace ? nil : draft.placement
+            let w = try await useCases.createWorkout(name: draft.name, items: WorkoutRules.append(picked, to: []) { _ in ids.uuid() },
+                                                     for: d.member, viewer: d.viewer, placement: place, newPlan: draft.newPlan)
             selected = []
-            for wait in [0, 300, 700, 1_000, 2_000, 3_000, 3_000] {
-                if wait > 0 { try? await Task.sleep(for: .milliseconds(wait)) }
-                await training.refresh()
-                if training.data?.workouts.contains(where: { $0.id == w.id }) == true { break }
-            }
+            let inPlan = place != nil || draft.newPlan != nil
+            await training.settle { o in inPlan ? o.days.contains { $0.workout?.id == w.id } : o.workouts.contains { $0.id == w.id } }
             return true
-        } catch { actionError = asWorkoutsError(error); return false }
+        } catch {
+            let e = asWorkoutsError(error)
+            actionError = e
+            let refused = e.code.map(WorkoutsUseCases.placeRefused.contains) ?? false
+            if refused { dropsPlace = true }
+            createFailure = refused ? .placeRefused : .notSaved
+            return false
+        }
     }
 
     public func create(name: String, primary: [MuscleGroup], equipment: Equipment, logType: LogType?) async -> Exercise? {
@@ -579,6 +826,79 @@ public final class LibraryModel {
             await refresh()
             return e
         } catch { actionError = asWorkoutsError(error); return nil }
+    }
+}
+
+// MARK: - Planos de treino
+
+/// TreinosPlano · planos (RF-SAU-TREINO-018): archive the active plan, choose or delete a saved one, open a free workout.
+@Observable @MainActor
+public final class PlansModel {
+    public enum Sheet: Equatable, Sendable { case archive(PlanSummary), choose(PlanSummary), delete(PlanSummary) }
+    public private(set) var state: Load<PlanShelf> = .loading
+    public var sheet: Sheet?
+    public private(set) var busy = false
+    /// The last command was not saved.
+    public var notSaved = false
+    public let training: TrainingModel
+    private var useCases: WorkoutsUseCases { training.useCases }
+    public init(training: TrainingModel) { self.training = training }
+
+    public var now: Date { useCases.now }
+    private var memberId: String? { training.data?.member.id ?? training.flow.memberId }
+    public var viewerId: String? { training.data?.viewer.memberId }
+    public func owner(_ p: PlanSummary) -> HealthMember? { training.data?.members.first { $0.id == p.memberId } }
+    /// The plan is of the member on screen: it comes back as it was, and it can be deleted.
+    public func own(_ p: PlanSummary) -> Bool { p.memberId == memberId }
+
+    public func refresh() async {
+        if training.data == nil { await training.refresh() }
+        guard let memberId else { state = .failed(WorkoutsError(.network)); return }
+        do { state = .ready(try await useCases.gateway.plans(memberId: memberId)) } catch {
+            if state.value == nil { state = .failed(asWorkoutsError(error)) }
+        }
+    }
+
+    public func retry() async {
+        state = .loading
+        await refresh()
+    }
+
+    private func command(_ block: () async throws -> Void) async -> Bool {
+        guard !busy else { return false }
+        sheet = nil
+        busy = true; notSaved = false
+        defer { busy = false }
+        do { try await block(); return true } catch { notSaved = true; return false }
+    }
+
+    public func archive(_ p: PlanSummary) async {
+        guard let memberId else { return }
+        let before = training.data?.plan
+        guard await command({ try await useCases.gateway.archivePlan(id: p.id) }) else { return }
+        await training.planChanged(from: before, member: memberId)
+        training.flow.flash = .archived(plan: p.name)
+        training.flow.pop()
+    }
+
+    /// Their own plan comes back with its history; someone else's becomes an independent copy (C03, C04).
+    public func choose(_ p: PlanSummary) async {
+        guard let memberId else { return }
+        let before = training.data?.plan
+        guard await command({ try await useCases.gateway.choosePlan(id: p.id, memberId: memberId) }) else { return }
+        await training.planChanged(from: before, member: memberId)
+        training.flow.pop()
+    }
+
+    public func delete(_ p: PlanSummary) async {
+        guard await command({ try await useCases.gateway.deletePlan(id: p.id) }) else { return }
+        // It is gone now, even while the reading side still lists it (DIV-219).
+        if let s = state.value { state = .ready(PlanShelf(active: s.active, saved: s.saved.filter { $0.id != p.id }, free: s.free)) }
+    }
+
+    public func open(workoutId: String) {
+        training.open(workoutId: workoutId)
+        training.flow.pop()
     }
 }
 

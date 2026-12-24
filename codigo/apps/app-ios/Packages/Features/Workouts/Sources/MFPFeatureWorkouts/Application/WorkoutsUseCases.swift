@@ -26,7 +26,7 @@ public struct TrainingOverview: Sendable, Equatable {
     public let plan: WorkoutPlan?
     public let days: [PlanDay]
     public let workouts: [Workout]
-    /// Treinos fora do plano ("Outros treinos").
+    /// "Treinos livres": the workouts outside the active plan (all of them without a plan), the last done first.
     public let others: [Workout]
     public let next: PlanDay?
     public let ongoing: WorkoutSession?
@@ -181,7 +181,7 @@ public struct WorkoutsUseCases: Sendable {
         let inPlan = Set((plan?.cycle.compactMap(\.workoutId) ?? []) + (plan.map(PlanRules.weeklyWorkoutIds) ?? []))
         let ongoing = await store.load(memberId: id)
         return TrainingOverview(member: member, members: members, viewer: viewer, plan: plan, days: days, workouts: workouts,
-                                others: workouts.filter { !inPlan.contains($0.id) }, next: next,
+                                others: FreeWorkout.recentFirst(workouts.filter { !inPlan.contains($0.id) }) { $0.lastSessionAt }, next: next,
                                 ongoing: ongoing?.state == .inProgress ? ongoing : nil)
     }
 
@@ -194,14 +194,25 @@ public struct WorkoutsUseCases: Sendable {
         }
     }
 
-    /// Cria um treino (RF-SAU-TREINO-003): recusa sem exercício; dependente com conta só para o próprio perfil.
-    public func createWorkout(name: String, items: [WorkoutItem], for member: HealthMember, viewer: Viewer, manualMinutes: Int? = nil) async throws -> Workout {
+    /// Cria um treino (RF-SAU-TREINO-003): recusa sem exercício; dependente com conta só para o próprio perfil. It goes to
+    /// its `placement` of the active plan; with `newPlan` (a name) it is the first workout of a new plan: a cycle of one day,
+    /// or the week with that day (RF-SAU-TREINO-010).
+    public func createWorkout(name: String, items: [WorkoutItem], for member: HealthMember, viewer: Viewer, manualMinutes: Int? = nil,
+                              placement: PlanPlacement? = nil, newPlan: String? = nil) async throws -> Workout {
         guard WorkoutAccess.canManage(member, viewer: viewer) else { throw WorkoutsError(.forbidden) }
         let errors = WorkoutRules.validate(name: name, items: items)
         guard errors.isEmpty else { throw WorkoutsError(.validation, "\(errors[0])") }
         var w = Workout(id: ids.uuid(), memberId: member.id, name: name.trimmingCharacters(in: .whitespacesAndNewlines), manualMinutes: manualMinutes,
                         items: items, createdBy: member.id == viewer.memberId ? nil : viewer.memberId)
-        w.id = try await gateway.saveWorkout(w)
+        w.id = try await gateway.createWorkout(w, placement: newPlan == nil ? placement : nil)
+        if let newPlan {
+            let model: PlanModel = if case .weekday(let day)? = placement { .weekly(PlanRules.weekly([day: w.id])) } else { .cycle([.workout(w.id)]) }
+            do { try await createPlan(name: newPlan, model: model, member: member, viewer: viewer) } catch {
+                // Trying again makes the workout again: the one without its plan does not stay behind.
+                try? await gateway.deleteWorkout(id: w.id)
+                throw error
+            }
+        }
         return w
     }
 
@@ -220,8 +231,43 @@ public struct WorkoutsUseCases: Sendable {
 
     public func savePlan(_ p: WorkoutPlan, member: HealthMember, viewer: Viewer) async throws {
         guard WorkoutAccess.canManage(member, viewer: viewer) else { throw WorkoutsError(.forbidden) }
-        if p.isCycle, !PlanRules.validate(name: p.name, cycle: p.cycle).isEmpty { throw WorkoutsError(.validation) }
+        try Self.check(p)
         try await gateway.savePlan(p)
+    }
+
+    /// A plan has a name and at least one workout (RN-SAU-TREINO-005, -010).
+    private static func check(_ p: WorkoutPlan) throws {
+        let ok = p.isCycle ? PlanRules.validate(name: p.name, cycle: p.cycle).isEmpty : NewWorkouts.validName(p.name) && !PlanRules.weeklyWorkoutIds(p).isEmpty
+        guard ok else { throw WorkoutsError(.validation) }
+    }
+
+    /// "Criar plano de treino" (RF-SAU-TREINO-006, -010): it becomes the active one.
+    @discardableResult
+    public func createPlan(name: String, model: PlanModel, member: HealthMember, viewer: Viewer) async throws -> String {
+        guard WorkoutAccess.canManage(member, viewer: viewer) else { throw WorkoutsError(.forbidden) }
+        let p = WorkoutPlan(id: ids.uuid(), memberId: member.id, name: name.trimmingCharacters(in: .whitespacesAndNewlines), model: model,
+                            createdBy: member.id == viewer.memberId ? nil : viewer.memberId)
+        try Self.check(p)
+        return try await gateway.createPlan(p)
+    }
+
+    /// One more day at the end of the cycle: "Usar um treino que já existe" or "Adicionar folga".
+    public func append(_ slot: CycleSlot, to plan: WorkoutPlan, member: HealthMember, viewer: Viewer) async throws {
+        var p = plan
+        p.model = .cycle(plan.cycle + [slot])
+        try await savePlan(p, member: member, viewer: viewer)
+    }
+
+    // MARK: Fora do plano e planos guardados (RF-SAU-TREINO-017, -018)
+
+    /// Refusals of the service that the screens answer (`codigo/contratos/health`).
+    public static let planNeedsAWorkout = "plan-needs-a-workout"
+    public static let placeRefused: Set<String> = ["plan-placement-invalid", "plan-cycle-full"]
+
+    public func removeFromPlan(_ plan: WorkoutPlan, position: Int, member: HealthMember, viewer: Viewer) async throws {
+        guard WorkoutAccess.canManage(member, viewer: viewer) else { throw WorkoutsError(.forbidden) }
+        guard PlanRules.removingDay(position, from: plan) != nil else { throw WorkoutsError(.validation, Self.planNeedsAWorkout) }
+        try await gateway.removeFromPlan(plan, position: position)
     }
 
     /// "Copiar para…" (RF-SAU-TREINO-016): só para destinos permitidos.
