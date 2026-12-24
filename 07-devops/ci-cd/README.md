@@ -32,7 +32,7 @@ flowchart LR
 | Gatilho | Workflow | O que roda |
 |---|---|---|
 | Pull request para `main` | `ci-<componente>.yml` | Job `changes` decide o que mudou; jobs de verificação do componente; job `resultado` (check obrigatório) |
-| Push em `main` (merge) | `ci-<componente>.yml` + `deploy-dev.yml` | Mesmas verificações; build único; deploy em `dev`; portão G2 |
+| Push em `main` (merge) | `deploy-dev.yml` + os `ci-<componente>.yml` que ele não chama | Mesmas verificações; build único; deploy em `dev`; portão G2. `ci-servicos`, `ci-api-agente`, `ci-mcp-backoffice`, `ci-web-app`, `ci-web-admin-app` e `ci-landing-page` rodam só dentro do `deploy-dev`, para não ocupar a fila de runners duas vezes no mesmo SHA (`DEC-1650`); por isso o filtro de caminhos do `deploy-dev` cobre os delas |
 | Manual, com o SHA aprovado em `dev` | `deploy-prod.yml` | Aprovação no Environment `prod`; deploy dos mesmos artefatos |
 | Agendado (`schedule` nos workflows existentes) | `ci-infra.yml`, `ci-api-agente.yml` | Drift e `cdk diff` de `prod` (semanal); avaliação do assistente em `dev` (semanal) |
 | Release mobile | — (local) | Build de loja assinado e envio à faixa interna/TestFlight a partir da máquina do desenvolvedor (seção 3.4) |

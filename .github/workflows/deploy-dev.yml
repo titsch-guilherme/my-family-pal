@@ -22,6 +22,18 @@ on:
       - codigo/apps/web-app/**
       - codigo/apps/web-admin-app/**
       - codigo/pnpm-lock.yaml
+      # The suites called below no longer run on their own on main (DEC-1650): every path that selects one in its
+      # `changes` job must be here too.
+      - codigo/package.json
+      - codigo/pnpm-workspace.yaml
+      - codigo/tsconfig.base.json
+      - codigo/.nvmrc
+      - 05-design/design-system/tokens/**
+      - 01-requisitos-funcionais/_artefatos/apresentacoes/**
+      - 01-requisitos-funcionais/_artefatos/catalogo-de-textos/**
+      - 01-requisitos-funcionais/_artefatos/dados-de-exemplo/**
+      - codigo/apps/app-android/core/designsystem/**/MfpColorTokens.kt
+      - codigo/apps/app-ios/Packages/Core/Sources/MFPDesignSystem/Tokens.swift
       - .github/workflows/deploy-dev.yml
       - .github/workflows/_cdk-deploy.yml
       - .github/workflows/ci-servicos.yml
