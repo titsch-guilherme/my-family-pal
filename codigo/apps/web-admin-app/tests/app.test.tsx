@@ -48,7 +48,7 @@ describe('app composition', () => {
     expect(await screen.findByText(/1200 alimentos/)).toBeTruthy();
     cleanup();
     await renderApp('/assistant-monitoring');
-    expect(await screen.findByText(/320 ações/)).toBeTruthy();
+    expect(await screen.findByText('USD 412,80')).toBeTruthy();
   });
 
   it('an anonymous visitor goes to login', async () => {

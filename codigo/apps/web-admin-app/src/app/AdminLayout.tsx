@@ -49,7 +49,7 @@ export function AdminLayout(props: { readonly modules?: readonly AdminModuleRegi
           {t.ops.narrowBody}
         </Banner>
         <SnackbarProvider>
-          <Outlet />
+          <Outlet context={operator} />
         </SnackbarProvider>
       </main>
     </div>

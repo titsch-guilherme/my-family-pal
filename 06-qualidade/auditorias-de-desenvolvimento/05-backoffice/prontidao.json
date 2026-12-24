@@ -1,19 +1,16 @@
 {
   "modulo": "05-backoffice",
-  "sha": "b77bcd8d",
-  "data": "2026-12-24T11:15:31",
+  "sha": "cb15e30c8",
+  "data": "2026-12-24T11:24:14",
   "pronto": false,
-  "bloqueios": 5,
+  "bloqueios": 3,
   "secoes": [
     {
       "chave": "requisitos",
       "titulo": "Requisitos aprovados e sem mudança depois",
-      "bloqueios": [
-        "8 RF(s) não prontos: RF-BKO-MCPMEM-003, RF-BKO-USOIA-001, RF-BKO-USOIA-002, RF-BKO-USOIA-004, RF-BKO-USOIA-005, RF-BKO-USOIA-006, RF-BKO-USOIA-007, RF-BKO-USOIA-008",
-        "5 item(ns) aprovados e alterados depois (nova rodada, ou `recarimbar` se a correção foi mecânica): RF-BKO-USOIA-006, ART-TEXTOS, ART-DADOS-EXEMPLO, backoffice/UsoDoAssistente, backoffice/03-calibrar-assistente"
-      ],
+      "bloqueios": [],
       "avisos": [],
-      "resumo": "54 de 62 RFs prontos"
+      "resumo": "62 de 62 RFs prontos"
     },
     {
       "chave": "prototipo",
