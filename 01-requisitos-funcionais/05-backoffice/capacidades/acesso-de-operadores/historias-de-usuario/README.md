@@ -187,7 +187,7 @@ Cenário: Convidar operador
 
 Cenário: Mudar papel
   Quando "Rafa" acrescenta o papel "Curador de catálogo" a "Bia"
-  Então o novo papel vale no próximo token de "Bia" (no máximo em 1 hora)
+  Então o novo papel vale na próxima requisição de "Bia", em todos os canais
 
 Cenário: Desativar operador
   Quando "Rafa" desativa "Bia" com um motivo

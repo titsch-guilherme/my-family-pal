@@ -1,6 +1,6 @@
 {
   "modulo": "05-backoffice",
-  "atualizado": "2026-12-24T01:35:51",
+  "atualizado": "2026-12-24T02:37:52",
   "itens": {
     "MOD:05-backoffice": {
       "tipo": "MOD",
@@ -4080,6 +4080,12 @@
         "em": "2026-12-24T01:35:31",
         "confirmado_por": "Guilherme, cartão da r11 na thread do backoffice, 2026-12-24 01:35 UTC"
       }
+    },
+    {
+      "rodada": "2026-12-24-r12",
+      "gerada_em": "2026-12-24T02:37:41",
+      "itens": 191,
+      "registrada_em": null
     }
   ],
   "auditorias": [

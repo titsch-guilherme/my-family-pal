@@ -41,31 +41,30 @@
       <div class="mfp-data-table__wrap"><table class="mfp-data-table">
         <thead><tr><th scope="col">Operador</th><th scope="col">Papel</th><th scope="col">Segundo fator</th><th scope="col">Último acesso</th><th scope="col">Situação</th><th scope="col"><span class="mfp-visually-hidden">Ações</span></th></tr></thead>
         <tbody>
-          <tr><td>Rafa<br><span class="mfp-data-table__muted">rafa@my-family-pal.com</span></td><td>Administrador da plataforma</td><td>Passkey + autenticador</td><td>agora</td><td><span class="mfp-badge mfp-badge--success">Ativo</span></td><td></td></tr>
-          <tr aria-selected="{{selBia}}"><td>Bia<br><span class="mfp-data-table__muted">bia@my-family-pal.com</span></td><td>{{papelBia}}</td><td>Passkey + autenticador</td><td>hoje, 11:14</td><td><span class="{{biaBadge}}">{{biaSit}}</span></td><td>
-            <div class="mfp-inline-confirm mfp-inline-confirm--end">
-              <button type="button" class="mfp-button mfp-button--text mfp-button--sm" aria-expanded="{{openPapel}}" onClick="{{toPapel}}">Mudar papel</button>
-              <sc-if value="{{s.mudarPapel}}"><section class="mfp-inline-confirm__panel" role="dialog" aria-label="Mudar o papel de Bia">
-                <p class="mfp-inline-confirm__title">Mudar o papel de Bia</p>
-                <div class="mfp-field"><label class="mfp-field__label">Papel</label><select class="mfp-field__input"><option>Suporte</option><option selected>Curador de catálogo</option><option>Leitura</option><option>Administrador da plataforma</option></select></div>
-                <p class="mfp-inline-confirm__body">Vale na próxima requisição, inclusive nas sessões abertas da API e do MCP.</p>
-                <div class="mfp-field"><label class="mfp-field__label">Motivo</label><input class="mfp-field__input" value="Mudou para o time de conteúdo"></div>
-                <p class="mfp-inline-confirm__passkey"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="15" r="4"></circle><path d="M10.8 12.2 20 3M17 6l3 3"></path></svg>Será pedida a sua passkey</p>
-                <div class="mfp-inline-confirm__actions"><button type="button" class="mfp-button mfp-button--text" onClick="{{toLista}}">Cancelar</button><button type="button" class="mfp-button mfp-button--primary" onClick="{{toMudou}}">Confirmar</button></div>
-              </section></sc-if>
-            </div>
-            <div class="mfp-inline-confirm mfp-inline-confirm--danger mfp-inline-confirm--end">
-              <button type="button" class="mfp-button mfp-button--text mfp-button--sm" aria-expanded="{{openDes}}" onClick="{{toDes}}">Desativar</button>
-              <sc-if value="{{s.desativar}}"><section class="mfp-inline-confirm__panel" role="dialog" aria-label="Desativar Bia?">
-                <p class="mfp-inline-confirm__title">Desativar Bia?</p>
-                <p class="mfp-inline-confirm__body">As sessões de Bia no painel, na API e no MCP terminam agora. O histórico dela na trilha continua.</p>
-                <div class="mfp-field"><label class="mfp-field__label">Motivo</label><input class="mfp-field__input" value="Saiu da empresa"></div>
-                <p class="mfp-inline-confirm__passkey"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="15" r="4"></circle><path d="M10.8 12.2 20 3M17 6l3 3"></path></svg>Será pedida a sua passkey</p>
-                <div class="mfp-inline-confirm__actions"><button type="button" class="mfp-button mfp-button--text" onClick="{{toLista}}">Cancelar</button><button type="button" class="mfp-button mfp-button--danger" onClick="{{toDesativado}}">Desativar</button></div>
-              </section></sc-if>
+          <tr><td>Rafa<br><span class="mfp-data-table__muted">rafa@my-family-pal.com</span></td><td>Administrador da plataforma</td><td>Passkey + autenticador</td><td>agora</td><td><span class="mfp-badge mfp-badge--success">Ativo</span></td><td>
+            <div style="display:flex;justify-content:flex-end;white-space:nowrap">
+              <button type="button" class="mfp-button mfp-button--text mfp-button--sm" onClick="{{toPapel}}">Mudar papel</button>
+              <button type="button" class="mfp-button mfp-button--text mfp-button--sm" onClick="{{toRed}}">Redefinir métodos</button>
+              <button type="button" class="mfp-button mfp-button--text mfp-button--sm" onClick="{{toDes}}">Desativar</button>
             </div></td></tr>
-          <tr><td>Caio<br><span class="mfp-data-table__muted">caio@my-family-pal.com</span></td><td>Curador de catálogo</td><td>Passkey + autenticador</td><td>hoje, 10:31</td><td><span class="mfp-badge mfp-badge--success">Ativo</span></td><td></td></tr>
-          <tr><td>Dani<br><span class="mfp-data-table__muted">dani@my-family-pal.com</span></td><td>Leitura</td><td>Pendente</td><td>—</td><td><span class="mfp-badge mfp-badge--warning">Convite enviado</span></td><td></td></tr>
+          <tr aria-selected="{{selBia}}"><td>Bia<br><span class="mfp-data-table__muted">bia@my-family-pal.com</span></td><td>{{papelBia}}</td><td>{{fatorBia}}</td><td>hoje, 11:14</td><td><span class="{{biaBadge}}">{{biaSit}}</span></td><td>
+            <div style="display:flex;justify-content:flex-end;white-space:nowrap">
+              <button type="button" class="mfp-button mfp-button--text mfp-button--sm" onClick="{{toPapel}}">Mudar papel</button>
+              <button type="button" class="mfp-button mfp-button--text mfp-button--sm" onClick="{{toRed}}">Redefinir métodos</button>
+              <button type="button" class="mfp-button mfp-button--text mfp-button--sm" onClick="{{toDes}}">Desativar</button>
+            </div></td></tr>
+          <tr><td>Caio<br><span class="mfp-data-table__muted">caio@my-family-pal.com</span></td><td>Curador de catálogo</td><td>Passkey + autenticador</td><td>hoje, 10:31</td><td><span class="mfp-badge mfp-badge--success">Ativo</span></td><td>
+            <div style="display:flex;justify-content:flex-end;white-space:nowrap">
+              <button type="button" class="mfp-button mfp-button--text mfp-button--sm" onClick="{{toPapel}}">Mudar papel</button>
+              <button type="button" class="mfp-button mfp-button--text mfp-button--sm" onClick="{{toRed}}">Redefinir métodos</button>
+              <button type="button" class="mfp-button mfp-button--text mfp-button--sm" onClick="{{toDes}}">Desativar</button>
+            </div></td></tr>
+          <tr><td>Dani<br><span class="mfp-data-table__muted">dani@my-family-pal.com</span></td><td>Leitura</td><td>Pendente</td><td>—</td><td><span class="mfp-badge mfp-badge--warning">Convite enviado</span></td><td>
+            <div style="display:flex;justify-content:flex-end;white-space:nowrap">
+              <button type="button" class="mfp-button mfp-button--text mfp-button--sm" onClick="{{toPapel}}">Mudar papel</button>
+              <button type="button" class="mfp-button mfp-button--text mfp-button--sm" onClick="{{toRed}}">Redefinir métodos</button>
+              <button type="button" class="mfp-button mfp-button--text mfp-button--sm" onClick="{{toDes}}">Desativar</button>
+            </div></td></tr>
         </tbody></table></div>
       <section class="mfp-card" style="max-width:820px"><h2 class="mfp-card__title">O que cada papel pode fazer</h2>
         <div class="mfp-data-table__wrap" style="margin-top:8px"><table class="mfp-data-table mfp-data-table--compact"><thead><tr><th scope="col">Papel</th><th scope="col">Pode</th></tr></thead><tbody>
@@ -92,11 +91,58 @@
     <div class="bko-overlay"><div class="mfp-scrim"></div>
       <section class="mfp-dialog" role="dialog" aria-modal="true" aria-labelledby="cv-t">
         <h2 class="mfp-dialog__title" id="cv-t">Convidar operador</h2>
+        <div class="mfp-field"><label class="mfp-field__label" for="cv-n">Nome</label><input class="mfp-field__input" id="cv-n" value="Dani"></div>
         <div class="mfp-field"><label class="mfp-field__label" for="cv-e">E-mail de trabalho</label><input class="mfp-field__input" id="cv-e" value="dani@my-family-pal.com"><p class="mfp-field__help">Só endereços do domínio da empresa</p></div>
-        <div class="mfp-field"><label class="mfp-field__label" for="cv-p">Papel</label><select class="mfp-field__input" id="cv-p"><option>Leitura</option><option>Suporte</option><option>Curador de catálogo</option><option>Administrador da plataforma</option></select></div>
+        <fieldset class="mfp-field" style="border:0;margin:0;padding:0"><legend class="mfp-field__label" style="padding:0">Papéis</legend><div style="display:grid;grid-template-columns:auto 1fr;column-gap:32px">
+          <label class="mfp-checkbox"><input class="mfp-checkbox__input" type="checkbox"><span class="mfp-checkbox__box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span class="mfp-checkbox__text"><span class="mfp-checkbox__label">Administrador da plataforma</span></span></label>
+          <label class="mfp-checkbox"><input class="mfp-checkbox__input" type="checkbox"><span class="mfp-checkbox__box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span class="mfp-checkbox__text"><span class="mfp-checkbox__label">Suporte</span></span></label>
+          <label class="mfp-checkbox"><input class="mfp-checkbox__input" type="checkbox"><span class="mfp-checkbox__box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span class="mfp-checkbox__text"><span class="mfp-checkbox__label">Curador de catálogo</span></span></label>
+          <label class="mfp-checkbox"><input class="mfp-checkbox__input" type="checkbox" checked><span class="mfp-checkbox__box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span class="mfp-checkbox__text"><span class="mfp-checkbox__label">Leitura</span></span></label>
+        </div></fieldset>
+        <div class="mfp-field"><label class="mfp-field__label" for="cv-c">Tipo de motivo</label><select class="mfp-field__input" id="cv-c"><option>Outro</option><option>Atendimento</option><option>Privacidade</option><option>Abuso</option><option>Correção de dados</option></select></div>
+        <div class="mfp-field"><label class="mfp-field__label" for="cv-m">Motivo</label><input class="mfp-field__input" id="cv-m" value="Entrou no time"></div>
         <p class="mfp-dialog__body">O convite vale 72 horas. No primeiro acesso, a pessoa cria a passkey e o autenticador de reserva.</p>
         <p class="mfp-inline-confirm__passkey"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="15" r="4"></circle><path d="M10.8 12.2 20 3M17 6l3 3"></path></svg>Será pedida a sua passkey</p>
-        <div class="mfp-dialog__actions"><button type="button" class="mfp-button mfp-button--text" onClick="{{toLista}}">Cancelar</button><button type="button" class="mfp-button mfp-button--primary" onClick="{{toLista}}">Enviar convite</button></div>
+        <div class="mfp-dialog__actions"><button type="button" class="mfp-button mfp-button--text" onClick="{{toLista}}">Cancelar</button><button type="button" class="mfp-button mfp-button--primary" onClick="{{toConvidado}}">Enviar convite</button></div>
+      </section></div>
+  </sc-if>
+  <sc-if value="{{s.mudarPapel}}">
+    <div class="bko-overlay"><div class="mfp-scrim"></div>
+      <section class="mfp-dialog" role="dialog" aria-modal="true" aria-labelledby="mudarPapel-t">
+        <h2 class="mfp-dialog__title" id="mudarPapel-t">Mudar o papel de Bia</h2>
+        <fieldset class="mfp-field" style="border:0;margin:0;padding:0"><legend class="mfp-field__label" style="padding:0">Papéis</legend><div style="display:grid;grid-template-columns:auto 1fr;column-gap:32px">
+          <label class="mfp-checkbox"><input class="mfp-checkbox__input" type="checkbox"><span class="mfp-checkbox__box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span class="mfp-checkbox__text"><span class="mfp-checkbox__label">Administrador da plataforma</span></span></label>
+          <label class="mfp-checkbox"><input class="mfp-checkbox__input" type="checkbox" checked><span class="mfp-checkbox__box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span class="mfp-checkbox__text"><span class="mfp-checkbox__label">Suporte</span></span></label>
+          <label class="mfp-checkbox"><input class="mfp-checkbox__input" type="checkbox" checked><span class="mfp-checkbox__box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span class="mfp-checkbox__text"><span class="mfp-checkbox__label">Curador de catálogo</span></span></label>
+          <label class="mfp-checkbox"><input class="mfp-checkbox__input" type="checkbox"><span class="mfp-checkbox__box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span class="mfp-checkbox__text"><span class="mfp-checkbox__label">Leitura</span></span></label>
+        </div></fieldset>
+        <p class="mfp-dialog__body">Vale na próxima requisição, inclusive nas sessões abertas da API e do MCP.</p>
+        <div class="mfp-field"><label class="mfp-field__label" for="mp-c">Tipo de motivo</label><select class="mfp-field__input" id="mp-c"><option>Outro</option><option>Atendimento</option><option>Privacidade</option><option>Abuso</option><option>Correção de dados</option></select></div>
+        <div class="mfp-field"><label class="mfp-field__label" for="mp-m">Motivo</label><input class="mfp-field__input" id="mp-m" value="Passa a ajudar o time de conteúdo"></div>
+        <p class="mfp-inline-confirm__passkey"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="15" r="4"></circle><path d="M10.8 12.2 20 3M17 6l3 3"></path></svg>Será pedida a sua passkey</p>
+        <div class="mfp-dialog__actions"><button type="button" class="mfp-button mfp-button--text" onClick="{{toLista}}">Cancelar</button><button type="button" class="mfp-button mfp-button--primary" onClick="{{toMudou}}">Confirmar</button></div>
+      </section></div>
+  </sc-if>
+  <sc-if value="{{s.redefinir}}">
+    <div class="bko-overlay"><div class="mfp-scrim"></div>
+      <section class="mfp-dialog" role="dialog" aria-modal="true" aria-labelledby="redefinir-t">
+        <h2 class="mfp-dialog__title" id="redefinir-t">Redefinir os métodos de Bia?</h2>
+        <p class="mfp-dialog__body">Use quando a pessoa perdeu a passkey e o autenticador. Os dois deixam de valer, as sessões terminam e Bia recebe um convite novo, de 72 horas.</p>
+        <div class="mfp-field"><label class="mfp-field__label" for="rm-c">Tipo de motivo</label><select class="mfp-field__input" id="rm-c"><option>Outro</option><option>Atendimento</option><option>Privacidade</option><option>Abuso</option><option>Correção de dados</option></select></div>
+        <div class="mfp-field"><label class="mfp-field__label" for="rm-m">Motivo</label><input class="mfp-field__input" id="rm-m" value="Perdeu o celular e o computador"></div>
+        <p class="mfp-inline-confirm__passkey"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="15" r="4"></circle><path d="M10.8 12.2 20 3M17 6l3 3"></path></svg>Será pedida a sua passkey</p>
+        <div class="mfp-dialog__actions"><button type="button" class="mfp-button mfp-button--text" onClick="{{toLista}}">Cancelar</button><button type="button" class="mfp-button mfp-button--danger" onClick="{{toRedefinido}}">Redefinir</button></div>
+      </section></div>
+  </sc-if>
+  <sc-if value="{{s.desativar}}">
+    <div class="bko-overlay"><div class="mfp-scrim"></div>
+      <section class="mfp-dialog" role="dialog" aria-modal="true" aria-labelledby="desativar-t">
+        <h2 class="mfp-dialog__title" id="desativar-t">Desativar Bia?</h2>
+        <p class="mfp-dialog__body">As sessões de Bia no painel, na API e no MCP terminam agora. O histórico na trilha continua.</p>
+        <div class="mfp-field"><label class="mfp-field__label" for="de-c">Tipo de motivo</label><select class="mfp-field__input" id="de-c"><option>Outro</option><option>Atendimento</option><option>Privacidade</option><option>Abuso</option><option>Correção de dados</option></select></div>
+        <div class="mfp-field"><label class="mfp-field__label" for="de-m">Motivo</label><input class="mfp-field__input" id="de-m" value="Saiu da empresa"></div>
+        <p class="mfp-inline-confirm__passkey"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="15" r="4"></circle><path d="M10.8 12.2 20 3M17 6l3 3"></path></svg>Será pedida a sua passkey</p>
+        <div class="mfp-dialog__actions"><button type="button" class="mfp-button mfp-button--text" onClick="{{toLista}}">Cancelar</button><button type="button" class="mfp-button mfp-button--danger" onClick="{{toDesativado}}">Desativar</button></div>
       </section></div>
   </sc-if>
   <sc-if value="{{snack}}"><div class="bko-snack"><div class="mfp-snackbar" role="status"><svg class="mfp-snackbar__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg><span class="mfp-snackbar__text">{{snack}}</span></div></div></sc-if>
@@ -133,7 +179,7 @@ class Component extends DCLogic {
     const st = this.state || {};
     const B = window.mfpBko;
     const theme = st.theme || q.get('theme') || 'system';
-    const STATES = [["lista", "Operadores"], ["convidar", "Convidar operador"], ["mudarPapel", "Mudar papel: confirmação"], ["papelMudado", "Papel mudado"], ["desativar", "Desativar: confirmação"], ["desativado", "Operador desativado"], ["clientes", "Clientes MCP e API"]];
+    const STATES = [["lista", "Operadores"], ["convidar", "Convidar operador"], ["convidado", "Convite enviado"], ["mudarPapel", "Mudar papel: confirmação"], ["papelMudado", "Papel mudado"], ["desativar", "Desativar: confirmação"], ["desativado", "Operador desativado"], ["redefinir", "Redefinir métodos: confirmação"], ["redefinido", "Métodos redefinidos"], ["clientes", "Clientes MCP e API"]];
     const state = st.state || q.get('state') || STATES[0][0];
     const s = {}; STATES.forEach(([id]) => { s[id] = id === state; });
     const papel = 'admin';
@@ -141,11 +187,10 @@ class Component extends DCLogic {
     const go = (id) => () => this.setState({ state: id });
     const v = { nav: B.nav('operadores', 'admin'), op: B.op('admin'),
       showOps: !s.clientes, tOp: String(!s.clientes), tCli: String(!!s.clientes),
-      papelBia: s.papelMudado ? 'Curador de catálogo' : 'Suporte', selBia: String(s.mudarPapel || s.desativar || s.papelMudado || s.desativado),
-      biaBadge: s.desativado ? 'mfp-badge' : 'mfp-badge mfp-badge--success', biaSit: s.desativado ? 'Desativado' : 'Ativo',
-      openPapel: String(!!s.mudarPapel), openDes: String(!!s.desativar),
-      snack: s.papelMudado ? 'Novo papel de Bia: Curador de catálogo.' : (s.desativado ? 'O acesso de Bia foi desativado e as sessões terminaram.' : ''),
-      toConvidar: go('convidar'), toLista: go('lista'), toClientes: go('clientes'), toPapel: go('mudarPapel'), toMudou: go('papelMudado'), toDes: go('desativar'), toDesativado: go('desativado') };
+      papelBia: s.papelMudado ? 'Suporte, Curador de catálogo' : 'Suporte', selBia: String(s.mudarPapel || s.desativar || s.papelMudado || s.desativado || s.redefinir || s.redefinido), fatorBia: s.redefinido ? 'Pendente' : 'Passkey + autenticador',
+      biaBadge: s.desativado ? 'mfp-badge' : (s.redefinido ? 'mfp-badge mfp-badge--warning' : 'mfp-badge mfp-badge--success'), biaSit: s.desativado ? 'Desativado' : (s.redefinido ? 'Convite enviado' : 'Ativo'),
+      snack: ({ convidado: 'Convite enviado para dani@my-family-pal.com.', papelMudado: 'Papéis de Bia: Suporte, Curador de catálogo.', desativado: 'O acesso de Bia foi desativado e as sessões terminaram.', redefinido: 'Os métodos de Bia foram redefinidos. O convite novo vale 72 horas.' })[state] || '',
+      toConvidar: go('convidar'), toLista: go('lista'), toClientes: go('clientes'), toPapel: go('mudarPapel'), toMudou: go('papelMudado'), toDes: go('desativar'), toDesativado: go('desativado'), toConvidado: go('convidado'), toRed: go('redefinir'), toRedefinido: go('redefinido') };
     return Object.assign({
       theme, themes: B.themes(this, theme), sizes: B.sizes(), nav: B.nav('operadores', papel), op: B.op(papel),
       state, s, states: STATES.map(([id, label]) => ({ id, label })), onState: (e) => this.setState({ state: e.target.value }),

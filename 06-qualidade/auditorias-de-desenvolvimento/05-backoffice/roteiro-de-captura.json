@@ -1436,6 +1436,26 @@
       }
     },
     {
+      "id": "bko-operadores-convidado",
+      "tela": "Operadores",
+      "estado": "convidado",
+      "rfs": [
+        "RF-BKO-ACESSO-006"
+      ],
+      "criterios": [],
+      "descricao": "Convite enviado",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "operators?state=convidado",
+        "tamanhos": [
+          "expanded",
+          "large"
+        ]
+      }
+    },
+    {
       "id": "bko-operadores-mudar-papel",
       "tela": "Operadores",
       "estado": "mudarPapel",
@@ -1513,6 +1533,48 @@
       ],
       "web": {
         "rota": "operators?state=desativado",
+        "tamanhos": [
+          "expanded",
+          "large"
+        ]
+      }
+    },
+    {
+      "id": "bko-operadores-redefinir",
+      "tela": "Operadores",
+      "estado": "redefinir",
+      "rfs": [
+        "RF-BKO-ACESSO-008"
+      ],
+      "criterios": [
+        "RF-BKO-ACESSO-008:C02"
+      ],
+      "descricao": "Redefinir métodos: confirmação",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "operators?state=redefinir",
+        "tamanhos": [
+          "expanded",
+          "large"
+        ]
+      }
+    },
+    {
+      "id": "bko-operadores-redefinido",
+      "tela": "Operadores",
+      "estado": "redefinido",
+      "rfs": [
+        "RF-BKO-ACESSO-008"
+      ],
+      "criterios": [],
+      "descricao": "Métodos redefinidos",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "operators?state=redefinido",
         "tamanhos": [
           "expanded",
           "large"

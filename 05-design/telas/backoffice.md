@@ -3,7 +3,7 @@ id: TELAS-BKO
 status: aprovado
 deriva_de: [01-requisitos-funcionais/05-backoffice, 05-design/design-system, 05-design/design-system/componentes, 03-arquitetura/01-sistema/02-decisoes-adr/0060-identidade-dos-operadores-sso-passkey-e-mfa, 03-arquitetura/01-sistema/02-decisoes-adr/0061-api-de-gestao-contrato-unico-espelho-administrativo-e-lotes]
 afeta: [web-admin-app]
-atualizado: 2026-12-22
+atualizado: 2026-12-24
 ---
 
 # Telas do backoffice v1
@@ -43,7 +43,7 @@ Abra `http://localhost:8000/telas/3-aprovado/backoffice/Busca/Busca.dc.html`. Pa
 | 6 | [Lotes](3-aprovado/backoffice/Lotes/README.md) | Envio de arquivo, prévia com erros, aplicação, acompanhamento e desfazer | 8 | RF-BKO-CATBASE-002 a -004, -007, -008 |
 | 7 | [UsoDoAssistente](3-aprovado/backoffice/UsoDoAssistente/README.md) | Custo do mês, teto padrão, limites por pedido, exceções por família, histórico, membros com acesso ao MCP, pausas, alertas e confirmações por ferramenta | 13 | RF-BKO-USOIA-001, -002, -004 a -008; RF-BKO-MCPMEM-003 |
 | 8 | [Trilha](3-aprovado/backoffice/Trilha/README.md) | Trilha de auditoria com filtros, detalhe e exportação | 3 | RF-BKO-AUDIT-001 a -003 |
-| 9 | [Operadores](3-aprovado/backoffice/Operadores/README.md) | Equipe, papéis, convite, desativação e clientes MCP e API | 7 | RF-BKO-ACESSO-006, -007; RF-BKO-MCP-007 |
+| 9 | [Operadores](3-aprovado/backoffice/Operadores/README.md) | Equipe, papéis, convite, desativação, redefinição dos métodos e clientes MCP e API | 10 | RF-BKO-ACESSO-006 a -008; RF-BKO-MCP-007 |
 
 Os outros 15 RFs (API-001 a -009, MCP-002 a -006 e -008) não têm tela: são a API de gestão e as ferramentas do MCP, que fazem o mesmo que as telas acima por outro canal. Na matriz de rastreabilidade eles aparecem como `sem tela (API e MCP)`.
 
