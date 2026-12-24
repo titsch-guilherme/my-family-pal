@@ -46,6 +46,9 @@ export const PT_BR = {
   },
   menu: {
     day: 'Dia',
+    rangeSameMonth: (start: string, end: string, month: string) => `${start} a ${end} de ${month}`,
+    rangeTwoMonths: (start: string, startMonth: string, end: string, endMonth: string) => `${start} de ${startMonth} a ${end} de ${endMonth}`,
+    dayGroup: (when: string, day: string) => `${when}, ${day}`,
   },
   workouts: {
     swap: 'Trocar',
@@ -549,6 +552,9 @@ export const EN_US: Texts = {
   },
   menu: {
     day: 'Day',
+    rangeSameMonth: (start: string, end: string, month: string) => `${month} ${start} to ${end}`,
+    rangeTwoMonths: (start: string, startMonth: string, end: string, endMonth: string) => `${startMonth} ${start} to ${endMonth} ${end}`,
+    dayGroup: (when: string, day: string) => `${when}, ${day}`,
   },
   workouts: {
     swap: 'Swap',

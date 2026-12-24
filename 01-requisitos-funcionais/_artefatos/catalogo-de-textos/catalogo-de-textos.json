@@ -13992,7 +13992,8 @@
         "android:recipes",
         "ios:recipes",
         "android:home",
-        "ios:home"
+        "ios:home",
+        "web:tasks"
       ],
       "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
     },
@@ -14013,7 +14014,8 @@
         "android:recipes",
         "ios:recipes",
         "android:home",
-        "ios:home"
+        "ios:home",
+        "web:tasks"
       ],
       "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
     },
@@ -14064,7 +14066,8 @@
       "destinos": [
         "android:menu",
         "ios:menu",
-        "web:menu"
+        "web:menu",
+        "web:tasks"
       ],
       "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
     },
