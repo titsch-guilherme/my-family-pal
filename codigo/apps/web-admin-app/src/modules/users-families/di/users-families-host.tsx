@@ -1,15 +1,15 @@
 // What the app tells the module: a module knows neither the app nor the other modules (R1), so the app fills this in.
 import { createContext, useContext, useState, type ReactNode } from 'react';
-import { createReasonBook, type ReasonBook, type ReasonKind } from '../domain/reason.ts';
+import { createReasonBook, type Reason, type ReasonBook } from '../domain/reason.ts';
 import { createRevealBook, type RevealBook } from '../domain/reveal.ts';
 
 /** The family whose record is open, for a card another module puts there. */
 export interface OpenFamily {
   readonly familyId: string;
-  readonly familyName: string;
-  /** Why the record was opened, as the management API takes it. */
-  readonly reason: { readonly category: ReasonKind; readonly text: string };
-  readonly members: readonly { readonly memberId: string; readonly displayName: string; readonly userId: string | null; readonly kind: 'adult' | 'dependent' }[];
+  readonly name: string;
+  /** Why the record was opened. */
+  readonly reason: Reason;
+  readonly members: readonly { readonly memberId: string; readonly name: string; readonly userId: string | null; readonly dependent: boolean }[];
 }
 
 export interface UsersFamiliesHost {
