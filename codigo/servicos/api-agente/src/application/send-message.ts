@@ -10,7 +10,7 @@ import { localDate } from '../domain/local-date.ts';
 import { requestText, type MessageRequest } from '../domain/message-request.ts';
 import { NOTICES, refusalNotice, type NoticePart } from '../domain/notices.ts';
 import type { Emit } from '../domain/stream-event.ts';
-import { HISTORY_FOR_MODEL, transcriptOf, type Asked } from '../domain/transcript.ts';
+import { EARLIER_FOR_MODEL, HISTORY_FOR_MODEL, transcriptOf, type Asked } from '../domain/transcript.ts';
 import type { ActionLog } from '../ports/action-log.ts';
 import type { AvailabilityReader } from '../ports/availability-reader.ts';
 import type { Caller } from '../ports/caller.ts';
@@ -178,7 +178,7 @@ export const sendMessageHandler = (deps: SendMessageDeps) => {
       let result: TurnResult | undefined;
       try {
         // The person's message and the answer being written are already there.
-        const found = await conversations.find(userId, conversationId, HISTORY_FOR_MODEL + 1);
+        const found = await conversations.find(userId, conversationId, HISTORY_FOR_MODEL + EARLIER_FOR_MODEL + 1);
         const history = (found ? currentCards(found, startedAt) : []).filter((each) => each.messageId !== messageId);
         result = await runTurn(
           { model: assistant.model, limits, emit, log, records: { newId: () => newId(clock.now().getTime()), now: () => clock.now(), write: recorderFor(deps)({ caller, member, conversationId }) } },

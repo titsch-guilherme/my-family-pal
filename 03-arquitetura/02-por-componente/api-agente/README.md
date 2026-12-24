@@ -3,7 +3,7 @@ id: ARQ-COMP-API-AGENTE
 status: proposto
 deriva_de: [AGENTS.md, 01-requisitos-funcionais/04-assistente-ia, 02-requisitos-nao-funcionais/02-por-componente/api-agente/seguranca-do-agente, 03-arquitetura/01-sistema/09-modulos-e-camadas, ADR-0007, ADR-0016, ADR-0017, ADR-0024, ADR-0033, ADR-0072, DEC-1001]
 afeta: [api-agente]
-atualizado: 2026-12-23
+atualizado: 2026-12-24
 ---
 
 # Arquitetura — `api-agente`
@@ -98,7 +98,11 @@ Modelo, limites e cotas são configuração: [variáveis do serviço](../../../c
 
 **Aviso de emergência** (`RN-IA-LIMITES-017`): vem de uma lista de expressões em português e inglês (`domain/emergency.ts`), nunca do modelo, e aparece mesmo quando o pedido é recusado ou falha.
 
-Nesta versão as ações são as da família e excluir alimento, receita ou treino. Ainda não entram: as outras ações, "Desfazer" (nenhum registro simples pode ser feito ainda), foto, resposta por opções, modo treino, cartões de consulta e o resumo do que passa das 20 últimas mensagens.
+**Conversa longa** (`RNF-AGENTE-CUSTOS-002`): as últimas 20 mensagens vão inteiras para o modelo. Das 60 anteriores vai um resumo de até 2.500 caracteres, montado pelo serviço sem chamar o modelo: o que a pessoa pediu, cortado em 160 caracteres, e o que foi feito, pelo título dos cartões. O que o filtro de conteúdo recusou fica fora, e se não couber tudo saem os pedidos mais antigos.
+
+**Falta de permissão** (`RF-IA-CONVERSA-007`): quando os dados do cartão já mostram que o serviço recusaria a ação (remover outro adulto sem ser administrador, mudar o nome de outro adulto), a pessoa é avisada na hora, sem cartão. Quem decide continua sendo o serviço.
+
+Ainda não entram: foto, modo treino e cartões de consulta.
 
 ## Autenticação e autorização
 

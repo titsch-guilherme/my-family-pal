@@ -2,6 +2,10 @@ import type { Message, MessagePart } from './conversation.ts';
 
 /** Messages of the conversation sent to the model (RNF-AGENTE-CUSTOS-002). */
 export const HISTORY_FOR_MODEL = 20;
+/** Messages before those, of which only a digest goes: a longer conversation is not worth its cost. */
+export const EARLIER_FOR_MODEL = 60;
+const DIGEST_CHARACTERS = 2_500;
+const DIGEST_LINE_CHARACTERS = 160;
 
 export interface TranscriptEntry {
   readonly role: 'user' | 'assistant';
@@ -51,8 +55,34 @@ const textOf = (message: Message, asked: Asked | undefined): string =>
     .join('\n')
     .trim();
 
+const cutTo = (text: string, length: number): string => {
+  const characters = [...text.replace(/\s+/g, ' ').trim()];
+  return characters.length > length ? `${characters.slice(0, length - 1).join('')}…` : characters.join('');
+};
+
+const digestLines = (message: Message): readonly object[] => {
+  if (message.role === 'user') {
+    const text = message.filtered ? '' : cutTo(textOf(message, undefined), DIGEST_LINE_CHARACTERS);
+    return text ? [{ asked: text }] : [];
+  }
+  return message.parts.flatMap((part) =>
+    part.type === 'result_card' && (part.undo as { state: string } | undefined)?.state !== 'done' ? [{ done: cutTo([part.title, part.meta].filter(Boolean).join(': '), DIGEST_LINE_CHARACTERS) }] : [],
+  );
+};
+
 /**
- * Only text and what became of the cards, starting with the person and with the roles taking turns: an answer that failed leaves two in a row.
+ * What came before the messages that go whole: what was asked and what was done, without another call to the model (RNF-AGENTE-CUSTOS-002).
+ * When it does not fit, the oldest go first.
+ */
+const digestOf = (messages: readonly Message[]): string | undefined => {
+  const lines = messages.flatMap(digestLines);
+  let size = 0;
+  const from = lines.findLastIndex((line) => (size += JSON.stringify(line).length + 1) > DIGEST_CHARACTERS) + 1;
+  return from < lines.length ? `[earlier ${JSON.stringify(lines.slice(from))}]` : undefined;
+};
+
+/**
+ * Only text and what became of the cards, after a digest of what is older, starting with the person and with the roles taking turns: an answer that failed leaves two in a row.
  * What the content filter refused stays out: only the request of now goes through it, so it would get in with the next one.
  */
 export const transcriptOf = (messages: readonly Message[], asked?: Asked): TranscriptEntry[] => {
@@ -66,5 +96,7 @@ export const transcriptOf = (messages: readonly Message[], asked?: Asked): Trans
     if (last?.role === message.role) entries[entries.length - 1] = { role: last.role, text: `${last.text}\n\n${text}` };
     else entries.push({ role: message.role, text });
   }
-  return entries;
+  const [first, ...rest] = entries;
+  const digest = digestOf(messages.slice(0, -HISTORY_FOR_MODEL));
+  return first && digest ? [{ role: first.role, text: `${digest}\n\n${first.text}` }, ...rest] : entries;
 };
