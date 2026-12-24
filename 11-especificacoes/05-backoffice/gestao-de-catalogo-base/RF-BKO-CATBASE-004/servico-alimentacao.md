@@ -1,6 +1,6 @@
 ---
 id: ESP-RF-BKO-CATBASE-004-servico-alimentacao
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-BKO-CATBASE-004
@@ -8,7 +8,7 @@ componente: servico-alimentacao
 deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/gestao-de-catalogo-base/historias-de-usuario, 10-revisoes-de-requisitos/05-backoffice]
 afeta: [servico-alimentacao]
 base: a9ace8aff5e79159
-atualizado: 2026-12-23
+atualizado: 2026-12-24
 ---
 
 # RF-BKO-CATBASE-004 · servico-alimentacao — Desativar, reativar e verificar itens em lote
@@ -105,3 +105,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-23 | criada | gerada a partir do RF aprovado |
+| 2026-12-24 | status a fazer → em implementação |  |
