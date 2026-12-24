@@ -88,6 +88,18 @@ Uma vez por conta e por modelo, antes de tirar o assistente da lista de módulos
 3. Se `agreementAvailability.status` não for `AVAILABLE`, fazer a primeira chamada, que inicia a assinatura: `aws bedrock-runtime converse --model-id us.anthropic.claude-haiku-5-5 --messages '[{"role":"user","content":[{"text":"oi"}]}]' --region us-east-1 --profile mfp-dev`. A assinatura pode levar até 15 minutos; enquanto isso, a resposta é `AccessDeniedException`.
 4. **Passa** quando o passo 3 devolver um texto. Depois, mandar uma mensagem ao assistente em dev e ver o painel `mfp-dev-assistente` no CloudWatch.
 
+### 3.4 Ligar, trocar o token ou desligar os runners próprios
+
+O que são e por que existem: [`ci-cd` §5.2](../ci-cd/README.md#52-runners-próprios-na-conta-de-dev-dec-1652).
+
+1. **Token:** o responsável cria no GitHub um *fine-grained token* só do repositório `my-family-pal`, com **Administration: Read and write** (registra a máquina) e **Actions: Read** (lê a fila), e o guarda no segredo `mfp/dev/ci-runners/github-token` do Secrets Manager, na conta `mfp-dev`. O token não passa por chat, PR nem log. Ele vence: a troca é um valor novo no mesmo segredo, sem deploy.
+2. **PRs de fork:** em Settings → Actions → General, pedir aprovação para todo colaborador externo (`all_external_contributors`).
+3. **Ligar:** `gh variable set MFP_ANDROID_RUNNER --body mfp-ci`. Vale para os jobs que ainda não começaram a esperar um runner.
+4. **Passa** quando um `verify` do `ci-app-android` mostrar um runner `mfp-dev-ci-runner-*` e a máquina sumir do EC2 depois dele.
+5. **Desligar:** `gh variable delete MFP_ANDROID_RUNNER`. Um job que já esperava o rótulo `mfp-ci` precisa ser cancelado e rodado de novo.
+
+Job parado com a variável ligada: ver o log `/aws/lambda/mfp-dev-ci-runner-launcher`. `401` é token vencido. O que acontece dentro da máquina aparece na saída do console da instância, no EC2.
+
 ## 4. Backups e recuperação
 
 - DynamoDB: PITR nas tabelas de `prod` (35 dias); backups sob demanda antes de migrações.
