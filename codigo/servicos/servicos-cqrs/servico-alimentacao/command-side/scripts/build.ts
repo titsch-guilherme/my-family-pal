@@ -1,11 +1,11 @@
 // Empacotamento Lambda: bundle ESM único, Node 26, arm64 (ADR-0006/0033).
 // Uso: `pnpm build` -> dist/lambda/index.mjs (+ sourcemap). Zip e publicação ficam no IaC/CI.
-import { copyFileSync } from 'node:fs';
+import { copyFileSync, mkdirSync } from 'node:fs';
 import { build } from 'esbuild';
-import { ARTIFACT_FILE, MANIFEST_FILE } from '../src/main/base-catalog-load.ts';
+import { ARTIFACT_FILE, MANIFEST_FILE, RECIPES_FILE } from '../src/main/base-catalog-load.ts';
 import { assertNoLocalCode } from '../../../scripts/lambda-guard.ts';
 
-// `lambda`: the command API. `base-catalog-load`: the load applied at deploy (ADR-0074), with the artifact next to it.
+// `lambda`: the command API. `base-catalog-load`: the loads applied at deploy (ADR-0074), with the artifacts next to it.
 const functions = { lambda: 'src/main/lambda.ts', 'base-catalog-load': 'src/main/base-catalog-load-lambda.ts' } as const;
 
 for (const [name, entry] of Object.entries(functions)) {
@@ -37,3 +37,7 @@ for (const [name, entry] of Object.entries(functions)) {
 
 const artifactDir = new URL('../../../../../ferramentas-de-carga/alimentos/artefato/', import.meta.url);
 for (const file of [ARTIFACT_FILE, MANIFEST_FILE]) copyFileSync(new URL(file, artifactDir), `dist/base-catalog-load/${file}`);
+
+const recipesDir = new URL('../../../../../ferramentas-de-carga/receitas/artefato/', import.meta.url);
+mkdirSync('dist/base-catalog-load/receitas', { recursive: true });
+for (const file of [RECIPES_FILE, MANIFEST_FILE]) copyFileSync(new URL(file, recipesDir), `dist/base-catalog-load/receitas/${file}`);

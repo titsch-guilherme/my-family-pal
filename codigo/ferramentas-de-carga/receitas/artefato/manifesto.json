@@ -1,0 +1,28 @@
+{
+  "catalogo": "catalogo-base-de-receitas",
+  "servico": "servico-alimentacao",
+  "particao": "CATALOG#recipes-base",
+  "versao": "2026-12-24.1",
+  "fontes": [
+    {
+      "id": "planilha-do-responsavel",
+      "sha256": "7d3654cb9c60eab6a2c5c892e4c4697f48939bed5ddcf7f1a86e8b0f91d71745",
+      "licenca": "Só nome genérico, rendimento e ingredientes com quantidade (DEC-521); a planilha fica fora do repositório"
+    },
+    {
+      "id": "alimentos-base",
+      "versao": "2026-12-14.1"
+    }
+  ],
+  "arquivos": [
+    {
+      "nome": "catalogo-base-de-receitas.jsonl",
+      "sha256": "838d9944169b84e374306eab36dfdbb3b4103a43b65b81dd87afe487416fdb24",
+      "itens": 36
+    }
+  ],
+  "contagem": {
+    "itens": 36,
+    "paraRevisao": 2
+  }
+}
