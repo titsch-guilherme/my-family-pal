@@ -16,7 +16,7 @@ import type { HomeGateway } from '../src/domain/home-gateway.ts';
 document.documentElement.lang = 'pt-BR';
 
 function Where() {
-  return <output data-testid="where">{useLocation().pathname + useLocation().search}</output>;
+  return <output data-testid="where" data-state={String(useLocation().state)}>{useLocation().pathname + useLocation().search}</output>;
 }
 
 export const saved: unknown[] = [];

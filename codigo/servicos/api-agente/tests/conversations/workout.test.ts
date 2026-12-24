@@ -112,6 +112,18 @@ describe('starting', () => {
     expect(answered().data).toEqual({ workout: 'Treino livre', of: 'Lia', exercises: 0 });
   });
 
+  it('a workout that started stays in the conversation when the model fails right after, and nobody says that nothing was changed', async () => {
+    model.add(call('start_workout_session', { workoutId }), { stop: 'invalid' }, say('Já começou.'));
+    const { events } = await say1('começa o puxar 1');
+    expect(events.at(-1)).toMatchObject({ type: 'message.failed', notice: { messageKey: 'assistant.attempts.title' } });
+    const conversationId = conversationOf(events);
+    await world.send({ conversationId, text: 'começa o puxar 1' }, guilherme);
+    const { messages } = await world.read(conversationId, guilherme);
+    expect(messages).toMatchObject([{ role: 'user' }, { state: 'failed' }, { role: 'user' }, { state: 'complete' }]);
+    expect(messages[1]).not.toHaveProperty('changed');
+    expect(await sessions()).toHaveLength(1);
+  });
+
   it('never starts a second one', async () => {
     await startOnScreen();
     model.add(call('start_workout_session', { workoutId }), say('Já tem um.'));

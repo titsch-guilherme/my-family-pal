@@ -465,6 +465,18 @@ export const createCommandHandlers = (deps: CommandDeps) => {
         result: none,
       }),
 
+    updateWorkoutFromSession: (env: CommandEnvelope, body: Fam & sessions.UpdateFromSessionInput) =>
+      run(deps, env, {
+        familyId: body.familyId,
+        load: async (r) => {
+          const session = await r.get(body.familyId, 'SESSION', body.sessionId);
+          return session?.workoutId ? [session, await r.get(body.familyId, 'WORKOUT', session.workoutId)] : [session];
+        },
+        apply: (work, dir, actor) => sessions.updateWorkoutFromSession(work, dir, actor, body),
+        aggregateId: (r) => r.sessionId,
+        result: (r) => ({ workoutId: r.workoutId, createdWorkoutId: r.createdWorkoutId }),
+      }),
+
     // --- objetivos e progresso --------------------------------------------------------------------------------
     createGoal: (env: CommandEnvelope, body: Fam & goals.GoalInput) =>
       run(deps, env, {

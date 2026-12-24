@@ -7,8 +7,8 @@ rf: RF-ALI-DIARIO-005
 componente: servico-alimentacao
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/diario-alimentar/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [servico-alimentacao]
-base: 37df263de5e47e81
-atualizado: 2026-12-12
+base: 3111ed441920b7c3
+atualizado: 2026-12-18
 ---
 
 # RF-ALI-DIARIO-005 · servico-alimentacao — Registrar uma receita da família
@@ -86,7 +86,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Registrar porções de uma receita` | `3f9f0b3fd69aa74c` |
 | RN | `RN-ALI-DIARIO-001` | `43da9884d87b2d92` |
 | RN | `RN-ALI-DIARIO-006` | `ba91b933545abcdf` |
-| Contrato | `codigo/contratos/nutrition/commands/LogFood.v1.json` | `f8bab0cf0a46df0a` |
+| Contrato | `codigo/contratos/nutrition/commands/LogFood.v1.json` | `3cbc3a0d4493ae13` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -100,3 +100,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-12 | criada | gerada a partir do RF aprovado |
+| 2026-12-18 | base alterada | Contrato `codigo/contratos/nutrition/commands/LogFood.v1.json` (f8bab0cf→3cbc3a0d) |

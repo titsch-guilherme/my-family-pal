@@ -1,7 +1,7 @@
 {
   "modulo": "05-backoffice",
-  "sha": "3f8f1d1f9",
-  "gerado_em": "2026-12-24T12:57:58",
+  "sha": "d8d0e98d6",
+  "gerado_em": "2026-12-24T19:07:34",
   "tamanhos": [
     "compact",
     "medium",
@@ -33,20 +33,22 @@
     "Catalogo": {
       "prototipo": "05-design/telas/3-aprovado/backoffice/Catalogo/Catalogo.dc.html",
       "etapa": "3-aprovado",
-      "hash": "c155eff5900eaf29",
+      "hash": "19c81e12b20c6902",
       "estados": [
         "lista",
         "editar",
         "salvo",
+        "desativar",
         "sugestoes",
+        "recusar",
         "leitura"
       ],
-      "renderizacoes": 20,
+      "renderizacoes": 28,
       "achados": [],
       "aceitos": [],
       "textos_fora": [],
       "textos": {
-        "catalogo": 87,
+        "catalogo": 100,
         "dado": 7,
         "fora": 0
       },
@@ -55,24 +57,28 @@
     "Entrar": {
       "prototipo": "05-design/telas/3-aprovado/backoffice/Entrar/Entrar.dc.html",
       "etapa": "3-aprovado",
-      "hash": "4aa8c8c0fc2ed122",
+      "hash": "ff5fc097ed875b9f",
       "estados": [
         "entrar",
         "primeiroAcesso",
         "codigoReserva",
         "recuperar",
         "autorizarCliente",
+        "aprovarAcao",
+        "acaoAprovada",
+        "acaoRecusada",
+        "pedidoInvalido",
         "reautenticar",
         "sessaoExpirada",
         "semAcesso"
       ],
-      "renderizacoes": 32,
+      "renderizacoes": 48,
       "achados": [],
       "aceitos": [],
       "textos_fora": [],
       "textos": {
-        "catalogo": 46,
-        "dado": 0,
+        "catalogo": 62,
+        "dado": 1,
         "fora": 0
       },
       "bloqueios": 0
@@ -149,23 +155,24 @@
     "Lotes": {
       "prototipo": "05-design/telas/3-aprovado/backoffice/Lotes/Lotes.dc.html",
       "etapa": "3-aprovado",
-      "hash": "e4fb2642f5c04c0f",
+      "hash": "491098cdc60ae14e",
       "estados": [
         "lista",
         "enviar",
         "validando",
+        "recusado",
         "previa",
         "vencida",
         "aplicando",
         "aplicado",
         "desfazer"
       ],
-      "renderizacoes": 32,
+      "renderizacoes": 36,
       "achados": [],
       "aceitos": [],
       "textos_fora": [],
       "textos": {
-        "catalogo": 78,
+        "catalogo": 94,
         "dado": 4,
         "fora": 0
       },
@@ -257,8 +264,8 @@
   },
   "resumo": {
     "telas": 9,
-    "estados": 92,
-    "renderizacoes": 368,
+    "estados": 99,
+    "renderizacoes": 396,
     "bloqueios": 0,
     "aceitos": 0,
     "por_checagem": {
@@ -269,8 +276,8 @@
       "estado": 0
     },
     "textos": {
-      "catalogo": 868,
-      "dado": 62,
+      "catalogo": 913,
+      "dado": 63,
       "fora": 0
     }
   }
