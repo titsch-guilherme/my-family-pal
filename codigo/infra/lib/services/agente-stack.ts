@@ -16,6 +16,8 @@ import type { AlarmTarget } from '../observability/alarms.ts';
 import { agentDist } from '../paths.ts';
 import { retainInProd } from '../removal.ts';
 import { BY_UPDATED_AT, SERVICE } from './agente-data-stack.ts';
+import { assistantDashboard } from './assistant-dashboard.ts';
+import { assistantModel } from './assistant-model.ts';
 import { accountErasure, pseudonymSecretAccess, serviceFunctions } from './cqrs-service.ts';
 
 export interface AgenteStackProps extends StackProps {
@@ -28,7 +30,7 @@ export interface AgenteStackProps extends StackProps {
   readonly bus: events.IEventBus;
   readonly alarms: AlarmTarget;
   readonly version: string;
-  readonly throttle: NonNullable<EnvConfig['assistant']>['throttle'];
+  readonly settings: NonNullable<EnvConfig['assistant']>;
 }
 
 /** Scope the pre token generation trigger adds to the tokens of the apps (ADR-0015). */
@@ -73,6 +75,10 @@ export class AgenteStack extends Stack {
     );
     props.key.grantEncryptDecrypt(chat);
     pseudonym.grantRead(chat);
+    if (props.settings.model) {
+      assistantModel(this, prefix, props.settings.model, chat);
+      assistantDashboard(this, `mfp-${config.name}-assistente`, chat.logGroup, props.settings.model.id);
+    }
 
     // A deleted account takes its conversations along (RN-IDF-AUTH-010, RN-IA-CONVERSA-010).
     const erasure = fn('AccountErasure', agentDist('account-erasure'), 'index.handler', { TABLE_NAME: props.table.tableName, ...pseudonym.variables }, 30);
@@ -94,8 +100,8 @@ export class AgenteStack extends Stack {
       deployOptions: {
         stageName: 'agent',
         tracingEnabled: true,
-        throttlingRateLimit: props.throttle.rate,
-        throttlingBurstLimit: props.throttle.burst,
+        throttlingRateLimit: props.settings.throttle.rate,
+        throttlingBurstLimit: props.settings.throttle.burst,
         accessLogDestination: new apigateway.LogGroupLogDestination(accessLogs),
         // No body, token or query string: conversations never reach a log.
         accessLogFormat: apigateway.AccessLogFormat.custom(

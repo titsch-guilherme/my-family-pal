@@ -411,7 +411,7 @@
                   },
                   "minItems": 0,
                   "maxItems": 20,
-                  "description": "Códigos que o cliente escreve com o catálogo (DEC-104): no-targets, no-recipes:<refeição>, repeated-recipes, restrictions:<allergen:x|diet:y>,..., coverage:<memberId>:<data>:<macro>:<%>."
+                  "description": "Códigos que o cliente escreve com o catálogo (DEC-104): no-targets, no-recipes:<refeição>, repeated-recipes, restrictions:<allergen:x|diet:y>,..., coverage:<memberId>:<data>:<macro>:<%>. Sem os que o próprio membro dispensou nesta versão do cardápio (CMD-DismissMenuWarnings, RN-ALI-CARDAPIO-015)."
                 },
                 "includeLateSnack": {
                   "type": "boolean",

@@ -14473,6 +14473,41 @@
       ],
       "nota": "Alimento no cardápio: uma porção é a medida padrão dele (\"1 xícara por porção · 90 kcal\"; RF-ALI-ALIMENTO-019 C03). Android e iPhone entram no PR de cada plataforma."
     },
+    "menu.closeWarning": {
+      "en-US": "Close warning",
+      "pt-BR": "Fechar aviso",
+      "destinos": [
+        "web:menu"
+      ],
+      "nota": "Avisos do cardápio que se fecham e se empilham (RF-ALI-CARDAPIO-009, RN-ALI-CARDAPIO-015, componente BannerStack). Android e iPhone entram no PR de cada plataforma."
+    },
+    "menu.moreWarnings": {
+      "en-US": "{count} more warnings",
+      "pt-BR": "Mais {count} avisos",
+      "parametros": [
+        "count"
+      ],
+      "destinos": [
+        "web:menu"
+      ],
+      "nota": "Avisos do cardápio que se fecham e se empilham (RF-ALI-CARDAPIO-009, RN-ALI-CARDAPIO-015, componente BannerStack). Android e iPhone entram no PR de cada plataforma."
+    },
+    "menu.oneMoreWarning": {
+      "en-US": "1 more warning",
+      "pt-BR": "Mais 1 aviso",
+      "destinos": [
+        "web:menu"
+      ],
+      "nota": "Avisos do cardápio que se fecham e se empilham (RF-ALI-CARDAPIO-009, RN-ALI-CARDAPIO-015, componente BannerStack). Android e iPhone entram no PR de cada plataforma."
+    },
+    "menu.fewerWarnings": {
+      "en-US": "Show less",
+      "pt-BR": "Mostrar menos",
+      "destinos": [
+        "web:menu"
+      ],
+      "nota": "Avisos do cardápio que se fecham e se empilham (RF-ALI-CARDAPIO-009, RN-ALI-CARDAPIO-015, componente BannerStack). Android e iPhone entram no PR de cada plataforma."
+    },
     "menu.servingChip": {
       "en-US": "{name}, {count} {unit}",
       "pt-BR": "{name}, {count} {unit}",
