@@ -1,24 +1,12 @@
+import { isTestOperator, type Effect, type Operator, type OperatorRole, type Session, type TwoStepCommand } from '@mfp/admin-kit/core';
 import { ConflictError, NotFoundError } from '@mfp/service-kit/errors';
-import { assertAdminRemains, inviteExpiresAt, type Operator, type OperatorRole } from '../domain/operator.ts';
+import { assertAdminRemains, assertRoomForTestOperator, inviteExpiresAt } from '../domain/operator.ts';
 import type { AdminLock, OperatorDirectory, OperatorReader } from '../ports/backoffice.ts';
-import type { Session } from './session.ts';
 import { assertSameGroup, teamOf } from './team.ts';
 
 export interface CommandDeps {
   readonly operators: OperatorDirectory;
   readonly adminLock: AdminLock;
-}
-
-/** What the operator reads before confirming (first step of the two-step commands). */
-export interface Effect {
-  readonly effect: string;
-  readonly target: { readonly type: 'operator'; readonly id: string; readonly label?: string };
-}
-
-/** A command that can say what it would do (`preview`) and do it (`execute`); both check the same rules. */
-export interface TwoStepCommand<TBody> {
-  preview(body: TBody, session: Session): Promise<Effect>;
-  execute(body: TBody, session: Session): Promise<unknown>;
 }
 
 const ROLE_NAMES: Readonly<Record<OperatorRole, string>> = {
@@ -53,12 +41,19 @@ export interface InviteOperator {
   readonly roles: ReadonlyArray<OperatorRole>;
 }
 
+export interface InvitedOperator {
+  readonly operatorId: string;
+  readonly inviteExpiresAt: string;
+}
+
 /** Inviting a deactivated operator again is how it comes back (states of the operator, DEC-1018). */
-export const inviteOperator = ({ operators }: CommandDeps): TwoStepCommand<InviteOperator> => {
+export const inviteOperator = ({ operators }: CommandDeps): TwoStepCommand<InviteOperator, InvitedOperator> => {
   const returning = async (email: string, session: Session): Promise<Operator | undefined> => {
     assertSameGroup(email, session);
-    const operator = (await teamOf(operators, session).list()).find((o) => o.email.toLowerCase() === email.toLowerCase());
+    const team = await teamOf(operators, session).list();
+    const operator = team.find((o) => o.email.toLowerCase() === email.toLowerCase());
     if (operator && operator.status !== 'deactivated') throw alreadyOperator();
+    if (!operator && isTestOperator(email)) assertRoomForTestOperator(team.length);
     return operator;
   };
   return {
@@ -73,7 +68,7 @@ export const inviteOperator = ({ operators }: CommandDeps): TwoStepCommand<Invit
       const invitation = { email: email.toLowerCase(), name, roles };
       const deactivated = await returning(email, session);
       const operator = await (deactivated ? operators.reactivate(deactivated, invitation) : operators.invite(invitation));
-      return { operatorId: operator.operatorId, inviteExpiresAt: inviteExpiresAt(operator.invitedAt as Date).toISOString() };
+      return { result: { operatorId: operator.operatorId, inviteExpiresAt: inviteExpiresAt(operator.invitedAt as Date).toISOString() } };
     },
   };
 };
@@ -83,7 +78,12 @@ export interface ChangeOperatorRoles {
   readonly roles: ReadonlyArray<OperatorRole>;
 }
 
-export const changeOperatorRoles = ({ operators, adminLock }: CommandDeps): TwoStepCommand<ChangeOperatorRoles> => {
+export interface ChangedRoles {
+  readonly previous: ReadonlyArray<OperatorRole>;
+  readonly current: ReadonlyArray<OperatorRole>;
+}
+
+export const changeOperatorRoles = ({ operators, adminLock }: CommandDeps): TwoStepCommand<ChangeOperatorRoles, ChangedRoles> => {
   const check = async ({ operatorId, roles }: ChangeOperatorRoles, session: Session): Promise<Operator> => {
     const team = teamOf(operators, session);
     const operator = notDeactivated(await existing(team, operatorId));
@@ -99,8 +99,9 @@ export const changeOperatorRoles = ({ operators, adminLock }: CommandDeps): TwoS
       adminLock.run(async () => {
         const operator = await check(body, session);
         await operators.setRoles(operator, body.roles);
-        return { previous: operator.roles, current: body.roles };
+        return { result: { previous: operator.roles, current: body.roles } };
       }),
+    changes: ({ previous, current }) => [{ field: 'roles', before: previous, after: current }],
   };
 };
 
@@ -116,7 +117,7 @@ const leaving = async (operators: Team, operatorId: string): Promise<Operator> =
 };
 
 /** No API nor MCP client can be connected yet, so there is none to revoke. */
-const REVOKED_CLIENTS = { revokedClients: 0 };
+const REVOKED_CLIENTS = { result: { revokedClients: 0 } };
 
 export const deactivateOperator = ({ operators, adminLock }: CommandDeps): TwoStepCommand<OperatorTarget> => ({
   async preview({ operatorId }, session) {
@@ -138,7 +139,7 @@ export const resetOperatorFactors = ({ operators, adminLock }: CommandDeps): Two
   execute: ({ operatorId }, session) =>
     adminLock.run(async () => {
       const operator = await operators.resetFactors(notDeactivated(await leaving(teamOf(operators, session), operatorId)));
-      return { inviteExpiresAt: inviteExpiresAt(operator.invitedAt as Date).toISOString() };
+      return { result: { inviteExpiresAt: inviteExpiresAt(operator.invitedAt as Date).toISOString() } };
     }),
 });
 

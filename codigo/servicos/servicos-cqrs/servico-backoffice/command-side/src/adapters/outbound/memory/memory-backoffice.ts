@@ -1,8 +1,9 @@
 import { randomUUID } from 'node:crypto';
+import { isTestOperator, type Clock, type Operator, type OperatorRole } from '@mfp/admin-kit/core';
+import { MemoryConfirmationStore } from '@mfp/admin-kit/local';
 import { ConflictError } from '@mfp/service-kit/errors';
 import { InMemoryIdempotencyStore } from '@mfp/service-kit/local';
-import { isTestOperator, type Operator, type OperatorRole } from '../../../domain/operator.ts';
-import type { AuditRecord, AuditTrail, Clock, Confirmation, ControlStores, Invitation, OperatorActivity, NewTestOperator, OperatorDirectory, TestOperatorDirectory, TestOperatorEntry } from '../../../ports/backoffice.ts';
+import type { ControlStores, Invitation, OperatorActivity, NewTestOperator, OperatorDirectory, TestOperatorDirectory, TestOperatorEntry } from '../../../ports/backoffice.ts';
 
 /** Operators in memory (local runs and tests). */
 export class MemoryOperatorDirectory implements OperatorDirectory, TestOperatorDirectory {
@@ -79,32 +80,15 @@ export class MemoryOperatorDirectory implements OperatorDirectory, TestOperatorD
   }
 }
 
-export class MemoryAuditTrail implements AuditTrail {
-  readonly records: AuditRecord[] = [];
-
-  append(record: AuditRecord): Promise<void> {
-    this.records.push(record);
-    return Promise.resolve();
-  }
-}
-
 export const createMemoryControlStores = (): ControlStores => {
   const activity = new Map<string, OperatorActivity>();
-  const confirmations = new Map<string, Confirmation>();
   let queue: Promise<unknown> = Promise.resolve();
   return {
     activity: {
       get: (operatorId) => Promise.resolve(activity.get(operatorId)),
       put: async (operatorId, value) => void activity.set(operatorId, value),
     },
-    confirmations: {
-      save: async (confirmation) => void confirmations.set(confirmation.id, confirmation),
-      async consume(id, operatorId, fingerprint, now) {
-        const saved = confirmations.get(id);
-        const valid = saved?.operatorId === operatorId && saved.fingerprint === fingerprint && saved.expiresAt > now;
-        return valid && confirmations.delete(id);
-      },
-    },
+    confirmations: new MemoryConfirmationStore(),
     adminLock: {
       run(work) {
         const result = queue.then(work);

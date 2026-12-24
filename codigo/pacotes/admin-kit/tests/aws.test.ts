@@ -1,0 +1,63 @@
+import { describe, expect, it } from 'vitest';
+import { DynamoAuditWriter, DynamoConfirmationStore, operatorEnvironment } from '../src/aws/index.ts';
+import { START } from './helpers.ts';
+
+type Input = Record<string, unknown>;
+interface Command { readonly constructor: { readonly name: string }; readonly input: Input }
+
+/** Keeps items and applies the condition a confirmation is spent under. */
+const fakeDynamo = () => {
+  const items = new Map<string, Input>();
+  const sent: Input[] = [];
+  const send = async (command: unknown): Promise<unknown> => {
+    const { constructor, input } = command as Command;
+    sent.push(input);
+    if (constructor.name === 'PutCommand') {
+      const item = input.Item as Input;
+      return void items.set(item.PK as string, item);
+    }
+    const values = input.ExpressionAttributeValues as Record<string, unknown>;
+    const pk = (input.Key as Input).PK as string;
+    const saved = items.get(pk);
+    const holds = saved && saved.operatorId === values[':operator'] && saved.fingerprint === values[':fingerprint'] && (saved.expiresAt as number) > (values[':now'] as number);
+    if (!holds) throw Object.assign(new Error('condition'), { name: 'ConditionalCheckFailedException' });
+    return items.delete(pk);
+  };
+  return { client: { send }, sent };
+};
+
+describe('tables of the management API', () => {
+  it('spends a confirmation once and only for its operator, parameters and time', async () => {
+    const later = new Date(START.getTime() + 1000);
+    const store = new DynamoConfirmationStore(fakeDynamo().client, 'control');
+    await store.save({ id: 'c1', operatorId: 'rafa', fingerprint: 'f', expiresAt: later });
+    expect(await store.consume('c1', 'bia', 'f', START)).toBe(false);
+    expect(await store.consume('c1', 'rafa', 'g', START)).toBe(false);
+    expect(await store.consume('c1', 'rafa', 'f', later)).toBe(false);
+    expect(await store.consume('c1', 'rafa', 'f', START)).toBe(true);
+    expect(await store.consume('c1', 'rafa', 'f', START)).toBe(false);
+  });
+
+  it('only adds to the trail, in the partition of the day, for two years', async () => {
+    const db = fakeDynamo();
+    await new DynamoAuditWriter(db.client, 'audit').append({
+      id: 'r1', at: START, operatorId: 'rafa', roles: ['platform-admin'], channel: 'web', clientId: 'c', operation: 'AdminSearchAccounts', term: 'marina', result: 'done', correlationId: 'x',
+    });
+    expect(db.sent[0]).toMatchObject({
+      TableName: 'audit',
+      ConditionExpression: 'attribute_not_exists(PK)',
+      Item: { PK: 'DAY#2026-12-24', SK: '2026-12-24T12:00:00.000Z#r1', operatorId: 'rafa', term: 'marina', result: 'done', at: START.toISOString() },
+    });
+    const { expiresAt } = db.sent[0]?.Item as { expiresAt: number };
+    expect(new Date(expiresAt * 1000).toISOString().slice(0, 7)).toBe('2028-12');
+  });
+});
+
+describe('variables of the IaC', () => {
+  const vars = { OPERATOR_POOL_ID: 'p', OPERATOR_CLIENTS: '{"abc":"web"}', BACKOFFICE_CONTROL_TABLE: 'c', BACKOFFICE_AUDIT_TABLE: 'a' };
+
+  it('are read together, and a missing one stops the function at the start', () => {
+    expect(operatorEnvironment(vars)).toEqual({ userPoolId: 'p', controlTable: 'c', auditTable: 'a', channels: { abc: 'web' } });
+    expect(() => operatorEnvironment({ ...vars, OPERATOR_POOL_ID: '', BACKOFFICE_AUDIT_TABLE: undefined })).toThrow('OPERATOR_POOL_ID, BACKOFFICE_AUDIT_TABLE required');
+  });
+});

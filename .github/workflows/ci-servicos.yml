@@ -1,5 +1,5 @@
 # CQRS services checks (ADR-0036, 07-devops/ci-cd; code review cr01, TRV-011). Linux runner, no secret.
-# Matrix service x side, plus @mfp/service-kit: typecheck, unit and contract tests, and the Lambda bundle (build).
+# Matrix service x side, plus @mfp/service-kit and @mfp/admin-kit: typecheck, unit and contract tests, and the Lambda bundle (build).
 # Also called by deploy-dev (workflow_call), which deploys only after it passes.
 name: ci-servicos
 
@@ -35,7 +35,7 @@ jobs:
         run: |
           if [ "${{ github.event_name }}" != "pull_request" ]; then echo "services=true" >> "$GITHUB_OUTPUT"; exit 0; fi
           changed=$(git diff --name-only "$BASE" HEAD)
-          if echo "$changed" | grep -qE '^(codigo/servicos/servicos-cqrs/|codigo/pacotes/service-kit/|codigo/contratos/|codigo/(package\.json|pnpm-workspace\.yaml|pnpm-lock\.yaml|tsconfig\.base\.json|\.nvmrc)$|\.github/workflows/ci-servicos\.yml$|\.github/actions/node-setup/)'; then
+          if echo "$changed" | grep -qE '^(codigo/servicos/servicos-cqrs/|codigo/pacotes/(admin|service)-kit/|codigo/contratos/|codigo/(package\.json|pnpm-workspace\.yaml|pnpm-lock\.yaml|tsconfig\.base\.json|\.nvmrc)$|\.github/workflows/ci-servicos\.yml$|\.github/actions/node-setup/)'; then
             echo "services=true" >> "$GITHUB_OUTPUT"
           else
             echo "services=false" >> "$GITHUB_OUTPUT"
@@ -51,6 +51,7 @@ jobs:
       fail-fast: false
       matrix:
         package:
+          - pacotes/admin-kit
           - pacotes/service-kit
           - servicos/servicos-cqrs/_template-servico/command-side
           - servicos/servicos-cqrs/_template-servico/query-side

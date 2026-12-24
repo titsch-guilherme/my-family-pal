@@ -1,9 +1,9 @@
 // Test operators of the E2E journeys (RF-BKO-ACESSO-009, DEC-1205). Only wired where the infrastructure turns them on.
-import { DomainError, ValidationError } from '@mfp/service-kit/errors';
-import { TEST_OPERATOR_PREFIX, isTestOperator, type OperatorRole } from '../domain/operator.ts';
-import type { Clock, IdGenerator, TestOperatorDirectory } from '../ports/backoffice.ts';
+import { TEST_OPERATOR_PREFIX, isTestOperator, type Clock, type IdGenerator, type OperatorRole } from '@mfp/admin-kit/core';
+import { ValidationError } from '@mfp/service-kit/errors';
+import { assertRoomForTestOperator } from '../domain/operator.ts';
+import type { TestOperatorDirectory } from '../ports/backoffice.ts';
 
-export const MAX_TEST_OPERATORS = 20;
 export const TEST_OPERATOR_MAX_AGE_MS = 24 * 60 * 60_000;
 
 export interface TestOperatorDeps {
@@ -25,9 +25,7 @@ export const createTestOperatorHandlers = ({ directory, clock, ids }: TestOperat
     const all = await directory.listTest();
     const old = all.filter((entry) => entry.createdAt.getTime() < limit);
     for (const { email } of old) await directory.deleteTest(email);
-    if (all.length - old.length >= MAX_TEST_OPERATORS) {
-      throw new DomainError('test-operator-limit', `Too many test operators (limit ${MAX_TEST_OPERATORS}); delete some.`, 429);
-    }
+    assertRoomForTestOperator(all.length - old.length);
     const email = `${TEST_OPERATOR_PREFIX}${ids.next().toLowerCase()}@my-family-pal.com`;
     const { operatorId } = await directory.createTest({ email, password, name, roles });
     return { email, operatorId };

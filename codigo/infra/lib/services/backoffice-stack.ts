@@ -5,9 +5,7 @@ import { CfnOutput, Stack, type StackProps } from 'aws-cdk-lib';
 import * as apigw from 'aws-cdk-lib/aws-apigatewayv2';
 import { HttpJwtAuthorizer } from 'aws-cdk-lib/aws-apigatewayv2-authorizers';
 import type * as cognito from 'aws-cdk-lib/aws-cognito';
-import type * as dynamodb from 'aws-cdk-lib/aws-dynamodb';
 import * as iam from 'aws-cdk-lib/aws-iam';
-import type * as kms from 'aws-cdk-lib/aws-kms';
 import type * as lambda from 'aws-cdk-lib/aws-lambda';
 import * as logs from 'aws-cdk-lib/aws-logs';
 import * as secretsmanager from 'aws-cdk-lib/aws-secretsmanager';
@@ -16,18 +14,14 @@ import type { EnvConfig } from '../../envs/_schema.ts';
 import { serviceDist } from '../paths.ts';
 import { retainInProd } from '../removal.ts';
 import { pseudonymSecretAccess, serviceFunctions, serviceRoutes } from './cqrs-service.ts';
+import { grantManagement, managementVariables, type ManagementAccess, type ManagementResources } from './management-access.ts';
 import { testAccountKeySecretName } from './identidade-familia-stack.ts';
 
-export interface BackofficeStackProps extends StackProps {
-  readonly key: kms.IKey;
+export interface BackofficeStackProps extends StackProps, ManagementResources {
   readonly userPool: cognito.UserPool;
-  readonly webClient: cognito.IUserPoolClient;
-  readonly controlTable: dynamodb.ITableV2;
-  readonly auditTable: dynamodb.ITableV2;
   readonly version: string;
 }
 
-const READ_POOL = ['cognito-idp:AdminGetUser', 'cognito-idp:AdminListGroupsForUser', 'cognito-idp:ListUsers'];
 const CHANGE_POOL = [
   'cognito-idp:AdminCreateUser',
   'cognito-idp:AdminDeleteUser',
@@ -39,6 +33,8 @@ const CHANGE_POOL = [
 
 export class BackofficeStack extends Stack {
   readonly api: apigw.HttpApi;
+  /** For the other services to serve their management operations here (ADR-0061). */
+  readonly management: ManagementAccess;
 
   constructor(scope: Construct, id: string, config: EnvConfig, backoffice: NonNullable<EnvConfig['backoffice']>, props: BackofficeStackProps) {
     super(scope, id, props);
@@ -77,6 +73,8 @@ export class BackofficeStack extends Stack {
       authorizerName: 'operators',
       jwtAudience: [props.webClient.userPoolClientId],
     });
+    const { key, userPool, webClient, controlTable, auditTable } = props;
+    this.management = { api, authorizer, key, userPool, webClient, controlTable, auditTable };
 
     const pseudonym = pseudonymSecretAccess(this, config, props.key);
     const fn = serviceFunctions(this, prefix, config, {
@@ -84,10 +82,7 @@ export class BackofficeStack extends Stack {
       SERVICE_VERSION: props.version,
       STORE: 'dynamodb',
       NODE_OPTIONS: '--enable-source-maps',
-      USER_POOL_ID: props.userPool.userPoolId,
-      CONTROL_TABLE: props.controlTable.tableName,
-      AUDIT_TABLE: props.auditTable.tableName,
-      OPERATOR_CLIENTS: this.toJsonString({ [props.webClient.userPoolClientId]: 'web' }),
+      ...managementVariables(this, this.management),
       ...pseudonym.variables,
     });
     // E2E test operators (DEC-1205): never in prod (`validate` refuses the configuration; this is the second lock). Same
@@ -100,14 +95,14 @@ export class BackofficeStack extends Stack {
 
     const onPool = (target: lambda.Function, actions: string[]) =>
       target.addToRolePolicy(new iam.PolicyStatement({ actions, resources: [props.userPool.userPoolArn] }));
-    onPool(command, [...READ_POOL, ...CHANGE_POOL]);
-    onPool(query, READ_POOL);
+    grantManagement(command, 'command', this.management);
+    grantManagement(query, 'query', this.management);
+    onPool(command, ['cognito-idp:ListUsers', ...CHANGE_POOL]);
+    onPool(query, ['cognito-idp:ListUsers']);
+    // Last access of each operator, noted by a query, and the idempotency of the commands.
     for (const target of [command, query]) {
       pseudonym.grantRead(target);
-      props.controlTable.grant(target, 'dynamodb:GetItem', 'dynamodb:PutItem', ...(target === command ? ['dynamodb:DeleteItem'] : []));
-      // The trail is append-only: no function may read, change or delete a record.
-      props.auditTable.grant(target, 'dynamodb:PutItem');
-      props.key.grantEncryptDecrypt(target);
+      controlTable.grant(target, 'dynamodb:GetItem', 'dynamodb:PutItem');
     }
 
     const { commands } = serviceRoutes({ api, authorizer, slug: 'backoffice', command, query });

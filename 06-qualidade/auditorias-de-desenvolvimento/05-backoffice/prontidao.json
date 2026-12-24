@@ -1,7 +1,7 @@
 {
   "modulo": "05-backoffice",
-  "sha": "f850a03ad",
-  "data": "2026-12-23T20:58:46",
+  "sha": "d83e8317c",
+  "data": "2026-12-24T11:19:45",
   "pronto": true,
   "bloqueios": 0,
   "secoes": [
@@ -10,14 +10,14 @@
       "titulo": "Requisitos aprovados e sem mudança depois",
       "bloqueios": [],
       "avisos": [],
-      "resumo": "62 de 62 RFs prontos"
+      "resumo": "63 de 63 RFs prontos"
     },
     {
       "chave": "prototipo",
       "titulo": "Protótipos: auditoria do gabarito (controles nativos, tamanho zero, vazamento, classes, estados)",
       "bloqueios": [],
       "avisos": [],
-      "resumo": "332 renderizações em 9 telas"
+      "resumo": "348 renderizações em 9 telas"
     },
     {
       "chave": "consistencia",
@@ -29,22 +29,21 @@
         "FichaFamilia [parcial] `mfp-badge` \"Bloqueado\": 1× → 2×, ou com outra forma em FichaFamilia: bloqueada@compact, bloqueada@expanded, bloqueada@large, bloqueada@medium; continua como era em Busca: leitura@compact, leitura@expanded, leitura@large, leitura@medium, resultados@compact, resultados@expanded (+2)",
         "FichaFamilia [parcial] `mfp-field` \"Motivo\": largura/posição/fonte (6, 13, 16) → (6, 12, 16) (vigésimos da tela, px) em FichaFamilia: remover@expanded; continua como era em FichaFamilia: bloquearFamilia@expanded",
         "FichaUsuario [tamanho] mudou só em compact, medium (2 estado(s): liberarMcp, retirarMcp); expanded, large iguais à base",
-        "Lotes [tamanho] mudou só em compact, medium (1 estado(s): desfazer); expanded, large iguais à base",
-        "Operadores [tamanho] mudou só em compact, medium (2 estado(s): mudarPapel, desativar); expanded, large iguais à base"
+        "Lotes [tamanho] mudou só em compact, medium (1 estado(s): desfazer); expanded, large iguais à base"
       ],
-      "resumo": "332 células em 9 telas"
+      "resumo": "348 células em 9 telas"
     },
     {
       "chave": "textos",
       "titulo": "Catálogo de textos completo",
       "bloqueios": [],
       "avisos": [
-        "RF-BKO-ACESSO-001: \"Use uma passkey com biometria ou PIN\" não aparece em nenhum protótipo do módulo (telas do RF: Entrar)",
-        "RF-BKO-ACESSO-001: \"Usar outro método\" não aparece em nenhum protótipo do módulo (telas do RF: Entrar)",
         "RF-BKO-ACESSO-001: \"Entrar com Google\" não aparece em nenhum protótipo do módulo (telas do RF: Entrar)",
         "RF-BKO-ACESSO-002: \"Convite vencido. Peça um novo ao administrador da plataforma\" não aparece em nenhum protótipo do módulo (telas do RF: Entrar)",
         "RF-BKO-ACESSO-003: \"Sair de todos os aparelhos e clientes\" não aparece em nenhum protótipo do módulo (telas do RF: Entrar)",
-        "RF-BKO-ACESSO-005: \"Sair\" não aparece em nenhum protótipo do módulo (telas do RF: Entrar)"
+        "RF-BKO-ACESSO-006: \"É preciso manter um administrador da plataforma ativo\" não aparece em nenhum protótipo do módulo (telas do RF: Operadores)",
+        "RF-BKO-ACESSO-007: \"Catálogo: lotes\" não aparece em nenhum protótipo do módulo (telas do RF: Busca, Operadores)",
+        "RF-BKO-ACESSO-008: \"Esqueci minha senha\" não aparece em nenhum protótipo do módulo (telas do RF: Entrar, Operadores)"
       ],
       "resumo": ""
     },

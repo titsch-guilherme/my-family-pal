@@ -1,0 +1,31 @@
+{
+  "name": "@mfp/admin-kit",
+  "version": "0.0.0",
+  "private": true,
+  "license": "UNLICENSED",
+  "type": "module",
+  "description": "Kit das operações administrativas dos serviços (ADR-0061, ADR-0069): sessão do operador, papéis, motivo, confirmação em duas etapas e registro na trilha.",
+  "exports": {
+    ".": "./src/index.ts",
+    "./core": "./src/core.ts",
+    "./aws": "./src/aws/index.ts",
+    "./local": "./src/local/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@aws-sdk/client-cognito-identity-provider": "3.1185.0",
+    "@aws-sdk/client-dynamodb": "3.1185.0",
+    "@aws-sdk/lib-dynamodb": "3.1185.0",
+    "@mfp/service-kit": "workspace:*",
+    "fastify": "5.12.8"
+  },
+  "devDependencies": {
+    "@mfp/contracts": "workspace:*",
+    "@types/node": "26.6.11",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
+  }
+}

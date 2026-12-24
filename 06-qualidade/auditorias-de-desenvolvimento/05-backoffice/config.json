@@ -541,7 +541,22 @@
     "C03"
    ],
    "motivo": "Variação de um estado já capturado (mensagem de erro, botão ausente ou desligado, filtro aplicado), sem desenho próprio no protótipo: provada por teste de tela, com linha de nível screenshot."
+  },
+  {
+   "rf": "RF-BKO-ACESSO-008",
+   "criterios": [
+    "C01"
+   ],
+   "motivo": "O código de reserva e a troca da passkey acontecem no login gerenciado do Cognito (DEC-1201): provado por teste de interface e pela jornada E2E, sem captura."
   }
  ],
- "estados_sem_captura": []
+ "estados_sem_captura": [
+  {
+   "tela": "Entrar",
+   "estados": [
+    "codigoReserva"
+   ],
+   "motivo": "O código do aplicativo autenticador é pedido na página de login gerenciado do Cognito, que o painel não desenha (DEC-1201); o protótipo mostra o conteúdo esperado."
+  }
+ ]
 }
