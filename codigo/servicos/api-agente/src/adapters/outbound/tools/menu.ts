@@ -63,7 +63,8 @@ const updateOf = async (read: Read, args: Args, context: ToolContext): Promise<C
   const { locale } = context;
   const slot = args as unknown as Slot;
   const { recipeId, servings } = args as { readonly recipeId?: string; readonly servings?: ReadonlyArray<{ readonly memberId: string; readonly servings: number }> };
-  if (!recipeId && !servings) return invalid('Nothing to change was given.');
+  // An empty list is nothing too: the service would take the meal out of the menu.
+  if (!recipeId && !servings?.length) return invalid('Nothing to change was given.');
   const menu = await menuWith(read, args.menuId, slot.date);
   if (isRefusal(menu)) return menu;
   const before = mealIn(menu, slot);

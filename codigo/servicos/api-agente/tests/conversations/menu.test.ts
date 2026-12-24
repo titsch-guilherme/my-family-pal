@@ -61,6 +61,9 @@ describe('a meal of the menu, with the real services', () => {
     expect(await ask(world, 'update_menu_meal', { ...where, servings: [{ memberId: world.family.marinaId, servings: 1.5 }] }, true)).toMatchObject({ title: 'Sopa', meta: 'Jantar · Hoje: Sopa · Marina 1,5 porção' });
     expect(summariesOf(world)[0]).toBe('Ajustar refeição: Jantar · 8 de dezembro: Peixe → Sopa');
     expect(await refused(world, 'update_menu_meal', where)).toContain('Nothing to change');
+    // Without a recipe and without servings, the service takes the meal out of the menu.
+    expect(await refused(world, 'update_menu_meal', { ...where, servings: [] })).toContain('Nothing to change');
+    expect(await dishAt(world, TODAY, 'dinner')).toBe('Sopa');
     expect(await refused(world, 'update_menu_meal', { ...where, menuId: 'another', recipeId: soup })).toContain('no such menu');
   });
 
