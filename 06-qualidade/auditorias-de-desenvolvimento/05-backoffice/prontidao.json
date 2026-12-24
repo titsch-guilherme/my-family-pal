@@ -1,9 +1,9 @@
 {
   "modulo": "05-backoffice",
-  "sha": "bae27ceda",
-  "data": "2026-12-24T13:02:25",
-  "pronto": true,
-  "bloqueios": 0,
+  "sha": "27656258b",
+  "data": "2026-12-24T13:34:23",
+  "pronto": false,
+  "bloqueios": 2,
   "secoes": [
     {
       "chave": "requisitos",
@@ -83,7 +83,10 @@
     {
       "chave": "divergencias",
       "titulo": "Nenhuma divergência aberta",
-      "bloqueios": [],
+      "bloqueios": [
+        "divergência DIV-1460 (aberta): `RF-BKO-MCP-005` C03 (\"com motivo e confirma\"), `RN-BKO-MCP-004` e DEC-181 pedem duas etap",
+        "divergência DIV-1461 (aberta): `RN-BKO-MCP-006` limita as listas a 100 itens por chamada, com cursor; `AdminListAssistant"
+      ],
       "avisos": [],
       "resumo": ""
     }
