@@ -7,7 +7,7 @@ Comandos (rodar da raiz do repositório):
   python3 08-governanca/atas-e-decisoes/decisoes.py arquivar [--cumprido "módulo 03 fechado" ...] [--sem-gh] [--dry-run]
       Move para o arquivo morto as decisões cujo gatilho foi atingido e regera o índice.
   python3 08-governanca/atas-e-decisoes/decisoes.py indice
-      Regera 08-governanca/decisoes-vigentes.md.
+      Gera 08-governanca/decisoes-vigentes.md, que fica fora do git (DEC-1360).
 
 Coluna "Vida":
   perene                                 vale até ser substituída por outra DEC
@@ -174,7 +174,6 @@ def resumo(texto: str, limite: int = 180) -> str:
 
 def indice() -> int:
     _, decs = ler_registro()
-    hoje = dt.date.today().isoformat()
     perenes = [c for _, c in decs if c[6] == 'perene']
     temporarias = [c for _, c in decs if c[6] != 'perene']
     adrs = []
@@ -188,10 +187,10 @@ def indice() -> int:
     s = [
         '---', 'id: GOV-DECISOES-VIGENTES', 'status: ativo',
         'deriva_de: [08-governanca/atas-e-decisoes/decisoes-de-implementacao.md, 03-arquitetura/01-sistema/02-decisoes-adr]',
-        'afeta: [AGENTS.md, .claude/skills]', f'atualizado: {hoje}', '---', '',
+        'afeta: [AGENTS.md, .claude/skills]', '---', '',
         '# Decisões vigentes',
         '',
-        'Índice único do que vale hoje. Gerado por `python3 08-governanca/atas-e-decisoes/decisoes.py indice`; não edite à mão.',
+        'Índice único do que vale hoje. Gerado por `python3 08-governanca/atas-e-decisoes/decisoes.py indice`, fora do git (DEC-1360); não edite à mão.',
         'O texto completo de cada DEC está no [registro](atas-e-decisoes/decisoes-de-implementacao.md); as que deixaram de valer, no [arquivo](atas-e-decisoes/arquivo/decisoes-arquivadas.md).',
         'Decisões adiadas (ainda sem decisão) ficam em [`09-memoria-multi-sessao/decisoes-adiadas.md`](../09-memoria-multi-sessao/decisoes-adiadas.md) e perguntas em [`backlog/perguntas-em-aberto.md`](backlog/perguntas-em-aberto.md).',
         '',
