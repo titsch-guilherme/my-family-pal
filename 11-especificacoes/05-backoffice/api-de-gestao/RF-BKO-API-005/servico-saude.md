@@ -7,7 +7,7 @@ rf: RF-BKO-API-005
 componente: servico-saude
 deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/api-de-gestao/historias-de-usuario, 10-revisoes-de-requisitos/05-backoffice]
 afeta: [servico-saude]
-base: 942120f533f61840
+base: 42844beef5b1a328
 atualizado: 2026-12-24
 ---
 
@@ -102,10 +102,10 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Contrato | `codigo/contratos/nutrition/admin/commands/AdminSetMemberMacroTargets.v1.json` | `f1aa2b6f70248a72` |
 | Contrato | `codigo/contratos/nutrition/admin/commands/AdminUpdateFood.v1.json` | `0368859c0c50aa0c` |
 | Contrato | `codigo/contratos/nutrition/admin/queries/AdminGetDietaryRestrictions.v1.json` | `ff3ecfa9a0ca1381` |
-| Contrato | `codigo/contratos/nutrition/admin/queries/AdminGetFood.v1.json` | `97a43ddfb1e7fa2a` |
+| Contrato | `codigo/contratos/nutrition/admin/queries/AdminGetFood.v1.json` | `4d43d6a302505d88` |
 | Contrato | `codigo/contratos/nutrition/admin/queries/AdminGetFoodDiary.v1.json` | `f41dde77619c2537` |
 | Contrato | `codigo/contratos/nutrition/admin/queries/AdminGetMemberMacroTargets.v1.json` | `fcb083f151120cfc` |
-| Contrato | `codigo/contratos/nutrition/admin/queries/AdminSearchFoods.v1.json` | `abba1c3e49390cdc` |
+| Contrato | `codigo/contratos/nutrition/admin/queries/AdminSearchFoods.v1.json` | `52a79e005b79abfe` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -120,3 +120,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 |---|---|---|
 | 2026-12-23 | criada | gerada a partir do RF aprovado |
 | 2026-12-24 | base alterada | Contrato `codigo/contratos/nutrition/admin/queries/AdminGetFood.v1.json` (8ec3b927→97a43ddf); Contrato `codigo/contratos/nutrition/admin/queries/AdminGetFoodDiary.v1.json` (1e8fec61→f41dde77) |
+| 2026-12-24 | base alterada | Contrato `codigo/contratos/nutrition/admin/queries/AdminGetFood.v1.json` (97a43ddf→4d43d6a3); Contrato `codigo/contratos/nutrition/admin/queries/AdminSearchFoods.v1.json` (abba1c3e→52a79e00) |
