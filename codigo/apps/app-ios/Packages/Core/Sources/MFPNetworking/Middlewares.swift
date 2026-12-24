@@ -6,6 +6,12 @@ import MFPContracts
 /// Cada middleware ajusta o `URLRequest` já montado (cabeçalhos obrigatórios do ADR-0018).
 public protocol RequestMiddleware: Sendable {
     func adapt(_ request: URLRequest, for api: APIRequest) async -> URLRequest
+    /// The service refused the request; called before the caller gets the error.
+    func refused(status: Int, problem: ProblemDetails) async
+}
+
+extension RequestMiddleware {
+    public func refused(status: Int, problem: ProblemDetails) async {}
 }
 
 public struct AuthorizationMiddleware: RequestMiddleware {
@@ -17,6 +23,13 @@ public struct AuthorizationMiddleware: RequestMiddleware {
         var request = request
         request.setValue("Bearer \(token)", forHTTPHeaderField: ContractHeader.authorization)
         return request
+    }
+
+    /// RN-IDF-AUTH-013: the blocked account (or family) is the only refusal that ends the session as blocked, from any
+    /// service and any screen. Its own task: the screen that asked may close, and cancel, before the session ends.
+    public func refused(status: Int, problem: ProblemDetails) async {
+        guard status == 403, problem.code == "account-blocked" else { return }
+        await Task { [session] in await session.block() }.value
     }
 }
 

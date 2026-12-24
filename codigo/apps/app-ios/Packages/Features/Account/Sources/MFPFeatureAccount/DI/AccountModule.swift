@@ -25,6 +25,7 @@ public final class AccountModule {
     }
 
     public func makeIntroView(navigator: any Navigator) -> some View { IntroView(model: IntroModel(session: session, testSignIn: testSignIn), legal: legal, navigator: navigator) }
+    public func makeBlockedView(navigator: any Navigator) -> some View { BlockedAccountView(model: BlockedAccountModel(session: session), navigator: navigator) }
     public func makeStartView(navigator: any Navigator) -> some View { AccountStartView(model: AccountStartModel(useCases: useCases), navigator: navigator) }
     public func makeTermsView(navigator: any Navigator) -> some View { TermsView(model: TermsModel(useCases: useCases, session: session), legal: legal, navigator: navigator) }
     public func makeProfileView(navigator: any Navigator) -> some View { ProfileView(model: ProfileModel(useCases: useCases, session: session), navigator: navigator) }

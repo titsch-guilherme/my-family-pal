@@ -265,6 +265,20 @@ import Testing
         #expect(await w.alerts.ended == 1, "a Live Activity sai junto")
     }
 
+    @Test("[RF-IDF-AUTH-012] C01 a blocked account leaves no session nor workout waiting to be sent on the device")
+    func blockedAccountLeavesNothing() async throws {
+        let w = await World()
+        let (model, flow, _) = try await opened(w)
+        await w.gateway.setOffline(true)
+        model.logCurrentSet()
+        model.finish()
+        _ = await SummaryModel(useCases: w.uc, flow: flow).save()
+        #expect(await !w.store.pendingUploads().isEmpty)
+        await w.uc.accountBlocked()
+        #expect(await w.store.pendingUploads().isEmpty)
+        #expect(await w.store.open().isEmpty)
+    }
+
     @Test("[RF-SAU-EXECUCAO-008] C01 Salvar recusado pelo serviço avisa e mantém a sessão")
     func refusedSaveKeepsSession() async throws {
         let w = await World()

@@ -68,6 +68,7 @@ struct RootView: View {
     @ViewBuilder private func entryView(_ route: MFPNavigation.Route) -> some View {
         switch route {
         case .intro: dependencies.account.makeIntroView(navigator: router)
+        case .accountBlocked: dependencies.account.makeBlockedView(navigator: router)
         case .accountStart: dependencies.account.makeStartView(navigator: router)
         case .accountTerms: dependencies.account.makeTermsView(navigator: router)
         default: dependencies.family.makeCreateFamilyView(navigator: router)
