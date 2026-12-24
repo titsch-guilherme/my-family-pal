@@ -602,9 +602,9 @@
       "tema": "claro",
       "descricao": "Teto e limites",
       "roteiro": "bko-uso-do-assistente-config",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 16207)",
-      "sha": "d4caee5e3",
-      "capturado_em": "2026-12-24T11:24:38",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 31378)",
+      "sha": "f17f6e6d",
+      "capturado_em": "2026-12-24T11:39:29",
       "origem": "playwright"
     },
     {
@@ -628,9 +628,9 @@
       "tema": "claro",
       "descricao": "Teto e limites",
       "roteiro": "bko-uso-do-assistente-config",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 16207)",
-      "sha": "d4caee5e3",
-      "capturado_em": "2026-12-24T11:24:40",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 31378)",
+      "sha": "f17f6e6d",
+      "capturado_em": "2026-12-24T11:39:31",
       "origem": "playwright"
     },
     {
@@ -649,9 +649,9 @@
       "tema": "claro",
       "descricao": "Teto e limites para Suporte e Leitura",
       "roteiro": "bko-uso-do-assistente-config-leitura",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 16207)",
-      "sha": "d4caee5e3",
-      "capturado_em": "2026-12-24T11:25:21",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 31378)",
+      "sha": "f17f6e6d",
+      "capturado_em": "2026-12-24T11:40:16",
       "origem": "playwright"
     },
     {
@@ -670,9 +670,9 @@
       "tema": "claro",
       "descricao": "Teto e limites para Suporte e Leitura",
       "roteiro": "bko-uso-do-assistente-config-leitura",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 16207)",
-      "sha": "d4caee5e3",
-      "capturado_em": "2026-12-24T11:25:25",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 31378)",
+      "sha": "f17f6e6d",
+      "capturado_em": "2026-12-24T11:40:19",
       "origem": "playwright"
     },
     {
@@ -690,9 +690,9 @@
       "tema": "claro",
       "descricao": "Exceções por família",
       "roteiro": "bko-uso-do-assistente-familias",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 16207)",
-      "sha": "d4caee5e3",
-      "capturado_em": "2026-12-24T11:25:27",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 31378)",
+      "sha": "f17f6e6d",
+      "capturado_em": "2026-12-24T11:40:22",
       "origem": "playwright"
     },
     {
@@ -710,9 +710,9 @@
       "tema": "claro",
       "descricao": "Exceções por família",
       "roteiro": "bko-uso-do-assistente-familias",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 16207)",
-      "sha": "d4caee5e3",
-      "capturado_em": "2026-12-24T11:25:29",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 31378)",
+      "sha": "f17f6e6d",
+      "capturado_em": "2026-12-24T11:40:24",
       "origem": "playwright"
     },
     {
@@ -733,9 +733,9 @@
       "tema": "claro",
       "descricao": "Teto e limite fora da faixa",
       "roteiro": "bko-uso-do-assistente-fora-da-faixa",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 16207)",
-      "sha": "339fc64c1",
-      "capturado_em": "2026-12-24T11:30:29",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 31378)",
+      "sha": "f17f6e6d",
+      "capturado_em": "2026-12-24T11:39:59",
       "origem": "playwright"
     },
     {
@@ -756,9 +756,9 @@
       "tema": "claro",
       "descricao": "Teto e limite fora da faixa",
       "roteiro": "bko-uso-do-assistente-fora-da-faixa",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 16207)",
-      "sha": "339fc64c1",
-      "capturado_em": "2026-12-24T11:30:33",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 31378)",
+      "sha": "f17f6e6d",
+      "capturado_em": "2026-12-24T11:40:03",
       "origem": "playwright"
     },
     {
@@ -777,9 +777,9 @@
       "tema": "claro",
       "descricao": "Teto mais baixo: aviso de impacto",
       "roteiro": "bko-uso-do-assistente-impacto",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 16207)",
-      "sha": "d4caee5e3",
-      "capturado_em": "2026-12-24T11:26:51",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 31378)",
+      "sha": "f17f6e6d",
+      "capturado_em": "2026-12-24T11:39:35",
       "origem": "playwright"
     },
     {
@@ -798,9 +798,9 @@
       "tema": "claro",
       "descricao": "Teto mais baixo: aviso de impacto",
       "roteiro": "bko-uso-do-assistente-impacto",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 16207)",
-      "sha": "d4caee5e3",
-      "capturado_em": "2026-12-24T11:26:55",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 31378)",
+      "sha": "f17f6e6d",
+      "capturado_em": "2026-12-24T11:39:39",
       "origem": "playwright"
     },
     {
@@ -819,9 +819,9 @@
       "tema": "claro",
       "descricao": "Limite do pedido: cortes em 7 dias",
       "roteiro": "bko-uso-do-assistente-impacto-limite",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 16207)",
-      "sha": "d4caee5e3",
-      "capturado_em": "2026-12-24T11:27:07",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 31378)",
+      "sha": "f17f6e6d",
+      "capturado_em": "2026-12-24T11:39:50",
       "origem": "playwright"
     },
     {
@@ -840,9 +840,9 @@
       "tema": "claro",
       "descricao": "Limite do pedido: cortes em 7 dias",
       "roteiro": "bko-uso-do-assistente-impacto-limite",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 16207)",
-      "sha": "d4caee5e3",
-      "capturado_em": "2026-12-24T11:27:11",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 31378)",
+      "sha": "f17f6e6d",
+      "capturado_em": "2026-12-24T11:39:54",
       "origem": "playwright"
     },
     {
@@ -861,9 +861,9 @@
       "tema": "claro",
       "descricao": "Teto mais alto: famílias que voltam",
       "roteiro": "bko-uso-do-assistente-impacto-sobe",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 16207)",
-      "sha": "d4caee5e3",
-      "capturado_em": "2026-12-24T11:26:59",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 31378)",
+      "sha": "f17f6e6d",
+      "capturado_em": "2026-12-24T11:39:43",
       "origem": "playwright"
     },
     {
@@ -882,9 +882,9 @@
       "tema": "claro",
       "descricao": "Teto mais alto: famílias que voltam",
       "roteiro": "bko-uso-do-assistente-impacto-sobe",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 16207)",
-      "sha": "d4caee5e3",
-      "capturado_em": "2026-12-24T11:27:03",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 31378)",
+      "sha": "f17f6e6d",
+      "capturado_em": "2026-12-24T11:39:47",
       "origem": "playwright"
     },
     {
@@ -904,9 +904,9 @@
       "tema": "claro",
       "descricao": "Visão do mês",
       "roteiro": "bko-uso-do-assistente-painel",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 16207)",
-      "sha": "d4caee5e3",
-      "capturado_em": "2026-12-24T11:24:34",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 31378)",
+      "sha": "f17f6e6d",
+      "capturado_em": "2026-12-24T11:39:24",
       "origem": "playwright"
     },
     {
@@ -926,9 +926,9 @@
       "tema": "claro",
       "descricao": "Visão do mês",
       "roteiro": "bko-uso-do-assistente-painel",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 16207)",
-      "sha": "d4caee5e3",
-      "capturado_em": "2026-12-24T11:24:36",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 31378)",
+      "sha": "f17f6e6d",
+      "capturado_em": "2026-12-24T11:39:26",
       "origem": "playwright"
     },
     {
@@ -946,9 +946,9 @@
       "tema": "claro",
       "descricao": "Mudança salva",
       "roteiro": "bko-uso-do-assistente-salvo",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 16207)",
-      "sha": "d4caee5e3",
-      "capturado_em": "2026-12-24T11:27:23",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 31378)",
+      "sha": "f17f6e6d",
+      "capturado_em": "2026-12-24T11:40:08",
       "origem": "playwright"
     },
     {
@@ -966,9 +966,9 @@
       "tema": "claro",
       "descricao": "Mudança salva",
       "roteiro": "bko-uso-do-assistente-salvo",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 16207)",
-      "sha": "d4caee5e3",
-      "capturado_em": "2026-12-24T11:27:28",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 31378)",
+      "sha": "f17f6e6d",
+      "capturado_em": "2026-12-24T11:40:12",
       "origem": "playwright"
     }
   ]
