@@ -32,3 +32,21 @@ it('[RF-APP-DADOS-006] C04 O serviço ainda não mostra o item novo: quem acabou
   expect((await createHttpHealthGateway(http).getHousehold()).members.map((m) => m.displayName)).toEqual(['Guilherme', 'Leo']);
   expect(asked).toEqual(['2', '2']);
 });
+
+it('[RF-APP-DADOS-006] o que se grava aqui fica anotado para as leituras dos outros módulos, como o objetivo no Início (DIV-379)', async () => {
+  const versions = [{ aggregateId: 'entry/e-1', version: 1 }, { aggregateId: 'goal/g-1', version: 2 }];
+  const http: HttpClient = {
+    request: async <T>(request: HttpRequest) => ({
+      status: 200,
+      headers: new Headers(),
+      data: (request.path.endsWith('GetMyContext')
+        ? { family: { familyId: 'f-1', memberId: 'm-1', kind: 'adult' } }
+        : request.path.endsWith('ListFamilyMembers')
+          ? { items: [guilherme], nextToken: null }
+          : { commandId: 'c-1', status: 'accepted', aggregateId: 'e-1', result: {}, versions }) as T,
+      correlationId: 'c',
+    }),
+  };
+  await createHttpHealthGateway(http).recordProgress({ memberId: 'm-1', measureId: 'body-weight', value: 84, unit: 'kg' } as never);
+  expect(versions.map((v) => readYourWritesOf(http).minVersion(v.aggregateId))).toEqual([1, 2]);
+});
