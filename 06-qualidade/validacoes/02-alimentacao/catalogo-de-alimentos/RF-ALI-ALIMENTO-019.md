@@ -90,7 +90,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E2 | 2026-12-23 | `7fdb5751` | Local (Vitest) | passou | branch `claude/project-thread-l8lig3` (PR do web); módulos `foods` e `menu` do web-app |
 | E3 | 2026-12-23 | `ee503107` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#465, depois de trazer a main; módulos `foods` e `menu` do web-app e capturas do web refeitas |
 | E4 | 2026-12-24 | `82f57fef` | Local (Vitest) | passou | revisão do PR titsch-guilherme/my-family-pal#474; command-side e query-side do `servico-alimentacao`, módulos `foods` e `menu` do web-app |
-| E5 | 2026-12-24 | `9dbdab46` | Local (Vitest) | passou | texto sem artigo (DEC-1187), capturas refeitas e jornada E2E web 02/12 contra dev (C01 a C03); módulos `foods` e `menu` do web-app |
+| E5 | 2026-12-24 | `9dbdab46` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#489: texto sem artigo (DEC-1187), capturas refeitas e jornada E2E web 02/12 contra dev (C01 a C03); módulos `foods` e `menu` do web-app |
 | E6 | 2026-12-23 | `7b3eb92b` | Local (JVM, Gradle) | passou | branch `claude/no-cardapio-android-u09xzi` (PR do Android); módulos `feature:foods` e `feature:menu` |
 | E7 | 2026-12-24 | `c5397588` | Local (JVM, Gradle) | passou | revisão do PR titsch-guilherme/my-family-pal#480, na nuvem; módulos `feature:foods` e `feature:menu`, junto com a main |
 
