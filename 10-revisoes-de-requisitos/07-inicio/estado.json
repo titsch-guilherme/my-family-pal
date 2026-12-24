@@ -1,6 +1,6 @@
 {
   "modulo": "07-inicio",
-  "atualizado": "2026-12-24T01:06:23",
+  "atualizado": "2026-12-23T21:00:12",
   "itens": {
     "MOD:07-inicio": {
       "tipo": "MOD",
@@ -2233,6 +2233,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "322dbe14ab5ce256"
+        },
+        {
+          "rodada": "2026-12-20-r10",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-003: vale o RF aprovado (RF-INI-PAINEL-005 C01)",
+          "divergencias": [
+            "DIV-376"
+          ],
+          "hash": "37e87a4e34bfb7b9",
+          "hash_anterior": "322dbe14ab5ce256",
+          "feedback": "correção mecânica (DEC-003: vale o RF aprovado (RF-INI-PAINEL-005 C01)); DIV-376"
         }
       ],
       "decisao": "aprovado",
@@ -2240,7 +2254,7 @@
       "data": "2026-12-20",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "322dbe14ab5ce256"
+      "hash": "37e87a4e34bfb7b9"
     },
     "PQ:INI-P-18": {
       "tipo": "PQ",

@@ -3,7 +3,7 @@ id: REV-INI-CORRECOES-MECANICAS
 status: registro
 deriva_de: [08-governanca/backlog/divergencias.md, 08-governanca/atas-e-decisoes/decisoes-de-implementacao.md]
 afeta: [10-revisoes-de-requisitos/07-inicio/estado.json]
-atualizado: 2026-12-24
+atualizado: 2026-12-23
 ---
 
 # Correções mecânicas — 07-inicio
@@ -18,3 +18,4 @@ Itens aprovados que mudaram só para obedecer a algo já aprovado, sem escolha n
 | 2026-12-23 | Artefato ART-TEXTOS | DIV-1185 | DEC-003: valem o RF aprovado (ALIMENTO-019) e os textos da tela aprovada | Textos do "No cardápio" do alimento e da porção de um alimento no cardápio, só do web; nenhum texto existente mudou | `fd9e1d08` → `59aef99c` |
 | 2026-12-24 | Artefato ART-TEXTOS | DIV-375 | DEC-319 (INI-P-25, r11 do 07): o painel substitui a tela Inicio no web; nenhum texto mudou, só os destinos, e saíram dois textos sem uso | — | `59aef99c` → `0d890cc4` |
 | 2026-12-24 | Artefato ART-TEXTOS | DIV-1186 | DEC-003: valem a regra (RN-ALI-CARDAPIO-015) e a tela aprovadas | Textos de fechar e empilhar os avisos do cardápio, só do web; o singular "Mais 1 aviso" não está no protótipo; nenhum texto existente mudou | `0d890cc4` → `9be5f238` |
+| 2026-12-23 | Componente Widget | DIV-376 | DEC-003: vale o RF aprovado (RF-INI-PAINEL-005 C01) | Quadrado cresce quando o conteúdo não cabe; valor de 22 px na área de até 350 px | `322dbe14` → `37e87a4e` |
