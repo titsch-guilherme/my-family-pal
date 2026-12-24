@@ -2,7 +2,7 @@
 id: VAL-RF-BKO-AUDIT-003
 status: rascunho
 deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/trilha-de-auditoria/historias-de-usuario]
-afeta: []
+afeta: [servico-alimentacao, servico-identidade-familia, servico-saude, mcp-backoffice]
 rf: RF-BKO-AUDIT-003
 status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
 atualizado: 2026-12-24
@@ -59,7 +59,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
-| E1 | 2026-12-24 | `SHAHERE` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#PRNUM; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
+| E1 | 2026-12-24 | `77f77aa13` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#PRNUM; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
 
 ## 3. RNF verificados junto
 
