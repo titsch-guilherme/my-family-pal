@@ -12545,8 +12545,8 @@
       ]
     },
     "assistant.workout.limit": {
-      "en-US": "Weight goes up to {max} kg. Nothing was logged.",
-      "pt-BR": "A carga vai até {max} kg. Nada foi registrado.",
+      "en-US": "Weight goes up to {max}. Nothing was logged.",
+      "pt-BR": "A carga vai até {max}. Nada foi registrado.",
       "destinos": [
         "android:assistant",
         "ios:assistant",
