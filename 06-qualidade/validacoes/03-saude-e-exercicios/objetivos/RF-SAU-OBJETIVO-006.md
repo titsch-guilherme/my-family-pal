@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/objetivos
 afeta: [servico-saude, app-android, app-ios, web-app]
 rf: RF-SAU-OBJETIVO-006
 status_teste: automatizado   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-18
+atualizado: 2026-12-24
 ---
 
 # Validação — RF-SAU-OBJETIVO-006 Excluir objetivo
@@ -17,33 +17,34 @@ Formato e regras: [`06-qualidade/validacoes`](../../README.md).
 
 Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que esta validação cobre e a execução que o validou. `—` = ainda não validado. Se um artefato muda, o registro fica **a revalidar** (ver [Revisitar após mudança](../../README.md#revisitar-a-validação-quando-algo-muda)).
 
-| Tipo | Artefato | Hash | Validado por | Falta revalidar |
-|---|---|---|---|---|
-| RF | `RF-SAU-OBJETIVO-006` | `d6115c4557e95b4d` | E2 | — |
-| Cenário | `Objetivo sem registros além do inicial` | `cd0398fb2e7000ad` | E2 | — |
-| Cenário | `Objetivo com histórico` | `6c1398dc7b9238c3` | E2 | — |
-| RN | `RN-SAU-OBJETIVO-007` | `df66ffad67ffdace` | E2 | — |
-| Contrato | `codigo/contratos/health/commands/DeleteGoal.v1.json` | `d8f64bc35057d504` | E2 | — |
-| Contrato | `codigo/contratos/health/events/GoalDeleted.v1.json` | `40180858f7331941` | E2 | — |
-| Tela | `saude-e-exercicios/Objetivos` | `3f3266cf048c2cf1` | E13 | ios |
-| Componente | `ActionDock` | `d67f7589857e9fd0` | E3 | — |
-| Componente | `Avatar` | `6401c9f0d21fa338` | E2 | — |
-| Componente | `Badge` | `ee6d5a9ea892e214` | E2 | — |
-| Componente | `Banner` | `ccded58ba9b878c6` | E2 | — |
-| Componente | `Button` | `14619664fcc3d575` | E2 | — |
-| Componente | `Checkbox` | `ea5728feccf3b51b` | E2 | — |
-| Componente | `Chip` | `e8dd6477845bc4e8` | E2 | — |
-| Componente | `EmptyState` | `e81b481a75b072a7` | E2 | — |
-| Componente | `Field` | `d52ff7b13a7cc200` | E2 | — |
-| Componente | `IconButton` | `9f61e15a74322502` | E2 | — |
-| Componente | `ListItem` | `e28783b7588ad6d2` | E2 | — |
-| Componente | `NavigationRail` | `6018bfc482d1154d` | E5 | ios |
-| Componente | `ProgressBar` | `0eee6fe36a1ffd6d` | E2 | — |
-| Componente | `SegmentedControl` | `7abe6fd2d73d2460` | E2 | — |
-| Componente | `Sheet` | `3bc0c698c67722db` | E3 | — |
-| Componente | `Snackbar` | `40edabe787a2d1cc` | E2 | — |
-| Componente | `TabBar` | `09a5d97222cbf08e` | E2 | — |
-| Componente | `TopBar` | `b587f4f3dccd38b7` | E2 | — |
+| Tipo | Artefato | Hash | Validado por |
+|---|---|---|---|
+| RF | `RF-SAU-OBJETIVO-006` | `d6115c4557e95b4d` | E2 |
+| Cenário | `Objetivo sem registros além do inicial` | `cd0398fb2e7000ad` | E2 |
+| Cenário | `Objetivo com histórico` | `6c1398dc7b9238c3` | E2 |
+| RN | `RN-SAU-OBJETIVO-007` | `df66ffad67ffdace` | E2 |
+| Contrato | `codigo/contratos/health/commands/DeleteGoal.v1.json` | `d8f64bc35057d504` | E2 |
+| Contrato | `codigo/contratos/health/events/GoalDeleted.v1.json` | `40180858f7331941` | E2 |
+| Tela | `saude-e-exercicios/Objetivos` | `ef6feba960dd9924` | E15 |
+| Componente | `ActionDock` | `d67f7589857e9fd0` | E3 |
+| Componente | `Avatar` | `6401c9f0d21fa338` | E2 |
+| Componente | `Badge` | `ee6d5a9ea892e214` | E2 |
+| Componente | `Banner` | `ccded58ba9b878c6` | E2 |
+| Componente | `Button` | `14619664fcc3d575` | E2 |
+| Componente | `Checkbox` | `ea5728feccf3b51b` | E2 |
+| Componente | `Chip` | `7b4bc821aeb40fc0` | E15 |
+| Componente | `EmptyState` | `e81b481a75b072a7` | E2 |
+| Componente | `Field` | `d52ff7b13a7cc200` | E2 |
+| Componente | `IconButton` | `9f61e15a74322502` | E2 |
+| Componente | `ListItem` | `e28783b7588ad6d2` | E2 |
+| Componente | `NavigationRail` | `6018bfc482d1154d` | E15 |
+| Componente | `ProgressBar` | `0eee6fe36a1ffd6d` | E2 |
+| Componente | `SegmentedControl` | `7abe6fd2d73d2460` | E2 |
+| Componente | `SessionBar` | `ec1771b240ca363b` | E15 |
+| Componente | `Sheet` | `3bc0c698c67722db` | E3 |
+| Componente | `Snackbar` | `4043294fb5739ed8` | E15 |
+| Componente | `TabBar` | `09a5d97222cbf08e` | E2 |
+| Componente | `TopBar` | `b587f4f3dccd38b7` | E2 |
 
 ## 1. Critérios de aceite → testes
 
@@ -53,12 +54,12 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|---|
 | C01 Objetivo sem registros além do inicial | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-objetivos-progresso.test.ts` | Local (Vitest) | E3 | passou |
 | C01 Objetivo sem registros além do inicial | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauObjetivo006Test.kt` | Local (JVM, Gradle) | E14 | passou |
-| C01 Objetivo sem registros além do inicial | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-objetivo-006.test.tsx` | Local (Vitest) | E14 | passou |
+| C01 Objetivo sem registros além do inicial | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-objetivo-006.test.tsx` | Local (Vitest) | E15 | passou |
 | C02 Objetivo com histórico | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-objetivos-progresso.test.ts` | Local (Vitest) | E3 | passou |
 | C02 Objetivo com histórico | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauObjetivo006Test.kt` | Local (JVM, Gradle) | E14 | passou |
 | C01 Objetivo sem registros além do inicial | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauObjetivo006ScreenTest.kt` | Local (JVM, Gradle) | E14 | passou |
 | C02 Objetivo com histórico | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauObjetivo006ScreenTest.kt` | Local (JVM, Gradle) | E14 | passou |
-| C02 Objetivo com histórico | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-objetivo-006.test.tsx` | Local (Vitest) | E14 | passou |
+| C02 Objetivo com histórico | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-objetivo-006.test.tsx` | Local (Vitest) | E15 | passou |
 | C01 Objetivo sem registros além do inicial | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauObjetivo006Tests.swift` | Local (swift test, macOS) | E3 | passou |
 | C02 Objetivo com histórico | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauObjetivo006Tests.swift` | Local (swift test, macOS) | E3 | passou |
 
@@ -82,6 +83,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E12 | 2026-12-17 | `ee0a1db28` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#317 (testes de tela de Objetivos e Medidas) |
 | E13 | 2026-12-18 | `d47c12ac3` | Local macOS: JVM (Gradle) e Vitest/Chromium | passou | PR titsch-guilherme/my-family-pal#317: app-android unit-jvm 743, web-app goals 104, workouts 248, ui-web 88 |
 | E14 | 2026-12-18 | `7f6c61bf0` | Local macOS: JVM (Gradle) e Vitest | passou | PR titsch-guilherme/my-family-pal#317: depois da main com o Card novo; app-android unit-jvm 743, web-app goals 104, ui-web 88 |
+| E15 | 2026-12-24 | `da4070798` | Nuvem (Linux): Vitest e Chromium | passou | DIV-1630: web-app goals 118, workouts 317, ui-web 117, teclado 16; capturas web da tela refeitas, ≥ 99,7% |
 
 ## 3. RNF verificados junto
 
@@ -99,6 +101,8 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V3 | 2026-12-17 | só web: Componente `NavigationRail` 4feab192→6018bfc4 | C01, C02 | — | E4 |
 | V4 | 2026-12-17 | só and: Componente `NavigationRail` falta em and, ios | C01, C02 | — | E5 |
 | V5 | 2026-12-18 | só and, web: Tela `saude-e-exercicios/Objetivos` 2e5e69d4→3f3266cf; Componente `NavigationRail` falta em ios | C01, C02 | — | E13 |
+| V6 | 2026-12-24 | só web: Tela `saude-e-exercicios/Objetivos` 3f3266cf→ef6feba9; Componente `Chip` e8dd6477→7b4bc821; Componente `NavigationRail` falta em ios; Componente `SessionBar` novo; Componente `Snackbar` 40edabe7→4043294f | C01, C02 | — | E15 |
+| V7 | 2026-12-24 | só and, ios: Tela `saude-e-exercicios/Objetivos` falta em and, ios; Componente `Chip` falta em and, ios; Componente `NavigationRail` falta em ios; Componente `SessionBar` falta em and, ios; Componente `Snackbar` falta em and, ios | — | C01: a mudança não toca o que o critério confere (a tela ganhou só os estados do cartão do treino em andamento, do RF-SAU-EXECUCAO-015, o Chip uma variante que Objetivos não usa, e o Snackbar só a posição, da DEC-1050, e a NavigationRail nova já passou no iPhone na suíte da E15 do RF-SAU-OBJETIVO-005), por isso não foi reexecutado neste app; C02: a mudança não toca o que o critério confere (a tela ganhou só os estados do cartão do treino em andamento, do RF-SAU-EXECUCAO-015, o Chip uma variante que Objetivos não usa, e o Snackbar só a posição, da DEC-1050, e a NavigationRail nova já passou no iPhone na suíte da E15 do RF-SAU-OBJETIVO-005), por isso não foi reexecutado neste app | E15 |
 
 ## 5. Critérios retirados
 

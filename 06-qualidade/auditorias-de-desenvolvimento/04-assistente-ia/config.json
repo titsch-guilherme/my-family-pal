@@ -13,6 +13,18 @@
    "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit={saida}"
   },
   {
+   "componente": "servico-alimentacao",
+   "nome": "alimentacao-query-side",
+   "pasta": "codigo/servicos/servicos-cqrs/servico-alimentacao/query-side",
+   "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit={saida}"
+  },
+  {
+   "componente": "servico-saude",
+   "nome": "saude-query-side",
+   "pasta": "codigo/servicos/servicos-cqrs/servico-saude/query-side",
+   "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit={saida}"
+  },
+  {
    "componente": "web-app",
    "nome": "assistant",
    "pasta": "codigo/apps/web-app/modules/assistant",
