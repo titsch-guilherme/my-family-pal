@@ -7,7 +7,8 @@ status: ativo
 - **Receitas (`RF-BKO-API-004`):** as cinco operações, com o caso de uso do app e o autor "Equipe My Family Pal" (DEC-1500), prévia que não grava (DEC-1501) e as funções `AdminCommand` e `AdminQuery` na API dos operadores.
 - **Cardápio (`RF-BKO-API-003`):** ler, trocar uma refeição e gerar um rascunho, pelo mesmo espelho. O responsável decidiu que o operador vê a cobertura das metas (DEC-1502).
 - **Alimentos, metas e restrições (`RF-BKO-API-005`):** os alimentos próprios da família, a meta diária e as restrições de um membro, e o diário só para leitura. O que é de saúde pede revelação ativa, e nem a prévia nem a trilha dizem o valor (DEC-1504).
+- **Treinos e objetivos (`RF-BKO-API-009`):** treinos, plano, objetivos, progresso e avaliações de um membro, com revelação ativa e sem escrever em sessões (DEC-1505). O serviço de saúde passa a ter as duas funções de gestão.
 - Combinado com a frente do catálogo base: a rota genérica `{name}` da alimentação é destas funções, e as do catálogo usam rotas exatas (`operations` em `managementRoutes`).
 - Combinado com a frente da busca e das fichas: revelar dado sensível nos serviços vem no PR dela; os dados de um membro e a saúde dependem dele.
-- **Falta:** treinos e objetivos (`RF-BKO-API-009`), e provar em dev com o DynamoDB real.
+- **Falta:** provar em dev com o DynamoDB real.
 - Faixa desta frente: 1500 a 1519 para DEC, DIV e PQ.

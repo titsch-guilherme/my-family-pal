@@ -15,7 +15,8 @@ Treinos, objetivos e progresso (módulo 03). Trata dados de saúde (sensíveis):
 |---|---|
 | Parte de | [servicos-cqrs](../README.md) |
 | Rota | `/api/health/v1/commands/<Command>` e `/api/health/v1/queries/<Query>` (prod: `https://my-family-pal.com/api/health/...`; dev: `https://dev.my-family-pal.com/api/health/...`), conforme ADR-0018 |
-| RF | `01-requisitos-funcionais/03-saude-e-exercicios` |
+| Gestão | `Admin<Nome>` na API do backoffice, em funções próprias (`AdminCommand`, `AdminQuery`), com o caso de uso do app e o autor "Equipe My Family Pal" (ADR-0061, DEC-1500). Hoje: treinos, plano, objetivos, progresso e avaliações (os dois últimos só leitura), com revelação ativa |
+| RF | `01-requisitos-funcionais/03-saude-e-exercicios`; gestão: `RF-BKO-API-009` |
 | Código | [`codigo/servicos/servicos-cqrs/servico-saude`](../../../codigo/servicos/servicos-cqrs/servico-saude/README.md) (`command-side` e `query-side`, gerados de `_template-servico`) |
 | Contratos | `03-arquitetura/01-sistema/03-cqrs-e-eventos` e `codigo/contratos/` |
 | Dono / status | A definir / em implementação (24 commands e 12 queries de `codigo/contratos/health`, testes por cenário dos RF do módulo 03) |
