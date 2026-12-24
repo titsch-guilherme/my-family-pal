@@ -90,6 +90,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C06 Unidade configurada no app | ali | N/A | N/A — a conversão para oz é do cliente; o serviço guarda g e mL (ADR-0047) | — | — | — |
 | C06 Unidade configurada no app | ios | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
 | C06 Unidade configurada no app | web | mockado | `codigo/apps/web-app/modules/menu/tests/rf-ali-compras-002.test.tsx` | Local (Vitest) | E3 | passou |
+| C01 Aprovar o cardápio preenche a lista | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCompras002Test.kt` | Local (JVM, Gradle) | E4 | passou |
+| C06 Unidade configurada no app | and | mockado | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCompras002Test.kt` | Local (JVM, Gradle) | E4 | passou |
 
 ## 2. Execuções
 
@@ -100,6 +102,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E1 | 2026-12-24 | `0289b969` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#475; `command-side` 214 de 214 e `query-side` 190 de 190 |
 | E2 | 2026-12-24 | `0793f8e7` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#475; módulo `menu` do web-app 84 de 84 |
 | E3 | 2026-12-24 | `ea7ba246` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#475, com a `main` em `141fb32f`; `command-side` 214 de 214, `query-side` 190 de 190 e módulo `menu` do web-app 86 de 86 |
+| E4 | 2026-12-24 | `550f48a51` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#601; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 
 ## 3. RNF verificados junto
 

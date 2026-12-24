@@ -73,6 +73,12 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C06 Lista no limite | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-compras-004.test.ts` | Local (Vitest) | E1 | passou |
 | C06 Lista no limite | ios | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
 | C06 Lista no limite | web | mockado | `codigo/apps/web-app/modules/menu/tests/rf-ali-compras-004.test.tsx` | Local (Vitest) | E2 | passou |
+| C01 Adicionar vários itens seguidos | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCompras004Test.kt` | Local (JVM, Gradle) | E3 | passou |
+| C02 Texto vazio | and | mockado | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCompras004Test.kt` | Local (JVM, Gradle) | E3 | passou |
+| C03 Editar um item escrito | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCompras004Test.kt` | Local (JVM, Gradle) | E3 | passou |
+| C04 Editar um item do cardápio | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCompras004Test.kt` | Local (JVM, Gradle) | E3 | passou |
+| C05 Remover e desfazer | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCompras004Test.kt` | Local (JVM, Gradle) | E3 | passou |
+| C06 Lista no limite | and | mockado | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCompras004Test.kt` | Local (JVM, Gradle) | E3 | passou |
 
 ## 2. Execuções
 
@@ -82,6 +88,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|
 | E1 | 2026-12-24 | `0289b969` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#475; `command-side` 214 de 214 e `query-side` 190 de 190 |
 | E2 | 2026-12-24 | `0793f8e7` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#475; módulo `menu` do web-app 84 de 84 |
+| E3 | 2026-12-24 | `550f48a51` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#601; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 
 ## 3. RNF verificados junto
 
