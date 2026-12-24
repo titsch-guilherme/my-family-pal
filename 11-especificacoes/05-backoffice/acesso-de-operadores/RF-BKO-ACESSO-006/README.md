@@ -11,13 +11,13 @@ atualizado: 2026-12-24
 
 _Gerado por `11-especificacoes/_ferramentas/especificacao.py`; não edite à mão._
 
-Requisito: [RF-BKO-ACESSO-006](../../../../01-requisitos-funcionais/05-backoffice/capacidades/acesso-de-operadores/historias-de-usuario/README.md#rf-bko-acesso-006--gerir-operadores) · capacidade `acesso-de-operadores` · revisão: aprovado em 2026-12-13-r01 · registro de validação: `06-qualidade/validacoes/05-backoffice/acesso-de-operadores/RF-BKO-ACESSO-006.md`
+Requisito: [RF-BKO-ACESSO-006](../../../../01-requisitos-funcionais/05-backoffice/capacidades/acesso-de-operadores/historias-de-usuario/README.md#rf-bko-acesso-006--gerir-operadores) · capacidade `acesso-de-operadores` · revisão: aprovado em 2026-12-24-r12 · registro de validação: `06-qualidade/validacoes/05-backoffice/acesso-de-operadores/RF-BKO-ACESSO-006.md`
 
 ## Specs por componente
 
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
-| `servico-backoffice` | [servico-backoffice.md](servico-backoffice.md) | em implementação | pronta |
+| `servico-backoffice` | [servico-backoffice.md](servico-backoffice.md) | a atualizar | pronta |
 | `web-admin-app` | [web-admin-app.md](web-admin-app.md) | a fazer | pronta |
 
 ## Contratos (costura entre componentes)
@@ -32,4 +32,4 @@ Requisito: [RF-BKO-ACESSO-006](../../../../01-requisitos-funcionais/05-backoffic
 
 ## Design
 
-[Operadores](../../../../05-design/telas/3-aprovado/backoffice/Operadores/README.md) · componentes do design system: Avatar, Badge, Button, Card, DataTable, Field, InlineConfirm, NavigationRail, SegmentedControl, Sheet, Snackbar
+[Operadores](../../../../05-design/telas/3-aprovado/backoffice/Operadores/README.md) · componentes do design system: Avatar, Badge, Button, Card, Checkbox, DataTable, Field, NavigationRail, SegmentedControl, Sheet, Snackbar

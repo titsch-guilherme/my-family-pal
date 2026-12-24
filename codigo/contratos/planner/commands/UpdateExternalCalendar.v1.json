@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/planner/commands/UpdateExternalCalendar.v1.json",
+  "title": "UpdateExternalCalendar",
+  "description": "Liga ou desliga uma agenda conectada e muda nome, dono e detalhe. Passar para \"Só ocupado\" apaga o texto já guardado.",
+  "x-contract": {
+    "id": "CMD-UpdateExternalCalendar",
+    "service": "planner",
+    "route": "POST /api/planner/v1/commands/UpdateExternalCalendar",
+    "authorization": "adulto que conectou",
+    "events": [
+      "EVT-ExternalCalendarUpdated"
+    ],
+    "aggregateId": "calendarId",
+    "requirements": [
+      "RF-TAR-AGENDA-003"
+    ]
+  },
+  "x-assistant": {
+    "exposed": false,
+    "tool": null,
+    "confirmation": "none",
+    "description": "Liga ou desliga uma agenda conectada e muda nome, dono e detalhe. Passar para \"Só ocupado\" apaga o texto já guardado."
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "familyId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "calendarId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "enabled": {
+      "type": "boolean"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100,
+      "pattern": "^\\S(.*\\S)?$"
+    },
+    "ownerMemberId": {
+      "oneOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "De quem é; `null` é a família toda."
+    },
+    "detail": {
+      "type": "string",
+      "enum": [
+        "full",
+        "busyOnly"
+      ],
+      "description": "Tudo ou só ocupado (RN-TAR-AGENDA-006)."
+    }
+  },
+  "required": [
+    "familyId",
+    "calendarId",
+    "enabled",
+    "name",
+    "ownerMemberId",
+    "detail"
+  ]
+}

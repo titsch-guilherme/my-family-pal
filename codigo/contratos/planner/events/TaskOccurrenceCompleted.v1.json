@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/planner/events/TaskOccurrenceCompleted.v1.json",
+  "title": "TaskOccurrenceCompleted",
+  "description": "Ocorrência marcada como feita. Schema do campo `data` do envelope.",
+  "x-contract": {
+    "id": "EVT-TaskOccurrenceCompleted",
+    "service": "planner",
+    "type": "mfp.planner.TaskOccurrenceCompleted.v1",
+    "envelope": "CloudEvents 1.0 (03-arquitetura/01-sistema/03-cqrs-e-eventos, seção 4)",
+    "consumers": [
+      "projeções"
+    ],
+    "requirements": [
+      "RF-TAR-QUADRO-005"
+    ]
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "occurrenceKey": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200,
+      "description": "Chave opaca da ocorrência, como veio na leitura (ADR-0087)."
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "routine",
+        "chore"
+      ],
+      "description": "Rotina ou tarefa doméstica."
+    },
+    "completedBy": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Por quem conta."
+    },
+    "completedAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Instante em UTC."
+    }
+  },
+  "required": [
+    "occurrenceKey",
+    "type",
+    "completedBy",
+    "completedAt"
+  ]
+}

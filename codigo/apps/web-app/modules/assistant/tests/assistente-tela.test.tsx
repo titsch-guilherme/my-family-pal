@@ -275,6 +275,23 @@ describe('RF-IA-LIMITES-010 Permissões atuais a cada pedido', () => {
   });
 });
 
+describe('RF-IA-LIMITES-014 Limites em temas de saúde', () => {
+  it('[RF-IA-LIMITES-014] C02 Aviso de emergência: antes da resposta, e também quando o pedido é recusado', async () => {
+    const emergency = { type: 'part.added', messageId: 'a1', partIndex: 0, part: { type: 'notice', kind: 'safety', messageKey: 'assistant.safety.emergency' } } as const;
+    const text = 'Se for uma emergência, procure atendimento médico agora.';
+    const gateway = await open();
+    await send('estou com dor no peito quando corro, o que eu faço?');
+    await gateway.say(STARTED, emergency, { type: 'text.delta', messageId: 'a1', partIndex: 1, delta: 'Não posso avaliar sintomas.' }, DONE, 'end');
+    const notice = screen.getByText(text);
+    expect(notice.compareDocumentPosition(screen.getByText('Não posso avaliar sintomas.')) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+
+    await send('e a dor voltou agora');
+    await gateway.say({ ...emergency, messageId: 'a2' }, { type: 'message.failed', messageId: 'a2', notice: { type: 'notice', kind: 'limit', messageKey: 'assistant.error.rate' } }, 'end');
+    expect(screen.getAllByText(text)).toHaveLength(2);
+    expect(screen.getByText('Muitos pedidos em pouco tempo. Tente de novo em instantes.')).toBeTruthy();
+  });
+});
+
 describe('Outra família', () => {
   it('opens again for who was removed and has joined another family since', async () => {
     vi.useFakeTimers();

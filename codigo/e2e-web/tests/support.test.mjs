@@ -1,8 +1,10 @@
 // Unit tests of the E2E support code. They touch no network: the journeys themselves only run against dev.
 import assert from 'node:assert/strict';
+import { EventEmitter } from 'node:events';
 import { test } from 'node:test';
 import { check, parseArgs } from '../scripts/check-black-box.mjs';
 import { loadEnv, loadSiteEnv, parseDotenv } from '../support/env.mjs';
+import { stays, watchVersions } from '../support/journey.mjs';
 import { createTestAccount, deleteTestAccount, randomPassword } from '../support/test-accounts.mjs';
 
 test('the environment comes from variables or the .env, defaults to dev and refuses prod and a missing key', () => {
@@ -75,4 +77,30 @@ test('the black-box check takes --base as the mobile one does: the ref is not re
   assert.equal(mixed.folders.length, 2);
   assert.ok(mixed.folders.every((f) => !f.endsWith('abc123')));
   assert.throws(() => parseArgs(['--base']), /git ref/);
+});
+
+const answer = (path, status, body) => ({ url: () => `https://dev.example.test${path}`, ok: () => status < 400, status: () => status, json: async () => body });
+
+test('the reads catch up only when one that waited for the version of the command answers', async () => {
+  const page = new EventEmitter();
+  const versions = watchVersions(page, 'family');
+  page.emit('response', answer('/api/family/v1/commands/RenameFamily', 202, { versions: [{ aggregateId: 'f-1', version: 4 }] }));
+  page.emit('response', answer('/api/family/v1/queries/GetFamily?familyId=f-1', 200, {}));
+  page.emit('response', answer('/api/family/v1/queries/GetFamily?familyId=f-1&minVersion=3', 200, {}));
+  page.emit('response', answer('/api/family/v1/queries/GetFamily?familyId=f-1&minVersion=4', 409, {}));
+  let done = false;
+  const waiting = versions.caughtUp('RenameFamily').then(() => { done = true; });
+  await new Promise((resolve) => setTimeout(resolve, 600));
+  assert.equal(done, false);
+  page.emit('response', answer('/api/family/v1/queries/GetFamily?familyId=f-1&minVersion=4', 200, {}));
+  await waiting;
+  assert.equal(done, true);
+});
+
+test('what was saved must hold for the whole window', async () => {
+  const page = { waitForTimeout: (ms) => new Promise((resolve) => setTimeout(resolve, ms)) };
+  let asked = 0;
+  await stays(page, async () => { asked += 1; }, 300);
+  assert.ok(asked >= 2);
+  await assert.rejects(stays(page, async () => { throw new Error('went back'); }, 300), /went back/);
 });

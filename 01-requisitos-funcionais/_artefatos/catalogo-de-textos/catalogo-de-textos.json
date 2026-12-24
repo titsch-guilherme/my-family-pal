@@ -175,7 +175,7 @@
     },
     "web:admin-operators": {
       "plataforma": "web",
-      "arquivo": "codigo/apps/web-admin-app/src/app/operators/texts.generated.ts"
+      "arquivo": "codigo/apps/web-admin-app/src/modules/operator-access/adapters/inbound/ui/texts.generated.ts"
     },
     "web:admin-audit": {
       "plataforma": "web",
@@ -27857,8 +27857,8 @@
       ]
     },
     "opsTeam.roleChanged": {
-      "en-US": "{name}'s new role: {role}.",
-      "pt-BR": "Novo papel de {name}: {role}.",
+      "en-US": "{name}'s roles: {role}.",
+      "pt-BR": "Papéis de {name}: {role}.",
       "parametros": [
         "name",
         "role"
@@ -27898,8 +27898,8 @@
       ]
     },
     "opsTeam.lastAdmin": {
-      "en-US": "This is the last platform administrator. Give this role to someone else first.",
-      "pt-BR": "É o último administrador da plataforma. Dê esse papel a outra pessoa antes.",
+      "en-US": "There must always be an active platform administrator.",
+      "pt-BR": "É preciso manter um administrador da plataforma ativo.",
       "destinos": [
         "web:admin-operators"
       ]
@@ -27951,6 +27951,158 @@
       "pt-BR": "Cada cliente age sempre como o operador que fez o login, com o papel dele. Não existe chave de serviço com acesso próprio.",
       "destinos": [
         "web:admin-operators"
+      ]
+    },
+    "opsTeam.name": {
+      "en-US": "Name",
+      "pt-BR": "Nome",
+      "destinos": [
+        "web:admin-operators"
+      ]
+    },
+    "opsTeam.roles": {
+      "en-US": "Roles",
+      "pt-BR": "Papéis",
+      "destinos": [
+        "web:admin-operators"
+      ]
+    },
+    "opsTeam.inviteDone": {
+      "en-US": "Invitation sent to {email}.",
+      "pt-BR": "Convite enviado para {email}.",
+      "parametros": [
+        "email"
+      ],
+      "destinos": [
+        "web:admin-operators"
+      ]
+    },
+    "opsTeam.resetFactors": {
+      "en-US": "Reset methods",
+      "pt-BR": "Redefinir métodos",
+      "destinos": [
+        "web:admin-operators"
+      ]
+    },
+    "opsTeam.resetTitle": {
+      "en-US": "Reset {name}'s methods?",
+      "pt-BR": "Redefinir os métodos de {name}?",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "web:admin-operators"
+      ]
+    },
+    "opsTeam.resetBody": {
+      "en-US": "Use it when the person lost both the passkey and the authenticator. Both stop working, the sessions end, and {name} gets a new 72-hour invitation.",
+      "pt-BR": "Use quando a pessoa perdeu a passkey e o autenticador. Os dois deixam de valer, as sessões terminam e {name} recebe um convite novo, de 72 horas.",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "web:admin-operators"
+      ]
+    },
+    "opsTeam.reset": {
+      "en-US": "Reset",
+      "pt-BR": "Redefinir",
+      "destinos": [
+        "web:admin-operators"
+      ]
+    },
+    "opsTeam.resetDone": {
+      "en-US": "{name}'s methods were reset. The new invitation is valid for 72 hours.",
+      "pt-BR": "Os métodos de {name} foram redefinidos. O convite novo vale 72 horas.",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "web:admin-operators"
+      ]
+    },
+    "opsTeam.nameRequired": {
+      "en-US": "Enter the name.",
+      "pt-BR": "Informe o nome.",
+      "destinos": [
+        "web:admin-operators"
+      ]
+    },
+    "opsTeam.emailInvalid": {
+      "en-US": "Use an address ending in @my-family-pal.com.",
+      "pt-BR": "Use um endereço @my-family-pal.com.",
+      "destinos": [
+        "web:admin-operators"
+      ]
+    },
+    "opsTeam.rolesRequired": {
+      "en-US": "Choose at least one role.",
+      "pt-BR": "Escolha ao menos um papel.",
+      "destinos": [
+        "web:admin-operators"
+      ]
+    },
+    "opsTeam.alreadyOperator": {
+      "en-US": "This email already belongs to an operator.",
+      "pt-BR": "Este e-mail já é de um operador.",
+      "destinos": [
+        "web:admin-operators"
+      ]
+    },
+    "opsTeam.outcomeUnknown": {
+      "en-US": "We could not confirm whether the change was made. Check the list before trying again.",
+      "pt-BR": "Não deu para confirmar se a mudança foi feita. Confira a lista antes de tentar de novo.",
+      "destinos": [
+        "web:admin-operators"
+      ]
+    },
+    "opsTeam.factorPasskey": {
+      "en-US": "Passkey",
+      "pt-BR": "Passkey",
+      "destinos": [
+        "web:admin-operators"
+      ]
+    },
+    "opsTeam.factorApp": {
+      "en-US": "Authenticator",
+      "pt-BR": "Autenticador",
+      "destinos": [
+        "web:admin-operators"
+      ]
+    },
+    "ops.checkingSession": {
+      "en-US": "Checking your session…",
+      "pt-BR": "Verificando sua sessão…",
+      "destinos": [
+        "web:admin-shell"
+      ]
+    },
+    "ops.finishingSignIn": {
+      "en-US": "Finishing sign-in…",
+      "pt-BR": "Concluindo o login…",
+      "destinos": [
+        "web:admin-shell"
+      ]
+    },
+    "ops.signInFailed": {
+      "en-US": "We could not finish signing you in",
+      "pt-BR": "Não foi possível concluir o login",
+      "destinos": [
+        "web:admin-shell"
+      ]
+    },
+    "ops.notFoundTitle": {
+      "en-US": "Page not found",
+      "pt-BR": "Página não encontrada",
+      "destinos": [
+        "web:admin-shell"
+      ]
+    },
+    "ops.notFoundBody": {
+      "en-US": "Check the address or choose an option from the menu.",
+      "pt-BR": "Confira o endereço ou escolha uma opção do menu.",
+      "destinos": [
+        "web:admin-shell"
       ]
     },
     "onboarding.dialogLabel": {

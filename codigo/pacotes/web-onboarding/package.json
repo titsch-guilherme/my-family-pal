@@ -1,0 +1,21 @@
+{
+  "name": "@mfp/web-onboarding",
+  "version": "0.0.0",
+  "private": true,
+  "license": "UNLICENSED",
+  "type": "module",
+  "description": "Páginas da apresentação dos módulos, o que falta ver neste navegador e o registro do que foi visto (ADR-0091). Usado pelo shell do web-app, que decide se baixa a apresentação, e pelo remote onboarding, que a desenha.",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "jsdom": "31.0.1",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
+  }
+}

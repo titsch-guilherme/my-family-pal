@@ -1,0 +1,419 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/planner/commands/CreateChore.v1.json",
+  "title": "CreateChore",
+  "description": "Cria uma tarefa doméstica: de membros, em revezamento ou livre, com data, hora e repetição opcionais.",
+  "x-contract": {
+    "id": "CMD-CreateChore",
+    "service": "planner",
+    "route": "POST /api/planner/v1/commands/CreateChore",
+    "authorization": "adulto da família",
+    "events": [
+      "EVT-TaskCreated",
+      "EVT-ReminderScheduled",
+      "EVT-TaskTemplateSaved"
+    ],
+    "aggregateId": "seriesId",
+    "requirements": [
+      "RF-TAR-CHORE-001",
+      "RF-TAR-CHORE-004",
+      "RF-TAR-CHORE-005",
+      "RF-TAR-CHORE-006",
+      "RF-TAR-CHORE-007",
+      "RF-TAR-MODELO-002",
+      "RF-TAR-ESTRELA-001",
+      "RF-TAR-HABITO-003",
+      "RF-TAR-LEMBRETE-002"
+    ]
+  },
+  "x-assistant": {
+    "exposed": true,
+    "tool": "create_chore",
+    "confirmation": "simple",
+    "description": "Cria uma tarefa doméstica: de membros, em revezamento ou livre, com data, hora e repetição opcionais."
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "familyId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 60,
+      "pattern": "^\\S(.*\\S)?$",
+      "description": "1 a 60 caracteres, sem espaços nas pontas."
+    },
+    "icon": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*$",
+      "maxLength": 40,
+      "description": "Id do ícone do conjunto do app (ex.: `trash`). Sem ele, vale o ícone padrão. Decorativo: o leitor de tela lê só o título."
+    },
+    "description": {
+      "type": "string",
+      "maxLength": 500,
+      "description": "Até 500 caracteres."
+    },
+    "assignment": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "members"
+            },
+            "memberIds": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64,
+                "description": "Membro da família (ULID)."
+              },
+              "minItems": 1,
+              "maxItems": 20,
+              "uniqueItems": true,
+              "description": "Uma ocorrência para cada um (RN-TAR-CHORE-014)."
+            }
+          },
+          "required": [
+            "kind",
+            "memberIds"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "rotation"
+            },
+            "memberIds": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64,
+                "description": "Membro da família (ULID)."
+              },
+              "minItems": 2,
+              "maxItems": 20,
+              "uniqueItems": true,
+              "description": "Ordem do revezamento; a vez passa a cada ciclo (RN-TAR-CHORE-015)."
+            }
+          },
+          "required": [
+            "kind",
+            "memberIds"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "open"
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "description": "Livre, para quem puder fazer (RN-TAR-CHORE-012)."
+        }
+      ],
+      "description": "A quem a tarefa cabe."
+    },
+    "date": {
+      "type": "string",
+      "format": "date",
+      "description": "Data (AAAA-MM-DD), sem hora nem fuso (DEC-1244)."
+    },
+    "time": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Hora da tarefa: o instante em UTC da primeira ocorrência. Só existe com `date` (RN-TAR-CHORE-002)."
+    },
+    "recurrence": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "mode": {
+              "const": "scheduled"
+            },
+            "frequency": {
+              "const": "daily"
+            },
+            "interval": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 30,
+              "description": "A cada N; de 1 a 30."
+            },
+            "until": {
+              "type": "string",
+              "format": "date",
+              "description": "Última data em que pode se repetir. Sem ela, não termina."
+            },
+            "timeZone": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64,
+              "pattern": "^[A-Za-z0-9_+\\-]+(/[A-Za-z0-9_+\\-]+)*$",
+              "description": "Fuso IANA do aparelho de quem criou. Obrigatório quando a repetição tem hora e ausente quando não tem: só serve para manter a hora local na mudança do horário de verão (TAR-P-19)."
+            }
+          },
+          "required": [
+            "mode",
+            "frequency",
+            "interval"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "mode": {
+              "const": "scheduled"
+            },
+            "frequency": {
+              "const": "weekly"
+            },
+            "interval": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 12,
+              "description": "A cada N; de 1 a 12."
+            },
+            "weekdays": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "MO",
+                  "TU",
+                  "WE",
+                  "TH",
+                  "FR",
+                  "SA",
+                  "SU"
+                ]
+              },
+              "minItems": 1,
+              "maxItems": 7,
+              "uniqueItems": true,
+              "description": "Dias da semana."
+            },
+            "until": {
+              "type": "string",
+              "format": "date",
+              "description": "Última data em que pode se repetir. Sem ela, não termina."
+            },
+            "timeZone": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64,
+              "pattern": "^[A-Za-z0-9_+\\-]+(/[A-Za-z0-9_+\\-]+)*$",
+              "description": "Fuso IANA do aparelho de quem criou. Obrigatório quando a repetição tem hora e ausente quando não tem: só serve para manter a hora local na mudança do horário de verão (TAR-P-19)."
+            }
+          },
+          "required": [
+            "mode",
+            "frequency",
+            "interval",
+            "weekdays"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "mode": {
+              "const": "scheduled"
+            },
+            "frequency": {
+              "const": "monthly"
+            },
+            "interval": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 12,
+              "description": "A cada N; de 1 a 12."
+            },
+            "monthDay": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 31,
+              "description": "Dia do mês; mês sem esse dia usa o último."
+            },
+            "until": {
+              "type": "string",
+              "format": "date",
+              "description": "Última data em que pode se repetir. Sem ela, não termina."
+            },
+            "timeZone": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64,
+              "pattern": "^[A-Za-z0-9_+\\-]+(/[A-Za-z0-9_+\\-]+)*$",
+              "description": "Fuso IANA do aparelho de quem criou. Obrigatório quando a repetição tem hora e ausente quando não tem: só serve para manter a hora local na mudança do horário de verão (TAR-P-19)."
+            }
+          },
+          "required": [
+            "mode",
+            "frequency",
+            "interval",
+            "monthDay"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "mode": {
+              "const": "scheduled"
+            },
+            "frequency": {
+              "const": "yearly"
+            },
+            "interval": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 5,
+              "description": "A cada N; de 1 a 5."
+            },
+            "until": {
+              "type": "string",
+              "format": "date",
+              "description": "Última data em que pode se repetir. Sem ela, não termina."
+            },
+            "timeZone": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64,
+              "pattern": "^[A-Za-z0-9_+\\-]+(/[A-Za-z0-9_+\\-]+)*$",
+              "description": "Fuso IANA do aparelho de quem criou. Obrigatório quando a repetição tem hora e ausente quando não tem: só serve para manter a hora local na mudança do horário de verão (TAR-P-19)."
+            }
+          },
+          "required": [
+            "mode",
+            "frequency",
+            "interval"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "mode": {
+              "const": "afterCompletion"
+            },
+            "delay": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "unit": {
+                      "type": "string",
+                      "enum": [
+                        "day",
+                        "week",
+                        "month",
+                        "year"
+                      ]
+                    },
+                    "interval": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 30,
+                      "description": "Quantos dias, semanas, meses ou anos."
+                    }
+                  },
+                  "required": [
+                    "unit",
+                    "interval"
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Tempo contado do dia em que foi feita ou pulada; `null` cria a próxima logo em seguida."
+            }
+          },
+          "required": [
+            "mode",
+            "delay"
+          ],
+          "description": "Repete a partir da conclusão (RN-TAR-CHORE-011)."
+        }
+      ],
+      "description": "Repetição da tarefa doméstica, pela data (RN-TAR-CHORE-003) ou pela conclusão (RN-TAR-CHORE-011)."
+    },
+    "reminder": {
+      "type": "boolean",
+      "description": "Lembrete na hora marcada. Só existe com hora; sem o campo, fica ligado (RN-TAR-LEMBRETE-004)."
+    },
+    "stars": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10,
+      "description": "Estrelas que a tarefa vale; 0 não mostra nada (RN-TAR-ESTRELA-001)."
+    },
+    "durationMinutes": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 180,
+      "description": "Duração em minutos, para o cronômetro (RN-TAR-HABITO-007)."
+    },
+    "saveAsTemplate": {
+      "type": "boolean",
+      "description": "Guarda também na caixa de tarefas."
+    }
+  },
+  "required": [
+    "familyId",
+    "title",
+    "assignment"
+  ],
+  "dependentRequired": {
+    "time": [
+      "date"
+    ],
+    "recurrence": [
+      "date"
+    ],
+    "reminder": [
+      "time"
+    ]
+  },
+  "x-result": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "seriesId": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Série da tarefa (ULID)."
+      },
+      "templateId": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Modelo criado."
+      }
+    },
+    "required": [
+      "seriesId"
+    ]
+  }
+}

@@ -1,12 +1,12 @@
 import { AnswerText } from '../domain/answer-text.ts';
 import type { MessagePart } from '../domain/conversation.ts';
 import { entryOf, type ActionEntry } from '../domain/action-record.ts';
-import { MAX_CHANGES, MAX_DIRECT_CHANGES, type ActionDraft, type ActionStep } from '../domain/pending-action.ts';
+import { MAX_CHANGES, MAX_DIRECT_CHANGES, UNDO_MS, type ActionDraft } from '../domain/pending-action.ts';
 import type { TurnLimit, TurnLimits } from '../domain/limits.ts';
 import { NOTICES, type NoticePart } from '../domain/notices.ts';
 import type { Emit } from '../domain/stream-event.ts';
 import { ModelError, type LanguageModel, type ModelEvent, type ModelMessage, type ModelRequest, type TokenUsage, type ToolAnswer, type ToolCall } from '../ports/language-model.ts';
-import type { AssistantTool, ToolContext, ToolOutcome } from '../ports/tools.ts';
+import type { AssistantTool, PreparedChange, ToolContext, ToolOutcome } from '../ports/tools.ts';
 import type { TurnLog } from '../ports/turn-log.ts';
 import { recordedOutcome, type ActionRecorder } from './action-recorder.ts';
 
@@ -163,14 +163,15 @@ class ToolGate {
   }
 
   /** A change made right away. On record before it goes out: one that cannot be recorded is not made (RN-IA-LIMITES-010). */
-  async #change(tool: AssistantTool, { line, target }: Pick<ActionStep, 'line' | 'target'>, args: Readonly<Record<string, unknown>>, key: string): Promise<ToolOutcome> {
+  async #change(tool: AssistantTool, { line, record, target, make }: PreparedChange, key: string): Promise<ToolOutcome> {
     const actionId = this.#records.newId();
-    const entry = entryOf({ tool: tool.name, line, ...(target ? { target } : {}) });
+    const entry = entryOf({ tool: tool.name, line, ...(record ? { record } : {}), ...(target ? { target } : {}) });
     if (!(await this.#record(actionId, entry))) return { state: 'failed' };
-    const outcome = await tool.run(this.#context, args, key);
+    const outcome = await make(key);
+    const undo = outcome.state === 'done' && outcome.undo ? { command: outcome.undo, until: new Date(this.#records.now().getTime() + UNDO_MS).toISOString() } : undefined;
     // Already made, or refused: without the outcome on record, it stays there as one that went out.
-    await this.#record(actionId, { ...entry, outcome: recordedOutcome(outcome.state) });
-    if (outcome.state === 'done') this.cards.push({ ...outcome.card, actionId });
+    const recorded = await this.#record(actionId, { ...entry, outcome: recordedOutcome(outcome.state), ...(undo ? { undo } : {}) });
+    if (outcome.state === 'done') this.cards.push({ ...outcome.card, actionId, ...(undo && recorded ? { undo: { state: 'available', until: undo.until } } : {}) });
     return outcome;
   }
 
@@ -204,11 +205,9 @@ class ToolGate {
     const startedAt = Date.now();
     this.#sent += 1;
     const key = `agent-${this.#messageId}-${this.#sent}`;
-    const inList = this.#changes > MAX_DIRECT_CHANGES ? tool.propose : undefined;
-    const outcome =
-      tool.describe && !inList
-        ? await this.#change(tool, tool.describe(this.#context, args), args, key)
-        : await this.#asked(tool, args, await (inList ? inList(this.#context, args) : tool.run(this.#context, args, key)));
+    const isAlone = this.#changes <= MAX_DIRECT_CHANGES;
+    const answer = await (tool.prepare && isAlone ? tool.prepare(this.#context, args) : tool.run(this.#context, args));
+    const outcome = 'make' in answer ? await this.#change(tool, answer, key) : await this.#asked(tool, args, answer);
     if (outcome.state === 'to_confirm') this.#proposed.add(callKey);
     if (!['ok', 'done', 'to_confirm'].includes(outcome.state)) this.#closed.add(tool.name);
     this.#log.record('tool.finished', { tool: tool.name, outcome: outcome.state, duration_ms: Date.now() - startedAt });

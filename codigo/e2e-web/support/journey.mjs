@@ -28,8 +28,25 @@ export const openSignIn = async (page, env) => {
   await expect(page.getByRole('button', { name: 'Continuar com Google' })).toBeVisible();
 };
 
-/** Types the e-mail and password of a test account in the sign-in form of the dev environment (RF-IDF-TESTE-002). */
-export const signInWithPassword = async (page, account, password = account.password) => {
+const skipping = new WeakSet();
+
+/**
+ * Every clean browser shows the module tour over the Home (09-onboarding): the journeys of the other modules close it as
+ * a person does, by tapping "Pular" (ADR-0091 item 7, no test switch), whenever it comes up during the journey.
+ */
+export const skipModuleTour = async (page) => {
+  if (skipping.has(page)) return;
+  skipping.add(page);
+  const tour = page.getByRole('dialog', { name: /^(Conheça o app|Get to know the app)$/ });
+  await page.addLocatorHandler(tour, () => tour.getByRole('button', { name: /^(Pular|Skip|Entendi|Got it)$/ }).click());
+};
+
+/**
+ * Types the e-mail and password of a test account in the sign-in form of the dev environment (RF-IDF-TESTE-002). The
+ * journey of the tour itself passes `{ keepTour: true }`.
+ */
+export const signInWithPassword = async (page, account, password = account.password, { keepTour = false } = {}) => {
+  if (!keepTour) await skipModuleTour(page);
   await page.getByLabel('E-mail', { exact: true }).fill(account.email);
   await page.getByLabel('Senha', { exact: true }).fill(password);
   await page.getByRole('button', { name: 'Entrar com e-mail' }).click();
@@ -61,4 +78,45 @@ export const watchCommands = (page) => {
       return open.size;
     }, { timeout: 30_000 }).toBe(0),
   };
+};
+
+/**
+ * The versions the commands of a service wrote and the reads that waited for them, watched from outside (no
+ * interception; ADR-0078). A command answers with `versions`; the next read of that aggregate carries `minVersion` and
+ * is asked again while the service answers 409 `projection-behind`.
+ */
+export const watchVersions = (page, service) => {
+  const written = [];
+  const answered = [];
+  page.on('response', async (response) => {
+    const url = new URL(response.url());
+    if (url.pathname.startsWith(`/api/${service}/v1/commands/`) && response.ok()) {
+      // The body is gone when the page leaves before it is read: then the command just does not count here.
+      const body = await response.json().catch(() => null);
+      for (const { aggregateId, version } of body?.versions ?? []) written.push({ command: url.pathname.split('/').pop(), aggregateId, version });
+    }
+    const minVersion = Number(url.searchParams.get('minVersion') ?? 0);
+    if (url.pathname.startsWith(`/api/${service}/v1/queries/`) && minVersion > 0) {
+      answered.push({ aggregateId: url.searchParams.get(`${service}Id`), minVersion, status: response.status() });
+    }
+  });
+  return {
+    /** Waits until `command` answered with the version of the aggregate its reads name, and one read with that version (or a later one) answered 200. */
+    caughtUp: (command) => expect.poll(() => {
+      const last = written.filter((w) => w.command === command && answered.some((a) => a.aggregateId === w.aggregateId)).at(-1);
+      return last !== undefined && answered.some((a) => a.aggregateId === last.aggregateId && a.minVersion >= last.version && a.status === 200);
+    }, { message: `a read of ${service} that waited for the version ${command} wrote`, timeout: 30_000 }).toBe(true),
+  };
+};
+
+/**
+ * Holds `check` for `ms`: what the person just saved does not go back to the old value when a late read arrives. `check`
+ * gets a short timeout and is asked every 100 ms.
+ */
+export const stays = async (page, check, ms = 5_000) => {
+  const until = Date.now() + ms;
+  while (Date.now() < until) {
+    await check(100);
+    await page.waitForTimeout(100);
+  }
 };
