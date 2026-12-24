@@ -7,8 +7,8 @@ import type { HouseholdGateway } from '../domain/household-gateway.ts';
 import type { LibraryGateway } from '../domain/library-gateway.ts';
 import { resumeWorkout } from '../domain/session-pause.ts';
 import { lastNoteOf, suggestLoad, type LoadSuggestion } from '../domain/load-suggestion.ts';
-import type { Member } from '../domain/workouts.ts';
-import { afterLog, isFinished, logSet, withWorkoutSupersets, weighted, type ActiveSession, type FinishOptions, type SessionExercise, type SessionSet } from '../domain/session.ts';
+import type { ExerciseHistoryItem, Member } from '../domain/workouts.ts';
+import { afterLog, currentExercise, isFinished, logSet, withWorkoutSupersets, weighted, type ActiveSession, type FinishOptions, type SessionExercise, type SessionSet } from '../domain/session.ts';
 import type { SessionDevice } from '../domain/session-device.ts';
 import type { SessionGateway } from '../domain/session-gateway.ts';
 import type { Call } from '../domain/household-gateway.ts';
@@ -117,15 +117,17 @@ export function createSessionUseCases(session: SessionGateway, library: LibraryG
     /**
      * RF-SAU-EXECUCAO-002, -004: logs the values shown, moves on (superset: no rest until the last) and starts the rest.
      * It resumes a paused workout (RN-SAU-EXECUCAO-014). After the last set of the workout there is no rest: the summary
-     * comes next (RF-SAU-EXECUCAO-007 C01).
+     * comes next (RF-SAU-EXECUCAO-007 C01). `at`: when the set ended, for a countdown that got to zero with the page closed.
      */
-    logged(s: ActiveSession, exercise: number, set: number, values: SessionSet): ActiveSession {
-      const logged = logSet(resumeWorkout(s, household.now()), exercise, set, values, iso());
+    logged(s: ActiveSession, exercise: number, set: number, values: SessionSet, at = household.now()): ActiveSession {
+      const logged = logSet(resumeWorkout(s, household.now()), exercise, set, values, new Date(at).toISOString());
       const after = afterLog(logged, exercise);
       return {
         ...logged,
-        current: after.exercise,
-        rest: after.restSeconds > 0 && !logged.exercises.every(isFinished) ? { endsAt: household.now() + after.restSeconds * 1000, totalSeconds: after.restSeconds, exercise } : null,
+        // A countdown that ends while another exercise is on screen leaves the person where they are.
+        current: currentExercise(s) === exercise ? after.exercise : currentExercise(s),
+        rest: after.restSeconds > 0 && !logged.exercises.every(isFinished) ? { endsAt: at + after.restSeconds * 1000, totalSeconds: after.restSeconds, exercise } : null,
+        ...(logged.timer?.exercise === exercise && logged.timer.set === set ? { timer: null } : {}),
         lastActivityAt: iso(),
       };
     },
@@ -152,6 +154,12 @@ export function createSessionUseCases(session: SessionGateway, library: LibraryG
 
     /** Any other change of the session (sets, exercises, notes, exercise on screen, rest): saved as the draft. */
     change: async (s: ActiveSession) => kept(await session.saveDraft({ ...s, lastActivityAt: iso() })),
+
+    /**
+     * The clock of a set started, paused or cancelled: device state only, so it does not wait for the service nor stop when
+     * there is no network (RN-SAU-EXECUCAO-010).
+     */
+    keep: async (s: ActiveSession) => kept(await session.keepOnDevice(s)),
 
     /** RF-SAU-EXECUCAO-008: saves (idempotent by session); offline it stays "Não sincronizada" (RF-SAU-EXECUCAO-009). */
     finish: async (s: ActiveSession, options: Omit<FinishOptions, 'finishedAt'>) => end(s, await session.finishSession(s, { ...options, finishedAt: iso() })),
@@ -202,10 +210,11 @@ export function createSessionUseCases(session: SessionGateway, library: LibraryG
         return {
           note: lastNoteOf(history),
           best: previousBest(history),
+          durationSeconds: lastDurationOf(history),
           suggestion: member.kind === 'dependent' || !weighted(ex) ? null : suggestLoad(history, ex.sets.map((x) => x.reps), ex.equipment, unit),
         };
       } catch {
-        return { note: null, best: null, suggestion: null };
+        return { note: null, best: null, suggestion: null, durationSeconds: null };
       }
     },
 
@@ -220,8 +229,14 @@ export function createSessionUseCases(session: SessionGateway, library: LibraryG
 
 export interface LastTime {
   readonly note: string | null;
+  /** Longest set of the last session, of an exercise done by time. */
+  readonly durationSeconds: number | null;
   readonly best: PreviousBest | null;
   readonly suggestion: LoadSuggestion | null;
 }
+
+/** The longest set of the last session: a set by time is one long effort, not one of many equal ones. */
+const lastDurationOf = (history: ReadonlyArray<ExerciseHistoryItem>): number | null =>
+  Math.max(0, ...(history[0]?.sets ?? []).map((x) => x.durationSeconds ?? 0)) || null;
 
 export type SessionUseCases = ReturnType<typeof createSessionUseCases>;

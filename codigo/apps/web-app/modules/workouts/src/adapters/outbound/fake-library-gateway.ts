@@ -9,7 +9,7 @@ import { rankSwaps } from '@mfp/contracts/health/exercise-swap.ts';
 import { catalogExercises, personalRecords, searchLibrary, sessionOneRepMax, sessionVolume, type Locale } from '../../domain/exercises.ts';
 import { MAX_CYCLE_DAYS } from '../../domain/new-workout.ts';
 import { blankLoads, estimateMinutes, nextInCycle, nextInWeek, weekdayOf } from '../../domain/plan.ts';
-import type { DoneSet, Exercise, ExerciseHistoryItem, ExerciseSummary, Plan, PlanSummary, PlansView, PlanView, Workout, WorkoutExercise, WorkoutSummary } from '../../domain/workouts.ts';
+import { timerModeOf, type DoneSet, type Exercise, type ExerciseHistoryItem, type ExerciseSummary, type LogType, type Plan, type PlanSummary, type PlansView, type PlanView, type TimerMode, type Workout, type WorkoutExercise, type WorkoutSummary } from '../../domain/workouts.ts';
 import { GUILHERME, MARINA, NOW, THEO } from './fake-household.ts';
 
 /** A session done (what the session service keeps): the names of when it was done (RN-SAU-TREINO-006). */
@@ -172,12 +172,19 @@ function line(state: FakeLibraryState, exerciseId: string, s: SetsOf, restSecond
     exerciseId,
     exerciseName: x?.name ?? exerciseId,
     logType: x?.logType ?? 'weight_reps',
+    ...(x?.timerMode ? { timerMode: x.timerMode } : {}),
     equipment: x?.equipment ?? 'other',
     sets: s,
     restSeconds,
     ...(supersetGroup !== null ? { supersetGroup } : {}),
   };
 }
+
+/** The mode the service keeps with an exercise of the family. */
+const modeOf = (e: { readonly logType: LogType; readonly timerMode?: TimerMode }): { timerMode?: TimerMode } => {
+  const timerMode = timerModeOf(e);
+  return timerMode ? { timerMode } : {};
+};
 
 const exerciseOf = (state: FakeLibraryState, exerciseId: string): Exercise | undefined =>
   state.family.find((e) => e.exerciseId === exerciseId) ?? catalogExercises(state.locale).find((e) => e.exerciseId === exerciseId);
@@ -378,6 +385,7 @@ export function createFakeLibraryGateway(state: FakeLibraryState, latencyMs = 0)
         exerciseId: e.exerciseId,
         exerciseName: x?.name ?? e.exerciseId,
         logType: x?.logType ?? 'weight_reps',
+        ...(x?.timerMode ? { timerMode: x.timerMode } : {}),
         equipment: x?.equipment ?? 'other',
         sets: e.sets,
         restSeconds: e.restSeconds ?? 90,
@@ -432,7 +440,7 @@ export function createFakeLibraryGateway(state: FakeLibraryState, latencyMs = 0)
         : list;
       return ranked
         .filter((e) => e.exerciseId !== search.similarTo)
-        .map((e): ExerciseSummary => ({ exerciseId: e.exerciseId, origin: e.origin, name: e.name, primaryMuscles: e.primaryMuscles, secondaryMuscles: e.secondaryMuscles, equipment: e.equipment, logType: e.logType, lastUsedAt: e.lastUsedAt }));
+        .map((e): ExerciseSummary => ({ exerciseId: e.exerciseId, origin: e.origin, name: e.name, primaryMuscles: e.primaryMuscles, secondaryMuscles: e.secondaryMuscles, equipment: e.equipment, logType: e.logType, ...(e.timerMode ? { timerMode: e.timerMode } : {}), lastUsedAt: e.lastUsedAt }));
     },
     async getExercise(exerciseId) {
       await wait();
@@ -445,7 +453,7 @@ export function createFakeLibraryGateway(state: FakeLibraryState, latencyMs = 0)
       await wait();
       fail();
       const exerciseId = id('fx');
-      state.family.push({ exerciseId, origin: 'family', name: input.name.trim(), primaryMuscles: input.primaryMuscles, secondaryMuscles: input.secondaryMuscles, equipment: input.equipment, logType: input.logType, status: 'active', createdBy: GUILHERME });
+      state.family.push({ exerciseId, origin: 'family', name: input.name.trim(), primaryMuscles: input.primaryMuscles, secondaryMuscles: input.secondaryMuscles, equipment: input.equipment, logType: input.logType, ...modeOf(input), status: 'active', createdBy: GUILHERME });
       return { exerciseId };
     },
     async updateCustomExercise(exerciseId, input) {
@@ -453,7 +461,8 @@ export function createFakeLibraryGateway(state: FakeLibraryState, latencyMs = 0)
       fail();
       const i = state.family.findIndex((e) => e.exerciseId === exerciseId);
       if (i < 0) throw Object.assign(new Error('not_custom'), { status: 403 });
-      state.family[i] = { ...state.family[i]!, name: input.name.trim(), primaryMuscles: input.primaryMuscles, secondaryMuscles: input.secondaryMuscles, equipment: input.equipment, logType: input.logType };
+      const { timerMode: _mode, ...before } = state.family[i]!;
+      state.family[i] = { ...before, name: input.name.trim(), primaryMuscles: input.primaryMuscles, secondaryMuscles: input.secondaryMuscles, equipment: input.equipment, logType: input.logType, ...modeOf(input) };
       // Workouts show the new name; done sessions keep theirs (RN-SAU-TREINO-006).
       for (const [wid, w] of state.workouts) state.workouts.set(wid, { ...w, exercises: w.exercises.map((e) => (e.exerciseId === exerciseId ? { ...e, exerciseName: input.name.trim() } : e)) });
     },

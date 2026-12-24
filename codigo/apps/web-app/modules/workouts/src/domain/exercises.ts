@@ -4,7 +4,7 @@
 // in as an argument.
 
 import { EXERCISE_CATALOG } from './exercises-catalog.generated.ts';
-import { estimatedOneRepMax, type DoneSet, type Equipment, type Exercise, type ExerciseHistoryItem, type ExerciseSummary, type LogType, type Muscle, type PersonalRecord, type RecordKind } from './workouts.ts';
+import { estimatedOneRepMax, type DoneSet, type Equipment, type Exercise, type ExerciseHistoryItem, type ExerciseSummary, type LogType, type Muscle, type PersonalRecord, type RecordKind, type TimerMode } from './workouts.ts';
 
 export type Locale = 'pt-BR' | 'en-US';
 export type LocalizedText = Readonly<Record<Locale, string>>;
@@ -18,6 +18,8 @@ export interface CatalogExercise {
   readonly secondaryMuscles: ReadonlyArray<string>;
   readonly equipment: string;
   readonly logType: string;
+  /** Only in the exercises done by time: `countdown` or `stopwatch` (RN-SAU-EXERCICIO-010). */
+  readonly timerMode?: string;
   readonly steps: Readonly<Record<Locale, ReadonlyArray<string>>>;
   readonly illustration: string | null;
   /** How the pt-BR text was made (`machine`: translated by the load, DEC-550); absent in the hand-written items. */
@@ -59,6 +61,7 @@ export function catalogExercises(locale: Locale): Array<Exercise & { readonly sy
     secondaryMuscles: e.secondaryMuscles as Muscle[],
     equipment: e.equipment as Equipment,
     logType: e.logType as LogType,
+    ...(e.timerMode ? { timerMode: e.timerMode as TimerMode } : {}),
     steps: e.steps[locale],
     illustration: e.illustration,
     status: e.status === 'inactive' ? 'inactive' : 'active',

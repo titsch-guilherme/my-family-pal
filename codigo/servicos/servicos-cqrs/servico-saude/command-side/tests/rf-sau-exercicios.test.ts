@@ -42,6 +42,31 @@ describe('RF-SAU-EXERCICIO-003 Exercício personalizado da família', () => {
     });
     expect(h.doc('EXERCISE', exerciseId)).toMatchObject({ primaryMuscles: [], secondaryMuscles: [] });
   });
+
+  it('[RF-SAU-EXERCICIO-003] C05 Exercício por tempo (proposta, 2026-12-24)', async () => {
+    const h = await makeHarness();
+    const create = (extra: object) => h.created(PEOPLE.marina, 'CreateCustomExercise', { ...BOX_STEP, name: 'Cadeirinha na parede', equipment: 'bodyweight', ...extra });
+    const modeOf = (id: string) => h.doc<{ timerMode?: string }>('EXERCISE', id)?.timerMode;
+    const wallSit = await create({ logType: 'duration', timerMode: 'countdown' });
+    expect(modeOf(wallSit)).toBe('countdown');
+    expect(modeOf(await create({ logType: 'duration', timerMode: 'stopwatch' }))).toBe('stopwatch');
+    // Um app antigo não manda o modo; distância e tempo é sempre cronômetro; sem tempo, não há modo.
+    expect(modeOf(await create({ logType: 'duration' }))).toBe('countdown');
+    expect(modeOf(await create({ logType: 'distance_duration', timerMode: 'countdown' }))).toBe('stopwatch');
+    expect(modeOf(await create({ logType: 'reps', timerMode: 'countdown' }))).toBeUndefined();
+    expect((await h.send(PEOPLE.marina, 'CreateCustomExercise', { ...BOX_STEP, logType: 'duration', timerMode: 'timer' })).status).toBe(400);
+
+    // Editar: o modo fica quando só o nome muda, acompanha a escolha nova e some quando deixa de ser por tempo.
+    const edit = (patch: object) => h.ok(PEOPLE.marina, 'UpdateCustomExercise', { exerciseId: wallSit, ...patch });
+    await edit({ timerMode: 'stopwatch' });
+    await edit({ name: 'Cadeirinha' });
+    expect(modeOf(wallSit)).toBe('stopwatch');
+    await edit({ logType: 'distance_duration' });
+    await edit({ logType: 'duration' });
+    expect(modeOf(wallSit)).toBe('countdown');
+    await edit({ logType: 'reps' });
+    expect(h.doc('EXERCISE', wallSit)).not.toHaveProperty('timerMode');
+  });
 });
 
 describe('RF-SAU-EXERCICIO-004 Editar e excluir exercício personalizado', () => {

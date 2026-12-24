@@ -1,4 +1,4 @@
-import type { Equipment, LogType, MuscleGroup } from './catalogs.ts';
+import type { Equipment, LogType, MuscleGroup, TimerMode } from './catalogs.ts';
 
 // Write model of servico-saude (03-arquitetura/01-sistema/04-dados). Each document is its own consistency unit
 // (optimistic `version`); a command commits all the documents it changed, the outbox and the idempotency record in
@@ -40,6 +40,8 @@ export interface CustomExercise extends DocBase<'EXERCISE'> {
   readonly secondaryMuscles: ReadonlyArray<MuscleGroup>;
   readonly equipment: Equipment;
   readonly logType: LogType;
+  /** How its time is counted; absent in the ones not done by time and in the ones saved before the mode existed. */
+  readonly timerMode?: TimerMode;
   readonly duplicatedFrom: string | null;
   /** Member who created it (a dependent edits and deletes only his own). */
   readonly createdBy: string;

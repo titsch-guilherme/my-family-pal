@@ -10,7 +10,9 @@
 //   ?workout=free        start a free workout, empty (C03)
 //   ?state=<estado>      prototype state (fake adapters only): serie, permissao, descanso, descansoFim, pesoCorporal,
 //                        superset, menu, historico, dependente (with member=m-theo), retomar, livre, naoIniciado,
-//                        pausado, descansoPausado, descansoAjustado, sugestaoCarga, ultimo
+//                        pausado, descansoPausado, descansoAjustado, sugestaoCarga, ultimo,
+//                        contagem, contagemPreparo, contagemCorrendo, contagemPausada, contagemFim, contagemLado,
+//                        cronometro, cronometroCorrendo, cronometroAlvo
 // Without a session and without `workout`, it goes back to the plan.
 
 import { Banner, Button, Chip, Dialog, EmptyState, Field, ListItem, ListItemIcon, RestTimer, Screen, SetRow, SetTable, Sheet, Spinner, StepProgress, iconButtonClass, useCountdown, useFooterPanelFits, useKeyboardOpen, useSnackbar, type SetCell } from '@mfp/ui';
@@ -55,6 +57,9 @@ import type { LastTime } from '../../../application/session-use-cases.ts';
 import type { LoadSuggestion } from '../../../domain/load-suggestion.ts';
 import { elapsedMs, pauseWorkout, restLeftMs, resumeWorkout, toggleRest } from '../../../domain/session-pause.ts';
 import { MAX_REST_SECONDS, adjustRest, keepRest, restToKeep, setExerciseRest } from '../../../domain/session-rest.ts';
+import { cancelTimer, endFirstSide, isFirstSide, otherTimer, readTimer, secondsToLog, skipPrepare, startTimer, toggleTimer } from '../../../domain/session-timer.ts';
+import { isPerSide } from '../../../domain/exercises.ts';
+import { timerModeOf } from '../../../domain/workouts.ts';
 import type { ExerciseChoice } from '../../../domain/session-gateway.ts';
 import type { ExerciseHistoryItem, Household, Member } from '../../../domain/workouts.ts';
 import { ICON, Icon, artOf, listArtOf } from './session-icons.tsx';
@@ -63,6 +68,8 @@ import { equipmentText, formatDayMonth, formatElapsed, formatKg, formatLoad, for
 import { leadsDependent, useSessionChanges, useSessionData, useTick } from './session-state.ts';
 import { sessionSteps, useSwipe } from './session-steps.ts';
 import { setsLine } from './library-format.ts';
+import { SetClockPanel, clockAction, useSetClock } from './set-clock.tsx';
+import { parseSetTime, setTime } from './set-time.ts';
 import { t } from './texts.ts';
 import './session.css';
 
@@ -267,24 +274,27 @@ const PROTO_SWAP_SEARCH = 'supino';
 /** Values of a set for its log type: the shown numbers become the logged ones (RN-SAU-EXECUCAO-003). */
 function valuesOf(ex: SessionExercise, load: string, reps: string): SessionSet {
   const out: { loadKg?: number; reps?: number; durationSeconds?: number } = {};
+  if (timerModeOf(ex)) {
+    const time = parseSetTime(reps);
+    return time === null ? out : { durationSeconds: time };
+  }
   const r = parseNumber(reps);
-  if (ex.logType === 'duration' || ex.logType === 'distance_duration') {
-    if (r !== null && r > 0) out.durationSeconds = Math.round(r);
-  } else if (r !== null && r > 0) out.reps = Math.round(r);
+  if (r !== null && r > 0) out.reps = Math.round(r);
   const l = parseNumber(load);
   if (weighted(ex) && l !== null) out.loadKg = storedLoad(l);
   return out;
 }
 
 const shownValue = (ex: SessionExercise, set: SessionSet): string => {
-  const n = ex.logType === 'duration' || ex.logType === 'distance_duration' ? set.durationSeconds : set.reps;
-  return n === undefined ? '' : formatNumber(n);
+  if (timerModeOf(ex)) return set.durationSeconds === undefined ? '' : setTime(set.durationSeconds);
+  return set.reps === undefined ? '' : formatNumber(set.reps);
 };
 
-/** "14 kg × 12" (or "12 repetições" without load) of a set target. */
+/** "14 kg × 12", "12 repetições" without load or "30 s" of a set target. */
 export function setTarget(ex: SessionExercise, set: SessionSet): string {
   const reps = shownValue(ex, set);
   if (weighted(ex) && set.loadKg !== undefined) return t.health.setWeightReps(formatKg(set.loadKg), reps);
+  if (timerModeOf(ex)) return reps;
   return set.reps === 1 ? t.health.countRepsOne(1) : t.health.countReps(set.reps ?? 0);
 }
 
@@ -376,7 +386,7 @@ function ActiveSessionView({ household, member, session, setSession, open, onSta
   const restEnded = !!rest && remaining <= 0;
   const pane = useRef<HTMLElement>(null);
   const restPanel = useRef<HTMLDivElement>(null);
-  const restFits = useFooterPanelFits(pane, restPanel, resting || restEnded);
+  const restFits = useFooterPanelFits(pane, restPanel, resting || restEnded || session.timer?.exercise === index);
   const pulsed = useRef<number | null>(null);
   const notified = useRef<number | null>(null);
   const restExercise = ex;
@@ -407,11 +417,11 @@ function ActiveSessionView({ household, member, session, setSession, open, onSta
     const prefix = `${draftsOf(e)}${s === undefined ? '' : `${s}:`}`;
     setDrafts((d) => Object.fromEntries(Object.entries(d).filter(([k]) => !k.startsWith(prefix))));
   };
-  const doLog = (e: number, s: number, values: SessionSet) => {
+  const doLog = (e: number, s: number, values: SessionSet, at?: number) => {
     pulsed.current = null;
     setFocusSet(null);
     clearDrafts(e, s);
-    void run((x) => uc.logged(x, e, s, values), (x) => uc.saveSet(x, e, s));
+    void run((x) => uc.logged(x, e, s, values, at), (x) => uc.saveSet(x, e, s));
     // The last set of the workout: the summary is the next page (RF-SAU-EXECUCAO-007 C01).
     if (latest.current.exercises.every(isFinished)) void openSummary();
   };
@@ -419,8 +429,15 @@ function ActiveSessionView({ household, member, session, setSession, open, onSta
     const exercise = latest.current.exercises[e]!;
     return valuesOf(exercise, draftOf(e, s, 'load', shownLoad(exercise, s)), draftOf(e, s, 'reps', shownValue(exercise, exercise.sets[s]!)));
   };
+  /** A time outside 1 s to 6 h, or that cannot be read, is not logged (RN-SAU-EXECUCAO-017). */
+  const refusesTime = (e: number, values: SessionSet): boolean => {
+    if (!timerModeOf(latest.current.exercises[e]!) || values.durationSeconds !== undefined) return false;
+    snackbar({ text: t.session.timeInvalid, tone: 'error' });
+    return true;
+  };
   const submit = (e: number, s: number) => {
     const values = typedValues(e, s);
+    if (refusesTime(e, values)) return;
     if (device.noticePermission() === 'default' && !device.noticeAsked()) {
       pendingLog.current = { ex: e, set: s, values };
       setOverlay({ kind: 'permission' });
@@ -437,6 +454,7 @@ function ActiveSessionView({ household, member, session, setSession, open, onSta
   };
   const correct = (e: number, s: number) => {
     const values = typedValues(e, s);
+    if (refusesTime(e, values)) return;
     setEditing(null);
     clearDrafts(e, s);
     void run((x) => uc.corrected(x, e, s, values), (x) => uc.saveSet(x, e, s));
@@ -487,6 +505,32 @@ function ActiveSessionView({ household, member, session, setSession, open, onSta
   };
   const swipe = useSwipe(previous, following);
 
+  /* clock of the set done by time (RF-SAU-EXECUCAO-016): device state, so it does not wait for the service, unless it also resumes the workout */
+  const mode = ex ? timerModeOf(ex) : null;
+  const { reading, announcement } = useSetClock({ session, started, now: uc.now, device, onFinished: (timer, seconds, at) => doLog(timer.exercise, timer.set, { durationSeconds: seconds }, at) });
+  const timing = reading?.timer.exercise === index ? reading : null;
+  const changeClock = (edit: (s: ActiveSession) => ActiveSession) => void run(edit, latest.current.pausedAt ? uc.change : uc.keep);
+  const startClock = () => {
+    const other = otherTimer(latest.current, index);
+    if (other) {
+      snackbar({ text: t.session.otherTimerRunning(other.exerciseName), action: { label: t.session.goToExercise(other.exerciseName), onAction: () => goTo(latest.current.timer?.exercise ?? index) } });
+      return;
+    }
+    // A time typed and not logged is the target the person wants now.
+    const values = typedValues(index, current);
+    if ((mode === 'countdown' || drafts[key(index, current, 'reps')] !== undefined) && refusesTime(index, values)) return;
+    clearDrafts(index, current);
+    setEditing(null);
+    changeClock((x) => startTimer(x, index, values.durationSeconds, uc.now()));
+  };
+  const nextOfClock = () => {
+    if (!latest.current.timer) return;
+    const read = readTimer(latest.current.timer, uc.now());
+    if (read.phase !== 'run') changeClock((x) => skipPrepare(x, uc.now()));
+    else if (isFirstSide(read)) changeClock((x) => endFirstSide(x, uc.now()));
+    else doLog(read.timer.exercise, read.timer.set, { durationSeconds: secondsToLog(read) });
+  };
+
   const asked = started && ex && doneSets(ex) === 0 && !ex.skipped ? ex : null;
   const suggestion = asked ? lastTime?.suggestion : null;
   const usable = !!asked && !!suggestion && asked.sets.some((x) => x.loadKg !== suggestion.loadKg);
@@ -509,8 +553,10 @@ function ActiveSessionView({ household, member, session, setSession, open, onSta
   let main: { label: string; secondary?: boolean; onClick: () => void };
   if (onStart) main = { label: t.session.startWorkout, onClick: onStart };
   else if (!ex) main = { label: t.workouts.addExercise, onClick: () => setOverlay({ kind: 'add' }) };
+  else if (timing) main = { label: clockAction(timing), onClick: nextOfClock };
   else if (resting && !typing) main = { label: t.session.skipRest, secondary: true, onClick: () => void skipRest() };
   else if (allDone || (current < 0 && index === total - 1)) main = { label: t.session.finish, onClick: () => void openSummary() };
+  else if (current >= 0 && mode && !typing) main = { label: mode === 'countdown' ? t.session.startCountdown : t.session.startStopwatch, onClick: startClock };
   else if (current >= 0) main = { label: t.session.logSet, onClick: () => submit(index, current) };
   else main = { label: t.session.nextExercise, onClick: () => goTo(nextExercise(session, index)) };
 
@@ -565,6 +611,9 @@ function ActiveSessionView({ household, member, session, setSession, open, onSta
       <p className="mfp-visually-hidden" role="status">
         {session.pausedAt ? t.session.paused : ''}
       </p>
+      <p className="mfp-visually-hidden" role="status">
+        {announcement}
+      </p>
       <div className="mfp-sx-progress">
         {total > 0 ? <StepProgress label={t.session.exercises} steps={sessionSteps(session, index, started)} onSelect={(i) => (i < total ? goTo(i) : void openSummary())} /> : null}
         <div className="mfp-sx-nav">
@@ -599,7 +648,7 @@ function ActiveSessionView({ household, member, session, setSession, open, onSta
                         {ex.exerciseName}
                       </Link>
                     </h1>
-                    <p className="mfp-sx-meta">{exerciseMeta(ex)}</p>
+                    <p className="mfp-sx-meta">{exerciseMeta(ex, lastTime?.durationSeconds ?? null)}</p>
                   </div>
                 </div>
                 <div className="mfp-sx-chips">
@@ -627,13 +676,16 @@ function ActiveSessionView({ household, member, session, setSession, open, onSta
                 {ex.note ? <p className="mfp-sx-note">{t.health.noteRef(ex.note)}</p> : null}
                 <SetTable
                   label={t.session.setsOf(ex.exerciseName)}
-                  headers={{ index: t.health.colSet, values: weighted(ex) ? [loadUnitLabel(), t.health.colReps] : [t.health.colReps], done: t.session.colDone }}
+                  headers={{ index: t.health.colSet, values: mode ? [isPerSide(ex.exerciseId) ? t.session.timePerSideColumn : t.session.timeColumn] : weighted(ex) ? [loadUnitLabel(), t.health.colReps] : [t.health.colReps], done: t.session.colDone }}
                   {...(started ? { addLabel: t.health.addSet, onAdd: add } : {})}
                   {...(started && ex.sets.length > 1 && lastPendingSet(ex) >= 0 ? { removeLabel: t.session.removeSet, onRemove: () => remove(lastPendingSet(ex)) } : {})}
                 >
                   {ex.sets.map((set, s) => {
                     const records = recordSets(ex);
                     const done = isDone(set);
+                    // The set whose clock runs shows its target and takes no typing: "Cancelar" gives the field back.
+                    const counting = timing?.timer.set === s ? timing.timer : null;
+                    if (counting) return <SetRow key={s} index={s + 1} status="current" cells={[{ value: counting.targetSeconds === undefined ? '' : setTime(counting.targetSeconds) }]} checkLabel={t.health.setN(s + 1)} />;
                     const isCurrent = started && ((editing === null && s === current) || editing === s);
                     const cells: SetCell[] = [];
                     if (weighted(ex))
@@ -647,8 +699,8 @@ function ActiveSessionView({ household, member, session, setSession, open, onSta
                       });
                     cells.push({
                       value: isCurrent ? draftOf(index, s, 'reps', shownValue(ex, set)) : shownValue(ex, set),
-                      inputLabel: t.health.repsOfSet(s + 1),
-                      inputMode: 'numeric',
+                      inputLabel: mode ? t.session.timeOfSet(s + 1) : t.health.repsOfSet(s + 1),
+                      inputMode: mode ? 'text' : 'numeric',
                       autoFocus: focusSet === s && !weighted(ex),
                       onChange: (v) => setDrafts((d) => ({ ...d, [key(index, s, 'reps')]: v })),
                       ...(done && records.has(s) && !isCurrent ? { record: t.health.recordBadge } : {}),
@@ -691,7 +743,9 @@ function ActiveSessionView({ household, member, session, setSession, open, onSta
       <div className="mfp-sx-bottom" data-keeps-keyboard>
         {/* Without room for it, the rest goes away before the set and the action (RN-APP-TELA-003); its end is still read aloud. */}
         <div ref={restPanel} className={restFits ? undefined : 'mfp-visually-hidden'}>
-          {resting && rest && restFits ? (
+          {timing && ex && restFits ? (
+            <SetClockPanel reading={timing} exercise={ex} onTogglePause={() => changeClock((x) => toggleTimer(x, uc.now()))} onCancel={() => changeClock(cancelTimer)} />
+          ) : resting && rest && restFits ? (
             <RestTimer
               label={rest.paused ? t.session.restPaused : t.session.rest}
               paused={!!rest.paused}
@@ -884,9 +938,16 @@ function whenText(iso: string, nowMs: number): string {
   return diff === 0 ? t.session.todayAt(time) : diff === 1 ? t.session.yesterdayAt(time) : t.health.joinDot(formatLongDate(iso), formatTime(iso));
 }
 
-/** "Costas, peito · halteres em par · 1RM estimado: 19,5 kg" (RF-SAU-EXERCICIO-006). */
-function exerciseMeta(ex: SessionExercise): string {
+/**
+ * "Costas, peito · halteres em par · 1RM estimado: 19,5 kg" (RF-SAU-EXERCICIO-006), or "Abdômen · peso corporal · por
+ * lado · última vez: 25 s" of an exercise done by time, which has no 1RM.
+ */
+function exerciseMeta(ex: SessionExercise, lastSeconds: number | null): string {
   let text = t.health.joinDot(musclesText([...ex.primaryMuscles, ...ex.secondaryMuscles]), equipmentText(ex.equipment));
+  if (timerModeOf(ex)) {
+    if (isPerSide(ex.exerciseId)) text = t.health.joinDot(text, t.health.perSide);
+    return lastSeconds === null ? text : t.health.joinDot(text, t.session.lastTime(setTime(lastSeconds)));
+  }
   if (!weighted(ex)) text = t.health.joinDot(text, t.session.oneRmNotApplicable);
   else if (ex.oneRm) text = t.health.joinDot(text, ex.oneRm.fromLastSession ? t.session.lastEstimated1rm(formatKg(roundHalf(ex.oneRm.kg))) : t.exercises.estimated1rm(formatKg(roundHalf(ex.oneRm.kg))));
   return text;

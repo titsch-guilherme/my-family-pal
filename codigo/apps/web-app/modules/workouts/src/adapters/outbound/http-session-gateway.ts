@@ -1,7 +1,7 @@
 // HTTP adapter of SessionGateway (health service, @mfp/contracts health): QRY-GetActiveWorkoutSession,
 // CMD-StartWorkoutSession, CMD-LogWorkoutSet, CMD-UpdateWorkoutSessionDraft, CMD-FinishWorkoutSession,
 // CMD-DiscardWorkoutSession, QRY-GetExerciseHistory, QRY-SearchExercises, QRY-GetExercise and QRY-ListPersonalRecords
-// (what the screen needs from the library). The exercise on screen and the rest are device state (localStorage):
+// (what the screen needs from the library). The exercise on screen, the rest and the clock of a set are device state (localStorage):
 // the contract does not carry them (RF-SAU-EXECUCAO-009). Nothing of the workout itself (sets, loads, notes) is kept in
 // the browser (RN-SAU-EXECUCAO-010, ADR-0038, cr01 SAU-007): the draft lives in the service, and the draft revision
 // comes from the service too (cr01 SAU-008).
@@ -14,7 +14,7 @@ import { pausedMs } from '../../domain/session-pause.ts';
 import { previousBest, type PreviousBest } from '../../domain/exercises.ts';
 import { isDone, withPreviousBest, type ActiveSession, type FinishResult, type SessionExercise, type SessionSet } from '../../domain/session.ts';
 import type { ExerciseChoice, SessionGateway } from '../../domain/session-gateway.ts';
-import type { DoneSet, Equipment, ExerciseHistoryItem, LogType, Muscle, PersonalRecord, PlanView, Workout } from '../../domain/workouts.ts';
+import type { DoneSet, Equipment, ExerciseHistoryItem, LogType, Muscle, PersonalRecord, PlanView, TimerMode, Workout } from '../../domain/workouts.ts';
 import { createHealthCalls } from './health-calls.ts';
 import type { HttpHousehold } from './http-household.ts';
 
@@ -54,6 +54,7 @@ interface WireExerciseDetail {
   readonly secondaryMuscles: Muscle[];
   readonly equipment: Equipment;
   readonly logType: LogType;
+  readonly timerMode?: TimerMode;
 }
 interface WireSummary {
   readonly exerciseId: string;
@@ -62,6 +63,7 @@ interface WireSummary {
   readonly secondaryMuscles?: Muscle[];
   readonly equipment: Equipment;
   readonly logType: LogType;
+  readonly timerMode?: TimerMode;
 }
 
 const DEVICE_KEY = 'mfp.workouts.session.';
@@ -74,6 +76,7 @@ interface DeviceState {
   readonly revision: number;
   readonly current?: number;
   readonly rest?: ActiveSession['rest'];
+  readonly timer?: ActiveSession['timer'];
   readonly swapped?: ReadonlyArray<SessionExercise['swappedFrom'] | null>;
   /** What changed in each exercise during the session, offered to the workout when saving (RN-SAU-EXECUCAO-006). */
   readonly changed?: ReadonlyArray<Pick<SessionExercise, 'added' | 'setsChanged' | 'restChanged'>>;
@@ -197,6 +200,7 @@ export function createHttpSessionGateway(client: HttpClient, household: HttpHous
           exerciseId: e.exerciseId,
           exerciseName: e.exerciseName ?? d?.name ?? e.exerciseId,
           logType: d?.logType ?? 'weight_reps',
+          ...(d?.timerMode ? { timerMode: d.timerMode } : {}),
           equipment: d?.equipment ?? 'other',
           primaryMuscles: d?.primaryMuscles ?? [],
           secondaryMuscles: d?.secondaryMuscles ?? [],
@@ -229,6 +233,7 @@ export function createHttpSessionGateway(client: HttpClient, household: HttpHous
       revision: w.revision ?? device.revision,
       ...(device.current !== undefined ? { current: device.current } : {}),
       rest: device.rest ?? null,
+      timer: device.timer ?? null,
       pausedSeconds: w.pausedSeconds ?? 0,
       pausedAt: w.pausedAt ?? null,
       ...(device.regrouped ? { regrouped: true } : {}),
@@ -251,7 +256,7 @@ export function createHttpSessionGateway(client: HttpClient, household: HttpHous
 
   const remember = (s: ActiveSession, extra: Partial<DeviceState> = {}) =>
     writeDevice(s.sessionId, {
-      revision: s.revision, ...(s.current !== undefined ? { current: s.current } : {}), rest: s.rest ?? null, swapped: s.exercises.map((e) => e.swappedFrom ?? null),
+      revision: s.revision, ...(s.current !== undefined ? { current: s.current } : {}), rest: s.rest ?? null, ...(s.timer ? { timer: s.timer } : {}), swapped: s.exercises.map((e) => e.swappedFrom ?? null),
       changed: s.exercises.map((e) => ({ ...(e.added ? { added: true } : {}), ...(e.setsChanged ? { setsChanged: true } : {}), ...(e.restChanged ? { restChanged: true } : {}) })),
       ...(s.regrouped ? { regrouped: true } : {}),
       ...extra,
@@ -308,6 +313,10 @@ export function createHttpSessionGateway(client: HttpClient, household: HttpHous
       remember(next);
       return next;
     },
+    async keepOnDevice(session) {
+      remember(session);
+      return session;
+    },
     async finishSession(session, options): Promise<FinishResult> {
       const body = {
         memberId: session.memberId,
@@ -345,8 +354,8 @@ export function createHttpSessionGateway(client: HttpClient, household: HttpHous
     },
     exerciseHistory: history,
     async exerciseChoices(memberId, exerciseId, text, call): Promise<ReadonlyArray<ExerciseChoice>> {
-      const choice = (e: { exerciseId: string; name: string; logType: LogType; equipment: Equipment; primaryMuscles: ReadonlyArray<Muscle>; secondaryMuscles?: ReadonlyArray<Muscle> }): ExerciseChoice => ({
-        exercise: { exerciseId: e.exerciseId, exerciseName: e.name, logType: e.logType, equipment: e.equipment, primaryMuscles: [...e.primaryMuscles], secondaryMuscles: [...(e.secondaryMuscles ?? [])] },
+      const choice = (e: { exerciseId: string; name: string; logType: LogType; timerMode?: TimerMode; equipment: Equipment; primaryMuscles: ReadonlyArray<Muscle>; secondaryMuscles?: ReadonlyArray<Muscle> }): ExerciseChoice => ({
+        exercise: { exerciseId: e.exerciseId, exerciseName: e.name, logType: e.logType, ...(e.timerMode ? { timerMode: e.timerMode } : {}), equipment: e.equipment, primaryMuscles: [...e.primaryMuscles], secondaryMuscles: [...(e.secondaryMuscles ?? [])] },
       });
       // Typed text: the whole downloaded catalog ranked in the app (ADR-0076), in the app's language, without a cut.
       if (text.trim() && library) {

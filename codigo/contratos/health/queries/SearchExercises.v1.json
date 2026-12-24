@@ -185,6 +185,14 @@
                   "distance_duration"
                 ]
               },
+              "timerMode": {
+                "type": "string",
+                "enum": [
+                  "countdown",
+                  "stopwatch"
+                ],
+                "description": "Como o tempo do exercício é contado: `countdown` (contagem regressiva) ou `stopwatch` (cronômetro). Só vale para `duration` e `distance_duration` (RN-SAU-EXERCICIO-002)."
+              },
               "lastUsedAt": {
                 "type": [
                   "string",

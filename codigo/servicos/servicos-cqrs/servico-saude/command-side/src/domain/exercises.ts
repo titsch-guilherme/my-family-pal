@@ -1,5 +1,5 @@
 import { DomainError, ForbiddenError, NotFoundError } from '@mfp/service-kit/errors';
-import { baseExercise, type Equipment, type LogType, type MuscleGroup } from './catalogs.ts';
+import { baseExercise, timerModeOf, type Equipment, type LogType, type MuscleGroup, type TimerMode } from './catalogs.ts';
 import type { CustomExercise, DirectoryMember } from './model.ts';
 import type { Work } from './work.ts';
 
@@ -77,6 +77,7 @@ export interface CustomExerciseInput {
   readonly secondaryMuscles: ReadonlyArray<MuscleGroup>;
   readonly equipment: Equipment;
   readonly logType: LogType;
+  readonly timerMode?: TimerMode;
   readonly duplicatedFrom?: string;
 }
 
@@ -84,6 +85,7 @@ export interface CustomExerciseInput {
 export const createCustomExercise = (work: Work, actor: DirectoryMember, input: CustomExerciseInput): { exerciseId: string } => {
   if (input.duplicatedFrom) requireExercise(work, input.duplicatedFrom, '/duplicatedFrom');
   const exerciseId = work.ctx.newId();
+  const timerMode = timerModeOf(input.logType, input.timerMode);
   const doc: CustomExercise = {
     kind: 'EXERCISE',
     id: exerciseId,
@@ -95,6 +97,7 @@ export const createCustomExercise = (work: Work, actor: DirectoryMember, input: 
     secondaryMuscles: distinct(input.secondaryMuscles).filter((m) => !input.primaryMuscles.includes(m)),
     equipment: input.equipment,
     logType: input.logType,
+    ...(timerMode ? { timerMode } : {}),
     duplicatedFrom: input.duplicatedFrom ?? null,
     createdBy: actor.memberId,
     createdAt: work.now,
@@ -128,19 +131,25 @@ export interface CustomExercisePatch {
   readonly secondaryMuscles?: ReadonlyArray<MuscleGroup>;
   readonly equipment?: Equipment;
   readonly logType?: LogType;
+  readonly timerMode?: TimerMode;
 }
 
 /** CMD-UpdateCustomExercise (RF-SAU-EXERCICIO-004): workouts show the new name; sessions keep the old one. */
 export const updateCustomExercise = (work: Work, actor: DirectoryMember, exerciseId: string, patch: CustomExercisePatch) => {
   const current = editableCustom(work, actor, exerciseId);
   const primaryMuscles = distinct(patch.primaryMuscles ?? current.primaryMuscles);
+  const logType = patch.logType ?? current.logType;
+  const { timerMode: before, ...rest } = current;
+  // Out of distance and time, always a stopwatch, a mode nobody chose does not stay: the default of the new type does.
+  const timerMode = timerModeOf(logType, patch.timerMode ?? (logType === current.logType ? before : undefined));
   work.put({
-    ...current,
+    ...rest,
     name: patch.name !== undefined ? exerciseName(patch.name) : current.name,
     primaryMuscles,
     secondaryMuscles: distinct(patch.secondaryMuscles ?? current.secondaryMuscles).filter((m) => !primaryMuscles.includes(m)),
     equipment: patch.equipment ?? current.equipment,
-    logType: patch.logType ?? current.logType,
+    logType,
+    ...(timerMode ? { timerMode } : {}),
     updatedAt: work.now,
   });
   work.emit('CustomExerciseUpdated', { exerciseId }, null, exerciseId);

@@ -10,7 +10,7 @@ import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'reac
 import { useLibraryUseCases, useProtoState, useProtoTyped } from '../../../di/workouts-dependencies.tsx';
 import { EQUIPMENT_FILTERS, MUSCLE_FILTERS, equipmentOfFilter, matchesFilters, musclesOfFilter, sharedPrimaryMuscles, type EquipmentFilterId, type MuscleFilterId } from '../../../domain/exercises.ts';
 import { swapExercise, workoutInput } from '../../../domain/plan.ts';
-import { EQUIPMENT, MUSCLES, type DoneSet, type Equipment, type Exercise, type ExerciseHistoryItem, type ExerciseSummary, type LogType, type Muscle, type PersonalRecord, type RecordKind } from '../../../domain/workouts.ts';
+import { EQUIPMENT, MUSCLES, timerModeOf, type DoneSet, type Equipment, type Exercise, type ExerciseHistoryItem, type ExerciseSummary, type Muscle, type PersonalRecord, type RecordKind } from '../../../domain/workouts.ts';
 import { CREATED_RETRIES, CREATED_RETRY_MS, DumbbellIcon, ExerciseArt, FiltersIcon, LoadState, PlusIcon, SearchIcon, TrashIcon, EditIcon, keys, memberParam, useCommand, useHousehold, useMember, withParams, WorkoutsTopBar } from './library-common.tsx';
 import { doneSets, dot, equipment, exerciseMeta, kg, list, logType, longDate, lowerFirst, muscle, num, setsLine, shortDate } from './library-format.ts';
 import { muscleMapLabels } from './plan-sheets.tsx';
@@ -360,7 +360,18 @@ const muscleFilterName = (id: MuscleFilterId): string =>
 
 const FORM_MUSCLES: ReadonlyArray<Muscle> = ['glutes', 'quadriceps', 'hamstrings', 'calves'];
 const FORM_EQUIPMENT: ReadonlyArray<Equipment> = ['other', 'dumbbell_pair', 'dumbbell_single', 'barbell', 'machine', 'bodyweight', 'cable', 'kettlebell', 'band'];
-const FORM_LOG: ReadonlyArray<LogType> = ['weight_reps', 'reps', 'duration', 'distance_duration'];
+/** "Como registrar": the log type and, by time, how it is counted (RN-SAU-EXERCICIO-010). */
+type LogChoice = Pick<ExerciseSummary, 'logType' | 'timerMode'>;
+const FORM_LOG: Readonly<Record<string, LogChoice>> = {
+  weight_reps: { logType: 'weight_reps' },
+  reps: { logType: 'reps' },
+  countdown: { logType: 'duration', timerMode: 'countdown' },
+  stopwatch: { logType: 'duration', timerMode: 'stopwatch' },
+  distance_duration: { logType: 'distance_duration', timerMode: 'stopwatch' },
+};
+const logChoiceOf = (e: LogChoice): string => (e.logType === 'duration' ? timerModeOf(e)! : e.logType);
+/** What the choice means, under the field (the times only). */
+const logHint = (choice: string | null): string | null => (choice === 'countdown' ? t.exercises.logTypeCountdownHint : choice === 'stopwatch' ? t.exercises.logTypeStopwatchHint : null);
 
 /** Novo exercício da família (RF-SAU-EXERCICIO-003), editar e excluir (-004), duplicar um exercício base (-004 C03). */
 export function ExerciseCreatePage() {
@@ -376,10 +387,10 @@ export function ExerciseCreatePage() {
   const baseId = editId ?? fromId;
   const base = useQuery({ queryKey: keys.exercise(baseId ?? ''), queryFn: ({ signal }) => uc.getExercise(baseId!, { signal }), enabled: !!baseId });
   const inUse = useQuery({ queryKey: [...keys.exercise(editId ?? ''), 'uses'], queryFn: ({ signal }) => uc.countWorkoutsUsing(editId!, { signal }), enabled: !!editId });
-  const [name, setName] = useState(params.get('exercise') ?? (proto === 'criar' ? 'Subida no caixote com mochila' : ''));
-  const [primary, setPrimary] = useState<Muscle[]>(proto === 'criar' ? ['glutes', 'quadriceps'] : []);
+  const [name, setName] = useState(params.get('exercise') ?? (proto === 'criar' ? 'Subida no caixote com mochila' : proto === 'criarTempo' ? 'Cadeirinha na parede' : ''));
+  const [primary, setPrimary] = useState<Muscle[]>(proto === 'criar' || proto === 'criarTempo' ? ['glutes', 'quadriceps'] : []);
   const [equip, setEquip] = useState<Equipment>('other');
-  const [log, setLog] = useState<LogType | null>(proto === 'criar' ? 'weight_reps' : null);
+  const [log, setLog] = useState<string | null>(proto === 'criar' ? 'weight_reps' : proto === 'criarTempo' ? 'countdown' : null);
   const [more, setMore] = useState(false);
   const [errors, setErrors] = useState<{ name?: boolean; log?: boolean }>({});
   const [confirm, setConfirm] = useState(false);
@@ -395,7 +406,7 @@ export function ExerciseCreatePage() {
       setName(base.data.name);
       setPrimary([...base.data.primaryMuscles]);
       setEquip(base.data.equipment);
-      setLog(base.data.logType);
+      setLog(logChoiceOf(base.data));
     }
   }, [base.data, loaded]);
 
@@ -406,14 +417,14 @@ export function ExerciseCreatePage() {
     const bad = { name: name.trim().length < 1 || name.trim().length > 80, log: !log };
     setErrors(bad);
     if (bad.name || bad.log || !log) return;
-    const input = { name: name.trim(), primaryMuscles: primary, secondaryMuscles: editId ? (base.data?.secondaryMuscles ?? []) : fromId ? (base.data?.secondaryMuscles ?? []) : [], equipment: equip, logType: log, ...(fromId ? { duplicatedFrom: fromId } : {}) };
+    const input = { name: name.trim(), primaryMuscles: primary, secondaryMuscles: editId ? (base.data?.secondaryMuscles ?? []) : fromId ? (base.data?.secondaryMuscles ?? []) : [], equipment: equip, ...FORM_LOG[log]!, ...(fromId ? { duplicatedFrom: fromId } : {}) };
     if (editId) {
       await update.mutateAsync([editId, input]);
       navigate(withParams(`${LIB}/${editId}`, { ...keep, ...contextParams(ctx) }));
       return;
     }
     const { exerciseId } = await create.mutateAsync([input]);
-    const summary: ExerciseSummary = { exerciseId, origin: 'family', name: input.name, primaryMuscles: primary, equipment: equip, logType: log };
+    const summary: ExerciseSummary = { exerciseId, origin: 'family', name: input.name, primaryMuscles: primary, equipment: equip, ...FORM_LOG[log]! };
     if (ctx.add === 'new') navigate(withParams(`${ROOT}/new`, { ...keep, ex: [...ctx.ex, exerciseId].join(','), name: ctx.name, place: ctx.place, plan: ctx.plan }));
     else if (ctx.add) {
       await add.mutateAsync([ctx.add, [summary]]);
@@ -421,6 +432,7 @@ export function ExerciseCreatePage() {
     } else navigate(withParams(`${LIB}/${exerciseId}`, keep), { state: { created: true } });
   };
   const uses = inUse.data ?? 0;
+  const hint = logHint(log);
   return (
     <Screen className="tp-screen"
       form
@@ -474,15 +486,20 @@ export function ExerciseCreatePage() {
           <label className="mfp-field__label" htmlFor="ex-log">
             {t.exercises.howToLog}
           </label>
-          {/* A choice field with the four log types (r11); empty until the person picks one. */}
-          <select className="mfp-field__input bl-select" id="ex-log" value={log ?? ''} aria-invalid={errors.log ? true : undefined} onChange={(e) => setLog((e.target.value || null) as LogType | null)}>
+          {/* A choice field with the log types (r11) and, by time, the two modes (r35); empty until the person picks one. */}
+          <select className="mfp-field__input bl-select" id="ex-log" value={log ?? ''} aria-invalid={errors.log ? true : undefined} aria-describedby={hint ? 'ex-log-hint' : undefined} onChange={(e) => setLog(e.target.value || null)}>
             {log ? null : <option value="" disabled />}
-            {FORM_LOG.map((l) => (
-              <option key={l} value={l}>
-                {logType(l)}
+            {Object.entries(FORM_LOG).map(([id, choice]) => (
+              <option key={id} value={id}>
+                {logType(choice)}
               </option>
             ))}
           </select>
+          {hint ? (
+            <p className="mfp-field__help" id="ex-log-hint">
+              {hint}
+            </p>
+          ) : null}
           {errors.log ? (
             <p className="mfp-field__error" role="alert" style={{ display: 'flex', margin: '6px 0 0' }}>
               {t.exercises.logTypeRequired}
@@ -619,7 +636,7 @@ export function ExerciseDetailPage() {
             <dt>{t.exercises.equipment}</dt>
             <dd>{x.equipment === 'dumbbell_pair' ? t.exercises.equipmentPerDumbbell(equipment(x.equipment)) : equipment(x.equipment)}</dd>
             <dt>{t.exercises.logType}</dt>
-            <dd>{logType(x.logType)}</dd>
+            <dd>{logType(x)}</dd>
             <dt>{t.exercises.origin}</dt>
             <dd>{family ? t.exercises.originFamily : t.exercises.originLibrary}</dd>
           </dl>

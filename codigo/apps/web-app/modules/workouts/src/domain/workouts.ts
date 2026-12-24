@@ -6,6 +6,15 @@ export type Muscle =
   | 'chest' | 'back' | 'shoulders' | 'biceps' | 'triceps' | 'forearms' | 'abs' | 'lower_back' | 'glutes' | 'quadriceps' | 'hamstrings' | 'calves' | 'full_body' | 'cardio';
 export type Equipment = 'barbell' | 'dumbbell_pair' | 'dumbbell_single' | 'machine' | 'cable' | 'kettlebell' | 'band' | 'bodyweight' | 'other';
 export type LogType = 'weight_reps' | 'reps' | 'duration' | 'distance_duration';
+/** How the time of an exercise done by time is counted (RN-SAU-EXERCICIO-010). */
+export type TimerMode = 'countdown' | 'stopwatch';
+
+/**
+ * The timer mode of an exercise: none when it is not done by time, always the stopwatch for distance and time, and the
+ * countdown for the ones by duration saved before the mode existed (RN-SAU-EXERCICIO-010).
+ */
+export const timerModeOf = (e: { readonly logType: LogType; readonly timerMode?: TimerMode }): TimerMode | null =>
+  e.logType === 'distance_duration' ? 'stopwatch' : e.logType === 'duration' ? (e.timerMode ?? 'countdown') : null;
 export type ExerciseOrigin = 'base' | 'family';
 export type Weekday = 'mon' | 'tue' | 'wed' | 'thu' | 'fri' | 'sat' | 'sun';
 export type RecordKind = 'max_load' | 'max_estimated_1rm' | 'max_reps' | 'max_session_volume';
@@ -48,6 +57,8 @@ export interface ExerciseSummary {
   readonly secondaryMuscles?: ReadonlyArray<Muscle>;
   readonly equipment: Equipment;
   readonly logType: LogType;
+  /** Only in the ones done by time; read it with `timerModeOf`. */
+  readonly timerMode?: TimerMode;
   readonly lastUsedAt?: string | null;
   /** Synonyms in the app's language and the curated flag (ADR-0076): the text search ranks with them. */
   readonly synonyms?: ReadonlyArray<string>;
@@ -78,6 +89,7 @@ export interface NewCustomExercise {
   readonly secondaryMuscles: ReadonlyArray<Muscle>;
   readonly equipment: Equipment;
   readonly logType: LogType;
+  readonly timerMode?: TimerMode;
   readonly duplicatedFrom?: string;
 }
 
@@ -109,6 +121,7 @@ export interface WorkoutExercise {
   readonly exerciseId: string;
   readonly exerciseName: string;
   readonly logType: LogType;
+  readonly timerMode?: TimerMode;
   readonly equipment: Equipment;
   readonly sets: ReadonlyArray<SetTarget>;
   readonly restSeconds: number;

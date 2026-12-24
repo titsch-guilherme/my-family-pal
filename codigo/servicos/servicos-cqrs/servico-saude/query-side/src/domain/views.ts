@@ -1,4 +1,4 @@
-import { baseExercise, BASE_EXERCISES, type Equipment, type Locale, type LogType, type MuscleGroup } from './catalogs.ts';
+import { baseExercise, BASE_EXERCISES, timerModeOf, type Equipment, type Locale, type LogType, type MuscleGroup, type TimerMode } from './catalogs.ts';
 import type { BodyAssessment, CustomExercise, Goal, Plan, ProgressEntry, Session, SessionExercise, SessionSet, Weekday, Workout } from './model.ts';
 import { WEEKDAYS } from './model.ts';
 import { localDateOf, type LocalNow } from './local-date.ts';
@@ -16,6 +16,8 @@ export interface LibraryExercise {
   readonly secondaryMuscles: ReadonlyArray<MuscleGroup>;
   readonly equipment: Equipment;
   readonly logType: LogType;
+  /** How its time is counted; absent when it is not done by time (RN-SAU-EXERCICIO-002). */
+  readonly timerMode?: TimerMode;
   readonly status: 'active' | 'inactive';
   readonly steps: ReadonlyArray<string>;
   readonly illustration: string | null;
@@ -23,6 +25,11 @@ export interface LibraryExercise {
   /** One of the curated exercises of the catalog (ADR-0076). */
   readonly curated: boolean;
 }
+
+const timerModeIn = (e: Pick<LibraryExercise, 'logType' | 'timerMode'>): Pick<LibraryExercise, 'timerMode'> => {
+  const timerMode = timerModeOf(e.logType, e.timerMode);
+  return timerMode ? { timerMode } : {};
+};
 
 export const fromBase = (id: string, locale: Locale): LibraryExercise | undefined => {
   const base = baseExercise(id);
@@ -36,6 +43,7 @@ export const fromBase = (id: string, locale: Locale): LibraryExercise | undefine
     secondaryMuscles: base.secondaryMuscles,
     equipment: base.equipment,
     logType: base.logType,
+    ...timerModeIn(base),
     status: base.status,
     steps: base.steps[locale],
     illustration: base.illustration,
@@ -53,6 +61,7 @@ export const fromCustom = (c: CustomExercise): LibraryExercise => ({
   secondaryMuscles: c.secondaryMuscles,
   equipment: c.equipment,
   logType: c.logType,
+  ...timerModeIn(c),
   status: 'active',
   steps: [],
   illustration: null,

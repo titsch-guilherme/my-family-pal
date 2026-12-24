@@ -14,7 +14,7 @@ import { Link, Navigate, useNavigate } from 'react-router';
 import { useProtoState, useSessionUseCases } from '../../../di/workouts-dependencies.tsx';
 import { muscleName } from '../../../domain/exercises.ts';
 import { doneSets, hasChanges, isDone, missingExercises, perDumbbell, recordSets, roundHalf, sessionChanges, setOneRm, setValues, summarize, totalSetCount, weighted, type ActiveSession, type SessionExercise, type SessionSet } from '../../../domain/session.ts';
-import type { Household, Member, Muscle } from '../../../domain/workouts.ts';
+import { timerModeOf, type Household, type Member, type Muscle } from '../../../domain/workouts.ts';
 import { ICON, Icon } from './session-icons.tsx';
 import { storedLoad, useLoadUnit } from './load-unit.ts';
 import { formatKg, formatLoad, formatNumber, formatRest, formatWeekdayDate, listAnd, parseNumber } from './session-format.ts';
@@ -22,6 +22,7 @@ import { LoadError, Loading, withMember } from './SessionPages.tsx';
 import { keys, settle, shownBy } from './library-common.tsx';
 import { useSessionChanges, useSessionData } from './session-state.ts';
 import { sessionSteps, useSwipe } from './session-steps.ts';
+import { parseSetTime, setTime } from './set-time.ts';
 import { t } from './texts.ts';
 
 const EXERCISES_SHOWN = 4;
@@ -396,17 +397,17 @@ function oneRmCell(ex: SessionExercise, reps: number | undefined, oneRm: number 
 
 /** "14 kg × 12", "12 repetições" or the seconds of a timed set. */
 const valueText = (ex: SessionExercise, set: SessionSet): string =>
-  weighted(ex) && set.loadKg !== undefined ? t.health.setWeightReps(formatKg(set.loadKg), formatNumber(set.reps ?? 0)) : set.reps === 1 ? t.health.countRepsOne(1) : t.health.countReps(set.reps ?? 0);
+  timerModeOf(ex) ? setTime(set.durationSeconds ?? 0) : weighted(ex) && set.loadKg !== undefined ? t.health.setWeightReps(formatKg(set.loadKg), formatNumber(set.reps ?? 0)) : set.reps === 1 ? t.health.countRepsOne(1) : t.health.countReps(set.reps ?? 0);
 
 /** The fields that correct a set; "Pronto" (or the keyboard's send key) takes them when they are filled. */
 function EditSet({ exercise, index, load: typedLoad, onDone }: { readonly exercise: SessionExercise; readonly index: number; readonly load?: string; readonly onDone: (values: SessionSet | null) => void }) {
   const set = exercise.sets[index]!;
-  const timed = set.reps === undefined && set.durationSeconds !== undefined;
+  const timed = timerModeOf(exercise) !== null;
   const count = timed ? set.durationSeconds : set.reps;
   const [load, setLoad] = useState(typedLoad ?? (set.loadKg === undefined ? '' : formatLoad(set.loadKg)));
-  const [reps, setReps] = useState(count === undefined ? '' : formatNumber(count));
+  const [reps, setReps] = useState(count === undefined ? '' : timed ? setTime(count) : formatNumber(count));
   const kg = weighted(exercise) ? parseNumber(load) : null;
-  const n = parseNumber(reps);
+  const n = timed ? parseSetTime(reps) : parseNumber(reps);
   const filled = n !== null && n > 0 && (!weighted(exercise) || kg !== null || set.loadKg === undefined);
   const submit = (e: FormEvent) => {
     e.preventDefault();
@@ -417,7 +418,7 @@ function EditSet({ exercise, index, load: typedLoad, onDone }: { readonly exerci
   return (
     <form className="mfp-rs-edit" aria-label={t.summary.editSet(index + 1)} onSubmit={submit}>
       {weighted(exercise) ? <Field label={t.summary.setWeight(index + 1)} inputMode="decimal" enterKeyHint="done" value={load} onChange={(e) => setLoad(e.target.value)} /> : null}
-      <Field label={t.health.colReps} inputMode="numeric" enterKeyHint="done" value={reps} onChange={(e) => setReps(e.target.value)} />
+      <Field label={timed ? t.session.timeColumn : t.health.colReps} inputMode={timed ? 'text' : 'numeric'} enterKeyHint="done" value={reps} onChange={(e) => setReps(e.target.value)} />
       <Button type="submit" disabled={!filled}>
         {t.summary.editDone}
       </Button>

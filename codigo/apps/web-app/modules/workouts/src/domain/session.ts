@@ -5,8 +5,9 @@
 
 import { elapsedMs } from './session-pause.ts';
 import type { PreviousBest } from './exercises.ts';
-import { SUPERSET_MAX } from './plan.ts';
-import { estimatedOneRepMax, type Equipment, type LogType, type Muscle } from './workouts.ts';
+import { SUPERSET_MAX, defaultSets, setsInPlace } from './plan.ts';
+import type { SetTimerState } from './session-timer.ts';
+import { estimatedOneRepMax, timerModeOf, type Equipment, type LogType, type Muscle, type TimerMode } from './workouts.ts';
 
 /** One set of the session: target values until it is logged, then the logged values with `completedAt`. */
 export interface SessionSet {
@@ -21,6 +22,7 @@ export interface SessionExercise {
   readonly exerciseId: string;
   readonly exerciseName: string;
   readonly logType: LogType;
+  readonly timerMode?: TimerMode;
   readonly equipment: Equipment;
   readonly primaryMuscles: ReadonlyArray<Muscle>;
   readonly secondaryMuscles: ReadonlyArray<Muscle>;
@@ -79,6 +81,8 @@ export interface ActiveSession {
   /** Exercise on screen and the rest running (device state, restored when the page reopens: RF-SAU-EXECUCAO-009). */
   readonly current?: number;
   readonly rest?: RestState | null;
+  /** Clock of the set done by time (device state, like the rest). */
+  readonly timer?: SetTimerState | null;
   /** Saved on the device without network, waiting to be sent (RF-SAU-EXECUCAO-009). */
   readonly unsynced?: boolean;
 }
@@ -165,9 +169,13 @@ export function addSet(s: ActiveSession, exercise: number): ActiveSession {
   });
 }
 
+/** The clock goes with what it was counting: a set removed, or an exercise swapped or skipped. */
+const withoutTimerOf = (s: ActiveSession, exercise: number, set?: number): ActiveSession =>
+  s.timer?.exercise === exercise && (set === undefined || s.timer.set === set) ? { ...s, timer: null } : s;
+
 /** Removes a set not yet done (RF-SAU-EXECUCAO-003); the session only. */
 export function removeSet(s: ActiveSession, exercise: number, set: number): ActiveSession {
-  return replaceExercise(s, exercise, (ex) => (ex.sets[set] && !isDone(ex.sets[set]) ? { ...ex, sets: ex.sets.filter((_, i) => i !== set), setsChanged: true } : ex));
+  return replaceExercise(withoutTimerOf(s, exercise, set), exercise, (ex) => (ex.sets[set] && !isDone(ex.sets[set]) ? { ...ex, sets: ex.sets.filter((_, i) => i !== set), setsChanged: true } : ex));
 }
 
 /** Puts back the set "Remover série" took ("Desfazer"), without touching what was logged since. */
@@ -181,25 +189,31 @@ export const lastPendingSet = (ex: SessionExercise): number => ex.sets.reduce((f
 export const applyLoad = (s: ActiveSession, exercise: number, loadKg: number): ActiveSession =>
   replaceExercise(s, exercise, (ex) => ({ ...ex, sets: ex.sets.map((x) => (isDone(x) ? x : { ...x, loadKg })) }));
 
-export const skipExercise = (s: ActiveSession, exercise: number): ActiveSession => replaceExercise(s, exercise, (ex) => ({ ...ex, skipped: true }));
+export const skipExercise = (s: ActiveSession, exercise: number): ActiveSession => replaceExercise(withoutTimerOf(s, exercise), exercise, (ex) => ({ ...ex, skipped: true }));
 
 /** Swaps for today only: sets and reps stay, the load is cleared when the equipment changes (RF-SAU-EXECUCAO-005). */
 export function swapExercise(s: ActiveSession, exercise: number, by: Omit<SessionExercise, 'sets' | 'restSeconds'>): ActiveSession {
-  return replaceExercise(s, exercise, (ex) => ({
+  return replaceExercise(withoutTimerOf(s, exercise), exercise, (ex) => ({
     ...by,
-    sets: ex.sets.map((x) => (isDone(x) ? x : setValues({ reps: x.reps, durationSeconds: x.durationSeconds, loadKg: by.equipment === ex.equipment ? x.loadKg : undefined }))),
+    sets: [
+      ...ex.sets.filter(isDone),
+      ...setsInPlace(by, ex.sets.filter((x) => !isDone(x))).map((x) => setValues({ reps: x.reps, durationSeconds: x.durationSeconds, loadKg: by.equipment === ex.equipment ? x.loadKg : undefined })),
+    ],
     restSeconds: ex.restSeconds,
     supersetGroup: ex.supersetGroup ?? null,
     swappedFrom: ex.swappedFrom ?? { exerciseId: ex.exerciseId, exerciseName: ex.exerciseName },
   }));
 }
 
-/** Adds an exercise right after the current one, with 3 sets from its last values (RF-SAU-EXECUCAO-005). */
+/** Adds an exercise right after the current one, with sets from its last values: 3, or 1 with a stopwatch (RF-SAU-EXECUCAO-005). */
 export function addExerciseAfter(s: ActiveSession, exercise: number, ex: Omit<SessionExercise, 'sets'>, last: SessionSet = {}): ActiveSession {
-  const set: SessionSet = { reps: last.reps ?? 10, ...(last.loadKg !== undefined ? { loadKg: last.loadKg } : {}) };
-  const added: SessionExercise = { ...ex, sets: [set, set, set], added: true, supersetGroup: null };
+  const set: SessionSet = timerModeOf(ex)
+    ? { durationSeconds: last.durationSeconds ?? defaultSets(ex)[0]!.durationSeconds! }
+    : { reps: last.reps ?? 10, ...(last.loadKg !== undefined ? { loadKg: last.loadKg } : {}) };
+  const added: SessionExercise = { ...ex, sets: defaultSets(ex).map(() => set), added: true, supersetGroup: null };
   const at = s.exercises.length === 0 ? 0 : exercise + 1;
-  return { ...s, exercises: withRuns([...s.exercises.slice(0, at), added, ...s.exercises.slice(at)]) };
+  const timer = s.timer && s.timer.exercise >= at ? { timer: { ...s.timer, exercise: s.timer.exercise + 1 } } : {};
+  return { ...s, ...timer, exercises: withRuns([...s.exercises.slice(0, at), added, ...s.exercises.slice(at)]) };
 }
 
 export const setNote = (s: ActiveSession, exercise: number, note: string): ActiveSession => replaceExercise(s, exercise, (ex) => ({ ...ex, note }));
