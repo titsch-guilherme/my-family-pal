@@ -113,6 +113,43 @@
    "como_chegar": "AdicionarAlimento, estado `favoritos` do protótipo: Favoritos"
   },
   {
+   "id": "adicionar-alimento-favoritos-familia",
+   "tela": "AdicionarAlimento",
+   "estado": "favoritos",
+   "rfs": [
+    "RF-ALI-DIARIO-009"
+   ],
+   "criterios": [
+    "C03"
+   ],
+   "descricao": "Favoritos da família no diário da Marina",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "diary/add?member=marina&meal=afternoon_snack",
+    "passos": [
+     {
+      "clicar": "Favoritos"
+     }
+    ],
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Diário da Marina, Adicionar, aba Favoritos: o que Guilherme marcou aparece",
+   "so_evidencia": [
+    "web",
+    "and",
+    "ios"
+   ]
+  },
+  {
    "id": "adicionar-alimento-escolhidos",
    "tela": "AdicionarAlimento",
    "estado": "escolhidos",
@@ -883,6 +920,49 @@
    "como_chegar": "Alimentos, estado `adicionado` do protótipo: Adicionado à família"
   },
   {
+   "id": "alimentos-ja-na-familia",
+   "tela": "Alimentos",
+   "estado": "adicionado",
+   "rfs": [
+    "RF-ALI-ALIMENTO-004"
+   ],
+   "criterios": [
+    "C02"
+   ],
+   "descricao": "Já está no catálogo da família: a ação some e o aviso aparece",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "so_evidencia": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "foods/alimento-arroz-branco-cozido?persona=ja-na-familia",
+    "passos": [
+     {
+      "clicar": "Adicionar ao catálogo da família"
+     },
+     {
+      "esperar": "Já está no catálogo da família"
+     },
+     {
+      "ausente": "Adicionar ao catálogo da família"
+     }
+    ],
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Alimentos, detalhe de um item do catálogo base que a família já copiou (persona `ja-na-familia`); tocar em \"Adicionar ao catálogo da família\". O protótipo não tem este estado: a captura é só evidência do cenário."
+  },
+  {
    "id": "alimentos-detalhe-familia",
    "tela": "Alimentos",
    "estado": "detalheFamilia",
@@ -929,7 +1009,11 @@
    "descricao": "Alimento da família visto pelo dependente com conta: os mesmos dados, sem as ações de editar, excluir e marcar refeições",
    "plataformas": [
     "web",
-    "and"
+    "and",
+    "ios"
+   ],
+   "so_evidencia": [
+    "ios"
    ],
    "web": {
     "rota": "foods/alimento-pao-de-queijo-da-vo?persona=dependente",
@@ -1276,6 +1360,9 @@
        "texto": "Cadastrar alimento",
        "exato": true
       }
+     },
+     {
+      "topo": true
      }
     ],
     "tamanhos": [
@@ -1286,6 +1373,135 @@
     ]
    },
    "como_chegar": "Alimentos, estado `criarPorcao` do protótipo: Cadastrar com a porção do rótulo"
+  },
+  {
+   "id": "alimentos-criar-composto",
+   "tela": "Alimentos",
+   "estado": "criarComposto",
+   "rfs": [
+    "RF-ALI-ALIMENTO-018"
+   ],
+   "criterios": [
+    "C01",
+    "C03"
+   ],
+   "descricao": "Cadastrar alimento composto pelos ingredientes",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "foods/new",
+    "passos": [
+     {
+      "preencher": {
+       "campo": "Nome",
+       "valor": "Café com leite"
+      }
+     },
+     {
+      "clicar": "Pelos ingredientes"
+     },
+     {
+      "clicar": "Adicionar ingrediente"
+     },
+     {
+      "preencher": {
+       "campo": "Buscar alimento",
+       "valor": "Café coado"
+      }
+     },
+     {
+      "clicar": "Café coado"
+     },
+     {
+      "preencher": {
+       "campo": "Quanto?",
+       "valor": "150"
+      }
+     },
+     {
+      "clicar": {
+       "texto": "Adicionar",
+       "exato": true
+      }
+     },
+     {
+      "clicar": "Adicionar ingrediente"
+     },
+     {
+      "preencher": {
+       "campo": "Buscar alimento",
+       "valor": "Leite integral"
+      }
+     },
+     {
+      "clicar": "Leite integral"
+     },
+     {
+      "preencher": {
+       "campo": "Quanto?",
+       "valor": "50"
+      }
+     },
+     {
+      "clicar": {
+       "texto": "Adicionar",
+       "exato": true
+      }
+     },
+     {
+      "clicar": "Adicionar ingrediente"
+     },
+     {
+      "preencher": {
+       "campo": "Buscar alimento",
+       "valor": "Açúcar"
+      }
+     },
+     {
+      "clicar": "Açúcar"
+     },
+     {
+      "preencher": {
+       "campo": "Quanto?",
+       "valor": "10"
+      }
+     },
+     {
+      "clicar": {
+       "texto": "Adicionar",
+       "exato": true
+      }
+     },
+     {
+      "preencher": {
+       "campo": "Nome da porção",
+       "valor": "1 xícara"
+      }
+     },
+     {
+      "marcar": "Café da manhã"
+     },
+     {
+      "marcar": "Lanches"
+     },
+     {
+      "desfocar": true
+     },
+     {
+      "topo": true
+     }
+    ],
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Alimentos, estado `criarComposto` do protótipo: \"Pelos ingredientes\" no cadastro de alimento"
   },
   {
    "id": "alimentos-medidas",
@@ -1422,6 +1638,57 @@
     ]
    },
    "como_chegar": "Alimentos, estado `excluir` do protótipo: Excluir alimento da família"
+  },
+  {
+   "id": "alimentos-excluir-em-uso",
+   "tela": "Alimentos",
+   "estado": "excluir",
+   "rfs": [
+    "RF-ALI-ALIMENTO-007"
+   ],
+   "criterios": [
+    "C02"
+   ],
+   "descricao": "Alimento em uso: o app recusa e lista as receitas que o usam",
+   "plataformas": [
+    "web"
+   ],
+   "so_evidencia": [
+    "web"
+   ],
+   "web": {
+    "rota": "foods/alimento-pao-de-queijo-da-vo",
+    "passos": [
+     {
+      "clicar": "Mais ações"
+     },
+     {
+      "clicar": {
+       "texto": "Excluir",
+       "exato": true
+      }
+     },
+     {
+      "pausa": 800
+     },
+     {
+      "clicar": {
+       "texto": "Excluir",
+       "exato": true
+      }
+     },
+     {
+      "esperar": "Este alimento está nas receitas"
+     }
+    ],
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Alimentos, estado `excluir` do protótipo, com um alimento que é ingrediente de uma receita: confirmar a exclusão. O protótipo não tem este estado: a captura é só evidência do cenário. Android e iPhone: falta o teste de captura (DIV-1656)."
   },
   {
    "id": "cardapio-semana",

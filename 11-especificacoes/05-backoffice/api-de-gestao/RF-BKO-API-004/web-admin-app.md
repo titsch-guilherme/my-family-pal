@@ -7,8 +7,8 @@ rf: RF-BKO-API-004
 componente: web-admin-app
 deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/api-de-gestao/historias-de-usuario, 10-revisoes-de-requisitos/05-backoffice]
 afeta: [web-admin-app]
-base: 55bd682ffafa6d7d
-atualizado: 2026-12-23
+base: 43916b54e8aa6a82
+atualizado: 2026-12-24
 ---
 
 # RF-BKO-API-004 · web-admin-app — Gerir as receitas de uma família pela API
@@ -101,9 +101,9 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-BKO-API-002` | `933161c47de7b3c4` |
 | RN | `RN-BKO-API-003` | `190af76fb9438660` |
 | RN | `RN-BKO-API-004` | `5ac71c2723639dca` |
-| Contrato | `codigo/contratos/nutrition/admin/commands/AdminCreateRecipe.v1.json` | `6295844eab09c7c7` |
+| Contrato | `codigo/contratos/nutrition/admin/commands/AdminCreateRecipe.v1.json` | `eb4c521093dec870` |
 | Contrato | `codigo/contratos/nutrition/admin/commands/AdminDeleteRecipe.v1.json` | `4c261bf1ba785438` |
-| Contrato | `codigo/contratos/nutrition/admin/commands/AdminUpdateRecipe.v1.json` | `accc12c06305e47b` |
+| Contrato | `codigo/contratos/nutrition/admin/commands/AdminUpdateRecipe.v1.json` | `7c60c88bd58e74dc` |
 | Contrato | `codigo/contratos/nutrition/admin/queries/AdminGetRecipe.v1.json` | `0f10a52f7eeefd7b` |
 | Contrato | `codigo/contratos/nutrition/admin/queries/AdminSearchRecipes.v1.json` | `183cb8e9f3285797` |
 <!-- gerado:fim -->
@@ -119,3 +119,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-23 | criada | gerada a partir do RF aprovado |
+| 2026-12-24 | base alterada | Contrato `codigo/contratos/nutrition/admin/commands/AdminCreateRecipe.v1.json` (6295844e→eb4c5210); Contrato `codigo/contratos/nutrition/admin/commands/AdminUpdateRecipe.v1.json` (accc12c0→7c60c88b) |

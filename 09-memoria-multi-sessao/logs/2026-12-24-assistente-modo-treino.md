@@ -1,5 +1,6 @@
 ---
 status: ativo
+resumo: "O assistente conduz o treino em andamento (`RF-IA-TREINO-001` a `-008`): serviço e painel no web"
 ---
 # 2026-12-24: o assistente conduz o treino (módulo 04)
 

@@ -1,8 +1,9 @@
 import { setTimeout as sleep } from 'node:timers/promises';
 import { ConflictError, ForbiddenError, NotFoundError, ValidationError } from '@mfp/service-kit/errors';
 import { AnswerText } from '../domain/answer-text.ts';
-import { previewOf, retentionCutoff, titleOf, type Message, type MessagePart } from '../domain/conversation.ts';
-import { costOf, monthOf, type ModelPrices, type TurnLimits } from '../domain/limits.ts';
+import { openOption } from '../domain/choice.ts';
+import { attemptToReplace, previewOf, retentionCutoff, titleOf, type Message, type MessagePart } from '../domain/conversation.ts';
+import { costOf, requestCutOf, type ModelPrices, type RequestCut, type TurnLimit, type TurnLimits } from '../domain/limits.ts';
 import { CONFIRMATION_MS, PROPOSAL_MS, confirmationCard, currentCards, proposalCard, summaryOf, type PendingAction } from '../domain/pending-action.ts';
 import { EMERGENCY_NOTICE, citesEmergency } from '../domain/emergency.ts';
 import { localDate } from '../domain/local-date.ts';
@@ -11,7 +12,7 @@ import { PAIN_NOTICE, citesPain } from '../domain/pain.ts';
 import { NOTICES, refusalNotice, type NoticePart } from '../domain/notices.ts';
 import { PHOTO_SENT, maySendPhotos, photoOf, type Photo } from '../domain/photo.ts';
 import type { Emit } from '../domain/stream-event.ts';
-import { HISTORY_FOR_MODEL, transcriptOf, type Asked } from '../domain/transcript.ts';
+import { EARLIER_FOR_MODEL, HISTORY_FOR_MODEL, transcriptOf, type Asked } from '../domain/transcript.ts';
 import type { ActionLog } from '../ports/action-log.ts';
 import type { AvailabilityReader } from '../ports/availability-reader.ts';
 import type { Caller } from '../ports/caller.ts';
@@ -43,7 +44,8 @@ export interface SendMessageDeps {
   readonly actions: ActionLog;
   readonly clock: Clock;
   readonly newId: (at: number) => string;
-  readonly limits: TurnLimits;
+  /** Read on every request: the team changes them (RF-BKO-USOIA-004). */
+  readonly limits: () => Promise<TurnLimits>;
   readonly quota: RequestQuota;
   /** How often a touch on "Parar" is looked for: it may reach another instance. */
   readonly stopPollMs: number;
@@ -64,6 +66,21 @@ const refused =
     emit({ type: 'message.failed', messageId, notice });
     return Promise.resolve();
   };
+
+/** Also learns which limit stopped the request, for the counts the team reads. */
+const watchingCuts = (log: TurnLog): { readonly log: TurnLog; readonly cut: () => RequestCut | undefined } => {
+  let cut: RequestCut | undefined;
+  return {
+    cut: () => cut,
+    log: {
+      record: (event, fields) => {
+        if (event === 'turn.limited') cut = requestCutOf(fields.limit as TurnLimit);
+        log.record(event, fields);
+      },
+      error: (error) => log.error(error),
+    },
+  };
+};
 
 /** By words, and never lost with the answer (RN-IA-LIMITES-017). Pain is only of who is working out, and an emergency says more (RN-IA-TREINO-010). */
 const safetyNotice = (text: string, { sessionContext }: MessageRequest): NoticePart | undefined => {
@@ -98,16 +115,17 @@ const replay =
 const toModel = (messages: readonly Message[], asked: Asked | undefined, photo: Photo | undefined): ModelMessage[] =>
   transcriptOf(messages, asked).map(({ role, text }, index, { length }) => (role === 'user' ? { role, text, ...(photo && index === length - 1 ? { photo } : {}) } : { role, blocks: [{ type: 'text', text }] }));
 
-const messageFrom = (base: Message, { outcome, parts }: TurnResult, cards: readonly MessagePart[]): Message => ({
+const messageFrom = (base: Message, { outcome, parts, changed }: TurnResult, cards: readonly MessagePart[]): Message => ({
   ...base,
   state: outcome.state,
   parts: outcome.state === 'failed' ? [...parts, ...cards, outcome.notice] : [...parts, ...cards],
   ...(outcome.state === 'failed' && outcome.filtered ? { filtered: true } : {}),
+  ...(outcome.state === 'failed' && changed ? { changed: true } : {}),
 });
 
 /** CMD-SendMessage (RF-IA-CONVERSA-002, -011, -012; RF-IA-LIMITES-015). */
 export const sendMessageHandler = (deps: SendMessageDeps) => {
-  const { members, availability, conversations, usage, clock, newId, limits, quota } = deps;
+  const { members, availability, conversations, usage, clock, newId, quota } = deps;
 
   /** Aborts when the person stops the answer or deletes the conversation. */
   const watchStop = (userId: string, conversationId: string, messageId: string, log: TurnLog) => {
@@ -139,6 +157,14 @@ export const sendMessageHandler = (deps: SendMessageDeps) => {
     return args && { pendingActionId, args };
   };
 
+  /** What the touched button says is what was asked. */
+  const chosenText = async (userId: string, { conversationId, choice }: MessageRequest): Promise<string | undefined> => {
+    if (!choice || !conversationId) return undefined;
+    const option = openOption((await conversations.find(userId, conversationId, 1))?.messages ?? [], choice);
+    if (!option) throw new ConflictError('This question is no longer open.', 'choice-not-open');
+    return option.label;
+  };
+
   /** The action waiting for the touch, and its card as the last part of the answer. */
   const pendingFrom = ({ member, conversationId, message }: Started, { outcome }: TurnResult): { action: PendingAction; card: MessagePart } | undefined => {
     if (outcome.state !== 'complete') return undefined;
@@ -163,6 +189,7 @@ export const sendMessageHandler = (deps: SendMessageDeps) => {
     readonly member: MemberContext;
     readonly request: MessageRequest;
     readonly assistant: Assistant;
+    readonly limits: TurnLimits;
     readonly conversationId: string;
     readonly message: Message;
     /** What the person asked. */
@@ -173,7 +200,8 @@ export const sendMessageHandler = (deps: SendMessageDeps) => {
   const answer =
     (started: Started): Answer =>
     async (emit, log) => {
-      const { caller, member, request, assistant, conversationId, message, text, photo } = started;
+      const { caller, member, request, assistant, limits, conversationId, message, text, photo } = started;
+      const watched = watchingCuts(log);
       const { messageId } = message;
       const { userId } = caller;
       const startedAt = clock.now();
@@ -183,10 +211,10 @@ export const sendMessageHandler = (deps: SendMessageDeps) => {
       let result: TurnResult | undefined;
       try {
         // The person's message and the answer being written are already there.
-        const found = await conversations.find(userId, conversationId, HISTORY_FOR_MODEL + 1);
+        const found = await conversations.find(userId, conversationId, HISTORY_FOR_MODEL + EARLIER_FOR_MODEL + 1);
         const history = (found ? currentCards(found, startedAt) : []).filter((each) => each.messageId !== messageId);
         result = await runTurn(
-          { model: assistant.model, limits, emit, log, records: { newId: () => newId(clock.now().getTime()), now: () => clock.now(), write: recorderFor(deps)({ caller, member, conversationId }) } },
+          { model: assistant.model, limits, emit, log: watched.log, records: { newId: () => newId(clock.now().getTime()), now: () => clock.now(), write: recorderFor(deps)({ caller, member, conversationId }) } },
           {
             messageId,
             instructions: INSTRUCTIONS,
@@ -198,10 +226,12 @@ export const sendMessageHandler = (deps: SendMessageDeps) => {
           },
         );
         const pending = pendingFrom(started, result);
-        const cards = [...result.cards, ...(safety ? [safety] : []), ...(pending ? [pending.card] : [])];
+        const { choice } = result.outcome.state === 'complete' ? result.outcome : {};
+        const question: readonly MessagePart[] = choice ? [{ type: 'choice', choiceId: newId(clock.now().getTime()), options: choice }] : [];
+        const cards = [...result.cards, ...question, ...(safety ? [safety] : []), ...(pending ? [pending.card] : [])];
         const finished = messageFrom(message, result, cards);
-        const cost = costOf(result.usage, assistant.prices);
-        if (cost > 0) await usage.addFamilyCost(member.familyId, monthOf(startedAt), cost).catch(log.error);
+        const [microUsd, cut] = [costOf(result.usage, assistant.prices), watched.cut()];
+        if (microUsd > 0 || cut) await usage.addFamilyUse(member, startedAt, { microUsd, cut }).catch(log.error);
         const preview = previewOf(finished);
         await conversations.finishTurn(userId, conversationId, finished, { updatedAt: clock.now().toISOString(), ...(preview ? { preview } : {}), ...(pending ? { pendingAction: pending.action } : {}) });
         // Only now: a card the person sees is one they can touch.
@@ -245,7 +275,7 @@ export const sendMessageHandler = (deps: SendMessageDeps) => {
   return async (caller: Caller, request: MessageRequest): Promise<Answer> => {
     const written = requestText(request);
     const { attachmentId } = request;
-    if (!written && !attachmentId) throw new ValidationError('This version answers text, suggestions and photos only.', [{ pointer: '/text', detail: 'required' }]);
+    if (!written && !attachmentId && !(request.choice && request.conversationId)) throw new ValidationError('This version answers text, suggestions, choices and photos only.', [{ pointer: '/text', detail: 'required' }]);
     if (attachmentId && !deps.photos) throw new ValidationError('Photos are not available in this environment.', [{ pointer: '/attachmentId', detail: 'not available' }]);
     // Read on every request: who left the family, or changed role, is treated as such right away (RN-IA-LIMITES-012).
     const member = await members.read(caller);
@@ -256,20 +286,32 @@ export const sendMessageHandler = (deps: SendMessageDeps) => {
     // Sent again: it takes nothing from the limits, and they do not hide an answer that already exists.
     const sent = await conversations.findSent(caller.userId, request.clientMessageId);
     if (sent) return resent(caller.userId, sent, now);
-    const text = written ?? '';
+    const text = written ?? (await chosenText(caller.userId, request)) ?? '';
     const userMessageId = newId(now.getTime());
-    const messageId = newId(now.getTime() + 1);
+    const newMessageId = newId(now.getTime() + 1);
     // Before any refusal: from here on the photo is out of the store, whatever happens to the request (RN-IA-CONVERSA-018).
     const taken: TakenPhoto | undefined = attachmentId ? await deps.photos?.take(caller.userId, attachmentId) : undefined;
     const photo = taken?.bytes && photoOf(taken.bytes);
     const current = await availability.read(caller.userId, member);
     const safety = safetyNotice(text, request);
     const refusal = refusalNotice(current);
-    if (refusal) return refused(messageId, safety, refusal, current.state);
-    if (!deps.assistant) return refused(messageId, safety, NOTICES.unavailable, 'unavailable');
-    if (!(await usage.takeRequest(caller.userId, now, quota))) return refused(messageId, safety, NOTICES.rate, 'rate');
-    if (taken && !photo) return refused(messageId, safety, NOTICES.photo, 'photo');
+    if (refusal) {
+      const answered = refused(newMessageId, safety, refusal, current.state);
+      if (current.state !== 'limit_reached') return answered;
+      return async (emit, log) => {
+        await answered(emit, log);
+        await usage.addFamilyUse(member, now, { microUsd: 0, cut: 'monthlyCap' }).catch(log.error);
+      };
+    }
+    if (!deps.assistant) return refused(newMessageId, safety, NOTICES.unavailable, 'unavailable');
+    if (!(await usage.takeRequest(caller.userId, now, quota))) return refused(newMessageId, safety, NOTICES.rate, 'rate');
+    if (taken && !photo) return refused(newMessageId, safety, NOTICES.photo, 'photo');
 
+    const limits = await deps.limits();
+    const failed = request.conversationId && !taken ? attemptToReplace((await conversations.find(caller.userId, request.conversationId, 2))?.messages ?? [], text) : undefined;
+    const messageId = failed?.answer.messageId ?? newMessageId;
+    // Asked again in writing, a touch on a button is still the answer to its question.
+    const choice = written ? failed?.request.choice : request.choice;
     const createdAt = now.toISOString();
     const conversationId = request.conversationId ?? newId(now.getTime());
     const message: Message = { messageId, role: 'assistant', createdAt, state: 'streaming', parts: [] };
@@ -278,7 +320,7 @@ export const sendMessageHandler = (deps: SendMessageDeps) => {
       ...(request.conversationId ? {} : { title: titleOf(text) || PHOTO_SENT[request.locale] }),
       clientMessageId: request.clientMessageId,
       messages: [
-        { messageId: userMessageId, role: 'user', createdAt, state: 'complete', inputMode: request.inputMode ?? 'text', parts: [...(taken ? [{ type: 'attachment' as const, kind: 'image', state: taken.discarded ? 'discarded' : 'sent' }] : []), ...(text ? [{ type: 'text' as const, text }] : [])] },
+        { messageId: failed?.request.messageId ?? userMessageId, role: 'user', createdAt, state: 'complete', inputMode: request.inputMode ?? 'text', parts: [...(taken ? [{ type: 'attachment' as const, kind: 'image', state: taken.discarded ? 'discarded' : 'sent' }] : []), ...(text ? [{ type: 'text' as const, text }] : [])], ...(choice ? { choice } : {}) },
         message,
       ],
       now: createdAt,
@@ -287,7 +329,7 @@ export const sendMessageHandler = (deps: SendMessageDeps) => {
     });
     switch (started.state) {
       case 'started':
-        return answer({ caller, member, request, assistant: deps.assistant, conversationId, message, text, photo });
+        return answer({ caller, member, request, assistant: deps.assistant, limits, conversationId, message, text, photo });
       case 'busy':
         throw new ConflictError('Another request of this conversation is being answered.', 'request-in-progress');
       case 'missing':

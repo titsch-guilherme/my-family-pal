@@ -17,10 +17,12 @@ const COMMANDS = new Set([
   'AddDependent',
   'AddFoodMeasure',
   'AddFoodToFamilyCatalog',
+  'AddShoppingItems',
   'ApproveWeeklyMenu',
   'ArchiveWorkoutPlan',
   'ChangeMemberRole',
   'ChooseWorkoutPlan',
+  'ClearCheckedShoppingItems',
   'ConvertDependentToAdult',
   'CopyDiaryMeal',
   'CopyWorkout',
@@ -51,14 +53,18 @@ const COMMANDS = new Set([
   'RecordBodyAssessment',
   'RecordProgress',
   'RemoveMember',
+  'RemoveShoppingItem',
   'RemoveWorkoutFromPlan',
   'RenameFamily',
   'RenewInvite',
   'RevokeInvite',
   'SetDietaryRestrictions',
+  'SetExerciseVideo',
   'SetFavoriteItem',
   'SetFoodAllergens',
   'SetMemberMacroTargets',
+  'SetShoppingItemsChecked',
+  'SetTrainingDefaults',
   'SetWorkoutPlan',
   'StartWorkoutSession',
   'UnlinkAccountFromMember',
@@ -71,6 +77,7 @@ const COMMANDS = new Set([
   'UpdateMyPreferences',
   'UpdateProgressEntry',
   'UpdateRecipe',
+  'UpdateShoppingItem',
   'UpdateWorkout',
 ]);
 
@@ -171,13 +178,19 @@ const NARROWED: Readonly<Record<string, object>> = {
     description: FOOD_VALUES,
   },
 };
+/**
+ * Hidden inside of a list. `flexible`: the card of a changed recipe has no approved text to say it (RF-ALI-RECEITA-012).
+ * The service keeps the mark of an ingredient sent without it (DEC-1700).
+ */
+const HIDDEN_INSIDE = new Set(['flexible']);
 /** A category inside of an option: the contract only mentions the catalog. */
-const withCategories = (schema: object): object =>
-  JSON.parse(JSON.stringify(schema), (key, value) => (key === 'categoryId' ? { enum: idsOf(categories) } : value)) as object;
+const withinLists = (schema: object): object =>
+  JSON.parse(JSON.stringify(schema), (key, value) => (HIDDEN_INSIDE.has(key) ? undefined : key === 'categoryId' ? { enum: idsOf(categories) } : value)) as object;
 const NARROWED_OF: Readonly<Record<string, Readonly<Record<string, object>>>> = {
   CreateFood: { values: { description: `Calories and macros, in the basis given. ${FOOD_VALUES}` } },
   GenerateWeeklyMenu: { options: { description: 'constraints: what the person asked for this week, for this time only. They leave out a category or a food, fix a recipe in a meal, or limit the preparation time. Anything else (lighter, cheaper, seasonal) cannot be applied: say so, and offer these.' } },
   CreateWorkout: { exercises: { description: 'Only exercises of the library, with the sets, amounts and loads the person says: ask for what is missing. When the person asks you to put a plan together, use propose_workout_plan.' } },
+  SetShoppingItemsChecked: { itemIds: { description: 'As get_shopping_list returned them.' } },
   UpdateFood: { values: { description: `Calories and macros per 100 g or mL. ${FOOD_VALUES}` } },
   UpdateWorkout: { exercises: { description: 'The whole list is replaced, in order: look up the workout and repeat the ones that stay, with their sets, rest, superset and note. Only exercises of the library.' } },
   UpdateRecipe: { ingredients: { description: 'The whole list is replaced: look up the recipe and repeat the ones that stay. Only foods of the catalogs.' } },
@@ -287,7 +300,7 @@ const PROPOSALS: Readonly<Record<string, { readonly tool: string; readonly descr
                 exercises: {
                   ...exercises,
                   maxItems: 12,
-                  items: { ...exercise, properties: { ...exercise.properties, sets: { ...sets, items: { ...set, properties: without(set.properties, 'loadKg'), description: 'reps, or durationSeconds when the exercise is logged by time.' } } } },
+                  items: { ...exercise, properties: { ...exercise.properties, note: { type: 'string', maxLength: 60, description: 'A short tip. It goes whole in the line of the card.' }, sets: { ...sets, items: { ...set, properties: without(set.properties, 'loadKg'), description: 'reps, or durationSeconds when the exercise is logged by time.' } } } },
                 },
               },
               required: ['name', 'exercises'],
@@ -384,7 +397,7 @@ const toolsOf = (service: string, kind: 'query' | 'command', contract: Omit<Cont
     const explicit = EXPLICIT_PARAMS[contract.title] ?? {};
     const newIdParam = NEW_ID_PARAMS[contract.title];
     const properties: Record<string, object> = {
-      ...Object.fromEntries(Object.entries(OWN_PARAMS[contract.title] ?? described).filter(([name]) => !SYSTEM_PARAMS.has(name) && !HIDDEN_PARAMS.has(name) && !HIDDEN_OF[contract.title]?.includes(name) && name !== newIdParam && !(fixedParams && name in fixedParams)).map(([name, schema]) => [name, { ...withCategories(schema), ...(service === 'nutrition' ? NARROWED[name] : {}), ...NARROWED_OF[contract.title]?.[name] }])),
+      ...Object.fromEntries(Object.entries(OWN_PARAMS[contract.title] ?? described).filter(([name]) => !SYSTEM_PARAMS.has(name) && !HIDDEN_PARAMS.has(name) && !HIDDEN_OF[contract.title]?.includes(name) && name !== newIdParam && !(fixedParams && name in fixedParams)).map(([name, schema]) => [name, { ...withinLists(schema), ...(service === 'nutrition' ? NARROWED[name] : {}), ...NARROWED_OF[contract.title]?.[name] }])),
       ...lookup,
       ...explicit,
     };
@@ -427,7 +440,7 @@ const proposalOf = (service: string, contract: CommandContract) => {
     operation: contract.title,
     description,
     adultsOnly: adultsOnly(contract['x-contract'].authorization),
-    systemParams: ['familyId'],
+    systemParams: Object.keys(contract.properties).filter((name) => name === 'familyId' || name === 'locale'),
     ...(isOfSomeone ? { defaultsToSelf: true } : {}),
     inputSchema: { type: 'object', additionalProperties: false, properties: { ...properties, ...(isOfSomeone ? { memberId: { ...properties.memberId, description: 'Target member. Leave out for the person of the chat.' } } : {}) }, required },
   };

@@ -109,10 +109,15 @@ export function pathOf({ destination, entityId }: CardLink): string | undefined 
     case 'family.members':
     case 'family.settings':
       return routes.family.root();
+    // The preferences of another person are on their profile.
+    case 'family.preferences':
+      return entityId ? routes.family.member(entityId) : routes.family.preferences();
     case 'assistant.actions':
       return routes.assistant.actions();
     case 'nutrition.menu':
-      return routes.menu.root();
+      return entityId ? routes.menu.week(entityId) : routes.menu.root();
+    case 'nutrition.shopping':
+      return routes.menu.shopping();
     case 'nutrition.diary':
       return routes.diary.root(entityId);
     case 'nutrition.targets':

@@ -144,6 +144,22 @@ export const TEXTS = {
       "Convidar alguém"
     ]
   },
+  "assistant.view.people": {
+    "en-US": [
+      "{count} people"
+    ],
+    "pt-BR": [
+      "{count} pessoas"
+    ]
+  },
+  "assistant.view.peopleOne": {
+    "en-US": [
+      "1 person"
+    ],
+    "pt-BR": [
+      "1 pessoa"
+    ]
+  },
   "assistant.workout.confirm.discard": {
     "en-US": [
       "Discard this workout?"
@@ -320,6 +336,22 @@ export const TEXTS = {
       "Alterar registro"
     ]
   },
+  "exercises.addVideo": {
+    "en-US": [
+      "Add video"
+    ],
+    "pt-BR": [
+      "Adicionar vídeo"
+    ]
+  },
+  "exercises.changeVideo": {
+    "en-US": [
+      "Change video"
+    ],
+    "pt-BR": [
+      "Trocar vídeo"
+    ]
+  },
   "exercises.createTitle": {
     "en-US": [
       "New family exercise"
@@ -368,6 +400,14 @@ export const TEXTS = {
       "Editar exercício"
     ]
   },
+  "exercises.familyVideo": {
+    "en-US": [
+      "Family video"
+    ],
+    "pt-BR": [
+      "Vídeo da família"
+    ]
+  },
   "exercises.metric1rm": {
     "en-US": [
       "Estimated 1RM"
@@ -398,6 +438,14 @@ export const TEXTS = {
     ],
     "pt-BR": [
       "Maior volume"
+    ]
+  },
+  "exercises.removeVideo": {
+    "en-US": [
+      "Remove video"
+    ],
+    "pt-BR": [
+      "Tirar vídeo"
     ]
   },
   "family.addDependent": {
@@ -984,6 +1032,22 @@ export const TEXTS = {
       "Preferências"
     ]
   },
+  "preferences.training": {
+    "en-US": [
+      "Workout defaults"
+    ],
+    "pt-BR": [
+      "Padrões de treino"
+    ]
+  },
+  "preferences.trainingMeta": {
+    "en-US": [
+      "{sets} × {reps} · {sets} × {seconds} s timed · {rest} rest"
+    ],
+    "pt-BR": [
+      "{sets} × {reps} · {sets} × {seconds} s por tempo · descanso {rest}"
+    ]
+  },
   "preferences.units": {
     "en-US": [
       "Units"
@@ -1160,6 +1224,22 @@ export const TEXTS = {
       "Dieta e alergias"
     ]
   },
+  "role.admin": {
+    "en-US": [
+      "Admin"
+    ],
+    "pt-BR": [
+      "Administrador"
+    ]
+  },
+  "role.member": {
+    "en-US": [
+      "Member"
+    ],
+    "pt-BR": [
+      "Membro"
+    ]
+  },
   "session.seconds": {
     "en-US": [
       "{seconds} s"
@@ -1174,6 +1254,78 @@ export const TEXTS = {
     ],
     "pt-BR": [
       "Iniciar treino"
+    ]
+  },
+  "shopping.add": {
+    "en-US": [
+      "Add item"
+    ],
+    "pt-BR": [
+      "Adicionar item"
+    ]
+  },
+  "shopping.checked": {
+    "en-US": [
+      "Bought"
+    ],
+    "pt-BR": [
+      "Comprados"
+    ]
+  },
+  "shopping.checkedMany": {
+    "en-US": [
+      "{count} bought"
+    ],
+    "pt-BR": [
+      "{count} comprados"
+    ]
+  },
+  "shopping.checkedOne": {
+    "en-US": [
+      "1 bought"
+    ],
+    "pt-BR": [
+      "1 comprado"
+    ]
+  },
+  "shopping.clear": {
+    "en-US": [
+      "Clear bought"
+    ],
+    "pt-BR": [
+      "Limpar comprados"
+    ]
+  },
+  "shopping.item": {
+    "en-US": [
+      "Item"
+    ],
+    "pt-BR": [
+      "Item"
+    ]
+  },
+  "shopping.move": {
+    "en-US": [
+      "Move {name}"
+    ],
+    "pt-BR": [
+      "Mover {name}"
+    ]
+  },
+  "shopping.title": {
+    "en-US": [
+      "Shopping list"
+    ],
+    "pt-BR": [
+      "Lista de compras"
+    ]
+  },
+  "shopping.toBuy": {
+    "en-US": [
+      "To buy"
+    ],
+    "pt-BR": [
+      "A comprar"
     ]
   },
   "targets.editTitle": {

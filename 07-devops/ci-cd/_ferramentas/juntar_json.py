@@ -5,8 +5,8 @@ Git merges them as text, so two branches that captured different screens conflic
 
 - changed on one side only: that side;
 - the same capture or comparison on both sides: the newest one. The comparison follows the side of its capture;
-- the same review item on both sides: the two histories, in date order, and the newest approval on top. Different decisions,
-  or two rounds of the same day, are disputed;
+- the same review item on both sides: the two histories, in date order, and the newest approval on top. Two rounds of the
+  same day with the same decision: the one of the base on top (DEC-1696). Different decisions are disputed;
 - anything else that both sides changed: disputed. The value of the base stays and the caller reports it.
 
 An approval never covers the merged content by itself: the hash on top is the one that was approved, and the tools compare
@@ -79,6 +79,8 @@ class Merge:
         def index(rows):
             return {tuple(r.get(f) for f in KEYS[name]): r for r in rows}
 
+        if name == "rodadas":
+            base, ours, theirs = (latest_generation(rows) for rows in (base, ours, theirs))
         b, o, t = index(base), index(ours), index(theirs)
         if any(len(i) != len(rows) for i, rows in ((o, ours), (t, theirs))):
             self.disputed.append(f"{name}: chave repetida")
@@ -142,8 +144,6 @@ class Merge:
             if ours.get("decisao") != theirs.get("decisao"):    # the newest may be an `invalidado` that did not know the approval
                 self.disputed.append(f"itens.{key}: {ours.get('decisao')} na branch e {theirs.get('decisao')} na base")
                 chosen = theirs
-            elif ours.get("data") == theirs.get("data") and ours.get("rodada") != theirs.get("rodada"):
-                self.disputed.append(f"itens.{key}: {ours.get('rodada')} na branch e {theirs.get('rodada')} na base, no mesmo dia")
         return {k: history if k == "historico" else v for k, v in {**chosen, "historico": history}.items()}
 
     # ---- pacote.json
@@ -163,6 +163,15 @@ class Merge:
                 items[k] = v
         out["itens"] = items
         return out
+
+
+def latest_generation(rounds: list) -> list:
+    """A round whose page was generated again used to stay twice in estado.json: only the last generation, the reviewed one, counts.
+    Entries that differ in the review itself stay repeated, for a person to look at."""
+    def review(r):
+        return {k: v for k, v in r.items() if k not in ("gerada_em", "itens")}
+
+    return [r for r in rounds if not any(review(x) == review(r) and x.get("gerada_em", "") > r.get("gerada_em", "") for x in rounds)]
 
 
 def ordered(first: list, second: list) -> list:

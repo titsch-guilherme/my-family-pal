@@ -183,12 +183,18 @@ public actor FakeRecipesGateway: RecipesGateway {
         return f
     }
 
-    public func favoriteRecipes(familyId: String, memberId: String) async throws -> [String] { try check(); return state.favorites[memberId] ?? [] }
+    public func favoriteRecipes(familyId: String, memberId: String) async throws -> [String] { try check(); return familyFavorites() }
+
+    /// Favorites belong to the family (DEC-1563); the data keeps who marked each one.
+    private func familyFavorites() -> [String] {
+        var seen = Set<String>()
+        return state.favorites.sorted { $0.key < $1.key }.flatMap(\.value).filter { seen.insert($0).inserted }
+    }
 
     public func setFavoriteRecipe(familyId: String, memberId: String, recipeId: String, favorite: Bool) async throws {
         try check()
-        let list = (state.favorites[memberId] ?? []).filter { $0 != recipeId }
-        state.favorites[memberId] = favorite ? list + [recipeId] : list
+        state.favorites = state.favorites.mapValues { $0.filter { $0 != recipeId } }
+        if favorite { state.favorites[memberId, default: []].append(recipeId) }
     }
 
     public func restrictions(familyId: String, memberId: String) async throws -> MemberRestrictions {

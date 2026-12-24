@@ -104,6 +104,7 @@ if (config.backoffice) {
       mcpClients: operators.mcpClients,
       controlTable: backofficeData.controlTable,
       auditTable: backofficeData.auditTable,
+      exportBucket: backofficeData.exportBucket,
       version,
     }),
   );
@@ -158,6 +159,7 @@ stack('svc-saude', 'service', 'servico-saude', 'sensitive-health', (id) =>
     authorizer: api.authorizer,
     version,
     alarms: observability.alarms,
+    management: managementAccess,
   }),
 );
 
@@ -225,6 +227,7 @@ const agentStack = agent
         env,
         key: data.key,
         table: agent.data.table,
+        sharedTable: agent.data.sharedTable,
         photos: agent.data.photos,
         userPool: identity.userPool,
         clients: Object.values(identity.clients),
@@ -233,6 +236,7 @@ const agentStack = agent
         alarms: observability.alarms,
         version,
         settings: agent.settings,
+        management: managementAccess,
       }),
     )
   : undefined;

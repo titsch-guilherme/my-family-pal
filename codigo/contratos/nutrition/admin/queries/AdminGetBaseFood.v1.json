@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://my-family-pal.com/contracts/nutrition/admin/queries/AdminGetBaseFood.v1.json",
   "title": "AdminGetBaseFood",
-  "description": "Item do catálogo base com todos os campos e o histórico de versões (operador, canal, lote, campos antes e depois, motivo).",
+  "description": "Item do catálogo base com todos os campos e o histórico de versões (operador, canal, lote, campos antes e depois, motivo); a carga do repositório aparece com o canal `system`.",
   "x-contract": {
     "id": "QRY-AdminGetBaseFood",
     "service": "nutrition",
@@ -105,9 +105,7 @@
             "name": {
               "type": "string",
               "minLength": 1,
-              "maxLength": 80,
-              "pattern": "^\\S(.*\\S)?$",
-              "description": "1 a 80 caracteres, sem espaços nas pontas."
+              "maxLength": 200
             },
             "brand": {
               "type": "string",
@@ -319,7 +317,8 @@
                 "enum": [
                   "web",
                   "api",
-                  "mcp"
+                  "mcp",
+                  "system"
                 ]
               },
               "batchId": {

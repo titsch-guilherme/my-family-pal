@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { CognitoOperatorAuthenticator, createOperatorTokenVerifier } from '../src/adapters/outbound/auth/cognito-operator-authenticator.ts';
 import { buildApp, mcpScope } from '../src/main/app.ts';
 import { loadConfig } from '../src/main/config.ts';
-import { config, fetchInto, testApp } from './helpers.ts';
+import { config, connect, fetchInto, testApp } from './helpers.ts';
 
 const MCP_SCOPE = mcpScope('http://localhost:4020/mcp');
 const POOL = 'us-east-1_abcDEF123';
@@ -22,7 +22,6 @@ const token = (change: Record<string, unknown> = {}, key = privateKey): string =
     client_id: 'claude-code',
     aud: config.resourceUrl,
     scope: `openid ${MCP_SCOPE}`,
-    'cognito:groups': ['support', 'viewer', 'unknown-group'],
     iat: now,
     exp: now + 900,
     ...change,
@@ -54,10 +53,15 @@ describe('sign-in of a client', () => {
     });
   });
 
-  it('[RF-BKO-MCP-001] C01 takes the token of the operator, with their roles', async () => {
+  it('[RF-BKO-MCP-001] C01 takes the token of the operator', async () => {
     const value = token();
-    expect(await authenticator().authenticate(`Bearer ${value}`)).toEqual({ id: 'sub-bia', clientId: 'claude-code', roles: ['support', 'read-only'], accessToken: value });
+    expect(await authenticator().authenticate(`Bearer ${value}`)).toEqual({ id: 'sub-bia', clientId: 'claude-code', accessToken: value });
     expect((await post(`Bearer ${value}`)).status).toBe(200);
+  });
+
+  it('[RF-BKO-MCP-003] C01 lists the tools although the token has no groups', async () => {
+    const client = await connect(testApp({ authenticator: authenticator() }), { operator: token() });
+    expect((await client.listTools()).tools.map(({ name }) => name)).toEqual(expect.arrayContaining(['get_my_operator', 'block_user']));
   });
 
   it('[RF-BKO-MCP-001] C02 answers 401 with the address of the metadata', async () => {
@@ -100,18 +104,18 @@ describe('sign-in of a client', () => {
 });
 
 describe('configuration', () => {
-  const vars = { SERVICE_ENV: 'dev', RESOURCE_URL: 'https://admin.example/mcp', API_BASE_URL: 'https://api.example', USER_POOL_ID: POOL, MCP_CLIENT_IDS: 'a, b' };
+  const vars = { SERVICE_ENV: 'dev', RESOURCE_URL: 'https://admin.example/mcp', API_BASE_URL: 'https://api.example', DASHBOARD_URL: 'https://admin.example', USER_POOL_ID: POOL, MCP_CLIENT_IDS: 'a, b' };
 
   it('needs every address and client outside local/test, over https', () => {
     expect(loadConfig(vars)).toMatchObject({ env: 'dev', clientIds: ['a', 'b'] });
-    for (const name of ['RESOURCE_URL', 'API_BASE_URL', 'USER_POOL_ID', 'MCP_CLIENT_IDS']) expect(() => loadConfig({ ...vars, [name]: undefined })).toThrow(name);
+    for (const name of ['RESOURCE_URL', 'API_BASE_URL', 'DASHBOARD_URL', 'USER_POOL_ID', 'MCP_CLIENT_IDS']) expect(() => loadConfig({ ...vars, [name]: undefined })).toThrow(name);
     expect(() => loadConfig({ ...vars, API_BASE_URL: 'http://api.example' })).toThrow('https');
     expect(() => loadConfig({ ...vars, MCP_CLIENT_IDS: ' , ' })).toThrow('MCP_CLIENT_IDS');
   });
 
   it('never takes a local token in an AWS environment (ADR-0067)', async () => {
     const app = buildApp({ ...loadConfig(vars), logLevel: 'silent' });
-    const response = await fetchInto(app)('https://admin.example/mcp', { method: 'POST', headers: { authorization: 'Bearer rafa:platform-admin' } });
+    const response = await fetchInto(app)('https://admin.example/mcp', { method: 'POST', headers: { authorization: 'Bearer rafa' } });
     expect(response.status).toBe(401);
   });
 });

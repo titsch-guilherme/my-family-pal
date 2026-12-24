@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/health/commands/SetExerciseVideo.v1.json",
+  "title": "SetExerciseVideo",
+  "description": "Guarda, troca ou tira o link do YouTube da família num exercício, da base ou da família.",
+  "x-contract": {
+    "id": "CMD-SetExerciseVideo",
+    "service": "health",
+    "route": "POST /api/health/v1/commands/SetExerciseVideo",
+    "authorization": "adulto da família",
+    "events": [
+      "EVT-ExerciseVideoSet"
+    ],
+    "requirements": [
+      "RF-SAU-EXERCICIO-007"
+    ]
+  },
+  "x-assistant": {
+    "exposed": true,
+    "tool": "set_exercise_video",
+    "confirmation": "none",
+    "description": "Guarda, troca ou tira o link do YouTube da família num exercício, da base ou da família."
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "familyId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "exerciseId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Exercício da biblioteca: id do catálogo base (ART-EXERCICIOS, kebab-case) ou ULID de um personalizado da família."
+    },
+    "url": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1,
+      "maxLength": 200,
+      "description": "Link do YouTube em https (`youtube.com/watch?v=`, `youtube.com/shorts/` ou `youtu.be/`, com ou sem `www.` e `m.`; RN-SAU-EXERCICIO-009). `null` tira o vídeo. Outro link responde 422 `invalid-video-link`."
+    }
+  },
+  "required": [
+    "familyId",
+    "exerciseId",
+    "url"
+  ]
+}

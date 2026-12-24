@@ -23,6 +23,7 @@ enum T {
     static func shellLoadingModule(_ module: String) -> String { pick("Carregando \(module)…", "Loading \(module)…") }
     static var foodsEmpty: String { pick("Nenhum alimento cadastrado", "No foods yet") }
     static var foodsPlaceholderBody: String { pick("Catálogo de alimentos e macros por membro.", "Food catalog and macros per member.") }
+    static var dataOfflineAction: String { pick("Sem conexão. Tente quando estiver online", "Offline. Try again when you're online") }
     static var nutritionBreakfast: String { pick("Café da manhã", "Breakfast") }
     static var nutritionLunch: String { pick("Almoço", "Lunch") }
     static var nutritionAfternoonSnack: String { pick("Lanche da tarde", "Afternoon snack") }

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { PEOPLE, customExercise, makeHarness, session, sessionExercise, sets, type Harness } from './helpers.ts';
+import { PEOPLE, customExercise, exerciseVideo, makeHarness, session, sessionExercise, sets, type Harness } from './helpers.ts';
 
 interface Item { exerciseId: string; name: string; synonyms: string[]; origin: string; primaryMuscles: string[]; equipment: string; logType: string; lastUsedAt: string | null }
 const search = (h: Harness, params: Record<string, string | number>, headers: Record<string, string> = {}) =>
@@ -185,5 +185,41 @@ describe('RF-SAU-EXERCICIO-006 Recordes pessoais', () => {
     await h.save(session('M1', 'marina', '2026-12-01T10:00:00.000Z', [sessionExercise('back-squat', sets('2026-12-01T10:00:00.000Z', [100, 5]))]));
     expect((await h.ok<{ records: unknown[] }>(PEOPLE.marina, 'GetWorkoutSessionSummary', { sessionId: 'M1' })).records).toEqual([]);
     expect((await h.ok<{ items: unknown[] }>(PEOPLE.marina, 'ListPersonalRecords', { memberId: 'marina' })).items).toEqual([]);
+  });
+});
+
+describe('RF-SAU-EXERCICIO-007 Vídeo de execução do exercício', () => {
+  const LINK = 'https://youtu.be/abc123XYZ_0';
+  const addedAt = '2026-12-15T10:00:00.000Z';
+  const detail = async (h: Harness, exerciseId: string, who: (typeof PEOPLE)[keyof typeof PEOPLE] = PEOPLE.guilherme) =>
+    (await h.ok<{ video: { url: string; addedBy: string; addedAt: string } | null }>(who, 'GetExercise', { exerciseId })).video;
+
+  it('[RF-SAU-EXERCICIO-007] C01 Adicionar o vídeo', async () => {
+    const h = await makeHarness();
+    await h.save(exerciseVideo('dumbbell-pullover', { url: LINK, addedBy: 'guilherme', addedAt }));
+    // Todos os membros da família veem, também o dependente com conta.
+    for (const who of [PEOPLE.guilherme, PEOPLE.marina, PEOPLE.lia]) expect(await detail(h, 'dumbbell-pullover', who)).toEqual({ url: LINK, addedBy: 'guilherme', addedAt });
+    expect(await detail(h, 'back-squat')).toBeNull();
+  });
+
+  it('[RF-SAU-EXERCICIO-007] C02 Só a família vê', async () => {
+    const h = await makeHarness();
+    // O mesmo exercício da base, com vídeo guardado por outra família.
+    await h.read.putIfNewer({ ...exerciseVideo('dumbbell-pullover', { url: LINK, addedBy: 'outro', addedAt }), familyId: 'familia-outra' });
+    expect(await detail(h, 'dumbbell-pullover')).toBeNull();
+    expect(await h.refused(PEOPLE.outsider, 'GetExercise', { exerciseId: 'dumbbell-pullover' })).toBe('not-a-family-member');
+  });
+
+  it('[RF-SAU-EXERCICIO-007] C05 Trocar ou tirar o vídeo', async () => {
+    const h = await makeHarness();
+    const set = (url: string | null) => h.save(exerciseVideo('dumbbell-pullover', url === null ? null : { url, addedBy: 'marina', addedAt }));
+    await set(LINK);
+    await set('https://youtu.be/outro_VID-1');
+    expect((await detail(h, 'dumbbell-pullover', PEOPLE.lia))?.url).toBe('https://youtu.be/outro_VID-1');
+    await set(null);
+    expect(await detail(h, 'dumbbell-pullover', PEOPLE.lia)).toBeNull();
+    // Tirar não deixa marca de exclusão: a família adiciona outro depois.
+    await set(LINK);
+    expect((await detail(h, 'dumbbell-pullover'))?.url).toBe(LINK);
   });
 });

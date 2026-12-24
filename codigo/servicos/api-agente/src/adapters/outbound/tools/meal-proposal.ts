@@ -59,7 +59,7 @@ const recipeItem = async (read: Read, { recipeId, quantity }: Asked, restriction
   const values = times(recipe.perServing, servings);
   const { flag, hasAllergen } = flagOf(recipe, restrictions, quantity === undefined);
   return {
-    shown: { title: recipe.name, detail: joined(portionLabel(servings, 'serving', context.locale), kcalOf(values, context)), ...flag },
+    shown: { title: recipe.name, detail: joined(portionLabel(servings, 'serving', context), kcalOf(values, context)), ...flag },
     values,
     logged: { kind: 'recipe', recipeId, quantity: servings },
     hasAllergen,
