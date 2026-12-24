@@ -1,6 +1,9 @@
 // @vitest-environment jsdom
 import { fireEvent, screen, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { createFakeMenuGateway, createFakeMenuState } from '../src/adapters/outbound/fake-menu-gateway.ts';
+import type { MenuGateway } from '../src/domain/menu-gateway.ts';
+import type { ShoppingList } from '../src/domain/shopping.ts';
 import { button, click, renderMenu } from './harness.tsx';
 import { box, toBuy, toBuyList } from './shopping-steps.ts';
 
@@ -53,5 +56,26 @@ describe('RF-ALI-COMPRAS-006 Mudar a ordem dos itens', () => {
     await click('Mover para baixo');
     expect((await toBuy()).slice(0, 3)).toEqual(['Parmesão', 'Papel-toalha', 'Cebola · 2 grandes']);
     await waitFor(() => expect(h.state.shopping.toBuy[2]!.itemId).toBe('cebola'));
+  });
+
+  it('[RF-ALI-COMPRAS-006] C02 "Mover" aberto antes de o serviço responder ao item novo ainda acha a linha', async () => {
+    const state = createFakeMenuState();
+    const answer = Promise.withResolvers<void>();
+    const addShoppingItems: MenuGateway['addShoppingItems'] = async (...args) => {
+      await answer.promise;
+      return createFakeMenuGateway(state).addShoppingItems(...args);
+    };
+    const h = await renderMenu('/menu/shopping', { state, gateway: { addShoppingItems } });
+    await click('Adicionar item');
+    const field = await screen.findByLabelText('Novo item');
+    fireEvent.change(field, { target: { value: 'Leite' } });
+    fireEvent.blur(field);
+    fireEvent.click(await button('Mover Leite'));
+    expect(await screen.findByRole('dialog', { name: 'Mover Leite' })).toBeTruthy();
+    // The list is read again after the answer, now with the id of the service.
+    answer.resolve();
+    await waitFor(() => expect(h.client.getQueryData<ShoppingList>(['shopping', 'familia-exemplo'])!.toBuy.at(-1)!.itemId).toMatch(/^item-/));
+    await click('Mover para cima');
+    await waitFor(() => expect(h.state.shopping.toBuy.slice(-2).map((i) => i.kind === 'written' && i.text)).toEqual(['Leite', false]));
   });
 });

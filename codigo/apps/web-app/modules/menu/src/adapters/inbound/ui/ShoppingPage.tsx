@@ -113,12 +113,15 @@ export function ShoppingPage() {
       ) : null}
     </ItemRow>
   );
+  /** Where an item is now: one added here may have got the service's id while its move actions were open. */
+  const placeOf = (item: ShoppingItem) => toBuy.findIndex((i) => i.itemId === item.itemId || i.itemId === id(item.itemId));
   const moveBy = (item: ShoppingItem, by: -1 | 1) => {
     setMoving(null);
-    const at = toBuy.findIndex((i) => i.itemId === item.itemId);
-    move(item.itemId, toBuy[by === -1 ? at - 1 : at + 2]?.itemId ?? null);
+    const at = placeOf(item);
+    if (at < 0) return;
+    move(toBuy[at]!.itemId, toBuy[by === -1 ? at - 1 : at + 2]?.itemId ?? null);
   };
-  const place = moving ? toBuy.findIndex((i) => i.itemId === moving.itemId) : -1;
+  const place = moving ? placeOf(moving) : -1;
   const empty = toBuy.length === 0 && list.checked.length === 0 && !adding;
 
   return screen(
@@ -202,7 +205,7 @@ export function ShoppingPage() {
             <ListItem as="button" leading={<MoveUpIcon />} title={t.shopping.moveUp} disabled={place <= 0} onClick={() => moving && moveBy(moving, -1)} />
           </li>
           <li>
-            <ListItem as="button" leading={<MoveDownIcon />} title={t.shopping.moveDown} disabled={place === toBuy.length - 1} onClick={() => moving && moveBy(moving, 1)} />
+            <ListItem as="button" leading={<MoveDownIcon />} title={t.shopping.moveDown} disabled={place < 0 || place === toBuy.length - 1} onClick={() => moving && moveBy(moving, 1)} />
           </li>
         </ul>
       </Sheet>
