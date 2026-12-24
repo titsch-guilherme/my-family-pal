@@ -19,7 +19,7 @@ Requisito: [RF-ONB-MODULOS-002](../../../../01-requisitos-funcionais/09-onboardi
 |---|---|---|---|
 | `app-android` | [app-android.md](app-android.md) | a fazer | pronta |
 | `app-ios` | [app-ios.md](app-ios.md) | a fazer | pronta |
-| `web-app` | [web-app.md](web-app.md) | a fazer | pronta |
+| `web-app` | [web-app.md](web-app.md) | em implementação | pronta |
 
 ## Contratos (costura entre componentes)
 
