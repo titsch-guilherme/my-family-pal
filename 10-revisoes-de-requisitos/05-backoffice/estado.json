@@ -4611,6 +4611,370 @@
           "hash": "13878ae6fc7522c4",
           "hash_anterior": "8c47db89eab8c56d",
           "feedback": "correção mecânica (DEC-054: soma de conteúdos já aprovados); DIV-1532"
+        },
+        {
+          "rodada": "2026-12-24-r40",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-1670: textos do alimento composto, confirmada pelo Guilherme em 2026-12-24",
+          "divergencias": [
+            "DIV-1670"
+          ],
+          "hash": "8fd834fb908e1006",
+          "hash_anterior": "6cb3ed8ffaab8be1",
+          "feedback": "correção mecânica (DEC-1670: textos do alimento composto, confirmada pelo Guilherme em 2026-12-24); DIV-1670"
+        },
+        {
+          "rodada": "2026-12-24-r40",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-1670: textos do alimento composto, confirmada pelo Guilherme em 2026-12-24",
+          "divergencias": [
+            "DIV-1670"
+          ],
+          "hash": "0109714a78106357",
+          "hash_anterior": "0f1dee4feb9dce0e",
+          "feedback": "correção mecânica (DEC-1670: textos do alimento composto, confirmada pelo Guilherme em 2026-12-24); DIV-1670"
+        },
+        {
+          "rodada": "2026-12-24-r50",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: soma de conteúdos já aprovados (r50 do 05 e textos do alimento composto, r23 do 02)",
+          "divergencias": [
+            "DIV-1670"
+          ],
+          "hash": "f924396b27a54b6c",
+          "hash_anterior": "ed6fb1056cd7735c",
+          "feedback": "correção mecânica (DEC-054: soma de conteúdos já aprovados (r50 do 05 e textos do alimento composto, r23 do 02)); DIV-1670"
+        },
+        {
+          "rodada": "2026-12-24-r50",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: soma de conteúdos já aprovados (r50 do 05 com os textos da main e textos do alimento composto, r23 do 02)",
+          "divergencias": [
+            "DIV-1670"
+          ],
+          "hash": "aa72635e4c873153",
+          "hash_anterior": "8c47db89eab8c56d",
+          "feedback": "correção mecânica (DEC-054: soma de conteúdos já aprovados (r50 do 05 com os textos da main e textos do alimento composto, r23 do 02)); DIV-1670"
+        },
+        {
+          "rodada": "2026-12-24-r50",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: soma de conteúdos já aprovados (r50 do 05 com os textos da main e textos do alimento composto, r23 do 02)",
+          "divergencias": [
+            "DIV-1670"
+          ],
+          "hash": "d6171d269a68a464",
+          "hash_anterior": "13878ae6fc7522c4",
+          "feedback": "correção mecânica (DEC-054: soma de conteúdos já aprovados (r50 do 05 com os textos da main e textos do alimento composto, r23 do 02)); DIV-1670"
+        },
+        {
+          "rodada": "2026-12-24-r50",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: vale o RF aprovado",
+          "divergencias": [
+            "DIV-505"
+          ],
+          "hash": "225c7f762fc10718",
+          "hash_anterior": "ed6fb1056cd7735c",
+          "feedback": "correção mecânica (DEC-054: vale o RF aprovado); DIV-505"
+        },
+        {
+          "rodada": "2026-12-24-r50",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: vale o RF aprovado",
+          "divergencias": [
+            "DIV-505"
+          ],
+          "hash": "7891a712a7958bec",
+          "hash_anterior": "8c47db89eab8c56d",
+          "feedback": "correção mecânica (DEC-054: vale o RF aprovado); DIV-505"
+        },
+        {
+          "rodada": "2026-12-24-r50",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: soma de conteúdos já aprovados",
+          "divergencias": [
+            "DIV-505"
+          ],
+          "hash": "75dbf76518011962",
+          "hash_anterior": "13878ae6fc7522c4",
+          "feedback": "correção mecânica (DEC-054: soma de conteúdos já aprovados); DIV-505"
+        },
+        {
+          "rodada": "2026-12-24-r50",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: soma de conteúdos já aprovados",
+          "divergencias": [
+            "DIV-505"
+          ],
+          "hash": "782c84741f163c40",
+          "hash_anterior": "d6171d269a68a464",
+          "feedback": "correção mecânica (DEC-054: soma de conteúdos já aprovados); DIV-505"
+        },
+        {
+          "rodada": "2026-12-24-r40",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: cada grupo vale pela rodada que o aprovou (blocked na r33 do 01, shopping na r22 do 02)",
+          "divergencias": [
+            "DIV-1661"
+          ],
+          "hash": "9ebc1dc456e970db",
+          "hash_anterior": "1343c89c9bf038f9",
+          "feedback": "correção mecânica (DEC-054: cada grupo vale pela rodada que o aprovou (blocked na r33 do 01, shopping na r22 do 02)); DIV-1661"
+        },
+        {
+          "rodada": "2026-12-24-r40",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: cada grupo vale pela rodada que o aprovou (blocked na r33 do 01, shopping na r22 do 02)",
+          "divergencias": [
+            "DIV-1661"
+          ],
+          "hash": "9ebc1dc456e970db",
+          "hash_anterior": "6cb3ed8ffaab8be1",
+          "feedback": "correção mecânica (DEC-054: cada grupo vale pela rodada que o aprovou (blocked na r33 do 01, shopping na r22 do 02)); DIV-1661"
+        },
+        {
+          "rodada": "2026-12-24-r50",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: soma de conteúdos já aprovados (blocked na r33 do 01, o resto como na main)",
+          "divergencias": [
+            "DIV-1661"
+          ],
+          "hash": "8005476f4d53b5e4",
+          "hash_anterior": "ed6fb1056cd7735c",
+          "feedback": "correção mecânica (DEC-054: soma de conteúdos já aprovados (blocked na r33 do 01, o resto como na main)); DIV-1661"
+        },
+        {
+          "rodada": "2026-12-24-r50",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: soma de conteúdos já aprovados (blocked na r33 do 01, o resto como na main)",
+          "divergencias": [
+            "DIV-1661"
+          ],
+          "hash": "a9ec65ed64f7b246",
+          "hash_anterior": "d6171d269a68a464",
+          "feedback": "correção mecânica (DEC-054: soma de conteúdos já aprovados (blocked na r33 do 01, o resto como na main)); DIV-1661"
+        },
+        {
+          "rodada": "2026-12-24-r50",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: soma de conteúdos já aprovados (blocked na r33 do 01, o resto como na main)",
+          "divergencias": [
+            "DIV-1661"
+          ],
+          "hash": "9a00f86fb17f1439",
+          "hash_anterior": "782c84741f163c40",
+          "feedback": "correção mecânica (DEC-054: soma de conteúdos já aprovados (blocked na r33 do 01, o resto como na main)); DIV-1661"
+        },
+        {
+          "rodada": "2026-12-24-r40",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-1254: textos do módulo 08 pré-aprovados pelo responsável",
+          "divergencias": [
+            "DIV-1250"
+          ],
+          "hash": "1ce91d8715e0889e",
+          "hash_anterior": "c9f1c409bda74c5e",
+          "feedback": "correção mecânica (DEC-1254: textos do módulo 08 pré-aprovados pelo responsável); DIV-1250"
+        },
+        {
+          "rodada": "2026-12-24-r40",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-1254: textos do módulo 08 pré-aprovados pelo responsável",
+          "divergencias": [
+            "DIV-1252"
+          ],
+          "hash": "27ecf94ee36415c6",
+          "hash_anterior": "1ce91d8715e0889e",
+          "feedback": "correção mecânica (DEC-1254: textos do módulo 08 pré-aprovados pelo responsável); DIV-1252"
+        },
+        {
+          "rodada": "2026-12-24-r40",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-1254: textos do módulo 08 pré-aprovados pelo responsável",
+          "divergencias": [
+            "DIV-1252"
+          ],
+          "hash": "a26484825bcf83df",
+          "hash_anterior": "27ecf94ee36415c6",
+          "feedback": "correção mecânica (DEC-1254: textos do módulo 08 pré-aprovados pelo responsável); DIV-1252"
+        },
+        {
+          "rodada": "2026-12-24-r40",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: o merge junta textos já aprovados, os do módulo 08 (DEC-1254) e os da main",
+          "divergencias": [
+            "DIV-1249"
+          ],
+          "hash": "605d0d4cb28d0ba0",
+          "hash_anterior": "1343c89c9bf038f9",
+          "feedback": "correção mecânica (DEC-054: o merge junta textos já aprovados, os do módulo 08 (DEC-1254) e os da main); DIV-1249"
+        },
+        {
+          "rodada": "2026-12-24-r40",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: o merge junta textos já aprovados, os do módulo 08 (DEC-1254) e os da main",
+          "divergencias": [
+            "DIV-1249"
+          ],
+          "hash": "8e3a64d0936dc686",
+          "hash_anterior": "6cb3ed8ffaab8be1",
+          "feedback": "correção mecânica (DEC-054: o merge junta textos já aprovados, os do módulo 08 (DEC-1254) e os da main); DIV-1249"
+        },
+        {
+          "rodada": "2026-12-24-r40",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: o merge junta textos já aprovados, os do módulo 08 (DEC-1254) e os da main",
+          "divergencias": [
+            "DIV-1249"
+          ],
+          "hash": "783ff32ce8f795f3",
+          "hash_anterior": "0f1dee4feb9dce0e",
+          "feedback": "correção mecânica (DEC-054: o merge junta textos já aprovados, os do módulo 08 (DEC-1254) e os da main); DIV-1249"
+        },
+        {
+          "rodada": "2026-12-24-r40",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: o merge junta textos já aprovados, os do módulo 08 (DEC-1254) e os da main",
+          "divergencias": [
+            "DIV-1249"
+          ],
+          "hash": "982b211ac8c08221",
+          "hash_anterior": "751d7439cf26e064",
+          "feedback": "correção mecânica (DEC-054: o merge junta textos já aprovados, os do módulo 08 (DEC-1254) e os da main); DIV-1249"
+        },
+        {
+          "rodada": "2026-12-24-r50",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: o merge junta textos já aprovados, os do módulo 08 (DEC-1254) e os da main",
+          "divergencias": [
+            "DIV-1249"
+          ],
+          "hash": "067cc3ad25e98deb",
+          "hash_anterior": "ed6fb1056cd7735c",
+          "feedback": "correção mecânica (DEC-054: o merge junta textos já aprovados, os do módulo 08 (DEC-1254) e os da main); DIV-1249"
+        },
+        {
+          "rodada": "2026-12-24-r50",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: o merge junta textos já aprovados, os do módulo 08 (DEC-1254) e os da main",
+          "divergencias": [
+            "DIV-1249"
+          ],
+          "hash": "0b8be879141169e7",
+          "hash_anterior": "8c47db89eab8c56d",
+          "feedback": "correção mecânica (DEC-054: o merge junta textos já aprovados, os do módulo 08 (DEC-1254) e os da main); DIV-1249"
+        },
+        {
+          "rodada": "2026-12-24-r50",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: o merge junta textos já aprovados, os do módulo 08 (DEC-1254) e os da main",
+          "divergencias": [
+            "DIV-1249"
+          ],
+          "hash": "32fa5cb72f08074f",
+          "hash_anterior": "13878ae6fc7522c4",
+          "feedback": "correção mecânica (DEC-054: o merge junta textos já aprovados, os do módulo 08 (DEC-1254) e os da main); DIV-1249"
+        },
+        {
+          "rodada": "2026-12-24-r50",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: o merge junta textos já aprovados, os do módulo 08 (DEC-1254) e os da main",
+          "divergencias": [
+            "DIV-1249"
+          ],
+          "hash": "d1aef6b219e5b23b",
+          "hash_anterior": "782c84741f163c40",
+          "feedback": "correção mecânica (DEC-054: o merge junta textos já aprovados, os do módulo 08 (DEC-1254) e os da main); DIV-1249"
+        },
+        {
+          "rodada": "2026-12-24-r50",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: o merge junta textos já aprovados, os do módulo 08 (DEC-1254) e os da main",
+          "divergencias": [
+            "DIV-1249"
+          ],
+          "hash": "1b7579b2790f839c",
+          "hash_anterior": "9a00f86fb17f1439",
+          "feedback": "correção mecânica (DEC-054: o merge junta textos já aprovados, os do módulo 08 (DEC-1254) e os da main); DIV-1249"
         }
       ],
       "decisao": "aprovado",
@@ -4618,7 +4982,7 @@
       "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "13878ae6fc7522c4"
+      "hash": "1b7579b2790f839c"
     },
     "CT:RF-BKO-MCPMEM-001": {
       "tipo": "CT",
