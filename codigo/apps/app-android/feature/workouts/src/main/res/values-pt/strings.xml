@@ -79,6 +79,16 @@
     <string name="exercises_filter_legs">Pernas</string>
     <string name="exercises_filter_arms">Braços</string>
     <string name="exercises_filter_dumbbells">Halteres</string>
+    <string name="exercises_filters">Filtros</string>
+    <string name="exercises_filters_active_one">Filtros, %1$s ativo</string>
+    <string name="exercises_filters_active">Filtros, %1$s ativos</string>
+    <string name="exercises_active_filters">Filtros ativos</string>
+    <string name="exercises_remove_filter">Tirar o filtro %1$s</string>
+    <string name="exercises_filter_muscle">Grupo muscular</string>
+    <string name="exercises_show_count_one">Ver %1$s exercício</string>
+    <string name="exercises_show_count">Ver %1$s exercícios</string>
+    <string name="exercises_clear_filters">Limpar</string>
+    <string name="exercises_create_hint">Não achou? Crie um exercício da família.</string>
     <string name="exercises_same_muscles">Mesmos músculos · %1$s</string>
     <string name="exercises_recent">Usados recentemente</string>
     <string name="exercises_select">Escolher %1$s</string>

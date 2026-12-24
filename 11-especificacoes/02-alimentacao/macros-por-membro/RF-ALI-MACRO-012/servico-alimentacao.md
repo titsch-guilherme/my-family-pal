@@ -103,4 +103,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-18 | status a atualizar → em implementação |  |
 | 2026-12-18 | base alterada; status em implementação → a atualizar | Contrato `codigo/contratos/nutrition/queries/GetMemberMacroTargets.v1.json` (3b992fee→784dd1e8) |
 | 2026-12-18 | status a atualizar → em implementação |  |
+| 2026-12-23 | base alterada; status em implementação → a atualizar | Contrato `codigo/contratos/nutrition/queries/CalculateSuggestedMacroTargets.v1.json` (12501878→53bd35bc); Contrato `codigo/contratos/nutrition/queries/GetMemberMacroTargets.v1.json` (784dd1e8→886bd570) |
 | 2026-12-24 | base alterada; status em implementação → a atualizar | Contrato `codigo/contratos/nutrition/queries/CalculateSuggestedMacroTargets.v1.json` (12501878→53bd35bc); Contrato `codigo/contratos/nutrition/queries/GetMemberMacroTargets.v1.json` (784dd1e8→886bd570) |

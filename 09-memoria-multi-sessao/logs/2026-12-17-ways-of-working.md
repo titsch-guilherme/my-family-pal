@@ -1,5 +1,6 @@
 ---
 status: ativo
+resumo: "Ways of working (DEC-670 a DEC-673)"
 ---
 # 2026-12-17: Ways of working
 
