@@ -31019,6 +31019,18 @@
         "web:tasks"
       ]
     },
+    "taskBox.weekdayRange": {
+      "en-US": "{first} to {last}",
+      "pt-BR": "{first} a {last}",
+      "parametros": [
+        "first",
+        "last"
+      ],
+      "destinos": [
+        "web:tasks"
+      ],
+      "nota": "Três ou mais dias da semana seguidos, no resumo de um modelo e de um hábito (protótipo CaixaTarefas): “domingo a quinta-feira”."
+    },
     "taskBox.daysAfterDone": {
       "en-US": "{n} days after it's done",
       "pt-BR": "{n} dias depois de feita",

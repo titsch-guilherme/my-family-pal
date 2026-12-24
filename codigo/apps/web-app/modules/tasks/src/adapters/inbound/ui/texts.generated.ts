@@ -374,6 +374,7 @@ export const PT_BR = {
   taskBox: {
     title: 'Caixa de tarefas',
     intro: 'Toque num modelo para criar a tarefa. Você escolhe a data e quem faz.',
+    weekdayRange: (first: string, last: string) => `${first} a ${last}`,
     daysAfterDone: (n: number) => `${n} dias depois de feita`,
     everyYear: 'todo ano',
     everyNYears: (n: number) => `a cada ${n} anos`,
@@ -935,6 +936,7 @@ export const EN_US: Texts = {
   taskBox: {
     title: 'Task box',
     intro: 'Tap a template to create the task. You choose the date and who does it.',
+    weekdayRange: (first: string, last: string) => `${first} to ${last}`,
     daysAfterDone: (n: number) => `${n} days after it's done`,
     everyYear: 'every year',
     everyNYears: (n: number) => `every ${n} years`,

@@ -4018,6 +4018,20 @@
           "hash": "1ce91d8715e0889e",
           "hash_anterior": "c9f1c409bda74c5e",
           "feedback": "correção mecânica (DEC-1254: textos do módulo 08 pré-aprovados pelo responsável); DIV-1250"
+        },
+        {
+          "rodada": "2026-12-24-r40",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-1254: textos do módulo 08 pré-aprovados pelo responsável",
+          "divergencias": [
+            "DIV-1252"
+          ],
+          "hash": "27ecf94ee36415c6",
+          "hash_anterior": "1ce91d8715e0889e",
+          "feedback": "correção mecânica (DEC-1254: textos do módulo 08 pré-aprovados pelo responsável); DIV-1252"
         }
       ],
       "decisao": "aprovado",
@@ -4025,7 +4039,7 @@
       "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "1ce91d8715e0889e"
+      "hash": "27ecf94ee36415c6"
     },
     "CT:RF-BKO-MCPMEM-001": {
       "tipo": "CT",
