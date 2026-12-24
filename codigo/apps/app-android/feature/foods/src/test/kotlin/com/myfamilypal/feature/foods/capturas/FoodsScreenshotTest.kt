@@ -82,9 +82,21 @@ class FoodsScreenshotTest(private val v: Variante<FoodsScreens>) {
                 click("Requeijão")
                 click("Remover")
             },
+            diario("RF-ALI-DIARIO-006", "diario-registrar-planejado") {
+                diary()
+                click("Comi o planejado")
+            },
+            diario("RF-ALI-DIARIO-006", "diario-trocar-item") {
+                diary()
+                click("Comi o planejado")
+                tap("Trocar Omelete de legumes")
+                type("Buscar alimento ou receita", "arroz")
+                click("Arroz branco cozido")
+            },
             diario("RF-ALI-DIARIO-006", "diario-comi-planejado") {
                 diary()
                 click("Comi o planejado")
+                click("Registrar tudo")
             },
             diario("RF-ALI-DIARIO-010", "diario-copiar-refeicao") {
                 diary()

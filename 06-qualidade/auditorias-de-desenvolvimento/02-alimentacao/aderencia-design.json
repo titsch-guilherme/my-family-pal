@@ -9954,11 +9954,11 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Diario/Diario.dc.html",
       "prototipo_img": "proto-Diario-comiPlanejado-compact-dark-and.png",
       "diff_img": "diff-and-diario-comi-planejado-compact-escuro-nativo.png",
-      "ssim": 0.3515,
-      "layout": 0.9422,
-      "cor": 0.8084,
-      "conteudo": 0.9591,
-      "aderencia": 0.6201,
+      "ssim": 0.3533,
+      "layout": 0.9423,
+      "cor": 0.81,
+      "conteudo": 0.9593,
+      "aderencia": 0.6214,
       "deslocamento": 0,
       "regioes": [
         {
@@ -9980,8 +9980,8 @@
       ],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "d14089144",
-      "comparado_em": "2026-12-24T03:50:31"
+      "sha": "5a15a1aec",
+      "comparado_em": "2026-12-24T13:02:18"
     },
     {
       "arquivo": "and-diario-comi-planejado-compact-nativo.png",
@@ -9994,34 +9994,34 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Diario/Diario.dc.html",
       "prototipo_img": "proto-Diario-comiPlanejado-compact-light-and.png",
       "diff_img": "diff-and-diario-comi-planejado-compact-nativo.png",
-      "ssim": 0.3098,
-      "layout": 0.9392,
-      "cor": 0.9566,
-      "conteudo": 0.9548,
-      "aderencia": 0.628,
-      "deslocamento": -4,
+      "ssim": 0.3089,
+      "layout": 0.9447,
+      "cor": 0.9553,
+      "conteudo": 0.9534,
+      "aderencia": 0.6289,
+      "deslocamento": 0,
       "regioes": [
         {
           "tipo": "faltando",
-          "area": 0.0644,
+          "area": 0.0687,
           "x": 0.103,
-          "y": 0.498,
+          "y": 0.502,
           "w": 0.841,
-          "h": 0.171
+          "h": 0.161
         },
         {
           "tipo": "tom diferente",
-          "area": 0.0522,
-          "x": 0.287,
-          "y": 0.147,
-          "w": 0.697,
-          "h": 0.246
+          "area": 0.0456,
+          "x": 0.349,
+          "y": 0.152,
+          "w": 0.636,
+          "h": 0.237
         }
       ],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "d14089144",
-      "comparado_em": "2026-12-24T03:50:33"
+      "sha": "5a15a1aec",
+      "comparado_em": "2026-12-24T13:02:20"
     },
     {
       "arquivo": "and-diario-comi-planejado-expanded-escuro-nativo.png",
@@ -10034,16 +10034,16 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Diario/Diario.dc.html",
       "prototipo_img": "proto-Diario-comiPlanejado-expanded-dark-and.png",
       "diff_img": "diff-and-diario-comi-planejado-expanded-escuro-nativo.png",
-      "ssim": 0.5267,
-      "layout": 0.8454,
-      "cor": 0.8648,
-      "conteudo": 0.6855,
-      "aderencia": 0.6899,
+      "ssim": 0.5295,
+      "layout": 0.8453,
+      "cor": 0.867,
+      "conteudo": 0.6851,
+      "aderencia": 0.6917,
       "deslocamento": 0,
       "regioes": [
         {
           "tipo": "faltando",
-          "area": 0.1174,
+          "area": 0.1172,
           "x": 0.242,
           "y": 0.146,
           "w": 0.664,
@@ -10060,8 +10060,8 @@
       ],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "d14089144",
-      "comparado_em": "2026-12-24T03:50:34"
+      "sha": "5a15a1aec",
+      "comparado_em": "2026-12-24T13:02:21"
     },
     {
       "arquivo": "and-diario-comi-planejado-expanded-nativo.png",
@@ -10074,16 +10074,16 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Diario/Diario.dc.html",
       "prototipo_img": "proto-Diario-comiPlanejado-expanded-light-and.png",
       "diff_img": "diff-and-diario-comi-planejado-expanded-nativo.png",
-      "ssim": 0.4952,
-      "layout": 0.8243,
-      "cor": 0.9747,
-      "conteudo": 0.6559,
-      "aderencia": 0.6898,
+      "ssim": 0.4947,
+      "layout": 0.8251,
+      "cor": 0.9744,
+      "conteudo": 0.656,
+      "aderencia": 0.6897,
       "deslocamento": 0,
       "regioes": [
         {
           "tipo": "tom diferente",
-          "area": 0.1165,
+          "area": 0.1166,
           "x": 0.242,
           "y": 0.156,
           "w": 0.656,
@@ -10091,7 +10091,7 @@
         },
         {
           "tipo": "faltando",
-          "area": 0.0612,
+          "area": 0.0611,
           "x": 0.18,
           "y": 0.542,
           "w": 0.477,
@@ -10108,8 +10108,8 @@
       ],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "d14089144",
-      "comparado_em": "2026-12-24T03:50:36"
+      "sha": "5a15a1aec",
+      "comparado_em": "2026-12-24T13:02:22"
     },
     {
       "arquivo": "and-diario-comi-planejado-large-escuro-nativo.png",
@@ -10122,11 +10122,11 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Diario/Diario.dc.html",
       "prototipo_img": "proto-Diario-comiPlanejado-large-dark-and.png",
       "diff_img": "diff-and-diario-comi-planejado-large-escuro-nativo.png",
-      "ssim": 0.5476,
-      "layout": 0.8212,
-      "cor": 0.8871,
-      "conteudo": 0.5468,
-      "aderencia": 0.6976,
+      "ssim": 0.5505,
+      "layout": 0.8214,
+      "cor": 0.8898,
+      "conteudo": 0.5462,
+      "aderencia": 0.6996,
       "deslocamento": 0,
       "regioes": [
         {
@@ -10147,7 +10147,7 @@
         },
         {
           "tipo": "faltando",
-          "area": 0.0408,
+          "area": 0.0407,
           "x": 0.506,
           "y": 0.276,
           "w": 0.3,
@@ -10156,8 +10156,8 @@
       ],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "d14089144",
-      "comparado_em": "2026-12-24T03:50:37"
+      "sha": "5a15a1aec",
+      "comparado_em": "2026-12-24T13:02:23"
     },
     {
       "arquivo": "and-diario-comi-planejado-large-nativo.png",
@@ -10170,11 +10170,11 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Diario/Diario.dc.html",
       "prototipo_img": "proto-Diario-comiPlanejado-large-light-and.png",
       "diff_img": "diff-and-diario-comi-planejado-large-nativo.png",
-      "ssim": 0.493,
-      "layout": 0.7739,
-      "cor": 0.9805,
-      "conteudo": 0.5257,
-      "aderencia": 0.6748,
+      "ssim": 0.4927,
+      "layout": 0.774,
+      "cor": 0.9801,
+      "conteudo": 0.5256,
+      "aderencia": 0.6746,
       "deslocamento": 0,
       "regioes": [
         {
@@ -10196,8 +10196,8 @@
       ],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "d14089144",
-      "comparado_em": "2026-12-24T03:50:39"
+      "sha": "5a15a1aec",
+      "comparado_em": "2026-12-24T13:02:25"
     },
     {
       "arquivo": "and-diario-comi-planejado-medium-escuro-nativo.png",
@@ -10210,11 +10210,11 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Diario/Diario.dc.html",
       "prototipo_img": "proto-Diario-comiPlanejado-medium-dark-and.png",
       "diff_img": "diff-and-diario-comi-planejado-medium-escuro-nativo.png",
-      "ssim": 0.5421,
-      "layout": 0.8752,
-      "cor": 0.7576,
+      "ssim": 0.5424,
+      "layout": 0.8735,
+      "cor": 0.7586,
       "conteudo": 0.8605,
-      "aderencia": 0.6851,
+      "aderencia": 0.685,
       "deslocamento": 0,
       "regioes": [
         {
@@ -10244,8 +10244,8 @@
       ],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "d14089144",
-      "comparado_em": "2026-12-24T03:50:40"
+      "sha": "5a15a1aec",
+      "comparado_em": "2026-12-24T13:02:26"
     },
     {
       "arquivo": "and-diario-comi-planejado-medium-nativo.png",
@@ -10259,15 +10259,15 @@
       "prototipo_img": "proto-Diario-comiPlanejado-medium-light-and.png",
       "diff_img": "diff-and-diario-comi-planejado-medium-nativo.png",
       "ssim": 0.4409,
-      "layout": 0.8563,
-      "cor": 0.9648,
-      "conteudo": 0.8244,
+      "layout": 0.8564,
+      "cor": 0.9647,
+      "conteudo": 0.8247,
       "aderencia": 0.6703,
       "deslocamento": 0,
       "regioes": [
         {
           "tipo": "tom diferente",
-          "area": 0.1301,
+          "area": 0.1299,
           "x": 0.237,
           "y": 0.19,
           "w": 0.736,
@@ -10284,8 +10284,8 @@
       ],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "d14089144",
-      "comparado_em": "2026-12-24T03:50:41"
+      "sha": "5a15a1aec",
+      "comparado_em": "2026-12-24T13:02:27"
     },
     {
       "arquivo": "and-diario-copiado-compact-escuro-nativo.png",
@@ -13712,6 +13712,269 @@
       "comparado_em": "2026-12-24T03:53:11"
     },
     {
+      "arquivo": "and-diario-registrar-planejado-compact-escuro-nativo.png",
+      "plataforma": "and",
+      "roteiro": "diario-registrar-planejado",
+      "tela": "Diario",
+      "estado": "registrarPlanejado",
+      "tamanho": "compact",
+      "tema": "escuro",
+      "prototipo": "05-design/telas/3-aprovado/alimentacao/Diario/Diario.dc.html",
+      "prototipo_img": "proto-Diario-registrarPlanejado-compact-dark-and.png",
+      "diff_img": "diff-and-diario-registrar-planejado-compact-escuro-nativo.png",
+      "ssim": 0.5322,
+      "layout": 0.9229,
+      "cor": 0.967,
+      "conteudo": 0.7105,
+      "aderencia": 0.7364,
+      "deslocamento": -4,
+      "regioes": [
+        {
+          "tipo": "faltando",
+          "area": 0.0397,
+          "x": 0.267,
+          "y": 0.071,
+          "w": 0.656,
+          "h": 0.085
+        }
+      ],
+      "limiar": 0.95,
+      "status": "abaixo",
+      "sha": "5a15a1aec",
+      "comparado_em": "2026-12-24T13:02:28"
+    },
+    {
+      "arquivo": "and-diario-registrar-planejado-compact-nativo.png",
+      "plataforma": "and",
+      "roteiro": "diario-registrar-planejado",
+      "tela": "Diario",
+      "estado": "registrarPlanejado",
+      "tamanho": "compact",
+      "tema": "claro",
+      "prototipo": "05-design/telas/3-aprovado/alimentacao/Diario/Diario.dc.html",
+      "prototipo_img": "proto-Diario-registrarPlanejado-compact-light-and.png",
+      "diff_img": "diff-and-diario-registrar-planejado-compact-nativo.png",
+      "ssim": 0.4991,
+      "layout": 0.9347,
+      "cor": 0.7255,
+      "conteudo": 0.7973,
+      "aderencia": 0.675,
+      "deslocamento": -4,
+      "regioes": [
+        {
+          "tipo": "tom diferente",
+          "area": 0.0608,
+          "x": 0.062,
+          "y": 0.327,
+          "w": 0.882,
+          "h": 0.209
+        }
+      ],
+      "limiar": 0.95,
+      "status": "abaixo",
+      "sha": "5a15a1aec",
+      "comparado_em": "2026-12-24T13:02:30"
+    },
+    {
+      "arquivo": "and-diario-registrar-planejado-expanded-escuro-nativo.png",
+      "plataforma": "and",
+      "roteiro": "diario-registrar-planejado",
+      "tela": "Diario",
+      "estado": "registrarPlanejado",
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "prototipo": "05-design/telas/3-aprovado/alimentacao/Diario/Diario.dc.html",
+      "prototipo_img": "proto-Diario-registrarPlanejado-expanded-dark-and.png",
+      "diff_img": "diff-and-diario-registrar-planejado-expanded-escuro-nativo.png",
+      "ssim": 0.5756,
+      "layout": 0.8853,
+      "cor": 0.9673,
+      "conteudo": 0.4859,
+      "aderencia": 0.7469,
+      "deslocamento": 0,
+      "regioes": [
+        {
+          "tipo": "faltando",
+          "area": 0.0288,
+          "x": 0.336,
+          "y": 0.083,
+          "w": 0.563,
+          "h": 0.094
+        }
+      ],
+      "limiar": 0.95,
+      "status": "abaixo",
+      "sha": "5a15a1aec",
+      "comparado_em": "2026-12-24T13:02:31"
+    },
+    {
+      "arquivo": "and-diario-registrar-planejado-expanded-nativo.png",
+      "plataforma": "and",
+      "roteiro": "diario-registrar-planejado",
+      "tela": "Diario",
+      "estado": "registrarPlanejado",
+      "tamanho": "expanded",
+      "tema": "claro",
+      "prototipo": "05-design/telas/3-aprovado/alimentacao/Diario/Diario.dc.html",
+      "prototipo_img": "proto-Diario-registrarPlanejado-expanded-light-and.png",
+      "diff_img": "diff-and-diario-registrar-planejado-expanded-nativo.png",
+      "ssim": 0.5295,
+      "layout": 0.9053,
+      "cor": 0.8458,
+      "conteudo": 0.5354,
+      "aderencia": 0.7055,
+      "deslocamento": 0,
+      "regioes": [
+        {
+          "tipo": "faltando",
+          "area": 0.0283,
+          "x": 0.18,
+          "y": 0.042,
+          "w": 0.664,
+          "h": 0.125
+        }
+      ],
+      "limiar": 0.95,
+      "status": "abaixo",
+      "sha": "5a15a1aec",
+      "comparado_em": "2026-12-24T13:02:32"
+    },
+    {
+      "arquivo": "and-diario-registrar-planejado-large-escuro-nativo.png",
+      "plataforma": "and",
+      "roteiro": "diario-registrar-planejado",
+      "tela": "Diario",
+      "estado": "registrarPlanejado",
+      "tamanho": "large",
+      "tema": "escuro",
+      "prototipo": "05-design/telas/3-aprovado/alimentacao/Diario/Diario.dc.html",
+      "prototipo_img": "proto-Diario-registrarPlanejado-large-dark-and.png",
+      "diff_img": "diff-and-diario-registrar-planejado-large-escuro-nativo.png",
+      "ssim": 0.5894,
+      "layout": 0.8766,
+      "cor": 0.9739,
+      "conteudo": 0.3585,
+      "aderencia": 0.7525,
+      "deslocamento": 0,
+      "regioes": [],
+      "limiar": 0.95,
+      "status": "abaixo",
+      "sha": "5a15a1aec",
+      "comparado_em": "2026-12-24T13:02:33"
+    },
+    {
+      "arquivo": "and-diario-registrar-planejado-large-nativo.png",
+      "plataforma": "and",
+      "roteiro": "diario-registrar-planejado",
+      "tela": "Diario",
+      "estado": "registrarPlanejado",
+      "tamanho": "large",
+      "tema": "claro",
+      "prototipo": "05-design/telas/3-aprovado/alimentacao/Diario/Diario.dc.html",
+      "prototipo_img": "proto-Diario-registrarPlanejado-large-light-and.png",
+      "diff_img": "diff-and-diario-registrar-planejado-large-nativo.png",
+      "ssim": 0.5403,
+      "layout": 0.8926,
+      "cor": 0.8343,
+      "conteudo": 0.4468,
+      "aderencia": 0.7048,
+      "deslocamento": 0,
+      "regioes": [
+        {
+          "tipo": "faltando",
+          "area": 0.022,
+          "x": 0.583,
+          "y": 0.293,
+          "w": 0.144,
+          "h": 0.249
+        }
+      ],
+      "limiar": 0.95,
+      "status": "abaixo",
+      "sha": "5a15a1aec",
+      "comparado_em": "2026-12-24T13:02:35"
+    },
+    {
+      "arquivo": "and-diario-registrar-planejado-medium-escuro-nativo.png",
+      "plataforma": "and",
+      "roteiro": "diario-registrar-planejado",
+      "tela": "Diario",
+      "estado": "registrarPlanejado",
+      "tamanho": "medium",
+      "tema": "escuro",
+      "prototipo": "05-design/telas/3-aprovado/alimentacao/Diario/Diario.dc.html",
+      "prototipo_img": "proto-Diario-registrarPlanejado-medium-dark-and.png",
+      "diff_img": "diff-and-diario-registrar-planejado-medium-escuro-nativo.png",
+      "ssim": 0.5697,
+      "layout": 0.8587,
+      "cor": 0.9615,
+      "conteudo": 0.5956,
+      "aderencia": 0.7348,
+      "deslocamento": 0,
+      "regioes": [
+        {
+          "tipo": "faltando",
+          "area": 0.0334,
+          "x": 0.356,
+          "y": 0.295,
+          "w": 0.534,
+          "h": 0.219
+        },
+        {
+          "tipo": "faltando",
+          "area": 0.0275,
+          "x": 0.309,
+          "y": 0.076,
+          "w": 0.641,
+          "h": 0.086
+        }
+      ],
+      "limiar": 0.95,
+      "status": "abaixo",
+      "sha": "5a15a1aec",
+      "comparado_em": "2026-12-24T13:02:36"
+    },
+    {
+      "arquivo": "and-diario-registrar-planejado-medium-nativo.png",
+      "plataforma": "and",
+      "roteiro": "diario-registrar-planejado",
+      "tela": "Diario",
+      "estado": "registrarPlanejado",
+      "tamanho": "medium",
+      "tema": "claro",
+      "prototipo": "05-design/telas/3-aprovado/alimentacao/Diario/Diario.dc.html",
+      "prototipo_img": "proto-Diario-registrarPlanejado-medium-light-and.png",
+      "diff_img": "diff-and-diario-registrar-planejado-medium-nativo.png",
+      "ssim": 0.5303,
+      "layout": 0.8929,
+      "cor": 0.7181,
+      "conteudo": 0.7337,
+      "aderencia": 0.6767,
+      "deslocamento": 0,
+      "regioes": [
+        {
+          "tipo": "tom diferente",
+          "area": 0.1313,
+          "x": 0.166,
+          "y": 0.228,
+          "w": 0.795,
+          "h": 0.304
+        },
+        {
+          "tipo": "faltando",
+          "area": 0.0275,
+          "x": 0.273,
+          "y": 0.076,
+          "w": 0.688,
+          "h": 0.076
+        }
+      ],
+      "limiar": 0.95,
+      "status": "abaixo",
+      "sha": "5a15a1aec",
+      "comparado_em": "2026-12-24T13:02:37"
+    },
+    {
       "arquivo": "and-diario-removido-compact-escuro-nativo.png",
       "plataforma": "and",
       "roteiro": "diario-removido",
@@ -13986,6 +14249,268 @@
       "status": "abaixo",
       "sha": "d14089144",
       "comparado_em": "2026-12-24T03:53:23"
+    },
+    {
+      "arquivo": "and-diario-trocar-item-compact-escuro-nativo.png",
+      "plataforma": "and",
+      "roteiro": "diario-trocar-item",
+      "tela": "Diario",
+      "estado": "trocarItem",
+      "tamanho": "compact",
+      "tema": "escuro",
+      "prototipo": "05-design/telas/3-aprovado/alimentacao/Diario/Diario.dc.html",
+      "prototipo_img": "proto-Diario-trocarItem-compact-dark-and.png",
+      "diff_img": "diff-and-diario-trocar-item-compact-escuro-nativo.png",
+      "ssim": 0.5588,
+      "layout": 0.9367,
+      "cor": 0.9712,
+      "conteudo": 0.7326,
+      "aderencia": 0.7546,
+      "deslocamento": -4,
+      "regioes": [
+        {
+          "tipo": "faltando",
+          "area": 0.0397,
+          "x": 0.267,
+          "y": 0.071,
+          "w": 0.656,
+          "h": 0.085
+        }
+      ],
+      "limiar": 0.95,
+      "status": "abaixo",
+      "sha": "5a15a1aec",
+      "comparado_em": "2026-12-24T13:02:38"
+    },
+    {
+      "arquivo": "and-diario-trocar-item-compact-nativo.png",
+      "plataforma": "and",
+      "roteiro": "diario-trocar-item",
+      "tela": "Diario",
+      "estado": "trocarItem",
+      "tamanho": "compact",
+      "tema": "claro",
+      "prototipo": "05-design/telas/3-aprovado/alimentacao/Diario/Diario.dc.html",
+      "prototipo_img": "proto-Diario-trocarItem-compact-light-and.png",
+      "diff_img": "diff-and-diario-trocar-item-compact-nativo.png",
+      "ssim": 0.5254,
+      "layout": 0.9469,
+      "cor": 0.7443,
+      "conteudo": 0.795,
+      "aderencia": 0.6956,
+      "deslocamento": -4,
+      "regioes": [
+        {
+          "tipo": "tom diferente",
+          "area": 0.0239,
+          "x": 0.062,
+          "y": 0.327,
+          "w": 0.349,
+          "h": 0.152
+        },
+        {
+          "tipo": "tom diferente",
+          "area": 0.0223,
+          "x": 0.595,
+          "y": 0.355,
+          "w": 0.349,
+          "h": 0.123
+        }
+      ],
+      "limiar": 0.95,
+      "status": "abaixo",
+      "sha": "5a15a1aec",
+      "comparado_em": "2026-12-24T13:02:40"
+    },
+    {
+      "arquivo": "and-diario-trocar-item-expanded-escuro-nativo.png",
+      "plataforma": "and",
+      "roteiro": "diario-trocar-item",
+      "tela": "Diario",
+      "estado": "trocarItem",
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "prototipo": "05-design/telas/3-aprovado/alimentacao/Diario/Diario.dc.html",
+      "prototipo_img": "proto-Diario-trocarItem-expanded-dark-and.png",
+      "diff_img": "diff-and-diario-trocar-item-expanded-escuro-nativo.png",
+      "ssim": 0.5791,
+      "layout": 0.901,
+      "cor": 0.9695,
+      "conteudo": 0.4985,
+      "aderencia": 0.7537,
+      "deslocamento": 0,
+      "regioes": [
+        {
+          "tipo": "faltando",
+          "area": 0.0288,
+          "x": 0.336,
+          "y": 0.083,
+          "w": 0.563,
+          "h": 0.094
+        }
+      ],
+      "limiar": 0.95,
+      "status": "abaixo",
+      "sha": "5a15a1aec",
+      "comparado_em": "2026-12-24T13:02:41"
+    },
+    {
+      "arquivo": "and-diario-trocar-item-expanded-nativo.png",
+      "plataforma": "and",
+      "roteiro": "diario-trocar-item",
+      "tela": "Diario",
+      "estado": "trocarItem",
+      "tamanho": "expanded",
+      "tema": "claro",
+      "prototipo": "05-design/telas/3-aprovado/alimentacao/Diario/Diario.dc.html",
+      "prototipo_img": "proto-Diario-trocarItem-expanded-light-and.png",
+      "diff_img": "diff-and-diario-trocar-item-expanded-nativo.png",
+      "ssim": 0.533,
+      "layout": 0.9123,
+      "cor": 0.8637,
+      "conteudo": 0.5348,
+      "aderencia": 0.7129,
+      "deslocamento": -4,
+      "regioes": [
+        {
+          "tipo": "faltando",
+          "area": 0.0297,
+          "x": 0.18,
+          "y": 0.047,
+          "w": 0.664,
+          "h": 0.115
+        }
+      ],
+      "limiar": 0.95,
+      "status": "abaixo",
+      "sha": "5a15a1aec",
+      "comparado_em": "2026-12-24T13:02:42"
+    },
+    {
+      "arquivo": "and-diario-trocar-item-large-escuro-nativo.png",
+      "plataforma": "and",
+      "roteiro": "diario-trocar-item",
+      "tela": "Diario",
+      "estado": "trocarItem",
+      "tamanho": "large",
+      "tema": "escuro",
+      "prototipo": "05-design/telas/3-aprovado/alimentacao/Diario/Diario.dc.html",
+      "prototipo_img": "proto-Diario-trocarItem-large-dark-and.png",
+      "diff_img": "diff-and-diario-trocar-item-large-escuro-nativo.png",
+      "ssim": 0.5954,
+      "layout": 0.89,
+      "cor": 0.9756,
+      "conteudo": 0.3645,
+      "aderencia": 0.7598,
+      "deslocamento": 0,
+      "regioes": [],
+      "limiar": 0.95,
+      "status": "abaixo",
+      "sha": "5a15a1aec",
+      "comparado_em": "2026-12-24T13:02:43"
+    },
+    {
+      "arquivo": "and-diario-trocar-item-large-nativo.png",
+      "plataforma": "and",
+      "roteiro": "diario-trocar-item",
+      "tela": "Diario",
+      "estado": "trocarItem",
+      "tamanho": "large",
+      "tema": "claro",
+      "prototipo": "05-design/telas/3-aprovado/alimentacao/Diario/Diario.dc.html",
+      "prototipo_img": "proto-Diario-trocarItem-large-light-and.png",
+      "diff_img": "diff-and-diario-trocar-item-large-nativo.png",
+      "ssim": 0.5431,
+      "layout": 0.8998,
+      "cor": 0.8518,
+      "conteudo": 0.4513,
+      "aderencia": 0.7119,
+      "deslocamento": 0,
+      "regioes": [],
+      "limiar": 0.95,
+      "status": "abaixo",
+      "sha": "5a15a1aec",
+      "comparado_em": "2026-12-24T13:02:45"
+    },
+    {
+      "arquivo": "and-diario-trocar-item-medium-escuro-nativo.png",
+      "plataforma": "and",
+      "roteiro": "diario-trocar-item",
+      "tela": "Diario",
+      "estado": "trocarItem",
+      "tamanho": "medium",
+      "tema": "escuro",
+      "prototipo": "05-design/telas/3-aprovado/alimentacao/Diario/Diario.dc.html",
+      "prototipo_img": "proto-Diario-trocarItem-medium-dark-and.png",
+      "diff_img": "diff-and-diario-trocar-item-medium-escuro-nativo.png",
+      "ssim": 0.5686,
+      "layout": 0.8815,
+      "cor": 0.9621,
+      "conteudo": 0.6163,
+      "aderencia": 0.7412,
+      "deslocamento": 0,
+      "regioes": [
+        {
+          "tipo": "faltando",
+          "area": 0.0315,
+          "x": 0.356,
+          "y": 0.295,
+          "w": 0.534,
+          "h": 0.19
+        },
+        {
+          "tipo": "faltando",
+          "area": 0.0275,
+          "x": 0.309,
+          "y": 0.076,
+          "w": 0.641,
+          "h": 0.086
+        }
+      ],
+      "limiar": 0.95,
+      "status": "abaixo",
+      "sha": "5a15a1aec",
+      "comparado_em": "2026-12-24T13:02:46"
+    },
+    {
+      "arquivo": "and-diario-trocar-item-medium-nativo.png",
+      "plataforma": "and",
+      "roteiro": "diario-trocar-item",
+      "tela": "Diario",
+      "estado": "trocarItem",
+      "tamanho": "medium",
+      "tema": "claro",
+      "prototipo": "05-design/telas/3-aprovado/alimentacao/Diario/Diario.dc.html",
+      "prototipo_img": "proto-Diario-trocarItem-medium-light-and.png",
+      "diff_img": "diff-and-diario-trocar-item-medium-nativo.png",
+      "ssim": 0.5322,
+      "layout": 0.8944,
+      "cor": 0.7296,
+      "conteudo": 0.7234,
+      "aderencia": 0.6804,
+      "deslocamento": -4,
+      "regioes": [
+        {
+          "tipo": "tom diferente",
+          "area": 0.1107,
+          "x": 0.166,
+          "y": 0.29,
+          "w": 0.795,
+          "h": 0.209
+        },
+        {
+          "tipo": "faltando",
+          "area": 0.028,
+          "x": 0.273,
+          "y": 0.071,
+          "w": 0.688,
+          "h": 0.086
+        }
+      ],
+      "limiar": 0.95,
+      "status": "abaixo",
+      "sha": "5a15a1aec",
+      "comparado_em": "2026-12-24T13:02:47"
     },
     {
       "arquivo": "and-meta-nutricional-antiga-compact-escuro-nativo.png",
