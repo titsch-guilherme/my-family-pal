@@ -1,107 +1,109 @@
 // @vitest-environment jsdom
-import { parseRuntimeConfig } from '@mfp/web-config';
-import { assertFeatureModule } from '@mfp/web-navigation/react';
-import { HttpError } from '@mfp/web-networking';
-import { createWebRuntime } from '@mfp/web-runtime';
-import { WebRuntimeProvider } from '@mfp/web-runtime/react';
-import { cleanup, render, screen, within } from '@testing-library/react';
+// Search and records of users and families (RF-BKO-VISAO) with a simulated management API.
+import { cleanup, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import type { ReactNode } from 'react';
-import { afterEach, describe, expect, it } from 'vitest';
-import { createFakeFamilyDirectory, SAMPLE_FAMILIES } from '../src/modules/users-families/adapters/outbound/fake-family-directory.ts';
-import { FamiliesPage } from '../src/modules/users-families/adapters/inbound/ui/FamiliesPage.tsx';
-import { createSearchFamilies } from '../src/modules/users-families/application/search-families.ts';
-import { UsersFamiliesDependenciesProvider } from '../src/modules/users-families/di/users-families-dependencies.tsx';
-import type { FamilyDirectory } from '../src/modules/users-families/domain/family-directory.ts';
-import { parseSearchTerm } from '../src/modules/users-families/domain/search-term.ts';
-import { USERS_FAMILIES_MOUNT, usersFamiliesModule } from '../src/modules/users-families/index.ts';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { expectAccessible, open, operator, problem } from './support.tsx';
 
-afterEach(cleanup);
+const GUILHERME = {
+  kind: 'user',
+  id: 'usr_GU1L',
+  name: 'Guilherme',
+  email: 'guilherme@exemplo.com',
+  familyId: 'fam_7Q2K',
+  familyName: 'Família de Guilherme',
+  familyRole: 'admin',
+  createdAt: '2026-12-02T12:00:00Z',
+  status: 'active',
+  lastAccessAt: '2026-11-20T12:00:00Z',
+};
+const FAMILY = { kind: 'family', id: 'fam_7Q2K', name: 'Família de Guilherme', memberCount: 5, createdAt: '2026-12-02T12:00:00Z', status: 'active', lastAccessAt: null };
 
-describe('parseSearchTerm (domain)', () => {
-  it('classifica e-mail, identificador e nome; rejeita vazio e curto', () => {
-    expect(parseSearchTerm('  Marina@Example.com ')).toEqual({ ok: true, term: { kind: 'email', value: 'marina@example.com' } });
-    expect(parseSearchTerm('fam_souza01')).toEqual({ ok: true, term: { kind: 'id', value: 'fam_souza01' } });
-    expect(parseSearchTerm('Souza')).toEqual({ ok: true, term: { kind: 'name', value: 'Souza' } });
-    expect(parseSearchTerm('  ')).toEqual({ ok: false, error: 'empty' });
-    expect(parseSearchTerm('ab')).toEqual({ ok: false, error: 'too-short' });
-  });
-});
+const decode = (header: string | null) => JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(header!.replaceAll('-', '+').replaceAll('_', '/')), (c) => c.charCodeAt(0))));
 
-describe('searchFamilies (application)', () => {
-  it('searches by e-mail through the port and respects the limit of 50', async () => {
-    const many = Array.from({ length: 80 }, (_, i) => ({ ...SAMPLE_FAMILIES[0]!, id: `fam_x${i}` }));
-    const directory: FamilyDirectory = { search: async () => many };
-    const result = await createSearchFamilies({ directory })('a@b.co');
-    expect(result.status === 'done' && result.families.length).toBe(50);
-  });
-
-  it('does not call the port with an invalid term', async () => {
-    let calls = 0;
-    const directory: FamilyDirectory = { search: async () => (calls++, []) };
-    expect(await createSearchFamilies({ directory })('')).toEqual({ status: 'invalid', error: 'empty' });
-    expect(calls).toBe(0);
-  });
-});
-
-function setup(flags: Record<string, boolean>, fetchImpl: typeof fetch = async () => Response.json({ items: [] })) {
-  const config = parseRuntimeConfig({ environment: 'local', auth: { mode: 'dev' }, flags });
-  const runtime = createWebRuntime(config, { app: 'web-admin-app', origin: 'http://localhost', fetch: fetchImpl });
-  runtime.queryClient.setDefaultOptions({ queries: { retry: false } });
-  return (children: ReactNode) => <WebRuntimeProvider runtime={runtime}>{children}</WebRuntimeProvider>;
+interface Search {
+  readonly url: URL;
+  readonly params: { readonly term: string };
 }
 
-const search = async (term: string) => {
-  const user = userEvent.setup();
-  await user.type(screen.getByLabelText('Buscar família'), term);
-  await user.click(screen.getByRole('button', { name: 'Buscar' }));
-};
+/** Opens the search; `answer` gives each page. */
+async function openSearch(answer: (search: Search) => unknown, roles: Parameters<typeof operator>[0] = ['support']) {
+  const searches: Search[] = [];
+  const { requests } = await open('/families', (url, init) => {
+    if (!url.includes('AdminSearchAccounts')) return operator(roles);
+    const search = { url: new URL(url, 'http://localhost'), params: decode(new Headers(init?.headers).get('x-mfp-admin-params')) };
+    searches.push(search);
+    const result = answer(search);
+    return result instanceof Response ? result : Response.json(result);
+  });
+  await screen.findByRole('heading', { level: 1, name: 'Busca' });
+  return { searches, requests };
+}
 
-describe('users-families module', () => {
-  it('fulfills the FeatureModule contract with an explicit mount', () => {
-    expect(assertFeatureModule(usersFamiliesModule, { id: 'users-families', mounts: [USERS_FAMILIES_MOUNT] })).toBe(usersFamiliesModule);
+const page = (items: readonly unknown[], nextCursor: string | null = null) => ({ items, nextCursor });
+const search = (term: string) => userEvent.type(screen.getByRole('searchbox'), `${term}{Enter}`);
+const rows = async () => within(await screen.findByRole('table')).getAllByRole('row').slice(1).map((row) => within(row).getAllByRole('cell').map((cell) => cell.textContent));
+
+beforeEach(() => void (document.documentElement.lang = 'pt-BR'));
+afterEach(cleanup);
+
+describe('Busca', () => {
+  it('[RF-BKO-VISAO-001] C01 finds the account by e-mail, with the family, the role and the status', async () => {
+    const { searches } = await openSearch(() => page([GUILHERME]));
+    expect(screen.getByText('Busque um usuário ou uma família')).toBeTruthy();
+    await search('guilherme@exemplo.com');
+    expect(await rows()).toEqual([['Guilhermeguilherme@exemplo.com', 'Usuário', 'Família de Guilherme', 'Administrador', 'Ativo', '20/11/2026']]);
+    expect(searches.map((s) => s.params)).toEqual([{ term: 'guilherme@exemplo.com' }]);
+    expect(screen.getByRole('link', { name: 'Guilherme' }).getAttribute('href')).toBe('/families/users/usr_GU1L');
+    await expectAccessible();
   });
 
-  it('full flow with the fake (dev.fakeAdapters flag): port → use case → page', async () => {
-    const wrap = setup({ 'dev.fakeAdapters': true });
-    render(wrap(<UsersFamiliesDependenciesProvider><FamiliesPage /></UsersFamiliesDependenciesProvider>));
-    await search('marina@example.com');
-    const list = await screen.findByRole('list', { name: 'Resultados da busca' });
-    expect(within(list).getAllByRole('listitem')).toHaveLength(1);
-    expect(list.textContent).toContain('Família Souza');
-    expect(list.textContent).toContain('Ativa');
+  it('[RF-BKO-VISAO-001] C02 finds by name, filters, and loads the next page', async () => {
+    const { searches } = await openSearch(({ url }) => (url.searchParams.get('cursor') ? page([GUILHERME]) : page([FAMILY, { ...FAMILY, id: 'fam_B', status: 'blocked', createdAt: null }], 'next')));
+    await search('Família');
+    expect((await rows()).map((r) => [r[0], r[3], r[4], r[5]])).toEqual([
+      ['Família de Guilhermefam_7Q2K · criada em 02/12/2026', '5 membros', 'Ativa', '—'],
+      ['Família de Guilhermefam_B', '5 membros', 'Bloqueada', '—'],
+    ]);
+    expect(screen.getByText('2+ resultados para "Família"')).toBeTruthy();
+    await userEvent.click(screen.getByRole('button', { name: 'Carregar mais' }));
+    expect(await screen.findByText('3 resultados para "Família"')).toBeTruthy();
+    expect(screen.getByText('Página 2 de 2')).toBeTruthy();
+    await userEvent.click(screen.getByRole('button', { name: 'Bloqueados' }));
+    await screen.findByText('2+ resultados para "Família"');
+    expect(searches.map(({ url }) => url.search)).toEqual(['?kind=all&status=any', '?kind=all&status=any&cursor=next', '?kind=all&status=blocked']);
   });
 
-  it('uses the administrative HTTP adapter when the flag is off', async () => {
-    const calls: string[] = [];
-    const wrap = setup({}, async (input) => {
-      calls.push(String(input));
-      return Response.json({
-        items: [{ familyId: 'fam_abc123', name: 'Família Teste', status: 'blocked', adultCount: 1, dependentCount: 0, pendingInviteCount: 0, createdAt: '2026-01-01T00:00:00Z' }],
-      });
+  it('[RF-BKO-VISAO-001] C03 goes straight to the record of a pasted family id', async () => {
+    await openSearch(() => page([FAMILY]));
+    await search('fam_7Q2K');
+    await screen.findByText('Família · fam_7Q2K', { exact: false });
+  });
+
+  it('[RF-BKO-VISAO-001] C04 says that nothing was found, and offers to try again after a failure', async () => {
+    let failed = false;
+    await openSearch(() => {
+      if (failed) return page([]);
+      failed = true;
+      return problem(400, 'unexpected');
     });
-    render(wrap(<UsersFamiliesDependenciesProvider><FamiliesPage /></UsersFamiliesDependenciesProvider>));
-    await search('fam_abc123');
-    expect(await screen.findByText('Família Teste')).toBeTruthy();
-    expect(screen.getByText('Bloqueada')).toBeTruthy();
-    expect(calls).toEqual(['/api/family/v1/queries/AdminSearchFamilies?by=id&term=fam_abc123']);
+    await search('joana@exemplo.com');
+    await userEvent.click(await screen.findByRole('button', { name: 'Tentar de novo' }));
+    expect(await screen.findByText('Nada encontrado para "joana@exemplo.com"')).toBeTruthy();
   });
 
-  it('shows validation, empty and permission error', async () => {
-    const wrap = setup({});
-    const view = render(wrap(<UsersFamiliesDependenciesProvider directory={createFakeFamilyDirectory([], 0)}><FamiliesPage /></UsersFamiliesDependenciesProvider>));
-    await search('ab');
-    expect((await screen.findByRole('alert')).textContent).toContain('pelo menos 3');
-    view.unmount();
+  it('[RF-BKO-VISAO-001] C05 keeps the term out of every address, and searches only when the operator asks', async () => {
+    const { requests, searches } = await openSearch(() => page([]));
+    await search('Jo');
+    expect(searches).toEqual([]);
+    await search('ão Ávila');
+    await screen.findByText('Nada encontrado para "João Ávila"');
+    expect(searches.map((s) => s.params.term)).toEqual(['João Ávila']);
+    expect(decodeURIComponent(requests.join(' '))).not.toMatch(/Jo|vila/);
+  });
 
-    render(wrap(<UsersFamiliesDependenciesProvider directory={createFakeFamilyDirectory([], 0)}><FamiliesPage /></UsersFamiliesDependenciesProvider>));
-    await search('Inexistente');
-    expect(await screen.findByText('Nenhuma família encontrada')).toBeTruthy();
-    cleanup();
-
-    const forbidden: FamilyDirectory = { search: () => Promise.reject(new HttpError({ kind: 'http', status: 403, correlationId: 'c' })) };
-    render(wrap(<UsersFamiliesDependenciesProvider directory={forbidden}><FamiliesPage /></UsersFamiliesDependenciesProvider>));
-    await search('Qualquer');
-    expect((await screen.findByRole('alert')).textContent).toContain('permissão');
+  it('tells the operator who only reads what the role allows', async () => {
+    await openSearch(() => page([]), ['read-only']);
+    expect(screen.getByText(/Seu papel é Leitura/)).toBeTruthy();
   });
 });

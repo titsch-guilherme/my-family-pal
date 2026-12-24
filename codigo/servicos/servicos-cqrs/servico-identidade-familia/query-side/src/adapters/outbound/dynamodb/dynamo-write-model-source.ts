@@ -1,5 +1,5 @@
 import { GetCommand, QueryCommand } from '@aws-sdk/lib-dynamodb';
-import type { FamilyView, InviteView, MemberView, UserView } from '../../../domain/views.ts';
+import type { BlockView, FamilyView, InviteView, MemberView, UserView } from '../../../domain/views.ts';
 import type { WriteModelSource } from '../../../ports/read-model.ts';
 import type { DocumentClientLike } from './document-client.ts';
 
@@ -39,12 +39,14 @@ export class DynamoWriteModelSource implements WriteModelSource {
     const pk = `FAMILY#${familyId}`;
     const meta = (await this.#client.send(
       new GetCommand({ TableName: this.#table, Key: { PK: pk, SK: 'META' }, ConsistentRead: true }),
-    )) as { Item?: { familyId: string; name: string; version: number } } | undefined;
+    )) as { Item?: { familyId: string; name: string; createdAt: string; block?: BlockView; version: number } } | undefined;
     if (!meta?.Item) return undefined;
     const byCreation = (a: { createdAt: string }, b: { createdAt: string }) => a.createdAt.localeCompare(b.createdAt);
     return {
       familyId: meta.Item.familyId,
       name: meta.Item.name,
+      createdAt: meta.Item.createdAt,
+      ...(meta.Item.block ? { block: meta.Item.block } : {}),
       version: meta.Item.version,
       members: (await this.#query<MemberView>(pk, 'MEMBER#')).sort(byCreation),
       invites: (await this.#query<InviteView>(pk, 'INVITE#')).sort(byCreation),

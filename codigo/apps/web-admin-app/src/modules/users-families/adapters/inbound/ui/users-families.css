@@ -1,0 +1,3 @@
+/* Busca and the records (prototypes backoffice/Busca, FichaUsuario and FichaFamilia). */
+.admin-search { max-width: 760px; }
+.admin-row { display: flex; align-items: center; gap: var(--mfp-space-2); flex-wrap: wrap; }

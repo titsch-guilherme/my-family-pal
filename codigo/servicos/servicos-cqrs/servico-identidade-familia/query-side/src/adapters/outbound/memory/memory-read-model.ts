@@ -1,11 +1,19 @@
 import type { FamilyView, InvitePreviewView, UserView } from '../../../domain/views.ts';
-import type { ReadModelRepository, WriteModelSource } from '../../../ports/read-model.ts';
+import type { AccountDirectory, ReadModelRepository, WriteModelSource } from '../../../ports/read-model.ts';
+
+/** Same rule as the DynamoDB adapter: a document without `createdAt` is rewritten once at the same version. */
+const isNewer = (current: { version: number; createdAt?: string | undefined }, view: { version: number }) =>
+  current.version < view.version || (current.version === view.version && !current.createdAt);
 
 /** In-memory read model (tests and the `memory` local profile). */
-export class MemoryReadModel implements ReadModelRepository {
+export class MemoryReadModel implements ReadModelRepository, AccountDirectory {
   readonly families = new Map<string, FamilyView>();
   readonly users = new Map<string, UserView>();
   readonly previews = new Map<string, InvitePreviewView>();
+
+  listAccounts() {
+    return Promise.resolve({ families: [...this.families.values()], users: [...this.users.values()] });
+  }
 
   getFamily(familyId: string) {
     return Promise.resolve(this.families.get(familyId));
@@ -13,7 +21,7 @@ export class MemoryReadModel implements ReadModelRepository {
 
   putFamilyIfNewer(view: FamilyView): Promise<'applied' | 'skipped'> {
     const current = this.families.get(view.familyId);
-    if (current && current.version >= view.version) return Promise.resolve('skipped');
+    if (current && !isNewer(current, view)) return Promise.resolve('skipped');
     this.families.set(view.familyId, view);
     return Promise.resolve('applied');
   }
@@ -29,7 +37,7 @@ export class MemoryReadModel implements ReadModelRepository {
 
   putUserIfNewer(view: UserView): Promise<'applied' | 'skipped'> {
     const current = this.users.get(view.userId);
-    if (current && current.version >= view.version) return Promise.resolve('skipped');
+    if (current && !isNewer(current, view)) return Promise.resolve('skipped');
     this.users.set(view.userId, view);
     return Promise.resolve('applied');
   }

@@ -9226,7 +9226,8 @@
         "web:foods",
         "android:recipes",
         "ios:recipes",
-        "web:recipes"
+        "web:recipes",
+        "web:admin-users-families"
       ],
       "nota": "Catálogo de alimentos (módulo 02), mensagens de erro e paginação da lista (code review do PR 67, DEC-071)."
     },

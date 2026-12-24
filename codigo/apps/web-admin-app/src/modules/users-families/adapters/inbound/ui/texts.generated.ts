@@ -2,6 +2,9 @@
 // 01-requisitos-funcionais/_artefatos/catalogo-de-textos/catalogo-de-textos.json. Não edite à mão: mude o catálogo e rode `gerar`.
 
 export const PT_BR = {
+  foods: {
+    loadMore: 'Carregar mais',
+  },
   ops: {
     search: 'Busca',
     path: 'Caminho',
@@ -244,6 +247,9 @@ export const PT_BR = {
 export type Texts = typeof PT_BR;
 
 export const EN_US: Texts = {
+  foods: {
+    loadMore: 'Load more',
+  },
   ops: {
     search: 'Search',
     path: 'Breadcrumb',

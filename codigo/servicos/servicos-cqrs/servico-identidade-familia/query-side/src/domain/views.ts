@@ -31,9 +31,19 @@ export interface InviteView {
   readonly status: 'open' | 'accepted' | 'revoked' | 'expired' | 'replaced';
 }
 
+/** Set while an operator keeps the account or the family blocked (RF-BKO-ACAO-001/-002). */
+export interface BlockView {
+  readonly since: string;
+  readonly by: string;
+  readonly reasonCategory: string;
+}
+
 export interface FamilyView {
   readonly familyId: string;
   readonly name: string;
+  /** Missing in a document projected before the backoffice needed it, until the events are replayed. */
+  readonly createdAt?: string | undefined;
+  readonly block?: BlockView | undefined;
   /** Version of the family aggregate already reflected (ordering, idempotency, `asOfVersion`). */
   readonly version: number;
   readonly members: ReadonlyArray<MemberView>;
@@ -44,6 +54,9 @@ export interface UserView {
   readonly userId: string;
   readonly email: string;
   readonly displayName: string;
+  /** As in `FamilyView`. */
+  readonly createdAt?: string | undefined;
+  readonly block?: BlockView | undefined;
   readonly pictureUrl?: string | undefined;
   readonly termsAcceptedVersion: string;
   /** When the version above was accepted (RN-IDF-AUTH-011; shown in About the app, RN-IDF-SOBRE-004). */

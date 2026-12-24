@@ -1,7 +1,16 @@
 import type { FamilyView, InvitePreviewView, UserView } from '../domain/views.ts';
 
 /**
- * Read model (table `-read`). Every family read REQUIRES the family id (ADR-0020); there is no "list everything".
+ * Every account and family, for the backoffice only (ADR-0061): the family API never gets this port. The adapters
+ * leave out what the search does not need (invites, preferences).
+ */
+export interface AccountDirectory {
+  listAccounts(): Promise<{ readonly families: ReadonlyArray<FamilyView>; readonly users: ReadonlyArray<UserView> }>;
+}
+
+/**
+ * Read model (table `-read`). Every family read REQUIRES the family id (ADR-0020); "list everything" is only
+ * in `AccountDirectory`.
  * Writes are only done by the projector and only move forward (`IfNewer`): redelivered or older events are skipped.
  */
 /** Decrypts the stored invite token (ADR-0041); KMS in AWS, local AES-GCM in local/test. */

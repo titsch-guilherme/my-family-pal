@@ -1,0 +1,11 @@
+const language = (): string => document.documentElement.lang || 'pt-BR';
+
+export const shortDate = (at: Date): string => at.toLocaleDateString(language(), { day: '2-digit', month: '2-digit', year: 'numeric' });
+
+/** "hoje, 08:12" for today; only the date before that. */
+export const lastAccess = (at: Date | null, now: Date): string => {
+  if (!at) return '—';
+  if (at.toDateString() !== now.toDateString()) return shortDate(at);
+  const today = new Intl.RelativeTimeFormat(language(), { numeric: 'auto' }).format(0, 'day');
+  return `${today}, ${at.toLocaleTimeString(language(), { hour: '2-digit', minute: '2-digit' })}`;
+};

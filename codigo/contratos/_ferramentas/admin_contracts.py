@@ -131,7 +131,7 @@ MEMBER_TARGET = {"familyId": ID, "memberId": ID}
 op(kind="Q", svc="family", name="AdminSearchAccounts", desc="Busca usuários e famílias por e-mail exato, identificador ou parte do nome (mínimo de 3 letras); até 20 por página. O termo vai só para a trilha.",
    roles=R_SAL, reason=False, cls="read", tool="search_accounts",
    params=obj({"term": s(254, 3), "kind": enum("all", "user", "family"), "status": enum("any", "active", "blocked"), "cursor": d("cursor")}, ["term"]),
-   result=obj({"items": arr(obj({"kind": enum("user", "family"), "id": ID, "name": s(120), "email": nullable(s(254)), "familyId": nullable(ID), "familyName": nullable(s(120)), "familyRole": nullable(enum("admin", "member", "pending", "dependent")), "memberCount": nullable(INT0), "status": enum("active", "blocked"), "lastAccessAt": nullable(DT)}, ["kind", "id", "name", "status"]), 20), "nextCursor": nullable(d("cursor"))}),
+   result=obj({"items": arr(obj({"kind": enum("user", "family"), "id": ID, "name": s(120), "email": nullable(s(254)), "familyId": nullable(ID), "familyName": nullable(s(120)), "familyRole": nullable(enum("admin", "member", "pending", "dependent")), "memberCount": nullable(INT0), "createdAt": nullable(DT), "status": enum("active", "blocked"), "lastAccessAt": nullable(DT)}, ["kind", "id", "name", "status"]), 20), "nextCursor": nullable(d("cursor"))}),
    rfs=["RF-BKO-VISAO-001", "RF-BKO-API-002"])
 op(kind="Q", svc="family", name="AdminGetUser", desc="Ficha do usuário: conta, família e papel, estado e sessões ativas (tipo de aparelho e último uso, sem IP completo).",
    roles=R_SAL, reason=True, cls="read", tool="get_user",
