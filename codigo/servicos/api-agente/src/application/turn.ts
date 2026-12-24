@@ -1,12 +1,12 @@
 import { AnswerText } from '../domain/answer-text.ts';
 import type { MessagePart } from '../domain/conversation.ts';
 import { entryOf, type ActionEntry } from '../domain/action-record.ts';
-import { MAX_CHANGES, MAX_DIRECT_CHANGES, type ActionDraft, type ActionStep } from '../domain/pending-action.ts';
+import { MAX_CHANGES, MAX_DIRECT_CHANGES, UNDO_MS, type ActionDraft } from '../domain/pending-action.ts';
 import type { TurnLimit, TurnLimits } from '../domain/limits.ts';
 import { NOTICES, type NoticePart } from '../domain/notices.ts';
 import type { Emit } from '../domain/stream-event.ts';
 import { ModelError, type LanguageModel, type ModelEvent, type ModelMessage, type ModelRequest, type TokenUsage, type ToolAnswer, type ToolCall } from '../ports/language-model.ts';
-import type { AssistantTool, ToolContext, ToolOutcome } from '../ports/tools.ts';
+import type { AssistantTool, PreparedChange, ToolContext, ToolOutcome } from '../ports/tools.ts';
 import type { TurnLog } from '../ports/turn-log.ts';
 import { recordedOutcome, type ActionRecorder } from './action-recorder.ts';
 
@@ -14,6 +14,9 @@ const MODEL_ATTEMPTS = 2;
 
 /** Longest result of a tool handed to the model: a few thousand tokens. */
 const MAX_RESULT_CHARS = 20_000;
+
+/** Rough size of a photo in tokens, for the same calls. */
+const PHOTO_TOKENS = 1_600;
 
 /** Rough size of a token, for the calls that end without the count of the provider. */
 const CHARS_PER_TOKEN = 4;
@@ -40,7 +43,7 @@ export interface TurnDeps {
 export interface TurnResult {
   readonly outcome: { readonly state: 'complete'; readonly drafts?: readonly ActionDraft[] } | { readonly state: 'interrupted' } | { readonly state: 'failed'; readonly notice: NoticePart; readonly filtered?: true };
   readonly parts: readonly MessagePart[];
-  /** What was changed without confirmation. */
+  /** What was changed without confirmation, and what the system shows with the answer. */
   readonly cards: readonly MessagePart[];
   readonly usage: TokenUsage;
   readonly modelCalls: number;
@@ -56,6 +59,12 @@ class TurnEnd extends Error {
     this.outcome = outcome;
   }
 }
+
+const estimatedInput = (request: ModelRequest): number => {
+  const text = JSON.stringify(request, (key, value: unknown) => (key === 'photo' ? undefined : value));
+  const photos = request.messages.filter((message) => message.role === 'user' && message.photo).length;
+  return Math.ceil(text.length / CHARS_PER_TOKEN) + photos * PHOTO_TOKENS;
+};
 
 const failed = (notice: NoticePart): TurnEnd => new TurnEnd({ state: 'failed', notice });
 
@@ -77,7 +86,14 @@ const answerOf = (callId: string, outcome: ToolOutcome): ToolAnswer => {
     const content = data.length > MAX_RESULT_CHARS ? JSON.stringify({ truncated: true, data: data.slice(0, MAX_RESULT_CHARS) }) : `{"data":${data}}`;
     return { callId, failed: false, content };
   }
-  if (outcome.state === 'done') return { callId, failed: false, content: '{"done":true,"message":"Made. The app shows a card with it."}' };
+  if (outcome.state === 'done') {
+    const message = outcome.shown
+      ? 'Made. The app shows a card with it and a button: nothing was sent, only the touch of the person shares it.'
+      : outcome.card
+        ? 'Made. The app shows a card with it.'
+        : 'Made. The app shows no card: tell the person.';
+    return { callId, failed: false, content: JSON.stringify({ done: true, message, ...(outcome.data === undefined ? {} : { data: outcome.data }) }) };
+  }
   // Only when something else in the round failed: otherwise the card ends the request, for the person to decide.
   if (outcome.state === 'to_confirm') return { callId, failed: true, content: JSON.stringify({ error: 'not_executed', message: 'No card yet, because another call failed. Solve that one with the person, or propose the others again together.' }) };
   const problem = outcome.state === 'failed' ? 'The service did not answer.' : [outcome.reason, PROBLEMS[outcome.state]].filter(Boolean).join(' ');
@@ -100,7 +116,7 @@ class ToolGate {
   /** Changes asked for so far, with or without confirmation (RN-IA-LIMITES-013). */
   #changes = 0;
   #sent = 0;
-  /** What was changed, in order. */
+  /** What was changed, and why something was not, in order, with the buttons to go on from there. */
   readonly cards: MessagePart[] = [];
 
   constructor(tools: readonly AssistantTool[], context: ToolContext, messageId: string, log: TurnLog, records: ActionRecorder) {
@@ -163,14 +179,16 @@ class ToolGate {
   }
 
   /** A change made right away. On record before it goes out: one that cannot be recorded is not made (RN-IA-LIMITES-010). */
-  async #change(tool: AssistantTool, { line, target }: Pick<ActionStep, 'line' | 'target'>, args: Readonly<Record<string, unknown>>, key: string): Promise<ToolOutcome> {
+  async #change(tool: AssistantTool, { line, record, target, make }: PreparedChange, key: string): Promise<ToolOutcome> {
     const actionId = this.#records.newId();
-    const entry = entryOf({ tool: tool.name, line, ...(target ? { target } : {}) });
+    const entry = entryOf({ tool: tool.name, line, ...(record ? { record } : {}), ...(target ? { target } : {}) });
     if (!(await this.#record(actionId, entry))) return { state: 'failed' };
-    const outcome = await tool.run(this.#context, args, key);
+    const outcome = await make(key);
+    const undo = outcome.state === 'done' && outcome.undo ? { command: outcome.undo, until: new Date(this.#records.now().getTime() + UNDO_MS).toISOString() } : undefined;
     // Already made, or refused: without the outcome on record, it stays there as one that went out.
-    await this.#record(actionId, { ...entry, outcome: recordedOutcome(outcome.state) });
-    if (outcome.state === 'done') this.cards.push({ ...outcome.card, actionId });
+    const recorded = await this.#record(actionId, { ...entry, outcome: recordedOutcome(outcome.state), ...(undo ? { undo } : {}) });
+    if (outcome.state === 'done' && outcome.card) this.cards.push(outcome.card.type === 'result_card' ? { ...outcome.card, actionId, ...(undo && recorded ? { undo: { state: 'available', until: undo.until } } : {}) } : outcome.card);
+    if (outcome.state === 'done') this.cards.push(...(outcome.shown ?? []));
     return outcome;
   }
 
@@ -204,12 +222,12 @@ class ToolGate {
     const startedAt = Date.now();
     this.#sent += 1;
     const key = `agent-${this.#messageId}-${this.#sent}`;
-    const inList = this.#changes > MAX_DIRECT_CHANGES ? tool.propose : undefined;
-    const outcome =
-      tool.describe && !inList
-        ? await this.#change(tool, tool.describe(this.#context, args), args, key)
-        : await this.#asked(tool, args, await (inList ? inList(this.#context, args) : tool.run(this.#context, args, key)));
+    const isAlone = this.#changes <= MAX_DIRECT_CHANGES;
+    const answer = await (tool.prepare && isAlone ? tool.prepare(this.#context, args) : tool.run(this.#context, args));
+    const outcome = 'make' in answer ? await this.#change(tool, answer, key) : await this.#asked(tool, args, answer);
+    if (outcome.state === 'ok') this.cards.push(...(outcome.shown ?? []));
     if (outcome.state === 'to_confirm') this.#proposed.add(callKey);
+    if ('notices' in outcome && outcome.notices) this.cards.push(...outcome.notices);
     if (!['ok', 'done', 'to_confirm'].includes(outcome.state)) this.#closed.add(tool.name);
     this.#log.record('tool.finished', { tool: tool.name, outcome: outcome.state, duration_ms: Date.now() - startedAt });
     return outcome;
@@ -277,7 +295,7 @@ export const runTurn = async (deps: TurnDeps, input: TurnInput): Promise<TurnRes
         if (error instanceof TurnEnd) throw error;
         // Stopping or failing halfway still costs, so it still counts.
         if (signal.aborted || received > 0) {
-          usage.input += Math.ceil(JSON.stringify(request).length / CHARS_PER_TOKEN);
+          usage.input += estimatedInput(request);
           usage.output += Math.ceil(received / CHARS_PER_TOKEN);
         }
         checkSignals();
@@ -338,7 +356,7 @@ export const runTurn = async (deps: TurnDeps, input: TurnInput): Promise<TurnRes
 
   /** The notice of failure says that nothing was changed: not true after a change. */
   const truthful = (outcome: TurnResult['outcome']): TurnResult['outcome'] =>
-    outcome.state === 'failed' && outcome.notice === NOTICES.failed && gate.cards.length > 0 ? { ...outcome, notice: NOTICES.attempts } : outcome;
+    outcome.state === 'failed' && outcome.notice === NOTICES.failed && gate.cards.some(({ type }) => type !== 'notice' && type !== 'device_action') ? { ...outcome, notice: NOTICES.attempts } : outcome;
   const finish = (outcome: TurnResult['outcome']): TurnResult => ({ outcome: truthful(outcome), parts: text.parts(), cards: gate.cards, usage, modelCalls, toolCalls });
   try {
     return finish(await converse());

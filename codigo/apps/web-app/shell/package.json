@@ -20,6 +20,7 @@
     "@mfp/web-consent": "workspace:*",
     "@mfp/web-navigation": "workspace:*",
     "@mfp/web-networking": "workspace:*",
+    "@mfp/web-onboarding": "workspace:*",
     "@mfp/web-runtime": "workspace:*",
     "@mfp/web-telemetry": "workspace:*",
     "@module-federation/enhanced": "2.9.7",

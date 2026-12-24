@@ -168,11 +168,11 @@ describe('actions confirmed by touch, with the real services', () => {
     const { pendingActionId } = cardOf(await world.propose());
     await world.touch(pendingActionId, 'confirm', guilherme);
     // Marina is not an administrator: the service refuses.
-    world.model.add(call('rename_family', { name: 'Os Silva' }));
-    await world.touch(cardOf((await world.send('muda o nome da família', marina)).events).pendingActionId, 'confirm', marina);
+    world.model.add(call('remove_member', { memberId: world.family.guilhermeId }));
+    await world.touch(cardOf((await world.send('remove o guilherme da família', marina)).events).pendingActionId, 'confirm', marina);
     expect(world.actions.all).toMatchObject([
       { actionId: `${pendingActionId}-01`, tool: 'cancel_invite', summary: 'Cancelar o convite de Pedro', requestedBy: 'Guilherme Silva', familyId: world.family.familyId, confirmation: 'confirmed', outcome: 'done' },
-      { tool: 'rename_family', outcome: 'declined' },
+      { tool: 'remove_member', outcome: 'declined' },
     ]);
   });
 
