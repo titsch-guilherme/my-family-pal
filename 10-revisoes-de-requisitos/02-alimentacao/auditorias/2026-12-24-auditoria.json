@@ -3,10 +3,10 @@
   "titulo": "02-alimentacao",
   "sigla": "ALI",
   "data": "2026-12-24",
-  "gerado_em": "2026-12-24T21:01:59",
-  "total_rf": 87,
-  "prontos": 59,
-  "percentual": 67.8,
+  "gerado_em": "2026-12-24T17:01:32",
+  "total_rf": 86,
+  "prontos": 84,
+  "percentual": 97.7,
   "rfs": [
     {
       "id": "RF-ALI-CARDAPIO-001",
@@ -1785,8 +1785,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "AdicionarAlimento (alterada depois da aprovação), Alimentos (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -1810,9 +1810,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-ALI-ALIMENTO-002",
@@ -1914,8 +1914,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "AdicionarAlimento (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -1939,9 +1939,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-ALI-ALIMENTO-003",
@@ -2043,8 +2043,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "AdicionarAlimento (alterada depois da aprovação), Alimentos (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -2068,9 +2068,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-ALI-ALIMENTO-004",
@@ -2172,8 +2172,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "Alimentos (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -2197,9 +2197,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-ALI-ALIMENTO-005",
@@ -2301,8 +2301,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "Alimentos (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -2326,9 +2326,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-ALI-ALIMENTO-006",
@@ -2430,8 +2430,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "Alimentos (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -2455,9 +2455,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-ALI-ALIMENTO-007",
@@ -2559,8 +2559,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "Alimentos (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -2584,9 +2584,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-ALI-ALIMENTO-008",
@@ -2688,8 +2688,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "AdicionarAlimento (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -2713,9 +2713,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-ALI-ALIMENTO-009",
@@ -2946,8 +2946,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "AdicionarAlimento (alterada depois da aprovação), Alimentos (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -2971,9 +2971,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-ALI-ALIMENTO-011",
@@ -3075,8 +3075,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "AdicionarAlimento (alterada depois da aprovação), Alimentos (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -3100,9 +3100,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-ALI-ALIMENTO-012",
@@ -3204,8 +3204,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "Alimentos (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -3229,9 +3229,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-ALI-ALIMENTO-013",
@@ -3333,8 +3333,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "AdicionarAlimento (alterada depois da aprovação), Alimentos (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -3358,9 +3358,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-ALI-ALIMENTO-014",
@@ -3462,8 +3462,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "AdicionarAlimento (alterada depois da aprovação), Alimentos (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -3487,9 +3487,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-ALI-ALIMENTO-015",
@@ -3591,8 +3591,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "AdicionarAlimento (alterada depois da aprovação), Alimentos (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -3616,9 +3616,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-ALI-ALIMENTO-016",
@@ -3720,8 +3720,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "Alimentos (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -3745,9 +3745,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-ALI-ALIMENTO-017",
@@ -3950,14 +3950,14 @@
           "grupo": "Arquitetura",
           "chave": "contratos",
           "rotulo": "Contratos no catálogo",
-          "status": "falha",
-          "detalhe": "pendente (cat. ali)"
+          "status": "ok",
+          "detalhe": "CMD-CreateCompositeFood, CMD-UpdateCompositeFood, QRY-GetFood"
         },
         {
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -3978,8 +3978,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "Alimentos (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -4003,9 +4003,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 2,
+      "falhas": 0,
       "avisos": 2,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-ALI-ALIMENTO-019",
@@ -4107,8 +4107,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "Alimentos (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -4132,138 +4132,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 2,
-      "pronto": false
-    },
-    {
-      "id": "RF-ALI-ALIMENTO-020",
-      "titulo": "Usar um produto de marca do Open Food Facts",
-      "capacidade": "catalogo-de-alimentos",
-      "checks": [
-        {
-          "grupo": "Requisito",
-          "chave": "historia",
-          "rotulo": "História com critérios de aceite",
-          "status": "ok",
-          "detalhe": ""
-        },
-        {
-          "grupo": "Requisito",
-          "chave": "aprovado",
-          "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
-        },
-        {
-          "grupo": "Requisito",
-          "chave": "sugestoes",
-          "rotulo": "Sem sugestão a confirmar",
-          "status": "ok",
-          "detalhe": ""
-        },
-        {
-          "grupo": "Requisito",
-          "chave": "assistente",
-          "rotulo": "Uso via assistente",
-          "status": "ok",
-          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
-        },
-        {
-          "grupo": "Requisito",
-          "chave": "casos",
-          "rotulo": "Casos de teste com camada",
-          "status": "falha",
-          "detalhe": "a aprovar; cenários por camada: Unitário 7, Screenshot 3, E2E 4"
-        },
-        {
-          "grupo": "Requisito",
-          "chave": "regras",
-          "rotulo": "Regras de negócio",
-          "status": "aviso",
-          "detalhe": "Nenhuma RN aponta para este RF."
-        },
-        {
-          "grupo": "Requisito",
-          "chave": "artefatos",
-          "rotulo": "Artefatos anexos aprovados",
-          "status": "na",
-          "detalhe": "O RF não tem artefato anexo."
-        },
-        {
-          "grupo": "Arquitetura",
-          "chave": "matriz",
-          "rotulo": "Linha na matriz de rastreabilidade",
-          "status": "ok",
-          "detalhe": ""
-        },
-        {
-          "grupo": "Arquitetura",
-          "chave": "adr",
-          "rotulo": "ADRs aprovados",
-          "status": "ok",
-          "detalhe": "ADR-0046, ADR-0047, ADR-0074, ADR-0075"
-        },
-        {
-          "grupo": "Arquitetura",
-          "chave": "contratos",
-          "rotulo": "Contratos no catálogo",
-          "status": "ok",
-          "detalhe": "CMD-AddFoodToFamilyCatalog, QRY-GetFood, QRY-LookupFoodByBarcode, QRY-SearchFoods"
-        },
-        {
-          "grupo": "Arquitetura",
-          "chave": "schema",
-          "rotulo": "Schema em codigo/contratos",
-          "status": "ok",
-          "detalhe": ""
-        },
-        {
-          "grupo": "Arquitetura",
-          "chave": "rnf",
-          "rotulo": "RNF citados existem",
-          "status": "ok",
-          "detalhe": "RNF-CQRS-DESEMP-001, RNF-DESEMP-009"
-        },
-        {
-          "grupo": "Design",
-          "chave": "tela",
-          "rotulo": "Tela desenhada",
-          "status": "ok",
-          "detalhe": "AdicionarAlimento, Alimentos"
-        },
-        {
-          "grupo": "Design",
-          "chave": "tela_aprovada",
-          "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "AdicionarAlimento (alterada depois da aprovação), Alimentos (alterada depois da aprovação)"
-        },
-        {
-          "grupo": "Design",
-          "chave": "tamanhos",
-          "rotulo": "Layouts por tamanho de tela",
-          "status": "ok",
-          "detalhe": "celular, foldable, tablet e web declarados em todas as telas"
-        },
-        {
-          "grupo": "Design",
-          "chave": "componentes",
-          "rotulo": "Componentes aprovados",
-          "status": "ok",
-          "detalhe": ""
-        },
-        {
-          "grupo": "Design",
-          "chave": "fluxo",
-          "rotulo": "Fluxo aprovado",
-          "status": "aviso",
-          "detalhe": "Nenhum fluxo cita o RF."
-        }
-      ],
-      "falhas": 3,
-      "avisos": 2,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-ALI-RECEITA-001",
@@ -6042,8 +5913,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "AdicionarAlimento (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -6067,9 +5938,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-ALI-DIARIO-004",
@@ -6171,8 +6042,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "AdicionarAlimento (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -6196,9 +6067,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-ALI-DIARIO-005",
@@ -6300,8 +6171,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "AdicionarAlimento (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -6325,9 +6196,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-ALI-DIARIO-006",
@@ -6558,8 +6429,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "AdicionarAlimento (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -6583,9 +6454,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-ALI-DIARIO-008",
@@ -6816,8 +6687,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "AdicionarAlimento (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -6841,9 +6712,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-ALI-DIARIO-010",
@@ -7848,8 +7719,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "AdicionarAlimento (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -7873,9 +7744,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-ALI-COMPRAS-001",
@@ -11073,8 +10944,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "AdicionarAlimento (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -11098,9 +10969,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-ALI-RESTRICAO-006",
@@ -11202,8 +11073,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "Alimentos (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -11227,73 +11098,18 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     }
   ],
   "bloqueios": [
-    {
-      "chave": "TELA:alimentacao/AdicionarAlimento",
-      "tipo": "TELA",
-      "rotulo": "Tela AdicionarAlimento",
-      "situacao": "alterada depois da aprovação",
-      "rfs": [
-        "RF-ALI-ALIMENTO-001",
-        "RF-ALI-ALIMENTO-002",
-        "RF-ALI-ALIMENTO-003",
-        "RF-ALI-ALIMENTO-008",
-        "RF-ALI-ALIMENTO-010",
-        "RF-ALI-ALIMENTO-011",
-        "RF-ALI-ALIMENTO-013",
-        "RF-ALI-ALIMENTO-014",
-        "RF-ALI-ALIMENTO-015",
-        "RF-ALI-ALIMENTO-020",
-        "RF-ALI-DIARIO-003",
-        "RF-ALI-DIARIO-004",
-        "RF-ALI-DIARIO-005",
-        "RF-ALI-DIARIO-007",
-        "RF-ALI-DIARIO-009",
-        "RF-ALI-DIARIO-017",
-        "RF-ALI-RESTRICAO-005"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "TELA:alimentacao/Alimentos",
-      "tipo": "TELA",
-      "rotulo": "Tela Alimentos",
-      "situacao": "alterada depois da aprovação",
-      "rfs": [
-        "RF-ALI-ALIMENTO-001",
-        "RF-ALI-ALIMENTO-003",
-        "RF-ALI-ALIMENTO-004",
-        "RF-ALI-ALIMENTO-005",
-        "RF-ALI-ALIMENTO-006",
-        "RF-ALI-ALIMENTO-007",
-        "RF-ALI-ALIMENTO-010",
-        "RF-ALI-ALIMENTO-011",
-        "RF-ALI-ALIMENTO-012",
-        "RF-ALI-ALIMENTO-013",
-        "RF-ALI-ALIMENTO-014",
-        "RF-ALI-ALIMENTO-015",
-        "RF-ALI-ALIMENTO-016",
-        "RF-ALI-ALIMENTO-018",
-        "RF-ALI-ALIMENTO-019",
-        "RF-ALI-ALIMENTO-020",
-        "RF-ALI-RESTRICAO-006"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
     {
       "chave": "CAT:ALI",
       "tipo": "CONTRATO",
       "rotulo": "Contratos CQRS no catálogo (`03-arquitetura/01-sistema/03-cqrs-e-eventos`)",
       "situacao": "pendente / lacuna",
       "rfs": [
-        "RF-ALI-ALIMENTO-018",
         "RF-ALI-RECEITA-010",
         "RF-ALI-MACRO-013"
       ],
@@ -11301,107 +11117,35 @@
       "detalhes": [
         "pendente (cat. ali)"
       ]
-    },
-    {
-      "chave": "PQ:ALI-P-52",
-      "tipo": "PQ",
-      "rotulo": "ALI-P-52 — Os produtos de marca aparecem também na **busca por nome**, ou só pelo código de barras?",
-      "situacao": "a confirmar",
-      "rfs": [
-        "RF-ALI-ALIMENTO-020"
-      ],
-      "ausente": false
-    },
-    {
-      "chave": "PQ:ALI-P-53",
-      "tipo": "PQ",
-      "rotulo": "ALI-P-53 — O nome do produto de marca é **traduzido** para o português?",
-      "situacao": "a confirmar",
-      "rfs": [
-        "RF-ALI-ALIMENTO-020"
-      ],
-      "ausente": false
-    },
-    {
-      "chave": "PQ:ALI-P-54",
-      "tipo": "PQ",
-      "rotulo": "ALI-P-54 — O **\"pode conter\"** do rótulo conta como alérgeno do produto?",
-      "situacao": "a confirmar",
-      "rfs": [
-        "RF-ALI-ALIMENTO-020"
-      ],
-      "ausente": false
-    },
-    {
-      "chave": "RFCAP:catalogo-de-alimentos",
-      "tipo": "RF",
-      "rotulo": "Aprovação dos RFs da capacidade catalogo-de-alimentos",
-      "situacao": "não aprovados",
-      "rfs": [
-        "RF-ALI-ALIMENTO-020"
-      ],
-      "ausente": false,
-      "detalhes": [
-        "ALIMENTO-020 `proposto`"
-      ]
-    },
-    {
-      "chave": "CTCAP:catalogo-de-alimentos",
-      "tipo": "CT",
-      "rotulo": "Aprovação dos casos de teste da capacidade catalogo-de-alimentos",
-      "situacao": "não aprovados",
-      "rfs": [
-        "RF-ALI-ALIMENTO-020"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "PQ:ALI-P-55",
-      "tipo": "PQ",
-      "rotulo": "ALI-P-55 — Como **oferecer a cópia adaptada** dos dados, que a licença ODbL pede quando o app os usa ",
-      "situacao": "a confirmar",
-      "rfs": [],
-      "ausente": false
     }
   ],
   "por_tipo": {
     "MOD": {
       "total": 1,
-      "aprovado": 0,
-      "em_revisao": 1,
+      "aprovado": 1,
+      "em_revisao": 0,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 0,
-      "invalidado": 1
+      "rev_aprovado": 1
     },
     "PQ": {
-      "total": 51,
+      "total": 47,
       "aprovado": 46,
-      "em_revisao": 5,
+      "em_revisao": 1,
       "rascunho": 0,
       "rejeitado": 0,
       "rev_aprovado": 36,
       "invalidado": 1
     },
     "RF": {
-      "total": 87,
+      "total": 86,
       "aprovado": 86,
-      "em_revisao": 1,
+      "em_revisao": 0,
       "rascunho": 0,
       "rejeitado": 0,
       "rev_aprovado": 86
     },
     "CAP": {
-      "total": 7,
-      "aprovado": 6,
-      "em_revisao": 1,
-      "rascunho": 0,
-      "rejeitado": 0,
-      "rev_aprovado": 6,
-      "invalidado": 1
-    },
-    "ART": {
       "total": 7,
       "aprovado": 7,
       "em_revisao": 0,
@@ -11409,22 +11153,30 @@
       "rejeitado": 0,
       "rev_aprovado": 7
     },
-    "CT": {
-      "total": 87,
-      "aprovado": 86,
+    "ART": {
+      "total": 7,
+      "aprovado": 6,
       "em_revisao": 1,
+      "rascunho": 0,
+      "rejeitado": 0,
+      "rev_aprovado": 6,
+      "invalidado": 1
+    },
+    "CT": {
+      "total": 86,
+      "aprovado": 86,
+      "em_revisao": 0,
       "rascunho": 0,
       "rejeitado": 0,
       "rev_aprovado": 86
     },
     "TELA": {
       "total": 8,
-      "aprovado": 6,
-      "em_revisao": 2,
+      "aprovado": 8,
+      "em_revisao": 0,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 6,
-      "invalidado": 2
+      "rev_aprovado": 8
     },
     "FLUXO": {
       "total": 3,
@@ -11452,33 +11204,9 @@
     }
   },
   "falhas_por_check": {
-    "Telas aprovadas": 26,
-    "Contratos no catálogo": 3,
-    "Requisito aprovado": 1,
-    "Casos de teste com camada": 1
+    "Contratos no catálogo": 2
   },
-  "pqs_abertas": [
-    {
-      "id": "ALI-P-52",
-      "titulo": "Os produtos de marca aparecem também na **busca por nome**, ou só pelo código de barras?",
-      "sugestao": "Também na busca, depois dos alimentos genéricos. Quem escreve a marca vê os produtos dela primeiro. Só pelo código, quem usa o web teria que digitar os números (PQ-1710)"
-    },
-    {
-      "id": "ALI-P-53",
-      "titulo": "O nome do produto de marca é **traduzido** para o português?",
-      "sugestao": "Não. Fica o nome da embalagem, ou o nome em português que a própria fonte trouxer. A tradução automática já trocou centenas de nomes de alimentos (`DEC-1561`), e não dá para revisar centenas de milhares (PQ-1711)"
-    },
-    {
-      "id": "ALI-P-54",
-      "titulo": "O **\"pode conter\"** do rótulo conta como alérgeno do produto?",
-      "sugestao": "Sim. O app avisa a mais, e nunca a menos, quem tem alergia. O aviso não bloqueia o registro (PQ-1712)"
-    },
-    {
-      "id": "ALI-P-55",
-      "titulo": "Como **oferecer a cópia adaptada** dos dados, que a licença ODbL pede quando o app os usa em público?",
-      "sugestao": "Um arquivo público para baixar, com link em \"Licenças e atribuições\". A carga pode ir para `dev` antes; em `prod`, só com o link no ar. O texto desse link entra numa rodada do módulo 01. A validação jurídica segue na PQ-050 (PQ-1713)"
-    }
-  ],
+  "pqs_abertas": [],
   "adiadas": [
     {
       "id": "ADI-005",
@@ -11505,15 +11233,6 @@
   "avisos": [],
   "revisao_adiada": false,
   "alterados_desde_decisao": [
-    {
-      "chave": "MOD:02-alimentacao",
-      "tipo": "MOD",
-      "id": "MOD-ALI",
-      "titulo": "02-alimentacao",
-      "decisao": "aprovado",
-      "rodada": "2026-12-24-r22",
-      "invalida_aprovacao": true
-    },
     {
       "chave": "PQ:ALI-P-14",
       "tipo": "PQ",
@@ -11560,30 +11279,12 @@
       "invalida_aprovacao": false
     },
     {
-      "chave": "CAP:catalogo-de-alimentos",
-      "tipo": "CAP",
-      "id": "CAP-ALI-ALIMENTO",
-      "titulo": "catalogo-de-alimentos",
+      "chave": "ART:catalogo-de-textos",
+      "tipo": "ART",
+      "id": "ART-TEXTOS",
+      "titulo": "Catálogo de textos dos apps",
       "decisao": "aprovado",
-      "rodada": "2026-12-23-r21",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "TELA:alimentacao/AdicionarAlimento",
-      "tipo": "TELA",
-      "id": "alimentacao/AdicionarAlimento",
-      "titulo": "Adicionar alimento",
-      "decisao": "aprovado",
-      "rodada": "2026-12-19-r18",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "TELA:alimentacao/Alimentos",
-      "tipo": "TELA",
-      "id": "alimentacao/Alimentos",
-      "titulo": "Alimentos",
-      "decisao": "aprovado",
-      "rodada": "2026-12-19-r19",
+      "rodada": "2026-12-24-r40",
       "invalida_aprovacao": true
     }
   ],
@@ -11618,6 +11319,7 @@
     }
   ],
   "resolvidos": {
+    "MOD:02-alimentacao": "aprovado na rodada 2026-12-24-r22",
     "PQ:ALI-P-01": "decidida (registrada no módulo)",
     "PQ:ALI-P-02": "decidida (registrada no módulo)",
     "PQ:ALI-P-03": "decidida (registrada no módulo)",
@@ -11698,6 +11400,7 @@
     "RF:RF-ALI-ALIMENTO-017": "aprovado na rodada 2026-12-14-r15",
     "RF:RF-ALI-ALIMENTO-018": "aprovado na rodada 2026-12-19-r19",
     "RF:RF-ALI-ALIMENTO-019": "aprovado na rodada 2026-12-19-r19",
+    "CAP:catalogo-de-alimentos": "aprovado na rodada 2026-12-19-r19",
     "RF:RF-ALI-RECEITA-001": "aprovado na rodada 2026-12-12-r03",
     "RF:RF-ALI-RECEITA-002": "aprovado na rodada 2026-12-12-r03",
     "RF:RF-ALI-RECEITA-003": "aprovado na rodada 2026-12-12-r03",
@@ -11763,7 +11466,6 @@
     "ART:catalogo-de-nutrientes": "aprovado na rodada 2026-12-12-r02",
     "ART:catalogo-de-objetivos-nutricionais": "aprovado na rodada 2026-12-12-r02",
     "ART:catalogo-de-restricoes-alimentares": "aprovado na rodada 2026-12-12-r02",
-    "ART:catalogo-de-textos": "aprovado na rodada 2026-12-24-r50 de 05-backoffice",
     "CT:RF-ALI-CARDAPIO-001": "aprovado na rodada 2026-12-14-r12",
     "CT:RF-ALI-CARDAPIO-002": "aprovado na rodada 2026-12-14-r12",
     "CT:RF-ALI-CARDAPIO-003": "aprovado na rodada 2026-12-14-r12",
@@ -11850,6 +11552,8 @@
     "CT:RF-ALI-RESTRICAO-004": "aprovado na rodada 2026-12-14-r12",
     "CT:RF-ALI-RESTRICAO-005": "aprovado na rodada 2026-12-14-r12",
     "CT:RF-ALI-RESTRICAO-006": "aprovado na rodada 2026-12-14-r12",
+    "TELA:alimentacao/AdicionarAlimento": "aprovado na rodada 2026-12-19-r18",
+    "TELA:alimentacao/Alimentos": "aprovado na rodada 2026-12-19-r19",
     "TELA:alimentacao/Cardapio": "aprovado na rodada 2026-12-24-r22",
     "TELA:alimentacao/Diario": "aprovado na rodada 2026-12-19-r18",
     "TELA:alimentacao/ListaDeCompras": "aprovado na rodada 2026-12-24-r22",
