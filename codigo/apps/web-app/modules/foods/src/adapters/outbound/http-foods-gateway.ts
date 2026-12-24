@@ -1,7 +1,7 @@
 // HTTP adapter of FoodsGateway: servico-alimentacao (slug nutrition) over @mfp/web-networking; the user's family and
 // role come from the identity service (QRY-GetMyContext), as the account module reads them.
 
-import { command, isHttpError, query, readYourWritesOf, type HttpClient } from '@mfp/web-networking';
+import { command, isHttpError, query, readYourWritesOf, versionsParam, type HttpClient } from '@mfp/web-networking';
 import { withTimeZone } from './nutrition-http-client.ts';
 import type { DietaryRestrictions, FoodDiary, MemberTargets, RecentAndFavorites, RecipeHit, Suggestion } from '../../domain/diary.ts';
 import type { FoodDetail, FoodPage, FoodsContext } from '../../domain/food.ts';
@@ -95,8 +95,16 @@ export function createHttpFoodsGateway(client: HttpClient): FoodsGateway {
       return { entryIds: result.entryIds ?? [] };
     },
     setFavoriteItem: async (familyId, memberId, itemKind, itemId, favorite) => void (await send('SetFavoriteItem', { familyId, memberId, itemKind, itemId, favorite })),
+    // A daily food just set or taken off shows on the next read (ADR-0078); a target just saved has its own wait on the
+    // screen, which does not hold it (DIV-214).
     getMemberMacroTargets: (familyId, memberId, includeHistory, call) =>
-      get<MemberTargets>('nutrition', 'GetMemberMacroTargets', { familyId, memberId, ...(includeHistory ? { includeHistory: 'true' } : {}) }, call),
+      versions.readMany(
+        (aggregateId) => aggregateId === `dailyfoods/${memberId}`,
+        (pending) =>
+          get<MemberTargets>('nutrition', 'GetMemberMacroTargets', { familyId, memberId, ...(includeHistory ? { includeHistory: 'true' } : {}), ...(pending.length > 0 ? { versions: versionsParam(pending) } : {}) }, call),
+        call?.signal,
+      ),
+    setDailyFood: async (familyId, memberId, foodId, amount) => void (await send('SetDailyFood', { familyId, memberId, foodId, amount })),
     setMemberMacroTargets: async (familyId, memberId, targets) => void (await send('SetMemberMacroTargets', { familyId, memberId, targets })),
     deleteMemberMacroTargets: async (familyId, memberId) => void (await send('DeleteMemberMacroTargets', { familyId, memberId })),
     calculateSuggestedMacroTargets: (familyId, memberId, params, call) =>

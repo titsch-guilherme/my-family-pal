@@ -6,6 +6,7 @@ import {
   MEALS,
   addDays,
   effectiveKcal,
+  type DailyFood,
   type DiaryEntry,
   type DietaryRestrictions,
   type FoodDiary,
@@ -23,7 +24,7 @@ import {
 import type { Macros, Measure } from '../../domain/food.ts';
 import { FoodsError, type FoodsGateway } from '../../domain/foods-gateway.ts';
 import { ACTIVITY_LEVELS, NUTRITION_GOALS, RESTRICTIONS as RESTRICTION_NAMES, UNIVERSAL_MEASURES } from '../../domain/reference-names.generated.ts';
-import { DIARY_ENTRIES, DIARY_TODAY, FAVORITES, HEALTH, PLANNED_TODAY, PLANNED_TODAY_LIA, PLANNED_TOMORROW, PLANNED_TOMORROW_TOTALS, RESTRICTIONS, TARGETS, type FakeHealth, type StoredEntry } from './fake-diary-data.ts';
+import { DAILY_FOODS, DIARY_ENTRIES, DIARY_TODAY, FAVORITES, HEALTH, PLANNED_TODAY, PLANNED_TODAY_LIA, PLANNED_TOMORROW, PLANNED_TOMORROW_TOTALS, RESTRICTIONS, TARGETS, type FakeHealth, type StoredEntry } from './fake-diary-data.ts';
 import type { FakeFood } from './fake-foods-gateway.ts';
 
 export interface FakeRecipe {
@@ -46,6 +47,8 @@ export interface FakeDiaryState {
   today: string;
   entries: StoredEntry[];
   targets: Record<string, { targets: Targets | null; history: TargetsHistoryItem[] }>;
+  /** Kept without a target too: the list waits for the next one (RN-ALI-MACRO-017). */
+  dailyFoods: Record<string, readonly DailyFood[]>;
   restrictions: Record<string, DietaryRestrictions>;
   favorites: Record<string, QuickItem[]>;
   /** Approved menu per member and date (future days show it as planned). */
@@ -62,6 +65,7 @@ export function createFakeDiaryState(): FakeDiaryState {
     today: DIARY_TODAY,
     entries: structuredClone(DIARY_ENTRIES),
     targets: structuredClone(TARGETS),
+    dailyFoods: structuredClone(DAILY_FOODS),
     restrictions: structuredClone(RESTRICTIONS),
     favorites: structuredClone(FAVORITES),
     planned: {
@@ -163,6 +167,7 @@ export function fakeDiaryMethods(
   | 'getMemberMacroTargets'
   | 'setMemberMacroTargets'
   | 'deleteMemberMacroTargets'
+  | 'setDailyFood'
   | 'calculateSuggestedMacroTargets'
   | 'writeSuggestionHealth'
   | 'getActiveWeightGoalTitle'
@@ -434,6 +439,7 @@ export function fakeDiaryMethods(
       await wait();
       access(memberId);
       const t = state.targets[memberId] ?? { targets: null, history: [] };
+      const daily = state.dailyFoods[memberId] ?? [];
       // RN-ALI-MACRO-016: the weight in force when the suggested target was saved against the latest record.
       const h = state.health[memberId];
       const savedAt = t.history[0]?.changedAt;
@@ -448,7 +454,36 @@ export function fakeDiaryMethods(
         currentWeightKg: now,
         weightGoalTargetKg: suggested ? (h?.goalTargetKg ?? null) : null,
         ...(includeHistory ? { history: t.history } : {}),
+        ...(t.targets && daily.length > 0 ? { dailyFoods: { totals: sum(daily), items: daily } } : {}),
       };
+    },
+    async setDailyFood(_familyId, memberId, foodId, amount) {
+      await wait();
+      access(memberId);
+      const list = state.dailyFoods[memberId] ?? [];
+      if (!amount) {
+        state.dailyFoods[memberId] = list.filter((i) => i.foodId !== foodId);
+        return;
+      }
+      if (!state.targets[memberId]?.targets) throw new FoodsError('targets-required');
+      const food = deps.foods().find((f) => f.foodId === foodId);
+      if (!food) throw new FoodsError('food-not-found');
+      const own = (food.measures as readonly Measure[]).find((m) => m.measureId === amount.measureId);
+      const measure = own ?? UNIVERSAL_MEASURES.find((m) => m.id === amount.measureId);
+      if (!measure) throw new FoodsError('invalid-measure');
+      const baseAmount = round2(measure.baseAmount * amount.quantity);
+      const item: DailyFood = {
+        foodId,
+        ...amount,
+        name: food.name,
+        measureName: own ? (own.name ?? own.kind) : amount.measureId,
+        baseAmount,
+        baseUnit: food.state === 'liquid' ? 'mL' : 'g',
+        values: scale(food.per100, baseAmount / 100),
+        composite: food.composition !== undefined,
+      };
+      if (!list.some((i) => i.foodId === foodId) && list.length >= 20) throw new FoodsError('too-many-daily-foods');
+      state.dailyFoods[memberId] = list.some((i) => i.foodId === foodId) ? list.map((i) => (i.foodId === foodId ? item : i)) : [...list, item];
     },
     async setMemberMacroTargets(_familyId, memberId, input) {
       await wait();
