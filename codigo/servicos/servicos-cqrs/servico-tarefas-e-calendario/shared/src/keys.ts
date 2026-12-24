@@ -17,6 +17,9 @@ export interface KeyParts {
 export const occurrenceKey = ({ seriesId, date, link, memberId, dayPart }: KeyParts): string =>
   [seriesId, `${date ?? NO_DATE}${link === undefined ? '' : `+${link}`}`, memberId ?? OPEN, ...(dayPart ? [dayPart] : [])].join('~');
 
+/** The key without the series id: how a series names its own occurrences. */
+export const slotOf = (key: string): string => key.slice(key.indexOf('~') + 1);
+
 const DATE_PART = /^(\d{4}-\d{2}-\d{2}|no-date)(?:\+(\d{1,9}))?$/;
 
 /** `undefined` when the text is not a key of this service. */
