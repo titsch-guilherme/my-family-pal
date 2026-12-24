@@ -1,8 +1,8 @@
 {
   "modulo": "04-assistente-ia",
-  "sha": "47c22a0d",
-  "base": "e5568c0ad397afa56c0f08cbe940be6183763b0f",
-  "gerado_em": "2026-12-24T00:41:23",
+  "sha": "5ef2f6acd",
+  "base": "73d1d3b17",
+  "gerado_em": "2026-12-24T12:26:49",
   "telas": {
     "AcoesDoAssistente": {
       "hash": "7a5e94a36e5bbb96",
@@ -39,7 +39,7 @@
       "mudou": {}
     },
     "Assistente": {
-      "hash": "ee6c116e945e66e9",
+      "hash": "0a0f8ffab8a78b63",
       "por_tamanho": {
         "compact": {
           "nav": "barra",
@@ -70,14 +70,7 @@
           "estados_diferentes": 0
         }
       },
-      "mudou": {
-        "longa": [
-          "compact",
-          "medium",
-          "expanded",
-          "large"
-        ]
-      }
+      "mudou": {}
     },
     "ConexaoMcp": {
       "hash": "1c5cb5f06d829b4f",
@@ -145,260 +138,18 @@
           "estados_diferentes": 0
         }
       },
-      "mudou": {
-        "lista": [
-          "compact"
-        ],
-        "apagar": [
-          "compact"
-        ],
-        "apagada": [
-          "compact"
-        ],
-        "apagar-tudo": [
-          "compact"
-        ],
-        "vazia": [
-          "compact"
-        ],
-        "comMcp": [
-          "compact"
-        ],
-        "vaziaComMcp": [
-          "compact"
-        ]
-      }
+      "mudou": {}
     }
   },
-  "escopo": {
-    "Assistente": {
-      "rfs": [
-        "RF-IA-TREINO-001",
-        "RF-IA-TREINO-002",
-        "RF-IA-TREINO-003",
-        "RF-IA-TREINO-004",
-        "RF-IA-TREINO-005",
-        "RF-IA-TREINO-006",
-        "RF-IA-TREINO-007",
-        "RF-IA-TREINO-008",
-        "RF-IA-CARDAPIO-001",
-        "RF-IA-LIMITES-001",
-        "RF-IA-LIMITES-004",
-        "RF-IA-LIMITES-005",
-        "RF-IA-LIMITES-010",
-        "RF-IA-LIMITES-011",
-        "RF-IA-LIMITES-013",
-        "RF-IA-LIMITES-014",
-        "RF-IA-LIMITES-015",
-        "RF-IA-CONVERSA-001",
-        "RF-IA-CONVERSA-004",
-        "RF-IA-CONVERSA-005",
-        "RF-IA-CONVERSA-006",
-        "RF-IA-CONVERSA-008",
-        "RF-IA-CONVERSA-009",
-        "RF-IA-CONVERSA-010",
-        "RF-IA-CONVERSA-011",
-        "RF-IA-CONVERSA-012",
-        "RF-IA-CONVERSA-013",
-        "RF-IA-CONVERSA-014",
-        "RF-IA-CONVERSA-015",
-        "RF-IA-CONVERSA-016",
-        "RF-IA-CONVERSA-017",
-        "RF-IA-CONVERSA-018",
-        "RF-IA-PLANOS-001",
-        "RF-IA-RECEITA-001",
-        "RF-IA-REGISTRO-001"
-      ],
-      "capacidades": [
-        "acompanhamento-de-treino",
-        "cardapio-por-pedido",
-        "confirmacoes-e-limites",
-        "conversacao",
-        "planos-de-treino",
-        "receita-por-foto-ou-texto",
-        "registro-alimentar"
-      ],
-      "telas_sem_mudanca": [
-        "AcoesDoAssistente"
-      ]
-    },
-    "HistoricoConversas": {
-      "rfs": [
-        "RF-IA-MCP-002",
-        "RF-IA-CONVERSA-009"
-      ],
-      "capacidades": [
-        "acesso-por-mcp",
-        "conversacao"
-      ],
-      "telas_sem_mudanca": [
-        "AcoesDoAssistente",
-        "ConexaoMcp"
-      ]
-    }
-  },
-  "achados": [
-    {
-      "checagem": "parcial",
-      "tela": "HistoricoConversas",
-      "detalhe": "`mfp-tab-bar` \"Navegação principal\": saiu em HistoricoConversas: apagada@compact, apagar-tudo@compact, apagar@compact, comMcp@compact, lista@compact, vazia@compact (+1); continua como era em Assistente: acoes-do-dia@compact, ajustar@compact, avaliada@compact, cancelada@compact, cardapio-avisos@compact, cardapio-recusado@compact (+72)",
-      "onde": [
-        "Assistente:acoes-do-dia@compact",
-        "Assistente:ajustar@compact",
-        "Assistente:avaliada@compact",
-        "Assistente:cancelada@compact",
-        "Assistente:cardapio-avisos@compact",
-        "Assistente:cardapio-recusado@compact",
-        "Assistente:cardapio@compact",
-        "Assistente:cartao-cardapio@compact",
-        "Assistente:cartao-dia-dependente@compact",
-        "Assistente:cartao-dia-vazio@compact",
-        "Assistente:cartao-dia@compact",
-        "Assistente:cartao-medida@compact"
-      ],
-      "ocorrencias": 78,
-      "bloqueia": false
-    },
-    {
-      "checagem": "tamanho",
-      "tela": "HistoricoConversas",
-      "detalhe": "mudou só em compact (7 estado(s): lista, apagar, apagada, apagar-tudo, vazia, comMcp…); medium, expanded, large iguais à base",
-      "onde": [
-        "HistoricoConversas:apagada@expanded",
-        "HistoricoConversas:apagada@large",
-        "HistoricoConversas:apagada@medium",
-        "HistoricoConversas:apagar-tudo@expanded",
-        "HistoricoConversas:apagar-tudo@large",
-        "HistoricoConversas:apagar-tudo@medium",
-        "HistoricoConversas:apagar@expanded",
-        "HistoricoConversas:apagar@large",
-        "HistoricoConversas:apagar@medium",
-        "HistoricoConversas:comMcp@expanded",
-        "HistoricoConversas:comMcp@large",
-        "HistoricoConversas:comMcp@medium"
-      ],
-      "ocorrencias": 21,
-      "bloqueia": false
-    }
-  ],
-  "aceitos": [
-    {
-      "checagem": "texto",
-      "tela": "HistoricoConversas",
-      "detalhe": "\"Alimentação\" saiu de compact (7 estado(s): apagada, apagar, apagar-tudo, comMcp, lista, vazia…); continua em expanded, large, medium",
-      "onde": [
-        "HistoricoConversas:apagada@expanded",
-        "HistoricoConversas:apagada@large",
-        "HistoricoConversas:apagada@medium",
-        "HistoricoConversas:apagar-tudo@expanded",
-        "HistoricoConversas:apagar-tudo@large",
-        "HistoricoConversas:apagar-tudo@medium",
-        "HistoricoConversas:apagar@expanded",
-        "HistoricoConversas:apagar@large",
-        "HistoricoConversas:apagar@medium",
-        "HistoricoConversas:comMcp@expanded",
-        "HistoricoConversas:comMcp@large",
-        "HistoricoConversas:comMcp@medium"
-      ],
-      "ocorrencias": 21,
-      "bloqueia": true,
-      "decisao": "DEC-1003"
-    },
-    {
-      "checagem": "texto",
-      "tela": "HistoricoConversas",
-      "detalhe": "\"Assistente\" saiu de compact (7 estado(s): apagada, apagar, apagar-tudo, comMcp, lista, vazia…); continua em expanded, large, medium",
-      "onde": [
-        "HistoricoConversas:apagada@expanded",
-        "HistoricoConversas:apagada@large",
-        "HistoricoConversas:apagada@medium",
-        "HistoricoConversas:apagar-tudo@expanded",
-        "HistoricoConversas:apagar-tudo@large",
-        "HistoricoConversas:apagar-tudo@medium",
-        "HistoricoConversas:apagar@expanded",
-        "HistoricoConversas:apagar@large",
-        "HistoricoConversas:apagar@medium",
-        "HistoricoConversas:comMcp@expanded",
-        "HistoricoConversas:comMcp@large",
-        "HistoricoConversas:comMcp@medium"
-      ],
-      "ocorrencias": 21,
-      "bloqueia": true,
-      "decisao": "DEC-1003"
-    },
-    {
-      "checagem": "texto",
-      "tela": "HistoricoConversas",
-      "detalhe": "\"Família\" saiu de compact (7 estado(s): apagada, apagar, apagar-tudo, comMcp, lista, vazia…); continua em expanded, large, medium",
-      "onde": [
-        "HistoricoConversas:apagada@expanded",
-        "HistoricoConversas:apagada@large",
-        "HistoricoConversas:apagada@medium",
-        "HistoricoConversas:apagar-tudo@expanded",
-        "HistoricoConversas:apagar-tudo@large",
-        "HistoricoConversas:apagar-tudo@medium",
-        "HistoricoConversas:apagar@expanded",
-        "HistoricoConversas:apagar@large",
-        "HistoricoConversas:apagar@medium",
-        "HistoricoConversas:comMcp@expanded",
-        "HistoricoConversas:comMcp@large",
-        "HistoricoConversas:comMcp@medium"
-      ],
-      "ocorrencias": 21,
-      "bloqueia": true,
-      "decisao": "DEC-1003"
-    },
-    {
-      "checagem": "texto",
-      "tela": "HistoricoConversas",
-      "detalhe": "\"Início\" saiu de compact (7 estado(s): apagada, apagar, apagar-tudo, comMcp, lista, vazia…); continua em expanded, large, medium",
-      "onde": [
-        "HistoricoConversas:apagada@expanded",
-        "HistoricoConversas:apagada@large",
-        "HistoricoConversas:apagada@medium",
-        "HistoricoConversas:apagar-tudo@expanded",
-        "HistoricoConversas:apagar-tudo@large",
-        "HistoricoConversas:apagar-tudo@medium",
-        "HistoricoConversas:apagar@expanded",
-        "HistoricoConversas:apagar@large",
-        "HistoricoConversas:apagar@medium",
-        "HistoricoConversas:comMcp@expanded",
-        "HistoricoConversas:comMcp@large",
-        "HistoricoConversas:comMcp@medium"
-      ],
-      "ocorrencias": 21,
-      "bloqueia": true,
-      "decisao": "DEC-1003"
-    },
-    {
-      "checagem": "texto",
-      "tela": "HistoricoConversas",
-      "detalhe": "\"Saúde\" saiu de compact (7 estado(s): apagada, apagar, apagar-tudo, comMcp, lista, vazia…); continua em expanded, large, medium",
-      "onde": [
-        "HistoricoConversas:apagada@expanded",
-        "HistoricoConversas:apagada@large",
-        "HistoricoConversas:apagada@medium",
-        "HistoricoConversas:apagar-tudo@expanded",
-        "HistoricoConversas:apagar-tudo@large",
-        "HistoricoConversas:apagar-tudo@medium",
-        "HistoricoConversas:apagar@expanded",
-        "HistoricoConversas:apagar@large",
-        "HistoricoConversas:apagar@medium",
-        "HistoricoConversas:comMcp@expanded",
-        "HistoricoConversas:comMcp@large",
-        "HistoricoConversas:comMcp@medium"
-      ],
-      "ocorrencias": 21,
-      "bloqueia": true,
-      "decisao": "DEC-1003"
-    }
-  ],
+  "escopo": {},
+  "achados": [],
+  "aceitos": [],
   "resumo": {
     "telas": 4,
     "celulas": 468,
-    "telas_mudadas": 2,
+    "telas_mudadas": 0,
     "bloqueios": 0,
-    "conferir": 2,
-    "aceitos": 5
+    "conferir": 0,
+    "aceitos": 0
   }
 }
