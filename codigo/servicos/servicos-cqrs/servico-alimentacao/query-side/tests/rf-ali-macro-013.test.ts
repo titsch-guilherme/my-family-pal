@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import type { FamilyFoodView } from '../src/domain/food-view.ts';
+import { MemoryBaseCatalog } from '../src/adapters/outbound/memory/memory-read-model.ts';
+import type { BaseFoodView, FamilyFoodView } from '../src/domain/food-view.ts';
+import { seedBaseFoods } from '../src/main/local.ts';
 import { grams, kcalTarget, seedTargets } from './diary-helpers.ts';
 import { FAMILY, MEMBERS, PEOPLE, familyFood, foodEvent, makeHarness } from './helpers.ts';
 
@@ -45,6 +47,17 @@ describe('RF-ALI-MACRO-013 Alimentos do dia a dia, descontados da meta no cardá
   it('[RF-ALI-MACRO-013] C01 segue o alimento: a medida que saiu vira gramas e o alimento excluído sai', async () => {
     const { daily } = await setup([{ ...LATTE, measures: [], defaultMeasureId: null }]);
     expect((await daily()).items).toEqual([expect.objectContaining({ foodId: LATTE.foodId, measureId: 'gram', measureName: 'gram', quantity: 210, baseAmount: 210 })]);
+  });
+
+  it('[RF-ALI-MACRO-013] C01 o alimento do catálogo base vem com o nome no idioma do app (DEC-347)', async () => {
+    const egg: BaseFoodView = { ...seedBaseFoods()[0]!, foodId: 'usda-171287', name: 'Egg, whole, raw, fresh', names: { 'pt-BR': 'Ovo, inteiro, cru, fresco' }, active: true };
+    const h = await makeHarness([], new MemoryBaseCatalog([egg]));
+    await seedTargets(h.views, MEMBERS.guilherme, kcalTarget(2200));
+    await h.views.putRecordIfNewer(record([{ foodId: egg.foodId, measureId: 'gram', ownMeasure: false, quantity: 50, baseAmount: 50 }]));
+    const nameFor = async (locale: Record<string, string>) => ((await h.get(PEOPLE.guilherme, 'GetMemberMacroTargets', { memberId: MEMBERS.guilherme, ...locale })).body as any).dailyFoods.items[0].name;
+    expect(await nameFor({ locale: 'pt-BR' })).toBe('Ovo, inteiro, cru, fresco');
+    expect(await nameFor({ locale: 'en-US' })).toBe('Egg, whole, raw, fresh');
+    expect(await nameFor({})).toBe('Egg, whole, raw, fresh');
   });
 
   it('[RF-ALI-MACRO-013] C04 Tirar um alimento', async () => {

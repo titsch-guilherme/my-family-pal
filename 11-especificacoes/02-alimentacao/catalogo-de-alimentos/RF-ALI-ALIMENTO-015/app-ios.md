@@ -7,7 +7,7 @@ rf: RF-ALI-ALIMENTO-015
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-alimentos/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [app-ios]
-base: ab9b224373665caf
+base: edf2de3c096ac77b
 atualizado: 2026-12-24
 ---
 
@@ -274,8 +274,8 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Alimento da família` | `de5f8f31318493bc` |
 | Cenário | `Item curado do catálogo base` | `1f0fe291d73ee9bb` |
 | RN | `RN-ALI-ALIMENTO-017` | `523bc3cdc154121a` |
-| Contrato | `codigo/contratos/nutrition/queries/GetFood.v1.json` | `2a65da7501bfdfc5` |
-| Contrato | `codigo/contratos/nutrition/queries/SearchFoods.v1.json` | `7c04ec88e312360b` |
+| Contrato | `codigo/contratos/nutrition/queries/GetFood.v1.json` | `73d0541bfa63d56f` |
+| Contrato | `codigo/contratos/nutrition/queries/SearchFoods.v1.json` | `a656e74fefed95c9` |
 | Tela | `alimentacao/AdicionarAlimento` | `e9bbd91c51d50c47` |
 | Tela | `alimentacao/Alimentos` | `cab9c0f0cf3031b3` |
 | Componente | `ActionDock` | `d67f7589857e9fd0` |
@@ -331,3 +331,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-24 | base alterada | Contrato `codigo/contratos/nutrition/queries/GetFood.v1.json` (17c9e4ec→03cf7f9e) |
 | 2026-12-24 | base alterada | Contrato `codigo/contratos/nutrition/queries/GetFood.v1.json` (03cf7f9e→2a65da75) |
 | 2026-12-24 | base alterada | Tela `alimentacao/Alimentos` (91b890bb→cab9c0f0) |
+| 2026-12-24 | base alterada | Contrato `codigo/contratos/nutrition/queries/GetFood.v1.json` (2a65da75→73d0541b); Contrato `codigo/contratos/nutrition/queries/SearchFoods.v1.json` (7c04ec88→a656e74f) |

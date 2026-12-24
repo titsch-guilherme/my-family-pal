@@ -118,6 +118,9 @@ export const PT_BR = {
   navigation: {
     nutritionSections: 'Seções de alimentação',
   },
+  data: {
+    offlineAction: 'Sem conexão. Tente quando estiver online',
+  },
   nutrition: {
     breakfast: 'Café da manhã',
     lunch: 'Almoço',
@@ -548,6 +551,9 @@ export const EN_US: Texts = {
   },
   navigation: {
     nutritionSections: 'Food sections',
+  },
+  data: {
+    offlineAction: "Offline. Try again when you're online",
   },
   nutrition: {
     breakfast: 'Breakfast',

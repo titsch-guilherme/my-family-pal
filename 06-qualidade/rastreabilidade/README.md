@@ -534,7 +534,7 @@ Módulo [`05-backoffice`](../../01-requisitos-funcionais/05-backoffice/README.md
 
 | RF | Título | Componentes | Contratos | RNF | ADR | Tela |
 |---|---|---|---|---|---|---|
-| RF-BKO-CATBASE-001 | Consultar o catálogo base | admin, mcp, ali | `QRY-AdminSearchBaseFoods`, `QRY-AdminGetBaseFood` | RNF-ADMIN-API-002, RNF-OBS-007 | ADR-0046, ADR-0061 | 5 Catalogo |
+| RF-BKO-CATBASE-001 | Consultar o catálogo base | admin, mcp, ali | `QRY-AdminSearchBaseFoods`, `CMD-AdminExportBaseFoods`, `QRY-AdminGetBaseFood` | RNF-ADMIN-API-002, RNF-OBS-007 | ADR-0046, ADR-0061 | 5 Catalogo |
 | RF-BKO-CATBASE-002 | Enviar um lote e ver a prévia | admin, mcp, ali | `CMD-AdminCreateCatalogBatchUpload`, `CMD-AdminSubmitCatalogBatch`, `QRY-AdminGetCatalogBatch` | RNF-ADMIN-API-002, RNF-OBS-007 | ADR-0046, ADR-0061 | 6 Lotes |
 | RF-BKO-CATBASE-003 | Aplicar o lote e acompanhar o processamento | admin, mcp, ali | `QRY-AdminListCatalogBatches`, `QRY-AdminGetCatalogBatch`, `CMD-AdminApplyCatalogBatch` | RNF-ADMIN-API-002, RNF-OBS-007 | ADR-0046, ADR-0061 | 6 Lotes |
 | RF-BKO-CATBASE-004 | Desativar, reativar e verificar itens em lote | admin, mcp, ali | `CMD-AdminUpdateBaseFood`, `CMD-AdminSubmitCatalogBatch`, `CMD-AdminApplyCatalogBatch` | RNF-ADMIN-API-002, RNF-OBS-007 | ADR-0046, ADR-0061 | 6 Lotes |
@@ -924,7 +924,7 @@ Fonte das metas: [`02-requisitos-nao-funcionais/01-sistema`](../../02-requisitos
 | RNF-MANUT-014 | Verificação mobile local com evidência no PR; CI sem Mac nem emulador | Seção "Evidências" do template da aplicação | Revisão do PR (portão G1L); estrutura de `.github/workflows` (ADR-0036) |
 | RNF-MANUT-015 | (HARD) Código em inglês: identificadores, arquivos, rotas, logs, comentários e commits | Revisão de PR (checklist do template); testes de rotas por app | PR |
 | RNF-I18N-010 | (HARD) URLs, slugs e âncoras em inglês; en-US sem prefixo, pt-BR sob `/pt-br/` com os mesmos slugs | Teste de rotas do app (ex.: `codigo/apps/landing-page/tests/prerender.test.tsx`); auditoria de requisitos | PR (Vitest do app) |
-| RNF-CUSTOS-009/010 | Orçamento `dev` US$ 20 e `prod` US$ 50; custos fixos aceitos listados | Budgets e lista de fixos em IaC | `cdk synth`/`cdk-nag` em PR; revisão mensal |
+| RNF-CUSTOS-009/010 | Orçamento `dev` US$ 40 e `prod` US$ 50; custos fixos aceitos listados | Budgets e lista de fixos em IaC | `cdk synth`/`cdk-nag` em PR; revisão mensal |
 | RNF-CUSTOS-011 | Dashboard de custos | Painel versionado em IaC (camada 1) e visão do backoffice (camada 2) | Snapshot de IaC em PR; revisão mensal ([`07-devops/operacao`](../../07-devops/operacao/README.md)) |
 | RNF-DESEMP-010/011 | Quadro e calendário <= 400 ms p95; marcação em <= 60 s nos outros aparelhos | Teste de carga e com dois clientes | k6 e teste de integração em dev |
 | RNF-DISP-010 | Lembrete em até 60 s, sem repetir | Métrica própria e lembrete sintético | Alarme em IaC; sintético em dev |

@@ -53,11 +53,11 @@ export function createHttpRecipesGateway(client: HttpClient): RecipesGateway {
     searchAppRecipes: (familyId, params, call) => get<{ items: AppRecipeSummary[] }>('nutrition', 'SearchBaseRecipes', defined({ familyId, text: params.text, locale: uiLocale() }), call),
     getAppRecipe: (familyId, baseRecipeId, call) => get<AppRecipeDetail>('nutrition', 'GetBaseRecipe', { familyId, baseRecipeId, locale: uiLocale() }, call),
     addAppRecipeToFamily: (familyId, baseRecipeId) => send<{ recipeId: string }>('AddRecipeToFamily', { familyId, baseRecipeId, locale: uiLocale() }),
-    createRecipe: (familyId, input) => send<{ recipeId: string }>('CreateRecipe', { familyId, ...input }),
-    updateRecipe: async (familyId, recipeId, changes) => void (await send('UpdateRecipe', { familyId, recipeId, ...changes })),
+    createRecipe: (familyId, input) => send<{ recipeId: string }>('CreateRecipe', { familyId, ...input, locale: uiLocale() }),
+    updateRecipe: async (familyId, recipeId, changes) => void (await send('UpdateRecipe', { familyId, recipeId, ...changes, locale: uiLocale() })),
     deleteRecipe: async (familyId, recipeId) => void (await send('DeleteRecipe', { familyId, recipeId })),
-    searchFoods: (familyId, text, call) => get('nutrition', 'SearchFoods', { familyId, text }, call),
-    getFood: (familyId, foodId, call) => get<FoodDetail>('nutrition', 'GetFood', { familyId, foodId }, call),
+    searchFoods: (familyId, text, call) => get('nutrition', 'SearchFoods', { familyId, text, locale: uiLocale() }, call),
+    getFood: (familyId, foodId, call) => get<FoodDetail>('nutrition', 'GetFood', { familyId, foodId, locale: uiLocale() }, call),
     async listFavoriteRecipes(familyId, memberId, call) {
       const page = await get<{ favorites: Array<{ itemKind: string; itemId: string }> }>('nutrition', 'ListRecentAndFavoriteItems', { familyId, memberId }, call);
       return page.favorites.filter((f) => f.itemKind === 'recipe').map((f) => f.itemId);

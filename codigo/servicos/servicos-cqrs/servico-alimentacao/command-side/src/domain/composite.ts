@@ -68,7 +68,10 @@ function derive(input: {
 }
 
 const checkAmount = (food: CompositeFood): CompositeFood => {
-  if (food.measures[0]!.baseAmount > SERVING_AMOUNT_MAX) fail('serving-too-large', `The ingredients add up to at most ${SERVING_AMOUNT_MAX} g.`);
+  const amount = food.measures[0]!.baseAmount;
+  // A hundredth of a very light measure rounds to 0 g, and there are no values per 100 g of nothing.
+  if (!(amount > 0)) fail('invalid-quantity', 'The ingredients must add up to more than 0 g.');
+  if (amount > SERVING_AMOUNT_MAX) fail('serving-too-large', `The ingredients add up to at most ${SERVING_AMOUNT_MAX} g.`);
   return food;
 };
 

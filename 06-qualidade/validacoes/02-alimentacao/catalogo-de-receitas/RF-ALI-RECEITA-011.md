@@ -34,11 +34,11 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Gerar o artefato | ali | Unitário | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-receita-011.test.ts` | Local (Vitest) | E1 | passou |
-| C02 Ingrediente sem par | ali | Unitário | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-receita-011.test.ts` | Local (Vitest) | E1 | passou |
-| C03 Refeições pela planilha | ali | Unitário | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-receita-011.test.ts` | Local (Vitest) | E1 | passou |
-| C04 Carga aplicada no deploy | ali | Unitário | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-receita-011.test.ts` | Local (Vitest) | E1 | passou |
-| C05 Versão nova sem uma receita | ali | Unitário | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-receita-011.test.ts` | Local (Vitest) | E1 | passou |
+| C01 Gerar o artefato | ali | Unitário | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-receita-011.test.ts` | Local (Vitest) | E2 | passou |
+| C02 Ingrediente sem par | ali | Unitário | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-receita-011.test.ts` | Local (Vitest) | E2 | passou |
+| C03 Refeições pela planilha | ali | Unitário | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-receita-011.test.ts` | Local (Vitest) | E2 | passou |
+| C04 Carga aplicada no deploy | ali | Unitário | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-receita-011.test.ts` | Local (Vitest) | E2 | passou |
+| C05 Versão nova sem uma receita | ali | Unitário | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-receita-011.test.ts` | Local (Vitest) | E2 | passou |
 
 ## 2. Execuções
 
@@ -47,6 +47,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
 | E1 | 2026-12-24 | `85e2b5691` | Local (Vitest) | passou | PR da branch `claude/project-thread-2eoqjc` (carga do catálogo base de receitas): `rf-ali-receita-011.test.ts` (9 testes) e as 225 do command-side; o C04 em dev é conferido depois do primeiro deploy |
+| E2 | 2026-12-24 | `e7a3cb95c` | Local (Vitest) | passou | com a main do PR 315 e o artefato gerado de novo sobre a carga de alimentos 2026-12-24.3; as 243 do command-side e as 255 do query-side; o C04 em dev é conferido depois do primeiro deploy |
 
 ## 3. RNF verificados junto
 

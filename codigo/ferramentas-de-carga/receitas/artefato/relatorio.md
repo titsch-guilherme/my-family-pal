@@ -1,4 +1,4 @@
-# Relatório da carga catalogo-base-de-receitas 2026-12-24.1
+# Relatório da carga catalogo-base-de-receitas 2026-12-24.2
 
 Gerado por `codigo/ferramentas-de-carga/receitas/gerar.ts` (ADR-0074, RN-ALI-RECEITA-013). 36 receitas no artefato, 2 na lista para revisão.
 

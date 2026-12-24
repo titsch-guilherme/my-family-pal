@@ -99,8 +99,14 @@ export class CiRunnersStack extends Stack {
         arn(`security-group/${group.securityGroupId}`),
         arn('network-interface/*'),
         arn('volume/*'),
-        `arn:${this.partition}:ec2:${this.region}::image/*`,
       ],
+    });
+    allow({
+      sid: 'StartMachineFrom',
+      actions: ['ec2:RunInstances'],
+      resources: [`arn:${this.partition}:ec2:${this.region}::image/*`],
+      // Canonical, by account or by the alias of the images AWS lists as verified.
+      conditions: { StringEquals: { 'ec2:Owner': ['099720109477', 'amazon'] } },
     });
     allow({
       sid: 'TagOnStart',

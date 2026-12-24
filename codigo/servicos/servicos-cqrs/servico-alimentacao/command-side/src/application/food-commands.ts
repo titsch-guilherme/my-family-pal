@@ -14,6 +14,7 @@ import {
   setAllergens,
   updateFamilyFood,
   type BaseFood,
+  type Locale,
   type FamilyFood,
   type FoodChanges,
   type FoodState,
@@ -24,7 +25,7 @@ import { menuMealsOf, type FoodMenuMeals } from '../domain/menu.ts';
 import type { BaseCatalog, Put, StoredRecord } from '../ports/write-store.ts';
 import { usesFood, type IngredientInput } from '../domain/recipe.ts';
 import { foodEvent, madeWithAfterFoodChange, putFood } from './made-with.ts';
-import { listRecipes, loadFoods, recipeSetGuard } from './recipe-commands.ts';
+import { listRecipes, loadFoods, namesOf, recipeSetGuard } from './recipe-commands.ts';
 import { adultMember, run, type CommandEnvelope, type RunDeps } from './run.ts';
 
 export interface FoodDeps extends RunDeps {
@@ -53,17 +54,23 @@ export interface CreateCompositeFoodBody {
   readonly servingName: string;
   readonly ingredients: ReadonlyArray<IngredientInput>;
   readonly menuMeals?: ReadonlyArray<Meal>;
+  /** Language of the names of base ingredients (DEC-347). */
+  readonly locale?: Locale;
 }
 
 export interface UpdateCompositeFoodBody extends CompositeChanges {
   readonly familyId: string;
   readonly foodId: string;
+  /** Language of the names of base ingredients (DEC-347). */
+  readonly locale?: Locale;
 }
 
 export interface AddFoodToFamilyCatalogBody {
   readonly familyId: string;
   readonly baseFoodId: string;
   readonly defaultMeasure?: MeasureInput;
+  /** Language of the app (DEC-347): the copy keeps the name in it. */
+  readonly locale?: Locale;
 }
 
 export interface UpdateFoodBody extends FoodChanges {
@@ -175,7 +182,7 @@ export function foodCommands(deps: FoodDeps) {
     createCompositeFood: (env: CommandEnvelope, body: CreateCompositeFoodBody): Promise<CommandOutput> => {
       return run(deps, env, async () => {
         const member = await adultMember(deps, env.actor, body.familyId);
-        const foods = await loadFoods(deps, body.familyId, body.ingredients, new Set());
+        const foods = await loadFoods(deps, body.familyId, body.ingredients, new Map(), { locale: body.locale });
         const food = newCompositeFood({ ...body, foodId: nextId(), foods, createdBy: member.memberId, now: deps.clock.now(), nextId });
         const meals = menuMealsOf(body.menuMeals ?? []);
         const marked = meals.length > 0 ? [markMeals(body.familyId, food.foodId, meals, member.memberId, undefined)] : [];
@@ -197,7 +204,7 @@ export function foodCommands(deps: FoodDeps) {
         const current = found.data.composition.ingredients;
         const ingredients = body.ingredients ?? current;
         assertNoCycle(body.foodId, ingredients, await listFoods(deps, body.familyId));
-        const foods = await loadFoods(deps, body.familyId, ingredients, new Set(current.map((i) => i.foodId)));
+        const foods = await loadFoods(deps, body.familyId, ingredients, namesOf(current), { locale: body.locale });
         const food = updateComposite(found.data, body, foods, deps.clock.now());
         if (food === found.data) return { events: [], aggregateId: food.foodId };
         return updatedPlan(food, found.version, [await recipeSetGuard(deps.store, body.familyId)]);
@@ -213,7 +220,7 @@ export function foodCommands(deps: FoodDeps) {
         const foods = await listFoods(deps, body.familyId);
         const existing = foods.find((f) => f.fromBaseFoodId === base.foodId);
         if (existing) throw new ConflictError('This base food is already in the family catalog.', 'already-in-family');
-        const food = copyBaseFood({ base, foodId: nextId(), familyId: body.familyId, defaultMeasure: body.defaultMeasure, createdBy: member.memberId, now: deps.clock.now(), nextId });
+        const food = copyBaseFood({ base, foodId: nextId(), familyId: body.familyId, defaultMeasure: body.defaultMeasure, locale: body.locale, createdBy: member.memberId, now: deps.clock.now(), nextId });
         assertBarcodeFree(foods, food.barcode);
         // The copy takes the place of the base item in the family's lists, so the marked meals go with it.
         const marked = await mealsRecord({ familyId: body.familyId, foodId: base.foodId });

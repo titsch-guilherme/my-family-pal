@@ -30,6 +30,7 @@ interface SearchParams {
   readonly text?: string;
   readonly category?: string;
   readonly cursor?: string;
+  readonly locale?: 'pt-BR' | 'en-US';
 }
 
 /** HTTP inbound adapter: query string -> use case. No business rule here. */
@@ -41,7 +42,7 @@ export const registerQueryRoutes = (app: ServiceApp, handlers: QueryHandlers): v
     querySchema: params(searchFoods),
     handler: ({ actor, query }) => handlers.searchFoods({ actor, ...query }),
   });
-  registerQuery<{ familyId: string; foodId: string }, unknown>(app, {
+  registerQuery<{ familyId: string; foodId: string; locale?: 'pt-BR' | 'en-US' }, unknown>(app, {
     ...base,
     name: 'GetFood',
     querySchema: params(getFood),
@@ -59,13 +60,13 @@ export const registerQueryRoutes = (app: ServiceApp, handlers: QueryHandlers): v
     querySchema: params(getFoodDiary),
     handler: ({ actor, query, request }) => handlers.getFoodDiary({ actor, timeZone: timeZoneOf(request.headers['x-time-zone']), ...query }),
   });
-  registerQuery<{ familyId: string; memberId: string }, unknown>(app, {
+  registerQuery<{ familyId: string; memberId: string; locale?: 'pt-BR' | 'en-US' }, unknown>(app, {
     ...base,
     name: 'ListRecentAndFavoriteItems',
     querySchema: params(listRecentAndFavoriteItems),
     handler: ({ actor, query, request }) => handlers.listRecentAndFavoriteItems({ actor, timeZone: timeZoneOf(request.headers['x-time-zone']), ...query }),
   });
-  registerQuery<{ familyId: string; memberId: string; includeHistory?: boolean }, unknown>(app, {
+  registerQuery<{ familyId: string; memberId: string; includeHistory?: boolean; locale?: 'pt-BR' | 'en-US' }, unknown>(app, {
     ...base,
     name: 'GetMemberMacroTargets',
     querySchema: params(getMemberMacroTargets),

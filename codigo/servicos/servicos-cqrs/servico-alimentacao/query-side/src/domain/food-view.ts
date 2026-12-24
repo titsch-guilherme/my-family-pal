@@ -77,8 +77,10 @@ export const normalize = (text: string): string =>
  */
 export const searchText = (text: string): string => normalize(text).replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 
-export const matches = (food: FoodValues, needle: string): boolean =>
-  searchText(food.name).includes(needle) || (food.brand !== null && searchText(food.brand).includes(needle));
+export const matches = (food: FoodValues & { readonly names?: BaseFoodView['names'] }, needle: string): boolean =>
+  searchText(food.name).includes(needle) ||
+  (food.names?.['pt-BR'] !== undefined && searchText(food.names['pt-BR']).includes(needle)) ||
+  (food.brand !== null && searchText(food.brand).includes(needle));
 
 const round1 = (n: number) => Math.round(n * 10) / 10;
 const round2 = (n: number) => Math.round(n * 100) / 100;
@@ -111,13 +113,13 @@ export const scale = (per100: Macros, amount: number): Macros => ({
 });
 
 /** Line of the search results (QRY-SearchFoods): values for one default measure, or 100 g/mL. */
-export function searchItem(food: FoodValues, source: Source) {
+export function searchItem(food: FoodValues, source: Source, locale?: Locale) {
   const measure = defaultMeasureOf(food);
   const amount = measure?.baseAmount ?? 100;
   return {
     foodId: food.foodId,
     source,
-    name: food.name,
+    name: nameIn(food, locale),
     brand: food.brand,
     verified: source === 'base' ? food.verified : food.verified,
     ...(measure ? { defaultMeasure: measure.name ?? measure.kind, defaultQuantity: 1 } : {}),
@@ -143,11 +145,11 @@ const compositionOf = ({ servingName, servingMeasureId, ingredients, partialNutr
 });
 
 /** QRY-GetFood. */
-export function foodDetail(food: FoodValues, source: Source, menuMeals: ReadonlyArray<string>, family?: FamilyFoodView) {
+export function foodDetail(food: FoodValues, source: Source, menuMeals: ReadonlyArray<string>, family?: FamilyFoodView, locale?: Locale) {
   return {
     foodId: food.foodId,
     source,
-    name: food.name,
+    name: nameIn(food, locale),
     brand: food.brand,
     state: food.state,
     category: food.category,

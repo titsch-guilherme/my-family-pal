@@ -78,7 +78,14 @@ data class LibraryUi(
     val planWeekly: Boolean = false,
     /** Swap: the exercise chosen to replace the one of the workout (single choice, "Trocar"). */
     val swapChoice: String? = null,
+    /** The "Filtros" sheet is open; each choice in it applies at once (RF-SAU-EXERCICIO-001 C07). */
+    val filtersOpen: Boolean = false,
 ) {
+    val activeFilters: Int get() = (if (muscle == MuscleChip.All) 0 else 1) + (if (equipment == null) 0 else 1)
+
+    /** "Criar exercício da família" by the search: the empty search has its own, and a swap only chooses among what exists. */
+    val offersCreate: Boolean get() = mode != LibraryMode.Swap && rows.isNotEmpty()
+
     val query_: ExerciseQuery get() = ExerciseQuery(query, muscle.muscles, equipment?.equipment.orEmpty())
 
     /** Chosen exercises stay on top while the member keeps searching; then the results (RN-SAU-EXERCICIO-004). */
@@ -146,7 +153,11 @@ class ExerciseLibraryViewModel @Inject constructor(private val exercises: Exerci
     private fun edit(change: (LibraryUi) -> LibraryUi) = _state.update { s -> if (s is Load.Ready) Load.Ready(change(s.value)) else s }
 
     fun setQuery(text: String) = edit { it.copy(query = text) }
-    fun selectMuscle(chip: MuscleChip) = edit { it.copy(muscle = chip) }
+    fun openFilters() = edit { it.copy(filtersOpen = true) }
+    fun closeFilters() = edit { it.copy(filtersOpen = false) }
+    fun clearFilters() = edit { it.copy(muscle = MuscleChip.All, equipment = null) }
+    /** The group chosen; a second touch goes back to "Todos". */
+    fun selectMuscle(chip: MuscleChip) = edit { it.copy(muscle = if (it.muscle == chip) MuscleChip.All else chip) }
     fun toggleEquipment(chip: EquipmentChip) = edit { it.copy(equipment = if (it.equipment == chip) null else chip) }
     /** Picks or unpicks an exercise; in a swap the choice is single ("Trocar"). */
     fun toggle(exerciseId: String) = edit { s ->

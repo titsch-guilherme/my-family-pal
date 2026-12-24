@@ -3,6 +3,7 @@
 
 import type { Macros } from './food-view.ts';
 import { normalize, searchText } from './food-view.ts';
+import { authorOf } from './team.ts';
 
 export type Meal = 'breakfast' | 'lunch' | 'afternoon_snack' | 'dinner' | 'late_snack';
 
@@ -67,7 +68,7 @@ export const recipeDetail = (r: RecipeRecord) => ({
   ...(r.prepMinutes ? { prepMinutes: r.prepMinutes } : {}),
   allergens: [...r.allergens],
   notForDiets: [...r.notForDiets],
-  createdBy: r.createdBy,
+  createdBy: authorOf(r.createdBy),
 });
 
 export const recipeItem = (r: RecipeRecord) => ({

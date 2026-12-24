@@ -106,6 +106,20 @@ export const cleanText = (value: string, max: number, code: string, label: strin
   return text;
 };
 
+/**
+ * The name of a base item within the limit of a family food (RN-ALI-ALIMENTO-005: 1 to 80 characters). USDA names go past
+ * it ("Beef, chuck, … separable lean only, trimmed to 0" fat, all grades, cooked, braised"): the parts before the last
+ * one go first, so the food and how it was prepared stay.
+ */
+export function copyName(name: string): string {
+  const parts = name.trim().replace(/\s+/g, ' ').split(', ');
+  while (parts.length > 2 && parts.join(', ').length > NAME_MAX) parts.splice(-2, 1);
+  const text = parts.join(', ');
+  if (text.length <= NAME_MAX) return text;
+  // Cut at a word, and never inside parentheses left open.
+  return text.slice(0, NAME_MAX + 1).replace(/\s+\S*$/, '').replace(/\s*\([^)]*$/, '').replace(/[\s,;]+$/, '');
+}
+
 /** RN-ALI-ALIMENTO-005: the three macros are required and add up to at most 100 g per 100 g (or mL). */
 export function checkPer100(values: Macros): Macros {
   const out = { kcal: round1(values.kcal), proteinG: round1(values.proteinG), carbsG: round1(values.carbsG), fatG: round1(values.fatG) };
@@ -254,6 +268,8 @@ export function copyBaseFood(input: {
   readonly foodId: string;
   readonly familyId: string;
   readonly defaultMeasure?: MeasureInput | undefined;
+  /** Language of the copy's name (DEC-347). */
+  readonly locale?: Locale | undefined;
   readonly createdBy: string;
   readonly now: Date;
   readonly nextId: () => string;
@@ -271,7 +287,7 @@ export function copyBaseFood(input: {
   return {
     foodId: input.foodId,
     familyId: input.familyId,
-    name: base.name,
+    name: copyName(nameIn(base, input.locale)),
     brand: base.brand,
     barcode: base.barcode,
     state: base.state,
