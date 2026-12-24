@@ -72,7 +72,7 @@ export function TimelineTable(props: TimelineProps) {
   const { type, choose, events, below } = useEvents(props);
   const now = new Date();
   return (
-    <div className="admin-timeline">
+    <div className="admin-timeline admin-timeline--table">
       <div className="admin-row" role="group" aria-label={t.ops.filters}>
         {OPTIONS.map(([option, text]) => (
           <Chip key={option} selected={option === type} onClick={() => choose(option)}>

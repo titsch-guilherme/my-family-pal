@@ -13,6 +13,8 @@
 .admin-facts dd { margin: 0; overflow-wrap: anywhere; }
 .admin-reason { display: flex; flex-direction: column; gap: var(--mfp-space-4); }
 .admin-timeline { display: flex; flex-direction: column; align-items: flex-start; gap: var(--mfp-space-3); }
+.mfp-card > .admin-timeline { margin-top: var(--mfp-space-3); }
+.admin-timeline--table { gap: var(--mfp-space-5); }
 .admin-timeline > * { max-width: 100%; margin-block: 0; }
 .admin-timeline > .mfp-field, .admin-timeline > .mfp-data-table__wrap { width: 100%; }
 .admin-timeline__list { display: flex; flex-direction: column; gap: var(--mfp-space-2); padding-left: 18px; }
