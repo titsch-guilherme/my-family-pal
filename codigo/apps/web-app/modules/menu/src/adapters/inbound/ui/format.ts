@@ -2,9 +2,9 @@
 // macro bar and the service's warning codes (DEC-104).
 
 import type { Macro } from '@mfp/ui';
-import { uiLocale } from '@mfp/web-navigation';
-import { addDays, daysBetween, type Macros, type Meal, type MenuWarning, type Member } from '../../../domain/menu.ts';
-import { ALLERGENS, DIETS, RESTRICTIONS } from '../../../domain/reference-names.generated.ts';
+import { effectiveUnits, getMemberPreferences, shownFood, uiLocale } from '@mfp/web-navigation';
+import { addDays, daysBetween, type FoodServing, type Macros, type Meal, type MenuWarning, type Member } from '../../../domain/menu.ts';
+import { ALLERGENS, DIETS, MEASURE_KINDS, RESTRICTIONS, UNIVERSAL_MEASURES } from '../../../domain/reference-names.generated.ts';
 import { t } from './texts.ts';
 
 const lang = () => uiLocale();
@@ -55,6 +55,19 @@ export function relativeDay(date: string, today: string): string | null {
 export const servingText = (servings: number) => num(servings);
 // The language decides where the plural starts: 2 in pt-BR ("1,5 porção"; DIV-215), anything but 1 in en-US.
 export const servingUnit = (servings: number) => (new Intl.PluralRules(uiLocale()).select(servings) === 'one' ? t.nutrition.serving : t.nutrition.servings);
+
+/** One serving of a food of the menu: "1 xícara", "2 fatias", or "100 g" ("3,5 oz") in the units of the preferences. */
+export function foodPortion({ quantity, measureName }: FoodServing): string {
+  const base = measureName === 'gram' ? 'g' : measureName === 'milliliter' ? 'mL' : null;
+  if (base) {
+    const { food } = effectiveUnits(getMemberPreferences().preferences.units?.value ?? null, lang());
+    const unit = food === 'us' ? (base === 'mL' ? t.nutrition.unitFlOz : t.nutrition.unitOz) : base;
+    return `${num(shownFood(quantity, food, base), food === 'us' ? 1 : 2)} ${unit}`;
+  }
+  // A measure of the food has its own name; a kind or a universal one comes as an id, in the language of the app.
+  const known = [...MEASURE_KINDS, ...UNIVERSAL_MEASURES].some((m) => m.id === measureName);
+  return `${num(quantity)} ${known ? nameIn([...MEASURE_KINDS, ...UNIVERSAL_MEASURES], measureName).toLocaleLowerCase(lang()) : measureName}`;
+}
 
 /** The bar of the meal card: share of the calories of protein, carbs and fat (as the prototype's aria-label). */
 export function macroShares(m: Macros): { readonly macros: Macro[]; readonly label: string } {
