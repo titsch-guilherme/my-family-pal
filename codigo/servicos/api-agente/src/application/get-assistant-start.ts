@@ -1,5 +1,6 @@
 import { ForbiddenError } from '@mfp/service-kit/errors';
 import { acceptsSuggestions, type Availability } from '../domain/availability.ts';
+import { maySendPhotos } from '../domain/photo.ts';
 import { suggestionsFor, type SuggestionId } from '../domain/suggestions.ts';
 import type { AvailabilityReader } from '../ports/availability-reader.ts';
 import type { Caller } from '../ports/caller.ts';
@@ -17,6 +18,8 @@ export interface AssistantStart {
 export interface GetAssistantStartDeps {
   readonly members: MemberContextReader;
   readonly availability: AvailabilityReader;
+  /** Whether this environment has where to put a photo. */
+  readonly hasPhotos: boolean;
 }
 
 const dates = (availability: Availability): Pick<AssistantStart, 'limitResetsOn' | 'pausedUntil'> => {
@@ -27,7 +30,7 @@ const dates = (availability: Availability): Pick<AssistantStart, 'limitResetsOn'
 
 /** QRY-GetAssistantStart (RF-IA-CONVERSA-001, RF-IA-CONVERSA-006): needs a valid session and a family. */
 export const getAssistantStartHandler =
-  ({ members, availability }: GetAssistantStartDeps) =>
+  ({ members, availability, hasPhotos }: GetAssistantStartDeps) =>
   async (caller: Caller): Promise<AssistantStart> => {
     const member = await members.read(caller);
     if (!member) throw new ForbiddenError('The assistant needs a family.', 'not-a-family-member');
@@ -37,7 +40,6 @@ export const getAssistantStartHandler =
       ...dates(current),
       actingAs: { memberId: member.memberId, displayName: member.displayName },
       suggestions: acceptsSuggestions(current) ? suggestionsFor(member.role) : [],
-      // No photo upload yet (CMD-CreateAttachmentUpload).
-      photoInput: false,
+      photoInput: hasPhotos && maySendPhotos(member.role),
     };
   };
