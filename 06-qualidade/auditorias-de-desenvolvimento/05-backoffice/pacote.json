@@ -578,7 +578,7 @@
     "TEXTO:opsUser.unblockTitle": "760758938ee7cb4f",
     "TEXTO:opsUser.unblockedDone": "95da7d5ccab76ecd",
     "TEXTO:opsUser.who": "f4db6382af0e9d10",
-    "DADOS": "72bb88683b5cea5b",
+    "DADOS": "4505af71876b9e4d",
     "ROTEIRO": "f89f1bb766887a7f",
     "TEXTO:ops.checkingSession": "d9724679517030de",
     "TEXTO:ops.finishingSignIn": "23201bdc45c4b663",
@@ -2949,6 +2949,15 @@
       "sha": "09b8ac1604",
       "de": "c314d2037f932e42",
       "para": "34164251c83486b8"
+    },
+    {
+      "item": "DADOS",
+      "classe": "mecanica",
+      "ref": "DIV-1403",
+      "em": "2026-12-24T20:52:06",
+      "sha": "b3a91f5ca",
+      "de": "72bb88683b5cea5b",
+      "para": "4505af71876b9e4d"
     }
   ]
 }
