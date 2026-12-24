@@ -1,5 +1,6 @@
 ---
 status: ativo
+resumo: "Rodada r19 do 02 (feedbacks da alimentação, parte 2)"
 ---
 # 2026-12-19: Rodada r19 do 02 (primeira rodada de feedbacks, parte 2)
 

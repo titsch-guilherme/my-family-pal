@@ -1,5 +1,6 @@
 ---
 status: ativo
+resumo: "Itens da alimentação (módulo 02): alimento composto no serviço e no web (`RF-ALI-ALIMENTO-018`); depois alimentos do dia a dia, carga das receitas e receitas do app"
 ---
 # 2026-12-24: itens da alimentação que vieram da lista de compras
 
@@ -9,3 +10,5 @@ status: ativo
 - PR dos alimentos do dia a dia: `CMD-SetDailyFood`, `EVT-DailyFoodSet` e `dailyFoods` no `QRY-GetMemberMacroTargets`. O registro novo é `dailyfoods`, um por membro. O cardápio desconta em `domain/menu.ts` (`leftForMenu`, `coverageOf`) e lê a lista em `loadMembers`. No web, `DailyFoodsPage` e o `FoodPicker`, que saiu do formulário do composto. Traz também o C04 do composto e apaga o adiamento (DEC-1671).
 - A planilha das receitas já está nos arquivos do projeto e fica fora do repositório (DEC-521).
 - Pendente: revisão depois do PR 315 (mexe nos mesmos arquivos do serviço), jornada E2E do web depois do deploy em dev. A rodada r23 (telas `MetaNutricional` e `Alimentos` e o catálogo de textos) foi aprovada pelo Guilherme na thread em 2026-12-24 18:33 UTC ("r23 aprovado").
+- Ao trazer a main com o PR 315, `CMD-CreateCompositeFood` e `CMD-UpdateCompositeFood` ganharam `locale`: os ingredientes do catálogo base guardam o nome no idioma do app, como nas receitas (DEC-347).
+- No PR dos alimentos do dia a dia, `QRY-GetMemberMacroTargets` também ganhou `locale` (opcional): o alimento do catálogo base sai com o nome no idioma do app (DEC-347).

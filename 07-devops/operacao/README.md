@@ -16,7 +16,7 @@ Esqueleto de como o sistema é operado em produção. O **detalhamento de observ
 - Alertas e SLOs sugeridos: [`alertas-e-slos.md`](../../03-arquitetura/01-sistema/08-observabilidade-e-feature-toggles/alertas-e-slos.md).
 - Canal de alerta: SNS → e-mail/chat (definir destinatários).
 - Painéis: 3 dashboards por ambiente ([ADR-0011](../../03-arquitetura/01-sistema/02-decisoes-adr/0011-metricas-alertas-e-dashboards.md)).
-- Custo: AWS Budgets por conta de workload (`dev` US$ 20/mês, `prod` US$ 50/mês — PQ-068), criados na conta pagadora `mfp-management`, com alertas em 50%, 80% e 100% do real e 100% do previsto (RNF-CUSTOS-003/009); Cost Anomaly Detection (RNF-CUSTOS-004); dashboard de custos (1.1).
+- Custo: AWS Budgets por conta de workload (`dev` US$ 40/mês, `prod` US$ 50/mês — PQ-068), criados na conta pagadora `mfp-management`, com alertas em 50%, 80% e 100% do real e 100% do previsto (RNF-CUSTOS-003/009); Cost Anomaly Detection (RNF-CUSTOS-004); dashboard de custos (1.1).
 
 ### 1.1 Dashboard de custos
 
@@ -50,7 +50,7 @@ Um "app de infra" separado não é criado agora (motivos no mesmo documento, §4
 | Alarme de orçamento/anomalia de custo | Gasto inesperado (consultar o dashboard de custos, 1.1; LLM acima do teto por família aciona a degradação de RNF-CUSTOS-006) |
 | Incluir/remover testador do `dev` | Mudança na allowlist de e-mails (parâmetro SSM `/mfp/dev/auth/allowed-emails`; PQ-073) |
 | Reprocessar mensagens de DLQ | Falha de consumidor de eventos |
-| Reenviar eventos do arquivo do barramento a um assinante novo (`pnpm --filter @mfp/infra replay-to-subscriber`, DEC-190) | Serviço que passou a ouvir eventos de outro depois que eles aconteceram (ex.: `servico-saude` sem a família, `not-a-family-member`) |
+| Reenviar eventos do arquivo do barramento a um assinante novo (`pnpm --filter @mfp/infra replay-to-subscriber`, DEC-190) | Serviço que passou a ouvir eventos de outro depois que eles aconteceram (ex.: `servico-saude` sem a família, `not-a-family-member`); passo a passo em 3.5 |
 | Recriar o pipe do outbox (`mfp-<env>-<serviço>-outbox`): os pipes começam em `LATEST`, então um registro gravado no Stream entre a remoção do pipe antigo e a criação do novo nunca chega ao barramento, e por isso também não está no arquivo dele (TRV-007). Antes de uma mudança que substitui o pipe, anote a hora; depois, ache na tabela `-write` os itens `Event` do outbox gravados nessa janela e publique cada CloudEvent no barramento do ambiente (mesmo `source` e `detail-type` que o pipe usa). Os consumidores são idempotentes por estado. `TRIM_HORIZON` não foi adotado porque um pipe novo reenviaria 24 h de eventos | Mudança que substitui o pipe, ou pipe recriado após falha |
 | Renovação/erro de certificado ou DNS | Falha na borda |
 
@@ -100,6 +100,21 @@ O que são e por que existem: [`ci-cd` §5.2](../ci-cd/README.md#52-runners-pró
 
 Job parado com a variável ligada: ver o log `/aws/lambda/mfp-dev-ci-runner-launcher`. `401` é token vencido. O que acontece dentro da máquina aparece na saída do console da instância, no EC2.
 
+### 3.5 Primeiro deploy do serviço de tarefas e calendário numa conta
+
+O `servico-tarefas-e-calendario` autoriza pela própria cópia da família, alimentada só pelos eventos `mfp.family.*` que ouvir depois do primeiro deploy. Quem já tinha família recebe 403 `not-a-family-member` até o reenvio.
+
+1. Espere o deploy do ambiente terminar: a regra `mfp-<env>-tarefas-e-calendario-projector-family` precisa existir.
+2. Em `codigo/infra`, com o perfil do ambiente, confira com `--dry-run` e depois reenvie:
+
+   ```
+   node scripts/replay-to-subscriber.ts --profile mfp-dev --env dev --rule mfp-dev-tarefas-e-calendario-projector-family
+   ```
+
+3. Confira que `GetTaskBoard` responde 200 para um membro de uma família antiga. Repetir o reenvio é seguro: o projetor ignora evento mais velho do que o que já tem.
+
+**Prazo em `prod`:** o arquivo do barramento guarda 30 dias. Os eventos de 2026-12-13 começam a sair por volta de 2027-01-12, então o primeiro deploy deste serviço em `prod` precisa acontecer antes. Depois disso, seria preciso uma carga própria a partir do serviço de identidade.
+
 ## 4. Backups e recuperação
 
 - DynamoDB: PITR nas tabelas de `prod` (35 dias); backups sob demanda antes de migrações.
@@ -112,7 +127,7 @@ Job parado com a variável ligada: ver o log `/aws/lambda/mfp-dev-ci-runner-laun
 | Rotina | Frequência |
 |---|---|
 | Revisar alarmes disparados e o dashboard de custos (por conta, componente e LLM por família) | Semanal |
-| Revisão de custos contra o orçamento (`dev` US$ 20, `prod` US$ 50) e da lista de custos fixos aceitos (RNF-CUSTOS-010) | Mensal |
+| Revisão de custos contra o orçamento (`dev` US$ 40, `prod` US$ 50) e da lista de custos fixos aceitos (RNF-CUSTOS-010) | Mensal |
 | Revisar drift e achados do GuardDuty/Security Hub | Semanal |
 | Revisar feature flags vencidas | Mensal |
 | Atualizar dependências e CDK | Mensal |

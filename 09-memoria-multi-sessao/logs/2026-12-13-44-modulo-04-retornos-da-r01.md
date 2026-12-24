@@ -6,6 +6,7 @@ data: 2026-12-13
 executado_por: agente (Claude Code, Mac do responsável, worktree peaceful-blackwell-b4e547)
 pedido: thread "Escrever o módulo do assistente", retorno da rodada r01 ([prompt](../../98-prompt/2026-12-13-008-modulo-04-assistente.md#retorno-da-rodada-r01-2026-12-13))
 atualizado: 2026-12-13
+resumo: "Módulo 04, retornos da r01: modo de acompanhamento do treino (ADR-0065, `RF-IA-TREINO-001` a `-008`, WorkoutCoach), cartões de visualização (ViewCard, 6 variantes), foto e ditado por voz (ADR-0064), limite de tentativas do agente (ADR-0063), e **qualidade do modelo por telemetria no lugar da avaliação automatizada** (ADR-0053 reescrito, 16 sinais, `BKL-036`). 50 RFs, protótipo com 94 estados; `DEC-088` a `DEC-094`; rodadas r02 e r03 registradas e as três propagadas: **módulo 04 aprovado**"
 ---
 
 # Iteração 44 — Módulo 04 (assistente): retornos da rodada r01

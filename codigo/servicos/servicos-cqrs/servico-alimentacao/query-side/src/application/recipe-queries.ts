@@ -2,7 +2,7 @@
 // included (RN-ALI-RECEITA-001; RF-ALI-RECEITA-002 C02): the screens hide the actions, the service does not filter.
 
 import type { Actor } from '@mfp/service-kit';
-import { memberOf } from '../domain/access.ts';
+import { memberOf, type ReadPolicy } from '../domain/access.ts';
 import { DomainError, NotFoundError } from '@mfp/service-kit/errors';
 import { searchText } from '../domain/food-view.ts';
 import { byRecipeName, recipeDetail, recipeItem, recipeMatches, type Meal, type RecipeRecord } from '../domain/recipe-view.ts';
@@ -31,11 +31,11 @@ export interface RecipeQuery {
   readonly timeZone?: string | undefined;
 }
 
-export function createRecipeQueries(views: RecordMirror & Pick<DirectoryStore, 'getDirectory'>, clock: Clock = { now: () => new Date() }) {
+export function createRecipeQueries(views: RecordMirror & Pick<DirectoryStore, 'getDirectory'>, clock: Clock = { now: () => new Date() }, mayRead: ReadPolicy = memberOf) {
   return {
     /** QRY-SearchRecipes (RF-ALI-RECEITA-001; RN-ALI-RECEITA-008): ordered by name; no text lists them all. */
     searchRecipes: async (q: SearchRecipesQuery) => {
-      await memberOf(views, q.actor, q.familyId);
+      await mayRead(views, q.actor, q.familyId);
       const needle = q.text === undefined ? '' : searchText(q.text);
       const all = (await views.listRecords<RecipeRecord>(q.familyId, 'recipe', '')).filter((r) => recipeMatches(r, needle, q.meal)).sort(byRecipeName);
       const search = `${needle}|${q.meal ?? ''}`;
@@ -53,7 +53,7 @@ export function createRecipeQueries(views: RecordMirror & Pick<DirectoryStore, '
 
     /** QRY-GetRecipe (RF-ALI-RECEITA-002, -006, -009). */
     getRecipe: async (q: RecipeQuery) => {
-      await memberOf(views, q.actor, q.familyId);
+      await mayRead(views, q.actor, q.familyId);
       const recipe = await views.getRecord<RecipeRecord>(q.familyId, 'recipe', q.recipeId);
       if (!recipe) throw new NotFoundError('Recipe not found.', 'recipe-not-found');
       // RF-ALI-RECEITA-004 C02 and -005 C02: the weeks not over yet whose menu uses the recipe (Sunday on or after the

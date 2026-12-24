@@ -6,7 +6,7 @@ import { event, type DomainEvent } from '../domain/events.ts';
 import type { FamilyFood } from '../domain/food.ts';
 import { recomputeRecipe, usesFood, type IngredientFood, type Recipe } from '../domain/recipe.ts';
 import { ConcurrentUpdateError, type Put, type StoredRecord } from '../ports/write-store.ts';
-import { listRecipes, loadFoods, putRecipe, recipeEvent, type RecipeDeps } from './recipe-commands.ts';
+import { listRecipes, loadFoods, namesOf, putRecipe, recipeEvent, type RecipeDeps } from './recipe-commands.ts';
 import type { FollowUpPlan } from './run.ts';
 
 export const putFood = (food: FamilyFood, expectedVersion: number): Put => ({
@@ -28,7 +28,7 @@ async function recompute(deps: RecipeDeps, food: FamilyFood, made: ReadonlyArray
   const known = new Map<string, IngredientFood>([[food.foodId, food]]);
   const puts: Put[] = [];
   const events: DomainEvent[] = [];
-  const foodsOf = (ingredients: Recipe['ingredients']) => loadFoods(deps, food.familyId, ingredients, new Set(ingredients.map((i) => i.foodId)), known);
+  const foodsOf = (ingredients: Recipe['ingredients']) => loadFoods(deps, food.familyId, ingredients, namesOf(ingredients), { known });
   for (const { kind, stored } of made) {
     if (kind === 'recipe') {
       const recipe = recomputeRecipe(stored.data, await foodsOf(stored.data.ingredients), deps.clock.now());
