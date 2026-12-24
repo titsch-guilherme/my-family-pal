@@ -40065,6 +40065,174 @@
       "origem": "playwright"
     },
     {
+      "arquivo": "web-receitas-do-app-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Receitas",
+      "estado": "catalogoBase",
+      "rfs": [
+        "RF-ALI-RECEITA-010"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Receitas do app, para adicionar à família",
+      "roteiro": "receitas-do-app",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 19304)",
+      "sha": "221421785",
+      "capturado_em": "2026-12-24T18:55:23",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-receitas-do-app-detalhe-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Receitas",
+      "estado": "detalheBase",
+      "rfs": [
+        "RF-ALI-RECEITA-010"
+      ],
+      "criterios": [
+        "C02"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Receita do app: ingredientes e valores, só leitura",
+      "roteiro": "receitas-do-app-detalhe",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 19304)",
+      "sha": "221421785",
+      "capturado_em": "2026-12-24T18:55:36",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-receitas-do-app-detalhe-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Receitas",
+      "estado": "detalheBase",
+      "rfs": [
+        "RF-ALI-RECEITA-010"
+      ],
+      "criterios": [
+        "C02"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Receita do app: ingredientes e valores, só leitura",
+      "roteiro": "receitas-do-app-detalhe",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 19304)",
+      "sha": "221421785",
+      "capturado_em": "2026-12-24T18:55:43",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-receitas-do-app-detalhe-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Receitas",
+      "estado": "detalheBase",
+      "rfs": [
+        "RF-ALI-RECEITA-010"
+      ],
+      "criterios": [
+        "C02"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Receita do app: ingredientes e valores, só leitura",
+      "roteiro": "receitas-do-app-detalhe",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 19304)",
+      "sha": "221421785",
+      "capturado_em": "2026-12-24T18:55:46",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-receitas-do-app-detalhe-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Receitas",
+      "estado": "detalheBase",
+      "rfs": [
+        "RF-ALI-RECEITA-010"
+      ],
+      "criterios": [
+        "C02"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Receita do app: ingredientes e valores, só leitura",
+      "roteiro": "receitas-do-app-detalhe",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 19304)",
+      "sha": "221421785",
+      "capturado_em": "2026-12-24T18:55:40",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-receitas-do-app-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Receitas",
+      "estado": "catalogoBase",
+      "rfs": [
+        "RF-ALI-RECEITA-010"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Receitas do app, para adicionar à família",
+      "roteiro": "receitas-do-app",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 19304)",
+      "sha": "221421785",
+      "capturado_em": "2026-12-24T18:55:30",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-receitas-do-app-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Receitas",
+      "estado": "catalogoBase",
+      "rfs": [
+        "RF-ALI-RECEITA-010"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Receitas do app, para adicionar à família",
+      "roteiro": "receitas-do-app",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 19304)",
+      "sha": "221421785",
+      "capturado_em": "2026-12-24T18:55:33",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-receitas-do-app-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Receitas",
+      "estado": "catalogoBase",
+      "rfs": [
+        "RF-ALI-RECEITA-010"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Receitas do app, para adicionar à família",
+      "roteiro": "receitas-do-app",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 19304)",
+      "sha": "221421785",
+      "capturado_em": "2026-12-24T18:55:26",
+      "origem": "playwright"
+    },
+    {
       "arquivo": "web-receitas-editar-compact.png",
       "tipo": "imagem",
       "plataforma": "web",
@@ -40512,9 +40680,9 @@
       "tema": "claro",
       "descricao": "Sem receitas",
       "roteiro": "receitas-vazio",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3800: servidor desta worktree (pid 5117)",
-      "sha": "122f080c4",
-      "capturado_em": "2026-12-20T08:40:16",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 19304)",
+      "sha": "221421785",
+      "capturado_em": "2026-12-24T18:55:10",
       "origem": "playwright"
     },
     {
@@ -40533,9 +40701,9 @@
       "tema": "claro",
       "descricao": "Sem receitas",
       "roteiro": "receitas-vazio",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3800: servidor desta worktree (pid 5117)",
-      "sha": "122f080c4",
-      "capturado_em": "2026-12-20T08:40:21",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 19304)",
+      "sha": "221421785",
+      "capturado_em": "2026-12-24T18:55:16",
       "origem": "playwright"
     },
     {
@@ -40554,9 +40722,9 @@
       "tema": "claro",
       "descricao": "Sem receitas",
       "roteiro": "receitas-vazio",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3800: servidor desta worktree (pid 5117)",
-      "sha": "122f080c4",
-      "capturado_em": "2026-12-20T08:40:23",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 19304)",
+      "sha": "221421785",
+      "capturado_em": "2026-12-24T18:55:19",
       "origem": "playwright"
     },
     {
@@ -40575,9 +40743,9 @@
       "tema": "claro",
       "descricao": "Sem receitas",
       "roteiro": "receitas-vazio",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3800: servidor desta worktree (pid 5117)",
-      "sha": "122f080c4",
-      "capturado_em": "2026-12-20T08:40:19",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 19304)",
+      "sha": "221421785",
+      "capturado_em": "2026-12-24T18:55:13",
       "origem": "playwright"
     },
     {
