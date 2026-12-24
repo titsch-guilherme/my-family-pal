@@ -1,6 +1,6 @@
 {
   "modulo": "01-identidade-e-familia",
-  "atualizado": "2026-12-23T23:18:19",
+  "atualizado": "2026-12-23T21:43:30",
   "itens": {
     "MOD:01-identidade-e-familia": {
       "tipo": "MOD",
@@ -8108,6 +8108,12 @@
         "em": "2026-12-19T08:04:19",
         "confirmado_por": "Guilherme, thread do módulo 03 (cmsg_01BhvHafZXCXoX3zaoHyXggyTCqTUxiLovH7z5zy1xSSN1), 2026-12-19 12:25 UTC: Sim, aprovado, pode alterar"
       }
+    },
+    {
+      "rodada": "2026-12-23-r31",
+      "gerada_em": "2026-12-23T21:43:13",
+      "itens": 242,
+      "registrada_em": null
     }
   ],
   "auditorias": [

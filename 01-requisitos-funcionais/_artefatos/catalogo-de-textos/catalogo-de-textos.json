@@ -323,7 +323,8 @@
       ],
       "telas": [
         "inicio/Inicio",
-        "inicio/InicioPainel"
+        "inicio/InicioPainel",
+        "identidade-e-familia/InicioDependente"
       ]
     },
     "menu": {
@@ -1935,7 +1936,8 @@
       "destinos": [
         "android:family",
         "ios:family",
-        "web:family"
+        "web:family",
+        "web:home"
       ]
     },
     "create.title": {
@@ -7414,7 +7416,8 @@
       "destinos": [
         "android:foods",
         "ios:foods",
-        "web:foods"
+        "web:foods",
+        "web:home"
       ]
     },
     "targets.emptyBody": {
@@ -9550,7 +9553,8 @@
       "destinos": [
         "android:foods",
         "ios:foods",
-        "web:foods"
+        "web:foods",
+        "web:home"
       ],
       "nota": "RF-ALI-MACRO-003 C01: data e autor da última alteração (DEC-102)."
     },
@@ -13652,6 +13656,84 @@
         "web:home"
       ]
     },
+    "home.ownTargets": {
+      "en-US": "My targets for today",
+      "pt-BR": "Minhas metas de hoje",
+      "destinos": [
+        "web:home"
+      ],
+      "nota": "Início do dependente com conta vinculada (RF-IDF-MEMBRO-005, tela InicioDependente)."
+    },
+    "home.ownTargetsAdjust": {
+      "en-US": "Adjust targets",
+      "pt-BR": "Ajustar metas",
+      "destinos": [
+        "web:home"
+      ],
+      "nota": "Início do dependente com conta vinculada (RF-IDF-MEMBRO-005, tela InicioDependente)."
+    },
+    "home.ownTargetsSet": {
+      "en-US": "Set targets",
+      "pt-BR": "Definir metas",
+      "destinos": [
+        "web:home"
+      ],
+      "nota": "Início do dependente com conta vinculada (RF-IDF-MEMBRO-005, tela InicioDependente)."
+    },
+    "home.ownTargetsLoadError": {
+      "en-US": "Couldn't load the targets",
+      "pt-BR": "Não foi possível carregar as metas",
+      "destinos": [
+        "web:home"
+      ],
+      "nota": "Início do dependente com conta vinculada (RF-IDF-MEMBRO-005, tela InicioDependente)."
+    },
+    "home.menuTodayLoadError": {
+      "en-US": "Couldn't load the menu",
+      "pt-BR": "Não foi possível carregar o cardápio",
+      "destinos": [
+        "web:home"
+      ],
+      "nota": "Início do dependente com conta vinculada (RF-IDF-MEMBRO-005, tela InicioDependente)."
+    },
+    "home.ownGoals": {
+      "en-US": "My goals and workouts",
+      "pt-BR": "Meus objetivos e treinos",
+      "destinos": [
+        "web:home"
+      ],
+      "nota": "Início do dependente com conta vinculada (RF-IDF-MEMBRO-005, tela InicioDependente)."
+    },
+    "home.ownGoal": {
+      "en-US": "Goal: {title}",
+      "pt-BR": "Objetivo: {title}",
+      "parametros": [
+        "title"
+      ],
+      "destinos": [
+        "web:home"
+      ],
+      "nota": "Início do dependente com conta vinculada (RF-IDF-MEMBRO-005, tela InicioDependente)."
+    },
+    "home.ownPlan": {
+      "en-US": "Workouts: {plan}",
+      "pt-BR": "Treinos: {plan}",
+      "parametros": [
+        "plan"
+      ],
+      "destinos": [
+        "web:home"
+      ],
+      "nota": "Início do dependente com conta vinculada (RF-IDF-MEMBRO-005, tela InicioDependente)."
+    },
+    "home.ownCanAdjust": {
+      "en-US": "You can adjust it",
+      "pt-BR": "Você pode ajustar",
+      "destinos": [
+        "web:home"
+      ],
+      "nota": "Início do dependente com conta vinculada (RF-IDF-MEMBRO-005, tela InicioDependente)."
+    },
     "navigation.homeShortcutsTitle": {
       "en-US": "Shortcuts on Home",
       "pt-BR": "Atalhos no Início",
@@ -16666,7 +16748,8 @@
         "ios:workouts",
         "web:workouts",
         "android:home",
-        "ios:home"
+        "ios:home",
+        "web:home"
       ],
       "nota": "Plano por dia da semana (RF-SAU-TREINO-006). when: ex. workouts.tomorrowAt."
     },

@@ -174,10 +174,10 @@ Cenário: Dependente não altera dados de outros membros
 
 | Caso de teste | Unitário | Mockado | Screenshot | E2E |
 |---|---|---|---|---|
-| C01 O que o dependente vê | agente, id-fam, ios | — | — | and, ios |
-| C02 O que o dependente faz | agente, id-fam | and | — | and, ios |
-| C03 Responsável e dependente alteram o mesmo dado | agente, id-fam | — | — | and, ios |
-| C04 Dependente não altera dados de outros membros | agente, id-fam | — | — | and, ios |
+| C01 O que o dependente vê | agente, id-fam, ios | web | web | and, ios, web |
+| C02 O que o dependente faz | agente, id-fam | and, web | — | and, ios, web |
+| C03 Responsável e dependente alteram o mesmo dado | agente, id-fam | — | — | and, ios, web |
+| C04 Dependente não altera dados de outros membros | agente, id-fam | web | — | and, ios, web |
 
 ### RF-IDF-MEMBRO-006 — Desvincular conta Google do dependente (decidido em 2026-12-08, PQ-027)
 
