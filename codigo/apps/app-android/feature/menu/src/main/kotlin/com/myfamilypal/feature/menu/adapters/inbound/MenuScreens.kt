@@ -49,6 +49,7 @@ import com.myfamilypal.core.designsystem.components.MfpModule
 import com.myfamilypal.core.designsystem.components.MfpProgressBar
 import com.myfamilypal.core.designsystem.components.MfpSheet
 import com.myfamilypal.core.designsystem.components.MfpTone
+import com.myfamilypal.core.designsystem.components.mfpSwipePages
 import com.myfamilypal.core.designsystem.theme.MfpTheme
 import com.myfamilypal.core.navigation.MfpRoute
 import com.myfamilypal.feature.menu.R
@@ -94,7 +95,9 @@ private fun WeekScreen(s: MenuWeekViewModel.State, vm: MenuWeekViewModel, snackb
         null
     }
 
-    MenuFrame(stringResource(R.string.nav_menu_section), snackbar, back = false, actions = more) {
+    // RF-ALI-CARDAPIO-008 C03: swiping changes the week, as the arrows (DEC-526).
+    val swipe = Modifier.mfpSwipePages(onPrevious = { vm.goWeek(s.weekStart.minusWeeks(1)) }, onNext = { vm.goWeek(s.weekStart.plusWeeks(1)) })
+    MenuFrame(stringResource(R.string.nav_menu_section), snackbar, back = false, actions = more, modifier = swipe) {
         SectionNav()
         WeekHeader(s, menu, vm)
         val generating = s.generating

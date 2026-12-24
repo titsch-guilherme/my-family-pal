@@ -52,6 +52,7 @@ import com.myfamilypal.core.designsystem.components.MfpMealLogItem
 import com.myfamilypal.core.designsystem.components.MfpMealStatus
 import com.myfamilypal.core.designsystem.components.MfpSheet
 import com.myfamilypal.core.designsystem.components.MfpTone
+import com.myfamilypal.core.designsystem.components.mfpSwipePages
 import com.myfamilypal.core.designsystem.theme.MfpTheme
 import com.myfamilypal.core.navigation.LocalMfpNavigator
 import com.myfamilypal.core.navigation.MfpRoute
@@ -136,6 +137,12 @@ internal fun DiaryScreen(
     FoodsFrame(
         title = stringResource(R.string.nav_diary),
         snackbar = snackbar,
+        // RF-ALI-DIARIO-002 C06: swiping changes the day, as the arrows (DEC-526).
+        modifier = Modifier.mfpSwipePages(
+            onPrevious = { day?.let { actions.go(it.date.minusDays(1), null) } },
+            onNext = { day?.let { actions.go(it.date.plusDays(1), null) } },
+            enabled = day != null,
+        ),
         back = false,
         large = true,
         actions = { MfpIconButton(FoodIcons.More, stringResource(R.string.nutrition_more_actions), { moreOpen = true }) },

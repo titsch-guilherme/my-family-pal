@@ -90,10 +90,11 @@ internal fun MenuFrame(
     actions: (@Composable () -> Unit)? = null,
     dock: (@Composable () -> Unit)? = null,
     gap: Dp = 16.dp,
+    modifier: Modifier = Modifier,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val navigator = LocalMfpNavigator.current
-    Box(Modifier.fillMaxSize()) {
+    Box(modifier.fillMaxSize()) {
         Scaffold(
             containerColor = MfpTheme.colors.bgApp,
             topBar = {

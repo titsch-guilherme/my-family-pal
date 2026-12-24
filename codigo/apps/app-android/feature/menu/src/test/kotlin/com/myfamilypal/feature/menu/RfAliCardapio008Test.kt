@@ -1,5 +1,9 @@
 package com.myfamilypal.feature.menu
 
+import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.swipeLeft
+import androidx.compose.ui.test.swipeRight
 import kotlin.test.Test
 import kotlin.test.assertFalse
 
@@ -26,5 +30,20 @@ class RfAliCardapio008Test : MenuScreenTest() {
         assertFalse(s.hasLabel("Ajustar ", substring = true))
         assertFalse(s.hasLabel("Mais ações"))
         s.exists("Repetir esta semana")
+    }
+
+    @Test
+    fun `(RF-ALI-CARDAPIO-008) C03 Deslizar para mudar a semana`() {
+        val s = screens()
+        s.week()
+        s.exists("Esta semana")
+        // Right to left: the next week, as the forward arrow (DEC-526).
+        compose.onRoot().performTouchInput { swipeLeft() }
+        s.idle()
+        s.exists("14 a 20 de dezembro")
+        // Left to right: back to the week before.
+        compose.onRoot().performTouchInput { swipeRight() }
+        s.idle()
+        s.exists("Esta semana")
     }
 }
