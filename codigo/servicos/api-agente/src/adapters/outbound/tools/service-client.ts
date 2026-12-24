@@ -81,6 +81,8 @@ export class ServiceClient {
         continue;
       }
       await response?.body?.cancel();
+      // The first one may still be running, or have just ended: this conflict says nothing about it.
+      if (attempt > 0 && response?.status === 409) continue;
       if (response && response.status !== 429 && response.status < 500) return { state: 'refused', status: response.status };
     }
     return { state: 'failed' };

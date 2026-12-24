@@ -35,6 +35,8 @@ import { IdentidadeFamiliaDataStack } from '../lib/services/identidade-familia-d
 import { IdentidadeFamiliaStack } from '../lib/services/identidade-familia-stack.ts';
 import { SaudeDataStack } from '../lib/services/saude-data-stack.ts';
 import { SaudeStack } from '../lib/services/saude-stack.ts';
+import { TarefasECalendarioDataStack } from '../lib/services/tarefas-e-calendario-data-stack.ts';
+import { TarefasECalendarioStack } from '../lib/services/tarefas-e-calendario-stack.ts';
 import { ListaDeEsperaDataStack } from '../lib/services/lista-de-espera-data-stack.ts';
 import { ListaDeEsperaStack } from '../lib/services/lista-de-espera-stack.ts';
 
@@ -186,6 +188,24 @@ stack('svc-alimentacao', 'service', 'servico-alimentacao', 'personal', (id) =>
     api: api.api,
     authorizer: api.authorizer,
     version,
+  }),
+);
+
+// Tasks and calendar service (module 08).
+const plannerData = stack('svc-tarefas-e-calendario-data', 'data', 'servico-tarefas-e-calendario', 'personal', (id) =>
+  new TarefasECalendarioDataStack(app, id, config, data.key, { env }),
+);
+stack('svc-tarefas-e-calendario', 'service', 'servico-tarefas-e-calendario', 'personal', (id) =>
+  new TarefasECalendarioStack(app, id, config, {
+    env,
+    key: data.key,
+    writeTable: plannerData.writeTable,
+    readTable: plannerData.readTable,
+    bus: messaging.bus,
+    api: api.api,
+    authorizer: api.authorizer,
+    version,
+    alarms: observability.alarms,
   }),
 );
 
