@@ -140,5 +140,5 @@ export const makeWorld = async (model: ScriptedModel) => {
     healthCommands.clock.current = new Date(now);
   };
 
-  return { ...chat, wait, identity, family, other, reached, down, lost, refusing, lookups, lastAnswers, onScreen, healthCommands, nutritionCommands };
+  return { ...chat, wait, identity, family, other, reached, down, lost, refusing, lookups, lastAnswers, onScreen, health, healthCommands, nutritionCommands };
 };

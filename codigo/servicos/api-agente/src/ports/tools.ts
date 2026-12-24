@@ -3,6 +3,7 @@ import type { NoticePart } from '../domain/notices.ts';
 import type { ActionDraft, ActionStep, PendingCommand, ProposalDraft } from '../domain/pending-action.ts';
 import type { Locale } from '../domain/message-request.ts';
 import type { ChatRole } from '../domain/suggestions.ts';
+import type { WorkoutContext } from '../domain/workout.ts';
 import type { Caller } from './caller.ts';
 import type { ToolSpec } from './language-model.ts';
 import type { MemberContext } from './member-context.ts';
@@ -12,16 +13,23 @@ import type { MemberContext } from './member-context.ts';
  * `denied` and `rejected` do not change by repeating; `failed` already includes the automatic repetition.
  */
 export type ToolOutcome =
-  /** `shown`: what goes to the conversation and not to the model, such as a button. `notices`: what a command did not do of what was asked. */
-  | { readonly state: 'ok'; readonly result: unknown; readonly shown?: readonly MessagePart[]; readonly notices?: readonly NoticePart[] }
-  /** Changed without confirmation. Whoever records the action gives the card its `actionId`, and its "Desfazer" when there is an `undo`. */
-  | { readonly state: 'done'; readonly card: MessagePart; readonly undo?: PendingCommand; readonly shown?: readonly MessagePart[]; readonly notices?: readonly NoticePart[] }
-  /** Nothing was changed: the action waits for the touch of the person. */
+  /**
+   * `card`: what a command shows after the touch, built by the system from the answer of the service (RN-IA-CONVERSA-006).
+   * `shown`: what goes to the conversation and not to the model, such as a button. `notices`: what a command did not do of
+   * what was asked.
+   */
+  | { readonly state: 'ok'; readonly result: unknown; readonly card?: MessagePart; readonly shown?: readonly MessagePart[]; readonly notices?: readonly NoticePart[] }
+  /**
+   * Changed without confirmation. Whoever records the action gives a result card its `actionId`, and its "Desfazer" when
+   * there is an `undo`. Without a card, `data` is what the model tells the person.
+   */
+  | { readonly state: 'done'; readonly card?: MessagePart; readonly undo?: PendingCommand; readonly data?: unknown; readonly shown?: readonly MessagePart[]; readonly notices?: readonly NoticePart[] }
   | { readonly state: 'to_confirm'; readonly draft: ActionDraft }
   /** Nothing was changed: the person reviews it on a card, and saves it or asks for another. */
   | { readonly state: 'proposed'; readonly proposal: ProposalDraft }
   /** `reason`: why, for the model to explain. */
-  | { readonly state: 'denied' | 'rejected' | 'not_found' | 'failed'; readonly reason?: string };
+  /** `reason`: why, for the model to explain. `notices`: what the app says about it by itself. */
+  | { readonly state: 'denied' | 'rejected' | 'not_found' | 'failed'; readonly reason?: string; readonly notices?: readonly NoticePart[] };
 
 /** What the model never chooses: on whose behalf, in which family and language, and from which conversation. */
 export interface ToolContext {
@@ -32,6 +40,8 @@ export interface ToolContext {
   readonly now: Date;
   /** Local date of the person (YYYY-MM-DD). */
   readonly today: string;
+  /** The workout on the screen of the person, when there is one. */
+  readonly workout?: WorkoutContext;
 }
 
 /** A change about to be made: what it is goes on record first. */

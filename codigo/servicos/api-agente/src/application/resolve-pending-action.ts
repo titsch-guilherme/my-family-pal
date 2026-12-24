@@ -108,6 +108,7 @@ export const resolvePendingActionHandler = ({ members, conversations, commands, 
     const record = recorder({ caller, member, conversationId });
     const entries: ActionEntry[] = [];
     const notices: NoticePart[] = [];
+    const cards: MessagePart[] = [];
     /** One entry for each change that was made. */
     const buttons: Array<readonly MessagePart[]> = [];
     for (const [index, step] of steps.entries()) {
@@ -121,9 +122,10 @@ export const resolvePendingActionHandler = ({ members, conversations, commands, 
         failure = outcome.state;
         break;
       }
+      if (outcome.card) cards.push(outcome.card);
       buttons.push(outcome.shown ?? []);
       notices.push(...(outcome.notices ?? []));
-      created.push(String((outcome.result as { readonly aggregateId?: unknown }).aggregateId));
+      created.push(String((outcome.result as { readonly aggregateId?: unknown } | null)?.aggregateId));
     }
     const made = new Set(created.keys());
     // Without an answer, the command may have been made: taking back the others could break what was saved (a plan
@@ -142,7 +144,7 @@ export const resolvePendingActionHandler = ({ members, conversations, commands, 
     await Promise.all(entries.map((entry, index) => record(actionIdOf(pendingActionId, index), entry)));
     if (!failure) {
       const saved = proposal ? withCard(message, pendingActionId, { state: 'saved', link: linkOf(proposal.link, created) }) : message;
-      await conversations.finishAction(userId, { ...action, state: 'done' }, { ...saved, parts: [...saved.parts, ...toGoOn(action, buttons), ...notices] });
+      await conversations.finishAction(userId, { ...action, state: 'done' }, { ...saved, parts: [...saved.parts, ...cards, ...toGoOn(action, buttons), ...notices] });
       return { state: decidedAs(action, true) };
     }
     if (proposal && made.size > 0) alert('proposal.not_undone', { pending_action_id: pendingActionId, left: made.size });
@@ -152,7 +154,7 @@ export const resolvePendingActionHandler = ({ members, conversations, commands, 
     }
     // Another touch would save it twice.
     const over = proposal ? withCard(message, pendingActionId, { state: 'discarded' }) : message;
-    await conversations.finishAction(userId, { ...action, state: 'failed' }, { ...over, parts: [...over.parts, ...unfinished(action, made, failure, buttons), ...notices] });
+    await conversations.finishAction(userId, { ...action, state: 'failed' }, { ...over, parts: [...over.parts, ...cards, ...unfinished(action, made, failure, buttons), ...notices] });
     return { state: 'failed' };
   };
 
