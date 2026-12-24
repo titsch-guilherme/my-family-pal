@@ -1,6 +1,7 @@
 import { ulid } from '@mfp/service-kit';
 import { createAvailabilityReader } from '../application/availability.ts';
 import { createConversationHandlers } from '../application/conversations.ts';
+import { createAttachmentUploadHandler } from '../application/create-attachment-upload.ts';
 import { getAssistantStartHandler } from '../application/get-assistant-start.ts';
 import type { Handlers } from '../application/handlers.ts';
 import { listMyActionsHandler } from '../application/list-my-actions.ts';
@@ -15,6 +16,7 @@ import type { Authenticator } from '../ports/authenticator.ts';
 import type { AvailabilityReader } from '../ports/availability-reader.ts';
 import type { Clock, ConversationRepository } from '../ports/conversation-repository.ts';
 import type { DependentsReader, MemberContextReader } from '../ports/member-context.ts';
+import type { PhotoStore } from '../ports/photo-store.ts';
 import type { UsageRepository } from '../ports/usage-repository.ts';
 import type { Config } from './config.ts';
 
@@ -37,6 +39,7 @@ export interface Overrides extends Partial<Stores> {
   readonly availability?: AvailabilityReader;
   readonly assistant?: Assistant;
   readonly services?: ServiceClient;
+  readonly photos?: PhotoStore;
   readonly clock?: Clock;
   readonly stopPollMs?: number;
 }
@@ -69,6 +72,12 @@ const bedrockAssistant = async ({ model }: Config, services: ServiceClient): Pro
   return { model: new BedrockLanguageModel(createBedrockClient(), model), prices: model.prices, tools: createToolCatalog(services) };
 };
 
+const s3Photos = async ({ photoBucket }: Config): Promise<PhotoStore | undefined> => {
+  if (!photoBucket) return undefined;
+  const { S3PhotoStore, createS3Client } = await import('../adapters/outbound/s3/s3-photo-store.ts');
+  return new S3PhotoStore(createS3Client(), photoBucket);
+};
+
 /** Composition root of the AWS artifact. `overrides` is for the tests and the local composition (`local.ts`). */
 export const createContainer = async (config: Config, overrides: Overrides = {}): Promise<Container> => {
   const authenticator = overrides.authenticator ?? (await cognitoAuthenticator(config));
@@ -78,6 +87,7 @@ export const createContainer = async (config: Config, overrides: Overrides = {})
       : { ...(await dynamoStores(config)), ...overrides };
   const services = overrides.services ?? new ServiceClient(config.apiBaseUrl);
   const assistant = overrides.assistant ?? (await bedrockAssistant(config, services));
+  const photos = overrides.photos ?? (await s3Photos(config));
   const clock = overrides.clock ?? systemClock;
   const commands = createCommandSender(services);
   const family = new HttpMemberContextReader(services);
@@ -88,7 +98,8 @@ export const createContainer = async (config: Config, overrides: Overrides = {})
     config,
     authenticator,
     handlers: {
-      getAssistantStart: getAssistantStartHandler({ members, availability }),
+      getAssistantStart: getAssistantStartHandler({ members, availability, hasPhotos: photos !== undefined }),
+      createAttachmentUpload: createAttachmentUploadHandler({ members, clock, newId: ulid, photos }),
       conversations: createConversationHandlers({ conversations, clock }),
       listMyActions: listMyActionsHandler({ members, dependents: overrides.dependents ?? family, actions, clock }),
       resolvePendingAction: resolvePendingActionHandler({ members, conversations, clock, actions, commands }),
@@ -105,6 +116,7 @@ export const createContainer = async (config: Config, overrides: Overrides = {})
         quota: config.quota,
         stopPollMs: overrides.stopPollMs ?? STOP_POLL_MS,
         assistant,
+        photos,
       }),
     },
   };

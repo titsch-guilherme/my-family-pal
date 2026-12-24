@@ -19,6 +19,7 @@ import LogWorkoutSet from '@mfp/contracts/health/commands/LogWorkoutSet.v1.json'
 import RecordBodyAssessment from '@mfp/contracts/health/commands/RecordBodyAssessment.v1.json' with { type: 'json' };
 import RecordProgress from '@mfp/contracts/health/commands/RecordProgress.v1.json' with { type: 'json' };
 import RemoveWorkoutFromPlan from '@mfp/contracts/health/commands/RemoveWorkoutFromPlan.v1.json' with { type: 'json' };
+import SetTrainingDefaults from '@mfp/contracts/health/commands/SetTrainingDefaults.v1.json' with { type: 'json' };
 import SetWorkoutPlan from '@mfp/contracts/health/commands/SetWorkoutPlan.v1.json' with { type: 'json' };
 import StartWorkoutSession from '@mfp/contracts/health/commands/StartWorkoutSession.v1.json' with { type: 'json' };
 import UpdateCustomExercise from '@mfp/contracts/health/commands/UpdateCustomExercise.v1.json' with { type: 'json' };
@@ -84,6 +85,7 @@ export const registerCommandRoutes = (app: ServiceApp, handlers: CommandHandlers
     ['RecordBodyAssessment', RecordBodyAssessment, handlers.recordBodyAssessment],
     ['DeleteBodyAssessment', DeleteBodyAssessment, handlers.deleteBodyAssessment],
     ['UpdateHealthProfile', UpdateHealthProfile, handlers.updateHealthProfile],
+    ['SetTrainingDefaults', SetTrainingDefaults, handlers.setTrainingDefaults],
   ];
   for (const [name, contract, handle] of routes) {
     registerCommand<never, unknown>(app, {
