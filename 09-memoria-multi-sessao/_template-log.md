@@ -3,6 +3,7 @@ id: MEM-LOG-AAAA-MM-DD-NN
 iteracao: NN
 status: ativo            # ativo | consolidado | compactado
 data: AAAA-MM-DD
+resumo: "Uma linha: o que a iteração entregou, com módulo, RF e PR. Vai para o indice-de-logs.md"
 executado_por: <pessoa ou agente/modelo>
 pedido: 98-prompt/AAAA-MM-DD-NNN-tema.md
 atualizado: AAAA-MM-DD

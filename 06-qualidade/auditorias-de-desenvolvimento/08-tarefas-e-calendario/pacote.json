@@ -171,7 +171,7 @@
     "TEXTO:common.save": "36f35733c7be3fb9",
     "TEXTO:common.undo": "7f5b270ec12e7d33",
     "TEXTO:common.youSuffix": "29c2bdea993683ea",
-    "TEXTO:data.offlineAction": "a15bfd011dbb23de",
+    "TEXTO:data.offlineAction": "efa8fa0e60555cf4",
     "TEXTO:data.offlinePull": "967f23782ffcd6e0",
     "TEXTO:data.offlineShowing": "d64734e6d7664f66",
     "TEXTO:data.refresh": "51fb2b548349ec5c",
@@ -670,6 +670,429 @@
     "TEXTO:workouts.swap": "8fcd5b457ffe87cc"
   },
   "mudancas": [
+    {
+      "item": "TEXTO:data.offlineAction",
+      "classe": "mecanica",
+      "ref": "DIV-337",
+      "em": "2026-12-24T13:47:12",
+      "sha": "3de11e003",
+      "de": "a15bfd011dbb23de",
+      "para": "efa8fa0e60555cf4"
+    },
+    {
+      "item": "TEXTO:foods.loadMore",
+      "classe": "mecanica",
+      "ref": "DIV-1242",
+      "em": "2026-12-24T13:54:50",
+      "sha": "2e8708eb1",
+      "de": "",
+      "para": "c0f9957646d59935"
+    },
+    {
+      "item": "TEXTO:goals.unit",
+      "classe": "mecanica",
+      "ref": "DIV-1242",
+      "em": "2026-12-24T13:54:52",
+      "sha": "2e8708eb1",
+      "de": "",
+      "para": "76f89c68d7ca8d5f"
+    },
+    {
+      "item": "TEXTO:menu.dayGroup",
+      "classe": "mecanica",
+      "ref": "DIV-1242",
+      "em": "2026-12-24T13:54:54",
+      "sha": "2e8708eb1",
+      "de": "",
+      "para": "6b8e6d83a8969c60"
+    },
+    {
+      "item": "TEXTO:menu.rangeSameMonth",
+      "classe": "mecanica",
+      "ref": "DIV-1242",
+      "em": "2026-12-24T13:54:55",
+      "sha": "2e8708eb1",
+      "de": "",
+      "para": "fffa7fca7c61f39a"
+    },
+    {
+      "item": "TEXTO:menu.rangeTwoMonths",
+      "classe": "mecanica",
+      "ref": "DIV-1242",
+      "em": "2026-12-24T13:54:57",
+      "sha": "2e8708eb1",
+      "de": "",
+      "para": "59ddef7af8727499"
+    },
+    {
+      "item": "TEXTO:ops.when",
+      "classe": "mecanica",
+      "ref": "DIV-1242",
+      "em": "2026-12-24T13:54:58",
+      "sha": "2e8708eb1",
+      "de": "",
+      "para": "cc1bf30d184c4c53"
+    },
+    {
+      "item": "TEXTO:workouts.swap",
+      "classe": "mecanica",
+      "ref": "DIV-1242",
+      "em": "2026-12-24T13:55:00",
+      "sha": "2e8708eb1",
+      "de": "",
+      "para": "8fcd5b457ffe87cc"
+    },
+    {
+      "item": "TEXTO:agendas.whose",
+      "classe": "decisao",
+      "ref": "DEC-1254",
+      "em": "2026-12-24T13:55:02",
+      "sha": "2e8708eb1",
+      "de": "7da8dd39fc1e0f1a",
+      "para": "14e391f1a8a33148"
+    },
+    {
+      "item": "TEXTO:rewards.acceptedToastOne",
+      "classe": "decisao",
+      "ref": "DEC-1254",
+      "em": "2026-12-24T13:55:03",
+      "sha": "2e8708eb1",
+      "de": "",
+      "para": "a39bfed47e102947"
+    },
+    {
+      "item": "TEXTO:rewards.answered",
+      "classe": "decisao",
+      "ref": "DEC-1254",
+      "em": "2026-12-24T13:55:03",
+      "sha": "2e8708eb1",
+      "de": "",
+      "para": "dbd94b7cd6c14e7a"
+    },
+    {
+      "item": "TEXTO:rewards.askBodyOne",
+      "classe": "decisao",
+      "ref": "DEC-1254",
+      "em": "2026-12-24T13:55:03",
+      "sha": "2e8708eb1",
+      "de": "",
+      "para": "2cdc34cc5262c6d2"
+    },
+    {
+      "item": "TEXTO:rewards.costChanged",
+      "classe": "decisao",
+      "ref": "DEC-1254",
+      "em": "2026-12-24T13:55:03",
+      "sha": "2e8708eb1",
+      "de": "",
+      "para": "7bec001d664cd3c7"
+    },
+    {
+      "item": "TEXTO:rewards.declinedToastOne",
+      "classe": "decisao",
+      "ref": "DEC-1254",
+      "em": "2026-12-24T13:55:03",
+      "sha": "2e8708eb1",
+      "de": "",
+      "para": "b81f124002a63ae4"
+    },
+    {
+      "item": "TEXTO:rewards.full",
+      "classe": "decisao",
+      "ref": "DEC-1254",
+      "em": "2026-12-24T13:55:03",
+      "sha": "2e8708eb1",
+      "de": "",
+      "para": "3e4e8e447a6191b9"
+    },
+    {
+      "item": "TEXTO:rewards.gone",
+      "classe": "decisao",
+      "ref": "DEC-1254",
+      "em": "2026-12-24T13:55:03",
+      "sha": "2e8708eb1",
+      "de": "",
+      "para": "9df2682798e2c5d2"
+    },
+    {
+      "item": "TEXTO:rewards.notEnoughBodyOne",
+      "classe": "decisao",
+      "ref": "DEC-1254",
+      "em": "2026-12-24T13:55:03",
+      "sha": "2e8708eb1",
+      "de": "",
+      "para": "e303d6975e5808a3"
+    },
+    {
+      "item": "TEXTO:rewards.redeemBodyOne",
+      "classe": "decisao",
+      "ref": "DEC-1254",
+      "em": "2026-12-24T13:55:03",
+      "sha": "2e8708eb1",
+      "de": "",
+      "para": "a5f4ad154b7546f1"
+    },
+    {
+      "item": "TEXTO:rewards.redeemedToastOne",
+      "classe": "decisao",
+      "ref": "DEC-1254",
+      "em": "2026-12-24T13:55:03",
+      "sha": "2e8708eb1",
+      "de": "",
+      "para": "428abd62e76c34bd"
+    },
+    {
+      "item": "TEXTO:rewards.requestedOn",
+      "classe": "decisao",
+      "ref": "DEC-1254",
+      "em": "2026-12-24T13:55:03",
+      "sha": "2e8708eb1",
+      "de": "",
+      "para": "6b15bae2a28fb4b6"
+    },
+    {
+      "item": "TEXTO:rewards.yourDeclinedOne",
+      "classe": "decisao",
+      "ref": "DEC-1254",
+      "em": "2026-12-24T13:55:03",
+      "sha": "2e8708eb1",
+      "de": "",
+      "para": "a970d19077592853"
+    },
+    {
+      "item": "TEXTO:stars.gaveToastOne",
+      "classe": "decisao",
+      "ref": "DEC-1254",
+      "em": "2026-12-24T13:55:05",
+      "sha": "2e8708eb1",
+      "de": "",
+      "para": "5c51b6206a3d7101"
+    },
+    {
+      "item": "TEXTO:stars.reservedInRequestOne",
+      "classe": "decisao",
+      "ref": "DEC-1254",
+      "em": "2026-12-24T13:55:05",
+      "sha": "2e8708eb1",
+      "de": "",
+      "para": "377c7a1c42a31ccd"
+    },
+    {
+      "item": "TEXTO:stars.reservedInYoursOne",
+      "classe": "decisao",
+      "ref": "DEC-1254",
+      "em": "2026-12-24T13:55:05",
+      "sha": "2e8708eb1",
+      "de": "",
+      "para": "5eb8c74510c94661"
+    },
+    {
+      "item": "TEXTO:stars.reservedOne",
+      "classe": "decisao",
+      "ref": "DEC-1254",
+      "em": "2026-12-24T13:55:05",
+      "sha": "2e8708eb1",
+      "de": "",
+      "para": "a625a515e95e90aa"
+    },
+    {
+      "item": "TEXTO:stars.starsOfOne",
+      "classe": "decisao",
+      "ref": "DEC-1254",
+      "em": "2026-12-24T13:55:05",
+      "sha": "2e8708eb1",
+      "de": "",
+      "para": "04c859b941b5b01f"
+    },
+    {
+      "item": "TEXTO:stars.tookToastOne",
+      "classe": "decisao",
+      "ref": "DEC-1254",
+      "em": "2026-12-24T13:55:05",
+      "sha": "2e8708eb1",
+      "de": "",
+      "para": "76302b1f46130acf"
+    },
+    {
+      "item": "TEXTO:stars.yourStarsOne",
+      "classe": "decisao",
+      "ref": "DEC-1254",
+      "em": "2026-12-24T13:55:05",
+      "sha": "2e8708eb1",
+      "de": "",
+      "para": "d5809c50fe84ec0b"
+    },
+    {
+      "item": "TEXTO:taskBox.everyNYears",
+      "classe": "decisao",
+      "ref": "DEC-1254",
+      "em": "2026-12-24T13:55:06",
+      "sha": "2e8708eb1",
+      "de": "",
+      "para": "416b7c7c9b61ad32"
+    },
+    {
+      "item": "TEXTO:taskBox.everyYear",
+      "classe": "decisao",
+      "ref": "DEC-1254",
+      "em": "2026-12-24T13:55:06",
+      "sha": "2e8708eb1",
+      "de": "",
+      "para": "b522f9b2fcea558c"
+    },
+    {
+      "item": "TEXTO:taskBox.full",
+      "classe": "decisao",
+      "ref": "DEC-1254",
+      "em": "2026-12-24T13:55:06",
+      "sha": "2e8708eb1",
+      "de": "",
+      "para": "9be2b1b739875b41"
+    },
+    {
+      "item": "TEXTO:taskForm.dateOutsideCycle",
+      "classe": "decisao",
+      "ref": "DEC-1254",
+      "em": "2026-12-24T13:55:08",
+      "sha": "2e8708eb1",
+      "de": "",
+      "para": "549f66c1ace7c1a8"
+    },
+    {
+      "item": "TEXTO:taskForm.forEveryone",
+      "classe": "decisao",
+      "ref": "DEC-1254",
+      "em": "2026-12-24T13:55:08",
+      "sha": "2e8708eb1",
+      "de": "",
+      "para": "3d96a115bec74818"
+    },
+    {
+      "item": "TEXTO:taskForm.forWhomOther",
+      "classe": "decisao",
+      "ref": "DEC-1254",
+      "em": "2026-12-24T13:55:08",
+      "sha": "2e8708eb1",
+      "de": "",
+      "para": "fd3f7ae37e3ad07c"
+    },
+    {
+      "item": "TEXTO:taskForm.goneBodyPlain",
+      "classe": "decisao",
+      "ref": "DEC-1254",
+      "em": "2026-12-24T13:55:08",
+      "sha": "2e8708eb1",
+      "de": "",
+      "para": "121568328f94e895"
+    },
+    {
+      "item": "TEXTO:taskForm.iconCoffee",
+      "classe": "decisao",
+      "ref": "DEC-1254",
+      "em": "2026-12-24T13:55:08",
+      "sha": "2e8708eb1",
+      "de": "",
+      "para": "fe21409189ec6e8c"
+    },
+    {
+      "item": "TEXTO:taskForm.iconDefault",
+      "classe": "decisao",
+      "ref": "DEC-1254",
+      "em": "2026-12-24T13:55:08",
+      "sha": "2e8708eb1",
+      "de": "",
+      "para": "8b1b23004547754c"
+    },
+    {
+      "item": "TEXTO:taskForm.iconGym",
+      "classe": "decisao",
+      "ref": "DEC-1254",
+      "em": "2026-12-24T13:55:08",
+      "sha": "2e8708eb1",
+      "de": "",
+      "para": "32a16491c7e9979b"
+    },
+    {
+      "item": "TEXTO:taskForm.iconHealth",
+      "classe": "decisao",
+      "ref": "DEC-1254",
+      "em": "2026-12-24T13:55:08",
+      "sha": "2e8708eb1",
+      "de": "",
+      "para": "0c849cdd2604ec20"
+    },
+    {
+      "item": "TEXTO:taskForm.iconMoon",
+      "classe": "decisao",
+      "ref": "DEC-1254",
+      "em": "2026-12-24T13:55:08",
+      "sha": "2e8708eb1",
+      "de": "",
+      "para": "c8f721dbc6284652"
+    },
+    {
+      "item": "TEXTO:taskForm.iconSpeech",
+      "classe": "decisao",
+      "ref": "DEC-1254",
+      "em": "2026-12-24T13:55:08",
+      "sha": "2e8708eb1",
+      "de": "",
+      "para": "306695bf44e76cd5"
+    },
+    {
+      "item": "TEXTO:taskForm.onlyFor",
+      "classe": "decisao",
+      "ref": "DEC-1254",
+      "em": "2026-12-24T13:55:08",
+      "sha": "2e8708eb1",
+      "de": "",
+      "para": "56d454bea9a88ae8"
+    },
+    {
+      "item": "TEXTO:taskForm.tooManyTasks",
+      "classe": "decisao",
+      "ref": "DEC-1254",
+      "em": "2026-12-24T13:55:08",
+      "sha": "2e8708eb1",
+      "de": "",
+      "para": "e24a6d4c2d3fde3b"
+    },
+    {
+      "item": "TEXTO:taskForm.weekdayRequired",
+      "classe": "decisao",
+      "ref": "DEC-1254",
+      "em": "2026-12-24T13:55:08",
+      "sha": "2e8708eb1",
+      "de": "",
+      "para": "24001b0c190af823"
+    },
+    {
+      "item": "TEXTO:tasks.deleteAllBodyOne",
+      "classe": "decisao",
+      "ref": "DEC-1254",
+      "em": "2026-12-24T13:55:09",
+      "sha": "2e8708eb1",
+      "de": "",
+      "para": "52ef22f19ef1fc7b"
+    },
+    {
+      "item": "TEXTO:tasks.deleteAllBodyPlain",
+      "classe": "decisao",
+      "ref": "DEC-1254",
+      "em": "2026-12-24T13:55:09",
+      "sha": "2e8708eb1",
+      "de": "",
+      "para": "fb474654c64474f2"
+    },
+    {
+      "item": "TEXTO:tasks.onlyThis",
+      "classe": "decisao",
+      "ref": "DEC-1254",
+      "em": "2026-12-24T13:55:09",
+      "sha": "2e8708eb1",
+      "de": "",
+      "para": "f8448779e45ce9ea"
+    },
     {
       "item": "TEXTO:common.delete",
       "classe": "mecanica",

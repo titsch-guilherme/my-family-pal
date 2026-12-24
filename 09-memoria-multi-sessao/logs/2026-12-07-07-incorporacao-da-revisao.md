@@ -6,6 +6,7 @@ data: 2026-12-07
 executado_por: Claude Code (Opus 5.5) como coordenador + 6 sub-agentes (Opus/Sonnet)
 pedido: revisão do responsável na página 99-temp/revisao-my-family-pal.html (saída em 99-temp/my-family-pal-review/, não versionada)
 atualizado: 2026-12-07
+resumo: "Incorporação da revisão do responsável; decisões adiadas com gatilho"
 ---
 
 # Iteração 07 — Incorporação da revisão do responsável
