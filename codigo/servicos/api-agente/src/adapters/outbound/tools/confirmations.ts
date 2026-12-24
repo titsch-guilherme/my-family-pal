@@ -2,7 +2,7 @@ import type { ConfirmationSummary } from '../../../domain/pending-action.ts';
 import type { Locale } from '../../../domain/message-request.ts';
 import type { ToolContext } from '../../../ports/tools.ts';
 import { findDiaryEntry, findProgressEntry } from './entries.ts';
-import { MAX_VALUE, amountLabel, dateLabel, joined, mealLabel, measureLabel, numberLabel, textOf, type Params, type TextKey } from './labels.ts';
+import { MAX_VALUE, amountLabel, dateLabel, dayLabel, joined, mealLabel, measureLabel, numberLabel, textOf, type Params, type TextKey } from './labels.ts';
 import { NOT_FOUND, findMember, invalid, isRefusal, reading, targetOf, type Member, type Read, type Refusal } from './reads.ts';
 import type { ServiceClient } from './service-client.ts';
 
@@ -20,18 +20,25 @@ interface Card {
   readonly target?: ConfirmationSummary['target'];
   /** What the title alone does not say, for the line of a list. */
   readonly note?: string;
+  /** The same with the day in full, for the record of actions, which is read for 90 days. */
+  readonly recorded?: { readonly params?: Params; readonly note?: string };
 }
 
 export interface Described {
   readonly summary: Omit<ConfirmationSummary, 'level'>;
   /** The whole change in one line, for a list of them. */
   readonly line: string;
+  readonly record?: string;
 }
 
 /** What the card says about an action, read from the services: the model only chose the ids. */
 export type Describe = (services: ServiceClient, context: ToolContext, args: Args) => Promise<Described | Refusal>;
 
-const cardOf = ({ title, params, details, confirm, irreversible, target, note }: Card, locale: Locale): Described => ({
+/** The titles are questions in the dialogs of the screens. */
+const lineOf = (title: TextKey, params: Params | undefined, note: string | undefined, locale: Locale): string =>
+  [textOf(title, locale, params).replace(/\?$/, ''), ...(note ? [note] : [])].join(': ').slice(0, MAX_VALUE);
+
+const cardOf = ({ title, params, details, confirm, irreversible, target, note, recorded }: Card, locale: Locale): Described => ({
   summary: {
     titleKey: title,
     ...(params ? { titleParams: params } : {}),
@@ -43,8 +50,8 @@ const cardOf = ({ title, params, details, confirm, irreversible, target, note }:
     confirmLabelKey: confirm ?? 'assistant.confirm.confirm',
     ...(target ? { target } : {}),
   },
-  // The titles are questions in the dialogs of the screens.
-  line: [textOf(title, locale, params).replace(/\?$/, ''), ...(note ? [note] : [])].join(': ').slice(0, MAX_VALUE),
+  line: lineOf(title, params, note, locale),
+  ...(recorded ? { record: lineOf(title, recorded.params ?? params, recorded.note ?? note, locale) } : {}),
 });
 
 const card =
@@ -169,7 +176,7 @@ const deleteProgressEntry = card(async (read, args, context) => {
   if (isRefusal(entry)) return entry;
   if (entry.isGoalInitial) return invalid('It is the starting value of a goal: it can be corrected, and only goes away with the goal.');
   const { note, ...shown } = cardOfSomeone(whose, ['data', measureLabel(entry, locale)], ['effect', { text: 'progress.deleteBody', params: { value: amountLabel(entry.value, entry, locale) } }]);
-  return { title: 'progress.deleteTitle', params: { date: dateLabel(entry.date, context) }, ...shown, note: joined(measureLabel(entry, locale), note) };
+  return { title: 'progress.deleteTitle', params: { date: dateLabel(entry.date, context) }, recorded: { params: { date: dayLabel(entry.date, context) } }, ...shown, note: joined(measureLabel(entry, locale), note) };
 });
 
 const deleteDiaryEntry = card(async (read, args, context) => {
@@ -177,9 +184,11 @@ const deleteDiaryEntry = card(async (read, args, context) => {
   const [whose, entry] = await Promise.all([targetOf(read, context, String(args.memberId)), findDiaryEntry(read, args)]);
   if (isRefusal(whose)) return whose;
   if (isRefusal(entry)) return entry;
-  const when = joined(mealLabel(entry.meal, locale), dateLabel(String(args.entryDate), context));
+  const date = String(args.entryDate);
+  const meal = mealLabel(entry.meal, locale);
+  const when = joined(meal, dateLabel(date, context));
   const { note, ...shown } = cardOfSomeone(whose, ['data', joined(when, `${numberLabel(entry.values.kcal, locale)} kcal`)]);
-  return { title: 'nutrition.deleteNamed', params: { name: entry.name }, ...shown, note: joined(when, note) };
+  return { title: 'nutrition.deleteNamed', params: { name: entry.name }, ...shown, note: joined(when, note), recorded: { note: joined(meal, dayLabel(date, context), note) } };
 });
 
 /** By command. One that needs confirmation cannot be offered without its entry: the catalog refuses to load. */

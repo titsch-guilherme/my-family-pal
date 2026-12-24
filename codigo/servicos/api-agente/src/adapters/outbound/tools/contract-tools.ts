@@ -75,7 +75,7 @@ const proposal = (definition: ToolDefinition, services: ServiceClient): Assistan
     const described = await describe(services, context, chosen);
     if (!('summary' in described)) return outcomeOf(described);
     const body = bodyOf(definition, context, chosen);
-    return { state: 'to_confirm', draft: { step: { tool: name, command: { service, name: operation, body }, line: described.line, level, ...(described.summary.target ? { target: described.summary.target } : {}) }, summary: { level, ...described.summary } } };
+    return { state: 'to_confirm', draft: { step: { tool: name, command: { service, name: operation, body }, line: described.line, level, ...(described.record ? { record: described.record } : {}), ...(described.summary.target ? { target: described.summary.target } : {}) }, summary: { level, ...described.summary } } };
   };
 };
 
