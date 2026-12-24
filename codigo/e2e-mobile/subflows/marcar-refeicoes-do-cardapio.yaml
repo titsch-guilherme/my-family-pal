@@ -1,0 +1,31 @@
+appId: ${APP_ID}
+name: "marcar as refeições em que o alimento entra no cardápio (RF-ALI-ALIMENTO-019)"
+---
+# No detalhe do alimento: "No cardápio" começa "Não usado"; marca GRUPO1 (e GRUPO2, se houver), salva e confere ESPERADO.
+- scrollUntilVisible:
+    element: "Usar ao gerar o cardápio"
+    direction: DOWN
+- assertVisible: "Não usado"
+- tapOn: "Usar ao gerar o cardápio"
+- extendedWaitUntil:
+    visible: "Usar no cardápio"
+    timeout: 15000
+- tapOn: ${GRUPO1}
+- runFlow:
+    when:
+      true: ${typeof GRUPO2 !== 'undefined'}
+    commands:
+      - tapOn: ${GRUPO2}
+- tapOn: "Salvar"
+- extendedWaitUntil:
+    visible: "Refeições do cardápio salvas."
+    timeout: 15000
+# A folha pode continuar aberta depois de salvar: volta ao detalhe.
+- runFlow:
+    when:
+      visible: "Usar no cardápio"
+    commands:
+      - runFlow: voltar.yaml
+- scrollUntilVisible:
+    element: ${ESPERADO}
+    direction: DOWN

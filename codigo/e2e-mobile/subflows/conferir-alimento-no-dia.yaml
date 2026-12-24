@@ -1,0 +1,20 @@
+appId: ${APP_ID}
+name: "conferir o café com leite no café da manhã e no lanche de um dia do cardápio (RF-ALI-ALIMENTO-019 C03)"
+---
+- runFlow:
+    file: abrir-dia-do-cardapio.yaml
+    env:
+      DIA: ${DIA}
+- scrollUntilVisible:
+    element:
+      text: "Café com leite"
+      below: "Café da manhã"
+    direction: DOWN
+- assertVisible:
+    text: "1 xícara por porção.*"
+    below: "Café da manhã"
+- scrollUntilVisible:
+    element:
+      text: "Café com leite"
+      below: "Lanche da tarde"
+    direction: DOWN

@@ -1,0 +1,15 @@
+appId: ${APP_ID}
+name: "abrir um dia do cardápio pela posição (DIA de 0 a 6)"
+---
+- scrollUntilVisible:
+    element: "Semana anterior"
+    direction: UP
+- scrollUntilVisible:
+    element:
+      text: "(Seg|Ter|Qua|Qui|Sex|Sáb|Dom) \\d+"
+      index: ${DIA}
+    direction: DOWN
+    centerElement: true # o dia pode ficar atrás da barra de navegação
+- tapOn:
+    text: "(Seg|Ter|Qua|Qui|Sex|Sáb|Dom) \\d+"
+    index: ${DIA}
