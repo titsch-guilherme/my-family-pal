@@ -15,8 +15,8 @@ import {
   type ListUsersCommandOutput,
 } from '@aws-sdk/client-cognito-identity-provider';
 import { ConflictError } from '@mfp/service-kit/errors';
-import type { Operator, OperatorRole, OperatorStatus } from '../../../domain/operator.ts';
-import type { Invitation, OperatorDirectory } from '../../../ports/backoffice.ts';
+import { isTestOperator, type Operator, type OperatorRole, type OperatorStatus } from '../../../domain/operator.ts';
+import type { Invitation, NewTestOperator, OperatorDirectory, TestOperatorDirectory, TestOperatorEntry } from '../../../ports/backoffice.ts';
 import type { CognitoClientLike } from './cognito-client.ts';
 
 /**
@@ -48,8 +48,15 @@ interface Account {
   readonly operator: Operator;
 }
 
+interface PoolUser {
+  readonly username: string;
+  readonly id: string | undefined;
+  readonly email: string;
+  readonly createdAt: Date;
+}
+
 /** The operators' pool of the environment. Uses only the `Admin*` calls and `ListUsers`, limited by IAM to this pool. */
-export class CognitoOperatorDirectory implements OperatorDirectory {
+export class CognitoOperatorDirectory implements OperatorDirectory, TestOperatorDirectory {
   readonly #client: CognitoClientLike;
   readonly #pool: string;
 
@@ -74,7 +81,7 @@ export class CognitoOperatorDirectory implements OperatorDirectory {
   }
 
   async invite({ email, name, roles }: Invitation): Promise<Operator> {
-    return this.#create(email, name, roles);
+    return this.#create({ email, name, roles });
   }
 
   async setRoles(operator: Operator, roles: ReadonlyArray<OperatorRole>): Promise<void> {
@@ -99,21 +106,42 @@ export class CognitoOperatorDirectory implements OperatorDirectory {
 
   async reactivate(operator: Operator, { name, roles }: Invitation): Promise<Operator> {
     await this.#client.send(new AdminDeleteUserCommand({ UserPoolId: this.#pool, Username: await this.#usernameOf(operator) }));
-    return this.#create(operator.email, name, roles, operator.operatorId);
+    return this.#create({ email: operator.email, name, roles, operatorId: operator.operatorId });
   }
 
   async signOutEverywhere(operator: Operator): Promise<void> {
     await this.#signOut(await this.#usernameOf(operator));
   }
 
-  async #create(email: string, name: string, roles: ReadonlyArray<OperatorRole>, operatorId?: string): Promise<Operator> {
+  async createTest({ email, name, roles, password }: NewTestOperator): Promise<TestOperatorEntry> {
+    if (!isTestOperator(email)) throw new Error('not the e-mail of a test operator');
+    const { operatorId, invitedAt } = await this.#create({ email, name, roles, password });
+    return { operatorId, email, createdAt: invitedAt as Date };
+  }
+
+  async listTest(): Promise<ReadonlyArray<TestOperatorEntry>> {
+    return (await this.#users()).flatMap(({ username, id, email, createdAt }) => (isTestOperator(email) ? [{ operatorId: id ?? username, email, createdAt }] : []));
+  }
+
+  async deleteTest(email: string): Promise<boolean> {
+    if (!isTestOperator(email)) return false;
+    const user = (await this.#users()).find((u) => u.email === email);
+    if (!user) return false;
+    await this.#signOut(user.username);
+    await this.#client.send(new AdminDeleteUserCommand({ UserPoolId: this.#pool, Username: user.username }));
+    return true;
+  }
+
+  async #create({ email, name, roles, operatorId, password }: Invitation & { readonly operatorId?: string; readonly password?: string }): Promise<Operator> {
     let created: AdminCreateUserCommandOutput;
     try {
       created = (await this.#client.send(
         new AdminCreateUserCommand({
           UserPoolId: this.#pool,
           Username: email,
-          DesiredDeliveryMediums: ['EMAIL'],
+          // Nobody reads the mail of a test operator, and a bounce hurts the reputation of the sender.
+          ...(isTestOperator(email) ? { MessageAction: 'SUPPRESS' as const } : { DesiredDeliveryMediums: ['EMAIL' as const] }),
+          ...(password ? { TemporaryPassword: password } : {}),
           UserAttributes: [
             { Name: 'email', Value: email },
             { Name: 'email_verified', Value: 'true' },
@@ -173,12 +201,19 @@ export class CognitoOperatorDirectory implements OperatorDirectory {
     };
   }
 
-  async #users(): Promise<ReadonlyArray<{ readonly username: string; readonly id: string | undefined }>> {
-    const users: { username: string; id: string | undefined }[] = [];
+  async #users(): Promise<ReadonlyArray<PoolUser>> {
+    const users: PoolUser[] = [];
     let token: string | undefined;
     do {
       const page = (await this.#client.send(new ListUsersCommand({ UserPoolId: this.#pool, PaginationToken: token }))) as ListUsersCommandOutput;
-      for (const user of page.Users ?? []) users.push({ username: user.Username as string, id: attribute(user.Attributes, OPERATOR_ID_ATTRIBUTE) });
+      for (const user of page.Users ?? []) {
+        users.push({
+          username: user.Username as string,
+          id: attribute(user.Attributes, OPERATOR_ID_ATTRIBUTE),
+          email: attribute(user.Attributes, 'email') ?? '',
+          createdAt: user.UserCreateDate ?? new Date(0),
+        });
+      }
       token = page.PaginationToken;
     } while (token);
     return users;

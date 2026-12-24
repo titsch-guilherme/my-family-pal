@@ -18,6 +18,13 @@ export interface Operator {
   readonly invitedAt: Date | undefined;
 }
 
+/**
+ * Operators of the E2E journeys (RN-BKO-ACESSO-010): a reserved prefix in the team's domain, so the dashboard takes the
+ * address as any other. Nothing is ever e-mailed to it. Same pattern as `CMD-DeleteTestOperator`.
+ */
+export const TEST_OPERATOR_PREFIX = 'e2e-';
+export const isTestOperator = (email: string): boolean => /^e2e-[a-z0-9-]{1,60}@my-family-pal\.com$/i.test(email);
+
 export const inviteExpiresAt = (invitedAt: Date): Date => new Date(invitedAt.getTime() + INVITE_TTL_MS);
 
 /** RN-BKO-ACESSO-007: there is always an active platform administrator. */

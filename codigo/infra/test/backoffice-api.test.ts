@@ -10,8 +10,8 @@ import { DataStack } from '../lib/data-stack.ts';
 import { BackofficeDataStack } from '../lib/services/backoffice-data-stack.ts';
 import { BackofficeStack } from '../lib/services/backoffice-stack.ts';
 
-const synth = () => {
-  const config: EnvConfig = { ...dev, account: '111111111111' };
+const synth = (overrides: Partial<EnvConfig> = {}) => {
+  const config: EnvConfig = { ...dev, account: '111111111111', ...overrides };
   if (!config.backoffice) throw new Error('dev has a backoffice.');
   const env = { account: config.account, region: config.region };
   const app = new App();
@@ -42,11 +42,26 @@ describe('management API of the backoffice', () => {
       .flatMap((s) => s.Action)
       .sort();
 
-  it('puts every route behind the authorizer of the operators', () => {
+  it('puts every route behind the authorizer of the operators, except the two of the test operators', () => {
     const routes = Object.values(api.findResources('AWS::ApiGatewayV2::Route')).map((r) => r['Properties']);
-    expect(routes.map((r) => r.RouteKey).sort()).toEqual(['GET /api/backoffice/v1/queries/{name}', 'POST /api/backoffice/v1/commands/{name}']);
-    expect(routes.every((r) => r.AuthorizationType === 'JWT')).toBe(true);
+    const keys = (type: string) => routes.filter((r) => r.AuthorizationType === type).map((r) => r.RouteKey).sort();
+    expect(routes).toHaveLength(4);
+    expect(keys('JWT')).toEqual(['GET /api/backoffice/v1/queries/{name}', 'POST /api/backoffice/v1/commands/{name}']);
+    expect(keys('NONE')).toEqual(['POST /api/backoffice/v1/commands/CreateTestOperator', 'POST /api/backoffice/v1/commands/DeleteTestOperator']);
     api.hasResourceProperties('AWS::ApiGatewayV2::Api', { Name: 'mfp-dev-backoffice-api', CorsConfiguration: Match.objectLike({ AllowOrigins: ['https://admin.dev.my-family-pal.com', 'http://localhost:3200'] }) });
+  });
+
+  it('RF-BKO-ACESSO-009 C02: only the commands read the test key, by the name of its secret', () => {
+    expect(allowed('Command', 'secretsmanager:')).toContain('secretsmanager:GetSecretValue');
+    const withKey = Object.entries(api.findResources('AWS::Lambda::Function')).filter(([, f]) => f['Properties'].Environment?.Variables?.TEST_OPERATORS === 'enabled');
+    expect(withKey.map(([id]) => id.replace(/[0-9A-F]{8}$/, ''))).toEqual(['Command']);
+    expect(withKey[0]?.[1]['Properties'].Environment.Variables.TEST_OPERATOR_KEY_ID).toBe('mfp/dev/identity/test-account-key');
+    expect(JSON.stringify(api.findResources('AWS::IAM::Policy', {}))).toContain('mfp/dev/identity/test-account-key-??????');
+  });
+
+  it('RF-BKO-ACESSO-009 C06 Não existe em prod: no route, no variable and no access to the key, even with the flag on', () => {
+    const prod = JSON.stringify(synth({ name: 'prod' }).api.toJSON());
+    for (const trace of ['TestOperator', 'TEST_OPERATOR', 'test-account-key']) expect(prod).not.toContain(trace);
   });
 
   it('lets only the commands change the pool', () => {

@@ -14,6 +14,7 @@ export const testConfig: Config = {
   version: 'test',
   logLevel: 'info',
   pseudonymSecret: 'test-secret',
+  testOperatorKey: 'k'.repeat(48),
 };
 
 export const START = new Date('2026-12-23T12:00:00.000Z');
@@ -46,6 +47,8 @@ export const makeApi = async () => {
     if (preview.statusCode !== 200) return preview;
     return command(as, name, { ...body, confirmationId: preview.json().result.confirmationId }, options);
   };
+  const test = (name: string, body: object, given: string | undefined = testConfig.testOperatorKey) =>
+    commands.inject({ method: 'POST', url: `/api/backoffice/v1/commands/${name}`, payload: body, headers: given ? { 'x-mfp-test-key': given } : {} });
   const operator = async (id: string) => (await adapters.operators.find(id)) as Operator;
-  return { ...adapters, clock, logs, commands, queries, command, query, confirm, operator };
+  return { ...adapters, clock, logs, commands, queries, command, query, confirm, test, operator };
 };

@@ -14,7 +14,20 @@ export interface Config {
   readonly version: string;
   readonly logLevel: string | undefined;
   readonly pseudonymSecret: string | undefined;
+  /** Key of the E2E test operators (DEC-1204); `undefined` where they do not exist, always in prod. */
+  readonly testOperatorKey: string | undefined;
 }
+
+const MIN_TEST_KEY_LENGTH = 32;
+
+const testOperatorKey = (vars: Readonly<Record<string, string | undefined>>, env: string): string | undefined => {
+  if ((vars.TEST_OPERATORS ?? 'disabled') === 'disabled') return undefined;
+  if (vars.TEST_OPERATORS !== 'enabled') throw new Error(`Invalid TEST_OPERATORS: ${vars.TEST_OPERATORS}`);
+  if (env === 'prod') throw new Error('TEST_OPERATORS=enabled is refused in prod (DEC-1204).');
+  const key = vars.TEST_OPERATOR_KEY ?? '';
+  if (key.length < MIN_TEST_KEY_LENGTH) throw new Error(`TEST_OPERATOR_KEY needs at least ${MIN_TEST_KEY_LENGTH} characters.`);
+  return key;
+};
 
 /** Reads the environment configuration (Lambda variables set in IaC) and validates dangerous combinations. */
 export const loadConfig = (vars: Readonly<Record<string, string | undefined>>): Config => {
@@ -38,5 +51,6 @@ export const loadConfig = (vars: Readonly<Record<string, string | undefined>>): 
     version: vars.SERVICE_VERSION ?? 'dev',
     logLevel: vars.LOG_LEVEL,
     pseudonymSecret: vars.PSEUDONYM_SECRET,
+    testOperatorKey: testOperatorKey(vars, env),
   };
 };

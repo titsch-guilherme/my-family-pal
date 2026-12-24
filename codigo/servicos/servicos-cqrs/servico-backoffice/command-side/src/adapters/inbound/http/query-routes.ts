@@ -35,5 +35,5 @@ export const registerQueryRoutes = (app: ServiceApp, handlers: QueryHandlers, au
     });
 
   route(GET_MY_OPERATOR, (_query, request) => handlers.getMyOperator(sessionOf(request), accessTokenOf(request)));
-  route<ListOperators>(LIST_OPERATORS, (query) => handlers.listOperators(query));
+  route<ListOperators>(LIST_OPERATORS, (query, request) => handlers.listOperators(query, sessionOf(request)));
 };

@@ -242,6 +242,15 @@ Schemas: [`codigo/contratos/backoffice/admin/`](../../../codigo/contratos/backof
 | `CMD-AdminRevokeConnectedClient` | Admin da plataforma, Suporte, Curador, Leitura | `connectionId` | — | duas etapas | `revoke_connected_client` | RF-BKO-MCP-007 |
 | `CMD-AdminExportAuditLog` | Admin da plataforma | `filter` | — | duas etapas | `export_audit_log` | RF-BKO-AUDIT-002, RF-BKO-MCP-006 |
 
+#### Operadores de teste, só em dev
+
+Fora da API administrativa: sem login, com a chave de teste do E2E em `x-mfp-test-key`, e só onde `testAccounts` está ligado na infraestrutura (nunca em `prod`; `DEC-1204`). Schemas: [`codigo/contratos/backoffice/commands/`](../../../codigo/contratos/backoffice/commands/). Sem evento e sem ferramenta MCP.
+
+| ID | Entrada principal | Requisitos |
+|---|---|---|
+| `CMD-CreateTestOperator` | `password` (provisória), `name`, `roles`; o e-mail é gerado pelo servidor | RF-BKO-ACESSO-009 |
+| `CMD-DeleteTestOperator` | `email`, só de operador de teste | RF-BKO-ACESSO-009 |
+
 #### Queries
 
 | ID | Papéis | Parâmetros | Motivo | Sensível | Ferramenta MCP | Requisitos |

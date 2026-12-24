@@ -107,6 +107,12 @@ const byStack: Record<string, Ack[]> = {
     { id: 'AwsSolutions-COG8', reason: 'Essentials feature plan: Plus threat protection is open question 2 of ADR-0060, a cost decision not made yet.' },
   ],
   preview: AMPLIFY_SITE,
+  'backoffice-api': [
+    {
+      id: 'AwsSolutions-APIG4',
+      reason: 'Only the two routes of the E2E test operators, behind their key and absent from prod (DEC-1204); the list is asserted in test/backoffice-api.test.ts.',
+    },
+  ],
   'backoffice-web': AMPLIFY_SITE.filter(({ id }) => !id.startsWith('AwsSolutions-SF')),
 };
 

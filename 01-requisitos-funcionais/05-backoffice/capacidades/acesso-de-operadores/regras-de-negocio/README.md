@@ -3,7 +3,7 @@ id: RN-BKO-ACESSO
 status: rascunho
 deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/acesso-de-operadores]
 afeta: [web-admin-app, mcp-backoffice]
-atualizado: 2026-12-13
+atualizado: 2026-12-24
 ---
 
 # regras-de-negocio — acesso-de-operadores
@@ -21,6 +21,8 @@ atualizado: 2026-12-13
 | RN-BKO-ACESSO-007 | **Papéis:** Administrador da plataforma, Suporte, Curador de catálogo e Leitura (matriz no README do módulo); um operador pode ter mais de um. O papel vale nos três canais e é **reverificado pela API em toda chamada**: esconder no frontend ou no MCP é conveniência, não proteção. Sempre há ao menos um administrador da plataforma ativo. | | RF-BKO-ACESSO-006, -007 |
 | RN-BKO-ACESSO-008 | **Recuperação:** com um dos dois métodos o operador troca o outro sozinho; sem nenhum, só um administrador da plataforma redefine (com motivo), o que gera um novo convite. Não existe recuperação por e-mail nem por senha. | derivado | RF-BKO-ACESSO-008 |
 | RN-BKO-ACESSO-009 | Login, falha de login, cadastro e remoção de método, convite, mudança de papel, desativação e redefinição entram na trilha de auditoria. Depois de cinco senhas erradas seguidas, a conta fica bloqueada por um tempo que começa em 1 segundo e dobra a cada novo erro, até cerca de 15 minutos (bloqueio do próprio Cognito). | derivado; RNF-OBS-007 | todos |
+| RN-BKO-ACESSO-010 | **Operador de teste:** só existe em ambiente com contas de teste ligadas na infraestrutura, nunca em prod. Nasce por `CMD-CreateTestOperator`, com a chave de teste do E2E (`x-mfp-test-key`), e o servidor gera o e-mail, `e2e-<id>@my-family-pal.com`. O prefixo `e2e-` é reservado: nenhuma mensagem é enviada a ele. Há no máximo 20 vivos, e cada criação apaga antes os que têm mais de 24 horas. | `DEC-1204`; ADR-0066 | RF-BKO-ACESSO-009 |
+| RN-BKO-ACESSO-011 | **Separação:** operador de teste só vê, convida e muda operadores de teste, e operador real só vê, convida e muda operadores reais. A regra do último administrador conta cada grupo em separado. Fora isso, o operador de teste segue as mesmas regras de login, papel, prazo e trilha. | `DEC-1204` | RF-BKO-ACESSO-009, -006 |
 
 ## Estados do operador
 

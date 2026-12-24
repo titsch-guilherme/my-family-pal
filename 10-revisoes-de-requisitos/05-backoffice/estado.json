@@ -4156,6 +4156,12 @@
         "em": "2026-12-24T03:00:43",
         "confirmado_por": "Guilherme, thread Implementar o módulo do backoffice, 2026-12-24 02:57 UTC"
       }
+    },
+    {
+      "rodada": "2026-12-24-r14",
+      "gerada_em": "2026-12-24T10:47:07",
+      "itens": 194,
+      "registrada_em": null
     }
   ],
   "auditorias": [

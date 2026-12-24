@@ -68,6 +68,23 @@ const fakeCognito = (failOn?: string) => {
 const bia = { email: 'bia@my-family-pal.com', name: 'Bia', roles: ['support', 'read-only'] as const };
 
 describe('operators in Cognito', () => {
+  it('RF-BKO-ACESSO-009 C01 and C04: a test operator starts as an invited one, without e-mail, and only test ones are deleted', async () => {
+    const { client, users, calls } = fakeCognito();
+    const directory = new CognitoOperatorDirectory(client, 'pool');
+    await directory.invite(bia);
+    const email = 'e2e-1@my-family-pal.com';
+    const entry = await directory.createTest({ email, name: 'Teste', roles: ['platform-admin'], password: 'temporary' });
+    expect(calls.filter((c) => c.name === 'AdminCreateUserCommand').at(-1)?.input).toMatchObject({ MessageAction: 'SUPPRESS', TemporaryPassword: 'temporary' });
+    expect(calls.filter((c) => c.name === 'AdminCreateUserCommand').at(0)?.input).not.toHaveProperty('MessageAction');
+    expect(await directory.find(entry.operatorId)).toMatchObject({ status: 'invited', roles: ['platform-admin'] });
+    expect((await directory.listTest()).map((e) => e.email)).toEqual([email]);
+    expect(await directory.deleteTest('bia@my-family-pal.com')).toBe(false);
+    expect(await directory.deleteTest(email)).toBe(true);
+    expect(await directory.deleteTest(email)).toBe(false);
+    expect([...users.keys()]).toEqual(['sub-1']);
+    await expect(directory.createTest({ ...bia, password: 'x' })).rejects.toThrow('not the e-mail of a test operator');
+  });
+
   it('invites by e-mail, in the group of each role, and reads the operator back', async () => {
     const { client, users, calls } = fakeCognito();
     const directory = new CognitoOperatorDirectory(client, 'pool');
@@ -148,8 +165,8 @@ describe('operators in Cognito', () => {
     (users.get('sub-2') as User).status = 'CONFIRMED';
     const { adminLock } = createDynamoControlStores(fakeDynamo().client, 'control');
     const { execute } = deactivateOperator({ operators, adminLock });
-    await expect(execute({ operatorId: 'sub-1' }, {} as Session)).rejects.toMatchObject({ code: 'last_platform_admin' });
-    for (const operatorId of ['sub-2', admin.email]) await expect(execute({ operatorId }, {} as Session)).rejects.toMatchObject({ code: 'operator_not_found' });
+    await expect(execute({ operatorId: 'sub-1' }, { operator: admin } as unknown as Session)).rejects.toMatchObject({ code: 'last_platform_admin' });
+    for (const operatorId of ['sub-2', admin.email]) await expect(execute({ operatorId }, { operator: admin } as unknown as Session)).rejects.toMatchObject({ code: 'operator_not_found' });
     expect(users.get('sub-2')?.enabled).toBe(true);
   });
 

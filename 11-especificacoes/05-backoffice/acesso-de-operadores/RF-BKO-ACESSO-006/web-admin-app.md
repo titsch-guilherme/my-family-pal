@@ -7,7 +7,7 @@ rf: RF-BKO-ACESSO-006
 componente: web-admin-app
 deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/acesso-de-operadores/historias-de-usuario, 10-revisoes-de-requisitos/05-backoffice]
 afeta: [web-admin-app]
-base: 79236b4d1cb7fe05
+base: 00f713c1b94b8430
 atualizado: 2026-12-24
 ---
 
@@ -130,6 +130,7 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 |---|---|
 | `RN-BKO-ACESSO-006` | **Sem cadastro aberto:** operador só existe por convite do administrador da plataforma (e-mail, papel inicial, validade de 72 horas). O e-mail do operador é do domínio da equipe (`@my-family-pal.com`). Os primeiros administradores de cada ambiente são criados pela infraestrutura (IaC). |
 | `RN-BKO-ACESSO-007` | **Papéis:** Administrador da plataforma, Suporte, Curador de catálogo e Leitura (matriz no README do módulo); um operador pode ter mais de um. O papel vale nos três canais e é **reverificado pela API em toda chamada**: esconder no frontend ou no MCP é conveniência, não proteção. Sempre há ao menos um administrador da plataforma ativo. |
+| `RN-BKO-ACESSO-011` | **Separação:** operador de teste só vê, convida e muda operadores de teste, e operador real só vê, convida e muda operadores reais. A regra do último administrador conta cada grupo em separado. Fora isso, o operador de teste segue as mesmas regras de login, papel, prazo e trilha. |
 
 Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/05-backoffice/capacidades/acesso-de-operadores/regras-de-negocio/README.md).
 
@@ -170,6 +171,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Último administrador` | `dd890a764c9399cc` |
 | RN | `RN-BKO-ACESSO-006` | `138e8227f643a5f4` |
 | RN | `RN-BKO-ACESSO-007` | `2c720306100b940d` |
+| RN | `RN-BKO-ACESSO-011` | `70c3902d1d618dac` |
 | Contrato | `codigo/contratos/backoffice/admin/commands/AdminChangeOperatorRoles.v1.json` | `d6fd3080a07c4bf8` |
 | Contrato | `codigo/contratos/backoffice/admin/commands/AdminDeactivateOperator.v1.json` | `b8f15275bbbf6ed0` |
 | Contrato | `codigo/contratos/backoffice/admin/commands/AdminInviteOperator.v1.json` | `919b5239d8c26b53` |
@@ -203,3 +205,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-24 | base alterada | Componente `Snackbar` (40edabe7→4043294f); Contrato `codigo/contratos/backoffice/admin/commands/AdminChangeOperatorRoles.v1.json` (aa12e5e5→d6fd3080); Contrato `codigo/contratos/backoffice/admin/commands/AdminInviteOperator.v1.json` (f28dc640→ca72f64e); Contrato `codigo/contratos/backoffice/admin/queries/AdminListOperators.v1.json` (c94ac2e2→9de82bb9) |
 | 2026-12-24 | base alterada | Contrato `codigo/contratos/backoffice/admin/commands/AdminInviteOperator.v1.json` (ca72f64e→919b5239) |
 | 2026-12-24 | base alterada | Cenário `Mudar papel` (089c7c3c→14d1230d); Componente `Checkbox` (novo); Componente `InlineConfirm` (removido); Tela `backoffice/Operadores` (67f51870→6bb4d88e) |
+| 2026-12-24 | base alterada | RN `RN-BKO-ACESSO-011` (novo) |

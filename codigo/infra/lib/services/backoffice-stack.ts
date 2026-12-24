@@ -10,11 +10,13 @@ import * as iam from 'aws-cdk-lib/aws-iam';
 import type * as kms from 'aws-cdk-lib/aws-kms';
 import type * as lambda from 'aws-cdk-lib/aws-lambda';
 import * as logs from 'aws-cdk-lib/aws-logs';
+import * as secretsmanager from 'aws-cdk-lib/aws-secretsmanager';
 import type { Construct } from 'constructs';
 import type { EnvConfig } from '../../envs/_schema.ts';
 import { serviceDist } from '../paths.ts';
 import { retainInProd } from '../removal.ts';
 import { pseudonymSecretAccess, serviceFunctions, serviceRoutes } from './cqrs-service.ts';
+import { testAccountKeySecretName } from './identidade-familia-stack.ts';
 
 export interface BackofficeStackProps extends StackProps {
   readonly key: kms.IKey;
@@ -88,7 +90,12 @@ export class BackofficeStack extends Stack {
       OPERATOR_CLIENTS: this.toJsonString({ [props.webClient.userPoolClientId]: 'web' }),
       ...pseudonym.variables,
     });
-    const command = fn('Command', serviceDist('backoffice', 'command-side', 'commands'), 'index.handler', {});
+    // E2E test operators (DEC-1204): never in prod (`validate` refuses the configuration; this is the second lock). Same
+    // key as the test accounts of the app, by name: the function reads the value at the cold start.
+    const testOperators = config.auth.testAccounts && config.name !== 'prod';
+    const testKeyName = testAccountKeySecretName(config.name);
+    const command = fn('Command', serviceDist('backoffice', 'command-side', 'commands'), 'index.handler', testOperators ? { TEST_OPERATORS: 'enabled', TEST_OPERATOR_KEY_ID: testKeyName } : {});
+    if (testOperators) secretsmanager.Secret.fromSecretNameV2(this, 'TestAccountKey', testKeyName).grantRead(command);
     const query = fn('Query', serviceDist('backoffice', 'command-side', 'queries'), 'index.handler', {});
 
     const onPool = (target: lambda.Function, actions: string[]) =>
@@ -103,7 +110,13 @@ export class BackofficeStack extends Stack {
       props.key.grantEncryptDecrypt(target);
     }
 
-    serviceRoutes({ api, authorizer, slug: 'backoffice', command, query });
+    const { commands } = serviceRoutes({ api, authorizer, slug: 'backoffice', command, query });
+    if (testOperators) {
+      // No JWT: the service checks the test key itself (RN-BKO-ACESSO-010).
+      for (const name of ['CreateTestOperator', 'DeleteTestOperator']) {
+        api.addRoutes({ path: `/api/backoffice/v1/commands/${name}`, methods: [apigw.HttpMethod.POST], integration: commands });
+      }
+    }
     new CfnOutput(this, 'ApiUrl', { value: api.apiEndpoint });
   }
 }
