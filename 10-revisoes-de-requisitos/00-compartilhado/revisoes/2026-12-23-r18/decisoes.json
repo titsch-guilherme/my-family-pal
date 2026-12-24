@@ -1,0 +1,27 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "00-compartilhado",
+  "rodada": "2026-12-23-r18",
+  "gerado_em": "2026-12-23T18:17:29",
+  "exportado_em": "2026-12-23T18:23:26Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Aprovado no cartão de decisão da thread do projeto \"Fechar as sobras da base e do design system\" em 2026-12-23 18:23 UTC (\"Aprovar a r18 do 00 e a r05 do 06, com todos os itens?\" → \"Aprovar as duas\").",
+  "itens": {
+    "CAP:navegacao-principal": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "1f53c32ac28457af",
+      "tipo": "CAP",
+      "id": "CAP-APP-NAV",
+      "titulo": "navegacao-principal"
+    },
+    "ADR:ADR-0078": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "425306e903d3efee",
+      "tipo": "ADR",
+      "id": "ADR-0078",
+      "titulo": "Ler a própria escrita pela versão do agregado, começando pela família"
+    }
+  }
+}
