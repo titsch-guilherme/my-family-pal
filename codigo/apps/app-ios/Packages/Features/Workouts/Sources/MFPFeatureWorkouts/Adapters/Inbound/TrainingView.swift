@@ -509,7 +509,7 @@ public struct TrainingView: View {
                     VStack(alignment: .leading, spacing: 2) {
                         MfpParagraph(w.name, .serif, size: 22, style: .title2, lineHeight: 1.2)
                         Text(T.workoutsDayDetailMeta(Fmt.duration(minutes: w.estimatedMinutes), Fmt.exercises(w.exerciseCount),
-                                                     Fmt.clock(WorkoutRules.defaultRestSeconds)))
+                                                     Fmt.clock(WorkoutRules.usualRest(w.items))))
                             .font(MfpFont.sans(14, .subheadline)).foregroundStyle(MfpColor.textSecondary).mfpLineHeight(1.45, size: 14)
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)

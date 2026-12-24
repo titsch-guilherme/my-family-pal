@@ -70,6 +70,13 @@ public enum WorkoutRules {
         return e
     }
 
+    /// The most common rest of a workout, for the day header ("descanso padrão 1:30"); in a tie, the one that comes first.
+    public static func usualRest(_ items: [WorkoutItem]) -> Int {
+        let counts = Dictionary(items.map { ($0.restSeconds, 1) }, uniquingKeysWith: +)
+        guard let most = counts.values.max() else { return defaultRestSeconds }
+        return items.first { counts[$0.restSeconds] == most }?.restSeconds ?? defaultRestSeconds
+    }
+
     /// Duração estimada (RN-SAU-TREINO-015): por série, 3 s por repetição (ou a duração) + descanso; + 60 s por
     /// exercício; num superset, o descanso somado entra uma vez por rodada. Arredondada para minutos.
     public static func estimatedMinutes(_ items: [WorkoutItem]) -> Int {
