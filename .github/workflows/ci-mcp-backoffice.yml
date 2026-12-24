@@ -34,7 +34,7 @@ jobs:
         run: |
           if [ "${{ github.event_name }}" != "pull_request" ]; then echo "mcp=true" >> "$GITHUB_OUTPUT"; exit 0; fi
           changed=$(git diff --name-only "$BASE" HEAD)
-          if echo "$changed" | grep -qE '^(codigo/servicos/mcp-backoffice/|codigo/servicos/api-agente/src/adapters/inbound/|codigo/servicos/servicos-cqrs/|codigo/pacotes/service-kit/|codigo/contratos/|01-requisitos-funcionais/_artefatos/dados-de-exemplo/|codigo/(package\.json|pnpm-workspace\.yaml|pnpm-lock\.yaml|tsconfig\.base\.json|\.nvmrc|\.npmrc)$|\.github/workflows/ci-mcp-backoffice\.yml$|\.github/actions/node-setup/)'; then
+          if echo "$changed" | grep -qE '^(codigo/servicos/mcp-backoffice/|codigo/servicos/servicos-cqrs/|codigo/pacotes/service-kit/|codigo/contratos/|01-requisitos-funcionais/_artefatos/dados-de-exemplo/|codigo/(package\.json|pnpm-workspace\.yaml|pnpm-lock\.yaml|tsconfig\.base\.json|\.nvmrc)$|\.github/workflows/ci-mcp-backoffice\.yml$|\.github/actions/node-setup/)'; then
             echo "mcp=true" >> "$GITHUB_OUTPUT"
           else
             echo "mcp=false" >> "$GITHUB_OUTPUT"
