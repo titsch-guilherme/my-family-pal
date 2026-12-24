@@ -13,6 +13,8 @@ export interface Config {
   readonly tableName: string | undefined;
   /** Of the conversations that people send to the team. */
   readonly sharedTableName: string | undefined;
+  /** Bucket of the photos waiting to be read. `undefined`: no photos in this environment. */
+  readonly photoBucket: string | undefined;
   readonly port: number;
   /** Origin of the CQRS services (`https://<api of the environment>`): the only host the agent calls with the token. */
   readonly apiBaseUrl: string;
@@ -100,6 +102,7 @@ export const loadConfig = (vars: Vars): Config => {
     store,
     tableName: vars.TABLE_NAME,
     sharedTableName: vars.SHARED_TABLE_NAME,
+    photoBucket: vars.PHOTO_BUCKET || undefined,
     port: Number(vars.PORT ?? 8080),
     apiBaseUrl,
     cognito,

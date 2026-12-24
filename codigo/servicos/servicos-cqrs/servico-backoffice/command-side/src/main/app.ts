@@ -1,9 +1,9 @@
+import { createAdminApi } from '@mfp/admin-kit';
 import { createServiceApp, type ServiceApp } from '@mfp/service-kit';
-import { COMMAND_OPERATIONS, registerCommandRoutes } from '../adapters/inbound/http/command-routes.ts';
-import { QUERY_OPERATIONS, registerQueryRoutes } from '../adapters/inbound/http/query-routes.ts';
-import { installOperatorSession } from '../adapters/inbound/http/session-hook.ts';
+import { registerCommandRoutes } from '../adapters/inbound/http/command-routes.ts';
+import { registerQueryRoutes } from '../adapters/inbound/http/query-routes.ts';
 import { registerTestOperatorRoutes } from '../adapters/inbound/http/test-operator-routes.ts';
-import { SERVICE_NAME } from '../service-info.ts';
+import { API_MAJOR, SERVICE_NAME, SERVICE_SLUG } from '../service-info.ts';
 import type { Container } from './container.ts';
 
 export interface AppExtras {
@@ -12,7 +12,7 @@ export interface AppExtras {
 
 /** The app of one side: each Lambda serves only its own routes, with its own permissions. */
 export const buildApp = (container: Container, side: 'command' | 'query', extras: AppExtras = {}): ServiceApp => {
-  const { config, claims, open, auditor, stores, clock, ids, commands, queries, testOperators } = container;
+  const { config, claims, operators, trail, channels, stores, clock, ids, commands, queries, testOperators } = container;
   const app = createServiceApp({
     service: `${SERVICE_NAME}-${side}`,
     side,
@@ -26,10 +26,20 @@ export const buildApp = (container: Container, side: 'command' | 'query', extras
     ...(config.pseudonymSecret ? { pseudonymSecret: config.pseudonymSecret } : {}),
     ...(extras.logStream ? { logStream: extras.logStream } : {}),
   });
-  installOperatorSession(app, { side, operations: side === 'command' ? COMMAND_OPERATIONS : QUERY_OPERATIONS, claims, open, auditor });
+  const admin = createAdminApi(app, {
+    slug: SERVICE_SLUG,
+    major: API_MAJOR,
+    claims,
+    operators,
+    channels,
+    confirmations: stores.confirmations,
+    trail,
+    clock,
+    ids,
+  });
   if (side === 'command') {
-    registerCommandRoutes(app, { handlers: commands, confirmations: stores.confirmations, auditor, clock, ids });
+    registerCommandRoutes(admin, commands);
     if (config.testOperatorKey) registerTestOperatorRoutes(app, testOperators, config.testOperatorKey);
-  } else registerQueryRoutes(app, queries, auditor);
+  } else registerQueryRoutes(admin, queries);
   return app;
 };

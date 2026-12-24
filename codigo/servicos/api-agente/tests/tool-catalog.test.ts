@@ -5,6 +5,7 @@ import { OUTPUT as TEXTS_OUTPUT, generate as generateTexts } from '../scripts/ge
 import { OUTPUT, generate } from '../scripts/generate-tools.ts';
 import { createToolCatalog } from '../src/adapters/outbound/tools/contract-tools.ts';
 import { ServiceClient } from '../src/adapters/outbound/tools/service-client.ts';
+import { PHOTO_SENT } from '../src/domain/photo.ts';
 import { SUGGESTION_TEXTS } from '../src/domain/message-request.ts';
 import { NOTICES, refusalNotice } from '../src/domain/notices.ts';
 
@@ -15,7 +16,7 @@ describe('tools (ADR-0052 §3)', () => {
     expect(readFileSync(OUTPUT, 'utf8')).toBe(generate());
   });
 
-  it('only look things up or have a card, and the invite link is not one of them (RN-IA-CONVERSA-011)', () => {
+  it('only look things up, have a card or show a button (RN-IA-CONVERSA-011)', () => {
     const { offeredTo } = createToolCatalog(new ServiceClient('https://api.example.com'));
     const names = offeredTo('admin').map(({ name }) => name);
     expect(names.filter((name) => !/^(get|list|search|lookup|calculate)_/.test(name))).toEqual([
@@ -30,8 +31,10 @@ describe('tools (ADR-0052 §3)', () => {
       'copy_diary_meal',
       'copy_workout',
       'create_custom_exercise',
+      'create_dependent_link_invite',
       'create_food',
       'create_goal',
+      'create_invite',
       'create_workout',
       'delete_custom_exercise',
       'delete_diary_entry',
@@ -57,12 +60,14 @@ describe('tools (ADR-0052 §3)', () => {
       'remove_member',
       'remove_workout_from_plan',
       'rename_family',
+      'renew_invite',
       'revoke_admin_role',
       'set_dietary_restrictions',
       'set_favorite_item',
       'set_food_allergens',
       'set_member_macro_targets',
       'set_workout_plan',
+      'share_invite_again',
       'unlink_dependent_account',
       'update_custom_exercise',
       'update_diary_entry',
@@ -70,15 +75,15 @@ describe('tools (ADR-0052 §3)', () => {
       'update_goal',
       'update_member_name',
       'update_menu_meal',
+      'update_my_preferences',
       'update_progress_entry',
       'update_recipe',
       'update_workout',
       'ask_to_choose',
     ]);
-    expect(names).not.toContain('get_invite_share_link');
     expect(offeredTo('dependent').length).toBeLessThan(names.length);
     const ofMembers = new Set(offeredTo('member').map(({ name }) => name));
-    expect(names.filter((name) => !ofMembers.has(name))).toEqual(['promote_member_to_admin', 'rename_family', 'revoke_admin_role']);
+    expect(names.filter((name) => !ofMembers.has(name))).toEqual(['create_invite', 'promote_member_to_admin', 'rename_family', 'revoke_admin_role']);
   });
 });
 
@@ -91,6 +96,10 @@ describe('text catalog', () => {
     for (const [id, text] of Object.entries(SUGGESTION_TEXTS)) {
       expect(text).toEqual({ 'pt-BR': texts[`assistant.suggestion.${id}`]?.['pt-BR'], 'en-US': texts[`assistant.suggestion.${id}`]?.['en-US'] });
     }
+  });
+
+  it('a conversation started by a photo alone is named as the mark of the photo', () => {
+    expect(PHOTO_SENT).toEqual({ 'pt-BR': texts['assistant.photoSent']?.['pt-BR'], 'en-US': texts['assistant.photoSent']?.['en-US'] });
   });
 
   it('has every notice and status the agent sends', () => {

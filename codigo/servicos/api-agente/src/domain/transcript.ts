@@ -38,6 +38,10 @@ const cardText = (part: MessagePart, interrupted: boolean, asked: Asked | undefi
       const { options, selectedOptionId } = part;
       return JSON.stringify({ askedWhich: options, ...(selectedOptionId ? { chosenId: selectedOptionId } : {}) });
     }
+    case 'device_action':
+      return JSON.stringify({ button: part.action });
+    case 'attachment':
+      return JSON.stringify({ photo: 'sent' });
     case 'notice':
       return part.messageKey === 'assistant.error.partial' ? JSON.stringify({ notDone: (part.params as { item: string }).item }) : undefined;
     default:
@@ -105,7 +109,7 @@ const withoutRefused = (messages: readonly Message[]): Message[] => {
 };
 
 /**
- * Only text and what became of the cards, after a digest of what is older, starting with the person and with the roles taking turns: an answer that failed leaves two in a row.
+ * Only text, what became of the cards and where a photo was sent, after a digest of what is older, starting with the person and with the roles taking turns: an answer that failed leaves two in a row.
  * What the content filter refused stays out: only the request of now goes through it, so it would get in with the next one.
  */
 export const transcriptOf = (messages: readonly Message[], asked?: Asked): TranscriptEntry[] => {
