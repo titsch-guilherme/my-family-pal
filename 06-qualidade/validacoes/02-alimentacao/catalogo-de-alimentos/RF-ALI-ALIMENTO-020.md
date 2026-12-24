@@ -84,7 +84,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
-| E1 | 2026-12-24 | `1aa29d300` | Local (Vitest) | passou | PR da carga e do serviço; suítes inteiras do `servico-alimentacao`: 265 testes no command-side e 272 no query-side |
+| E1 | 2026-12-24 | `1aa29d300` | Local (Vitest) | passou | PR #636, da carga e do serviço; suítes inteiras do `servico-alimentacao`: 265 testes no command-side e 272 no query-side |
 
 ## 3. RNF verificados junto
 

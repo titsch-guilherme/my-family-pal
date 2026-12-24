@@ -61,7 +61,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|
 | E1 | 2026-12-24 | `bfcb2da91` | Local (Vitest) | passou | PR das receitas na API de gestão; resultados em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
 | E2 | 2026-12-24 | `edac3e745` | Local (Vitest) | passou | PR dos alimentos, das metas e das restrições na API de gestão. Idioma dos ingredientes nos comandos de receita (`locale`, PR 508), com teste novo no C01; resultados em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
-| E3 | 2026-12-24 | `79142362f` | Local (Vitest) | passou | PR da carga dos produtos de marca: `dataSource` no detalhe do alimento; command-side 297 e query-side 300 passaram |
+| E3 | 2026-12-24 | `79142362f` | Local (Vitest) | passou | PR #636, da carga dos produtos de marca: `dataSource` no detalhe do alimento; command-side 297 e query-side 300 passaram |
 
 ## 3. RNF verificados junto
 

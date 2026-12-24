@@ -66,7 +66,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E1 | 2026-12-24 | `d4ffe4c1d` | Local (Vitest) | passou | PR dos alimentos, das metas e das restrições na API de gestão; resultados em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
 | E2 | 2026-12-24 | `ab5e26e27` | Local (Vitest) | passou | PR dos alimentos, das metas e das restrições na API de gestão. Contratos de busca e detalhe de alimento mudados na main, sem mudança no código destas operações; resultados em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
 | E3 | 2026-12-24 | `bacc6077f` | Local (Vitest) | passou | PR #611, na revisão, depois de trazer a main com o alimento composto (PR 580): command-side 276 e query-side 283 passaram |
-| E4 | 2026-12-24 | `79142362f` | Local (Vitest) | passou | PR da carga dos produtos de marca: `dataSource` no detalhe do alimento; command-side 297 e query-side 300 passaram |
+| E4 | 2026-12-24 | `79142362f` | Local (Vitest) | passou | PR #636, da carga dos produtos de marca: `dataSource` no detalhe do alimento; command-side 297 e query-side 300 passaram |
 
 ## 3. RNF verificados junto
 
