@@ -22,6 +22,7 @@ export interface ToolContext {
   readonly member: MemberContext;
   readonly locale: Locale;
   readonly conversationId: string;
+  readonly now: Date;
   /** Local date of the person (YYYY-MM-DD). */
   readonly today: string;
 }
