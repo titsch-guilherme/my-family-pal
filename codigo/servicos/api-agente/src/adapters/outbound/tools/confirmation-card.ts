@@ -1,0 +1,66 @@
+import type { ConfirmationSummary } from '../../../domain/pending-action.ts';
+import type { Locale } from '../../../domain/message-request.ts';
+import type { ToolContext } from '../../../ports/tools.ts';
+import { MAX_VALUE, textOf, type Params, type TextKey } from './labels.ts';
+import { isRefusal, reading, type Read, type Refusal } from './reads.ts';
+import type { ServiceClient } from './service-client.ts';
+
+export type Args = Readonly<Record<string, unknown>>;
+type Detail = 'who' | 'effect' | 'data' | 'change';
+
+/** What a confirmation says, by keys of the text catalog. */
+export interface Card {
+  readonly title: TextKey;
+  readonly params?: Params;
+  /** A key can have several lines: `item` picks one. */
+  readonly details: ReadonlyArray<readonly [label: Detail, content: { readonly text: TextKey; readonly item?: number; readonly params?: Params } | string]>;
+  readonly confirm?: string;
+  readonly irreversible?: boolean;
+  readonly target?: ConfirmationSummary['target'];
+  /** What the title alone does not say, for the line of a list. */
+  readonly note?: string;
+  /** Line for the record of actions, when the title can have a health value (RN-IA-LIMITES-015). */
+  readonly record?: string;
+  /** Only of a command whose level depends on what it changes. */
+  readonly level?: ConfirmationSummary['level'];
+}
+
+export interface Described {
+  readonly summary: Omit<ConfirmationSummary, 'level'>;
+  /** The whole change in one line, for a list of them. */
+  readonly line: string;
+  readonly record?: string;
+  readonly level?: ConfirmationSummary['level'];
+}
+
+/** What the card says about an action, read from the services: the model only chose the ids. */
+export type Describe = (services: ServiceClient, context: ToolContext, args: Args) => Promise<Described | Refusal>;
+
+const cardOf = ({ title, params, details, confirm, irreversible, target, note, record, level }: Card, locale: Locale): Described => ({
+  summary: {
+    titleKey: title,
+    ...(params ? { titleParams: params } : {}),
+    details: details.map(([label, content]) => ({
+      labelKey: `assistant.confirm.label.${label}`,
+      value: typeof content === 'string' ? content.slice(0, MAX_VALUE) : textOf(content.text, locale, content.params ?? params, content.item),
+    })),
+    ...(irreversible ? { consequenceKey: 'assistant.confirm.irreversible' } : {}),
+    confirmLabelKey: confirm ?? 'assistant.confirm.confirm',
+    ...(target ? { target } : {}),
+  },
+  // The titles are questions in the dialogs of the screens.
+  line: [textOf(title, locale, params).replace(/\?$/, ''), ...(note ? [note] : [])].join(': ').slice(0, MAX_VALUE),
+  ...(record ? { record } : {}),
+  ...(level ? { level } : {}),
+});
+
+export const card =
+  (build: (read: Read, args: Args, context: ToolContext) => Promise<Card | Refusal>): Describe =>
+  async (services, context, args) => {
+    const built = await reading(services, context, (read) => build(read, args, context));
+    return isRefusal(built) ? built : cardOf(built, context.locale);
+  };
+
+/** The card says whose it is when it is not of the person of the chat. */
+export const cardOfSomeone = ({ target }: { readonly target?: Card['target'] }, ...details: Card['details']): Pick<Card, 'details' | 'target' | 'note'> =>
+  target ? { details: [['who', target.displayName], ...details], target, note: target.displayName } : { details };

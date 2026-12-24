@@ -1,58 +1,9 @@
-import type { ConfirmationSummary } from '../../../domain/pending-action.ts';
-import type { Locale } from '../../../domain/message-request.ts';
 import type { ToolContext } from '../../../ports/tools.ts';
+import { card, cardOfSomeone, type Args, type Card, type Describe } from './confirmation-card.ts';
 import { findDiaryEntry, findProgressEntry } from './entries.ts';
-import { MAX_VALUE, amountLabel, dateLabel, joined, mealLabel, measureLabel, numberLabel, textOf, type Params, type TextKey } from './labels.ts';
-import { NOT_FOUND, findMember, invalid, isRefusal, reading, targetOf, type Member, type Read, type Refusal } from './reads.ts';
-import type { ServiceClient } from './service-client.ts';
-
-type Args = Readonly<Record<string, unknown>>;
-type Detail = 'who' | 'effect' | 'data' | 'change';
-
-/** What a confirmation says, by keys of the text catalog. */
-interface Card {
-  readonly title: TextKey;
-  readonly params?: Params;
-  /** A key can have several lines: `item` picks one. */
-  readonly details: ReadonlyArray<readonly [label: Detail, content: { readonly text: TextKey; readonly item?: number; readonly params?: Params } | string]>;
-  readonly confirm?: string;
-  readonly irreversible?: boolean;
-  readonly target?: ConfirmationSummary['target'];
-  /** What the title alone does not say, for the line of a list. */
-  readonly note?: string;
-}
-
-export interface Described {
-  readonly summary: Omit<ConfirmationSummary, 'level'>;
-  /** The whole change in one line, for a list of them. */
-  readonly line: string;
-}
-
-/** What the card says about an action, read from the services: the model only chose the ids. */
-export type Describe = (services: ServiceClient, context: ToolContext, args: Args) => Promise<Described | Refusal>;
-
-const cardOf = ({ title, params, details, confirm, irreversible, target, note }: Card, locale: Locale): Described => ({
-  summary: {
-    titleKey: title,
-    ...(params ? { titleParams: params } : {}),
-    details: details.map(([label, content]) => ({
-      labelKey: `assistant.confirm.label.${label}`,
-      value: typeof content === 'string' ? content.slice(0, MAX_VALUE) : textOf(content.text, locale, content.params ?? params, content.item),
-    })),
-    ...(irreversible ? { consequenceKey: 'assistant.confirm.irreversible' } : {}),
-    confirmLabelKey: confirm ?? 'assistant.confirm.confirm',
-    ...(target ? { target } : {}),
-  },
-  // The titles are questions in the dialogs of the screens.
-  line: [textOf(title, locale, params).replace(/\?$/, ''), ...(note ? [note] : [])].join(': ').slice(0, MAX_VALUE),
-});
-
-const card =
-  (build: (read: Read, args: Args, context: ToolContext) => Promise<Card | Refusal>): Describe =>
-  async (services, context, args) => {
-    const built = await reading(services, context, (read) => build(read, args, context));
-    return isRefusal(built) ? built : cardOf(built, context.locale);
-  };
+import { deleteGoal, recordBodyAssessment } from './goals.ts';
+import { amountLabel, dateLabel, joined, mealLabel, measureLabel, numberLabel, type TextKey } from './labels.ts';
+import { NOT_FOUND, findMember, invalid, isRefusal, targetOf, type Member, type Refusal } from './reads.ts';
 
 /** A card about one member of the family, who has to be in it now. */
 const memberCard = (build: (member: Member, args: Args, context: ToolContext) => Card | Refusal): Describe =>
@@ -145,10 +96,6 @@ export const leaveFamily = card(async (read, _args, { member }) => {
   };
 });
 
-/** The card says whose it is when it is not of the person of the chat. */
-const cardOfSomeone = ({ target }: { readonly target?: Card['target'] }, ...details: Card['details']): Pick<Card, 'details' | 'target' | 'note'> =>
-  target ? { details: [['who', target.displayName], ...details], target, note: target.displayName } : { details };
-
 const deleteWorkout = card(async (read, { workoutId }, context) => {
   const { name, memberId } = await read<{ name: string; memberId: string }>('health', 'GetWorkout', { workoutId: String(workoutId) });
   const whose = await targetOf(read, context, memberId);
@@ -188,10 +135,12 @@ export const CONFIRMATIONS: Readonly<Record<string, Describe>> = {
   ConvertDependentToAdult: convertToAdult,
   DeleteDiaryEntry: deleteDiaryEntry,
   DeleteFood: deleteItem('GetFood', 'foodId', 'nutrition.deleteNamed', 'foods.deleteBody'),
+  DeleteGoal: deleteGoal,
   DeleteProgressEntry: deleteProgressEntry,
   DeleteRecipe: deleteItem('GetRecipe', 'recipeId', 'nutrition.deleteNamed', 'recipes.deleteBodyPlain'),
   DeleteWorkout: deleteWorkout,
   LeaveFamily: leaveFamily,
+  RecordBodyAssessment: recordBodyAssessment,
   RemoveMember: removeMember,
   RenameFamily: renameFamily,
   RevokeInvite: cancelInvite,

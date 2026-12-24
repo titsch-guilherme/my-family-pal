@@ -1,3 +1,4 @@
+import { randomUUID } from 'node:crypto';
 import { Ajv2020, type ValidateFunction } from 'ajv/dist/2020.js';
 import addFormats from 'ajv-formats';
 import type { ServiceSlug } from '@mfp/contracts';
@@ -18,8 +19,8 @@ export interface ToolDefinition {
   readonly kind: 'query' | 'command';
   readonly operation: string;
   readonly description: string;
-  /** Level fixed by the contract. A command without it is made right away. */
-  readonly confirmation?: 'simple' | 'reinforced';
+  /** Level of the contract; `conditional`: its card decides. A command without it is made right away. */
+  readonly confirmation?: 'simple' | 'reinforced' | 'conditional';
   readonly adultsOnly: boolean;
   /** Parameters filled by the system, that the model does not see. */
   readonly systemParams: readonly string[];
@@ -29,6 +30,8 @@ export interface ToolDefinition {
   readonly defaultsToSelf?: boolean;
   /** Parameters that only find what the command is about, for its card: the command does not have them. */
   readonly lookupParams?: readonly string[];
+  /** Id the contract asks the client for: one for each proposal, so that the same touch never records twice. */
+  readonly newIdParam?: string;
   readonly inputSchema: { readonly type: string; readonly additionalProperties: boolean; readonly properties: object; readonly required: readonly string[] };
 }
 
@@ -67,15 +70,18 @@ const query =
 
 /** Never sends the command: describes it, for the person to decide with a touch (RN-IA-LIMITES-005). */
 const proposal = (definition: ToolDefinition, services: ServiceClient): AssistantTool['run'] => {
-  const { name, service, operation, confirmation: level = 'simple' } = definition;
+  const { name, service, operation, confirmation = 'simple' } = definition;
   const describe = CONFIRMATIONS[operation];
   if (!describe) throw new Error(`${operation} has no confirmation card.`);
   return async (context, args) => {
     const chosen = { ...targeted(definition, context, args), ...definition.fixedParams };
     const described = await describe(services, context, chosen);
     if (!('summary' in described)) return outcomeOf(described);
-    const body = bodyOf(definition, context, chosen);
-    return { state: 'to_confirm', draft: { step: { tool: name, command: { service, name: operation, body }, line: described.line, level, ...(described.summary.target ? { target: described.summary.target } : {}) }, summary: { level, ...described.summary } } };
+    const { summary, line, record } = described;
+    // The highest, when a card does not say it.
+    const level = confirmation === 'conditional' ? (described.level ?? 'reinforced') : confirmation;
+    const body = { ...bodyOf(definition, context, chosen), ...(definition.newIdParam ? { [definition.newIdParam]: randomUUID() } : {}) };
+    return { state: 'to_confirm', draft: { step: { tool: name, command: { service, name: operation, body }, line, level, ...(record ? { record } : {}), ...(summary.target ? { target: summary.target } : {}) }, summary: { level, ...summary } } };
   };
 };
 
@@ -102,8 +108,9 @@ const direct = (definition: ToolDefinition, services: ServiceClient): Pick<Assis
           const { caller, conversationId } = context;
           const outcome = outcomeOf(await services.send(caller, service, operation, { body, conversationId, idempotencyKey }));
           if (outcome.state !== 'ok') return outcome;
-          const undo = command.undo?.((outcome.result as { result: unknown }).result);
-          return { state: 'done', card: resultCard(service, command), ...(undo ? { undo } : {}) };
+          const { result } = outcome.result as { result: unknown };
+          const undo = command.undo?.(result);
+          return { state: 'done', card: resultCard(service, command, result), ...(undo ? { undo } : {}) };
         },
       };
     },

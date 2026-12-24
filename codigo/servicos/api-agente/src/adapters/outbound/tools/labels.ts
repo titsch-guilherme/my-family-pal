@@ -19,10 +19,14 @@ export const joined = (...pieces: ReadonlyArray<string | undefined>): string => 
 
 export const numberLabel = (value: number, locale: Locale): string => new Intl.NumberFormat(locale, { maximumFractionDigits: 2 }).format(value);
 
-export const dateLabel = (date: string, { locale, today }: Pick<ToolContext, 'locale' | 'today'>): string => {
-  if (date === today) return textOf('goals.dateToday', locale);
-  if (date === dayBefore(today)) return textOf('goals.dateYesterday', locale);
-  return new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(`${date}T00:00:00Z`));
+/** With the year only when it is another one. */
+export const dayLabel = (date: string, { locale, today }: Pick<ToolContext, 'locale' | 'today'>): string =>
+  new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'long', timeZone: 'UTC', ...(date.slice(0, 4) === today.slice(0, 4) ? {} : { year: 'numeric' }) }).format(new Date(`${date}T00:00:00Z`));
+
+export const dateLabel = (date: string, context: Pick<ToolContext, 'locale' | 'today'>): string => {
+  if (date === context.today) return textOf('goals.dateToday', context.locale);
+  if (date === dayBefore(context.today)) return textOf('goals.dateYesterday', context.locale);
+  return dayLabel(date, context);
 };
 
 export interface Measured {

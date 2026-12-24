@@ -3,6 +3,7 @@ import type { MessagePart } from '../../../domain/conversation.ts';
 import type { ActionStep, PendingCommand } from '../../../domain/pending-action.ts';
 import type { ToolContext } from '../../../ports/tools.ts';
 import { diaryOf, findDiaryEntry, findProgressEntry, recordedMeasure } from './entries.ts';
+import { createGoal, updateGoal } from './goals.ts';
 import { amountLabel, dateLabel, joined, mealLabel, measureLabel, numberLabel, textOf, type Meal, type Measured, type TextKey } from './labels.ts';
 import { invalid, isRefusal, targetOf, type Read, type Refusal } from './reads.ts';
 
@@ -16,6 +17,8 @@ export interface DirectCommand {
   readonly target?: ActionStep['target'];
   /** Card shown after it is made. */
   readonly result: { readonly title: string; readonly meta?: string; readonly link: { readonly destination: string; readonly entityId?: string } };
+  /** Id of what was created, for the link of the card. */
+  readonly createdId?: (result: unknown) => string;
   /** Only of a simple record: the command that deletes what was created, from the result of the one that created it. */
   readonly undo?: (result: unknown) => PendingCommand;
 }
@@ -97,9 +100,11 @@ export const RESULTS: Readonly<Record<string, DescribeDirect>> = {
     value: String(displayName),
     result: { title: String(displayName), meta: textOf('badge.dependent', locale), link: { destination: 'family' } },
   }),
+  CreateGoal: createGoal,
   LogPlannedMeal: logPlannedMeal,
   RecordProgress: recordProgress,
   UpdateDiaryEntry: updateDiaryEntry,
+  UpdateGoal: updateGoal,
   UpdateMemberProfile: ({ memberId, displayName }) => ({
     title: 'adult.editName',
     value: String(displayName),
@@ -110,10 +115,11 @@ export const RESULTS: Readonly<Record<string, DescribeDirect>> = {
 };
 
 /** `target` only for data of someone: in the family, the title already says who it is. */
-export const resultCard = (domain: ServiceSlug, { result, target }: DirectCommand): MessagePart => ({
+export const resultCard = (domain: ServiceSlug, { result, target, createdId }: DirectCommand, made?: unknown): MessagePart => ({
   type: 'result_card',
   domain,
   ...result,
   title: result.title.slice(0, MAX_TITLE),
+  ...(createdId ? { link: { ...result.link, entityId: createdId(made) } } : {}),
   ...(target && domain !== 'family' ? { target } : {}),
 });

@@ -20,19 +20,23 @@ const COMMANDS = new Set([
   'AddDependent',
   'ChangeMemberRole',
   'ConvertDependentToAdult',
+  'CreateGoal',
   'DeleteDiaryEntry',
   'DeleteFood',
+  'DeleteGoal',
   'DeleteProgressEntry',
   'DeleteRecipe',
   'DeleteWorkout',
   'LeaveFamily',
   'LogPlannedMeal',
+  'RecordBodyAssessment',
   'RecordProgress',
   'RemoveMember',
   'RenameFamily',
   'RevokeInvite',
   'UnlinkAccountFromMember',
   'UpdateDiaryEntry',
+  'UpdateGoal',
   'UpdateMemberProfile',
   'UpdateProgressEntry',
 ]);
@@ -61,8 +65,14 @@ const LOOKUP_PARAMS: Readonly<Record<string, Readonly<Record<string, object>>>> 
   UpdateProgressEntry: PROGRESS_LOOKUP,
 };
 
-/** `replacement`: what was eaten instead goes in the diary as any other food, chosen by the person on a card (ADR-0054). */
-const HIDDEN_PARAMS = new Set(['replacement']);
+/**
+ * `replacement`: what was eaten instead goes in the diary as any other food, chosen by the person on a card (ADR-0054).
+ * `estimateInputs`: sex and birth date change the health profile, which is only done on its screens.
+ */
+const HIDDEN_PARAMS = new Set(['replacement', 'estimateInputs']);
+
+/** Ids the client creates: the tool does it. */
+const NEW_ID_PARAMS: Readonly<Record<string, string>> = { RecordBodyAssessment: 'assessmentId' };
 
 /** The context comes from the system, never from the model (ADR-0052 §2); `versions` is a detail of the clients. */
 const SYSTEM_PARAMS = new Set(['familyId', 'locale', 'versions', 'minVersion']);
@@ -87,13 +97,13 @@ const adultsOnly = (authorization: string): boolean => !/^self$|dependent com co
 const toolsOf = (service: string, kind: 'query' | 'command', contract: Omit<Contract, 'properties'>, params: Schema) => {
   const { tool, confirmation, description } = contract['x-assistant'] as NonNullable<Contract['x-assistant']>;
   if (kind === 'query' && confirmation !== 'none') throw new Error(`${contract.title}: a query never asks for confirmation.`);
-  if (confirmation === 'conditional') throw new Error(`${contract.title}: only commands with a fixed level are ready.`);
   const names = Object.keys(params.properties);
   return tool.split(' | ').map((toolName) => {
     const fixedParams = FIXED_PARAMS[toolName];
     const lookup = LOOKUP_PARAMS[contract.title] ?? {};
+    const newIdParam = NEW_ID_PARAMS[contract.title];
     const properties: Record<string, object> = {
-      ...Object.fromEntries(Object.entries(params.properties).filter(([name]) => !SYSTEM_PARAMS.has(name) && !HIDDEN_PARAMS.has(name) && !(fixedParams && name in fixedParams))),
+      ...Object.fromEntries(Object.entries(params.properties).filter(([name]) => !SYSTEM_PARAMS.has(name) && !HIDDEN_PARAMS.has(name) && name !== newIdParam && !(fixedParams && name in fixedParams))),
       ...lookup,
     };
     // Who a command of the family is about is never a guess; everywhere else, it is the person of the chat (RN-IA-FERRAMENTAS-005).
@@ -111,6 +121,7 @@ const toolsOf = (service: string, kind: 'query' | 'command', contract: Omit<Cont
       ...(fixedParams ? { fixedParams } : {}),
       ...(defaultsToSelf ? { defaultsToSelf } : {}),
       ...(contract.title in LOOKUP_PARAMS ? { lookupParams: Object.keys(lookup) } : {}),
+      ...(newIdParam ? { newIdParam } : {}),
       inputSchema: {
         type: 'object',
         additionalProperties: false,

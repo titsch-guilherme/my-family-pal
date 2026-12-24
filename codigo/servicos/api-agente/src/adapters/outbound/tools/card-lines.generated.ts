@@ -88,6 +88,22 @@ export const TEXTS = {
       "As receitas que {name} criou continuam na família."
     ]
   },
+  "assessment.confirmTitle": {
+    "en-US": [
+      "Save the assessment from {date}?"
+    ],
+    "pt-BR": [
+      "Salvar a avaliação de {date}?"
+    ]
+  },
+  "assessment.protocolCustomName": {
+    "en-US": [
+      "Custom assessment"
+    ],
+    "pt-BR": [
+      "Avaliação livre"
+    ]
+  },
   "assistant.actions.summary.logWeight": {
     "en-US": [
       "Logged the weight"
@@ -232,6 +248,46 @@ export const TEXTS = {
       "Ele sai da busca da família. Os registros do diário e as receitas que já o usam guardam os valores e não mudam."
     ]
   },
+  "goals.archive": {
+    "en-US": [
+      "Archive"
+    ],
+    "pt-BR": [
+      "Arquivar"
+    ]
+  },
+  "goals.archived": {
+    "en-US": [
+      "Archived"
+    ],
+    "pt-BR": [
+      "Arquivado"
+    ]
+  },
+  "goals.completeGoal": {
+    "en-US": [
+      "Complete goal"
+    ],
+    "pt-BR": [
+      "Concluir objetivo"
+    ]
+  },
+  "goals.completed": {
+    "en-US": [
+      "Completed"
+    ],
+    "pt-BR": [
+      "Concluído"
+    ]
+  },
+  "goals.create": {
+    "en-US": [
+      "Create goal"
+    ],
+    "pt-BR": [
+      "Criar objetivo"
+    ]
+  },
   "goals.dateToday": {
     "en-US": [
       "Today"
@@ -246,6 +302,70 @@ export const TEXTS = {
     ],
     "pt-BR": [
       "Ontem"
+    ]
+  },
+  "goals.deleteBody": {
+    "en-US": [
+      "This goal's {count} {measure} entries will also be deleted, and this can't be undone. To just remove it from the list, archive it."
+    ],
+    "pt-BR": [
+      "Os {count} registros de {measure} deste objetivo também serão apagados, e isso não pode ser desfeito. Se quiser só tirar da lista, arquive."
+    ]
+  },
+  "goals.deleteSimpleBody": {
+    "en-US": [
+      "This goal only has its starting entry, which will also be deleted."
+    ],
+    "pt-BR": [
+      "O objetivo só tem o registro de partida, que também será apagado."
+    ]
+  },
+  "goals.deleteTitle": {
+    "en-US": [
+      "Delete “{name}”?"
+    ],
+    "pt-BR": [
+      "Excluir “{name}”?"
+    ]
+  },
+  "goals.due": {
+    "en-US": [
+      "due {date}"
+    ],
+    "pt-BR": [
+      "prazo {date}"
+    ]
+  },
+  "goals.editTitle": {
+    "en-US": [
+      "Edit goal"
+    ],
+    "pt-BR": [
+      "Editar objetivo"
+    ]
+  },
+  "goals.noDeadline": {
+    "en-US": [
+      "no deadline"
+    ],
+    "pt-BR": [
+      "sem prazo"
+    ]
+  },
+  "goals.percentDone": {
+    "en-US": [
+      "{percent} complete"
+    ],
+    "pt-BR": [
+      "{percent} concluído"
+    ]
+  },
+  "goals.reactivate": {
+    "en-US": [
+      "Reactivate"
+    ],
+    "pt-BR": [
+      "Reativar"
     ]
   },
   "nutrition.afternoonSnack": {
@@ -479,5 +599,61 @@ export const MEASURES: Readonly<Record<string, { readonly unit: string; readonly
     "unit": "mm",
     "en-US": "Thigh",
     "pt-BR": "Coxa"
+  }
+};
+
+export const PROTOCOLS: Readonly<Record<string, { readonly 'en-US': string; readonly 'pt-BR': string; readonly measures: readonly string[] }>> = {
+  "jackson-pollock-3-male": {
+    "pt-BR": "3 dobras (Jackson e Pollock, homens)",
+    "en-US": "3-site skinfold (Jackson & Pollock, men)",
+    "measures": [
+      "skinfold-chest",
+      "skinfold-abdominal",
+      "skinfold-thigh"
+    ]
+  },
+  "jackson-pollock-3-female": {
+    "pt-BR": "3 dobras (Jackson e Pollock, mulheres)",
+    "en-US": "3-site skinfold (Jackson & Pollock, women)",
+    "measures": [
+      "skinfold-triceps",
+      "skinfold-suprailiac",
+      "skinfold-thigh"
+    ]
+  },
+  "jackson-pollock-7": {
+    "pt-BR": "7 dobras (Jackson e Pollock)",
+    "en-US": "7-site skinfold (Jackson & Pollock)",
+    "measures": [
+      "skinfold-chest",
+      "skinfold-midaxillary",
+      "skinfold-triceps",
+      "skinfold-subscapular",
+      "skinfold-abdominal",
+      "skinfold-suprailiac",
+      "skinfold-thigh"
+    ]
+  },
+  "circumferences-full": {
+    "pt-BR": "Circunferências completas",
+    "en-US": "Full circumferences",
+    "measures": [
+      "circumference-neck",
+      "circumference-shoulders",
+      "circumference-chest",
+      "circumference-waist",
+      "circumference-abdomen",
+      "circumference-hips",
+      "circumference-arm-relaxed-right",
+      "circumference-arm-relaxed-left",
+      "circumference-arm-flexed-right",
+      "circumference-arm-flexed-left",
+      "circumference-forearm-right",
+      "circumference-forearm-left",
+      "circumference-thigh-right",
+      "circumference-thigh-left",
+      "circumference-calf-right",
+      "circumference-calf-left"
+    ]
   }
 };
