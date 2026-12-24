@@ -3,6 +3,7 @@
 // the stage is called `agent`, so the paths are the public ones (`/agent/v1/...`).
 import { CfnOutput, Duration, Stack, type StackProps } from 'aws-cdk-lib';
 import * as apigateway from 'aws-cdk-lib/aws-apigateway';
+import * as cloudwatch from 'aws-cdk-lib/aws-cloudwatch';
 import type * as cognito from 'aws-cdk-lib/aws-cognito';
 import type * as dynamodb from 'aws-cdk-lib/aws-dynamodb';
 import type * as events from 'aws-cdk-lib/aws-events';
@@ -12,7 +13,7 @@ import * as logs from 'aws-cdk-lib/aws-logs';
 import * as ssm from 'aws-cdk-lib/aws-ssm';
 import type { Construct } from 'constructs';
 import type { EnvConfig } from '../../envs/_schema.ts';
-import type { AlarmTarget } from '../observability/alarms.ts';
+import { type AlarmTarget, alarm } from '../observability/alarms.ts';
 import { agentDist } from '../paths.ts';
 import { retainInProd } from '../removal.ts';
 import { BY_UPDATED_AT, SERVICE } from './agente-data-stack.ts';
@@ -79,6 +80,22 @@ export class AgenteStack extends Stack {
       assistantModel(this, prefix, props.settings.model, chat);
       assistantDashboard(this, `mfp-${config.name}-assistente`, chat.logGroup, props.settings.model.id);
     }
+
+    // A proposal is saved by several commands: when one fails and the ones before it cannot be undone, part of it stays
+    // in the family's data, and only someone of the team can put it right (ADR-0054 §5).
+    const notUndone = new logs.MetricFilter(this, 'ProposalNotUndone', {
+      logGroup: chat.logGroup,
+      filterPattern: logs.FilterPattern.stringValue('$.event', '=', 'proposal.not_undone'),
+      metricNamespace: 'MyFamilyPal/api-agente',
+      metricName: 'ProposalNotUndone',
+    });
+    alarm(this, props.alarms, 'ProposalNotUndoneAlarm', 'high', 'Assistant: a proposal was saved only in part, and what was saved could not be undone.', {
+      alarmName: 'assistant-proposal-not-undone',
+      metric: notUndone.metric({ period: Duration.minutes(5), statistic: 'Sum' }),
+      threshold: 0,
+      evaluationPeriods: 1,
+      comparisonOperator: cloudwatch.ComparisonOperator.GREATER_THAN_THRESHOLD,
+    });
 
     // A deleted account takes its conversations along (RN-IDF-AUTH-010, RN-IA-CONVERSA-010).
     const erasure = fn('AccountErasure', agentDist('account-erasure'), 'index.handler', { TABLE_NAME: props.table.tableName, ...pseudonym.variables }, 30);

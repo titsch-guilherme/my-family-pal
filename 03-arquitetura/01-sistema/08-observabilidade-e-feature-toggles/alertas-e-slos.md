@@ -45,6 +45,7 @@ Com baixo volume, o orçamento de erro é estatisticamente instável: usar os SL
 | Alto | Idade de mensagem SQS | Sem alarme próprio (ADR-0073): consumidor que falha ou é estrangulado aciona os alarmes de Lambda; dashboard "Mensageria e dados" |
 | Alto | EventBridge | `FailedInvocations` > 0 por 5 min na conta (ADR-0073) |
 | Alto | Assistente: falha de ferramenta | `ToolCall outcome=error` > 10% por 15 min |
+| Alto | Assistente: proposta salva pela metade | Log `proposal.not_undone` do `api-agente` > 0 em 5 min: um command da proposta falhou e o que já tinha sido salvo não pôde ser desfeito ([ADR-0054](../02-decisoes-adr/0054-propostas-do-assistente-com-salvamento-atomico.md) §5) |
 | Alto | Assistente: custo LLM | `LlmEstimatedCostUsd` diário > limite configurado; `FamiliesOverLlmCap` > 0 (famílias que atingiram o teto de US$ 3/mês, RNF-CUSTOS-006); `AWS/Bedrock` throttling |
 | Médio | Latência | p95 de queries > 1 s por 15 min; assistente primeiro token p95 > 6 s |
 | Médio | Cognito/Auth | Pico de falhas de login; falha de Lambda de trigger entra no alarme de erros de Lambda da conta (ADR-0073) |
