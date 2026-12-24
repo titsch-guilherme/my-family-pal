@@ -1,9 +1,10 @@
 import { setTimeout as sleep } from 'node:timers/promises';
 import { ConflictError, ForbiddenError, NotFoundError, ValidationError } from '@mfp/service-kit/errors';
 import { AnswerText } from '../domain/answer-text.ts';
+import { openOption } from '../domain/choice.ts';
 import { previewOf, retentionCutoff, titleOf, type Message, type MessagePart } from '../domain/conversation.ts';
 import { costOf, monthOf, type ModelPrices, type TurnLimits } from '../domain/limits.ts';
-import { CONFIRMATION_MS, confirmationCard, currentCards, summaryOf, type PendingAction } from '../domain/pending-action.ts';
+import { CONFIRMATION_MS, PROPOSAL_MS, confirmationCard, currentCards, proposalCard, summaryOf, type PendingAction } from '../domain/pending-action.ts';
 import { EMERGENCY_NOTICE, citesEmergency } from '../domain/emergency.ts';
 import { localDate } from '../domain/local-date.ts';
 import { requestText, type MessageRequest } from '../domain/message-request.ts';
@@ -11,7 +12,7 @@ import { PAIN_NOTICE, citesPain } from '../domain/pain.ts';
 import { NOTICES, refusalNotice, type NoticePart } from '../domain/notices.ts';
 import { PHOTO_SENT, maySendPhotos, photoOf, type Photo } from '../domain/photo.ts';
 import type { Emit } from '../domain/stream-event.ts';
-import { HISTORY_FOR_MODEL, transcriptOf } from '../domain/transcript.ts';
+import { HISTORY_FOR_MODEL, transcriptOf, type Asked } from '../domain/transcript.ts';
 import type { ActionLog } from '../ports/action-log.ts';
 import type { AvailabilityReader } from '../ports/availability-reader.ts';
 import type { Caller } from '../ports/caller.ts';
@@ -95,8 +96,8 @@ const replay =
   };
 
 /** The photo goes with the request of now, the last message: the ones before it were not kept. */
-const toModel = (messages: readonly Message[], photo: Photo | undefined): ModelMessage[] =>
-  transcriptOf(messages).map(({ role, text }, index, { length }) => (role === 'user' ? { role, text, ...(photo && index === length - 1 ? { photo } : {}) } : { role, blocks: [{ type: 'text', text }] }));
+const toModel = (messages: readonly Message[], asked: Asked | undefined, photo: Photo | undefined): ModelMessage[] =>
+  transcriptOf(messages, asked).map(({ role, text }, index, { length }) => (role === 'user' ? { role, text, ...(photo && index === length - 1 ? { photo } : {}) } : { role, blocks: [{ type: 'text', text }] }));
 
 const messageFrom = (base: Message, { outcome, parts }: TurnResult, cards: readonly MessagePart[]): Message => ({
   ...base,
@@ -130,15 +131,38 @@ export const sendMessageHandler = (deps: SendMessageDeps) => {
     return { stopped: stop.signal, end: () => done.abort() };
   };
 
+  /** A new request already replaced it, and it can still be adjusted. */
+  const lastProposal = async (userId: string, history: readonly Message[]): Promise<Asked | undefined> => {
+    const card = history.flatMap(({ parts }) => parts).findLast(({ type }) => type === 'proposal');
+    if (!card || card.state === 'saved') return undefined;
+    const pendingActionId = String(card.pendingActionId);
+    const args = (await conversations.findAction(userId, pendingActionId))?.proposal?.asked;
+    return args && { pendingActionId, args };
+  };
+
+  /** What the touched button says is what was asked. */
+  const chosenText = async (userId: string, { conversationId, choice }: MessageRequest): Promise<string | undefined> => {
+    if (!choice || !conversationId) return undefined;
+    const option = openOption((await conversations.find(userId, conversationId, 1))?.messages ?? [], choice);
+    if (!option) throw new ConflictError('This question is no longer open.', 'choice-not-open');
+    return option.label;
+  };
+
   /** The action waiting for the touch, and its card as the last part of the answer. */
   const pendingFrom = ({ member, conversationId, message }: Started, { outcome }: TurnResult): { action: PendingAction; card: MessagePart } | undefined => {
-    if (outcome.state !== 'complete' || !outcome.drafts) return undefined;
-    const { drafts } = outcome;
+    if (outcome.state !== 'complete') return undefined;
+    const { drafts = [], proposal } = outcome;
+    if (drafts.length === 0 && !proposal) return undefined;
     const now = clock.now().getTime();
     const pendingActionId = newId(now);
-    const expiresAt = new Date(now + CONFIRMATION_MS).toISOString();
+    const expiresAt = new Date(now + (proposal ? PROPOSAL_MS : CONFIRMATION_MS)).toISOString();
+    const waiting = { pendingActionId, conversationId, messageId: message.messageId, familyId: member.familyId, actor: { memberId: member.memberId, displayName: member.displayName, role: member.role }, expiresAt, state: 'pending' } as const;
+    if (proposal) {
+      const { steps, content, link, asked } = proposal;
+      return { action: { ...waiting, steps, proposal: { kind: content.kind, saveEnabled: content.saveEnabled, link, asked } }, card: proposalCard(pendingActionId, content, expiresAt) };
+    }
     return {
-      action: { pendingActionId, conversationId, messageId: message.messageId, familyId: member.familyId, actor: { memberId: member.memberId, displayName: member.displayName, role: member.role }, steps: drafts.map(({ step }) => step), expiresAt, state: 'pending' },
+      action: { ...waiting, steps: drafts.map(({ step }) => step) },
       card: confirmationCard(pendingActionId, summaryOf(drafts), member.displayName, expiresAt),
     };
   };
@@ -176,14 +200,16 @@ export const sendMessageHandler = (deps: SendMessageDeps) => {
             messageId,
             instructions: INSTRUCTIONS,
             context: contextFor({ member, locale: request.locale, timeZone: caller.timeZone, now: startedAt, workout: request.sessionContext }),
-            history: toModel(history, photo),
-            tools: assistant.tools.offeredTo(member.role),
+            history: toModel(history, await lastProposal(userId, history), photo),
+            tools: assistant.tools.offeredTo(member.role, deps.photos !== undefined),
             toolContext: { caller, member, locale: request.locale, conversationId, now: startedAt, today: localDate(startedAt, caller.timeZone), ...(request.sessionContext ? { workout: request.sessionContext } : {}) },
             stopped: watcher.stopped,
           },
         );
         const pending = pendingFrom(started, result);
-        const cards = [...result.cards, ...(safety ? [safety] : []), ...(pending ? [pending.card] : [])];
+        const { choice } = result.outcome.state === 'complete' ? result.outcome : {};
+        const question: readonly MessagePart[] = choice ? [{ type: 'choice', choiceId: newId(clock.now().getTime()), options: choice }] : [];
+        const cards = [...result.cards, ...question, ...(safety ? [safety] : []), ...(pending ? [pending.card] : [])];
         const finished = messageFrom(message, result, cards);
         const cost = costOf(result.usage, assistant.prices);
         if (cost > 0) await usage.addFamilyCost(member.familyId, monthOf(startedAt), cost).catch(log.error);
@@ -221,15 +247,16 @@ export const sendMessageHandler = (deps: SendMessageDeps) => {
 
   const resent = async (userId: string, { conversationId, messageId }: SentRequest, now: Date): Promise<Answer> => {
     const found = await conversations.find(userId, conversationId);
-    const existing = found?.messages.find((each) => each.messageId === messageId);
-    if (!found || !existing) throw new NotFoundError('Conversation not found.', 'conversation-not-found');
-    return replay(conversationId, currentCards({ ...found, messages: [existing] }, now)[0] ?? existing);
+    // Among the others: what became of its card depends on what came after it.
+    const existing = found && currentCards(found, now).find((each) => each.messageId === messageId);
+    if (!existing) throw new NotFoundError('Conversation not found.', 'conversation-not-found');
+    return replay(conversationId, existing);
   };
 
   return async (caller: Caller, request: MessageRequest): Promise<Answer> => {
     const written = requestText(request);
     const { attachmentId } = request;
-    if (!written && !attachmentId) throw new ValidationError('This version answers text, suggestions and photos only.', [{ pointer: '/text', detail: 'required' }]);
+    if (!written && !attachmentId && !(request.choice && request.conversationId)) throw new ValidationError('This version answers text, suggestions, choices and photos only.', [{ pointer: '/text', detail: 'required' }]);
     if (attachmentId && !deps.photos) throw new ValidationError('Photos are not available in this environment.', [{ pointer: '/attachmentId', detail: 'not available' }]);
     // Read on every request: who left the family, or changed role, is treated as such right away (RN-IA-LIMITES-012).
     const member = await members.read(caller);
@@ -240,7 +267,7 @@ export const sendMessageHandler = (deps: SendMessageDeps) => {
     // Sent again: it takes nothing from the limits, and they do not hide an answer that already exists.
     const sent = await conversations.findSent(caller.userId, request.clientMessageId);
     if (sent) return resent(caller.userId, sent, now);
-    const text = written ?? '';
+    const text = written ?? (await chosenText(caller.userId, request)) ?? '';
     const userMessageId = newId(now.getTime());
     const messageId = newId(now.getTime() + 1);
     // Before any refusal: from here on the photo is out of the store, whatever happens to the request (RN-IA-CONVERSA-018).
@@ -262,7 +289,7 @@ export const sendMessageHandler = (deps: SendMessageDeps) => {
       ...(request.conversationId ? {} : { title: titleOf(text) || PHOTO_SENT[request.locale] }),
       clientMessageId: request.clientMessageId,
       messages: [
-        { messageId: userMessageId, role: 'user', createdAt, state: 'complete', inputMode: request.inputMode ?? 'text', parts: [...(taken ? [{ type: 'attachment' as const, kind: 'image', state: taken.discarded ? 'discarded' : 'sent' }] : []), ...(text ? [{ type: 'text' as const, text }] : [])] },
+        { messageId: userMessageId, role: 'user', createdAt, state: 'complete', inputMode: request.inputMode ?? 'text', parts: [...(taken ? [{ type: 'attachment' as const, kind: 'image', state: taken.discarded ? 'discarded' : 'sent' }] : []), ...(text ? [{ type: 'text' as const, text }] : [])], ...(request.choice && !written ? { choice: request.choice } : {}) },
         message,
       ],
       now: createdAt,

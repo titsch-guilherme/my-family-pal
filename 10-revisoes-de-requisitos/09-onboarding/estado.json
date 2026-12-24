@@ -538,14 +538,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "8e11a177042706b0"
+        },
+        {
+          "rodada": "2026-12-24-r02",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "df02ceb798323904"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-24-r01",
+      "rodada": "2026-12-24-r02",
       "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "8e11a177042706b0"
+      "hash": "df02ceb798323904"
     },
     "ART:apresentacoes": {
       "tipo": "ART",
@@ -853,14 +861,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "9ed617d682a0c6f2"
+        },
+        {
+          "rodada": "2026-12-24-r02",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "cdb5e776290c6575"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-24-r01",
+      "rodada": "2026-12-24-r02",
       "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "9ed617d682a0c6f2",
+      "hash": "cdb5e776290c6575",
       "rfs_hash": {
         "RF-ONB-MODULOS-001": "aab9ac270446fa41",
         "RF-ONB-MODULOS-002": "e8553a24afe1505f",
@@ -889,14 +905,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "0c30644266ba7f03"
+        },
+        {
+          "rodada": "2026-12-24-r02",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "258492ade2634be8"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-24-r01",
+      "rodada": "2026-12-24-r02",
       "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "0c30644266ba7f03",
+      "hash": "258492ade2634be8",
       "rfs_hash": {}
     },
     "COMP:ModuleScene": {
@@ -956,12 +980,26 @@
         "em": "2026-12-24T04:12:54",
         "confirmado_por": "Guilherme, chat do projeto, 2026-12-24 04:12 UTC"
       }
+    },
+    {
+      "rodada": "2026-12-24-r02",
+      "gerada_em": "2026-12-24T13:24:05",
+      "itens": 52,
+      "registrada_em": "2026-12-24T13:36:29",
+      "revisor": "Guilherme",
+      "aprovados": 3,
+      "rejeitados": 0,
+      "pendentes": 0,
+      "propagado": {
+        "em": "2026-12-24T13:36:29",
+        "confirmado_por": "Guilherme, thread Escrever o módulo de onboarding dos apps, cartão, 2026-12-24 13:36 UTC"
+      }
     }
   ],
   "auditorias": [
     {
       "data": "2026-12-24",
-      "gerado_em": "2026-12-24T04:20:40",
+      "gerado_em": "2026-12-24T13:36:31",
       "total_rf": 13,
       "prontos": 13,
       "percentual": 100.0,

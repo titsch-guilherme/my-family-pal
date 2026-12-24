@@ -7,8 +7,8 @@ rf: RF-BKO-API-008
 componente: servico-identidade-familia
 deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/api-de-gestao/historias-de-usuario, 10-revisoes-de-requisitos/05-backoffice]
 afeta: [servico-identidade-familia]
-base: abc2923afe14b5f2
-atualizado: 2026-12-23
+base: a8d062e6784256d2
+atualizado: 2026-12-24
 ---
 
 # RF-BKO-API-008 · servico-identidade-familia — Erros, limites e repetição segura
@@ -85,7 +85,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Repetição com a mesma chave` | `bd8dc68631355eb8` |
 | RN | `RN-BKO-API-006` | `3ebbea1cda043595` |
 | Contrato | `codigo/contratos/family/admin/commands/AdminBlockUser.v1.json` | `38f7f1ff500aaa9f` |
-| Contrato | `codigo/contratos/family/admin/queries/AdminGetFamily.v1.json` | `57b3849641f9b124` |
+| Contrato | `codigo/contratos/family/admin/queries/AdminGetFamily.v1.json` | `ff9af9b99ce8adbe` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -99,3 +99,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-23 | criada | gerada a partir do RF aprovado |
+| 2026-12-24 | base alterada | Contrato `codigo/contratos/family/admin/queries/AdminGetFamily.v1.json` (57b38496→ff9af9b9) |

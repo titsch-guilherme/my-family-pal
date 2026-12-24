@@ -31,3 +31,9 @@ src/
 | `SEED_SAMPLE_FAMILY` | `true` com `memory` | só no `server.ts` local: família de exemplo (sem dados: no perfil memory nenhum evento chega a este processo). A Lambda não a lê (ADR-0067) |
 
 Testes: `rf-sau-*.test.ts` (cenários de leitura), `rf-ini-painel.test.ts`, `adr-0078-versoes.test.ts`, `projector.test.ts`, `http.test.ts`, `architecture.test.ts`.
+
+## Consultas do backoffice
+
+`AdminGetMemberData` (RF-BKO-VISAO-004, contrato em `health/admin`) responde na API de gestão, com o login dos operadores e a função `admin-query` (`main/admin-lambda.ts`), que só lê a `-read`. O [`@mfp/admin-kit`](../../../../pacotes/admin-kit/README.md) confere sessão, papel e motivo e escreve a trilha.
+
+O dado sensível só abre depois de uma revelação (RF-BKO-VISAO-005): o projetor guarda uma cópia de `mfp.family.SensitiveDataRevealed` por membro e operador (`REVEAL#<memberId>#<operatorId>`), que expira com ela (TTL e conferência na leitura). Uma cópia atrasada nunca encurta a revelação aberta. Sem revelação, a consulta nem lê o dado e responde `hidden` (DEC-1410).

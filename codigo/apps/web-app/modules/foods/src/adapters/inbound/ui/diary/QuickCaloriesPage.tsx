@@ -47,7 +47,7 @@ export function QuickCaloriesPage() {
       }
     />
   );
-  if (!context) return <Screen centered gap={4} topBar={topBar}><Loading /></Screen>;
+  if (!context) return <Screen centered gap={4} topBar={topBar}><Loading what={t.nav.diary} /></Screen>;
 
   const k = parseNumber(kcalText);
   const kcalOk = k !== null && Number.isInteger(k) && k >= 1 && k <= 5000;

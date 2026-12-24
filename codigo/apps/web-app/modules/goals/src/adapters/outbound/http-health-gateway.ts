@@ -26,17 +26,20 @@ const drop = <T extends object>(o: T): Record<string, string> =>
 export function createHttpHealthGateway(client: HttpClient): HealthGateway {
   // X-Time-Zone on every health call (DEC-120): the service computes "today" in the device's time zone.
   const http = withTimeZone(client);
-  // What this session wrote in the family module (ADR-0078), kept by the outer client that every module shares.
+  // What this session wrote, here and in the family module (ADR-0078), kept by the outer client that every module shares.
   const written = readYourWritesOf(client);
   let familyId: string | null = null;
   const get = <T>(service: 'health' | 'family', name: string, params: Record<string, string>, call?: Call) =>
     query<T>(http, { service, name, params, ...(call?.signal ? { signal: call.signal } : {}) });
-  const send = async (name: string, body: object): Promise<void> => {
-    await command(http, { service: 'health', name, body: { familyId: await family(), ...body } });
+  /** The versions a command wrote are recorded for the reads of the other modules, such as the goal of the Home (ADR-0078, DIV-379). */
+  const accepted = async (name: string, body: object) => {
+    const answer = await command(http, { service: 'health', name, body: { familyId: await family(), ...body } });
+    written.record(answer.versions);
+    return answer;
   };
+  const send = async (name: string, body: object): Promise<void> => void (await accepted(name, body));
   /** A command that creates an aggregate: its id comes back in `aggregateId` (DEC-050). */
-  const create = async (name: string, body: object): Promise<string> =>
-    (await command(http, { service: 'health', name, body: { familyId: await family(), ...body } })).aggregateId ?? '';
+  const create = async (name: string, body: object): Promise<string> => (await accepted(name, body)).aggregateId ?? '';
   async function household(call?: Call): Promise<Household> {
     const context = await get<MyContext>('family', 'GetMyContext', {}, call);
     if (!context.family) throw Object.assign(new Error('no_family'), { status: 404 });

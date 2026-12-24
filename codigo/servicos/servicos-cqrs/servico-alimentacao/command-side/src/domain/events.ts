@@ -29,7 +29,9 @@ export type RecordKind =
   /** A setup guide a member dismissed, id `<memberId>#<guide>` (RN-ALI-CARDAPIO-014: `menu`). */
   | 'guide'
   /** Warnings of a week's menu a member dismissed, id `<memberId>#<weekStart>` (RN-ALI-CARDAPIO-015). */
-  | 'menuwarnings';
+  | 'menuwarnings'
+  /** The family's shopping list, one record, id `list` (RN-ALI-COMPRAS-001). */
+  | 'shopping';
 
 /** `familyId` of an event of the base catalog, which belongs to no family (the envelope requires the attribute). */
 export const NO_FAMILY = 'none';
