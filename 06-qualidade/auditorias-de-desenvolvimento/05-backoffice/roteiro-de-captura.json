@@ -145,13 +145,35 @@
       "rfs": [
         "RF-BKO-CATBASE-005"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-BKO-CATBASE-005:C03"
+      ],
       "descricao": "Correção salva (Desfazer)",
       "plataformas": [
         "web"
       ],
       "web": {
         "rota": "catalog?state=salvo",
+        "tamanhos": [
+          "expanded",
+          "large"
+        ]
+      }
+    },
+    {
+      "id": "bko-catalogo-desativar",
+      "tela": "Catalogo",
+      "estado": "desativar",
+      "rfs": [
+        "RF-BKO-CATBASE-005"
+      ],
+      "criterios": [],
+      "descricao": "Desativar: confirmação",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "catalog?state=desativar",
         "tamanhos": [
           "expanded",
           "large"
@@ -176,6 +198,26 @@
       ],
       "web": {
         "rota": "catalog?state=sugestoes",
+        "tamanhos": [
+          "expanded",
+          "large"
+        ]
+      }
+    },
+    {
+      "id": "bko-catalogo-recusar",
+      "tela": "Catalogo",
+      "estado": "recusar",
+      "rfs": [
+        "RF-BKO-CATBASE-006"
+      ],
+      "criterios": [],
+      "descricao": "Recusar sugestão: confirmação",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "catalog?state=recusar",
         "tamanhos": [
           "expanded",
           "large"
@@ -320,6 +362,108 @@
       ],
       "web": {
         "rota": "sign-in?state=autorizarCliente",
+        "tamanhos": [
+          "expanded",
+          "large"
+        ]
+      }
+    },
+    {
+      "id": "bko-entrar-aprovar-acao",
+      "tela": "Entrar",
+      "estado": "aprovarAcao",
+      "rfs": [
+        "RF-BKO-MCP-004"
+      ],
+      "criterios": [
+        "RF-BKO-MCP-004:C03"
+      ],
+      "descricao": "Aprovar ação pedida pelo MCP",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "approve/req_4830",
+        "cookies": "manter",
+        "tamanhos": [
+          "expanded",
+          "large"
+        ]
+      }
+    },
+    {
+      "id": "bko-entrar-acao-aprovada",
+      "tela": "Entrar",
+      "estado": "acaoAprovada",
+      "rfs": [
+        "RF-BKO-MCP-004"
+      ],
+      "criterios": [
+        "RF-BKO-MCP-004:C03"
+      ],
+      "descricao": "Ação do MCP aprovada",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "approve/req_4830",
+        "cookies": "manter",
+        "tamanhos": [
+          "expanded",
+          "large"
+        ],
+        "passos": [
+          {
+            "clicar": "Aprovar com passkey"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bko-entrar-acao-recusada",
+      "tela": "Entrar",
+      "estado": "acaoRecusada",
+      "rfs": [
+        "RF-BKO-MCP-004"
+      ],
+      "criterios": [
+        "RF-BKO-MCP-004:C05"
+      ],
+      "descricao": "Ação do MCP recusada",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "approve/req_4830",
+        "cookies": "manter",
+        "tamanhos": [
+          "expanded",
+          "large"
+        ],
+        "passos": [
+          {
+            "clicar": "Recusar"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bko-entrar-pedido-invalido",
+      "tela": "Entrar",
+      "estado": "pedidoInvalido",
+      "rfs": [
+        "RF-BKO-MCP-004"
+      ],
+      "criterios": [
+        "RF-BKO-MCP-004:C05"
+      ],
+      "descricao": "Pedido do MCP vencido ou inválido",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "approve/req_0000",
+        "cookies": "manter",
         "tamanhos": [
           "expanded",
           "large"
@@ -1233,8 +1377,6 @@
         "RF-BKO-CATBASE-004"
       ],
       "criterios": [
-        "RF-BKO-CATBASE-002:C04",
-        "RF-BKO-CATBASE-002:C05",
         "RF-BKO-CATBASE-004:C01",
         "RF-BKO-CATBASE-004:C02"
       ],
@@ -1265,6 +1407,29 @@
       ],
       "web": {
         "rota": "catalog/batches?state=validando",
+        "tamanhos": [
+          "expanded",
+          "large"
+        ]
+      }
+    },
+    {
+      "id": "bko-lotes-recusado",
+      "tela": "Lotes",
+      "estado": "recusado",
+      "rfs": [
+        "RF-BKO-CATBASE-002"
+      ],
+      "criterios": [
+        "RF-BKO-CATBASE-002:C04",
+        "RF-BKO-CATBASE-002:C05"
+      ],
+      "descricao": "Arquivo recusado",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "catalog/batches?state=recusado",
         "tamanhos": [
           "expanded",
           "large"

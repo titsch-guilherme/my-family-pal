@@ -4,6 +4,8 @@ import type { ServiceClient, ServiceOutcome } from './service-client.ts';
 export type Refusal = Exclude<ServiceOutcome, { state: 'ok' }> & { readonly reason?: string };
 
 export const NOT_FOUND: Refusal = { state: 'refused', status: 404 };
+/** The service would refuse it only after the touch: the person hears it now, without a card (RF-IA-CONVERSA-007). */
+export const NOT_ALLOWED: Refusal = { state: 'refused', status: 403 };
 export const invalid = (reason: string): Refusal => ({ state: 'refused', status: 422, reason });
 
 export const outcomeOf = (answer: ServiceOutcome | Refusal): ToolOutcome => {
