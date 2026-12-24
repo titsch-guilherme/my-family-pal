@@ -5,7 +5,7 @@ import { NotFoundError } from '@mfp/service-kit/errors';
 import { familyMember } from '../domain/access.ts';
 import { effectiveKcal, sumMacros, type DiaryEntryRecord, type MemberTargetsRecord, type RestrictionsRecord } from '../domain/diary-view.ts';
 import { localDateOf } from '../domain/local-date.ts';
-import { isOpen, type Viewer } from '../domain/reveal.ts';
+import { hiddenFrom, isOpen, type Viewer } from '../domain/reveal.ts';
 import type { ReadModel } from '../ports/read-model.ts';
 import type { Clock } from './member-queries.ts';
 import { mondayOf, type MenuRecord } from './menu-queries.ts';
@@ -48,7 +48,7 @@ export const createMemberDataQuery = (views: ReadModel, clock: Clock) => async (
       foodDiaryToday: { date: today, entries: entries.length, kcal: sumMacros(entries).kcal },
     };
   };
-  const hidden = { hidden: true, ...(viewer.mayReveal ? { reveal: { command: 'CMD-AdminRevealSensitiveData', memberId } } : {}) };
+  const hidden = hiddenFrom(viewer, memberId);
   const health = isOpen(reveal, viewer, now) ? await sensitive() : { macroTargets: hidden, dietaryRestrictions: hidden, foodDiaryToday: hidden };
   return {
     module: 'nutrition' as const,
