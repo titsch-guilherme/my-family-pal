@@ -918,7 +918,8 @@
         "web:family",
         "android:workouts",
         "ios:workouts",
-        "web:workouts"
+        "web:workouts",
+        "web:calendar"
       ],
       "chaves": {
         "web:family": "common.nameLabel"
@@ -5034,7 +5035,8 @@
         "web:goals",
         "android:home",
         "ios:home",
-        "web:home"
+        "web:home",
+        "web:calendar"
       ]
     },
     "nav.measurements": {
@@ -5407,7 +5409,8 @@
         "web:menu",
         "android:home",
         "ios:home",
-        "web:home"
+        "web:home",
+        "web:calendar"
       ]
     },
     "nutrition.lunch": {
@@ -5425,7 +5428,8 @@
         "web:menu",
         "android:home",
         "ios:home",
-        "web:home"
+        "web:home",
+        "web:calendar"
       ]
     },
     "nutrition.afternoonSnack": {
@@ -5443,7 +5447,8 @@
         "web:menu",
         "android:home",
         "ios:home",
-        "web:home"
+        "web:home",
+        "web:calendar"
       ]
     },
     "nutrition.dinner": {
@@ -5461,7 +5466,8 @@
         "web:menu",
         "android:home",
         "ios:home",
-        "web:home"
+        "web:home",
+        "web:calendar"
       ]
     },
     "nutrition.lateSnack": {
@@ -5479,7 +5485,8 @@
         "web:menu",
         "android:home",
         "ios:home",
-        "web:home"
+        "web:home",
+        "web:calendar"
       ]
     },
     "nutrition.meal": {
@@ -10456,7 +10463,8 @@
       "destinos": [
         "android:assistant",
         "ios:assistant",
-        "web:assistant"
+        "web:assistant",
+        "web:tasks"
       ]
     },
     "assistant.retry": {
@@ -12329,7 +12337,8 @@
       "destinos": [
         "android:assistant",
         "ios:assistant",
-        "web:assistant"
+        "web:assistant",
+        "web:tasks"
       ]
     },
     "assistant.workout.panel": {
@@ -13109,7 +13118,8 @@
       "destinos": [
         "android:home",
         "ios:home",
-        "web:home"
+        "web:home",
+        "web:tasks"
       ]
     },
     "home.widgetMenuWeek": {
@@ -14249,7 +14259,8 @@
         "ios:recipes",
         "android:home",
         "ios:home",
-        "web:tasks"
+        "web:tasks",
+        "web:calendar"
       ],
       "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
     },
@@ -14271,7 +14282,8 @@
         "ios:recipes",
         "android:home",
         "ios:home",
-        "web:tasks"
+        "web:tasks",
+        "web:calendar"
       ],
       "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
     },
@@ -19292,7 +19304,8 @@
       "destinos": [
         "android:workouts",
         "ios:workouts",
-        "web:workouts"
+        "web:workouts",
+        "web:calendar"
       ]
     },
     "session.finishWithLogged": {
@@ -20292,7 +20305,8 @@
       "pt-BR": "Unidade",
       "destinos": [
         "web:goals",
-        "web:tasks"
+        "web:tasks",
+        "web:calendar"
       ]
     },
     "goals.deadline": {
@@ -23191,7 +23205,8 @@
       "destinos": [
         "android:workouts",
         "ios:workouts",
-        "web:workouts"
+        "web:workouts",
+        "web:tasks"
       ]
     },
     "session.pauseWorkout": {
@@ -24321,7 +24336,8 @@
         "web:admin-users-families",
         "web:admin-assistant",
         "web:admin-audit",
-        "web:tasks"
+        "web:tasks",
+        "web:calendar"
       ]
     },
     "ops.by": {
@@ -30594,6 +30610,7 @@
       "pt-BR": "Tarefas",
       "destinos": [
         "web:tasks",
+        "web:home",
         "web:shell"
       ]
     },
@@ -31248,6 +31265,17 @@
         "web:tasks"
       ]
     },
+    "tasks.ruleAt": {
+      "en-US": "{rule} at {time}",
+      "pt-BR": "{rule} às {time}",
+      "parametros": [
+        "rule",
+        "time"
+      ],
+      "destinos": [
+        "web:tasks"
+      ]
+    },
     "tasks.markedBy": {
       "en-US": "Marked by {name}, today at {time}",
       "pt-BR": "Marcada por {name}, hoje às {time}",
@@ -31590,7 +31618,8 @@
       "en-US": "Choose at least one weekday.",
       "pt-BR": "Escolha pelo menos um dia da semana.",
       "destinos": [
-        "web:tasks"
+        "web:tasks",
+        "web:calendar"
       ]
     },
     "taskForm.description": {
@@ -31608,7 +31637,8 @@
         "max:number"
       ],
       "destinos": [
-        "web:tasks"
+        "web:tasks",
+        "web:calendar"
       ]
     },
     "taskForm.stars": {
@@ -32285,6 +32315,18 @@
         "web:tasks"
       ]
     },
+    "taskBox.weekdayRange": {
+      "en-US": "{first} to {last}",
+      "pt-BR": "{first} a {last}",
+      "parametros": [
+        "first",
+        "last"
+      ],
+      "destinos": [
+        "web:tasks"
+      ],
+      "nota": "Três ou mais dias da semana seguidos, no resumo de um modelo e de um hábito (protótipo CaixaTarefas): “domingo a quinta-feira”."
+    },
     "taskBox.daysAfterDone": {
       "en-US": "{n} days after it's done",
       "pt-BR": "{n} dias depois de feita",
@@ -32495,6 +32537,27 @@
         "web:tasks"
       ]
     },
+    "timer.left": {
+      "en-US": "left",
+      "pt-BR": "faltam",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "timer.started": {
+      "en-US": "Timer running",
+      "pt-BR": "Cronômetro contando",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "timer.lastMinute": {
+      "en-US": "One minute left",
+      "pt-BR": "Falta 1 minuto",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
     "timer.ended": {
       "en-US": "time's up",
       "pt-BR": "tempo encerrado",
@@ -32598,6 +32661,16 @@
     "habit.dayDone": {
       "en-US": "Day {day}, done",
       "pt-BR": "Dia {day}, feito",
+      "parametros": [
+        "day"
+      ],
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "habit.dayPartial": {
+      "en-US": "Day {day}, partly done",
+      "pt-BR": "Dia {day}, feito em parte",
       "parametros": [
         "day"
       ],
@@ -32870,8 +32943,8 @@
       ]
     },
     "stars.adjust": {
-      "en-US": "Adjust stars",
-      "pt-BR": "Ajustar estrelas",
+      "en-US": "Adjust",
+      "pt-BR": "Ajustar",
       "destinos": [
         "web:tasks"
       ]
@@ -32908,8 +32981,8 @@
       ]
     },
     "stars.amount": {
-      "en-US": "How many",
-      "pt-BR": "Quantas",
+      "en-US": "Amount",
+      "pt-BR": "Quantidade",
       "destinos": [
         "web:tasks"
       ]
@@ -33452,6 +33525,7 @@
       "pt-BR": "Calendário",
       "destinos": [
         "web:calendar",
+        "web:home",
         "web:shell"
       ]
     },
@@ -33751,6 +33825,13 @@
       ]
     },
     "calendar.mealsHint": {
+      "en-US": "From the menu",
+      "pt-BR": "Do cardápio",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "calendar.workoutsHint": {
       "en-US": "From each person's plan",
       "pt-BR": "Do plano de cada um",
       "destinos": [
@@ -33767,6 +33848,13 @@
     "calendar.mealsFailed": {
       "en-US": "Meals didn't load. The events are complete.",
       "pt-BR": "As refeições não carregaram. Os eventos estão completos.",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "calendar.workoutsFailed": {
+      "en-US": "Workouts didn't load. The events are complete.",
+      "pt-BR": "Os treinos não carregaram. Os eventos estão completos.",
       "destinos": [
         "web:calendar"
       ]
@@ -33972,9 +34060,23 @@
         "web:calendar"
       ]
     },
+    "eventForm.noReminder": {
+      "en-US": "No reminder",
+      "pt-BR": "Sem lembrete",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
     "eventForm.place": {
       "en-US": "Place",
       "pt-BR": "Local",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "eventForm.startTimeRequired": {
+      "en-US": "Choose the start time.",
+      "pt-BR": "Escolha a hora de início.",
       "destinos": [
         "web:calendar"
       ]
@@ -34716,6 +34818,90 @@
     "agendas.limit": {
       "en-US": "The family already has 20 calendars on. Turn one off to turn on another.",
       "pt-BR": "A família já tem 20 agendas ligadas. Desligue uma para ligar outra.",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "agendas.todayAt": {
+      "en-US": "at {time}",
+      "pt-BR": "às {time}",
+      "parametros": [
+        "time"
+      ],
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "agendas.dayAt": {
+      "en-US": "{day} at {time}",
+      "pt-BR": "{day} às {time}",
+      "parametros": [
+        "day",
+        "time"
+      ],
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "agendas.loading": {
+      "en-US": "Loading the connected calendars",
+      "pt-BR": "Carregando as agendas conectadas",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "agendas.connecting": {
+      "en-US": "Connecting the account",
+      "pt-BR": "Conectando a conta",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "agendas.nameRequired": {
+      "en-US": "Enter a name for the calendar.",
+      "pt-BR": "Dê um nome para a agenda.",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "agendas.linkTooLarge": {
+      "en-US": "This calendar is too large for the app.",
+      "pt-BR": "Esta agenda é grande demais para o app.",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "agendas.linkUnreachable": {
+      "en-US": "This link didn't respond. Check the address and try again.",
+      "pt-BR": "Este link não respondeu. Confira o endereço e tente de novo.",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "agendas.accountLimit": {
+      "en-US": "The family already has 5 connected accounts. Disconnect one to connect another.",
+      "pt-BR": "A família já tem 5 contas conectadas. Desconecte uma para conectar outra.",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "agendas.wrongAccount": {
+      "en-US": "This is a different Google account. Choose the same account to reconnect.",
+      "pt-BR": "Esta é outra conta do Google. Escolha a mesma conta para reconectar.",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "agendas.expired": {
+      "en-US": "The authorization expired. Start the connection again.",
+      "pt-BR": "A autorização venceu. Comece a conexão de novo.",
+      "destinos": [
+        "web:calendar"
+      ]
+    },
+    "agendas.gone": {
+      "en-US": "This calendar isn't connected anymore.",
+      "pt-BR": "Esta agenda não está mais conectada.",
       "destinos": [
         "web:calendar"
       ]

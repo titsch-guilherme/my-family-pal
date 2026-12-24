@@ -33,13 +33,18 @@ export type RecordKind =
   /** The family's shopping list, one record, id `list` (RN-ALI-COMPRAS-001). */
   | 'shopping';
 
+/** `familyId` of an event of the base catalog, which belongs to no family (the envelope requires the attribute). */
+export const NO_FAMILY = 'none';
+
 export interface DomainEvent {
   /** Contract name, e.g. `FoodCreated` (`mfp.nutrition.FoodCreated.v1`). */
   readonly type: string;
   readonly major: 1;
   readonly eventId: string;
-  readonly kind: RecordKind;
+  /** `basefood`: an item of the base catalog, which is not a family's record. */
+  readonly kind: RecordKind | 'basefood';
   readonly aggregateId: string;
+  /** `NO_FAMILY` for the base catalog. */
   readonly familyId: string;
   readonly occurredAt: string;
   readonly data: Readonly<Record<string, unknown>>;
@@ -49,7 +54,7 @@ export const event = (
   type: string,
   input: {
     readonly eventId: string;
-    readonly kind: RecordKind;
+    readonly kind: DomainEvent['kind'];
     readonly aggregateId: string;
     readonly familyId: string;
     readonly now: Date;

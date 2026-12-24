@@ -655,7 +655,8 @@ export const updateWorkoutFromSession = (work: Work, directory: FamilyDirectory,
   if (session.workoutId !== null) {
     workout = work.get('WORKOUT', session.workoutId);
     if (workout && session.takenToWorkoutAt === workout.updatedAt) return done(null);
-    if (!workout || workout.updatedAt > (session.finishedAt ?? session.performedAt)) throw new ConflictError('O treino mudou depois desta sessão.', 'workout-changed');
+    // As instants: the app may send the end of the session with an offset.
+    if (!workout || Date.parse(workout.updatedAt) > Date.parse(session.finishedAt ?? session.performedAt)) throw new ConflictError('O treino mudou depois desta sessão.', 'workout-changed');
   }
   const { createdWorkoutId } = takeToWorkout(work, actor, session, workout, input);
   work.put({ ...session, ...(createdWorkoutId ? { savedAsWorkoutId: createdWorkoutId } : { takenToWorkoutAt: work.now }) });

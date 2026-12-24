@@ -108,7 +108,8 @@ const takeable = (session: Session, workout: Workout | undefined, nameOf: NameOf
   if (session.mode !== 'guided') return {};
   if (session.workoutId === null) return session.savedAsWorkoutId ? {} : { canSaveAsWorkout: true };
   if (session.takenToWorkoutAt) return {};
-  if (!workout || workout.updatedAt > (session.finishedAt ?? session.performedAt)) return {};
+  // As instants: the app may send the end of the session with an offset.
+  if (!workout || Date.parse(workout.updatedAt) > Date.parse(session.finishedAt ?? session.performedAt)) return {};
   const changes = workoutChanges(session, workout, nameOf);
   return changes ? { workoutChanges: changes } : {};
 };
