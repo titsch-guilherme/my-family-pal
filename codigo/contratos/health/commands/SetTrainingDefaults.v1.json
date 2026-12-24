@@ -5,7 +5,6 @@
   "description": "Define os padrões de série do membro (RN-SAU-TREINO-019): séries, repetições, duração por série e descanso com que um exercício novo entra num treino dele. Os quatro valores são salvos juntos e não mudam os exercícios que já estão nos treinos.",
   "x-contract": {
     "id": "CMD-SetTrainingDefaults",
-    "status": "proposed",
     "service": "health",
     "route": "POST /api/health/v1/commands/SetTrainingDefaults",
     "authorization": "self; guardian (dependente, com ou sem conta). Outro adulto e o dependente com conta só leem (RN-SAU-TREINO-019)",

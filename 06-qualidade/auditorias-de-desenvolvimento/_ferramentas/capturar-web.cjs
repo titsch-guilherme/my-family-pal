@@ -120,7 +120,7 @@ const puxar = (alvo) => alvo.evaluate(async (el) => {
 async function passo(page, p, base) {
   if (p.clicar) return (await localizar(page, p.clicar)).click();
   // Campo de busca (`type="search"`) tem o papel searchbox.
-  if (p.preencher) return page.getByRole('textbox', { name: p.preencher.campo, exact: true }).or(page.getByRole('searchbox', { name: p.preencher.campo, exact: true })).first().fill(p.preencher.valor);
+  if (p.preencher) return page.getByRole('textbox', { name: p.preencher.campo, exact: true }).or(page.getByRole('searchbox', { name: p.preencher.campo, exact: true })).or(page.locator('input[list]').and(page.getByRole('combobox', { name: p.preencher.campo, exact: true }))).first().fill(p.preencher.valor);
   if (p.marcar) {
     const cb = page.getByRole('checkbox', { name: p.marcar }).or(page.getByRole('switch', { name: p.marcar })).first();
     return cb.check({ force: true }).catch(() => page.getByText(p.marcar, { exact: true }).first().click());
@@ -147,6 +147,8 @@ async function passo(page, p, base) {
   if (p.capturar) return undefined; // marca de onde sai a imagem; tratada no laço principal
   throw new Error('passo desconhecido: ' + JSON.stringify(p));
 }
+
+const modulosDaApresentacao = () => JSON.parse(fs.readFileSync(path.join(raiz, '01-requisitos-funcionais/_artefatos/apresentacoes/apresentacoes.json'), 'utf8')).pages.map((p) => p.id);
 
 async function fecharCookies(page, modo = 'recusar') {
   if (modo === 'manter') return;
@@ -199,6 +201,13 @@ async function fecharCookies(page, modo = 'recusar') {
         ...(c.video ? { recordVideo: { dir: tmpVideo, size: { width: w, height: h } } } : {}),
       });
       const page = await ctx.newPage();
+      // Navegador novo: a apresentação dos módulos (09-onboarding) cobriria o Início das capturas dos outros módulos. Só
+      // o item que a mostra (rota com `onboarding=`) abre sem o registro de "já visto".
+      if (!/[?&]onboarding=/.test(web.rota || '')) {
+        await page.addInitScript((ids) => {
+          localStorage.setItem('mfp.onboarding.seen', JSON.stringify({ version: 1, seen: Object.fromEntries(ids.map((id) => [id, 9999])) }));
+        }, modulosDaApresentacao());
+      }
       if (web.flags) {
         // Flags of this capture only (e.g. a store listing): merged into the runtime config the page reads.
         await page.route('**/config.json', async (route) => {
@@ -217,6 +226,11 @@ async function fecharCookies(page, modo = 'recusar') {
         const fotografar = async () => {
           await page.mouse.move(0, 0);
           await page.waitForTimeout(c.video ? 1200 : 400);
+          // Transições e animações com fim (ex.: as formas da ModuleScene) terminam antes da imagem; as contínuas não têm fim.
+          await page.evaluate(() => Promise.race([
+            Promise.all(document.getAnimations().filter((x) => Number.isFinite(x.effect?.getComputedTiming().endTime)).map((x) => x.finished.catch(() => {}))),
+            new Promise((r) => setTimeout(r, 3000)),
+          ]));
           // Página inteira: volta ao topo (um passo pode ter rolado até o rodapé; o cabeçalho fixo sairia no meio da imagem).
           if (inteira) { await page.evaluate(() => window.scrollTo(0, 0)); await page.waitForTimeout(300); }
           await page.screenshot({ path: png, fullPage: inteira });
