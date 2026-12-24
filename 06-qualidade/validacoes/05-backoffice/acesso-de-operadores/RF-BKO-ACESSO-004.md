@@ -66,7 +66,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C03 Ação reversível | bko | unitário | `codigo/servicos/servicos-cqrs/servico-backoffice/command-side/tests/operators.test.ts` | Local (Vitest) | E1 | passou |
 | C03 Ação reversível | mcp | — | N/A — quem decide se a passkey ainda vale é a API; o MCP só repassa a resposta (C01) | — | — | — |
 | C04 Pelo MCP | admin | mockado | `codigo/apps/web-admin-app/tests/approve-action.test.tsx` | Local (Vitest) | E2 | passou |
-| C04 Pelo MCP | bko | unitário | `codigo/servicos/servicos-cqrs/servico-backoffice/command-side/tests/action-requests.test.ts` | Local (Vitest) | E2 | passou |
+| C04 Pelo MCP | bko | — | N/A — a confirmação no navegador é do `mcp-backoffice` e do painel; o serviço só recusa sem a passkey recente (C01) | — | — | — |
 | C04 Pelo MCP | mcp | mockado | `codigo/servicos/mcp-backoffice/tests/mcp.test.ts` | Local (Vitest) | E2 | passou |
 
 ## 2. Execuções
