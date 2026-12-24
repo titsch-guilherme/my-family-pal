@@ -9359,7 +9359,8 @@
         "web:foods",
         "android:recipes",
         "ios:recipes",
-        "web:recipes"
+        "web:recipes",
+        "web:tasks"
       ],
       "nota": "Catálogo de alimentos (módulo 02), mensagens de erro e paginação da lista (code review do PR 67, DEC-071)."
     },
@@ -31120,9 +31121,26 @@
         "web:tasks"
       ]
     },
+    "stars.starsOfOne": {
+      "en-US": "{name}'s star",
+      "pt-BR": "estrela de {name}",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "web:tasks"
+      ]
+    },
     "stars.yourStars": {
       "en-US": "your stars",
       "pt-BR": "estrelas suas",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "stars.yourStarsOne": {
+      "en-US": "your star",
+      "pt-BR": "estrela sua",
       "destinos": [
         "web:tasks"
       ]
@@ -31556,6 +31574,37 @@
         "web:tasks"
       ]
     },
+    "rewards.full": {
+      "en-US": "Your family already has {n} rewards. Delete one to create another.",
+      "pt-BR": "A família já tem {n} recompensas. Exclua uma para criar outra.",
+      "parametros": [
+        "n:number"
+      ],
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "rewards.gone": {
+      "en-US": "This reward no longer exists.",
+      "pt-BR": "Esta recompensa não existe mais.",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "rewards.costChanged": {
+      "en-US": "The cost of this reward changed. Check it before you go on.",
+      "pt-BR": "O custo desta recompensa mudou. Confira antes de continuar.",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "rewards.answered": {
+      "en-US": "This request has already been answered.",
+      "pt-BR": "Este pedido já teve resposta.",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
     "rewards.validFor": {
       "en-US": "Who can get it",
       "pt-BR": "Para quem vale",
@@ -31615,6 +31664,19 @@
         "web:tasks"
       ]
     },
+    "rewards.redeemBodyOne": {
+      "en-US": "“{reward}” costs 1 star. {name} has {balance} and keeps {rest}.",
+      "pt-BR": "“{reward}” custa 1 estrela. {name} tem {balance} e fica com {rest}.",
+      "parametros": [
+        "reward",
+        "name",
+        "balance:number",
+        "rest:number"
+      ],
+      "destinos": [
+        "web:tasks"
+      ]
+    },
     "rewards.redeemedToast": {
       "en-US": "Redeemed. {name} now has {n} stars.",
       "pt-BR": "Resgate feito. {name} ficou com {n} estrelas.",
@@ -31656,6 +31718,18 @@
         "web:tasks"
       ]
     },
+    "rewards.notEnoughBodyOne": {
+      "en-US": "{name} used stars on another device and now has {balance}. 1 more is needed for “{reward}”. Nothing was taken.",
+      "pt-BR": "{name} usou estrelas em outro aparelho e agora tem {balance}. Falta 1 para “{reward}”. Nada foi descontado.",
+      "parametros": [
+        "name",
+        "balance:number",
+        "reward"
+      ],
+      "destinos": [
+        "web:tasks"
+      ]
+    },
     "rewards.requests": {
       "en-US": "Requests",
       "pt-BR": "Pedidos",
@@ -31669,6 +31743,17 @@
       "parametros": [
         "name",
         "time"
+      ],
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "rewards.requestedOn": {
+      "en-US": "{name} asked on {date}",
+      "pt-BR": "{name} pediu em {date}",
+      "parametros": [
+        "name",
+        "date"
       ],
       "destinos": [
         "web:tasks"
@@ -31754,6 +31839,13 @@
         "cost:number",
         "balance:number"
       ],
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "rewards.askBodyOne": {
+      "en-US": "An adult needs to accept. Until then, 1 of your stars is held.",
+      "pt-BR": "Um adulto precisa aceitar. Até lá, 1 estrela sua fica reservada.",
       "destinos": [
         "web:tasks"
       ]
