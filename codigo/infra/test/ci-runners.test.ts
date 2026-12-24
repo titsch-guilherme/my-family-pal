@@ -1,0 +1,119 @@
+// GitHub Actions runners in EC2 (DEC-1652): when a machine starts, how many, and what it can reach. The jobs run the code
+// of pull requests of a public repository, so the limits of the network and of the permissions are part of the contract.
+import { execFileSync } from 'node:child_process';
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { App } from 'aws-cdk-lib';
+import { Template } from 'aws-cdk-lib/assertions';
+import { describe, expect, it, onTestFinished } from 'vitest';
+import { validate, type EnvConfig } from '../envs/_schema.ts';
+import { dev } from '../envs/dev.ts';
+import { CiRunnersStack } from '../lib/ci-runners-stack.ts';
+import { missing, placements, stuck, userData, wantedJobs } from '../lib/functions/ci-runners/fleet.mjs';
+
+const now = Date.parse('2026-12-24T12:00:00Z');
+const machine = (minutes: number) => ({ InstanceId: `i-${minutes}`, LaunchTime: new Date(now - minutes * 60_000) });
+const repository = 'owner/repo';
+
+describe('how many machines start', () => {
+  it('one per waiting job, never above the limit', () => {
+    expect(missing({ queued: 0, instances: [], max: 2, now })).toBe(0);
+    expect(missing({ queued: 1, instances: [], max: 2, now })).toBe(1);
+    expect(missing({ queued: 9, instances: [], max: 2, now })).toBe(2);
+    expect(missing({ queued: 9, instances: [machine(10)], max: 2, now })).toBe(1);
+    expect(missing({ queued: 9, instances: [machine(10), machine(20)], max: 2, now })).toBe(0);
+  });
+
+  it('does not start a second machine for a job that a booting one will take', () => {
+    expect(missing({ queued: 1, instances: [machine(1)], max: 2, now })).toBe(0);
+    expect(missing({ queued: 2, instances: [machine(1)], max: 2, now })).toBe(1);
+  });
+
+  it('counts only queued jobs with the label, and none of a fork', () => {
+    const jobs = [
+      { status: 'queued', labels: ['mfp-ci'] },
+      { status: 'in_progress', labels: ['mfp-ci'] },
+      { status: 'queued', labels: ['ubuntu-latest'] },
+    ];
+    const options = { repository, label: 'mfp-ci' };
+    expect(wantedJobs({ head_repository: { full_name: repository } }, jobs, options)).toHaveLength(1);
+    expect(wantedJobs({ head_repository: { full_name: 'someone/repo' } }, jobs, options)).toHaveLength(0);
+    expect(wantedJobs({ head_repository: null }, jobs, options)).toHaveLength(0);
+  });
+
+  it('gives up on a machine older than any job, and tries spot everywhere before on demand', () => {
+    expect(stuck([machine(10), machine(56)], now).map(({ InstanceId }) => InstanceId)).toEqual(['i-56']);
+    expect(placements(['t1', 't2'], ['a', 'b']).map(({ spot }) => spot)).toEqual([true, true, true, true, false, false, false, false]);
+  });
+});
+
+describe('boot script', () => {
+  const script = userData({ jitConfig: 'abc=', repository });
+
+  it('is valid bash, small enough for EC2 and always turns the machine off', () => {
+    execFileSync('bash', ['-n'], { input: script });
+    // A JIT config takes about 5 KB of the 16 KB.
+    expect(script.length).toBeLessThan(10_000);
+    expect(script).toContain("trap 'shutdown -P now' EXIT");
+  });
+
+  it('refuses a job of a fork before its first step', () => {
+    const hook = script.split("<<'HOOK'\n")[1]!.split('\nHOOK\n')[0]!;
+    const dir = mkdtempSync(join(tmpdir(), 'mfp-hook-'));
+    onTestFinished(() => rmSync(dir, { recursive: true }));
+    const file = join(dir, 'event.json');
+    const run = (event: object) => {
+      writeFileSync(file, JSON.stringify(event));
+      execFileSync('bash', ['-c', hook], { env: { ...process.env, GITHUB_EVENT_PATH: file }, stdio: 'pipe' });
+    };
+    const base = { repository: { full_name: repository } };
+    expect(() => run(base)).not.toThrow();
+    expect(() => run({ ...base, pull_request: { head: { repo: { full_name: repository } } } })).not.toThrow();
+    expect(() => run({ ...base, pull_request: { head: { repo: { full_name: 'someone/repo' } } } })).toThrow();
+    expect(() => run({ ...base, pull_request: { head: { repo: null } } })).toThrow();
+  });
+});
+
+describe('stack', () => {
+  const config: EnvConfig = { ...dev, account: '111111111111' };
+  const app = new App();
+  const template = Template.fromStack(new CiRunnersStack(app, 'mfp-dev-ci-runners', config, dev.ciRunners!, { env: { account: config.account, region: config.region } }));
+  const statements = Object.values(template.findResources('AWS::IAM::Policy')).flatMap(
+    (policy) => policy['Properties'].PolicyDocument.Statement as { Action: string | string[]; Condition?: object }[],
+  );
+
+  it('keeps at most two machines and one launch at a time', () => {
+    template.hasResourceProperties('AWS::Lambda::Function', { Environment: { Variables: { MAX_RUNNERS: '2' } } });
+    template.hasResourceProperties('AWS::Events::Rule', { ScheduleExpression: 'rate(1 minute)' });
+  });
+
+  it('needs no lookup in the account, because the CI synthesizes without credentials', () => {
+    expect(app.synth().manifest.missing ?? []).toEqual([]);
+    const zones = Object.values(template.findResources('AWS::EC2::Subnet')).map((subnet) => subnet['Properties'].AvailabilityZone);
+    expect(zones).toEqual(['us-east-1a', 'us-east-1b', 'us-east-1d']);
+  });
+
+  it('lets nothing in, and out only to the web', () => {
+    template.resourceCountIs('AWS::EC2::SecurityGroup', 1);
+    template.resourceCountIs('AWS::EC2::NatGateway', 0);
+    template.resourceCountIs('AWS::EC2::SecurityGroupIngress', 0);
+    const [group] = Object.values(template.findResources('AWS::EC2::SecurityGroup'));
+    expect(group!['Properties'].SecurityGroupIngress).toBeUndefined();
+    expect(group!['Properties'].SecurityGroupEgress.map((rule: { FromPort: number }) => rule.FromPort)).toEqual([443, 80]);
+  });
+
+  it('gives the machines no role, and ends only its own', () => {
+    template.resourceCountIs('AWS::IAM::InstanceProfile', 0);
+    const actions = statements.flatMap(({ Action }) => Action);
+    expect(actions).not.toContain('iam:PassRole');
+    const of = (action: string) => statements.filter(({ Action }) => [Action].flat().includes(action));
+    expect(of('ec2:TerminateInstances')).toMatchObject([{ Condition: { StringEquals: { 'ec2:ResourceTag/Name': 'mfp-dev-ci-runner' } } }]);
+    expect(of('ec2:RunInstances')[0]).toMatchObject({ Condition: { StringEquals: { 'aws:RequestTag/Name': 'mfp-dev-ci-runner', 'ec2:MetadataHttpTokens': 'required' } } });
+    expect(of('ec2:CreateTags')).toMatchObject([{ Condition: { StringEquals: { 'ec2:CreateAction': 'RunInstances' } } }]);
+  });
+
+  it('never exists in prod', () => {
+    expect(() => validate({ ...config, name: 'prod', data: { retainOnDelete: true, deletionProtection: true, pointInTimeRecovery: true }, auth: { ...config.auth, restrictToAllowlist: false, testAccounts: false }, observability: { ...config.observability, alarmEmail: 'a@example.com' } })).toThrow('CI runners');
+  });
+});
