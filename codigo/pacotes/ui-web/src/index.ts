@@ -18,17 +18,23 @@ export {
 export {
   Chat,
   ChatBubble,
+  ChatFeedback,
   ChatResult,
   ChatStatus,
   ChatText,
   Composer,
   ConfirmCard,
+  ProposalCard,
   type ChatBubbleProps,
+  type ChatFeedbackLabels,
+  type ChatFeedbackProps,
   type ChatProps,
   type ChatResultProps,
   type ComposerLabels,
   type ComposerProps,
   type ConfirmCardProps,
+  type ProposalCardItem,
+  type ProposalCardProps,
 } from './conversation.tsx';
 export {
   DateField,
