@@ -55,20 +55,22 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C03 Saúde e exercícios | id-fam, ali, sau, admin |  |  |  |  |  |
 | C04 Só leitura | id-fam, ali, sau, admin |  |  |  |  |  |
 | C05 Conteúdo de conversa nunca aparece | id-fam, ali, sau, admin |  |  |  |  |  |
-| C01 Alimentação da família | ali | unitário | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-bko-visao-004.test.ts` | Local (Vitest) | E1 | passou |
+| C01 Alimentação da família | ali | mockado | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-bko-visao-004.test.ts` | Local (Vitest) | E1 | passou |
 | C01 Alimentação da família | sau | N/A | N/A — dado da alimentação | — | — | N/A |
 | C01 Alimentação da família | id-fam | N/A | N/A — dado da alimentação | — | — | N/A |
-| C02 Dados de saúde escondidos | ali | unitário | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-bko-visao-004.test.ts` | Local (Vitest) | E1 | passou |
-| C02 Dados de saúde escondidos | sau | unitário | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-bko-visao-004.test.ts` | Local (Vitest) | E1 | passou |
-| C02 Dados de saúde escondidos | id-fam | N/A | N/A — a identidade não guarda dado de saúde | — | — | N/A |
-| C03 Saúde e exercícios | sau | unitário | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-bko-visao-004.test.ts` | Local (Vitest) | E1 | passou |
+| C02 Dados de saúde escondidos | ali | mockado | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-bko-visao-004.test.ts` | Local (Vitest) | E1 | passou |
+| C02 Dados de saúde escondidos | sau | mockado | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-bko-visao-004.test.ts` | Local (Vitest) | E1 | passou |
+| C02 Dados de saúde escondidos | id-fam | unitário | `codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-bko-visao-002-003.test.ts` | Local (Vitest) | E1 | passou |
+| C02 Dados de saúde escondidos | ali | unitário | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-bko-visao-005.test.ts` | Local (Vitest) | E1 | passou |
+| C02 Dados de saúde escondidos | sau | unitário | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-bko-visao-005.test.ts` | Local (Vitest) | E1 | passou |
+| C03 Saúde e exercícios | sau | mockado | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-bko-visao-004.test.ts` | Local (Vitest) | E1 | passou |
 | C03 Saúde e exercícios | ali | N/A | N/A — dado da saúde | — | — | N/A |
 | C03 Saúde e exercícios | id-fam | N/A | N/A — dado da saúde | — | — | N/A |
 | C04 Só leitura | id-fam | N/A | N/A — a consulta não altera nada; a ausência de campos é do painel (`admin`) | — | — | N/A |
 | C04 Só leitura | ali | N/A | N/A — a consulta não altera nada; a ausência de campos é do painel (`admin`) | — | — | N/A |
 | C04 Só leitura | sau | N/A | N/A — a consulta não altera nada; a ausência de campos é do painel (`admin`) | — | — | N/A |
-| C05 Conteúdo de conversa nunca aparece | ali | unitário | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-bko-visao-004.test.ts` | Local (Vitest) | E1 | passou |
-| C05 Conteúdo de conversa nunca aparece | sau | unitário | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-bko-visao-004.test.ts` | Local (Vitest) | E1 | passou |
+| C05 Conteúdo de conversa nunca aparece | ali | mockado | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-bko-visao-004.test.ts` | Local (Vitest) | E1 | passou |
+| C05 Conteúdo de conversa nunca aparece | sau | mockado | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-bko-visao-004.test.ts` | Local (Vitest) | E1 | passou |
 | C05 Conteúdo de conversa nunca aparece | id-fam | N/A | N/A — a identidade não guarda conversa | — | — | N/A |
 
 ## 2. Execuções
@@ -77,7 +79,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
-| E1 | 2026-12-24 | `e412bbab5` | Local (Vitest) | passou | PR do serviço do revelar e dos dados do membro; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
+| E1 | 2026-12-24 | `54147aae4` | Local (Vitest) | passou | PR do serviço do revelar e dos dados do membro; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
 
 ## 3. RNF verificados junto
 
