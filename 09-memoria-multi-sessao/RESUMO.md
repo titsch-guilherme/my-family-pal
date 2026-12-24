@@ -230,3 +230,4 @@ O índice completo de DECs e ADRs está em [`08-governanca/decisoes-vigentes.md`
 | — | 2026-12-24 | Esqueleto de carregamento nas telas de alimentação: web pronto (PR 525); faltam Android e iPhone | [log](logs/2026-12-24-esqueleto-de-carregamento.md) | ativo |
 | — | 2026-12-24 | O assistente conduz o treino em andamento (`RF-IA-TREINO-001` a `-008`): serviço e painel no web | [log](logs/2026-12-24-assistente-modo-treino.md) | ativo |
 | — | 2026-12-24 | Convites, vínculo do dependente, idioma e unidades pelo assistente (`RF-IA-CONVERSA-010`): serviço; o web entra num PR à parte | [log](logs/2026-12-24-familia-pelo-assistente.md) | ativo |
+| — | 2026-12-24 | Itens da alimentação (módulo 02): alimento composto no serviço e no web (`RF-ALI-ALIMENTO-018`, DEC-1670); depois alimentos do dia a dia, carga das receitas e receitas do app | [log](logs/2026-12-24-itens-da-alimentacao.md) | ativo |
