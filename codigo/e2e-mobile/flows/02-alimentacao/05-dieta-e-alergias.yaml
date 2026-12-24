@@ -149,7 +149,7 @@ onFlowComplete:
 - runFlow: ../../subflows/fechar-teclado.yaml
 - tapOn: "Iogurte, natural, desnatado"
 - extendedWaitUntil:
-    visible: "Informação nutricional.*"
+    visible: "Informação nutricional.*|Calorias"
     timeout: 15000
 - assertVisible: "Contém leite: atenção à intolerância à lactose de Marina Teste.*"
 - scrollUntilVisible:
@@ -163,7 +163,7 @@ onFlowComplete:
     text: "Iogurte, natural, desnatado"
     index: 0
 - extendedWaitUntil:
-    visible: "Informação nutricional.*"
+    visible: "Informação nutricional.*|Calorias"
     timeout: 15000
 - assertVisible: ".*cadastrado por Marina Teste.*"
 - assertVisible: "Contém leite: atenção à intolerância à lactose de Marina Teste.*"
@@ -218,7 +218,7 @@ onFlowComplete:
     timeout: 20000
 - tapOn: "Pão da padaria"
 - extendedWaitUntil:
-    visible: "Informação nutricional.*"
+    visible: "Informação nutricional.*|Calorias"
     timeout: 15000
 - assertVisible: "Alérgenos não informados.*"
 - assertNotVisible: ".*atenção à.*"
