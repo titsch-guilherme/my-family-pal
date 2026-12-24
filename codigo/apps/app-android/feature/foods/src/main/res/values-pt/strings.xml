@@ -282,6 +282,9 @@
     <string name="restrictions_saved">Restrições salvas. O próximo cardápio já considera.</string>
     <string name="restrictions_dependent_banner">Restrições da %1$s. Todo adulto da família é responsável por ela e pode alterar.</string>
 
+    <string name="recipes_lunch_and_dinner">Almoço e jantar</string>
+    <string name="recipes_snacks">Lanches</string>
+
     <string name="nutrition_serving">porção</string>
     <string name="nutrition_servings">porções</string>
 
@@ -299,6 +302,11 @@
     <string name="foods_deleted">Alimento excluído.</string>
     <string name="foods_measure_added">Medida adicionada.</string>
     <string name="foods_allergens_saved">Alérgenos e dietas salvos.</string>
+    <string name="foods_menu_meals">Usar ao gerar o cardápio</string>
+    <string name="foods_menu_meals_none">Não usado</string>
+    <string name="foods_menu_meals_title">Usar no cardápio</string>
+    <string name="foods_menu_meals_hint">O cardápio pode sugerir %1$s nas refeições marcadas, na medida padrão. Sem nenhuma marcada, ele só entra pelo diário.</string>
+    <string name="foods_menu_meals_saved">Refeições do cardápio salvas.</string>
     <string name="foods_edit_food">Editar alimento</string>
     <string name="foods_diet_badge_vegan">Vegano</string>
     <string name="foods_diet_badge_vegetarian">Vegetariano</string>

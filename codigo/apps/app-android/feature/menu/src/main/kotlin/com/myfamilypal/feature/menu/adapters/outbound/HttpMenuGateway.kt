@@ -19,6 +19,7 @@ import com.myfamilypal.core.contracts.ListFamilyMembersResponse
 import com.myfamilypal.core.contracts.MenuSlotDto
 import com.myfamilypal.core.contracts.MyContextDto
 import com.myfamilypal.core.contracts.NutritionContracts as N
+import com.myfamilypal.core.contracts.FoodDetailDto
 import com.myfamilypal.core.contracts.RecipeDetailDto
 import com.myfamilypal.core.contracts.RecipePageDto
 import com.myfamilypal.core.contracts.ServingChangeDto
@@ -27,6 +28,7 @@ import com.myfamilypal.core.contracts.WeeklyMenuDto
 import com.myfamilypal.core.contracts.WeeklyMenuResponse
 import com.myfamilypal.core.networking.ApiClient
 import com.myfamilypal.feature.menu.domain.Coverage
+import com.myfamilypal.feature.menu.domain.FoodServing
 import com.myfamilypal.feature.menu.domain.Macros
 import com.myfamilypal.feature.menu.domain.Meal
 import com.myfamilypal.feature.menu.domain.Member
@@ -117,6 +119,11 @@ class HttpMenuGateway @Inject constructor(private val api: ApiClient) : MenuGate
             RecipeInfo(r.recipeId, r.name, meals(r.meals), r.allergens.orEmpty(), r.notForDiets.orEmpty(), sources)
         }
 
+    override suspend fun getFood(familyId: String, foodId: String) =
+        api.query<FoodDetailDto>(N.getFood, mapOf("familyId" to familyId, "foodId" to foodId)).map { f ->
+            RecipeInfo(f.foodId, f.name, meals(f.menuMeals), f.allergens.orEmpty(), f.notForDiets.orEmpty())
+        }
+
     override suspend fun getRestrictions(familyId: String, memberId: String) =
         api.query<DietaryRestrictionsDto>(N.getDietaryRestrictions, mapOf("familyId" to familyId, "memberId" to memberId)).map<DietaryRestrictionsDto, MemberRestrictions?> {
             MemberRestrictions(memberId, it.diet, it.restrictions, it.excludedAllergens)
@@ -141,7 +148,7 @@ private fun WeeklyMenuDto.toDomain() = WeeklyMenu(
     includeLateSnack = includeLateSnack == true,
     meals = meals.mapNotNull { m ->
         val meal = Meal.of(m.meal) ?: return@mapNotNull null
-        MenuMeal(LocalDate.parse(m.date), meal, m.recipeId, m.recipeName, m.servings.map { MenuServing(it.memberId, it.servings, it.manual == true) }, m.perServing.let { Macros(it.kcal, it.proteinG, it.carbsG, it.fatG) })
+        MenuMeal(LocalDate.parse(m.date), meal, m.recipeId, m.recipeName, m.servings.map { MenuServing(it.memberId, it.servings, it.manual == true) }, m.perServing.let { Macros(it.kcal, it.proteinG, it.carbsG, it.fatG) }, m.serving?.takeIf { m.itemKind == "food" }?.let { s -> FoodServing(s.quantity, s.measureId, s.measureName, s.baseAmount, s.baseUnit == "mL") })
     },
     coverage = coverage.map { Coverage(it.memberId, LocalDate.parse(it.date), it.percent.kcal, it.percent.protein, it.percent.carbs, it.percent.fat) },
     warnings = warnings.orEmpty(),

@@ -16,6 +16,7 @@ import {
   type MyContext,
   type PendingInvite,
 } from '../../domain/family.ts';
+import type { TrainingDefaults } from '../../domain/training-defaults.ts';
 
 interface FakeMember {
   memberId: string;
@@ -55,6 +56,8 @@ interface FakeFamily {
 export interface FakeState {
   readonly users: Map<string, FakeUser>;
   readonly families: Map<string, FakeFamily>;
+  /** Health service: by member; who has none gets the app's own (RF-SAU-TREINO-019 C03). */
+  readonly trainingDefaults: Map<string, TrainingDefaults>;
   /** The signed-in account. */
   currentUserId: string;
   now: () => Date;
@@ -107,7 +110,7 @@ export function createFakeState(now: () => Date = () => new Date()): FakeState {
       { inviteId: 'i-ana', type: 'join', targetMemberId: 'm-ana3', token: 'token-ana-00000000000000000', status: 'open', expiresAt: iso(-3), createdBy: 'm-guilherme' },
     ],
   };
-  return { users, families: new Map([[family.familyId, family]]), currentUserId: 'u-guilherme', now };
+  return { users, families: new Map([[family.familyId, family]]), trainingDefaults: new Map(), currentUserId: 'u-guilherme', now };
 }
 
 /**
@@ -310,6 +313,24 @@ export function createFakeFamilyGateway(state: FakeState = createFakeState(), de
       else requireGuardian(family);
       if (!isOpen(invite)) fail(409, 'invite-not-open');
       return { inviteId, url: linkOf(invite.token), expiresAt: invite.expiresAt };
+    },
+    async getTrainingDefaults(familyId, memberId) {
+      await wait();
+      const family = familyOf(familyId);
+      const viewer = viewerIn(family);
+      const target = memberOf(family, memberId);
+      if (viewer.kind === 'dependent' && target !== viewer) fail(403, 'dependent-not-allowed');
+      return state.trainingDefaults.get(memberId) ?? { sets: 3, reps: 12, durationSeconds: 60, restSeconds: 90 };
+    },
+    async setTrainingDefaults(familyId, memberId, defaults) {
+      await wait();
+      const family = familyOf(familyId);
+      const viewer = viewerIn(family);
+      const target = memberOf(family, memberId);
+      // RN-SAU-TREINO-019: the adult's own, or a dependent's by a guardian; the dependent only reads.
+      if (viewer.kind === 'dependent') fail(403, 'dependent-not-allowed');
+      if (target !== viewer && target.kind !== 'dependent') fail(403, 'own-training-defaults-only');
+      state.trainingDefaults.set(memberId, defaults);
     },
 
     async createFamily(rawName) {

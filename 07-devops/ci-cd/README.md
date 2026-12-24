@@ -3,7 +3,7 @@ id: DEVOPS-CICD
 status: proposto
 deriva_de: [03-arquitetura/01-sistema/02-decisoes-adr/0009-ci-cd-github-actions-oidc.md, 03-arquitetura/01-sistema/02-decisoes-adr/0036-workflows-github-templates-de-pr-e-testes-locais.md, 03-arquitetura/01-sistema/02-decisoes-adr/0035-ambiente-local-completo.md, 03-arquitetura/01-sistema/02-decisoes-adr/0030-codigo-em-pasta-raiz-codigo.md, 03-arquitetura/01-sistema/02-decisoes-adr/0004-frontends-estaticos-s3-cloudfront.md, 03-arquitetura/01-sistema/02-decisoes-adr/0008-iac-aws-cdk-typescript.md, 03-arquitetura/01-sistema/02-decisoes-adr/0031-apps-mobile-multi-modulares.md, 03-arquitetura/01-sistema/02-decisoes-adr/0032-frontends-web-react-hexagonal-e-microfrontends.md, 03-arquitetura/01-sistema/02-decisoes-adr/0033-microsservicos-fastify-hexagonal.md, 03-arquitetura/01-sistema/02-decisoes-adr/0034-monorepo-js-pnpm-node-26.md, 08-governanca/atas-e-decisoes/2026-12-07-revisao-do-responsavel.md]
 afeta: [.github, landing-page, web-app, web-admin-app, app-android, app-ios, api-agente, servicos-cqrs, codigo/infra, codigo/contratos]
-atualizado: 2026-12-14
+atualizado: 2026-12-24
 ---
 
 # CI/CD
@@ -44,7 +44,7 @@ flowchart LR
 | `ci-web-app.yml` | `codigo/apps/web-app/**`, `codigo/pacotes/web-*/**`, `codigo/pacotes/ui-web/**`, `codigo/contratos/**`, base | Linux | Shell + **um job por remote** alterado (matriz); seção 3.1 |
 | `ci-web-admin-app.yml` | `codigo/apps/web-admin-app/**` + pacotes web, contratos, base | Linux | Seção 3.1 |
 | `ci-landing-page.yml` | `codigo/apps/landing-page/**` + pacotes web, base | Linux | Seção 3.1 |
-| `ci-app-android.yml` | `codigo/apps/app-android/**` | Linux | Seção 3.4 (sem emulador) |
+| `ci-app-android.yml` | `codigo/apps/app-android/**`, `codigo/contratos/**`, `01-requisitos-funcionais/_artefatos/**` | Linux | Seção 3.4 (sem emulador) |
 | `ci-app-ios.yml` | `codigo/apps/app-ios/**` | Linux | Seção 3.4 (sem Mac) |
 | `ci-servicos.yml` | `codigo/servicos/servicos-cqrs/**`, `codigo/pacotes/service-kit/**`, `codigo/contratos/**`, base | Linux + DynamoDB Local | Matriz serviço × lado; seção 3.2 |
 | `ci-api-agente.yml` | `codigo/servicos/api-agente/**`, `service-kit`, contratos, base | Linux | Seção 3.3 |
@@ -95,7 +95,7 @@ Igual aos serviços, com três diferenças:
 
 | Etapa | Android (`codigo/apps/app-android`) | iOS (`codigo/apps/app-ios`) |
 |---|---|---|
-| CI (PR), runner Linux | `ci-app-android.yml`: `./gradlew assembleDevDebug testDevDebugUnitTest verifyArchitecture lintDevDebug`; testes do Compose na JVM (Robolectric/Roborazzi, quando existirem). **Sem emulador** | `ci-app-ios.yml`: só o que roda **sem Mac** — regras de dependência de `scripts/verify.sh`, validação do `project.yml`, lint de Swift (proposta) e pacotes compatíveis com Linux, se houver |
+| CI (PR), runner Linux | `ci-app-android.yml`: `./gradlew testDebugUnitTest testDevDebugUnitTest testMockDebugUnitTest testProdDebugUnitTest :core:common:test :core:config:test :core:contracts:test verifyArchitecture :app:assembleDevDebug` e `scripts/check-tests-ran.sh` (`testDevDebugUnitTest` sozinho só roda o `:app`). A fazer: `lintDevDebug`. **Sem emulador** | `ci-app-ios.yml`: só o que roda **sem Mac** — regras de dependência de `scripts/verify.sh`, validação do `project.yml`, lint de Swift (proposta) e pacotes compatíveis com Linux, se houver |
 | Local (PR, evidência anexada) | Instrumentados em emulador com **Gradle Managed Devices** (API 30 e atual; celular, tablet, dobrável; um emulador por vez, com o `emulator-5554` desligado, `DEC-672`); `adb` para capturas, vídeo e App Links em `dev` | `scripts/verify.sh` completo, `generate-project.sh` + `xcodebuild` (`Dev`/`Prod`), Swift Testing e XCUITest no **simulador iOS 26** e no mais recente, pelo **MCP do Xcode** (`claude mcp add --transport stdio xcode -- xcrun mcpbridge`, Xcode 26.3+) ou `xcodebuild test` |
 | Back-end dos testes locais | Ambiente local (`http://10.0.2.2:4000`) ou `dev` | Ambiente local (`http://localhost:4000`) ou `dev` |
 | Variantes | dev (aponta para `dev.my-family-pal.com`) e prod; configuração local só de depuração (ADR-0035) | idem (esquemas/configurações) |
