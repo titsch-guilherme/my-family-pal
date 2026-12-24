@@ -44,15 +44,6 @@ import kotlinx.coroutines.launch
 /** What the Home may show here: a module hidden in the environment (DEC-330) is neither read nor shown. */
 data class HomeLaunched(val assistant: Boolean = true, val menu: Boolean = true, val recipes: Boolean = true, val workouts: Boolean = true)
 
-/** One card's data: loading for the first time, failed (with "Tentar de novo" in its place) or loaded. */
-sealed interface Load<out T> {
-    data object Loading : Load<Nothing>
-    data object Failed : Load<Nothing>
-    data class Ready<T>(val value: T) : Load<T>
-}
-
-private fun <T> Load<T>.value(): T? = (this as? Load.Ready)?.value
-
 data class HomeUiState(
     val now: LocalDateTime,
     val context: Load<HomeContext> = Load.Loading,

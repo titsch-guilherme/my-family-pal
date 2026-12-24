@@ -14,10 +14,10 @@ fun panelMembers(members: List<PanelMember>, me: String): List<PanelMember> {
     return mine + others
 }
 
-private fun HomeNutritionSummary.of(memberId: String) = members.firstOrNull { it.memberId == memberId }
-private fun HomeHealthSummary.of(memberId: String) = members.firstOrNull { it.memberId == memberId }
-private fun MemberNutrition.on(date: LocalDate) = days.firstOrNull { it.date == date }
-private fun MemberHealth.on(date: LocalDate) = days.firstOrNull { it.date == date }
+internal fun HomeNutritionSummary.of(memberId: String) = members.firstOrNull { it.memberId == memberId }
+internal fun HomeHealthSummary.of(memberId: String) = members.firstOrNull { it.memberId == memberId }
+internal fun MemberNutrition.on(date: LocalDate) = days.firstOrNull { it.date == date }
+internal fun MemberHealth.on(date: LocalDate) = days.firstOrNull { it.date == date }
 
 /** Meals that make a day without a menu complete, and the ones its ring counts to (RN-INI-PAINEL-008 and -003). */
 private const val MEALS_WITHOUT_MENU = 3
