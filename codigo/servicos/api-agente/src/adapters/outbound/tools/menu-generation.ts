@@ -47,7 +47,7 @@ const askedOf = async (read: Read, args: Args, context: ToolContext) => {
   if (weekStart < mondayOf(today)) return invalid('That week is over: a menu is only made for this week or a later one.');
   const { includeLateSnack, constraints = [] } = (args.options ?? {}) as { readonly includeLateSnack?: boolean; readonly constraints?: readonly Constraint[] };
   const [replaced, requests] = await Promise.all([menuOf(read, weekStart), Promise.all(constraints.map((constraint) => requestLabel(read, constraint, locale)))]);
-  return { range: rangeOf(weekStart, context), replaced, requests, extras: includeLateSnack ? [`+ ${mealLabel('late_snack', locale)}`] : [] };
+  return { weekStart, range: rangeOf(weekStart, context), replaced, requests, extras: includeLateSnack ? [`+ ${mealLabel('late_snack', locale)}`] : [] };
 };
 
 /** The service chooses the recipes and the portions (ADR-0050): the assistant only passes on what was asked. */
@@ -56,11 +56,11 @@ export const generateWeeklyMenu: DescribeDirect = async (args, context, read) =>
   const asked = await askedOf(read, args, context);
   if (isRefusal(asked)) return asked;
   if (asked.replaced) return TO_CONFIRM;
-  const { range, requests, extras } = asked;
+  const { weekStart, range, requests, extras } = asked;
   return {
     title: 'menu.generate',
     value: joined(range, ...extras, ...requests),
-    result: { title: textOf('menu.title', locale), meta: joined(range, textOf('menu.statusDraft', locale), ...extras), link: { destination: 'nutrition.menu' } },
+    result: { title: textOf('menu.title', locale), meta: joined(range, textOf('menu.statusDraft', locale), ...extras), link: { destination: 'nutrition.menu', entityId: weekStart } },
     requests,
   };
 };

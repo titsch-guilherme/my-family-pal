@@ -47,6 +47,12 @@ const unfinished = ({ pendingActionId, steps }: PendingAction, made: ReadonlySet
   ];
 };
 
+/** The message without what the last failure said, for this touch to say how it ended. */
+const retried = (message: Message, { pendingActionId, steps }: PendingAction): Message => {
+  const made = new Set(steps.map((_, index) => actionIdOf(pendingActionId, index)));
+  return { ...message, parts: message.parts.filter(({ type, actionId }) => type !== 'notice' && !(type === 'result_card' && made.has(String(actionId)))) };
+};
+
 /** CMD-ResolvePendingAction: a touch on the card, the only way an action is confirmed (RF-IA-LIMITES-005). */
 export const resolvePendingActionHandler = ({ members, conversations, commands, clock, actions }: ResolvePendingActionDeps) => {
   const recorder = recorderFor({ actions, clock });
@@ -68,19 +74,19 @@ export const resolvePendingActionHandler = ({ members, conversations, commands, 
     return member;
   };
 
-  /** A proposal that was not saved is there for another touch: nothing was changed (ADR-0054 §5). */
-  const waitAgain = async (userId: string, action: PendingAction, { message, updatedAt }: Shown, failure: ToolOutcome['state'], undone: boolean): Promise<void> => {
+  /** A proposal that was not saved is there for another touch, which goes on from `made` when something could not be taken back. */
+  const waitAgain = async (userId: string, action: PendingAction, { message, updatedAt }: Shown, { failure, made, undone }: { readonly failure: ToolOutcome['state']; readonly made: ReadonlySet<number>; readonly undone: boolean }): Promise<void> => {
     const { pendingActionId, proposal, undoneTimes = 0 } = action;
     const notice = failure === 'denied' || !proposal ? NOTICES.permission : NOT_SAVED[proposal.kind];
     const again = withCard(message, pendingActionId, { state: 'pending' });
-    // Said once, however many times it fails.
-    const parts = [...again.parts.filter(({ type, messageKey }) => type !== 'notice' || messageKey !== notice.messageKey), notice];
+    const parts = [...again.parts, ...(made.size > 0 ? unfinished(action, made, failure) : [notice])];
     await conversations.finishAction(userId, { ...action, state: 'pending', ...(undone ? { undoneTimes: undoneTimes + 1 } : {}) }, { ...again, parts }, updatedAt);
   };
 
   /** The service checks again who may do this, with the token of now (RN-IA-LIMITES-007, -012). */
-  const execute = async (caller: Caller, action: PendingAction, { message: { executingUntil: _over, ...message }, updatedAt }: Shown, member: MemberContext, alert: Alert): Promise<Resolution> => {
+  const execute = async (caller: Caller, action: PendingAction, { message: { executingUntil: _over, ...shown }, updatedAt }: Shown, member: MemberContext, alert: Alert): Promise<Resolution> => {
     const { userId } = caller;
+    const message = action.proposal ? retried(shown, action) : shown;
     const { conversationId, pendingActionId, steps, proposal, undoneTimes } = action;
     const key = `agent-${pendingActionId}${undoneTimes ? `-r${undoneTimes}` : ''}`;
     const keyOf = (index: number): string => (steps.length === 1 ? key : `${key}-${index + 1}`);
@@ -105,8 +111,11 @@ export const resolvePendingActionHandler = ({ members, conversations, commands, 
       created.push(String((outcome.result as { readonly aggregateId?: unknown }).aggregateId));
     }
     const made = new Set(created.keys());
-    // The last one first. In a list of changes, what was made stays; a proposal is saved whole or not at all.
-    for (const index of failure && proposal ? [...made].toReversed() : []) {
+    // Without an answer, the command may have been made: taking back the others could break what was saved (a plan
+    // without its workouts). Nothing is undone, and another touch goes on with the same keys.
+    const isUnknown = failure === 'failed';
+    // The last one first. In a list of changes, what was made stays; a refused proposal is saved whole or not at all.
+    for (const index of failure && proposal && !isUnknown ? [...made].toReversed() : []) {
       const undo = steps[index]?.undo;
       const { state } = undo ? await send(undo, `${keyOf(index)}-undo`) : { state: 'failed' };
       // Gone already: someone deleted it meanwhile.
@@ -121,13 +130,13 @@ export const resolvePendingActionHandler = ({ members, conversations, commands, 
       await conversations.finishAction(userId, { ...action, state: 'done' }, { ...saved, parts: [...saved.parts, ...notices] });
       return { state: decidedAs(action, true) };
     }
-    if (proposal && made.size === 0) {
-      await waitAgain(userId, action, { message, updatedAt }, failure, created.length > 0);
+    if (proposal && made.size > 0) alert('proposal.not_undone', { pending_action_id: pendingActionId, left: made.size });
+    if (proposal && (isUnknown || made.size === 0)) {
+      await waitAgain(userId, action, { message, updatedAt }, { failure, made, undone: !isUnknown && created.length > 0 });
       return { state: 'failed' };
     }
     // Another touch would save it twice.
     const over = proposal ? withCard(message, pendingActionId, { state: 'discarded' }) : message;
-    if (proposal) alert('proposal.not_undone', { pending_action_id: pendingActionId, left: made.size });
     await conversations.finishAction(userId, { ...action, state: 'failed' }, { ...over, parts: [...over.parts, ...unfinished(action, made, failure), ...notices] });
     return { state: 'failed' };
   };
