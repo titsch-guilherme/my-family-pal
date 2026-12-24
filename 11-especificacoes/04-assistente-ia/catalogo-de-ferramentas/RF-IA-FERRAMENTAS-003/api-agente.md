@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-IA-FERRAMENTAS-003-api-agente
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-IA-FERRAMENTAS-003
 componente: api-agente
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/catalogo-de-ferramentas/historias-de-usuario, 10-revisoes-de-requisitos/04-assistente-ia]
 afeta: [api-agente]
-base: c88d17f8aa49969d
-atualizado: 2026-12-13
+base: 24404c2bafc7b50e
+atualizado: 2026-12-24
 ---
 
 # RF-IA-FERRAMENTAS-003 · api-agente — Ferramentas espelham commands e queries
@@ -24,7 +24,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-13-r02 (2026-12-13) |
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-24-r17 (2026-12-24) |
 | Auditoria de prontidão do RF | ✅ | sem falhas |
 
 **Pronta.**
@@ -47,7 +47,7 @@ Nenhuma ferramenta do assistente cita este RF.
 
 | Regra | Texto |
 |---|---|
-| `RN-IA-FERRAMENTAS-003` | Cada ferramenta corresponde a exatamente um command ou query publicado pelo serviço dono (contratos em `03-arquitetura/01-sistema/03-cqrs-e-eventos`). Não há ferramenta de acesso direto a dados nem de uso genérico ("executar qualquer operação"). As ferramentas de proposta (`propose_*`) não gravam nada: montam o cartão, e a gravação usa os commands do serviço (ADR-0054). |
+| `RN-IA-FERRAMENTAS-003` | Cada ferramenta corresponde a exatamente um command ou query publicado pelo serviço dono (contratos em `03-arquitetura/01-sistema/03-cqrs-e-eventos`). Não há ferramenta de acesso direto a dados nem de uso genérico ("executar qualquer operação"). As ferramentas de proposta (`propose_*`) não gravam nada: montam o cartão, e a gravação usa os commands do serviço (ADR-0054). As ferramentas de conversa `ask_to_choose` e `pick_photo` não têm contrato: só mostram botões, não leem nem gravam dados, e nada acontece sem o toque da pessoa. |
 
 Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/04-assistente-ia/capacidades/catalogo-de-ferramentas/regras-de-negocio/README.md).
 
@@ -68,7 +68,7 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 - **Níveis:** unidade da ferramenta (permissão, confirmação, mapeamento para o contrato) e avaliação do assistente (conjunto em `06-qualidade/avaliacao-do-assistente`). Onde roda: CI ci-api-agente · dev (avaliação) ([estratégia de testes](../../../../06-qualidade/estrategia-de-testes/README.md)).
 - **Camadas:** a coluna Camada vem da tabela **Casos de teste** do RF, aprovada na revisão. Cada caso precisa de um teste nessa camada (no registro, a coluna `Nível` começa pelo nome da camada), e a auditoria de desenvolvimento confere.
 - **Verificar antes do PR:** `pnpm --filter <pacote da api-agente> run "/^(typecheck|test|lint)$/"` (a criar com o código) ([comandos de verificação](../../../../07-devops/README.md#comandos-de-verificação-o-mesmo-que-o-ci-roda)).
-- **Registro de validação:** `06-qualidade/validacoes/04-assistente-ia/catalogo-de-ferramentas/RF-IA-FERRAMENTAS-003.md` (ainda não criado). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-IA-FERRAMENTAS-003 --componentes agente`. Cada componente preenche as próprias linhas (`Componente` = `agente`), acrescenta a execução e, no fim, `revalidar` (`/validar-requisito`).
+- **Registro de validação:** [RF-IA-FERRAMENTAS-003.md](../../../../06-qualidade/validacoes/04-assistente-ia/catalogo-de-ferramentas/RF-IA-FERRAMENTAS-003.md). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-IA-FERRAMENTAS-003 --componentes agente`. Cada componente preenche as próprias linhas (`Componente` = `agente`), acrescenta a execução e, no fim, `revalidar` (`/validar-requisito`).
 - **Definition of Done:** [template de PR do componente](../../../../.github/PULL_REQUEST_TEMPLATE/api-agente.md); marque esta spec como `implementada` com `especificacao.py status`.
 
 ## 8. Base desta spec
@@ -79,8 +79,8 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 |---|---|---|
 | RF | `RF-IA-FERRAMENTAS-003` | `415f08593d52bc71` |
 | Cenário | `Ferramenta de proposta não grava` | `1fabe400f683c249` |
-| Cenário | `Sem atalho de dados` | `bed1548e51df3768` |
-| RN | `RN-IA-FERRAMENTAS-003` | `a67fe9b4ce9096fb` |
+| Cenário | `Sem atalho de dados` | `48e456bedce8aa2b` |
+| RN | `RN-IA-FERRAMENTAS-003` | `91c237c8af260ccb` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -95,3 +95,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 |---|---|---|
 | 2026-12-12 | criada | gerada a partir do RF aprovado |
 | 2026-12-13 | base alterada | RF `RF-IA-FERRAMENTAS-003` (c660c03a→415f0859) |
+| 2026-12-24 | base alterada | Cenário `Sem atalho de dados` (bed1548e→48e456be); RN `RN-IA-FERRAMENTAS-003` (a67fe9b4→91c237c8) |
+| 2026-12-24 | status a fazer → em implementação |  |

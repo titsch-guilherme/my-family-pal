@@ -1220,21 +1220,30 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "caf2074fbc05d718"
+        },
+        {
+          "rodada": "2026-12-24-r36",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "17ff394d07a8379a"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-19-r28",
-      "data": "2026-12-19",
+      "rodada": "2026-12-24-r36",
+      "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "caf2074fbc05d718",
+      "hash": "17ff394d07a8379a",
       "rfs_hash": {
         "RF-SAU-EXECUCAO-007": "568d5bba3356e03d",
         "RF-SAU-EXECUCAO-008": "8bbd6bd8957ef621",
         "RF-SAU-EXECUCAO-009": "0633e34cc9a1627b",
         "RF-SAU-EXECUCAO-013": "923683aba82a0e10",
+        "RF-SAU-EXECUCAO-017": "ba1389487a6ae662",
         "RF-SAU-EXERCICIO-006": "c636d0ac6a4bbaa6",
-        "RF-SAU-TREINO-007": "bb837bd550ee574a"
+        "RF-SAU-TREINO-007": "a79e504a042f9212"
       }
     },
     "TELA:saude-e-exercicios/TreinosPlano": {
@@ -1867,14 +1876,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "e9236cb7d9b7b641"
+        },
+        {
+          "rodada": "2026-12-24-r36",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "9c611eed607d019d"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-24-r35",
+      "rodada": "2026-12-24-r36",
       "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "e9236cb7d9b7b641"
+      "hash": "9c611eed607d019d"
     },
     "RF:RF-SAU-EXERCICIO-001": {
       "tipo": "RF",
@@ -3821,11 +3838,11 @@
       "id": "ART-TEXTOS",
       "titulo": "Catálogo de textos dos apps",
       "decisao": "aprovado",
-      "rodada": "2026-12-24-r35",
+      "rodada": "2026-12-24-r36",
       "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "8aeba47d1a616036",
+      "hash": "406feaf3dd46fa97",
       "historico": [
         {
           "rodada": "2026-12-12-r09",
@@ -4124,6 +4141,42 @@
           "feedback": "correção mecânica (DEC-054: um texto já aprovado ganhou destinos do web, como pede a RN-APP-DADOS-007; nenhum texto mudou); DIV-1600"
         },
         {
+          "rodada": "2026-12-24-r36",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "607cb5f79b6a170b"
+        },
+        {
+          "rodada": "2026-12-24-r35",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: soma de conteúdos já aprovados",
+          "divergencias": [
+            "DIV-1185"
+          ],
+          "hash": "9b87f8be3ccb802d",
+          "hash_anterior": "80f676d0e4793890",
+          "feedback": "correção mecânica (DEC-054: soma de conteúdos já aprovados); DIV-1185"
+        },
+        {
+          "rodada": "2026-12-24-r35",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: só destinos em textos já aprovados",
+          "divergencias": [
+            "DIV-1536"
+          ],
+          "hash": "275dcee7cde72823",
+          "hash_anterior": "9b87f8be3ccb802d",
+          "feedback": "correção mecânica (DEC-054: só destinos em textos já aprovados); DIV-1536"
+        },
+        {
           "rodada": "2026-12-24-r35",
           "data": "2026-12-24",
           "revisor": "Guilherme",
@@ -4220,6 +4273,132 @@
           "hash": "4ff709ab52fdc8a8",
           "hash_anterior": "80f676d0e4793890",
           "feedback": "correção mecânica (DEC-810: os textos novos da r31 do 03 entram no catálogo nos PRs de código de cada capacidade); DIV-539"
+        },
+        {
+          "rodada": "2026-12-24-r35",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: o merge junta textos já aprovados, os da r22 do 02 e os da main",
+          "divergencias": [
+            "DIV-1220"
+          ],
+          "hash": "e41bafd030c07adc",
+          "hash_anterior": "6e73ab169902ecd6",
+          "feedback": "correção mecânica (DEC-054: o merge junta textos já aprovados, os da r22 do 02 e os da main); DIV-1220"
+        },
+        {
+          "rodada": "2026-12-24-r35",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: o merge junta textos já aprovados, os da r22 do 02 e os da main",
+          "divergencias": [
+            "DIV-1220"
+          ],
+          "hash": "bf7f46feceacfe6c",
+          "hash_anterior": "7d48879203f5a0bc",
+          "feedback": "correção mecânica (DEC-054: o merge junta textos já aprovados, os da r22 do 02 e os da main); DIV-1220"
+        },
+        {
+          "rodada": "2026-12-24-r35",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-1220: textos e exemplo da lista de compras que a r22 já aprovou",
+          "divergencias": [
+            "DIV-1221"
+          ],
+          "hash": "609e8770195292d4",
+          "hash_anterior": "a066e4f393581d70",
+          "feedback": "correção mecânica (DEC-1220: textos e exemplo da lista de compras que a r22 já aprovou); DIV-1221"
+        },
+        {
+          "rodada": "2026-12-24-r35",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-1220: textos e exemplo da lista de compras que a r22 já aprovou",
+          "divergencias": [
+            "DIV-1221"
+          ],
+          "hash": "50a51667c236d869",
+          "hash_anterior": "80f676d0e4793890",
+          "feedback": "correção mecânica (DEC-1220: textos e exemplo da lista de compras que a r22 já aprovou); DIV-1221"
+        },
+        {
+          "rodada": "2026-12-24-r35",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: correção mecânica; a regra aprovada RN-ALI-DIARIO-019 já pede o aviso sem conexão no diário",
+          "divergencias": [
+            "DIV-337"
+          ],
+          "hash": "3779e1c53c6252a2",
+          "hash_anterior": "a066e4f393581d70",
+          "feedback": "correção mecânica (DEC-054: correção mecânica; a regra aprovada RN-ALI-DIARIO-019 já pede o aviso sem conexão no diário); DIV-337"
+        },
+        {
+          "rodada": "2026-12-24-r35",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-003: vale o RF aprovado",
+          "divergencias": [
+            "DIV-1420"
+          ],
+          "hash": "cb090c7b23ac22bf",
+          "hash_anterior": "7d48879203f5a0bc",
+          "feedback": "correção mecânica (DEC-003: vale o RF aprovado); DIV-1420"
+        },
+        {
+          "rodada": "2026-12-24-r35",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-003: vale o RF aprovado",
+          "divergencias": [
+            "DIV-1420"
+          ],
+          "hash": "d888991761a396e9",
+          "hash_anterior": "a066e4f393581d70",
+          "feedback": "correção mecânica (DEC-003: vale o RF aprovado); DIV-1420"
+        },
+        {
+          "rodada": "2026-12-24-r35",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-003: vale o RF aprovado",
+          "divergencias": [
+            "DIV-1420"
+          ],
+          "hash": "406f9b73557ade3e",
+          "hash_anterior": "918ae3d6678eb6f3",
+          "feedback": "correção mecânica (DEC-003: vale o RF aprovado); DIV-1420"
+        },
+        {
+          "rodada": "2026-12-24-r35",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-003: vale o RF aprovado",
+          "divergencias": [
+            "DIV-1420"
+          ],
+          "hash": "839c51d96968c563",
+          "hash_anterior": "80f676d0e4793890",
+          "feedback": "correção mecânica (DEC-003: vale o RF aprovado); DIV-1420"
         },
         {
           "rodada": "2026-12-24-r35",
@@ -6363,6 +6542,48 @@
       "revisor": "Guilherme",
       "feedback": "",
       "hash": "d827be00628b4d1f"
+    },
+    "RF:RF-SAU-EXECUCAO-017": {
+      "tipo": "RF",
+      "id": "RF-SAU-EXECUCAO-017",
+      "titulo": "Atualizar o treino pelo resumo de um treino já salvo",
+      "historico": [
+        {
+          "rodada": "2026-12-24-r36",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "ba1389487a6ae662"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-24-r36",
+      "data": "2026-12-24",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "ba1389487a6ae662"
+    },
+    "CT:RF-SAU-EXECUCAO-017": {
+      "tipo": "CT",
+      "id": "RF-SAU-EXECUCAO-017 · casos de teste",
+      "titulo": "Atualizar o treino pelo resumo de um treino já salvo",
+      "historico": [
+        {
+          "rodada": "2026-12-24-r36",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "626d18e261c2b05e"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-24-r36",
+      "data": "2026-12-24",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "626d18e261c2b05e"
     }
   },
   "rodadas": [
@@ -6398,16 +6619,6 @@
     },
     {
       "rodada": "2026-12-10-r04",
-      "gerada_em": "2026-12-10T01:47:05",
-      "itens": 116,
-      "registrada_em": "2026-12-10T01:55:51",
-      "revisor": "Guilherme",
-      "aprovados": 1,
-      "rejeitados": 0,
-      "pendentes": 0
-    },
-    {
-      "rodada": "2026-12-10-r04",
       "gerada_em": "2026-12-10T01:47:13",
       "itens": 117,
       "registrada_em": "2026-12-10T01:55:51",
@@ -6423,16 +6634,6 @@
       "registrada_em": "2026-12-10T11:46:54",
       "revisor": "Guilherme",
       "aprovados": 4,
-      "rejeitados": 0,
-      "pendentes": 0
-    },
-    {
-      "rodada": "2026-12-10-r06",
-      "gerada_em": "2026-12-10T11:51:40",
-      "itens": 122,
-      "registrada_em": "2026-12-10T12:21:12",
-      "revisor": "Guilherme",
-      "aprovados": 2,
       "rejeitados": 0,
       "pendentes": 0
     },
@@ -6739,6 +6940,20 @@
         "em": "2026-12-24T02:48:04",
         "confirmado_por": "Guilherme, thread Adicionar exercícios por tempo no treino, 2026-12-24 02:47 UTC"
       }
+    },
+    {
+      "rodada": "2026-12-24-r36",
+      "gerada_em": "2026-12-24T12:52:03",
+      "itens": 210,
+      "registrada_em": "2026-12-24T12:55:01",
+      "revisor": "Guilherme",
+      "aprovados": 5,
+      "rejeitados": 0,
+      "pendentes": 0,
+      "propagado": {
+        "em": "2026-12-24T12:55:01",
+        "confirmado_por": "Guilherme, thread Conduzir o treino pelo assistente, 2026-12-24 12:54 UTC"
+      }
     }
   ],
   "auditorias": [
@@ -6907,23 +7122,23 @@
     },
     {
       "data": "2026-12-24",
-      "gerado_em": "2026-12-24T09:26:05",
-      "total_rf": 57,
-      "prontos": 53,
-      "percentual": 93.0,
-      "bloqueios": 4,
+      "gerado_em": "2026-12-24T16:28:09",
+      "total_rf": 58,
+      "prontos": 55,
+      "percentual": 94.8,
+      "bloqueios": 3,
       "arquivo": "2026-12-24-auditoria.html",
       "aprovados": {
         "MOD": 1,
         "PQ": 13,
-        "RF": 57,
+        "RF": 58,
         "CAP": 5,
         "ART": 4,
-        "CT": 57,
+        "CT": 58,
         "TELA": 7,
         "FLUXO": 2,
         "COMP": 27,
-        "ADR": 12
+        "ADR": 13
       }
     }
   ]

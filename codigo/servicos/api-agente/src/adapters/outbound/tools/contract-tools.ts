@@ -2,19 +2,25 @@ import { randomUUID } from 'node:crypto';
 import { Ajv2020, type ValidateFunction } from 'ajv/dist/2020.js';
 import addFormats from 'ajv-formats';
 import type { ServiceSlug } from '@mfp/contracts';
+import type { ListMyActions } from '../../../application/list-my-actions.ts';
 import { localDate } from '../../../domain/local-date.ts';
 import { notApplied } from '../../../domain/notices.ts';
+import { maySendPhotos } from '../../../domain/photo.ts';
 import type { ChatRole } from '../../../domain/suggestions.ts';
 import type { Clock } from '../../../ports/conversation-repository.ts';
 import type { AssistantTool, CommandSender, ToolCatalog, ToolContext, ToolOutcome } from '../../../ports/tools.ts';
+import { askToChoose } from './ask-to-choose.ts';
 import { CATALOG_VERSION, TOOL_DEFINITIONS } from './catalog.generated.ts';
 import { CONFIRMATIONS, leaveFamily } from './confirmations.ts';
 import { DEVICE_QUERIES, shareInviteButton } from './device-actions.ts';
 import { fitted, textOf } from './labels.ts';
+import { listMyAssistantActions } from './list-my-actions.ts';
+import { pickPhoto } from './pick-photo.ts';
 import { PROPOSALS } from './proposals.ts';
 import { isRefusal, outcomeOf, reading } from './reads.ts';
 import { RESULTS, resultCard, unmetIn } from './results.ts';
 import type { ServiceClient } from './service-client.ts';
+import { shoppingAnswer } from './shopping.ts';
 import { viewOf } from './view-cards.ts';
 import { WORKOUT_COMMANDS, WORKOUT_TOOLS } from './workout-session.ts';
 
@@ -80,6 +86,7 @@ const query =
     const ask = async () => outcomeOf(await services.ask(caller, service, operation, { params, conversationId, locale }));
     const onDevice = DEVICE_QUERIES[operation];
     if (onDevice) return await onDevice(context, args, ask);
+    if (operation === 'GetShoppingList') return await shoppingAnswer(services, context, ask);
     const outcome = await ask();
     if (outcome.state !== 'ok') return outcome;
     const view = await viewOf(services, context, { operation, params, result: outcome.result });
@@ -132,7 +139,7 @@ const direct = (definition: ToolDefinition, services: ServiceClient): Pick<Assis
           const undo = command.undo?.(made.result);
           const { meta, shown } = command.completed?.(made.result) ?? {};
           const card = resultCard(service, meta ? { ...command, result: { ...command.result, meta } } : command, made);
-          return { state: 'done', card, ...(undo ? { undo } : {}), ...(shown ? { shown } : {}), ...(outcome.notices ? { notices: outcome.notices } : {}) };
+          return { state: 'done', card, ...(command.data === undefined ? {} : { data: command.data }), ...(undo ? { undo } : {}), ...(shown ? { shown } : {}), ...(outcome.notices ? { notices: outcome.notices } : {}) };
         },
       };
     },
@@ -175,16 +182,14 @@ const behaviorOf = (definition: ToolDefinition, services: ServiceClient): Pick<A
   return definition.confirmation && !mayBeDirect ? { change: 'confirmed', run: proposal(definition, services) } : { change: 'direct', ...direct(definition, services) };
 };
 
+const checked = (tool: Omit<AssistantTool, 'validate'>): AssistantTool => {
+  const validate = ajv.compile(tool.inputSchema);
+  return { ...tool, validate: (args) => (validate(args) ? [] : problemsOf(validate)) };
+};
+
 const toolOf = (definition: ToolDefinition, services: ServiceClient): AssistantTool => {
   const { name, description, inputSchema } = definition;
-  const validate = ajv.compile(inputSchema);
-  return {
-    name,
-    description,
-    inputSchema,
-    validate: (args) => (validate(args) ? [] : problemsOf(validate)),
-    ...behaviorOf(definition, services),
-  };
+  return checked({ name, description, inputSchema, ...behaviorOf(definition, services) });
 };
 
 /** Commands that create a link to share. */
@@ -206,13 +211,16 @@ export const createCommandSender = (services: ServiceClient, clock: Clock): Comm
   },
 });
 
-export const createToolCatalog = (services: ServiceClient, definitions: readonly ToolDefinition[] = TOOL_DEFINITIONS): ToolCatalog => {
+export const createToolCatalog = (services: ServiceClient, listMyActions: ListMyActions, definitions: readonly ToolDefinition[] = TOOL_DEFINITIONS): ToolCatalog => {
   const all = definitions.map((definition) => ({ definition, tool: toolOf(definition, services) }));
-  const toolsFor = (can: (definition: ToolDefinition) => boolean) => all.filter(({ definition }) => can(definition)).map(({ tool }) => tool);
+  /** Without a published contract of a service: for every role. */
+  const own = [checked(askToChoose(services)), checked(listMyAssistantActions(listMyActions))];
+  const toolsFor = (can: (definition: ToolDefinition) => boolean) => [...all.filter(({ definition }) => can(definition)).map(({ tool }) => tool), ...own];
   const byRole: Readonly<Record<ChatRole, readonly AssistantTool[]>> = {
     admin: toolsFor(() => true),
     member: toolsFor(({ adminsOnly }) => !adminsOnly),
     dependent: toolsFor(({ adultsOnly }) => !adultsOnly),
   };
-  return { version: CATALOG_VERSION, offeredTo: (role: ChatRole) => byRole[role] };
+  const photo = checked(pickPhoto);
+  return { version: CATALOG_VERSION, offeredTo: (role: ChatRole, hasPhotos = false) => (hasPhotos && maySendPhotos(role) ? [...byRole[role], photo] : byRole[role]) };
 };

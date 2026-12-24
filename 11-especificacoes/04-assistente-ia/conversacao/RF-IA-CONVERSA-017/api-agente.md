@@ -1,6 +1,6 @@
 ---
 id: ESP-RF-IA-CONVERSA-017-api-agente
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-IA-CONVERSA-017
@@ -8,7 +8,7 @@ componente: api-agente
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/conversacao/historias-de-usuario, 10-revisoes-de-requisitos/04-assistente-ia]
 afeta: [api-agente]
 base: e31ffa0d97f736be
-atualizado: 2026-12-14
+atualizado: 2026-12-24
 ---
 
 # RF-IA-CONVERSA-017 · api-agente — Avaliar a resposta
@@ -110,3 +110,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 |---|---|---|
 | 2026-12-13 | criada | gerada a partir do RF aprovado |
 | 2026-12-14 | base alterada | Contrato `codigo/contratos/agent/commands/RateAssistantMessage.v1.json` (18a3e22a→bcd2580f); Contrato `codigo/contratos/agent/queries/GetConversation.v1.json` (70963a04→6081e6d6) |
+| 2026-12-24 | status a fazer → em implementação |  |

@@ -110,7 +110,7 @@ export class BackofficeIdentityStack extends Stack {
     const use = new cognito.ResourceServerScope({ scopeName: 'use', scopeDescription: 'Use the tools of the backoffice as the operator who signs in' });
     const mcp = this.userPool.addResourceServer('Mcp', { userPoolResourceServerName: 'mcp-backoffice', identifier: mcpUrl(backoffice), scopes: [use] });
     this.mcpClients = Object.fromEntries(
-      Object.entries(backoffice.mcpClients).map(([client, callbacks]) => {
+      Object.entries(backoffice.mcpClients).map(([client, { callbacks }]) => {
         const created = this.userPool.addClient(`mcp-${client}`, {
           userPoolClientName: `mcp-${client}`,
           generateSecret: false,

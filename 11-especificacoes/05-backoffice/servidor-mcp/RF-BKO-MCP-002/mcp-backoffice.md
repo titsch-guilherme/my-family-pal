@@ -7,7 +7,7 @@ rf: RF-BKO-MCP-002
 componente: mcp-backoffice
 deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/servidor-mcp/historias-de-usuario, 10-revisoes-de-requisitos/05-backoffice]
 afeta: [mcp-backoffice]
-base: 6c0441f116b351f4
+base: 99ab0b706fe07165
 atualizado: 2026-12-24
 ---
 
@@ -49,7 +49,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 
 | Regra | Texto |
 |---|---|
-| `RN-BKO-MCP-002` | **Paridade total:** para cada operação do catálogo administrativo existe uma ferramenta MCP gerada do mesmo schema (nome em minúsculas com `_`, mesma entrada, mesma saída, mesmos erros). A ferramenta chama a API de gestão com o token do operador; não tem lógica de negócio própria. Um teste automatizado compara o catálogo com a lista de ferramentas e falha quando falta alguma. |
+| `RN-BKO-MCP-002` | **Paridade total:** para cada operação do catálogo administrativo existe uma ferramenta MCP gerada do mesmo schema (nome em minúsculas com `_`, mesma entrada, mesma saída, mesmos erros). A ferramenta chama a API de gestão com o token do operador; não tem lógica de negócio própria. Ficam de fora só as duas operações da página de aprovação (`RN-BKO-MCP-004`): um cliente de IA não pode aprovar o próprio pedido, e a API recusa essas operações fora do canal `web`. Um teste automatizado compara o catálogo com a lista de ferramentas e falha quando falta alguma outra. |
 
 Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/05-backoffice/capacidades/servidor-mcp/regras-de-negocio/README.md).
 
@@ -71,7 +71,7 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 - **Níveis:** unidade (ferramentas geradas, erros, limite) e servidor com o cliente MCP oficial e a API de gestão simulada (token, papéis, duas etapas, paridade). Onde roda: CI ci-mcp-backoffice · dev (cliente de IA real, manual) ([estratégia de testes](../../../../06-qualidade/estrategia-de-testes/README.md)).
 - **Camadas:** a coluna Camada vem da tabela **Casos de teste** do RF, aprovada na revisão. Cada caso precisa de um teste nessa camada (no registro, a coluna `Nível` começa pelo nome da camada), e a auditoria de desenvolvimento confere.
 - **Verificar antes do PR:** `pnpm --filter @mfp/mcp-backoffice run "/^(typecheck|test|build)$/"` (em `codigo/`) ([comandos de verificação](../../../../07-devops/README.md#comandos-de-verificação-o-mesmo-que-o-ci-roda)).
-- **Registro de validação:** [RF-BKO-MCP-002.md](../../../../06-qualidade/validacoes/05-backoffice/servidor-mcp/RF-BKO-MCP-002.md). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-BKO-MCP-002 --componentes mcp,admin`. Cada componente preenche as próprias linhas (`Componente` = `mcp`), acrescenta a execução e, no fim, `revalidar` (`/validar-requisito`).
+- **Registro de validação:** [RF-BKO-MCP-002.md](../../../../06-qualidade/validacoes/05-backoffice/servidor-mcp/RF-BKO-MCP-002.md). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-BKO-MCP-002 --componentes mcp`. Cada componente preenche as próprias linhas (`Componente` = `mcp`), acrescenta a execução e, no fim, `revalidar` (`/validar-requisito`).
 - **Definition of Done:** [template de PR do componente](../../../../.github/pull_request_template.md); marque esta spec como `implementada` com `especificacao.py status`.
 
 ## 7. Base desta spec
@@ -84,9 +84,9 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Mesma regra, mesmo resultado` | `aec7f4f4afbdf31d` |
 | Cenário | `Operação nova sem ferramenta` | `9389e547276833c8` |
 | Cenário | `Paridade` | `3230cf108f5eb8a0` |
-| RN | `RN-BKO-MCP-002` | `5f7fd4733a03a2a2` |
+| RN | `RN-BKO-MCP-002` | `b6a958c3813c17e0` |
 | Contrato | `codigo/contratos/family/admin/commands/AdminBlockUser.v1.json` | `38f7f1ff500aaa9f` |
-| Contrato | `codigo/contratos/family/admin/queries/AdminGetFamily.v1.json` | `57b3849641f9b124` |
+| Contrato | `codigo/contratos/family/admin/queries/AdminGetFamily.v1.json` | `ff9af9b99ce8adbe` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -101,3 +101,7 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 |---|---|---|
 | 2026-12-24 | criada | gerada a partir do RF aprovado |
 | 2026-12-24 | status a fazer → em implementação |  |
+| 2026-12-24 | base alterada; status em implementação → a atualizar | RN `RN-BKO-MCP-002` (5f7fd473→b6a958c3) |
+| 2026-12-24 | status a atualizar → em implementação |  |
+| 2026-12-24 | base alterada; status em implementação → a atualizar | Contrato `codigo/contratos/family/admin/queries/AdminGetFamily.v1.json` (57b38496→ff9af9b9) |
+| 2026-12-24 | status a atualizar → em implementação |  |

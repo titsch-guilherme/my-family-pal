@@ -152,6 +152,7 @@ Variante no código: parâmetro do inicializador (enum `Variant`/`Size` na ficha
 |---|---|---|---|
 | `assistente-foto-anexada` | Assistente `foto-anexada` | compact | — |
 | `assistente-foto-prato` | Assistente `foto-prato` | compact | — |
+| `assistente-foto-historico` | Assistente `foto-ilegivel` | compact | só evidência, sem nota |
 | `assistente-foto-embalagem` | Assistente `foto-embalagem` | compact | — |
 | `assistente-foto-equipamento` | Assistente `foto-equipamento` | compact | — |
 | `assistente-foto-saude` | Assistente `foto-saude` | compact | — |

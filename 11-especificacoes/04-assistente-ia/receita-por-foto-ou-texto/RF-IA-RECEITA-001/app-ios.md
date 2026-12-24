@@ -7,7 +7,7 @@ rf: RF-IA-RECEITA-001
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/receita-por-foto-ou-texto/historias-de-usuario, 10-revisoes-de-requisitos/04-assistente-ia]
 afeta: [app-ios]
-base: bb4a0b169ffef2f3
+base: a8139a31ee2d599c
 atualizado: 2026-12-24
 ---
 
@@ -157,6 +157,7 @@ Variante no código: parâmetro do inicializador (enum `Variant`/`Size` na ficha
 | `assistente-receita-salva` | Assistente `receita-salva` | compact | — |
 | `assistente-foto-ilegivel` | Assistente `foto-ilegivel` | compact | — |
 | `assistente-foto-recusada` | Assistente `foto-recusada` | compact | — |
+| `assistente-foto-anexada` | Assistente `foto-anexada` | compact | — |
 
 **Decisões do responsável que valem aqui** ([registro de decisões](../../../../08-governanca/atas-e-decisoes/decisoes-de-implementacao.md); leia a linha inteira antes de implementar):
 
@@ -253,7 +254,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Contrato | `codigo/contratos/agent/commands/CreateAttachmentUpload.v1.json` | `53b24ea1ffeb9ff6` |
 | Contrato | `codigo/contratos/agent/commands/ResolvePendingAction.v1.json` | `774efa688466f33a` |
 | Contrato | `codigo/contratos/agent/queries/GetConversation.v1.json` | `6081e6d66b13e00f` |
-| Contrato | `codigo/contratos/nutrition/commands/CreateRecipe.v1.json` | `14214927ee611ab4` |
+| Contrato | `codigo/contratos/nutrition/commands/CreateRecipe.v1.json` | `75b812f8f64a3f74` |
 | Tela | `assistente-ia/Assistente` | `e3676d7e48902c4b` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
@@ -300,3 +301,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-23 | base alterada | Tela `assistente-ia/Assistente` (4eeb0ef7→4291e92c) |
 | 2026-12-24 | base alterada | Tela `assistente-ia/Assistente` (4291e92c→cb461d76) |
 | 2026-12-24 | base alterada | Tela `assistente-ia/Assistente` (cb461d76→e3676d7e) |
+| 2026-12-24 | base alterada | Contrato `codigo/contratos/nutrition/commands/CreateRecipe.v1.json` (14214927→75b812f8) |

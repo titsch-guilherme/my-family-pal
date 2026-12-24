@@ -199,6 +199,10 @@ export interface Session extends DocBase<'SESSION'> {
   /** Active plan when the session was saved and the cycle position it fulfilled (RN-SAU-TREINO-010). */
   readonly planId: string | null;
   readonly planPosition: number | null;
+  /** Last time this session was taken to its workout from the saved summary (RN-SAU-EXECUCAO-018). */
+  readonly takenToWorkoutAt?: string;
+  /** Workout created from this free session: it is created once (RN-SAU-EXECUCAO-018). */
+  readonly savedAsWorkoutId?: string;
   readonly createdAt: string;
 }
 
