@@ -3,7 +3,7 @@ id: GOV-BACKLOG
 status: rascunho
 deriva_de: [00-visao/roadmap/README.md, 08-governanca/backlog/revisoes/2026-12-13-situacao-dos-requisitos.md, 03-arquitetura/01-sistema/02-decisoes-adr/README.md, 01-requisitos-funcionais/01-identidade-e-familia, 01-requisitos-funcionais/04-assistente-ia, 01-requisitos-funcionais/05-backoffice, 07-devops]
 afeta: [08-governanca/riscos, 06-qualidade/rastreabilidade, 09-memoria-multi-sessao/decisoes-adiadas.md, 10-revisoes-de-requisitos]
-atualizado: 2026-12-16
+atualizado: 2026-12-24
 ---
 
 # Backlog
@@ -311,7 +311,7 @@ Removidos em 2026-12-14 a pedido do responsável, porque o login por e-mail e se
 | Item | Origem |
 |---|---|
 | Dashboard de custos AWS e LLM (no `web-admin-app` ou num app de infra, PQ-198) | PQ-038 |
-| Budgets: **dev US$ 20/mês e prod US$ 50/mês**, com alarmes e detecção de anomalia | PQ-068; RNF-CUSTOS-003 |
+| Budgets: **dev US$ 40/mês e prod US$ 50/mês**, com alarmes e detecção de anomalia | PQ-068; RNF-CUSTOS-003 |
 | ~~Conferir se o custo ocioso de `prod` cabe no orçamento (PQ-199)~~ respondida: cabe; US$ 50 cobre o piloto (PQ-212) | PQ-068, PQ-069 |
 
 Depende de: EP-01, EP-10.

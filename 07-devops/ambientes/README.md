@@ -3,7 +3,7 @@ id: DEVOPS-AMBIENTES
 status: aprovado
 deriva_de: [98-prompt/2026-12-07-001-initial-review.md (itens 4 e 4.1.1), 03-arquitetura/01-sistema/02-decisoes-adr/0001-estrategia-multi-conta-aws.md, 03-arquitetura/01-sistema/02-decisoes-adr/0003-dominio-e-roteamento-por-path.md, 02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade, 03-arquitetura/01-sistema/02-decisoes-adr/0002-regiao-aws-primaria.md, 03-arquitetura/01-sistema/02-decisoes-adr/0015-identidade-cognito-com-google-federado.md, 03-arquitetura/01-sistema/02-decisoes-adr/0035-ambiente-local-completo.md, 02-requisitos-nao-funcionais/01-sistema/custos, 08-governanca/atas-e-decisoes/2026-12-07-revisao-do-responsavel.md]
 afeta: [landing-page, web-app, web-admin-app, app-android, app-ios, api-agente, servicos-cqrs, codigo/infra, codigo/ambiente-local]
-atualizado: 2026-12-14
+atualizado: 2026-12-24
 aprovado_em: 2026-12-07   # revisão do responsável (iteração 07)
 ---
 
@@ -34,7 +34,7 @@ Todos os ambientes AWS ficam numa **região única, `us-east-1`** (PQ-067, [ADR-
 | Deploy | Após aprovação manual (`deploy-prod.yml`) | Automático após merge em `main` (`deploy-dev.yml`) | `pnpm local:up` (sem deploy) | Automático ou manual | Sob demanda |
 | Pode ser destruído e recriado | Não | Sim (dados descartáveis) | Sim (`pnpm local:reset`) | Sim | Sim (desligar após o teste) |
 | Indexação por buscadores | Sim (landing) | Não (`noindex`) | — | Não | Não |
-| Orçamento (AWS Budgets) | **US$ 50/mês** (PQ-068) | **US$ 20/mês** (PQ-068); inclui o LLM usado com `--llm dev` no ambiente local | US$ 0 (sem conta) | A definir | Por campanha |
+| Orçamento (AWS Budgets) | **US$ 50/mês** (PQ-068) | **US$ 40/mês** (PQ-068); inclui o LLM usado com `--llm dev` no ambiente local | US$ 0 (sem conta) | A definir | Por campanha |
 
 Orçamentos: AWS Budgets criados na conta pagadora `mfp-management`, **um por conta de workload**, com alertas em 50%, 80% e 100% do valor real e em 100% do previsto, por e-mail ao responsável (RNF-CUSTOS-003/009; [`contas-e-isolamento.md`](../../03-arquitetura/01-sistema/07-infraestrutura/contas-e-isolamento.md)). Acompanhamento no dashboard de custos ([`operacao`](../operacao/README.md#11-dashboard-de-custos)). Os dois orçamentos de hoje, `mfp-dev-mensal` e `mfp-prod-mensal`, foram criados pelo console em 2026-12-12 (DEC-023), cada um filtrado pela conta vinculada. Na mesma data, a assinatura padrão do Cost Anomaly Detection (`Default-Services-Subscription`, resumo diário por e-mail) passou a alertar a partir de US$ 5 de impacto (RNF-CUSTOS-004).
 
@@ -113,7 +113,7 @@ Passo a passo: [`codigo/ambiente-local`](../../codigo/ambiente-local/README.md).
 
 1. ~~`dev` acessível a qualquer conta Google ou só a contas convidadas/allowlist?~~ Respondida (PQ-073): só contas Google convidadas, com WAF/allowlist de IP possível.
 2. Haverá um ambiente `test` antes do lançamento, ou `dev` + aprovação manual basta?
-3. ~~Orçamento mensal de `prod`.~~ Respondida (PQ-068): `prod` US$ 50/mês, `dev` US$ 20/mês.
+3. ~~Orçamento mensal de `prod`.~~ Respondida (PQ-068): `prod` US$ 50/mês, `dev` US$ 40/mês.
 4. ~~Distribuição da variante dev dos apps: faixa interna da Play Console e TestFlight a partir da máquina do desenvolvedor (ADR-0036) bastam, ou entra o Firebase App Distribution?~~ Respondida (2026-12-13, ADR-0057): Firebase App Distribution.
 
 ## Login por e-mail e senha e contas de teste E2E
