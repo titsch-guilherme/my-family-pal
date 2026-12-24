@@ -30016,6 +30016,13 @@
         "web:tasks"
       ]
     },
+    "taskForm.weekdayRequired": {
+      "en-US": "Choose at least one weekday.",
+      "pt-BR": "Escolha pelo menos um dia da semana.",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
     "taskForm.description": {
       "en-US": "Description",
       "pt-BR": "Descrição",
