@@ -229,7 +229,7 @@
     "TEXTO:common.loading": "87cdea50552fc986",
     "TEXTO:nav.assistant": "47853929214006cd",
     "DADOS": "659acb76737d72cd",
-    "ROTEIRO": "7f02f5dd1819960c",
+    "ROTEIRO": "4e88f311428532c5",
     "TEXTO:assistant.mcp.accept": "4522dc515f3948e6",
     "TEXTO:assistant.mcp.acceptedOn": "5cfaf9449d819def",
     "TEXTO:assistant.mcp.address": "d4b05b7306057bb6",
@@ -1482,6 +1482,24 @@
       "para": "b31211e381d61575"
     },
     {
+      "item": "ROTEIRO",
+      "classe": "mecanica",
+      "ref": "DIV-1521",
+      "em": "2026-12-24T11:49:47",
+      "sha": "16681b26c",
+      "de": "bbd15c8eec9fa02f",
+      "para": "92371f0a5d821276"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "mecanica",
+      "ref": "DIV-1521",
+      "em": "2026-12-24T11:50:04",
+      "sha": "16681b26c",
+      "de": "92371f0a5d821276",
+      "para": "6c44ca2e606dfe36"
+    },
+    {
       "item": "DADOS",
       "classe": "decisao",
       "ref": "DEC-1524",
@@ -1507,6 +1525,15 @@
       "sha": "0923b89d0",
       "de": "ee6c116e945e66e9",
       "para": "cc3f24d3c25455d9"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "decisao",
+      "ref": "DEC-1524",
+      "em": "2026-12-24T12:38:47",
+      "sha": "d57b4f92f",
+      "de": "c4aa3d8d536bb5b0",
+      "para": "4e88f311428532c5"
     },
     {
       "item": "TELA:Assistente",
@@ -1615,6 +1642,15 @@
       "sha": "5077f66b",
       "de": "c4aa3d8d536bb5b0",
       "para": "7f02f5dd1819960c"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "mecanica",
+      "ref": "DIV-1521",
+      "em": "2026-12-24T16:12:27",
+      "sha": "58c0220caf",
+      "de": "7f02f5dd1819960c",
+      "para": "4e88f311428532c5"
     },
     {
       "item": "DADOS",
