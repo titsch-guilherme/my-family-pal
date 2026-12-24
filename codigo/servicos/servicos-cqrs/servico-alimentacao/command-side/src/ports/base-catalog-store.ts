@@ -32,6 +32,8 @@ export interface BaseCatalogStore {
   ownersOf(barcodes: ReadonlyArray<string>): Promise<ReadonlyMap<string, string>>;
   /** Item of each name and brand in the catalog (`nameKey`), as it was a few minutes ago at most: it only backs a warning. */
   names(): Promise<ReadonlyMap<string, string>>;
+  /** Every item, active or not. */
+  all(): Promise<ReadonlyArray<BaseItem>>;
   /** The entries of the history that exist, by `foodId`. */
   entries(keys: ReadonlyArray<Pick<HistoryEntry, 'foodId' | 'version'>>): Promise<ReadonlyMap<string, HistoryEntry>>;
 }

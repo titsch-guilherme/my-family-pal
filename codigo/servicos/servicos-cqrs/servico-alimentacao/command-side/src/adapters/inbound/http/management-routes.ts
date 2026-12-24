@@ -1,9 +1,11 @@
 import type { AdminApi } from '@mfp/admin-kit';
 import AdminApplyCatalogBatch from '@mfp/contracts/nutrition/admin/commands/AdminApplyCatalogBatch.v1.json' with { type: 'json' };
 import AdminCreateCatalogBatchUpload from '@mfp/contracts/nutrition/admin/commands/AdminCreateCatalogBatchUpload.v1.json' with { type: 'json' };
+import AdminExportBaseFoods from '@mfp/contracts/nutrition/admin/commands/AdminExportBaseFoods.v1.json' with { type: 'json' };
 import AdminSubmitCatalogBatch from '@mfp/contracts/nutrition/admin/commands/AdminSubmitCatalogBatch.v1.json' with { type: 'json' };
 import AdminUndoCatalogBatch from '@mfp/contracts/nutrition/admin/commands/AdminUndoCatalogBatch.v1.json' with { type: 'json' };
 import AdminUpdateBaseFood from '@mfp/contracts/nutrition/admin/commands/AdminUpdateBaseFood.v1.json' with { type: 'json' };
+import { exportBaseFoods } from '../../../application/base-catalog-export.ts';
 import { updateBaseFood, type BaseCatalogDeps } from '../../../application/base-catalog-commands.ts';
 import { catalogBatchCommands, type CatalogBatchDeps } from '../../../application/catalog-batch-commands.ts';
 
@@ -15,5 +17,6 @@ export const registerManagementRoutes = (admin: AdminApi, deps: BaseCatalogDeps 
   admin.command(AdminSubmitCatalogBatch, submit, (_body, submitted) => (submitted ? batch(submitted.batchId) : {}));
   admin.command(AdminApplyCatalogBatch, apply, ({ batchId }) => batch(batchId));
   admin.command(AdminUndoCatalogBatch, undo, ({ batchId }) => batch(batchId));
+  admin.command(AdminExportBaseFoods, exportBaseFoods(deps), ({ term }) => ({ term }));
   admin.command(AdminUpdateBaseFood, updateBaseFood(deps), ({ baseFoodId }) => ({ target: { type: 'baseFood', id: baseFoodId } }));
 };

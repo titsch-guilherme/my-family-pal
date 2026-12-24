@@ -40,6 +40,10 @@ export class MemoryBaseCatalogStore implements BaseCatalogStore {
     return new Map([...this.items.values()].map(({ item }) => [nameKey(item), item.foodId]));
   }
 
+  async all(): Promise<ReadonlyArray<BaseItem>> {
+    return [...this.items.values()].map(({ item }) => item);
+  }
+
   async entries(keys: ReadonlyArray<Pick<HistoryEntry, 'foodId' | 'version'>>): Promise<ReadonlyMap<string, HistoryEntry>> {
     return new Map(this.history.filter((entry) => keys.some(({ foodId, version }) => entry.foodId === foodId && entry.version === version)).map((entry) => [entry.foodId, entry]));
   }

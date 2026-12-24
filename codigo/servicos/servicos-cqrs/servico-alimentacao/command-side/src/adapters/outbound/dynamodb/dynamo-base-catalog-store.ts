@@ -136,6 +136,19 @@ export class DynamoBaseCatalogStore implements BaseCatalogStore {
     const at = this.#now().getTime();
     if (this.#names && at - this.#names.at < NAMES_TTL_MS) return this.#names.byName;
     const byName = new Map<string, string>();
+    const fields = { ProjectionExpression: '#data.foodId, #data.#name, #data.brand', ExpressionAttributeNames: { '#data': 'data', '#name': 'name' } };
+    for await (const item of this.#items<Pick<BaseItem, 'foodId' | 'name' | 'brand'>>(fields)) byName.set(nameKey(item), item.foodId);
+    this.#names = { at, byName };
+    return byName;
+  }
+
+  async all(): Promise<ReadonlyArray<BaseItem>> {
+    const items: BaseItem[] = [];
+    for await (const item of this.#items<BaseItem>({ ProjectionExpression: '#data', ExpressionAttributeNames: { '#data': 'data' }, ConsistentRead: true })) items.push(item);
+    return items;
+  }
+
+  async *#items<T>(read: object): AsyncGenerator<T> {
     let start: Record<string, unknown> | undefined;
     do {
       const page = (await this.#client.send(
@@ -143,16 +156,13 @@ export class DynamoBaseCatalogStore implements BaseCatalogStore {
           TableName: this.#table,
           KeyConditionExpression: 'PK = :pk AND begins_with(SK, :food)',
           ExpressionAttributeValues: { ':pk': BASE_PK, ':food': 'FOOD#' },
-          ProjectionExpression: '#data.foodId, #data.#name, #data.brand',
-          ExpressionAttributeNames: { '#data': 'data', '#name': 'name' },
+          ...read,
           ExclusiveStartKey: start,
         }),
-      )) as { Items?: { data: Pick<BaseItem, 'foodId' | 'name' | 'brand'> }[]; LastEvaluatedKey?: Record<string, unknown> };
-      for (const { data } of page.Items ?? []) byName.set(nameKey(data), data.foodId);
+      )) as { Items?: { data: T }[]; LastEvaluatedKey?: Record<string, unknown> };
+      for (const { data } of page.Items ?? []) yield data;
       start = page.LastEvaluatedKey;
     } while (start);
-    this.#names = { at, byName };
-    return byName;
   }
 
   async #getMany<T>(keys: ReadonlyArray<{ PK: string; SK: string }>): Promise<T[]> {
