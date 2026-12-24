@@ -79,6 +79,16 @@
     <string name="exercises_filter_legs">Legs</string>
     <string name="exercises_filter_arms">Arms</string>
     <string name="exercises_filter_dumbbells">Dumbbells</string>
+    <string name="exercises_filters">Filters</string>
+    <string name="exercises_filters_active_one">Filters, %1$s active</string>
+    <string name="exercises_filters_active">Filters, %1$s active</string>
+    <string name="exercises_active_filters">Active filters</string>
+    <string name="exercises_remove_filter">Remove the filter %1$s</string>
+    <string name="exercises_filter_muscle">Muscle group</string>
+    <string name="exercises_show_count_one">See %1$s exercise</string>
+    <string name="exercises_show_count">See %1$s exercises</string>
+    <string name="exercises_clear_filters">Clear</string>
+    <string name="exercises_create_hint">Can\'t find it? Create a family exercise.</string>
     <string name="exercises_same_muscles">Same muscles · %1$s</string>
     <string name="exercises_recent">Recently used</string>
     <string name="exercises_select">Select %1$s</string>

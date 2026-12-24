@@ -13,6 +13,9 @@ import { USER_POOL_TAG } from './identity-stack.ts';
 
 export const OPERATOR_POOL_TAG_VALUE = 'operators';
 
+/** Address of the MCP server, on the host of the dashboard (ADR-0062 §1): also the audience of its tokens. */
+export const mcpUrl = (backoffice: NonNullable<EnvConfig['backoffice']>): string => `${backoffice.origin}/mcp`;
+
 /** Roles of an operator, carried in `cognito:groups` (ADR-0060 §5, RN-BKO-ACESSO-007). */
 export const OPERATOR_ROLES = {
   'platform-admin': 'Runs the platform: operators, limits and irreversible actions',
@@ -24,6 +27,8 @@ export const OPERATOR_ROLES = {
 export class BackofficeIdentityStack extends Stack {
   readonly userPool: cognito.UserPool;
   readonly webClient: cognito.UserPoolClient;
+  /** By the name of the client (`claude-code`). */
+  readonly mcpClients: Readonly<Record<string, cognito.UserPoolClient>>;
   readonly domainUrl: string;
 
   constructor(scope: Construct, id: string, config: EnvConfig, backoffice: NonNullable<EnvConfig['backoffice']>, props: StackProps) {
@@ -98,12 +103,32 @@ export class BackofficeIdentityStack extends Stack {
       enableTokenRevocation: true,
       preventUserExistenceErrors: true,
     });
-    // Managed login answers with an error page for an app client that has no style.
-    new cognito.CfnManagedLoginBranding(this, 'WebLoginStyle', {
-      userPoolId: this.userPool.userPoolId,
-      clientId: this.webClient.userPoolClientId,
-      useCognitoProvidedValues: true,
-    });
+    this.loginStyle('WebLoginStyle', this.webClient);
+
+    // Cognito writes the audience in the token only when the scope is of the resource the client asked for, so the
+    // resource server is named by the address of the MCP server (DEC-1463).
+    const use = new cognito.ResourceServerScope({ scopeName: 'use', scopeDescription: 'Use the tools of the backoffice as the operator who signs in' });
+    const mcp = this.userPool.addResourceServer('Mcp', { userPoolResourceServerName: 'mcp-backoffice', identifier: mcpUrl(backoffice), scopes: [use] });
+    this.mcpClients = Object.fromEntries(
+      Object.entries(backoffice.mcpClients).map(([client, callbacks]) => {
+        const created = this.userPool.addClient(`mcp-${client}`, {
+          userPoolClientName: `mcp-${client}`,
+          generateSecret: false,
+          authFlows: { user: true },
+          // Only this scope: a token that stays with an AI client reads no profile and changes nothing in the account.
+          oAuth: { flows: { authorizationCodeGrant: true }, scopes: [cognito.OAuthScope.resourceServer(mcp, use)], callbackUrls: [...callbacks] },
+          supportedIdentityProviders: [cognito.UserPoolClientIdentityProvider.COGNITO],
+          // RN-BKO-ACESSO-004: 60 minutes in the MCP, sessions of up to 8 hours.
+          accessTokenValidity: Duration.minutes(60),
+          idTokenValidity: Duration.minutes(60),
+          refreshTokenValidity: Duration.hours(8),
+          enableTokenRevocation: true,
+          preventUserExistenceErrors: true,
+        });
+        this.loginStyle(`mcp-${client}-LoginStyle`, created);
+        return [client, created];
+      }),
+    );
 
     // Cognito e-mails the temporary password; the e-mail is personal data and comes from the environment.
     if (backoffice.firstAdminEmail) {
@@ -128,5 +153,12 @@ export class BackofficeIdentityStack extends Stack {
     new CfnOutput(this, 'Issuer', { value: this.userPool.userPoolProviderUrl });
     new CfnOutput(this, 'ManagedLoginDomain', { value: this.domainUrl });
     new CfnOutput(this, 'WebAdminAppClientId', { value: this.webClient.userPoolClientId });
+    // Public: the operator types it in the AI client (runbook of `mcp-backoffice`).
+    for (const [client, { userPoolClientId }] of Object.entries(this.mcpClients)) new CfnOutput(this, `McpClientId-${client}`, { value: userPoolClientId });
+  }
+
+  /** Managed login answers with an error page for an app client that has no style. */
+  private loginStyle(id: string, client: cognito.UserPoolClient): void {
+    new cognito.CfnManagedLoginBranding(this, id, { userPoolId: this.userPool.userPoolId, clientId: client.userPoolClientId, useCognitoProvidedValues: true });
   }
 }

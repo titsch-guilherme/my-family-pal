@@ -6,7 +6,7 @@ import { ARTIFACT_FILE, MANIFEST_FILE } from '../src/main/base-catalog-load.ts';
 import { assertNoLocalCode } from '../../../scripts/lambda-guard.ts';
 
 // `lambda`: the command API. `base-catalog-load`: the load applied at deploy (ADR-0074), with the artifact next to it.
-const functions = { lambda: 'src/main/lambda.ts', 'base-catalog-load': 'src/main/base-catalog-load-lambda.ts' } as const;
+const functions = { lambda: 'src/main/lambda.ts', 'admin-command': 'src/main/admin-lambda.ts', 'base-catalog-load': 'src/main/base-catalog-load-lambda.ts' } as const;
 
 for (const [name, entry] of Object.entries(functions)) {
   assertNoLocalCode(await build({

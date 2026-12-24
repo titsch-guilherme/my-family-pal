@@ -3,7 +3,7 @@ id: CAP-IA-FERRAMENTAS
 status: aprovado
 deriva_de: [01-requisitos-funcionais/04-assistente-ia, 01-requisitos-funcionais/01-identidade-e-familia, 01-requisitos-funcionais/02-alimentacao, 01-requisitos-funcionais/03-saude-e-exercicios, codigo/contratos]
 afeta: [api-agente, servico-identidade-familia, servico-alimentacao, servico-saude]
-atualizado: 2026-12-13
+atualizado: 2026-12-24
 ---
 
 # catalogo-de-ferramentas
@@ -48,6 +48,8 @@ Documentos: [histórias](historias-de-usuario/README.md) · [regras](regras-de-n
 |---|---|---|---|---|---|---|---|---|
 | `get_current_user_context` | Q | conversacao | self | — | nenhuma | — | RF-IA-CONVERSA-003, RF-IA-CONVERSA-006 | `QRY-GetMyContext` (serviço de identidade) |
 | `list_my_assistant_actions` | Q | confirmacoes-e-limites | self; guardian (ações sobre os dependentes) (decidido em 2026-12-13, IA-P-11) | sim | nenhuma | abre a tela "Ações do assistente" | RF-IA-LIMITES-008, RF-IA-LIMITES-013 | `QRY-ListMyAssistantActions` (publicada pelo `api-agente`) |
+| `ask_to_choose` | Q | conversacao | self | — | nenhuma | — | RF-IA-CONVERSA-004 | nenhum: mostra de 2 a 4 botões com pessoas ou itens que o serviço já devolveu, e a escolha vira a próxima mensagem |
+| `pick_photo` | Q | receita-por-foto-ou-texto | self adulto | — | nenhuma | abre a câmera ou a galeria | RF-IA-RECEITA-001 | nenhum: mostra o botão "Escolher foto"; a foto só vai com a próxima mensagem, depois do toque (DEC-1525) |
 
 As demais operações do `api-agente` (enviar mensagem, parar, confirmar, listar e apagar conversas) são do **app**, não do modelo: não são ferramentas. Estão no [catálogo do assistente](../../../../03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-assistente.md).
 
@@ -58,7 +60,7 @@ Três capacidades do assistente produzem uma **proposta** que a pessoa revisa an
 | Ferramenta | Capacidade | O que produz | Ao salvar, usa | Requisitos |
 |---|---|---|---|---|
 | `propose_workout_plan` | planos-de-treino | Proposta de plano com treinos | `CMD-CreateWorkout` (um por treino) e `CMD-SetWorkoutPlan` | RF-IA-PLANOS-001 |
-| `propose_meal_log` | registro-alimentar | Proposta de refeição com itens do catálogo | `CMD-LogFood` (um por item) | RF-IA-REGISTRO-001 |
+| `propose_meal_log` | registro-alimentar | Proposta de refeição com itens do catálogo | `CMD-LogFood` (um só, com todos os itens) | RF-IA-REGISTRO-001 |
 | `propose_recipe` | receita-por-foto-ou-texto | Proposta de receita com ingredientes do catálogo | `CMD-CreateRecipe` | RF-IA-RECEITA-001 |
 
 ## Catálogo — 01 Identidade e família
@@ -100,6 +102,12 @@ O módulo 02 foi aprovado sem depender do assistente (revisão r02, 2026-12-12):
 <!-- gerado:ferramentas:nutrition -->
 | Ferramenta | Tipo | Capacidade | Quem pode usar | Alvo | Confirmação | Disp. | Requisitos | Contrato |
 |---|---|---|---|---|---|---|---|---|
+| `get_shopping_list` | Q | — | qualquer membro da família com conta, inclusive o dependente (RN-ALI-COMPRAS-013) | — | nenhuma | — | RF-ALI-COMPRAS-001, RF-ALI-COMPRAS-002, RF-ALI-COMPRAS-003, RF-ALI-COMPRAS-004, RF-ALI-COMPRAS-005, RF-ALI-COMPRAS-006, RF-ALI-COMPRAS-007 | `QRY-GetShoppingList` |
+| `add_shopping_items` | C | — | qualquer membro da família com conta, inclusive o dependente (RN-ALI-COMPRAS-013) | — | nenhuma | — | RF-ALI-COMPRAS-004 | `CMD-AddShoppingItems` |
+| `clear_checked_shopping_items` | C | — | qualquer membro da família com conta, inclusive o dependente (RN-ALI-COMPRAS-013) | — | simples | — | RF-ALI-COMPRAS-007 | `CMD-ClearCheckedShoppingItems` |
+| `remove_shopping_item` | C | — | qualquer membro da família com conta, inclusive o dependente (RN-ALI-COMPRAS-013) | — | simples | — | RF-ALI-COMPRAS-004 | `CMD-RemoveShoppingItem` |
+| `set_shopping_items_checked` | C | — | qualquer membro da família com conta, inclusive o dependente (RN-ALI-COMPRAS-013) | — | nenhuma | — | RF-ALI-COMPRAS-005 | `CMD-SetShoppingItemsChecked` |
+| `update_shopping_item` | C | — | qualquer membro da família com conta, inclusive o dependente (RN-ALI-COMPRAS-013) | — | nenhuma | — | RF-ALI-COMPRAS-004, RF-ALI-COMPRAS-006 | `CMD-UpdateShoppingItem` |
 | `get_weekly_menu` | Q | cardapio-semanal | qualquer membro da família (metas de outros adultos visíveis a adultos; dependente com conta vê a própria cobertura) | — | nenhuma | — | RF-ALI-CARDAPIO-001, RF-ALI-CARDAPIO-003, RF-ALI-CARDAPIO-008, RF-ALI-CARDAPIO-011, RF-ALI-MACRO-007, RF-ALI-ALIMENTO-019 | `QRY-GetWeeklyMenu` |
 | `approve_weekly_menu` | C | cardapio-semanal | adulto da família | — | simples | — | RF-ALI-CARDAPIO-005 | `CMD-ApproveWeeklyMenu` |
 | `duplicate_meal` | C | cardapio-semanal | adulto da família | — | condicional | — | RF-ALI-CARDAPIO-010 | `CMD-DuplicateMeal` |

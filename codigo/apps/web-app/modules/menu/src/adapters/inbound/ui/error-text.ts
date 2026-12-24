@@ -20,6 +20,10 @@ export function commandErrorText(code: string | undefined): string | undefined {
     case 'meal-not-found':
     case 'menu-not-found':
       return t.menu.mealNotFound;
+    case 'shopping-item-not-found':
+      return t.shopping.gone;
+    case 'shopping-list-full':
+      return t.shopping.full;
     default:
       return t.menu.errorGeneric;
   }

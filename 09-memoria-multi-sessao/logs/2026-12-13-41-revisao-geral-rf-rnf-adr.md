@@ -6,6 +6,7 @@ data: 2026-12-13
 executado_por: agente (Claude Code, Mac do responsável, worktree keen-meninsky-62e70f)
 pedido: thread "Revisar status de RFs, RNFs e ADRs" ([prompt](../../98-prompt/2026-12-13-006-revisao-geral-rf-rnf-adr.md))
 atualizado: 2026-12-13
+resumo: "Revisão geral de RFs, RNFs e ADRs: 103 de 286 RFs implementados (47 no PR 68), 60 de 219 RNFs, 26 de 50 ADRs; backlog com a situação por módulo e por épico e os épicos EP-23 a EP-26"
 ---
 
 # Iteração 41 — Revisão geral de RFs, RNFs e ADRs

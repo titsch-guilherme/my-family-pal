@@ -6,6 +6,7 @@ data: 2026-12-13
 executado_por: agente (Claude Code, Mac do responsável, worktree suspicious-pasteur-bf2ade)
 pedido: thread "Projeto para criar app de gestão familiar" ([prompt](../../98-prompt/2026-12-13-003-observabilidade.md))
 atualizado: 2026-12-13
+resumo: "Logs, tracing e observabilidade (ADRs 0010, 0011, 0012, 0014): métricas EMF e consumidor de projeções no `service-kit`, pilhas `observability` e `monitoring` com alarmes, amostragem X-Ray, proteção de dados dos logs em prod e RUM; redação na origem e `last_trace_id` no Android e iOS; 16 decisões delegadas aguardando confirmação"
 ---
 
 # Iteração 39 — Logs, tracing e observabilidade

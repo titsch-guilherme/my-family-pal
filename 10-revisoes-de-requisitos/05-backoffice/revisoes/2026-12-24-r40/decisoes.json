@@ -1,0 +1,51 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "05-backoffice",
+  "rodada": "2026-12-24-r40",
+  "gerado_em": "2026-12-24T11:15:31",
+  "exportado_em": "2026-12-24T11:22:21Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Aprovado no cartão da r40, na thread \"Implementar o uso do assistente no backoffice\", em 2026-12-24 11:22 UTC (\"Aprovar os 5 itens\").",
+  "itens": {
+    "RF:RF-BKO-USOIA-006": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "b070f82b74d574de",
+      "tipo": "RF",
+      "id": "RF-BKO-USOIA-006",
+      "titulo": "Histórico das mudanças de parâmetro e volta ao valor anterior"
+    },
+    "ART:catalogo-de-textos": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "7299c44c6b5d6d45",
+      "tipo": "ART",
+      "id": "ART-TEXTOS",
+      "titulo": "Catálogo de textos dos apps"
+    },
+    "ART:dados-de-exemplo": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "74439a8f2dce622a",
+      "tipo": "ART",
+      "id": "ART-DADOS-EXEMPLO",
+      "titulo": "Dados de exemplo canônicos"
+    },
+    "TELA:backoffice/UsoDoAssistente": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "2b9e4238486c648a",
+      "tipo": "TELA",
+      "id": "backoffice/UsoDoAssistente",
+      "titulo": "7. Uso do assistente"
+    },
+    "FLUXO:backoffice/03-calibrar-assistente": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "ae4d284c15d9bfd5",
+      "tipo": "FLUXO",
+      "id": "backoffice/03-calibrar-assistente",
+      "titulo": "Fluxo 03. Calibrar o uso do assistente"
+    }
+  }
+}

@@ -1,65 +1,14 @@
-import type { ConfirmationSummary } from '../../../domain/pending-action.ts';
-import type { Locale } from '../../../domain/message-request.ts';
 import type { ToolContext } from '../../../ports/tools.ts';
+import { card, cardOfSomeone, type Args, type Card, type Describe } from './confirmation-card.ts';
 import { findDiaryEntry, findProgressEntry } from './entries.ts';
-import { MAX_VALUE, amountLabel, dateLabel, dayLabel, joined, mealLabel, measureLabel, numberLabel, textOf, type Params, type TextKey } from './labels.ts';
-import { NOT_FOUND, findMember, invalid, isRefusal, reading, targetOf, type Member, type Read, type Refusal } from './reads.ts';
-import type { ServiceClient } from './service-client.ts';
-
-type Args = Readonly<Record<string, unknown>>;
-type Detail = 'who' | 'effect' | 'data' | 'change';
-
-/** What a confirmation says, by keys of the text catalog. */
-interface Card {
-  readonly title: TextKey;
-  readonly params?: Params;
-  /** A key can have several lines: `item` picks one. */
-  readonly details: ReadonlyArray<readonly [label: Detail, content: { readonly text: TextKey; readonly item?: number; readonly params?: Params } | string]>;
-  readonly confirm?: string;
-  readonly irreversible?: boolean;
-  readonly target?: ConfirmationSummary['target'];
-  /** What the title alone does not say, for the line of a list. */
-  readonly note?: string;
-  /** The same with the day in full, for the record of actions, which is read for 90 days. */
-  readonly recorded?: { readonly params?: Params; readonly note?: string };
-}
-
-export interface Described {
-  readonly summary: Omit<ConfirmationSummary, 'level'>;
-  /** The whole change in one line, for a list of them. */
-  readonly line: string;
-  readonly record?: string;
-}
-
-/** What the card says about an action, read from the services: the model only chose the ids. */
-export type Describe = (services: ServiceClient, context: ToolContext, args: Args) => Promise<Described | Refusal>;
-
-/** The titles are questions in the dialogs of the screens. */
-const lineOf = (title: TextKey, params: Params | undefined, note: string | undefined, locale: Locale): string =>
-  [textOf(title, locale, params).replace(/\?$/, ''), ...(note ? [note] : [])].join(': ').slice(0, MAX_VALUE);
-
-const cardOf = ({ title, params, details, confirm, irreversible, target, note, recorded }: Card, locale: Locale): Described => ({
-  summary: {
-    titleKey: title,
-    ...(params ? { titleParams: params } : {}),
-    details: details.map(([label, content]) => ({
-      labelKey: `assistant.confirm.label.${label}`,
-      value: typeof content === 'string' ? content.slice(0, MAX_VALUE) : textOf(content.text, locale, content.params ?? params, content.item),
-    })),
-    ...(irreversible ? { consequenceKey: 'assistant.confirm.irreversible' } : {}),
-    confirmLabelKey: confirm ?? 'assistant.confirm.confirm',
-    ...(target ? { target } : {}),
-  },
-  line: lineOf(title, params, note, locale),
-  ...(recorded ? { record: lineOf(title, recorded.params ?? params, recorded.note ?? note, locale) } : {}),
-});
-
-const card =
-  (build: (read: Read, args: Args, context: ToolContext) => Promise<Card | Refusal>): Describe =>
-  async (services, context, args) => {
-    const built = await reading(services, context, (read) => build(read, args, context));
-    return isRefusal(built) ? built : cardOf(built, context.locale);
-  };
+import { pendingInvites } from './family.ts';
+import { deleteGoal, recordBodyAssessment } from './goals.ts';
+import { amountLabel, dateLabel, dayLabel, joined, mealLabel, measureLabel, numberLabel, type TextKey } from './labels.ts';
+import { approveWeeklyMenu, confirmDuplicateMeal, confirmDuplicateWeeklyMenu, confirmUpdateMenuMeal } from './menu.ts';
+import { confirmGenerateWeeklyMenu } from './menu-generation.ts';
+import { deleteMemberMacroTargets, setDietaryRestrictions } from './member-nutrition.ts';
+import { NOT_ALLOWED, NOT_FOUND, findMember, invalid, isRefusal, targetOf, type Member, type Refusal } from './reads.ts';
+import { archiveWorkoutPlan, chooseWorkoutPlan, copyWorkout, deleteCustomExercise, deleteWorkoutPlan, removeWorkoutFromPlan } from './workouts.ts';
 
 /** A card about one member of the family, who has to be in it now. */
 const memberCard = (build: (member: Member, args: Args, context: ToolContext) => Card | Refusal): Describe =>
@@ -71,10 +20,11 @@ const memberCard = (build: (member: Member, args: Args, context: ToolContext) =>
 const about = ({ memberId, displayName }: Member) => ({ params: { name: displayName }, target: { memberId, displayName } });
 
 const cancelInvite = card(async (read, { inviteId }) => {
-  const { items } = await read<{ items: ReadonlyArray<{ inviteId: string; invitedName: string }> }>('family', 'ListPendingInvites');
-  const invite = items.find((each) => each.inviteId === inviteId);
+  const invite = (await pendingInvites(read)).find((each) => each.inviteId === inviteId);
   if (!invite) return NOT_FOUND;
   const name = invite.invitedName;
+  // Of a dependent, only the link goes away: the profile stays.
+  if (invite.type === 'link') return { title: 'dependent.cancelLinkTitle', params: { name }, details: [['who', name], ['effect', { text: 'dependent.cancelLinkBody' }]], note: name };
   return { title: 'assistant.confirm.title.cancelInvite', params: { name }, details: [['who', name], ['effect', { text: 'pending.cancelBody' }]] };
 });
 
@@ -90,6 +40,7 @@ const removeMember = memberCard((member, _args, context) => {
       irreversible: true,
     };
   }
+  if (context.member.role !== 'admin') return NOT_ALLOWED;
   return {
     ...about(member),
     title: 'assistant.confirm.title.removeMember',
@@ -133,7 +84,10 @@ const renameFamily = card(async (read, { name }) => {
 });
 
 /** Made right away when it is alone. In a list, the line says whose name changes. */
-const renameMember = memberCard((member, { displayName }) => {
+const renameMember = memberCard((member, { displayName }, context) => {
+  // The name of another adult is theirs, once they are in the family.
+  const isAllowed = member.kind === 'dependent' || member.memberId === context.member.memberId || (member.status === 'pending' && context.member.role === 'admin');
+  if (!isAllowed) return NOT_ALLOWED;
   const change = `${member.displayName} → ${String(displayName)}`;
   return { title: 'adult.editName', details: [['change', change]], note: change, target: { memberId: member.memberId, displayName: member.displayName } };
 });
@@ -151,10 +105,6 @@ export const leaveFamily = card(async (read, _args, { member }) => {
     confirm: 'adult.leave',
   };
 });
-
-/** The card says whose it is when it is not of the person of the chat. */
-const cardOfSomeone = ({ target }: { readonly target?: Card['target'] }, ...details: Card['details']): Pick<Card, 'details' | 'target' | 'note'> =>
-  target ? { details: [['who', target.displayName], ...details], target, note: target.displayName } : { details };
 
 const deleteWorkout = card(async (read, { workoutId }, context) => {
   const { name, memberId } = await read<{ name: string; memberId: string }>('health', 'GetWorkout', { workoutId: String(workoutId) });
@@ -175,7 +125,7 @@ const deleteProgressEntry = card(async (read, args, context) => {
   if (isRefusal(whose)) return whose;
   if (isRefusal(entry)) return entry;
   if (entry.isGoalInitial) return invalid('It is the starting value of a goal: it can be corrected, and only goes away with the goal.');
-  const { note, ...shown } = cardOfSomeone(whose, ['data', measureLabel(entry, locale)], ['effect', { text: 'progress.deleteBody', params: { value: amountLabel(entry.value, entry, locale) } }]);
+  const { note, ...shown } = cardOfSomeone(whose, ['data', measureLabel(entry, locale)], ['effect', { text: 'progress.deleteBody', params: { value: amountLabel(entry.value, entry, context) } }]);
   return { title: 'progress.deleteTitle', params: { date: dateLabel(entry.date, context) }, recorded: { params: { date: dayLabel(entry.date, context) } }, ...shown, note: joined(measureLabel(entry, locale), note) };
 });
 
@@ -193,17 +143,32 @@ const deleteDiaryEntry = card(async (read, args, context) => {
 
 /** By command. One that needs confirmation cannot be offered without its entry: the catalog refuses to load. */
 export const CONFIRMATIONS: Readonly<Record<string, Describe>> = {
+  ApproveWeeklyMenu: approveWeeklyMenu,
+  ArchiveWorkoutPlan: archiveWorkoutPlan,
   ChangeMemberRole: changeRole,
+  ChooseWorkoutPlan: chooseWorkoutPlan,
   ConvertDependentToAdult: convertToAdult,
+  CopyWorkout: copyWorkout,
+  DeleteCustomExercise: deleteCustomExercise,
   DeleteDiaryEntry: deleteDiaryEntry,
   DeleteFood: deleteItem('GetFood', 'foodId', 'nutrition.deleteNamed', 'foods.deleteBody'),
+  DeleteGoal: deleteGoal,
+  DeleteMemberMacroTargets: deleteMemberMacroTargets,
   DeleteProgressEntry: deleteProgressEntry,
   DeleteRecipe: deleteItem('GetRecipe', 'recipeId', 'nutrition.deleteNamed', 'recipes.deleteBodyPlain'),
   DeleteWorkout: deleteWorkout,
+  DeleteWorkoutPlan: deleteWorkoutPlan,
+  DuplicateMeal: confirmDuplicateMeal,
+  DuplicateWeeklyMenu: confirmDuplicateWeeklyMenu,
+  GenerateWeeklyMenu: confirmGenerateWeeklyMenu,
   LeaveFamily: leaveFamily,
+  RecordBodyAssessment: recordBodyAssessment,
   RemoveMember: removeMember,
+  RemoveWorkoutFromPlan: removeWorkoutFromPlan,
   RenameFamily: renameFamily,
   RevokeInvite: cancelInvite,
+  SetDietaryRestrictions: setDietaryRestrictions,
   UnlinkAccountFromMember: unlinkAccount,
   UpdateMemberProfile: renameMember,
+  UpdateMenuMeal: confirmUpdateMenuMeal,
 };

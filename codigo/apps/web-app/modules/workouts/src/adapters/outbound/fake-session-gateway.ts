@@ -218,6 +218,22 @@ function theoInProgress(): ActiveSession {
   };
 }
 
+/** States of the main screens with a workout in progress (Objetivos, RF-SAU-EXECUCAO-015). */
+export const SESSION_BAR_STATES: ReadonlyArray<string> = ['treinoEmAndamento', 'treinoDescanso', 'treinoPausado', 'treinoDoTheo'];
+
+/** "Puxar 1 · 12:04 · Exercício 3 de 7", resting for 45 s more or paused; or Theo's, 8:30 in, at the second exercise. */
+function onSessionBar(variant: string): ActiveSession {
+  const ago = (min: number, s: number) => at(NOW - (min * 60 + s) * 1000);
+  if (variant === 'treinoDoTheo') return { ...theoInProgress(), startedAt: ago(8, 30), current: 1 };
+  return {
+    ...pullInProgress(variant),
+    startedAt: ago(12, 4),
+    current: 2,
+    rest: variant === 'treinoDescanso' ? { endsAt: NOW + 45_000, totalSeconds: 60, exercise: 2 } : null,
+    pausedAt: variant === 'treinoPausado' ? at(NOW) : null,
+  };
+}
+
 const pending = (e: SessionExercise): SessionExercise => ({ ...e, sets: e.sets.map(({ completedAt: _c, ...v }) => v) });
 
 /**
@@ -311,7 +327,10 @@ function seed(variant: string | null, summary: boolean): Map<string, ActiveSessi
   if (!variant) return map;
   if (variant === 'livre') map.set(GUILHERME, summary ? freeToSummarize() : freeEmpty());
   else if (SUMMARY_STATES.includes(variant)) map.set(GUILHERME, pullToSummarize(variant));
-  else if (variant === 'dependente') map.set(THEO, theoInProgress());
+  else if (SESSION_BAR_STATES.includes(variant)) {
+    const s = onSessionBar(variant);
+    map.set(s.memberId, s);
+  } else if (variant === 'dependente') map.set(THEO, theoInProgress());
   else if (!['segundoPlano', 'naoIniciado'].includes(variant)) map.set(GUILHERME, pullInProgress(variant));
   return map;
 }
