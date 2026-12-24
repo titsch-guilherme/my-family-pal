@@ -28,9 +28,13 @@ Node 26.14.0, TypeScript 7.0.2 e **Fastify 5.12.8**, arquitetura hexagonal ([ADR
 | `QRY-ListConversations`, `QRY-GetConversation`, `CMD-DeleteConversation`, `CMD-DeleteAllConversations` | Prontos |
 | Demais contratos de `codigo/contratos/agent` | A fazer |
 
-Ações: `COMMANDS`, em `scripts/generate-tools.ts`, diz quais commands o assistente usa. Cada um tem o seu cartão em `adapters/outbound/tools`: `confirmations.ts` (o que muda, antes do toque) ou `results.ts` (o que mudou, quando o contrato não pede confirmação). Um command sem cartão impede o serviço de subir. Hoje há as ações da família, a exclusão de alimento, receita e treino, os registros de progresso (criar, corrigir e excluir) e, no diário, "comi o planejado", alterar e excluir; as outras entram com os RFs dos módulos delas.
+Ações: `COMMANDS`, em `scripts/generate-tools.ts`, diz quais commands o assistente usa. Cada um tem o seu cartão em `adapters/outbound/tools`: `confirmations.ts` (o que muda, antes do toque) ou `results.ts` (o que mudou, quando o contrato não pede confirmação). Um command sem cartão impede o serviço de subir. Hoje há as ações da família (convites e preferências em `family.ts`), a exclusão de alimento, receita e treino, os registros de progresso (criar, corrigir e excluir) e, no diário, "comi o planejado", alterar e excluir; as outras entram com os RFs dos módulos delas.
 
 O que o cartão mostra vem sempre dos serviços, nunca do modelo. Para achar o registro que o modelo citou, a ferramenta pede dados que não vão no command (`LOOKUP_PARAMS`: de quem é, qual medida, qual dia). Sem `memberId`, a ação é da pessoa que conversa. O valor de saúde aparece só no cartão: o registro de ações guarda o `record` do cartão, sem ele (`RN-IA-LIMITES-015`).
+
+Ação que depende do aparelho sai como botão (`device_action`), e nada acontece sem o toque (`RF-IA-CONVERSA-010`). A ferramenta devolve o botão em `shown`, que vai para a conversa e não para o modelo. O de compartilhar leva só o id do convite: o app pede o link a `QRY-GetInviteShareLink` no toque, e o link nunca passa pelo modelo, pela conversa guardada ou pelo registro de ações. O de abrir o leitor (`lookup_food_by_barcode` sem o número) só sai nos apps Android e iOS. O app diz qual é no cabeçalho `X-Client-Platform` (`web`, `android` ou `ios`; sem ele, `web`), e é por ele também que o idioma não é gravado a partir do iPhone (ADR-0082 §4, `DEC-1550`).
+
+Em `update_my_preferences`, o modelo escolhe idioma e unidades por nome, e o sistema monta o command: as unidades que a pessoa não citou ficam como estavam. A ordem da navegação, os atalhos do Início, os avisos e o recorde da sequência não são parâmetros (`DEC-1551`).
 
 Uma lista de alterações conta como uma chamada no limite de 8 do ADR-0063: ela vira um cartão só, e sem isso o lote de até 20 da `RN-IA-LIMITES-013` nunca caberia num pedido.
 

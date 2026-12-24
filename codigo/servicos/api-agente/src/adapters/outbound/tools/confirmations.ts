@@ -2,6 +2,7 @@ import type { ConfirmationSummary } from '../../../domain/pending-action.ts';
 import type { Locale } from '../../../domain/message-request.ts';
 import type { ToolContext } from '../../../ports/tools.ts';
 import { findDiaryEntry, findProgressEntry } from './entries.ts';
+import { pendingInvites } from './family.ts';
 import { MAX_VALUE, amountLabel, dateLabel, dayLabel, joined, mealLabel, measureLabel, numberLabel, textOf, type Params, type TextKey } from './labels.ts';
 import { NOT_FOUND, findMember, invalid, isRefusal, reading, targetOf, type Member, type Read, type Refusal } from './reads.ts';
 import type { ServiceClient } from './service-client.ts';
@@ -71,10 +72,11 @@ const memberCard = (build: (member: Member, args: Args, context: ToolContext) =>
 const about = ({ memberId, displayName }: Member) => ({ params: { name: displayName }, target: { memberId, displayName } });
 
 const cancelInvite = card(async (read, { inviteId }) => {
-  const { items } = await read<{ items: ReadonlyArray<{ inviteId: string; invitedName: string }> }>('family', 'ListPendingInvites');
-  const invite = items.find((each) => each.inviteId === inviteId);
+  const invite = (await pendingInvites(read)).find((each) => each.inviteId === inviteId);
   if (!invite) return NOT_FOUND;
   const name = invite.invitedName;
+  // Of a dependent, only the link goes away: the profile stays.
+  if (invite.type === 'link') return { title: 'dependent.cancelLinkTitle', params: { name }, details: [['who', name], ['effect', { text: 'dependent.cancelLinkBody' }]], note: name };
   return { title: 'assistant.confirm.title.cancelInvite', params: { name }, details: [['who', name], ['effect', { text: 'pending.cancelBody' }]] };
 });
 

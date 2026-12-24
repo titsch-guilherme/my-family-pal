@@ -15,13 +15,15 @@ describe('tools (ADR-0052 §3)', () => {
     expect(readFileSync(OUTPUT, 'utf8')).toBe(generate());
   });
 
-  it('only look things up or have a card, and the invite link is not one of them (RN-IA-CONVERSA-011)', () => {
+  it('only look things up, have a card or show a button (RN-IA-CONVERSA-011)', () => {
     const { offeredTo } = createToolCatalog(new ServiceClient('https://api.example.com'));
     const names = offeredTo('admin').map(({ name }) => name);
     expect(names.filter((name) => !/^(get|list|search|lookup|calculate)_/.test(name))).toEqual([
       'add_dependent_member',
       'cancel_invite',
       'convert_dependent_to_adult',
+      'create_dependent_link_invite',
+      'create_invite',
       'delete_diary_entry',
       'delete_food',
       'delete_progress_entry',
@@ -33,13 +35,15 @@ describe('tools (ADR-0052 §3)', () => {
       'record_progress',
       'remove_member',
       'rename_family',
+      'renew_invite',
       'revoke_admin_role',
+      'share_invite_again',
       'unlink_dependent_account',
       'update_diary_entry',
       'update_member_name',
+      'update_my_preferences',
       'update_progress_entry',
     ]);
-    expect(names).not.toContain('get_invite_share_link');
     expect(offeredTo('dependent').length).toBeLessThan(names.length);
     expect(offeredTo('member')).toHaveLength(names.length);
   });

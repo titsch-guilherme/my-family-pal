@@ -9,11 +9,14 @@ export const invalid = (reason: string): Refusal => ({ state: 'refused', status:
 /** A query of the family of the person, with their permissions. */
 export type Read = <T>(slug: 'family' | 'health' | 'nutrition', query: string, params?: Readonly<Record<string, string>>) => Promise<T>;
 
+/** Of the account, whatever its family: the contract takes no `familyId`. */
+const OF_THE_ACCOUNT = new Set(['GetMyPreferences']);
+
 /** What `build` makes of its reads, or the refusal of the first one that was refused. */
 export const reading = async <T extends object>(services: ServiceClient, { caller, member, conversationId }: ToolContext, build: (read: Read) => Promise<T | Refusal> | T | Refusal): Promise<T | Refusal> => {
   let refusal: Refusal | undefined;
   const read: Read = async <R>(...[slug, query, params = {}]: Parameters<Read>) => {
-    const answer = await services.ask(caller, slug, query, { params: { familyId: member.familyId, ...params }, conversationId });
+    const answer = await services.ask(caller, slug, query, { params: { ...(OF_THE_ACCOUNT.has(query) ? {} : { familyId: member.familyId }), ...params }, conversationId });
     if (answer.state === 'ok') return answer.body as R;
     refusal = answer;
     throw new Error(`${query} gave no answer.`);

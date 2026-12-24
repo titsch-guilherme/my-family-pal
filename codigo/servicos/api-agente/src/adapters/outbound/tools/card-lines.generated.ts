@@ -112,12 +112,36 @@ export const TEXTS = {
       "Remover {name} da família"
     ]
   },
+  "assistant.suggestion.invite": {
+    "en-US": [
+      "Invite someone"
+    ],
+    "pt-BR": [
+      "Convidar alguém"
+    ]
+  },
   "badge.dependent": {
     "en-US": [
       "Dependent"
     ],
     "pt-BR": [
       "Dependente"
+    ]
+  },
+  "dependent.cancelLinkBody": {
+    "en-US": [
+      "The link stops working and {name}'s profile goes back to having no account."
+    ],
+    "pt-BR": [
+      "O link deixa de funcionar e o perfil de {name} volta a ficar sem conta."
+    ]
+  },
+  "dependent.cancelLinkTitle": {
+    "en-US": [
+      "Cancel the link invite?"
+    ],
+    "pt-BR": [
+      "Cancelar o convite de vínculo?"
     ]
   },
   "dependent.convertItems": {
@@ -140,6 +164,14 @@ export const TEXTS = {
       "Converter {name} em perfil adulto?"
     ]
   },
+  "dependent.linkPending": {
+    "en-US": [
+      "Link pending"
+    ],
+    "pt-BR": [
+      "Vínculo pendente"
+    ]
+  },
   "dependent.removeItems": {
     "en-US": [
       "{name}'s goals, objectives, progress and workouts will be deleted.",
@@ -158,6 +190,22 @@ export const TEXTS = {
     ],
     "pt-BR": [
       "Remover {name} e excluir o perfil?"
+    ]
+  },
+  "dependent.renewLink": {
+    "en-US": [
+      "Create new link invite"
+    ],
+    "pt-BR": [
+      "Gerar novo convite de vínculo"
+    ]
+  },
+  "dependent.shareLink": {
+    "en-US": [
+      "Share link invite"
+    ],
+    "pt-BR": [
+      "Compartilhar convite de vínculo"
     ]
   },
   "dependent.unlinkBody": {
@@ -302,6 +350,126 @@ export const TEXTS = {
     ],
     "pt-BR": [
       "O link deixa de funcionar e {name} sai da lista."
+    ]
+  },
+  "pending.invite": {
+    "en-US": [
+      "Invite"
+    ],
+    "pt-BR": [
+      "Convite"
+    ]
+  },
+  "pending.renew": {
+    "en-US": [
+      "Create new invite"
+    ],
+    "pt-BR": [
+      "Gerar novo convite"
+    ]
+  },
+  "pending.validUntil": {
+    "en-US": [
+      "Valid until {date}"
+    ],
+    "pt-BR": [
+      "Vale até {date}"
+    ]
+  },
+  "preferences.language": {
+    "en-US": [
+      "Language"
+    ],
+    "pt-BR": [
+      "Idioma"
+    ]
+  },
+  "preferences.languageEnglish": {
+    "en-US": [
+      "English (US)"
+    ],
+    "pt-BR": [
+      "English (US)"
+    ]
+  },
+  "preferences.languagePortuguese": {
+    "en-US": [
+      "Português (Brasil)"
+    ],
+    "pt-BR": [
+      "Português (Brasil)"
+    ]
+  },
+  "preferences.languageSystem": {
+    "en-US": [
+      "System language"
+    ],
+    "pt-BR": [
+      "Idioma do sistema"
+    ]
+  },
+  "preferences.title": {
+    "en-US": [
+      "Preferences"
+    ],
+    "pt-BR": [
+      "Preferências"
+    ]
+  },
+  "preferences.units": {
+    "en-US": [
+      "Units"
+    ],
+    "pt-BR": [
+      "Unidades"
+    ]
+  },
+  "preferences.unitsBodyMeasures": {
+    "en-US": [
+      "Body measurements"
+    ],
+    "pt-BR": [
+      "Medidas do corpo"
+    ]
+  },
+  "preferences.unitsBodyWeight": {
+    "en-US": [
+      "Body weight"
+    ],
+    "pt-BR": [
+      "Peso corporal"
+    ]
+  },
+  "preferences.unitsFood": {
+    "en-US": [
+      "Food"
+    ],
+    "pt-BR": [
+      "Alimentos"
+    ]
+  },
+  "preferences.unitsImperial": {
+    "en-US": [
+      "Imperial (US)"
+    ],
+    "pt-BR": [
+      "Imperial (EUA)"
+    ]
+  },
+  "preferences.unitsInternational": {
+    "en-US": [
+      "International"
+    ],
+    "pt-BR": [
+      "Internacional"
+    ]
+  },
+  "preferences.unitsTrainingLoad": {
+    "en-US": [
+      "Training load"
+    ],
+    "pt-BR": [
+      "Carga dos treinos"
     ]
   },
   "progress.deleteBody": {

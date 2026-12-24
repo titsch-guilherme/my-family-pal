@@ -18,6 +18,8 @@ const cardText = (part: MessagePart, interrupted: boolean): string | undefined =
     }
     case 'result_card':
       return JSON.stringify({ done: part.title, ...(part.meta ? { what: part.meta } : {}), ...((part.undo as { state: string } | undefined)?.state === 'done' ? { undone: true } : {}) });
+    case 'device_action':
+      return JSON.stringify({ button: part.action });
     case 'notice':
       return part.messageKey === 'assistant.error.partial' ? JSON.stringify({ notDone: (part.params as { item: string }).item }) : undefined;
     default:

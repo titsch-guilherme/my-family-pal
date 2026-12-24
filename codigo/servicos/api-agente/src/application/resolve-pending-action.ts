@@ -1,7 +1,7 @@
 import { ConflictError, ForbiddenError } from '@mfp/service-kit/errors';
 import type { Message, MessagePart } from '../domain/conversation.ts';
 import { NOTICES, notSaved } from '../domain/notices.ts';
-import { executingUntil, isExpired, withCard, type PendingAction } from '../domain/pending-action.ts';
+import { executingUntil, isExpired, withCard, type ActionStep, type PendingAction } from '../domain/pending-action.ts';
 import { actionIdOf, entryOf, type ActionEntry } from '../domain/action-record.ts';
 import type { ActionLog } from '../ports/action-log.ts';
 import type { Caller } from '../ports/caller.ts';
@@ -25,12 +25,25 @@ export interface Resolution {
 /** Limit of the contract for a title and for the values of a notice: a long name does not fit in the line of its change. */
 const MAX_ITEM = 120;
 
+/** By change, what goes on from it by a button, such as an invite to share. */
+type Shown = ReadonlyArray<readonly MessagePart[]>;
+
+const madeCard = ({ pendingActionId }: PendingAction, { command, line }: ActionStep, index: number, shown: Shown): MessagePart[] => [
+  { type: 'result_card', actionId: actionIdOf(pendingActionId, index), domain: command.service, title: line.slice(0, MAX_ITEM) },
+  ...(shown[index] ?? []),
+];
+
+/** The card of the confirmation already says it all, except whose each button is. */
+const toGoOn = (action: PendingAction, shown: Shown): MessagePart[] => action.steps.flatMap((step, index) => (shown[index]?.length ? madeCard(action, step, index, shown) : []));
+
 /** What was made and what was not, one by one. */
-const unfinished = ({ pendingActionId, steps }: PendingAction, made: number, failure: ToolOutcome['state']): MessagePart[] => {
+const unfinished = (action: PendingAction, shown: Shown, failure: ToolOutcome['state']): MessagePart[] => {
+  const { steps } = action;
+  const made = shown.length;
   const reason = failure === 'denied' ? [NOTICES.permission] : [];
   if (made === 0) return failure === 'denied' ? reason : [NOTICES.failed];
   return [
-    ...steps.slice(0, made).map(({ command, line }, index) => ({ type: 'result_card' as const, actionId: actionIdOf(pendingActionId, index), domain: command.service, title: line.slice(0, MAX_ITEM) })),
+    ...steps.slice(0, made).flatMap((step, index) => madeCard(action, step, index, shown)),
     ...steps.slice(made).map(({ line }) => notSaved(line.slice(0, MAX_ITEM))),
     ...reason,
   ];
@@ -54,27 +67,29 @@ export const resolvePendingActionHandler = ({ members, conversations, commands, 
   const execute = async (caller: Caller, action: PendingAction, { executingUntil: _over, ...message }: Message, member: MemberContext): Promise<Resolution> => {
     const { conversationId, pendingActionId, steps } = action;
     const keyOf = (index: number): string => (steps.length === 1 ? `agent-${pendingActionId}` : `agent-${pendingActionId}-${index + 1}`);
-    let made = 0;
     let failure: ToolOutcome['state'] | undefined;
     const record = recorder({ caller, member, conversationId });
     const entries: ActionEntry[] = [];
+    /** One entry for each change that was made. */
+    const shown: Array<readonly MessagePart[]> = [];
     for (const [index, step] of steps.entries()) {
       const { command } = step;
       const entry: ActionEntry = { ...entryOf(step), confirmation: 'confirmed', ...(action.confirmedAt ? { confirmedAt: action.confirmedAt } : {}) };
       // On record before it goes out. When that fails, it is like an execution that stopped halfway: a later touch goes on.
       await record(actionIdOf(pendingActionId, index), entry);
-      const { state } = await commands.send(command, { caller, member, conversationId, idempotencyKey: keyOf(index) });
+      const outcome = await commands.send(command, { caller, member, conversationId, idempotencyKey: keyOf(index) });
+      const { state } = outcome;
       entries.push({ ...entry, outcome: recordedOutcome(state) });
       // What was made stays, and nothing after the first failure goes out (RN-IA-LIMITES-013).
-      if (state !== 'ok') {
+      if (outcome.state !== 'ok') {
         failure = state;
         break;
       }
-      made += 1;
+      shown.push(outcome.shown ?? []);
     }
     // Before the action is closed: when this fails, a later touch goes on, and completes the record with the same keys.
     await Promise.all(entries.map((entry, index) => record(actionIdOf(pendingActionId, index), entry)));
-    const outcome = failure ? unfinished(action, made, failure) : [];
+    const outcome = failure ? unfinished(action, shown, failure) : toGoOn(action, shown);
     await conversations.finishAction(caller.userId, { ...action, state: failure ? 'failed' : 'done' }, { ...message, parts: [...message.parts, ...outcome] });
     return { state: failure ? 'failed' : 'confirmed' };
   };

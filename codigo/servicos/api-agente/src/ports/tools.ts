@@ -6,11 +6,14 @@ import type { Caller } from './caller.ts';
 import type { ToolSpec } from './language-model.ts';
 import type { MemberContext } from './member-context.ts';
 
-/** `denied` and `rejected` do not change by repeating; `failed` already includes the automatic repetition. */
+/**
+ * `shown`: parts the system adds to the answer, after the card if there is one, such as a button of the device. The model does not get them.
+ * `denied` and `rejected` do not change by repeating; `failed` already includes the automatic repetition.
+ */
 export type ToolOutcome =
-  | { readonly state: 'ok'; readonly result: unknown }
+  | { readonly state: 'ok'; readonly result: unknown; readonly shown?: readonly MessagePart[] }
   /** Changed without confirmation. Whoever records the action gives the card its `actionId`, and its "Desfazer" when there is an `undo`. */
-  | { readonly state: 'done'; readonly card: MessagePart; readonly undo?: PendingCommand }
+  | { readonly state: 'done'; readonly card: MessagePart; readonly undo?: PendingCommand; readonly shown?: readonly MessagePart[] }
   /** Nothing was changed: the action waits for the touch of the person. */
   | { readonly state: 'to_confirm'; readonly draft: ActionDraft }
   /** `reason`: why, for the model to explain. */

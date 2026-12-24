@@ -4,6 +4,7 @@ import type { ActionStep, PendingCommand } from '../../../domain/pending-action.
 import type { ToolContext } from '../../../ports/tools.ts';
 import { diaryOf, findDiaryEntry, findProgressEntry, portionAfter, recordedMeasure } from './entries.ts';
 import { amountLabel, dateLabel, dayLabel, joined, mealLabel, measureLabel, numberLabel, portionLabel, textOf, type Meal, type Measured, type TextKey } from './labels.ts';
+import { FAMILY_RESULTS } from './family.ts';
 import { invalid, isRefusal, targetOf, type Read, type Refusal } from './reads.ts';
 
 /** What the person sees of a command that needs no confirmation, written by the system (RN-IA-CONVERSA-006). */
@@ -16,6 +17,10 @@ export interface DirectCommand {
   readonly target?: ActionStep['target'];
   /** Card shown after it is made. */
   readonly result: { readonly title: string; readonly meta?: string; readonly link: { readonly destination: string; readonly entityId?: string } };
+  /** The body of the command, when the tool takes other parameters than the contract. */
+  readonly body?: Readonly<Record<string, unknown>>;
+  /** What the card only has after the command, from its result, and the buttons that come after it. */
+  readonly completed?: (result: unknown) => { readonly meta?: string; readonly shown?: readonly MessagePart[] };
   /** Only of a simple record: the command that deletes what was created, from the result of the one that created it. */
   readonly undo?: (result: unknown) => PendingCommand;
 }
@@ -99,6 +104,7 @@ const updateDiaryEntry: DescribeDirect = async (args, context, read) => {
 
 /** By command. One without its entry cannot be offered: the catalog refuses to load. */
 export const RESULTS: Readonly<Record<string, DescribeDirect>> = {
+  ...FAMILY_RESULTS,
   AddDependent: ({ displayName }, { locale }) => ({
     title: 'family.addDependent',
     value: String(displayName),
