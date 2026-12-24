@@ -24,4 +24,4 @@ export {
   type ReadYourWrites,
 } from './read-your-writes.ts';
 export { createCorrelationId, createTraceparent, newIdempotencyKey, defaultRequestIds, TRACEPARENT_PATTERN } from './ids.ts';
-export { retryLateMember, retryRead } from './retry.ts';
+export { retryLateMember, retryRead, retryThrottled } from './retry.ts';

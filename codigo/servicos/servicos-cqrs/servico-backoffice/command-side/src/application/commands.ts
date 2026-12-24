@@ -50,17 +50,29 @@ export interface InviteOperator {
   readonly roles: ReadonlyArray<OperatorRole>;
 }
 
-export const inviteOperator = ({ operators }: CommandDeps): TwoStepCommand<InviteOperator> => ({
-  async preview({ email, name, roles }) {
-    const taken = (await operators.list()).some((o) => o.email.toLowerCase() === email.toLowerCase());
-    if (taken) throw alreadyOperator();
-    return { effect: `${name} recebe por e-mail um convite válido por 72 horas, com o papel ${namesOf(roles)}.`, target: { type: 'operator', id: 'new', label: name } };
-  },
-  async execute({ email, name, roles }) {
-    const operator = await operators.invite({ email: email.toLowerCase(), name, roles });
-    return { operatorId: operator.operatorId, inviteExpiresAt: inviteExpiresAt(operator.invitedAt as Date).toISOString() };
-  },
-});
+/** Inviting a deactivated operator again is how it comes back (states of the operator, DEC-1018). */
+export const inviteOperator = ({ operators }: CommandDeps): TwoStepCommand<InviteOperator> => {
+  const returning = async (email: string): Promise<Operator | undefined> => {
+    const operator = (await operators.list()).find((o) => o.email.toLowerCase() === email.toLowerCase());
+    if (operator && operator.status !== 'deactivated') throw alreadyOperator();
+    return operator;
+  };
+  return {
+    async preview({ email, name, roles }) {
+      const operator = await returning(email);
+      const invited = `${name} recebe por e-mail um convite válido por 72 horas, com o papel ${namesOf(roles)}.`;
+      return operator
+        ? { effect: `${invited} A conta desativada volta, com o mesmo histórico.`, target: { type: 'operator', id: operator.operatorId, label: name } }
+        : { effect: invited, target: { type: 'operator', id: 'new', label: name } };
+    },
+    async execute({ email, name, roles }) {
+      const invitation = { email: email.toLowerCase(), name, roles };
+      const deactivated = await returning(email);
+      const operator = await (deactivated ? operators.reactivate(deactivated, invitation) : operators.invite(invitation));
+      return { operatorId: operator.operatorId, inviteExpiresAt: inviteExpiresAt(operator.invitedAt as Date).toISOString() };
+    },
+  };
+};
 
 export interface ChangeOperatorRoles {
   readonly operatorId: string;
