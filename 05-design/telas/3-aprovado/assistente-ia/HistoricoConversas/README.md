@@ -22,7 +22,7 @@ O arquivo é **gerado**: não edite o HTML. As conversas vêm dos [dados de exem
 | Requisitos | RF-IA-CONVERSA-009, RF-IA-MCP-002 |
 | Componentes do design system | [ListItem](../../../../design-system/componentes/3-aprovado/ListItem/README.md), [IconButton](../../../../design-system/componentes/3-aprovado/IconButton/README.md), [Button](../../../../design-system/componentes/3-aprovado/Button/README.md), [EmptyState](../../../../design-system/componentes/3-aprovado/EmptyState/README.md), [TopBar](../../../../design-system/componentes/3-aprovado/TopBar/README.md), [TabBar](../../../../design-system/componentes/3-aprovado/TabBar/README.md), [NavigationRail](../../../../design-system/componentes/3-aprovado/NavigationRail/README.md), [Snackbar](../../../../design-system/componentes/3-aprovado/Snackbar/README.md) |
 
-Lista das conversas guardadas do usuário do chat, da mais recente para a mais antiga. Só a própria pessoa vê. Cada linha abre a conversa; a lixeira apaga uma; "Apagar todas as conversas" limpa a lista. A tela também leva às **Ações do assistente**, que não se apagam com a conversa. É uma tela interna: no celular não há TabBar (`RN-APP-NAV-006`), e o aviso fica a 24 px de baixo, à esquerda do conteúdo a partir de `expanded`.
+Lista das conversas guardadas do usuário do chat, da mais recente para a mais antiga. Só a própria pessoa vê. Cada linha abre a conversa; a lixeira apaga uma; "Apagar todas as conversas" limpa a lista. A tela também leva às **Ações do assistente**, que não se apagam com a conversa. É uma tela interna: no celular não há TabBar (`RN-APP-NAV-006`), e o aviso fica a 24 px de baixo, no centro da janela em qualquer largura (`DEC-1050`).
 
 ## Estados
 

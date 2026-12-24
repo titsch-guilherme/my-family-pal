@@ -552,11 +552,9 @@ ESTILO = """
 .mfp-empty-state { margin-block: auto; }
 """
 
-# Só as telas internas com aviso: a Snackbar fica a 24 px de baixo, porque não há TabBar, e de expanded em diante à
-# esquerda do conteúdo (README da Snackbar).
+# Só as telas internas com aviso: a Snackbar fica a 24 px de baixo, porque não há TabBar, e no centro da janela em
+# qualquer largura, como em `proto.css` (README da Snackbar, DEC-1050).
 ESTILO_AVISO = """.proto-snackbar { bottom: var(--mfp-space-6); }
-.proto--adaptive[data-size="expanded"] .proto-snackbar { left: calc(var(--mfp-size-nav-rail) + var(--mfp-space-6)); justify-content: flex-start; }
-.proto--adaptive[data-size="large"] .proto-snackbar { left: calc(var(--mfp-size-nav-drawer) + var(--mfp-space-6)); justify-content: flex-start; }
 """
 
 # Só a tela Assistente: anexo, ditado e rodapé com o painel do treino (as outras duas telas não mudam).
