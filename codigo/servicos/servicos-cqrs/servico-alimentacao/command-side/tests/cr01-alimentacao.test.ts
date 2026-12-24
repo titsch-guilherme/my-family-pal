@@ -98,6 +98,19 @@ describe('cr01 ALI-004: saving a food with no change', () => {
     expect(updateFamilyFood(read, { name: stored.name, values: same }, new Date('2026-12-24T12:00:00Z'), () => 'm-new')).toBe(read);
     expect(updateFamilyFood(read, { values: { ...same, kcal: same.kcal + 1 } }, new Date('2026-12-24T12:00:00Z'), () => 'm-new')).toMatchObject({ verified: false });
   });
+
+  it('[RF-ALI-ALIMENTO-015] C02 Alimento da família - salvar o formulário sem mudar nada mantém o selo de um item do base com duas casas decimais', async () => {
+    const h = await makeHarness();
+    const { foodId } = await h.ok<{ foodId: string }>(PEOPLE.guilherme, 'AddFoodToFamilyCatalog', { familyId: FAMILY, baseFoodId: ARROZ });
+    // "Garlic, raw" of the USDA load; the forms round each macro to one decimal before they send it.
+    const read = { ...h.food(foodId)!, per100: { kcal: 143, proteinG: 6.62, carbsG: 28.2, fatG: 0.38 } } as unknown as FamilyFood;
+    const sent = { kcal: 143, proteinG: 6.6, carbsG: 28.2, fatG: 0.4 };
+    expect(updateFamilyFood(read, { name: read.name, values: sent }, new Date('2026-12-24T12:00:00Z'), () => 'm-new')).toBe(read);
+    expect(updateFamilyFood(read, { values: { ...sent, fatG: 0.5 } }, new Date('2026-12-24T12:00:00Z'), () => 'm-new')).toMatchObject({
+      verified: false,
+      per100: { ...sent, fatG: 0.5 },
+    });
+  });
 });
 
 describe('cr01 ALI-006: a recipe and the deletion of its ingredient at the same time', () => {
