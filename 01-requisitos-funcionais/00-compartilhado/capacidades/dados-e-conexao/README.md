@@ -73,7 +73,7 @@ Auditoria de 2026-12-16 (`FB-DAD-01`), lendo o código das três plataformas. "P
 | 03 | Execução do treino | Pronto no Android; texto no web | Título, chips e linhas de séries |
 | 03 | Histórico e resumo do treino | Texto no web | Blocos e linhas |
 | 04 | Assistente (conversa) | Texto no web, indicador no Android | Balões dos dois lados |
-| 07 | Início | Pronto no iPhone; formas próprias no web e no Android, sem o componente | Cartões no tamanho real |
+| 07 | Início | Formas próprias nas três, sem o componente | Cartões no tamanho real |
 
 Formulários de criação (novo alimento, nova receita, criar família) abrem sem dados e não têm esqueleto; os de **edição** usam o mesmo formato do detalhe.
 

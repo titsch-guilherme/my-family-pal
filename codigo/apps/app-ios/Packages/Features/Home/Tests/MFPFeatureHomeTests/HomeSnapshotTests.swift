@@ -36,7 +36,6 @@ import UIKit
         let semBadge: Set<String> = ["familiaNova", "passoFeito", "acaoSemConexao", "nadaPendente"]
         try await Captura.gravar(id, familiaBadge: !semBadge.contains(estado ?? "")) {
             HomeView(model: model, navigator: SemNavegacao(), shortcuts: atalhos, launched: HomeLaunched(), snackbar: center)
-                .environment(\.mfpSkeletonPinned, carregando)
         }
     }
 

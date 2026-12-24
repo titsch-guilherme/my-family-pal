@@ -5,6 +5,7 @@ import SwiftUI
 
 /// Accessibility identifiers of the Home areas (tests, captures and Maestro).
 public enum HomeTags {
+    public static let loading = "home-loading"
     public static let steps = "home-steps"
     public static let notice = "home-notice"
     public static let meal = "home-meal"
@@ -163,7 +164,21 @@ private struct HomeBody: View {
     var body: some View {
         switch model.context {
         case .loading:
-            MfpFirstLoad { HomeSkeleton(twoColumns: twoColumns) }
+            // The places of the cards, in the grid of the screen, and the assistant's entry across it.
+            VStack(spacing: MfpSpace.s4) {
+                if twoColumns {
+                    HStack(alignment: .top, spacing: MfpSpace.s4) {
+                        VStack(spacing: MfpSpace.s4) { Placeholder(height: 168); Placeholder(height: 76) }
+                        Placeholder(height: 76)
+                    }
+                } else {
+                    Placeholder(height: 168); Placeholder(height: 76); Placeholder(height: 76)
+                }
+                Placeholder(height: 52)
+            }
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel(T.homeLoading)
+            .accessibilityIdentifier(HomeTags.loading)
         case .failed:
             CardError(text: T.homeError, retry: actions.retry)
         case .ready:
@@ -363,31 +378,12 @@ private struct CardTitle: View {
     }
 }
 
-/// First load of the Home (RF-APP-DADOS-001 C02 to C04, RN-APP-DADOS-007): the places of the cards at their real size, in
-/// the grid of the screen, and the assistant's entry across it. One label for VoiceOver.
-struct HomeSkeleton: View {
-    let twoColumns: Bool
-    var body: some View {
-        MfpSkeleton(label: T.homeLoading) {
-            VStack(spacing: MfpSpace.s4) {
-                if twoColumns {
-                    HStack(alignment: .top, spacing: MfpSpace.s4) {
-                        VStack(spacing: MfpSpace.s4) { Placeholder(height: 168); Placeholder(height: 76) }
-                        Placeholder(height: 76)
-                    }
-                } else {
-                    Placeholder(height: 168); Placeholder(height: 76); Placeholder(height: 76)
-                }
-                Placeholder(height: 52)
-            }
-        }
-    }
-}
-
-/// The place of one card.
 private struct Placeholder: View {
     let height: CGFloat
-    var body: some View { MfpSkeletonShapeView(.block, height: height, radius: 20).accessibilityHidden(true) }
+    var body: some View {
+        RoundedRectangle(cornerRadius: 20).fill(MfpColor.bgSubtle).frame(maxWidth: .infinity).frame(height: height)
+            .accessibilityHidden(true)
+    }
 }
 
 /// The card's error in its own place, with "Tentar de novo" (RF-INI-RESUMO-007 C01).
