@@ -66,7 +66,7 @@ Componentes de treinos (aprovados): [StepProgress](../design-system/componentes/
 | RF-SAU-EXECUCAO-007, -008 Resumo, salvar, descartar | ResumoTreino `resumo`, `incompleto`, `descartar`, `salvo`, `semRecorde` |
 | RF-SAU-EXECUCAO-009 Retomar | ExecucaoTreino `retomar`; TreinosPlano `emAndamento`; ResumoTreino `semRede` |
 | RF-SAU-EXECUCAO-010 Dependente | ExecucaoTreino `dependente` |
-| RF-SAU-EXECUCAO-016 Série por tempo (r35, em revisão) | ExecucaoTreino `contagem`, `contagemPreparo`, `contagemCorrendo`, `contagemPausada`, `contagemFim`, `contagemLado`, `cronometro`, `cronometroCorrendo`, `cronometroAlvo`, `tempoSegundoPlano`; componente [SetTimer](../design-system/componentes/2-em-revisao/SetTimer/README.md) |
+| RF-SAU-EXECUCAO-016 Série por tempo (r35) | ExecucaoTreino `contagem`, `contagemPreparo`, `contagemCorrendo`, `contagemPausada`, `contagemFim`, `contagemLado`, `cronometro`, `cronometroCorrendo`, `cronometroAlvo`, `tempoSegundoPlano`; componente [SetTimer](../design-system/componentes/3-aprovado/SetTimer/README.md) |
 | RF-SAU-OBJETIVO-001 Listar e ver | Objetivos `lista`, `vazio` |
 | RF-SAU-OBJETIVO-002 Criar | Objetivos `criarTipo`, `criarMedida`, `criarValores`, `criado` |
 | RF-SAU-OBJETIVO-003 Andamento | Progresso `objetivo`, `foco`, `tabela` |

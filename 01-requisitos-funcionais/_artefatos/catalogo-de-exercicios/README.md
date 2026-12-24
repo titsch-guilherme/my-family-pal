@@ -57,9 +57,9 @@ Versão `2026-12-19`, feedbacks FB-EXR-03 e FB-EXR-04 da primeira rodada. A font
 - Decisões da r27 (DEC-646): das cópias com o mesmo nome, a nova fica `inactive` (9 ids, em `inativos_por_duplicata` de `novos-do-csv.json`); `side-bridge` e `side-jackknife` voltam a `active` com passos escritos em [`reativados.json`](../../../codigo/ferramentas-de-carga/exercicios/reativados.json). Ficam 1.395 ativos.
 - Mudança feita pelo gerador (`gerar.ts --so-revisao --versao 2026-12-19`); os apps levam a cópia nova.
 
-## Exercícios por tempo: cronômetro ou contagem regressiva (2026-12-24, proposta)
+## Exercícios por tempo: cronômetro ou contagem regressiva (2026-12-24)
 
-Versão `2026-12-24`, a pedido do responsável ("corrida é por cronômetro, prancha é countdown; revise toda a lista"). A lista inteira, 1.414 exercícios, foi revista pelo Claude pelo nome e, nos casos em dúvida, pelos passos; não é revisão de um profissional de educação física. Aguarda aprovação na rodada r35 do módulo 03.
+Versão `2026-12-24`, a pedido do responsável ("corrida é por cronômetro, prancha é countdown; revise toda a lista"). A lista inteira, 1.414 exercícios, foi revista pelo Claude pelo nome e, nos casos em dúvida, pelos passos; não é revisão de um profissional de educação física. Aprovado pelo responsável na rodada r35 do módulo 03.
 
 - **Campo novo `timerMode`** (`RN-SAU-EXERCICIO-010`): `countdown` (contagem regressiva a partir do alvo) ou `stopwatch` (cronômetro a partir de zero). Todo exercício por tempo tem um dos dois; nenhum outro tem. A escolha fica em [`modo-de-tempo.json`](../../../codigo/ferramentas-de-carga/exercicios/modo-de-tempo.json), e o gerador recusa o catálogo se faltar ou sobrar um exercício.
 - **Entre os 1.395 ativos:** 835 por carga e repetições, 345 só por repetições, **182 por contagem regressiva** e **33 por cronômetro**.

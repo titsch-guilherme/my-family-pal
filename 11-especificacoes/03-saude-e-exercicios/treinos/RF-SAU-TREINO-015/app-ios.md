@@ -7,8 +7,8 @@ rf: RF-SAU-TREINO-015
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/treinos/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [app-ios]
-base: fca41a0cccc7361a
-atualizado: 2026-12-23
+base: 12eec14731e70c3f
+atualizado: 2026-12-24
 ---
 
 # RF-SAU-TREINO-015 · app-ios — Descanso por exercício e duração estimada do treino
@@ -202,7 +202,7 @@ Variante no código: parâmetro do inicializador (enum `Variant`/`Size` na ficha
 
 | Regra | Texto |
 |---|---|
-| `RN-SAU-TREINO-015` | **Descanso e duração estimada:** cada exercício do treino tem descanso entre séries (0 a 600 s; padrão 90 s). Um exercício novo no treino entra com 3 séries de 12 repetições, ou de 60 s quando o registro é por tempo, nas três plataformas (DEC-645). Duração estimada = soma, em cada série, de 3 s por repetição (ou a duração da série) + o descanso, + 60 s de troca por exercício, arredondada para minutos; num superset, o descanso somado entra uma vez por rodada (`RN-SAU-TREINO-013`). Duração informada à mão (`RN-SAU-TREINO-001`) prevalece sobre a calculada. |
+| `RN-SAU-TREINO-015` | **Descanso e duração estimada:** cada exercício do treino tem descanso entre séries (0 a 600 s; padrão 90 s). Um exercício novo no treino entra com 3 séries de 12 repetições, ou de 60 s quando o registro é por tempo, nas três plataformas (DEC-645); **com cronômetro** (`RN-SAU-EXERCICIO-010`), entra com 1 série de 20 min (proposta, 2026-12-24, `SAU-P-34`). Duração estimada = soma, em cada série, de 3 s por repetição (ou a duração da série) + o descanso, + 60 s de troca por exercício, arredondada para minutos; num superset, o descanso somado entra uma vez por rodada (`RN-SAU-TREINO-013`). Duração informada à mão (`RN-SAU-TREINO-001`) prevalece sobre a calculada. |
 
 Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/03-saude-e-exercicios/capacidades/treinos/regras-de-negocio/README.md).
 
@@ -236,7 +236,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RF | `RF-SAU-TREINO-015` | `7ac068380920b409` |
 | Cenário | `Descanso padrão` | `74e86adca72f51e0` |
 | Cenário | `Duração estimada` | `c85d5ad333fd3c12` |
-| RN | `RN-SAU-TREINO-015` | `cedce0ae4d1c05d0` |
+| RN | `RN-SAU-TREINO-015` | `2976ca3d6e1d1a3a` |
 | Contrato | `codigo/contratos/health/commands/CreateWorkout.v1.json` | `9394534f59a8ff8b` |
 | Contrato | `codigo/contratos/health/commands/UpdateWorkout.v1.json` | `a7987878361d79fe` |
 | Contrato | `codigo/contratos/health/queries/GetWorkout.v1.json` | `4f55a7eacd4faec3` |
@@ -256,7 +256,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Componente | `SegmentedControl` | `7abe6fd2d73d2460` |
 | Componente | `SetRow` | `7ca14cadeb36cf5c` |
 | Componente | `Sheet` | `3bc0c698c67722db` |
-| Componente | `Snackbar` | `40edabe787a2d1cc` |
+| Componente | `Snackbar` | `4043294fb5739ed8` |
 | Componente | `TabBar` | `09a5d97222cbf08e` |
 | Componente | `TopBar` | `b587f4f3dccd38b7` |
 | Fluxo | `saude-e-exercicios/01-montar-plano` | `4255142c4160cce7` |
@@ -289,3 +289,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-23 | base alterada | RN `RN-SAU-TREINO-015` (215bea77→cedce0ae); Tela `saude-e-exercicios/TreinosPlano` (6f5c63e8→f4f18a38) |
 | 2026-12-23 | base alterada | Tela `saude-e-exercicios/TreinosPlano` (f4f18a38→caa361d9) |
 | 2026-12-23 | base alterada | Contrato `codigo/contratos/health/commands/CreateWorkout.v1.json` (041a970c→9394534f); Tela `saude-e-exercicios/TreinosPlano` (caa361d9→ae9fbef8) |
+| 2026-12-24 | base alterada | Componente `Snackbar` (40edabe7→4043294f); RN `RN-SAU-TREINO-015` (cedce0ae→2976ca3d) |

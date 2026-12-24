@@ -7,8 +7,8 @@ rf: RF-SAU-EXERCICIO-002
 componente: servico-saude
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/exercicios/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [servico-saude]
-base: 725051cea08c03a9
-atualizado: 2026-12-20
+base: 6cf3caca8fdae731
+atualizado: 2026-12-24
 ---
 
 # RF-SAU-EXERCICIO-002 · servico-saude — Ver exercício
@@ -24,7 +24,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-09-r02 (2026-12-10) |
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-24-r35 (2026-12-24) |
 | Auditoria de prontidão do RF | ✅ | sem falhas |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 1 publicados |
 | Pré-requisito do componente | ⚠️ | Gerar o serviço com `node scripts/new-service.ts servico-saude health` em `codigo/servicos/servicos-cqrs` (ADR-0033); hoje só existe o README. |
@@ -49,7 +49,8 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 | Regra | Texto |
 |---|---|
 | `RN-SAU-EXERCICIO-001` | **Origem do exercício:** **base** (catálogo do produto, definido nos requisitos em [`_artefatos/catalogo-de-exercicios`](../../../../_artefatos/catalogo-de-exercicios/README.md), igual para todas as famílias, com nome e passos traduzidos em en-US e pt-BR, ilustração estática própria, estados Ativo e Inativo) ou **personalizado** (da família, num só idioma, sem ilustração nesta fase). A busca e as sugestões trazem os dois; exercício base Inativo some da busca, mas continua nos treinos e no histórico que já o usam. |
-| `RN-SAU-EXERCICIO-002` | **Atributos:** nome (1 a 80); grupos musculares **primários** (0 a 3) e **secundários** (0 a 5) de uma lista fechada (peito, costas, ombros, bíceps, tríceps, antebraços, abdômen, lombar, glúteos, quadríceps, posteriores de coxa, panturrilhas, corpo todo, cardio); equipamento (barra, halteres em par, halter único, máquina, cabo, kettlebell, elástico, peso corporal, outro); **tipo de registro**: carga e repetições, só repetições (peso corporal), duração, ou distância e duração (cardio). O tipo de registro define as colunas da série. **Por lado:** o exercício que trabalha um lado de cada vez (unilateral), com ou sem halter, leva o rótulo "por lado" no fim da linha da biblioteca ("Costas · bíceps · halter único · por lado"); no catálogo base vem do campo `perSide`. |
+| `RN-SAU-EXERCICIO-002` | **Atributos:** nome (1 a 80); grupos musculares **primários** (0 a 3) e **secundários** (0 a 5) de uma lista fechada (peito, costas, ombros, bíceps, tríceps, antebraços, abdômen, lombar, glúteos, quadríceps, posteriores de coxa, panturrilhas, corpo todo, cardio); equipamento (barra, halteres em par, halter único, máquina, cabo, kettlebell, elástico, peso corporal, outro); **tipo de registro**: carga e repetições, só repetições (peso corporal), duração, ou distância e duração (cardio). O tipo de registro define as colunas da série. Os dois tipos por tempo têm também um **modo de tempo** (`RN-SAU-EXERCICIO-010`). **Por lado:** o exercício que trabalha um lado de cada vez (unilateral), com ou sem halter, leva o rótulo "por lado" no fim da linha da biblioteca ("Costas · bíceps · halter único · por lado"); no catálogo base vem do campo `perSide`. |
+| `RN-SAU-EXERCICIO-010` | **Modo de tempo** (proposta, 2026-12-24): todo exercício por duração usa **contagem regressiva** (`countdown`: o tempo é a meta, como prancha e alongamento) ou **cronômetro** (`stopwatch`: o tempo é o resultado, como corrida e bicicleta); distância e duração é sempre cronômetro. No catálogo base vem do campo `timerMode`, revisto exercício por exercício. No exercício da família, quem cria escolhe "Tempo com contagem regressiva" ou "Tempo com cronômetro"; os que já existem sem o modo valem como contagem regressiva (duração) ou cronômetro (distância e duração). O modo é do exercício, não do treino nem da sessão: para usar o outro, "Duplicar como exercício da família" e trocar. |
 
 Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/03-saude-e-exercicios/capacidades/exercicios/regras-de-negocio/README.md).
 
@@ -65,6 +66,7 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 |---|---|---|---|
 | C01 Detalhe de um exercício base | provável N/A | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-exercicio-002.test.ts` |
 | C02 Atalho para o histórico | cobre | Unitário | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-exercicio-002.test.ts` |
+| C03 Como o tempo é contado (proposta, 2026-12-24) | provável N/A | Unitário | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-exercicio-002.test.ts` |
 
 "Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-SAU-EXERCICIO-002] <título do cenário>`, para `grep -r RF-SAU-EXERCICIO-002 codigo/` achar todos.
 
@@ -80,11 +82,13 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 
 | Tipo | Artefato | Hash |
 |---|---|---|
-| RF | `RF-SAU-EXERCICIO-002` | `3cf121e343f9c1b2` |
+| RF | `RF-SAU-EXERCICIO-002` | `0c0136a57d87b05f` |
 | Cenário | `Atalho para o histórico` | `8702600e53e8ef90` |
+| Cenário | `Como o tempo é contado (proposta, 2026-12-24)` | `efeb151cc1b58cf2` |
 | Cenário | `Detalhe de um exercício base` | `0530697ad14ed288` |
 | RN | `RN-SAU-EXERCICIO-001` | `ff14aa9fd5757a97` |
-| RN | `RN-SAU-EXERCICIO-002` | `c626d49ca06cf8b7` |
+| RN | `RN-SAU-EXERCICIO-002` | `9395e459b6e348e3` |
+| RN | `RN-SAU-EXERCICIO-010` | `5bde15160549fcab` |
 | Contrato | `codigo/contratos/health/queries/GetExercise.v1.json` | `ce8dce4affde9854` |
 <!-- gerado:fim -->
 
@@ -104,3 +108,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-16 | status a atualizar → implementada |  |
 | 2026-12-19 | base alterada; status implementada → a atualizar | RN `RN-SAU-EXERCICIO-002` (a800938f→c626d49c) |
 | 2026-12-20 | base alterada | Contrato `codigo/contratos/health/queries/GetExercise.v1.json` (62013224→ce8dce4a) |
+| 2026-12-24 | base alterada | Cenário `Como o tempo é contado (proposta, 2026-12-24)` (novo); RF `RF-SAU-EXERCICIO-002` (3cf121e3→0c0136a5); RN `RN-SAU-EXERCICIO-002` (c626d49c→9395e459); RN `RN-SAU-EXERCICIO-010` (novo) |

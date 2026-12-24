@@ -7,8 +7,8 @@ rf: RF-SAU-EXERCICIO-003
 componente: servico-saude
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/exercicios/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [servico-saude]
-base: b7f98ff605cce9a7
-atualizado: 2026-12-19
+base: c52e699bebf5f794
+atualizado: 2026-12-24
 ---
 
 # RF-SAU-EXERCICIO-003 · servico-saude — Criar exercício personalizado da família
@@ -24,7 +24,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-19-r31 (2026-12-19) |
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-24-r35 (2026-12-24) |
 | Auditoria de prontidão do RF | ✅ | sem falhas |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 2 publicados |
 | Pré-requisito do componente | ⚠️ | Gerar o serviço com `node scripts/new-service.ts servico-saude health` em `codigo/servicos/servicos-cqrs` (ADR-0033); hoje só existe o README. |
@@ -49,8 +49,9 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Regra | Texto |
 |---|---|
-| `RN-SAU-EXERCICIO-002` | **Atributos:** nome (1 a 80); grupos musculares **primários** (0 a 3) e **secundários** (0 a 5) de uma lista fechada (peito, costas, ombros, bíceps, tríceps, antebraços, abdômen, lombar, glúteos, quadríceps, posteriores de coxa, panturrilhas, corpo todo, cardio); equipamento (barra, halteres em par, halter único, máquina, cabo, kettlebell, elástico, peso corporal, outro); **tipo de registro**: carga e repetições, só repetições (peso corporal), duração, ou distância e duração (cardio). O tipo de registro define as colunas da série. **Por lado:** o exercício que trabalha um lado de cada vez (unilateral), com ou sem halter, leva o rótulo "por lado" no fim da linha da biblioteca ("Costas · bíceps · halter único · por lado"); no catálogo base vem do campo `perSide`. |
+| `RN-SAU-EXERCICIO-002` | **Atributos:** nome (1 a 80); grupos musculares **primários** (0 a 3) e **secundários** (0 a 5) de uma lista fechada (peito, costas, ombros, bíceps, tríceps, antebraços, abdômen, lombar, glúteos, quadríceps, posteriores de coxa, panturrilhas, corpo todo, cardio); equipamento (barra, halteres em par, halter único, máquina, cabo, kettlebell, elástico, peso corporal, outro); **tipo de registro**: carga e repetições, só repetições (peso corporal), duração, ou distância e duração (cardio). O tipo de registro define as colunas da série. Os dois tipos por tempo têm também um **modo de tempo** (`RN-SAU-EXERCICIO-010`). **Por lado:** o exercício que trabalha um lado de cada vez (unilateral), com ou sem halter, leva o rótulo "por lado" no fim da linha da biblioteca ("Costas · bíceps · halter único · por lado"); no catálogo base vem do campo `perSide`. |
 | `RN-SAU-EXERCICIO-003` | **Personalizado pertence à família**, não ao membro: todos os membros o veem; adultos criam, editam e excluem; dependente com conta cria e edita só os que ele criou. Nomes podem repetir os da base (aparecem com o selo "Da família"). Ao sair da família, os personalizados que o membro criou ficam com a família. |
+| `RN-SAU-EXERCICIO-010` | **Modo de tempo** (proposta, 2026-12-24): todo exercício por duração usa **contagem regressiva** (`countdown`: o tempo é a meta, como prancha e alongamento) ou **cronômetro** (`stopwatch`: o tempo é o resultado, como corrida e bicicleta); distância e duração é sempre cronômetro. No catálogo base vem do campo `timerMode`, revisto exercício por exercício. No exercício da família, quem cria escolhe "Tempo com contagem regressiva" ou "Tempo com cronômetro"; os que já existem sem o modo valem como contagem regressiva (duração) ou cronômetro (distância e duração). O modo é do exercício, não do treino nem da sessão: para usar o outro, "Duplicar como exercício da família" e trocar. |
 
 Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/03-saude-e-exercicios/capacidades/exercicios/regras-de-negocio/README.md).
 
@@ -68,6 +69,7 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 | C02 Campos mínimos | cobre | Unitário | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-exercicio-003.test.ts` |
 | C03 Sem grupo muscular | provável N/A | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-exercicio-003.test.ts` |
 | C04 Atalho na busca (pedido de 2026-12-15, EXR-02) | cobre | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-exercicio-003.test.ts` |
+| C05 Exercício por tempo (proposta, 2026-12-24) | cobre | Unitário | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-exercicio-003.test.ts` |
 
 "Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-SAU-EXERCICIO-003] <título do cenário>`, para `grep -r RF-SAU-EXERCICIO-003 codigo/` achar todos.
 
@@ -83,13 +85,15 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 
 | Tipo | Artefato | Hash |
 |---|---|---|
-| RF | `RF-SAU-EXERCICIO-003` | `ff1d96d44f1fc077` |
+| RF | `RF-SAU-EXERCICIO-003` | `2047fd84120840a2` |
 | Cenário | `Atalho na busca (pedido de 2026-12-15, EXR-02)` | `bd6b9eeba099646f` |
 | Cenário | `Campos mínimos` | `deda0c591ce1f2da` |
 | Cenário | `Criar` | `98dcb7b7ca98c6f4` |
+| Cenário | `Exercício por tempo (proposta, 2026-12-24)` | `32647dea4798def9` |
 | Cenário | `Sem grupo muscular` | `2e2ca89f59dc0315` |
-| RN | `RN-SAU-EXERCICIO-002` | `c626d49ca06cf8b7` |
+| RN | `RN-SAU-EXERCICIO-002` | `9395e459b6e348e3` |
 | RN | `RN-SAU-EXERCICIO-003` | `5f598b980bc66eed` |
+| RN | `RN-SAU-EXERCICIO-010` | `5bde15160549fcab` |
 | Contrato | `codigo/contratos/health/commands/CreateCustomExercise.v1.json` | `f1e4bf5529358264` |
 | Contrato | `codigo/contratos/health/events/CustomExerciseCreated.v1.json` | `cf2f43ae2a6d74a6` |
 <!-- gerado:fim -->
@@ -109,3 +113,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-12 | status a fazer → implementada |  |
 | 2026-12-19 | base alterada; status implementada → a atualizar | RN `RN-SAU-EXERCICIO-002` (a800938f→c626d49c) |
 | 2026-12-19 | base alterada | Cenário `Atalho na busca (pedido de 2026-12-15, EXR-02)` (novo); RF `RF-SAU-EXERCICIO-003` (4355936a→ff1d96d4) |
+| 2026-12-24 | base alterada | Cenário `Exercício por tempo (proposta, 2026-12-24)` (novo); RF `RF-SAU-EXERCICIO-003` (ff1d96d4→2047fd84); RN `RN-SAU-EXERCICIO-002` (c626d49c→9395e459); RN `RN-SAU-EXERCICIO-010` (novo) |

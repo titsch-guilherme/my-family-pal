@@ -467,7 +467,7 @@ class Component extends DCLogic {
       : sideNames.map((name, i) => ({ name, prog: sideProg[i], cur: i === sideCur ? 'step' : 'false' }));
     return {
       ...common, railTabs,
-      tbc: 'SAU-P-16 (execução guiada), SAU-P-20 (aviso e som), envio pelo teclado (r01), DEC-024 e DEC-025 (r07)' + (timed ? '. A decidir na r35: SAU-P-32 a SAU-P-36' : ''),
+      tbc: 'SAU-P-16 (execução guiada), SAU-P-20 (aviso e som), envio pelo teclado (r01), DEC-024 e DEC-025 (r07)' + (timed ? ', SAU-P-32 a SAU-P-36 (r35)' : ''),
       isGuardian: guardian,
       workoutName: guardian ? 'Corpo todo A · Theo' : (free ? 'Treino livre' : timed ? 'Cardio e core' : 'Puxar 1'), elapsed: paused ? 'Em pausa · 32:14' : (free ? '0:12 de treino' : (guardian ? '14:05 de treino' : run ? ({ cronometroCorrendo: '12:54', cronometroAlvo: '23:49' }[state] || '0:08') + ' de treino' : '32:14 de treino')),
       notStarted, started: !notStarted, startMeta: '7 exercícios · 21 séries', isPaused: paused, notPaused: !paused, clockCls: paused ? 'ex-clock ex-clock--paused' : 'ex-clock', clockHref: self(paused ? 'descanso' : 'pausado'), clockLabel: paused ? 'Retomar o treino' : 'Pausar o treino',

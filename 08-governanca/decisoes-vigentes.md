@@ -12,7 +12,7 @@ atualizado: 2026-12-24
 O texto completo de cada DEC está no [registro](atas-e-decisoes/decisoes-de-implementacao.md); as que deixaram de valer, no [arquivo](atas-e-decisoes/arquivo/decisoes-arquivadas.md).
 Decisões adiadas (ainda sem decisão) ficam em [`09-memoria-multi-sessao/decisoes-adiadas.md`](../09-memoria-multi-sessao/decisoes-adiadas.md) e perguntas em [`backlog/perguntas-em-aberto.md`](backlog/perguntas-em-aberto.md).
 
-## Decisões de implementação perenes (291)
+## Decisões de implementação perenes (296)
 
 | ID | Decisão | Onde vale |
 |---|---|---|
@@ -307,8 +307,13 @@ Decisões adiadas (ainda sem decisão) ficam em [`09-memoria-multi-sessao/deciso
 | DEC-1246 | O que depende da conta Apple espera por ela. | ADR-0071, ADR-0088, ADR-0089; `BL-IDF-AUTH-04`; EP-27 |
 | DEC-1247 | O módulo 08 inclui estrelas, recompensas, acompanhamento de hábito e cronômetro | `01-requisitos-funcionais/08-tarefas-e-calendario`; INI-P-14; ADR-0090 |
 | DEC-1248 | Rodada r03 do módulo 08 aprovada inteira: | `01-requisitos-funcionais/08-tarefas-e-calendario`; ADR-0071; ADR-0078; ADR-0086 a ADR-0090 |
+| DEC-1320 | A contagem regressiva dá 5 s de preparo, que "Começar agora" pula | Rodada r35 do 03; SAU-P-32, PQ-1320; RF-SAU-EXECUCAO-016, RN-SAU-EXECUCAO-017 |
+| DEC-1321 | A contagem regressiva registra a série sozinha em zero | Rodada r35 do 03; SAU-P-33, PQ-1321; RF-SAU-EXECUCAO-016, RN-SAU-EXECUCAO-017 |
+| DEC-1322 | Exercício com cronômetro entra com 1 série de 20 min | Rodada r35 do 03; SAU-P-34, PQ-1322; RF-SAU-EXECUCAO-016, RN-SAU-EXECUCAO-017, RN-SAU-TREINO-015, -019 |
+| DEC-1324 | Exercício por lado com contagem regressiva conta os dois lados | Rodada r35 do 03; SAU-P-36, PQ-1324; RF-SAU-EXECUCAO-016, RN-SAU-EXECUCAO-017 |
+| DEC-1325 | O modo de tempo é do exercício (`timerMode`), não do treino. | Rodada r35 do 03; RN-SAU-EXERCICIO-010, RN-SAU-TREINO-003; ART-EXERCICIOS |
 
-## Decisões de implementação temporárias abertas (68)
+## Decisões de implementação temporárias abertas (70)
 
 Saem para o arquivo quando o gatilho é atingido (`decisoes.py arquivar`).
 
@@ -382,6 +387,8 @@ Saem para o arquivo quando o gatilho é atingido (`decisoes.py arquivar`).
 | DEC-1014 | `RF-BKO-AUDIT-003` | A trilha do backoffice começa numa tabela da conta do ambiente |
 | DEC-1019 | o código dos RFs citados entrar com as provas | Exceção do portão de código só para o PR 437 (pacote do módulo 05). |
 | DEC-1152 | o código do RF-SAU-TREINO-019 entrar com as provas | Exceção do portão de código só para o PR 443 (padrões de série do treino). |
+| DEC-1323 | o requisito de distância e carga ser escrito | Distância e carga na série por tempo ficam fora desta entrega |
+| DEC-1326 | o código do RF-SAU-EXECUCAO-016 entrar com as provas | Exceção do portão de código e da validação estrita só para o PR 493 (exercícios por tempo). |
 
 ## ADRs aprovados e propostos (85)
 

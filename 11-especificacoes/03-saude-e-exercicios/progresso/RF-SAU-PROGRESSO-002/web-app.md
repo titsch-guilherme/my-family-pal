@@ -7,8 +7,8 @@ rf: RF-SAU-PROGRESSO-002
 componente: web-app
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/progresso/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [web-app]
-base: 4dad72d8cbad41de
-atualizado: 2026-12-20
+base: d6331f709e8bcf39
+atualizado: 2026-12-24
 ---
 
 # RF-SAU-PROGRESSO-002 · web-app — Ver histórico e gráfico de progresso
@@ -252,7 +252,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Componente | `ProgressChart` | `ef28c8f9dbbe13b6` |
 | Componente | `SegmentedControl` | `7abe6fd2d73d2460` |
 | Componente | `Sheet` | `3bc0c698c67722db` |
-| Componente | `Snackbar` | `40edabe787a2d1cc` |
+| Componente | `Snackbar` | `4043294fb5739ed8` |
 | Componente | `StatGroup` | `cc5cce7564c42049` |
 | Componente | `TabBar` | `09a5d97222cbf08e` |
 | Componente | `TopBar` | `b587f4f3dccd38b7` |
@@ -280,3 +280,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-19 | base alterada | Tela `saude-e-exercicios/Progresso` (6f0f86d0→9f43ec4e) |
 | 2026-12-19 | base alterada | Componente `Chip` (e8dd6477→7b4bc821) |
 | 2026-12-20 | base alterada | Contrato `codigo/contratos/health/queries/GetProgressHistory.v1.json` (5b030b74→d0f2c8a6) |
+| 2026-12-24 | base alterada | Componente `Snackbar` (40edabe7→4043294f) |

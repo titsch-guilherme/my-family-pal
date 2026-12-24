@@ -54,6 +54,7 @@ Legenda: `AF` a fazer, `EI` em implementação, `OK` implementada, `AT` a atuali
 | SegmentedControl | [AF](SegmentedControl/app-android.md) | [AF](SegmentedControl/app-ios.md) | [AF](SegmentedControl/web-app.md) |
 | SessionBar | [AF](SessionBar/app-android.md) | [AF](SessionBar/app-ios.md) | [AF](SessionBar/web-app.md) |
 | SetRow | [AF](SetRow/app-android.md) | [AF](SetRow/app-ios.md) | [AF](SetRow/web-app.md) |
+| SetTimer | [AF](SetTimer/app-android.md) | [AF](SetTimer/app-ios.md) | [AF](SetTimer/web-app.md) |
 | SetupGuide | [AF](SetupGuide/app-android.md) | [AF](SetupGuide/app-ios.md) | [AF](SetupGuide/web-app.md) |
 | Sheet | [AT](Sheet/app-android.md) | [AT](Sheet/app-ios.md) | [AT](Sheet/web-app.md) |
 | SiteFooter | [OB](SiteFooter/app-android.md) | [OB](SiteFooter/app-ios.md) | [EI](SiteFooter/web-app.md) |

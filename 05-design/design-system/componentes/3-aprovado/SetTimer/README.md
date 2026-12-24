@@ -1,14 +1,15 @@
 ---
 id: DS-COMP-SETTIMER
-status: proposto
+status: aprovado
 deriva_de: [05-design/design-system/README, 01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino, 05-design/telas/saude-e-exercicios.md]
 afeta: [app-android, app-ios, web-app]
 atualizado: 2026-12-24
+aprovado_em: 2026-12-24
 ---
 
 # SetTimer
 
-Relógio da **série por tempo** (`RF-SAU-EXECUCAO-016`, `RN-SAU-EXECUCAO-017`): contagem regressiva (prancha) ou cronômetro (corrida). Fica no mesmo lugar do [RestTimer](../../3-aprovado/RestTimer/README.md), acima da ActionDock, e nunca aparece junto com ele.
+Relógio da **série por tempo** (`RF-SAU-EXECUCAO-016`, `RN-SAU-EXECUCAO-017`): contagem regressiva (prancha) ou cronômetro (corrida). Fica no mesmo lugar do [RestTimer](../RestTimer/README.md), acima da ActionDock, e nunca aparece junto com ele.
 
 Prévia: [`preview.html`](preview.html). Classes `mfp-set-timer` (`--prep`, `--paused`, `--target`), `__label`, `__time`, `__meta`, `__track`, `__fill` (fração em `--mfp-set-timer-value`), `__actions`, `__action` (`--quiet`).
 

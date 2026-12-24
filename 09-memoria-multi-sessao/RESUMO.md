@@ -18,7 +18,7 @@ Leitura obrigatória no início de cada sessão (ver `09-memoria-multi-sessao/RE
 - **Semana de 14 a 20/12:** cerca de 300 PRs mergeados. Os temas estão em "O que mudou na semana" abaixo.
 - **Congelamento de 2026-12-20:** a pedido do responsável (cota semanal a 95%), as threads pararam por volta das 17 h UTC. Todo o código com commit fora da `main` foi para o GitHub. O estado de cada thread está na branch `claude/open-items-2026-12-20`, em `09-memoria-multi-sessao/open-items-2026-12-20/`, com um arquivo por thread e o índice `00-indice-rodada-de-feedbacks.md`. **Comece por ele ao retomar.**
 - **Onde roda (DEC-792):** requisitos, backend, serviços, apps React e todo code review rodam na nuvem do Claude; Android e iOS, no Mac, principalmente o MacBook Air (`/Users/jessicatitschkoski/projects/my-family-pal`; o MacBook Pro continua em `/Users/gcastro/projects/my-family-pal`). No Mac, cada thread usa uma worktree em `.claude/worktrees/<nome>` do clone da máquina, e há um emulador e um simulador por máquina, com revezamento.
-- **À espera do responsável (2026-12-24):** rodada r35 do módulo 03, exercícios por tempo com cronômetro ou contagem regressiva ([log](logs/2026-12-24-exercicios-por-tempo.md)).
+- **Aprovado, sem código (2026-12-24):** rodada r35 do módulo 03, exercícios por tempo com cronômetro ou contagem regressiva; PR 493 entra depois do 443, com exceção (DEC-1326) ([log](logs/2026-12-24-exercicios-por-tempo.md)).
 
 ## O que mudou na semana (14 a 20/12)
 
