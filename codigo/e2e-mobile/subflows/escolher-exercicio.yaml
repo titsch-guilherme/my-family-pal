@@ -1,0 +1,14 @@
+appId: ${APP_ID}
+name: escolher um exercício na biblioteca e adicionar
+---
+# Com a biblioteca aberta: busca por BUSCA, escolhe EXERCICIO (o nome como está no catálogo) e toca em "Adicionar 1".
+- extendedWaitUntil:
+    visible: "Buscar por nome"
+    timeout: 30000
+- tapOn: "Buscar por nome"
+- inputText: ${BUSCA}
+- extendedWaitUntil:
+    visible: "Escolher ${EXERCICIO}"
+    timeout: 20000
+- tapOn: "Escolher ${EXERCICIO}"
+- tapOn: "Adicionar 1.*"
