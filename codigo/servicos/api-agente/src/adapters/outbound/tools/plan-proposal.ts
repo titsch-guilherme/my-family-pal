@@ -1,22 +1,10 @@
 import type { Locale } from '../../../domain/message-request.ts';
 import type { PendingCommand } from '../../../domain/pending-action.ts';
-import { joined, numberLabel, textOf } from './labels.ts';
+import { joined, textOf } from './labels.ts';
 import type { DescribeProposal, Proposed } from './proposals.ts';
+import { isTimed, lineOf, problemOf, type AskedExercise, type LibraryExercise } from './exercise-targets.ts';
 import { findMember, invalid, isRefusal, type Read, type Refusal } from './reads.ts';
 import { WEEKDAYS, countOf, summaryOf, weekdayLabel } from './workouts.ts';
-
-interface Target {
-  readonly reps?: number;
-  readonly durationSeconds?: number;
-}
-
-interface AskedExercise {
-  readonly exerciseId: string;
-  readonly sets: readonly Target[];
-  readonly restSeconds?: number;
-  readonly supersetGroup?: number | null;
-  readonly note?: string;
-}
 
 interface AskedWorkout {
   readonly name: string;
@@ -34,75 +22,30 @@ interface AskedPlan {
   readonly cycle?: ReadonlyArray<string | null>;
 }
 
-interface Exercise {
-  readonly name: string;
-  readonly logType: 'weight_reps' | 'reps' | 'duration' | 'distance_duration';
+interface Exercise extends LibraryExercise {
   /** Of each set of the last session; empty when there is none, or it had no load. */
   readonly loads: readonly number[];
 }
-
-type Exercises = ReadonlyMap<string, Exercise>;
-
-/** Rest between sets when nobody says another (RN-SAU-TREINO-015). */
-const DEFAULT_REST_SECONDS = 90;
 
 /** Limits of the contract for the lines of the card. */
 const MAX_LINE = 160;
 const MAX_DETAIL = 200;
 
-const isTimed = ({ logType }: Exercise): boolean => logType === 'duration' || logType === 'distance_duration';
-
 /** The loads are of the system: the ones of the last session of that exercise, and none without one (RN-IA-PLANOS-004). */
 const readExercise = async (read: Read, memberId: string, exerciseId: string): Promise<Exercise> => {
   const [{ name, logType }, { items }] = await Promise.all([
-    read<Pick<Exercise, 'name' | 'logType'>>('health', 'GetExercise', { exerciseId }),
+    read<LibraryExercise>('health', 'GetExercise', { exerciseId }),
     read<{ items: ReadonlyArray<{ readonly sets: ReadonlyArray<{ readonly loadKg?: number }> }> }>('health', 'GetExerciseHistory', { memberId, exerciseId, limit: '1' }),
   ]);
   return { name, logType, loads: (items[0]?.sets ?? []).flatMap(({ loadKg }) => (loadKg ? [loadKg] : [])) };
 };
 
-/** The rules of the service, which would only answer after the touch (RN-SAU-TREINO-003, -013). */
-const problemOf = ({ name, exercises }: AskedWorkout, known: Exercises): string | undefined => {
-  const groups = new Map<number, number[]>();
-  for (const [index, { exerciseId, sets, supersetGroup }] of exercises.entries()) {
-    const exercise = known.get(exerciseId);
-    if (!exercise) return `There is no exercise ${JSON.stringify(exerciseId)}.`;
-    const target = isTimed(exercise) ? 'durationSeconds' : 'reps';
-    if (sets.some((set) => set[target] === undefined)) return `Each set of ${JSON.stringify(exercise.name)} needs ${target}.`;
-    if (supersetGroup) groups.set(supersetGroup, [...(groups.get(supersetGroup) ?? []), index]);
-  }
-  for (const [group, places] of groups) {
-    const isTogether = places.every((place, index) => place === (places[0] ?? 0) + index);
-    if (!isTogether || places.length < 2 || places.length > 4) return `The superset ${group} of ${JSON.stringify(name)} needs 2 to 4 exercises in a row.`;
-  }
-  return undefined;
-};
-
-const setsOf = ({ sets }: AskedExercise, exercise: Exercise) =>
+const setsOf = ({ sets }: AskedExercise, exercise: Exercise): AskedExercise['sets'] =>
   sets.map(({ reps, durationSeconds }, index) => {
-    if (isTimed(exercise)) return { durationSeconds };
+    if (isTimed(exercise)) return durationSeconds === undefined ? {} : { durationSeconds };
     const loadKg = exercise.loads[index] ?? exercise.loads.at(-1);
-    return { reps, ...(loadKg ? { loadKg } : {}) };
+    return { ...(reps === undefined ? {} : { reps }), ...(loadKg ? { loadKg } : {}) };
   });
-
-/** One value when it is the same in every set; all of them otherwise. */
-const eachOrAll = (labels: readonly string[]): string => (new Set(labels).size === 1 ? (labels[0] ?? '') : labels.join(', '));
-
-/** "Supino reto com barra · 4 × 10 · 40 kg · 90 s", as in the prototype. */
-const lineOf = (asked: AskedExercise, exercise: Exercise, locale: Locale): string => {
-  const sets = setsOf(asked, exercise);
-  const targets = sets.map((set) => ('reps' in set ? String(set.reps) : `${set.durationSeconds} s`));
-  const loads = sets.flatMap((set) => ('loadKg' in set && set.loadKg ? [`${numberLabel(set.loadKg, locale)} kg`] : []));
-  const isSame = new Set(targets).size === 1;
-  return joined(
-    asked.supersetGroup ? `${textOf('workouts.superset', locale)} ${asked.supersetGroup}` : undefined,
-    exercise.name,
-    isSame ? `${targets.length} × ${targets[0]}` : targets.join(', '),
-    loads.length > 0 ? eachOrAll(loads) : undefined,
-    `${asked.restSeconds ?? DEFAULT_REST_SECONDS} s`,
-    asked.note,
-  );
-};
 
 /** Which day each workout goes in, or why the plan does not hold together (RN-SAU-TREINO-010). */
 const placesOf = ({ model, workouts, days, cycle }: AskedPlan, locale: Locale): ReadonlyMap<string, readonly string[]> | Refusal => {
@@ -147,13 +90,14 @@ export const proposeWorkoutPlan: DescribeProposal = async (args, context, read):
   const whose = memberId === member.memberId ? undefined : await findMember(read, memberId);
   if (whose && isRefusal(whose)) return whose;
   const ids = [...new Set(workouts.flatMap(({ exercises }) => exercises.map(({ exerciseId }) => exerciseId)))];
-  const known: Exercises = new Map(await Promise.all(ids.map(async (id) => [id, await readExercise(read, memberId, id)] as const)));
+  const known = new Map(await Promise.all(ids.map(async (id) => [id, await readExercise(read, memberId, id)] as const)));
   const problem = workouts.map((workout) => problemOf(workout, known)).find(Boolean);
   if (problem) return invalid(problem);
 
   const isForDependent = whose?.kind === 'dependent' || (!whose && member.role === 'dependent');
   const { plan, fills } = planCommandOf(asked);
-  const linesOf = ({ exercises }: AskedWorkout) => exercises.flatMap((exercise) => lineOf(exercise, known.get(exercise.exerciseId) as Exercise, locale).slice(0, MAX_LINE));
+  const savedAs = (exercise: AskedExercise) => ({ ...exercise, sets: setsOf(exercise, known.get(exercise.exerciseId) as Exercise) });
+  const linesOf = ({ exercises }: AskedWorkout) => exercises.map((exercise) => lineOf(savedAs(exercise), known.get(exercise.exerciseId) as Exercise, locale).slice(0, MAX_LINE));
   return {
     content: {
       kind: 'workout_plan',
@@ -176,7 +120,7 @@ export const proposeWorkoutPlan: DescribeProposal = async (args, context, read):
     commands: [
       ...workouts.map(({ exercises, ...workout }, index) => ({
         name: 'CreateWorkout',
-        body: { memberId, ...workout, exercises: exercises.map((exercise) => ({ ...exercise, sets: setsOf(exercise, known.get(exercise.exerciseId) as Exercise) })) },
+        body: { memberId, ...workout, exercises: exercises.map(savedAs) },
         line: `${textOf('workouts.newWorkout', locale)}: ${workout.name}`,
         undo: { name: 'DeleteWorkout', body: {}, fills: [{ path: ['workoutId'], step: index }] },
       })),

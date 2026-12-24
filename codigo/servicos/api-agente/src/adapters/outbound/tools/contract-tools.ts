@@ -136,7 +136,7 @@ const direct = (definition: ToolDefinition, services: ServiceClient): Pick<Assis
         if ('toConfirm' in found) return { state: 'failed' };
         if (isRefusal(found)) return outcomeOf(found);
         const { command, body, step } = found;
-        const summary = { level: 'simple', titleKey: command.title, details: [{ labelKey: 'assistant.confirm.label.change', value: command.value }], confirmLabelKey: 'assistant.confirm.confirm' } as const;
+        const summary = { level: 'simple', titleKey: command.title, details: [{ labelKey: 'assistant.confirm.label.change', value: command.value.slice(0, MAX_VALUE) }], confirmLabelKey: 'assistant.confirm.confirm' } as const;
         return { state: 'to_confirm', draft: { step: { tool: name, command: { service, name: operation, body }, level: 'simple', ...step }, summary } };
       }),
   };

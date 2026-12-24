@@ -9,6 +9,7 @@ import { createGoal, updateGoal } from './goals.ts';
 import { MAX_VALUE, amountLabel, dateLabel, dayLabel, joined, mealLabel, measureLabel, numberLabel, portionLabel, textOf, type Meal, type Measured, type TextKey } from './labels.ts';
 import { duplicateMeal, duplicateWeeklyMenu, updateMenuMeal } from './menu.ts';
 import { generateWeeklyMenu } from './menu-generation.ts';
+import { createWorkout, setWorkoutPlan, updateWorkout } from './workout-changes.ts';
 import { copyDiaryMeal, setFavoriteItem, setMemberMacroTargets } from './member-nutrition.ts';
 import { invalid, isRefusal, targetOf, type Read, type Refusal } from './reads.ts';
 import { createCustomExercise, logWorkoutSession, updateCustomExercise } from './workouts.ts';
@@ -118,6 +119,9 @@ export const RESULTS: Readonly<Record<string, DescribeDirect>> = {
     result: { title: String(displayName), meta: textOf('badge.dependent', locale), link: { destination: 'family' } },
   }),
   AddFoodMeasure: addFoodMeasure,
+  CreateWorkout: createWorkout,
+  SetWorkoutPlan: setWorkoutPlan,
+  UpdateWorkout: updateWorkout,
   AddFoodToFamilyCatalog: addFoodToFamily,
   CopyDiaryMeal: copyDiaryMeal,
   CreateCustomExercise: createCustomExercise,

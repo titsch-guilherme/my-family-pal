@@ -912,6 +912,22 @@ export const TEXTS = {
       "Meta nutricional"
     ]
   },
+  "workouts.activeWorkoutPlan": {
+    "en-US": [
+      "Active workout plan"
+    ],
+    "pt-BR": [
+      "Plano de treino ativo"
+    ]
+  },
+  "workouts.editTitle": {
+    "en-US": [
+      "Edit workout"
+    ],
+    "pt-BR": [
+      "Editar treino"
+    ]
+  },
   "workouts.archive": {
     "en-US": [
       "Archive"

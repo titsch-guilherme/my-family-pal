@@ -89,7 +89,7 @@ export const deleteCustomExercise = card(async (read, { exerciseId }, { member }
   return { title: 'exercises.deleteTitle', params: { name: exercise.name }, details: [['effect', { text: effect, params: { count: String(using.length) } }]], confirm: 'common.delete', irreversible: true };
 });
 
-const plansOf = (read: Read, memberId: unknown) => read<{ readonly active: Plan | null; readonly saved: readonly Plan[] }>('health', 'ListWorkoutPlans', { memberId: String(memberId) });
+export const plansOf = (read: Read, memberId: unknown) => read<{ readonly active: Plan | null; readonly saved: readonly Plan[] }>('health', 'ListWorkoutPlans', { memberId: String(memberId) });
 
 const NO_PLAN = invalid('It is not the active workout plan of this person.');
 

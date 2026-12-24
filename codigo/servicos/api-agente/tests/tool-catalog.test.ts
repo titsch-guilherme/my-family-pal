@@ -32,6 +32,7 @@ describe('tools (ADR-0052 §3)', () => {
       'create_custom_exercise',
       'create_food',
       'create_goal',
+      'create_workout',
       'delete_custom_exercise',
       'delete_diary_entry',
       'delete_food',
@@ -61,6 +62,7 @@ describe('tools (ADR-0052 §3)', () => {
       'set_favorite_item',
       'set_food_allergens',
       'set_member_macro_targets',
+      'set_workout_plan',
       'unlink_dependent_account',
       'update_custom_exercise',
       'update_diary_entry',
@@ -70,6 +72,7 @@ describe('tools (ADR-0052 §3)', () => {
       'update_menu_meal',
       'update_progress_entry',
       'update_recipe',
+      'update_workout',
     ]);
     expect(names).not.toContain('get_invite_share_link');
     expect(offeredTo('dependent').length).toBeLessThan(names.length);

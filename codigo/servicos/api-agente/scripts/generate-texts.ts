@@ -126,6 +126,8 @@ const KEYS = [
   'targets.removeBody',
   'targets.removeTitle',
   'targets.title',
+  'workouts.activeWorkoutPlan',
+  'workouts.editTitle',
   'workouts.archive',
   'workouts.archiveBody',
   'workouts.archiveTitle',
