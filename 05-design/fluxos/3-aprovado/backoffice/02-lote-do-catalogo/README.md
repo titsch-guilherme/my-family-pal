@@ -5,7 +5,7 @@ modulo: backoffice
 telas: [backoffice/Catalogo, backoffice/Lotes]
 deriva_de: [01-requisitos-funcionais/05-backoffice, 05-design/telas/backoffice.md]
 afeta: [web-admin-app]
-atualizado: 2026-12-13
+atualizado: 2026-12-24
 aprovado_em: 2026-12-13
 ---
 
@@ -14,17 +14,18 @@ aprovado_em: 2026-12-13
 | | |
 |---|---|
 | Módulo | Backoffice |
-| Telas | [Catalogo](../../../../telas/3-aprovado/backoffice/Catalogo/README.md) (`lista`, `editar`, `salvo`, `sugestoes`), [Lotes](../../../../telas/3-aprovado/backoffice/Lotes/README.md) (`lista`, `enviar`, `validando`, `previa`, `vencida`, `aplicando`, `aplicado`, `desfazer`) |
+| Telas | [Catalogo](../../../../telas/3-aprovado/backoffice/Catalogo/README.md) (`lista`, `editar`, `salvo`, `desativar`, `sugestoes`, `recusar`), [Lotes](../../../../telas/3-aprovado/backoffice/Lotes/README.md) (`lista`, `enviar`, `validando`, `recusado`, `previa`, `vencida`, `aplicando`, `aplicado`, `desfazer`) |
 | Requisitos | RF-BKO-CATBASE-001 a -008 |
 
 ```
 Caio (Curador) revisa os nutrientes pela tabela TACO
  > Catálogo  [`lista`] busca "arroz" ──▶ item ──▶ "Corrigir" [`editar`] ──▶ [`salvo`] versão 5, Desfazer
      └─ "Sugestões das famílias" [`sugestoes`] ──▶ Aprovar no catálogo | Juntar com item | Recusar
- > "Enviar lote" ──▶ Lotes [`enviar`] operação, arquivo (CSV ou JSON Lines, até 10.000 linhas), motivo
-     ──▶ [`validando`] ──▶ [`previa`] linhas, válidas, com erro, famílias afetadas; antes e depois
+ > "Enviar lote" ──▶ Lotes [`enviar`] modelo, arquivo (CSV ou JSON Lines, até 10.000 linhas), motivo
+     ├─ arquivo grande demais ou fora do modelo ──▶ [`recusado`] ──▶ "Enviar outro arquivo"
+     ──▶ [`validando`] ──▶ [`previa`] linhas, novas, atualizações, sem mudança, com erro; antes e depois
             ├─ prévia com mais de 24 horas ──▶ [`vencida`] ──▶ "Gerar de novo"
-            ├─ "Descartar" ──▶ [`lista`]
+            ├─ "Voltar aos lotes" ──▶ [`lista`]
             └─ "Aplicar 1.198 linhas válidas" ──▶ [`aplicando`] ──▶ [`aplicado`] (desfazer até 30 dias)
                   └─ "Desfazer lote" ──▶ [`desfazer`] motivo ──▶ lote inverso com prévia
 ```

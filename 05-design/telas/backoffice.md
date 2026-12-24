@@ -39,8 +39,8 @@ Abra `http://localhost:8000/telas/3-aprovado/backoffice/Busca/Busca.dc.html`. Pa
 | 2 | [Busca](3-aprovado/backoffice/Busca/README.md) | Busca de usuários e famílias com filtros | 4 | RF-BKO-VISAO-001; RF-BKO-ACESSO-007 |
 | 3 | [FichaUsuario](3-aprovado/backoffice/FichaUsuario/README.md) | Conta, família, linha do tempo e as ações sobre a conta (bloquear, encerrar sessões, exportar, excluir, liberar e retirar o MCP) | 16 | RF-BKO-VISAO-002, -006; RF-BKO-ACAO-001, -003, -007, -008, -009; RF-BKO-MCPMEM-001, -002 |
 | 4 | [FichaFamilia](3-aprovado/backoffice/FichaFamilia/README.md) | Membros, dados por módulo com revelação, uso do assistente, exceção de teto e pausa, ações sobre a família e os membros | 19 | RF-BKO-VISAO-003 a -005; RF-BKO-ACAO-002, -004 a -006, -009; RF-BKO-USOIA-003, -005, -007 |
-| 5 | [Catalogo](3-aprovado/backoffice/Catalogo/README.md) | Catálogo base, ficha do item com versões, correção pela tela, sugestões das famílias | 5 | RF-BKO-CATBASE-001, -005, -006, -008 |
-| 6 | [Lotes](3-aprovado/backoffice/Lotes/README.md) | Envio de arquivo, prévia com erros, aplicação, acompanhamento e desfazer | 8 | RF-BKO-CATBASE-002 a -004, -007, -008 |
+| 5 | [Catalogo](3-aprovado/backoffice/Catalogo/README.md) | Catálogo base, ficha do item com versões, correção pela tela, sugestões das famílias | 7 | RF-BKO-CATBASE-001, -005, -006, -008 |
+| 6 | [Lotes](3-aprovado/backoffice/Lotes/README.md) | Envio de arquivo, prévia com erros, aplicação, acompanhamento e desfazer | 9 | RF-BKO-CATBASE-002 a -004, -007, -008 |
 | 7 | [UsoDoAssistente](3-aprovado/backoffice/UsoDoAssistente/README.md) | Custo do mês, teto padrão, limites por pedido, exceções por família, histórico, membros com acesso ao MCP, pausas, alertas e confirmações por ferramenta | 13 | RF-BKO-USOIA-001, -002, -004 a -008; RF-BKO-MCPMEM-003 |
 | 8 | [Trilha](3-aprovado/backoffice/Trilha/README.md) | Trilha de auditoria com filtros, detalhe e exportação | 3 | RF-BKO-AUDIT-001 a -003 |
 | 9 | [Operadores](3-aprovado/backoffice/Operadores/README.md) | Equipe, papéis, convite, desativação, redefinição dos métodos e clientes MCP e API | 11 | RF-BKO-ACESSO-006 a -008; RF-BKO-MCP-007 |

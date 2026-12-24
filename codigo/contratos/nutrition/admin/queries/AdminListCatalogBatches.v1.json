@@ -93,6 +93,34 @@
                   "suggestions"
                 ]
               },
+              "operations": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "create",
+                    "update",
+                    "deactivate",
+                    "reactivate",
+                    "verify"
+                  ]
+                },
+                "minItems": 0,
+                "maxItems": 5,
+                "uniqueItems": true
+              },
+              "reason": {
+                "oneOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
               "fileName": {
                 "oneOf": [
                   {
@@ -169,6 +197,18 @@
                     "type": "integer",
                     "minimum": 0
                   },
+                  "created": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "updated": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "unchanged": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
                   "applied": {
                     "type": "integer",
                     "minimum": 0
@@ -186,6 +226,46 @@
                   "lines",
                   "valid",
                   "invalid"
+                ]
+              },
+              "failure": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "code": {
+                        "type": "string",
+                        "enum": [
+                          "too-many-lines",
+                          "file-too-large",
+                          "missing-column",
+                          "unknown-column",
+                          "unreadable-file",
+                          "internal"
+                        ]
+                      },
+                      "field": {
+                        "oneOf": [
+                          {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 60
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "code",
+                      "field"
+                    ]
+                  },
+                  {
+                    "type": "null"
+                  }
                 ]
               },
               "previewExpiresAt": {
@@ -211,6 +291,19 @@
                 ]
               },
               "undoOf": {
+                "oneOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64,
+                    "description": "Identificador opaco (ULID)."
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "undoneBy": {
                 "oneOf": [
                   {
                     "type": "string",

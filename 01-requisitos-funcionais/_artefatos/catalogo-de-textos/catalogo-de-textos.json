@@ -23562,7 +23562,8 @@
       "destinos": [
         "web:admin-users-families",
         "web:admin-assistant",
-        "web:admin-audit"
+        "web:admin-audit",
+        "web:admin-catalog"
       ]
     },
     "ops.change": {
@@ -23678,6 +23679,20 @@
         "web:admin-audit"
       ]
     },
+    "ops.previousPage": {
+      "en-US": "Previous page",
+      "pt-BR": "Página anterior",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "ops.nextPage": {
+      "en-US": "Next page",
+      "pt-BR": "Próxima página",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
     "ops.item": {
       "en-US": "Item",
       "pt-BR": "Item",
@@ -23731,7 +23746,8 @@
       "destinos": [
         "web:admin-users-families",
         "web:admin-assistant",
-        "web:admin-audit"
+        "web:admin-audit",
+        "web:admin-catalog"
       ]
     },
     "ops.channelWeb": {
@@ -23740,7 +23756,8 @@
       "destinos": [
         "web:admin-users-families",
         "web:admin-assistant",
-        "web:admin-audit"
+        "web:admin-audit",
+        "web:admin-catalog"
       ]
     },
     "ops.channelApi": {
@@ -23749,7 +23766,8 @@
       "destinos": [
         "web:admin-users-families",
         "web:admin-assistant",
-        "web:admin-audit"
+        "web:admin-audit",
+        "web:admin-catalog"
       ]
     },
     "ops.channelMcp": {
@@ -23758,7 +23776,8 @@
       "destinos": [
         "web:admin-users-families",
         "web:admin-assistant",
-        "web:admin-audit"
+        "web:admin-audit",
+        "web:admin-catalog"
       ]
     },
     "ops.undo": {
@@ -25932,23 +25951,6 @@
         "web:admin-catalog"
       ]
     },
-    "opsCatalog.usedBy": {
-      "en-US": "Used by",
-      "pt-BR": "Usado por",
-      "destinos": [
-        "web:admin-catalog"
-      ]
-    },
-    "opsCatalog.families": {
-      "en-US": "{count} families",
-      "pt-BR": "{count} famílias",
-      "parametros": [
-        "count"
-      ],
-      "destinos": [
-        "web:admin-catalog"
-      ]
-    },
     "opsCatalog.correct": {
       "en-US": "Correct",
       "pt-BR": "Corrigir",
@@ -25971,10 +25973,11 @@
       ]
     },
     "opsCatalog.batchRef": {
-      "en-US": "{operator} · batch {batch}",
-      "pt-BR": "{operator} · lote {batch}",
+      "en-US": "{when} · {channel} · batch {batch}",
+      "pt-BR": "{when} · {channel} · lote {batch}",
       "parametros": [
-        "operator",
+        "when",
+        "channel",
         "batch"
       ],
       "destinos": [
@@ -25982,8 +25985,8 @@
       ]
     },
     "opsCatalog.fieldHelp": {
-      "en-US": "Per 100 g. Before: {value}",
-      "pt-BR": "Por 100 g. Antes: {value}",
+      "en-US": "Before: {value}",
+      "pt-BR": "Antes: {value}",
       "parametros": [
         "value"
       ],
@@ -25992,11 +25995,8 @@
       ]
     },
     "opsCatalog.correctNote": {
-      "en-US": "The correction applies to all {count} families. Old diary entries keep the value from the day they were made.",
-      "pt-BR": "A correção vale para as {count} famílias. Registros antigos do diário guardam o valor do dia em que foram feitos.",
-      "parametros": [
-        "count"
-      ],
+      "en-US": "Recipes that use this item are recalculated. The foods that families already copied and the diary do not change.",
+      "pt-BR": "As receitas que usam este item são recalculadas. Os alimentos que as famílias já copiaram e o diário não mudam.",
       "destinos": [
         "web:admin-catalog"
       ]
@@ -26043,13 +26043,6 @@
         "web:admin-catalog"
       ]
     },
-    "opsCatalog.sentBy": {
-      "en-US": "Sent by",
-      "pt-BR": "Enviada por",
-      "destinos": [
-        "web:admin-catalog"
-      ]
-    },
     "opsCatalog.familiesColumn": {
       "en-US": "Families",
       "pt-BR": "Famílias",
@@ -26060,26 +26053,6 @@
     "opsCatalog.decision": {
       "en-US": "Decision",
       "pt-BR": "Decisão",
-      "destinos": [
-        "web:admin-catalog"
-      ]
-    },
-    "opsCatalog.suggestionSource": {
-      "en-US": "one family, {date}",
-      "pt-BR": "uma família, {date}",
-      "parametros": [
-        "date"
-      ],
-      "destinos": [
-        "web:admin-catalog"
-      ]
-    },
-    "opsCatalog.suggestionLabel": {
-      "en-US": "{kcal} kcal/100 g · label photo",
-      "pt-BR": "{kcal} kcal/100 g · foto do rótulo",
-      "parametros": [
-        "kcal"
-      ],
       "destinos": [
         "web:admin-catalog"
       ]
@@ -26114,6 +26087,395 @@
     "opsCatalog.suggestionsNote": {
       "en-US": "The family's name is not shown: the suggestion arrives without personal data. Declining asks for a reason, which the family does not see.",
       "pt-BR": "O nome da família não aparece: a sugestão chega sem dado pessoal. Recusar pede motivo, que a família não vê.",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsCatalog.exportResults": {
+      "en-US": "Export results",
+      "pt-BR": "Exportar resultado",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsCatalog.exportDone": {
+      "en-US": "File ready: {count} items.",
+      "pt-BR": "Arquivo pronto: {count} itens.",
+      "parametros": [
+        "count"
+      ],
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsCatalog.filterUnverified": {
+      "en-US": "No badge",
+      "pt-BR": "Sem selo",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsCatalog.usda": {
+      "en-US": "USDA",
+      "pt-BR": "USDA",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsCatalog.openFoodFacts": {
+      "en-US": "Open Food Facts",
+      "pt-BR": "Open Food Facts",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsCatalog.reviewedSuggestion": {
+      "en-US": "Reviewed suggestion",
+      "pt-BR": "Sugestão revisada",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsCatalog.noResults": {
+      "en-US": "No items found",
+      "pt-BR": "Nenhum item encontrado",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsCatalog.noResultsBody": {
+      "en-US": "Change the search or the filters.",
+      "pt-BR": "Mude a busca ou os filtros.",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsCatalog.per100ml": {
+      "en-US": "{id} · per 100 ml",
+      "pt-BR": "{id} · por 100 ml",
+      "parametros": [
+        "id"
+      ],
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsCatalog.kcalPer100ml": {
+      "en-US": "kcal/100 ml",
+      "pt-BR": "kcal/100 ml",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsCatalog.lastChange": {
+      "en-US": "Last change",
+      "pt-BR": "Última alteração",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsCatalog.name": {
+      "en-US": "Name",
+      "pt-BR": "Nome",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsCatalog.brand": {
+      "en-US": "Brand",
+      "pt-BR": "Marca",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsCatalog.valuesPer100g": {
+      "en-US": "Values per 100 g",
+      "pt-BR": "Valores por 100 g",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsCatalog.valuesPer100ml": {
+      "en-US": "Values per 100 ml",
+      "pt-BR": "Valores por 100 ml",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsCatalog.labelChecked": {
+      "en-US": "Checked against the label",
+      "pt-BR": "Conferido no rótulo",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsCatalog.labelCheckedHelp": {
+      "en-US": "Unless you check this, changing a value removes the \"Verified\" badge.",
+      "pt-BR": "Sem marcar, mudar um valor tira o selo \"Verificado\".",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsCatalog.nameRequired": {
+      "en-US": "Enter the name.",
+      "pt-BR": "Informe o nome.",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsCatalog.invalidValue": {
+      "en-US": "Enter a number from zero up.",
+      "pt-BR": "Informe um número a partir de zero.",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsCatalog.invalidValues": {
+      "en-US": "The values do not add up: check energy, protein, carbohydrate and fat.",
+      "pt-BR": "Os valores não combinam: confira energia, proteína, carboidrato e gordura.",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsCatalog.versionConflict": {
+      "en-US": "Someone else changed this item. Check the current version and correct it again.",
+      "pt-BR": "Outra pessoa mudou este item. Confira a versão atual e corrija de novo.",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsCatalog.reactivate": {
+      "en-US": "Reactivate",
+      "pt-BR": "Reativar",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsCatalog.deactivateTitle": {
+      "en-US": "Deactivate {item}?",
+      "pt-BR": "Desativar {item}?",
+      "parametros": [
+        "item"
+      ],
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsCatalog.deactivateBody": {
+      "en-US": "The item disappears from the searches of the families. Recipes and foods that already use it stay valid.",
+      "pt-BR": "O item some das buscas das famílias. Receitas e alimentos que já o usam continuam válidos.",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsCatalog.reactivateTitle": {
+      "en-US": "Reactivate {item}?",
+      "pt-BR": "Reativar {item}?",
+      "parametros": [
+        "item"
+      ],
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsCatalog.reactivateBody": {
+      "en-US": "The item goes back to the searches of the families.",
+      "pt-BR": "O item volta para as buscas das famílias.",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsCatalog.deactivatedDone": {
+      "en-US": "{item} was deactivated.",
+      "pt-BR": "{item} foi desativado.",
+      "parametros": [
+        "item"
+      ],
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsCatalog.reactivatedDone": {
+      "en-US": "{item} was reactivated.",
+      "pt-BR": "{item} foi reativado.",
+      "parametros": [
+        "item"
+      ],
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsCatalog.changeCreated": {
+      "en-US": "Item created",
+      "pt-BR": "Item criado",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsCatalog.changeImported": {
+      "en-US": "Imported from {source}",
+      "pt-BR": "Importado do {source}",
+      "parametros": [
+        "source"
+      ],
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsCatalog.changeVerified": {
+      "en-US": "\"Verified\" badge",
+      "pt-BR": "Selo \"Verificado\"",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsCatalog.changeUnverified": {
+      "en-US": "\"Verified\" badge removed",
+      "pt-BR": "Selo \"Verificado\" retirado",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsCatalog.changeDeactivated": {
+      "en-US": "Deactivated",
+      "pt-BR": "Desativado",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsCatalog.changeReactivated": {
+      "en-US": "Reactivated",
+      "pt-BR": "Reativado",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsCatalog.changeServing": {
+      "en-US": "\"{serving}\" serving",
+      "pt-BR": "Porção \"{serving}\"",
+      "parametros": [
+        "serving"
+      ],
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsCatalog.changeField": {
+      "en-US": "{field} changed",
+      "pt-BR": "{field} alterado",
+      "parametros": [
+        "field"
+      ],
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsCatalog.undoReason": {
+      "en-US": "Undo of version {version}",
+      "pt-BR": "Desfazer da versão {version}",
+      "parametros": [
+        "version"
+      ],
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsCatalog.sentAt": {
+      "en-US": "Sent on",
+      "pt-BR": "Enviada em",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsCatalog.suggestionValues": {
+      "en-US": "{kcal} kcal · protein {protein} g · carbohydrate {carbs} g · fat {fat} g, per 100 {unit}",
+      "pt-BR": "{kcal} kcal · proteína {protein} g · carboidrato {carbs} g · gordura {fat} g, por 100 {unit}",
+      "parametros": [
+        "kcal",
+        "protein",
+        "carbs",
+        "fat",
+        "unit"
+      ],
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsCatalog.noSuggestions": {
+      "en-US": "No suggestions in the queue",
+      "pt-BR": "Nenhuma sugestão na fila",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsCatalog.declineTitle": {
+      "en-US": "Decline {item}?",
+      "pt-BR": "Recusar {item}?",
+      "parametros": [
+        "item"
+      ],
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsCatalog.declineBody": {
+      "en-US": "The suggestion leaves the queue and nothing is created. The family does not see the reason.",
+      "pt-BR": "A sugestão sai da fila e nada é criado. A família não vê o motivo.",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsCatalog.approveReason": {
+      "en-US": "Suggestion from a family approved",
+      "pt-BR": "Sugestão de família aprovada",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsCatalog.mergeReason": {
+      "en-US": "Duplicate of {id}",
+      "pt-BR": "Duplicata de {id}",
+      "parametros": [
+        "id"
+      ],
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsCatalog.approvedDone": {
+      "en-US": "{item} is in the catalog.",
+      "pt-BR": "{item} entrou no catálogo.",
+      "parametros": [
+        "item"
+      ],
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsCatalog.declinedDone": {
+      "en-US": "Suggestion declined.",
+      "pt-BR": "Sugestão recusada.",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsCatalog.mergedDone": {
+      "en-US": "Suggestion merged with {id}.",
+      "pt-BR": "Sugestão juntada com {id}.",
+      "parametros": [
+        "id"
+      ],
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsCatalog.channelRef": {
+      "en-US": "{when} · {channel}",
+      "pt-BR": "{when} · {channel}",
+      "parametros": [
+        "when",
+        "channel"
+      ],
       "destinos": [
         "web:admin-catalog"
       ]
@@ -26262,8 +26624,8 @@
       ]
     },
     "opsBatch.downloadTemplate": {
-      "en-US": "Download the operation template",
-      "pt-BR": "Baixar o modelo da operação",
+      "en-US": "Download this template",
+      "pt-BR": "Baixar este modelo",
       "destinos": [
         "web:admin-catalog"
       ]
@@ -26325,13 +26687,6 @@
         "web:admin-catalog"
       ]
     },
-    "opsBatch.valid": {
-      "en-US": "Valid",
-      "pt-BR": "Válidas",
-      "destinos": [
-        "web:admin-catalog"
-      ]
-    },
     "opsBatch.validOne": {
       "en-US": "Valid",
       "pt-BR": "Válida",
@@ -26352,13 +26707,6 @@
       "parametros": [
         "count"
       ],
-      "destinos": [
-        "web:admin-catalog"
-      ]
-    },
-    "opsBatch.affectedFamilies": {
-      "en-US": "Affected families",
-      "pt-BR": "Famílias afetadas",
       "destinos": [
         "web:admin-catalog"
       ]
@@ -26509,13 +26857,6 @@
         "web:admin-catalog"
       ]
     },
-    "opsBatch.appliedRows": {
-      "en-US": "Applied",
-      "pt-BR": "Aplicadas",
-      "destinos": [
-        "web:admin-catalog"
-      ]
-    },
     "opsBatch.appliedRow": {
       "en-US": "Applied",
       "pt-BR": "Aplicada",
@@ -26546,12 +26887,8 @@
       ]
     },
     "opsBatch.undoBody": {
-      "en-US": "Creates a reverse batch that returns the {count} items to the previous version. {skipped} items changed after the batch and are left out; they appear in the preview of the reverse batch.",
-      "pt-BR": "Gera um lote inverso que devolve os {count} itens à versão anterior. {skipped} itens mudaram depois do lote e ficam de fora; eles aparecem na prévia do lote inverso.",
-      "parametros": [
-        "count",
-        "skipped"
-      ],
+      "en-US": "Creates a reverse batch that returns the items to the previous version and deactivates the ones the batch created. What changed after the batch is left out and appears in the preview of the reverse batch.",
+      "pt-BR": "Gera um lote inverso que devolve os itens à versão anterior e desativa os que o lote criou. O que mudou depois do lote fica de fora e aparece na prévia do lote inverso.",
       "destinos": [
         "web:admin-catalog"
       ]
@@ -26559,6 +26896,327 @@
     "opsBatch.undoConfirm": {
       "en-US": "Create reverse batch",
       "pt-BR": "Gerar lote inverso",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsBatch.fileTemplate": {
+      "en-US": "File template",
+      "pt-BR": "Modelo do arquivo",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsBatch.templateHelp": {
+      "en-US": "Each row of the file says its own operation.",
+      "pt-BR": "Cada linha do arquivo diz a operação dela.",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsBatch.fileChosen": {
+      "en-US": "{file} · {size} KB",
+      "pt-BR": "{file} · {size} KB",
+      "parametros": [
+        "file",
+        "size"
+      ],
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsBatch.fileRequired": {
+      "en-US": "Choose the file.",
+      "pt-BR": "Escolha o arquivo.",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsBatch.uploading": {
+      "en-US": "Uploading the file",
+      "pt-BR": "Enviando o arquivo",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsBatch.refusedTitle": {
+      "en-US": "{batch} · File refused",
+      "pt-BR": "{batch} · Arquivo recusado",
+      "parametros": [
+        "batch"
+      ],
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsBatch.refusedLine": {
+      "en-US": "{file} · uploaded by {operator} · {when}",
+      "pt-BR": "{file} · enviado por {operator} · {when}",
+      "parametros": [
+        "file",
+        "operator",
+        "when"
+      ],
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsBatch.refusedColumn": {
+      "en-US": "The file does not follow the template: the {column} column is missing.",
+      "pt-BR": "O arquivo não segue o modelo: falta a coluna {column}.",
+      "parametros": [
+        "column"
+      ],
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsBatch.refusedUnknownColumn": {
+      "en-US": "The file does not follow the template: the {column} column does not exist.",
+      "pt-BR": "O arquivo não segue o modelo: a coluna {column} não existe.",
+      "parametros": [
+        "column"
+      ],
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsBatch.refusedRows": {
+      "en-US": "Batch above 10,000 rows. Split the file.",
+      "pt-BR": "Lote acima de 10.000 linhas. Divida o arquivo.",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsBatch.refusedSize": {
+      "en-US": "File above 20 MB. Split the file.",
+      "pt-BR": "Arquivo acima de 20 MB. Divida o arquivo.",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsBatch.refusedUnreadable": {
+      "en-US": "The file could not be read. Use CSV in UTF-8 or JSON Lines.",
+      "pt-BR": "Não foi possível ler o arquivo. Use CSV em UTF-8 ou JSON Lines.",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsBatch.refusedInternal": {
+      "en-US": "Processing stopped because of an error on our side.",
+      "pt-BR": "O processamento parou por um erro nosso.",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsBatch.refusedBody": {
+      "en-US": "Nothing changed in the catalog. Fix the file and upload it again.",
+      "pt-BR": "Nada mudou no catálogo. Corrija o arquivo e envie de novo.",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsBatch.sendAnother": {
+      "en-US": "Upload another file",
+      "pt-BR": "Enviar outro arquivo",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsBatch.back": {
+      "en-US": "Back to batches",
+      "pt-BR": "Voltar aos lotes",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsBatch.newItems": {
+      "en-US": "New",
+      "pt-BR": "Novas",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsBatch.updates": {
+      "en-US": "Updates",
+      "pt-BR": "Atualizações",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsBatch.unchanged": {
+      "en-US": "No change",
+      "pt-BR": "Sem mudança",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsBatch.created": {
+      "en-US": "Created",
+      "pt-BR": "Criadas",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsBatch.updated": {
+      "en-US": "Updated",
+      "pt-BR": "Atualizadas",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsBatch.stateValidating": {
+      "en-US": "Validating",
+      "pt-BR": "Validando",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsBatch.stateExpired": {
+      "en-US": "Expired",
+      "pt-BR": "Vencido",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsBatch.stateApplying": {
+      "en-US": "Applying",
+      "pt-BR": "Aplicando",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsBatch.stateRefused": {
+      "en-US": "Refused",
+      "pt-BR": "Recusado",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsBatch.opReactivate": {
+      "en-US": "Reactivate items",
+      "pt-BR": "Reativar itens",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsBatch.opMixed": {
+      "en-US": "Several operations",
+      "pt-BR": "Várias operações",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsBatch.opUndo": {
+      "en-US": "Undo {batch}",
+      "pt-BR": "Desfazer {batch}",
+      "parametros": [
+        "batch"
+      ],
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsBatch.opSuggestions": {
+      "en-US": "Suggestions from families",
+      "pt-BR": "Sugestões das famílias",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsBatch.rejected": {
+      "en-US": "Rejected: {error}",
+      "pt-BR": "Rejeitada: {error}",
+      "parametros": [
+        "error"
+      ],
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsBatch.skipped": {
+      "en-US": "Skipped: {error}",
+      "pt-BR": "Pulada: {error}",
+      "parametros": [
+        "error"
+      ],
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsBatch.errorChangedAfterPreview": {
+      "en-US": "item changed after the preview",
+      "pt-BR": "item alterado depois da prévia",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsBatch.errorChangedAfterBatch": {
+      "en-US": "item changed after the batch",
+      "pt-BR": "item alterado depois do lote",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsBatch.errorDuplicateBarcode": {
+      "en-US": "an item with this barcode already exists",
+      "pt-BR": "já existe um item com este código",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsBatch.errorRepeatedRow": {
+      "en-US": "item repeated in the file",
+      "pt-BR": "item repetido no arquivo",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsBatch.errorRequired": {
+      "en-US": "required field is empty",
+      "pt-BR": "campo obrigatório vazio",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsBatch.errorInvalid": {
+      "en-US": "invalid value",
+      "pt-BR": "valor inválido",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsBatch.errorOperation": {
+      "en-US": "unknown operation",
+      "pt-BR": "operação desconhecida",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsBatch.errorState": {
+      "en-US": "the item is already in this state",
+      "pt-BR": "o item já está nesse estado",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsBatch.warnSameName": {
+      "en-US": "An item with this name and brand already exists.",
+      "pt-BR": "Já existe um item com este nome e marca.",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsBatch.noBatches": {
+      "en-US": "No batches in the last 30 days",
+      "pt-BR": "Nenhum lote nos últimos 30 dias",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsBatch.noRows": {
+      "en-US": "No rows in this filter",
+      "pt-BR": "Nenhuma linha neste filtro",
       "destinos": [
         "web:admin-catalog"
       ]
