@@ -211,10 +211,13 @@ export function HomePage() {
   const data = useHomeData(now, launchedHere);
   const { launched } = data;
   const online = useOnlineStatus();
-  // The module tour does not open over a workout in progress (RN-ONB-MODULOS-002): said once the summary is read, or
-  // once it is known that it will not come.
+  // The module tour waits for this answer: it opens neither before there is a family (RN-ONB-MODULOS-001) nor over a
+  // workout in progress (RN-ONB-MODULOS-002). Said once the summary is read, or once it is known that it will not come.
   const { trainingNow } = data;
-  useEffect(() => publishWorkoutInProgress(trainingNow), [trainingNow]);
+  useEffect(() => {
+    publishWorkoutInProgress(trainingNow);
+    return () => publishWorkoutInProgress(null);
+  }, [trainingNow]);
   const snackbar = useSnackbar();
   // "Atualizar" shows from medium (the prototype's TopBar); on the phone it stays for screen readers and the keyboard.
   const wide = useWindowSizeClass() !== 'compact';

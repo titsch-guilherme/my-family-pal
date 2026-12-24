@@ -10,7 +10,7 @@ import { WebRuntimeProvider } from '@mfp/web-runtime/react';
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter, useNavigate } from 'react-router';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { OnboardingHost, WORKOUT_WAIT_MS } from '../src/onboarding/OnboardingHost.tsx';
+import { OnboardingHost } from '../src/onboarding/OnboardingHost.tsx';
 import { RemoteRegistryProvider } from '../src/remotes/remote-context.tsx';
 import { createRemoteRegistry } from '../src/remotes/remote-registry.ts';
 
@@ -65,6 +65,7 @@ async function openApp(options: { path?: string; anonymous?: boolean; canOpen?: 
   await settle();
   return { load, setCanOpen: async (canOpen: boolean) => (view.rerender(tree(canOpen)), settle()) };
 }
+const LONG = 60_000;
 const settle = (ms = 0) => act(async () => void (await vi.advanceTimersByTimeAsync(ms)));
 const workout = async (value: boolean) => {
   act(() => publishWorkoutInProgress(value));
@@ -90,7 +91,7 @@ describe('quando a apresentação aparece', () => {
   it('[RF-ONB-MODULOS-007] C01 aberto por um link: a tela do link fica livre, e a apresentação aparece ao chegar ao Início', async () => {
     const { load } = await openApp({ path: '/family' });
     await workout(false);
-    await settle(WORKOUT_WAIT_MS);
+    await settle(LONG);
     expect(load).not.toHaveBeenCalled();
     await go('/home');
     expect(tour()?.textContent).toContain('home,nutrition,health,family');
@@ -98,7 +99,7 @@ describe('quando a apresentação aparece', () => {
 
   it('[RF-ONB-MODULOS-001] C02 quem entra por convite: nada entre o convite e a família, e a apresentação no primeiro Início', async () => {
     await openApp({ path: '/invite/abc' });
-    await settle(WORKOUT_WAIT_MS);
+    await settle(LONG);
     expect(tour()).toBeNull();
     await go('/family');
     expect(tour()).toBeNull();
@@ -110,7 +111,7 @@ describe('quando a apresentação aparece', () => {
   it('[RF-ONB-MODULOS-001] C03 antes de entrar na conta não abre', async () => {
     const { load } = await openApp({ anonymous: true });
     await workout(false);
-    await settle(WORKOUT_WAIT_MS);
+    await settle(LONG);
     expect(load).not.toHaveBeenCalled();
   });
 
@@ -119,24 +120,26 @@ describe('quando a apresentação aparece', () => {
     await workout(true);
     expect(tour()).toBeNull();
     await workout(false);
-    await settle(WORKOUT_WAIT_MS);
+    await settle(LONG);
     expect(load).not.toHaveBeenCalled();
     cleanup();
     await openApp();
     expect(tour()).not.toBeNull();
   });
 
-  it('waits for the Home to say whether there is a workout, but not for ever', async () => {
-    await openApp();
-    expect(tour()).toBeNull();
-    await settle(WORKOUT_WAIT_MS);
-    expect(tour()).not.toBeNull();
+  it('[RF-ONB-MODULOS-007] C02 com o Início lento, espera a resposta sobre o treino o tempo que for', async () => {
+    const { load } = await openApp();
+    await settle(LONG);
+    expect(load).not.toHaveBeenCalled();
+    await workout(true);
+    await settle(LONG);
+    expect(load).not.toHaveBeenCalled();
   });
 
   it('waits for the choice about cookies, whose notice sits over everything', async () => {
     const { setCanOpen } = await openApp({ canOpen: false });
     await workout(false);
-    await settle(WORKOUT_WAIT_MS);
+    await settle(LONG);
     expect(tour()).toBeNull();
     await setCanOpen(true);
     expect(tour()).not.toBeNull();
@@ -169,7 +172,7 @@ describe('o app abre mesmo sem a apresentação', () => {
   it('does not open where the module is not published', async () => {
     const { load } = await openApp({ configured: ['home', 'family'] });
     await workout(false);
-    await settle(WORKOUT_WAIT_MS);
+    await settle(LONG);
     expect(load).not.toHaveBeenCalled();
   });
 });

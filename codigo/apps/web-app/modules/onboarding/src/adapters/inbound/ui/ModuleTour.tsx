@@ -29,6 +29,8 @@ export interface ModuleTourProps {
 interface TourEntry {
   readonly id: string;
   readonly index: number;
+  /** Entries of the history since the one the tour opened on; it outlives a reload, unlike the id. */
+  readonly depth: number;
 }
 
 let opened = 0;
@@ -41,14 +43,16 @@ function useTourPage(start: number, last: number) {
   const entry = (location.state as { tour?: TourEntry } | null)?.tour;
   const index = entry?.id === id ? Math.min(entry.index, last) : start;
   const here = `${location.pathname}${location.search}`;
-  const go = (to: number, replace: boolean) => void navigate(here, { replace, state: { tour: { id, index: to } satisfies TourEntry } });
+  const depth = entry?.depth ?? 0;
+  const go = (to: number, replace: boolean) =>
+    void navigate(here, { replace, state: { tour: { id, index: to, depth: replace ? depth : depth + 1 } satisfies TourEntry } });
   return {
     index,
     next: () => go(index + 1, false),
     back: () => (index > start ? void navigate(-1) : go(index - 1, true)),
     /** Back to the entry the tour opened on. */
     unwind: () => {
-      if (index > start) void navigate(start - index);
+      if (depth > 0) void navigate(-depth);
     },
   };
 }

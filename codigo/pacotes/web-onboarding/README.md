@@ -23,7 +23,7 @@ Regras da apresentação dos módulos, sem React: o que ainda falta ver neste na
 `{"version":1,"seen":{"nutrition":2,"health":0}}`: a maior revisão vista de cada módulo.
 
 - **0:** o módulo fazia parte da primeira apresentação e a pessoa saiu antes da página dele. Continua pendente, sem a etiqueta "Novo", mesmo que a revisão atual já seja a segunda (DEC-1375).
-- **Ausente:** nunca foi oferecido. Aparece com "Novo" se o aparelho já viu outros módulos.
+- **Ausente:** nunca foi oferecido. Aparece com "Novo" se o aparelho já viu outros módulos e a primeira apresentação terminou.
 - A revisão nunca diminui, e um módulo que esta versão não conhece fica como está.
 
 Mostrar uma novidade: no artefato, some 1 à `revision` do módulo e acrescente a entrada em `news` com os textos do catálogo. O código não muda.

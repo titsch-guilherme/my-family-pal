@@ -6,7 +6,7 @@ import { createWebRuntime } from '@mfp/web-runtime';
 import { WebRuntimeProvider } from '@mfp/web-runtime/react';
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { useState } from 'react';
-import { MemoryRouter, useLocation, useNavigate } from 'react-router';
+import { MemoryRouter, useLocation, useNavigate, type InitialEntry } from 'react-router';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { HomeOverlay } from '../src/adapters/inbound/ui/HomeOverlay.tsx';
 import { ModuleTour } from '../src/adapters/inbound/ui/ModuleTour.tsx';
@@ -39,12 +39,12 @@ function Home({ launched }: { readonly launched: readonly string[] }) {
     </>
   );
 }
-function open(launched: readonly string[] = EVERYTHING) {
+function open(launched: readonly string[] = EVERYTHING, history: InitialEntry[] = ['/family', '/home']) {
   const config = parseRuntimeConfig({ environment: 'local', auth: { mode: 'dev' }, flags: {} });
   const runtime = createWebRuntime(config, { app: 'web-app', origin: 'http://localhost', fetch: async (input) => (requests.push(String(input)), Response.json({})) });
   render(
     <WebRuntimeProvider runtime={runtime}>
-      <MemoryRouter initialEntries={['/family', '/home']} initialIndex={1}>
+      <MemoryRouter initialEntries={history} initialIndex={history.length - 1}>
         <Home launched={launched} />
         <Browser />
       </MemoryRouter>
@@ -263,6 +263,17 @@ describe('novidades e registro', () => {
     open();
     expect(title()).toBe('A casa inteira num lugar só');
     expect(screen.getByText('1 de 6')).toBeTruthy();
+  });
+
+  it('takes its pages out of the history also after a reload half way', () => {
+    // What the browser keeps of a tour reloaded on its third page: the entries, with the id of the page load before.
+    const entry = (depth: number) => ({ pathname: '/home', state: { tour: { id: 'before', index: depth, depth } } });
+    store.record({ family: 1, nutrition: 0, health: 0, 'tasks-calendar': 0, assistant: 0 });
+    open(EVERYTHING, ['/family', '/home', entry(1), entry(2)]);
+    tap('Continuar');
+    tap('Pular');
+    tap('voltar do navegador');
+    expect(screen.getByTestId('where').textContent).toBe('/family');
   });
 
   it('shows the pages in English when the interface is in English', () => {

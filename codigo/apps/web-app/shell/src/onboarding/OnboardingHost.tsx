@@ -11,9 +11,6 @@ import { useLaunchedDestinations } from '../navigation/navigation-context.tsx';
 import { SilentBoundary } from '../remotes/ModuleSessionEffects.tsx';
 import { useRemoteRegistry, useRemoteState } from '../remotes/remote-context.tsx';
 
-/** How long the tour waits for the Home to say whether there is a workout in progress (slow network, or offline). */
-export const WORKOUT_WAIT_MS = 3000;
-
 export function OnboardingHost(props: {
   /** `false` while the cookie notice, which sits over everything, still asks for a choice. */
   readonly canOpen: boolean;
@@ -23,19 +20,12 @@ export function OnboardingHost(props: {
   const registry = useRemoteRegistry();
   const remote = useRemoteState('onboarding');
   const launched = useLaunchedDestinations();
-  const workout = useSyncExternalStore(subscribeWorkoutInProgress, getWorkoutInProgress, getWorkoutInProgress);
+  // The Home always answers, also offline or when the reading fails; one that did not load has nothing to be covered.
+  const workoutInProgress = useSyncExternalStore(subscribeWorkoutInProgress, getWorkoutInProgress, getWorkoutInProgress);
   const [opening, setOpening] = useState<Opening>('waiting');
-  const [waited, setWaited] = useState(false);
 
   const configured = remote.status !== 'unconfigured';
   const atHome = configured && status === 'authenticated' && pathname === routes.home.root();
-  const workoutInProgress = workout ?? (waited ? false : null);
-
-  useEffect(() => {
-    if (!atHome || opening !== 'waiting') return undefined;
-    const timer = setTimeout(() => setWaited(true), WORKOUT_WAIT_MS);
-    return () => clearTimeout(timer);
-  }, [atHome, opening]);
 
   useEffect(() => {
     const hasPages = () => pendingPages(TOUR, launched.map((d) => d.id), browserSeenStore.read()).length > 0;

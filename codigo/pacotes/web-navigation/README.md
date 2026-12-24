@@ -17,7 +17,7 @@ Contratos de navegação entre módulos de domínio: ids e montagens dos módulo
 | `MODULE_IDS`, `ModuleId`, `isModuleId(s)` | ids dos módulos de domínio do web-app: `account`, `family`, `home`, `foods`, `recipes`, `menu`, `workouts`, `goals`, `assistant`, `onboarding` |
 | `MODULE_MOUNTS: Record<ModuleId, string[]>` | primeiro segmento de caminho de cada módulo (`family` → `['family', 'invite']`; `onboarding` não tem) |
 | `ON_DEMAND_MODULES` | módulos que o shell só baixa quando têm algo a mostrar, fora da pré-carga |
-| `publishWorkoutInProgress`, `getWorkoutInProgress`, `subscribeWorkoutInProgress` | se há treino em andamento, publicado pelo Início e lido pelo shell; `null` enquanto não se sabe |
+| `publishWorkoutInProgress`, `getWorkoutInProgress`, `subscribeWorkoutInProgress` | se há treino em andamento, publicado pelo Início e lido pelo shell; `null` sem Início aberto, sem família ou enquanto não se sabe |
 | `PUBLIC_MOUNTS` | montagens acessíveis sem sessão (`invite`) |
 | `ownerOf(path): ModuleId \| null` | módulo dono de um caminho |
 | `routes` | construtores, ex.: `routes.family.root()` → `/family`, `routes.family.member(id)`, `routes.family.acceptInvite(token)` → `/invite/<token>`, `routes.auth.signIn(returnTo?)`, `routes.recipes.recipe(id)`... (caminhos relativos à base) |

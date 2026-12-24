@@ -1,5 +1,6 @@
 // Whether the person has a workout in progress, as the Home reads it: the module tour waits for an opening without one
-// (RN-ONB-MODULOS-002). `null` until the Home knows. Lives here, like the destination badges, because a remote publishes
+// (RN-ONB-MODULOS-002). `null` while no Home is open, while it does not know yet and
+// while the person has no family. Lives here, like the destination badges, because a remote publishes
 // and the shell reads.
 
 let inProgress: boolean | null = null;
