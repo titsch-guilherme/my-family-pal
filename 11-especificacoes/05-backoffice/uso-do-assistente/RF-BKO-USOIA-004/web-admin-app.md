@@ -1,6 +1,6 @@
 ---
 id: ESP-RF-BKO-USOIA-004-web-admin-app
-status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-BKO-USOIA-004
@@ -205,3 +205,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-24 | status implementada → em implementação |  |
 | 2026-12-24 | base alterada; status em implementação → a atualizar | Contrato `codigo/contratos/agent/admin/commands/AdminSetAssistantRequestLimits.v1.json` (8b09df6a→feabb072); Fluxo `backoffice/03-calibrar-assistente` (63e21bbd→ae4d284c); Tela `backoffice/UsoDoAssistente` (d5494f47→f7a03c02) |
 | 2026-12-24 | base alterada | Tela `backoffice/UsoDoAssistente` (f7a03c02→278cf7be) |
+| 2026-12-24 | status a atualizar → em implementação |  |
