@@ -22,6 +22,7 @@ export interface ToolDefinition {
   /** Level of the contract; `conditional`: its card decides. A command without it is made right away. */
   readonly confirmation?: 'simple' | 'reinforced' | 'conditional';
   readonly adultsOnly: boolean;
+  readonly adminsOnly?: boolean;
   /** Parameters filled by the system, that the model does not see. */
   readonly systemParams: readonly string[];
   /** Parameters that the tool itself decides: one command can be two tools. */
@@ -161,8 +162,12 @@ export const createCommandSender = (services: ServiceClient): CommandSender => (
 });
 
 export const createToolCatalog = (services: ServiceClient, definitions: readonly ToolDefinition[] = TOOL_DEFINITIONS): ToolCatalog => {
-  const all = definitions.map((definition) => ({ adultsOnly: definition.adultsOnly, tool: toolOf(definition, services) }));
-  const everyone = all.map(({ tool }) => tool);
-  const dependents = all.filter(({ adultsOnly }) => !adultsOnly).map(({ tool }) => tool);
-  return { version: CATALOG_VERSION, offeredTo: (role: ChatRole) => (role === 'dependent' ? dependents : everyone) };
+  const all = definitions.map((definition) => ({ definition, tool: toolOf(definition, services) }));
+  const toolsFor = (can: (definition: ToolDefinition) => boolean) => all.filter(({ definition }) => can(definition)).map(({ tool }) => tool);
+  const byRole: Readonly<Record<ChatRole, readonly AssistantTool[]>> = {
+    admin: toolsFor(() => true),
+    member: toolsFor(({ adminsOnly }) => !adminsOnly),
+    dependent: toolsFor(({ adultsOnly }) => !adultsOnly),
+  };
+  return { version: CATALOG_VERSION, offeredTo: (role: ChatRole) => byRole[role] };
 };

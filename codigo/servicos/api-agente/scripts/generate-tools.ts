@@ -179,6 +179,9 @@ type CommandContract = Omit<Contract, 'properties'> & Schema;
 /** Members with a dependent account are named in the authorization of what they can use. Extra layer: the service decides. */
 const adultsOnly = (authorization: string): boolean => !/^self$|dependent com conta|qualquer membro|^membro da família/.test(authorization);
 
+/** What a guardian can also do for a dependent stays with every adult: the service looks at who the target is (DIV-015). */
+const adminsOnly = (authorization: string): boolean => authorization.startsWith('admin') && !authorization.includes('guardian');
+
 const toolsOf = (service: string, kind: 'query' | 'command', contract: Omit<Contract, 'properties'>, params: Schema) => {
   const { tool, confirmation, description } = contract['x-assistant'] as NonNullable<Contract['x-assistant']>;
   if (kind === 'query' && confirmation !== 'none') throw new Error(`${contract.title}: a query never asks for confirmation.`);
@@ -204,6 +207,7 @@ const toolsOf = (service: string, kind: 'query' | 'command', contract: Omit<Cont
       description,
       ...(confirmation === 'none' ? {} : { confirmation }),
       adultsOnly: adultsOnly(contract['x-contract'].authorization),
+      ...(adminsOnly(contract['x-contract'].authorization) ? { adminsOnly: true } : {}),
       systemParams: names.filter((name) => name === 'familyId' || name === 'locale'),
       ...(fixedParams ? { fixedParams } : {}),
       ...(defaultsToSelf ? { defaultsToSelf } : {}),
