@@ -1194,7 +1194,8 @@
       "cenario": "C01",
       "titulo": "Cartão Continuar",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "06-execucao-objetivos-e-medidas"
     },
     {
       "rf": "RF-SAU-EXECUCAO-016",
