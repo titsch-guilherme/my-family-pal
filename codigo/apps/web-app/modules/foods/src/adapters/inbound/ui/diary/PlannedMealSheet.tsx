@@ -16,7 +16,7 @@ import { amount, lower, num } from '../format.ts';
 import { plainMeasureBase, storedQuantity, typedQuantity, useFoodUnits } from '../food-units.ts';
 import { t } from '../texts.ts';
 import { useFoodAction, useFoodSearch, useRecipeSearch } from '../use-foods.ts';
-import { kcal, mealName, measureLabel, plannedPortion } from './diary-format.ts';
+import { kcal, mealName, measureLabel, plannedPortion, plannedUnit, servingsText } from './diary-format.ts';
 import { measureOption, parseQuantity, recordableMeasures } from './EditEntryPage.tsx';
 
 const SERVING = 'serving';
@@ -51,7 +51,7 @@ const storedOf = (line: Line): number | null => {
 const lineKcal = (line: Line) => kcalPerUnit(line) * (storedOf(line) ?? 0);
 const fromInput = (n: number, measureId?: string) => num(typedQuantity(n, measureId), 2);
 
-/** RN-ALI-DIARIO-020: a quantity of the planned recipe is 0.25 to 3 servings, in steps of 0.25 (CMD-LogPlannedMeal). */
+/** RN-ALI-DIARIO-020: a quantity of the planned recipe or food is 0.25 to 3 servings, in steps of 0.25 (CMD-LogPlannedMeal). */
 const validServings = (q: number | null) => q !== null && q >= 0.25 && q <= 3 && Number.isInteger(q * 4);
 
 export function PlannedMealSheet(props: {
@@ -158,7 +158,7 @@ export function PlannedMealSheet(props: {
         {lines.map((line, i) => {
           const name = line.swap?.name ?? line.plan.recipeName;
           const total = kcal(lineKcal(line));
-          const options = line.swap?.kind === 'food' ? line.swap.measures.map((m) => ({ value: m.measureId, label: measureChoice(m, line.swap!.unit) })) : [{ value: SERVING, label: t.nutrition.serving }];
+          const options = line.swap?.kind === 'food' ? line.swap.measures.map((m) => ({ value: m.measureId, label: measureChoice(m, line.swap!.unit) })) : [{ value: SERVING, label: line.swap ? t.nutrition.serving : plannedUnit(line.plan) }];
           const error = submitted && line.checked && invalid(line) ? (line.swap ? t.addFood.quantityInvalid : t.diary.servingsInvalid) : undefined;
           return (
             <div key={`${line.plan.recipeId}-${i}`} className="mfp-nutri-stack">
@@ -202,7 +202,8 @@ export function PlannedMealSheet(props: {
 
 function amountOf(line: Line): string {
   const q = storedOf(line) ?? 0;
-  if (!line.swap || line.swap.kind === 'recipe') return plannedPortion(q);
+  if (!line.swap) return plannedPortion(line.plan, q);
+  if (line.swap.kind === 'recipe') return servingsText(q);
   const plain = plainMeasureBase(line.measureId);
   if (plain) return amount(q, plain);
   const measure = line.swap.measures.find((m) => m.measureId === line.measureId);
@@ -225,7 +226,7 @@ function SwapSearch(props: { readonly context: FoodsContext; readonly onFood: (h
             <ListItem
               as="button"
               title={r.name}
-              meta={`${plannedPortion(1)} · ${kcal(r.perServing.kcal)} kcal`}
+              meta={`${servingsText(1)} · ${kcal(r.perServing.kcal)} kcal`}
               onClick={() => props.onRecipe({ kind: 'recipe', id: r.recipeId, name: r.name, unit: 'g', measures: [], kcalPer: { [SERVING]: r.perServing.kcal } })}
             />
           </li>

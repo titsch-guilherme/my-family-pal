@@ -13,6 +13,7 @@
 //   - the exercises of per-side-catalogo.csv marked "novo do CSV" (FB-EXR-04) come from novos-do-csv.json, after the
 //     generated ones, with `source: per-side-catalogo.csv`;
 //   - reativados.json turns back on inactive exercises the review kept, with their steps;
+//   - `timerMode` (RN-SAU-EXERCICIO-010) comes from modo-de-tempo.json, which must list every timed exercise once;
 //   - `perSide` (FB-EXR-03) comes from the per_side column of per-side-catalogo.csv, which must list every exercise.
 // It also writes manifesto.json and relatorio.md next to it. Run on the Mac of whoever prepares the load:
 //
@@ -203,6 +204,22 @@ function readAdded(here: string): Record<string, unknown>[] {
   return file.exercicios.map((e) => ({ ...e, source: CSV_SOURCE }));
 }
 
+const TIMED: ReadonlyArray<unknown> = ['duration', 'distance_duration'];
+type TimerMode = 'countdown' | 'stopwatch';
+
+/** modo-de-tempo.json: how the app times each timed exercise (RN-SAU-EXERCICIO-010). */
+function readTimerModes(here: string): Map<string, TimerMode> {
+  const file = JSON.parse(readFileSync(join(here, 'modo-de-tempo.json'), 'utf8')) as Record<TimerMode, string[]>;
+  const out = new Map<string, TimerMode>();
+  for (const mode of ['countdown', 'stopwatch'] as const) {
+    for (const id of file[mode]) {
+      if (out.has(id)) throw new Error(`modo-de-tempo.json: ${id} twice`);
+      out.set(id, mode);
+    }
+  }
+  return out;
+}
+
 interface Catalog {
   readonly version: string;
   readonly exercises: ReadonlyArray<Record<string, unknown> & { readonly id: string }>;
@@ -311,7 +328,7 @@ if (import.meta.main) {
   const artifactPath = join(here, '../../../01-requisitos-funcionais/_artefatos/catalogo-de-exercicios/catalogo-de-exercicios.json');
   const artifact = JSON.parse(readFileSync(artifactPath, 'utf8')) as Catalog;
   const strip = <T extends Record<string, unknown>>(x: T): T => {
-    const { perSide: _, ...rest } = x;
+    const { perSide: _, timerMode: __, ...rest } = x;
     return rest as T;
   };
   const curated = artifact.exercises.filter((x) => x['translation'] === undefined && x['source'] === undefined).map(strip);
@@ -342,7 +359,17 @@ if (import.meta.main) {
     if (row.added !== (x['source'] === CSV_SOURCE)) throw new Error(`${CSV_SOURCE}: origem of ${String(x['id'])} does not match novos-do-csv.json`);
   }
   for (const id of perSide.keys()) if (!ids.has(id)) throw new Error(`${CSV_SOURCE} lists ${id}, which is not in the catalog`);
-  const exercises = all.map((x) => ({ ...x, perSide: perSide.get(x['id'] as string)!.perSide }));
+  const timerModes = readTimerModes(here);
+  for (const x of all) {
+    const id = x['id'] as string;
+    if (TIMED.includes(x['logType']) !== timerModes.has(id)) throw new Error(`modo-de-tempo.json: ${id} has log type ${String(x['logType'])}`);
+    if (x['logType'] === 'distance_duration' && timerModes.get(id) !== 'stopwatch') throw new Error(`modo-de-tempo.json: ${id} covers a distance and must be a stopwatch`);
+  }
+  for (const id of timerModes.keys()) if (!ids.has(id)) throw new Error(`modo-de-tempo.json lists ${id}, which is not in the catalog`);
+  const exercises = all.map((x) => {
+    const timerMode = timerModes.get(x['id'] as string);
+    return { ...x, ...(timerMode ? { timerMode } : {}), perSide: perSide.get(x['id'] as string)!.perSide };
+  });
   const next = { ...artifact, version: values.versao, exercises };
   writeFileSync(artifactPath, `${JSON.stringify(next, null, 2)}\n`);
   const linked = Object.values(LINKS).filter((x) => !!x).length;
@@ -350,7 +377,7 @@ if (import.meta.main) {
   const reviewed = generated.filter((e) => e.translation === 'reviewed').length;
   writeFileSync(
     join(here, 'manifesto.json'),
-    `${JSON.stringify({ catalogo: 'ART-EXERCICIOS', versao: values.versao, fonte: SOURCE, curados: curated.length, ligados: linked, gerados: generated.length, revisados: reviewed, inativos: inactive, novosDoCsv: added.length, porLado: exercises.filter((x) => x.perSide).length, sha256: createHash('sha256').update(readFileSync(artifactPath)).digest('hex') }, null, 2)}\n`,
+    `${JSON.stringify({ catalogo: 'ART-EXERCICIOS', versao: values.versao, fonte: SOURCE, curados: curated.length, ligados: linked, gerados: generated.length, revisados: reviewed, inativos: inactive, novosDoCsv: added.length, porLado: exercises.filter((x) => x.perSide).length, contagemRegressiva: exercises.filter((x) => x.timerMode === 'countdown').length, cronometro: exercises.filter((x) => x.timerMode === 'stopwatch').length, sha256: createHash('sha256').update(readFileSync(artifactPath)).digest('hex') }, null, 2)}\n`,
   );
   writeFileSync(join(here, 'relatorio.md'), report(values.versao, curated.length, generated, review));
   console.log(`ART-EXERCICIOS ${values.versao}: ${curated.length} curated, ${generated.length} generated (${reviewed} reviewed, ${inactive} inactive), ${added.length} from the CSV, ${exercises.filter((x) => x.perSide).length} per side`);

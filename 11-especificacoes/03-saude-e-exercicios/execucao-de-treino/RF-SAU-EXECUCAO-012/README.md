@@ -4,7 +4,7 @@ status: gerado
 rf: RF-SAU-EXECUCAO-012
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino]
 afeta: [app-android, app-ios, web-app]
-atualizado: 2026-12-23
+atualizado: 2026-12-24
 ---
 
 # RF-SAU-EXECUCAO-012 — Indicação de aumentar, manter ou diminuir a carga
@@ -32,4 +32,4 @@ Requisito: [RF-SAU-EXECUCAO-012](../../../../01-requisitos-funcionais/03-saude-e
 
 ## Design
 
-[ExecucaoTreino](../../../../05-design/telas/3-aprovado/saude-e-exercicios/ExecucaoTreino/README.md) · fluxos: [02-fazer-treino-guiado](../../../../05-design/fluxos/3-aprovado/saude-e-exercicios/02-fazer-treino-guiado/README.md) · componentes do design system: Banner, Button, Chip, EmptyState, IconButton, ListItem, NavigationRail, RestTimer, SetRow, Sheet, StepProgress, TopBar
+[ExecucaoTreino](../../../../05-design/telas/3-aprovado/saude-e-exercicios/ExecucaoTreino/README.md) · fluxos: [02-fazer-treino-guiado](../../../../05-design/fluxos/3-aprovado/saude-e-exercicios/02-fazer-treino-guiado/README.md) · componentes do design system: Banner, Button, Chip, EmptyState, IconButton, ListItem, NavigationRail, RestTimer, SetRow, SetTimer, Sheet, StepProgress, TopBar

@@ -132,6 +132,11 @@
     <string name="exercises_delete_body">Ele sai de %1$s treinos. As sessões já registradas ficam.</string>
     <string name="exercises_delete_body_one">Ele sai de %1$s treino. As sessões já registradas ficam.</string>
     <string name="exercises_delete_body_unused">Ele não está em nenhum treino.</string>
+    <string name="exercises_log_type_countdown">Tempo com contagem regressiva</string>
+    <string name="exercises_log_type_stopwatch">Tempo com cronômetro</string>
+    <string name="exercises_log_type_distance">Distância e tempo (cronômetro)</string>
+    <string name="exercises_log_type_countdown_hint">O tempo é a meta: conta para baixo e avisa no fim, como a prancha.</string>
+    <string name="exercises_log_type_stopwatch_hint">O tempo é o resultado: conta para cima até você parar, como a corrida.</string>
 
     <string name="workouts_library_label">Biblioteca de exercícios</string>
     <string name="workouts_guardian_banner">Treinos do %1$s. Você é responsável por ele e pode montar, alterar e conduzir os treinos. As cargas copiadas de outro membro vêm em branco para você ajustar.</string>
@@ -374,6 +379,33 @@
     <string name="session_rest_sound_hint">Toca no volume de mídia, mesmo no silencioso; a vibração continua</string>
     <string name="session_step_partial">%1$s de %2$s séries feitas</string>
     <string name="session_summary_page">Última página: resumo do treino</string>
+    <string name="session_time_column">Tempo</string>
+    <string name="session_time_per_side_column">Tempo por lado</string>
+    <string name="session_time_of_set">Tempo da série %1$s</string>
+    <string name="session_seconds">%1$s s</string>
+    <string name="session_last_time">última vez: %1$s</string>
+    <string name="session_start_countdown">Iniciar contagem</string>
+    <string name="session_start_stopwatch">Iniciar cronômetro</string>
+    <string name="session_get_ready">Prepare-se</string>
+    <string name="session_start_now">Começar agora</string>
+    <string name="session_switch_sides">Troque de lado</string>
+    <string name="session_switch_sides_now">Trocar de lado</string>
+    <string name="session_second_side">%1$s · 2º lado · %2$s</string>
+    <string name="session_stop_and_log">Parar e registrar</string>
+    <string name="session_finish_set">Concluir série</string>
+    <string name="session_set_paused">Série em pausa</string>
+    <string name="session_set_target">Alvo: %1$s</string>
+    <string name="session_set_target_reached">Alvo de %1$s alcançado</string>
+    <string name="session_time_left">Faltam</string>
+    <string name="session_time_of_target">%1$s de %2$s</string>
+    <string name="session_set_time_up_notification">Tempo! Série %1$s de %2$s registrada.</string>
+    <string name="session_other_timer_running">%1$s está contando.</string>
+    <string name="session_go_to_exercise">Ir para %1$s</string>
+    <string name="session_time_invalid">Use de 1 segundo a 6 horas.</string>
+    <string name="session_countdown_started_a11y">Contagem iniciada: %1$s</string>
+    <string name="session_stopwatch_started_a11y">Cronômetro iniciado</string>
+    <string name="session_halfway_a11y">Metade: faltam %1$s</string>
+    <string name="session_ten_seconds_left_a11y">Faltam 10 segundos</string>
 
     <string name="summary_page_label">Resumo · última página</string>
     <string name="summary_title_pending">Resumo do treino</string>

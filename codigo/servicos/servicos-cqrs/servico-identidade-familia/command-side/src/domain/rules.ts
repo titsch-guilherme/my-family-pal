@@ -663,14 +663,16 @@ const clamped = (update: PreferencesUpdate, now: Date): PreferencesUpdate => {
     firstStepsDismissed: timed(update.firstStepsDismissed),
     language: timed(update.language),
     units: timed(update.units),
+    homeBestStreak: timed(update.homeBestStreak),
     notices: update.notices?.map((n) => ({ ...n, updatedAt: clampTime(n.updatedAt, now) })),
   };
 };
 
 /**
  * CMD-UpdateMyPreferences (RF-INI-PASSOS-003, RF-INI-RESUMO-002, RF-INI-ATALHO-002, RF-APP-NAV-010, RF-IDF-MEMBRO-011,
- * RF-IDF-MEMBRO-012): only the account owner, on their own account. The latest change wins per field; an older one changes nothing and emits nothing, and
- * the answer carries what is stored so the device can apply it.
+ * RF-IDF-MEMBRO-012, RF-INI-PAINEL-008): only the account owner, on their own account. The latest change wins per field (of
+ * two best streaks, the largest); one that loses changes nothing and emits nothing, and the answer carries what is stored
+ * so the device can apply it.
  */
 export const updateMyPreferences = (d: Draft, userId: string, update: PreferencesUpdate) => {
   const user = d.requireUser(userId);

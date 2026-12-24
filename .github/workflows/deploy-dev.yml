@@ -1,7 +1,7 @@
 # Deploy to dev after a merge in main (07-devops/ci-cd §4, ADR-0009). Synthesizes the cloud assembly once per SHA,
 # for dev and, when envs/prod.ts exists, for prod (promoted later by deploy-prod.yml without a new synth), then deploys
-# dev through `_cdk-deploy.yml`. Nothing is synthesized before the service, web-app and landing suites pass on the same
-# SHA (ci-servicos, ci-web-app, ci-landing-page, called here; code review cr01, TRV-011), and a smoke test of dev runs
+# dev through `_cdk-deploy.yml`. Nothing is synthesized before the service, assistant, web and landing suites pass on the
+# same SHA (ci-servicos, ci-api-agente, ci-web-app, ci-web-admin-app, ci-landing-page, called here; code review cr01, TRV-011), and a smoke test of dev runs
 # after the deploy. The rest of G2 (E2E, assistant evaluation) joins when those suites run in CI.
 # Runs only once the CI roles exist (repository variable MFP_CI_AWS_READY=true).
 name: deploy-dev
@@ -12,16 +12,21 @@ on:
     paths:
       - codigo/infra/**
       - codigo/servicos/servicos-cqrs/**
+      - codigo/servicos/api-agente/**
       - codigo/pacotes/**
       - codigo/contratos/**
-      # The stopgap Amplify origins serve the web apps built in the synth (mfp-dev-preview, mfp-prod-preview).
+      # The stopgap Amplify origins serve the web apps built in the synth (mfp-dev-preview, mfp-prod-preview,
+      # mfp-dev-backoffice-web).
       - codigo/apps/landing-page/**
       - codigo/apps/web-app/**
+      - codigo/apps/web-admin-app/**
       - codigo/pnpm-lock.yaml
       - .github/workflows/deploy-dev.yml
       - .github/workflows/_cdk-deploy.yml
       - .github/workflows/ci-servicos.yml
+      - .github/workflows/ci-api-agente.yml
       - .github/workflows/ci-web-app.yml
+      - .github/workflows/ci-web-admin-app.yml
       - .github/workflows/ci-landing-page.yml
       - .github/actions/infra-setup/**
       - .github/actions/node-setup/**
@@ -41,10 +46,20 @@ jobs:
     if: vars.MFP_CI_AWS_READY == 'true' && github.ref == 'refs/heads/main'
     uses: ./.github/workflows/ci-servicos.yml
 
+  ci-api-agente:
+    name: ci-api-agente
+    if: vars.MFP_CI_AWS_READY == 'true' && github.ref == 'refs/heads/main'
+    uses: ./.github/workflows/ci-api-agente.yml
+
   ci-web-app:
     name: ci-web-app
     if: vars.MFP_CI_AWS_READY == 'true' && github.ref == 'refs/heads/main'
     uses: ./.github/workflows/ci-web-app.yml
+
+  ci-web-admin-app:
+    name: ci-web-admin-app
+    if: vars.MFP_CI_AWS_READY == 'true' && github.ref == 'refs/heads/main'
+    uses: ./.github/workflows/ci-web-admin-app.yml
 
   ci-landing-page:
     name: ci-landing-page
@@ -53,7 +68,7 @@ jobs:
 
   synth:
     name: synth
-    needs: [ci-servicos, ci-web-app, ci-landing-page]
+    needs: [ci-servicos, ci-api-agente, ci-web-app, ci-web-admin-app, ci-landing-page]
     # Only main: a manual run from another branch would deploy unreviewed code to dev and leave a prod assembly that
     # deploy-prod would accept.
     if: vars.MFP_CI_AWS_READY == 'true' && github.ref == 'refs/heads/main'
@@ -113,3 +128,6 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Landing, web-app, config and API of dev
         run: python3 -I 07-devops/ci-cd/_ferramentas/fumaca.py https://dev.my-family-pal.com --env dev
+      - name: Backoffice of dev
+        if: always()
+        run: python3 -I 07-devops/ci-cd/_ferramentas/fumaca.py https://admin.dev.my-family-pal.com --env dev --site backoffice

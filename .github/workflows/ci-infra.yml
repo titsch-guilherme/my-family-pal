@@ -40,7 +40,7 @@ jobs:
         run: |
           if [ "${{ github.event_name }}" != "pull_request" ]; then echo "infra=true" >> "$GITHUB_OUTPUT"; exit 0; fi
           changed=$(git diff --name-only "$BASE" HEAD)
-          if echo "$changed" | grep -qE '^(codigo/infra/|codigo/servicos/servicos-cqrs/|codigo/pacotes/service-kit/|codigo/contratos/|codigo/(package\.json|pnpm-workspace\.yaml|pnpm-lock\.yaml|tsconfig\.base\.json|\.nvmrc)$|\.github/workflows/(ci-infra|_cdk-deploy|deploy-[a-z]+)\.yml$|\.github/actions/infra-setup/)'; then
+          if echo "$changed" | grep -qE '^(codigo/infra/|codigo/servicos/(servicos-cqrs|api-agente)/|codigo/pacotes/service-kit/|codigo/contratos/|codigo/(package\.json|pnpm-workspace\.yaml|pnpm-lock\.yaml|tsconfig\.base\.json|\.nvmrc)$|\.github/workflows/(ci-infra|_cdk-deploy|deploy-[a-z]+)\.yml$|\.github/actions/infra-setup/)'; then
             echo "infra=true" >> "$GITHUB_OUTPUT"
           else
             echo "infra=false" >> "$GITHUB_OUTPUT"

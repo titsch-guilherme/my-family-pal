@@ -126,11 +126,11 @@ Cenário: Convite já aceito
 ```gherkin
 Cenário: Promover
   Dado que o único administrador da "Família de Guilherme" está bloqueado
-  Quando "Bia" clica em "Promover a administradora" em "Marina" e confirma
+  Quando "Bia" clica em "Tornar Marina administrador" e confirma
   Então "Marina" passa a administradora da família
 
 Cenário: Dependente não pode ser promovido
-  Então o botão "Promover" não aparece em "Lia"
+  Então o botão "Tornar Lia administrador" não aparece
 
 Cenário: Desfazer
   Quando "Bia" clica em "Desfazer" em até 10 segundos

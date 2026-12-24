@@ -68,13 +68,13 @@ Três capacidades do assistente produzem uma **proposta** que a pessoa revisa an
 |---|---|---|---|---|---|---|---|---|
 | `get_current_user_context` | Q | autenticacao-google | self | — | nenhuma | — | RF-IDF-AUTH-003, RF-IDF-AUTH-005, RF-IDF-AUTH-009, RF-IDF-FAMILIA-006, RF-IA-CONVERSA-003 | `QRY-GetMyContext` |
 | `get_member_profile` | Q | cadastro-de-membros | membro da família, conforme RN-IDF-MEMBRO-012 | sim | nenhuma | — | RF-IDF-MEMBRO-002, RF-IDF-MEMBRO-008 | `QRY-GetMemberProfile` |
-| `get_my_preferences` | Q | cadastro-de-membros | self | — | nenhuma | — | RF-INI-PASSOS-003, RF-INI-RESUMO-002, RF-INI-ATALHO-002, RF-INI-ATALHO-003, RF-APP-NAV-010, RF-IDF-MEMBRO-011, RF-IDF-MEMBRO-012 | `QRY-GetMyPreferences` |
+| `get_my_preferences` | Q | cadastro-de-membros | self | — | nenhuma | — | RF-INI-PASSOS-003, RF-INI-RESUMO-002, RF-INI-ATALHO-002, RF-INI-ATALHO-003, RF-INI-PAINEL-008, RF-APP-NAV-010, RF-IDF-MEMBRO-011, RF-IDF-MEMBRO-012 | `QRY-GetMyPreferences` |
 | `add_dependent_member` | C | cadastro-de-membros | adulto ativo (todo adulto ativo é guardian dos dependentes, RN-IDF-MEMBRO-004, DIV-015) | — | nenhuma | — | RF-IDF-MEMBRO-001 | `CMD-AddDependent` |
 | `convert_dependent_to_adult` | C | cadastro-de-membros | guardian do dependente; só com conta vinculada | sim | reforçada | — | RF-IDF-MEMBRO-007 | `CMD-ConvertDependentToAdult` |
 | `create_dependent_link_invite` | C | cadastro-de-membros | guardian do dependente | sim | nenhuma | compartilhar | RF-IDF-MEMBRO-004, RF-IDF-CONVITE-014 | `CMD-CreateAccountLinkInvite` |
 | `unlink_dependent_account` | C | cadastro-de-membros | guardian do dependente | sim | simples | — | RF-IDF-MEMBRO-006 | `CMD-UnlinkAccountFromMember` |
 | `update_member_name` | C | cadastro-de-membros | self; guardian (dependente); admin (pendente) | sim | nenhuma | — | RF-IDF-MEMBRO-003, RF-IDF-MEMBRO-009 | `CMD-UpdateMemberProfile` |
-| `update_my_preferences` | C | cadastro-de-membros | self | — | nenhuma | — | RF-INI-PASSOS-003, RF-INI-RESUMO-002, RF-INI-ATALHO-002, RF-INI-ATALHO-003, RF-APP-NAV-010, RF-IDF-MEMBRO-011, RF-IDF-MEMBRO-012 | `CMD-UpdateMyPreferences` |
+| `update_my_preferences` | C | cadastro-de-membros | self | — | nenhuma | — | RF-INI-PASSOS-003, RF-INI-RESUMO-002, RF-INI-ATALHO-002, RF-INI-ATALHO-003, RF-INI-PAINEL-008, RF-APP-NAV-010, RF-IDF-MEMBRO-011, RF-IDF-MEMBRO-012 | `CMD-UpdateMyPreferences` |
 | `list_pending_invites` | Q | convites | adulto ativo; o admin vê todos, o membro só os convites de vínculo dos dependentes (DIV-015) | — | nenhuma | — | RF-IDF-CONVITE-003 | `QRY-ListPendingInvites` |
 | `share_invite_again` | Q | convites | admin (join); guardian (link) | — | nenhuma | compartilhar | RF-IDF-CONVITE-006 | `QRY-GetInviteShareLink` |
 | `cancel_invite` | C | convites | admin (join); guardian (link) | — | simples | — | RF-IDF-CONVITE-007 | `CMD-RevokeInvite` |
@@ -100,13 +100,13 @@ O módulo 02 foi aprovado sem depender do assistente (revisão r02, 2026-12-12):
 <!-- gerado:ferramentas:nutrition -->
 | Ferramenta | Tipo | Capacidade | Quem pode usar | Alvo | Confirmação | Disp. | Requisitos | Contrato |
 |---|---|---|---|---|---|---|---|---|
-| `get_weekly_menu` | Q | cardapio-semanal | qualquer membro da família (metas de outros adultos visíveis a adultos; dependente com conta vê a própria cobertura) | — | nenhuma | — | RF-ALI-CARDAPIO-001, RF-ALI-CARDAPIO-003, RF-ALI-CARDAPIO-008, RF-ALI-CARDAPIO-011, RF-ALI-MACRO-007 | `QRY-GetWeeklyMenu` |
+| `get_weekly_menu` | Q | cardapio-semanal | qualquer membro da família (metas de outros adultos visíveis a adultos; dependente com conta vê a própria cobertura) | — | nenhuma | — | RF-ALI-CARDAPIO-001, RF-ALI-CARDAPIO-003, RF-ALI-CARDAPIO-008, RF-ALI-CARDAPIO-011, RF-ALI-MACRO-007, RF-ALI-ALIMENTO-019 | `QRY-GetWeeklyMenu` |
 | `approve_weekly_menu` | C | cardapio-semanal | adulto da família | — | simples | — | RF-ALI-CARDAPIO-005 | `CMD-ApproveWeeklyMenu` |
 | `duplicate_meal` | C | cardapio-semanal | adulto da família | — | condicional | — | RF-ALI-CARDAPIO-010 | `CMD-DuplicateMeal` |
 | `duplicate_weekly_menu` | C | cardapio-semanal | adulto da família | — | condicional | — | RF-ALI-CARDAPIO-012 | `CMD-DuplicateWeeklyMenu` |
-| `generate_weekly_menu` | C | cardapio-semanal | adulto da família | — | condicional | — | RF-ALI-CARDAPIO-002, RF-ALI-CARDAPIO-006, RF-ALI-CARDAPIO-009, RF-ALI-RESTRICAO-004 | `CMD-GenerateWeeklyMenu` |
+| `generate_weekly_menu` | C | cardapio-semanal | adulto da família | — | condicional | — | RF-ALI-CARDAPIO-002, RF-ALI-CARDAPIO-006, RF-ALI-CARDAPIO-009, RF-ALI-RESTRICAO-004, RF-ALI-ALIMENTO-019 | `CMD-GenerateWeeklyMenu` |
 | `update_menu_meal` | C | cardapio-semanal | adulto da família | — | condicional | — | RF-ALI-CARDAPIO-004, RF-ALI-CARDAPIO-010 | `CMD-UpdateMenuMeal` |
-| `get_food` | Q | catalogo-de-alimentos | qualquer membro da família | — | nenhuma | — | RF-ALI-ALIMENTO-003, RF-ALI-ALIMENTO-010, RF-ALI-ALIMENTO-011, RF-ALI-ALIMENTO-013, RF-ALI-ALIMENTO-014, RF-ALI-ALIMENTO-015 | `QRY-GetFood` |
+| `get_food` | Q | catalogo-de-alimentos | qualquer membro da família | — | nenhuma | — | RF-ALI-ALIMENTO-003, RF-ALI-ALIMENTO-010, RF-ALI-ALIMENTO-011, RF-ALI-ALIMENTO-013, RF-ALI-ALIMENTO-014, RF-ALI-ALIMENTO-015, RF-ALI-ALIMENTO-019 | `QRY-GetFood` |
 | `lookup_food_by_barcode` | Q | catalogo-de-alimentos | qualquer membro da família | — | nenhuma | abrir leitor | RF-ALI-ALIMENTO-002, RF-ALI-ALIMENTO-008, RF-ALI-DIARIO-004 | `QRY-LookupFoodByBarcode` |
 | `search_foods` | Q | catalogo-de-alimentos | qualquer membro da família | — | nenhuma | — | RF-ALI-ALIMENTO-001, RF-ALI-ALIMENTO-012, RF-ALI-ALIMENTO-015 | `QRY-SearchFoods` |
 | `add_food_measure` | C | catalogo-de-alimentos | adulto da família | — | nenhuma | — | RF-ALI-ALIMENTO-010 | `CMD-AddFoodMeasure` |
@@ -119,7 +119,7 @@ O módulo 02 foi aprovado sem depender do assistente (revisão r02, 2026-12-12):
 | `create_recipe` | C | catalogo-de-receitas | adulto da família | — | nenhuma | — | RF-ALI-RECEITA-003, RF-ALI-RECEITA-008 | `CMD-CreateRecipe` |
 | `delete_recipe` | C | catalogo-de-receitas | adulto da família | — | simples | — | RF-ALI-RECEITA-005 | `CMD-DeleteRecipe` |
 | `update_recipe` | C | catalogo-de-receitas | adulto da família | — | nenhuma | — | RF-ALI-RECEITA-004, RF-ALI-RECEITA-008 | `CMD-UpdateRecipe` |
-| `get_food_diary` | Q | diario-alimentar | self; outro adulto da família (sem delegação); guardian (dependente); dependent com conta (o próprio) | sim | nenhuma | — | RF-ALI-DIARIO-001, RF-ALI-DIARIO-002, RF-ALI-DIARIO-011, RF-ALI-DIARIO-012, RF-ALI-DIARIO-013, RF-ALI-DIARIO-014, RF-ALI-DIARIO-016 | `QRY-GetFoodDiary` |
+| `get_food_diary` | Q | diario-alimentar | self; outro adulto da família (sem delegação); guardian (dependente); dependent com conta (o próprio) | sim | nenhuma | — | RF-ALI-DIARIO-001, RF-ALI-DIARIO-002, RF-ALI-DIARIO-011, RF-ALI-DIARIO-012, RF-ALI-DIARIO-013, RF-ALI-DIARIO-014, RF-ALI-DIARIO-016, RF-ALI-ALIMENTO-019 | `QRY-GetFoodDiary` |
 | `copy_diary_meal` | C | diario-alimentar | self; outro adulto da família (sem delegação); guardian (dependente); dependent com conta (o próprio) | sim | nenhuma | — | RF-ALI-DIARIO-010 | `CMD-CopyDiaryMeal` |
 | `delete_diary_entry` | C | diario-alimentar | self; outro adulto da família (sem delegação); guardian (dependente); dependent com conta (o próprio) | — | simples | — | RF-ALI-DIARIO-008 | `CMD-DeleteDiaryEntry` |
 | `log_food` | C | diario-alimentar | self; outro adulto da família (sem delegação); guardian (dependente); dependent com conta (o próprio) | sim | nenhuma | — | RF-ALI-DIARIO-003, RF-ALI-DIARIO-004, RF-ALI-DIARIO-005, RF-ALI-DIARIO-007, RF-ALI-DIARIO-015, RF-ALI-DIARIO-017 | `CMD-LogFood` |
@@ -168,6 +168,7 @@ Toda ferramenta com alvo usa, por padrão, o próprio usuário; adultos leem e a
 | `record_body_assessment` | C | progresso | self; outro adulto da família; guardian (dependente); dependent com conta (o próprio) | sim | simples | — | RF-SAU-PROGRESSO-007, RF-SAU-PROGRESSO-008 | `CMD-RecordBodyAssessment` |
 | `record_progress` | C | progresso | self; outro adulto da família; guardian (dependente); dependent com conta (o próprio) | sim | nenhuma | — | RF-SAU-PROGRESSO-001, RF-SAU-PROGRESSO-005, RF-SAU-PROGRESSO-006 | `CMD-RecordProgress` |
 | `update_progress_entry` | C | progresso | self; outro adulto da família; guardian (dependente). Dependente com conta não edita | — | nenhuma | — | RF-SAU-PROGRESSO-003 | `CMD-UpdateProgressEntry` |
+| `get_training_defaults` | Q | treinos | self; outro adulto da família (RN-SAU-TREINO-002, sem delegação); guardian (dependente); dependent com conta (o próprio) | sim | nenhuma | — | RF-SAU-TREINO-019 | `QRY-GetTrainingDefaults` |
 | `get_workout` | Q | treinos | self; outro adulto da família (RN-SAU-TREINO-002, sem delegação); guardian (dependente); dependent com conta (o próprio) | — | nenhuma | — | RF-SAU-TREINO-002, RF-SAU-TREINO-011, RF-SAU-TREINO-015 | `QRY-GetWorkout` |
 | `get_workout_plan` | Q | treinos | self; outro adulto da família (RN-SAU-TREINO-002, sem delegação); guardian (dependente); dependent com conta (o próprio) | sim | nenhuma | — | RF-SAU-TREINO-006, RF-SAU-TREINO-010 | `QRY-GetWorkoutPlan` |
 | `list_workout_plans` | Q | treinos | self; outro adulto da família (RN-SAU-TREINO-002, sem delegação); guardian (dependente); dependent com conta (o próprio) | sim | nenhuma | — | RF-SAU-TREINO-018 | `QRY-ListWorkoutPlans` |
@@ -180,11 +181,41 @@ Toda ferramenta com alvo usa, por padrão, o próprio usuário; adultos leem e a
 | `delete_workout_plan` | C | treinos | self; outro adulto da família (RN-SAU-TREINO-002, sem delegação); guardian (dependente); dependent com conta (o próprio) | — | simples | — | RF-SAU-TREINO-018 | `CMD-DeleteWorkoutPlan` |
 | `log_workout_session` | C | treinos | self; outro adulto da família (RN-SAU-TREINO-002, sem delegação); guardian (dependente); dependent com conta (o próprio) | sim | nenhuma | — | RF-SAU-TREINO-007 | `CMD-LogWorkoutSession` |
 | `remove_workout_from_plan` | C | treinos | self; outro adulto da família (RN-SAU-TREINO-002, sem delegação); guardian (dependente); dependent com conta (o próprio) | — | simples | — | RF-SAU-TREINO-017 | `CMD-RemoveWorkoutFromPlan` |
+| `set_training_defaults` | C | treinos | self; guardian (dependente, com ou sem conta). Outro adulto e o dependente com conta só leem (RN-SAU-TREINO-019) | sim | nenhuma | — | RF-SAU-TREINO-019 | `CMD-SetTrainingDefaults` |
 | `set_workout_plan` | C | treinos | self; outro adulto da família (RN-SAU-TREINO-002, sem delegação); guardian (dependente); dependent com conta (o próprio) | sim | nenhuma | — | RF-SAU-TREINO-006, RF-SAU-TREINO-010 | `CMD-SetWorkoutPlan` |
 | `update_workout` | C | treinos | self; outro adulto da família (RN-SAU-TREINO-002, sem delegação); guardian (dependente); dependent com conta (o próprio) | — | nenhuma | — | RF-SAU-TREINO-004, RF-SAU-TREINO-008, RF-SAU-TREINO-011, RF-SAU-TREINO-012, RF-SAU-TREINO-013, RF-SAU-TREINO-014, RF-SAU-TREINO-015, RF-SAU-EXECUCAO-008 | `CMD-UpdateWorkout` |
 <!-- /gerado:ferramentas:health -->
 
 **Sem ferramenta:** corrigir e excluir sessões salvas e excluir avaliação corporal (pela tela de histórico, que mostra o que será perdido); rascunho da sessão guiada e resumo da sessão (só da tela de execução); excluir objetivos em massa (`RN-IA-LIMITES-006`); importar dados de balanças ou relógios (decidido em 2026-12-09, SAU-P-13); sugerir alvos como recomendação de saúde (`RF-IA-LIMITES-014`). Sugerir ou montar planos de treino é capacidade própria do assistente (`RF-IA-PLANOS-001`, decidido em 2026-12-09, SAU-P-14).
+
+## Catálogo — 08 Tarefas e calendário
+
+**Proposto em 2026-12-24**, escrito à mão até existirem os schemas em `codigo/contratos/planner`; depois passa a ser gerado como os outros. O módulo 08 foi aprovado em 2026-12-24; nada daqui entra no assistente antes de existirem os schemas.
+
+| Ferramenta | Tipo | Capacidade | Quem pode usar | Confirmação | Requisitos | Contrato |
+|---|---|---|---|---|---|---|
+| `list_tasks` | Q | quadro-de-tarefas | qualquer membro (dependente: só as próprias e as livres) | nenhuma | RF-TAR-QUADRO-001, RF-TAR-QUADRO-002, RF-TAR-QUADRO-004, RF-TAR-QUADRO-009, RF-TAR-ROTINA-002, RF-TAR-CHORE-002, RF-TAR-CHORE-003 | `QRY-GetTaskBoard`, `QRY-GetTask`, `QRY-SearchTasks` |
+| `complete_task` | C | quadro-de-tarefas | adulto; dependente com conta (as próprias e as livres) | nenhuma | RF-TAR-QUADRO-005, RF-TAR-QUADRO-009 | `CMD-CompleteTaskOccurrence`, `CMD-ReopenTaskOccurrence` |
+| `skip_task` | C | quadro-de-tarefas | adulto | nenhuma | RF-TAR-QUADRO-006 | `CMD-SkipTaskOccurrence`, `CMD-UnskipTaskOccurrence` |
+| `update_task` | C | quadro-de-tarefas | adulto | simples quando muda "esta e as próximas"; senão, nenhuma | RF-TAR-QUADRO-007 | `CMD-UpdateTask` |
+| `delete_task` | C | quadro-de-tarefas | adulto | simples; reforçada em "excluir tudo" | RF-TAR-QUADRO-008 | `CMD-DeleteTask` |
+| `create_routine` | C | rotinas | adulto | simples | RF-TAR-ROTINA-001, RF-TAR-ROTINA-003 | `CMD-CreateRoutine` |
+| `create_chore` | C | tarefas-domesticas | adulto | simples | RF-TAR-CHORE-001, RF-TAR-CHORE-004, RF-TAR-CHORE-005, RF-TAR-CHORE-006, RF-TAR-CHORE-007, RF-TAR-LEMBRETE-002 | `CMD-CreateChore` |
+| `claim_task` | C | tarefas-domesticas | adulto; dependente com conta | nenhuma | RF-TAR-CHORE-005 | `CMD-ClaimTaskOccurrence` |
+| `list_task_templates` | Q | caixa-de-tarefas | adulto | nenhuma | RF-TAR-MODELO-002 | `QRY-ListTaskTemplates` |
+| `create_task_from_template` | C | caixa-de-tarefas | adulto | simples | RF-TAR-MODELO-002 | `CMD-CreateRoutine`, `CMD-CreateChore` |
+| `save_task_template` | C | caixa-de-tarefas | adulto | nenhuma | RF-TAR-MODELO-001 | `CMD-SaveTaskTemplate` |
+| `get_stars` | Q | estrelas-e-recompensas | qualquer membro (dependente: só as próprias) | nenhuma | RF-TAR-ESTRELA-003 | `QRY-GetStars` |
+| `list_rewards` | Q | estrelas-e-recompensas | qualquer membro (dependente: só as que valem para ele) | nenhuma | RF-TAR-ESTRELA-004 | `QRY-ListRewards` |
+| `redeem_reward` | C | estrelas-e-recompensas | qualquer membro (dependente: só para si, vira pedido) | simples | RF-TAR-ESTRELA-005 | `CMD-RedeemReward` |
+| `adjust_stars` | C | estrelas-e-recompensas | adulto | simples | RF-TAR-ESTRELA-006 | `CMD-AdjustStars` |
+| `get_habit_progress` | Q | habitos-e-cronometro | qualquer membro (dependente: só as próprias) | nenhuma | RF-TAR-HABITO-001, RF-TAR-HABITO-002 | `QRY-GetHabitProgress` |
+| `list_calendar_events` | Q | calendario-da-familia | qualquer membro (dependente: os próprios e os da família toda) | nenhuma | RF-TAR-CALENDARIO-001, RF-TAR-CALENDARIO-005, RF-TAR-CALENDARIO-007 | `QRY-ListCalendarEntries`, `QRY-GetEvent`, `QRY-SearchCalendar` |
+| `create_event` | C | calendario-da-familia | adulto | simples | RF-TAR-CALENDARIO-002, RF-TAR-LEMBRETE-003 | `CMD-CreateEvent` |
+| `update_event` | C | calendario-da-familia | adulto | simples | RF-TAR-CALENDARIO-003 | `CMD-UpdateEvent` |
+| `delete_event` | C | calendario-da-familia | adulto | simples | RF-TAR-CALENDARIO-003 | `CMD-DeleteEvent` |
+
+**Sem ferramenta:** conectar, escolher, reconectar e desconectar agendas (`CAP-TAR-AGENDA`), permissão e preferências de lembrete (`RF-TAR-LEMBRETE-001`, `-005`), filtros e camadas (escolhas do aparelho) mudar ou excluir modelos (`RF-TAR-MODELO-003`), cadastrar recompensas e decidir pedidos (`RF-TAR-ESTRELA-004`, `-005`) e o cronômetro (`RF-TAR-HABITO-004`).
 
 ## Catálogo — 00 Compartilhado e 07 Início
 

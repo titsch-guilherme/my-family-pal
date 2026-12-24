@@ -19,6 +19,28 @@ export interface WeeklyMenuQuery {
 
 type Macros = { readonly kcal: number; readonly proteinG: number; readonly carbsG: number; readonly fatG: number };
 
+/** The dish of a meal: a recipe, or a marked food (`food`) with its id in `recipeId` (RF-ALI-ALIMENTO-019). */
+export interface PlannedDish {
+  readonly recipeId: string;
+  readonly name: string;
+  readonly perServing: Macros;
+  readonly food?: {
+    readonly measureId: string;
+    readonly quantity: number;
+    readonly basis: { readonly unit: 'g' | 'mL'; readonly measures: ReadonlyArray<{ readonly measureId: string; readonly name: string; readonly baseAmount: number }> };
+  };
+}
+
+/** What a planned meal says about its dish: for a food, what one serving is ("1 xícara", "100 g"). */
+export const dishKind = ({ food }: PlannedDish) => {
+  if (!food) return { itemKind: 'recipe' as const };
+  const measure = food.basis.measures.find((m) => m.measureId === food.measureId);
+  return {
+    itemKind: 'food' as const,
+    serving: { quantity: food.quantity, measureId: food.measureId, measureName: measure?.name ?? food.measureId, baseAmount: round2((measure?.baseAmount ?? 1) * food.quantity), baseUnit: food.basis.unit },
+  };
+};
+
 /** The menu as the command side stores it (only what the query reads). */
 export interface MenuRecord {
   readonly menuId: string;
@@ -28,15 +50,25 @@ export interface MenuRecord {
   readonly meals: ReadonlyArray<{
     readonly date: string;
     readonly meal: Meal;
-    readonly recipe: { readonly recipeId: string; readonly name: string; readonly perServing: Macros };
+    readonly recipe: PlannedDish;
     readonly servings: ReadonlyArray<{ readonly memberId: string; readonly servings: number; readonly manual: boolean }>;
   }>;
   readonly coverage: ReadonlyArray<{ readonly memberId: string; readonly date: string; readonly percent: Readonly<Record<string, number>> }>;
   readonly warnings: ReadonlyArray<string>;
   readonly approvedAt: string | null;
+  /** Grows with every change to the menu. */
+  readonly version: number;
+}
+
+/** Warnings a member dismissed, of one version of the week's menu (RN-ALI-CARDAPIO-015). */
+export interface DismissedWarningsRecord {
+  readonly menuId: string;
+  readonly menuVersion: number;
+  readonly warnings: ReadonlyArray<string>;
 }
 
 const round1 = (n: number) => Math.round(n * 10) / 10;
+const round2 = (n: number) => Math.round(n * 100) / 100;
 
 /**
  * RN-ALI-CARDAPIO-014: the guide's steps, in order, with the minimum of eligible recipes of each meal step (product
@@ -50,6 +82,16 @@ export const GUIDE_RECIPE_STEPS = [
 
 /** RN-ALI-RECEITA-007: at least one ingredient and one serving. */
 const eligible = (r: RecipeRecord) => r.ingredients.length > 0 && r.servings >= 1;
+
+/** The recipe steps of the guide: how many eligible recipes each one has. The Home sums them (RN-INI-PASSOS-005). */
+export const guideRecipeCounts = (recipes: ReadonlyArray<RecipeRecord>) => {
+  const ready = recipes.filter(eligible);
+  return GUIDE_RECIPE_STEPS.map((s) => ({
+    step: s.step,
+    required: s.required,
+    count: ready.filter((r) => r.meals.some((m) => (s.meals as readonly string[]).includes(m))).length,
+  }));
+};
 
 /** Monday of the week of a date (AAAA-MM-DD). */
 export const mondayOf = (date: string): string => addDays(date, -((new Date(`${date}T00:00:00.000Z`).getUTCDay() + 6) % 7));
@@ -67,6 +109,9 @@ export function createMenuQueries(views: ReadModel) {
       if (q.weekStart && weekStart !== q.weekStart) throw new DomainError('invalid-week', 'The week starts on a Monday (AAAA-MM-DD).');
       const menu = await views.getRecord<MenuRecord>(q.familyId, 'menu', weekStart);
       if (!menu) return { menu: null };
+      const dismissal = await views.getRecord<DismissedWarningsRecord>(q.familyId, 'menuwarnings', `${me.memberId}#${weekStart}`);
+      // Of another version of the menu, the dismissal no longer counts: the warnings that still apply are back (C06).
+      const dismissed = dismissal?.menuId === menu.menuId && dismissal.menuVersion === menu.version ? dismissal.warnings : [];
       const seesAll = me.kind === 'adult';
       return {
         menu: {
@@ -80,12 +125,13 @@ export function createMenuQueries(views: ReadModel) {
             meal: m.meal,
             recipeId: m.recipe.recipeId,
             recipeName: m.recipe.name,
+            ...dishKind(m.recipe),
             servings: m.servings.map((s) => ({ memberId: s.memberId, servings: s.servings, manual: s.manual })),
             leftoverOf: null,
             perServing: { kcal: round1(m.recipe.perServing.kcal), proteinG: round1(m.recipe.perServing.proteinG), carbsG: round1(m.recipe.perServing.carbsG), fatG: round1(m.recipe.perServing.fatG) },
           })),
           coverage: menu.coverage.filter((c) => seesAll || c.memberId === me.memberId),
-          warnings: menu.warnings.filter((w) => seesAll || !w.startsWith('coverage:') || w.startsWith(`coverage:${me.memberId}:`)),
+          warnings: menu.warnings.filter((w) => !dismissed.includes(w)).filter((w) => seesAll || !w.startsWith('coverage:') || w.startsWith(`coverage:${me.memberId}:`)),
         },
       };
     },
@@ -108,13 +154,9 @@ export function createMenuQueries(views: ReadModel) {
       ]);
       const withTargets = targets.filter((t) => t?.targets).length;
       const firstWithout = adults.find((_, i) => !targets[i]?.targets)?.memberId ?? null;
-      const ready = recipes.filter(eligible);
       const steps = [
         { step: 'targets', done: withTargets === adults.length, count: withTargets, required: Math.max(adults.length, 1), memberId: firstWithout },
-        ...GUIDE_RECIPE_STEPS.map((s) => {
-          const count = ready.filter((r) => r.meals.some((m) => (s.meals as readonly string[]).includes(m))).length;
-          return { step: s.step, done: count >= s.required, count, required: s.required, memberId: null };
-        }),
+        ...guideRecipeCounts(recipes).map(({ step, count, required }) => ({ step, done: count >= required, count, required, memberId: null })),
       ];
       return {
         visible: me.kind === 'adult' && menus.length === 0 && !dismissed,

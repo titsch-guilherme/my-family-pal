@@ -16,7 +16,8 @@ class RfAliReceita008Test : RecipesScreenTest() {
     @Test
     fun `(RF-ALI-RECEITA-008) C01 Ingrediente em colher de sopa - 0,5 colher de sopa de molho inglês usa 7,5 mL`() {
         quantityOf("molho", "Molho inglês")
-        s.click("Medida")
+        // The choice field says its name and value to the screen reader (DIV-1160).
+        s.tap("Medida: ", substring = true)
         s.clickLast("colher de sopa (15 mL)")
         s.type("Quanto?", "0,5")
         s.exists("7,5 mL = 6 kcal", substring = true)

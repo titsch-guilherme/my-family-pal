@@ -1,6 +1,5 @@
 {
   "modulo": "05-backoffice",
-  "atualizado": "2026-12-22T21:03:07",
   "itens": {
     "MOD:05-backoffice": {
       "tipo": "MOD",
@@ -295,14 +294,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "34adba7fdc6cdb3e"
+        },
+        {
+          "rodada": "2026-12-24-r11",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "81f0d902de270db9"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r01",
-      "data": "2026-12-13",
+      "rodada": "2026-12-24-r11",
+      "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "34adba7fdc6cdb3e"
+      "hash": "81f0d902de270db9"
     },
     "RF:RF-BKO-ACESSO-002": {
       "tipo": "RF",
@@ -463,14 +470,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "031281dfdd91fdc7"
+        },
+        {
+          "rodada": "2026-12-24-r10",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "d18d4bd39faa2424"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r01",
-      "data": "2026-12-13",
+      "rodada": "2026-12-24-r10",
+      "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "031281dfdd91fdc7"
+      "hash": "d18d4bd39faa2424"
     },
     "RF:RF-BKO-ACAO-001": {
       "tipo": "RF",
@@ -568,14 +583,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "067a5bb1b34beb75"
+        },
+        {
+          "rodada": "2026-12-23-r09",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "9bed47f7dc9aa7b7"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r01",
-      "data": "2026-12-13",
+      "rodada": "2026-12-23-r09",
+      "data": "2026-12-23",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "067a5bb1b34beb75"
+      "hash": "9bed47f7dc9aa7b7"
     },
     "RF:RF-BKO-ACAO-006": {
       "tipo": "RF",
@@ -1374,14 +1397,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "366a7586e9c8e71a"
+        },
+        {
+          "rodada": "2026-12-23-r09",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "2a5169db0b06053c"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r01",
-      "data": "2026-12-13",
+      "rodada": "2026-12-23-r09",
+      "data": "2026-12-23",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "366a7586e9c8e71a"
+      "hash": "2a5169db0b06053c"
     },
     "RF:RF-BKO-USOIA-002": {
       "tipo": "RF",
@@ -1458,14 +1489,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "8db09d86d45a78ad"
+        },
+        {
+          "rodada": "2026-12-23-r09",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "d0824715ee675e5c"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r01",
-      "data": "2026-12-13",
+      "rodada": "2026-12-23-r09",
+      "data": "2026-12-23",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "8db09d86d45a78ad"
+      "hash": "d0824715ee675e5c"
     },
     "RF:RF-BKO-USOIA-006": {
       "tipo": "RF",
@@ -1516,14 +1555,30 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "021b3f27c80029f9"
+        },
+        {
+          "rodada": "2026-12-23-r08",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "39875ab8fe65b62a"
+        },
+        {
+          "rodada": "2026-12-23-r09",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "5311f7aae2e208ef"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-22-r07",
-      "data": "2026-12-22",
+      "rodada": "2026-12-23-r09",
+      "data": "2026-12-23",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "021b3f27c80029f9"
+      "hash": "5311f7aae2e208ef"
     },
     "RF:RF-BKO-VISAO-001": {
       "tipo": "RF",
@@ -1600,14 +1655,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "7873dfae13d2da2d"
+        },
+        {
+          "rodada": "2026-12-23-r09",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "f206f471e2e0e2ef"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r01",
-      "data": "2026-12-13",
+      "rodada": "2026-12-23-r09",
+      "data": "2026-12-23",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "7873dfae13d2da2d"
+      "hash": "f206f471e2e0e2ef"
     },
     "RF:RF-BKO-VISAO-005": {
       "tipo": "RF",
@@ -1621,14 +1684,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "fa802bf4f5f908d8"
+        },
+        {
+          "rodada": "2026-12-23-r09",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "ca4eb173315697df"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r01",
-      "data": "2026-12-13",
+      "rodada": "2026-12-23-r09",
+      "data": "2026-12-23",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "fa802bf4f5f908d8"
+      "hash": "ca4eb173315697df"
     },
     "RF:RF-BKO-VISAO-006": {
       "tipo": "RF",
@@ -1663,14 +1734,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "9503fffbf06587cd"
+        },
+        {
+          "rodada": "2026-12-23-r09",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "7083ea752c09f4a4"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r01",
-      "data": "2026-12-13",
+      "rodada": "2026-12-23-r09",
+      "data": "2026-12-23",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "9503fffbf06587cd"
+      "hash": "7083ea752c09f4a4"
     },
     "ART:dados-de-exemplo": {
       "tipo": "ART",
@@ -1828,16 +1907,24 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "4084071cc89e71ce"
+        },
+        {
+          "rodada": "2026-12-24-r11",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "de6084d409294df7"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r02",
-      "data": "2026-12-13",
+      "rodada": "2026-12-24-r11",
+      "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "4084071cc89e71ce",
+      "hash": "de6084d409294df7",
       "rfs_hash": {
-        "RF-BKO-ACESSO-001": "34adba7fdc6cdb3e",
+        "RF-BKO-ACESSO-001": "81f0d902de270db9",
         "RF-BKO-ACESSO-002": "acc525e1fa853d2c",
         "RF-BKO-ACESSO-003": "605d34abeed69383",
         "RF-BKO-ACESSO-004": "881e1c8b3f56d07c",
@@ -1858,25 +1945,48 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "a91b334eaccc8a28"
+        },
+        {
+          "rodada": "2026-12-23-r08",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "ab77f525dabdc9df"
+        },
+        {
+          "rodada": "2026-12-23-r08",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: correção mecânica; o app não guarda gênero e vale o texto do catálogo (DIV-017)",
+          "divergencias": [
+            "DIV-514"
+          ],
+          "hash": "734932175d52b998",
+          "hash_anterior": "ab77f525dabdc9df",
+          "feedback": "correção mecânica (DEC-054: correção mecânica; o app não guarda gênero e vale o texto do catálogo (DIV-017)); DIV-514"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r02",
-      "data": "2026-12-13",
+      "rodada": "2026-12-23-r08",
+      "data": "2026-12-23",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "a91b334eaccc8a28",
+      "hash": "734932175d52b998",
       "rfs_hash": {
         "RF-BKO-ACAO-002": "ba95e40c8354c8fa",
         "RF-BKO-ACAO-004": "63631d166e574876",
-        "RF-BKO-ACAO-005": "067a5bb1b34beb75",
+        "RF-BKO-ACAO-005": "9bed47f7dc9aa7b7",
         "RF-BKO-ACAO-006": "da3346d365d64f66",
         "RF-BKO-ACAO-009": "0c9652a2e5e6226c",
         "RF-BKO-USOIA-003": "a63a0149c49b8d9e",
-        "RF-BKO-USOIA-005": "8db09d86d45a78ad",
+        "RF-BKO-USOIA-005": "d0824715ee675e5c",
+        "RF-BKO-USOIA-007": "a941c3b7ea9d83f1",
         "RF-BKO-VISAO-003": "1c7d9d93696563ab",
-        "RF-BKO-VISAO-004": "7873dfae13d2da2d",
-        "RF-BKO-VISAO-005": "fa802bf4f5f908d8"
+        "RF-BKO-VISAO-004": "f206f471e2e0e2ef",
+        "RF-BKO-VISAO-005": "ca4eb173315697df"
       }
     },
     "TELA:backoffice/FichaUsuario": {
@@ -1899,6 +2009,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "34996b39d27aad57"
+        },
+        {
+          "rodada": "2026-12-22-r07",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: correção mecânica; o app não guarda gênero e vale o texto do catálogo (DIV-017)",
+          "divergencias": [
+            "DIV-514"
+          ],
+          "hash": "3391510ecc24e5e6",
+          "hash_anterior": "34996b39d27aad57",
+          "feedback": "correção mecânica (DEC-054: correção mecânica; o app não guarda gênero e vale o texto do catálogo (DIV-017)); DIV-514"
         }
       ],
       "decisao": "aprovado",
@@ -1906,7 +2030,7 @@
       "data": "2026-12-22",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "34996b39d27aad57",
+      "hash": "3391510ecc24e5e6",
       "rfs_hash": {
         "RF-BKO-ACAO-001": "2a2fb34b3f4f2e78",
         "RF-BKO-ACAO-003": "5eb152c7916f08c4",
@@ -1960,6 +2084,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "a4ef80a1cd5db0e5"
+        },
+        {
+          "rodada": "2026-12-13-r02",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: correção mecânica; o app não guarda gênero e vale o texto do catálogo (DIV-017)",
+          "divergencias": [
+            "DIV-514"
+          ],
+          "hash": "67f51870e9ced59d",
+          "hash_anterior": "a4ef80a1cd5db0e5",
+          "feedback": "correção mecânica (DEC-054: correção mecânica; o app não guarda gênero e vale o texto do catálogo (DIV-017)); DIV-514"
         }
       ],
       "decisao": "aprovado",
@@ -1967,7 +2105,7 @@
       "data": "2026-12-13",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "a4ef80a1cd5db0e5",
+      "hash": "67f51870e9ced59d",
       "rfs_hash": {
         "RF-BKO-ACESSO-006": "2f088e8c49ea49e9",
         "RF-BKO-ACESSO-007": "2057be0c627a7431",
@@ -2020,21 +2158,45 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "5bccb43a54ccebd3"
+        },
+        {
+          "rodada": "2026-12-23-r08",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "d5494f47e3f7b37d"
+        },
+        {
+          "rodada": "2026-12-23-r08",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-1011: o cenário cita o rótulo da tela aprovada; a tela e os fluxos não mudam",
+          "divergencias": [
+            "DIV-515"
+          ],
+          "hash": "d5494f47e3f7b37d",
+          "hash_anterior": "d5494f47e3f7b37d",
+          "feedback": "correção mecânica (DEC-1011: o cenário cita o rótulo da tela aprovada; a tela e os fluxos não mudam); DIV-515"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-22-r07",
-      "data": "2026-12-22",
+      "rodada": "2026-12-23-r08",
+      "data": "2026-12-23",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "5bccb43a54ccebd3",
+      "hash": "d5494f47e3f7b37d",
       "rfs_hash": {
         "RF-BKO-MCPMEM-003": "1753531332810713",
-        "RF-BKO-USOIA-001": "366a7586e9c8e71a",
+        "RF-BKO-USOIA-001": "2a5169db0b06053c",
         "RF-BKO-USOIA-002": "5f30f3d1fe68e834",
         "RF-BKO-USOIA-004": "9fa836728d414244",
-        "RF-BKO-USOIA-005": "8db09d86d45a78ad",
-        "RF-BKO-USOIA-006": "e8f31d8c358ac128"
+        "RF-BKO-USOIA-005": "d0824715ee675e5c",
+        "RF-BKO-USOIA-006": "e8f31d8c358ac128",
+        "RF-BKO-USOIA-007": "a941c3b7ea9d83f1",
+        "RF-BKO-USOIA-008": "a815c0088699ef3b"
       }
     },
     "FLUXO:backoffice/01-atender-suporte": {
@@ -2049,6 +2211,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "03634ee6ec36aab4"
+        },
+        {
+          "rodada": "2026-12-13-r02",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-1011: o cenário cita o rótulo da tela aprovada; a tela e os fluxos não mudam",
+          "divergencias": [
+            "DIV-515"
+          ],
+          "hash": "03634ee6ec36aab4",
+          "hash_anterior": "03634ee6ec36aab4",
+          "feedback": "correção mecânica (DEC-1011: o cenário cita o rótulo da tela aprovada; a tela e os fluxos não mudam); DIV-515"
         }
       ],
       "decisao": "aprovado",
@@ -2062,7 +2238,7 @@
         "RF-BKO-ACAO-002": "ba95e40c8354c8fa",
         "RF-BKO-ACAO-003": "5eb152c7916f08c4",
         "RF-BKO-ACAO-004": "63631d166e574876",
-        "RF-BKO-ACAO-005": "067a5bb1b34beb75",
+        "RF-BKO-ACAO-005": "9bed47f7dc9aa7b7",
         "RF-BKO-ACAO-006": "da3346d365d64f66",
         "RF-BKO-ACAO-007": "6c63f1b0270671cb",
         "RF-BKO-ACAO-008": "817c1f66fe768232",
@@ -2072,8 +2248,8 @@
         "RF-BKO-VISAO-001": "eff2d1463c07b630",
         "RF-BKO-VISAO-002": "27bc1b882d876206",
         "RF-BKO-VISAO-003": "1c7d9d93696563ab",
-        "RF-BKO-VISAO-004": "7873dfae13d2da2d",
-        "RF-BKO-VISAO-005": "fa802bf4f5f908d8",
+        "RF-BKO-VISAO-004": "f206f471e2e0e2ef",
+        "RF-BKO-VISAO-005": "ca4eb173315697df",
         "RF-BKO-VISAO-006": "8640619ef02f39ac"
       }
     },
@@ -2120,6 +2296,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "63e21bbde21b6b9d"
+        },
+        {
+          "rodada": "2026-12-13-r02",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-1011: o cenário cita o rótulo da tela aprovada; a tela e os fluxos não mudam",
+          "divergencias": [
+            "DIV-515"
+          ],
+          "hash": "63e21bbde21b6b9d",
+          "hash_anterior": "63e21bbde21b6b9d",
+          "feedback": "correção mecânica (DEC-1011: o cenário cita o rótulo da tela aprovada; a tela e os fluxos não mudam); DIV-515"
         }
       ],
       "decisao": "aprovado",
@@ -2129,11 +2319,11 @@
       "feedback": "",
       "hash": "63e21bbde21b6b9d",
       "rfs_hash": {
-        "RF-BKO-USOIA-001": "366a7586e9c8e71a",
+        "RF-BKO-USOIA-001": "2a5169db0b06053c",
         "RF-BKO-USOIA-002": "5f30f3d1fe68e834",
         "RF-BKO-USOIA-003": "a63a0149c49b8d9e",
         "RF-BKO-USOIA-004": "9fa836728d414244",
-        "RF-BKO-USOIA-005": "8db09d86d45a78ad",
+        "RF-BKO-USOIA-005": "d0824715ee675e5c",
         "RF-BKO-USOIA-006": "e8f31d8c358ac128"
       }
     },
@@ -2191,14 +2381,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "f4503493b58a4d47"
+        },
+        {
+          "rodada": "2026-12-24-r11",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "cef31a0bed04cf81"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r03",
-      "data": "2026-12-14",
+      "rodada": "2026-12-24-r11",
+      "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "f4503493b58a4d47"
+      "hash": "cef31a0bed04cf81"
     },
     "CT:RF-BKO-ACESSO-002": {
       "tipo": "CT",
@@ -3825,6 +4023,62 @@
         "em": "2026-12-22T15:56:32",
         "confirmado_por": "Guilherme, thread \"Liberar MCP do assistente para membros\", 2026-12-22 20:55 UTC (ambos as revisoes aprovadas)"
       }
+    },
+    {
+      "rodada": "2026-12-23-r08",
+      "gerada_em": "2026-12-23T18:24:07",
+      "itens": 190,
+      "registrada_em": "2026-12-23T19:04:04",
+      "revisor": "Guilherme",
+      "aprovados": 3,
+      "rejeitados": 0,
+      "pendentes": 0,
+      "propagado": {
+        "em": "2026-12-23T19:04:04",
+        "confirmado_por": "Guilherme, cartão da thread Implementar o módulo do backoffice, 2026-12-23 19:03 UTC (Aprovar os 3 itens)"
+      }
+    },
+    {
+      "rodada": "2026-12-23-r09",
+      "gerada_em": "2026-12-23T19:06:58",
+      "itens": 190,
+      "registrada_em": "2026-12-23T20:29:07",
+      "revisor": "Guilherme",
+      "aprovados": 7,
+      "rejeitados": 0,
+      "pendentes": 0,
+      "propagado": {
+        "em": "2026-12-23T20:29:07",
+        "confirmado_por": "Guilherme, cartão da thread Implementar o módulo do backoffice, 2026-12-23 20:28 UTC (Aprovar a r09)"
+      }
+    },
+    {
+      "rodada": "2026-12-24-r10",
+      "gerada_em": "2026-12-24T00:21:28",
+      "itens": 190,
+      "registrada_em": "2026-12-24T00:23:55",
+      "revisor": "Guilherme",
+      "aprovados": 1,
+      "rejeitados": 0,
+      "pendentes": 0,
+      "propagado": {
+        "em": "2026-12-24T00:23:55",
+        "confirmado_por": "Guilherme, thread \"Implementar o módulo do backoffice\", 2026-12-24 00:23 UTC"
+      }
+    },
+    {
+      "rodada": "2026-12-24-r11",
+      "gerada_em": "2026-12-24T01:22:20",
+      "itens": 190,
+      "registrada_em": "2026-12-24T01:35:31",
+      "revisor": "Guilherme",
+      "aprovados": 3,
+      "rejeitados": 0,
+      "pendentes": 0,
+      "propagado": {
+        "em": "2026-12-24T01:35:31",
+        "confirmado_por": "Guilherme, cartão da r11 na thread do backoffice, 2026-12-24 01:35 UTC"
+      }
     }
   ],
   "auditorias": [
@@ -3878,6 +4132,48 @@
       "percentual": 96.8,
       "bloqueios": 1,
       "arquivo": "2026-12-22-auditoria.html",
+      "aprovados": {
+        "MOD": 1,
+        "PQ": 13,
+        "RF": 62,
+        "CAP": 9,
+        "ART": 2,
+        "CT": 62,
+        "TELA": 9,
+        "FLUXO": 3,
+        "COMP": 16,
+        "ADR": 13
+      }
+    },
+    {
+      "data": "2026-12-23",
+      "gerado_em": "2026-12-23T20:29:52",
+      "total_rf": 62,
+      "prontos": 62,
+      "percentual": 100.0,
+      "bloqueios": 0,
+      "arquivo": "2026-12-23-auditoria.html",
+      "aprovados": {
+        "MOD": 1,
+        "PQ": 13,
+        "RF": 62,
+        "CAP": 9,
+        "ART": 2,
+        "CT": 62,
+        "TELA": 9,
+        "FLUXO": 3,
+        "COMP": 16,
+        "ADR": 13
+      }
+    },
+    {
+      "data": "2026-12-24",
+      "gerado_em": "2026-12-24T01:35:51",
+      "total_rf": 62,
+      "prontos": 62,
+      "percentual": 100.0,
+      "bloqueios": 0,
+      "arquivo": "2026-12-24-auditoria.html",
       "aprovados": {
         "MOD": 1,
         "PQ": 13,
