@@ -128,9 +128,9 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E20 | 2026-12-20 | `553ad3d64` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#384 |
 | E21 | 2026-12-23 | `8e6e2b2d5` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#384 |
 | E22 | 2026-12-23 | `51b781613` | Local (swift test, macOS) | passou | PR titsch-guilherme/my-family-pal#384 |
-| E23 | 2026-12-24 | `dbccb5e13` | Local (swift test, macOS) | passou | SEM-PR; Workouts 262; PR dos padrões de série no iPhone, em que o exercício adicionado na hora continua com os valores de sempre |
+| E23 | 2026-12-24 | `dbccb5e13` | Local (swift test, macOS) | passou | [PR 598](https://github.com/titsch-guilherme/my-family-pal/pull/598); Workouts 262; PR dos padrões de série no iPhone, em que o exercício adicionado na hora continua com os valores de sempre |
 | E24 | 2026-12-24 | `dccfbd3a4` | Local (JVM, Gradle) | passou | [PR 561](https://github.com/titsch-guilherme/my-family-pal/pull/561), com a mesma execução de treino desta branch; unit-jvm do 03 com 798 testes |
-| E25 | 2026-12-24 | `a9e18c865` | Local (Vitest) | passou | SEM-PR; workouts 327 |
+| E25 | 2026-12-24 | `a9e18c865` | Local (Vitest) | passou | [PR 598](https://github.com/titsch-guilherme/my-family-pal/pull/598); workouts 327 |
 
 ## 3. RNF verificados junto
 

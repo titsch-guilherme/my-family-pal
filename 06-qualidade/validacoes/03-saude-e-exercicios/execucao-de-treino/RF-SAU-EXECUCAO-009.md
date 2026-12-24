@@ -111,8 +111,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E18 | 2026-12-24 | `34cc4efac` | Local (Vitest) | passou | [PR 488](https://github.com/titsch-guilherme/my-family-pal/pull/488) (quem sai da execução logo depois de começar não é trazido de volta). Suítes: web-app módulo workouts 306, goals 116, ui-web 114; todas passaram |
 | E19 | 2026-12-24 | `b43eae8a9` | Local (Vitest) | passou | [PR 488](https://github.com/titsch-guilherme/my-family-pal/pull/488). Suítes: servico-saude command-side 251 e query-side 118; todas passaram |
 | E20 | 2026-12-24 | `dccfbd3a4` | Local (JVM, Gradle) | passou | [PR 561](https://github.com/titsch-guilherme/my-family-pal/pull/561), com a mesma execução de treino desta branch; unit-jvm do 03 com 798 testes |
-| E21 | 2026-12-24 | `dbccb5e13` | Local (swift test, macOS) | passou | SEM-PR; Workouts 262; validação nativa que a DEC-1153 deixou devida |
-| E22 | 2026-12-24 | `a9e18c865` | Local (Vitest) | passou | SEM-PR; workouts 327 |
+| E21 | 2026-12-24 | `dbccb5e13` | Local (swift test, macOS) | passou | [PR 598](https://github.com/titsch-guilherme/my-family-pal/pull/598); Workouts 262; validação nativa que a DEC-1153 deixou devida |
+| E22 | 2026-12-24 | `a9e18c865` | Local (Vitest) | passou | [PR 598](https://github.com/titsch-guilherme/my-family-pal/pull/598); workouts 327 |
 
 ## 3. RNF verificados junto
 
