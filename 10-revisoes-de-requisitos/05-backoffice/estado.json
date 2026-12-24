@@ -4335,6 +4335,12 @@
         "em": "2026-12-24T12:10:56",
         "confirmado_por": "Guilherme, thread \"Implementar busca e fichas do backoffice\" (\"R21 aprovado\"), 2026-12-24 12:10 UTC"
       }
+    },
+    {
+      "rodada": "2026-12-24-r22",
+      "gerada_em": "2026-12-24T12:22:15",
+      "itens": 194,
+      "registrada_em": null
     }
   ],
   "auditorias": [
