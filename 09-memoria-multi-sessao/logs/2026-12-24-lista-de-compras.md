@@ -8,5 +8,5 @@ status: ativo
 - Protótipos: tela nova `ListaDeCompras` (em revisão) e, no `Cardapio` aprovado, o ícone no topo e "Ver lista" depois de aprovar.
 - Perguntas com sugestão: ALI-P-42 a ALI-P-47 (PQ-1220 a PQ-1225). Faixa desta frente: 1220 a 1239 para DEC, DIV e PQ.
 - Rodada r22 do 02 aberta, aguardando o Guilherme.
-- Fica para depois da aprovação: contratos (consulta, comandos e evento da lista), ferramentas no catálogo do 04, textos no catálogo (7 textos novos), dados de exemplo, estados novos no fluxo 02 e specs.
+- Fica para depois da aprovação: contratos (consulta, comandos e evento da lista), ferramentas no catálogo do 04, textos no catálogo (7 textos novos), dados de exemplo, estados novos no fluxo 02 e specs. O PR fica em rascunho até a aprovação: sem as specs e com a tela `Cardapio` reaberta, a checagem de specs do ci-docs falha.
 - Pode pedir ADR: marcar sem conexão (`BL-ALI-COMPRAS-01`), se o Guilherme quiser já na primeira versão.

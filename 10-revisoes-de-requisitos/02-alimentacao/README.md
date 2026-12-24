@@ -3,7 +3,7 @@ id: REV-ALI
 status: ativo
 deriva_de: [01-requisitos-funcionais/02-alimentacao, 10-revisoes-de-requisitos/README.md]
 afeta: [01-requisitos-funcionais/02-alimentacao, 05-design, 03-arquitetura/01-sistema/02-decisoes-adr]
-atualizado: 2026-12-23
+atualizado: 2026-12-24
 ---
 
 # Revisões — 02-alimentacao (`02-alimentacao`)
@@ -16,35 +16,39 @@ Registro das auditorias de prontidão e das rodadas de revisão holística do m�
 
 <!-- gerado:inicio -->
 
-_Seção gerada por `revisao_requisitos.py` em 2026-12-23T23:39:06. Não edite à mão._
+_Seção gerada por `revisao_requisitos.py` em 2026-12-24T01:04:15. Não edite à mão._
 
-## Prontidão atual (2026-12-23)
+## Prontidão atual (2026-12-24)
 
-**73 de 79 RFs prontos para desenvolvimento (92.4%)**; 7 artefatos bloqueando.
+**60 de 86 RFs prontos para desenvolvimento (69.8%)**; 18 artefatos bloqueando.
 
 | Tipo | Total | Aprovados | Rejeitados na revisão |
 |---|---|---|---|
-| Requisito | 79 | 79 | 0 |
-| Pergunta em aberto | 41 | 40 | 0 |
+| Requisito | 86 | 79 | 0 |
+| Pergunta em aberto | 47 | 40 | 0 |
 | ADR | 16 | 14 | 0 |
-| Componente | 30 | 30 | 0 |
-| Tela | 7 | 7 | 0 |
+| Componente | 32 | 32 | 0 |
+| Tela | 8 | 6 | 0 |
 | Fluxo | 3 | 3 | 0 |
 
 Principais bloqueios:
 
-- RF-ALI-ALIMENTO-018: linha na matriz de rastreabilidade — ausente (1 RF)
-- RF-ALI-CARDAPIO-013: linha na matriz de rastreabilidade — ausente (1 RF)
-- RF-ALI-MACRO-013: linha na matriz de rastreabilidade — ausente (1 RF)
-- RF-ALI-RECEITA-010: linha na matriz de rastreabilidade — ausente (1 RF)
-- RF-ALI-RECEITA-011: linha na matriz de rastreabilidade — ausente (1 RF)
-- ADR-0078 — Ler a própria escrita pela versão do agregado, começando pela família — alterado depois da aprovação (1 RF)
-- Telas da capacidade catalogo-de-receitas (não desenhadas) — ausentes (1 RF)
+- Tela Cardapio — alterada depois da aprovação (16 RF)
+- Aprovação dos RFs da capacidade lista-de-compras — não aprovados (7 RF)
+- Aprovação dos casos de teste da capacidade lista-de-compras — não aprovados (7 RF)
+- Contratos CQRS no catálogo (`03-arquitetura/01-sistema/03-cqrs-e-eventos`) — pendente / lacuna (7 RF)
+- Tela ListaDeCompras — em revisão (7 RF)
+- ALI-P-42 — Os ingredientes entram na lista **sozinhos ao aprovar** o cardápio, ou só quando alguém to — a confirmar (1 RF)
+- ALI-P-43 — O **dependente com conta** pode mexer na lista (adicionar, marcar, remover, limpar)? — a confirmar (1 RF)
+- ALI-P-44 — Na primeira versão, dá para **marcar itens sem conexão**? — a confirmar (1 RF)
+- ALI-P-45 — Os **alimentos do dia a dia** de cada membro (`RN-ALI-MACRO-017`) também entram na lista? — a confirmar (1 RF)
+- ALI-P-46 — Os **comprados** somem sozinhos depois de um tempo? — a confirmar (1 RF)
 
 ## Auditorias
 
 | Data | RFs prontos | % | Bloqueios | Relatório |
 |---|---|---|---|---|
+| 2026-12-24 | 60 / 86 | 69.8% | 18 | [2026-12-24-auditoria.html](auditorias/2026-12-24-auditoria.html) |
 | 2026-12-22 | 73 / 79 | 92.4% | 7 | [2026-12-22-auditoria.html](auditorias/2026-12-22-auditoria.html) |
 | 2026-12-19 | 71 / 77 | 92.2% | 7 | [2026-12-19-auditoria.html](auditorias/2026-12-19-auditoria.html) |
 | 2026-12-18 | 71 / 71 | 100.0% | 0 | [2026-12-18-auditoria.html](auditorias/2026-12-18-auditoria.html) |
@@ -55,6 +59,7 @@ Principais bloqueios:
 
 | Rodada | Gerada | Registrada | Revisor | Aprovados | Rejeitados | Pendentes |
 |---|---|---|---|---|---|---|
+| [2026-12-24-r22](revisoes/2026-12-24-r22/) | 2026-12-24 | — | — | — | — | — |
 | [2026-12-22-r20](revisoes/2026-12-22-r20/) | 2026-12-22 | 2026-12-22 | Guilherme | 13 | 0 | 0 |
 | [2026-12-19-r19](revisoes/2026-12-19-r19/) | 2026-12-19 | 2026-12-19 | Guilherme | 22 | 0 | 0 |
 | [2026-12-19-r19](revisoes/2026-12-19-r19/) | 2026-12-19 | 2026-12-19 | Guilherme | 22 | 0 | 0 |
