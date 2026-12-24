@@ -1,40 +1,30 @@
 {
   "modulo": "04-assistente-ia",
-  "sha": "ced9cd810",
-  "data": "2026-12-24T12:13:20",
-  "pronto": false,
-  "bloqueios": 6,
+  "sha": "0923b89d0",
+  "data": "2026-12-24T12:38:00",
+  "pronto": true,
+  "bloqueios": 0,
   "secoes": [
     {
       "chave": "requisitos",
       "titulo": "Requisitos aprovados e sem mudança depois",
-      "bloqueios": [
-        "35 RF(s) não prontos: RF-IA-TREINO-001, RF-IA-TREINO-002, RF-IA-TREINO-003, RF-IA-TREINO-004, RF-IA-TREINO-005, RF-IA-TREINO-006, RF-IA-TREINO-007, RF-IA-TREINO-008…",
-        "3 item(ns) aprovados e alterados depois (nova rodada, ou `recarimbar` se a correção foi mecânica): RF-IA-CONVERSA-015, ART-DADOS-EXEMPLO, assistente-ia/Assistente"
-      ],
+      "bloqueios": [],
       "avisos": [],
-      "resumo": "25 de 60 RFs prontos"
+      "resumo": "60 de 60 RFs prontos"
     },
     {
       "chave": "prototipo",
       "titulo": "Protótipos: auditoria do gabarito (controles nativos, tamanho zero, vazamento, classes, estados)",
-      "bloqueios": [
-        "a auditoria do protótipo é anterior ao protótipo atual de: Assistente (rode de novo)"
-      ],
+      "bloqueios": [],
       "avisos": [],
-      "resumo": "468 renderizações em 4 telas"
+      "resumo": "476 renderizações em 4 telas"
     },
     {
       "chave": "consistencia",
       "titulo": "Protótipos: consistência entre tamanhos, estados e telas da capacidade",
-      "bloqueios": [
-        "a consistência dos protótipos é anterior ao protótipo atual de: Assistente (rode de novo)"
-      ],
-      "avisos": [
-        "HistoricoConversas [parcial] `mfp-tab-bar` \"Navegação principal\": saiu em HistoricoConversas: apagada@compact, apagar-tudo@compact, apagar@compact, comMcp@compact, lista@compact, vazia@compact (+1); continua como era em Assistente: acoes-do-dia@compact, ajustar@compact, avaliada@compact, cancelada@compact, cardapio-avisos@compact, cardapio-recusado@compact (+72)",
-        "HistoricoConversas [tamanho] mudou só em compact (7 estado(s): lista, apagar, apagada, apagar-tudo, vazia, comMcp…); medium, expanded, large iguais à base"
-      ],
-      "resumo": "468 células em 4 telas"
+      "bloqueios": [],
+      "avisos": [],
+      "resumo": "476 células em 4 telas"
     },
     {
       "chave": "textos",
@@ -53,9 +43,7 @@
     {
       "chave": "matriz",
       "titulo": "Matriz cenário → estado → item do roteiro",
-      "bloqueios": [
-        "2 estado(s) de protótipo sem item no roteiro nem em `estados_sem_captura`, ex.: Assistente `foto-embalagem-web`, Assistente `microfone-negado-web`"
-      ],
+      "bloqueios": [],
       "avisos": [
         "RF-IA-MCP-001: cita regras ou requisitos de BKO (telas: ConexaoMcp); se a tela só fecha com esse módulo, registre um adiamento",
         "RF-IA-TREINO-003: cita regras ou requisitos de SAU (telas: Assistente); se a tela só fecha com esse módulo, registre um adiamento",
@@ -76,9 +64,7 @@
     {
       "chave": "specs",
       "titulo": "Specs geradas e verificadas",
-      "bloqueios": [
-        "`especificacao.py verificar` acusa erro: 1-especificacoes/04-assistente-ia/conversacao/RF-IA-CONVERSA-013/web-app.md: `implementada` mas o RF não está pronto para implementar ERRO: 11-especificacoes/04-assistente-ia/conversacao/RF-IA-CONVERSA-018/web-app.md: `implementada` mas o RF não está pronto para implementar 29 erro(s), 106 aviso(s)."
-      ],
+      "bloqueios": [],
       "avisos": [],
       "resumo": ""
     },
