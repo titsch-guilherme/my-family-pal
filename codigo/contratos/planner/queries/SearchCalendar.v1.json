@@ -1,0 +1,284 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/planner/queries/SearchCalendar.v1.json",
+  "title": "SearchCalendar",
+  "description": "Busca no título, no local e nas notas, de 12 meses para trás a 12 para a frente. Evento \"Só ocupado\" não aparece.",
+  "x-contract": {
+    "id": "QRY-SearchCalendar",
+    "service": "planner",
+    "route": "GET /api/planner/v1/queries/SearchCalendar",
+    "authorization": "qualquer membro da família; dependent com conta (os próprios e os da família toda)",
+    "requirements": [
+      "RF-TAR-CALENDARIO-005"
+    ]
+  },
+  "x-assistant": {
+    "exposed": true,
+    "tool": "list_calendar_events",
+    "confirmation": "none",
+    "description": "Busca no título, no local e nas notas, de 12 meses para trás a 12 para a frente. Evento \"Só ocupado\" não aparece."
+  },
+  "type": "object",
+  "properties": {
+    "params": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "familyId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Identificador opaco (ULID)."
+        },
+        "text": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100,
+          "description": "Texto da busca, a partir de 2 caracteres, sem diferenciar maiúsculas nem acentos."
+        },
+        "today": {
+          "type": "string",
+          "format": "date",
+          "description": "Data de hoje no aparelho (AAAA-MM-DD). O serviço aceita até um dia de diferença da data em UTC (ADR-0087)."
+        },
+        "nextToken": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000,
+          "description": "Continuação da página, opaca."
+        },
+        "versions": {
+          "type": "string",
+          "maxLength": 4000,
+          "pattern": "^[a-z]+/[^/:,]+:[1-9][0-9]{0,9}(,[a-z]+/[^/:,]+:[1-9][0-9]{0,9}){0,49}$",
+          "description": "Pares `<tipo>/<id>:<versão>` separados por vírgula, como vieram em `versions` de commands aceitos (ADR-0078). A query espera só os tipos de documento que lê; enquanto algum estiver atrás na projeção, responde 409 `projection-behind` com `Retry-After`."
+        }
+      },
+      "required": [
+        "familyId",
+        "text",
+        "today"
+      ],
+      "description": "Parâmetros da query string."
+    },
+    "result": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "entries": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "event",
+                  "external",
+                  "chore"
+                ],
+                "description": "Evento da família, evento de agenda conectada ou tarefa doméstica com data (camada)."
+              },
+              "eventId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64,
+                "description": "Evento, ou `seriesId` quando `kind` é `chore`."
+              },
+              "occurrenceDate": {
+                "oneOf": [
+                  {
+                    "type": "string",
+                    "format": "date"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Data original da ocorrência, em item que se repete."
+              },
+              "occurrenceKey": {
+                "oneOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Só em `chore`."
+              },
+              "title": {
+                "oneOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 500
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "`null` em agenda \"Só ocupado\": o app mostra \"Ocupado\"."
+              },
+              "when": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "allDay": {
+                        "const": false
+                      },
+                      "start": {
+                        "type": "string",
+                        "format": "date-time",
+                        "description": "Instante em UTC."
+                      },
+                      "end": {
+                        "oneOf": [
+                          {
+                            "type": "string",
+                            "format": "date-time"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ],
+                        "description": "Instante em UTC."
+                      }
+                    },
+                    "required": [
+                      "allDay",
+                      "start",
+                      "end"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "allDay": {
+                        "const": true
+                      },
+                      "startDate": {
+                        "type": "string",
+                        "format": "date",
+                        "description": "Data (AAAA-MM-DD), sem hora nem fuso (DEC-1244)."
+                      },
+                      "endDate": {
+                        "type": "string",
+                        "format": "date",
+                        "description": "Data (AAAA-MM-DD), sem hora nem fuso (DEC-1244)."
+                      }
+                    },
+                    "required": [
+                      "allDay",
+                      "startDate",
+                      "endDate"
+                    ]
+                  }
+                ]
+              },
+              "memberIds": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64,
+                  "description": "Membro da família (ULID)."
+                },
+                "minItems": 0,
+                "maxItems": 20,
+                "uniqueItems": true,
+                "description": "Participantes; vazia é a família toda (RN-TAR-CALENDARIO-006)."
+              },
+              "location": {
+                "oneOf": [
+                  {
+                    "type": "string",
+                    "maxLength": 500
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "recurring": {
+                "type": "boolean"
+              },
+              "calendarId": {
+                "oneOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Agenda conectada de onde veio."
+              },
+              "state": {
+                "oneOf": [
+                  {
+                    "type": "string",
+                    "enum": [
+                      "todo",
+                      "pending",
+                      "done",
+                      "skipped",
+                      "notDone",
+                      "blank"
+                    ]
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Só em `chore`."
+              }
+            },
+            "required": [
+              "kind",
+              "eventId",
+              "occurrenceDate",
+              "occurrenceKey",
+              "title",
+              "when",
+              "memberIds",
+              "location",
+              "recurring",
+              "calendarId",
+              "state"
+            ],
+            "description": "Uma linha do calendário."
+          },
+          "minItems": 0,
+          "maxItems": 50
+        },
+        "nextToken": {
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 2000
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Continuação da página, opaca."
+        }
+      },
+      "required": [
+        "entries",
+        "nextToken"
+      ]
+    }
+  }
+}

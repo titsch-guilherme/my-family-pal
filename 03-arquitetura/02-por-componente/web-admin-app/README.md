@@ -20,7 +20,7 @@ Backoffice da operação do produto (React, invariante). Ficha operacional: `04-
 
 ## Módulos e camadas
 
-Os módulos de domínio do backoffice são `operator-access` (sem rota própria: as telas de acesso ficam em `src/app`), `users-families`, `catalog` e `assistant-monitoring`; o catálogo canônico (capacidades de origem, serviço, rota) está em [`09-modulos-e-camadas`](../../01-sistema/09-modulos-e-camadas/README.md) (§2.2 e §5) e a decisão em [ADR-0032](../../01-sistema/02-decisoes-adr/0032-frontends-web-react-hexagonal-e-microfrontends.md). Não repetimos a tabela aqui.
+Os módulos de domínio do backoffice são `operator-access` (rota `operators`; as telas de entrada ficam em `src/app`), `users-families`, `catalog` e `assistant-monitoring`; o catálogo canônico (capacidades de origem, serviço, rota) está em [`09-modulos-e-camadas`](../../01-sistema/09-modulos-e-camadas/README.md) (§2.2 e §5) e a decisão em [ADR-0032](../../01-sistema/02-decisoes-adr/0032-frontends-web-react-hexagonal-e-microfrontends.md). Não repetimos a tabela aqui.
 
 ```
 codigo/apps/web-admin-app/
@@ -40,20 +40,21 @@ codigo/apps/web-admin-app/
 └── tests/                          Vitest (unidade, componentes, arquitetura)
 ```
 
-- **Composição:** `src/app/admin-modules.ts` é o único lugar que conhece todos os módulos. Cada módulo exporta um `FeatureModule` com montagem de rota explícita (`families`, `catalog`, `assistant-monitoring`), validado por `assertFeatureModule(..., { mounts })` — `MODULE_MOUNTS` de `@mfp/web-navigation` descreve só os módulos do web-app. As rotas vêm de `featureModuleRouteObjects`.
-- **Menu:** `NavItem.moduleId` é tipado com os ids do web-app; por isso os módulos do backoffice deixam `navItems` vazio e exportam uma entrada de menu própria (`navEntry`). Ver pergunta 3.
+- **Composição:** `src/app/admin-modules.ts` é o único lugar que conhece todos os módulos. Cada módulo exporta um `FeatureModule` com montagem de rota explícita (`families`, `catalog`, `assistant-monitoring`, `operators`), validado por `assertFeatureModule(..., { mounts })` — `MODULE_MOUNTS` de `@mfp/web-navigation` descreve só os módulos do web-app. As rotas vêm de `featureModuleRouteObjects`.
+- **Menu:** `NavItem.moduleId` é tipado com os ids do web-app; por isso os módulos do backoffice deixam `navItems` vazio e exportam uma entrada de menu própria (`navEntry`), que `admin-modules.ts` completa com o rótulo do catálogo de textos, o ícone e os papéis que veem a área. Ver pergunta 3.
 - **Regras de dependência** (verificadas por `pnpm --filter @mfp/web-admin-app lint`, teste Vitest sobre o código real): R1 módulo não importa outro módulo nem `src/app`; R2 `domain` não importa React, HTTP, adaptadores nem pacotes; R3 `application` só importa `domain`; R4 adaptador de saída não importa UI nem `di`; R5 `src/app` só importa módulos pelo `index.ts`. As mesmas regras do web-app (§3.3 do catálogo), com o layout `src/modules/<id>/`.
 - **Pacotes técnicos reutilizados:** `@mfp/web-runtime` (bootstrap/providers), `@mfp/web-networking`, `@mfp/web-auth`, `@mfp/web-config`, `@mfp/web-telemetry`, `@mfp/web-navigation`, `@mfp/ui` (tema e `styles.css`) e `@mfp/contracts`.
-- **Adaptadores fake (só no build local, ADR-0067):** no `pnpm dev`, a flag `dev.fakeAdapters` liga os fakes de `users-families`, e `catalog` e `assistant-monitoring` usam o fake até existirem os contratos administrativos. Os fakes moram em `*.local.ts(x)`; o `pnpm build` usa os gêmeos `*.release.ts(x)`: em dev e prod, `users-families` fica sem diretório e `catalog`/`assistant-monitoring` mostram o estado de erro (DEC-245).
+- **Adaptadores fake (só no build local, ADR-0067):** no `pnpm dev`, a flag `dev.fakeAdapters` liga os fakes de `users-families` e de `operator-access`, e `catalog` e `assistant-monitoring` usam o fake até existirem os contratos administrativos. Os fakes moram em `*.local.ts(x)`; o `pnpm build` usa os gêmeos `*.release.ts(x)`: em dev e prod, `users-families` fica sem diretório e `catalog`/`assistant-monitoring` mostram o estado de erro (DEC-245).
 
 ## Autenticação e autorização
 
 - **User Pool do backoffice** (separado do pool dos usuários finais, ADR-0015): login gerenciado em `auth.admin.my-family-pal.com`, MFA obrigatório, sem cadastro aberto. O app usa `@mfp/web-auth` com `auth.mode = "cognito"` apontando para o domínio e o app client do pool do backoffice; callback em `/auth/callback` e logout em `/` (host próprio, base `/`). Em local, `auth.mode = "dev"` (rejeitado em `prod` por `@mfp/web-config`).
 - **Métodos de entrada:** a tela de entrada pede o e-mail e o leva ao login gerenciado (`login_hint`); a passkey, o código do autenticador e as mensagens deles são do Cognito (ADR-0060).
 - Sessão só em memória, sem token handler: recarregar a página pede um novo login, que o Cognito conclui sem pedir a passkey enquanto a sessão dele durar (`DEC-1200`). As rotas do app ficam atrás de `RequireSession` (anônimo vai a `/auth/sign-in?returnTo=...`; `returnTo` só aceita caminhos internos).
-- **Quem entra e o que vê** (`operator-access`): `OperatorGate` pergunta à API de gestão quem é o operador (`AdminGetMyOperator`) antes de abrir o painel; sem conta ativa, mostra "Sem acesso ao backoffice". Os papéis vêm dessa resposta, não do token. O menu e as rotas por papel (RF-BKO-ACESSO-007) entram com a tela Operadores; a API já reautoriza em qualquer caso (`RN-BKO-ACESSO-007`).
-- **Prazos** (`RN-BKO-ACESSO-004`): o painel sai com 30 minutos sem uso, contados entre todas as abas, e no limite de 8 horas que a API informa. Sair numa aba encerra as outras.
-- Sessão curta (access 15 min, refresh 8 h); reautenticação para ações destrutivas (a implementar com as ações de bloqueio).
+- **Quem entra e o que vê** (`operator-access`): `OperatorGate` pergunta à API de gestão quem é o operador (`AdminGetMyOperator`) antes de abrir o painel; sem conta ativa, mostra "Sem acesso ao backoffice". Os papéis vêm dessa resposta, não do token. O menu mostra só as áreas dos papéis do operador, e `RequireRole` recusa a rota digitada à mão; a API reautoriza em qualquer caso (`RN-BKO-ACESSO-007`).
+- **Prazos** (`RN-BKO-ACESSO-004`): o painel sai com 30 minutos sem uso, contados entre todas as abas, e no limite de 8 horas que a API informa. Sair numa aba encerra as outras, e todas mostram quando foi por inatividade.
+- Sessão curta (access 15 min, refresh 8 h).
+- **Ações em dois passos** (DEC-181): a prévia (`dryRun`) devolve o `confirmationId` e diz se falta passkey recente. Quando falta, a ação confirmada fica no `sessionStorage` da aba durante o login gerenciado e só é executada na volta com `?confirmed=<confirmationId>`; ela é apagada ao ser lida e vence com a confirmação. O segundo passo usa o `confirmationId` como `Idempotency-Key`.
 
 ## Comunicação com o back-end
 

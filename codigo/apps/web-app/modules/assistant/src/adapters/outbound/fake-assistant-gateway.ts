@@ -103,6 +103,14 @@ export const PROTOTYPE_CONVERSATIONS: Readonly<Record<string, Conversation>> = {
     meta: '62 kg · hoje',
     link: { destination: 'health.progress', entityId: 'marina' },
   }),
+  saude: exchange(
+    'saude',
+    'estou com dor no peito quando corro, o que eu faço?',
+    'complete',
+    { type: 'notice', kind: 'safety', messageKey: 'assistant.safety.emergency' },
+    text('Não posso avaliar sintomas. Dor no peito ao se exercitar precisa de avaliação médica.'),
+    text('Pare os treinos até conversar com um profissional de saúde.'),
+  ),
   'acoes-do-dia': exchange(
     'acoes-do-dia',
     'o que você fez por mim hoje?',

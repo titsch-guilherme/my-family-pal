@@ -145,7 +145,7 @@ class DiaryViewModel @Inject constructor(private val diary: DiaryUseCases, useCa
             changed()
             val entryId = result.entryIds.firstOrNull()
             emit(
-                FoodsEffect.Undoable(FoodsNotice.PlannedLogged(plan.meal, plan.recipeName, plan.portion)) {
+                FoodsEffect.Undoable(FoodsNotice.PlannedLogged(plan.meal, plan.recipeName, plan.portion, plan.serving)) {
                     if (entryId != null) run({ diary.remove(day.context, entryId) }) { changed() }
                 },
             )

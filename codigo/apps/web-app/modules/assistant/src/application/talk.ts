@@ -1,5 +1,5 @@
-import type { AssistantGateway, AssistantRequest } from '../domain/assistant-gateway.ts';
-import { answerInProgress, asked, cut, cutId, decided, EMPTY_CONVERSATION, isAnswering, notSent, readAgain, received, type Conversation, type Decision, type Resolution } from '../domain/conversation.ts';
+import { ConversationGoneError, type AssistantGateway, type AssistantRequest } from '../domain/assistant-gateway.ts';
+import { answerInProgress, asked, cut, cutId, decided, EMPTY_CONVERSATION, gone, isAnswering, notSent, readAgain, received, type Conversation, type Decision, type Resolution } from '../domain/conversation.ts';
 
 export type AskRequest = Omit<AssistantRequest, 'conversationId'>;
 
@@ -51,6 +51,7 @@ export function createTalk(gateway: AssistantGateway, initial: Conversation = EM
       const { conversationId } = conversation;
       set(asked(conversation, request.clientMessageId, request.text));
       let answered = false;
+      let failure: unknown;
       try {
         for await (const event of gateway.send({ ...request, ...(conversationId ? { conversationId } : {}) }, { signal: mine.signal })) {
           if (stopping === mine && event.type === 'message.started') {
@@ -64,13 +65,17 @@ export function createTalk(gateway: AssistantGateway, initial: Conversation = EM
           answered = true;
           set(received(conversation, event));
         }
-      } catch {
+      } catch (error) {
+        failure = error;
         // Handled below: for the person, a refused request and a lost connection differ only by what had arrived.
       }
       if (live !== mine) return;
       live = undefined;
       // With no event at all, the request can be sent again: the service answers the same id only once.
-      if (!answered) set(notSent(conversation, request.clientMessageId));
+      if (!answered) {
+        const unsent = notSent(conversation, request.clientMessageId);
+        set(failure instanceof ConversationGoneError ? gone(unsent) : unsent);
+      }
       else if (isAnswering(conversation)) set(cut(conversation));
     },
 
@@ -97,9 +102,13 @@ export function createTalk(gateway: AssistantGateway, initial: Conversation = EM
     async reload() {
       const { conversationId } = conversation;
       if (!conversationId || live || conversation.deciding) return;
-      const stored = await gateway.conversation(conversationId);
+      const stored = await gateway.conversation(conversationId).catch((error: unknown) => {
+        if (error instanceof ConversationGoneError) return undefined;
+        throw error;
+      });
       // Something newer than what was read began meanwhile.
-      if (!live && !conversation.deciding && conversation.conversationId === conversationId) set(readAgain(conversation, stored));
+      if (live || conversation.deciding || conversation.conversationId !== conversationId) return;
+      set(stored ? readAgain(conversation, stored) : gone(conversation));
     },
 
     async resume(conversationId) {

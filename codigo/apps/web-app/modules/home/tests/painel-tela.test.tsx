@@ -446,6 +446,7 @@ describe('The Home while the context has no family (DIV-377)', () => {
     const reads = vi.fn(without);
     await renderHome({ gateway: { myContext: reads }, settled: false });
     await waitFor(() => expect(where()).toBe(routes.family.create()), { timeout: 9_000 });
-    expect(reads).toHaveBeenCalledTimes(4);
+    // The first read and one after each wait (400, 800, 1,600 and 3,200 ms).
+    expect(reads).toHaveBeenCalledTimes(5);
   }, 12_000);
 });
