@@ -15,7 +15,6 @@ status: ativo
 - **Linha do tempo, no serviço:** a identidade guarda os fatos dos três serviços e os logins numa tabela própria e soma as ações da equipe, lidas da trilha por um índice (DEC-1404 a DEC-1407, a revisar pelo responsável). Lista de compras e vídeo do exercício ficam fora, porque ainda não têm texto aprovado. PR separado do das telas, pelo tamanho (DEC-732).
 - **Falta:** o PR das telas do revelar, da linha do tempo e dos dados do membro, e as jornadas E2E.
 - **Revelar, linha do tempo e dados do membro, nas telas:** no PR seguinte ao das fichas. Leva também duas pendências da revisão do PR 630: a busca aproveita o motivo já dado para a família, e o dependente com conta mostra os responsáveis (DIV-1406). A troca do vídeo de um exercício fica fora da linha do tempo, porque ainda não tem texto aprovado.
-- **Falta:** o PR do revelar, da linha do tempo e dos dados do membro, e as jornadas E2E.
 - Faixa desta frente: 1400 a 1419 para DEC, DIV e PQ; rodadas r20 a r29.
 
 - 2026-12-24 12:10 UTC: r21 aprovada pelo Guilherme (3 itens: `FichaFamilia`, `FichaUsuario`, textos), registrada e propagada.
