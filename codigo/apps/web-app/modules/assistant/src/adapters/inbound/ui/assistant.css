@@ -15,6 +15,5 @@
 .ast-note { margin: 0; font: 400 13px/1.45 var(--mfp-font-sans); color: var(--mfp-text-secondary); }
 .ast-delete-all { align-self: flex-start; color: var(--mfp-danger-fg); }
 .ast-resolved { font: 500 13px/1.4 var(--mfp-font-sans); color: var(--mfp-text-secondary); }
-/* Internal screens without the TabBar (RF-APP-NAV-005): the snackbar sits 24 px from the bottom, beside the open drawer on the web. */
+/* Internal screens without the TabBar: the snackbar sits 24 px from the bottom, as `mfp-snackbar-host--no-tabbar` (DEC-1050). */
 body:has(.ast-list) .mfp-snackbar-host { bottom: var(--mfp-space-6); }
-@media (min-width: 1200px) { body:has(.ast-list) .mfp-snackbar-host { left: calc(var(--mfp-size-nav-drawer) + var(--mfp-space-6)); } }
