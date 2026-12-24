@@ -102,7 +102,7 @@ fun MfpSessionBar(
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Text(
                     title,
-                    style = MaterialTheme.typography.titleSmall.copy(fontSize = 15.sp, lineHeight = 19.5.sp, fontWeight = FontWeight.Bold),
+                    style = MaterialTheme.typography.titleMedium.copy(fontSize = 15.sp, lineHeight = 19.5.sp, fontWeight = FontWeight.Bold),
                     color = c.textPrimary,
                     maxLines = if (LocalDensity.current.fontScale > 1f) 2 else 1,
                     overflow = TextOverflow.Ellipsis,

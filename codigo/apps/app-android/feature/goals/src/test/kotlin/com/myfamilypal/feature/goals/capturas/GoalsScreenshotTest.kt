@@ -11,9 +11,12 @@ import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.test.junit4.createComposeRule
 import com.github.takahirom.roborazzi.ExperimentalRoborazziApi
 import com.github.takahirom.roborazzi.captureScreenRoboImage
+import com.myfamilypal.core.designsystem.components.LocalMfpAboveNavigation
 import com.myfamilypal.core.designsystem.components.MfpModule
 import com.myfamilypal.core.designsystem.components.MfpNavGlyphs
 import com.myfamilypal.core.designsystem.components.MfpNavigationSuite
+import com.myfamilypal.core.designsystem.components.MfpSessionBar
+import com.myfamilypal.core.designsystem.components.MfpSessionBarStyle
 import com.myfamilypal.core.designsystem.theme.MfpTheme
 import com.myfamilypal.core.navigation.LocalMfpNavigator
 import com.myfamilypal.core.navigation.MfpDestinationMember
@@ -81,6 +84,7 @@ class Caso(
     val tamanhos: List<Tamanho> = listOf(Tamanho.compact),
     val preparar: (FakeState) -> Unit = {},
     val viewer: String = "guilherme",
+    val cartao: (@Composable () -> Unit)? = null,
 ) {
     override fun toString() = rfs.joinToString("") { "[$it]" } + " " + id
 }
@@ -131,7 +135,7 @@ class GoalsScreenshotTest(private val v: Variante) {
         var foco: FocusManager? = null
         compose.setContent {
             foco = LocalFocusManager.current
-            CompositionLocalProvider(LocalMfpNavigator provides SemNavegacao) {
+            CompositionLocalProvider(LocalMfpNavigator provides SemNavegacao, LocalMfpAboveNavigation provides v.caso.cartao) {
                 MfpTheme(darkTheme = v.escuro) {
                     MfpNavigationSuite(destinations = destinos, selected = "saude", onSelect = {}, showTabBar = v.caso.abas) {
                         Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) { tela() }
@@ -194,6 +198,14 @@ class GoalsScreenshotTest(private val v: Variante) {
         /** Without the waist goal (criarValores, semObjetivo: the prototype creates and suggests it). */
         private val semCintura: (FakeState) -> Unit = { s -> s.goals.removeAll { it.id == "g-waist" } }
 
+        /**
+         * The workout in progress above the dock (RF-SAU-EXECUCAO-015), with the prototype's data: the card comes from
+         * `feature:workouts`, which this module does not see. Its texts are proved by RfSauExecucao015Test.
+         */
+        private fun cartao(time: String, style: MfpSessionBarStyle): @Composable () -> Unit = {
+            MfpSessionBar("Puxar 1", time, "Exercício 3 de 7", "Continuar", "Treino em andamento", onClick = {}, style = style)
+        }
+
         val casos = listOf(
             // ------------------------------------------------------------------ Objetivos
             Caso(listOf("RF-SAU-OBJETIVO-001"), "objetivos-lista", objetivos(), abas = true, tamanhos = todos),
@@ -234,6 +246,10 @@ class GoalsScreenshotTest(private val v: Variante) {
             // DEC-643: Marina sees Guilherme's goals; Theo, with an account of his own, sees only his.
             Caso(listOf("RF-SAU-OBJETIVO-001"), "objetivos-outro-adulto", objetivos("guilherme"), abas = true, viewer = "marina"),
             Caso(listOf("RF-SAU-OBJETIVO-007"), "objetivos-dependente-proprio", objetivos(), abas = true, viewer = "theo"),
+            Caso(listOf("RF-SAU-EXECUCAO-015"), "objetivos-treino-em-andamento", objetivos(), abas = true,
+                tamanhos = listOf(Tamanho.compact, Tamanho.expanded), cartao = cartao("12:04", MfpSessionBarStyle.Running)),
+            Caso(listOf("RF-SAU-EXECUCAO-015"), "objetivos-treino-descanso", objetivos(), abas = true,
+                cartao = cartao("Descanso 0:45", MfpSessionBarStyle.Rest)),
             // ------------------------------------------------------------------ Progresso
             Caso(listOf("RF-SAU-PROGRESSO-002", "RF-SAU-PROGRESSO-005"), "progresso-medidas", medidas, abas = true, tamanhos = todos),
             Caso(listOf("RF-SAU-OBJETIVO-003", "RF-SAU-PROGRESSO-002"), "progresso-objetivo", objetivo("g-weight")),

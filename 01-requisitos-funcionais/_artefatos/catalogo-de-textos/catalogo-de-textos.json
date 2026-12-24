@@ -23765,7 +23765,6 @@
       ],
       "destinos": [
         "android:workouts",
-        "ios:workouts",
         "web:workouts"
       ],
       "nota": "Rótulo acessível do cartão do treino em andamento (SessionBar, RF-SAU-EXECUCAO-015 C07); {time} em minutos ou o descanso."
@@ -23780,7 +23779,6 @@
       ],
       "destinos": [
         "android:workouts",
-        "ios:workouts",
         "web:workouts"
       ],
       "nota": "Rótulo acessível do cartão com o treino pausado (RF-SAU-EXECUCAO-015 C04 e C07)."
@@ -23790,7 +23788,6 @@
       "pt-BR": "Pausado",
       "destinos": [
         "android:workouts",
-        "ios:workouts",
         "web:workouts"
       ],
       "nota": "No lugar do tempo, no cartão do treino em andamento (RF-SAU-EXECUCAO-015 C04)."
@@ -23803,7 +23800,6 @@
       ],
       "destinos": [
         "android:workouts",
-        "ios:workouts",
         "web:workouts"
       ],
       "nota": "Dentro do rótulo acessível do cartão (RF-SAU-EXECUCAO-015 C03)."
@@ -23813,7 +23809,6 @@
       "pt-BR": "1 minuto",
       "destinos": [
         "android:workouts",
-        "ios:workouts",
         "web:workouts"
       ],
       "nota": "Dentro do rótulo acessível do cartão (RF-SAU-EXECUCAO-015 C07)."
@@ -23826,7 +23821,6 @@
       ],
       "destinos": [
         "android:workouts",
-        "ios:workouts",
         "web:workouts"
       ],
       "nota": "Dentro do rótulo acessível do cartão (RF-SAU-EXECUCAO-015 C07)."
