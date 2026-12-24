@@ -7,7 +7,7 @@ import { amountLabel, dateLabel, dayLabel, joined, mealLabel, measureLabel, numb
 import { approveWeeklyMenu, confirmDuplicateMeal, confirmDuplicateWeeklyMenu, confirmUpdateMenuMeal } from './menu.ts';
 import { confirmGenerateWeeklyMenu } from './menu-generation.ts';
 import { deleteMemberMacroTargets, setDietaryRestrictions } from './member-nutrition.ts';
-import { NOT_FOUND, findMember, invalid, isRefusal, targetOf, type Member, type Refusal } from './reads.ts';
+import { NOT_ALLOWED, NOT_FOUND, findMember, invalid, isRefusal, targetOf, type Member, type Refusal } from './reads.ts';
 import { archiveWorkoutPlan, chooseWorkoutPlan, copyWorkout, deleteCustomExercise, deleteWorkoutPlan, removeWorkoutFromPlan } from './workouts.ts';
 
 /** A card about one member of the family, who has to be in it now. */
@@ -40,6 +40,7 @@ const removeMember = memberCard((member, _args, context) => {
       irreversible: true,
     };
   }
+  if (context.member.role !== 'admin') return NOT_ALLOWED;
   return {
     ...about(member),
     title: 'assistant.confirm.title.removeMember',
@@ -83,7 +84,10 @@ const renameFamily = card(async (read, { name }) => {
 });
 
 /** Made right away when it is alone. In a list, the line says whose name changes. */
-const renameMember = memberCard((member, { displayName }) => {
+const renameMember = memberCard((member, { displayName }, context) => {
+  // The name of another adult is theirs, once they are in the family.
+  const isAllowed = member.kind === 'dependent' || member.memberId === context.member.memberId || (member.status === 'pending' && context.member.role === 'admin');
+  if (!isAllowed) return NOT_ALLOWED;
   const change = `${member.displayName} → ${String(displayName)}`;
   return { title: 'adult.editName', details: [['change', change]], note: change, target: { memberId: member.memberId, displayName: member.displayName } };
 });
@@ -121,7 +125,7 @@ const deleteProgressEntry = card(async (read, args, context) => {
   if (isRefusal(whose)) return whose;
   if (isRefusal(entry)) return entry;
   if (entry.isGoalInitial) return invalid('It is the starting value of a goal: it can be corrected, and only goes away with the goal.');
-  const { note, ...shown } = cardOfSomeone(whose, ['data', measureLabel(entry, locale)], ['effect', { text: 'progress.deleteBody', params: { value: amountLabel(entry.value, entry, locale) } }]);
+  const { note, ...shown } = cardOfSomeone(whose, ['data', measureLabel(entry, locale)], ['effect', { text: 'progress.deleteBody', params: { value: amountLabel(entry.value, entry, context) } }]);
   return { title: 'progress.deleteTitle', params: { date: dateLabel(entry.date, context) }, recorded: { params: { date: dayLabel(entry.date, context) } }, ...shown, note: joined(measureLabel(entry, locale), note) };
 });
 

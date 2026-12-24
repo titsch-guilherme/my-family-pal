@@ -6,6 +6,7 @@ data: 2026-12-08
 executado_por: Claude (Opus 5.5)
 pedido: pedido no chat do projeto, 2026-12-08 (sem prompt bruto em 98-prompt)
 atualizado: 2026-12-08
+resumo: "Etapas de aprovação do design (rascunho, em revisão, aprovado)"
 ---
 
 # Iteração 09 — Etapas de aprovação do design

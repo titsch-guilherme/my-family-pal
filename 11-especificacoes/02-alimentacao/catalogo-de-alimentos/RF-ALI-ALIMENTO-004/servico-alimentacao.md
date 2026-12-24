@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-ALI-ALIMENTO-004-servico-alimentacao
-status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: thread Implementar módulo de alimentação
 rf: RF-ALI-ALIMENTO-004
 componente: servico-alimentacao
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-alimentos/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [servico-alimentacao]
-base: 953f6247f7fc3f2a
-atualizado: 2026-12-13
+base: eaabd58abbfe9105
+atualizado: 2026-12-18
 ---
 
 # RF-ALI-ALIMENTO-004 · servico-alimentacao — Adicionar alimento do catálogo base ao catálogo da família
@@ -86,7 +86,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Já adicionado` | `99808c9aa627dd40` |
 | Cenário | `Porção inválida` | `e0da64935906f0ac` |
 | RN | `RN-ALI-ALIMENTO-003` | `2b266d82b74ae8ac` |
-| Contrato | `codigo/contratos/nutrition/commands/AddFoodToFamilyCatalog.v1.json` | `ac34e0a11b4b42c1` |
+| Contrato | `codigo/contratos/nutrition/commands/AddFoodToFamilyCatalog.v1.json` | `c0a34c6246897d96` |
 | Contrato | `codigo/contratos/nutrition/events/FoodCreated.v1.json` | `7b697268b624609c` |
 <!-- gerado:fim -->
 
@@ -102,3 +102,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 |---|---|---|
 | 2026-12-12 | criada | gerada a partir do RF aprovado |
 | 2026-12-13 | status a fazer → em implementação | thread Implementar módulo de alimentação |
+| 2026-12-18 | base alterada; status em implementação → a atualizar | Contrato `codigo/contratos/nutrition/commands/AddFoodToFamilyCatalog.v1.json` (ac34e0a1→c0a34c62) |

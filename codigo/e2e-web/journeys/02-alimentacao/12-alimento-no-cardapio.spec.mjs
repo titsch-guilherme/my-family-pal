@@ -10,7 +10,7 @@
 import { expect, openSignIn, signInWithPassword, test, tick } from '../../support/journey.mjs';
 
 const OWN = 'Café com leite';
-const BASE = 'Bananas, raw';
+const BASE = 'Bananas, cruas';
 const nav = (page) => page.getByRole('navigation', { name: 'Navegação principal' });
 const main = (page) => page.getByRole('main');
 const onTheMenu = (page) => page.getByRole('region', { name: 'No cardápio' });

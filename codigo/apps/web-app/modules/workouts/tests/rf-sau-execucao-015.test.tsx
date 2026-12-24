@@ -3,7 +3,7 @@
 import { parseRuntimeConfig } from '@mfp/web-config';
 import { createWebRuntime } from '@mfp/web-runtime';
 import { WebRuntimeProvider } from '@mfp/web-runtime/react';
-import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, cleanup, configure, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter, useLocation } from 'react-router';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { GUILHERME, MARINA, NOW, THEO } from '../src/adapters/outbound/fake-household.ts';
@@ -48,6 +48,10 @@ afterEach(() => {
   cleanup();
   vi.useRealTimers();
 });
+
+// The card counts once a second, which is also how long `waitFor` and `findBy…` wait by default: on a busy machine they
+// gave up first. Same time as the screen tests (harness.tsx).
+configure({ asyncUtilTimeout: 5_000 });
 
 describe('RF-SAU-EXECUCAO-015', () => {
   it('[RF-SAU-EXECUCAO-015] C01 Cartão Continuar', async () => {
