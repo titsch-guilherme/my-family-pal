@@ -1,6 +1,6 @@
 // CMD-AdminCreateFood, -UpdateFood and -DeleteFood (RF-BKO-API-005): the commands of the family's own foods, for the operators.
 
-import type { AuditChange } from '@mfp/admin-kit/core';
+import { sameValue, type AuditChange } from '@mfp/admin-kit/core';
 import type { FamilyFood, Macros, Measure } from '../domain/food.ts';
 import { usesFood, type Recipe } from '../domain/recipe.ts';
 import { mirrorOf, type Change, type Described, type ReadOf } from './admin-mirror.ts';
@@ -31,7 +31,7 @@ const inWords = (name: string, before: unknown, after: unknown) => {
 };
 
 const describeUpdate = (before: FamilyFood, after: FamilyFood, readOf: ReadOf): Described => {
-  const changed = FIELDS.map(([field, name, of]) => ({ field, name, before: of(before), after: of(after) })).filter((c) => JSON.stringify(c.before) !== JSON.stringify(c.after));
+  const changed = FIELDS.map(([field, name, of]) => ({ field, name, before: of(before), after: of(after) })).filter((c) => !sameValue(c.before, c.after));
   const recipes = readOf<Recipe>('recipe').filter((recipe) => usesFood(recipe, before.foodId)).length;
   const words = [...(before.name === after.name ? [] : [`nome para "${after.name}"`]), ...changed.map((c) => inWords(c.name, c.before, c.after))];
   return {

@@ -8,6 +8,8 @@ import type { Reveals } from '../reveal.ts';
 /** Header (JSON) with the claims of the access token in local runs and tests. */
 export const DEV_CLAIMS_HEADER = 'x-dev-operator-claims';
 export const LOCAL_WEB_CLIENT = 'local-web-admin-app';
+/** Client of the local `mcp-backoffice`. */
+export const LOCAL_MCP_CLIENT = 'local-mcp';
 
 export const headerClaims: ClaimsSource = (request) => {
   const raw = request.headers[DEV_CLAIMS_HEADER];
@@ -20,8 +22,8 @@ export const headerClaims: ClaimsSource = (request) => {
 };
 
 /** Value of the header for an operator who signed in at `signedInAt`. */
-export const devClaims = (operatorId: string, signedInAt: Date): string =>
-  JSON.stringify({ sub: operatorId, client_id: LOCAL_WEB_CLIENT, token_use: 'access', auth_time: String(Math.floor(signedInAt.getTime() / 1000)) });
+export const devClaims = (operatorId: string, signedInAt: Date, clientId = LOCAL_WEB_CLIENT): string =>
+  JSON.stringify({ sub: operatorId, client_id: clientId, token_use: 'access', auth_time: String(Math.floor(signedInAt.getTime() / 1000)) });
 
 const operator = (operatorId: string, name: string, roles: Operator['roles']): Operator => ({
   operatorId,

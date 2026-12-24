@@ -18,6 +18,9 @@ export const PT_BR = {
     nutrition: 'Alimentação',
     diary: 'Diário',
   },
+  shell: {
+    loadingModule: (module: string) => `Carregando ${module}…`,
+  },
   foods: {
     skeletonBody: 'Catálogo de alimentos e macros por membro. (esqueleto)',
     empty: 'Nenhum alimento cadastrado',
@@ -103,6 +106,9 @@ export const PT_BR = {
   },
   navigation: {
     nutritionSections: 'Seções de alimentação',
+  },
+  data: {
+    offlineAction: 'Sem conexão. Tente quando estiver online',
   },
   nutrition: {
     breakfast: 'Café da manhã',
@@ -420,6 +426,9 @@ export const EN_US: Texts = {
     nutrition: 'Nutrition',
     diary: 'Diary',
   },
+  shell: {
+    loadingModule: (module: string) => `Loading ${module}…`,
+  },
   foods: {
     skeletonBody: 'Food catalog and macros per member. (skeleton)',
     empty: 'No foods yet',
@@ -505,6 +514,9 @@ export const EN_US: Texts = {
   },
   navigation: {
     nutritionSections: 'Food sections',
+  },
+  data: {
+    offlineAction: "Offline. Try again when you're online",
   },
   nutrition: {
     breakfast: 'Breakfast',

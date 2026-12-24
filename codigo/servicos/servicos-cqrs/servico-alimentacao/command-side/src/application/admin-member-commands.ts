@@ -2,7 +2,7 @@
 // operators. It is health data, so each step needs an open reveal of that member (RN-BKO-VISAO-005), and neither the effect
 // nor the trail says a value.
 
-import { whileRevealed, type Reveals } from '@mfp/admin-kit/core';
+import { sameValue, whileRevealed, type Reveals } from '@mfp/admin-kit/core';
 import type { MemberRestrictions, MemberTargets, Targets } from '../domain/member-data.ts';
 import { mirrorOf, type Change, type Described } from './admin-mirror.ts';
 import { memberCommands, type MemberRef, type SetDietaryRestrictionsBody, type SetMemberMacroTargetsBody } from './member-commands.ts';
@@ -37,7 +37,7 @@ const RESTRICTIONS: ReadonlyArray<Field<MemberRestrictions>> = [
 const describeFields =
   <T>(subject: string, fields: ReadonlyArray<Field<T>>) =>
   ({ before, after }: Change<T>): Described => {
-    const changed = fields.filter(([, , of]) => JSON.stringify(of(before)) !== JSON.stringify(of(after)));
+    const changed = fields.filter(([, , of]) => !sameValue(of(before), of(after)));
     return {
       effect: changed.length === 0 ? `${subject} do membro: os valores ficam como estão.` : `${subject} do membro, mudam: ${changed.map(([, name]) => name).join('; ')}. A família vê o autor "Equipe My Family Pal".`,
       changes: changed.map(([field]) => ({ field })),

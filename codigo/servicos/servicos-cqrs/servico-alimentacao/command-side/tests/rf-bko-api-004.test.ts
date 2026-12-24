@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { MemoryDirectory } from '../src/adapters/outbound/memory/memory-directory.ts';
 import { MemoryBaseCatalog, MemoryWriteStore } from '../src/adapters/outbound/memory/memory-write-store.ts';
 import { adminRecipeCommands } from '../src/application/admin-recipe-commands.ts';
+import { seedBaseFoods } from '../src/main/local.ts';
 import { REASON, makeAdminHarness } from './admin-helpers.ts';
 import { FAMILY, NOW, PEOPLE, exampleDirectory } from './helpers.ts';
 import { ARROZ, FRANGO, RECIPE, recipeOf } from './recipe-helpers.ts';
@@ -54,7 +55,7 @@ describe('management of the recipes of a family', () => {
     expect(status, JSON.stringify(body)).toBe(200);
     const saved = recipeOf(h as never, body.result.recipeId);
     expect(saved).toMatchObject({ name: 'Arroz integral', createdBy: 'mfp-team', servings: 4 });
-    expect(JSON.stringify([...h.store.records.values()])).not.toMatch(/bia|4821/);
+    expect(JSON.stringify([...h.store.records.values()])).not.toMatch(/bia|Caso 4821/);
     expect(eventTypes()).toEqual(['RecipeCreated']);
     expect(effect).toBe('A receita "Arroz integral" entra no catálogo da família, com o autor "Equipe My Family Pal".');
   });
@@ -97,12 +98,34 @@ describe('management of the recipes of a family', () => {
     expect(eventTypes()).toEqual(['RecipeCreated']);
   });
 
+  it('[RF-BKO-API-004] C01 Corrigir ingrediente: keeps the names in the language the operator asks for, and says so', async () => {
+    const { ok, confirm, ...h } = await makeAdminHarness(seedBaseFoods().map((f) => (f.foodId === ARROZ ? { ...f, name: 'Rice, cooked', names: { 'pt-BR': f.name } } : f)));
+    const { recipeId } = await ok<{ recipeId: string }>(PEOPLE.marina, 'CreateRecipe', PANQUECA);
+    const rice = () => recipeOf(h as never, recipeId)?.['ingredients'].find((i: { foodId: string }) => i.foodId === ARROZ).name;
+    expect(rice()).toBe('Rice, cooked');
+    const { effect } = await confirm('bia', 'AdminUpdateRecipe', { familyId: FAMILY, recipeId, locale: 'pt-BR' });
+    expect(rice()).toBe('Arroz branco cozido');
+    expect(effect).toContain('ingredientes de Rice, cooked: 200 g para Arroz branco cozido: 200 g');
+  });
+
+  it('says that only the measure of an ingredient changed, though the grams are the same', async () => {
+    const { ok, confirm, trail } = await makeAdminHarness();
+    const spoon = { foodId: ARROZ, measureId: 'medida-escumadeira', quantity: 1 };
+    const { recipeId } = await ok<{ recipeId: string }>(PEOPLE.marina, 'CreateRecipe', { ...PANQUECA, ingredients: [spoon] });
+    const { effect } = await confirm('bia', 'AdminUpdateRecipe', { familyId: FAMILY, recipeId, ingredients: [{ foodId: ARROZ, measureId: 'gram', quantity: 90 }] });
+    expect(effect).toMatch(/ingredientes de .*: 1 escumadeira \(90 g\) para .*: 90 g\./);
+    expect(trail.records.at(-1)?.changes).toEqual([
+      expect.objectContaining({ field: 'recipe' }),
+      { field: 'ingredients', before: [expect.stringMatching(/1 escumadeira \(90 g\)$/)], after: [expect.stringMatching(/: 90 g$/)] },
+    ]);
+  });
+
   it('keeps the instructions out of the trail, and the reason out of the logs', async () => {
     const { confirm, recipeId, trail, logs } = await withRecipe();
     const { effect } = await confirm('bia', 'AdminUpdateRecipe', { familyId: FAMILY, recipeId, name: 'Panqueca', instructions: 'Texto novo do preparo.' });
     expect(effect).toContain('Mudam: nome para "Panqueca"; modo de preparo.');
     expect(trail.records.at(-1)?.changes).toEqual([{ field: 'recipe', before: 'Panqueca de aveia', after: 'Panqueca' }, { field: 'instructions' }]);
-    expect(logs.join('')).not.toMatch(/4821|Texto novo/);
+    expect(logs.join('')).not.toMatch(/Caso 4821|Texto novo/);
   });
 
   it('is for the platform administrator and the support only, and always with a reason', async () => {

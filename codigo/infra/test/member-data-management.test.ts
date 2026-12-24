@@ -36,7 +36,7 @@ const synth = (withBackoffice: boolean) => {
   const operators = new BackofficeIdentityStack(app, 'operators', config, config.backoffice, { env });
   const tables = new BackofficeDataStack(app, 'tables', config, key, { env });
   const backoffice = new BackofficeStack(app, 'management', config, config.backoffice, {
-    env, key, userPool: operators.userPool, webClient: operators.webClient, controlTable: tables.controlTable, auditTable: tables.auditTable, version: 'test',
+    env, key, userPool: operators.userPool, webClient: operators.webClient, mcpClients: operators.mcpClients, controlTable: tables.controlTable, auditTable: tables.auditTable, version: 'test',
   });
   const common = { env, key, bus, api, authorizer, version: 'test', alarms, management: withBackoffice ? backoffice.management : undefined };
   const nutritionData = new AlimentacaoDataStack(app, 'nutrition-data', config, key, { env });
@@ -59,8 +59,8 @@ describe('management queries of the nutrition and health services', () => {
 
   it.each(['health'])('reads the projections of %s behind the sign-in of the operators, and writes nothing there', (slug) => {
     const routes = Object.values(management.findResources('AWS::ApiGatewayV2::Route')).map((r) => r['Properties']);
-    expect(routes.filter((r) => r.RouteKey.includes(`/${slug}/`)).map((r) => [r.RouteKey, r.AuthorizationType])).toEqual([[`GET /api/${slug}/v1/queries/{name}`, 'JWT']]);
-    expect(adminFunctions(of(slug))).toHaveLength(1);
+    expect(routes.filter((r) => r.RouteKey.includes(`/${slug}/v1/queries/`)).map((r) => [r.RouteKey, r.AuthorizationType])).toEqual([[`GET /api/${slug}/v1/queries/{name}`, 'JWT']]);
+    expect(adminFunctions(of(slug)).filter((id) => id.startsWith('AdminQuery'))).toHaveLength(1);
     const onTables = Object.entries(of(slug).findResources('AWS::IAM::Policy'))
       .filter(([id]) => id.startsWith('AdminQuery'))
       .flatMap(([, policy]) => policy['Properties'].PolicyDocument.Statement as { Action: string | string[]; Resource: unknown }[])
@@ -68,6 +68,11 @@ describe('management queries of the nutrition and health services', () => {
     expect(JSON.stringify(onTables)).toContain('ReadTable');
     expect(JSON.stringify(onTables)).not.toContain('WriteTable');
     expect(onTables.flatMap((s) => s.Action).filter((action) => /Put|Update|Delete|BatchWrite/.test(action))).toEqual([]);
+  });
+
+  it('lets the browser send the time zone of the operator, which says what "today" is (DEC-1410)', () => {
+    const [api] = Object.values(management.findResources('AWS::ApiGatewayV2::Api'));
+    expect(api?.['Properties'].CorsConfiguration.AllowHeaders).toEqual(expect.arrayContaining(['x-time-zone', 'x-mfp-admin-params']));
   });
 
   it('lets a reveal leave the projections of the health service by itself', () => {

@@ -111,6 +111,7 @@ export class AlimentacaoStack extends Stack {
     // Routes (ADR-0018 paths), all behind the JWT authorizer.
     serviceRoutes({ api: props.api, authorizer: props.authorizer, slug: SLUG, command, query });
     // The data of a family, for the operators (RF-BKO-API-004, ADR-0061).
+    // The same queries answer what a member has in this module (RF-BKO-VISAO-004).
     if (props.management) managementFunctions(this, fn, props.management, { service: SERVICE, slug: SLUG, writeTable: props.writeTable, readTable: props.readTable, pseudonym });
   }
 }
