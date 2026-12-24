@@ -1693,8 +1693,8 @@ a.mfp-widget:hover, button.mfp-widget:hover { background-image: linear-gradient(
 }
 @keyframes mfp-skeleton-shine { from { background-position: 150% 0; } to { background-position: -50% 0; } }
 
-/* ---------------------------------------------------------------- Tarefas e calendário (módulo 08) — 2-em-revisao
-   TaskItem, EventItem e MonthGrid estão em componentes/2-em-revisao/ (não implementar antes de aprovados).
+/* ---------------------------------------------------------------- Tarefas e calendário (módulo 08)
+   TaskItem, EventItem e MonthGrid estão em componentes/3-aprovado/ (aprovados em 2026-12-24, r04).
    Requisitos: 01-requisitos-funcionais/08-tarefas-e-calendario. Cores só por papéis: feito em abeto (action-primary),
    estrelas em rosé (accent), tom do membro pelos avatares. Pendência e dia em branco nunca usam danger
    (RN-TAR-CHORE-006, RN-TAR-HABITO-002). */

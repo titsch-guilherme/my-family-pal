@@ -38,7 +38,7 @@ O front matter do `README.md` de cada tela lista os componentes usados (`compone
 | Alimentação (cardápio, diário, receitas, alimentos) | [`alimentacao.md`](alimentacao.md) | 7 telas, em `1-rascunho` (2026-12-12) |
 | Backoffice v1 (painel da equipe, `web-admin-app`) | [`backoffice.md`](backoffice.md) | 9 telas, aprovadas na r02 do 05 (2026-12-13) |
 | Início (módulo 07) | [`inicio.md`](inicio.md) | 1 tela (Inicio), desenhada em 2026-12-14 (`DEC-310`) |
-| Tarefas e calendário (módulo 08) | [`tarefas-e-calendario.md`](tarefas-e-calendario.md) | 11 telas, em `2-em-revisao` (2026-12-24) |
+| Tarefas e calendário (módulo 08) | [`tarefas-e-calendario.md`](tarefas-e-calendario.md) | 11 telas, aprovadas em 2026-12-24 (r04) |
 
 ## Como abrir
 

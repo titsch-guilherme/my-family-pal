@@ -96,9 +96,9 @@ A etapa de cada componente é a pasta do link (`2-em-revisao/…`, `3-aprovado/�
 
 | Componente | Classes principais | Origem | Situação |
 |---|---|---|---|
-| [TaskItem](2-em-revisao/TaskItem/README.md) | `mfp-task-item` + `--tone-1..4`, `--done`, `--skipped`; `__check`, `__circle`, `__icon`, `__text`, `__title`, `__meta`, `__stars`, `__trailing` | quadro de tarefas (módulo 08) | em revisão |
-| [EventItem](2-em-revisao/EventItem/README.md) | `mfp-event-item` + `--tone-1..4`, `--all-day`, `--past`, `--busy`, `--layer`, `--stacked`, `--chip`; `__time`, `__content`, `__title`, `__meta`, `__who` | calendário da família (módulo 08) | em revisão |
-| [MonthGrid](2-em-revisao/MonthGrid/README.md) | `mfp-month-grid` + `--habit`; `__weekdays`, `__week`, `__day` (`--outside`, `--done`, `--skipped`, `--off`), `__number`, `__dots`, `__dot`, `__events`, `__more` | calendário e histórico de hábito (módulo 08) | em revisão |
+| [TaskItem](3-aprovado/TaskItem/README.md) | `mfp-task-item` + `--tone-1..4`, `--done`, `--skipped`; `__check`, `__circle`, `__icon`, `__text`, `__title`, `__meta`, `__stars`, `__trailing` | quadro de tarefas (módulo 08) | aprovado (r04 do módulo 08) |
+| [EventItem](3-aprovado/EventItem/README.md) | `mfp-event-item` + `--tone-1..4`, `--all-day`, `--past`, `--busy`, `--layer`, `--stacked`, `--chip`; `__time`, `__content`, `__title`, `__meta`, `__who` | calendário da família (módulo 08) | aprovado (r04 do módulo 08) |
+| [MonthGrid](3-aprovado/MonthGrid/README.md) | `mfp-month-grid` + `--habit`; `__weekdays`, `__week`, `__day` (`--outside`, `--done`, `--skipped`, `--off`), `__number`, `__dots`, `__dot`, `__events`, `__more` | calendário e histórico de hábito (módulo 08) | aprovado (r04 do módulo 08) |
 
 ### Backoffice
 

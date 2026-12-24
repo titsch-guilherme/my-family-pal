@@ -1265,6 +1265,11 @@ def etapa(tela: str) -> str:
     return next((e for e in reversed(ETAPAS) if os.path.isdir(os.path.join(R, "05-design/telas", e, MODULO, tela))), "2-em-revisao")
 
 
+def aprovadas(tela: str) -> str:
+    """Caminho da tela até as telas aprovadas dos outros módulos, como o design_status.py o escreve ao mover."""
+    return "../../" if etapa(tela) == "3-aprovado" else "../../../3-aprovado/"
+
+
 def montar(T: Tela) -> str:
     ids = [i for i, _ in T.estados]
     links: dict[str, str] = {}
@@ -1275,7 +1280,7 @@ def montar(T: Tela) -> str:
             if ref == ".":
                 return 'href="{{aqui}}"'
             if ref.startswith("."):
-                links["fora_" + ref[1:]] = "../../../3-aprovado/" + FORA[ref[1:]]
+                links["fora_" + ref[1:]] = aprovadas(T.nome) + FORA[ref[1:]]
                 return 'href="{{h.fora_' + ref[1:] + '}}"'
             tela, _, est = ref.rpartition(".")
             alvo = next((t for t in TELAS if t.nome == tela), None) if tela else T
@@ -1327,9 +1332,9 @@ def montar(T: Tela) -> str:
     j = lambda x: json.dumps(x, ensure_ascii=False)
     nav = []
     for i, r, m in NAV:
-        alvo = ("../../../3-aprovado/" + FORA[i]) if i in FORA else ("../" + ("QuadroTarefas/QuadroTarefas.dc.html?state=hoje" if i == "tasks" else "Calendario/Calendario.dc.html?state=mes"))
+        alvo = (aprovadas(T.nome) + FORA[i]) if i in FORA else ("../" + ("QuadroTarefas/QuadroTarefas.dc.html?state=hoje" if i == "tasks" else "Calendario/Calendario.dc.html?state=mes"))
         nav.append({"id": i, "label": r, "module": m, "icon": I[i], "alvo": alvo})
-    mais = {"id": "more", "label": "Mais", "module": "", "icon": I["more"], "alvo": "../../../3-aprovado/compartilhado/NavegacaoPrincipal/NavegacaoPrincipal.dc.html?state=maisAberto"}
+    mais = {"id": "more", "label": "Mais", "module": "", "icon": I["more"], "alvo": aprovadas(T.nome) + "compartilhado/NavegacaoPrincipal/NavegacaoPrincipal.dc.html?state=maisAberto"}
     S = 'viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"'
     it = lambda c, lst: f'<sc-for list="{{{{{lst}}}}}" as="t"><a class="{c}__item" href="{{{{t.href}}}}" aria-current="{{{{t.current}}}}" data-module="{{{{t.module}}}}"><span class="{c}__icon"><svg {S}><path d="{{{{t.icon}}}}"></path></svg></span><span>{{{{t.label}}}}</span></a></sc-for>'
     return f'''<!doctype html>
@@ -1376,7 +1381,7 @@ def montar(T: Tela) -> str:
    <sc-if value="{{{{snack}}}}"><div class="{{{{snackClass}}}}"><div class="mfp-snackbar" role="status"><p class="mfp-snackbar__text">{{{{snack}}}}</p><sc-if value="{{{{snackAction}}}}"><a class="mfp-snackbar__action" style="display:inline-flex;align-items:center;text-decoration:none" href="{{{{snackHref}}}}">{{{{snackAction}}}}</a></sc-if></div></div></sc-if>
   </div>
   <div class="proto-dock" aria-label="Controles do protótipo (não fazem parte da tela)">
-    <div class="proto-dock__row" style="justify-content:space-between"><p class="proto-dock__title">Protótipo · em revisão</p><span class="proto-tbc">Decidido: {T.tbc}</span></div>
+    <div class="proto-dock__row" style="justify-content:space-between"><p class="proto-dock__title">Protótipo{"" if etapa(T.nome) == "3-aprovado" else " · em revisão"}</p><span class="proto-tbc">Decidido: {T.tbc}</span></div>
     <div class="proto-dock__row"><label class="proto-dock__label" for="proto-state">Estado</label>
       <select id="proto-state" class="proto-dock__select" value="{{{{state}}}}" onChange="{{{{onState}}}}"><sc-for list="{{{{states}}}}" as="s"><option value="{{{{s.id}}}}">{{{{s.label}}}}</option></sc-for></select></div>
     <div class="proto-dock__row"><span class="proto-dock__label">Tema</span><div class="mfp-segmented" role="group" aria-label="Tema"><sc-for list="{{{{themes}}}}" as="t"><button type="button" class="mfp-segmented__item" aria-pressed="{{{{t.pressed}}}}" onClick="{{{{t.pick}}}}">{{{{t.label}}}}</button></sc-for></div></div>

@@ -10,7 +10,7 @@
   ],
   "telas": {
     "AgendasConectadas": {
-      "prototipo": "05-design/telas/2-em-revisao/tarefas-e-calendario/AgendasConectadas/AgendasConectadas.dc.html",
+      "prototipo": "05-design/telas/3-aprovado/tarefas-e-calendario/AgendasConectadas/AgendasConectadas.dc.html",
       "etapa": "2-em-revisao",
       "hash": "dbfc544d7366c384",
       "estados": [
@@ -88,7 +88,7 @@
       "bloqueios": 0
     },
     "CaixaTarefas": {
-      "prototipo": "05-design/telas/2-em-revisao/tarefas-e-calendario/CaixaTarefas/CaixaTarefas.dc.html",
+      "prototipo": "05-design/telas/3-aprovado/tarefas-e-calendario/CaixaTarefas/CaixaTarefas.dc.html",
       "etapa": "2-em-revisao",
       "hash": "1377a5b0eb269707",
       "estados": [
@@ -125,7 +125,7 @@
       "bloqueios": 0
     },
     "Calendario": {
-      "prototipo": "05-design/telas/2-em-revisao/tarefas-e-calendario/Calendario/Calendario.dc.html",
+      "prototipo": "05-design/telas/3-aprovado/tarefas-e-calendario/Calendario/Calendario.dc.html",
       "etapa": "2-em-revisao",
       "hash": "4e2590bcd12199b1",
       "estados": [
@@ -229,7 +229,7 @@
       "bloqueios": 0
     },
     "Cronometro": {
-      "prototipo": "05-design/telas/2-em-revisao/tarefas-e-calendario/Cronometro/Cronometro.dc.html",
+      "prototipo": "05-design/telas/3-aprovado/tarefas-e-calendario/Cronometro/Cronometro.dc.html",
       "etapa": "2-em-revisao",
       "hash": "3c2aaf16a908e9b3",
       "estados": [
@@ -262,7 +262,7 @@
       "bloqueios": 0
     },
     "Estrelas": {
-      "prototipo": "05-design/telas/2-em-revisao/tarefas-e-calendario/Estrelas/Estrelas.dc.html",
+      "prototipo": "05-design/telas/3-aprovado/tarefas-e-calendario/Estrelas/Estrelas.dc.html",
       "etapa": "2-em-revisao",
       "hash": "0d4e02715eb53394",
       "estados": [
@@ -300,7 +300,7 @@
       "bloqueios": 0
     },
     "FormularioEvento": {
-      "prototipo": "05-design/telas/2-em-revisao/tarefas-e-calendario/FormularioEvento/FormularioEvento.dc.html",
+      "prototipo": "05-design/telas/3-aprovado/tarefas-e-calendario/FormularioEvento/FormularioEvento.dc.html",
       "etapa": "2-em-revisao",
       "hash": "6fe62d51289a93c7",
       "estados": [
@@ -377,7 +377,7 @@
       "bloqueios": 0
     },
     "FormularioTarefa": {
-      "prototipo": "05-design/telas/2-em-revisao/tarefas-e-calendario/FormularioTarefa/FormularioTarefa.dc.html",
+      "prototipo": "05-design/telas/3-aprovado/tarefas-e-calendario/FormularioTarefa/FormularioTarefa.dc.html",
       "etapa": "2-em-revisao",
       "hash": "507f9f9a0d3f9298",
       "estados": [
@@ -527,7 +527,7 @@
       "bloqueios": 0
     },
     "Habito": {
-      "prototipo": "05-design/telas/2-em-revisao/tarefas-e-calendario/Habito/Habito.dc.html",
+      "prototipo": "05-design/telas/3-aprovado/tarefas-e-calendario/Habito/Habito.dc.html",
       "etapa": "2-em-revisao",
       "hash": "7c65128c32cdeeed",
       "estados": [
@@ -573,7 +573,7 @@
       "bloqueios": 0
     },
     "Lembretes": {
-      "prototipo": "05-design/telas/2-em-revisao/tarefas-e-calendario/Lembretes/Lembretes.dc.html",
+      "prototipo": "05-design/telas/3-aprovado/tarefas-e-calendario/Lembretes/Lembretes.dc.html",
       "etapa": "2-em-revisao",
       "hash": "36eca9cfc03bb075",
       "estados": [
@@ -613,7 +613,7 @@
       "bloqueios": 0
     },
     "QuadroTarefas": {
-      "prototipo": "05-design/telas/2-em-revisao/tarefas-e-calendario/QuadroTarefas/QuadroTarefas.dc.html",
+      "prototipo": "05-design/telas/3-aprovado/tarefas-e-calendario/QuadroTarefas/QuadroTarefas.dc.html",
       "etapa": "2-em-revisao",
       "hash": "267ede29411da06c",
       "estados": [
@@ -760,7 +760,7 @@
       "bloqueios": 0
     },
     "Recompensas": {
-      "prototipo": "05-design/telas/2-em-revisao/tarefas-e-calendario/Recompensas/Recompensas.dc.html",
+      "prototipo": "05-design/telas/3-aprovado/tarefas-e-calendario/Recompensas/Recompensas.dc.html",
       "etapa": "2-em-revisao",
       "hash": "25f351942513dc2a",
       "estados": [

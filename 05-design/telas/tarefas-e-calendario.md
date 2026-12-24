@@ -17,7 +17,7 @@ cd 05-design                      # a partir da raiz do repositório
 python3 -I -m http.server 8000
 ```
 
-Abra `http://localhost:8000/telas/2-em-revisao/tarefas-e-calendario/QuadroTarefas/QuadroTarefas.dc.html`. Parâmetros: `?state=<id>&theme=system|light|dark&size=compact|medium|expanded|large`. As telas se ligam entre si e levam o tema e o tamanho escolhidos.
+Abra `http://localhost:8000/telas/3-aprovado/tarefas-e-calendario/QuadroTarefas/QuadroTarefas.dc.html`. Parâmetros: `?state=<id>&theme=system|light|dark&size=compact|medium|expanded|large`. As telas se ligam entre si e levam o tema e o tamanho escolhidos.
 
 As onze telas são geradas; o HTML não se edita à mão:
 
@@ -30,21 +30,21 @@ python3 -I 05-design/_ferramentas/gerar_prototipos_tarefas.py --verificar  # con
 
 | # | Tela | O que mostra | Estados | Requisitos |
 |---|---|---|---|---|
-| 1 | [QuadroTarefas](2-em-revisao/tarefas-e-calendario/QuadroTarefas/README.md) | Dia e semana de cada membro, tarefas livres, marcar, pular, editar, excluir, filtrar, buscar e comemorar | 37 | RF-TAR-CHORE-002, -003, -005; RF-TAR-HABITO-001; RF-TAR-LEMBRETE-004; RF-TAR-QUADRO-001, -002, -003, -004, -005, -006, -007, -008, -009, -010; RF-TAR-ROTINA-002 |
-| 2 | [FormularioTarefa](2-em-revisao/tarefas-e-calendario/FormularioTarefa/README.md) | Criar e editar rotina e tarefa doméstica: de quem é, quando, repetição, revezamento, estrelas, duração e modelo | 24 | RF-TAR-CHORE-001, -004, -005, -006, -007; RF-TAR-ESTRELA-001; RF-TAR-HABITO-003; RF-TAR-MODELO-001, -002; RF-TAR-QUADRO-007; RF-TAR-ROTINA-001, -003 |
-| 3 | [CaixaTarefas](2-em-revisao/tarefas-e-calendario/CaixaTarefas/README.md) | Modelos da família para criar de novo, com mudar e excluir | 7 | RF-TAR-MODELO-001, -002, -003 |
-| 4 | [Estrelas](2-em-revisao/tarefas-e-calendario/Estrelas/README.md) | Saldo e histórico de um membro, reservadas, ajuste à mão | 8 | RF-TAR-ESTRELA-002, -003, -006 |
-| 5 | [Recompensas](2-em-revisao/tarefas-e-calendario/Recompensas/README.md) | Recompensas da família, resgate por adulto, pedido do dependente e resposta | 16 | RF-TAR-ESTRELA-004, -005 |
-| 6 | [Habito](2-em-revisao/tarefas-e-calendario/Habito/README.md) | Histórico do mês, sequência, recorde e recomeço de uma rotina | 8 | RF-TAR-HABITO-001, -002 |
-| 7 | [Cronometro](2-em-revisao/tarefas-e-calendario/Cronometro/README.md) | Contagem até o fim ou para a frente, pausa, fim e marcar | 7 | RF-TAR-HABITO-003, -004 |
-| 8 | [Calendario](2-em-revisao/tarefas-e-calendario/Calendario/README.md) | Agenda, semana e mês, detalhe, exclusão, filtro, camadas, busca e calendário do dependente | 26 | RF-TAR-AGENDA-003, -004, -005; RF-TAR-CALENDARIO-001, -003, -004, -005, -006, -007; RF-TAR-LEMBRETE-004 |
-| 9 | [FormularioEvento](2-em-revisao/tarefas-e-calendario/FormularioEvento/README.md) | Criar e editar evento: dia, hora, repetição, participantes, lembretes e conflito | 11 | RF-TAR-CALENDARIO-002, -003; RF-TAR-LEMBRETE-003 |
-| 10 | [AgendasConectadas](2-em-revisao/tarefas-e-calendario/AgendasConectadas/README.md) | Conta do Google, agendas por link, dono e detalhe de cada uma, reconectar e desconectar | 20 | RF-TAR-AGENDA-001, -002, -003, -004, -005, -006 |
-| 11 | [Lembretes](2-em-revisao/tarefas-e-calendario/Lembretes/README.md) | Oferta no momento certo, permissão, preferências e a notificação na tela de bloqueio | 10 | RF-TAR-LEMBRETE-001, -002, -003, -004, -005 |
+| 1 | [QuadroTarefas](3-aprovado/tarefas-e-calendario/QuadroTarefas/README.md) | Dia e semana de cada membro, tarefas livres, marcar, pular, editar, excluir, filtrar, buscar e comemorar | 37 | RF-TAR-CHORE-002, -003, -005; RF-TAR-HABITO-001; RF-TAR-LEMBRETE-004; RF-TAR-QUADRO-001, -002, -003, -004, -005, -006, -007, -008, -009, -010; RF-TAR-ROTINA-002 |
+| 2 | [FormularioTarefa](3-aprovado/tarefas-e-calendario/FormularioTarefa/README.md) | Criar e editar rotina e tarefa doméstica: de quem é, quando, repetição, revezamento, estrelas, duração e modelo | 24 | RF-TAR-CHORE-001, -004, -005, -006, -007; RF-TAR-ESTRELA-001; RF-TAR-HABITO-003; RF-TAR-MODELO-001, -002; RF-TAR-QUADRO-007; RF-TAR-ROTINA-001, -003 |
+| 3 | [CaixaTarefas](3-aprovado/tarefas-e-calendario/CaixaTarefas/README.md) | Modelos da família para criar de novo, com mudar e excluir | 7 | RF-TAR-MODELO-001, -002, -003 |
+| 4 | [Estrelas](3-aprovado/tarefas-e-calendario/Estrelas/README.md) | Saldo e histórico de um membro, reservadas, ajuste à mão | 8 | RF-TAR-ESTRELA-002, -003, -006 |
+| 5 | [Recompensas](3-aprovado/tarefas-e-calendario/Recompensas/README.md) | Recompensas da família, resgate por adulto, pedido do dependente e resposta | 16 | RF-TAR-ESTRELA-004, -005 |
+| 6 | [Habito](3-aprovado/tarefas-e-calendario/Habito/README.md) | Histórico do mês, sequência, recorde e recomeço de uma rotina | 8 | RF-TAR-HABITO-001, -002 |
+| 7 | [Cronometro](3-aprovado/tarefas-e-calendario/Cronometro/README.md) | Contagem até o fim ou para a frente, pausa, fim e marcar | 7 | RF-TAR-HABITO-003, -004 |
+| 8 | [Calendario](3-aprovado/tarefas-e-calendario/Calendario/README.md) | Agenda, semana e mês, detalhe, exclusão, filtro, camadas, busca e calendário do dependente | 26 | RF-TAR-AGENDA-003, -004, -005; RF-TAR-CALENDARIO-001, -003, -004, -005, -006, -007; RF-TAR-LEMBRETE-004 |
+| 9 | [FormularioEvento](3-aprovado/tarefas-e-calendario/FormularioEvento/README.md) | Criar e editar evento: dia, hora, repetição, participantes, lembretes e conflito | 11 | RF-TAR-CALENDARIO-002, -003; RF-TAR-LEMBRETE-003 |
+| 10 | [AgendasConectadas](3-aprovado/tarefas-e-calendario/AgendasConectadas/README.md) | Conta do Google, agendas por link, dono e detalhe de cada uma, reconectar e desconectar | 20 | RF-TAR-AGENDA-001, -002, -003, -004, -005, -006 |
+| 11 | [Lembretes](3-aprovado/tarefas-e-calendario/Lembretes/README.md) | Oferta no momento certo, permissão, preferências e a notificação na tela de bloqueio | 10 | RF-TAR-LEMBRETE-001, -002, -003, -004, -005 |
 
-Componentes novos: [TaskItem](../design-system/componentes/2-em-revisao/TaskItem/README.md), [EventItem](../design-system/componentes/2-em-revisao/EventItem/README.md) e [MonthGrid](../design-system/componentes/2-em-revisao/MonthGrid/README.md).
+Componentes novos: [TaskItem](../design-system/componentes/3-aprovado/TaskItem/README.md), [EventItem](../design-system/componentes/3-aprovado/EventItem/README.md) e [MonthGrid](../design-system/componentes/3-aprovado/MonthGrid/README.md).
 
-Fluxos: [01. O dia da família](../fluxos/2-em-revisao/tarefas-e-calendario/01-o-dia-da-familia/README.md), [02. Criar e mudar uma tarefa](../fluxos/2-em-revisao/tarefas-e-calendario/02-criar-e-mudar-uma-tarefa/README.md), [03. Estrelas e recompensas](../fluxos/2-em-revisao/tarefas-e-calendario/03-estrelas-e-recompensas/README.md), [04. O calendário da família](../fluxos/2-em-revisao/tarefas-e-calendario/04-o-calendario/README.md), [05. Conectar agendas e receber lembretes](../fluxos/2-em-revisao/tarefas-e-calendario/05-agendas-e-lembretes/README.md).
+Fluxos: [01. O dia da família](../fluxos/3-aprovado/tarefas-e-calendario/01-o-dia-da-familia/README.md), [02. Criar e mudar uma tarefa](../fluxos/3-aprovado/tarefas-e-calendario/02-criar-e-mudar-uma-tarefa/README.md), [03. Estrelas e recompensas](../fluxos/3-aprovado/tarefas-e-calendario/03-estrelas-e-recompensas/README.md), [04. O calendário da família](../fluxos/3-aprovado/tarefas-e-calendario/04-o-calendario/README.md), [05. Conectar agendas e receber lembretes](../fluxos/3-aprovado/tarefas-e-calendario/05-agendas-e-lembretes/README.md).
 
 ## Direção visual
 
