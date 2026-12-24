@@ -99,9 +99,9 @@ export const changeOperatorRoles = ({ operators, adminLock }: CommandDeps): TwoS
       adminLock.run(async () => {
         const operator = await check(body, session);
         await operators.setRoles(operator, body.roles);
-        return { result: { previous: operator.roles, current: body.roles } };
+        const [previous, current] = [operator.roles, body.roles];
+        return { result: { previous, current }, changes: [{ field: 'roles', before: previous, after: current }] };
       }),
-    changes: ({ previous, current }) => [{ field: 'roles', before: previous, after: current }],
   };
 };
 

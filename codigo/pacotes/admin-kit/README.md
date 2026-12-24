@@ -30,8 +30,8 @@ admin.command(AdminBlockFamily, blockFamily(deps), ({ familyId }) => ({ target: 
 - **App próprio.** A operação de gestão fica num app e numa função separados dos das famílias: o login é outro.
 - **`createAdminApi` antes das rotas:** ela instala a sessão do operador.
 - **Terceiro argumento:** sobre quem a operação age, para a trilha. É chamado antes e de novo com o resultado, quando só ele tem o nome ou o id.
-- **`execute` devolve `CommandOutput`** (`{ result }`) e recebe `{ ctx, idempotency }`, para o serviço que grava estado e outbox na mesma transação.
-- **`changes`** diz à trilha o que mudou. Nunca o valor de um dado de saúde.
+- **`execute` devolve `{ result, changes }`** e recebe `{ ctx, idempotency }`, para o serviço que grava estado e outbox na mesma transação.
+- **`changes`** diz só à trilha o que mudou, campo a campo; não vai na resposta. Nunca o valor de um dado de saúde.
 - **IaC:** `managementVariables`, `grantManagement` e `managementRoutes`, em [`management-access.ts`](../../infra/lib/services/management-access.ts), com `BackofficeStack.management`.
 
 ## O que o pacote faz em cada chamada
