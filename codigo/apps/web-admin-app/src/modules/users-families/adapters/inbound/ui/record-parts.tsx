@@ -3,6 +3,7 @@ import { Badge, Banner, Button, EmptyState } from '@mfp/ui';
 import { Fragment, type ReactNode } from 'react';
 import { Link } from 'react-router';
 import type { AccountStatus } from '../../../domain/account-search.ts';
+import type { Reason } from '../../../domain/reason.ts';
 import type { MemberRole } from '../../../domain/records.ts';
 import { FAMILIES_PATH } from './paths.ts';
 import { ReasonDialog } from './ReasonDialog.tsx';
@@ -50,10 +51,10 @@ export function Breadcrumb(props: { readonly current: string; readonly via?: { r
 }
 
 /** Asks for the reason when there is none, then draws the record once it arrives. */
-export function RecordFrame<T>(props: { readonly id: string; readonly record: OpenedRecord<T>; readonly onLeave: () => void; readonly children: (record: T) => ReactNode }) {
+export function RecordFrame<T>(props: { readonly id: string; readonly record: OpenedRecord<T>; readonly onLeave: () => void; readonly children: (record: T, reason: Reason) => ReactNode }) {
   const { reason, give, result } = props.record;
   if (!reason) return <ReasonDialog title={t.ops.openRecordTitle} body={t.ops.openRecordBody} confirm={t.ops.openRecord} onGive={give} onClose={props.onLeave} />;
-  if (result.data) return props.children(result.data);
+  if (result.data) return props.children(result.data, reason);
   if (result.data === null) {
     return (
       <>

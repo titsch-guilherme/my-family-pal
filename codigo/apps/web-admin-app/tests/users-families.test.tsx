@@ -166,12 +166,16 @@ const FAMILY_RECORD = {
 };
 
 /** Opens a record; `records` lists what was asked to the API, with the reason. */
-async function openRecord(path: string, over: { readonly user?: object; readonly family?: object; readonly roles?: Parameters<typeof operator>[0]; readonly command?: (init?: RequestInit) => Response } = {}) {
+async function openRecord(path: string, over: { readonly user?: object; readonly family?: object; readonly roles?: Parameters<typeof operator>[0]; readonly command?: (init?: RequestInit) => Response; readonly timeline?: (params: URLSearchParams) => object | Response } = {}) {
   const records: { readonly name: string; readonly id: string | null; readonly reason: unknown }[] = [];
   const { requests } = await open(path, (address, init) => {
     const url = new URL(address, 'http://localhost');
     const name = url.pathname.split('/').at(-1) ?? '';
     if (over.command && name === 'AdminRevealSensitiveData') return over.command(init);
+    if (name === 'AdminGetFamilyTimeline') {
+      const answer = over.timeline?.(url.searchParams) ?? page([]);
+      return answer instanceof Response ? answer : Response.json(answer);
+    }
     if (name !== 'AdminGetUser' && name !== 'AdminGetFamily') return operator(over.roles ?? ['support']);
     const id = url.searchParams.get(name === 'AdminGetUser' ? 'userId' : 'familyId');
     records.push({ name, id, reason: decode(new Headers(init?.headers).get('x-mfp-admin-params')).reason });
@@ -395,5 +399,85 @@ describe('Revelar dados sensíveis', () => {
     await openMember('Pedro', granted(0));
     expect(await screen.findByRole('heading', { name: 'Dados de Pedro' })).toBeTruthy();
     expect(button()).toBeNull();
+  });
+});
+
+describe('Linha do tempo', () => {
+  const event = (name: string, at: string, over: object = {}) => ({ at, type: 'family', event: name, summaryKey: `timeline.${name}`, actor: { type: 'user', name: 'Guilherme' }, channel: null, subjectMemberId: null, reason: null, ...over });
+  const EVENTS = [
+    event('AdminBlockUser', '2026-12-14T12:00:00Z', { type: 'team', actor: { type: 'operator', name: null }, channel: 'web', reason: { category: 'support', text: 'Caso 4821' } }),
+    event('MacroTargetsSet', '2026-12-13T12:00:00Z', { type: 'nutrition', subjectMemberId: 'lia' }),
+    event('WorkoutCreated', '2026-12-12T12:00:00Z', { type: 'health', actor: { type: 'agent', name: 'Marina' }, channel: 'agent', subjectMemberId: 'mar' }),
+    event('SomethingNewer', '2026-12-11T12:00:00Z', { actor: { type: 'user', name: null } }),
+    event('InviteExpired', '2026-12-10T12:00:00Z', { type: 'account', actor: { type: 'system', name: null } }),
+  ];
+  const card = () => within(screen.getByRole('heading', { level: 2, name: 'Linha do tempo' }).closest('section')!);
+  const items = async () => (await card().findAllByRole('listitem')).map((li) => [...li.childNodes].map((node) => node.textContent));
+  const when = (day: string) => `${day}/12/2026, ${new Date(`2026-12-${day}T12:00:00Z`).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}`;
+
+  it('[RF-BKO-VISAO-006] C01 shows what happened to the family, when and who did it, with the reason of the opening', async () => {
+    const { requests } = await openRecord('/families/fam_7Q2K', { timeline: () => page(EVENTS) });
+    await giveReason();
+    expect(await items()).toEqual([
+      ['Conta bloqueada', `${when('14')} · Equipe My Family Pal`, 'Motivo: Caso 4821'],
+      ['Meta de macros alterada: Lia', `${when('13')} · Guilherme`],
+      ['Treino criado', `${when('12')} · Marina, pelo assistente`],
+      ['Outra atividade', `${when('11')} · Alguém que saiu`],
+      ['Convite expirado', `${when('10')} · Sistema`],
+    ]);
+    const asked = requests.filter((r) => String(r).includes('AdminGetFamilyTimeline'));
+    expect(asked.join()).not.toContain('4821');
+    await expectAccessible();
+  });
+
+  it('[RF-BKO-VISAO-006] C02 marks the actions of the team in the record of a user, with the reason and the channel', async () => {
+    const asked: string[] = [];
+    await openRecord('/families/users/usr_M4R1', { timeline: (params) => (asked.push(params.toString()), page(EVENTS.slice(0, 1))) });
+    await giveReason();
+    await screen.findByText('Sessões ativas');
+    expect(asked).toEqual([]);
+    await userEvent.click(screen.getByRole('tab', { name: 'Linha do tempo' }));
+    expect(await rows()).toEqual([[when('14'), 'Conta bloqueadaMotivo: Caso 4821', 'Equipe My Family Pal', 'web']]);
+    expect(asked).toEqual(['userId=usr_M4R1']);
+    expect(screen.queryByText('Sessões ativas')).toBeNull();
+    await expectAccessible();
+    await userEvent.click(screen.getByRole('tab', { name: 'Ficha' }));
+    expect(screen.getByText('Sessões ativas')).toBeTruthy();
+  });
+
+  it('[RF-BKO-VISAO-006] C03 filters by type, and loads what is older', async () => {
+    const asked: string[] = [];
+    await openRecord('/families/fam_7Q2K', {
+      timeline: (params) => {
+        asked.push(params.toString());
+        return params.get('cursor') ? page(EVENTS.slice(4)) : page(params.get('types') ? EVENTS.slice(0, 1) : [], params.get('types') ? 'older' : null);
+      },
+    });
+    await giveReason();
+    expect(await card().findByText('Nada por aqui nos últimos 12 meses.')).toBeTruthy();
+    await userEvent.selectOptions(card().getByLabelText('Mostrar'), 'Conta e acesso');
+    expect(await items()).toHaveLength(1);
+    await userEvent.click(card().getByRole('button', { name: 'Carregar mais' }));
+    await waitFor(() => expect(card().getAllByRole('listitem')).toHaveLength(2));
+    expect(card().queryByRole('button', { name: 'Carregar mais' })).toBeNull();
+    expect(asked).toEqual(['familyId=fam_7Q2K', 'familyId=fam_7Q2K&types=account', 'familyId=fam_7Q2K&types=account&cursor=older']);
+  });
+
+  it('[RF-BKO-VISAO-006] C04 shows only the fact, even if an answer carried a value', async () => {
+    await openRecord('/families/fam_7Q2K', { timeline: () => page([event('MacroTargetsSet', '2026-12-13T12:00:00Z', { type: 'nutrition', proteinG: 137 })]) });
+    await giveReason();
+    expect((await items())[0]?.[0]).toBe('Meta de macros alterada');
+    expect(document.body.textContent).not.toContain('137');
+  });
+
+  it('keeps the record when only the timeline fails, and tries again', async () => {
+    let failures = 5;
+    await openRecord('/families/fam_7Q2K', { timeline: () => (failures-- > 0 ? problem(500, 'internal') : page(EVENTS)) });
+    await giveReason();
+    expect(await screen.findByText('Membros (5)')).toBeTruthy();
+    const retry = await card().findByRole('button', { name: 'Tentar de novo' }, { timeout: 4000 });
+    failures = 0;
+    await userEvent.click(retry);
+    expect(await items()).toHaveLength(5);
   });
 });

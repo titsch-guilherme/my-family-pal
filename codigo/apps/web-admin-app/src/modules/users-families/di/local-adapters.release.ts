@@ -2,11 +2,13 @@
 import type { AccountDirectory } from '../domain/account-search.ts';
 import type { RecordDirectory } from '../domain/records.ts';
 import type { SensitiveData } from '../domain/reveal.ts';
+import type { Timeline } from '../domain/timeline.ts';
 
 export interface LocalAdapters {
   accounts(): AccountDirectory;
   records(): RecordDirectory;
   sensitiveData(): SensitiveData;
+  timeline(): Timeline;
 }
 
 export const useLocalAdapters = (): LocalAdapters | undefined => undefined;
