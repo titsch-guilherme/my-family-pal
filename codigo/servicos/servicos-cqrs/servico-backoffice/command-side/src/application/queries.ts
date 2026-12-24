@@ -1,6 +1,7 @@
-import { inviteExpiresAt, type Operator, type OperatorStatus } from '../domain/operator.ts';
-import type { ActivityStore, Clock, OperatorActivity, OperatorReader, PasskeyCounter } from '../ports/backoffice.ts';
-import type { Session } from './session.ts';
+import type { Clock, Operator, OperatorStatus, Session } from '@mfp/admin-kit/core';
+import { inviteExpiresAt } from '../domain/operator.ts';
+import type { ActivityStore, OperatorActivity, OperatorReader, PasskeyCounter } from '../ports/backoffice.ts';
+import { teamOf } from './team.ts';
 
 export interface QueryDeps {
   readonly operators: OperatorReader;
@@ -48,9 +49,9 @@ export interface ListOperators {
 /** The team is small: the pool is read whole and paged here, by `operatorId`, so the cursor is the last one shown. */
 export const listOperators =
   ({ operators, activity }: QueryDeps) =>
-  async ({ status, cursor }: ListOperators) => {
+  async ({ status, cursor }: ListOperators, session: Session) => {
     const after = cursor ? Buffer.from(cursor, 'base64url').toString('utf8') : '';
-    const matching = (await operators.list())
+    const matching = (await teamOf(operators, session).list())
       .filter((o) => (!status || o.status === status) && o.operatorId > after)
       .sort((a, b) => (a.operatorId < b.operatorId ? -1 : 1));
     const page = matching.slice(0, PAGE_SIZE);

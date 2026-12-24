@@ -3811,7 +3811,7 @@
       "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "cb090c7b23ac22bf",
+      "hash": "d888991761a396e9",
       "historico": [
         {
           "rodada": "2026-12-12-r09",
@@ -4016,12 +4016,40 @@
           "revisor": "Guilherme",
           "decisao": "aprovado",
           "classe": "mecanica",
+          "regra": "DEC-003: o texto segue o requisito e a tela aprovados",
+          "divergencias": [
+            "DIV-1185"
+          ],
+          "hash": "a066e4f393581d70",
+          "hash_anterior": "7d48879203f5a0bc",
+          "feedback": "correção mecânica (DEC-003: o texto segue o requisito e a tela aprovados); DIV-1185"
+        },
+        {
+          "rodada": "2026-12-24-r35",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
           "regra": "DEC-003: vale o RF aprovado",
           "divergencias": [
             "DIV-1420"
           ],
           "hash": "cb090c7b23ac22bf",
           "hash_anterior": "7d48879203f5a0bc",
+          "feedback": "correção mecânica (DEC-003: vale o RF aprovado); DIV-1420"
+        },
+        {
+          "rodada": "2026-12-24-r35",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-003: vale o RF aprovado",
+          "divergencias": [
+            "DIV-1420"
+          ],
+          "hash": "d888991761a396e9",
+          "hash_anterior": "a066e4f393581d70",
           "feedback": "correção mecânica (DEC-003: vale o RF aprovado); DIV-1420"
         }
       ]
