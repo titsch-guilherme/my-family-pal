@@ -83,6 +83,8 @@ describe('training defaults, with the real services', () => {
     const { guilhermeId, liaId } = world.family;
     expect(cardOf(await change(world, guilherme))).toMatchObject({ type: 'result_card', title: 'Padrões de treino', meta: '4 × 10 · 4 × 45 s por tempo · descanso 1:15', link: { destination: 'family.preferences' } });
     expect(await defaultsOf(world, guilhermeId)).toMatchObject(DEFAULTS);
+    // The card does not say it: the model does.
+    expect(world.lastAnswers()[0]?.content).toContain('the workouts they already have do not change');
 
     expect(cardOf(await change(world, guilherme, { memberId: liaId, sets: 2 }))).toMatchObject({ target: { memberId: liaId }, link: { entityId: liaId } });
     expect(await defaultsOf(world, liaId)).toMatchObject({ ...DEFAULTS, sets: 2 });

@@ -5,6 +5,7 @@ import { TOOL_DEFINITIONS } from '../../src/adapters/outbound/tools/catalog.gene
 import { createToolCatalog } from '../../src/adapters/outbound/tools/contract-tools.ts';
 import { ServiceClient } from '../../src/adapters/outbound/tools/service-client.ts';
 import type { MemberContext } from '../../src/ports/member-context.ts';
+import type { ToolContext } from '../../src/ports/tools.ts';
 import { conversationOf, makeChat } from '../chat.ts';
 import { GUILHERME } from '../helpers.ts';
 import { ScriptedModel, say } from '../scripted-model.ts';
@@ -91,6 +92,15 @@ describe('the catalog of tools', () => {
     for (const { name } of proposals) expect(catalog.offeredTo('admin').find((tool) => tool.name === name), name).toMatchObject({ change: 'proposal' });
     // No way to make it by itself: only the touch sends the commands.
     for (const { name } of proposals) expect(catalog.offeredTo('admin').find((tool) => tool.name === name)?.prepare, name).toBeUndefined();
+  });
+});
+
+describe('the actions of the assistant, when they cannot be read', () => {
+  it('fail like any other tool, without ending the request in the middle of a change', async () => {
+    const tool = createToolCatalog(new ServiceClient('https://api.example.com'), () => Promise.reject(new Error('out of the air')))
+      .offeredTo('member')
+      .find(({ name }) => name === 'list_my_assistant_actions');
+    expect(await tool?.run({ caller: { timeZone: 'America/Sao_Paulo' } } as ToolContext, {})).toEqual({ state: 'failed' });
   });
 });
 

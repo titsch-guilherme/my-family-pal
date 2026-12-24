@@ -20,7 +20,10 @@ export const listMyAssistantActions = (listMyActions: ListMyActions): Omit<Assis
     required: [],
   },
   run: async ({ caller }, { since }) => {
-    const { items, nextCursor } = await listMyActions(caller, { limit: MAX_ACTIONS });
+    // Like any service that does not answer: thrown, it would end the request while a change of the same round goes out.
+    const page = await listMyActions(caller, { limit: MAX_ACTIONS }).catch(() => undefined);
+    if (!page) return { state: 'failed' };
+    const { items, nextCursor } = page;
     const dayOf = (occurredAt: string): string => localDate(new Date(occurredAt), caller.timeZone);
     const asked = typeof since === 'string' ? items.filter(({ occurredAt }) => dayOf(occurredAt) >= since) : items;
     return {

@@ -21,5 +21,6 @@ export const setTrainingDefaults: DescribeDirect = async (args, context, read) =
   if (isRefusal(whose)) return whose;
   const title = textOf('preferences.training', locale);
   const meta = textOf('preferences.trainingMeta', locale, { sets: numberLabel(sets, locale), reps: numberLabel(reps, locale), seconds: numberLabel(durationSeconds, locale), rest: restClock(restSeconds) });
-  return { title: 'preferences.training', value: meta, record: title, ...whose, result: { title, meta, link: { destination: 'family.preferences', ...(whose.target ? { entityId: memberId } : {}) } } };
+  const data = { note: 'Only for exercises added from now on: tell the person that the workouts they already have do not change.' };
+  return { title: 'preferences.training', value: meta, record: title, ...whose, data, result: { title, meta, link: { destination: 'family.preferences', ...(whose.target ? { entityId: memberId } : {}) } } };
 };

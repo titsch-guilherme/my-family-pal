@@ -137,7 +137,7 @@ const direct = (definition: ToolDefinition, services: ServiceClient): Pick<Assis
           const undo = command.undo?.(made.result);
           const { meta, shown } = command.completed?.(made.result) ?? {};
           const card = resultCard(service, meta ? { ...command, result: { ...command.result, meta } } : command, made);
-          return { state: 'done', card, ...(undo ? { undo } : {}), ...(shown ? { shown } : {}), ...(outcome.notices ? { notices: outcome.notices } : {}) };
+          return { state: 'done', card, ...(command.data === undefined ? {} : { data: command.data }), ...(undo ? { undo } : {}), ...(shown ? { shown } : {}), ...(outcome.notices ? { notices: outcome.notices } : {}) };
         },
       };
     },
