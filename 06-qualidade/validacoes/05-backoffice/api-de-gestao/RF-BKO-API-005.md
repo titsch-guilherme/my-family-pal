@@ -29,7 +29,7 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Contrato | `codigo/contratos/nutrition/admin/commands/AdminCreateFood.v1.json` | `798fe99be3818f2c` | E1 |
 | Contrato | `codigo/contratos/nutrition/admin/commands/AdminDeleteFood.v1.json` | `4c55d520b39b0120` | E1 |
 | Contrato | `codigo/contratos/nutrition/admin/queries/AdminGetDietaryRestrictions.v1.json` | `ff3ecfa9a0ca1381` | E1 |
-| Contrato | `codigo/contratos/nutrition/admin/queries/AdminGetFood.v1.json` | `4d43d6a302505d88` | E2 |
+| Contrato | `codigo/contratos/nutrition/admin/queries/AdminGetFood.v1.json` | `447b4e61f7433b56` | E3 |
 | Contrato | `codigo/contratos/nutrition/admin/queries/AdminGetFoodDiary.v1.json` | `f41dde77619c2537` | E1 |
 | Contrato | `codigo/contratos/nutrition/admin/queries/AdminGetMemberMacroTargets.v1.json` | `fcb083f151120cfc` | E1 |
 | Contrato | `codigo/contratos/nutrition/admin/queries/AdminSearchFoods.v1.json` | `52a79e005b79abfe` | E2 |
@@ -43,10 +43,10 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Corrigir um alimento da família | ali | unitário | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-bko-api-005.test.ts` | Local (Vitest) | E1 | passou |
-| C01 Corrigir um alimento da família | ali | mockado | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-bko-api-005.test.ts` | Local (Vitest) | E1 | passou |
-| C02 Meta de macros pede revelação | ali | mockado | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-bko-api-005-member.test.ts` | Local (Vitest) | E1 | passou |
-| C03 Dependente | ali | mockado | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-bko-api-005-member.test.ts` | Local (Vitest) | E1 | passou |
+| C01 Corrigir um alimento da família | ali | unitário | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-bko-api-005.test.ts` | Local (Vitest) | E3 | passou |
+| C01 Corrigir um alimento da família | ali | mockado | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-bko-api-005.test.ts` | Local (Vitest) | E3 | passou |
+| C02 Meta de macros pede revelação | ali | mockado | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-bko-api-005-member.test.ts` | Local (Vitest) | E3 | passou |
+| C03 Dependente | ali | mockado | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-bko-api-005-member.test.ts` | Local (Vitest) | E3 | passou |
 | C01 Corrigir um alimento da família | id-fam | N/A | N/A — alimentos, metas e restrições são do serviço de alimentação; revelar é do RF-BKO-VISAO-005 | — | — | N/A |
 | C02 Meta de macros pede revelação | id-fam | N/A | N/A — alimentos, metas e restrições são do serviço de alimentação; revelar é do RF-BKO-VISAO-005 | — | — | N/A |
 | C03 Dependente | id-fam | N/A | N/A — alimentos, metas e restrições são do serviço de alimentação; revelar é do RF-BKO-VISAO-005 | — | — | N/A |
@@ -65,6 +65,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|
 | E1 | 2026-12-24 | `d4ffe4c1d` | Local (Vitest) | passou | PR dos alimentos, das metas e das restrições na API de gestão; resultados em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
 | E2 | 2026-12-24 | `ab5e26e27` | Local (Vitest) | passou | PR dos alimentos, das metas e das restrições na API de gestão. Contratos de busca e detalhe de alimento mudados na main, sem mudança no código destas operações; resultados em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
+| E3 | 2026-12-24 | `bacc6077f` | Local (Vitest) | passou | PR #611, na revisão, depois de trazer a main com o alimento composto (PR 580): command-side 276 e query-side 283 passaram |
 
 ## 3. RNF verificados junto
 
@@ -79,6 +80,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 |---|---|---|---|---|---|
 | V1 | 2026-12-24 | validação inicial | C01, C02, C03 | — | E1 |
 | V2 | 2026-12-24 | Contrato `codigo/contratos/nutrition/admin/queries/AdminGetFood.v1.json` 97a43ddf→4d43d6a3; Contrato `codigo/contratos/nutrition/admin/queries/AdminSearchFoods.v1.json` abba1c3e→52a79e00 | C01, C02, C03 | — | E2 |
+| V3 | 2026-12-24 | Contrato `codigo/contratos/nutrition/admin/queries/AdminGetFood.v1.json` 4d43d6a3→447b4e61 | C01, C02, C03 | — | E3 |
 
 ## 5. Critérios retirados
 
