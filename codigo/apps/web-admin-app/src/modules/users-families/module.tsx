@@ -20,4 +20,4 @@ export const usersFamiliesModule: FeatureModule<typeof USERS_FAMILIES_ID> = {
   navItems: [],
 };
 
-export const usersFamiliesNavEntry = { id: USERS_FAMILIES_ID, label: 'Usuários e famílias', to: `/${USERS_FAMILIES_MOUNT}`, order: 10 } as const;
+export const usersFamiliesNavEntry = { id: USERS_FAMILIES_ID, to: `/${USERS_FAMILIES_MOUNT}`, order: 10 } as const;
