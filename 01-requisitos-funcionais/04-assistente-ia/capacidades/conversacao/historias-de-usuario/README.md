@@ -595,7 +595,8 @@ Cenário: Permissão negada
   Dado que o usuário negou o uso do microfone
   Quando toca no microfone
   Então vê a orientação de permitir o microfone nas configurações
-  E o botão "Abrir configurações"
+  E, nos apps Android e iOS, o botão "Abrir configurações"
+  E, no web-app, só a orientação: uma página não consegue abrir as configurações do navegador
 
 Cenário: Resposta em texto
   Então o assistente responde por texto e cartões, nunca por áudio

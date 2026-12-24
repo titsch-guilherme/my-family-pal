@@ -12,6 +12,7 @@ export const WILDCARD_RESOURCE_ACTIONS: readonly string[] = [
   'xray:PutTraceSegments',
   'xray:PutTelemetryRecords',
   'route53:ListHostedZones',
+  'ec2:DescribeInstances',
 ];
 
 const EVERY_STACK: Ack[] = [
@@ -86,6 +87,7 @@ const byStack: Record<string, Ack[]> = {
   ],
   'svc-saude': SERVICE_STACK,
   'svc-alimentacao': SERVICE_STACK,
+  'svc-tarefas-e-calendario': SERVICE_STACK,
   'svc-lista-de-espera': [...SERVICE_STACK, ...CDK_CUSTOM_RESOURCES],
   api: [
     {
@@ -107,11 +109,24 @@ const byStack: Record<string, Ack[]> = {
   'backoffice-identity': [
     { id: 'AwsSolutions-COG8', reason: 'Essentials feature plan: Plus threat protection is open question 2 of ADR-0060, a cost decision not made yet.' },
   ],
+  'ci-runners': [
+    { id: 'AwsSolutions-VPC7', reason: 'The network only has disposable CI machines, with no inbound rule and no data of the environment.' },
+    {
+      id: 'AwsSolutions-IAM5',
+      reason: 'The id of a machine only exists after it starts; the statements are limited by subnet, type and tag, asserted in test/ci-runners.test.ts.',
+    },
+  ],
   preview: AMPLIFY_SITE,
   'backoffice-api': [
     {
       id: 'AwsSolutions-APIG4',
       reason: 'Only the two routes of the E2E test operators, behind their key and absent from prod (DEC-1205); the list is asserted in test/backoffice-api.test.ts.',
+    },
+  ],
+  'mcp-backoffice': [
+    {
+      id: 'AwsSolutions-APIG4',
+      reason: 'The MCP server checks the token itself: its 401 has to say where to sign in, which the authorizer cannot (ADR-0062); the metadata is public. The list is asserted in test/environment-stacks.test.ts.',
     },
   ],
   'backoffice-web': AMPLIFY_SITE.filter(({ id }) => !id.startsWith('AwsSolutions-SF')),

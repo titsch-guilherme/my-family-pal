@@ -3,7 +3,7 @@ id: DEVOPS-README
 status: proposto
 deriva_de: [AGENTS.md, 03-arquitetura/01-sistema/07-infraestrutura, 03-arquitetura/01-sistema/09-modulos-e-camadas, ADR-0002, ADR-0031, ADR-0032, ADR-0033, ADR-0034, ADR-0035, ADR-0036]
 afeta: [codigo, codigo/infra, codigo/ambiente-local, .github]
-atualizado: 2026-12-07
+atualizado: 2026-12-24
 ---
 
 # 07-devops
@@ -43,6 +43,7 @@ Jobs por caminho em `codigo/**` ([ADR-0030](../03-arquitetura/01-sistema/02-deci
 | `codigo/apps/web-admin-app/**`, `codigo/apps/landing-page/**` | Tipos, testes, checagem de arquitetura (`lint`), build Vite (a landing pré-renderiza) | Deploy do app |
 | `codigo/servicos/servicos-cqrs/<servico>/**` | Testes (Vitest + `fastify.inject()`; adaptadores contra DynamoDB Local), contrato, bundle das funções `command-side`/`query-side` (`ci-servicos`) | `_template-servico` também roda (sem deploy) (ADR-0033) |
 | `codigo/servicos/api-agente/**` | Testes com LLM `mock`, contrato, imagem de container (`ci-api-agente`) | Avaliação do assistente com o modelo real no G2 em `dev` |
+| `codigo/servicos/mcp-backoffice/**` | Paridade com os contratos, cliente MCP oficial com a API de gestão simulada, pacote do Lambda (`ci-mcp-backoffice`) | Cliente de IA real em `dev` (manual) |
 | `codigo/apps/app-android/**` | Gradle: build, testes unitários, `verifyArchitecture`, Android Lint (`ci-app-android`) | Runner Linux, sem emulador; instrumentados locais com evidência no PR |
 | `codigo/apps/app-ios/**` | Regras de dependência, lint, pacotes compatíveis com Linux (`ci-app-ios`) | Sem Mac na CI; `scripts/verify.sh` completo, geração do projeto, `xcodebuild` e simulador são locais com evidência no PR |
 | `codigo/infra/**` | `cdk synth`/`cdk-nag`/`cdk diff` (`ci-infra`) | Ver [`infra-como-codigo`](infra-como-codigo/README.md) |
@@ -57,7 +58,7 @@ Comandos reais da fundação (iteração 06); a CI executa os que não dependem 
 | Todo o JS/TS (web, serviços, contratos, pacotes) | `codigo/` | `pnpm install` (CI: `--frozen-lockfile`), `pnpm -r typecheck`, `pnpm -r test`, `pnpm -r lint` (checagens de arquitetura), `pnpm -r build` |
 | Um pacote ou app JS/TS | `codigo/` | `pnpm --filter <pacote> typecheck\|test\|lint\|build` (ex.: `@mfp/web-app-shell`, `"./apps/web-app/**"`, `@mfp/web-admin-app`, `@mfp/landing-page`). Um script por comando: em `typecheck test`, o `test` vira argumento do `typecheck` e não roda. Vários de uma vez: `pnpm --filter <pacote> run "/^(typecheck\|test\|lint\|build)$/"` (sem as barras invertidas, que são só da tabela) |
 | Serviço CQRS (cada lado) | `codigo/servicos/servicos-cqrs/<servico>/{command-side,query-side}` | `pnpm typecheck`, `pnpm test` (inclui o teste de arquitetura), `pnpm build` (bundle esbuild por função) |
-| Android | `codigo/apps/app-android` | `./gradlew assembleDevDebug testDevDebugUnitTest verifyArchitecture` (PR); `assembleProdDebug`/release no merge |
+| Android | `codigo/apps/app-android` | `./gradlew testDebugUnitTest testDevDebugUnitTest testMockDebugUnitTest testProdDebugUnitTest :core:common:test :core:config:test :core:contracts:test verifyArchitecture :app:assembleDevDebug` (PR); `assembleProdDebug`/release no merge |
 | iOS (local, Mac) | `codigo/apps/app-ios` | `scripts/verify.sh`; `scripts/generate-project.sh` (variável `XCODEGEN` aponta para o binário); `xcodebuild -project MyFamilyPal.xcodeproj -scheme MyFamilyPal-Dev -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build`; testes no simulador pelo MCP do Xcode (`claude mcp add --transport stdio xcode -- xcrun mcpbridge`) ou `xcodebuild test` |
 | Android instrumentado (local) | `codigo/apps/app-android` | Gradle Managed Devices (tarefa do grupo de dispositivos, a criar; um emulador por vez, com o `emulator-5554` desligado, `DEC-672`); `adb` para capturas e vídeo |
 | Ambiente local | `codigo/` | `pnpm local:up`, `pnpm local:status`, `pnpm local:seed`, `pnpm local:down`, `pnpm --filter @mfp/ambiente-local test` ([`codigo/ambiente-local`](../codigo/ambiente-local/README.md)) |
