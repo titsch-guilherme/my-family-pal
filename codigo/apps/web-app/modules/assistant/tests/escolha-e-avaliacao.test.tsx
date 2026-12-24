@@ -110,6 +110,23 @@ describe('RF-IA-CONVERSA-017 Avaliar a resposta', () => {
     expect(gateway.ratings).toEqual([]);
   });
 
+  it('does not thank for a reason that did not arrive, and keeps it to be sent again', async () => {
+    const gateway = await open(new ScriptedGateway(), answer);
+    await click('Não ajudou');
+    await click('Informação errada');
+    gateway.rateResult = () => Promise.reject(new Error('500'));
+    const sendReason = () => act(async () => void fireEvent.click(screen.getAllByRole('button', { name: 'Enviar' })[0]!));
+    await sendReason();
+    expect(screen.getByRole('alert')).toBeTruthy();
+    expect(screen.queryByText('Obrigado pelo retorno.')).toBeNull();
+    expect(pressed('Informação errada')).toBe('true');
+    gateway.rateResult = () => Promise.resolve();
+    await sendReason();
+    expect(gateway.ratings.at(-1)).toEqual(['a', { rating: 'not_helped', reason: 'wrong_information', shareConversation: false }]);
+    expect(screen.getByText('Obrigado pelo retorno.')).toBeTruthy();
+    expect(screen.queryByRole('alert')).toBeNull();
+  });
+
   it('goes back and says so when the rating does not arrive, and waits for the connection', async () => {
     const gateway = new ScriptedGateway();
     gateway.rateResult = () => Promise.reject(new Error('500'));
