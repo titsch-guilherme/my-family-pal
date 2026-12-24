@@ -3811,7 +3811,7 @@
       "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "a066e4f393581d70",
+      "hash": "e73f6ce11041f6d0",
       "historico": [
         {
           "rodada": "2026-12-12-r09",
@@ -4023,6 +4023,20 @@
           "hash": "a066e4f393581d70",
           "hash_anterior": "7d48879203f5a0bc",
           "feedback": "correção mecânica (DEC-003: o texto segue o requisito e a tela aprovados); DIV-1185"
+        },
+        {
+          "rodada": "2026-12-24-r35",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: um texto já aprovado ganhou destinos do web, como pede a RN-APP-DADOS-007; nenhum texto mudou",
+          "divergencias": [
+            "DIV-1600"
+          ],
+          "hash": "e73f6ce11041f6d0",
+          "hash_anterior": "a066e4f393581d70",
+          "feedback": "correção mecânica (DEC-054: um texto já aprovado ganhou destinos do web, como pede a RN-APP-DADOS-007; nenhum texto mudou); DIV-1600"
         }
       ]
     },

@@ -170,10 +170,38 @@ export function DiaryPage() {
     />
   );
 
+  const day = dayTitle(date, today);
+  const dayNav = (
+    <div className="mfp-nutri-day">
+      <IconButton label={t.diary.previousDay} onClick={() => go({ date: addDays(date, -1) })}>
+        <BackIcon />
+      </IconButton>
+      <button type="button" className="mfp-nutri-day__label" aria-label={`${day.title}, ${day.subtitle}. ${t.diary.pickAnotherDate}`} onClick={() => dateInput.current?.showPicker?.()}>
+        {day.title}
+        <small>{day.subtitle}</small>
+      </button>
+      <input
+        ref={dateInput}
+        type="date"
+        aria-label={t.diary.pickAnotherDate}
+        className="mfp-visually-hidden"
+        value={date}
+        onChange={(e) => e.target.value && go({ date: e.target.value })}
+      />
+      <IconButton label={t.diary.nextDay} onClick={() => go({ date: addDays(date, 1) })}>
+        <NextIcon />
+      </IconButton>
+    </div>
+  );
+
   if (contextQuery.isPending || (diary.isPending && !!context)) {
+    // The day and whose diary it is are known before the data: they stay at hand while it loads.
     return (
-      <Screen centered gap={4} topBar={topBar}>
-        <Loading />
+      <Screen centered gap={4} className="mfp-pane--floating" topBar={topBar}>
+        <DestinationSectionNav className="mfp-nutri-sections" />
+        {context ? <MemberChips context={context} memberId={memberId} onPick={(m) => go({ member: m })} /> : null}
+        {dayNav}
+        <Loading shape="day" what={t.nav.diary} />
       </Screen>
     );
   }
@@ -189,7 +217,6 @@ export function DiaryPage() {
   const memberName = params.self ? t.nutrition.you : (params.member?.displayName ?? '');
   const future = date > today;
   const canLog = !future && date <= addDays(today, 1);
-  const day = dayTitle(date, today);
   const addLink = (meal: Meal) => `${routes.diary.root()}/add${params.query({ meal })}`;
   const favorites = new Set((quick.data?.favorites ?? []).map((f) => `${f.itemKind}#${f.itemId}`));
   const memberLabel = params.member?.displayName ?? context.memberNames[memberId] ?? '';
@@ -404,26 +431,7 @@ export function DiaryPage() {
       <MemberChips context={context} memberId={memberId} onPick={(m) => go({ member: m })} />
       {!params.self && params.member ? <Banner tone="info">{params.member.kind === 'dependent' ? t.diary.dependentBanner(params.member.displayName) : t.diary.otherAdultBanner(params.member.displayName)}</Banner> : null}
       {online ? null : <Banner tone="warning">{t.diary.offlineBanner}</Banner>}
-      <div className="mfp-nutri-day">
-        <IconButton label={t.diary.previousDay} onClick={() => go({ date: addDays(date, -1) })}>
-          <BackIcon />
-        </IconButton>
-        <button type="button" className="mfp-nutri-day__label" aria-label={`${day.title}, ${day.subtitle}. ${t.diary.pickAnotherDate}`} onClick={() => dateInput.current?.showPicker?.()}>
-          {day.title}
-          <small>{day.subtitle}</small>
-        </button>
-        <input
-          ref={dateInput}
-          type="date"
-          aria-label={t.diary.pickAnotherDate}
-          className="mfp-visually-hidden"
-          value={date}
-          onChange={(e) => e.target.value && go({ date: e.target.value })}
-        />
-        <IconButton label={t.diary.nextDay} onClick={() => go({ date: addDays(date, 1) })}>
-          <NextIcon />
-        </IconButton>
-      </div>
+      {dayNav}
       {date !== today ? (
         <Button variant="text" size="sm" onClick={() => go({ date: today })}>
           {t.nutrition.today}
