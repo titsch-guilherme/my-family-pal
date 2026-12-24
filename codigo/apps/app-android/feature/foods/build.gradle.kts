@@ -25,4 +25,5 @@ dependencies {
     testImplementation(libs.roborazzi.compose)
     // In-memory adapters of the tests and captures (ADR-0051).
     testImplementation(project(":feature:foods:fake"))
+    testImplementation(libs.ktor.client.mock)
 }

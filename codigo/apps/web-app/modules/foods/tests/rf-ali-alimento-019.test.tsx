@@ -22,7 +22,7 @@ describe('RF-ALI-ALIMENTO-019 Refeições em que o alimento entra no cardápio',
     fireEvent.click(within(onTheMenu()).getByRole('button', { name: /Usar ao gerar o cardápio/ }));
     await formReady();
     expect(await heading('Usar no cardápio')).toBeTruthy();
-    expect(screen.getByText('O cardápio pode sugerir o Pão de queijo da vó nas refeições marcadas, na medida padrão. Sem nenhuma marcada, ele só entra pelo diário.')).toBeTruthy();
+    expect(screen.getByText('O cardápio pode sugerir Pão de queijo da vó nas refeições marcadas, na medida padrão. Sem nenhuma marcada, ele só entra pelo diário.')).toBeTruthy();
     fireEvent.click(check('Lanches'));
     fireEvent.click(check('Café da manhã'));
     await click('Salvar');

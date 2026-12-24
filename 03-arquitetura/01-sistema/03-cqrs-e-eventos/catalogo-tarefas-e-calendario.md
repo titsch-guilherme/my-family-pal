@@ -8,7 +8,7 @@ atualizado: 2026-12-24
 
 # Catálogo — `servico-tarefas-e-calendario` e `servico-notificacoes`
 
-Commands, queries e eventos do módulo `01-requisitos-funcionais/08-tarefas-e-calendario`. **Proposta:** os schemas em `codigo/contratos/planner` e `codigo/contratos/notifications` são escritos depois da aprovação dos requisitos; até lá, os nomes e campos daqui podem mudar.
+Commands, queries e eventos do módulo `01-requisitos-funcionais/08-tarefas-e-calendario`. **Proposta:** os schemas em `codigo/contratos/planner` e `codigo/contratos/notifications` ainda não foram escritos (os requisitos foram aprovados em 2026-12-24); até lá, os nomes e campos daqui podem mudar.
 
 Convenções (envelope, versionamento, idempotência): [`README.md`](README.md). Endereços: `/api/planner/v1/...` e `/api/notifications/v1/...`.
 

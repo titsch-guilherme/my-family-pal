@@ -1,6 +1,5 @@
 {
   "modulo": "03-saude-e-exercicios",
-  "atualizado": "2026-12-24T02:53:04",
   "itens": {
     "MOD:03-saude-e-exercicios": {
       "tipo": "MOD",
@@ -3812,7 +3811,7 @@
       "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "a114786942afec5e",
+      "hash": "6e73ab169902ecd6",
       "historico": [
         {
           "rodada": "2026-12-12-r09",
@@ -3962,12 +3961,40 @@
           "feedback": "correção mecânica (DEC-054: o merge junta textos já aprovados, os da r34 do 03 e os da main); DIV-1151"
         },
         {
+          "rodada": "2026-12-23-r34",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: o merge junta textos já aprovados, os da r34 do 03 e os da main",
+          "divergencias": [
+            "DIV-1151"
+          ],
+          "hash": "ff98298fa79d2d4c",
+          "hash_anterior": "a62b8d30ece93bf5",
+          "feedback": "correção mecânica (DEC-054: o merge junta textos já aprovados, os da r34 do 03 e os da main); DIV-1151"
+        },
+        {
           "rodada": "2026-12-24-r35",
           "data": "2026-12-24",
           "revisor": "Guilherme",
           "decisao": "aprovado",
           "feedback": "",
           "hash": "a114786942afec5e"
+        },
+        {
+          "rodada": "2026-12-24-r35",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: o merge junta textos já aprovados, os da r35 do 03 e os da main",
+          "divergencias": [
+            "DIV-1321"
+          ],
+          "hash": "6e73ab169902ecd6",
+          "hash_anterior": "a114786942afec5e",
+          "feedback": "correção mecânica (DEC-054: o merge junta textos já aprovados, os da r35 do 03 e os da main); DIV-1321"
         }
       ]
     },
@@ -6613,7 +6640,7 @@
     },
     {
       "data": "2026-12-24",
-      "gerado_em": "2026-12-24T02:53:04",
+      "gerado_em": "2026-12-24T09:26:05",
       "total_rf": 57,
       "prontos": 53,
       "percentual": 93.0,

@@ -1,6 +1,5 @@
 {
   "modulo": "01-identidade-e-familia",
-  "atualizado": "2026-12-24T01:12:42",
   "itens": {
     "MOD:01-identidade-e-familia": {
       "tipo": "MOD",
@@ -8313,7 +8312,7 @@
     },
     {
       "data": "2026-12-24",
-      "gerado_em": "2026-12-24T01:12:42",
+      "gerado_em": "2026-12-24T09:25:43",
       "total_rf": 65,
       "prontos": 65,
       "percentual": 100.0,
@@ -8324,7 +8323,7 @@
         "PQ": 32,
         "RF": 65,
         "CAP": 7,
-        "ART": 2,
+        "ART": 1,
         "CT": 65,
         "TELA": 20,
         "FLUXO": 4,
