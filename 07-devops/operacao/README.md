@@ -3,7 +3,7 @@ id: DEVOPS-OPERACAO
 status: aprovado
 deriva_de: [03-arquitetura/01-sistema/07-infraestrutura, 03-arquitetura/01-sistema/08-observabilidade-e-feature-toggles, 02-requisitos-nao-funcionais/01-sistema/disponibilidade-e-resiliencia, 02-requisitos-nao-funcionais/01-sistema/custos, 08-governanca/atas-e-decisoes/2026-12-07-revisao-do-responsavel.md]
 afeta: [api-agente, servicos-cqrs, landing-page, web-app, web-admin-app, app-android, app-ios, codigo/infra]
-atualizado: 2026-12-14
+atualizado: 2026-12-24
 aprovado_em: 2026-12-07   # revisão do responsável (iteração 07)
 ---
 
@@ -78,6 +78,15 @@ Prova que a passkey sozinha satisfaz o MFA obrigatório, com o autenticador de r
 A senha provisória vale 72 horas. Vencida, reenviar com `aws cognito-idp admin-create-user --user-pool-id <UserPoolId> --username <e-mail> --message-action RESEND --profile mfp-dev`; um deploy novo não a renova.
 
 O resultado, com data, vai para o ADR-0060. Se o passo 4 falhar, vale o plano B do §8, que é decisão do responsável.
+
+### 3.3 Ligar o modelo do assistente numa conta
+
+Uma vez por conta e por modelo, antes de tirar o assistente da lista de módulos escondidos. Quem faz aceita os termos de uso do modelo em nome da conta, então é ato do responsável, com um perfil que possa assinar no AWS Marketplace (`mfp-dev` em dev). A função do assistente não tem essa permissão.
+
+1. Conferir que a exceção do modelo na `region-allowlist` está aplicada (DEC-1004, app `org` pelo `deploy-platform.yml`).
+2. Conferir o acesso, com o id de `assistant.model` em `envs/<ambiente>.ts` sem o `us.`: `aws bedrock get-foundation-model-availability --model-id anthropic.claude-haiku-5-5 --region us-east-1 --profile mfp-dev`.
+3. Se `agreementAvailability.status` não for `AVAILABLE`, fazer a primeira chamada, que inicia a assinatura: `aws bedrock-runtime converse --model-id us.anthropic.claude-haiku-5-5 --messages '[{"role":"user","content":[{"text":"oi"}]}]' --region us-east-1 --profile mfp-dev`. A assinatura pode levar até 15 minutos; enquanto isso, a resposta é `AccessDeniedException`.
+4. **Passa** quando o passo 3 devolver um texto. Depois, mandar uma mensagem ao assistente em dev e ver o painel `mfp-dev-assistente` no CloudWatch.
 
 ## 4. Backups e recuperação
 
