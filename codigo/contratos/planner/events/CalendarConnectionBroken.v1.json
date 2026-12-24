@@ -41,5 +41,17 @@
   },
   "required": [
     "reason"
+  ],
+  "anyOf": [
+    {
+      "required": [
+        "connectionId"
+      ]
+    },
+    {
+      "required": [
+        "calendarId"
+      ]
+    }
   ]
 }

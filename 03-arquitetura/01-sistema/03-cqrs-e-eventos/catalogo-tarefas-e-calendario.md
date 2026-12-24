@@ -48,9 +48,9 @@ Convenções (envelope, versionamento, idempotência): [`README.md`](README.md).
 | `CMD-CreateEvent` | adulto da família | `title`, `when` (`start` e `end?` em UTC, ou `startDate` e `endDate?` no dia inteiro), `memberIds?`, `location?`, `notes?`, `recurrence?`, `reminders?`, `timeZone?` | `EVT-CalendarEventCreated`, `EVT-ReminderScheduled` | `create_event` | simples | RF-TAR-CALENDARIO-002, RF-TAR-LEMBRETE-003 |
 | `CMD-UpdateEvent` | adulto da família | `eventId`, `occurrenceDate?`, `scope`, `changes`, `expectedVersion` | `EVT-CalendarEventUpdated`, `EVT-ReminderScheduled`, `EVT-ReminderCancelled` | `update_event` | simples | RF-TAR-CALENDARIO-003, RF-TAR-LEMBRETE-003 |
 | `CMD-DeleteEvent` | adulto da família | `eventId`, `occurrenceDate?`, `scope` | `EVT-CalendarEventDeleted`, `EVT-ReminderCancelled` | `delete_event` | simples | RF-TAR-CALENDARIO-003 |
-| `CMD-StartCalendarConnection` | adulto da família | `provider` (`google`), `platform`, `connectionId?` (reconectar) | — | não exposto | nenhuma | RF-TAR-AGENDA-001, RF-TAR-AGENDA-005 |
+| `CMD-StartCalendarConnection` | adulto da família; com `connectionId`, só quem conectou | `provider` (`google`), `platform`, `connectionId?` (reconectar) | — | não exposto | nenhuma | RF-TAR-AGENDA-001, RF-TAR-AGENDA-005 |
 | `CMD-FinishCalendarConnection` | adulto da família que começou | `state`, `code` | `EVT-CalendarAccountConnected` | não exposto | nenhuma | RF-TAR-AGENDA-001, RF-TAR-AGENDA-005 |
-| `CMD-SubscribeCalendarLink` | adulto da família | `calendarId?` (trocar o link que parou), `url`, `name`, `ownerMemberId?`, `detail` | `EVT-ExternalCalendarAdded` ou `EVT-ExternalCalendarUpdated` | não exposto | nenhuma | RF-TAR-AGENDA-002, RF-TAR-AGENDA-005 |
+| `CMD-SubscribeCalendarLink` | adulto da família; com `calendarId`, só quem conectou | `calendarId?` (trocar o link que parou), `url`, `name`, `ownerMemberId?`, `detail` | `EVT-ExternalCalendarAdded` ou `EVT-ExternalCalendarUpdated` | não exposto | nenhuma | RF-TAR-AGENDA-002, RF-TAR-AGENDA-005 |
 | `CMD-UpdateExternalCalendar` | quem conectou | `calendarId`, `enabled`, `name`, `ownerMemberId?`, `detail` (`full`, `busyOnly`) | `EVT-ExternalCalendarUpdated` | não exposto | nenhuma | RF-TAR-AGENDA-003 |
 | `CMD-RefreshExternalCalendar` | adulto da família | `calendarId?`; no máximo uma vez por minuto | `EVT-ExternalCalendarSynced` | não exposto | nenhuma | RF-TAR-AGENDA-004 |
 | `CMD-RemoveExternalCalendar` | quem conectou; administrador | `calendarId` | `EVT-ExternalCalendarRemoved` | não exposto | simples | RF-TAR-AGENDA-006 |
@@ -105,7 +105,7 @@ O calendário também usa, direto no app, `QRY-GetWeeklyMenu` (alimentação) e 
 | `EVT-ExternalCalendarUpdated` | `calendarId`, `enabled`, `detail` | RF-TAR-AGENDA-003 |
 | `EVT-ExternalCalendarRemoved` | `calendarId` | RF-TAR-AGENDA-006 |
 | `EVT-ExternalCalendarSynced` | `calendarId`, contagens | RF-TAR-AGENDA-004 |
-| `EVT-ReminderScheduled` | `reminderId`, `fireAt`, `recipientMemberIds`, `category`, `target`, título cifrado | RF-TAR-LEMBRETE-002, RF-TAR-LEMBRETE-003 |
+| `EVT-ReminderScheduled` | `reminderId`, `fireAt`, `itemAt`, `recipientMemberIds`, `category`, `target`, título cifrado | RF-TAR-LEMBRETE-002, RF-TAR-LEMBRETE-003 |
 | `EVT-ReminderCancelled` | `reminderId` | RF-TAR-LEMBRETE-002, RF-TAR-LEMBRETE-003 |
 
 ## `servico-notificacoes` (slug `notifications`)
@@ -114,7 +114,7 @@ O calendário também usa, direto no app, `QRY-GetWeeklyMenu` (alimentação) e 
 
 | ID | Quem pode | Entrada principal | Eventos | Ferramenta do assistente | Confirmação | Requisitos |
 |---|---|---|---|---|---|---|
-| `CMD-RegisterDevice` | self | `platform`, `pushToken`, `locale` | `EVT-DeviceRegistered` | não exposto | nenhuma | RF-TAR-LEMBRETE-001 |
+| `CMD-RegisterDevice` | self | `deviceId`, `platform`, `pushToken`, `locale` | `EVT-DeviceRegistered` | não exposto | nenhuma | RF-TAR-LEMBRETE-001 |
 | `CMD-UnregisterDevice` | self | `deviceId` | — | não exposto | nenhuma | RF-TAR-LEMBRETE-001 |
 | `CMD-UpdateReminderPreferences` | self | `chores`, `events`, `hideDetails` | — | não exposto | nenhuma | RF-TAR-LEMBRETE-005 |
 
