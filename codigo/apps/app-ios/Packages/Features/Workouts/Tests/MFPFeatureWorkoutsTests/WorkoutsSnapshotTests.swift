@@ -63,6 +63,8 @@ import UIKit
             _ = SessionRules.logSet(&s, exercise: current, set: 0, value: LoggedSet(loadKg: 14, reps: 14), at: w.clock.now.addingTimeInterval(-2))
         }
         s.lastActivityAt = w.clock.now
+        // Como o protótipo e o Android: sem a indicação de carga fora do estado `sugestaoCarga` (só as 2 últimas sessões).
+        s.exercises[current].history = Array(s.exercises[current].history.sorted { $0.date > $1.date }.prefix(2))
         await w.store.save(s)
         let f = flow(w, member: member)
         f.session = s
@@ -348,6 +350,51 @@ import UIKit
         try await gravarSessao("execucao-treino-descanso-fim", w, f)
     }
 
+    /// Descanso de 90 s com 20 s corridos, como o `resting(20)` do Android.
+    private func descansando(_ w: World, aos segundos: TimeInterval = 20) async throws -> WorkoutsFlow {
+        let f = try await sessaoPullover(w, logFirst: true)
+        w.clock.advance(segundos - 2)
+        return f
+    }
+
+    @Test("[RF-SAU-EXECUCAO-011] execucao-treino-pausado")
+    func execucaoPausado() async throws {
+        let w = await World()
+        try await gravarSessao("execucao-treino-pausado", w, try await descansando(w)) { $0.togglePause() }
+    }
+
+    @Test("[RF-SAU-EXECUCAO-004] execucao-treino-descanso-pausado")
+    func execucaoDescansoPausado() async throws {
+        let w = await World()
+        try await gravarSessao("execucao-treino-descanso-pausado", w, try await descansando(w)) { $0.toggleRest() }
+    }
+
+    @Test("[RF-SAU-EXECUCAO-004] execucao-treino-descanso-ajustado")
+    func execucaoDescansoAjustado() async throws {
+        let w = await World()
+        try await gravarSessao("execucao-treino-descanso-ajustado", w, try await descansando(w, aos: 2)) { $0.adjustRest(by: 15) }
+    }
+
+    @Test("[RF-SAU-EXECUCAO-012] execucao-treino-sugestao-carga")
+    func execucaoSugestaoCarga() async throws {
+        let w = await World()
+        let f = try await sessaoPullover(w)
+        let dia = { (d: Int) in Date(timeIntervalSince1970: 1_764_028_800 + Double(d) * 86_400) }   // 25/11, a cada 3 dias
+        if var s = f.session {
+            let i = s.currentIndex
+            s.exercises[i].history = [[13, 12, 12], [12, 12, 12], [12, 12, 12]].enumerated().map { k, reps in
+                ExerciseHistoryEntry(sessionId: "s-tip-\(k)", date: dia(6 - k * 3), workoutName: "Puxar 1",
+                                     sets: reps.map { LoggedSet(loadKg: 14, reps: $0) })
+            }
+            s.exercises[i].historyRead = true
+            // Como o estado `sugestaoCarga` do protótipo: sem nota da última vez.
+            s.exercises[i].lastNote = nil
+            f.session = s
+            await w.store.save(s)
+        }
+        try await gravarSessao("execucao-treino-sugestao-carga", w, f) { $0.syncFields() }
+    }
+
     #if canImport(ActivityKit)
     /// Outside the app the rest shows as a Live Activity on the lock screen (ADR-0039). The system draws it there, so a
     /// test cannot reach the real lock screen: this draws the same view with the state the session publishes, on the
@@ -528,7 +575,7 @@ import UIKit
     func resumoIncompleto() async throws {
         let w = await World()
         let m = try await resumo(w, done: 6)
-        m.onAppear()
+        #expect(await m.requestSave() == false)
         try await gravarResumo("resumo-treino-incompleto", m)
     }
 

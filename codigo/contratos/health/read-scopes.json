@@ -9,7 +9,8 @@
     },
     "GetExercise": {
       "kinds": [
-        "exercise"
+        "exercise",
+        "video"
       ],
       "item": {
         "kind": "exercise",
@@ -110,6 +111,16 @@
         "kind": "profile",
         "param": "memberId"
       }
+    },
+    "GetHomeHealthSummary": {
+      "kinds": [
+        "plan",
+        "workout",
+        "session",
+        "goal",
+        "entry",
+        "assessment"
+      ]
     }
   }
 }

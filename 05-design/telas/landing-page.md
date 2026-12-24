@@ -144,7 +144,7 @@ Componentes criados para a landing, hoje em [`design-system/componentes/3-aprova
 3. **No modo lista de espera (lançamento), "Quero ser avisado" é a ação primária**; depois do lançamento do app, **"Usar no navegador"** (abeto) na ordem do computador, com os selos ao lado (RN-LND-INICIO-005). "Entrar" no cabeçalho fica `--secondary` para não competir.
 4. **Numeração só no "Como funciona"** (é sequência) e nos passos da exclusão de conta. "Em breve" não é numerado nem ordenado (a ordem do roadmap é hipótese).
 5. **Sem rótulos em caixa alta acima dos títulos**, sem prova social e sem preço.
-6. **Aviso de cookies com "Recusar" e "Aceitar" do mesmo peso** (`--secondary` nos dois), como pede o ConsentBanner e RF-LND-COOKIES-002. A prévia do ConsentBanner usa `--outline`/`--primary`; ela precisa ser alinhada na revisão do componente.
+6. **Aviso de cookies com "Recusar" e "Aceitar" do mesmo peso** (`--secondary` nos dois), como pede o ConsentBanner e RF-LND-COOKIES-002. A prévia e o componente seguem os mesmos botões (DIV-541).
 7. **Texto longo:** coluna de 68 caracteres, corpo 17 px, sumário fixo no desktop e Accordion no celular; âncoras em inglês, iguais em pt-BR e en-US.
 8. **Exclusão de conta é informativa** e aponta para o fluxo autenticado (`PerfilAdulto` `confirmarExcluirConta`).
 9. **Personas no conteúdo:** os nomes do protótipo de família (Guilherme, Marina, Lia) e os exemplos do assistente vêm da jornada do Guilherme (cardápio com sobras, sem fritura para a criança).

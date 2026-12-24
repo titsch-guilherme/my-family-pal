@@ -51,13 +51,16 @@ export function CreateFamilyPage() {
       </EntryScreen>
     );
   }
-  if (noAccount && accountCreated) {
+  // Without the context there is no name to greet or suggest: any other failed read used to open the form empty, with
+  // the button off and no notice (DIV-1182). A failed new read keeps the form, with what was already read.
+  const loadFailed = !!context.error && !noAccount && !context.data;
+  if (loadFailed || (noAccount && accountCreated)) {
     return (
       <EntryScreen top={<BrandLogo />}>
         <EmptyState
           role="alert"
           tone="danger"
-          title={t.create.error}
+          title={loadFailed ? t.common.network : t.create.error}
           actions={
             <Button
               onClick={() => {

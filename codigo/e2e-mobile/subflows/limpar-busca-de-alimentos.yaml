@@ -1,0 +1,10 @@
+appId: ${APP_ID}
+name: "limpar a busca de Alimentos"
+---
+# A lista de Alimentos mantém o texto da busca ao voltar de um cadastro ou de um detalhe: apaga para ver tudo.
+- extendedWaitUntil:
+    visible: "Buscar alimento"
+    timeout: 20000
+- tapOn: "Buscar alimento"
+- eraseText: 30
+- runFlow: fechar-teclado.yaml

@@ -5,7 +5,7 @@ import { analyticsAllowed, decide, type Analytics, type ConsentChoice, type Cons
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 
 export interface ConsentState {
-  /** `undefined` until the browser choice is read (pre-rendered HTML shows no notice: nothing loads before it). */
+  /** `undefined` until the browser choice is read (the pre-rendered notice is still pending; nothing loads before it). */
   readonly choice: ConsentChoice | null | undefined;
   readonly panelOpen: boolean;
   readonly decide: (status: ConsentStatus) => void;

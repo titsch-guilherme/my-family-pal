@@ -1,0 +1,2775 @@
+{
+  "data_de_referencia": "2026-12-13",
+  "contrato": "backoffice",
+  "respostas": {
+    "AdminGetMyOperator": [
+      {
+        "caso": "administrador",
+        "params": {},
+        "result": {
+          "operator": {
+            "operatorId": "op_rafa",
+            "name": "Rafa",
+            "email": "rafa@my-family-pal.com",
+            "roles": [
+              "platform-admin"
+            ],
+            "status": "active",
+            "factors": {
+              "passkeys": 1,
+              "totp": true
+            },
+            "lastAccessAt": "2026-12-13T11:14:00-03:00"
+          },
+          "channel": "web",
+          "recentPasskeyUntil": null,
+          "sessionExpiresAt": "2026-12-13T17:14:00-03:00"
+        }
+      },
+      {
+        "caso": "suporte",
+        "params": {},
+        "result": {
+          "operator": {
+            "operatorId": "op_bia",
+            "name": "Bia",
+            "email": "bia@my-family-pal.com",
+            "roles": [
+              "support"
+            ],
+            "status": "active",
+            "factors": {
+              "passkeys": 1,
+              "totp": true
+            },
+            "lastAccessAt": "2026-12-13T11:14:00-03:00"
+          },
+          "channel": "web",
+          "recentPasskeyUntil": null,
+          "sessionExpiresAt": "2026-12-13T17:14:00-03:00"
+        }
+      },
+      {
+        "caso": "curador",
+        "params": {},
+        "result": {
+          "operator": {
+            "operatorId": "op_caio",
+            "name": "Caio",
+            "email": "caio@my-family-pal.com",
+            "roles": [
+              "catalog-curator"
+            ],
+            "status": "active",
+            "factors": {
+              "passkeys": 1,
+              "totp": true
+            },
+            "lastAccessAt": "2026-12-13T11:14:00-03:00"
+          },
+          "channel": "web",
+          "recentPasskeyUntil": null,
+          "sessionExpiresAt": "2026-12-13T17:14:00-03:00"
+        }
+      },
+      {
+        "caso": "leitura",
+        "params": {},
+        "result": {
+          "operator": {
+            "operatorId": "op_dani",
+            "name": "Dani",
+            "email": "dani@my-family-pal.com",
+            "roles": [
+              "read-only"
+            ],
+            "status": "active",
+            "factors": {
+              "passkeys": 1,
+              "totp": true
+            },
+            "lastAccessAt": "2026-12-13T11:14:00-03:00"
+          },
+          "channel": "web",
+          "recentPasskeyUntil": null,
+          "sessionExpiresAt": "2026-12-13T17:14:00-03:00"
+        }
+      }
+    ],
+    "AdminListOperators": [
+      {
+        "caso": "lista",
+        "params": {},
+        "result": {
+          "items": [
+            {
+              "operatorId": "op_rafa",
+              "name": "Rafa",
+              "email": "rafa@my-family-pal.com",
+              "roles": [
+                "platform-admin"
+              ],
+              "status": "active",
+              "factors": {
+                "passkeys": 1,
+                "totp": true
+              },
+              "lastAccessAt": "2026-12-13T11:30:00-03:00"
+            },
+            {
+              "operatorId": "op_bia",
+              "name": "Bia",
+              "email": "bia@my-family-pal.com",
+              "roles": [
+                "support"
+              ],
+              "status": "active",
+              "factors": {
+                "passkeys": 1,
+                "totp": true
+              },
+              "lastAccessAt": "2026-12-13T11:14:00-03:00"
+            },
+            {
+              "operatorId": "op_caio",
+              "name": "Caio",
+              "email": "caio@my-family-pal.com",
+              "roles": [
+                "catalog-curator"
+              ],
+              "status": "active",
+              "factors": {
+                "passkeys": 1,
+                "totp": true
+              },
+              "lastAccessAt": "2026-12-13T10:31:00-03:00"
+            },
+            {
+              "operatorId": "op_dani",
+              "name": "Dani",
+              "email": "dani@my-family-pal.com",
+              "roles": [
+                "read-only"
+              ],
+              "status": "invited",
+              "factors": {
+                "passkeys": 0,
+                "totp": false
+              },
+              "lastAccessAt": null,
+              "invitedAt": "2026-12-12T16:20:00-03:00",
+              "inviteExpiresAt": "2026-12-15T16:20:00-03:00"
+            }
+          ],
+          "nextCursor": null
+        }
+      }
+    ],
+    "AdminListConnectedClients": [
+      {
+        "caso": "clientes",
+        "params": {},
+        "result": {
+          "items": [
+            {
+              "connectionId": "con_1",
+              "operatorId": "op_rafa",
+              "operatorName": "Rafa",
+              "client": "Claude Code",
+              "kind": "mcp",
+              "connectedAt": "2026-12-13T08:00:00-03:00",
+              "lastUsedAt": "2026-12-13T11:14:00-03:00"
+            },
+            {
+              "connectionId": "con_2",
+              "operatorId": "op_bia",
+              "operatorName": "Bia",
+              "client": "Claude Code",
+              "kind": "mcp",
+              "connectedAt": "2026-12-13T08:00:00-03:00",
+              "lastUsedAt": "2026-12-13T11:14:00-03:00"
+            },
+            {
+              "connectionId": "con_3",
+              "operatorId": "op_caio",
+              "operatorName": "Caio",
+              "client": "Script de importação",
+              "kind": "api",
+              "connectedAt": "2026-12-13T08:00:00-03:00",
+              "lastUsedAt": "2026-12-13T11:14:00-03:00"
+            }
+          ],
+          "nextCursor": null,
+          "registeredClients": [
+            {
+              "client": "Claude Code",
+              "kind": "mcp",
+              "redirect": "http://localhost (porta livre)"
+            },
+            {
+              "client": "Claude Desktop",
+              "kind": "mcp",
+              "redirect": "http://localhost (porta livre)"
+            },
+            {
+              "client": "Script de importação",
+              "kind": "api",
+              "redirect": null
+            }
+          ]
+        }
+      }
+    ],
+    "AdminSearchAuditLog": [
+      {
+        "caso": "lista",
+        "params": {},
+        "result": {
+          "items": [
+            {
+              "auditId": "aud_01JF…9QX",
+              "at": "2026-12-13T11:14:03-03:00",
+              "operatorId": "op_bia",
+              "operatorName": "Bia",
+              "roles": [
+                "support"
+              ],
+              "channel": "mcp",
+              "client": "Claude Code",
+              "operation": "AdminRemoveMember",
+              "target": {
+                "type": "family",
+                "id": "fam_7Q2K",
+                "label": "Família de Guilherme"
+              },
+              "reason": {
+                "category": "support",
+                "text": "Pedido do administrador da família (caso 4830)"
+              },
+              "outcome": "done",
+              "errorCode": null,
+              "correlationId": "cor_01JF9QX",
+              "recentPasskey": true,
+              "changes": [
+                {
+                  "field": "role",
+                  "before": "member",
+                  "after": null
+                }
+              ]
+            },
+            {
+              "auditId": "aud_01JF8AA",
+              "at": "2026-12-13T11:02:00-03:00",
+              "operatorId": "op_rafa",
+              "operatorName": "Rafa",
+              "roles": [
+                "platform-admin"
+              ],
+              "channel": "web",
+              "client": "web-admin-app",
+              "operation": "AdminBlockFamily",
+              "target": {
+                "type": "family",
+                "id": "fam_S0UZ",
+                "label": "Família Souza"
+              },
+              "reason": {
+                "category": "abuse",
+                "text": "abuso"
+              },
+              "outcome": "done",
+              "errorCode": null,
+              "correlationId": "cor_01JF8AA",
+              "recentPasskey": false
+            },
+            {
+              "auditId": "aud_01JF7AB",
+              "at": "2026-12-13T10:42:00-03:00",
+              "operatorId": "op_bia",
+              "operatorName": "Bia",
+              "roles": [
+                "support"
+              ],
+              "channel": "web",
+              "client": "web-admin-app",
+              "operation": "AdminGetFamily",
+              "target": {
+                "type": "family",
+                "id": "fam_7Q2K",
+                "label": "Família de Guilherme"
+              },
+              "reason": {
+                "category": "support",
+                "text": "caso 4821"
+              },
+              "outcome": "done",
+              "errorCode": null,
+              "correlationId": "cor_01JF7AB",
+              "recentPasskey": false
+            },
+            {
+              "auditId": "aud_01JF7AA",
+              "at": "2026-12-13T10:41:00-03:00",
+              "operatorId": "op_bia",
+              "operatorName": "Bia",
+              "roles": [
+                "support"
+              ],
+              "channel": "web",
+              "client": "web-admin-app",
+              "operation": "AdminRevealSensitiveData",
+              "target": {
+                "type": "user",
+                "id": "usr_M4R1",
+                "label": "Marina"
+              },
+              "reason": {
+                "category": "support",
+                "text": "caso 4821"
+              },
+              "outcome": "done",
+              "errorCode": null,
+              "correlationId": "cor_01JF7AA",
+              "recentPasskey": false
+            },
+            {
+              "auditId": "aud_01JF6AA",
+              "at": "2026-12-13T10:31:00-03:00",
+              "operatorId": "op_caio",
+              "operatorName": "Caio",
+              "roles": [
+                "catalog-curator"
+              ],
+              "channel": "web",
+              "client": "web-admin-app",
+              "operation": "AdminApplyCatalogBatch",
+              "target": {
+                "type": "batch",
+                "id": "L-0043",
+                "label": "Catálogo base"
+              },
+              "reason": {
+                "category": "data-correction",
+                "text": "revisão TACO"
+              },
+              "outcome": "done",
+              "errorCode": null,
+              "correlationId": "cor_01JF6AA",
+              "recentPasskey": false
+            },
+            {
+              "auditId": "aud_01JF5AA",
+              "at": "2026-12-13T09:40:00-03:00",
+              "operatorId": "op_bia",
+              "operatorName": "Bia",
+              "roles": [
+                "support"
+              ],
+              "channel": "web",
+              "client": "web-admin-app",
+              "operation": "AdminSearchAccounts",
+              "target": {
+                "type": "none",
+                "id": null,
+                "label": null
+              },
+              "reason": null,
+              "outcome": "done",
+              "errorCode": null,
+              "correlationId": "cor_01JF5AA",
+              "recentPasskey": false
+            }
+          ],
+          "nextCursor": null
+        }
+      },
+      {
+        "caso": "filtrada",
+        "params": {
+          "targetId": "fam_7Q2K"
+        },
+        "result": {
+          "items": [
+            {
+              "auditId": "aud_01JF…9QX",
+              "at": "2026-12-13T11:14:03-03:00",
+              "operatorId": "op_bia",
+              "operatorName": "Bia",
+              "roles": [
+                "support"
+              ],
+              "channel": "mcp",
+              "client": "Claude Code",
+              "operation": "AdminRemoveMember",
+              "target": {
+                "type": "family",
+                "id": "fam_7Q2K",
+                "label": "Família de Guilherme"
+              },
+              "reason": {
+                "category": "support",
+                "text": "Pedido do administrador da família (caso 4830)"
+              },
+              "outcome": "done",
+              "errorCode": null,
+              "correlationId": "cor_01JF9QX",
+              "recentPasskey": true,
+              "changes": [
+                {
+                  "field": "role",
+                  "before": "member",
+                  "after": null
+                }
+              ]
+            },
+            {
+              "auditId": "aud_01JF7AB",
+              "at": "2026-12-13T10:42:00-03:00",
+              "operatorId": "op_bia",
+              "operatorName": "Bia",
+              "roles": [
+                "support"
+              ],
+              "channel": "web",
+              "client": "web-admin-app",
+              "operation": "AdminGetFamily",
+              "target": {
+                "type": "family",
+                "id": "fam_7Q2K",
+                "label": "Família de Guilherme"
+              },
+              "reason": {
+                "category": "support",
+                "text": "caso 4821"
+              },
+              "outcome": "done",
+              "errorCode": null,
+              "correlationId": "cor_01JF7AB",
+              "recentPasskey": false
+            }
+          ],
+          "nextCursor": null
+        }
+      },
+      {
+        "caso": "pelaApi",
+        "params": {
+          "channel": "api"
+        },
+        "result": {
+          "items": [
+            {
+              "auditId": "aud_01JF3A0",
+              "at": "2026-12-13T11:14:03-03:00",
+              "operatorId": "op_bia",
+              "operatorName": "Bia",
+              "roles": [
+                "support"
+              ],
+              "channel": "api",
+              "client": "Script de atendimento",
+              "operation": "AdminGetWeeklyMenu",
+              "target": {
+                "type": "family",
+                "id": "fam_7Q2K",
+                "label": "Família de Guilherme"
+              },
+              "reason": {
+                "category": "support",
+                "text": "Pedido do administrador da família (caso 4830)"
+              },
+              "outcome": "done",
+              "errorCode": null,
+              "correlationId": "cor_01JF3A0",
+              "recentPasskey": true,
+              "changes": []
+            },
+            {
+              "auditId": "aud_01JF3A1",
+              "at": "2026-12-13T11:14:03-03:00",
+              "operatorId": "op_bia",
+              "operatorName": "Bia",
+              "roles": [
+                "support"
+              ],
+              "channel": "api",
+              "client": "Script de atendimento",
+              "operation": "AdminGenerateWeeklyMenu",
+              "target": {
+                "type": "family",
+                "id": "fam_7Q2K",
+                "label": "Família de Guilherme"
+              },
+              "reason": {
+                "category": "support",
+                "text": "Pedido do administrador da família (caso 4830)"
+              },
+              "outcome": "done",
+              "errorCode": null,
+              "correlationId": "cor_01JF3A1",
+              "recentPasskey": true,
+              "changes": []
+            },
+            {
+              "auditId": "aud_01JF3A2",
+              "at": "2026-12-13T11:14:03-03:00",
+              "operatorId": "op_bia",
+              "operatorName": "Bia",
+              "roles": [
+                "support"
+              ],
+              "channel": "api",
+              "client": "Script de atendimento",
+              "operation": "AdminBlockUser",
+              "target": {
+                "type": "user",
+                "id": "usr_M4R1",
+                "label": "Marina"
+              },
+              "reason": {
+                "category": "support",
+                "text": "Pedido do administrador da família (caso 4830)"
+              },
+              "outcome": "done",
+              "errorCode": null,
+              "correlationId": "cor_01JF3A2",
+              "recentPasskey": true,
+              "changes": []
+            }
+          ],
+          "nextCursor": null
+        }
+      }
+    ]
+  },
+  "respostas_de_outros_servicos": {
+    "family": {
+      "AdminSearchAccounts": [
+        {
+          "caso": "resultados",
+          "params": {
+            "term": "guilherme"
+          },
+          "result": {
+            "items": [
+              {
+                "kind": "user",
+                "id": "usr_GU1L",
+                "name": "Guilherme",
+                "email": "guilherme@exemplo.com",
+                "familyId": "fam_7Q2K",
+                "familyName": "Família de Guilherme",
+                "familyRole": "admin",
+                "status": "active",
+                "lastAccessAt": "2026-12-13T08:12:00-03:00"
+              },
+              {
+                "kind": "family",
+                "id": "fam_7Q2K",
+                "name": "Família de Guilherme",
+                "memberCount": 5,
+                "status": "active",
+                "lastAccessAt": "2026-12-13T09:58:00-03:00"
+              },
+              {
+                "kind": "user",
+                "id": "usr_G5OU",
+                "name": "Guilherme Souza",
+                "email": "g.souza@exemplo.com",
+                "familyId": "fam_S0UZ",
+                "familyName": "Família Souza",
+                "familyRole": "member",
+                "status": "blocked",
+                "lastAccessAt": "2026-11-28T20:00:00-03:00"
+              }
+            ],
+            "nextCursor": null
+          }
+        },
+        {
+          "caso": "semResultados",
+          "params": {
+            "term": "joana"
+          },
+          "result": {
+            "items": [],
+            "nextCursor": null
+          }
+        }
+      ],
+      "AdminGetUser": [
+        {
+          "caso": "ficha",
+          "params": {
+            "userId": "usr_M4R1",
+            "reason": {
+              "category": "support",
+              "text": "caso 4821"
+            }
+          },
+          "result": {
+            "userId": "usr_M4R1",
+            "name": "Marina",
+            "email": "marina@exemplo.com",
+            "loginProvider": "google",
+            "createdAt": "2026-12-03T18:02:00-03:00",
+            "lastAccessAt": "2026-12-13T09:58:00-03:00",
+            "status": "active",
+            "block": null,
+            "locale": "pt-BR",
+            "unitSystem": "metric",
+            "family": {
+              "familyId": "fam_7Q2K",
+              "name": "Família de Guilherme",
+              "role": "member",
+              "joinedAt": "2026-12-03T18:02:00-03:00"
+            },
+            "sessions": [
+              {
+                "device": "android",
+                "lastUsedAt": "2026-12-13T09:58:00-03:00"
+              },
+              {
+                "device": "web",
+                "lastUsedAt": "2026-12-12T21:05:00-03:00"
+              }
+            ],
+            "openPrivacyRequests": []
+          }
+        },
+        {
+          "caso": "bloqueado",
+          "params": {
+            "userId": "usr_M4R1",
+            "reason": {
+              "category": "support",
+              "text": "caso 4821"
+            }
+          },
+          "result": {
+            "userId": "usr_M4R1",
+            "name": "Marina",
+            "email": "marina@exemplo.com",
+            "loginProvider": "google",
+            "createdAt": "2026-12-03T18:02:00-03:00",
+            "lastAccessAt": "2026-12-13T09:58:00-03:00",
+            "status": "blocked",
+            "block": {
+              "since": "2026-12-13T10:42:00-03:00",
+              "by": "Bia",
+              "reasonCategory": "abuse"
+            },
+            "locale": "pt-BR",
+            "unitSystem": "metric",
+            "family": {
+              "familyId": "fam_7Q2K",
+              "name": "Família de Guilherme",
+              "role": "member",
+              "joinedAt": "2026-12-03T18:02:00-03:00"
+            },
+            "sessions": [],
+            "openPrivacyRequests": []
+          }
+        },
+        {
+          "caso": "mcp",
+          "params": {
+            "userId": "usr_GU1L",
+            "reason": {
+              "category": "support",
+              "text": "caso 4821"
+            }
+          },
+          "result": {
+            "userId": "usr_GU1L",
+            "name": "Guilherme",
+            "email": "guilherme@exemplo.com",
+            "loginProvider": "google",
+            "createdAt": "2026-12-02T18:00:00-03:00",
+            "lastAccessAt": "2026-12-13T08:12:00-03:00",
+            "status": "active",
+            "block": null,
+            "locale": "pt-BR",
+            "unitSystem": "metric",
+            "family": {
+              "familyId": "fam_7Q2K",
+              "name": "Família de Guilherme",
+              "role": "admin",
+              "joinedAt": "2026-12-02T18:00:00-03:00"
+            },
+            "sessions": [
+              {
+                "device": "android",
+                "lastUsedAt": "2026-12-13T08:12:00-03:00"
+              }
+            ],
+            "openPrivacyRequests": []
+          }
+        },
+        {
+          "caso": "dependente",
+          "params": {
+            "userId": "usr_L1A0",
+            "reason": {
+              "category": "support",
+              "text": "caso 4821"
+            }
+          },
+          "result": {
+            "userId": "usr_L1A0",
+            "name": "Lia",
+            "email": "lia@exemplo.com",
+            "loginProvider": "google",
+            "createdAt": "2026-12-04T10:00:00-03:00",
+            "lastAccessAt": "2026-12-12T17:00:00-03:00",
+            "status": "active",
+            "block": null,
+            "locale": "pt-BR",
+            "unitSystem": "metric",
+            "family": {
+              "familyId": "fam_7Q2K",
+              "name": "Família de Guilherme",
+              "role": "dependent",
+              "joinedAt": "2026-12-04T10:00:00-03:00"
+            },
+            "sessions": [
+              {
+                "device": "android",
+                "lastUsedAt": "2026-12-12T17:00:00-03:00"
+              }
+            ],
+            "openPrivacyRequests": []
+          }
+        }
+      ],
+      "AdminGetFamily": [
+        {
+          "caso": "ficha",
+          "params": {
+            "familyId": "fam_7Q2K",
+            "reason": {
+              "category": "support",
+              "text": "caso 4821"
+            }
+          },
+          "result": {
+            "familyId": "fam_7Q2K",
+            "name": "Família de Guilherme",
+            "createdAt": "2026-12-02T18:00:00-03:00",
+            "status": "active",
+            "block": null,
+            "members": [
+              {
+                "memberId": "mbr_gui",
+                "displayName": "Guilherme",
+                "kind": "adult",
+                "role": "admin",
+                "status": "active",
+                "userId": "usr_GU1L",
+                "email": "guilherme@exemplo.com",
+                "guardians": [],
+                "lastAccessAt": "2026-12-13T08:12:00-03:00"
+              },
+              {
+                "memberId": "mbr_mar",
+                "displayName": "Marina",
+                "kind": "adult",
+                "role": "member",
+                "status": "active",
+                "userId": "usr_M4R1",
+                "email": "marina@exemplo.com",
+                "guardians": [],
+                "lastAccessAt": "2026-12-13T09:58:00-03:00"
+              },
+              {
+                "memberId": "mbr_ped",
+                "displayName": "Pedro",
+                "kind": "adult",
+                "role": "member",
+                "status": "pending",
+                "userId": null,
+                "email": null,
+                "guardians": [],
+                "lastAccessAt": null
+              },
+              {
+                "memberId": "mbr_ana",
+                "displayName": "Ana",
+                "kind": "adult",
+                "role": "member",
+                "status": "pending",
+                "userId": null,
+                "email": null,
+                "guardians": [],
+                "lastAccessAt": null
+              },
+              {
+                "memberId": "mbr_lia",
+                "displayName": "Lia",
+                "kind": "dependent",
+                "role": "dependent",
+                "status": "active",
+                "userId": null,
+                "email": null,
+                "guardians": [
+                  "Guilherme",
+                  "Marina"
+                ],
+                "lastAccessAt": null
+              }
+            ],
+            "invites": [
+              {
+                "inviteId": "inv_ped",
+                "memberId": "mbr_ped",
+                "invitedName": "Pedro",
+                "type": "join",
+                "status": "valid",
+                "createdAt": "2026-12-12T19:10:00-03:00",
+                "expiresAt": "2026-12-19T19:10:00-03:00"
+              },
+              {
+                "inviteId": "inv_ana",
+                "memberId": "mbr_ana",
+                "invitedName": "Ana",
+                "type": "join",
+                "status": "expired",
+                "createdAt": "2026-11-28T12:00:00-03:00",
+                "expiresAt": "2026-12-05T12:00:00-03:00"
+              }
+            ]
+          }
+        },
+        {
+          "caso": "bloqueada",
+          "params": {
+            "familyId": "fam_7Q2K",
+            "reason": {
+              "category": "support",
+              "text": "caso 4821"
+            }
+          },
+          "result": {
+            "familyId": "fam_7Q2K",
+            "name": "Família de Guilherme",
+            "createdAt": "2026-12-02T18:00:00-03:00",
+            "status": "blocked",
+            "block": {
+              "since": "2026-12-13T11:02:00-03:00",
+              "by": "Rafa",
+              "reasonCategory": "abuse"
+            },
+            "members": [
+              {
+                "memberId": "mbr_gui",
+                "displayName": "Guilherme",
+                "kind": "adult",
+                "role": "admin",
+                "status": "active",
+                "userId": "usr_GU1L",
+                "email": "guilherme@exemplo.com",
+                "guardians": [],
+                "lastAccessAt": "2026-12-13T08:12:00-03:00"
+              },
+              {
+                "memberId": "mbr_mar",
+                "displayName": "Marina",
+                "kind": "adult",
+                "role": "member",
+                "status": "active",
+                "userId": "usr_M4R1",
+                "email": "marina@exemplo.com",
+                "guardians": [],
+                "lastAccessAt": "2026-12-13T09:58:00-03:00"
+              },
+              {
+                "memberId": "mbr_ped",
+                "displayName": "Pedro",
+                "kind": "adult",
+                "role": "member",
+                "status": "pending",
+                "userId": null,
+                "email": null,
+                "guardians": [],
+                "lastAccessAt": null
+              },
+              {
+                "memberId": "mbr_ana",
+                "displayName": "Ana",
+                "kind": "adult",
+                "role": "member",
+                "status": "pending",
+                "userId": null,
+                "email": null,
+                "guardians": [],
+                "lastAccessAt": null
+              },
+              {
+                "memberId": "mbr_lia",
+                "displayName": "Lia",
+                "kind": "dependent",
+                "role": "dependent",
+                "status": "active",
+                "userId": null,
+                "email": null,
+                "guardians": [
+                  "Guilherme",
+                  "Marina"
+                ],
+                "lastAccessAt": null
+              }
+            ],
+            "invites": [
+              {
+                "inviteId": "inv_ped",
+                "memberId": "mbr_ped",
+                "invitedName": "Pedro",
+                "type": "join",
+                "status": "valid",
+                "createdAt": "2026-12-12T19:10:00-03:00",
+                "expiresAt": "2026-12-19T19:10:00-03:00"
+              },
+              {
+                "inviteId": "inv_ana",
+                "memberId": "mbr_ana",
+                "invitedName": "Ana",
+                "type": "join",
+                "status": "expired",
+                "createdAt": "2026-11-28T12:00:00-03:00",
+                "expiresAt": "2026-12-05T12:00:00-03:00"
+              }
+            ]
+          }
+        },
+        {
+          "caso": "promovida",
+          "params": {
+            "familyId": "fam_7Q2K",
+            "reason": {
+              "category": "support",
+              "text": "caso 4821"
+            }
+          },
+          "result": {
+            "familyId": "fam_7Q2K",
+            "name": "Família de Guilherme",
+            "createdAt": "2026-12-02T18:00:00-03:00",
+            "status": "active",
+            "block": null,
+            "members": [
+              {
+                "memberId": "mbr_gui",
+                "displayName": "Guilherme",
+                "kind": "adult",
+                "role": "admin",
+                "status": "active",
+                "userId": "usr_GU1L",
+                "email": "guilherme@exemplo.com",
+                "guardians": [],
+                "lastAccessAt": "2026-12-13T08:12:00-03:00"
+              },
+              {
+                "memberId": "mbr_mar",
+                "displayName": "Marina",
+                "kind": "adult",
+                "role": "admin",
+                "status": "active",
+                "userId": "usr_M4R1",
+                "email": "marina@exemplo.com",
+                "guardians": [],
+                "lastAccessAt": "2026-12-13T09:58:00-03:00"
+              },
+              {
+                "memberId": "mbr_ped",
+                "displayName": "Pedro",
+                "kind": "adult",
+                "role": "member",
+                "status": "pending",
+                "userId": null,
+                "email": null,
+                "guardians": [],
+                "lastAccessAt": null
+              },
+              {
+                "memberId": "mbr_ana",
+                "displayName": "Ana",
+                "kind": "adult",
+                "role": "member",
+                "status": "pending",
+                "userId": null,
+                "email": null,
+                "guardians": [],
+                "lastAccessAt": null
+              },
+              {
+                "memberId": "mbr_lia",
+                "displayName": "Lia",
+                "kind": "dependent",
+                "role": "dependent",
+                "status": "active",
+                "userId": null,
+                "email": null,
+                "guardians": [
+                  "Guilherme",
+                  "Marina"
+                ],
+                "lastAccessAt": null
+              }
+            ],
+            "invites": [
+              {
+                "inviteId": "inv_ped",
+                "memberId": "mbr_ped",
+                "invitedName": "Pedro",
+                "type": "join",
+                "status": "valid",
+                "createdAt": "2026-12-12T19:10:00-03:00",
+                "expiresAt": "2026-12-19T19:10:00-03:00"
+              },
+              {
+                "inviteId": "inv_ana",
+                "memberId": "mbr_ana",
+                "invitedName": "Ana",
+                "type": "join",
+                "status": "expired",
+                "createdAt": "2026-11-28T12:00:00-03:00",
+                "expiresAt": "2026-12-05T12:00:00-03:00"
+              }
+            ]
+          }
+        }
+      ],
+      "AdminGetFamilyTimeline": [
+        {
+          "caso": "familia",
+          "params": {
+            "familyId": "fam_7Q2K",
+            "reason": {
+              "category": "support",
+              "text": "caso 4821"
+            }
+          },
+          "result": {
+            "items": [
+              {
+                "at": "2026-12-13T10:42:00-03:00",
+                "type": "team",
+                "event": "AdminGetFamily",
+                "summaryKey": "familyOpened",
+                "actor": {
+                  "type": "operator",
+                  "name": "Bia"
+                },
+                "channel": "web",
+                "subjectMemberId": null
+              },
+              {
+                "at": "2026-12-12T19:10:00-03:00",
+                "type": "family",
+                "event": "MemberInvited",
+                "summaryKey": "memberInvited",
+                "actor": {
+                  "type": "user",
+                  "name": "Guilherme"
+                },
+                "channel": "app",
+                "subjectMemberId": "mbr_ped"
+              },
+              {
+                "at": "2026-12-05T12:00:00-03:00",
+                "type": "family",
+                "event": "InviteExpired",
+                "summaryKey": "inviteExpired",
+                "actor": {
+                  "type": "system",
+                  "name": null
+                },
+                "channel": null,
+                "subjectMemberId": "mbr_ana"
+              },
+              {
+                "at": "2026-12-03T18:02:00-03:00",
+                "type": "family",
+                "event": "InviteAccepted",
+                "summaryKey": "inviteAccepted",
+                "actor": {
+                  "type": "user",
+                  "name": "Marina"
+                },
+                "channel": "app",
+                "subjectMemberId": "mbr_mar"
+              },
+              {
+                "at": "2026-12-02T18:00:00-03:00",
+                "type": "family",
+                "event": "FamilyCreated",
+                "summaryKey": "familyCreated",
+                "actor": {
+                  "type": "user",
+                  "name": "Guilherme"
+                },
+                "channel": "app",
+                "subjectMemberId": null
+              }
+            ],
+            "nextCursor": null
+          }
+        },
+        {
+          "caso": "usuario",
+          "params": {
+            "userId": "usr_M4R1",
+            "reason": {
+              "category": "support",
+              "text": "caso 4821"
+            }
+          },
+          "result": {
+            "items": [
+              {
+                "at": "2026-12-13T09:58:00-03:00",
+                "type": "account",
+                "event": "UserSignedIn",
+                "summaryKey": "userSignedIn",
+                "actor": {
+                  "type": "user",
+                  "name": "Marina"
+                },
+                "channel": "app",
+                "subjectMemberId": "mbr_mar"
+              },
+              {
+                "at": "2026-12-13T09:40:00-03:00",
+                "type": "team",
+                "event": "AdminGetUser",
+                "summaryKey": "userOpened",
+                "actor": {
+                  "type": "operator",
+                  "name": "Bia"
+                },
+                "channel": "web",
+                "subjectMemberId": "mbr_mar"
+              },
+              {
+                "at": "2026-12-12T21:05:00-03:00",
+                "type": "nutrition",
+                "event": "MacroTargetsChanged",
+                "summaryKey": "proteinTargetChanged",
+                "actor": {
+                  "type": "user",
+                  "name": "Marina"
+                },
+                "channel": "app",
+                "subjectMemberId": "mbr_mar"
+              },
+              {
+                "at": "2026-12-05T19:30:00-03:00",
+                "type": "nutrition",
+                "event": "AssistantTurn",
+                "summaryKey": "assistantAskedMenu",
+                "actor": {
+                  "type": "agent",
+                  "name": "Marina"
+                },
+                "channel": "agent",
+                "subjectMemberId": "mbr_mar"
+              },
+              {
+                "at": "2026-12-03T18:02:00-03:00",
+                "type": "family",
+                "event": "InviteAccepted",
+                "summaryKey": "inviteAccepted",
+                "actor": {
+                  "type": "user",
+                  "name": "Marina"
+                },
+                "channel": "app",
+                "subjectMemberId": "mbr_mar"
+              }
+            ],
+            "nextCursor": null
+          }
+        }
+      ],
+      "AdminGetUserDataExport": [
+        {
+          "caso": "preparando",
+          "params": {
+            "exportId": "exp_01",
+            "reason": {
+              "category": "privacy",
+              "text": "caso 4821"
+            }
+          },
+          "result": {
+            "exportId": "exp_01",
+            "status": "preparing",
+            "parts": [
+              {
+                "service": "family",
+                "status": "pending"
+              },
+              {
+                "service": "nutrition",
+                "status": "pending"
+              },
+              {
+                "service": "health",
+                "status": "pending"
+              },
+              {
+                "service": "agent",
+                "status": "pending"
+              }
+            ],
+            "download": null
+          }
+        },
+        {
+          "caso": "pronta",
+          "params": {
+            "exportId": "exp_01",
+            "reason": {
+              "category": "privacy",
+              "text": "caso 4821"
+            }
+          },
+          "result": {
+            "exportId": "exp_01",
+            "status": "ready",
+            "parts": [
+              {
+                "service": "family",
+                "status": "ready"
+              },
+              {
+                "service": "nutrition",
+                "status": "ready"
+              },
+              {
+                "service": "health",
+                "status": "ready"
+              },
+              {
+                "service": "agent",
+                "status": "ready"
+              }
+            ],
+            "download": {
+              "url": "https://exemplo.com/exp_01.zip",
+              "fileName": "exp_01.zip",
+              "expiresAt": "2026-12-20T11:00:00-03:00"
+            }
+          }
+        }
+      ],
+      "AdminListMemberMcpAccess": [
+        {
+          "caso": "liberados",
+          "params": {},
+          "result": {
+            "items": [
+              {
+                "familyId": "fam_7Q2K",
+                "familyName": "Família de Guilherme",
+                "memberId": "mbr_gui",
+                "userId": "usr_GU1L",
+                "memberName": "Guilherme",
+                "status": "granted",
+                "grantedBy": "Rafa",
+                "grantedAt": "2026-12-05T10:55:00-03:00",
+                "lastUsedAt": "2026-12-13T12:40:00-03:00",
+                "connectedClients": 1
+              },
+              {
+                "familyId": "fam_AND1",
+                "familyName": "Família Andrade",
+                "memberId": "mbr_pau",
+                "userId": "usr_PAU1",
+                "memberName": "Paula",
+                "status": "granted",
+                "grantedBy": "Rafa",
+                "grantedAt": "2026-12-06T09:00:00-03:00",
+                "lastUsedAt": null,
+                "connectedClients": 0
+              }
+            ],
+            "nextCursor": null
+          }
+        },
+        {
+          "caso": "historico",
+          "params": {
+            "memberId": "mbr_gui"
+          },
+          "result": {
+            "items": [
+              {
+                "familyId": "fam_7Q2K",
+                "familyName": "Família de Guilherme",
+                "memberId": "mbr_gui",
+                "userId": "usr_GU1L",
+                "memberName": "Guilherme",
+                "status": "granted",
+                "grantedBy": "Rafa",
+                "grantedAt": "2026-12-05T10:55:00-03:00",
+                "lastUsedAt": "2026-12-13T12:40:00-03:00",
+                "connectedClients": 1,
+                "history": [
+                  {
+                    "at": "2026-12-05T10:55:00-03:00",
+                    "change": "granted",
+                    "cause": "operator",
+                    "by": "Rafa",
+                    "reason": {
+                      "category": "other",
+                      "text": "Teste com a equipe"
+                    },
+                    "channel": "web"
+                  },
+                  {
+                    "at": "2026-12-04T18:20:00-03:00",
+                    "change": "revoked",
+                    "cause": "user-blocked",
+                    "by": null,
+                    "reason": null,
+                    "channel": null
+                  },
+                  {
+                    "at": "2026-12-03T09:10:00-03:00",
+                    "change": "granted",
+                    "cause": "operator",
+                    "by": "Rafa",
+                    "reason": {
+                      "category": "support",
+                      "text": "Pedido do membro (caso 4790)"
+                    },
+                    "channel": "mcp"
+                  }
+                ]
+              }
+            ],
+            "nextCursor": null
+          }
+        },
+        {
+          "caso": "naoLiberado",
+          "params": {
+            "memberId": "mbr_mar"
+          },
+          "result": {
+            "items": [
+              {
+                "familyId": "fam_7Q2K",
+                "familyName": "Família de Guilherme",
+                "memberId": "mbr_mar",
+                "userId": "usr_M4R1",
+                "memberName": "Marina",
+                "status": "not_granted",
+                "grantedBy": null,
+                "grantedAt": null,
+                "lastUsedAt": null,
+                "connectedClients": 0
+              }
+            ],
+            "nextCursor": null
+          }
+        },
+        {
+          "caso": "vazio",
+          "params": {},
+          "result": {
+            "items": [],
+            "nextCursor": null
+          }
+        }
+      ]
+    },
+    "nutrition": {
+      "AdminSearchBaseFoods": [
+        {
+          "caso": "lista",
+          "params": {
+            "term": "arroz",
+            "status": "any"
+          },
+          "result": {
+            "items": [
+              {
+                "baseFoodId": "ali_00231",
+                "name": "Arroz branco cozido",
+                "category": "Cereais",
+                "origin": "usda",
+                "status": "active",
+                "verified": true,
+                "energyKcalPer100": 128,
+                "state": "solid",
+                "version": 4,
+                "usedByFamilies": 1204
+              },
+              {
+                "baseFoodId": "ali_00232",
+                "name": "Arroz integral cozido",
+                "category": "Cereais",
+                "origin": "usda",
+                "status": "active",
+                "verified": false,
+                "energyKcalPer100": 124,
+                "state": "solid",
+                "version": 1,
+                "usedByFamilies": 0
+              },
+              {
+                "baseFoodId": "ali_03118",
+                "name": "Arroz parboilizado Tio João",
+                "category": "Cereais",
+                "origin": "open-food-facts",
+                "status": "active",
+                "verified": false,
+                "energyKcalPer100": 352,
+                "state": "solid",
+                "version": 1,
+                "usedByFamilies": 0,
+                "brand": "Tio João",
+                "barcode": "7893500018469"
+              },
+              {
+                "baseFoodId": "ali_05510",
+                "name": "Arroz doce",
+                "category": "Sobremesas",
+                "origin": "team",
+                "status": "inactive",
+                "verified": false,
+                "energyKcalPer100": 160,
+                "state": "solid",
+                "version": 1,
+                "usedByFamilies": 0
+              }
+            ],
+            "nextCursor": null,
+            "total": 124
+          }
+        }
+      ],
+      "AdminGetBaseFood": [
+        {
+          "caso": "versao4",
+          "params": {
+            "baseFoodId": "ali_00231"
+          },
+          "result": {
+            "item": {
+              "baseFoodId": "ali_00231",
+              "origin": "usda",
+              "status": "active",
+              "verified": true,
+              "version": 4,
+              "updatedAt": "2026-12-10T15:00:00-03:00",
+              "name": "Arroz branco cozido",
+              "state": "solid",
+              "category": "Cereais",
+              "basis": {
+                "kind": "per100"
+              },
+              "values": {
+                "kcal": 128,
+                "proteinG": 2.5,
+                "carbsG": 28.1,
+                "fatG": 0.3
+              },
+              "measures": [
+                {
+                  "kind": "custom",
+                  "name": "colher de servir",
+                  "baseAmount": 45
+                }
+              ]
+            },
+            "history": [
+              {
+                "version": 4,
+                "at": "2026-12-10T15:00:00-03:00",
+                "by": "Caio",
+                "channel": "web",
+                "batchId": "L-0042",
+                "reason": "Selo \"Verificado\"",
+                "changes": [
+                  {
+                    "field": "verified",
+                    "before": false,
+                    "after": true
+                  }
+                ]
+              },
+              {
+                "version": 3,
+                "at": "2026-12-10T14:20:00-03:00",
+                "by": "Caio",
+                "channel": "web",
+                "batchId": null,
+                "reason": "Porção \"colher de servir\"",
+                "changes": [
+                  {
+                    "field": "measures",
+                    "before": null,
+                    "after": "1 colher de servir (45 g)"
+                  }
+                ]
+              },
+              {
+                "version": 1,
+                "at": "2026-12-01T09:00:00-03:00",
+                "by": "sistema",
+                "channel": "api",
+                "batchId": null,
+                "reason": "Importado do USDA",
+                "changes": []
+              }
+            ]
+          }
+        },
+        {
+          "caso": "versao5",
+          "params": {
+            "baseFoodId": "ali_00231"
+          },
+          "result": {
+            "item": {
+              "baseFoodId": "ali_00231",
+              "origin": "usda",
+              "status": "active",
+              "verified": true,
+              "version": 5,
+              "updatedAt": "2026-12-13T11:30:00-03:00",
+              "name": "Arroz branco cozido",
+              "state": "solid",
+              "category": "Cereais",
+              "basis": {
+                "kind": "per100"
+              },
+              "values": {
+                "kcal": 128,
+                "proteinG": 2.7,
+                "carbsG": 28.1,
+                "fatG": 0.3
+              },
+              "measures": [
+                {
+                  "kind": "custom",
+                  "name": "colher de servir",
+                  "baseAmount": 45
+                }
+              ]
+            },
+            "history": [
+              {
+                "version": 5,
+                "at": "2026-12-13T11:30:00-03:00",
+                "by": "Caio",
+                "channel": "web",
+                "batchId": null,
+                "reason": "Correção pela tabela TACO, sugestão de família",
+                "changes": [
+                  {
+                    "field": "values.proteinG",
+                    "before": 2.5,
+                    "after": 2.7
+                  }
+                ]
+              },
+              {
+                "version": 4,
+                "at": "2026-12-10T15:00:00-03:00",
+                "by": "Caio",
+                "channel": "web",
+                "batchId": "L-0042",
+                "reason": "Selo \"Verificado\"",
+                "changes": [
+                  {
+                    "field": "verified",
+                    "before": false,
+                    "after": true
+                  }
+                ]
+              },
+              {
+                "version": 3,
+                "at": "2026-12-10T14:20:00-03:00",
+                "by": "Caio",
+                "channel": "web",
+                "batchId": null,
+                "reason": "Porção \"colher de servir\"",
+                "changes": [
+                  {
+                    "field": "measures",
+                    "before": null,
+                    "after": "1 colher de servir (45 g)"
+                  }
+                ]
+              },
+              {
+                "version": 1,
+                "at": "2026-12-01T09:00:00-03:00",
+                "by": "sistema",
+                "channel": "api",
+                "batchId": null,
+                "reason": "Importado do USDA",
+                "changes": []
+              }
+            ]
+          }
+        }
+      ],
+      "AdminListFoodSuggestions": [
+        {
+          "caso": "sugestoes",
+          "params": {},
+          "result": {
+            "items": [
+              {
+                "suggestionId": "sug_1",
+                "barcode": "7896496917013",
+                "name": "Granola Mãe Terra Tradicional",
+                "energyKcalPer100": 410,
+                "state": "solid",
+                "familiesCount": 1,
+                "firstSeenAt": "2026-12-11T10:00:00-03:00",
+                "possibleDuplicateOf": null
+              },
+              {
+                "suggestionId": "sug_2",
+                "barcode": "7896066301365",
+                "name": "Pão de forma integral Wickbold",
+                "state": "solid",
+                "familiesCount": 1,
+                "firstSeenAt": "2026-12-12T10:00:00-03:00",
+                "possibleDuplicateOf": "ali_04110"
+              }
+            ],
+            "nextCursor": null
+          }
+        }
+      ],
+      "AdminListCatalogBatches": [
+        {
+          "caso": "lista",
+          "params": {},
+          "result": {
+            "items": [
+              {
+                "batchId": "L-0043",
+                "kind": "change",
+                "fileName": "nutrientes-taco-dez.csv",
+                "submittedBy": "Caio",
+                "submittedAt": "2026-12-13T10:05:00-03:00",
+                "channel": "web",
+                "state": "applied",
+                "progress": {
+                  "done": 1200,
+                  "total": 1200
+                },
+                "counts": {
+                  "lines": 1200,
+                  "valid": 1198,
+                  "invalid": 2,
+                  "applied": 1198,
+                  "skipped": 2,
+                  "familiesAffected": 3410
+                },
+                "previewExpiresAt": "2026-12-14T10:05:00-03:00",
+                "undoUntil": "2027-01-12T10:31:00-03:00",
+                "undoOf": null,
+                "report": null
+              },
+              {
+                "batchId": "L-0044",
+                "kind": "change",
+                "fileName": "verificar-cereais.jsonl",
+                "submittedBy": "Caio",
+                "submittedAt": "2026-12-13T11:20:00-03:00",
+                "channel": "web",
+                "state": "preview-ready",
+                "progress": {
+                  "done": 86,
+                  "total": 86
+                },
+                "counts": {
+                  "lines": 86,
+                  "valid": 86,
+                  "invalid": 0
+                },
+                "previewExpiresAt": "2026-12-14T11:20:00-03:00",
+                "undoUntil": null,
+                "undoOf": null,
+                "report": null
+              },
+              {
+                "batchId": "L-0042",
+                "kind": "undo",
+                "fileName": null,
+                "submittedBy": "Rafa",
+                "submittedAt": "2026-12-10T15:00:00-03:00",
+                "channel": "web",
+                "state": "applied",
+                "progress": {
+                  "done": 40,
+                  "total": 40
+                },
+                "counts": {
+                  "lines": 40,
+                  "valid": 40,
+                  "invalid": 0,
+                  "applied": 40,
+                  "skipped": 0
+                },
+                "previewExpiresAt": null,
+                "undoUntil": null,
+                "undoOf": null,
+                "report": null
+              }
+            ],
+            "nextCursor": null
+          }
+        }
+      ],
+      "AdminGetCatalogBatch": [
+        {
+          "caso": "validando",
+          "params": {
+            "batchId": "L-0043"
+          },
+          "result": {
+            "batch": {
+              "batchId": "L-0043",
+              "kind": "change",
+              "fileName": "nutrientes-taco-dez.csv",
+              "submittedBy": "Caio",
+              "submittedAt": "2026-12-13T10:05:00-03:00",
+              "channel": "web",
+              "state": "validating",
+              "progress": {
+                "done": 420,
+                "total": 1200
+              },
+              "counts": {
+                "lines": 1200,
+                "valid": 0,
+                "invalid": 0
+              },
+              "previewExpiresAt": null,
+              "undoUntil": null,
+              "undoOf": null,
+              "report": null
+            },
+            "lines": [],
+            "nextCursor": null
+          }
+        },
+        {
+          "caso": "previa",
+          "params": {
+            "batchId": "L-0043",
+            "lines": "all"
+          },
+          "result": {
+            "batch": {
+              "batchId": "L-0043",
+              "kind": "change",
+              "fileName": "nutrientes-taco-dez.csv",
+              "submittedBy": "Caio",
+              "submittedAt": "2026-12-13T10:05:00-03:00",
+              "channel": "web",
+              "state": "preview-ready",
+              "progress": {
+                "done": 1200,
+                "total": 1200
+              },
+              "counts": {
+                "lines": 1200,
+                "valid": 1198,
+                "invalid": 2,
+                "familiesAffected": 3410
+              },
+              "previewExpiresAt": "2026-12-14T10:05:00-03:00",
+              "undoUntil": null,
+              "undoOf": null,
+              "report": null
+            },
+            "lines": [
+              {
+                "line": 3,
+                "baseFoodId": "ali_00102",
+                "name": "Feijão carioca cozido",
+                "result": "invalid",
+                "errors": [
+                  {
+                    "code": "negative-value",
+                    "field": "kcal"
+                  }
+                ],
+                "changes": [
+                  {
+                    "field": "kcal",
+                    "before": 76,
+                    "after": -5
+                  }
+                ]
+              },
+              {
+                "line": 918,
+                "baseFoodId": "ali_99999",
+                "name": null,
+                "result": "invalid",
+                "errors": [
+                  {
+                    "code": "item-not-found",
+                    "field": null
+                  }
+                ],
+                "changes": []
+              },
+              {
+                "line": 1,
+                "baseFoodId": "ali_00231",
+                "name": "Arroz branco cozido",
+                "result": "valid",
+                "errors": [],
+                "changes": [
+                  {
+                    "field": "proteinG",
+                    "before": 2.5,
+                    "after": 2.7
+                  }
+                ]
+              }
+            ],
+            "nextCursor": null
+          }
+        },
+        {
+          "caso": "vencida",
+          "params": {
+            "batchId": "L-0043"
+          },
+          "result": {
+            "batch": {
+              "batchId": "L-0043",
+              "kind": "change",
+              "fileName": "nutrientes-taco-dez.csv",
+              "submittedBy": "Caio",
+              "submittedAt": "2026-12-13T10:05:00-03:00",
+              "channel": "web",
+              "state": "preview-expired",
+              "progress": {
+                "done": 1200,
+                "total": 1200
+              },
+              "counts": {
+                "lines": 1200,
+                "valid": 1198,
+                "invalid": 2,
+                "familiesAffected": 3410
+              },
+              "previewExpiresAt": "2026-12-13T09:10:00-03:00",
+              "undoUntil": null,
+              "undoOf": null,
+              "report": null
+            },
+            "lines": [
+              {
+                "line": 3,
+                "baseFoodId": "ali_00102",
+                "name": "Feijão carioca cozido",
+                "result": "invalid",
+                "errors": [
+                  {
+                    "code": "negative-value",
+                    "field": "kcal"
+                  }
+                ],
+                "changes": [
+                  {
+                    "field": "kcal",
+                    "before": 76,
+                    "after": -5
+                  }
+                ]
+              },
+              {
+                "line": 918,
+                "baseFoodId": "ali_99999",
+                "name": null,
+                "result": "invalid",
+                "errors": [
+                  {
+                    "code": "item-not-found",
+                    "field": null
+                  }
+                ],
+                "changes": []
+              },
+              {
+                "line": 1,
+                "baseFoodId": "ali_00231",
+                "name": "Arroz branco cozido",
+                "result": "valid",
+                "errors": [],
+                "changes": [
+                  {
+                    "field": "proteinG",
+                    "before": 2.5,
+                    "after": 2.7
+                  }
+                ]
+              }
+            ],
+            "nextCursor": null
+          }
+        },
+        {
+          "caso": "aplicando",
+          "params": {
+            "batchId": "L-0043"
+          },
+          "result": {
+            "batch": {
+              "batchId": "L-0043",
+              "kind": "change",
+              "fileName": "nutrientes-taco-dez.csv",
+              "submittedBy": "Caio",
+              "submittedAt": "2026-12-13T10:05:00-03:00",
+              "channel": "web",
+              "state": "applying",
+              "progress": {
+                "done": 767,
+                "total": 1198
+              },
+              "counts": {
+                "lines": 1198,
+                "valid": 1198,
+                "invalid": 2,
+                "familiesAffected": 3410
+              },
+              "previewExpiresAt": "2026-12-14T10:05:00-03:00",
+              "undoUntil": null,
+              "undoOf": null,
+              "report": null
+            },
+            "lines": [],
+            "nextCursor": null
+          }
+        },
+        {
+          "caso": "aplicado",
+          "params": {
+            "batchId": "L-0043"
+          },
+          "result": {
+            "batch": {
+              "batchId": "L-0043",
+              "kind": "change",
+              "fileName": "nutrientes-taco-dez.csv",
+              "submittedBy": "Caio",
+              "submittedAt": "2026-12-13T10:05:00-03:00",
+              "channel": "web",
+              "state": "applied",
+              "progress": {
+                "done": 1200,
+                "total": 1200
+              },
+              "counts": {
+                "lines": 1200,
+                "valid": 1198,
+                "invalid": 2,
+                "applied": 1198,
+                "skipped": 2,
+                "familiesAffected": 3410
+              },
+              "previewExpiresAt": "2026-12-14T10:05:00-03:00",
+              "undoUntil": "2027-01-12T10:31:00-03:00",
+              "undoOf": null,
+              "report": null
+            },
+            "lines": [
+              {
+                "line": 1,
+                "baseFoodId": "ali_00231",
+                "name": "Arroz branco cozido",
+                "result": "applied",
+                "errors": [],
+                "changes": [
+                  {
+                    "field": "proteinG",
+                    "before": 2.5,
+                    "after": 2.7
+                  }
+                ]
+              }
+            ],
+            "nextCursor": null
+          }
+        }
+      ],
+      "AdminGetMemberData": [
+        {
+          "caso": "oculto",
+          "params": {
+            "familyId": "fam_7Q2K",
+            "memberId": "mbr_mar",
+            "reason": {
+              "category": "support",
+              "text": "caso 4821"
+            }
+          },
+          "result": {
+            "module": "nutrition",
+            "items": [
+              {
+                "key": "weeklyMenu",
+                "sensitive": false,
+                "value": {
+                  "plannedDays": 6,
+                  "days": 7
+                }
+              },
+              {
+                "key": "recipes",
+                "sensitive": false,
+                "value": {
+                  "count": 14
+                }
+              },
+              {
+                "key": "macroTargets",
+                "sensitive": true,
+                "value": null
+              },
+              {
+                "key": "dietaryRestrictions",
+                "sensitive": true,
+                "value": null
+              },
+              {
+                "key": "foodDiaryToday",
+                "sensitive": true,
+                "value": null
+              }
+            ]
+          }
+        },
+        {
+          "caso": "revelado",
+          "params": {
+            "familyId": "fam_7Q2K",
+            "memberId": "mbr_mar",
+            "reason": {
+              "category": "support",
+              "text": "caso 4821"
+            }
+          },
+          "result": {
+            "module": "nutrition",
+            "items": [
+              {
+                "key": "weeklyMenu",
+                "sensitive": false,
+                "value": {
+                  "plannedDays": 6,
+                  "days": 7
+                }
+              },
+              {
+                "key": "recipes",
+                "sensitive": false,
+                "value": {
+                  "count": 14
+                }
+              },
+              {
+                "key": "macroTargets",
+                "sensitive": true,
+                "value": {
+                  "proteinG": 110
+                }
+              },
+              {
+                "key": "dietaryRestrictions",
+                "sensitive": true,
+                "value": []
+              },
+              {
+                "key": "foodDiaryToday",
+                "sensitive": true,
+                "value": {
+                  "entries": 3,
+                  "kcal": 1240
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "health": {
+      "AdminGetMemberData": [
+        {
+          "caso": "oculto",
+          "params": {
+            "familyId": "fam_7Q2K",
+            "memberId": "mbr_mar",
+            "reason": {
+              "category": "support",
+              "text": "caso 4821"
+            }
+          },
+          "result": {
+            "module": "health",
+            "items": [
+              {
+                "key": "workoutPlan",
+                "sensitive": true,
+                "value": null
+              },
+              {
+                "key": "goals",
+                "sensitive": true,
+                "value": null
+              },
+              {
+                "key": "lastProgress",
+                "sensitive": true,
+                "value": null
+              }
+            ]
+          }
+        },
+        {
+          "caso": "revelado",
+          "params": {
+            "familyId": "fam_7Q2K",
+            "memberId": "mbr_mar",
+            "reason": {
+              "category": "support",
+              "text": "caso 4821"
+            }
+          },
+          "result": {
+            "module": "health",
+            "items": [
+              {
+                "key": "workoutPlan",
+                "sensitive": true,
+                "value": "Força A/B · 3 por semana"
+              },
+              {
+                "key": "goals",
+                "sensitive": true,
+                "value": "Correr 10 km até março"
+              },
+              {
+                "key": "lastProgress",
+                "sensitive": true,
+                "value": "64,2 kg em 10/12"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "agent": {
+      "AdminGetAssistantUsage": [
+        {
+          "caso": "painel",
+          "params": {
+            "month": "2026-12"
+          },
+          "result": {
+            "month": "2026-12",
+            "summary": {
+              "costUsd": 412.8,
+              "activeFamilies": 318,
+              "averagePerActiveFamilyUsd": 1.3,
+              "targetPerFamilyUsd": 1.0,
+              "familiesAtCap": 9,
+              "limitedRequests": {
+                "toolCalls": 88,
+                "duration": 41,
+                "modelCalls": 12,
+                "inputTokens": 5
+              }
+            },
+            "families": [
+              {
+                "familyId": "fam_S0UZ",
+                "familyName": "Família Souza",
+                "costUsd": 3.0,
+                "capUsd": 3,
+                "capSource": "default",
+                "percentOfCap": 100,
+                "available": false,
+                "resetsOn": "2027-01-01",
+                "limitedRequests": {}
+              },
+              {
+                "familyId": "fam_7Q2K",
+                "familyName": "Família de Guilherme",
+                "costUsd": 2.46,
+                "capUsd": 3,
+                "capSource": "default",
+                "percentOfCap": 82,
+                "available": true,
+                "resetsOn": "2027-01-01",
+                "limitedRequests": {
+                  "toolCalls": 2,
+                  "duration": 1
+                }
+              },
+              {
+                "familyId": "fam_AND1",
+                "familyName": "Família Andrade",
+                "costUsd": 3.28,
+                "capUsd": 8,
+                "capSource": "exception",
+                "percentOfCap": 41,
+                "available": true,
+                "resetsOn": "2027-01-01",
+                "limitedRequests": {}
+              }
+            ],
+            "nextCursor": null
+          }
+        },
+        {
+          "caso": "familia",
+          "params": {
+            "familyId": "fam_7Q2K",
+            "reason": {
+              "category": "support",
+              "text": "caso 4821"
+            }
+          },
+          "result": {
+            "month": "2026-12",
+            "summary": {
+              "costUsd": 412.8,
+              "activeFamilies": 318,
+              "averagePerActiveFamilyUsd": 1.3,
+              "targetPerFamilyUsd": 1.0,
+              "familiesAtCap": 9,
+              "limitedRequests": {
+                "toolCalls": 88,
+                "duration": 41,
+                "modelCalls": 12,
+                "inputTokens": 5
+              }
+            },
+            "families": [
+              {
+                "familyId": "fam_7Q2K",
+                "familyName": "Família de Guilherme",
+                "costUsd": 2.46,
+                "capUsd": 3,
+                "capSource": "default",
+                "percentOfCap": 82,
+                "available": true,
+                "resetsOn": "2027-01-01",
+                "limitedRequests": {
+                  "toolCalls": 2,
+                  "duration": 1
+                }
+              }
+            ],
+            "nextCursor": null
+          }
+        },
+        {
+          "caso": "comExcecao",
+          "params": {
+            "familyId": "fam_7Q2K",
+            "reason": {
+              "category": "support",
+              "text": "caso 4821"
+            }
+          },
+          "result": {
+            "month": "2026-12",
+            "summary": {
+              "costUsd": 412.8,
+              "activeFamilies": 318,
+              "averagePerActiveFamilyUsd": 1.3,
+              "targetPerFamilyUsd": 1.0,
+              "familiesAtCap": 9,
+              "limitedRequests": {
+                "toolCalls": 88,
+                "duration": 41,
+                "modelCalls": 12,
+                "inputTokens": 5
+              }
+            },
+            "families": [
+              {
+                "familyId": "fam_7Q2K",
+                "familyName": "Família de Guilherme",
+                "costUsd": 2.46,
+                "capUsd": 6,
+                "capSource": "exception",
+                "percentOfCap": 41,
+                "available": true,
+                "resetsOn": "2027-01-01",
+                "limitedRequests": {
+                  "toolCalls": 2,
+                  "duration": 1
+                }
+              }
+            ],
+            "nextCursor": null
+          }
+        }
+      ],
+      "AdminGetAssistantUsageSettings": [
+        {
+          "caso": "config",
+          "params": {},
+          "result": {
+            "monthlyCapUsd": 3,
+            "requestLimits": {
+              "toolCalls": 8,
+              "modelCalls": 6,
+              "durationSeconds": 60,
+              "inputTokens": 40000,
+              "transientRetries": 1,
+              "corrections": 1
+            },
+            "exceptions": [
+              {
+                "familyId": "fam_7Q2K",
+                "familyName": "Família de Guilherme",
+                "monthlyCapUsd": 6,
+                "until": "2027-01-31",
+                "reasonCategory": "other",
+                "setBy": "Rafa",
+                "setAt": "2026-12-13T11:20:00-03:00"
+              },
+              {
+                "familyId": "fam_AND1",
+                "familyName": "Família Andrade",
+                "monthlyCapUsd": 8,
+                "until": null,
+                "reasonCategory": "other",
+                "setBy": "Rafa",
+                "setAt": "2026-12-02T10:00:00-03:00"
+              },
+              {
+                "familyId": "fam_L1MA",
+                "familyName": "Família Lima",
+                "monthlyCapUsd": 0.5,
+                "until": "2027-01-15",
+                "reasonCategory": "abuse",
+                "setBy": "Rafa",
+                "setAt": "2026-12-08T10:00:00-03:00"
+              }
+            ],
+            "updatedAt": "2026-12-01T10:00:00-03:00",
+            "updatedBy": "Rafa"
+          }
+        }
+      ],
+      "AdminListAssistantSettingChanges": [
+        {
+          "caso": "historico",
+          "params": {},
+          "result": {
+            "items": [
+              {
+                "at": "2026-12-01T10:00:00-03:00",
+                "setting": "monthlyCap",
+                "previous": 2,
+                "current": 3,
+                "by": "Rafa",
+                "channel": "web",
+                "reason": "lançamento do modo treino"
+              },
+              {
+                "at": "2026-11-20T10:00:00-03:00",
+                "setting": "requestLimit",
+                "field": "durationSeconds",
+                "previous": 45,
+                "current": 60,
+                "by": "Rafa",
+                "channel": "web",
+                "reason": null
+              }
+            ],
+            "nextCursor": null
+          }
+        }
+      ],
+      "AdminListAssistantControls": [
+        {
+          "caso": "pausas",
+          "params": {},
+          "result": {
+            "pauses": [
+              {
+                "scope": "user",
+                "userId": "usr_GU1L",
+                "userName": "Guilherme",
+                "familyId": "fam_7Q2K",
+                "familyName": "Família de Guilherme",
+                "until": null,
+                "reasonCategory": "abuse",
+                "reasonText": "conta em análise (caso 4911)",
+                "setBy": "Rafa",
+                "setAt": "2026-12-13T11:20:00-03:00"
+              },
+              {
+                "scope": "family",
+                "userId": null,
+                "userName": null,
+                "familyId": "fam_L1MA",
+                "familyName": "Família Lima",
+                "until": "2026-12-20",
+                "reasonCategory": "abuse",
+                "reasonText": "uso fora do padrão em análise",
+                "setBy": "Rafa",
+                "setAt": "2026-12-11T15:00:00-03:00"
+              }
+            ],
+            "alerts": [
+              {
+                "kind": "service-refusals",
+                "userId": "usr_GU1L",
+                "userName": "Guilherme",
+                "familyId": "fam_7Q2K",
+                "familyName": "Família de Guilherme",
+                "detectedAt": "2026-12-13T11:08:00-03:00",
+                "counts": {
+                  "serviceRefusals": 7,
+                  "executorBlocks": 1,
+                  "limitedRequests": 0
+                }
+              },
+              {
+                "kind": "early-monthly-cap",
+                "userId": null,
+                "userName": null,
+                "familyId": "fam_S0UZ",
+                "familyName": "Família Souza",
+                "detectedAt": "2026-12-08T14:00:00-03:00",
+                "counts": {
+                  "serviceRefusals": 0,
+                  "executorBlocks": 0,
+                  "limitedRequests": 0
+                }
+              }
+            ],
+            "confirmationOverrides": [],
+            "tools": [
+              {
+                "tool": "log_food",
+                "contractLevel": "none",
+                "cards30d": 0,
+                "confirmedShare30d": null,
+                "flaggedForReview": false
+              },
+              {
+                "tool": "delete_diary_entry",
+                "contractLevel": "simple",
+                "cards30d": 212,
+                "confirmedShare30d": 0.98,
+                "flaggedForReview": true
+              },
+              {
+                "tool": "approve_weekly_menu",
+                "contractLevel": "simple",
+                "cards30d": 164,
+                "confirmedShare30d": 0.91,
+                "flaggedForReview": false
+              },
+              {
+                "tool": "duplicate_meal",
+                "contractLevel": "conditional",
+                "cards30d": 37,
+                "confirmedShare30d": 0.84,
+                "flaggedForReview": false
+              },
+              {
+                "tool": "cancel_invite",
+                "contractLevel": "simple",
+                "cards30d": 8,
+                "confirmedShare30d": 1,
+                "flaggedForReview": false
+              },
+              {
+                "tool": "remove_member",
+                "contractLevel": "reinforced",
+                "cards30d": 3,
+                "confirmedShare30d": 0.67,
+                "flaggedForReview": false
+              }
+            ],
+            "nextCursor": null
+          }
+        },
+        {
+          "caso": "confirmacoes",
+          "params": {},
+          "result": {
+            "pauses": [],
+            "alerts": [],
+            "confirmationOverrides": [],
+            "tools": [
+              {
+                "tool": "log_food",
+                "contractLevel": "none",
+                "cards30d": 0,
+                "confirmedShare30d": null,
+                "flaggedForReview": false
+              },
+              {
+                "tool": "delete_diary_entry",
+                "contractLevel": "simple",
+                "cards30d": 212,
+                "confirmedShare30d": 0.98,
+                "flaggedForReview": true
+              },
+              {
+                "tool": "approve_weekly_menu",
+                "contractLevel": "simple",
+                "cards30d": 164,
+                "confirmedShare30d": 0.91,
+                "flaggedForReview": false
+              },
+              {
+                "tool": "duplicate_meal",
+                "contractLevel": "conditional",
+                "cards30d": 37,
+                "confirmedShare30d": 0.84,
+                "flaggedForReview": false
+              },
+              {
+                "tool": "cancel_invite",
+                "contractLevel": "simple",
+                "cards30d": 8,
+                "confirmedShare30d": 1,
+                "flaggedForReview": false
+              },
+              {
+                "tool": "remove_member",
+                "contractLevel": "reinforced",
+                "cards30d": 3,
+                "confirmedShare30d": 0.67,
+                "flaggedForReview": false
+              }
+            ],
+            "nextCursor": null
+          }
+        },
+        {
+          "caso": "confirmacaoExigida",
+          "params": {},
+          "result": {
+            "pauses": [],
+            "alerts": [],
+            "confirmationOverrides": [
+              {
+                "tool": "log_food",
+                "contractLevel": "none",
+                "level": "simple",
+                "until": "2026-12-31",
+                "setBy": "Rafa",
+                "setAt": "2026-12-13T11:30:00-03:00",
+                "confirmedShare30d": null,
+                "cards30d": 0
+              }
+            ],
+            "tools": [
+              {
+                "tool": "log_food",
+                "contractLevel": "none",
+                "cards30d": 0,
+                "confirmedShare30d": null,
+                "flaggedForReview": false
+              },
+              {
+                "tool": "delete_diary_entry",
+                "contractLevel": "simple",
+                "cards30d": 212,
+                "confirmedShare30d": 0.98,
+                "flaggedForReview": true
+              },
+              {
+                "tool": "approve_weekly_menu",
+                "contractLevel": "simple",
+                "cards30d": 164,
+                "confirmedShare30d": 0.91,
+                "flaggedForReview": false
+              },
+              {
+                "tool": "duplicate_meal",
+                "contractLevel": "conditional",
+                "cards30d": 37,
+                "confirmedShare30d": 0.84,
+                "flaggedForReview": false
+              },
+              {
+                "tool": "cancel_invite",
+                "contractLevel": "simple",
+                "cards30d": 8,
+                "confirmedShare30d": 1,
+                "flaggedForReview": false
+              },
+              {
+                "tool": "remove_member",
+                "contractLevel": "reinforced",
+                "cards30d": 3,
+                "confirmedShare30d": 0.67,
+                "flaggedForReview": false
+              }
+            ],
+            "nextCursor": null
+          }
+        },
+        {
+          "caso": "assistentePausado",
+          "params": {
+            "familyId": "fam_7Q2K"
+          },
+          "result": {
+            "pauses": [
+              {
+                "scope": "family",
+                "userId": null,
+                "userName": null,
+                "familyId": "fam_7Q2K",
+                "familyName": "Família de Guilherme",
+                "until": "2026-12-20",
+                "reasonCategory": "abuse",
+                "reasonText": "caso 4907: pedidos em série recusados pelo serviço",
+                "setBy": "Rafa",
+                "setAt": "2026-12-13T11:20:00-03:00"
+              }
+            ],
+            "alerts": [],
+            "confirmationOverrides": [],
+            "tools": [
+              {
+                "tool": "log_food",
+                "contractLevel": "none",
+                "cards30d": 0,
+                "confirmedShare30d": null,
+                "flaggedForReview": false
+              },
+              {
+                "tool": "delete_diary_entry",
+                "contractLevel": "simple",
+                "cards30d": 212,
+                "confirmedShare30d": 0.98,
+                "flaggedForReview": true
+              },
+              {
+                "tool": "approve_weekly_menu",
+                "contractLevel": "simple",
+                "cards30d": 164,
+                "confirmedShare30d": 0.91,
+                "flaggedForReview": false
+              },
+              {
+                "tool": "duplicate_meal",
+                "contractLevel": "conditional",
+                "cards30d": 37,
+                "confirmedShare30d": 0.84,
+                "flaggedForReview": false
+              },
+              {
+                "tool": "cancel_invite",
+                "contractLevel": "simple",
+                "cards30d": 8,
+                "confirmedShare30d": 1,
+                "flaggedForReview": false
+              },
+              {
+                "tool": "remove_member",
+                "contractLevel": "reinforced",
+                "cards30d": 3,
+                "confirmedShare30d": 0.67,
+                "flaggedForReview": false
+              }
+            ],
+            "nextCursor": null
+          }
+        },
+        {
+          "caso": "pausaPessoa",
+          "params": {
+            "familyId": "fam_7Q2K"
+          },
+          "result": {
+            "pauses": [
+              {
+                "scope": "user",
+                "userId": "usr_GU1L",
+                "userName": "Guilherme",
+                "familyId": "fam_7Q2K",
+                "familyName": "Família de Guilherme",
+                "until": null,
+                "reasonCategory": "abuse",
+                "reasonText": "conta em análise (caso 4911)",
+                "setBy": "Rafa",
+                "setAt": "2026-12-13T11:20:00-03:00"
+              }
+            ],
+            "alerts": [],
+            "confirmationOverrides": [],
+            "tools": [
+              {
+                "tool": "log_food",
+                "contractLevel": "none",
+                "cards30d": 0,
+                "confirmedShare30d": null,
+                "flaggedForReview": false
+              },
+              {
+                "tool": "delete_diary_entry",
+                "contractLevel": "simple",
+                "cards30d": 212,
+                "confirmedShare30d": 0.98,
+                "flaggedForReview": true
+              },
+              {
+                "tool": "approve_weekly_menu",
+                "contractLevel": "simple",
+                "cards30d": 164,
+                "confirmedShare30d": 0.91,
+                "flaggedForReview": false
+              },
+              {
+                "tool": "duplicate_meal",
+                "contractLevel": "conditional",
+                "cards30d": 37,
+                "confirmedShare30d": 0.84,
+                "flaggedForReview": false
+              },
+              {
+                "tool": "cancel_invite",
+                "contractLevel": "simple",
+                "cards30d": 8,
+                "confirmedShare30d": 1,
+                "flaggedForReview": false
+              },
+              {
+                "tool": "remove_member",
+                "contractLevel": "reinforced",
+                "cards30d": 3,
+                "confirmedShare30d": 0.67,
+                "flaggedForReview": false
+              }
+            ],
+            "nextCursor": null
+          }
+        }
+      ]
+    }
+  }
+}

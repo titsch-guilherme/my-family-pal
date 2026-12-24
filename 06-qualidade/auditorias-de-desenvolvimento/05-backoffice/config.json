@@ -1,0 +1,547 @@
+{
+ "descricao": "Suítes que provam o módulo 05 (backoffice). Mesmo formato do config.json do módulo 01. `web.base` é o Vite do web-admin-app no ambiente local (porta 3200). O painel não tem layout próprio para telas estreitas, por isso o roteiro só captura `expanded` e `large`. As suítes do servidor MCP e da api-agente entram com o código delas.",
+ "aderencia_minima": 0.95,
+ "contrato": "backoffice",
+ "web": {
+  "base": "http://localhost:3200"
+ },
+ "catalogo_destinos": [
+  "admin-shell",
+  "admin-users-families",
+  "admin-catalog",
+  "admin-assistant",
+  "admin-operators",
+  "admin-audit"
+ ],
+ "dados_de_exemplo": "01-requisitos-funcionais/_artefatos/dados-de-exemplo/05-backoffice.json",
+ "suites": [
+  {
+   "componente": "web-admin-app",
+   "nome": "web-admin-app",
+   "pasta": "codigo/apps/web-admin-app",
+   "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit={saida}"
+  },
+  {
+   "componente": "servico-backoffice",
+   "nome": "backoffice-command-side",
+   "pasta": "codigo/servicos/servicos-cqrs/servico-backoffice/command-side",
+   "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit={saida}"
+  },
+  {
+   "componente": "servico-identidade-familia",
+   "nome": "identidade-familia-command-side",
+   "pasta": "codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side",
+   "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit={saida}"
+  },
+  {
+   "componente": "servico-identidade-familia",
+   "nome": "identidade-familia-query-side",
+   "pasta": "codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side",
+   "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit={saida}"
+  },
+  {
+   "componente": "servico-alimentacao",
+   "nome": "alimentacao-command-side",
+   "pasta": "codigo/servicos/servicos-cqrs/servico-alimentacao/command-side",
+   "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit={saida}"
+  },
+  {
+   "componente": "servico-alimentacao",
+   "nome": "alimentacao-query-side",
+   "pasta": "codigo/servicos/servicos-cqrs/servico-alimentacao/query-side",
+   "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit={saida}"
+  },
+  {
+   "componente": "servico-saude",
+   "nome": "saude-command-side",
+   "pasta": "codigo/servicos/servicos-cqrs/servico-saude/command-side",
+   "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit={saida}"
+  },
+  {
+   "componente": "servico-saude",
+   "nome": "saude-query-side",
+   "pasta": "codigo/servicos/servicos-cqrs/servico-saude/query-side",
+   "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit={saida}"
+  }
+ ],
+ "excecoes_aderencia": [],
+ "telas_por_plataforma": [],
+ "adiamentos": [],
+ "nativos": [
+  {
+   "componente": "Janela de passkey do navegador (RF-BKO-ACESSO-001, -002, -004)",
+   "plataformas": [
+    "web"
+   ],
+   "comparacao": "so_evidencia",
+   "motivo": "O navegador e o sistema desenham a janela da passkey; o protótipo só desenha a tela que a chama."
+  },
+  {
+   "componente": "Seletor de arquivo do lote (RF-BKO-CATBASE-002)",
+   "plataformas": [
+    "web"
+   ],
+   "comparacao": "so_evidencia",
+   "motivo": "A escolha do arquivo usa o seletor do sistema; o protótipo só desenha a área de soltar."
+  }
+ ],
+ "cenarios_sem_estado": [
+  {
+   "rf": "RF-BKO-ACAO-001",
+   "criterios": [
+    "C02"
+   ],
+   "motivo": "Variação de um estado já capturado (mensagem de erro, botão ausente ou desligado, filtro aplicado), sem desenho próprio no protótipo: provada por teste de tela, com linha de nível screenshot."
+  },
+  {
+   "rf": "RF-BKO-ACAO-004",
+   "criterios": [
+    "C02"
+   ],
+   "motivo": "Variação de um estado já capturado (mensagem de erro, botão ausente ou desligado, filtro aplicado), sem desenho próprio no protótipo: provada por teste de tela, com linha de nível screenshot."
+  },
+  {
+   "rf": "RF-BKO-ACAO-005",
+   "criterios": [
+    "C02"
+   ],
+   "motivo": "Variação de um estado já capturado (mensagem de erro, botão ausente ou desligado, filtro aplicado), sem desenho próprio no protótipo: provada por teste de tela, com linha de nível screenshot."
+  },
+  {
+   "rf": "RF-BKO-ACAO-006",
+   "criterios": [
+    "C03"
+   ],
+   "motivo": "Variação de um estado já capturado (mensagem de erro, botão ausente ou desligado, filtro aplicado), sem desenho próprio no protótipo: provada por teste de tela, com linha de nível screenshot."
+  },
+  {
+   "rf": "RF-BKO-ACAO-007",
+   "criterios": [
+    "C02"
+   ],
+   "motivo": "Variação de um estado já capturado (mensagem de erro, botão ausente ou desligado, filtro aplicado), sem desenho próprio no protótipo: provada por teste de tela, com linha de nível screenshot."
+  },
+  {
+   "rf": "RF-BKO-ACAO-008",
+   "criterios": [
+    "C02"
+   ],
+   "motivo": "Comportamento sem desenho novo (o resultado reaproveita uma tela já capturada): provado por teste de interface e, onde a tabela pede, pela jornada E2E."
+  },
+  {
+   "rf": "RF-BKO-ACAO-009",
+   "criterios": [
+    "C02",
+    "C05"
+   ],
+   "motivo": "Comportamento sem desenho novo (o resultado reaproveita uma tela já capturada): provado por teste de interface e, onde a tabela pede, pela jornada E2E."
+  },
+  {
+   "rf": "RF-BKO-ACAO-009",
+   "criterios": [
+    "C06"
+   ],
+   "motivo": "Variação de um estado já capturado (mensagem de erro, botão ausente ou desligado, filtro aplicado), sem desenho próprio no protótipo: provada por teste de tela, com linha de nível screenshot."
+  },
+  {
+   "rf": "RF-BKO-ACESSO-001",
+   "criterios": [
+    "C02",
+    "C04"
+   ],
+   "motivo": "Comportamento sem desenho novo (o resultado reaproveita uma tela já capturada): provado por teste de interface e, onde a tabela pede, pela jornada E2E."
+  },
+  {
+   "rf": "RF-BKO-ACESSO-002",
+   "criterios": [
+    "C02"
+   ],
+   "motivo": "Comportamento sem desenho novo (o resultado reaproveita uma tela já capturada): provado por teste de interface e, onde a tabela pede, pela jornada E2E."
+  },
+  {
+   "rf": "RF-BKO-ACESSO-002",
+   "criterios": [
+    "C03"
+   ],
+   "motivo": "Variação de um estado já capturado (mensagem de erro, botão ausente ou desligado, filtro aplicado), sem desenho próprio no protótipo: provada por teste de tela, com linha de nível screenshot."
+  },
+  {
+   "rf": "RF-BKO-ACESSO-003",
+   "criterios": [
+    "C02",
+    "C04"
+   ],
+   "motivo": "Comportamento sem desenho novo (o resultado reaproveita uma tela já capturada): provado por teste de interface e, onde a tabela pede, pela jornada E2E."
+  },
+  {
+   "rf": "RF-BKO-ACESSO-004",
+   "criterios": [
+    "C02",
+    "C03",
+    "C04"
+   ],
+   "motivo": "Comportamento sem desenho novo (o resultado reaproveita uma tela já capturada): provado por teste de interface e, onde a tabela pede, pela jornada E2E."
+  },
+  {
+   "rf": "RF-BKO-ACESSO-005",
+   "criterios": [
+    "C03"
+   ],
+   "motivo": "Comportamento sem desenho novo (o resultado reaproveita uma tela já capturada): provado por teste de interface e, onde a tabela pede, pela jornada E2E."
+  },
+  {
+   "rf": "RF-BKO-ACESSO-006",
+   "criterios": [
+    "C04"
+   ],
+   "motivo": "Comportamento sem desenho novo (o resultado reaproveita uma tela já capturada): provado por teste de interface e, onde a tabela pede, pela jornada E2E."
+  },
+  {
+   "rf": "RF-BKO-ACESSO-006",
+   "criterios": [
+    "C05"
+   ],
+   "motivo": "Variação de um estado já capturado (mensagem de erro, botão ausente ou desligado, filtro aplicado), sem desenho próprio no protótipo: provada por teste de tela, com linha de nível screenshot."
+  },
+  {
+   "rf": "RF-BKO-ACESSO-007",
+   "criterios": [
+    "C02",
+    "C03"
+   ],
+   "motivo": "Variação de um estado já capturado (mensagem de erro, botão ausente ou desligado, filtro aplicado), sem desenho próprio no protótipo: provada por teste de tela, com linha de nível screenshot."
+  },
+  {
+   "rf": "RF-BKO-API-001",
+   "criterios": [
+    "C01",
+    "C02",
+    "C03",
+    "C04"
+   ],
+   "motivo": "Regra da API de gestão, do servidor MCP ou do serviço, sem tela própria: provado por teste do serviço ou do servidor MCP."
+  },
+  {
+   "rf": "RF-BKO-API-002",
+   "criterios": [
+    "C01",
+    "C02",
+    "C03",
+    "C04"
+   ],
+   "motivo": "Regra da API de gestão, do servidor MCP ou do serviço, sem tela própria: provado por teste do serviço ou do servidor MCP."
+  },
+  {
+   "rf": "RF-BKO-API-003",
+   "criterios": [
+    "C01",
+    "C02",
+    "C03",
+    "C04"
+   ],
+   "motivo": "Regra da API de gestão, do servidor MCP ou do serviço, sem tela própria: provado por teste do serviço ou do servidor MCP."
+  },
+  {
+   "rf": "RF-BKO-API-004",
+   "criterios": [
+    "C01",
+    "C02",
+    "C03"
+   ],
+   "motivo": "Regra da API de gestão, do servidor MCP ou do serviço, sem tela própria: provado por teste do serviço ou do servidor MCP."
+  },
+  {
+   "rf": "RF-BKO-API-005",
+   "criterios": [
+    "C01",
+    "C02",
+    "C03"
+   ],
+   "motivo": "Regra da API de gestão, do servidor MCP ou do serviço, sem tela própria: provado por teste do serviço ou do servidor MCP."
+  },
+  {
+   "rf": "RF-BKO-API-006",
+   "criterios": [
+    "C01",
+    "C02"
+   ],
+   "motivo": "Regra da API de gestão, do servidor MCP ou do serviço, sem tela própria: provado por teste do serviço ou do servidor MCP."
+  },
+  {
+   "rf": "RF-BKO-API-007",
+   "criterios": [
+    "C01"
+   ],
+   "motivo": "Acontece no cliente MCP ou no documento da API, fora das telas desenhadas; o que o painel mostra sai do teste de tela, com linha de nível screenshot."
+  },
+  {
+   "rf": "RF-BKO-API-007",
+   "criterios": [
+    "C02",
+    "C03"
+   ],
+   "motivo": "Regra da API de gestão, do servidor MCP ou do serviço, sem tela própria: provado por teste do serviço ou do servidor MCP."
+  },
+  {
+   "rf": "RF-BKO-API-008",
+   "criterios": [
+    "C01",
+    "C02",
+    "C03"
+   ],
+   "motivo": "Regra da API de gestão, do servidor MCP ou do serviço, sem tela própria: provado por teste do serviço ou do servidor MCP."
+  },
+  {
+   "rf": "RF-BKO-API-009",
+   "criterios": [
+    "C01",
+    "C02",
+    "C03"
+   ],
+   "motivo": "Regra da API de gestão, do servidor MCP ou do serviço, sem tela própria: provado por teste do serviço ou do servidor MCP."
+  },
+  {
+   "rf": "RF-BKO-AUDIT-001",
+   "criterios": [
+    "C03"
+   ],
+   "motivo": "Comportamento sem desenho novo (o resultado reaproveita uma tela já capturada): provado por teste de interface e, onde a tabela pede, pela jornada E2E."
+  },
+  {
+   "rf": "RF-BKO-AUDIT-001",
+   "criterios": [
+    "C02",
+    "C04"
+   ],
+   "motivo": "Regra da API de gestão, do servidor MCP ou do serviço, sem tela própria: provado por teste do serviço ou do servidor MCP."
+  },
+  {
+   "rf": "RF-BKO-AUDIT-002",
+   "criterios": [
+    "C02"
+   ],
+   "motivo": "Variação de um estado já capturado (mensagem de erro, botão ausente ou desligado, filtro aplicado), sem desenho próprio no protótipo: provada por teste de tela, com linha de nível screenshot."
+  },
+  {
+   "rf": "RF-BKO-AUDIT-003",
+   "criterios": [
+    "C01",
+    "C02"
+   ],
+   "motivo": "Regra da API de gestão, do servidor MCP ou do serviço, sem tela própria: provado por teste do serviço ou do servidor MCP."
+  },
+  {
+   "rf": "RF-BKO-CATBASE-001",
+   "criterios": [
+    "C03"
+   ],
+   "motivo": "Comportamento sem desenho novo (o resultado reaproveita uma tela já capturada): provado por teste de interface e, onde a tabela pede, pela jornada E2E."
+  },
+  {
+   "rf": "RF-BKO-CATBASE-003",
+   "criterios": [
+    "C04",
+    "C05"
+   ],
+   "motivo": "Comportamento sem desenho novo (o resultado reaproveita uma tela já capturada): provado por teste de interface e, onde a tabela pede, pela jornada E2E."
+  },
+  {
+   "rf": "RF-BKO-CATBASE-004",
+   "criterios": [
+    "C03"
+   ],
+   "motivo": "Comportamento sem desenho novo (o resultado reaproveita uma tela já capturada): provado por teste de interface e, onde a tabela pede, pela jornada E2E."
+  },
+  {
+   "rf": "RF-BKO-CATBASE-005",
+   "criterios": [
+    "C03"
+   ],
+   "motivo": "Variação de um estado já capturado (mensagem de erro, botão ausente ou desligado, filtro aplicado), sem desenho próprio no protótipo: provada por teste de tela, com linha de nível screenshot."
+  },
+  {
+   "rf": "RF-BKO-CATBASE-006",
+   "criterios": [
+    "C04"
+   ],
+   "motivo": "Regra da API de gestão, do servidor MCP ou do serviço, sem tela própria: provado por teste do serviço ou do servidor MCP."
+  },
+  {
+   "rf": "RF-BKO-CATBASE-007",
+   "criterios": [
+    "C03"
+   ],
+   "motivo": "Variação de um estado já capturado (mensagem de erro, botão ausente ou desligado, filtro aplicado), sem desenho próprio no protótipo: provada por teste de tela, com linha de nível screenshot."
+  },
+  {
+   "rf": "RF-BKO-MCP-001",
+   "criterios": [
+    "C03"
+   ],
+   "motivo": "Acontece no cliente MCP ou no documento da API, fora das telas desenhadas; o que o painel mostra sai do teste de tela, com linha de nível screenshot."
+  },
+  {
+   "rf": "RF-BKO-MCP-001",
+   "criterios": [
+    "C02",
+    "C04"
+   ],
+   "motivo": "Regra da API de gestão, do servidor MCP ou do serviço, sem tela própria: provado por teste do serviço ou do servidor MCP."
+  },
+  {
+   "rf": "RF-BKO-MCP-002",
+   "criterios": [
+    "C01",
+    "C02",
+    "C03"
+   ],
+   "motivo": "Regra da API de gestão, do servidor MCP ou do serviço, sem tela própria: provado por teste do serviço ou do servidor MCP."
+  },
+  {
+   "rf": "RF-BKO-MCP-003",
+   "criterios": [
+    "C01",
+    "C02",
+    "C03"
+   ],
+   "motivo": "Regra da API de gestão, do servidor MCP ou do serviço, sem tela própria: provado por teste do serviço ou do servidor MCP."
+  },
+  {
+   "rf": "RF-BKO-MCP-004",
+   "criterios": [
+    "C03"
+   ],
+   "motivo": "Acontece no cliente MCP ou no documento da API, fora das telas desenhadas; o que o painel mostra sai do teste de tela, com linha de nível screenshot."
+  },
+  {
+   "rf": "RF-BKO-MCP-004",
+   "criterios": [
+    "C01",
+    "C02",
+    "C04"
+   ],
+   "motivo": "Regra da API de gestão, do servidor MCP ou do serviço, sem tela própria: provado por teste do serviço ou do servidor MCP."
+  },
+  {
+   "rf": "RF-BKO-MCP-005",
+   "criterios": [
+    "C01",
+    "C02",
+    "C03"
+   ],
+   "motivo": "Regra da API de gestão, do servidor MCP ou do serviço, sem tela própria: provado por teste do serviço ou do servidor MCP."
+  },
+  {
+   "rf": "RF-BKO-MCP-006",
+   "criterios": [
+    "C01",
+    "C02",
+    "C03"
+   ],
+   "motivo": "Regra da API de gestão, do servidor MCP ou do serviço, sem tela própria: provado por teste do serviço ou do servidor MCP."
+  },
+  {
+   "rf": "RF-BKO-MCP-007",
+   "criterios": [
+    "C03"
+   ],
+   "motivo": "Regra da API de gestão, do servidor MCP ou do serviço, sem tela própria: provado por teste do serviço ou do servidor MCP."
+  },
+  {
+   "rf": "RF-BKO-MCP-008",
+   "criterios": [
+    "C01",
+    "C02",
+    "C03"
+   ],
+   "motivo": "Regra da API de gestão, do servidor MCP ou do serviço, sem tela própria: provado por teste do serviço ou do servidor MCP."
+  },
+  {
+   "rf": "RF-BKO-MCPMEM-001",
+   "criterios": [
+    "C06"
+   ],
+   "motivo": "Comportamento sem desenho novo (o resultado reaproveita uma tela já capturada): provado por teste de interface e, onde a tabela pede, pela jornada E2E."
+  },
+  {
+   "rf": "RF-BKO-MCPMEM-002",
+   "criterios": [
+    "C03"
+   ],
+   "motivo": "Regra da API de gestão, do servidor MCP ou do serviço, sem tela própria: provado por teste do serviço ou do servidor MCP."
+  },
+  {
+   "rf": "RF-BKO-USOIA-001",
+   "criterios": [
+    "C02"
+   ],
+   "motivo": "Variação de um estado já capturado (mensagem de erro, botão ausente ou desligado, filtro aplicado), sem desenho próprio no protótipo: provada por teste de tela, com linha de nível screenshot."
+  },
+  {
+   "rf": "RF-BKO-USOIA-002",
+   "criterios": [
+    "C03",
+    "C04"
+   ],
+   "motivo": "Variação de um estado já capturado (mensagem de erro, botão ausente ou desligado, filtro aplicado), sem desenho próprio no protótipo: provada por teste de tela, com linha de nível screenshot."
+  },
+  {
+   "rf": "RF-BKO-USOIA-003",
+   "criterios": [
+    "C02"
+   ],
+   "motivo": "Comportamento sem desenho novo (o resultado reaproveita uma tela já capturada): provado por teste de interface e, onde a tabela pede, pela jornada E2E."
+  },
+  {
+   "rf": "RF-BKO-USOIA-004",
+   "criterios": [
+    "C02"
+   ],
+   "motivo": "Variação de um estado já capturado (mensagem de erro, botão ausente ou desligado, filtro aplicado), sem desenho próprio no protótipo: provada por teste de tela, com linha de nível screenshot."
+  },
+  {
+   "rf": "RF-BKO-USOIA-007",
+   "criterios": [
+    "C04"
+   ],
+   "motivo": "Regra da API de gestão, do servidor MCP ou do serviço, sem tela própria: provado por teste do serviço ou do servidor MCP."
+  },
+  {
+   "rf": "RF-BKO-VISAO-001",
+   "criterios": [
+    "C05"
+   ],
+   "motivo": "Comportamento sem desenho novo (o resultado reaproveita uma tela já capturada): provado por teste de interface e, onde a tabela pede, pela jornada E2E."
+  },
+  {
+   "rf": "RF-BKO-VISAO-002",
+   "criterios": [
+    "C02",
+    "C03"
+   ],
+   "motivo": "Comportamento sem desenho novo (o resultado reaproveita uma tela já capturada): provado por teste de interface e, onde a tabela pede, pela jornada E2E."
+  },
+  {
+   "rf": "RF-BKO-VISAO-003",
+   "criterios": [
+    "C03"
+   ],
+   "motivo": "Variação de um estado já capturado (mensagem de erro, botão ausente ou desligado, filtro aplicado), sem desenho próprio no protótipo: provada por teste de tela, com linha de nível screenshot."
+  },
+  {
+   "rf": "RF-BKO-VISAO-005",
+   "criterios": [
+    "C04"
+   ],
+   "motivo": "Comportamento sem desenho novo (o resultado reaproveita uma tela já capturada): provado por teste de interface e, onde a tabela pede, pela jornada E2E."
+  },
+  {
+   "rf": "RF-BKO-VISAO-006",
+   "criterios": [
+    "C03"
+   ],
+   "motivo": "Variação de um estado já capturado (mensagem de erro, botão ausente ou desligado, filtro aplicado), sem desenho próprio no protótipo: provada por teste de tela, com linha de nível screenshot."
+  }
+ ],
+ "estados_sem_captura": []
+}

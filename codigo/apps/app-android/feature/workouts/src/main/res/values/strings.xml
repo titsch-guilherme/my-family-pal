@@ -132,6 +132,11 @@
     <string name="exercises_delete_body">It will be removed from %1$s workouts. Logged sessions are kept.</string>
     <string name="exercises_delete_body_one">It will be removed from %1$s workout. Logged sessions are kept.</string>
     <string name="exercises_delete_body_unused">It isn\'t in any workout.</string>
+    <string name="exercises_log_type_countdown">Time, counting down</string>
+    <string name="exercises_log_type_stopwatch">Time, with a stopwatch</string>
+    <string name="exercises_log_type_distance">Distance and time (stopwatch)</string>
+    <string name="exercises_log_type_countdown_hint">The time is the goal: it counts down and alerts you at the end, like a plank.</string>
+    <string name="exercises_log_type_stopwatch_hint">The time is the result: it counts up until you stop, like a run.</string>
 
     <string name="workouts_library_label">Exercise library</string>
     <string name="workouts_guardian_banner">%1$s\'s workouts. You\'re their guardian, so you can build, change and run their workouts. Weights copied from another member come in blank for you to adjust.</string>
@@ -374,6 +379,33 @@
     <string name="session_rest_sound_hint">Plays at media volume, even on silent; vibration stays on</string>
     <string name="session_step_partial">%1$s of %2$s sets done</string>
     <string name="session_summary_page">Last page: workout summary</string>
+    <string name="session_time_column">Time</string>
+    <string name="session_time_per_side_column">Time per side</string>
+    <string name="session_time_of_set">Time of set %1$s</string>
+    <string name="session_seconds">%1$s s</string>
+    <string name="session_last_time">last time: %1$s</string>
+    <string name="session_start_countdown">Start countdown</string>
+    <string name="session_start_stopwatch">Start stopwatch</string>
+    <string name="session_get_ready">Get ready</string>
+    <string name="session_start_now">Start now</string>
+    <string name="session_switch_sides">Switch sides</string>
+    <string name="session_switch_sides_now">Switch now</string>
+    <string name="session_second_side">%1$s · 2nd side · %2$s</string>
+    <string name="session_stop_and_log">Stop and log</string>
+    <string name="session_finish_set">Finish set</string>
+    <string name="session_set_paused">Set paused</string>
+    <string name="session_set_target">Target: %1$s</string>
+    <string name="session_set_target_reached">%1$s target reached</string>
+    <string name="session_time_left">Left</string>
+    <string name="session_time_of_target">%1$s of %2$s</string>
+    <string name="session_set_time_up_notification">Time! Set %1$s of %2$s logged.</string>
+    <string name="session_other_timer_running">%1$s is being timed.</string>
+    <string name="session_go_to_exercise">Go to %1$s</string>
+    <string name="session_time_invalid">Enter 1 second to 6 hours.</string>
+    <string name="session_countdown_started_a11y">Countdown started: %1$s</string>
+    <string name="session_stopwatch_started_a11y">Stopwatch started</string>
+    <string name="session_halfway_a11y">Halfway: %1$s left</string>
+    <string name="session_ten_seconds_left_a11y">10 seconds left</string>
 
     <string name="summary_page_label">Summary · last page</string>
     <string name="summary_title_pending">Workout summary</string>

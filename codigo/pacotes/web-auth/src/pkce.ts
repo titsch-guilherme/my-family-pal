@@ -54,6 +54,8 @@ export interface AuthorizeUrlParams {
   readonly identityProvider?: string;
   /** OIDC `prompt=login`: the user signs in again even with a live session (reauthentication). */
   readonly prompt?: 'login';
+  /** Fills in the username of the managed login (ignored with `identityProvider`). */
+  readonly loginHint?: string;
 }
 
 export function buildAuthorizeUrl(params: AuthorizeUrlParams): string {
@@ -67,6 +69,7 @@ export function buildAuthorizeUrl(params: AuthorizeUrlParams): string {
   url.searchParams.set('code_challenge_method', 'S256');
   if (params.identityProvider) url.searchParams.set('identity_provider', params.identityProvider);
   if (params.prompt) url.searchParams.set('prompt', params.prompt);
+  if (params.loginHint) url.searchParams.set('login_hint', params.loginHint);
   return url.toString();
 }
 

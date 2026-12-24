@@ -29,6 +29,7 @@ public actor RecordingRestAlerts: RestAlerts {
     public init(decided: Bool = true, grant: Bool = true) { self.decided = decided; self.grant = grant }
     public func notificationsDecided() async -> Bool { decided }
     public func requestNotifications() async -> Bool { permissionRequests += 1; decided = true; return grant }
+    public func declineNotifications() async { decided = true }
     public func sessionChanged(_ s: WorkoutSession, language: AppLanguage) async { updates.append(s) }
     public func sessionEnded() async { ended += 1 }
 }

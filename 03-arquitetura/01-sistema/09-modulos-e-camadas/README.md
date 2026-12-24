@@ -3,7 +3,7 @@ id: ARQ-MODULOS
 status: proposto
 deriva_de: [98-prompt/2026-12-07-003-apps-arch.md, ADR-0031, ADR-0032, ADR-0033, ADR-0034, ADR-0030, 01-requisitos-funcionais, 03-arquitetura/01-sistema/03-cqrs-e-eventos]
 afeta: [app-android, app-ios, web-app, web-admin-app, landing-page, servicos-cqrs, api-agente, codigo]
-atualizado: 2026-12-07
+atualizado: 2026-12-23
 ---
 
 # Módulos e camadas
@@ -48,6 +48,7 @@ Back-end: o equivalente técnico é o `@mfp/service-kit` (`codigo/pacotes/servic
 | `workouts` | Exercícios / treinos | `:feature:workouts` | `MFPFeatureWorkouts` | `modules/workouts` (`@mfp/web-app-workouts`) |
 | `goals` | Objetivos e progresso | `:feature:goals` | `MFPFeatureGoals` | `modules/goals` (`@mfp/web-app-goals`) |
 | `assistant` | Assistente (chat, confirmações) | `:feature:assistant` | `MFPFeatureAssistant` | `modules/assistant` (`@mfp/web-app-assistant`) |
+| `onboarding` | Apresentação dos módulos, por cima do Início | `:feature:onboarding` (a fazer) | `MFPFeatureOnboarding` (a fazer) | `modules/onboarding` (`@mfp/web-app-onboarding`), com as regras em `@mfp/web-onboarding` |
 
 Composição: `:app` (Android), target do app (iOS) e shell `@mfp/web-app-shell` (`codigo/apps/web-app/shell`). Só eles conhecem todos os módulos.
 
@@ -112,7 +113,7 @@ Todas as verificações rodam no portão G1 (PR) de [`06-qualidade/estrategia-de
 | `web-admin-app` | `pnpm --filter @mfp/web-admin-app lint` | Teste Vitest `tests/architecture.test.ts` sobre `tooling/check-architecture.ts` | Mesmas regras com o layout `src/modules/<id>/`; `src/app` só importa módulos pelo `index.ts` |
 | `landing-page` | `pnpm --filter @mfp/landing-page lint` | Teste Vitest `tests/architecture.test.ts` sobre `scripts/check-architecture.ts` | Regras L1–L8: as mesmas camadas, `marketing` sem rede, sem `@mfp/web-auth`/`@mfp/web-runtime`, **nenhum script de terceiros antes do consentimento**: o GA4 (gtag) só é carregado depois do consentimento de cookies, e nenhum outro script de terceiros (ADR-0012, evolução de 2026-12-07). O GA4 entra só por `@mfp/web-consent`; o index.html continua sem `<script src>` de outra origem e nenhum pacote de analytics é importado |
 | Serviços (`_template-servico` e serviços gerados) | `pnpm test` no lado (`command-side`/`query-side`) | Teste Vitest `tests/architecture.test.ts` | `domain`/`application` sem `fastify`, `@aws-sdk/*`, `pino`; AWS SDK só em `adapters/outbound`; implementações concretas só em `main/` |
-| `api-agente` | — | A criar com o código (mesmo modelo dos serviços) | `api-agente` não declara nenhum serviço CQRS |
+| `api-agente` | `pnpm test` em `codigo/servicos/api-agente` | Teste Vitest `tests/architecture.test.ts` | As regras dos serviços, mais: adaptadores não importam `main`, entrada não importa saída, e nenhum pacote ou código de serviço CQRS |
 | Todos os JS/TS | `pnpm install` (lockfile congelado no CI) | `node_modules` estrito do pnpm | Import de pacote não declarado falha na resolução |
 
 Por que testes Vitest e não ESLint/dependency-cruiser nos projetos JS/TS: o TypeScript 7 nativo (ADR-0034) ainda não expõe a API JS usada pelo typescript-eslint. As três checagens web são cópias com a mesma lógica (dívida: extrair um núcleo comum). Em todas as plataformas, R6 (Idempotency-Key por tentativa de ação) é coberto por teste unitário do cliente HTTP (`:core:networking`, `MFPNetworking`, `@mfp/web-networking`) e, nos serviços, pelos testes de idempotência do `@mfp/service-kit`.
@@ -130,6 +131,7 @@ Por que testes Vitest e não ESLint/dependency-cruiser nos projetos JS/TS: o Typ
 | `workouts` | [`treinos`](../../../01-requisitos-funcionais/03-saude-e-exercicios/capacidades/treinos/README.md) (`RF-SAU-TREINO-*`) | `servico-saude` | `/api/health` | A publicar |
 | `goals` | [`objetivos`](../../../01-requisitos-funcionais/03-saude-e-exercicios/capacidades/objetivos/README.md) (`RF-SAU-OBJETIVO-*`), [`progresso`](../../../01-requisitos-funcionais/03-saude-e-exercicios/capacidades/progresso/README.md) (`RF-SAU-PROGRESSO-*`) | `servico-saude` | `/api/health` | A publicar |
 | `assistant` | [`conversacao`](../../../01-requisitos-funcionais/04-assistente-ia/capacidades/conversacao/README.md), [`confirmacoes-e-limites`](../../../01-requisitos-funcionais/04-assistente-ia/capacidades/confirmacoes-e-limites/README.md), [`catalogo-de-ferramentas`](../../../01-requisitos-funcionais/04-assistente-ia/capacidades/catalogo-de-ferramentas/README.md) (`RF-IA-*`) | `api-agente` | `/agent` | Contrato do agente (`02-por-componente/api-agente`); `QRY-ListMyAssistantActions` em `/api/family` |
+| `onboarding` | [`09-onboarding`](../../../01-requisitos-funcionais/09-onboarding/README.md) (`RF-ONB-*`) | nenhum: o conteúdo vai no app e o registro fica no aparelho ([ADR-0091](../02-decisoes-adr/0091-apresentacao-empacotada-e-registro-no-aparelho.md)) | — | — |
 | `operator-access` (admin) | [`acesso-de-operadores`](../../../01-requisitos-funcionais/05-backoffice/capacidades/acesso-de-operadores/README.md) (`RF-BKO-ACESSO-*`) | Cognito do backoffice (ADR-0060) e API de gestão | `admin.my-family-pal.com/api` | A publicar (API de gestão, ADR-0061) |
 | `users-families` (admin) | [`visao-do-usuario-e-da-familia`](../../../01-requisitos-funcionais/05-backoffice/capacidades/visao-do-usuario-e-da-familia/README.md) (`RF-BKO-VISAO-*`), [`acoes-de-familia`](../../../01-requisitos-funcionais/05-backoffice/capacidades/acoes-de-familia/README.md) (`RF-BKO-ACAO-*`), [`api-de-gestao`](../../../01-requisitos-funcionais/05-backoffice/capacidades/api-de-gestao/README.md) (`RF-BKO-API-*`) | `servico-identidade-familia`, `servico-alimentacao`, `servico-saude` (espelho administrativo) | `admin.my-family-pal.com/api` | A publicar (API de gestão, ADR-0061) |
 | `catalog` (admin) | [`gestao-de-catalogo-base`](../../../01-requisitos-funcionais/05-backoffice/capacidades/gestao-de-catalogo-base/README.md) (`RF-BKO-CATBASE-*`) | `servico-alimentacao` (rotas administrativas) | `admin.my-family-pal.com/api` | A publicar (lotes, ADR-0061) |
@@ -220,8 +222,10 @@ Versões exatas em uso na fundação (2026-12-07; política de atualização em 
 | Node | 26.14.0 no CI; produção `nodejs26.x` (patch gerenciado pela AWS) ou imagem de container com 26.14.0 (ADR-0033 §8) | `codigo/.nvmrc`, IaC |
 | Fastify | 5.12.8 | `package.json` + lockfile |
 | `@fastify/aws-lambda` | 6.4.2 | idem |
-| AWS SDK v3 (`client-dynamodb`, `lib-dynamodb`) | 3.1185.0 | idem |
+| AWS SDK v3 (`client-dynamodb`, `lib-dynamodb`; `client-bedrock-runtime` só no `api-agente`) | 3.1185.0 | idem |
 | esbuild (bundle por função) | 0.28.2 | idem |
+| `aws-jwt-verify` (só `api-agente`: validação do token do Cognito) | 5.2.1 | idem |
+| `ajv` / `ajv-formats` (só `api-agente`: argumentos das ferramentas contra os contratos) | 8.20.0 / 3.0.1 | idem |
 | `@types/aws-lambda` | 8.10.164 | idem |
 | Powertools for TypeScript (Metrics, Tracer) | 2.37.0 (planejado; ainda não é dependência) | — |
 | TypeScript / Vitest | 7.0.2 / 5.1.2 | idem |

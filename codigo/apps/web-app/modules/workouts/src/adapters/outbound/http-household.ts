@@ -1,7 +1,7 @@
 // HTTP adapter of HouseholdGateway (servico-identidade-familia: QRY-GetMyContext, QRY-ListFamilyMembers) and the
 // family id the health commands and queries need.
 
-import { HttpError, query, type HttpClient } from '@mfp/web-networking';
+import { HttpError, query, readYourWritesOf, type HttpClient } from '@mfp/web-networking';
 import type { Call, HouseholdGateway } from '../../domain/household-gateway.ts';
 import type { Household, Member, MemberKind } from '../../domain/workouts.ts';
 import { localToday } from './local-date.ts';
@@ -29,6 +29,8 @@ const passing = (e: unknown): boolean => e instanceof HttpError && (e.kind === '
 
 export function createHttpHousehold(http: HttpClient): HttpHousehold {
   let last: Household | null = null;
+  // What this session wrote in the family module (ADR-0078): whoever was just added shows here at once.
+  const written = readYourWritesOf(http);
   const get = <T>(name: string, params: Record<string, string>, call?: Call) =>
     query<T>(http, { service: 'family', name, params, ...(call?.signal ? { signal: call.signal } : {}) });
   async function load(call?: Call): Promise<Household> {
@@ -38,7 +40,11 @@ export function createHttpHousehold(http: HttpClient): HttpHousehold {
     const members: Member[] = [];
     let nextToken: string | null = null;
     do {
-      const page: { items: MemberItem[]; nextToken: string | null } = await get('ListFamilyMembers', { familyId, limit: '100', ...(nextToken ? { nextToken } : {}) }, call);
+      const page: { items: MemberItem[]; nextToken: string | null } = await written.read(
+        familyId,
+        (minVersion) => get('ListFamilyMembers', { familyId, limit: '100', ...(nextToken ? { nextToken } : {}), ...(minVersion === undefined ? {} : { minVersion: String(minVersion) }) }, call),
+        call?.signal,
+      );
       for (const m of page.items) {
         if (m.status !== 'active') continue;
         members.push({ memberId: m.memberId, displayName: m.displayName, kind: m.kind, hasLinkedAccount: m.hasLinkedAccount ?? m.kind === 'adult', isGuardianOf: m.isGuardianOf ?? false });

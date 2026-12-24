@@ -1,0 +1,35 @@
+{
+ "formato": "mfp-revisao/1",
+ "modulo": "05-backoffice",
+ "rodada": "2026-12-23-r08",
+ "gerado_em": "2026-12-23T18:24:07",
+ "exportado_em": "2026-12-23T19:03:36Z",
+ "revisor": "Guilherme",
+ "comentario_geral": "Aprovado no cartão da thread \"Implementar o módulo do backoffice\" em 2026-12-23 19:03 UTC, opção \"Aprovar os 3 itens\".",
+ "itens": {
+  "CAP:uso-do-assistente": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "39875ab8fe65b62a",
+   "tipo": "CAP",
+   "id": "CAP-BKO-USOIA",
+   "titulo": "uso-do-assistente"
+  },
+  "TELA:backoffice/FichaFamilia": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "ab77f525dabdc9df",
+   "tipo": "TELA",
+   "id": "backoffice/FichaFamilia",
+   "titulo": "4. Ficha da família"
+  },
+  "TELA:backoffice/UsoDoAssistente": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "d5494f47e3f7b37d",
+   "tipo": "TELA",
+   "id": "backoffice/UsoDoAssistente",
+   "titulo": "7. Uso do assistente"
+  }
+ }
+}

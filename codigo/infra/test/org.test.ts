@@ -34,6 +34,9 @@ describe('organization config', () => {
   it('refuses another region', () => {
     expect(() => validateOrg({ ...config, guardrails: { ...config.guardrails, allowedRegions: ['sa-east-1'] } })).toThrow(/ADR/);
   });
+  it('refuses a model outside the United States (DEC-1001)', () => {
+    expect(() => validateOrg({ ...config, guardrails: { ...config.guardrails, modelRegions: ['us-east-1', 'eu-west-1'] } })).toThrow(/DEC-1001/);
+  });
 });
 
 describe('mfp-org-structure', () => {
@@ -90,9 +93,26 @@ describe('guardrails', () => {
     expect(policyTargets(c, 'deny-leave-organization')).toEqual([c.rootId]);
     expect(policyTargets(c, 'protect-kms-keys')).toEqual([c.ouIds.prod]);
   });
-  it('only allows us-east-1', () => {
+  it('only allows us-east-1, and the calls to a model that a US profile spreads from there (DEC-1004)', () => {
     const region = guardrailPolicies(config).find((p) => p.key === 'region-allowlist')!;
-    expect(JSON.stringify(region.content)).toContain('"aws:RequestedRegion":["us-east-1"]');
+    const [others, models, ...rest] = region.content['Statement'] as Record<string, any>[];
+    expect(rest).toEqual([]);
+    expect(others).toMatchObject({
+      Effect: 'Deny',
+      Resource: '*',
+      Condition: {
+        StringNotEquals: { 'aws:RequestedRegion': ['us-east-1'] },
+        ArnNotLike: { 'bedrock:InferenceProfileArn': ['arn:aws:bedrock:us-east-1:*:inference-profile/us.*'] },
+      },
+    });
+    expect(others!['NotAction'].filter((action: string) => action.startsWith('bedrock'))).toEqual(['bedrock:ApplyGuardrail']);
+    expect(models).toEqual({
+      Sid: 'DenyModelsElsewhere',
+      Effect: 'Deny',
+      Action: ['bedrock:InvokeModel*', 'bedrock:ApplyGuardrail'],
+      Resource: '*',
+      Condition: { StringNotEquals: { 'aws:RequestedRegion': ['us-east-1', 'us-east-2', 'us-west-2'] } },
+    });
   });
 });
 

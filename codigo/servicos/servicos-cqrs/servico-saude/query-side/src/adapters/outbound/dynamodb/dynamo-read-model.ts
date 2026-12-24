@@ -1,5 +1,5 @@
 import { DeleteCommand, GetCommand, PutCommand, QueryCommand } from '@aws-sdk/lib-dynamodb';
-import type { AnyDoc, DocKind, DocMap, FamilyDirectory } from '../../../domain/model.ts';
+import { SESSION_HEADER, type AnyDoc, type DocKind, type DocMap, type FamilyDirectory, type SessionHeader } from '../../../domain/model.ts';
 import { DirectoryConflictError, type DocProgress, type ReadModelRepository, type StoredDirectory, type WriteModelSource } from '../../../ports/read-model.ts';
 import type { DocumentClientLike } from './document-client.ts';
 
@@ -13,8 +13,8 @@ const strip = <D>(item: Record<string, unknown> | undefined): D | undefined => {
   return doc as D;
 };
 
-/** Every document of a kind in the family partition (paginated Query on `PK` + `begins_with(SK)`). */
-const queryKind = async (client: DocumentClientLike, table: string, familyId: string, kind: DocKind, consistent: boolean) => {
+/** Every document of a kind in the family partition (paginated Query on `PK` + `begins_with(SK)`); `only`: just these attributes. */
+const queryKind = async (client: DocumentClientLike, table: string, familyId: string, kind: DocKind, consistent: boolean, only?: ReadonlyArray<string>) => {
   const items: Record<string, unknown>[] = [];
   let start: Record<string, unknown> | undefined;
   do {
@@ -23,6 +23,7 @@ const queryKind = async (client: DocumentClientLike, table: string, familyId: st
         TableName: table,
         KeyConditionExpression: 'PK = :pk AND begins_with(SK, :prefix)',
         ExpressionAttributeValues: { ':pk': pk(familyId), ':prefix': `${kind}#` },
+        ...(only ? { ProjectionExpression: only.map((name) => `#${name}`).join(', '), ExpressionAttributeNames: Object.fromEntries(only.map((name) => [`#${name}`, name])) } : {}),
         ...(consistent ? { ConsistentRead: true } : {}),
         ...(start ? { ExclusiveStartKey: start } : {}),
       }),
@@ -56,6 +57,11 @@ export class DynamoReadModel implements ReadModelRepository {
       .filter((item) => !item.deleted)
       .map((item) => strip<DocMap[K]>(item) as DocMap[K])
       .filter((doc) => memberId === undefined || doc.memberId === memberId);
+  }
+
+  async listSessionHeaders(familyId: string): Promise<SessionHeader[]> {
+    const items = await queryKind(this.#client, this.#table, familyId, 'SESSION', false, [...SESSION_HEADER, 'deleted']);
+    return items.filter((item) => !item.deleted).map((item) => strip<SessionHeader>(item) as SessionHeader);
   }
 
   async progressOf(familyId: string, kind: DocKind, id: string): Promise<DocProgress> {

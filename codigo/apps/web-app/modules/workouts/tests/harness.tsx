@@ -5,11 +5,15 @@ import { parseRuntimeConfig } from '@mfp/web-config';
 import { StandaloneModuleRoutes } from '@mfp/web-navigation/react';
 import { createWebRuntime } from '@mfp/web-runtime';
 import { WebRuntimeProvider } from '@mfp/web-runtime/react';
-import { act, render, screen } from '@testing-library/react';
+import { act, configure, render, screen } from '@testing-library/react';
 import { MemoryRouter, Route, Routes, useNavigate } from 'react-router';
 import { WorkoutsDependenciesProvider } from '../src/di/workouts-dependencies.tsx';
 import { createFakeWorkouts, type FakeWorkouts } from '../src/di/local-adapters.local.ts';
 import workoutsModule from '../src/module.tsx';
+
+// `findBy…` and `waitFor` wait 1 s by default. On a loaded machine (the full web-app run, the CI) a whole screen can take
+// longer to come back: leaving a session right after starting it waited more than that for "Treinos".
+configure({ asyncUtilTimeout: 5_000 });
 
 // The scenarios are written against the pt-BR texts.
 document.documentElement.lang = 'pt-BR';

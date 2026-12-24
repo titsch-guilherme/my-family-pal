@@ -713,12 +713,122 @@ public final class SessionModel {
 
     public func answerPermission(_ allow: Bool) async {
         sheet = nil
-        if allow { _ = await useCases.alerts.requestNotifications() }
+        if allow { _ = await useCases.alerts.requestNotifications() } else { await useCases.alerts.declineNotifications() }
     }
 
     public func logCurrentSet(_ value: LoggedSet? = nil) {
         let t = now
         mutate { SessionRules.logCurrentSet(&$0, value: value, at: t) }
+        // A última série do treino leva à última página, o resumo (RF-SAU-EXECUCAO-007 C01).
+        if let s = session, !s.exercises.isEmpty, s.exercises.allSatisfy({ $0.skipped || $0.isComplete }) { finish() }
+    }
+
+    // MARK: Campos da série atual (RF-SAU-EXECUCAO-002, RN-SAU-EXECUCAO-004)
+
+    /// O texto dos campos da série atual. Fica preso à série em que foi digitado: ao mudar a série atual, os campos
+    /// mostram os valores dela.
+    public var loadText = ""
+    public var repsText = ""
+    /// A série que os campos mostram (id do exercício na sessão e número da série) e o que mostravam ao chegar nela.
+    private var fieldsOf: String?
+    private var shown = ("", "")
+
+    /// A pessoa mudou algum campo desde que a série ficou atual.
+    public var typed: Bool { (loadText, repsText) != shown }
+
+    /// Os campos acompanham a série atual; chamado a cada mudança da sessão. Na mesma série, o campo em que ninguém
+    /// digitou segue o valor dela (o histórico chega depois da tela, RN-SAU-EXECUCAO-003); o digitado fica.
+    public func syncFields() {
+        guard let e = session?.current, let i = e.currentSetIndex else { fieldsOf = nil; return }
+        // Trocar o exercício mantém o id dele na sessão, então a chave leva também o exercício da biblioteca.
+        let key = "\(e.id)#\(e.exercise.id)#\(i)"
+        let v = e.sets[i].value
+        let load = v.loadKg.map(Fmt.loadField) ?? "", reps = v.reps.map(String.init) ?? ""
+        let same = key == fieldsOf
+        fieldsOf = key
+        if !same || loadText == shown.0 { loadText = load; shown.0 = load }
+        if !same || repsText == shown.1 { repsText = reps; shown.1 = reps }
+    }
+
+    /// A carga digitada, com vírgula ou ponto e até duas casas (o valor digitado é o guardado, RN-SAU-EXECUCAO-004).
+    static func load(_ text: String) -> Double? {
+        let t = text.trimmingCharacters(in: .whitespaces).replacingOccurrences(of: ",", with: ".")
+        guard !t.isEmpty, let v = Double(t), v.isFinite, v >= 0 else { return nil }
+        return (v * 100).rounded() / 100
+    }
+
+    /// O que o serviço aceita numa série (FinishWorkoutSession): fora disso, o treino inteiro seria recusado ao salvar.
+    private static let repsAccepted = 1...200
+    private static let loadAccepted = 0.0...999.0
+
+    /// Os valores dos campos da série atual; nil com um campo vazio, que não é número ou que o serviço não aceita.
+    public var typedValue: LoggedSet? {
+        guard let e = session?.current, let i = e.currentSetIndex else { return nil }
+        var v = e.sets[i].value
+        if e.exercise.logType.hasDuration { return v }
+        if e.exercise.logType.hasLoad {
+            // Sem digitar, fica a carga guardada: em lb, reler o texto mudaria 14 kg para 14,02 e daria um recorde falso.
+            if v.loadKg == nil || loadText != shown.0 {
+                guard let typed = Self.load(loadText) else { return nil }
+                // Digitada na unidade de quem usa o app, guardada em kg (RF-SAU-EXECUCAO-013 C02).
+                let kg = Fmt.storedLoad(typed)
+                guard Self.loadAccepted.contains(kg) else { return nil }
+                v.loadKg = kg
+            }
+        }
+        guard let reps = Int(repsText.trimmingCharacters(in: .whitespaces)), Self.repsAccepted.contains(reps) else { return nil }
+        v.reps = reps
+        return v
+    }
+
+    // MARK: Sugestão de carga (RF-SAU-EXECUCAO-012, RN-SAU-EXECUCAO-015)
+
+    /// A sugestão do exercício atual, antes da primeira série dele. Aparece quando "Usar" muda alguma carga, ou para
+    /// manter; nunca muda a carga sozinha (C05).
+    public var loadSuggestion: LoadSuggestion? {
+        guard !forDependent, let e = session?.current, !e.skipped, e.doneCount == 0, let g = LoadSuggestion.of(e, inPounds: Fmt.inPounds) else { return nil }
+        return Self.usable(g, e) || g.change == .keep ? g : nil
+    }
+
+    /// Para dependente não há indicação (RN-SAU-EXECUCAO-015); sem a família lida, vale o que ficou com a sessão.
+    private var forDependent: Bool {
+        guard let s = session else { return false }
+        return members.first { $0.id == s.memberId }?.isDependent ?? s.member?.dependent ?? false
+    }
+
+    /// "Usar" só aparece quando alguma série que falta tem outra carga.
+    public var suggestionUsable: Bool {
+        guard let e = session?.current, let g = loadSuggestion else { return false }
+        return Self.usable(g, e)
+    }
+
+    private static func usable(_ g: LoadSuggestion, _ e: SessionExercise) -> Bool {
+        e.sets.contains { !$0.done && $0.value.loadKg != g.loadKg }
+    }
+
+    /// "Usar": a carga sugerida vai para as séries do exercício e para o campo de carga.
+    public func useSuggestion() {
+        guard suggestionUsable, let g = loadSuggestion, let i = session?.currentIndex else { return }
+        mutate { SessionRules.applyLoad(&$0, exercise: i, kg: g.loadKg) }
+        fieldsOf = nil
+        syncFields()
+    }
+
+    /// "Registrar série", o check da série atual e a tecla da barra do teclado gravam os valores mostrados nos campos.
+    @discardableResult
+    public func logTyped() -> Bool {
+        guard let v = typedValue else { return false }
+        logCurrentSet(v)
+        fieldsOf = nil
+        syncFields()
+        return true
+    }
+
+    /// Teclado fechado com um campo da série atual em foco (RF-SAU-EXECUCAO-002 C08 e C09): com os campos preenchidos e
+    /// algo digitado, registra a série; com campo vazio, só fecha.
+    public func keyboardClosed() {
+        guard typed else { return }
+        logTyped()
     }
 
     public func logSet(exercise: Int, set: Int, value: LoggedSet? = nil) {
@@ -738,7 +848,48 @@ public final class SessionModel {
 
     public func adjustRest(by seconds: Int) { let t = now; mutate { SessionRules.adjustRest(&$0, by: seconds, at: t) } }
     public func skipRest() { mutate { SessionRules.skipRest(&$0) } }
+
+    // MARK: Pausa (RF-SAU-EXECUCAO-011, RN-SAU-EXECUCAO-014)
+
+    public var isPaused: Bool { session?.pausedAt != nil }
+
+    /// O relógio do treino: pausa o treino e o descanso, ou retoma os dois.
+    public func togglePause() {
+        let t = now
+        mutate { s in if s.pausedAt == nil { SessionPause.pause(&s, at: t) } else { SessionPause.resume(&s, at: t) } }
+    }
+
+    /// "Pausar" e "Retomar" do contador de descanso.
+    public func toggleRest() { let t = now; mutate { SessionPause.toggleRest(&$0, at: t) } }
+
+    /// "Usar {tempo} sempre" depois de ajustar o descanso (RF-SAU-EXECUCAO-004 C10).
+    public var restToKeep: Int? { session.flatMap(SessionRules.restToKeep) }
+    public func keepRest() { let t = now; mutate { SessionRules.keepRest(&$0, at: t) } }
+
+    /// Tempo de treino sem as pausas; a sessão esquecida para na última atividade.
+    public var elapsedSeconds: Int {
+        guard let s = session else { return 0 }
+        return Int(SessionPause.elapsed(s, at: isForgotten ? s.lastActivityAt : now))
+    }
     public func go(to index: Int) { mutate { SessionRules.go(&$0, to: index) } }
+    /// "Exercício anterior", "Próximo exercício" e o deslizar (RF-SAU-EXECUCAO-005 C05); depois do último, o resumo.
+    public var canGoPrevious: Bool { (session?.currentIndex ?? 0) > 0 }
+    public func goPrevious() { guard let i = session?.currentIndex, i > 0 else { return }; go(to: i - 1); fieldsOf = nil; syncFields() }
+    public var isLastExercise: Bool { session.map { $0.currentIndex >= $0.exercises.count - 1 } ?? true }
+    public func goNext() {
+        guard let s = session, !s.exercises.isEmpty else { return }
+        if isLastExercise { finish(); return }
+        go(to: s.currentIndex + 1); fieldsOf = nil; syncFields()
+    }
+    /// "Fazer em superset com o próximo" ou "Desfazer superset", só nesta sessão (RF-SAU-EXECUCAO-005 C07).
+    public var inSuperset: Bool { session.map { SessionRules.group(of: $0.currentIndex, in: $0).count > 1 } ?? false }
+    public var canSupersetNext: Bool { session.map { SessionRules.canLinkSuperset($0, exercise: $0.currentIndex) } ?? false }
+    public func toggleSuperset() {
+        sheet = nil
+        let t = now
+        if inSuperset { mutate { SessionRules.unlinkSuperset(&$0, exercise: $0.currentIndex, at: t) } }
+        else { mutate { SessionRules.linkSuperset(&$0, exercise: $0.currentIndex, at: t) } }
+    }
     public func addSet() { mutate { SessionRules.addSet(&$0, exercise: $0.currentIndex) } }
 
     public func removeSet(_ set: Int) {
@@ -862,9 +1013,14 @@ public final class SummaryModel {
         return SessionRules.structureChanged(s, original: flow.sessionWorkout)
     }
 
-    /// Ao abrir o resumo com séries faltando: "Concluir com 18 de 24 séries?".
-    public func onAppear() {
-        if !savedOffline, let s = flow.session, s.canSave, let p = SessionRules.needsCompletionConfirmation(s) { dialog = .incomplete(done: p.done, total: p.total) }
+    /// "Salvar treino" com séries faltando pergunta antes: "Concluir com 18 de 24 séries?" (RF-SAU-EXECUCAO-007 C03). Devolve
+    /// true quando salvou; com a pergunta na tela, false.
+    public func requestSave() async -> Bool {
+        if !savedOffline, let s = flow.session, s.canSave, let p = SessionRules.needsCompletionConfirmation(s) {
+            dialog = .incomplete(done: p.done, total: p.total)
+            return false
+        }
+        return await save()
     }
 
     public func backToWorkout() {

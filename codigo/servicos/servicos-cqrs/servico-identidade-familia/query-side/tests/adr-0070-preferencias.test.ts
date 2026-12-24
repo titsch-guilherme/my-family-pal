@@ -23,6 +23,15 @@ describe('ADR-0070 Preferências do membro (leitura)', () => {
     expect(unknown.status).toBe(404);
   });
 
+  it('[RF-INI-PAINEL-008] C07 devolve o recorde da sequência, só a quem é dono dele', async () => {
+    const h = await makeHarness();
+    await h.commands.familyWithMembers();
+    await h.commands.ok(PEOPLE.guilherme, 'UpdateMyPreferences', { homeBestStreak: { value: 12, updatedAt: '2026-12-08T11:00:00.000Z' } });
+    await h.sync();
+    expect(await h.read(PEOPLE.guilherme, 'GetMyPreferences')).toEqual({ homeBestStreak: { value: 12, updatedAt: '2026-12-08T11:00:00.000Z' }, dismissedNotices: [] });
+    expect(await h.read(PEOPLE.marina, 'GetMyPreferences')).toEqual({ dismissedNotices: [] });
+  });
+
   it('[RF-IDF-MEMBRO-011] C04 [RF-IDF-MEMBRO-012] C02 devolve o idioma e as unidades da conta, com o momento de cada um (ADR-0082)', async () => {
     const h = await makeHarness();
     await h.commands.familyWithMembers();

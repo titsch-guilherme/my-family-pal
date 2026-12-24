@@ -90,12 +90,12 @@ function Page({ page }: { readonly page: PageDefinition }) {
     // `/invite/<token>` is an entry page of the app (screen ConviteWeb), not a site page: no site header or footer.
     return (
       <SiteProvider value={site}>
+        {overlay}
         <main className="mfp-app mfp-entry-host lp-invite-host" id="content" tabIndex={-1}>
           <EntryScreen className="lp-invite-entry">
             <Component />
           </EntryScreen>
         </main>
-        {overlay}
       </SiteProvider>
     );
   }

@@ -48,12 +48,12 @@ import Testing
         #expect(body == fixture, "The body changed: if the service accepts the new one (rf-sau-execucao-contrato.test.ts), write it to \(url.path): \(body)")
     }
 
-    @Test("cr01 SAU-001 only done sets go, each with its own position and when it was logged")
+    @Test("cr01 SAU-001 every set goes in its place, and only done sets say when they were logged (DIV-165)")
     func completedAt() throws {
         let request = HTTPWorkoutsGateway.finishRequest(Self.fixtureSession(), familyId: "f-1", options: .init())
         let sets = request.exercises[0].sets
-        #expect(sets.map(\.setIndex) == [0, 2])
-        #expect(sets.allSatisfy { $0.completedAt != nil })
+        #expect(sets.map(\.setIndex) == [0, 1, 2])
+        #expect(sets.map { $0.completedAt != nil } == [true, false, true])
     }
 
     @Test("cr01 SAU-002 a save the service refuses keeps the session on the device")

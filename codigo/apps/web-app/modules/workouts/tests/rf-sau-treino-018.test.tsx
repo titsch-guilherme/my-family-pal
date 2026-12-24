@@ -12,7 +12,7 @@ const open = (path = '/workouts/plans') => renderWorkouts(path, { variant: 'plan
 describe('RF-SAU-TREINO-018', () => {
   it('[RF-SAU-TREINO-018] C01 Tela de planos de treino', async () => {
     await renderWorkouts('/workouts', { variant: 'planos', protoStates: false });
-    fireEvent.click(await button('Ações do plano'));
+    fireEvent.click(await button('Ações do plano de treino'));
     fireEvent.click(await screen.findByRole('link', { name: /^Planos de treino/ }));
     expect(await screen.findByRole('heading', { name: 'Plano de treino ativo' })).toBeTruthy();
     expect(screen.getByText('Empurrar, puxar e pernas')).toBeTruthy();

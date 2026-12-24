@@ -1,0 +1,45 @@
+package com.myfamilypal.feature.foods
+
+import com.myfamilypal.core.common.MfpResult
+import com.myfamilypal.core.config.AppConfig
+import com.myfamilypal.core.config.Environment
+import com.myfamilypal.core.networking.ApiClient
+import com.myfamilypal.core.networking.MfpHttpClient
+import com.myfamilypal.core.testing.FakeSessionProvider
+import com.myfamilypal.feature.foods.adapters.outbound.HttpFoodsGateway
+import com.myfamilypal.feature.foods.domain.FoodInput
+import com.myfamilypal.feature.foods.domain.Macros
+import io.ktor.client.engine.mock.MockEngine
+import io.ktor.client.engine.mock.respond
+import io.ktor.client.engine.mock.toByteArray
+import io.ktor.http.HttpHeaders
+import io.ktor.http.HttpStatusCode
+import io.ktor.http.headersOf
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertIs
+import kotlinx.coroutines.test.runTest
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.double
+import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.jsonPrimitive
+
+/** What the app sends to servico-alimentacao, as the contracts of `codigo/contratos/nutrition` ask. */
+class HttpFoodsGatewayTest {
+    /** CMD-CreateFood requires the four values: a macro of 0 g goes in the body, it is not left out (DIV-1162). */
+    @Test
+    fun `(RF-ALI-ALIMENTO-005) C01 Cadastro válido - um macro de 0 g vai no pedido (DIV-1162)`() = runTest {
+        var sent = ""
+        val engine = MockEngine { request ->
+            sent = request.body.toByteArray().decodeToString()
+            respond("""{"result":{"foodId":"F-1"},"version":1}""", HttpStatusCode.OK, headersOf(HttpHeaders.ContentType, "application/json"))
+        }
+        val api = ApiClient(MfpHttpClient.create(AppConfig(Environment.Dev, "https://dev.my-family-pal.com", "test", debug = true), FakeSessionProvider(), engine, timeZone = { "America/Sao_Paulo" }))
+
+        val result = HttpFoodsGateway(api).createFood("FAM-1", FoodInput("Filé de frango", liquid = false, values = Macros(kcal = 110.0, proteinG = 23.0, carbsG = 0.0, fatG = 2.0)))
+
+        assertIs<MfpResult.Success<String>>(result)
+        val values = Json.parseToJsonElement(sent).jsonObject.getValue("values").jsonObject
+        assertEquals(mapOf("kcal" to 110.0, "proteinG" to 23.0, "carbsG" to 0.0, "fatG" to 2.0), values.mapValues { it.value.jsonPrimitive.double })
+    }
+}

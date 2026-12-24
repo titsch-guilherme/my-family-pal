@@ -62,6 +62,12 @@ export async function adultMember(deps: RunDeps, actor: Actor, familyId: string)
   return member;
 }
 
+/** Any active member of the family, for what each one keeps for himself (RN-ALI-CARDAPIO-015). */
+export async function selfMember(deps: RunDeps, actor: Actor, familyId: string): Promise<DirectoryMember> {
+  assertPerson(actor);
+  return actingMember(await deps.directory.get(familyId), actor.userId);
+}
+
 /** Acting member and target member for a member's own data (diary, targets, restrictions, favorites). */
 export async function memberAccess(
   deps: RunDeps,

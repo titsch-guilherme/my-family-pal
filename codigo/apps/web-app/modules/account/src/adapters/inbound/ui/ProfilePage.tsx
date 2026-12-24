@@ -4,7 +4,7 @@
 import { Avatar, Banner, Button, Card, DangerZone, Dialog, ListItemContent, ProgressBar, Screen, TopBar, avatarToneFor, iconButtonClass, listItemClass } from '@mfp/ui';
 import { useSession, useSessionProvider } from '@mfp/web-auth/react';
 import { routes } from '@mfp/web-navigation';
-import { isHttpError } from '@mfp/web-networking';
+import { isHttpError, retryThrottled } from '@mfp/web-networking';
 import { useQuery } from '@tanstack/react-query';
 import { useState } from 'react';
 import { Link, Navigate, useLocation } from 'react-router';
@@ -18,7 +18,7 @@ export function ProfilePage() {
   const session = useSessionProvider();
   const email = useSession().session?.user.email;
   const location = useLocation();
-  const context = useQuery({ queryKey: ['account', 'context'], queryFn: ({ signal }) => useCases.myContext({ signal }), retry: false });
+  const context = useQuery({ queryKey: ['account', 'context'], queryFn: ({ signal }) => useCases.myContext({ signal }), retry: retryThrottled });
   const [step, setStep] = useState<Step>(null);
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);

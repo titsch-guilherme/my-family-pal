@@ -6,6 +6,10 @@ import { catalogExercises, searchLibrary } from '../src/domain/exercises.ts';
 import { button, renderWorkouts } from './harness.tsx';
 
 const results = async () => within(await screen.findByRole('list', { name: 'Exercícios' }));
+const openFilters = async () => {
+  fireEvent.click(await screen.findByRole('button', { name: /^Filtros/ }));
+  return within(await screen.findByRole('dialog', { name: 'Filtros' }));
+};
 const search = async (text: string) => fireEvent.change(await screen.findByRole('searchbox', { name: 'Buscar exercício' }), { target: { value: text } });
 
 afterEach(() => {
@@ -43,8 +47,11 @@ describe('RF-SAU-EXERCICIO-001', () => {
 
   it('[RF-SAU-EXERCICIO-001] C02 Filtrar por grupo muscular e equipamento', async () => {
     await renderWorkouts('/workouts/exercises');
-    fireEvent.click(within(await screen.findByRole('group', { name: 'Filtrar por grupo muscular' })).getByRole('button', { name: /Costas/ }));
-    fireEvent.click(within(screen.getByRole('group', { name: 'Filtrar por equipamento' })).getByRole('button', { name: /Halteres/ }));
+    const panel = await openFilters();
+    fireEvent.click(within(panel.getByRole('group', { name: 'Filtrar por grupo muscular' })).getByRole('button', { name: /Costas/ }));
+    fireEvent.click(within(panel.getByRole('group', { name: 'Filtrar por equipamento' })).getByRole('button', { name: /Halteres/ }));
+    fireEvent.click(await panel.findByRole('button', { name: /^Ver \d+ exercícios?$/ }));
+    expect(screen.queryByRole('dialog')).toBeNull();
     const list = await results();
     await waitFor(() => expect(list.getByText('Pullover com halter')).toBeTruthy());
     expect(list.queryByText('Remada curvada com barra')).toBeNull();
@@ -54,8 +61,9 @@ describe('RF-SAU-EXERCICIO-001', () => {
   it('[RF-SAU-EXERCICIO-001] C02 um filtro escolhido logo depois de outro não desfaz o primeiro', async () => {
     // E2E journey 05 against dev (2026-12-14): the second change was built from the address as it was before the first.
     await renderWorkouts('/workouts/exercises');
-    const groups = within(await screen.findByRole('group', { name: 'Filtrar por grupo muscular' }));
-    const equipment = within(screen.getByRole('group', { name: 'Filtrar por equipamento' }));
+    const panel = await openFilters();
+    const groups = within(panel.getByRole('group', { name: 'Filtrar por grupo muscular' }));
+    const equipment = within(panel.getByRole('group', { name: 'Filtrar por equipamento' }));
     act(() => {
       groups.getByRole('button', { name: /Costas/ }).click();
       equipment.getByRole('button', { name: /Halteres/ }).click();
@@ -86,7 +94,7 @@ describe('RF-SAU-EXERCICIO-001', () => {
     await renderWorkouts('/workouts/exercises?state=vazio');
     expect(await screen.findByText('Nenhum exercício com esse nome')).toBeTruthy();
     const create = screen.getByRole('link', { name: 'Criar exercício da família' });
-    expect(create.getAttribute('href')).toContain('name=subida+no+caixote+com+mochila');
+    expect(create.getAttribute('href')).toContain('exercise=subida+no+caixote+com+mochila');
   });
 
   it('[RF-SAU-EXERCICIO-001] C05 Escolher vários para o treino', async () => {
@@ -117,5 +125,59 @@ describe('RF-SAU-EXERCICIO-001', () => {
       expect(added[0]!.sets).toEqual([{ reps: 12 }, { reps: 12 }, { reps: 12 }]);
       expect(added[1]!.sets).toEqual([{ durationSeconds: 60 }, { durationSeconds: 60 }, { durationSeconds: 60 }]);
     });
+  });
+
+  it('[RF-SAU-EXERCICIO-001] C07 Filtros recolhidos (pedido de 2026-12-15, EXR-01)', async () => {
+    await renderWorkouts('/workouts/exercises?add=w-legs-1&day=3');
+    const button = await screen.findByRole('button', { name: 'Filtros' });
+    expect(screen.queryByRole('group', { name: 'Filtrar por grupo muscular' })).toBeNull();
+    expect(screen.queryByRole('group', { name: 'Filtros ativos' })).toBeNull();
+
+    const panel = await openFilters();
+    const groups = within(panel.getByRole('group', { name: 'Filtrar por grupo muscular' }));
+    const equipment = within(panel.getByRole('group', { name: 'Filtrar por equipamento' }));
+    fireEvent.click(groups.getByRole('button', { name: 'Costas' }));
+    await waitFor(() => expect(button.getAttribute('aria-label')).toBe('Filtros, 1 ativo'));
+    fireEvent.click(equipment.getByRole('button', { name: 'Halteres' }));
+    fireEvent.click(await panel.findByRole('button', { name: /^Ver \d+ exercícios?$/ }));
+
+    // Closed: only the chosen ones, below the search, each one a chip that takes it away.
+    expect(screen.queryByRole('group', { name: 'Filtrar por grupo muscular' })).toBeNull();
+    expect(button.getAttribute('aria-label')).toBe('Filtros, 2 ativos');
+    const active = within(screen.getByRole('group', { name: 'Filtros ativos' }));
+    expect(active.getAllByRole('button').map((x) => x.textContent)).toEqual(['Costas', 'Halteres']);
+    fireEvent.click(active.getByRole('button', { name: 'Tirar o filtro Costas' }));
+    await waitFor(() => expect(button.getAttribute('aria-label')).toBe('Filtros, 1 ativo'));
+    expect(document.activeElement).toBe(active.getByRole('button', { name: 'Tirar o filtro Halteres' }));
+    fireEvent.click(active.getByRole('button', { name: 'Tirar o filtro Halteres' }));
+    await waitFor(() => expect(screen.queryByRole('group', { name: 'Filtros ativos' })).toBeNull());
+    expect(button.getAttribute('aria-label')).toBe('Filtros');
+    expect(document.activeElement).toBe(button);
+  });
+
+  it('[RF-SAU-EXERCICIO-001] C07 "Limpar" tira os dois filtros sem fechar o painel', async () => {
+    await renderWorkouts('/workouts/exercises?muscle=back&equip=dumbbells');
+    const panel = await openFilters();
+    fireEvent.click(panel.getByRole('button', { name: 'Limpar' }));
+    await waitFor(() => expect(panel.getByRole('button', { name: 'Todos' }).getAttribute('aria-pressed')).toBe('true'));
+    expect(panel.getByRole('button', { name: 'Halteres' }).getAttribute('aria-pressed')).toBe('false');
+    fireEvent.click(panel.getByRole('button', { name: 'Fechar' }));
+    // Nothing to save: closing never asks about discarding.
+    expect(screen.queryByRole('dialog')).toBeNull();
+  });
+
+  it('[RF-SAU-EXERCICIO-001] C07 na troca, o grupo do exercício já vem escolhido e pode ser tirado', async () => {
+    await renderWorkouts('/workouts/exercises?swap=w-pull-1:1');
+    fireEvent.click(await screen.findByRole('button', { name: 'Tirar o filtro Costas' }));
+    await waitFor(() => expect(screen.queryByRole('group', { name: 'Filtros ativos' })).toBeNull());
+    expect(screen.queryByRole('link', { name: 'Criar exercício da família' })).toBeNull();
+  });
+
+  it('[RF-SAU-EXERCICIO-001] C07 na troca, "Ver N exercícios" conta as sugestões que a lista mostra', async () => {
+    await renderWorkouts('/workouts/exercises?swap=w-pull-1:1');
+    await screen.findByRole('button', { name: 'Tirar o filtro Costas' });
+    const rows = (await results()).getAllByRole('listitem').length;
+    const panel = await openFilters();
+    expect(panel.getByRole('button', { name: /^Ver \d+ exercícios?$/ }).textContent).toBe(`Ver ${rows} exercícios`);
   });
 });

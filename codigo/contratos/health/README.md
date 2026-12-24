@@ -3,7 +3,7 @@ id: CODIGO-CONTRATOS-HEALTH
 status: proposto
 deriva_de: [03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-saude-exercicios.md, ADR-0018]
 afeta: [servico-saude, api-agente, app-android, app-ios, web-app]
-atualizado: 2026-12-14
+atualizado: 2026-12-23
 ---
 
 # contratos/health
@@ -14,7 +14,7 @@ JSON Schema (draft 2020-12) dos commands, queries e eventos do `servico-saude` (
 - **Queries** (`queries/<Nome>.v1.json`): `params` (query string) e `result` (corpo da resposta).
 - **Eventos** (`events/<Nome>.v1.json`): schema do campo `data` do envelope CloudEvents 1.0 (`type` = `mfp.health.<Nome>.v1`), sem valores de medidas, cargas nem notas.
 - **Transporte:** toda chamada a `/api/health` (commands e queries) leva o cabeçalho `X-Time-Zone` com o fuso IANA do aparelho (ex.: `America/Sao_Paulo`). O serviço calcula nesse fuso o "hoje" (AAAA-MM-DD) das checagens de data futura, do registro inicial do objetivo e do prazo, o dia da semana e a hora local do `PlanDay.time` (próximo treino). Sem o cabeçalho, vale `America/Sao_Paulo`; fuso inválido responde 400 com `code` `invalid-time-zone` (DEC-120).
-- Validação: os 61 schemas compilam no Ajv 2020 (`ajv/dist/2020` + `ajv-formats`), o mesmo validador do `@mfp/service-kit`.
+- Validação: os 72 schemas compilam no Ajv 2020 (`ajv/dist/2020` + `ajv-formats`), o mesmo validador do `@mfp/service-kit`.
 
 | Contrato | O que faz | Ferramenta do assistente | Requisitos |
 |---|---|---|---|
@@ -30,6 +30,8 @@ JSON Schema (draft 2020-12) dos commands, queries e eventos do `servico-saude` (
 | [`CMD-ArchiveWorkoutPlan`](commands/ArchiveWorkoutPlan.v1.json) | Guarda o plano ativo; os treinos dele ficam livres. | archive_workout_plan | RF-SAU-TREINO-018 |
 | [`CMD-ChooseWorkoutPlan`](commands/ChooseWorkoutPlan.v1.json) | Escolhe um plano guardado como o ativo: o próprio volta; o de outro membro vira cópia independente. | choose_workout_plan | RF-SAU-TREINO-018 |
 | [`CMD-DeleteWorkoutPlan`](commands/DeleteWorkoutPlan.v1.json) | Exclui um plano guardado; os treinos dele ficam livres. | delete_workout_plan | RF-SAU-TREINO-018 |
+| [`QRY-GetTrainingDefaults`](queries/GetTrainingDefaults.v1.json) | Padrões de série do membro (séries, repetições, tempo e descanso de um exercício novo); sem preferência, os do app. | get_training_defaults | RF-SAU-TREINO-019 |
+| [`CMD-SetTrainingDefaults`](commands/SetTrainingDefaults.v1.json) | Define os quatro padrões de série do membro; não muda os exercícios que já estão nos treinos. | set_training_defaults | RF-SAU-TREINO-019 |
 | [`CMD-LogWorkoutSession`](commands/LogWorkoutSession.v1.json) | Registro rápido de uma sessão feita (sem execução guiada); séries opcionais. | log_workout_session | RF-SAU-TREINO-007 |
 | [`CMD-UpdateWorkoutSession`](commands/UpdateWorkoutSession.v1.json) | Corrige uma sessão salva (data, duração, séries, notas); recalcula recordes. | não exposto | RF-SAU-TREINO-007, RF-SAU-EXERCICIO-006 |
 | [`CMD-DeleteWorkoutSession`](commands/DeleteWorkoutSession.v1.json) | Exclui uma sessão salva; recalcula recordes. | não exposto | RF-SAU-TREINO-007, RF-SAU-EXERCICIO-006 |
@@ -40,6 +42,7 @@ JSON Schema (draft 2020-12) dos commands, queries e eventos do `servico-saude` (
 | [`EVT-WorkoutPlanSet`](events/WorkoutPlanSet.v1.json) | Plano criado, alterado ou reativado (passa a ser o ativo). | não exposto | RF-SAU-TREINO-006, RF-SAU-TREINO-010 |
 | [`EVT-WorkoutPlanArchived`](events/WorkoutPlanArchived.v1.json) | Plano ativo guardado; os treinos dele ficam livres. | não exposto | RF-SAU-TREINO-018 |
 | [`EVT-WorkoutPlanDeleted`](events/WorkoutPlanDeleted.v1.json) | Plano guardado excluído; os treinos dele ficam livres. | não exposto | RF-SAU-TREINO-018 |
+| [`EVT-TrainingDefaultsSet`](events/TrainingDefaultsSet.v1.json) | Padrões de série do membro alterados. | não exposto | RF-SAU-TREINO-019 |
 | [`EVT-WorkoutCopied`](events/WorkoutCopied.v1.json) | Treino ou plano copiado para outro membro. | não exposto | RF-SAU-TREINO-016 |
 | [`EVT-WorkoutSessionCompleted`](events/WorkoutSessionCompleted.v1.json) | Sessão salva (registro rápido ou execução guiada); faz o plano avançar e atualiza histórico e recordes. | não exposto | RF-SAU-TREINO-007, RF-SAU-EXECUCAO-007, RF-SAU-EXECUCAO-008 |
 | [`EVT-WorkoutSessionUpdated`](events/WorkoutSessionUpdated.v1.json) | Sessão salva corrigida. | não exposto | RF-SAU-TREINO-007 |
@@ -77,7 +80,7 @@ JSON Schema (draft 2020-12) dos commands, queries e eventos do `servico-saude` (
 | [`CMD-DeleteProgressEntry`](commands/DeleteProgressEntry.v1.json) | Exclui um registro (não o inicial de um objetivo). | delete_progress_entry | RF-SAU-PROGRESSO-004 |
 | [`CMD-RecordBodyAssessment`](commands/RecordBodyAssessment.v1.json) | Registra uma avaliação corporal (livre ou por protocolo do ART-MEDIDAS): cada medida vira um registro; em 3 ou 7 dobras de adulto, registra também a gordura estimada, com sexo e data de nascimento de `estimateInputs` (gravados no perfil de saúde) ou do perfil; se faltarem, salva sem estimativa e responde `missingProfile`. | record_body_assessment | RF-SAU-PROGRESSO-007, RF-SAU-PROGRESSO-008 |
 | [`QRY-GetHealthProfile`](queries/GetHealthProfile.v1.json) | Perfil de saúde do membro adulto (sexo, data de nascimento, altura, nível de atividade, gasto em repouso; null no que não foi informado). Dependente: 422 `dependent-no-health-profile`. | não exposto | RF-SAU-PROGRESSO-008 |
-| [`QRY-GetHomeHealthSummary`](queries/GetHomeHealthSummary.v1.json) | Saúde do Início: treino de hoje, treinos feitos e dias cumpridos no período, objetivo em destaque de cada membro que o usuário pode ver, e os passos do guia. Aprovada na rodada r11 do módulo 07 (INI-P-20); sem implementação ainda. | não exposto | RF-INI-PAINEL-004, RF-INI-PAINEL-005, RF-INI-PAINEL-006, RF-INI-PAINEL-007, RF-INI-PAINEL-008, RF-INI-PAINEL-010, RF-INI-PASSOS-004 |
+| [`QRY-GetHomeHealthSummary`](queries/GetHomeHealthSummary.v1.json) | Saúde do Início: treino de hoje, treinos feitos e dias cumpridos no período, objetivo em destaque de cada membro que o usuário pode ver, e os passos do guia. Aprovada na rodada r11 do módulo 07 (INI-P-20). | não exposto | RF-INI-PAINEL-004, RF-INI-PAINEL-005, RF-INI-PAINEL-006, RF-INI-PAINEL-007, RF-INI-PAINEL-008, RF-INI-PAINEL-010, RF-INI-PASSOS-004 |
 | [`CMD-UpdateHealthProfile`](commands/UpdateHealthProfile.v1.json) | Altera o perfil de saúde do membro adulto: campo ausente não muda, `null` apaga; data de nascimento até hoje no fuso do cliente. | não exposto | RF-SAU-PROGRESSO-008 |
 | [`EVT-HealthProfileUpdated`](events/HealthProfileUpdated.v1.json) | Perfil de saúde alterado (também pela avaliação de dobras); sem valores. | não exposto | RF-SAU-PROGRESSO-008 |
 | [`QRY-ListBodyAssessments`](queries/ListBodyAssessments.v1.json) | Avaliações corporais do membro, da mais recente para a mais antiga: data, protocolo, quantas medidas e a gordura estimada, quando houver (tela Medidas; DEC-050). | não exposto | RF-SAU-PROGRESSO-007, RF-SAU-PROGRESSO-008 |

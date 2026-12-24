@@ -7,12 +7,16 @@
   "description": "Tipos de contrato compartilhados (ADR-0018). Os tipos por command/query/evento serão gerados a partir dos JSON Schema desta pasta; o núcleo comum é escrito à mão.",
   "exports": {
     ".": "./src/index.ts",
+    "./agent/*": "./agent/*",
+    "./backoffice/*": "./backoffice/*",
     "./family/*": "./family/*",
     "./flags/*": "./flags/*",
     "./health/*": "./health/*",
     "./waitlist/*": "./waitlist/*",
     "./legal/*": "./legal/*",
-    "./nutrition/*": "./nutrition/*"
+    "./notifications/*": "./notifications/*",
+    "./nutrition/*": "./nutrition/*",
+    "./planner/*": "./planner/*"
   },
   "scripts": {
     "typecheck": "tsc -p tsconfig.json",

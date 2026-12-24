@@ -157,12 +157,18 @@ export interface PreSignUpEvent {
   response: { autoConfirmUser?: boolean; autoVerifyEmail?: boolean; autoVerifyPhone?: boolean };
 }
 
+/**
+ * Scope of the assistant's API (ADR-0015). Added here and not asked for by the apps: a password sign-in has no scopes to
+ * ask for, and sessions that already exist get it on the next refresh.
+ */
+const ASSISTANT_SCOPE = 'mfp-agent/chat';
+
 export interface PreTokenEvent {
   readonly triggerSource: string;
   readonly request: { readonly userAttributes: UserAttributes };
   response: {
     claimsAndScopeOverrideDetails?: {
-      accessTokenGeneration?: { claimsToAddOrOverride?: Record<string, string> };
+      accessTokenGeneration?: { claimsToAddOrOverride?: Record<string, string>; scopesToAdd?: string[] };
       idTokenGeneration?: { claimsToAddOrOverride?: Record<string, string> };
     };
   };
@@ -252,7 +258,7 @@ export const createPreTokenHandler =
     const value = attributes[key];
     if (value) claims[key] = value;
   }
-  event.response = { claimsAndScopeOverrideDetails: { accessTokenGeneration: { claimsToAddOrOverride: claims } } };
+  event.response = { claimsAndScopeOverrideDetails: { accessTokenGeneration: { claimsToAddOrOverride: claims, scopesToAdd: [ASSISTANT_SCOPE] } } };
   return event;
 };
 

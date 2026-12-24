@@ -1,0 +1,1115 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "08-tarefas-e-calendario",
+  "rodada": "2026-12-24-r03",
+  "gerado_em": "2026-12-24T01:42:23",
+  "exportado_em": "2026-12-24T01:56:47Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Aprovação da rodada inteira pelo responsável no cartão de decisão da thread (\"Sim, aprovo a r03 inteira\"), 2026-12-24 01:56 UTC. Arquivo montado pela thread a partir de itens.json, não exportado da página.",
+  "itens": {
+    "MOD:08-tarefas-e-calendario": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "68e9c18325f949f4",
+      "tipo": "MOD",
+      "id": "MOD-TAR",
+      "titulo": "08-tarefas-e-calendario"
+    },
+    "PQ:TAR-P-02": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "7693999ce74d80fd",
+      "tipo": "PQ",
+      "id": "TAR-P-02",
+      "titulo": "Uma rotina pode ser de mais de uma parte do dia?"
+    },
+    "PQ:TAR-P-03": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "b538b11bf41dbce4",
+      "tipo": "PQ",
+      "id": "TAR-P-03",
+      "titulo": "Dá para corrigir a marcação de um dia passado?"
+    },
+    "PQ:TAR-P-05": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "c3c33acbaa91a0f7",
+      "tipo": "PQ",
+      "id": "TAR-P-05",
+      "titulo": "Uma tarefa doméstica dada a vários membros é uma só ou uma para cada?"
+    },
+    "PQ:TAR-P-06": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "f82fd263c0803e83",
+      "tipo": "PQ",
+      "id": "TAR-P-06",
+      "titulo": "O revezamento entre membros entra já na primeira versão?"
+    },
+    "PQ:TAR-P-07": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "0aa8015b68e33ec4",
+      "tipo": "PQ",
+      "id": "TAR-P-07",
+      "titulo": "Como a pendência aparece sem virar cobrança?"
+    },
+    "PQ:TAR-P-08": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "6f9855e1e4f6f21a",
+      "tipo": "PQ",
+      "id": "TAR-P-08",
+      "titulo": "Dá para fazer uma tarefa antes da data?"
+    },
+    "PQ:TAR-P-09": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "f5067a1cef81bd9d",
+      "tipo": "PQ",
+      "id": "TAR-P-09",
+      "titulo": "O que o dependente com conta pode fazer?"
+    },
+    "PQ:TAR-P-10": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "4c8d440c7d143df8",
+      "tipo": "PQ",
+      "id": "TAR-P-10",
+      "titulo": "Quais agendas de fora entram, e em que sentido?"
+    },
+    "PQ:TAR-P-11": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "80dda9ab09822a7b",
+      "tipo": "PQ",
+      "id": "TAR-P-11",
+      "titulo": "O que a família vê de uma agenda conectada?"
+    },
+    "PQ:TAR-P-12": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "e03bcb7dea1e44d0",
+      "tipo": "PQ",
+      "id": "TAR-P-12",
+      "titulo": "O assistente pode ler eventos das agendas conectadas?"
+    },
+    "PQ:TAR-P-13": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "f05ca54ecc257315",
+      "tipo": "PQ",
+      "id": "TAR-P-13",
+      "titulo": "Lembrete é um módulo ou um recurso comum?"
+    },
+    "PQ:TAR-P-14": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "b46ed1e9facd6971",
+      "tipo": "PQ",
+      "id": "TAR-P-14",
+      "titulo": "O título aparece na tela bloqueada?"
+    },
+    "PQ:TAR-P-15": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "7810ddc969a6edba",
+      "tipo": "PQ",
+      "id": "TAR-P-15",
+      "titulo": "O calendário mostra refeições, treinos e tarefas domésticas?"
+    },
+    "PQ:TAR-P-17": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "4bf0f1bd14fabbde",
+      "tipo": "PQ",
+      "id": "TAR-P-17",
+      "titulo": "Por quanto tempo guardar o histórico de tarefas e eventos?"
+    },
+    "PQ:TAR-P-18": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "2670bfdfa3c8bc50",
+      "tipo": "PQ",
+      "id": "TAR-P-18",
+      "titulo": "O que acontece com as tarefas de quem sai da família?"
+    },
+    "PQ:TAR-P-19": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "188955a1098c8392",
+      "tipo": "PQ",
+      "id": "TAR-P-19",
+      "titulo": "Uma tarefa ou evento que se repete com hora marcada muda de hora no horário de verão? Só com UTC, \"toda terça às 18h\" viraria 19h ou 17h"
+    },
+    "PQ:TAR-P-20": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "fddb80feb5ac5c60",
+      "tipo": "PQ",
+      "id": "TAR-P-20",
+      "titulo": "Como se ganham e se perdem estrelas?"
+    },
+    "PQ:TAR-P-21": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "78293413c22b3323",
+      "tipo": "PQ",
+      "id": "TAR-P-21",
+      "titulo": "Os membros podem ser comparados pelas estrelas?"
+    },
+    "PQ:TAR-P-22": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "e7b264b9c80caa82",
+      "tipo": "PQ",
+      "id": "TAR-P-22",
+      "titulo": "Quem cria recompensas, quem resgata e quem corrige?"
+    },
+    "PQ:TAR-P-23": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "0875fa1391b45822",
+      "tipo": "PQ",
+      "id": "TAR-P-23",
+      "titulo": "Como contar a sequência de um hábito sem virar cobrança?"
+    },
+    "PQ:TAR-P-24": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "64a5923855b5fed5",
+      "tipo": "PQ",
+      "id": "TAR-P-24",
+      "titulo": "O cronômetro guarda o tempo ou marca a tarefa sozinho?"
+    },
+    "RF:RF-TAR-AGENDA-001": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "a33ff705b0785e73",
+      "tipo": "RF",
+      "id": "RF-TAR-AGENDA-001",
+      "titulo": "Conectar uma conta do Google"
+    },
+    "RF:RF-TAR-AGENDA-002": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "959127afc21fc27f",
+      "tipo": "RF",
+      "id": "RF-TAR-AGENDA-002",
+      "titulo": "Assinar uma agenda por link"
+    },
+    "RF:RF-TAR-AGENDA-003": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "02c2cafa1ba90f2f",
+      "tipo": "RF",
+      "id": "RF-TAR-AGENDA-003",
+      "titulo": "Escolher agendas, donos e o que mostrar"
+    },
+    "RF:RF-TAR-AGENDA-004": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "283da9b3c0443754",
+      "tipo": "RF",
+      "id": "RF-TAR-AGENDA-004",
+      "titulo": "Manter as agendas atualizadas"
+    },
+    "RF:RF-TAR-AGENDA-005": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "456e5161b867f278",
+      "tipo": "RF",
+      "id": "RF-TAR-AGENDA-005",
+      "titulo": "Avisar e reconectar quando a conexão cai"
+    },
+    "RF:RF-TAR-AGENDA-006": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "61e69b3c65c120c9",
+      "tipo": "RF",
+      "id": "RF-TAR-AGENDA-006",
+      "titulo": "Desconectar uma agenda ou conta"
+    },
+    "CAP:agendas-externas": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "f87511cbbf5174c5",
+      "tipo": "CAP",
+      "id": "CAP-TAR-AGENDA",
+      "titulo": "agendas-externas"
+    },
+    "RF:RF-TAR-MODELO-001": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "b629f175cff8d79e",
+      "tipo": "RF",
+      "id": "RF-TAR-MODELO-001",
+      "titulo": "Guardar uma tarefa na caixa de tarefas"
+    },
+    "RF:RF-TAR-MODELO-002": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "bf9da36e8ee686eb",
+      "tipo": "RF",
+      "id": "RF-TAR-MODELO-002",
+      "titulo": "Criar uma tarefa a partir da caixa"
+    },
+    "RF:RF-TAR-MODELO-003": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "cbfeddf3455c09db",
+      "tipo": "RF",
+      "id": "RF-TAR-MODELO-003",
+      "titulo": "Mudar e excluir modelos"
+    },
+    "CAP:caixa-de-tarefas": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "4736dfef712fbefe",
+      "tipo": "CAP",
+      "id": "CAP-TAR-MODELO",
+      "titulo": "caixa-de-tarefas"
+    },
+    "RF:RF-TAR-CALENDARIO-001": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "f799975232b59316",
+      "tipo": "RF",
+      "id": "RF-TAR-CALENDARIO-001",
+      "titulo": "Ver o calendário da família"
+    },
+    "RF:RF-TAR-CALENDARIO-002": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "a523f43c37962ac3",
+      "tipo": "RF",
+      "id": "RF-TAR-CALENDARIO-002",
+      "titulo": "Criar um evento"
+    },
+    "RF:RF-TAR-CALENDARIO-003": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "751c41a4ce3d2774",
+      "tipo": "RF",
+      "id": "RF-TAR-CALENDARIO-003",
+      "titulo": "Editar e excluir um evento"
+    },
+    "RF:RF-TAR-CALENDARIO-004": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "0edb56911c1d06eb",
+      "tipo": "RF",
+      "id": "RF-TAR-CALENDARIO-004",
+      "titulo": "Filtrar o calendário"
+    },
+    "RF:RF-TAR-CALENDARIO-005": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "c47969938deac929",
+      "tipo": "RF",
+      "id": "RF-TAR-CALENDARIO-005",
+      "titulo": "Buscar no calendário"
+    },
+    "RF:RF-TAR-CALENDARIO-006": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "bd75591b34c2c314",
+      "tipo": "RF",
+      "id": "RF-TAR-CALENDARIO-006",
+      "titulo": "Ver no calendário o que vem de outros módulos"
+    },
+    "RF:RF-TAR-CALENDARIO-007": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "cf77c2369f9fa03e",
+      "tipo": "RF",
+      "id": "RF-TAR-CALENDARIO-007",
+      "titulo": "O calendário do dependente com conta"
+    },
+    "CAP:calendario-da-familia": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "739bdc92f1410b24",
+      "tipo": "CAP",
+      "id": "CAP-TAR-CALENDARIO",
+      "titulo": "calendario-da-familia"
+    },
+    "RF:RF-TAR-ESTRELA-001": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "5cf4fc18dec1a358",
+      "tipo": "RF",
+      "id": "RF-TAR-ESTRELA-001",
+      "titulo": "Dar estrelas a uma tarefa"
+    },
+    "RF:RF-TAR-ESTRELA-002": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "b9a460369a1409b2",
+      "tipo": "RF",
+      "id": "RF-TAR-ESTRELA-002",
+      "titulo": "Ganhar estrelas ao concluir"
+    },
+    "RF:RF-TAR-ESTRELA-003": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "030b3b3b1280156f",
+      "tipo": "RF",
+      "id": "RF-TAR-ESTRELA-003",
+      "titulo": "Ver as estrelas de um membro"
+    },
+    "RF:RF-TAR-ESTRELA-004": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "7db661b8af3bd54e",
+      "tipo": "RF",
+      "id": "RF-TAR-ESTRELA-004",
+      "titulo": "Cadastrar recompensas"
+    },
+    "RF:RF-TAR-ESTRELA-005": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "792bf774fc58d62c",
+      "tipo": "RF",
+      "id": "RF-TAR-ESTRELA-005",
+      "titulo": "Resgatar uma recompensa"
+    },
+    "RF:RF-TAR-ESTRELA-006": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "68f9660309ad7632",
+      "tipo": "RF",
+      "id": "RF-TAR-ESTRELA-006",
+      "titulo": "Ajustar estrelas à mão"
+    },
+    "CAP:estrelas-e-recompensas": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "485122c7e646084d",
+      "tipo": "CAP",
+      "id": "CAP-TAR-ESTRELA",
+      "titulo": "estrelas-e-recompensas"
+    },
+    "RF:RF-TAR-HABITO-001": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "a4df4a53d5544069",
+      "tipo": "RF",
+      "id": "RF-TAR-HABITO-001",
+      "titulo": "Ver o histórico de um hábito"
+    },
+    "RF:RF-TAR-HABITO-002": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "536bf4c5a3862ce3",
+      "tipo": "RF",
+      "id": "RF-TAR-HABITO-002",
+      "titulo": "Sequência e recorde"
+    },
+    "RF:RF-TAR-HABITO-003": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "83d92c2e682ecb6d",
+      "tipo": "RF",
+      "id": "RF-TAR-HABITO-003",
+      "titulo": "Dar uma duração à tarefa"
+    },
+    "RF:RF-TAR-HABITO-004": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "7737e21920b22529",
+      "tipo": "RF",
+      "id": "RF-TAR-HABITO-004",
+      "titulo": "Usar o cronômetro"
+    },
+    "CAP:habitos-e-cronometro": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "b87b5ba3d4bde735",
+      "tipo": "CAP",
+      "id": "CAP-TAR-HABITO",
+      "titulo": "habitos-e-cronometro"
+    },
+    "RF:RF-TAR-LEMBRETE-001": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "4a6ec289888202a7",
+      "tipo": "RF",
+      "id": "RF-TAR-LEMBRETE-001",
+      "titulo": "Ligar os lembretes no aparelho"
+    },
+    "RF:RF-TAR-LEMBRETE-002": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "29f3ed122b55bc8f",
+      "tipo": "RF",
+      "id": "RF-TAR-LEMBRETE-002",
+      "titulo": "Lembrar de uma tarefa doméstica com hora"
+    },
+    "RF:RF-TAR-LEMBRETE-003": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "3d6e57650e8672f9",
+      "tipo": "RF",
+      "id": "RF-TAR-LEMBRETE-003",
+      "titulo": "Lembrar de um evento"
+    },
+    "RF:RF-TAR-LEMBRETE-004": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "c85832c90595ad87",
+      "tipo": "RF",
+      "id": "RF-TAR-LEMBRETE-004",
+      "titulo": "Abrir o item pelo lembrete"
+    },
+    "RF:RF-TAR-LEMBRETE-005": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "e8cb3da9ee19662d",
+      "tipo": "RF",
+      "id": "RF-TAR-LEMBRETE-005",
+      "titulo": "Escolher quais lembretes receber"
+    },
+    "CAP:lembretes": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "6d7bf000986ad0b3",
+      "tipo": "CAP",
+      "id": "CAP-TAR-LEMBRETE",
+      "titulo": "lembretes"
+    },
+    "RF:RF-TAR-QUADRO-001": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "872be26441ec4366",
+      "tipo": "RF",
+      "id": "RF-TAR-QUADRO-001",
+      "titulo": "Ver o dia de cada membro"
+    },
+    "RF:RF-TAR-QUADRO-002": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "cf61fdcc8396c1c1",
+      "tipo": "RF",
+      "id": "RF-TAR-QUADRO-002",
+      "titulo": "Navegar entre dias e ver a semana"
+    },
+    "RF:RF-TAR-QUADRO-003": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "1eb6faf46a7ac5f6",
+      "tipo": "RF",
+      "id": "RF-TAR-QUADRO-003",
+      "titulo": "Filtrar o quadro"
+    },
+    "RF:RF-TAR-QUADRO-004": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "474771d382688e24",
+      "tipo": "RF",
+      "id": "RF-TAR-QUADRO-004",
+      "titulo": "Buscar uma tarefa"
+    },
+    "RF:RF-TAR-QUADRO-005": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "6a6565e053b6dcb6",
+      "tipo": "RF",
+      "id": "RF-TAR-QUADRO-005",
+      "titulo": "Marcar e desmarcar como feita"
+    },
+    "RF:RF-TAR-QUADRO-006": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "bd0e8eda98b24e7d",
+      "tipo": "RF",
+      "id": "RF-TAR-QUADRO-006",
+      "titulo": "Pular uma vez"
+    },
+    "RF:RF-TAR-QUADRO-007": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "ada7e6618eecdf4c",
+      "tipo": "RF",
+      "id": "RF-TAR-QUADRO-007",
+      "titulo": "Editar uma tarefa"
+    },
+    "RF:RF-TAR-QUADRO-008": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "53c1e69060c85122",
+      "tipo": "RF",
+      "id": "RF-TAR-QUADRO-008",
+      "titulo": "Excluir uma tarefa"
+    },
+    "RF:RF-TAR-QUADRO-009": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "fb1fe031bca1eee5",
+      "tipo": "RF",
+      "id": "RF-TAR-QUADRO-009",
+      "titulo": "O quadro do dependente com conta"
+    },
+    "RF:RF-TAR-QUADRO-010": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "c7691394bc530657",
+      "tipo": "RF",
+      "id": "RF-TAR-QUADRO-010",
+      "titulo": "Comemorar ao concluir todas as tarefas"
+    },
+    "CAP:quadro-de-tarefas": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "3a00be12ceeb4992",
+      "tipo": "CAP",
+      "id": "CAP-TAR-QUADRO",
+      "titulo": "quadro-de-tarefas"
+    },
+    "RF:RF-TAR-ROTINA-001": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "f5cf958e76afa08e",
+      "tipo": "RF",
+      "id": "RF-TAR-ROTINA-001",
+      "titulo": "Criar uma rotina"
+    },
+    "RF:RF-TAR-ROTINA-002": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "68e30171a19c10b7",
+      "tipo": "RF",
+      "id": "RF-TAR-ROTINA-002",
+      "titulo": "Rotina não feita passa em branco"
+    },
+    "RF:RF-TAR-ROTINA-003": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "37dc91b33a837ae5",
+      "tipo": "RF",
+      "id": "RF-TAR-ROTINA-003",
+      "titulo": "A mesma rotina para vários membros"
+    },
+    "CAP:rotinas": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "a2c2c54bd56671a3",
+      "tipo": "CAP",
+      "id": "CAP-TAR-ROTINA",
+      "titulo": "rotinas"
+    },
+    "RF:RF-TAR-CHORE-001": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "e4636252f90f2350",
+      "tipo": "RF",
+      "id": "RF-TAR-CHORE-001",
+      "titulo": "Criar uma tarefa doméstica"
+    },
+    "RF:RF-TAR-CHORE-002": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "3bf7db99bb6ca5a6",
+      "tipo": "RF",
+      "id": "RF-TAR-CHORE-002",
+      "titulo": "Tarefa doméstica fica pendente até ser feita"
+    },
+    "RF:RF-TAR-CHORE-003": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "ef1a8478d70a6f59",
+      "tipo": "RF",
+      "id": "RF-TAR-CHORE-003",
+      "titulo": "O novo ciclo encerra a pendência anterior"
+    },
+    "RF:RF-TAR-CHORE-004": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "81b8dbab5d03d378",
+      "tipo": "RF",
+      "id": "RF-TAR-CHORE-004",
+      "titulo": "Repetir a partir da conclusão"
+    },
+    "RF:RF-TAR-CHORE-005": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "f397b32d38e8dc51",
+      "tipo": "RF",
+      "id": "RF-TAR-CHORE-005",
+      "titulo": "Deixar livre para quem puder fazer"
+    },
+    "RF:RF-TAR-CHORE-006": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "9fb37e00545b5e6b",
+      "tipo": "RF",
+      "id": "RF-TAR-CHORE-006",
+      "titulo": "Dar a tarefa a mais de um membro"
+    },
+    "RF:RF-TAR-CHORE-007": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "b0c66407633a8208",
+      "tipo": "RF",
+      "id": "RF-TAR-CHORE-007",
+      "titulo": "Revezar entre membros"
+    },
+    "CAP:tarefas-domesticas": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "e0d7668fbb67f284",
+      "tipo": "CAP",
+      "id": "CAP-TAR-CHORE",
+      "titulo": "tarefas-domesticas"
+    },
+    "CT:RF-TAR-AGENDA-001": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "b40f602af7fd36e7",
+      "tipo": "CT",
+      "id": "RF-TAR-AGENDA-001 · casos de teste",
+      "titulo": "Conectar uma conta do Google"
+    },
+    "CT:RF-TAR-AGENDA-002": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "80f32c396fd81ba6",
+      "tipo": "CT",
+      "id": "RF-TAR-AGENDA-002 · casos de teste",
+      "titulo": "Assinar uma agenda por link"
+    },
+    "CT:RF-TAR-AGENDA-003": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "b6c687e426929a6a",
+      "tipo": "CT",
+      "id": "RF-TAR-AGENDA-003 · casos de teste",
+      "titulo": "Escolher agendas, donos e o que mostrar"
+    },
+    "CT:RF-TAR-AGENDA-004": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "c7974b8d1e4b75be",
+      "tipo": "CT",
+      "id": "RF-TAR-AGENDA-004 · casos de teste",
+      "titulo": "Manter as agendas atualizadas"
+    },
+    "CT:RF-TAR-AGENDA-005": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "b84b79ebb167be23",
+      "tipo": "CT",
+      "id": "RF-TAR-AGENDA-005 · casos de teste",
+      "titulo": "Avisar e reconectar quando a conexão cai"
+    },
+    "CT:RF-TAR-AGENDA-006": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "e933a8284cf47779",
+      "tipo": "CT",
+      "id": "RF-TAR-AGENDA-006 · casos de teste",
+      "titulo": "Desconectar uma agenda ou conta"
+    },
+    "CT:RF-TAR-MODELO-001": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "7b5d1d29bcdf8cd6",
+      "tipo": "CT",
+      "id": "RF-TAR-MODELO-001 · casos de teste",
+      "titulo": "Guardar uma tarefa na caixa de tarefas"
+    },
+    "CT:RF-TAR-MODELO-002": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "677fec6b41b43b54",
+      "tipo": "CT",
+      "id": "RF-TAR-MODELO-002 · casos de teste",
+      "titulo": "Criar uma tarefa a partir da caixa"
+    },
+    "CT:RF-TAR-MODELO-003": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "307476b7d84ffcbb",
+      "tipo": "CT",
+      "id": "RF-TAR-MODELO-003 · casos de teste",
+      "titulo": "Mudar e excluir modelos"
+    },
+    "CT:RF-TAR-CALENDARIO-001": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "829b699d0d5083f7",
+      "tipo": "CT",
+      "id": "RF-TAR-CALENDARIO-001 · casos de teste",
+      "titulo": "Ver o calendário da família"
+    },
+    "CT:RF-TAR-CALENDARIO-002": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "07ea3529a3528667",
+      "tipo": "CT",
+      "id": "RF-TAR-CALENDARIO-002 · casos de teste",
+      "titulo": "Criar um evento"
+    },
+    "CT:RF-TAR-CALENDARIO-003": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "e3343b245f180ae6",
+      "tipo": "CT",
+      "id": "RF-TAR-CALENDARIO-003 · casos de teste",
+      "titulo": "Editar e excluir um evento"
+    },
+    "CT:RF-TAR-CALENDARIO-004": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "62b78b42bdbf2270",
+      "tipo": "CT",
+      "id": "RF-TAR-CALENDARIO-004 · casos de teste",
+      "titulo": "Filtrar o calendário"
+    },
+    "CT:RF-TAR-CALENDARIO-005": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "5af49bea65a0f09b",
+      "tipo": "CT",
+      "id": "RF-TAR-CALENDARIO-005 · casos de teste",
+      "titulo": "Buscar no calendário"
+    },
+    "CT:RF-TAR-CALENDARIO-006": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "078b59fb5da0a75f",
+      "tipo": "CT",
+      "id": "RF-TAR-CALENDARIO-006 · casos de teste",
+      "titulo": "Ver no calendário o que vem de outros módulos"
+    },
+    "CT:RF-TAR-CALENDARIO-007": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "64fe05da15999b2c",
+      "tipo": "CT",
+      "id": "RF-TAR-CALENDARIO-007 · casos de teste",
+      "titulo": "O calendário do dependente com conta"
+    },
+    "CT:RF-TAR-ESTRELA-001": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "87e8455596091ce8",
+      "tipo": "CT",
+      "id": "RF-TAR-ESTRELA-001 · casos de teste",
+      "titulo": "Dar estrelas a uma tarefa"
+    },
+    "CT:RF-TAR-ESTRELA-002": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "f86ec758fdb240dc",
+      "tipo": "CT",
+      "id": "RF-TAR-ESTRELA-002 · casos de teste",
+      "titulo": "Ganhar estrelas ao concluir"
+    },
+    "CT:RF-TAR-ESTRELA-003": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "8679bbbe798f3366",
+      "tipo": "CT",
+      "id": "RF-TAR-ESTRELA-003 · casos de teste",
+      "titulo": "Ver as estrelas de um membro"
+    },
+    "CT:RF-TAR-ESTRELA-004": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "33572c147c6398c0",
+      "tipo": "CT",
+      "id": "RF-TAR-ESTRELA-004 · casos de teste",
+      "titulo": "Cadastrar recompensas"
+    },
+    "CT:RF-TAR-ESTRELA-005": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "1aba94ba1d30756c",
+      "tipo": "CT",
+      "id": "RF-TAR-ESTRELA-005 · casos de teste",
+      "titulo": "Resgatar uma recompensa"
+    },
+    "CT:RF-TAR-ESTRELA-006": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "a98757e1169c4c1a",
+      "tipo": "CT",
+      "id": "RF-TAR-ESTRELA-006 · casos de teste",
+      "titulo": "Ajustar estrelas à mão"
+    },
+    "CT:RF-TAR-HABITO-001": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "9eb1b104e40a67ce",
+      "tipo": "CT",
+      "id": "RF-TAR-HABITO-001 · casos de teste",
+      "titulo": "Ver o histórico de um hábito"
+    },
+    "CT:RF-TAR-HABITO-002": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "c090398aca29a137",
+      "tipo": "CT",
+      "id": "RF-TAR-HABITO-002 · casos de teste",
+      "titulo": "Sequência e recorde"
+    },
+    "CT:RF-TAR-HABITO-003": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "7638e95cb73bc6a5",
+      "tipo": "CT",
+      "id": "RF-TAR-HABITO-003 · casos de teste",
+      "titulo": "Dar uma duração à tarefa"
+    },
+    "CT:RF-TAR-HABITO-004": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "2c39008a9b62ce16",
+      "tipo": "CT",
+      "id": "RF-TAR-HABITO-004 · casos de teste",
+      "titulo": "Usar o cronômetro"
+    },
+    "CT:RF-TAR-LEMBRETE-001": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "4ca161cfedc7c7e1",
+      "tipo": "CT",
+      "id": "RF-TAR-LEMBRETE-001 · casos de teste",
+      "titulo": "Ligar os lembretes no aparelho"
+    },
+    "CT:RF-TAR-LEMBRETE-002": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "315ef02da76b6d29",
+      "tipo": "CT",
+      "id": "RF-TAR-LEMBRETE-002 · casos de teste",
+      "titulo": "Lembrar de uma tarefa doméstica com hora"
+    },
+    "CT:RF-TAR-LEMBRETE-003": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "d8ae6234b3f962fb",
+      "tipo": "CT",
+      "id": "RF-TAR-LEMBRETE-003 · casos de teste",
+      "titulo": "Lembrar de um evento"
+    },
+    "CT:RF-TAR-LEMBRETE-004": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "4c2f65d1029e773c",
+      "tipo": "CT",
+      "id": "RF-TAR-LEMBRETE-004 · casos de teste",
+      "titulo": "Abrir o item pelo lembrete"
+    },
+    "CT:RF-TAR-LEMBRETE-005": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "7ec0cd2eecf37eb8",
+      "tipo": "CT",
+      "id": "RF-TAR-LEMBRETE-005 · casos de teste",
+      "titulo": "Escolher quais lembretes receber"
+    },
+    "CT:RF-TAR-QUADRO-001": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "e8db395f4895201a",
+      "tipo": "CT",
+      "id": "RF-TAR-QUADRO-001 · casos de teste",
+      "titulo": "Ver o dia de cada membro"
+    },
+    "CT:RF-TAR-QUADRO-002": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "c4b8454dc2029203",
+      "tipo": "CT",
+      "id": "RF-TAR-QUADRO-002 · casos de teste",
+      "titulo": "Navegar entre dias e ver a semana"
+    },
+    "CT:RF-TAR-QUADRO-003": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "079bc196abb0406e",
+      "tipo": "CT",
+      "id": "RF-TAR-QUADRO-003 · casos de teste",
+      "titulo": "Filtrar o quadro"
+    },
+    "CT:RF-TAR-QUADRO-004": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "dcf8ce614c1113a5",
+      "tipo": "CT",
+      "id": "RF-TAR-QUADRO-004 · casos de teste",
+      "titulo": "Buscar uma tarefa"
+    },
+    "CT:RF-TAR-QUADRO-005": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "3ae3df9ac84d54c9",
+      "tipo": "CT",
+      "id": "RF-TAR-QUADRO-005 · casos de teste",
+      "titulo": "Marcar e desmarcar como feita"
+    },
+    "CT:RF-TAR-QUADRO-006": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "14f31e8a07378465",
+      "tipo": "CT",
+      "id": "RF-TAR-QUADRO-006 · casos de teste",
+      "titulo": "Pular uma vez"
+    },
+    "CT:RF-TAR-QUADRO-007": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "0a25049f2299bffb",
+      "tipo": "CT",
+      "id": "RF-TAR-QUADRO-007 · casos de teste",
+      "titulo": "Editar uma tarefa"
+    },
+    "CT:RF-TAR-QUADRO-008": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "224d8c3d24fc38ff",
+      "tipo": "CT",
+      "id": "RF-TAR-QUADRO-008 · casos de teste",
+      "titulo": "Excluir uma tarefa"
+    },
+    "CT:RF-TAR-QUADRO-009": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "1a4e16b3a33b0477",
+      "tipo": "CT",
+      "id": "RF-TAR-QUADRO-009 · casos de teste",
+      "titulo": "O quadro do dependente com conta"
+    },
+    "CT:RF-TAR-QUADRO-010": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "f19b99f9b17bf7e4",
+      "tipo": "CT",
+      "id": "RF-TAR-QUADRO-010 · casos de teste",
+      "titulo": "Comemorar ao concluir todas as tarefas"
+    },
+    "CT:RF-TAR-ROTINA-001": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "43488a7d5d0860ae",
+      "tipo": "CT",
+      "id": "RF-TAR-ROTINA-001 · casos de teste",
+      "titulo": "Criar uma rotina"
+    },
+    "CT:RF-TAR-ROTINA-002": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "3e3f8f68fe8f93ca",
+      "tipo": "CT",
+      "id": "RF-TAR-ROTINA-002 · casos de teste",
+      "titulo": "Rotina não feita passa em branco"
+    },
+    "CT:RF-TAR-ROTINA-003": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "44144cccf9816f64",
+      "tipo": "CT",
+      "id": "RF-TAR-ROTINA-003 · casos de teste",
+      "titulo": "A mesma rotina para vários membros"
+    },
+    "CT:RF-TAR-CHORE-001": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "f29b94fb5175c6b2",
+      "tipo": "CT",
+      "id": "RF-TAR-CHORE-001 · casos de teste",
+      "titulo": "Criar uma tarefa doméstica"
+    },
+    "CT:RF-TAR-CHORE-002": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "e706efaa27ce8f5f",
+      "tipo": "CT",
+      "id": "RF-TAR-CHORE-002 · casos de teste",
+      "titulo": "Tarefa doméstica fica pendente até ser feita"
+    },
+    "CT:RF-TAR-CHORE-003": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "8aa025564db0fe84",
+      "tipo": "CT",
+      "id": "RF-TAR-CHORE-003 · casos de teste",
+      "titulo": "O novo ciclo encerra a pendência anterior"
+    },
+    "CT:RF-TAR-CHORE-004": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "32c7c1c89ffb4d7b",
+      "tipo": "CT",
+      "id": "RF-TAR-CHORE-004 · casos de teste",
+      "titulo": "Repetir a partir da conclusão"
+    },
+    "CT:RF-TAR-CHORE-005": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "7b4bcecaef792309",
+      "tipo": "CT",
+      "id": "RF-TAR-CHORE-005 · casos de teste",
+      "titulo": "Deixar livre para quem puder fazer"
+    },
+    "CT:RF-TAR-CHORE-006": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "73102a57ad741d16",
+      "tipo": "CT",
+      "id": "RF-TAR-CHORE-006 · casos de teste",
+      "titulo": "Dar a tarefa a mais de um membro"
+    },
+    "CT:RF-TAR-CHORE-007": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "1abec22564a06c88",
+      "tipo": "CT",
+      "id": "RF-TAR-CHORE-007 · casos de teste",
+      "titulo": "Revezar entre membros"
+    },
+    "ADR:ADR-0071": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "7ecc3ef65d8c8368",
+      "tipo": "ADR",
+      "id": "ADR-0071",
+      "titulo": "Login por e-mail e senha do produto, atrás de toggle, a partir do login de teste"
+    },
+    "ADR:ADR-0078": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "425306e903d3efee",
+      "tipo": "ADR",
+      "id": "ADR-0078",
+      "titulo": "Ler a própria escrita pela versão do agregado, começando pela família"
+    },
+    "ADR:ADR-0086": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "e5f28e029c854c30",
+      "tipo": "ADR",
+      "id": "ADR-0086",
+      "titulo": "Serviço único para tarefas e calendário"
+    },
+    "ADR:ADR-0087": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "3b15e1e22b23e092",
+      "tipo": "ADR",
+      "id": "ADR-0087",
+      "titulo": "Repetição e ocorrências calculadas na leitura"
+    },
+    "ADR:ADR-0090": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "1e6cd8bcef107791",
+      "tipo": "ADR",
+      "id": "ADR-0090",
+      "titulo": "Estrelas como extrato e hábitos calculados na leitura"
+    }
+  }
+}

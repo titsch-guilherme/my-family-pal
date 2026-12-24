@@ -41,11 +41,16 @@ sealed interface MfpRoute : NavKey {
     @Serializable data class FoodDetail(val foodId: String) : MfpRoute
     @Serializable data object FoodCreate : MfpRoute
 
+    /** "Cadastrar alimento" from the ingredient search of a recipe: the new food goes back to it (RF-ALI-RECEITA-003 C05). */
+    @Serializable data object FoodCreateForRecipe : MfpRoute
+
     /** "Cadastrar com este código" of the barcode reader: the form with the code filled in (RF-ALI-ALIMENTO-008). */
     @Serializable data class FoodCreateWithCode(val barcode: String) : MfpRoute
     @Serializable data class FoodEdit(val foodId: String) : MfpRoute
     @Serializable data class FoodMeasures(val foodId: String) : MfpRoute
     @Serializable data class FoodAllergens(val foodId: String) : MfpRoute
+    /** "Usar no cardápio" of a family or base food (RF-ALI-ALIMENTO-019). */
+    @Serializable data class FoodMenuMeals(val foodId: String) : MfpRoute
 
     /** Diário (módulo 02): o dia de um membro; `memberId` e `date` nulos são o próprio usuário e hoje. */
     @Serializable data class Diary(val memberId: String? = null, val date: String? = null) : MfpRoute

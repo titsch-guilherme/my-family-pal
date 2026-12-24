@@ -1,24 +1,29 @@
 // Pieces shared by the menu screens: the meal card of the family menu and the coverage panel (prototype Cardapio).
 
 import { MealCard, ProgressBar, iconButtonClass, type AvatarTone } from '@mfp/ui';
-import { Fragment } from 'react';
+import { getMemberPreferences, subscribeMemberPreferences } from '@mfp/web-navigation';
+import { Fragment, useSyncExternalStore } from 'react';
 import { Link } from 'react-router';
 import { isMet, servingOf, type Coverage, type MenuContext, type MenuMeal } from '../../../domain/menu.ts';
-import { kcalText, macroShares, mealName, memberName, servingText, servingUnit } from './format.ts';
+import { foodPortion, kcalText, macroShares, mealName, memberName, servingText, servingUnit } from './format.ts';
 import { MoreIcon } from './icons.tsx';
 import { t } from './texts.ts';
+
+/** The units chosen by whoever uses the app: a food in grams shows in ounces in US (RN-ALI-ALIMENTO-011). */
+const unitsChoice = () => getMemberPreferences().preferences.units?.value ?? null;
 
 /** Avatar tones in the family's order, as the prototype (G tone 1, M tone 2, L tone 4). */
 const TONES: readonly AvatarTone[] = [1, 2, 4, 3];
 export const toneOf = (context: MenuContext, memberId: string): AvatarTone => TONES[Math.max(0, context.members.findIndex((m) => m.memberId === memberId)) % TONES.length]!;
 
 export function FamilyMealCard({ meal, context, adjustTo }: { readonly meal: MenuMeal; readonly context: MenuContext; readonly adjustTo?: string | undefined }) {
+  useSyncExternalStore(subscribeMemberPreferences, unitsChoice, unitsChoice);
   const bar = macroShares(meal.perServing);
   return (
     <MealCard
       time={mealName(meal.meal)}
       name={meal.recipeName}
-      kcal={t.nutrition.kcalPerServing(kcalText(meal.perServing.kcal))}
+      kcal={meal.serving ? t.menu.foodPerServing(foodPortion(meal.serving), kcalText(meal.perServing.kcal)) : t.nutrition.kcalPerServing(kcalText(meal.perServing.kcal))}
       macros={bar.macros}
       macrosLabel={bar.label}
       servings={context.members.map((m) => {

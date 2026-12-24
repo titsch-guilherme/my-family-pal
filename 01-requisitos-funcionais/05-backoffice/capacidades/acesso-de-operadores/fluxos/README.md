@@ -22,7 +22,7 @@ As telas do backoffice v1 ainda não foram desenhadas no design system.
 
 **Alternativos**
 - A1 — Sem a passkey no aparelho: "Usar outro método" → e-mail do operador → código do aplicativo autenticador.
-- A2 — Cinco falhas seguidas: conta bloqueada por 15 minutos.
+- A2 — Cinco senhas erradas seguidas: conta bloqueada por um tempo que cresce a cada novo erro, até cerca de 15 minutos.
 - A3 — Operador desativado: "Sua conta de operador está desativada."
 
 ### FL-BKO-ACESSO-02 — Primeiro acesso

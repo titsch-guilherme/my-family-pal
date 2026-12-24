@@ -56,6 +56,7 @@ jobs:
           - servicos/servicos-cqrs/_template-servico/query-side
           - servicos/servicos-cqrs/servico-alimentacao/command-side
           - servicos/servicos-cqrs/servico-alimentacao/query-side
+          - servicos/servicos-cqrs/servico-backoffice/command-side
           - servicos/servicos-cqrs/servico-identidade-familia/command-side
           - servicos/servicos-cqrs/servico-identidade-familia/query-side
           - servicos/servicos-cqrs/servico-lista-de-espera/command-side

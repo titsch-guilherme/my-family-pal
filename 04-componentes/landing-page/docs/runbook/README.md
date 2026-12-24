@@ -42,7 +42,7 @@ Reenviar a versão anterior de `dist/` ao bucket (guardar o artefato de cada rel
 | Sintoma | Causa provável | Ação |
 |---|---|---|
 | `/invite/<token>` devolve 404 | Function de reescrita ausente/errada | Conferir a regra para `/invite/index.html` (o `pnpm preview` reproduz o comportamento esperado) |
-| Convite sempre "indisponível" | Token com formato fora de `[A-Za-z0-9_-]{16,128}` ou serviço respondendo `unavailable` | Conferir o formato real do token (pergunta em aberto) e a query `GetInvitePreview` |
+| Convite sempre "indisponível" | Token com formato fora de `[A-Za-z0-9_-]{22,128}` ou serviço respondendo `unavailable` | Conferir o token do link (o serviço gera 43 caracteres) e a query `GetInvitePreview` |
 | Convite com "Não foi possível verificar" | `/config.json` com `apiBaseUrl` errado, rota bloqueada pelo WAF ou serviço fora | Ver `config.json` do ambiente e logs do WAF/serviço; a landing e o resto do site continuam no ar |
 | App não abre pelo link no celular | `/.well-known/` ausente, com redirecionamento ou assinatura/Team ID divergente | Validar os dois arquivos do ambiente (ADR-0023) |
 | Botão de loja leva a página inexistente | Ids de loja ainda são placeholders (`store-links.ts`) | Preencher com os ids reais |

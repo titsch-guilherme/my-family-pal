@@ -7,7 +7,7 @@ import { createLandingRuntime } from '../src/app/runtime.ts';
 import { settingsFromConfig } from '../src/app/settings.ts';
 import { parseInviteToken } from '../src/modules/invite-fallback/domain/invite-token.ts';
 
-const TOKEN = parseInviteToken('abcDEF1234567890_-xyz')!;
+const TOKEN = parseInviteToken('abcDEF1234567890_-xyz01')!;
 // The dev.* switches only exist in the local build (ADR-0067); in dev and prod config.json cannot carry them.
 const config = (flags: Record<string, unknown>) => ({ environment: 'local', auth: { mode: 'dev' }, flags });
 

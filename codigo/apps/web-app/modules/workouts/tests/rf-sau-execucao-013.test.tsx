@@ -86,13 +86,13 @@ describe('RF-SAU-EXECUCAO-013 Carga na unidade do usuário', () => {
 
   it('[RF-SAU-EXECUCAO-013] C06 Treino de outro membro na unidade de quem vê', async () => {
     await useUnits();
-    await renderWorkouts(`/workouts?member=${MARINA}`, {
+    await renderWorkouts(`/workouts?member=${MARINA}&workout=w-marina`, {
       edit: (f) => {
         const legs = f.state.library.workouts.get('w-legs-1')!;
         f.state.library.workouts.set('w-marina', { ...legs, workoutId: 'w-marina', memberId: MARINA, name: 'Força Marina' });
       },
     });
-    fireEvent.click(await screen.findByText('Força Marina'));
+    expect((await screen.findAllByText('Força Marina')).length).toBeGreaterThan(0);
     const list = within(await screen.findByRole('list', { name: 'Exercícios do dia' }));
     expect(list.getByText('Cadeira extensora').closest('li')!.textContent).toContain('3 × 12 · 99,2 lb');
   });

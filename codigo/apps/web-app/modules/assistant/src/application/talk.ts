@@ -1,0 +1,126 @@
+import { ConversationGoneError, type AssistantGateway, type AssistantRequest } from '../domain/assistant-gateway.ts';
+import { answerInProgress, asked, cut, cutId, decided, EMPTY_CONVERSATION, gone, isAnswering, notSent, readAgain, received, type Conversation, type Decision, type Resolution } from '../domain/conversation.ts';
+
+export type AskRequest = Omit<AssistantRequest, 'conversationId'>;
+
+/** One conversation on the screen: sends one request at a time and keeps what the person sees up to date. */
+export interface Talk {
+  readonly current: () => Conversation;
+  readonly subscribe: (listener: () => void) => () => void;
+  /** Ignored while an answer arrives (RF-IA-CONVERSA-011). */
+  readonly ask: (request: AskRequest) => Promise<void>;
+  /** Stops where it is. What had already started on the service ends there, and shows when it is read again. */
+  readonly stop: () => Promise<void>;
+  /** The touch on a card. A second one is ignored while the first is on its way (RF-IA-LIMITES-005). */
+  readonly decide: (pendingActionId: string, decision: Decision) => Promise<void>;
+  /** Reads the conversation from the service: what was really done (RF-IA-CONVERSA-013). */
+  readonly reload: () => Promise<void>;
+  /** Goes on with a conversation of the history (RF-IA-CONVERSA-009). Fails when it cannot be read. */
+  readonly resume: (conversationId: string) => Promise<void>;
+  /** Empty again. An answer still being written ends on the service, out of sight. */
+  readonly restart: () => void;
+}
+
+export function createTalk(gateway: AssistantGateway, initial: Conversation = EMPTY_CONVERSATION): Talk {
+  let conversation = initial;
+  /** The answer arriving now. Whatever comes from an older one is ignored. */
+  let live: AbortController | undefined;
+  /** Stopped before the service said which answer it is: heard only until then, to stop it there too. */
+  let stopping: AbortController | undefined;
+  const listeners = new Set<() => void>();
+  const set = (next: Conversation) => {
+    conversation = next;
+    for (const listener of listeners) listener();
+  };
+  const hangUp = () => {
+    live?.abort();
+    live = undefined;
+  };
+
+  return {
+    current: () => conversation,
+    subscribe(listener) {
+      listeners.add(listener);
+      return () => listeners.delete(listener);
+    },
+
+    async ask(request) {
+      if (isAnswering(conversation) || conversation.deciding !== undefined) return;
+      const mine = new AbortController();
+      live = mine;
+      const { conversationId } = conversation;
+      set(asked(conversation, request.clientMessageId, request.text));
+      let answered = false;
+      let failure: unknown;
+      try {
+        for await (const event of gateway.send({ ...request, ...(conversationId ? { conversationId } : {}) }, { signal: mine.signal })) {
+          if (stopping === mine && event.type === 'message.started') {
+            stopping = undefined;
+            // Nothing else was asked meanwhile: what the service did in a new conversation can then be read.
+            if (!live && conversation.messages.at(-1)?.messageId === cutId(request.clientMessageId)) set({ ...conversation, conversationId: event.conversationId });
+            await gateway.stop(event.conversationId, event.messageId).catch(() => undefined);
+            mine.abort();
+          }
+          if (live !== mine) return;
+          answered = true;
+          set(received(conversation, event));
+        }
+      } catch (error) {
+        failure = error;
+        // Handled below: for the person, a refused request and a lost connection differ only by what had arrived.
+      }
+      if (live !== mine) return;
+      live = undefined;
+      // With no event at all, the request can be sent again: the service answers the same id only once.
+      if (!answered) {
+        const unsent = notSent(conversation, request.clientMessageId);
+        set(failure instanceof ConversationGoneError ? gone(unsent) : unsent);
+      }
+      else if (isAnswering(conversation)) set(cut(conversation));
+    },
+
+    async stop() {
+      const answer = answerInProgress(conversation);
+      const { conversationId } = conversation;
+      if (answer) hangUp();
+      else {
+        stopping = live;
+        live = undefined;
+      }
+      set(cut(conversation));
+      if (answer && conversationId) await gateway.stop(conversationId, answer.messageId).catch(() => undefined);
+    },
+
+    async decide(pendingActionId, decision) {
+      if (conversation.deciding !== undefined || isAnswering(conversation)) return;
+      const { conversationId } = conversation;
+      set({ ...conversation, deciding: pendingActionId });
+      const resolution = await gateway.decide(pendingActionId, decision).catch((): Resolution => undefined);
+      if (conversation.conversationId === conversationId && conversation.deciding === pendingActionId) set(decided(conversation, resolution));
+    },
+
+    async reload() {
+      const { conversationId } = conversation;
+      if (!conversationId || live || conversation.deciding) return;
+      const stored = await gateway.conversation(conversationId).catch((error: unknown) => {
+        if (error instanceof ConversationGoneError) return undefined;
+        throw error;
+      });
+      // Something newer than what was read began meanwhile.
+      if (live || conversation.deciding || conversation.conversationId !== conversationId) return;
+      set(stored ? readAgain(conversation, stored) : gone(conversation));
+    },
+
+    async resume(conversationId) {
+      const stored = await gateway.conversation(conversationId);
+      hangUp();
+      // Its last answer may still be being written: it is read again until it ends.
+      set(stored.messages.some((message) => message.state === 'streaming') ? cut(stored) : stored);
+    },
+
+    restart() {
+      hangUp();
+      set(EMPTY_CONVERSATION);
+    },
+  };
+}

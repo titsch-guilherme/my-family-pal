@@ -3,7 +3,7 @@ id: RNF-I18N
 status: aprovado
 deriva_de: [00-visao, 02-requisitos-nao-funcionais/README]
 afeta: [app-android, app-ios, web-app, web-admin-app, landing-page, api-agente, servicos-cqrs]
-atualizado: 2026-12-09
+atualizado: 2026-12-24
 aprovado_em: 2026-12-07   # revisão do responsável (iteração 07)
 ---
 # internacionalizacao
@@ -26,6 +26,7 @@ O produto é **multi-idioma desde o início** (PQ-147, PQ-001): **en-US (primár
 | RNF-I18N-008 | Unidade de medida configurável pelo usuário (PQ-147) | Preferência e conversão | Preferência por usuário (métrico/imperial; padrão pelo locale); 100% dos valores armazenados e trafegados em SI (kg, cm, g, ml, kcal) com conversão só na apresentação e na entrada; ida e volta sem perda além de arredondamento definido (<= 0,5% ou 1 unidade de exibição) | Testes de conversão ida e volta; revisão de contratos (sem unidade imperial no backend) | apps, web, servicos-cqrs, api-agente | proposto |
 | RNF-I18N-009 | Catálogo de alimentos dos EUA inicialmente (PQ-147) | Cobertura | Catálogo inicial com alimentos, porções e códigos de barras (UPC) do mercado dos EUA, com nomes em en-US; porções em unidades caseiras dos EUA (cup, oz) mapeadas a SI; cobertura brasileira/pt-BR é evolução posterior | Revisão de dados do catálogo; testes de busca por UPC | servicos-cqrs | proposto |
 | RNF-I18N-010 | **(HARD)** URLs, rotas, slugs e âncoras em inglês; en-US é o idioma primário e pt-BR o secundário (decisão do responsável, revisão r01 de `06-landing-page`, 2026-12-08) | Endereços públicos e rotas internas (landing, `web-app`, `web-admin-app`, deep links, API) | 100% dos caminhos e âncoras em inglês; en-US sem prefixo (idioma padrão); pt-BR com o prefixo `/pt-br/` e os **mesmos** slugs (nada de slug traduzido); requisito novo que cite uma URL usa o slug em inglês | Teste automatizado por app que lista as rotas e falha com slug fora do inglês (ex.: `codigo/apps/landing-page/tests/prerender.test.tsx`); revisão de PR e da auditoria de requisitos | landing-page, web-app, web-admin-app, app-android, app-ios, servicos-cqrs | proposto |
+| RNF-I18N-011 | Dia e horário certos em qualquer fuso | Dia definido pelo aparelho; instantes guardados em UTC; hora local mantida nas repetições com hora na mudança do horário de verão | 100% dos casos da suíte de datas, com aparelhos em fusos e datas diferentes; 0 horário guardado fora de UTC | Teste unitário por exemplos e propriedades | servicos-cqrs, apps, web | aprovado |
 
 ## Cenários de qualidade
 

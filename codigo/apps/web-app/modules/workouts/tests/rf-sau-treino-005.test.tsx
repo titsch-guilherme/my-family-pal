@@ -18,7 +18,7 @@ describe('RF-SAU-TREINO-005', () => {
     const plan = fake.state.library.plans.find((p) => p.planId === 'p-ppl')!;
     expect(plan.cycle!.some((p) => p.workoutId === 'w-pull-1')).toBe(false);
     expect(fake.state.library.sessions.find((s) => s.sessionId === 's-pull1')?.workoutName).toBe('Puxar 1');
-    const days = within(await screen.findByRole('list', { name: 'Dias do plano' }));
+    const days = within(await screen.findByRole('list', { name: 'Dias do plano de treino' }));
     await waitFor(() => expect(days.queryByText('Puxar 1')).toBeNull());
   });
 });

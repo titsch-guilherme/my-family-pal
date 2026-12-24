@@ -15,7 +15,7 @@ describe('RF-SAU-TREINO-008', () => {
     const chips = within(screen.getByRole('group', { name: 'De quem são os treinos' }));
     expect(chips.getByRole('link', { name: /Theo/ }).getAttribute('aria-pressed')).toBe('true');
     // The guardian builds and changes the dependent's workouts without approval.
-    expect(await screen.findByRole('button', { name: 'Ações do plano' })).toBeTruthy();
+    expect(await screen.findByRole('button', { name: 'Ações do plano de treino' })).toBeTruthy();
     expect(screen.getByRole('link', { name: /Corpo todo A/ })).toBeTruthy();
   });
 

@@ -3,11 +3,14 @@
 # (skill /iniciar-trabalho, AGENTS.md section 7, rule 14). Read-only.
 # Usage: sh 07-devops/ci-cd/_ferramentas/verificar_ambiente.sh [android|ios|web|servicos|docs]...
 #        sh 07-devops/ci-cd/_ferramentas/verificar_ambiente.sh --sessao   (SessionStart hook in .claude/settings.json)
-# One main clone per Mac (DEC-790): the MacBook Pro (default) and the MacBook Air. The first one present here wins.
+# One main clone per Mac (DEC-792): the MacBook Pro and the MacBook Air. The first one present here wins.
 MAIN_CLONE=""
 for c in /Users/gcastro/projects/my-family-pal /Users/jessicatitschkoski/projects/my-family-pal; do
   [ -d "$c/.git" ] && { MAIN_CLONE="$c"; break; }
 done
+# Neither clone and not macOS: a cloud session, which works in its own clone (DEC-792).
+CLOUD=0
+[ -z "$MAIN_CLONE" ] && [ "$(uname -s)" != "Darwin" ] && CLOUD=1
 [ -n "$MAIN_CLONE" ] || MAIN_CLONE="/Users/gcastro/projects/my-family-pal"
 TOOLS_DIR="$HOME/projects/.mfp-tools"
 fail=0
@@ -34,12 +37,17 @@ err()  { printf 'ERROR %s\n' "$1"; fail=1; }
 
 top=$(git rev-parse --show-toplevel 2>/dev/null) || { err "not inside a git repository"; exit 1; }
 common=$(cd "$(git rev-parse --git-common-dir)" && pwd)
-if [ "$common" = "$MAIN_CLONE/.git" ]; then
+if [ "$CLOUD" = 1 ]; then
+  ok "cloud session: working in its own clone ($top); push before each stage ends"
+  for area in "$@"; do
+    case "$area" in android|ios) warn "$area work belongs on the Mac (DEC-792); a PR review can go on here" ;; esac
+  done
+elif [ "$common" = "$MAIN_CLONE/.git" ]; then
   ok "repository: main clone ($MAIN_CLONE)"
 else
   err "repository is $common, not the main clone $MAIN_CLONE/.git (create a worktree there: git -C $MAIN_CLONE worktree add .claude/worktrees/<name> -b <branch> origin/<base>)"
 fi
-case "$top" in
+[ "$CLOUD" = 1 ] || case "$top" in
   "$MAIN_CLONE") warn "working in the main clone itself; use a worktree under $MAIN_CLONE/.claude/worktrees/<name> for thread work" ;;
   "$MAIN_CLONE"/.claude/worktrees/*) ok "worktree: $top" ;;
   *) err "working copy $top is outside $MAIN_CLONE/.claude/worktrees" ;;
@@ -55,7 +63,11 @@ hooks=$(git config core.hooksPath)
 has() { command -v "$1" >/dev/null 2>&1; }
 need() { if has "$1"; then ok "$1: $($1 $2 2>&1 | grep -v WARNING | head -1)"; else err "$1 missing ($3)"; fi; }
 
-need python3.14 --version "tools use python3.14; the system python3 (3.9) fails"
+if [ "$CLOUD" = 1 ] && ! has python3.14 && python3 -c 'import sys; sys.exit(sys.version_info < (3, 13))' 2>/dev/null; then
+  warn "python3.14 missing: run the tools with python3 ($(python3 --version 2>&1))"
+else
+  need python3.14 --version "tools use python3.14; the system python3 (3.9) fails"
+fi
 for area in "$@"; do
   case "$area" in
     web|servicos)
@@ -78,6 +90,7 @@ for area in "$@"; do
   esac
 done
 
+[ "$CLOUD" = 1 ] && exit $fail
 echo
 echo "Worktrees of the main clone:"
 git -C "$MAIN_CLONE" worktree list 2>/dev/null | sed 's/^/      /'

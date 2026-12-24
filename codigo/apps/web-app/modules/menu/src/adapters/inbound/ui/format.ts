@@ -2,9 +2,9 @@
 // macro bar and the service's warning codes (DEC-104).
 
 import type { Macro } from '@mfp/ui';
-import { uiLocale } from '@mfp/web-navigation';
-import { addDays, daysBetween, type Macros, type Meal, type MenuWarning, type Member } from '../../../domain/menu.ts';
-import { ALLERGENS, DIETS, RESTRICTIONS } from '../../../domain/reference-names.generated.ts';
+import { effectiveUnits, getMemberPreferences, shownFood, uiLocale } from '@mfp/web-navigation';
+import { addDays, daysBetween, parseWarning, type FoodServing, type Macros, type Meal, type MenuWarning, type Member } from '../../../domain/menu.ts';
+import { ALLERGENS, DIETS, MEASURE_KINDS, RESTRICTIONS, UNIVERSAL_MEASURES } from '../../../domain/reference-names.generated.ts';
 import { t } from './texts.ts';
 
 const lang = () => uiLocale();
@@ -55,6 +55,19 @@ export function relativeDay(date: string, today: string): string | null {
 export const servingText = (servings: number) => num(servings);
 // The language decides where the plural starts: 2 in pt-BR ("1,5 porção"; DIV-215), anything but 1 in en-US.
 export const servingUnit = (servings: number) => (new Intl.PluralRules(uiLocale()).select(servings) === 'one' ? t.nutrition.serving : t.nutrition.servings);
+
+/** One serving of a food of the menu: "1 xícara", "2 fatias", or "100 g" ("3,5 oz") in the units of the preferences. */
+export function foodPortion({ quantity, measureName }: FoodServing): string {
+  const base = measureName === 'gram' ? 'g' : measureName === 'milliliter' ? 'mL' : null;
+  if (base) {
+    const { food } = effectiveUnits(getMemberPreferences().preferences.units?.value ?? null, lang());
+    const unit = food === 'us' ? (base === 'mL' ? t.nutrition.unitFlOz : t.nutrition.unitOz) : base;
+    return `${num(shownFood(quantity, food, base), food === 'us' ? 1 : 2)} ${unit}`;
+  }
+  // A measure of the food has its own name; a kind or a universal one comes as an id, in the language of the app.
+  const known = [...MEASURE_KINDS, ...UNIVERSAL_MEASURES].some((m) => m.id === measureName);
+  return `${num(quantity)} ${known ? nameIn([...MEASURE_KINDS, ...UNIVERSAL_MEASURES], measureName).toLocaleLowerCase(lang()) : measureName}`;
+}
 
 /** The bar of the meal card: share of the calories of protein, carbs and fat (as the prototype's aria-label). */
 export function macroShares(m: Macros): { readonly macros: Macro[]; readonly label: string } {
@@ -118,33 +131,52 @@ export interface WarningView {
   readonly key: string;
   readonly title: string;
   readonly body: string;
+  /** The service's codes the banner stands for, dismissed together (RN-ALI-CARDAPIO-015). */
+  readonly codes: ReadonlyArray<string>;
   readonly targetOf?: string | undefined;
   readonly recipes?: boolean | undefined;
 }
 
-export function warningViews(warnings: ReadonlyArray<MenuWarning>, members: ReadonlyArray<Member>, me: string): WarningView[] {
+/**
+ * The banners in the order of RN-ALI-CARDAPIO-015: nobody has a target, empty meal, target not met (by day and member),
+ * few recipes for the restrictions, few recipes to vary. Codes the app does not know are left out.
+ */
+export function warningViews(codes: ReadonlyArray<string>, members: ReadonlyArray<Member>, me: string): WarningView[] {
+  const all = codes.flatMap((code) => {
+    const warning = parseWarning(code);
+    return warning ? [{ code, warning }] : [];
+  });
+  const of = <K extends MenuWarning['kind']>(kind: K) =>
+    all.flatMap(({ code, warning }) => (warning.kind === kind ? [{ ...(warning as Extract<MenuWarning, { kind: K }>), code }] : []));
   const out: WarningView[] = [];
-  const coverage = new Map<string, Extract<MenuWarning, { kind: 'coverage' }>[]>();
-  for (const w of warnings) if (w.kind === 'coverage') coverage.set(`${w.memberId}:${w.macro}`, [...(coverage.get(`${w.memberId}:${w.macro}`) ?? []), w]);
+  const noTargets = of('no-targets');
+  if (noTargets.length > 0) out.push({ key: 'no-targets', title: t.menu.noTargetsTitle, body: t.menu.noTargetsBody, codes: noTargets.map((w) => w.code) });
+  for (const w of of('no-recipes')) out.push({ key: `no-recipes:${w.meal}`, title: t.menu.fewCompatibleRecipes, body: t.menu.noRecipesForMeal(mealInText(w.meal)), recipes: true, codes: [w.code] });
+
+  const position = (memberId: string) => members.findIndex((m) => m.memberId === memberId);
+  const coverage = new Map<string, ReturnType<typeof of<'coverage'>>>();
+  for (const w of of('coverage').sort((a, b) => a.date.localeCompare(b.date) || position(a.memberId) - position(b.memberId))) {
+    const key = `${w.memberId}:${w.macro}`;
+    coverage.set(key, [...(coverage.get(key) ?? []), w]);
+  }
   for (const [key, list] of coverage) {
     const first = list[0]!;
     const name = memberName(members, first.memberId, '');
-    const days = list.map((w) => t.menu.targetNotMetBody(macroName(w.macro), name, String(Math.round(w.percent)), dayLong(w.date)));
     out.push({
       key: `coverage:${key}`,
       title: t.menu.targetNotMetTitle(macroName(first.macro), name),
-      body: [days[0], list.length > 1 ? t.menu.moreDaysNotMet(String(list.length - 1)) : null, t.menu.targetNotMetHint].filter(Boolean).join(' '),
+      body: [
+        t.menu.targetNotMetBody(macroName(first.macro), name, String(Math.round(first.percent)), dayLong(first.date)),
+        list.length > 1 ? t.menu.moreDaysNotMet(String(list.length - 1)) : null,
+        t.menu.targetNotMetHint,
+      ].filter(Boolean).join(' '),
       targetOf: first.memberId === me ? undefined : first.memberId,
       recipes: true,
+      codes: list.map((w) => w.code),
     });
   }
-  const restrictions = warnings.find((w) => w.kind === 'restrictions');
-  if (restrictions && restrictions.kind === 'restrictions') {
-    out.push({ key: 'restrictions', title: t.menu.fewCompatibleRecipes, body: t.menu.restrictionsLimited(restrictions.codes.map(restrictionCodeName).join(', ')), recipes: true });
-  }
-  const empty = warnings.filter((w): w is Extract<MenuWarning, { kind: 'no-recipes' }> => w.kind === 'no-recipes');
-  for (const w of empty) out.push({ key: `no-recipes:${w.meal}`, title: t.menu.fewCompatibleRecipes, body: t.menu.noRecipesForMeal(mealInText(w.meal)), recipes: true });
-  if (warnings.some((w) => w.kind === 'repeated-recipes')) out.push({ key: 'repeated', title: t.menu.fewCompatibleRecipes, body: t.menu.repeatedRecipes, recipes: true });
-  if (warnings.some((w) => w.kind === 'no-targets')) out.push({ key: 'no-targets', title: t.menu.noTargetsTitle, body: t.menu.noTargetsBody });
+  for (const w of of('restrictions')) out.push({ key: 'restrictions', title: t.menu.fewCompatibleRecipes, body: t.menu.restrictionsLimited(w.codes.map(restrictionCodeName).join(', ')), recipes: true, codes: [w.code] });
+  const repeated = of('repeated-recipes');
+  if (repeated.length > 0) out.push({ key: 'repeated', title: t.menu.fewCompatibleRecipes, body: t.menu.repeatedRecipes, recipes: true, codes: repeated.map((w) => w.code) });
   return out;
 }

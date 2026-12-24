@@ -25,6 +25,10 @@ describe('RF-LND-COOKIES-001 aviso', () => {
     // Not a modal: the page stays reachable and the notice sits outside <main>.
     expect(document.querySelector('[aria-modal="true"]')).toBeNull();
     expect(document.getElementById('content')!.contains(notice())).toBe(false);
+    // First in the page: below 840 px it opens the flow above the header instead of covering the hero (DEC-1040).
+    const header = screen.getByRole('banner');
+    expect(notice()!.compareDocumentPosition(header) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(notice()!.parentElement!.className).toContain('lp-consent--notice');
     expect(screen.getByRole('heading', { level: 1 })).toBeTruthy();
   });
 
@@ -39,6 +43,8 @@ describe('RF-LND-COOKIES-002 escolha', () => {
     await renderSite('/pt-br/');
     const region = notice() ?? screen.getByRole('region', { name: 'Consentimento de cookies' });
     expect(within(region).getAllByRole('button').map((b) => b.textContent)).toEqual(['Recusar', 'Personalizar', 'Aceitar']);
+    const [reject, , accept] = within(region).getAllByRole('button');
+    expect(reject!.className).toBe(accept!.className);
     expect(within(region).getByRole('link', { name: 'Política de privacidade' }).getAttribute('href')).toBe('/pt-br/privacy/#cookies');
   });
 
@@ -82,7 +88,7 @@ describe('RF-LND-COOKIES-003 measurement', () => {
   });
 
   it('[RF-LND-COOKIES-003] Página de convite', async () => {
-    const { analytics } = await renderSite('/invite/abcDEF1234567890_-xyz', { consent: ACCEPTED });
+    const { analytics } = await renderSite('/invite/abcDEF1234567890_-xyz01', { consent: ACCEPTED });
     expect(analytics.calls).toContain('page_view /invite/:token');
     expect(analytics.calls.join(' ')).not.toContain('abcDEF');
   });

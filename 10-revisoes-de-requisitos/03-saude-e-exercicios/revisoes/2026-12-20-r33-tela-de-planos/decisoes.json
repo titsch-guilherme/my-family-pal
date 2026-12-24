@@ -1,0 +1,41 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "03-saude-e-exercicios",
+  "rodada": "2026-12-20-r33-tela-de-planos",
+  "gerado_em": "2026-12-20T19:45:00Z",
+  "exportado_em": "2026-12-20T19:33:20.708Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "",
+  "itens": {
+    "T01": {
+      "titulo": "Troca de modelo no menu do plano (estado acoesPlano)",
+      "decisao": "decidido",
+      "opcao": "A",
+      "opcao_texto": "A troca de modelo volta ao menu do plano no protótipo, como pede o RF-SAU-TREINO-010 C08 e como o web já faz",
+      "recomendada": "A",
+      "segue_recomendacao": true,
+      "feedback": "",
+      "destrava": "TRE-05 e TRE-11; fecha a REV-011 e a exceção da captura acoesPlano."
+    },
+    "T02": {
+      "titulo": "Treinos livres incluem os treinos de planos guardados (estado planos)",
+      "decisao": "decidido",
+      "opcao": "A",
+      "opcao_texto": "O protótipo passa a mostrar também os treinos dos planos guardados, como no RF e no web",
+      "recomendada": "A",
+      "segue_recomendacao": true,
+      "feedback": "",
+      "destrava": "TRE-05; fecha as exceções das capturas planos (compact e expanded)."
+    },
+    "T03": {
+      "titulo": "Lugar do aviso \"foi guardado\" sem plano ativo (estado semPlano)",
+      "decisao": "decidido",
+      "opcao": "A",
+      "opcao_texto": "O protótipo usa o lugar padrão do aviso, acima da barra de abas, igual às outras telas",
+      "recomendada": "A",
+      "segue_recomendacao": true,
+      "feedback": "",
+      "destrava": "TRE-11; fecha as exceções das capturas semPlano, arquivarPlano e excluirPlano."
+    }
+  }
+}

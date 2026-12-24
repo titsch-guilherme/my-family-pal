@@ -65,7 +65,17 @@ export interface DiaryEntry {
   readonly version: number;
 }
 
-/** A recipe as the diary copies it: values of one serving (RN-ALI-RECEITA-006). */
+/** A food planned as a dish (RF-ALI-ALIMENTO-019): one serving is `quantity` of `measureId`, its default measure. */
+export interface PlannedFood {
+  readonly measureId: string;
+  readonly quantity: number;
+  readonly basis: Extract<EntryBasis, { kind: 'food' }>;
+}
+
+/**
+ * A recipe as the menu and the diary copy it: values of one serving (RN-ALI-RECEITA-006). With `food`, the dish is a
+ * food marked for the meal, and `recipeId` is the food's id.
+ */
 export interface RecipeSnapshot {
   readonly recipeId: string;
   readonly name: string;
@@ -73,6 +83,7 @@ export interface RecipeSnapshot {
   readonly nutrientsPerServing: Readonly<Record<string, number>>;
   readonly allergens: ReadonlyArray<string>;
   readonly notForDiets: ReadonlyArray<string>;
+  readonly food?: PlannedFood;
 }
 
 export const QUANTITY_MAX = 9999;
@@ -165,6 +176,21 @@ const stamp = (ctx: EntryContext) => ({
   version: 1,
 });
 
+/** The food's default measure and how much of it is one: 1, or 100 g / 100 mL when the food has no measure of its own. */
+const defaultPortion = (food: FoodValues, unit: 'g' | 'mL') => {
+  const measureId = food.defaultMeasureId ?? (unit === 'mL' ? 'milliliter' : 'gram');
+  return { measureId, quantity: defaultQuantity(measureId) };
+};
+const defaultQuantity = (measureId: string) => (measureId === 'gram' || measureId === 'milliliter' ? 100 : 1);
+
+/** One serving of a food as a dish of the menu, in its default measure (RN-ALI-ALIMENTO-021). */
+export function foodSnapshot(food: FoodValues & { readonly foodId: string }): RecipeSnapshot {
+  const basis = foodBasis(food);
+  const portion = defaultPortion(food, basis.unit);
+  const { values, nutrients } = computeFromBasis(basis, portion.measureId, portion.quantity);
+  return { recipeId: food.foodId, name: food.name, perServing: values, nutrientsPerServing: nutrients, allergens: [...food.allergens], notForDiets: [...food.notForDiets], food: { ...portion, basis } };
+}
+
 /** Entry of a food of the catalog (RF-ALI-DIARIO-003): default measure of the food when none is given. */
 export function foodEntry(
   ctx: EntryContext,
@@ -172,9 +198,9 @@ export function foodEntry(
   input: { readonly measureId?: string | undefined; readonly quantity?: number | undefined },
 ): DiaryEntry {
   const basis = foodBasis(food);
-  const measureId = input.measureId ?? food.defaultMeasureId ?? (basis.unit === 'mL' ? 'milliliter' : 'gram');
+  const measureId = input.measureId ?? defaultPortion(food, basis.unit).measureId;
   // Without a quantity: one of the measure, or 100 g / 100 mL.
-  const quantity = checkQuantity(input.quantity ?? (measureId === 'gram' || measureId === 'milliliter' ? 100 : 1));
+  const quantity = checkQuantity(input.quantity ?? defaultQuantity(measureId));
   const computed = computeFromBasis(basis, measureId, quantity);
   return {
     ...stamp(ctx),
@@ -208,6 +234,25 @@ export function recipeEntry(
     ...computeFromBasis(basis, SERVING_MEASURE, quantity),
     allergens: [...recipe.allergens],
     notForDiets: [...recipe.notForDiets],
+    basis,
+    menuRef,
+  };
+}
+
+/** "Comi o planejado" (RN-ALI-DIARIO-007): the dish of the menu, a recipe in servings or a food in its measure. */
+export function plannedEntry(ctx: EntryContext, dish: RecipeSnapshot, servings: number, menuRef: NonNullable<DiaryEntry['menuRef']>): DiaryEntry {
+  if (!dish.food) return recipeEntry(ctx, dish, servings, menuRef);
+  const { basis, measureId } = dish.food;
+  const quantity = checkQuantity(servings * dish.food.quantity);
+  return {
+    ...stamp(ctx),
+    kind: 'food',
+    sourceId: dish.recipeId,
+    name: dish.name,
+    quantity,
+    ...computeFromBasis(basis, measureId, quantity),
+    allergens: [...dish.allergens],
+    notForDiets: [...dish.notForDiets],
     basis,
     menuRef,
   };

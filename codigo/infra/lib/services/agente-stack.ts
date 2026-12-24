@@ -1,0 +1,146 @@
+// `mfp-<env>-svc-agente`: the assistant on Lambda behind an API Gateway REST API with response streaming, plan B of ADR-0007
+// (the HTTP API of the other services cannot stream). The web-app calls it at its own origin while CloudFront is blocked:
+// the stage is called `agent`, so the paths are the public ones (`/agent/v1/...`).
+import { CfnOutput, Duration, Stack, type StackProps } from 'aws-cdk-lib';
+import * as apigateway from 'aws-cdk-lib/aws-apigateway';
+import type * as cognito from 'aws-cdk-lib/aws-cognito';
+import type * as dynamodb from 'aws-cdk-lib/aws-dynamodb';
+import type * as events from 'aws-cdk-lib/aws-events';
+import * as iam from 'aws-cdk-lib/aws-iam';
+import type * as kms from 'aws-cdk-lib/aws-kms';
+import * as logs from 'aws-cdk-lib/aws-logs';
+import * as ssm from 'aws-cdk-lib/aws-ssm';
+import type { Construct } from 'constructs';
+import type { EnvConfig } from '../../envs/_schema.ts';
+import type { AlarmTarget } from '../observability/alarms.ts';
+import { agentDist } from '../paths.ts';
+import { retainInProd } from '../removal.ts';
+import { BY_UPDATED_AT, SERVICE } from './agente-data-stack.ts';
+import { assistantDashboard } from './assistant-dashboard.ts';
+import { assistantModel } from './assistant-model.ts';
+import { accountErasure, pseudonymSecretAccess, serviceFunctions } from './cqrs-service.ts';
+
+export interface AgenteStackProps extends StackProps {
+  readonly key: kms.IKey;
+  readonly table: dynamodb.ITableV2;
+  readonly userPool: cognito.IUserPool;
+  readonly clients: readonly cognito.IUserPoolClient[];
+  /** Origin of the CQRS services, the only one that gets the person's token. */
+  readonly apiBaseUrl: string;
+  readonly bus: events.IEventBus;
+  readonly alarms: AlarmTarget;
+  readonly version: string;
+  readonly settings: NonNullable<EnvConfig['assistant']>;
+}
+
+/** Scope the pre token generation trigger adds to the tokens of the apps (ADR-0015). */
+const SCOPE = 'mfp-agent/chat';
+/** A request takes up to 60 s (ADR-0063); the rest is for the start of the function and for storing the end. */
+const TIMEOUT_SECONDS = 90;
+
+/** Id of the assistant's API, read by the web origin at deploy time. */
+export const agentApiParameter = (env: string): string => `/mfp/${env}/agent/api-id`;
+
+export class AgenteStack extends Stack {
+  constructor(scope: Construct, id: string, config: EnvConfig, props: AgenteStackProps) {
+    super(scope, id, props);
+    const pseudonym = pseudonymSecretAccess(this, config, props.key);
+    const prefix = `mfp-${config.name}-${SERVICE}`;
+    const fn = serviceFunctions(this, prefix, config, {
+      SERVICE_ENV: config.name,
+      SERVICE_VERSION: props.version,
+      STORE: 'dynamodb',
+      NODE_OPTIONS: '--enable-source-maps',
+    });
+    const chat = fn(
+      'Chat',
+      agentDist(),
+      'index.handler',
+      {
+        TABLE_NAME: props.table.tableName,
+        API_BASE_URL: props.apiBaseUrl,
+        COGNITO_USER_POOL_ID: props.userPool.userPoolId,
+        COGNITO_CLIENT_IDS: props.clients.map((client) => client.userPoolClientId).join(','),
+        REQUIRED_SCOPE: SCOPE,
+        ALLOWED_ORIGINS: config.api.corsOrigins.join(','),
+        ...pseudonym.variables,
+      },
+      TIMEOUT_SECONDS,
+    );
+    chat.addToRolePolicy(
+      new iam.PolicyStatement({
+        actions: ['GetItem', 'PutItem', 'UpdateItem', 'DeleteItem', 'BatchWriteItem', 'ConditionCheckItem', 'Query'].map((action) => `dynamodb:${action}`),
+        resources: [props.table.tableArn, `${props.table.tableArn}/index/${BY_UPDATED_AT}`],
+      }),
+    );
+    props.key.grantEncryptDecrypt(chat);
+    pseudonym.grantRead(chat);
+    if (props.settings.model) {
+      assistantModel(this, prefix, props.settings.model, chat);
+      assistantDashboard(this, `mfp-${config.name}-assistente`, chat.logGroup, props.settings.model.id);
+    }
+
+    // A deleted account takes its conversations along (RN-IDF-AUTH-010, RN-IA-CONVERSA-010).
+    const erasure = fn('AccountErasure', agentDist('account-erasure'), 'index.handler', { TABLE_NAME: props.table.tableName, ...pseudonym.variables }, 30);
+    erasure.addToRolePolicy(new iam.PolicyStatement({ actions: ['dynamodb:Query', 'dynamodb:BatchWriteItem'], resources: [props.table.tableArn] }));
+    props.key.grantEncryptDecrypt(erasure);
+    pseudonym.grantRead(erasure);
+    accountErasure(this, prefix, erasure, { bus: props.bus, alarms: props.alarms, service: SERVICE });
+
+    const accessLogs = new logs.LogGroup(this, 'AccessLogs', {
+      logGroupName: `/mfp/${config.name}/agent/access`,
+      retention: config.observability.logRetentionDays,
+      removalPolicy: retainInProd(config),
+    });
+    const api = new apigateway.RestApi(this, 'Api', {
+      restApiName: `mfp-${config.name}-agent`,
+      endpointConfiguration: { types: [apigateway.EndpointType.REGIONAL] },
+      // Account-wide role API Gateway needs to write the access logs of any REST API.
+      cloudWatchRole: true,
+      deployOptions: {
+        stageName: 'agent',
+        tracingEnabled: true,
+        throttlingRateLimit: props.settings.throttle.rate,
+        throttlingBurstLimit: props.settings.throttle.burst,
+        accessLogDestination: new apigateway.LogGroupLogDestination(accessLogs),
+        // No body, token or query string: conversations never reach a log.
+        accessLogFormat: apigateway.AccessLogFormat.custom(
+          JSON.stringify({
+            requestId: '$context.requestId',
+            route: '$context.httpMethod $context.resourcePath',
+            status: '$context.status',
+            latencyMs: '$context.responseLatency',
+            integrationRequestId: '$context.integration.requestId',
+            integrationLatencyMs: '$context.integrationLatency',
+            integrationError: '$context.integrationErrorMessage',
+            authorizerError: '$context.authorizer.error',
+          }),
+        ),
+      },
+      defaultCorsPreflightOptions: {
+        allowOrigins: [...config.api.corsOrigins],
+        allowMethods: ['GET', 'POST', 'OPTIONS'],
+        allowHeaders: ['authorization', 'content-type', 'idempotency-key', 'x-correlation-id', 'traceparent', 'x-time-zone'],
+        maxAge: Duration.hours(1),
+      },
+    });
+    // What the gateway itself refuses (no session, throttling) must be readable by the web-app too.
+    for (const [name, type] of [['Refused', apigateway.ResponseType.DEFAULT_4XX], ['Failed', apigateway.ResponseType.DEFAULT_5XX]] as const) {
+      api.addGatewayResponse(name, { type, responseHeaders: { 'access-control-allow-origin': 'method.request.header.origin', vary: "'Origin'" } });
+    }
+
+    const authorizer = new apigateway.CognitoUserPoolsAuthorizer(this, 'Cognito', { cognitoUserPools: [props.userPool] });
+    const integration = new apigateway.LambdaIntegration(chat, {
+      responseTransferMode: apigateway.ResponseTransferMode.STREAM,
+      timeout: Duration.seconds(TIMEOUT_SECONDS),
+      allowTestInvoke: false,
+    });
+    const secured = { authorizer, authorizationType: apigateway.AuthorizationType.COGNITO, authorizationScopes: [SCOPE] };
+    const v1 = api.root.addResource('v1');
+    v1.addResource('queries').addResource('{name}').addMethod('GET', integration, secured);
+    v1.addResource('commands').addResource('{name}').addMethod('POST', integration, secured);
+
+    new ssm.StringParameter(this, 'ApiIdParameter', { parameterName: agentApiParameter(config.name), stringValue: api.restApiId });
+    new CfnOutput(this, 'ApiUrl', { value: api.url });
+  }
+}

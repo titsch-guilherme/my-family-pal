@@ -69,6 +69,9 @@ export type InvitePreview =
   | { readonly state: 'valid'; readonly type: InviteType; readonly familyName: string; readonly inviterFirstName: string; readonly invitedName: string }
   | { readonly state: 'unavailable' };
 
+/** Format of the token in the GetInvitePreview contract: 22 base64url characters carry 128 bits (RNF-SEG-014, PQ-191). */
+export const isInviteToken = (token: string): boolean => /^[A-Za-z0-9_-]{22,128}$/.test(token);
+
 /** Result of CreateInvite, RenewInvite and CreateAccountLinkInvite. */
 /** Result of QRY-GetInviteShareLink: the link created with the invite, unchanged validity. */
 export interface InviteShareLink {

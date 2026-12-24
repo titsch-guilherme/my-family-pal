@@ -134,7 +134,7 @@ private struct AdvancesWithKeyboard: ViewModifier {
                 hasNext = chain?.hasNext(after: id) == true
             }
             .modifier(ReturnKeyAdvances(on: !submits && !numeric && hasNext) { chain?.advance(from: id) })
-            .modifier(NextOverNumbers(on: numeric && focused.wrappedValue && hasNext) { chain?.advance(from: id) })
+            .modifier(NextOverNumbers(on: numeric && focused.wrappedValue && hasNext, advance: { chain?.advance(from: id) }))
     }
 }
 
@@ -143,8 +143,10 @@ private struct AdvancesWithKeyboard: ViewModifier {
 /// navigation bar, which is how every sheet here is.
 private struct NextOverNumbers: ViewModifier {
     let on: Bool
+    /// The text of the button; nil for "Próximo".
+    var label: String? = nil
     let advance: () -> Void
-    @Environment(\.mfpKeyboardNext) private var label
+    @Environment(\.mfpKeyboardNext) private var next
 
     func body(content: Content) -> some View {
         #if os(iOS)
@@ -153,7 +155,8 @@ private struct NextOverNumbers: ViewModifier {
             // The field becomes the first responder right after SwiftUI gives it the focus.
             for _ in 0..<10 {
                 if let field = UIResponder.mfpFirst() as? UITextField {
-                    if !(field.inputAccessoryView is NextBar) { field.inputAccessoryView = NextBar(label, advance: advance); field.reloadInputViews() }
+                    let title = label ?? next
+                    if (field.inputAccessoryView as? NextBar)?.title != title { field.inputAccessoryView = NextBar(title, advance: advance); field.reloadInputViews() }
                     return
                 }
                 try? await Task.sleep(for: .milliseconds(30))
@@ -168,7 +171,9 @@ private struct NextOverNumbers: ViewModifier {
 
 #if os(iOS)
 private final class NextBar: UIInputView {
+    let title: String
     init(_ label: String, advance: @escaping () -> Void) {
+        title = label
         super.init(frame: CGRect(x: 0, y: 0, width: 320, height: 48), inputViewStyle: .keyboard)
         let button = UIButton(configuration: .plain(), primaryAction: UIAction(title: label) { _ in advance() })
         button.configurationUpdateHandler = { b in
@@ -252,6 +257,12 @@ extension View {
     /// there is no other way to only close it), and the focused field stays in view, with its label and message.
     public func mfpScrollsWithKeyboard() -> some View {
         scrollDismissesKeyboard(.immediately).modifier(KeepsFieldInView())
+    }
+
+    /// The main action of a short form over the number pad, which has no return key (Field, "Envio pelo teclado"): it
+    /// stands on the keyboard while the field is focused (`on`).
+    public func mfpNumberPadAction(_ label: String, on: Bool, action: @escaping () -> Void) -> some View {
+        modifier(NextOverNumbers(on: on, label: label, advance: action))
     }
 
     /// The block (label, field and message) that has to be in view while its field is focused.

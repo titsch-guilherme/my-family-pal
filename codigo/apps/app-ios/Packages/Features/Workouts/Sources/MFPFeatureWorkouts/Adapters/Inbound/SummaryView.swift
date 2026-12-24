@@ -38,6 +38,11 @@ public struct SummaryView: View {
                             .frame(maxWidth: .infinity)
                     }
                     .safeAreaInset(edge: .bottom, spacing: 0) { dock(s, regular: sizeClass == .regular) }
+                    // Deslizar para a direita volta ao último exercício, sem perder nada (RF-SAU-EXECUCAO-007 C05).
+                    .simultaneousGesture(DragGesture(minimumDistance: 30).onEnded { v in
+                        let dx = v.translation.width, dy = v.translation.height
+                        if dx > 80, dx > 2 * abs(dy) { model.backToWorkout() }
+                    })
                 }
                 .background(MfpColor.bgApp)
             }
@@ -52,7 +57,6 @@ public struct SummaryView: View {
         .mfpDialog(isPresented: Binding(get: { model.dialog != nil }, set: { if !$0 { model.dialog = nil } })) { dialog }
         .task {
             await model.load()
-            model.onAppear()
         }
     }
 
@@ -62,16 +66,22 @@ public struct SummaryView: View {
         }
         if model.actionError != nil { MfpBanner(T.workoutsError, tone: .danger) }
         let canSave = s.canSave
+        // Com séries faltando, a página é o "Resumo do treino" com o que falta, como no web e no Android (RF-SAU-EXECUCAO-007 C05).
+        let pending = canSave && s.doneSets < s.totalSets
         VStack(alignment: .leading, spacing: 6) {
             // Quebra como o navegador ("Nenhuma série / registrada"); o Text evitaria a palavra sozinha na última linha.
-            MfpParagraph(canSave ? T.summaryTitle : T.summaryEmptyTitle, .serif, size: 30, style: .largeTitle, lineHeight: 1.1)
+            MfpParagraph(!canSave ? T.summaryEmptyTitle : pending ? T.summaryTitlePending : T.summaryTitle, .serif, size: 30, style: .largeTitle, lineHeight: 1.1)
                 .accessibilityAddTraits(.isHeader)
             // Sem rede depois de reabrir o app, o nome não é conhecido: nada de saudação em branco.
-            if !canSave || !model.members.isEmpty { Text(subtitle(s, sum)).font(MfpFont.sans(14, .subheadline)).foregroundStyle(MfpColor.textSecondary).mfpLineHeight(1.4, size: 14) }
+            if !canSave || pending || !model.members.isEmpty { Text(subtitle(s, sum)).font(MfpFont.sans(14, .subheadline)).foregroundStyle(MfpColor.textSecondary).mfpLineHeight(1.4, size: 14) }
+            if pending {
+                Text(T.sessionStepPartial(s.doneSets, s.totalSets)).font(MfpFont.sans(14, .subheadline, .bold)).foregroundStyle(MfpColor.warningFg)
+                    .mfpLineHeight(1.4, size: 14).padding(.top, -2)
+            }
         }
         LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: MfpSpace.s3), count: regular ? 4 : 2), spacing: MfpSpace.s3) {
             stat(T.summaryDuration, Fmt.duration(minutes: sum.durationMinutes))
-            stat(T.summaryVolume, "\(Fmt.integer(sum.volumeKg)) \(T.healthUnitKg)")
+            stat(T.summaryVolume, "\(Fmt.integer(Fmt.shownLoad(sum.volumeKg))) \(Fmt.loadUnit)")
             stat(T.summarySets, "\(sum.sets)")
             stat(T.summaryRecords, "\(sum.records)", accent: sum.records > 0)
         }
@@ -112,6 +122,10 @@ public struct SummaryView: View {
 
     private func subtitle(_ s: WorkoutSession, _ sum: SessionSummary) -> String {
         guard s.canSave else { return T.summaryEmptyBody }
+        if s.doneSets < s.totalSets {
+            let left = SessionRules.pendingExercises(s).map { $0.exercise.name(Fmt.language) }
+            return left.count == 1 ? T.summaryPendingBody(left[0]) : T.summaryIncompleteBody(Fmt.list(left))
+        }
         let name = model.members.first { $0.id == (model.viewerId ?? s.recordedBy) }?.name ?? ""
         if sum.records == 0 { return T.summarySubtitleNoRecords(name) }
         return T.summarySubtitle(name, sum.records == 1 ? T.summaryCountRecordsOne(1) : T.summaryCountRecords(sum.records))
@@ -238,7 +252,7 @@ public struct SummaryView: View {
                     .frame(width: 56, height: 56)
                     .accessibilityLabel(T.summaryDiscardWorkout)
                 MfpButton(T.summarySave, busy: model.busy, large: true) {
-                    Task { if await model.save() { onSaved() } }
+                    Task { if await model.requestSave() { onSaved() } }
                 }
                 .disabled(!s.canSave)
                 .frame(minWidth: regular ? 280 : nil, maxWidth: regular ? 280 : .infinity)
@@ -257,7 +271,8 @@ public struct SummaryView: View {
         case .incomplete(let done, let total)?:
             MfpDialog(T.summaryIncompleteTitle(done, total), actions: [
                 MfpDialogAction(T.summaryBackToWorkout) { model.backToWorkout() },
-                MfpDialogAction(T.summaryFinish, variant: .primary) { model.dialog = nil },
+                // "Salvar assim" (DIV-162, DEC-565): salva com as séries que faltam.
+                MfpDialogAction(T.summarySaveAnyway, variant: .primary) { model.dialog = nil; Task { if await model.save() { onSaved() } } },
             ], onDismiss: { model.dialog = nil }) {
                 MfpDialogBody(T.summaryIncompleteBody(Fmt.list(model.flow.session.map { SessionRules.pendingExercises($0).map { $0.exercise.name(Fmt.language) } } ?? [])))
             }

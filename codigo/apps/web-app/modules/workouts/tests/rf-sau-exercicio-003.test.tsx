@@ -9,7 +9,7 @@ const name = () => screen.findByRole('textbox', { name: 'Nome' });
 
 describe('RF-SAU-EXERCICIO-003', () => {
   it('[RF-SAU-EXERCICIO-003] C01 Criar', async () => {
-    const fake = await renderWorkouts('/workouts/exercises/new?add=w-legs-1&day=3&name=Subida%20no%20caixote%20com%20mochila', { variant: 'criar' });
+    const fake = await renderWorkouts('/workouts/exercises/new?add=w-legs-1&day=3&exercise=Subida%20no%20caixote%20com%20mochila', { variant: 'criar' });
     expect(((await name()) as HTMLInputElement).value).toBe('Subida no caixote com mochila');
     fireEvent.click(screen.getByRole('button', { name: 'Quadríceps' }));
     fireEvent.change(screen.getByRole('combobox', { name: 'Como registrar' }), { target: { value: 'weight_reps' } });
@@ -56,5 +56,34 @@ describe('RF-SAU-EXERCICIO-003', () => {
     fireEvent.click(await button('Salvar'));
     await waitFor(() => expect(fake.state.library.family.find((e) => e.name === 'Prancha com toque no ombro')?.primaryMuscles).toEqual([]));
     void within;
+  });
+
+  it('[RF-SAU-EXERCICIO-003] C04 Atalho na busca (pedido de 2026-12-15, EXR-02)', async () => {
+    await renderWorkouts('/workouts/exercises?add=w-legs-1&day=3');
+    fireEvent.change(await screen.findByRole('searchbox', { name: 'Buscar exercício' }), { target: { value: 'agachamento' } });
+    // Next to "Filtros", with the hint, while the search still has results.
+    expect(await screen.findByText('Agachamento livre')).toBeTruthy();
+    expect(screen.getByText('Não achou? Crie um exercício da família.')).toBeTruthy();
+    fireEvent.click(screen.getByRole('link', { name: 'Criar exercício da família' }));
+    expect(((await name()) as HTMLInputElement).value).toBe('agachamento');
+    expect(await button('Salvar e adicionar')).toBeTruthy();
+  });
+
+  it('[RF-SAU-EXERCICIO-003] C04 num treino em criação, o atalho não troca o nome do treino com o do exercício', async () => {
+    // Without a search, the name of the workout being created is not the name of the exercise.
+    await renderWorkouts('/workouts/exercises?add=new&name=Treino%20A');
+    fireEvent.click(await screen.findByRole('link', { name: 'Criar exercício da família' }));
+    expect(((await name()) as HTMLInputElement).value).toBe('');
+    cleanup();
+
+    // With a search, the exercise takes its text and the workout keeps its own name.
+    await renderWorkouts('/workouts/exercises?add=new&name=Treino%20A');
+    fireEvent.change(await screen.findByRole('searchbox', { name: 'Buscar exercício' }), { target: { value: 'agachamento' } });
+    await waitFor(() => expect(screen.getByRole('link', { name: 'Criar exercício da família' }).getAttribute('href')).toContain('agachamento'));
+    fireEvent.click(screen.getByRole('link', { name: 'Criar exercício da família' }));
+    expect(((await name()) as HTMLInputElement).value).toBe('agachamento');
+    fireEvent.change(screen.getByRole('combobox', { name: 'Como registrar' }), { target: { value: 'weight_reps' } });
+    fireEvent.click(await button('Salvar e adicionar'));
+    expect(((await screen.findByRole('textbox', { name: 'Nome do treino' })) as HTMLInputElement).value).toBe('Treino A');
   });
 });

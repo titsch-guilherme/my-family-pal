@@ -5,7 +5,7 @@ description: Faz o code review de um PR do My Family Pal numa thread nova, do co
 
 # Revisar um PR
 
-Regra no `AGENTS.md` (seção 7, regra 25; `DEC-600`). **Cada PR é revisado numa thread nova**, que não escreveu o PR. A thread começa sem histórico: o que ela precisa saber está no PR, no repositório e nos [logs das revisões anteriores](../../../08-governanca/atas-e-decisoes/revisoes-de-pr/README.md).
+Regra no `AGENTS.md` (seção 7, regra 25; `DEC-600`). **Cada PR é revisado numa thread nova**, que não escreveu o PR, e roda na nuvem, fora do Mac, também para PR de Android e de iOS (`DEC-792`). A thread começa sem histórico: o que ela precisa saber está no PR, no repositório e nos [logs das revisões anteriores](../../../08-governanca/atas-e-decisoes/revisoes-de-pr/README.md).
 
 ## Entrada
 
@@ -13,7 +13,7 @@ O número do PR. Sem número, pergunte. Vários PRs no mesmo pedido: uma thread 
 
 ## 1. Entender o PR
 
-1. Worktree da thread com `/iniciar-trabalho`. Depois:
+1. Prepare o lugar com `/iniciar-trabalho` (na nuvem, o clone da sessão). Depois:
    ```sh
    gh pr view <N> --json title,body,isDraft,headRefName,headRefOid,baseRefName,mergeable,files,comments
    git fetch origin main <branch>
@@ -57,7 +57,17 @@ gh pr checks <N>
 | Catálogo de textos | `catalogo_de_textos.py verificar` |
 | Arquivo gerado | rode o gerador e confirme que não sobra diferença |
 
-O Mac é dividido (`AGENTS.md`, regra 27; `DEC-672`): um build do Android ou do iOS por vez, com a vez pedida ao coordenador; os demais podem rodar junto. O `emulator-5554` e o simulador iOS são por revezamento, com prioridade do E2E, e não se abre emulador extra. Depois do Gradle, `./gradlew --status` e, sem daemon `BUSY`, `./gradlew --stop`. Teste que falha: rode também na `main` pura antes de culpar o PR.
+**`gh` na nuvem:** só `gh api` (REST) funciona; `gh pr` responde 403 porque usa GraphQL. Troque assim:
+
+| No Mac | Na nuvem |
+|---|---|
+| `gh pr view <N>`, `gh pr list` | `gh api repos/titsch-guilherme/my-family-pal/pulls/<N>`, `.../pulls?state=open` |
+| `gh pr checks <N>` | `gh api ".../commits/<sha>/check-runs?per_page=100"` |
+| `gh pr merge <N> --merge --match-head-commit <sha>` | `gh api -X PUT .../pulls/<N>/merge -f merge_method=merge -f sha=<sha>` |
+
+**O que a nuvem não roda:** iOS (`swift test` com frameworks da Apple, `xcodebuild`), emulador, simulador e Maestro; o Android na JVM roda se o SDK estiver presente. Para essas linhas, confira a evidência que o autor pôs no PR (comando, resultado e SHA, o mesmo do `gate.json`) e leia o código com mais cuidado. Sem a evidência, ou se a sua correção ou a `main` trazida mudou código nativo, peça ao coordenador que a thread autora rode as suítes no Mac e ponha o resultado no PR; até lá, o veredito é `bloqueado`. Escreva no log o que foi rodado por você e o que veio do autor.
+
+Quando algo rodar no Mac, ele é dividido (`AGENTS.md`, regra 27; `DEC-672`): um build do Android ou do iOS por vez, com a vez pedida ao coordenador; os demais podem rodar junto. O `emulator-5554` e o simulador iOS são por revezamento, com prioridade do E2E, e não se abre emulador extra. Depois do Gradle, `./gradlew --status` e, sem daemon `BUSY`, `./gradlew --stop`. Teste que falha: rode também na `main` pura antes de culpar o PR.
 
 ## 3. Ler o código
 
@@ -88,7 +98,7 @@ Defeitos que já passaram ou quase passaram por aqui:
 Um PR que implementa ou muda RF só entra com o portão de código ok (ADR-0081), ou com exceção escrita do responsável (`DEC` que cite o caso).
 
 - O gate é de quem fez o PR: `auditoria_dev.py gate --base origin/main`, uma vez por PR, sem bloqueio, no último commit de código. Resultados ficam em `_local/` e capturas em `~/projects/my-family-pal-screenshots/<worktree>/` (`DEC-602`), fora do git, então rodar o gate na worktree de revisão bloqueia por falta de evidência e não prova nada.
-- **Confira, não acredite no texto do PR:** leia `06-qualidade/auditorias-de-desenvolvimento/_local/gate.json` na worktree do autor (`git worktree list`). Precisa ter `passou: true`, a `base` certa e um `sha` depois do qual só mudaram documentos. Sem esse arquivo, ou com ele velho, peça ao autor para rodar o gate.
+- **Confira, não acredite no texto do PR:** leia o `gate.json` que o autor pôs no corpo do PR ou num comentário (o arquivo fica em `06-qualidade/auditorias-de-desenvolvimento/_local/`, fora do git, e a nuvem não alcança a worktree dele). Precisa ter `passou: true`, a `base` certa e um `sha` depois do qual só mudaram documentos. Sem ele, ou com ele velho, peça ao autor para rodar o gate e colar o resultado.
 - **Confira as capacidades.** `capacidades` e `rfs_tocados` do `gate.json` têm de bater com o que o código muda e com a linha `Capacidades:` do PR. A ferramenta só acha o RF citado numa linha mudada do código; mudança de comportamento sem citação depende de você. RF que falta: peça para rodar de novo com `--rfs`. `compartilhado` só vale para design system e base comum.
 - Registre, por capacidade, `X de Y` RFs completos e quantos itens faltam para fechar.
 - **Avisos de forma (`DEC-730` a `DEC-732`, PRs abertos a partir de 2026-12-18):** PR acima de cerca de 1.500 linhas de produto sem justificativa na descrição, branch empilhada ou `main` trazida mais de uma vez pedem `mudanças pedidas`, salvo motivo escrito no PR. `capturas_a_refazer` do `gate.json` tem de estar vazio. Achado que muda código pede recaptura só das telas que a correção toca.

@@ -2,7 +2,8 @@ import type { FastifyInstance, FastifyRequest } from 'fastify';
 import type { IdempotencyStore } from './idempotency.ts';
 import type { Metrics } from './metrics.ts';
 
-export type ServiceSide = 'command' | 'query';
+/** `agent`: the api-agente, a single HTTP app that is neither side of a CQRS service (ADR-0033). */
+export type ServiceSide = 'command' | 'query' | 'agent';
 export type ActorType = 'user' | 'assistant' | 'admin' | 'system';
 export type FamilyRole = 'admin' | 'member' | 'dependent';
 

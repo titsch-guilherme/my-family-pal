@@ -100,13 +100,15 @@ describe('ADR-0078 minVersion e versions nas consultas da saúde (DEC-900)', () 
       getProgressHistory: { memberId: 'guilherme', measureId: 'body-weight' },
       listBodyAssessments: { memberId: 'guilherme' },
       getHealthProfile: { memberId: 'guilherme' },
+      getHomeHealthSummary: { date: '2026-12-08', from: '2026-12-07' },
     };
     for (const [name, scope] of Object.entries(READ_SCOPES) as Array<[keyof typeof READ_SCOPES, (typeof READ_SCOPES)[keyof typeof READ_SCOPES]]>) {
       read.length = 0;
       const query = name.charAt(0).toUpperCase() + name.slice(1);
       const reply = await h.get(PEOPLE.guilherme, query, params[name]);
       expect(reply.status, `${query}: ${JSON.stringify(reply.body)}`).toBe(200);
-      expect(scope.kinds, query).toEqual(expect.arrayContaining([...new Set(read)]));
+      // The log of the plans in force is copied before the plan, so waiting for the plan is waiting for it (DEC-318).
+      expect(scope.kinds, query).toEqual(expect.arrayContaining([...new Set(read)].filter((kind) => kind !== 'PLANLOG')));
     }
   });
 });

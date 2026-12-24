@@ -227,6 +227,7 @@ class FoodsScreenshotTest(private val v: Variante<FoodsScreens>) {
                 absent("Adicionar ao catálogo da família")
             },
             alimentos("RF-ALI-ALIMENTO-003", "alimentos-detalhe-familia") { detail(PAO_DE_QUEIJO) },
+            alimentos("RF-ALI-ALIMENTO-003", "alimentos-detalhe-dependente") { detail(PAO_DE_QUEIJO) },
             alimentos("RF-ALI-ALIMENTO-006", "alimentos-acoes") {
                 detail(PAO_DE_QUEIJO)
                 tap("Mais ações")
@@ -238,6 +239,14 @@ class FoodsScreenshotTest(private val v: Variante<FoodsScreens>) {
                 type("Carboidrato, g", "52")
                 type("Proteína, g", "5")
                 type("Gordura, g", "12")
+            },
+            alimentos("RF-ALI-ALIMENTO-005", "alimentos-criar-erro") {
+                form()
+                type("Nome", "Bolo de fubá da tia")
+                type("Calorias, kcal", "340")
+                type("Carboidrato, g", "52")
+                type("Gordura, g", "12")
+                click("Salvar")
             },
             alimentos("RF-ALI-ALIMENTO-016", "alimentos-criar-porcao") {
                 form()
@@ -257,6 +266,7 @@ class FoodsScreenshotTest(private val v: Variante<FoodsScreens>) {
                 type("Nome", "1 porção da festa")
             },
             alimentos("RF-ALI-RESTRICAO-006", "alimentos-alergenos") { allergens(PAO_DE_QUEIJO) },
+            alimentos("RF-ALI-ALIMENTO-019", "alimentos-refeicoes") { menuMeals(PAO_DE_QUEIJO) },
             alimentos("RF-ALI-ALIMENTO-007", "alimentos-excluir") {
                 detail(PAO_DE_QUEIJO)
                 tap("Mais ações")

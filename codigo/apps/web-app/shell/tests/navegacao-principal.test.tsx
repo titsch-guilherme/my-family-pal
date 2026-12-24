@@ -362,7 +362,8 @@ describe('RF-APP-NAV-010 Ordem configurável', () => {
     await renderShell('/settings/navigation');
     fireEvent.click(await screen.findByRole('button', { name: 'Mover Assistente para cima' }));
     fireEvent.click(screen.getByRole('button', { name: 'Salvar' }));
-    expect(await screen.findByText('Ordem da navegação salva')).toBeTruthy();
+    const saved = await screen.findByText('Ordem da navegação salva');
+    expect(saved.closest('.mfp-snackbar-host')?.getAttribute('data-message')).toBe('navigation-order');
   });
 
   it('[RF-APP-NAV-010] C07 restaurar a ordem padrão, com confirmação', async () => {

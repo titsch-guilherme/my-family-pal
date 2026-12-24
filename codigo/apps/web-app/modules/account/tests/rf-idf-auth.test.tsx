@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import { assertFeatureModule } from '@mfp/web-navigation/react';
 import { cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
+import { HttpError } from '@mfp/web-networking';
 import { afterEach, describe, expect, it } from 'vitest';
 import { createFakeAccountState } from '../src/adapters/outbound/fake-account-gateway.ts';
 import { createAccountUseCases } from '../src/application/account-use-cases.ts';
@@ -32,6 +33,30 @@ describe('RF-IDF-AUTH-005 Destino após o login', () => {
 
   it('[RF-IDF-AUTH-005] C01 conta com família vai para o início', async () => {
     await renderAccount('/account/start', withFamily());
+    expect(await where()).toBe('/home');
+  });
+
+  // E2E journey 01 against dev (DIV-1182): the gateway answered 429 to a read, for the traffic of other journeys.
+  const refusedOnce = (status: number) => {
+    const { account } = withFamily();
+    let reads = 0;
+    return async () => {
+      reads += 1;
+      if (reads === 1) throw new HttpError({ kind: 'http', status, correlationId: 'test' });
+      return account;
+    };
+  };
+
+  it('[RF-IDF-AUTH-005] C01 leitura recusada por excesso de pedidos (429): tenta de novo sozinha e segue para o início', async () => {
+    await renderAccount('/account/start', withFamily(), { getMyContext: refusedOnce(429) });
+    expect(await screen.findByTestId('where', undefined, { timeout: 3000 })).toBeTruthy();
+    expect(await where()).toBe('/home');
+  });
+
+  it('[RF-IDF-AUTH-005] C01 qualquer outra falha da leitura aparece na hora, com "Tentar de novo"', async () => {
+    await renderAccount('/account/start', withFamily(), { getMyContext: refusedOnce(503) });
+    expect(await screen.findByText('Não foi possível abrir sua conta')).toBeTruthy();
+    fireEvent.click(await screen.findByRole('button', { name: 'Tentar de novo' }));
     expect(await where()).toBe('/home');
   });
 });

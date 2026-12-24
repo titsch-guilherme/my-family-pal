@@ -1,4 +1,5 @@
 import Foundation
+import MFPNavigation
 
 /// Números, durações e frases curtas de Treinos, montados com o catálogo de textos (`T`).
 enum Fmt {
@@ -8,15 +9,37 @@ enum Fmt {
     nonisolated(unsafe) static var timeZone: TimeZone = .current
     static var calendar: Calendar { var c = Calendar(identifier: .gregorian); c.timeZone = timeZone; c.locale = locale; return c }
 
-    /// "14", "19,5" (sem zeros à direita).
+    /// "14", "19,5", "23,75" (sem zeros à direita; carga com duas casas, RN-SAU-EXECUCAO-004).
     static func number(_ v: Double) -> String {
-        v.formatted(.number.precision(.fractionLength(0...1)).locale(locale))
+        v.formatted(.number.precision(.fractionLength(0...2)).locale(locale))
     }
 
     /// "6.418" (milhar do idioma).
     static func integer(_ v: Double) -> String { Int(v.rounded()).formatted(.number.locale(locale)) }
 
-    static func kg(_ v: Double) -> String { "\(number(v)) \(T.healthUnitKg)" }
+    /// "14 kg", or "30,9 lb" for whoever uses lb: a load kept in kg, in the unit of whoever uses the app, also on another
+    /// member's workout (RN-SAU-EXECUCAO-016).
+    static func kg(_ v: Double) -> String { "\(number(shownLoad(v))) \(loadUnit)" }
+
+    /// "kg" or "lb". A view that reads it redraws when the units change.
+    static var loadUnit: String { inPounds ? T.healthUnitLb : T.healthUnitKg }
+
+    static var inPounds: Bool { UnitsInUse.shared.units.trainingLoad == .lb }
+
+    /// A load kept in kg, as the screen shows it: 61,23 kg → 135 (lb), DEC-647.
+    static func shownLoad(_ kg: Double) -> Double { inPounds ? UnitConversion.shown(kg, .lb) : (kg * 100).rounded() / 100 }
+
+    /// A load typed on the screen, as kept in kg with two decimals: 135 (lb) → 61,23.
+    static func storedLoad(_ typed: Double) -> Double { inPounds ? UnitConversion.toSi(typed, .lb) : (typed * 100).rounded() / 100 }
+
+    /// The number of a load in the unit in use, without the unit ("14", "30,9").
+    static func load(_ kg: Double) -> String { number(shownLoad(kg)) }
+
+    /// The same number for a field the person edits: without the thousands separator, which would be read back as a
+    /// decimal point ("1,000" lb is not 1).
+    static func loadField(_ kg: Double) -> String {
+        shownLoad(kg).formatted(.number.precision(.fractionLength(0...2)).grouping(.never).locale(locale))
+    }
 
     /// "1:30", "0:58"; com `pad`, "00:58".
     static func clock(_ seconds: Int, pad: Bool = false) -> String {
@@ -69,7 +92,7 @@ enum Fmt {
     static func setsInline(_ sets: [LoggedSet]) -> String {
         sets.map { s in
             if let d = s.durationSeconds { return clock(d) }
-            if let l = s.loadKg { return T.healthSetWeightReps(number(l), s.reps.map(String.init) ?? "–") }
+            if let l = s.loadKg { return T.healthSetWeightReps(load(l), s.reps.map(String.init) ?? "–") }
             return s.reps.map(String.init) ?? "–"
         }.joined(separator: " · ")
     }
@@ -142,7 +165,7 @@ enum Fmt {
         let reps = Set(values).count == 1 ? values[0] : values.joined(separator: ", ")
         let loads = sets.compactMap(\.loadKg)
         guard let lo = loads.min(), let hi = loads.max() else { return T.workoutsTargetShort("\(sets.count)", reps) }
-        let weight = lo == hi ? kg(lo) : T.workoutsWeightRange(Int(lo), Int(hi), T.healthUnitKg)
+        let weight = lo == hi ? kg(lo) : T.workoutsWeightRange(Int(shownLoad(lo).rounded()), Int(shownLoad(hi).rounded()), loadUnit)
         return T.workoutsTargetShortWeight("\(sets.count)", reps, weight)
     }
 }

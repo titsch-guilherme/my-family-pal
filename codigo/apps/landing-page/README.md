@@ -31,7 +31,7 @@ Modo da landing (`src/app/settings.ts`, flags do `config.json`): `landing.mode` 
 
 ## Pré-renderização: por que um script próprio
 
-Em vez de React Router em modo framework (`prerender`) ou plugin SSG, o build roda o bundle SSR do Vite e `scripts/prerender.ts` chama `renderToString` (`react-dom/server`) com `StaticRouter` para cada entrada de `src/app/pages.tsx`. Motivos: são poucas rotas estáticas; não há loaders nem segunda camada de roteamento; o resultado é verificável em teste (`tests/prerender.test.tsx`, `tests/hydration.test.tsx`) e o JS inicial fica em ~89 KB gzip (meta RNF-LANDING-DESEMP-002: 100 KB). O navegador **hidrata** (`hydrateRoot`) o HTML pronto; em dev, sem HTML, renderiza do zero.
+Em vez de React Router em modo framework (`prerender`) ou plugin SSG, o build roda o bundle SSR do Vite e `scripts/prerender.ts` chama `renderToString` (`react-dom/server`) com `StaticRouter` para cada entrada de `src/app/pages.tsx`. Motivos: são poucas rotas estáticas; não há loaders nem segunda camada de roteamento; o resultado é verificável em teste (`tests/prerender.test.tsx`, `tests/hydration.test.tsx`) e o JS inicial fica em ~89 KB gzip (meta RNF-LANDING-DESEMP-002: 100 KB). O navegador **hidrata** (`hydrateRoot`) o HTML pronto; em dev, sem HTML, renderiza do zero. O aviso de cookies também sai no HTML, porque no celular ele empurra a página: `public/consent-early.js`, no `<head>`, só diz ao CSS se já existe uma escolha, e assim quem já escolheu não vê o aviso piscar e a primeira visita não desloca o conteúdo (DEC-1040, RNF-LANDING-DESEMP-001).
 
 Saída em `dist/`: um `index.html` por página e idioma (`features/`, `pt-br/features/`...), `invite/index.html`, `404.html`, `pt-br/404.html`, `sitemap.xml` (com `xhtml:link` por idioma), `robots.txt`, `assets/` (com hash), `config.json` (só local, ver abaixo). `<html lang>`, `<title>`, descrição, canonical no apex, `hreflang` (en-US, pt-BR, `x-default`), Open Graph com `og:locale` e JSON-LD (`SoftwareApplication`, só nas homes) por página vêm de `scripts/seo.ts`. A CDN deve servir `pt-br/404.html` para endereços inexistentes sob `/pt-br/` e reescrever `/waitlist/confirm` (sem barra) para o `index.html` da pasta. `SITE_ORIGIN` (opcional) muda a origem usada em canonical/sitemap.
 
@@ -61,7 +61,7 @@ Pacotes usados: `@mfp/ui` (tema, componentes e peças do site público), `@mfp/w
 ## `/invite/:token` (ADR-0023)
 
 1. O shell é pré-renderizado em `/invite/index.html` (estado "Verificando o convite…", igual para qualquer token; a CDN reescreve `/invite/<token>` para ele).
-2. Após a hidratação a página lê o token, valida o **formato** (`parseInviteToken`) e chama `GET /api/family/v1/queries/GetInvitePreview?inviteToken=…` (`QRY-GetInvitePreview`, pública, sem `Authorization`).
+2. Após a hidratação a página lê o token, valida o **formato** (`parseInviteToken`: 22 a 128 caracteres `[A-Za-z0-9_-]`, o mínimo de 128 bits do `RNF-SEG-014`, PQ-191) e chama `GET /api/family/v1/queries/GetInvitePreview?inviteToken=…` (`QRY-GetInvitePreview`, pública, sem `Authorization`).
 3. `valid`: mostra família e quem convidou e oferece Android (Play Store com `referrer=invite_token%3D…`, Play Install Referrer), iOS (App Store), "Já instalei, abrir convite no app" (link canônico) e "Aceitar pela web" (`/app/invite/<token>`). `unavailable` (mesma resposta para expirado/usado/cancelado/inexistente) e `error` têm mensagens próprias.
 4. O token nunca vai para telemetria: `pageView` usa `toRouteTemplate` (`/invite/:token`) e o evento `invite.preview` leva só o estado. Sem scripts de terceiros; `<meta name="referrer" content="no-referrer">` no HTML (e o cabeçalho `Referrer-Policy: no-referrer` deve ser aplicado pela CDN, ver runbook).
 
@@ -75,7 +75,7 @@ Pacotes usados: `@mfp/ui` (tema, componentes e peças do site público), `@mfp/w
 
 ## Perguntas em aberto
 
-1. Formato real do token de convite (aqui: 16 a 128 caracteres `[A-Za-z0-9_-]`) e se `GetInvitePreview` recebe o token por query string (usado aqui, via `@mfp/web-networking`) ou por outro formato; token em URL pode aparecer em logs de acesso.
+1. Se `GetInvitePreview` recebe o token por query string (usado aqui, via `@mfp/web-networking`) ou por outro formato; token em URL pode aparecer em logs de acesso.
 2. Ids reais da Play Store e da App Store (`src/modules/invite-fallback/adapters/inbound/ui/store-links.ts` tem placeholders).
 3. A arquitetura (ADR-0023/doc de componente) dizia que a página de convite "não chama a API"; o pedido da iteração 06 manda carregar a prévia no cliente via `QRY-GetInvitePreview`. Implementado assim; o doc de arquitetura foi alinhado.
 4. Textos jurídicos de privacidade e termos são provisórios (marcados na página com o aviso "Texto provisório"); o texto do aviso de cookies espera aprovação (PQ-051).

@@ -15,13 +15,15 @@ public struct MfpParagraph: UIViewRepresentable {
     let lineHeight: CGFloat
     let color: Color
     let alignment: NSTextAlignment
+    /// `.ex-name a`: sublinhado fino em `border-strong`, como um link (o nome do exercício abre o detalhe).
+    let underline: Bool
 
     /// - Parameters:
     ///   - lineHeight: `line-height` do CSS, em múltiplos do tamanho (1.25, 1.5…).
     public init(_ text: String, _ family: Family = .sans(.regular), size: CGFloat, style: Font.TextStyle = .body,
-                lineHeight: CGFloat, color: Color = MfpColor.textPrimary, alignment: TextAlignment = .leading) {
+                lineHeight: CGFloat, color: Color = MfpColor.textPrimary, alignment: TextAlignment = .leading, underline: Bool = false) {
         self.text = text; self.family = family; self.size = size; self.style = style; self.lineHeight = lineHeight
-        self.color = color
+        self.color = color; self.underline = underline
         self.alignment = switch alignment { case .center: .center; case .trailing: .right; default: .left }
     }
 
@@ -68,10 +70,11 @@ public struct MfpParagraph: UIViewRepresentable {
     }
 
     public func updateUIView(_ label: Label, context: Context) {
-        label.attributedText = attributed(color: UIColor(cgColor: color.resolve(in: context.environment).cgColor))
+        label.attributedText = attributed(color: UIColor(cgColor: color.resolve(in: context.environment).cgColor),
+                                          underline: UIColor(cgColor: MfpColor.borderStrong.resolve(in: context.environment).cgColor))
     }
 
-    private func attributed(color resolved: UIColor) -> NSAttributedString {
+    private func attributed(color resolved: UIColor, underline lineColor: UIColor? = nil) -> NSAttributedString {
         let font = self.font
         // Altura de linha fracionária, como o navegador (30 × 1,15 = 34,5, sem arredondar).
         let line = font.pointSize * lineHeight
@@ -83,10 +86,15 @@ public struct MfpParagraph: UIViewRepresentable {
         paragraph.maximumLineHeight = line
         // Com a altura fixa, o UIKit põe a sobra toda em cima do texto; o deslocamento da linha de base devolve metade
         // para baixo, como a meia entrelinha do CSS.
-        return NSAttributedString(string: text, attributes: [
+        var attributes: [NSAttributedString.Key: Any] = [
             .font: font, .foregroundColor: resolved, .paragraphStyle: paragraph,
             .baselineOffset: (line - font.lineHeight) / 2,
-        ])
+        ]
+        if underline, let underlineColor = lineColor {
+            attributes[.underlineStyle] = NSUnderlineStyle.single.rawValue
+            attributes[.underlineColor] = underlineColor
+        }
+        return NSAttributedString(string: text, attributes: attributes)
     }
 
     public func sizeThatFits(_ proposal: ProposedViewSize, uiView: Label, context: Context) -> CGSize? {
@@ -112,9 +120,10 @@ public struct MfpParagraph: View {
     let extra: CGFloat
     let color: Color
     let alignment: TextAlignment
+    let underline: Bool
     public init(_ text: String, _ family: Family = .sans(.regular), size: CGFloat, style: Font.TextStyle = .body,
-                lineHeight: CGFloat, color: Color = MfpColor.textPrimary, alignment: TextAlignment = .leading) {
-        self.text = text; self.color = color; self.alignment = alignment
+                lineHeight: CGFloat, color: Color = MfpColor.textPrimary, alignment: TextAlignment = .leading, underline: Bool = false) {
+        self.text = text; self.color = color; self.alignment = alignment; self.underline = underline
         switch family {
         case .serif: font = MfpFont.serif(size, style); extra = size * (lineHeight - MfpFont.serifNaturalLineHeight)
         case .sans(let w): font = MfpFont.sans(size, style, w); extra = size * (lineHeight - MfpFont.sansNaturalLineHeight)
@@ -122,6 +131,7 @@ public struct MfpParagraph: View {
     }
     public var body: some View {
         Text(text).font(font).foregroundStyle(color).multilineTextAlignment(alignment)
+            .underline(underline, color: MfpColor.borderStrong)
             .lineSpacing(max(0, extra)).padding(.vertical, extra / 2)
     }
 }

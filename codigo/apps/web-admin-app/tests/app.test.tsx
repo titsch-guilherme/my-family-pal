@@ -10,7 +10,11 @@ import { AdminRoutes } from '../src/app/App.tsx';
 import { ADMIN_MODULES, adminNavEntries } from '../src/app/admin-modules.ts';
 import { safeReturnTo } from '../src/app/auth-pages.tsx';
 
-afterEach(cleanup);
+document.documentElement.lang = 'pt-BR';
+afterEach(() => {
+  cleanup();
+  localStorage.clear();
+});
 
 async function renderApp(path: string, options: { anonymous?: boolean } = {}) {
   const config = parseRuntimeConfig({ environment: 'local', auth: { mode: 'dev' }, flags: { 'dev.fakeAdapters': true } });
@@ -27,16 +31,16 @@ async function renderApp(path: string, options: { anonymous?: boolean } = {}) {
 }
 
 describe('app composition', () => {
-  it('registers the three modules with a sorted menu', () => {
-    expect(ADMIN_MODULES.map((m) => m.module.id)).toEqual(['users-families', 'catalog', 'assistant-monitoring']);
-    expect(adminNavEntries().map((e) => e.to)).toEqual(['/families', '/catalog', '/assistant-monitoring']);
+  it('registers the modules with a sorted menu', () => {
+    expect(ADMIN_MODULES.map((m) => m.module.id)).toEqual(['users-families', 'catalog', 'assistant-monitoring', 'operator-access']);
+    expect(adminNavEntries(ADMIN_MODULES, { roles: ['platform-admin'] }).map((e) => e.to)).toEqual(['/families', '/catalog', '/assistant-monitoring', '/operators']);
   });
 
   it('root redirects to users and families, with side navigation', async () => {
     await renderApp('/');
     expect(await screen.findByRole('heading', { name: 'Usuários e famílias' })).toBeTruthy();
     const nav = screen.getByRole('navigation', { name: 'Navegação do backoffice' });
-    expect(nav.textContent).toContain('Catálogo base');
+    expect(nav.textContent).toBe('My Family PalBackoffice · localBuscaCatálogoUso do assistenteOperadoresRRafaAdministrador da plataformaSair');
   });
 
   it('mounts the placeholder modules', async () => {
@@ -49,7 +53,7 @@ describe('app composition', () => {
 
   it('an anonymous visitor goes to login', async () => {
     await renderApp('/catalog', { anonymous: true });
-    expect(await screen.findByText('Backoffice My Family Pal')).toBeTruthy();
+    expect(await screen.findByRole('button', { name: 'Entrar com passkey' })).toBeTruthy();
   });
 
   it('an unknown route shows the not found page', async () => {

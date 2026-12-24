@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://my-family-pal.com/contracts/family/commands/UpdateMyPreferences.v1.json",
   "title": "UpdateMyPreferences",
-  "description": "Grava preferências do próprio usuário: ordem da navegação, atalhos do Início, primeiros passos, avisos dispensados, idioma e unidades. Só os campos que mudaram; vale a mais recente por campo (ADR-0070, ADR-0082).",
+  "description": "Grava preferências do próprio usuário: ordem da navegação, atalhos do Início, primeiros passos, avisos dispensados, idioma, unidades e recorde da sequência. Só os campos que mudaram; vale a mais recente por campo (ADR-0070, ADR-0082) e, no recorde, o maior valor (INI-P-21).",
   "x-contract": {
     "id": "CMD-UpdateMyPreferences",
     "service": "family",
@@ -16,6 +16,7 @@
       "RF-INI-RESUMO-002",
       "RF-INI-ATALHO-002",
       "RF-INI-ATALHO-003",
+      "RF-INI-PAINEL-008",
       "RF-APP-NAV-010",
       "RF-IDF-MEMBRO-011",
       "RF-IDF-MEMBRO-012"
@@ -211,6 +212,28 @@
           "type": "string",
           "format": "date-time",
           "description": "Momento da mudança no aparelho (ISO 8601 UTC). Vale a mais recente, por campo (ADR-0042, ADR-0070)."
+        }
+      },
+      "required": [
+        "value",
+        "updatedAt"
+      ]
+    },
+    "homeBestStreak": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Recorde da sequência do Início, em dias (RF-INI-PAINEL-008, RN-INI-PAINEL-009). Vale o maior valor, não o mais recente: um valor igual ou menor que o guardado não muda nada (INI-P-21).",
+      "properties": {
+        "value": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 36500,
+          "description": "Maior número de dias completos seguidos."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Momento em que o aparelho viu o recorde (ISO 8601 UTC). Não decide qual valor fica."
         }
       },
       "required": [

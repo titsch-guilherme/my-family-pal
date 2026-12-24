@@ -26,11 +26,11 @@ Prévia simples: [`preview.html`](preview.html), usando só classes existentes (
 
 ## Anatomia
 
-Banner fixo na base da tela (`compact`: largura total; `medium`+: cartão de até `size-form-max`, alinhado à base), sem cobrir o conteúdo principal por muito tempo e sem trancar a página (não é modal; o foco não fica preso).
+O aviso não tranca a página (não é modal; o foco não fica preso) e **não cobre a chamada principal** dela. Na landing (`DEC-1040`): abaixo de 840 px ele abre o fluxo da página, acima do cabeçalho, e empurra o conteúdo para baixo; a partir de 840 px é um cartão fixo no canto inferior direito, com até `size-form-max` e no máximo 38% da largura da janela. O painel de preferências, aberto pelo rodapé, continua fixo na base. No `web-app` e no `web-admin-app`, o aviso segue fixo na base (`compact`: largura total; `medium`+: cartão de até `size-form-max`).
 
 1. Título: "Cookies e análise de uso" / "Cookies and usage analytics".
 2. Texto (proposta, **a confirmar**): "Usamos o Google Analytics para entender como o site é usado e melhorá-lo. Só ativamos se você aceitar. Saiba mais na Política de privacidade." / "We use Google Analytics to understand how the site is used and improve it. We only turn it on if you accept. Learn more in the Privacy Policy."
-3. Ações: `mfp-button--primary` Aceitar, `mfp-button--outline` Recusar, `mfp-button--text` Preferências (ordem de leitura: Recusar, Preferências, Aceitar, ou a ordem do idioma; mesma largura mínima).
+3. Ações: `mfp-button--secondary` Aceitar e `mfp-button--secondary` Recusar (mesmo peso, RF-LND-COOKIES-002), `mfp-button--text` Preferências (ordem de leitura: Recusar, Preferências, Aceitar, ou a ordem do idioma; mesma largura mínima).
 
 ## Acessibilidade
 
@@ -40,7 +40,7 @@ Banner fixo na base da tela (`compact`: largura total; `medium`+: cartão de at�
 
 ## Tema escuro e telas grandes
 
-Usa os papéis semânticos do `Banner` (`bg-surface-raised` + borda no escuro). Em `expanded`+ fica como cartão no canto inferior, sem atravessar painéis de lista-detalhe.
+Usa os papéis semânticos do `Banner` (`bg-surface-raised` + borda no escuro). Em `expanded`+ fica como cartão no canto inferior (na landing, o direito), sem atravessar painéis de lista-detalhe.
 
 ## Mapeamento
 

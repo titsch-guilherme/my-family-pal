@@ -8,6 +8,7 @@ import { useEffect, useRef, useState, type ButtonHTMLAttributes, type CSSPropert
 const cx = (...parts: ReadonlyArray<string | false | null | undefined>) => parts.filter(Boolean).join(' ');
 
 const CHECK = 'M5 12.5l4.5 4.5L19 7';
+const CROSS = 'M7 7l10 10M17 7 7 17';
 const STAR = 'M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z';
 const PLUS = 'M12 5v14M5 12h14';
 const MINUS = 'M5 12h14';
@@ -34,9 +35,25 @@ export interface ChipProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>,
   /** Optional leading icon (`mfp-chip__icon`). */
   readonly icon?: ReactNode;
   readonly suggestion?: boolean;
+  /**
+   * A choice already made, shown outside the panel it was made in: the whole chip is a button that takes it away, so the
+   * caller names that in `aria-label` ("Tirar o filtro Costas"). `mode` and `selected` do not apply.
+   */
+  readonly removable?: boolean;
+  readonly onRemove?: () => void;
 }
 
-export function Chip({ mode = 'filter', selected = false, icon, suggestion, className, children, type, ...rest }: ChipProps) {
+export function Chip({ mode = 'filter', selected = false, icon, suggestion, removable, onRemove, className, children, type, ...rest }: ChipProps) {
+  if (removable) {
+    return (
+      <button type={type ?? 'button'} className={cx('mfp-chip', 'mfp-chip--removable', className)} onClick={onRemove} {...rest}>
+        {children}
+        <span className="mfp-chip__remove" aria-hidden="true">
+          <Glyph d={CROSS} width={2.5} />
+        </span>
+      </button>
+    );
+  }
   const state = mode === 'filter' ? { 'aria-pressed': selected } : mode === 'radio' ? { role: 'radio', 'aria-checked': selected } : {};
   return (
     <button type={type ?? 'button'} className={cx('mfp-chip', suggestion && 'mfp-chip--suggestion', className)} {...state} {...rest}>

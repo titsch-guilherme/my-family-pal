@@ -158,7 +158,7 @@ Ferramentas em [`_ferramentas/`](_ferramentas/), só com biblioteca padrão, par
 
 | Ferramenta | O que confere | Skill |
 |---|---|---|
-| `verificar_ambiente.sh [android\|ios\|web\|servicos\|docs]` | A sessão está no clone principal e numa worktree de `.claude/worktrees/`; toolchain da área; hook ligado; lista de worktrees | `/iniciar-trabalho` |
+| `verificar_ambiente.sh [android\|ios\|web\|servicos\|docs]` | No Mac, a sessão está no clone principal e numa worktree de `.claude/worktrees/`; na nuvem, avisa se a área é de Mac (`DEC-792`); toolchain da área; hook ligado; lista de worktrees | `/iniciar-trabalho` |
 | `verificar_merge.py todos --base <ref>` | Base contida, sem marcadores de conflito, nenhuma aprovação da base perdida nos `estado.json`; lista os arquivos gerados a regerar | `/merge-seguro` |
 | `.githooks/pre-commit` | Recusa commit com marcador de conflito. Ligue uma vez por clone: `git config core.hooksPath .githooks` | `/merge-seguro` |
 

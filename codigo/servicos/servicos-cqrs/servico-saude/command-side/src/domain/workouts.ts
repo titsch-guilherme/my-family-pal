@@ -2,6 +2,8 @@ import { DomainError, ForbiddenError, NotFoundError } from '@mfp/service-kit/err
 import { assertAccess, type Access } from './access.ts';
 import { requireExercise, type ExerciseInfo } from './exercises.ts';
 import {
+  DEFAULT_DURATION_SECONDS,
+  DEFAULT_REPS,
   DEFAULT_REST_SECONDS,
   WEEKDAYS,
   type DirectoryMember,
@@ -33,15 +35,17 @@ export interface WorkoutExerciseInput {
   readonly note?: string;
 }
 
+const isTimed = (info: ExerciseInfo): boolean => info.logType === 'duration' || info.logType === 'distance_duration';
+
 /** The target of a set follows the exercise's log type (RN-SAU-TREINO-003, RN-SAU-EXERCICIO-002). */
 const targetSet = (info: ExerciseInfo, set: TargetSet, pointer: string): TargetSet => {
-  const byDuration = info.logType === 'duration' || info.logType === 'distance_duration';
+  const byDuration = isTimed(info);
   if (byDuration ? set.durationSeconds === undefined : set.reps === undefined) {
     throw invalid('set-target-required', 'Informe repetições ou duração.', pointer);
   }
   return {
     ...(byDuration ? { durationSeconds: set.durationSeconds as number } : { reps: set.reps as number }),
-    ...(set.loadKg !== undefined && info.logType !== 'duration' && info.logType !== 'distance_duration' ? { loadKg: set.loadKg } : {}),
+    ...(set.loadKg !== undefined && !byDuration ? { loadKg: set.loadKg } : {}),
   };
 };
 
@@ -73,15 +77,35 @@ export const normalizeSupersets = <E extends { readonly supersetGroup: number | 
   return exercises.map((e) => (e.supersetGroup === null ? e : { ...e, supersetGroup: renumber.get(e.supersetGroup) ?? null }));
 };
 
-/** Validates the exercises of a workout against the library (RN-SAU-TREINO-003, -004, -013, -015). */
-export const workoutExercises = (work: Work, input: ReadonlyArray<WorkoutExerciseInput>): WorkoutExercise[] => {
+/**
+ * An exercise saved in the workout may have changed its log type since (a review of the catalog, or the family editing
+ * its own exercise). The app sends back the targets it read, of the old type; they become the default target of the new
+ * one (DEC-645), so the rest of the workout can still be saved. An exercise that was not in the workout, or whose saved
+ * targets already follow the log type, gets no such help.
+ */
+const retarget = (info: ExerciseInfo, sets: ReadonlyArray<TargetSet>, saved: ReadonlyArray<WorkoutExercise>): ReadonlyArray<TargetSet> => {
+  const follows = (set: TargetSet) => (isTimed(info) ? set.durationSeconds : set.reps) !== undefined;
+  const outdated = saved.some((e) => e.exerciseId === info.exerciseId && !e.sets.every(follows));
+  if (!outdated) return sets;
+  return sets.map((set) => (follows(set) ? set : isTimed(info) ? { durationSeconds: DEFAULT_DURATION_SECONDS } : { reps: DEFAULT_REPS }));
+};
+
+/**
+ * Validates the exercises of a workout against the library (RN-SAU-TREINO-003, -004, -013, -015). `saved` are the ones
+ * the workout has today.
+ */
+export const workoutExercises = (
+  work: Work,
+  input: ReadonlyArray<WorkoutExerciseInput>,
+  saved: ReadonlyArray<WorkoutExercise> = [],
+): WorkoutExercise[] => {
   if (input.length === 0) throw invalid('workout-without-exercises', 'Adicione ao menos um exercício.', '/exercises');
   const exercises = input.map((e, i): WorkoutExercise => {
     const info = requireExercise(work, e.exerciseId, `/exercises/${i}/exerciseId`);
     if (e.sets.length === 0) throw invalid('set-target-required', 'Informe repetições ou duração.', `/exercises/${i}/sets`);
     return {
       exerciseId: e.exerciseId,
-      sets: e.sets.map((s, j) => targetSet(info, s, `/exercises/${i}/sets/${j}`)),
+      sets: retarget(info, e.sets, saved).map((s, j) => targetSet(info, s, `/exercises/${i}/sets/${j}`)),
       restSeconds: e.restSeconds ?? DEFAULT_REST_SECONDS,
       supersetGroup: e.supersetGroup ?? null,
       ...(e.note ? { note: e.note } : {}),
@@ -96,13 +120,48 @@ export interface WorkoutInput {
   readonly exercises: ReadonlyArray<WorkoutExerciseInput>;
 }
 
-/** CMD-CreateWorkout (RF-SAU-TREINO-003, -008, -009): for a member the actor may manage; author recorded. */
+/** Where a new workout goes in the active plan (RN-SAU-TREINO-017): the end of the cycle or a day of the week. */
+export type PlanPlacement = { readonly cycle: 'end' } | { readonly weekday: PlanDay['weekday'] };
+
+/** The longest cycle a plan may have (RN-SAU-TREINO-010). */
+const MAX_CYCLE = 28;
+
+/**
+ * The new workout takes its place in the member's active plan (RN-SAU-TREINO-017). A weekday that already has a workout
+ * changes to the new one, keeping its time, and the previous workout becomes free. Without an active plan (it may have
+ * been archived meanwhile) the workout is free.
+ */
+const placeInPlan = (work: Work, workout: Workout, placement: PlanPlacement): void => {
+  const plan = work.all('PLAN', workout.memberId).find((p) => p.active);
+  if (!plan) return;
+  let next: Plan;
+  if ('cycle' in placement) {
+    if (plan.model !== 'cycle') throw invalid('plan-placement-invalid', 'O plano semanal pede o dia da semana do treino.', '/placement');
+    const cycle = plan.cycle ?? [];
+    if (cycle.length >= MAX_CYCLE) throw invalid('plan-cycle-full', `O plano de treino vai até ${MAX_CYCLE} dias.`, '/placement');
+    next = { ...plan, cycle: [...cycle, { workoutId: workout.id }], updatedAt: work.now };
+  } else {
+    if (plan.model !== 'weekly') throw invalid('plan-placement-invalid', 'No plano por estrutura o treino entra no fim do ciclo.', '/placement');
+    next = {
+      ...plan,
+      days: (plan.days ?? []).map((d) => (d.weekday === placement.weekday ? { ...d, workoutId: workout.id } : d)),
+      updatedAt: work.now,
+    };
+  }
+  work.put(next);
+  work.emit('WorkoutPlanSet', { planId: plan.id, memberId: plan.memberId, model: plan.model, deactivatedPlanId: null }, plan.memberId, plan.id);
+};
+
+/**
+ * CMD-CreateWorkout (RF-SAU-TREINO-003, -008, -009): for a member the actor may manage; author recorded. With a
+ * `placement` it also enters the active plan, in the same transaction (RN-SAU-TREINO-017); without one it is free.
+ */
 export const createWorkout = (
   work: Work,
   directory: FamilyDirectory,
   actor: DirectoryMember,
   memberId: string,
-  input: WorkoutInput,
+  input: WorkoutInput & { readonly placement?: PlanPlacement },
 ): Workout => {
   assertAccess(directory, actor, memberId);
   const workout: Workout = {
@@ -128,6 +187,7 @@ export const createWorkout = (
     memberId,
     workout.id,
   );
+  if (input.placement) placeInPlan(work, workout, input.placement);
   return workout;
 };
 
@@ -158,7 +218,7 @@ export const updateWorkout = (
     ...current,
     name: workoutName(input.name),
     estimatedMinutes: input.estimatedMinutes ?? null,
-    exercises: workoutExercises(work, input.exercises),
+    exercises: workoutExercises(work, input.exercises, current.exercises),
     updatedBy: actor.memberId,
     updatedAt: work.now,
   };

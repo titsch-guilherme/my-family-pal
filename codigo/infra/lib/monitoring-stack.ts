@@ -2,7 +2,7 @@
 // (alertas-e-slos §2 and §3). Separate from `mfp-<env>-observability` because it needs the HTTP API id, and the API
 // stack depends on the service stacks (their integrations), which depend on the observability topic. The id is read
 // from SSM at deploy time (`/mfp/<env>/api/id`), so no cross-stack export ties this stack to the API's lifecycle.
-// The "Assistente" dashboard comes with the api-agente; "Custos" with the billing widgets (PQ-038).
+// The "Assistente" dashboard is in `svc-agente` (lib/services/assistant-dashboard.ts); "Custos" with the billing widgets (PQ-038).
 import { Duration, Stack, type StackProps } from 'aws-cdk-lib';
 import * as cloudwatch from 'aws-cdk-lib/aws-cloudwatch';
 import * as ssm from 'aws-cdk-lib/aws-ssm';

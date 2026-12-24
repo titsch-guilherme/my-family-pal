@@ -48,6 +48,21 @@ describe('Chip', () => {
     expect(screen.getByRole('button', { name: 'Histórico' }).hasAttribute('aria-pressed')).toBe(false);
     expect(screen.getByRole('radiogroup', { name: 'Tipo' })).toBeTruthy();
   });
+
+  it('removível: o chip inteiro é um botão que tira a escolha, sem aria-pressed, com o × decorativo', () => {
+    const onRemove = vi.fn();
+    render(
+      <Chip removable aria-label="Tirar o filtro Costas" onRemove={onRemove}>
+        Costas
+      </Chip>,
+    );
+    const chip = screen.getByRole('button', { name: 'Tirar o filtro Costas' });
+    expect(chip.className).toContain('mfp-chip--removable');
+    expect(chip.hasAttribute('aria-pressed')).toBe(false);
+    expect(chip.querySelector('.mfp-chip__remove')?.getAttribute('aria-hidden')).toBe('true');
+    fireEvent.click(chip);
+    expect(onRemove).toHaveBeenCalledOnce();
+  });
 });
 
 describe('SegmentedControl', () => {

@@ -1,0 +1,1527 @@
+{
+  "modulo": "05-backoffice",
+  "rodada": "2026-12-24-r11",
+  "gerado_em": "2026-12-24T01:22:20",
+  "itens": {
+    "MOD:05-backoffice": {
+      "tipo": "MOD",
+      "id": "MOD-BKO",
+      "titulo": "05-backoffice",
+      "hash": "28abe7d4fd3d1c4c",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-22-r06"
+    },
+    "PQ:BKO-P-06": {
+      "tipo": "PQ",
+      "id": "BKO-P-06",
+      "titulo": "O backoffice executa pedidos de privacidade (exportar e excluir dados do titular)?",
+      "hash": "1ba341c93019eb3c",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:BKO-P-14": {
+      "tipo": "PQ",
+      "id": "BKO-P-14",
+      "titulo": "O operador vê dados de saúde (metas, restrições, diário, treinos, objetivos, progresso) e dados de dependentes?",
+      "hash": "ece38e4fd4398a07",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:BKO-P-15": {
+      "tipo": "PQ",
+      "id": "BKO-P-15",
+      "titulo": "Quando a equipe altera dados da família (cardápio, receitas, metas), a família fica sabendo?",
+      "hash": "fe844b768ec4cf98",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:BKO-P-16": {
+      "tipo": "PQ",
+      "id": "BKO-P-16",
+      "titulo": "\"SSO\" é login próprio no pool do backoffice ou federação com o Google Workspace?",
+      "hash": "a92859390965d6d4",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:BKO-P-17": {
+      "tipo": "PQ",
+      "id": "BKO-P-17",
+      "titulo": "A API aceita contas de serviço (máquina a máquina, sem pessoa)?",
+      "hash": "6797685c16649e72",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:BKO-P-18": {
+      "tipo": "PQ",
+      "id": "BKO-P-18",
+      "titulo": "Quais papéis existem na v1?",
+      "hash": "1c040fe794eae247",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:BKO-P-19": {
+      "tipo": "PQ",
+      "id": "BKO-P-19",
+      "titulo": "Monitoramento do assistente e dashboard de custos saem da v1?",
+      "hash": "9b7d08edc47992b2",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:BKO-P-20": {
+      "tipo": "PQ",
+      "id": "BKO-P-20",
+      "titulo": "Quais clientes MCP podem se conectar?",
+      "hash": "467bd899b4c864a4",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:BKO-P-21": {
+      "tipo": "PQ",
+      "id": "BKO-P-21",
+      "titulo": "Como funciona um lote: tamanho e aprovação?",
+      "hash": "77aca255c6543933",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:BKO-P-22": {
+      "tipo": "PQ",
+      "id": "BKO-P-22",
+      "titulo": "O que é \"um clique\" nas ações de família?",
+      "hash": "4cf0f94fabcc0535",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:BKO-P-23": {
+      "tipo": "PQ",
+      "id": "BKO-P-23",
+      "titulo": "O que o usuário bloqueado vê no app da família?",
+      "hash": "61e65f7ecd85f5b6",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:BKO-P-24": {
+      "tipo": "PQ",
+      "id": "BKO-P-24",
+      "titulo": "O painel de monitoramento do assistente com os 16 sinais (`SIN-IA-01` a `-16`) entra na v1?",
+      "hash": "c5da5765bd203337",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:BKO-P-25": {
+      "tipo": "PQ",
+      "id": "BKO-P-25",
+      "titulo": "Como o teto do assistente é configurado: unidade, faixa, quem altera e exceção por família?",
+      "hash": "89178789d6557369",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "RF:RF-BKO-ACESSO-001": {
+      "tipo": "RF",
+      "id": "RF-BKO-ACESSO-001",
+      "titulo": "Entrar com passkey",
+      "hash": "81f0d902de270db9",
+      "status_doc": "aprovado",
+      "resolvido": ""
+    },
+    "RF:RF-BKO-ACESSO-002": {
+      "tipo": "RF",
+      "id": "RF-BKO-ACESSO-002",
+      "titulo": "Primeiro acesso: cadastrar passkey e método de reserva",
+      "hash": "acc525e1fa853d2c",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-13-r01"
+    },
+    "RF:RF-BKO-ACESSO-003": {
+      "tipo": "RF",
+      "id": "RF-BKO-ACESSO-003",
+      "titulo": "Um login para o frontend, a API e o MCP",
+      "hash": "605d34abeed69383",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-13-r01"
+    },
+    "RF:RF-BKO-ACESSO-004": {
+      "tipo": "RF",
+      "id": "RF-BKO-ACESSO-004",
+      "titulo": "Reautenticar antes de ação irreversível",
+      "hash": "881e1c8b3f56d07c",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-13-r01"
+    },
+    "RF:RF-BKO-ACESSO-005": {
+      "tipo": "RF",
+      "id": "RF-BKO-ACESSO-005",
+      "titulo": "Sessão com prazo e saída",
+      "hash": "0f80f56c3103acf4",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-13-r01"
+    },
+    "RF:RF-BKO-ACESSO-006": {
+      "tipo": "RF",
+      "id": "RF-BKO-ACESSO-006",
+      "titulo": "Gerir operadores",
+      "hash": "2f088e8c49ea49e9",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-13-r01"
+    },
+    "RF:RF-BKO-ACESSO-007": {
+      "tipo": "RF",
+      "id": "RF-BKO-ACESSO-007",
+      "titulo": "Papel limita o que aparece e o que executa",
+      "hash": "2057be0c627a7431",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-13-r01"
+    },
+    "RF:RF-BKO-ACESSO-008": {
+      "tipo": "RF",
+      "id": "RF-BKO-ACESSO-008",
+      "titulo": "Recuperar o acesso quando perde a passkey",
+      "hash": "8906e5e0a2f3d646",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-13-r01"
+    },
+    "CAP:acesso-de-operadores": {
+      "tipo": "CAP",
+      "id": "CAP-BKO-ACESSO",
+      "titulo": "acesso-de-operadores",
+      "hash": "d18d4bd39faa2424",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-24-r10"
+    },
+    "RF:RF-BKO-MCPMEM-001": {
+      "tipo": "RF",
+      "id": "RF-BKO-MCPMEM-001",
+      "titulo": "Liberar o MCP para um membro",
+      "hash": "be8e9ded165474b2",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-22-r07"
+    },
+    "RF:RF-BKO-MCPMEM-002": {
+      "tipo": "RF",
+      "id": "RF-BKO-MCPMEM-002",
+      "titulo": "Retirar o MCP de um membro",
+      "hash": "92acec4f93c903a6",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-22-r07"
+    },
+    "RF:RF-BKO-MCPMEM-003": {
+      "tipo": "RF",
+      "id": "RF-BKO-MCPMEM-003",
+      "titulo": "Ver quem tem acesso ao MCP",
+      "hash": "1753531332810713",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-22-r07"
+    },
+    "CAP:acesso-mcp-de-membros": {
+      "tipo": "CAP",
+      "id": "CAP-BKO-MCPMEM",
+      "titulo": "acesso-mcp-de-membros",
+      "hash": "3667711587752a14",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-22-r06"
+    },
+    "RF:RF-BKO-ACAO-001": {
+      "tipo": "RF",
+      "id": "RF-BKO-ACAO-001",
+      "titulo": "Bloquear e desbloquear usuário",
+      "hash": "2a2fb34b3f4f2e78",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-13-r01"
+    },
+    "RF:RF-BKO-ACAO-002": {
+      "tipo": "RF",
+      "id": "RF-BKO-ACAO-002",
+      "titulo": "Bloquear e desbloquear família",
+      "hash": "ba95e40c8354c8fa",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-13-r01"
+    },
+    "RF:RF-BKO-ACAO-003": {
+      "tipo": "RF",
+      "id": "RF-BKO-ACAO-003",
+      "titulo": "Encerrar as sessões do usuário",
+      "hash": "5eb152c7916f08c4",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-13-r01"
+    },
+    "RF:RF-BKO-ACAO-004": {
+      "tipo": "RF",
+      "id": "RF-BKO-ACAO-004",
+      "titulo": "Cancelar convite pendente",
+      "hash": "63631d166e574876",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-13-r01"
+    },
+    "RF:RF-BKO-ACAO-005": {
+      "tipo": "RF",
+      "id": "RF-BKO-ACAO-005",
+      "titulo": "Promover adulto a administrador da família",
+      "hash": "9bed47f7dc9aa7b7",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-23-r09"
+    },
+    "RF:RF-BKO-ACAO-006": {
+      "tipo": "RF",
+      "id": "RF-BKO-ACAO-006",
+      "titulo": "Remover membro da família",
+      "hash": "da3346d365d64f66",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-13-r01"
+    },
+    "RF:RF-BKO-ACAO-007": {
+      "tipo": "RF",
+      "id": "RF-BKO-ACAO-007",
+      "titulo": "Exportar os dados de um usuário a pedido do titular",
+      "hash": "6c63f1b0270671cb",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-13-r01"
+    },
+    "RF:RF-BKO-ACAO-008": {
+      "tipo": "RF",
+      "id": "RF-BKO-ACAO-008",
+      "titulo": "Excluir a conta a pedido do titular",
+      "hash": "817c1f66fe768232",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-13-r01"
+    },
+    "RF:RF-BKO-ACAO-009": {
+      "tipo": "RF",
+      "id": "RF-BKO-ACAO-009",
+      "titulo": "Confirmação de um clique, resultado e desfazer",
+      "hash": "0c9652a2e5e6226c",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-13-r01"
+    },
+    "CAP:acoes-de-familia": {
+      "tipo": "CAP",
+      "id": "CAP-BKO-ACAO",
+      "titulo": "acoes-de-familia",
+      "hash": "b0bc4217d3552d46",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-14-r04"
+    },
+    "RF:RF-BKO-API-001": {
+      "tipo": "RF",
+      "id": "RF-BKO-API-001",
+      "titulo": "Acessar a API com o login do operador",
+      "hash": "ffba2f544276736f",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-13-r01"
+    },
+    "RF:RF-BKO-API-002": {
+      "tipo": "RF",
+      "id": "RF-BKO-API-002",
+      "titulo": "Consultar usuários, famílias e dados dos membros pela API",
+      "hash": "77a7fe25215a07cd",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-13-r01"
+    },
+    "RF:RF-BKO-API-003": {
+      "tipo": "RF",
+      "id": "RF-BKO-API-003",
+      "titulo": "Gerir o cardápio de uma família pela API",
+      "hash": "90158052c1ecb6ae",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-13-r01"
+    },
+    "RF:RF-BKO-API-004": {
+      "tipo": "RF",
+      "id": "RF-BKO-API-004",
+      "titulo": "Gerir as receitas de uma família pela API",
+      "hash": "3ee1164c7950d1dd",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-13-r01"
+    },
+    "RF:RF-BKO-API-005": {
+      "tipo": "RF",
+      "id": "RF-BKO-API-005",
+      "titulo": "Gerir alimentos, metas e restrições pela API",
+      "hash": "5bcbb9bc552dbb7b",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-13-r01"
+    },
+    "RF:RF-BKO-API-006": {
+      "tipo": "RF",
+      "id": "RF-BKO-API-006",
+      "titulo": "Executar as ações de família pela API",
+      "hash": "cad58237fcdeeaec",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-13-r01"
+    },
+    "RF:RF-BKO-API-007": {
+      "tipo": "RF",
+      "id": "RF-BKO-API-007",
+      "titulo": "Contrato publicado e versionado",
+      "hash": "88f754fb765820e7",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-13-r01"
+    },
+    "RF:RF-BKO-API-008": {
+      "tipo": "RF",
+      "id": "RF-BKO-API-008",
+      "titulo": "Erros, limites e repetição segura",
+      "hash": "525ddf24473e36d6",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-13-r01"
+    },
+    "RF:RF-BKO-API-009": {
+      "tipo": "RF",
+      "id": "RF-BKO-API-009",
+      "titulo": "Gerir treinos e objetivos de um membro pela API",
+      "hash": "f20f7b3f67c3ac2a",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-13-r01"
+    },
+    "CAP:api-de-gestao": {
+      "tipo": "CAP",
+      "id": "CAP-BKO-API",
+      "titulo": "api-de-gestao",
+      "hash": "fb561b38e1fe460f",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-13-r01"
+    },
+    "RF:RF-BKO-CATBASE-001": {
+      "tipo": "RF",
+      "id": "RF-BKO-CATBASE-001",
+      "titulo": "Consultar o catálogo base",
+      "hash": "ff00f281c394f69f",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-13-r01"
+    },
+    "RF:RF-BKO-CATBASE-002": {
+      "tipo": "RF",
+      "id": "RF-BKO-CATBASE-002",
+      "titulo": "Enviar um lote e ver a prévia",
+      "hash": "198cb25a1349020b",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-13-r01"
+    },
+    "RF:RF-BKO-CATBASE-003": {
+      "tipo": "RF",
+      "id": "RF-BKO-CATBASE-003",
+      "titulo": "Aplicar o lote e acompanhar o processamento",
+      "hash": "dc55e612a3e8ddbd",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-13-r01"
+    },
+    "RF:RF-BKO-CATBASE-004": {
+      "tipo": "RF",
+      "id": "RF-BKO-CATBASE-004",
+      "titulo": "Desativar, reativar e verificar itens em lote",
+      "hash": "2178dd3626d40080",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-13-r01"
+    },
+    "RF:RF-BKO-CATBASE-005": {
+      "tipo": "RF",
+      "id": "RF-BKO-CATBASE-005",
+      "titulo": "Corrigir um item pela tela",
+      "hash": "d4020f4568e2fd9a",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-13-r01"
+    },
+    "RF:RF-BKO-CATBASE-006": {
+      "tipo": "RF",
+      "id": "RF-BKO-CATBASE-006",
+      "titulo": "Revisar sugestões de produtos das famílias",
+      "hash": "5b0464ccad8b19a3",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-13-r01"
+    },
+    "RF:RF-BKO-CATBASE-007": {
+      "tipo": "RF",
+      "id": "RF-BKO-CATBASE-007",
+      "titulo": "Desfazer um lote aplicado",
+      "hash": "4cd35e6a1e66a070",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-13-r01"
+    },
+    "RF:RF-BKO-CATBASE-008": {
+      "tipo": "RF",
+      "id": "RF-BKO-CATBASE-008",
+      "titulo": "Histórico do item e dos lotes",
+      "hash": "4529492b9e4c3a99",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-13-r01"
+    },
+    "CAP:gestao-de-catalogo-base": {
+      "tipo": "CAP",
+      "id": "CAP-BKO-CATBASE",
+      "titulo": "gestao-de-catalogo-base",
+      "hash": "0c40aae842924b95",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-13-r01"
+    },
+    "RF:RF-BKO-MCP-001": {
+      "tipo": "RF",
+      "id": "RF-BKO-MCP-001",
+      "titulo": "Conectar um cliente MCP com o login do operador",
+      "hash": "6e7725d44b3943e2",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-13-r01"
+    },
+    "RF:RF-BKO-MCP-002": {
+      "tipo": "RF",
+      "id": "RF-BKO-MCP-002",
+      "titulo": "Toda operação do backoffice é uma ferramenta",
+      "hash": "1cb15e6deee95d3c",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-13-r01"
+    },
+    "RF:RF-BKO-MCP-003": {
+      "tipo": "RF",
+      "id": "RF-BKO-MCP-003",
+      "titulo": "Ferramentas conforme o papel",
+      "hash": "d86487d04c69bc63",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-13-r01"
+    },
+    "RF:RF-BKO-MCP-004": {
+      "tipo": "RF",
+      "id": "RF-BKO-MCP-004",
+      "titulo": "Confirmação em duas etapas para o que muda dados",
+      "hash": "26987255323dfbd9",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-13-r01"
+    },
+    "RF:RF-BKO-MCP-005": {
+      "tipo": "RF",
+      "id": "RF-BKO-MCP-005",
+      "titulo": "Motivo e dado sensível pelo MCP",
+      "hash": "da93cc3f602ffceb",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-13-r01"
+    },
+    "RF:RF-BKO-MCP-006": {
+      "tipo": "RF",
+      "id": "RF-BKO-MCP-006",
+      "titulo": "Lotes e resultados longos pelo MCP",
+      "hash": "40b36b832aec95c5",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-13-r01"
+    },
+    "RF:RF-BKO-MCP-007": {
+      "tipo": "RF",
+      "id": "RF-BKO-MCP-007",
+      "titulo": "Ver e desconectar clientes MCP",
+      "hash": "0525737c5ad81810",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-13-r01"
+    },
+    "RF:RF-BKO-MCP-008": {
+      "tipo": "RF",
+      "id": "RF-BKO-MCP-008",
+      "titulo": "Erros e limites claros para o cliente",
+      "hash": "f03a4b16c7444363",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-13-r01"
+    },
+    "CAP:servidor-mcp": {
+      "tipo": "CAP",
+      "id": "CAP-BKO-MCP",
+      "titulo": "servidor-mcp",
+      "hash": "1821bdbaa30a7724",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-13-r01"
+    },
+    "RF:RF-BKO-AUDIT-001": {
+      "tipo": "RF",
+      "id": "RF-BKO-AUDIT-001",
+      "titulo": "Registrar leituras e ações de todos os canais",
+      "hash": "a5bad85a6ce93253",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-13-r01"
+    },
+    "RF:RF-BKO-AUDIT-002": {
+      "tipo": "RF",
+      "id": "RF-BKO-AUDIT-002",
+      "titulo": "Consultar a trilha",
+      "hash": "93faa268c589074a",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-13-r01"
+    },
+    "RF:RF-BKO-AUDIT-003": {
+      "tipo": "RF",
+      "id": "RF-BKO-AUDIT-003",
+      "titulo": "Trilha imutável e com retenção definida",
+      "hash": "a8acbb77875755d3",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-13-r01"
+    },
+    "CAP:trilha-de-auditoria": {
+      "tipo": "CAP",
+      "id": "CAP-BKO-AUDIT",
+      "titulo": "trilha-de-auditoria",
+      "hash": "25a9de562c8002b2",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-13-r01"
+    },
+    "RF:RF-BKO-USOIA-001": {
+      "tipo": "RF",
+      "id": "RF-BKO-USOIA-001",
+      "titulo": "Ver os parâmetros de uso do assistente em vigor",
+      "hash": "2a5169db0b06053c",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-23-r09"
+    },
+    "RF:RF-BKO-USOIA-002": {
+      "tipo": "RF",
+      "id": "RF-BKO-USOIA-002",
+      "titulo": "Alterar o teto mensal padrão por família",
+      "hash": "5f30f3d1fe68e834",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-13-r01"
+    },
+    "RF:RF-BKO-USOIA-003": {
+      "tipo": "RF",
+      "id": "RF-BKO-USOIA-003",
+      "titulo": "Definir uma exceção de teto para uma família",
+      "hash": "a63a0149c49b8d9e",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-13-r01"
+    },
+    "RF:RF-BKO-USOIA-004": {
+      "tipo": "RF",
+      "id": "RF-BKO-USOIA-004",
+      "titulo": "Alterar os limites por pedido do agente",
+      "hash": "9fa836728d414244",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-13-r01"
+    },
+    "RF:RF-BKO-USOIA-005": {
+      "tipo": "RF",
+      "id": "RF-BKO-USOIA-005",
+      "titulo": "Ver o consumo do assistente por família",
+      "hash": "d0824715ee675e5c",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-23-r09"
+    },
+    "RF:RF-BKO-USOIA-006": {
+      "tipo": "RF",
+      "id": "RF-BKO-USOIA-006",
+      "titulo": "Histórico das mudanças de parâmetro e volta ao valor anterior",
+      "hash": "e8f31d8c358ac128",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-13-r01"
+    },
+    "RF:RF-BKO-USOIA-007": {
+      "tipo": "RF",
+      "id": "RF-BKO-USOIA-007",
+      "titulo": "Pausar e retomar o assistente de uma pessoa ou de uma família",
+      "hash": "a941c3b7ea9d83f1",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-14-r05"
+    },
+    "RF:RF-BKO-USOIA-008": {
+      "tipo": "RF",
+      "id": "RF-BKO-USOIA-008",
+      "titulo": "Exigir confirmação a mais numa ferramenta do assistente",
+      "hash": "a815c0088699ef3b",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-14-r05"
+    },
+    "CAP:uso-do-assistente": {
+      "tipo": "CAP",
+      "id": "CAP-BKO-USOIA",
+      "titulo": "uso-do-assistente",
+      "hash": "5311f7aae2e208ef",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-23-r09"
+    },
+    "RF:RF-BKO-VISAO-001": {
+      "tipo": "RF",
+      "id": "RF-BKO-VISAO-001",
+      "titulo": "Buscar usuário ou família",
+      "hash": "eff2d1463c07b630",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-13-r01"
+    },
+    "RF:RF-BKO-VISAO-002": {
+      "tipo": "RF",
+      "id": "RF-BKO-VISAO-002",
+      "titulo": "Ficha do usuário",
+      "hash": "27bc1b882d876206",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-13-r01"
+    },
+    "RF:RF-BKO-VISAO-003": {
+      "tipo": "RF",
+      "id": "RF-BKO-VISAO-003",
+      "titulo": "Ficha da família",
+      "hash": "1c7d9d93696563ab",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-13-r01"
+    },
+    "RF:RF-BKO-VISAO-004": {
+      "tipo": "RF",
+      "id": "RF-BKO-VISAO-004",
+      "titulo": "Dados do membro em cada módulo",
+      "hash": "f206f471e2e0e2ef",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-23-r09"
+    },
+    "RF:RF-BKO-VISAO-005": {
+      "tipo": "RF",
+      "id": "RF-BKO-VISAO-005",
+      "titulo": "Revelar dado sensível com motivo",
+      "hash": "ca4eb173315697df",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-23-r09"
+    },
+    "RF:RF-BKO-VISAO-006": {
+      "tipo": "RF",
+      "id": "RF-BKO-VISAO-006",
+      "titulo": "Linha do tempo da conta e da família",
+      "hash": "8640619ef02f39ac",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-13-r01"
+    },
+    "CAP:visao-do-usuario-e-da-familia": {
+      "tipo": "CAP",
+      "id": "CAP-BKO-VISAO",
+      "titulo": "visao-do-usuario-e-da-familia",
+      "hash": "7083ea752c09f4a4",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-23-r09"
+    },
+    "ART:catalogo-de-textos": {
+      "tipo": "ART",
+      "id": "ART-TEXTOS",
+      "titulo": "Catálogo de textos dos apps",
+      "hash": "0d890cc4b6c79b60",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-22-r11 de 07-inicio"
+    },
+    "ART:dados-de-exemplo": {
+      "tipo": "ART",
+      "id": "ART-DADOS-EXEMPLO",
+      "titulo": "Dados de exemplo canônicos",
+      "hash": "5945e523a1126c7f",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-23-r13 de 04-assistente-ia"
+    },
+    "CT:RF-BKO-ACESSO-001": {
+      "tipo": "CT",
+      "id": "RF-BKO-ACESSO-001 · casos de teste",
+      "titulo": "Entrar com passkey",
+      "hash": "cef31a0bed04cf81",
+      "status_doc": "proposto",
+      "resolvido": ""
+    },
+    "CT:RF-BKO-ACESSO-002": {
+      "tipo": "CT",
+      "id": "RF-BKO-ACESSO-002 · casos de teste",
+      "titulo": "Primeiro acesso: cadastrar passkey e método de reserva",
+      "hash": "37ea6b7466adce6d",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r03"
+    },
+    "CT:RF-BKO-ACESSO-003": {
+      "tipo": "CT",
+      "id": "RF-BKO-ACESSO-003 · casos de teste",
+      "titulo": "Um login para o frontend, a API e o MCP",
+      "hash": "a511e50ad3f845f0",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r03"
+    },
+    "CT:RF-BKO-ACESSO-004": {
+      "tipo": "CT",
+      "id": "RF-BKO-ACESSO-004 · casos de teste",
+      "titulo": "Reautenticar antes de ação irreversível",
+      "hash": "05e1dc31393b497d",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r03"
+    },
+    "CT:RF-BKO-ACESSO-005": {
+      "tipo": "CT",
+      "id": "RF-BKO-ACESSO-005 · casos de teste",
+      "titulo": "Sessão com prazo e saída",
+      "hash": "e9d8b5cf7fc2f9ea",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r03"
+    },
+    "CT:RF-BKO-ACESSO-006": {
+      "tipo": "CT",
+      "id": "RF-BKO-ACESSO-006 · casos de teste",
+      "titulo": "Gerir operadores",
+      "hash": "72c672012392eb96",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r03"
+    },
+    "CT:RF-BKO-ACESSO-007": {
+      "tipo": "CT",
+      "id": "RF-BKO-ACESSO-007 · casos de teste",
+      "titulo": "Papel limita o que aparece e o que executa",
+      "hash": "d55ae5032af60c0d",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r03"
+    },
+    "CT:RF-BKO-ACESSO-008": {
+      "tipo": "CT",
+      "id": "RF-BKO-ACESSO-008 · casos de teste",
+      "titulo": "Recuperar o acesso quando perde a passkey",
+      "hash": "ef0a7d3f8c6180fd",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r03"
+    },
+    "CT:RF-BKO-MCPMEM-001": {
+      "tipo": "CT",
+      "id": "RF-BKO-MCPMEM-001 · casos de teste",
+      "titulo": "Liberar o MCP para um membro",
+      "hash": "b46c4ef99d16afd3",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-22-r06"
+    },
+    "CT:RF-BKO-MCPMEM-002": {
+      "tipo": "CT",
+      "id": "RF-BKO-MCPMEM-002 · casos de teste",
+      "titulo": "Retirar o MCP de um membro",
+      "hash": "cf64024244337089",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-22-r06"
+    },
+    "CT:RF-BKO-MCPMEM-003": {
+      "tipo": "CT",
+      "id": "RF-BKO-MCPMEM-003 · casos de teste",
+      "titulo": "Ver quem tem acesso ao MCP",
+      "hash": "be68063af6df729b",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-22-r06"
+    },
+    "CT:RF-BKO-ACAO-001": {
+      "tipo": "CT",
+      "id": "RF-BKO-ACAO-001 · casos de teste",
+      "titulo": "Bloquear e desbloquear usuário",
+      "hash": "89fc7cb476b9f765",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r03"
+    },
+    "CT:RF-BKO-ACAO-002": {
+      "tipo": "CT",
+      "id": "RF-BKO-ACAO-002 · casos de teste",
+      "titulo": "Bloquear e desbloquear família",
+      "hash": "4495c19cec457e90",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r03"
+    },
+    "CT:RF-BKO-ACAO-003": {
+      "tipo": "CT",
+      "id": "RF-BKO-ACAO-003 · casos de teste",
+      "titulo": "Encerrar as sessões do usuário",
+      "hash": "7da3e077133384ff",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r03"
+    },
+    "CT:RF-BKO-ACAO-004": {
+      "tipo": "CT",
+      "id": "RF-BKO-ACAO-004 · casos de teste",
+      "titulo": "Cancelar convite pendente",
+      "hash": "737b19c2be4ff13c",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r03"
+    },
+    "CT:RF-BKO-ACAO-005": {
+      "tipo": "CT",
+      "id": "RF-BKO-ACAO-005 · casos de teste",
+      "titulo": "Promover adulto a administrador da família",
+      "hash": "f8968165ea31f22e",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r03"
+    },
+    "CT:RF-BKO-ACAO-006": {
+      "tipo": "CT",
+      "id": "RF-BKO-ACAO-006 · casos de teste",
+      "titulo": "Remover membro da família",
+      "hash": "11d05aeb58aa7b65",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r03"
+    },
+    "CT:RF-BKO-ACAO-007": {
+      "tipo": "CT",
+      "id": "RF-BKO-ACAO-007 · casos de teste",
+      "titulo": "Exportar os dados de um usuário a pedido do titular",
+      "hash": "2ddfd3372b2ae60a",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r03"
+    },
+    "CT:RF-BKO-ACAO-008": {
+      "tipo": "CT",
+      "id": "RF-BKO-ACAO-008 · casos de teste",
+      "titulo": "Excluir a conta a pedido do titular",
+      "hash": "b055e96112fef185",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r03"
+    },
+    "CT:RF-BKO-ACAO-009": {
+      "tipo": "CT",
+      "id": "RF-BKO-ACAO-009 · casos de teste",
+      "titulo": "Confirmação de um clique, resultado e desfazer",
+      "hash": "cd4c8ca05c9f5c7a",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r03"
+    },
+    "CT:RF-BKO-API-001": {
+      "tipo": "CT",
+      "id": "RF-BKO-API-001 · casos de teste",
+      "titulo": "Acessar a API com o login do operador",
+      "hash": "48cc6b5fd0e32d74",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r03"
+    },
+    "CT:RF-BKO-API-002": {
+      "tipo": "CT",
+      "id": "RF-BKO-API-002 · casos de teste",
+      "titulo": "Consultar usuários, famílias e dados dos membros pela API",
+      "hash": "f975fcaf81a5cdef",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r03"
+    },
+    "CT:RF-BKO-API-003": {
+      "tipo": "CT",
+      "id": "RF-BKO-API-003 · casos de teste",
+      "titulo": "Gerir o cardápio de uma família pela API",
+      "hash": "b45c6ba4bfef7020",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r03"
+    },
+    "CT:RF-BKO-API-004": {
+      "tipo": "CT",
+      "id": "RF-BKO-API-004 · casos de teste",
+      "titulo": "Gerir as receitas de uma família pela API",
+      "hash": "0c721a333ab75336",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r03"
+    },
+    "CT:RF-BKO-API-005": {
+      "tipo": "CT",
+      "id": "RF-BKO-API-005 · casos de teste",
+      "titulo": "Gerir alimentos, metas e restrições pela API",
+      "hash": "430c56896b046421",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r03"
+    },
+    "CT:RF-BKO-API-006": {
+      "tipo": "CT",
+      "id": "RF-BKO-API-006 · casos de teste",
+      "titulo": "Executar as ações de família pela API",
+      "hash": "553c0401048e697d",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r03"
+    },
+    "CT:RF-BKO-API-007": {
+      "tipo": "CT",
+      "id": "RF-BKO-API-007 · casos de teste",
+      "titulo": "Contrato publicado e versionado",
+      "hash": "5b03b0fcccd3de38",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r03"
+    },
+    "CT:RF-BKO-API-008": {
+      "tipo": "CT",
+      "id": "RF-BKO-API-008 · casos de teste",
+      "titulo": "Erros, limites e repetição segura",
+      "hash": "46e5822cad7766a9",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r03"
+    },
+    "CT:RF-BKO-API-009": {
+      "tipo": "CT",
+      "id": "RF-BKO-API-009 · casos de teste",
+      "titulo": "Gerir treinos e objetivos de um membro pela API",
+      "hash": "43f541cd52eb6f62",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r03"
+    },
+    "CT:RF-BKO-CATBASE-001": {
+      "tipo": "CT",
+      "id": "RF-BKO-CATBASE-001 · casos de teste",
+      "titulo": "Consultar o catálogo base",
+      "hash": "78a314175d1bc19f",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r03"
+    },
+    "CT:RF-BKO-CATBASE-002": {
+      "tipo": "CT",
+      "id": "RF-BKO-CATBASE-002 · casos de teste",
+      "titulo": "Enviar um lote e ver a prévia",
+      "hash": "774a556b04d6d3d7",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r03"
+    },
+    "CT:RF-BKO-CATBASE-003": {
+      "tipo": "CT",
+      "id": "RF-BKO-CATBASE-003 · casos de teste",
+      "titulo": "Aplicar o lote e acompanhar o processamento",
+      "hash": "d50f09ea9a607e5a",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r03"
+    },
+    "CT:RF-BKO-CATBASE-004": {
+      "tipo": "CT",
+      "id": "RF-BKO-CATBASE-004 · casos de teste",
+      "titulo": "Desativar, reativar e verificar itens em lote",
+      "hash": "a2b8997d40712581",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r03"
+    },
+    "CT:RF-BKO-CATBASE-005": {
+      "tipo": "CT",
+      "id": "RF-BKO-CATBASE-005 · casos de teste",
+      "titulo": "Corrigir um item pela tela",
+      "hash": "523c3981b7cc075b",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r03"
+    },
+    "CT:RF-BKO-CATBASE-006": {
+      "tipo": "CT",
+      "id": "RF-BKO-CATBASE-006 · casos de teste",
+      "titulo": "Revisar sugestões de produtos das famílias",
+      "hash": "4c49d8b84561ab2e",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r03"
+    },
+    "CT:RF-BKO-CATBASE-007": {
+      "tipo": "CT",
+      "id": "RF-BKO-CATBASE-007 · casos de teste",
+      "titulo": "Desfazer um lote aplicado",
+      "hash": "91e1807513bf0d02",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r03"
+    },
+    "CT:RF-BKO-CATBASE-008": {
+      "tipo": "CT",
+      "id": "RF-BKO-CATBASE-008 · casos de teste",
+      "titulo": "Histórico do item e dos lotes",
+      "hash": "69d50de1165ddf48",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r03"
+    },
+    "CT:RF-BKO-MCP-001": {
+      "tipo": "CT",
+      "id": "RF-BKO-MCP-001 · casos de teste",
+      "titulo": "Conectar um cliente MCP com o login do operador",
+      "hash": "58c3ee42f7a1b737",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r03"
+    },
+    "CT:RF-BKO-MCP-002": {
+      "tipo": "CT",
+      "id": "RF-BKO-MCP-002 · casos de teste",
+      "titulo": "Toda operação do backoffice é uma ferramenta",
+      "hash": "364bd726e74d38f8",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r03"
+    },
+    "CT:RF-BKO-MCP-003": {
+      "tipo": "CT",
+      "id": "RF-BKO-MCP-003 · casos de teste",
+      "titulo": "Ferramentas conforme o papel",
+      "hash": "4b3055936d2eea1f",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r03"
+    },
+    "CT:RF-BKO-MCP-004": {
+      "tipo": "CT",
+      "id": "RF-BKO-MCP-004 · casos de teste",
+      "titulo": "Confirmação em duas etapas para o que muda dados",
+      "hash": "b04d86896dfcc572",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r03"
+    },
+    "CT:RF-BKO-MCP-005": {
+      "tipo": "CT",
+      "id": "RF-BKO-MCP-005 · casos de teste",
+      "titulo": "Motivo e dado sensível pelo MCP",
+      "hash": "59564263208d2493",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r03"
+    },
+    "CT:RF-BKO-MCP-006": {
+      "tipo": "CT",
+      "id": "RF-BKO-MCP-006 · casos de teste",
+      "titulo": "Lotes e resultados longos pelo MCP",
+      "hash": "d9899d85df8b6b0f",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r03"
+    },
+    "CT:RF-BKO-MCP-007": {
+      "tipo": "CT",
+      "id": "RF-BKO-MCP-007 · casos de teste",
+      "titulo": "Ver e desconectar clientes MCP",
+      "hash": "4a69a8743a48b9c7",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r03"
+    },
+    "CT:RF-BKO-MCP-008": {
+      "tipo": "CT",
+      "id": "RF-BKO-MCP-008 · casos de teste",
+      "titulo": "Erros e limites claros para o cliente",
+      "hash": "53670e85b27cf6b7",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r03"
+    },
+    "CT:RF-BKO-AUDIT-001": {
+      "tipo": "CT",
+      "id": "RF-BKO-AUDIT-001 · casos de teste",
+      "titulo": "Registrar leituras e ações de todos os canais",
+      "hash": "8ffcd7e7c65af517",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r03"
+    },
+    "CT:RF-BKO-AUDIT-002": {
+      "tipo": "CT",
+      "id": "RF-BKO-AUDIT-002 · casos de teste",
+      "titulo": "Consultar a trilha",
+      "hash": "7e023ce446936f63",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r03"
+    },
+    "CT:RF-BKO-AUDIT-003": {
+      "tipo": "CT",
+      "id": "RF-BKO-AUDIT-003 · casos de teste",
+      "titulo": "Trilha imutável e com retenção definida",
+      "hash": "f8476ea6a77d678e",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r03"
+    },
+    "CT:RF-BKO-USOIA-001": {
+      "tipo": "CT",
+      "id": "RF-BKO-USOIA-001 · casos de teste",
+      "titulo": "Ver os parâmetros de uso do assistente em vigor",
+      "hash": "a0cdb167b4673f7f",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r03"
+    },
+    "CT:RF-BKO-USOIA-002": {
+      "tipo": "CT",
+      "id": "RF-BKO-USOIA-002 · casos de teste",
+      "titulo": "Alterar o teto mensal padrão por família",
+      "hash": "9d8d4b933465231d",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r03"
+    },
+    "CT:RF-BKO-USOIA-003": {
+      "tipo": "CT",
+      "id": "RF-BKO-USOIA-003 · casos de teste",
+      "titulo": "Definir uma exceção de teto para uma família",
+      "hash": "acd4dae0ede2b311",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r03"
+    },
+    "CT:RF-BKO-USOIA-004": {
+      "tipo": "CT",
+      "id": "RF-BKO-USOIA-004 · casos de teste",
+      "titulo": "Alterar os limites por pedido do agente",
+      "hash": "39c0f67c6c30ecbe",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r03"
+    },
+    "CT:RF-BKO-USOIA-005": {
+      "tipo": "CT",
+      "id": "RF-BKO-USOIA-005 · casos de teste",
+      "titulo": "Ver o consumo do assistente por família",
+      "hash": "b5f9f567b93989d7",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r03"
+    },
+    "CT:RF-BKO-USOIA-006": {
+      "tipo": "CT",
+      "id": "RF-BKO-USOIA-006 · casos de teste",
+      "titulo": "Histórico das mudanças de parâmetro e volta ao valor anterior",
+      "hash": "03f2632aa7b12558",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r03"
+    },
+    "CT:RF-BKO-USOIA-007": {
+      "tipo": "CT",
+      "id": "RF-BKO-USOIA-007 · casos de teste",
+      "titulo": "Pausar e retomar o assistente de uma pessoa ou de uma família",
+      "hash": "58fadb846468ed07",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-14-r05"
+    },
+    "CT:RF-BKO-USOIA-008": {
+      "tipo": "CT",
+      "id": "RF-BKO-USOIA-008 · casos de teste",
+      "titulo": "Exigir confirmação a mais numa ferramenta do assistente",
+      "hash": "740cd2cc4cee1cbb",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-14-r05"
+    },
+    "CT:RF-BKO-VISAO-001": {
+      "tipo": "CT",
+      "id": "RF-BKO-VISAO-001 · casos de teste",
+      "titulo": "Buscar usuário ou família",
+      "hash": "766b5f475b8e6ce6",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r03"
+    },
+    "CT:RF-BKO-VISAO-002": {
+      "tipo": "CT",
+      "id": "RF-BKO-VISAO-002 · casos de teste",
+      "titulo": "Ficha do usuário",
+      "hash": "293fd268daec41c2",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r03"
+    },
+    "CT:RF-BKO-VISAO-003": {
+      "tipo": "CT",
+      "id": "RF-BKO-VISAO-003 · casos de teste",
+      "titulo": "Ficha da família",
+      "hash": "5c08b82b98474e79",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r03"
+    },
+    "CT:RF-BKO-VISAO-004": {
+      "tipo": "CT",
+      "id": "RF-BKO-VISAO-004 · casos de teste",
+      "titulo": "Dados do membro em cada módulo",
+      "hash": "26f48d40e65e4078",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r03"
+    },
+    "CT:RF-BKO-VISAO-005": {
+      "tipo": "CT",
+      "id": "RF-BKO-VISAO-005 · casos de teste",
+      "titulo": "Revelar dado sensível com motivo",
+      "hash": "3b43790e5dd1bb7a",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r03"
+    },
+    "CT:RF-BKO-VISAO-006": {
+      "tipo": "CT",
+      "id": "RF-BKO-VISAO-006 · casos de teste",
+      "titulo": "Linha do tempo da conta e da família",
+      "hash": "e0910dfb70c0df92",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r03"
+    },
+    "TELA:backoffice/Busca": {
+      "tipo": "TELA",
+      "id": "backoffice/Busca",
+      "titulo": "2. Busca de usuários e famílias",
+      "hash": "2a8912e30a57ce52",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-13-r02"
+    },
+    "TELA:backoffice/Catalogo": {
+      "tipo": "TELA",
+      "id": "backoffice/Catalogo",
+      "titulo": "5. Catálogo base de alimentos",
+      "hash": "28daadc36e4b91de",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-13-r02"
+    },
+    "TELA:backoffice/Entrar": {
+      "tipo": "TELA",
+      "id": "backoffice/Entrar",
+      "titulo": "1. Entrar no backoffice",
+      "hash": "de6084d409294df7",
+      "status_doc": "aprovado",
+      "resolvido": ""
+    },
+    "TELA:backoffice/FichaFamilia": {
+      "tipo": "TELA",
+      "id": "backoffice/FichaFamilia",
+      "titulo": "4. Ficha da família",
+      "hash": "734932175d52b998",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-23-r08"
+    },
+    "TELA:backoffice/FichaUsuario": {
+      "tipo": "TELA",
+      "id": "backoffice/FichaUsuario",
+      "titulo": "3. Ficha do usuário",
+      "hash": "3391510ecc24e5e6",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-22-r07"
+    },
+    "TELA:backoffice/Lotes": {
+      "tipo": "TELA",
+      "id": "backoffice/Lotes",
+      "titulo": "6. Lotes do catálogo base",
+      "hash": "1642f2bb8fd4ab5a",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-13-r02"
+    },
+    "TELA:backoffice/Operadores": {
+      "tipo": "TELA",
+      "id": "backoffice/Operadores",
+      "titulo": "9. Operadores e clientes",
+      "hash": "67f51870e9ced59d",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-13-r02"
+    },
+    "TELA:backoffice/Trilha": {
+      "tipo": "TELA",
+      "id": "backoffice/Trilha",
+      "titulo": "8. Trilha de auditoria",
+      "hash": "2627b8d9ac1f6748",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-13-r02"
+    },
+    "TELA:backoffice/UsoDoAssistente": {
+      "tipo": "TELA",
+      "id": "backoffice/UsoDoAssistente",
+      "titulo": "7. Uso do assistente",
+      "hash": "d5494f47e3f7b37d",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-23-r08"
+    },
+    "FLUXO:backoffice/01-atender-suporte": {
+      "tipo": "FLUXO",
+      "id": "backoffice/01-atender-suporte",
+      "titulo": "Fluxo 01. Atender um pedido de suporte",
+      "hash": "03634ee6ec36aab4",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-13-r02"
+    },
+    "FLUXO:backoffice/02-lote-do-catalogo": {
+      "tipo": "FLUXO",
+      "id": "backoffice/02-lote-do-catalogo",
+      "titulo": "Fluxo 02. Corrigir o catálogo em lote",
+      "hash": "3dedb889ee867698",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-13-r02"
+    },
+    "FLUXO:backoffice/03-calibrar-assistente": {
+      "tipo": "FLUXO",
+      "id": "backoffice/03-calibrar-assistente",
+      "titulo": "Fluxo 03. Calibrar o uso do assistente",
+      "hash": "63e21bbde21b6b9d",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-13-r02"
+    },
+    "COMP:Avatar": {
+      "tipo": "COMP",
+      "id": "Avatar",
+      "titulo": "Avatar",
+      "hash": "6401c9f0d21fa338",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02 de 06-landing-page"
+    },
+    "COMP:Badge": {
+      "tipo": "COMP",
+      "id": "Badge",
+      "titulo": "Badge",
+      "hash": "ee6d5a9ea892e214",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02 de 06-landing-page"
+    },
+    "COMP:Banner": {
+      "tipo": "COMP",
+      "id": "Banner",
+      "titulo": "Banner",
+      "hash": "ccded58ba9b878c6",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02 de 06-landing-page"
+    },
+    "COMP:Button": {
+      "tipo": "COMP",
+      "id": "Button",
+      "titulo": "Button",
+      "hash": "14619664fcc3d575",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02 de 06-landing-page"
+    },
+    "COMP:Card": {
+      "tipo": "COMP",
+      "id": "Card",
+      "titulo": "Card",
+      "hash": "45548f5420e11dbb",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-17-r27 de 01-identidade-e-familia"
+    },
+    "COMP:Chip": {
+      "tipo": "COMP",
+      "id": "Chip",
+      "titulo": "Chip",
+      "hash": "7b4bc821aeb40fc0",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-19-r31 de 03-saude-e-exercicios"
+    },
+    "COMP:DataTable": {
+      "tipo": "COMP",
+      "id": "DataTable",
+      "titulo": "DataTable",
+      "hash": "37cd167958beaa19",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-13-r02"
+    },
+    "COMP:EmptyState": {
+      "tipo": "COMP",
+      "id": "EmptyState",
+      "titulo": "EmptyState",
+      "hash": "e81b481a75b072a7",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02 de 01-identidade-e-familia"
+    },
+    "COMP:Field": {
+      "tipo": "COMP",
+      "id": "Field",
+      "titulo": "Field",
+      "hash": "d52ff7b13a7cc200",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-09-r02 de 03-saude-e-exercicios"
+    },
+    "COMP:InlineConfirm": {
+      "tipo": "COMP",
+      "id": "InlineConfirm",
+      "titulo": "InlineConfirm",
+      "hash": "77a0f4211b0b008b",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-13-r02"
+    },
+    "COMP:NavigationRail": {
+      "tipo": "COMP",
+      "id": "NavigationRail",
+      "titulo": "NavigationRail",
+      "hash": "6018bfc482d1154d",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-17-r15 de 00-compartilhado"
+    },
+    "COMP:ProgressBar": {
+      "tipo": "COMP",
+      "id": "ProgressBar",
+      "titulo": "ProgressBar (MacroBar e Spinner)",
+      "hash": "0eee6fe36a1ffd6d",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02 de 06-landing-page"
+    },
+    "COMP:SegmentedControl": {
+      "tipo": "COMP",
+      "id": "SegmentedControl",
+      "titulo": "SegmentedControl (e Tabs)",
+      "hash": "7abe6fd2d73d2460",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-09-r02 de 03-saude-e-exercicios"
+    },
+    "COMP:Sheet": {
+      "tipo": "COMP",
+      "id": "Sheet",
+      "titulo": "Sheet (e Dialog)",
+      "hash": "3bc0c698c67722db",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-16-r13 de 00-compartilhado"
+    },
+    "COMP:Snackbar": {
+      "tipo": "COMP",
+      "id": "Snackbar",
+      "titulo": "Snackbar (toast)",
+      "hash": "4043294fb5739ed8",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02 de 01-identidade-e-familia"
+    },
+    "COMP:StatGroup": {
+      "tipo": "COMP",
+      "id": "StatGroup",
+      "titulo": "StatGroup",
+      "hash": "cc5cce7564c42049",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-09-r02 de 03-saude-e-exercicios"
+    },
+    "ADR:ADR-0010": {
+      "tipo": "ADR",
+      "id": "ADR-0010",
+      "titulo": "Logging estruturado e tracing distribuído",
+      "hash": "b4ff3a50e5a1db05",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado (status `aprovado` no documento)"
+    },
+    "ADR:ADR-0014": {
+      "tipo": "ADR",
+      "id": "ADR-0014",
+      "titulo": "Privacidade, retenção e amostragem da telemetria",
+      "hash": "b1e7c820d7d11bdc",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02 de 06-landing-page"
+    },
+    "ADR:ADR-0015": {
+      "tipo": "ADR",
+      "id": "ADR-0015",
+      "titulo": "Identidade com Amazon Cognito, Google federado e claims de família",
+      "hash": "d26bb51bf8abee9c",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-13-r24 de 01-identidade-e-familia"
+    },
+    "ADR:ADR-0017": {
+      "tipo": "ADR",
+      "id": "ADR-0017",
+      "titulo": "O assistente age com as capacidades do usuário (repasse do token no MVP)",
+      "hash": "8cf4ba2b1949b3f1",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-09-r01 de 03-saude-e-exercicios"
+    },
+    "ADR:ADR-0018": {
+      "tipo": "ADR",
+      "id": "ADR-0018",
+      "titulo": "Contratos CQRS: commands e queries RPC sobre HTTP, eventos em CloudEvents, JSON Schema",
+      "hash": "c9a5e832254b1b6c",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-09-r01 de 03-saude-e-exercicios"
+    },
+    "ADR:ADR-0046": {
+      "tipo": "ADR",
+      "id": "ADR-0046",
+      "titulo": "Catálogo base de alimentos: cópia própria e versionada, USDA FoodData Central e Open Food Facts (banco separado sob ODbL)",
+      "hash": "7762de22c1f0254f",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-12-r03 de 02-alimentacao"
+    },
+    "ADR:ADR-0053": {
+      "tipo": "ADR",
+      "id": "ADR-0053",
+      "titulo": "Qualidade do assistente: testes determinísticos para o sistema, telemetria e observabilidade para o modelo",
+      "hash": "fd992903f4f702ff",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-13-r02 de 04-assistente-ia"
+    },
+    "ADR:ADR-0060": {
+      "tipo": "ADR",
+      "id": "ADR-0060",
+      "titulo": "Identidade dos operadores: pool do backoffice com SSO entre canais, passkey preferida e MFA obrigatório",
+      "hash": "75267f42a8315430",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-13-r01"
+    },
+    "ADR:ADR-0061": {
+      "tipo": "ADR",
+      "id": "ADR-0061",
+      "titulo": "API de gestão: contrato administrativo único, espelho dos comandos do app e lotes assíncronos",
+      "hash": "c58fb6ba096b35bd",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-13-r01"
+    },
+    "ADR:ADR-0062": {
+      "tipo": "ADR",
+      "id": "ADR-0062",
+      "titulo": "Servidor MCP do backoffice: componente próprio, recurso OAuth do pool do backoffice e ferramentas geradas do contrato administrativo",
+      "hash": "24cb19972534be5b",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-13-r01"
+    },
+    "ADR:ADR-0063": {
+      "tipo": "ADR",
+      "id": "ADR-0063",
+      "titulo": "Limite de tentativas e de passos do agente por pedido",
+      "hash": "362fcaa95e62647d",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-13-r02 de 04-assistente-ia"
+    },
+    "ADR:ADR-0072": {
+      "tipo": "ADR",
+      "id": "ADR-0072",
+      "titulo": "Controles de plataforma do assistente: origem nos serviços, suspensão, detecções e confirmação que só endurece",
+      "hash": "8b8825b4140fb793",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-14-r07 de 04-assistente-ia"
+    },
+    "ADR:ADR-0084": {
+      "tipo": "ADR",
+      "id": "ADR-0084",
+      "titulo": "Servidor MCP para membros: componente próprio, acesso liberado membro a membro e token derivado",
+      "hash": "75f9c0d329af1deb",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-22-r08 de 04-assistente-ia"
+    }
+  }
+}

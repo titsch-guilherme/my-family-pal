@@ -114,13 +114,13 @@ ESPECIFICACAO_PY = "11-especificacoes/_ferramentas/especificacao.py"
 LOCAL = "_local"                     # ignorado pelo git: XML de testes e os links para a pasta de imagens
 PASTA_IMAGENS = "my-family-pal-screenshots"   # ao lado do clone principal, fora do repositório (DEC-602)
 TIPOS_IMAGENS = ("midia", "design")  # capturas e vídeos; protótipos e mapas de diferença da aderência
-PLATAFORMAS_UI = {"web-app": "web", "landing-page": "web", "app-android": "and", "app-ios": "ios"}
+PLATAFORMAS_UI = {"web-app": "web", "landing-page": "web", "web-admin-app": "web", "app-android": "and", "app-ios": "ios"}
 ROTULO_PLAT = {"web": "Web", "and": "Android", "ios": "iOS"}
 ROTULO_COMP = {"servico-identidade-familia": "Serviço", "web-app": "Web", "app-android": "Android", "app-ios": "iOS",
                "landing-page": "Landing", "web-admin-app": "Backoffice", "api-agente": "Assistente"}
 OK, AVISO, FALHA, NA = "ok", "aviso", "falha", "na"
 ADIADO = "adiado"                    # verificação adiada por decisão do responsável (`adiamentos` na config.json)
-DECISOES_MD = "08-governanca/atas-e-decisoes/decisoes-de-implementacao.md"
+DECISOES_DIR = "08-governanca/atas-e-decisoes/decisoes"
 DECISOES_ARQUIVADAS_MD = "08-governanca/atas-e-decisoes/arquivo/decisoes-arquivadas.md"
 CATALOGO_JSON = "01-requisitos-funcionais/_artefatos/catalogo-de-textos/catalogo-de-textos.json"
 DADOS_EXEMPLO_JSON = "01-requisitos-funcionais/_artefatos/dados-de-exemplo/dados-de-exemplo.json"
@@ -275,7 +275,7 @@ def cmd_testes(a) -> None:
                 json.dump(meta, f, ensure_ascii=False, indent=2)
             tot = resumo_junit([arq])
             print(f"  {tot['passou']} passou / {tot['falhou']} falhou / {tot['pulou']} pulou (saída {r.returncode})")
-            if r.returncode and not tot["total"]:
+            if r.returncode and not tot["falhou"]:   # o motivo está na saída do comando, não nos testes
                 print("  " + (r.stderr or r.stdout)[-800:].replace("\n", "\n  "))
             if s.get("capturas"):   # testes de captura nativos e Maestro (ADR-0044)
                 cap = s["capturas"]
@@ -506,7 +506,7 @@ def registrar(mod: str, origem: str, campos: dict, nome: str | None = None) -> s
         "origem": campos.get("origem") or "manual",
     })
     man["capturas"].sort(key=lambda c: (c["plataforma"], c["tela"], c["arquivo"]))
-    man["atualizado"] = agora()
+    man.pop("atualizado", None)   # a branch from before DEC-1360 may still carry the date
     gravar_json(f"{pasta_mod(mod)}/capturas.json", man)
     return nome
 
@@ -622,11 +622,7 @@ def cmd_capturas(a) -> None:
 
 def decisoes_registradas() -> set[str]:
     """IDs `DEC-NNN` do registro de decisões de implementação (AGENTS.md, seção 7, regra 16)."""
-    try:
-        with open(os.path.join(R, DECISOES_MD), encoding="utf-8") as f:
-            return set(re.findall(r"^\|\s*(DEC-\d{3,})\s*\|", f.read(), re.M))
-    except FileNotFoundError:
-        return set()
+    return {os.path.basename(p)[:-3] for p in glob.glob(os.path.join(R, DECISOES_DIR, "DEC-*.md"))}
 
 
 def falta_da_decisao(dec: str) -> str:
@@ -639,7 +635,7 @@ def falta_da_decisao(dec: str) -> str:
                     return f"{dec} foi arquivada em {cels[7]} ({cels[8]}) e não vale mais: peça decisão nova ao responsável ou tire a entrada"
     except FileNotFoundError:
         pass
-    return f"{dec} não está em {DECISOES_MD}"
+    return f"{dec} não está em {DECISOES_DIR}"
 
 
 def regras_de_cobranca(mod: str) -> dict:
@@ -687,10 +683,10 @@ def regras_de_cobranca(mod: str) -> dict:
 
 
 COBERTURA_E2E = "cobertura-e2e.json"
-PLAT_DE_ABREV = {"and": "and", "ios": "ios", "web": "web", "land": "web", "admin": "admin"}
+PLAT_DE_ABREV = {"and": "and", "ios": "ios", "web": "web", "land": "web", "admin": "web"}
 
 
-COMP_DA_JORNADA = {"and": ("app-android",), "ios": ("app-ios",), "web": ("web-app", "landing-page"), "mcp-mem": ("mcp-membros",)}
+COMP_DA_JORNADA = {"and": ("app-android",), "ios": ("app-ios",), "web": ("web-app", "landing-page", "web-admin-app"), "mcp-mem": ("mcp-membros",)}
 NO_PUBLICADO = ("web", "mcp-mem")   # a jornada abre o que está em dev, e não a worktree
 SEM_JORNADA = "sem jornada"
 
@@ -743,11 +739,18 @@ def falta_da_jornada(rid: str, plat: str, arquivo: str, testes: dict, codigo: tu
     return ""
 
 
+def so_backoffice(comps) -> bool:
+    """O RF só tem interface no web-admin-app: no navegador, ele não depende do código do web-app."""
+    return "web-admin-app" in comps and not {"web-app", "landing-page"} & set(comps)
+
+
 def pastas_do_rf(mod: str, rid: str, cap: str, plat: str, comps: list[str] = ()) -> tuple[list[str], list[str]]:
     """(pastas do app em que o RF mora, pastas que não contam): o módulo de cliente dele ou, sem módulo próprio
-    (ex.: a navegação), o app sem os módulos de cliente. RF da landing, no web, mora na landing."""
+    (ex.: a navegação), o app sem os módulos de cliente. RF da landing, no web, mora na landing, e o do backoffice, no web-admin-app."""
     if plat == "web" and "landing-page" in comps and "web-app" not in comps:
         return [RAIZ_COMP["landing-page"], "codigo/pacotes/ui-web"], []
+    if plat == "web" and so_backoffice(comps):
+        return RAIZ_ADMIN, []
     if plat == "mcp-mem":
         return [RAIZ_COMP["mcp-membros"]], []
     modelo = MODULOS_PLAT.get(plat)
@@ -1660,6 +1663,7 @@ RAIZ_COMP = {"app-android": "codigo/apps/app-android", "app-ios": "codigo/apps/a
              "api-agente": "codigo/servicos/api-agente", "mcp-membros": "codigo/servicos/mcp-membros"}
 RAIZ_PLAT = {"web": ["codigo/apps/web-app", "codigo/pacotes/ui-web"], "and": ["codigo/apps/app-android"],
              "ios": ["codigo/apps/app-ios"]}
+RAIZ_ADMIN = [RAIZ_COMP["web-admin-app"], "codigo/pacotes/ui-web"]   # fora de RAIZ_PLAT: mudar o backoffice não envelhece captura do web-app
 # Onde ficam os módulos de cliente de cada plataforma. Um módulo não importa outro (03-arquitetura/01-sistema/09-modulos-e-camadas, R1 a R7).
 MODULOS_PLAT = {"web": "codigo/apps/web-app/modules/{m}", "and": "codigo/apps/app-android/feature/{m}",
                 "ios": "codigo/apps/app-ios/Packages/Features/{M}"}
@@ -1910,18 +1914,25 @@ def arquivo_da_suite(mod: str, s: dict) -> str:
 
 
 def estado_da_suite(mod: str, s: dict) -> tuple[list[str], bool]:
-    """(o que impede a suíte de valer como prova, se algum teste dela falhou)."""
+    """(o que impede a suíte de valer como prova, se ela falhou).
+
+    Falhou: algum teste falhou, ou o comando terminou com saída diferente de zero. O build que quebra no meio deixa só os
+    testes que chegaram a rodar, todos verdes: o XML sozinho não prova a suíte.
+    """
     rot, arq = f"{s['componente']}/{s['nome']}", arquivo_da_suite(mod, s)
     if not os.path.exists(arq):
         return [f"suíte {rot}: sem resultado (rode `testes {mod} --executar --componentes {s['componente']}`)"], False
     meta, tot, out = ler_json(os.path.relpath(arq + ".meta.json", R), {}), resumo_junit([arq]), []
+    saida = meta.get("codigo_saida")
     if tot["falhou"]:
         out.append(f"suíte {rot} ({mod[:2]}): {tot['falhou']} teste(s) falhando")
     if not tot["total"]:
-        out.append(f"suíte {rot} ({mod[:2]}): resultado vazio (saída {meta.get('codigo_saida')})")
+        out.append(f"suíte {rot} ({mod[:2]}): resultado vazio (saída {saida})")
+    elif saida and not tot["falhou"]:
+        out.append(f"suíte {rot} ({mod[:2]}): o comando falhou (saída {saida}), embora nenhum dos {tot['total']} teste(s) do resultado tenha falhado")
     if mudou_desde(meta.get("sha", ""), s.get("fontes") or [s["pasta"]]):
         out.append(f"suíte {rot} ({mod[:2]}): resultado velho (gerado em {meta.get('sha', '?')}; a pasta mudou depois)")
-    return out, bool(tot["falhou"])
+    return out, bool(tot["falhou"] or saida)
 
 
 def sha_em_dev() -> str:
@@ -2115,19 +2126,21 @@ def cobrar_rf(r: dict, d: dict, afetados, plats_afetadas, com_e2e: bool) -> tupl
         for plat in item.get("plataformas", []):
             if plat not in plats_afetadas or plat not in r["plataformas_ui"]:
                 continue
+            raizes, outras = ((RAIZ_ADMIN, []) if plat == "web" and so_backoffice(r["componentes"])
+                              else (RAIZ_PLAT[plat], modulos_de_outras_telas(item, plat, d)))
             cs = [c for c in d["capturas"] if c.get("roteiro") == item["id"] and c["plataforma"] == plat]
             # Adiamento com `componentes`: nessa plataforma e tela, o que ele adia vira aviso.
             adi_v = next((x for x in r.get("adiamentos", []) if adiamento_limitado(x, "visual")
                           and adiamento_cobre(x, "visual", plataforma=plat, tela=item.get("tela"))), None)
             adi_d = next((x for x in r.get("adiamentos", []) if adiamento_limitado(x, "design")
                           and adiamento_cobre(x, "design", plataforma=plat, tela=item.get("tela"))), None)
-            if adi_v and (not cs or all(captura_velha(c.get("sha", ""), RAIZ_PLAT[plat], modulos_de_outras_telas(item, plat, d)) for c in cs)):
+            if adi_v and (not cs or all(captura_velha(c.get("sha", ""), raizes, outras) for c in cs)):
                 avisos.append(f"{rid}: captura `{item['id']}` ({ROTULO_PLAT[plat]}) adiada ({onde_retoma(adi_v)})")
                 continue
             if not cs:
                 A_REFAZER.setdefault((d["modulo"], plat), set()).add(item["id"])
                 bloqueios.append(f"{rid}: falta captura `{item['id']}` ({ROTULO_PLAT[plat]})")
-            elif all(captura_velha(c.get("sha", ""), RAIZ_PLAT[plat], modulos_de_outras_telas(item, plat, d)) for c in cs):
+            elif all(captura_velha(c.get("sha", ""), raizes, outras) for c in cs):
                 A_REFAZER.setdefault((d["modulo"], plat), set()).add(item["id"])
                 bloqueios.append(f"{rid}: captura `{item['id']}` ({ROTULO_PLAT[plat]}) é de antes da última mudança no módulo da tela ou na base comum do app")
             else:
@@ -2297,7 +2310,7 @@ def portao_de_codigo(a) -> None:
         for c, ps in pastas_comp(cfg).items():
             comp_p.setdefault(c, set()).update(p for p in ps if not (p.rstrip("/") + "/").startswith(JORNADAS))
     afetados = sorted(c for c, ps in comp_p.items() if any(na_pasta(f, p) for f in alterados for p in ps))
-    plats = {p for p, raizes in RAIZ_PLAT.items() if any(na_pasta(f, x) for f in alterados for x in raizes)}
+    plats = {p for p, raizes in [*RAIZ_PLAT.items(), ("web", RAIZ_ADMIN)] if any(na_pasta(f, x) for f in alterados for x in raizes)}
     mods_tocados = sorted({c.split("/")[0] for c in caps})
     bloqueios += suites_do_pr(cfgs, afetados, set(mods_tocados), alterados)
     # DEC-933: o RF que o próprio PR muda (história, regra ou registro) não entra com a validação a revalidar,
@@ -2631,7 +2644,7 @@ def consistencia(mod: str, ctx: dict, base: str) -> dict:
         antes = _extrair_estrutura(mod, f"{local}/base.json", base, mudadas)
     esc_ = escopo_das_telas(ctx)
     # TabBar no celular, rail e gaveta são do app da família; o web-admin-app é só de desktop e tem a navegação dele.
-    do_app = any(c in PLATAFORMAS_UI for r in ctx["rfs"] for c in r["comps"])
+    do_app = any(c in PLATAFORMAS_UI and c != "web-admin-app" for r in ctx["rfs"] for c in r["comps"])
     res = cp.Analise(head, antes, esc_, irmaos_do_roteiro(mod), textos_dos_cenarios(ctx), regras_de_tamanho=do_app).tudo()
     achados, aceitos = cp.aplicar_aceitos(res["achados"], (cfg.get("consistencia") or {}).get("aceitos", []))
     saida = {"modulo": mod, "sha": sha_atual(), "base": base, "gerado_em": agora(), "telas": {}, "escopo": {}, "achados": achados, "aceitos": aceitos}
@@ -2675,7 +2688,7 @@ def cmd_consistencia(a) -> None:
 
 # ------------------------------------------------------------------ pronto: o pacote de implementação fechado (DEC-053)
 
-DIVERGENCIAS_MD = "08-governanca/backlog/divergencias.md"
+DIVERGENCIAS_DIR = "08-governanca/backlog/divergencias"
 DADOS_EXEMPLO_DIR = "01-requisitos-funcionais/_artefatos/dados-de-exemplo"
 CONTRATOS_DIR = "codigo/contratos"
 COMPARACOES_NATIVO = ("mascara", "so_evidencia", "igual")
@@ -2836,7 +2849,7 @@ def _valida_schema(v, sch: dict, onde: str, erros: list[str]) -> None:
 def dados_do_modulo(mod: str, ctx: dict) -> dict:
     """Dados de exemplo do módulo (`dados-de-exemplo/<modulo>.json`), no formato das respostas do contrato:
     `{"data_de_referencia", "respostas": {"<Query>": [{"caso", "params"?, "result"}]}}`. Cada `result` é validado contra
-    `codigo/contratos/<contrato>/queries/<Query>.v1.json`. Consulta de outro serviço usada por uma tela do módulo fica em
+    `codigo/contratos/<contrato>/queries/<Query>.v1.json` (`admin/queries/` para as `Admin*`, do backoffice). Consulta de outro serviço usada por uma tela do módulo fica em
     `respostas_de_outros_servicos` (`{"<contrato>": {"<Query>": […]}}`), com a mesma validação. Toda consulta citada por um RF com tela precisa de exemplo."""
     cfg = config(mod)
     rel = cfg.get("dados_de_exemplo") or f"{DADOS_EXEMPLO_DIR}/{mod}.json"
@@ -2853,7 +2866,8 @@ def dados_do_modulo(mod: str, ctx: dict) -> dict:
     todas += [(s, n, c) for s, qs in (dados.get("respostas_de_outros_servicos") or {}).items() for n, c in qs.items()]
     respostas = {n: c for _, n, c in todas}
     for servico, nome, casos in todas:
-        arq = f"{CONTRATOS_DIR}/{servico}/queries/{nome}.v1.json"
+        pasta = "admin/queries" if nome.startswith("Admin") else "queries"
+        arq = f"{CONTRATOS_DIR}/{servico}/{pasta}/{nome}.v1.json"
         sch = ler_json(arq, None)
         if sch is None:
             erros.append(f"{nome}: não existe {arq}")
@@ -2891,19 +2905,14 @@ def dados_do_modulo(mod: str, ctx: dict) -> dict:
 
 
 def divergencias_abertas(mod: str) -> list[str]:
-    """Linhas `aberta` ou `decidida` (ainda sem correção) da seção do módulo no registro de divergências."""
-    txt = rr.ler(DIVERGENCIAS_MD)
-    num = mod.split("-", 1)[0]
-    abertas, na_secao = [], False
-    for l in txt.splitlines():
-        if l.startswith("## "):
-            na_secao = bool(re.match(rf"## Módulo {num}\b", l))
-            continue
-        if na_secao and l.startswith("| DIV-"):
-            cols = [c.strip() for c in l.strip().strip("|").split("|")]
+    """Divergências `aberta` ou `decidida` (ainda sem correção) com o módulo na coluna "Módulo"."""
+    abertas = []
+    for l in "\n".join(rr.registros(DIVERGENCIAS_DIR).values()).splitlines():
+        cols = [c.strip() for c in re.split(r"(?<!\\)\|", l)[1:-1]]
+        if l.startswith("| DIV-") and cols[1] == mod:
             estado = next((c for c in cols if c in ("aberta", "decidida", "corrigida", "fechada", "aceita")), "")
             if estado in ("aberta", "decidida"):
-                abertas.append(f"{cols[0]} ({estado}): {cols[2][:90]}")
+                abertas.append(f"{cols[0]} ({estado}): {cols[3][:90]}")
     return abertas
 
 
@@ -3120,7 +3129,7 @@ def cmd_pacote(a) -> None:
         if a.classe not in ("mecanica", "decisao") or not re.fullmatch(r"(DIV|DEC)-[A-Z0-9]+", a.ref or ""):
             sys.exit("--registrar pede --classe mecanica|decisao e --ref DIV-NNN (mecânica) ou DEC-NNN (decisão).")
         if a.classe == "decisao" and a.ref not in decisoes_registradas():
-            sys.exit(f"{a.ref} não está em {DECISOES_MD}: mudança de classe `decisao` só entra depois da decisão do responsável.")
+            sys.exit(f"{a.ref} não está em {DECISOES_DIR}: mudança de classe `decisao` só entra depois da decisão do responsável.")
         alvo = [k for k in m["sem_classe"] if k == a.registrar or (a.registrar.endswith("*") and k.startswith(a.registrar[:-1]))]
         if not alvo:
             sys.exit(f"{a.registrar} não mudou desde o carimbo. Mudaram: {', '.join(m['sem_classe']) or 'nada'}")
@@ -3255,7 +3264,7 @@ def cmd_ligar(a) -> None:
             txt = val.acrescentar_linhas(txt, r"2\. Execuções", novas_exec)
         rr.escrever(caminho, txt)
         print(f"  escrito: {caminho} (+{len(linhas)} linha(s)" + (f", +{len(novas_exec)} execução(ões)" if novas_exec else "") + ")")
-    print(f"\nConfira com `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py verificar {mod}` e regere o índice (`indice {mod} --matriz`).")
+    print(f"\nConfira com `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py verificar {mod}`.")
 
 
 def cmd_specs(a) -> None:

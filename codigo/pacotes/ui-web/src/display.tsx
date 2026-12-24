@@ -344,6 +344,10 @@ export interface SetupGuideProps extends Omit<HTMLAttributes<HTMLElement>, 'titl
   readonly body?: ReactNode;
   /** "Dispensar" (Button `text sm`), at the right of the header. */
   readonly dismiss?: ReactNode;
+  /** One guide per area: the SegmentedControl that picks which one shows (Home, RF-INI-PASSOS-004). */
+  readonly tabs?: ReactNode;
+  /** Title in the display font, for a guide that opens a screen. */
+  readonly displayTitle?: boolean;
   readonly steps: ReadonlyArray<SetupGuideStep>;
   /** ProgressBar label and its "N de M passos feitos" text. */
   readonly progressLabel: string;
@@ -365,7 +369,7 @@ const CHECK = (
  * count. Steps to do keep their order and the done ones go to the end, so the next action stays on top; the first
  * step to do is the current one.
  */
-export function SetupGuide({ overline, title, body, dismiss, steps, progressLabel, progressText, doneText, footer, className, id, ...rest }: SetupGuideProps) {
+export function SetupGuide({ overline, title, body, dismiss, tabs, displayTitle, steps, progressLabel, progressText, doneText, footer, className, id, ...rest }: SetupGuideProps) {
   const titleId = `${id ?? 'mfp-setup-guide'}-title`;
   const done = steps.filter((s) => s.done).length;
   const ordered = [...steps.filter((s) => !s.done), ...steps.filter((s) => s.done)];
@@ -375,7 +379,7 @@ export function SetupGuide({ overline, title, body, dismiss, steps, progressLabe
       <div className="mfp-setup-guide__head">
         <div>
           <p className="mfp-card__overline">{overline}</p>
-          <h2 className="mfp-card__title" id={titleId}>
+          <h2 className={cx('mfp-card__title', displayTitle && 'mfp-card__title--display')} id={titleId}>
             {title}
           </h2>
         </div>
@@ -386,6 +390,7 @@ export function SetupGuide({ overline, title, body, dismiss, steps, progressLabe
           {body}
         </p>
       ) : null}
+      {tabs}
       <div>
         <div
           className="mfp-progress"

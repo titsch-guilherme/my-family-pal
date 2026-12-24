@@ -1,7 +1,7 @@
 // HTTP adapter of HealthGateway: servico-saude (codigo/contratos/health) and, for the viewer and the members,
 // servico-identidade-familia (QRY-GetMyContext, QRY-ListFamilyMembers), over @mfp/web-networking.
 
-import { command, query, type HttpClient } from '@mfp/web-networking';
+import { command, query, readYourWritesOf, type HttpClient } from '@mfp/web-networking';
 import type { Call, HealthGateway } from '../../domain/health-gateway.ts';
 import type { BodyAssessmentSummary, Goal, HealthProfile, Household, Member, MemberKind, ProgressHistory } from '../../domain/health.ts';
 import { withTimeZone } from './health-http-client.ts';
@@ -26,6 +26,8 @@ const drop = <T extends object>(o: T): Record<string, string> =>
 export function createHttpHealthGateway(client: HttpClient): HealthGateway {
   // X-Time-Zone on every health call (DEC-120): the service computes "today" in the device's time zone.
   const http = withTimeZone(client);
+  // What this session wrote in the family module (ADR-0078), kept by the outer client that every module shares.
+  const written = readYourWritesOf(client);
   let familyId: string | null = null;
   const get = <T>(service: 'health' | 'family', name: string, params: Record<string, string>, call?: Call) =>
     query<T>(http, { service, name, params, ...(call?.signal ? { signal: call.signal } : {}) });
@@ -38,18 +40,23 @@ export function createHttpHealthGateway(client: HttpClient): HealthGateway {
   async function household(call?: Call): Promise<Household> {
     const context = await get<MyContext>('family', 'GetMyContext', {}, call);
     if (!context.family) throw Object.assign(new Error('no_family'), { status: 404 });
-    familyId = context.family.familyId;
+    const id = context.family.familyId;
+    familyId = id;
     const members: Member[] = [];
     let nextToken: string | null = null;
     do {
-      const page: { items: MemberItem[]; nextToken: string | null } = await get('family', 'ListFamilyMembers', drop({ familyId, limit: 100, nextToken }), call);
+      const page: { items: MemberItem[]; nextToken: string | null } = await written.read(
+        id,
+        (minVersion) => get('family', 'ListFamilyMembers', drop({ familyId: id, limit: 100, nextToken, minVersion }), call),
+        call?.signal,
+      );
       for (const m of page.items) {
         if (m.status !== 'active') continue;
         members.push({ memberId: m.memberId, displayName: m.displayName, kind: m.kind, hasLinkedAccount: m.hasLinkedAccount ?? false, isGuardianOf: m.isGuardianOf ?? false });
       }
       nextToken = page.nextToken;
     } while (nextToken);
-    return { familyId, viewerMemberId: context.family.memberId, viewerKind: context.family.kind, members };
+    return { familyId: id, viewerMemberId: context.family.memberId, viewerKind: context.family.kind, members };
   }
   const family = async (call?: Call) => familyId ?? (await household(call)).familyId;
 

@@ -30,6 +30,7 @@ export const BarbellIcon = icon('M5 7v10M8 8v8M16 8v8M19 7v10M2.5 12h19');
 export const MachineIcon = icon('M5 21V4M19 21V4M5 8h14M9 8v7h6V8M9 15v6');
 export const DumbbellIcon = icon('M6.5 8v8M17.5 8v8M3.5 10v4M20.5 10v4M6.5 12h11');
 export const BodyIcon = icon('M12 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4M12 8.5v6.5M7.5 11h9M9 21l3-6 3 6');
+export const FiltersIcon = icon('M4 6h16M7 12h10M10 18h4');
 export const PlusIcon = icon('M12 5v14M5 12h14');
 export const LinkIcon = icon('M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1');
 export const EditIcon = icon('M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4');
@@ -41,6 +42,7 @@ export const TrashIcon = icon('M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v
 export const PlanIcon = icon('M5 7v10M8 8v8M16 8v8M19 7v10M2.5 12h19');
 export const BodyMapIcon = icon('M12 3a2.2 2.2 0 1 1 0 4.4A2.2 2.2 0 0 1 12 3M8 9h8l-1 6h-6zM9 15l-1 6M15 15l1 6M8 9l-3 5M16 9l3 5');
 export const ClockIcon = icon('M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0');
+export const DoneIcon = icon('M8 12.5l3 3 5-6M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0');
 export const CopyIcon = icon('M8 8h11v11H8zM5 16V5h11');
 export const ArchiveIcon = icon('M4 5h16v4H4zM6 9v10h12V9M10 13h4');
 

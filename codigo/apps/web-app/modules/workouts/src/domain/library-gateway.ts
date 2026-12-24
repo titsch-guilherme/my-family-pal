@@ -2,9 +2,10 @@
 // QRY-GetExerciseHistory, QRY-ListPersonalRecords, QRY-ListWorkouts, QRY-GetWorkout, QRY-GetWorkoutPlan,
 // CMD-CreateCustomExercise, CMD-UpdateCustomExercise, CMD-DeleteCustomExercise, CMD-CreateWorkout, CMD-UpdateWorkout,
 // CMD-DeleteWorkout, CMD-CopyWorkout, CMD-SetWorkoutPlan, QRY-ListWorkoutPlans, CMD-RemoveWorkoutFromPlan,
-// CMD-ArchiveWorkoutPlan, CMD-ChooseWorkoutPlan, CMD-DeleteWorkoutPlan). Pure (R2).
+// CMD-ArchiveWorkoutPlan, CMD-ChooseWorkoutPlan, CMD-DeleteWorkoutPlan, CMD-LogWorkoutSession). Pure (R2).
 
 import type { Call } from './household-gateway.ts';
+import type { QuickLog } from './quick-log.ts';
 import type {
   Exercise,
   ExerciseHistoryItem,
@@ -20,6 +21,7 @@ import type {
   Workout,
   WorkoutSummary,
 } from './workouts.ts';
+import type { PlanPlacement } from './new-workout.ts';
 
 /** One exercise of a workout as the commands take it (names and log types come from the library). */
 export interface WorkoutExerciseInput {
@@ -59,10 +61,13 @@ export interface LibraryGateway {
   /* workouts */
   listWorkouts(memberId: string, call?: Call): Promise<ReadonlyArray<WorkoutSummary>>;
   getWorkout(workoutId: string, call?: Call): Promise<Workout>;
-  createWorkout(memberId: string, workout: WorkoutInput): Promise<{ readonly workoutId: string }>;
+  /** With a placement it enters the active plan in the same command; without one it is a free workout. */
+  createWorkout(memberId: string, workout: WorkoutInput, placement?: PlanPlacement): Promise<{ readonly workoutId: string }>;
   updateWorkout(workoutId: string, workout: WorkoutInput): Promise<void>;
   deleteWorkout(workoutId: string): Promise<void>;
   copyWorkout(scope: 'workout' | 'plan', sourceId: string, targetMemberId: string): Promise<CopyResult>;
+  /** RF-SAU-TREINO-007 C04: a finished session without sets; the workout does not change and the plan moves on. */
+  logWorkoutSession(log: QuickLog): Promise<void>;
 
   /* plans */
   getWorkoutPlan(memberId: string, call?: Call): Promise<PlanView>;

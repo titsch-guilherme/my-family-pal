@@ -1,0 +1,35 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "06-landing-page",
+  "rodada": "2026-12-23-r05",
+  "gerado_em": "2026-12-23T18:17:30",
+  "exportado_em": "2026-12-23T18:23:26Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Aprovado no cartão de decisão da thread do projeto \"Fechar as sobras da base e do design system\" em 2026-12-23 18:23 UTC (\"Aprovar a r18 do 00 e a r05 do 06, com todos os itens?\" → \"Aprovar as duas\").",
+  "itens": {
+    "MOD:06-landing-page": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "0e530455d0ebab3c",
+      "tipo": "MOD",
+      "id": "MOD-LND",
+      "titulo": "06-landing-page"
+    },
+    "CAP:pagina-inicial": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "d26b5f5fbe330f7b",
+      "tipo": "CAP",
+      "id": "CAP-LND-INICIO",
+      "titulo": "pagina-inicial"
+    },
+    "ADR:ADR-0037": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "e8eacbdeb448f6ba",
+      "tipo": "ADR",
+      "id": "ADR-0037",
+      "titulo": "Lista de espera da landing: serviço próprio (`servico-lista-de-espera`), duplo opt-in com Amazon SES e inscrição sem data de vencimento"
+    }
+  }
+}

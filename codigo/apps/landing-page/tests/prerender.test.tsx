@@ -28,6 +28,10 @@ describe('static rendering of the pages', () => {
     }
   });
 
+  it('[RF-LND-COOKIES-001] the notice is in the HTML, pending until the browser choice is read, so it does not push the page later', () => {
+    for (const page of PAGES) expect(renderPage(page).match(/lp-consent--pending/g), String(page.prerender)).toHaveLength(1);
+  });
+
   it('the invite shell is the loading state, with no token or API call', () => {
     const html = renderPage(PAGES.find((page) => page.prerender === '/invite/')!);
     expect(html).toContain('Loading the invite');

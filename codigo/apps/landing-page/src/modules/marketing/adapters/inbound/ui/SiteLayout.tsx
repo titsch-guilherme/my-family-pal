@@ -11,7 +11,7 @@ const LOCALES: readonly Locale[] = ['en-US', 'pt-BR'];
 export interface SiteLayoutProps {
   /** Strip right under the header (language suggestion). */
   readonly banner?: ReactNode;
-  /** Fixed elements over the page (cookie notice, ActionDock). */
+  /** Cookie notice: first in the page, because below 840 px it sits above the header; fixed on wider screens. */
   readonly overlay?: ReactNode;
   readonly children: ReactNode;
 }
@@ -33,6 +33,7 @@ export function SiteLayout({ banner, overlay, children }: SiteLayoutProps) {
 
   return (
     <div className="lp-page mfp-app" onClickCapture={onClickCapture}>
+      {overlay}
       <SiteHeader
         logo={{ light: site.logos.light, dark: site.logos.dark }}
         homeLabel={t.homeLabel}
@@ -89,7 +90,6 @@ export function SiteLayout({ banner, overlay, children }: SiteLayoutProps) {
           </>
         }
       />
-      {overlay}
     </div>
   );
 }

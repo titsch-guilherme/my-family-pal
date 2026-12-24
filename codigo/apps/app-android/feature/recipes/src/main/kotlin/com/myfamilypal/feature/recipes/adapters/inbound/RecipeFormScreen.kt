@@ -23,6 +23,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -315,8 +317,10 @@ internal fun PickerField(label: String, value: String, options: List<Pair<String
     Box(modifier) {
         // Drawn as the prototype's select: an editable-looking field with no chevron.
         MfpField(label = label, value = shown, onValueChange = {}, readOnly = true, select = true)
-        // Covers the field so a tap opens the options (the field itself is read-only).
-        Box(Modifier.matchParentSize().clickable(interactionSource = null, indication = null, role = Role.DropdownList) { open = true })
+        // Covers the field so a tap opens the options (the field itself is read-only); it hides the field from the
+        // screen reader, so it says the name and the value itself.
+        Box(Modifier.matchParentSize().clickable(interactionSource = null, indication = null, role = Role.DropdownList) { open = true }
+            .semantics { contentDescription = if (shown.isEmpty()) label else "$label: $shown" })
     }
     if (open) {
         MfpSheet(onDismiss = { open = false }, title = label, closeLabel = stringResource(R.string.common_close)) {

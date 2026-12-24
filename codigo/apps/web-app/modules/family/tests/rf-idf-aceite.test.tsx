@@ -86,6 +86,10 @@ describe('RF-IDF-CONVITE-011 Convite indisponível', () => {
     cleanup();
     await renderFamily('/invite/nao-existe-000000000000000', { signedIn: false });
     expect(await screen.findByText('Este convite não está mais disponível')).toBeTruthy();
+    cleanup();
+    // Shorter than the 22 characters of the contract: the service would answer 400 (DIV-183).
+    await renderFamily('/invite/nao-existe-01', { signedIn: false });
+    expect(await screen.findByText('Este convite não está mais disponível')).toBeTruthy();
   });
 });
 

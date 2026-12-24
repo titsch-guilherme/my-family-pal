@@ -305,6 +305,20 @@ export interface NextWorkout {
   readonly restSuggestedBefore?: number;
 }
 
+/** First cycle position with a workout after the last one done, wrapping, and the rest days in between. */
+export const nextInCycle = (
+  cycle: ReadonlyArray<{ readonly workoutId: string | null }>,
+  lastPosition: number | null,
+): { readonly position: number; readonly workoutId: string; readonly restSuggestedBefore: number } | null => {
+  const start = lastPosition === null ? 0 : lastPosition + 1;
+  for (let step = 0; step < cycle.length; step += 1) {
+    const position = (start + step) % cycle.length;
+    const workoutId = cycle[position]?.workoutId;
+    if (workoutId) return { position, workoutId, restSuggestedBefore: step };
+  }
+  return null;
+};
+
 /**
  * Next workout of the active plan (RN-SAU-TREINO-005, -010). Cycle: the first workout position after the last one
  * done, wrapping; the rest days in between are suggested before it. Weekly: the next day with a workout from today on,
@@ -313,14 +327,7 @@ export interface NextWorkout {
  */
 export const nextWorkout = (plan: Plan, local: LocalNow, doneToday: ReadonlySet<string> = new Set()): NextWorkout | null => {
   if (plan.model === 'cycle') {
-    const cycle = plan.cycle ?? [];
-    const start = plan.lastPosition === null ? 0 : plan.lastPosition + 1;
-    for (let step = 0; step < cycle.length; step += 1) {
-      const position = (start + step) % cycle.length;
-      const workoutId = cycle[position]?.workoutId;
-      if (workoutId) return { position, workoutId, restSuggestedBefore: step };
-    }
-    return null;
+    return nextInCycle(plan.cycle ?? [], plan.lastPosition);
   }
   const days = plan.days ?? [];
   // Steps 0 (today) to 7 (the same weekday next week, for a plan whose only workout is today's).

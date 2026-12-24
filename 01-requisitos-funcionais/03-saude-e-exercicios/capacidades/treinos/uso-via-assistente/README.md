@@ -28,6 +28,7 @@ Dado de **saúde** e de **dependente**: auditoria minimizada (`RN-IA-LIMITES-010
 | `archive_workout_plan` | command | Guarda o plano ativo; os treinos viram livres | qualquer adulto (inclusive sobre outro adulto); responsável (dependente); dependente com conta (o próprio) | simples | RF-SAU-TREINO-018 |
 | `choose_workout_plan` | command | Reativa um plano guardado próprio ou copia o de outro membro como plano ativo | quem pode alterar o membro-alvo | simples | RF-SAU-TREINO-018 |
 | `delete_workout_plan` | command | Exclui um plano guardado; os treinos ficam livres | quem pode alterar o dono do plano | simples | RF-SAU-TREINO-018 |
+| `get_training_defaults` | query | Padrões de séries, repetições, tempo e descanso do membro-alvo | quem vê os treinos do membro (`RN-SAU-TREINO-002`) | nenhuma | RF-SAU-TREINO-019 |
 | `set_training_defaults` | command | Muda os padrões de séries, repetições, tempo e descanso do membro-alvo | o próprio adulto; responsável (dependente) | nenhuma | RF-SAU-TREINO-019 |
 
 ## Exemplos de pedidos

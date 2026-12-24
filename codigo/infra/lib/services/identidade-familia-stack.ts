@@ -11,16 +11,14 @@ import type * as cognito from 'aws-cdk-lib/aws-cognito';
 import * as events from 'aws-cdk-lib/aws-events';
 import * as targets from 'aws-cdk-lib/aws-events-targets';
 import * as iam from 'aws-cdk-lib/aws-iam';
-import { SqsEventSource } from 'aws-cdk-lib/aws-lambda-event-sources';
 import * as secretsmanager from 'aws-cdk-lib/aws-secretsmanager';
-import * as sqs from 'aws-cdk-lib/aws-sqs';
 import type * as kms from 'aws-cdk-lib/aws-kms';
 import type { Construct } from 'constructs';
 import type { EnvConfig } from '../../envs/_schema.ts';
 import type { FlagsAccess } from '../flags-stack.ts';
-import { dlqAlarm, type AlarmTarget } from '../observability/alarms.ts';
+import type { AlarmTarget } from '../observability/alarms.ts';
 import { serviceDist } from '../paths.ts';
-import { eventSource, outboxRelay, projectorQueue, pseudonymSecretAccess, serviceAlarms, serviceFunctions, serviceRoutes, subscribe } from './cqrs-service.ts';
+import { accountErasure, eventSource, outboxRelay, projectorQueue, pseudonymSecretAccess, serviceAlarms, serviceFunctions, serviceRoutes, subscribe } from './cqrs-service.ts';
 import { signUpSigningKeySecretName } from '../identity-stack.ts';
 import { SERVICE } from './identidade-familia-data-stack.ts';
 
@@ -174,27 +172,7 @@ export class IdentidadeFamiliaStack extends Stack {
     erasure.addToRolePolicy(
       new iam.PolicyStatement({ actions: ['cognito-idp:ListUsers', 'cognito-idp:AdminDeleteUser'], resources: [props.userPool.userPoolArn] }),
     );
-    const erasureDlq = new sqs.Queue(this, 'AccountErasureDlq', {
-      queueName: `${prefix}-account-erasure-dlq`,
-      retentionPeriod: Duration.days(14),
-      encryption: sqs.QueueEncryption.SQS_MANAGED,
-      enforceSSL: true,
-    });
-    const erasureQueue = new sqs.Queue(this, 'AccountErasureQueue', {
-      queueName: `${prefix}-account-erasure`,
-      visibilityTimeout: Duration.seconds(180),
-      encryption: sqs.QueueEncryption.SQS_MANAGED,
-      enforceSSL: true,
-      deadLetterQueue: { queue: erasureDlq, maxReceiveCount: 5 },
-    });
-    erasure.addEventSource(new SqsEventSource(erasureQueue, { batchSize: 10, reportBatchItemFailures: true }));
-    const erasureRule = new events.Rule(this, 'AccountDeleted', {
-      ruleName: `${prefix}-account-erasure`,
-      eventBus: props.bus,
-      eventPattern: { source: [SOURCE], detailType: [{ prefix: `mfp.${SLUG}.UserAccountDeleted.` }] as unknown as string[] },
-      targets: [new targets.SqsQueue(erasureQueue)],
-    });
-    dlqAlarm(this, props.alarms, 'AccountErasureDlqAlarm', erasureDlq, `${SERVICE}-account-erasure`);
+    accountErasure(this, prefix, erasure, { bus: props.bus, alarms: props.alarms, service: SERVICE });
 
     // Invite expiry sweep (CMD-ExpireInvite, RF-IDF-CONVITE-005): every 6 hours, expires the open invites past their
     // validity, so EVT-InviteExpired goes out and a dependent's pending link goes back to none (cr01 IDF-007).

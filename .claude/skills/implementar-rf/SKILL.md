@@ -1,6 +1,6 @@
 ---
 name: implementar-rf
-description: Implementa um RF aprovado do My Family Pal (ou a fila de um componente) numa plataforma - app-android, app-ios, web-app, landing-page ou serviço - de ponta a ponta no Mac - worktree no clone principal, spec de 11-especificacoes marcada em implementação, componentes do design system antes das telas, textos só do catálogo, testes que citam o RF, capturas do roteiro, comparação com o protótipo aprovado iterando até 95% pelos componentes compartilhados, registro de validação, portão G0 e PR. Use quando pedirem para implementar, concluir ou levar a 95% um RF, uma tela ou um módulo numa plataforma.
+description: Implementa um RF aprovado do My Family Pal (ou a fila de um componente) numa plataforma - app-android, app-ios, web-app, landing-page ou serviço - de ponta a ponta - serviço e web na nuvem, Android e iOS no Mac (DEC-792), spec de 11-especificacoes marcada em implementação, componentes do design system antes das telas, textos só do catálogo, testes que citam o RF, capturas do roteiro, comparação com o protótipo aprovado iterando até 95% pelos componentes compartilhados, registro de validação, portão G0 e PR. Use quando pedirem para implementar, concluir ou levar a 95% um RF, uma tela ou um módulo numa plataforma.
 ---
 
 # Implementar RF (por plataforma, até o G0)
@@ -13,7 +13,7 @@ Junta numa ordem só o que as threads do módulo 01 fizeram em quatro rodadas. O
 
 ## Antes de escrever código
 
-1. `/iniciar-trabalho <área>`: worktree no clone principal e toolchain. Código de Android e iOS só no Mac, onde compila.
+1. `/iniciar-trabalho <área>`: lugar e toolchain. Serviço e apps React na nuvem; Android e iOS só no Mac, onde compila, numa worktree do clone principal (`DEC-792`). Ao abrir o PR, cole nele o `gate.json` e, se há código nativo, o comando e o resultado das suítes: a revisão roda na nuvem e não alcança a sua worktree.
 1a. **Tamanho e ponto de partida (`DEC-730`, `DEC-732`):** a branch parte da `origin/main`, nunca da branch de outro PR. Se o trabalho depende de um PR que ainda não entrou (serviço, documentos, o web da mesma capacidade), adiante o que não depende dele e comece o resto depois do merge. Planeje um PR por RF, ou por capacidade e plataforma, com cerca de 1.500 linhas de código de produto escrito à mão no máximo; trabalho maior vira PRs em sequência.
 2. **O pacote está fechado?** (`AGENTS.md`, seção 7, regras 20 a 22)
    ```sh

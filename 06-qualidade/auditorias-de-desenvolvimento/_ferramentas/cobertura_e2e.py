@@ -32,7 +32,6 @@ import argparse
 import json
 import re
 import sys
-from datetime import date
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parents[3]
@@ -49,8 +48,8 @@ MOTIVOS = (
     "plataforma",
     "so-visual",
 )
-# A landing roda no navegador: a auditoria lê `land` como `web`, e uma linha `web` cobre as duas.
-ABREV = {"land": "web"}
+# A landing e o backoffice rodam no navegador: a auditoria lê `land` e `admin` como `web`, e uma linha `web` cobre todas.
+ABREV = {"land": "web", "admin": "web"}
 SITUACOES = ("coberto", "nao-coberto", "a-cobrir")
 RE_RF = re.compile(r"^### (RF-[A-Z]+-[A-Z]+-\d{3})\b")
 RE_CASO = re.compile(r"^\**`?([CT]\d{2})`?\**\s*[—–:-]?\s*(.*)$")
@@ -75,7 +74,7 @@ def celulas(linha: str) -> list[str]:
 def cenarios(modulo: str) -> list[tuple[str, str, str, tuple[str, ...]]]:
     """(RF, caso, título, plataformas) de cada caso com camada E2E na tabela **Casos de teste** do RF (DEC-263).
 
-    Só entram as plataformas escritas na coluna E2E (`and`, `ios`, `web`, `mcp-mem`; `land` conta como `web`); caso sem E2E não tem linha na matriz.
+    Só entram as plataformas escritas na coluna E2E (`and`, `ios`, `web`, `mcp-mem`; `land` e `admin` contam como `web`); caso sem E2E não tem linha na matriz.
     """
     saida: list[tuple[str, str, str, tuple[str, ...]]] = []
     for historia in sorted((PASTA_RF / modulo / "capacidades").glob("*/historias-de-usuario/README.md")):
@@ -211,7 +210,8 @@ def cmd_gerar(a: argparse.Namespace) -> int:
             linhas.append(linha)
     # Linhas de cenários que sumiram ficam no fim, para o `verificar` apontar e alguém decidir.
     linhas.extend(existentes.values())
-    dados.update({"modulo": modulo, "atualizado": date.today().isoformat(), "plataformas": list(PLATAFORMAS), "motivos": list(MOTIVOS), "linhas": linhas})
+    dados.pop("atualizado", None)   # a branch from before DEC-1360 may still carry the date
+    dados.update({"modulo": modulo, "plataformas": list(PLATAFORMAS), "motivos": list(MOTIVOS), "linhas": linhas})
     caminho(modulo).write_text(json.dumps(dados, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"{caminho(modulo).relative_to(RAIZ)}: {len(linhas)} linha(s), {novas} nova(s), {len(existentes)} órfã(s)")
     return 0

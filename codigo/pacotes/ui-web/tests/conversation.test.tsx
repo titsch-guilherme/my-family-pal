@@ -1,0 +1,174 @@
+// @vitest-environment jsdom
+// Conversation with the assistant (components in 3-aprovado/ChatBubble, ConfirmCard and Composer).
+import { cleanup, createEvent, fireEvent, render, screen, within } from '@testing-library/react';
+import { useState } from 'react';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { Button, Chat, ChatBubble, ChatResult, ChatStatus, Composer, ConfirmCard, type ComposerProps } from '../src/index.ts';
+
+afterEach(cleanup);
+
+describe('ChatBubble', () => {
+  it('says who wrote it to screen readers and keeps the time in the bubble', () => {
+    render(
+      <Chat label="Conversa com o assistente">
+        <ChatBubble from="user" authorLabel="Você disse" meta="19:41">
+          o que tem no cardápio de hoje?
+        </ChatBubble>
+      </Chat>,
+    );
+    const log = screen.getByRole('log', { name: 'Conversa com o assistente' });
+    expect(within(log).getByText('Você disse').className).toBe('mfp-visually-hidden');
+    expect(within(log).getByText('19:41').className).toBe('mfp-chat-bubble__meta');
+  });
+
+  it('is busy while the text arrives, and announces an error right away', () => {
+    const { container, rerender } = render(
+      <ChatBubble from="assistant" streaming>
+        Vocês têm 3 receitas
+      </ChatBubble>,
+    );
+    expect(container.firstElementChild!.getAttribute('aria-busy')).toBe('true');
+    rerender(<ChatBubble from="assistant">Vocês têm 3 receitas</ChatBubble>);
+    expect(container.firstElementChild!.hasAttribute('aria-busy')).toBe(false);
+    rerender(<ChatBubble from="error">Não consegui concluir.</ChatBubble>);
+    expect(screen.getByRole('alert').textContent).toBe('Não consegui concluir.');
+  });
+
+  it('writes paragraphs, lists and bold', () => {
+    const { container } = render(<ChatBubble from="assistant">{'Vocês têm **duas** receitas:\n\n- Frango ao curry\n\n- Sopa\n\nQual delas?\nPosso abrir.'}</ChatBubble>);
+    expect(container.querySelector('strong')!.textContent).toBe('duas');
+    expect(container.querySelectorAll('ul')).toHaveLength(1);
+    expect(screen.getAllByRole('listitem').map((item) => item.textContent)).toEqual(['Frango ao curry', 'Sopa']);
+    expect(container.querySelectorAll('p')).toHaveLength(2);
+    expect(container.querySelectorAll('p br')).toHaveLength(1);
+  });
+
+  it('keeps the numbers of a list that a paragraph splits', () => {
+    const { container } = render(<ChatBubble from="assistant">{'1. Separar\nEm seguida:\n2. Assar'}</ChatBubble>);
+    expect([...container.querySelectorAll('ol')].map((list) => list.start)).toEqual([1, 2]);
+  });
+
+  it('shows links and HTML from the model as plain characters', () => {
+    const text = '[clique](https://example.com) <img src=x onerror=alert(1)>';
+    const { container } = render(<ChatBubble from="assistant">{text}</ChatBubble>);
+    expect(container.querySelector('a, img')).toBeNull();
+    expect(container.querySelector('p')!.textContent).toBe(text);
+  });
+});
+
+describe('ChatStatus and ChatResult', () => {
+  it('announces the tool in use and shows the object with its actions', () => {
+    const { container } = render(
+      <>
+        <ChatStatus>Consultando seus dados…</ChatStatus>
+        <ChatResult title="Peso da Marina" meta="62 kg · hoje" icon={<svg />} tone="health" actions={<Button>Abrir</Button>} />
+      </>,
+    );
+    expect(screen.getByRole('status').textContent).toBe('Consultando seus dados…');
+    expect(container.querySelector('.mfp-chat-result__icon--saude')).not.toBeNull();
+    expect(screen.getByRole('button', { name: 'Abrir' }).closest('.mfp-chat-actions')).not.toBeNull();
+  });
+});
+
+describe('ConfirmCard', () => {
+  const card = {
+    header: 'Confirmação necessária',
+    title: 'Cancelar o convite de Pedro',
+    actor: { name: 'Guilherme', text: 'Em nome de Guilherme' },
+    actions: <Button>Confirmar</Button>,
+  };
+
+  it('is named by its title and says what changes and in whose name', () => {
+    render(<ConfirmCard {...card} details={[{ label: 'Quem', value: 'Pedro' }]} />);
+    const region = screen.getByRole('region', { name: 'Cancelar o convite de Pedro' });
+    expect(within(region).getByRole('term').textContent).toBe('Quem');
+    expect(within(region).getByRole('definition').textContent).toBe('Pedro');
+    expect(within(region).getByText('Em nome de Guilherme')).toBeTruthy();
+  });
+
+  it('does not take the focus to the confirm button when it appears', () => {
+    render(<ConfirmCard {...card} />);
+    expect(document.activeElement).toBe(document.body);
+  });
+
+  it('lists every change of a batch and the consequence of a destructive one', () => {
+    const { container } = render(<ConfirmCard {...card} destructive changes={['A', 'B']} consequence="Isso não pode ser desfeito." />);
+    expect(screen.getAllByRole('listitem')).toHaveLength(2);
+    expect(screen.getByText('Isso não pode ser desfeito.')).toBeTruthy();
+    expect(container.querySelector('.mfp-confirm-card--destructive')).not.toBeNull();
+  });
+
+  it('loses the danger border once resolved', () => {
+    const { container } = render(<ConfirmCard {...card} destructive resolved actions="Cancelada" />);
+    expect(container.firstElementChild!.className).toBe('mfp-confirm-card mfp-confirm-card--resolved');
+    expect(screen.queryByRole('button')).toBeNull();
+  });
+});
+
+describe('Composer', () => {
+  const labels = { input: 'Mensagem para o assistente', placeholder: 'Mensagem', send: 'Enviar', stop: 'Parar' };
+  function Harness({ initial = '', ...props }: Partial<ComposerProps> & { readonly initial?: string }) {
+    const [value, setValue] = useState(initial);
+    return <Composer labels={labels} value={value} onChange={setValue} onSend={() => undefined} {...props} />;
+  }
+  const field = () => screen.getByRole<HTMLTextAreaElement>('textbox', { name: 'Mensagem para o assistente' });
+  const button = (name: string) => screen.getByRole<HTMLButtonElement>('button', { name });
+
+  it('only sends when there is something written', () => {
+    const onSend = vi.fn();
+    render(<Harness onSend={onSend} />);
+    expect(button('Enviar').disabled).toBe(true);
+    fireEvent.change(field(), { target: { value: '   ' } });
+    fireEvent.keyDown(field(), { key: 'Enter' });
+    expect(onSend).not.toHaveBeenCalled();
+    fireEvent.change(field(), { target: { value: ' oi ' } });
+    fireEvent.click(button('Enviar'));
+    expect(onSend).toHaveBeenCalledExactlyOnceWith('oi');
+  });
+
+  it('Enter sends; Shift+Enter and the Enter of an input method do not', () => {
+    const onSend = vi.fn();
+    render(<Harness initial="oi" onSend={onSend} />);
+    const shift = createEvent.keyDown(field(), { key: 'Enter', shiftKey: true });
+    fireEvent(field(), shift);
+    expect(shift.defaultPrevented).toBe(false);
+    fireEvent.keyDown(field(), { key: 'Enter', isComposing: true });
+    fireEvent.keyDown(field(), { key: 'Enter', keyCode: 229 }); // Safari
+    expect(onSend).not.toHaveBeenCalled();
+    fireEvent.keyDown(field(), { key: 'Enter' });
+    expect(onSend).toHaveBeenCalledOnce();
+  });
+
+  it('turns into stop while a response arrives, keeps the focus and lets the next message be written', () => {
+    const onSend = vi.fn();
+    const onStop = vi.fn();
+    const { rerender } = render(<Harness initial="oi" onSend={onSend} onStop={onStop} />);
+    button('Enviar').focus();
+    rerender(<Harness initial="oi" responding onSend={onSend} onStop={onStop} />);
+    expect(document.activeElement).toBe(button('Parar'));
+    fireEvent.change(field(), { target: { value: 'e amanhã?' } });
+    fireEvent.keyDown(field(), { key: 'Enter' });
+    expect(onSend).not.toHaveBeenCalled();
+    expect(field().value).toBe('e amanhã?');
+    fireEvent.click(button('Parar'));
+    expect(onStop).toHaveBeenCalledOnce();
+  });
+
+  it('blocks a text over the limit without touching it, and says so', () => {
+    const onSend = vi.fn();
+    render(<Harness initial="longo" overLimit="2.140 de 2.000 caracteres" context="Em nome de Guilherme" onSend={onSend} />);
+    fireEvent.keyDown(field(), { key: 'Enter' });
+    expect(onSend).not.toHaveBeenCalled();
+    expect(field().value).toBe('longo');
+    expect(button('Enviar').disabled).toBe(true);
+    const described = field().getAttribute('aria-describedby')!.split(' ').map((id) => document.getElementById(id)!.textContent);
+    expect(described).toEqual(['2.140 de 2.000 caracteres', 'Em nome de Guilherme']);
+  });
+
+  it('is off as a whole when disabled, with the reason read after the field', () => {
+    render(<Harness initial="oi" disabled context="Sem conexão" />);
+    expect(field().disabled).toBe(true);
+    expect(button('Enviar').disabled).toBe(true);
+    expect(document.getElementById(field().getAttribute('aria-describedby')!)!.textContent).toBe('Sem conexão');
+  });
+});

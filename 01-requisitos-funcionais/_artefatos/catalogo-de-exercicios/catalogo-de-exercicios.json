@@ -1,7 +1,7 @@
 {
   "$schema": "./catalogo-de-exercicios.schema.json",
   "id": "ART-EXERCICIOS",
-  "version": "2026-12-19",
+  "version": "2026-12-24",
   "locales": [
     "pt-BR",
     "en-US"
@@ -1469,6 +1469,7 @@
         ]
       },
       "illustration": null,
+      "timerMode": "countdown",
       "perSide": false
     },
     {
@@ -1735,6 +1736,7 @@
         ]
       },
       "illustration": null,
+      "timerMode": "stopwatch",
       "perSide": false
     },
     {
@@ -1773,6 +1775,7 @@
         ]
       },
       "illustration": null,
+      "timerMode": "stopwatch",
       "perSide": false
     },
     {
@@ -1812,6 +1815,7 @@
         ]
       },
       "illustration": null,
+      "timerMode": "stopwatch",
       "perSide": false
     },
     {
@@ -1852,6 +1856,7 @@
         ]
       },
       "illustration": null,
+      "timerMode": "stopwatch",
       "perSide": false
     },
     {
@@ -1893,6 +1898,7 @@
         ]
       },
       "illustration": null,
+      "timerMode": "stopwatch",
       "perSide": false
     },
     {
@@ -1931,6 +1937,7 @@
         ]
       },
       "illustration": null,
+      "timerMode": "countdown",
       "perSide": false
     },
     {
@@ -1994,7 +2001,7 @@
         "calves"
       ],
       "equipment": "bodyweight",
-      "logType": "duration",
+      "logType": "reps",
       "steps": {
         "pt-BR": [
           "Deite de costas com uma perna estendida no chão.",
@@ -2130,6 +2137,7 @@
       "illustration": null,
       "translation": "reviewed",
       "source": "free-exercise-db:Adductor",
+      "timerMode": "countdown",
       "perSide": true
     },
     {
@@ -2168,6 +2176,7 @@
       "illustration": null,
       "translation": "reviewed",
       "source": "free-exercise-db:Adductor_Groin",
+      "timerMode": "countdown",
       "perSide": false
     },
     {
@@ -2289,6 +2298,7 @@
       "illustration": null,
       "translation": "reviewed",
       "source": "free-exercise-db:All_Fours_Quad_Stretch",
+      "timerMode": "countdown",
       "perSide": true
     },
     {
@@ -2763,7 +2773,7 @@
       ],
       "secondaryMuscles": [],
       "equipment": "bodyweight",
-      "logType": "duration",
+      "logType": "reps",
       "steps": {
         "pt-BR": [
           "Apoie-se em um objeto firme, como um suporte de agachamento.",
@@ -2816,6 +2826,7 @@
       "illustration": null,
       "translation": "reviewed",
       "source": "free-exercise-db:Ankle_On_The_Knee",
+      "timerMode": "countdown",
       "perSide": true
     },
     {
@@ -2850,6 +2861,7 @@
       "illustration": null,
       "translation": "reviewed",
       "source": "free-exercise-db:Anterior_Tibialis-SMR",
+      "timerMode": "countdown",
       "perSide": true
     },
     {
@@ -2930,6 +2942,7 @@
       "illustration": null,
       "translation": "reviewed",
       "source": "free-exercise-db:Aqua_Jogging",
+      "timerMode": "stopwatch",
       "perSide": false
     },
     {
@@ -2969,6 +2982,7 @@
       "illustration": null,
       "translation": "reviewed",
       "source": "free-exercise-db:Arm_Circles",
+      "timerMode": "countdown",
       "perSide": false
     },
     {
@@ -3352,6 +3366,7 @@
       "illustration": null,
       "translation": "reviewed",
       "source": "free-exercise-db:Balance_Board",
+      "timerMode": "countdown",
       "perSide": false
     },
     {
@@ -4541,6 +4556,7 @@
       "illustration": null,
       "translation": "reviewed",
       "source": "free-exercise-db:Battling_Ropes",
+      "timerMode": "countdown",
       "perSide": false
     },
     {
@@ -4619,6 +4635,7 @@
       "illustration": null,
       "translation": "reviewed",
       "source": "free-exercise-db:Behind_Head_Chest_Stretch",
+      "timerMode": "countdown",
       "perSide": false
     },
     {
@@ -5254,6 +5271,7 @@
       "illustration": null,
       "translation": "reviewed",
       "source": "free-exercise-db:Bicycling",
+      "timerMode": "stopwatch",
       "perSide": false
     },
     {
@@ -5923,6 +5941,7 @@
       "illustration": null,
       "translation": "reviewed",
       "source": "free-exercise-db:Brachialis-SMR",
+      "timerMode": "countdown",
       "perSide": true
     },
     {
@@ -7304,6 +7323,7 @@
       "illustration": null,
       "translation": "reviewed",
       "source": "free-exercise-db:Calf_Stretch_Elbows_Against_Wall",
+      "timerMode": "countdown",
       "perSide": false
     },
     {
@@ -7340,6 +7360,7 @@
       "illustration": null,
       "translation": "reviewed",
       "source": "free-exercise-db:Calf_Stretch_Hands_Against_Wall",
+      "timerMode": "countdown",
       "perSide": true
     },
     {
@@ -7374,6 +7395,7 @@
       "illustration": null,
       "translation": "reviewed",
       "source": "free-exercise-db:Calves-SMR",
+      "timerMode": "countdown",
       "perSide": true
     },
     {
@@ -7487,7 +7509,7 @@
         "hamstrings"
       ],
       "equipment": "bodyweight",
-      "logType": "reps",
+      "logType": "duration",
       "steps": {
         "pt-BR": [
           "Comece com os pés um pouco afastados e o braço esquerdo erguido, em uma posição atlética e relaxada.",
@@ -7503,6 +7525,7 @@
       "illustration": null,
       "translation": "reviewed",
       "source": "free-exercise-db:Carioca_Quick_Step",
+      "timerMode": "countdown",
       "perSide": false
     },
     {
@@ -7543,6 +7566,7 @@
       "illustration": null,
       "translation": "reviewed",
       "source": "free-exercise-db:Cat_Stretch",
+      "timerMode": "countdown",
       "perSide": false
     },
     {
@@ -7699,6 +7723,7 @@
       "illustration": null,
       "translation": "reviewed",
       "source": "free-exercise-db:Chair_Leg_Extended_Stretch",
+      "timerMode": "countdown",
       "perSide": true
     },
     {
@@ -7737,6 +7762,7 @@
       "illustration": null,
       "translation": "reviewed",
       "source": "free-exercise-db:Chair_Lower_Back_Stretch",
+      "timerMode": "countdown",
       "perSide": true
     },
     {
@@ -7821,6 +7847,7 @@
       "illustration": null,
       "translation": "reviewed",
       "source": "free-exercise-db:Chair_Upper_Body_Stretch",
+      "timerMode": "countdown",
       "perSide": false
     },
     {
@@ -7859,6 +7886,7 @@
       "illustration": null,
       "translation": "reviewed",
       "source": "free-exercise-db:Chest_And_Front_Of_Shoulder_Stretch",
+      "timerMode": "countdown",
       "perSide": false
     },
     {
@@ -8057,6 +8085,7 @@
       "illustration": null,
       "translation": "reviewed",
       "source": "free-exercise-db:Chest_Stretch_on_Stability_Ball",
+      "timerMode": "countdown",
       "perSide": true
     },
     {
@@ -8098,6 +8127,7 @@
       "illustration": null,
       "translation": "reviewed",
       "source": "free-exercise-db:Childs_Pose",
+      "timerMode": "countdown",
       "perSide": false
     },
     {
@@ -8133,6 +8163,7 @@
       "illustration": null,
       "translation": "reviewed",
       "source": "free-exercise-db:Chin_To_Chest_Stretch",
+      "timerMode": "countdown",
       "perSide": false
     },
     {
@@ -9012,6 +9043,7 @@
       "illustration": null,
       "translation": "reviewed",
       "source": "free-exercise-db:Conans_Wheel",
+      "timerMode": "stopwatch",
       "perSide": false
     },
     {
@@ -9261,6 +9293,7 @@
       "illustration": null,
       "translation": "reviewed",
       "source": "free-exercise-db:Crucifix",
+      "timerMode": "stopwatch",
       "perSide": false
     },
     {
@@ -9429,6 +9462,7 @@
       "illustration": null,
       "translation": "reviewed",
       "source": "free-exercise-db:Dancers_Stretch",
+      "timerMode": "countdown",
       "perSide": true
     },
     {
@@ -10576,6 +10610,7 @@
       "illustration": null,
       "translation": "reviewed",
       "source": "free-exercise-db:Downward_Facing_Balance",
+      "timerMode": "countdown",
       "perSide": false
     },
     {
@@ -11847,7 +11882,7 @@
         "back"
       ],
       "equipment": "bodyweight",
-      "logType": "duration",
+      "logType": "reps",
       "steps": {
         "pt-BR": [
           "Sente ou fique em pé, com os pés um pouco afastados.",
@@ -11937,6 +11972,7 @@
       "illustration": null,
       "translation": "reviewed",
       "source": "free-exercise-db:Elbows_Back",
+      "timerMode": "countdown",
       "perSide": false
     },
     {
@@ -12059,6 +12095,7 @@
       "illustration": null,
       "translation": "reviewed",
       "source": "free-exercise-db:Elliptical_Trainer",
+      "timerMode": "stopwatch",
       "perSide": false
     },
     {
@@ -12420,6 +12457,7 @@
       "illustration": null,
       "translation": "reviewed",
       "source": "free-exercise-db:Fan_Bike",
+      "timerMode": "stopwatch",
       "perSide": false
     },
     {
@@ -12464,6 +12502,7 @@
       "illustration": null,
       "translation": "reviewed",
       "source": "free-exercise-db:Farmers_Walk",
+      "timerMode": "stopwatch",
       "perSide": false
     },
     {
@@ -12489,7 +12528,7 @@
         "hamstrings"
       ],
       "equipment": "bodyweight",
-      "logType": "reps",
+      "logType": "duration",
       "steps": {
         "pt-BR": [
           "Comece em uma posição relaxada, com uma perna um pouco à frente. Essa é a posição inicial.",
@@ -12505,6 +12544,7 @@
       "illustration": null,
       "translation": "reviewed",
       "source": "free-exercise-db:Fast_Skipping",
+      "timerMode": "countdown",
       "perSide": false
     },
     {
@@ -12910,6 +12950,7 @@
       "illustration": null,
       "translation": "reviewed",
       "source": "free-exercise-db:Foot-SMR",
+      "timerMode": "countdown",
       "perSide": true
     },
     {
@@ -14153,6 +14194,7 @@
       "illustration": null,
       "translation": "reviewed",
       "source": "free-exercise-db:Hamstring-SMR",
+      "timerMode": "countdown",
       "perSide": true
     },
     {
@@ -14189,6 +14231,7 @@
       "illustration": null,
       "translation": "reviewed",
       "source": "free-exercise-db:Hamstring_Stretch",
+      "timerMode": "countdown",
       "perSide": true
     },
     {
@@ -14812,6 +14855,7 @@
       "illustration": null,
       "translation": "reviewed",
       "source": "free-exercise-db:Hug_A_Ball",
+      "timerMode": "countdown",
       "perSide": false
     },
     {
@@ -14850,6 +14894,7 @@
       "illustration": null,
       "translation": "reviewed",
       "source": "free-exercise-db:Hug_Knees_To_Chest",
+      "timerMode": "countdown",
       "perSide": false
     },
     {
@@ -14974,6 +15019,7 @@
       "illustration": null,
       "translation": "reviewed",
       "source": "free-exercise-db:Iliotibial_Tract-SMR",
+      "timerMode": "countdown",
       "perSide": true
     },
     {
@@ -15732,6 +15778,7 @@
       "illustration": null,
       "translation": "reviewed",
       "source": "free-exercise-db:Intermediate_Groin_Stretch",
+      "timerMode": "countdown",
       "perSide": true
     },
     {
@@ -15766,6 +15813,7 @@
       "illustration": null,
       "translation": "reviewed",
       "source": "free-exercise-db:Intermediate_Hip_Flexor_and_Quad_Stretch",
+      "timerMode": "countdown",
       "perSide": true
     },
     {
@@ -16002,6 +16050,7 @@
       "illustration": null,
       "translation": "reviewed",
       "source": "free-exercise-db:Isometric_Chest_Squeezes",
+      "timerMode": "countdown",
       "perSide": false
     },
     {
@@ -16040,6 +16089,7 @@
       "illustration": null,
       "translation": "reviewed",
       "source": "free-exercise-db:Isometric_Neck_Exercise_-_Front_And_Back",
+      "timerMode": "countdown",
       "perSide": false
     },
     {
@@ -16078,6 +16128,7 @@
       "illustration": null,
       "translation": "reviewed",
       "source": "free-exercise-db:Isometric_Neck_Exercise_-_Sides",
+      "timerMode": "countdown",
       "perSide": true
     },
     {
@@ -16155,6 +16206,7 @@
       "illustration": null,
       "translation": "reviewed",
       "source": "free-exercise-db:IT_Band_and_Glute_Stretch",
+      "timerMode": "countdown",
       "perSide": true
     },
     {
@@ -16443,6 +16495,7 @@
       "illustration": null,
       "translation": "reviewed",
       "source": "free-exercise-db:Jogging_Treadmill",
+      "timerMode": "stopwatch",
       "perSide": false
     },
     {
@@ -16480,6 +16533,7 @@
       "illustration": null,
       "translation": "reviewed",
       "source": "free-exercise-db:Jumping_Jacks",
+      "timerMode": "countdown",
       "perSide": false
     },
     {
@@ -17304,6 +17358,7 @@
       "illustration": null,
       "translation": "reviewed",
       "source": "free-exercise-db:Kickboard_Swimming",
+      "timerMode": "stopwatch",
       "perSide": false
     },
     {
@@ -17387,6 +17442,7 @@
       "illustration": null,
       "translation": "reviewed",
       "source": "free-exercise-db:Knee_Across_The_Body",
+      "timerMode": "countdown",
       "perSide": true
     },
     {
@@ -17411,7 +17467,7 @@
         "quadriceps"
       ],
       "equipment": "bodyweight",
-      "logType": "duration",
+      "logType": "reps",
       "steps": {
         "pt-BR": [
           "Fique em pé com as pernas juntas e as mãos na cintura.",
@@ -17531,7 +17587,7 @@
         "abs"
       ],
       "equipment": "bodyweight",
-      "logType": "reps",
+      "logType": "duration",
       "steps": {
         "pt-BR": [
           "Este exercício educativo melhora a eficiência dos braços na corrida. Comece ajoelhado, com o pé esquerdo à frente e o joelho direito no chão. Pressione o calcanhar da frente para manter ativos os glúteos e os posteriores da coxa.",
@@ -17549,6 +17605,7 @@
       "illustration": null,
       "translation": "reviewed",
       "source": "free-exercise-db:Kneeling_Arm_Drill",
+      "timerMode": "countdown",
       "perSide": false
     },
     {
@@ -17675,6 +17732,7 @@
       "illustration": null,
       "translation": "reviewed",
       "source": "free-exercise-db:Kneeling_Forearm_Stretch",
+      "timerMode": "countdown",
       "perSide": false
     },
     {
@@ -17748,6 +17806,7 @@
       "illustration": null,
       "translation": "reviewed",
       "source": "free-exercise-db:Kneeling_Hip_Flexor",
+      "timerMode": "countdown",
       "perSide": true
     },
     {
@@ -18167,6 +18226,7 @@
       "illustration": null,
       "translation": "reviewed",
       "source": "free-exercise-db:Latissimus_Dorsi-SMR",
+      "timerMode": "countdown",
       "perSide": true
     },
     {
@@ -18324,6 +18384,7 @@
       "illustration": null,
       "translation": "reviewed",
       "source": "free-exercise-db:Leg-Up_Hamstring_Stretch",
+      "timerMode": "countdown",
       "perSide": true
     },
     {
@@ -18890,6 +18951,7 @@
       "illustration": null,
       "translation": "reviewed",
       "source": "free-exercise-db:Looking_At_Ceiling",
+      "timerMode": "countdown",
       "perSide": false
     },
     {
@@ -19088,6 +19150,7 @@
       "illustration": null,
       "translation": "reviewed",
       "source": "free-exercise-db:Lower_Back-SMR",
+      "timerMode": "countdown",
       "perSide": true
     },
     {
@@ -19210,6 +19273,7 @@
       "illustration": null,
       "translation": "reviewed",
       "source": "free-exercise-db:Lying_Bent_Leg_Groin",
+      "timerMode": "countdown",
       "perSide": false
     },
     {
@@ -19455,6 +19519,7 @@
       "illustration": null,
       "translation": "reviewed",
       "source": "free-exercise-db:Lying_Crossover",
+      "timerMode": "countdown",
       "perSide": true
     },
     {
@@ -19607,6 +19672,7 @@
       "illustration": null,
       "translation": "reviewed",
       "source": "free-exercise-db:Lying_Glute",
+      "timerMode": "countdown",
       "perSide": true
     },
     {
@@ -19645,6 +19711,7 @@
       "illustration": null,
       "translation": "reviewed",
       "source": "free-exercise-db:Lying_Hamstring",
+      "timerMode": "countdown",
       "perSide": true
     },
     {
@@ -19808,6 +19875,7 @@
       "illustration": null,
       "translation": "reviewed",
       "source": "free-exercise-db:Lying_Prone_Quadriceps",
+      "timerMode": "countdown",
       "perSide": true
     },
     {
@@ -20385,6 +20453,7 @@
       "illustration": null,
       "translation": "reviewed",
       "source": "free-exercise-db:Middle_Back_Stretch",
+      "timerMode": "countdown",
       "perSide": true
     },
     {
@@ -20491,7 +20560,7 @@
         "hamstrings"
       ],
       "equipment": "bodyweight",
-      "logType": "reps",
+      "logType": "duration",
       "steps": {
         "pt-BR": [
           "Comece na posição de flexão de braço, com o peso apoiado nas mãos e na ponta dos pés. Flexione o joelho e o quadril e traga uma perna para a frente até o joelho ficar mais ou menos embaixo do quadril. Essa é a posição inicial.",
@@ -20505,6 +20574,7 @@
       "illustration": null,
       "translation": "reviewed",
       "source": "free-exercise-db:Mountain_Climbers",
+      "timerMode": "countdown",
       "perSide": false
     },
     {
@@ -20529,7 +20599,7 @@
         "quadriceps"
       ],
       "equipment": "bodyweight",
-      "logType": "reps",
+      "logType": "duration",
       "steps": {
         "pt-BR": [
           "Este exercício melhora sua técnica de corrida para os tiros. Ao correr, flexione bem o joelho, tentando encostar o calcanhar nos glúteos enquanto o quadril se estende.",
@@ -20545,6 +20615,7 @@
       "illustration": null,
       "translation": "reviewed",
       "source": "free-exercise-db:Moving_Claw_Series",
+      "timerMode": "countdown",
       "perSide": false
     },
     {
@@ -20893,6 +20964,7 @@
       "illustration": null,
       "translation": "reviewed",
       "source": "free-exercise-db:Neck-SMR",
+      "timerMode": "countdown",
       "perSide": false
     },
     {
@@ -21056,6 +21128,7 @@
       "illustration": null,
       "translation": "reviewed",
       "source": "free-exercise-db:On-Your-Back_Quad_Stretch",
+      "timerMode": "countdown",
       "perSide": true
     },
     {
@@ -21090,6 +21163,7 @@
       "illustration": null,
       "translation": "reviewed",
       "source": "free-exercise-db:On_Your_Side_Quad_Stretch",
+      "timerMode": "countdown",
       "perSide": true
     },
     {
@@ -21124,6 +21198,7 @@
       "illustration": null,
       "translation": "reviewed",
       "source": "free-exercise-db:One_Arm_Against_Wall",
+      "timerMode": "countdown",
       "perSide": true
     },
     {
@@ -22314,6 +22389,7 @@
       "illustration": null,
       "translation": "reviewed",
       "source": "free-exercise-db:One_Half_Locust",
+      "timerMode": "countdown",
       "perSide": true
     },
     {
@@ -22349,6 +22425,7 @@
       "illustration": null,
       "translation": "reviewed",
       "source": "free-exercise-db:One_Handed_Hang",
+      "timerMode": "countdown",
       "perSide": true
     },
     {
@@ -22390,6 +22467,7 @@
       "illustration": null,
       "translation": "reviewed",
       "source": "free-exercise-db:One_Knee_To_Chest",
+      "timerMode": "countdown",
       "perSide": true
     },
     {
@@ -22651,6 +22729,7 @@
       "illustration": null,
       "translation": "reviewed",
       "source": "free-exercise-db:Overhead_Lat",
+      "timerMode": "countdown",
       "perSide": true
     },
     {
@@ -22778,6 +22857,7 @@
       "illustration": null,
       "translation": "reviewed",
       "source": "free-exercise-db:Overhead_Stretch",
+      "timerMode": "countdown",
       "perSide": false
     },
     {
@@ -22816,6 +22896,7 @@
       "illustration": null,
       "translation": "reviewed",
       "source": "free-exercise-db:Overhead_Triceps",
+      "timerMode": "countdown",
       "perSide": true
     },
     {
@@ -23177,6 +23258,7 @@
       "illustration": null,
       "translation": "reviewed",
       "source": "free-exercise-db:Pelvic_Tilt_Into_Bridge",
+      "timerMode": "countdown",
       "perSide": false
     },
     {
@@ -23212,6 +23294,7 @@
       "illustration": null,
       "translation": "reviewed",
       "source": "free-exercise-db:Peroneals-SMR",
+      "timerMode": "countdown",
       "perSide": true
     },
     {
@@ -23247,6 +23330,7 @@
       "illustration": null,
       "translation": "reviewed",
       "source": "free-exercise-db:Peroneals_Stretch",
+      "timerMode": "countdown",
       "perSide": true
     },
     {
@@ -23365,6 +23449,7 @@
       "illustration": null,
       "translation": "reviewed",
       "source": "free-exercise-db:Piriformis-SMR",
+      "timerMode": "countdown",
       "perSide": true
     },
     {
@@ -23407,6 +23492,7 @@
       "illustration": null,
       "translation": "reviewed",
       "source": "free-exercise-db:Plate_Pinch",
+      "timerMode": "stopwatch",
       "perSide": true
     },
     {
@@ -23655,6 +23741,7 @@
       "illustration": null,
       "translation": "reviewed",
       "source": "free-exercise-db:Posterior_Tibialis_Stretch",
+      "timerMode": "countdown",
       "perSide": true
     },
     {
@@ -24206,6 +24293,7 @@
       "illustration": null,
       "translation": "reviewed",
       "source": "free-exercise-db:Prowler_Sprint",
+      "timerMode": "stopwatch",
       "perSide": false
     },
     {
@@ -24608,6 +24696,7 @@
       "illustration": null,
       "translation": "reviewed",
       "source": "free-exercise-db:Pyramid",
+      "timerMode": "countdown",
       "perSide": false
     },
     {
@@ -24642,6 +24731,7 @@
       "illustration": null,
       "translation": "reviewed",
       "source": "free-exercise-db:Quad_Stretch",
+      "timerMode": "countdown",
       "perSide": true
     },
     {
@@ -24676,6 +24766,7 @@
       "illustration": null,
       "translation": "reviewed",
       "source": "free-exercise-db:Quadriceps-SMR",
+      "timerMode": "countdown",
       "perSide": true
     },
     {
@@ -24916,6 +25007,7 @@
       "illustration": null,
       "translation": "reviewed",
       "source": "free-exercise-db:Recumbent_Bike",
+      "timerMode": "stopwatch",
       "perSide": false
     },
     {
@@ -25723,6 +25815,7 @@
       "illustration": null,
       "translation": "reviewed",
       "source": "free-exercise-db:Rhomboids-SMR",
+      "timerMode": "countdown",
       "perSide": false
     },
     {
@@ -25764,6 +25857,7 @@
       "illustration": null,
       "translation": "reviewed",
       "source": "free-exercise-db:Rickshaw_Carry",
+      "timerMode": "stopwatch",
       "perSide": false
     },
     {
@@ -26233,6 +26327,7 @@
       "illustration": null,
       "translation": "reviewed",
       "source": "free-exercise-db:Round_The_World_Shoulder_Stretch",
+      "timerMode": "countdown",
       "perSide": false
     },
     {
@@ -26271,6 +26366,7 @@
       "illustration": null,
       "translation": "reviewed",
       "source": "free-exercise-db:Rowing_On_Water",
+      "timerMode": "stopwatch",
       "perSide": false
     },
     {
@@ -26310,6 +26406,7 @@
       "illustration": null,
       "translation": "reviewed",
       "source": "free-exercise-db:Runners_Stretch",
+      "timerMode": "countdown",
       "perSide": true
     },
     {
@@ -26813,6 +26910,7 @@
       "illustration": null,
       "translation": "reviewed",
       "source": "free-exercise-db:Seated_Biceps",
+      "timerMode": "countdown",
       "perSide": false
     },
     {
@@ -26938,6 +27036,7 @@
       "illustration": null,
       "translation": "reviewed",
       "source": "free-exercise-db:Seated_Calf_Stretch",
+      "timerMode": "countdown",
       "perSide": true
     },
     {
@@ -27222,6 +27321,7 @@
       "illustration": null,
       "translation": "reviewed",
       "source": "free-exercise-db:Seated_Floor_Hamstring_Stretch",
+      "timerMode": "countdown",
       "perSide": true
     },
     {
@@ -27260,6 +27360,7 @@
       "illustration": null,
       "translation": "reviewed",
       "source": "free-exercise-db:Seated_Front_Deltoid",
+      "timerMode": "countdown",
       "perSide": false
     },
     {
@@ -27298,6 +27399,7 @@
       "illustration": null,
       "translation": "reviewed",
       "source": "free-exercise-db:Seated_Glute",
+      "timerMode": "countdown",
       "perSide": true
     },
     {
@@ -27376,6 +27478,7 @@
       "illustration": null,
       "translation": "reviewed",
       "source": "free-exercise-db:Seated_Hamstring",
+      "timerMode": "countdown",
       "perSide": false
     },
     {
@@ -27412,6 +27515,7 @@
       "illustration": null,
       "translation": "reviewed",
       "source": "free-exercise-db:Seated_Hamstring_and_Calf_Stretch",
+      "timerMode": "countdown",
       "perSide": true
     },
     {
@@ -27698,6 +27802,7 @@
       "illustration": null,
       "translation": "reviewed",
       "source": "free-exercise-db:Seated_Overhead_Stretch",
+      "timerMode": "countdown",
       "perSide": true
     },
     {
@@ -27985,6 +28090,7 @@
       "illustration": null,
       "translation": "reviewed",
       "source": "free-exercise-db:Shadow_Boxing",
+      "timerMode": "countdown",
       "perSide": false
     },
     {
@@ -28049,7 +28155,7 @@
         "back"
       ],
       "equipment": "bodyweight",
-      "logType": "duration",
+      "logType": "reps",
       "steps": {
         "pt-BR": [
           "Com os ombros relaxados e os braços soltos ao lado do corpo (ou no colo, se estiver sentado), gire os ombros com suavidade para a frente, para cima, para trás e para baixo.",
@@ -28168,6 +28274,7 @@
       "illustration": null,
       "translation": "reviewed",
       "source": "free-exercise-db:Shoulder_Stretch",
+      "timerMode": "countdown",
       "perSide": true
     },
     {
@@ -28207,6 +28314,7 @@
       "illustration": null,
       "translation": "reviewed",
       "source": "free-exercise-db:Side_Bridge",
+      "timerMode": "countdown",
       "perSide": true
     },
     {
@@ -28399,6 +28507,7 @@
       "illustration": null,
       "translation": "reviewed",
       "source": "free-exercise-db:Side-Lying_Floor_Stretch",
+      "timerMode": "countdown",
       "perSide": true
     },
     {
@@ -28437,6 +28546,7 @@
       "illustration": null,
       "translation": "reviewed",
       "source": "free-exercise-db:Side_Lying_Groin_Stretch",
+      "timerMode": "countdown",
       "perSide": true
     },
     {
@@ -28469,6 +28579,7 @@
       "illustration": null,
       "translation": "reviewed",
       "source": "free-exercise-db:Side_Neck_Stretch",
+      "timerMode": "countdown",
       "perSide": true
     },
     {
@@ -28636,6 +28747,7 @@
       "illustration": null,
       "translation": "reviewed",
       "source": "free-exercise-db:Side_Wrist_Pull",
+      "timerMode": "countdown",
       "perSide": true
     },
     {
@@ -29277,6 +29389,7 @@
       "illustration": null,
       "translation": "reviewed",
       "source": "free-exercise-db:Skating",
+      "timerMode": "stopwatch",
       "perSide": false
     },
     {
@@ -30952,6 +31065,7 @@
       "illustration": null,
       "translation": "reviewed",
       "source": "free-exercise-db:Spinal_Stretch",
+      "timerMode": "countdown",
       "perSide": true
     },
     {
@@ -31482,6 +31596,7 @@
       "illustration": null,
       "translation": "reviewed",
       "source": "free-exercise-db:Stairmaster",
+      "timerMode": "stopwatch",
       "perSide": false
     },
     {
@@ -31768,6 +31883,7 @@
       "illustration": null,
       "translation": "reviewed",
       "source": "free-exercise-db:Standing_Biceps_Stretch",
+      "timerMode": "countdown",
       "perSide": false
     },
     {
@@ -32225,6 +32341,7 @@
       "illustration": null,
       "translation": "reviewed",
       "source": "free-exercise-db:Standing_Elevated_Quad_Stretch",
+      "timerMode": "countdown",
       "perSide": true
     },
     {
@@ -32303,6 +32420,7 @@
       "illustration": null,
       "translation": "reviewed",
       "source": "free-exercise-db:Standing_Gastrocnemius_Calf_Stretch",
+      "timerMode": "countdown",
       "perSide": true
     },
     {
@@ -32339,6 +32457,7 @@
       "illustration": null,
       "translation": "reviewed",
       "source": "free-exercise-db:Standing_Hamstring_and_Calf_Stretch",
+      "timerMode": "countdown",
       "perSide": true
     },
     {
@@ -32361,7 +32480,7 @@
         "quadriceps"
       ],
       "equipment": "bodyweight",
-      "logType": "duration",
+      "logType": "reps",
       "steps": {
         "pt-BR": [
           "Fique em pé numa perna só, segurando num apoio vertical.",
@@ -32413,6 +32532,7 @@
       "illustration": null,
       "translation": "reviewed",
       "source": "free-exercise-db:Standing_Hip_Flexors",
+      "timerMode": "countdown",
       "perSide": true
     },
     {
@@ -32496,6 +32616,7 @@
       "illustration": null,
       "translation": "reviewed",
       "source": "free-exercise-db:Standing_Lateral_Stretch",
+      "timerMode": "countdown",
       "perSide": true
     },
     {
@@ -33047,6 +33168,7 @@
       "illustration": null,
       "translation": "reviewed",
       "source": "free-exercise-db:Standing_Pelvic_Tilt",
+      "timerMode": "countdown",
       "perSide": false
     },
     {
@@ -33119,6 +33241,7 @@
       "illustration": null,
       "translation": "reviewed",
       "source": "free-exercise-db:Standing_Soleus_And_Achilles_Stretch",
+      "timerMode": "countdown",
       "perSide": true
     },
     {
@@ -33156,6 +33279,7 @@
       "illustration": null,
       "translation": "reviewed",
       "source": "free-exercise-db:Standing_Toe_Touches",
+      "timerMode": "countdown",
       "perSide": false
     },
     {
@@ -33311,6 +33435,7 @@
       "illustration": null,
       "translation": "reviewed",
       "source": "free-exercise-db:Step_Mill",
+      "timerMode": "stopwatch",
       "perSide": false
     },
     {
@@ -33481,6 +33606,7 @@
       "illustration": null,
       "translation": "reviewed",
       "source": "free-exercise-db:Stomach_Vacuum",
+      "timerMode": "countdown",
       "perSide": false
     },
     {
@@ -33850,7 +33976,7 @@
         "hamstrings"
       ],
       "equipment": "bodyweight",
-      "logType": "duration",
+      "logType": "reps",
       "steps": {
         "pt-BR": [
           "Deite de bruços, com o corpo reto, no chão ou em um colchonete. Estenda totalmente os braços à sua frente. Essa é a posição inicial.",
@@ -34277,6 +34403,7 @@
       "illustration": null,
       "translation": "reviewed",
       "source": "free-exercise-db:Swimming_Backstroke",
+      "timerMode": "stopwatch",
       "perSide": false
     },
     {
@@ -34313,6 +34440,7 @@
       "illustration": null,
       "translation": "reviewed",
       "source": "free-exercise-db:Swimming_Breaststroke",
+      "timerMode": "stopwatch",
       "perSide": false
     },
     {
@@ -34350,6 +34478,7 @@
       "illustration": null,
       "translation": "reviewed",
       "source": "free-exercise-db:Swimming_Butterfly",
+      "timerMode": "stopwatch",
       "perSide": false
     },
     {
@@ -34476,6 +34605,7 @@
       "illustration": null,
       "translation": "reviewed",
       "source": "free-exercise-db:The_Straddle",
+      "timerMode": "countdown",
       "perSide": false
     },
     {
@@ -34716,6 +34846,7 @@
       "illustration": null,
       "translation": "reviewed",
       "source": "free-exercise-db:Trail_Running_Walking",
+      "timerMode": "stopwatch",
       "perSide": false
     },
     {
@@ -34835,6 +34966,7 @@
       "illustration": null,
       "translation": "reviewed",
       "source": "free-exercise-db:Tricep_Side_Stretch",
+      "timerMode": "countdown",
       "perSide": true
     },
     {
@@ -34991,6 +35123,7 @@
       "illustration": null,
       "translation": "reviewed",
       "source": "free-exercise-db:Triceps_Stretch",
+      "timerMode": "countdown",
       "perSide": true
     },
     {
@@ -35305,6 +35438,7 @@
       "illustration": null,
       "translation": "reviewed",
       "source": "free-exercise-db:Upper_Back-Leg_Grab",
+      "timerMode": "countdown",
       "perSide": false
     },
     {
@@ -35337,6 +35471,7 @@
       "illustration": null,
       "translation": "reviewed",
       "source": "free-exercise-db:Upper_Back_Stretch",
+      "timerMode": "countdown",
       "perSide": false
     },
     {
@@ -35497,6 +35632,7 @@
       "illustration": null,
       "translation": "reviewed",
       "source": "free-exercise-db:Upward_Stretch",
+      "timerMode": "countdown",
       "perSide": false
     },
     {
@@ -36478,6 +36614,7 @@
       "illustration": null,
       "translation": "reviewed",
       "source": "free-exercise-db:Worlds_Greatest_Stretch",
+      "timerMode": "countdown",
       "perSide": true
     },
     {
@@ -36499,7 +36636,7 @@
       ],
       "secondaryMuscles": [],
       "equipment": "bodyweight",
-      "logType": "duration",
+      "logType": "reps",
       "steps": {
         "pt-BR": [
           "Fique em pé com a postura reta e os pés afastados na largura dos ombros. Levante os braços para os lados até ficarem totalmente estendidos, paralelos ao chão e na altura dos ombros. Dica: o tronco e os braços devem formar a letra \"T\", com as palmas para baixo. Essa é a posição inicial.",
@@ -36638,6 +36775,7 @@
       "illustration": null,
       "translation": "reviewed",
       "source": "free-exercise-db:Yoke_Walk",
+      "timerMode": "stopwatch",
       "perSide": false
     },
     {
@@ -38203,6 +38341,7 @@
       },
       "illustration": null,
       "source": "per-side-catalogo.csv",
+      "timerMode": "stopwatch",
       "perSide": false
     },
     {
@@ -38413,6 +38552,7 @@
       },
       "illustration": null,
       "source": "per-side-catalogo.csv",
+      "timerMode": "stopwatch",
       "perSide": false
     },
     {
@@ -38830,6 +38970,7 @@
       },
       "illustration": null,
       "source": "per-side-catalogo.csv",
+      "timerMode": "countdown",
       "perSide": false
     },
     {
@@ -39812,6 +39953,7 @@
       },
       "illustration": null,
       "source": "per-side-catalogo.csv",
+      "timerMode": "countdown",
       "perSide": true
     },
     {
@@ -40144,6 +40286,7 @@
       },
       "illustration": null,
       "source": "per-side-catalogo.csv",
+      "timerMode": "countdown",
       "perSide": true
     },
     {
@@ -40388,6 +40531,7 @@
       },
       "illustration": null,
       "source": "per-side-catalogo.csv",
+      "timerMode": "countdown",
       "perSide": false
     },
     {
@@ -40554,6 +40698,7 @@
       },
       "illustration": null,
       "source": "per-side-catalogo.csv",
+      "timerMode": "stopwatch",
       "perSide": false
     },
     {
@@ -40640,6 +40785,7 @@
       },
       "illustration": null,
       "source": "per-side-catalogo.csv",
+      "timerMode": "countdown",
       "perSide": false
     },
     {
@@ -40684,6 +40830,7 @@
       },
       "illustration": null,
       "source": "per-side-catalogo.csv",
+      "timerMode": "stopwatch",
       "perSide": false
     },
     {
@@ -40852,6 +40999,7 @@
       },
       "illustration": null,
       "source": "per-side-catalogo.csv",
+      "timerMode": "countdown",
       "perSide": false
     },
     {
@@ -40937,6 +41085,7 @@
       },
       "illustration": null,
       "source": "per-side-catalogo.csv",
+      "timerMode": "stopwatch",
       "perSide": false
     },
     {
@@ -41893,6 +42042,7 @@
       },
       "illustration": null,
       "source": "per-side-catalogo.csv",
+      "timerMode": "stopwatch",
       "perSide": false
     },
     {
@@ -42609,6 +42759,7 @@
       },
       "illustration": null,
       "source": "per-side-catalogo.csv",
+      "timerMode": "countdown",
       "perSide": false
     },
     {
@@ -42895,6 +43046,7 @@
       },
       "illustration": null,
       "source": "per-side-catalogo.csv",
+      "timerMode": "countdown",
       "perSide": false
     },
     {
@@ -43596,6 +43748,7 @@
       },
       "illustration": null,
       "source": "per-side-catalogo.csv",
+      "timerMode": "countdown",
       "perSide": false
     },
     {
@@ -44796,6 +44949,7 @@
       },
       "illustration": null,
       "source": "per-side-catalogo.csv",
+      "timerMode": "countdown",
       "perSide": false
     },
     {
@@ -45212,6 +45366,7 @@
       },
       "illustration": null,
       "source": "per-side-catalogo.csv",
+      "timerMode": "countdown",
       "perSide": false
     },
     {
@@ -45416,6 +45571,7 @@
       },
       "illustration": null,
       "source": "per-side-catalogo.csv",
+      "timerMode": "countdown",
       "perSide": false
     },
     {
@@ -45500,6 +45656,7 @@
       },
       "illustration": null,
       "source": "per-side-catalogo.csv",
+      "timerMode": "countdown",
       "perSide": false
     },
     {
@@ -45542,6 +45699,7 @@
       },
       "illustration": null,
       "source": "per-side-catalogo.csv",
+      "timerMode": "countdown",
       "perSide": false
     },
     {
@@ -45752,6 +45910,7 @@
       },
       "illustration": null,
       "source": "per-side-catalogo.csv",
+      "timerMode": "countdown",
       "perSide": false
     },
     {
@@ -46457,6 +46616,7 @@
       },
       "illustration": null,
       "source": "per-side-catalogo.csv",
+      "timerMode": "countdown",
       "perSide": true
     },
     {
@@ -46542,6 +46702,7 @@
       },
       "illustration": null,
       "source": "per-side-catalogo.csv",
+      "timerMode": "countdown",
       "perSide": false
     },
     {
@@ -46664,6 +46825,7 @@
       },
       "illustration": null,
       "source": "per-side-catalogo.csv",
+      "timerMode": "countdown",
       "perSide": false
     },
     {
@@ -46706,6 +46868,7 @@
       },
       "illustration": null,
       "source": "per-side-catalogo.csv",
+      "timerMode": "countdown",
       "perSide": true
     },
     {
@@ -46912,6 +47075,7 @@
       },
       "illustration": null,
       "source": "per-side-catalogo.csv",
+      "timerMode": "countdown",
       "perSide": false
     },
     {
@@ -46997,6 +47161,7 @@
       },
       "illustration": null,
       "source": "per-side-catalogo.csv",
+      "timerMode": "countdown",
       "perSide": false
     },
     {
@@ -47502,7 +47667,7 @@
       ],
       "secondaryMuscles": [],
       "equipment": "bodyweight",
-      "logType": "duration",
+      "logType": "reps",
       "steps": {
         "en-US": [
           "Lie on your back and lift your legs to tabletop or straight at an angle.",
@@ -47641,6 +47806,7 @@
       },
       "illustration": null,
       "source": "per-side-catalogo.csv",
+      "timerMode": "countdown",
       "perSide": true
     },
     {
@@ -49838,6 +50004,7 @@
       },
       "illustration": null,
       "source": "per-side-catalogo.csv",
+      "timerMode": "countdown",
       "perSide": false
     },
     {
@@ -50700,6 +50867,7 @@
       },
       "illustration": null,
       "source": "per-side-catalogo.csv",
+      "timerMode": "countdown",
       "perSide": true
     },
     {
@@ -50742,6 +50910,7 @@
       },
       "illustration": null,
       "source": "per-side-catalogo.csv",
+      "timerMode": "countdown",
       "perSide": false
     },
     {
@@ -50863,6 +51032,7 @@
       },
       "illustration": null,
       "source": "per-side-catalogo.csv",
+      "timerMode": "countdown",
       "perSide": false
     },
     {
@@ -50949,6 +51119,7 @@
       },
       "illustration": null,
       "source": "per-side-catalogo.csv",
+      "timerMode": "countdown",
       "perSide": false
     },
     {
@@ -50992,6 +51163,7 @@
       },
       "illustration": null,
       "source": "per-side-catalogo.csv",
+      "timerMode": "countdown",
       "perSide": false
     },
     {
@@ -51156,6 +51328,7 @@
       },
       "illustration": null,
       "source": "per-side-catalogo.csv",
+      "timerMode": "countdown",
       "perSide": true
     },
     {
@@ -51525,6 +51698,7 @@
       },
       "illustration": null,
       "source": "per-side-catalogo.csv",
+      "timerMode": "countdown",
       "perSide": false
     },
     {
@@ -51608,6 +51782,7 @@
       },
       "illustration": null,
       "source": "per-side-catalogo.csv",
+      "timerMode": "countdown",
       "perSide": false
     },
     {
@@ -51652,6 +51827,7 @@
       },
       "illustration": null,
       "source": "per-side-catalogo.csv",
+      "timerMode": "countdown",
       "perSide": true
     },
     {
@@ -51693,6 +51869,7 @@
       },
       "illustration": null,
       "source": "per-side-catalogo.csv",
+      "timerMode": "countdown",
       "perSide": false
     },
     {
@@ -51938,6 +52115,7 @@
       },
       "illustration": null,
       "source": "per-side-catalogo.csv",
+      "timerMode": "countdown",
       "perSide": true
     },
     {
@@ -52021,6 +52199,7 @@
       },
       "illustration": null,
       "source": "per-side-catalogo.csv",
+      "timerMode": "countdown",
       "perSide": false
     },
     {
@@ -52268,6 +52447,7 @@
       },
       "illustration": null,
       "source": "per-side-catalogo.csv",
+      "timerMode": "countdown",
       "perSide": false
     },
     {
@@ -52311,6 +52491,7 @@
       },
       "illustration": null,
       "source": "per-side-catalogo.csv",
+      "timerMode": "countdown",
       "perSide": false
     },
     {
@@ -52642,6 +52823,7 @@
       },
       "illustration": null,
       "source": "per-side-catalogo.csv",
+      "timerMode": "countdown",
       "perSide": true
     },
     {
@@ -53016,6 +53198,7 @@
       },
       "illustration": null,
       "source": "per-side-catalogo.csv",
+      "timerMode": "countdown",
       "perSide": true
     },
     {
@@ -53181,6 +53364,7 @@
       },
       "illustration": null,
       "source": "per-side-catalogo.csv",
+      "timerMode": "countdown",
       "perSide": false
     },
     {
@@ -53308,6 +53492,7 @@
       },
       "illustration": null,
       "source": "per-side-catalogo.csv",
+      "timerMode": "countdown",
       "perSide": false
     },
     {
@@ -53436,6 +53621,7 @@
       },
       "illustration": null,
       "source": "per-side-catalogo.csv",
+      "timerMode": "countdown",
       "perSide": true
     },
     {
@@ -53479,6 +53665,7 @@
       },
       "illustration": null,
       "source": "per-side-catalogo.csv",
+      "timerMode": "countdown",
       "perSide": false
     },
     {
@@ -53648,6 +53835,7 @@
       },
       "illustration": null,
       "source": "per-side-catalogo.csv",
+      "timerMode": "countdown",
       "perSide": true
     },
     {
@@ -53894,6 +54082,7 @@
       },
       "illustration": null,
       "source": "per-side-catalogo.csv",
+      "timerMode": "countdown",
       "perSide": true
     },
     {
@@ -54015,6 +54204,7 @@
       },
       "illustration": null,
       "source": "per-side-catalogo.csv",
+      "timerMode": "countdown",
       "perSide": false
     },
     {
@@ -54172,6 +54362,7 @@
       },
       "illustration": null,
       "source": "per-side-catalogo.csv",
+      "timerMode": "countdown",
       "perSide": true
     },
     {
@@ -54467,6 +54658,7 @@
       },
       "illustration": null,
       "source": "per-side-catalogo.csv",
+      "timerMode": "countdown",
       "perSide": false
     },
     {
@@ -54598,6 +54790,7 @@
       },
       "illustration": null,
       "source": "per-side-catalogo.csv",
+      "timerMode": "countdown",
       "perSide": false
     },
     {
@@ -54641,6 +54834,7 @@
       },
       "illustration": null,
       "source": "per-side-catalogo.csv",
+      "timerMode": "countdown",
       "perSide": true
     },
     {
@@ -54770,6 +54964,7 @@
       },
       "illustration": null,
       "source": "per-side-catalogo.csv",
+      "timerMode": "countdown",
       "perSide": true
     },
     {
@@ -55062,6 +55257,7 @@
       },
       "illustration": null,
       "source": "per-side-catalogo.csv",
+      "timerMode": "countdown",
       "perSide": true
     },
     {
@@ -55357,6 +55553,7 @@
       },
       "illustration": null,
       "source": "per-side-catalogo.csv",
+      "timerMode": "countdown",
       "perSide": true
     },
     {
@@ -55481,6 +55678,7 @@
       },
       "illustration": null,
       "source": "per-side-catalogo.csv",
+      "timerMode": "countdown",
       "perSide": true
     },
     {
@@ -55526,6 +55724,7 @@
       },
       "illustration": null,
       "source": "per-side-catalogo.csv",
+      "timerMode": "countdown",
       "perSide": true
     },
     {
@@ -55568,6 +55767,7 @@
       },
       "illustration": null,
       "source": "per-side-catalogo.csv",
+      "timerMode": "countdown",
       "perSide": true
     },
     {
@@ -55695,6 +55895,7 @@
       },
       "illustration": null,
       "source": "per-side-catalogo.csv",
+      "timerMode": "countdown",
       "perSide": false
     },
     {
@@ -55864,6 +56065,7 @@
       },
       "illustration": null,
       "source": "per-side-catalogo.csv",
+      "timerMode": "countdown",
       "perSide": false
     },
     {
@@ -56075,6 +56277,7 @@
       },
       "illustration": null,
       "source": "per-side-catalogo.csv",
+      "timerMode": "countdown",
       "perSide": false
     },
     {
@@ -56158,6 +56361,7 @@
       },
       "illustration": null,
       "source": "per-side-catalogo.csv",
+      "timerMode": "countdown",
       "perSide": false
     },
     {
@@ -56324,6 +56528,7 @@
       },
       "illustration": null,
       "source": "per-side-catalogo.csv",
+      "timerMode": "countdown",
       "perSide": true
     },
     {
@@ -56452,6 +56657,7 @@
       },
       "illustration": null,
       "source": "per-side-catalogo.csv",
+      "timerMode": "countdown",
       "perSide": false
     },
     {
@@ -56664,6 +56870,7 @@
       },
       "illustration": null,
       "source": "per-side-catalogo.csv",
+      "timerMode": "countdown",
       "perSide": false
     },
     {
@@ -56788,6 +56995,7 @@
       },
       "illustration": null,
       "source": "per-side-catalogo.csv",
+      "timerMode": "countdown",
       "perSide": false
     },
     {
@@ -56994,6 +57202,7 @@
       },
       "illustration": null,
       "source": "per-side-catalogo.csv",
+      "timerMode": "countdown",
       "perSide": false
     },
     {
@@ -57375,6 +57584,7 @@
       },
       "illustration": null,
       "source": "per-side-catalogo.csv",
+      "timerMode": "countdown",
       "perSide": false
     },
     {
@@ -57460,6 +57670,7 @@
       },
       "illustration": null,
       "source": "per-side-catalogo.csv",
+      "timerMode": "countdown",
       "perSide": true
     },
     {
@@ -57592,6 +57803,7 @@
       },
       "illustration": null,
       "source": "per-side-catalogo.csv",
+      "timerMode": "countdown",
       "perSide": true
     },
     {
@@ -57848,6 +58060,7 @@
       },
       "illustration": null,
       "source": "per-side-catalogo.csv",
+      "timerMode": "countdown",
       "perSide": true
     },
     {
@@ -57891,6 +58104,7 @@
       },
       "illustration": null,
       "source": "per-side-catalogo.csv",
+      "timerMode": "countdown",
       "perSide": true
     },
     {
@@ -57976,6 +58190,7 @@
       },
       "illustration": null,
       "source": "per-side-catalogo.csv",
+      "timerMode": "countdown",
       "perSide": true
     },
     {
@@ -58018,6 +58233,7 @@
       },
       "illustration": null,
       "source": "per-side-catalogo.csv",
+      "timerMode": "countdown",
       "perSide": true
     },
     {
@@ -58099,6 +58315,7 @@
       },
       "illustration": null,
       "source": "per-side-catalogo.csv",
+      "timerMode": "countdown",
       "perSide": true
     },
     {
@@ -58262,6 +58479,7 @@
       },
       "illustration": null,
       "source": "per-side-catalogo.csv",
+      "timerMode": "countdown",
       "perSide": true
     },
     {
@@ -58515,6 +58733,7 @@
       },
       "illustration": null,
       "source": "per-side-catalogo.csv",
+      "timerMode": "countdown",
       "perSide": true
     },
     {
@@ -58641,6 +58860,7 @@
       },
       "illustration": null,
       "source": "per-side-catalogo.csv",
+      "timerMode": "countdown",
       "perSide": true
     },
     {

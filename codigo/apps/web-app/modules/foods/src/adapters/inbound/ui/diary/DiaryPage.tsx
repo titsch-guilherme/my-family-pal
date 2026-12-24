@@ -191,7 +191,7 @@ export function DiaryPage() {
   if ((contextQuery.isError && !context) || (diary.isError && !diary.data) || !context || !diary.data) {
     return (
       <Screen centered gap={4} topBar={topBar}>
-        <EmptyState role="alert" tone="danger" title={t.common.loadError} actions={<Button variant="outline" onClick={() => void (contextQuery.isError ? contextQuery.refetch() : diary.refetch())}>{t.common.retry}</Button>} />
+        <EmptyState role="alert" tone="danger" title={t.common.loadError} actions={<Button variant="outline" onClick={() => void (contextQuery.isError || !context ? contextQuery.refetch() : diary.refetch())}>{t.common.retry}</Button>} />
       </Screen>
     );
   }
@@ -249,7 +249,7 @@ export function DiaryPage() {
           // MealLog's planned item (3-aprovado): the portion, then "Planejado" in semibold.
           meta: (
             <>
-              {plannedPortion(p.portion)} · <span className="mfp-nutri-planned">{t.diary.planned}</span>
+              {plannedPortion(p, p.portion)} · <span className="mfp-nutri-planned">{t.diary.planned}</span>
             </>
           ),
           kcal: `${kcal(p.kcal)} kcal`,
@@ -268,7 +268,7 @@ export function DiaryPage() {
                   <>
                     {`${t.diary.onTheMenu}: `}
                     <strong>{plan.recipeName}</strong>
-                    {` · ${plannedPortion(plan.portion)} · ${kcal(plan.kcal)} kcal`}
+                    {` · ${plannedPortion(plan, plan.portion)} · ${kcal(plan.kcal)} kcal`}
                   </>
                 ),
                 action: (

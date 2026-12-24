@@ -33,7 +33,7 @@ Um módulo (`01-identidade-e-familia`) ou uma lista de telas. Sem argumento, per
    - **Para conferir:** o mesmo bloco que continua como era em outro estado ou em outra tela da capacidade. Decida item por item: é a mesma coisa (leve a mudança) ou é diferente de propósito.
    - **Diferença que é intenção do responsável** (só no celular, só nesse estado): não contorne. Leve no lote de decisões; com a `DEC-NNN`, registre em `consistencia.aceitos` na `config.json` da auditoria do módulo (`tela`, `checagem`, `contem`, `motivo`, `decisao`).
    - No resumo da rodada, inclua uma seção "O que a máquina achou": os achados para conferir e a tabela por tamanho (navegação, painéis, grade, dock) das telas que mudaram, de `consistencia-prototipo.json`. O responsável lê só o que sobrou.
-5. **Rodada de reaprovação** só com o que mudou: `/revisar-requisito <modulo>`, entregue com `/preparar-revisao` (caminho absoluto e servidor no Mac).
+5. **Rodada de reaprovação** só com o que mudou: `/revisar-requisito <modulo>`, entregue com `/preparar-revisao` (artefato; no Mac, também caminho absoluto e servidor).
 6. **Avisar** as threads de plataforma, com a branch e o SHA, e pedir que tragam com `/merge-seguro` depois do merge na branch de integração (ferramenta primeiro). Não circule por cherry-pick.
 7. Decisões do responsável na reaprovação viram `DEC-NNN` no mesmo turno.
 

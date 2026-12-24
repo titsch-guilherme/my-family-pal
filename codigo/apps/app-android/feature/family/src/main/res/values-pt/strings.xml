@@ -211,6 +211,20 @@
     <string name="preferences_units_training_load">Carga dos treinos</string>
     <string name="preferences_units_food">Alimentos</string>
     <string name="preferences_units_fixed_note">Energia fica sempre em kcal, e dobras cutâneas, em mm.</string>
+    <string name="preferences_training">Padrões de treino</string>
+    <string name="preferences_training_meta">%1$s × %2$s · %1$s × %3$s s por tempo · descanso %4$s</string>
+    <string name="preferences_training_body">Valem para os exercícios que entrarem nos seus treinos daqui em diante. Os que já estão nos treinos não mudam.</string>
+    <string name="preferences_training_body_dependent">Valem para os exercícios que entrarem nos treinos de %1$s daqui em diante. Os que já estão nos treinos não mudam.</string>
+    <string name="preferences_training_sets">Séries</string>
+    <string name="preferences_training_reps">Repetições</string>
+    <string name="preferences_training_seconds">Tempo por série</string>
+    <string name="preferences_training_rest">Descanso entre séries</string>
+    <string name="preferences_training_unit_seconds">s</string>
+    <string name="preferences_training_unit_minutes">min</string>
+    <string name="preferences_training_sets_invalid">Use de 1 a 20 séries.</string>
+    <string name="preferences_training_reps_invalid">Use de 1 a 200 repetições.</string>
+    <string name="preferences_training_seconds_invalid">Use de 5 a 7.200 segundos.</string>
+    <string name="preferences_training_rest_invalid">Use de 0:00 a 10:00.</string>
 
     <string name="dependent_meta">Menor de idade · gerenciado por você</string>
     <string name="dependent_meta_other">Menor de idade</string>

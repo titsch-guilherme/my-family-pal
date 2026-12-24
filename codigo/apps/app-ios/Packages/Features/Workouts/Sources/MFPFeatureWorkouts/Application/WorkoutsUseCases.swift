@@ -272,7 +272,7 @@ public struct WorkoutsUseCases: Sendable {
         }
         var s = SessionRules.start(id: ids.uuid(), workout: workout, memberId: member.id, recordedBy: viewer.memberId, at: now,
                                    freeName: freeName, history: [:])
-        s.member = .init(name: member.name)
+        s.member = .init(name: member.name, dependent: member.isDependent)
         await store.save(s)
         return s
     }

@@ -347,9 +347,12 @@ public struct FinishWorkoutSessionRequest: Codable, Equatable, Sendable {
     public let useTodayLoadsAsTargets: Bool?
     public let saveAsNewWorkoutName: String?
     public let recordedBy: String?
+    /// Tempo total em pausa (RN-SAU-EXECUCAO-014); fica de fora sem pausa.
+    public let pausedSeconds: Int?
     public init(familyId: String, memberId: String, sessionId: String, workoutId: String?, startedAt: String, finishedAt: String,
                 exercises: [FinishSessionExerciseDTO], note: String?, updateWorkout: Bool?, useTodayLoadsAsTargets: Bool?,
-                saveAsNewWorkoutName: String?, recordedBy: String?) {
+                saveAsNewWorkoutName: String?, recordedBy: String?, pausedSeconds: Int? = nil) {
+        self.pausedSeconds = pausedSeconds
         self.familyId = familyId; self.memberId = memberId; self.sessionId = sessionId; self.workoutId = workoutId
         self.startedAt = startedAt; self.finishedAt = finishedAt; self.exercises = exercises; self.note = note
         self.updateWorkout = updateWorkout; self.useTodayLoadsAsTargets = useTodayLoadsAsTargets
@@ -358,7 +361,7 @@ public struct FinishWorkoutSessionRequest: Codable, Equatable, Sendable {
 
     private enum CodingKeys: String, CodingKey {
         case familyId, memberId, sessionId, workoutId, startedAt, finishedAt, exercises, note, updateWorkout, useTodayLoadsAsTargets
-        case saveAsNewWorkoutName, recordedBy
+        case saveAsNewWorkoutName, recordedBy, pausedSeconds
     }
 
     /// `workoutId` is required by the contract and is `null` for a free workout: it is never left out (found by the
@@ -371,5 +374,6 @@ public struct FinishWorkoutSessionRequest: Codable, Equatable, Sendable {
         try c.encodeIfPresent(note, forKey: .note); try c.encodeIfPresent(updateWorkout, forKey: .updateWorkout)
         try c.encodeIfPresent(useTodayLoadsAsTargets, forKey: .useTodayLoadsAsTargets)
         try c.encodeIfPresent(saveAsNewWorkoutName, forKey: .saveAsNewWorkoutName); try c.encodeIfPresent(recordedBy, forKey: .recordedBy)
+        try c.encodeIfPresent(pausedSeconds, forKey: .pausedSeconds)
     }
 }

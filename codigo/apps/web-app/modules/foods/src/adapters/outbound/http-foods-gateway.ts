@@ -2,7 +2,7 @@
 // role come from the identity service (QRY-GetMyContext), as the account module reads them.
 
 import { uiLocale } from '@mfp/web-navigation';
-import { command, isHttpError, query, type HttpClient } from '@mfp/web-networking';
+import { command, isHttpError, query, readYourWritesOf, type HttpClient } from '@mfp/web-networking';
 import { withTimeZone } from './nutrition-http-client.ts';
 import type { DietaryRestrictions, FoodDiary, MemberTargets, RecentAndFavorites, RecipeHit, Suggestion } from '../../domain/diary.ts';
 import type { FoodDetail, FoodPage, FoodsContext } from '../../domain/food.ts';
@@ -22,12 +22,16 @@ interface MemberItem {
 
 export function createHttpFoodsGateway(client: HttpClient): FoodsGateway {
   const http = withTimeZone(client);
+  /** What this session wrote, shared with every module of the same API client: the Home waits for it (ADR-0078, DEC-900). */
+  const versions = readYourWritesOf(client);
   const signal = (call?: Call) => (call?.signal ? { signal: call.signal } : {});
   const get = <T>(service: 'nutrition' | 'family' | 'health', name: string, params: Record<string, string>, call?: Call) =>
     query<T>(http, { service, name, params, ...signal(call) });
   const send = async <T = Record<string, unknown>>(name: string, body: object, service: 'nutrition' | 'health' = 'nutrition'): Promise<T> => {
     try {
-      return ((await command<T>(http, { service, name, body })).result ?? {}) as T;
+      const accepted = await command<T>(http, { service, name, body });
+      versions.record(accepted.versions);
+      return (accepted.result ?? {}) as T;
     } catch (error) {
       const problem = isHttpError(error) ? error.problem : undefined;
       const code = problem?.code as string | undefined;
@@ -44,7 +48,11 @@ export function createHttpFoodsGateway(client: HttpClient): FoodsGateway {
       let memberNames: Record<string, string> = {};
       let members: FoodsContext['members'] = [];
       try {
-        const page = await get<{ items: MemberItem[] }>('family', 'ListFamilyMembers', { familyId, limit: '100' }, call);
+        const page = await versions.read(
+          familyId,
+          (minVersion) => get<{ items: MemberItem[] }>('family', 'ListFamilyMembers', { familyId, limit: '100', ...(minVersion === undefined ? {} : { minVersion: String(minVersion) }) }, call),
+          call?.signal,
+        );
         memberNames = Object.fromEntries(page.items.flatMap((m) => [[m.memberId, m.displayName], ...(m.userId ? [[m.userId, m.displayName]] : [])]));
         // A dependent opens only their own diary (DEC-101); an adult, every active member.
         members = page.items
@@ -69,6 +77,7 @@ export function createHttpFoodsGateway(client: HttpClient): FoodsGateway {
     addFoodMeasure: async (familyId, foodId, measure) => void (await send('AddFoodMeasure', { familyId, foodId, measure })),
     setFoodAllergens: async (familyId, foodId, allergens, notForDiets) =>
       void (await send('SetFoodAllergens', { familyId, foodId, allergens: [...allergens], notForDiets: [...notForDiets] })),
+    setFoodMenuMeals: async (familyId, foodId, meals) => void (await send('SetFoodMenuMeals', { familyId, foodId, meals: [...meals] })),
     getFoodDiary: (familyId, memberId, date, call) => get<FoodDiary>('nutrition', 'GetFoodDiary', { familyId, memberId, date }, call),
     listRecentAndFavoriteItems: (familyId, memberId, call) => get<RecentAndFavorites>('nutrition', 'ListRecentAndFavoriteItems', { familyId, memberId }, call),
     logFood: async (familyId, input) => {

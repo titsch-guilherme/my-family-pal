@@ -3,7 +3,7 @@ id: ADR-0071
 status: aprovado
 deriva_de: [ADR-0013, ADR-0015, ADR-0066, ADR-0067, 01-requisitos-funcionais/01-identidade-e-familia/capacidades/autenticacao-email-senha, 98-prompt/2026-12-14-001-login-por-email-e-senha.md, 08-governanca/riscos/README.md]
 afeta: [app-android, app-ios, web-app, servico-identidade-familia, codigo/infra, codigo/contratos, codigo/e2e-mobile, codigo/e2e-web, 03-arquitetura/01-sistema/05-seguranca-e-autenticacao, 03-arquitetura/01-sistema/06-integracoes]
-atualizado: 2026-12-13
+atualizado: 2026-12-24
 aprovado_em: 2026-12-13   # revisão holística (01-identidade-e-familia)
 ---
 
@@ -91,6 +91,8 @@ Os nomes de hoje ficam (o código e as jornadas E2E já os usam):
 ### 8. Diretriz 4.8: o que resolve e o que não resolve
 
 O login por e-mail e senha próprio atende o critério (1), só nome e e-mail (`RN-IDF-SENHA-002`), e o (3), sem rastreio para anúncios. O critério (2), **manter o e-mail privado**, não é garantido pelo app: quem usa iCloud+ pode criar a conta com um endereço do "Ocultar meu e-mail" sugerido pelo próprio teclado do iOS no campo de e-mail, e isso deve ser explicado nas notas para o revisor, mas a leitura fica com a Apple. Por isso o risco **cai, mas não some**. Sign in with Apple atende os três critérios por construção e fica como `BL-IDF-AUTH-04`, a decidir antes da primeira submissão (PQ-221).
+
+Quando o login com a Apple for revisto, avaliar junto a **conexão com o iCloud por conta** para as agendas externas do módulo 08: hoje o iCloud entra só por link ([ADR-0088](0088-agendas-externas-somente-leitura.md); pedido do responsável em 2026-12-24, `DEC-1246`).
 
 ## Alternativas consideradas
 

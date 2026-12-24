@@ -9,6 +9,8 @@
  */
 export type RecordKind =
   | 'food'
+  /** Meals the family marked on a food, its own or of the base catalog, id `<foodId>` (RN-ALI-ALIMENTO-021). */
+  | 'foodmeals'
   | 'guard'
   /** Diary entry, id `<memberId>#<date>#<entryId>` (a member's day is a prefix). */
   | 'entry'
@@ -25,7 +27,9 @@ export type RecordKind =
   | 'recipe'
   | 'menu'
   /** A setup guide a member dismissed, id `<memberId>#<guide>` (RN-ALI-CARDAPIO-014: `menu`). */
-  | 'guide';
+  | 'guide'
+  /** Warnings of a week's menu a member dismissed, id `<memberId>#<weekStart>` (RN-ALI-CARDAPIO-015). */
+  | 'menuwarnings';
 
 export interface DomainEvent {
   /** Contract name, e.g. `FoodCreated` (`mfp.nutrition.FoodCreated.v1`). */

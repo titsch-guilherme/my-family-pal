@@ -68,9 +68,13 @@ export const routes = {
     workout: (workoutId: string) => `/workouts/${seg(workoutId)}`,
     /** New workout form (RF-SAU-TREINO-003); the Home's first step opens it (RN-INI-PASSOS-001). */
     create: () => '/workouts/new',
+    /** The open session of whoever is using the app; with the workout, that one. */
+    session: (workoutId?: string) => (workoutId ? `/workouts/session?workout=${seg(workoutId)}` : '/workouts/session'),
   },
   goals: {
     root: (memberId?: string) => forMember('/goals', memberId),
+    /** New goal form; the Home's guide opens it (RN-INI-PASSOS-004). */
+    create: () => '/goals/new',
   },
   /** Medidas (seção de Saúde, módulo 03; montada pelo módulo `goals`). */
   measurements: {
@@ -82,6 +86,10 @@ export const routes = {
   },
   assistant: {
     root: () => '/assistant',
+    /** The person's own conversations (RF-IA-CONVERSA-009). */
+    conversations: () => '/assistant/conversations',
+    /** What the assistant did on behalf of the person (RF-IA-LIMITES-013). */
+    actions: () => '/assistant/actions',
   },
 } as const;
 

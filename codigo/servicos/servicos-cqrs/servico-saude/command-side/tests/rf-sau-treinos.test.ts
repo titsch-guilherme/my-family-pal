@@ -69,6 +69,62 @@ describe('RF-SAU-TREINO-003 Criar treino', () => {
     expect(await h.refused(PEOPLE.lia, 'CreateWorkout', { memberId: 'marina', name: 'X', exercises: [{ exerciseId: EX.bench, sets: [{ reps: 5 }] }] }, 403)).toBe('dependent-own-data-only');
     expect(await h.refused(PEOPLE.lia, 'CreateWorkout', { memberId: THEO, name: 'X', exercises: [{ exerciseId: EX.bench, sets: [{ reps: 5 }] }] }, 403)).toBe('dependent-own-data-only');
   });
+
+  const exercises = [{ exerciseId: EX.bench, sets: [{ reps: 10 }] }];
+
+  it('[RF-SAU-TREINO-003] C06 Entra no plano por padrão (decidido em 2026-12-15, TRE-06)', async () => {
+    const h = await makeHarness();
+    const { a, b, c } = await abc(h);
+    const planId = await cyclePlan(h, [a, b, c, null, a, b, c, null]);
+    await quickLog(h, c, '2026-12-07T10:00:00.000Z');
+    const before = h.doc<Plan>('PLAN', planId) as Plan;
+    const workoutId = await h.created(PEOPLE.guilherme, 'CreateWorkout', { memberId: 'guilherme', name: 'Braços', exercises, placement: { cycle: 'end' } });
+    const plan = h.doc<Plan>('PLAN', planId) as Plan;
+    expect(plan.cycle).toHaveLength(9);
+    expect(plan.cycle?.[8]).toEqual({ workoutId });
+    // O que já foi feito não muda de lugar.
+    expect(plan.lastPosition).toBe(before.lastPosition);
+    expect(h.events().slice(-2)).toEqual(['WorkoutCreated', 'WorkoutPlanSet']);
+    // Um plano por estrutura não tem dia da semana, e vai até 28 dias; nada é salvo quando o lugar é recusado.
+    const saved = h.repo.docs.size;
+    expect(await h.refused(PEOPLE.guilherme, 'CreateWorkout', { memberId: 'guilherme', name: 'X', exercises, placement: { weekday: 'mon' } })).toBe('plan-placement-invalid');
+    await cyclePlan(h, Array.from({ length: 28 }, () => a), 'guilherme', planId);
+    expect(await h.refused(PEOPLE.guilherme, 'CreateWorkout', { memberId: 'guilherme', name: 'X', exercises, placement: { cycle: 'end' } })).toBe('plan-cycle-full');
+    expect(h.repo.docs.size).toBe(saved);
+  });
+
+  it('[RF-SAU-TREINO-003] C07 Dia da semana no plano semanal', async () => {
+    const h = await makeHarness();
+    const { a, b, c } = await abc(h, 'marina');
+    const planId = await h.created(PEOPLE.marina, 'SetWorkoutPlan', { memberId: 'marina', plan: { name: 'Semana ABC', model: 'weekly', days: weekly({ mon: a, wed: b, fri: c }, '18:00') } });
+    const place = (weekday: string) => h.created(PEOPLE.marina, 'CreateWorkout', { memberId: 'marina', name: 'Treino D', exercises, placement: { weekday } });
+    const day = (weekday: string) => (h.doc<Plan>('PLAN', planId) as Plan).days?.find((d) => d.weekday === weekday);
+    const onRest = await place('tue');
+    expect(day('tue')).toMatchObject({ workoutId: onRest, time: null });
+    // Num dia que já tem treino, o novo toma o lugar, no mesmo horário, e o antigo vira livre.
+    const replacing = await place('wed');
+    expect(day('wed')).toMatchObject({ workoutId: replacing, time: '18:00' });
+    expect(h.doc<Workout>('WORKOUT', b)).toBeDefined();
+    expect(await h.refused(PEOPLE.marina, 'CreateWorkout', { memberId: 'marina', name: 'X', exercises, placement: { cycle: 'end' } })).toBe('plan-placement-invalid');
+  });
+
+  it('[RF-SAU-TREINO-003] C08 Treino livre', async () => {
+    const h = await makeHarness();
+    const { a } = await abc(h);
+    const planId = await cyclePlan(h, [a, null]);
+    const before = h.doc<Plan>('PLAN', planId);
+    await h.created(PEOPLE.guilherme, 'CreateWorkout', { memberId: 'guilherme', name: 'Braços', exercises });
+    expect(h.doc<Plan>('PLAN', planId)).toEqual(before);
+    expect(h.events().at(-1)).toBe('WorkoutCreated');
+  });
+
+  it('[RF-SAU-TREINO-003] C09 Sem plano de treino ativo', async () => {
+    const h = await makeHarness();
+    // O plano foi arquivado enquanto o treino era montado: o treino é salvo, livre.
+    const workoutId = await h.created(PEOPLE.guilherme, 'CreateWorkout', { memberId: 'guilherme', name: 'Braços', exercises, placement: { cycle: 'end' } });
+    expect(h.doc<Workout>('WORKOUT', workoutId)).toBeDefined();
+    expect(h.events()).toEqual(['WorkoutCreated']);
+  });
 });
 
 describe('RF-SAU-TREINO-004 Editar treino', () => {
@@ -198,6 +254,32 @@ describe('RF-SAU-TREINO-007 Registrar sessão rápida', () => {
     expect(h.doc<Session>('SESSION', result.sessionId)).toMatchObject({ memberId: 'lia', recordedBy: 'lia' });
     const marinaWorkout = await h.simpleWorkout('marina', 'Treino M');
     expect(await h.refused(PEOPLE.lia, 'LogWorkoutSession', { memberId: 'marina', sessionId: 'S-X', workoutId: marinaWorkout, performedAt: '2026-12-08T10:00:00.000Z' }, 403)).toBe('dependent-own-data-only');
+  });
+
+  it('[RF-SAU-TREINO-007] C04 Registro rápido sem a execução (pedido de 2026-12-15, TRE-02)', async () => {
+    const h = await makeHarness();
+    const { a, b, c } = await abc(h);
+    const planId = await cyclePlan(h, [a, b, c, null]);
+    await quickLog(h, a, '2026-12-07T10:00:00.000Z');
+    const { sessionId, planPosition } = await quickLog(h, b, '2026-12-08T11:14:00.000Z');
+    expect(planPosition).toBe(1);
+    expect(h.doc<Session>('SESSION', sessionId)).toMatchObject({ mode: 'quick', durationMinutes: 50, exercises: [] });
+    expect(h.doc<Plan>('PLAN', planId)?.lastPosition).toBe(1);
+  });
+
+  it('[RF-SAU-TREINO-007] C05 Registro rápido de um dia anterior', async () => {
+    const h = await makeHarness();
+    const { a, b } = await abc(h);
+    await cyclePlan(h, [a, b]);
+    const yesterday = '2026-12-07T21:00:00.000Z';
+    const { sessionId, planPosition } = await quickLog(h, a, yesterday);
+    expect(planPosition).toBe(0);
+    expect(h.doc<Session>('SESSION', sessionId)?.performedAt).toBe(yesterday);
+    const log = (performedAt: string) => ({ memberId: 'guilherme', sessionId: 'S-OLD', workoutId: b, performedAt });
+    expect(await h.refused(PEOPLE.guilherme, 'LogWorkoutSession', log('2026-12-09T12:00:00.000Z'))).toBe('future-date');
+    // São Paulo (UTC-3): 8 November starts at 03:00Z. The whole day 30 days ago is accepted; the minute before is not.
+    expect(await h.refused(PEOPLE.guilherme, 'LogWorkoutSession', log('2026-11-08T02:59:00.000Z'))).toBe('date-too-old');
+    await h.ok(PEOPLE.guilherme, 'LogWorkoutSession', log('2026-11-08T03:00:00.000Z'));
   });
 
   it('data futura é recusada', async () => {

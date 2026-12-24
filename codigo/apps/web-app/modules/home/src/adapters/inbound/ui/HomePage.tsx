@@ -1,11 +1,11 @@
-// Início (07-inicio, approved prototype 05-design/telas/3-aprovado/inicio/Inicio): greeting, first steps, notice stack,
-// next meal, next workout, shortcuts and the assistant entry, in this reading order (RN-INI-RESUMO-008). Each card asks
-// its owning module and loads or fails on its own (RN-INI-RESUMO-007, -009).
+// Início (07-inicio, approved prototype 05-design/telas/3-aprovado/inicio/InicioPainel): greeting, the day of whoever is
+// using the app, the guide of a new family, the notice stack, then the widgets of today, of the streak and of the week,
+// the shortcuts and the assistant, in this reading order at every size (RN-INI-PAINEL-002). Each widget loads or fails on
+// its own (RN-INI-PAINEL-011).
 
 import {
   ASSISTIVE_ONLY,
   Avatar,
-  Badge,
   Banner,
   Button,
   DataStatus,
@@ -19,70 +19,28 @@ import {
   useScreenRefresh,
   useSnackbar,
   useWindowSizeClass,
+  WidgetCelebration,
+  WidgetGrid,
+  widgetRowClass,
 } from '@mfp/ui';
-import { routes, updateMemberPreferences, type ShortcutOption } from '@mfp/web-navigation';
+import { publishWorkoutInProgress, routes, updateMemberPreferences, type ShortcutOption } from '@mfp/web-navigation';
 import { useMainNavigation } from '@mfp/web-navigation/react';
 import type { UseQueryResult } from '@tanstack/react-query';
-import { useCallback, useMemo } from 'react';
+import { Fragment, useCallback, useEffect, useMemo, useState, type MouseEvent, type ReactNode } from 'react';
 import { useOptionalSession } from '@mfp/web-auth/react';
 import { Link } from 'react-router';
-import { weekStartOf } from '../../../domain/calendar.ts';
+import { localDate, weekStartOf } from '../../../domain/calendar.ts';
 import { firstName, greetingPeriod } from '../../../domain/greeting.ts';
-import type { MealSlot } from '../../../domain/meals.ts';
-import type { NextWorkout } from '../../../domain/next-workout.ts';
 import type { Notice } from '../../../domain/notices.ts';
-import type { FirstStepId } from '../../../domain/first-steps.ts';
-import { useHomeData, useNow, type HomeLaunched } from './home-state.ts';
+import { bestStreak, celebratesNow, todayOf, diaryIsEmpty, diaryRings, familyWeek, goalWidget, menuWeek, panelOrder, todayMenu, todayWorkouts, trainingWeek, type DayProgress, type PanelSlot } from '../../../domain/panel.ts';
+import { useCelebrationStore } from '../../../di/home-dependencies.tsx';
+import { celebrationText, longDate, weekRange } from './format.ts';
+import { GuideCard } from './GuideCard.tsx';
+import { useHomeData, useNow, type HomeData, type HomeLaunched } from './home-state.ts';
+import { Glyph, ICON } from './icons.tsx';
+import { DiaryWidget, EnergyWidget, FullDayWidget, GoalsWidget, MenuWeekWidget, StreakWidget, TodayMenuWidget, TodayWorkoutWidget, TrainingWeekWidget, WidgetError, WidgetSkeleton } from './PanelWidgets.tsx';
 import { t } from './texts.ts';
 import './home.css';
-
-const locale = () => (typeof document !== 'undefined' && document.documentElement.lang) || 'pt-BR';
-
-/** "Terça-feira, 8 de dezembro" in the app language and the device time zone (RN-INI-RESUMO-001). */
-function longDate(now: Date): string {
-  const text = new Intl.DateTimeFormat(locale(), { weekday: 'long', day: 'numeric', month: 'long' }).format(now);
-  return text.charAt(0).toUpperCase() + text.slice(1);
-}
-
-/** "7 a 13 de dezembro" / "December 7 to 13": the menu week, with the menu module's catalog texts. */
-function weekRange(weekStart: string): string {
-  const start = new Date(`${weekStart}T12:00:00`);
-  const end = new Date(start);
-  end.setDate(end.getDate() + 6);
-  const month = (d: Date) => new Intl.DateTimeFormat(locale(), { month: 'long' }).format(d);
-  const day = (d: Date) => String(d.getDate());
-  return start.getMonth() === end.getMonth()
-    ? t.menu.rangeSameMonth(day(start), day(end), month(end))
-    : t.menu.rangeTwoMonths(day(start), month(start), day(end), month(end));
-}
-
-const MEAL_LABEL: Record<MealSlot, () => string> = {
-  breakfast: () => t.nutrition.breakfast,
-  lunch: () => t.nutrition.lunch,
-  afternoon_snack: () => t.nutrition.afternoonSnack,
-  dinner: () => t.nutrition.dinner,
-  late_snack: () => t.nutrition.lateSnack,
-};
-
-function workoutWhen(w: NextWorkout): string {
-  const d = w.day;
-  const day = !d
-    ? ''
-    : d.kind === 'date'
-      ? new Intl.DateTimeFormat(locale(), { weekday: 'long' }).format(d.date)
-      : d.kind === 'today'
-        ? t.nutrition.today
-        : t.nutrition.tomorrow;
-  const when = [day, w.time ?? ''].filter(Boolean).join(' ');
-  return when ? t.workouts.nextWorkout(when) : t.workouts.nextWorkout('').replace(/ · $/, '');
-}
-
-const STEP: Record<FirstStepId, { readonly label: () => string; readonly to: () => string }> = {
-  'add-members': { label: () => t.home.stepAddMembers, to: () => routes.family.root() },
-  'first-recipe': { label: () => t.home.stepFirstRecipe, to: () => routes.recipes.create() },
-  'first-workout': { label: () => t.home.stepFirstWorkout, to: () => routes.workouts.create() },
-  'talk-to-assistant': { label: () => t.home.stepTalkToAssistant, to: () => routes.assistant.root() },
-};
 
 function shortcutLabel(s: ShortcutOption): string {
   if (s.section) {
@@ -106,21 +64,8 @@ function shortcutLabel(s: ShortcutOption): string {
   return destinations[s.destination] ?? s.destination;
 }
 
+const SHORTCUT_ICON: Readonly<Record<string, string>> = ICON;
 const ACCENT: Record<string, string> = { nutrition: 'alimentacao', health: 'saude', assistant: 'assistente' };
-const SHORTCUT_ICON: Record<string, string> = {
-  nutrition: 'M7 3v8M4 3v5a3 3 0 0 0 3 3 3 3 0 0 0 3-3V3M7 11v10M17 21V3c-2.5 1.5-3.5 4-3.5 7.5 0 1.7 1.5 2.5 3.5 2.5',
-  health: 'M3 12h4l2-6 4 12 2-6h6',
-  assistant: 'M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z',
-  family: 'M16 20v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 18.5V20M10 12a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7M20 20v-1.5a3.5 3.5 0 0 0-2.5-3.3M15.5 5.2a3.5 3.5 0 0 1 0 6.6',
-  measurements: 'M4 17 17 4l3 3L7 20zM8 13l2 2M11 10l2 2M14 7l2 2',
-};
-
-const Glyph = ({ d }: { readonly d: string }) => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <path d={d} />
-  </svg>
-);
-
 /** The card's error in its own place, with "Tentar de novo" (RF-INI-RESUMO-007 C01). */
 function CardError(props: { readonly text: string; readonly query: UseQueryResult<unknown> }) {
   return (
@@ -129,9 +74,6 @@ function CardError(props: { readonly text: string; readonly query: UseQueryResul
     </Banner>
   );
 }
-
-/** Space the size of the card while it loads for the first time (RF-INI-RESUMO-007 C05). */
-const Placeholder = ({ kind }: { readonly kind: 'stack' | 'row' | 'entry' }) => <div className={`ini-skeleton ini-skeleton--${kind}`} aria-hidden="true" />;
 
 /**
  * The top of the notice stack. Its action opens a screen that changes family data (generate or approve the menu): offline
@@ -149,7 +91,7 @@ function NoticeCard(props: { readonly notices: readonly Notice[]; readonly onlin
   const overline =
     props.notices.length > 1 ? t.home.noticePosition(1, props.notices.length) : top.kind === 'failed-invite' ? '' : t.home.noticeMenuWeek(weekRange(top.weekStart));
   return (
-    <section className="mfp-card mfp-card--brand" aria-labelledby="ini-notice-title">
+    <section className={`mfp-card mfp-card--brand ${widgetRowClass}`} aria-labelledby="ini-notice-title">
       {overline ? <p className="mfp-card__overline">{overline}</p> : null}
       <p className="mfp-card__title mfp-card__title--display" id="ini-notice-title">
         {view.title}
@@ -175,46 +117,143 @@ function NoticeCard(props: { readonly notices: readonly Notice[]; readonly onlin
   );
 }
 
+type Source = UseQueryResult<unknown>;
+
+/** What a widget shows out of its sources: the content, its error (with a retry of what failed) or its space. */
+function fromSources(sources: readonly Source[], skeleton: ReactNode, error: (retry: () => void) => ReactNode, content: () => ReactNode): ReactNode {
+  const failed = sources.filter((q) => q.isLoadingError);
+  if (failed.length) return error(() => failed.forEach((q) => void q.refetch()));
+  return sources.some((q) => q.data === undefined) ? skeleton : content();
+}
+
+/** True while the day just completed is being celebrated: once a day on this device (RF-INI-PAINEL-007 C04). */
+function useCelebration(memberId: string, today: string, day: DayProgress | undefined): boolean {
+  const store = useCelebrationStore();
+  const [shown, setShown] = useState<string | null>(null);
+  useEffect(() => {
+    if (!celebratesNow(day, today, store.last(memberId))) return;
+    store.celebrated(memberId, today);
+    setShown(today);
+  }, [store, memberId, today, day]);
+  return day?.complete === true && shown === today;
+}
+
+/** The widgets of today, of the streak and of the week, in the fixed order of RN-INI-PAINEL-002. */
+function Panel({ data, launched, now, onGenerate }: { readonly data: HomeData; readonly launched: HomeLaunched; readonly now: Date; readonly onGenerate: (event: MouseEvent) => void }) {
+  const { places, streak, dayHealth } = data;
+  const { members, menus, nutrition, health, earlier } = data.queries;
+  const me = data.me!;
+  const shown = data.members ?? [];
+  const today = localDate(now);
+  const training = dayHealth?.members.find((m) => m.memberId === me);
+  const daySources: readonly Source[] = [nutrition, ...(launched.workouts ? [health] : [])];
+  const day = useMemo(() => todayOf(me, nutrition.data, launched.workouts ? health.data : 'hidden'), [me, nutrition.data, launched.workouts, health.data]);
+  const celebrate = useCelebration(me, today, nutrition.data?.date === today && streak ? day : undefined);
+
+  // The record is the member's preference and only grows (INI-P-21).
+  const record = streak ? bestStreak(data.bestStreak, streak) : 0;
+  useEffect(() => {
+    if (record > (data.bestStreak ?? 0)) updateMemberPreferences({ homeBestStreak: record });
+  }, [record, data.bestStreak]);
+
+  const rect = <WidgetSkeleton kind="rect" />;
+  const square = <WidgetSkeleton kind="square" />;
+  const slots: Record<PanelSlot, () => ReactNode> = {
+    diary: () =>
+      fromSources([members, nutrition], rect, (retry) => <WidgetError format="rect" title={t.home.widgetDiary} text={t.home.diaryLoadError} onRetry={retry} />, () => (
+        // Without Health the ticks are not known: the rings show, without them.
+        <DiaryWidget rings={diaryRings(shown, nutrition.data!, !launched.workouts ? undefined : (health.data ?? null))} empty={diaryIsEmpty(nutrition.data!)} places={places} />
+      )),
+    menuToday: () =>
+      fromSources([menus], rect, (retry) => <WidgetError format="rect" title={t.home.widgetMenuToday} text={t.home.mealLoadError} onRetry={retry} />, () => (
+        <TodayMenuWidget menu={todayMenu(menus.data!, now)} today={today} weekStart={weekStartOf(now)} onGenerate={onGenerate} />
+      )),
+    workoutToday: () =>
+      fromSources([members, health], rect, (retry) => <WidgetError format="rect" title={t.nav.workoutsSection} text={t.home.workoutsLoadError} onRetry={retry} />, () => (
+        <TodayWorkoutWidget workouts={todayWorkouts(shown, health.data!, me)} places={places} />
+      )),
+    celebration: () =>
+      celebrate && streak ? <WidgetCelebration title={t.home.celebrateTitle}>{celebrationText(streak.days, training?.days.find((d) => d.date === today)?.workoutRequired === true)}</WidgetCelebration> : null,
+    fullDay: () =>
+      fromSources(daySources, square, (retry) => <WidgetError format="circle" text={t.home.fullDayLoadError} onRetry={retry} />, () => <FullDayWidget day={day!} training={training?.today.state === 'in_progress'} />),
+    streak: () =>
+      fromSources([members, ...daySources, ...(earlier.isLoadingError ? [earlier] : [])], square, (retry) => <WidgetError format="circle" text={t.home.streakLoadError} onRetry={retry} />, () =>
+        streak ? <StreakWidget streak={streak} best={record} familyDays={familyWeek(shown, nutrition.data!, dayHealth, now)} /> : square,
+      ),
+    menuWeek: () =>
+      fromSources([menus, nutrition], rect, (retry) => <WidgetError format="rect" title={t.home.widgetMenuWeek} text={t.home.mealLoadError} onRetry={retry} />, () => (
+        <MenuWeekWidget week={menuWeek(menus.data!, nutrition.data!, me, now)} onGenerate={onGenerate} />
+      )),
+    // The error of today's workout already speaks for both widgets of Workouts, as the prototype draws it.
+    workoutWeek: () => fromSources([members, health], square, () => null, () => <TrainingWeekWidget week={trainingWeek(shown, health.data!, now)} today={today} places={places} />),
+    goals: () =>
+      fromSources([members, health], square, (retry) => <WidgetError format="circle" text={t.home.goalsLoadError} onRetry={retry} />, () => <GoalsWidget goal={goalWidget(shown, health.data!, me)} places={places} />),
+  };
+  return panelOrder(launched).map((slot) => <Fragment key={slot}>{slots[slot]()}</Fragment>);
+}
+
 export function HomePage() {
   const now = useNow();
   const navigation = useMainNavigation();
-  const launched = useMemo((): HomeLaunched => {
+  const launchedHere = useMemo((): HomeLaunched => {
     const ids = navigation?.launched;
     const sections = navigation?.sections;
     const on = (destination: string, section: string) => (!ids || ids.includes(destination as never)) && (!sections || sections.includes(`${destination}/${section}`));
-    return { assistant: !ids || ids.includes('assistant'), menu: on('nutrition', 'menu'), recipes: on('nutrition', 'recipes'), workouts: on('health', 'workouts') };
+    return {
+      assistant: !ids || ids.includes('assistant'),
+      diary: on('nutrition', 'diary'),
+      menu: on('nutrition', 'menu'),
+      recipes: on('nutrition', 'recipes'),
+      workouts: on('health', 'workouts'),
+      goals: on('health', 'goals'),
+    };
   }, [navigation?.launched, navigation?.sections]);
-  const assistantLaunched = launched.assistant;
-  const data = useHomeData(now, launched);
+  const data = useHomeData(now, launchedHere);
+  const { launched } = data;
   const online = useOnlineStatus();
+  // The module tour waits for this answer: it opens neither before there is a family (RN-ONB-MODULOS-001) nor over a
+  // workout in progress (RN-ONB-MODULOS-002). Said once the summary is read, or once it is known that it will not come.
+  const { trainingNow } = data;
+  useEffect(() => {
+    publishWorkoutInProgress(trainingNow);
+    return () => publishWorkoutInProgress(null);
+  }, [trainingNow]);
   const snackbar = useSnackbar();
   // "Atualizar" shows from medium (the prototype's TopBar); on the phone it stays for screen readers and the keyboard.
   const wide = useWindowSizeClass() !== 'compact';
 
-  const cardQueries = [data.context, data.queries.menus, data.queries.plan, data.queries.invites, data.queries.steps] as readonly UseQueryResult<unknown>[];
-  const loaded = cardQueries.filter((q) => q.data !== undefined);
+  const loaded = data.all.filter((q) => q.data !== undefined);
   const savedAt = loaded.length ? Math.max(...loaded.map((q) => q.dataUpdatedAt)) : 0;
   const time = savedAt ? formatDataTime(savedAt) : '';
-  const refetch = useCallback(async () => refetchSucceeded(await Promise.all(cardQueries.map((q) => (q.isEnabled === false ? undefined : q.refetch())))), [cardQueries]);
+  const refetch = useCallback(async () => refetchSucceeded(await Promise.all(data.all.map((q) => (q.isEnabled === false ? undefined : q.refetch())))), [data.all]);
   const onOffline = useCallback(() => snackbar({ text: t.data.offlinePull(time) }), [snackbar, time]);
   const { refresh, refreshing, announcement, failed } = useScreenRefresh({ refetch, online, onOffline, doneText: t.data.refreshed, failedText: t.data.refreshFailedShowing(time) });
   const offlineAction = useCallback(() => snackbar({ text: t.data.offlineAction }), [snackbar]);
+  // Generating a menu changes family data: offline it does not open, it says why (RF-INI-RESUMO-007 C04).
+  const onGenerate = useCallback(
+    (event: MouseEvent) => {
+      if (online) return;
+      event.preventDefault();
+      offlineAction();
+    },
+    [online, offlineAction],
+  );
 
   // While GetMyContext loads, the name the session already has (the greeting shows from the first frame, as in the
   // prototype's "carregando" state).
   const session = useOptionalSession();
-  const name = firstName(data.context.data?.displayName ?? session.session?.user.name ?? '');
+  const { context, menus, invites, nutrition } = data.queries;
+  const name = firstName(context.data?.displayName ?? session.session?.user.name ?? '');
   const period = greetingPeriod(now);
   const greeting = name ? (period === 'morning' ? t.home.greetingMorning(name) : period === 'afternoon' ? t.home.greetingAfternoon(name) : t.home.greetingEvening(name)) : '';
   // Opened or reloaded offline: nothing is kept between reloads (RN-APP-DADOS-002), so the first read waits for the
   // network; the screen says so instead of loading forever (RN-APP-DADOS-004, CMP-005 of cr01).
-  // A refresh that fails keeps the cards it had, with the banner (CMP-003 of cr01): cards show their error only when the
-  // first read failed (`isLoadingError`, not `isError`).
-  const waitingForNetwork = isWaitingForNetwork(data.context);
-  const firstLoad = data.context.isPending && !waitingForNetwork;
-  const background = cardQueries.some((q) => q.isFetching && q.data !== undefined);
+  // A refresh that fails keeps the widgets it had, with the banner (CMP-003 of cr01): a widget shows its error only when
+  // the first read failed (`isLoadingError`, not `isError`).
+  const waitingForNetwork = isWaitingForNetwork(context);
+  const firstLoad = context.isPending && !waitingForNetwork;
+  const background = data.all.some((q) => q.isFetching && q.data !== undefined);
   const shortcuts = navigation?.shortcuts ?? [];
-  const { menus, plan, invites, steps } = data.queries;
 
   return (
     <>
@@ -225,7 +264,7 @@ export function HomePage() {
         actions={
           <>
             <IconButton label={t.data.refresh} className={wide ? undefined : ASSISTIVE_ONLY} aria-disabled={refreshing || undefined} onClick={() => void refresh()}>
-              <Glyph d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7" />
+              <Glyph d={ICON.refresh} />
             </IconButton>
             {name ? (
               <Link to={routes.account.profile()} className="ini-avatar-link" aria-label={t.profile.title}>
@@ -243,107 +282,37 @@ export function HomePage() {
           announcement={announcement}
         />
         {firstLoad ? (
-          <div className="ini-grid" aria-busy="true" aria-label={t.home.loading}>
-            <Placeholder kind="stack" />
-            <Placeholder kind="row" />
-            <Placeholder kind="row" />
-            <div className="ini-full">
-              <Placeholder kind="entry" />
-            </div>
-          </div>
+          <WidgetGrid aria-busy="true" aria-label={t.home.loading}>
+            <WidgetSkeleton kind="energy" />
+            <WidgetSkeleton kind="rect" />
+            <WidgetSkeleton kind="rect" />
+            <WidgetSkeleton kind="rect" />
+            <WidgetSkeleton kind="square" />
+            <WidgetSkeleton kind="square" />
+          </WidgetGrid>
         ) : waitingForNetwork ? (
           <EmptyState role="status" title={t.data.offlineAction} />
-        ) : data.context.isLoadingError ? (
-          <CardError text={t.common.loadError} query={data.context} />
+        ) : context.isLoadingError ? (
+          <CardError text={t.common.loadError} query={context} />
         ) : (
-          <div className="ini-grid">
-            {/* RF-INI-PASSOS-001 to -003 */}
-            {steps.isLoadingError ? (
-              <CardError text={t.home.stepsLoadError} query={steps} />
-            ) : data.steps === undefined && steps.isFetching ? (
-              <Placeholder kind="row" />
-            ) : data.steps ? (
-              <section className="mfp-card" aria-labelledby="ini-steps-title">
-                <div className="ini-card-head">
-                  <h2 className="mfp-card__title mfp-card__title--display" id="ini-steps-title">
-                    {t.home.stepsTitle}
-                  </h2>
-                  <Button variant="text" size="sm" onClick={() => updateMemberPreferences({ firstStepsDismissed: true })}>
-                    {t.home.dismiss}
-                  </Button>
-                </div>
-                <ul className="mfp-list mfp-list--divided ini-steps">
-                  {data.steps
-                    .filter((s) => !s.done)
-                    .map((s) => (
-                      <li key={s.id}>
-                        <Link className="mfp-list-item mfp-list-item--compact" to={STEP[s.id].to()}>
-                          <span className="mfp-list-item__content">
-                            <span className="mfp-list-item__title">{STEP[s.id].label()}</span>
-                          </span>
-                          <span className="mfp-list-item__trailing">
-                            <svg className="mfp-list-item__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                              <path d="M9 6l6 6-6 6" />
-                            </svg>
-                          </span>
-                        </Link>
-                      </li>
-                    ))}
-                </ul>
-              </section>
+          <WidgetGrid>
+            {data.familyId && launched.diary && !nutrition.isLoadingError ? (
+              nutrition.data ? <EnergyWidget me={data.me!} nutrition={nutrition.data} /> : <WidgetSkeleton kind="energy" />
             ) : null}
-
+            {data.guide ? <GuideCard tabs={data.guide} /> : null}
             {/* RF-INI-RESUMO-002 */}
             {menus.isLoadingError || invites.isLoadingError ? (
-              <CardError text={t.home.noticesLoadError} query={menus.isLoadingError ? menus : invites} />
-            ) : data.notices === undefined ? (
-              data.familyId ? <Placeholder kind="stack" /> : null
-            ) : data.notices.length ? (
+              <div className={widgetRowClass}>
+                <CardError text={t.home.noticesLoadError} query={menus.isLoadingError ? menus : invites} />
+              </div>
+            ) : data.notices?.length ? (
               <NoticeCard notices={data.notices} online={online} onOffline={offlineAction} />
             ) : null}
-
-            {/* RF-INI-RESUMO-003 */}
-            {menus.isLoadingError ? (
-              <CardError text={t.home.mealLoadError} query={menus} />
-            ) : data.meal === undefined ? (
-              data.familyId ? <Placeholder kind="row" /> : null
-            ) : data.meal ? (
-              <Link className="mfp-card" to={routes.menu.week(weekStartOf(new Date(`${data.meal.meal.date}T12:00:00`)), data.meal.meal.date)}>
-                <div className="mfp-card__header">
-                  <span className="mfp-list-item__icon mfp-list-item__icon--alimentacao" aria-hidden="true">
-                    <Glyph d={SHORTCUT_ICON.nutrition!} />
-                  </span>
-                  <div className="ini-card-text">
-                    <p className="mfp-card__overline">{t.home.nextMeal(data.meal.tomorrow ? `${MEAL_LABEL[data.meal.meal.meal]()} · ${t.nutrition.tomorrow}` : MEAL_LABEL[data.meal.meal.meal]())}</p>
-                    <p className="mfp-card__title">{data.meal.meal.recipeName}</p>
-                  </div>
-                  {data.meal.draft ? <Badge tone="warning">{t.menu.statusDraft}</Badge> : null}
-                </div>
-              </Link>
-            ) : null}
-
-            {/* RF-INI-RESUMO-004 */}
-            {plan.isLoadingError ? (
-              <CardError text={t.home.workoutLoadError} query={plan} />
-            ) : data.workout === undefined ? (
-              data.familyId ? <Placeholder kind="row" /> : null
-            ) : data.workout ? (
-              <Link className="mfp-card" to={routes.workouts.workout(data.workout.workoutId)}>
-                <div className="mfp-card__header">
-                  <span className="mfp-list-item__icon mfp-list-item__icon--saude" aria-hidden="true">
-                    <Glyph d={SHORTCUT_ICON.health!} />
-                  </span>
-                  <div className="ini-card-text">
-                    <p className="mfp-card__overline">{workoutWhen(data.workout)}</p>
-                    <p className="mfp-card__title">{data.workout.name}</p>
-                  </div>
-                </div>
-              </Link>
-            ) : null}
+            {data.familyId ? <Panel data={data} launched={launched} now={now} onGenerate={onGenerate} /> : null}
 
             {/* RF-INI-ATALHO-001 */}
             {shortcuts.length ? (
-              <section className="ini-full" aria-labelledby="ini-shortcuts-title">
+              <section className={widgetRowClass} aria-labelledby="ini-shortcuts-title">
                 <h2 className="mfp-text-title ini-shortcuts-title" id="ini-shortcuts-title">
                   {t.home.shortcutsTitle}
                 </h2>
@@ -351,7 +320,7 @@ export function HomePage() {
                   {shortcuts.map((s) => (
                     <Link key={s.id} className="mfp-card ini-shortcut" to={s.to}>
                       <span className={`mfp-list-item__icon${ACCENT[s.destination] ? ` mfp-list-item__icon--${ACCENT[s.destination]}` : ''}`} aria-hidden="true">
-                        <Glyph d={SHORTCUT_ICON[s.section ?? ''] ?? SHORTCUT_ICON[s.destination] ?? SHORTCUT_ICON.family!} />
+                        <Glyph d={SHORTCUT_ICON[s.section ?? ''] ?? SHORTCUT_ICON[s.destination] ?? ICON.family} />
                       </span>
                       <span className="mfp-card__title">{shortcutLabel(s)}</span>
                     </Link>
@@ -361,11 +330,11 @@ export function HomePage() {
             ) : null}
 
             {/* RF-INI-RESUMO-005 and -006: the assistant entry only when the Assistant is launched here */}
-            {assistantLaunched ? (
-              <div className="mfp-composer mfp-composer--entry ini-full">
+            {launched.assistant ? (
+              <div className={`mfp-composer mfp-composer--entry ini-composer ${widgetRowClass}`}>
                 <Link className="mfp-composer__bar" to={routes.assistant.root()}>
                   <svg className="mfp-composer__spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    <path d={SHORTCUT_ICON.assistant!} />
+                    <path d={ICON.assistant} />
                   </svg>
                   <span className="mfp-composer__placeholder">{t.home.assistantEntry}</span>
                   <span className="mfp-icon-button mfp-icon-button--filled" aria-hidden="true">
@@ -374,7 +343,7 @@ export function HomePage() {
                 </Link>
               </div>
             ) : null}
-          </div>
+          </WidgetGrid>
         )}
       </div>
     </>

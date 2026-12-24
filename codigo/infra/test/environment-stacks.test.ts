@@ -91,6 +91,8 @@ describe.each(['dev', 'prod'] as const)('environment app %s', (env) => {
 
   it('synthesizes with cdk-nag and has the service stacks', () => {
     expect(services.map((s) => s.name.replace(`mfp-${env}-`, '')).sort()).toEqual([
+      // Only in dev until the assistant opens in prod.
+      ...(env === 'dev' ? ['svc-agente'] : []),
       'svc-alimentacao',
       'svc-identidade-familia',
       'svc-lista-de-espera',
@@ -120,6 +122,65 @@ describe.each(['dev', 'prod'] as const)('environment app %s', (env) => {
     expect(new Set(routes.filter((r) => r.auth !== 'NONE').map((r) => r.auth))).toEqual(new Set(['JWT']));
     // Not vacuous: the services' command and query routes are there.
     expect(routes.filter((r) => r.auth === 'JWT').length).toBeGreaterThan(5);
+  });
+
+  it.runIf(env === 'dev')('svc-agente: streams the answers and refuses who has no session or scope', () => {
+    const stack = services.find((s) => s.name === 'mfp-dev-svc-agente')!;
+    const methods = ofType(stack, 'AWS::ApiGateway::Method').map(([, { Properties: p }]) => p as Record<string, unknown> & { Integration: Record<string, unknown> });
+    const open = methods.filter((m) => m['AuthorizationType'] === 'NONE');
+    expect(new Set(open.map((m) => `${String(m['HttpMethod'])} ${String(m.Integration['Type'])}`))).toEqual(new Set(['OPTIONS MOCK']));
+    const secured = methods.filter((m) => !open.includes(m));
+    expect(secured.map((m) => m['HttpMethod']).sort()).toEqual(['GET', 'POST']);
+    for (const method of secured) {
+      expect(method).toMatchObject({
+        AuthorizationType: 'COGNITO_USER_POOLS',
+        AuthorizationScopes: ['mfp-agent/chat'],
+        Integration: { ResponseTransferMode: 'STREAM', TimeoutInMillis: 90_000 },
+      });
+      expect(JSON.stringify(method.Integration['Uri'])).toContain('response-streaming-invocations');
+    }
+  });
+
+  it.runIf(env === 'dev')('svc-agente: reaches its own table and nothing of the other services', () => {
+    const stack = services.find((s) => s.name === 'mfp-dev-svc-agente')!;
+    const tables = statements(stack).filter((s) => actions(s).some((action) => action.startsWith('dynamodb:')));
+    // The answers, and the erasure of a deleted account.
+    expect(tables).toHaveLength(2);
+    for (const table of tables) {
+      expect(actions(table)).not.toContain('dynamodb:Scan');
+      expect(new Set(JSON.stringify(table.Resource).match(/mfp-dev-[a-z-]+/g))).toEqual(new Set(['mfp-dev-svc-agente-data']));
+    }
+  });
+
+  it.runIf(env === 'dev')('svc-agente: calls one model, through its US profile, always with the content filter', () => {
+    const stack = services.find((s) => s.name === 'mfp-dev-svc-agente')!;
+    const calls = statements(stack).filter((s) => actions(s).some((action) => action.startsWith('bedrock:')));
+    const text = JSON.stringify(calls);
+    expect(text).not.toContain('*');
+    expect(new Set(text.match(/bedrock:us-[a-z]+-\d/g))).toEqual(new Set(['bedrock:us-east-1', 'bedrock:us-east-2', 'bedrock:us-west-2']));
+    const direct = calls.filter((s) => JSON.stringify(s.Resource).includes('foundation-model'));
+    expect(direct).toMatchObject([{ Condition: { StringEquals: { 'bedrock:InferenceProfileArn': expect.stringContaining('inference-profile/us.anthropic.') } } }]);
+
+    const chat = ofType(stack, 'AWS::Lambda::Function').map(([, r]) => r.Properties as Record<string, any>).find((p) => p['FunctionName'] === 'mfp-dev-agente-chat')!;
+    expect(chat['Environment'].Variables).toMatchObject({ MODEL_ID: expect.stringMatching(/^us\./), GUARDRAIL_ID: expect.anything(), GUARDRAIL_VERSION: expect.anything() });
+    const [[, guardrail]] = ofType(stack, 'AWS::Bedrock::Guardrail') as [[string, Resource]];
+    const policy = guardrail.Properties?.['ContentPolicyConfig'] as { FiltersConfig: { Type: string }[]; ContentFiltersTierConfig: unknown };
+    expect(policy.FiltersConfig.map(({ Type }) => Type)).toContain('PROMPT_ATTACK');
+    // The only tier that reads Portuguese.
+    expect(policy.ContentFiltersTierConfig).toEqual({ TierName: 'STANDARD' });
+  });
+
+  it.runIf(env === 'dev')('svc-agente: a deleted account, and no other event, reaches the erasure of the history', () => {
+    const stack = services.find((s) => s.name === 'mfp-dev-svc-agente')!;
+    const [[, rule], ...others] = ofType(stack, 'AWS::Events::Rule') as [[string, Resource]];
+    expect(others).toEqual([]);
+    expect(rule.Properties?.['EventPattern']).toEqual({ source: ['mfp/servico-identidade-familia'], 'detail-type': [{ prefix: 'mfp.family.UserAccountDeleted.' }] });
+  });
+
+  it.runIf(env === 'dev')('the web origin lets the web-app call the API of the assistant', () => {
+    const preview = stacks.find((s) => s.name === 'mfp-dev-preview')!;
+    const [[, amplify]] = ofType(preview, 'AWS::Amplify::App') as [[string, Resource]];
+    expect(JSON.stringify(amplify.Properties?.['CustomHeaders'])).toMatch(/connect-src[^;]*dataplane[^;]*mfpdevagentapiid/i);
   });
 
   it.each(['svc-alimentacao', 'svc-identidade-familia', 'svc-lista-de-espera', 'svc-saude'])(

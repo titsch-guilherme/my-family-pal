@@ -55,7 +55,11 @@ private struct RestClock: View {
     /// A fixed instant draws the countdown as it stands then (capture tests); `nil` follows the system clock.
     var at: Date? = nil
     var body: some View {
-        if let at, let ends = state.restEndsAt, ends > at {
+        if let left = state.restPausedLeft {
+            Text(String(format: "%d:%02d", left / 60, left % 60))
+        } else if state.paused == true {
+            Text(T.sessionPaused).font(.caption)
+        } else if let at, let ends = state.restEndsAt, ends > at {
             let left = Int(ends.timeIntervalSince(at).rounded(.up))
             Text(String(format: "%d:%02d", left / 60, left % 60))
         } else if at == nil, let ends = state.restEndsAt, ends > .now {
@@ -99,7 +103,8 @@ struct LockScreenView: View {
                 }
                 Spacer(minLength: 0)
                 VStack(alignment: .trailing, spacing: 0) {
-                    Text(T.sessionRest).font(.system(size: 13)).opacity(0.8)
+                    Text(state.paused == true ? T.sessionPaused : state.restPausedLeft != nil ? T.sessionRestPaused : T.sessionRest)
+                        .font(.system(size: 13)).opacity(0.8)
                     RestClock(state: state, at: at).font(.system(size: 30, weight: .semibold).monospacedDigit()).multilineTextAlignment(.trailing)
                 }
             }

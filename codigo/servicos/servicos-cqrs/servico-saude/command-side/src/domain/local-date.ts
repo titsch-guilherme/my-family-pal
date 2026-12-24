@@ -65,6 +65,10 @@ export const localNow = (instant: Date, timeZone: string): LocalNow => {
 export const localDateOf = (instant: Date | string, timeZone: string): string =>
   localNow(typeof instant === 'string' ? new Date(instant) : instant, timeZone).date;
 
+/** The local date `days` before `date` (YYYY-MM-DD). */
+export const daysBefore = (date: string, days: number): string =>
+  new Date(Date.parse(`${date}T00:00:00.000Z`) - days * 86_400_000).toISOString().slice(0, 10);
+
 /** Whole years from a birth date to a date, both YYYY-MM-DD (the age on that date; negative for a future birth). */
 export const ageOn = (birthDate: string, date: string): number => {
   const [by, bm, bd] = birthDate.split('-').map(Number) as [number, number, number];

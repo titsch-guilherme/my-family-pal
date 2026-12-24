@@ -7,6 +7,7 @@ export type {
   QueryParams,
   QueryParamValue,
   RequestIdGenerator,
+  StreamingHttpClient,
 } from './http-client.ts';
 export { createFetchHttpClient, buildUrl, type FetchHttpClientOptions } from './fetch-http-client.ts';
 export { HttpError, isHttpError, isProblemDetails, type HttpErrorKind, type HttpErrorInit } from './http-error.ts';
@@ -23,4 +24,4 @@ export {
   type ReadYourWrites,
 } from './read-your-writes.ts';
 export { createCorrelationId, createTraceparent, newIdempotencyKey, defaultRequestIds, TRACEPARENT_PATTERN } from './ids.ts';
-export { retryLateMember, retryRead } from './retry.ts';
+export { retryLateMember, retryRead, retryThrottled } from './retry.ts';

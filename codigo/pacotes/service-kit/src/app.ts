@@ -23,6 +23,11 @@ export interface ServiceAppOptions {
    * Only `local` and `test` accept one; the factory refuses it in any AWS environment (ADR-0067).
    */
   readonly localIdentity?: LocalIdentity;
+  /**
+   * `gateway-claims` (default): the claims of the API Gateway JWT authorizer fill `request.actor`. `own`: the app
+   * validates the token itself in its own hook (api-agente, ADR-0007) and the claims plugin is not installed.
+   */
+  readonly authentication?: 'gateway-claims' | 'own';
   /** Segredo do HMAC de pseudonimização (`actor_hash`/`family_hash`). Obrigatório em `prod`. */
   readonly pseudonymSecret?: string;
   /** Required by commands; a query side may leave it out (the kit then refuses any command route at runtime). */
@@ -96,7 +101,7 @@ export const createServiceApp = (options: ServiceAppOptions): FastifyInstance =>
   });
 
   installRequestContext(app);
-  installAuthContext(app, { localIdentity: options.localIdentity });
+  if (options.authentication !== 'own') installAuthContext(app, { localIdentity: options.localIdentity });
   installErrorHandler(app);
 
   app.get('/health', (_request, reply) => reply.send({ status: 'ok', service: options.service, side: options.side }));

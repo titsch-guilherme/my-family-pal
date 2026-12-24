@@ -3,7 +3,7 @@ id: DEVOPS-IAC
 status: aprovado
 deriva_de: [03-arquitetura/01-sistema/02-decisoes-adr/0008-iac-aws-cdk-typescript.md, 03-arquitetura/01-sistema/02-decisoes-adr/0001-estrategia-multi-conta-aws.md, 03-arquitetura/01-sistema/02-decisoes-adr/0002-regiao-aws-primaria.md, 03-arquitetura/01-sistema/02-decisoes-adr/0015-identidade-cognito-com-google-federado.md, 03-arquitetura/01-sistema/02-decisoes-adr/0035-ambiente-local-completo.md, 03-arquitetura/01-sistema/07-infraestrutura, 02-requisitos-nao-funcionais/01-sistema/custos]
 afeta: [codigo/infra, codigo/ambiente-local, 07-devops/ci-cd, 07-devops/ambientes]
-atualizado: 2026-12-12
+atualizado: 2026-12-24
 aprovado_em: 2026-12-07   # revisão do responsável (iteração 07)
 ---
 
@@ -34,7 +34,7 @@ codigo/infra/
 │   ├── dev.ts
 │   └── prod.ts                 (test.ts, performance-test.ts quando existirem)
 ├── lib/
-│   ├── org/                    OUs, contas, SCP (inclui region-allowlist: só us-east-1), RCP, tag policy, Identity Center,
+│   ├── org/                    OUs, contas, SCP (inclui region-allowlist: só us-east-1, com a exceção do modelo, DEC-1004), RCP, tag policy, Identity Center,
 │   │                           administradores delegados, AWS Budgets por conta e Cost Anomaly Detection (na mfp-management)
 │   ├── baseline/               StackSet aplicado a toda conta nova: provedor OIDC, roles mfp-ci-*, bootstrap CDK, S3 Block Public Access
 │   ├── security/               bucket de log archive, CloudTrail organizacional, GuardDuty, Security Hub, Config

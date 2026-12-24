@@ -27,6 +27,7 @@ Conjunto de microsserviços com separação entre commands (escrita) e queries (
 | servico-identidade-familia | 01 | `family` | [ficha](servico-identidade-familia/README.md) |
 | servico-alimentacao | 02 | `nutrition` | [ficha](servico-alimentacao/README.md) |
 | servico-saude | 03 | `health` | [ficha](servico-saude/README.md) |
+| servico-backoffice | 05 | `backoffice` | [ficha](servico-backoffice/README.md) |
 
 ## Requisitos de origem
 

@@ -12,12 +12,12 @@ const ofMember = (f: Awaited<ReturnType<typeof renderWorkouts>>, memberId: strin
 describe('RF-SAU-TREINO-016', () => {
   it('[RF-SAU-TREINO-016] C01 Copiar para outro adulto', async () => {
     const fake = await renderWorkouts('/workouts');
-    fireEvent.click(await button('Ações do plano'));
+    fireEvent.click(await button('Ações do plano de treino'));
     fireEvent.click(await button('Copiar para…'));
     const d = within(await screen.findByRole('dialog', { name: /Copiar “Empurrar, puxar e pernas” para…/ }));
     fireEvent.click(d.getByRole('radio', { name: /^Marina/ }));
     fireEvent.click(d.getByRole('button', { name: 'Copiar' }));
-    expect(await screen.findByText('Plano copiado para Marina. As mudanças daqui em diante não se propagam.')).toBeTruthy();
+    expect(await screen.findByText('Plano de treino copiado para Marina. As mudanças daqui em diante não se propagam.')).toBeTruthy();
     const plan = fake.state.library.plans.find((p) => p.memberId === MARINA && p.active)!;
     expect(plan.createdBy).toBe(GUILHERME);
     // Her own 3 workouts (Semana ABC, kept) plus the 6 copies.
@@ -70,7 +70,7 @@ describe('RF-SAU-TREINO-016', () => {
 
   it('[RF-SAU-TREINO-016] C04 Sem permissão na tela: um dependente só vê a si', async () => {
     await renderWorkouts('/workouts', { edit: (f) => { f.state.household.viewerMemberId = THEO; } });
-    fireEvent.click(await button('Ações do plano'));
+    fireEvent.click(await button('Ações do plano de treino'));
     fireEvent.click(await button('Copiar para…'));
     const d = within(await screen.findByRole('dialog', { name: /^Copiar/ }));
     expect(d.queryByRole('radio', { name: /^(Guilherme|Marina)/ })).toBeNull();

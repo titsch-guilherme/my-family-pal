@@ -5,7 +5,7 @@ modulo: assistente-ia
 componentes: [ChatBubble, ConfirmCard, ProposalCard, ViewCard, WorkoutCoach, StepProgress, RestTimer, StatGroup, Checkbox, Composer, Chip, Banner, Badge, Button, IconButton, Avatar, EmptyState, TopBar, TabBar, NavigationRail]
 deriva_de: [01-requisitos-funcionais/04-assistente-ia, 05-design/telas/assistente-ia.md, 05-design/conversa-com-assistente, 01-requisitos-funcionais/_artefatos/dados-de-exemplo/04-assistente-ia.json]
 afeta: [app-android, app-ios, web-app]
-atualizado: 2026-12-13
+atualizado: 2026-12-23
 aprovado_em: 2026-12-13
 ---
 
@@ -24,7 +24,7 @@ O arquivo é **gerado**: não edite o HTML. As conversas vêm dos [dados de exem
 
 A conversa com o assistente. Tudo o que não é texto do assistente é um **cartão montado pelo sistema** (ADR-0056): resultado, confirmação, proposta, escolha, botão de ação do aparelho e aviso. A linha "Em nome de" no campo de mensagem e em cada cartão de confirmação mostra com que identidade o assistente age.
 
-O campo de mensagem fica fixo no rodapé, acima da TabBar. Enquanto a resposta chega, o botão de enviar vira "Parar". As sugestões iniciais só aparecem na conversa vazia e mudam com o papel.
+O campo de mensagem fica fixo no rodapé, acima da TabBar. Os botões de foto e de ditado aparecem na plataforma que já os tem; a opção "Campo" do protótipo (`?campo=texto`) mostra a tela sem eles, que é a do web-app enquanto RF-IA-CONVERSA-014 e -015 não entram nele. Enquanto a resposta chega, o botão de enviar vira "Parar". As sugestões iniciais só aparecem na conversa vazia e mudam com o papel.
 
 ## Estados
 
@@ -56,7 +56,7 @@ O campo de mensagem fica fixo no rodapé, acima da TabBar. Enquanto a resposta c
 - `pausado-sem-data`: Assistente pausado pela equipe, sem data, com o contato (RF-IA-CONVERSA-018).
 - `muitos-pedidos`: Muitos pedidos em pouco tempo (RF-IA-CONVERSA-012).
 - `indisponivel`: Assistente indisponível (RF-IA-CONVERSA-012).
-- `longa`: Mensagem longa demais (RF-IA-CONVERSA-012).
+- `longa`: Mensagem longa demais (RF-IA-CONVERSA-012). O campo cresce com o texto até 144 px e depois rola.
 - `saude`: Aviso de emergência (RF-IA-LIMITES-014).
 - `acoes-do-dia`: O que você fez por mim hoje (RF-IA-LIMITES-013).
 - `plano`: Proposta de plano de treino (RF-IA-PLANOS-001).

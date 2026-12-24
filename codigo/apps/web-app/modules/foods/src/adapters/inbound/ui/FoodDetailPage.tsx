@@ -1,4 +1,4 @@
-// Food detail (RF-ALI-ALIMENTO-003, -004, -009, -013, -014, -015; RF-ALI-RESTRICAO-006): a base item is read only
+// Food detail (RF-ALI-ALIMENTO-003, -004, -009, -013, -014, -015, -019; RF-ALI-RESTRICAO-006): a base item is read only
 // and can be added to the family; a family food has the actions sheet (edit, measures, allergens, delete).
 // Prototype Alimentos, states `detalheBase`, `detalheFamilia`, `acoes` and `excluir`.
 
@@ -6,12 +6,12 @@ import { ActionDock, Banner, Button, Dialog, EmptyState, FoodBadge, IconButton, 
 import { routes } from '@mfp/web-navigation';
 import { useState } from 'react';
 import { useNavigate, useParams } from 'react-router';
-import { defaultMeasureOf, type FoodDetail, type Measure } from '../../../domain/food.ts';
+import { defaultMeasureOf, markedGroups, type FoodDetail, type Measure } from '../../../domain/food.ts';
 import { useFoodsGateway } from '../../../di/foods-dependencies.tsx';
 import { FoodBar, Loading } from './FoodBar.tsx';
 import { CaloriePanel, FactsPanel, RestrictionBadges, RestrictionNotes } from './food-view.tsx';
 import { useRestrictions } from './diary/use-diary.ts';
-import { amount, categoryName, measureName, num, scaleKcal, shortDate, unitOf } from './format.ts';
+import { amount, categoryName, measureName, menuGroupName, num, scaleKcal, shortDate, unitOf } from './format.ts';
 import { EditIcon, LeafIcon, MeasureIcon, MoreIcon, TrashIcon } from './icons.tsx';
 import { t } from './texts.ts';
 import { commandErrorText } from './error-text.ts';
@@ -23,6 +23,7 @@ export const foodPaths = {
   edit: (foodId: string) => `${routes.foods.food(foodId)}/edit`,
   measures: (foodId: string) => `${routes.foods.food(foodId)}/measures`,
   allergens: (foodId: string) => `${routes.foods.food(foodId)}/allergens`,
+  menuMeals: (foodId: string) => `${routes.foods.food(foodId)}/menu`,
 };
 
 const GRAMS_100 = 'per-100';
@@ -207,9 +208,23 @@ export function FoodDetailPage() {
             </ul>
           </section>
         )}
+        <MenuMealsPanel food={f} onOpen={canEdit && !already ? () => void navigate(foodPaths.menuMeals(f.foodId)) : undefined} />
         <FactsPanel food={f} note={family ? (Object.keys(f.nutrientsPer100 ?? {}).length ? undefined : t.foods.otherNutrientsMissing) : f.verified ? t.foods.sourceBaseVerified : t.foods.sourceBase} />
       </div>
     </Screen>
+  );
+}
+
+/** "No cardápio" (RF-ALI-ALIMENTO-019): the meals the generated menu can use the food in; a dependent only reads them. */
+function MenuMealsPanel({ food, onOpen }: { readonly food: FoodDetail; readonly onOpen?: (() => void) | undefined }) {
+  const meta = markedGroups(food.menuMeals).map(menuGroupName).join(' · ') || t.foods.menuMealsNone;
+  return (
+    <section className="mfp-nutri-panel" aria-labelledby="food-menu">
+      <h2 id="food-menu">{t.diary.onTheMenu}</h2>
+      <ul className="mfp-list">
+        <li>{onOpen ? <ListItem as="button" title={t.foods.menuMeals} meta={meta} onClick={onOpen} /> : <ListItem title={t.foods.menuMeals} meta={meta} />}</li>
+      </ul>
+    </section>
   );
 }
 

@@ -1,23 +1,202 @@
-import { Card, EmptyState } from '@mfp/ui';
-import { useAssistantSuggestions } from './use-assistant-suggestions.ts';
-import { t } from './texts.ts';
+// Assistente (approved prototype assistente-ia/Assistente): start and conversation. RF-IA-CONVERSA-001, -006, -008, -009, -011
+// to -013 and -018.
 
-/** Placeholder page of the assistant module. */
+import { Banner, BannerIcon, Chip, Composer, EmptyState, IconButton, iconButtonClass, Screen, TopBar, useOnlineStatus } from '@mfp/ui';
+import { useOptionalSession } from '@mfp/web-auth/react';
+import { routes } from '@mfp/web-navigation';
+import { newIdempotencyKey } from '@mfp/web-networking';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { Link, Navigate, useLocation, useNavigate } from 'react-router';
+import { useAssistantDependencies } from '../../../di/assistant-dependencies.tsx';
+import { NotInFamilyError, type AssistantStart } from '../../../domain/assistant-gateway.ts';
+import { isAnswering, MAX_MESSAGE_LENGTH, requestOf, textOf, type Message } from '../../../domain/conversation.ts';
+import { ConversationView } from './ConversationView.tsx';
+import { Glyph, HISTORY, PLUS } from './Glyph.tsx';
+import { BackTo } from './inner-screen.tsx';
+import { count, longDay, shortDay, suggestionText } from './labels.ts';
+import { t } from './texts.ts';
+import { isBlocked, useAssistantStart, useTalk } from './use-talk.ts';
+import './assistant.css';
+
+const SPARK = 'M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z';
+const OFFLINE = 'M2 9a15 15 0 0 1 20 0M5.5 12.5a10 10 0 0 1 13 0M9 16a5 5 0 0 1 6 0M12 19.5h.01M3 3l18 18';
+/** Navigation state of a conversation opened from the history: the screen then has the way back to it. */
+export const FROM_CONVERSATIONS = 'conversations';
+/** Distance from the end that still counts as "reading the end". */
+const NEAR_END_PX = 80;
+
+/** Offline takes the field away only from who was not writing: a text already begun is sent, marked "Não enviada" and kept. */
+function useLockedOffline(online: boolean, writing: () => boolean): boolean {
+  const [locked, setLocked] = useState(!online);
+  const [before, setBefore] = useState(online);
+  if (online !== before) {
+    setBefore(online);
+    setLocked(!online && !writing());
+  }
+  return locked;
+}
+
+function StateBanner({ online, start }: { readonly online: boolean; readonly start: AssistantStart | undefined }) {
+  if (!online) {
+    return (
+      <Banner tone="warning" icon={<BannerIcon path={OFFLINE} circle={false} />}>
+        {t.assistant.offline}
+      </Banner>
+    );
+  }
+  if (start?.availability === 'paused') {
+    return <Banner title={t.assistant.paused.title}>{start.pausedUntil ? t.assistant.paused.bodyUntil(shortDay(start.pausedUntil)) : t.assistant.paused.body}</Banner>;
+  }
+  if (start?.availability === 'limit_reached') {
+    return <Banner title={t.assistant.limit.title}>{start.limitResetsOn ? t.assistant.limit.body(longDay(start.limitResetsOn)) : null}</Banner>;
+  }
+  return null;
+}
+
 export function AssistantPage() {
-  const { data, isPending, isError } = useAssistantSuggestions();
-  if (isPending) return <p role="status">{t.common.loading}</p>;
-  if (isError) return <EmptyState role="alert" tone="danger" title={t.common.loadError} />;
+  const { draft } = useAssistantDependencies();
+  const online = useOnlineStatus();
+  const { data: start, error: startError, isFetching: checking, refetch } = useAssistantStart();
+  const { talk, conversation } = useTalk(online);
+  const session = useOptionalSession();
+  const [text, setText] = useState(draft);
+  const resumed = useLocation().state === FROM_CONVERSATIONS;
+  const navigate = useNavigate();
+  const field = useRef<HTMLTextAreaElement | null>(null);
+  const end = useRef<HTMLDivElement | null>(null);
+
+  const answering = isAnswering(conversation);
+  const empty = conversation.messages.length === 0;
+  const blocked = isBlocked(start);
+  const lockedOffline = useLockedOffline(online, () => text.trim() !== '' || conversation.messages.at(-1)?.state === 'not_sent');
+  const disabled = blocked || lockedOffline;
+  const busy = answering || conversation.deciding !== undefined;
+  const name = start?.actingAs.displayName ?? session.session?.user.name?.split(' ')[0] ?? '';
+  const length = [...text.trim()].length;
+
+  const ask = (request: string, options: { readonly clientMessageId?: string; readonly suggestionId?: string } = {}) => {
+    const locale = document.documentElement.lang === 'pt-BR' ? 'pt-BR' : 'en-US';
+    void talk.ask({ clientMessageId: newIdempotencyKey(), text: request, locale, ...options });
+  };
+  const retry = (message: Message) => {
+    const request = message.role === 'user' ? message : requestOf(conversation, message);
+    if (!request) return;
+    // The service never took it, or refused it before it began: the same request. Otherwise its answer already exists.
+    const same = request.state === 'not_sent' || message.refuses !== undefined;
+    ask(textOf(request), same ? { clientMessageId: request.messageId } : {});
+  };
+
+  // The limit, a pause or the end of the person's time in the family may have come in the middle of the conversation.
+  const last = conversation.messages.at(-1);
+  const refusal = last?.refuses ?? (last?.state === 'not_sent' ? last.messageId : undefined);
+  useEffect(() => {
+    if (refusal) void refetch();
+  }, [refusal, refetch]);
+
+  // A request just sent goes into view. The answer is followed only by who is reading its end, so the text never jumps.
+  const messages = conversation.messages.length;
+  const followed = useRef(messages);
+  const atEnd = useRef(true);
+  useEffect(() => {
+    const body = end.current?.parentElement;
+    if (!body) return;
+    const onScroll = () => {
+      atEnd.current = body.scrollHeight - body.scrollTop - body.clientHeight < NEAR_END_PX;
+    };
+    body.addEventListener('scroll', onScroll, { passive: true });
+    return () => body.removeEventListener('scroll', onScroll);
+  }, []);
+  useLayoutEffect(() => {
+    const body = end.current?.parentElement;
+    if (!body) return;
+    if (followed.current !== messages || atEnd.current) body.scrollTop = body.scrollHeight;
+    followed.current = messages;
+  }, [conversation, messages]);
+
+  // "Parar" turns into a disabled "Enviar" when the answer ends: the keyboard focus goes to the field instead of nowhere.
+  const wasAnswering = useRef(answering);
+  useLayoutEffect(() => {
+    const ended = wasAnswering.current && !answering;
+    wasAnswering.current = answering;
+    const focused = document.activeElement;
+    if (ended && text.trim() === '' && focused instanceof HTMLButtonElement && field.current?.form?.contains(focused)) field.current.focus();
+  }, [answering, text]);
+
+  const suggestions = empty && text === '' && !disabled ? (start?.suggestions ?? []).flatMap((id) => [{ id, label: suggestionText(id) }]).filter((item) => item.label !== undefined) : [];
+
+  // The entry of the app knows where to take who has no family, and says so to who was removed from one.
+  // Not by the answer of a past visit: the person may have joined a family since.
+  if (startError instanceof NotInFamilyError && !checking) return <Navigate to={routes.account.start()} replace />;
+
   return (
-    <section aria-labelledby="assistant-title" className="mfp-screen__body">
-      <h1 id="assistant-title" className="mfp-text-h1">
-        {t.nav.assistant}
-      </h1>
-      <p className="mfp-text-body-sm mfp-text-secondary">{t.assistant.skeletonBody}</p>
-      {data.length === 0 ? (
-        <EmptyState title={t.assistant.empty} tone="assistente" />
+    <Screen
+      centered
+      gap={4}
+      topBar={
+        <TopBar
+          large
+          title={t.nav.assistant}
+          navigation={resumed ? <BackTo to={routes.assistant.conversations()} /> : undefined}
+          actions={
+            <>
+              <IconButton
+                label={t.assistant.newConversation}
+                onClick={() => {
+                  talk.restart();
+                  if (resumed) void navigate(routes.assistant.root(), { replace: true });
+                  field.current?.focus();
+                }}
+              >
+                <Glyph d={PLUS} />
+              </IconButton>
+              <Link className={iconButtonClass()} to={routes.assistant.conversations()} aria-label={t.assistant.history.title}>
+                <Glyph d={HISTORY} />
+              </Link>
+            </>
+          }
+        />
+      }
+      dock={
+        <Composer
+          className="ast-composer"
+          value={text}
+          onChange={setText}
+          onSend={(request) => {
+            if (busy) return;
+            ask(request);
+            setText('');
+          }}
+          responding={answering}
+          onStop={() => void talk.stop()}
+          disabled={disabled}
+          overLimit={length > MAX_MESSAGE_LENGTH ? t.assistant.counter(count(length)) : undefined}
+          labels={{ input: t.assistant.inputLabel, placeholder: t.assistant.inputLabel, send: t.assistant.send, stop: t.assistant.stop }}
+          inputRef={field}
+          {...(name ? { context: t.assistant.actingAs(name), actor: { name } } : {})}
+          suggestions={
+            suggestions.length > 0
+              ? suggestions.map(({ id, label }) => (
+                  <Chip key={id} suggestion mode="action" onClick={() => ask(label ?? '', { suggestionId: id })}>
+                    {label}
+                  </Chip>
+                ))
+              : undefined
+          }
+        />
+      }
+    >
+      <StateBanner online={online} start={start} />
+      {empty ? (
+        <EmptyState className="ast-greeting" tone="assistente" illustration={<Glyph d={SPARK} />} title={t.assistant.greeting} />
       ) : (
-        data.map((item) => <Card key={item.id} as="article" title={item.title} />)
+        <ConversationView
+          conversation={conversation}
+          onRetry={busy || disabled ? undefined : retry}
+          // A card already shown can still be decided when the limit or a pause begins: it calls no model.
+          onDecide={answering || !online ? undefined : (pendingActionId, decision) => void talk.decide(pendingActionId, decision)}
+        />
       )}
-    </section>
+      <div ref={end} hidden />
+    </Screen>
   );
 }

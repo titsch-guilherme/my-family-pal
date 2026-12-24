@@ -1,5 +1,6 @@
-// Cookie notice and preferences panel, fixed at the bottom without blocking the page (no cookie wall,
-// RN-LND-COOKIES-004). Decline and Accept take one tap each; nothing is pre-selected.
+// Cookie notice and preferences panel, without blocking the page (no cookie wall, RN-LND-COOKIES-004). The notice
+// never covers the main call of the hero (DEC-1040): right corner on wide screens, top of the page flow below 840 px.
+// Decline and Accept take one tap each; nothing is pre-selected.
 
 import { Checkbox, ConsentBanner } from '@mfp/ui';
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react';
@@ -15,11 +16,13 @@ export interface ConsentUiProps {
 export function ConsentUi({ locale, policyHref }: ConsentUiProps) {
   const consent = useConsent();
   const t = CONSENT_TEXTS[locale];
-  if (consent.choice === undefined) return null;
   if (consent.panelOpen) return <PreferencesPanel locale={locale} policyHref={policyHref} />;
-  if (consent.choice !== null) return null;
+  if (consent.choice) return null;
+  // Before the choice is read the notice is already in the HTML, so it does not push the page after the first paint;
+  // `consent-early.js` tells the CSS whether to show it.
+  const pending = consent.choice === undefined;
   return (
-    <div className="lp-consent">
+    <div className={`lp-consent lp-consent--notice${pending ? ' lp-consent--pending' : ''}`} data-nosnippet="">
       <ConsentBanner
         regionLabel={t.region}
         title={t.title}
