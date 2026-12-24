@@ -61,38 +61,46 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 Resumo do dia alimentar | ali | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C01 Resumo do dia alimentar | sau | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C01 Resumo do dia alimentar | agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
-| C01 Resumo do dia alimentar | and, ios, web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C01 Resumo do dia alimentar | and, ios | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C01 Resumo do dia alimentar | web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C02 Cardápio da semana | ali | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C02 Cardápio da semana | sau | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C02 Cardápio da semana | agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
-| C02 Cardápio da semana | and, ios, web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C02 Cardápio da semana | and, ios | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C02 Cardápio da semana | web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C03 Treino de hoje | ali | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C03 Treino de hoje | sau | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C03 Treino de hoje | agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
-| C03 Treino de hoje | and, ios, web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C03 Treino de hoje | and, ios | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C03 Treino de hoje | web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C04 Evolução de uma medida | ali | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C04 Evolução de uma medida | sau | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C04 Evolução de uma medida | agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
-| C04 Evolução de uma medida | and, ios, web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C04 Evolução de uma medida | and, ios | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C04 Evolução de uma medida | web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C05 Números vêm do serviço | ali | — | N/A — sem caso neste componente (casos de teste do RF) | — | — | — |
 | C05 Números vêm do serviço | sau | — | N/A — sem caso neste componente (casos de teste do RF) | — | — | — |
 | C05 Números vêm do serviço | agente | — | N/A — sem caso neste componente (casos de teste do RF) | — | — | — |
 | C05 Números vêm do serviço | and, ios |  |  |  |  |  |
-| C05 Números vêm do serviço | web |  |  |  |  |  |
+| C05 Números vêm do serviço | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/cartoes-de-visualizacao.test.tsx` | Local (Vitest) | E2 | passou |
+| C05 Números vêm do serviço | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (Chromium) | E2 | passou |
 | C06 Cartão de outro membro | ali | — | N/A — sem caso neste componente (casos de teste do RF) | — | — | — |
 | C06 Cartão de outro membro | sau | — | N/A — sem caso neste componente (casos de teste do RF) | — | — | — |
 | C06 Cartão de outro membro | agente | — | N/A — sem caso neste componente (casos de teste do RF) | — | — | — |
 | C06 Cartão de outro membro | and, ios |  |  |  |  |  |
-| C06 Cartão de outro membro | web |  |  |  |  |  |
+| C06 Cartão de outro membro | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/cartoes-de-visualizacao.test.tsx` | Local (Vitest) | E2 | passou |
+| C06 Cartão de outro membro | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (Chromium) | E2 | passou |
 | C07 Sem dados | ali | unitário | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ia-conversa-016.test.ts` | Local (Vitest) | E1 | passou |
 | C07 Sem dados | sau | unitário | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-ia-conversa-016.test.ts` | Local (Vitest) | E1 | passou |
 | C07 Sem dados | agente | unitário | `codigo/servicos/api-agente/tests/tools/rf-ia-conversa-016.test.ts` | Local (Vitest) | E1 | passou |
 | C07 Sem dados | and, ios |  |  |  |  |  |
-| C07 Sem dados | web |  |  |  |  |  |
+| C07 Sem dados | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/cartoes-de-visualizacao.test.tsx` | Local (Vitest) | E2 | passou |
+| C07 Sem dados | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (Chromium) | E2 | passou |
 | C08 Consulta sem cartão próprio | ali | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C08 Consulta sem cartão próprio | sau | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C08 Consulta sem cartão próprio | agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
-| C08 Consulta sem cartão próprio | and, ios, web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C08 Consulta sem cartão próprio | and, ios | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
+| C08 Consulta sem cartão próprio | web | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 
 ## 2. Execuções
 
@@ -101,6 +109,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
 | E1 | 2026-12-24 | `bd72e0db` | Local Linux (nuvem): Vitest (api-agente, servico-alimentacao e servico-saude) | passou | PR titsch-guilherme/my-family-pal#511; anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/` |
+| E2 | 2026-12-24 | `ec372411` | Local Linux (nuvem): Vitest (web-app: assistant 111, ui-web 122) e capturas no Chromium | passou | PR titsch-guilherme/my-family-pal#563; anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/` |
 
 ## 3. RNF verificados junto
 
@@ -123,6 +132,7 @@ Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a últ
 
 ## 6. Desvios e observações
 
-- Serviço primeiro (DEC-055): os cartões na conversa entram no PR das telas web, e nos apps depois dele.
+- Serviço primeiro (DEC-055): o PR 511 trouxe o serviço, o das telas web veio depois, e os apps ficam para o Mac.
+- No web, o cartão do cardápio ainda sai sem o número de pessoas (`PQ-1540`).
 - Com os serviços reais em memória, `codigo/servicos/api-agente/tests/conversations/view-cards.test.ts` confere os cinco cartões contra o contrato, a faixa do membro, as unidades e o que fica só no texto.
 - O guia do exercício corta o que passa dos limites do contrato (`DIV-1540`). O que não vira cartão está na `DEC-1540`.

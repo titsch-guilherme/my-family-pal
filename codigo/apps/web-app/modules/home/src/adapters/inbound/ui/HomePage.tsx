@@ -23,7 +23,7 @@ import {
   WidgetGrid,
   widgetRowClass,
 } from '@mfp/ui';
-import { publishWorkoutInProgress, routes, updateMemberPreferences, type ShortcutOption } from '@mfp/web-navigation';
+import { publishWorkoutInProgress, routes, TO_ASSISTANT_FIELD, updateMemberPreferences, type ShortcutOption } from '@mfp/web-navigation';
 import { useMainNavigation } from '@mfp/web-navigation/react';
 import type { UseQueryResult } from '@tanstack/react-query';
 import { Fragment, useCallback, useEffect, useMemo, useState, type MouseEvent, type ReactNode } from 'react';
@@ -338,7 +338,7 @@ export function HomePage() {
             {/* RF-INI-RESUMO-005 and -006: the assistant entry only when the Assistant is launched here */}
             {launched.assistant ? (
               <div className={`mfp-composer mfp-composer--entry ini-composer ${widgetRowClass}`}>
-                <Link className="mfp-composer__bar" to={routes.assistant.root()}>
+                <Link className="mfp-composer__bar" to={routes.assistant.root()} state={TO_ASSISTANT_FIELD}>
                   <svg className="mfp-composer__spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                     <path d={ICON.assistant} />
                   </svg>

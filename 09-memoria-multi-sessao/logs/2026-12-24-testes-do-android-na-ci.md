@@ -7,4 +7,6 @@ status: ativo
 - **`ci-app-android.yml` (novo):** testes JVM de `:app`, `:core:*` e `:feature:*`, `verifyArchitecture` e build `devDebug`, nos PRs que tocam o app, os contratos ou os catálogos de `_artefatos`, e em todo push na `main`.
 - **`scripts/check-tests-ran.sh` (novo):** falha se um módulo com testes não deixou resultado.
 - **Estado da `main` (`2ef794e5`):** nenhum teste quebrado; 2.303 testes, rodados na nuvem com JDK 25.
-- **Fica a fazer:** Android Lint (`lintDevDebug`) na CI. O `android-release` não mudou.
+- **PRs seguintes:** entradas das tarefas de teste (532), resumo do treino no Android 11 a 13, achado pelo Lint (536), e Android Lint na CI.
+- **Lint:** 15 erros antigos em 8 módulos ficaram nos `lint-baseline.xml`: `BoxWithConstraints` sem uso (7) e textos ou idioma lidos sem acompanhar a mudança de configuração (8). Corrigir ao mexer na tela, porque pede captura nova.
+- O `android-release` não mudou.

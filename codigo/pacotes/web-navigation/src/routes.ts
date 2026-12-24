@@ -6,6 +6,9 @@ const seg = (value: string): string => encodeURIComponent(value);
 /** `?member=<id>`: the screen opens filtered to that member (a dependent's data, FL-IDF-MEMBRO-02). */
 const forMember = (path: string, memberId?: string): string => (memberId ? `${path}?member=${seg(memberId)}` : path);
 
+/** Navigation state of an entry that takes the person to the assistant to write: it opens with the focus on the field (RN-INI-RESUMO-005). */
+export const TO_ASSISTANT_FIELD = 'assistant-field';
+
 export const routes = {
   root: () => '/',
   auth: {
@@ -62,6 +65,8 @@ export const routes = {
     week: (weekStart: string, day?: string) => `/menu?week=${seg(weekStart)}${day ? `&day=${seg(day)}` : ''}`,
     /** Today's and tomorrow's meals of the family menu (RF-ALI-CARDAPIO-011). */
     today: () => '/menu/today',
+    /** The family's shopping list (RF-ALI-COMPRAS-001). */
+    shopping: () => '/menu/shopping',
   },
   workouts: {
     root: (memberId?: string) => forMember('/workouts', memberId),
