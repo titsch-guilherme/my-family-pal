@@ -14,3 +14,4 @@ resumo: "Itens da alimentação (módulo 02): alimento composto no serviço e no
 - A rodada r24 (tela `Receitas` e catálogo de textos) foi aprovada pelo Guilherme no chat do projeto em 2026-12-24 19:00 UTC ("Aprovado").
 - Ao trazer a main com o PR 315, `CMD-CreateCompositeFood` e `CMD-UpdateCompositeFood` ganharam `locale`: os ingredientes do catálogo base guardam o nome no idioma do app, como nas receitas (DEC-347).
 - No PR dos alimentos do dia a dia, `QRY-GetMemberMacroTargets` também ganhou `locale` (opcional): o alimento do catálogo base sai com o nome no idioma do app (DEC-347).
+- No PR das receitas do app, o formulário de receita passou a mostrar "Marque ao menos uma refeição" e "Adicione ao menos um ingrediente.": o design system esconde `mfp-field__error` fora de um campo com erro, e os dois avisos existiam sem aparecer.
