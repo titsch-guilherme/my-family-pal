@@ -1,13 +1,123 @@
 {
   "modulo": "08-tarefas-e-calendario",
-  "atualizado": "2026-12-24T01:09:23",
-  "itens": {},
+  "atualizado": "2026-12-24T01:34:11",
+  "itens": {
+    "PQ:TAR-P-01": {
+      "tipo": "PQ",
+      "id": "TAR-P-01",
+      "titulo": "A família vê um módulo só ou dois? O pedido junta tarefas e calendário",
+      "historico": [
+        {
+          "rodada": "2026-12-24-r01",
+          "data": "2026-12-24",
+          "revisor": "",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "c5283b014d1335b1"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-24-r01",
+      "data": "2026-12-24",
+      "revisor": "",
+      "feedback": "",
+      "hash": "c5283b014d1335b1"
+    },
+    "PQ:TAR-P-04": {
+      "tipo": "PQ",
+      "id": "TAR-P-04",
+      "titulo": "Em que fuso o dia vira para a família? Hoje a família não tem fuso guardado no app",
+      "historico": [
+        {
+          "rodada": "2026-12-24-r01",
+          "data": "2026-12-24",
+          "revisor": "",
+          "decisao": "rejeitado",
+          "feedback": "Armazene sempre as informações em UTC, os eventos não tem horário, trate essa informação ao carregar os eventos do dia, o \"hoje\" é definido pelo cliente, que busca os eventos de \"2026-12-23\"\nJá há uma deficinão de Manha tarde e noite pelo cardapio, vamos usar a mesma",
+          "hash": "68cd4b619ecda592"
+        }
+      ],
+      "decisao": "rejeitado",
+      "rodada": "2026-12-24-r01",
+      "data": "2026-12-24",
+      "revisor": "",
+      "feedback": "Armazene sempre as informações em UTC, os eventos não tem horário, trate essa informação ao carregar os eventos do dia, o \"hoje\" é definido pelo cliente, que busca os eventos de \"2026-12-23\"\nJá há uma deficinão de Manha tarde e noite pelo cardapio, vamos usar a mesma",
+      "hash": "68cd4b619ecda592"
+    },
+    "PQ:TAR-P-16": {
+      "tipo": "PQ",
+      "id": "TAR-P-16",
+      "titulo": "Entram estrelas, recompensas, acompanhamento de hábito e cronômetro, vistos na referência?",
+      "historico": [
+        {
+          "rodada": "2026-12-24-r01",
+          "data": "2026-12-24",
+          "revisor": "",
+          "decisao": "rejeitado",
+          "feedback": "Sim adicionar eventos e uma animação ao concluir todas as tarefas",
+          "hash": "fc84e78b07ee5a54"
+        }
+      ],
+      "decisao": "rejeitado",
+      "rodada": "2026-12-24-r01",
+      "data": "2026-12-24",
+      "revisor": "",
+      "feedback": "Sim adicionar eventos e uma animação ao concluir todas as tarefas",
+      "hash": "fc84e78b07ee5a54"
+    },
+    "ADR:ADR-0088": {
+      "tipo": "ADR",
+      "id": "ADR-0088",
+      "titulo": "Agendas externas somente leitura, por conta Google e por link",
+      "historico": [
+        {
+          "rodada": "2026-12-24-r01",
+          "data": "2026-12-24",
+          "revisor": "",
+          "decisao": "aprovado",
+          "feedback": "Adicione a referencia de  integração com o iCloud quando o login com ID da apple for revisto na adr que tratou disso",
+          "hash": "1e6c7515a1ac2e7b"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-24-r01",
+      "data": "2026-12-24",
+      "revisor": "",
+      "feedback": "Adicione a referencia de  integração com o iCloud quando o login com ID da apple for revisto na adr que tratou disso",
+      "hash": "1e6c7515a1ac2e7b"
+    },
+    "ADR:ADR-0089": {
+      "tipo": "ADR",
+      "id": "ADR-0089",
+      "titulo": "Lembretes e notificações como recurso comum",
+      "historico": [
+        {
+          "rodada": "2026-12-24-r01",
+          "data": "2026-12-24",
+          "revisor": "",
+          "decisao": "aprovado",
+          "feedback": "A minha conta apple ainda nao está resolvida, adicione a parte de notificação na pendencia existente da conta apple",
+          "hash": "c6df9b33962f4470"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-24-r01",
+      "data": "2026-12-24",
+      "revisor": "",
+      "feedback": "A minha conta apple ainda nao está resolvida, adicione a parte de notificação na pendencia existente da conta apple",
+      "hash": "c6df9b33962f4470"
+    }
+  },
   "rodadas": [
     {
       "rodada": "2026-12-24-r01",
       "gerada_em": "2026-12-24T01:09:22",
       "itens": 116,
-      "registrada_em": null
+      "registrada_em": "2026-12-24T01:34:11",
+      "revisor": "",
+      "aprovados": 3,
+      "rejeitados": 2,
+      "pendentes": 106
     }
   ],
   "auditorias": [
