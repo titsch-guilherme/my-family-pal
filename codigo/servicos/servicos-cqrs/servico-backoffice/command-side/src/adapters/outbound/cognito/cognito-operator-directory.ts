@@ -127,9 +127,15 @@ export class CognitoOperatorDirectory implements OperatorDirectory, TestOperator
     if (!isTestOperator(email)) return false;
     const user = (await this.#users()).find((u) => u.email === email);
     if (!user) return false;
-    await this.#signOut(user.username);
-    await this.#client.send(new AdminDeleteUserCommand({ UserPoolId: this.#pool, Username: user.username }));
-    return true;
+    try {
+      await this.#signOut(user.username);
+      await this.#client.send(new AdminDeleteUserCommand({ UserPoolId: this.#pool, Username: user.username }));
+      return true;
+    } catch (error) {
+      // Another run deleted it in the meantime: two journeys may clean up the same leftovers.
+      if (isNamed(error, 'UserNotFoundException')) return false;
+      throw error;
+    }
   }
 
   async #create({ email, name, roles, operatorId, password }: Invitation & { readonly operatorId?: string; readonly password?: string }): Promise<Operator> {

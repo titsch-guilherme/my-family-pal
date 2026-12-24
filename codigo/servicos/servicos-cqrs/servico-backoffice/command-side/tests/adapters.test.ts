@@ -37,9 +37,14 @@ const fakeCognito = (failOn?: string) => {
       users.set(sub, { attributes, groups: [], enabled: true, status: 'FORCE_CHANGE_PASSWORD', mfa: [] });
       return { User: { Username: sub, UserCreateDate: START } };
     },
-    AdminDeleteUserCommand: ({ Username }) => void users.delete(Username as string),
+    AdminDeleteUserCommand: ({ Username }) => {
+      if (!users.delete(Username as string)) throw named('UserNotFoundException');
+    },
     AdminDisableUserCommand: ({ Username }) => void ((users.get(Username as string) as User).enabled = false),
-    AdminUserGlobalSignOutCommand: () => ({}),
+    AdminUserGlobalSignOutCommand: ({ Username }) => {
+      if (!users.has(Username as string)) throw named('UserNotFoundException');
+      return {};
+    },
     AdminAddUserToGroupCommand: ({ Username, GroupName }) => void users.get(Username as string)?.groups.push(GroupName as string),
     AdminRemoveUserFromGroupCommand: ({ Username, GroupName }) => {
       const user = users.get(Username as string) as User;
@@ -83,6 +88,16 @@ describe('operators in Cognito', () => {
     expect(await directory.deleteTest(email)).toBe(false);
     expect([...users.keys()]).toEqual(['sub-1']);
     await expect(directory.createTest({ ...bia, password: 'x' })).rejects.toThrow('not the e-mail of a test operator');
+  });
+
+  it('RF-BKO-ACESSO-009 C04 and C05: two runs that delete the same test operator at once both succeed', async () => {
+    const { client, users } = fakeCognito();
+    const directory = new CognitoOperatorDirectory(client, 'pool');
+    const email = 'e2e-1@my-family-pal.com';
+    await directory.createTest({ email, name: 'Teste', roles: ['support'], password: 'temporary' });
+    const deleted = await Promise.all([directory.deleteTest(email), directory.deleteTest(email)]);
+    expect(deleted.filter(Boolean)).toHaveLength(1);
+    expect(users.size).toBe(0);
   });
 
   it('invites by e-mail, in the group of each role, and reads the operator back', async () => {
