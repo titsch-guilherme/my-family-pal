@@ -52,8 +52,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C02 Mover sem arrastar | ali | N/A | N/A — a folha Mover é só da tela; o comando é o mesmo do C01 | — | — | — |
 | C02 Mover sem arrastar | ios | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
 | C02 Mover sem arrastar | web | mockado | `codigo/apps/web-app/modules/menu/tests/rf-ali-compras-006.test.tsx` | Local (Vitest) | E2 | passou |
-| C01 Arrastar um item | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCompras006Test.kt` | Local (JVM, Gradle) | E3 | passou |
-| C02 Mover sem arrastar | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCompras006Test.kt` | Local (JVM, Gradle) | E3 | passou |
+| C01 Arrastar um item | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCompras006Test.kt` | Local (JVM, Gradle) | E4 | passou |
+| C02 Mover sem arrastar | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCompras006Test.kt` | Local (JVM, Gradle) | E4 | passou |
 
 ## 2. Execuções
 
@@ -64,6 +64,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E1 | 2026-12-24 | `0289b969` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#475; `command-side` 214 de 214 e `query-side` 190 de 190 |
 | E2 | 2026-12-24 | `0793f8e7` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#475; módulo `menu` do web-app 84 de 84 |
 | E3 | 2026-12-24 | `550f48a51` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#601; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
+| E4 | 2026-12-24 | `294b4e40f` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#601; módulo `menu` do app-android 211 de 211, depois do conserto do item recém-adicionado |
 
 ## 3. RNF verificados junto
 
