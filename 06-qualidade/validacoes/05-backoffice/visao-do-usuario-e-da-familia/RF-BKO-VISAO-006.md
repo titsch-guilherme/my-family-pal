@@ -50,26 +50,26 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Eventos da família | id-fam, admin |  |  |  |  |  |
-| C02 Ações da equipe | id-fam, admin |  |  |  |  |  |
-| C03 Filtro | id-fam, admin |  |  |  |  |  |
-| C04 Sem conteúdo sensível | id-fam, admin |  |  |  |  |  |
+| C01 Eventos da família | id-fam, ali, sau, admin |  |  |  |  |  |
+| C02 Ações da equipe | id-fam, ali, sau, admin |  |  |  |  |  |
+| C03 Filtro | id-fam, ali, sau, admin |  |  |  |  |  |
+| C04 Sem conteúdo sensível | id-fam, ali, sau, admin |  |  |  |  |  |
 | C01 Eventos da família | id-fam | unitário | `codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-bko-visao-006.test.ts` | Local (Vitest) | E1 | passou |
 | C02 Ações da equipe | id-fam | unitário | `codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-bko-visao-006.test.ts` | Local (Vitest) | E1 | passou |
 | C03 Filtro | id-fam | unitário | `codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-bko-visao-006.test.ts` | Local (Vitest) | E1 | passou |
 | C04 Sem conteúdo sensível | id-fam | unitário | `codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-bko-visao-006.test.ts` | Local (Vitest) | E1 | passou |
-| C01 Eventos da família | admin | mockado | `codigo/apps/web-admin-app/tests/users-families.test.tsx` | Local (Vitest) | E1 | passou |
-| C02 Ações da equipe | admin | mockado | `codigo/apps/web-admin-app/tests/users-families.test.tsx` | Local (Vitest) | E1 | passou |
-| C03 Filtro | admin | mockado | `codigo/apps/web-admin-app/tests/users-families.test.tsx` | Local (Vitest) | E1 | passou |
-| C04 Sem conteúdo sensível | admin | mockado | `codigo/apps/web-admin-app/tests/users-families.test.tsx` | Local (Vitest) | E1 | passou |
 | C01 Eventos da família | ali | unitário | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-bko-visao-006.test.ts` | Local (Vitest) | E1 | passou |
 | C01 Eventos da família | sau | unitário | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-bko-visao-006.test.ts` | Local (Vitest) | E1 | passou |
 | C02 Ações da equipe | ali | N/A | N/A — a linha do tempo é da identidade; o serviço só diz no evento o que houve e quem fez | — | — | N/A |
 | C02 Ações da equipe | sau | N/A | N/A — a linha do tempo é da identidade; o serviço só diz no evento o que houve e quem fez | — | — | N/A |
-| C03 Filtro | ali | N/A | N/A — a linha do tempo é da identidade; o serviço só diz no evento o que houve e quem fez | — | — | N/A |
-| C03 Filtro | sau | N/A | N/A — a linha do tempo é da identidade; o serviço só diz no evento o que houve e quem fez | — | — | N/A |
+| C03 Filtro | ali | unitário | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-bko-visao-006.test.ts` | Local (Vitest) | E1 | passou |
+| C03 Filtro | sau | unitário | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-bko-visao-006.test.ts` | Local (Vitest) | E1 | passou |
 | C04 Sem conteúdo sensível | ali | unitário | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-bko-visao-006.test.ts` | Local (Vitest) | E1 | passou |
-| C04 Sem conteúdo sensível | sau | N/A | N/A — a linha do tempo é da identidade, que descarta os valores que o evento leva para a alimentação | — | — | N/A |
+| C04 Sem conteúdo sensível | sau | unitário | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-bko-visao-006.test.ts` | Local (Vitest) | E1 | passou |
+| C01 Eventos da família | admin | mockado | `codigo/apps/web-admin-app/tests/users-families.test.tsx` | Local (Vitest) | E2 | passou |
+| C02 Ações da equipe | admin | mockado | `codigo/apps/web-admin-app/tests/users-families.test.tsx` | Local (Vitest) | E2 | passou |
+| C03 Filtro | admin | mockado | `codigo/apps/web-admin-app/tests/users-families.test.tsx` | Local (Vitest) | E2 | passou |
+| C04 Sem conteúdo sensível | admin | mockado | `codigo/apps/web-admin-app/tests/users-families.test.tsx` | Local (Vitest) | E2 | passou |
 
 ## 2. Execuções
 
@@ -77,7 +77,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
-| E1 | 2026-12-24 | `1a4839f7b` | Local (Vitest) | passou | PR das telas do revelar, dos dados do membro e da linha do tempo; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
+| E1 | 2026-12-24 | `3ef2abc97` | Local (Vitest) | passou | PR do serviço da linha do tempo; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
+| E2 | 2026-12-24 | `1a4839f7b` | Local (Vitest) | passou | PR das telas do revelar, dos dados do membro e da linha do tempo; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
 
 ## 3. RNF verificados junto
 

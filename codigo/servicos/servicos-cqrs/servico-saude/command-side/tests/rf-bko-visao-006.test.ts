@@ -11,4 +11,18 @@ describe('[RF-BKO-VISAO-006] events of the health service for the timeline', () 
       type: 'mfp.health.ProgressRecorded.v1', time: expect.stringMatching(/Z$/), familyid: FAMILY, actortype: 'user', actorid: PEOPLE.guilherme.userId, data: { memberId: 'guilherme' },
     });
   });
+
+  it('C03 carry the name the filter goes by, and the member it is about', async () => {
+    const h = await makeHarness();
+    await h.ok(PEOPLE.guilherme, 'RecordProgress', { memberId: 'guilherme', measureId: 'body-weight', value: 78.1 });
+    const { type, data } = h.lastEvent()!;
+    expect([type.split('.').slice(1, 3), (data as { memberId: string }).memberId]).toEqual([['health', 'ProgressRecorded'], 'guilherme']);
+  });
+
+  it('C04 say outside the data that something was recorded, never what', async () => {
+    const h = await makeHarness();
+    await h.ok(PEOPLE.guilherme, 'RecordProgress', { memberId: 'guilherme', measureId: 'body-weight', value: 78.1 });
+    const { data: _data, ...rest } = h.lastEvent()!;
+    expect(JSON.stringify(rest)).not.toMatch(/78\.1|body-weight/);
+  });
 });

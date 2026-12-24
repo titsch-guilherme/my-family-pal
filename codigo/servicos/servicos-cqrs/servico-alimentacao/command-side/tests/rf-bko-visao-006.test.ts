@@ -20,4 +20,14 @@ describe('[RF-BKO-VISAO-006] events of the food service for the timeline', () =>
     expect(event).toMatchObject({ actorid: PEOPLE.guilherme.userId, data: { memberId: MEMBERS.guilherme } });
     expect(JSON.stringify(event)).not.toMatch(/proteinG|carbsG|fatG|\b(137|211|73)\b/);
   });
+
+  it('C03 carry the name the filter goes by, and the member it is about', async () => {
+    const h = await makeHarness();
+    await setTargets(h, MEMBERS.guilherme, grams(137, 211, 73));
+    await h.ok(PEOPLE.guilherme, 'CreateFood', BOLO);
+    expect(h.store.outbox.map(({ type, data }) => [type.split('.').slice(1, 3), (data as { memberId?: string }).memberId])).toEqual([
+      [['nutrition', 'MacroTargetsSet'], MEMBERS.guilherme],
+      [['nutrition', 'FoodCreated'], undefined],
+    ]);
+  });
 });
