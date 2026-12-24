@@ -366,6 +366,10 @@ onFlowComplete:
 - scrollUntilVisible:
     element: "Usar as cargas de hoje como alvo"
     direction: DOWN
+    timeout: 60000
+- scrollUntilVisible:
+    element: "Usar as cargas de hoje como alvo"
+    direction: DOWN
     centerElement: true
 - tapOn: "Atualizar o treino com essas mudanças"
 - tapOn: "Usar as cargas de hoje como alvo"
