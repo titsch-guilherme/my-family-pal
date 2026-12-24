@@ -61,6 +61,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|
 | E1 | 2026-12-24 | `bfcb2da91` | Local (Vitest) | passou | PR das receitas na API de gestão; resultados em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
 | E2 | 2026-12-24 | `edac3e745` | Local (Vitest) | passou | PR dos alimentos, das metas e das restrições na API de gestão. Idioma dos ingredientes nos comandos de receita (`locale`, PR 508), com teste novo no C01; resultados em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
+| E3 | 2026-12-24 | `a7b552f07` | dev | passou | PR de treinos e objetivos na API de gestão. As cinco operações chamadas no painel de dev por um operador de teste (`support`, primeiro acesso com passkey), sobre uma família de teste: criar, corrigir, ler, buscar e excluir, o app lendo o mesmo registro, 400 sem motivo e com o motivo na URL, 409 com a confirmação errada ou já usada, e a mesma resposta ao repetir a chave. As contas foram apagadas no fim. Não conferido: o registro na trilha |
 
 ## 3. RNF verificados junto
 

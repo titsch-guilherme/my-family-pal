@@ -120,7 +120,7 @@ export class AlimentacaoStack extends Stack {
     // The data of a family, for the operators (RF-BKO-API-004, ADR-0061).
     // The same queries answer what a member has in this module (RF-BKO-VISAO-004).
     if (props.management) {
-      managementFunctions(this, fn, props.management, { service: SERVICE, slug: SLUG, writeTable: props.writeTable, readTable: props.readTable, pseudonym });
+      managementFunctions(this, fn, props.management, { service: SERVICE, slug: SLUG, writeTable: props.writeTable, readTable: props.readTable, pseudonym, catalog: true });
       this.baseCatalogManagement(props.management, props.writeTable, fn, pseudonym);
     }
   }

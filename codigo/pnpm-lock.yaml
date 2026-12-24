@@ -2134,6 +2134,9 @@ importers:
       '@fastify/aws-lambda':
         specifier: 6.4.2
         version: 6.4.2
+      '@mfp/admin-kit':
+        specifier: workspace:*
+        version: link:../../../../pacotes/admin-kit
       '@mfp/contracts':
         specifier: workspace:*
         version: link:../../../../contratos
