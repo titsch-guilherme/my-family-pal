@@ -355,7 +355,7 @@
     "TEXTO:targets.whoSees": "7852dc10e9c31ce3",
     "TEXTO:targets.whoSeesBody": "37e036ccdfcb84ee",
     "DADOS": "c33cbe47f1fcfb11",
-    "ROTEIRO": "55cf84e12e6484a0",
+    "ROTEIRO": "63354b8cd7c26da7",
     "TEXTO:common.back": "732229cf95500718",
     "TEXTO:common.cancel": "7caab2e9843c91ec",
     "TEXTO:common.close": "cbaa13b245368cbc",
@@ -4116,6 +4116,15 @@
       "para": "d57eacf4e154b05f"
     },
     {
+      "item": "ROTEIRO",
+      "classe": "mecanica",
+      "ref": "DIV-1168",
+      "em": "2026-12-23T21:37:30",
+      "sha": "36be0649c",
+      "de": "70019f6ff779a242",
+      "para": "9fe7ac823a3fa390"
+    },
+    {
       "item": "TELA:Alimentos",
       "classe": "decisao",
       "ref": "DEC-1187",
@@ -4150,6 +4159,15 @@
       "sha": "78d4cbfc5",
       "de": "70019f6ff779a242",
       "para": "55cf84e12e6484a0"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "decisao",
+      "ref": "DEC-1186",
+      "em": "2026-12-24T03:08:40",
+      "sha": "9ca60080",
+      "de": "9fe7ac823a3fa390",
+      "para": "63354b8cd7c26da7"
     }
   ]
 }
