@@ -38,8 +38,11 @@ export const applyFamilyEvent = (directory: FamilyDirectory, name: string, data:
       const role = kind === 'dependent' ? null : str(data, 'role') === 'admin' ? 'admin' : 'member';
       return upsert({ kind, role, userId: str(data, 'userId') ?? null, status: 'active' });
     }
-    case 'AccountLinkedToMember':
-      return current ? upsert({ userId: str(data, 'userId') ?? null, access: undefined }) : 'unchanged';
+    case 'AccountLinkedToMember': {
+      const userId = str(data, 'userId') ?? null;
+      // Another account starts clean; the same one, delivered again, keeps the block that came after it.
+      return current ? upsert({ userId, ...(current.userId === userId ? {} : { access: undefined }) }) : 'unchanged';
+    }
     case 'AccountUnlinkedFromMember':
       return current ? upsert({ userId: null, access: undefined }) : 'unchanged';
     case 'DependentConvertedToAdult':
