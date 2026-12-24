@@ -129,7 +129,8 @@ async function passo(page, p, base) {
   if (p.tecla) return page.keyboard.press(p.tecla);
   if (p.pausa) return page.waitForTimeout(p.pausa);
   // `{"topo": true}`: volta ao topo a página e cada área rolada (um clique pode ter rolado a tela para alcançar o alvo).
-  if (p.topo) return page.evaluate(() => { window.scrollTo(0, 0); document.querySelectorAll('*').forEach((e) => { if (e.scrollTop > 0) e.scrollTop = 0; }); });
+  // `{"topo": "tudo"}` desfaz também a rolagem horizontal (ex.: a tabela que rolou para o clique na última coluna).
+  if (p.topo) return page.evaluate((tudo) => { window.scrollTo(0, 0); document.querySelectorAll('*').forEach((e) => { if (e.scrollTop > 0) e.scrollTop = 0; if (tudo && e.scrollLeft > 0) e.scrollLeft = 0; }); }, p.topo === 'tudo');
   // `desfocar`: tira o foco do campo preenchido, como no protótipo, que desenha o campo em repouso.
   if (p.desfocar) return page.evaluate(() => document.activeElement instanceof HTMLElement && document.activeElement.blur());
   // `{"offline": true}` corta a rede da página (estados sem conexão, RF-APP-DADOS-003); `false` religa.

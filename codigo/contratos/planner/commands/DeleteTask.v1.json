@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/planner/commands/DeleteTask.v1.json",
+  "title": "DeleteTask",
+  "description": "Exclui uma tarefa: só esta vez, esta e as próximas (mantém o histórico) ou tudo (apaga o histórico).",
+  "x-contract": {
+    "id": "CMD-DeleteTask",
+    "service": "planner",
+    "route": "POST /api/planner/v1/commands/DeleteTask",
+    "authorization": "adulto da família",
+    "events": [
+      "EVT-TaskDeleted",
+      "EVT-ReminderCancelled"
+    ],
+    "aggregateId": "seriesId",
+    "requirements": [
+      "RF-TAR-QUADRO-008"
+    ]
+  },
+  "x-assistant": {
+    "exposed": true,
+    "tool": "delete_task",
+    "confirmation": "conditional",
+    "description": "Exclui uma tarefa: só esta vez, esta e as próximas (mantém o histórico) ou tudo (apaga o histórico)."
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "familyId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "seriesId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Série da tarefa (ULID)."
+    },
+    "occurrenceKey": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200,
+      "description": "Chave opaca da ocorrência, como veio na leitura (ADR-0087)."
+    },
+    "scope": {
+      "type": "string",
+      "enum": [
+        "this",
+        "thisAndFollowing",
+        "all"
+      ],
+      "description": "Só esta, esta e as próximas ou todas."
+    },
+    "today": {
+      "type": "string",
+      "format": "date",
+      "description": "Data de hoje no aparelho (AAAA-MM-DD). O serviço aceita até um dia de diferença da data em UTC (ADR-0087)."
+    }
+  },
+  "required": [
+    "familyId",
+    "seriesId",
+    "scope",
+    "today"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "scope": {
+            "enum": [
+              "this",
+              "thisAndFollowing"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "occurrenceKey"
+        ]
+      }
+    }
+  ]
+}

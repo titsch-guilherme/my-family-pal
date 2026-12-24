@@ -1,7 +1,7 @@
 // Rules of the conversation and of one talk, without a screen or a network (RF-IA-CONVERSA-011 to -013).
 import { describe, expect, it, vi } from 'vitest';
 import { createTalk } from '../src/application/talk.ts';
-import type { AssistantGateway } from '../src/domain/assistant-gateway.ts';
+import { ConversationGoneError, type AssistantGateway } from '../src/domain/assistant-gateway.ts';
 import { asked, cut, EMPTY_CONVERSATION, readAgain, received, requestOf, THINKING, type AnswerEvent, type Conversation, type NoticePart } from '../src/domain/conversation.ts';
 
 const RATE: NoticePart = { type: 'notice', kind: 'limit', messageKey: 'assistant.error.rate' };
@@ -108,6 +108,36 @@ describe('talk', () => {
     );
     await talk.ask(REQUEST);
     expect(talk.current().messages).toMatchObject([{ messageId: 'q1', state: 'not_sent' }]);
+  });
+
+  it('sends again in a new conversation what the service refused because the old one was deleted', async () => {
+    const asked: (string | undefined)[] = [];
+    const talk = createTalk(
+      gatewayWith(async function* ({ conversationId }) {
+        asked.push(conversationId);
+        if (conversationId) throw new ConversationGoneError();
+        yield { ...STARTED, conversationId: 'c2' };
+        yield { type: 'message.completed', messageId: 'a1', state: 'complete' };
+      }),
+      { conversationId: 'c1', messages: [{ messageId: 'old', role: 'user', state: 'complete', parts: [{ type: 'text', text: 'antes' }] }] },
+    );
+    await talk.ask(REQUEST);
+    expect(talk.current()).toMatchObject({ messages: [{ messageId: 'q1', state: 'not_sent' }] });
+    expect(talk.current().messages).toHaveLength(1);
+    await talk.ask(REQUEST);
+    expect(asked).toEqual(['c1', undefined]);
+    expect(talk.current()).toMatchObject({ conversationId: 'c2', messages: [{ messageId: 'q1', state: 'complete' }, { messageId: 'a1' }] });
+  });
+
+  it('is empty when the conversation read again is no longer kept, and stays when it only cannot be read', async () => {
+    let failure: Error = new Error('503');
+    const cutThere: Conversation = { conversationId: 'c1', outdated: true, messages: [{ messageId: 'a1', role: 'assistant', state: 'interrupted', parts: [] }] };
+    const talk = createTalk(gatewayWith(async function* () {}, { conversation: () => Promise.reject(failure) }), cutThere);
+    await expect(talk.reload()).rejects.toThrow('503');
+    expect(talk.current()).toEqual(cutThere);
+    failure = new ConversationGoneError();
+    await talk.reload();
+    expect(talk.current()).toEqual(EMPTY_CONVERSATION);
   });
 
   describe('stopped before the service says which answer it is', () => {

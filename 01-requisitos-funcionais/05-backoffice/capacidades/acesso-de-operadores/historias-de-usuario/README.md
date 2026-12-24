@@ -187,7 +187,7 @@ Cenário: Convidar operador
 
 Cenário: Mudar papel
   Quando "Rafa" acrescenta o papel "Curador de catálogo" a "Bia"
-  Então o novo papel vale no próximo token de "Bia" (no máximo em 1 hora)
+  Então o novo papel vale na próxima requisição de "Bia", em todos os canais
 
 Cenário: Desativar operador
   Quando "Rafa" desativa "Bia" com um motivo
@@ -240,7 +240,7 @@ Cenário: MCP lista só as ferramentas do papel
 |---|---|---|---|---|
 | C01 Frontend esconde o que o papel não permite | — | admin | admin | admin |
 | C02 API recusa mesmo sem a tela | mcp | admin | admin | admin |
-| C03 MCP lista só as ferramentas do papel | — | admin | admin | admin |
+| C03 MCP lista só as ferramentas do papel | mcp | — | — | admin |
 
 ### RF-BKO-ACESSO-008 — Recuperar o acesso quando perde a passkey
 

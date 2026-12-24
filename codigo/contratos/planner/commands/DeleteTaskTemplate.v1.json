@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/planner/commands/DeleteTaskTemplate.v1.json",
+  "title": "DeleteTaskTemplate",
+  "description": "Exclui um modelo da caixa de tarefas. As tarefas criadas dele ficam.",
+  "x-contract": {
+    "id": "CMD-DeleteTaskTemplate",
+    "service": "planner",
+    "route": "POST /api/planner/v1/commands/DeleteTaskTemplate",
+    "authorization": "adulto da família",
+    "events": [
+      "EVT-TaskTemplateDeleted"
+    ],
+    "aggregateId": "templateId",
+    "requirements": [
+      "RF-TAR-MODELO-003"
+    ]
+  },
+  "x-assistant": {
+    "exposed": false,
+    "tool": null,
+    "confirmation": "simple",
+    "description": "Exclui um modelo da caixa de tarefas. As tarefas criadas dele ficam."
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "familyId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "templateId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    }
+  },
+  "required": [
+    "familyId",
+    "templateId"
+  ]
+}
