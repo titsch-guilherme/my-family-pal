@@ -221,7 +221,7 @@ Schemas: [`codigo/contratos/agent/admin/`](../../../codigo/contratos/agent/admin
 
 | ID | Papéis | Parâmetros | Motivo | Sensível | Ferramenta MCP | Requisitos |
 |---|---|---|---|---|---|---|
-| `QRY-AdminGetAssistantUsageSettings` | Admin da plataforma, Suporte, Leitura | — | não | não | `get_assistant_usage_settings` | RF-BKO-USOIA-001 |
+| `QRY-AdminGetAssistantUsageSettings` | Admin da plataforma, Suporte, Leitura | `cursor` | não | não | `get_assistant_usage_settings` | RF-BKO-USOIA-001 |
 | `QRY-AdminGetAssistantUsage` | Admin da plataforma, Suporte, Leitura | `familyId`, `month`, `cursor` | opcional | não | `get_assistant_usage` | RF-BKO-USOIA-005 |
 | `QRY-AdminListAssistantSettingChanges` | Admin da plataforma, Suporte, Leitura | `cursor` | não | não | `list_assistant_setting_changes` | RF-BKO-USOIA-006 |
 | `QRY-AdminListAssistantControls` | Admin da plataforma, Suporte, Leitura | `familyId`, `cursor` | não | não | `list_assistant_controls` | RF-BKO-USOIA-007, RF-BKO-USOIA-008 |

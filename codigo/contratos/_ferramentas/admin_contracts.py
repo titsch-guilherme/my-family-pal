@@ -283,7 +283,8 @@ LIMITS = obj({"toolCalls": {"type": "integer", "minimum": 1, "maximum": 20}, "mo
 # Who last changed each setting; null while it still has the value of the repository.
 LAST_CHANGES = obj({k: nullable(obj({"at": DT, "by": s(120)})) for k in ["monthlyCap", *LIMITS["properties"]]})
 op(kind="Q", svc="agent", name="AdminGetAssistantUsageSettings", desc="Parâmetros em vigor: teto mensal padrão, exceções por família e limites por pedido, com quem mudou e quando.", roles=R_SAL, reason=False, cls="read", tool="get_assistant_usage_settings",
-   params=obj({}, []), result=obj({"monthlyCapUsd": d("usd"), "requestLimits": LIMITS, "exceptions": arr(d("capException"), 1000), "lastChanges": LAST_CHANGES}), rfs=["RF-BKO-USOIA-001"])
+   params=obj({"cursor": d("cursor")}, []),
+   result=obj({"monthlyCapUsd": d("usd"), "requestLimits": LIMITS, "exceptions": arr(d("capException"), 100), "lastChanges": LAST_CHANGES, "nextCursor": nullable(d("cursor"))}, ["monthlyCapUsd", "requestLimits", "exceptions", "lastChanges"]), rfs=["RF-BKO-USOIA-001"])
 op(kind="C", svc="agent", name="AdminSetAssistantMonthlyCap", desc="Altera o teto mensal padrão por família (USD 0,50 a 20,00); vale em até 1 minuto. A prévia (`dryRun`) diz quantas famílias ficam sem o assistente.", roles=R_A, reason=True, cls="config", tool="set_assistant_monthly_cap",
    body=obj({"monthlyCapUsd": d("usd")}), result=obj({"previous": d("usd"), "current": d("usd"), "familiesOverCap": INT0}),
    preview_counts={"familiesLosing": "Famílias que ficam sem o assistente agora.", "familiesReturning": "Famílias que voltam a ter o assistente agora.",
@@ -323,7 +324,7 @@ OVERRIDE = obj({"tool": s(80), "contractLevel": enum("none", "simple", "reinforc
                ["tool", "contractLevel", "level", "until", "setBy", "setAt"])
 op(kind="Q", svc="agent", name="AdminListAssistantControls", desc="Pausas do assistente, alertas de segurança (só contagens, SIN-IA-17) e confirmações a mais em vigor (ADR-0072), com a proporção de cartões confirmados em 30 dias por ferramenta (SIN-IA-03).", roles=R_SAL, reason=False, cls="read", tool="list_assistant_controls",
    params=obj({"familyId": ID, "cursor": d("cursor")}, []),
-   result=obj({"pauses": arr(PAUSE, 1000), "alerts": arr(ALERT, 200), "alertRules": arr(ALERT_RULE, 10), "confirmationOverrides": arr(OVERRIDE, 200), "tools": arr(obj({"tool": s(80), "contractLevel": enum("none", "simple", "reinforced", "conditional"), "cards30d": INT0, "confirmedShare30d": nullable({"type": "number", "minimum": 0, "maximum": 1}), "flaggedForReview": BOOL}, ["tool", "contractLevel", "cards30d", "confirmedShare30d", "flaggedForReview"]), 200), "nextCursor": nullable(d("cursor"))}),
+   result=obj({"pauses": arr(PAUSE, 100), "alerts": arr(ALERT, 100), "alertRules": arr(ALERT_RULE, 10), "confirmationOverrides": arr(OVERRIDE, 100), "tools": arr(obj({"tool": s(80), "contractLevel": enum("none", "simple", "reinforced", "conditional"), "cards30d": INT0, "confirmedShare30d": nullable({"type": "number", "minimum": 0, "maximum": 1}), "flaggedForReview": BOOL}, ["tool", "contractLevel", "cards30d", "confirmedShare30d", "flaggedForReview"]), 100), "nextCursor": nullable(d("cursor"))}),
    rfs=["RF-BKO-USOIA-007", "RF-BKO-USOIA-008"])
 op(kind="C", svc="agent", name="AdminSuspendAssistant", desc="Pausa o assistente de uma pessoa ou de uma família inteira, com motivo e data final opcional; vale em até 1 minuto (ADR-0072 §2).", roles=R_A, reason=True, cls="config", tool="suspend_assistant",
    body=obj({"scope": enum("user", "family"), "familyId": ID, "familyName": LABEL, "userId": ID, "userName": LABEL, "until": DATE}, ["scope", "familyId"]), result=obj({"pause": PAUSE}), events=[], rfs=["RF-BKO-USOIA-007"])

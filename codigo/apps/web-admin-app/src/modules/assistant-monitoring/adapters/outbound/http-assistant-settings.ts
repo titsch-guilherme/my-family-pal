@@ -29,6 +29,7 @@ interface AdminGetAssistantUsageSettingsDto {
     readonly setBy: string;
   }[];
   readonly lastChanges: Readonly<Record<SettingName, LastChangeDto | null>>;
+  readonly nextCursor?: string | null;
 }
 interface ChangeDto {
   readonly at: string;
@@ -84,13 +85,27 @@ const effectOf = (part: EditPart, counts: Readonly<Record<string, number>>): { r
 export function createHttpAssistantSettings(http: HttpClient): AssistantSettings {
   return {
     async current({ signal } = {}) {
-      const dto = await query<AdminGetAssistantUsageSettingsDto>(http, { service: 'agent', name: 'AdminGetAssistantUsageSettings', ...(signal ? { signal } : {}) });
+      const page = (cursor?: string) =>
+        query<AdminGetAssistantUsageSettingsDto>(http, {
+          service: 'agent',
+          name: 'AdminGetAssistantUsageSettings',
+          ...(cursor ? { params: { cursor } } : {}),
+          ...(signal ? { signal } : {}),
+        });
+      const dto = await page();
+      const exceptions = [...dto.exceptions];
+      // Every page: the tab counts the exceptions and searches among all of them.
+      for (let cursor = dto.nextCursor; cursor; ) {
+        const next = await page(cursor);
+        exceptions.push(...next.exceptions);
+        cursor = next.nextCursor;
+      }
       return {
         values: { monthlyCap: dto.monthlyCapUsd, ...dto.requestLimits },
         lastChanges: Object.fromEntries(
           Object.entries(dto.lastChanges).map(([name, change]) => [name, change && { at: new Date(change.at), by: change.by }]),
         ) as Record<SettingName, { at: Date; by: string } | null>,
-        exceptions: dto.exceptions.map((e) => ({ familyId: e.familyId, familyName: e.familyName, capUsd: e.monthlyCapUsd, until: e.until, reason: e.reasonText, by: e.setBy })),
+        exceptions: exceptions.map((e) => ({ familyId: e.familyId, familyName: e.familyName, capUsd: e.monthlyCapUsd, until: e.until, reason: e.reasonText, by: e.setBy })),
       };
     },
     async changes({ cursor, signal } = {}) {

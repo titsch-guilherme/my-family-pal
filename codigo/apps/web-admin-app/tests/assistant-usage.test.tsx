@@ -95,6 +95,8 @@ interface Options {
   readonly refuse?: (name: string) => Response | undefined;
   readonly down?: string;
   readonly controls?: (cursor: string | null) => unknown;
+  /** The exceptions come in two pages. */
+  readonly manyExceptions?: boolean;
 }
 
 /** The API of the environment, with the values and the history it keeps. */
@@ -119,7 +121,9 @@ function api(options: Options = {}) {
       const { monthlyCapUsd, requestLimits } = state;
       const lastChanges = { monthlyCap: CAP_CHANGE, toolCalls: null, modelCalls: null, durationSeconds: { at: '2026-11-20T10:00:00-03:00', by: 'Rafa' }, inputTokens: null, transientRetries: null, corrections: null };
       const exception = (familyId: string, familyName: string, cap: number, until: string | null) => ({ familyId, familyName, monthlyCapUsd: cap, until, reasonCategory: 'other', reasonText: 'Teste do modo treino', setBy: 'Rafa', setAt: CAP_CHANGE.at });
-      return Response.json({ monthlyCapUsd, requestLimits, lastChanges, exceptions: [exception('fam_guilherme', 'Família de Guilherme', 6, '2027-01-31'), exception('fam_andrade', 'Família Andrade', 8, null)] });
+      const exceptions = [exception('fam_guilherme', 'Família de Guilherme', 6, '2027-01-31'), exception('fam_andrade', 'Família Andrade', 8, null)];
+      const page = searchParams.get('cursor') ? { exceptions: exceptions.slice(1), nextCursor: null } : { exceptions: exceptions.slice(0, 1), nextCursor: '1' };
+      return Response.json({ monthlyCapUsd, requestLimits, lastChanges, ...(options.manyExceptions ? page : { exceptions, nextCursor: null }) });
     }
     if (name === 'AdminListAssistantControls') return Response.json(options.controls?.(searchParams.get('cursor')) ?? controlsPage());
     if (name === 'AdminListAssistantSettingChanges') return Response.json({ items: state.changes, nextCursor: null });
@@ -521,6 +525,11 @@ describe('the pauses and the alerts', () => {
     await open(`${PAUSES}/alerts/service-refusals.usr_guilherme`, api({ roles: ['support'] }).answer);
     expect((await screen.findByRole('link', { name: 'Abrir a ficha da família' })).getAttribute('href')).toBe('/families/fam_guilherme');
     expect(screen.queryByRole('link', { name: 'Pausar esta pessoa' })).toBeNull();
+  });
+
+  it('[RF-BKO-USOIA-003] reads every page of the exceptions', async () => {
+    await open('/assistant-monitoring/exceptions', api({ manyExceptions: true }).answer);
+    expect(await screen.findByRole('table', { name: 'Exceções de teto ativas (2)' })).toBeTruthy();
   });
 
   it('[RF-BKO-USOIA-007] reads every page of the pauses', async () => {

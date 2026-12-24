@@ -71,14 +71,7 @@ describe('parity with the management API', () => {
       ),
     );
     // Contracts to correct (DIV-1461): the list gets shorter, never longer.
-    const known = [
-      'get_assistant_usage_settings.exceptions',
-      'get_base_food.history',
-      'list_assistant_controls.alerts',
-      'list_assistant_controls.confirmationOverrides',
-      'list_assistant_controls.pauses',
-      'list_assistant_controls.tools',
-    ];
+    const known = ['get_base_food.history'];
     expect(lists.filter((list) => !known.includes(list))).toEqual([]);
   });
 

@@ -7,6 +7,7 @@ import type { LastChange, SettingChange, SettingsStore } from '../../ports/admin
 import type { UsageLedger } from '../../ports/admin/usage-ledger.ts';
 import type { ControlsStore } from '../../ports/admin/controls-store.ts';
 import { dollars } from './money.ts';
+import { pageOf } from './paging.ts';
 import { exceptionsInForce } from './team-controls.ts';
 
 const DAY_MS = 24 * 60 * 60 * 1_000;
@@ -30,12 +31,14 @@ export interface CountedEffect extends Effect {
 /** QRY-AdminGetAssistantUsageSettings (RF-BKO-USOIA-001). */
 export const getUsageSettings =
   ({ settings: store, controls, clock }: Pick<SettingsDeps, 'settings' | 'controls' | 'clock'>) =>
-  async () => {
+  async ({ cursor }: { readonly cursor?: string } = {}) => {
     const [{ settings, lastChanges }, exceptions] = await Promise.all([store.inForce(), exceptionsInForce({ controls, clock })]);
     const names: readonly SettingName[] = ['monthlyCap', ...LIMIT_NAMES];
+    const page = pageOf(exceptions, cursor);
     return {
       ...settings,
-      exceptions,
+      exceptions: page.items,
+      nextCursor: page.nextCursor,
       lastChanges: Object.fromEntries(names.map((name) => [name, lastChanges[name] ?? null])) as Record<SettingName, LastChange | null>,
     };
   };
