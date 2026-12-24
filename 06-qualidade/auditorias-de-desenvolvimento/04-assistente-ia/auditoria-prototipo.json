@@ -1,7 +1,7 @@
 {
   "modulo": "04-assistente-ia",
-  "sha": "d72f6fad",
-  "gerado_em": "2026-12-23T20:34:04",
+  "sha": "ced9cd810",
+  "gerado_em": "2026-12-24T12:13:31",
   "tamanhos": [
     "compact",
     "medium",
@@ -33,7 +33,7 @@
     "Assistente": {
       "prototipo": "05-design/telas/3-aprovado/assistente-ia/Assistente/Assistente.dc.html",
       "etapa": "3-aprovado",
-      "hash": "76b3f56292c1f1cf",
+      "hash": "cc3f24d3c25455d9",
       "estados": [
         "inicio",
         "inicio-membro",
@@ -100,10 +100,12 @@
         "foto-anexada",
         "foto-prato",
         "foto-embalagem",
+        "foto-embalagem-web",
         "foto-equipamento",
         "foto-saude",
         "ditando",
         "microfone-negado",
+        "microfone-negado-web",
         "avaliada",
         "nao-ajudou",
         "limite-tentativas",
@@ -132,12 +134,12 @@
         "treino-recolhido-saida",
         "treino-dependente"
       ],
-      "renderizacoes": 384,
+      "renderizacoes": 392,
       "achados": [],
       "aceitos": [],
       "textos_fora": [],
       "textos": {
-        "catalogo": 499,
+        "catalogo": 500,
         "dado": 12,
         "fora": 0
       },
@@ -146,7 +148,7 @@
     "ConexaoMcp": {
       "prototipo": "05-design/telas/3-aprovado/assistente-ia/ConexaoMcp/ConexaoMcp.dc.html",
       "etapa": "3-aprovado",
-      "hash": "671895500404b013",
+      "hash": "1c5cb5f06d829b4f",
       "estados": [
         "aviso",
         "avisoNovo",
@@ -173,7 +175,7 @@
     "HistoricoConversas": {
       "prototipo": "05-design/telas/3-aprovado/assistente-ia/HistoricoConversas/HistoricoConversas.dc.html",
       "etapa": "3-aprovado",
-      "hash": "98373f9e239a0d53",
+      "hash": "ed5f22dd877be14e",
       "estados": [
         "lista",
         "apagar",
@@ -197,8 +199,8 @@
   },
   "resumo": {
     "telas": 4,
-    "estados": 117,
-    "renderizacoes": 468,
+    "estados": 119,
+    "renderizacoes": 476,
     "bloqueios": 0,
     "aceitos": 0,
     "por_checagem": {
@@ -209,7 +211,7 @@
       "estado": 0
     },
     "textos": {
-      "catalogo": 621,
+      "catalogo": 622,
       "dado": 13,
       "fora": 0
     }

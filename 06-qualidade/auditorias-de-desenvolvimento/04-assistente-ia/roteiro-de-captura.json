@@ -1992,6 +1992,7 @@
    "id": "assistente-foto-embalagem",
    "tela": "Assistente",
    "estado": "foto-embalagem",
+   "design_por_plataforma": {"web": {"estado": "foto-embalagem-web"}},
    "rfs": [
     "RF-IA-CONVERSA-014"
    ],
@@ -2102,6 +2103,7 @@
    "id": "assistente-microfone-negado",
    "tela": "Assistente",
    "estado": "microfone-negado",
+   "design_por_plataforma": {"web": {"estado": "microfone-negado-web"}},
    "rfs": [
     "RF-IA-CONVERSA-015"
    ],

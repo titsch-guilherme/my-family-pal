@@ -47,7 +47,7 @@ export const diaryOf = (read: Read, memberId: unknown, date: unknown): Promise<D
 export const findDiaryEntry = async (read: Read, { entryId, entryDate, memberId }: Args): Promise<DiaryEntry | Refusal> =>
   (await diaryOf(read, memberId, entryDate)).entries.find((each) => each.entryId === entryId) ?? NOT_FOUND;
 
-const measureNameOf = async (read: Read, { sourceId }: DiaryEntry, measureId: string): Promise<{ readonly name: string } | Refusal> => {
+export const measureNameOf = async (read: Read, { sourceId }: Pick<DiaryEntry, 'sourceId'>, measureId: string): Promise<{ readonly name: string } | Refusal> => {
   if (isUniversalPortion(measureId)) return { name: measureId };
   if (!sourceId) return invalid('This entry has no other measures.');
   const { measures } = await read<{ measures: ReadonlyArray<{ readonly measureId?: string; readonly kind: string; readonly name?: string }> }>('nutrition', 'GetFood', { foodId: sourceId });
