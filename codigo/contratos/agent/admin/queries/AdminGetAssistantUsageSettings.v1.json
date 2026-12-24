@@ -146,6 +146,11 @@
                 ],
                 "description": "Categoria do motivo (RN-BKO-VISAO-002): atendimento, privacidade, abuso, correção de dados, outro."
               },
+              "reasonText": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              },
               "setBy": {
                 "type": "string",
                 "maxLength": 120
@@ -160,6 +165,8 @@
               "familyName",
               "monthlyCapUsd",
               "until",
+              "reasonCategory",
+              "reasonText",
               "setBy",
               "setAt"
             ]
@@ -167,22 +174,209 @@
           "minItems": 0,
           "maxItems": 1000
         },
-        "updatedAt": {
-          "type": "string",
-          "format": "date-time"
-        },
-        "updatedBy": {
-          "type": "string",
-          "minLength": 1,
-          "maxLength": 120
+        "lastChanges": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "monthlyCap": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "at": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "by": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 120
+                    }
+                  },
+                  "required": [
+                    "at",
+                    "by"
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "toolCalls": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "at": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "by": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 120
+                    }
+                  },
+                  "required": [
+                    "at",
+                    "by"
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "modelCalls": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "at": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "by": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 120
+                    }
+                  },
+                  "required": [
+                    "at",
+                    "by"
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "durationSeconds": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "at": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "by": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 120
+                    }
+                  },
+                  "required": [
+                    "at",
+                    "by"
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "inputTokens": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "at": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "by": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 120
+                    }
+                  },
+                  "required": [
+                    "at",
+                    "by"
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "transientRetries": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "at": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "by": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 120
+                    }
+                  },
+                  "required": [
+                    "at",
+                    "by"
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "corrections": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "at": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "by": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 120
+                    }
+                  },
+                  "required": [
+                    "at",
+                    "by"
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "monthlyCap",
+            "toolCalls",
+            "modelCalls",
+            "durationSeconds",
+            "inputTokens",
+            "transientRetries",
+            "corrections"
+          ]
         }
       },
       "required": [
         "monthlyCapUsd",
         "requestLimits",
         "exceptions",
-        "updatedAt",
-        "updatedBy"
+        "lastChanges"
       ]
     }
   },

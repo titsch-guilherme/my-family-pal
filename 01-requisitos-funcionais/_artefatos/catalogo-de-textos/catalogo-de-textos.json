@@ -23787,7 +23787,8 @@
       "destinos": [
         "web:admin-shell",
         "web:admin-users-families",
-        "web:admin-operators"
+        "web:admin-operators",
+        "web:admin-assistant"
       ]
     },
     "ops.save": {
@@ -26873,8 +26874,8 @@
       ]
     },
     "opsUsage.corrections": {
-      "en-US": "Corrections",
-      "pt-BR": "Correções",
+      "en-US": "Proposal corrections",
+      "pt-BR": "Correções de proposta",
       "destinos": [
         "web:admin-assistant"
       ]
@@ -27440,6 +27441,226 @@
       "destinos": [
         "web:admin-assistant",
         "web:admin-users-families"
+      ]
+    },
+    "opsUsage.filterLabel": {
+      "en-US": "Filter families",
+      "pt-BR": "Filtrar as famílias",
+      "destinos": [
+        "web:admin-assistant"
+      ]
+    },
+    "opsUsage.filterAll": {
+      "en-US": "All",
+      "pt-BR": "Todas",
+      "destinos": [
+        "web:admin-assistant"
+      ]
+    },
+    "opsUsage.filterAbove80": {
+      "en-US": "Above 80%",
+      "pt-BR": "Acima de 80%",
+      "destinos": [
+        "web:admin-assistant"
+      ]
+    },
+    "opsUsage.filterAtCap": {
+      "en-US": "At the cap",
+      "pt-BR": "No limite",
+      "destinos": [
+        "web:admin-assistant"
+      ]
+    },
+    "opsUsage.noFamilies": {
+      "en-US": "No families in this range.",
+      "pt-BR": "Nenhuma família nesta faixa.",
+      "destinos": [
+        "web:admin-assistant"
+      ]
+    },
+    "opsUsage.loadMore": {
+      "en-US": "Show more",
+      "pt-BR": "Mostrar mais",
+      "destinos": [
+        "web:admin-assistant"
+      ]
+    },
+    "opsUsage.capOutOfRange": {
+      "en-US": "The cap must be between USD 0.50 and USD 20.00",
+      "pt-BR": "O teto precisa ficar entre USD 0,50 e USD 20,00",
+      "destinos": [
+        "web:admin-assistant"
+      ]
+    },
+    "opsUsage.initialValue": {
+      "en-US": "initial value",
+      "pt-BR": "valor inicial",
+      "destinos": [
+        "web:admin-assistant"
+      ]
+    },
+    "opsUsage.changedBy": {
+      "en-US": "{name}, {date}",
+      "pt-BR": "{name}, {date}",
+      "parametros": [
+        "name",
+        "date"
+      ],
+      "destinos": [
+        "web:admin-assistant"
+      ]
+    },
+    "opsUsage.capRange": {
+      "en-US": "between 0.50 and 20.00",
+      "pt-BR": "entre 0,50 e 20,00",
+      "destinos": [
+        "web:admin-assistant"
+      ]
+    },
+    "opsUsage.exceptionCount": {
+      "en-US": "Families with a cap exception: {count}",
+      "pt-BR": "Famílias com exceção de teto: {count}",
+      "parametros": [
+        "count"
+      ],
+      "destinos": [
+        "web:admin-assistant"
+      ]
+    },
+    "opsUsage.familiesOne": {
+      "en-US": "1 family",
+      "pt-BR": "1 família",
+      "destinos": [
+        "web:admin-assistant"
+      ]
+    },
+    "opsUsage.impactTitleOne": {
+      "en-US": "With USD {value}, 1 family loses the assistant now",
+      "pt-BR": "Com USD {value}, 1 família fica sem o assistente agora",
+      "parametros": [
+        "value"
+      ],
+      "destinos": [
+        "web:admin-assistant"
+      ]
+    },
+    "opsUsage.returnTitle": {
+      "en-US": "With USD {value}, {count} families get the assistant back now",
+      "pt-BR": "Com USD {value}, {count} famílias voltam a ter o assistente agora",
+      "parametros": [
+        "value",
+        "count"
+      ],
+      "destinos": [
+        "web:admin-assistant"
+      ]
+    },
+    "opsUsage.returnTitleOne": {
+      "en-US": "With USD {value}, 1 family gets the assistant back now",
+      "pt-BR": "Com USD {value}, 1 família volta a ter o assistente agora",
+      "parametros": [
+        "value"
+      ],
+      "destinos": [
+        "web:admin-assistant"
+      ]
+    },
+    "opsUsage.noImpactTitle": {
+      "en-US": "With USD {value}, no family is affected now",
+      "pt-BR": "Com USD {value}, nenhuma família muda de situação agora",
+      "parametros": [
+        "value"
+      ],
+      "destinos": [
+        "web:admin-assistant"
+      ]
+    },
+    "opsUsage.estimate": {
+      "en-US": "The estimated cost for the month goes from USD {before} to USD {after}.",
+      "pt-BR": "A estimativa do custo do mês vai de USD {before} para USD {after}.",
+      "parametros": [
+        "before",
+        "after"
+      ],
+      "destinos": [
+        "web:admin-assistant"
+      ]
+    },
+    "opsUsage.limitChange": {
+      "en-US": "{limit}: from {before} to {after}",
+      "pt-BR": "{limit}: de {before} para {after}",
+      "parametros": [
+        "limit",
+        "before",
+        "after"
+      ],
+      "destinos": [
+        "web:admin-assistant"
+      ]
+    },
+    "opsUsage.limitCuts": {
+      "en-US": "Requests that stopped at this limit in the last 7 days: {count}",
+      "pt-BR": "Pedidos que pararam neste limite nos últimos 7 dias: {count}",
+      "parametros": [
+        "count"
+      ],
+      "destinos": [
+        "web:admin-assistant"
+      ]
+    },
+    "opsUsage.nothingChanged": {
+      "en-US": "No value changed.",
+      "pt-BR": "Nenhum valor mudou.",
+      "destinos": [
+        "web:admin-assistant"
+      ]
+    },
+    "opsUsage.saved": {
+      "en-US": "Change saved. It takes effect within 1 minute.",
+      "pt-BR": "Mudança salva. Vale em até 1 minuto.",
+      "destinos": [
+        "web:admin-assistant"
+      ]
+    },
+    "opsUsage.savedInPart": {
+      "en-US": "The cap changed, but the limits did not. Try again.",
+      "pt-BR": "O teto mudou, mas os limites não. Tente de novo.",
+      "destinos": [
+        "web:admin-assistant"
+      ]
+    },
+    "opsUsage.outcomeUnknown": {
+      "en-US": "We do not know if the change was made. Check the values before trying again.",
+      "pt-BR": "Não sabemos se a mudança foi feita. Confira os valores antes de tentar de novo.",
+      "destinos": [
+        "web:admin-assistant"
+      ]
+    },
+    "opsUsage.defaultCap": {
+      "en-US": "Default cap",
+      "pt-BR": "Teto padrão",
+      "destinos": [
+        "web:admin-assistant"
+      ]
+    },
+    "opsUsage.exceptionOf": {
+      "en-US": "Cap exception ({family})",
+      "pt-BR": "Exceção de teto ({family})",
+      "parametros": [
+        "family"
+      ],
+      "destinos": [
+        "web:admin-assistant"
+      ]
+    },
+    "opsUsage.revertTo": {
+      "en-US": "Go back to {value}",
+      "pt-BR": "Voltar a {value}",
+      "parametros": [
+        "value"
+      ],
+      "destinos": [
+        "web:admin-assistant"
       ]
     },
     "opsAudit.overline": {

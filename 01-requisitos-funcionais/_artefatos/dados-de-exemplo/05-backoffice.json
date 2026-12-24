@@ -2197,6 +2197,12 @@
                 "duration": 41,
                 "modelCalls": 12,
                 "inputTokens": 5
+              },
+              "usageBands": {
+                "upTo50": 241,
+                "from50To80": 52,
+                "from80To100": 16,
+                "atCap": 9
               }
             },
             "families": [
@@ -2262,6 +2268,12 @@
                 "duration": 41,
                 "modelCalls": 12,
                 "inputTokens": 5
+              },
+              "usageBands": {
+                "upTo50": 241,
+                "from50To80": 52,
+                "from80To100": 16,
+                "atCap": 9
               }
             },
             "families": [
@@ -2305,6 +2317,12 @@
                 "duration": 41,
                 "modelCalls": 12,
                 "inputTokens": 5
+              },
+              "usageBands": {
+                "upTo50": 241,
+                "from50To80": 52,
+                "from80To100": 16,
+                "atCap": 9
               }
             },
             "families": [
@@ -2339,7 +2357,7 @@
               "durationSeconds": 60,
               "inputTokens": 40000,
               "transientRetries": 1,
-              "corrections": 1
+              "corrections": 2
             },
             "exceptions": [
               {
@@ -2349,7 +2367,8 @@
                 "until": "2027-01-31",
                 "reasonCategory": "other",
                 "setBy": "Rafa",
-                "setAt": "2026-12-13T11:20:00-03:00"
+                "setAt": "2026-12-13T11:20:00-03:00",
+                "reasonText": "Teste do modo treino"
               },
               {
                 "familyId": "fam_AND1",
@@ -2358,7 +2377,8 @@
                 "until": null,
                 "reasonCategory": "other",
                 "setBy": "Rafa",
-                "setAt": "2026-12-02T10:00:00-03:00"
+                "setAt": "2026-12-02T10:00:00-03:00",
+                "reasonText": "Família parceira do piloto"
               },
               {
                 "familyId": "fam_L1MA",
@@ -2367,11 +2387,25 @@
                 "until": "2027-01-15",
                 "reasonCategory": "abuse",
                 "setBy": "Rafa",
-                "setAt": "2026-12-08T10:00:00-03:00"
+                "setAt": "2026-12-08T10:00:00-03:00",
+                "reasonText": "Uso fora do padrão em análise"
               }
             ],
-            "updatedAt": "2026-12-01T10:00:00-03:00",
-            "updatedBy": "Rafa"
+            "lastChanges": {
+              "monthlyCap": {
+                "at": "2026-12-01T10:00:00-03:00",
+                "by": "Rafa"
+              },
+              "toolCalls": null,
+              "modelCalls": null,
+              "durationSeconds": {
+                "at": "2026-11-20T10:00:00-03:00",
+                "by": "Rafa"
+              },
+              "inputTokens": null,
+              "transientRetries": null,
+              "corrections": null
+            }
           }
         }
       ],
@@ -2398,7 +2432,7 @@
                 "current": 60,
                 "by": "Rafa",
                 "channel": "web",
-                "reason": null
+                "reason": "respostas longas cortadas"
               }
             ],
             "nextCursor": null

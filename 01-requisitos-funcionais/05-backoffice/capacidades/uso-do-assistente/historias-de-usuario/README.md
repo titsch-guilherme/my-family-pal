@@ -177,7 +177,7 @@ Cenário: Histórico
   Então vê cada mudança com valor anterior, novo valor, operador, canal, motivo, data e hora
 
 Cenário: Voltar ao valor anterior
-  Quando "Rafa" escolhe "Voltar a este valor" numa linha do histórico, com motivo
+  Quando "Rafa" escolhe "Voltar a 2,00" na linha do histórico que mudou o teto de "2,00" para "3,00", com motivo
   Então o fluxo é o mesmo de uma alteração: prévia, passkey e novo registro na trilha
 ```
 

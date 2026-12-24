@@ -471,16 +471,8 @@
    "motivo": "Regra da API de gestão, do servidor MCP ou do serviço, sem tela própria: provado por teste do serviço ou do servidor MCP."
   },
   {
-   "rf": "RF-BKO-USOIA-001",
-   "criterios": [
-    "C02"
-   ],
-   "motivo": "Variação de um estado já capturado (mensagem de erro, botão ausente ou desligado, filtro aplicado), sem desenho próprio no protótipo: provada por teste de tela, com linha de nível screenshot."
-  },
-  {
    "rf": "RF-BKO-USOIA-002",
    "criterios": [
-    "C03",
     "C04"
    ],
    "motivo": "Variação de um estado já capturado (mensagem de erro, botão ausente ou desligado, filtro aplicado), sem desenho próprio no protótipo: provada por teste de tela, com linha de nível screenshot."
@@ -498,6 +490,13 @@
     "C02"
    ],
    "motivo": "Variação de um estado já capturado (mensagem de erro, botão ausente ou desligado, filtro aplicado), sem desenho próprio no protótipo: provada por teste de tela, com linha de nível screenshot."
+  },
+  {
+   "rf": "RF-BKO-USOIA-006",
+   "criterios": [
+    "C02"
+   ],
+   "motivo": "Comportamento sem desenho novo (o resultado reaproveita uma tela já capturada): provado por teste de interface e, onde a tabela pede, pela jornada E2E."
   },
   {
    "rf": "RF-BKO-USOIA-007",

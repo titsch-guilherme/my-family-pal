@@ -1950,12 +1950,24 @@
         "web"
       ],
       "web": {
-        "rota": "assistant-monitoring?state=painel",
+        "rota": "assistant-monitoring",
+        "passos": [
+          {
+            "esperar": "Famílias mais perto do teto"
+          }
+        ],
         "tamanhos": [
           "expanded",
           "large"
         ]
-      }
+      },
+      "prototipo_ocultar": [
+        ".mfp-nav-rail__item[href*=\"Lotes\"]",
+        ".mfp-nav-rail__item[href*=\"Trilha\"]",
+        ".mfp-tabs__tab:nth-child(4)",
+        ".mfp-tabs__tab:nth-child(5)",
+        ".mfp-tabs__tab:nth-child(6)"
+      ]
     },
     {
       "id": "bko-uso-do-assistente-config",
@@ -1969,23 +1981,32 @@
       ],
       "criterios": [
         "RF-BKO-USOIA-001:C01",
-        "RF-BKO-USOIA-002:C01",
-        "RF-BKO-USOIA-004:C01",
         "RF-BKO-USOIA-004:C03",
-        "RF-BKO-USOIA-006:C01",
-        "RF-BKO-USOIA-006:C02"
+        "RF-BKO-USOIA-006:C01"
       ],
       "descricao": "Teto e limites",
       "plataformas": [
         "web"
       ],
       "web": {
-        "rota": "assistant-monitoring/limits?state=config",
+        "rota": "assistant-monitoring/limits",
+        "passos": [
+          {
+            "esperar": "Histórico"
+          }
+        ],
         "tamanhos": [
           "expanded",
           "large"
         ]
-      }
+      },
+      "prototipo_ocultar": [
+        ".mfp-nav-rail__item[href*=\"Lotes\"]",
+        ".mfp-nav-rail__item[href*=\"Trilha\"]",
+        ".mfp-tabs__tab:nth-child(4)",
+        ".mfp-tabs__tab:nth-child(5)",
+        ".mfp-tabs__tab:nth-child(6)"
+      ]
     },
     {
       "id": "bko-uso-do-assistente-impacto",
@@ -2002,19 +2023,323 @@
         "web"
       ],
       "web": {
-        "rota": "assistant-monitoring/limits?state=impacto",
+        "rota": "assistant-monitoring/limits",
+        "passos": [
+          {
+            "preencher": {
+              "campo": "Teto",
+              "valor": "2,00"
+            }
+          },
+          {
+            "preencher": {
+              "campo": "Motivo",
+              "valor": "Custo do mês acima do orçamento"
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Salvar",
+              "exato": true
+            }
+          },
+          {
+            "esperar": "ficam sem o assistente agora"
+          },
+          {
+            "desfocar": true
+          }
+        ],
         "tamanhos": [
           "expanded",
           "large"
         ]
-      }
+      },
+      "prototipo_ocultar": [
+        ".mfp-nav-rail__item[href*=\"Lotes\"]",
+        ".mfp-nav-rail__item[href*=\"Trilha\"]",
+        ".mfp-tabs__tab:nth-child(4)",
+        ".mfp-tabs__tab:nth-child(5)",
+        ".mfp-tabs__tab:nth-child(6)"
+      ]
+    },
+    {
+      "id": "bko-uso-do-assistente-impacto-sobe",
+      "tela": "UsoDoAssistente",
+      "estado": "impactoSobe",
+      "rfs": [
+        "RF-BKO-USOIA-002"
+      ],
+      "criterios": [
+        "RF-BKO-USOIA-002:C01"
+      ],
+      "descricao": "Teto mais alto: famílias que voltam",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "assistant-monitoring/limits",
+        "passos": [
+          {
+            "preencher": {
+              "campo": "Teto",
+              "valor": "4,00"
+            }
+          },
+          {
+            "preencher": {
+              "campo": "Motivo",
+              "valor": "calibração após 30 dias"
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Salvar",
+              "exato": true
+            }
+          },
+          {
+            "esperar": "voltam a ter o assistente agora"
+          },
+          {
+            "desfocar": true
+          }
+        ],
+        "tamanhos": [
+          "expanded",
+          "large"
+        ]
+      },
+      "prototipo_ocultar": [
+        ".mfp-nav-rail__item[href*=\"Lotes\"]",
+        ".mfp-nav-rail__item[href*=\"Trilha\"]",
+        ".mfp-tabs__tab:nth-child(4)",
+        ".mfp-tabs__tab:nth-child(5)",
+        ".mfp-tabs__tab:nth-child(6)"
+      ]
+    },
+    {
+      "id": "bko-uso-do-assistente-impacto-limite",
+      "tela": "UsoDoAssistente",
+      "estado": "impactoLimite",
+      "rfs": [
+        "RF-BKO-USOIA-004"
+      ],
+      "criterios": [
+        "RF-BKO-USOIA-004:C01"
+      ],
+      "descricao": "Limite do pedido: cortes em 7 dias",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "assistant-monitoring/limits",
+        "passos": [
+          {
+            "preencher": {
+              "campo": "Chamadas de ferramenta",
+              "valor": "10"
+            }
+          },
+          {
+            "preencher": {
+              "campo": "Motivo",
+              "valor": "calibração após 30 dias"
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Salvar",
+              "exato": true
+            }
+          },
+          {
+            "esperar": "nos últimos 7 dias"
+          },
+          {
+            "desfocar": true
+          }
+        ],
+        "tamanhos": [
+          "expanded",
+          "large"
+        ]
+      },
+      "prototipo_ocultar": [
+        ".mfp-nav-rail__item[href*=\"Lotes\"]",
+        ".mfp-nav-rail__item[href*=\"Trilha\"]",
+        ".mfp-tabs__tab:nth-child(4)",
+        ".mfp-tabs__tab:nth-child(5)",
+        ".mfp-tabs__tab:nth-child(6)"
+      ]
+    },
+    {
+      "id": "bko-uso-do-assistente-fora-da-faixa",
+      "tela": "UsoDoAssistente",
+      "estado": "foraDaFaixa",
+      "rfs": [
+        "RF-BKO-USOIA-002"
+      ],
+      "criterios": [
+        "RF-BKO-USOIA-002:C03"
+      ],
+      "descricao": "Teto fora da faixa",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "assistant-monitoring/limits",
+        "passos": [
+          {
+            "preencher": {
+              "campo": "Teto",
+              "valor": "0,00"
+            }
+          },
+          {
+            "preencher": {
+              "campo": "Motivo",
+              "valor": "calibração após 30 dias"
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Salvar",
+              "exato": true
+            }
+          },
+          {
+            "esperar": "O teto precisa ficar entre"
+          },
+          {
+            "desfocar": true
+          }
+        ],
+        "tamanhos": [
+          "expanded",
+          "large"
+        ]
+      },
+      "prototipo_ocultar": [
+        ".mfp-nav-rail__item[href*=\"Lotes\"]",
+        ".mfp-nav-rail__item[href*=\"Trilha\"]",
+        ".mfp-tabs__tab:nth-child(4)",
+        ".mfp-tabs__tab:nth-child(5)",
+        ".mfp-tabs__tab:nth-child(6)"
+      ]
+    },
+    {
+      "id": "bko-uso-do-assistente-salvo",
+      "tela": "UsoDoAssistente",
+      "estado": "salvo",
+      "rfs": [
+        "RF-BKO-USOIA-002",
+        "RF-BKO-USOIA-006"
+      ],
+      "criterios": [],
+      "descricao": "Mudança salva",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "assistant-monitoring/limits",
+        "passos": [
+          {
+            "preencher": {
+              "campo": "Teto",
+              "valor": "2,00"
+            }
+          },
+          {
+            "preencher": {
+              "campo": "Motivo",
+              "valor": "Custo do mês acima do orçamento"
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Salvar",
+              "exato": true
+            }
+          },
+          {
+            "esperar": "ficam sem o assistente agora"
+          },
+          {
+            "clicar": {
+              "texto": "Confirmar",
+              "exato": true
+            }
+          },
+          {
+            "esperar": "Mudança salva"
+          },
+          {
+            "desfocar": true
+          }
+        ],
+        "tamanhos": [
+          "expanded",
+          "large"
+        ]
+      },
+      "prototipo_ocultar": [
+        ".mfp-nav-rail__item[href*=\"Lotes\"]",
+        ".mfp-nav-rail__item[href*=\"Trilha\"]",
+        ".mfp-tabs__tab:nth-child(4)",
+        ".mfp-tabs__tab:nth-child(5)",
+        ".mfp-tabs__tab:nth-child(6)"
+      ]
+    },
+    {
+      "id": "bko-uso-do-assistente-config-leitura",
+      "tela": "UsoDoAssistente",
+      "estado": "configLeitura",
+      "rfs": [
+        "RF-BKO-USOIA-001"
+      ],
+      "criterios": [
+        "RF-BKO-USOIA-001:C02"
+      ],
+      "descricao": "Teto e limites para Suporte e Leitura",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "",
+        "passos": [
+          {
+            "sessao": {
+              "mfp.fake.operator-access": "support"
+            }
+          },
+          {
+            "ir": "assistant-monitoring/limits"
+          },
+          {
+            "esperar": "Histórico"
+          }
+        ],
+        "tamanhos": [
+          "expanded",
+          "large"
+        ]
+      },
+      "prototipo_ocultar": [
+        ".mfp-nav-rail__item[href*=\"Lotes\"]",
+        ".mfp-nav-rail__item[href*=\"Trilha\"]",
+        ".mfp-tabs__tab:nth-child(4)",
+        ".mfp-tabs__tab:nth-child(5)",
+        ".mfp-tabs__tab:nth-child(6)"
+      ]
     },
     {
       "id": "bko-uso-do-assistente-familias",
       "tela": "UsoDoAssistente",
       "estado": "familias",
       "rfs": [
-        "RF-BKO-USOIA-002"
+        "RF-BKO-USOIA-001",
+        "RF-BKO-USOIA-003"
       ],
       "criterios": [],
       "descricao": "Exceções por família",
@@ -2022,12 +2347,24 @@
         "web"
       ],
       "web": {
-        "rota": "assistant-monitoring/exceptions?state=familias",
+        "rota": "assistant-monitoring/exceptions",
+        "passos": [
+          {
+            "esperar": "Exceções de teto ativas"
+          }
+        ],
         "tamanhos": [
           "expanded",
           "large"
         ]
-      }
+      },
+      "prototipo_ocultar": [
+        ".mfp-nav-rail__item[href*=\"Lotes\"]",
+        ".mfp-nav-rail__item[href*=\"Trilha\"]",
+        ".mfp-tabs__tab:nth-child(4)",
+        ".mfp-tabs__tab:nth-child(5)",
+        ".mfp-tabs__tab:nth-child(6)"
+      ]
     },
     {
       "id": "bko-uso-do-assistente-mcp",

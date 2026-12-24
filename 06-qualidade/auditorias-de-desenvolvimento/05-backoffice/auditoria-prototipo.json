@@ -1,7 +1,7 @@
 {
   "modulo": "05-backoffice",
-  "sha": "d18e648b7",
-  "gerado_em": "2026-12-23T19:17:34",
+  "sha": "b77bcd8d",
+  "gerado_em": "2026-12-24T11:11:59",
   "tamanhos": [
     "compact",
     "medium",
@@ -55,7 +55,7 @@
     "Entrar": {
       "prototipo": "05-design/telas/3-aprovado/backoffice/Entrar/Entrar.dc.html",
       "etapa": "3-aprovado",
-      "hash": "51e61a8e578f94c6",
+      "hash": "4aa8c8c0fc2ed122",
       "estados": [
         "entrar",
         "primeiroAcesso",
@@ -71,7 +71,7 @@
       "aceitos": [],
       "textos_fora": [],
       "textos": {
-        "catalogo": 47,
+        "catalogo": 46,
         "dado": 0,
         "fora": 0
       },
@@ -174,22 +174,26 @@
     "Operadores": {
       "prototipo": "05-design/telas/3-aprovado/backoffice/Operadores/Operadores.dc.html",
       "etapa": "3-aprovado",
-      "hash": "0ea98ccaf1460b4c",
+      "hash": "0fde62b8e6c4bebc",
       "estados": [
         "lista",
         "convidar",
+        "convidado",
         "mudarPapel",
         "papelMudado",
         "desativar",
         "desativado",
-        "clientes"
+        "redefinir",
+        "redefinido",
+        "clientes",
+        "semPermissao"
       ],
-      "renderizacoes": 28,
+      "renderizacoes": 44,
       "achados": [],
       "aceitos": [],
       "textos_fora": [],
       "textos": {
-        "catalogo": 70,
+        "catalogo": 81,
         "dado": 8,
         "fora": 0
       },
@@ -218,11 +222,16 @@
     "UsoDoAssistente": {
       "prototipo": "05-design/telas/3-aprovado/backoffice/UsoDoAssistente/UsoDoAssistente.dc.html",
       "etapa": "3-aprovado",
-      "hash": "6cc450ff4631238c",
+      "hash": "6fb87d84c84e04cd",
       "estados": [
         "painel",
         "config",
         "impacto",
+        "impactoSobe",
+        "impactoLimite",
+        "foraDaFaixa",
+        "salvo",
+        "configLeitura",
         "familias",
         "mcp",
         "mcpHistorico",
@@ -234,13 +243,13 @@
         "confirmacaoExigida",
         "retirarExigencia"
       ],
-      "renderizacoes": 52,
+      "renderizacoes": 72,
       "achados": [],
       "aceitos": [],
       "textos_fora": [],
       "textos": {
-        "catalogo": 166,
-        "dado": 9,
+        "catalogo": 192,
+        "dado": 10,
         "fora": 0
       },
       "bloqueios": 0
@@ -248,8 +257,8 @@
   },
   "resumo": {
     "telas": 9,
-    "estados": 83,
-    "renderizacoes": 332,
+    "estados": 92,
+    "renderizacoes": 368,
     "bloqueios": 0,
     "aceitos": 0,
     "por_checagem": {
@@ -260,8 +269,8 @@
       "estado": 0
     },
     "textos": {
-      "catalogo": 830,
-      "dado": 62,
+      "catalogo": 866,
+      "dado": 63,
       "fora": 0
     }
   }
