@@ -49,6 +49,9 @@ afterEach(() => {
   vi.useRealTimers();
 });
 
+// The card counts once a second, which is also how long waitFor waits by default: on a busy machine it gave up first.
+const NEXT_TICK = { timeout: 5_000 };
+
 describe('RF-SAU-EXECUCAO-015', () => {
   it('[RF-SAU-EXECUCAO-015] C01 Cartão Continuar', async () => {
     await renderBar('treinoEmAndamento');
@@ -82,9 +85,9 @@ describe('RF-SAU-EXECUCAO-015', () => {
     expect(bar.textContent).toContain('Descanso 0:45 · Exercício 3 de 7');
     // The time goes on without opening the workout, and the workout's own comes back when the rest ends.
     fake.state.household.now = NOW + 10_000;
-    await waitFor(() => expect(bar.textContent).toContain('Descanso 0:35'));
+    await waitFor(() => expect(bar.textContent).toContain('Descanso 0:35'), NEXT_TICK);
     fake.state.household.now = NOW + 46_000;
-    await waitFor(() => expect(bar.textContent).toContain('12:50 · Exercício 3 de 7'));
+    await waitFor(() => expect(bar.textContent).toContain('12:50 · Exercício 3 de 7'), NEXT_TICK);
   });
 
   it('[RF-SAU-EXECUCAO-015] C03 com só o descanso pausado, o cartão mostra o tempo do treino, que segue correndo', async () => {
