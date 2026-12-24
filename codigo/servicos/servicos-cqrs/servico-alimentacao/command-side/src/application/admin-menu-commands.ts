@@ -41,12 +41,15 @@ const describeMeal = ({ before, after }: Change<WeeklyMenu>, readOf: ReadOf, pla
   const current = after.meals.find(inPlace);
   const swapped = old?.recipe.recipeId !== current?.recipe.recipeId;
   const recopied = !swapped && !sameValue(old?.recipe, current?.recipe);
-  const resized = !swapped && !sameValue(old?.servings, current?.servings);
+  const servingsOf = (m: MenuMeal | undefined) => m?.servings.map(({ memberId, servings, manual }) => ({ memberId, servings, manual }));
+  const amountsOf = (m: MenuMeal | undefined) => m?.servings.map(({ memberId, ingredientAmounts = {}, manualIngredients = [] }) => ({ memberId, ingredientAmounts, manualIngredients }));
+  const resized = !swapped && !sameValue(servingsOf(old), servingsOf(current));
+  const adjusted = !swapped && !sameValue(amountsOf(old), amountsOf(current));
   const where = `${MEAL_NAMES[place.meal]} de ${dayInWords(place.date)}`;
   const nameOf = (meal: MenuMeal | undefined) => (meal ? `"${meal.recipe.name}"` : 'nada');
   const inWords = () => {
     if (swapped) return `sai ${nameOf(old)} e entra ${nameOf(current)}`;
-    const parts = [...(recopied ? [`${nameOf(current)} passa para a versão atual da receita`] : []), ...(resized ? [`mudam as porções de ${nameOf(current)}`] : [])];
+    const parts = [...(recopied ? [`${nameOf(current)} passa para a versão atual da receita`] : []), ...(resized ? [`mudam as porções de ${nameOf(current)}`] : []), ...(adjusted ? [`mudam as quantidades dos ingredientes flexíveis de ${nameOf(current)}`] : [])];
     return parts.join(' e ') || `${nameOf(current)} fica como está`;
   };
   return {
@@ -60,6 +63,7 @@ const describeMeal = ({ before, after }: Change<WeeklyMenu>, readOf: ReadOf, pla
       // The servings follow the target of each member, so the trail only says that they changed.
       ...(swapped || recopied ? [{ field: 'recipe', ...(old ? { before: old.recipe.name } : {}), ...(current ? { after: current.recipe.name } : {}) }] : []),
       ...(resized ? [{ field: 'servings' }] : []),
+      ...(adjusted ? [{ field: 'ingredientAmounts' }] : []),
     ],
   };
 };

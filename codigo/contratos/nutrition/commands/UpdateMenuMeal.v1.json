@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://my-family-pal.com/contracts/nutrition/commands/UpdateMenuMeal.v1.json",
   "title": "UpdateMenuMeal",
-  "description": "Troca a receita ou as porções de uma refeição do cardápio, ou a marca como sobra de outra; em cardápio aprovado, mantém o estado e registra a alteração.",
+  "description": "Troca a receita, as porções ou as quantidades dos ingredientes flexíveis de uma refeição do cardápio, ou a marca como sobra de outra; em cardápio aprovado, mantém o estado e registra a alteração.",
   "x-contract": {
     "id": "CMD-UpdateMenuMeal",
     "service": "nutrition",
@@ -13,14 +13,15 @@
     ],
     "requirements": [
       "RF-ALI-CARDAPIO-004",
-      "RF-ALI-CARDAPIO-010"
+      "RF-ALI-CARDAPIO-010",
+      "RF-ALI-CARDAPIO-014"
     ]
   },
   "x-assistant": {
     "exposed": true,
     "tool": "update_menu_meal",
     "confirmation": "conditional",
-    "description": "Troca a receita ou as porções de uma refeição do cardápio, ou a marca como sobra de outra; em cardápio aprovado, mantém o estado e registra a alteração."
+    "description": "Troca a receita, as porções ou as quantidades dos ingredientes flexíveis de uma refeição do cardápio, ou a marca como sobra de outra; em cardápio aprovado, mantém o estado e registra a alteração."
   },
   "type": "object",
   "additionalProperties": false,
@@ -85,6 +86,42 @@
       },
       "minItems": 0,
       "maxItems": 20
+    },
+    "ingredientAmounts": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 200,
+      "description": "Quantidades de ingredientes flexíveis mudadas à mão (RN-ALI-CARDAPIO-018): ficam como manuais, sem o limite do ajuste automático, até gerar de novo ou trocar a receita. Só para ingrediente flexível da receita que está na refeição; senão, 422 `ingredient-not-flexible`.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "memberId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "description": "Membro-alvo (ULID)."
+          },
+          "foodId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "description": "Alimento do ingrediente flexível."
+          },
+          "amount": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 10000,
+            "multipleOf": 0.01,
+            "description": "Quanto o membro come, em g ou mL."
+          }
+        },
+        "required": [
+          "memberId",
+          "foodId",
+          "amount"
+        ]
+      }
     },
     "leftoverOf": {
       "oneOf": [

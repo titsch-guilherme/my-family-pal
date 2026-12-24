@@ -1,0 +1,123 @@
+// Flexible ingredients in the menu (RF-ALI-CARDAPIO-014, RN-ALI-CARDAPIO-017): after the servings, the amounts of the
+// flexible ingredients of a member's day move, together and as little as possible, to bring what is out of the target
+// range into it. Pure rules: no I/O.
+
+import type { FlexibleIngredient, RecipeSnapshot } from './diary.ts';
+import type { Macros } from './food.ts';
+import type { MemberServing } from './menu.ts';
+
+/** RN-ALI-CARDAPIO-005: a macro is met between 90% and 110%. */
+export const MET_MIN = 90;
+export const MET_MAX = 110;
+/** RN-ALI-CARDAPIO-017 (4): from half to twice what the recipe gives for the member's serving. */
+export const FLEX_MIN = 0.5;
+export const FLEX_MAX = 2;
+/** RN-ALI-CARDAPIO-017 (5): 5 g or 5 mL, or a quarter of a unit. */
+export const FLEX_STEP = 5;
+export const FLEX_UNIT_STEP = 0.25;
+/** An ingredient helps with a macro when at least this share of its calories comes from it (DEC-1702). */
+export const SERVES_SHARE = 0.2;
+
+const MACROS = ['kcal', 'proteinG', 'carbsG', 'fatG'] as const;
+type Macro = (typeof MACROS)[number];
+const KCAL_PER_GRAM = { proteinG: 4, carbsG: 4, fatG: 9 } as const;
+const EPSILON = 1e-6;
+
+/** Percentage points outside of the range; 0 when it is met. */
+export const metDistance = (percent: number): number => Math.max(0, MET_MIN - percent, percent - MET_MAX);
+
+/** What the member eats of a flexible ingredient in a meal, in g or mL. */
+export const amountEaten = (ingredient: FlexibleIngredient, serving: MemberServing): number =>
+  serving.ingredientAmounts?.[ingredient.foodId] ?? ingredient.amount * serving.servings;
+
+/** How many times the ingredient's serving goes in on top of the member's servings (negative when less). */
+const extraServings = (ingredient: FlexibleIngredient, serving: MemberServing): number => amountEaten(ingredient, serving) / ingredient.amount - serving.servings;
+
+/** Calories and macros of the member's part of a meal, with the adjusted amounts. */
+export const eatenOf = (recipe: RecipeSnapshot, serving: MemberServing): Macros => {
+  const total = (macro: Macro) =>
+    (recipe.flexibleIngredients ?? []).reduce((sum, i) => sum + extraServings(i, serving) * i.values[macro], serving.servings * recipe.perServing[macro]);
+  return { kcal: total('kcal'), proteinG: total('proteinG'), carbsG: total('carbsG'), fatG: total('fatG') };
+};
+
+/** The dish as the member eats it: values of one of his servings, with the adjusted amounts (RN-ALI-DIARIO-007). */
+export function dishFor(recipe: RecipeSnapshot, serving: MemberServing | undefined): RecipeSnapshot {
+  if (!serving?.ingredientAmounts || !recipe.flexibleIngredients) return recipe;
+  const eaten = eatenOf(recipe, serving);
+  const nutrients: Record<string, number> = { ...recipe.nutrientsPerServing };
+  for (const i of recipe.flexibleIngredients) {
+    for (const [id, value] of Object.entries(i.nutrients)) nutrients[id] = (nutrients[id] ?? 0) + (extraServings(i, serving) * value) / serving.servings;
+  }
+  const { servings } = serving;
+  return {
+    ...recipe,
+    perServing: { kcal: eaten.kcal / servings, proteinG: eaten.proteinG / servings, carbsG: eaten.carbsG / servings, fatG: eaten.fatG / servings },
+    nutrientsPerServing: nutrients,
+  };
+}
+
+/** One flexible ingredient of one meal of the day. */
+export interface Adjustable {
+  readonly ingredient: FlexibleIngredient;
+  /** What the recipe gives for the member's serving, in g or mL. */
+  readonly amount: number;
+}
+
+const helpsWith = ({ values }: FlexibleIngredient, macro: Macro): boolean =>
+  macro === 'kcal' ? values.kcal > 0 : values.kcal > 0 && values[macro] * KCAL_PER_GRAM[macro] >= SERVES_SHARE * values.kcal;
+
+/** The amount times `factor`, in whole steps and within the limits; the current one when no step fits. */
+const moved = ({ ingredient, amount }: Adjustable, current: number, factor: number): number => {
+  const step = ingredient.measure ? ingredient.measure.baseAmount * FLEX_UNIT_STEP : FLEX_STEP;
+  const lowest = Math.ceil((amount * FLEX_MIN) / step - EPSILON);
+  const highest = Math.floor((amount * FLEX_MAX) / step + EPSILON);
+  const next = Math.min(highest, Math.max(lowest, Math.round((current * factor) / step))) * step;
+  return factor > 1 ? Math.max(current, next) : Math.min(current, next);
+};
+
+/** From the current amount to any other within the limits, in steps of 1%. */
+const FACTORS = {
+  up: Array.from({ length: (FLEX_MAX / FLEX_MIN - 1) * 100 }, (_, i) => 1 + (i + 1) / 100),
+  down: Array.from({ length: (1 - FLEX_MIN / FLEX_MAX) * 100 }, (_, i) => 1 - (i + 1) / 100),
+};
+
+/**
+ * RN-ALI-CARDAPIO-017: the amounts of the day's flexible ingredients, in the order they came. One macro at a time, the
+ * furthest from its range first and the calories last, the ingredients that help with it change in the same proportion
+ * until it is met. A change that takes a met macro out of its range, or that leaves the day further from the targets,
+ * is not made. `eaten` is the day with the recipes' amounts; a target of null does not count.
+ */
+export function fitToTargets(adjustables: ReadonlyArray<Adjustable>, eaten: Macros, targets: Readonly<Record<Macro, number | null>>): number[] {
+  const counted = MACROS.filter((macro) => targets[macro]);
+  const distancesOf = (amounts: ReadonlyArray<number>) =>
+    new Map(
+      counted.map((macro) => {
+        const total = adjustables.reduce((sum, { ingredient, amount }, i) => sum + ((amounts[i]! - amount) / ingredient.amount) * ingredient.values[macro], eaten[macro]);
+        const percent = (total / targets[macro]!) * 100;
+        // Met as the coverage shows it, in whole points; out of the range, the exact distance tells two amounts apart.
+        return [macro, { out: metDistance(Math.round(percent)) && metDistance(percent), low: percent < MET_MIN }] as const;
+      }),
+    );
+  const sumOf = (distances: ReturnType<typeof distancesOf>) => [...distances.values()].reduce((sum, { out }) => sum + out, 0);
+
+  let amounts = adjustables.map(({ amount }) => amount);
+  let distances = distancesOf(amounts);
+  const improve = (macro: Macro): boolean => {
+    const { low } = distances.get(macro)!;
+    let best: { readonly amounts: number[]; readonly distances: typeof distances } | undefined;
+    for (const factor of low ? FACTORS.up : FACTORS.down) {
+      const next = adjustables.map((a, i) => (helpsWith(a.ingredient, macro) ? moved(a, amounts[i]!, factor) : amounts[i]!));
+      const reached = distancesOf(next);
+      if (counted.some((m) => distances.get(m)!.out === 0 && reached.get(m)!.out > 0) || sumOf(reached) >= sumOf(distances)) continue;
+      if (reached.get(macro)!.out < (best?.distances ?? distances).get(macro)!.out) best = { amounts: next, distances: reached };
+      if (reached.get(macro)!.out === 0) break;
+    }
+    if (!best) return false;
+    ({ amounts, distances } = best);
+    return true;
+  };
+  // Every change shortens the total distance and the amounts move in whole steps, so this ends.
+  const order = () => counted.filter((m) => distances.get(m)!.out > 0).sort((a, b) => Number(a === 'kcal') - Number(b === 'kcal') || distances.get(b)!.out - distances.get(a)!.out);
+  while (order().some(improve));
+  return amounts;
+}
