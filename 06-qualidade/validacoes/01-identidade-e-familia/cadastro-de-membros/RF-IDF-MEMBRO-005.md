@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/cadastr
 afeta: [servico-identidade-familia, app-android, app-ios, web-app]
 rf: RF-IDF-MEMBRO-005
 status_teste: automatizado   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-23
+atualizado: 2026-12-24
 ---
 
 # Validação — RF-IDF-MEMBRO-005 Uso do app pelo dependente com conta vinculada
@@ -17,27 +17,27 @@ Formato e regras: [`06-qualidade/validacoes`](../../README.md).
 
 Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que esta validação cobre e a execução que o validou. `—` = ainda não validado. Se um artefato muda, o registro fica **a revalidar** (ver [Revisitar após mudança](../../README.md#revisitar-a-validação-quando-algo-muda)).
 
-| Tipo | Artefato | Hash | Validado por | Falta revalidar |
-|---|---|---|---|---|
-| RF | `RF-IDF-MEMBRO-005` | `c2564eafd1b2f343` | E2 | and, ios |
-| Cenário | `O que o dependente vê` | `3aca25b1f4f1767b` | E2 | — |
-| Cenário | `O que o dependente faz` | `a426222dbf597999` | E2 | — |
-| Cenário | `Responsável e dependente alteram o mesmo dado` | `028937ec5ef57bef` | E2 | — |
-| Cenário | `Dependente não altera dados de outros membros` | `e953039f52717918` | E2 | — |
-| RN | `RN-IDF-MEMBRO-006` | `50658fc60dde69a1` | E2 | — |
-| RN | `RN-IDF-MEMBRO-007` | `41f18b351d826e3b` | E2 | — |
-| Tela | `identidade-e-familia/InicioDependente` | `fcd3d32468175919` | E8 | and, ios |
-| Componente | `Avatar` | `6401c9f0d21fa338` | E2 | — |
-| Componente | `Badge` | `ee6d5a9ea892e214` | E2 | — |
-| Componente | `Button` | `14619664fcc3d575` | E2 | — |
-| Componente | `Card` | `45548f5420e11dbb` | E8 | and, ios |
-| Componente | `EmptyState` | `e81b481a75b072a7` | E2 | — |
-| Componente | `IconButton` | `9f61e15a74322502` | E2 | — |
-| Componente | `ListItem` | `e28783b7588ad6d2` | E2 | — |
-| Componente | `NavigationRail` | `6018bfc482d1154d` | E7 | and |
-| Componente | `Skeleton` | `8c231d77db883013` | E8 | and, ios |
-| Componente | `TabBar` | `09a5d97222cbf08e` | E2 | — |
-| Componente | `TopBar` | `b587f4f3dccd38b7` | E2 | — |
+| Tipo | Artefato | Hash | Validado por |
+|---|---|---|---|
+| RF | `RF-IDF-MEMBRO-005` | `c2564eafd1b2f343` | E7 |
+| Cenário | `O que o dependente vê` | `3aca25b1f4f1767b` | E2 |
+| Cenário | `O que o dependente faz` | `a426222dbf597999` | E2 |
+| Cenário | `Responsável e dependente alteram o mesmo dado` | `028937ec5ef57bef` | E2 |
+| Cenário | `Dependente não altera dados de outros membros` | `e953039f52717918` | E2 |
+| RN | `RN-IDF-MEMBRO-006` | `50658fc60dde69a1` | E2 |
+| RN | `RN-IDF-MEMBRO-007` | `41f18b351d826e3b` | E2 |
+| Tela | `identidade-e-familia/InicioDependente` | `fcd3d32468175919` | E7 |
+| Componente | `Avatar` | `6401c9f0d21fa338` | E2 |
+| Componente | `Badge` | `ee6d5a9ea892e214` | E2 |
+| Componente | `Button` | `14619664fcc3d575` | E2 |
+| Componente | `Card` | `45548f5420e11dbb` | E7 |
+| Componente | `EmptyState` | `e81b481a75b072a7` | E2 |
+| Componente | `IconButton` | `9f61e15a74322502` | E2 |
+| Componente | `ListItem` | `e28783b7588ad6d2` | E2 |
+| Componente | `NavigationRail` | `6018bfc482d1154d` | E5 |
+| Componente | `Skeleton` | `8c231d77db883013` | E7 |
+| Componente | `TabBar` | `09a5d97222cbf08e` | E2 |
+| Componente | `TopBar` | `b587f4f3dccd38b7` | E2 |
 
 ## 1. Critérios de aceite → testes
 
@@ -95,6 +95,8 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V4 | 2026-12-16 | Componente `ActionDock` 8b6041c4→d67f7589 | C01, C02, C03, C04 | — | E5 |
 | V5 | 2026-12-17 | só ios: Componente `NavigationRail` 4feab192→6018bfc4 | C01, C02, C03, C04 | — | E7 |
 | V6 | 2026-12-23 | só web: Tela `identidade-e-familia/InicioDependente` 775ed4c2→fcd3d324; Componente `Card` b0220584→45548f54; Componente `NavigationRail` falta em and; Componente `Skeleton` novo; Componente `ActionDock` retirado; Componente `Banner` retirado; Componente `Field` retirado; Componente `Snackbar` retirado | C01, C02, C04 | C03: só E2E no web, jornada depois do deploy | E8 |
+| V7 | 2026-12-24 | só and: RF `RF-IDF-MEMBRO-005` falta em and, ios; Tela `identidade-e-familia/InicioDependente` falta em and, ios; Componente `Card` falta em and, ios; Componente `NavigationRail` falta em and; Componente `Skeleton` falta em and, ios | — | C01: cenários e regras iguais. A r31 só inclui o web e redesenha InicioDependente, tela que o app ainda não tem (DEC-020), e a prova do app é de regra, sem desenho; C02: cenários e regras iguais. A r31 só inclui o web e redesenha InicioDependente, tela que o app ainda não tem (DEC-020), e a prova do app é de regra, sem desenho; C03: cenários e regras iguais. A r31 só inclui o web e redesenha InicioDependente, tela que o app ainda não tem (DEC-020), e a prova do app é de regra, sem desenho; C04: cenários e regras iguais. A r31 só inclui o web e redesenha InicioDependente, tela que o app ainda não tem (DEC-020), e a prova do app é de regra, sem desenho | E5 |
+| V8 | 2026-12-24 | só ios: RF `RF-IDF-MEMBRO-005` falta em ios; Tela `identidade-e-familia/InicioDependente` falta em ios; Componente `Card` falta em ios; Componente `Skeleton` falta em ios | — | C01: cenários e regras iguais. A r31 só inclui o web e redesenha InicioDependente, tela que o app ainda não tem (DEC-020), e a prova do app é de regra, sem desenho; C02: cenários e regras iguais. A r31 só inclui o web e redesenha InicioDependente, tela que o app ainda não tem (DEC-020), e a prova do app é de regra, sem desenho; C03: cenários e regras iguais. A r31 só inclui o web e redesenha InicioDependente, tela que o app ainda não tem (DEC-020), e a prova do app é de regra, sem desenho; C04: cenários e regras iguais. A r31 só inclui o web e redesenha InicioDependente, tela que o app ainda não tem (DEC-020), e a prova do app é de regra, sem desenho | E7 |
 
 ## 5. Critérios retirados
 
@@ -106,4 +108,4 @@ Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a últ
 ## 6. Desvios e observações
 
 - **C01 no iOS (2026-12-17):** o teste da família prova só a tela Família (vê os nomes, abre só o próprio perfil). O cardápio, as metas, os treinos e o progresso têm prova nos testes dos módulos deles: `RF-ALI-DIARIO-011` C03, `RF-ALI-MACRO-002` C03, `RF-SAU-PROGRESSO-006` C02 e C03 e `RF-SAU-TREINO-003` C04.
-- **Web (2026-12-24, r31, DEC-1340):** o Início da dependente entrou no web. Android e iPhone ainda não têm a tela (DEC-020) e ficam a revalidar com o protótipo da r31.
+- **Web (2026-12-24, r31, DEC-1340):** o Início da dependente entrou no web. Android e iPhone ainda não têm a tela (DEC-020): a revalidação deles nesta rodada foi por justificativa, porque os cenários e as regras não mudaram. Quando a tela entrar neles, ela precisa de prova própria.
