@@ -130,6 +130,8 @@ Sem cache de dados de domínio (sempre consulta os serviços). Estado: históric
 | Uso por família | `PK=FAMILY#<familyId>`, `SK=USAGE#<AAAA-MM>` | `ttl` de 400 dias. Custo em milionésimos de dólar, no mês em UTC, pedidos cortados por limite e nome da família. Índice `byMonth` (`usageMonth` + `PK`), que só tem estes itens |
 | Cortes por dia | `PK=USAGE#CUTS`, `SK=<AAAA-MM-DD>` | `ttl` de 40 dias. Pedidos cortados por limite, de todas as famílias |
 | Teto e limites em vigor | `PK=SETTINGS`, `SK=USAGE` | Lido a cada pedido. `version` impede que uma mudança apague outra |
+| Exceção de teto | `PK=SETTINGS#EXCEPTIONS`, `SK=FAMILY#<familyId>` | Uma por família, lida a cada pedido. Vale até o fim da data final, em UTC |
+| Pausa | `PK=SETTINGS#PAUSES`, `SK=FAMILY#<familyId>` ou `USER#<userId>` | Uma por família ou pessoa, lida a cada pedido. O assistente volta no começo da data final, em UTC, que é o dia mostrado no app (`RF-IA-CONVERSA-018`) |
 | Histórico de teto e limites | `PK=SETTINGS#CHANGES`, `SK=<changeId>#<campo>` | Sem `ttl` |
 | Resposta de um command de gestão | `PK=IDEMPOTENCY#<operatorId>`, `SK=<chave>` | Com `ttl`; gravada na transação da mudança |
 

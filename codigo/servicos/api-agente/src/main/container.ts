@@ -17,6 +17,7 @@ import type { AvailabilityReader } from '../ports/availability-reader.ts';
 import type { Clock, ConversationRepository } from '../ports/conversation-repository.ts';
 import type { DependentsReader, MemberContextReader } from '../ports/member-context.ts';
 import type { UsageRepository } from '../ports/usage-repository.ts';
+import type { TeamControlsReader } from '../ports/team-controls.ts';
 import type { UsageSettingsReader } from '../ports/usage-settings.ts';
 import type { Config } from './config.ts';
 
@@ -31,6 +32,7 @@ export interface Stores {
   readonly usage: UsageRepository;
   readonly actions: ActionLog;
   readonly settings: UsageSettingsReader;
+  readonly controls: TeamControlsReader;
 }
 
 export interface Overrides extends Partial<Stores> {
@@ -62,9 +64,10 @@ const dynamoStores = async (config: Config): Promise<Stores> => {
   const { DynamoActionLog } = await import('../adapters/outbound/dynamodb/dynamo-action-log.ts');
   const { DynamoConversationRepository } = await import('../adapters/outbound/dynamodb/dynamo-conversation-repository.ts');
   const { DynamoUsageRepository } = await import('../adapters/outbound/dynamodb/dynamo-usage-repository.ts');
+  const { DynamoControlsStore } = await import('../adapters/outbound/dynamodb/admin/dynamo-controls-store.ts');
   const { DynamoUsageSettingsReader } = await import('../adapters/outbound/dynamodb/admin/dynamo-settings-store.ts');
   const client = createDocumentClient();
-  return { conversations: new DynamoConversationRepository(client, config.tableName), usage: new DynamoUsageRepository(client, config.tableName), actions: new DynamoActionLog(client, config.tableName), settings: new DynamoUsageSettingsReader(client, config.tableName) };
+  return { conversations: new DynamoConversationRepository(client, config.tableName), usage: new DynamoUsageRepository(client, config.tableName), actions: new DynamoActionLog(client, config.tableName), settings: new DynamoUsageSettingsReader(client, config.tableName), controls: new DynamoControlsStore(client, config.tableName) };
 };
 
 const bedrockAssistant = async ({ model }: Config, services: ServiceClient): Promise<Assistant | undefined> => {
@@ -76,9 +79,9 @@ const bedrockAssistant = async ({ model }: Config, services: ServiceClient): Pro
 /** Composition root of the AWS artifact. `overrides` is for the tests and the local composition (`local.ts`). */
 export const createContainer = async (config: Config, overrides: Overrides = {}): Promise<Container> => {
   const authenticator = overrides.authenticator ?? (await cognitoAuthenticator(config));
-  const { conversations, usage, actions, settings }: Stores =
-    overrides.conversations && overrides.usage && overrides.actions && overrides.settings
-      ? { conversations: overrides.conversations, usage: overrides.usage, actions: overrides.actions, settings: overrides.settings }
+  const { conversations, usage, actions, settings, controls }: Stores =
+    overrides.conversations && overrides.usage && overrides.actions && overrides.settings && overrides.controls
+      ? { conversations: overrides.conversations, usage: overrides.usage, actions: overrides.actions, settings: overrides.settings, controls: overrides.controls }
       : { ...(await dynamoStores(config)), ...overrides };
   const services = overrides.services ?? new ServiceClient(config.apiBaseUrl, fetch, async () => (await settings.read()).requestLimits.transientRetries);
   const assistant = overrides.assistant ?? (await bedrockAssistant(config, services));
@@ -87,7 +90,7 @@ export const createContainer = async (config: Config, overrides: Overrides = {})
   const family = new HttpMemberContextReader(services);
   const members = overrides.members ?? family;
   const availability =
-    overrides.availability ?? createAvailabilityReader({ usage, clock, settings, hasModel: assistant !== undefined });
+    overrides.availability ?? createAvailabilityReader({ usage, clock, settings, controls, hasModel: assistant !== undefined });
   return {
     config,
     authenticator,

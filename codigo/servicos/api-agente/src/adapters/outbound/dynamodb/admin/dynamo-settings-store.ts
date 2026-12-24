@@ -9,6 +9,11 @@ import type { DocumentClientLike } from '../document-client.ts';
 const CURRENT = { PK: 'SETTINGS', SK: 'USAGE' };
 const CHANGES = 'SETTINGS#CHANGES';
 
+/** The answer of a command, in the transaction of its change. */
+export const idempotencyPut = (TableName: string, record: IdempotencyRecord) => ({
+  Put: { TableName, Item: { PK: `IDEMPOTENCY#${record.scope}`, SK: record.key, record, ttl: record.expiresAt }, ConditionExpression: 'attribute_not_exists(PK)' },
+});
+
 interface StoredItem extends StoredSettings {
   readonly lastChanges?: SettingsInForce['lastChanges'];
   readonly version?: number;
@@ -67,13 +72,7 @@ export class DynamoSettingsStore implements SettingsStore, IdempotencyStore {
                 ...(version === 0 ? {} : { ExpressionAttributeNames: { '#version': 'version' }, ExpressionAttributeValues: { ':version': version } }),
               },
             },
-            {
-              Put: {
-                TableName,
-                Item: { PK: `IDEMPOTENCY#${idempotency.scope}`, SK: idempotency.key, record: idempotency, ttl: idempotency.expiresAt },
-                ConditionExpression: 'attribute_not_exists(PK)',
-              },
-            },
+            idempotencyPut(TableName, idempotency),
             ...changes.map((change) => ({ Put: { TableName, Item: { PK: CHANGES, SK: `${changeId}#${change.field ?? change.setting}`, ...change } } })),
           ],
         }),

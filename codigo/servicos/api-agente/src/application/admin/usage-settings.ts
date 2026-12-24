@@ -5,6 +5,9 @@ import { capEffectOf, type CutCounts } from '../../domain/usage-report.ts';
 import { LIMIT_NAMES, SETTING_RANGES, type LimitName, type RequestLimits, type SettingName, type UsageSettings } from '../../domain/usage-settings.ts';
 import type { LastChange, SettingChange, SettingsStore } from '../../ports/admin/settings-store.ts';
 import type { UsageLedger } from '../../ports/admin/usage-ledger.ts';
+import type { ControlsStore } from '../../ports/admin/controls-store.ts';
+import { dollars } from './money.ts';
+import { exceptionsInForce } from './team-controls.ts';
 
 const DAY_MS = 24 * 60 * 60 * 1_000;
 /** RF-BKO-USOIA-004 C01: the preview counts the requests of the last 7 days, today included. */
@@ -14,6 +17,7 @@ const CHANGES_PAGE = 50;
 export interface SettingsDeps {
   readonly settings: SettingsStore;
   readonly usage: UsageLedger;
+  readonly controls: Pick<ControlsStore, 'exceptions'>;
   readonly clock: Clock;
   readonly ids: IdGenerator;
 }
@@ -25,13 +29,13 @@ export interface CountedEffect extends Effect {
 
 /** QRY-AdminGetAssistantUsageSettings (RF-BKO-USOIA-001). */
 export const getUsageSettings =
-  ({ settings: store }: Pick<SettingsDeps, 'settings'>) =>
+  ({ settings: store, controls, clock }: Pick<SettingsDeps, 'settings' | 'controls' | 'clock'>) =>
   async () => {
-    const { settings, lastChanges } = await store.inForce();
+    const [{ settings, lastChanges }, exceptions] = await Promise.all([store.inForce(), exceptionsInForce({ controls, clock })]);
     const names: readonly SettingName[] = ['monthlyCap', ...LIMIT_NAMES];
     return {
       ...settings,
-      exceptions: [],
+      exceptions,
       lastChanges: Object.fromEntries(names.map((name) => [name, lastChanges[name] ?? null])) as Record<SettingName, LastChange | null>,
     };
   };
@@ -54,8 +58,6 @@ const LIMIT_LABELS: Readonly<Record<LimitName, string>> = {
   transientRetries: 'repetições em erro temporário',
   corrections: 'correções de proposta',
 };
-
-const dollars = (value: number): string => `USD ${value.toFixed(2).replace('.', ',')}`;
 
 /** Only what is different from the values in force. */
 const changedIn = (inForce: UsageSettings, wanted: NewValues): ReadonlyArray<readonly [SettingName, number]> => {
@@ -118,16 +120,18 @@ export interface SetMonthlyCap {
 
 /** CMD-AdminSetAssistantMonthlyCap (RF-BKO-USOIA-002). */
 export const setMonthlyCap = (deps: SettingsDeps) => {
-  const { settings, usage, clock } = deps;
-  const effectOn = async (before: number, after: number) => {
-    const now = clock.now();
-    return capEffectOf(await usage.families(monthOf(now)), before, after, now);
+  const { settings, usage, controls, clock } = deps;
+  /** The default is of the families without an exception. */
+  const onDefault = async () => {
+    const [families, exceptions] = await Promise.all([usage.families(monthOf(clock.now())), exceptionsInForce({ controls, clock })]);
+    const own = new Set(exceptions.map(({ familyId }) => familyId));
+    return families.filter(({ familyId }) => !own.has(familyId));
   };
   return {
     async preview({ monthlyCapUsd }): Promise<CountedEffect> {
       const inForce = (await settings.inForce()).settings;
       changedIn(inForce, { monthlyCap: monthlyCapUsd });
-      const effect = await effectOn(inForce.monthlyCapUsd, monthlyCapUsd);
+      const effect = capEffectOf(await onDefault(), inForce.monthlyCapUsd, monthlyCapUsd, clock.now());
       const { familiesLosing: losing, familiesReturning: returning } = effect;
       const people =
         monthlyCapUsd < inForce.monthlyCapUsd
@@ -141,7 +145,7 @@ export const setMonthlyCap = (deps: SettingsDeps) => {
     },
     execute: ({ monthlyCapUsd, reason }, session, { idempotency }) =>
       applyChange(deps, { monthlyCap: monthlyCapUsd }, reason, session, idempotency, async ({ before, after }) => {
-        const families = await usage.families(monthOf(clock.now()));
+        const families = await onDefault();
         return {
           previous: before.monthlyCapUsd,
           current: after.monthlyCapUsd,

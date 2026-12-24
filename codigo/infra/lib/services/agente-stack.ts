@@ -113,7 +113,7 @@ export class AgenteStack extends Stack {
         target.addToRolePolicy(
           new iam.PolicyStatement({ actions: ['dynamodb:GetItem', 'dynamodb:Query'], resources: [table.tableArn], conditions: reading(['SETTINGS*', 'USAGE#CUTS', ...(side === 'command' ? ['IDEMPOTENCY#*'] : [])]) }),
         );
-        if (side === 'command') target.addToRolePolicy(new iam.PolicyStatement({ actions: ['dynamodb:PutItem'], resources: [table.tableArn], conditions: reading(['SETTINGS*', 'IDEMPOTENCY#*']) }));
+        if (side === 'command') target.addToRolePolicy(new iam.PolicyStatement({ actions: ['dynamodb:PutItem', 'dynamodb:DeleteItem'], resources: [table.tableArn], conditions: reading(['SETTINGS*', 'IDEMPOTENCY#*']) }));
         grantManagement(target, side, management);
         pseudonym.grantRead(target);
         return target;
