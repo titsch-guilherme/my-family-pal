@@ -7,8 +7,8 @@ rf: RF-SAU-OBJETIVO-004
 componente: web-app
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/objetivos/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [web-app]
-base: 99ae0b60e92f2cbb
-atualizado: 2026-12-19
+base: 0b81c65d1a818d6d
+atualizado: 2026-12-24
 ---
 
 # RF-SAU-OBJETIVO-004 · web-app — Editar objetivo
@@ -263,7 +263,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Componente | `SegmentedControl` | `7abe6fd2d73d2460` |
 | Componente | `SessionBar` | `ec1771b240ca363b` |
 | Componente | `Sheet` | `3bc0c698c67722db` |
-| Componente | `Snackbar` | `40edabe787a2d1cc` |
+| Componente | `Snackbar` | `4043294fb5739ed8` |
 | Componente | `TabBar` | `09a5d97222cbf08e` |
 | Componente | `TopBar` | `b587f4f3dccd38b7` |
 <!-- gerado:fim -->
@@ -290,3 +290,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-18 | base alterada | Contrato `codigo/contratos/health/events/GoalUpdated.v1.json` (7c24eb80→d702f346); Tela `saude-e-exercicios/Objetivos` (2e5e69d4→3f3266cf) |
 | 2026-12-19 | base alterada | Tela `saude-e-exercicios/Objetivos` (3f3266cf→3e59e6f3) |
 | 2026-12-19 | base alterada | Componente `Chip` (e8dd6477→7b4bc821); Componente `SessionBar` (novo); Tela `saude-e-exercicios/Objetivos` (3e59e6f3→ef6feba9) |
+| 2026-12-24 | base alterada | Componente `Snackbar` (40edabe7→4043294f) |

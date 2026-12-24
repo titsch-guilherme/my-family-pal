@@ -2,10 +2,10 @@
 id: VAL-RF-SAU-PROGRESSO-003
 status: rascunho
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/progresso/historias-de-usuario]
-afeta: [servico-saude, app-android, app-ios, web-app]
+afeta: [servico-saude, api-agente, app-android, app-ios, web-app]
 rf: RF-SAU-PROGRESSO-003
 status_teste: automatizado   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-18
+atualizado: 2026-12-24
 ---
 
 # Validação — RF-SAU-PROGRESSO-003 Editar registro
@@ -62,6 +62,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C02 Dependente com conta vinculada | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-progresso-003.test.tsx` | Local (Vitest) | E14 | passou |
 | C01 Correção | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauProgresso003Tests.swift` | Local (swift test, macOS) | E3 | passou |
 | C02 Dependente com conta vinculada | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauProgresso003Tests.swift` | Local (swift test, macOS) | E3 | passou |
+| C01 Correção | agente | unitário | `codigo/servicos/api-agente/tests/agent/rf-sau-progresso.test.ts` | Local (Vitest) | E15 | passou |
 
 ## 2. Execuções
 
@@ -83,6 +84,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E12 | 2026-12-17 | `ee0a1db28` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#317 (testes de tela de Objetivos e Medidas) |
 | E13 | 2026-12-18 | `d47c12ac3` | Local macOS: JVM (Gradle) e Vitest/Chromium | passou | PR titsch-guilherme/my-family-pal#317: app-android unit-jvm 743, web-app goals 104, workouts 248, ui-web 88 |
 | E14 | 2026-12-18 | `7f6c61bf0` | Local macOS: JVM (Gradle) e Vitest | passou | PR titsch-guilherme/my-family-pal#317: depois da main com o Card novo; app-android unit-jvm 743, web-app goals 104, ui-web 88 |
+| E15 | 2026-12-24 | `d50cb74a` | Local Linux (nuvem): Vitest (api-agente) | passou | PR titsch-guilherme/my-family-pal#494: a parte do assistente |
 
 ## 3. RNF verificados junto
 

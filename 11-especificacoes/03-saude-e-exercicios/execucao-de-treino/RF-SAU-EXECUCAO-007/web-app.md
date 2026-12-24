@@ -7,8 +7,8 @@ rf: RF-SAU-EXECUCAO-007
 componente: web-app
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [web-app]
-base: fe3158922676726d
-atualizado: 2026-12-20
+base: 6574554f3f412c44
+atualizado: 2026-12-24
 ---
 
 # RF-SAU-EXECUCAO-007 · web-app — Resumo do treino concluído
@@ -346,7 +346,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Componente | `RestTimer` | `863e1849bde4e57a` |
 | Componente | `SetRow` | `7ca14cadeb36cf5c` |
 | Componente | `Sheet` | `3bc0c698c67722db` |
-| Componente | `Snackbar` | `40edabe787a2d1cc` |
+| Componente | `Snackbar` | `4043294fb5739ed8` |
 | Componente | `StatGroup` | `cc5cce7564c42049` |
 | Componente | `StepProgress` | `31f512198ce7e7a4` |
 | Componente | `TopBar` | `b587f4f3dccd38b7` |
@@ -378,3 +378,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-19 | base alterada | Tela `saude-e-exercicios/ExecucaoTreino` (a5a528c3→287139c1) |
 | 2026-12-19 | base alterada | Componente `Chip` (e8dd6477→7b4bc821) |
 | 2026-12-20 | base alterada | Contrato `codigo/contratos/health/queries/GetWorkoutSessionSummary.v1.json` (4b18825e→bcb39113); Contrato `codigo/contratos/health/queries/ListPersonalRecords.v1.json` (8e39c5b8→d93e8e24) |
+| 2026-12-24 | base alterada | Componente `Snackbar` (40edabe7→4043294f) |

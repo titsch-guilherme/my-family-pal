@@ -7,8 +7,8 @@ rf: RF-SAU-EXECUCAO-008
 componente: web-app
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [web-app]
-base: 06a6e39d83f0fdb5
-atualizado: 2026-12-19
+base: b90c3f77f71f018c
+atualizado: 2026-12-24
 ---
 
 # RF-SAU-EXECUCAO-008 · web-app — Salvar ou descartar a sessão e atualizar o treino
@@ -260,7 +260,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Componente | `MuscleMap` | `e811b723aa42df93` |
 | Componente | `NavigationRail` | `6018bfc482d1154d` |
 | Componente | `Sheet` | `3bc0c698c67722db` |
-| Componente | `Snackbar` | `40edabe787a2d1cc` |
+| Componente | `Snackbar` | `4043294fb5739ed8` |
 | Componente | `StatGroup` | `cc5cce7564c42049` |
 | Componente | `StepProgress` | `31f512198ce7e7a4` |
 | Componente | `TopBar` | `b587f4f3dccd38b7` |
@@ -288,3 +288,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-17 | base alterada | Componente `ActionDock` (8b6041c4→d67f7589); Componente `NavigationRail` (4feab192→6018bfc4); Componente `Sheet` (d93df143→3bc0c698) |
 | 2026-12-18 | base alterada | Componente `Card` (b0220584→45548f54) |
 | 2026-12-19 | base alterada | Tela `saude-e-exercicios/ResumoTreino` (2da0fd57→caf2074f) |
+| 2026-12-24 | base alterada | Componente `Snackbar` (40edabe7→4043294f) |

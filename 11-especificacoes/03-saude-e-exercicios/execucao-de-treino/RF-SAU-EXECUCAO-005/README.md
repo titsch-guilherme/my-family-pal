@@ -4,7 +4,7 @@ status: gerado
 rf: RF-SAU-EXECUCAO-005
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino]
 afeta: [servico-saude, app-android, app-ios, web-app]
-atualizado: 2026-12-23
+atualizado: 2026-12-24
 ---
 
 # RF-SAU-EXECUCAO-005 — Navegar, trocar, adicionar e pular exercícios durante a sessão
