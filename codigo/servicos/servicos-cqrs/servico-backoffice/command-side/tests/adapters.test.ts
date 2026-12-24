@@ -3,6 +3,8 @@ import { CognitoOperatorDirectory } from '../src/adapters/outbound/cognito/cogni
 import { CognitoPasskeyCounter } from '../src/adapters/outbound/cognito/cognito-passkey-counter.ts';
 import { DynamoAuditTrail } from '../src/adapters/outbound/dynamodb/dynamo-audit-trail.ts';
 import { createDynamoControlStores } from '../src/adapters/outbound/dynamodb/dynamo-control-stores.ts';
+import { deactivateOperator } from '../src/application/commands.ts';
+import type { Session } from '../src/application/session.ts';
 import { loadConfig } from '../src/main/config.ts';
 import { createContainer } from '../src/main/container.ts';
 import { START, testConfig } from './helpers.ts';
@@ -21,9 +23,11 @@ const fakeCognito = (failOn?: string) => {
   const attributesOf = (user: User) => Object.entries(user.attributes).map(([Name, Value]) => ({ Name, Value }));
   const handlers: Record<string, (input: Input) => unknown> = {
     AdminGetUserCommand: ({ Username }) => {
-      const user = users.get(Username as string);
-      if (!user) throw named('UserNotFoundException');
-      return { Username, UserAttributes: attributesOf(user), Enabled: user.enabled, UserStatus: user.status, UserMFASettingList: user.mfa, UserCreateDate: START };
+      // The e-mail is an alias of the user name, as in the pool.
+      const found = [...users].find(([sub, u]) => sub === Username || u.attributes.email === Username);
+      if (!found) throw named('UserNotFoundException');
+      const [sub, user] = found;
+      return { Username: sub, UserAttributes: attributesOf(user), Enabled: user.enabled, UserStatus: user.status, UserMFASettingList: user.mfa, UserCreateDate: START };
     },
     AdminListGroupsForUserCommand: ({ Username }) => ({ Groups: users.get(Username as string)?.groups.map((GroupName) => ({ GroupName })) }),
     AdminCreateUserCommand: ({ Username, UserAttributes }) => {
@@ -115,6 +119,9 @@ describe('operators in Cognito', () => {
     // By the token of the new account and by the id everyone knows.
     expect(await directory.find('sub-2')).toMatchObject(expected);
     expect(await directory.find('sub-1')).toMatchObject(expected);
+    // A token of the replaced account opens nothing, even once the new one is active.
+    expect(await directory.ofAccount('sub-1')).toBeUndefined();
+    expect(await directory.ofAccount('sub-2')).toMatchObject(expected);
     await directory.resetFactors((await directory.find('sub-1'))!);
     expect(await directory.find('sub-3')).toMatchObject(expected);
   });
@@ -126,6 +133,24 @@ describe('operators in Cognito', () => {
     delete users.get('sub-1')?.attributes.name;
     expect((await directory.list()).map((o) => o.name)).toEqual(['a', 'b', 'c', 'd']);
     expect(await directory.find('unknown')).toBeUndefined();
+  });
+
+  it('RF-BKO-ACESSO-006 C04 keeps the last administrator whatever name the account is called by', async () => {
+    const { client, users } = fakeCognito();
+    const operators = new CognitoOperatorDirectory(client, 'pool');
+    const admin = { email: 'rafa@my-family-pal.com', name: 'Rafa', roles: ['platform-admin'] as const };
+    await operators.resetFactors(await operators.invite(admin));
+    (users.get('sub-2') as User).status = 'CONFIRMED';
+    const { adminLock } = createDynamoControlStores(fakeDynamo().client, 'control');
+    const { execute } = deactivateOperator({ operators, adminLock });
+    await expect(execute({ operatorId: 'sub-1' }, {} as Session)).rejects.toMatchObject({ code: 'last_platform_admin' });
+    for (const operatorId of ['sub-2', admin.email]) await expect(execute({ operatorId }, {} as Session)).rejects.toMatchObject({ code: 'operator_not_found' });
+    expect(users.get('sub-2')?.enabled).toBe(true);
+  });
+
+  it('asks for a new sign-in when Cognito no longer takes the token', async () => {
+    const revoked = { send: () => Promise.reject(named('NotAuthorizedException')) };
+    await expect(new CognitoPasskeyCounter(revoked).count('token')).rejects.toMatchObject({ status: 401 });
   });
 
   it('counts the passkeys of the holder of the token', async () => {

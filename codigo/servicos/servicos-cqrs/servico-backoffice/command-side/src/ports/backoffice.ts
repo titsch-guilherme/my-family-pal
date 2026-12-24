@@ -11,6 +11,8 @@ export interface IdGenerator {
 
 /** What only reads the operators' pool. */
 export interface OperatorReader {
+  /** The operator of the account a token was issued to (`sub`). An account replaced by a reset of the factors is not one. */
+  ofAccount(subject: string): Promise<Operator | undefined>;
   find(operatorId: string): Promise<Operator | undefined>;
   list(): Promise<ReadonlyArray<Operator>>;
 }

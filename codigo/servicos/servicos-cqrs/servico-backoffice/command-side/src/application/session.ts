@@ -39,7 +39,7 @@ export const openSession =
     const channel = Object.hasOwn(channels, claims.clientId) ? channels[claims.clientId] : undefined;
     const expiresAt = new Date(claims.authTime.getTime() + SESSION_TTL_MS);
     if (!channel || expiresAt <= clock.now()) throw new UnauthorizedError();
-    const operator = await operators.find(claims.subject);
+    const operator = await operators.ofAccount(claims.subject);
     // 403, not 401: signing in again does not help, and the dashboard then says so.
     if (operator?.status !== 'active') throw new ForbiddenError('Esta conta não está ativa no backoffice.', 'operator_inactive');
     return { operator, clientId: claims.clientId, channel, expiresAt, recentUntil: new Date(claims.authTime.getTime() + RECENT_SIGN_IN_MS) };

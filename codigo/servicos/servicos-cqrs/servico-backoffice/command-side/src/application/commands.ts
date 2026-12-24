@@ -31,7 +31,9 @@ const targetOf = (operator: Operator): Effect['target'] => ({ type: 'operator', 
 
 const existing = async (operators: OperatorDirectory, operatorId: string): Promise<Operator> => {
   const operator = await operators.find(operatorId);
-  if (!operator) throw new NotFoundError('Operador não encontrado.', 'operator_not_found');
+  // Cognito also finds an account by its e-mail or, after a reset, by its new `sub`. Only the `operatorId` names an operator:
+  // the rule of the last administrator compares it.
+  if (operator?.operatorId !== operatorId) throw new NotFoundError('Operador não encontrado.', 'operator_not_found');
   return operator;
 };
 

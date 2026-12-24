@@ -15,6 +15,10 @@ export class MemoryOperatorDirectory implements OperatorDirectory {
     this.#clock = clock;
   }
 
+  ofAccount(subject: string): Promise<Operator | undefined> {
+    return this.find(subject);
+  }
+
   find(operatorId: string): Promise<Operator | undefined> {
     return Promise.resolve(this.#operators.get(operatorId));
   }

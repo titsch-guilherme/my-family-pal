@@ -58,7 +58,11 @@ export class CognitoOperatorDirectory implements OperatorDirectory {
     this.#pool = userPoolId;
   }
 
-  /** By user name (the token's `sub`) or by the `operatorId` an account got when it was created again. */
+  async ofAccount(subject: string): Promise<Operator | undefined> {
+    return (await this.#byUsername(subject))?.operator;
+  }
+
+  /** By user name or by the `operatorId` an account got when it was created again. */
   async find(operatorId: string): Promise<Operator | undefined> {
     return (await this.#account(operatorId))?.operator;
   }
