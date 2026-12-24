@@ -30,7 +30,7 @@ Schemas executáveis (JSON Schema 2020-12): [`codigo/contratos/nutrition/`](../.
 
 | ID | Quem pode | Entrada principal | Eventos | Ferramenta do assistente | Confirmação | Requisitos |
 |---|---|---|---|---|---|---|
-| `CMD-GenerateWeeklyMenu` | adulto da família | `weekStart`, `replaceExisting`, `options` | `EVT-WeeklyMenuGenerated` | `generate_weekly_menu` | condicional | RF-ALI-CARDAPIO-002, RF-ALI-CARDAPIO-006, RF-ALI-CARDAPIO-009, RF-ALI-RESTRICAO-004, RF-ALI-ALIMENTO-019 |
+| `CMD-GenerateWeeklyMenu` | adulto da família | `weekStart`, `replaceExisting`, `options`, `locale` (opcional; o alimento do catálogo base entra com o nome no idioma do app, DEC-1565) | `EVT-WeeklyMenuGenerated` | `generate_weekly_menu` | condicional | RF-ALI-CARDAPIO-002, RF-ALI-CARDAPIO-006, RF-ALI-CARDAPIO-009, RF-ALI-RESTRICAO-004, RF-ALI-ALIMENTO-019 |
 | `CMD-UpdateMenuMeal` | adulto da família | `menuId`, `date`, `meal`, `recipeId`, `servings`, `leftoverOf` | `EVT-WeeklyMenuUpdated` | `update_menu_meal` | condicional | RF-ALI-CARDAPIO-004, RF-ALI-CARDAPIO-010 |
 | `CMD-DuplicateMeal` | adulto da família | `menuId`, `from`, `to` | `EVT-WeeklyMenuUpdated` | `duplicate_meal` | condicional | RF-ALI-CARDAPIO-010 |
 | `CMD-DuplicateWeeklyMenu` | adulto da família | `sourceWeekStart`, `targetWeekStart`, `replaceExisting` | `EVT-WeeklyMenuGenerated` | `duplicate_weekly_menu` | condicional | RF-ALI-CARDAPIO-012 |
