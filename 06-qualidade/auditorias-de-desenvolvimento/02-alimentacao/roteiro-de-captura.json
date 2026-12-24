@@ -3625,7 +3625,10 @@
     "passos": [
      {
       "clicar": "Remover a meta"
-     }, {"topo": true}
+     },
+     {
+      "topo": true
+     }
     ],
     "tamanhos": [
      "compact",
@@ -3692,6 +3695,60 @@
     ]
    },
    "como_chegar": "Receitas, estado `vazio` do protótipo: Sem receitas"
+  },
+  {
+   "id": "receitas-do-app",
+   "tela": "Receitas",
+   "estado": "catalogoBase",
+   "rfs": [
+    "RF-ALI-RECEITA-010"
+   ],
+   "criterios": [
+    "C01"
+   ],
+   "descricao": "Receitas do app, para adicionar à família",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "recipes?source=app",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Receitas, filtro \"Do app\""
+  },
+  {
+   "id": "receitas-do-app-detalhe",
+   "tela": "Receitas",
+   "estado": "detalheBase",
+   "rfs": [
+    "RF-ALI-RECEITA-010"
+   ],
+   "criterios": [
+    "C02"
+   ],
+   "descricao": "Receita do app: ingredientes e valores, só leitura",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "recipes/app/receita-feijao-caseiro",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Receitas, filtro \"Do app\", \"Feijão caseiro\""
   },
   {
    "id": "receitas-detalhe",

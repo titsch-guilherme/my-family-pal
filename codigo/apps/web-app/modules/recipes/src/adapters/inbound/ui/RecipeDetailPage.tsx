@@ -2,24 +2,20 @@
 // "excluida"). Values per serving, ingredients with their quantity (tapping one shows its share of a serving), the
 // nutrients per serving, the user's restriction warning (RF-ALI-RESTRICAO-005), favorite and delete.
 
-import { ActionDock, Banner, BannerIcon, Button, Dialog, EmptyState, IconButton, ListItem, NutritionFacts, Screen, Sheet, useSnackbar } from '@mfp/ui';
+import { ActionDock, Banner, Button, Dialog, EmptyState, IconButton, ListItem, NutritionFacts, Screen, Sheet, useSnackbar } from '@mfp/ui';
 import { routes } from '@mfp/web-navigation';
 import { useState } from 'react';
 import { Link, useLocation, useNavigate, useParams } from 'react-router';
 import { useRecipesGateway } from '../../../di/recipes-dependencies.tsx';
-import { ingredientPerServing, restrictionConflicts, type RecipeIngredient } from '../../../domain/recipe.ts';
+import { ingredientPerServing, type RecipeIngredient } from '../../../domain/recipe.ts';
 import { commandErrorText } from './error-text.ts';
-import { allergenName, foodAmount, ingredientMeta, kcal, lower, mealsText, num, prepText, restrictionName, weeksText } from './format.ts';
+import { foodAmount, ingredientMeta, kcal, mealsText, num, prepText, weeksText } from './format.ts';
 import { useFoodUnits } from './food-units.ts';
-import { EditIcon, HeartIcon, MoreIcon, PlusIcon, TrashIcon, WARNING_PATH } from './icons.tsx';
+import { EditIcon, HeartIcon, MoreIcon, PlusIcon, TrashIcon } from './icons.tsx';
 import { Loading, RecipeBar } from './RecipeBar.tsx';
-import { factsRows, SplitOf } from './recipe-view.tsx';
-import { RESTRICTIONS } from '../../../domain/reference-names.generated.ts';
+import { CaloriesPanel, factsRows, RestrictionWarnings } from './recipe-view.tsx';
 import { t } from './texts.ts';
 import { errorCode, useFavoriteRecipes, useMyRestrictions, useRecipe, useRecipeAction, useRecipesContext } from './use-recipes.ts';
-
-/** The restriction of the member that excludes the allergen ("intolerância à lactose"). */
-const restrictionFor = (allergen: string, restrictions: readonly string[]) => restrictions.find((id) => (RESTRICTIONS.find((r) => r.id === id)?.allergens as readonly string[] | undefined)?.includes(allergen));
 
 export function RecipeDetailPage() {
   useFoodUnits();
@@ -59,8 +55,6 @@ export function RecipeDetailPage() {
   const ctx = context.data;
   const favorite = (favorites.data ?? []).includes(r.recipeId);
   const logLink = `${routes.diary.root()}/add?recipe=${encodeURIComponent(r.recipeId)}`;
-  const memberRestrictions = restrictions.data;
-  const conflicts = memberRestrictions ? restrictionConflicts(r, memberRestrictions.excludedAllergens) : [];
 
   const toggleFavorite = async () => {
     setActionsOpen(false);
@@ -165,25 +159,8 @@ export function RecipeDetailPage() {
       {error ? <Banner tone="danger" role="alert">{error}</Banner> : null}
       <div className="mfp-nutri-split">
         <div className="mfp-nutri-stack">
-          {conflicts.map((c) => {
-            const restriction = restrictionFor(c.allergen, memberRestrictions?.restrictions ?? []);
-            const allergen = `${lower(allergenName(c.allergen))}${c.ingredients.length ? ` (${c.ingredients.map(lower).join(', ')})` : ''}`;
-            return (
-              <Banner key={c.allergen} tone="warning" icon={<BannerIcon path={WARNING_PATH} circle={false} />}>
-                {`${t.nutrition.restrictionWarning(allergen, restriction ? lower(restrictionName(restriction)) : lower(allergenName(c.allergen)), ctx.displayName)}.`}
-              </Banner>
-            );
-          })}
-          <section className="mfp-nutri-panel" aria-label={t.nutrition.calories}>
-            <div className="mfp-nutri-row">
-              <p className="mfp-nutri-big">
-                {kcal(r.perServing.kcal)}
-                <small>{t.recipes.perServingUnit}</small>
-              </p>
-              <span className="mfp-nutri-note">{t.recipes.yieldsShort(String(r.servings))}</span>
-            </div>
-            <SplitOf values={r.perServing} />
-          </section>
+          <RestrictionWarnings recipe={r} restrictions={restrictions.data} member={ctx.displayName} />
+          <CaloriesPanel perServing={r.perServing} servings={r.servings} />
           {facts ? <p className="mfp-nutri-note">{facts}</p> : null}
         </div>
         <div className="mfp-nutri-stack">

@@ -3,9 +3,10 @@ status: ativo
 ---
 # 2026-12-24: itens da alimentação que vieram da lista de compras
 
-- Pedido: os quatro itens que o Guilherme autorizou para depois do PR 475 ([prompt](../../98-prompt/2026-12-24-005-itens-da-alimentacao.md)). Faixa: DEC, DIV e PQ 1670 a 1689 (usadas: DEC-1670 a DEC-1675, DIV-1670 a DIV-1673).
+- Pedido: os quatro itens que o Guilherme autorizou para depois do PR 475 ([prompt](../../98-prompt/2026-12-24-005-itens-da-alimentacao.md)). Faixa: DEC, DIV e PQ 1670 a 1689 (usadas: DEC-1670 a DEC-1677, DIV-1670 a DIV-1674).
 - Ordem, um PR por vez, cada um a partir da `main`: alimento composto (`RF-ALI-ALIMENTO-018`), alimentos do dia a dia (`RF-ALI-MACRO-013`), carga do catálogo base de receitas (`RF-ALI-RECEITA-011`) e receitas do app na família (`RF-ALI-RECEITA-010`). Serviço e web; Android e iOS depois, no Mac.
 - PR 1, alimento composto: `CMD-CreateCompositeFood`, `CMD-UpdateCompositeFood` e a composição no `QRY-GetFood`. O composto é um alimento da família com `composition`; busca, diário e refeições do cardápio já valem para ele. O recálculo em cadeia fica em `application/made-with.ts`, e a lista de compras abre os ingredientes em `domain/menu.ts` (`withOpenComposites`).
 - PR dos alimentos do dia a dia: `CMD-SetDailyFood`, `EVT-DailyFoodSet` e `dailyFoods` no `QRY-GetMemberMacroTargets`. O registro novo é `dailyfoods`, um por membro. O cardápio desconta em `domain/menu.ts` (`leftForMenu`, `coverageOf`) e lê a lista em `loadMembers`. No web, `DailyFoodsPage` e o `FoodPicker`, que saiu do formulário do composto. Traz também o C04 do composto e apaga o adiamento (DEC-1671).
+- PR das receitas do app na família: `QRY-SearchBaseRecipes`, `QRY-GetBaseRecipe` e `CMD-AddRecipeToFamily`. A leitura guarda o catálogo por 5 min (`DynamoBaseRecipes`) e calcula os valores na hora (`domain/base-recipe-view.ts`). A cópia é uma receita da família com `fromBaseRecipeId`. No web, `AppRecipePage` e o filtro em `RecipesListPage` (`/recipes?source=app`).
 - A planilha das receitas já está nos arquivos do projeto e fica fora do repositório (DEC-521).
 - Pendente: revisão depois do PR 315 (mexe nos mesmos arquivos do serviço), jornada E2E do web depois do deploy em dev. A rodada r23 (telas `MetaNutricional` e `Alimentos` e o catálogo de textos) foi aprovada pelo Guilherme na thread em 2026-12-24 18:33 UTC ("r23 aprovado").
