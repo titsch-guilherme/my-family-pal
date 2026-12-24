@@ -19781,7 +19781,8 @@
       "en-US": "Unit",
       "pt-BR": "Unidade",
       "destinos": [
-        "web:goals"
+        "web:goals",
+        "web:tasks"
       ]
     },
     "goals.deadline": {
@@ -23736,7 +23737,8 @@
       "destinos": [
         "web:admin-users-families",
         "web:admin-assistant",
-        "web:admin-audit"
+        "web:admin-audit",
+        "web:tasks"
       ]
     },
     "ops.by": {
@@ -29721,6 +29723,14 @@
         "web:tasks"
       ]
     },
+    "tasks.onlyThis": {
+      "en-US": "Only this one",
+      "pt-BR": "Só esta",
+      "destinos": [
+        "web:tasks"
+      ],
+      "nota": "Quando a data não é a de hoje."
+    },
     "tasks.deleteFollowing": {
       "en-US": "This one and the next ones",
       "pt-BR": "Esta e as próximas",
@@ -29761,6 +29771,14 @@
       "destinos": [
         "web:tasks"
       ]
+    },
+    "tasks.deleteAllBodyPlain": {
+      "en-US": "The task and its history go away. This can't be undone.",
+      "pt-BR": "A tarefa e o histórico dela somem. Isso não pode ser desfeito.",
+      "destinos": [
+        "web:tasks"
+      ],
+      "nota": "O contrato ainda não diz quantas vezes foi feita (DIV-1245)."
     },
     "tasks.deletedToast": {
       "en-US": "“{title}” won't show from today on.",
@@ -30399,6 +30417,17 @@
         "web:tasks"
       ]
     },
+    "taskForm.goneBodyPlain": {
+      "en-US": "“{title}” was deleted while you were editing. Nothing was saved.",
+      "pt-BR": "“{title}” foi excluída enquanto você editava. Nada foi salvo.",
+      "parametros": [
+        "title"
+      ],
+      "destinos": [
+        "web:tasks"
+      ],
+      "nota": "O serviço não diz quem excluiu (DIV-1245)."
+    },
     "taskForm.backToTasks": {
       "en-US": "Back to Tasks",
       "pt-BR": "Voltar para Tarefas",
@@ -30572,6 +30601,95 @@
     "taskForm.iconGift": {
       "en-US": "Gift",
       "pt-BR": "Presente",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "taskForm.iconDefault": {
+      "en-US": "Default",
+      "pt-BR": "Padrão",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "taskForm.iconCoffee": {
+      "en-US": "Coffee",
+      "pt-BR": "Café",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "taskForm.iconGym": {
+      "en-US": "Workout",
+      "pt-BR": "Treino",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "taskForm.iconSpeech": {
+      "en-US": "Language",
+      "pt-BR": "Idioma",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "taskForm.iconMoon": {
+      "en-US": "Night",
+      "pt-BR": "Noite",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "taskForm.iconHealth": {
+      "en-US": "Health",
+      "pt-BR": "Saúde",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "taskForm.forWhomOther": {
+      "en-US": "“{title}” belongs to {names}.",
+      "pt-BR": "“{title}” é de {names}.",
+      "parametros": [
+        "title",
+        "names"
+      ],
+      "destinos": [
+        "web:tasks"
+      ],
+      "nota": "Mudar uma tarefa de vários membros quando quem edita não é um deles, ou ela não é uma rotina de dois."
+    },
+    "taskForm.onlyFor": {
+      "en-US": "Only for {name}",
+      "pt-BR": "Só para {name}",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "taskForm.forEveryone": {
+      "en-US": "For everyone",
+      "pt-BR": "Para todos",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "taskForm.dateOutsideCycle": {
+      "en-US": "Choose a day between the previous one and the next one.",
+      "pt-BR": "Escolha um dia entre a vez anterior e a próxima.",
+      "destinos": [
+        "web:tasks"
+      ],
+      "nota": "Mudar a data de uma vez só (RN-TAR-QUADRO-015)."
+    },
+    "taskForm.tooManyTasks": {
+      "en-US": "Your family already has {n} active tasks. Delete one to create another.",
+      "pt-BR": "A família já tem {n} tarefas ativas. Exclua uma para criar outra.",
+      "parametros": [
+        "n:number"
+      ],
       "destinos": [
         "web:tasks"
       ]
@@ -32619,7 +32737,8 @@
       "en-US": "Whose it is",
       "pt-BR": "De quem é",
       "destinos": [
-        "web:calendar"
+        "web:calendar",
+        "web:tasks"
       ]
     },
     "agendas.whatFamilySees": {

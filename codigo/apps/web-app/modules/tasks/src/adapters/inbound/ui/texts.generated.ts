@@ -53,6 +53,9 @@ export const PT_BR = {
   workouts: {
     swap: 'Trocar',
   },
+  goals: {
+    unit: 'Unidade',
+  },
   datePicker: {
     choose: 'Escolher data',
     today: 'Hoje',
@@ -72,6 +75,9 @@ export const PT_BR = {
     noteNoFuture: 'Datas futuras não podem ser escolhidas.',
     noteFutureOnly: 'Só datas depois de hoje podem ser escolhidas.',
     dayToday: (day: string) => `${day}, hoje`,
+  },
+  ops: {
+    when: 'Quando',
   },
   opsAudit: {
     period: 'Período',
@@ -221,11 +227,13 @@ export const PT_BR = {
     skippedToast: (title: string) => `“${title}” foi pulada desta vez.`,
     deleteRepeats: (rule: string) => `Ela se repete ${rule}. O que você quer excluir?`,
     deleteThis: 'Só esta, de hoje',
+    onlyThis: 'Só esta',
     deleteFollowing: 'Esta e as próximas',
     deleteAll: 'Excluir tudo',
     deleteAllTitle: (title: string) => `Excluir tudo de “${title}”?`,
     deleteAllBody: (n: number) => `A tarefa e o histórico dela somem, com as ${n} vezes em que foi feita. Isso não pode ser desfeito.`,
     deleteAllBodyOne: 'A tarefa e o histórico dela somem, com a única vez em que foi feita. Isso não pode ser desfeito.',
+    deleteAllBodyPlain: 'A tarefa e o histórico dela somem. Isso não pode ser desfeito.',
     deletedToast: (title: string) => `“${title}” não aparece mais a partir de hoje.`,
     routineExplain: 'Um hábito numa parte do dia. Não acumula: se passar em branco, volta na próxima vez.',
     choreExplain: 'Algo que precisa ser feito. Fica pendente até alguém fazer.',
@@ -311,6 +319,7 @@ export const PT_BR = {
     allOfUs: 'Para todos nós',
     goneTitle: 'Esta tarefa não existe mais',
     goneBody: (name: string, title: string) => `${name} excluiu “${title}” enquanto você editava. Nada foi salvo.`,
+    goneBodyPlain: (title: string) => `“${title}” foi excluída enquanto você editava. Nada foi salvo.`,
     backToTasks: 'Voltar para Tarefas',
     conflictTitle: (name: string) => `${name} mudou esta tarefa`,
     conflictTime: (time: string) => `A hora mudou para ${time} enquanto você editava. Suas mudanças ainda não foram salvas.`,
@@ -335,6 +344,17 @@ export const PT_BR = {
     iconToys: 'Brinquedos',
     iconFood: 'Comida',
     iconGift: 'Presente',
+    iconDefault: 'Padrão',
+    iconCoffee: 'Café',
+    iconGym: 'Treino',
+    iconSpeech: 'Idioma',
+    iconMoon: 'Noite',
+    iconHealth: 'Saúde',
+    forWhomOther: (title: string, names: string) => `“${title}” é de ${names}.`,
+    onlyFor: (name: string) => `Só para ${name}`,
+    forEveryone: 'Para todos',
+    dateOutsideCycle: 'Escolha um dia entre a vez anterior e a próxima.',
+    tooManyTasks: (n: number) => `A família já tem ${n} tarefas ativas. Exclua uma para criar outra.`,
   },
   taskBox: {
     title: 'Caixa de tarefas',
@@ -481,6 +501,9 @@ export const PT_BR = {
     week: 'Semana',
     today: 'Hoje',
   },
+  agendas: {
+    whose: 'De quem é',
+  },
   reminders: {
     title: 'Lembretes',
     askTitle: 'Quer receber um lembrete na hora marcada?',
@@ -559,6 +582,9 @@ export const EN_US: Texts = {
   workouts: {
     swap: 'Swap',
   },
+  goals: {
+    unit: 'Unit',
+  },
   datePicker: {
     choose: 'Choose date',
     today: 'Today',
@@ -578,6 +604,9 @@ export const EN_US: Texts = {
     noteNoFuture: "Future dates can't be chosen.",
     noteFutureOnly: 'Only dates after today can be chosen.',
     dayToday: (day: string) => `${day}, today`,
+  },
+  ops: {
+    when: 'When',
   },
   opsAudit: {
     period: 'Period',
@@ -727,11 +756,13 @@ export const EN_US: Texts = {
     skippedToast: (title: string) => `“${title}” was skipped this time.`,
     deleteRepeats: (rule: string) => `It repeats ${rule}. What do you want to delete?`,
     deleteThis: 'Only this one, today',
+    onlyThis: 'Only this one',
     deleteFollowing: 'This one and the next ones',
     deleteAll: 'Delete everything',
     deleteAllTitle: (title: string) => `Delete everything in “${title}”?`,
     deleteAllBody: (n: number) => `The task and its history go away, including the ${n} times it was done. This can't be undone.`,
     deleteAllBodyOne: "The task and its history go away, including the 1 time it was done. This can't be undone.",
+    deleteAllBodyPlain: "The task and its history go away. This can't be undone.",
     deletedToast: (title: string) => `“${title}” won't show from today on.`,
     routineExplain: "A habit in a part of the day. It doesn't pile up: if it goes by, it comes back next time.",
     choreExplain: 'Something that needs to get done. It stays overdue until someone does it.',
@@ -817,6 +848,7 @@ export const EN_US: Texts = {
     allOfUs: 'For all of us',
     goneTitle: 'This task no longer exists',
     goneBody: (name: string, title: string) => `${name} deleted “${title}” while you were editing. Nothing was saved.`,
+    goneBodyPlain: (title: string) => `“${title}” was deleted while you were editing. Nothing was saved.`,
     backToTasks: 'Back to Tasks',
     conflictTitle: (name: string) => `${name} changed this task`,
     conflictTime: (time: string) => `The time was changed to ${time} while you were editing. Your changes aren't saved yet.`,
@@ -841,6 +873,17 @@ export const EN_US: Texts = {
     iconToys: 'Toys',
     iconFood: 'Food',
     iconGift: 'Gift',
+    iconDefault: 'Default',
+    iconCoffee: 'Coffee',
+    iconGym: 'Workout',
+    iconSpeech: 'Language',
+    iconMoon: 'Night',
+    iconHealth: 'Health',
+    forWhomOther: (title: string, names: string) => `“${title}” belongs to ${names}.`,
+    onlyFor: (name: string) => `Only for ${name}`,
+    forEveryone: 'For everyone',
+    dateOutsideCycle: 'Choose a day between the previous one and the next one.',
+    tooManyTasks: (n: number) => `Your family already has ${n} active tasks. Delete one to create another.`,
   },
   taskBox: {
     title: 'Task box',
@@ -986,6 +1029,9 @@ export const EN_US: Texts = {
   calendar: {
     week: 'Week',
     today: 'Today',
+  },
+  agendas: {
+    whose: 'Whose it is',
   },
   reminders: {
     title: 'Reminders',
