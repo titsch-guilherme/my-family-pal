@@ -72,7 +72,16 @@ export class AlimentacaoStack extends Stack {
     const fn = serviceFunctions(this, prefix, config, common);
 
     const branded = config.brandedFoods && props.brandedTable ? { table: props.brandedTable, bucket: s3.Bucket.fromBucketName(this, 'LoadBucket', config.brandedFoods.bucket) } : undefined;
-    const brandedTable: Record<string, string> = branded ? { BRANDED_TABLE_NAME: branded.table.tableName } : {};
+    const searchMemory = branded ? 1024 : undefined;
+    /** Who searches also keeps the name index of the products in memory, read from the load bucket. */
+    const readBranded = (handler: lambda.Function, { searches }: { readonly searches: boolean }) => {
+      if (!branded) return;
+      handler.addEnvironment('BRANDED_TABLE_NAME', branded.table.tableName);
+      branded.table.grantReadData(handler);
+      if (!searches) return;
+      handler.addEnvironment('LOAD_BUCKET', branded.bucket.bucketName);
+      readLoadFiles(handler, branded.bucket);
+    };
 
     // Command side: writes the records and the outbox in one transaction; reads the base catalog partition.
     const pseudonym = pseudonymSecretAccess(this, config, props.key);
@@ -80,28 +89,23 @@ export class AlimentacaoStack extends Stack {
       TABLE_NAME: props.writeTable.tableName,
       // The family directory (`FAMILY#<id>`/`DIRECTORY`) the projector keeps in the read table, read with ConsistentRead.
       READ_TABLE_NAME: props.readTable.tableName,
-      ...brandedTable,
       ...pseudonym.variables,
     });
     props.writeTable.grantReadWriteData(command);
     pseudonym.grantRead(command);
     props.readTable.grantReadData(command);
-    branded?.table.grantReadData(command);
+    readBranded(command, { searches: false });
 
     // Query side: reads its projections and the base catalog, which lives in the write table (`CATALOG#base`).
-    // With the branded products it also keeps their name index in memory, read from the load bucket.
     const query = fn('Query', serviceDist(SERVICE, 'query-side', 'query-api'), 'index.handler', {
       TABLE_NAME: props.readTable.tableName,
       WRITE_TABLE_NAME: props.writeTable.tableName,
-      ...brandedTable,
-      ...(branded ? { LOAD_BUCKET: branded.bucket.bucketName } : {}),
       ...pseudonym.variables,
-    }, undefined, branded ? 1024 : undefined);
+    }, undefined, searchMemory);
     props.readTable.grantReadData(query);
     pseudonym.grantRead(query);
     props.writeTable.grantReadData(query);
-    branded?.table.grantReadData(query);
-    if (branded) readLoadFiles(query, branded.bucket);
+    readBranded(query, { searches: true });
 
     // Base food catalog load (RF-ALI-ALIMENTO-017, ADR-0074 item 3): applied at deploy, after the functions are up,
     // whenever the artifact packaged with it changes; the same artifact in dev and prod. It writes only `CATALOG#base`
@@ -113,7 +117,7 @@ export class AlimentacaoStack extends Stack {
     // Branded products (RF-ALI-ALIMENTO-020): the same, called without waiting, because hundreds of thousands of items may
     // take longer than one run. A run that ends without finishing fails, and Lambda calls it again to go on.
     if (branded) {
-      const brandedLoad = fn('BrandedCatalogLoad', serviceDist(SERVICE, 'command-side', 'branded-catalog-load'), 'index.handler', { ...brandedTable, LOAD_BUCKET: branded.bucket.bucketName }, 900, 1769);
+      const brandedLoad = fn('BrandedCatalogLoad', serviceDist(SERVICE, 'command-side', 'branded-catalog-load'), 'index.handler', { BRANDED_TABLE_NAME: branded.table.tableName, LOAD_BUCKET: branded.bucket.bucketName }, 900, 1769);
       branded.table.grantReadWriteData(brandedLoad);
       readLoadFiles(brandedLoad, branded.bucket);
       new triggers.Trigger(this, 'BrandedCatalogLoadTrigger', { handler: brandedLoad, executeAfter: [command, query], invocationType: triggers.InvocationType.EVENT });
@@ -151,7 +155,9 @@ export class AlimentacaoStack extends Stack {
     // The data of a family, for the operators (RF-BKO-API-004, ADR-0061).
     // The same queries answer what a member has in this module (RF-BKO-VISAO-004).
     if (props.management) {
-      managementFunctions(this, fn, props.management, { service: SERVICE, slug: SLUG, writeTable: props.writeTable, readTable: props.readTable, pseudonym });
+      const admin = managementFunctions(this, fn, props.management, { service: SERVICE, slug: SLUG, writeTable: props.writeTable, readTable: props.readTable, pseudonym, queryMemorySize: searchMemory });
+      readBranded(admin.command, { searches: false });
+      readBranded(admin.query, { searches: true });
       this.baseCatalogManagement(props.management, props.writeTable, fn, pseudonym);
     }
   }

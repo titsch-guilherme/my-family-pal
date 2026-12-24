@@ -33,9 +33,9 @@ Cenário: Busca curta demais
   Então a busca não é executada
 
 Cenário: Favoritos primeiro no Adicionar alimento (decidido em 2026-12-18, DEC-742)
-  Dado que "Iogurte natural integral" é favorito de "Marina"
+  Dado que "Iogurte natural integral" é favorito da família
   Quando ela busca por "iogurte" no Adicionar alimento do diário
-  Então, em cada grupo da lista, os favoritos dela aparecem antes dos outros itens
+  Então, em cada grupo da lista, os favoritos aparecem antes dos outros itens
 ```
 
 **Casos de teste**
