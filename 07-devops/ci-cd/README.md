@@ -44,7 +44,7 @@ flowchart LR
 | `ci-web-app.yml` | `codigo/apps/web-app/**`, `codigo/pacotes/web-*/**`, `codigo/pacotes/ui-web/**`, `codigo/contratos/**`, base | Linux | Shell + **um job por remote** alterado (matriz); seção 3.1 |
 | `ci-web-admin-app.yml` | `codigo/apps/web-admin-app/**` + pacotes web, contratos, base | Linux | Seção 3.1 |
 | `ci-landing-page.yml` | `codigo/apps/landing-page/**` + pacotes web, base | Linux | Seção 3.1 |
-| `ci-app-android.yml` | `codigo/apps/app-android/**`, `codigo/contratos/**`, `01-requisitos-funcionais/_artefatos/**` | Linux | Seção 3.4 (sem emulador) |
+| `ci-app-android.yml` | `codigo/apps/app-android/**`, `codigo/contratos/**`, `01-requisitos-funcionais/_artefatos/**` (na `main`, a mesma lista em `on.push.paths`) | Linux | Seção 3.4 (sem emulador). Na `main`, uma execução roda e só a mais nova espera |
 | `ci-app-ios.yml` | `codigo/apps/app-ios/**` | Linux | Seção 3.4 (sem Mac) |
 | `ci-servicos.yml` | `codigo/servicos/servicos-cqrs/**`, `codigo/pacotes/service-kit/**`, `codigo/contratos/**`, base | Linux + DynamoDB Local | Matriz serviço × lado; seção 3.2 |
 | `ci-api-agente.yml` | `codigo/servicos/api-agente/**`, `service-kit`, contratos, base | Linux | Seção 3.3 |

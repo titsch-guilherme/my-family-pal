@@ -172,8 +172,8 @@ export class AlimentacaoStack extends Stack {
   }
 
   /**
-   * RN-BKO-CATBASE-004: after a correction, the recipes that use the item. It waits a minute for more of them, because finding
-   * the recipes costs the same for one item or for a batch.
+   * RN-BKO-CATBASE-004: after a correction, the composite foods and recipes that use the item. It waits a minute for more of
+   * them, because finding who uses them costs the same for one item or for a batch.
    */
   private baseFoodRecipes(
     config: EnvConfig,

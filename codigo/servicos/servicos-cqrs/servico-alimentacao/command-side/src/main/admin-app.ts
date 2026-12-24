@@ -1,6 +1,7 @@
 import { createAdminApi, type AdminApiOptions } from '@mfp/admin-kit';
 import { createServiceApp, type IdempotencyStore, type ServiceApp } from '@mfp/service-kit';
 import { registerAdminCommands } from '../adapters/inbound/http/admin-routes.ts';
+import { adminMenuCommands } from '../application/admin-menu-commands.ts';
 import { adminRecipeCommands } from '../application/admin-recipe-commands.ts';
 import type { RecipeDeps } from '../application/recipe-commands.ts';
 import { API_MAJOR, SERVICE_NAME, SERVICE_SLUG } from '../service-info.ts';
@@ -26,6 +27,7 @@ export const buildAdminApp = ({ config, idempotencyStore, admin, ...stores }: Ad
     ...(config.pseudonymSecret ? { pseudonymSecret: config.pseudonymSecret } : {}),
     ...(extras.logStream ? { logStream: extras.logStream } : {}),
   });
-  registerAdminCommands(createAdminApi(app, { slug: SERVICE_SLUG, major: API_MAJOR, ...admin }), adminRecipeCommands({ ...stores, clock: admin.clock, ids: admin.ids }));
+  const deps: RecipeDeps = { ...stores, clock: admin.clock, ids: admin.ids };
+  registerAdminCommands(createAdminApi(app, { slug: SERVICE_SLUG, major: API_MAJOR, ...admin }), { ...adminRecipeCommands(deps), ...adminMenuCommands(deps) });
   return app;
 };
