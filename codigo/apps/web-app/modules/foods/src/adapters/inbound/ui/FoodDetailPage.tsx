@@ -43,7 +43,7 @@ export function FoodDetailPage() {
   const [chosen, setChosen] = useState<string | undefined>();
   const canEdit = context.data?.canEdit ?? false;
 
-  if (context.isPending || food.isPending) return <Screen centered topBar={<FoodBar title={t.nav.foods} back={routes.foods.root()} />}><Loading /></Screen>;
+  if (context.isPending || food.isPending) return <Screen centered topBar={<FoodBar title={t.nav.foods} back={routes.foods.root()} />}><Loading shape="item" /></Screen>;
   if (food.isError || !food.data || !context.data) {
     const gone = errorCode(food.error) === 'food-not-found';
     return (

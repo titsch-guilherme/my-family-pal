@@ -42,7 +42,7 @@ import com.myfamilypal.core.contracts.SetFavoriteItemBody
 import com.myfamilypal.core.contracts.SetFoodAllergensBody
 import com.myfamilypal.core.contracts.SetFoodMenuMealsBody
 import com.myfamilypal.core.contracts.SetMemberMacroTargetsBody
-import com.myfamilypal.core.contracts.SetTargetsDto
+import com.myfamilypal.core.contracts.toWire
 import com.myfamilypal.core.contracts.TargetsDto
 import com.myfamilypal.core.contracts.UpdateDiaryEntryBody
 import com.myfamilypal.core.contracts.UpdateFoodBody
@@ -207,16 +207,8 @@ class HttpFoodsGateway @Inject constructor(private val api: ApiClient) : FoodsGa
     }
 
     override suspend fun setMemberMacroTargets(familyId: String, memberId: String, targets: TargetsInput): MfpResult<Unit> {
-        val dto = SetTargetsDto(
-            proteinG = JsonPrimitive(targets.proteinG),
-            carbsG = JsonPrimitive(targets.carbsG),
-            fatG = JsonPrimitive(targets.fatG),
-            mode = if (targets.percentMode) "percent" else "grams",
-            kcal = targets.kcal,
-            percent = targets.percent?.let { PercentDto(it.carbs, it.protein, it.fat) },
-            origin = targets.origin?.wire,
-        )
-        return api.command<SetMemberMacroTargetsBody, CommandAck>(N.setMemberMacroTargets, SetMemberMacroTargetsBody(familyId, memberId, dto)).map { }
+        val dto = TargetsDto(targets.kcal, targets.proteinG, targets.carbsG, targets.fatG, if (targets.percentMode) "percent" else "grams", targets.percent?.let { PercentDto(it.carbs, it.protein, it.fat) }, targets.origin?.wire)
+        return api.command<SetMemberMacroTargetsBody, CommandAck>(N.setMemberMacroTargets, SetMemberMacroTargetsBody(familyId, memberId, dto.toWire())).map { }
     }
 
     override suspend fun deleteMemberMacroTargets(familyId: String, memberId: String) =
