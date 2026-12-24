@@ -3,8 +3,8 @@ id: ESP-RF-ALI-RECEITA-011
 status: gerado
 rf: RF-ALI-RECEITA-011
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-receitas]
-afeta: []
-atualizado: 2026-12-23
+afeta: [servico-alimentacao]
+atualizado: 2026-12-24
 ---
 
 # RF-ALI-RECEITA-011 — Gerar o catálogo base de receitas e aplicá-lo no deploy
@@ -17,6 +17,7 @@ Requisito: [RF-ALI-RECEITA-011](../../../../01-requisitos-funcionais/02-alimenta
 
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
+| `servico-alimentacao` | [servico-alimentacao.md](servico-alimentacao.md) | a fazer | pronta |
 
 ## Contratos (costura entre componentes)
 
@@ -24,7 +25,7 @@ Requisito: [RF-ALI-RECEITA-011](../../../../01-requisitos-funcionais/02-alimenta
 
 ## Ordem e paralelismo
 
-Sem contrato: os componentes () são independentes entre si.
+Sem contrato: os componentes (`servico-alimentacao`) são independentes entre si.
 
 ## Design
 

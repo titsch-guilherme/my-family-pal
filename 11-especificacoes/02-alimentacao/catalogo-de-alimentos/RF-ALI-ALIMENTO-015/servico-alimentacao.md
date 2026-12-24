@@ -7,8 +7,8 @@ rf: RF-ALI-ALIMENTO-015
 componente: servico-alimentacao
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-alimentos/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [servico-alimentacao]
-base: fd41f3c7d35cb1bb
-atualizado: 2026-12-23
+base: be1a4a53d901eb9e
+atualizado: 2026-12-24
 ---
 
 # RF-ALI-ALIMENTO-015 · servico-alimentacao — Selo de alimento verificado
@@ -71,7 +71,7 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 - **Níveis:** unidade (domínio e handlers) e integração (Fastify `inject`, adaptadores) em `tests/` de cada lado; contrato (payload validado pelo JSON Schema). Onde roda: CI ci-servicos-cqrs ([estratégia de testes](../../../../06-qualidade/estrategia-de-testes/README.md)).
 - **Camadas:** a coluna Camada vem da tabela **Casos de teste** do RF, aprovada na revisão. Cada caso precisa de um teste nessa camada (no registro, a coluna `Nível` começa pelo nome da camada), e a auditoria de desenvolvimento confere.
 - **Verificar antes do PR:** `pnpm typecheck && pnpm test && pnpm build` em `command-side` e `query-side` ([comandos de verificação](../../../../07-devops/README.md#comandos-de-verificação-o-mesmo-que-o-ci-roda)).
-- **Registro de validação:** [RF-ALI-ALIMENTO-015.md](../../../../06-qualidade/validacoes/02-alimentacao/catalogo-de-alimentos/RF-ALI-ALIMENTO-015.md). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-ALI-ALIMENTO-015 --componentes ali,and,ios,web`. Cada componente preenche as próprias linhas (`Componente` = `ali`), acrescenta a execução e, no fim, `revalidar` e `indice 02-alimentacao --matriz` (`/validar-requisito`).
+- **Registro de validação:** [RF-ALI-ALIMENTO-015.md](../../../../06-qualidade/validacoes/02-alimentacao/catalogo-de-alimentos/RF-ALI-ALIMENTO-015.md). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-ALI-ALIMENTO-015 --componentes ali,and,ios,web`. Cada componente preenche as próprias linhas (`Componente` = `ali`), acrescenta a execução e, no fim, `revalidar` (`/validar-requisito`).
 - **Definition of Done:** [template de PR do componente](../../../../.github/PULL_REQUEST_TEMPLATE/servicos-cqrs.md); marque esta spec como `implementada` com `especificacao.py status`.
 
 ## 7. Base desta spec
@@ -84,7 +84,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Alimento da família` | `de5f8f31318493bc` |
 | Cenário | `Item curado do catálogo base` | `1f0fe291d73ee9bb` |
 | RN | `RN-ALI-ALIMENTO-017` | `523bc3cdc154121a` |
-| Contrato | `codigo/contratos/nutrition/queries/GetFood.v1.json` | `61f9fe8a7aa374ca` |
+| Contrato | `codigo/contratos/nutrition/queries/GetFood.v1.json` | `2c750c902fe862a8` |
 | Contrato | `codigo/contratos/nutrition/queries/SearchFoods.v1.json` | `a656e74fefed95c9` |
 <!-- gerado:fim -->
 
@@ -106,3 +106,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-13 | status a atualizar → em implementação | thread Implementar módulo de alimentação |
 | 2026-12-18 | base alterada; status em implementação → a atualizar | Contrato `codigo/contratos/nutrition/queries/GetFood.v1.json` (7d3a5e7e→89efab50); Contrato `codigo/contratos/nutrition/queries/SearchFoods.v1.json` (4e589120→0dafa5bd) |
 | 2026-12-23 | base alterada | Contrato `codigo/contratos/nutrition/queries/GetFood.v1.json` (89efab50→61f9fe8a); Contrato `codigo/contratos/nutrition/queries/SearchFoods.v1.json` (0dafa5bd→a656e74f) |
+| 2026-12-24 | base alterada; status em implementação → a atualizar | Contrato `codigo/contratos/nutrition/queries/GetFood.v1.json` (7d3a5e7e→17c9e4ec); Contrato `codigo/contratos/nutrition/queries/SearchFoods.v1.json` (4e589120→7c04ec88) |
+| 2026-12-24 | base alterada | Contrato `codigo/contratos/nutrition/queries/GetFood.v1.json` (17c9e4ec→2c750c90); Contrato `codigo/contratos/nutrition/queries/SearchFoods.v1.json` (7c04ec88→a656e74f) |

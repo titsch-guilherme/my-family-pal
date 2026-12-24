@@ -33547,18 +33547,20 @@
       "tela": "Cardapio",
       "estado": "aprovado",
       "rfs": [
-        "RF-ALI-CARDAPIO-005"
+        "RF-ALI-CARDAPIO-005",
+        "RF-ALI-COMPRAS-002"
       ],
       "criterios": [
-        "C01"
+        "RF-ALI-CARDAPIO-005:C01",
+        "RF-ALI-COMPRAS-002:C01"
       ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Cardápio aprovado",
       "roteiro": "cardapio-aprovado",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13167)",
-      "sha": "82f57fef",
-      "capturado_em": "2026-12-24T01:15:53",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 17307)",
+      "sha": "efcdcaf87",
+      "capturado_em": "2026-12-24T16:34:35",
       "origem": "playwright"
     },
     {
@@ -33568,18 +33570,20 @@
       "tela": "Cardapio",
       "estado": "aprovado",
       "rfs": [
-        "RF-ALI-CARDAPIO-005"
+        "RF-ALI-CARDAPIO-005",
+        "RF-ALI-COMPRAS-002"
       ],
       "criterios": [
-        "C01"
+        "RF-ALI-CARDAPIO-005:C01",
+        "RF-ALI-COMPRAS-002:C01"
       ],
       "tamanho": "expanded",
       "tema": "claro",
       "descricao": "Cardápio aprovado",
       "roteiro": "cardapio-aprovado",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13167)",
-      "sha": "82f57fef",
-      "capturado_em": "2026-12-24T01:16:11",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 17307)",
+      "sha": "efcdcaf87",
+      "capturado_em": "2026-12-24T16:34:53",
       "origem": "playwright"
     },
     {
@@ -33589,18 +33593,20 @@
       "tela": "Cardapio",
       "estado": "aprovado",
       "rfs": [
-        "RF-ALI-CARDAPIO-005"
+        "RF-ALI-CARDAPIO-005",
+        "RF-ALI-COMPRAS-002"
       ],
       "criterios": [
-        "C01"
+        "RF-ALI-CARDAPIO-005:C01",
+        "RF-ALI-COMPRAS-002:C01"
       ],
       "tamanho": "large",
       "tema": "claro",
       "descricao": "Cardápio aprovado",
       "roteiro": "cardapio-aprovado",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13167)",
-      "sha": "82f57fef",
-      "capturado_em": "2026-12-24T01:16:20",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 17307)",
+      "sha": "efcdcaf87",
+      "capturado_em": "2026-12-24T16:35:02",
       "origem": "playwright"
     },
     {
@@ -33610,18 +33616,20 @@
       "tela": "Cardapio",
       "estado": "aprovado",
       "rfs": [
-        "RF-ALI-CARDAPIO-005"
+        "RF-ALI-CARDAPIO-005",
+        "RF-ALI-COMPRAS-002"
       ],
       "criterios": [
-        "C01"
+        "RF-ALI-CARDAPIO-005:C01",
+        "RF-ALI-COMPRAS-002:C01"
       ],
       "tamanho": "medium",
       "tema": "claro",
       "descricao": "Cardápio aprovado",
       "roteiro": "cardapio-aprovado",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13167)",
-      "sha": "82f57fef",
-      "capturado_em": "2026-12-24T01:16:02",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 17307)",
+      "sha": "efcdcaf87",
+      "capturado_em": "2026-12-24T16:34:44",
       "origem": "playwright"
     },
     {
@@ -33640,9 +33648,9 @@
       "tema": "claro",
       "descricao": "Aprovar o cardápio",
       "roteiro": "cardapio-aprovar",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13167)",
-      "sha": "82f57fef",
-      "capturado_em": "2026-12-24T01:15:05",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13138)",
+      "sha": "0793f8e7",
+      "capturado_em": "2026-12-24T02:13:35",
       "origem": "playwright"
     },
     {
@@ -33661,9 +33669,9 @@
       "tema": "claro",
       "descricao": "Aprovar o cardápio",
       "roteiro": "cardapio-aprovar",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13167)",
-      "sha": "82f57fef",
-      "capturado_em": "2026-12-24T01:15:31",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13138)",
+      "sha": "0793f8e7",
+      "capturado_em": "2026-12-24T02:14:01",
       "origem": "playwright"
     },
     {
@@ -33682,9 +33690,9 @@
       "tema": "claro",
       "descricao": "Aprovar o cardápio",
       "roteiro": "cardapio-aprovar",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13167)",
-      "sha": "82f57fef",
-      "capturado_em": "2026-12-24T01:15:44",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13138)",
+      "sha": "0793f8e7",
+      "capturado_em": "2026-12-24T02:14:14",
       "origem": "playwright"
     },
     {
@@ -33703,9 +33711,9 @@
       "tema": "claro",
       "descricao": "Aprovar o cardápio",
       "roteiro": "cardapio-aprovar",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13167)",
-      "sha": "82f57fef",
-      "capturado_em": "2026-12-24T01:15:18",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13138)",
+      "sha": "0793f8e7",
+      "capturado_em": "2026-12-24T02:13:48",
       "origem": "playwright"
     },
     {
@@ -33992,9 +34000,9 @@
       "tema": "claro",
       "descricao": "Repetir uma semana anterior",
       "roteiro": "cardapio-duplicar-semana",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13167)",
-      "sha": "82f57fef",
-      "capturado_em": "2026-12-24T01:16:54",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13138)",
+      "sha": "0793f8e7",
+      "capturado_em": "2026-12-24T02:14:51",
       "origem": "playwright"
     },
     {
@@ -34013,9 +34021,9 @@
       "tema": "claro",
       "descricao": "Repetir uma semana anterior",
       "roteiro": "cardapio-duplicar-semana",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13167)",
-      "sha": "82f57fef",
-      "capturado_em": "2026-12-24T01:17:01",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13138)",
+      "sha": "0793f8e7",
+      "capturado_em": "2026-12-24T02:14:58",
       "origem": "playwright"
     },
     {
@@ -34034,9 +34042,9 @@
       "tema": "claro",
       "descricao": "Repetir uma semana anterior",
       "roteiro": "cardapio-duplicar-semana",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13167)",
-      "sha": "82f57fef",
-      "capturado_em": "2026-12-24T01:17:05",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13138)",
+      "sha": "0793f8e7",
+      "capturado_em": "2026-12-24T02:15:01",
       "origem": "playwright"
     },
     {
@@ -34055,9 +34063,9 @@
       "tema": "claro",
       "descricao": "Repetir uma semana anterior",
       "roteiro": "cardapio-duplicar-semana",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13167)",
-      "sha": "82f57fef",
-      "capturado_em": "2026-12-24T01:16:57",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13138)",
+      "sha": "0793f8e7",
+      "capturado_em": "2026-12-24T02:14:55",
       "origem": "playwright"
     },
     {
@@ -34076,9 +34084,9 @@
       "tema": "claro",
       "descricao": "Gerando",
       "roteiro": "cardapio-gerando",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13167)",
-      "sha": "82f57fef",
-      "capturado_em": "2026-12-24T01:14:39",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13138)",
+      "sha": "0793f8e7",
+      "capturado_em": "2026-12-24T02:11:31",
       "origem": "playwright"
     },
     {
@@ -34097,9 +34105,9 @@
       "tema": "claro",
       "descricao": "Gerando",
       "roteiro": "cardapio-gerando",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13167)",
-      "sha": "82f57fef",
-      "capturado_em": "2026-12-24T01:14:48",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13138)",
+      "sha": "0793f8e7",
+      "capturado_em": "2026-12-24T02:11:39",
       "origem": "playwright"
     },
     {
@@ -34118,9 +34126,9 @@
       "tema": "claro",
       "descricao": "Gerando",
       "roteiro": "cardapio-gerando",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13167)",
-      "sha": "82f57fef",
-      "capturado_em": "2026-12-24T01:14:52",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13138)",
+      "sha": "0793f8e7",
+      "capturado_em": "2026-12-24T02:11:43",
       "origem": "playwright"
     },
     {
@@ -34139,9 +34147,9 @@
       "tema": "claro",
       "descricao": "Gerando",
       "roteiro": "cardapio-gerando",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13167)",
-      "sha": "82f57fef",
-      "capturado_em": "2026-12-24T01:14:43",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13138)",
+      "sha": "0793f8e7",
+      "capturado_em": "2026-12-24T02:11:35",
       "origem": "playwright"
     },
     {
@@ -34268,9 +34276,9 @@
       "tema": "claro",
       "descricao": "Guia de primeiro uso do cardápio",
       "roteiro": "cardapio-guia",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13167)",
-      "sha": "82f57fef",
-      "capturado_em": "2026-12-24T01:20:43",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13138)",
+      "sha": "0793f8e7",
+      "capturado_em": "2026-12-24T02:10:23",
       "origem": "playwright"
     },
     {
@@ -34289,9 +34297,9 @@
       "tema": "claro",
       "descricao": "Guia de primeiro uso do cardápio",
       "roteiro": "cardapio-guia",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13167)",
-      "sha": "82f57fef",
-      "capturado_em": "2026-12-24T01:20:50",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13138)",
+      "sha": "0793f8e7",
+      "capturado_em": "2026-12-24T02:10:30",
       "origem": "playwright"
     },
     {
@@ -34310,9 +34318,9 @@
       "tema": "claro",
       "descricao": "Guia de primeiro uso do cardápio",
       "roteiro": "cardapio-guia",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13167)",
-      "sha": "82f57fef",
-      "capturado_em": "2026-12-24T01:20:53",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13138)",
+      "sha": "0793f8e7",
+      "capturado_em": "2026-12-24T02:10:33",
       "origem": "playwright"
     },
     {
@@ -34331,9 +34339,9 @@
       "tema": "claro",
       "descricao": "Guia de primeiro uso do cardápio",
       "roteiro": "cardapio-guia",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13167)",
-      "sha": "82f57fef",
-      "capturado_em": "2026-12-24T01:20:46",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13138)",
+      "sha": "0793f8e7",
+      "capturado_em": "2026-12-24T02:10:27",
       "origem": "playwright"
     },
     {
@@ -34438,9 +34446,9 @@
       "tema": "claro",
       "descricao": "Rascunho para aprovar",
       "roteiro": "cardapio-rascunho",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 834)",
-      "sha": "3a3e63843",
-      "capturado_em": "2026-12-24T01:07:10",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13138)",
+      "sha": "0793f8e7",
+      "capturado_em": "2026-12-24T02:11:56",
       "origem": "playwright"
     },
     {
@@ -34461,9 +34469,9 @@
       "tema": "claro",
       "descricao": "Rascunho para aprovar",
       "roteiro": "cardapio-rascunho",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 834)",
-      "sha": "3a3e63843",
-      "capturado_em": "2026-12-24T01:07:35",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13138)",
+      "sha": "0793f8e7",
+      "capturado_em": "2026-12-24T02:12:20",
       "origem": "playwright"
     },
     {
@@ -34484,9 +34492,9 @@
       "tema": "claro",
       "descricao": "Rascunho para aprovar",
       "roteiro": "cardapio-rascunho",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 834)",
-      "sha": "3a3e63843",
-      "capturado_em": "2026-12-24T01:07:48",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13138)",
+      "sha": "0793f8e7",
+      "capturado_em": "2026-12-24T02:12:32",
       "origem": "playwright"
     },
     {
@@ -34507,9 +34515,9 @@
       "tema": "claro",
       "descricao": "Rascunho para aprovar",
       "roteiro": "cardapio-rascunho",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 834)",
-      "sha": "3a3e63843",
-      "capturado_em": "2026-12-24T01:07:22",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13138)",
+      "sha": "0793f8e7",
+      "capturado_em": "2026-12-24T02:12:08",
       "origem": "playwright"
     },
     {
@@ -34644,22 +34652,24 @@
       "rfs": [
         "RF-ALI-CARDAPIO-001",
         "RF-ALI-CARDAPIO-003",
-        "RF-ALI-CARDAPIO-008"
+        "RF-ALI-CARDAPIO-008",
+        "RF-ALI-COMPRAS-001"
       ],
       "criterios": [
         "RF-ALI-CARDAPIO-001:C01",
         "RF-ALI-CARDAPIO-003:C01",
         "RF-ALI-CARDAPIO-003:C02",
         "RF-ALI-CARDAPIO-003:C03",
-        "RF-ALI-CARDAPIO-008:C01"
+        "RF-ALI-CARDAPIO-008:C01",
+        "RF-ALI-COMPRAS-001:C01"
       ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Semana aprovada com a cobertura das metas",
       "roteiro": "cardapio-semana",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13167)",
-      "sha": "82f57fef",
-      "capturado_em": "2026-12-24T01:13:20",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 17307)",
+      "sha": "efcdcaf87",
+      "capturado_em": "2026-12-24T16:34:16",
       "origem": "playwright"
     },
     {
@@ -34698,22 +34708,24 @@
       "rfs": [
         "RF-ALI-CARDAPIO-001",
         "RF-ALI-CARDAPIO-003",
-        "RF-ALI-CARDAPIO-008"
+        "RF-ALI-CARDAPIO-008",
+        "RF-ALI-COMPRAS-001"
       ],
       "criterios": [
         "RF-ALI-CARDAPIO-001:C01",
         "RF-ALI-CARDAPIO-003:C01",
         "RF-ALI-CARDAPIO-003:C02",
         "RF-ALI-CARDAPIO-003:C03",
-        "RF-ALI-CARDAPIO-008:C01"
+        "RF-ALI-CARDAPIO-008:C01",
+        "RF-ALI-COMPRAS-001:C01"
       ],
       "tamanho": "expanded",
       "tema": "claro",
       "descricao": "Semana aprovada com a cobertura das metas",
       "roteiro": "cardapio-semana",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13167)",
-      "sha": "82f57fef",
-      "capturado_em": "2026-12-24T01:13:26",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 17307)",
+      "sha": "efcdcaf87",
+      "capturado_em": "2026-12-24T16:34:22",
       "origem": "playwright"
     },
     {
@@ -34752,22 +34764,24 @@
       "rfs": [
         "RF-ALI-CARDAPIO-001",
         "RF-ALI-CARDAPIO-003",
-        "RF-ALI-CARDAPIO-008"
+        "RF-ALI-CARDAPIO-008",
+        "RF-ALI-COMPRAS-001"
       ],
       "criterios": [
         "RF-ALI-CARDAPIO-001:C01",
         "RF-ALI-CARDAPIO-003:C01",
         "RF-ALI-CARDAPIO-003:C02",
         "RF-ALI-CARDAPIO-003:C03",
-        "RF-ALI-CARDAPIO-008:C01"
+        "RF-ALI-CARDAPIO-008:C01",
+        "RF-ALI-COMPRAS-001:C01"
       ],
       "tamanho": "large",
       "tema": "claro",
       "descricao": "Semana aprovada com a cobertura das metas",
       "roteiro": "cardapio-semana",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13167)",
-      "sha": "82f57fef",
-      "capturado_em": "2026-12-24T01:13:29",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 17307)",
+      "sha": "efcdcaf87",
+      "capturado_em": "2026-12-24T16:34:26",
       "origem": "playwright"
     },
     {
@@ -34806,22 +34820,24 @@
       "rfs": [
         "RF-ALI-CARDAPIO-001",
         "RF-ALI-CARDAPIO-003",
-        "RF-ALI-CARDAPIO-008"
+        "RF-ALI-CARDAPIO-008",
+        "RF-ALI-COMPRAS-001"
       ],
       "criterios": [
         "RF-ALI-CARDAPIO-001:C01",
         "RF-ALI-CARDAPIO-003:C01",
         "RF-ALI-CARDAPIO-003:C02",
         "RF-ALI-CARDAPIO-003:C03",
-        "RF-ALI-CARDAPIO-008:C01"
+        "RF-ALI-CARDAPIO-008:C01",
+        "RF-ALI-COMPRAS-001:C01"
       ],
       "tamanho": "medium",
       "tema": "claro",
       "descricao": "Semana aprovada com a cobertura das metas",
       "roteiro": "cardapio-semana",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13167)",
-      "sha": "82f57fef",
-      "capturado_em": "2026-12-24T01:13:23",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 17307)",
+      "sha": "efcdcaf87",
+      "capturado_em": "2026-12-24T16:34:19",
       "origem": "playwright"
     },
     {
@@ -34840,9 +34856,9 @@
       "tema": "claro",
       "descricao": "Semana passada, só consulta",
       "roteiro": "cardapio-semana-passada",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13167)",
-      "sha": "82f57fef",
-      "capturado_em": "2026-12-24T01:17:08",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13138)",
+      "sha": "0793f8e7",
+      "capturado_em": "2026-12-24T02:15:04",
       "origem": "playwright"
     },
     {
@@ -34861,9 +34877,9 @@
       "tema": "claro",
       "descricao": "Semana passada, só consulta",
       "roteiro": "cardapio-semana-passada",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13167)",
-      "sha": "82f57fef",
-      "capturado_em": "2026-12-24T01:17:14",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13138)",
+      "sha": "0793f8e7",
+      "capturado_em": "2026-12-24T02:15:10",
       "origem": "playwright"
     },
     {
@@ -34882,9 +34898,9 @@
       "tema": "claro",
       "descricao": "Semana passada, só consulta",
       "roteiro": "cardapio-semana-passada",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13167)",
-      "sha": "82f57fef",
-      "capturado_em": "2026-12-24T01:17:17",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13138)",
+      "sha": "0793f8e7",
+      "capturado_em": "2026-12-24T02:15:13",
       "origem": "playwright"
     },
     {
@@ -34903,9 +34919,9 @@
       "tema": "claro",
       "descricao": "Semana passada, só consulta",
       "roteiro": "cardapio-semana-passada",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13167)",
-      "sha": "82f57fef",
-      "capturado_em": "2026-12-24T01:17:11",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13138)",
+      "sha": "0793f8e7",
+      "capturado_em": "2026-12-24T02:15:07",
       "origem": "playwright"
     },
     {
@@ -34949,9 +34965,9 @@
       "tema": "claro",
       "descricao": "Semana sem cardápio",
       "roteiro": "cardapio-vazio",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13167)",
-      "sha": "82f57fef",
-      "capturado_em": "2026-12-24T01:13:32",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13138)",
+      "sha": "0793f8e7",
+      "capturado_em": "2026-12-24T02:10:11",
       "origem": "playwright"
     },
     {
@@ -34995,9 +35011,9 @@
       "tema": "claro",
       "descricao": "Semana sem cardápio",
       "roteiro": "cardapio-vazio",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13167)",
-      "sha": "82f57fef",
-      "capturado_em": "2026-12-24T01:13:38",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13138)",
+      "sha": "0793f8e7",
+      "capturado_em": "2026-12-24T02:10:17",
       "origem": "playwright"
     },
     {
@@ -35041,9 +35057,9 @@
       "tema": "claro",
       "descricao": "Semana sem cardápio",
       "roteiro": "cardapio-vazio",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13167)",
-      "sha": "82f57fef",
-      "capturado_em": "2026-12-24T01:13:41",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13138)",
+      "sha": "0793f8e7",
+      "capturado_em": "2026-12-24T02:10:20",
       "origem": "playwright"
     },
     {
@@ -35087,9 +35103,9 @@
       "tema": "claro",
       "descricao": "Semana sem cardápio",
       "roteiro": "cardapio-vazio",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13167)",
-      "sha": "82f57fef",
-      "capturado_em": "2026-12-24T01:13:35",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13138)",
+      "sha": "0793f8e7",
+      "capturado_em": "2026-12-24T02:10:14",
       "origem": "playwright"
     },
     {
@@ -38818,6 +38834,778 @@
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 15615)",
       "sha": "62e20d0f9",
       "capturado_em": "2026-12-24T15:25:46",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-compras-adicionar-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ListaDeCompras",
+      "estado": "adicionar",
+      "rfs": [
+        "RF-ALI-COMPRAS-004"
+      ],
+      "criterios": [
+        "RF-ALI-COMPRAS-004:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Escrever um item",
+      "roteiro": "compras-adicionar",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 17307)",
+      "sha": "efcdcaf87",
+      "capturado_em": "2026-12-24T16:35:17",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-compras-adicionar-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ListaDeCompras",
+      "estado": "adicionar",
+      "rfs": [
+        "RF-ALI-COMPRAS-004"
+      ],
+      "criterios": [
+        "RF-ALI-COMPRAS-004:C01"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Escrever um item",
+      "roteiro": "compras-adicionar",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 17307)",
+      "sha": "efcdcaf87",
+      "capturado_em": "2026-12-24T16:35:24",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-compras-adicionar-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ListaDeCompras",
+      "estado": "adicionar",
+      "rfs": [
+        "RF-ALI-COMPRAS-004"
+      ],
+      "criterios": [
+        "RF-ALI-COMPRAS-004:C01"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Escrever um item",
+      "roteiro": "compras-adicionar",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 17307)",
+      "sha": "efcdcaf87",
+      "capturado_em": "2026-12-24T16:35:28",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-compras-adicionar-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ListaDeCompras",
+      "estado": "adicionar",
+      "rfs": [
+        "RF-ALI-COMPRAS-004"
+      ],
+      "criterios": [
+        "RF-ALI-COMPRAS-004:C01"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Escrever um item",
+      "roteiro": "compras-adicionar",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 17307)",
+      "sha": "efcdcaf87",
+      "capturado_em": "2026-12-24T16:35:21",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-compras-comprados-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ListaDeCompras",
+      "estado": "comprados",
+      "rfs": [
+        "RF-ALI-COMPRAS-005",
+        "RF-ALI-COMPRAS-007"
+      ],
+      "criterios": [
+        "RF-ALI-COMPRAS-005:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Comprados abertos",
+      "roteiro": "compras-comprados",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 17307)",
+      "sha": "efcdcaf87",
+      "capturado_em": "2026-12-24T16:36:01",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-compras-comprados-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ListaDeCompras",
+      "estado": "comprados",
+      "rfs": [
+        "RF-ALI-COMPRAS-005",
+        "RF-ALI-COMPRAS-007"
+      ],
+      "criterios": [
+        "RF-ALI-COMPRAS-005:C02"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Comprados abertos",
+      "roteiro": "compras-comprados",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 17307)",
+      "sha": "efcdcaf87",
+      "capturado_em": "2026-12-24T16:36:08",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-compras-comprados-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ListaDeCompras",
+      "estado": "comprados",
+      "rfs": [
+        "RF-ALI-COMPRAS-005",
+        "RF-ALI-COMPRAS-007"
+      ],
+      "criterios": [
+        "RF-ALI-COMPRAS-005:C02"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Comprados abertos",
+      "roteiro": "compras-comprados",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 17307)",
+      "sha": "efcdcaf87",
+      "capturado_em": "2026-12-24T16:36:11",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-compras-comprados-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ListaDeCompras",
+      "estado": "comprados",
+      "rfs": [
+        "RF-ALI-COMPRAS-005",
+        "RF-ALI-COMPRAS-007"
+      ],
+      "criterios": [
+        "RF-ALI-COMPRAS-005:C02"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Comprados abertos",
+      "roteiro": "compras-comprados",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 17307)",
+      "sha": "efcdcaf87",
+      "capturado_em": "2026-12-24T16:36:05",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-compras-editar-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ListaDeCompras",
+      "estado": "editar",
+      "rfs": [
+        "RF-ALI-COMPRAS-004"
+      ],
+      "criterios": [
+        "RF-ALI-COMPRAS-004:C03"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Editar ou remover um item",
+      "roteiro": "compras-editar",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 17307)",
+      "sha": "efcdcaf87",
+      "capturado_em": "2026-12-24T16:35:31",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-compras-editar-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ListaDeCompras",
+      "estado": "editar",
+      "rfs": [
+        "RF-ALI-COMPRAS-004"
+      ],
+      "criterios": [
+        "RF-ALI-COMPRAS-004:C03"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Editar ou remover um item",
+      "roteiro": "compras-editar",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 17307)",
+      "sha": "efcdcaf87",
+      "capturado_em": "2026-12-24T16:35:38",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-compras-editar-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ListaDeCompras",
+      "estado": "editar",
+      "rfs": [
+        "RF-ALI-COMPRAS-004"
+      ],
+      "criterios": [
+        "RF-ALI-COMPRAS-004:C03"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Editar ou remover um item",
+      "roteiro": "compras-editar",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 17307)",
+      "sha": "efcdcaf87",
+      "capturado_em": "2026-12-24T16:35:42",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-compras-editar-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ListaDeCompras",
+      "estado": "editar",
+      "rfs": [
+        "RF-ALI-COMPRAS-004"
+      ],
+      "criterios": [
+        "RF-ALI-COMPRAS-004:C03"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Editar ou remover um item",
+      "roteiro": "compras-editar",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 17307)",
+      "sha": "efcdcaf87",
+      "capturado_em": "2026-12-24T16:35:35",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-compras-limpo-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ListaDeCompras",
+      "estado": "limpo",
+      "rfs": [
+        "RF-ALI-COMPRAS-007"
+      ],
+      "criterios": [
+        "RF-ALI-COMPRAS-007:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Comprados apagados, com Desfazer",
+      "roteiro": "compras-limpo",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 17307)",
+      "sha": "efcdcaf87",
+      "capturado_em": "2026-12-24T16:36:15",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-compras-limpo-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ListaDeCompras",
+      "estado": "limpo",
+      "rfs": [
+        "RF-ALI-COMPRAS-007"
+      ],
+      "criterios": [
+        "RF-ALI-COMPRAS-007:C01"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Comprados apagados, com Desfazer",
+      "roteiro": "compras-limpo",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 17307)",
+      "sha": "efcdcaf87",
+      "capturado_em": "2026-12-24T16:36:23",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-compras-limpo-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ListaDeCompras",
+      "estado": "limpo",
+      "rfs": [
+        "RF-ALI-COMPRAS-007"
+      ],
+      "criterios": [
+        "RF-ALI-COMPRAS-007:C01"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Comprados apagados, com Desfazer",
+      "roteiro": "compras-limpo",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 17307)",
+      "sha": "efcdcaf87",
+      "capturado_em": "2026-12-24T16:36:27",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-compras-limpo-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ListaDeCompras",
+      "estado": "limpo",
+      "rfs": [
+        "RF-ALI-COMPRAS-007"
+      ],
+      "criterios": [
+        "RF-ALI-COMPRAS-007:C01"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Comprados apagados, com Desfazer",
+      "roteiro": "compras-limpo",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 17307)",
+      "sha": "efcdcaf87",
+      "capturado_em": "2026-12-24T16:36:19",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-compras-lista-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ListaDeCompras",
+      "estado": "lista",
+      "rfs": [
+        "RF-ALI-COMPRAS-001",
+        "RF-ALI-COMPRAS-002",
+        "RF-ALI-COMPRAS-003",
+        "RF-ALI-COMPRAS-005"
+      ],
+      "criterios": [
+        "RF-ALI-COMPRAS-002:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "O que falta comprar",
+      "roteiro": "compras-lista",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 17307)",
+      "sha": "efcdcaf87",
+      "capturado_em": "2026-12-24T16:35:05",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-compras-lista-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ListaDeCompras",
+      "estado": "lista",
+      "rfs": [
+        "RF-ALI-COMPRAS-001",
+        "RF-ALI-COMPRAS-002",
+        "RF-ALI-COMPRAS-003",
+        "RF-ALI-COMPRAS-005"
+      ],
+      "criterios": [
+        "RF-ALI-COMPRAS-002:C01"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "O que falta comprar",
+      "roteiro": "compras-lista",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 17307)",
+      "sha": "efcdcaf87",
+      "capturado_em": "2026-12-24T16:35:11",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-compras-lista-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ListaDeCompras",
+      "estado": "lista",
+      "rfs": [
+        "RF-ALI-COMPRAS-001",
+        "RF-ALI-COMPRAS-002",
+        "RF-ALI-COMPRAS-003",
+        "RF-ALI-COMPRAS-005"
+      ],
+      "criterios": [
+        "RF-ALI-COMPRAS-002:C01"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "O que falta comprar",
+      "roteiro": "compras-lista",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 17307)",
+      "sha": "efcdcaf87",
+      "capturado_em": "2026-12-24T16:35:14",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-compras-lista-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ListaDeCompras",
+      "estado": "lista",
+      "rfs": [
+        "RF-ALI-COMPRAS-001",
+        "RF-ALI-COMPRAS-002",
+        "RF-ALI-COMPRAS-003",
+        "RF-ALI-COMPRAS-005"
+      ],
+      "criterios": [
+        "RF-ALI-COMPRAS-002:C01"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "O que falta comprar",
+      "roteiro": "compras-lista",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 17307)",
+      "sha": "efcdcaf87",
+      "capturado_em": "2026-12-24T16:35:08",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-compras-mover-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ListaDeCompras",
+      "estado": "mover",
+      "rfs": [
+        "RF-ALI-COMPRAS-006"
+      ],
+      "criterios": [
+        "RF-ALI-COMPRAS-006:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Mover sem arrastar",
+      "roteiro": "compras-mover",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 17307)",
+      "sha": "efcdcaf87",
+      "capturado_em": "2026-12-24T16:36:30",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-compras-mover-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ListaDeCompras",
+      "estado": "mover",
+      "rfs": [
+        "RF-ALI-COMPRAS-006"
+      ],
+      "criterios": [
+        "RF-ALI-COMPRAS-006:C02"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Mover sem arrastar",
+      "roteiro": "compras-mover",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 17307)",
+      "sha": "efcdcaf87",
+      "capturado_em": "2026-12-24T16:36:36",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-compras-mover-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ListaDeCompras",
+      "estado": "mover",
+      "rfs": [
+        "RF-ALI-COMPRAS-006"
+      ],
+      "criterios": [
+        "RF-ALI-COMPRAS-006:C02"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Mover sem arrastar",
+      "roteiro": "compras-mover",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 17307)",
+      "sha": "efcdcaf87",
+      "capturado_em": "2026-12-24T16:36:40",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-compras-mover-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ListaDeCompras",
+      "estado": "mover",
+      "rfs": [
+        "RF-ALI-COMPRAS-006"
+      ],
+      "criterios": [
+        "RF-ALI-COMPRAS-006:C02"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Mover sem arrastar",
+      "roteiro": "compras-mover",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 17307)",
+      "sha": "efcdcaf87",
+      "capturado_em": "2026-12-24T16:36:33",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-compras-removido-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ListaDeCompras",
+      "estado": "removido",
+      "rfs": [
+        "RF-ALI-COMPRAS-004"
+      ],
+      "criterios": [
+        "RF-ALI-COMPRAS-004:C05"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Item removido, com Desfazer",
+      "roteiro": "compras-removido",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 17307)",
+      "sha": "efcdcaf87",
+      "capturado_em": "2026-12-24T16:35:46",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-compras-removido-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ListaDeCompras",
+      "estado": "removido",
+      "rfs": [
+        "RF-ALI-COMPRAS-004"
+      ],
+      "criterios": [
+        "RF-ALI-COMPRAS-004:C05"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Item removido, com Desfazer",
+      "roteiro": "compras-removido",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 17307)",
+      "sha": "efcdcaf87",
+      "capturado_em": "2026-12-24T16:35:54",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-compras-removido-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ListaDeCompras",
+      "estado": "removido",
+      "rfs": [
+        "RF-ALI-COMPRAS-004"
+      ],
+      "criterios": [
+        "RF-ALI-COMPRAS-004:C05"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Item removido, com Desfazer",
+      "roteiro": "compras-removido",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 17307)",
+      "sha": "efcdcaf87",
+      "capturado_em": "2026-12-24T16:35:58",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-compras-removido-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ListaDeCompras",
+      "estado": "removido",
+      "rfs": [
+        "RF-ALI-COMPRAS-004"
+      ],
+      "criterios": [
+        "RF-ALI-COMPRAS-004:C05"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Item removido, com Desfazer",
+      "roteiro": "compras-removido",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 17307)",
+      "sha": "efcdcaf87",
+      "capturado_em": "2026-12-24T16:35:50",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-compras-sem-conexao-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ListaDeCompras",
+      "estado": "semConexao",
+      "rfs": [
+        "RF-ALI-COMPRAS-001"
+      ],
+      "criterios": [
+        "RF-ALI-COMPRAS-001:C05"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Sem conexão, só leitura",
+      "roteiro": "compras-sem-conexao",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 17307)",
+      "sha": "efcdcaf87",
+      "capturado_em": "2026-12-24T16:36:57",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-compras-sem-conexao-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ListaDeCompras",
+      "estado": "semConexao",
+      "rfs": [
+        "RF-ALI-COMPRAS-001"
+      ],
+      "criterios": [
+        "RF-ALI-COMPRAS-001:C05"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Sem conexão, só leitura",
+      "roteiro": "compras-sem-conexao",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 17307)",
+      "sha": "efcdcaf87",
+      "capturado_em": "2026-12-24T16:37:05",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-compras-sem-conexao-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ListaDeCompras",
+      "estado": "semConexao",
+      "rfs": [
+        "RF-ALI-COMPRAS-001"
+      ],
+      "criterios": [
+        "RF-ALI-COMPRAS-001:C05"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Sem conexão, só leitura",
+      "roteiro": "compras-sem-conexao",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 17307)",
+      "sha": "efcdcaf87",
+      "capturado_em": "2026-12-24T16:37:10",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-compras-sem-conexao-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ListaDeCompras",
+      "estado": "semConexao",
+      "rfs": [
+        "RF-ALI-COMPRAS-001"
+      ],
+      "criterios": [
+        "RF-ALI-COMPRAS-001:C05"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Sem conexão, só leitura",
+      "roteiro": "compras-sem-conexao",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 17307)",
+      "sha": "efcdcaf87",
+      "capturado_em": "2026-12-24T16:37:01",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-compras-vazia-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ListaDeCompras",
+      "estado": "vazia",
+      "rfs": [
+        "RF-ALI-COMPRAS-001"
+      ],
+      "criterios": [
+        "RF-ALI-COMPRAS-001:C03"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Nada para comprar",
+      "roteiro": "compras-vazia",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 17307)",
+      "sha": "efcdcaf87",
+      "capturado_em": "2026-12-24T16:36:42",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-compras-vazia-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ListaDeCompras",
+      "estado": "vazia",
+      "rfs": [
+        "RF-ALI-COMPRAS-001"
+      ],
+      "criterios": [
+        "RF-ALI-COMPRAS-001:C03"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Nada para comprar",
+      "roteiro": "compras-vazia",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 17307)",
+      "sha": "efcdcaf87",
+      "capturado_em": "2026-12-24T16:36:50",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-compras-vazia-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ListaDeCompras",
+      "estado": "vazia",
+      "rfs": [
+        "RF-ALI-COMPRAS-001"
+      ],
+      "criterios": [
+        "RF-ALI-COMPRAS-001:C03"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Nada para comprar",
+      "roteiro": "compras-vazia",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 17307)",
+      "sha": "efcdcaf87",
+      "capturado_em": "2026-12-24T16:36:53",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-compras-vazia-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ListaDeCompras",
+      "estado": "vazia",
+      "rfs": [
+        "RF-ALI-COMPRAS-001"
+      ],
+      "criterios": [
+        "RF-ALI-COMPRAS-001:C03"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Nada para comprar",
+      "roteiro": "compras-vazia",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 17307)",
+      "sha": "efcdcaf87",
+      "capturado_em": "2026-12-24T16:36:45",
       "origem": "playwright"
     },
     {

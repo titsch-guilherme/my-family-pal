@@ -157,7 +157,7 @@
     "TEXTO:common.cancel": "79493de11dd68b32",
     "TEXTO:common.close": "8a9606ddd30d406b",
     "TEXTO:common.continue": "3e9859e4da7c21ba",
-    "TEXTO:common.delete": "660b999b001381ab",
+    "TEXTO:common.delete": "f242364e2c1098e8",
     "TEXTO:common.done": "9b40e733608d7048",
     "TEXTO:common.edit": "55ea5829d418d58c",
     "TEXTO:common.gotIt": "268ad4bab79e127d",
@@ -629,7 +629,6 @@
     "TEXTO:menu.rangeSameMonth": "fffa7fca7c61f39a",
     "TEXTO:menu.rangeTwoMonths": "59ddef7af8727499",
     "TEXTO:ops.when": "cc1bf30d184c4c53",
-    "TEXTO:workouts.swap": "8fcd5b457ffe87cc",
     "TEXTO:rewards.acceptedToastOne": "a39bfed47e102947",
     "TEXTO:rewards.answered": "dbd94b7cd6c14e7a",
     "TEXTO:rewards.askBodyOne": "2cdc34cc5262c6d2",
@@ -667,7 +666,8 @@
     "TEXTO:taskForm.weekdayRequired": "24001b0c190af823",
     "TEXTO:tasks.deleteAllBodyOne": "52ef22f19ef1fc7b",
     "TEXTO:tasks.deleteAllBodyPlain": "fb474654c64474f2",
-    "TEXTO:tasks.onlyThis": "f8448779e45ce9ea"
+    "TEXTO:tasks.onlyThis": "f8448779e45ce9ea",
+    "TEXTO:workouts.swap": "8fcd5b457ffe87cc"
   },
   "mudancas": [
     {
@@ -1092,6 +1092,429 @@
       "sha": "2e8708eb1",
       "de": "",
       "para": "f8448779e45ce9ea"
+    },
+    {
+      "item": "TEXTO:common.delete",
+      "classe": "mecanica",
+      "ref": "DIV-504",
+      "em": "2026-12-24T14:12:11",
+      "sha": "a0346cd1",
+      "de": "660b999b001381ab",
+      "para": "f242364e2c1098e8"
+    },
+    {
+      "item": "TEXTO:agendas.whose",
+      "classe": "mecanica",
+      "ref": "DIV-1248",
+      "em": "2026-12-24T14:13:53",
+      "sha": "426dc39c",
+      "de": "7da8dd39fc1e0f1a",
+      "para": "14e391f1a8a33148"
+    },
+    {
+      "item": "TEXTO:foods.loadMore",
+      "classe": "mecanica",
+      "ref": "DIV-1242",
+      "em": "2026-12-24T14:13:55",
+      "sha": "426dc39c",
+      "de": "",
+      "para": "c0f9957646d59935"
+    },
+    {
+      "item": "TEXTO:goals.unit",
+      "classe": "mecanica",
+      "ref": "DIV-1242",
+      "em": "2026-12-24T14:13:57",
+      "sha": "426dc39c",
+      "de": "",
+      "para": "76f89c68d7ca8d5f"
+    },
+    {
+      "item": "TEXTO:menu.dayGroup",
+      "classe": "mecanica",
+      "ref": "DIV-1242",
+      "em": "2026-12-24T14:13:58",
+      "sha": "426dc39c",
+      "de": "",
+      "para": "6b8e6d83a8969c60"
+    },
+    {
+      "item": "TEXTO:menu.rangeSameMonth",
+      "classe": "mecanica",
+      "ref": "DIV-1242",
+      "em": "2026-12-24T14:14:00",
+      "sha": "426dc39c",
+      "de": "",
+      "para": "fffa7fca7c61f39a"
+    },
+    {
+      "item": "TEXTO:menu.rangeTwoMonths",
+      "classe": "mecanica",
+      "ref": "DIV-1242",
+      "em": "2026-12-24T14:14:02",
+      "sha": "426dc39c",
+      "de": "",
+      "para": "59ddef7af8727499"
+    },
+    {
+      "item": "TEXTO:ops.when",
+      "classe": "mecanica",
+      "ref": "DIV-1242",
+      "em": "2026-12-24T14:14:03",
+      "sha": "426dc39c",
+      "de": "",
+      "para": "cc1bf30d184c4c53"
+    },
+    {
+      "item": "TEXTO:rewards.acceptedToastOne",
+      "classe": "mecanica",
+      "ref": "DIV-1248",
+      "em": "2026-12-24T14:14:04",
+      "sha": "426dc39c",
+      "de": "",
+      "para": "a39bfed47e102947"
+    },
+    {
+      "item": "TEXTO:rewards.answered",
+      "classe": "mecanica",
+      "ref": "DIV-1248",
+      "em": "2026-12-24T14:14:06",
+      "sha": "426dc39c",
+      "de": "",
+      "para": "dbd94b7cd6c14e7a"
+    },
+    {
+      "item": "TEXTO:rewards.askBodyOne",
+      "classe": "mecanica",
+      "ref": "DIV-1248",
+      "em": "2026-12-24T14:14:07",
+      "sha": "426dc39c",
+      "de": "",
+      "para": "2cdc34cc5262c6d2"
+    },
+    {
+      "item": "TEXTO:rewards.costChanged",
+      "classe": "mecanica",
+      "ref": "DIV-1248",
+      "em": "2026-12-24T14:14:08",
+      "sha": "426dc39c",
+      "de": "",
+      "para": "7bec001d664cd3c7"
+    },
+    {
+      "item": "TEXTO:rewards.declinedToastOne",
+      "classe": "mecanica",
+      "ref": "DIV-1248",
+      "em": "2026-12-24T14:14:10",
+      "sha": "426dc39c",
+      "de": "",
+      "para": "b81f124002a63ae4"
+    },
+    {
+      "item": "TEXTO:rewards.full",
+      "classe": "mecanica",
+      "ref": "DIV-1248",
+      "em": "2026-12-24T14:14:12",
+      "sha": "426dc39c",
+      "de": "",
+      "para": "3e4e8e447a6191b9"
+    },
+    {
+      "item": "TEXTO:rewards.gone",
+      "classe": "mecanica",
+      "ref": "DIV-1248",
+      "em": "2026-12-24T14:14:13",
+      "sha": "426dc39c",
+      "de": "",
+      "para": "9df2682798e2c5d2"
+    },
+    {
+      "item": "TEXTO:rewards.notEnoughBodyOne",
+      "classe": "mecanica",
+      "ref": "DIV-1248",
+      "em": "2026-12-24T14:14:14",
+      "sha": "426dc39c",
+      "de": "",
+      "para": "e303d6975e5808a3"
+    },
+    {
+      "item": "TEXTO:rewards.redeemBodyOne",
+      "classe": "mecanica",
+      "ref": "DIV-1248",
+      "em": "2026-12-24T14:14:16",
+      "sha": "426dc39c",
+      "de": "",
+      "para": "a5f4ad154b7546f1"
+    },
+    {
+      "item": "TEXTO:rewards.redeemedToastOne",
+      "classe": "mecanica",
+      "ref": "DIV-1248",
+      "em": "2026-12-24T14:14:17",
+      "sha": "426dc39c",
+      "de": "",
+      "para": "428abd62e76c34bd"
+    },
+    {
+      "item": "TEXTO:rewards.requestedOn",
+      "classe": "mecanica",
+      "ref": "DIV-1248",
+      "em": "2026-12-24T14:14:19",
+      "sha": "426dc39c",
+      "de": "",
+      "para": "6b15bae2a28fb4b6"
+    },
+    {
+      "item": "TEXTO:rewards.yourDeclinedOne",
+      "classe": "mecanica",
+      "ref": "DIV-1248",
+      "em": "2026-12-24T14:14:20",
+      "sha": "426dc39c",
+      "de": "",
+      "para": "a970d19077592853"
+    },
+    {
+      "item": "TEXTO:stars.gaveToastOne",
+      "classe": "mecanica",
+      "ref": "DIV-1248",
+      "em": "2026-12-24T14:14:22",
+      "sha": "426dc39c",
+      "de": "",
+      "para": "5c51b6206a3d7101"
+    },
+    {
+      "item": "TEXTO:stars.reservedInRequestOne",
+      "classe": "mecanica",
+      "ref": "DIV-1248",
+      "em": "2026-12-24T14:14:23",
+      "sha": "426dc39c",
+      "de": "",
+      "para": "377c7a1c42a31ccd"
+    },
+    {
+      "item": "TEXTO:stars.reservedInYoursOne",
+      "classe": "mecanica",
+      "ref": "DIV-1248",
+      "em": "2026-12-24T14:14:25",
+      "sha": "426dc39c",
+      "de": "",
+      "para": "5eb8c74510c94661"
+    },
+    {
+      "item": "TEXTO:stars.reservedOne",
+      "classe": "mecanica",
+      "ref": "DIV-1248",
+      "em": "2026-12-24T14:14:27",
+      "sha": "426dc39c",
+      "de": "",
+      "para": "a625a515e95e90aa"
+    },
+    {
+      "item": "TEXTO:stars.starsOfOne",
+      "classe": "mecanica",
+      "ref": "DIV-1248",
+      "em": "2026-12-24T14:14:28",
+      "sha": "426dc39c",
+      "de": "",
+      "para": "04c859b941b5b01f"
+    },
+    {
+      "item": "TEXTO:stars.tookToastOne",
+      "classe": "mecanica",
+      "ref": "DIV-1248",
+      "em": "2026-12-24T14:14:29",
+      "sha": "426dc39c",
+      "de": "",
+      "para": "76302b1f46130acf"
+    },
+    {
+      "item": "TEXTO:stars.yourStarsOne",
+      "classe": "mecanica",
+      "ref": "DIV-1248",
+      "em": "2026-12-24T14:14:31",
+      "sha": "426dc39c",
+      "de": "",
+      "para": "d5809c50fe84ec0b"
+    },
+    {
+      "item": "TEXTO:taskBox.everyNYears",
+      "classe": "mecanica",
+      "ref": "DIV-1248",
+      "em": "2026-12-24T14:14:32",
+      "sha": "426dc39c",
+      "de": "",
+      "para": "416b7c7c9b61ad32"
+    },
+    {
+      "item": "TEXTO:taskBox.everyYear",
+      "classe": "mecanica",
+      "ref": "DIV-1248",
+      "em": "2026-12-24T14:14:34",
+      "sha": "426dc39c",
+      "de": "",
+      "para": "b522f9b2fcea558c"
+    },
+    {
+      "item": "TEXTO:taskBox.full",
+      "classe": "mecanica",
+      "ref": "DIV-1248",
+      "em": "2026-12-24T14:14:35",
+      "sha": "426dc39c",
+      "de": "",
+      "para": "9be2b1b739875b41"
+    },
+    {
+      "item": "TEXTO:taskForm.dateOutsideCycle",
+      "classe": "mecanica",
+      "ref": "DIV-1248",
+      "em": "2026-12-24T14:14:37",
+      "sha": "426dc39c",
+      "de": "",
+      "para": "549f66c1ace7c1a8"
+    },
+    {
+      "item": "TEXTO:taskForm.forEveryone",
+      "classe": "mecanica",
+      "ref": "DIV-1248",
+      "em": "2026-12-24T14:14:39",
+      "sha": "426dc39c",
+      "de": "",
+      "para": "3d96a115bec74818"
+    },
+    {
+      "item": "TEXTO:taskForm.forWhomOther",
+      "classe": "mecanica",
+      "ref": "DIV-1248",
+      "em": "2026-12-24T14:14:40",
+      "sha": "426dc39c",
+      "de": "",
+      "para": "fd3f7ae37e3ad07c"
+    },
+    {
+      "item": "TEXTO:taskForm.goneBodyPlain",
+      "classe": "mecanica",
+      "ref": "DIV-1245",
+      "em": "2026-12-24T14:14:42",
+      "sha": "426dc39c",
+      "de": "",
+      "para": "121568328f94e895"
+    },
+    {
+      "item": "TEXTO:taskForm.iconCoffee",
+      "classe": "mecanica",
+      "ref": "DIV-1248",
+      "em": "2026-12-24T14:14:43",
+      "sha": "426dc39c",
+      "de": "",
+      "para": "fe21409189ec6e8c"
+    },
+    {
+      "item": "TEXTO:taskForm.iconDefault",
+      "classe": "mecanica",
+      "ref": "DIV-1248",
+      "em": "2026-12-24T14:14:44",
+      "sha": "426dc39c",
+      "de": "",
+      "para": "8b1b23004547754c"
+    },
+    {
+      "item": "TEXTO:taskForm.iconGym",
+      "classe": "mecanica",
+      "ref": "DIV-1248",
+      "em": "2026-12-24T14:14:46",
+      "sha": "426dc39c",
+      "de": "",
+      "para": "32a16491c7e9979b"
+    },
+    {
+      "item": "TEXTO:taskForm.iconHealth",
+      "classe": "mecanica",
+      "ref": "DIV-1248",
+      "em": "2026-12-24T14:14:48",
+      "sha": "426dc39c",
+      "de": "",
+      "para": "0c849cdd2604ec20"
+    },
+    {
+      "item": "TEXTO:taskForm.iconMoon",
+      "classe": "mecanica",
+      "ref": "DIV-1248",
+      "em": "2026-12-24T14:14:49",
+      "sha": "426dc39c",
+      "de": "",
+      "para": "c8f721dbc6284652"
+    },
+    {
+      "item": "TEXTO:taskForm.iconSpeech",
+      "classe": "mecanica",
+      "ref": "DIV-1248",
+      "em": "2026-12-24T14:14:50",
+      "sha": "426dc39c",
+      "de": "",
+      "para": "306695bf44e76cd5"
+    },
+    {
+      "item": "TEXTO:taskForm.onlyFor",
+      "classe": "mecanica",
+      "ref": "DIV-1248",
+      "em": "2026-12-24T14:14:52",
+      "sha": "426dc39c",
+      "de": "",
+      "para": "56d454bea9a88ae8"
+    },
+    {
+      "item": "TEXTO:taskForm.tooManyTasks",
+      "classe": "mecanica",
+      "ref": "DIV-1248",
+      "em": "2026-12-24T14:14:53",
+      "sha": "426dc39c",
+      "de": "",
+      "para": "e24a6d4c2d3fde3b"
+    },
+    {
+      "item": "TEXTO:taskForm.weekdayRequired",
+      "classe": "mecanica",
+      "ref": "DIV-1248",
+      "em": "2026-12-24T14:14:55",
+      "sha": "426dc39c",
+      "de": "",
+      "para": "24001b0c190af823"
+    },
+    {
+      "item": "TEXTO:tasks.deleteAllBodyOne",
+      "classe": "mecanica",
+      "ref": "DIV-1248",
+      "em": "2026-12-24T14:14:56",
+      "sha": "426dc39c",
+      "de": "",
+      "para": "52ef22f19ef1fc7b"
+    },
+    {
+      "item": "TEXTO:tasks.deleteAllBodyPlain",
+      "classe": "mecanica",
+      "ref": "DIV-1245",
+      "em": "2026-12-24T14:14:57",
+      "sha": "426dc39c",
+      "de": "",
+      "para": "fb474654c64474f2"
+    },
+    {
+      "item": "TEXTO:tasks.onlyThis",
+      "classe": "mecanica",
+      "ref": "DIV-1248",
+      "em": "2026-12-24T14:14:59",
+      "sha": "426dc39c",
+      "de": "",
+      "para": "f8448779e45ce9ea"
+    },
+    {
+      "item": "TEXTO:workouts.swap",
+      "classe": "mecanica",
+      "ref": "DIV-1242",
+      "em": "2026-12-24T14:15:00",
+      "sha": "426dc39c",
+      "de": "",
+      "para": "8fcd5b457ffe87cc"
     }
   ]
 }

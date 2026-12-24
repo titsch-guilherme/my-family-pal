@@ -87,6 +87,11 @@
         "targets"
       ]
     },
+    "GetShoppingList": {
+      "kinds": [
+        "shopping"
+      ]
+    },
     "GetHomeNutritionSummary": {
       "kinds": [
         "entry",

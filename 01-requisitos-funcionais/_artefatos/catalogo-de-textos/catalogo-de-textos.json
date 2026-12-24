@@ -356,6 +356,16 @@
         "alimentacao/Cardapio"
       ]
     },
+    "shopping": {
+      "descricao": "Lista de compras da família: itens a comprar, comprados, adicionar, editar, mover e limpar. Só no web por enquanto: Android e iPhone entram no PR de cada plataforma.",
+      "capacidades": [
+        "CAP-ALI-COMPRAS"
+      ],
+      "telas": [
+        "alimentacao/ListaDeCompras",
+        "alimentacao/Cardapio"
+      ]
+    },
     "workouts": {
       "descricao": "Treinos: lista, plano (por estrutura ou por dia da semana), detalhe do dia, editor de séries, troca, superset e cópia.",
       "capacidades": [
@@ -5818,7 +5828,8 @@
         "web:recipes",
         "android:menu",
         "ios:menu",
-        "web:menu"
+        "web:menu",
+        "web:assistant"
       ]
     },
     "nutrition.you": {
@@ -6603,7 +6614,8 @@
         "web:foods",
         "android:recipes",
         "ios:recipes",
-        "web:recipes"
+        "web:recipes",
+        "web:assistant"
       ]
     },
     "foods.emptyFamilyTitle": {
@@ -6666,7 +6678,8 @@
       "destinos": [
         "android:foods",
         "ios:foods",
-        "web:foods"
+        "web:foods",
+        "web:assistant"
       ]
     },
     "foods.alreadyInFamily": {
@@ -6718,7 +6731,8 @@
       "destinos": [
         "android:foods",
         "ios:foods",
-        "web:foods"
+        "web:foods",
+        "web:assistant"
       ]
     },
     "foods.measures": {
@@ -6860,7 +6874,8 @@
       "destinos": [
         "android:foods",
         "ios:foods",
-        "web:foods"
+        "web:foods",
+        "web:assistant"
       ]
     },
     "foods.allergensHint": {
@@ -7145,7 +7160,8 @@
       "destinos": [
         "android:foods",
         "ios:foods",
-        "web:foods"
+        "web:foods",
+        "web:assistant"
       ]
     },
     "diary.previousDay": {
@@ -7361,7 +7377,8 @@
       "destinos": [
         "android:foods",
         "ios:foods",
-        "web:foods"
+        "web:foods",
+        "web:assistant"
       ]
     },
     "diary.loggedByAt": {
@@ -7602,7 +7619,8 @@
       "destinos": [
         "android:foods",
         "ios:foods",
-        "web:foods"
+        "web:foods",
+        "web:assistant"
       ]
     },
     "targets.title": {
@@ -7620,7 +7638,8 @@
       "destinos": [
         "android:foods",
         "ios:foods",
-        "web:foods"
+        "web:foods",
+        "web:assistant"
       ]
     },
     "targets.daily": {
@@ -7707,7 +7726,8 @@
       "destinos": [
         "android:foods",
         "ios:foods",
-        "web:foods"
+        "web:foods",
+        "web:assistant"
       ]
     },
     "targets.emptyTitle": {
@@ -7752,7 +7772,8 @@
       "destinos": [
         "android:foods",
         "ios:foods",
-        "web:foods"
+        "web:foods",
+        "web:assistant"
       ]
     },
     "targets.modeGrams": {
@@ -8106,7 +8127,8 @@
       "destinos": [
         "android:foods",
         "ios:foods",
-        "web:foods"
+        "web:foods",
+        "web:assistant"
       ]
     },
     "targets.removeBody": {
@@ -8366,7 +8388,8 @@
       "destinos": [
         "android:recipes",
         "ios:recipes",
-        "web:recipes"
+        "web:recipes",
+        "web:assistant"
       ]
     },
     "recipes.markFavorite": {
@@ -8465,7 +8488,8 @@
       "destinos": [
         "android:recipes",
         "ios:recipes",
-        "web:recipes"
+        "web:recipes",
+        "web:assistant"
       ]
     },
     "recipes.deleteBody": {
@@ -8657,7 +8681,8 @@
       "destinos": [
         "android:menu",
         "ios:menu",
-        "web:menu"
+        "web:menu",
+        "web:assistant"
       ]
     },
     "menu.repeatWeek": {
@@ -8666,7 +8691,8 @@
       "destinos": [
         "android:menu",
         "ios:menu",
-        "web:menu"
+        "web:menu",
+        "web:assistant"
       ]
     },
     "menu.generateBody": {
@@ -8801,7 +8827,8 @@
       "destinos": [
         "android:menu",
         "ios:menu",
-        "web:menu"
+        "web:menu",
+        "web:assistant"
       ]
     },
     "menu.proteinNotMetTitle": {
@@ -8855,7 +8882,8 @@
       "destinos": [
         "android:menu",
         "ios:menu",
-        "web:menu"
+        "web:menu",
+        "web:assistant"
       ]
     },
     "menu.approveBody": {
@@ -8885,7 +8913,8 @@
       "destinos": [
         "android:menu",
         "ios:menu",
-        "web:menu"
+        "web:menu",
+        "web:assistant"
       ]
     },
     "menu.servings": {
@@ -8921,7 +8950,8 @@
       "destinos": [
         "android:menu",
         "ios:menu",
-        "web:menu"
+        "web:menu",
+        "web:assistant"
       ]
     },
     "menu.leaveEmpty": {
@@ -9284,7 +9314,8 @@
       "destinos": [
         "android:foods",
         "ios:foods",
-        "web:foods"
+        "web:foods",
+        "web:assistant"
       ],
       "nota": "Catálogo de alimentos (módulo 02), implementação do web-app (DEC-071)."
     },
@@ -9724,7 +9755,8 @@
       "destinos": [
         "android:foods",
         "ios:foods",
-        "web:foods"
+        "web:foods",
+        "web:assistant"
       ],
       "nota": "Diário alimentar (módulo 02), implementação do web-app (DEC-102)."
     },
@@ -14296,7 +14328,8 @@
       "destinos": [
         "android:menu",
         "ios:menu",
-        "web:menu"
+        "web:menu",
+        "web:assistant"
       ],
       "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
     },
@@ -14316,7 +14349,8 @@
       "destinos": [
         "android:menu",
         "ios:menu",
-        "web:menu"
+        "web:menu",
+        "web:assistant"
       ],
       "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
     },
@@ -14882,6 +14916,196 @@
       ],
       "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
     },
+    "shopping.title": {
+      "en-US": "Shopping list",
+      "pt-BR": "Lista de compras",
+      "destinos": [
+        "web:menu"
+      ]
+    },
+    "shopping.viewList": {
+      "en-US": "View list",
+      "pt-BR": "Ver lista",
+      "destinos": [
+        "web:menu"
+      ]
+    },
+    "shopping.viewMenu": {
+      "en-US": "View menu",
+      "pt-BR": "Ver cardápio",
+      "destinos": [
+        "web:menu"
+      ]
+    },
+    "shopping.toBuy": {
+      "en-US": "To buy",
+      "pt-BR": "A comprar",
+      "destinos": [
+        "web:menu"
+      ]
+    },
+    "shopping.checked": {
+      "en-US": "Bought",
+      "pt-BR": "Comprados",
+      "destinos": [
+        "web:menu"
+      ]
+    },
+    "shopping.checkedOne": {
+      "en-US": "1 bought",
+      "pt-BR": "1 comprado",
+      "destinos": [
+        "web:menu"
+      ]
+    },
+    "shopping.checkedMany": {
+      "en-US": "{count} bought",
+      "pt-BR": "{count} comprados",
+      "parametros": [
+        "count"
+      ],
+      "destinos": [
+        "web:menu"
+      ]
+    },
+    "shopping.add": {
+      "en-US": "Add item",
+      "pt-BR": "Adicionar item",
+      "destinos": [
+        "web:menu"
+      ]
+    },
+    "shopping.newItem": {
+      "en-US": "New item",
+      "pt-BR": "Novo item",
+      "destinos": [
+        "web:menu"
+      ]
+    },
+    "shopping.newItemPlaceholder": {
+      "en-US": "Write an item",
+      "pt-BR": "Escreva um item",
+      "destinos": [
+        "web:menu"
+      ]
+    },
+    "shopping.item": {
+      "en-US": "Item",
+      "pt-BR": "Item",
+      "destinos": [
+        "web:menu"
+      ]
+    },
+    "shopping.remove": {
+      "en-US": "Remove",
+      "pt-BR": "Remover",
+      "destinos": [
+        "web:menu"
+      ]
+    },
+    "shopping.removed": {
+      "en-US": "{name} removed.",
+      "pt-BR": "{name} removido.",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "web:menu"
+      ]
+    },
+    "shopping.clear": {
+      "en-US": "Clear bought",
+      "pt-BR": "Limpar comprados",
+      "destinos": [
+        "web:menu"
+      ]
+    },
+    "shopping.clearedOne": {
+      "en-US": "1 bought item deleted.",
+      "pt-BR": "1 comprado apagado.",
+      "destinos": [
+        "web:menu"
+      ]
+    },
+    "shopping.clearedMany": {
+      "en-US": "{count} bought items deleted.",
+      "pt-BR": "{count} comprados apagados.",
+      "parametros": [
+        "count"
+      ],
+      "destinos": [
+        "web:menu"
+      ]
+    },
+    "shopping.move": {
+      "en-US": "Move {name}",
+      "pt-BR": "Mover {name}",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "web:menu"
+      ]
+    },
+    "shopping.moveUp": {
+      "en-US": "Move up",
+      "pt-BR": "Mover para cima",
+      "destinos": [
+        "web:menu"
+      ]
+    },
+    "shopping.moveDown": {
+      "en-US": "Move down",
+      "pt-BR": "Mover para baixo",
+      "destinos": [
+        "web:menu"
+      ]
+    },
+    "shopping.emptyTitle": {
+      "en-US": "Nothing to buy",
+      "pt-BR": "Nada para comprar",
+      "destinos": [
+        "web:menu"
+      ]
+    },
+    "shopping.emptyBody": {
+      "en-US": "Approve the week's menu and the ingredients show up here, or write an item.",
+      "pt-BR": "Aprove o cardápio da semana e os ingredientes aparecem aqui, ou escreva um item.",
+      "destinos": [
+        "web:menu"
+      ]
+    },
+    "shopping.full": {
+      "en-US": "The list has reached 300 items. Check or remove one to add another.",
+      "pt-BR": "A lista chegou a 300 itens. Marque ou remova algum para adicionar outro.",
+      "destinos": [
+        "web:menu"
+      ]
+    },
+    "shopping.offline": {
+      "en-US": "Offline, showing data from {time}. Connect to change the list.",
+      "pt-BR": "Sem conexão, mostrando dados de {time}. Conecte-se para mudar a lista.",
+      "parametros": [
+        "time"
+      ],
+      "destinos": [
+        "web:menu"
+      ]
+    },
+    "shopping.loading": {
+      "en-US": "Loading",
+      "pt-BR": "Carregando",
+      "destinos": [
+        "web:menu"
+      ]
+    },
+    "shopping.gone": {
+      "en-US": "This item is no longer on the list.",
+      "pt-BR": "Este item já saiu da lista.",
+      "destinos": [
+        "web:menu"
+      ]
+    },
     "recipes.inMenuEditNote": {
       "en-US": "This recipe is on the menu for {range}. That menu keeps the values from when it was added; generate it again to use the new version.",
       "pt-BR": "Esta receita está no cardápio de {range}. Esse cardápio mantém os valores de quando ela entrou; gere de novo para usar a versão nova.",
@@ -14906,7 +15130,8 @@
         "ios:goals",
         "web:goals",
         "web:tasks",
-        "web:calendar"
+        "web:calendar",
+        "web:assistant"
       ]
     },
     "common.undo": {
@@ -16209,7 +16434,8 @@
       "destinos": [
         "android:workouts",
         "ios:workouts",
-        "web:workouts"
+        "web:workouts",
+        "web:assistant"
       ]
     },
     "exercises.editTitle": {
@@ -16218,7 +16444,8 @@
       "destinos": [
         "android:workouts",
         "ios:workouts",
-        "web:workouts"
+        "web:workouts",
+        "web:assistant"
       ],
       "nota": "Exercício da família (RF-SAU-EXERCICIO-004)."
     },
@@ -16285,7 +16512,8 @@
       "destinos": [
         "android:workouts",
         "ios:workouts",
-        "web:workouts"
+        "web:workouts",
+        "web:assistant"
       ]
     },
     "exercises.deleteBody": {
@@ -16465,7 +16693,8 @@
       "destinos": [
         "android:workouts",
         "ios:workouts",
-        "web:workouts"
+        "web:workouts",
+        "web:assistant"
       ]
     },
     "workouts.workoutWord": {
@@ -16587,7 +16816,8 @@
       "destinos": [
         "android:workouts",
         "ios:workouts",
-        "web:workouts"
+        "web:workouts",
+        "web:assistant"
       ],
       "nota": "Editor de treino (RF-SAU-TREINO-003, -004)."
     },
@@ -16612,7 +16842,8 @@
       "en-US": "Active workout plan",
       "pt-BR": "Plano de treino ativo",
       "destinos": [
-        "web:workouts"
+        "web:workouts",
+        "web:assistant"
       ],
       "nota": "Web, TRE-12: \"Plano de treino\" por extenso, como no protótipo TreinosPlano da r31."
     },
@@ -17495,7 +17726,8 @@
       "destinos": [
         "android:workouts",
         "ios:workouts",
-        "web:workouts"
+        "web:workouts",
+        "web:assistant"
       ]
     },
     "workouts.copyBody": {
@@ -17551,7 +17783,8 @@
       "destinos": [
         "android:workouts",
         "ios:workouts",
-        "web:workouts"
+        "web:workouts",
+        "web:assistant"
       ]
     },
     "workouts.copied": {
@@ -17674,7 +17907,8 @@
       "en-US": "Create workout plan",
       "pt-BR": "Criar plano de treino",
       "destinos": [
-        "web:workouts"
+        "web:workouts",
+        "web:assistant"
       ],
       "nota": "Ação do estado sem plano (RF-SAU-TREINO-018 C02)."
     },
@@ -17690,7 +17924,8 @@
       "en-US": "Take out of the plan",
       "pt-BR": "Tirar do plano",
       "destinos": [
-        "web:workouts"
+        "web:workouts",
+        "web:assistant"
       ],
       "nota": "Ação do treino do dia; RF-SAU-TREINO-017 (r31, TreinosPlano `tirarDoPlano`)."
     },
@@ -17709,7 +17944,8 @@
         "name"
       ],
       "destinos": [
-        "web:workouts"
+        "web:workouts",
+        "web:assistant"
       ],
       "nota": "RF-SAU-TREINO-017 (r31, TreinosPlano `tirarDoPlano`)."
     },
@@ -17733,7 +17969,8 @@
       "en-US": "Log a finished workout",
       "pt-BR": "Registrar treino feito",
       "destinos": [
-        "web:workouts"
+        "web:workouts",
+        "web:assistant"
       ],
       "nota": "RF-SAU-TREINO-007 (r31, TreinosPlano `registrarFeito`)."
     },
@@ -17951,7 +18188,8 @@
       "en-US": "Archive",
       "pt-BR": "Arquivar",
       "destinos": [
-        "web:workouts"
+        "web:workouts",
+        "web:assistant"
       ],
       "nota": "Botão do plano ativo na tela de planos e da confirmação; RF-SAU-TREINO-018 (r31, TreinosPlano)."
     },
@@ -17962,7 +18200,8 @@
         "name"
       ],
       "destinos": [
-        "web:workouts"
+        "web:workouts",
+        "web:assistant"
       ],
       "nota": "RF-SAU-TREINO-018 C02."
     },
@@ -18067,7 +18306,8 @@
       "en-US": "Use this workout plan",
       "pt-BR": "Usar este plano de treino",
       "destinos": [
-        "web:workouts"
+        "web:workouts",
+        "web:assistant"
       ],
       "nota": "RF-SAU-TREINO-018 C03."
     },
@@ -19925,7 +20165,8 @@
       "destinos": [
         "android:goals",
         "ios:goals",
-        "web:goals"
+        "web:goals",
+        "web:assistant"
       ]
     },
     "goals.created": {
@@ -19946,7 +20187,8 @@
       "destinos": [
         "android:goals",
         "ios:goals",
-        "web:goals"
+        "web:goals",
+        "web:assistant"
       ]
     },
     "goals.actionEdit": {
@@ -19973,7 +20215,8 @@
       "destinos": [
         "android:goals",
         "ios:goals",
-        "web:goals"
+        "web:goals",
+        "web:assistant"
       ]
     },
     "goals.reactivate": {
@@ -19982,7 +20225,8 @@
       "destinos": [
         "android:goals",
         "ios:goals",
-        "web:goals"
+        "web:goals",
+        "web:assistant"
       ],
       "nota": "RF-SAU-OBJETIVO-005 C03: volta a Ativo um objetivo Concluído ou Arquivado."
     },
@@ -20036,7 +20280,8 @@
       "destinos": [
         "android:goals",
         "ios:goals",
-        "web:goals"
+        "web:goals",
+        "web:assistant"
       ]
     },
     "goals.deleteTitle": {
@@ -20048,7 +20293,8 @@
       "destinos": [
         "android:goals",
         "ios:goals",
-        "web:goals"
+        "web:goals",
+        "web:assistant"
       ]
     },
     "goals.deleteBody": {
@@ -20679,7 +20925,8 @@
       "destinos": [
         "android:goals",
         "ios:goals",
-        "web:goals"
+        "web:goals",
+        "web:assistant"
       ]
     },
     "progress.countsFor": {
@@ -20811,7 +21058,8 @@
       "destinos": [
         "android:goals",
         "ios:goals",
-        "web:goals"
+        "web:goals",
+        "web:assistant"
       ]
     },
     "progress.deleteBody": {
@@ -21271,7 +21519,8 @@
       "destinos": [
         "android:goals",
         "ios:goals",
-        "web:goals"
+        "web:goals",
+        "web:assistant"
       ]
     },
     "assessment.confirmBody": {
@@ -23495,6 +23744,70 @@
         "web:workouts"
       ],
       "nota": "Editor do treino, quando o serviço não responde (RF-SAU-TREINO-003 e -010)."
+    },
+    "workouts.sessionBarLabel": {
+      "en-US": "Workout in progress: {workout}, {time}, {step}. Continue",
+      "pt-BR": "Treino em andamento: {workout}, {time}, {step}. Continuar",
+      "parametros": [
+        "workout",
+        "time",
+        "step"
+      ],
+      "destinos": [
+        "web:workouts"
+      ],
+      "nota": "Rótulo acessível do cartão do treino em andamento (SessionBar, RF-SAU-EXECUCAO-015 C07); {time} em minutos ou o descanso."
+    },
+    "workouts.sessionBarPausedLabel": {
+      "en-US": "Workout paused: {workout}, {time}, {step}. Continue",
+      "pt-BR": "Treino pausado: {workout}, {time}, {step}. Continuar",
+      "parametros": [
+        "workout",
+        "time",
+        "step"
+      ],
+      "destinos": [
+        "web:workouts"
+      ],
+      "nota": "Rótulo acessível do cartão com o treino pausado (RF-SAU-EXECUCAO-015 C04 e C07)."
+    },
+    "workouts.sessionBarPaused": {
+      "en-US": "Paused",
+      "pt-BR": "Pausado",
+      "destinos": [
+        "web:workouts"
+      ],
+      "nota": "No lugar do tempo, no cartão do treino em andamento (RF-SAU-EXECUCAO-015 C04)."
+    },
+    "workouts.sessionBarRestSpoken": {
+      "en-US": "{seconds} seconds of rest",
+      "pt-BR": "descanso de {seconds} segundos",
+      "parametros": [
+        "seconds:number"
+      ],
+      "destinos": [
+        "web:workouts"
+      ],
+      "nota": "Dentro do rótulo acessível do cartão (RF-SAU-EXECUCAO-015 C03)."
+    },
+    "workouts.sessionBarMinute": {
+      "en-US": "1 minute",
+      "pt-BR": "1 minuto",
+      "destinos": [
+        "web:workouts"
+      ],
+      "nota": "Dentro do rótulo acessível do cartão (RF-SAU-EXECUCAO-015 C07)."
+    },
+    "workouts.sessionBarMinutes": {
+      "en-US": "{minutes} minutes",
+      "pt-BR": "{minutes} minutos",
+      "parametros": [
+        "minutes:number"
+      ],
+      "destinos": [
+        "web:workouts"
+      ],
+      "nota": "Dentro do rótulo acessível do cartão (RF-SAU-EXECUCAO-015 C07)."
     },
     "workouts.placeRefused": {
       "en-US": "The plan changed and the place you chose is gone. Save again to keep this as a free workout.",
