@@ -93,7 +93,7 @@ describe('two steps', () => {
     expect(oneStep.filter((name) => name !== 'reveal_sensitive_data')).toEqual(['apply_catalog_batch', 'create_catalog_batch_upload', 'submit_catalog_batch', 'undo_catalog_batch']);
   });
 
-  it('[RF-BKO-MCP-004] C03 gives the link of the page where the operator approves, and acts once it is approved', async () => {
+  it('[RF-BKO-MCP-004] C03 [RF-BKO-ACESSO-004] C04 gives the link of the page where the operator approves, and acts once it is approved', async () => {
     let approved = false;
     const api = fakeApi({
       AdminRemoveMember: ({ body }) => (body?.dryRun ? preview('Remover Marina', 'conf/1') : approved ? accepted({ removed: true }) : problem(401, 'reauth_required')),

@@ -4,7 +4,7 @@ import { CONTENT_NOTICE, downloadsIn, summaryOf } from '../src/domain/answer.ts'
 import { CallBudget } from '../src/domain/call-budget.ts';
 import { SignInRequired, ToolFailure, failureOf } from '../src/domain/failure.ts';
 import { isForRoles, type Operation } from '../src/domain/tool.ts';
-import { toolNamed } from './helpers.ts';
+import { REASON, toolNamed } from './helpers.ts';
 
 const operationOf = (name: string): Operation => toolNamed(name).operations[''] as Operation;
 const refusal = (status: number, code?: string, detail?: string, retryAfterSeconds?: number) =>
@@ -36,6 +36,17 @@ describe('rules of the tools', () => {
     for (const code of ['confirmation_mismatch', 'confirmation_required', 'idempotency-key-reuse']) expect(refusal(409, code)).toMatchObject({ code: 'confirmation_invalid', nextStep: 'fix' });
     const upload = failureOf({ status: 409, body: { code: 'idempotency-key-reuse' }, retryAfterSeconds: undefined }, operationOf('create_catalog_batch_upload'));
     expect(upload).toMatchObject({ code: 'idempotency-key-reuse' });
+  });
+
+  it('[RF-BKO-ACESSO-004] C01 sends the operator to the passkey when the API holds the deletion of an account', async () => {
+    const callTool = createCallTool({
+      api: { send: () => Promise.resolve({ status: 401, body: { code: 'reauth_required' }, retryAfterSeconds: undefined }) },
+      budget: new CallBudget(20),
+      approvalUrl: (id) => `https://panel.test/approve/${id}`,
+    });
+    const args = { userId: 'usr_M4R1', confirmationId: 'c1', reason: REASON };
+    const deletion = callTool({ tool: toolNamed('delete_user_account'), args, operator: { ...operator, roles: ['platform-admin'] }, correlationId: 'cor-1', traceparent: 'tp' });
+    await expect(deletion).rejects.toMatchObject({ code: 'reauth_required', nextStep: 'ask-operator', details: { approvalUrl: 'https://panel.test/approve/c1' } });
   });
 
   it('[RF-BKO-MCP-005] C01 asks for the reason before it calls the API', async () => {
