@@ -1,6 +1,6 @@
 ---
 id: ESP-RF-BKO-AUDIT-002-web-admin-app
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-BKO-AUDIT-002
@@ -141,7 +141,7 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 - **Níveis:** unidade e componente (Vitest + Testing Library) em `tests/`. Onde roda: CI ci-web-admin-app ([estratégia de testes](../../../../06-qualidade/estrategia-de-testes/README.md)).
 - **Camadas:** a coluna Camada vem da tabela **Casos de teste** do RF, aprovada na revisão. Cada caso precisa de um teste nessa camada (no registro, a coluna `Nível` começa pelo nome da camada), e a auditoria de desenvolvimento confere.
 - **Verificar antes do PR:** `pnpm --filter @mfp/web-admin-app run "/^(typecheck|test|lint|build)$/"` (em `codigo/`) ([comandos de verificação](../../../../07-devops/README.md#comandos-de-verificação-o-mesmo-que-o-ci-roda)).
-- **Registro de validação:** `06-qualidade/validacoes/05-backoffice/trilha-de-auditoria/RF-BKO-AUDIT-002.md` (ainda não criado). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-BKO-AUDIT-002 --componentes bko,admin`. Cada componente preenche as próprias linhas (`Componente` = `admin`), acrescenta a execução e, no fim, `revalidar` (`/validar-requisito`).
+- **Registro de validação:** [RF-BKO-AUDIT-002.md](../../../../06-qualidade/validacoes/05-backoffice/trilha-de-auditoria/RF-BKO-AUDIT-002.md). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-BKO-AUDIT-002 --componentes bko,admin`. Cada componente preenche as próprias linhas (`Componente` = `admin`), acrescenta a execução e, no fim, `revalidar` (`/validar-requisito`).
 - **Definition of Done:** [template de PR do componente](../../../../.github/PULL_REQUEST_TEMPLATE/web-admin-app.md); marque esta spec como `implementada` com `especificacao.py status`.
 
 ## 8. Base desta spec
@@ -181,3 +181,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 |---|---|---|
 | 2026-12-23 | criada | gerada a partir do RF aprovado |
 | 2026-12-24 | base alterada | Contrato `codigo/contratos/backoffice/admin/commands/AdminExportAuditLog.v1.json` (2a72b1b6→8efabb3c); Contrato `codigo/contratos/backoffice/admin/queries/AdminSearchAuditLog.v1.json` (40ec3607→70962c86); RN `RN-BKO-AUDIT-003` (c31985f1→a562a28c); Tela `backoffice/Trilha` (2627b8d9→126142d7) |
+| 2026-12-24 | status a fazer → implementada |  |
