@@ -1,0 +1,14 @@
+appId: ${APP_ID}
+name: chegar ao Início sem a apresentação dos módulos
+---
+# A apresentação abre só depois que o Início responde: não vê-la no primeiro instante não prova nada. Espera o tempo em
+# que ela abriria e só então confere que não abriu.
+- extendedWaitUntil:
+    visible: "Família"
+    timeout: 45000
+- extendedWaitUntil:
+    visible: "Pular|Entendi"
+    timeout: 8000
+    optional: true
+- assertNotVisible: "Pular|Entendi"
+- assertVisible: "Início"

@@ -100,6 +100,7 @@ onFlowComplete:
 
 # Criar a família: o app vai para a área principal; a pessoa é o único membro, ativo e administrador.
 - tapOn: "Criar família"
+- runFlow: ../../subflows/pular-apresentacao.yaml
 - runFlow:
     file: ../../subflows/abrir-proprio-perfil.yaml
     env:

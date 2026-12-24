@@ -1,0 +1,224 @@
+appId: ${APP_ID}
+name: "[RF-ONB-MODULOS-001][RF-ONB-MODULOS-002][RF-ONB-MODULOS-003][RF-ONB-REGISTRO-001][RF-ONB-REGISTRO-002][RF-ONB-REGISTRO-003] 01 apresentacao dos modulos"
+tags:
+  - 09-onboarding
+  - and
+  - ios
+onFlowComplete:
+  - runScript: ../../scripts/limpeza.js
+---
+# Jornada 01 — Apresentação dos módulos (módulo 09). Caixa preta contra dev (ADR-0066): duas contas de teste vazias no
+# mesmo aparelho, com o app limpo mais três vezes, como quem apaga e instala de novo. App `dev`, API e Cognito de dev.
+#
+# Cobre (requisito · caso), como registra a matriz de cobertura do módulo:
+#   RF-ONB-MODULOS-001  · C01 Primeira abertura depois de criar a família; C03 Antes de entrar na conta
+#                         (C02 Quem entra por convite fica na jornada 02)
+#   RF-ONB-MODULOS-002  · C01 Avançar (a posição só no iOS); C02 Voltar; C04 Terminar
+#   RF-ONB-MODULOS-003  · C01 Pular na primeira página; C02 Pular não traz de volta
+#   RF-ONB-REGISTRO-001 · C01 Ver até o fim; C02 Sair da conta; C03 Outra pessoa no mesmo aparelho
+#   RF-ONB-REGISTRO-002 · C01 Reinstalar
+#   RF-ONB-REGISTRO-003 · C01 Fechar no meio
+# O app de dev mostra Família, Alimentação e Saúde (o Assistente está escondido e Tarefas não existe nos apps): são
+# quatro páginas com a de boas-vindas. A jornada fecha o app em Alimentação, e não em Saúde como no cenário, para
+# sobrarem duas páginas e haver progresso a contar.
+
+# Pré-voo: as duas pessoas que vão usar o mesmo aparelho.
+- runScript:
+    file: ../../scripts/pre-voo.js
+    env:
+      CONTA: "gil"
+      NOME: "Gil Teste"
+- runScript:
+    file: ../../scripts/pre-voo.js
+    env:
+      CONTA: "eva"
+      NOME: "Eva Teste"
+
+# App recém-instalado e ninguém entrou: a introdução, sem a apresentação (MODULOS-001 C03).
+- runFlow: ../../subflows/abrir-app.yaml
+- assertNotVisible: "Pular"
+- assertNotVisible: "A casa inteira num lugar só"
+- runFlow:
+    file: ../../subflows/entrar-conta-de-teste.yaml
+    env:
+      EMAIL: ${output.gil.email}
+      SENHA: ${output.gil.senha}
+- extendedWaitUntil:
+    visible: "Aceitar e criar conta"
+    timeout: 30000
+- tapOn: "Aceitar e criar conta"
+- extendedWaitUntil:
+    visible: "Criar família"
+    timeout: 30000
+- assertNotVisible: "Pular"
+- tapOn: "Criar família"
+
+# Família criada: a apresentação abre por cima do Início, nas boas-vindas (MODULOS-001 C01).
+- extendedWaitUntil:
+    visible: "A casa inteira num lugar só"
+    timeout: 45000
+- assertVisible: "Pular"
+- assertNotVisible: "Início"
+- takeScreenshot: ${PLAT}-e2e-09-boas-vindas
+
+# Avançar pelo botão e pelo dedo (MODULOS-002 C01); voltar pelo botão e pelo dedo (C02).
+- tapOn: "Continuar"
+- extendedWaitUntil:
+    visible: "Cada um tem o seu lugar"
+    timeout: 10000
+- swipe:
+    direction: LEFT
+- extendedWaitUntil:
+    visible: "O jantar já está resolvido"
+    timeout: 10000
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - assertVisible: ".*3 de 4.*"
+- takeScreenshot: ${PLAT}-e2e-09-alimentacao
+- tapOn: "Voltar"
+- extendedWaitUntil:
+    visible: "Cada um tem o seu lugar"
+    timeout: 10000
+- tapOn: "Continuar"
+- extendedWaitUntil:
+    visible: "O jantar já está resolvido"
+    timeout: 10000
+- swipe:
+    direction: RIGHT
+- extendedWaitUntil:
+    visible: "Cada um tem o seu lugar"
+    timeout: 10000
+- tapOn: "Continuar"
+- extendedWaitUntil:
+    visible: "O jantar já está resolvido"
+    timeout: 10000
+
+# Fechar no meio: a próxima abertura começa na página que faltou, sem as boas-vindas (REGISTRO-003 C01).
+- stopApp: ${APP_ID}
+- launchApp:
+    appId: ${APP_ID}
+    stopApp: false
+- extendedWaitUntil:
+    visible: "O jantar já está resolvido"
+    timeout: 45000
+- assertNotVisible: "Voltar"
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - assertVisible: ".*1 de 2.*"
+- takeScreenshot: ${PLAT}-e2e-09-continuar
+- tapOn: "Continuar"
+- extendedWaitUntil:
+    visible: "Treine sem perder a conta"
+    timeout: 10000
+# Só faltavam duas: esta é a última e fecha no Início.
+- assertNotVisible: "Pular"
+- tapOn: "Entendi"
+- extendedWaitUntil:
+    visible: "Início"
+    timeout: 10000
+
+# Tudo visto: abrir de novo vai direto para o Início (REGISTRO-001 C01).
+- stopApp: ${APP_ID}
+- launchApp:
+    appId: ${APP_ID}
+    stopApp: false
+- runFlow: ../../subflows/inicio-sem-apresentacao.yaml
+
+# Sair e entrar de novo no mesmo aparelho não a traz de volta (REGISTRO-001 C02).
+- runFlow:
+    file: ../../subflows/trocar-de-conta.yaml
+    env:
+      DE: "Gil Teste"
+      EMAIL: ${output.gil.email}
+      SENHA: ${output.gil.senha}
+- runFlow: ../../subflows/inicio-sem-apresentacao.yaml
+
+# Outra pessoa no mesmo aparelho também não a vê (REGISTRO-001 C03).
+- runFlow:
+    file: ../../subflows/trocar-de-conta.yaml
+    env:
+      DE: "Gil Teste"
+      EMAIL: ${output.eva.email}
+      SENHA: ${output.eva.senha}
+- extendedWaitUntil:
+    visible: "Aceitar e criar conta"
+    timeout: 30000
+- tapOn: "Aceitar e criar conta"
+- extendedWaitUntil:
+    visible: "Criar família"
+    timeout: 30000
+- tapOn: "Criar família"
+- runFlow: ../../subflows/inicio-sem-apresentacao.yaml
+
+# App apagado e instalado de novo, mesma conta: a apresentação inteira, até "Começar" (REGISTRO-002 C01, MODULOS-002 C04).
+- runFlow: ../../subflows/abrir-app.yaml
+- runFlow:
+    file: ../../subflows/entrar-conta-de-teste.yaml
+    env:
+      EMAIL: ${output.gil.email}
+      SENHA: ${output.gil.senha}
+- extendedWaitUntil:
+    visible: "A casa inteira num lugar só"
+    timeout: 45000
+- tapOn: "Continuar"
+- extendedWaitUntil:
+    visible: "Cada um tem o seu lugar"
+    timeout: 10000
+- tapOn: "Continuar"
+- extendedWaitUntil:
+    visible: "O jantar já está resolvido"
+    timeout: 10000
+- tapOn: "Continuar"
+- extendedWaitUntil:
+    visible: "Treine sem perder a conta"
+    timeout: 10000
+- takeScreenshot: ${PLAT}-e2e-09-ultima
+- tapOn: "Começar"
+- extendedWaitUntil:
+    visible: "Início"
+    timeout: 10000
+- assertNotVisible: "Treine sem perder a conta"
+
+# Outra instalação: pular na primeira página leva ao Início sem pergunta (MODULOS-003 C01).
+- runFlow: ../../subflows/abrir-app.yaml
+- runFlow:
+    file: ../../subflows/entrar-conta-de-teste.yaml
+    env:
+      EMAIL: ${output.gil.email}
+      SENHA: ${output.gil.senha}
+- extendedWaitUntil:
+    visible: "A casa inteira num lugar só"
+    timeout: 45000
+- tapOn: "Pular"
+- extendedWaitUntil:
+    visible: "Início"
+    timeout: 10000
+- assertNotVisible: "A casa inteira num lugar só"
+
+# Mais uma: pular na segunda página e abrir de novo (MODULOS-003 C02).
+- runFlow: ../../subflows/abrir-app.yaml
+- runFlow:
+    file: ../../subflows/entrar-conta-de-teste.yaml
+    env:
+      EMAIL: ${output.gil.email}
+      SENHA: ${output.gil.senha}
+- extendedWaitUntil:
+    visible: "A casa inteira num lugar só"
+    timeout: 45000
+- tapOn: "Continuar"
+- extendedWaitUntil:
+    visible: "Cada um tem o seu lugar"
+    timeout: 10000
+- tapOn: "Pular"
+- extendedWaitUntil:
+    visible: "Início"
+    timeout: 10000
+- stopApp: ${APP_ID}
+- launchApp:
+    appId: ${APP_ID}
+    stopApp: false
+- runFlow: ../../subflows/inicio-sem-apresentacao.yaml

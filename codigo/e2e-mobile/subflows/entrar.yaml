@@ -17,3 +17,8 @@ name: entrar (adaptadores simulados)
 - extendedWaitUntil:
     notVisible: "Continuar com Google"
     timeout: 15000
+# The seed family opens the Home, with the module tour over it on a clean app (RF-ONB-MODULOS-001).
+- runFlow:
+    when:
+      true: ${(PERSONA || 'admin') != 'nova'}
+    file: pular-apresentacao.yaml

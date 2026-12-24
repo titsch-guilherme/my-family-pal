@@ -36,6 +36,7 @@ onFlowComplete:
     visible: "Criar família"
     timeout: 30000
 - tapOn: "Criar família"
+- runFlow: ../../subflows/pular-apresentacao.yaml
 
 # Dois dependentes: o de nome longo primeiro, para empurrar o segundo para fora da tela.
 - runFlow: ../../subflows/abrir-familia.yaml

@@ -41,6 +41,7 @@ onFlowComplete:
     visible: "Criar família"
     timeout: 30000
 - tapOn: "Criar família"
+- runFlow: ../../subflows/pular-apresentacao.yaml
 
 # Família: depois da lista de membros, o item "Sobre o app" com a descrição.
 - runFlow: ../../subflows/abrir-familia.yaml

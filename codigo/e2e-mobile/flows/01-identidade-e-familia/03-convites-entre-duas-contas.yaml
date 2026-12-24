@@ -75,6 +75,7 @@ onFlowComplete:
     visible: "Criar família"
     timeout: 30000
 - tapOn: "Criar família"
+- runFlow: ../../subflows/pular-apresentacao.yaml
 - runFlow: ../../subflows/abrir-familia.yaml
 
 # Adicionar membro adulto: formulário, nome obrigatório e a folha de compartilhamento do sistema.
@@ -228,6 +229,7 @@ onFlowComplete:
 # Aceite com a sessão aberta e sem família: Rui entra na família de Ana como Membro.
 - assertVisible: "Entre na família de Ana"
 - tapOn: "Aceitar convite"
+- runFlow: ../../subflows/pular-apresentacao.yaml
 - extendedWaitUntil:
     visible: "Família"
     timeout: 30000

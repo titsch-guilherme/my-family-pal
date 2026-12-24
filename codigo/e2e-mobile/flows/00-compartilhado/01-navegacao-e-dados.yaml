@@ -73,6 +73,7 @@ onFlowComplete:
 - assertNotVisible: "Saúde"
 - assertNotVisible: "Início"
 - tapOn: "Criar família"
+- runFlow: ../../subflows/pular-apresentacao.yaml
 
 # Tela raiz: a barra com os destinos que existem, na ordem padrão, sem módulo não lançado e sem "Mais".
 - extendedWaitUntil:
@@ -566,6 +567,7 @@ onFlowComplete:
     env:
       EMAIL: ${output.ana.email}
       SENHA: ${output.ana.senha}
+- runFlow: ../../subflows/pular-apresentacao.yaml
 - extendedWaitUntil:
     visible: "Família"
     timeout: 30000
