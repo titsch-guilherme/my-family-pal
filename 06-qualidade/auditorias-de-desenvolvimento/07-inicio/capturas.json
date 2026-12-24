@@ -2925,9 +2925,9 @@
       "tema": "claro",
       "descricao": "Sem conexão, tocar em \"Gerar cardápio\": aviso de ação indisponível",
       "roteiro": "inicio-acao-sem-conexao",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3600: servidor desta worktree (pid 8941)",
-      "sha": "827539562",
-      "capturado_em": "2026-12-18T15:33:14",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 1365)",
+      "sha": "7abbae2e4",
+      "capturado_em": "2026-12-23T23:17:36",
       "origem": "playwright"
     },
     {
@@ -3407,6 +3407,979 @@
       "origem": "playwright"
     },
     {
+      "arquivo": "web-painel-acao-sem-conexao-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "InicioPainel",
+      "estado": "andamento",
+      "rfs": [
+        "RF-INI-RESUMO-007"
+      ],
+      "criterios": [
+        "RF-INI-RESUMO-007:C04"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Sem conexão, tocar em \"Gerar cardápio\": aviso de ação indisponível (o protótipo do painel não desenha este estado)",
+      "roteiro": "painel-acao-sem-conexao",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 4167)",
+      "sha": "96171cf5",
+      "capturado_em": "2026-12-24T00:20:48",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-painel-acima-da-meta-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "InicioPainel",
+      "estado": "acimaDaMeta",
+      "rfs": [
+        "RF-INI-PAINEL-011"
+      ],
+      "criterios": [
+        "RF-INI-PAINEL-011:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "21:30: \"Acima +150 kcal\", sem vermelho",
+      "roteiro": "painel-acima-da-meta",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 4167)",
+      "sha": "96171cf5",
+      "capturado_em": "2026-12-24T00:19:24",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-painel-andamento-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "InicioPainel",
+      "estado": "andamento",
+      "rfs": [
+        "RF-INI-PAINEL-001",
+        "RF-INI-PAINEL-002",
+        "RF-INI-PAINEL-003",
+        "RF-INI-PAINEL-004",
+        "RF-INI-PAINEL-005",
+        "RF-INI-PAINEL-006",
+        "RF-INI-PAINEL-007",
+        "RF-INI-PAINEL-008",
+        "RF-INI-PAINEL-009",
+        "RF-INI-PAINEL-010",
+        "RF-INI-PAINEL-011",
+        "RF-INI-PAINEL-012",
+        "RF-INI-RESUMO-001",
+        "RF-INI-RESUMO-002",
+        "RF-INI-RESUMO-005",
+        "RF-INI-RESUMO-006",
+        "RF-INI-ATALHO-003"
+      ],
+      "criterios": [
+        "RF-INI-PAINEL-001:C01",
+        "RF-INI-PAINEL-001:C02",
+        "RF-INI-PAINEL-001:C03",
+        "RF-INI-PAINEL-002:C01",
+        "RF-INI-PAINEL-002:C02",
+        "RF-INI-PAINEL-003:C01",
+        "RF-INI-PAINEL-003:C02",
+        "RF-INI-PAINEL-004:C01",
+        "RF-INI-PAINEL-005:C01",
+        "RF-INI-PAINEL-006:C01",
+        "RF-INI-PAINEL-006:C02",
+        "RF-INI-PAINEL-007:C03",
+        "RF-INI-PAINEL-008:C01",
+        "RF-INI-PAINEL-008:C04",
+        "RF-INI-PAINEL-009:C02",
+        "RF-INI-PAINEL-010:C01",
+        "RF-INI-PAINEL-011:C01",
+        "RF-INI-PAINEL-012:C01",
+        "RF-INI-PAINEL-012:C02",
+        "RF-INI-PAINEL-012:C03",
+        "RF-INI-RESUMO-001:C03",
+        "RF-INI-RESUMO-001:C07",
+        "RF-INI-RESUMO-002:C02",
+        "RF-INI-ATALHO-003:C02",
+        "RF-INI-RESUMO-006:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "19:30: dia em andamento, convite no topo da pilha",
+      "roteiro": "painel-andamento",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 4167)",
+      "sha": "96171cf5",
+      "capturado_em": "2026-12-24T00:19:12",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-painel-andamento-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "InicioPainel",
+      "estado": "andamento",
+      "rfs": [
+        "RF-INI-PAINEL-001",
+        "RF-INI-PAINEL-002",
+        "RF-INI-PAINEL-003",
+        "RF-INI-PAINEL-004",
+        "RF-INI-PAINEL-005",
+        "RF-INI-PAINEL-006",
+        "RF-INI-PAINEL-007",
+        "RF-INI-PAINEL-008",
+        "RF-INI-PAINEL-009",
+        "RF-INI-PAINEL-010",
+        "RF-INI-PAINEL-011",
+        "RF-INI-PAINEL-012",
+        "RF-INI-RESUMO-001",
+        "RF-INI-RESUMO-002",
+        "RF-INI-RESUMO-005",
+        "RF-INI-RESUMO-006",
+        "RF-INI-ATALHO-003"
+      ],
+      "criterios": [
+        "RF-INI-PAINEL-001:C01",
+        "RF-INI-PAINEL-001:C02",
+        "RF-INI-PAINEL-001:C03",
+        "RF-INI-PAINEL-002:C01",
+        "RF-INI-PAINEL-002:C02",
+        "RF-INI-PAINEL-003:C01",
+        "RF-INI-PAINEL-003:C02",
+        "RF-INI-PAINEL-004:C01",
+        "RF-INI-PAINEL-005:C01",
+        "RF-INI-PAINEL-006:C01",
+        "RF-INI-PAINEL-006:C02",
+        "RF-INI-PAINEL-007:C03",
+        "RF-INI-PAINEL-008:C01",
+        "RF-INI-PAINEL-008:C04",
+        "RF-INI-PAINEL-009:C02",
+        "RF-INI-PAINEL-010:C01",
+        "RF-INI-PAINEL-011:C01",
+        "RF-INI-PAINEL-012:C01",
+        "RF-INI-PAINEL-012:C02",
+        "RF-INI-PAINEL-012:C03",
+        "RF-INI-RESUMO-001:C03",
+        "RF-INI-RESUMO-001:C07",
+        "RF-INI-RESUMO-002:C02",
+        "RF-INI-ATALHO-003:C02",
+        "RF-INI-RESUMO-006:C01"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "19:30: dia em andamento, convite no topo da pilha",
+      "roteiro": "painel-andamento",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 4167)",
+      "sha": "96171cf5",
+      "capturado_em": "2026-12-24T00:19:18",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-painel-andamento-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "InicioPainel",
+      "estado": "andamento",
+      "rfs": [
+        "RF-INI-PAINEL-001",
+        "RF-INI-PAINEL-002",
+        "RF-INI-PAINEL-003",
+        "RF-INI-PAINEL-004",
+        "RF-INI-PAINEL-005",
+        "RF-INI-PAINEL-006",
+        "RF-INI-PAINEL-007",
+        "RF-INI-PAINEL-008",
+        "RF-INI-PAINEL-009",
+        "RF-INI-PAINEL-010",
+        "RF-INI-PAINEL-011",
+        "RF-INI-PAINEL-012",
+        "RF-INI-RESUMO-001",
+        "RF-INI-RESUMO-002",
+        "RF-INI-RESUMO-005",
+        "RF-INI-RESUMO-006",
+        "RF-INI-ATALHO-003"
+      ],
+      "criterios": [
+        "RF-INI-PAINEL-001:C01",
+        "RF-INI-PAINEL-001:C02",
+        "RF-INI-PAINEL-001:C03",
+        "RF-INI-PAINEL-002:C01",
+        "RF-INI-PAINEL-002:C02",
+        "RF-INI-PAINEL-003:C01",
+        "RF-INI-PAINEL-003:C02",
+        "RF-INI-PAINEL-004:C01",
+        "RF-INI-PAINEL-005:C01",
+        "RF-INI-PAINEL-006:C01",
+        "RF-INI-PAINEL-006:C02",
+        "RF-INI-PAINEL-007:C03",
+        "RF-INI-PAINEL-008:C01",
+        "RF-INI-PAINEL-008:C04",
+        "RF-INI-PAINEL-009:C02",
+        "RF-INI-PAINEL-010:C01",
+        "RF-INI-PAINEL-011:C01",
+        "RF-INI-PAINEL-012:C01",
+        "RF-INI-PAINEL-012:C02",
+        "RF-INI-PAINEL-012:C03",
+        "RF-INI-RESUMO-001:C03",
+        "RF-INI-RESUMO-001:C07",
+        "RF-INI-RESUMO-002:C02",
+        "RF-INI-ATALHO-003:C02",
+        "RF-INI-RESUMO-006:C01"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "19:30: dia em andamento, convite no topo da pilha",
+      "roteiro": "painel-andamento",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 4167)",
+      "sha": "96171cf5",
+      "capturado_em": "2026-12-24T00:19:21",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-painel-andamento-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "InicioPainel",
+      "estado": "andamento",
+      "rfs": [
+        "RF-INI-PAINEL-001",
+        "RF-INI-PAINEL-002",
+        "RF-INI-PAINEL-003",
+        "RF-INI-PAINEL-004",
+        "RF-INI-PAINEL-005",
+        "RF-INI-PAINEL-006",
+        "RF-INI-PAINEL-007",
+        "RF-INI-PAINEL-008",
+        "RF-INI-PAINEL-009",
+        "RF-INI-PAINEL-010",
+        "RF-INI-PAINEL-011",
+        "RF-INI-PAINEL-012",
+        "RF-INI-RESUMO-001",
+        "RF-INI-RESUMO-002",
+        "RF-INI-RESUMO-005",
+        "RF-INI-RESUMO-006",
+        "RF-INI-ATALHO-003"
+      ],
+      "criterios": [
+        "RF-INI-PAINEL-001:C01",
+        "RF-INI-PAINEL-001:C02",
+        "RF-INI-PAINEL-001:C03",
+        "RF-INI-PAINEL-002:C01",
+        "RF-INI-PAINEL-002:C02",
+        "RF-INI-PAINEL-003:C01",
+        "RF-INI-PAINEL-003:C02",
+        "RF-INI-PAINEL-004:C01",
+        "RF-INI-PAINEL-005:C01",
+        "RF-INI-PAINEL-006:C01",
+        "RF-INI-PAINEL-006:C02",
+        "RF-INI-PAINEL-007:C03",
+        "RF-INI-PAINEL-008:C01",
+        "RF-INI-PAINEL-008:C04",
+        "RF-INI-PAINEL-009:C02",
+        "RF-INI-PAINEL-010:C01",
+        "RF-INI-PAINEL-011:C01",
+        "RF-INI-PAINEL-012:C01",
+        "RF-INI-PAINEL-012:C02",
+        "RF-INI-PAINEL-012:C03",
+        "RF-INI-RESUMO-001:C03",
+        "RF-INI-RESUMO-001:C07",
+        "RF-INI-RESUMO-002:C02",
+        "RF-INI-ATALHO-003:C02",
+        "RF-INI-RESUMO-006:C01"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "19:30: dia em andamento, convite no topo da pilha",
+      "roteiro": "painel-andamento",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 4167)",
+      "sha": "96171cf5",
+      "capturado_em": "2026-12-24T00:19:15",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-painel-aviso-dispensado-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "InicioPainel",
+      "estado": "andamento",
+      "rfs": [
+        "RF-INI-RESUMO-002"
+      ],
+      "criterios": [
+        "RF-INI-RESUMO-002:C03"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Depois de dispensar o convite: o aviso do cardápio sobe (o protótipo do painel não desenha este estado)",
+      "roteiro": "painel-aviso-dispensado",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 4167)",
+      "sha": "96171cf5",
+      "capturado_em": "2026-12-24T00:20:02",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-painel-aviso-nao-volta-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "InicioPainel",
+      "estado": "andamento",
+      "rfs": [
+        "RF-INI-RESUMO-002"
+      ],
+      "criterios": [
+        "RF-INI-RESUMO-002:C05"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "O aviso do rascunho foi dispensado e não volta na abertura seguinte (o protótipo do painel não desenha este estado)",
+      "roteiro": "painel-aviso-nao-volta",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 4167)",
+      "sha": "96171cf5",
+      "capturado_em": "2026-12-24T00:20:11",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-painel-carregando-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "InicioPainel",
+      "estado": "carregando",
+      "rfs": [
+        "RF-INI-RESUMO-007"
+      ],
+      "criterios": [
+        "RF-INI-RESUMO-007:C05"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Primeira abertura: espaços reservados",
+      "roteiro": "painel-carregando",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 4167)",
+      "sha": "96171cf5",
+      "capturado_em": "2026-12-24T00:19:55",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-painel-carregando-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "InicioPainel",
+      "estado": "carregando",
+      "rfs": [
+        "RF-INI-RESUMO-007"
+      ],
+      "criterios": [
+        "RF-INI-RESUMO-007:C05"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Primeira abertura: espaços reservados",
+      "roteiro": "painel-carregando",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 4167)",
+      "sha": "96171cf5",
+      "capturado_em": "2026-12-24T00:19:58",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-painel-com-atalhos-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "InicioPainel",
+      "estado": "andamento",
+      "rfs": [
+        "RF-INI-ATALHO-001"
+      ],
+      "criterios": [
+        "RF-INI-ATALHO-001:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Atalhos escolhidos: Receitas e Medidas (o protótipo do painel não desenha este estado)",
+      "roteiro": "painel-com-atalhos",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 4167)",
+      "sha": "96171cf5",
+      "capturado_em": "2026-12-24T00:20:40",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-painel-com-atalhos-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "InicioPainel",
+      "estado": "andamento",
+      "rfs": [
+        "RF-INI-ATALHO-001"
+      ],
+      "criterios": [
+        "RF-INI-ATALHO-001:C02"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Atalhos escolhidos: Receitas e Medidas (o protótipo do painel não desenha este estado)",
+      "roteiro": "painel-com-atalhos",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 4167)",
+      "sha": "96171cf5",
+      "capturado_em": "2026-12-24T00:20:43",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-painel-convite-resolvido-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "InicioPainel",
+      "estado": "andamento",
+      "rfs": [
+        "RF-INI-RESUMO-002"
+      ],
+      "criterios": [
+        "RF-INI-RESUMO-002:C01",
+        "RF-INI-RESUMO-002:C04"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "O convite foi reenviado: só o rascunho do cardápio pede ação (o protótipo do painel não desenha este estado)",
+      "roteiro": "painel-convite-resolvido",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 4167)",
+      "sha": "96171cf5",
+      "capturado_em": "2026-12-24T00:20:05",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-painel-de-madrugada-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "InicioPainel",
+      "estado": "andamento",
+      "rfs": [
+        "RF-INI-RESUMO-001"
+      ],
+      "criterios": [
+        "RF-INI-RESUMO-001:C04"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "23:00: ainda é noite (o protótipo do painel não desenha este estado)",
+      "roteiro": "painel-de-madrugada",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 4167)",
+      "sha": "96171cf5",
+      "capturado_em": "2026-12-24T00:20:37",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-painel-em-lisboa-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "InicioPainel",
+      "estado": "andamento",
+      "rfs": [
+        "RF-INI-RESUMO-001"
+      ],
+      "criterios": [
+        "RF-INI-RESUMO-001:C05"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "9:00 em Lisboa, 4:00 em Nova York: \"Bom dia\" (o protótipo do painel não desenha este estado)",
+      "roteiro": "painel-em-lisboa",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 4167)",
+      "sha": "96171cf5",
+      "capturado_em": "2026-12-24T00:20:23",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-painel-erro-saude-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "InicioPainel",
+      "estado": "erroSaude",
+      "rfs": [
+        "RF-INI-RESUMO-007",
+        "RF-INI-PAINEL-007",
+        "RF-INI-PAINEL-008"
+      ],
+      "criterios": [
+        "RF-INI-PAINEL-007:C05",
+        "RF-INI-PAINEL-008:C08",
+        "RF-INI-RESUMO-007:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Saúde fora do ar: erro nos widgets de saúde, no Dia completo e na Sequência",
+      "roteiro": "painel-erro-saude",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 4167)",
+      "sha": "96171cf5",
+      "capturado_em": "2026-12-24T00:19:45",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-painel-erro-saude-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "InicioPainel",
+      "estado": "erroSaude",
+      "rfs": [
+        "RF-INI-RESUMO-007",
+        "RF-INI-PAINEL-007",
+        "RF-INI-PAINEL-008"
+      ],
+      "criterios": [
+        "RF-INI-PAINEL-007:C05",
+        "RF-INI-PAINEL-008:C08",
+        "RF-INI-RESUMO-007:C01"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Saúde fora do ar: erro nos widgets de saúde, no Dia completo e na Sequência",
+      "roteiro": "painel-erro-saude",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 4167)",
+      "sha": "96171cf5",
+      "capturado_em": "2026-12-24T00:19:48",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-painel-feito-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "InicioPainel",
+      "estado": "feito",
+      "rfs": [
+        "RF-INI-PAINEL-007",
+        "RF-INI-PAINEL-008",
+        "RF-INI-PAINEL-009"
+      ],
+      "criterios": [
+        "RF-INI-PAINEL-007:C01",
+        "RF-INI-PAINEL-007:C04",
+        "RF-INI-PAINEL-008:C02",
+        "RF-INI-PAINEL-009:C03"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "21:30: dia completo de todos, com a comemoração",
+      "roteiro": "painel-feito",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 4167)",
+      "sha": "96171cf5",
+      "capturado_em": "2026-12-24T00:19:30",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-painel-feito-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "InicioPainel",
+      "estado": "feito",
+      "rfs": [
+        "RF-INI-PAINEL-007",
+        "RF-INI-PAINEL-008",
+        "RF-INI-PAINEL-009"
+      ],
+      "criterios": [
+        "RF-INI-PAINEL-007:C01",
+        "RF-INI-PAINEL-007:C04",
+        "RF-INI-PAINEL-008:C02",
+        "RF-INI-PAINEL-009:C03"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "21:30: dia completo de todos, com a comemoração",
+      "roteiro": "painel-feito",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 4167)",
+      "sha": "96171cf5",
+      "capturado_em": "2026-12-24T00:19:36",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-painel-feito-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "InicioPainel",
+      "estado": "feito",
+      "rfs": [
+        "RF-INI-PAINEL-007",
+        "RF-INI-PAINEL-008",
+        "RF-INI-PAINEL-009"
+      ],
+      "criterios": [
+        "RF-INI-PAINEL-007:C01",
+        "RF-INI-PAINEL-007:C04",
+        "RF-INI-PAINEL-008:C02",
+        "RF-INI-PAINEL-009:C03"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "21:30: dia completo de todos, com a comemoração",
+      "roteiro": "painel-feito",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 4167)",
+      "sha": "96171cf5",
+      "capturado_em": "2026-12-24T00:19:40",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-painel-feito-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "InicioPainel",
+      "estado": "feito",
+      "rfs": [
+        "RF-INI-PAINEL-007",
+        "RF-INI-PAINEL-008",
+        "RF-INI-PAINEL-009"
+      ],
+      "criterios": [
+        "RF-INI-PAINEL-007:C01",
+        "RF-INI-PAINEL-007:C04",
+        "RF-INI-PAINEL-008:C02",
+        "RF-INI-PAINEL-009:C03"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "21:30: dia completo de todos, com a comemoração",
+      "roteiro": "painel-feito",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 4167)",
+      "sha": "96171cf5",
+      "capturado_em": "2026-12-24T00:19:33",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-painel-guia-alimentacao-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "InicioPainel",
+      "estado": "guiaAlimentacao",
+      "rfs": [
+        "RF-INI-PASSOS-004"
+      ],
+      "criterios": [
+        "RF-INI-PASSOS-004:C02",
+        "RF-INI-PASSOS-004:C06"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Guia na aba Alimentação: \"1 de 4 passos feitos\", \"4 de 7 receitas\"",
+      "roteiro": "painel-guia-alimentacao",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 4167)",
+      "sha": "96171cf5",
+      "capturado_em": "2026-12-24T00:19:05",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-painel-guia-da-outra-administradora-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "InicioPainel",
+      "estado": "andamento",
+      "rfs": [
+        "RF-INI-PASSOS-003"
+      ],
+      "criterios": [
+        "RF-INI-PASSOS-003:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Marina, a outra administradora da mesma família, ainda vê o guia que Guilherme dispensou (o protótipo do painel não desenha este estado)",
+      "roteiro": "painel-guia-da-outra-administradora",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 4167)",
+      "sha": "96171cf5",
+      "capturado_em": "2026-12-24T00:20:20",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-painel-guia-dispensado-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "InicioPainel",
+      "estado": "andamento",
+      "rfs": [
+        "RF-INI-PASSOS-003"
+      ],
+      "criterios": [
+        "RF-INI-PASSOS-003:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "O guia foi dispensado e não volta; o aviso do cardápio aparece no lugar (o protótipo do painel não desenha este estado)",
+      "roteiro": "painel-guia-dispensado",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 4167)",
+      "sha": "96171cf5",
+      "capturado_em": "2026-12-24T00:20:17",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-painel-guia-saude-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "InicioPainel",
+      "estado": "guiaSaude",
+      "rfs": [
+        "RF-INI-PASSOS-004"
+      ],
+      "criterios": [
+        "RF-INI-PASSOS-004:C03"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Guia na aba Saúde: treino e plano feitos",
+      "roteiro": "painel-guia-saude",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 4167)",
+      "sha": "96171cf5",
+      "capturado_em": "2026-12-24T00:19:09",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-painel-nada-pendente-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "InicioPainel",
+      "estado": "andamento",
+      "rfs": [
+        "RF-INI-PASSOS-004",
+        "RF-INI-RESUMO-002"
+      ],
+      "criterios": [
+        "RF-INI-RESUMO-002:C06",
+        "RF-INI-PASSOS-004:C05"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "12:30: sem avisos e sem guia, com o cardápio aprovado (o protótipo do painel não desenha este estado)",
+      "roteiro": "painel-nada-pendente",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 4167)",
+      "sha": "96171cf5",
+      "capturado_em": "2026-12-24T00:20:34",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-painel-sem-conexao-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "InicioPainel",
+      "estado": "semConexao",
+      "rfs": [
+        "RF-INI-RESUMO-007"
+      ],
+      "criterios": [
+        "RF-INI-RESUMO-007:C02",
+        "RF-INI-RESUMO-007:C03"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "\"Sem conexão, mostrando dados de 18:42\"",
+      "roteiro": "painel-sem-conexao",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 4167)",
+      "sha": "96171cf5",
+      "capturado_em": "2026-12-24T00:19:52",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-painel-sequencia-zerada-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "InicioPainel",
+      "estado": "sequenciaZerada",
+      "rfs": [
+        "RF-INI-PAINEL-008",
+        "RF-INI-RESUMO-001"
+      ],
+      "criterios": [
+        "RF-INI-PAINEL-008:C03",
+        "RF-INI-RESUMO-001:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "\"0 dias\" e \"Recorde: 12 dias\"",
+      "roteiro": "painel-sequencia-zerada",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 4167)",
+      "sha": "96171cf5",
+      "capturado_em": "2026-12-24T00:19:42",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-painel-treino-em-andamento-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "InicioPainel",
+      "estado": "treinoEmAndamento",
+      "rfs": [
+        "RF-INI-PAINEL-004"
+      ],
+      "criterios": [
+        "RF-INI-PAINEL-004:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "18:20: \"Em andamento\" e \"Voltar ao treino\"",
+      "roteiro": "painel-treino-em-andamento",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 4167)",
+      "sha": "96171cf5",
+      "capturado_em": "2026-12-24T00:19:27",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-painel-vazio-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "InicioPainel",
+      "estado": "vazio",
+      "rfs": [
+        "RF-INI-PAINEL-003",
+        "RF-INI-PAINEL-004",
+        "RF-INI-PAINEL-005",
+        "RF-INI-PAINEL-006",
+        "RF-INI-PAINEL-009",
+        "RF-INI-PAINEL-011",
+        "RF-INI-PAINEL-012",
+        "RF-INI-PASSOS-004",
+        "RF-INI-RESUMO-001"
+      ],
+      "criterios": [
+        "RF-INI-PAINEL-003:C03",
+        "RF-INI-PAINEL-004:C03",
+        "RF-INI-PAINEL-005:C03",
+        "RF-INI-PAINEL-006:C03",
+        "RF-INI-PAINEL-009:C01",
+        "RF-INI-PAINEL-011:C04",
+        "RF-INI-PAINEL-012:C04",
+        "RF-INI-PASSOS-004:C01",
+        "RF-INI-RESUMO-001:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "9:00: família nova, guia na aba Família, widgets vazios e sem o resumo do dia",
+      "roteiro": "painel-vazio",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 4167)",
+      "sha": "96171cf5",
+      "capturado_em": "2026-12-24T00:18:53",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-painel-vazio-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "InicioPainel",
+      "estado": "vazio",
+      "rfs": [
+        "RF-INI-PAINEL-003",
+        "RF-INI-PAINEL-004",
+        "RF-INI-PAINEL-005",
+        "RF-INI-PAINEL-006",
+        "RF-INI-PAINEL-009",
+        "RF-INI-PAINEL-011",
+        "RF-INI-PAINEL-012",
+        "RF-INI-PASSOS-004",
+        "RF-INI-RESUMO-001"
+      ],
+      "criterios": [
+        "RF-INI-PAINEL-003:C03",
+        "RF-INI-PAINEL-004:C03",
+        "RF-INI-PAINEL-005:C03",
+        "RF-INI-PAINEL-006:C03",
+        "RF-INI-PAINEL-009:C01",
+        "RF-INI-PAINEL-011:C04",
+        "RF-INI-PAINEL-012:C04",
+        "RF-INI-PASSOS-004:C01",
+        "RF-INI-RESUMO-001:C01"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "9:00: família nova, guia na aba Família, widgets vazios e sem o resumo do dia",
+      "roteiro": "painel-vazio",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 4167)",
+      "sha": "96171cf5",
+      "capturado_em": "2026-12-24T00:18:58",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-painel-vazio-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "InicioPainel",
+      "estado": "vazio",
+      "rfs": [
+        "RF-INI-PAINEL-003",
+        "RF-INI-PAINEL-004",
+        "RF-INI-PAINEL-005",
+        "RF-INI-PAINEL-006",
+        "RF-INI-PAINEL-009",
+        "RF-INI-PAINEL-011",
+        "RF-INI-PAINEL-012",
+        "RF-INI-PASSOS-004",
+        "RF-INI-RESUMO-001"
+      ],
+      "criterios": [
+        "RF-INI-PAINEL-003:C03",
+        "RF-INI-PAINEL-004:C03",
+        "RF-INI-PAINEL-005:C03",
+        "RF-INI-PAINEL-006:C03",
+        "RF-INI-PAINEL-009:C01",
+        "RF-INI-PAINEL-011:C04",
+        "RF-INI-PAINEL-012:C04",
+        "RF-INI-PASSOS-004:C01",
+        "RF-INI-RESUMO-001:C01"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "9:00: família nova, guia na aba Família, widgets vazios e sem o resumo do dia",
+      "roteiro": "painel-vazio",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 4167)",
+      "sha": "96171cf5",
+      "capturado_em": "2026-12-24T00:19:01",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-painel-vazio-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "InicioPainel",
+      "estado": "vazio",
+      "rfs": [
+        "RF-INI-PAINEL-003",
+        "RF-INI-PAINEL-004",
+        "RF-INI-PAINEL-005",
+        "RF-INI-PAINEL-006",
+        "RF-INI-PAINEL-009",
+        "RF-INI-PAINEL-011",
+        "RF-INI-PAINEL-012",
+        "RF-INI-PASSOS-004",
+        "RF-INI-RESUMO-001"
+      ],
+      "criterios": [
+        "RF-INI-PAINEL-003:C03",
+        "RF-INI-PAINEL-004:C03",
+        "RF-INI-PAINEL-005:C03",
+        "RF-INI-PAINEL-006:C03",
+        "RF-INI-PAINEL-009:C01",
+        "RF-INI-PAINEL-011:C04",
+        "RF-INI-PAINEL-012:C04",
+        "RF-INI-PASSOS-004:C01",
+        "RF-INI-RESUMO-001:C01"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "9:00: família nova, guia na aba Família, widgets vazios e sem o resumo do dia",
+      "roteiro": "painel-vazio",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 4167)",
+      "sha": "96171cf5",
+      "capturado_em": "2026-12-24T00:18:55",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-painel-virada-da-saudacao-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "InicioPainel",
+      "estado": "andamento",
+      "rfs": [
+        "RF-INI-RESUMO-001"
+      ],
+      "criterios": [
+        "RF-INI-RESUMO-001:C06"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Aberto às 11:59, passa das 12:00 e a saudação vira \"Boa tarde\" (o protótipo do painel não desenha este estado)",
+      "roteiro": "painel-virada-da-saudacao",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 4167)",
+      "sha": "96171cf5",
+      "capturado_em": "2026-12-24T00:20:31",
+      "origem": "playwright"
+    },
+    {
       "arquivo": "web-personalizar-atalhos-compact.png",
       "tipo": "imagem",
       "plataforma": "web",
@@ -3448,6 +4421,5 @@
       "capturado_em": "2026-12-18T15:33:25",
       "origem": "playwright"
     }
-  ],
-  "atualizado": "2026-12-23T12:15:21"
+  ]
 }

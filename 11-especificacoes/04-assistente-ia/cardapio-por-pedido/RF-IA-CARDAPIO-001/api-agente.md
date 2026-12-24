@@ -7,8 +7,8 @@ rf: RF-IA-CARDAPIO-001
 componente: api-agente
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/cardapio-por-pedido/historias-de-usuario, 10-revisoes-de-requisitos/04-assistente-ia]
 afeta: [api-agente]
-base: 01fc29a2fdcd72ba
-atualizado: 2026-12-14
+base: 57509e15b3a4b747
+atualizado: 2026-12-24
 ---
 
 # RF-IA-CARDAPIO-001 · api-agente — Gerar o cardápio da semana com pedidos
@@ -117,7 +117,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-IA-CARDAPIO-004` | `44d0d2598c48c901` |
 | RN | `RN-IA-CARDAPIO-005` | `6c21af7fd68e9e5e` |
 | Contrato | `codigo/contratos/agent/queries/GetConversation.v1.json` | `6081e6d66b13e00f` |
-| Contrato | `codigo/contratos/nutrition/commands/GenerateWeeklyMenu.v1.json` | `3b1200bd9756da4f` |
+| Contrato | `codigo/contratos/nutrition/commands/GenerateWeeklyMenu.v1.json` | `ef9f23e8cffd8809` |
 | Ferramenta | `generate_weekly_menu` | `199af211efc35a48` |
 | Ferramenta | `get_weekly_menu` | `6a6e595e3c6dcaf1` |
 | Ferramenta | `search_foods`, `search_recipes` | `c4196a3e9febb63d` |
@@ -139,3 +139,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-13 | base alterada | RF `RF-IA-CARDAPIO-001` (de2dc3b9→37cf9325) |
 | 2026-12-14 | base alterada | Contrato `codigo/contratos/agent/queries/GetConversation.v1.json` (70963a04→6081e6d6) |
 | 2026-12-14 | base alterada | Contrato `codigo/contratos/nutrition/commands/GenerateWeeklyMenu.v1.json` (ba89d172→3b1200bd) |
+| 2026-12-24 | base alterada | Contrato `codigo/contratos/nutrition/commands/GenerateWeeklyMenu.v1.json` (3b1200bd→ef9f23e8) |

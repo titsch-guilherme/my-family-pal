@@ -1,0 +1,19 @@
+/* Assistente (approved prototype assistente-ia/Assistente). */
+.ast-greeting { margin-block: auto; }
+.ast-open { align-self: flex-start; text-decoration: none; }
+.ast-actions-end { align-self: flex-end; margin-top: 0; }
+.mfp-pane > .ast-composer { flex: none; }
+/* Same centered column as the bar and the body from medium up. */
+@media (min-width: 600px) { .mfp-pane > .ast-composer { padding-inline: max(var(--mfp-space-6), calc((100% - 720px) / 2)); } }
+
+/* Conversas (approved prototype assistente-ia/HistoricoConversas). */
+.ast-list { margin: 0; padding: 0; list-style: none; border: 1px solid var(--mfp-border-default); border-radius: var(--mfp-radius-lg); background: var(--mfp-bg-surface); overflow: hidden; flex: none; }
+.ast-row { display: flex; align-items: center; }
+.ast-row > .mfp-list-item { flex: 1; min-width: 0; text-align: start; }
+.ast-row > .mfp-icon-button { flex: none; margin-right: 4px; }
+.ast-foot { display: flex; flex-direction: column; gap: var(--mfp-space-3); }
+.ast-note { margin: 0; font: 400 13px/1.45 var(--mfp-font-sans); color: var(--mfp-text-secondary); }
+.ast-delete-all { align-self: flex-start; color: var(--mfp-danger-fg); }
+.ast-resolved { font: 500 13px/1.4 var(--mfp-font-sans); color: var(--mfp-text-secondary); }
+/* Internal screens without the TabBar: the snackbar sits 24 px from the bottom, as `mfp-snackbar-host--no-tabbar` (DEC-1050). */
+body:has(.ast-list) .mfp-snackbar-host { bottom: var(--mfp-space-6); }

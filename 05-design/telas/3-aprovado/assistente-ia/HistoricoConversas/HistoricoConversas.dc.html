@@ -34,6 +34,7 @@
 .sx-row > .mfp-list-item { flex: 1; min-width: 0; text-decoration: none; color: inherit; }
 .sx-row > .mfp-icon-button { flex: none; margin-right: 4px; }
 .mfp-empty-state { margin-block: auto; }
+.proto-snackbar { bottom: var(--mfp-space-6); }
 
 </style>
 </helmet>
@@ -115,7 +116,7 @@
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1020}}'>
-const CFG = {"name": "HistoricoConversas", "title": "Conversas", "tbc": "", "links": [["Assistente", "inicio"], ["Assistente", "retomada"], ["HistoricoConversas", "lista"], ["HistoricoConversas", "apagar"], ["HistoricoConversas", "apagada"], ["HistoricoConversas", "apagar-tudo"], ["HistoricoConversas", "vazia"], ["AcoesDoAssistente", "lista"], ["ConexaoMcp", "conectado"]], "overlays": ["apagar", "tudo"], "states": [{"id": "lista", "label": "Conversas guardadas (RF-IA-CONVERSA-009)", "back": ["Assistente", "inicio"]}, {"id": "apagar", "label": "Apagar uma conversa (RF-IA-CONVERSA-009)", "back": ["Assistente", "inicio"], "overlay": "apagar"}, {"id": "apagada", "label": "Conversa apagada (RF-IA-CONVERSA-009)", "back": ["Assistente", "inicio"], "snack": "Conversa apagada"}, {"id": "apagar-tudo", "label": "Apagar todas as conversas (RF-IA-CONVERSA-009)", "back": ["Assistente", "inicio"], "overlay": "tudo"}, {"id": "vazia", "label": "Nenhuma conversa guardada (RF-IA-CONVERSA-009)", "back": ["Assistente", "inicio"]}, {"id": "comMcp", "label": "Pessoa liberada para o MCP: entrada Conectar outra IA (RF-IA-MCP-002)", "back": ["Assistente", "inicio"]}, {"id": "vaziaComMcp", "label": "Pessoa liberada, nenhuma conversa guardada (RF-IA-MCP-002)", "back": ["Assistente", "inicio"]}]};
+const CFG = {"name": "HistoricoConversas", "title": "Conversas", "tbc": "", "links": [["Assistente", "inicio"], ["Assistente", "retomada"], ["HistoricoConversas", "lista"], ["HistoricoConversas", "apagar"], ["HistoricoConversas", "apagada"], ["HistoricoConversas", "apagar-tudo"], ["HistoricoConversas", "vazia"], ["AcoesDoAssistente", "lista"], ["ConexaoMcp", "conectado"]], "overlays": ["apagar", "tudo"], "states": [{"id": "lista", "label": "Conversas guardadas (RF-IA-CONVERSA-009)", "back": ["Assistente", "inicio"], "tabs": false}, {"id": "apagar", "label": "Apagar uma conversa (RF-IA-CONVERSA-009)", "back": ["Assistente", "inicio"], "tabs": false, "overlay": "apagar"}, {"id": "apagada", "label": "Conversa apagada (RF-IA-CONVERSA-009)", "back": ["Assistente", "inicio"], "tabs": false, "snack": "Conversa apagada"}, {"id": "apagar-tudo", "label": "Apagar todas as conversas (RF-IA-CONVERSA-009)", "back": ["Assistente", "inicio"], "tabs": false, "overlay": "tudo"}, {"id": "vazia", "label": "Nenhuma conversa guardada (RF-IA-CONVERSA-009)", "back": ["Assistente", "inicio"], "tabs": false}, {"id": "comMcp", "label": "Pessoa liberada para o MCP: entrada Conectar outra IA (RF-IA-MCP-002)", "back": ["Assistente", "inicio"], "tabs": false}, {"id": "vaziaComMcp", "label": "Pessoa liberada, nenhuma conversa guardada (RF-IA-MCP-002)", "back": ["Assistente", "inicio"], "tabs": false}]};
 class Component extends DCLogic {
   renderVals() {
     const q = new URLSearchParams(window.location.search);

@@ -15,8 +15,8 @@ atualizado: 2026-12-13
 | Ferramenta MCP | Operação da API de gestão | Papel | Confirmação |
 |---|---|---|---|
 | `list_operators` | `QRY-AdminListOperators` | Admin da plataforma | — |
-| `invite_operator` | `CMD-AdminInviteOperator` | Admin da plataforma | duas etapas |
-| `change_operator_roles` | `CMD-AdminChangeOperatorRoles` | Admin da plataforma | duas etapas |
+| `invite_operator` | `CMD-AdminInviteOperator` | Admin da plataforma | duas etapas + passkey |
+| `change_operator_roles` | `CMD-AdminChangeOperatorRoles` | Admin da plataforma | duas etapas + passkey |
 | `deactivate_operator` | `CMD-AdminDeactivateOperator` | Admin da plataforma | duas etapas + passkey |
 | `reset_operator_factors` | `CMD-AdminResetOperatorFactors` | Admin da plataforma | duas etapas + passkey |
 | `sign_out_everywhere` | `CMD-AdminSignOutEverywhere` (do próprio operador) | todos | duas etapas |

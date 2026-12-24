@@ -46,6 +46,11 @@ export class MemoryConversationRepository implements ConversationRepository {
     for (const conversationId of [...(this.#byUser.get(userId)?.keys() ?? [])]) await this.delete(userId, conversationId);
   }
 
+  async erase(userId: string): Promise<void> {
+    await this.deleteAll(userId);
+    for (const own of [this.#sent, this.#actions]) for (const key of own.keys()) if (key.startsWith(`${userId} `)) own.delete(key);
+  }
+
   findSent(userId: string, clientMessageId: string): Promise<SentRequest | undefined> {
     return Promise.resolve(this.#sent.get(`${userId} ${clientMessageId}`));
   }
