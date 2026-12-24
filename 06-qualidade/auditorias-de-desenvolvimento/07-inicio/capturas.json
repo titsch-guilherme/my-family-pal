@@ -2925,9 +2925,9 @@
       "tema": "claro",
       "descricao": "Sem conexão, tocar em \"Gerar cardápio\": aviso de ação indisponível",
       "roteiro": "inicio-acao-sem-conexao",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3600: servidor desta worktree (pid 8941)",
-      "sha": "827539562",
-      "capturado_em": "2026-12-18T15:33:14",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 1365)",
+      "sha": "7abbae2e4",
+      "capturado_em": "2026-12-23T23:17:36",
       "origem": "playwright"
     },
     {
