@@ -1,5 +1,6 @@
 ---
 status: ativo
+resumo: "RF-IDF-AUTH-012 no web-app. A sessão ganha o estado `blocked`, o shell mostra a tela no lugar do app e apaga os dados da família do navegador; o token handler distingue conta bloqueada. Exceção à regra 20 na DEC-1660."
 ---
 # 2026-12-24: Conta bloqueada no web
 
