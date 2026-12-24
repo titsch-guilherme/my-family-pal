@@ -7862,6 +7862,7 @@
       "en-US": "Daily foods",
       "pt-BR": "Alimentos do dia a dia",
       "destinos": [
+        "android:foods",
         "web:foods"
       ],
       "nota": "Alimentos do dia a dia (RF-ALI-MACRO-013, RN-ALI-MACRO-017; protótipo MetaNutricional, estados ver e diaADia). Android e iPhone entram no PR de cada plataforma."
@@ -7873,6 +7874,7 @@
         "kcal"
       ],
       "destinos": [
+        "android:foods",
         "web:foods"
       ],
       "nota": "Alimentos do dia a dia (RF-ALI-MACRO-013, RN-ALI-MACRO-017; protótipo MetaNutricional, estados ver e diaADia). Android e iPhone entram no PR de cada plataforma."
@@ -7885,6 +7887,7 @@
         "kcal"
       ],
       "destinos": [
+        "android:foods",
         "web:foods"
       ],
       "nota": "Alimentos do dia a dia (RF-ALI-MACRO-013, RN-ALI-MACRO-017; protótipo MetaNutricional, estados ver e diaADia). Android e iPhone entram no PR de cada plataforma."
@@ -7893,6 +7896,7 @@
       "en-US": "What you eat every day outside the menu's meals. The menu takes these calories off your target.",
       "pt-BR": "O que você come todo dia fora das refeições do cardápio. O cardápio desconta essas calorias da sua meta.",
       "destinos": [
+        "android:foods",
         "web:foods"
       ],
       "nota": "Alimentos do dia a dia (RF-ALI-MACRO-013, RN-ALI-MACRO-017; protótipo MetaNutricional, estados ver e diaADia). Android e iPhone entram no PR de cada plataforma."
@@ -7904,6 +7908,7 @@
         "name"
       ],
       "destinos": [
+        "android:foods",
         "web:foods"
       ],
       "nota": "Alimentos do dia a dia (RF-ALI-MACRO-013, RN-ALI-MACRO-017; protótipo MetaNutricional, estados ver e diaADia). Android e iPhone entram no PR de cada plataforma."
@@ -7912,6 +7917,7 @@
       "en-US": "composite food",
       "pt-BR": "alimento composto",
       "destinos": [
+        "android:foods",
         "web:foods"
       ],
       "nota": "Alimentos do dia a dia (RF-ALI-MACRO-013, RN-ALI-MACRO-017; protótipo MetaNutricional, estados ver e diaADia). Android e iPhone entram no PR de cada plataforma."
@@ -7920,6 +7926,7 @@
       "en-US": "The list takes up to 20 foods.",
       "pt-BR": "A lista aceita até 20 alimentos.",
       "destinos": [
+        "android:foods",
         "web:foods"
       ],
       "nota": "Alimentos do dia a dia (RF-ALI-MACRO-013, RN-ALI-MACRO-017; protótipo MetaNutricional, estados ver e diaADia). Android e iPhone entram no PR de cada plataforma."
@@ -7928,6 +7935,7 @@
       "en-US": "Set the target before adding daily foods.",
       "pt-BR": "Defina a meta antes de adicionar alimentos do dia a dia.",
       "destinos": [
+        "android:foods",
         "web:foods"
       ],
       "nota": "Alimentos do dia a dia (RF-ALI-MACRO-013, RN-ALI-MACRO-017; protótipo MetaNutricional, estados ver e diaADia). Android e iPhone entram no PR de cada plataforma."

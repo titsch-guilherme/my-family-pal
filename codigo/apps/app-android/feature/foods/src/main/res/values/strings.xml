@@ -233,6 +233,14 @@
     <string name="targets_who_sees_body">Adults in the family see and change each other\'s targets. Dependents only see their own.</string>
     <string name="targets_change">Change the target</string>
     <string name="targets_calculate_suggested">Calculate a suggested target</string>
+    <string name="targets_daily_foods">Daily foods</string>
+    <string name="targets_daily_foods_one">1 food · %1$s kcal per day</string>
+    <string name="targets_daily_foods_count">%1$s foods · %2$s kcal per day</string>
+    <string name="targets_daily_foods_note">What you eat every day outside the menu\'s meals. The menu takes these calories off your target.</string>
+    <string name="targets_daily_foods_note_of">What %1$s eats every day outside the menu\'s meals. The menu takes these calories off the target.</string>
+    <string name="targets_composite_food">composite food</string>
+    <string name="targets_error_too_many_daily_foods">The list takes up to 20 foods.</string>
+    <string name="targets_error_targets_required">Set the target before adding daily foods.</string>
     <string name="targets_history">Change history</string>
     <string name="targets_remove">Remove the target</string>
     <string name="targets_empty_title">You don\'t have a target yet</string>

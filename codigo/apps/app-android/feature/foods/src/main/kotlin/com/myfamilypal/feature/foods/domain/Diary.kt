@@ -126,7 +126,27 @@ data class RecentAndFavorites(val recent: List<QuickItem>, val favorites: List<Q
 
 data class TargetsHistoryItem(val targets: Targets, val changedBy: String, val changedAt: String)
 
-data class MemberTargets(val targets: Targets?, val staleSuggestion: Boolean, val history: List<TargetsHistoryItem> = emptyList())
+/** What a member with a target eats every day outside the menu's meals (RF-ALI-MACRO-013). */
+data class DailyFood(
+    val foodId: String,
+    val name: String,
+    val composite: Boolean,
+    val measureId: String,
+    val measureName: String,
+    val quantity: Double,
+    val baseAmount: Double,
+    val liquid: Boolean,
+    val values: Macros,
+)
+
+/** [totals]: what the menu takes off the target (RN-ALI-MACRO-017). */
+data class DailyFoods(val totals: Macros, val items: List<DailyFood>)
+
+/** Amount of a daily food, in one of the food's measures or a universal one. */
+data class DailyAmount(val measureId: String, val quantity: Double)
+
+/** [dailyFoods] null: no target, or no daily food. */
+data class MemberTargets(val targets: Targets?, val staleSuggestion: Boolean, val history: List<TargetsHistoryItem> = emptyList(), val dailyFoods: DailyFoods? = null)
 
 data class DietaryRestrictions(val diet: String?, val restrictions: List<String>, val excludedAllergens: List<String>)
 

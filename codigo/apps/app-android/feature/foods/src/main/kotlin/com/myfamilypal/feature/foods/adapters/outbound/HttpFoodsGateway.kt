@@ -3,20 +3,21 @@ package com.myfamilypal.feature.foods.adapters.outbound
 import com.myfamilypal.core.common.MfpError
 import com.myfamilypal.core.common.MfpResult
 import com.myfamilypal.core.common.map
-import com.myfamilypal.core.contracts.CommandResult
 import com.myfamilypal.core.contracts.AddFoodMeasureBody
 import com.myfamilypal.core.contracts.AddFoodToFamilyCatalogBody
 import com.myfamilypal.core.contracts.BarcodeLookupDto
 import com.myfamilypal.core.contracts.CommandAck
+import com.myfamilypal.core.contracts.CommandResult
+import com.myfamilypal.core.contracts.CompositeIngredientBody
 import com.myfamilypal.core.contracts.CopyDiaryMealBody
 import com.myfamilypal.core.contracts.CreateCompositeFoodBody
 import com.myfamilypal.core.contracts.CreateFoodBody
+import com.myfamilypal.core.contracts.DailyFoodDto
 import com.myfamilypal.core.contracts.DiaryEntryDto
 import com.myfamilypal.core.contracts.DiaryEntryRefBody
 import com.myfamilypal.core.contracts.DietaryRestrictionsDto
 import com.myfamilypal.core.contracts.EntryIdsResult
 import com.myfamilypal.core.contracts.FamilyContracts
-import com.myfamilypal.core.contracts.CompositeIngredientBody
 import com.myfamilypal.core.contracts.FoodBasisDto
 import com.myfamilypal.core.contracts.FoodDetailDto
 import com.myfamilypal.core.contracts.FoodDiaryDto
@@ -39,16 +40,18 @@ import com.myfamilypal.core.contracts.QuickItemDto
 import com.myfamilypal.core.contracts.RecentAndFavoritesDto
 import com.myfamilypal.core.contracts.RecipeItemDto
 import com.myfamilypal.core.contracts.RecipePageDto
+import com.myfamilypal.core.contracts.SetDailyFoodBody
 import com.myfamilypal.core.contracts.SetDietaryRestrictionsBody
 import com.myfamilypal.core.contracts.SetFavoriteItemBody
 import com.myfamilypal.core.contracts.SetFoodAllergensBody
 import com.myfamilypal.core.contracts.SetFoodMenuMealsBody
 import com.myfamilypal.core.contracts.SetMemberMacroTargetsBody
-import com.myfamilypal.core.contracts.toWire
 import com.myfamilypal.core.contracts.TargetsDto
 import com.myfamilypal.core.contracts.UpdateCompositeFoodBody
 import com.myfamilypal.core.contracts.UpdateDiaryEntryBody
 import com.myfamilypal.core.contracts.UpdateFoodBody
+import com.myfamilypal.core.contracts.dailyFoodAmount
+import com.myfamilypal.core.contracts.toWire
 import com.myfamilypal.core.networking.ApiClient
 import com.myfamilypal.core.networking.NutritionApi
 import com.myfamilypal.core.networking.ReadYourWrites
@@ -56,6 +59,9 @@ import com.myfamilypal.core.networking.ReadYourWrites.Companion.withMinVersion
 import com.myfamilypal.feature.foods.domain.BarcodeLookup
 import com.myfamilypal.feature.foods.domain.CompositeFoodInput
 import com.myfamilypal.feature.foods.domain.Composition
+import com.myfamilypal.feature.foods.domain.DailyAmount
+import com.myfamilypal.feature.foods.domain.DailyFood
+import com.myfamilypal.feature.foods.domain.DailyFoods
 import com.myfamilypal.feature.foods.domain.DiaryEntry
 import com.myfamilypal.feature.foods.domain.DietaryRestrictions
 import com.myfamilypal.feature.foods.domain.EntryKind
@@ -66,6 +72,7 @@ import com.myfamilypal.feature.foods.domain.FoodDiary
 import com.myfamilypal.feature.foods.domain.FoodIngredient
 import com.myfamilypal.feature.foods.domain.FoodInput
 import com.myfamilypal.feature.foods.domain.FoodPage
+import com.myfamilypal.feature.foods.domain.FoodServing
 import com.myfamilypal.feature.foods.domain.FoodSource
 import com.myfamilypal.feature.foods.domain.FoodSummary
 import com.myfamilypal.feature.foods.domain.FoodsContext
@@ -75,7 +82,6 @@ import com.myfamilypal.feature.foods.domain.KcalRange
 import com.myfamilypal.feature.foods.domain.LogItem
 import com.myfamilypal.feature.foods.domain.LogResult
 import com.myfamilypal.feature.foods.domain.Macros
-import com.myfamilypal.feature.foods.domain.FoodServing
 import com.myfamilypal.feature.foods.domain.Meal
 import com.myfamilypal.feature.foods.domain.MealStatus
 import com.myfamilypal.feature.foods.domain.MealSummary
@@ -96,6 +102,7 @@ import java.time.LocalDate
 import java.util.Locale
 import javax.inject.Inject
 import javax.inject.Singleton
+import kotlinx.serialization.json.JsonNull
 
 /**
  * HTTP adapter of [FoodsGateway] over `:core:networking`: servico-alimentacao (slug nutrition); the family and the role
@@ -226,9 +233,14 @@ class HttpFoodsGateway @Inject constructor(private val api: ApiClient, private v
         nutrition.command<SetFavoriteItemBody, CommandAck>(N.setFavoriteItem, SetFavoriteItemBody(familyId, memberId, itemKind.wire, itemId, favorite)).map { }
 
     override suspend fun getMemberMacroTargets(familyId: String, memberId: String, includeHistory: Boolean): MfpResult<MemberTargets> {
-        val params = buildMap { put("familyId", familyId); put("memberId", memberId); if (includeHistory) put("includeHistory", "true") }
+        val params = buildMap { put("familyId", familyId); put("memberId", memberId); if (includeHistory) put("includeHistory", "true"); put("locale", appLocale()) }
         return nutrition.query<MemberTargetsDto>(N.getMemberMacroTargets, params).map { r ->
-            MemberTargets(r.targets?.toDomain(), r.staleSuggestion, r.history.orEmpty().map { TargetsHistoryItem(it.targets.toDomain(), it.changedBy, it.changedAt) })
+            MemberTargets(
+                r.targets?.toDomain(),
+                r.staleSuggestion,
+                r.history.orEmpty().map { TargetsHistoryItem(it.targets.toDomain(), it.changedBy, it.changedAt) },
+                r.dailyFoods?.let { daily -> DailyFoods(daily.totals.toDomain(), daily.items.map { it.toDomain() }) },
+            )
         }
     }
 
@@ -240,6 +252,9 @@ class HttpFoodsGateway @Inject constructor(private val api: ApiClient, private v
     override suspend fun deleteMemberMacroTargets(familyId: String, memberId: String) =
         nutrition.command<MemberRefNutritionBody, CommandAck>(N.deleteMemberMacroTargets, MemberRefNutritionBody(familyId, memberId)).map { }
 
+    override suspend fun setDailyFood(familyId: String, memberId: String, foodId: String, amount: DailyAmount?) =
+        nutrition.command<SetDailyFoodBody, CommandAck>(N.setDailyFood, SetDailyFoodBody(familyId, memberId, foodId, amount?.let { dailyFoodAmount(it.measureId, it.quantity) } ?: JsonNull)).map { }
+
     override suspend fun getDietaryRestrictions(familyId: String, memberId: String) =
         nutrition.query<DietaryRestrictionsDto>(N.getDietaryRestrictions, mapOf("familyId" to familyId, "memberId" to memberId)).map { DietaryRestrictions(it.diet, it.restrictions, it.excludedAllergens) }
 
@@ -248,6 +263,7 @@ class HttpFoodsGateway @Inject constructor(private val api: ApiClient, private v
 }
 
 private fun MacrosDto.toDomain() = Macros(kcal, proteinG, carbsG, fatG)
+private fun DailyFoodDto.toDomain() = DailyFood(foodId, name, composite, measureId, measureName, quantity, baseAmount, baseUnit == "mL", values.toDomain())
 private fun Macros.dto() = MacrosDto(kcal, proteinG, carbsG, fatG)
 private fun NewMeasure.dto() = NewMeasureDto(kind, baseAmount, name, measureId)
 

@@ -4,7 +4,9 @@ import androidx.lifecycle.viewModelScope
 import com.myfamilypal.core.common.MfpResult
 import com.myfamilypal.feature.foods.application.DiaryUseCases
 import com.myfamilypal.feature.foods.application.FoodsUseCases
+import com.myfamilypal.feature.foods.domain.DailyAmount
 import com.myfamilypal.feature.foods.domain.DietaryRestrictions
+import com.myfamilypal.feature.foods.domain.FoodIngredient
 import com.myfamilypal.feature.foods.domain.HealthNoticeSeen
 import com.myfamilypal.feature.foods.domain.FoodsContext
 import com.myfamilypal.feature.foods.domain.MemberTargets
@@ -103,6 +105,33 @@ class TargetsViewModel @Inject constructor(diary: DiaryUseCases, useCases: Foods
         run({ diary.gateway.deleteMemberMacroTargets(s.context.familyId, s.memberId) }) {
             changes.changed()
             emit(FoodsEffect.Snackbar(FoodsNotice.TargetsRemoved))
+        }
+    }
+}
+
+/** RF-ALI-MACRO-013: the list and its commands; "Adicionar alimento" chooses the food in the two steps of [picker]. */
+@HiltViewModel
+class DailyFoodsViewModel @Inject constructor(diary: DiaryUseCases, useCases: FoodsUseCases, changes: FoodsChanges) : MemberDataViewModel<MemberTargets>(diary, useCases, changes) {
+    val picker = FoodPicker(useCases, viewModelScope)
+
+    override suspend fun fetch(context: FoodsContext, memberId: String) = diary.gateway.getMemberMacroTargets(context.familyId, memberId, includeHistory = false)
+
+    fun add() {
+        val s = current() ?: return
+        clearError()
+        picker.open(s.context)
+    }
+
+    /** A food already in the list has its amount replaced (RN-ALI-MACRO-017). A refusal stays on the quantity step. */
+    fun chosen(food: FoodIngredient) = set(food.foodId, DailyAmount(food.measureId, food.quantity)) { picker.close() }
+
+    fun remove(foodId: String) = set(foodId, null) {}
+
+    private fun set(foodId: String, amount: DailyAmount?, onDone: () -> Unit) {
+        val s = current() ?: return
+        run({ diary.gateway.setDailyFood(s.context.familyId, s.memberId, foodId, amount) }) {
+            changes.changed()
+            onDone()
         }
     }
 }

@@ -9,6 +9,11 @@ import com.myfamilypal.core.networking.ReadYourWrites
 import com.myfamilypal.core.testing.ContractSchemas
 import com.myfamilypal.core.testing.FakeSessionProvider
 import com.myfamilypal.feature.foods.adapters.outbound.HttpFoodsGateway
+import com.myfamilypal.feature.foods.domain.DailyAmount
+import com.myfamilypal.feature.foods.domain.DailyFood
+import com.myfamilypal.feature.foods.domain.DailyFoods
+import com.myfamilypal.feature.foods.domain.Macros
+import com.myfamilypal.feature.foods.domain.MemberTargets
 import com.myfamilypal.feature.foods.domain.PercentSplit
 import com.myfamilypal.feature.foods.domain.TargetsInput
 import io.ktor.client.engine.mock.MockEngine
@@ -37,7 +42,9 @@ class HttpFoodsGatewayTargetsTest {
     private val json = headersOf(HttpHeaders.ContentType, "application/json")
     private val bodies = mutableMapOf<String, JsonElement>()
 
-    private fun gateway() = HttpFoodsGateway(
+    private val locales = mutableListOf<String?>()
+
+    private fun gateway(answer: String = """{"commandId":"c-1","status":"accepted","aggregateId":"agg-1"}""") = HttpFoodsGateway(
         ApiClient(
             MfpHttpClient.create(
                 AppConfig(Environment.Dev, "https://dev.my-family-pal.com", "test", debug = true),
@@ -45,7 +52,8 @@ class HttpFoodsGatewayTargetsTest {
                 MockEngine { request ->
                     val name = request.url.encodedPath.substringAfterLast('/')
                     (request.body as? OutgoingContent.ByteArrayContent)?.bytes()?.decodeToString()?.let { bodies[name] = Json.parseToJsonElement(it) }
-                    respond("""{"commandId":"c-1","status":"accepted","aggregateId":"agg-1"}""", HttpStatusCode.OK, json)
+                    locales += request.url.parameters["locale"]
+                    respond(answer, HttpStatusCode.OK, json)
                 },
                 timeZone = { "America/Sao_Paulo" },
             ),
@@ -77,5 +85,25 @@ class HttpFoodsGatewayTargetsTest {
         assertIs<MfpResult.Success<Unit>>(r)
         val body = assertValid("SetMemberMacroTargets")
         assertEquals("percent", body.jsonObject["targets"]!!.jsonObject["mode"]?.jsonPrimitive?.content)
+    }
+
+    @Test
+    fun `RF-ALI-MACRO-013 a daily food goes with its amount, and null takes it off`() = runTest {
+        assertIs<MfpResult.Success<Unit>>(gateway().setDailyFood("f-1", "m-1", "alimento-maca", DailyAmount("gram", 30.5)))
+        val amount = assertValid("SetDailyFood").jsonObject["amount"]!!.jsonObject
+        assertEquals(listOf("gram", "30.5"), listOf("measureId", "quantity").map { amount[it]!!.jsonPrimitive.content })
+        assertIs<MfpResult.Success<Unit>>(gateway().setDailyFood("f-1", "m-1", "alimento-maca", null))
+        // The contract requires the key: the app's client leaves out what is null.
+        assertEquals(JsonNull, assertValid("SetDailyFood").jsonObject["amount"])
+    }
+
+    @Test
+    fun `RF-ALI-MACRO-013 the target comes with the daily foods, named in the app's language`() = runTest {
+        val item = """{"foodId":"a-1","name":"Café com leite","composite":true,"measureId":"m-9","measureName":"xícara","quantity":1,"baseAmount":210,"baseUnit":"mL","values":{"kcal":72.7,"proteinG":1.8,"carbsG":12.9,"fatG":1.7}}"""
+        val r = gateway("""{"targets":{"kcal":2200,"proteinG":138,"carbsG":248,"fatG":73,"mode":"grams"},"staleSuggestion":false,"dailyFoods":{"totals":{"kcal":72.7,"proteinG":1.8,"carbsG":12.9,"fatG":1.7},"items":[$item]}}""")
+            .getMemberMacroTargets("f-1", "m-1", includeHistory = false)
+        val values = Macros(72.7, 1.8, 12.9, 1.7)
+        assertEquals(DailyFoods(values, listOf(DailyFood("a-1", "Café com leite", true, "m-9", "xícara", 1.0, 210.0, true, values))), assertIs<MfpResult.Success<MemberTargets>>(r).value.dailyFoods)
+        assertTrue(locales.last() in setOf("pt-BR", "en-US"), "locale ${locales.last()}")
     }
 }

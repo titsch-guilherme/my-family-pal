@@ -76,6 +76,8 @@ sealed interface MfpRoute : NavKey {
     @Serializable data class MacroTargets(val memberId: String) : MfpRoute
     @Serializable data class MacroTargetsEdit(val memberId: String) : MfpRoute
     @Serializable data class MacroTargetsHistory(val memberId: String) : MfpRoute
+    /** Daily foods the menu takes off the target (RF-ALI-MACRO-013). */
+    @Serializable data class MacroTargetsDaily(val memberId: String) : MfpRoute
 
     /** Dieta e alergias de um membro: resumo, dieta e alergias. */
     @Serializable data class Restrictions(val memberId: String) : MfpRoute

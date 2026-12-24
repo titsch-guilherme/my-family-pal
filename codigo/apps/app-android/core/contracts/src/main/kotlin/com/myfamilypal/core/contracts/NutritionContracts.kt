@@ -3,6 +3,7 @@ package com.myfamilypal.core.contracts
 import kotlinx.serialization.EncodeDefault
 import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonNull
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
@@ -222,7 +223,39 @@ data class QuickItemDto(
 @Serializable data class SetFavoriteItemBody(val familyId: String, val memberId: String, val itemKind: String, val itemId: String, val favorite: Boolean)
 
 @Serializable data class TargetsHistoryItemDto(val targets: TargetsDto, val changedBy: String = "", val changedAt: String = "")
-@Serializable data class MemberTargetsDto(val targets: TargetsDto? = null, val staleSuggestion: Boolean = false, val history: List<TargetsHistoryItemDto>? = null)
+/** A food eaten every day outside the menu (RF-ALI-MACRO-013); [measureName] is a name, a kind or a universal id. */
+@Serializable
+data class DailyFoodDto(
+    val foodId: String,
+    val name: String,
+    val composite: Boolean = false,
+    val measureId: String,
+    val measureName: String,
+    val quantity: Double,
+    val baseAmount: Double,
+    val baseUnit: String,
+    val values: MacrosDto,
+)
+
+@Serializable data class DailyFoodsDto(val totals: MacrosDto, val items: List<DailyFoodDto> = emptyList())
+
+@Serializable
+data class MemberTargetsDto(
+    val targets: TargetsDto? = null,
+    val staleSuggestion: Boolean = false,
+    val history: List<TargetsHistoryItemDto>? = null,
+    val dailyFoods: DailyFoodsDto? = null,
+)
+
+/**
+ * The body of SetDailyFood. `amount` null takes the food off the list and the contract requires the key, which the
+ * app's client leaves out when null: it goes as a [JsonElement] (see [SetMemberMacroTargetsBody]). Build it with
+ * [dailyFoodAmount].
+ */
+@Serializable data class SetDailyFoodBody(val familyId: String, val memberId: String, val foodId: String, val amount: JsonElement)
+
+fun dailyFoodAmount(measureId: String, quantity: Double): JsonElement = buildJsonObject { put("measureId", measureId); put("quantity", quantity) }
+
 /**
  * The body of SetMemberMacroTargets. `targets` goes as a [JsonObject] because the contract requires `proteinG`,
  * `carbsG`, `fatG` and `mode` even when null or equal to the default, and the app's client leaves out both (review of
@@ -379,6 +412,7 @@ object NutritionContracts {
     val getMemberMacroTargets = q("GetMemberMacroTargets")
     val setMemberMacroTargets = c("SetMemberMacroTargets")
     val deleteMemberMacroTargets = c("DeleteMemberMacroTargets")
+    val setDailyFood = c("SetDailyFood")
     val getDietaryRestrictions = q("GetDietaryRestrictions")
     val setDietaryRestrictions = c("SetDietaryRestrictions")
 

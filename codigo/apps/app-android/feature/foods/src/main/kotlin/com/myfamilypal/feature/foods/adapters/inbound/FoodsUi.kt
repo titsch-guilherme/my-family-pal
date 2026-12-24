@@ -326,6 +326,8 @@ internal fun commandErrorText(error: ActionError): String = when (error.code) {
     "composite-cycle" -> stringResource(R.string.foods_error_composite_cycle)
     "composite-food" -> stringResource(R.string.foods_error_composite_food)
     "serving-too-large" -> stringResource(R.string.foods_error_serving_too_large)
+    "too-many-daily-foods" -> stringResource(R.string.targets_error_too_many_daily_foods)
+    "targets-required" -> stringResource(R.string.targets_error_targets_required)
     "already-in-family" -> stringResource(R.string.foods_already_in_family)
     else -> stringResource(R.string.foods_error_generic)
 }

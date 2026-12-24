@@ -3,6 +3,7 @@
 package com.myfamilypal.feature.foods.fake
 
 import com.myfamilypal.feature.foods.domain.DiaryEntry
+import com.myfamilypal.feature.foods.domain.DailyFood
 import com.myfamilypal.feature.foods.domain.DietaryRestrictions
 import com.myfamilypal.feature.foods.domain.EntryKind
 import com.myfamilypal.feature.foods.domain.ItemKind
@@ -230,6 +231,14 @@ internal val TARGETS: Map<String, FakeTargets> = mapOf(
     "lia" to FakeTargets(
         null,
         listOf(),
+    ),
+)
+
+/** Prototype MetaNutricional, state `diaADia`: 191 kcal a day (ART-DADOS-EXEMPLO, "alimento composto"). */
+internal val DAILY_FOODS: Map<String, List<DailyFood>> = mapOf(
+    "guilherme" to listOf(
+        DailyFood("alimento-cafe-com-leite", "Café com leite", composite = true, "medida-xicara", "xícara", 1.0, 210.0, liquid = false, Macros(72.7, 1.8, 12.9, 1.7)),
+        DailyFood("alimento-whey-protein", "Whey protein", composite = false, "gram", "gram", 30.0, 30.0, liquid = false, Macros(117.9, 24.0, 2.4, 1.2)),
     ),
 )
 

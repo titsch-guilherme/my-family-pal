@@ -48,6 +48,9 @@ interface FoodsGateway {
     suspend fun getMemberMacroTargets(familyId: String, memberId: String, includeHistory: Boolean): MfpResult<MemberTargets>
     suspend fun setMemberMacroTargets(familyId: String, memberId: String, targets: TargetsInput): MfpResult<Unit>
     suspend fun deleteMemberMacroTargets(familyId: String, memberId: String): MfpResult<Unit>
+
+    /** Puts [foodId] in the member's daily foods, or changes its amount; null takes it off (RF-ALI-MACRO-013). */
+    suspend fun setDailyFood(familyId: String, memberId: String, foodId: String, amount: DailyAmount?): MfpResult<Unit>
     suspend fun getDietaryRestrictions(familyId: String, memberId: String): MfpResult<DietaryRestrictions>
     suspend fun setDietaryRestrictions(familyId: String, memberId: String, diet: String?, restrictions: List<String>): MfpResult<Unit>
 }

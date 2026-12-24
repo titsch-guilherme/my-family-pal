@@ -228,6 +228,7 @@ class FoodsScreenshotTest(private val v: Variante<FoodsScreens>) {
                 type("Proteína", "30")
             },
             adicionar("RF-ALI-MACRO-003", "meta-nutricional-outro-adulto") { targets(member = "marina") },
+            adicionar("RF-ALI-MACRO-013", "meta-nutricional-dia-a-dia") { dailyFoods() }
             adicionar("RF-ALI-MACRO-008", "meta-nutricional-historico") { targetsHistory() },
             adicionar("RF-ALI-MACRO-005", "meta-nutricional-remover") {
                 targets()

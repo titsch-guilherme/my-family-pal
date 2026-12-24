@@ -6,7 +6,6 @@ import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
@@ -22,7 +21,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -75,7 +73,7 @@ private fun splitText(s: PercentSplit) = "${s.carbs}/${s.protein}/${s.fat}"
 
 /** Loads the member's data for one of these screens and shows [content] once it is there. */
 @Composable
-private fun <T> MemberFrame(
+internal fun <T> MemberFrame(
     title: String,
     state: Load<MemberData<T>>,
     snackbar: SnackbarHostState,
@@ -115,14 +113,6 @@ private fun TargetsSplit(t: Targets) {
             MfpMacroSplitRow(MfpMacro.Kind.Gordura, stringResource(R.string.nutrition_fat), s.fat, FoodsFormat.percent(s.fat), g(t.fatG)),
         ),
     )
-}
-
-@Composable
-private fun BigKcal(value: Double) {
-    Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-        BigNumber(DiaryFormat.kcal(value))
-        Text("kcal", Modifier.padding(bottom = 5.dp), color = MfpTheme.colors.textSecondary, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
-    }
 }
 
 /** Blocks of one `sx-stack`: 12 dp apart. */
@@ -177,14 +167,18 @@ fun TargetsRoute(memberId: String, viewModel: TargetsViewModel = hiltViewModel()
                 }
                 MfpList {
                     MfpListItem(stringResource(R.string.targets_change), onClick = { edit(s.memberId) })
+                    DailyFoodsRow(s) { navigator.navigate(MfpRoute.MacroTargetsDaily(s.memberId)) }
                     MfpListItem(stringResource(R.string.targets_history), onClick = { navigator.navigate(MfpRoute.MacroTargetsHistory(s.memberId)) })
                     RemoveRow { removeOpen = true }
                 }
             }
         } else {
             TargetPanel(targets, lastChange)
-            // RF-ALI-MACRO-005: the responsible adult also removes a dependent's target.
-            if (s.dependent) MfpList { RemoveRow { removeOpen = true } }
+            MfpList {
+                DailyFoodsRow(s) { navigator.navigate(MfpRoute.MacroTargetsDaily(s.memberId)) }
+                // RF-ALI-MACRO-005: the responsible adult also removes a dependent's target.
+                if (s.dependent) RemoveRow { removeOpen = true }
+            }
         }
         error?.let { MfpBanner(commandErrorText(it), tone = MfpTone.Danger) }
     }
@@ -208,10 +202,15 @@ fun TargetsRoute(memberId: String, viewModel: TargetsViewModel = hiltViewModel()
 @Composable
 private fun TargetPanel(targets: Targets, lastChange: String?) = Panel {
     Note(stringResource(R.string.targets_daily))
-    targets.effectiveKcal?.let { BigKcal(it) }
+    targets.effectiveKcal?.let { BigCalories(it) }
     TargetsSplit(targets)
     lastChange?.let { Note(it) }
 }
+
+/** RN-ALI-MACRO-017: whoever sees and changes the target sees and changes the daily foods. */
+@Composable
+private fun DailyFoodsRow(s: MemberData<MemberTargets>, onClick: () -> Unit) =
+    MfpListItem(stringResource(R.string.targets_daily_foods), meta = dailyFoodsMeta(s.data.dailyFoods), onClick = onClick)
 
 @Composable
 private fun RemoveRow(onClick: () -> Unit) =

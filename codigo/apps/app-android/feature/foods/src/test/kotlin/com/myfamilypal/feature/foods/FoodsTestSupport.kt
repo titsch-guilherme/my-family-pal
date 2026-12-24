@@ -38,6 +38,8 @@ import com.myfamilypal.feature.foods.adapters.inbound.FoodsListViewModel
 import com.myfamilypal.feature.foods.adapters.inbound.FoodsRoute
 import com.myfamilypal.feature.foods.application.DiaryUseCases
 import com.myfamilypal.feature.foods.application.FoodsUseCases
+import com.myfamilypal.feature.foods.adapters.inbound.DailyFoodsRoute
+import com.myfamilypal.feature.foods.adapters.inbound.DailyFoodsViewModel
 import com.myfamilypal.feature.foods.adapters.inbound.DiaryRoute
 import com.myfamilypal.feature.foods.adapters.inbound.EditEntryRoute
 import com.myfamilypal.feature.foods.adapters.inbound.AddFoodRoute
@@ -177,6 +179,7 @@ class FoodsScreens(
     fun targets(member: String = "guilherme") = targetsVm().also { vm -> show { TargetsRoute(member, vm) } }
     fun targetsEdit(member: String = "guilherme") = targetsVm().also { vm -> show { TargetsEditRoute(member, vm) } }
     fun targetsHistory(member: String = "guilherme") = targetsVm().also { vm -> show { TargetsHistoryRoute(member, vm) } }
+    fun dailyFoods(member: String = "guilherme") = DailyFoodsViewModel(world.diary, world.useCases, world.changes).also { vm -> show { DailyFoodsRoute(member, vm) } }
     fun restrictions(member: String = "guilherme") = restrictionsVm().also { vm -> show { RestrictionsRoute(member, vm) } }
     fun diet(member: String = "guilherme") = restrictionsVm().also { vm -> show { DietRoute(member, vm) } }
     fun allergies(member: String = "guilherme") = restrictionsVm().also { vm -> show { AllergiesRoute(member, vm) } }

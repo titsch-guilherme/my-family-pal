@@ -5,6 +5,9 @@ import com.myfamilypal.core.common.MfpResult
 import com.myfamilypal.core.common.nutrition.NutritionNames
 import com.myfamilypal.feature.foods.domain.CompositeFoodInput
 import com.myfamilypal.feature.foods.domain.DiaryEntry
+import com.myfamilypal.feature.foods.domain.DailyAmount
+import com.myfamilypal.feature.foods.domain.DailyFood
+import com.myfamilypal.feature.foods.domain.DailyFoods
 import com.myfamilypal.feature.foods.domain.DietaryRestrictions
 import com.myfamilypal.feature.foods.domain.EntryKind
 import com.myfamilypal.feature.foods.domain.FoodChanges
@@ -53,6 +56,8 @@ class FakeDiaryState {
     var today: LocalDate = DIARY_TODAY
     var entries: List<FakeEntry> = DIARY_ENTRIES
     var targets: MutableMap<String, FakeTargets> = TARGETS.toMutableMap()
+    /** Kept without a target too: the list waits for the next one (RN-ALI-MACRO-017). */
+    var dailyFoods: MutableMap<String, List<DailyFood>> = DAILY_FOODS.toMutableMap()
     var restrictions: MutableMap<String, DietaryRestrictions> = RESTRICTIONS.toMutableMap()
     var favorites: MutableMap<String, List<QuickItem>> = FAVORITES.toMutableMap()
     /** Approved menu per member and date (future days show it as planned). */
@@ -338,7 +343,13 @@ internal class FakeDiaryGateway(private val state: FakeFoodsState) : FoodsGatewa
     override suspend fun getMemberMacroTargets(familyId: String, memberId: String, includeHistory: Boolean): MfpResult<MemberTargets> = guard {
         access(memberId)
         val t = d.targets[memberId] ?: FakeTargets(null, emptyList())
-        MemberTargets(t.targets, false, if (includeHistory) t.history else emptyList())
+        val daily = d.dailyFoods[memberId].orEmpty()
+        MemberTargets(
+            t.targets,
+            false,
+            if (includeHistory) t.history else emptyList(),
+            if (t.targets != null && daily.isNotEmpty()) DailyFoods(scale(daily.fold(Macros.Zero) { a, f -> a + f.values }, 1.0), daily) else null,
+        )
     }
 
     override suspend fun setMemberMacroTargets(familyId: String, memberId: String, targets: TargetsInput): MfpResult<Unit> = guard {
@@ -356,6 +367,23 @@ internal class FakeDiaryGateway(private val state: FakeFoodsState) : FoodsGatewa
         val current = d.targets[memberId]
         if (current?.targets == null) throw Refused("targets-not-found")
         d.targets[memberId] = FakeTargets(null, current.history)
+    }
+
+    override suspend fun setDailyFood(familyId: String, memberId: String, foodId: String, amount: DailyAmount?): MfpResult<Unit> = guard {
+        access(memberId)
+        val list = d.dailyFoods[memberId].orEmpty()
+        if (amount == null) {
+            d.dailyFoods[memberId] = list.filter { it.foodId != foodId }
+            return@guard
+        }
+        if (d.targets[memberId]?.targets == null) throw Refused("targets-required")
+        val food = foods().firstOrNull { it.foodId == foodId } ?: throw Refused("food-not-found")
+        val measure = recordableMeasures(food).firstOrNull { it.measureId == amount.measureId } ?: throw Refused("invalid-measure")
+        val base = round2(measure.baseAmount * amount.quantity)
+        val item = DailyFood(foodId, food.name, food.composition != null, measure.measureId, measure.name ?: measure.kind, amount.quantity, base, food.liquid, scale(food.per100, base / 100))
+        val known = list.any { it.foodId == foodId }
+        if (!known && list.size >= 20) throw Refused("too-many-daily-foods")
+        d.dailyFoods[memberId] = if (known) list.map { if (it.foodId == foodId) item else it } else list + item
     }
 
     override suspend fun searchRecipes(familyId: String, text: String): MfpResult<List<RecipeHit>> = guard {
