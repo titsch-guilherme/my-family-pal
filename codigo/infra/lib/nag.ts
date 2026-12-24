@@ -86,6 +86,7 @@ const byStack: Record<string, Ack[]> = {
   ],
   'svc-saude': SERVICE_STACK,
   'svc-alimentacao': SERVICE_STACK,
+  'svc-tarefas-e-calendario': SERVICE_STACK,
   'svc-lista-de-espera': [...SERVICE_STACK, ...CDK_CUSTOM_RESOURCES],
   api: [
     {
