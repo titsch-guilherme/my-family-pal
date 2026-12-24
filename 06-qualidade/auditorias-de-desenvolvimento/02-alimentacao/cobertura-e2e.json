@@ -3762,7 +3762,8 @@
       "cenario": "C01",
       "titulo": "Abrir a lista pelo Cardápio",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "14-lista-de-compras"
     },
     {
       "rf": "RF-ALI-COMPRAS-001",
@@ -3783,7 +3784,8 @@
       "cenario": "C02",
       "titulo": "A mesma lista para todos",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "14-lista-de-compras"
     },
     {
       "rf": "RF-ALI-COMPRAS-001",
@@ -3804,7 +3806,8 @@
       "cenario": "C03",
       "titulo": "Lista vazia",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "14-lista-de-compras"
     },
     {
       "rf": "RF-ALI-COMPRAS-001",
@@ -3825,7 +3828,8 @@
       "cenario": "C04",
       "titulo": "Dependente com conta usa a lista",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "14-lista-de-compras"
     },
     {
       "rf": "RF-ALI-COMPRAS-002",
@@ -3846,7 +3850,8 @@
       "cenario": "C01",
       "titulo": "Aprovar o cardápio preenche a lista",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "14-lista-de-compras"
     },
     {
       "rf": "RF-ALI-COMPRAS-002",
@@ -3867,7 +3872,8 @@
       "cenario": "C02",
       "titulo": "Rascunho não mexe na lista",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "14-lista-de-compras"
     },
     {
       "rf": "RF-ALI-COMPRAS-002",
@@ -3888,7 +3894,8 @@
       "cenario": "C03",
       "titulo": "O mesmo alimento em duas receitas",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "14-lista-de-compras"
     },
     {
       "rf": "RF-ALI-COMPRAS-002",
@@ -3909,7 +3916,8 @@
       "cenario": "C06",
       "titulo": "Unidade configurada no app",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "14-lista-de-compras"
     },
     {
       "rf": "RF-ALI-COMPRAS-003",
@@ -3930,7 +3938,8 @@
       "cenario": "C01",
       "titulo": "Tirar uma refeição do cardápio",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "14-lista-de-compras"
     },
     {
       "rf": "RF-ALI-COMPRAS-003",
@@ -3951,7 +3960,8 @@
       "cenario": "C02",
       "titulo": "Precisa de mais depois de comprado",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "14-lista-de-compras"
     },
     {
       "rf": "RF-ALI-COMPRAS-003",
@@ -3972,7 +3982,8 @@
       "cenario": "C04",
       "titulo": "Item removido não volta na mesma semana",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "14-lista-de-compras"
     },
     {
       "rf": "RF-ALI-COMPRAS-003",
@@ -3993,7 +4004,8 @@
       "cenario": "C05",
       "titulo": "Gerar o cardápio de novo",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "14-lista-de-compras"
     },
     {
       "rf": "RF-ALI-COMPRAS-004",
@@ -4014,7 +4026,8 @@
       "cenario": "C01",
       "titulo": "Adicionar vários itens seguidos",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "14-lista-de-compras"
     },
     {
       "rf": "RF-ALI-COMPRAS-004",
@@ -4035,7 +4048,8 @@
       "cenario": "C02",
       "titulo": "Texto vazio",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "14-lista-de-compras"
     },
     {
       "rf": "RF-ALI-COMPRAS-004",
@@ -4056,7 +4070,8 @@
       "cenario": "C03",
       "titulo": "Editar um item escrito",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "14-lista-de-compras"
     },
     {
       "rf": "RF-ALI-COMPRAS-004",
@@ -4077,7 +4092,8 @@
       "cenario": "C04",
       "titulo": "Editar um item do cardápio",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "14-lista-de-compras"
     },
     {
       "rf": "RF-ALI-COMPRAS-004",
@@ -4098,7 +4114,8 @@
       "cenario": "C05",
       "titulo": "Remover e desfazer",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "14-lista-de-compras"
     },
     {
       "rf": "RF-ALI-COMPRAS-005",
@@ -4119,7 +4136,8 @@
       "cenario": "C01",
       "titulo": "Marcar um item",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "14-lista-de-compras"
     },
     {
       "rf": "RF-ALI-COMPRAS-005",
@@ -4140,7 +4158,8 @@
       "cenario": "C02",
       "titulo": "Ver os comprados",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "14-lista-de-compras"
     },
     {
       "rf": "RF-ALI-COMPRAS-005",
@@ -4161,7 +4180,8 @@
       "cenario": "C03",
       "titulo": "Desmarcar",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "14-lista-de-compras"
     },
     {
       "rf": "RF-ALI-COMPRAS-005",
@@ -4182,7 +4202,8 @@
       "cenario": "C04",
       "titulo": "Duas pessoas marcando ao mesmo tempo",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "14-lista-de-compras"
     },
     {
       "rf": "RF-ALI-COMPRAS-006",
@@ -4203,7 +4224,8 @@
       "cenario": "C01",
       "titulo": "Arrastar um item",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "14-lista-de-compras"
     },
     {
       "rf": "RF-ALI-COMPRAS-006",
@@ -4224,7 +4246,8 @@
       "cenario": "C02",
       "titulo": "Mover sem arrastar",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "14-lista-de-compras"
     },
     {
       "rf": "RF-ALI-COMPRAS-007",
@@ -4245,7 +4268,8 @@
       "cenario": "C01",
       "titulo": "Limpar e desfazer",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "14-lista-de-compras"
     },
     {
       "rf": "RF-ALI-MACRO-001",
