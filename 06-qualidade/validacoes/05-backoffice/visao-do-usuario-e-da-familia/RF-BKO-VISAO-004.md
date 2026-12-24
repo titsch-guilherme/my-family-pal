@@ -72,6 +72,11 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C05 Conteúdo de conversa nunca aparece | ali | mockado | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-bko-visao-004.test.ts` | Local (Vitest) | E1 | passou |
 | C05 Conteúdo de conversa nunca aparece | sau | mockado | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-bko-visao-004.test.ts` | Local (Vitest) | E1 | passou |
 | C05 Conteúdo de conversa nunca aparece | id-fam | N/A | N/A — a identidade não guarda conversa | — | — | N/A |
+| C01 Alimentação da família | admin | mockado | `codigo/apps/web-admin-app/tests/users-families.test.tsx` | Local (Vitest) | E2 | passou |
+| C02 Dados de saúde escondidos | admin | mockado | `codigo/apps/web-admin-app/tests/users-families.test.tsx` | Local (Vitest) | E2 | passou |
+| C03 Saúde e exercícios | admin | mockado | `codigo/apps/web-admin-app/tests/users-families.test.tsx` | Local (Vitest) | E2 | passou |
+| C04 Só leitura | admin | mockado | `codigo/apps/web-admin-app/tests/users-families.test.tsx` | Local (Vitest) | E2 | passou |
+| C05 Conteúdo de conversa nunca aparece | admin | mockado | `codigo/apps/web-admin-app/tests/users-families.test.tsx` | Local (Vitest) | E2 | passou |
 
 ## 2. Execuções
 
@@ -80,6 +85,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
 | E1 | 2026-12-24 | `54147aae4` | Local (Vitest) | passou | PR do serviço do revelar e dos dados do membro; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
+| E2 | 2026-12-24 | `1a4839f7b` | Local (Vitest) | passou | PR das telas do revelar, dos dados do membro e da linha do tempo; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
 
 ## 3. RNF verificados junto
 
