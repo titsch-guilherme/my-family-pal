@@ -140,9 +140,12 @@ export function AssistantPage() {
     if (ended && text.trim() === '' && focused instanceof HTMLButtonElement && field.current?.form?.contains(focused)) field.current.focus();
   }, [answering, text]);
 
-  /** "Começar treino" on the card. With a workout in progress there is no other to start: the panel opens with it. */
+  /**
+   * "Começar treino" on the card. Who has a workout in progress has no other to start: the panel opens with it. Another
+   * member has their own (RN-SAU-EXECUCAO-001).
+   */
   const startWorkout = async (workoutId: string, memberId?: string) => {
-    if (workout.workout) coach.enter();
+    if (workout.workout && workout.workout.target?.memberId === memberId) coach.enter();
     else if (!(await coach.start(workoutId, memberId))) snackbar({ text: t.assistant.error.failed, tone: 'error' });
   };
 
