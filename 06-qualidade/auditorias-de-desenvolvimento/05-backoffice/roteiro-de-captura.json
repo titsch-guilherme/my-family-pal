@@ -342,6 +342,7 @@
       ],
       "web": {
         "rota": "approve/req_4830",
+        "cookies": "manter",
         "tamanhos": [
           "expanded",
           "large"
@@ -364,6 +365,7 @@
       ],
       "web": {
         "rota": "approve/req_4830",
+        "cookies": "manter",
         "tamanhos": [
           "expanded",
           "large"
@@ -391,6 +393,7 @@
       ],
       "web": {
         "rota": "approve/req_4830",
+        "cookies": "manter",
         "tamanhos": [
           "expanded",
           "large"
@@ -418,6 +421,7 @@
       ],
       "web": {
         "rota": "approve/req_0000",
+        "cookies": "manter",
         "tamanhos": [
           "expanded",
           "large"
