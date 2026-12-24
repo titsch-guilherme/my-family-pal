@@ -120,3 +120,4 @@ Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a últ
 ## 6. Desvios e observações
 
 - O serviço está pronto; a parte das telas entra com os PRs do web e dos apps nativos. O teste com o modelo real espera a liberação da conta na AWS.
+- C05: o teste do serviço prova só a busca do alimento pelo nome lido. O botão "Ler código de barras" (`RN-IA-CONVERSA-019` c, ação `open_barcode_scanner` do contrato) ainda não é enviado pelo serviço (revisão do PR 510).
