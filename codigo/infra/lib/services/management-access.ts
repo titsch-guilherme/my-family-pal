@@ -17,6 +17,7 @@ export interface ManagementResources {
   readonly key: kms.IKey;
   readonly userPool: cognito.IUserPool;
   readonly webClient: cognito.IUserPoolClient;
+  readonly mcpClients: Readonly<Record<string, cognito.IUserPoolClient>>;
   readonly controlTable: dynamodb.ITableV2;
   readonly auditTable: dynamodb.ITableV2;
 }
@@ -28,9 +29,12 @@ export interface ManagementAccess extends ManagementResources {
 }
 
 /** Read by `operatorEnvironment` of `@mfp/admin-kit/aws`. */
-export const managementVariables = (scope: Stack, { userPool, webClient, controlTable, auditTable }: ManagementResources): Record<string, string> => ({
+export const managementVariables = (scope: Stack, { userPool, webClient, mcpClients, controlTable, auditTable }: ManagementResources): Record<string, string> => ({
   OPERATOR_POOL_ID: userPool.userPoolId,
-  OPERATOR_CLIENTS: scope.toJsonString({ [webClient.userPoolClientId]: 'web' }),
+  OPERATOR_CLIENTS: scope.toJsonString({
+    [webClient.userPoolClientId]: 'web',
+    ...Object.fromEntries(Object.values(mcpClients).map((client) => [client.userPoolClientId, 'mcp'])),
+  }),
   BACKOFFICE_CONTROL_TABLE: controlTable.tableName,
   BACKOFFICE_AUDIT_TABLE: auditTable.tableName,
 });

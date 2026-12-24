@@ -63,6 +63,9 @@ jobs:
           - servicos/servicos-cqrs/servico-lista-de-espera/command-side
           - servicos/servicos-cqrs/servico-saude/command-side
           - servicos/servicos-cqrs/servico-saude/query-side
+          - servicos/servicos-cqrs/servico-tarefas-e-calendario/shared
+          - servicos/servicos-cqrs/servico-tarefas-e-calendario/command-side
+          - servicos/servicos-cqrs/servico-tarefas-e-calendario/query-side
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: ./.github/actions/node-setup
