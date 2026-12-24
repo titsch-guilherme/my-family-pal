@@ -79,6 +79,21 @@ describe('a workout plan put together on request, with the real services', () =>
     expect(docsOf(world, 'WORKOUT')).toEqual([]);
   });
 
+  it('[RF-IA-PLANOS-001] C09 Proposta expira: outro pedido, que não é ajuste dela', async () => {
+    const world = await setup();
+    const { card, conversationId } = await propose(world, CYCLE);
+    world.model.add(say('Três pessoas.'));
+    await world.send({ conversationId, text: 'quantos somos?' }, guilherme);
+    // While it was being answered, the model did not take it for one that ran out of time.
+    expect(JSON.stringify(world.model.requests.at(-1)?.messages)).toContain('superseded');
+    expect((await world.read(conversationId, guilherme)).messages[1].parts[0]).toMatchObject({ state: 'expired' });
+    expect(await world.touch(card.pendingActionId, 'confirm', guilherme)).not.toBe('saved');
+    expect(docsOf(world, 'WORKOUT')).toEqual([]);
+    // It can still be adjusted, and is then replaced.
+    await propose(world, { ...CYCLE, workouts: [PUSH], cycle: [PUSH.name] }, { text: 'tira o core do plano', conversationId });
+    expect((await world.read(conversationId, guilherme)).messages[1].parts[0]).toMatchObject({ state: 'superseded' });
+  });
+
   it('[RF-IA-PLANOS-001] C06 Salvar', async () => {
     const world = await setup();
     const { guilhermeId } = world.family;
