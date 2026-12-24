@@ -7,8 +7,8 @@ rf: RF-SAU-TREINO-007
 componente: web-app
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/treinos/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [web-app]
-base: 76ebfcf2e14971d1
-atualizado: 2026-12-23
+base: e63ae99f468798a1
+atualizado: 2026-12-24
 ---
 
 # RF-SAU-TREINO-007 · web-app — Registrar sessão de treino realizada
@@ -267,6 +267,7 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 - **DEC-619** (2026-12-17): **O serviço diz ao app de qual família a pessoa foi removida.** `GetMyContext` ganha o campo opcional `removedFromFamilyName`, com o nome que a família tinha na hora. Ele só vem para quem foi removido por outra pessoa e está sem família, e some quando ela cria ou entra em outra. Quem sai por conta própria não o rece…
 - **DEC-642** (2026-12-17): **Três desenhos de treino aprovados.** `TreinosPlano` ganha o estado `arrastar`: o exercício solto da lista, com borda verde e sombra, sobre o tracejado do lugar onde vai ficar. `BibliotecaExercicios` ganha `historicoMembro`: o histórico de outro membro, com o nome dele na linha de cima. `ExecucaoTreino` ganha `prim…
 - **DEC-644** (2026-12-17): **Aviso ao sair do treino no web com algo ainda sendo salvo.** Cada mudança da sessão aparece na tela na hora e vai ao serviço depois, em fila, e nada da sessão fica no navegador (cr01 SAU-007). Fechar ou recarregar a aba nesse intervalo perdia o que ainda estava na fila. Enquanto houver mudança a caminho, o navegad…
+- **DEC-655** (2026-12-20): **O resumo do treino no iPhone que falta (RF-SAU-EXECUCAO-007) fica para um PR próprio, depois do PR 384.** O PR da etapa B no iPhone (384) entra só com a execução. Corrigir uma série no resumo (C06) e as capturas do último exercício, do resumo com séries por fazer e da correção no resumo entram no PR do resumo no i…
 - **DEC-720** (2026-12-18): (Faixa DEC-720 a DEC-729 da thread do aviso a quem é removido.) **A recusa do serviço por falta de permissão continua com o erro genérico nos três apps.** Quando uma ação volta com 403 (por exemplo, a pessoa deixou de ser administradora com a tela aberta), o app mostra o mesmo texto de erro de hoje; não há texto pró…
 - **DEC-721** (2026-12-18): **A mensagem do convite traz o nome da família.** O texto `share.message` do catálogo passa a ser "{inviter} convidou você para a família {family} no My Family Pal. Toque para entrar: {link}" (en-US: "{inviter} invited you to join {family} on My Family Pal. Tap to join: {link}"), como pede o RF-IDF-CONVITE-002 C01.…
 - **DEC-743** (2026-12-18): **Meta sugerida agora, num PR próprio (gatilho da DEC-070 cumprido).** O `servico-saude` já publica peso, objetivo e perfil de saúde, então o adiamento do item 2 da DEC-070 acaba: `RF-ALI-MACRO-010` e `-012` entram em PRs próprios, lendo peso e objetivo da Saúde, e a tela de ver a meta no web chega a 95% com a linha…
@@ -275,6 +276,8 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 - **DEC-901** (2026-12-20): **ADR-0078 nos apps: a saúde começa pelo fim do treino, a alimentação pelo diário.** Na saúde, web, Android e iPhone trocam primeiro a janela de 30 s do fim do treino (sessão salva ou descartada, treino em andamento, treino e plano atualizados) pela leitura até a versão; as outras telas da saúde passam depois, uma d…
 - **DEC-931** (2026-12-20): **O PR 392 entra com o portão bloqueado só pela suíte E2E do 03 no web.** A jornada 12 do 03, e também a 01 do 00, falham contra dev com "Não foi possível carregar os membros" logo depois de aceitar um convite. A correção desse defeito está no próprio PR, no gateway da família, e o E2E roda contra o que está publica…
 - **DEC-932** (2026-12-20): **O PR 396 entra com o portão bloqueado só pela jornada 12 do 03 no web.** O PR corrige o que a jornada acusa depois do aceite do convite (a tela relê o contexto da conta antes de ir ao Início), e o E2E roda contra o que está publicado, então a jornada só passa depois do merge e do deploy-dev. A exceção vale só para…
+- **DEC-1050** (2026-12-23): **A ficha do Snackbar segue os protótipos.** Aplica a escolha da DEC-751 à ficha aprovada e ao `mfp-snackbar-host`: em qualquer largura, o aviso fica no centro da janela inteira, a 84 px da borda de baixo, ou a 24 px nas telas sem TabBar (`mfp-snackbar-host--no-tabbar`). Tela com ActionDock ou com outra altura no pr…
+- **DEC-1200** (2026-12-24): (Faixa DEC-1200 a DEC-1219 da implementação do backoffice.) **O painel do backoffice em dev fica em `admin.dev.my-family-pal.com`, num app próprio do Amplify Hosting, até o CloudFront ser liberado.** É a mesma ponte da landing e do `web-app`, com a API de gestão na mesma origem (`/api`), CSP que só fala com o pool d…
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
 
@@ -308,7 +311,7 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 - **Níveis:** unidade e componente (Vitest + Testing Library) em `tests/`. Onde roda: CI ci-web-app ([estratégia de testes](../../../../06-qualidade/estrategia-de-testes/README.md)).
 - **Camadas:** a coluna Camada vem da tabela **Casos de teste** do RF, aprovada na revisão. Cada caso precisa de um teste nessa camada (no registro, a coluna `Nível` começa pelo nome da camada), e a auditoria de desenvolvimento confere.
 - **Verificar antes do PR:** `pnpm --filter "./apps/web-app/**" run "/^(typecheck|test|lint)$/"` (em `codigo/`) ([comandos de verificação](../../../../07-devops/README.md#comandos-de-verificação-o-mesmo-que-o-ci-roda)).
-- **Registro de validação:** [RF-SAU-TREINO-007.md](../../../../06-qualidade/validacoes/03-saude-e-exercicios/treinos/RF-SAU-TREINO-007.md). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-SAU-TREINO-007 --componentes sau,and,ios,web`. Cada componente preenche as próprias linhas (`Componente` = `web`), acrescenta a execução e, no fim, `revalidar` e `indice 03-saude-e-exercicios --matriz` (`/validar-requisito`).
+- **Registro de validação:** [RF-SAU-TREINO-007.md](../../../../06-qualidade/validacoes/03-saude-e-exercicios/treinos/RF-SAU-TREINO-007.md). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-SAU-TREINO-007 --componentes sau,and,ios,web`. Cada componente preenche as próprias linhas (`Componente` = `web`), acrescenta a execução e, no fim, `revalidar` (`/validar-requisito`).
 - **Definition of Done:** [template de PR do componente](../../../../.github/PULL_REQUEST_TEMPLATE/web-app.md); marque esta spec como `implementada` com `especificacao.py status`.
 
 ## 8. Base desta spec
@@ -350,7 +353,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Componente | `SegmentedControl` | `7abe6fd2d73d2460` |
 | Componente | `SetRow` | `7ca14cadeb36cf5c` |
 | Componente | `Sheet` | `3bc0c698c67722db` |
-| Componente | `Snackbar` | `40edabe787a2d1cc` |
+| Componente | `Snackbar` | `4043294fb5739ed8` |
 | Componente | `StatGroup` | `cc5cce7564c42049` |
 | Componente | `StepProgress` | `31f512198ce7e7a4` |
 | Componente | `TabBar` | `09a5d97222cbf08e` |
@@ -382,3 +385,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-23 | status a atualizar → implementada |  |
 | 2026-12-23 | base alterada; status implementada → a atualizar | Contrato `codigo/contratos/health/commands/LogWorkoutSession.v1.json` (bbbe8c0f→66a3096b); Tela `saude-e-exercicios/TreinosPlano` (f4f18a38→caa361d9) |
 | 2026-12-23 | base alterada | Tela `saude-e-exercicios/TreinosPlano` (caa361d9→ae9fbef8) |
+| 2026-12-24 | base alterada | Componente `Snackbar` (40edabe7→4043294f) |

@@ -113,6 +113,31 @@ describe('[RF-INI-PAINEL-008] dias passados pelo plano em vigor em cada um', () 
     expect(now.today.state).toBe('no_plan');
   });
 
+  it('[RF-INI-PAINEL-008] a plan changed later in the day does not undo the workout done by the plan of the moment', async () => {
+    const h = await makeHarness();
+    const tuesday = (workoutId: string): PlanPeriod['plan'] => ({ planId: 'P1', model: 'weekly', days: [{ weekday: 'tue', workoutId }], cycle: null, lastPosition: null });
+    const cycleOfB: PlanPeriod['plan'] = { planId: 'P2', model: 'cycle', days: null, cycle: [{ workoutId: 'WB' }], lastPosition: null };
+    const changedAt = (since: string, to: PlanPeriod['plan']) => planLog('guilherme', [{ since: null, plan: tuesday('WA') }, { since, plan: to }]);
+    const doneAt = (time: string) => session('S1', 'guilherme', on('2026-12-08', time), [], { workoutId: 'WA' });
+    // Today: A in the morning, then Tuesday becomes the day of B.
+    await h.save(WA, WB, weekly({ days: [{ weekday: 'tue', workoutId: 'WB' }] }), changedAt(on('2026-12-08', '11:30'), tuesday('WB')), doneAt('10:00'));
+    const today = await me(h);
+    expect(marks(today.days)).toBe('RC');
+    expect(today.today).toMatchObject({ state: 'done', workoutId: 'WA', sessionId: 'S1' });
+    // The same day seen from the next one, and with another plan, by structure, in place of the first.
+    h.clock.current = new Date('2026-12-09T12:00:00Z');
+    expect(marks((await me(h, '2026-12-08', '2026-12-08')).days)).toBe('RC');
+    await h.save({ ...changedAt(on('2026-12-08', '11:30'), cycleOfB), version: 2 });
+    expect(marks((await me(h, '2026-12-08', '2026-12-08')).days)).toBe('RC');
+    // Logged with the offset of the client, it is the same instant: 09:00 in São Paulo is 12:00Z, after the change.
+    await h.save({ ...changedAt(on('2026-12-08', '11:30'), tuesday('WB')), version: 3 }, { ...doneAt('10:00'), performedAt: '2026-12-08T09:00:00-03:00', version: 2 });
+    expect(marks((await me(h, '2026-12-08', '2026-12-08')).days)).toBe('R-');
+    await h.save({ ...doneAt('10:00'), version: 3 });
+    // Done after the change, A was no longer the workout of the day.
+    await h.save({ ...changedAt(on('2026-12-08', '09:00'), tuesday('WB')), version: 4 });
+    expect(marks((await me(h, '2026-12-08', '2026-12-08')).days)).toBe('R-');
+  });
+
   it('[RF-INI-PAINEL-008] a member without a log yet: the event leaves nothing in the way of the log that comes later', async () => {
     const h = await makeHarness();
     await h.save(WA, WB, weekly());

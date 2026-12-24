@@ -7,8 +7,8 @@ rf: RF-SAU-TREINO-011
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/treinos/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [app-ios]
-base: 58dd54cbd79f0cc0
-atualizado: 2026-12-23
+base: 55d63042a2e1659c
+atualizado: 2026-12-24
 ---
 
 # RF-SAU-TREINO-011 · app-ios — Alvo por série (repetições e carga diferentes em cada série)
@@ -200,7 +200,7 @@ Variante no código: parâmetro do inicializador (enum `Variant`/`Size` na ficha
 
 | Regra | Texto |
 |---|---|
-| `RN-SAU-TREINO-003` | Um **exercício do treino** aponta para um exercício da **biblioteca** (base ou personalizado da família, `RN-SAU-EXERCICIO-001`) e tem séries (1 a 20), cada uma com alvo de **repetições (1 a 200) ou duração** (em segundos, 1 a 7200), conforme o tipo de registro do exercício (`RN-SAU-EXERCICIO-002`), e carga opcional em kg como valor interno (0 a 999, uma casa decimal), exibida na unidade configurada no app (PQ-147). Em exercício de par de halteres, a carga é **por halter** (`SAU-P-19`). Revisto em 2026-12-09: o nome livre deu lugar à biblioteca; quem não acha o exercício cria um personalizado em um passo. |
+| `RN-SAU-TREINO-003` | Um **exercício do treino** aponta para um exercício da **biblioteca** (base ou personalizado da família, `RN-SAU-EXERCICIO-001`) e tem séries (1 a 20), cada uma com alvo de **repetições (1 a 200) ou duração** (em segundos, 1 a 21600, ou seja, 6 h; até 2026-12-24 eram 7200), conforme o tipo de registro do exercício (`RN-SAU-EXERCICIO-002`), e carga opcional em kg como valor interno (0 a 999, uma casa decimal), exibida na unidade configurada no app (PQ-147). Em exercício de par de halteres, a carga é **por halter** (`SAU-P-19`). Revisto em 2026-12-09: o nome livre deu lugar à biblioteca; quem não acha o exercício cria um personalizado em um passo. |
 | `RN-SAU-TREINO-011` | **Alvo por série:** cada série tem o próprio alvo (repetições ou duração, e carga). A forma curta é exibida quando todas as séries são iguais ("3 × 12 · 14 kg"); senão, a lista dos alvos ("4 × 13, 9, 11, 11"). |
 
 Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/03-saude-e-exercicios/capacidades/treinos/regras-de-negocio/README.md).
@@ -224,7 +224,7 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 - **Níveis:** unidade (Swift Testing) em `Tests/`; UI no simulador (local, MCP do Xcode, evidência no PR). Onde roda: Local simulador iOS ([estratégia de testes](../../../../06-qualidade/estrategia-de-testes/README.md)).
 - **Camadas:** a coluna Camada vem da tabela **Casos de teste** do RF, aprovada na revisão. Cada caso precisa de um teste nessa camada (no registro, a coluna `Nível` começa pelo nome da camada), e a auditoria de desenvolvimento confere.
 - **Verificar antes do PR:** `scripts/verify.sh` e testes no simulador (em `codigo/apps/app-ios`, Mac) ([comandos de verificação](../../../../07-devops/README.md#comandos-de-verificação-o-mesmo-que-o-ci-roda)).
-- **Registro de validação:** [RF-SAU-TREINO-011.md](../../../../06-qualidade/validacoes/03-saude-e-exercicios/treinos/RF-SAU-TREINO-011.md). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-SAU-TREINO-011 --componentes sau,and,ios,web`. Cada componente preenche as próprias linhas (`Componente` = `ios`), acrescenta a execução e, no fim, `revalidar` e `indice 03-saude-e-exercicios --matriz` (`/validar-requisito`).
+- **Registro de validação:** [RF-SAU-TREINO-011.md](../../../../06-qualidade/validacoes/03-saude-e-exercicios/treinos/RF-SAU-TREINO-011.md). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-SAU-TREINO-011 --componentes sau,and,ios,web`. Cada componente preenche as próprias linhas (`Componente` = `ios`), acrescenta a execução e, no fim, `revalidar` (`/validar-requisito`).
 - **Definition of Done:** [template de PR do componente](../../../../.github/PULL_REQUEST_TEMPLATE/app-ios.md); marque esta spec como `implementada` com `especificacao.py status`.
 
 ## 8. Base desta spec
@@ -237,7 +237,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Ajuste em lote` | `f4781aab082efc97` |
 | Cenário | `Séries diferentes` | `5a75bb2e2ce0b96d` |
 | Cenário | `Séries iguais` | `7c38cfbd935f18d9` |
-| RN | `RN-SAU-TREINO-003` | `10c61064eee30d13` |
+| RN | `RN-SAU-TREINO-003` | `46570656b9876072` |
 | RN | `RN-SAU-TREINO-011` | `84e9bb750a68b188` |
 | Contrato | `codigo/contratos/health/commands/CreateWorkout.v1.json` | `9394534f59a8ff8b` |
 | Contrato | `codigo/contratos/health/commands/UpdateWorkout.v1.json` | `a7987878361d79fe` |
@@ -258,7 +258,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Componente | `SegmentedControl` | `7abe6fd2d73d2460` |
 | Componente | `SetRow` | `7ca14cadeb36cf5c` |
 | Componente | `Sheet` | `3bc0c698c67722db` |
-| Componente | `Snackbar` | `40edabe787a2d1cc` |
+| Componente | `Snackbar` | `4043294fb5739ed8` |
 | Componente | `TabBar` | `09a5d97222cbf08e` |
 | Componente | `TopBar` | `b587f4f3dccd38b7` |
 | Fluxo | `saude-e-exercicios/01-montar-plano` | `4255142c4160cce7` |
@@ -291,3 +291,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-23 | base alterada | Tela `saude-e-exercicios/TreinosPlano` (6f5c63e8→f4f18a38) |
 | 2026-12-23 | base alterada | Tela `saude-e-exercicios/TreinosPlano` (f4f18a38→caa361d9) |
 | 2026-12-23 | base alterada | Contrato `codigo/contratos/health/commands/CreateWorkout.v1.json` (041a970c→9394534f); Tela `saude-e-exercicios/TreinosPlano` (caa361d9→ae9fbef8) |
+| 2026-12-24 | base alterada | Componente `Snackbar` (40edabe7→4043294f); RN `RN-SAU-TREINO-003` (10c61064→46570656) |

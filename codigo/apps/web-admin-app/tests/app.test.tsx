@@ -10,7 +10,11 @@ import { AdminRoutes } from '../src/app/App.tsx';
 import { ADMIN_MODULES, adminNavEntries } from '../src/app/admin-modules.ts';
 import { safeReturnTo } from '../src/app/auth-pages.tsx';
 
-afterEach(cleanup);
+document.documentElement.lang = 'pt-BR';
+afterEach(() => {
+  cleanup();
+  localStorage.clear();
+});
 
 async function renderApp(path: string, options: { anonymous?: boolean } = {}) {
   const config = parseRuntimeConfig({ environment: 'local', auth: { mode: 'dev' }, flags: { 'dev.fakeAdapters': true } });
@@ -49,7 +53,7 @@ describe('app composition', () => {
 
   it('an anonymous visitor goes to login', async () => {
     await renderApp('/catalog', { anonymous: true });
-    expect(await screen.findByText('Backoffice My Family Pal')).toBeTruthy();
+    expect(await screen.findByRole('button', { name: 'Entrar com passkey' })).toBeTruthy();
   });
 
   it('an unknown route shows the not found page', async () => {

@@ -13,10 +13,15 @@ import {
   assertNotPast,
   checkWeekStart,
   copyOfWeek,
+  dishOfFood,
   duplicateMeal,
   newMenu,
+  seesWarning,
   snapshotOf,
   updateMeal,
+  type Dish,
+  type DismissedMenuWarnings,
+  type FoodMenuMeals,
   type MenuConstraint,
   type MenuMember,
   type WeeklyMenu,
@@ -29,7 +34,7 @@ import { listRecipes, type RecipeDeps } from './recipe-commands.ts';
 
 /** The base catalog gives the category of base foods used as ingredients. */
 export type MenuDeps = RecipeDeps;
-import { adultMember, run, type CommandEnvelope, type RunDeps } from './run.ts';
+import { adultMember, run, selfMember, type CommandEnvelope, type RunDeps } from './run.ts';
 
 export interface GenerateWeeklyMenuBody {
   readonly familyId: string;
@@ -52,6 +57,10 @@ export interface UpdateMenuMealBody {
 export interface MenuRef {
   readonly familyId: string;
   readonly menuId: string;
+}
+
+export interface DismissMenuWarningsBody extends MenuRef {
+  readonly warnings: ReadonlyArray<string>;
 }
 
 export interface DuplicateMealBody extends MenuRef {
@@ -135,35 +144,48 @@ export function menuCommands(deps: MenuDeps) {
       };
     });
 
-  /** Category of each food of the recipes: the family's copy, else the base item (for `exclude_category`). */
-  const categoriesOf = async (familyId: string, recipes: ReadonlyArray<Recipe>) => {
+  /** The family's copy of a food, else the base item, also one deactivated after the family started to use it. */
+  const loadFood = async (familyId: string, foodId: string) =>
+    (await deps.store.get<FamilyFood>(familyId, 'food', foodId))?.data ?? (await deps.baseCatalog.get(foodId));
+
+  /** The foods marked for at least one meal, as dishes of one serving (RF-ALI-ALIMENTO-019). */
+  const markedFoods = async (familyId: string): Promise<Dish[]> => {
+    const marked = (await deps.store.list<FoodMenuMeals>(familyId, 'foodmeals')).filter((r) => r.data.meals.length > 0);
+    const dishes = await Promise.all(
+      marked.map(async ({ data }) => {
+        const food = await loadFood(familyId, data.foodId);
+        return food ? [dishOfFood(food, data.meals)] : [];
+      }),
+    );
+    return dishes.flat();
+  };
+
+  /** Category of each food of the dishes: the family's copy, else the base item (for `exclude_category`). */
+  const categoriesOf = async (familyId: string, recipes: ReadonlyArray<Dish>) => {
     const ids = [...new Set(recipes.flatMap((r) => r.ingredients.map((g) => g.foodId)))];
     const found = await Promise.all(
-      ids.map(async (foodId) => {
-        const family = await deps.store.get<FamilyFood>(familyId, 'food', foodId);
-        const food = family?.data ?? (await deps.baseCatalog.get(foodId));
-        return [foodId, food?.category ?? null] as const;
-      }),
+      ids.map(async (foodId) => [foodId, (await loadFood(familyId, foodId))?.category ?? null] as const),
     );
     return new Map(found);
   };
 
   return {
-    /** CMD-GenerateWeeklyMenu (RF-ALI-CARDAPIO-002, -006, -009; RF-ALI-RESTRICAO-004). */
+    /** CMD-GenerateWeeklyMenu (RF-ALI-CARDAPIO-002, -006, -009; RF-ALI-RESTRICAO-004; RF-ALI-ALIMENTO-019). */
     generateWeeklyMenu: (env: CommandEnvelope, body: GenerateWeeklyMenuBody): Promise<CommandOutput> =>
       run(deps, env, async () => {
         const member = await adultMember(deps, env.actor, body.familyId);
         const weekStart = checkWeekStart(body.weekStart);
         assertNotPast(weekStart, today(env));
         const current = await existingFor(body.familyId, weekStart, body.replaceExisting);
-        const [recipes, members] = await Promise.all([listRecipes(deps.store, body.familyId), loadMembers(deps, body.familyId)]);
+        const [recipes, foods, members] = await Promise.all([listRecipes(deps.store, body.familyId), markedFoods(body.familyId), loadMembers(deps, body.familyId)]);
+        const dishes: Dish[] = [...recipes.map((r) => r.data), ...foods];
         const constraints = body.options?.constraints ?? [];
-        const categories = constraints.some((c) => c.type === 'exclude_category') ? await categoriesOf(body.familyId, recipes.map((r) => r.data)) : new Map<string, string | null>();
+        const categories = constraints.some((c) => c.type === 'exclude_category') ? await categoriesOf(body.familyId, dishes) : new Map<string, string | null>();
         const menu = newMenu({
           familyId: body.familyId,
           menuId: nextId(),
           weekStart,
-          recipes: recipes.map((r) => r.data),
+          recipes: dishes,
           members,
           includeLateSnack: body.options?.includeLateSnack ?? current?.data.includeLateSnack ?? false,
           constraints,
@@ -185,9 +207,11 @@ export function menuCommands(deps: MenuDeps) {
       changeMenu(env, body, async (menu, members, by, at) => {
         let recipe;
         if (body.recipeId) {
-          const found = await deps.store.get<Recipe>(body.familyId, 'recipe', body.recipeId);
-          if (!found) throw new NotFoundError('Recipe not found in the family.', 'recipe-not-found');
-          recipe = snapshotOf(found.data);
+          // A food of the menu comes with its own id as `recipeId` (RF-ALI-ALIMENTO-019): it is kept as it was copied.
+          const planned = menu.meals.find((m) => m.recipe.food && m.recipe.recipeId === body.recipeId)?.recipe;
+          const found = planned ? undefined : await deps.store.get<Recipe>(body.familyId, 'recipe', body.recipeId);
+          if (!planned && !found) throw new NotFoundError('Recipe not found in the family.', 'recipe-not-found');
+          recipe = planned ?? snapshotOf(found!.data);
         }
         const input = { date: body.date, meal: body.meal, ...(recipe ? { recipe } : {}), ...(body.servings && body.servings.length > 0 ? { servings: body.servings } : {}) };
         return { menu: updateMeal(menu, input, members, by, at), changed: [{ date: body.date, meal: body.meal }] };
@@ -212,6 +236,38 @@ export function menuCommands(deps: MenuDeps) {
           puts: [{ record: { familyId: body.familyId, kind: 'guide', id, version: 1, data: { memberId: member.memberId, guide: 'menu', dismissedAt: at.toISOString() } }, expectedVersion: 0 }],
           events: [event('MenuSetupGuideDismissed', { eventId: nextId(), kind: 'guide', aggregateId: id, familyId: body.familyId, now: at, data: { memberId: member.memberId } })],
           aggregateId: member.memberId,
+        };
+      }),
+
+    /**
+     * CMD-DismissMenuWarnings (RF-ALI-CARDAPIO-009 C05, RN-ALI-CARDAPIO-015): hides warnings of a menu only for the member
+     * who dismissed them. The record names the version of the menu, so any change to it brings back the ones that still
+     * apply. Codes the menu no longer has are ignored, and dismissing again changes nothing.
+     */
+    dismissMenuWarnings: (env: CommandEnvelope, body: DismissMenuWarningsBody): Promise<CommandOutput> =>
+      run(deps, env, async () => {
+        const member = await selfMember(deps, env.actor, body.familyId);
+        const { data: menu } = await findMenu(body);
+        const id = `${member.memberId}#${menu.weekStart}`;
+        const current = await deps.store.get<DismissedMenuWarnings>(body.familyId, 'menuwarnings', id);
+        const same = current?.data.menuId === menu.menuId && current.data.menuVersion === menu.version;
+        const before = same ? current.data.warnings : [];
+        const added = body.warnings.filter((w) => menu.warnings.includes(w) && seesWarning(member, w) && !before.includes(w));
+        if (added.length === 0) return { events: [], aggregateId: menu.menuId };
+        const at = now();
+        const data: DismissedMenuWarnings = {
+          memberId: member.memberId,
+          weekStart: menu.weekStart,
+          menuId: menu.menuId,
+          menuVersion: menu.version,
+          warnings: [...before, ...added],
+          dismissedAt: at.toISOString(),
+        };
+        const version = (current?.version ?? 0) + 1;
+        return {
+          puts: [{ record: { familyId: body.familyId, kind: 'menuwarnings', id, version, data }, expectedVersion: current?.version ?? 0 }],
+          events: [event('MenuWarningsDismissed', { eventId: nextId(), kind: 'menuwarnings', aggregateId: id, familyId: body.familyId, now: at, data: { memberId: member.memberId, weekStart: menu.weekStart } })],
+          aggregateId: menu.menuId,
         };
       }),
 

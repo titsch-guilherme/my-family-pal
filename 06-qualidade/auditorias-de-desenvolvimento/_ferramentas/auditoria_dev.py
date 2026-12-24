@@ -120,7 +120,7 @@ ROTULO_COMP = {"servico-identidade-familia": "Serviço", "web-app": "Web", "app-
                "landing-page": "Landing", "web-admin-app": "Backoffice", "api-agente": "Assistente"}
 OK, AVISO, FALHA, NA = "ok", "aviso", "falha", "na"
 ADIADO = "adiado"                    # verificação adiada por decisão do responsável (`adiamentos` na config.json)
-DECISOES_MD = "08-governanca/atas-e-decisoes/decisoes-de-implementacao.md"
+DECISOES_DIR = "08-governanca/atas-e-decisoes/decisoes"
 DECISOES_ARQUIVADAS_MD = "08-governanca/atas-e-decisoes/arquivo/decisoes-arquivadas.md"
 CATALOGO_JSON = "01-requisitos-funcionais/_artefatos/catalogo-de-textos/catalogo-de-textos.json"
 DADOS_EXEMPLO_JSON = "01-requisitos-funcionais/_artefatos/dados-de-exemplo/dados-de-exemplo.json"
@@ -275,7 +275,7 @@ def cmd_testes(a) -> None:
                 json.dump(meta, f, ensure_ascii=False, indent=2)
             tot = resumo_junit([arq])
             print(f"  {tot['passou']} passou / {tot['falhou']} falhou / {tot['pulou']} pulou (saída {r.returncode})")
-            if r.returncode and not tot["total"]:
+            if r.returncode and not tot["falhou"]:   # o motivo está na saída do comando, não nos testes
                 print("  " + (r.stderr or r.stdout)[-800:].replace("\n", "\n  "))
             if s.get("capturas"):   # testes de captura nativos e Maestro (ADR-0044)
                 cap = s["capturas"]
@@ -506,7 +506,7 @@ def registrar(mod: str, origem: str, campos: dict, nome: str | None = None) -> s
         "origem": campos.get("origem") or "manual",
     })
     man["capturas"].sort(key=lambda c: (c["plataforma"], c["tela"], c["arquivo"]))
-    man["atualizado"] = agora()
+    man.pop("atualizado", None)   # a branch from before DEC-1360 may still carry the date
     gravar_json(f"{pasta_mod(mod)}/capturas.json", man)
     return nome
 
@@ -622,11 +622,7 @@ def cmd_capturas(a) -> None:
 
 def decisoes_registradas() -> set[str]:
     """IDs `DEC-NNN` do registro de decisões de implementação (AGENTS.md, seção 7, regra 16)."""
-    try:
-        with open(os.path.join(R, DECISOES_MD), encoding="utf-8") as f:
-            return set(re.findall(r"^\|\s*(DEC-\d{3,})\s*\|", f.read(), re.M))
-    except FileNotFoundError:
-        return set()
+    return {os.path.basename(p)[:-3] for p in glob.glob(os.path.join(R, DECISOES_DIR, "DEC-*.md"))}
 
 
 def falta_da_decisao(dec: str) -> str:
@@ -639,7 +635,7 @@ def falta_da_decisao(dec: str) -> str:
                     return f"{dec} foi arquivada em {cels[7]} ({cels[8]}) e não vale mais: peça decisão nova ao responsável ou tire a entrada"
     except FileNotFoundError:
         pass
-    return f"{dec} não está em {DECISOES_MD}"
+    return f"{dec} não está em {DECISOES_DIR}"
 
 
 def regras_de_cobranca(mod: str) -> dict:
@@ -1918,18 +1914,25 @@ def arquivo_da_suite(mod: str, s: dict) -> str:
 
 
 def estado_da_suite(mod: str, s: dict) -> tuple[list[str], bool]:
-    """(o que impede a suíte de valer como prova, se algum teste dela falhou)."""
+    """(o que impede a suíte de valer como prova, se ela falhou).
+
+    Falhou: algum teste falhou, ou o comando terminou com saída diferente de zero. O build que quebra no meio deixa só os
+    testes que chegaram a rodar, todos verdes: o XML sozinho não prova a suíte.
+    """
     rot, arq = f"{s['componente']}/{s['nome']}", arquivo_da_suite(mod, s)
     if not os.path.exists(arq):
         return [f"suíte {rot}: sem resultado (rode `testes {mod} --executar --componentes {s['componente']}`)"], False
     meta, tot, out = ler_json(os.path.relpath(arq + ".meta.json", R), {}), resumo_junit([arq]), []
+    saida = meta.get("codigo_saida")
     if tot["falhou"]:
         out.append(f"suíte {rot} ({mod[:2]}): {tot['falhou']} teste(s) falhando")
     if not tot["total"]:
-        out.append(f"suíte {rot} ({mod[:2]}): resultado vazio (saída {meta.get('codigo_saida')})")
+        out.append(f"suíte {rot} ({mod[:2]}): resultado vazio (saída {saida})")
+    elif saida and not tot["falhou"]:
+        out.append(f"suíte {rot} ({mod[:2]}): o comando falhou (saída {saida}), embora nenhum dos {tot['total']} teste(s) do resultado tenha falhado")
     if mudou_desde(meta.get("sha", ""), s.get("fontes") or [s["pasta"]]):
         out.append(f"suíte {rot} ({mod[:2]}): resultado velho (gerado em {meta.get('sha', '?')}; a pasta mudou depois)")
-    return out, bool(tot["falhou"])
+    return out, bool(tot["falhou"] or saida)
 
 
 def sha_em_dev() -> str:
@@ -2685,7 +2688,7 @@ def cmd_consistencia(a) -> None:
 
 # ------------------------------------------------------------------ pronto: o pacote de implementação fechado (DEC-053)
 
-DIVERGENCIAS_MD = "08-governanca/backlog/divergencias.md"
+DIVERGENCIAS_DIR = "08-governanca/backlog/divergencias"
 DADOS_EXEMPLO_DIR = "01-requisitos-funcionais/_artefatos/dados-de-exemplo"
 CONTRATOS_DIR = "codigo/contratos"
 COMPARACOES_NATIVO = ("mascara", "so_evidencia", "igual")
@@ -2902,19 +2905,14 @@ def dados_do_modulo(mod: str, ctx: dict) -> dict:
 
 
 def divergencias_abertas(mod: str) -> list[str]:
-    """Linhas `aberta` ou `decidida` (ainda sem correção) da seção do módulo no registro de divergências."""
-    txt = rr.ler(DIVERGENCIAS_MD)
-    num = mod.split("-", 1)[0]
-    abertas, na_secao = [], False
-    for l in txt.splitlines():
-        if l.startswith("## "):
-            na_secao = bool(re.match(rf"## Módulo {num}\b", l))
-            continue
-        if na_secao and l.startswith("| DIV-"):
-            cols = [c.strip() for c in l.strip().strip("|").split("|")]
+    """Divergências `aberta` ou `decidida` (ainda sem correção) com o módulo na coluna "Módulo"."""
+    abertas = []
+    for l in "\n".join(rr.registros(DIVERGENCIAS_DIR).values()).splitlines():
+        cols = [c.strip() for c in re.split(r"(?<!\\)\|", l)[1:-1]]
+        if l.startswith("| DIV-") and cols[1] == mod:
             estado = next((c for c in cols if c in ("aberta", "decidida", "corrigida", "fechada", "aceita")), "")
             if estado in ("aberta", "decidida"):
-                abertas.append(f"{cols[0]} ({estado}): {cols[2][:90]}")
+                abertas.append(f"{cols[0]} ({estado}): {cols[3][:90]}")
     return abertas
 
 
@@ -3131,7 +3129,7 @@ def cmd_pacote(a) -> None:
         if a.classe not in ("mecanica", "decisao") or not re.fullmatch(r"(DIV|DEC)-[A-Z0-9]+", a.ref or ""):
             sys.exit("--registrar pede --classe mecanica|decisao e --ref DIV-NNN (mecânica) ou DEC-NNN (decisão).")
         if a.classe == "decisao" and a.ref not in decisoes_registradas():
-            sys.exit(f"{a.ref} não está em {DECISOES_MD}: mudança de classe `decisao` só entra depois da decisão do responsável.")
+            sys.exit(f"{a.ref} não está em {DECISOES_DIR}: mudança de classe `decisao` só entra depois da decisão do responsável.")
         alvo = [k for k in m["sem_classe"] if k == a.registrar or (a.registrar.endswith("*") and k.startswith(a.registrar[:-1]))]
         if not alvo:
             sys.exit(f"{a.registrar} não mudou desde o carimbo. Mudaram: {', '.join(m['sem_classe']) or 'nada'}")
@@ -3266,7 +3264,7 @@ def cmd_ligar(a) -> None:
             txt = val.acrescentar_linhas(txt, r"2\. Execuções", novas_exec)
         rr.escrever(caminho, txt)
         print(f"  escrito: {caminho} (+{len(linhas)} linha(s)" + (f", +{len(novas_exec)} execução(ões)" if novas_exec else "") + ")")
-    print(f"\nConfira com `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py verificar {mod}` e regere o índice (`indice {mod} --matriz`).")
+    print(f"\nConfira com `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py verificar {mod}`.")
 
 
 def cmd_specs(a) -> None:

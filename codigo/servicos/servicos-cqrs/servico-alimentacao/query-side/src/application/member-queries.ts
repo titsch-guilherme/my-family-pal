@@ -23,7 +23,7 @@ import {
 } from '../domain/diary-view.ts';
 import { defaultMeasureOf, type FamilyFoodView, type FoodValues } from '../domain/food-view.ts';
 import type { BaseCatalogSource, ReadModel } from '../ports/read-model.ts';
-import { mondayOf, type MenuRecord } from './menu-queries.ts';
+import { dishKind, mondayOf, type MenuRecord } from './menu-queries.ts';
 import { staleness } from './suggested-queries.ts';
 
 export interface MemberQuery {
@@ -105,7 +105,7 @@ export function createMemberQueries(views: ReadModel, base: BaseCatalogSource, c
       // The late-night snack follows the family's menu settings (RN-ALI-CARDAPIO-003); without a menu it is off.
       const withLateSnack = menu?.includeLateSnack ?? false;
       const planned = (menu?.meals ?? []).filter((m) => m.date === q.date).map((m) => ({ m, portion: m.servings.find((s) => s.memberId === target.memberId)?.servings ?? 1 }));
-      const plannedMeals = planned.map(({ m, portion }) => ({ meal: m.meal, recipeId: m.recipe.recipeId, recipeName: m.recipe.name, portion, kcal: round1(portion * m.recipe.perServing.kcal) }));
+      const plannedMeals = planned.map(({ m, portion }) => ({ meal: m.meal, recipeId: m.recipe.recipeId, recipeName: m.recipe.name, ...dishKind(m.recipe), portion, kcal: round1(portion * m.recipe.perServing.kcal) }));
       // On a future day the totals are the estimate of following the menu (RN-ALI-DIARIO-005).
       const totals = future
         ? sumMacros(planned.map(({ m, portion }) => ({ values: { kcal: portion * m.recipe.perServing.kcal, proteinG: portion * m.recipe.perServing.proteinG, carbsG: portion * m.recipe.perServing.carbsG, fatG: portion * m.recipe.perServing.fatG } })))

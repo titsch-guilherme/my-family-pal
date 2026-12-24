@@ -8,6 +8,7 @@
   "exports": {
     ".": "./src/index.ts",
     "./agent/*": "./agent/*",
+    "./backoffice/*": "./backoffice/*",
     "./family/*": "./family/*",
     "./flags/*": "./flags/*",
     "./health/*": "./health/*",

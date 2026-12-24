@@ -218,10 +218,6 @@ body,
 .mfp-nutri-members .mfp-avatar { width: 22px; height: 22px; font-size: 11px; }
 .mfp-nutri-split { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--mfp-space-4); }
 .mfp-nutri-fab-space { height: 72px; flex: none; }
-/* Alimentação prototypes keep the snackbar centred above the FAB on wide screens too (proto.css .proto-snackbar). */
-/* `mfp-nutri-screen`: an Alimentação screen without the section nav (Dieta e alergias), same snackbar as the prototypes. */
-body:has(.mfp-nutri-sections, .mfp-nutri-screen) .mfp-snackbar-host { bottom: 84px; }
-@media (min-width: 840px) { body:has(.mfp-nutri-sections, .mfp-nutri-screen) .mfp-snackbar-host { justify-content: center; left: var(--mfp-space-4); bottom: 84px; } }
 @media (min-width: 840px) {
   .mfp-nutri-split { grid-template-columns: minmax(300px, 2fr) minmax(0, 3fr); align-items: start; }
 }
@@ -277,3 +273,25 @@ body:has(.mfp-nutri-sections, .mfp-nutri-screen) .mfp-snackbar-host { bottom: 84
 .mfp-skeleton__card { display: flex; flex-direction: column; gap: var(--mfp-space-2); }
 .mfp-skeleton__shape--bubble { height: 56px; width: 70%; border-radius: var(--mfp-radius-lg); }
 .mfp-skeleton__shape--end { align-self: flex-end; }
+
+/* Conversation (prototype Assistente): what the reference sheet leaves to the screen around the approved classes. */
+.mfp-chat-bubble__list { margin: 0; padding-inline-start: 20px; display: flex; flex-direction: column; gap: 4px; }
+.mfp-chat-bubble :is(p, ul, ol) + :is(p, ul, ol) { margin-top: var(--mfp-space-2); }
+/* The caret goes only where the text is arriving: the last paragraph, or the last item when the text ends in a list. */
+.mfp-chat-bubble--streaming .mfp-chat-bubble__text:has(~ :is(p, ul, ol))::after { content: none; }
+.mfp-chat-bubble--streaming .mfp-chat-bubble__list:not(:has(~ :is(p, ul, ol))) > li:last-child::after {
+  content: ""; display: inline-block; width: 2px; height: 1em; margin-left: 2px; vertical-align: -2px;
+  background: currentColor; animation: mfp-caret 1s steps(1) infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .mfp-chat-bubble--streaming .mfp-chat-bubble__list > li:last-child::after { animation: none; opacity: .7; }
+}
+.mfp-chat-result__icon--neutral { background: var(--mfp-bg-surface); color: var(--mfp-text-secondary); }
+.mfp-chat-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--mfp-space-2); margin-top: var(--mfp-space-2); }
+.mfp-confirm-card__changes { margin: 0; padding-inline-start: 20px; display: flex; flex-direction: column; gap: 4px; font: 400 14px/1.45 var(--mfp-font-sans); }
+.mfp-confirm-card__consequence { margin: 0; font: 500 14px/1.45 var(--mfp-font-sans); color: var(--mfp-danger-fg); }
+.mfp-composer__limit { margin: 0; padding-inline: var(--mfp-space-2); font: 500 12px/1.3 var(--mfp-font-sans); color: var(--mfp-danger-fg); font-variant-numeric: tabular-nums; }
+.mfp-composer__input:placeholder-shown { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* "Ordem da navegação salva" keeps the height of NavegacaoPrincipal (`nav-snack`) on whatever screen the person goes back to, so it wins over the screen's own height. */
+.mfp-snackbar-host[data-message='navigation-order'] { bottom: 156px !important; }
+@media (min-width: 600px) { .mfp-snackbar-host[data-message='navigation-order'] { bottom: 92px !important; } }

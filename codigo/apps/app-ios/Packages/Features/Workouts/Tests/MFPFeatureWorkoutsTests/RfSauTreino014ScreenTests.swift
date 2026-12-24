@@ -88,6 +88,8 @@ import ViewInspector
         // The sheet closed and the day shows the new exercise.
         await until { model.item(item.id)?.exercise.id == choice.id }
         #expect(model.sheet == nil)
+        // The view redraws after the model changes: wait for it, or a loaded machine reads the old day.
+        await until { (try? texts(view).contains(choice.name(.ptBR))) == true }
         #expect(try texts(view).contains(choice.name(.ptBR)))
     }
 }

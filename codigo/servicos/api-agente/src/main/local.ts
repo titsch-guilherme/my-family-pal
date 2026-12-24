@@ -1,6 +1,8 @@
 import { UnauthorizedError } from '@mfp/service-kit';
 import { assertLocalEnv, devHeaderIdentity } from '@mfp/service-kit/local';
+import { MemoryActionLog } from '../adapters/outbound/memory/memory-action-log.ts';
 import { MemoryConversationRepository } from '../adapters/outbound/memory/memory-conversation-repository.ts';
+import { MemoryUsageRepository } from '../adapters/outbound/memory/memory-usage-repository.ts';
 import type { Authenticator } from '../ports/authenticator.ts';
 import type { Config } from './config.ts';
 import { createContainer, type Container, type Overrides } from './container.ts';
@@ -18,6 +20,6 @@ export const localEdgeAuthenticator: Authenticator = {
 /** Local composition root (ADR-0067): `server.ts` and the tests. The build fails if it reaches the container bundle. */
 export const createLocalContainer = async (config: Config, overrides: Overrides = {}): Promise<Container> => {
   assertLocalEnv(config.env);
-  const memory = config.store === 'memory' ? { conversations: new MemoryConversationRepository() } : {};
+  const memory = config.store === 'memory' ? { conversations: new MemoryConversationRepository(), usage: new MemoryUsageRepository(), actions: new MemoryActionLog() } : {};
   return createContainer(config, { authenticator: localEdgeAuthenticator, ...memory, ...overrides });
 };

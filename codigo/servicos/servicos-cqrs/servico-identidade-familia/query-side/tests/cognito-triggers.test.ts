@@ -87,6 +87,11 @@ describe('Cognito triggers (ADR-0015)', () => {
     });
   });
 
+  it.each([['a member', 'u-ana', 'ana@example.com'], ['a new account', 'u-new', 'new@example.com']])('pre token gives %s the scope of the assistant (ADR-0015)', async (_who, sub, email) => {
+    const { response } = await createPreTokenHandler(seeded(), open)(token(sub, email));
+    expect(response.claimsAndScopeOverrideDetails?.accessTokenGeneration?.scopesToAdd).toEqual(['mfp-agent/chat']);
+  });
+
   it('an adult member is guardian of every dependent too (RN-IDF-MEMBRO-004, DIV-015)', async () => {
     const claims = claimsOf(await createPreTokenHandler(seeded(), open)(token('u-rui', 'rui@example.com')));
     expect(claims?.['mfp:memberships']).toBe('f-1:member');

@@ -3,6 +3,7 @@
     python3 -I 06-qualidade/auditorias-de-desenvolvimento/_ferramentas/test_auditoria_dev.py
 """
 import glob
+import json
 import os
 import subprocess
 import sys
@@ -111,7 +112,7 @@ class FaltaDaDecisaoTest(unittest.TestCase):
         self.assertIn("arquivada em 2026-12-14 (módulo 00 fechado (informado))", texto)
 
     def test_unknown_decision_points_to_the_register(self):
-        self.assertEqual(self.falta("DEC-902"), f"DEC-902 não está em {ad.DECISOES_MD}")
+        self.assertEqual(self.falta("DEC-902"), f"DEC-902 não está em {ad.DECISOES_DIR}")
 
     def test_archived_decision_still_blocks(self):
         cfg = {"adiamentos": [{"rf": RF_A, "verificacoes": ["criterios"], "decisao": "DEC-901", "gatilho": "x"}]}
@@ -382,6 +383,44 @@ class AreasDaSuiteTest(unittest.TestCase):
 
     def test_a_readme_owes_nothing(self):
         self.assertEqual(self.suites(["feature/foods/README.md"], m02=(["02 sem resultado"], False), m03=([], False)), [])
+
+
+class SuiteStateTest(unittest.TestCase):
+    """A suite only counts as proof when its command ended well, not only when no test failed."""
+    OK, BAD = '<testcase name="a"/>', '<testcase name="b"><failure/></testcase>'
+
+    def state(self, casos, saida):
+        s = {"componente": "app-android", "nome": "unit-jvm", "pasta": "codigo/apps/app-android"}
+        with tempfile.TemporaryDirectory() as pasta:
+            arq = os.path.join(pasta, "s.xml")
+            Path(arq).write_text(f"<testsuites><testsuite>{casos}</testsuite></testsuites>", encoding="utf-8")
+            Path(arq + ".meta.json").write_text(json.dumps({"sha": "abc", **({} if saida is None else {"codigo_saida": saida})}), encoding="utf-8")
+            with mock.patch.object(ad, "arquivo_da_suite", return_value=arq), mock.patch.object(ad, "mudou_desde", return_value=False):
+                return ad.estado_da_suite("03-saude", s)
+
+    def test_a_clean_run_is_proof(self):
+        self.assertEqual(self.state(self.OK, 0), ([], False))
+
+    def test_a_command_that_failed_blocks_even_when_every_reported_test_passed(self):
+        """The Android build broke after 66 tests had been written: exit code 1, no failing test, and the gate passed."""
+        out, falhou = self.state(self.OK * 66, 1)
+        self.assertEqual(len(out), 1)
+        self.assertIn("saída 1", out[0])
+        self.assertIn("66 teste(s)", out[0])
+        self.assertTrue(falhou)
+
+    def test_a_failing_test_is_reported_once(self):
+        out, falhou = self.state(self.OK + self.BAD, 1)
+        self.assertEqual(out, ["suíte app-android/unit-jvm (03): 1 teste(s) falhando"])
+        self.assertTrue(falhou)
+
+    def test_an_empty_result_is_reported_once_with_the_exit_code(self):
+        out, falhou = self.state("", 1)
+        self.assertEqual(out, ["suíte app-android/unit-jvm (03): resultado vazio (saída 1)"])
+        self.assertTrue(falhou)
+
+    def test_an_empty_result_of_a_command_that_ended_well_is_not_a_failure(self):
+        self.assertEqual(self.state("", 0), (["suíte app-android/unit-jvm (03): resultado vazio (saída 0)"], False))
 
 
 class ProvaE2ETest(unittest.TestCase):

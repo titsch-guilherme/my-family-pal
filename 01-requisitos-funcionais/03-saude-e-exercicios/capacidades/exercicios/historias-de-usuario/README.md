@@ -3,7 +3,7 @@ id: HU-SAU-EXERCICIO
 status: rascunho
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/exercicios]
 afeta: [app-android, app-ios, web-app, servico-saude]
-atualizado: 2026-12-15
+atualizado: 2026-12-24
 ---
 
 # historias-de-usuario — exercicios
@@ -69,7 +69,7 @@ Cenário: Filtros recolhidos (pedido de 2026-12-15, EXR-01)
 
 **Como** membro adulto, **quero** ver como fazer um exercício e quais músculos ele trabalha, **para** executar com segurança.
 
-- Origem: pedido (2026-12-09). Regras: `RN-SAU-EXERCICIO-001`, `-002`.
+- Origem: pedido (2026-12-09). Regras: `RN-SAU-EXERCICIO-001`, `-002`, `-010`.
 
 ```gherkin
 Cenário: Detalhe de um exercício base
@@ -80,6 +80,11 @@ Cenário: Detalhe de um exercício base
 Cenário: Atalho para o histórico
   Dado que o membro já fez o exercício
   Então o detalhe mostra o último registro e o 1RM estimado, com o link "Ver histórico"
+
+Cenário: Como o tempo é contado (proposta, 2026-12-24)
+  Quando o usuário abre "Prancha"
+  Então a ficha diz "Tempo com contagem regressiva"
+  E a de "Corrida" diz "Distância e tempo (cronômetro)"
 ```
 
 **Casos de teste**
@@ -88,12 +93,13 @@ Cenário: Atalho para o histórico
 |---|---|---|---|---|
 | C01 Detalhe de um exercício base | — | and, ios, web | and, ios, web | and, ios, web |
 | C02 Atalho para o histórico | agente, sau | and, ios, web | and, ios, web | and, ios, web |
+| C03 Como o tempo é contado (proposta, 2026-12-24) | sau | and, ios, web | — | and, ios, web |
 
 ### RF-SAU-EXERCICIO-003 — Criar exercício personalizado da família
 
 **Como** membro adulto, **quero** criar um exercício que não está na biblioteca, **para** registrar o que faço de verdade.
 
-- Origem: pedido (2026-12-09); pedido de 2026-12-15 (primeira rodada de feedbacks, EXR-02: atalho na busca). Regras: `RN-SAU-EXERCICIO-002`, `-003`.
+- Origem: pedido (2026-12-09); pedido de 2026-12-15 (primeira rodada de feedbacks, EXR-02: atalho na busca). Regras: `RN-SAU-EXERCICIO-002`, `-003`, `-010`.
 
 ```gherkin
 Cenário: Criar
@@ -112,6 +118,10 @@ Cenário: Atalho na busca (pedido de 2026-12-15, EXR-02)
   Dado que o usuário está em "Adicionar exercício"
   Então ao lado do botão "Filtros" há o botão "Criar exercício da família", com a dica "Não achou? Crie um exercício da família."
   E tocar nele abre a criação com o texto da busca já como nome
+
+Cenário: Exercício por tempo (proposta, 2026-12-24)
+  Quando o usuário cria "Cadeirinha na parede" com registro "Tempo com contagem regressiva"
+  Então, no treino, a série da "Cadeirinha na parede" conta para baixo a partir do alvo (RF-SAU-EXECUCAO-016)
 ```
 
 **Casos de teste**
@@ -122,6 +132,7 @@ Cenário: Atalho na busca (pedido de 2026-12-15, EXR-02)
 | C02 Campos mínimos | sau | and, ios, web | — | and, ios, web |
 | C03 Sem grupo muscular | — | and, ios, web | and, ios, web | and, ios, web |
 | C04 Atalho na busca (pedido de 2026-12-15, EXR-02) | — | and, ios, web | and, ios, web | and, ios, web |
+| C05 Exercício por tempo (proposta, 2026-12-24) | agente, sau | and, ios, web | and, ios, web | and, ios, web |
 
 ### RF-SAU-EXERCICIO-004 — Editar e excluir exercício personalizado
 
