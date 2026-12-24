@@ -22,6 +22,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -75,26 +76,48 @@ internal fun formatDate(iso: String, locale: Locale = Locale.getDefault()): Stri
     DateTimeFormatter.ofPattern(pattern, locale).format(Instant.parse(iso).atZone(ZoneId.systemDefault()))
 }.getOrDefault(iso)
 
+private fun messageText(message: Message): Int = when (message) {
+    Message.AfterShare -> R.string.family_after_share
+    Message.DependentCreated -> R.string.add_dependent_created
+    Message.DependentRemoved -> R.string.dependent_removed
+    Message.InviteCancelled -> R.string.pending_cancelled
+    Message.OfflineAction -> R.string.data_offline_action
+    Message.AboutOffline -> R.string.about_offline
+}
+
+/** The notice a screen leaves as it closes ("Convite pronto para Bia..."), taken once by the screen that comes next. */
+internal object LeftNotice {
+    private var text: String? = null
+
+    fun leave(text: String) { this.text = text }
+
+    fun take(): String? = text.also { text = null }
+}
+
+/** Shows the notice the previous screen left (Familia `aposCompartilhar`, DadosEConexao `voltouDaCriacao`). */
+@Composable
+internal fun ShowLeftNotice(snackbar: SnackbarHostState) {
+    LaunchedEffect(Unit) { LeftNotice.take()?.let { snackbar.showSnackbar(it) } }
+}
+
 /** Receives the ViewModel effects: navigation, native share sheet (RF-IDF-CONVITE-002) and Snackbar. */
 @Composable
 internal fun CollectEffects(effects: Flow<FamilyEffect>, snackbar: SnackbarHostState, onShareUnknown: () -> Unit = {}, messageArg: () -> String = { "" }) {
     val navigator = LocalMfpNavigator.current
     val context = LocalContext.current
-    val texts = mapOf(
-        Message.AfterShare to R.string.family_after_share,
-        Message.DependentCreated to R.string.add_dependent_created,
-        Message.DependentRemoved to R.string.dependent_removed,
-        Message.InviteCancelled to R.string.pending_cancelled,
-        Message.OfflineAction to R.string.data_offline_action,
-        Message.AboutOffline to R.string.about_offline,
-    ).mapValues { stringResource(it.value, messageArg()) }
+    // Read when the message is sent: the name typed in the form is not known when the screen opens.
+    val arg by rememberUpdatedState(messageArg)
     val chooser = stringResource(R.string.share_chooser)
     LaunchedEffect(effects) {
         effects.collect { effect ->
             when (effect) {
                 is FamilyEffect.Navigate -> if (effect.replace) navigator.replace(effect.route) else navigator.navigate(effect.route)
                 FamilyEffect.Back -> navigator.back()
-                is FamilyEffect.Snackbar -> snackbar.showSnackbar(texts.getValue(effect.message))
+                is FamilyEffect.Snackbar -> {
+                    val text = context.getString(messageText(effect.message), arg())
+                    // Showing waits for the notice to go away, and would hold the way back for as long.
+                    if (effect.message.leavesScreen) LeftNotice.leave(text) else snackbar.showSnackbar(text)
+                }
                 is FamilyEffect.OfflinePull -> snackbar.showSnackbar(context.getString(R.string.data_offline_pull, dataTime(context, effect.savedAt)))
                 is FamilyEffect.Share -> if (effect.url == null) {
                     onShareUnknown()

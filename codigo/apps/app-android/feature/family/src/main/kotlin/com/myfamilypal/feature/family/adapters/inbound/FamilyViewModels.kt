@@ -59,7 +59,12 @@ sealed interface FamilyEffect {
 }
 
 /** Texto montado na UI a partir de um recurso (a camada de estado não conhece Context). */
-enum class Message { AfterShare, DependentCreated, DependentRemoved, InviteCancelled, OfflineAction, AboutOffline }
+enum class Message(
+    /** The screen that sends it leaves right after: the screen that comes next shows it. */
+    val leavesScreen: Boolean = false,
+) {
+    AfterShare(true), DependentCreated(true), DependentRemoved(true), InviteCancelled(true), OfflineAction, AboutOffline
+}
 
 /** Tudo o que as telas da família leem de uma vez. */
 data class FamilyData(

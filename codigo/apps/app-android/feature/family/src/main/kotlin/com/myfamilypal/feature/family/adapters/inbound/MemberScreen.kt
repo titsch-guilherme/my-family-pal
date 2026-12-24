@@ -89,6 +89,7 @@ fun MemberRoute(memberId: String, viewModel: MemberViewModel = hiltViewModel()) 
     var unknownLink by remember { mutableStateOf(false) }
     val content = (state as? Load.Ready)?.value
     CollectEffects(viewModel.effect, snackbar, onShareUnknown = { unknownLink = true }, messageArg = { content?.member?.displayName.orEmpty() })
+    ShowLeftNotice(snackbar)
 
     val title = when {
         content == null -> ""
