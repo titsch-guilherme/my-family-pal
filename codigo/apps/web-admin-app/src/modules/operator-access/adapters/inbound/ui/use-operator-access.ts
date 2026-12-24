@@ -36,6 +36,7 @@ export function useSessionWatch(expiresAt: Date | undefined, onEnd: (reason: Ses
     const watch = createSessionWatch({ log: activity, now: () => Date.now(), expiresAt: limit });
     const stop = () => {
       clearInterval(timer);
+      stopListening();
       document.removeEventListener('visibilitychange', onCheck);
       for (const event of USE_EVENTS) document.removeEventListener(event, onUse, true);
     };
@@ -47,6 +48,8 @@ export function useSessionWatch(expiresAt: Date | undefined, onEnd: (reason: Ses
     const onCheck = () => settle(watch.check());
     const onUse = () => settle(watch.touch());
     const timer = setInterval(onCheck, CHECK_EVERY_MS);
+    // Timers of a hidden tab run late: without this, a quick new sign-in elsewhere would keep the old session here.
+    const stopListening = activity.onClearedElsewhere(() => settle('signed-out'));
     // Timers stop while the computer sleeps: check again as soon as the tab is back.
     document.addEventListener('visibilitychange', onCheck);
     for (const event of USE_EVENTS) document.addEventListener(event, onUse, { capture: true, passive: true });

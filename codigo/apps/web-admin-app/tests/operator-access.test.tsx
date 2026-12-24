@@ -195,4 +195,15 @@ describe('session limits (RN-BKO-ACESSO-004)', () => {
     await comeBack();
     expect(other.session.getSnapshot().status).toBe('anonymous');
   });
+
+  it('[RF-BKO-ACESSO-005] C03 Sair: a new sign-in in the other tab does not keep the old session here', async () => {
+    const { session } = await open('/', () => operator(['support']));
+    await menu();
+    // The other tab signed out and in again before this one, hidden, had the time to check.
+    const again = String(Date.now());
+    localStorage.setItem('mfp.admin.last-activity', again);
+    await act(async () => void globalThis.dispatchEvent(new StorageEvent('storage', { key: 'mfp.admin.last-activity', newValue: null })));
+    expect(session.getSnapshot().status).toBe('anonymous');
+    expect(localStorage.getItem('mfp.admin.last-activity')).toBe(again);
+  });
 });

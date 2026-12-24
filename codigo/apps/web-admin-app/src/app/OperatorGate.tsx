@@ -15,13 +15,13 @@ export function useOperator(): Operator {
   return operator;
 }
 
-/** Ends the session in every tab of the dashboard. */
-export function useSignOut(): () => Promise<void> {
+/** Ends the session in every tab of the dashboard; with `onlyHere`, in this one. */
+export function useSignOut(): (options?: { readonly onlyHere: boolean }) => Promise<void> {
   const provider = useSessionProvider();
   const activity = useActivityLog();
   const queries = useQueryClient();
-  return useCallback(async () => {
-    activity.clear();
+  return useCallback(async (options) => {
+    if (!options?.onlyHere) activity.clear();
     await provider.signOut();
     // Nothing the operator read stays for the next session of this tab.
     queries.clear();
@@ -37,7 +37,8 @@ export function OperatorGate(props: { readonly children?: ReactNode }) {
 
   useSessionWatch(operator?.sessionExpiresAt, (reason) => {
     if (reason === 'idle') sessionNotice.leaveIdle();
-    void signOut();
+    // Signed out elsewhere: the record may already belong to a new sign-in, which must go on.
+    void signOut({ onlyHere: reason === 'signed-out' });
   });
   useEffect(() => {
     if (refused) void signOut();

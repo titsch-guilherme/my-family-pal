@@ -28,5 +28,13 @@ export function createBrowserActivityLog(storage: () => Storage = () => globalTh
       own = null;
       attempt((store) => store.removeItem(KEY), undefined);
     },
+    onClearedElsewhere(listener) {
+      // The browser sends `storage` only to the other tabs; `key` is null when the whole storage was cleared.
+      const onStorage = (event: StorageEvent) => {
+        if (event.key === null || (event.key === KEY && event.newValue === null)) listener();
+      };
+      globalThis.addEventListener('storage', onStorage);
+      return () => globalThis.removeEventListener('storage', onStorage);
+    },
   };
 }
