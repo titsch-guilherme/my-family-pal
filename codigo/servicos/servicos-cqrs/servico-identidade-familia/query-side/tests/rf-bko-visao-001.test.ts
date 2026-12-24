@@ -41,7 +41,11 @@ describe('[RF-BKO-VISAO-001] search of accounts', () => {
         lastAccessAt: null,
       },
     ]);
-    expect((await search({ term: 'guilherme@example' })).items).toEqual([]);
+  });
+
+  it('C04 finds nothing for an unknown or partial e-mail', async () => {
+    const { search } = await setup();
+    for (const term of ['nobody@example.test', 'guilherme@example']) expect(await search({ term })).toEqual({ items: [], nextCursor: null });
   });
 
   it('C02 finds people and families by part of the name, ignoring case and accents', async () => {

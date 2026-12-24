@@ -31,7 +31,7 @@ export interface InviteView {
   readonly status: 'open' | 'accepted' | 'revoked' | 'expired' | 'replaced';
 }
 
-/** Set while an operator keeps the account or the family blocked (RF-BKO-ACAO-001/-002). */
+/** Set while an operator keeps the account or the family blocked. */
 export interface BlockView {
   readonly since: string;
   readonly by: string;

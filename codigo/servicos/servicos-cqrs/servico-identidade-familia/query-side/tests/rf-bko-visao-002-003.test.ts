@@ -84,6 +84,15 @@ describe('family record', () => {
     await expect(records.getFamily({ familyId: 'none' })).rejects.toMatchObject({ status: 404 });
   });
 
+  it('[RF-BKO-VISAO-003] C02 says only the name, the kind and the guardians of a dependent', async () => {
+    const { ids, records } = await setup();
+    const { members } = await records.getFamily({ familyId: ids.familyId });
+    expect(members.find((m) => m.memberId === ids.liaId)).toEqual({
+      memberId: ids.liaId, displayName: 'Lia', kind: 'dependent', role: 'dependent', status: 'active', accountStatus: null,
+      userId: null, email: null, guardians: [ids.guilhermeId, ids.marinaId], lastAccessAt: null,
+    });
+  });
+
   it('[RF-BKO-VISAO-003] C03 tells when the only admin is blocked', async () => {
     const { ids, records, block } = await setup();
     block(PEOPLE.guilherme.userId);
