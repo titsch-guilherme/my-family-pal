@@ -160,7 +160,12 @@ test('[RF-SAU-TREINO-001][RF-SAU-OBJETIVO-001][RF-SAU-TREINO-008][RF-SAU-TREINO-
     await expect(workouts(bruno).filter({ hasText: 'Treino do Theo' })).toHaveCount(0);
     await nav(own).getByRole('link', { name: 'Saúde', exact: true }).click();
     await sections(own).getByRole('link', { name: 'Treinos' }).click();
-    await expect(main(own).getByRole('link', { name: /^Treino do Theo/ }).first()).toBeVisible(SETTLED);
+    // Theo saw his workouts moments ago, and a page keeps what it read for 30 s; he opens it again, until the workout
+    // that Bruno made reaches the read side.
+    await expect(async () => {
+      await own.reload();
+      await expect(main(own).getByRole('link', { name: /^Treino do Theo/ }).first()).toBeVisible({ timeout: 8_000 });
+    }).toPass({ timeout: 40_000 });
   });
 
   await test.step('Ana vê os treinos e os objetivos do Bruno (TREINO-001 C03, OBJETIVO-001 C03)', async () => {
