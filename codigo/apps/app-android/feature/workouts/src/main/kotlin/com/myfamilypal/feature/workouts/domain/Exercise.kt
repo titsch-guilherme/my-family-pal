@@ -74,6 +74,11 @@ data class Exercise(
     val curated: Boolean = false,
     /** Unilateral base exercise (`perSide` in ART-EXERCICIOS): the library row ends with "por lado" (RN-SAU-EXERCICIO-002). */
     val perSide: Boolean = false,
+    /**
+     * The time is the result, not the goal (`timerMode` in ART-EXERCICIOS, RN-SAU-EXERCICIO-010): distance and duration
+     * always, and the base exercises the catalog marks. A family exercise by duration counts as a countdown.
+     */
+    val stopwatch: Boolean = logType == LogType.DistanceDuration,
 ) {
     /** The words the search compares, made once per exercise. */
     val terms: ExerciseTerms by lazy(LazyThreadSafetyMode.PUBLICATION) { ExerciseTerms(name, synonyms) }

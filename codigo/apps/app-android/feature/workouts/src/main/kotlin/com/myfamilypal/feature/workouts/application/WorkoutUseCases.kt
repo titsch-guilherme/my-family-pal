@@ -188,10 +188,15 @@ class WorkoutUseCases(
         return edit(workoutId) { list -> list.map { if (it.id == exerciseId) Workouts.swap(it, replacement) else it } }
     }
 
-    /** Adds the chosen library exercises at the end of the workout, with the defaults (RF-SAU-TREINO-003/-015). */
+    /**
+     * Adds the chosen library exercises at the end of the workout, with the defaults of its owner, whoever builds it
+     * (RF-SAU-TREINO-003, -019 C04). When the defaults cannot be read nothing enters with another value.
+     */
     suspend fun addExercises(workoutId: String, exerciseIds: List<String>): MfpResult<Workout> {
         val chosen = exerciseIds.map { exercises.get(it).orFail { failure -> return failure } }
-        return edit(workoutId) { list -> list + chosen.map { Workouts.newExercise(ids.newId(), it) } }
+        val owner = workouts.get(workoutId).orFail { return it }.memberId
+        val defaults = workouts.trainingDefaults(owner).orFail { return it }
+        return edit(workoutId) { list -> list + chosen.map { Workouts.newExercise(ids.newId(), it, defaults) } }
     }
 
     suspend fun copy(scope: CopyScope, sourceId: String, targetMemberId: String): MfpResult<CopyResult> {
@@ -239,7 +244,8 @@ class WorkoutUseCases(
      */
     suspend fun create(memberId: String, name: String, exerciseIds: List<String>, asPlan: Boolean = false, planName: String = name, weekly: Boolean = false): MfpResult<Workout> {
         val chosen = exerciseIds.map { exercises.get(it).orFail { failure -> return failure } }
-        val workout = Workout(ids.newId(), memberId, name, chosen.map { Workouts.newExercise(ids.newId(), it) })
+        val defaults = workouts.trainingDefaults(memberId).orFail { return it }
+        val workout = Workout(ids.newId(), memberId, name, chosen.map { Workouts.newExercise(ids.newId(), it, defaults) })
         val saved = save(workout).orFail { return it }
         if (asPlan && workouts.activePlan(memberId).orFail { return it } == null) {
             // "Criar plano": by structure, the first day; by weekday, today's weekday (the member moves it in the plan).

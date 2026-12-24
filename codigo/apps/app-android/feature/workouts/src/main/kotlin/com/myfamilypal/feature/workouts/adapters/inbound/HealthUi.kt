@@ -188,13 +188,14 @@ private const val MUSCLE_SCORE = 4
 /** Most groups a workout summary names. */
 private const val MUSCLE_NAMES = 3
 
-/** Target of an exercise (RN-SAU-TREINO-011): "3 × 12 · 150 kg", "4 × 10, 8, 8, 6 · 60 a 80 kg", "3 × 15". */
+/** Target of an exercise (RN-SAU-TREINO-011): "3 × 12 · 150 kg", "4 × 10, 8, 8, 6 · 60 a 80 kg", "3 × 15", "4 × 45 s"; with a stopwatch, "1 × 20:00". */
 @Composable
 internal fun targetText(exercise: WorkoutExercise): String {
     val s = Workouts.summary(exercise)
+    val time: @Composable (Int) -> String = { if (exercise.stopwatch) clock(it) else stringResource(R.string.session_seconds, it.toString()) }
     val reps = when (s) {
-        is TargetSummary.Uniform -> (s.reps ?: s.durationSeconds?.let { "${it}s" }) ?: ""
-        is TargetSummary.PerSet -> s.values.joinToString(", ") { it?.toString() ?: "–" }
+        is TargetSummary.Uniform -> s.reps?.toString() ?: s.durationSeconds?.let { time(it) } ?: ""
+        is TargetSummary.PerSet -> s.values.map { v -> if (v == null) "–" else if (s.byDuration) time(v) else v.toString() }.joinToString(", ")
     }
     val min = s.minLoadKg
     val max = s.maxLoadKg

@@ -27,6 +27,7 @@ import com.myfamilypal.feature.workouts.domain.LogType
 import com.myfamilypal.feature.workouts.domain.LoggedSet
 import com.myfamilypal.feature.workouts.domain.PlanModel
 import com.myfamilypal.feature.workouts.domain.SetTarget
+import com.myfamilypal.feature.workouts.domain.TrainingDefaults
 import com.myfamilypal.feature.workouts.domain.Workout
 import com.myfamilypal.feature.workouts.domain.WorkoutExercise
 import com.myfamilypal.feature.workouts.domain.WorkoutPlan
@@ -179,6 +180,7 @@ class HttpHealthStore(
             createdBy = createdBy,
             curated = local?.curated ?: false,
             perSide = local?.perSide ?: false,
+            stopwatch = local?.stopwatch ?: (logTypeOf(logType) == LogType.DistanceDuration),
         )
     }
 
@@ -303,6 +305,7 @@ class HttpHealthStore(
                     restSeconds = x.restSeconds,
                     supersetGroup = x.supersetGroup,
                     note = x.note,
+                    stopwatch = e?.stopwatch ?: (logTypeOf(x.logType) == LogType.DistanceDuration),
                 )
             },
             manualMinutes = if (estimatedMinutesSource == "manual") estimatedMinutes else null,
@@ -437,6 +440,11 @@ class HttpHealthStore(
                 CopyResult(a.aggregateId ?: ids.firstOrNull().orEmpty(), ids, planId)
             }
         }
+
+        override suspend fun trainingDefaults(memberId: String): MfpResult<TrainingDefaults> = withFamily { familyId ->
+            query<TrainingDefaultsDto>("GetTrainingDefaults", mapOf("familyId" to familyId, "memberId" to memberId))
+                .map { TrainingDefaults(it.sets, it.reps, it.durationSeconds, it.restSeconds) }
+        }
     }
 
     private fun WorkoutPlanResponse.toDomain(memberId: String): WorkoutPlan? {
@@ -555,6 +563,9 @@ internal data class ExerciseHistoryItemDto(
 
 @Serializable
 internal data class ExerciseHistoryResponse(override val items: List<ExerciseHistoryItemDto> = emptyList(), override val nextToken: String? = null) : Paged<ExerciseHistoryItemDto>
+
+@Serializable
+internal data class TrainingDefaultsDto(val sets: Int, val reps: Int, val durationSeconds: Int, val restSeconds: Int)
 
 @Serializable
 internal data class WorkoutListItemDto(val workoutId: String, val name: String, val lastSessionAt: String? = null)

@@ -5,6 +5,7 @@ import com.myfamilypal.core.common.MfpResult
 import com.myfamilypal.core.common.map
 import com.myfamilypal.core.contracts.AcceptInviteBody
 import com.myfamilypal.core.contracts.AddDependentBody
+import com.myfamilypal.core.contracts.ApiPaths
 import com.myfamilypal.core.contracts.ChangeMemberRoleBody
 import com.myfamilypal.core.contracts.CommandAck
 import com.myfamilypal.core.contracts.CommandResult
@@ -28,6 +29,7 @@ import com.myfamilypal.core.contracts.MyContextDto
 import com.myfamilypal.core.contracts.RegisterUserAccountBody
 import com.myfamilypal.core.contracts.RenameFamilyBody
 import com.myfamilypal.core.contracts.RevokeInviteBody
+import com.myfamilypal.core.contracts.ServiceSlug
 import com.myfamilypal.core.contracts.UpdateMemberProfileBody
 import com.myfamilypal.core.networking.ApiClient
 import com.myfamilypal.core.networking.ReadYourWrites
@@ -45,7 +47,9 @@ import com.myfamilypal.feature.family.domain.MemberRole
 import com.myfamilypal.feature.family.domain.MemberStatus
 import com.myfamilypal.feature.family.domain.MyContext
 import com.myfamilypal.feature.family.domain.PendingInvite
+import com.myfamilypal.feature.family.domain.TrainingDefaults
 import kotlinx.coroutines.delay
+import kotlinx.serialization.Serializable
 import javax.inject.Inject
 import javax.inject.Singleton
 import kotlin.time.Duration.Companion.milliseconds
@@ -176,7 +180,30 @@ class HttpFamilyGateway @Inject constructor(private val api: ApiClient, private 
     // The account is gone and the app signs out: the next account to sign in in this run must not read its context with
     // the deleted account's version (ADR-0078; review of PR 380).
     override suspend fun deleteUserAccount() = ack(C.deleteUserAccount, EmptyBody()).also { if (it is MfpResult.Success) me = null }
+
+    // The training defaults live in the health service, whose aggregate is the document: the read waits by `versions` (DEC-900).
+    override suspend fun getTrainingDefaults(familyId: String, memberId: String): MfpResult<TrainingDefaults> {
+        val params = mapOf("familyId" to familyId, "memberId" to memberId)
+        return versions.readMany({ it == "trainingdefaults/$memberId" }) { pending ->
+            api.query<TrainingDefaultsDto>(GET_TRAINING_DEFAULTS, if (pending.isEmpty()) params else params + ("versions" to ReadYourWrites.versionsParam(pending)))
+        }.map { TrainingDefaults(it.sets, it.reps, it.durationSeconds, it.restSeconds) }
+    }
+
+    override suspend fun setTrainingDefaults(familyId: String, memberId: String, defaults: TrainingDefaults) =
+        ack(SET_TRAINING_DEFAULTS, SetTrainingDefaultsBody(familyId, memberId, defaults.sets, defaults.reps, defaults.durationSeconds, defaults.restSeconds))
+
+    private companion object {
+        val GET_TRAINING_DEFAULTS = ApiPaths.query(ServiceSlug.Health, 1, "GetTrainingDefaults")
+        val SET_TRAINING_DEFAULTS = ApiPaths.command(ServiceSlug.Health, 1, "SetTrainingDefaults")
+    }
 }
+
+/** QRY-GetTrainingDefaults and CMD-SetTrainingDefaults (`codigo/contratos/health`, v1), by hand until generation (ADR-0018). */
+@Serializable
+internal data class TrainingDefaultsDto(val sets: Int, val reps: Int, val durationSeconds: Int, val restSeconds: Int)
+
+@Serializable
+internal data class SetTrainingDefaultsBody(val familyId: String, val memberId: String, val sets: Int, val reps: Int, val durationSeconds: Int, val restSeconds: Int)
 
 // Unknown values fall back to the most restrictive default.
 internal fun inviteType(value: String?) = if (value == "link") InviteType.Link else InviteType.Join

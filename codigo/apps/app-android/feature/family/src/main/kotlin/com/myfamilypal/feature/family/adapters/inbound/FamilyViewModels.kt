@@ -445,6 +445,16 @@ class MemberViewModel @Inject constructor(useCases: FamilyUseCases, private val 
     }
 
     private var memberId: String? = null
+
+    /** The dependent's training defaults, read when the guardian opens them (RF-SAU-TREINO-019 C05). */
+    val training = TrainingDefaultsEditor(useCases, viewModelScope)
+
+    fun openTraining() {
+        val c = content ?: return
+        training.clearError()
+        training.load(c.data.viewer.familyId, c.member.memberId)
+    }
+
     private val _state = MutableStateFlow<Load<Content>>(Load.Loading)
     val state: StateFlow<Load<Content>> = _state.asStateFlow()
 

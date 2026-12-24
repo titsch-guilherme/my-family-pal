@@ -29,6 +29,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.Composable
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -55,6 +56,7 @@ import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.myfamilypal.core.designsystem.components.MfpSkeletonList
+import com.myfamilypal.core.designsystem.components.MfpSnackbarVisuals
 import com.myfamilypal.core.designsystem.components.MfpFirstLoad
 import com.myfamilypal.core.designsystem.components.MfpActionDock
 import com.myfamilypal.core.designsystem.components.MfpBadge
@@ -97,16 +99,23 @@ import com.myfamilypal.feature.workouts.domain.Muscles
 import com.myfamilypal.feature.workouts.domain.RecordKind
 import com.myfamilypal.feature.workouts.domain.Strength
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.launch
 
 /** Navigation effects of a workouts screen. */
 @Composable
-internal fun CollectHealthEffects(effects: Flow<HealthEffect>) {
+internal fun CollectHealthEffects(effects: Flow<HealthEffect>, snackbar: SnackbarHostState? = null) {
     val navigator = LocalMfpNavigator.current
+    val notSaved = stringResource(R.string.common_network)
     LaunchedEffect(effects) {
         effects.collect { e ->
             when (e) {
                 is HealthEffect.Navigate -> navigator.navigate(e.route)
                 HealthEffect.Back -> navigator.back()
+                // Not waited for: the next effect (a retry that worked goes back) must not wait for the notice to leave.
+                HealthEffect.NotSaved -> snackbar?.let { host ->
+                    host.currentSnackbarData?.dismiss()
+                    launch { host.showSnackbar(MfpSnackbarVisuals(notSaved)) }
+                }
             }
         }
     }
@@ -128,7 +137,8 @@ private fun <T> LoadBody(state: Load<T>, content: @Composable (T) -> Unit) {
 @Composable
 fun ExerciseLibraryRoute(route: MfpRoute.ExerciseLibrary, viewModel: ExerciseLibraryViewModel = hiltViewModel()) {
     val state by viewModel.state.collectAsStateWithLifecycle()
-    CollectHealthEffects(viewModel.effect)
+    val snackbar = remember { SnackbarHostState() }
+    CollectHealthEffects(viewModel.effect, snackbar)
     LaunchedEffect(route) { viewModel.load(route) }
     val ui = (state as? Load.Ready)?.value
     val swap = ui?.mode == LibraryMode.Swap
@@ -137,7 +147,8 @@ fun ExerciseLibraryRoute(route: MfpRoute.ExerciseLibrary, viewModel: ExerciseLib
     HealthFrame(
         title = title,
         overline = overline,
-        snackbar = null,
+        snackbar = snackbar,
+        snackbarAboveDock = true,
         dock = if (ui != null && ui.mode == LibraryMode.Pick && ui.selected.isNotEmpty()) ({
             val count = ui.selected.size
             val text = if (ui.dayNumber != null) stringResource(R.string.exercises_add_count_to_day, count, stringResource(R.string.workouts_day_n, ui.dayNumber)) else stringResource(R.string.exercises_add_count, count)
@@ -271,13 +282,15 @@ internal fun SearchField(value: String, onChange: (String) -> Unit, label: Strin
 fun ExerciseDetailRoute(route: MfpRoute.ExerciseDetail, viewModel: ExerciseDetailViewModel = hiltViewModel()) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val deleting by viewModel.deleting.collectAsStateWithLifecycle()
-    CollectHealthEffects(viewModel.effect)
+    val snackbar = remember { SnackbarHostState() }
+    CollectHealthEffects(viewModel.effect, snackbar)
     LaunchedEffect(route) { viewModel.load(route.exerciseId, route.memberId) }
     val ready = (state as? Load.Ready)?.value
     HealthFrame(
         title = ready?.exercise?.name.orEmpty(),
         overline = stringResource(R.string.health_overline_workouts),
-        snackbar = null,
+        snackbar = snackbar,
+        snackbarAboveDock = true,
         actions = if (ready?.canEdit == true) ({
             MfpIconButton(MfpGlyphs.Edit, stringResource(R.string.common_edit), viewModel::duplicateOrEdit)
             MfpIconButton(WorkoutGlyphs.Trash, stringResource(R.string.common_delete), viewModel::askDelete)

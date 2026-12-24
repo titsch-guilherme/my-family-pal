@@ -23,6 +23,7 @@ import com.myfamilypal.feature.workouts.domain.Muscles
 import com.myfamilypal.feature.workouts.domain.PlanModel
 import com.myfamilypal.feature.workouts.domain.Plans
 import com.myfamilypal.feature.workouts.domain.SetTarget
+import com.myfamilypal.feature.workouts.domain.TrainingDefaults
 import com.myfamilypal.feature.workouts.domain.Workout
 import com.myfamilypal.feature.workouts.domain.WorkoutExercise
 import com.myfamilypal.feature.workouts.domain.WorkoutPlan
@@ -50,6 +51,8 @@ class FakeHealthStore(val catalog: ExerciseCatalog = ExerciseCatalogSource.load(
     val family = mutableListOf<Exercise>()
     val workouts = linkedMapOf<String, Workout>()
     val plans = linkedMapOf<String, WorkoutPlan>()
+    /** By member; who has none gets the app's own (RF-SAU-TREINO-019 C03). */
+    val trainingDefaults = mutableMapOf<String, TrainingDefaults>()
     val history = mutableMapOf<Pair<String, String>, MutableList<ExerciseSession>>()
     val lastUsed = mutableMapOf<String, MutableMap<String, Instant>>()
     val activeSessions = mutableMapOf<String, ActiveSessionInfo>()
@@ -64,7 +67,7 @@ class FakeHealthStore(val catalog: ExerciseCatalog = ExerciseCatalogSource.load(
     fun item(exerciseId: String, vararg sets: Pair<Int, Double?>, rest: Int = Workouts.DEFAULT_REST_SECONDS, group: Int? = null): WorkoutExercise {
         val e = requireNotNull(exercise(exerciseId)) { exerciseId }
         val targets = sets.map { (v, load) -> if (e.logType == LogType.Duration) SetTarget(durationSeconds = v, loadKg = load) else SetTarget(reps = v, loadKg = load) }
-        return WorkoutExercise(newId("we"), e.id, e.name, e.logType, e.equipment, e.primaryMuscles, e.secondaryMuscles, targets, rest, group)
+        return WorkoutExercise(newId("we"), e.id, e.name, e.logType, e.equipment, e.primaryMuscles, e.secondaryMuscles, targets, rest, group, stopwatch = e.stopwatch)
     }
 
     private fun sets(n: Int, reps: Int, load: Double?) = Array(n) { reps to load }
@@ -223,6 +226,7 @@ class FakeHealthStore(val catalog: ExerciseCatalog = ExerciseCatalogSource.load(
             return MfpResult.Success(Unit)
         }
         override suspend fun activePlan(memberId: String) = MfpResult.Success(plans[memberId])
+        override suspend fun trainingDefaults(memberId: String): MfpResult<TrainingDefaults> = MfpResult.Success(this@FakeHealthStore.trainingDefaults[memberId] ?: TrainingDefaults.App)
         override suspend fun savePlan(plan: WorkoutPlan): MfpResult<WorkoutPlan> {
             plans[plan.memberId] = plan
             return MfpResult.Success(plan)

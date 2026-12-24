@@ -42,6 +42,7 @@ object ExerciseCatalogSource {
         )
         val exercises = root.getValue("exercises").jsonArray.map { item ->
             val o = item.jsonObject
+            val logType = LogType.of(o.getValue("logType").jsonPrimitive.content)
             Exercise(
                 id = o.getValue("id").jsonPrimitive.content,
                 origin = ExerciseOrigin.Base,
@@ -49,12 +50,13 @@ object ExerciseCatalogSource {
                 primaryMuscles = o.getValue("primaryMuscles").jsonArray.map { it.jsonPrimitive.content },
                 secondaryMuscles = o.getValue("secondaryMuscles").jsonArray.map { it.jsonPrimitive.content },
                 equipment = o.getValue("equipment").jsonPrimitive.content,
-                logType = LogType.of(o.getValue("logType").jsonPrimitive.content),
+                logType = logType,
                 synonyms = o["synonyms"].localizedList(),
                 steps = o["steps"].takeUnless { it == JsonNull }.localizedList(),
                 active = o["status"]?.jsonPrimitive?.content != "inactive",
                 curated = "source" !in o,
                 perSide = o["perSide"]?.jsonPrimitive?.content == "true",
+                stopwatch = logType == LogType.DistanceDuration || o["timerMode"]?.jsonPrimitive?.content == "stopwatch",
             )
         }
         return ExerciseCatalog(vocabulary, exercises, Locale.forLanguageTag(tag))

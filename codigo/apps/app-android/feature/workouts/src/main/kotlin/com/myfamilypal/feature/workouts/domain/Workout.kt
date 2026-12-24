@@ -19,6 +19,8 @@ data class WorkoutExercise(
     val restSeconds: Int = Workouts.DEFAULT_REST_SECONDS,
     val supersetGroup: Int? = null,
     val note: String? = null,
+    /** See [Exercise.stopwatch]: the target reads as a clock, "1 × 20:00" (RF-SAU-TREINO-019 C08). */
+    val stopwatch: Boolean = logType == LogType.DistanceDuration,
 ) {
     val perDumbbell: Boolean get() = equipment == Equipment.DUMBBELL_PAIR
 }
@@ -171,12 +173,20 @@ object Workouts {
             equipment = replacement.equipment,
             primaryMuscles = replacement.primaryMuscles,
             secondaryMuscles = replacement.secondaryMuscles,
+            stopwatch = replacement.stopwatch,
             sets = old.sets.map { if (sameEquipment) it else it.copy(loadKg = null) },
         )
     }
 
-    /** A new exercise of the workout: three sets of 12 (or 60 s), no load, the default rest (RF-SAU-TREINO-015). */
-    fun newExercise(id: String, exercise: Exercise): WorkoutExercise = WorkoutExercise(
+    /** An exercise that enters a workout, with the defaults of the member who owns it and no load (RF-SAU-TREINO-019). */
+    fun newExercise(id: String, exercise: Exercise, defaults: TrainingDefaults): WorkoutExercise =
+        newExercise(id, exercise, defaults.setsOf(exercise), defaults.restSeconds)
+
+    /** One added during the session: three sets of 12 (or 60 s) and 90 s, whatever the defaults (RF-SAU-EXECUCAO-005 C03). */
+    fun newSessionExercise(id: String, exercise: Exercise): WorkoutExercise =
+        newExercise(id, exercise, List(3) { if (exercise.logType == LogType.Duration || exercise.logType == LogType.DistanceDuration) SetTarget(durationSeconds = 60) else SetTarget(reps = 12) }, DEFAULT_REST_SECONDS)
+
+    private fun newExercise(id: String, exercise: Exercise, sets: List<SetTarget>, restSeconds: Int) = WorkoutExercise(
         id = id,
         exerciseId = exercise.id,
         name = exercise.name,
@@ -184,7 +194,9 @@ object Workouts {
         equipment = exercise.equipment,
         primaryMuscles = exercise.primaryMuscles,
         secondaryMuscles = exercise.secondaryMuscles,
-        sets = List(3) { if (exercise.logType == LogType.Duration || exercise.logType == LogType.DistanceDuration) SetTarget(durationSeconds = 60) else SetTarget(reps = 12) },
+        sets = sets,
+        restSeconds = restSeconds,
+        stopwatch = exercise.stopwatch,
     )
 
     /** Applies the load of [index] to the following sets ("Aplicar às séries seguintes"). */

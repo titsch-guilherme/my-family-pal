@@ -281,7 +281,7 @@ class SessionUseCases(
 
     /** "Adicionar exercício" (after the current one; the first one of a free workout), with 3 sets. */
     suspend fun addAfter(s: WorkoutSession, exercise: Int, added: Exercise): WorkoutExercise {
-        val item = Workouts.newExercise(ids.newId(), added)
+        val item = Workouts.newSessionExercise(ids.newId(), added)
         update(s) { SessionRules.addAfter(it, exercise, item, histories[s.id to added.id].orEmpty(), now()) }
         return item
     }

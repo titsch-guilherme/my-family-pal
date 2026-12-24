@@ -141,6 +141,11 @@ interface FamilyGateway {
     suspend fun registerUserAccount(termsVersion: String): MfpResult<Unit>
     suspend fun deleteUserAccount(): MfpResult<Unit>
 
+    /** What an exercise that enters a workout of the member starts with (RF-SAU-TREINO-019), from the health service. */
+    suspend fun getTrainingDefaults(familyId: String, memberId: String): MfpResult<TrainingDefaults>
+    /** One's own, or a dependent's by an adult; anyone else is refused (RN-SAU-TREINO-019). */
+    suspend fun setTrainingDefaults(familyId: String, memberId: String, defaults: TrainingDefaults): MfpResult<Unit>
+
     /**
      * How many commands of this run answered with the versions they wrote (ADR-0078). While it grows, the reads that
      * follow already wait for the projection, and the screens stop guessing by time. A gateway without versions: never.
