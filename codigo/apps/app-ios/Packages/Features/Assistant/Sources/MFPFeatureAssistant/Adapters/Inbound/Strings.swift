@@ -258,7 +258,7 @@ enum T {
     static var assistantWorkoutAllDone: String { pick("Todas as séries feitas", "All sets done") }
     static var assistantWorkoutExpand: String { pick("Mostrar o painel do treino", "Show the workout panel") }
     static var assistantWorkoutBodyweight: String { pick("Peso do corpo", "Bodyweight") }
-    static func assistantWorkoutLimit(_ max: String) -> String { pick("A carga vai até \(max) kg. Nada foi registrado.", "Weight goes up to \(max) kg. Nothing was logged.") }
+    static func assistantWorkoutLimit(_ max: String) -> String { pick("A carga vai até \(max). Nada foi registrado.", "Weight goes up to \(max). Nothing was logged.") }
     static var assistantWorkoutUndone: String { pick("Desfeita", "Undone") }
     static var assistantVoiceDictated: String { pick("Ditado", "Dictated") }
     static var assistantViewPending: String { pick("Não registrado", "Not logged") }

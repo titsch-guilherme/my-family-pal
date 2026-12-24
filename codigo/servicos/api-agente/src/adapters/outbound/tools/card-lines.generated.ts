@@ -1224,6 +1224,78 @@ export const TEXTS = {
       "Iniciar treino"
     ]
   },
+  "shopping.add": {
+    "en-US": [
+      "Add item"
+    ],
+    "pt-BR": [
+      "Adicionar item"
+    ]
+  },
+  "shopping.checked": {
+    "en-US": [
+      "Bought"
+    ],
+    "pt-BR": [
+      "Comprados"
+    ]
+  },
+  "shopping.checkedMany": {
+    "en-US": [
+      "{count} bought"
+    ],
+    "pt-BR": [
+      "{count} comprados"
+    ]
+  },
+  "shopping.checkedOne": {
+    "en-US": [
+      "1 bought"
+    ],
+    "pt-BR": [
+      "1 comprado"
+    ]
+  },
+  "shopping.clear": {
+    "en-US": [
+      "Clear bought"
+    ],
+    "pt-BR": [
+      "Limpar comprados"
+    ]
+  },
+  "shopping.item": {
+    "en-US": [
+      "Item"
+    ],
+    "pt-BR": [
+      "Item"
+    ]
+  },
+  "shopping.move": {
+    "en-US": [
+      "Move {name}"
+    ],
+    "pt-BR": [
+      "Mover {name}"
+    ]
+  },
+  "shopping.title": {
+    "en-US": [
+      "Shopping list"
+    ],
+    "pt-BR": [
+      "Lista de compras"
+    ]
+  },
+  "shopping.toBuy": {
+    "en-US": [
+      "To buy"
+    ],
+    "pt-BR": [
+      "A comprar"
+    ]
+  },
   "targets.editTitle": {
     "en-US": [
       "Change target"
