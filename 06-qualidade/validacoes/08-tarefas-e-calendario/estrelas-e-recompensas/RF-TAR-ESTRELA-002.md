@@ -59,6 +59,12 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C04 Tarefa livre |  |  |  |  |  |  |
 | C05 Pulada ou não feita |  |  |  |  |  |  |
 | C06 Desmarcar depois de gastar |  |  |  |  |  |  |
+| C01 Tarefa feita | tar | unitário | `codigo/servicos/servicos-cqrs/servico-tarefas-e-calendario/command-side/tests/rf-tar-estrela.test.ts` | Local (Vitest) | E1 | passou |
+| C02 Desmarcar | tar | unitário | `codigo/servicos/servicos-cqrs/servico-tarefas-e-calendario/command-side/tests/rf-tar-estrela.test.ts` | Local (Vitest) | E1 | passou |
+| C03 Marcar duas vezes | tar | unitário | `codigo/servicos/servicos-cqrs/servico-tarefas-e-calendario/command-side/tests/rf-tar-estrela.test.ts` | Local (Vitest) | E1 | passou |
+| C04 Tarefa livre | tar | unitário | `codigo/servicos/servicos-cqrs/servico-tarefas-e-calendario/command-side/tests/rf-tar-estrela.test.ts` | Local (Vitest) | E1 | passou |
+| C05 Pulada ou não feita | tar | unitário | `codigo/servicos/servicos-cqrs/servico-tarefas-e-calendario/command-side/tests/rf-tar-estrela.test.ts` | Local (Vitest) | E1 | passou |
+| C06 Desmarcar depois de gastar | tar | unitário | `codigo/servicos/servicos-cqrs/servico-tarefas-e-calendario/command-side/tests/rf-tar-estrela.test.ts` | Local (Vitest) | E1 | passou |
 
 ## 2. Execuções
 
@@ -66,6 +72,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
+| E1 | 2026-12-24 | `364929096` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#PRNUM; anexos em `06-qualidade/auditorias-de-desenvolvimento/08-tarefas-e-calendario/_local/` |
 
 ## 3. RNF verificados junto
 

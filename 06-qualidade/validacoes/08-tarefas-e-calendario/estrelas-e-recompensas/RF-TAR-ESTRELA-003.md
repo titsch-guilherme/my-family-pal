@@ -52,6 +52,10 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C02 Dependente com conta |  |  |  |  |  |  |
 | C03 Pedido direto ao serviço |  |  |  |  |  |  |
 | C04 Sem comparação |  |  |  |  |  |  |
+| C01 Saldo e histórico | tar | unitário | `codigo/servicos/servicos-cqrs/servico-tarefas-e-calendario/query-side/tests/rf-tar-estrela.test.ts` | Local (Vitest) | E1 | passou |
+| C02 Dependente com conta | tar | unitário | `codigo/servicos/servicos-cqrs/servico-tarefas-e-calendario/query-side/tests/rf-tar-estrela.test.ts` | Local (Vitest) | E1 | passou |
+| C03 Pedido direto ao serviço | tar | unitário | `codigo/servicos/servicos-cqrs/servico-tarefas-e-calendario/query-side/tests/rf-tar-estrela.test.ts` | Local (Vitest) | E1 | passou |
+| C04 Sem comparação | tar | — | N/A — a ordem e a falta de comparação são da tela | — | — | — |
 
 ## 2. Execuções
 
@@ -59,6 +63,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
+| E1 | 2026-12-24 | `364929096` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#PRNUM; anexos em `06-qualidade/auditorias-de-desenvolvimento/08-tarefas-e-calendario/_local/` |
 
 ## 3. RNF verificados junto
 
