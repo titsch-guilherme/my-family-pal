@@ -1,8 +1,8 @@
 {
   "modulo": "05-backoffice",
-  "sha": "3f8f1d1f9",
-  "base": "2ef794e534423f6221b7724b7f6d29daea015fe9",
-  "gerado_em": "2026-12-24T13:00:48",
+  "sha": "4f0b5a44",
+  "base": "97713ded840596c90a2a4035b509b15c2138d81c",
+  "gerado_em": "2026-12-24T15:44:07",
   "telas": {
     "Busca": {
       "hash": "9b8e191e457bf4fb",
@@ -73,33 +73,33 @@
       "mudou": {}
     },
     "Entrar": {
-      "hash": "4aa8c8c0fc2ed122",
+      "hash": "ff5fc097ed875b9f",
       "por_tamanho": {
         "compact": {
           "nav": "sem",
           "paineis": 1,
-          "grade": 1,
+          "grade": 2,
           "dock": "",
           "estados_diferentes": 0
         },
         "medium": {
           "nav": "sem",
           "paineis": 1,
-          "grade": 1,
+          "grade": 2,
           "dock": "",
           "estados_diferentes": 0
         },
         "expanded": {
           "nav": "sem",
           "paineis": 1,
-          "grade": 1,
+          "grade": 2,
           "dock": "",
           "estados_diferentes": 0
         },
         "large": {
           "nav": "sem",
           "paineis": 1,
-          "grade": 1,
+          "grade": 2,
           "dock": "",
           "estados_diferentes": 0
         }
@@ -308,116 +308,18 @@
           "estados_diferentes": 0
         }
       },
-      "mudou": {
-        "painel": [
-          "medium",
-          "compact",
-          "large",
-          "expanded"
-        ],
-        "config": [
-          "compact",
-          "medium",
-          "expanded",
-          "large"
-        ],
-        "impacto": [
-          "compact",
-          "medium",
-          "expanded",
-          "large"
-        ]
-      }
+      "mudou": {}
     }
   },
-  "escopo": {
-    "UsoDoAssistente": {
-      "rfs": [
-        "RF-BKO-MCPMEM-003",
-        "RF-BKO-USOIA-001",
-        "RF-BKO-USOIA-002",
-        "RF-BKO-USOIA-004",
-        "RF-BKO-USOIA-005",
-        "RF-BKO-USOIA-006",
-        "RF-BKO-USOIA-007",
-        "RF-BKO-USOIA-008"
-      ],
-      "capacidades": [
-        "acesso-mcp-de-membros",
-        "uso-do-assistente"
-      ],
-      "telas_sem_mudanca": [
-        "FichaFamilia",
-        "FichaUsuario"
-      ]
-    }
-  },
-  "achados": [
-    {
-      "checagem": "parcial",
-      "tela": "UsoDoAssistente",
-      "detalhe": "`mfp-button` \"Salvar\": saiu em UsoDoAssistente: impacto@compact, impacto@expanded, impacto@large, impacto@medium; continua como era em UsoDoAssistente: config@compact, config@expanded, config@large, config@medium, foraDaFaixa@compact, foraDaFaixa@expanded (+6)",
-      "onde": [
-        "UsoDoAssistente:config@compact",
-        "UsoDoAssistente:config@expanded",
-        "UsoDoAssistente:config@large",
-        "UsoDoAssistente:config@medium",
-        "UsoDoAssistente:foraDaFaixa@compact",
-        "UsoDoAssistente:foraDaFaixa@expanded",
-        "UsoDoAssistente:foraDaFaixa@large",
-        "UsoDoAssistente:foraDaFaixa@medium",
-        "UsoDoAssistente:salvo@compact",
-        "UsoDoAssistente:salvo@expanded",
-        "UsoDoAssistente:salvo@large",
-        "UsoDoAssistente:salvo@medium"
-      ],
-      "ocorrencias": 12,
-      "bloqueia": false
-    },
-    {
-      "checagem": "parcial",
-      "tela": "UsoDoAssistente",
-      "detalhe": "`mfp-button` \"Descartar\": largura/posição/fonte (2, 14, 15) → (2, 13, 15) (vigésimos da tela, px) em UsoDoAssistente: impacto@expanded; continua como era em UsoDoAssistente: config@expanded, foraDaFaixa@expanded, salvo@expanded",
-      "onde": [
-        "UsoDoAssistente:config@expanded",
-        "UsoDoAssistente:foraDaFaixa@expanded",
-        "UsoDoAssistente:salvo@expanded"
-      ],
-      "ocorrencias": 3,
-      "bloqueia": false
-    },
-    {
-      "checagem": "parcial",
-      "tela": "UsoDoAssistente",
-      "detalhe": "`mfp-button` \"Descartar\": largura/posição/fonte (3, 13, 15) → (3, 12, 15) (vigésimos da tela, px) em UsoDoAssistente: impacto@medium; continua como era em UsoDoAssistente: config@medium, foraDaFaixa@medium, salvo@medium",
-      "onde": [
-        "UsoDoAssistente:config@medium",
-        "UsoDoAssistente:foraDaFaixa@medium",
-        "UsoDoAssistente:salvo@medium"
-      ],
-      "ocorrencias": 3,
-      "bloqueia": false
-    },
-    {
-      "checagem": "parcial",
-      "tela": "UsoDoAssistente",
-      "detalhe": "`mfp-button` \"Descartar\": largura/posição/fonte (5, 7, 15) → (5, 12, 15) (vigésimos da tela, px) em UsoDoAssistente: impacto@compact; continua como era em UsoDoAssistente: config@compact, foraDaFaixa@compact, salvo@compact",
-      "onde": [
-        "UsoDoAssistente:config@compact",
-        "UsoDoAssistente:foraDaFaixa@compact",
-        "UsoDoAssistente:salvo@compact"
-      ],
-      "ocorrencias": 3,
-      "bloqueia": false
-    }
-  ],
+  "escopo": {},
+  "achados": [],
   "aceitos": [],
   "resumo": {
     "telas": 9,
-    "celulas": 368,
-    "telas_mudadas": 1,
+    "celulas": 384,
+    "telas_mudadas": 0,
     "bloqueios": 0,
-    "conferir": 4,
+    "conferir": 0,
     "aceitos": 0
   }
 }
