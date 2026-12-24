@@ -27,7 +27,7 @@ import { BODY_FAT, BODY_WEIGHT, activeMeasures, groupName, measureById, skinfold
 import { ChartIcon, ChevronIcon, GoalProgress, GoalsDateField, HealthHeader, HealthTopBar, LoadState, SeriesChart, TrashIcon, goalValue, memberQuery, overlineFor, useMemberParam } from './common.tsx';
 import { formatDate, formatDelta, formatTimeOf, localDateOf, formatValue, howToOf, inputNumber, lowerFirst, measureName, shownSymbol, subjectName, toStored, useUnitsChoice } from './format.ts';
 import { DeleteGoalDialog, GoalActionsSheet } from './GoalsPage.tsx';
-import { useAssessments, useCommand, useGoal, useHistory, useHousehold, useMeasuresOverview } from './state.ts';
+import { useAssessments, useCommand, useDeleteGoal, useGoal, useHistory, useHousehold, useMeasuresOverview, useUpdateGoal } from './state.ts';
 import { t } from './texts.ts';
 
 type Period = '2m' | '6m' | '1y' | 'all';
@@ -332,8 +332,8 @@ function SeriesScreen(props: { readonly series: Series; readonly overline: strin
   const record = useCommand(uc.recordProgress);
   const updateEntry = useCommand(uc.updateProgressEntry);
   const removeEntry = useCommand(uc.deleteProgressEntry);
-  const updateGoal = useCommand(uc.updateGoal);
-  const removeGoal = useCommand(uc.deleteGoal);
+  const updateGoal = useUpdateGoal();
+  const removeGoal = useDeleteGoal();
   const seeded = useRef(false);
   const fix = canFixEntries(household);
 
