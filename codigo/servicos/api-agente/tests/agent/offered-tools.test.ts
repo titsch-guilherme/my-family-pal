@@ -41,9 +41,7 @@ const catalog = createToolCatalog(new ServiceClient('https://api.example.com'), 
 describe('the catalog of tools', () => {
   it('[RF-IA-FERRAMENTAS-001] C01 Funcionalidade nova sem ferramenta', () => {
     const covered = new Set(TOOL_DEFINITIONS.map(({ operation }) => operation));
-    const missing = exposed.map(({ title }) => title).filter((title) => !covered.has(title));
-    // The shopping list has its tools on the way: nothing else is left out.
-    expect(missing.filter((title) => !/^(AddShoppingItems|ClearCheckedShoppingItems|RemoveShoppingItem|SetShoppingItemsChecked|UpdateShoppingItem)$/.test(title))).toEqual([]);
+    expect(exposed.map(({ title }) => title).filter((title) => !covered.has(title))).toEqual([]);
   });
 
   it('[RF-IA-FERRAMENTAS-002] C01 Ficha completa', () => {
