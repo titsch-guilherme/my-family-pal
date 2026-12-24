@@ -45,6 +45,7 @@ export const dev: EnvConfig = {
       'claude-code': ['http://localhost:8765/callback'],
       'claude-ai': ['https://claude.ai/api/mcp/auth_callback'],
     },
+    // No `auditArchiveAccount` yet: it comes with the bucket of dev in mfp-security (07-devops/operacao §3.4).
     firstAdminEmail: process.env.MFP_BACKOFFICE_ADMIN_EMAIL_DEV ?? '',
   },
   api: { corsOrigins: [origin, preview, 'http://localhost:4000'] },

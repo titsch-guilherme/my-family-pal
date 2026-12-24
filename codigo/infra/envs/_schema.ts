@@ -50,6 +50,11 @@ export interface EnvConfig {
     readonly logouts: readonly string[];
     /** App clients of the MCP server (ADR-0062 §2), by the name of the client: only these may authorize, each with its callbacks. */
     readonly mcpClients: Readonly<Record<string, readonly string[]>>;
+    /**
+     * Account with the immutable copy of the trail (RN-BKO-AUDIT-004), from `MFP_AWS_ACCOUNT_SECURITY`. Absent = no copy. Turn it
+     * on only after `mfp-security-audit` created the bucket of the environment.
+     */
+    readonly auditArchiveAccount?: string;
     /** First platform administrator (personal data: from `MFP_BACKOFFICE_ADMIN_EMAIL_<ENV>`, never committed). Empty = none. */
     readonly firstAdminEmail: string;
   };
@@ -155,6 +160,9 @@ export const validate = (config: EnvConfig): EnvConfig => {
   if (config.name === 'prod' && !config.observability.dataProtection) throw new Error('prod keeps the log data protection policy (ADR-0014).');
   if (config.name === 'prod' && (!config.apexZone || !/^arn:aws:iam::\d{12}:role\//.test(config.apexZone.writerRoleArn))) {
     throw new Error('prod writes in the apex zone of mfp-shared: set MFP_AWS_ACCOUNT_SHARED.');
+  }
+  if (config.backoffice && (config.name === 'prod' || config.backoffice.auditArchiveAccount !== undefined) && !/^\d{12}$/.test(config.backoffice.auditArchiveAccount ?? '')) {
+    throw new Error(`The backoffice of ${config.name} copies its trail to the security account: set MFP_AWS_ACCOUNT_SECURITY (RN-BKO-AUDIT-004).`);
   }
   const hidden = config.webApp?.hiddenModules ?? [];
   const unknown = hidden.filter((id) => !(WEB_APP_MODULES as readonly string[]).includes(id));

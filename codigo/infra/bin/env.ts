@@ -89,7 +89,9 @@ const identity = stack('identity', 'identity', 'platform', 'personal', (id) =>
 if (config.backoffice) {
   const { backoffice } = config;
   const operators = stack('backoffice-identity', 'identity', 'web-admin-app', 'personal', (id) => new BackofficeIdentityStack(app, id, config, backoffice, { env }));
-  const backofficeData = stack('backoffice-data', 'data', 'servico-backoffice', 'personal', (id) => new BackofficeDataStack(app, id, config, data.key, { env }));
+  const backofficeData = stack('backoffice-data', 'data', 'servico-backoffice', 'personal', (id) =>
+    new BackofficeDataStack(app, id, config, data.key, { env, alarms: observability.alarms }),
+  );
   const management = stack('backoffice-api', 'service', 'servico-backoffice', 'personal', (id) =>
     new BackofficeStack(app, id, config, backoffice, {
       env,

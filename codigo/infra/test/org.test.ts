@@ -179,6 +179,19 @@ describe('platform', () => {
     });
     t.hasResourceProperties('AWS::AccessAnalyzer::Analyzer', { Type: 'ORGANIZATION' });
   });
+  it('[RF-BKO-AUDIT-003] C01/C02 keeps the operators\' trail for 2 years, written once by the archiver of the environment', () => {
+    const t = template((app) => new SecurityAuditStack(app, 'a', config, { env: { account: config.accounts.security, region: 'us-east-1' } }));
+    const locked = (Mode: string, Days: number) => ({ ObjectLockEnabled: true, ObjectLockConfiguration: { ObjectLockEnabled: 'Enabled', Rule: { DefaultRetention: { Mode, Days } } } });
+    t.hasResourceProperties('AWS::S3::Bucket', { BucketName: `mfp-security-backoffice-audit-prod-${config.accounts.security}`, ...locked('COMPLIANCE', 731) });
+    t.hasResourceProperties('AWS::S3::Bucket', { BucketName: `mfp-security-backoffice-audit-dev-${config.accounts.security}`, ...locked('GOVERNANCE', 30) });
+    const writers = Object.values(t.findResources('AWS::S3::BucketPolicy'))
+      .flatMap(({ Properties }) => Properties.PolicyDocument.Statement)
+      .filter(({ Sid }) => Sid === 'ArchiverWrites');
+    expect(writers).toHaveLength(2);
+    for (const { Action, Condition } of writers) expect({ Action, Condition }).toMatchObject({ Action: 's3:PutObject', Condition: { Null: { 's3:if-none-match': 'false' } } });
+    const short = { ...config, security: { ...config.security, backofficeAudit: { ...config.security.backofficeAudit, prod: { mode: 'GOVERNANCE', retentionDays: 731 } } } } as OrgConfig;
+    expect(() => validateOrg(short)).toThrow(/RN-BKO-AUDIT-004/);
+  });
   it('delegates dev from the apex zone', () => {
     const t = template((app) => new SharedDnsStack(app, 'd', config, { env: { account: config.accounts.shared, region: 'us-east-1' } }));
     t.hasResourceProperties('AWS::Route53::RecordSet', { Name: 'dev.my-family-pal.com.', Type: 'NS' });
