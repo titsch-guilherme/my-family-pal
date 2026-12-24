@@ -134,9 +134,9 @@
           <div><h1 class="ex-name"><a href="{{detailHref}}">{{exName}}</a></h1><p class="ex-meta">{{exMeta}}</p></div>
         </div>
         <div class="ex-chips">
-          <a class="mfp-chip" href="{{restEditHref}}"><svg class="mfp-chip__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0"></path></svg>Descanso {{restLabel}}</a>
+          <sc-if value="{{started}}"><a class="mfp-chip" href="{{restEditHref}}"><svg class="mfp-chip__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0"></path></svg>Descanso {{restLabel}}</a></sc-if><sc-if value="{{notStarted}}"><button class="mfp-chip" type="button" disabled><svg class="mfp-chip__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0"></path></svg>Descanso {{restLabel}}</button></sc-if>
           <a class="mfp-chip" href="{{historyHref}}"><svg class="mfp-chip__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"></path></svg>Histórico</a>
-          <a class="mfp-chip" href="{{noteHref}}"><svg class="mfp-chip__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14v16H5zM9 9h6M9 13h6M9 17h3"></path></svg>Nota</a>
+          <sc-if value="{{started}}"><a class="mfp-chip" href="{{noteHref}}"><svg class="mfp-chip__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14v16H5zM9 9h6M9 13h6M9 17h3"></path></svg>Nota</a></sc-if><sc-if value="{{notStarted}}"><button class="mfp-chip" type="button" disabled><svg class="mfp-chip__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14v16H5zM9 9h6M9 13h6M9 17h3"></path></svg>Nota</button></sc-if>
           <sc-if value="{{started}}"><a class="mfp-chip" href="{{skipHref}}"><svg class="mfp-chip__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l9 7-9 7zM19 5v14"></path></svg>Pular exercício</a></sc-if>
         </div>
         </sc-if>
@@ -170,7 +170,7 @@
           </section>
         </sc-if>
         <div class="ex-dock">
-          <a class="mfp-icon-button mfp-icon-button--outline mfp-icon-button--lg" href="{{swapHref}}" aria-label="Trocar exercício"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13l-3-3M20 16H7l3 3"></path></svg></a>
+          <sc-if value="{{started}}"><a class="mfp-icon-button mfp-icon-button--outline mfp-icon-button--lg" href="{{swapHref}}" aria-label="Trocar exercício"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13l-3-3M20 16H7l3 3"></path></svg></a></sc-if><sc-if value="{{notStarted}}"><button class="mfp-icon-button mfp-icon-button--outline mfp-icon-button--lg" type="button" disabled aria-label="Trocar exercício"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13l-3-3M20 16H7l3 3"></path></svg></button></sc-if>
           <a class="{{mainCls}}" href="{{mainHref}}">{{mainLabel}}</a>
         </div>
       </div>
