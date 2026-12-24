@@ -17261,6 +17261,7 @@
       "destinos": [
         "android:workouts",
         "ios:workouts",
+        "web:tasks",
         "web:workouts"
       ]
     },
@@ -29751,6 +29752,13 @@
         "web:tasks"
       ]
     },
+    "tasks.deleteAllBodyOne": {
+      "en-US": "The task and its history go away, including the 1 time it was done. This can't be undone.",
+      "pt-BR": "A tarefa e o histórico dela somem, com a única vez em que foi feita. Isso não pode ser desfeito.",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
     "tasks.deletedToast": {
       "en-US": "“{title}” won't show from today on.",
       "pt-BR": "“{title}” não aparece mais a partir de hoje.",
@@ -30977,6 +30985,13 @@
         "web:tasks"
       ]
     },
+    "stars.reservedInRequestOne": {
+      "en-US": "plus 1 held for a request",
+      "pt-BR": "mais 1 reservada num pedido",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
     "stars.reservedInYours": {
       "en-US": "plus {n} held for your request",
       "pt-BR": "mais {n} reservadas no seu pedido",
@@ -30987,12 +31002,26 @@
         "web:tasks"
       ]
     },
+    "stars.reservedInYoursOne": {
+      "en-US": "plus 1 held for your request",
+      "pt-BR": "mais 1 reservada no seu pedido",
+      "destinos": [
+        "web:tasks"
+      ]
+    },
     "stars.reserved": {
       "en-US": "{n} held",
       "pt-BR": "{n} reservadas",
       "parametros": [
         "n:number"
       ],
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "stars.reservedOne": {
+      "en-US": "1 held",
+      "pt-BR": "1 reservada",
       "destinos": [
         "web:tasks"
       ]
@@ -31233,12 +31262,32 @@
         "web:tasks"
       ]
     },
+    "stars.gaveToastOne": {
+      "en-US": "{name} got 1 star.",
+      "pt-BR": "{name} ganhou 1 estrela.",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "web:tasks"
+      ]
+    },
     "stars.tookToast": {
       "en-US": "{name} lost {n} stars.",
       "pt-BR": "{name} perdeu {n} estrelas.",
       "parametros": [
         "name",
         "n:number"
+      ],
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "stars.tookToastOne": {
+      "en-US": "{name} lost 1 star.",
+      "pt-BR": "{name} perdeu 1 estrela.",
+      "parametros": [
+        "name"
       ],
       "destinos": [
         "web:tasks"
@@ -31425,6 +31474,16 @@
         "web:tasks"
       ]
     },
+    "rewards.redeemedToastOne": {
+      "en-US": "Redeemed. {name} now has 1 star.",
+      "pt-BR": "Resgate feito. {name} ficou com 1 estrela.",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "web:tasks"
+      ]
+    },
     "rewards.notEnoughTitle": {
       "en-US": "Not enough stars anymore",
       "pt-BR": "As estrelas não dão mais",
@@ -31488,11 +31547,31 @@
         "web:tasks"
       ]
     },
+    "rewards.acceptedToastOne": {
+      "en-US": "Request accepted. {name} now has 1 star.",
+      "pt-BR": "Pedido aceito. {name} ficou com 1 estrela.",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "web:tasks"
+      ]
+    },
     "rewards.declinedToast": {
       "en-US": "Request declined. The {n} stars went back to {name}.",
       "pt-BR": "Pedido recusado. As {n} estrelas voltaram para {name}.",
       "parametros": [
         "n:number",
+        "name"
+      ],
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "rewards.declinedToastOne": {
+      "en-US": "Request declined. The star went back to {name}.",
+      "pt-BR": "Pedido recusado. A estrela voltou para {name}.",
+      "parametros": [
         "name"
       ],
       "destinos": [
@@ -31540,6 +31619,16 @@
       "parametros": [
         "reward",
         "n:number"
+      ],
+      "destinos": [
+        "web:tasks"
+      ]
+    },
+    "rewards.yourDeclinedOne": {
+      "en-US": "The request “{reward}” wasn't accepted. The star came back to you.",
+      "pt-BR": "O pedido “{reward}” não foi aceito. A estrela voltou para você.",
+      "parametros": [
+        "reward"
       ],
       "destinos": [
         "web:tasks"
