@@ -170,6 +170,10 @@ describe.each(['dev', 'prod'] as const)('environment app %s', (env) => {
         StringEquals: { 'dynamodb:Select': 'SPECIFIC_ATTRIBUTES' },
       });
     }
+    // A write of a single item can return the one it replaces or deletes.
+    const writesOfOne = onCopies.filter((s) => actions(s).some((action) => ['dynamodb:PutItem', 'dynamodb:DeleteItem'].includes(action)));
+    expect(writesOfOne).toHaveLength(1);
+    expect(writesOfOne[0]!.Condition).toEqual({ StringEqualsIfExists: { 'dynamodb:ReturnValues': 'NONE' } });
   });
 
   it.runIf(env === 'dev')('svc-agente: a photo is private, short-lived and only of the chat (ADR-0055)', () => {

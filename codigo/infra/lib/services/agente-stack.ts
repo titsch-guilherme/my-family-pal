@@ -89,7 +89,14 @@ export class AgenteStack extends Stack {
         StringEquals: { 'dynamodb:Select': 'SPECIFIC_ATTRIBUTES' },
       },
     });
-    chat.addToRolePolicy(new iam.PolicyStatement({ actions: ['PutItem', 'DeleteItem', 'BatchWriteItem'].map((action) => `dynamodb:${action}`), resources: [props.sharedTable.tableArn] }));
+    chat.addToRolePolicy(
+      new iam.PolicyStatement({
+        actions: ['PutItem', 'DeleteItem', 'BatchWriteItem'].map((action) => `dynamodb:${action}`),
+        resources: [props.sharedTable.tableArn],
+        // Otherwise a write could ask for the copy it replaces or deletes.
+        conditions: { StringEqualsIfExists: { 'dynamodb:ReturnValues': 'NONE' } },
+      }),
+    );
     chat.addToRolePolicy(findCopies);
     chat.addToRolePolicy(new iam.PolicyStatement({ actions: ['s3:PutObject', 's3:GetObject', 's3:DeleteObject'], resources: [props.photos.arnForObjects('photos/*')] }));
     // Without it, a photo that is not there is answered as one it may not read.
