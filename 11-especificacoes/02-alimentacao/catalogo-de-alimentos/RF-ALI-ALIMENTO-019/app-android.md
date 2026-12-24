@@ -2,7 +2,7 @@
 id: ESP-RF-ALI-ALIMENTO-019-app-android
 status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
-responsavel: 
+responsavel: Claude (thread do 02 no Android)
 rf: RF-ALI-ALIMENTO-019
 componente: app-android
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-alimentos/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
@@ -181,6 +181,7 @@ Variante no código: parâmetro `variant`/`size` do composable (enum na ficha do
 - **DEC-747** (2026-12-20): **Detalhe de alimento do catálogo base no web largo: exceção renovada para o protótipo da r19.** A captura `web-alimentos-detalhe-base-large.png` tinha a exceção DEC-071, que caiu porque o protótipo Alimentos mudou na r19 (alimento composto e refeições do cardápio) e o web ainda não tem o código da r19. A nota é 94,…
 - **DEC-1160** (2026-12-23): (Faixa DEC-1160 a DEC-1179 para a thread do passivo de E2E.) **O PR 467 entra na `main` com o visual do Android da Alimentação abaixo de 95%**, como exceção ao portão G0 só para este PR. Os bloqueios do `gate` são todos de aderência ao protótipo; os de teste, caso, captura e pacote continuam valendo. Nenhuma captura…
 - **DEC-1187** (2026-12-24): **Os textos do "No cardápio" no web: o aviso "Refeições do cardápio salvas." fica, e a frase de ajuda perde o artigo antes do nome do alimento** ("O cardápio pode sugerir {name} nas refeições marcadas"), porque o artigo fixo errava com nomes femininos. Confirmado pelo Guilherme em 2026-12-24
+- **DEC-1280** (2026-12-24): (Faixa DEC-1280 a DEC-1299 da thread dos feedbacks do 02 no Android.) **Exceção de aderência visual só para o PR do RF-ALI-ALIMENTO-019 no Android (branch `claude/no-cardapio-android-u09xzi`).** O PR entra na `main` com o portão bloqueado só pelos 100 bloqueios de aderência ao protótipo nas capturas Android das tela…
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
 
@@ -263,6 +264,6 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-23 | criada | gerada a partir do RF aprovado |
-| 2026-12-24 | base alterada | Componente `Snackbar` (40edabe7→4043294f); Tela `alimentacao/Alimentos` (10d63832→41d26bc3) |
-| 2026-12-24 | base alterada | Contrato `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` (8648b815→02a8cf1e) |
-| 2026-12-24 | base alterada | Tela `alimentacao/Alimentos` (41d26bc3→91b890bb) |
+| 2026-12-23 | status a fazer → em implementação | Claude (thread do 02 no Android) |
+| 2026-12-24 | status em implementação → a fazer |  |
+| 2026-12-24 | base alterada | Componente `Snackbar` (40edabe7→4043294f); Contrato `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` (8648b815→02a8cf1e); Tela `alimentacao/Alimentos` (10d63832→91b890bb) |
