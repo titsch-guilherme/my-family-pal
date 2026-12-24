@@ -1,5 +1,6 @@
 import { ConflictError, NotFoundError } from '@mfp/service-kit/errors';
 import type { Draft } from './draft.ts';
+import type { AccountInFamily } from './events.ts';
 import { admins, isAdmin, type Block, type Family, type Member, type MemberRole, type UserAccount } from './model.ts';
 import { cancelInvite, inviteOf, memberOf, setRole, takeOut } from './rules.ts';
 
@@ -20,6 +21,12 @@ const familyOf = (d: Draft): Family => {
   return d.family;
 };
 
+/** The other services authorize by family and member, so the event says where the account is. */
+const whereabouts = ({ userId, familyId, memberId }: UserAccount): AccountInFamily => ({
+  userId,
+  ...(familyId && memberId ? { familyId, memberId } : {}),
+});
+
 const alreadyBlocked = () => new ConflictError('It is already blocked.', 'already-blocked');
 const notBlocked = () => new ConflictError('It is not blocked.', 'not-blocked');
 
@@ -34,14 +41,14 @@ export const blockUser = (d: Draft, userId: string, author: BlockAuthor): void =
   const user = accountOf(d, userId);
   if (user.block) throw alreadyBlocked();
   d.putUser({ ...user, block: { since: d.now, ...author }, sessionsEndedAt: d.now });
-  d.emitUser('UserBlocked', { userId }, userId);
+  d.emitUser('UserBlocked', whereabouts(user), userId);
 };
 
 export const unblockUser = (d: Draft, userId: string): void => {
   const { block, ...user } = accountOf(d, userId);
   if (!block) throw notBlocked();
   d.putUser(user);
-  d.emitUser('UserUnblocked', { userId }, userId);
+  d.emitUser('UserUnblocked', whereabouts(user), userId);
 };
 
 /** The accounts keep their own state: who is blocked individually stays so when the family is unblocked. */

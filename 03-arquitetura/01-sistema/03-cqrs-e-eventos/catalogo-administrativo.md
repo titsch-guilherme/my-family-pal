@@ -113,11 +113,11 @@ Schemas: [`codigo/contratos/family/admin/`](../../../codigo/contratos/family/adm
 |---|---|---|---|---|
 | `EVT-MemberMcpAccessGranted` | MCP liberado para um membro. | `familyId`, `memberId`, `userId` | projeções | RF-BKO-MCPMEM-001 |
 | `EVT-MemberMcpAccessRevoked` | MCP retirado de um membro, por um operador ou pelo sistema (saída, remoção, exclusão ou bloqueio da conta; nesse caso `actor.type = system`). | `familyId`, `memberId`, `userId`, `cause` | projeções | RF-BKO-MCPMEM-002 |
-| `EVT-UserBlocked` | Usuário bloqueado por um operador: os serviços recusam o token dele e o app mostra a conta bloqueada. | `userId` | servico-alimentacao, servico-saude, api-agente | RF-BKO-ACAO-001 |
-| `EVT-UserUnblocked` | Usuário desbloqueado. | `userId` | servico-alimentacao, servico-saude, api-agente | RF-BKO-ACAO-001 |
+| `EVT-UserBlocked` | Usuário bloqueado por um operador: os serviços recusam o token dele e o app mostra a conta bloqueada. Com `familyId` e `memberId` quando ele está numa família. | `userId`, `familyId`, `memberId` | servico-alimentacao, servico-saude | RF-BKO-ACAO-001 |
+| `EVT-UserUnblocked` | Usuário desbloqueado. Com `familyId` e `memberId` quando ele está numa família. | `userId`, `familyId`, `memberId` | servico-alimentacao, servico-saude | RF-BKO-ACAO-001 |
 | `EVT-UserSessionsEnded` | Um operador encerrou as sessões do usuário: a ficha deixa de mostrar as que estavam abertas. | `userId` | projeções | RF-BKO-ACAO-003 |
-| `EVT-FamilyBlocked` | Família bloqueada por um operador. | `familyId` | servico-alimentacao, servico-saude, api-agente | RF-BKO-ACAO-002 |
-| `EVT-FamilyUnblocked` | Família desbloqueada. | `familyId` | servico-alimentacao, servico-saude, api-agente | RF-BKO-ACAO-002 |
+| `EVT-FamilyBlocked` | Família bloqueada por um operador. | `familyId` | servico-alimentacao, servico-saude | RF-BKO-ACAO-002 |
+| `EVT-FamilyUnblocked` | Família desbloqueada. | `familyId` | servico-alimentacao, servico-saude | RF-BKO-ACAO-002 |
 | `EVT-SensitiveDataRevealed` | Revelação de dados sensíveis de um membro para um operador, com a validade; os outros serviços guardam a cópia até vencer (ADR-0061 item 4). | `familyId`, `memberId`, `operatorId`, `revealedUntil` | servico-alimentacao, servico-saude | RF-BKO-VISAO-005 |
 | `EVT-UserDataExportRequested` | Exportação de dados pedida: cada serviço grava a sua parte no local da exportação. | `exportId`, `userId` | servico-alimentacao, servico-saude, api-agente | RF-BKO-ACAO-007 |
 

@@ -1,8 +1,20 @@
-import type { DirectoryMember, FamilyDirectory } from '../domain/members.ts';
+import type { AccessState, DirectoryMember, FamilyDirectory } from '../domain/members.ts';
 
 type Data = Readonly<Record<string, unknown>>;
 
 const str = (data: Data, key: string): string | undefined => (typeof data[key] === 'string' ? (data[key] as string) : undefined);
+
+const ACCESS_EVENTS: ReadonlySet<string> = new Set(['UserBlocked', 'UserUnblocked', 'FamilyBlocked', 'FamilyUnblocked']);
+
+/** Blocks and unblocks (RN-BKO-ACAO-003): the older of two events never wins over the newer, whatever else changed meanwhile. */
+const applyAccessEvent = (directory: FamilyDirectory, name: string, data: Data, at: string): FamilyDirectory | 'unchanged' => {
+  const access = { blocked: name === 'UserBlocked' || name === 'FamilyBlocked', updatedAt: at };
+  const isLate = (current: { readonly access?: AccessState | undefined }): boolean => (current.access?.updatedAt ?? '') > at;
+  if (name === 'FamilyBlocked' || name === 'FamilyUnblocked') return isLate(directory) ? 'unchanged' : { ...directory, access };
+  const member = directory.members.find((m) => m.memberId === str(data, 'memberId') && m.userId === str(data, 'userId'));
+  if (!member || isLate(member)) return 'unchanged';
+  return { ...directory, members: directory.members.map((m) => (m === member ? { ...m, access } : m)) };
+};
 
 /**
  * Members of the family as this service needs them to authorize (RN-IDF-MEMBRO-012, DEC-070 item 5): kind, role,
@@ -10,6 +22,7 @@ const str = (data: Data, key: string): string | undefined => (typeof data[key] =
  * shows is ignored, so redelivery and out-of-order delivery converge. Same rules as servico-saude's projection.
  */
 export function applyFamilyEvent(directory: FamilyDirectory, name: string, data: Data, at: string): FamilyDirectory | 'unchanged' {
+  if (ACCESS_EVENTS.has(name)) return applyAccessEvent(directory, name, data, at);
   const memberId = str(data, 'memberId');
   if (!memberId) return 'unchanged';
   const current = directory.members.find((m) => m.memberId === memberId);
@@ -26,9 +39,9 @@ export function applyFamilyEvent(directory: FamilyDirectory, name: string, data:
       return upsert({ kind, role: kind === 'dependent' ? null : role === 'admin' ? 'admin' : 'member', userId: str(data, 'userId') ?? null, status: 'active' });
     }
     case 'AccountLinkedToMember':
-      return current ? upsert({ userId: str(data, 'userId') ?? null }) : 'unchanged';
+      return current ? upsert({ userId: str(data, 'userId') ?? null, access: undefined }) : 'unchanged';
     case 'AccountUnlinkedFromMember':
-      return current ? upsert({ userId: null }) : 'unchanged';
+      return current ? upsert({ userId: null, access: undefined }) : 'unchanged';
     case 'DependentConvertedToAdult':
       return current ? upsert({ kind: 'adult', role: 'member', userId: str(data, 'userId') ?? current.userId }) : 'unchanged';
     case 'MemberRoleChanged':
