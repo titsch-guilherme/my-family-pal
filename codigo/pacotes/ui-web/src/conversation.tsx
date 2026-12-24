@@ -1,16 +1,23 @@
 // Components of the conversation with the assistant (module 04) over the `mfp-*` classes of mfp-components.css:
-// Chat, ChatBubble, ChatText, ChatStatus, ChatResult, ConfirmCard, Composer
+// Chat, ChatBubble, ChatText, ChatStatus, ChatResult, ChatFeedback, ConfirmCard, ProposalCard, Composer
 // (05-design/design-system/componentes/3-aprovado/<Name>/README.md; specs in 11-especificacoes/00-design-system/<Name>/web-app.md).
 // Texts always come from the caller (catalog or service); nothing here is hard-coded copy.
 
-import { Fragment, useId, useLayoutEffect, useRef, type FormEvent, type HTMLAttributes, type KeyboardEvent, type ReactNode, type Ref } from 'react';
+import { Fragment, useId, useLayoutEffect, useRef, useState, type FormEvent, type HTMLAttributes, type KeyboardEvent, type ReactNode, type Ref } from 'react';
+import { Button } from './components.tsx';
 import { Avatar, IconButton, type AvatarTone } from './display.tsx';
+import { Checkbox } from './forms.tsx';
+import { Chip } from './health.tsx';
 
 const cx = (...parts: ReadonlyArray<string | false | null | undefined>) => parts.filter(Boolean).join(' ');
 
 const SHIELD = 'M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6zM9 12l2 2 4-4';
+/** "faísca": what the assistant put together. */
+const SPARK = 'M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z';
 const TRASH = 'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13';
 const ARROW = 'M5 12h14M13 6l6 6-6 6';
+const THUMB_UP = 'M7 11v9H4v-9zM7 11l4-8a2 2 0 0 1 2 2v4h5.5a2 2 0 0 1 2 2.4l-1.2 6a2 2 0 0 1-2 1.6H7';
+const THUMB_DOWN = 'M17 13V4h3v9zM17 13l-4 8a2 2 0 0 1-2-2v-4H5.5a2 2 0 0 1-2-2.4l1.2-6a2 2 0 0 1 2-1.6H17';
 const STOP = 'M7 7h10v10H7z';
 
 function Glyph({ d }: { readonly d: string }) {
@@ -171,6 +178,94 @@ export function ChatResult({ title, meta, icon, tone = 'neutral', actions, class
   );
 }
 
+/* ----------------------------------------------------------------------------------------------- ChatFeedback */
+
+export interface ChatFeedbackLabels {
+  /** Accessible name of the pair of buttons ("Avaliar esta resposta"). */
+  readonly group: string;
+  readonly helped: string;
+  readonly notHelped: string;
+  readonly thanks: string;
+  readonly reasonTitle: string;
+  readonly share: string;
+  readonly send: string;
+}
+
+export interface ChatFeedbackProps<Reason extends string> {
+  readonly rating: 'helped' | 'not_helped' | undefined;
+  readonly labels: ChatFeedbackLabels;
+  readonly reasons: ReadonlyArray<{ readonly id: Reason; readonly label: string }>;
+  readonly disabled?: boolean;
+  /** What was said did not arrive: no thanks, and the panel comes back with it, to be sent again. */
+  readonly failed?: boolean;
+  /** `undefined`: the marked button was touched again. */
+  readonly onRate: (rating: 'helped' | 'not_helped' | undefined) => void;
+  /** "Enviar" of the panel. Nothing in it is required, and the conversation only goes with `share`. */
+  readonly onDetail: (detail: { readonly reason?: Reason; readonly share: boolean }) => void;
+}
+
+/** "Ajudou" and "Não ajudou" below an answer. The second opens a panel, for who wants to say why. */
+export function ChatFeedback<Reason extends string>({ rating, labels, reasons, disabled, failed, onRate, onDetail }: ChatFeedbackProps<Reason>) {
+  const titleId = useId();
+  const [open, setOpen] = useState(false);
+  const [thanked, setThanked] = useState(false);
+  const [reason, setReason] = useState<Reason>();
+  const [share, setShare] = useState(false);
+  const thanks = useRef<HTMLSpanElement | null>(null);
+  // "Enviar" goes away with the panel: the keyboard focus goes to what took its place.
+  useLayoutEffect(() => {
+    if (thanked) thanks.current?.focus();
+  }, [thanked]);
+  const touch = (value: 'helped' | 'not_helped') => {
+    const next = rating === value ? undefined : value;
+    setOpen(next === 'not_helped');
+    setThanked(false);
+    setReason(undefined);
+    setShare(false);
+    onRate(next);
+  };
+  const send = () => {
+    setOpen(false);
+    setThanked(true);
+    onDetail({ ...(reason ? { reason } : {}), share });
+  };
+  return (
+    <>
+      <div className="mfp-chat-feedback" role="group" aria-label={labels.group}>
+        <IconButton label={labels.helped} aria-pressed={rating === 'helped'} disabled={disabled} onClick={() => touch('helped')}>
+          <Glyph d={THUMB_UP} />
+        </IconButton>
+        <IconButton label={labels.notHelped} aria-pressed={rating === 'not_helped'} disabled={disabled} onClick={() => touch('not_helped')}>
+          <Glyph d={THUMB_DOWN} />
+        </IconButton>
+        {!failed && (rating === 'helped' || (rating === 'not_helped' && thanked)) ? (
+          <span ref={thanks} className="mfp-chat-feedback__thanks" role="status" tabIndex={-1}>
+            {labels.thanks}
+          </span>
+        ) : null}
+      </div>
+      {(open || (thanked && failed)) && rating === 'not_helped' ? (
+        <section className="mfp-chat-feedback__panel" aria-labelledby={titleId}>
+          <h3 className="mfp-chat-feedback__title" id={titleId}>
+            {labels.reasonTitle}
+          </h3>
+          <div className="mfp-chat-feedback__reasons" role="group" aria-labelledby={titleId}>
+            {reasons.map(({ id, label }) => (
+              <Chip key={id} selected={reason === id} onClick={() => setReason(reason === id ? undefined : id)}>
+                {label}
+              </Chip>
+            ))}
+          </div>
+          <Checkbox label={labels.share} checked={share} onChange={(event) => setShare(event.target.checked)} />
+          <Button size="sm" disabled={disabled} onClick={send}>
+            {labels.send}
+          </Button>
+        </section>
+      ) : null}
+    </>
+  );
+}
+
 /* ----------------------------------------------------------------------------------------------- ConfirmCard */
 
 export interface ConfirmCardProps extends Omit<HTMLAttributes<HTMLElement>, 'title'> {
@@ -226,6 +321,87 @@ export function ConfirmCard({ header, title, details, changes, consequence, acto
         <span>{actor.text}</span>
       </div>
       <div className="mfp-confirm-card__actions">{actions}</div>
+    </section>
+  );
+}
+
+/* ----------------------------------------------------------------------------------------------- ProposalCard */
+
+export interface ProposalCardItem {
+  /** Workout, food or ingredient. */
+  readonly title: ReactNode;
+  /** "4 exercícios · 45 min", "1 unidade (86 g) · 79 kcal". */
+  readonly detail?: ReactNode;
+  /** Inner lines: the exercises of a workout. */
+  readonly lines?: readonly ReactNode[] | undefined;
+  /** Mark of the item, a `Badge` ("Medida padrão", "Não encontrado"). */
+  readonly badge?: ReactNode;
+  /** It has to be solved before the proposal is saved. */
+  readonly attention?: boolean | undefined;
+}
+
+export interface ProposalCardProps extends Omit<HTMLAttributes<HTMLElement>, 'title'> {
+  /** Overline: "Proposta de plano". */
+  readonly header: ReactNode;
+  readonly title: ReactNode;
+  readonly subtitle?: ReactNode;
+  /** For whom it is, only when it is not the person: the name draws the avatar, the text says it ("Para Lia"). */
+  readonly target?: { readonly name: string; readonly text: ReactNode; readonly tone?: AvatarTone };
+  /** All that will be saved: nothing is left behind a "see more". */
+  readonly items: readonly ProposalCardItem[];
+  readonly total?: { readonly label: ReactNode; readonly value: ReactNode };
+  readonly notice?: ReactNode;
+  readonly noticeEmphasis?: boolean | undefined;
+  /** Saved, discarded, replaced or expired: `actions` holds the outcome and no decision buttons. */
+  readonly resolved?: boolean;
+  /** Save, adjust and discard buttons, or the outcome when resolved. */
+  readonly actions: ReactNode;
+}
+
+export function ProposalCard({ header, title, subtitle, target, items, total, notice, noticeEmphasis, resolved, actions, className, ...rest }: ProposalCardProps) {
+  const titleId = useId();
+  return (
+    <section className={cx('mfp-proposal-card', resolved && 'mfp-proposal-card--resolved', className)} aria-labelledby={titleId} {...rest}>
+      <p className="mfp-proposal-card__header">
+        <Glyph d={SPARK} />
+        {header}
+      </p>
+      <div>
+        <h3 className="mfp-proposal-card__title" id={titleId}>
+          {title}
+        </h3>
+        {subtitle ? <p className="mfp-proposal-card__subtitle">{subtitle}</p> : null}
+      </div>
+      {target ? (
+        <p className="mfp-proposal-card__target">
+          <Avatar name={target.name} {...(target.tone ? { tone: target.tone } : {})} />
+          {target.text}
+        </p>
+      ) : null}
+      <ul className="mfp-proposal-card__items">
+        {items.map(({ title: name, detail, lines, badge, attention }, index) => (
+          <li key={index} className={cx('mfp-proposal-card__item', attention && 'mfp-proposal-card__item--attention')}>
+            <span className="mfp-proposal-card__item-title">{name}</span>
+            {badge}
+            {detail ? <span className="mfp-proposal-card__item-detail">{detail}</span> : null}
+            {lines?.length ? (
+              <ol className="mfp-proposal-card__lines">
+                {lines.map((line, position) => (
+                  <li key={position}>{line}</li>
+                ))}
+              </ol>
+            ) : null}
+          </li>
+        ))}
+      </ul>
+      {total ? (
+        <p className="mfp-proposal-card__total">
+          <span>{total.label}</span>
+          <span>{total.value}</span>
+        </p>
+      ) : null}
+      {notice ? <p className={cx('mfp-proposal-card__notice', noticeEmphasis && 'mfp-proposal-card__notice--emphasis')}>{notice}</p> : null}
+      <div className="mfp-proposal-card__actions">{actions}</div>
     </section>
   );
 }
