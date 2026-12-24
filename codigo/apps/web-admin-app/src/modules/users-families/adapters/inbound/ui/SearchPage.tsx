@@ -38,7 +38,7 @@ function Results(props: { readonly search: AccountSearch; readonly results: Retu
   // The API does not count the results: with more to come, the total is only a minimum.
   const more = results.hasNextPage ? '+' : '';
   return (
-    <div>
+    <>
       <AccountsTable caption={t.opsSearch.results(`${hits.length}${more}`, search.term)} hits={hits} />
       <div className="mfp-data-table__footer">
         <span>{t.ops.page(String(pages.length), more ? `${pages.length + 1}${more}` : String(pages.length))}</span>
@@ -50,7 +50,7 @@ function Results(props: { readonly search: AccountSearch; readonly results: Retu
           {t.foods.loadMore}
         </Button>
       ) : null}
-    </div>
+    </>
   );
 }
 

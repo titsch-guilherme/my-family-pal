@@ -1,9 +1,10 @@
-import { Badge, Banner, Card } from '@mfp/ui';
-import { Link, useNavigate, useParams } from 'react-router';
+import { Badge, Banner, Button, Card } from '@mfp/ui';
+import { useState } from 'react';
+import { Link, useLocation, useNavigate, useParams } from 'react-router';
 import { useUsersFamiliesHost } from '../../../di/users-families-host.tsx';
 import type { FamilyMember, FamilyRecord } from '../../../domain/records.ts';
 import { lastAccess, shortDate } from './dates.ts';
-import { FAMILIES_PATH, recordPath } from './paths.ts';
+import { FAMILIES_PATH, recordPath, type CameFromMember } from './paths.ts';
 import { BlockBanner, Breadcrumb, Facts, reasonName, RecordFrame, roleName, StatusBadge } from './record-parts.tsx';
 import { t } from './texts.ts';
 import { useFamilyRecord } from './use-record.ts';
@@ -11,7 +12,7 @@ import './users-families.css';
 
 const names = (members: readonly { readonly name: string }[]): string => members.map((m) => m.name).join(', ');
 
-function MemberRow(props: { readonly member: FamilyMember; readonly family: FamilyRecord; readonly now: Date }) {
+function MemberRow(props: { readonly member: FamilyMember; readonly family: FamilyRecord; readonly now: Date; readonly selected: boolean; readonly onSelect: () => void }) {
   const { member, family } = props;
   const invite = family.invites.find((i) => i.memberId === member.id);
   const inviteText = invite && (invite.expired ? t.opsFamily.inviteFrom : t.opsFamily.inviteSent)(shortDate(invite.createdAt));
@@ -29,15 +30,11 @@ function MemberRow(props: { readonly member: FamilyMember; readonly family: Fami
     <Badge tone="info">{t.opsFamily.roleDependent}</Badge>
   );
   return (
-    <tr>
+    <tr aria-selected={props.selected}>
       <td>
-        {member.account ? (
-          <Link className="mfp-data-table__row-link" to={recordPath({ kind: 'user', id: member.account.userId })}>
-            {member.name}
-          </Link>
-        ) : (
-          member.name
-        )}
+        <Button variant="text" size="sm" className="admin-pick" aria-pressed={props.selected} onClick={props.onSelect}>
+          {member.name}
+        </Button>
         <br />
         <span className="mfp-data-table__muted">{detail}</span>
       </td>
@@ -48,16 +45,41 @@ function MemberRow(props: { readonly member: FamilyMember; readonly family: Fami
   );
 }
 
+/** What the operator can open of the chosen member. Their data in each module comes with RF-BKO-VISAO-004. */
+function MemberCard({ member }: { readonly member: FamilyMember }) {
+  const dependent = member.role === 'dependent';
+  return (
+    <Card>
+      <div className="admin-row admin-row--apart">
+        <h2 className="mfp-card__title">{t.opsFamily.memberData(member.name)}</h2>
+        {dependent ? <Badge tone="info">{t.opsFamily.dependentData}</Badge> : null}
+      </div>
+      {dependent && !member.account ? <p className="mfp-text-body-sm mfp-text-secondary">{t.opsFamily.dependentDataNote}</p> : null}
+      {member.account ? (
+        <div className="mfp-card__actions">
+          <Link className="mfp-button mfp-button--text" to={recordPath({ kind: 'user', id: member.account.userId })}>
+            {t.opsFamily.openUser}
+          </Link>
+        </div>
+      ) : null}
+    </Card>
+  );
+}
+
 function Record({ family }: { readonly family: FamilyRecord }) {
   const { readOnly, assistantCard } = useUsersFamiliesHost();
   const now = new Date();
   const { block, members, invites } = family;
+  // Coming from the record of a member, that member is already chosen.
+  const from = (useLocation().state as CameFromMember | null)?.fromUserId;
+  const [picked, pick] = useState<string | null>(null);
+  const selected = members.find((m) => (picked ? m.id === picked : m.account?.userId === from)) ?? members[0];
   const active = members.filter((m) => !m.pending);
   const dependents = active.filter((m) => m.role === 'dependent');
   const counted = (count: number, detail: string): string => (count ? `${count} (${detail})` : '0');
   return (
     <>
-      <Breadcrumb current={family.name} />
+      <Breadcrumb current={picked && selected ? selected.name : family.name} {...(picked ? { via: { to: recordPath({ kind: 'family', id: family.id }), name: family.name } } : {})} />
       <header className="admin-head">
         <div>
           <p className="mfp-top-bar__overline">{t.opsFamily.overline(family.id, family.createdAt ? shortDate(family.createdAt) : '—')}</p>
@@ -85,11 +107,12 @@ function Record({ family }: { readonly family: FamilyRecord }) {
               </thead>
               <tbody>
                 {members.map((member) => (
-                  <MemberRow key={member.id} member={member} family={family} now={now} />
+                  <MemberRow key={member.id} member={member} family={family} now={now} selected={member === selected} onSelect={() => pick(member.id)} />
                 ))}
               </tbody>
             </table>
           </div>
+          {selected ? <MemberCard member={selected} /> : null}
         </div>
         <div className="admin-record__column">
           <Card titleAs="h2" title={t.opsSearch.family}>

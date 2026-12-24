@@ -7,6 +7,8 @@ const today = (hour: number, minute: number): string => {
   at.setHours(hour, minute, 0, 0);
   return at.toISOString();
 };
+/** `sessionStorage['mfp.fake.users-families']='no-active-admin'` blocks the only administrator of the family. */
+const adminBlocked = (): boolean => sessionStorage.getItem('mfp.fake.users-families') === 'no-active-admin';
 const FAMILY = { familyId: 'fam_7Q2K', name: 'Família de Guilherme' };
 
 const people = (): readonly UserDto[] => {
@@ -45,14 +47,14 @@ const family = (): FamilyDto => {
     createdAt: '2026-12-02T18:00:00-03:00',
     status: 'active',
     block: null,
-    hasActiveAdmin: true,
+    hasActiveAdmin: !adminBlocked(),
     members: [
       ...people().map(({ userId, name, email, family: of, lastAccessAt }) => ({
         memberId: `mbr_${userId}`,
         displayName: name,
         role: of?.role ?? 'member',
         status: 'active' as const,
-        accountStatus: 'active' as const,
+        accountStatus: of?.role === 'admin' && adminBlocked() ? ('blocked' as const) : ('active' as const),
         userId,
         email,
         guardians: [],

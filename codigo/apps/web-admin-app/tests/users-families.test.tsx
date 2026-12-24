@@ -285,6 +285,21 @@ describe('Ficha da família', () => {
     await giveReason();
     const row = (await screen.findByText(/responsáveis: Guilherme, Marina/)).closest('tr')!;
     expect(within(row).queryByRole('link')).toBeNull();
+    await userEvent.click(screen.getByRole('button', { name: 'Lia' }));
+    expect(row.getAttribute('aria-selected')).toBe('true');
+    expect(screen.getByRole('heading', { name: 'Dados de Lia' })).toBeTruthy();
+    expect(screen.getByText('Dado de dependente')).toBeTruthy();
+    expect(screen.queryByRole('link', { name: 'Abrir a ficha do usuário' })).toBeNull();
+  });
+
+  it('opens the record of the chosen member, and comes back with that member chosen', async () => {
+    await openRecord('/families/fam_7Q2K');
+    await giveReason();
+    await userEvent.click(await screen.findByRole('button', { name: 'Marina' }));
+    await userEvent.click(screen.getByRole('link', { name: 'Abrir a ficha do usuário' }));
+    await screen.findByRole('heading', { level: 1, name: 'Marina' });
+    await userEvent.click(screen.getAllByRole('link', { name: 'Família de Guilherme' })[0]!);
+    expect(await screen.findByRole('heading', { name: 'Dados de Marina' })).toBeTruthy();
   });
 
   it('[RF-BKO-VISAO-003] C03 warns about a family without an active administrator', async () => {

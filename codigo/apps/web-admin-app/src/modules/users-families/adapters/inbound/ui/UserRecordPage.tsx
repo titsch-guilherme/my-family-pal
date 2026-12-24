@@ -1,8 +1,8 @@
-import { Avatar, Card } from '@mfp/ui';
+import { Avatar, avatarToneFor, Card } from '@mfp/ui';
 import { Link, useNavigate, useParams } from 'react-router';
 import type { Device, UserRecord } from '../../../domain/records.ts';
 import { lastAccess, shortDate } from './dates.ts';
-import { FAMILIES_PATH, recordPath } from './paths.ts';
+import { FAMILIES_PATH, recordPath, type CameFromMember } from './paths.ts';
 import { BlockBanner, Breadcrumb, Facts, reasonName, RecordFrame, roleName, StatusBadge } from './record-parts.tsx';
 import { t } from './texts.ts';
 import { useUserRecord } from './use-record.ts';
@@ -23,13 +23,14 @@ function Record({ user }: { readonly user: UserRecord }) {
   const [latest] = user.sessions;
   const { family, block } = user;
   const familyPath = family ? recordPath({ kind: 'family', id: family.id }) : '';
+  const fromHere: CameFromMember = { fromUserId: user.id };
   const devices = [...new Set(user.sessions.map((s) => deviceName(s.device)))].join(', ');
   return (
     <>
-      <Breadcrumb current={user.name} via={family ? { to: familyPath, name: family.name } : null} />
+      <Breadcrumb current={user.name} via={family ? { to: familyPath, name: family.name, state: fromHere } : null} />
       <header className="admin-head">
         <div className="admin-record__title">
-          <Avatar name={user.name} size="lg" />
+          <Avatar name={user.name} tone={avatarToneFor(user.id)} size="lg" />
           <div>
             <p className="mfp-top-bar__overline">{t.opsSearch.user}</p>
             <h1 className="mfp-text-h1">{user.name}</h1>
@@ -63,7 +64,7 @@ function Record({ user }: { readonly user: UserRecord }) {
             <Card titleAs="h2" title={t.opsSearch.family}>
               <Facts
                 items={[
-                  [t.opsSearch.family, <Link key="family" to={familyPath}>{family.name}</Link>],
+                  [t.opsSearch.family, <Link key="family" to={familyPath} state={fromHere}>{family.name}</Link>],
                   [t.opsUser.role, roleName(family.role)],
                   [t.opsUser.joinedOn, shortDate(family.joinedAt)],
                 ]}

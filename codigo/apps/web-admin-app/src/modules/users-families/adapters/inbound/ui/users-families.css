@@ -1,6 +1,9 @@
 /* Busca and the records (prototypes backoffice/Busca, FichaUsuario and FichaFamilia). */
 .admin-search { max-width: 760px; }
 .admin-row { display: flex; align-items: center; gap: var(--mfp-space-2); flex-wrap: wrap; }
+.admin-row a, .admin-facts a { color: inherit; }
+.admin-row--apart { justify-content: space-between; }
+.admin-pick { min-width: 0; padding: 0; }
 .admin-record__title { display: flex; align-items: center; gap: var(--mfp-space-4); flex-wrap: wrap; }
 .admin-record__title p { margin-block: 0; }
 .admin-record { display: grid; grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr); gap: var(--mfp-space-5); align-items: start; }

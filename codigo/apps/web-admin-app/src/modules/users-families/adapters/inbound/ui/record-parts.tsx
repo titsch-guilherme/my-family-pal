@@ -41,7 +41,7 @@ export function Facts(props: { readonly items: readonly (readonly [string, React
 }
 
 /** Path from the search to the record; `via` is the family of a user. */
-export function Breadcrumb(props: { readonly current: string; readonly via?: { readonly to: string; readonly name: string } | null }) {
+export function Breadcrumb(props: { readonly current: string; readonly via?: { readonly to: string; readonly name: string; readonly state?: unknown } | null }) {
   const separator = <span aria-hidden="true">/</span>;
   return (
     <nav className="admin-row mfp-text-body-sm mfp-text-secondary" aria-label={t.ops.path}>
@@ -49,7 +49,7 @@ export function Breadcrumb(props: { readonly current: string; readonly via?: { r
       {separator}
       {props.via ? (
         <>
-          <Link to={props.via.to}>{props.via.name}</Link>
+          <Link to={props.via.to} state={props.via.state}>{props.via.name}</Link>
           {separator}
         </>
       ) : null}
