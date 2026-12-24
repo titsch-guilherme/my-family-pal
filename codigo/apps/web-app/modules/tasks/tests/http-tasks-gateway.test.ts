@@ -1,0 +1,65 @@
+import { HttpError, type HttpClient, type HttpRequest } from '@mfp/web-networking';
+import { describe, expect, it } from 'vitest';
+import { TaskRefusedError } from '../src/domain/tasks-gateway.ts';
+import { createHttpTasksGateway } from '../src/adapters/outbound/http-tasks-gateway.ts';
+
+const client = (answers: Readonly<Record<string, unknown>>) => {
+  const sent: HttpRequest[] = [];
+  const http: HttpClient = {
+    request: async <T>(r: HttpRequest) => {
+      sent.push(r);
+      return answers[r.path.split('/').at(-1)!.split('?')[0]!] as T;
+    },
+  };
+  return { http, sent };
+};
+
+describe('HTTP gateway of the tasks', () => {
+  it('reads the family, its name and its active members in the family order', async () => {
+    const { http } = client({
+      GetMyContext: { data: { userId: 'u1', displayName: 'Guilherme', family: { familyId: 'f1', name: 'Família de Guilherme', memberId: 'm1', kind: 'adult', role: 'admin' }, guardianOf: [] } },
+      ListFamilyMembers: { data: { items: [{ memberId: 'm1', displayName: 'Guilherme', status: 'active' }, { memberId: 'm2', displayName: 'Marina', status: 'invited' }, { memberId: 'm3', displayName: 'Lia' }] } },
+    });
+    expect(await createHttpTasksGateway(http).getContext()).toEqual({
+      familyId: 'f1',
+      familyName: 'Família de Guilherme',
+      memberId: 'm1',
+      isAdult: true,
+      members: [{ memberId: 'm1', displayName: 'Guilherme' }, { memberId: 'm3', displayName: 'Lia' }],
+    });
+  });
+
+  it('the board waits for the marks this session wrote, and only for documents it reads (ADR-0078)', async () => {
+    const { http, sent } = client({
+      CompleteTaskOccurrence: { data: { commandId: 'c1', aggregateId: 's-1', versions: [{ aggregateId: 'mark/s-1', version: 3 }, { aggregateId: 'stars/m1', version: 2 }] } },
+      GetTaskBoard: { data: { days: [] } },
+    });
+    const gateway = createHttpTasksGateway(http);
+    await gateway.complete({ familyId: 'f1', occurrenceKey: 's-1', date: '2026-12-08', today: '2026-12-08' });
+    expect(await gateway.getBoard({ familyId: 'f1', from: '2026-12-08', days: 1, today: '2026-12-08' })).toEqual([]);
+    const read = JSON.stringify(sent.at(-1));
+    expect(read).toContain('mark/s-1:3');
+    expect(read).not.toContain('stars/m1');
+  });
+
+  it('the search reads every page', async () => {
+    const pages = [{ data: { items: [{ seriesId: 's-1' }], nextToken: 'p2' } }, { data: { items: [{ seriesId: 's-2' }], nextToken: null } }];
+    const sent: HttpRequest[] = [];
+    const http: HttpClient = {
+      request: async <T>(r: HttpRequest) => {
+        sent.push(r);
+        return pages[sent.length - 1] as T;
+      },
+    };
+    expect(await createHttpTasksGateway(http).search({ familyId: 'f1', text: 'lavar', today: '2026-12-08' })).toEqual([{ seriesId: 's-1' }, { seriesId: 's-2' }]);
+    expect(JSON.stringify(sent[0])).not.toContain('p2');
+    expect(JSON.stringify(sent[1])).toContain('p2');
+  });
+
+  it('a task that does not exist any more is a refusal the screen explains', async () => {
+    const http: HttpClient = { request: async () => Promise.reject(new HttpError({ kind: 'http', status: 404, correlationId: 'c', method: 'GET', path: '/', problem: { code: 'task-not-found' } } as never)) };
+    const refused = await createHttpTasksGateway(http).getTask({ familyId: 'f1', seriesId: 's', today: '2026-12-08' }).catch((e: unknown) => e);
+    expect(refused).toBeInstanceOf(TaskRefusedError);
+    expect((refused as TaskRefusedError).reason).toBe('gone');
+  });
+});
