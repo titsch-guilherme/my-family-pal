@@ -881,6 +881,20 @@
           "hash": "e3676d7e48902c4b",
           "hash_anterior": "b50a2bbbc8e7cff8",
           "feedback": "correção mecânica (DEC-003: vale o RF aprovado); DIV-1524"
+        },
+        {
+          "rodada": "2026-12-24-r16",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: soma de conteúdos já aprovados, a r15 e a r16",
+          "divergencias": [
+            "DIV-1533"
+          ],
+          "hash": "d9702e49fdf39657",
+          "hash_anterior": "e3676d7e48902c4b",
+          "feedback": "correção mecânica (DEC-054: soma de conteúdos já aprovados, a r15 e a r16); DIV-1533"
         }
       ],
       "decisao": "aprovado",
@@ -888,7 +902,7 @@
       "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "e3676d7e48902c4b",
+      "hash": "d9702e49fdf39657",
       "rfs_hash": {
         "RF-IA-CARDAPIO-001": "dc8096d789c74493",
         "RF-IA-CONVERSA-001": "6f2c6c0816c55935",
