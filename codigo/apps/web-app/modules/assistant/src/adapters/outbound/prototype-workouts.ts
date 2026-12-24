@@ -30,6 +30,7 @@ const confirm = (id: string, titleKey: string, confirmLabelKey: string, details:
   state: 'pending',
   expiresAt: new Date(Date.now() + 300_000).toISOString(),
 });
+const howMuchIsLeft = (id: string): Conversation => talk(id, ['quanto falta?', text('Faltam 2 séries deste exercício e mais 2 exercícios: rosca direta e tríceps corda.')]);
 const LOGGED = logged(2, 'Puxada na polia · 30 kg × 10');
 
 export const WORKOUT_CONVERSATIONS: Readonly<Record<string, Conversation>> = {
@@ -43,7 +44,9 @@ export const WORKOUT_CONVERSATIONS: Readonly<Record<string, Conversation>> = {
     { type: 'notice', kind: 'safety', messageKey: 'assistant.workout.pain' },
     text('Você pode pular este exercício ou concluir o treino pelo painel.'),
   ]),
-  'treino-quanto-falta': talk('treino-quanto-falta', ['quanto falta?', text('Faltam 2 séries deste exercício e mais 2 exercícios: rosca direta e tríceps corda.')]),
+  'treino-quanto-falta': howMuchIsLeft('treino-quanto-falta'),
+  'treino-recolhido': howMuchIsLeft('treino-recolhido'),
+  'treino-recolhido-saida': howMuchIsLeft('treino-recolhido-saida'),
   'treino-troca': talk('treino-troca', [
     'troca esse por remada baixa',
     text('A troca de exercício é feita na tela do treino.'),

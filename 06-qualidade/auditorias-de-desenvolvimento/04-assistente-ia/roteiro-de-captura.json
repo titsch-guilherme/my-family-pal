@@ -2369,6 +2369,17 @@
      "medium",
      "expanded",
      "large"
+    ],
+    "passos": [
+     {
+      "esperar": "de treino"
+     },
+     {
+      "pausa": 300
+     },
+     {
+      "topo": true
+     }
     ]
    },
    "como_chegar": "Aba Assistente, com a conversa gravada `treino-serie-voz` dos dados de exemplo (04-assistente-ia.json) e o retrato de sessão de treino correspondente (`sessoes_de_treino`): Modo treino: série registrada por voz, com Desfazer"
@@ -2585,6 +2596,17 @@
      "medium",
      "expanded",
      "large"
+    ],
+    "passos": [
+     {
+      "esperar": "Registrar série"
+     },
+     {
+      "teclado": "Mensagem para o assistente"
+     },
+     {
+      "pausa": 300
+     }
     ]
    },
    "como_chegar": "Aba Assistente, com a conversa gravada `treino-recolhido` dos dados de exemplo (04-assistente-ia.json) e o retrato de sessão de treino correspondente (`sessoes_de_treino`): Modo treino: painel recolhido com o teclado aberto"
@@ -2639,6 +2661,17 @@
      "medium",
      "expanded",
      "large"
+    ],
+    "passos": [
+     {
+      "esperar": "de treino"
+     },
+     {
+      "pausa": 300
+     },
+     {
+      "topo": true
+     }
     ]
    },
    "como_chegar": "Aba Assistente, com a conversa gravada `treino-confirmar-fim` dos dados de exemplo (04-assistente-ia.json) e o retrato de sessão de treino correspondente (`sessoes_de_treino`): Modo treino: concluir com séries por fazer"
@@ -2666,6 +2699,17 @@
      "medium",
      "expanded",
      "large"
+    ],
+    "passos": [
+     {
+      "esperar": "de treino"
+     },
+     {
+      "pausa": 300
+     },
+     {
+      "topo": true
+     }
     ]
    },
    "como_chegar": "Aba Assistente, com a conversa gravada `treino-descartar` dos dados de exemplo (04-assistente-ia.json) e o retrato de sessão de treino correspondente (`sessoes_de_treino`): Modo treino: descartar o treino"
@@ -2748,6 +2792,17 @@
      "medium",
      "expanded",
      "large"
+    ],
+    "passos": [
+     {
+      "esperar": "Registrar série"
+     },
+     {
+      "offline": true
+     },
+     {
+      "pausa": 300
+     }
     ]
    },
    "como_chegar": "Aba Assistente, com a conversa gravada `treino-sem-conexao` dos dados de exemplo (04-assistente-ia.json) e o retrato de sessão de treino correspondente (`sessoes_de_treino`): Modo treino sem conexão: o painel continua"

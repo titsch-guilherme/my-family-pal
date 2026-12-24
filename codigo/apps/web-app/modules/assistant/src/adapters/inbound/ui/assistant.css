@@ -6,9 +6,11 @@
 /* Same centered column as the bar and the body from medium up. */
 @media (min-width: 600px) { .mfp-pane > .ast-composer { padding-inline: max(var(--mfp-space-6), calc((100% - 720px) / 2)); } }
 
-/* Workout mode: the panel stays over the field, in the same column, and the TabBar gives its room (WorkoutCoach, "Comportamento"). */
+/* Workout mode: the panel stays over the field, with its content in the same column, and the TabBar gives its room (WorkoutCoach, "Comportamento"). */
 .mfp-pane > .mfp-workout-coach { flex: none; }
-@media (min-width: 600px) { .mfp-pane > .mfp-workout-coach { width: min(720px, 100% - 2 * var(--mfp-space-6)); margin-inline: auto; } }
+@media (min-width: 600px) {
+  .mfp-pane > .mfp-workout-coach { padding-inline: max(var(--mfp-space-6), calc((100% - 720px) / 2)); border: 1px solid var(--mfp-border-default); border-radius: var(--mfp-radius-xl); margin-bottom: var(--mfp-space-2); }
+}
 body:has(.mfp-workout-coach:not(.mfp-workout-coach--strip)) .mfp-tab-bar { display: none; }
 
 /* Conversas (approved prototype assistente-ia/HistoricoConversas). */

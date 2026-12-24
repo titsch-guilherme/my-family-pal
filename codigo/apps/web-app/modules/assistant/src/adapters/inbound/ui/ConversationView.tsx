@@ -2,6 +2,7 @@
 // (ADR-0056): result cards, notices and what it is doing now.
 
 import { Badge, Banner, Button, Chat, ChatBubble, ChatResult, ChatStatus, ChatText } from '@mfp/ui';
+import { routes } from '@mfp/web-navigation';
 import { useLayoutEffect, useRef, type ReactNode } from 'react';
 import { Link } from 'react-router';
 import { textOf, unsavedProposal, type Conversation, type Decision, type Message, type NoticePart, type ResultCardPart, type SessionActionPart } from '../../../domain/conversation.ts';
@@ -237,12 +238,14 @@ function AssistantMessage({ message, conversation: { deciding, notUndone }, onRe
         break;
       }
       case 'device_action': {
-        const path = part.link && pathOf(part.link);
+        // The workout in progress has one screen, whatever the workout it came from.
+        const openWorkout = part.labelKey === 'assistant.workout.openFull';
+        const path = openWorkout ? routes.workouts.session() : part.link && pathOf(part.link);
         if (!path) break;
         close();
         blocks.push(
           <Link key={`open-${index}`} className="mfp-button mfp-button--secondary ast-open" to={path}>
-            {part.labelKey === 'assistant.card.viewAllActions' ? t.assistant.card.viewAllActions : t.assistant.card.openOnScreen}
+            {openWorkout ? t.assistant.workout.openFull : part.labelKey === 'assistant.card.viewAllActions' ? t.assistant.card.viewAllActions : t.assistant.card.openOnScreen}
           </Link>,
         );
         break;

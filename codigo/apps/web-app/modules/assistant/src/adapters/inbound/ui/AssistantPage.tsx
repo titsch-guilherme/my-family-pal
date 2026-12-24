@@ -1,7 +1,7 @@
 // Assistente (approved prototype assistente-ia/Assistente): start and conversation. RF-IA-CONVERSA-001, -006, -008, -009, -011
 // to -013 and -018.
 
-import { Banner, BannerIcon, Button, Chip, Composer, EmptyState, IconButton, iconButtonClass, Screen, TopBar, useKeyboardOpen, useOnlineStatus } from '@mfp/ui';
+import { Banner, BannerIcon, Button, Chip, Composer, EmptyState, IconButton, iconButtonClass, Screen, TopBar, useKeyboardOpen, useOnlineStatus, useSnackbar } from '@mfp/ui';
 import { useOptionalSession } from '@mfp/web-auth/react';
 import { routes } from '@mfp/web-navigation';
 import { newIdempotencyKey } from '@mfp/web-networking';
@@ -62,6 +62,7 @@ export function AssistantPage() {
   const { talk, conversation } = useTalk(online);
   const { coach, state: workout } = useCoach(conversation, online);
   const typing = useKeyboardOpen();
+  const snackbar = useSnackbar();
   const session = useOptionalSession();
   const [text, setText] = useState(draft);
   /** "Ajustar" was touched: the field asks what to change. */
@@ -116,7 +117,15 @@ export function AssistantPage() {
       atEnd.current = body.scrollHeight - body.scrollTop - body.clientHeight < NEAR_END_PX;
     };
     body.addEventListener('scroll', onScroll, { passive: true });
-    return () => body.removeEventListener('scroll', onScroll);
+    // The panel of the workout takes room when it opens or changes: the end stays in view for who was reading it.
+    const room = typeof ResizeObserver === 'undefined' ? undefined : new ResizeObserver(() => {
+      if (atEnd.current) body.scrollTop = body.scrollHeight;
+    });
+    room?.observe(body);
+    return () => {
+      body.removeEventListener('scroll', onScroll);
+      room?.disconnect();
+    };
   }, []);
   useLayoutEffect(() => {
     const body = end.current?.parentElement;
@@ -134,7 +143,7 @@ export function AssistantPage() {
     if (ended && text.trim() === '' && focused instanceof HTMLButtonElement && field.current?.form?.contains(focused)) field.current.focus();
   }, [answering, text]);
 
-  const suggestions = empty && text === '' && !disabled ? (start?.suggestions ?? []).flatMap((id) => [{ id, label: suggestionText(id) }]).filter((item) => item.label !== undefined) : [];
+  const suggestions = empty && !workout.open && text === '' && !disabled ? (start?.suggestions ?? []).flatMap((id) => [{ id, label: suggestionText(id) }]).filter((item) => item.label !== undefined) : [];
 
   // The entry of the app knows where to take who has no family, and says so to who was removed from one.
   // Not by the answer of a past visit: the person may have joined a family since.
@@ -194,7 +203,7 @@ export function AssistantPage() {
             onStop={() => void talk.stop()}
             disabled={disabled}
             overLimit={length > MAX_MESSAGE_LENGTH ? t.assistant.counter(count(length)) : undefined}
-            labels={{ input: t.assistant.inputLabel, placeholder: adjusting ? t.assistant.proposal.adjustHint : t.assistant.inputLabel, send: t.assistant.send, stop: t.assistant.stop }}
+            labels={{ input: t.assistant.inputLabel, placeholder: adjusting ? t.assistant.proposal.adjustHint : workout.open && online ? t.assistant.workout.voiceHint : t.assistant.inputLabel, send: t.assistant.send, stop: t.assistant.stop }}
             inputRef={field}
             {...(name ? { context: t.assistant.actingAs(name), actor: { name } } : {})}
             suggestions={
@@ -211,7 +220,7 @@ export function AssistantPage() {
       }
     >
       <StateBanner online={online} start={start} />
-      {empty ? (
+      {empty && workout.open ? null : empty ? (
         <EmptyState className="ast-greeting" tone="assistente" illustration={<Glyph d={SPARK} />} title={t.assistant.greeting} />
       ) : (
         <ConversationView
@@ -232,7 +241,7 @@ export function AssistantPage() {
       )}
       {inPain && !busy && online ? (
         <div className="mfp-chat-actions">
-          <Button variant="outline" size="sm" onClick={() => void coach.skip()}>
+          <Button variant="outline" size="sm" onClick={() => void coach.skip().then((done) => (done ? undefined : snackbar({ text: t.assistant.error.failed, tone: 'error' })))}>
             {t.assistant.workout.skipExercise}
           </Button>
           <Button variant="outline" size="sm" disabled={disabled} onClick={() => ask(t.assistant.workout.finish)}>
