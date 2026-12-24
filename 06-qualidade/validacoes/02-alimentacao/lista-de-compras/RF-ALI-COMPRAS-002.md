@@ -102,6 +102,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E1 | 2026-12-24 | `0289b969` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#475; `command-side` 214 de 214 e `query-side` 190 de 190 |
 | E2 | 2026-12-24 | `0793f8e7` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#475; módulo `menu` do web-app 84 de 84 |
 | E3 | 2026-12-24 | `ea7ba246` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#475, com a `main` em `141fb32f`; `command-side` 214 de 214, `query-side` 190 de 190 e módulo `menu` do web-app 86 de 86 |
+| E4 | 2026-12-24 | `40ab6e4d` | dev | passou | Site e API de dev (entrega `a7b552f0`): jornada web `14-lista-de-compras` passou inteira, com os casos E2E deste RF no web |
 
 ## 3. RNF verificados junto
 
