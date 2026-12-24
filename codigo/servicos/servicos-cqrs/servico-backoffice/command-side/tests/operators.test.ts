@@ -43,6 +43,7 @@ describe('managing operators (RF-BKO-ACESSO-006)', () => {
     expect((await api.query('bia', 'AdminListOperators')).statusCode).toBe(403);
     const answer = await api.confirm('rafa', 'AdminChangeOperatorRoles', { operatorId: 'bia', roles: ['support', 'platform-admin'], reason: REASON });
     expect(answer.json().result).toEqual({ previous: ['support'], current: ['support', 'platform-admin'] });
+    expect(api.trail.records.at(-1)).toMatchObject({ result: 'done', recentPasskey: true, changes: [{ field: 'roles', before: ['support'], after: ['support', 'platform-admin'] }] });
     expect((await api.query('bia', 'AdminListOperators')).statusCode).toBe(200);
   });
 
