@@ -105,12 +105,12 @@ O script recusa `automatizado` ou superior com critério sem teste, sem execuç�
    ```sh
    python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py revalidar RF-IDF-CONVITE-001 --execucao E2
    ```
-   Em seguida, **suba o `status_teste`** e regenere o índice e a coluna "Teste" da matriz:
+   Em seguida, **suba o `status_teste`** e regenere o índice do módulo, que fica fora do git (`DEC-1360`):
    ```sh
-   python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py indice <modulo> --matriz
+   python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py indice <modulo>
    python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py verificar <modulo>
    ```
-5. **No PR:** o registro, o índice e a matriz entram no mesmo PR do código. O checklist do template pede o registro, e o revisor confere `verificar` sem erros.
+5. **No PR:** o registro entra no mesmo PR do código. O checklist do template pede o registro, e o revisor confere `verificar` sem erros.
 6. **Depois do deploy** (`deploy-dev.yml`, `deploy-prod.yml`): nova execução com o run do deploy e o status `verificado em dev` / `verificado em prod`.
 7. **Se algo da base mudar** (requisito, regra, contrato, tela, componente ou fluxo), siga [Revisitar a validação](#revisitar-a-validação-quando-algo-muda).
 

@@ -36,6 +36,10 @@
           {
             "type": "command",
             "command": "sh \"$CLAUDE_PROJECT_DIR/07-devops/ci-cd/_ferramentas/verificar_ambiente.sh\" --sessao 2>/dev/null || true"
+          },
+          {
+            "type": "command",
+            "command": "cd \"$CLAUDE_PROJECT_DIR\" && PY=$(command -v python3.14 || command -v python3) && (nohup \"$PY\" -I 07-devops/ci-cd/_ferramentas/gerar_indices.py >/dev/null 2>&1 &) || true"
           }
         ]
       }
