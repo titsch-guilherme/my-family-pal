@@ -4473,21 +4473,6 @@
         "android:home"
       ]
     },
-    "home.skeletonBody": {
-      "en-US": "The family's daily dashboard. (skeleton)",
-      "pt-BR": "Painel do dia da família. (esqueleto)",
-      "destinos": [
-        "web:home"
-      ],
-      "nota": "Tela esqueleto do web-app; sai quando a tela real for implementada."
-    },
-    "home.empty": {
-      "en-US": "Nothing planned for today",
-      "pt-BR": "Nada planejado para hoje",
-      "destinos": [
-        "web:home"
-      ]
-    },
     "home.placeholderBody": {
       "en-US": "The family's daily dashboard.",
       "pt-BR": "Painel do dia da família.",
@@ -5152,7 +5137,8 @@
         "web:recipes",
         "android:menu",
         "ios:menu",
-        "web:menu"
+        "web:menu",
+        "web:home"
       ]
     },
     "nutrition.protein": {
@@ -5167,7 +5153,8 @@
         "web:recipes",
         "android:menu",
         "ios:menu",
-        "web:menu"
+        "web:menu",
+        "web:home"
       ]
     },
     "nutrition.fat": {
@@ -5182,7 +5169,8 @@
         "web:recipes",
         "android:menu",
         "ios:menu",
-        "web:menu"
+        "web:menu",
+        "web:home"
       ]
     },
     "nutrition.saturated": {
@@ -6647,7 +6635,8 @@
       "destinos": [
         "android:foods",
         "ios:foods",
-        "web:foods"
+        "web:foods",
+        "web:home"
       ]
     },
     "diary.target": {
@@ -6665,7 +6654,8 @@
       "destinos": [
         "android:foods",
         "ios:foods",
-        "web:foods"
+        "web:foods",
+        "web:home"
       ]
     },
     "diary.adjustTarget": {
@@ -9497,7 +9487,8 @@
       "destinos": [
         "android:foods",
         "ios:foods",
-        "web:foods"
+        "web:foods",
+        "web:home"
       ],
       "nota": "Diário alimentar (módulo 02): nome acessível da barra de cada macro no resumo (DEC-102)."
     },
@@ -12304,8 +12295,7 @@
       "pt-BR": "Cadastrar a primeira receita",
       "destinos": [
         "android:home",
-        "ios:home",
-        "web:home"
+        "ios:home"
       ]
     },
     "home.stepFirstWorkout": {
@@ -12430,8 +12420,7 @@
       "nota": "{meal} é o nome da refeição (nutrition.*), sem horário.",
       "destinos": [
         "android:home",
-        "ios:home",
-        "web:home"
+        "ios:home"
       ]
     },
     "home.mealLoadError": {
@@ -12448,8 +12437,7 @@
       "pt-BR": "Não foi possível carregar o treino",
       "destinos": [
         "android:home",
-        "ios:home",
-        "web:home"
+        "ios:home"
       ]
     },
     "home.noticesLoadError": {
@@ -12466,8 +12454,7 @@
       "pt-BR": "Não foi possível carregar os primeiros passos",
       "destinos": [
         "android:home",
-        "ios:home",
-        "web:home"
+        "ios:home"
       ]
     },
     "home.shortcutsTitle": {
@@ -13669,7 +13656,6 @@
         "web:recipes",
         "android:recipes",
         "ios:recipes",
-        "web:home",
         "android:home",
         "ios:home"
       ],
@@ -13691,7 +13677,6 @@
         "web:recipes",
         "android:recipes",
         "ios:recipes",
-        "web:home",
         "android:home",
         "ios:home"
       ],
@@ -14155,7 +14140,8 @@
       "destinos": [
         "android:menu",
         "ios:menu",
-        "web:menu"
+        "web:menu",
+        "web:home"
       ],
       "nota": "Guia de primeiro uso do cardápio (RF-ALI-CARDAPIO-013, RN-ALI-CARDAPIO-014; protótipo Cardapio, estado guia)."
     },
@@ -16614,8 +16600,7 @@
         "ios:workouts",
         "web:workouts",
         "android:home",
-        "ios:home",
-        "web:home"
+        "ios:home"
       ],
       "nota": "Plano por dia da semana (RF-SAU-TREINO-006). when: ex. workouts.tomorrowAt."
     },
