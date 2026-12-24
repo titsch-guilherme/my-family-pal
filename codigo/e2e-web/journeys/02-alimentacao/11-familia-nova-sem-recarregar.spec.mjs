@@ -31,6 +31,8 @@ test('[RF-ALI-CARDAPIO-013][RF-ALI-ALIMENTO-001] 11 família nova abre Alimenta�
     await dest(page, 'Alimentação').click();
     await expect(page).toHaveURL(/\/diary$/);
     await expect(page.getByRole('heading', { level: 1, name: 'Diário' })).toBeVisible();
+    // The title shows while the day loads: wait for a meal of the day, so the error check runs after the load.
+    await expect(page.getByRole('article', { name: 'Café da manhã' })).toBeVisible();
     await expect(loadError(page)).toHaveCount(0);
   });
 
