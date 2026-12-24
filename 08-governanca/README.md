@@ -24,7 +24,7 @@ Como o projeto é **conduzido**: o que está pendente, o que pode dar errado, o 
 
 ## Fluxo
 
-1. Uma dúvida nasce no documento onde aparece ("Perguntas em aberto") e é **consolidada** em `backlog/perguntas-em-aberto.md` com ID `PQ-NNN`. Se um RNF ou ADR `proposto` já traz uma resposta, a pergunta fica **`encaminhada`** (aguarda a aprovação desse documento).
+1. Uma dúvida nasce no documento onde aparece ("Perguntas em aberto") e é **consolidada** em `backlog/perguntas/PQ-NNN.md`. Se um RNF ou ADR `proposto` já traz uma resposta, a pergunta fica **`encaminhada`** (aguarda a aprovação desse documento).
 2. O responsável decide; a decisão entra na ata da iteração. Se for estrutural, vira ADR (`03-arquitetura/01-sistema/02-decisoes-adr/`) e o ADR passa de `proposto` a `aprovado`.
 3. O documento de origem é atualizado e a pergunta marcada `respondida`.
 4. Riscos novos que a decisão cria ou elimina são atualizados em `riscos/`.
