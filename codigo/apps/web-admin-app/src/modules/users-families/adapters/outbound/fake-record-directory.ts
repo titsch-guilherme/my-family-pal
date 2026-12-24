@@ -12,7 +12,7 @@ const adminBlocked = (): boolean => sessionStorage.getItem('mfp.fake.users-famil
 const FAMILY = { familyId: 'fam_7Q2K', name: 'Família de Guilherme' };
 
 const people = (): readonly UserDto[] => {
-  const account = { status: 'active', block: null, locale: 'pt-BR', unitSystem: 'metric' } as const;
+  const account = { loginProviders: ['google'], status: 'active', block: null, locale: 'pt-BR', unitSystem: 'metric' } as const;
   return [
     {
       ...account,

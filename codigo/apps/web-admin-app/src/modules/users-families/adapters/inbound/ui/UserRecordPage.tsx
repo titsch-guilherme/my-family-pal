@@ -1,6 +1,6 @@
 import { Avatar, avatarToneFor, Card } from '@mfp/ui';
 import { Link, useNavigate, useParams } from 'react-router';
-import type { Device, UserRecord } from '../../../domain/records.ts';
+import type { Device, LoginProvider, UserRecord } from '../../../domain/records.ts';
 import { lastAccess, shortDate } from './dates.ts';
 import { FAMILIES_PATH, recordPath, type CameFromMember } from './paths.ts';
 import { BlockBanner, Breadcrumb, Facts, reasonName, RecordFrame, roleName, StatusBadge } from './record-parts.tsx';
@@ -9,6 +9,10 @@ import { useUserRecord } from './use-record.ts';
 import './users-families.css';
 
 const deviceName = (device: Device): string => ({ android: t.opsUser.channelAndroid, ios: t.opsUser.channelIos, web: t.ops.channelWeb })[device];
+
+const loginName = (providers: readonly LoginProvider[]): string =>
+  providers.map((p) => (p === 'google' ? 'Google' : t.profile.passwordAccount)).join(' · ') || '—';
+const accountName = (providers: readonly LoginProvider[]): string => (providers.includes('google') ? t.opsUser.accountGoogle : t.profile.passwordAccount);
 
 /** "Português (Brasil)", in the language of the dashboard. */
 const languageName = (locale: string | null): string => {
@@ -35,7 +39,7 @@ function Record({ user }: { readonly user: UserRecord }) {
             <p className="mfp-top-bar__overline">{t.opsSearch.user}</p>
             <h1 className="mfp-text-h1">{user.name}</h1>
             <p className="mfp-text-body-sm mfp-text-secondary">
-              {user.email} · {user.id} · {t.opsUser.accountGoogle}
+              {[user.email, user.id, ...(user.loginProviders.length ? [accountName(user.loginProviders)] : [])].join(' · ')}
             </p>
           </div>
           <StatusBadge status={user.status} of="user" />
@@ -51,7 +55,7 @@ function Record({ user }: { readonly user: UserRecord }) {
               items={[
                 [t.opsSearch.name, user.name],
                 [t.opsUser.email, user.email],
-                [t.opsUser.login, 'Google'],
+                [t.opsUser.login, loginName(user.loginProviders)],
                 [t.opsUser.language, languageName(user.locale)],
                 [t.opsUser.units, user.units === 'metric' ? t.opsUser.unitsMetric : t.opsUser.unitsImperial],
                 [t.opsUser.createdOn, user.createdAt ? shortDate(user.createdAt) : '—'],

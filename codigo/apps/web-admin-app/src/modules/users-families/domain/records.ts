@@ -10,10 +10,14 @@ export interface Block {
   readonly reason: ReasonKind;
 }
 
+export type LoginProvider = 'google' | 'password';
+
 export interface UserRecord {
   readonly id: string;
   readonly name: string;
   readonly email: string;
+  /** Empty until the next sign-in, when it is not known yet. */
+  readonly loginProviders: readonly LoginProvider[];
   readonly createdAt: Date | null;
   readonly lastAccessAt: Date | null;
   readonly status: AccountStatus;
