@@ -93,6 +93,14 @@
       "minItems": 1,
       "maxItems": 60,
       "description": "Ingredientes do composto: alimentos da família, do catálogo base ou outros compostos, sem repetir e sem ciclo (RN-ALI-ALIMENTO-020)."
+    },
+    "locale": {
+      "type": "string",
+      "enum": [
+        "pt-BR",
+        "en-US"
+      ],
+      "description": "Idioma do app (DEC-347, ADR-0075 opção D): os ingredientes do composto que vêm do catálogo base guardam o nome nesse idioma (pt-BR quando o item tem tradução; senão o nome do USDA). Ausente: o nome já guardado, ou o do USDA num ingrediente novo."
     }
   },
   "required": [

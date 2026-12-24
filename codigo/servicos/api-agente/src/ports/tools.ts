@@ -1,3 +1,4 @@
+import type { ChoiceOption } from '../domain/choice.ts';
 import type { MessagePart } from '../domain/conversation.ts';
 import type { NoticePart } from '../domain/notices.ts';
 import type { ActionDraft, ActionStep, PendingCommand, ProposalDraft } from '../domain/pending-action.ts';
@@ -29,6 +30,8 @@ export type ToolOutcome =
   | { readonly state: 'to_confirm'; readonly draft: ActionDraft }
   /** Nothing was changed: the person reviews it on a card, and saves it or asks for another. */
   | { readonly state: 'proposed'; readonly proposal: ProposalDraft }
+  /** The person has to say which one: their touch is the next request. */
+  | { readonly state: 'to_choose'; readonly options: readonly ChoiceOption[] }
   /** `reason`: why, for the model to explain. `notices`: what the app says about it by itself. */
   | { readonly state: 'denied' | 'rejected' | 'not_found' | 'failed'; readonly reason?: string; readonly notices?: readonly NoticePart[] };
 

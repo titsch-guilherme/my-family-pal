@@ -4276,6 +4276,20 @@
           "hash": "50a51667c236d869",
           "hash_anterior": "80f676d0e4793890",
           "feedback": "correção mecânica (DEC-1220: textos e exemplo da lista de compras que a r22 já aprovou); DIV-1221"
+        },
+        {
+          "rodada": "2026-12-24-r35",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: correção mecânica; a regra aprovada RN-ALI-DIARIO-019 já pede o aviso sem conexão no diário",
+          "divergencias": [
+            "DIV-337"
+          ],
+          "hash": "3779e1c53c6252a2",
+          "hash_anterior": "a066e4f393581d70",
+          "feedback": "correção mecânica (DEC-054: correção mecânica; a regra aprovada RN-ALI-DIARIO-019 já pede o aviso sem conexão no diário); DIV-337"
         }
       ]
     },
@@ -6412,16 +6426,6 @@
     },
     {
       "rodada": "2026-12-10-r04",
-      "gerada_em": "2026-12-10T01:47:05",
-      "itens": 116,
-      "registrada_em": "2026-12-10T01:55:51",
-      "revisor": "Guilherme",
-      "aprovados": 1,
-      "rejeitados": 0,
-      "pendentes": 0
-    },
-    {
-      "rodada": "2026-12-10-r04",
       "gerada_em": "2026-12-10T01:47:13",
       "itens": 117,
       "registrada_em": "2026-12-10T01:55:51",
@@ -6437,16 +6441,6 @@
       "registrada_em": "2026-12-10T11:46:54",
       "revisor": "Guilherme",
       "aprovados": 4,
-      "rejeitados": 0,
-      "pendentes": 0
-    },
-    {
-      "rodada": "2026-12-10-r06",
-      "gerada_em": "2026-12-10T11:51:40",
-      "itens": 122,
-      "registrada_em": "2026-12-10T12:21:12",
-      "revisor": "Guilherme",
-      "aprovados": 2,
       "rejeitados": 0,
       "pendentes": 0
     },

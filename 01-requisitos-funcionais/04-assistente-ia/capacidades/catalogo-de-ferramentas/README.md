@@ -3,7 +3,7 @@ id: CAP-IA-FERRAMENTAS
 status: aprovado
 deriva_de: [01-requisitos-funcionais/04-assistente-ia, 01-requisitos-funcionais/01-identidade-e-familia, 01-requisitos-funcionais/02-alimentacao, 01-requisitos-funcionais/03-saude-e-exercicios, codigo/contratos]
 afeta: [api-agente, servico-identidade-familia, servico-alimentacao, servico-saude]
-atualizado: 2026-12-13
+atualizado: 2026-12-24
 ---
 
 # catalogo-de-ferramentas
@@ -49,6 +49,7 @@ Documentos: [histórias](historias-de-usuario/README.md) · [regras](regras-de-n
 | `get_current_user_context` | Q | conversacao | self | — | nenhuma | — | RF-IA-CONVERSA-003, RF-IA-CONVERSA-006 | `QRY-GetMyContext` (serviço de identidade) |
 | `list_my_assistant_actions` | Q | confirmacoes-e-limites | self; guardian (ações sobre os dependentes) (decidido em 2026-12-13, IA-P-11) | sim | nenhuma | abre a tela "Ações do assistente" | RF-IA-LIMITES-008, RF-IA-LIMITES-013 | `QRY-ListMyAssistantActions` (publicada pelo `api-agente`) |
 | `ask_to_choose` | Q | conversacao | self | — | nenhuma | — | RF-IA-CONVERSA-004 | nenhum: mostra de 2 a 4 botões com pessoas ou itens que o serviço já devolveu, e a escolha vira a próxima mensagem |
+| `pick_photo` | Q | receita-por-foto-ou-texto | self adulto | — | nenhuma | abre a câmera ou a galeria | RF-IA-RECEITA-001 | nenhum: mostra o botão "Escolher foto"; a foto só vai com a próxima mensagem, depois do toque (DEC-1525) |
 
 As demais operações do `api-agente` (enviar mensagem, parar, confirmar, listar e apagar conversas) são do **app**, não do modelo: não são ferramentas. Estão no [catálogo do assistente](../../../../03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-assistente.md).
 

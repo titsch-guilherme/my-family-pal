@@ -7,6 +7,7 @@ import {
   CORRECTION_DAYS,
   occurrenceOf,
   occurrencesOf,
+  shownOn,
   stateOn,
   timeOf,
   type Marks,
@@ -80,8 +81,17 @@ export const mayMark = (actor: DirectoryMember, o: Occurrence, mark: TaskMark | 
   return holder === null || holder === actor.memberId;
 };
 
+type Details = Pick<TaskSeries, 'title' | 'icon' | 'description' | 'reminder' | 'stars' | 'durationMinutes'>;
+
+/** Fields of an occurrence: the ones of its series, with what was changed only this time. */
+export const detailsOf = ({ series, change }: Pick<Occurrence, 'series' | 'change'>): Details => {
+  const { title, icon, description, reminder, stars, durationMinutes } = { ...series, ...change };
+  return { title, icon, description, reminder, stars, durationMinutes };
+};
+
 export const viewOf = (o: Occurrence, state: OccurrenceState, day: string, window: Pick<Window, 'marks' | 'today'>, actor: DirectoryMember): OccurrenceView => {
   const { series } = o;
+  const details = detailsOf(o);
   const mark = window.marks.get(o.key);
   const { today } = window;
   const possible =
@@ -92,21 +102,30 @@ export const viewOf = (o: Occurrence, state: OccurrenceState, day: string, windo
     occurrenceKey: o.key,
     seriesId: series.id,
     type: series.type,
-    title: series.title,
-    icon: series.icon,
+    title: details.title,
+    icon: details.icon,
     state,
     date: o.date,
-    originalDate: o.date,
+    originalDate: o.originalDate,
     time: timeOf(o),
     dayPart: o.dayPart,
     memberId: groupOf(o, mark),
     open: o.memberId === null,
     recurring: series.recurrence !== null,
-    stars: series.stars,
-    durationMinutes: series.durationMinutes,
+    stars: details.stars,
+    durationMinutes: details.durationMinutes,
     completion: mark?.completion ?? null,
     canChange: possible && mayMark(actor, o, mark),
   };
+};
+
+/** An occurrence on the day it now belongs to: `day` when it is there, or else today, its own date or the day it was done. */
+export const showOn = (o: Occurrence, day: string, window: Pick<Window, 'marks' | 'today'>, actor: DirectoryMember): OccurrenceView => {
+  const { today } = window;
+  const mark = window.marks.get(o.key);
+  const handledOn = mark && shownOn(mark, o.date);
+  const shown = [day, today, o.date ?? today, handledOn ?? today].find((d) => stateOn(o, mark, d, today)) ?? day;
+  return viewOf(o, stateOn(o, mark, shown, today) ?? 'todo', shown, window, actor);
 };
 
 /** Pending, chores of the day (with a time first), without a date, routines by part of the day (RN-TAR-QUADRO-001). */

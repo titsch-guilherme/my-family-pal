@@ -54,7 +54,25 @@ export interface BaseFood extends FoodValues {
   readonly origin: 'usda' | 'open-food-facts' | 'seed';
   readonly verified: boolean;
   readonly active: boolean;
+  /** The pt-BR name (machine translation, ADR-0075 option D); `name` is the en-US one. */
+  readonly names?: { readonly 'pt-BR'?: string } | undefined;
 }
+
+/** Language of the app that sent a command (ADR-0075 option D, DEC-347). */
+export type Locale = 'pt-BR' | 'en-US';
+
+/**
+ * DEC-347: what is recorded from a base item (diary entry, recipe ingredient, family copy) keeps its name in the
+ * language of the app that recorded it: pt-BR when the item has one, else the USDA name. Family foods have one name.
+ */
+export const nameIn = <T extends FoodValues & { readonly names?: BaseFood['names'] }>(food: T, locale: Locale | undefined): string =>
+  (locale === 'pt-BR' ? food.names?.['pt-BR'] : undefined) ?? food.name;
+
+/** The food as recorded in `locale`: only the name changes. */
+export const named = <T extends FoodValues & { readonly names?: BaseFood['names'] }>(food: T, locale: Locale | undefined): T => {
+  const name = nameIn(food, locale);
+  return name === food.name ? food : { ...food, name };
+};
 
 export interface FamilyFood extends FoodValues {
   readonly foodId: string;
@@ -87,6 +105,20 @@ export const cleanText = (value: string, max: number, code: string, label: strin
   if (text.length === 0 || text.length > max) fail(code, `${label} must have 1 to ${max} characters.`);
   return text;
 };
+
+/**
+ * The name of a base item within the limit of a family food (RN-ALI-ALIMENTO-005: 1 to 80 characters). USDA names go past
+ * it ("Beef, chuck, … separable lean only, trimmed to 0" fat, all grades, cooked, braised"): the parts before the last
+ * one go first, so the food and how it was prepared stay.
+ */
+export function copyName(name: string): string {
+  const parts = name.trim().replace(/\s+/g, ' ').split(', ');
+  while (parts.length > 2 && parts.join(', ').length > NAME_MAX) parts.splice(-2, 1);
+  const text = parts.join(', ');
+  if (text.length <= NAME_MAX) return text;
+  // Cut at a word, and never inside parentheses left open.
+  return text.slice(0, NAME_MAX + 1).replace(/\s+\S*$/, '').replace(/\s*\([^)]*$/, '').replace(/[\s,;]+$/, '');
+}
 
 /** RN-ALI-ALIMENTO-005: the three macros are required and add up to at most 100 g per 100 g (or mL). */
 export function checkPer100(values: Macros): Macros {
@@ -236,6 +268,8 @@ export function copyBaseFood(input: {
   readonly foodId: string;
   readonly familyId: string;
   readonly defaultMeasure?: MeasureInput | undefined;
+  /** Language of the copy's name (DEC-347). */
+  readonly locale?: Locale | undefined;
   readonly createdBy: string;
   readonly now: Date;
   readonly nextId: () => string;
@@ -253,7 +287,7 @@ export function copyBaseFood(input: {
   return {
     foodId: input.foodId,
     familyId: input.familyId,
-    name: base.name,
+    name: copyName(nameIn(base, input.locale)),
     brand: base.brand,
     barcode: base.barcode,
     state: base.state,

@@ -119,6 +119,14 @@
       "minItems": 0,
       "maxItems": 5,
       "description": "Refeições em que o cardápio gerado pode usar o alimento, já no cadastro (RN-ALI-ALIMENTO-021); sem elas, só no diário."
+    },
+    "locale": {
+      "type": "string",
+      "enum": [
+        "pt-BR",
+        "en-US"
+      ],
+      "description": "Idioma do app (DEC-347, ADR-0075 opção D): os ingredientes do composto que vêm do catálogo base guardam o nome nesse idioma (pt-BR quando o item tem tradução; senão o nome do USDA). Ausente: o nome do USDA."
     }
   },
   "required": [

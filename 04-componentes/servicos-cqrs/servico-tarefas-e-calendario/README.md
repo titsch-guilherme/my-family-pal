@@ -17,7 +17,7 @@ Tarefas, rotinas, calendário, lembretes, hábitos e estrelas da família (módu
 | RF | `01-requisitos-funcionais/08-tarefas-e-calendario` |
 | Código | [`codigo/servicos/servicos-cqrs/servico-tarefas-e-calendario`](../../../codigo/servicos/servicos-cqrs/servico-tarefas-e-calendario/README.md) (`shared`, `command-side` e `query-side`, gerados de `_template-servico`) |
 | Contratos | `03-arquitetura/01-sistema/03-cqrs-e-eventos` e `codigo/contratos/` |
-| Dono / status | A definir / em implementação (primeira fatia: rotinas, tarefas domésticas e o quadro do dia, com 7 commands e 1 query de `codigo/contratos/planner`) |
+| Dono / status | A definir / em implementação (tarefas do quadro, com 9 commands e 3 queries de `codigo/contratos/planner`) |
 
 Documentação local (decisões, runbook): `docs/`, a partir de [`_template-servico`](../_template-servico/docs/README.md).
 
