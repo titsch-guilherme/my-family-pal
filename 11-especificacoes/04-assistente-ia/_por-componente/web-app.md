@@ -62,28 +62,28 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 | 13 | RF-IA-TREINO-008 | Modo treino sem conexão e retomada | [spec](../acompanhamento-de-treino/RF-IA-TREINO-008/web-app.md) | a fazer | pronta |  |
 | 14 | RF-IA-CARDAPIO-001 | Gerar o cardápio da semana com pedidos | [spec](../cardapio-por-pedido/RF-IA-CARDAPIO-001/web-app.md) | a fazer | pronta |  |
 | 15 | RF-IA-LIMITES-001 | Agir com as capacidades do usuário autenticado | [spec](../confirmacoes-e-limites/RF-IA-LIMITES-001/web-app.md) | a fazer | pronta |  |
-| 16 | RF-IA-LIMITES-004 | Níveis de confirmação | [spec](../confirmacoes-e-limites/RF-IA-LIMITES-004/web-app.md) | a fazer | pronta |  |
-| 17 | RF-IA-LIMITES-005 | Como a confirmação acontece | [spec](../confirmacoes-e-limites/RF-IA-LIMITES-005/web-app.md) | a fazer | pronta |  |
-| 18 | RF-IA-LIMITES-010 | Permissões atuais a cada pedido | [spec](../confirmacoes-e-limites/RF-IA-LIMITES-010/web-app.md) | a fazer | pronta |  |
-| 19 | RF-IA-LIMITES-011 | Pedidos em lote | [spec](../confirmacoes-e-limites/RF-IA-LIMITES-011/web-app.md) | a fazer | pronta |  |
-| 20 | RF-IA-LIMITES-013 | Tela "Ações do assistente" | [spec](../confirmacoes-e-limites/RF-IA-LIMITES-013/web-app.md) | a fazer | pronta |  |
+| 16 | RF-IA-LIMITES-004 | Níveis de confirmação | [spec](../confirmacoes-e-limites/RF-IA-LIMITES-004/web-app.md) | implementada | pronta | Claude, thread Implementar o módulo do assistente |
+| 17 | RF-IA-LIMITES-005 | Como a confirmação acontece | [spec](../confirmacoes-e-limites/RF-IA-LIMITES-005/web-app.md) | implementada | pronta | Claude, thread Implementar o módulo do assistente |
+| 18 | RF-IA-LIMITES-010 | Permissões atuais a cada pedido | [spec](../confirmacoes-e-limites/RF-IA-LIMITES-010/web-app.md) | implementada | pronta | Claude, thread Implementar o módulo do assistente |
+| 19 | RF-IA-LIMITES-011 | Pedidos em lote | [spec](../confirmacoes-e-limites/RF-IA-LIMITES-011/web-app.md) | implementada | pronta | Claude, thread Implementar o módulo do assistente |
+| 20 | RF-IA-LIMITES-013 | Tela "Ações do assistente" | [spec](../confirmacoes-e-limites/RF-IA-LIMITES-013/web-app.md) | implementada | pronta | Claude, thread Implementar o módulo do assistente |
 | 21 | RF-IA-LIMITES-014 | Limites em temas de saúde | [spec](../confirmacoes-e-limites/RF-IA-LIMITES-014/web-app.md) | a fazer | pronta |  |
 | 22 | RF-IA-LIMITES-015 | Limite de tentativas por pedido | [spec](../confirmacoes-e-limites/RF-IA-LIMITES-015/web-app.md) | a fazer | pronta |  |
-| 23 | RF-IA-CONVERSA-001 | Acesso ao assistente | [spec](../conversacao/RF-IA-CONVERSA-001/web-app.md) | a fazer | pronta |  |
+| 23 | RF-IA-CONVERSA-001 | Acesso ao assistente | [spec](../conversacao/RF-IA-CONVERSA-001/web-app.md) | implementada | pronta | Claude, thread Implementar o módulo do assistente |
 | 24 | RF-IA-CONVERSA-004 | Referência a membros por nome e desambiguação | [spec](../conversacao/RF-IA-CONVERSA-004/web-app.md) | a fazer | pronta |  |
 | 25 | RF-IA-CONVERSA-005 | Resultado da ação com cartão e atalho | [spec](../conversacao/RF-IA-CONVERSA-005/web-app.md) | a fazer | pronta |  |
-| 26 | RF-IA-CONVERSA-006 | Sugestões iniciais conforme permissões | [spec](../conversacao/RF-IA-CONVERSA-006/web-app.md) | a fazer | pronta |  |
-| 27 | RF-IA-CONVERSA-008 | Falha ao executar | [spec](../conversacao/RF-IA-CONVERSA-008/web-app.md) | a fazer | pronta |  |
-| 28 | RF-IA-CONVERSA-009 | Histórico de conversas | [spec](../conversacao/RF-IA-CONVERSA-009/web-app.md) | a fazer | pronta |  |
+| 26 | RF-IA-CONVERSA-006 | Sugestões iniciais conforme permissões | [spec](../conversacao/RF-IA-CONVERSA-006/web-app.md) | implementada | pronta | Claude, thread Implementar o módulo do assistente |
+| 27 | RF-IA-CONVERSA-008 | Falha ao executar | [spec](../conversacao/RF-IA-CONVERSA-008/web-app.md) | implementada | pronta | Claude, thread Implementar o módulo do assistente |
+| 28 | RF-IA-CONVERSA-009 | Histórico de conversas | [spec](../conversacao/RF-IA-CONVERSA-009/web-app.md) | implementada | pronta | Claude, thread Implementar o módulo do assistente |
 | 29 | RF-IA-CONVERSA-010 | Ações que dependem do dispositivo | [spec](../conversacao/RF-IA-CONVERSA-010/web-app.md) | a fazer | pronta |  |
-| 30 | RF-IA-CONVERSA-011 | Resposta em tempo real, com opção de parar | [spec](../conversacao/RF-IA-CONVERSA-011/web-app.md) | a fazer | pronta |  |
-| 31 | RF-IA-CONVERSA-012 | Limite de uso atingido e assistente indisponível | [spec](../conversacao/RF-IA-CONVERSA-012/web-app.md) | a fazer | pronta |  |
-| 32 | RF-IA-CONVERSA-013 | Sem conexão | [spec](../conversacao/RF-IA-CONVERSA-013/web-app.md) | a fazer | pronta |  |
+| 30 | RF-IA-CONVERSA-011 | Resposta em tempo real, com opção de parar | [spec](../conversacao/RF-IA-CONVERSA-011/web-app.md) | implementada | pronta | Claude, thread Implementar o módulo do assistente |
+| 31 | RF-IA-CONVERSA-012 | Limite de uso atingido e assistente indisponível | [spec](../conversacao/RF-IA-CONVERSA-012/web-app.md) | implementada | pronta | Claude, thread Implementar o módulo do assistente |
+| 32 | RF-IA-CONVERSA-013 | Sem conexão | [spec](../conversacao/RF-IA-CONVERSA-013/web-app.md) | implementada | pronta | Claude, thread Implementar o módulo do assistente |
 | 33 | RF-IA-CONVERSA-014 | Foto na conversa | [spec](../conversacao/RF-IA-CONVERSA-014/web-app.md) | a fazer | pronta |  |
 | 34 | RF-IA-CONVERSA-015 | Ditado por voz | [spec](../conversacao/RF-IA-CONVERSA-015/web-app.md) | a fazer | pronta |  |
 | 35 | RF-IA-CONVERSA-016 | Cartões de visualização | [spec](../conversacao/RF-IA-CONVERSA-016/web-app.md) | a fazer | pronta |  |
 | 36 | RF-IA-CONVERSA-017 | Avaliar a resposta | [spec](../conversacao/RF-IA-CONVERSA-017/web-app.md) | a fazer | pronta |  |
-| 37 | RF-IA-CONVERSA-018 | Assistente pausado pela equipe | [spec](../conversacao/RF-IA-CONVERSA-018/web-app.md) | a fazer | pronta |  |
+| 37 | RF-IA-CONVERSA-018 | Assistente pausado pela equipe | [spec](../conversacao/RF-IA-CONVERSA-018/web-app.md) | implementada | pronta | Claude, thread Implementar o módulo do assistente |
 | 38 | RF-IA-PLANOS-001 | Sugerir e montar um plano de treino | [spec](../planos-de-treino/RF-IA-PLANOS-001/web-app.md) | a fazer | pronta |  |
 | 39 | RF-IA-RECEITA-001 | Criar uma receita a partir de foto ou de texto | [spec](../receita-por-foto-ou-texto/RF-IA-RECEITA-001/web-app.md) | a fazer | pronta |  |
 | 40 | RF-IA-REGISTRO-001 | Registrar uma refeição a partir de uma descrição livre | [spec](../registro-alimentar/RF-IA-REGISTRO-001/web-app.md) | a fazer | pronta |  |

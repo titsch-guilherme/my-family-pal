@@ -150,6 +150,7 @@ Variante no código: parâmetro `variant`/`size` do composable (enum na ficha do
 | `assistente-inicio` | Assistente `inicio` | compact | — |
 | `assistente-inicio-membro` | Assistente `inicio-membro` | compact | — |
 | `assistente-inicio-dependente` | Assistente `inicio-dependente` | compact | — |
+| `assistente-pensando` | Assistente `pensando` | compact | — |
 
 **Decisões do responsável que valem aqui** ([registro de decisões](../../../../08-governanca/atas-e-decisoes/decisoes-de-implementacao.md); leia a linha inteira antes de implementar):
 

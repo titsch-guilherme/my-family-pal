@@ -59,7 +59,7 @@
     "TEXTO:assessment.stepProtocol": "0c7f6a856d61db5a",
     "TEXTO:assessment.title": "bd1fc77a7eba2be0",
     "TEXTO:assessment.viewMeasures": "6b97b078288b6cc5",
-    "TEXTO:common.back": "dd8e123c1abbe8e1",
+    "TEXTO:common.back": "732229cf95500718",
     "TEXTO:common.cancel": "7caab2e9843c91ec",
     "TEXTO:common.close": "cbaa13b245368cbc",
     "TEXTO:common.continue": "4c3f308aa9c7ce6b",
@@ -543,7 +543,7 @@
     "TEXTO:workouts.dayN": "90ce253f402373b7",
     "TEXTO:workouts.dayTab": "b746d2351b0d81ce",
     "TEXTO:workouts.dayWithName": "c85e115f871cf83a",
-    "TEXTO:workouts.deleteTitle": "f3dc5fa23ea25373",
+    "TEXTO:workouts.deleteTitle": "cac76c03af1e7998",
     "TEXTO:workouts.deleteWorkout": "854966ce10b57b97",
     "TEXTO:workouts.deleteWorkoutBody": "12350eac3f888214",
     "TEXTO:workouts.discardAndStart": "beb30b4e43305b27",
@@ -2181,6 +2181,24 @@
       "sha": "14578863a",
       "de": "25680a7f520001d9",
       "para": "64188c25d7bb935a"
+    },
+    {
+      "item": "TEXTO:common.back",
+      "classe": "mecanica",
+      "ref": "DIV-502",
+      "em": "2026-12-24T01:15:09",
+      "sha": "341a64c8a",
+      "de": "dd8e123c1abbe8e1",
+      "para": "732229cf95500718"
+    },
+    {
+      "item": "TEXTO:workouts.deleteTitle",
+      "classe": "mecanica",
+      "ref": "DIV-502",
+      "em": "2026-12-24T01:15:10",
+      "sha": "341a64c8a",
+      "de": "f3dc5fa23ea25373",
+      "para": "cac76c03af1e7998"
     }
   ]
 }
