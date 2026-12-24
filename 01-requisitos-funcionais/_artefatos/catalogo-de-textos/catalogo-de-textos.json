@@ -1319,7 +1319,10 @@
         "module"
       ],
       "destinos": [
-        "web:shell"
+        "web:shell",
+        "web:foods",
+        "web:menu",
+        "web:recipes"
       ],
       "nota": "module é o nome do módulo (nav.*)."
     },
