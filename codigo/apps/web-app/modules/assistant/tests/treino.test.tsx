@@ -245,14 +245,12 @@ describe('doubts and other exercises', () => {
     expect(gateway.requests[0]).toMatchObject({ text: 'Como fazer: Puxada na polia', sessionContext: { exerciseId: 'puxada' } });
   });
 
-  it('offers to skip the exercise or to finish when the person is in pain', async () => {
-    const { gateway, workouts } = await train();
+  it('tells to stop when the person is in pain, with the panel at hand', async () => {
+    const { gateway } = await train();
     await send('senti uma dor forte no ombro');
     await gateway.say(STARTED, { type: 'part.added', messageId: 'a1', partIndex: 0, part: { type: 'notice', kind: 'safety', messageKey: 'assistant.workout.pain' } }, DONE, 'end');
     expect(screen.getByText(/^Pare o exercício\./)).toBeTruthy();
-    expect(button('Concluir treino')).toBeTruthy();
-    await touch('Pular exercício');
-    expect(workouts.session?.exercises[1]?.skipped).toBe(true);
+    expect(button('Pular').disabled).toBe(false);
   });
 
   it('[RF-IA-TREINO-006] C02 Ir para outro exercício', async () => {

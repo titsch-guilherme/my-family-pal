@@ -1,7 +1,7 @@
 // Assistente (approved prototype assistente-ia/Assistente): start and conversation. RF-IA-CONVERSA-001, -006, -008, -009, -011
 // to -013 and -018.
 
-import { Banner, BannerIcon, Button, Chip, Composer, EmptyState, IconButton, iconButtonClass, Screen, TopBar, useKeyboardOpen, useOnlineStatus, useSnackbar } from '@mfp/ui';
+import { Banner, BannerIcon, Chip, Composer, EmptyState, IconButton, iconButtonClass, Screen, TopBar, useKeyboardOpen, useOnlineStatus } from '@mfp/ui';
 import { useOptionalSession } from '@mfp/web-auth/react';
 import { routes } from '@mfp/web-navigation';
 import { newIdempotencyKey } from '@mfp/web-networking';
@@ -62,7 +62,6 @@ export function AssistantPage() {
   const { talk, conversation } = useTalk(online);
   const { coach, state: workout } = useCoach(conversation, online);
   const typing = useKeyboardOpen();
-  const snackbar = useSnackbar();
   const session = useOptionalSession();
   const [text, setText] = useState(draft);
   /** "Ajustar" was touched: the field asks what to change. */
@@ -102,9 +101,6 @@ export function AssistantPage() {
   useEffect(() => {
     if (refusal) void refetch();
   }, [refusal, refetch]);
-
-  // Pain during the workout: the ways out are one touch away (RN-IA-TREINO-010).
-  const inPain = workout.open && last?.role === 'assistant' && last.parts.some((part) => part.type === 'notice' && part.messageKey === 'assistant.workout.pain');
 
   // A request just sent goes into view. The answer is followed only by who is reading its end, so the text never jumps.
   const messages = conversation.messages.length;
@@ -241,16 +237,6 @@ export function AssistantPage() {
           onUndo={busy || !online ? undefined : (actionId) => void talk.undo(actionId)}
         />
       )}
-      {inPain && !busy && online ? (
-        <div className="mfp-chat-actions">
-          <Button variant="outline" size="sm" onClick={() => void coach.skip().then((done) => (done ? undefined : snackbar({ text: t.assistant.error.failed, tone: 'error' })))}>
-            {t.assistant.workout.skipExercise}
-          </Button>
-          <Button variant="outline" size="sm" disabled={disabled} onClick={() => ask(t.assistant.workout.finish)}>
-            {t.assistant.workout.finish}
-          </Button>
-        </div>
-      ) : null}
       <div ref={end} hidden />
     </Screen>
   );

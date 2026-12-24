@@ -14,6 +14,7 @@ import { ProposalView } from './ProposalView.tsx';
 import { t } from './texts.ts';
 import { useLoadUnit } from './use-coach.ts';
 
+const MICROPHONE = 'M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5 11a7 7 0 0 0 14 0M12 18v3';
 const DOMAIN_ICON: Readonly<Record<ResultCardPart['domain'], string>> = {
   health: 'M3 12h4l2-6 4 12 2-6h6',
   nutrition: 'M7 3v8M4 3v5a3 3 0 0 0 3 3 3 3 0 0 0 3-3V3M7 11v10M17 21V3c-2.5 1.5-3.5 4-3.5 7.5 0 1.7 1.5 2.5 3.5 2.5',
@@ -177,9 +178,15 @@ function Notice({ part, onRetry }: { readonly part: NoticePart; readonly onRetry
 
 function UserMessage({ message, onRetry }: { readonly message: Message; readonly onRetry: (() => void) | undefined }) {
   const notSent = message.state === 'not_sent';
+  const dictated = message.dictated ? (
+    <>
+      <Glyph d={MICROPHONE} />
+      {t.assistant.voice.dictated}
+    </>
+  ) : undefined;
   return (
     <>
-      <ChatBubble from="user" authorLabel={t.assistant.said.you} meta={notSent ? t.assistant.notSent : undefined}>
+      <ChatBubble from="user" authorLabel={t.assistant.said.you} meta={notSent ? t.assistant.notSent : dictated}>
         {/* What the person wrote is shown as written: no Markdown. */}
         <p className="mfp-chat-bubble__text">{textOf(message)}</p>
       </ChatBubble>

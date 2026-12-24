@@ -64,7 +64,7 @@ export function createHttpAssistantGateway(http: StreamingHttpClient): Assistant
 
     async conversation(conversationId, options) {
       const { data } = await http
-        .request<{ readonly conversationId: string; readonly messages: readonly Message[] }>({
+        .request<{ readonly conversationId: string; readonly messages: ReadonlyArray<Message & { readonly inputMode?: 'text' | 'voice' }> }>({
           method: 'GET',
           path: `${PATH}/queries/GetConversation`,
           query: { conversationId },
@@ -75,7 +75,14 @@ export function createHttpAssistantGateway(http: StreamingHttpClient): Assistant
         });
       return {
         conversationId: data.conversationId,
-        messages: data.messages.map(({ messageId, role, state, parts, rating }) => ({ messageId, role, state, parts: parts.map(partOf), ...(rating ? { rating } : {}) })),
+        messages: data.messages.map(({ messageId, role, state, parts, rating, inputMode }) => ({
+          messageId,
+          role,
+          state,
+          parts: parts.map(partOf),
+          ...(rating ? { rating } : {}),
+          ...(inputMode === 'voice' ? { dictated: true } : {}),
+        })),
       } satisfies Conversation;
     },
 

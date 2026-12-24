@@ -133,6 +133,8 @@ export interface Message {
   readonly choice?: Choice;
   /** The request this notice refused. The service keeps neither of them, so sending again replaces both. */
   readonly refuses?: string;
+  /** The request was dictated on the phone. */
+  readonly dictated?: boolean;
   /** Only on this screen: the service has no such message. */
   readonly local?: boolean;
 }

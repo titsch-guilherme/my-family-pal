@@ -4,10 +4,11 @@
 import type { ConfirmationPart, Conversation, MessagePart } from '../../domain/conversation.ts';
 
 const text = (value: string): MessagePart => ({ type: 'text', text: value });
+const DICTATED = ['treino-serie-voz', 'treino-serie-desfeita', 'treino-desatualizado', 'treino-ultima'];
 const talk = (id: string, ...turns: ReadonlyArray<readonly [request: string, ...answer: MessagePart[]]>): Conversation => ({
   conversationId: `conv-${id}`,
   messages: turns.flatMap(([request, ...parts], index) => [
-    { messageId: `${id}-${index}-1`, role: 'user', state: 'complete', parts: [text(request)] } as const,
+    { messageId: `${id}-${index}-1`, role: 'user', state: 'complete', parts: [text(request)], ...(DICTATED.includes(id) ? { dictated: true } : {}) } as const,
     { messageId: `${id}-${index}-2`, role: 'assistant', state: 'complete', parts } as const,
   ]),
 });

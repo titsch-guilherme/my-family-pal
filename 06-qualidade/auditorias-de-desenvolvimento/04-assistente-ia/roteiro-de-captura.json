@@ -344,7 +344,17 @@
      "expanded",
      "large"
     ],
-    "passos": [{"esperar": "Convite cancelado."}, {"topo": true}, {"pausa": 200}]
+    "passos": [
+     {
+      "esperar": "Convite cancelado."
+     },
+     {
+      "topo": true
+     },
+     {
+      "pausa": 200
+     }
+    ]
    },
    "como_chegar": "Aba Assistente, com a conversa gravada `confirmada` dos dados de exemplo (04-assistente-ia.json): Confirmada, com resultado"
   },
@@ -2142,7 +2152,17 @@
      "expanded",
      "large"
     ],
-    "passos": [{"clicar": "Não ajudou"}, {"clicar": "Não entendeu o pedido"}, {"desfocar": true}]
+    "passos": [
+     {
+      "clicar": "Não ajudou"
+     },
+     {
+      "clicar": "Não entendeu o pedido"
+     },
+     {
+      "desfocar": true
+     }
+    ]
    },
    "como_chegar": "Aba Assistente, com a conversa gravada `nao-ajudou` dos dados de exemplo (04-assistente-ia.json): Não ajudou: motivo e envio da conversa"
   },

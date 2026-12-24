@@ -50,8 +50,8 @@ describe('HTTP gateway of the assistant', () => {
   });
 
   it('reads a conversation and stops an answer', async () => {
-    const { requests, gateway } = http({ data: { conversationId: 'c1', title: 'x', messages: [{ messageId: 'm', role: 'user', state: 'complete', createdAt: 'x', parts: [{ type: 'attachment' }] }] } });
-    expect(await gateway.conversation('c1')).toEqual({ conversationId: 'c1', messages: [{ messageId: 'm', role: 'user', state: 'complete', parts: [{ type: 'unknown' }] }] });
+    const { requests, gateway } = http({ data: { conversationId: 'c1', title: 'x', messages: [{ messageId: 'm', role: 'user', state: 'complete', inputMode: 'voice', createdAt: 'x', parts: [{ type: 'attachment' }] }] } });
+    expect(await gateway.conversation('c1')).toEqual({ conversationId: 'c1', messages: [{ messageId: 'm', role: 'user', state: 'complete', parts: [{ type: 'unknown' }], dictated: true }] });
     await gateway.stop('c1', 'a1');
     expect(requests).toMatchObject([
       { method: 'GET', path: '/agent/v1/queries/GetConversation', query: { conversationId: 'c1' } },

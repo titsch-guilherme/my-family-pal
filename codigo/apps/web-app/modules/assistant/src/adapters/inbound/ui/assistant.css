@@ -1,5 +1,7 @@
 /* Assistente (approved prototype assistente-ia/Assistente). */
 .ast-greeting { margin-block: auto; }
+/* The small microphone of "Ditado", beside the text. */
+.mfp-chat-bubble__meta > svg { width: 14px; height: 14px; margin-right: 4px; vertical-align: -2px; }
 .ast-open { align-self: flex-start; text-decoration: none; }
 .ast-choices { display: flex; flex-wrap: wrap; gap: var(--mfp-space-2); align-self: flex-start; max-width: 88%; }
 .ast-actions-end { align-self: flex-end; margin-top: 0; }

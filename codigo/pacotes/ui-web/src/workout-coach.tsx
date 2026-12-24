@@ -102,7 +102,7 @@ export interface WorkoutCoachProps {
   readonly values?: ReadonlyArray<CoachValue | string>;
   /** RestTimer. */
   readonly timer?: ReactNode;
-  /** Why nothing can be logged now. */
+  /** Why nothing can be logged now. It takes the place of `more`, so that the panel does not move when the connection drops. */
   readonly warning?: string | undefined;
   readonly primary?: (CoachAction & { readonly check?: boolean }) | undefined;
   readonly secondary?: CoachAction | undefined;
@@ -157,11 +157,6 @@ export function WorkoutCoach({ variant, label, workout, progress, target, leaveL
         </div>
       ) : null}
       {timer}
-      {warning ? (
-        <p className="mfp-workout-coach__workout" role="status">
-          {warning}
-        </p>
-      ) : null}
       {primary ? (
         <Button
           className="mfp-workout-coach__primary"
@@ -178,7 +173,13 @@ export function WorkoutCoach({ variant, label, workout, progress, target, leaveL
           {secondary.label}
         </Button>
       ) : null}
-      {more ? <div className="mfp-workout-coach__more">{more}</div> : null}
+      {warning ? (
+        <p className="mfp-workout-coach__workout mfp-workout-coach__warning" role="status">
+          {warning}
+        </p>
+      ) : more ? (
+        <div className="mfp-workout-coach__more">{more}</div>
+      ) : null}
     </section>
   );
 }
