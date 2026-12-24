@@ -19,7 +19,6 @@ import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
@@ -46,13 +45,14 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
-import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.paneTitle
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -82,19 +82,21 @@ private val backIcon = mfpStrokeIcon("TourBack", "M15 5l-7 7 7 7", 2f)
 /** Horizontal travel of the finger that turns the page. */
 private val swipe = 56.dp
 
-/** Font scale from which the drawing gives its room to the text (state "letraGrande" of the prototype). */
-private const val LARGE_TEXT = 1.5f
-
 /** The measures of the prototype for the window (`.onb` and its container queries). */
-private class TourLayout(width: Dp, height: Dp, largeText: Boolean) {
+internal class TourLayout(width: Dp, height: Dp) {
     /** Phone in landscape. */
     val short = width >= 560.dp && height <= 480.dp
     val twoPanes = width >= 840.dp || short
-    val artHeight = when {
-        largeText || height <= 640.dp -> 200.dp
-        width >= 600.dp -> 380.dp
-        else -> 340.dp
-    }
+    private val wide = width >= 600.dp
+    val artPadding = if (wide || twoPanes) 24.dp else 16.dp
+    val artGap = if (wide) 28.dp else 20.dp
+
+    /**
+     * Height of the scene over the text (DEC-1376). The text comes first: in [room], the area between the bar and the
+     * foot without its margins, the scene shrinks until the text fits, and only below 96 dp does the area scroll.
+     */
+    fun artHeight(room: Dp, text: Dp): Dp = minOf(if (wide) 380.dp else minOf(room * 0.4f, 240.dp), room - artGap - text).coerceAtLeast(96.dp)
+
     val bar = when {
         short -> PaddingValues(start = 12.dp, top = 4.dp, end = 12.dp)
         twoPanes -> PaddingValues(start = 36.dp, top = 24.dp, end = 24.dp)
@@ -162,9 +164,9 @@ fun ModuleTour(
             }
             .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal)),
     ) {
-        val layout = TourLayout(maxWidth, maxHeight, LocalDensity.current.fontScale >= LARGE_TEXT)
+        val layout = TourLayout(maxWidth, maxHeight)
         val bar = @Composable { TourBar(layout, canBack = index > 0, canSkip = !isLast, onBack, onClose) }
-        val art = @Composable { m: Modifier -> TourArt(if (formed) page.scene else MfpScene.Welcome, still, layout.sceneWidth, m) }
+        val art = @Composable { m: Modifier -> TourArt(if (formed) page.scene else MfpScene.Welcome, still, layout, m) }
         val text = @Composable { key(index) { TourText(page, still, layout.textGap, layout.short) } }
         val foot = @Composable { m: Modifier -> TourFoot(pages, index, layout, if (isLast) onClose else onNext, m) }
         if (layout.twoPanes) {
@@ -181,18 +183,39 @@ fun ModuleTour(
         } else {
             Column(Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally) {
                 bar()
-                Column(
-                    Modifier.weight(1f).widthIn(max = 560.dp).verticalScroll(rememberScrollState()).padding(start = 24.dp, top = 8.dp, end = 24.dp, bottom = 16.dp),
-                    verticalArrangement = Arrangement.spacedBy(28.dp),
-                ) {
-                    art(Modifier.fillMaxWidth().height(layout.artHeight))
-                    text()
+                BoxWithConstraints(Modifier.weight(1f).widthIn(max = 560.dp)) {
+                    val room = maxHeight - mainTop - mainBottom
+                    SceneOverText(
+                        layout,
+                        room,
+                        Modifier.verticalScroll(rememberScrollState()).padding(start = 24.dp, top = mainTop, end = 24.dp, bottom = mainBottom),
+                    ) {
+                        art(Modifier)
+                        text()
+                    }
                 }
                 foot(Modifier.widthIn(max = 560.dp))
             }
         }
     }
 }
+
+private val mainTop = 8.dp
+private val mainBottom = 16.dp
+
+/** The scene over the text, with the height the text leaves for it ([TourLayout.artHeight]). */
+@Composable
+private fun SceneOverText(layout: TourLayout, room: Dp, modifier: Modifier, content: @Composable () -> Unit) =
+    Layout(content, modifier) { (art, words), constraints ->
+        val width = constraints.maxWidth
+        val text = words.measure(Constraints.fixedWidth(width))
+        val gap = layout.artGap.roundToPx()
+        val scene = art.measure(Constraints.fixed(width, layout.artHeight(room, text.height.toDp()).roundToPx()))
+        layout(width, scene.height + gap + text.height) {
+            scene.place(0, 0)
+            text.place(0, scene.height + gap)
+        }
+    }
 
 @Composable
 private fun bottomInset(): Dp = WindowInsets.safeDrawing.asPaddingValues().calculateBottomPadding()
@@ -207,9 +230,9 @@ private fun TourBar(layout: TourLayout, canBack: Boolean, canSkip: Boolean, onBa
 }
 
 @Composable
-private fun TourArt(scene: MfpScene, still: Boolean, maxWidth: Dp, modifier: Modifier) {
-    Box(modifier.background(MfpTheme.colors.bgSubtle, RoundedCornerShape(28.dp)).padding(24.dp), contentAlignment = Alignment.Center) {
-        MfpModuleScene(scene, Modifier.widthIn(max = maxWidth).fillMaxSize(), still)
+private fun TourArt(scene: MfpScene, still: Boolean, layout: TourLayout, modifier: Modifier) {
+    Box(modifier.background(MfpTheme.colors.bgSubtle, RoundedCornerShape(28.dp)).padding(layout.artPadding), contentAlignment = Alignment.Center) {
+        MfpModuleScene(scene, Modifier.widthIn(max = layout.sceneWidth).fillMaxSize(), still)
     }
 }
 
