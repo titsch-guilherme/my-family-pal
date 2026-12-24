@@ -61,6 +61,7 @@
 .mfp-rs-title { margin: 0; font: 600 30px/1.1 var(--mfp-font-display); }
 .mfp-rs-sub { margin: 6px 0 0; font: 400 14px/1.4 var(--mfp-font-sans); color: var(--mfp-text-secondary); }
 .mfp-rs-left { margin: 4px 0 0; font: 700 14px/1.4 var(--mfp-font-sans); color: var(--mfp-warning-fg); }
+.mfp-rs-value { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; }
 .mfp-rs-sets td button { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; width: 100%; min-height: 44px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; text-decoration: underline; text-decoration-color: var(--mfp-border-strong); text-underline-offset: 4px; cursor: pointer; }
 .mfp-rs-change { display: block; }
 .mfp-rs-edit { display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px; align-items: end; padding: 8px 0; }

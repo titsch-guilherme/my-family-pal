@@ -2,7 +2,7 @@
 import { describe, expect, it } from 'vitest';
 import type { Commit } from '../src/ports/write-store.ts';
 import { updateFamilyFood, type FamilyFood } from '../src/domain/food.ts';
-import { RECIPES_PER_TRANSACTION } from '../src/application/recipe-commands.ts';
+import { RECOMPUTED_PER_TRANSACTION } from '../src/application/made-with.ts';
 import { FAMILY, PEOPLE, makeHarness } from './helpers.ts';
 import { ARROZ, CEM_KCAL, recipeOf } from './recipe-helpers.ts';
 
@@ -40,7 +40,7 @@ describe('cr01 ALI-001: a food in many recipes', () => {
   it('editing a food used by more recipes than fit in one transaction recomputes them all, in commits within the limit', async () => {
     const h = await makeHarness();
     const { foodId, measureId } = await creme(h);
-    const total = RECIPES_PER_TRANSACTION + 15;
+    const total = RECOMPUTED_PER_TRANSACTION + 15;
     const ids: string[] = [];
     for (let i = 0; i < total; i += 1) ids.push((await h.ok<{ recipeId: string }>(PEOPLE.guilherme, 'CreateRecipe', recipeWith(foodId, i, measureId))).recipeId);
     const sizes = watchCommits(h);

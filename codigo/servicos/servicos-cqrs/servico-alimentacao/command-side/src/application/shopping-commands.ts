@@ -7,7 +7,7 @@ import type { CommandOutput } from '@mfp/service-kit';
 import { event } from '../domain/events.ts';
 import type { FamilyFood } from '../domain/food.ts';
 import { localDateOf } from '../domain/local-date.ts';
-import { ingredientsPerServing, type MenuMeal, type WeeklyMenu } from '../domain/menu.ts';
+import { snapshotOf, withOpenComposites, type MenuMeal, type WeeklyMenu } from '../domain/menu.ts';
 import type { Recipe } from '../domain/recipe.ts';
 import {
   LIST_ID,
@@ -58,6 +58,10 @@ type Change = 'prepared' | 'added' | 'updated' | 'checked' | 'unchecked' | 'remo
 export const foodLoader = (deps: RecipeDeps) => async (familyId: string, foodId: string) =>
   (await deps.store.get<FamilyFood>(familyId, 'food', foodId))?.data ?? (await deps.baseCatalog.get(foodId));
 
+/** The family's own foods by id, for the composite ones of a dish (`withOpenComposites`). */
+export const familyFoods = async (deps: RecipeDeps, familyId: string): Promise<ReadonlyMap<string, FamilyFood>> =>
+  new Map((await deps.store.list<FamilyFood>(familyId, 'food')).map((r) => [r.id, r.data]));
+
 /** Reads and saves the list, for its own commands and for the menu's, which change it in the same transaction. */
 export function shoppingList(deps: RecipeDeps) {
   const loadFood = foodLoader(deps);
@@ -68,7 +72,8 @@ export function shoppingList(deps: RecipeDeps) {
     const missing = (m: MenuMeal) => !m.recipe.food && !m.recipe.ingredientsPerServing;
     const ids = [...new Set(menu.meals.filter(missing).map((m) => m.recipe.recipeId))];
     if (ids.length === 0) return menu;
-    const recipes = new Map((await Promise.all(ids.map((id) => deps.store.get<Recipe>(menu.familyId, 'recipe', id)))).flatMap((r) => (r ? [[r.id, ingredientsPerServing(r.data)] as const] : [])));
+    const [foods, found] = await Promise.all([familyFoods(deps, menu.familyId), Promise.all(ids.map((id) => deps.store.get<Recipe>(menu.familyId, 'recipe', id)))]);
+    const recipes = new Map(found.flatMap((r) => (r ? [[r.id, snapshotOf(withOpenComposites(r.data, foods)).ingredientsPerServing] as const] : [])));
     return { ...menu, meals: menu.meals.map((m) => (missing(m) ? { ...m, recipe: { ...m.recipe, ingredientsPerServing: recipes.get(m.recipe.recipeId) ?? [] } } : m)) };
   };
 
