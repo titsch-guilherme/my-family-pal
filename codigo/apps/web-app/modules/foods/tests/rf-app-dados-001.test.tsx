@@ -1,8 +1,9 @@
 // @vitest-environment jsdom
 // RF-APP-DADOS-001 (00-compartilhado, RN-APP-DADOS-007) on the foods screens: the first load draws the skeleton of the
 // screen's own content ("Esqueleto por tela"), only when it takes longer than 300 ms.
-import { cleanup, screen, waitFor } from '@testing-library/react';
+import { cleanup, fireEvent, screen, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
+import type { FoodsGateway } from '../src/domain/foods-gateway.ts';
 import { renderFoods } from './harness.tsx';
 
 afterEach(cleanup);
@@ -36,6 +37,20 @@ describe('RF-APP-DADOS-001 Abrir com o que está guardado e atualizar sozinho', 
     await renderFoods('/diary', { gateway: { getFoodDiary: never } });
     await screen.findByRole('status', { name: 'Carregando Diário…' });
     expect(screen.getByRole('button', { name: 'Dia anterior' })).toBeTruthy();
+  });
+
+  it('[RF-APP-DADOS-001] C02 Primeira vez no aparelho: the focus stays on "Dia anterior" while the day loads and after it', async () => {
+    const { calls } = await renderFoods('/diary');
+    await screen.findAllByText('Almoço');
+    const real = calls.getFoodDiary.getMockImplementation() as FoodsGateway['getFoodDiary'];
+    calls.getFoodDiary.mockImplementation((...args: Parameters<FoodsGateway['getFoodDiary']>) => after(400, () => undefined).then(() => real(...args)));
+    const previous = screen.getByRole('button', { name: 'Dia anterior' });
+    previous.focus();
+    fireEvent.click(previous);
+    await screen.findByRole('status', { name: 'Carregando Diário…' });
+    expect(document.activeElement).toBe(previous);
+    await screen.findAllByText('Almoço');
+    expect(document.activeElement).toBe(previous);
   });
 
   it('[RF-APP-DADOS-001] C02 Primeira vez no aparelho: a failed first read leaves the skeleton for the error', async () => {

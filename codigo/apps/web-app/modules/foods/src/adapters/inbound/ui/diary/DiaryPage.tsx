@@ -171,8 +171,9 @@ export function DiaryPage() {
   );
 
   const day = dayTitle(date, today);
+  // The key keeps the same buttons, and the keyboard focus on them, when the day being loaded gives way to its data.
   const dayNav = (
-    <div className="mfp-nutri-day">
+    <div key="day" className="mfp-nutri-day">
       <IconButton label={t.diary.previousDay} onClick={() => go({ date: addDays(date, -1) })}>
         <BackIcon />
       </IconButton>
