@@ -5,6 +5,7 @@ import { OUTPUT as TEXTS_OUTPUT, generate as generateTexts } from '../scripts/ge
 import { OUTPUT, generate } from '../scripts/generate-tools.ts';
 import { createToolCatalog } from '../src/adapters/outbound/tools/contract-tools.ts';
 import { ServiceClient } from '../src/adapters/outbound/tools/service-client.ts';
+import { PHOTO_SENT } from '../src/domain/photo.ts';
 import { SUGGESTION_TEXTS } from '../src/domain/message-request.ts';
 import { NOTICES, refusalNotice } from '../src/domain/notices.ts';
 
@@ -54,6 +55,10 @@ describe('text catalog', () => {
     for (const [id, text] of Object.entries(SUGGESTION_TEXTS)) {
       expect(text).toEqual({ 'pt-BR': texts[`assistant.suggestion.${id}`]?.['pt-BR'], 'en-US': texts[`assistant.suggestion.${id}`]?.['en-US'] });
     }
+  });
+
+  it('a conversation started by a photo alone is named as the mark of the photo', () => {
+    expect(PHOTO_SENT).toEqual({ 'pt-BR': texts['assistant.photoSent']?.['pt-BR'], 'en-US': texts['assistant.photoSent']?.['en-US'] });
   });
 
   it('has every notice and status the agent sends', () => {

@@ -220,7 +220,7 @@ Versões exatas em uso na fundação (2026-12-07; política de atualização em 
 | Node | 26.14.0 no CI; produção `nodejs26.x` (patch gerenciado pela AWS) ou imagem de container com 26.14.0 (ADR-0033 §8) | `codigo/.nvmrc`, IaC |
 | Fastify | 5.12.8 | `package.json` + lockfile |
 | `@fastify/aws-lambda` | 6.4.2 | idem |
-| AWS SDK v3 (`client-dynamodb`, `lib-dynamodb`; `client-bedrock-runtime` só no `api-agente`) | 3.1185.0 | idem |
+| AWS SDK v3 (`client-dynamodb`, `lib-dynamodb`; `client-bedrock-runtime`, `client-s3` e `s3-request-presigner` só no `api-agente`) | 3.1185.0 | idem |
 | esbuild (bundle por função) | 0.28.2 | idem |
 | `aws-jwt-verify` (só `api-agente`: validação do token do Cognito) | 5.2.1 | idem |
 | `ajv` / `ajv-formats` (só `api-agente`: argumentos das ferramentas contra os contratos) | 8.20.0 / 3.0.1 | idem |

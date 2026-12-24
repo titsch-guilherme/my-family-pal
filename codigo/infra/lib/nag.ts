@@ -72,6 +72,7 @@ const AMPLIFY_SITE: Ack[] = [
 
 const byStack: Record<string, Ack[]> = {
   data: [SECRET],
+  'svc-agente-data': [{ id: 'AwsSolutions-S1', reason: 'A photo lives for seconds, and an access log would keep who sent one; the service records each request.' }],
   'svc-lista-de-espera-data': [SECRET],
   'svc-identidade-familia': [...SERVICE_STACK, SECRET],
   'svc-agente': [
@@ -119,6 +120,16 @@ const byConstruct: Record<string, Record<string, Ack[]>> = {
         reason:
           'The pre sign-up trigger cannot name the user pool it belongs to (circular dependency), so its Cognito ' +
           'actions use userpool/* in the account.',
+      },
+    ],
+  },
+  'svc-agente': {
+    Chat: [
+      {
+        id: 'AwsSolutions-IAM5',
+        reason:
+          'Objects under `photos/` of its own bucket: the key has the id of the person and of the photo. The finding names the ' +
+          'environment, so it cannot be told by id; the exact statements are asserted in test/environment-stacks.test.ts.',
       },
     ],
   },

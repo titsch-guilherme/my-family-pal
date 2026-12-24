@@ -15,6 +15,9 @@ const MODEL_ATTEMPTS = 2;
 /** Longest result of a tool handed to the model: a few thousand tokens. */
 const MAX_RESULT_CHARS = 20_000;
 
+/** Rough size of a photo in tokens, for the same calls. */
+const PHOTO_TOKENS = 1_600;
+
 /** Rough size of a token, for the calls that end without the count of the provider. */
 const CHARS_PER_TOKEN = 4;
 
@@ -56,6 +59,12 @@ class TurnEnd extends Error {
     this.outcome = outcome;
   }
 }
+
+const estimatedInput = (request: ModelRequest): number => {
+  const text = JSON.stringify(request, (key, value: unknown) => (key === 'photo' ? undefined : value));
+  const photos = request.messages.filter((message) => message.role === 'user' && message.photo).length;
+  return Math.ceil(text.length / CHARS_PER_TOKEN) + photos * PHOTO_TOKENS;
+};
 
 const failed = (notice: NoticePart): TurnEnd => new TurnEnd({ state: 'failed', notice });
 
@@ -276,7 +285,7 @@ export const runTurn = async (deps: TurnDeps, input: TurnInput): Promise<TurnRes
         if (error instanceof TurnEnd) throw error;
         // Stopping or failing halfway still costs, so it still counts.
         if (signal.aborted || received > 0) {
-          usage.input += Math.ceil(JSON.stringify(request).length / CHARS_PER_TOKEN);
+          usage.input += estimatedInput(request);
           usage.output += Math.ceil(received / CHARS_PER_TOKEN);
         }
         checkSignals();

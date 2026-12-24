@@ -11,6 +11,8 @@ export interface Config {
   readonly store: StoreKind;
   /** Table `mfp-<env>-agente` (injected by the IaC). */
   readonly tableName: string | undefined;
+  /** Bucket of the photos waiting to be read. `undefined`: no photos in this environment. */
+  readonly photoBucket: string | undefined;
   readonly port: number;
   /** Origin of the CQRS services (`https://<api of the environment>`): the only host the agent calls with the token. */
   readonly apiBaseUrl: string;
@@ -97,6 +99,7 @@ export const loadConfig = (vars: Vars): Config => {
     env,
     store,
     tableName: vars.TABLE_NAME,
+    photoBucket: vars.PHOTO_BUCKET || undefined,
     port: Number(vars.PORT ?? 8080),
     apiBaseUrl,
     cognito,

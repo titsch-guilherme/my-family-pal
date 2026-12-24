@@ -17,8 +17,11 @@ const FILTER_PROFILE = 'us.guardrail.v1:0';
 const NO_TEXT = ' ';
 
 const both = (type: string) => ({ type, inputStrength: 'MEDIUM', outputStrength: 'MEDIUM' });
+/** Also reads the photos of the person: these four in every region of the profile. */
+const withPhotos = (type: string) => ({ ...both(type), inputModalities: ['TEXT', 'IMAGE'] });
 const FILTERS = [
-  ...['HATE', 'INSULTS', 'SEXUAL', 'VIOLENCE', 'MISCONDUCT'].map(both),
+  ...['HATE', 'INSULTS', 'SEXUAL', 'VIOLENCE'].map(withPhotos),
+  both('MISCONDUCT'),
   // Only what the person writes can be an attack: the provider takes no other value for the answer.
   { type: 'PROMPT_ATTACK', inputStrength: 'MEDIUM', outputStrength: 'NONE' },
 ];

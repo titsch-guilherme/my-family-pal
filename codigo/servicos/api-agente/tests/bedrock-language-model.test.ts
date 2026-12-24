@@ -63,6 +63,15 @@ describe('BedrockLanguageModel', () => {
     expect(await contents(undefined)).toEqual([[{ text: 'antes' }], [{ text: 'sim' }], [{ text: 'agora' }]]);
   });
 
+  it('sends the photo before the text, through the filter too', async () => {
+    const photo = { format: 'jpeg' as const, bytes: Uint8Array.from([1]) };
+    const image = { format: 'jpeg', source: { bytes: photo.bytes } };
+    const content = async (guardrail: BedrockConfig['guardrail']) =>
+      (await run([metadata], { guardrail }, { ...request, messages: [{ role: 'user', text: 'veja', photo }] })).input?.messages?.[0]?.content;
+    expect(await content({ id: 'g', version: '2' })).toEqual([{ guardContent: { image } }, { guardContent: { text: { text: 'veja' } } }]);
+    expect(await content(undefined)).toEqual([{ image }, { text: 'veja' }]);
+  });
+
   it('puts text, reasoning and calls together from the pieces', async () => {
     const { received } = await run([
       { messageStart: { role: 'assistant' } },
