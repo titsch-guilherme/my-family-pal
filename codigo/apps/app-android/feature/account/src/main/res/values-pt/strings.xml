@@ -24,6 +24,15 @@
     <string name="start_loading">Abrindo sua conta</string>
     <string name="start_error">Não foi possível abrir sua conta</string>
 
+    <string name="blocked_title">Sua conta está bloqueada</string>
+    <string name="blocked_body">Você não pode usar o My Family Pal com esta conta agora. Seus dados continuam guardados.</string>
+    <string name="blocked_help">Para saber o motivo ou pedir o desbloqueio, escreva para o suporte. Você também pode pedir uma cópia dos seus dados ou a exclusão da conta.</string>
+    <string name="blocked_email">support@my-family-pal.com</string>
+    <string name="blocked_write">Escrever para o suporte</string>
+    <string name="blocked_copy">Copiar endereço de e-mail</string>
+    <string name="blocked_copied">Endereço copiado</string>
+    <string name="blocked_back">Voltar para o login</string>
+
     <string name="terms_hello">Olá, %1$s</string>
     <string name="terms_title">Antes de começar</string>
     <string name="terms_lead">Para criar sua conta, leia e aceite os Termos de Uso e a Política de Privacidade.</string>

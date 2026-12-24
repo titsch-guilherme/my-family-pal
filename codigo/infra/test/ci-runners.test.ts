@@ -83,8 +83,8 @@ describe('stack', () => {
     (policy) => policy['Properties'].PolicyDocument.Statement as { Action: string | string[]; Condition?: object }[],
   );
 
-  it('keeps at most two machines and one launch at a time', () => {
-    template.hasResourceProperties('AWS::Lambda::Function', { Environment: { Variables: { MAX_RUNNERS: '2' } } });
+  it('keeps at most six machines and one launch at a time', () => {
+    template.hasResourceProperties('AWS::Lambda::Function', { Environment: { Variables: { MAX_RUNNERS: '6' } } });
     template.hasResourceProperties('AWS::Events::Rule', { ScheduleExpression: 'rate(1 minute)' });
   });
 
