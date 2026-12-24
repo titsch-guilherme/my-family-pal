@@ -71,6 +71,33 @@ export interface ProposalPart {
   readonly expiresAt?: string;
   readonly link?: CardLink;
 }
+export interface ViewStat {
+  readonly labelKey: string;
+  readonly value: string;
+  readonly goal?: string;
+  /** How much of the goal, up to 2. */
+  readonly ratio?: number;
+  readonly tone?: 'energy' | 'protein' | 'carbs' | 'fat' | 'neutral' | 'record';
+}
+/** The data of a query, as it was when it was asked (RF-IA-CONVERSA-016). The model writes nothing on it. */
+export interface ViewCardPart {
+  readonly type: 'view_card';
+  readonly kind: 'day_summary' | 'week_menu' | 'todays_workout' | 'exercise_guide' | 'workout_summary' | 'measure_trend';
+  readonly title: string;
+  readonly subtitle?: string;
+  /** Whose data it is, when not the person's. */
+  readonly target?: { readonly memberId: string; readonly displayName: string };
+  readonly stats?: readonly ViewStat[];
+  readonly rows?: ReadonlyArray<{ readonly title: string; readonly detail?: string; readonly trailing?: string; readonly state?: 'done' | 'pending' | 'skipped' | 'record' }>;
+  readonly steps?: readonly string[];
+  readonly tags?: readonly string[];
+  readonly series?: ReadonlyArray<{ readonly date: string; readonly value: number }>;
+  readonly syncState?: 'synced' | 'not_synced';
+  /** What to say when there is no data. */
+  readonly emptyKey?: string;
+  readonly link?: CardLink;
+  readonly action?: { readonly kind: 'start_workout' | 'open_workout_mode'; readonly labelKey: string; readonly entityId?: string; readonly state: 'available' | 'used' };
+}
 /** Takes the person to the screen of something the assistant never does itself (RF-IA-LIMITES-004). */
 export interface OpenScreenPart {
   readonly type: 'device_action';
@@ -82,7 +109,7 @@ export interface OpenScreenPart {
 export interface UnknownPart {
   readonly type: 'unknown';
 }
-export type MessagePart = TextPart | ToolStatusPart | ResultCardPart | NoticePart | ConfirmationPart | ProposalPart | OpenScreenPart | UnknownPart;
+export type MessagePart = TextPart | ToolStatusPart | ResultCardPart | NoticePart | ConfirmationPart | ProposalPart | OpenScreenPart | ViewCardPart | UnknownPart;
 
 export type MessageState = 'complete' | 'streaming' | 'interrupted' | 'failed' | 'not_sent';
 

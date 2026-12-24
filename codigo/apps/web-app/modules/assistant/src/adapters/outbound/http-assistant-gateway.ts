@@ -7,7 +7,7 @@ import type { AnswerEvent, Conversation, Message, MessagePart, Resolution } from
 const PATH = '/agent/v1';
 /** Most items the contracts give at a time. Both lists cover 90 days, so the pages are few. */
 const PAGE = 50;
-const DRAWN: ReadonlySet<string> = new Set<MessagePart['type']>(['text', 'tool_status', 'result_card', 'notice', 'confirmation', 'proposal']);
+const DRAWN: ReadonlySet<string> = new Set<MessagePart['type']>(['text', 'tool_status', 'result_card', 'notice', 'confirmation', 'proposal', 'view_card']);
 
 const isDrawn = (part: MessagePart): boolean => DRAWN.has(part.type) || (part.type === 'device_action' && part.action === 'open_screen');
 /** How long a change can be confirmed (RF-IA-LIMITES-005) and a proposal saved (RF-IA-PLANOS-001). */

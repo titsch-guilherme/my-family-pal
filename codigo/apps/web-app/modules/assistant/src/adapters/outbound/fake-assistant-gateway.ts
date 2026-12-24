@@ -5,6 +5,7 @@
 import type { AssistantAction, AssistantGateway, AssistantStart, ConversationSummary } from '../../domain/assistant-gateway.ts';
 import type { AnswerEvent, ConfirmationPart, Conversation, Message, MessagePart, MessageState } from '../../domain/conversation.ts';
 import { adjustedPlan, lunch, planOfLia, snackOfLia, snackToCheck, strengthPlan, WHOLE_PLAN } from './prototype-proposals.ts';
+import { day, dayOfLia, emptyDay, week, weight, workoutOfToday } from './prototype-views.ts';
 
 const ADMIN: AssistantStart = {
   availability: 'available',
@@ -137,6 +138,12 @@ export const PROTOTYPE_CONVERSATIONS: Readonly<Record<string, Conversation>> = {
   'refeicao-dependente': exchange('refeicao-dependente', 'a lia comeu meio sanduíche de queijo no lanche', 'complete', text('Confira o lanche da Lia antes de registrar.'), snackOfLia()),
   'refeicao-registrada': afterwards(exchange('refeicao-registrada', LUNCH, 'complete', FOUND, lunch({ state: 'saved', link: { destination: 'nutrition.diary' } })), text('Almoço registrado no seu diário.')),
   'refeicao-falha': exchange('refeicao-falha', LUNCH, 'complete', FOUND, lunch(), notDone('assistant.proposal.logFailed')),
+  'cartao-dia': exchange('cartao-dia', 'como está meu dia?', 'complete', text('Aqui está o seu dia até agora.'), day()),
+  'cartao-dia-vazio': exchange('cartao-dia-vazio', 'como está meu dia?', 'complete', text('Você ainda não registrou nada hoje.'), emptyDay()),
+  'cartao-dia-dependente': exchange('cartao-dia-dependente', 'como está o dia da lia?', 'complete', text('Este é o dia da Lia até agora.'), dayOfLia()),
+  'cartao-cardapio': exchange('cartao-cardapio', 'o que tem no cardápio essa semana?', 'complete', text('Este é o cardápio da semana.'), week()),
+  'cartao-medida': exchange('cartao-medida', 'como está meu peso?', 'complete', text('Seu peso nos últimos 30 dias.'), weight()),
+  'treino-hoje': exchange('treino-hoje', 'qual é meu treino de hoje?', 'complete', text('Hoje é dia de Puxar 1.'), workoutOfToday()),
   confirmacao: exchange('confirmacao', INVITE, 'complete', CAN_CANCEL, cancelInvite('pending')),
   reforcada: exchange('reforcada', REMOVE, 'complete', CHECK, removeMarina('pending', { labelKey: 'assistant.confirm.label.data', value: 'Os dados dela nesta família são apagados' })),
   confirmada: afterwards(exchange('confirmada', INVITE, 'complete', CAN_CANCEL, cancelInvite('confirmed')), text('Convite cancelado.'), {
