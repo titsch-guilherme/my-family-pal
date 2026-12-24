@@ -72,8 +72,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E6 | 2026-12-17 | `b2dbbaf41` | dev: Maestro no emulador Android | passou | Jornadas do módulo no Android, 4 de 4, descritas no PR titsch-guilherme/my-family-pal#267. Gravações só no Mac, por mostrarem dados de teste |
 | E7 | 2026-12-17 | `60138c405` | Local macOS: Vitest, swift test e capturas no simulador (iOS) | passou | PR dos casos do iPhone (branch `claude/project-thread-n2oaao`); iOS: core 86, família 187, conta 30 e 115 capturas; web: família 162, conta 19, web-auth 20, shell 131, ui-web 84 e teclado 16 |
 | E8 | 2026-12-17 | `b47abb508` | dev: Playwright no Chromium | passou | Jornada 03 no web, 1 de 1 (17:13 UTC, com os PRs 256, 276 e 279 em dev). Gravações só no Mac, por mostrarem dados de teste |
-| E9 | 2026-12-23 | `1ee840fdc` | Local macOS: Gradle JVM (Android) | passou | branch `claude/project-thread-qw2pdi`; Android: 2223 testes do módulo, dos quais 357 da família |
-| E10 | 2026-12-23 | `1ee840fdc` | dev: Maestro no emulador Android | passou | branch `claude/project-thread-qw2pdi`; jornadas do módulo no Android, 5 de 5, com a 01 (primeiro acesso) e a 03 (convites). Gravações só no Mac, por mostrarem dados de teste |
+| E9 | 2026-12-23 | `1ee840fdc` | Local macOS: Gradle JVM (Android) | passou | PR titsch-guilherme/my-family-pal#485 (branch `claude/project-thread-qw2pdi`); Android: 2223 testes do módulo, dos quais 357 da família |
+| E10 | 2026-12-23 | `1ee840fdc` | dev: Maestro no emulador Android | passou | PR titsch-guilherme/my-family-pal#485 (branch `claude/project-thread-qw2pdi`); jornadas do módulo no Android, 5 de 5, com a 01 (primeiro acesso) e a 03 (convites). Gravações só no Mac, por mostrarem dados de teste |
 
 ## 3. RNF verificados junto
 

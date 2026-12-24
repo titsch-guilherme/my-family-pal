@@ -26,7 +26,7 @@ Levar aos apps nativos as correções da leitura depois de um comando (ADR-0078)
 
 ## Decisões
 
-Nenhuma nova. A faixa DEC-1180 a 1184 ficou sem uso; livres DIV-1182 a 1184.
+Nenhuma nova. A faixa DEC-1180 a 1184 ficou sem uso; usadas DIV-1180 a 1182, livres DIV-1183 e 1184.
 
 ## Observações para a próxima sessão
 
@@ -37,4 +37,4 @@ Nenhuma nova. A faixa DEC-1180 a 1184 ficou sem uso; livres DIV-1182 a 1184.
 ## Próximos passos
 
 - DIV-1181 com o próximo PR do módulo 03 no Android; a troca pronta está no commit `9a063c8bc`.
-- Jornadas nativas (Maestro) contra dev: sem elas os itens não contam como implementados (DEC-673).
+- Nova tentativa das leituras recusadas com 429 no Android e no iPhone, como a web ganhou no PR 463: PR próprio, logo depois do PR 485.
