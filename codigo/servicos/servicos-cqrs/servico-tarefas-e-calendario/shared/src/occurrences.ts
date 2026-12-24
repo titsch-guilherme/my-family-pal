@@ -262,7 +262,8 @@ export const canCompleteOn = (o: Occurrence, marks: Marks, date: string, today: 
   if (o.series.type === 'routine') return o.date === date;
   if (o.date === null || o.series.recurrence === null || o.chain) return true;
   if (isClosed(o, today)) return date >= o.date && date < (o.closesOn as string);
-  if (o.date <= today) return true;
+  // The current cycle, even when this time was moved ahead: the one before it is over.
+  if (o.date <= today || (o.originalDate as string) <= today) return true;
   if (o.previousKey === null || isHandled(marks.get(o.previousKey))) return cyclesOf(o.series)?.from(addDays(today, 1))?.date === o.originalDate;
   return false;
 };

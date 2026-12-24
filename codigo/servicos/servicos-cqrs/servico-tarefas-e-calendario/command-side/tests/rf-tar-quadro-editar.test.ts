@@ -254,6 +254,90 @@ describe('RF-TAR-QUADRO-007 tasks that do not repeat, or repeat from the complet
   });
 });
 
+describe('RF-TAR-QUADRO-007 a task that was already edited (review of PR 557)', () => {
+  const who = async (t: T, date: string) => {
+    const day = await t.day(date);
+    return day.members.flatMap((m) => day.of(m).map((o) => `${m}: ${o.title}`));
+  };
+
+  it('the rotation goes on from whose turn it is, even if that time was given to someone else', async () => {
+    const t = await setup();
+    const id = await t.chore('guilherme', { title: 'Louça', assignment: { kind: 'rotation', memberIds: ['guilherme', 'jessica', 'theo'] }, date: WED, recurrence: daily });
+    const occurrenceKey = `${id}~${THU}~jessica`;
+    await t.update('guilherme', id, { assignment: members('maya') }, { scope: 'this', occurrenceKey });
+    await t.update('guilherme', id, { title: 'Pratos' }, { occurrenceKey });
+    expect([await who(t, WED), await who(t, THU), await who(t, '2026-12-25'), await who(t, '2026-12-26'), await who(t, '2026-12-27')]).toEqual([
+      ['guilherme: Louça'], ['maya: Pratos'], ['theo: Pratos'], ['guilherme: Pratos'], ['jessica: Pratos'],
+    ]);
+  });
+
+  it('a change before another one stops where that one starts, and nobody has the task twice', async () => {
+    const t = await setup();
+    const id = await t.routine('guilherme', { title: 'A' });
+    await t.update('guilherme', id, { title: 'B' }, { occurrenceKey: `${id}~2026-12-28~guilherme~morning` });
+    const occurrenceKey = `${id}~2026-12-25~guilherme~morning`;
+    expect((await t.update('guilherme', id, { date: '2026-12-28' }, { occurrenceKey })).body.code).toBe('date-outside-cycle');
+    await t.update('guilherme', id, { title: 'C' }, { occurrenceKey });
+    expect([await who(t, THU), await who(t, '2026-12-25'), await who(t, '2026-12-29')]).toEqual([['guilherme: A'], ['guilherme: C'], ['guilherme: B']]);
+  });
+
+  it.each([WED, '2026-12-25'])('a change for all, from %s, does not bring back who has a change of their own later', async (from) => {
+    const t = await setup();
+    const id = await t.routine('guilherme', { title: 'A', memberIds: ['guilherme', 'jessica'] });
+    await t.update('guilherme', id, { title: 'B' }, { occurrenceKey: `${id}~2026-12-28~jessica~morning`, memberScope: 'one' });
+    await t.update('guilherme', id, { title: 'C' }, { occurrenceKey: `${id}~${from}~guilherme~morning` });
+    expect([await who(t, '2026-12-25'), await who(t, '2026-12-29')]).toEqual([['guilherme: C', 'jessica: C'], ['guilherme: C', 'jessica: B']]);
+  });
+
+  it('for one member: the owner of the series, even if that time was given to someone else', async () => {
+    const t = await setup();
+    const id = await t.routine('guilherme', { title: 'A', memberIds: ['guilherme', 'jessica'] });
+    const occurrenceKey = `${id}~${THU}~guilherme~morning`;
+    await t.update('guilherme', id, { assignment: members('theo') }, { scope: 'this', occurrenceKey, memberScope: 'one' });
+    await t.update('guilherme', id, { title: 'B' }, { occurrenceKey, memberScope: 'one' });
+    expect([await who(t, WED), await who(t, THU), await who(t, '2026-12-25')]).toEqual([['guilherme: A', 'jessica: A'], ['jessica: A', 'theo: B'], ['guilherme: B', 'jessica: A']]);
+  });
+
+  it('a time left behind in a series that was cut does not move the cut', async () => {
+    const t = await setup();
+    const id = await t.routine('guilherme', { title: 'A', memberIds: ['guilherme', 'jessica'] });
+    const at = (date: string, member = 'guilherme') => `${id}~${date}~${member}~morning`;
+    for (const member of ['guilherme', 'jessica']) await t.act('guilherme', 'Skip', at('2026-12-27', member));
+    await t.update('guilherme', id, { title: 'B' }, { occurrenceKey: at(THU, 'jessica'), memberScope: 'one' });
+    expect((await t.update('guilherme', id, { title: 'X' }, { occurrenceKey: at('2026-12-27', 'jessica'), memberScope: 'one' })).body.code).toBe('occurrence-handled');
+    await t.update('guilherme', id, { title: 'C' }, { occurrenceKey: at('2026-12-25') });
+    expect((await t.remove('guilherme', id, 'thisAndFollowing', at('2026-12-27'))).body.code).toBe('occurrence-handled');
+    t.goTo('2026-12-28');
+    expect((await t.remove('guilherme', id, 'thisAndFollowing', at(WED))).body.code).toBe('occurrence-closed');
+    for (const date of ['2026-12-25', '2026-12-26', '2026-12-28']) expect(await who(t, date)).toEqual(['guilherme: C', 'jessica: B']);
+  });
+
+  it('from the completion: who left the chain does not come back with a new date', async () => {
+    const t = await setup();
+    const id = await t.chore('guilherme', { title: 'A', assignment: members('guilherme', 'jessica'), date: WED, recurrence: { mode: 'afterCompletion', delay: null } });
+    await t.update('guilherme', id, { title: 'B' }, { occurrenceKey: `${id}~${WED}+0~jessica`, memberScope: 'one' });
+    await t.update('guilherme', id, { date: THU }, { occurrenceKey: `${id}~${WED}+0~guilherme` });
+    expect([await who(t, WED), await who(t, THU)]).toEqual([['jessica: B'], ['guilherme: A']]);
+  });
+
+  it('a task without a date goes back to an owner it had, with a mark of that time', async () => {
+    const t = await setup();
+    const id = await t.chore('guilherme', { title: 'A', assignment: { kind: 'open' } });
+    await t.act('jessica', 'Claim', `${id}~no-date~open`);
+    expect((await t.update('guilherme', id, { assignment: members('guilherme') })).status).toBe(200);
+    expect((await t.update('guilherme', id, { assignment: { kind: 'open' } })).status).toBe(200);
+  });
+
+  it('a pending chore moved ahead can still be done today', async () => {
+    const t = await setup();
+    t.goTo(MON);
+    const id = await t.chore('guilherme', { title: 'A', date: MON, recurrence: weekly('MO') });
+    t.goTo(WED);
+    await t.update('guilherme', id, { date: '2026-12-25' }, { scope: 'this', occurrenceKey: `${id}~${MON}~guilherme` });
+    expect((await t.mark('guilherme', `${id}~${MON}~guilherme`)).status).toBe(200);
+  });
+});
+
 describe('RF-TAR-QUADRO-008 Excluir uma tarefa', () => {
   it('[RF-TAR-QUADRO-008] C01 Excluir a repetição', async () => {
     const t = await setup();

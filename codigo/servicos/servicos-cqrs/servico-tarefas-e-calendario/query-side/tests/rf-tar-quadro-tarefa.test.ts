@@ -84,6 +84,13 @@ describe('RF-TAR-QUADRO-007 abrir a tarefa', () => {
     expect((await t.task('theo', 'S3')).body.assignment).toEqual({ kind: 'members', memberIds: ['theo'] });
   });
 
+  it('a dependent opens one of somebody else that is theirs only this time, and nothing more of it', async () => {
+    const t = await setup(chore('S1', { recurrence: weekly('WE'), exceptions: { [`${WED}~guilherme`]: { memberId: 'theo' } } }));
+    expect((await t.task('theo', 'S1', { occurrenceKey: `S1~${WED}~guilherme` })).body.occurrence?.memberId).toBe('theo');
+    expect((await t.task('theo', 'S1', { occurrenceKey: 'S1~2026-12-30~guilherme' })).body.code).toBe('dependent-own-tasks-only');
+    expect((await t.task('theo', 'S1')).body.code).toBe('dependent-own-tasks-only');
+  });
+
   it('an edit that cut the series brings both to the read table', async () => {
     const t = await setup();
     t.source.put(chore('S1', { version: 2, recurrence: weekly('WE'), date: '2026-12-02', endsBefore: WED }));

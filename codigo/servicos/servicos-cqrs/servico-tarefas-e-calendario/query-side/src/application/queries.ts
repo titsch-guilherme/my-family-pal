@@ -6,6 +6,7 @@ import {
   assertToday,
   boardOf,
   detailsOf,
+  holderOf,
   loadWindow,
   occurrenceOf,
   parseKey,
@@ -106,10 +107,12 @@ export const createQueryHandlers = ({ read, clock }: QueryDeps) => {
       await assertCaughtUp(read, familyId, [minVersion ? `task/${seriesId}:${minVersion}` : '', versions].filter(Boolean).join(','));
       const series = await read.get(familyId, 'TASK', seriesId);
       if (!series || series.deleted) throw new NotFoundError('Esta tarefa não existe mais.', 'task-not-found');
-      if (!maySee(series, member)) throw new ForbiddenError('O dependente só vê as próprias tarefas e as livres.', 'dependent-own-tasks-only');
       const day = (occurrenceKey && parseKey(occurrenceKey)?.date) || today;
       const window = occurrenceKey ? await loadWindow(read, directory, { from: day, to: day, today }, [occurrenceKey]) : undefined;
       const o = occurrenceKey ? occurrenceOf(series, directory, occurrenceKey, window?.marks.get(occurrenceKey)) : undefined;
+      // Theirs only this time, or from before they left the series, is theirs too.
+      const own = o && holderOf(o, window?.marks.get(o.key)) === member.memberId;
+      if (!own && !maySee(series, member)) throw new ForbiddenError('O dependente só vê as próprias tarefas e as livres.', 'dependent-own-tasks-only');
       const { type, date, time, dayParts, recurrence, createdBy, updatedBy, updatedAt, version } = series;
       return {
         seriesId,

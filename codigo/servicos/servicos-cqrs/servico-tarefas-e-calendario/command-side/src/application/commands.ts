@@ -32,7 +32,7 @@ interface Outcome {
 }
 
 type Fam = { readonly familyId: string };
-type OnSeries = Fam & { readonly seriesId: string; readonly occurrenceKey?: string; readonly today: string };
+type OnSeries = Fam & { readonly seriesId: string; readonly occurrenceKey?: string; readonly today: string; readonly changes?: changes.TaskChanges };
 type OnOccurrence = Fam & { readonly occurrenceKey: string; readonly today: string };
 
 /**
@@ -118,7 +118,10 @@ export const createCommandHandlers = (deps: CommandDeps) => {
       familyId,
       async (directory) => {
         const [series, ahead] = await Promise.all([repo.get(familyId, 'TASK', seriesId), repo.marksBetween(familyId, date < today ? date : today, LAST_DAY)]);
-        const keys = series ? occurrencesOf(series, directory, today, today, today).map((o) => o.key) : [];
+        const { assignment, date: newDate, recurrence } = body.changes ?? {};
+        // As it is and as it will be: a task that goes back to an owner or a date it had finds the marks of that time.
+        const after = series && { ...series, ...(assignment ? { assignment } : {}), ...(newDate !== undefined ? { date: newDate } : {}), ...(recurrence !== undefined ? { recurrence } : {}) };
+        const keys = [series, after].flatMap((s) => (s ? occurrencesOf(s, directory, today, today, today).map((o) => o.key) : []));
         const byKey = await repo.marks(familyId, [...new Set([...keys, ...(occurrenceKey ? [occurrenceKey] : [])])]);
         const own = [...ahead, ...byKey].filter((m) => m.seriesId === seriesId);
         const read: Window = { directory, from: today, to: today, today, tasks: new Map(series ? [[seriesId, series]] : []), marks: new Map(own.map((m) => [m.id, m])) };

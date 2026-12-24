@@ -12,6 +12,7 @@ import {
   occurrenceKey,
   occurrenceOf,
   occurrencesOf,
+  parseKey,
   shiftTime,
   slotOf,
   timeOf,
@@ -213,7 +214,15 @@ interface Split {
 const activeOf = (series: TaskSeries, window: Window, date: string | null): string[] =>
   series.assignment.kind === 'open'
     ? []
-    : series.assignment.memberIds.filter((id) => window.directory.members.some((m) => m.memberId === id && m.status === 'active') && !(date !== null && date >= (series.memberEnds[id] ?? '9999')));
+    : series.assignment.memberIds.filter(
+        (id) =>
+          window.directory.members.some((m) => m.memberId === id && m.status === 'active') &&
+          !(date !== null && date >= (series.memberEnds[id] ?? '9999')) &&
+          // Whoever left a chain by an edit "for one member only" has no link in it any more.
+          !(series.chain && series.assignment.kind === 'members' && !series.chain[id]),
+      );
+
+const endsOf = (series: TaskSeries, memberIds: ReadonlyArray<string>, date: string): TaskSeries['memberEnds'] => ({ ...series.memberEnds, ...Object.fromEntries(memberIds.map((id) => [id, date])) });
 
 /** Separates a chore that does not repeat: what was done stays, the rest changes. */
 const splitSingle = (series: TaskSeries, window: Window, only: string | null): Split => {
@@ -227,7 +236,7 @@ const splitSingle = (series: TaskSeries, window: Window, only: string | null): S
     from: series.date,
     only,
     cut: rest.length > 0,
-    old: { exceptions: { ...series.exceptions, ...gone }, finished: rest.every((o) => handled(window, o)) },
+    old: { exceptions: { ...series.exceptions, ...gone }, finished: rest.every((o) => handled(window, o)), memberEnds: endsOf(series, members, window.today) },
     assignment: series.assignment.kind === 'members' ? { kind: 'members', memberIds: members } : series.assignment,
     links: null,
     exceptions: {},
@@ -238,6 +247,7 @@ const splitSingle = (series: TaskSeries, window: Window, only: string | null): S
 const splitChain = (series: TaskSeries, window: Window, only: string | null): Split => {
   const chain = Object.entries(series.chain ?? {});
   const moving = chain.filter(([slot]) => only === null || slot === only);
+  if (moving.length === 0) throw new ConflictError('Esta vez já foi feita ou pulada.', 'occurrence-handled');
   const left = Object.fromEntries(chain.filter((entry) => !moving.includes(entry)));
   const { assignment } = series;
   const turn = moving[0]?.[1].n ?? 0;
@@ -247,7 +257,7 @@ const splitChain = (series: TaskSeries, window: Window, only: string | null): Sp
     from: moving.map(([, link]) => link.date).sort()[0] ?? series.date,
     only,
     cut: only !== null || moving.some(([, link]) => link.n > 0),
-    old: { chain: left, finished: Object.keys(left).length === 0 },
+    old: { chain: left, finished: Object.keys(left).length === 0, ...(only === null ? {} : { memberEnds: endsOf(series, [only], window.today) }) },
     assignment:
       assignment.kind === 'open'
         ? assignment
@@ -265,6 +275,11 @@ const splitDates = (series: TaskSeries, window: Window, target: Occurrence, only
   const cycles = new Cycles(series.recurrence as ConstructorParameters<typeof Cycles>[0], series.date as string, series.endsBefore);
   const { today } = window;
   const from = !hasEnded(target, today) ? (target.originalDate as string) : ((series.type === 'chore' ? cycles.upTo(today)?.date : undefined) ?? today);
+  // An earlier edit already ended the series there: cutting again would bring back the days another series now has.
+  if (from >= (series.endsBefore ?? '9999') || (only !== null && !activeOf(series, window, from).includes(only))) {
+    if (hasEnded(target, today)) throw new DomainError('occurrence-closed', 'Esta vez já passou.', 422);
+    throw new ConflictError('Esta vez já foi feita ou pulada.', 'occurrence-handled');
+  }
   // Done or skipped ahead of the cut: they stay with the old series, and the new one does not ask for them again.
   const ahead = handledOf(series, window).filter((o) => (o.originalDate as string) >= from && (only === null || o.memberId === only));
   const added = Object.fromEntries(ahead.map((o) => [slotOf(o.key), { ...o.change, added: true as const }]));
@@ -272,20 +287,22 @@ const splitDates = (series: TaskSeries, window: Window, target: Occurrence, only
   const behind = Object.fromEntries(Object.entries(series.exceptions).filter(([slot]) => !later.some(([key]) => key === slot)));
   const active = activeOf(series, window, from);
   const first = cycles.from(from);
-  const turn = first && series.assignment.kind === 'rotation' ? occurrencesOf(series, window.directory, first.date, first.date, today).find((o) => o.originalDate === first.date)?.key.split('~')[1] : undefined;
-  const start = turn ? active.indexOf(turn) : 0;
   const { assignment } = series;
+  const order = assignment.kind === 'open' ? [] : assignment.memberIds;
+  // Whose turn it is by the order alone: a change to that time only does not move the rotation (RN-TAR-CHORE-015).
+  const planned = first && assignment.kind === 'rotation' ? occurrencesOf({ ...series, exceptions: {} }, window.directory, first.date, first.date, today).find((o) => o.originalDate === first.date) : undefined;
+  const start = Math.max(0, order.indexOf(planned?.memberId ?? ''));
   return {
     from,
     only,
     cut: only !== null || (first?.index ?? 1) > 0 || handledOf(series, window).length > 0,
-    old: { exceptions: { ...behind, ...added }, ...(only === null ? { endsBefore: from } : { memberEnds: { ...series.memberEnds, [only]: from } }) },
+    old: { exceptions: { ...behind, ...added }, ...(only === null ? { endsBefore: from } : { memberEnds: endsOf(series, [only], from) }) },
     assignment:
       assignment.kind === 'open'
         ? assignment
         : assignment.kind === 'members'
           ? { kind: 'members', memberIds: only === null ? active : [only] }
-          : { kind: 'rotation', memberIds: [...active.slice(start), ...active.slice(0, start)] },
+          : { kind: 'rotation', memberIds: [...order.slice(start), ...order.slice(0, start)].filter((id) => active.includes(id)) },
     links: null,
     exceptions: { ...Object.fromEntries(later), ...Object.fromEntries(Object.keys(added).map((slot) => [slot, { deleted: true as const }])) },
   };
@@ -322,8 +339,20 @@ const next = (series: TaskSeries, split: Split, changes: TaskChanges, today: str
     dayParts: changes.dayParts ? DAY_PARTS.filter((part) => changes.dayParts?.includes(part)) : series.dayParts,
     recurrence: rule,
     reminder: time ? (changes.reminder ?? (series.time ? series.reminder : true)) : false,
+    ...limitsOf(series, changes, rule, assignment, date),
     chain: rule?.mode === 'afterCompletion' ? (keepsLinks ? split.links : firstLinks({ assignment }, date as string)) : null,
   };
+};
+
+/** Where an earlier edit already cut the series, for everybody or for one member: another series goes on from there. */
+const limitsOf = (series: TaskSeries, changes: TaskChanges, rule: Recurrence | null, assignment: Assignment, date: string | null): Pick<TaskSeries, 'endsBefore' | 'memberEnds'> => {
+  if (rule?.mode !== 'scheduled') return { endsBefore: null, memberEnds: {} };
+  const { endsBefore } = series;
+  if (endsBefore !== null && date !== null && date >= endsBefore) {
+    throw new DomainError('date-outside-cycle', 'A nova data precisa ser antes da próxima mudança desta tarefa.', 422, [{ pointer: '/changes/date', detail: 'after the series was cut' }]);
+  }
+  const kept = changes.assignment === undefined && assignment.kind === 'members' ? assignment.memberIds : [];
+  return { endsBefore, memberEnds: Object.fromEntries(Object.entries(series.memberEnds).filter(([id]) => kept.includes(id))) };
 };
 
 const withoutZone = (rule: Extract<Recurrence, { mode: 'scheduled' }>): Recurrence => {
@@ -350,18 +379,20 @@ const checkStart = (series: TaskSeries, from: string, date: string, today: strin
 
 const changeFollowing = (work: Work, window: Window, series: TaskSeries, target: Occurrence | undefined, input: UpdateInput): string | null => {
   const { changes } = input;
-  const several = series.assignment.kind === 'members' && activeOf(series, window, target?.originalDate ?? null).length > 1;
-  const only = input.memberScope === 'one' && several ? (target?.memberId ?? null) : null;
+  // The member of the series, even if that time was given to someone else.
+  const owner = (target && parseKey(target.key)?.memberId) ?? null;
+  const active = activeOf(series, window, target?.originalDate ?? null);
+  const only = input.memberScope === 'one' && series.assignment.kind === 'members' && !(active.length === 1 && active[0] === owner) ? owner : null;
   const split = splitOf(series, window, target, only);
   if (split.cut && changes.date && target && !target.chain) checkStart(series, split.from as string, changes.date, window.today);
   const fields = { ...next(series, split, changes, window.today), exceptions: carried(split.exceptions, changes) };
   if (!split.cut) {
-    settle(work, window, store(work, window, series, { ...fields, memberEnds: {} }));
+    settle(work, window, store(work, window, series, fields));
     return null;
   }
   store(work, window, series, split.old);
   const id = work.ctx.newId();
-  store(work, window, { ...series, id, version: 0, endsBefore: null, memberEnds: {}, finished: false, createdAt: work.now }, fields);
+  store(work, window, { ...series, id, version: 0, finished: false, createdAt: work.now }, fields);
   // Who had taken an open one keeps it, if it is still on the same date.
   for (const mark of window.marks.values()) {
     if (mark.seriesId !== series.id || !mark.claimedBy || mark.completion || mark.skip) continue;
