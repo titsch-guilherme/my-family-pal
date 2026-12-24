@@ -70,6 +70,7 @@ export const resolvePendingActionHandler = ({ members, conversations, commands, 
     let failure: ToolOutcome['state'] | undefined;
     const record = recorder({ caller, member, conversationId });
     const entries: ActionEntry[] = [];
+    const cards: MessagePart[] = [];
     /** One entry for each change that was made. */
     const shown: Array<readonly MessagePart[]> = [];
     for (const [index, step] of steps.entries()) {
@@ -85,11 +86,12 @@ export const resolvePendingActionHandler = ({ members, conversations, commands, 
         failure = state;
         break;
       }
+      if (outcome.card) cards.push(outcome.card);
       shown.push(outcome.shown ?? []);
     }
     // Before the action is closed: when this fails, a later touch goes on, and completes the record with the same keys.
     await Promise.all(entries.map((entry, index) => record(actionIdOf(pendingActionId, index), entry)));
-    const outcome = failure ? unfinished(action, shown, failure) : toGoOn(action, shown);
+    const outcome = [...cards, ...(failure ? unfinished(action, shown, failure) : toGoOn(action, shown))];
     await conversations.finishAction(caller.userId, { ...action, state: failure ? 'failed' : 'done' }, { ...message, parts: [...message.parts, ...outcome] });
     return { state: failure ? 'failed' : 'confirmed' };
   };
