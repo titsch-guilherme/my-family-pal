@@ -2,9 +2,11 @@ import type { ServiceSlug } from '@mfp/contracts';
 import type { MessagePart } from '../../../domain/conversation.ts';
 import type { ActionStep, PendingCommand } from '../../../domain/pending-action.ts';
 import type { ToolContext } from '../../../ports/tools.ts';
+import type { TO_CONFIRM } from './confirmation-card.ts';
 import { diaryOf, findDiaryEntry, findProgressEntry, portionAfter, recordedMeasure } from './entries.ts';
 import { createGoal, updateGoal } from './goals.ts';
-import { amountLabel, dateLabel, dayLabel, joined, mealLabel, measureLabel, numberLabel, portionLabel, textOf, type Meal, type Measured, type TextKey } from './labels.ts';
+import { MAX_VALUE, amountLabel, dateLabel, dayLabel, joined, mealLabel, measureLabel, numberLabel, portionLabel, textOf, type Meal, type Measured, type TextKey } from './labels.ts';
+import { duplicateMeal, duplicateWeeklyMenu, updateMenuMeal } from './menu.ts';
 import { copyDiaryMeal, setFavoriteItem, setMemberMacroTargets } from './member-nutrition.ts';
 import { invalid, isRefusal, targetOf, type Read, type Refusal } from './reads.ts';
 
@@ -27,7 +29,7 @@ export interface DirectCommand {
 /** Limit of the contract for the title of a card. */
 const MAX_TITLE = 120;
 
-export type DescribeDirect = (args: Readonly<Record<string, unknown>>, context: ToolContext, read: Read) => DirectCommand | Refusal | Promise<DirectCommand | Refusal>;
+export type DescribeDirect = (args: Readonly<Record<string, unknown>>, context: ToolContext, read: Read) => DirectCommand | Refusal | Promise<DirectCommand | Refusal | typeof TO_CONFIRM>;
 
 const progressCard = (memberId: string, measured: Measured, value: number, date: string, context: ToolContext): DirectCommand['result'] => ({
   title: measureLabel(measured, context.locale),
@@ -110,6 +112,8 @@ export const RESULTS: Readonly<Record<string, DescribeDirect>> = {
   }),
   CopyDiaryMeal: copyDiaryMeal,
   CreateGoal: createGoal,
+  DuplicateMeal: duplicateMeal,
+  DuplicateWeeklyMenu: duplicateWeeklyMenu,
   LogPlannedMeal: logPlannedMeal,
   RecordProgress: recordProgress,
   SetFavoriteItem: setFavoriteItem,
@@ -122,6 +126,7 @@ export const RESULTS: Readonly<Record<string, DescribeDirect>> = {
     target: { memberId: String(memberId), displayName: String(displayName) },
     result: { title: String(displayName), link: { destination: 'family' } },
   }),
+  UpdateMenuMeal: updateMenuMeal,
   UpdateProgressEntry: updateProgressEntry,
 };
 
@@ -131,6 +136,7 @@ export const resultCard = (domain: ServiceSlug, { result, target, createdId }: D
   domain,
   ...result,
   title: result.title.slice(0, MAX_TITLE),
+  ...(result.meta ? { meta: result.meta.slice(0, MAX_VALUE) } : {}),
   ...(createdId ? { link: { ...result.link, entityId: createdId(made) } } : {}),
   ...(target && domain !== 'family' ? { target } : {}),
 });

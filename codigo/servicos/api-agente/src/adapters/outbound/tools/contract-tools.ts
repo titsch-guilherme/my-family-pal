@@ -77,10 +77,10 @@ const proposal = (definition: ToolDefinition, services: ServiceClient): Assistan
     const chosen = { ...targeted(definition, context, args), ...definition.fixedParams };
     const described = await describe(services, context, chosen);
     if (!('summary' in described)) return outcomeOf(described);
-    const { summary, line, record } = described;
+    const { summary, line, record, accepted } = described;
     // The highest, when a card does not say it.
     const level = confirmation === 'conditional' ? (described.level ?? 'reinforced') : confirmation;
-    const body = { ...bodyOf(definition, context, chosen), ...(definition.newIdParam ? { [definition.newIdParam]: randomUUID() } : {}) };
+    const body = { ...bodyOf(definition, context, chosen), ...(definition.newIdParam ? { [definition.newIdParam]: randomUUID() } : {}), ...accepted };
     return { state: 'to_confirm', draft: { step: { tool: name, command: { service, name: operation, body }, line, level, ...(record ? { record } : {}), ...(summary.target ? { target: summary.target } : {}) }, summary: { level, ...summary } } };
   };
 };
@@ -93,13 +93,15 @@ const direct = (definition: ToolDefinition, services: ServiceClient): Pick<Assis
   const described = async (context: ToolContext, given: Readonly<Record<string, unknown>>) => {
     const args = targeted(definition, context, given);
     const command = await reading(services, context, (read) => describe(args, context, read));
-    if (isRefusal(command)) return command;
+    if (isRefusal(command) || 'toConfirm' in command) return command;
     const { title, value, record, target } = command;
     return { command, body: bodyOf(definition, context, args), step: { line: `${textOf(title, context.locale)}: ${value}`.slice(0, MAX_VALUE), ...(record ? { record } : {}), ...(target ? { target } : {}) } };
   };
+  const propose = CONFIRMATIONS[operation] ? proposal(definition, services) : undefined;
   return {
     prepare: async (context, args) => {
       const found = await described(context, args);
+      if ('toConfirm' in found) return propose ? propose(context, args) : { state: 'failed' };
       if (isRefusal(found)) return outcomeOf(found);
       const { command, body, step } = found;
       return {
@@ -114,21 +116,24 @@ const direct = (definition: ToolDefinition, services: ServiceClient): Pick<Assis
         },
       };
     },
-    run: CONFIRMATIONS[operation]
-      ? proposal(definition, services)
-      : async (context, args) => {
-          const found = await described(context, args);
-          if (isRefusal(found)) return outcomeOf(found);
-          const { command, body, step } = found;
-          const summary = { level: 'simple', titleKey: command.title, details: [{ labelKey: 'assistant.confirm.label.change', value: command.value }], confirmLabelKey: 'assistant.confirm.confirm' } as const;
-          return { state: 'to_confirm', draft: { step: { tool: name, command: { service, name: operation, body }, level: 'simple', ...step }, summary } };
-        },
+    run:
+      propose ??
+      (async (context, args) => {
+        const found = await described(context, args);
+        if ('toConfirm' in found) return { state: 'failed' };
+        if (isRefusal(found)) return outcomeOf(found);
+        const { command, body, step } = found;
+        const summary = { level: 'simple', titleKey: command.title, details: [{ labelKey: 'assistant.confirm.label.change', value: command.value }], confirmLabelKey: 'assistant.confirm.confirm' } as const;
+        return { state: 'to_confirm', draft: { step: { tool: name, command: { service, name: operation, body }, level: 'simple', ...step }, summary } };
+      }),
   };
 };
 
 const behaviorOf = (definition: ToolDefinition, services: ServiceClient): Pick<AssistantTool, 'run' | 'prepare' | 'change'> => {
   if (definition.kind === 'query') return { run: query(definition, services) };
-  return definition.confirmation ? { change: 'confirmed', run: proposal(definition, services) } : { change: 'direct', ...direct(definition, services) };
+  // `conditional` with a result card: what is there decides whether it needs the touch.
+  const mayBeDirect = definition.confirmation === 'conditional' && definition.operation in RESULTS;
+  return definition.confirmation && !mayBeDirect ? { change: 'confirmed', run: proposal(definition, services) } : { change: 'direct', ...direct(definition, services) };
 };
 
 const toolOf = (definition: ToolDefinition, services: ServiceClient): AssistantTool => {

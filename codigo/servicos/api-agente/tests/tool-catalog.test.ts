@@ -20,6 +20,7 @@ describe('tools (ADR-0052 §3)', () => {
     const names = offeredTo('admin').map(({ name }) => name);
     expect(names.filter((name) => !/^(get|list|search|lookup|calculate)_/.test(name))).toEqual([
       'add_dependent_member',
+      'approve_weekly_menu',
       'cancel_invite',
       'convert_dependent_to_adult',
       'copy_diary_meal',
@@ -31,6 +32,8 @@ describe('tools (ADR-0052 §3)', () => {
       'delete_progress_entry',
       'delete_recipe',
       'delete_workout',
+      'duplicate_meal',
+      'duplicate_weekly_menu',
       'leave_family',
       'log_planned_meal',
       'promote_member_to_admin',
@@ -46,6 +49,7 @@ describe('tools (ADR-0052 §3)', () => {
       'update_diary_entry',
       'update_goal',
       'update_member_name',
+      'update_menu_meal',
       'update_progress_entry',
     ]);
     expect(names).not.toContain('get_invite_share_link');

@@ -360,6 +360,102 @@ export const TEXTS = {
       "Reativar"
     ]
   },
+  "menu.adjustMeal": {
+    "en-US": [
+      "Adjust meal"
+    ],
+    "pt-BR": [
+      "Ajustar refeição"
+    ]
+  },
+  "menu.approveBody": {
+    "en-US": [
+      "The family will see this menu. After approval you can still adjust it: it stays approved and the change is recorded."
+    ],
+    "pt-BR": [
+      "A família passa a ver este cardápio. Depois de aprovado, você ainda pode ajustar: ele continua aprovado e a mudança fica registrada."
+    ]
+  },
+  "menu.approveTitle": {
+    "en-US": [
+      "Approve the menu for {range}?"
+    ],
+    "pt-BR": [
+      "Aprovar o cardápio de {range}?"
+    ]
+  },
+  "menu.rangeSameMonth": {
+    "en-US": [
+      "{month} {start} to {end}"
+    ],
+    "pt-BR": [
+      "{start} a {end} de {month}"
+    ]
+  },
+  "menu.rangeTwoMonths": {
+    "en-US": [
+      "{startMonth} {start} to {endMonth} {end}"
+    ],
+    "pt-BR": [
+      "{start} de {startMonth} a {end} de {endMonth}"
+    ]
+  },
+  "menu.repeatOtherDays": {
+    "en-US": [
+      "Repeat on other days"
+    ],
+    "pt-BR": [
+      "Repetir em outros dias"
+    ]
+  },
+  "menu.repeatWeek": {
+    "en-US": [
+      "Repeat a week"
+    ],
+    "pt-BR": [
+      "Repetir uma semana"
+    ]
+  },
+  "menu.replaceWeekBody": {
+    "en-US": [
+      "The current menu is discarded and the copy starts as a draft."
+    ],
+    "pt-BR": [
+      "O cardápio de agora é descartado e a cópia nasce em rascunho."
+    ]
+  },
+  "menu.replaceWeekTitle": {
+    "en-US": [
+      "Replace the menu of {range}?"
+    ],
+    "pt-BR": [
+      "Substituir o cardápio de {range}?"
+    ]
+  },
+  "menu.statusApproved": {
+    "en-US": [
+      "Approved"
+    ],
+    "pt-BR": [
+      "Aprovado"
+    ]
+  },
+  "menu.statusDraft": {
+    "en-US": [
+      "Draft"
+    ],
+    "pt-BR": [
+      "Rascunho"
+    ]
+  },
+  "menu.title": {
+    "en-US": [
+      "Weekly menu"
+    ],
+    "pt-BR": [
+      "Cardápio da semana"
+    ]
+  },
   "nutrition.afternoonSnack": {
     "en-US": [
       "Afternoon snack"

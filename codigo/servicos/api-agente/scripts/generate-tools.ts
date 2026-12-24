@@ -18,6 +18,7 @@ const NOT_FOR_THE_MODEL = new Set(['GetInviteShareLink']);
  */
 const COMMANDS = new Set([
   'AddDependent',
+  'ApproveWeeklyMenu',
   'ChangeMemberRole',
   'ConvertDependentToAdult',
   'CopyDiaryMeal',
@@ -29,6 +30,8 @@ const COMMANDS = new Set([
   'DeleteProgressEntry',
   'DeleteRecipe',
   'DeleteWorkout',
+  'DuplicateMeal',
+  'DuplicateWeeklyMenu',
   'LeaveFamily',
   'LogPlannedMeal',
   'RecordBodyAssessment',
@@ -43,6 +46,7 @@ const COMMANDS = new Set([
   'UpdateDiaryEntry',
   'UpdateGoal',
   'UpdateMemberProfile',
+  'UpdateMenuMeal',
   'UpdateProgressEntry',
 ]);
 
@@ -64,6 +68,7 @@ const DIARY_LOOKUP = { memberId: MEMBER, entryDate: ENTRY_DATE };
 
 /** Commands that only take the id of an entry: how the tool finds it, for the card to say what it is. They are not sent. */
 const LOOKUP_PARAMS: Readonly<Record<string, Readonly<Record<string, object>>>> = {
+  ApproveWeeklyMenu: { weekStart: { type: 'string', format: 'date', description: 'Monday of the week of the menu.' } },
   DeleteDiaryEntry: DIARY_LOOKUP,
   DeleteProgressEntry: PROGRESS_LOOKUP,
   UpdateDiaryEntry: DIARY_LOOKUP,
@@ -72,9 +77,11 @@ const LOOKUP_PARAMS: Readonly<Record<string, Readonly<Record<string, object>>>> 
 
 /**
  * `replacement`: what was eaten instead goes in the diary as any other food, chosen by the person on a card (ADR-0054).
+ * `leftoverOf`: a copy of a meal is a meal like any other (RN-ALI-CARDAPIO-012).
+ * `replaceExisting`: the touch on the card is what says it.
  * `estimateInputs`: sex and birth date change the health profile, which is only done on its screens.
  */
-const HIDDEN_PARAMS = new Set(['replacement', 'estimateInputs']);
+const HIDDEN_PARAMS = new Set(['replacement', 'estimateInputs', 'leftoverOf', 'replaceExisting']);
 
 /** Ids the client creates: the tool does it. */
 const NEW_ID_PARAMS: Readonly<Record<string, string>> = { RecordBodyAssessment: 'assessmentId' };
@@ -146,7 +153,7 @@ const toolsOf = (service: string, kind: 'query' | 'command', contract: Omit<Cont
         type: 'object',
         additionalProperties: false,
         properties,
-        required: [...new Set([...(params.required ?? []), ...('entryDate' in lookup ? ['entryDate'] : []), ...Object.keys(explicit)])].filter((name) => name in properties && !(defaultsToSelf && name === 'memberId')),
+        required: [...new Set([...(params.required ?? []), ...['entryDate', 'weekStart'].filter((name) => name in lookup), ...Object.keys(explicit)])].filter((name) => name in properties && !(defaultsToSelf && name === 'memberId')),
       },
     };
   });

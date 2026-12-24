@@ -23,7 +23,12 @@ export interface Card {
   readonly recorded?: { readonly params?: Params; readonly note?: string };
   /** Only of a command whose level depends on what it changes. */
   readonly level?: ConfirmationSummary['level'];
+  /** What the touch adds to the command. */
+  readonly accepted?: Args;
 }
+
+/** Of a command whose level depends on what is there: this time, it is only made after a touch on its card. */
+export const TO_CONFIRM = { toConfirm: true } as const;
 
 export interface Described {
   readonly summary: Omit<ConfirmationSummary, 'level'>;
@@ -31,6 +36,7 @@ export interface Described {
   readonly line: string;
   readonly record?: string;
   readonly level?: ConfirmationSummary['level'];
+  readonly accepted?: Args;
 }
 
 /** What the card says about an action, read from the services: the model only chose the ids. */
@@ -40,7 +46,7 @@ export type Describe = (services: ServiceClient, context: ToolContext, args: Arg
 const lineOf = (title: TextKey, params: Params | undefined, note: string | undefined, locale: Locale): string =>
   [textOf(title, locale, params).replace(/\?$/, ''), ...(note ? [note] : [])].join(': ').slice(0, MAX_VALUE);
 
-const cardOf = ({ title, params, details, confirm, irreversible, target, note, recorded, level }: Card, locale: Locale): Described => ({
+const cardOf = ({ title, params, details, confirm, irreversible, target, note, recorded, level, accepted }: Card, locale: Locale): Described => ({
   summary: {
     titleKey: title,
     ...(params ? { titleParams: params } : {}),
@@ -55,6 +61,7 @@ const cardOf = ({ title, params, details, confirm, irreversible, target, note, r
   line: lineOf(title, params, note, locale),
   ...(recorded ? { record: lineOf(title, recorded.params ?? params, recorded.note ?? note, locale) } : {}),
   ...(level ? { level } : {}),
+  ...(accepted ? { accepted } : {}),
 });
 
 export const card =

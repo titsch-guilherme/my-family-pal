@@ -3,6 +3,7 @@ import { card, cardOfSomeone, type Args, type Card, type Describe } from './conf
 import { findDiaryEntry, findProgressEntry } from './entries.ts';
 import { deleteGoal, recordBodyAssessment } from './goals.ts';
 import { amountLabel, dateLabel, dayLabel, joined, mealLabel, measureLabel, numberLabel, type TextKey } from './labels.ts';
+import { approveWeeklyMenu, confirmDuplicateMeal, confirmDuplicateWeeklyMenu, confirmUpdateMenuMeal } from './menu.ts';
 import { deleteMemberMacroTargets, setDietaryRestrictions } from './member-nutrition.ts';
 import { NOT_FOUND, findMember, invalid, isRefusal, targetOf, type Member, type Refusal } from './reads.ts';
 
@@ -134,6 +135,7 @@ const deleteDiaryEntry = card(async (read, args, context) => {
 
 /** By command. One that needs confirmation cannot be offered without its entry: the catalog refuses to load. */
 export const CONFIRMATIONS: Readonly<Record<string, Describe>> = {
+  ApproveWeeklyMenu: approveWeeklyMenu,
   ChangeMemberRole: changeRole,
   ConvertDependentToAdult: convertToAdult,
   DeleteDiaryEntry: deleteDiaryEntry,
@@ -143,6 +145,8 @@ export const CONFIRMATIONS: Readonly<Record<string, Describe>> = {
   DeleteProgressEntry: deleteProgressEntry,
   DeleteRecipe: deleteItem('GetRecipe', 'recipeId', 'nutrition.deleteNamed', 'recipes.deleteBodyPlain'),
   DeleteWorkout: deleteWorkout,
+  DuplicateMeal: confirmDuplicateMeal,
+  DuplicateWeeklyMenu: confirmDuplicateWeeklyMenu,
   LeaveFamily: leaveFamily,
   RecordBodyAssessment: recordBodyAssessment,
   RemoveMember: removeMember,
@@ -151,4 +155,5 @@ export const CONFIRMATIONS: Readonly<Record<string, Describe>> = {
   SetDietaryRestrictions: setDietaryRestrictions,
   UnlinkAccountFromMember: unlinkAccount,
   UpdateMemberProfile: renameMember,
+  UpdateMenuMeal: confirmUpdateMenuMeal,
 };
