@@ -76,7 +76,7 @@ Fluxo de design do módulo: `05-design/fluxos/3-aprovado/landing-page/01-visitan
 O módulo não define visual; cita só as restrições do design system que afetam o comportamento ou a marca:
 
 - **Ação primária na cor de ação** do design system (abeto, `abeto-600` no claro e `abeto-300` no escuro). Rosé é **apenas acento** (destaques, ilustração da marca) e nunca aparece em botão, erro ou aviso ([`05-design/marca`](../../05-design/marca/README.md)).
-- **Logotipo oficial K3** ("F na bola rosé": F escuro em Fraunces dentro de um disco rosé), usado a partir dos SVGs de [`05-design/marca/logotipo`](../../05-design/marca/logotipo/), sem redesenho, distorção ou troca de fonte.
+- **Logotipo oficial, "quatro blocos"** (sem letra, com versão para o tema claro e o escuro; ADR-0080), usado a partir dos SVGs de [`05-design/marca/logotipo`](../../05-design/marca/logotipo/), sem redesenho, distorção ou troca de fonte.
 - Selos das lojas seguem as regras de marca do Google Play e da App Store (selo oficial, no idioma da página), não os botões do design system.
 - Só telas e fluxos em `05-design/**/3-aprovado/` podem ser implementados (`AGENTS.md`, seção 4).
 

@@ -67,10 +67,10 @@ Fluxos: [01. O dia da família](../fluxos/3-aprovado/tarefas-e-calendario/01-o-d
 |---|---|
 | RF-TAR-AGENDA-001 Conectar uma conta do Google | AgendasConectadas `google`, `googleCancelado`, `escolher` |
 | RF-TAR-AGENDA-002 Assinar uma agenda por link | AgendasConectadas `link`, `linkIcloud`, `linkOutlook`, `linkInvalido`, `linkRecusado` |
-| RF-TAR-AGENDA-003 Escolher agendas, donos e o que mostrar | Calendario `ocupado`; AgendasConectadas `lista`, `agenda`, `outroAdulto` |
+| RF-TAR-AGENDA-003 Escolher agendas, donos e o que mostrar | Calendario `ocupado`; AgendasConectadas `lista`, `agenda`, `agendaLink`, `outroAdulto` |
 | RF-TAR-AGENDA-004 Manter as agendas atualizadas | Calendario `atualizado`; AgendasConectadas `lista` |
 | RF-TAR-AGENDA-005 Avisar e reconectar quando a conexão cai | Calendario `conexaoComProblema`; AgendasConectadas `problema`, `linkParado` |
-| RF-TAR-AGENDA-006 Desconectar uma agenda ou conta | AgendasConectadas `desconectar`, `tirarLink` |
+| RF-TAR-AGENDA-006 Desconectar uma agenda ou conta | AgendasConectadas `desconectar`, `agendaLink`, `tirarLink` |
 | RF-TAR-CALENDARIO-001 Ver o calendário da família | Calendario `mes`, `mesDia`, `semana`, `agenda` |
 | RF-TAR-CALENDARIO-002 Criar um evento | FormularioEvento `novo`, `preenchido`, `diaInteiro`, `repetir`, `fimAntes`, `conflito` |
 | RF-TAR-CALENDARIO-003 Editar e excluir um evento | Calendario `detalheConectada`, `excluir`; FormularioEvento `editar`, `alcance` |
@@ -82,7 +82,7 @@ Fluxos: [01. O dia da família](../fluxos/3-aprovado/tarefas-e-calendario/01-o-d
 | RF-TAR-CHORE-002 Tarefa doméstica fica pendente até ser feita | QuadroTarefas `hoje` |
 | RF-TAR-CHORE-003 O novo ciclo encerra a pendência anterior | QuadroTarefas `novoCiclo` |
 | RF-TAR-CHORE-004 Repetir a partir da conclusão | FormularioTarefa `repetirConclusao` |
-| RF-TAR-CHORE-005 Deixar livre para quem puder fazer | QuadroTarefas `livreFeita`, `quemFez`, `pega`, `jaPega`, `acoesLivre`; FormularioTarefa `livre` |
+| RF-TAR-CHORE-005 Deixar livre para quem puder fazer | QuadroTarefas `livreFeita`, `quemFez`, `pega`, `jaPega`, `acoesLivre`, `acoesPega`; FormularioTarefa `livre` |
 | RF-TAR-CHORE-006 Dar a tarefa a mais de um membro | FormularioTarefa `cadaUm` |
 | RF-TAR-CHORE-007 Revezar entre membros | FormularioTarefa `revezar` |
 | RF-TAR-ESTRELA-001 Dar estrelas a uma tarefa | FormularioTarefa `mais` |
@@ -108,7 +108,7 @@ Fluxos: [01. O dia da família](../fluxos/3-aprovado/tarefas-e-calendario/01-o-d
 | RF-TAR-QUADRO-003 Filtrar o quadro | QuadroTarefas `filtro`, `filtrado` |
 | RF-TAR-QUADRO-004 Buscar uma tarefa | QuadroTarefas `busca`, `buscaVazia` |
 | RF-TAR-QUADRO-005 Marcar e desmarcar como feita | QuadroTarefas `marcada`, `acoesDia`, `marcarSemConexao` |
-| RF-TAR-QUADRO-006 Pular uma vez | QuadroTarefas `acoes`, `acoesUnica`, `pulada` |
+| RF-TAR-QUADRO-006 Pular uma vez | QuadroTarefas `acoes`, `acoesUnica`, `pulada`, `acoesPulada` |
 | RF-TAR-QUADRO-007 Editar uma tarefa | QuadroTarefas `acoes`; FormularioTarefa `editar`, `alcance`, `alcanceMembros`, `excluidaPorOutro` |
 | RF-TAR-QUADRO-008 Excluir uma tarefa | QuadroTarefas `acoes`, `excluir`, `excluirTudo`, `excluida` |
 | RF-TAR-QUADRO-009 O quadro do dependente com conta | QuadroTarefas `dependente`, `dependenteAcoes` |

@@ -1,7 +1,7 @@
 // api-agente over HTTP (contracts in codigo/contratos/agent). The routes are `/agent/v1/...`, apart from the `/api` ones.
 
 import { isHttpError, newIdempotencyKey, type StreamingHttpClient } from '@mfp/web-networking';
-import { NotInFamilyError, type AssistantAction, type AssistantGateway, type AssistantStart, type ConversationSummary } from '../../domain/assistant-gateway.ts';
+import { ConversationGoneError, NotInFamilyError, type AssistantAction, type AssistantGateway, type AssistantStart, type ConversationSummary } from '../../domain/assistant-gateway.ts';
 import type { AnswerEvent, Conversation, Message, MessagePart, Resolution } from '../../domain/conversation.ts';
 
 const PATH = '/agent/v1';
@@ -10,8 +10,24 @@ const PAGE = 50;
 const DRAWN: ReadonlySet<string> = new Set<MessagePart['type']>(['text', 'tool_status', 'result_card', 'notice', 'confirmation']);
 
 const isDrawn = (part: MessagePart): boolean => DRAWN.has(part.type) || (part.type === 'device_action' && part.action === 'open_screen');
-const partOf = (part: MessagePart): MessagePart => (isDrawn(part) ? part : { type: 'unknown' });
+/** How long a card can be confirmed (RF-IA-LIMITES-005). */
+const TIME_TO_CONFIRM_MS = 5 * 60_000;
+
+/**
+ * The service only gives as pending what can still be confirmed. When the clock of the device says the time is already over,
+ * or is longer than the whole, that clock is wrong: the time is then counted from now. The service has the last word.
+ */
+function onThisClock(part: MessagePart): MessagePart {
+  if (part.type !== 'confirmation' || part.state !== 'pending' || !part.expiresAt) return part;
+  const left = Date.parse(part.expiresAt) - Date.now();
+  return left > 0 && left <= TIME_TO_CONFIRM_MS ? part : { ...part, expiresAt: new Date(Date.now() + TIME_TO_CONFIRM_MS).toISOString() };
+}
+
+const partOf = (part: MessagePart): MessagePart => (isDrawn(part) ? onThisClock(part) : { type: 'unknown' });
 const eventOf = (event: AnswerEvent): AnswerEvent => (event.type === 'part.added' ? { ...event, part: partOf(event.part) } : event);
+
+const isProblem = (error: unknown, code: string): boolean => isHttpError(error) && error.problem?.code === code;
+const readable = (error: unknown): unknown => (isProblem(error, 'conversation-not-found') ? new ConversationGoneError() : error);
 
 export function createHttpAssistantGateway(http: StreamingHttpClient): AssistantGateway {
   const command = async <T = unknown>(name: string, body: Readonly<Record<string, string>>): Promise<T> => {
@@ -41,17 +57,21 @@ export function createHttpAssistantGateway(http: StreamingHttpClient): Assistant
         const { data } = await http.request<AssistantStart>({ method: 'GET', path: `${PATH}/queries/GetAssistantStart`, ...options });
         return data;
       } catch (error) {
-        throw isHttpError(error) && error.problem?.code === 'not-a-family-member' ? new NotInFamilyError() : error;
+        throw isProblem(error, 'not-a-family-member') ? new NotInFamilyError() : error;
       }
     },
 
     async conversation(conversationId, options) {
-      const { data } = await http.request<{ readonly conversationId: string; readonly messages: readonly Message[] }>({
-        method: 'GET',
-        path: `${PATH}/queries/GetConversation`,
-        query: { conversationId },
-        ...options,
-      });
+      const { data } = await http
+        .request<{ readonly conversationId: string; readonly messages: readonly Message[] }>({
+          method: 'GET',
+          path: `${PATH}/queries/GetConversation`,
+          query: { conversationId },
+          ...options,
+        })
+        .catch((error: unknown) => {
+          throw readable(error);
+        });
       return {
         conversationId: data.conversationId,
         messages: data.messages.map(({ messageId, role, state, parts }) => ({ messageId, role, state, parts: parts.map(partOf) })),
@@ -84,7 +104,11 @@ export function createHttpAssistantGateway(http: StreamingHttpClient): Assistant
         idempotencyKey: request.clientMessageId,
         ...options,
       });
-      for await (const event of events) yield eventOf(event);
+      try {
+        for await (const event of events) yield eventOf(event);
+      } catch (error) {
+        throw readable(error);
+      }
     },
   };
 }
