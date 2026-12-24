@@ -1,0 +1,136 @@
+{
+  "modulo": "05-backoffice",
+  "capturas": [
+    {
+      "arquivo": "web-bko-entrar-entrar-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Entrar",
+      "estado": "entrar",
+      "rfs": [
+        "RF-BKO-ACESSO-001"
+      ],
+      "criterios": [
+        "RF-BKO-ACESSO-001:C01",
+        "RF-BKO-ACESSO-001:C03"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Entrar com passkey",
+      "roteiro": "bko-entrar-entrar",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 13539)",
+      "sha": "7dcce19d7",
+      "capturado_em": "2026-12-24T01:22:34",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-bko-entrar-entrar-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Entrar",
+      "estado": "entrar",
+      "rfs": [
+        "RF-BKO-ACESSO-001"
+      ],
+      "criterios": [
+        "RF-BKO-ACESSO-001:C01",
+        "RF-BKO-ACESSO-001:C03"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Entrar com passkey",
+      "roteiro": "bko-entrar-entrar",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 13539)",
+      "sha": "7dcce19d7",
+      "capturado_em": "2026-12-24T01:22:38",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-bko-entrar-sem-acesso-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Entrar",
+      "estado": "semAcesso",
+      "rfs": [
+        "RF-BKO-ACESSO-001"
+      ],
+      "criterios": [],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Conta sem acesso",
+      "roteiro": "bko-entrar-sem-acesso",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 13539)",
+      "sha": "7dcce19d7",
+      "capturado_em": "2026-12-24T01:22:48",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-bko-entrar-sem-acesso-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Entrar",
+      "estado": "semAcesso",
+      "rfs": [
+        "RF-BKO-ACESSO-001"
+      ],
+      "criterios": [],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Conta sem acesso",
+      "roteiro": "bko-entrar-sem-acesso",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 13539)",
+      "sha": "7dcce19d7",
+      "capturado_em": "2026-12-24T01:22:51",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-bko-entrar-sessao-expirada-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Entrar",
+      "estado": "sessaoExpirada",
+      "rfs": [
+        "RF-BKO-ACESSO-003",
+        "RF-BKO-ACESSO-005"
+      ],
+      "criterios": [
+        "RF-BKO-ACESSO-005:C01",
+        "RF-BKO-ACESSO-005:C02",
+        "RF-BKO-ACESSO-003:C03"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Sessão terminou",
+      "roteiro": "bko-entrar-sessao-expirada",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 13539)",
+      "sha": "7dcce19d7",
+      "capturado_em": "2026-12-24T01:22:41",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-bko-entrar-sessao-expirada-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Entrar",
+      "estado": "sessaoExpirada",
+      "rfs": [
+        "RF-BKO-ACESSO-003",
+        "RF-BKO-ACESSO-005"
+      ],
+      "criterios": [
+        "RF-BKO-ACESSO-005:C01",
+        "RF-BKO-ACESSO-005:C02",
+        "RF-BKO-ACESSO-003:C03"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Sessão terminou",
+      "roteiro": "bko-entrar-sessao-expirada",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 13539)",
+      "sha": "7dcce19d7",
+      "capturado_em": "2026-12-24T01:22:45",
+      "origem": "playwright"
+    }
+  ],
+  "atualizado": "2026-12-24T01:22:51"
+}

@@ -45,6 +45,10 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C03 Sair |  |  |  |  |  |  |
 | C03 Sair | bko | — | N/A — "Sair" encerra a sessão no painel e no Cognito | — | — | — |
 | C02 Prazo máximo | bko | unitário | `codigo/servicos/servicos-cqrs/servico-backoffice/command-side/tests/operators.test.ts` | Local (Vitest) | E1 | passou |
+| C01 Ociosidade | admin | mockado | `codigo/apps/web-admin-app/tests/operator-access.test.tsx` | Local (Vitest) | E2 | passou |
+| C01 Ociosidade | admin | screenshot (Chromium, captura `bko-entrar-sessao-expirada`) | `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/roteiro-de-captura.json` | Local (Chromium) | E2 | passou |
+| C02 Prazo máximo | admin | mockado | `codigo/apps/web-admin-app/tests/operator-access.test.tsx` | Local (Vitest) | E2 | passou |
+| C03 Sair | admin | mockado | `codigo/apps/web-admin-app/tests/operator-access.test.tsx` | Local (Vitest) | E2 | passou |
 
 ## 2. Execuções
 
@@ -53,6 +57,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
 | E1 | 2026-12-24 | `dcda3a9c3` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#477; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
+| E2 | 2026-12-24 | `7dcce19d7` | Local (Vitest e Chromium) | passou | PR titsch-guilherme/my-family-pal#NNN; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
 
 ## 3. RNF verificados junto
 
@@ -75,4 +80,4 @@ Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a últ
 
 ## 6. Desvios e observações
 
-O serviço entra antes da tela, e só o lado dele está provado (linhas `bko`): `codigo/servicos/servicos-cqrs/servico-backoffice/command-side/tests/operators.test.ts` cobre o lado do serviço de C02 (prazo máximo), com o pool em memória. Os critérios fecham com o `web-admin-app` e a jornada E2E contra dev.
+O serviço prova o seu lado de C02 (linhas `bko`), com o pool em memória, e o painel prova os três casos com a API simulada. Falta a jornada E2E contra dev, que espera o painel hospedado.
