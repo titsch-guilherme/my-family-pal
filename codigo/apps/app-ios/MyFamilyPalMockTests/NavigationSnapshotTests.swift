@@ -57,6 +57,8 @@ import UIKit
             .tint(MfpTint.color)
             .environment(\.locale, Locale(identifier: "pt_BR"))
             .environment(\.mfpDialogHost, host)
+            // What the touch opens is drawn at once: with the Mac busy, the image caught the notice halfway through its fade.
+            .transaction { [pressed = label != nil] in if pressed { $0.animation = nil } }
         let controller = UIHostingController(rootView: root)
         controller.traitOverrides.horizontalSizeClass = size == .compact ? .compact : .regular
         controller.traitOverrides.verticalSizeClass = .regular
