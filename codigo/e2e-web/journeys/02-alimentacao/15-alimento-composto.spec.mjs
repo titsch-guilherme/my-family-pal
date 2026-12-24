@@ -92,6 +92,9 @@ test('[RF-ALI-ALIMENTO-018] 15 alimento composto', async ({ page, env, accounts 
     await found.click();
     await page.getByLabel('Quanto?').fill('1');
     await page.getByRole('button', { name: 'Registrar' }).click();
+    // After registering, the screen stays on Adicionar alimento with the snackbar.
+    await expect(page.getByRole('status').filter({ hasText: `${LATTE} registrado no café da manhã.` })).toBeVisible();
+    await nav(page).getByRole('link', { name: 'Diário' }).click();
     await expect(breakfast(page)).toContainText(LATTE);
     await expect(breakfast(page)).toContainText(/73\s*kcal/);
   });
@@ -100,6 +103,7 @@ test('[RF-ALI-ALIMENTO-018] 15 alimento composto', async ({ page, env, accounts 
     await openFood(page, 'Leite integral');
     await page.getByRole('button', { name: 'Mais ações' }).click();
     await page.getByRole('dialog').getByRole('button', { name: 'Editar' }).click();
+    await expect(page.getByRole('heading', { level: 1, name: 'Editar alimento' })).toBeVisible();
     await fillValues(page, { Calorias: 100, Carboidrato: 10, Proteína: 6, Gordura: 4 });
     await save(page).click();
     await expect(page.getByRole('heading', { level: 1, name: 'Leite integral' })).toBeVisible();
