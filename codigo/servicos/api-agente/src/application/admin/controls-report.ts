@@ -15,7 +15,7 @@ export interface ControlsReportDeps {
   readonly clock: Clock;
 }
 
-/** QRY-AdminListAssistantControls (RF-BKO-USOIA-007). The confirmations come with RF-BKO-USOIA-008. */
+/** QRY-AdminListAssistantControls (RF-BKO-USOIA-007). The confirmation overrides stay empty until they have a service. */
 export const listControls =
   ({ controls, usage, clock }: ControlsReportDeps) =>
   async ({ familyId, cursor }: { readonly familyId?: string; readonly cursor?: string }) => {
