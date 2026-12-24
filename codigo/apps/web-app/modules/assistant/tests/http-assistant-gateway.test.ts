@@ -19,6 +19,9 @@ function http(answer: { readonly data?: unknown; readonly events?: readonly unkn
   return { client, requests, gateway: createHttpAssistantGateway(client) };
 }
 
+/** What every service answers to a command. */
+const accepted = (result: Readonly<Record<string, unknown>>) => ({ data: { commandId: 'k1', status: 'completed', result } });
+
 describe('HTTP gateway of the assistant', () => {
   it('sends the request with its own id as the idempotency key', async () => {
     const { requests, gateway } = http({ events: [{ type: 'part.added', messageId: 'a', partIndex: 0, part: { type: 'from_a_newer_service', kind: 'recipe' } }] });
@@ -50,7 +53,7 @@ describe('HTTP gateway of the assistant', () => {
   });
 
   it('sends the photo straight to the store, without the token of the person, and then its id with the request', async () => {
-    const { client, requests } = http({ data: { attachmentId: 'photo-1', uploadUrl: 'https://store.example/photo-1?signed', expiresAt: 'x' } });
+    const { client, requests } = http(accepted({ attachmentId: 'photo-1', uploadUrl: 'https://store.example/photo-1?signed', expiresAt: 'x' }));
     const uploads: [unknown, RequestInit | undefined][] = [];
     let status = 200;
     const gateway = createHttpAssistantGateway(client, (input, init) => {
@@ -157,7 +160,7 @@ describe('HTTP gateway of the assistant', () => {
   });
 
   it('sends the touch on a card', async () => {
-    const { requests, gateway } = http({ data: { state: 'confirmed' } });
+    const { requests, gateway } = http(accepted({ state: 'confirmed' }));
     expect(await gateway.decide('p1', 'confirm')).toBe('confirmed');
     expect(requests).toMatchObject([{ path: '/agent/v1/commands/ResolvePendingAction', body: { pendingActionId: 'p1', decision: 'confirm' } }]);
   });
