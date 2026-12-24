@@ -26,6 +26,9 @@ import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.LocalMinimumInteractiveComponentSize
+import androidx.compose.ui.unit.Dp
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.Composable
@@ -218,14 +221,17 @@ private fun SearchTools(s: LibraryUi, vm: ExerciseLibraryViewModel) {
     val filtersFocus = remember { FocusRequester() }
     val equipmentFocus = remember { FocusRequester() }
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            MfpButton(
-                stringResource(R.string.exercises_filters), vm::openFilters,
-                modifier = Modifier.overflowTouchTarget().focusRequester(filtersFocus).semantics { contentDescription = label },
-                style = MfpButtonStyle.Outline, size = MfpButtonSize.Small, icon = WorkoutGlyphs.Filters,
-                trailing = if (count == 0) null else ({ MfpBadge(count.toString(), Modifier.clearAndSetSemantics {}, module = MfpModule.Saude) }),
-            )
-            if (s.offersCreate) MfpButton(stringResource(R.string.exercises_create_family), vm::create, modifier = Modifier.overflowTouchTarget(), style = MfpButtonStyle.Text, size = MfpButtonSize.Small, icon = MfpGlyphs.Add)
+        // The Material button reserves 48 dp inside the ones MfpButton already adds; the touch area stays 48 dp.
+        CompositionLocalProvider(LocalMinimumInteractiveComponentSize provides 0.dp) {
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                MfpButton(
+                    stringResource(R.string.exercises_filters), vm::openFilters,
+                    modifier = Modifier.overflowTouchTarget().focusRequester(filtersFocus).semantics { contentDescription = label },
+                    style = MfpButtonStyle.Outline, size = MfpButtonSize.Small, icon = WorkoutGlyphs.Filters,
+                    trailing = if (count == 0) null else ({ MfpBadge(count.toString(), Modifier.clearAndSetSemantics {}, module = MfpModule.Saude) }),
+                )
+                if (s.offersCreate) MfpButton(stringResource(R.string.exercises_create_family), vm::create, modifier = Modifier.overflowTouchTarget(), style = MfpButtonStyle.Text, size = MfpButtonSize.Small, icon = MfpGlyphs.Add)
+            }
         }
         if (s.offersCreate) Text(stringResource(R.string.exercises_create_hint), style = MaterialTheme.typography.bodySmall.copy(fontSize = 13.sp, lineHeight = 18.2.sp, fontWeight = FontWeight.Normal), color = MfpTheme.colors.textSecondary)
     }
@@ -262,7 +268,8 @@ private fun FiltersSheet(s: LibraryUi, vm: ExerciseLibraryViewModel) {
         unsaved = false,
         actions = {
             val count = s.rows.size
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+            // bl-panel: 8 under the buttons, besides the padding of the sheet.
+            Row(Modifier.padding(bottom = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
                 MfpButton(if (count == 1) stringResource(R.string.exercises_show_count_one, count) else stringResource(R.string.exercises_show_count, count), vm::closeFilters, Modifier.weight(1f), large = true)
                 MfpButton(stringResource(R.string.exercises_clear_filters), vm::clearFilters, style = MfpButtonStyle.Text)
             }
@@ -281,9 +288,9 @@ private fun FiltersSheet(s: LibraryUi, vm: ExerciseLibraryViewModel) {
 @Composable
 private fun FilterGroup(title: String, label: String, chips: @Composable () -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        // mfp-field__label: 14/1.3 600.
-        Text(title, style = MaterialTheme.typography.labelLarge.copy(fontSize = 14.sp, lineHeight = 18.2.sp, fontWeight = FontWeight.SemiBold), color = MfpTheme.colors.textPrimary)
-        FlowRow(Modifier.fillMaxWidth().padding(bottom = 2.dp).semantics { contentDescription = label }, horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) { chips() }
+        // mfp-field__label.
+        Text(title, style = MaterialTheme.typography.labelLarge, color = MfpTheme.colors.textPrimary)
+        FlowRow(Modifier.fillMaxWidth().spareEnd(4.dp).padding(bottom = 2.dp).semantics { contentDescription = label }, horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) { chips() }
     }
 }
 
@@ -737,6 +744,15 @@ internal fun <T> ChoiceSelect(label: String, value: String, options: List<Pair<T
 
 /** For screens that list exercises of a session or workout: the library meta of a base or family exercise. */
 internal fun Exercise.isFamily() = origin == ExerciseOrigin.Family
+
+/**
+ * Lets the content use [spare] of the margin at its end. The four first groups fill the 320 dp of the panel in a 360 dp
+ * window to the last one, and the rounding of each chip to pixels would send the fourth to another line.
+ */
+private fun Modifier.spareEnd(spare: Dp): Modifier = layout { measurable, constraints ->
+    val p = measurable.measure(constraints.copy(minWidth = 0, maxWidth = constraints.maxWidth + spare.roundToPx()))
+    layout(constraints.maxWidth, p.height) { p.placeRelative(0, 0) }
+}
 
 /** Lays the control out at its drawn size: the minimum touch target (48dp) still receives touches, overflowing by 4dp. */
 internal fun Modifier.overflowTouchTarget(): Modifier = layout { measurable, constraints ->
